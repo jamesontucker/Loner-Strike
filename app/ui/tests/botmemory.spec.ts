@@ -10,7 +10,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture } from "./app-fakes";
+import { open, shot as picture, botsTab, botsTabOpen } from "./app-fakes";
 import { answer, resetFake } from "./fake-app/fake-api";
 
 const NOW = Math.floor(Date.now() / 1000);
@@ -75,7 +75,7 @@ function memory(start = VIEW()) {
 /** Your game's Bots page on its Memory tab, as Jump to and the links open it */
 async function openMemory(page: Page, f: ReturnType<typeof memory>, slow: Record<string, number> = {}) {
   const r = await open(page, { section: "bots", handle: f.handle, slow });
-  await page.getByRole("tab", { name: "Memory" }).click();
+  await botsTab(page, "Memory").click();
   await expect(page.getByRole("heading", { name: "Bots that remember you" })).toBeVisible();
   return r;
 }
@@ -99,7 +99,7 @@ async function shots(page: Page, name: string) {
 test("80 bots: the switch first, compact rows newest first, 20 at a time, collapsed", async ({ page }) => {
   const f = memory();
   const { errors } = await openMemory(page, f);
-  await expect(page.getByRole("tab", { name: "Memory" })).toHaveAttribute("aria-selected", "true");
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "memory");
   // the switch comes first, with the line about servers
   const sw = page.locator(".bm-settings");
   await expect(sw.getByRole("switch", { name: "Bots remember you" })).toBeVisible();
@@ -211,14 +211,14 @@ test("ways in: Jump to and Bots › AI & voice open Bots › Memory; no Library 
   await jump.getByRole("combobox").fill("forget");
   await expect(jump.getByRole("option").first()).toContainText("Bot memory");
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("tab", { name: "Memory" })).toHaveAttribute("aria-selected", "true");
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "memory");
   await expect(page.getByRole("heading", { name: "Bots that remember you" })).toBeVisible();
   // from AI & voice's How bots respond
-  await page.getByRole("tab", { name: "AI & voice" }).click();
+  await botsTab(page, "AI & voice").click();
   const link = page.locator(".bm-link-line").getByRole("button", { name: "What bots remember" });
   await link.scrollIntoViewIfNeeded();
   await link.click();
-  await expect(page.getByRole("tab", { name: "Memory" })).toHaveAttribute("aria-selected", "true");
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "memory");
 });
 
 test("Settings › Privacy: the switch and the way to Bots › Memory", async ({ page }) => {
@@ -238,7 +238,7 @@ test("Settings › Privacy: the switch and the way to Bots › Memory", async ({
   await expect(box).toContainText("Every bot's memories of you, one by one");
   await expect(box.getByRole("switch", { name: "Bots remember you" })).toHaveAttribute("aria-checked", "true");
   await box.getByRole("button", { name: "See what bots remember" }).click();
-  await expect(page.getByRole("tab", { name: "Memory" })).toHaveAttribute("aria-selected", "true");
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "memory");
   await expect(page.getByRole("heading", { name: "Bots that remember you" })).toBeVisible();
 });
 
@@ -279,8 +279,7 @@ test("a hosted server's own switch and Clear, in its AI & voice tab", async ({ p
     return f.handle(path, post, body);
   });
   await openServer(page, "Dust2 only");
-  await page.getByRole("group", { name: "Dust2 only sections" }).getByRole("button", { name: "Game" }).click();
-  await page.getByRole("tab", { name: "AI & voice", exact: true }).click();
+  await page.getByRole("navigation", { name: "Dust2 only sections" }).getByRole("button", { name: "AI & voice", exact: true }).click();
   const box = page.locator(".bm-server-box");
   await expect(box).toContainText("Bots on this server remember its players by their Steam ID");
   await box.scrollIntoViewIfNeeded();
@@ -380,9 +379,10 @@ test("a hosted server's Base Builder rules: Bring my saved bases, Saving… whil
   if (!(await page.locator("aside .side-server").first().isVisible().catch(() => false))) await host.click();
   await page.locator("aside .side-server", { hasText: "Dust2 only" }).click();
   await expect(page.locator(".server-title")).toContainText("Dust2 only");
-  await page.getByRole("group", { name: "Dust2 only sections" }).getByRole("button", { name: "Game" }).click();
-  await page.getByRole("tab", { name: "Rules", exact: true }).click();
-  await expect(page.getByRole("tab", { name: "Base Builder" })).toHaveAttribute("aria-selected", "true");
+  const list = page.getByRole("navigation", { name: "Dust2 only sections" });
+  await list.getByRole("button", { name: "Rules", exact: true }).click();
+  // (Rules' own sections, under it in the server's list: the mode's own first)
+  await expect(list.locator('.settings-nav-sub[aria-current="page"]')).toHaveText("Base Builder");
   const box = page.locator(".play-bases");
   await expect(box).toContainText("Bring my saved bases");
   await expect(box).toContainText("The Base Builder bases you saved in Play (/savebase) go to this server too");

@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { SideNav } from "../SideNav";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { currentTarget, getJson, isSharedId, options, postJson, sameValue, targetKey, useActions } from "../api";
 import { PlayBases } from "./PlayBases";
@@ -400,7 +401,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
         if (!rows.length && !found(g) && (words.length > 0 || !g.extra)) return null;
         const title = g.title ?? (editing ? modeName(editing.mode) : mode);
         return (
-          <section className="settings-group" aria-label={title} key={g.id}>
+          <section className="settings-group" aria-label={title} key={g.id} data-group={g.id}>
             <h3>{title}</h3>
             {g.note && <p className="muted small-note">{g.note}</p>}
             {rows.length > 0 && <div className="settings">{rows.map(row)}</div>}
@@ -513,15 +514,8 @@ export function SettingsPage({
         {count > 6 && (
           <input className="search full" type="search" placeholder={tr("rules:filter", { count, example: tr(`rules:filterExamples.${FILTER_EXAMPLES[cat] ?? "other"}`) })} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("rules:filterLabel")} />
         )}
-        {tabs.length > 1 && !searching && (
-          <div className="chips rule-tabs" role="tablist" aria-label={tr("rules:sections", { title })}>
-            {tabs.map(([id, label]) => (
-              <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setPicked(id)}>
-                {label}
-              </button>
-            ))}
-          </div>
-        )}
+        {/* the sections down the left (while a filter is typed, the matches from all of them) */}
+        <PartsNav on={tabs.length > 1 && !searching} label={tr("rules:sections", { title })} items={tabs} current={tab ?? ""} onPick={setPicked}>
         {editing && savedQ.data?.error ? (
           <p className="muted">{savedQ.data.error}</p>
         ) : editing && savedQ.isLoading ? (
@@ -532,6 +526,7 @@ export function SettingsPage({
         {cat === 2 && !editing && (tab === "voting" || searching) && <ModeVoteList data={data} />}
         {/* a hosted server's Base Builder: the bases you saved in Play, there too (savedbases.rs) */}
         {cat === 2 && !searching && tab === "mode" && (other ? other.id : saved ? saved.mode : playing) === "basebuilder" && hostedServer() && <PlayBases server={hostedServer()!} />}
+        </PartsNav>
       </div>
     </div>
   );
@@ -604,5 +599,15 @@ export function MatchButtons({ refresh, data, saved }: { refresh: () => void; da
         onClick={async () => (await ask(resetAsk, { ok: tr("rules:reset"), danger: true })) && act(key("reset"), () => run("gm_match", ["reset"]), tr("rules:resettingThis"))}
       />
     </div>
+  );
+}
+
+/** Rules' sections as the list down the left (SideNav), or the part alone */
+function PartsNav({ on, label, items, current, onPick, children }: { on: boolean; label: string; items: [string, string][]; current: string; onPick: (id: string) => void; children: ReactNode }) {
+  if (!on) return <>{children}</>;
+  return (
+    <SideNav className="rules-nav" viewClassName="stack-tight" label={label} current={current} onPick={onPick} groups={[{ id: "sections", items: items.map(([id, label]) => ({ id, label })) }]}>
+      {children}
+    </SideNav>
   );
 }

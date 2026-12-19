@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ai, careerNav, open, shot as picture, voice, settingsPart } from "./app-fakes";
+import { ai, careerNav, open, shot as picture, voice, settingsPart, botsTab } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (dir: string, name: string) => JSON.parse(readFileSync(join(here, "fixtures", dir, `${name}.json`), "utf8"));
@@ -242,7 +242,7 @@ for (const m of ["pc", "laptop"] as const) {
 test("Bots › AI & voice: each feature says what it needs where it's turned on", async ({ page }) => {
   const orders = { shown: true, downloaded: true, local: false, size: 397e6, current: "small", sizes: [], percent: null, place: "ai", runsOn: "gpu: NVIDIA GeForce RTX 2080 Ti", ask: false };
   const { errors } = await open(page, { voice: voice(true), ai: ai(true), answers: { "/api/features": features("laptop"), "/api/orders": orders } });
-  await page.locator(".bots-tabs").getByRole("tab", { name: "AI & voice" }).click();
+  await botsTab(page, "AI & voice").click();
   const conv = page.getByRole("region", { name: "AI Conversation", exact: true });
   await expect(conv.locator(".ai-specs").first()).toContainText("What it needs:");
   const talk = page.getByRole("region", { name: "Talk to the bots", exact: true });

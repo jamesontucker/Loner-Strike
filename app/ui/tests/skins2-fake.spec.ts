@@ -72,8 +72,7 @@ test("a server's player model can be for one class; an older one stays for the w
   const host = side.locator(".hub-head", { hasText: "Host" });
   if (!(await side.locator(".side-server").first().isVisible().catch(() => false))) await host.click();
   await side.locator(".side-server", { hasText: "Dust2 only" }).click();
-  await page.locator(".sec-bar .sec-btn", { hasText: "Library" }).click();
-  await page.locator(".sec-tabs").getByRole("tab", { name: "Skins & models", exact: true }).click();
+  await page.locator(".server-nav .settings-nav").getByRole("button", { name: "Skins & models", exact: true }).click();
 
   const gign = page.getByRole("combobox", { name: "Who sees Pink GIGN" });
   await expect(gign).toHaveValue("class:gign");

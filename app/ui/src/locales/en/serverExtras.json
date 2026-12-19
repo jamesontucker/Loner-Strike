@@ -215,6 +215,11 @@
     "sayRtvToVoteFor": "Say rtv to vote for a new map. Next up: {nextmap}",
     "likeTheServerSayDonate": "Like the server? Say /donate to help keep it running."
   },
+  "extrasGroups": {
+    "maps": "Maps",
+    "chat": "Chat",
+    "players": "Players"
+  },
   "extrasTabs": {
     "mapRotation": "Map rotation",
     "chatMessages": "Chat messages",

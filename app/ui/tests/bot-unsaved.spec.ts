@@ -83,9 +83,12 @@ async function awayAMinute(page: Page) {
 
 /** Bot people on one of its parts */
 async function peoplePart(page: Page, name: string) {
-  const part = page.getByRole("group", { name: "Part" }).getByRole("button", { name, exact: true });
-  await expect(part).toBeVisible({ timeout: 20_000 });
-  await part.click();
+  // (its list down the left; a narrow window has it as a select)
+  const list = page.getByRole("navigation", { name: "Part" });
+  const pick = page.locator(".people-nav .settings-nav-select select");
+  await expect(list.or(pick).first()).toBeVisible({ timeout: 20_000 });
+  if (await list.isVisible()) await list.getByRole("button", { name, exact: true }).click();
+  else await pick.selectOption({ label: name });
 }
 
 const leaveAsked = (page: Page) => page.getByRole("alertdialog").filter({ hasText: "Leave without saving" });

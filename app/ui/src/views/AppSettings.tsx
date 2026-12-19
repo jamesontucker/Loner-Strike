@@ -1,4 +1,5 @@
 import { DownloadsSection } from "./Downloads";
+import { SideNav } from "../SideNav";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ReleaseNotes } from "./WhatsNew";
 import { useQuery } from "@tanstack/react-query";
@@ -121,11 +122,6 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     setLit(focus);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
-  // the view opened from the top, its title in sight
-  useEffect(() => {
-    const main = viewRef.current?.closest("main");
-    if (main && viewRef.current && viewRef.current.getBoundingClientRect().top < main.getBoundingClientRect().top) main.scrollTop = 0;
-  }, [view]);
   useEffect(() => {
     if (!lit) return;
     const t = setTimeout(() => setLit(null), 2000);
@@ -308,32 +304,30 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const groups = SETTINGS_GROUPS.map((g) => [g, parts.filter((p) => p.group === g)] as const).filter(([, l]) => l.length > 0);
   const on = (id: string) => view === id;
   return (
-    <div className="app-settings settings-split">
-      <nav className="settings-nav" aria-label={t("jump.label")}>
-        {groups.map(([g, list]) => (
-          <div key={g} className="settings-nav-group" role="group" aria-labelledby={`settings-nav-${g}`}>
-            <div className="settings-nav-head" id={`settings-nav-${g}`}>{t(`jump.groups.${g}`)}</div>
-            {list.map((p) => (
-              <button key={p.id} type="button" className="settings-nav-item" data-part={p.id} aria-current={on(p.id) ? "page" : undefined} onClick={() => show(p.id)}>
-                <span className="settings-nav-label">{p.label()}</span>
-                {p.id === "updates" && app?.update && <span className="settings-nav-dot" role="img" aria-label={t("jump.updateWaiting")} />}
-                {isNew(p.id) && <span className="chip-new">{t("jump.new")}</span>}
-              </button>
-            ))}
-          </div>
-        ))}
-      </nav>
-      {/* a narrow window: the same list as a select above the view */}
-      <div className="settings-nav-select">
-        <select value={view} onChange={(e) => show(e.target.value)} aria-label={t("jump.label")}>
-          {groups.map(([g, list]) => (
-            <optgroup key={g} label={t(`jump.groups.${g}`)}>
-              {list.map((p) => <option key={p.id} value={p.id}>{isNew(p.id) ? t("jump.withNew", { part: p.label() }) : p.label()}</option>)}
-            </optgroup>
-          ))}
-        </select>
-      </div>
-      <div className="stack settings-view" ref={viewRef}>
+    <SideNav
+      className="app-settings"
+      viewClassName="stack"
+      viewRef={viewRef}
+      wide={false}
+      label={t("jump.label")}
+      current={view}
+      onPick={show}
+      groups={groups.map(([g, list]) => ({
+        id: g,
+        label: t(`jump.groups.${g}`),
+        items: list.map((p) => ({
+          id: p.id,
+          label: p.label(),
+          optionLabel: isNew(p.id) ? t("jump.withNew", { part: p.label() }) : undefined,
+          badge: (
+            <>
+              {p.id === "updates" && app?.update && <span className="settings-nav-dot" role="img" aria-label={t("jump.updateWaiting")} />}
+              {isNew(p.id) && <span className="chip-new">{t("jump.new")}</span>}
+            </>
+          ),
+        })),
+      }))}
+    >
         {on("updates") && updates}
 
         {on("overlay") && (
@@ -697,8 +691,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
             </p>
           </section>
         )}
-      </div>
-    </div>
+    </SideNav>
   );
 }
 

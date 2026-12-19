@@ -40,9 +40,19 @@ async function app(page: Page, section = "play", o: { saved?: Record<string, str
   return { errors, posts };
 }
 const side = (page: Page) => page.locator("aside");
+// Your game's page: its bar of sections and its tabs (SectionBar)
 const bar = (page: Page) => page.locator(".sec-bar");
 const tabs = (page: Page) => page.locator(".sec-tabs");
 const section = (page: Page, name: string) => bar(page).locator(".sec-btn", { hasText: name });
+// a server's page: its list down the left (SideNav), each section a heading, its tabs the items
+// (a tab's own parts, Rotation & extras' say, are indented under it: .settings-nav-sub)
+const list = (page: Page) => page.locator(".server-nav .settings-nav");
+const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const item = (page: Page, name: string | RegExp) => list(page).locator(".settings-nav-item:not(.settings-nav-sub)").filter({ hasText: typeof name === "string" ? new RegExp(`^\\s*${esc(name)}\\s*\\d*\\s*$`) : name });
+/** the open tab's item (with its own parts open under it, it's "location": the part is the page) */
+const current = (page: Page) => list(page).locator(".settings-nav-item:not(.settings-nav-sub)[aria-current]");
+const group = (page: Page, sec: string) => list(page).locator(".settings-nav-group").filter({ has: page.locator(".settings-nav-head", { hasText: new RegExp(`^${sec}$`) }) });
+const inSection = (page: Page, sec: string) => expect(group(page, sec).locator(".settings-nav-item:not(.settings-nav-sub)[aria-current]")).toHaveCount(1);
 /** Goes to a page as the app's own code does (hubs.ts openPage: links, Jump to, the Go menu). */
 const openPage = (page: Page, key: string) => page.evaluate((k) => import("/src/hubs.ts").then((m) => m.openPage(k, null)), key);
 const openServerTab = (page: Page, tab: string) => page.evaluate((t) => import("/src/store.ts").then((m) => m.useNav.getState().openServerTab(t as never)), tab);
@@ -67,20 +77,19 @@ const PLACED: [string, string[]][] = [
   ["Advanced", ["Spectators & demos", "Shared control", "Website, downloads & Discord"]],
 ];
 
-test("a server's page: five sections, each with its tabs; all 24 of today's tabs are there and open", async ({ page }) => {
+test("a server's page: five sections, each a heading with its tabs as items; all 24 of today's tabs are there and open", async ({ page }) => {
   const { errors } = await app(page);
   // (the Linux server has every tab, Website, downloads & Discord included)
   await openServer(page, "Surf EU");
-  await expect(bar(page).locator(".sec-btn .sec-name")).toHaveText(PLACED.map(([s]) => s));
+  await expect(list(page).locator(".settings-nav-head")).toHaveText(PLACED.map(([s]) => s));
   let n = 0;
   for (const [sec, names] of PLACED) {
-    await section(page, sec).click();
-    await expect(section(page, sec)).toHaveAttribute("aria-current", "true");
-    await expect(tabs(page).getByRole("tab")).toHaveText(names);
+    await expect(group(page, sec).locator(".settings-nav-item:not(.settings-nav-sub)")).toHaveText(names);
     for (const name of names) {
-      const tab = tabs(page).getByRole("tab", { name, exact: true });
+      const tab = item(page, name);
       await tab.click();
-      await expect(tab).toHaveAttribute("aria-selected", "true");
+      await expect(tab).toHaveAttribute("aria-current", /^(page|location)$/);
+      await inSection(page, sec);
       // its own page opened, without a crash
       await page.waitForTimeout(150);
       expect(errors, `${sec} › ${name}`).toEqual([]);
@@ -91,42 +100,38 @@ test("a server's page: five sections, each with its tabs; all 24 of today's tabs
   expect(errors).toEqual([]);
 });
 
-test("a section reopens on the tab you last had open there; the server page opens where you were", async ({ page }) => {
+test("the server page opens where you were", async ({ page }) => {
   const { errors } = await app(page);
   await openServer(page, "Dust2 only");
-  await expect(section(page, "Overview")).toHaveAttribute("aria-current", "true");
-  await section(page, "Players").click();
-  await expect(tabs(page).getByRole("tab", { name: "Players", exact: true })).toHaveAttribute("aria-selected", "true");
-  await tabs(page).getByRole("tab", { name: /^Moderation/ }).click();
-  await section(page, "Game").click();
-  await expect(tabs(page).getByRole("tab", { name: "Modes" })).toHaveAttribute("aria-selected", "true");
-  await section(page, "Players").click();
-  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  await expect(current(page)).toHaveText("Overview");
+  await inSection(page, "Overview");
+  await item(page, /^\s*Moderation/).click();
+  await expect(current(page)).toHaveText(/^Moderation/);
   // another server opens on the same tab, as before
   await openServer(page, "Zombie night");
-  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ })).toHaveAttribute("aria-selected", "true");
+  await expect(current(page)).toHaveText(/^Moderation/);
   expect(errors).toEqual([]);
 });
 
-test("what needs a look is counted on its tab and its section: reports (Moderation), updates (Health)", async ({ page }) => {
+test("what needs a look is counted on its item: reports (Moderation), updates (Health)", async ({ page }) => {
   await app(page);
   await openServer(page, "Dust2 only");
-  await expect(section(page, "Players").locator(".attn")).toHaveText("2");
-  await expect(section(page, "Overview").locator(".attn")).toHaveText("2");
-  await expect(tabs(page).getByRole("tab", { name: /^Health/ }).locator(".attn")).toHaveText("2");
-  await section(page, "Players").click();
-  await expect(tabs(page).getByRole("tab", { name: /^Moderation/ }).locator(".attn")).toHaveText("2");
+  await expect(item(page, /^\s*Health/).locator(".attn")).toHaveText("2");
+  await expect(item(page, /^\s*Moderation/).locator(".attn")).toHaveText("2");
+  // (a heading is a title, not a choice: no count, nothing to press)
+  await expect(list(page).locator(".settings-nav-head .attn")).toHaveCount(0);
+  await expect(list(page).locator(".settings-nav-head button")).toHaveCount(0);
   await shot(page, "server-players");
 });
 
 test("old ways in: tab ids, older tab names and section names, servers@<id>:<tab>, Jump to", async ({ page }) => {
   const { errors } = await app(page);
   await openServer(page, "Dust2 only");
-  const selected = tabs(page).locator('[aria-selected="true"]');
+  const selected = current(page);
   // a tab by its id (links on other tabs, the phone's Players button)
   await openServerTab(page, "welcome");
   await expect(selected).toHaveText("Welcome page");
-  await expect(section(page, "Players")).toHaveAttribute("aria-current", "true");
+  await inSection(page, "Players");
   // older names redirect: community → Moderation, friends → Who can join, voice/chatty → AI & voice
   for (const [old, now] of [["community", /^Moderation/], ["friends", /^Who can join/], ["voice", /^AI & voice/], ["chatty", /^AI & voice/], ["aiConversation", /^AI & voice/], ["getMore", /^Get maps & more/]] as const) {
     await openServerTab(page, old);
@@ -148,7 +153,9 @@ test("old ways in: tab ids, older tab names and section names, servers@<id>:<tab
   await page.getByRole("combobox", { name: "Jump to" }).fill("rotation");
   await page.locator(".jump-palette [role=option]", { hasText: "Rotation & extras" }).filter({ hasText: "Zombie night" }).click();
   await expect(selected).toHaveText("Rotation & extras");
-  await expect(section(page, "Game")).toHaveAttribute("aria-current", "true");
+  await inSection(page, "Game");
+  // its own parts under it, the first open
+  await expect(list(page).locator('.settings-nav-sub[aria-current="page"]')).toHaveText("Map rotation");
   // its updates: one notice at the top (What's in them opens Health), not the strip too
   await openServer(page, "Dust2 only");
   await expect(page.locator(".strip-pill-btn")).toHaveCount(0);
@@ -158,7 +165,7 @@ test("old ways in: tab ids, older tab names and section names, servers@<id>:<tab
   expect(errors).toEqual([]);
 });
 
-test("the header says each thing once: one update notice, the needs-a-look count only, the section's purpose under the bar", async ({ page }) => {
+test("the header says each thing once: one update notice, the needs-a-look count only, the section's purpose over the tab", async ({ page }) => {
   const { errors, posts } = await app(page);
   await openServer(page, "Dust2 only");
   // one notice about this server's updates: not the app-wide Files bar, the strip's pill or a line on Overview
@@ -178,20 +185,16 @@ test("the header says each thing once: one update notice, the needs-a-look count
   await notice.getByRole("button", { name: "Update now" }).click();
   await expect.poll(() => posts.some(([p]) => p === "/api/servers/s1/apply-updates")).toBe(true);
   // on Health its Updates block says it, so the notice steps aside
-  await section(page, "Overview").click();
-  await tabs(page).getByRole("tab", { name: /^Health/ }).click();
+  await item(page, /^\s*Health/).click();
   await expect(notice).toHaveCount(0);
   await expect(page.locator(".update-note")).toBeVisible();
-  // sections: no grey tab count, only what needs a look; the open one's purpose under the bar
-  await expect(bar(page).locator(".sec-count")).toHaveCount(0);
-  await expect(section(page, "Overview").locator(".attn")).toHaveText("2");
+  // only what needs a look is counted; the open section's purpose over its tab
+  await expect(item(page, /^\s*Health/).locator(".attn")).toHaveText("2");
   await expect(page.locator(".sec-why")).toHaveText("Is it up, can people get in");
-  await expect(tabs(page)).toHaveAttribute("aria-describedby", "sec-why");
-  await section(page, "Game").click();
+  await item(page, "Modes").click();
   await expect(page.locator(".sec-why")).toHaveText("What's played and how");
   // × hides it until something new is waiting
-  await section(page, "Overview").click();
-  await tabs(page).getByRole("tab", { name: "Overview" }).click();
+  await item(page, "Overview").click();
   await expect(notice).toHaveCount(1);
   await notice.getByRole("button", { name: "Hide until new updates" }).click();
   await expect(notice).toHaveCount(0);
@@ -205,25 +208,27 @@ test("a server shared with you: every section shows, tabs not for your role are 
   const { errors } = await app(page);
   await openServer(page, "Pals' pub");
   // a moderator starts on Players
-  await expect(section(page, "Players")).toHaveAttribute("aria-current", "true");
-  await expect(tabs(page).getByRole("tab", { name: /^Admins/ })).toHaveAttribute("aria-disabled", "true");
-  await section(page, "Game").click();
-  await expect(section(page, "Game")).toHaveClass(/locked/);
-  await expect(tabs(page).getByRole("tab").first()).toHaveAttribute("aria-disabled", "true");
+  await inSection(page, "Players");
+  await expect(item(page, /^\s*Admins/)).toHaveClass(/muted/);
+  await expect(item(page, /^\s*Admins/)).toHaveAttribute("title", /.+/);
+  await expect(group(page, "Game").locator(".settings-nav-item").first()).toHaveClass(/muted/);
+  await group(page, "Game").locator(".settings-nav-item").first().click();
   await expect(page.getByText("Only the server's owner")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test("keyboard: arrows move along the sections and the tabs", async ({ page }) => {
+test("keyboard: arrows move along the list's items, over the headings", async ({ page }) => {
   await app(page);
   await openServer(page, "Dust2 only");
-  await section(page, "Overview").focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(section(page, "Game")).toBeFocused();
+  await item(page, "Who can join").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(item(page, "Modes")).toBeFocused();
   await page.keyboard.press("End");
-  await expect(section(page, "Advanced")).toBeFocused();
+  const last = list(page).locator(".settings-nav-item").last();
+  await expect(last).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(section(page, "Advanced")).toHaveAttribute("aria-current", "true");
+  await expect(last).toHaveAttribute("aria-current", "page");
+  await inSection(page, "Advanced");
 });
 
 test("Your game is the first row of Host's list; its page has Overview, Game, Players and Library", async ({ page }) => {
@@ -355,18 +360,22 @@ test("bot count: Bots is its home; Quick play and the overlay say they're the sa
   expect(errors).toEqual([]);
 });
 
-test("phone: the sections scroll sideways, the tabs wrap, nothing is wider than the screen", async ({ page }) => {
+test("phone: the list is a select (the sections its groups), nothing is wider than the screen", async ({ page }) => {
   await page.setViewportSize({ width: 440, height: 900 });
   const { errors } = await app(page);
   await openPage(page, "servers@s3");
   await expect(page.locator(".server-title")).toContainText("Surf EU");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  const b = await bar(page).boundingBox();
-  expect(b!.width).toBeLessThanOrEqual(440);
-  await section(page, "Advanced").click();
-  await expect(section(page, "Advanced")).toBeInViewport();
-  await section(page, "Library").click();
-  await expect(tabs(page).getByRole("tab")).toHaveCount(6);
+  await expect(list(page)).toBeHidden();
+  const pick = page.locator(".server-nav .settings-nav-select select");
+  expect((await pick.boundingBox())!.width).toBeLessThanOrEqual(440);
+  await expect(pick.locator("optgroup")).toHaveCount(5);
+  await expect(pick.locator('optgroup[label="Library"] option')).toHaveCount(6);
+  await pick.selectOption({ label: "Spectators & demos" });
+  await expect(pick).toHaveValue("hltv");
+  // a tab with its own parts: those are indented options under it
+  await pick.selectOption({ label: "Rotation & extras" });
+  await expect(pick).toHaveValue("sub:rotation");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await shot(page, "server-phone");
   expect(errors).toEqual([]);
@@ -376,8 +385,7 @@ test("phone: the sections scroll sideways, the tabs wrap, nothing is wider than 
 test("Who can join: friends need Counter-Strike installed, the own-copy switch as it was", async ({ page }) => {
   const { errors } = await app(page);
   await openServer(page, "My first server");
-  await section(page, "Overview").click();
-  await tabs(page).getByRole("tab", { name: "Who can join", exact: true }).click();
+  await item(page, "Who can join").click();
   await expect(page.getByText("Friends join My first server. They need Counter-Strike installed. Pick how they connect.")).toBeVisible();
   await expect(page.getByText("own copy of Counter-Strike")).toHaveCount(0);
   await expect(page.getByRole("switch", { name: "Allow players with their own copy of the game" })).toBeVisible();
@@ -394,22 +402,20 @@ test("a new server's Overview: next steps, ticked from what it has, each a link 
   await expect(card.getByRole("button")).toHaveText(["Pick its mode →", "Set its map rotation →", "Decide who can join →", "Add an admin →"]);
   await shot(page, "next-steps");
   for (const [step, tab, sec] of [["Set its map rotation →", "Rotation & extras", "Game"], ["Decide who can join →", "Who can join", "Overview"], ["Add an admin →", "Admins", "Players"]] as const) {
-    await section(page, "Overview").click();
-    await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+    await item(page, "Overview").click();
     await card.getByRole("button", { name: step }).click();
-    await expect(tabs(page).locator('[aria-selected="true"]')).toHaveText(tab);
-    await expect(section(page, sec)).toHaveAttribute("aria-current", "true");
+    await expect(current(page)).toHaveText(tab);
+    await inSection(page, sec);
   }
   // one left: the rest are ticked, not links
   await openServer(page, "Zombie night");
-  await section(page, "Overview").click();
-  await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+  await item(page, "Overview").click();
   await expect(card).toContainText("1 of 4 left");
   await expect(card.getByRole("button")).toHaveText(["Add an admin →"]);
   await expect(card.locator("li.done")).toHaveCount(3);
   // all done: no card
   await openServer(page, "Dust2 only");
-  await tabs(page).getByRole("tab", { name: "Overview", exact: true }).click();
+  await item(page, "Overview").click();
   await expect(page.locator(".server-title")).toContainText("Dust2 only");
   await expect(card).toHaveCount(0);
   expect(errors).toEqual([]);

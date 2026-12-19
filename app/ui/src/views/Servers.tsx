@@ -33,8 +33,8 @@ import { Welcome } from "./Welcome";
 import { CrashBadge, CrashPanel } from "./CrashPanel"; // MCP: crash tracking
 import "./servers.css";
 import { capName, NameLeft } from "../serverName";
-import { noteTab, resolveTab, SECTION_IDS, SECTION_TABS, sectionLabel, sectionOf, sectionStart, sectionWhy, TABS, type ServerSectionId, type ServerTab } from "../serverSections";
-import { SectionBar } from "../SectionBar";
+import { noteTab, resolveTab, SECTION_IDS, SECTION_TABS, sectionLabel, sectionOf, sectionWhy, TABS, type ServerTab } from "../serverSections";
+import { SideNav, SideNavHost, type SideNavGroup, type SubNav } from "../SideNav";
 import { englishText, tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName, shownAs } from "../gameText";
 import { ServerMemory } from "./botmemory/ServerMemory";
@@ -719,10 +719,14 @@ export function ServerPage(props: {
     why: sectionWhy(id),
     tabs: SECTION_TABS[id].filter((t) => shown.includes(t)).map((t) => ({ id: t, label: TABS().find((x) => x.id === t)!.label, locked: allowed.includes(t) ? undefined : lockedFor(t), attn: attn[t] })),
   })).filter((x) => x.tabs.length > 0);
-  const pickSection = (id: string) => {
-    const t = sectionStart(id as ServerSectionId, shown, allowed);
-    if (t) void pick(t);
-  };
+  // the list: each section a heading, its tabs the items (a locked one dimmed, a count where something waits)
+  const navGroups: SideNavGroup[] = bar.map((x) => ({
+    id: x.id,
+    label: x.label,
+    items: x.tabs.map((t) => ({ id: t.id, label: t.label, muted: t.locked, badge: t.attn?.n ? <span className="attn" title={t.attn.why} aria-label={t.attn.why}>{t.attn.n}</span> : undefined })),
+  }));
+  // (the open tab's own parts, given by its page)
+  const [inner, setInner] = useState<SubNav | null>(null);
 
   // new start options wait for a restart: until the uptime starts again, or it stops
   const restartAt = useRestartNeeded((st) => st.at[s.id]);
@@ -887,8 +891,12 @@ export function ServerPage(props: {
             <DocsLink to="server-tabs" what={tr("servers:serverPage.yourServer")} small={false} />
           </div>
         </div>
-        <SectionBar label={tr("servers:sectionsOf", { name: s.name })} sections={bar} section={sectionOf(tab)} tab={tab} onSection={pickSection} onTab={(t) => void pick(t as Tab)} />
       </div>
+      {/* its sections down the left: each a heading, its tabs the items; a tab whose page has parts
+          of its own (Rotation & extras, Rules, Sounds) shows them under it (SideNavHost) */}
+      <SideNav className="server-nav" viewClassName="stack" label={tr("servers:sectionsOf", { name: s.name })} current={tab} onPick={(t) => void pick(t as Tab)} groups={navGroups} sub={inner}>
+      <SideNavHost.Provider value={setInner}>
+      {bar.find((x) => x.id === sectionOf(tab))?.why && <p className="sec-why muted">{bar.find((x) => x.id === sectionOf(tab))!.why}</p>}
       {!role && s.state === "setting-up" && (
         <div className="banner" role="status">
           <JobProgress server={s.id} long={!!s.host} onEnd={() => void reloadServers()} />
@@ -1054,6 +1062,8 @@ export function ServerPage(props: {
           )}
         </>
       )}
+      </SideNavHost.Provider>
+      </SideNav>
     </div>
   );
 }

@@ -186,3 +186,14 @@ export function features(m: Machine = "pc", o: { downloads?: object; free?: numb
     downloads: o.downloads ?? { items: [], percent: null, all_paused: false, wanted: [] },
   };
 }
+
+/** Bots' list down the left (SideNav.tsx): "Bots" and "AI & voice" are its headings (their first
+ *  item opens that tab), "Memory" is an item. */
+export const botsTab = (page: Page, name: "Bots" | "AI & voice" | "Memory" | string): Locator =>
+  name === "Memory"
+    ? page.locator('.bots-nav .settings-nav [data-part="memory"]')
+    : page.locator(".bots-nav .settings-nav-group").filter({ has: page.locator(".settings-nav-head", { hasText: new RegExp(`^${name}$`) }) }).locator(".settings-nav-item").first();
+/** the Bots tab that's open: data-bots-tab is bots, ai or memory */
+export const botsTabOpen = (page: Page) => page.locator("[data-bots-tab]");
+/** an item in a page's list down the left (SideNav.tsx), by its name */
+export const sideItem = (page: Page, name: string, scope = "") => page.locator(`${scope} .settings-nav .settings-nav-item`.trim()).filter({ hasText: new RegExp(`^\\s*${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\d*\\s*$`) }).first();

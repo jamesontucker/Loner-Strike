@@ -5,7 +5,7 @@
 //   npx playwright test -c tests/global-look.config.ts        (Chromium at 1440 x 900, and WebKit)
 // LS_SHOTS=<folder> also saves the pictures.
 import { expect, test, type Page } from "@playwright/test";
-import { features, open } from "./app-fakes";
+import { features, open, botsTab, botsTabOpen } from "./app-fakes";
 
 const SHOTS = process.env.LS_SHOTS;
 const snap = async (page: Page, name: string) => {
@@ -94,8 +94,8 @@ test.describe("no game installed", () => {
     await expect(page.getByTestId("no-game-help")).toBeVisible();
     await expect(page.getByRole("button", { name: "Start a game" })).toHaveCount(0);
     await snap(page, "no-game-bots");
-    await page.getByRole("tab", { name: /AI & voice/ }).click();
-    await expect(page.getByRole("tab", { name: /AI & voice/ })).toHaveAttribute("aria-selected", "true");
+    await botsTab(page, "AI & voice").click();
+    await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "ai");
     await expect(page.locator("main")).not.toContainText("Something went wrong");
   });
 

@@ -1,13 +1,13 @@
 // The Bots page's tabs, Bots and AI & voice, with every request faked (bots.config.ts).
 // LS_SHOTS=<folder>: also takes a picture of each state.
 import { expect, test, type Page } from "@playwright/test";
-import { ai, AI_ON, ON, open, PLAYING, shot as picture, voice, type Fake } from "./app-fakes";
+import { ai, AI_ON, botsTab, botsTabOpen, ON, open, PLAYING, shot as picture, voice, type Fake } from "./app-fakes";
 
-const tab = (page: Page, name: string) => page.locator(".bots-tabs").getByRole("tab", { name });
+const tab = (page: Page, name: string) => botsTab(page, name);
 const block = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 const shot = (page: Page, name: string) => picture(page, `bots-${name}`);
 /** Where each section and its rows start, to see that nothing moves. */
-const places = (page: Page) => page.locator(".bots-tabs, .talk-block, .talk-block .setting-line, .ai-conv > details, .settings-group, .talk-fold").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+const places = (page: Page) => page.locator(".bots-nav .settings-nav, .talk-block, .talk-block .setting-line, .ai-conv > details, .settings-group, .talk-fold").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
 
 const STATES: [string, Fake, string, string][] = [
   ["not-set-up", {}, "Off", "Off"],
@@ -42,15 +42,15 @@ test("the Bots tab points to AI & voice, with how it's set", async ({ page }) =>
   const talking = block(page, "Talking");
   await expect(talking.locator(".bot-talk button")).toHaveText(["AI & voice", "Voice: on, hold C", "AI Conversation: Full"]);
   await expect(talking).not.toContainText("Typed chat");
-  await expect(page.getByText("What you can tell the bots")).toHaveCount(0);
+  await expect(page.locator(".bots-view").getByText("What you can tell the bots")).toHaveCount(0);
   await talking.getByRole("button", { name: "Voice: on, hold C" }).click();
-  await expect(tab(page, "AI & voice")).toHaveAttribute("aria-selected", "true");
-  // remembered, and the heading and tabs stay where they were
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "ai");
+  // remembered, and the heading and the list stay where they were
   const at = await tab(page, "Bots").boundingBox();
   const side = page.locator("aside");
   await side.getByRole("button", { name: "Quick play", exact: true }).click();
   await side.getByRole("button", { name: "Bots", exact: true }).click();
-  await expect(tab(page, "AI & voice")).toHaveAttribute("aria-selected", "true");
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "ai");
   await tab(page, "Bots").click();
   expect(await tab(page, "Bots").boundingBox()).toEqual(at);
 });
@@ -93,7 +93,7 @@ test("a game not set up, and Linux, still make sense", async ({ page }) => {
   await tab(page, "AI & voice").click();
   await expect(page.getByText("Voice commands from your microphone work in the Windows and Mac apps.")).toBeVisible();
   await expect(page.getByRole("switch", { name: "Use AI Conversation" })).toBeVisible();
-  await expect(page.getByText("How bots respond")).toHaveCount(0);
+  await expect(page.locator(".bots-view").getByText("How bots respond")).toHaveCount(0);
   await shot(page, "linux-no-game");
 });
 
@@ -116,6 +116,8 @@ test("the plan trail is off by default outside Career and Practice, under Bots u
   const posts: [string, Record<string, unknown>][] = [];
   await open(page, { posts });
   const orders = block(page, "Orders & teamwork");
+  // (its rows first: allInnerTexts doesn't wait)
+  await expect(orders.locator(".setting .name", { hasText: "Plan trail" })).toBeVisible();
   const names = await orders.locator(".setting .name").allInnerTexts();
   const plans = names.findIndex((n) => n.includes("Bots use tactics"));
   expect(plans).toBeGreaterThanOrEqual(0);
@@ -142,7 +144,7 @@ test("Try it: kept up while open, stopped when closed and after two minutes hidd
   await page.clock.install();
   const posts: [string, Record<string, unknown>][] = [];
   await open(page, { ai: ai(true, AI_ON("waiting")), posts });
-  await page.locator(".bots-tabs").getByRole("tab", { name: "AI & voice" }).click();
+  await tab(page, "AI & voice").click();
   await page.getByRole("button", { name: "Try it" }).first().click();
   // opened: a start (not a keep-alive), then a keep-alive every 20 s (React's development mode mounts it
   // twice: start, stop, start)
@@ -217,7 +219,7 @@ test.describe("on Linux", () => {
     await page.addInitScript(() => localStorage.setItem("ls.lang", "zh-CN"));
     // (section given: the page's heading is in Chinese, so open() doesn't look for "Bots")
     const { errors } = await open(page, { section: "bots", ai: ai(true, AI_ON("ready")) });
-    await page.locator(".bots-tabs [role=tab]").nth(1).click();
+    await page.locator(".bots-nav .settings-nav-group").nth(1).locator(".settings-nav-item").first().click();
     await expect(page.locator(".sc-langs")).toHaveCount(2);
     await expect(page.locator(".sc-langs").last()).toHaveText("The Linux game can't show Chinese, Japanese or Korean chat.");
     await shot(page, "ai-langs-linux-zh");

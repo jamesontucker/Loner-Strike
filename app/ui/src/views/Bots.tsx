@@ -18,6 +18,7 @@ import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Sav
 import { SmarterChat } from "./SmarterChat";
 import { MemoryLink } from "./botmemory/MemoryLink";
 import { useNav } from "../store";
+import { scrollToPart, SideNav } from "../SideNav";
 // Bots › Memory (what bots remember about you): its own chunk, loaded when the tab opens
 const MemoryTab = lazy(() => import("./botmemory/BotMemory"));
 
@@ -59,6 +60,9 @@ export function Bots({ data, refresh, talkExtra, waiting }: { data: Online | nul
   return <WithSaved title={tr("bots:title")}>{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} talkExtra={talkExtra} />}</WithSaved>;
 }
 
+/** The Bots tab's groups in the list before the page has shown them (its own order) */
+const BOT_NAV = ["style", "talking", "orders", "skill", "hacks", "weapons", "habits"];
+
 function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () => void; waiting?: ReactNode }) {
   const tab = useBotsTab();
   const tabs: [BotsTab, string][] = [["bots", tr("servers:tabs.bots")], ["ai", tr("servers:tabs.aiVoice")], ["memory", tr("botmemory:tab")]];
@@ -69,16 +73,55 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
     useNav.getState().clearFocus();
     setBotsTab("memory", "local");
   }, [focus]);
+  // The list down the left: the Bots tab's setting groups (the ones it shows: a mode's own group is
+  // headed by the mode's name), the AI & voice blocks, Memory. A group or block opens its tab and
+  // scrolls to it.
+  const view = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState<[string, string][] | null>(null);
+  useEffect(() => {
+    const el = view.current;
+    if (!el || tab !== "bots") return;
+    const read = () => {
+      const found = [...el.querySelectorAll<HTMLElement>("section[data-group]")]
+        .filter((g) => BOT_NAV.includes(g.dataset.group!) || g.dataset.group === "mode")
+        .map((g) => [g.dataset.group!, g.querySelector("h3")?.textContent?.trim() ?? ""] as [string, string]);
+      if (found.length) setShown((was) => (JSON.stringify(was) === JSON.stringify(found) ? was : found));
+    };
+    read();
+    const watch = new MutationObserver(read);
+    watch.observe(el, { childList: true, subtree: true });
+    return () => watch.disconnect();
+  }, [tab]);
+  const botGroups: [string, string][] = shown ?? BOT_NAV.map((id) => [id, id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${id}`)]);
+  const aiParts: [string, string][] = [["voice", tr("misc:playVoice.use")], ["chat", tr("bots:smartChat.title")], ["voices", tr("bots:botVoices.title")], ["respond", tr("bots:respond.title")], ["commands", tr("misc:botCommands.title")]];
+  const [part, setPart] = useState("");
+  const first = tab === "bots" ? botGroups[0]?.[0] ?? "" : tab === "ai" ? aiParts[0][0] : "";
+  const at = part && (tab === "bots" ? botGroups.some(([id]) => id === part) : tab === "ai" ? aiParts.some(([id]) => id === part) : false) ? part : first;
+  const pick = (id: string) => {
+    const [t, p = ""] = id.split(":") as [BotsTab, string?];
+    // (another tab's first part: that tab opens at its top, the list where it was)
+    const opensTop = t !== tab && p === (t === "bots" ? botGroups[0]?.[0] : aiParts[0][0]);
+    setBotsTab(t);
+    setPart(p);
+    if (p && !opensTop) scrollToPart(t === "bots" ? `.bots-view section[data-group="${p}"]` : `.bots-view [data-ai="${p}"]`);
+  };
   return (
     <div>
       <SectionHead docs={tab === "bots" ? "bot-settings" : "talking-to-bots"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
-      <div className="chips bots-tabs" role="tablist" aria-label={tr("bots:title")}>
-        {tabs.map(([id, label]) => (
-          <button key={id} type="button" role="tab" className="chip" aria-selected={tab === id} onClick={() => setBotsTab(id)}>
-            {label}
-          </button>
-        ))}
-      </div>
+      <SideNav
+        className="bots-nav"
+        viewClassName="bots-view"
+        viewRef={view}
+        label={tr("bots:title")}
+        current={tab === "memory" ? "memory" : `${tab}:${at}`}
+        onPick={pick}
+        groups={[
+          { id: "bots", label: tabs[0][1], items: botGroups.map(([id, label]) => ({ id: `bots:${id}`, label })) },
+          { id: "ai", label: tabs[1][1], items: aiParts.map(([id, label]) => ({ id: `ai:${id}`, label })) },
+          { id: "memory", items: [{ id: "memory", label: tabs[2][1] }] },
+        ]}
+      >
+      <div data-bots-tab={tab}>
       {tab === "memory" ? (
         <Suspense fallback={<p className="muted" aria-live="polite"><span className="spinner" aria-hidden="true" />{tr("bots:openingMemory")}</p>}>
           <MemoryTab />
@@ -90,18 +133,20 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
               <button type="button" className="link" onClick={openDownloadsPage}>{tr("downloads:linkBots")}</button>
             </p>
           )}
-          <PlayVoice />
+          <div data-ai="voice"><PlayVoice /></div>
           <OrderAsk />
-          <SmarterChat />
-          <BotVoices talk={data ? <Talk data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Talk data={d} refresh={refresh} saved={saved} />}</WithSaved>} />
-          {data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}
-          <BotCommands folded />
+          <div data-ai="chat"><SmarterChat /></div>
+          <div data-ai="voices"><BotVoices talk={data ? <Talk data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Talk data={d} refresh={refresh} saved={saved} />}</WithSaved>} /></div>
+          <div data-ai="respond">{data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}</div>
+          <div data-ai="commands"><BotCommands folded /></div>
         </div>
       ) : data ? (
         <BotsPage data={data} refresh={refresh} own />
       ) : (
         waiting ?? <WithSaved>{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} own />}</WithSaved>
       )}
+      </div>
+      </SideNav>
     </div>
   );
 }

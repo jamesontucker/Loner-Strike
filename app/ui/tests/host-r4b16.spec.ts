@@ -45,17 +45,16 @@ async function app(page: Page) {
   return { errors, posts };
 }
 const side = (page: Page) => page.locator("aside");
-const bar = (page: Page) => page.locator(".sec-bar");
-const tabs = (page: Page) => page.locator(".sec-tabs");
+const tabs = (page: Page) => page.locator(".server-nav .settings-nav");
 async function openServer(page: Page, name: string) {
   const host = side(page).locator(".hub-head", { hasText: "Host" });
   if (!(await side(page).locator(".side-server").first().isVisible().catch(() => false))) await host.click();
   await side(page).locator(".side-server", { hasText: name }).click();
   await expect(page.locator(".server-title")).toContainText(name);
 }
-async function openTab(page: Page, sec: string, tab: string | RegExp) {
-  await bar(page).locator(".sec-btn", { hasText: sec }).click();
-  await tabs(page).getByRole("tab", { name: tab }).click();
+/** a server's tab: an item in its list down the left (the section is its heading) */
+async function openTab(page: Page, _sec: string, tab: string | RegExp) {
+  await tabs(page).getByRole("button", { name: tab }).first().click();
 }
 async function shot(page: Page, name: string) {
   if (!process.env.LS_SHOTS) return;
@@ -122,7 +121,7 @@ test("U-105: chat messages saved every 4 minutes show 4 min picked", async ({ pa
   const { errors } = await app(page);
   await openServer(page, "Dust2 only");
   await openTab(page, "Game", "Rotation & extras");
-  await page.getByRole("tab", { name: "Chat messages" }).click();
+  await tabs(page).locator(".settings-nav-sub", { hasText: "Chat messages" }).click();
   const how = page.getByRole("group", { name: "How often" });
   await how.scrollIntoViewIfNeeded();
   await expect(how.getByRole("button", { name: "4 min" })).toHaveAttribute("aria-pressed", "true");
@@ -179,12 +178,12 @@ test("U-108: a stopped server's Modes tab picks the mode it starts in; Rules and
   const startBox = (await page.locator(".waiting").getByRole("button", { name: "Start the server" }).boundingBox())!;
   expect(startBox.y).toBeGreaterThan(pickBox.y + pickBox.height - 1);
   await shot(page, "stopped-modes");
-  await tabs(page).getByRole("tab", { name: "Rules" }).click();
+  await tabs(page).getByRole("button", { name: "Rules", exact: true }).click();
   await expect(page.locator(".waiting")).toContainText("These settings are read from the running server. Start it to see and change them.");
   await expect(page.locator(".waiting .start-mode-cards")).toHaveCount(0);
-  await tabs(page).getByRole("tab", { name: "Bots" }).click();
+  await tabs(page).getByRole("button", { name: "Bots", exact: true }).click();
   await expect(page.locator(".waiting")).toContainText("It starts with the bots it had last time");
-  await tabs(page).getByRole("tab", { name: "Modes" }).click();
+  await tabs(page).getByRole("button", { name: "Modes", exact: true }).click();
   await page.locator(".waiting").getByRole("button", { name: "Start the server" }).click();
   await expect.poll(() => posts.find(([p]) => p.endsWith("/start"))?.[1]).toEqual({ mode: expect.any(String) });
   expect(errors).toEqual([]);
