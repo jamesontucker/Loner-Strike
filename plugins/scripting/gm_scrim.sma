@@ -69,8 +69,10 @@
 #define TASK_VOTE    7950
 #define TASK_NEXT    7960
 #define TASK_PAUSABLE 7980
-#define OT_MONEY     10000
-#define OT_HALF      3
+// overtime: each block's start money and rounds a half (the Match page: gm_scrim_ot_money, gm_scrim_ot_half;
+// a Career night always plays $10000 and MR3)
+#define OT_MONEY     ot_money()
+#define OT_HALF      ot_half()
 #define MAX_ROSTER   16
 
 enum { PH_NONE, PH_WARMUP, PH_KNIFE, PH_VOTE, PH_LIVE, PH_OVER }
@@ -267,6 +269,7 @@ enum { BUY_FULL, BUY_ECO, BUY_FORCE }
 #define TASK_BOTMONEY 6301
 #define TASK_CALLBUY  6310
 new g_pBotEco, g_pLast, g_SideBuy[3], g_Held[33], g_Cap[33]
+new g_pOtMoney, g_pOtHalf
 // each side's buy this round for Loner-Strike's bot brain (gm_scrim_buy_t / _ct: 0 buy, 1 save, 2 force)
 new g_pBuySide[3]
 new g_PausesLeft[2], bool:g_PausePending, g_PauseTeam = -1, bool:g_Paused, g_PausedAt, g_PauseBy[32]
@@ -315,6 +318,8 @@ public plugin_init()
 	g_pKnife     = register_cvar("gm_scrim_knife", "1")
 	g_pBots      = register_cvar("gm_scrim_bots", "1")
 	g_pBotEco    = register_cvar("gm_scrim_boteco", "1")
+	g_pOtMoney   = register_cvar("gm_scrim_ot_money", "10000")
+	g_pOtHalf    = register_cvar("gm_scrim_ot_half", "3")
 	// (1 on a half's last round or a match point: money won't carry over, so the bots buy what they can and the
 	// brain's books take their "last" plans; the brain reads it since the match keeps mp_maxrounds at 0)
 	g_pLast      = register_cvar("gm_scrim_last", "0")
@@ -691,6 +696,12 @@ set_if(const cvar[], const value[])
 		if (g_HaveSet[i] && equal(OVERRIDE[i], cvar))
 			get_cvar_string(cvar, g_Set[i], charsmax(g_Set[]))
 }
+
+ot_money()
+	return (g_Career || g_Lsc || !g_pOtMoney) ? 10000 : clamp(get_pcvar_num(g_pOtMoney), 800, 16000)
+
+ot_half()
+	return (g_Career || g_Lsc || !g_pOtHalf) ? 3 : clamp(get_pcvar_num(g_pOtHalf), 1, 15)
 
 // Overtime money, put back afterwards
 set_ot_money()

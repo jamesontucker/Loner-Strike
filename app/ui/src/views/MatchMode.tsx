@@ -16,6 +16,9 @@ type Settings = {
   players: number;
   pauses: number;
   pause_seconds: number;
+  ot_money: number;
+  ot_half: number;
+  bot_eco: boolean;
 };
 type Player = { name: string; team: "CT" | "T" | "SPEC"; bot: number; ready: number; captain: number };
 type Status = {
@@ -45,6 +48,8 @@ const MODE = "match";
 const PLAYERS = [2, 4, 6, 8, 10];
 const PAUSES = [0, 1, 2, 3, 4];
 const PAUSE_SECONDS = [30, 60, 90, 120, 180];
+const OT_MONEY = [10000, 16000];
+const OT_HALF = [3, 5];
 const PHASE = (): Record<Status["phase"], string> => ({
   none: tr("match:startingUp"),
   warmup: "Warmup",
@@ -345,6 +350,28 @@ function MatchSettings({ s, save: send, target }: { s: Settings; save: (s: Parti
           pick={(v) => save({ max_rounds: v })}
         />
         <Toggle label={t("overtime")} note={t("settings.overtimeNote")} on={s.overtime} busy={saving("overtime")} set={(v) => save({ overtime: v })} />
+        {s.overtime && (
+          <>
+            <Choice
+              label={t("settings.otLength")}
+              note={t("settings.otLengthNote")}
+              values={OT_HALF}
+              current={s.ot_half ?? 3}
+              busy={saving("ot_half")}
+              show={(v) => t("settings.otMr", { n: v, rounds: v * 2 })}
+              pick={(v) => save({ ot_half: v })}
+            />
+            <Choice
+              label={t("settings.otMoney")}
+              note={t("settings.otMoneyNote")}
+              values={OT_MONEY}
+              current={s.ot_money ?? 10000}
+              busy={saving("ot_money")}
+              show={(v) => `$${fmtNumber(v)}`}
+              pick={(v) => save({ ot_money: v })}
+            />
+          </>
+        )}
         <Toggle label={t("knifeRound")} note={t("settings.knifeNote")} on={s.knife} busy={saving("knife")} set={(v) => save({ knife: v })} />
         <Choice
           label={t("settings.playersToStart")}
@@ -362,6 +389,7 @@ function MatchSettings({ s, save: send, target }: { s: Settings; save: (s: Parti
           busy={saving("bots")}
           set={(v) => save({ bots: v })}
         />
+        {s.bots && <Toggle label={t("settings.botEco")} note={t("settings.botEcoNote")} on={s.bot_eco ?? true} busy={saving("bot_eco")} set={(v) => save({ bot_eco: v })} />}
         <Choice label={t("settings.pauses")} note={t("settings.pausesNote")} values={PAUSES} current={s.pauses} busy={saving("pauses")} show={(v) => (v ? fmtNumber(v) : t("settings.pausesNone"))} pick={(v) => save({ pauses: v })} />
         <Choice
           label={t("settings.pauseLength")}
