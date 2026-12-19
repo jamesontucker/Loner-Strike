@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Hide regression (util agent, bench): plain r10 cut plan groups finished per round (dust2 0.97 -> 0.45, inferno 1.43 -> 1.15). ls-120util adds
+89349784 (bot_ls_hide_repath, default 1 = rated bots only: completion back near r9) and 9c798614 (ls_sites on nuke: upper = A); mirage/inferno
+zones next. **ls-120r10 8f678f01 is superseded:** r10 is remade from r9 240b01ec + ls-120util's final tip when the coordinator sends it; no r10 dll
+before that. util-120 b700f0738 (bot_ls_hide_repath in the MCP brain list) -> 755a813e2.
+
 ## auto-radar-120 e546d14a0 (on 41c96179a) -> 61b646ab6, clean, second install: auto-radar.spec in bots.config (fake suites, Chromium + WebKit), its focused
 tests in the full cargo. After that install the app makes overviews for maps without one (never over an existing one) on install / Play / server
 start and in a startup pass: expect new overviews/*.bmp/.txt and .res lines in the owner's game folder.
