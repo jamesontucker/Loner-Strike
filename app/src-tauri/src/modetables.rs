@@ -350,8 +350,15 @@ fn tables(mode: &str, files: &Files) -> Vec<Table> {
         }
         "zombie" => {
             let t = text(ZP4_ZOMBIES);
+            // (once each: a file ZP 4.3 appended classes to again, before its Windows line ends were read right,
+            // has them twice; ZP uses the first, as amx_get does)
+            let mut seen: Vec<String> = Vec::new();
             let rows = amx_sections(t)
                 .iter()
+                .filter(|(s, _)| !seen.contains(s) && {
+                    seen.push(s.clone());
+                    true
+                })
                 .map(|(s, _)| {
                     let d: Vec<String> = ZP4_ZOMBIE_COLS.iter().map(|c| amx_get(ZP4_ZOMBIES_SHIPPED, s, c.key).unwrap_or_default()).collect();
                     let d: Vec<&str> = d.iter().map(String::as_str).filter(|v| !v.is_empty()).collect();
