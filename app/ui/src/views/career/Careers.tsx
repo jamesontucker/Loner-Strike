@@ -82,7 +82,7 @@ export default function Careers({ list, current, view, open, create, quick, star
               </div>
             )}
             <p className="rooms-dim rooms-small">
-              <Trans t={t} k="rooms.careers.newWords" components={{ 0: <Term k="lo3" />, 1: <Term k="ringer" /> }} />
+              <Trans t={t} k="rooms.careers.newWords" components={{ 0: <Term k="scrim" />, 1: <Term k="open" /> }} />
             </p>
           </div>
           <div className="rooms-first-art" aria-hidden="true">
