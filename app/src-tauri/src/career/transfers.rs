@@ -82,7 +82,14 @@ pub fn after_week(c: &mut Career) -> Option<(String, Value)> {
     if !events::feature(c, "transfers") || !events::on(c, "transfer") {
         return None;
     }
-    // an offer held from last week (a question was already asked then)
+    // an offer held from last week (a question was already asked then); not once the rosters are
+    // locked: it lapses (K-28)
+    if st(c)["held"].as_bool() == Some(true) && locked(c) {
+        st_mut(c)["held"] = json!(false);
+        if let Some(o) = st_mut(c).as_object_mut() {
+            o.remove("offer");
+        }
+    }
     if st(c)["held"].as_bool() == Some(true) {
         if let Some(o) = st(c)["offer"].as_object().cloned() {
             st_mut(c)["held"] = json!(false);
@@ -181,6 +188,10 @@ pub fn answered(c: &mut Career, who: &str, choice: usize) {
         pm.extra.insert("formerly".into(), json!(true));
     }
     super::tryouts::fill_starters(c);
+    // (short of players now: Tryouts open again, as after a kick; K-28)
+    if super::tryouts::signed(c) < super::tryouts::need(c) {
+        super::tryouts::reopen(c);
+    }
     super::rivalry::add(c, &from, 15, "more.rivalry.why.poached");
     let them = c.clan_name(&from);
     super::story::say(c, "#clan", "*", "more.irc.starLeft", json!({"name": p.name, "them": them}), "");
@@ -364,6 +375,31 @@ mod tests {
         assert_eq!(c.player(&star).unwrap().clan, from);
         assert_eq!(c.fund, 40 - PAY + FEE);
         assert!(super::super::rivalry::heat(&c, &from) >= 15);
+    }
+
+    #[test]
+    fn a_star_let_go_reopens_tryouts_and_a_held_offer_lapses_at_the_lock() {
+        // (K-28: three left, no Recruit page, every night refused)
+        let mut c = career();
+        let star = star(&c).unwrap();
+        let mine: Vec<String> = c.players.iter().filter(|p| p.clan == c.clan.id && p.id != star).map(|p| p.id.clone()).collect();
+        // (the bench player gone already: letting the star go leaves the clan short)
+        let bench = c.players.iter().find(|p| p.clan == c.clan.id && p.bench).map(|p| p.id.clone());
+        if let Some(b) = bench {
+            c.player_mut(&b).unwrap().clan = "left".into();
+        }
+        let from = c.others[0].id.clone();
+        st_mut(&mut c)["offer"] = json!({"who": star, "from": from});
+        answered(&mut c, &star, 2);
+        assert!(super::super::tryouts::signed(&c) < super::super::tryouts::NEED, "{mine:?}");
+        assert!(super::super::tryouts::open(&c), "Tryouts open again");
+        // a held offer past the lock goes
+        let mut h = career();
+        st_mut(&mut h)["offer"] = json!({"who": star, "from": from});
+        st_mut(&mut h)["held"] = json!(true);
+        h.week = LOCK_WEEK + 1;
+        assert!(after_week(&mut h).is_none());
+        assert!(st(&h)["offer"].is_null());
     }
 
     #[test]
