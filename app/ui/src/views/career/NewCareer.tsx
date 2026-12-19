@@ -603,6 +603,9 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             <dt>{t("rooms.newc.sumRivals")}</dt><dd>{t("rooms.newc.sumRivalsLine", { name: t(`rivals.${rivals}.name`), lo: rivalRange.lo, hi: rivalRange.hi })}</dd>
             <dt>{t("rooms.newc.sumYou")}</dt><dd>{youLine}</dd>
             <dt>{t("rooms.newc.sumCalls")}</dt><dd>{callsLine}</dd>
+            {/* (the two choices that cost time and CPU; F-25) */}
+            <dt>{t("rooms.newc.sumWorld")}</dt><dd>{t(`morePeople.world.presets.${livingWorld}.name`)}</dd>
+            <dt>{t("rooms.newc.sumSim")}</dt><dd>{t(`league.levels.${sim}.name`)}{sim !== "quick" && ` ${t("rooms.newc.sumSimCpu")}`}</dd>
             <dt>{t("rooms.newc.sumFund")}</dt><dd>{t("rooms.newc.sumFundLine")} <Info text={t("header.fundInfo")} /></dd>
           </dl>
           {pace === "realtime" && <p className="rooms-small rooms-dim">{t("rooms.newc.realNote")}</p>}
