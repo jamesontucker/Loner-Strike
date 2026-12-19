@@ -270,6 +270,9 @@ pub(crate) static PLACING: Mutex<()> = Mutex::new(());
 /// Puts this computer's navs (newer than the server's) into the server's maps folder:
 /// all of them, or just `only`. Nothing there is ever deleted. `quiet`: from a sync,
 /// where a machine that already said it has a newer one isn't asked again.
+/// A map the server doesn't have gets its nav too, on purpose: a nav and its knowledge are small,
+/// and a map copied there later ("Copy to a server", or a rotation's missing maps on Rotation &
+/// extras) finds them already in place (the same file, so mapcopy leaves it) and is bot-ready at once.
 pub fn copy_to_server(e: &Entry, only: Option<&str>, quiet: bool) -> Sent {
     let Some(hl) = local_hl() else { return Sent::default() };
     let local = local_navs(&hl, SystemTime::now());

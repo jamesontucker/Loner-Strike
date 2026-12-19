@@ -45,6 +45,20 @@ pub fn is_stock_file(rel: &str) -> bool {
     !file.contains('/') && STOCK_CS.contains(&stem)
 }
 
+/// Maps that crash the game while they load (CHANGELOG 1.0.0: the components that came with them
+/// now bring others, but a game or server can still have the file). Never offered: hidden from every
+/// list and picker (the plugin's too: hidden_maps.txt, Game::hide_broken), and refused where a map is
+/// started, changed to or put in a rotation. Their files stay.
+pub const BROKEN_MAPS: &[&str] = &["zm_halloween", "kz_urban"];
+
+/// Why a map is never played (BROKEN_MAPS), as a host reads it where they'd pick it.
+pub const BROKEN_MAP: &str = "That map crashes the game while it loads, so Loner-Strike doesn't play it.";
+
+/// Whether a map is one of BROKEN_MAPS.
+pub fn broken(name: &str) -> bool {
+    BROKEN_MAPS.iter().any(|m| m.eq_ignore_ascii_case(name))
+}
+
 /// Starting or changing to a map only Condition Zero has, in Counter-Strike 1.6.
 pub const CZ_ONLY_MAP: &str = "That map is for Condition Zero, so Counter-Strike 1.6 can't load it.";
 
@@ -145,6 +159,9 @@ impl Game {
     /// Why this game can't load `name`: Counter-Strike 1.6 doesn't look in Condition Zero's
     /// maps folder (Condition Zero does look in 1.6's, so the other way round loads).
     pub fn cant_load(&self, name: &str) -> Option<&'static str> {
+        if broken(name) {
+            return Some(BROKEN_MAP);
+        }
         if self.is_czero() || find_in(&self.dir.join("maps"), name, &[".bsp"]).is_some() {
             return None;
         }
@@ -174,7 +191,10 @@ impl Game {
             .map(|mut m| {
                 let k = m["name"].as_str().unwrap_or("").to_lowercase();
                 m["fav"] = json!(fav.contains(&k));
-                m["hidden"] = json!(hidden.contains(&k));
+                m["hidden"] = json!(hidden.contains(&k) || broken(&k));
+                if broken(&k) {
+                    m["broken"] = json!(BROKEN_MAP);
+                }
                 m["recent"] = json!(recent.iter().position(|r| *r == k).map(|i| i as i64).unwrap_or(-1));
                 m
             })
@@ -219,6 +239,18 @@ impl Game {
         let text: String = items.iter().map(|m| format!("{m}\n")).collect();
         let bytes: Vec<u8> = text.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect();
         crate::remote::put_game_file(self, &rel, &bytes)
+    }
+
+    /// A game or server on this computer with a BROKEN_MAPS map in its folder gets it in its hidden
+    /// list (hidden_maps.txt), so the plugin never offers it either (its menu, votes, a mode's own
+    /// pick). Before a start. The names it added; a server on another machine is left as it is.
+    pub fn hide_broken(&self) -> Vec<String> {
+        if self.remote.is_some() {
+            return Vec::new();
+        }
+        let have: Vec<String> = BROKEN_MAPS.iter().filter(|m| self.game_dirs().iter().any(|g| find_in(&g.join("maps"), m, &[".bsp"]).is_some())).map(|m| m.to_string()).collect();
+        let hidden: Vec<String> = self.read_list("hidden").iter().map(|m| m.to_lowercase()).collect();
+        have.into_iter().filter(|m| !hidden.contains(m) && self.set_flag("hidden", m, true).is_ok()).collect()
     }
 
     /// The map list, from the disk only: no network (pictures GameBanana might have
@@ -647,6 +679,36 @@ mod tests {
         assert!(get(&maps, "de_dust2_cz").get("other").is_none());
         assert!(get(&maps, "de_both").get("other").is_none());
         assert_eq!(cz.cant_load("fy_pool"), None, "Condition Zero loads 1.6's maps too");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// zm_halloween crashes the game while it loads: still on disk (its files stay), but hidden in
+    /// the list with why, refused as a map to start or change to, and put in the plugin's hidden list.
+    #[test]
+    fn broken_maps_are_never_offered() {
+        let root = sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "broken-").unwrap();
+        let hl = root.join("Half-Life");
+        let app = root.join("app");
+        std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
+        std::fs::create_dir_all(app.join("cache/gbshots")).unwrap();
+        std::fs::write(hl.join("cstrike/maps/zm_halloween.bsp"), b"").unwrap();
+        std::fs::write(hl.join("cstrike/maps/zm_deko2.bsp"), b"").unwrap();
+        let g = Game::with_app_dir(&hl, "cstrike", &app);
+        let maps = g.maps(true);
+        let get = |n: &str| maps.iter().find(|m| m["name"] == n).cloned().unwrap();
+        assert_eq!((get("zm_halloween")["hidden"].clone(), get("zm_halloween")["broken"].clone()), (json!(true), json!(BROKEN_MAP)));
+        assert_eq!(get("zm_deko2")["hidden"], false);
+        assert!(get("zm_deko2").get("broken").is_none());
+        assert_eq!(g.cant_load("ZM_Halloween"), Some(BROKEN_MAP));
+        assert_eq!(g.cant_load("zm_deko2"), None);
+        // the plugin's list: added once, the player's own hidden maps kept, the file untouched
+        g.set_flag("hidden", "de_mine", true).unwrap();
+        assert_eq!(g.hide_broken(), ["zm_halloween"]);
+        assert!(g.hide_broken().is_empty(), "once");
+        let mut list = g.read_list("hidden");
+        list.sort();
+        assert_eq!(list, ["de_mine", "zm_halloween"]);
+        assert!(hl.join("cstrike/maps/zm_halloween.bsp").is_file());
         let _ = std::fs::remove_dir_all(&root);
     }
 

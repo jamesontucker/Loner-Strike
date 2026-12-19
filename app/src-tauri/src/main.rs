@@ -216,6 +216,8 @@ fn main() {
             // model downloads a feature wants that didn't finish: started again while the app is open (downloads.rs)
             downloads::watch(features::restart);
             notify::watch(app.handle().clone(), state.clone());
+            // a mode switched in game on a server here: its rotation's maps it lacks, from your game (mapcopy.rs)
+            mapcopy::watch_modes(state.clone());
             // Career's notifications, and the tray icon while a Real time career wants it
             careernotify::watch(app.handle().clone());
             tray::start(app.handle().clone());

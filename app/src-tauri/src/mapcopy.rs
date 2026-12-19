@@ -410,6 +410,9 @@ pub fn plan(f: &Finder, hl: &Path, map: &str, t: &Target) -> Result<Plan, Skip> 
 /// (maps/<map>.*: the .bsp, the bots' .nav, .lsv and .lsh hints, its .res and .txt) go in over the server's
 /// older ones (Parity A: "Teach bots and send to my servers" after a compile). Nothing else is.
 pub fn plan_with(f: &Finder, hl: &Path, map: &str, t: &Target, replace: bool) -> Result<Plan, Skip> {
+    if crate::maps::broken(map) {
+        return Err(Skip::Why("it crashes the game while it loads".into()));
+    }
     let m = find_local(f, hl, map, &t.game).ok_or_else(|| Skip::Why("it isn't in your game any more".into()))?;
     if bsp_version(&m.bsp) != Some(BSP_VERSION) {
         return Err(Skip::Why("its map file isn't one Counter-Strike servers can load".into()));
@@ -692,6 +695,12 @@ pub fn start(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: Vec
 
 /// `start`, with `update`: maps whose own files replace older copies this app put on the servers.
 pub fn start_with(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: Vec<String>, update: Vec<String>) -> Result<String, String> {
+    start_titled(hl, local, maps, ids, update, None)
+}
+
+/// `start_with`, saying what the copy is for: `title` ("Copying 4 maps for Zombie Escape") is its
+/// label while it runs, and the job goes with its one server (so that server's page shows it).
+fn start_titled(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: Vec<String>, update: Vec<String>, title: Option<String>) -> Result<String, String> {
     let mut seen = HashSet::new();
     let maps: Vec<String> = maps.into_iter().filter(|m| servers::safe_map(m) && seen.insert(m.to_lowercase())).take(MAX_MAPS).collect();
     if maps.is_empty() {
@@ -705,12 +714,13 @@ pub fn start_with(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids
     let steps: Vec<setup::Step> = list
         .iter()
         .enumerate()
-        .map(|(i, e)| setup::server_step(&e.game, &format!("copy-{i}"), format!("Copying maps to {}", e.name), n as f64 + if e.remote.is_some() { (n as f64 / 4.0).max(2.0) } else { 0.0 }))
+        .map(|(i, e)| setup::server_step(&e.game, &format!("copy-{i}"), title.clone().unwrap_or_else(|| format!("Copying maps to {}", e.name)), n as f64 + if e.remote.is_some() { (n as f64 / 4.0).max(2.0) } else { 0.0 }))
         .collect();
+    let server = (title.is_some() && list.len() == 1).then(|| list[0].id.clone());
     STOP.store(false, Ordering::SeqCst);
     *RESULT.lock().unwrap_or_else(|e| e.into_inner()) = None;
     let count = list.len();
-    setup::start_job(JOB_KIND, steps, move |job| {
+    setup::start_job_for(JOB_KIND, server.as_deref(), steps, move |job| {
         let mut out = Outcome::default();
         let mut fresh = -(sys::now() * 1000.0) as i64;
         for (i, e) in list.iter().enumerate() {
@@ -742,7 +752,10 @@ pub fn start_with(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids
                         out.stopped = true;
                         break;
                     }
-                    job.relabel(&id, format!("Copying {m} to {} ({} of {n})", e.name, k + 1));
+                    // (a titled copy keeps its title: "Copying 4 maps for Zombie Escape")
+                    if title.is_none() {
+                        job.relabel(&id, format!("Copying {m} to {} ({} of {n})", e.name, k + 1));
+                    }
                     job.fraction(k as f64 / weight);
                     any |= copy_one(&finder, &hl, m, &t, &store, &local, &mut fresh, &mut out, &update);
                 }
@@ -810,9 +823,7 @@ pub fn upload_progress(sent: u64, total: u64, secs: f64) -> (String, Value) {
 /// Your game's maps a server doesn't have, with the files each would bring (for the
 /// size: a texture file two maps share counts once, so the page adds them up itself).
 fn local_for_server(local: &crate::game::Game, e: &Entry) -> Value {
-    let server_maps: HashSet<String> = servers::game_for(&e.id, || None)
-        .map(|g| g.own_maps(false).iter().filter_map(|m| m["name"].as_str().map(|n| n.to_lowercase())).collect())
-        .unwrap_or_default();
+    let server_maps = server_maps(e);
     let t = Target::of(e);
     let f = Finder::default();
     let mut out = Vec::new();
@@ -852,6 +863,170 @@ fn servers_for_map(local: &crate::game::Game, map: &str) -> Value {
         })
         .collect();
     json!({"servers": list})
+}
+
+/// The GameBanana page of each map Loner-Strike's catalog gets from there (map, lower case -> mod
+/// id): the fun and popular maps (funmaps.json) and the maps each mode comes with (its "maps").
+pub fn gamebanana_pages(lists: &[Value]) -> HashMap<String, i64> {
+    let mut out = HashMap::new();
+    for l in lists {
+        for entry in l["maps"].as_array().into_iter().flatten() {
+            let Some(id) = entry["mod"].as_i64().filter(|n| *n > 0) else { continue };
+            for m in entry["maps"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+                out.entry(m.to_lowercase()).or_insert(id);
+            }
+        }
+    }
+    out
+}
+
+/// The maps of a rotation (a mode's own list, or one set on Rotation & extras) that the server
+/// doesn't have, each with how to get it: `copy` when this computer's game has it (it goes the
+/// way "Copy to a server" sends it: plan and apply, with its files and its record), else `mod`,
+/// its GameBanana page where the catalog knows it. `hl`: this computer's game, if it has one.
+/// A setup dedicated server gets no maps by itself (setup's core-funmaps skips it), so this is
+/// how its owner finds out a mode's rotation is shorter there.
+pub fn missing_from_rotation(f: &Finder, hl: Option<&Path>, t: &Target, listed: &[String], server_has: &HashSet<String>, pages: &HashMap<String, i64>) -> Vec<Value> {
+    let mut seen = HashSet::new();
+    let mut out = Vec::new();
+    for name in listed {
+        let low = name.to_lowercase();
+        // every server has CS 1.6's own maps; one that crashes the game while it loads is never played
+        if !servers::safe_map(name) || server_has.contains(&low) || crate::maps::STOCK_CS.contains(&low.as_str()) || crate::maps::broken(name) || !seen.insert(low.clone()) {
+            continue;
+        }
+        let page = pages.get(&low).copied();
+        let Some(hl) = hl.filter(|hl| find_local(f, hl, name, &t.game).is_some()) else {
+            out.push(json!({"name": name, "copy": false, "mod": page}));
+            continue;
+        };
+        match plan(f, hl, name, t) {
+            Ok(p) => out.push(json!({"name": p.map, "copy": true, "czOnly": p.cz_only, "mod": page})),
+            // (in a folder the server falls back on: it has it after all)
+            Err(Skip::There) => {}
+            Err(Skip::Why(why)) => out.push(json!({"name": name, "copy": false, "why": why, "mod": page})),
+        }
+    }
+    out
+}
+
+/// After the host turns a mode on for a server (gm_mode from the app) or saves one of its
+/// rotations: a server on this computer gets that rotation's maps it lacks and this computer's game
+/// has, copied in the background the way "Copy to a server" does (start_titled: plan and apply,
+/// each map recorded, so Remove takes it off). The job, the maps and its label, or None: nothing
+/// to copy, no game here, a job already running, or a server on another machine (nothing goes up
+/// to a machine by itself: its Rotation & extras lists the maps with Copy them).
+/// Only the rotation the host chose: setup still gives a dedicated server none of the fun maps.
+pub fn after_rotation_choice(g: &crate::game::Game, mode: &str, local: Option<&crate::game::Game>) -> Option<Value> {
+    if !g.dedicated {
+        return None;
+    }
+    let e = servers::load().into_iter().find(|e| e.ready && e.dir.join(&e.game) == g.dir)?;
+    let local = local?;
+    let listed = crate::extras::rotation_in_use(g, mode);
+    let title = |n: usize| {
+        let what = if mode.is_empty() { "the main rotation".to_string() } else { crate::extras::mode_name(g, mode) };
+        format!("Copying {} for {what}", plural(n, "map", "maps"))
+    };
+    let pages = HashMap::new();
+    rotation_copy(&e, Some(local.hl.as_path()), &listed, &server_maps(&e), &pages, &title, &|maps, label| {
+        start_titled(local.hl.clone(), local.store.records(), maps, vec![e.id.clone()], Vec::new(), Some(label))
+    })
+}
+
+/// The mode each server on this computer was last seen playing (by id), for watch_modes
+static SEEN_MODES: Mutex<Option<HashMap<String, String>>> = Mutex::new(None);
+/// The app (for the player's own game), once watch_modes is on
+static APP: std::sync::OnceLock<Shared> = std::sync::OnceLock::new();
+
+/// A server's status (Game::state, from its status.json): the mode it switched to since it was last
+/// seen, or None. The first sight only notes the mode (the app opened, or the server started: no
+/// switch seen), and so does a status that doesn't answer; the same mode again is no switch.
+pub fn switched_mode(seen: &mut HashMap<String, String>, id: &str, status: &Value) -> Option<String> {
+    if status["online"] != json!(true) {
+        return None;
+    }
+    let mode = status["state"]["mode"].as_str().filter(|m| !m.is_empty())?;
+    match seen.insert(id.to_string(), mode.to_string()) {
+        Some(old) if old != mode => Some(mode.to_string()),
+        _ => None,
+    }
+}
+
+/// Notes the mode a server plays now (a switch the app made itself, so the watch doesn't take it
+/// for one made in game).
+pub fn note_mode(id: &str, mode: &str) {
+    SEEN_MODES.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(id.to_string(), mode.to_string());
+}
+
+/// A mode switched in game (the Game Mode Menu, a vote) on a server on this computer gets the same
+/// copy as one the app switches (after_rotation_choice): each running server's status is looked at
+/// every 10 seconds, and a switch starts the copy once. Servers on other machines are left alone
+/// (their Rotation & extras lists the maps, with Copy them).
+pub fn watch_modes(st: Shared) {
+    if APP.set(st).is_err() {
+        return;
+    }
+    std::thread::spawn(|| loop {
+        std::thread::sleep(std::time::Duration::from_secs(10));
+        for e in servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && servers::running(&e.id)) {
+            let Some(g) = servers::game_for(&e.id, || None) else { continue };
+            let status = g.state();
+            let switched = switched_mode(SEEN_MODES.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new), &e.id, &status);
+            if let Some(mode) = switched {
+                if let Some(c) = mode_turned_on(&g, &mode) {
+                    eprintln!("map copy: {} switched to {mode} in game: {}", e.name, c["label"].as_str().unwrap_or_default());
+                }
+            }
+        }
+    });
+}
+
+/// after_rotation_choice for a mode turned on outside a request (a server started in a mode, a
+/// switch made in game): the player's own game from the app.
+pub fn mode_turned_on(g: &crate::game::Game, mode: &str) -> Option<Value> {
+    let local = APP.get()?.local_game();
+    after_rotation_choice(g, mode, local.as_deref())
+}
+
+/// after_rotation_choice's choice, with `start` starting the copy (maps, label -> job id).
+pub fn rotation_copy(
+    e: &Entry,
+    hl: Option<&Path>,
+    listed: &[String],
+    server_has: &HashSet<String>,
+    pages: &HashMap<String, i64>,
+    title: &dyn Fn(usize) -> String,
+    start: &dyn Fn(Vec<String>, String) -> Result<String, String>,
+) -> Option<Value> {
+    if e.remote.is_some() {
+        return None;
+    }
+    let missing = missing_from_rotation(&Finder::default(), hl, &Target::of(e), listed, server_has, pages);
+    let maps: Vec<String> = missing.iter().filter(|m| m["copy"] == true).filter_map(|m| m["name"].as_str().map(String::from)).collect();
+    if maps.is_empty() {
+        return None;
+    }
+    let label = title(maps.len());
+    let job = start(maps.clone(), label.clone()).ok()?;
+    Some(json!({"job": job, "maps": maps, "label": label}))
+}
+
+/// What the server calls its own maps, lower case.
+fn server_maps(e: &Entry) -> HashSet<String> {
+    servers::game_for(&e.id, || None)
+        .map(|g| g.own_maps(false).iter().filter_map(|m| m["name"].as_str().map(|n| n.to_lowercase())).collect())
+        .unwrap_or_default()
+}
+
+/// The catalog's map lists, for their GameBanana pages (none when the app's files can't be read).
+fn catalog_lists(res: Option<PathBuf>) -> Vec<Value> {
+    let Some(res) = res else { return Vec::new() };
+    let mut lists = crate::setup::components::load_catalog(&res).unwrap_or_default();
+    if let Some(fun) = std::fs::read_to_string(res.join("catalog").join("funmaps.json")).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()) {
+        lists.insert(0, fun);
+    }
+    lists
 }
 
 // ---- API (the app window only) ------------------------------------------------------------
@@ -928,6 +1103,24 @@ async fn api_servers(State(st): State<Shared>, Query(q): Query<HashMap<String, S
     answer(r)
 }
 
+/// A rotation's maps the server doesn't have (missing_from_rotation): `server`, and `maps`, the
+/// rotation's maps it lacks as the page sees them, comma separated.
+async fn api_missing(State(st): State<Shared>, Query(q): Query<HashMap<String, String>>) -> (StatusCode, Json<Value>) {
+    let id = q.get("server").cloned().unwrap_or_default();
+    let listed: Vec<String> = q.get("maps").map(|m| m.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).take(MAX_MAPS).collect()).unwrap_or_default();
+    let hl = st.local_game().map(|g| g.hl.clone());
+    let res = crate::setup_api::resources_for(&st).ok();
+    let r = tokio::task::spawn_blocking(move || {
+        let e = servers::get(&id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en())?;
+        let pages = gamebanana_pages(&catalog_lists(res));
+        let missing = missing_from_rotation(&Finder::default(), hl.as_deref(), &Target::of(&e), &listed, &server_maps(&e), &pages);
+        Ok(json!({"missing": missing, "game": e.game, "local": hl.is_some()}))
+    })
+    .await
+    .unwrap_or_else(|_| Err(INTERNAL.into()));
+    answer(r)
+}
+
 /// The app window's listener only (merged with the other computer-only routes).
 pub fn local_routes() -> Router<Shared> {
     Router::new()
@@ -935,6 +1128,7 @@ pub fn local_routes() -> Router<Shared> {
         .route("/api/mapcopy/stop", post(api_stop))
         .route("/api/mapcopy/local", route_get(api_local))
         .route("/api/mapcopy/servers", route_get(api_servers))
+        .route("/api/mapcopy/missing", route_get(api_missing))
 }
 
 #[cfg(test)]
@@ -1191,6 +1385,132 @@ mod tests {
         store.uninstall_section("maps", 77).unwrap();
         assert!(!srv.join("cstrike/maps/de_czonly.bsp").exists() && !srv.join("cstrike/cz_special.wad").exists());
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// The catalog's GameBanana pages, by map: funmaps.json's and a mode's own maps ("files"
+    /// entries, which name no map, add nothing).
+    #[test]
+    fn gamebanana_pages_by_map() {
+        let fun = json!({"maps": [
+            {"mod": 98191, "file": 292479, "maps": ["ze_jurassicpark4"]},
+            {"mod": 98366, "file": 294573, "maps": [], "files": ["sound/rescate_jairo.wav"], "for": "ze_jurassicpark4"},
+            {"mod": 98226, "file": 301904, "maps": ["ZE_Mario_Tower_LG"]},
+        ]});
+        let zp5 = json!({"id": "mode-zp5", "maps": [{"mod": 88934, "file": 321121, "maps": ["zm_silent_hill"]}, {"mod": 0, "maps": ["zm_nothing"]}]});
+        let pages = gamebanana_pages(&[fun, zp5, json!({"id": "foundation"})]);
+        assert_eq!(pages.get("ze_jurassicpark4"), Some(&98191), "its map's page, not the one its sounds come from");
+        assert_eq!(pages.get("ze_mario_tower_lg"), Some(&98226));
+        assert_eq!(pages.get("zm_silent_hill"), Some(&88934));
+        assert_eq!(pages.len(), 3);
+    }
+
+    /// A mode's rotation on a dedicated server set up by the app (which gets no maps by itself):
+    /// what it lacks, which of those this computer's game can copy over, and how to get the rest.
+    /// The copy goes the way "Copy to a server" does: the .res's sounds come too, a nav the nav
+    /// sync already put there stays (the same file), and the map is recorded, so Remove works.
+    #[test]
+    fn rotation_maps_the_server_lacks() {
+        let root = temp("mapcopy-rotation-");
+        let hl = root.join("hl");
+        let map = bsp("{ \"classname\" \"worldspawn\" }");
+        put(&hl, "cstrike/maps/ze_jurassicpark4.bsp", &map);
+        put(&hl, "cstrike/maps/ze_jurassicpark4.res", b"sound/rescate_jairo.wav\nsound/bigexplosion_jairo.wav\n");
+        put(&hl, "cstrike/maps/ze_jurassicpark4.nav", &nav(map.len() as u32));
+        put(&hl, "cstrike/sound/rescate_jairo.wav", b"RIFF ride");
+        put(&hl, "cstrike/sound/bigexplosion_jairo.wav", b"RIFF boom");
+        put(&hl, "cstrike/maps/ze_glacial_facility_dp.bsp", &map);
+        let srv = root.join("srv");
+        // the nav sync's work: navs for maps the server doesn't have
+        put(&srv, "cstrike/maps/ze_jurassicpark4.nav", &nav(map.len() as u32));
+        put(&srv, "cstrike/maps/ze_mario_tower_lg.nav", &nav(1));
+        let t = Target { name: "Tester".into(), game: "cstrike".into(), dir: srv.clone(), machine: None };
+        put(&hl, "cstrike/maps/zm_halloween.bsp", &map);
+        let listed: Vec<String> = ["ze_glacial_facility_dp", "ze_jurassicpark4", "ze_mario_tower_lg", "de_dust2", "ze_dustwood_lb", "ZE_JURASSICPARK4", "bad name;", "zm_halloween"].iter().map(|s| s.to_string()).collect();
+        let has: HashSet<String> = ["ze_glacial_facility_dp".to_string()].into();
+        let pages: HashMap<String, i64> = [("ze_jurassicpark4".to_string(), 98191), ("ze_mario_tower_lg".to_string(), 98226)].into();
+        let f = Finder::default();
+        let missing = missing_from_rotation(&f, Some(&hl), &t, &listed, &has, &pages);
+        assert_eq!(
+            missing,
+            vec![
+                json!({"name": "ze_jurassicpark4", "copy": true, "czOnly": false, "mod": 98191}),
+                json!({"name": "ze_mario_tower_lg", "copy": false, "mod": 98226}),
+                json!({"name": "ze_dustwood_lb", "copy": false, "mod": null}),
+            ],
+            "the server's own and CS 1.6's maps aren't listed, nor a name twice, nor one that crashes while it loads"
+        );
+        assert!(matches!(plan(&f, &hl, "zm_halloween", &t), Err(Skip::Why(_))), "never copied");
+        // with no game on this computer, nothing can be copied
+        let none = missing_from_rotation(&f, None, &t, &listed, &has, &pages);
+        assert!(none.iter().all(|m| m["copy"] == false) && none.len() == 3, "{none:?}");
+
+        // the copy: the map, its .res and the sounds it lists; the nav is the one already there
+        let p = plan(&f, &hl, "ze_jurassicpark4", &t).unwrap();
+        let copy: Vec<&str> = p.copy.iter().map(|(r, _)| r.as_str()).collect();
+        for want in ["maps/ze_jurassicpark4.bsp", "maps/ze_jurassicpark4.res", "sound/rescate_jairo.wav", "sound/bigexplosion_jairo.wav"] {
+            assert!(copy.contains(&want), "{want} in {copy:?}");
+        }
+        assert_eq!(p.same, ["maps/ze_jurassicpark4.nav"]);
+        let store = MapStore::new_server(&srv, &srv.join("cstrike"), &root.join("app"), Arc::new(Mutex::new(None)));
+        let (mut out, mut fresh) = (Outcome::default(), -1000);
+        assert!(copy_one(&Finder::default(), &hl, "ze_jurassicpark4", &t, &store, &Map::new(), &mut fresh, &mut out, &[]));
+        assert!(srv.join("cstrike/sound/rescate_jairo.wav").is_file() && srv.join("cstrike/maps/ze_jurassicpark4.bsp").is_file());
+        assert!(store.records().values().any(|r| r["maps"].as_array().is_some_and(|m| m.iter().any(|m| m == "ze_jurassicpark4"))), "recorded, so Remove takes it off");
+        // now there: no longer missing
+        let has: HashSet<String> = ["ze_glacial_facility_dp".to_string(), "ze_jurassicpark4".to_string()].into();
+        let missing = missing_from_rotation(&Finder::default(), Some(&hl), &t, &listed, &has, &pages);
+        assert!(!missing.iter().any(|m| m["name"] == "ze_jurassicpark4"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Turning a mode on (or saving a rotation) starts the copy for a server on this computer,
+    /// labeled for the mode; one on another machine gets nothing by itself (its page offers it).
+    #[test]
+    fn a_chosen_rotation_copies_to_a_server_here_only() {
+        let root = temp("mapcopy-auto-");
+        let hl = root.join("hl");
+        let map = bsp("{ \"classname\" \"worldspawn\" }");
+        put(&hl, "cstrike/maps/ze_jurassicpark4.bsp", &map);
+        put(&hl, "cstrike/maps/ze_glacial_facility_dp.bsp", &map);
+        let srv = root.join("srv");
+        std::fs::create_dir_all(srv.join("cstrike/maps")).unwrap();
+        let here: Entry = serde_json::from_value(json!({"id": "t", "name": "Tester", "game": "cstrike", "port": 27016, "dir": srv, "kind": "windows", "bottle": null, "ready": true})).unwrap();
+        let mut away = here.clone();
+        away.remote = Some(serde_json::from_value(json!({"host": "203.0.113.7", "key": "/k"})).unwrap());
+        let listed: Vec<String> = ["ze_glacial_facility_dp", "ze_jurassicpark4", "ze_dustwood_lb"].iter().map(|s| s.to_string()).collect();
+        let has: HashSet<String> = ["ze_glacial_facility_dp".to_string()].into();
+        let title = |n: usize| format!("Copying {} for Zombie Escape", plural(n, "map", "maps"));
+        let asked: RefCell<Vec<(Vec<String>, String)>> = RefCell::new(Vec::new());
+        let start = |maps: Vec<String>, label: String| {
+            asked.borrow_mut().push((maps, label));
+            Ok("job-1".to_string())
+        };
+        let got = rotation_copy(&here, Some(&hl), &listed, &has, &HashMap::new(), &title, &start).unwrap();
+        assert_eq!(got, json!({"job": "job-1", "maps": ["ze_jurassicpark4"], "label": "Copying 1 map for Zombie Escape"}));
+        assert_eq!(asked.borrow().as_slice(), [(vec!["ze_jurassicpark4".to_string()], "Copying 1 map for Zombie Escape".to_string())]);
+        // on another machine: offered, never started by itself
+        assert_eq!(rotation_copy(&away, Some(&hl), &listed, &has, &HashMap::new(), &title, &start), None);
+        // nothing this computer has: nothing to start
+        assert_eq!(rotation_copy(&here, None, &listed, &has, &HashMap::new(), &title, &start), None);
+        // a job already running: no copy (the page still lists the maps, with Copy them)
+        assert_eq!(rotation_copy(&here, Some(&hl), &listed, &has, &HashMap::new(), &title, &|_, _| Err("busy".into())), None);
+        assert_eq!(asked.borrow().len(), 1);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A mode switched in game shows in the server's status: the copy starts once for it, not on
+    /// every status poll, and not for the first status seen or one that doesn't answer.
+    #[test]
+    fn a_mode_switched_in_game_starts_the_copy_once() {
+        let st = |mode: &str| json!({"online": true, "state": {"mode": mode, "map": "de_dust2"}});
+        let mut seen = HashMap::new();
+        let polls = [st("classic"), st("classic"), json!({"online": false}), st("ze"), st("ze"), st("ze"), json!({"online": true, "state": {"mode": ""}}), st("ze"), st("classic")];
+        let starts: Vec<Option<String>> = polls.iter().map(|p| switched_mode(&mut seen, "t", p)).collect();
+        assert_eq!(starts, [None, None, None, Some("ze".to_string()), None, None, None, None, Some("classic".to_string())]);
+        // each server on its own; a switch the app made itself is noted, so it isn't one again
+        assert_eq!(switched_mode(&mut seen, "other", &st("ze")), None, "first sight");
+        seen.insert("t".into(), "zp5".into());
+        assert_eq!(switched_mode(&mut seen, "t", &st("zp5")), None);
     }
 
     #[test]

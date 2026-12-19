@@ -3659,6 +3659,13 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
     // a server made before 1.0 has no panel_rcon.ini: the plugin reads it as the map loads,
     // so it's there before the start, never written later under a running server (QA4-F F5)
     ensure_panel_rcon(&e);
+    // maps that crash the game while they load: in its hidden list, so the plugin never offers them
+    if let Some(g) = game_for(&e.id, || None) {
+        let hid = g.hide_broken();
+        if !hid.is_empty() {
+            eprintln!("{}: hid {} (crashes the game while it loads)", e.name, hid.join(", "));
+        }
+    }
     if let Some(other) = load().iter().find(|o| o.id != e.id && o.port == e.port && with_runs(|r| r.procs.contains_key(&o.id))) {
         return Err(format!("\"{}\" is using port {} already. Stop it first, or change this server's port.", other.name, e.port));
     }
@@ -3864,6 +3871,10 @@ fn start_in_mode(id: &str, mode: &str) {
                     eprintln!("server {id}: couldn't switch to {mode} after starting: {e:?}");
                 }
             }
+            // started in a mode the host picked: its rotation's maps the server lacks come from
+            // your game (mapcopy::after_rotation_choice; a server on this computer only)
+            crate::mapcopy::note_mode(&id, &mode);
+            let _ = crate::mapcopy::mode_turned_on(&g, &mode);
             return;
         }
     });

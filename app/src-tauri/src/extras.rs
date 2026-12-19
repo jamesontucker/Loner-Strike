@@ -413,6 +413,9 @@ pub fn check_rotation(maps: &[String], installed: &BTreeMap<String, String>, mai
         let Some(name) = installed.get(&m.to_lowercase()) else {
             return Err(format!("{m} isn't installed."));
         };
+        if crate::maps::broken(m) {
+            return Err(format!("{m} crashes the game while it loads. Take it out of the list."));
+        }
         if !seen.insert(m.to_lowercase()) {
             return Err(format!("{m} is in the list twice."));
         }
@@ -476,6 +479,29 @@ pub fn parse_modes(text: &str) -> Vec<(String, String)> {
             valid_mode(id).then(|| (id.to_string(), name.to_string()))
         })
         .collect()
+}
+
+/// The maps a mode plays on a game (`mode` "": the main rotation, its map cycle): its own list
+/// (set here, rotation_<mode>.txt), else the list the mode comes with (configs/gamemodes/maps/
+/// <mode>.txt), else none (the mode picks maps that suit it, or uses the main rotation).
+pub(crate) fn rotation_in_use(g: &Game, mode: &str) -> Vec<String> {
+    let read = |p: PathBuf| parse_cycle(&crate::sys::read_latin1(&p).unwrap_or_default());
+    if mode.is_empty() {
+        return read(rotation_path(g, ""));
+    }
+    if !valid_mode(mode) {
+        return Vec::new();
+    }
+    let own = read(rotation_path(g, mode));
+    if !own.is_empty() {
+        return own;
+    }
+    read(g.dir.join("addons/amxmodx/configs/gamemodes/maps").join(format!("{mode}.txt")))
+}
+
+/// A mode's name as the game lists it (its id when it isn't listed).
+pub(crate) fn mode_name(g: &Game, mode: &str) -> String {
+    modes(g).into_iter().find(|(id, _)| id == mode).map(|(_, n)| n).unwrap_or_else(|| mode.to_string())
 }
 
 fn modes(g: &Game) -> Vec<(String, String)> {
@@ -802,6 +828,7 @@ async fn api_rotation(State(st): State<Shared>, headers: HeaderMap, helper: Opti
     if !mode.is_empty() && !valid_mode(&mode) {
         return bad(crate::i18n::Msg::new("extras.unknownGameMode", "Unknown game mode.").en());
     }
+    let local = st.local_game();
     answer(
         with_game(&st, move |g| {
             if !mode.is_empty() && !modes(g).iter().any(|(id, _)| *id == mode) {
@@ -815,7 +842,10 @@ async fn api_rotation(State(st): State<Shared>, headers: HeaderMap, helper: Opti
                 write_rotation(&rotation_path(g, &mode), &g.data, &maps, false)?;
             }
             reload(g);
-            Ok(for_helper(listing(g), helper))
+            let mut v = for_helper(listing(g), helper);
+            // a server on this computer gets the maps the rotation names that it lacks and your game has
+            v["copying"] = crate::mapcopy::after_rotation_choice(g, &mode, local.as_deref()).unwrap_or(Value::Null);
+            Ok(v)
         })
         .await,
     )
@@ -1014,6 +1044,9 @@ mod tests {
         assert!(check_rotation(&v(&["../x"]), &installed, true).is_err());
         assert!(check_rotation(&[], &installed, true).is_err(), "the main rotation can't be empty");
         assert!(check_rotation(&[], &installed, false).is_ok(), "a mode's can: it then uses the main one");
+        let mut with_broken = installed.clone();
+        with_broken.insert("zm_halloween".into(), "zm_halloween".into());
+        assert_eq!(check_rotation(&v(&["de_dust2", "ZM_Halloween"]), &with_broken, false).unwrap_err(), "ZM_Halloween crashes the game while it loads. Take it out of the list.");
 
         let dir = tmp("rotation");
         let data = dir.join("data");
@@ -1060,6 +1093,28 @@ mod tests {
         // settings saved before these existed still load
         let old: Settings = serde_json::from_str(r#"{"rotation_random": true, "fastdl": ""}"#).unwrap();
         assert_eq!((old.joins, old.votes, old.empty), (Joins::default(), Votes::default(), Empty::default()));
+    }
+
+    /// The rotation a mode plays: its own list, else the one it comes with; "" the map cycle.
+    #[test]
+    fn extras_rotation_in_use() {
+        let d = tmp("inuse");
+        let g = Game::with_app_dir(&d, "cstrike", &d.join("app"));
+        let put = |rel: &str, text: &str| {
+            let p = g.dir.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, text).unwrap();
+        };
+        put("addons/amxmodx/configs/gamemodes/maps/ze.txt", "; Zombie Escape's rotation\nze_glacial_facility_dp\nze_jurassicpark4\n");
+        put("addons/amxmodx/configs/gamemodes/modes.ini", "ze \"Zombie Escape\"\n");
+        put("mapcycle.txt", "de_dust2\nde_inferno.bsp\n");
+        assert_eq!(rotation_in_use(&g, "ze"), ["ze_glacial_facility_dp", "ze_jurassicpark4"]);
+        assert_eq!(rotation_in_use(&g, ""), ["de_dust2", "de_inferno"]);
+        assert!(rotation_in_use(&g, "surf").is_empty() && rotation_in_use(&g, "../ze").is_empty());
+        put("addons/amxmodx/data/gamemodes/rotation_ze.txt", "ze_glacial_facility_dp\n");
+        assert_eq!(rotation_in_use(&g, "ze"), ["ze_glacial_facility_dp"], "its own list, once it has one");
+        assert_eq!((mode_name(&g, "ze").as_str(), mode_name(&g, "gone").as_str()), ("Zombie Escape", "gone"));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

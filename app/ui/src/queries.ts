@@ -191,6 +191,16 @@ export function useSetupJob() {
   });
 }
 
+/** useSetupJob, also asked every `ms` while none runs: for a page showing a job something
+ *  else may start (a server's map copy after a mode switched in game). */
+export function useSetupJobWatch(ms: number) {
+  return useQuery({
+    queryKey: ["setupJob"],
+    queryFn: ({ signal }) => fetchJob(signal),
+    refetchInterval: (q) => (q.state.data?.state === "running" ? 800 : ms),
+  });
+}
+
 /** Follows the setup job to its end: the finished job, or null if the app stopped
  *  answering (10 failed checks in a row) so a caller can say so instead of spinning on.
  *  Call it right after starting a job. */

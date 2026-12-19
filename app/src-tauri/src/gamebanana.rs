@@ -592,7 +592,9 @@ impl MapStore {
                 (!maps.is_empty()).then(|| {
                     let m = id.parse::<i64>().unwrap_or(0);
                     json!({"mod": m, "section": "maps", "name": r["name"], "author": if m < 0 { Value::Null } else { r["author"].clone() },
-                           "url": r["url"], "date": r["date"], "maps": maps, "local": m < 0})
+                           "url": r["url"], "date": r["date"], "maps": maps, "local": m < 0,
+                           // (copied from your game: Copy to a server, or a rotation's missing maps)
+                           "copied": r["file"] == "copied from your game"})
                 })
             })
             .collect();

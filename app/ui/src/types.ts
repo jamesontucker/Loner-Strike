@@ -109,6 +109,8 @@ export type MapInfo = {
   other?: boolean;
   /** that game: "Condition Zero" or "Counter-Strike 1.6" */
   otherGame?: string;
+  /** a map that crashes the game while it loads (maps.rs BROKEN_MAPS): why it's never played (it's hidden too) */
+  broken?: string;
 };
 
 export type GbItem = { id: number; name: string; author: string; type: string; image: string | null; likes: number; views: number; added: number; installed: boolean; audio?: string | null };

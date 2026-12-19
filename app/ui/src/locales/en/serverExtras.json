@@ -33,6 +33,7 @@
     "noMapsYetAddSome": "No maps yet. Add some below.",
     "mapsInTheRotation": "Maps in the rotation",
     "notInstalled": "not installed",
+    "crashesOnLoad": "crashes the game while it loads: take it out",
     "addAMap": "Add a map",
     "typePartOfAMaps": "Type part of a map's name",
     "noInstalledMapMatchesOr": "No installed map matches, or it's already in the list.",

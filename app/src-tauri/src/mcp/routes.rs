@@ -146,6 +146,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/mapcopy"),
     ("POST", "/api/mapcopy"),
     ("GET", "/api/mapcopy/local"),
+    ("GET", "/api/mapcopy/missing"),
     ("GET", "/api/mapcopy/servers"),
     ("POST", "/api/mapcopy/stop"),
     ("POST", "/api/mapflag"),
