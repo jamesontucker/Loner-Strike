@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## career-voice-120 022740390 -> e54e9169a: gm_botchat.sma conflict in cmd_selftest's list only (kept HEAD's selftest_route + selftest_offer and the
+branch's selftest_locker); f14r11 recompiles and runs the selftest (branch alone 1388/0; merged expected = HEAD's + the locker cases, 0 failed);
+career-women.spec.ts is in bots.config's career*.spec.ts (Chromium) and the WebKit fake suite. sexpick-120 later (night.rs people lines: carefully).
+
 ## mapsim-fix-120 44d0fd76f -> f07579113: in f14r11 (cargo, fake suites); tests/sim-failed.spec.ts in the editor sweep's dev server (r11ed.cmd):
 its old-report test uses a copy of the owner's Nov 15 report 1794812899013 in the dev app folder; the crashed-run report 1797659000000 isn't in
 the repo, so that test skips until the agent provides it.
