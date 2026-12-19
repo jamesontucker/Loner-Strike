@@ -196,6 +196,8 @@ new bool:g_MenuSaid[33];				/* how to stop or switch, said once a drill */
 new bool:g_HintDue[33];					/* the drill's start line at their next spawn */
 new bool:g_BackToLineup[33];			/* grenades: died, back on the lineup at the respawn */
 new g_Applied, g_TrailOk;
+new g_RoundOver;
+new g_HintTries[33];						/* the round has ended (Round_End), till the next starts */
 new g_pVer, g_pOn, g_pDebug;
 new g_EvSerial;
 new g_DataDir[160];
@@ -1426,6 +1428,7 @@ stock setup_spot_for(id)
 public ev_new_round()
 {
 	g_RoundAt = get_gametime();
+	g_RoundOver = 0;
 	/* (the map's breakables are put back and its doors closed as the round restarts: break them
 	   again and set the doors just after) */
 	doors_all(DS_SHUT);
@@ -1576,6 +1579,7 @@ stock plant_spot(site)
 
 public ev_round_end()
 {
+	g_RoundOver = 1;
 	if (g_KindNow == DK_EXECUTE)
 		set_task(0.3, "task_coach_line");
 	if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
@@ -1919,6 +1923,9 @@ stock round_death(id)
 public task_end_round(tid)
 {
 	new winner = tid - TASK_ROUNDEND;
+	/* (the game ended it already: their side was all dead, the bomb went) */
+	if (g_RoundOver)
+		return;
 	if (get_cvar_pointer("mp_round_infinite"))
 		server_cmd("endround %s", winner == 1 ? "T" : "CT");
 	else
@@ -1950,6 +1957,7 @@ stock trail_of(id, plan[], plen, part[], partlen, place[], placelen)
 
 stock hint_soon(id, Float:secs)
 {
+	g_HintTries[id] = 0;
 	remove_task(TASK_HINT + id);
 	set_task(secs, "task_hint", TASK_HINT + id);
 }
@@ -1966,6 +1974,18 @@ public task_hint(tid)
 	new id = tid - TASK_HINT;
 	if (!is_user_connected(id) || is_user_bot(id) || !get_pcvar_num(g_pOn))
 		return;
+	/* executes: your part of the plan comes from gm_trail once the brain has answered for you (the plan
+	   is picked as the round goes live): waited for up to 6 s, then said without it */
+	if (g_KindNow == DK_EXECUTE && g_HintTries[id] < 12)
+	{
+		new plan[48], part[48], place[48];
+		if (trail_of(id, plan, charsmax(plan), part, charsmax(part), place, charsmax(place)) == 0 && g_TrailOk)
+		{
+			g_HintTries[id]++;
+			set_task(0.5, "task_hint", TASK_HINT + id);
+			return;
+		}
+	}
 	say_start(id);
 	if (!g_MenuSaid[id])
 	{
