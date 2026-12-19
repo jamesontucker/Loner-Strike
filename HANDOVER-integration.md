@@ -3,6 +3,13 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## util-120 f809294ff -> 734790b2c (second install). Conflicts resolved keeping both sides: night.rs people line "... sex={sex} aim= reflexes=
+aggression= teamwork= utility=" (and files_for_a_night's Leek/Celery lines with both); career.json scout2: career-r5's matchHabits + util's lead
+"Numbers are real bot settings." (career-league.spec expects it); gm_people.sma: util's utility doc sentence with answers2's ungendered
+"[hobbies] id|how common", g_FixUtil and g_FixSex both reset, selftest step 5 sexpick's + step 6 util's. Brain **ls-120r10 8f678f01** = ls-120r9
+240b01ec + ls-120util 454a4b0a (clean). Owed: util's own `ut.cmd career` (guarded, after the first-install gates), r10 Windows dll, r10 Linux .so
+(coordinator), and the tactics regression r9 vs r10 (the Hide repath-timer clear in CCSBot::Hide changes every mode).
+
 ## bench-test-120 deb15d25a -> ef5a760bd (second install): career/localrun.rs local_bench_real, the Coach from the bench (K-01) the real way (a watched
 scrim, the stand-in on Spectator suggests its clan's plans until the caller takes one: gm_career_calls; then the overlay's Timeout through
 scrim::api_action, now pub(crate), and scrim_status.json pause_pending/paused; the caller's "ok <plan>" read from the night's log). In
