@@ -37,6 +37,8 @@
 #define LK_REMIND_MAX 3                     // and this many a night at most
 
 new bool:g_LkOn, g_LkMatch[48], g_LkBench[32], g_LkN
+// a Career night (+localinfo ls_career), Locker room talk or not: the host's side is the host's clan
+new bool:g_LkNight
 new g_LkId[LK_MAX], g_LkBot[LK_MAX][32], g_LkPerson[LK_MAX][32], g_LkKind[LK_MAX][12], g_LkAct[LK_MAX][10]
 new g_LkWhat[LK_MAX][24], g_LkState[LK_MAX][10], g_LkText[LK_MAX][LK_TEXT]
 new g_LkHeld[LK_MAX], g_LkOf[LK_MAX], g_LkDropped[LK_MAX], g_LkSaid[LK_MAX]
@@ -54,6 +56,7 @@ locker_load()
 	g_LkBench[0] = 0
 	new want[48]
 	get_localinfo("ls_career", want, charsmax(want))
+	g_LkNight = want[0] != 0
 	if (!want[0])
 		return
 	new path[160]
@@ -179,18 +182,110 @@ lk_line(i, human, out[], len)
 // model (at most `max`); how many
 locker_memory(bot, human, out[][], max, len)
 {
-	if (!g_LkOn || !bot || !human)
+	if (!bot || !human)
 		return 0
 	new name[32], n
 	get_user_name(bot, name, charsmax(name))
-	for (new i = 0; i < g_LkN && n < max; i++)
+	for (new i = 0; g_LkOn && i < g_LkN && n < max; i++)
 	{
 		if (!equali(name, g_LkBot[i]) || !lk_is(human, g_LkPerson[i]))
 			continue
 		lk_line(i, human, out[n], len)
 		n++
 	}
+	// whose clan it is, on a Career night when there's room: the host runs it, the bot only plays in it
+	// (so it never welcomes him to "my clan"); a co-op friend plays in it too
+	if (n < max && lk_same_clan(bot, human))
+	{
+		new hn[32], bn[32]
+		short_name(human, hn, charsmax(hn))
+		short_name(bot, bn, charsmax(bn))
+		if (lk_is(human, "you"))
+			formatex(out[n], len, "%s runs the clan; %s is one of its players, not its leader", hn, bn)
+		else
+			formatex(out[n], len, "%s and %s play in the same clan; neither runs it", hn, bn)
+		n++
+	}
 	return n
+}
+
+// A Career night is on: started for one (+localinfo ls_career) and gm_scrim playing it (gm_scrim_career 1;
+// the localinfo can outlive the night in the same game)
+bool:lk_night()
+{
+	static p
+	if (!p)
+		p = get_cvar_pointer("gm_scrim_career")
+	return g_LkNight && p && get_pcvar_num(p) != 0
+}
+
+// A Career night: `bot` plays on the side of the host's clan (a person plays on it: the host, a co-op friend)
+// and `human` is one of them
+bool:lk_same_clan(bot, human)
+{
+	if (!lk_night() || bot < 1 || bot > MaxClients || human < 1 || human > MaxClients || bot == human)
+		return false
+	if (!is_user_connected(bot) || !is_user_bot(bot) || !is_user_connected(human) || is_user_bot(human) || is_user_hltv(human))
+		return false
+	new t = get_user_team(bot)
+	return (t == 1 || t == 2) && get_user_team(human) == t
+}
+
+// A Career night: a bot on the host's side never claims the clan, its server or its roster ("welcome to my
+// clan" -> "welcome to the clan", "my server" -> "our server"); the other clan's players may (one of them
+// runs it). Whole words, any case
+lk_own_words(bot, text[], len)
+{
+	if (!lk_night() || !text[0] || bot < 1 || bot > MaxClients || !is_user_connected(bot) || !is_user_bot(bot))
+		return
+	new t = get_user_team(bot), bool:home
+	if (t != 1 && t != 2)
+		return
+	for (new i = 1; i <= MaxClients && !home; i++)
+		if (i != bot && is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i) && get_user_team(i) == t)
+			home = true
+	if (home)
+		lk_own_swap(text, len)
+}
+
+// (the swaps, in order: the longer ones first)
+lk_own_swap(text[], len)
+{
+	static const FROM[][] = { "welcome to my clan", "welcome to my team", "welcome to my server", "join my clan", "my clan", "my server", "my roster", "my lineup", "my squad" }
+	static const TO[][] = { "welcome to the clan", "welcome to the team", "welcome to the server", "join the clan", "our clan", "our server", "our roster", "our lineup", "our squad" }
+	for (new k = 0; k < sizeof FROM; k++)
+		lk_swap_words(text, len, FROM[k], TO[k])
+}
+
+// Every whole-word, any-case `from` in `text` becomes `to`
+lk_swap_words(text[], len, const from[], const to[])
+{
+	new fl = strlen(from), tl = strlen(to), at = 0
+	while (at < strlen(text))
+	{
+		new i = containi(text[at], from)
+		if (i < 0)
+			return
+		i += at
+		new e = i + fl
+		new bool:left = i == 0 || !isalnum(text[i - 1])
+		new bool:right = !text[e] || !isalnum(text[e])
+		if (!left || !right)
+		{
+			at = i + 1
+			continue
+		}
+		new l = strlen(text)
+		if (l - fl + tl > len)
+			return
+		// (the rest moved to fit, then the new words in)
+		new rest[256]
+		copy(rest, charsmax(rest), text[e])
+		text[i] = 0
+		add(text, len, to)
+		add(text, len, rest)
+		at = i + tl
+	}
 }
 
 // "; "-joined, for the [memory] line
@@ -537,4 +632,20 @@ public cmd_locker_show()
 		}
 	}
 	return PLUGIN_HANDLED
+}
+
+// (gm_botchat_selftest) a Career teammate's words: the clan is the host's, never "my clan"
+selftest_locker(&pass, &fail)
+{
+	static const IN[][] = { "welcome to my clan!", "Welcome To My Clan", "my clan, my server, my rules", "enemy clan is bad", "academy clan lol", "join my clan pls", "gg, my team was bad" }
+	static const OUT[][] = { "welcome to the clan!", "welcome to the clan", "our clan, our server, my rules", "enemy clan is bad", "academy clan lol", "join the clan pls", "gg, my team was bad" }
+	for (new i = 0; i < sizeof IN; i++)
+	{
+		new t[LANG_LINE]
+		copy(t, charsmax(t), IN[i])
+		lk_own_swap(t, charsmax(t))
+		new bool:ok = bool:equal(t, OUT[i])
+		ok ? pass++ : fail++
+		server_print("[selftest] %s career clan words ^"%s^" -> ^"%s^"", ok ? "PASS" : "FAIL", IN[i], t)
+	}
 }

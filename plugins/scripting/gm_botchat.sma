@@ -19174,7 +19174,8 @@ traits_text(bot, out[], len)
 relation_text(bot, human, out[], len)
 {
 	new bool:people = bool:LibraryExists("gm_people", LibType_Library)
-	if (clanmates(bot, human))
+	// (a Career night: the bots on the host's side are his clan, tagged or not: gm_botchat_locker.inc)
+	if (clanmates(bot, human) || lk_same_clan(bot, human))
 		copy(out, len, "clanmate")
 	else if (people && people_match(bot, human, "rival", "=", "1") == 1)
 		copy(out, len, "rival")
@@ -21175,6 +21176,13 @@ ai_finish_in(bot, const said[], line, turn)
 		return
 	new text[LANG_LINE], bool:raw = said[0] != 0, bool:repicked
 	copy(text, charsmax(text), raw ? said : g_AiFallback[bot])
+	// (a Career night: the host's clan is the host's; a teammate never says "my clan": gm_botchat_locker.inc)
+	if (raw)
+	{
+		lk_own_words(bot, text, charsmax(text))
+		for (new k = 0; k < g_AiNParts[bot]; k++)
+			lk_own_words(bot, g_AiParts[bot][k], LANG_LINE - 17)
+	}
 	// (it was given an order while the model wrote: the newer one stands, and this line's moot)
 	if (raw && g_AiAction[bot][0] && g_ReqAct[bot] && g_ReqSetAt[bot] > g_AiStart[bot])
 	{
@@ -26227,6 +26235,7 @@ public cmd_selftest()
 	selftest_r4(pass, fail)
 	selftest_route(pass, fail)
 	selftest_offer(pass, fail)
+	selftest_locker(pass, fail)
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
 }

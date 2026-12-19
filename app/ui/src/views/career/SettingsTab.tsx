@@ -1,7 +1,7 @@
 // Career settings (mockup v5 22-settings): this career's recordings (how many full recordings
 // are kept and the size cap), the size of every career on disk, and this career's own settings
 // (Consequences, Pace, Rival skill, the world code). The overlay's settings are app-wide: a link.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MemoryLink } from "../botmemory/MemoryLink";
 import { getJson, postJson, useActions } from "../../api";
 import { Trans, useT } from "../../i18n";
@@ -281,6 +281,7 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
           <p className="rooms-small rooms-dim">{busy(`career:rivals:${c.id}`) ? <span role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</span> : `${rivalRange(view) ? t("choose.rivalsNow", { league: c.league.name, lo: rivalRange(view)![0], hi: rivalRange(view)![1] }) + " " : ""}${t("choose.rivalsScale")} ${t("rivals.later")}`}</p>
         </div>
       )}
+      {live && <MenToWomen view={view} setView={setView} />}
       {view.seed && (
         <div className="rooms-this-row">
           <span className="rooms-lab">{t("rooms.settings.worldCode")}</span>
@@ -291,6 +292,53 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
         </div>
       )}
     </section>
+  );
+}
+
+/** Men to women from now on (people.rs): only the players made after this follow it (candidates, other
+ *  clans, anyone new); your teammates and everyone you've met keep who they are. Saved when the slider is
+ *  let go (or 0.7 s after it stops), like the Bots page's */
+function MenToWomen({ view, setView }: { view: View; setView: (v: View) => void }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const key = `career:women:${c.id}`;
+  const saved = Math.min(100, Math.max(0, Math.round(c.women ?? 10)));
+  const [draft, setDraft] = useState<number | null>(null);
+  const value = draft ?? saved;
+  const settle = useRef(0);
+  useEffect(() => () => clearTimeout(settle.current), []);
+  const save = (n: number) => {
+    clearTimeout(settle.current);
+    if (n === saved) return setDraft(null);
+    void run(key, async () => {
+      const r = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/league`, { women: n }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      setDraft(null);
+      if (failed(r)) return toast(r.error, true);
+      setView(r);
+    }, t("people.saving"));
+  };
+  const saving = busy(key);
+  return (
+    <div className="rooms-this-row">
+      <span className="rooms-lab">{t("people.slider")}</span>
+      <div className="career-slider rooms-people">
+        <span aria-hidden="true">{t("people.men")}</span>
+        <input type="range" min={0} max={100} step={5} value={value} aria-label={t("people.slider")} aria-valuetext={t("people.value", { women: value, men: 100 - value })} aria-busy={saving || undefined}
+          onChange={(e) => {
+            const n = Number(e.target.value);
+            setDraft(n);
+            clearTimeout(settle.current);
+            settle.current = window.setTimeout(() => save(n), 700);
+          }}
+          onPointerUp={() => save(value)}
+          onKeyUp={(e) => ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(e.key) && save(value)} />
+        <span aria-hidden="true">{t("people.women")}</span>
+        <output className="rooms-dim" aria-live="polite">{saving ? <><span className="spinner" aria-hidden="true" /> {t("people.saving")}</> : t("people.value", { women: value, men: 100 - value })}</output>
+      </div>
+      <p className="rooms-small rooms-dim">{t("people.fromNow")}</p>
+    </div>
   );
 }
 

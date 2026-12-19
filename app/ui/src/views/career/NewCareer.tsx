@@ -280,6 +280,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <span>{t("people.women")}</span>
               <output className="rooms-dim">{t("people.value", { women, men: 100 - women })}</output>
             </div>
+            <p className="rooms-small rooms-dim">{t("people.written")}</p>
             <details className="rooms-adv">
               <summary>{t("rooms.newc.seed")} <span className="rooms-dim">{t("rooms.newc.seedNote")}</span></summary>
               <label className="career-code">

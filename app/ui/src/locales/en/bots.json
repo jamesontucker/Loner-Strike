@@ -54,7 +54,7 @@
     "women": "Women",
     "mix": "{{men}}% men, {{women}}% women",
     "saving": "Saving men and women…",
-    "info": "How many of the bots are women. Each bot is a man or a woman by its name, the same in every game, and its voice and how it talks follow. Moving this toward Women makes more of the bots women; it never swaps who is who. A name that says who someone is (Queen, Dave) keeps that."
+    "info": "How many of the bots are women. Each bot is a man or a woman by its name, the same in every game, and its voice and how it talks follow. Moving this toward Women makes more of the bots women; it never swaps who is who. A name that says who someone is (Queen, Dave) keeps that. A bot already in the game takes its new voice at the next map. Career has its own Men to women setting, in Career settings."
   },
   "talk": {
     "label": "Talk vs type",
