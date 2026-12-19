@@ -539,12 +539,13 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
       <h2>{t("rooms.newc.quick.title")} <em className="rooms-rec-tag">{t("rooms.newc.quick.first")}</em></h2>
       <ul className="nc-q">
         {row("clan", <><b>{name}</b> {mode === "take" && sel?.premade && <span className="nc-q-sub">{t("rooms.newc.quick.clanStory")}</span>}{league && <span className="nc-q-sub" data-league-name>{league.league.name}</span>}</>, 1)}
-        {row("you", <>{youLine} · {callsLine}</>, 2)}
+        {/* (plain words: who calls, not "A bot teammate"; F-13) */}
+        {row("you", <>{youLine} · {t(caller === "bot" ? "rooms.newc.quick.callsBot" : "rooms.newc.quick.callsYou")}</>, 2)}
         {row("results", <><b>{t(`fate.levels.${level}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.fateShort.${level}`)}</span></>, 3)}
         {row("pace", <><b>{t(`clock.paces.${pace}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.paceShort.${pace}`)}</span></>, 3)}
         {row("world", <><b>{t(`morePeople.world.presets.${livingWorld}.name`)}</b> <span className="nc-q-sub">{t(`morePeople.world.presets.${livingWorld}.text`)}</span></>, 3)}
         {row("rivals", <><b>{t(`rivals.${rivals}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.rivalsSub.${rivals}`)}</span></>, 3)}
-        {row("more", <><b>{t("rooms.newc.quick.seasonLine", { year: startYear, length: t(`rooms.newc.lengths.${seasonLen}.name`).toLowerCase(), sim: t(`league.levels.${sim}.name`) })}</b> <span className="nc-q-sub">{lengthLine}</span></>, 4)}
+        {row("more", <><b>{t("rooms.newc.quick.seasonLine", { year: startYear, length: t(`rooms.newc.lengths.${seasonLen}.name`).toLowerCase(), sim: t(`league.levels.${sim}.name`) })}</b> <span className="nc-q-sub">{lengthLine}</span> <span className="nc-q-sub">{t(sim === "quick" ? "rooms.newc.quick.simQuick" : "rooms.newc.quick.simReal")}</span></>, 4)}
       </ul>
       <div className="rooms-row">
         {startButton}

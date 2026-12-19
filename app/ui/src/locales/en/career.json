@@ -3522,6 +3522,10 @@
         "back": "Back",
         "next": "Next",
         "seasonLine": "Spring {{year}}, {{length}} seasons, Match simulation {{sim}}",
+        "callsBot": "a bot teammate calls the plays",
+        "callsYou": "you call the plays",
+        "simReal": "Match simulation: the other clans' matches are played by bots in the background, a few at a time (some CPU).",
+        "simQuick": "Match simulation: the other clans' matches come from the league report at once (no CPU).",
         "lead": "Start with the recommended picks, or change any of them first."
       }
     },
