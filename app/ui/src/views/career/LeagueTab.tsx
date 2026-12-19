@@ -466,7 +466,7 @@ export function League({ view, setView, openTab }: TabProps) {
           ) : (
             <div className="lg-wcap">
               <p>
-                <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {t(`league2.regions.${sel}.note`)}
+                <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {!(sel === home && c.customLeague) && t(`league2.regions.${sel}.note`)}
                 {there.length > 0 && <> {t("league2.fromThere", { clans: there.map((o) => o.name).join(", ") })}</>}
               </p>
               {sel === home && <span className="lg-dim">{t("league2.home")}</span>}

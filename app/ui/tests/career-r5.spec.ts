@@ -178,3 +178,9 @@ test("K-33: Real time: no 'Ask to move it' inside the three days, it says why", 
   await expect(clock.getByRole("button", { name: /Ask to move it/ })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("K-43: a league of your own has no story region's note under it", async ({ page }) => {
+  const { errors } = await visit(page, fixture("league-career"), "league");
+  await expect(page.getByText("Every clan has a Kevin")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
