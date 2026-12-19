@@ -12,7 +12,7 @@
 .pr-ttl span { color: var(--bone-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pr-log { background: var(--deep); min-height: 0; overflow: auto; scrollbar-width: thin; padding: 12px 14px; font: 14px/1.62 "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; display: flex; flex-direction: column; }
 .pr-log > div:first-child { margin-top: auto; }
-.pr-log time { color: #86907b; margin-right: 9px; }
+.pr-log time { color: #939d86; margin-right: 9px; }
 .pr-log b { font-weight: 700; }
 .pr-log b.you { color: #fff; }
 .pr-log .pr-sys { color: #93a783; }
