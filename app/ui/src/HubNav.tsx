@@ -210,7 +210,7 @@ function CareerMenu({ picked }: { /** (the phone's More sheet: closes after a pi
         const on = m.parent === it.id;
         return (
           <div key={it.id} className={it.divider ? "career-menu-sep" : undefined}>
-            <button type="button" className="nav-item hub-page career-menu-item" aria-current={m.current === it.id ? "page" : undefined} data-open={on || undefined} onClick={() => (m.go(it.id), picked?.())}>
+            <button type="button" className="nav-item hub-page career-menu-item" aria-current={m.current === it.id ? "page" : undefined} data-open={on || undefined} onClick={() => (m.go(it.go ?? it.id), picked?.())}>
               <Icon name={it.icon} size={16} />
               <span className="hub-page-name">{it.label}</span>
               {!!it.count && <span className="count">{it.count}</span>}

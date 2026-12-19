@@ -8,7 +8,7 @@ import type { TabProps } from "./tabProps";
 import { oldWaiting, type Night, type View } from "./types";
 import { featureOn } from "./more/Links";
 import { nextReal } from "./more/leagueKit";
-import { openMore } from "./more/pages";
+import { isMore, openMore } from "./more/pages";
 import { READY, readySeen } from "./nav";
 import { clanName, goTo, weekDays } from "./weekKit";
 
@@ -220,6 +220,23 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
 }
 
 /** Career settings › Help: the guide again, and where things are */
+/** Help's What's what: a word, and the page that explains it (a Living world feature's only when it's on) */
+const WHATS_WHAT: { id: string; to: string; feature?: string }[] = [
+  { id: "fund", to: "fund" },
+  { id: "table", to: "league" },
+  { id: "form", to: "team" },
+  { id: "mood", to: "team" },
+  { id: "report", to: "league" },
+  { id: "rival", to: "m-rivals" },
+  { id: "hltv", to: "m-hltv", feature: "hltv" },
+  { id: "reputation", to: "league" },
+  { id: "knows", to: "practice" },
+  { id: "cups", to: "m-cup", feature: "cups" },
+  { id: "worlds", to: "league" },
+  { id: "away", to: "m-life", feature: "life" },
+  { id: "transfers", to: "m-transfers", feature: "transfers" },
+];
+
 export function Help({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
   const { t } = useT("career");
   const [done, setDone] = useState(false);
@@ -231,6 +248,19 @@ export function Help({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
         <p className="wk-dim">{t("help.guideText")}</p>
         <button type="button" className="wk-go" onClick={() => (restartGuide(view.career.id), setDone(true), openTab("week"))}>{t("help.guideAgain")}</button>
         {done && <p className="wk-sm">{t("help.guideBack")}</p>}
+      </section>
+      {/* (F-10: what the words on the pages mean, each with the page that explains it) */}
+      <section className="wk-box" data-whats-what>
+        <h2>{t("help.whatTitle")}</h2>
+        <p className="wk-dim">{t("help.whatSub")}</p>
+        <ul className="hm-what-list">
+          {WHATS_WHAT.filter((w) => (!w.feature || featureOn(view, w.feature)) && (w.id !== "fund" || !!view.money)).map((w) => (
+            <li key={w.id}>
+              <span>{t(`help.what.${w.id}`)}</span>
+              <button type="button" className="wk-btn wk-small" onClick={() => (isMore(w.to) ? openMore(openTab as never, w.to) : openTab(w.to as Tab))}>{t("help.whatGo")}</button>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="wk-box">
         <h2>{t("help.whereTitle")}</h2>
@@ -263,11 +293,21 @@ export function waiter(c: View["career"]) {
   return c.players.find((p) => p.id === e?.who)?.name ?? e?.who ?? "";
 }
 
-export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | "openTab"> & { /** the Next up card already says it */ skipLocker?: boolean }) {
+export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
   const { t } = useT("career");
   const c = view.career;
-  const rows: { key: string; text: string; go: string; act: () => void; tag?: string }[] = [];
-  if (view.waiting > 0 && !skipLocker) rows.push({ key: "locker", text: t("night.waitingAnswers", { count: view.waiting }), go: t("night.toLocker"), act: () => openTab("locker") });
+  const name = (id: string) => c.players.find((p) => p.id === id)?.name ?? id;
+  // (CAREER-IA P-02: every decision this week in one list, each with who and why, and its one
+  // button; urgent ones, the ones a night waits on, marked)
+  const rows: { key: string; text: string; why?: string; go: string; act: () => void; tag?: string; urgent?: boolean }[] = [];
+  if (view.waiting > 0) {
+    const who = [...new Set((c.events ?? []).filter((e) => e.answer == null).map((e) => name(e.who)))];
+    rows.push({ key: "locker", urgent: true, text: t("home.needsLocker", { count: view.waiting }), why: who.length ? t("home.needsLockerWhy", { names: who.join(", ") }) : undefined, go: t("home.answerGo"), act: () => openTab("locker") });
+  }
+  if (view.tryouts && !view.tryouts.ready) {
+    const left = Math.max(1, view.tryouts.need - view.tryouts.signed);
+    rows.push({ key: "tryouts", urgent: true, text: t("home.needsTryouts", { count: left }), why: t("home.needsTryoutsWhy"), go: t("home.tryoutsGo"), act: () => openTab("tryouts") });
+  }
   const cup = view.more?.cups?.cup;
   if (cup?.state === "offer" && featureOn(view, "cups")) rows.push({ key: "cup", tag: t("home.new"), text: t("home.cupOffer", { name: cup.name, entry: view.more?.cups.entry ?? 5, prize: view.more?.cups.prize ?? 30 }), go: t("home.look"), act: () => openMore(openTab as never, "m-cup") });
   // (the World Finals: the trip to decide, then your semifinal's map veto, both on the League page; K-21)
@@ -277,23 +317,53 @@ export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | 
   // (Relaxed: the night you lost or tied can be played again, until the next one ends; K-18)
   const again = view.consequences?.replay ? c.nights.find((n) => n.id === view.consequences!.replay) : undefined;
   if (again) rows.push({ key: "replay", text: t("home.replayOffer", { vs: clanName(c, again.vs) }), go: t("night.seeResult"), act: () => goTo(openTab, "result", again.id) });
+  // (transfers: a bigger clan's offer for your star, then the window closing in the last two weeks)
+  const tf = view.more?.transfers;
+  if (tf?.on && featureOn(view, "transfers")) {
+    const offer = tf.offer as { from?: string; them?: string } | null;
+    const star = tf.star ? name(tf.star) : "";
+    if (offer && star) rows.push({ key: "offer", urgent: true, text: t("home.needsOffer", { clan: offer.them ?? clanName(c, offer.from ?? ""), star }), why: t("home.needsOfferWhy", { star }), go: t("home.transfersGo"), act: () => openMore(openTab as never, "m-transfers") });
+    const left = tf.lockWeek - c.week + 1;
+    if (!tf.locked && left >= 1 && left <= 2) rows.push({ key: "window", text: t("home.needsWindow", { count: left }), why: t("home.needsWindowWhy", { week: tf.lockWeek }), go: t("home.transfersGo"), act: () => openMore(openTab as never, "m-transfers") });
+  }
+  // (who misses this week's nights: real life, told a week ahead)
+  const away = (view.more?.life?.away ?? []).filter((a) => a.now);
+  if (away.length && featureOn(view, "life")) rows.push({ key: "away", text: t("home.needsAway", { count: away.length, names: away.map((a) => name(a.id)).join(", ") }), why: t("home.needsAwayWhy"), go: t("home.awayGo"), act: () => openMore(openTab as never, "m-life") });
   const tired = (view.more?.rest?.players ?? []).filter((p) => p.word === "tired" || p.word === "worn");
   if (tired.length && featureOn(view, "burnout")) {
-    const names = tired.map((p) => c.players.find((x) => x.id === p.id)?.name ?? p.id);
+    const names = tired.map((p) => name(p.id));
     rows.push({ key: "tired", text: t("home.tired", { count: names.length, names: names.join(", ") }), go: t("home.look"), act: () => openMore(openTab as never, "m-life") });
   }
-  if (!rows.length) return null;
+  // (no scrim this match week, played or booked, while one still could be: own pace only, where
+  // a scrim is posted for; Real time's calendar sets the scrim nights itself)
+  if (view.clock?.pace !== "realtime" && !(view.tryouts && !view.tryouts.ready)) {
+    const lastMatch = c.nights.reduce((at, n, i) => (n.kind === "match" && n.state === "done" ? i : at), -1);
+    const nextMatch = c.nights.findIndex((n, i) => i > lastMatch && n.kind === "match" && n.state !== "done");
+    const week = c.nights.slice(lastMatch + 1, nextMatch < 0 ? lastMatch + 1 : nextMatch);
+    if (nextMatch >= 0 && !week.some((n) => n.kind === "scrim")) rows.push({ key: "scrim", text: t("home.needsScrim"), why: t("home.needsScrimWhy"), go: t("home.scrimGo"), act: () => openTab("practice") });
+  }
+  if (view.money && c.fund < 0) rows.push({ key: "fund", urgent: true, text: t("home.needsFund", { amount: `-$${-c.fund}` }), why: t("home.needsFundWhy"), go: t("home.fundGo"), act: () => openTab("fund") });
   return (
-    <section className="hm-needs wk-box" aria-label={t("home.needs")}>
-      <h2>{t("home.needs")}</h2>
-      <ul>
-        {rows.map((r) => (
-          <li key={r.key}>
-            <span>{r.tag && <em className="hm-tag">{r.tag}</em>}{r.text}</span>
-            <button type="button" className="wk-btn wk-small" onClick={r.act}>{r.go}</button>
-          </li>
-        ))}
-      </ul>
+    <section className="hm-needs wk-box" aria-label={t("home.needs")} data-needs={rows.length}>
+      <h2>
+        {t("home.needs")}
+        {rows.length > 0 && <span className="hm-needs-n">{rows.length}</span>}
+      </h2>
+      {rows.length ? (
+        <ul>
+          {rows.map((r) => (
+            <li key={r.key} className={r.urgent ? "urgent" : undefined} data-need={r.key}>
+              <span className="hm-needs-txt">
+                <b>{r.tag && <em className="hm-tag">{r.tag}</em>}{r.text}</b>
+                {r.why && <small>{r.why}</small>}
+              </span>
+              <button type="button" className="wk-btn wk-small" onClick={r.act}>{r.go}</button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="wk-dim wk-sm">{t("home.needsNone")}</p>
+      )}
     </section>
   );
 }

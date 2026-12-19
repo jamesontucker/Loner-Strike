@@ -4,7 +4,7 @@
 import { create } from "zustand";
 
 export type MenuSub = { id: string; label: string; count?: number };
-export type MenuItem = { id: string; label: string; icon: string; count?: number; subs?: MenuSub[]; divider?: boolean };
+export type MenuItem = { id: string; /** where the item opens, when not its own page (Clan: the fund) */ go?: string; label: string; icon: string; count?: number; subs?: MenuSub[]; divider?: boolean };
 
 type CareerMenuState = {
   /** inside a career: the menu shows; outside (the careers list, New career): it doesn't */

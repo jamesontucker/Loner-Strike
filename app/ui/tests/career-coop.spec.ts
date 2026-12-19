@@ -98,9 +98,8 @@ test.describe("the host", () => {
     // (with co-op on the app checks by itself: reachable, so the network help stays folded)
     await expect(panel.locator("[data-coop-reachable]")).toContainText("Friends can reach you at 203.0.113.40");
     expect(h.posts.filter(([, b]) => b.do === "on")).toHaveLength(0);
-    // the night's rules are in Career settings › Co-op (careerux)
-    await careerTab(page, "Career settings");
-    await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Co-op" }).click();
+    // the night's rules are on the same page: Team › Friends & co-op (CAREER-IA P-07)
+    await expect(page.locator(".career-menu-subs .career-menu-sub[aria-current=page]")).toHaveText("Friends & co-op");
     // (the box follows the saved setting: it changes once the host's app has it)
     await panel.getByLabel(/Show "BOT" on the scoreboard/).click();
     await expect.poll(() => h.posts.some(([, b]) => b.do === "settings" && b.pings === true)).toBe(true);
@@ -331,8 +330,8 @@ test.describe("the friend", () => {
     await expect(clan.locator("[data-coop-card]")).toContainText("When bots play a night without you");
     await expect(clan.locator("[data-coop-card]")).toContainText("58 ▲");
     await expect(clan.locator("[data-coop-stage2f]")).toContainText("T opening on de_dust2");
-    // the scrapbook: the card from the host's app, with Kev's own numbers
-    await clan.getByRole("button", { name: "Scrapbook" }).click();
+    // Scoreboards: the card from the host's app, with Kev's own numbers
+    await clan.getByRole("button", { name: "Scoreboards" }).click();
     const scrap = clan.locator("[data-scrap=w5]");
     await expect(scrap.locator("img")).toHaveAttribute("src", "/api/coop/joined/cj-1/card/w5");
     await expect(scrap).toContainText("you 21-14, 82 damage a round, rating 1.24 · MVP");

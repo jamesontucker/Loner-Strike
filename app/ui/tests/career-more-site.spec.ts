@@ -63,8 +63,8 @@ function tone() {
 async function siteWithMusic(page: Page, c: ReturnType<typeof full>) {
   const r = await openMore(page, c, "clan");
   await page.route("**/site-file/**", (route) => route.fulfill({ status: 200, contentType: "audio/wav", body: tone() }));
-  await careerTab(page, "Browser");
-  await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Our clan site" }).click();
+  await careerTab(page, "Web");
+  await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Our site" }).click();
   await expect(page.locator('[data-more="ClanSite"]')).toBeVisible();
   return r;
 }

@@ -359,8 +359,9 @@ export function CallBox({ c, plans, caller }: { c: CareerData; plans: string[]; 
 }
 
 /** Your role (role.rs): Player-captain or Manager-coach, your starting position, who calls */
-export function RolePanel({ view, setView, compact }: { view: View; setView: (v: View) => void; /** Get ready's Lineup: your spot and who calls only */ compact?: boolean }) {
+export function RolePanel({ view, setView, compact, line }: { view: View; setView: (v: View) => void; /** Get ready's Lineup: your spot and who calls only */ compact?: boolean; /** one line (Captain · Anchor · You call), the panel opening in place under Change... (CAREER-IA M6): Team and Lineup */ line?: boolean }) {
   const { t } = useT("career");
+  const [open, setOpen] = useState(false);
   const toast = useToast();
   const { run, busy } = useActions();
   const c = view.career;
@@ -381,9 +382,34 @@ export function RolePanel({ view, setView, compact }: { view: View; setView: (v:
     if (pos === "awp" && r.pos !== "awp" && awper && !(await ask(t("role.awpSwapAsk", { name: awper.name, pos: t(`lineup.pos.${r.pos}`) }), { ok: t("role.awpSwapOk") }))) return;
     set({ pos });
   };
+  const callerName = r.caller === "you" ? t("role.youCall") : t("role.lineCaller", { name: mine.find((p) => p.id === r.caller)?.name ?? r.caller });
+  if (line) {
+    return (
+      <section className={`wk-box role-line${open ? " open" : ""}`} aria-label={t("role.title")} data-role-line>
+        <div className="role-line-row">
+          <span className="hm-lbl">{t("role.title")}</span>
+          <b>{t(`role.kinds.${r.kind}.name`)}</b>
+          {r.kind !== "coach" && <span>{t(`lineup.pos.${r.pos}`)}</span>}
+          <span>{callerName}</span>
+          <button type="button" className="wk-btn wk-small" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? t("role.done") : t("role.change")}</button>
+        </div>
+        {open && (
+          <>
+            <p className="wk-dim wk-sm">{t("role.note")}</p>
+            {body()}
+          </>
+        )}
+      </section>
+    );
+  }
   return (
     <section>
       <SectionHead title={t("role.title")} note={t("role.note")} />
+      {body()}
+    </section>
+  );
+  function body() {
+    return (
       <div className="career-role">
         {!compact && <div className="career-levels" role="radiogroup" aria-label={t("role.kindLabel")}>
           {r.kinds.map((k) => (
@@ -423,8 +449,8 @@ export function RolePanel({ view, setView, compact }: { view: View; setView: (v:
         {r.kind === "coach" && !mine.some((p) => p.bench) && <p className="career-warn wk-sm" data-coach-bench>{t("role.coachNoBench")}</p>}
         {r.caller !== "you" && <p className="muted">{t(gk("role.howToCall", mine.find((p) => p.id === r.caller)?.g), { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
       </div>
-    </section>
-  );
+    );
+  }
 }
 
 /** Real time, one night: the bots play it at the time, or ask the other clan to move it */

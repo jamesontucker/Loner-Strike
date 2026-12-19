@@ -55,6 +55,9 @@ export function pushBrowser(page: string, arg: string) {
 /** the page the Browser's window shows now (the career's menu lights it) */
 export const useBrowserPage = () => useHistory((s) => s.list[s.at]?.page ?? "m-site");
 
+/** each page of the window and its heading's words (browser.pages.*) */
+const WEB_TITLE: Record<string, string> = { "m-site": "site", "m-forum": "forum", "m-thread": "forum", "m-news": "news", "m-hltv": "hltv", "m-rivalsite": "rivalsite", "m-claim": "claim" };
+
 export default function BrowserTab({ view, setView, openTab, renderPage }: TabProps & { renderPage: (t: Tab, openTab: (t: Tab) => void) => ReactNode }) {
   const { t } = useT("career");
   const h = useHistory();
@@ -101,8 +104,9 @@ export default function BrowserTab({ view, setView, openTab, renderPage }: TabPr
     <div className="ls-browser-page">
       <header className="ls-browser-head">
         <div>
-          <h2>{t("tabs.browser")}</h2>
-          <p className="wk-dim">{t("browser.lead")}</p>
+          {/* (CAREER-IA M5: the heading names the site you're on, the window stays the 2004 one) */}
+          <h2>{t(`browser.pages.${WEB_TITLE[e.page] ?? "site"}.title`)}</h2>
+          <p className="wk-dim">{t(`browser.pages.${WEB_TITLE[e.page] ?? "site"}.lead`)}</p>
         </div>
         {/* (the app's own buttons for what's on this page sit here, outside the 2004 window) */}
         <div className="ls-browser-acts">

@@ -76,7 +76,7 @@ export default function LineupStep({ view, setView, openTab }: TabProps) {
         )}
       </section>
       {/* (your spot and who calls; the Captain/Coach switch and the trail stay on Team; F-14) */}
-      {view.role && <RolePanel view={view} setView={setView} compact />}
+      {view.role && <RolePanel view={view} setView={setView} compact line />}
       <p className="wk-sm wk-dim">
         {t("lineupStep.more")} <button type="button" className="link inline" onClick={() => openTab("team")}>{t("menu.roster")}</button>
       </p>

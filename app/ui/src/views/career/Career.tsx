@@ -377,7 +377,8 @@ export default function Career() {
   if (readyStep >= 0) markReady(tab);
   // the page shown: Tryouts once they've closed is Home (Back to an old Tryouts entry; r5 V-014: the
   // trail said Team › Recruit over Home), the overlay's settings are the career's settings
-  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
+  // (old ids still open: Career settings › Co-op is Team › Friends & co-op now; CAREER-IA M3)
+  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab === "coop-rules" ? "coop" : tab;
   const top = <CareerHead view={view} tab={shown} anchor={anchor} readyStep={readyStep} watching={watching} go={go} leave={leave} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} leave={leave} bare />;
@@ -407,15 +408,10 @@ export default function Career() {
           Get ready from here opens the new one) */}
       {shown === "night" && <MatchNightPage key={nightPick ?? ""} view={view} setView={setOpenView} openTab={setTab} />}
       {shown === "why" && <WhyLost view={view} setView={setOpenView} openTab={setTab} />}
+      {/* (friends, invites and how co-op nights run: one page; CAREER-IA P-07) */}
       {shown === "coop" && (
         <div className="wk-page coop-part-friends">
-          <section className="wk-hdr"><div><h2>{t("menu.friends")}</h2><p className="wk-dim">{t("menu.friendsSub")}</p></div></section>
-          <CoopHost view={view} setView={setOpenView} openTab={setTab} />
-        </div>
-      )}
-      {shown === "coop-rules" && (
-        <div className="wk-page coop-part-rules">
-          <section className="wk-hdr"><div><h2>{t("menu.coopTitle")}</h2><p className="wk-dim">{t("menu.coopSub")}</p></div></section>
+          <section className="wk-hdr"><div><h2>{t("menu.friendsCoop")}</h2><p className="wk-dim">{t("menu.friendsCoopSub")}</p></div></section>
           <CoopHost view={view} setView={setOpenView} openTab={setTab} />
         </div>
       )}

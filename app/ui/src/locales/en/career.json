@@ -339,7 +339,7 @@
     "exportRoster": "Export your clan as a roster",
     "exported": "Saved your clan as a roster file.",
     "exportCareer": "Export this career",
-    "exportedCareer": "Saved the career as one file. Recordings, scrapbook pictures and your clan site's banner and music stay on this computer.",
+    "exportedCareer": "Saved the career as one file. Recordings, scoreboard pictures and your clan site's banner and music stay on this computer.",
     "switchCareer": "Switch career",
     "close": "Close",
     "ord_ordinal_one": "{{n}}st",
@@ -371,7 +371,7 @@
     "settings": "Settings",
     "backWeek": "The week",
     "home": "Home",
-    "browser": "Browser"
+    "browser": "Web"
   },
   "night": {
     "needFour_one": "A clan needs five, you and four. Sign 1 more player in Tryouts before this one plays.",
@@ -2379,7 +2379,7 @@
     "badgeFell": "Fell once",
     "badgeLostInfo": "Hardcore until {{season}} {{year}}.",
     "transfer": "Move to another computer…",
-    "transferAsk": "Make this career's transfer file? A Hardcore career has no copies: the file is the only way to keep playing, and the career stops on this computer as soon as it's made. Import the file on the other computer. Recordings, scrapbook pictures and your clan site's banner and music don't go with it.",
+    "transferAsk": "Make this career's transfer file? A Hardcore career has no copies: the file is the only way to keep playing, and the career stops on this computer as soon as it's made. Import the file on the other computer. Recordings, scoreboard pictures and your clan site's banner and music don't go with it.",
     "transferOk": "Make the transfer file",
     "transferring": "Making the file…",
     "transferred": "Transfer file saved. Import it on the other computer to go on there.",
@@ -2693,7 +2693,10 @@
     "overruledLine_f_other": "You overruled her {{count}} times.",
     "easiest": "The easiest spot for a first career.",
     "recommendedBot": "Recommended for a first career.",
-    "trailWhy": "Plan trail: your route in the plan shows on the ground in freeze time. Handy while you learn the plans; turn it off once you know them."
+    "trailWhy": "Plan trail: your route in the plan shows on the ground in freeze time. Handy while you learn the plans; turn it off once you know them.",
+    "change": "Change...",
+    "done": "Done",
+    "lineCaller": "{{name}} calls"
   },
   "practice": {
     "title": "Practice",
@@ -4219,13 +4222,13 @@
     "m-claim": "Cheating claim",
     "m-cup": "Weekend cup",
     "m-hltv": "HLTV viewers",
-    "m-life": "Real life",
+    "m-life": "Away",
     "m-transfers": "Transfers",
     "m-make": "Make a player",
     "m-pickup": "#pickup",
     "m-world": "Living world and events",
     "back": "Back",
-    "m-scrapbook": "Scrapbook"
+    "m-scrapbook": "Scoreboards"
   },
   "morePeople": {
     "notHere": "This career has no Living world data yet. Play a night and come back.",
@@ -4344,13 +4347,13 @@
       "what": {
         "focused": {
           "0": "Just your clan and the league",
-          "1": "The Browser keeps your clan site and the league forums",
+          "1": "Web keeps your clan site and the league forums",
           "2": "No news site, HLTV crowds, cups or tiredness",
           "3": "In matches: the basics (lo3, match point, a short report)"
         },
         "standard": {
           "0": "Everything in Focused, plus extras that ask little of you",
-          "1": "The Browser adds fragwire.net news",
+          "1": "Web adds fragwire.net news",
           "2": "HLTV crowds on big matches",
           "3": "A weekend cup about every 3 weeks (optional)",
           "4": "Tiredness after many scrims; a rest night fixes it",
@@ -4372,7 +4375,7 @@
       },
       "recommended": "Recommended",
       "featureText": {
-        "site": "Your clan's website and the league forums, in the Browser. On at every level.",
+        "site": "Your clan's website and the league forums, under Web. On at every level.",
         "hltv": "A viewer count on big matches. Crowds build reputation and bring sponsors.",
         "cups": "About every 3 weeks, a one-day cup for prize money. Never required.",
         "burnout": "Too many scrims tire players and they play a bit worse. A rest night fixes it.",
@@ -4381,7 +4384,7 @@
         "gear": "Buy gear from the fund for small morale boosts. A PC can break before a match.",
         "transfers": "Bigger clans try to take your star, only after warnings and only if your star is unhappy. You can poach too.",
         "pickup": "Your players join #pickup games between nights. A way to find talent.",
-        "news": "The league's news site and the forum's drama threads, in the Browser. Off in Focused."
+        "news": "The league's news site and the forum's drama threads, under Web. Off in Focused."
       },
       "customizeExtras": "Customize match extras: what you see in the game"
     },
@@ -4546,7 +4549,7 @@
       "tired": "A PUG makes them a little tired and keeps their aim warm."
     },
     "life": {
-      "title": "Real life",
+      "title": "Away",
       "sub": "Exams, jobs, girlfriends, parents and moving house: people miss nights. You hear about it ahead of time and plan around it.",
       "coming": "Coming up",
       "cols": {
@@ -4858,7 +4861,7 @@
           "note": "No crowd in Focused"
         },
         "ritual": {
-          "name": "Scoreboard screenshot + scrapbook",
+          "name": "Scoreboard screenshot, kept in Scoreboards",
           "note": "League matches and finals in Lively, every match in Full"
         },
         "leave": {
@@ -4936,10 +4939,10 @@
       "goalDone": "Done: {{text}}",
       "goalMissed": "Missed: {{text}} ({{got}} of {{target}})",
       "goalSetAfter": "Set after {{night}} vs {{vs}}. {{why}}",
-      "scrapbook": "Scrapbook",
-      "toScrapbook": "Open the scrapbook",
+      "scrapbook": "Scoreboards",
+      "toScrapbook": "Open Scoreboards",
       "scrapAlt": "The final scoreboard on {{map}}",
-      "scrapSaved": "Saved to your scrapbook from the real final score and stats.",
+      "scrapSaved": "Saved to Scoreboards from the real final score and stats.",
       "scrapShots_one": "Plus {{count}} F5 screenshot you took.",
       "scrapShots_other": "Plus {{count}} F5 screenshots you took.",
       "reportText": "The stats page the game showed in its MOTD window after the scoreboard."
@@ -4964,7 +4967,7 @@
       "knife": "knife kills"
     },
     "scrap": {
-      "title": "Scrapbook",
+      "title": "Scoreboards",
       "sub": "The final scoreboard of each night, the way clans took the screenshot for the league admin.",
       "empty": "Nothing yet. With the scoreboard screenshot on, each night's final scoreboard lands here.",
       "alt": "{{us}} vs {{them}} on {{map}}: the final scoreboard",
@@ -4977,7 +4980,7 @@
       "save": "Save image",
       "delete": "Delete",
       "deleting": "Deleting...",
-      "deleteAsk": "Delete this night's scrapbook pictures? This can't be undone.",
+      "deleteAsk": "Delete this night's scoreboard pictures? This can't be undone.",
       "all": "Every night",
       "from": "From {{season}} {{year}}"
     },
@@ -5150,20 +5153,20 @@
     "overview": "This season",
     "thisCareer": "This career",
     "livingWorld": "Living world",
-    "ourSite": "Our clan site",
-    "forums": "League forums",
+    "ourSite": "Our site",
+    "forums": "Forums",
     "hltv": "HLTV",
     "claim": "Cheating claim",
     "crest": "Crest & tag",
     "fund": "Fund",
     "trophies": "Trophies",
-    "scrapbook": "Scrapbook",
+    "scrapbook": "Scoreboards",
     "gear": "Gear",
     "rivals": "Rivals",
     "cups": "Cups",
     "transfers": "Transfers",
     "make": "Make a player",
-    "life": "Real life",
+    "life": "Away",
     "pickup": "#pickup",
     "watching": "Watching",
     "getReady": "Get ready",
@@ -5187,7 +5190,9 @@
     "open": "Career menu",
     "where": "Where you are",
     "scrapOn": "Turn on the scoreboard screenshot ›",
-    "fundSub": "What comes in each match week, what it pays for, and where more money can come from."
+    "fundSub": "What comes in each match week, what it pays for, and where more money can come from.",
+    "friendsCoop": "Friends & co-op",
+    "friendsCoopSub": "Friends play in your clan as themselves, from their own Loner-Strike. Invite one, see who's in, and set how co-op nights run, all on this page."
   },
   "browser": {
     "lead": "The web around your clan: your site, the league forums, fragwire.net and HLTV. Links stay in this window.",
@@ -5205,7 +5210,7 @@
     "links": "Links",
     "done": "Done",
     "internet": "Internet",
-    "backToBrowser": "Back to the Browser",
+    "backToBrowser": "Back to the page",
     "rivalSites": "Rival sites",
     "claimApp": "Answer the claim or file one…",
     "claimThread": "A cheating claim. The league admins review it within a week.",
@@ -5213,7 +5218,33 @@
     "fwTag": "news · matches · HLTV",
     "fwAd": "PINGKING HOSTING · 12-slot public servers from $9.95/mo · 100 tick · Dallas, Chicago, Frankfurt",
     "adminTitle": "League admins",
-    "adminTag": "cheating claims · demo reviews · rulings"
+    "adminTag": "cheating claims · demo reviews · rulings",
+    "pages": {
+      "site": {
+        "title": "Our site",
+        "lead": "Your clan's homepage, the way other clans see it. It writes itself after big nights."
+      },
+      "forum": {
+        "title": "Forums",
+        "lead": "The league's forums: transfer rumors, cheating claims and trash talk. Threads start when something happens."
+      },
+      "news": {
+        "title": "fragwire.net",
+        "lead": "The scene's news site: every league result, and the big stories."
+      },
+      "hltv": {
+        "title": "HLTV",
+        "lead": "Who's watching your big matches. Crowds build reputation and bring sponsors."
+      },
+      "rivalsite": {
+        "title": "Rival sites",
+        "lead": "Your rivals' homepages, and what they say about you."
+      },
+      "claim": {
+        "title": "League admin",
+        "lead": "A cheating claim against your clan: send a demo, or let it ride."
+      }
+    }
   },
   "home": {
     "nextUp": "Next up · {{day}}",
@@ -5272,13 +5303,97 @@
     "signFirst_one": "Sign 1 more player first",
     "signFirst_other": "Sign {{count}} players first",
     "signFirstNote": "A clan needs five: you and four. Sign them in Tryouts before {{day}}.",
-    "signFirstNoteCoach": "You coach from the side, so the clan needs five players. Sign them in Tryouts before {{day}}."
+    "signFirstNoteCoach": "You coach from the side, so the clan needs five players. Sign them in Tryouts before {{day}}.",
+    "needsNone": "Nothing needs you right now.",
+    "needsLocker_one": "{{count}} waiting for your answer in the Locker room",
+    "needsLocker_other": "{{count}} waiting for your answer in the Locker room",
+    "needsLockerWhy": "{{names}}. The next night starts after they hear back.",
+    "answerGo": "Answer",
+    "needsTryouts_one": "Sign {{count}} more player at Tryouts",
+    "needsTryouts_other": "Sign {{count}} more players at Tryouts",
+    "needsTryoutsWhy": "No night starts until the clan has five.",
+    "tryoutsGo": "Tryouts",
+    "needsOffer": "{{clan}} want {{star}}",
+    "needsOfferWhy": "Talk {{star}} into staying, or let them go. It's settled before the roster lock.",
+    "needsWindow_one": "Transfer window: {{count}} week left",
+    "needsWindow_other": "Transfer window: {{count}} weeks left",
+    "needsWindowWhy": "Rosters lock after week {{week}}. No moves after that until the off-season.",
+    "transfersGo": "Transfers",
+    "needsScrim": "No scrim booked before the match",
+    "needsScrimWhy": "Optional. A scrim warms the five up and builds scrim reputation.",
+    "scrimGo": "Find a scrim",
+    "needsFund": "The clan fund is at {{amount}}",
+    "needsFundWhy": "Below $0 there's no server and no Vent.",
+    "fundGo": "Fund",
+    "needsAway_one": "{{names}} can't make it this week",
+    "needsAway_other": "{{names}} can't make it this week",
+    "needsAwayWhy": "Real life. The bench plays; with nobody on the bench, it's four against five.",
+    "awayGo": "Who's away",
+    "lockerThenReady": "Locker room first, then Get ready",
+    "getReadyFirst": "Get ready first",
+    "glance": {
+      "label": "How the clan is doing",
+      "tableBig": "{{place}} of {{count}}",
+      "tableNone": "No games yet",
+      "tableSub": "{{won}} won, {{lost}} lost · top {{cut}} go to the playoffs",
+      "tableSubEnded": "{{won}} won, {{lost}} lost · the season's over",
+      "form": "Form",
+      "formBig": "{{won}} of last {{count}}",
+      "formNone": "No league games yet",
+      "formSub_one": "league · {{count}} scrim played",
+      "formSub_other": "league · {{count}} scrims played",
+      "won": "W",
+      "lost": "L",
+      "drawn": "D",
+      "wonTitle": "Won {{us}} : {{them}} against {{clan}}",
+      "lostTitle": "Lost {{us}} : {{them}} against {{clan}}",
+      "drawnTitle": "Tied {{us}} : {{them}} against {{clan}}",
+      "fund": "Clan fund",
+      "fundSub": "+${{in}} in, -${{out}} out each match week",
+      "roster": "Roster",
+      "rosterBig_one": "{{count}} player",
+      "rosterBig_other": "{{count}} players",
+      "fresh": "all fresh",
+      "tired_one": "{{count}} tired",
+      "tired_other": "{{count}} tired",
+      "nobodyAway": "nobody away",
+      "away_one": "{{count}} away",
+      "away_other": "{{count}} away"
+    },
+    "seasonOver": "{{season}} {{year}} · season over",
+    "seasonOverLine": "That's the season. See how it ended, and start the next one, in League.",
+    "newSeason": {
+      "title": "New season: {{season}} {{year}}",
+      "up": "Moved up from {{from}} to {{to}}.",
+      "down": "Down from {{from}} to {{to}}.",
+      "same": "Same division: {{to}}.",
+      "last": "Last season: {{place}} of {{clans}}, {{won}} won, {{lost}} lost.",
+      "prize": "${{prize}} prize money went into the fund. It's at ${{fund}} now.",
+      "fund": "The fund is at ${{fund}}.",
+      "clans": "In your league this season: {{names}}.",
+      "clansMore": "In your league this season: {{names}} and {{count}} more.",
+      "offseason": "Over the off-season",
+      "ok": "Got it",
+      "table": "See the league"
+    },
+    "newNote": {
+      "tag": "New",
+      "ok": "Got it",
+      "more": "How it works",
+      "fund": "The clan fund moves every match week: members chip in, the server and Vent cost money. Below $0 they go.",
+      "report": "Some results come from the league report: bots played them by the numbers and no server ran.",
+      "rival": "{{clan}} is your rival now (the RIVAL tag in the table). Derby nights play hotter, and the forums notice.",
+      "hltv": "A crowd on HLTV: about {{count}} expected for your next night. Crowds build reputation and bring sponsors.",
+      "reputation": "Scrim reputation: turning a scrim down, not showing up or quitting early drops it. Other clans read it before they say yes.",
+      "away": "Real life: now and then a player misses a night (exams, jobs, moving house). You hear a week ahead.",
+      "form": "Form: how each player's last three nights went. Hot players play a little better, cold ones a little worse."
+    }
   },
   "guide": {
     "title": "First week",
     "of": "step {{n}} of {{count}}",
     "skip": "Skip the guide",
-    "handoff": "that's the basics. the rest explains itself the first time you open it: the fund, rivals, crowds, cups. the guide's in Career settings › Help if you want it again",
+    "handoff": "that's the basics. the rest explains itself the first time it shows up: watch for the New notes on Home. the guide's under Help if you want it again",
     "handoffOk": "Got it",
     "steps": {
       "team": {
@@ -5335,11 +5450,11 @@
       }
     },
     "next": "Next ›",
-    "skipAsk": "Skip the first-week guide? You can bring it back in Career settings › Help.",
+    "skipAsk": "Skip the first-week guide? You can bring it back from Help.",
     "after": "After step {{n}}"
   },
   "help": {
-    "sub": "The first-week guide, and where things are.",
+    "sub": "The first-week guide, what each thing means, and where things are.",
     "guideText": "Six short steps you do anyway: meet the clan, answer the Locker room, get ready, play, read the result, your first match night.",
     "guideAgain": "Show the first-week guide again",
     "guideBack": "The guide is back, on every Career page until your first match night.",
@@ -5347,11 +5462,29 @@
     "where": {
       "week": "the next night, what waits for you, the week.",
       "locker": "your clan on IRC, #find-a-scrim and #pickup.",
-      "team": "the five, your role, recruiting, transfers, real life, friends in co-op.",
+      "team": "the five, your role, recruiting, transfers, who's away, friends and co-op.",
       "league": "the table, the season, rivals and cups.",
       "browser": "the web around your clan: your site, the league forums, fragwire.net, HLTV.",
-      "clan": "your crest, the fund, gear, trophies, the scrapbook.",
-      "settings": "how this career plays, Living world, notifications, storage, co-op."
+      "clan": "the fund, gear, your crest, trophies, the final scoreboards.",
+      "settings": "how this career plays, Living world, notifications, storage, advanced."
+    },
+    "whatTitle": "What's what",
+    "whatSub": "What the words on Career's pages mean, and where each one is explained.",
+    "whatGo": "Open",
+    "what": {
+      "fund": "Clan fund: the clan's shared money. Members chip in each match week; the server and Vent cost money.",
+      "table": "The table: won, lost and rounds. Above the dashes goes to the playoffs.",
+      "form": "Form: how a player's last three nights went (hot, steady, cold).",
+      "mood": "Mood: how a player feels about the clan and you (Loyal, Happy, Fine...). It moves with results and your answers.",
+      "report": "League report: a result bots played by the numbers, with no server running.",
+      "rival": "Rival: a clan you keep meeting. Derby nights play hotter.",
+      "hltv": "HLTV crowd: viewers on a big match. Crowds build reputation and bring sponsors.",
+      "reputation": "Scrim reputation: whether clans can count on you to show up and finish.",
+      "knows": "Knows it: how well each player knows a plan, 0 to 100. Practice raises it.",
+      "cups": "Weekend cups: one-day brackets for prize money. Never required.",
+      "worlds": "World Finals: the LAN at the end of the season, for the top clans of each region.",
+      "away": "Away: a player who misses a night for real-life reasons, with a week's warning.",
+      "transfers": "Transfers: bigger clans can try to take your star; you can go after theirs."
     }
   },
   "choose": {

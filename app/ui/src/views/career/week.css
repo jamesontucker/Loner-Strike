@@ -421,7 +421,8 @@
 
 /* careerux review fixes ------------------------------------------------------------------ */
 /* one main button on Home: the week's tiles get secondary buttons (the Next up card has the one) */
-@media (min-width: 900px) { .hm-days { grid-template-columns: var(--wk-cols) !important; } }
+/* (the week stays one row from 600px: at 820 tonight's card isn't pushed to a row of its own; CAREER-IA P-12) */
+@media (min-width: 600px) { .hm-days { grid-template-columns: var(--wk-cols) !important; } }
 .hm-days .wk-go { background: var(--panel-2, #4e5b45); color: var(--bone); box-shadow: var(--raised); min-height: 32px; padding: 6px 14px; font-size: 14px; line-height: 20px; }
 .hm-days .wk-day:not(:has(.career-night)) .wk-dim, .hm-days .wk-day:not(:has(.career-night)) p { font-size: 11px; }
 /* Get ready's Play now: the same place on every step, a second way (not the page's main button) */
@@ -466,3 +467,41 @@
 /* a league match the hidden server couldn't start (Week.tsx SimProblemBox) */
 .wk-simproblem { border-left: 4px solid var(--wk-red); grid-column: 1 / -1; }
 .wk-simproblem p { margin: 0 0 8px; overflow-wrap: anywhere; }
+
+/* Home answers "what now" (CAREER-IA M1/M2; F-10, F-27): Needs you with who and why, the clan at a
+   glance, the season's end in Next up's place, the New season card and the New notes */
+.hm-needs h2 { display: flex; align-items: center; gap: 8px; }
+.hm-needs-n { background: var(--signal); color: var(--signal-ink); font: 700 13px/20px var(--text); padding: 0 7px; }
+.hm-needs-txt { display: grid; gap: 1px; min-width: 0; }
+.hm-needs-txt b { font-weight: 600; }
+.hm-needs-txt small { color: var(--bone-dim); font-size: 13px; }
+.hm-needs li.urgent .hm-needs-txt b::before { content: "!"; display: inline-block; width: 16px; margin-inline-end: 6px; text-align: center; background: var(--signal); color: var(--signal-ink); font-weight: 800; }
+.hm-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.hm-tile { display: grid; gap: 2px; align-content: start; text-align: start; border: 0; cursor: pointer; color: var(--bone); font: inherit; }
+.hm-tile:hover { background: #4e5a46; }
+.hm-tile:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.hm-tile b { font: 800 24px/1.1 var(--head, "Big Shoulders Stencil Display", Impact, sans-serif); letter-spacing: .02em; }
+.hm-tile small { color: var(--bone-dim); font-size: 13px; }
+.hm-tile.bad b { color: var(--cvd-bad, #e9a066); }
+.hm-form { display: inline-flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.hm-form i { font-style: normal; font-weight: 800; font-size: 11px; line-height: 16px; width: 16px; text-align: center; background: #5d6452; color: var(--bone); }
+.hm-form i.won { background: var(--cvd-win, #a8c26a); color: #1d2416; }
+.hm-form i.lost { background: var(--cvd-loss, #e9a066); color: #2a1610; }
+.hm-form > span { margin-inline-start: 3px; }
+.hm-ended { border-top-color: var(--warn, #e5ca8d); }
+.hm-ended .career-warn { display: block; margin-top: 4px; }
+.hm-season { margin: 0 0 14px; border-inline-start: 3px solid var(--warn, #e5ca8d); }
+.hm-season h2 { margin: 2px 0 6px; }
+.hm-season h3 { margin: 10px 0 4px; font-size: 15px; }
+.hm-season-list { margin: 0 0 10px; padding-inline-start: 18px; display: grid; gap: 3px; }
+.hm-new { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; border-inline-start: 3px solid var(--warn, #e5ca8d); background: rgba(229, 202, 141, .08); padding: 8px 14px; margin: 0 0 14px; }
+.hm-new p { flex: 1 1 320px; margin: 0; }
+.hm-guide-handoff { margin-top: 0; }
+@media (max-width: 1100px) {
+  .hm-top { grid-template-columns: 1fr; }
+  .hm-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Help: What's what */
+.hm-what-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hm-what-list li { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px solid rgba(0, 0, 0, .2); }
+.hm-what-list li:first-child { border-top: 0; padding-top: 0; }
