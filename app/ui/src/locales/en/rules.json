@@ -161,7 +161,9 @@
     "deathrun_semiclip": "Runners pass through each other instead of pushing each other into the traps",
     "sj_kick": "How hard a kick sends the ball (Strength upgrades add to it)",
     "sj_reset": "A ball nobody touches goes back to the middle after this long",
-    "sj_goalsafety": "How close to their own goal the goal's mascot attacks enemies, against camping in front of the goal"
+    "sj_goalsafety": "How close to their own goal the goal's mascot attacks enemies, against camping in front of the goal",
+    "fn_freeze_duration": "How long the frost crate's grenade freezes a racer",
+    "fn_hitself": "Whether the frost grenade can freeze whoever threw it"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

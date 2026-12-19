@@ -96,7 +96,7 @@ new const MODE_FAMILIES[][][] =
 	{ "zp_gamemode_delay", "zp5 ze" }, { "zp_respawn_delay", "zp5" }, { "zp_leap_zombies", "zombie" }, { "zp_leap_zombie", "zp5" }, { "zp_ammop_", "zp5 ze" }, { "zp_buy_custom_time", "zp5 ze" }, { "zp_nvision_zombie", "zp5 ze" }, { "zp_human_armor_default", "zp5 ze" }, { "zp_grenade_frost_duration", "zp5 ze" }, { "zp_remove_doors", "zombie zp5" }, { "zp_knockback", "zombie" }, { "zp_delay", "zombie" }, { "zp_extra_items", "zombie" }, { "zp_zombie_classes", "zombie" }, { "zp_human_last_extrahp", "zombie" }, { "zp_zombie_armor", "zombie" }, { "zp_human_damage_reward", "zombie" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
 	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
 	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
-	{ "bb_", "basebuilder" }, { "gm_botbuild", "basebuilder" }, { "sj_", "soccerjam" }, { "deathrace_", "deathrace" }
+	{ "bb_", "basebuilder" }, { "gm_botbuild", "basebuilder" }, { "sj_", "soccerjam" }, { "fn_", "deathrace" }, { "deathrace_", "deathrace" }
 }
 
 // General rows a mode replaces with its own or forces itself, hidden in those modes (by the mode, not by
@@ -351,6 +351,8 @@ new const SETTINGS[][SettingData] =
 	{ "deathrace_touch_breaktype", "Crates break on", "1 2 0", "Touch (crates)|Touch (all breakables)|Shots only", CAT_MATCH, SC_MODE, "" },
 	{ "deathrace_reincarnation_status", "Respawn where you died", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "deathrace_slipstream", "Slipstream", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "fn_freeze_duration", "Frost freeze time", "2 4 6", "2s|4s|6s", CAT_MATCH, SC_MODE, "" },
+	{ "fn_hitself", "Frost hits thrower", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_zombie_health", "Zombie health", "2500 5000 10000", "2500|5000|10000 (classic ZE)", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },

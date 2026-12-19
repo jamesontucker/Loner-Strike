@@ -1579,6 +1579,21 @@
       "1": "On"
     }
   },
+  "fn_freeze_duration": {
+    "name": "Frost freeze time",
+    "options": {
+      "0": "2s",
+      "1": "4s",
+      "2": "6s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Frost hits thrower",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Zombie health",
     "options": {
