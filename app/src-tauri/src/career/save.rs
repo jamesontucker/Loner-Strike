@@ -752,7 +752,7 @@ mod tests {
         let t = to_text(&c).unwrap();
         assert_eq!(from_text(&t), Some(c.clone()));
         // a changed value without a new checksum isn't trusted
-        assert_eq!(from_text(&t.replace("\"fund\": 60", "\"fund\": 6000")), None);
+        assert_eq!(from_text(&t.replace("\"fund\":60", "\"fund\":6000")), None);
         assert_eq!(from_text("{}"), None);
         assert_eq!(from_text("not json"), None);
     }

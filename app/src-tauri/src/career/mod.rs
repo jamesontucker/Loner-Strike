@@ -5469,7 +5469,13 @@ mod tests {
         let dir = here.join(&c.id);
         std::fs::create_dir_all(dir.join("site")).unwrap();
         std::fs::write(dir.join("site").join("banner.png"), b"\x89PNG\r\n\x1a\nx").unwrap();
+        // (a season behind it, moved out beside career.json: its Locker room and stats come too)
+        c.extra.insert("history".into(), json!([{"season": "spring", "year": 2004}]));
+        archive::move_season(&mut c);
+        c.moved.stats = vec![json!({"season": "spring", "year": 2004, "matches": [{"night": "w1"}]})];
+        let spring = c.moved.seasons[0].clone();
         save::save_to(&dir, &c).unwrap();
+        let mut c = save::load_from(&dir).unwrap().0;
         let tid = consequences::begin_transfer(&mut c).unwrap();
         let mut file = save::export(&dir, &c);
         file["transfer"] = json!(tid);
@@ -5493,6 +5499,9 @@ mod tests {
         assert!(consequences::check_open(&back).is_ok());
         assert!(recs2.join(rec).is_file());
         assert!(there.join(&back.id).join("site").join("banner.png").is_file());
+        let moved = save::load_from(&there.join(&back.id)).unwrap().0;
+        assert_eq!(archive::read(&there.join(&back.id), &moved, "2004-spring"), Some(spring), "the past season's Locker room came with it");
+        assert_eq!(archive::stats(&there.join(&back.id), &moved).len(), 1, "and its stats");
         // once used, never again on this computer
         assert!(import_bundle(&there, &good, &recs2).is_err());
         let _ = std::fs::remove_dir_all(&base);
