@@ -11,8 +11,8 @@ does at 10 bots, with room for a bad round; see M-004 in the 2.0 smoke audit):
   --min-rounds 1       rounds with bots in them (a run shorter than one race says nothing: fails)
   --min-finish-rounds 0.5   share of rounds in which at least one bot finished
   --min-median 0.5     the median bot's share of the course reached, over every bot-round
-  --min-finishers 0.1  share of bot-rounds that finished (gm_race_wait 30 ends the round 30 s after the winner, and
-                       he/ka_kart-race's own finish kills everyone 7 s after the winner: one finisher a round there)
+  --min-finishers 0.1  share of bot-rounds that finished (gm_race_wait 30 ends the round 30 s after the winner); a finisher
+                       in every round passes too (he/ka_kart-race's own finish kills everyone 7 s after the winner: one a round)
 Only bots count (STEAM ids of people are left out). --json prints the numbers as one JSON line too.
 """
 import argparse, glob, json, os, re, statistics, sys
@@ -77,7 +77,9 @@ def main():
         fails.append('a bot finished in %d of %d rounds (want %.0f%%)' % (fin_rounds, len(rounds), 100 * a.min_finish_rounds))
     if share and med < a.min_median:
         fails.append('median bot got %.0f%% of the course (want %.0f%%)' % (100 * med, 100 * a.min_median))
-    if share and finishers / len(share) < a.min_finishers:
+    # (a map whose own finish ends the round - he/ka_kart-race kill everyone 7 s after the winner - allows one finisher a round:
+    # at 16 bots that is 6%, under any share worth asking for. A finisher in every round passes too.)
+    if share and finishers / len(share) < a.min_finishers and finishers < len(rounds):
         fails.append('%.0f%% of bot-rounds finished (want %.0f%%)' % (100 * finishers / len(share), 100 * a.min_finishers))
     s['gate'] = 'FAIL' if fails else 'PASS'
     print('race gate %s: %d rounds, %d bot-rounds, median %.0f%% of the course, mean %.0f%%, rounds with a finish %d, finishers %d (%.0f%%)%s'
