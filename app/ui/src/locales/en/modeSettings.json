@@ -1222,6 +1222,24 @@
       "2": "1 per 12 players"
     }
   },
+  "gm_ze_zombie_speed": {
+    "name": "Zombie speed",
+    "options": {
+      "0": "250 (a knife's)",
+      "1": "280",
+      "2": "320 (classic ZE)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Human speed bonus",
+    "options": {
+      "0": "None",
+      "1": "+10",
+      "2": "+20 (classic ZE)",
+      "3": "+30"
+    }
+  },
   "ls_heal_slot": {
     "name": "Healing items in slot 5",
     "options": {

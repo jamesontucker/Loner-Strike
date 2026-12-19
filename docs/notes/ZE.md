@@ -1426,3 +1426,43 @@ rounds each, and moon_palace escaped 3 times in 6. The boost queue (a second bas
   west walkways, the teleports' landing or the far side: 55% of human trace rows were in the pit under the bridge.
   Why play differs from the planned route wasn't found.
 - ls30: blackmesa 1/33, moon 1/13. ZE tuning stops here.
+
+## ZE speeds (2.0, branch ze-speed-120)
+
+The owner played ZE and the zombies didn't keep up. Shipped: ZP5's Classic zombie class at 0.75 of the gun's speed (a
+knife's 250 → 187), humans 221-250 with their guns. Classic CS 1.6 ZE servers (z0h1r-LK/Zombie_Escape's
+zombie_escape.cfg: `ze_zombie_speed 320`, `ze_human_speed_factor 20`, `sv_maxspeed 1000`) run zombies faster than
+the humans, and the humans get a bonus on top of their gun's speed.
+
+- `gm_ze_zombie_speed` (250 / 280 / 320 / 350, ze.cfg 320): every zombie, the first ones too, whatever ZP's class
+  says. gm_ze sets it in ZP's cs_maxspeed_api when a player is infected (after zp50_class_zombie set the class's
+  0.75 in the same forward), so the API puts it back on every speed reset; gm_ze's own post hook on
+  `Ham_CS_Player_ResetMaxSpeed` sets it too, so the order of the two hooks doesn't matter. A speed of 1 (freeze time,
+  a frost grenade) is left alone.
+- `gm_ze_human_speed_bonus` (0 / 10 / 20 / 30, ze.cfg 20): added to the speed of whatever gun a human holds, on
+  every reset (a weapon switch, a zoom, a spawn, a cure).
+- `sv_maxspeed`: ze.cfg already sets 9999 (base.cfg puts 320 back for every other mode); gm_ze raises it to the
+  fastest of its speeds if something lowered it. A setting changed live (the Rules page) reaches everyone at once.
+- Bots: the brain runs at `pev->maxspeed` (CBot::GetMoveSpeed), no cap of its own. Measured from the trace's speed
+  column (rows on the move), see below.
+- Not changed: the brain's ZE cover rule (LsZeCover) still says "a human outruns a zombie, 240 to 190-225". At 320
+  that's no longer true. The back of the pack holds 3-5 s against a zombie 250-1100 away, which now reaches it in
+  1-3.5 s, and only knockback stops it.
+
+Bench (testbench_ubuntu ~/zespeed, brain r11b `710a4dc6`, 16 bots, 15 min per run; before = feat14-120's gm_ze,
+after = this branch; zan.py: zombies' walk distance behind the lead human, stuck = >= 8 s within 48 u while jumping):
+
+| map, build | rounds | humans escaped | infections/round | behind lead | stuck s (zombies / humans) | run speed p90 (zombies / humans) |
+|---|---|---|---|---|---|---|
+| glacial before (x2) | 9 | 9 | 4.0, 5.8 | 7169, 6059 | 590/679, 388/746 | 240-251 / 242-243 |
+| glacial 320/+20 (x2) | 14 | 4 (3, 1) | 9.0, 9.8 | 4472, 4315 | 184/948, 512/288 | 322-326 / 265-267 |
+| glacial 280/+20 | 6 | 4 | 8.9 | 4353 | 54/281 | 282 / 265 |
+| dustwood before (x2) | 4 | 2 | 8.0, 8.5 | 7086, 9024 | 880/611, 2584/448 | 197-221 / 236-240 |
+| dustwood 320/+20 (x2) | 8 | 0 | 11.0, 13.2 | 4206, 5230 | 492/188, 714/268 | 322 / 265 |
+| dustwood 280/+20 | 4 | 0 | 11.0 | 4707 | 234/217 | 282 / 262 |
+
+Bots run at the set speeds (zombies' p90 sits on 320 or 280, humans' on their gun +20). Stuck time is no worse.
+Zombies now catch stragglers: about twice the infections per round, and they stay much closer to the lead human.
+On glacial the humans still escape some rounds (4 of 14 at 320, 4 of 6 at 280). On dustwood they never did, even at
+280 (0 of 12), against 2 of 4 before. The default stays 320, as classic ZE; whether dustwood's human play needs work
+for it is the owner's call.

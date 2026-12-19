@@ -488,6 +488,11 @@ mod tests {
         assert!(table_choices(row("gm_botlang_other")).0.starts_with("en any de "));
         assert!(table_choices(row("amx_language")).0.starts_with("en ru "));
         assert_eq!(family_of("gm_ze_knockback"), Some(vec!["ze".to_string()]));
+        for c in ["gm_ze_zombie_speed", "gm_ze_human_speed_bonus"] {
+            assert_eq!(family_of(c), Some(vec!["ze".to_string()]), "{c}");
+            let r = row(c);
+            assert_eq!((r.cat, r.scope, r.values.split(' ').count(), r.labels.split('|').count()), (CAT_MATCH, SC_MODE, 4, 4), "{c}");
+        }
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);
         assert_eq!(row("gm_gg_order").flag, "g");

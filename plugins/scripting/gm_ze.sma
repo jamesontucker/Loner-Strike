@@ -14,6 +14,10 @@
 	  - the zombies win once every human is infected, or when the round time runs out (the humans
 	    still out are lost);
 	  - zombies don't buy extra items (ZP's menu shows them none);
+	  - speeds as classic CS 1.6 ZE servers play them: every zombie (the first ones too) runs at
+	    gm_ze_zombie_speed (320) whatever ZP's zombie class says, and humans get gm_ze_human_speed_bonus
+	    (20) on top of the gun in their hands (a knife's 250 runs 270). sv_maxspeed is kept at least as
+	    high as the fastest of them (ze.cfg sets 9999; base.cfg puts 320 back for the next mode);
 	  - a map whose end is known to kill everywhere (made for a server plugin that rescues the humans
 	    there: ze_glacial_facility_dp's "copter" isn't in the map), listed in gm_ze_rescue_maps: the
 	    humans within gm_ze_rescue units of whoever set the end off are rescued - the end's hurt
@@ -26,6 +30,7 @@
 	(gm_zpbots tells it who is a zombie).
 
 	Cvars: gm_ze 1, gm_ze_first_per 8, gm_ze_zombie_health 5000, gm_ze_knockback 2.0 (ze.cfg 2.5),
+	gm_ze_zombie_speed 320, gm_ze_human_speed_bonus 20,
 	gm_ze_rescue 900, gm_ze_rescue_maps "" (map names, space-separated; ze.cfg lists the confirmed ones),
 	gm_ze_debug 0
 */
@@ -42,6 +47,8 @@
 native zp_core_is_zombie(id)
 native zp_core_infect(id, attacker = 0)
 native zp_gamemodes_get_current()
+// (ZP5's cs_maxspeed_api: the speed it puts back each time the game resets a player's speed)
+native cs_set_player_maxspeed(id, Float:maxspeed, multiplier = false)
 
 #define ZP_NO_GAME_MODE -2
 #define ZP_ITEM_DONT_SHOW 2
@@ -57,6 +64,7 @@ native zp_gamemodes_get_current()
 
 new g_pOn, g_pFirstPer, g_pHealth, g_pDebug
 new g_pDelay, g_pRoundTime, g_pFirstMult
+new g_pZombieSpeed, g_pHumanBonus, g_pMaxSpeed
 new bool:g_started, bool:g_escape, bool:g_ended
 new g_count
 new Float:g_roundStart
@@ -107,6 +115,8 @@ public plugin_init()
 	g_pFirstPer = register_cvar("gm_ze_first_per", "8")
 	g_pHealth = register_cvar("gm_ze_zombie_health", "5000")
 	register_cvar("gm_ze_knockback", "2.0")	// (read by zp50_knockback)
+	g_pZombieSpeed = register_cvar("gm_ze_zombie_speed", "320")
+	g_pHumanBonus = register_cvar("gm_ze_human_speed_bonus", "20")
 	g_pDebug = register_cvar("gm_ze_debug", "0")
 	g_pRescue = register_cvar("gm_ze_rescue", "900")
 	g_pRescueMaps = register_cvar("gm_ze_rescue_maps", "")
@@ -120,6 +130,8 @@ public plugin_init()
 	// zombies' bots had no spawn noted, so they turned where they stood while people were sent back)
 	RegisterHamPlayer(Ham_Spawn, "fw_spawn_post", 1)
 	RegisterHamPlayer(Ham_Killed, "fw_killed_post", 1)
+	// (after the game and ZP's cs_maxspeed_api: a weapon switch, a zoom, a spawn, an infection all come through here)
+	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "fw_reset_maxspeed_post", 1)
 	RegisterHam(Ham_Use, "trigger_hurt", "fw_hurt_use_post", 1)
 	RegisterHam(Ham_Use, "func_button", "fw_button_use_post", 1)
 	RegisterHam(Ham_Use, "func_rot_button", "fw_button_use_post", 1)
@@ -137,6 +149,12 @@ public plugin_cfg()
 	g_pDelay = get_cvar_pointer("zp_gamemode_delay")
 	g_pRoundTime = get_cvar_pointer("mp_roundtime")
 	g_pFirstMult = get_cvar_pointer("zp_zombie_first_hp_multiplier")
+	g_pMaxSpeed = get_cvar_pointer("sv_maxspeed")
+	hook_cvar_change(g_pZombieSpeed, "speed_changed")
+	hook_cvar_change(g_pHumanBonus, "speed_changed")
+	if (g_pMaxSpeed)
+		hook_cvar_change(g_pMaxSpeed, "speed_changed")
+	raise_maxspeed()
 	new ver = get_cvar_pointer("ls_mode_ver")
 	g_brain = ver && get_pcvar_num(ver) >= 5
 	set_task(0.5, "task_check", TASK_CHECK, _, _, "b")
@@ -221,6 +239,7 @@ public ev_new_round()
 	if (!get_pcvar_num(g_pOn))
 		return
 	brain("ze on")
+	raise_maxspeed()
 	g_count = g_pDelay ? get_pcvar_num(g_pDelay) : 10
 	set_task(1.0, "task_count", TASK_COUNT, _, _, "a", g_count)
 	// (once the game has put the map back: this message comes just before it does)
@@ -398,13 +417,81 @@ send_back(id)
 	set_pev(id, pev_fixangle, 1)
 }
 
-// a zombie's health: ZE's, not the class's (the first zombie's multiplier comes after, from ZP)
+// a zombie's health and speed: ZE's, not the class's (the first zombie's multiplier comes after, from ZP).
+// (zp50_class_zombie set its class's speed in this same forward, before this plugin's turn: ZE's
+// replaces it in cs_maxspeed_api, which puts it back on every reset whichever hook runs first)
 public zp_fw_core_infect_post(id, attacker)
 {
 	ze_infected(id, attacker)
-	if (get_pcvar_num(g_pOn) && is_user_alive(id))
-		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)))
+	if (!get_pcvar_num(g_pOn) || !is_user_alive(id))
+		return
+	set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)))
+	apply_speed(id)
 }
+
+/* ---- speeds ---- */
+
+Float:zombie_speed()
+	return floatclamp(get_pcvar_float(g_pZombieSpeed), 100.0, 2000.0)
+
+Float:human_bonus()
+	return floatclamp(get_pcvar_float(g_pHumanBonus), 0.0, 500.0)
+
+// sv_maxspeed caps everyone's run: at least the fastest speed here (a zombie, or a human with a scout's 260)
+raise_maxspeed()
+{
+	if (!g_pMaxSpeed || !get_pcvar_num(g_pOn))
+		return
+	new Float:need = floatmax(zombie_speed(), 260.0 + human_bonus())
+	if (get_pcvar_float(g_pMaxSpeed) < need)
+	{
+		log_amx("[ze] sv_maxspeed %.0f raised to %.0f: ZE's speeds need it", get_pcvar_float(g_pMaxSpeed), need)
+		set_pcvar_float(g_pMaxSpeed, need)
+	}
+}
+
+// a zombie: ZE's speed, kept by cs_maxspeed_api; then the speed worked out again now
+apply_speed(id)
+{
+	if (zp_core_is_zombie(id))
+		cs_set_player_maxspeed(id, zombie_speed(), false)
+	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id)
+}
+
+// The game has just put this player's speed back (its gun's, or 1 in freeze time or frozen by a frost
+// grenade - those stay): a zombie runs at ZE's speed, a human gets the bonus on top of the gun's
+public fw_reset_maxspeed_post(id)
+{
+	if (!get_pcvar_num(g_pOn) || !is_user_alive(id))
+		return
+	new Float:m
+	pev(id, pev_maxspeed, m)
+	if (m <= 1.0)
+		return
+	new Float:s = zp_core_is_zombie(id) ? zombie_speed() : m + human_bonus()
+	if (s == m)
+		return
+	set_pev(id, pev_maxspeed, s)
+	engfunc(EngFunc_SetClientMaxspeed, id, s)
+}
+
+// a setting changed while ZE plays (the Rules page): everyone at the new speed now
+public speed_changed(pcvar, const old[], const now[])
+{
+	if (pcvar == g_pMaxSpeed)
+	{
+		// (someone lowered it below ZE's speeds: up again, next frame - not inside its own change)
+		set_task(0.1, "raise_maxspeed_task")
+		return
+	}
+	raise_maxspeed()
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_alive(id))
+			apply_speed(id)
+}
+
+public raise_maxspeed_task()
+	raise_maxspeed()
 
 // once the escape went off nobody comes back
 public zp_fw_deathmatch_respawn_pre(id)
