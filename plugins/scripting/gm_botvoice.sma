@@ -971,6 +971,10 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[]
 	// (an answer to an order while another line is being said or made, or waits: a close pack phrase - it
 	// plays at once - rather than a live line made after the others; on a free channel, the live line's own words)
 	line = pack_line(n, live && ack != 2 && !(ack && (g_QN > 0 || !channel_free(get_gametime()))), g_Voice[id])
+	// (the pack's "one left." only when one is: a line that came near it, "1 more" or "last", is said in its
+	// own words, or typed, when the scoreboard has more than one alive - 2026-12-18)
+	if (line >= 0 && equal(g_LName[line], "oneleft") && enemies_alive(id) != 1)
+		line = -1
 	// (a later taker's answer: its pack phrase, else typed - never a live line)
 	if (ack == 2 && line < 0)
 		return 0
@@ -997,6 +1001,18 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[]
 	else
 		chance = floatmin(w, 1.0)    // the pack alone: every line it has (from a bot that rarely talks, some)
 	return random_float(0.0, 1.0) < chance ? 1 : 0
+}
+
+// the living on the other side from this bot (-1: on no side)
+enemies_alive(id)
+{
+	new t = get_user_team(id), n
+	if (t != 1 && t != 2)
+		return -1
+	for (new i = 1; i <= MaxClients; i++)
+		if (is_user_alive(i) && get_user_team(i) == 3 - t)
+			n++
+	return n
 }
 
 // The pack line for what bot chat typed (normalized): word for word (the pack's phrases, then the near ones),

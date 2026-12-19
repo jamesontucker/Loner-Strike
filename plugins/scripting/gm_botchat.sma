@@ -186,7 +186,7 @@ native hb_bot_hacker(id)
 // (a full 32-player team's "everyone follow me" alone is about 15 answers, with chat besides; TASK_STOP + a slot
 // must stay under TASK_DIRECTOR, so 90 at most)
 #define MAX_PENDING  48
-#define FACTS_N      8     // g_AiFact: hp, kills, deaths, money, us, them, round, alive
+#define FACTS_N      10    // g_AiFact: hp, kills, deaths, money, us, them, round, alive, Ts alive, CTs alive
 #define MAX_CHAIN    3
 
 new g_pAskTest		// gm_botchat_test (the bot simulation only)
@@ -4404,7 +4404,9 @@ fill_state(id, text[], len)
 	new team = get_user_team(id)
 	if (team == 1 || team == 2)
 	{
-		new us = g_Score[team], them = g_Score[3 - team]
+		// (a Career night's match score, not the engine's: model_score)
+		new us, them, r
+		model_score(team, us, them, r)
 		replace_string(text, len, "{us}", fmt("%d", us))
 		replace_string(text, len, "{them}", fmt("%d", them))
 		replace_string(text, len, "{diff}", fmt("%d", abs(us - them)))
@@ -4845,7 +4847,9 @@ fact_match(id, other, const k[], const o[], const v[])
 		new team = get_user_team(id)
 		if (team != 1 && team != 2)
 			return -1
-		have = float(g_Score[team] - g_Score[3 - team])
+		new us, them, r
+		model_score(team, us, them, r)
+		have = float(us - them)
 	}
 	else if (equal(k, "vs"))
 		have = (other > 0 && other <= MaxClients) ? float(g_KilledBy[id][other]) : 0.0
@@ -8194,7 +8198,9 @@ resolve_state(section[], len, human, bot)
 	else if (equal(section, "r_score"))
 	{
 		new bt = get_user_team(bot)
-		new us = (bt == 1 || bt == 2) ? g_Score[bt] : 0, them = (bt == 1 || bt == 2) ? g_Score[3 - bt] : 0
+		new us, them, r
+		if (bt == 1 || bt == 2)
+			model_score(bt, us, them, r)
 		copy(section, len, us > them ? "r_score_ahead" : us < them ? "r_score_behind" : "r_score_tied")
 	}
 	else if (equal(section, "r_how"))
@@ -21042,7 +21048,8 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	new bt = get_user_team(bot)
 	if (bt == 1 || bt == 2)
 	{
-		new us = g_Score[bt], them = g_Score[3 - bt]
+		new us, them, r
+		model_score(bt, us, them, r)
 		json_field(body, charsmax(body), "score", us > them ? fmt("%d %d us", us, them) : us < them ? fmt("%d %d them", them, us) : fmt("%d %d tied", us, them))
 	}
 	if (g_CtxPlace[0])
@@ -23612,10 +23619,31 @@ model_facts_now(bot, f[FACTS_N])
 	f[1] = max(get_user_frags(bot), 0)
 	f[2] = get_user_deaths(bot)
 	f[3] = g_BuyMode ? cs_get_user_money(bot) : -1
-	f[4] = (bt == 1 || bt == 2) ? g_Score[bt] : -1
-	f[5] = (bt == 1 || bt == 2) ? g_Score[3 - bt] : -1
-	f[6] = max(g_RoundNo, 1)
+	// (the score and round as the prompt has them: a Career night's from gm_scrim, not the engine's)
+	new us = -1, them = -1, r = max(g_RoundNo, 1)
+	if (bt == 1 || bt == 2)
+		model_score(bt, us, them, r)
+	f[4] = us
+	f[5] = them
+	f[6] = max(r, 1)
 	f[7] = is_user_alive(bot)
+	// how many are alive on each side: the scoreboard's, what a count it says is checked against
+	alive_counts(f[8], f[9])
+}
+
+// The living on each side (the scoreboard and the kill feed: what anyone in the game knows)
+alive_counts(&ts, &cts)
+{
+	ts = cts = 0
+	for (new i = 1; i <= MaxClients; i++)
+		if (is_user_alive(i))
+		{
+			new t = get_user_team(i)
+			if (t == 1)
+				ts++
+			else if (t == 2)
+				cts++
+		}
 }
 
 // group `g` of the last match as a number (-1 when it's empty)
@@ -23747,6 +23775,10 @@ bool:model_check_facts(bot, const said[], why[], len)
 			}
 		}
 	}
+	// how many are left ("1 t", "2 left", "last one", "1v3"): the real count, as the scoreboard has it
+	// when it was asked or now (2026-12-18: "lol 1 t you were close" with 3 Ts alive)
+	if (!model_ffa() && count_wrong(low, get_user_team(bot), now[8], now[9], g_AiFact[bot][8], g_AiFact[bot][9], why, len))
+		return true
 	// the round
 	if (regex_match_c(low, g_RxRound, ret) > 0)
 	{
@@ -23793,6 +23825,207 @@ bool:model_check_facts(bot, const said[], why[], len)
 		return true
 	}
 	return false
+}
+
+// ---- how many are left: a count a line says, against the scoreboard's ----
+// "1 t", "2 left", "1 ct left", "last one", "we 2 left", "1v3" say how many are alive, and in CS
+// everyone knows that number (the scoreboard, the kill feed), so it has to be the real one. A count
+// next to a place or after "saw" ("1 t at b", "2 ct long", "saw 1 t") is a sighting, not this;
+// an even "1v1" or "5v5" is as often a duel or a match size ("1v1 me", "5v5 tonight") and isn't checked. bt: the speaker's team (1 T, 2 CT);
+// ts/cts the living now, ats/acts when it was asked (either one is right). true and why when wrong.
+#define CNT_W   24
+#define CNT_LEN 16
+
+count_num(const w[])
+{
+	static const WORDS[][] = { "zero", "one", "two", "three", "four", "five" }
+	for (new i = 0; i < sizeof WORDS; i++)
+		if (equal(w, WORDS[i]))
+			return i
+	new len = strlen(w)
+	if (len < 1 || len > 2)
+		return -1
+	for (new i = 0; i < len; i++)
+		if (!isdigit(w[i]))
+			return -1
+	return str_to_num(w)
+}
+
+// 1 for a T word, 2 for a CT word, 0 neither
+count_team(const w[])
+{
+	if (equal(w, "t") || equal(w, "ts") || equal(w, "t's") || equal(w, "terror") || equal(w, "terrorist") || equal(w, "terrorists"))
+		return 1
+	if (equal(w, "ct") || equal(w, "cts") || equal(w, "ct's") || equal(w, "counter") || equal(w, "counters"))
+		return 2
+	return 0
+}
+
+bool:count_left_word(const w[])
+{
+	return equal(w, "left") || equal(w, "alive") || equal(w, "remaining") || equal(w, "standing") || equal(w, "still")
+}
+
+bool:count_off(n, nowc, askc)
+{
+	return n != nowc && n != askc
+}
+
+bool:count_wrong(const low[], bt, ts, cts, ats, acts, why[], len)
+{
+	if (bt != 1 && bt != 2)
+		return false
+	// words, and which of them ends a clause (punctuation or the end after it)
+	new w[CNT_W][CNT_LEN], bool:stop[CNT_W], n
+	for (new i = 0; low[i] && n < CNT_W; )
+	{
+		new c = low[i]
+		if (isalnum(c) || c == '^'' || c >= 128)
+		{
+			new k
+			while (low[i] && (isalnum(low[i]) || low[i] == '^'' || low[i] >= 128))
+			{
+				if (k < CNT_LEN - 1)
+					w[n][k++] = low[i]
+				i++
+			}
+			w[n][k] = 0
+			new j = i
+			while (low[j] == ' ')
+				j++
+			stop[n] = !low[j] || !(isalnum(low[j]) || low[j] == '^'' || low[j] >= 128)
+			n++
+			continue
+		}
+		i++
+	}
+	new mine = bt == 1 ? ts : cts, theirs = bt == 1 ? cts : ts, amine = bt == 1 ? ats : acts, atheirs = bt == 1 ? acts : ats
+	static const SAW[][] = { "saw", "see", "seen", "seeing", "spotted", "spot", "hear", "heard", "hearing" }
+	static const OWN[][] = { "we", "were", "we're", "us", "our", "im", "i'm", "me", "ours" }
+	static const NOTLAST[][] = { "then", "and", "map", "round", "game", "tonight", "before", "for", "i", "time", "more" }
+	for (new i = 0; i < n; i++)
+	{
+		// "1v3" / "1vs3" / "1 v 3"
+		new a = -1, b = -1, v = contain(w[i], "v")
+		if (v > 0 && v <= 2)
+		{
+			new l[4], r[CNT_LEN]
+			copy(l, v, w[i])
+			copy(r, charsmax(r), w[i][v + 1])
+			if (r[0] == 's')
+				copy(r, charsmax(r), r[1])
+			if (count_num(l) >= 0 && count_num(r) >= 0)
+			{
+				a = count_num(l)
+				b = count_num(r)
+			}
+		}
+		else if (count_num(w[i]) >= 0 && i + 2 < n && (equal(w[i + 1], "v") || equal(w[i + 1], "vs")) && count_num(w[i + 2]) >= 0)
+		{
+			a = count_num(w[i])
+			b = count_num(w[i + 2])
+		}
+		if (a >= 0 && b >= 0)
+		{
+			if (a != b && !((a == mine && b == theirs) || (a == theirs && b == mine) || (a == amine && b == atheirs) || (a == atheirs && b == amine)))
+			{
+				formatex(why, len, "%dv%d vs %dv%d", a, b, mine, theirs)
+				return true
+			}
+			continue
+		}
+		new num = count_num(w[i]), next = i + 1
+		new bool:last = equal(w[i], "last") && next < n && (equal(w[next], "one") || equal(w[next], "guy") || equal(w[next], "man") || count_team(w[next]))
+		if (last)
+			num = 1
+		if (num < 0 || next >= n)
+			continue
+		// a sighting ("saw 1 t", "i saw two")
+		new bool:saw
+		for (new k = 0; k < sizeof SAW; k++)
+			if (i > 0 && equal(w[i - 1], SAW[k]))
+				saw = true
+		if (saw)
+			continue
+		new bool:own
+		for (new k = 0; k < sizeof OWN; k++)
+			if ((i > 0 && equal(w[i - 1], OWN[k])) || (i > 1 && equal(w[i - 2], OWN[k])))
+				own = true
+		new team, bool:claim
+		if (last)
+		{
+			// "last one" / "last t" (not "last one then bed", "last one i played")
+			team = count_team(w[next])
+			if (next + 1 < n && count_left_word(w[next + 1]))
+				claim = true
+			else if (stop[next])
+			{
+				claim = true
+				for (new k = 0; k < sizeof NOTLAST; k++)
+					if (next + 1 < n && equal(w[next + 1], NOTLAST[k]))
+						claim = false
+			}
+		}
+		else if ((team = count_team(w[next])))
+			// "1 t", "2 cts left" (not "1 t at b", "2 ct long": a sighting, where they are)
+			claim = stop[next] || (next + 1 < n && count_left_word(w[next + 1]))
+		else if (count_left_word(w[next]) && !equal(w[next], "still"))
+			claim = true
+		else if ((equal(w[next], "guy") || equal(w[next], "guys") || equal(w[next], "enemy") || equal(w[next], "enemies") || equal(w[next], "players")) && next + 1 < n && count_left_word(w[next + 1]))
+			claim = true
+		else if (equal(w[next], "of") && next + 2 < n && (equal(w[next + 1], "them") || equal(w[next + 1], "em")) && count_left_word(w[next + 2]))
+			claim = true
+		if (!claim)
+			continue
+		new have, had
+		if (team)
+		{
+			have = team == 1 ? ts : cts
+			had = team == 1 ? ats : acts
+		}
+		else
+		{
+			have = own ? mine : theirs
+			had = own ? amine : atheirs
+		}
+		if (count_off(num, have, had))
+		{
+			formatex(why, len, "%d %s left vs %d", num, team == 1 ? "t" : team == 2 ? "ct" : own ? "of us" : "of them", have)
+			return true
+		}
+	}
+	return false
+}
+
+// (selftest) a section's lines that say how many are left with nothing to make it so: no
+// enemies=/alive= condition and no {left}; each is printed
+count_audit(const section[])
+{
+	new Array:list
+	if (!TrieGetCell(g_Sections, section, list))
+		return 0
+	new raw[LANG_LINE], bad
+	for (new i = 0; i < ArraySize(list); i++)
+	{
+		ArrayGetString(list, i, raw, charsmax(raw))
+		new bar = contain(raw, "|")
+		if (bar < 0 || contain(raw[bar + 1], "{left}") != -1)
+			continue
+		new cond[LANG_LINE]
+		copy(cond, min(bar, charsmax(cond)), raw)
+		if (containi(cond, "enemies") != -1 || containi(cond, "alive") != -1)
+			continue
+		new low[LANG_LINE], why[24]
+		copy(low, charsmax(low), raw[bar + 1])
+		strtolower(low)
+		// (no real count is 30: any count it says is caught)
+		if (count_wrong(low, 1, 30, 30, 30, 30, why, charsmax(why)) || count_wrong(low, 2, 30, 30, 30, 30, why, charsmax(why)))
+		{
+			server_print("[selftest]   [%s] %s (%s)", section, raw, why)
+			bad++
+		}
+	}
+	return bad
 }
 
 // a living teammate has this hp
@@ -25251,6 +25484,36 @@ public cmd_selftest()
 		new bool:ok = g_ListCount < MAX_SECTIONS
 		ok ? pass++ : fail++
 		server_print("[selftest] %s %d of %d sections read", ok ? "PASS" : "FAIL", g_ListCount, MAX_SECTIONS)
+	}
+	// how many are left: a count said is the scoreboard's (2026-12-18: "lol, 1 t, you were close" with 3 Ts
+	// alive); a sighting ("1 t at b", "saw 1 t") isn't a count. speaker team, Ts, CTs now, Ts, CTs when asked
+	{
+		static const CNL[][] = { "lol, 1 t, you were close", "lol, 3 t, you were close", "1 t at b", "saw 1 t", "1 left, go go", "3 left, go go",
+			"last one", "last one, then bed", "1v4 lol", "1v3 lol", "1v1 me on aim map", "we 2 left", "3 t left", "1 hp left", "2 min left",
+			"nice, 2 kills", "2 ct long", "only 1 t left", "two of them left", "they have 1 left", "1 t spawn" }
+		static const CNB[] = { 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2 }
+		static const CNT[] = { 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3 }
+		static const CNC[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1 }
+		static const CNAT[] = { 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 }
+		static const CNAC[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1 }
+		static const CNE[] = { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0 }
+		for (new i = 0; i < sizeof CNL; i++)
+		{
+			new why[24]
+			new bool:b = count_wrong(CNL[i], CNB[i], CNT[i], CNC[i], CNAT[i], CNAC[i], why, charsmax(why))
+			new bool:ok = b == bool:CNE[i]
+			ok ? pass++ : fail++
+			server_print("[selftest] %s alive count %s %dt %dct ^"%s^" -> %s", ok ? "PASS" : "FAIL", CNB[i] == 1 ? "T" : "CT", CNT[i], CNC[i], CNL[i], b ? why : "ok")
+		}
+		// the written lines that say a count only come up when it's true (an enemies= condition or {left})
+		static const CNS[][] = { "kill", "kill_headshot", "kill_awp", "kill_knife", "kill_nade", "kill_wallbang", "last_alive", "streak",
+			"spectating", "clutch", "death", "mate_fell", "low_hp", "ace", "comeback", "r_nt", "r_lost_round", "r_round" }
+		new bad
+		for (new i = 0; i < sizeof CNS; i++)
+			bad += count_audit(CNS[i])
+		new bool:aok = bad == 0
+		aok ? pass++ : fail++
+		server_print("[selftest] %s alive count: %d written lines say a count with nothing to make it true", aok ? "PASS" : "FAIL", bad)
 	}
 	{
 		static const MQ[][] = { "lol what is pickle doing", "wtf is pickle doing", "wheres pickle", "is pickle alive?", "pickle alive?", "what is pickle even doing",
