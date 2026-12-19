@@ -183,10 +183,17 @@ pub(crate) fn maps(rec: &mut Record, ctx: &Ctx, comp: &Value, base: f64, span: f
     let maps_dir = store.maps_dir();
     // what's to fetch: not there already, and not put in by us once and removed by the player since
     // (an entry with "pick": a map pack only some of whose maps are taken: just those come in)
+    // (and an entry's "files": single files a map needs out of another download - ze_jurassicpark4's two sounds, which
+    // only its author's zm_assault_escape2 carries - picked by their paths under cstrike)
     let todo: Vec<(Vec<String>, i64, i64, bool)> = list
         .iter()
-        .filter_map(|m| Some((strs(&m["maps"]), m["mod"].as_i64()?, m["file"].as_i64()?, m["pick"].as_bool() == Some(true))))
-        .filter(|(names, mod_id, _, _)| !(names.iter().all(|n| maps_dir.join(format!("{n}.bsp")).exists()) || (ours.contains(mod_id) && !installed(*mod_id))))
+        .filter(|m| !entry_present(m, &maps_dir))
+        .filter_map(|m| {
+            let mut names = strs(&m["maps"]);
+            names.extend(strs(&m["files"]));
+            Some((names, m["mod"].as_i64()?, m["file"].as_i64()?, m["pick"].as_bool() == Some(true) || m["files"].is_array()))
+        })
+        .filter(|(_, mod_id, _, _)| !(ours.contains(mod_id) && !installed(*mod_id)))
         .collect();
     let total = todo.len();
     if total == 0 {
@@ -254,7 +261,15 @@ const PARALLEL_MAPS: usize = 4;
 /// How many of a component's maps setup would still download for a game (not there yet):
 /// what the install step's share of the progress bar is sized by.
 pub fn maps_to_get(comp: &Value, maps_dir: &std::path::Path) -> usize {
-    comp["maps"].as_array().map(|l| l.iter().filter(|m| !strs(&m["maps"]).iter().all(|n| maps_dir.join(format!("{n}.bsp")).exists())).count()).unwrap_or(0)
+    comp["maps"].as_array().map(|l| l.iter().filter(|m| !entry_present(m, maps_dir)).count()).unwrap_or(0)
+}
+
+/// A funmaps entry already in the game: every map it lists (maps/<name>.bsp) and every file it picks ("files", paths
+/// under cstrike - the folder maps/ is in)
+fn entry_present(m: &Value, maps_dir: &std::path::Path) -> bool {
+    let game = maps_dir.parent().unwrap_or(maps_dir);
+    strs(&m["maps"]).iter().all(|n| maps_dir.join(format!("{n}.bsp")).exists())
+        && strs(&m["files"]).iter().all(|f| inside(game, f).is_some_and(|p| p.exists()))
 }
 
 /// Installs one component. Ok(false) if a plugin didn't compile (it won't load).

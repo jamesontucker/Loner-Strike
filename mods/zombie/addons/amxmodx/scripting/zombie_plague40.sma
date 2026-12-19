@@ -3351,7 +3351,15 @@ public fw_PlayerPreThink(id)
 		return;
 	
 	// Not doing a longjump (don't perform check for bots, they leap automatically)
-	if (!g_isbot[id] && !(pev(id, pev_button) & (IN_JUMP | IN_DUCK) == (IN_JUMP | IN_DUCK)))
+	// CZ setup: with Loner-Strike's bot brain (ls_mode_ver) a bot leaps as a player does, by crouch + jump: the brain
+	// presses them when a leap fits (a straight run to the human in front, floor to land on) - as in ZP 5.0 and Zombie Escape
+	static brain = -1
+	if (brain < 0)
+	{
+		new p = get_cvar_pointer("ls_mode_ver")
+		brain = p && get_pcvar_num(p) >= 5 ? 1 : 0
+	}
+	if ((!g_isbot[id] || brain) && !(pev(id, pev_button) & (IN_JUMP | IN_DUCK) == (IN_JUMP | IN_DUCK)))
 		return;
 	
 	// Not on ground or not enough speed
@@ -3359,7 +3367,7 @@ public fw_PlayerPreThink(id)
 		return;
 	
 	// Bots only leap when they can see an enemy close by
-	if (g_isbot[id] && !bot_leap_target(id))
+	if (g_isbot[id] && !brain && !bot_leap_target(id))
 		return;
 	
 	static Float:velocity[3]

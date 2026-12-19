@@ -1214,11 +1214,16 @@ impl MapStore {
         self.update(id, |j| j.message = "Copying map files".into());
         let (plan, skipped) = archive::plan(&src);
         let pick = self.jobs.lock().unwrap().get(id).and_then(|j| j.pick.clone());
+        // (a pick of single files only - a map's sounds out of another download, setup's funmaps "files" - has no map)
+        let files_only = pick.as_ref().is_some_and(|n| !n.is_empty() && n.iter().all(|x| x.contains('/')));
         let plan = match pick {
             Some(names) => pick_maps(plan, &names),
             None => plan,
         };
-        if !plan.iter().any(|(_, d)| d.to_lowercase().ends_with(".bsp")) {
+        if files_only && plan.is_empty() {
+            return Err(bad("The files setup asked for aren't in that download."));
+        }
+        if !files_only && !plan.iter().any(|(_, d)| d.to_lowercase().ends_with(".bsp")) {
             return Err(bad("No map (.bsp) found in that download."));
         }
         // a Loner-Strike map that brings its creatures (creatures/creatures.ini): checked before
@@ -1801,7 +1806,9 @@ fn map_needs(bsp: &Path) -> HashSet<String> {
 /// files in maps/ and overviews/, and the other files those maps name (`map_needs`, and the
 /// lines of their .res lists). The pack's other maps and their files stay out.
 pub fn pick_maps(plan: Vec<(PathBuf, String)>, names: &[String]) -> Vec<(PathBuf, String)> {
-    let want: HashSet<String> = names.iter().map(|n| n.to_lowercase()).collect();
+    // (a name with a "/" is a file's own path under cstrike, taken as it is - a funmaps entry's "files")
+    let files: HashSet<String> = names.iter().filter(|n| n.contains('/')).map(|n| n.replace('\\', "/").to_lowercase()).collect();
+    let want: HashSet<String> = names.iter().filter(|n| !n.contains('/')).map(|n| n.to_lowercase()).collect();
     // maps/x.bsp, maps/x.res, overviews/x.txt...: whether x is one of the maps
     let own = |d: &str| {
         let file = d.strip_prefix("maps/").or_else(|| d.strip_prefix("overviews/"));
@@ -1828,6 +1835,9 @@ pub fn pick_maps(plan: Vec<(PathBuf, String)>, names: &[String]) -> Vec<(PathBuf
     plan.into_iter()
         .filter(|(_, dest)| {
             let d = dest.to_lowercase();
+            if files.contains(&d) {
+                return true;
+            }
             if d.starts_with("maps/") || d.starts_with("overviews/") {
                 own(&d)
             } else {
