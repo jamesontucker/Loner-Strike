@@ -182,8 +182,9 @@ public fw_TraceAttack_Post(victim, attacker, Float:damage, Float:direction[3], t
 		xs_vec_mul_scalar(direction, kb_weapon_power[attacker_weapon], direction)
 	
 	// Apply ducking knockback multiplier
+	// (CZ setup: in Zombie Escape, Loner-Strike's gm_ze sets it, by gm_ze_knockback_duck - 1 is none taken off)
 	if (ducking)
-		xs_vec_mul_scalar(direction, get_pcvar_float(cvar_knockback_ducking), direction)
+		xs_vec_mul_scalar(direction, LibraryExists("gm_ze", LibType_Library) ? get_cvar_float("gm_ze_knockback_duck") : get_pcvar_float(cvar_knockback_ducking), direction)
 	
 	// Nemesis Class loaded?
 	if ((LibraryExists(LIBRARY_NEMESIS, LibType_Library) && zp_class_nemesis_get(victim) || LibraryExists(LIBRARY_ASSASSIN, LibType_Library) && zp_class_assassin_get(victim)))

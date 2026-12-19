@@ -1466,3 +1466,24 @@ Zombies now catch stragglers: about twice the infections per round, and they sta
 On glacial the humans still escape some rounds (4 of 14 at 320, 4 of 6 at 280). On dustwood they never did, even at
 280 (0 of 12), against 2 of 4 before. The default stays 320, as classic ZE; whether dustwood's human play needs work
 for it is the owner's call.
+
+### Classic ZE options (off by default: ZE plays as before)
+
+- `gm_ze_release` "First zombies held after the pick" (Off / 3 / 5 / 10 s): after the infection countdown ends and
+  the first zombies are picked and sent back, they stay frozen at their spawn (FL_FROZEN, and pushes held off each
+  frame) with a countdown on the HUD like the pick's ("The first zombies are let loose in N"). It's separate from the
+  pick delay (`zp_gamemode_delay` 20, "The infection starts in N").
+- `gm_ze_late_zombie` "Late joiners spawn as zombies": someone on a team who hasn't spawned this round, after the
+  pick and before the escape went off, comes in as a zombie (ZP's respawn as zombie). Off: the game keeps them out
+  until the next round (ReGameDLL's 20 s rule with both sides filled).
+- `gm_ze_first_health` "First zombies' health" (10000 (2x) / 15000): 0 keeps ZP's `zp_zombie_first_hp_multiplier`
+  times the zombie health.
+- `gm_ze_knockback_duck` "Crouching zombies' knockback" (Full / 0.5x / 0.25x, default 0.25x): read by zp50_knockback
+  in ZE in place of `zp_knockback_ducking`. ZP5 already took 0.25x off a zombie crouched on the ground, so 0.25x is
+  what played before, and Full is the new choice.
+
+Bench probe (zsprobe, glacial, 4 min each): off = 10000 first health, nobody frozen, zombies at 320 within 1.6 s of
+the pick, late bot added 15 s after the pick sits out, crouched knockback 0.28 of standing (4.3 vs 15.7 per damage).
+On (5 s, late on, 15000, Full) = both first zombies frozen at speed 0 for 5 s then at 320, 15000 health, late bot in
+as a zombie with 5000, crouched knockback 0.83 of standing. 0.5x = 0.34 of standing. The knockback ratios are rough
+(a shotgun's pellets in one frame count once), but they come out in the right order.

@@ -1644,7 +1644,7 @@ async fn agent_named_files_are_quoted_in_questions() {
 #[tokio::test]
 async fn settings_tools_follow_the_table() {
     let listed = settings_tools::listed();
-    for c in ["gm_ze_knockback", "gm_ze_zombie_speed", "gm_ze_human_speed_bonus", "gm_jb_ratio", "gm_race_laps", "gm_gg_order", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "amx_language", "ls_heal_slot", "gm_botstyle", "deathrace_touch_breaktype", "deathrace_reincarnation_status", "deathrace_slipstream"] {
+    for c in ["gm_ze_knockback", "gm_ze_zombie_speed", "gm_ze_human_speed_bonus", "gm_ze_release", "gm_ze_late_zombie", "gm_ze_first_health", "gm_ze_knockback_duck", "gm_jb_ratio", "gm_race_laps", "gm_gg_order", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "amx_language", "ls_heal_slot", "gm_botstyle", "deathrace_touch_breaktype", "deathrace_reincarnation_status", "deathrace_slipstream"] {
         assert!(listed.iter().any(|l| l == c), "{c}");
     }
     assert!(!listed.iter().any(|l| l == "bot_quota"), "the bot count is server_set_bots");
@@ -1661,6 +1661,10 @@ async fn settings_tools_follow_the_table() {
     assert_eq!((s["cvar"].as_str(), s["page"].as_str()), (Some("gm_ze_zombie_speed"), Some("rules")));
     assert_eq!(s["modes"], json!(["ze"]));
     assert_eq!(s["choices"][2], json!({"value": "320", "label": "320 (classic ZE)"}));
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "gm_ze_release"})).await)).unwrap();
+    let s = &v["settings"][0];
+    assert_eq!((s["cvar"].as_str(), s["name"].as_str()), (Some("gm_ze_release"), Some("First zombies held")));
+    assert_eq!(s["choices"][0], json!({"value": "0", "label": "Off"}));
     // a community mode's own cvars (Death Race) belong to it alone
     let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "deathrace_slipstream"})).await)).unwrap();
     assert_eq!(v["settings"][0]["modes"], json!(["deathrace"]));

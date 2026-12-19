@@ -488,10 +488,11 @@ mod tests {
         assert!(table_choices(row("gm_botlang_other")).0.starts_with("en any de "));
         assert!(table_choices(row("amx_language")).0.starts_with("en ru "));
         assert_eq!(family_of("gm_ze_knockback"), Some(vec!["ze".to_string()]));
-        for c in ["gm_ze_zombie_speed", "gm_ze_human_speed_bonus"] {
+        // ZE's speeds and its classic options (the options' first choice is how it played before: off)
+        for (c, n, first) in [("gm_ze_zombie_speed", 4, "250"), ("gm_ze_human_speed_bonus", 4, "0"), ("gm_ze_release", 4, "0"), ("gm_ze_late_zombie", 2, "0"), ("gm_ze_first_health", 2, "0"), ("gm_ze_knockback_duck", 3, "1")] {
             assert_eq!(family_of(c), Some(vec!["ze".to_string()]), "{c}");
             let r = row(c);
-            assert_eq!((r.cat, r.scope, r.values.split(' ').count(), r.labels.split('|').count()), (CAT_MATCH, SC_MODE, 4, 4), "{c}");
+            assert_eq!((r.cat, r.scope, r.values.split(' ').count(), r.labels.split('|').count(), r.values.split(' ').next()), (CAT_MATCH, SC_MODE, n, n, Some(first)), "{c}");
         }
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);

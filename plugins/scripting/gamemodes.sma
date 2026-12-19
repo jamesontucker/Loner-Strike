@@ -276,6 +276,10 @@ new const SETTINGS[][SettingData] =
 	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_zombie_speed", "Zombie speed", "250 280 320 350", "250 (a knife's)|280|320 (classic ZE)|350", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_human_speed_bonus", "Human speed bonus", "0 10 20 30", "None|+10|+20 (classic ZE)|+30", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_first_health", "First zombies' health", "0 15000", "10000 (2x)|15000", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_release", "First zombies held", "0 3 5 10", "Off|3s|5s|10s", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_late_zombie", "Late joiners as zombies", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_knockback_duck", "Crouch knockback", "1 0.5 0.25", "Full|0.5x|0.25x", CAT_MATCH, SC_MODE, "" },
 	// gm_components' healing items (ls_heal_carry modes): in slot 5 like grenades, or F and the menu only
 	{ "ls_heal_slot", "Healing items in slot 5", "1 0", "On|Off (F and the menu only)", CAT_MATCH, SC_MODE, "" },
 	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only

@@ -18,6 +18,11 @@
 	    gm_ze_zombie_speed (320) whatever ZP's zombie class says, and humans get gm_ze_human_speed_bonus
 	    (20) on top of the gun in their hands (a knife's 250 runs 270). sv_maxspeed is kept at least as
 	    high as the fastest of them (ze.cfg sets 9999; base.cfg puts 320 back for the next mode);
+	  - classic ZE options, all off by default (as it played before): the first zombies held frozen at
+	    their spawn for gm_ze_release seconds after the pick, with a countdown; someone who joins after
+	    the pick spawns straight in as a zombie (gm_ze_late_zombie); the first zombies' health set to
+	    gm_ze_first_health (0: zp_zombie_first_hp_multiplier times the others'); a crouching zombie's
+	    knockback scaled by gm_ze_knockback_duck (read by zp50_knockback, in place of zp_knockback_ducking);
 	  - a map whose end is known to kill everywhere (made for a server plugin that rescues the humans
 	    there: ze_glacial_facility_dp's "copter" isn't in the map), listed in gm_ze_rescue_maps: the
 	    humans within gm_ze_rescue units of whoever set the end off are rescued - the end's hurt
@@ -30,7 +35,8 @@
 	(gm_zpbots tells it who is a zombie).
 
 	Cvars: gm_ze 1, gm_ze_first_per 8, gm_ze_zombie_health 5000, gm_ze_knockback 2.0 (ze.cfg 2.5),
-	gm_ze_zombie_speed 320, gm_ze_human_speed_bonus 20,
+	gm_ze_zombie_speed 320, gm_ze_human_speed_bonus 20, gm_ze_release 0, gm_ze_late_zombie 0, gm_ze_first_health 0,
+	gm_ze_knockback_duck 0.25 (ZP's own zp_knockback_ducking default: what played before),
 	gm_ze_rescue 900, gm_ze_rescue_maps "" (map names, space-separated; ze.cfg lists the confirmed ones),
 	gm_ze_debug 0
 */
@@ -47,6 +53,7 @@
 native zp_core_is_zombie(id)
 native zp_core_infect(id, attacker = 0)
 native zp_gamemodes_get_current()
+native zp_core_respawn_as_zombie(id, respawn_as_zombie = true)
 // (ZP5's cs_maxspeed_api: the speed it puts back each time the game resets a player's speed)
 native cs_set_player_maxspeed(id, Float:maxspeed, multiplier = false)
 
@@ -57,6 +64,7 @@ native cs_set_player_maxspeed(id, Float:maxspeed, multiplier = false)
 #define TASK_CHECK 7101
 #define TASK_CLOCK 7102
 #define TASK_DOORS 7103
+#define TASK_RELEASE 7104
 
 // CBaseToggle's m_toggle_state
 #define TS_AT_BOTTOM 1
@@ -65,6 +73,9 @@ native cs_set_player_maxspeed(id, Float:maxspeed, multiplier = false)
 new g_pOn, g_pFirstPer, g_pHealth, g_pDebug
 new g_pDelay, g_pRoundTime, g_pFirstMult
 new g_pZombieSpeed, g_pHumanBonus, g_pMaxSpeed
+new g_pRelease, g_pLateZombie, g_pFirstHealth
+new bool:g_held[33], g_releaseLeft
+new bool:g_spawnedRound[33], Float:g_lateSeen[33]
 new bool:g_started, bool:g_escape, bool:g_ended
 new g_count
 new Float:g_roundStart
@@ -117,6 +128,10 @@ public plugin_init()
 	register_cvar("gm_ze_knockback", "2.0")	// (read by zp50_knockback)
 	g_pZombieSpeed = register_cvar("gm_ze_zombie_speed", "320")
 	g_pHumanBonus = register_cvar("gm_ze_human_speed_bonus", "20")
+	g_pRelease = register_cvar("gm_ze_release", "0")
+	g_pLateZombie = register_cvar("gm_ze_late_zombie", "0")
+	g_pFirstHealth = register_cvar("gm_ze_first_health", "0")
+	register_cvar("gm_ze_knockback_duck", "0.25")	// (read by zp50_knockback)
 	g_pDebug = register_cvar("gm_ze_debug", "0")
 	g_pRescue = register_cvar("gm_ze_rescue", "900")
 	g_pRescueMaps = register_cvar("gm_ze_rescue_maps", "")
@@ -132,6 +147,7 @@ public plugin_init()
 	RegisterHamPlayer(Ham_Killed, "fw_killed_post", 1)
 	// (after the game and ZP's cs_maxspeed_api: a weapon switch, a zoom, a spawn, an infection all come through here)
 	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "fw_reset_maxspeed_post", 1)
+	register_forward(FM_PlayerPreThink, "fw_prethink")
 	RegisterHam(Ham_Use, "trigger_hurt", "fw_hurt_use_post", 1)
 	RegisterHam(Ham_Use, "func_button", "fw_button_use_post", 1)
 	RegisterHam(Ham_Use, "func_rot_button", "fw_button_use_post", 1)
@@ -236,6 +252,12 @@ public ev_new_round()
 	g_ended = false
 	unsave()
 	remove_task(TASK_COUNT)
+	release_all()
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		g_spawnedRound[id] = false
+		g_lateSeen[id] = 0.0
+	}
 	if (!get_pcvar_num(g_pOn))
 		return
 	brain("ze on")
@@ -285,6 +307,7 @@ public ev_round_start()
 public ev_round_end()
 {
 	unsave()
+	release_all()
 	g_ended = true
 	g_started = false
 	remove_task(TASK_COUNT)
@@ -309,6 +332,10 @@ public fw_spawn_post(id)
 	pev(id, pev_origin, g_spawn[id])
 	pev(id, pev_v_angle, g_spawnAng[id])
 	g_hasSpawn[id] = true
+	// (in the round: on a team with a model picked - the game spawns a player once as they connect too)
+	new team = get_user_team(id)
+	if ((team == 1 || team == 2) && get_ent_data(id, "CBasePlayer", "m_iJoiningState") == 0)
+		g_spawnedRound[id] = true
 }
 
 // A map with spawns for one team only (ze_dustwood_lb: 84 for the CTs, none for the Ts): the game puts the
@@ -359,6 +386,9 @@ mend_spawn(id)
 
 public client_disconnected(id)
 {
+	g_held[id] = false
+	g_spawnedRound[id] = false
+	g_lateSeen[id] = 0.0
 	g_saved[id] = false
 	g_hasSpawn[id] = false
 }
@@ -392,10 +422,18 @@ public zp_fw_gamemodes_start(game_mode_id)
 		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)) * mult)
 	}
 	g_sentBack = g_sentBots = 0
+	new Float:firstHp = get_pcvar_float(g_pFirstHealth)
 	for (new id = 1; id <= MaxClients; id++)
 		if (is_user_alive(id) && zp_core_is_zombie(id))
+		{
 			send_back(id)
-	dbg("ze: infection started, %d humans, %d first zombies sent back (%d bots)", n, g_sentBack, g_sentBots)
+			// (the first zombies' health, set: ZP's own first one had ZP's multiplier, this plugin's picks the same)
+			if (firstHp > 0.0)
+				set_pev(id, pev_health, firstHp)
+			hold(id)
+		}
+	start_release()
+	dbg("ze: infection started, %d humans, %d first zombies sent back (%d bots), held %d s, first health %.0f", n, g_sentBack, g_sentBots, get_pcvar_num(g_pRelease), firstHp)
 }
 
 send_back(id)
@@ -576,6 +614,7 @@ public fw_hurt_use_post(ent, activator, caller, use_type, Float:value)
 
 public fw_killed_post(victim, attacker, shouldgib)
 {
+	fw_killed_held(victim)
 	set_task(0.1, "task_check", TASK_CHECK + 100)
 	if (g_started && get_pcvar_num(g_pDebug))
 	{
@@ -678,12 +717,133 @@ public fw_chain_use_pre(ent, activator, caller, use_type, Float:value)
 	}
 }
 
+/* ---- the first zombies held after the pick (gm_ze_release) ---- */
+
+// frozen where they were sent back: no moving, no jumping (they can look round)
+hold(id)
+{
+	if (get_pcvar_num(g_pRelease) <= 0)
+		return
+	g_held[id] = true
+	set_pev(id, pev_flags, pev(id, pev_flags) | FL_FROZEN)
+	new Float:zero[3]
+	set_pev(id, pev_velocity, zero)
+}
+
+start_release()
+{
+	remove_task(TASK_RELEASE)
+	g_releaseLeft = get_pcvar_num(g_pRelease)
+	if (g_releaseLeft <= 0)
+		return
+	show_release()
+	set_task(1.0, "task_release", TASK_RELEASE, _, _, "b")
+}
+
+show_release()
+{
+	set_hudmessage(255, 80, 40, -1.0, 0.25, 0, 0.0, 1.1, 0.0, 0.0, -1)
+	ShowSyncHudMsg(0, g_hud, "%L", LANG_PLAYER, "ZE_RELEASE_IN", g_releaseLeft)
+	if (g_releaseLeft <= 5)
+		client_cmd(0, "spk ^"fvox/%s^"", g_releaseLeft == 1 ? "one" : g_releaseLeft == 2 ? "two" : g_releaseLeft == 3 ? "three" : g_releaseLeft == 4 ? "four" : "five")
+}
+
+public task_release()
+{
+	if (--g_releaseLeft > 0)
+	{
+		show_release()
+		return
+	}
+	release_all()
+	dbg("ze: the first zombies are released")
+}
+
+release_all()
+{
+	remove_task(TASK_RELEASE)
+	g_releaseLeft = 0
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!g_held[id])
+			continue
+		g_held[id] = false
+		if (is_user_connected(id))
+			set_pev(id, pev_flags, pev(id, pev_flags) & ~FL_FROZEN)
+	}
+}
+
+// (kept still while held: a shot's knockback isn't a way out early - FL_FROZEN stops the keys, not a push)
+public fw_prethink(id)
+{
+	if (g_releaseLeft <= 0 || !g_held[id])
+		return
+	new Float:v[3]
+	pev(id, pev_velocity, v)
+	if (v[0] != 0.0 || v[1] != 0.0)
+	{
+		v[0] = v[1] = 0.0
+		if (v[2] > 0.0)
+			v[2] = 0.0
+		set_pev(id, pev_velocity, v)
+	}
+}
+
+// a held one that dies (a trap at the spawn) comes back free
+public fw_killed_held(id)
+{
+	if (g_held[id])
+	{
+		g_held[id] = false
+		set_pev(id, pev_flags, pev(id, pev_flags) & ~FL_FROZEN)
+	}
+}
+
+/* ---- late joiners as zombies (gm_ze_late_zombie) ---- */
+
+// Someone on a team who hasn't spawned this round, after the pick and before the escape went off: the game would
+// keep them out till the next round (20 s in, with both sides filled); in classic ZE they come straight in as a zombie
+late_joiners()
+{
+	if (!get_pcvar_num(g_pLateZombie) || !g_started || g_escape || g_ended)
+		return
+	new Float:now = get_gametime()
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_connected(id) || is_user_alive(id) || g_spawnedRound[id] || is_user_hltv(id))
+			continue
+		new team = get_user_team(id)
+		// (joined: a team and a model picked)
+		if ((team != 1 && team != 2) || get_ent_data(id, "CBasePlayer", "m_iJoiningState") != 0)
+		{
+			g_lateSeen[id] = 0.0
+			continue
+		}
+		// (a moment on the team first)
+		if (g_lateSeen[id] <= 0.0)
+		{
+			g_lateSeen[id] = now
+			continue
+		}
+		if (now - g_lateSeen[id] < 1.0)
+			continue
+		g_lateSeen[id] = 0.0
+		g_spawnedRound[id] = true
+		zp_core_respawn_as_zombie(id, true)
+		ExecuteHamB(Ham_CS_RoundRespawn, id)
+		new name[32]
+		get_user_name(id, name, charsmax(name))
+		dbg("ze: %s joined after the pick: in as a zombie", name)
+	}
+}
+
 /* ---- who won ---- */
 
 public task_check()
 {
 	if (!g_started || g_ended || !get_pcvar_num(g_pOn) || zp_gamemodes_get_current() == ZP_NO_GAME_MODE)
 		return
+	late_joiners()
 	new humans, zombies, waiting
 	for (new id = 1; id <= MaxClients; id++)
 	{

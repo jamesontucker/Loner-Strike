@@ -666,6 +666,14 @@ GMS_GM_ZE_ZOMBIE_SPEED = Zombie speed
 GMS_GM_ZE_ZOMBIE_SPEED_V = 250 (a knife's)|280|320 (classic ZE)|350
 GMS_GM_ZE_HUMAN_SPEED_BONUS = Human speed bonus
 GMS_GM_ZE_HUMAN_SPEED_BONUS_V = None|+10|+20 (classic ZE)|+30
+GMS_GM_ZE_FIRST_HEALTH = First zombies' health
+GMS_GM_ZE_FIRST_HEALTH_V = 10000 (2x)|15000
+GMS_GM_ZE_RELEASE = First zombies held after the pick
+GMS_GM_ZE_RELEASE_V = Off|3s|5s|10s
+GMS_GM_ZE_LATE_ZOMBIE = Late joiners spawn as zombies
+GMS_GM_ZE_LATE_ZOMBIE_V = Off|On
+GMS_GM_ZE_KNOCKBACK_DUCK = Crouching zombies' knockback
+GMS_GM_ZE_KNOCKBACK_DUCK_V = Full|0.5x|0.25x
 GMS_LS_HEAL_SLOT = Healing items in slot 5
 GMS_LS_HEAL_SLOT_V = On|Off (F and the menu only)
 GMS_AMX_LANGUAGE = Server language
@@ -1434,6 +1442,7 @@ BR_HUD_LOOT_UP = Loot up: fighting in %s s
 BR_HUD_ZONE_STARTS = The zone starts closing in %s s
 
 ZE_INFECTION_IN = The infection starts in %d
+ZE_RELEASE_IN = The first zombies are let loose in %d
 
 CP_POINT_CONTESTED = Point%s contested!
 CP_POINT_IS_LOCKED_FOR = Point%s is locked for %d s
