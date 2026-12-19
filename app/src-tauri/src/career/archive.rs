@@ -411,7 +411,7 @@ mod tests {
         assert_eq!((tail[0]["season"].as_str(), tail[0]["year"].as_u64()), (Some("spring"), Some(2004)));
         assert_eq!(p.events.len(), 1);
         assert_eq!(stats(&d, &back).len(), 1);
-        assert!(!std::fs::read_to_string(d.join("career.json")).unwrap().contains("irc.matchWon"), "not in career.json any more");
+        assert!(!back.messages.iter().any(|m| m.key == "irc.matchWon"), "not among this season's lines any more (only #clan's tail keeps a few)");
         // the copy is the career.json before it: compact, no stats in it
         let copy = std::fs::read_to_string(d.join("career.json.1")).unwrap();
         assert!(!copy.contains("\n  ") && !copy.contains(STATS_KEY));
