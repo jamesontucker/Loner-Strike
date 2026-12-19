@@ -2654,6 +2654,8 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 /* E5 (LeftOut.tsx): what the game left out on the last map, each with why and what to do */
 .left-out { display: grid; gap: 10px; align-items: start; }
 .left-out-head p { margin: 2px 0 0; }
+.left-out-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.left-out-top .btn { flex: none; }
 .left-out-more > summary { cursor: pointer; font-weight: 600; color: var(--signal); }
 .left-out-more[open] > summary { margin-bottom: 8px; }
 .left-out-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

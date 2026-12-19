@@ -108,6 +108,11 @@ stock g_lsfxBeam, g_lsfxSmoke, g_lsfxExplode, g_lsfxBlood, g_lsfxSpray, g_lsfxRi
 #define LSFX_SOUND_ROOM 380
 stock g_lsfxMapModels = -1;
 
+/* every place the game reads files from, as precache does: the mod's folder, its _downloads, and the
+   base game's valve folder (a stock Half-Life model like models/player/barney lives there). The
+   default "GAME" leaves valve out, so a whole valve model read as missing and was called broken */
+#define LSFX_ALL_PATHS NULL_STRING
+
 /* how many brush models (doors, walls, buttons...) this map has: the engine counts each as a model */
 stock lsfx_map_models()
 {
@@ -117,7 +122,7 @@ stock lsfx_map_models()
 	new p[80], map[64], len = 0;
 	get_mapname(map, charsmax(map));
 	formatex(p, charsmax(p), "maps/%s.bsp", map);
-	new f = fopen(p, "rb", true);
+	new f = fopen(p, "rb", true, LSFX_ALL_PATHS);
 	if (f)
 	{
 		/* (a .bsp: the version, then 15 lumps' place and length; the 15th is the models, 64 bytes each) */
@@ -161,7 +166,7 @@ stock bool:lsfx_file_good(const p[])
 	new n = strlen(p);
 	if (n < 5 || n > 120)
 		return false;
-	new size = file_size(p, FSOPT_BYTES_COUNT, true), f = fopen(p, "rb", true);
+	new size = file_size(p, FSOPT_BYTES_COUNT, true, LSFX_ALL_PATHS), f = fopen(p, "rb", true, LSFX_ALL_PATHS);
 	if (!f)
 		return false;
 	new id = 0, ver = 0, len = 0;
@@ -305,7 +310,7 @@ stock bool:lsfx_has_att(const path[])
 	new n = 0;
 	if (TrieGetCell(g_lsfxAtt, path, n))
 		return n > 0;
-	new f = fopen(path, "rb", true), id = 0;
+	new f = fopen(path, "rb", true, LSFX_ALL_PATHS), id = 0;
 	if (f)
 	{
 		/* (studiohdr_t: numattachments) */
@@ -502,9 +507,15 @@ stock lsfx_color(const v[], fx[LsFx])
 	fx[LSFX_B] = clamp(str_to_num(c), 0, 255);
 }
 
+/* true while reading something this game won't use (a class no mode or map here hands out): a sprite
+   its effects name isn't loaded */
+stock bool:g_lsfxSkip;
+
 /* a sprite file a written effect names: a safe relative sprites/ path that's there (else 0) */
 stock lsfx_sprite_file(const p[])
 {
+	if (g_lsfxSkip)
+		return 0;
 	new n = strlen(p);
 	if (n < 12 || n > 95 || !equali(p, "sprites/", 8) || !equali(p[n - 4], ".spr") || containi(p, "..") >= 0 || contain(p, "\") >= 0 || contain(p, ":") >= 0)
 		return 0;

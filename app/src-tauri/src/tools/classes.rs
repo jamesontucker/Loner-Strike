@@ -1312,11 +1312,15 @@ pub struct ModeClasses {
     /// next or now
     pub change: String,
     pub classes: Vec<ClassOffer>,
+    /// classes the mode's own logic hands out (Game Mode Studio's Set Class) without offering them,
+    /// "*" for any: its also = line. The game loads a class only when something there hands it out.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub also: Vec<String>,
 }
 
 impl Default for ModeClasses {
     fn default() -> Self {
-        ModeClasses { pick: "menu".into(), when: "spawn".into(), change: "next".into(), classes: vec![] }
+        ModeClasses { pick: "menu".into(), when: "spawn".into(), change: "next".into(), classes: vec![], also: vec![] }
     }
 }
 
@@ -1349,6 +1353,13 @@ pub fn parse_mode(text: &str) -> ModeClasses {
                         out.change = w;
                     }
                 }
+                "also" => {
+                    for w in v.split([' ', ',', '\t']).map(|w| w.trim().to_ascii_lowercase()).filter(|w| w == "*" || valid_name(w)) {
+                        if !out.also.contains(&w) && out.also.len() < MAX_CLASSES {
+                            out.also.push(w);
+                        }
+                    }
+                }
                 _ => {}
             }
             continue;
@@ -1376,6 +1387,9 @@ pub fn write_mode(mode: &str, mc: &ModeClasses) -> String {
         "; {mode}.classes.ini: how players get a class in this mode (Tools > Class Studio > Modes).\npick   = {}\nwhen   = {}\nchange = {}\n; class   team (any t ct)\n",
         mc.pick, mc.when, mc.change
     );
+    if !mc.also.is_empty() {
+        s.push_str(&format!("; also: the classes the mode's own logic hands out (loaded, not offered; * any)\nalso   = {}\n", mc.also.join(" ")));
+    }
     for o in &mc.classes {
         s.push_str(&format!("{} {}\n", o.class, o.team));
     }
@@ -1394,6 +1408,9 @@ pub fn mode_problem(mc: &ModeClasses) -> Option<String> {
         if !valid_name(&o.class) || !TEAMS.contains(&o.team.as_str()) {
             return Some(Msg::new("tools.classes.offerBad", "{{class}} isn't right (a class name, and any, t or ct).").arg("class", &o.class).en());
         }
+    }
+    if let Some(w) = mc.also.iter().find(|w| *w != "*" && !valid_name(w)) {
+        return Some(Msg::new("tools.classes.offerBad", "{{class}} isn't right (a class name, and any, t or ct).").arg("class", w).en());
     }
     None
 }
@@ -1638,7 +1655,12 @@ pub fn save_mode(f: &Files, r: &ModeReq) -> Result<bool, String> {
         return Err(Msg::new("tools.classes.notAMode", "That isn't a mode's id.").en());
     }
     let p = mode_file(&f.dir, &r.mode);
-    if r.reset || r.classes.is_empty() {
+    // (a Game Mode Studio mode's also = line stays: its Set Class still needs those loaded)
+    let mut mc = r.classes.clone();
+    if mc.also.is_empty() {
+        mc.also = weapons::read_text(&p).ok().flatten().map(|t| parse_mode(&t).also).unwrap_or_default();
+    }
+    if r.reset || (mc.classes.is_empty() && mc.also.is_empty()) {
         if p.is_file() {
             crate::safety::before(TOOL, "Take a mode's classes away", &p);
             std::fs::remove_file(&p).map_err(|e| Msg::new("tools.classes.couldntRemove", "Couldn't remove {{file}} ({{reason}}).").arg("file", p.display()).arg("reason", &e).en())?;
@@ -1646,14 +1668,14 @@ pub fn save_mode(f: &Files, r: &ModeReq) -> Result<bool, String> {
         }
         return Ok(false);
     }
-    if let Some(why) = mode_problem(&r.classes) {
+    if let Some(why) = mode_problem(&mc) {
         return Err(Msg::new("tools.classes.notSavedWhy", "Not saved: {{why}}").arg("why", &why).en());
     }
     let have: Vec<String> = every(&f.dir).into_iter().map(|c| c.name).collect();
-    if let Some(o) = r.classes.classes.iter().find(|o| !have.contains(&o.class)) {
+    if let Some(o) = mc.classes.iter().find(|o| !have.contains(&o.class)) {
         return Err(Msg::new("tools.classes.offerMissing", "Not saved: there's no class called {{class}} in this game.").arg("class", &o.class).en());
     }
-    let text = write_mode(&r.mode, &r.classes);
+    let text = write_mode(&r.mode, &mc);
     if weapons::read_text(&p)?.as_deref() == Some(text.as_str()) {
         return Ok(false);
     }
@@ -1707,6 +1729,9 @@ pub fn try_class(g: &crate::game::Game, name: &str) -> Result<Value, String> {
         return Err(Msg::new("tools.classes.notAClass", "That isn't a class's name.").en());
     }
     let r = reply_text(&g.rcon.send(&format!("lsc_set #1 {name}")).map_err(live_error)?);
+    if r.contains("not in this game") {
+        return Err(Msg::new("tools.classes.notInGame", "The running game doesn't have {{name}}: its mode doesn't offer it. Add it to that mode and change map, or start a game in a mode it's in.").arg("name", name).en());
+    }
     if r.contains("no such class") {
         return Err(Msg::new("tools.classes.notLoaded", "The running map doesn't have {{name}} yet: save, then change map (new classes load with the map).").arg("name", name).en());
     }
@@ -2379,6 +2404,11 @@ mod tests {
         assert_eq!(m.classes, vec![ClassOffer { class: "scout".into(), team: "t".into() }, ClassOffer { class: "tank".into(), team: "ct".into() }]);
         assert_eq!(parse_mode(&write_mode("classic", &m)), m);
         assert!(mode_problem(&m).is_none());
+        // also = (Game Mode Studio's Set Class): read, written back, checked
+        let a = parse_mode("also = Tank, medic bad! *\nscout any\n");
+        assert_eq!(a.also, ["tank", "medic", "*"]);
+        assert_eq!(parse_mode(&write_mode("x", &a)), a);
+        assert!(mode_problem(&a).is_none());
         let mut bad = m.clone();
         bad.pick = "vote".into();
         assert!(mode_problem(&bad).is_some());
@@ -2397,6 +2427,13 @@ mod tests {
         assert!(!save_mode(&f, &req(vec![ClassOffer { class: "scout".into(), team: "ct".into() }])).unwrap(), "nothing changed");
         assert!(save_mode(&f, &req(vec![])).unwrap());
         assert!(!mode_file(&f.dir, "classic").exists());
+        // a mode's also = line (Game Mode Studio's Set Class) stays through the studio's saves, none offered too
+        std::fs::write(mode_file(&f.dir, "classic"), "also = tank\nscout any\n").unwrap();
+        assert!(save_mode(&f, &req(vec![ClassOffer { class: "scout".into(), team: "t".into() }])).unwrap());
+        assert_eq!(parse_mode(&std::fs::read_to_string(mode_file(&f.dir, "classic")).unwrap()).also, ["tank"]);
+        assert!(save_mode(&f, &req(vec![])).unwrap());
+        let left = parse_mode(&std::fs::read_to_string(mode_file(&f.dir, "classic")).unwrap());
+        assert!(left.classes.is_empty() && left.also == ["tank"], "{left:?}");
         assert!(save_mode(&f, &ModeReq { mode: "../x".into(), ..Default::default() }).is_err());
         let _ = std::fs::remove_dir_all(&hl);
     }

@@ -445,8 +445,9 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
                 }
                 plan.runtime.push("gm_classes".into());
             }
-            if !g.classes.is_empty() {
-                write(&sg.join(format!("addons/amxmodx/configs/gamemodes/{name}.classes.ini")), super::classes::write_mode(&name, &g.classes).as_bytes())?;
+            let mc = super::studio::mode_classes(&g);
+            if !mc.classes.is_empty() || !mc.also.is_empty() {
+                write(&sg.join(format!("addons/amxmodx/configs/gamemodes/{name}.classes.ini")), super::classes::write_mode(&name, &mc).as_bytes())?;
             }
             // (the mode's own lists are read for the mode playing now: the Game Mode Menu's file)
             if !g.weapons.is_empty() || !g.classes.is_empty() {
