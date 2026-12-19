@@ -3082,7 +3082,7 @@
       "panelView": "Overlay",
       "kicked": "Kicked {{name}} from this game.",
       "nothingNew": "nothing new",
-      "sameAsBots": "same as Bots",
+      "sameAsBots": "The same bot count as Play › Bots.",
       "changesNow": "Changes now, in this game."
     },
     "menuLines": {

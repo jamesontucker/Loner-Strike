@@ -57,7 +57,7 @@ export function savedNote(data: Online, cat: number) {
   const mode = playingName(data);
   return scope === "all" ? tr("rules:savedFor", { mode }) : scope === "some" ? tr("rules:savedSome", { mode }) : "";
 }
-/** Rules and Fun & effects: the same words on your game and on servers. */
+/** Rules and Effects: the same words on your game and on servers. */
 export const RULES_NOTE = (data: Online) => `${savedNote(data, 2)} ${tr("rules:rulesNote")}`.trim();
 export const FUN_NOTE = (data: Online) => `${savedNote(data, 3)} ${tr("rules:funNote")}`.trim();
 
@@ -538,8 +538,8 @@ const hostedServer = () => {
   return t && !isSharedId(t) ? t : null;
 };
 
-/** Rules and Fun & effects with no game running: the next game's settings. */
-/** The filter box's examples: settings that are on that page (Bots, Rules, Fun & effects). */
+/** Rules and Effects with no game running: the next game's settings. */
+/** The filter box's examples: settings that are on that page (Bots, Rules, Effects). */
 const FILTER_EXAMPLES: Record<number, string> = { 1: "1", 2: "2", 3: "3" };
 
 export function SavedSettingsPage({ cat }: { cat: 2 | 3 }) {
