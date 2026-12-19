@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## ze-chase-120 70cdff805 -> 908db9e15 (second/third install; clean). Brain ls-120zechase 82ddf30d (off r6) merges cleanly onto ls-120r10 (merge-tree);
+**r11 = r10 + zechase** is made once r10 settles (the Hide regression). Linux r11 .so via the coordinator. Its run adds: zt.cmd (setup::tests,
+career::maps; also in the full cargo), ord13 ZE quick rounds on ze_dustwood_lb and ze_glacial_facility_dp, ZP 4.3 (zombie) and ZP 5.0 (zp5) quick
+starts on zm_ice_attack3, and after setup ze_jurassicpark4's sound/rescate_jairo.wav + sound/bigexplosion_jairo.wav in the game (funmaps files).
+
 ## First install head moved: **install-r57 = c9ed0b931** = 71f5ef8d6 + chatlabels-120 (f14r11's cargo rerun, gn13again 01:20-01:34: 2405 passed /
 7 failed = the 5 known + botchat every_shipped_section_has_a_plain_label (7 new sections r_mygo, r_offer_* from callouts-cat had no
 chatlines.json label) + the_ui_fixtures_are_what_the_app_answers (status-en/de.json out of date)). Fix: b2d2ced56 labels (en; i18n-keys-check and
