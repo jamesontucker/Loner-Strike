@@ -915,6 +915,24 @@
       "2": "145s"
     }
   },
+  "bb_prep_time": {
+    "name": "Prep time",
+    "options": {
+      "0": "20s",
+      "1": "30s",
+      "2": "40s",
+      "3": "60s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Blocks per builder",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "No limit"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Bot zombie classes",
     "options": {
@@ -924,6 +942,15 @@
       "3": "All"
     }
   },
+  "bb_bot_damage": {
+    "name": "Bot builder damage",
+    "options": {
+      "0": "1x",
+      "1": "1.5x",
+      "2": "2.5x",
+      "3": "4x"
+    }
+  },
   "gm_botbuild_per_base": {
     "name": "Bots per base",
     "options": {
@@ -931,6 +958,29 @@
       "1": "2",
       "2": "3",
       "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Bots build bases",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Bots split at",
+    "options": {
+      "0": "4 bots",
+      "1": "6 bots",
+      "2": "8 bots",
+      "3": "Never"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Bots use saved bases",
+    "options": {
+      "0": "On",
+      "1": "Off"
     }
   },
   "bb_unlocks": {

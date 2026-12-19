@@ -505,6 +505,9 @@ mod tests {
         assert_eq!(family_of("zp_gamemode_delay"), Some(vec!["zp5".to_string(), "ze".to_string()]));
         assert_eq!(family_of("zp_remove_doors"), Some(vec!["zombie".to_string(), "zp5".to_string()]));
         assert_eq!(family_of("gm_ze_zombie_gravity"), Some(vec!["ze".to_string()]));
+        // Base Builder's bot switch itself (gm_botbuild, no underscore after it) is Base Builder's
+        assert_eq!(family_of("gm_botbuild"), Some(vec!["basebuilder".to_string()]));
+        assert_eq!((row("bb_unlocks").values.as_str(), row("bb_prep_time").values.as_str()), ("0 1 2", "20 30 40 60"));
         assert_eq!(table_choices(row("zp_human_armor_default")).0, "0 100 200");
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);
