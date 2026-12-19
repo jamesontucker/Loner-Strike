@@ -484,7 +484,9 @@ pub fn answer(st: &Shared, id: &str, ask: &Ask) -> Result<Value, String> {
                 feeds.sort_by_key(|f| std::cmp::Reverse(f.used));
                 feeds.truncate(5);
             }
-            feeds.push(Feed { key: key.clone(), target: None, resolved: Instant::now() - RESOLVE * 2, tail: None, off: None, used: Instant::now() });
+            // (no target yet: worked out at once whatever `resolved` says; an Instant set back by RESOLVE would
+            // panic in a Windows computer's first seconds, where Instants start)
+            feeds.push(Feed { key: key.clone(), target: None, resolved: Instant::now(), tail: None, off: None, used: Instant::now() });
             feeds.len() - 1
         }
     };
