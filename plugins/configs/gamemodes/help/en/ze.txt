@@ -5,7 +5,9 @@ ZOMBIE ESCAPE
  the doors, and keep moving. Once the escape goes off, nobody
  comes back: get there or be left behind.
 
- zpmenu  the Zombie Plague menu (guns, items)
+ zpmenu  the Zombie Plague menu (guns, items, zombie class)
+ As a zombie: crouch + jump while running to leap (every 10 s).
+ Classes: Raptor is fast, Fat shrugs off knockback, Light jumps high.
 
  Zombie health, knockback and how many first zombies there are
  are in F3 > Match settings.

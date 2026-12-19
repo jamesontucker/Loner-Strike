@@ -144,7 +144,15 @@ public fw_PlayerPreThink(id)
 		return;
 	
 	// Not doing a longjump (don't perform check for bots, they leap automatically)
-	if (!is_user_bot(id) && !(pev(id, pev_button) & (IN_JUMP | IN_DUCK) == (IN_JUMP | IN_DUCK)))
+	// CZ setup: with Loner-Strike's bot brain (ls_mode_ver) a bot leaps as a player does, by crouch + jump: the
+	// brain presses them when a leap fits (a straight run to the human in front, floor to land on)
+	static brain = -1
+	if (brain < 0)
+	{
+		new p = get_cvar_pointer("ls_mode_ver")
+		brain = p && get_pcvar_num(p) >= 5 ? 1 : 0
+	}
+	if ((!is_user_bot(id) || brain) && !(pev(id, pev_button) & (IN_JUMP | IN_DUCK) == (IN_JUMP | IN_DUCK)))
 		return;
 	
 	// Not on ground or not enough speed
@@ -152,7 +160,7 @@ public fw_PlayerPreThink(id)
 		return;
 	
 	// CZ setup: bots only leap at a visible enemy in front of them (not blindly off ledges)
-	if (is_user_bot(id) && !bot_enemy_ahead(id, 600.0))
+	if (is_user_bot(id) && !brain && !bot_enemy_ahead(id, 600.0))
 		return;
 	
 	static Float:velocity[3]
@@ -207,8 +215,43 @@ stock bot_enemy_ahead(id, Float:range)
 		// Line of sight
 		engfunc(EngFunc_TraceLine, eye, other, IGNORE_MONSTERS, id, 0)
 		get_tr2(0, TR_flFraction, fraction)
-		if (fraction >= 1.0)
+		if (fraction >= 1.0 && bot_leap_lands(id, other, dist))
 			return true;
 	}
 	return false;
+}
+
+// CZ setup: a leap a person would take - not at point-blank (the claw's there already), a body's straight way to them
+// (nothing in between at waist height), and floor where it comes down: never off a ledge or over a pit
+stock bot_leap_lands(id, const Float:target[3], Float:dist)
+{
+	if (dist < 160.0)
+		return false;
+	static Float:from[3], Float:to[3], Float:land[3], Float:down[3], Float:flat[3], Float:len, Float:fraction, Float:reach
+	pev(id, pev_origin, from)
+	to[0] = target[0]; to[1] = target[1]; to[2] = from[2]
+	if (target[2] - from[2] > 72.0 || from[2] - target[2] > 200.0)
+		return false
+	engfunc(EngFunc_TraceHull, from, to, IGNORE_MONSTERS, HULL_HEAD, id, 0)
+	get_tr2(0, TR_flFraction, fraction)
+	if (fraction < 0.95)
+		return false
+	flat[0] = to[0] - from[0]; flat[1] = to[1] - from[1]; flat[2] = 0.0
+	len = floatsqroot(flat[0]*flat[0] + flat[1]*flat[1])
+	if (len < 1.0)
+		return false
+	// (about how far a leap carries: its force for the time its height keeps it up)
+	reach = floatmin(len - 40.0, 380.0)
+	for (new k = 1; k <= 3; k++)
+	{
+		land[0] = from[0] + flat[0] / len * reach * k / 3.0
+		land[1] = from[1] + flat[1] / len * reach * k / 3.0
+		land[2] = from[2]
+		down[0] = land[0]; down[1] = land[1]; down[2] = from[2] - 160.0
+		engfunc(EngFunc_TraceHull, land, down, IGNORE_MONSTERS, HULL_HEAD, id, 0)
+		get_tr2(0, TR_flFraction, fraction)
+		if (fraction >= 1.0)
+			return false
+	}
+	return true
 }

@@ -74,7 +74,10 @@ native zp_items_get_id(const real_name[])
 native zp_items_get_cost(itemid)
 native zp_items_force_buy(id, itemid, ignorecost = false)
 native zp_gamemodes_get_current()
+native zp_class_zombie_get_id(const real_name[])
+native zp_class_zombie_get_current(id)
 #define ZP_NO_GAME_MODE -2
+#define ZP_CLASS_NOT_AVAILABLE 1
 
 enum { ZP_NONE, ZP_43, ZP_50 }
 enum { R_NONE, R_HUMAN, R_SURVIVOR, R_SNIPER, R_ZOMBIE, R_NEMESIS, R_ASSASSIN }
@@ -98,6 +101,9 @@ new g_pOn, g_pBuy, g_pDebug
 new g_role[33], Float:g_leap[33], bool:g_avoid[33], g_navoid
 new g_last
 new Float:g_buyAt[33], Float:g_triedAt[33][6], bool:g_madness[33], Float:g_peak[33], bool:g_clip[33]
+new g_want[33] = { -1, ... }	// Zombie Escape: the zombie class a bot turns into next (-1 ZP's own pick)
+new g_cls[4] = { -2, ... }		// (ZE's classes by kind - classic, raptor, fat, light: -1 not on the server, -2 not looked up)
+new g_clsWhy[33][24]
 new g_clipItem = -2	// the server's unlimited clip item (-1 none, -2 not looked up yet)
 #define AMMO_KEEP 2		// packs a human keeps for ammo (ZP refills a bot's ammo for a pack when it runs low)
 new Trie:g_costs		// ZP 4.3's item prices, read from zombieplague.ini (5.0 says them itself)
@@ -307,7 +313,12 @@ public zp_user_last_human(id) sync_last()
 public zp_user_last_zombie(id) set_task(0.1, "sync_all")
 public zp_round_started(gamemode, id) set_task(0.1, "sync_all")
 
-public zp_fw_core_infect_post(id, attacker) sync(id)
+public zp_fw_core_infect_post(id, attacker)
+{
+	sync(id)
+	if (g_want[id] >= 0 && is_user_bot(id) && get_pcvar_num(g_pDebug))
+		log_amx("zpclass %d %d %s", id, zp_class_zombie_get_current(id), g_clsWhy[id])
+}
 public zp_fw_core_cure_post(id, attacker) sync(id)
 public zp_fw_core_last_human(id) sync_last()
 public zp_fw_core_last_zombie(id) set_task(0.1, "sync_all")
@@ -454,6 +465,125 @@ public sync_all()
 		if (is_user_connected(id))
 			sync(id)
 	sync_last()
+	ze_classes()
+}
+
+/* ---- Zombie Escape: the zombie class for the moment ---- */
+
+// ZP 5.0 gives a bot a class at random each time it turns. A person picks the one the moment needs - in Zombie
+// Escape every class has the same health (gm_ze's), so it's speed against knockback: behind humans who are on the
+// run, the fast one (Raptor); at a hold, where they've stopped and the guns are all on the way in, the heavy one
+// that the bullets push back least (Fat); under humans up high, the light one (low gravity); close in on runners,
+// the all-rounder (Classic). Kept up to date each second for every bot (a human bot turns where it's bitten), and
+// asked for when ZP picks (zp_fw_class_zombie_select_pre: every other class not available to that bot)
+bool:ze_on()
+{
+	new p = get_cvar_pointer("gm_ze")
+	return g_zp == ZP_50 && p && get_pcvar_num(p) != 0
+}
+
+ze_class_ids()
+{
+	if (g_cls[0] != -2)
+		return
+	g_cls[0] = zp_class_zombie_get_id("Classic Zombie")
+	g_cls[1] = zp_class_zombie_get_id("Raptor Zombie")
+	g_cls[2] = zp_class_zombie_get_id("Fat Zombie")
+	g_cls[3] = zp_class_zombie_get_id("Light Zombie")
+}
+
+ze_classes()
+{
+	if (!ze_on() || !get_pcvar_num(g_pOn))
+		return
+	ze_class_ids()
+	static Float:o[3], Float:h[3], Float:v[3], Float:near[3]
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		g_want[id] = -1
+		if (!is_user_connected(id) || !is_user_bot(id))
+			continue
+		// (where it'll come from: where it stands, or - dead - the spawn it comes back at, far behind)
+		new bool:here = is_user_alive(id) != 0
+		new bool:human = here && !zp_core_is_zombie(id)
+		pev(id, pev_origin, o)
+		new Float:best = 999999.0, nh = 0
+		for (new j = 1; j <= MaxClients; j++)
+		{
+			if (j == id || !is_user_alive(j) || zp_core_is_zombie(j))
+				continue
+			pev(j, pev_origin, h)
+			new Float:d = get_distance_f(o, h)
+			if (d < best)
+			{
+				best = d
+				near = h
+			}
+			nh++
+		}
+		if (!nh)
+			continue
+		// (the humans round the nearest: how many, and how many of them standing their ground)
+		new crowd = 0, still = 0
+		for (new j = 1; j <= MaxClients; j++)
+		{
+			if (!is_user_alive(j) || zp_core_is_zombie(j))
+				continue
+			pev(j, pev_origin, h)
+			if (get_distance_f(near, h) > 500.0)
+				continue
+			crowd++
+			pev(j, pev_velocity, v)
+			if (floatsqroot(v[0] * v[0] + v[1] * v[1]) < 80.0)
+				still++
+		}
+		new kind, why[24]
+		// (before the round's infection: whoever turns first is sent back to the spawn, the humans 20 s ahead)
+		if (!mode_running())
+		{
+			kind = 1
+			copy(why, charsmax(why), "first, sent back")
+		}
+		else if (!here || (!human && best > 1200.0))
+		{
+			kind = 1
+			copy(why, charsmax(why), "far behind")
+		}
+		else if (crowd >= 3 && still * 2 >= crowd)
+		{
+			kind = 2
+			copy(why, charsmax(why), "a hold")
+		}
+		else if (near[2] - o[2] > 150.0 && best < 900.0)
+		{
+			kind = 3
+			copy(why, charsmax(why), "up high")
+		}
+		else if (best > 400.0)
+		{
+			kind = 1
+			copy(why, charsmax(why), "on the run")
+		}
+		else
+		{
+			kind = 0
+			copy(why, charsmax(why), "close in")
+		}
+		if (g_cls[kind] < 0)
+			kind = 0
+		if (g_cls[kind] >= 0)
+		{
+			g_want[id] = g_cls[kind]
+			copy(g_clsWhy[id], charsmax(g_clsWhy[]), why)
+		}
+	}
+}
+
+public zp_fw_class_zombie_select_pre(id, classid)
+{
+	if (id < 1 || id > MaxClients || g_want[id] < 0 || !is_user_bot(id) || !ze_on())
+		return PLUGIN_CONTINUE
+	return classid == g_want[id] ? PLUGIN_CONTINUE : ZP_CLASS_NOT_AVAILABLE
 }
 
 /* ---- extra items ---- */

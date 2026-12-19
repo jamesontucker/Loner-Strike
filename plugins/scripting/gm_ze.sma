@@ -82,7 +82,8 @@ new const RESTORE[][][] =
 	{ "zp_zombie_first_hp_multiplier", "2.0" }, { "zp_knockback_distance", "500" },
 	{ "zp_human_unlimited_ammo", "0" }, { "zp_buy_custom_time", "15" },
 	{ "zp_spawn_protection_time", "3" }, { "zp_zombie_fov", "110" }, { "zp_lighting", "d" },
-	{ "zp_infection_chance", "1" }, { "zp_infection_min_players", "0" }, { "zp_human_armor_default", "0" }
+	{ "zp_infection_chance", "1" }, { "zp_infection_min_players", "0" }, { "zp_human_armor_default", "0" },
+	{ "zp_leap_zombie", "3" }, { "zp_leap_zombie_force", "500" }, { "zp_leap_zombie_height", "300" }, { "zp_leap_zombie_cooldown", "10.0" }
 }
 
 public plugin_natives()
