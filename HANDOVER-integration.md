@@ -3,6 +3,14 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## micspam-120 0cd2e05e2 -> 99df7a3ca (second install). Conflicts: gm_botvoice.sma natives (kept HEAD's people_voice + the branch's people_hobby and
+botchat_say_now: all three registered by gm_people / gm_botchat) and bots.config.ts testMatch (HEAD's list incl. side-nav, auto-radar + micspam.spec).
+`opus = "0.4"` (libopus by cmake): micspam's own cargo on the PC built and passed (161 / 0), so the PC Windows link works; the second package
+build confirms it. **For the release: check the Mac universal and Linux CI builds link opus (cmake there).** Second run: plugins recompiled,
+gm_botvoice selftest (23/0 on the branch) + gm_botchat selftest, micspam.spec, the full cargo.
+**Pre-existing failures to fix (not counted against branches):** server-sections "bot count..." (fails on feat14-120 without micspam; coordinator
+has it fixed); bots-tabs "Try it: kept up while open..." in WebKit until webkit-tryit-120 passes in the second run.
+
 ## Brains for the second install: **ls-120r10b 933d0325** (r9 240b01ec + ls-120util a2d02bf4: Hide rated-only 89349784, nuke sites 9c798614, ls_sites
 nearest/covered a2d02bf4; Linux cs-r10.so 90fecaa0...233375, GLIBC 2.7, checked) and **ls-120r11 bd37d148** = r10b + ls-120zechase 82ddf30d (clean;
 Linux .so via the coordinator). Windows: F:\ls-dev\c13\grgchain.cmd (guarded) builds r9, r10, r11 one after another in one slot and one tree,
