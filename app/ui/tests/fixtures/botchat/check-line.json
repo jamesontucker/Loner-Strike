@@ -4,79 +4,106 @@
       "choices": true,
       "examples": [
         {
-          "arch": "anti_camper",
-          "name": "Crackle",
+          "arch": "objective_guy",
+          "name": "nitro_sux",
           "says": "brb, skateboarding time"
         },
         {
-          "arch": "girlfriend_guy",
-          "name": "marcel_se",
+          "arch": "brazilian",
+          "name": "piglet007",
           "says": "brb, skateboarding break"
+        },
+        {
+          "arch": "newbie",
+          "name": "Dodo",
+          "says": "brb, skateboarding time"
         },
         {
           "arch": "helpful_vet",
           "name": "Polar",
-          "says": "brb, skateboarding time"
-        },
-        {
-          "arch": "blames_lag",
-          "name": "Wolf",
           "says": "brb, skateboarding break"
         }
       ],
       "fit": [
         {
-          "arch": "anti_camper",
+          "arch": "objective_guy",
           "hobbies": [
-            "awp",
+            "source",
             "skate"
           ],
-          "name": "Crackle",
+          "name": "nitro_sux",
           "woman": false
         },
         {
-          "arch": "girlfriend_guy",
+          "arch": "brazilian",
           "hobbies": [
-            "girlfriend",
-            "skate"
+            "skate",
+            "snowboarding"
           ],
-          "name": "marcel_se",
+          "name": "piglet007",
+          "woman": false
+        },
+        {
+          "arch": "newbie",
+          "hobbies": [
+            "skate",
+            "snowboarding"
+          ],
+          "name": "Dodo",
           "woman": false
         },
         {
           "arch": "helpful_vet",
           "hobbies": [
-            "skate",
-            "wow"
+            "overclocking",
+            "skate"
           ],
           "name": "Polar",
           "woman": false
         },
         {
-          "arch": "blames_lag",
+          "arch": "bomb_runner",
           "hobbies": [
-            "skate",
-            "cz"
+            "overclocking",
+            "skate"
           ],
-          "name": "Wolf",
+          "name": "brad_1v1",
           "woman": false
         },
         {
-          "arch": "joker",
+          "arch": "deagle_cowboy",
           "hobbies": [
             "skate",
-            "halo"
+            "linux"
           ],
-          "name": "gecko007",
-          "woman": true
+          "name": "Bolt",
+          "woman": false
         },
         {
-          "arch": "salty",
+          "arch": "lurker_sniper",
           "hobbies": [
-            "skate",
-            "cz"
+            "cz",
+            "skate"
           ],
-          "name": "dst. Prune",
+          "name": "recoil master",
+          "woman": false
+        },
+        {
+          "arch": "average_joe",
+          "hobbies": [
+            "snowboarding",
+            "skate"
+          ],
+          "name": "Sparkles",
+          "woman": false
+        },
+        {
+          "arch": "fair_play_guy",
+          "hobbies": [
+            "wc3",
+            "skate"
+          ],
+          "name": "Professor Oak",
           "woman": false
         }
       ],

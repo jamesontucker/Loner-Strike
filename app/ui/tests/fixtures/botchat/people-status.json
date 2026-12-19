@@ -84,7 +84,41 @@
       "girlfriend",
       "footy",
       "metal",
-      "skate"
+      "skate",
+      "starcraft",
+      "diablo",
+      "runescape",
+      "gta",
+      "pokemon",
+      "mapping",
+      "surf",
+      "hltv",
+      "skins",
+      "skatepark",
+      "snowboarding",
+      "basketball",
+      "nfl",
+      "hockey",
+      "paintball",
+      "gym",
+      "guitar",
+      "rap",
+      "djing",
+      "punk",
+      "overclocking",
+      "linux",
+      "irc",
+      "limewire",
+      "anime",
+      "simpsons",
+      "wrestling",
+      "fishing",
+      "poker",
+      "cooking",
+      "mall",
+      "college",
+      "army",
+      "dog"
     ],
     "letters": [
       {
@@ -335,6 +369,58 @@
         "desc": "spray artist",
         "letter": "9"
       }
+    ],
+    "shippedHobbies": [
+      "wc3",
+      "wow",
+      "halo",
+      "school",
+      "work",
+      "cars",
+      "music",
+      "lan",
+      "cz",
+      "source",
+      "awp",
+      "sleep",
+      "food",
+      "girlfriend",
+      "footy",
+      "metal",
+      "starcraft",
+      "diablo",
+      "runescape",
+      "gta",
+      "pokemon",
+      "mapping",
+      "surf",
+      "hltv",
+      "skins",
+      "skatepark",
+      "snowboarding",
+      "basketball",
+      "nfl",
+      "hockey",
+      "paintball",
+      "gym",
+      "guitar",
+      "rap",
+      "djing",
+      "punk",
+      "overclocking",
+      "linux",
+      "irc",
+      "limewire",
+      "anime",
+      "simpsons",
+      "wrestling",
+      "fishing",
+      "poker",
+      "cooking",
+      "mall",
+      "college",
+      "army",
+      "dog"
     ],
     "traits": [
       {
@@ -4181,6 +4267,56 @@
           "key": "hobby",
           "value": "girlfriend"
         }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "college"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "army"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "mall"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "poker"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "djing"
+        }
       }
     ],
     "fixed": [],
@@ -4252,6 +4388,142 @@
       {
         "id": "skate",
         "weight": 10
+      },
+      {
+        "id": "starcraft",
+        "weight": 6
+      },
+      {
+        "id": "diablo",
+        "weight": 6
+      },
+      {
+        "id": "runescape",
+        "weight": 6
+      },
+      {
+        "id": "gta",
+        "weight": 7
+      },
+      {
+        "id": "pokemon",
+        "weight": 4
+      },
+      {
+        "id": "mapping",
+        "weight": 4
+      },
+      {
+        "id": "surf",
+        "weight": 5
+      },
+      {
+        "id": "hltv",
+        "weight": 5
+      },
+      {
+        "id": "skins",
+        "weight": 4
+      },
+      {
+        "id": "skatepark",
+        "weight": 6
+      },
+      {
+        "id": "snowboarding",
+        "weight": 3
+      },
+      {
+        "id": "basketball",
+        "weight": 6
+      },
+      {
+        "id": "nfl",
+        "weight": 5
+      },
+      {
+        "id": "hockey",
+        "weight": 4
+      },
+      {
+        "id": "paintball",
+        "weight": 3
+      },
+      {
+        "id": "gym",
+        "weight": 6
+      },
+      {
+        "id": "guitar",
+        "weight": 6
+      },
+      {
+        "id": "rap",
+        "weight": 6
+      },
+      {
+        "id": "djing",
+        "weight": 3
+      },
+      {
+        "id": "punk",
+        "weight": 5
+      },
+      {
+        "id": "overclocking",
+        "weight": 5
+      },
+      {
+        "id": "linux",
+        "weight": 3
+      },
+      {
+        "id": "irc",
+        "weight": 5
+      },
+      {
+        "id": "limewire",
+        "weight": 5
+      },
+      {
+        "id": "anime",
+        "weight": 5
+      },
+      {
+        "id": "simpsons",
+        "weight": 6
+      },
+      {
+        "id": "wrestling",
+        "weight": 4
+      },
+      {
+        "id": "fishing",
+        "weight": 3
+      },
+      {
+        "id": "poker",
+        "weight": 4
+      },
+      {
+        "id": "cooking",
+        "weight": 3
+      },
+      {
+        "id": "mall",
+        "weight": 4
+      },
+      {
+        "id": "college",
+        "weight": 6
+      },
+      {
+        "id": "army",
+        "weight": 2
+      },
+      {
+        "id": "dog",
+        "weight": 5
       }
     ],
     "sexes": [],

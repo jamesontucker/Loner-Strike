@@ -1982,12 +1982,20 @@ mod tests {
         let s = samples(&p, &hints, &names, 10);
         assert_eq!(s.len(), 60);
         let word = |h: &str| if h == "wc3" { "warcraft".to_string() } else { h.to_string() };
-        let wow = s.iter().filter(|x| x.hobbies.contains(&"wow".to_string())).count();
-        let v = preview(&MyLine { section: "greet".into(), cond: "hobby=wow phase=dead !odds=50".into(), text: "{hi|yo} {other}, back to {hobby} after this".into() }, &s, &word);
-        assert_eq!(v["fit"].as_array().unwrap().len(), wow);
+        // (a hobby some of the samples are into: with 2.0's 50, any one is rarer than wow was among 16)
+        let mut by: std::collections::BTreeMap<&String, usize> = Default::default();
+        for x in &s {
+            for h in &x.hobbies {
+                *by.entry(h).or_default() += 1;
+            }
+        }
+        let hob = by.iter().filter(|(h, _)| h.as_str() != "wc3").max_by_key(|(_, n)| **n).map(|(h, _)| (*h).clone()).unwrap();
+        let fits = s.iter().filter(|x| x.hobbies.contains(&hob)).count();
+        let v = preview(&MyLine { section: "greet".into(), cond: format!("hobby={hob} phase=dead !odds=50"), text: "{hi|yo} {other}, back to {hobby} after this".into() }, &s, &word);
+        assert_eq!(v["fit"].as_array().unwrap().len(), fits);
         assert_eq!(v["waits"].as_array().unwrap().len(), 2, "{v}");
         let ex = v["examples"][0]["says"].as_str().unwrap();
-        assert!(ex == "hi Sam, back to wow after this" || ex == "yo Sam, back to wow after this", "{ex}");
+        assert!(ex == format!("hi Sam, back to {hob} after this") || ex == format!("yo Sam, back to {hob} after this"), "{ex}");
         assert_eq!(v["choices"], true);
         let one = &s[0];
         let v = preview(&MyLine { section: "greet".into(), cond: format!("arch={}", one.arch), text: "@{hobby} >ns".into() }, &s, &word);

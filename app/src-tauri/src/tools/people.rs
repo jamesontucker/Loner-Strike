@@ -2734,6 +2734,15 @@ mod tests {
     }
 
     /// people.ini without its [hobbies] (every file before 2.0)
+    /// The shipped people.ini as it was before 2.0's new hobbies: the 16, and no pairs naming the new ones
+    fn sixteen(ship: &str) -> String {
+        let mut t = ship.replace(&ship[ship.find("starcraft|").unwrap()..ship.find("\n[conflicts]").unwrap()], "");
+        for (id, _) in MORE_HOBBIES {
+            t = t.replace(&format!("age=kid hobby={id}\n"), "");
+        }
+        t
+    }
+
     fn without_hobbies(text: &str) -> String {
         let a = text.find("[hobbies]\n").unwrap();
         let b = a + text[a..].find("\n\n").unwrap() + 2;
@@ -2826,7 +2835,11 @@ mod tests {
         let doc = parse(&text);
         assert_eq!(doc.people.hobbies, Some(shipped_hobbies()));
         assert_eq!(doc.write(&doc.people), text);
-        let old = without_hobbies(&text);
+        // (a file from before 2.0: no list, and no pairs naming 2.0's hobbies, which it doesn't know)
+        let mut old = without_hobbies(&text);
+        for (id, _) in MORE_HOBBIES {
+            old = old.replace(&format!("age=kid hobby={id}\n"), "");
+        }
         assert!(!old.contains("\n[hobbies]\n") && old.contains("\n[conflicts]\n"));
         let d = parse(&old);
         assert_eq!(d.people.hobbies, None);
@@ -2874,7 +2887,10 @@ mod tests {
 
     #[test]
     fn own_hobbies_change_as_few_bots_as_they_can() {
-        let base = parse(&real("people.ini")).people;
+        // (on the 16 as a host's own list starts from them: with 2.0's shipped 50, whose new ones are already
+        // "extra", any change to how much extra there is moves about half the extra draws; see HANDOVER-hobbies.md)
+        let ship = real("people.ini");
+        let base = parse(&sixteen(&ship)).people;
         let names = names(&real("regular_names.ini"));
         let ids = |p: &People| known_hobby_ids(p);
         let mut p = base.clone();

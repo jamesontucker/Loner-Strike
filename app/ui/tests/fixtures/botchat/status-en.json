@@ -482,7 +482,41 @@
     "girlfriend",
     "footy",
     "metal",
-    "skate"
+    "skate",
+    "starcraft",
+    "diablo",
+    "runescape",
+    "gta",
+    "pokemon",
+    "mapping",
+    "surf",
+    "hltv",
+    "skins",
+    "skatepark",
+    "snowboarding",
+    "basketball",
+    "nfl",
+    "hockey",
+    "paintball",
+    "gym",
+    "guitar",
+    "rap",
+    "djing",
+    "punk",
+    "overclocking",
+    "linux",
+    "irc",
+    "limewire",
+    "anime",
+    "simpsons",
+    "wrestling",
+    "fishing",
+    "poker",
+    "cooking",
+    "mall",
+    "college",
+    "army",
+    "dog"
   ],
   "hobbyWords": {
     "skate": "skateboarding"
@@ -1757,103 +1791,139 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 261,
+          "n": 329,
           "text": "sry"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 262,
+          "n": 330,
           "text": "im here"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 263,
+          "n": 331,
           "text": "back sorry"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 264,
+          "n": 332,
           "text": "sry had to go"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 265,
+          "n": 333,
           "text": "did i die lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 266,
+          "n": 334,
           "text": "who killed me lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 267,
+          "n": 335,
           "text": "sry, door bell"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 268,
+          "n": 336,
           "text": "re, dog"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 269,
+          "n": 337,
           "text": "sorry mom needed me"
         },
         {
           "cond": "age=adult",
           "file": "botchat-social.ini",
-          "n": 270,
+          "n": 338,
           "text": "sry kids"
         },
         {
           "cond": "age=adult",
           "file": "botchat-social.ini",
-          "n": 271,
+          "n": 339,
           "text": "sry, work call"
         },
         {
           "cond": "hobby=food",
           "file": "botchat-social.ini",
-          "n": 272,
+          "n": 340,
           "text": "re, food"
         },
         {
           "cond": "hobby=girlfriend",
           "file": "botchat-social.ini",
-          "n": 273,
+          "n": 341,
           "text": "re, gf lol"
         },
         {
           "cond": "hobby=wow !odds=40",
           "file": "botchat-social.ini",
-          "n": 274,
+          "n": 342,
           "text": "re, was on wow"
+        },
+        {
+          "cond": "hobby=diablo",
+          "file": "botchat-social.ini",
+          "n": 343,
+          "text": "re, was trading on d2"
+        },
+        {
+          "cond": "hobby=skatepark",
+          "file": "botchat-social.ini",
+          "n": 344,
+          "text": "re, ankle hurts lol"
+        },
+        {
+          "cond": "hobby=overclocking",
+          "file": "botchat-social.ini",
+          "n": 345,
+          "text": "re, bluescreen lol"
+        },
+        {
+          "cond": "hobby=irc",
+          "file": "botchat-social.ini",
+          "n": 346,
+          "text": "re, was on irc"
+        },
+        {
+          "cond": "hobby=cooking",
+          "file": "botchat-social.ini",
+          "n": 347,
+          "text": "re, stirring the sauce lol"
+        },
+        {
+          "cond": "hobby=dog",
+          "file": "botchat-social.ini",
+          "n": 348,
+          "text": "re, dog wanted out"
         },
         {
           "cond": "role=afk",
           "file": "botchat-social.ini",
-          "n": 275,
+          "n": 349,
           "text": "back... maybe"
         },
         {
           "cond": "arch=dad_gamer",
           "file": "botchat-social.ini",
-          "n": 276,
+          "n": 350,
           "text": "kids, sry"
         },
         {
           "cond": "arch=half_asleep",
           "file": "botchat-social.ini",
-          "n": 277,
+          "n": 351,
           "text": "huh, oh im back"
         }
       ],
@@ -1971,55 +2041,55 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 642,
+          "n": 824,
           "text": "hop hop"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 643,
+          "n": 825,
           "text": "bunny lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 644,
+          "n": 826,
           "text": "look at em go"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 645,
+          "n": 827,
           "text": "stop hopping lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 646,
+          "n": 828,
           "text": "nice bhop"
         },
         {
           "cond": "temper=tilty rude=1",
           "file": "botchat-social.ini",
-          "n": 647,
+          "n": 829,
           "text": "bhop noob"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 648,
+          "n": 830,
           "text": "bhop like 1.3"
         },
         {
           "cond": "arch=bhop_kid",
           "file": "botchat-social.ini",
-          "n": 649,
+          "n": 831,
           "text": "weeee"
         },
         {
           "cond": "arch=movement_nerd",
           "file": "botchat-social.ini",
-          "n": 650,
+          "n": 832,
           "text": "strafe jumps"
         }
       ],
@@ -2063,61 +2133,61 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 584,
+          "n": 766,
           "text": "@{other}!!"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 585,
+          "n": 767,
           "text": "@nice one {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 586,
+          "n": 768,
           "text": "@thats my clanmate"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 587,
+          "n": 769,
           "text": "@go {tag}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 588,
+          "n": 770,
           "text": "@{tag} ftw"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 589,
+          "n": 771,
           "text": "@nice {other} :)"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 590,
+          "n": 772,
           "text": "@{tag} owns"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 591,
+          "n": 773,
           "text": "@{tag} {tag} {tag}"
         },
         {
           "cond": "arch=clan_recruiter",
           "file": "botchat-social.ini",
-          "n": 592,
+          "n": 774,
           "text": "@see, join {tag}"
         },
         {
           "cond": "arch=clan_member",
           "file": "botchat-social.ini",
-          "n": 593,
+          "n": 775,
           "text": "@ns {other}, like practice"
         }
       ],
@@ -2161,67 +2231,67 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 611,
+          "n": 793,
           "text": "@got {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 612,
+          "n": 794,
           "text": "@ill avenge u"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 613,
+          "n": 795,
           "text": "@{other} is dead"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 614,
+          "n": 796,
           "text": "@revenge"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 615,
+          "n": 797,
           "text": "@where did {other} go"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 616,
+          "n": 798,
           "text": "@{other} for {tag}"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 617,
+          "n": 799,
           "text": "@{other} is going down"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 618,
+          "n": 800,
           "text": "@{other} next, watch"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 619,
+          "n": 801,
           "text": "@nobody touches {tag}"
         },
         {
           "cond": "style=awper",
           "file": "botchat-social.ini",
-          "n": 620,
+          "n": 802,
           "text": "@ill awp {other}"
         },
         {
           "cond": "arch=clan_recruiter",
           "file": "botchat-social.ini",
-          "n": 621,
+          "n": 803,
           "text": "@for {tag}"
         }
       ],
@@ -2277,67 +2347,67 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 597,
+          "n": 779,
           "text": "{other}!"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 598,
+          "n": 780,
           "text": "hey {other}!"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 599,
+          "n": 781,
           "text": "{tag} is here"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 600,
+          "n": 782,
           "text": "{other} finally"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 601,
+          "n": 783,
           "text": "about time {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 602,
+          "n": 784,
           "text": "{other} on my team pls"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 603,
+          "n": 785,
           "text": "hey {other} :)"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 604,
+          "n": 786,
           "text": "ah, {other}"
         },
         {
           "cond": "arch=clan_recruiter",
           "file": "botchat-social.ini",
-          "n": 605,
+          "n": 787,
           "text": "{tag} in force tonight"
         },
         {
           "cond": "rel>=3",
           "file": "botchat-social.ini",
-          "n": 606,
+          "n": 788,
           "text": "{other}! lets go"
         },
         {
           "cond": "time=night",
           "file": "botchat-social.ini",
-          "n": 607,
+          "n": 789,
           "text": "{other} up late too"
         }
       ],
@@ -4001,27 +4071,231 @@
           "text": "hi, warming up for the lan"
         },
         {
-          "cond": "arch=clan_recruiter",
+          "cond": "hobby=starcraft !odds=30",
           "file": "botchat-social.ini",
           "n": 72,
+          "text": "hi, got bored of bw for a sec"
+        },
+        {
+          "cond": "hobby=diablo !odds=30",
+          "file": "botchat-social.ini",
+          "n": 73,
+          "text": "hi, my baal game crashed"
+        },
+        {
+          "cond": "hobby=runescape !odds=30",
+          "file": "botchat-social.ini",
+          "n": 74,
+          "text": "hi, got pked so here i am"
+        },
+        {
+          "cond": "hobby=gta !odds=30",
+          "file": "botchat-social.ini",
+          "n": 75,
+          "text": "hi, was on san andreas all day"
+        },
+        {
+          "cond": "hobby=pokemon !odds=30",
+          "file": "botchat-social.ini",
+          "n": 76,
+          "text": "hi, my gameboy died"
+        },
+        {
+          "cond": "hobby=mapping !odds=30",
+          "file": "botchat-social.ini",
+          "n": 77,
+          "text": "hi, my map is compiling, takes forever"
+        },
+        {
+          "cond": "hobby=surf !odds=30",
+          "file": "botchat-social.ini",
+          "n": 78,
+          "text": "hi, surf server was empty"
+        },
+        {
+          "cond": "hobby=hltv !odds=30",
+          "file": "botchat-social.ini",
+          "n": 79,
+          "text": "hi, match on hltv just ended"
+        },
+        {
+          "cond": "hobby=skins !odds=30",
+          "file": "botchat-social.ini",
+          "n": 80,
+          "text": "hi, testing my new skins"
+        },
+        {
+          "cond": "hobby=skatepark !odds=30",
+          "file": "botchat-social.ini",
+          "n": 81,
+          "text": "hi, just back from the skatepark"
+        },
+        {
+          "cond": "hobby=snowboarding !odds=30",
+          "file": "botchat-social.ini",
+          "n": 82,
+          "text": "hi, legs dead from boarding"
+        },
+        {
+          "cond": "hobby=basketball !odds=30",
+          "file": "botchat-social.ini",
+          "n": 83,
+          "text": "hi, just got back from ball"
+        },
+        {
+          "cond": "hobby=nfl !odds=30",
+          "file": "botchat-social.ini",
+          "n": 84,
+          "text": "hi, game just ended"
+        },
+        {
+          "cond": "hobby=hockey !odds=30",
+          "file": "botchat-social.ini",
+          "n": 85,
+          "text": "hi, back from the rink"
+        },
+        {
+          "cond": "hobby=paintball !odds=30",
+          "file": "botchat-social.ini",
+          "n": 86,
+          "text": "hi, covered in welts lol"
+        },
+        {
+          "cond": "hobby=gym !odds=30",
+          "file": "botchat-social.ini",
+          "n": 87,
+          "text": "hi, just back from the gym"
+        },
+        {
+          "cond": "hobby=guitar !odds=30",
+          "file": "botchat-social.ini",
+          "n": 88,
+          "text": "hi, band practice was a mess"
+        },
+        {
+          "cond": "hobby=rap !odds=30",
+          "file": "botchat-social.ini",
+          "n": 89,
+          "text": "yo yo, whats good"
+        },
+        {
+          "cond": "hobby=djing !odds=30",
+          "file": "botchat-social.ini",
+          "n": 90,
+          "text": "hi, still deaf from the rave"
+        },
+        {
+          "cond": "hobby=punk !odds=30",
+          "file": "botchat-social.ini",
+          "n": 91,
+          "text": "hi, back from a show"
+        },
+        {
+          "cond": "hobby=overclocking !odds=30",
+          "file": "botchat-social.ini",
+          "n": 92,
+          "text": "hi, pc didnt blow up this time"
+        },
+        {
+          "cond": "hobby=linux !odds=30",
+          "file": "botchat-social.ini",
+          "n": 93,
+          "text": "hi, finally booted back to windows"
+        },
+        {
+          "cond": "hobby=irc !odds=30",
+          "file": "botchat-social.ini",
+          "n": 94,
+          "text": "hi, was on irc"
+        },
+        {
+          "cond": "hobby=limewire !odds=30",
+          "file": "botchat-social.ini",
+          "n": 95,
+          "text": "hi, downloads going"
+        },
+        {
+          "cond": "hobby=anime !odds=30",
+          "file": "botchat-social.ini",
+          "n": 96,
+          "text": "hi, just finished an episode"
+        },
+        {
+          "cond": "hobby=simpsons !odds=30",
+          "file": "botchat-social.ini",
+          "n": 97,
+          "text": "hi, simpsons just ended"
+        },
+        {
+          "cond": "hobby=wrestling !odds=30",
+          "file": "botchat-social.ini",
+          "n": 98,
+          "text": "hi, raw just ended"
+        },
+        {
+          "cond": "hobby=fishing !odds=30",
+          "file": "botchat-social.ini",
+          "n": 99,
+          "text": "hi, back from the lake"
+        },
+        {
+          "cond": "hobby=poker !odds=30",
+          "file": "botchat-social.ini",
+          "n": 100,
+          "text": "hi, busted out of my tourney"
+        },
+        {
+          "cond": "hobby=cooking !odds=30",
+          "file": "botchat-social.ini",
+          "n": 101,
+          "text": "hi, lasagna is in the oven"
+        },
+        {
+          "cond": "hobby=mall !odds=30",
+          "file": "botchat-social.ini",
+          "n": 102,
+          "text": "hi, just off my shift at the mall"
+        },
+        {
+          "cond": "hobby=college !odds=30",
+          "file": "botchat-social.ini",
+          "n": 103,
+          "text": "hi, roommate is asleep, quiet lol"
+        },
+        {
+          "cond": "hobby=army !odds=30",
+          "file": "botchat-social.ini",
+          "n": 104,
+          "text": "hi, home on leave"
+        },
+        {
+          "cond": "hobby=dog !odds=30",
+          "file": "botchat-social.ini",
+          "n": 105,
+          "text": "hi, just walked the dog"
+        },
+        {
+          "cond": "arch=clan_recruiter",
+          "file": "botchat-social.ini",
+          "n": 106,
           "text": "hi all, we're recruiting btw"
         },
         {
           "cond": "arch=map_voter",
           "file": "botchat-social.ini",
-          "n": 73,
+          "n": 107,
           "text": "hi, what map is next"
         },
         {
           "cond": "arch=lagger_56k",
           "file": "botchat-social.ini",
-          "n": 74,
+          "n": 108,
           "text": "hi, sorry in advance for ping"
         },
         {
           "cond": "arch=nostalgic_15",
           "file": "botchat-social.ini",
-          "n": 75,
+          "n": 109,
           "text": "evening, still playing 1.6 i see"
         }
       ],
@@ -5033,871 +5307,1483 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 281,
+          "n": 355,
           "text": "anyone here?"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 282,
+          "n": 356,
           "text": "quiet tonight"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 283,
+          "n": 357,
           "text": "server is dead tonight"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 284,
+          "n": 358,
           "text": "where is everyone"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 285,
+          "n": 359,
           "text": "dust2 again?"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 286,
+          "n": 360,
           "text": "whats the ip again"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 287,
+          "n": 361,
           "text": "add to favs guys"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 288,
+          "n": 362,
           "text": "this server is good"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 289,
+          "n": 363,
           "text": "steam is down again"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 290,
+          "n": 364,
           "text": "steam sucks"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 291,
+          "n": 365,
           "text": "1.5 was better"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 292,
+          "n": 366,
           "text": "is source any good"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 293,
+          "n": 367,
           "text": "source or 1.6?"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 294,
+          "n": 368,
           "text": "hows everyone"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 295,
+          "n": 369,
           "text": "how is everyone >howru"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 296,
+          "n": 370,
           "text": "so who won last map"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 297,
+          "n": 371,
           "text": "anyone got vent"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 298,
+          "n": 372,
           "text": "anyone use ts?"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 299,
+          "n": 373,
           "text": "anyone on xfire"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 300,
+          "n": 374,
           "text": "whats ur msn"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 301,
+          "n": 375,
           "text": "my fps is weird"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 302,
+          "n": 376,
           "text": "new mouse lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 303,
+          "n": 377,
           "text": "my keyboard is sticky"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 304,
+          "n": 378,
           "text": "brb toilet"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 305,
+          "n": 379,
           "text": "brb drink lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 306,
+          "n": 380,
           "text": "anyone from sweden"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 307,
+          "n": 381,
           "text": "where u guys from"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 308,
+          "n": 382,
           "text": "so many bots lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 309,
+          "n": 383,
           "text": "whos the admin here"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 310,
+          "n": 384,
           "text": "is this server new"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 311,
+          "n": 385,
           "text": "anyone know a good cfg"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 312,
+          "n": 386,
           "text": "net_graph 3 pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 313,
+          "n": 387,
           "text": "my rates are messed up"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 314,
+          "n": 388,
           "text": "whats ur sens"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 315,
+          "n": 389,
           "text": "winamp crashed"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 316,
+          "n": 390,
           "text": "steam update again?"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 317,
+          "n": 391,
           "text": "valve pls fix"
         },
         {
           "cond": "age=kid !odds=50",
           "file": "botchat-social.ini",
-          "n": 318,
+          "n": 392,
           "text": "i got cs for my birthday"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 319,
+          "n": 393,
           "text": "my mom says 20 more min"
         },
         {
           "cond": "age=kid !odds=40",
           "file": "botchat-social.ini",
-          "n": 320,
+          "n": 394,
           "text": "anyone like pokemon"
         },
         {
           "cond": "age=teen",
           "file": "botchat-social.ini",
-          "n": 321,
+          "n": 395,
           "text": "so bored"
         },
         {
           "cond": "age=teen !odds=40",
           "file": "botchat-social.ini",
-          "n": 322,
+          "n": 396,
           "text": "anyone got a dl for maps"
         },
         {
           "cond": "age=adult",
           "file": "botchat-social.ini",
-          "n": 323,
+          "n": 397,
           "text": "nice to relax after work"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 324,
+          "n": 398,
           "text": "remember when this was a mod"
         },
         {
           "cond": "age=old !odds=40",
           "file": "botchat-social.ini",
-          "n": 325,
+          "n": 399,
           "text": "played since beta 5"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 326,
+          "n": 400,
           "text": "kids these days"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 327,
+          "n": 401,
           "text": "riveting stuff"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 328,
+          "n": 402,
           "text": "i like turtles"
         },
         {
           "cond": "humor=goofy !odds=30",
           "file": "botchat-social.ini",
-          "n": 329,
+          "n": 403,
           "text": "my cat is watching me play"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 330,
+          "n": 404,
           "text": "good game so far guys"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 331,
+          "n": 405,
           "text": "these teams are a joke"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 332,
+          "n": 406,
           "text": "im warming up dont worry"
         },
         {
           "cond": "skill=newbie",
           "file": "botchat-social.ini",
-          "n": 333,
+          "n": 407,
           "text": "how do u guys aim so good"
         },
         {
           "cond": "skill=newbie",
           "file": "botchat-social.ini",
-          "n": 334,
+          "n": 408,
           "text": "is there a way to see the map"
         },
         {
           "cond": "skill=pro !odds=40",
           "file": "botchat-social.ini",
-          "n": 335,
+          "n": 409,
           "text": "pubs are so relaxing"
         },
         {
           "cond": "role=regular",
           "file": "botchat-social.ini",
-          "n": 336,
+          "n": 410,
           "text": "this server never changes lol"
         },
         {
           "cond": "role=drifter",
           "file": "botchat-social.ini",
-          "n": 337,
+          "n": 411,
           "text": "nice server, adding to favs"
         },
         {
           "cond": "role=admin",
           "file": "botchat-social.ini",
-          "n": 338,
+          "n": 412,
           "text": "pls no spamming"
         },
         {
           "cond": "role=clan",
           "file": "botchat-social.ini",
-          "n": 339,
+          "n": 413,
           "text": "clan practice later"
         },
         {
           "cond": "region=se",
           "file": "botchat-social.ini",
-          "n": 340,
+          "n": 414,
           "text": "anyone from sweden here?"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 341,
+          "n": 415,
           "text": "alguem br?"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 342,
+          "n": 416,
           "text": "ping br alto"
         },
         {
           "cond": "region=ru",
           "file": "botchat-social.ini",
-          "n": 343,
+          "n": 417,
           "text": "anyone russian?"
         },
         {
           "cond": "region=pl",
           "file": "botchat-social.ini",
-          "n": 344,
+          "n": 418,
           "text": "ktos z polski?"
         },
         {
           "cond": "region=de",
           "file": "botchat-social.ini",
-          "n": 345,
+          "n": 419,
           "text": "jemand aus deutschland?"
         },
         {
           "cond": "region=uk",
           "file": "botchat-social.ini",
-          "n": 346,
+          "n": 420,
           "text": "anyone from the uk"
         },
         {
           "cond": "region=au",
           "file": "botchat-social.ini",
-          "n": 347,
+          "n": 421,
           "text": "aussie ping hurts"
         },
         {
           "cond": "region=fi",
           "file": "botchat-social.ini",
-          "n": 348,
+          "n": 422,
           "text": "any finns"
         },
         {
           "cond": "time=morning",
           "file": "botchat-social.ini",
-          "n": 349,
+          "n": 423,
           "text": "morning games"
         },
         {
           "cond": "time=evening",
           "file": "botchat-social.ini",
-          "n": 350,
+          "n": 424,
           "text": "evening crowd"
         },
         {
           "cond": "phase=dead",
           "file": "botchat-social.ini",
-          "n": 351,
+          "n": 425,
           "text": "so bored dead"
         },
         {
           "cond": "phase=dead",
           "file": "botchat-social.ini",
-          "n": 352,
+          "n": 426,
           "text": "watching the pros now"
         },
         {
           "cond": "phase=dead",
           "file": "botchat-social.ini",
-          "n": 353,
+          "n": 427,
           "text": "spec is boring"
         },
         {
           "cond": "phase=dead",
           "file": "botchat-social.ini",
-          "n": 354,
+          "n": 428,
           "text": "hurry up guys"
         },
         {
           "cond": "phase=dead",
           "file": "botchat-social.ini",
-          "n": 355,
+          "n": 429,
           "text": "end it plz"
         },
         {
           "cond": "hobby=wow phase=dead !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 356,
+          "n": 430,
           "text": "{brb raid in 10|wow tonight anyone}"
         },
         {
           "cond": "hobby=wow !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 357,
+          "n": 431,
           "text": "anyone play wow?"
         },
         {
           "cond": "hobby=wow !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 358,
+          "n": 432,
           "text": "got my mount finally"
         },
         {
           "cond": "hobby=wow !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 359,
+          "n": 433,
           "text": "alliance or horde?"
         },
         {
           "cond": "hobby=wow !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 360,
+          "n": 434,
           "text": "molten core later"
         },
         {
           "cond": "hobby=wc3 !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 361,
+          "n": 435,
           "text": "anyone play wc3 after"
         },
         {
           "cond": "hobby=wc3 !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 362,
+          "n": 436,
           "text": "dota anyone?"
         },
         {
           "cond": "hobby=wc3 !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 363,
+          "n": 437,
           "text": "tft is better than cs tbh"
         },
         {
           "cond": "hobby=halo !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 364,
+          "n": 438,
           "text": "halo 2 tonight anyone"
         },
         {
           "cond": "hobby=halo !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 365,
+          "n": 439,
           "text": "xbox live later?"
         },
         {
           "cond": "hobby=school !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 366,
+          "n": 440,
           "text": "got school tmrw"
         },
         {
           "cond": "hobby=school !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 367,
+          "n": 441,
           "text": "should be doing homework"
         },
         {
           "cond": "hobby=school !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 368,
+          "n": 442,
           "text": "exams next week ugh"
         },
         {
           "cond": "hobby=work age>=adult !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 369,
+          "n": 443,
           "text": "long day at work"
         },
         {
           "cond": "hobby=work age>=adult !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 370,
+          "n": 444,
           "text": "boss was a pain today"
         },
         {
           "cond": "hobby=work !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 371,
+          "n": 445,
           "text": "work tomorrow ugh"
         },
         {
           "cond": "hobby=sleep time=night !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 372,
+          "n": 446,
           "text": "should be asleep"
         },
         {
           "cond": "hobby=sleep !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 373,
+          "n": 447,
           "text": "one more map then sleep"
         },
         {
           "cond": "hobby=source !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 374,
+          "n": 448,
           "text": "played the source beta yet?"
         },
         {
           "cond": "hobby=source !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 375,
+          "n": 449,
           "text": "source looks so good"
         },
         {
           "cond": "hobby=source !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 376,
+          "n": 450,
           "text": "hl2 is amazing btw"
         },
         {
           "cond": "hobby=cz !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 377,
+          "n": 451,
           "text": "cz bots are better than this lol"
         },
         {
           "cond": "hobby=cz !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 378,
+          "n": 452,
           "text": "anyone play cz?"
         },
         {
           "cond": "hobby=lan !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 379,
+          "n": 453,
           "text": "lan this weekend"
         },
         {
           "cond": "hobby=lan !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 380,
+          "n": 454,
           "text": "anyone going to a lan?"
         },
         {
           "cond": "hobby=lan !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 381,
+          "n": 455,
           "text": "need a bigger crt for the lan"
         },
         {
           "cond": "hobby=girlfriend !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 382,
+          "n": 456,
           "text": "gf is gonna kill me"
         },
         {
           "cond": "hobby=girlfriend !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 383,
+          "n": 457,
           "text": "gf says hi lol"
         },
         {
           "cond": "hobby=footy !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 384,
+          "n": 458,
           "text": "anyone watch the match"
         },
         {
           "cond": "hobby=footy !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 385,
+          "n": 459,
           "text": "what a game last night"
         },
         {
           "cond": "hobby=footy !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 386,
+          "n": 460,
           "text": "champions league tonight"
         },
         {
           "cond": "hobby=metal !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 387,
+          "n": 461,
           "text": "listening to metallica while playing"
         },
         {
           "cond": "hobby=metal !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 388,
+          "n": 462,
           "text": "anyone like slayer"
         },
         {
           "cond": "hobby=metal !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 389,
+          "n": 463,
           "text": "concert next week \\m/"
         },
         {
           "cond": "hobby=music !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 390,
+          "n": 464,
           "text": "winamp on shuffle lol"
         },
         {
           "cond": "hobby=music !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 391,
+          "n": 465,
           "text": "anyone got good music"
         },
         {
           "cond": "hobby=cars !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 392,
+          "n": 466,
           "text": "nfs underground anyone?"
         },
         {
           "cond": "hobby=cars !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 393,
+          "n": 467,
           "text": "car is in the shop again"
         },
         {
           "cond": "hobby=food !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 394,
+          "n": 468,
           "text": "brb pizza"
         },
         {
           "cond": "hobby=food !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 395,
+          "n": 469,
           "text": "so hungry"
         },
         {
           "cond": "hobby=food !odds=20 !cd=1200",
           "file": "botchat-social.ini",
-          "n": 396,
+          "n": 470,
           "text": "pizza is here brb"
         },
         {
           "cond": "hobby=awp !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 397,
+          "n": 471,
           "text": "awp map next pls"
         },
         {
-          "cond": "* !odds=10 !cd=1800",
+          "cond": "hobby=starcraft !odds=25 !cd=900",
           "file": "botchat-social.ini",
-          "n": 398,
+          "n": 472,
+          "text": "anyone play starcraft? brood war"
+        },
+        {
+          "cond": "hobby=starcraft !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 473,
+          "text": "zerg rush kekeke"
+        },
+        {
+          "cond": "hobby=starcraft !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 474,
+          "text": "korean progamers are not human"
+        },
+        {
+          "cond": "hobby=diablo !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 475,
+          "text": "anyone play d2? need a soj"
+        },
+        {
+          "cond": "hobby=diablo !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 476,
+          "text": "cow level later"
+        },
+        {
+          "cond": "hobby=diablo !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 477,
+          "text": "my hammerdin is lvl 89"
+        },
+        {
+          "cond": "hobby=runescape !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 478,
+          "text": "anyone play runescape?"
+        },
+        {
+          "cond": "hobby=runescape !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 479,
+          "text": "buying lobsters 200 ea lol"
+        },
+        {
+          "cond": "hobby=runescape !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 480,
+          "text": "got 70 woodcutting today"
+        },
+        {
+          "cond": "hobby=gta !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 481,
+          "text": "anyone got gta sa on pc?"
+        },
+        {
+          "cond": "hobby=gta !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 482,
+          "text": "all we had to do was follow the damn train cj"
+        },
+        {
+          "cond": "hobby=gta !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 483,
+          "text": "hesoyam lol"
+        },
+        {
+          "cond": "hobby=pokemon !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 484,
+          "text": "anyone play pokemon emerald?"
+        },
+        {
+          "cond": "hobby=pokemon !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 485,
+          "text": "found a shiny today no joke"
+        },
+        {
+          "cond": "hobby=pokemon !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 486,
+          "text": "gotta catch em all lol"
+        },
+        {
+          "cond": "hobby=mapping !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 487,
+          "text": "anyone know hammer? my map has a leak"
+        },
+        {
+          "cond": "hobby=mapping !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 488,
+          "text": "vis is taking like an hour"
+        },
+        {
+          "cond": "hobby=mapping !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 489,
+          "text": "making a fy map, gonna be sick"
+        },
+        {
+          "cond": "hobby=surf !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 490,
+          "text": "anyone know a good surf server?"
+        },
+        {
+          "cond": "hobby=surf !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 491,
+          "text": "beat surf_ski finally"
+        },
+        {
+          "cond": "hobby=surf !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 492,
+          "text": "kz is harder than this lol"
+        },
+        {
+          "cond": "hobby=hltv !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 493,
+          "text": "anyone watching the sk match?"
+        },
+        {
+          "cond": "hobby=hltv !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 494,
+          "text": "heaton is a god"
+        },
+        {
+          "cond": "hobby=hltv !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 495,
+          "text": "cpl finals tonight on hltv"
+        },
+        {
+          "cond": "hobby=skins !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 496,
+          "text": "got a new awp skin, its sick"
+        },
+        {
+          "cond": "hobby=skins !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 497,
+          "text": "default models are so ugly"
+        },
+        {
+          "cond": "hobby=skins !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 498,
+          "text": "found good hands on fpsbanana"
+        },
+        {
+          "cond": "hobby=skatepark !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 499,
+          "text": "landed a kickflip today finally"
+        },
+        {
+          "cond": "hobby=skatepark !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 500,
+          "text": "anyone skate?"
+        },
+        {
+          "cond": "hobby=skatepark !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 501,
+          "text": "my board snapped lol"
+        },
+        {
+          "cond": "hobby=snowboarding !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 502,
+          "text": "anyone snowboard?"
+        },
+        {
+          "cond": "hobby=snowboarding !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 503,
+          "text": "fresh snow this weekend"
+        },
+        {
+          "cond": "hobby=snowboarding !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 504,
+          "text": "ssx tricky was so good"
+        },
+        {
+          "cond": "hobby=basketball !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 505,
+          "text": "anyone watch the game? lebron is crazy"
+        },
+        {
+          "cond": "hobby=basketball !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 506,
+          "text": "shooting hoops later"
+        },
+        {
+          "cond": "hobby=basketball !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 507,
+          "text": "kobe or lebron"
+        },
+        {
+          "cond": "hobby=nfl !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 508,
+          "text": "anyone watch the game sunday"
+        },
+        {
+          "cond": "hobby=nfl !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 509,
+          "text": "my fantasy team is trash"
+        },
+        {
+          "cond": "hobby=nfl !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 510,
+          "text": "madden later?"
+        },
+        {
+          "cond": "hobby=hockey !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 511,
+          "text": "anyone watch hockey?"
+        },
+        {
+          "cond": "hobby=hockey !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 512,
+          "text": "this lockout sucks, no nhl"
+        },
+        {
+          "cond": "hobby=hockey !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 513,
+          "text": "took a puck to the shin today"
+        },
+        {
+          "cond": "hobby=paintball !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 514,
+          "text": "anyone play paintball?"
+        },
+        {
+          "cond": "hobby=paintball !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 515,
+          "text": "got shot like 20 times at paintball today"
+        },
+        {
+          "cond": "hobby=paintball !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 516,
+          "text": "saving for a new marker"
+        },
+        {
+          "cond": "hobby=gym !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 517,
+          "text": "cant lift my arms lol, gym"
+        },
+        {
+          "cond": "hobby=gym !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 518,
+          "text": "benched 100 today"
+        },
+        {
+          "cond": "hobby=gym !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 519,
+          "text": "protein shake then bed"
+        },
+        {
+          "cond": "hobby=guitar !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 520,
+          "text": "learning a new song on guitar"
+        },
+        {
+          "cond": "hobby=guitar !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 521,
+          "text": "my fingers hurt from playing"
+        },
+        {
+          "cond": "hobby=guitar !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 522,
+          "text": "our band has a gig next week lol"
+        },
+        {
+          "cond": "hobby=rap !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 523,
+          "text": "in da club on repeat lol"
+        },
+        {
+          "cond": "hobby=rap !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 524,
+          "text": "eminem is the best, dont argue"
+        },
+        {
+          "cond": "hobby=rap !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 525,
+          "text": "anyone got the new 50 cent"
+        },
+        {
+          "cond": "hobby=djing !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 526,
+          "text": "anyone like trance?"
+        },
+        {
+          "cond": "hobby=djing !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 527,
+          "text": "tiesto live was insane"
+        },
+        {
+          "cond": "hobby=djing !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 528,
+          "text": "mixing on my decks after this"
+        },
+        {
+          "cond": "hobby=punk !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 529,
+          "text": "anyone like my chemical romance"
+        },
+        {
+          "cond": "hobby=punk !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 530,
+          "text": "blink 182 is the best band ever"
+        },
+        {
+          "cond": "hobby=punk !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 531,
+          "text": "dyed my hair black again lol"
+        },
+        {
+          "cond": "hobby=overclocking !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 532,
+          "text": "got my athlon to 2.6 ghz"
+        },
+        {
+          "cond": "hobby=overclocking !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 533,
+          "text": "my 9800 pro runs so hot lol"
+        },
+        {
+          "cond": "hobby=overclocking !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 534,
+          "text": "3dmark score went up 400"
+        },
+        {
+          "cond": "hobby=linux !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 535,
+          "text": "anyone run cs in wine?"
+        },
+        {
+          "cond": "hobby=linux !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 536,
+          "text": "gentoo is still compiling lol"
+        },
+        {
+          "cond": "hobby=linux !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 537,
+          "text": "windows is bloat"
+        },
+        {
+          "cond": "hobby=irc !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 538,
+          "text": "anyone on quakenet?"
+        },
+        {
+          "cond": "hobby=irc !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 539,
+          "text": "join our channel lol"
+        },
+        {
+          "cond": "hobby=irc !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 540,
+          "text": "got banned from #cs lol"
+        },
+        {
+          "cond": "hobby=limewire !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 541,
+          "text": "downloading at 5 kb/s lol"
+        },
+        {
+          "cond": "hobby=limewire !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 542,
+          "text": "limewire gave me a virus again"
+        },
+        {
+          "cond": "hobby=limewire !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 543,
+          "text": "downloaded a song, it was a different song"
+        },
+        {
+          "cond": "hobby=anime !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 544,
+          "text": "anyone watch naruto?"
+        },
+        {
+          "cond": "hobby=anime !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 545,
+          "text": "cowboy bebop is the best ever"
+        },
+        {
+          "cond": "hobby=anime !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 546,
+          "text": "waiting for the fansub lol"
+        },
+        {
+          "cond": "hobby=simpsons !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 547,
+          "text": "doh"
+        },
+        {
+          "cond": "hobby=simpsons !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 548,
+          "text": "stewie is the best"
+        },
+        {
+          "cond": "hobby=simpsons !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 549,
+          "text": "excellent... *taps fingers*"
+        },
+        {
+          "cond": "hobby=wrestling !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 550,
+          "text": "anyone watch raw?"
+        },
+        {
+          "cond": "hobby=wrestling !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 551,
+          "text": "undertaker is a legend"
+        },
+        {
+          "cond": "hobby=wrestling !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 552,
+          "text": "u cant see me lol"
+        },
+        {
+          "cond": "hobby=fishing !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 553,
+          "text": "anyone fish?"
+        },
+        {
+          "cond": "hobby=fishing !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 554,
+          "text": "caught a huge bass today"
+        },
+        {
+          "cond": "hobby=fishing !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 555,
+          "text": "up at 5 to fish tomorrow lol"
+        },
+        {
+          "cond": "hobby=poker !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 556,
+          "text": "anyone play hold em online?"
+        },
+        {
+          "cond": "hobby=poker !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 557,
+          "text": "lost all in with aces"
+        },
+        {
+          "cond": "hobby=poker !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 558,
+          "text": "gonna be the next moneymaker"
+        },
+        {
+          "cond": "hobby=cooking !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 559,
+          "text": "made the best chili today"
+        },
+        {
+          "cond": "hobby=cooking !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 560,
+          "text": "anyone cook? need a recipe"
+        },
+        {
+          "cond": "hobby=cooking !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 561,
+          "text": "burned the rice lol"
+        },
+        {
+          "cond": "hobby=mall !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 562,
+          "text": "work at gamestop, ask me anything lol"
+        },
+        {
+          "cond": "hobby=mall !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 563,
+          "text": "folded shirts for 6 hours"
+        },
+        {
+          "cond": "hobby=mall !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 564,
+          "text": "customer yelled at me today"
+        },
+        {
+          "cond": "hobby=college !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 565,
+          "text": "dorm internet blocks half the ports lol"
+        },
+        {
+          "cond": "hobby=college !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 566,
+          "text": "finals next week, im dead"
+        },
+        {
+          "cond": "hobby=college !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 567,
+          "text": "skipped my 8am class again"
+        },
+        {
+          "cond": "hobby=army !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 568,
+          "text": "home for 2 weeks, playing nonstop"
+        },
+        {
+          "cond": "hobby=army !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 569,
+          "text": "real guns dont recoil like this lol"
+        },
+        {
+          "cond": "hobby=army !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 570,
+          "text": "my sergeant would hate this team lol"
+        },
+        {
+          "cond": "hobby=dog !odds=25 !cd=900",
+          "file": "botchat-social.ini",
+          "n": 571,
+          "text": "my dog is sleeping on my feet"
+        },
+        {
+          "cond": "hobby=dog !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 572,
+          "text": "dog ate my mousepad"
+        },
+        {
+          "cond": "hobby=dog !odds=20 !cd=1200",
+          "file": "botchat-social.ini",
+          "n": 573,
+          "text": "dog wants to play, not now buddy"
+        },
+        {
+          "cond": "hobby!=army hobby!=dog !odds=10 !cd=1800",
+          "file": "botchat-social.ini",
+          "n": 574,
           "text": "{hobby} later, then bed"
         },
         {
           "cond": "* !odds=10 !cd=1800",
           "file": "botchat-social.ini",
-          "n": 399,
+          "n": 575,
           "text": "brb, {hobby} stuff"
         },
         {
           "cond": "arch=wow_addict phase=dead !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 400,
+          "n": 576,
           "text": "my guild is waiting lol"
         },
         {
           "cond": "arch=dad_after_work !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 401,
+          "n": 577,
           "text": "kids are in bed finally"
         },
         {
           "cond": "arch=nostalgic_15 !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 402,
+          "n": 578,
           "text": "miss the old won days"
         },
         {
           "cond": "arch=source_beta_guy !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 403,
+          "n": 579,
           "text": "source physics are nuts"
         },
         {
           "cond": "arch=lagger_56k !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 404,
+          "n": 580,
           "text": "my 56k is crying"
         },
         {
           "cond": "arch=esports_wannabe !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 405,
+          "n": 581,
           "text": "cpl this year?"
         },
         {
           "cond": "arch=grammar_nerd !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 406,
+          "n": 582,
           "text": "its you're not your"
         },
         {
           "cond": "arch=stats_nerd !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 407,
+          "n": 583,
           "text": "my kd is 1.4 this map"
         },
         {
           "cond": "arch=admin_wannabe !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 408,
+          "n": 584,
           "text": "where do i apply for admin"
         },
         {
           "cond": "arch=meme_quoter !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 409,
+          "n": 585,
           "text": "all your base are belong to us"
         },
         {
           "cond": "arch=leet_kid !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 410,
+          "n": 586,
           "text": "im teh l33test"
         },
         {
           "cond": "arch=night_owl time=night",
           "file": "botchat-social.ini",
-          "n": 411,
+          "n": 587,
           "text": "who else is up lol"
         },
         {
           "cond": "arch=wallhack_paranoid !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 412,
+          "n": 588,
           "text": "anyone check that guys demo?"
         },
         {
           "cond": "* other=none !odds=30",
           "file": "botchat-social.ini",
-          "n": 413,
+          "n": 589,
           "text": "anyone?"
         },
         {
           "cond": "* other=none !odds=20 !cd=600",
           "file": "botchat-social.ini",
-          "n": 414,
+          "n": 590,
           "text": "hello? anyone alive"
         },
         {
           "cond": "talk=silent !odds=10 !cd=900",
           "file": "botchat-social.ini",
-          "n": 415,
+          "n": 591,
           "text": "..."
         },
         {
           "cond": "* !odds=30 !cd=600",
           "file": "botchat-social.ini",
-          "n": 677,
+          "n": 859,
           "text": "timeleft"
         },
         {
           "cond": "* !odds=30 !cd=600",
           "file": "botchat-social.ini",
-          "n": 678,
+          "n": 860,
           "text": "nextmap"
         },
         {
           "cond": "* !odds=15 !cd=900",
           "file": "botchat-social.ini",
-          "n": 679,
+          "n": 861,
           "text": "thetime"
         },
         {
           "cond": "arch=stats_nerd !cd=300",
           "file": "botchat-social.ini",
-          "n": 680,
+          "n": 862,
           "text": "/rank"
         },
         {
           "cond": "arch=stats_nerd !odds=50 !cd=600",
           "file": "botchat-social.ini",
-          "n": 681,
+          "n": 863,
           "text": "/top15"
         },
         {
           "cond": "ego=showoff !odds=25 !cd=600",
           "file": "botchat-social.ini",
-          "n": 682,
+          "n": 864,
           "text": "/rank"
         },
         {
           "cond": "skill>=good !odds=15 !cd=900",
           "file": "botchat-social.ini",
-          "n": 683,
+          "n": 865,
           "text": "/top15"
         },
         {
           "cond": "talk>=chatty !odds=10 !cd=900",
           "file": "botchat-social.ini",
-          "n": 684,
+          "n": 866,
           "text": "rank"
         },
         {
           "cond": "arch=map_voter !cd=300",
           "file": "botchat-social.ini",
-          "n": 685,
+          "n": 867,
           "text": "nextmap"
         },
         {
           "cond": "time=night !odds=30 !cd=900",
           "file": "botchat-social.ini",
-          "n": 686,
+          "n": 868,
           "text": "thetime"
         }
       ],
@@ -6793,151 +7679,187 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 419,
+          "n": 595,
           "text": "anyone else cant sleep"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 420,
+          "n": 596,
           "text": "its so late"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 421,
+          "n": 597,
           "text": "why is everyone still up"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 422,
+          "n": 598,
           "text": "last round then bed"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 423,
+          "n": 599,
           "text": "night crew"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 424,
+          "n": 600,
           "text": "everyone is tired lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 425,
+          "n": 601,
           "text": "one more"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 426,
+          "n": 602,
           "text": "ok one more map"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 427,
+          "n": 603,
           "text": "its so quiet at night"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 428,
+          "n": 604,
           "text": "night games are the best"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 429,
+          "n": 605,
           "text": "my mom will kill me"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 430,
+          "n": 606,
           "text": "shh parents are asleep"
         },
         {
           "cond": "age=teen",
           "file": "botchat-social.ini",
-          "n": 431,
+          "n": 607,
           "text": "school in 5 hours lol"
         },
         {
           "cond": "age=adult",
           "file": "botchat-social.ini",
-          "n": 432,
+          "n": 608,
           "text": "work in 5 hours"
         },
         {
           "cond": "age=adult",
           "file": "botchat-social.ini",
-          "n": 433,
+          "n": 609,
           "text": "gonna regret this tomorrow"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 434,
+          "n": 610,
           "text": "too old for this"
         },
         {
           "cond": "hobby=work !odds=40",
           "file": "botchat-social.ini",
-          "n": 435,
+          "n": 611,
           "text": "work at 8, what am i doing"
         },
         {
           "cond": "hobby=school !odds=40",
           "file": "botchat-social.ini",
-          "n": 436,
+          "n": 612,
           "text": "got school in the morning lol"
         },
         {
           "cond": "hobby=sleep",
           "file": "botchat-social.ini",
-          "n": 437,
+          "n": 613,
           "text": "should be asleep"
         },
         {
           "cond": "hobby=sleep",
           "file": "botchat-social.ini",
-          "n": 438,
+          "n": 614,
           "text": "cant sleep anyway lol"
         },
         {
           "cond": "hobby=wow !odds=40",
           "file": "botchat-social.ini",
-          "n": 439,
+          "n": 615,
           "text": "just finished a raid lol"
         },
         {
           "cond": "hobby=girlfriend !odds=40",
           "file": "botchat-social.ini",
-          "n": 440,
+          "n": 616,
           "text": "gf is asleep shh"
+        },
+        {
+          "cond": "hobby=diablo !odds=40",
+          "file": "botchat-social.ini",
+          "n": 617,
+          "text": "one more baal run then bed"
+        },
+        {
+          "cond": "hobby=mapping !odds=40",
+          "file": "botchat-social.ini",
+          "n": 618,
+          "text": "waiting for my map to compile lol"
+        },
+        {
+          "cond": "hobby=djing !odds=40",
+          "file": "botchat-social.ini",
+          "n": 619,
+          "text": "night is young lol"
+        },
+        {
+          "cond": "hobby=anime !odds=40",
+          "file": "botchat-social.ini",
+          "n": 620,
+          "text": "one more episode then bed"
+        },
+        {
+          "cond": "hobby=fishing !odds=40",
+          "file": "botchat-social.ini",
+          "n": 621,
+          "text": "gotta be up in 4 hours to fish"
+        },
+        {
+          "cond": "hobby=college !odds=40",
+          "file": "botchat-social.ini",
+          "n": 622,
+          "text": "class in 6 hours lol"
         },
         {
           "cond": "arch=night_owl",
           "file": "botchat-social.ini",
-          "n": 441,
+          "n": 623,
           "text": "night is the best time to play"
         },
         {
           "cond": "arch=half_asleep",
           "file": "botchat-social.ini",
-          "n": 442,
+          "n": 624,
           "text": "almost falling asleep"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 443,
+          "n": 625,
           "text": "tired and losing, great"
         }
       ],
@@ -7083,331 +8005,535 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 203,
+          "n": 237,
           "text": "cya all"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 204,
+          "n": 238,
           "text": "bye everyone"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 205,
+          "n": 239,
           "text": "cya later"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 206,
+          "n": 240,
           "text": "im out"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 207,
+          "n": 241,
           "text": "peace"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 208,
+          "n": 242,
           "text": "gtg sry"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 209,
+          "n": 243,
           "text": "thats enough for today"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 210,
+          "n": 244,
           "text": "ok bed"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 211,
+          "n": 245,
           "text": "cya tomorrow"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 212,
+          "n": 246,
           "text": "off to bed"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 213,
+          "n": 247,
           "text": "gtg, cya next time"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 214,
+          "n": 248,
           "text": "bye, good games"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 215,
+          "n": 249,
           "text": "add server to favs, see u"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 216,
+          "n": 250,
           "text": "bye all, was fun :)"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 217,
+          "n": 251,
           "text": "cya guys, good games"
         },
         {
           "cond": "warmth=cold",
           "file": "botchat-social.ini",
-          "n": 218,
+          "n": 252,
           "text": "out"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 219,
+          "n": 253,
           "text": "im done"
         },
         {
           "cond": "temper=tilty deaths>=3",
           "file": "botchat-social.ini",
-          "n": 220,
+          "n": 254,
           "text": "this is pointless, bye"
         },
         {
           "cond": "temper=tilty !odds=40",
           "file": "botchat-social.ini",
-          "n": 221,
+          "n": 255,
           "text": "nope, done"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 222,
+          "n": 256,
           "text": "ok im done carrying, bye"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 223,
+          "n": 257,
           "text": "my mom is calling, bye"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 224,
+          "n": 258,
           "text": "have to go eat bye"
         },
         {
           "cond": "age=teen",
           "file": "botchat-social.ini",
-          "n": 225,
+          "n": 259,
           "text": "gtg homework"
         },
         {
           "cond": "age=adult",
           "file": "botchat-social.ini",
-          "n": 226,
+          "n": 260,
           "text": "work tomorrow, night all"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 227,
+          "n": 261,
           "text": "thats me for the night, cheers all"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 228,
+          "n": 262,
           "text": "cheers lads"
         },
         {
           "cond": "region=se",
           "file": "botchat-social.ini",
-          "n": 229,
+          "n": 263,
           "text": "hej da"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 230,
+          "n": 264,
           "text": "flw"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 231,
+          "n": 265,
           "text": "flw galera"
         },
         {
           "cond": "region=ru",
           "file": "botchat-social.ini",
-          "n": 232,
+          "n": 266,
           "text": "poka"
         },
         {
           "cond": "region=pl",
           "file": "botchat-social.ini",
-          "n": 233,
+          "n": 267,
           "text": "nara"
         },
         {
           "cond": "region=de",
           "file": "botchat-social.ini",
-          "n": 234,
+          "n": 268,
           "text": "tschuss"
         },
         {
           "cond": "region=fr",
           "file": "botchat-social.ini",
-          "n": 235,
+          "n": 269,
           "text": "a plus"
         },
         {
           "cond": "region=es",
           "file": "botchat-social.ini",
-          "n": 236,
+          "n": 270,
           "text": "adios"
         },
         {
           "cond": "region=au",
           "file": "botchat-social.ini",
-          "n": 237,
+          "n": 271,
           "text": "cheers mate"
         },
         {
           "cond": "region=uk",
           "file": "botchat-social.ini",
-          "n": 238,
+          "n": 272,
           "text": "cheers all"
         },
         {
           "cond": "region=uk",
           "file": "botchat-social.ini",
-          "n": 239,
+          "n": 273,
           "text": "right, thats me off. cheers lads"
         },
         {
           "cond": "time=night",
           "file": "botchat-social.ini",
-          "n": 240,
+          "n": 274,
           "text": "ok really bed now"
         },
         {
           "cond": "time=morning",
           "file": "botchat-social.ini",
-          "n": 241,
+          "n": 275,
           "text": "ok work time, bye"
         },
         {
           "cond": "talk=silent !odds=20",
           "file": "botchat-social.ini",
-          "n": 242,
+          "n": 276,
           "text": "night"
         },
         {
           "cond": "hobby=wow !odds=40",
           "file": "botchat-social.ini",
-          "n": 243,
+          "n": 277,
           "text": "raid time, cya"
         },
         {
           "cond": "hobby=wc3 !odds=40",
           "file": "botchat-social.ini",
-          "n": 244,
+          "n": 278,
           "text": "gonna play some wc3, cya"
         },
         {
           "cond": "hobby=footy !odds=40",
           "file": "botchat-social.ini",
-          "n": 245,
+          "n": 279,
           "text": "match is on, bye"
         },
         {
           "cond": "hobby=girlfriend !odds=40",
           "file": "botchat-social.ini",
-          "n": 246,
+          "n": 280,
           "text": "gf is here, gtg"
         },
         {
           "cond": "hobby=food !odds=40",
           "file": "botchat-social.ini",
-          "n": 247,
+          "n": 281,
           "text": "dinner, bye"
         },
         {
           "cond": "hobby=work age=adult !odds=40",
           "file": "botchat-social.ini",
-          "n": 248,
+          "n": 282,
           "text": "early shift, night"
         },
         {
           "cond": "hobby=lan !odds=40",
           "file": "botchat-social.ini",
-          "n": 249,
+          "n": 283,
           "text": "lan tomorrow, need sleep"
         },
         {
           "cond": "hobby=school !odds=40",
           "file": "botchat-social.ini",
-          "n": 250,
+          "n": 284,
           "text": "test tomorrow, gn"
         },
         {
           "cond": "hobby=halo !odds=40",
           "file": "botchat-social.ini",
-          "n": 251,
+          "n": 285,
           "text": "halo 2 time, later"
+        },
+        {
+          "cond": "hobby=starcraft !odds=40",
+          "file": "botchat-social.ini",
+          "n": 286,
+          "text": "gonna play some bw, cya"
+        },
+        {
+          "cond": "hobby=diablo !odds=40",
+          "file": "botchat-social.ini",
+          "n": 287,
+          "text": "baal runs, cya"
+        },
+        {
+          "cond": "hobby=runescape !odds=40",
+          "file": "botchat-social.ini",
+          "n": 288,
+          "text": "gonna go cut yews, cya"
+        },
+        {
+          "cond": "hobby=gta !odds=40",
+          "file": "botchat-social.ini",
+          "n": 289,
+          "text": "gonna play san andreas, cya"
+        },
+        {
+          "cond": "hobby=pokemon !odds=40",
+          "file": "botchat-social.ini",
+          "n": 290,
+          "text": "gonna play pokemon, bye"
+        },
+        {
+          "cond": "hobby=mapping !odds=40",
+          "file": "botchat-social.ini",
+          "n": 291,
+          "text": "gonna work on my map, cya"
+        },
+        {
+          "cond": "hobby=surf !odds=40",
+          "file": "botchat-social.ini",
+          "n": 292,
+          "text": "gonna surf a bit, cya"
+        },
+        {
+          "cond": "hobby=hltv !odds=40",
+          "file": "botchat-social.ini",
+          "n": 293,
+          "text": "match is starting on hltv, cya"
+        },
+        {
+          "cond": "hobby=skins !odds=40",
+          "file": "botchat-social.ini",
+          "n": 294,
+          "text": "gonna try some new models, cya"
+        },
+        {
+          "cond": "hobby=skatepark !odds=40",
+          "file": "botchat-social.ini",
+          "n": 295,
+          "text": "going to the skatepark, cya"
+        },
+        {
+          "cond": "hobby=snowboarding !odds=40",
+          "file": "botchat-social.ini",
+          "n": 296,
+          "text": "early bus to the mountain, night"
+        },
+        {
+          "cond": "hobby=basketball !odds=40",
+          "file": "botchat-social.ini",
+          "n": 297,
+          "text": "pickup game outside, cya"
+        },
+        {
+          "cond": "hobby=nfl !odds=40",
+          "file": "botchat-social.ini",
+          "n": 298,
+          "text": "game is on, bye"
+        },
+        {
+          "cond": "hobby=hockey !odds=40",
+          "file": "botchat-social.ini",
+          "n": 299,
+          "text": "hockey game, cya"
+        },
+        {
+          "cond": "hobby=paintball !odds=40",
+          "file": "botchat-social.ini",
+          "n": 300,
+          "text": "paintball early tomorrow, gn"
+        },
+        {
+          "cond": "hobby=gym !odds=40",
+          "file": "botchat-social.ini",
+          "n": 301,
+          "text": "gym time, cya"
+        },
+        {
+          "cond": "hobby=guitar !odds=40",
+          "file": "botchat-social.ini",
+          "n": 302,
+          "text": "band practice, cya"
+        },
+        {
+          "cond": "hobby=rap !odds=40",
+          "file": "botchat-social.ini",
+          "n": 303,
+          "text": "peace out"
+        },
+        {
+          "cond": "hobby=djing !odds=40",
+          "file": "botchat-social.ini",
+          "n": 304,
+          "text": "rave tonight, later"
+        },
+        {
+          "cond": "hobby=punk !odds=40",
+          "file": "botchat-social.ini",
+          "n": 305,
+          "text": "going to a show, cya"
+        },
+        {
+          "cond": "hobby=overclocking !odds=40",
+          "file": "botchat-social.ini",
+          "n": 306,
+          "text": "gonna push my cpu more, cya"
+        },
+        {
+          "cond": "hobby=linux !odds=40",
+          "file": "botchat-social.ini",
+          "n": 307,
+          "text": "gonna compile a kernel, cya"
+        },
+        {
+          "cond": "hobby=irc !odds=40",
+          "file": "botchat-social.ini",
+          "n": 308,
+          "text": "pug on irc, cya"
+        },
+        {
+          "cond": "hobby=limewire !odds=40",
+          "file": "botchat-social.ini",
+          "n": 309,
+          "text": "gotta check my downloads, cya"
+        },
+        {
+          "cond": "hobby=anime !odds=40",
+          "file": "botchat-social.ini",
+          "n": 310,
+          "text": "new naruto ep is out, bye"
+        },
+        {
+          "cond": "hobby=simpsons !odds=40",
+          "file": "botchat-social.ini",
+          "n": 311,
+          "text": "family guy is on, bye"
+        },
+        {
+          "cond": "hobby=wrestling !odds=40",
+          "file": "botchat-social.ini",
+          "n": 312,
+          "text": "raw is on, bye"
+        },
+        {
+          "cond": "hobby=fishing !odds=40",
+          "file": "botchat-social.ini",
+          "n": 313,
+          "text": "fishing early tomorrow, night"
+        },
+        {
+          "cond": "hobby=poker !odds=40",
+          "file": "botchat-social.ini",
+          "n": 314,
+          "text": "poker night, cya"
+        },
+        {
+          "cond": "hobby=cooking !odds=40",
+          "file": "botchat-social.ini",
+          "n": 315,
+          "text": "gotta cook dinner, cya"
+        },
+        {
+          "cond": "hobby=mall !odds=40",
+          "file": "botchat-social.ini",
+          "n": 316,
+          "text": "got a shift at the mall, cya"
+        },
+        {
+          "cond": "hobby=college !odds=40",
+          "file": "botchat-social.ini",
+          "n": 317,
+          "text": "paper due tomorrow, cya"
+        },
+        {
+          "cond": "hobby=army !odds=40",
+          "file": "botchat-social.ini",
+          "n": 318,
+          "text": "gotta be on base early, cya"
+        },
+        {
+          "cond": "hobby=dog !odds=40",
+          "file": "botchat-social.ini",
+          "n": 319,
+          "text": "dog needs out, cya"
         },
         {
           "cond": "arch=dad_gamer",
           "file": "botchat-social.ini",
-          "n": 252,
+          "n": 320,
           "text": "kids woke up, gtg"
         },
         {
           "cond": "arch=clan_recruiter",
           "file": "botchat-social.ini",
-          "n": 253,
+          "n": 321,
           "text": "cya, add me on xfire"
         },
         {
           "cond": "arch=rage_quitter deaths>=3",
           "file": "botchat-social.ini",
-          "n": 254,
+          "n": 322,
           "text": "f this"
         },
         {
           "cond": "fam>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 255,
+          "n": 323,
           "text": "cya {other}"
         },
         {
           "cond": "rel>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 256,
+          "n": 324,
           "text": "bye {other}, good games :)"
         },
         {
           "cond": "rel<=-2 other=human",
           "file": "botchat-social.ini",
-          "n": 257,
+          "n": 325,
           "text": "bye. {other} enjoy ur camping"
         }
       ],
@@ -7677,163 +8803,163 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 557,
+          "n": 739,
           "text": "good game"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 558,
+          "n": 740,
           "text": "gg nice map"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 559,
+          "n": 741,
           "text": "that was fun"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 560,
+          "n": 742,
           "text": "gg everyone"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 561,
+          "n": 743,
           "text": "gg all, fun map :)"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 562,
+          "n": 744,
           "text": "gg everyone, well played"
         },
         {
           "cond": "warmth=cold",
           "file": "botchat-social.ini",
-          "n": 563,
+          "n": 745,
           "text": "gg whatever"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 564,
+          "n": 746,
           "text": "gg, teams were bad"
         },
         {
           "cond": "temper=tilty diff<=-5",
           "file": "botchat-social.ini",
-          "n": 565,
+          "n": 747,
           "text": "gg, that was a joke"
         },
         {
           "cond": "ego=showoff diff>=5",
           "file": "botchat-social.ini",
-          "n": 566,
+          "n": 748,
           "text": "too easy, gg"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 567,
+          "n": 749,
           "text": "gg, carried"
         },
         {
           "cond": "ego=humble",
           "file": "botchat-social.ini",
-          "n": 568,
+          "n": 750,
           "text": "gg, i was bad lol"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 569,
+          "n": 751,
           "text": "well played all"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 570,
+          "n": 752,
           "text": "well that happened"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 571,
+          "n": 753,
           "text": "gg wp, best map ever"
         },
         {
           "cond": "region=se",
           "file": "botchat-social.ini",
-          "n": 572,
+          "n": 754,
           "text": "gg hej"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 573,
+          "n": 755,
           "text": "gg vlw"
         },
         {
           "cond": "region=ru",
           "file": "botchat-social.ini",
-          "n": 574,
+          "n": 756,
           "text": "gg all, davai next"
         },
         {
           "cond": "region=pl",
           "file": "botchat-social.ini",
-          "n": 575,
+          "n": 757,
           "text": "gg all, dzieki"
         },
         {
           "cond": "region=de",
           "file": "botchat-social.ini",
-          "n": 576,
+          "n": 758,
           "text": "gg gut gespielt"
         },
         {
           "cond": "skill=newbie",
           "file": "botchat-social.ini",
-          "n": 577,
+          "n": 759,
           "text": "gg, learning lol"
         },
         {
           "cond": "arch=gg_every_map",
           "file": "botchat-social.ini",
-          "n": 578,
+          "n": 760,
           "text": "gg wp all :)"
         },
         {
           "cond": "arch=stats_nerd",
           "file": "botchat-social.ini",
-          "n": 579,
+          "n": 761,
           "text": "gg, nice stats all"
         },
         {
           "cond": "rival=1 other=human",
           "file": "botchat-social.ini",
-          "n": 580,
+          "n": 762,
           "text": "gg {other}, next time"
         },
         {
           "cond": "* !odds=20 !cd=600",
           "file": "botchat-social.ini",
-          "n": 689,
+          "n": 871,
           "text": "nextmap?"
         },
         {
           "cond": "arch=stats_nerd !odds=60",
           "file": "botchat-social.ini",
-          "n": 690,
+          "n": 872,
           "text": "/rank"
         },
         {
           "cond": "ego=showoff kd>=1.5 !odds=40",
           "file": "botchat-social.ini",
-          "n": 691,
+          "n": 873,
           "text": "/rank"
         }
       ],
@@ -7949,331 +9075,331 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 473,
+          "n": 655,
           "text": "dust2!"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 474,
+          "n": 656,
           "text": "dust2 always"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 475,
+          "n": 657,
           "text": "inferno pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 476,
+          "n": 658,
           "text": "nuke pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 477,
+          "n": 659,
           "text": "train pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 478,
+          "n": 660,
           "text": "cbble"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 479,
+          "n": 661,
           "text": "italy"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 480,
+          "n": 662,
           "text": "office"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 481,
+          "n": 663,
           "text": "assault"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 482,
+          "n": 664,
           "text": "militia"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 483,
+          "n": 665,
           "text": "cpl_mill"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 484,
+          "n": 666,
           "text": "any but aztec"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 485,
+          "n": 667,
           "text": "aztec is fine"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 486,
+          "n": 668,
           "text": "no dust2 again"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 487,
+          "n": 669,
           "text": "something new pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 488,
+          "n": 670,
           "text": "dont care"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 489,
+          "n": 671,
           "text": "vote dust2"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 490,
+          "n": 672,
           "text": "aztec rain lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 491,
+          "n": 673,
           "text": "piranesi"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 492,
+          "n": 674,
           "text": "prodigy"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 493,
+          "n": 675,
           "text": "fy_pool_day lol"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 494,
+          "n": 676,
           "text": "anything but this"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 495,
+          "n": 677,
           "text": "if aztec wins im leaving"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 496,
+          "n": 678,
           "text": "dust2, i own that map"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 497,
+          "n": 679,
           "text": "fy_snow lol"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 498,
+          "n": 680,
           "text": "iceworld!!"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 499,
+          "n": 681,
           "text": "iceworld pls"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 500,
+          "n": 682,
           "text": "pool day!!"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 501,
+          "n": 683,
           "text": "dust, the original"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 502,
+          "n": 684,
           "text": "cs_siege for old times"
         },
         {
           "cond": "skill=pro",
           "file": "botchat-social.ini",
-          "n": 503,
+          "n": 685,
           "text": "inferno or train"
         },
         {
           "cond": "skill=pro",
           "file": "botchat-social.ini",
-          "n": 504,
+          "n": 686,
           "text": "nuke, real map"
         },
         {
           "cond": "skill=newbie",
           "file": "botchat-social.ini",
-          "n": 505,
+          "n": 687,
           "text": "which map is easy"
         },
         {
           "cond": "style=awper",
           "file": "botchat-social.ini",
-          "n": 506,
+          "n": 688,
           "text": "awp_map!"
         },
         {
           "cond": "style=awper",
           "file": "botchat-social.ini",
-          "n": 507,
+          "n": 689,
           "text": "awp_india"
         },
         {
           "cond": "style=awper",
           "file": "botchat-social.ini",
-          "n": 508,
+          "n": 690,
           "text": "dust2 for long a"
         },
         {
           "cond": "style=knifer",
           "file": "botchat-social.ini",
-          "n": 509,
+          "n": 691,
           "text": "knife map pls"
         },
         {
           "cond": "style=knifer",
           "file": "botchat-social.ini",
-          "n": 510,
+          "n": 692,
           "text": "35hp!"
         },
         {
           "cond": "style=camper",
           "file": "botchat-social.ini",
-          "n": 511,
+          "n": 693,
           "text": "aztec, love that map"
         },
         {
           "cond": "style=rusher",
           "file": "botchat-social.ini",
-          "n": 512,
+          "n": 694,
           "text": "small map pls"
         },
         {
           "cond": "style=objective",
           "file": "botchat-social.ini",
-          "n": 513,
+          "n": 695,
           "text": "cs_ map for hostages"
         },
         {
           "cond": "hobby=awp",
           "file": "botchat-social.ini",
-          "n": 514,
+          "n": 696,
           "text": "awp_map pls"
         },
         {
           "cond": "role=drifter",
           "file": "botchat-social.ini",
-          "n": 515,
+          "n": 697,
           "text": "whats good here?"
         },
         {
           "cond": "arch=dust2_only",
           "file": "botchat-social.ini",
-          "n": 516,
+          "n": 698,
           "text": "dust2 or i leave"
         },
         {
           "cond": "arch=dust2_only",
           "file": "botchat-social.ini",
-          "n": 517,
+          "n": 699,
           "text": "dust2 dust2 dust2"
         },
         {
           "cond": "arch=iceworld_fan",
           "file": "botchat-social.ini",
-          "n": 518,
+          "n": 700,
           "text": "ICEWORLD"
         },
         {
           "cond": "arch=iceworld_fan",
           "file": "botchat-social.ini",
-          "n": 519,
+          "n": 701,
           "text": "fy_iceworld pls"
         },
         {
           "cond": "arch=map_hater",
           "file": "botchat-social.ini",
-          "n": 520,
+          "n": 702,
           "text": "all these maps suck"
         },
         {
           "cond": "arch=map_hater",
           "file": "botchat-social.ini",
-          "n": 521,
+          "n": 703,
           "text": "i hate all these"
         },
         {
           "cond": "arch=map_voter",
           "file": "botchat-social.ini",
-          "n": 522,
+          "n": 704,
           "text": "vote dust2 everyone"
         },
         {
           "cond": "arch=map_voter",
           "file": "botchat-social.ini",
-          "n": 523,
+          "n": 705,
           "text": "everyone vote nuke"
         },
         {
           "cond": "arch=nostalgic_15",
           "file": "botchat-social.ini",
-          "n": 524,
+          "n": 706,
           "text": "cs_estate lol"
         },
         {
           "cond": "arch=dad_gamer",
           "file": "botchat-social.ini",
-          "n": 525,
+          "n": 707,
           "text": "whatever the kids want"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 526,
+          "n": 708,
           "text": "dust2 vlw"
         },
         {
           "cond": "region=ru",
           "file": "botchat-social.ini",
-          "n": 527,
+          "n": 709,
           "text": "davai dust2"
         }
       ],
@@ -8407,139 +9533,139 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 531,
+          "n": 713,
           "text": "classic pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 532,
+          "n": 714,
           "text": "normal cs pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 533,
+          "n": 715,
           "text": "something fun"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 534,
+          "n": 716,
           "text": "zombie!"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 535,
+          "n": 717,
           "text": "surf pls"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 536,
+          "n": 718,
           "text": "kz?"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 537,
+          "n": 719,
           "text": "deathmatch for warmup"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 538,
+          "n": 720,
           "text": "pistols only lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 539,
+          "n": 721,
           "text": "knife lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 540,
+          "n": 722,
           "text": "war3 ftw"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 541,
+          "n": 723,
           "text": "dm, i need practice"
         },
         {
           "cond": "skill=newbie",
           "file": "botchat-social.ini",
-          "n": 542,
+          "n": 724,
           "text": "whats war3?"
         },
         {
           "cond": "skill=pro",
           "file": "botchat-social.ini",
-          "n": 543,
+          "n": 725,
           "text": "classic only"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 544,
+          "n": 726,
           "text": "ZOMBIES"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 545,
+          "n": 727,
           "text": "just classic pls"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 546,
+          "n": 728,
           "text": "soccerjam lol"
         },
         {
           "cond": "style=knifer",
           "file": "botchat-social.ini",
-          "n": 547,
+          "n": 729,
           "text": "knife!!"
         },
         {
           "cond": "style=awper",
           "file": "botchat-social.ini",
-          "n": 548,
+          "n": 730,
           "text": "awp only"
         },
         {
           "cond": "style=rusher",
           "file": "botchat-social.ini",
-          "n": 549,
+          "n": 731,
           "text": "dm dm dm"
         },
         {
           "cond": "hobby=wc3",
           "file": "botchat-social.ini",
-          "n": 550,
+          "n": 732,
           "text": "war3 obviously"
         },
         {
           "cond": "arch=movement_nerd",
           "file": "botchat-social.ini",
-          "n": 551,
+          "n": 733,
           "text": "kz or surf"
         },
         {
           "cond": "arch=bhop_kid",
           "file": "botchat-social.ini",
-          "n": 552,
+          "n": 734,
           "text": "kreedz pls"
         },
         {
           "cond": "arch=nade_spammer",
           "file": "botchat-social.ini",
-          "n": 553,
+          "n": 735,
           "text": "he nades only round lol"
         }
       ],
@@ -12863,109 +13989,109 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 182,
+          "n": 216,
           "text": "steam crashed"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 183,
+          "n": 217,
           "text": "hl.exe crashed again"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 184,
+          "n": 218,
           "text": "back, sorry"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 185,
+          "n": 219,
           "text": "lost connection"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 186,
+          "n": 220,
           "text": "timed out lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 187,
+          "n": 221,
           "text": "re, router"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 188,
+          "n": 222,
           "text": "blue screen lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 189,
+          "n": 223,
           "text": "re, what i miss"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 190,
+          "n": 224,
           "text": "ok im back"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 191,
+          "n": 225,
           "text": "stupid steam"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 192,
+          "n": 226,
           "text": "my mom turned off the internet"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 193,
+          "n": 227,
           "text": "my brother unplugged it"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 194,
+          "n": 228,
           "text": "right, back again"
         },
         {
           "cond": "role=drifter",
           "file": "botchat-social.ini",
-          "n": 195,
+          "n": 229,
           "text": "re, lost the ip for a sec"
         },
         {
           "cond": "arch=lagger_56k",
           "file": "botchat-social.ini",
-          "n": 196,
+          "n": 230,
           "text": "re, phone line again"
         },
         {
           "cond": "arch=lagger_56k",
           "file": "botchat-social.ini",
-          "n": 197,
+          "n": 231,
           "text": "someone picked up the phone lol"
         },
         {
           "cond": "fam>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 198,
+          "n": 232,
           "text": "re {other}"
         },
         {
           "cond": "hobby=girlfriend !odds=30",
           "file": "botchat-social.ini",
-          "n": 199,
+          "n": 233,
           "text": "re, gf needed the pc"
         }
       ],
@@ -13033,235 +14159,235 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 117,
+          "n": 151,
           "text": "{other}! wb"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 118,
+          "n": 152,
           "text": "hey {other} wb"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 119,
+          "n": 153,
           "text": "yo {other}!"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 120,
+          "n": 154,
           "text": "look who it is"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 121,
+          "n": 155,
           "text": "ah {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 122,
+          "n": 156,
           "text": "look who it is"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 123,
+          "n": 157,
           "text": "{other} is back"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 124,
+          "n": 158,
           "text": "{other}!! good to see u"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 125,
+          "n": 159,
           "text": "hey {other} :) how are u >howru"
         },
         {
           "cond": "warmth=cold",
           "file": "botchat-social.ini",
-          "n": 126,
+          "n": 160,
           "text": "oh. {other}"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 127,
+          "n": 161,
           "text": "evening {other}, how goes it"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 128,
+          "n": 162,
           "text": "{other}!!! hi"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 129,
+          "n": 163,
           "text": "{other}. we meet again"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 130,
+          "n": 164,
           "text": "{other} returns!"
         },
         {
           "cond": "region=se",
           "file": "botchat-social.ini",
-          "n": 131,
+          "n": 165,
           "text": "hej {other}!"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 132,
+          "n": 166,
           "text": "eae {other}!"
         },
         {
           "cond": "region=ru",
           "file": "botchat-social.ini",
-          "n": 133,
+          "n": 167,
           "text": "privet {other}!"
         },
         {
           "cond": "region=pl",
           "file": "botchat-social.ini",
-          "n": 134,
+          "n": 168,
           "text": "siema {other}!"
         },
         {
           "cond": "region=de",
           "file": "botchat-social.ini",
-          "n": 135,
+          "n": 169,
           "text": "hallo {other}!"
         },
         {
           "cond": "fam>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 136,
+          "n": 170,
           "text": "{wb|welcome back} {other}"
         },
         {
           "cond": "fam>=5 other=human",
           "file": "botchat-social.ini",
-          "n": 137,
+          "n": 171,
           "text": "{other} as usual :)"
         },
         {
           "cond": "fam>=5 other=human",
           "file": "botchat-social.ini",
-          "n": 138,
+          "n": 172,
           "text": "knew {other} would show up"
         },
         {
           "cond": "fam>=10 other=human",
           "file": "botchat-social.ini",
-          "n": 139,
+          "n": 173,
           "text": "{other} lives here"
         },
         {
           "cond": "fam>=10 other=human !odds=40",
           "file": "botchat-social.ini",
-          "n": 140,
+          "n": 174,
           "text": "the legend {other}"
         },
         {
           "cond": "days>=14 other=human",
           "file": "botchat-social.ini",
-          "n": 141,
+          "n": 175,
           "text": "{other}! long time"
         },
         {
           "cond": "days>=14 other=human",
           "file": "botchat-social.ini",
-          "n": 142,
+          "n": 176,
           "text": "where have u been {other}"
         },
         {
           "cond": "days>=30 other=human",
           "file": "botchat-social.ini",
-          "n": 143,
+          "n": 177,
           "text": "{other}?? thought u quit"
         },
         {
           "cond": "days>=30 other=human",
           "file": "botchat-social.ini",
-          "n": 144,
+          "n": 178,
           "text": "whoa {other}, been ages"
         },
         {
           "cond": "days<=1 other=human",
           "file": "botchat-social.ini",
-          "n": 145,
+          "n": 179,
           "text": "back again {other}?"
         },
         {
           "cond": "days<=1 other=human !odds=40",
           "file": "botchat-social.ini",
-          "n": 146,
+          "n": 180,
           "text": "{other} again today lol"
         },
         {
           "cond": "rel>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 147,
+          "n": 181,
           "text": "yo {other} :)"
         },
         {
           "cond": "rel>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 148,
+          "n": 182,
           "text": "my man {other}"
         },
         {
           "cond": "rel>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 149,
+          "n": 183,
           "text": "{other}! same team pls"
         },
         {
           "cond": "rel>=4 other=human",
           "file": "botchat-social.ini",
-          "n": 150,
+          "n": 184,
           "text": "best player on the server just joined"
         },
         {
           "cond": "rel<=-2 other=human",
           "file": "botchat-social.ini",
-          "n": 151,
+          "n": 185,
           "text": "oh great {other} again"
         },
         {
           "cond": "rel<=-2 other=human",
           "file": "botchat-social.ini",
-          "n": 152,
+          "n": 186,
           "text": "{other}. great"
         },
         {
           "cond": "rel<=-3 other=human !odds=50",
           "file": "botchat-social.ini",
-          "n": 153,
+          "n": 187,
           "text": "not this guy"
         },
         {
           "cond": "rel<=-2 other=human temper=tilty",
           "file": "botchat-social.ini",
-          "n": 154,
+          "n": 188,
           "text": "{other} no camping tonight ok"
         },
         {
           "cond": "rel>=2 fam>=5 other=human warmth=warm",
           "file": "botchat-social.ini",
-          "n": 155,
+          "n": 189,
           "text": "{other}!! was hoping u'd come on"
         }
       ],
@@ -13317,121 +14443,121 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 159,
+          "n": 193,
           "text": "uh oh, {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 160,
+          "n": 194,
           "text": "{other} again huh"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 161,
+          "n": 195,
           "text": "here we go"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 162,
+          "n": 196,
           "text": "{other}. finally"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 163,
+          "n": 197,
           "text": "ok now its a game"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 164,
+          "n": 198,
           "text": "round 2 {other}"
         },
         {
           "cond": "ego=showoff",
           "file": "botchat-social.ini",
-          "n": 165,
+          "n": 199,
           "text": "{other} u got lucky last time"
         },
         {
           "cond": "ego=humble",
           "file": "botchat-social.ini",
-          "n": 166,
+          "n": 200,
           "text": "{other} pls be nice"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 167,
+          "n": 201,
           "text": "{other}, no awp tonight ok"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 168,
+          "n": 202,
           "text": "ah, my nemesis"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 169,
+          "n": 203,
           "text": "{other}!! my old enemy"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 170,
+          "n": 204,
           "text": "NO not {other}"
         },
         {
           "cond": "rival=1",
           "file": "botchat-social.ini",
-          "n": 171,
+          "n": 205,
           "text": "{other}! rematch"
         },
         {
           "cond": "rival=1",
           "file": "botchat-social.ini",
-          "n": 172,
+          "n": 206,
           "text": "{other} owes me a game"
         },
         {
           "cond": "rival=1",
           "file": "botchat-social.ini",
-          "n": 173,
+          "n": 207,
           "text": "been waiting for u {other}"
         },
         {
           "cond": "rival=1 rel>=2",
           "file": "botchat-social.ini",
-          "n": 174,
+          "n": 208,
           "text": "{other} :) ready to lose?"
         },
         {
           "cond": "rival=1 rel<=-2",
           "file": "botchat-social.ini",
-          "n": 175,
+          "n": 209,
           "text": "{other}. im on the other team"
         },
         {
           "cond": "rival=1 days>=14",
           "file": "botchat-social.ini",
-          "n": 176,
+          "n": 210,
           "text": "{other} is back, its on"
         },
         {
           "cond": "rival=1 skill>=good",
           "file": "botchat-social.ini",
-          "n": 177,
+          "n": 211,
           "text": "{other} 1v1 after this map"
         },
         {
           "cond": "rival=1 vsby>=5",
           "file": "botchat-social.ini",
-          "n": 178,
+          "n": 212,
           "text": "{other} please go easy on me tonight"
         }
       ],
@@ -13889,85 +15015,85 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 625,
+          "n": 807,
           "text": "nice spray"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 626,
+          "n": 808,
           "text": "lol that spray"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 627,
+          "n": 809,
           "text": "wtf is that spray"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 628,
+          "n": 810,
           "text": "who sprayed that lol"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 629,
+          "n": 811,
           "text": "my spray >lol"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 630,
+          "n": 812,
           "text": "best spray ever"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 631,
+          "n": 813,
           "text": "art"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 632,
+          "n": 814,
           "text": "lol funny spray"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 633,
+          "n": 815,
           "text": "stop spraying and play"
         },
         {
           "cond": "role=admin",
           "file": "botchat-social.ini",
-          "n": 634,
+          "n": 816,
           "text": "keep sprays clean pls"
         },
         {
           "cond": "arch=spray_artist",
           "file": "botchat-social.ini",
-          "n": 635,
+          "n": 817,
           "text": "made it myself"
         },
         {
           "cond": "arch=spray_artist",
           "file": "botchat-social.ini",
-          "n": 636,
+          "n": 818,
           "text": "new spray, like it?"
         },
         {
           "cond": "arch=spray_artist",
           "file": "botchat-social.ini",
-          "n": 637,
+          "n": 819,
           "text": "spray here every round"
         },
         {
           "cond": "arch=spray_artist",
           "file": "botchat-social.ini",
-          "n": 638,
+          "n": 820,
           "text": "tagged"
         }
       ],
@@ -15701,73 +16827,73 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 448,
+          "n": 630,
           "text": "ok {site}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 449,
+          "n": 631,
           "text": "{site} ftw"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 450,
+          "n": 632,
           "text": "ya {site}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 451,
+          "n": 633,
           "text": "{site} it is"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 452,
+          "n": 634,
           "text": "sure, {site}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 453,
+          "n": 635,
           "text": "voted {site}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 454,
+          "n": 636,
           "text": "{site} works"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 455,
+          "n": 637,
           "text": "+1 {site}"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 456,
+          "n": 638,
           "text": "{site}!! yes"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 457,
+          "n": 639,
           "text": "{site} or riot"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 458,
+          "n": 640,
           "text": "fine, {site}"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 459,
+          "n": 641,
           "text": "ok {site} for u"
         }
       ],
@@ -15781,55 +16907,55 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 462,
+          "n": 644,
           "text": "nah not {site} again"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 463,
+          "n": 645,
           "text": "{site}? no"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 464,
+          "n": 646,
           "text": "anything but {site}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 465,
+          "n": 647,
           "text": "{site} is boring"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 466,
+          "n": 648,
           "text": "ew {site}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 467,
+          "n": 649,
           "text": "no {site} pls"
         },
         {
           "cond": "humor=troll",
           "file": "botchat-social.ini",
-          "n": 468,
+          "n": 650,
           "text": "{site} is for noobs"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 469,
+          "n": 651,
           "text": "NOT {site}"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 470,
+          "n": 652,
           "text": "played {site} to death"
         }
       ],
@@ -15885,55 +17011,55 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 664,
+          "n": 846,
           "text": "nah"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 665,
+          "n": 847,
           "text": "leave em alone"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 666,
+          "n": 848,
           "text": "why kick"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 667,
+          "n": 849,
           "text": "let em play"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 668,
+          "n": 850,
           "text": "give em a chance"
         },
         {
           "cond": "role=admin",
           "file": "botchat-social.ini",
-          "n": 669,
+          "n": 851,
           "text": "no reason"
         },
         {
           "cond": "arch=fair_play_guy",
           "file": "botchat-social.ini",
-          "n": 670,
+          "n": 852,
           "text": "they didnt do anything"
         },
         {
           "cond": "rel>=2",
           "file": "botchat-social.ini",
-          "n": 671,
+          "n": 853,
           "text": "no, {other} is fine"
         },
         {
           "cond": "fam>=3",
           "file": "botchat-social.ini",
-          "n": 672,
+          "n": 854,
           "text": "{other} is a regular, no"
         }
       ],
@@ -15989,49 +17115,49 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 654,
+          "n": 836,
           "text": "bye"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 655,
+          "n": 837,
           "text": "kick plz"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 656,
+          "n": 838,
           "text": "f1 f1"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 657,
+          "n": 839,
           "text": "kick em already"
         },
         {
           "cond": "role=admin",
           "file": "botchat-social.ini",
-          "n": 658,
+          "n": 840,
           "text": "kick em"
         },
         {
           "cond": "arch=anti_camper",
           "file": "botchat-social.ini",
-          "n": 659,
+          "n": 841,
           "text": "kick the camper"
         },
         {
           "cond": "arch=fair_play_guy",
           "file": "botchat-social.ini",
-          "n": 660,
+          "n": 842,
           "text": "deserved"
         },
         {
           "cond": "rel<=-2 other=human",
           "file": "botchat-social.ini",
-          "n": 661,
+          "n": 843,
           "text": "bye bye {other}"
         }
       ],
@@ -16111,211 +17237,211 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 79,
+          "n": 113,
           "text": "hey there"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 80,
+          "n": 114,
           "text": "yo {other}!"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 81,
+          "n": 115,
           "text": "hello {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 82,
+          "n": 116,
           "text": "welcome"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 83,
+          "n": 117,
           "text": "welcome {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 84,
+          "n": 118,
           "text": "heya {other}"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 85,
+          "n": 119,
           "text": "welcome {other} :)"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 86,
+          "n": 120,
           "text": "hey {other}, have fun"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 87,
+          "n": 121,
           "text": "hi {other}, glhf"
         },
         {
           "cond": "warmth=cold !odds=50",
           "file": "botchat-social.ini",
-          "n": 88,
+          "n": 122,
           "text": "ya hi"
         },
         {
           "cond": "warmth=cold",
           "file": "botchat-social.ini",
-          "n": 89,
+          "n": 123,
           "text": "another one"
         },
         {
           "cond": "age=old",
           "file": "botchat-social.ini",
-          "n": 90,
+          "n": 124,
           "text": "evening {other}, welcome"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 91,
+          "n": 125,
           "text": "HI {other}!!"
         },
         {
           "cond": "age=teen",
           "file": "botchat-social.ini",
-          "n": 92,
+          "n": 126,
           "text": "yo {other} whats up"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 93,
+          "n": 127,
           "text": "ah, {other}. welcome"
         },
         {
           "cond": "humor=goofy",
           "file": "botchat-social.ini",
-          "n": 94,
+          "n": 128,
           "text": "{other}!!"
         },
         {
           "cond": "role=admin",
           "file": "botchat-social.ini",
-          "n": 95,
+          "n": 129,
           "text": "welcome {other}, read the rules pls"
         },
         {
           "cond": "role=clan",
           "file": "botchat-social.ini",
-          "n": 96,
+          "n": 130,
           "text": "hi {other}, need a clan?"
         },
         {
           "cond": "team=t !odds=40",
           "file": "botchat-social.ini",
-          "n": 97,
+          "n": 131,
           "text": "@new guy on our team"
         },
         {
           "cond": "talk=silent !odds=10",
           "file": "botchat-social.ini",
-          "n": 98,
+          "n": 132,
           "text": "sup"
         },
         {
           "cond": "talk=chatty",
           "file": "botchat-social.ini",
-          "n": 99,
+          "n": 133,
           "text": "hey {other}! join our team"
         },
         {
           "cond": "region=se",
           "file": "botchat-social.ini",
-          "n": 100,
+          "n": 134,
           "text": "hej {other}"
         },
         {
           "cond": "region=br",
           "file": "botchat-social.ini",
-          "n": 101,
+          "n": 135,
           "text": "eae {other}"
         },
         {
           "cond": "region=ru",
           "file": "botchat-social.ini",
-          "n": 102,
+          "n": 136,
           "text": "privet {other}"
         },
         {
           "cond": "region=pl",
           "file": "botchat-social.ini",
-          "n": 103,
+          "n": 137,
           "text": "siema {other}"
         },
         {
           "cond": "region=de",
           "file": "botchat-social.ini",
-          "n": 104,
+          "n": 138,
           "text": "hallo {other}"
         },
         {
           "cond": "region=fr",
           "file": "botchat-social.ini",
-          "n": 105,
+          "n": 139,
           "text": "salut {other}"
         },
         {
           "cond": "region=es",
           "file": "botchat-social.ini",
-          "n": 106,
+          "n": 140,
           "text": "hola {other}"
         },
         {
           "cond": "region=au",
           "file": "botchat-social.ini",
-          "n": 107,
+          "n": 141,
           "text": "gday {other}"
         },
         {
           "cond": "fam<=1 other=human",
           "file": "botchat-social.ini",
-          "n": 108,
+          "n": 142,
           "text": "hi, new here?"
         },
         {
           "cond": "fam<=1 other=human !odds=40",
           "file": "botchat-social.ini",
-          "n": 109,
+          "n": 143,
           "text": "welcome to the server"
         },
         {
           "cond": "fam<=1 other=human warmth=warm",
           "file": "botchat-social.ini",
-          "n": 110,
+          "n": 144,
           "text": "first time here {other}? welcome"
         },
         {
           "cond": "fam>=3 other=human",
           "file": "botchat-social.ini",
-          "n": 111,
+          "n": 145,
           "text": "{wb|welcome back} {other}"
         },
         {
           "cond": "arch=clan_recruiter fam<=1 other=human",
           "file": "botchat-social.ini",
-          "n": 112,
+          "n": 146,
           "text": "hey {other}, looking for a clan?"
         },
         {
           "cond": "arch=rule_lawyer",
           "file": "botchat-social.ini",
-          "n": 113,
+          "n": 147,
           "text": "welcome, no camping no tk"
         }
       ],
@@ -16329,61 +17455,61 @@
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 695,
+          "n": 877,
           "text": "wb"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 696,
+          "n": 878,
           "text": "wb {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 697,
+          "n": 879,
           "text": "welcome back"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 698,
+          "n": 880,
           "text": "re {other}"
         },
         {
           "cond": "*",
           "file": "botchat-social.ini",
-          "n": 699,
+          "n": 881,
           "text": "wb, we missed u"
         },
         {
           "cond": "warmth=warm",
           "file": "botchat-social.ini",
-          "n": 700,
+          "n": 882,
           "text": "wb {other} :)"
         },
         {
           "cond": "warmth=cold !odds=40",
           "file": "botchat-social.ini",
-          "n": 701,
+          "n": 883,
           "text": "oh. ur back"
         },
         {
           "cond": "age=kid",
           "file": "botchat-social.ini",
-          "n": 702,
+          "n": 884,
           "text": "WB {other}!!"
         },
         {
           "cond": "humor=dry",
           "file": "botchat-social.ini",
-          "n": 703,
+          "n": 885,
           "text": "look who it is"
         },
         {
           "cond": "temper=tilty",
           "file": "botchat-social.ini",
-          "n": 704,
+          "n": 886,
           "text": "wb, now we can lose again"
         }
       ],
