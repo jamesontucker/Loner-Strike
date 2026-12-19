@@ -86,7 +86,7 @@ fn mates(c: &Career, p: &Player) -> Vec<String> {
 
 /// Kicks him. Returns his fate: "gone" or "revenge".
 pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, String> {
-    let p = c.players.iter().find(|p| p.id == who && p.clan == c.clan.id).cloned().ok_or_else(|| crate::i18n::Msg::new("career.notMember", "He isn't in your clan.").en())?;
+    let p = c.players.iter().find(|p| p.id == who && p.clan == c.clan.id).cloned().ok_or_else(|| crate::i18n::Msg::new("career.notMember", "That player isn't in your clan.").en())?;
     if c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") {
         return Err(crate::i18n::Msg::new("career.nightOn", "A night is on right now. Wait for it to end.").en());
     }
@@ -172,7 +172,7 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
 /// how many are left, his likely fate and why, the clan he'd join and the plans it would learn
 /// (your T rounds' site and the plans you ran there most).
 pub fn preview(c: &Career, who: &str) -> Result<Value, String> {
-    let p = c.players.iter().find(|p| p.id == who && p.clan == c.clan.id).ok_or_else(|| crate::i18n::Msg::new("career.notMember", "He isn't in your clan.").en())?;
+    let p = c.players.iter().find(|p| p.id == who && p.clan == c.clan.id).ok_or_else(|| crate::i18n::Msg::new("career.notMember", "That player isn't in your clan.").en())?;
     let close = mates(c, p);
     let dragging = super::people::form(p) < 0.85 || p.morale <= -2;
     let relieved: Vec<&String> = if dragging { c.players.iter().filter(|q| q.clan == c.clan.id && q.id != who && !close.contains(&q.id)).map(|q| &q.id).collect() } else { vec![] };

@@ -1973,7 +1973,7 @@
       }
     },
     "shoutcastOffer": {
-      "context": "A hobby caster wants to commentate your match against {{nextVs}} on his internet radio stream. Casts brought listeners and reputation in the era, and a little pressure.",
+      "context": "A hobby caster wants to commentate your match against {{nextVs}} on an internet radio stream. Casts brought listeners and reputation in the era, and a little pressure.",
       "say": {
         "0": "hey! i do a shoutcast on my radio stream",
         "1": "about 200 people listen. sometimes 210",

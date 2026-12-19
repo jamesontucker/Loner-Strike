@@ -7,7 +7,7 @@
     "loading": "Getting the coach's map…",
     "death": "Round {{round}}, {{t}} s: {{of}} killed by {{by}}",
     "pin": "Note {{n}}",
-    "label": "The coach's map of {{map}}: your deaths, theirs, and where his notes point",
+    "label": "The coach's map of {{map}}: your deaths, theirs, and where the coach's notes point",
     "drawing": "Drawing the map…",
     "noPicture": "The map picture couldn't be drawn; the deaths and notes are still shown."
   },

@@ -1396,7 +1396,7 @@
     },
     "quest": {
       "name": "The Quest Giver",
-      "blurb": "An NPC asks you to find his note; bring it back and he pays. Per-player flags, a conversation and an interactable."
+      "blurb": "An NPC asks you to find a lost note; bring it back and they pay. Per-player flags, a conversation and an interactable."
     },
     "exampleName": "{{name}} (example)",
     "tourName": "{{name}} (tour)"
