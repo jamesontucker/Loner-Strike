@@ -29,6 +29,10 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4: ux-a-120 **7a1f65d70** merged clean (UX audit A: Jump to finds single settings via src/jumpIndex.json, Bots' list groups,
+the overlay's Round row, the Play hub grouped with Bot people/Bot chat beside Bots; UI only; its specs 31 + the touched ones green) -> **install-r60g
+aff7ee803**; the f14r16 pass (synced to r60g) adds tests/bots.config.ts both widths (ux-a's five specs, jump-index ~5.6 min large only). Merge note:
+jump-index.spec fails when a later merge adds or removes a setting row - rerun it with LS_WRITE_JUMP_INDEX=1, read the diff, commit.
 ## Gate rule from here on (coordinator, after PL-1): every gate runs the merged pin's own build output, never a branch's binaries. Before the final
 install-4 gates, F:\ls-dev\c13\ghash.ps1 -Pin <pin> -Brain <dll> [-Exe <pkg exe>] checks every amxx (against F:\ls-dev\amxx123, built by g13a
 from the merged tree), mp.dll and the package exe in each gate copy (zz-upd, practice, aisrv, nights game, co-op server) and goes in the gate log.
