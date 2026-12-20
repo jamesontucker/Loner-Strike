@@ -6,6 +6,7 @@ import type { Tab } from "./parts";
 import type { View } from "./types";
 import { featureOn } from "./more/Links";
 import { parentTab } from "./more/pages";
+import { nextReal } from "./more/leagueKit";
 
 /** the pages that live inside the Browser's window (BrowserTab.tsx) */
 export const WEB_PAGES = ["m-site", "m-forum", "m-news", "m-thread", "m-rivalsite", "m-hltv", "m-claim"];
@@ -95,7 +96,9 @@ export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage
   if (item) out.push({ label: item.label, go: item.go ?? item.id });
   if (readyStep >= 0) {
     out.push({ label: t("menu.getReady") });
-    out.push({ label: `${readyStep + 1}. ${t(`home.steps.${READY[readyStep]}.name`)}` });
+    // (named as the rail names it: a scrim's third step is Practice, not Plan & practice; F-16, UX-d P8)
+    const step = READY[readyStep] === "practice" && nextReal(c)?.kind === "scrim" ? "practiceScrim" : READY[readyStep];
+    out.push({ label: `${readyStep + 1}. ${t(`home.steps.${step}.name`)}` });
   } else if (parent === "week" && (tab === "result" || tab === "why")) {
     out.push({ label: t("menu.result"), go: tab === "why" ? "result" : undefined });
     if (tab === "why") out.push({ label: t(whyOutcome === "won" ? "menu.whyWon" : whyOutcome === "tied" ? "menu.whyTied" : "menu.why") });

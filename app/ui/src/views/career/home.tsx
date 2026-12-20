@@ -9,7 +9,7 @@ import { oldWaiting, type Night, type View } from "./types";
 import { featureOn } from "./more/Links";
 import { nextReal } from "./more/leagueKit";
 import { isMore, openMore } from "./more/pages";
-import { READY, readySeen } from "./nav";
+import { READY, readySeen, startReady } from "./nav";
 import { clanName, goTo, weekDays } from "./weekKit";
 import { fundWeek } from "./homeStatus";
 
@@ -71,29 +71,25 @@ export function useGuide(view: View) {
     { id: "team", page: signing ? "tryouts" : "team", done: !signing && flag("team"), signing },
     // (nobody waiting there yet: the step says so; done on its Next, not on arriving, so its words
     // are read; F-03)
-    { id: "locker", page: "locker", done: flag("locker"), quiet: !oldWaiting(c) },
+    { id: "locker", page: "locker", done: flag("locker"), quiet: played || !oldWaiting(c) },
     { id: "ready", page: "practice", done: flag("ready") || played },
     { id: "play", page: "night", done: flag("play") || played },
     // (done on its Next: the result opens by itself when it comes in, and that isn't reading it; F-04)
     { id: "result", page: "result", done: flag("result") },
+    // (after the night, answering the Locker room is a step of its own, in the order it happens: it
+    // was step 2 again, so the bar went from "step 5 of 6" back to "step 2 of 6"; UX-d P8. Done
+    // while nobody waits, never kept: new questions bring it back until the match night; F-01, F-05)
+    { id: "answer", page: "locker", done: (again || played) && flag("result") && !oldWaiting(c) },
     { id: "match", page: "scouting", done: again ? flag("match") : past },
   ];
   // (a step done stays done: a later one done means every one before it is, and new questions
   // after the first night never lock the Locker room step again)
   for (let i = steps.length - 2; i >= 0; i--) if (steps[i + 1].done && !steps[i].signing) steps[i].done = true;
-  const kept = steps.filter((x) => x.done && !flag(x.id) && x.id !== "match").map((x) => `${c.id}:${x.id}`);
+  const kept = steps.filter((x) => x.done && !flag(x.id) && x.id !== "match" && x.id !== "answer").map((x) => `${c.id}:${x.id}`);
   useEffect(() => {
     if (kept.length) write(DONE, [...read(DONE), ...kept.filter((k) => !read(DONE).includes(k))]);
   }, [kept.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
-  let at = steps.findIndex((x) => !x.done);
-  // (after a night, people waiting in the Locker room block the next one: answering them is the
-  // step now, the steps after it not locked again; F-01, F-05)
-  // (after the result's read: the result comes first, then the answers)
-  const resultAt = steps.findIndex((x) => x.id === "result");
-  if (played && oldWaiting(c) && (at < 0 || at > resultAt)) {
-    steps[1] = { ...steps[1], done: false, quiet: false };
-    at = 1;
-  }
+  const at = steps.findIndex((x) => !x.done);
   // (once a career: its first week, until its first match night is played)
   const active = !off && at >= 0 && (again || !past);
   return {
@@ -115,7 +111,7 @@ export function useGuide(view: View) {
 }
 /** a step's words: the first step's are Tryouts' while nobody is signed yet; the Locker room's
  *  don't say someone's waiting when nobody is */
-export const stepKey = (x: GuideStep) => (x.signing ? "tryouts" : x.quiet ? "lockerQuiet" : x.id);
+export const stepKey = (x: GuideStep) => (x.signing ? "tryouts" : x.id === "answer" ? "locker" : x.quiet ? "lockerQuiet" : x.id);
 
 /** The play step's words say what Let bots play really takes at this Match simulation (F-07) */
 function hereKey(view: View, cur: GuideStep): string {
@@ -198,7 +194,7 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
         <div className="hm-guide-row">
           {/* (Home: the Next up card carries the step's button, so the page has one) */}
           {here ? (
-            cur.id !== "play" && cur.id !== "match" && !cur.signing && <button type="button" className="btn primary small" onClick={g.next}>{t("guide.next")}</button>
+            cur.id !== "play" && cur.id !== "match" && cur.id !== "answer" && !cur.signing && <button type="button" className="btn primary small" onClick={g.next}>{t("guide.next")}</button>
           ) : (
             !home && <button type="button" className="btn primary small" onClick={() => openTab(cur.page)}>{t(`guide.steps.${stepKey(cur)}.go`)}</button>
           )}
@@ -209,7 +205,9 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
         {g.steps.map((x, i) => (
           <li key={x.id} className={x.done ? "done" : i === g.at ? "cur" : "locked"}>
             {/* (a step done is never shown locked, also past a first step still open: signing) */}
-            <button type="button" disabled={!x.done && i > g.at} title={!x.done && i > g.at ? t("guide.after", { n: i }) : undefined} onClick={() => openTab(x.page)}>
+            {/* (the Get ready steps start Get ready on its first step, as Home's button does: the chip
+                opened 3. Practice, past the lineup and the scouting; UX-d P8) */}
+            <button type="button" disabled={!x.done && i > g.at} title={!x.done && i > g.at ? t("guide.after", { n: i }) : undefined} onClick={() => (x.id === "ready" || x.id === "match" ? (startReady(), openTab("lineup")) : openTab(x.page))}>
               {!x.done && i > g.at && <span aria-hidden="true">🔒 </span>}
               {t(`guide.steps.${stepKey(x)}.title`)}
             </button>
@@ -330,6 +328,10 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
     const left = tf.lockWeek - c.week + 1;
     if (!tf.locked && left >= 1 && left <= 2) rows.push({ key: "window", text: t("home.needsWindow", { count: left }), why: t("home.needsWindowWhy", { week: tf.lockWeek }), go: t("home.transfersGo"), act: () => openMore(openTab as never, "m-transfers") });
   }
+  // (co-op on with a friend in the five: the ready check comes before the night, on tonight's page,
+  // where the solo three would play it without them; UX-d P2. From the view: no co-op poll here, S-034)
+  const mates = (c as { coop?: { on?: boolean } }).coop?.on ? c.players.filter((p) => p.clan === c.clan.id && !p.bench && (p as { coop?: string }).coop) : [];
+  if (mates.length && c.nights.some((n) => n.state === "next")) rows.push({ key: "coop", urgent: true, text: t("home.needsCoop", { count: mates.length, names: mates.map((p) => p.name).join(", ") }), why: t("home.needsCoopWhy"), go: t("home.coopGo"), act: () => openTab("night") });
   // (who misses this week's nights: real life, told a week ahead)
   const away = (view.more?.life?.away ?? []).filter((a) => a.now);
   if (away.length && featureOn(view, "life")) rows.push({ key: "away", text: t("home.needsAway", { count: away.length, names: away.map((a) => name(a.id)).join(", ") }), why: t("home.needsAwayWhy"), go: t("home.awayGo"), act: () => openMore(openTab as never, "m-life") });
@@ -400,7 +402,7 @@ export function GetReadyRail({ view, tab, openTab }: Pick<TabProps, "view" | "op
   const play = () => {
     if (tab !== "night") return openTab("night");
     // (on the night itself: to its Play it / Watch / Let bots play)
-    document.querySelector(".wk-three-night")?.scrollIntoView({ block: "center" });
+    (document.querySelector("[data-night-go]") ?? document.querySelector(".wk-three-night"))?.scrollIntoView({ block: "center" });
   };
   return (
     <nav className="hm-rail" aria-label={t("menu.getReady")}>

@@ -329,7 +329,7 @@ export function RangeBar({ label, lo, hi }: { label: string; lo: number; hi: num
 /** Picks a file and hands over its text */
 /** Calls during your night, from the phone or the overlay (role.rs): a suggestion to your caller,
  *  or a call (an overrule when a bot calls) */
-export function CallBox({ c, plans, caller }: { c: CareerData; plans: string[]; caller: string }) {
+export function CallBox({ c, plans, caller, down }: { c: CareerData; plans: string[]; caller: string; /** the bot caller is dead this round: gm_tactics holds a suggestion till the next one (PL-1, TAC_CALLER_DOWN) */ down?: boolean }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -341,17 +341,18 @@ export function CallBox({ c, plans, caller }: { c: CareerData; plans: string[]; 
     run(key, async () => {
       const r = await postJson<{ ok: boolean } | Fail>(`/api/career/${encodeURIComponent(c.id)}/call`, { how, plan }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
-      toast(how === "suggest" ? t("calls.suggested", { name, plan }) : t("calls.called", { plan }));
+      toast(how === "suggest" ? t(down ? "calls.suggestedDown" : "calls.suggested", { name, plan }) : t("calls.called", { plan }));
     }, t("calls.sending"));
   return (
     <form className="career-calls" onSubmit={(e) => { e.preventDefault(); if (plan.trim()) send(botCalls ? "suggest" : "call"); }}>
+      {botCalls && down && <p className="career-warn career-calls-down" data-caller-down>{t("calls.down", { name })}</p>}
       <label>
         <span>{t("calls.label")}</span>
         <input list="career-plan-names" value={plan} maxLength={40} onChange={(e) => setPlan(e.target.value)} aria-label={t("calls.label")} />
         <datalist id="career-plan-names">{plans.map((p) => <option key={p} value={p} />)}</datalist>
       </label>
       <div className="row">
-        {botCalls && <BusyButton type="submit" className="btn" busy={busy(key)} label={t("calls.suggest", { name })} busyLabel={t("calls.sending")} disabled={!plan.trim()} />}
+        {botCalls && <BusyButton type="submit" className="btn" busy={busy(key)} label={t(down ? "calls.suggestNext" : "calls.suggest", { name })} busyLabel={t("calls.sending")} disabled={!plan.trim()} />}
         <button type="button" className={botCalls ? "btn danger" : "btn primary"} disabled={busy(key) || !plan.trim()} onClick={() => send("call")}>{botCalls ? t("calls.overrule") : t("calls.call")}</button>
       </div>
     </form>

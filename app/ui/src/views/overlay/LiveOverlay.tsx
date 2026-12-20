@@ -14,6 +14,7 @@ import { failed, type Fail, type Summary, type View } from "../career/types";
 import { OverlayPanel, type OvCareer, type OvModel } from "./OverlayPanel";
 import { useHalfView, type HalfView } from "../career/coachLive";
 import { CoopOverlay } from "../career/coop/CoopOverlay";
+import { useLive } from "../career/live/useLive";
 
 /** A night being played now: in your game, or a co-op night on the hidden server (career/coop/nights.rs) */
 const tonight = (n: { state: string; how?: string }) => n.state === "playing" || (n.state === "simulating" && n.how === "coop");
@@ -82,7 +83,7 @@ export function feelModel(v: View, samples: number[]): Pick<OvCareer, "hltv" | "
 }
 
 /** What the Career tab shows, from a career's view */
-export function careerModel(v: View, t: T, samples: number[] = []): OvCareer | null {
+export function careerModel(v: View, t: T, samples: number[] = [], callerDown = false): OvCareer | null {
   const c = v.career;
   const n = c.nights.find(tonight);
   if (!n) return null;
@@ -101,6 +102,7 @@ export function careerModel(v: View, t: T, samples: number[] = []): OvCareer | n
     half: live?.overtime ? 3 : live?.half ?? 1,
     side: live?.side,
     caller,
+    callerDown: !!caller && callerDown,
     plan: live?.plan?.replace(/^!/, ""),
     pos: v.role?.pos ? t(`lineup.pos.${v.role.pos}`) : "",
     pauses: typeof live?.pauses === "number" ? live.pauses : null,
@@ -145,6 +147,12 @@ export default function LiveOverlay() {
   const half = useHalfView(view?.career, view?.career.nights.find(tonight), !!view?.talk);
   const coopNight = !!view?.career.nights.some((n) => n.state === "simulating" && n.how === "coop");
   const samples = useViewerSamples(view);
+  // (a bot caller dead this round, from the night's live feed by his career id: the panel and the
+  // call box say his answer waits for the next round, as gm_tactics does in the game; UX-d P7)
+  const nightNow = view?.career.nights.find(tonight);
+  const callerId = view?.role?.caller && view.role.caller !== "you" ? view.role.caller : "";
+  const { feed } = useLive(view?.career.id ?? "", nightNow && callerId ? { night: nightNow.id } : null, !!nightNow && !!callerId);
+  const callerDown = !!callerId && feed?.phase === "live" && !!feed.players?.some((p) => p.id === callerId && !p.alive);
   const live = (cvar: string) => online?.settings.find((s) => s.cvar === cvar)?.value;
   const diff = live("bot_difficulty");
   const style = live("gm_botstyle");
@@ -164,7 +172,7 @@ export default function LiveOverlay() {
     style: style ?? null,
     styles: BOT_STYLES,
     botList: (online?.players ?? []).filter((p) => p.bot).map((p) => ({ uid: p.uid, name: p.name, kills: p.frags })),
-    career: view && (st?.lsc || coopNight) ? withHalf(careerModel(view, t, samples), half) : null,
+    career: view && (st?.lsc || coopNight) ? withHalf(careerModel(view, t, samples, callerDown), half) : null,
     friendlyFire: live("mp_friendlyfire") === undefined ? null : live("mp_friendlyfire") === "1",
     timeLimit: live("mp_timelimit") === undefined ? null : Math.round(Number(live("mp_timelimit")) || 0),
   };
@@ -210,7 +218,7 @@ export default function LiveOverlay() {
               else toast(t("overlay2.panel.timeoutCalled"));
             }, t("overlay2.saving")),
         }}
-        callBox={view && c ? () => <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} /> : undefined}
+        callBox={view && c ? () => <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} down={callerDown} /> : undefined}
       />
     </div>
   );

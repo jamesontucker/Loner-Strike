@@ -215,7 +215,7 @@
       "avatarsSub": "On the forum and in comments.",
       "counter": "Hit counter",
       "preview": "Live preview",
-      "logoNote": "The site always uses your clan logo from the Clan tab: banner, tab icon, 88x31 button, sponsors and trophies. Change the logo and the site follows."
+      "logoNote": "The site always uses your clan logo from Clan › Crest & tag: banner, tab icon, 88x31 button, sponsors and trophies. Change the logo and the site follows."
     },
     "rival": {
       "title": "{{name}}'s website",
@@ -402,6 +402,7 @@
     "starting": "Starting the game…",
     "started": "The game is starting. You're put on your team; type /ready in chat when you're set.",
     "playNote": "You're one of the five. The game starts in Match mode with both clans by name; type /ready when you're in.",
+    "playNoteCoach": "You're the coach: Watch puts you on the side of the game to call it; Let bots play runs it on the hidden server.",
     "waitingAnswers_one": "{{count}} person in the Locker room is waiting for an answer first.",
     "waitingAnswers_other": "{{count}} people in the Locker room are waiting for an answer first.",
     "toLocker": "Open the Locker room",
@@ -2376,7 +2377,7 @@
       },
       "hardcore": {
         "name": "Hardcore",
-        "text": "One career, saved after every step, no copies. Leave a played night twice and it's a forfeit. The clan can die: last in Open two seasons running, broke a whole season, or the roster walking out."
+        "text": "One career, saved after every step, no copies. Leave a played night twice and it's a forfeit. The clan can die when a season ends: last in Open two seasons running, 5 match weeks of one season with the bills unpaid and still broke when it ends, or three of the four who play with you leaving in one off-season."
       }
     },
     "hardcoreWarn": "Hardcore can't be turned on later. If the clan dies, it gets a memorial, and you choose: the end, or go on as Standard without the badge.",
@@ -2803,10 +2804,13 @@
   "calls": {
     "label": "Plan",
     "suggest": "Suggest it to {{name}}",
+    "suggestNext": "Suggest it for the next round",
+    "down": "{{name}} is dead. Your suggestion gets an answer when the next round starts.",
     "overrule": "Overrule: run it",
     "call": "Call it",
     "sending": "Sending…",
     "suggested": "Suggested {{plan}} to {{name}}. The answer comes in the game's chat.",
+    "suggestedDown": "Suggested {{plan}}. {{name}} is dead: the answer comes in the game's chat when the next round starts.",
     "called": "Called: {{plan}}."
   },
   "why": {
@@ -3216,6 +3220,7 @@
       "timeoutNone": "No timeouts left",
       "suggest": "Suggest a plan",
       "callPlan": "Call a plan",
+      "callerDown": "dead: a suggestion waits for the next round",
       "elsewhere": "Elsewhere:",
       "bots_": "(bots)",
       "locker": "Locker room:",
@@ -3605,7 +3610,7 @@
       "logo": "Logo",
       "logoToday": "Today: colors<br/>(field, border, letters)",
       "logoNext": "Logo editor",
-      "logoNextText": "Shape, pattern, symbol and colors: in the Clan room once the career starts.",
+      "logoNextText": "Shape, pattern, symbol and colors: in Clan › Crest & tag once the career starts.",
       "buildNote": "You start in <0>Open</0> with $60 in the clan fund and an empty roster. Tryouts come from #findclan.",
       "rosterNote": "Someone's clan as your starting clan: its players are signed from the start.",
       "makeTitle": "Make a player",
@@ -5236,7 +5241,7 @@
     "scrapOn": "Turn on the scoreboard screenshot ›",
     "fundSub": "What comes in each match week, what it pays for, and where more money can come from.",
     "friendsCoop": "Friends & co-op",
-    "friendsCoopSub": "Friends play in your clan as themselves, from their own Loner-Strike. Invite one, see who's in, and set how co-op nights run, all on this page."
+    "friendsCoopSub": "Invite a friend, see who's in, and set how co-op nights run, all on this page."
   },
   "browser": {
     "lead": "The web around your clan: your site, the league forums, fragwire.net and HLTV. Links stay in this window.",
@@ -5379,6 +5384,10 @@
     "needsAway_other": "{{names}} can't make it this week",
     "needsAwayWhy": "Real life. The bench plays; with nobody on the bench, it's four against five.",
     "awayGo": "Who's away",
+    "needsCoop_one": "Co-op tonight: {{names}} is in the five",
+    "needsCoop_other": "Co-op tonight: {{names}} are in the five",
+    "needsCoopWhy": "Start the ready check on tonight's page first. Play it, Watch and Let bots play there play the night without your friends.",
+    "coopGo": "Open tonight",
     "lockerThenReady": "Locker room first, then Get ready",
     "getReadyFirst": "Get ready first",
     "glance": {

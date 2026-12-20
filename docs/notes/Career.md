@@ -148,8 +148,8 @@ Picked on the first page (Relaxed / Standard / Hardcore); consequences.rs.
   keeps the ids this computer has made or taken, and import refuses one it has seen or a Hardcore
   file without one); leaving a played night a second time is a forfeit, and a genuine crash never
   counts as leaving (career/crash.rs, below); the clan can die
-  at the turn of a season: last in Open two seasons running, every match week broke with no sponsor,
-  or three starters leaving. Warnings show on This week and go to #clan once a season. A dead clan
+  at the turn of a season: last in Open two seasons running, 5 match weeks of one season with the bills unpaid
+  and still broke when it ends (consequences.rs Hard), or three starters leaving. Warnings show on This week and go to #clan once a season. A dead clan
   shows its memorial (record, best finish, players, moments kept per season in the history) and
   sits in the Graveyard (first page, Careers menu); POST /:id/go-on goes on as Standard.
 - Easier only, mid-career (Careers menu: Make it Standard / Relaxed); easing Hardcore keeps a

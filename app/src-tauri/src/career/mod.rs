@@ -3136,7 +3136,7 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         if era::finale_due(&c) && c.extra.get("continued").is_none() {
             return err(crate::i18n::Msg::new("career.finaleFirst", "That was the era's last season. See its finale in League first.").en());
         }
-        // Hardcore: the clan may die here (last in Open twice, broke all season, the roster walking out)
+        // Hardcore: the clan may die here (last in Open twice, 5 unpaid match weeks and still broke, the roster walking out)
         match season_end_death(&mut c) {
             Ok(true) => {
                 return match save::save_to(&save::dir(&c.id), &c) {
@@ -3158,8 +3158,8 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
     .await
 }
 
-/// Hardcore, as the season turns: the clan dies here when it has earned it (last in Open twice, broke
-/// all season, the roster walking out), into the Hall of Fame. Whether it died (the caller saves it);
+/// Hardcore, as the season turns: the clan dies here when it has earned it (last in Open twice, 5
+/// unpaid match weeks of the season and still broke, the roster walking out), into the Hall of Fame. Whether it died (the caller saves it);
 /// an error when the season can't turn yet. Both ways on: Next season and the era finale's Continue (HC-2)
 fn season_end_death(c: &mut Career) -> Result<bool, String> {
     let Some(how) = consequences::death(c, &people::wants_out(c)) else { return Ok(false) };

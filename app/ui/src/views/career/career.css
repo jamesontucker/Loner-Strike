@@ -483,3 +483,4 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .role-line-row .wk-btn { margin-inline-start: auto; }
 .role-line.open .role-line-row { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(0, 0, 0, .2); }
 .role-line > .wk-dim { margin: 0 0 8px; }
+.career-calls-down { margin: 0; font-size: 13px; }
