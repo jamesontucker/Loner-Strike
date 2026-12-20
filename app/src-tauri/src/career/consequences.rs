@@ -359,14 +359,16 @@ pub fn lock_moved(c: &mut Career, tid: &str, at: u64) {
     c.extra.insert("moved".into(), json!({"at": at, "tid": tid}));
 }
 
-/// A Hardcore career coming in: only from a transfer file whose id this computer hasn't seen
-pub fn accept_import(root: &Path, c: &mut Career, file: &Value) -> Result<(), String> {
+/// A Hardcore career coming in: only from a transfer file whose id this computer hasn't seen. Nothing
+/// is kept yet: the transfer id it returns is marked used by `import_done` once the career is saved
+/// (a save that failed used it up for good, the career playable nowhere: STAB-C7)
+pub fn accept_import(root: &Path, c: &mut Career, file: &Value) -> Result<Option<String>, String> {
     c.extra.remove("moved");
     if !hardcore(c) {
-        return Ok(());
+        return Ok(None);
     }
     if dead(c).is_some() {
-        return Ok(());
+        return Ok(None);
     }
     let tid = file["transfer"].as_str().unwrap_or_default();
     let ours = c.extra.get("transfer").and_then(|v| v.as_str()).unwrap_or_default();
@@ -376,7 +378,12 @@ pub fn accept_import(root: &Path, c: &mut Career, file: &Value) -> Result<(), St
     if used(root).iter().any(|t| t == tid) {
         return Err(crate::i18n::Msg::new("career.transferUsed", "That transfer file was already used on this computer.").en());
     }
-    mark_used(root, tid)
+    Ok(Some(tid.to_string()))
+}
+
+/// The imported career is saved: its transfer file (accept_import's id) is used on this computer
+pub fn import_done(root: &Path, tid: Option<&str>) -> Result<(), String> {
+    tid.map_or(Ok(()), |t| mark_used(root, t))
 }
 
 // ---- Hardcore: warnings and the clan dying ---------------------------------------------------
@@ -789,7 +796,8 @@ mod tests {
         // on another computer it comes in once
         let other = scratch("transfer-other");
         let mut there: Career = serde_json::from_value(file["career"].clone()).unwrap();
-        accept_import(&other, &mut there, &file).unwrap();
+        let t = accept_import(&other, &mut there, &file).unwrap();
+        import_done(&other, t.as_deref()).unwrap();
         assert!(check_open(&there).is_ok());
         let mut again: Career = serde_json::from_value(file["career"].clone()).unwrap();
         assert!(accept_import(&other, &mut again, &file).is_err(), "once");

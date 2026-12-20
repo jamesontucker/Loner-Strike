@@ -434,7 +434,8 @@ export function RolePanel({ view, setView, compact, line }: { view: View; setVie
             <span>{t("role.caller")}<Info text={t("role.callerInfo")} /></span>
             <select value={r.caller} aria-label={t("role.caller")} disabled={busy(key)} onChange={(e) => set({ caller: e.target.value })}>
               <option value="you">{t("role.youCall")}</option>
-              {mine.filter((p) => !p.bench || p.id === r.caller).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              {/* (the bot caller is a bot: not the bench, nor a co-op friend's player; STAB-C2) */}
+              {mine.filter((p) => (!p.bench && !(p as { coop?: string }).coop) || p.id === r.caller).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
             <small className="career-role-why">{t(r.caller === "you" ? (r.kind === "coach" ? "rooms.newc.callerText.youCoach" : "rooms.newc.callerText.you") : r.kind === "coach" ? "rooms.newc.callerText.botCoach" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
           </label>

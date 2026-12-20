@@ -535,16 +535,9 @@ fn people_line(f: &Friend) -> String {
     if crate::tools::people::MICSPAM.contains(&c.micspam.as_str()) {
         traits.push(format!("micspam={}", c.micspam));
     }
-    format!(
-        "{}|{}|{} aim={} reflexes={} aggression={} teamwork={}",
-        night::safe_name(&c.name),
-        if c.arch.is_empty() { "-" } else { &c.arch },
-        traits.join(" "),
-        c.stats.aim,
-        c.stats.reflexes,
-        c.stats.aggression,
-        c.stats.teamwork
-    )
+    // (read whole by gm_people: a long trait list never cuts the skills, sex or mic spam off; PPL-1)
+    let words = format!("{} aim={} reflexes={} aggression={} teamwork={}", traits.join(" "), c.stats.aim, c.stats.reflexes, c.stats.aggression, c.stats.teamwork);
+    night::people_line(&night::safe_name(&c.name), if c.arch.is_empty() { "-" } else { &c.arch }, words.split_whitespace().map(String::from).collect())
 }
 
 /// botfriends.ini: who they are for gm_people ([people]) and the whole list ([friends])

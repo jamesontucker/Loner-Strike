@@ -276,6 +276,8 @@ pub fn ini_lines(c: &Career, n: &Night) -> Vec<String> {
         format!("humans={}", ppl.iter().map(|(_, name, steam, pos)| format!("{}|{}|{}", clean(steam), clean(name), clean(pos))).collect::<Vec<_>>().join(";")),
         format!("spectators={}", k.spectators as u8),
         format!("botping={}", k.pings as u8),
+        // (a Coach host watches from the side, coop/nights.rs: still tonight's host, the friends play)
+        format!("hostwatch={}", n.extra.get("watch").is_some() as u8),
     ]
 }
 

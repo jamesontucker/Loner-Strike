@@ -45,10 +45,21 @@ pub fn call_score(p: &super::save::Player) -> u32 {
     p.stats.teamwork as u32 + p.stats.nerve as u32
 }
 
-/// The best caller among your five (never the bench); None with nobody starting
+/// One who can be the bot caller: a bot of your five. Not the bench, and never a co-op friend's
+/// player, a person on a co-op night: gm_scrim, gm_tactics and the brain take a bot caller only
+/// (STAB-C2 / CALL-1)
+pub fn can_call(c: &Career, p: &super::save::Player) -> bool {
+    p.clan == c.clan.id && !p.bench && !super::coop::is_human(p)
+}
+
+/// The best caller among your five's bots (never the bench, nor a friend's player); None with nobody
 pub fn best_caller(c: &Career) -> Option<String> {
-    let me = &c.clan.id;
-    c.players.iter().filter(|p| &p.clan == me && !p.bench).max_by_key(|p| call_score(p)).map(|p| p.id.clone())
+    c.players.iter().filter(|p| can_call(c, p)).max_by_key(|p| call_score(p)).map(|p| p.id.clone())
+}
+
+/// Whether the bot caller saved isn't one who can call any more (mend_caller would hand it over)
+pub fn needs_mend(c: &Career) -> bool {
+    get(c)["caller"].as_str().is_some_and(|id| id != "you" && !c.player(id).is_some_and(|p| can_call(c, p)))
 }
 
 /// A bot caller who isn't one of your five any more (benched by a lineup swap, a story, tryouts, a
@@ -61,7 +72,9 @@ pub fn mend_caller(c: &mut Career) -> bool {
         return false;
     }
     let me = c.clan.id.clone();
-    let was = c.player(&id).filter(|p| p.clan == me).map(|p| p.bench);
+    // (a friend's player who's the caller, from before this check: he's one of the five, but a person)
+    let friend = c.player(&id).is_some_and(|p| p.clan == me && !p.bench && super::coop::is_human(p));
+    let was = c.player(&id).filter(|p| p.clan == me).map(|p| p.bench || super::coop::is_human(p));
     if was == Some(false) {
         return false;
     }
@@ -75,9 +88,9 @@ pub fn mend_caller(c: &mut Career) -> bool {
     let old = c.player(&id).map(|p| p.name.clone()).unwrap_or_default();
     // (said by the one who calls now; when it's you, by the old caller if he's still in the clan)
     if to != "you" {
-        let key = if was.is_some() { "role.irc.callerBenched" } else { "role.irc.callerLeft" };
+        let key = if friend && was.is_some() { "role.irc.callerFriend" } else if was.is_some() { "role.irc.callerBenched" } else { "role.irc.callerLeft" };
         super::story::say(c, "#clan", &to, key, json!({"name": old}), "");
-    } else if was.is_some() {
+    } else if was.is_some() && !friend {
         super::story::say(c, "#clan", &id, "role.irc.callerBenchedYou", json!({}), "");
     }
     true
@@ -87,7 +100,7 @@ pub fn mend_caller(c: &mut Career) -> bool {
 /// of the five, as mend_caller saves it)
 pub fn caller(c: &Career) -> String {
     let id = get(c)["caller"].as_str().unwrap_or("you").to_string();
-    if id == "you" || c.player(&id).is_some_and(|p| p.clan == c.clan.id && !p.bench) {
+    if id == "you" || c.player(&id).is_some_and(|p| can_call(c, p)) {
         id
     } else {
         best_caller(c).unwrap_or_else(|| "you".into())
@@ -133,6 +146,9 @@ pub fn set(c: &mut Career, kind: Option<&str>, pos: Option<&str>, caller: Option
         if who != "you" && c.player(who).is_some_and(|p| p.bench) {
             return Err(crate::i18n::Msg::new("career.benchCaller", "The caller has to be one of your five: someone on the bench doesn't play.").en());
         }
+        if who != "you" && c.player(who).is_some_and(super::coop::is_human) {
+            return Err(crate::i18n::Msg::new("career.friendCaller", "A friend plays that player in co-op, and the bot caller is a bot: pick one of your bots, or call yourself.").en());
+        }
         r["caller"] = json!(who);
     }
     c.extra.insert("role".into(), r);
@@ -152,7 +168,9 @@ pub fn ini_lines(c: &Career, n: &Night, home: &[&super::save::Player], you_play:
     }
     let who = caller(c);
     // (a bot caller who isn't in tonight's five: the best caller of them calls tonight, never no caller)
-    let p = home.iter().find(|p| p.id == who).or_else(|| if who == "you" { None } else { home.iter().max_by_key(|p| call_score(p)) });
+    // (a bot of tonight's: never a co-op friend's player, a person tonight; STAB-C2)
+    let bots = || home.iter().filter(|p| !super::coop::is_human(p));
+    let p = bots().find(|p| p.id == who).or_else(|| if who == "you" { None } else { bots().max_by_key(|p| call_score(p)) });
     if let Some(p) = p {
         out.push(format!("caller={}", super::clan::game_name(c, p)));
         let trust = (50 + p.feel as i32 * 8 + (p.stats.teamwork as i32 - 60) / 2).clamp(5, 95);

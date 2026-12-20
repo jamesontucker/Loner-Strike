@@ -2718,6 +2718,7 @@
       "overruled": "you overruled me {{overruled}} times. maybe you should call then",
       "callerBenched": "{{name}} is on the bench now, so i call. tell me if you want someone else",
       "callerLeft": "{{name}} is gone, so i call now. tell me if you want someone else",
+      "callerFriend": "{{name}} plays for real now, not as a bot, so i call. tell me if you want someone else",
       "callerBenchedYou": "im on the bench, so i cant call. you call now, or pick someone on the team page"
     },
     "howToCall_f": "{{name}} calls. In game: \"how about rush b\" suggests a plan (she may say no), \"lets do rush b\" overrules her (it wins, and she remembers).",

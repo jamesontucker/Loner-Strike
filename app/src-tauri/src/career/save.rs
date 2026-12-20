@@ -396,15 +396,25 @@ pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     Some((c, copy))
 }
 
+#[cfg(test)]
+thread_local! {
+    /// (tests: this thread's next saves fail, as on a full disk)
+    pub static FAIL_SAVES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// Saves a career: the current file moves down the copies (keeping three), then the new one
 /// goes in atomically. A career from a newer app is never written over.
 pub fn save_to(folder: &Path, c: &Career) -> Result<(), String> {
+    #[cfg(test)]
+    if FAIL_SAVES.with(|f| f.get()) {
+        return Err(crate::i18n::Msg::new("career.couldntSave", "Couldn't save the career ({{reason}}).").arg("reason", "disk full (test)").en());
+    }
     if c.version > VERSION {
         return Err(crate::i18n::Msg::new("career.newerSave", "This career was saved by a newer Loner-Strike. Update the app to play it.").en());
     }
     // (a bot caller benched or gone by this change: saved with the best of the five calling, role.rs)
     let mended;
-    let c = if c.extra.get("role").and_then(|r| r["caller"].as_str()).is_some_and(|id| id != "you" && !c.player(id).is_some_and(|p| p.clan == c.clan.id && !p.bench)) {
+    let c = if super::role::needs_mend(c) {
         let mut m = c.clone();
         super::role::mend_caller(&mut m);
         mended = m;
@@ -500,13 +510,18 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     }
     // (a recording is a file on the computer it came from: only a plain name of ours is kept, and
     // it's only used if that file is in this computer's recordings folder)
-    for o in c.nights.iter_mut().filter_map(|n| n.result.as_mut()) {
-        if o.recording.as_deref().is_some_and(|r| !super::recordings::plain_name(r)) {
-            o.recording = None;
-        }
-        for note in o.coach.iter_mut() {
-            if note.replay.as_ref().is_some_and(|(r, _)| !super::recordings::plain_name(r)) {
-                note.replay = None;
+    // (a night's result and a stopped night's part so far alike, and each earlier try's recording,
+    // `parts`, N-03: opened by name when the night's result comes in; STAB-C6)
+    for n in c.nights.iter_mut() {
+        for o in [n.result.as_mut(), n.so_far.as_mut()].into_iter().flatten() {
+            if o.recording.as_deref().is_some_and(|r| !super::recordings::plain_name(r)) {
+                o.recording = None;
+            }
+            o.parts.retain(|(r, _)| super::recordings::plain_name(r));
+            for note in o.coach.iter_mut() {
+                if note.replay.as_ref().is_some_and(|(r, _)| !super::recordings::plain_name(r)) {
+                    note.replay = None;
+                }
             }
         }
     }

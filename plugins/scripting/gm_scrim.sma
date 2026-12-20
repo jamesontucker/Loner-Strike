@@ -210,6 +210,9 @@ new g_LscLineupOk = -1, g_LscLineupSide[2][420]
 #define TASK_LSC_SAY   8400
 enum { PS_ABSENT, PS_HERE, PS_DROPPED, PS_STANDIN }
 new bool:g_LscCoop, bool:g_LscSpecs, g_LscHostAuth[44]
+// hostwatch=1: the host coaches from the side (his role in the career is Coach): he's tonight's person 0
+// as ever (his clan's Timeout and calls are his), but he watches; the friends play (COOP-1)
+new bool:g_LscHostWatch
 // hostlocal=1: whoever joins from this computer is the host (the app's own game always does). 0 when
 // friends come in through a tunnel agent on this computer (playit): they'd all look local then
 new bool:g_LscHostLocal = true
@@ -241,6 +244,12 @@ new g_LscYouSerialAt
 lsc_is_person(p)
 {
 	return g_LscRole[p] >= 0 && g_LscRole[p] < LSC_PEOPLE
+}
+
+// One of tonight's people who plays: not the host when he coaches from the side (hostwatch=1)
+lsc_plays(p)
+{
+	return lsc_is_person(p) && !(g_LscHostWatch && g_LscRole[p] == 0)
 }
 
 new g_Phase = PH_NONE
@@ -817,7 +826,7 @@ needed()
 	// (a Career night waits for its two lineups and its people, not for whoever has joined so far: "2 players
 	// ready" while the bots were still coming in, 2026-12-18)
 	if (g_Lsc)
-		return clamp(max(playing, g_LscBotN[0] + g_LscBotN[1] + (g_LscHuman >= 0 ? max(1, g_LscPN) : 0)), 2, MaxClients)
+		return clamp(max(playing, g_LscBotN[0] + g_LscBotN[1] + (g_LscHuman >= 0 ? (g_LscCoop && g_LscHostWatch ? g_LscPN - 1 : max(1, g_LscPN)) : 0)), 2, MaxClients)
 	return clamp(playing, 2, max(want, 2))
 }
 
@@ -2420,7 +2429,7 @@ bool:lsc_load()
 	g_LscStart0 = CS_TEAM_CT
 	g_LscBotN[0] = g_LscBotN[1] = 0
 	g_LscResuming = false
-	g_LscCoop = g_LscSpecs = false
+	g_LscCoop = g_LscSpecs = g_LscHostWatch = false
 	g_LscHostLocal = true
 	g_LscHostAuth[0] = 0
 	g_LscPeopleWait = 300
@@ -2464,6 +2473,7 @@ bool:lsc_load()
 		else if (equal(key, "humans"))    { copy(humans, charsmax(humans), val); g_LscCoop = true; }
 		else if (equal(key, "spectators")) g_LscSpecs = str_to_num(val) != 0
 		else if (equal(key, "hostlocal")) g_LscHostLocal = str_to_num(val) != 0
+		else if (equal(key, "hostwatch")) g_LscHostWatch = str_to_num(val) != 0
 		else if (equal(key, "peoplewait")) g_LscPeopleWait = clamp(str_to_num(val), 5, 3600)
 		else if (equal(key, "debugpeople")) copy(debugp, charsmax(debugp), val)
 		else if (equal(key, "holdsecs"))  g_LscHoldSecs = clamp(str_to_num(val), 10, 600)
@@ -2699,7 +2709,7 @@ CsTeams:lsc_side_of(c)
 		}
 		if (cc == g_LscHuman)
 			for (new p = 1; p <= MaxClients; p++)
-				if (is_human(p) && on_team(p) && (!g_LscCoop || lsc_is_person(p)))
+				if (is_human(p) && on_team(p) && (!g_LscCoop || lsc_plays(p)))
 					return k ? lsc_other(cs_get_user_team(p)) : cs_get_user_team(p)
 	}
 	return start
@@ -2725,7 +2735,7 @@ lsc_clan_of(id)
 	for (new k = 1; k < g_LscPN; k++)
 		if (equal(g_LscPName[k], name))
 			return g_LscHuman
-	if (is_user_bot(id) || is_user_hltv(id) || (g_LscCoop && !lsc_is_person(id)))
+	if (is_user_bot(id) || is_user_hltv(id) || (g_LscCoop && !lsc_plays(id)))
 		return -1
 	return g_LscHuman
 }
@@ -2989,9 +2999,9 @@ bool:lsc_warmup_tick()
 		// (co-op: only tonight's people play and count; anyone else watches. Not known yet: in a moment)
 		if (g_LscCoop && g_LscRole[p] == -1)
 			continue
-		if (g_LscHuman < 0 || (g_LscCoop && !lsc_is_person(p)))
+		if (g_LscHuman < 0 || (g_LscCoop && !lsc_plays(p)))
 		{
-			// nobody plays tonight: a person here watches
+			// nobody plays tonight (or the host coaches from the side): a person here watches
 			if (t == CS_TEAM_T || t == CS_TEAM_CT)
 			{
 				if (is_user_alive(p))
@@ -3089,6 +3099,9 @@ lsc_live()
 	// (co-op: someone who dropped in the knife round is waited for at the first freeze time)
 	if (g_LscCoop && lsc_waiting())
 		set_task(2.5, "task_lsc_hold_want")
+	// (the night's feed says live now, a resumed night's score in it: the app's Timeout trusts the newer
+	// of this and scrim_status.json, and the warmup's feed said warmup until round 1 ended; TO-1)
+	lsc_write_live()
 }
 
 // The caller and your spot for the brain, and the calls said in team chat (a brain without them:
@@ -3098,7 +3111,7 @@ lsc_calls_on()
 	if (get_cvar_pointer("bot_ls_caller"))
 		set_cvar_string("bot_ls_caller", g_Lsc ? g_LscCaller : "")
 	if (get_cvar_pointer("bot_ls_you_kind"))
-		set_cvar_string("bot_ls_you_kind", g_Lsc && g_LscHuman >= 0 ? g_LscYouPos : "")
+		set_cvar_string("bot_ls_you_kind", g_Lsc && g_LscHuman >= 0 && !(g_LscCoop && g_LscHostWatch) ? g_LscYouPos : "")
 	if (get_cvar_pointer("gm_career_trust"))
 		set_cvar_num("gm_career_trust", g_LscTrust)
 	if (get_cvar_pointer("bot_ls_knows"))
@@ -3723,6 +3736,9 @@ lsc_say_people()
 		for (new k = 0; k < g_LscPN; k++)
 		{
 			new part[64]
+			// (the host who coaches from the side isn't one who plays)
+			if (k == 0 && g_LscHostWatch)
+				continue
 			if (k == 0 && !g_LscPName[0][0])
 				copy(part, charsmax(part), ls_t(p, "SC_COOP_THE_HOST"))
 			else
@@ -3731,9 +3747,10 @@ lsc_say_people()
 				format(part, charsmax(part), "%s %s", part, ls_t(p, "SC_COOP_NOT_HERE"))
 			else if (g_LscPState[k] == PS_STANDIN)
 				format(part, charsmax(part), "%s %s", part, ls_t(p, "SC_COOP_BOT_TONIGHT"))
-			format(line, charsmax(line), "%s%s%s", line, k ? ", " : "", part)
+			format(line, charsmax(line), "%s%s%s", line, line[0] ? ", " : "", part)
 		}
-		client_print_color(p, print_team_default, "%L", p, "SC_COOP_PEOPLE", line)
+		if (line[0])
+			client_print_color(p, print_team_default, "%L", p, "SC_COOP_PEOPLE", line)
 	}
 }
 
@@ -3746,7 +3763,7 @@ lsc_coop_tick()
 		if (!is_human(p) || g_LscRole[p] == -1)
 			continue
 		new CsTeams:t = cs_get_user_team(p)
-		if (!lsc_is_person(p))
+		if (!lsc_plays(p))
 		{
 			if (t == CS_TEAM_T || t == CS_TEAM_CT)
 			{
@@ -3786,7 +3803,7 @@ public cmd_lsc_jointeam(id)
 {
 	if (!g_Lsc || !g_LscCoop || is_user_bot(id) || g_LscRole[id] == -1)
 		return PLUGIN_CONTINUE
-	if (!lsc_is_person(id))
+	if (!lsc_plays(id))
 	{
 		new arg[4]
 		read_argv(1, arg, charsmax(arg))

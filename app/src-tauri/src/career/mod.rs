@@ -250,6 +250,18 @@ fn fresh_id(root: &std::path::Path) -> String {
 
 /// What the page needs besides the career itself
 fn view(c: &Career, live: Option<Value>) -> Value {
+    // (a change that benched the caller - a story, tryouts, a lineup - is saved with the handover,
+    // save_to: the reply shows it too, the new caller and his line in #clan, not the old caller
+    // until the next reload; STAB-C8)
+    let mended;
+    let c = if role::needs_mend(c) {
+        let mut m = c.clone();
+        role::mend_caller(&mut m);
+        mended = m;
+        &mended
+    } else {
+        c
+    };
     let (live, sim, game, feel_live) = match live {
         Some(v) if v.get("sim").is_some() || v.get("live").is_some() => (v["live"].clone(), v["sim"].clone(), v["game"].clone(), v.get("feel").cloned()),
         other => (other.unwrap_or(Value::Null), Value::Null, Value::Null, None),
@@ -667,7 +679,8 @@ fn leftovers(g: &crate::game::Game) {
 
 /// The rounds that ended in a recording, at their starts (game time)
 fn ended_rounds(name: &str) -> Option<Vec<f32>> {
-    let f = std::fs::File::open(crate::localdata::dir("tools/recordings").join(name)).ok()?;
+    // (only a plain name of ours, really in the recordings folder: a name can come from a career file; STAB-C6)
+    let f = std::fs::File::open(recordings::file_in(&crate::localdata::dir("tools/recordings"), name)?).ok()?;
     let r = crate::tools::replay::parse_recording(std::io::BufReader::new(f)).ok()?;
     Some(r.rounds.iter().filter(|x| x.end.is_some()).map(|x| x.start).collect())
 }
@@ -770,6 +783,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
             }
             let _ = std::fs::remove_file(g.dir.join(format!("maps/{}.knows", knows::FILE)));
         }
+        let this_try = o.clone();
         if o.resumed_at > 0 {
             if let Some(before) = &n.so_far {
                 o = night::merge(before, &o, o.resumed_at);
@@ -778,7 +792,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         // (a night whose clans got mixed across the sides isn't taken as played: it stops at the
         // last good round and goes on from there, never a result built on the wrong teams; N-01)
         if let Some(cut) = o.log.iter().position(|r| r.mixed) {
-            let mut kept = night::cut_at(&o, cut);
+            let mut kept = night::cut_mixed(n.so_far.as_ref().filter(|_| this_try.resumed_at > 0), &this_try, &o, cut);
             // (this try's recording kept with what's kept of it, as a stop's is: N-03)
             if let Some(r) = recording.filter(|_| cut as u32 > o.resumed_at) {
                 kept.parts.push((r, o.resumed_at));
@@ -1583,6 +1597,17 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
         }
         match req.what.as_str() {
             "continue" => {
+                // (a Hardcore clan that has earned its end ends here too, never carried past it; HC-2)
+                match season_end_death(&mut c) {
+                    Ok(true) => {
+                        return match save::save_to(&save::dir(&c.id), &c) {
+                            Ok(()) => ok(view(&c, None)),
+                            Err(e) => err(e),
+                        }
+                    }
+                    Ok(false) => {}
+                    Err(e) => return err(e),
+                }
                 era::go_on_after(&mut c);
                 if let Err(e) = turn_season(&mut c) {
                     return err(e);
@@ -1604,6 +1629,8 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
                 n.extra.insert("women".into(), json!(people::women_share(&c)));
                 let _ = curve::set(&mut n, curve::setting(&c));
                 era::carry_over(&mut n, &c);
+                // (the veteran's photo comes with him: STAB-C1)
+                persona::carry_photos(&mut n, &save::dir(&c.id), &save::dir(&nid));
                 past::write(&mut n);
                 for p in n.players.iter_mut().filter(|p| p.extra.get("veteran").is_none()) {
                     p.extra.remove("g");
@@ -2656,18 +2683,29 @@ fn import_bundle(root: &std::path::Path, path: &std::path::Path, recs: &std::pat
     let (mut c, journal) = save::import(&text, &id)?;
     let file: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).unwrap_or_default();
     let dir = root.join(&id);
-    let written = if bundle::is_zip(path) { bundle::unpack(path, &c, &dir, recs)? } else { vec![] };
+    let mut written = if bundle::is_zip(path) { bundle::unpack(path, &c, &dir, recs)? } else { vec![] };
+    // (the people's photos the file carries, each made again from its bytes: a zip career file, the
+    // plain JSON text of one from before, and a Hardcore transfer all come in here; STAB-C1)
+    written.extend(persona::import_photos(&dir, &mut c, &file["photos"]));
     let undo = |w: &[std::path::PathBuf]| {
         for f in w {
             let _ = std::fs::remove_file(f);
         }
         let _ = std::fs::remove_dir_all(&dir);
     };
-    if let Err(e) = consequences::accept_import(root, &mut c, &file) {
+    let tid = match consequences::accept_import(root, &mut c, &file) {
+        Ok(t) => t,
+        Err(e) => {
+            undo(&written);
+            return Err(e);
+        }
+    };
+    if let Err(e) = save::save_to(&dir, &c) {
         undo(&written);
         return Err(e);
     }
-    if let Err(e) = save::save_to(&dir, &c) {
+    // (the transfer file used only once the career is safely here: STAB-C7)
+    if let Err(e) = consequences::import_done(root, tid.as_deref()) {
         undo(&written);
         return Err(e);
     }
@@ -2701,13 +2739,20 @@ async fn api_import_career(headers: HeaderMap, Json(req): Json<ImportCareerReq>)
         };
         // (Hardcore: only from its transfer file, once on this computer)
         let file: Value = serde_json::from_str(req.text.trim_start_matches('\u{feff}')).unwrap_or_default();
-        if let Err(e) = consequences::accept_import(&save::root(), &mut c, &file) {
-            return err(e);
-        }
+        let tid = match consequences::accept_import(&save::root(), &mut c, &file) {
+            Ok(t) => t,
+            Err(e) => return err(e),
+        };
         let dir = save::dir(&id);
         // (the people's photos the file carries: each made again from its bytes)
         persona::import_photos(&dir, &mut c, &file["photos"]);
         if let Err(e) = save::save_to(&dir, &c) {
+            let _ = std::fs::remove_dir_all(&dir);
+            return err(e);
+        }
+        // (the transfer file used only once the career is safely here: STAB-C7)
+        if let Err(e) = consequences::import_done(&save::root(), tid.as_deref()) {
+            let _ = std::fs::remove_dir_all(&dir);
             return err(e);
         }
         for j in journal {
@@ -3092,33 +3137,15 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
             return err(crate::i18n::Msg::new("career.finaleFirst", "That was the era's last season. See its finale in League first.").en());
         }
         // Hardcore: the clan may die here (last in Open twice, broke all season, the roster walking out)
-        if let Some(how) = consequences::death(&c, &people::wants_out(&c)) {
-            if let Some(s) = c.league.as_ref() {
-                if !s.ended.is_empty() {
-                    if let Some(why) = worlds::holds_season(&c) {
-                        return err(why);
-                    }
+        match season_end_death(&mut c) {
+            Ok(true) => {
+                return match save::save_to(&save::dir(&c.id), &c) {
+                    Ok(()) => ok(view(&c, None)),
+                    Err(e) => err(e),
                 }
             }
-            if c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
-                return err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
-            }
-            // (its match on the hidden server, a regional cup's or the LAN's, stops with it; L-05)
-            yield_league(&mut c);
-            consequences::die(&mut c, how, now());
-            // (and into the Hall of Fame with the legacies)
-            if let Some(mut d) = consequences::dead(&c) {
-                d["clan"] = json!(c.clan.name);
-                d["tag"] = json!(c.clan.tag);
-                d["career"] = json!(c.id);
-                d["custom"] = json!(budget::custom_world(&c));
-                era::add_to_hall(&save::root(), &d);
-            }
-            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "died", "how": how, "season": c.season, "year": c.year}));
-            return match save::save_to(&save::dir(&c.id), &c) {
-                Ok(()) => ok(view(&c, None)),
-                Err(e) => err(e),
-            };
+            Ok(false) => {}
+            Err(e) => return err(e),
         }
         if let Err(e) = turn_season(&mut c) {
             return err(e);
@@ -3129,6 +3156,36 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         }
     })
     .await
+}
+
+/// Hardcore, as the season turns: the clan dies here when it has earned it (last in Open twice, broke
+/// all season, the roster walking out), into the Hall of Fame. Whether it died (the caller saves it);
+/// an error when the season can't turn yet. Both ways on: Next season and the era finale's Continue (HC-2)
+fn season_end_death(c: &mut Career) -> Result<bool, String> {
+    let Some(how) = consequences::death(c, &people::wants_out(c)) else { return Ok(false) };
+    if let Some(s) = c.league.as_ref() {
+        if !s.ended.is_empty() {
+            if let Some(why) = worlds::holds_season(c) {
+                return Err(why);
+            }
+        }
+    }
+    if c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
+        return Err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
+    }
+    // (its match on the hidden server, a regional cup's or the LAN's, stops with it; L-05)
+    yield_league(c);
+    consequences::die(c, how, now());
+    // (and into the Hall of Fame with the legacies)
+    if let Some(mut d) = consequences::dead(c) {
+        d["clan"] = json!(c.clan.name);
+        d["tag"] = json!(c.clan.tag);
+        d["career"] = json!(c.id);
+        d["custom"] = json!(budget::custom_world(c));
+        era::add_to_hall(&save::root(), &d);
+    }
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "died", "how": how, "season": c.season, "year": c.year}));
+    Ok(true)
 }
 
 /// The season turns: the ladder, then the off-season (those who want out leave; tryouts open when
@@ -3145,6 +3202,9 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     // (a clan you took over judges the season against what it expected: takeover.rs)
     let before = c.clone();
     takeover::judge(c);
+    // (who wants out, judged on the season that ended: the new league's table is 0-0, and Hardcore's
+    // "keeps losing" would no longer count, HC-1; api_next_season's death check reads the same)
+    let going = people::wants_out(c);
     if let Err(e) = ladder::next_season(c, &|m| map_for(&game, m)) {
         *c = before;
         return Err(e);
@@ -3153,7 +3213,7 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     // (a new year: older, some retire, the maps change: era.rs)
     let retired = if c.season == "spring" { era::new_year(c) } else { vec![] };
     people::assign_genders(c);
-    let gone = people::leave(c);
+    let gone = people::leave(c, &going);
     // (a clan that took in players you kicked lets its extras go: an older save's too, S-04)
     let others: Vec<String> = c.others.iter().map(|o| o.id.clone()).collect();
     for o in others {
@@ -4526,6 +4586,9 @@ mod localrun;
 mod logic_tests;
 #[cfg(test)]
 mod nights_tests;
+// The Career stability review's findings (STAB-career.md), each as a regression test
+#[cfg(test)]
+mod stab_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
