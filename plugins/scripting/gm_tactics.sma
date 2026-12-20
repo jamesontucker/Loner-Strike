@@ -332,17 +332,13 @@ public tactics_said(id, const said[])
 		// (a suggestion still waiting for a dead caller is over: this call is the side's now)
 		g_PendId[team] = 0
 		client_print(id, print_chat, "%L", id, equal(res, "next") ? "TAC_NEXT" : "TAC_RUNNING", text)
-		// (over the caller's head: it wins, and he remembers)
-		if (caller)
+		// (over the caller's head: it wins, and he remembers; over a dead caller's too, and he still answers -
+		// caller_says puts a dead caller's answer in a living person's own chat, N-06)
+		new boss = caller ? caller : career_caller_down(id, team)
+		if (boss)
 		{
 			g_Overruled++
-			caller_says(caller, id, team, "fine. your call")
-			career_count()
-		}
-		// (a call over a dead caller's head counts as an overrule too)
-		else if (career_caller_down(id, team))
-		{
-			g_Overruled++
+			caller_says(boss, id, team, "fine. your call")
 			career_count()
 		}
 		return 1
@@ -420,7 +416,9 @@ watch_side(id)
 	return callfunc_end()
 }
 
-// The bot caller on the person's side tonight (bot_ls_caller names him), alive; 0 none
+// The bot caller on the person's side tonight (bot_ls_caller names him), alive; 0 none. A dead one is
+// career_caller_down's: a suggestion to him waits for the next round (g_PendId, TAC_CALLER_DOWN), and an
+// overrule over his head still gets his answer (N-06)
 career_caller(id, team)
 {
 	if (!get_cvar_pointer("bot_ls_caller") || !is_user_connected(id) || is_user_bot(id))
@@ -429,11 +427,9 @@ career_caller(id, team)
 	get_cvar_string("bot_ls_caller", want, charsmax(want))
 	if (!want[0])
 		return 0
-	// (dead too, or between rounds: a suggestion then is for the next round, and he still answers;
-	// N-06: it was dropped without a word while he was dead)
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (!is_user_connected(p) || !is_user_bot(p) || get_user_team(p) != team)
+		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || get_user_team(p) != team)
 			continue
 		get_user_name(p, name, charsmax(name))
 		if (equali(name, want))
