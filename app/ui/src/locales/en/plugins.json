@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "This document couldn't be loaded.",
   "fileReadSaveCopy": "This file is read only: Save a copy to My plugins first, then try that",
   "tryGameSeeRun": "Try {{name}} in your game to see it run here. Older lines about it show too.",
-  "tryMyGame": "Try it in my game",
   "typeName": "Type a name.",
   "useLettersNumbers": "Use letters, numbers, - and _.",
   "useLettersNumbersName": "Use only letters, numbers, - and _ in the name (no spaces).",
@@ -178,9 +177,8 @@
     "game": "Game's plugins",
     "include": "Include files"
   },
-  "barInfo": "Saving keeps the version before (History). Compile checks it; Try it in my game puts it in your game and restarts the map. {{save}} saves, {{compile}} compiles.",
+  "barInfo": "Saving keeps the version before (History). Compile checks it; Playtest puts it in your game and restarts the map. {{save}} saves, {{compile}} compiles.",
   "noHistory": "No earlier versions yet: they're kept from the first time the file is saved here.",
-  "communityShareNote": "Community doesn't take plugins. To share one, post its .sma on GameBanana or AlliedModders yourself ({{show}} under More). To share a mode here, make it in the <studio>Game Mode Studio</studio>.",
   "wholePlugin": "whole plugin",
   "fromTemplate": "from a template",
   "guideWhat": {
@@ -257,5 +255,8 @@
     "definedOnLine": "Defined on line {{line}} of this file."
   },
   "draftFiles_one": "{{count}} plugin file",
-  "draftFiles_other": "{{count}} plugin files"
+  "draftFiles_other": "{{count}} plugin files",
+  "publishNo": "Community doesn't take plugins: nothing that runs code is shared there. Post the .sma on GameBanana or AlliedModders yourself (Show in… under More), or make the mode in Game Mode Studio to publish it.",
+  "sendNo": "Plugins don't go to servers from here: Export… makes the file to put on one yourself.",
+  "exportMenuNote": "A file with the plugin, to send to someone or put on a server"
 }

@@ -681,8 +681,8 @@
         },
         {
           "id": "try-with-bots",
-          "name": "Try it with bots",
-          "what": "Compiles the map into the game, teaches the bots when the layout changed, and lets bots play quick rounds on a hidden server. Then a heat map in the views shows the routes they used, where they fought and died and where they got stuck, with each side's wins and hot spots you can fly to. An edit marks the result out of date.",
+          "name": "Quick bot test",
+          "what": "Compiles the map into the game, teaches the bots when the layout changed, and lets bots play quick rounds on a hidden server in the mode you pick (the map's Made for modes first). Then a heat map in the views shows the routes they used, where they fought and died and where they got stuck, with each side's wins and hot spots you can fly to, and a link to the run's full report in the Map simulator. An edit marks the result out of date.",
           "commands": ["map.tryWithBots", "panel.bots"]
         },
         {

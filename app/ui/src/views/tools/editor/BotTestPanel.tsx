@@ -1,4 +1,5 @@
-// The map editor's "Try it with bots" panel (tools/editor/bottest.rs): one button compiles the map,
+// The map editor's "Quick bot test" panel (tools/editor/bottest.rs; "Try it with bots" before 2.0's
+// UX pass, P8): one button compiles the map,
 // teaches bots its layout when it changed and lets them play a few quick rounds on a hidden
 // server; the views then show where they went (by team), died, fought and got stuck
 // (InsightsOverlay.tsx). Layers switch on and off here, the rounds and each side's wins are
@@ -12,6 +13,10 @@ import { fmtNumber, serverText, tr } from "../../../i18n";
 import { useEditor } from "./store";
 import { showPanel } from "./dockState";
 import { openDocId } from "./anotherMap";
+import { getModes, type Mode } from "./compileApi";
+import { madeForOf } from "./kits";
+import { modeName } from "../../../gameText";
+import { useNav } from "../../../store";
 import { cancelBots, CT_COLOR, getBots, startBots, T_COLOR, useInsights, type BotStep, type HeatLayer, type Hotspot } from "./insightsApi";
 import "./insights.css";
 
@@ -60,6 +65,15 @@ export function BotTestPanel() {
   const docId = useEditor((s) => s.doc?.docId);
   const [minutes, setMinutes] = useState<number | null>(null);
   const [bots, setBots] = useState<number | null>(null);
+  // P8: which mode the bots play: the map's "Made for" modes first (the run's own default too)
+  const [mode, setMode] = useState<string | null>(null);
+  const [modes, setModes] = useState<Mode[]>([]);
+  useEffect(() => {
+    void getModes().then((r) => r.modes?.length && setModes([...r.modes].sort((a, b) => modeName(a).localeCompare(modeName(b)))));
+  }, []);
+  const madeKey = useEditor((s) => madeForOf(s.doc?.world).map((m) => m.id).join(" "));
+  const made = madeKey ? madeKey.split(" ").filter((m) => modes.some((x) => x.id === m)) : [];
+  const pickedMode = mode ?? made[0] ?? (modes.some((m) => m.id === "classic") ? "classic" : modes[0]?.id ?? "");
   const [starting, setStarting] = useState(false);
   const [stopping, setStopping] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -91,7 +105,7 @@ export function BotTestPanel() {
     setError(null);
     setStarting(true);
     const doc = openDocId();
-    const r = await startBots({ minutes: minutes ?? st?.minutes, bots: bots ?? st?.bots });
+    const r = await startBots({ minutes: minutes ?? st?.minutes, bots: bots ?? st?.bots, mode: pickedMode || undefined });
     if (r.error) setError(serverText(r));
     else {
       const s = await getBots();
@@ -185,6 +199,13 @@ export function BotTestPanel() {
             {tx("madeFrom", { minutes: res.minutes, bots: res.bots || res.botsAsked, mode: res.modeName || res.mode, kills: fmtNumber(res.tKills + res.ctKills) })}
           </p>
           {res.endedEarly && <p className="small-note tools-warn">{tx("endedEarly", { why: res.endedEarly })}</p>}
+          {res.reportId && (
+            <p className="small-note">
+              <button type="button" className="link inline" title={tx("fullReportTitle")} onClick={() => useNav.getState().go("tools", `health:report:${res.reportId}`)}>
+                {tx("fullReport")}
+              </button>
+            </p>
+          )}
 
           <div className="ins-row ins-layers-head">
             <strong>{tx("onTheMap")}</strong>
@@ -257,6 +278,21 @@ export function BotTestPanel() {
                 ))}
               </select>
             </label>
+            {modes.length > 0 && (
+              <label className="tools-field ins-small">
+                <span>{tx("mode")}</span>
+                <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label={tx("mode")}>
+                  {made.length > 0 && (
+                    <optgroup label={tx("modeMadeFor")}>
+                      {made.map((id) => <option key={id} value={id}>{modeName(modes.find((m) => m.id === id)!)}</option>)}
+                    </optgroup>
+                  )}
+                  <optgroup label={made.length ? tx("modeOthers") : tx("mode")}>
+                    {modes.filter((m) => !made.includes(m.id)).map((m) => <option key={m.id} value={m.id}>{modeName(m)}</option>)}
+                  </optgroup>
+                </select>
+              </label>
+            )}
             <label className="tools-field ins-small">
               <span>{tx("howMany")}</span>
               <select value={nbots} onChange={(e) => setBots(Number(e.target.value))} aria-label={tx("howMany")}>

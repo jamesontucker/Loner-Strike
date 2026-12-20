@@ -1573,7 +1573,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     Ok(true)
 }
 
-/// The starting points "New from…" offers (docs/CLASSES.md: scout, tank, medic, jumper).
+/// The starting points "New from…" offers (docs/CLASSES.md: scout, tank, medic, jumper; 2.0: crawler, a zombie).
 pub fn templates() -> Vec<Class> {
     let mk = |name: &str, display: &str, desc: &str, f: &dyn Fn(&mut Class)| {
         let mut c = defaults(name);
@@ -1620,6 +1620,17 @@ pub fn templates() -> Vec<Class> {
                 ("ability1", "jetpack force=350 time=2"), ("ability1_name", "Jetpack"), ("ability1_key", "jump_air"), ("ability1_cd", "8"), ("ability1_bot", "move"),
                 ("ability1_fx", "trail color=255,160,60 size=4 life=0.5"),
                 ("ability2", "wall_climb speed=200"), ("ability2_name", "Wall climb"), ("ability2_key", "passive"), ("ability2_cd", "0"), ("ability2_bot", "move"),
+            ] {
+                c.set(k, v);
+            }
+        }),
+        // 2.0 (UX audit C): a zombie to start from, for Zombie Plague, ZP Advanced and Zombie Escape
+        // (side = zombie: gm_lsczp makes it a ZP zombie class; ZP uses its health, speed, gravity and knockback)
+        mk("crawler", "Crawler", "A zombie: tough, quick, and leaps at people.", &|c| {
+            for (k, v) in [
+                ("side", "zombie"), ("health", "1800"), ("speed", "1.1"), ("gravity", "0.8"), ("knockback", "1.2"), ("weapons", "knife"), ("bot", "assault"),
+                ("ability1", "dash force=650 up=260"), ("ability1_name", "Leap"), ("ability1_key", "flashlight"), ("ability1_cd", "7"), ("ability1_bot", "fight"),
+                ("ability1_fx", "trail color=120,200,60 size=5 life=0.6"),
             ] {
                 c.set(k, v);
             }
@@ -2162,9 +2173,13 @@ mod tests {
     #[test]
     fn templates_check_clean_and_survive_the_file() {
         let all = templates();
-        for n in ["scout", "tank", "medic", "jumper"] {
+        for n in ["scout", "tank", "medic", "jumper", "crawler"] {
             assert!(all.iter().any(|c| c.name == n), "{n}");
         }
+        // (the zombie modes' starter: a zombie, with its leap)
+        let crawler = all.iter().find(|c| c.name == "crawler").unwrap();
+        assert_eq!(crawler.side, "zombie");
+        assert!(crawler.health > 1000.0 && crawler.abilities[0].behaviors.starts_with("dash"), "{crawler:?}");
         let errors: Vec<Problem> = check(&all, &[]).into_iter().filter(|p| p.error).collect();
         assert!(errors.is_empty(), "{errors:?}");
         let back = parse(&write("", &all));

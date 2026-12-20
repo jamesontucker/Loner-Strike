@@ -640,8 +640,6 @@
     "onSome_one": "On in {{count}} mode",
     "onSome_other": "On in {{count}} modes",
     "turnOn": "Add to modes…",
-    "try": "Try it in game",
-    "play": "Start a game",
     "previewFailed": "The preview can't show this right now. Your changes are safe.",
     "tryAgain": "Try again",
     "playFile": "Play {{file}}",
@@ -654,7 +652,8 @@
     "off": "Off",
     "offLine": "Not in any mode yet. Players can't use it until you add it.",
     "savedOff": "{{name}} is saved, but it's not in any mode yet.",
-    "playHint": "Play with it in the game"
+    "playHint": "Play with it in the game",
+    "useNow": "Use it without restarting"
   },
   "drafts": {
     "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",
@@ -698,5 +697,28 @@
     "saved": "Saved as",
     "showFolder": "Show in folder",
     "close": "Close"
+  },
+  "studio": {
+    "publish": "Publish…",
+    "publishTitle": "Check it and share it in Community (GameBanana).",
+    "send": "Send to servers…",
+    "sendTitle": "Put it on your servers.",
+    "noServerFile": "This is a server's copy: open the one on this computer to publish or send it.",
+    "pickFirst": "Pick or make one first.",
+    "builtIn": "It came with the app: make your own copy (Duplicate) to publish it.",
+    "pictureCard": "Picture card",
+    "fromCommunity": "It came from Community: Remix it to make your own copy, then publish that.",
+    "placedOnMap": "It's placed on a map: publish the map, or Duplicate it into a type of your own.",
+    "savesFirst": "Saves first."
+  },
+  "zp": {
+    "classZombie": "In {{modes}} it's a zombie class: players pick it in ZP's zombie class menu (say /zpmenu) and play it once they're infected.",
+    "classHuman5": "In {{modes}} humans pick it in ZP's human class menu (say /zpmenu).",
+    "classHuman4": "In {{modes}} humans pick it from the /class menu; ZP picks the zombies' classes.",
+    "weapon": "In {{modes}} it's a ZP extra item: humans buy it with ammo packs (say /zpmenu, then Extra items).",
+    "startingClass": "Starting the game. Pick it in ZP's menu: say /zpmenu.",
+    "startingWeapon": "Starting the game. Buy it as a ZP extra item: say /zpmenu.",
+    "inSaved": "{{name}} is in. It loads with the next map. {{how}}",
+    "sideShown": "It's in a zombie mode: set whether humans, zombies or both can be it."
   }
 }

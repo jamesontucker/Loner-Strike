@@ -28,6 +28,7 @@ import { dropToFloor } from "./dropToFloor";
 import { parityCommands } from "./ParityPanels"; // 2.0 (editor parity)
 import { extrasCommands } from "./extrasCommands"; // 2.0 (editor extras)
 import { serverText, tr } from "../../../i18n";
+import { getJson } from "../../../api";
 
 // 1.0.1: Brush (Hammer's Tools menu) holds what shapes brushes, so Edit fits a short window
 export type Menu = "File" | "Edit" | "Brush" | "View" | "Select" | "Tools" | "Map" | "Help";
@@ -100,7 +101,28 @@ export async function publishMap() {
   if (!d) return;
   const over = await budgetWarnings();
   if (over.length && !(await askHooks.ask(tr("editor:commands.nearTheEnginesLimitsPlayers", { over: over.join("; ") }), tr("editor:commands.publishAnyway")))) return;
-  useNav.getState().go("tools", `community:publish:${projectMapNameOf(d)}`);
+  const map = projectMapNameOf(d);
+  // 2.0 (UX audit C): Publish packs the compiled map from the game, so a map that isn't there yet
+  // is compiled into the game first (the Compile panel does it, then opens Publish)
+  if (!(await inTheGame(map))) {
+    if (!(await askHooks.ask(tr("editor:commands.publishNeedsTheGame", { map }), tr("editor:commands.compileAndPublish")))) return;
+    openTab("compile");
+    const p = useP5.getState();
+    p.set({ publishAsked: p.publishAsked + 1 });
+    return;
+  }
+  useNav.getState().go("tools", `community:publish:${map}`);
+}
+
+/** Whether the game's maps folder has this map (the app's map list). */
+async function inTheGame(map: string): Promise<boolean> {
+  try {
+    const maps = await getJson<{ name: string }[]>("/api/maps");
+    return Array.isArray(maps) && maps.some((m) => m.name.toLowerCase() === map.toLowerCase());
+  } catch {
+    // (the list didn't answer: Publish itself says what's wrong)
+    return true;
+  }
 }
 
 /** Playtest from anywhere (F5, Map > Playtest, the editor bar): the Compile panel opens and starts it. */

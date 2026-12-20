@@ -55,7 +55,7 @@
   "now": "Just now",
   "keepCameraPlayerOrbit": "Keep the camera on this player (Orbit view)",
   "killed": "{{killer}} killed {{victim}}",
-  "knowledgeBuiltDifferentNav": "Knowledge was built for a different nav. Play the map again with bots to rebuild it.",
+  "knowledgeBuiltDifferentNav": "Knowledge was built for a different nav. It's worked out again whenever the map runs with bots.",
   "layers": "Layers",
   "leads": "Leads to",
   "locksAll": "Locks (all of)",
@@ -216,5 +216,6 @@
     "south": "South",
     "west": "West"
   },
-  "playAll": "Play all"
+  "playAll": "Play all",
+  "knowledgeHow": "Bots work out their map knowledge (sightlines, cover, angles) from the nav whenever the map runs with bots: in your game, on a server or in the Map simulator. It takes a few minutes and is saved as they go."
 }

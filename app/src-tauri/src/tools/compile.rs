@@ -1805,6 +1805,11 @@ struct StartReq {
     /// put the map in the game's maps folder when it compiles
     #[serde(default)]
     install: bool,
+    /// 2.0 (UX audit C): a plain Compile puts the map in the game too, when it can, so Publish and
+    /// Play find it; when it can't (one of the game's own map names, a Community map's, a model or
+    /// sound that isn't on this computer) it still compiles and says why it's not in the game
+    #[serde(default, alias = "installIfCan")]
+    install_if_can: bool,
     /// let the compiler use every core (faster; the computer may lag)
     #[serde(default, alias = "allCores")]
     all_cores: bool,
@@ -1816,6 +1821,25 @@ struct StartReq {
 
 fn normal() -> Preset {
     Preset::Normal
+}
+
+/// The game's maps folder for a compiled map called `name`, or why it can't go there: one of the
+/// game's own maps, a Community map's name, or (under test) the real game.
+fn game_maps_for(game_dir: &Path, name: &str) -> Result<PathBuf, String> {
+    if crate::maps::is_stock_file(&format!("maps/{name}.bsp")) {
+        return Err(format!("{name} is one of the game's own maps. Give your map another name."));
+    }
+    if let Some(why) = community_refusal(&super::communitylib::lib_dir(), name) {
+        return Err(why);
+    }
+    // P5: under test (the dev server the browser tests use), never into the real game
+    super::studio::guard_real_game(game_dir)?;
+    Ok(game_dir.join("maps"))
+}
+
+/// 2.0 (UX audit C): the warning a plain compile gives when the map couldn't go into the game.
+fn not_in_game_note(why: &str) -> String {
+    crate::i18n::Msg::new("tools.compile.notPutInGame", "Compiled, but not put in your game: {{why}}").arg("why", why).en()
 }
 
 /// Everything a compile needs, worked out before its thread starts.
@@ -1836,6 +1860,8 @@ struct Plan {
     assets: Option<super::editor::assets::ForPlaytest>,
     /// 2.0 (editor parity): the compile profile's stages and switches (None: the preset's)
     recipe: Option<super::compileprofiles::Recipe>,
+    /// 2.0 (UX audit C): why a plain compile couldn't put the map in the game (its answer's notInGame)
+    not_in_game: Option<String>,
 }
 
 fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
@@ -1844,6 +1870,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     let game = st.local_game().ok_or(NO_GAME)?;
     let client = crate::servers::client(st).ok_or(NO_GAME)?;
     // P5: Playtest: a missing model/sprite/sound stops the game loading the map, so say so first
+    let soft = req.install_if_can && !req.install;
     let assets = if req.install { Some(super::editor::assets::for_playtest(st)?) } else { None };
     let install_from = install_dir();
     if !is_installed(&install_from) {
@@ -1875,18 +1902,21 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     if let Some(n) = super::editor::assets::compile_note(st) {
         warnings.push(Problem { level: "warning".into(), kind: "other".into(), message: n, ..Default::default() });
     }
-    let maps = if req.install {
-        if crate::maps::is_stock_file(&format!("maps/{name}.bsp")) {
-            return Err(format!("{name} is one of the game's own maps. Give your map another name."));
+    let mut not_in_game: Option<String> = None;
+    let (maps, assets) = if req.install {
+        (Some(game_maps_for(&game.dir, &name)?), assets)
+    } else if soft {
+        // (a compile that can't go into the game still compiles: the reason is a warning)
+        match game_maps_for(&game.dir, &name).and_then(|m| super::editor::assets::for_playtest(st).map(|a| (m, a))) {
+            Ok((m, a)) => (Some(m), Some(a)),
+            Err(why) => {
+                warnings.push(Problem { level: "warning".into(), kind: "other".into(), message: not_in_game_note(&why), ..Default::default() });
+                not_in_game = Some(why);
+                (None, None)
+            }
         }
-        if let Some(why) = community_refusal(&super::communitylib::lib_dir(), &name) {
-            return Err(why);
-        }
-        // P5: under test (the dev server the browser tests use), never into the real game
-        super::studio::guard_real_game(&game.dir)?;
-        Some(game.dir.join("maps"))
     } else {
-        None
+        (None, assets)
     };
     let mut layout = layout_for(&client, &install_from, false)?;
     layout.threads = Some(compile_threads(cores(), req.all_cores));
@@ -1900,7 +1930,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     let wad_dirs = crate::goldsrc::wad::search_dirs(&game.hl, game.is_czero());
     let folder = super::editor::open_document_folder();
     let preset = recipe.as_ref().map_or(req.preset, |r| r.base);
-    Ok(Plan { layout, install_from, name, preset, doc, wad_dirs, maps, warnings, folder, assets, recipe })
+    Ok(Plan { layout, install_from, name, preset, doc, wad_dirs, maps, warnings, folder, assets, recipe, not_in_game })
 }
 
 /// Runs one stage, streaming its output into the job; Ok(its whole output) when it exits
@@ -2148,7 +2178,7 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
         let _ = std::fs::remove_file(base.with_extension(ext));
     }
     let size = std::fs::metadata(&bsp).map(|m| m.len()).unwrap_or(0);
-    let mut result = json!({"map": p.name, "bsp": bsp.to_string_lossy(), "bytes": size, "preset": p.preset, "profile": recipe.label, "installed": false});
+    let mut result = json!({"map": p.name, "bsp": bsp.to_string_lossy(), "bytes": size, "preset": p.preset, "profile": recipe.label, "installed": false, "notInGame": p.not_in_game});
     if let Some(maps) = &p.maps {
         with_job(|j| {
             j.stage = "install".into();
@@ -2253,7 +2283,7 @@ fn status(st: &Shared) -> Value {
 
 /// A fast compile of the open map into the game, as Playtest's (its answer: {job, map}, or {error}).
 pub(crate) fn start_for_bots(st: &Shared) -> Result<Value, String> {
-    let req = StartReq { preset: Preset::Fast, name: None, cordon: None, cordons: Vec::new(), cordon_options: CordonOptions::default(), install: true, all_cores: false, profile: None };
+    let req = StartReq { preset: Preset::Fast, name: None, cordon: None, cordons: Vec::new(), cordon_options: CordonOptions::default(), install: true, install_if_can: false, all_cores: false, profile: None };
     start_compile(st, req)
 }
 
@@ -3175,6 +3205,26 @@ mod tests {
     }
 
     #[test]
+    fn a_plain_compile_goes_into_the_game_when_it_can() {
+        // (2.0, UX audit C: Compile puts the map in the game, as Playtest does, unless it can't)
+        let dir = std::env::temp_dir().join(format!("ls-compile-ifcan-{}", std::process::id()));
+        let game = dir.join("cstrike");
+        std::fs::create_dir_all(game.join("maps")).unwrap();
+        assert_eq!(game_maps_for(&game, "aim_duel").unwrap(), game.join("maps"));
+        // one of the game's own maps: not into the game, and the reason says so
+        let why = game_maps_for(&game, "de_dust2").unwrap_err();
+        assert!(why.contains("de_dust2") && why.contains("game's own maps"), "{why}");
+        let note = not_in_game_note(&why);
+        assert!(note.starts_with("Compiled, but not put in your game: ") && note.contains("de_dust2"), "{note}");
+        // the request: installIfCan from the panel, off unless asked
+        let r: StartReq = serde_json::from_value(json!({"preset": "normal", "installIfCan": true})).unwrap();
+        assert!(r.install_if_can && !r.install);
+        let r: StartReq = serde_json::from_value(json!({"preset": "normal"})).unwrap();
+        assert!(!r.install_if_can);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn installing_into_the_game() {
         let dir = std::env::temp_dir().join(format!("ls-compile-install-{}", std::process::id()));
         let maps = dir.join("cstrike/maps");
@@ -3309,7 +3359,7 @@ mod tests {
         layout.work = layout.work.join(format!("test-remix-{}", std::process::id()));
         layout.threads = Some(compile_threads(cores(), false));
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
-        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_remix_test".into(), preset: Preset::Fast, doc: opened, wad_dirs: dirs, maps: None, warnings: vec![], folder: path.parent().map(Path::to_path_buf), assets: None, recipe: None };
+        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_remix_test".into(), preset: Preset::Fast, doc: opened, wad_dirs: dirs, maps: None, warnings: vec![], folder: path.parent().map(Path::to_path_buf), assets: None, recipe: None, not_in_game: None };
         begin("compile", "test").unwrap();
         let r = run_compile(p);
         let problems = with_job(|j| j.problems.clone()).unwrap();
@@ -3343,7 +3393,7 @@ mod tests {
         layout.threads = Some(4);
         let doc = crate::editor::checks::logic::stock_test_map();
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
-        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "stk_test".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None };
+        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "stk_test".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None, not_in_game: None };
         begin("compile", "test").unwrap();
         let r = run_compile(p);
         let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
@@ -3384,7 +3434,7 @@ mod tests {
         layout.threads = Some(compile_threads(cores(), false));
         let doc = super::super::editor::starter_map();
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
-        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_test_room".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None };
+        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_test_room".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None, not_in_game: None };
         begin("compile", "test").unwrap();
         let r = run_compile(p);
         let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
@@ -3427,7 +3477,7 @@ mod tests {
             let rep = crate::editor::checks::ramps::report(&doc);
             info["check"] = serde_json::to_value(&rep).unwrap();
             let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
-            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None };
+            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None, not_in_game: None };
             begin("compile", "test").unwrap();
             let r = run_compile(p);
             let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
@@ -3469,7 +3519,7 @@ mod tests {
         layout.threads = Some(2);
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
         let run = |name: &str, doc: MapDocument, r: Option<super::super::compileprofiles::Recipe>| -> (PathBuf, String) {
-            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Normal, doc, wad_dirs: dirs.clone(), maps: None, warnings: vec![], folder: None, assets: None, recipe: r };
+            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Normal, doc, wad_dirs: dirs.clone(), maps: None, warnings: vec![], folder: None, assets: None, recipe: r, not_in_game: None };
             begin("compile", "test").unwrap();
             let res = run_compile(p);
             let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
@@ -3638,7 +3688,7 @@ mod tests {
         layout.threads = Some(1);
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
         let run = |name: &str, doc: MapDocument, r: super::super::compileprofiles::Recipe| -> (PathBuf, String) {
-            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Normal, doc, wad_dirs: dirs.clone(), maps: None, warnings: vec![], folder: None, assets: None, recipe: Some(r) };
+            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Normal, doc, wad_dirs: dirs.clone(), maps: None, warnings: vec![], folder: None, assets: None, recipe: Some(r), not_in_game: None };
             begin("compile", "test").unwrap();
             let res = run_compile(p);
             let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();

@@ -201,7 +201,7 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await expect(page.locator(".ws-offers tr")).toHaveCount(1);
   await expect(page.getByText("can't list new weapons. (once you save)")).toBeVisible();
   // what saves first says so
-  await expect(page.getByRole("button", { name: "Save and send to servers…" })).toBeVisible();
+  await expect(page.locator(".tl-actionbar").getByRole("button", { name: "Send to servers…" })).toHaveAttribute("title", /Saves first\./);
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => sent.weaponModes[sent.weaponModes.length - 1]).toMatchObject({ mode: "mymode", offers: [{ weapon: "medkit", give: "buy" }] });
 });
@@ -234,6 +234,6 @@ test("a weapon's Playtest: in your hands at once, or a restart once it's been ch
   await page.locator('[data-section="look"]').getByRole("textbox").fill("Other");
   await testInPlay(page).click();
   await expect(page.getByRole("button", { name: "Restart the game" })).toBeVisible();
-  await page.getByRole("button", { name: "Get it without restarting" }).click();
+  await page.getByRole("button", { name: "Use it without restarting" }).click();
   await expect.poll(() => given.length).toBe(2);
 });

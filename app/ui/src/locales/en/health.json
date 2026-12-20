@@ -123,7 +123,7 @@
   "tryingMoveWalkingKeys": "Trying to move (walking keys held) but staying within a few steps of one spot for 8 seconds or more, with no enemy in sight. Holding an angle, camping, planting and defusing don't count.",
   "usesHiddenCopyServer": "Uses a hidden copy of your server “{{name}}”.",
   "watchReplay": "Watch in Replay",
-  "botsLearnedAboutMaps": "What the bots learned about the map's cover and angles. 'Didn't fit' means the saved file is for a different version of the map or nav.",
+  "botsLearnedAboutMaps": "What the bots learned about the map's cover and angles. Bots work out their map knowledge (sightlines, cover, angles) from the nav whenever the map runs with bots: in your game, on a server or in the Map simulator. It takes a few minutes and is saved as they go. 'Didn't fit' means the saved file is for a different version of the map or nav.",
   "botsFell": "Where bots fell",
   "botsGotStuck": "Where bots got stuck",
   "botsWent": "Where bots went",

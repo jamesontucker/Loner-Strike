@@ -44,3 +44,17 @@ export const writeRes = (map: string) => post<{ ok?: boolean; message?: string; 
 export const copyFiles = (map: string, files: string[]) => post<{ ok?: boolean; message?: string; copied?: string[] }>(`${base(map)}/copy`, { files });
 export const learnMap = (map: string, relearn: boolean) => post<{ ok?: boolean; job?: string }>("/api/navs/learn", { maps: [map], relearn });
 export const learnResult = () => getJson<{ result?: { message?: string } | null }>("/api/navs/learn").catch(() => null);
+
+/** 2.0 (P5): what bots have for a map, row by row (tools/doctor.rs bot_readiness): the "Ready for
+ *  bots" checklist on the Map doctor's report and Library › Maps' sheet. */
+export type BotReadiness = {
+  map: string;
+  nav: { ok: boolean; areas?: number | null; problem: "missing" | "unreadable" | "otherMap" | null };
+  places: number;
+  knowledge: "none" | "partial" | "done" | "otherNav" | "unreadable";
+  radar: boolean;
+  tactics: number;
+  sim: { when: number; verdict: string; mode: string } | null;
+  error?: string;
+};
+export const botReadiness = (map: string): Promise<BotReadiness> => get<BotReadiness>(`${base(map)}/bots`);

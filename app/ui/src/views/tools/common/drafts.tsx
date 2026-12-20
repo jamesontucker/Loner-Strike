@@ -11,7 +11,7 @@ import { post, tryGet } from "./api";
 
 const tx = (k: string, v?: Vars) => tr(`drafts.${k}`, v, "toolsCommon");
 
-export type DraftTool = "studio" | "plugins" | "creatures" | "waves" | "weapons" | "weapon-modes" | "classes" | "class-modes" | "tactics";
+export type DraftTool = "studio" | "plugins" | "creatures" | "waves" | "weapons" | "weapon-modes" | "classes" | "class-modes" | "tactics" | "skins";
 /** The words of this part, for the pages' own drafts. */
 export const draftText = tx;
 export type Draft<T> = { found: boolean; id?: string; name?: string; time?: number; data?: T };

@@ -7,7 +7,7 @@ import { StudioPlayAction } from "../../../stores/studioPlay";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePoll } from "../../../api";
-import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { useDirty, useSaveOnQuit } from "../../../store";
 import { gameTitle } from "../../../games";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts"; // 1.2
 import { useToolArg } from "../../../stores/tools";
@@ -51,7 +51,6 @@ export default function PluginStudio(_: ToolProps) {
   const toast = useToast();
   const confirm = useConfirm();
   const askText = useAskText();
-  const go = useNav((s) => s.go);
   const [io, setIo] = useState<"export" | "import" | null>(null);
   const arg = useToolArg();
   const ov = useQuery({ queryKey: ["tools", "plugins"], queryFn: overview, retry: false });
@@ -660,8 +659,9 @@ export default function PluginStudio(_: ToolProps) {
         }}
       />
       <ActionBar
+        saveKey
         dirty={!!key && dirty.has(key)}
-        working={busy ? WORKING()[busy] : null}
+        working={busy ? WORKING()[busy] : io === "export" ? tx("exporting") : io === "import" ? tx("importing") : null}
         where={open ? tx("fileIn", { folder: open.folder === "mine" ? tx("folder.mine") : open.folder === "game" ? tx("folder.game") : tx("folder.include"), name: open.name }) : undefined}
         info={tx("barInfo", keyVars())}
         status={open?.readOnly ? <span className="tl-ab-state">{tx("read")}</span> : !open ? <span className="tl-ab-state">{tx("noFileOpen")}</span> : undefined}
@@ -670,6 +670,8 @@ export default function PluginStudio(_: ToolProps) {
           { label: tx("compile"), busyLabel: WORKING().compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkCompilerCtrlEnter", keyVars()) : data.compilerProblem ?? undefined },
           { label: tx("take"), busyLabel: WORKING().stop, onClick: stop, hidden: !isTrying },
         ]}
+        publish={{ disabled: true, title: tx("publishNo"), onClick: () => undefined }}
+        send={{ disabled: true, title: tx("sendNo"), onClick: () => undefined }}
         more={moreActions({
           open,
           busy: !!busy,
@@ -682,20 +684,13 @@ export default function PluginStudio(_: ToolProps) {
             if (!open) return;
             void revealFile(open.folder, open.name).then((r) => r.error && toast(serverText(r), true));
           },
+          // (2.0: Export… and Import… in More, where every studio has them)
+          exportNow: () => void exportNow(),
+          importNow: () => void importNow(),
+          io: !!io,
         })}
         reset={false}
-      >
-        <div className="ps-share row">
-          <BusyButton className="btn small" busy={io === "export"} disabled={!open || !!io} label={tx("export")} busyLabel={tx("exporting")} onClick={() => void exportNow()} />
-          <BusyButton className="btn small" busy={io === "import"} disabled={!!io} label={tx("import")} busyLabel={tx("importing")} onClick={() => void importNow()} />
-        {/* (how to share the open plugin: its "Show in…" is in More, which a file brings) */}
-        {open && (
-          <p className="ps-share-note muted">
-            <Trans t={tx} k="communityShareNote" vars={{ show: SHOW_IN() }} components={{ studio: <button type="button" className="link inline" onClick={() => go("tools", "studio")} /> }} />
-          </p>
-        )}
-        </div>
-      </ActionBar>
+      />
       {history && (
         <Sheet className="sheet wide hist-sheet" label={tx("historyRestore")} onClose={() => setHistory(null)}>
           <div className="sheet-body">
@@ -715,11 +710,16 @@ export default function PluginStudio(_: ToolProps) {
 /** The action bar's More menu for the open file. */
 const SHOW_IN = () => (navigator.userAgent.includes("Windows") ? tx("showExplorer") : navigator.userAgent.includes("Mac") ? tx("showFinder") : tx("showFolder"));
 
-function moreActions(p: { open: Open | null; busy: boolean; saveCopy: () => void; rename: () => void; remove: () => void; history: () => void; reset: () => void; reveal: () => void }): BarAction[] {
+function moreActions(p: { open: Open | null; busy: boolean; saveCopy: () => void; rename: () => void; remove: () => void; history: () => void; reset: () => void; reveal: () => void; exportNow: () => void; importNow: () => void; io: boolean }): BarAction[] {
   const o = p.open;
-  if (!o) return [];
+  const files: BarAction[] = [
+    { label: tx("export"), onClick: p.exportNow, disabled: !o || p.io, note: tx("exportMenuNote") },
+    { label: tx("import"), onClick: p.importNow, disabled: p.io },
+  ];
+  if (!o) return files;
   const mine = o.folder === "mine";
   return [
+    ...files,
     { label: tx("saveCopyMyPluginsAlt"), onClick: p.saveCopy, note: tx("ownVersionChangeTry") },
     { label: SHOW_IN(), onClick: p.reveal, note: tx("smaFilePostYourself") },
     { label: tx("rename"), onClick: p.rename, hidden: !mine },

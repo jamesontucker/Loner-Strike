@@ -21,6 +21,7 @@ import { safeWeapon } from "./safeWeapon";
 import { fromStock } from "./fromStock";
 import { errorText, post, useBusy } from "../common/api";
 import { PlaySheet } from "../common/PlaySheet";
+import { isZombieMode, withZombie, zombieWeaponHow } from "../common/zombieModes";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { keepInGraph } from "../common/modeGraph";
 import { matches, searchWords } from "../common/search";
@@ -166,9 +167,13 @@ export default function Weapons() {
       } else setSaved(clone(l));
     }
     const came: Offer[] = [];
+    // (the modes something came into: the zombie modes say their own way)
+    const cameTo: { id: string; name: string }[] = [];
     for (const m of changedModes(e)) {
       const offers = e[m.id];
-      came.push(...offers.filter((o) => o.give !== "off" && !m.offers.some((x) => x.weapon === o.weapon && x.give !== "off")));
+      const here = offers.filter((o) => o.give !== "off" && !m.offers.some((x) => x.weapon === o.weapon && x.give !== "off"));
+      came.push(...here);
+      if (here.length) cameTo.push({ id: m.id, name: modeName({ id: m.id, name: m.name }) });
       const r = await saveModeOffers(m.id, offers, !offers.length).catch((x) => ({ error: errorText(x) }) as Awaited<ReturnType<typeof saveModeOffers>>);
       if (r.error) {
         toast(tx("where.failed", { mode: modeName({ id: m.id, name: m.name }), why: serverText(r) }), true);
@@ -188,6 +193,7 @@ export default function Weapons() {
     const one = fresh.find((x) => x.name === w?.name) ?? fresh[0];
     if (!quiet && one && !names.length)
       toast(tr("toolsCommon:kit.savedOff", { name: one.display || one.name }), false, { label: tr("toolsCommon:kit.turnOn"), run: () => (setTab("weapons"), setInst(null), setSel(l.indexOf(one)), setChoosing(true)) }, 10_000);
+    else if (!quiet && names.length === 1 && cameTo.length && cameTo.every((m) => isZombieMode(m.id))) toast(tr("toolsCommon:zp.inSaved", { name: names[0], how: zombieWeaponHow(cameTo) }));
     else if (!quiet) toast(names.length ? tx(came.every((o) => o.give === "spawn") ? "where.savedSpawn" : names.length > 1 ? "where.savedMany" : "where.saved", { name: names.join(", "), count: names.length }) : said || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "weapons", "modes"] });
     return true;
@@ -399,7 +405,7 @@ export default function Weapons() {
         return toast(errorText(e), true);
       }
       stale.current = false;
-      toast(tx(byNow === "howSpawn" ? "startingSpawn" : "starting"));
+      toast(isZombieMode(mode) ? tr("toolsCommon:zp.startingWeapon") : tx(byNow === "howSpawn" ? "startingSpawn" : "starting"));
       setPlaying(false);
     });
   /** how players get it in the game */
@@ -548,8 +554,8 @@ export default function Weapons() {
                   }
                 />
                 <ItemRow name={shown.display || shown.name} busy={!!working} onDuplicate={installed ? undefined : () => w && void addFrom(w, true)} onRemove={installed ? undefined : () => void remove()}>
-                  {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(byNow)} />}
-                  <ShareButton card={() => weaponCard(shown, document.querySelector(".ws-show"))} />
+                  {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={withZombie(tx(byNow), zombieWeaponHow(onIn), onIn.length > 0 && onIn.every((m) => isZombieMode(m.id)))} />}
+                  <ShareButton label={tr("toolsCommon:studio.pictureCard")} card={() => weaponCard(shown, document.querySelector(".ws-show"))} />
                 </ItemRow>
               </div>
               <section className="panel ws-show" aria-label={tx("preview")}>
@@ -621,7 +627,7 @@ export default function Weapons() {
         </div>
       )}
 
-      {playing && it && <PlaySheet name={it.display || it.name} how={tx(byNow)} switchLabel={tx("giveNow")} modes={modeList} on={(part ? modeList : onIn).map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={() => void run(tx("busy.giving"), give)} onClose={() => setPlaying(false)} />}
+      {playing && it && <PlaySheet name={it.display || it.name} how={(mode) => (isZombieMode(mode) ? zombieWeaponHow(modeList.filter((m) => m.id === mode)) : tx(byNow))} modes={modeList} on={(part ? modeList : onIn).map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={() => void run(tx("busy.giving"), give)} onClose={() => setPlaying(false)} />}
       {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
       {choosing && it && <WeaponModes w={it} modes={modeList} onChange={editMode} onClose={() => setChoosing(false)} />}
       {listing && (
@@ -647,11 +653,13 @@ export default function Weapons() {
         where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${serverText(errors[0], "text")}` : tx("fileFor", { game: st.game })}
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
-        actions={[
-          { label: dirty ? tr("classes:saveSend") : tx("sendServers"), hidden: st.server, onClick: () => onceSaved(() => setSending(true)), disabled: !list.length, title: !list.length ? tx("makeOneFirst") : tx("sendNote") },
-        ]}
+        publish={{
+          disabled: !w || !!st.server || tab === "modes",
+          title: st.server ? tr("toolsCommon:studio.noServerFile") : installed ? tr("toolsCommon:studio.fromCommunity") : !w || tab === "modes" ? tr("toolsCommon:studio.pickFirst") : undefined,
+          onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))),
+        }}
+        send={{ disabled: !!st.server || !list.length, title: st.server ? tr("toolsCommon:studio.noServerFile") : !list.length ? tx("makeOneFirst") : tx("sendNote"), onClick: () => onceSaved(() => setSending(true)) }}
         more={[
-          { label: dirty ? tr("classes:saveShare") : tx("share"), hidden: !w || st.server || tab === "modes", note: tx("shareNote"), onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))) },
           { label: tr("toolsCommon:export.menu"), hidden: !w || st.server || tab === "modes", note: tr("toolsCommon:export.menuNote"), onClick: () => w && onceSaved(() => setExporting(true)) },
         ]}
         reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}

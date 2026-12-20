@@ -41,11 +41,13 @@ test("Plugin Studio: share line, Export and Import with a taken name", async ({ 
     return json(r, { ok: true });
   });
   await page.goto("/tools-dev.html?open=plugins:mine/qa.sma");
-  const note = page.locator(".ps-share-note");
-  await expect(note).toContainText("Community doesn't take plugins. To share one, post its .sma on GameBanana or AlliedModders yourself", { timeout: 20_000 });
-  await expect(page.getByRole("button", { name: "Export…" })).toBeEnabled();
-
-  await page.getByRole("button", { name: "Export…" }).click();
+  // (2.0: the bar's Publish… is there, off, saying why; Export… is in More, as in every studio)
+  const bar = page.locator(".tl-actionbar");
+  await expect(bar.getByRole("button", { name: "Publish…" })).toBeDisabled({ timeout: 20_000 });
+  await expect(bar.getByRole("button", { name: "Publish…" })).toHaveAttribute("title", /Community doesn't take plugins/);
+  await bar.getByRole("button", { name: /More/ }).click();
+  await expect(page.getByRole("menuitem", { name: /^Export…/ })).toBeEnabled();
+  await page.getByRole("menuitem", { name: /^Export…/ }).click();
   await expect(page.locator(".toast", { hasText: "Saved qa.sma, helpers.inc." })).toBeVisible();
   expect(posts.find((p) => p.url.includes("/export"))!.body).toEqual({ folder: "mine", name: "qa.sma" });
 

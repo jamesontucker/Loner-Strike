@@ -12,13 +12,12 @@
   "blankClass": "A blank class",
   "duplicate": "Duplicate",
   "remove": "Remove",
-  "share": "Share…",
   "sendServers": "Send to servers…",
   "saveFirst": "Save first.",
   "countOfMax": "{{count}} of {{max}} classes",
-  "fromCommunity": "Installed from Community. Make your own copy to change it.",
-  "remix": "Make my copy",
-  "remixed": "Made your own copy.",
+  "fromCommunity": "Installed from Community. Remix it to change it.",
+  "remix": "Remix…",
+  "remixed": "Remixed: this copy is yours to change.",
   "removeAsk": "Remove {{name}}? Modes won't have it any more, once you save.",
   "saved": "Saved.",
   "typeNumber": "Type a number.",
@@ -316,7 +315,8 @@
     "scout": "Fast and light. Dashes and jumps twice.",
     "tank": "Slow and hard to kill. Has a shield and a scream.",
     "medic": "Heals everyone near.",
-    "jumper": "Flies with a jetpack and climbs walls."
+    "jumper": "Flies with a jetpack and climbs walls.",
+    "crawler": "A zombie for the zombie modes: tough, quick, leaps at people."
   },
   "mySuggested": "My {{name}}",
   "myClass": "My class",
@@ -540,8 +540,6 @@
   "serverOff": "The server isn't running a map.",
   "moreActions": "Duplicate, share, remove…",
   "play": {
-    "button": "Play it",
-    "hint": "Play as this class in the game",
     "savesFirst": "Saves it, then plays it",
     "title": "Play {{name}}",
     "mode": "Game mode",
@@ -552,9 +550,7 @@
     "how": "In the game, pick it from the menu (or say /class).",
     "start": "Start the game",
     "restart": "Restart the game",
-    "switch": "Switch without restarting",
-    "starting": "Starting the game. Pick your class from the menu.",
-    "saveButton": "Save and play"
+    "starting": "Starting the game. Pick your class from the menu."
   },
   "moreHints": {
     "look": "A look per team, a sound",
@@ -614,8 +610,6 @@
   "modesFor": "Modes with {{name}}",
   "done": "Done",
   "keptOnSave": "Press Save to keep the changes.",
-  "saveShare": "Save and share…",
-  "saveSend": "Save and send to servers…",
   "part": {
     "label": "Part",
     "classes": "Classes",

@@ -407,7 +407,7 @@
   "sharedCreationsCantCarry": "Shared creations can't carry plugins or programs. Make the mode in Game Mode Studio, or leave those files out.",
   "sharedUnderGamebananaAccount": "{{names}}. Shared under your GameBanana account, so it never clashes with players' own types.",
   "shipsBotNavFinished": "Ships with a bot nav and finished map knowledge: bots play it well from the first round.",
-  "shipsBotNavBots": "Ships with a bot nav. The bots' map knowledge fills in as you play.",
+  "shipsBotNavBots": "Ships with a bot nav. The bots' map knowledge fills in whenever the map runs with bots.",
   "showFolder": "Show in folder",
   "showFolderAlt": "Show it in the folder",
   "showOffMadeFind": "Show off what you made, find people to play with, and tell us what Community needs.",
@@ -501,7 +501,7 @@
   "mapMadeCheckedPacked": "A map you made: it's checked, then packed with its bot nav, map knowledge, download list and radar picture. Maps you added come first; downloaded ones are someone else's, so share those only with permission.",
   "doneAlt": "Done",
   "optional": "Optional",
-  "notFinishedYetRun": "Not finished yet; a run in the Map simulator fills it in.",
+  "notFinishedYetRun": "Not finished yet. Bots work out their map knowledge (sightlines, cover, angles) from the nav whenever the map runs with bots: in your game, on a server or in the Map simulator. It takes a few minutes and is saved as they go.",
   "mapSharePermissionCredit": "The map is someone else's: share it only with their permission, and credit them.",
   "mapSharePermissionCreditBy": "The map is by {{maker}}: share it only with their permission, and credit them.",
   "optionalItemsEarnBadges": "Optional items earn badges; nothing here stops you except Must fix.",
@@ -548,7 +548,7 @@
   "flaggedGamebananasVirusCheck": " · flagged by GameBanana's virus check",
   "notSomethingAppInstalls": " · not something the app installs",
   "oneLonerStrikeLists": " · the one Loner-Strike lists",
-  "comesBotNavMap": "Comes with a bot nav; their map knowledge fills in as you play.",
+  "comesBotNavMap": "Comes with a bot nav; their map knowledge fills in whenever the map runs with bots.",
   "updatesAvailable_one": " · {{count}} update available",
   "updatesAvailable_other": " · {{count}} updates available",
   "waitingNextMapChangeAlt": " · {{waiting}} waiting for the next map change",
@@ -791,5 +791,54 @@
   "openYourPage": "Open {{name}} on GameBanana",
   "changelogBulkAdd": "Changelog (Bulk Add)",
   "noChangelogLines": "No changelog lines.",
-  "updateRegisterAgain": "Once GameBanana has checked the new file, add the page again: Community then offers the new version."
+  "updateRegisterAgain": "Once GameBanana has checked the new file, add the page again: Community then offers the new version.",
+  "kinds": {
+    "map": {
+      "label": "Map"
+    },
+    "mode": {
+      "label": "Game mode"
+    },
+    "prefab": {
+      "label": "Prefab"
+    },
+    "weapon": {
+      "label": "Weapon",
+      "note": "Weapons you made in Weapon Studio: each is packed with its model, sounds and logic.",
+      "none": "No weapons of your own yet",
+      "make": "Make one in Weapon Studio, then publish it from here or from its Publish… button.",
+      "open": "Open Weapon Studio"
+    },
+    "class": {
+      "label": "Class",
+      "note": "Classes you made in Class Studio: each is packed with its looks and abilities.",
+      "none": "No classes of your own yet",
+      "make": "Make one in Class Studio, then publish it from here or from its Publish… button.",
+      "open": "Open Class Studio"
+    },
+    "creature": {
+      "label": "Creature",
+      "note": "Creature types you made and saved in Creature Studio: each is packed with its model and sounds.",
+      "none": "No creatures of your own yet",
+      "make": "Make a type in Creature Studio and save it, then publish it from here or from its Publish… button.",
+      "open": "Open Creature Studio"
+    },
+    "skin": {
+      "label": "Skin",
+      "note": "Skins you saved in Skin Studio (looks earned in Career stay yours).",
+      "none": "No skins of your own yet",
+      "make": "Make one in Skin Studio and save it, then publish it from here or from its Publish… button.",
+      "open": "Open Skin Studio"
+    },
+    "drill": {
+      "label": "Drill",
+      "note": "Practice drills you built.",
+      "none": "No drills of your own yet",
+      "make": "Build one in Play › Practice, then publish it from here or from its Publish button.",
+      "open": "Build a drill"
+    },
+    "plugins": "Plugins (AMX Mod X code) aren't published here: Community shares only content and Game Mode Studio modes, nothing that runs code. To share a plugin, post its .sma on AlliedModders or GameBanana yourself.",
+    "loading": "Loading what you made…",
+    "couldntLoad": "Couldn't load what you made."
+  }
 }

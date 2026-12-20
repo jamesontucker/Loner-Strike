@@ -446,17 +446,23 @@ fn teach_step(st: &Shared, map: &str) -> Result<(), String> {
     })?
 }
 
+/// The mode a quick bot test plays (2.0, P8: the panel's mode picker sends one): the one asked for
+/// when the simulator's server has it, else the first the map is made for that it has, else the
+/// simulator's preset, else classic.
+fn pick_mode(asked: Option<&str>, made_for: &[String], has: impl Fn(&str) -> bool, preset: Option<&str>) -> String {
+    asked
+        .filter(|m| has(m))
+        .map(String::from)
+        .or_else(|| made_for.iter().find(|m| has(m)).cloned())
+        .or_else(|| preset.map(String::from))
+        .unwrap_or_else(|| "classic".into())
+}
+
 fn sim_step(st: &Shared, p: &Plan) -> Result<String, String> {
     // the mode: asked for, else the first the map is made for that the server has, else its preset
     let o = crate::tools::health::options_for(st, &p.map)?;
     let has = |m: &str| o["modes"].as_array().is_some_and(|l| l.iter().any(|x| x["id"] == m));
-    let mode = p
-        .mode
-        .clone()
-        .filter(|m| has(m))
-        .or_else(|| p.made_for.iter().find(|m| has(m)).cloned())
-        .or_else(|| o["mode"].as_str().map(String::from))
-        .unwrap_or_else(|| "classic".into());
+    let mode = pick_mode(p.mode.as_deref(), &p.made_for, has, o["mode"].as_str());
     update(|r| r.mode = mode.clone());
     let v = crate::tools::health::start_quick(st, &p.map, &mode, p.bots, p.minutes, SKILL)?;
     let id = v["id"].as_str().unwrap_or_default().to_string();
@@ -1023,6 +1029,13 @@ mod tests {
         assert_ne!(b, fingerprint(&d));
         assert_eq!(key_of(&d, "de_Test"), "map-de_test");
         assert!(mode_ok("classic") && mode_ok("zp5") && mode_ok("last-stand_2"));
+        // P8: the picker's mode wins when the server has it; else made-for, else the preset, else classic
+        let has = |m: &str| ["classic", "csdm", "zombie"].contains(&m);
+        let made = vec!["aim".to_string(), "csdm".to_string()];
+        assert_eq!(pick_mode(Some("zombie"), &made, has, Some("classic")), "zombie");
+        assert_eq!(pick_mode(Some("nope"), &made, has, Some("classic")), "csdm");
+        assert_eq!(pick_mode(None, &[], has, Some("csdm")), "csdm");
+        assert_eq!(pick_mode(None, &[], has, None), "classic");
         for bad in ["", "classic\" now. Allow", "a b", "x".repeat(33).as_str(), "deathrun;quit"] {
             assert!(!mode_ok(bad), "{bad}");
         }

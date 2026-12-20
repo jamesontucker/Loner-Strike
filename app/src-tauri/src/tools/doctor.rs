@@ -425,6 +425,60 @@ pub fn diagnose(m: &MapFile) -> Value {
     })
 }
 
+// ---- ready for bots ---------------------------------------------------------------------
+
+/// 2.0 (UX audit C, P5): what bots have for a map, row by row, for the "Ready for bots" checklist
+/// at the top of the Map doctor's report and in Library > Maps' map sheet. The same facts as
+/// Publish's map checks (community::readiness), without its hashing, credits and packing, so it's
+/// cheap to ask for any map, the game's own too.
+///   nav: {ok, areas, problem: "missing" | "unreadable" | "otherMap"}; places: named areas;
+///   knowledge: "none" | "partial" | "done" | "otherNav" | "unreadable"; radar: an overview the game
+///   finds; tactics: shareable plans; sim: the newest Map simulator run (when, verdict) or null.
+pub fn bot_readiness(m: &MapFile, reports: &Path) -> Value {
+    let (nav_v, lsv_v, _) = bots_json(m);
+    let problem = if nav_v["exists"] != json!(true) {
+        Some("missing")
+    } else if nav_v.get("error").is_some() {
+        Some("unreadable")
+    } else if nav_v["matchesMap"] == json!(false) {
+        Some("otherMap")
+    } else {
+        None
+    };
+    let knowledge = if problem.is_some() || lsv_v["exists"] != json!(true) {
+        "none"
+    } else if lsv_v.get("error").is_some() {
+        "unreadable"
+    } else if lsv_v["fits"] == json!(false) {
+        "otherNav"
+    } else if lsv_v["done"] == json!(true) {
+        "done"
+    } else {
+        "partial"
+    };
+    let f = Finder::default();
+    let radar = game_path(&m.hl, &m.game).iter().any(|d| f.find(d, &format!("overviews/{}.txt", m.name)).is_some());
+    let tactics = super::tacticsmap::for_package(m).map_or(0, |x| x.1);
+    let sim = super::community::latest_health(reports, &m.name).map(|h| json!({"when": h.when, "verdict": h.verdict, "mode": h.mode}));
+    json!({
+        "map": m.name,
+        "nav": {"ok": problem.is_none(), "areas": nav_v["areas"], "problem": problem},
+        "places": if problem.is_none() { nav_v["namedAreas"].as_u64().unwrap_or(0) } else { 0 },
+        "knowledge": knowledge,
+        "radar": radar,
+        "tactics": tactics,
+        "sim": sim,
+    })
+}
+
+async fn api_bots(State(st): State<Shared>, UrlPath(name): UrlPath<String>) -> Response {
+    let r = match find_map(&st, &name) {
+        Err(f) => Err(f),
+        Ok((game, name)) => blocking(move || Ok(bot_readiness(&locate(&game, &name)?, &crate::sys::app_dir().join("tools").join("health")))).await,
+    };
+    json_answer(r)
+}
+
 // ---- fixes ------------------------------------------------------------------------------
 
 /// Writes the map's .res: what it needs, plus the old file's lines for files that exist.
@@ -563,6 +617,7 @@ async fn api_copy(State(st): State<Shared>, h: HeaderMap, UrlPath(name): UrlPath
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/doctor/:name", get(api_check))
+        .route("/api/tools/doctor/:name/bots", get(api_bots))
         .route("/api/tools/doctor/:name/res", post(api_res))
         .route("/api/tools/doctor/:name/copy", post(api_copy))
 }
@@ -827,6 +882,44 @@ mod tests {
         std::fs::write(fx.m.hl.join("cstrike/maps/de_doc.nav"), b"\xce\xfa\xed\xfe\x05\0\0\0junk").unwrap();
         let v = diagnose(&fx.m);
         assert!(v["nav"]["error"].as_str().is_some(), "{v}");
+    }
+
+    /// P5: the "Ready for bots" rows: nothing, then a nav with places and finished knowledge, a
+    /// radar; knowledge for another nav says so.
+    #[test]
+    fn ready_for_bots_rows() {
+        let fx = fixture_game("ready");
+        let reports = fx.root.join("reports");
+        let v = bot_readiness(&fx.m, &reports);
+        assert_eq!(v["nav"]["ok"], false, "{v}");
+        assert_eq!(v["nav"]["problem"], "missing");
+        assert_eq!(v["knowledge"], "none");
+        assert_eq!(v["radar"], false);
+        assert_eq!(v["tactics"], 0);
+        assert!(v["sim"].is_null());
+        let size = std::fs::metadata(&fx.m.bsp).unwrap().len() as u32;
+        let n = test_nav(size);
+        std::fs::write(fx.m.hl.join("cstrike/maps/de_doc.nav"), n.write()).unwrap();
+        let lsv_head = |key: u32, stage: u32| {
+            let mut head = Vec::new();
+            for v in [lsv::LSV_MAGIC, lsv::LSV_VERSION, key, n.areas.len() as u32, stage] {
+                head.extend(v.to_le_bytes());
+            }
+            head.resize(lsv::HEAD_SIZE, 0);
+            head
+        };
+        std::fs::write(fx.m.hl.join("cstrike/maps/de_doc.lsv"), lsv_head(lsv::nav_key(&n), 2)).unwrap();
+        put(fx.m.hl.join("cstrike/overviews/de_doc.txt"), b"global\n{\n}\n");
+        let v = bot_readiness(&fx.m, &reports);
+        assert_eq!(v["nav"]["ok"], true, "{v}");
+        assert_eq!(v["nav"]["areas"], 3);
+        assert_eq!(v["places"], 2);
+        assert_eq!(v["knowledge"], "partial");
+        assert_eq!(v["radar"], true);
+        std::fs::write(fx.m.hl.join("cstrike/maps/de_doc.lsv"), lsv_head(lsv::nav_key(&n), 4)).unwrap();
+        assert_eq!(bot_readiness(&fx.m, &reports)["knowledge"], "done");
+        std::fs::write(fx.m.hl.join("cstrike/maps/de_doc.lsv"), lsv_head(lsv::nav_key(&n) ^ 1, 4)).unwrap();
+        assert_eq!(bot_readiness(&fx.m, &reports)["knowledge"], "otherNav");
     }
 
     #[test]

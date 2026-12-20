@@ -80,7 +80,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
                 </select>
               </label>
               <label className="tools-field">
-                <span>{tx("botsLearned")}</span>
+                <span title={tx("knowledgeHow")}>{tx("botsLearned")}</span>
                 <select value={know} onChange={(e) => setKnow(e.target.value as KnowMode)}>
                   {KNOW().map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>

@@ -485,6 +485,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/demos/replay"),
     ("POST", "/api/tools/demos/reveal"),
     ("GET", "/api/tools/doctor/:name"),
+    ("GET", "/api/tools/doctor/:name/bots"),
     ("POST", "/api/tools/doctor/:name/copy"),
     ("POST", "/api/tools/doctor/:name/res"),
     ("POST", "/api/tools/editor/autosave"),

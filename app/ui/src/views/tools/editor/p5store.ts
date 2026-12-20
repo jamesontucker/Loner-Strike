@@ -35,6 +35,9 @@ type P5State = {
   /** Playtest asked for (F5, Map > Playtest, the bar's button) and how many the Compile panel has started */
   playtestAsked: number;
   playtestDone: number;
+  /** 2.0 (UX audit C): Publish asked for a map that isn't in the game yet: compile it into the game, then Publish */
+  publishAsked: number;
+  publishDone: number;
   /** a texture being dragged over this face (null face: the whole brush), outlined in the views */
   dropFace: { brush: number; face: number | null } | null;
   /** the face sheet's eyedropper: the next face clicked gives its texture */
@@ -72,6 +75,8 @@ export const useP5 = create<P5State>((set) => ({
   gridMajor: num("ls.editor.gridMajor", 1) !== 0,
   playtestAsked: 0,
   playtestDone: 0,
+  publishAsked: 0,
+  publishDone: 0,
   dropFace: null,
   eyedrop: false,
   set: (p) => {

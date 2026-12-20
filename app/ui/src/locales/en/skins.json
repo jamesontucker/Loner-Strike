@@ -92,7 +92,6 @@
   "ditherHelp": "Textures have 256 colors. Dithering mixes nearby colors so shading and photos look smooth instead of banded.",
   "fromCurrentHelp": "Start from the model in your game now, like a skin you downloaded.",
   "saveApply": "Save and put in my game",
-  "save": "Save",
   "saved": "Saved {{name}}.",
   "savedReapplied": "Saved {{name}} and updated it in your game.",
   "couldntSave": "Couldn't save the skin.",
@@ -114,7 +113,8 @@
     "saving": "Saving…",
     "opening": "Opening…",
     "all": "Coloring…",
-    "play": "Starting…"
+    "play": "Starting…",
+    "working": "Working…"
   },
   "changeLook": "Change look",
   "changeLookHelp": "Put your own textures on this weapon in Skin Studio",
@@ -197,7 +197,8 @@
     "note": "On a server the skin goes in under its own name. Players download it when they join (faster with fast downloads, when they're set up). A weapon skin is for everyone; a player model is worn only by its own class (a GIGN skin by GIGN players).",
     "menu": "Send to my server…",
     "czOnly": "Condition Zero class",
-    "czOnlyWhy": "This server runs Counter-Strike 1.6, where nobody plays this Condition Zero class."
+    "czOnlyWhy": "This server runs Counter-Strike 1.6, where nobody plays this Condition Zero class.",
+    "notSendable": "A server takes a skin for one of the game's own weapons or a team's player model only."
   },
   "shareKind": "{{weapon}} skin",
   "shareFacts": {
@@ -235,7 +236,6 @@
   "moreFor": "More for {{name}}",
   "edit": "Edit",
   "saveFile": "Save as a file to send…",
-  "publishTo": "Publish to Community…",
   "fromCurrentOn": "Started from what's in your game now.",
   "undo": "Undo",
   "redo": "Redo",
@@ -335,5 +335,7 @@
     "skin": "Bare skin",
     "sleeves": "Sleeves",
     "other": "Other parts"
-  }
+  },
+  "barWhere": "Your skins, on this computer",
+  "putInGameBar": "Put in my game"
 }

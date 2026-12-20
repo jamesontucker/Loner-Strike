@@ -20,9 +20,10 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-/// The tools that keep drafts ("waves": Creature Studio's Waves part; "-modes": Weapon and Class Studio's Modes parts).
-const TOOLS: [&str; 9] = ["studio", "plugins", "creatures", "waves", "weapons", "weapon-modes", "classes", "class-modes", "tactics"];
-/// A Game Mode Studio graph at the node cap is a few MB; plugins are text.
+/// The tools that keep drafts ("waves": Creature Studio's Waves part; "-modes": Weapon and Class Studio's Modes parts;
+/// "skins": Skin Studio's open skin, its pictures in it).
+const TOOLS: [&str; 10] = ["studio", "plugins", "creatures", "waves", "weapons", "weapon-modes", "classes", "class-modes", "tactics", "skins"];
+/// A Game Mode Studio graph at the node cap is a few MB; plugins are text; a skin's textures are a few MB.
 const MAX_BYTES: usize = 24 << 20;
 
 /// One write at a time (two quick ones mustn't interleave).
@@ -190,6 +191,11 @@ mod tests {
         assert_eq!(read(&d, "weapons", "p3")["data"], 1);
         discard(&d, "weapons", "");
         assert_eq!(read(&d, "weapons", "p3")["found"], false);
+        // (2.0: Skin Studio keeps one too)
+        write(&d, "skins", "s1", "My AK", &json!({"weapon": "ak47"})).unwrap();
+        assert_eq!(read(&d, "skins", "s2")["data"]["weapon"], "ak47");
+        discard(&d, "skins", "s1");
+        assert_eq!(read(&d, "skins", "s2")["found"], false);
         // (one tool's name starting another's)
         write(&d, "weapon-modes", "p1", "m", &json!(4)).unwrap();
         assert_eq!(read(&d, "weapons", "")["found"], false);

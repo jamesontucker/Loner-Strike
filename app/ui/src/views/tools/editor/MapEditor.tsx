@@ -18,7 +18,7 @@ import { Dialogs } from "./Dialogs";
 import { useOutsideChanges } from "./extras";
 import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { useReportAddress } from "../common/address";
-import { useDirty, useSaveOnQuit } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 // P5: menu bar + keys + palette, outliner, project files, undo history, selection size
 import { MenuBar, SelectionSize } from "./MenuBar";
@@ -138,6 +138,8 @@ export default function MapEditor(_: ToolProps) {
 const addressName = (name: string) => name.replace(/[^A-Za-z0-9_.-]+/g, "_") || "map";
 
 type Pick = "new" | "open" | "import" | "recover" | number;
+/** the tools that fix a compiled map without its source, by what they fix (the start card's .bsp row) */
+const BSP_TOOLS = [["files", "doctor"], ["bots", "navfix"], ["places", "callouts"], ["radar", "radar"], ["look", "map"]] as const;
 
 function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy: string | null; error: string | null; open?: { name: string; dirty: boolean; go: () => void } | null }) {
   const [recent, setRecent] = useState<RecentFile[]>([]);
@@ -203,6 +205,19 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
           <BusyLabel busy={!!busy} label={busy ?? ""} />
         </div>
         <p className="small-note muted">{tr("editor:mapEditor.aNewMapStarts")}</p>
+        {/* 2.0 (UX audit C): someone with only a compiled map (.bsp) found no way on from here */}
+        <div className="editor-start-bsp">
+          <p className="small-note">
+            <strong>{tr("editor:mapEditor.bsp.title")}</strong> {tr("editor:mapEditor.bsp.text")}
+          </p>
+          <div className="editor-start-actions">
+            {BSP_TOOLS.map(([k, id]) => (
+              <button key={id} type="button" className="btn small" title={tr(`editor:mapEditor.bsp.${k}Title`)} onClick={() => useNav.getState().go("tools", id)}>
+                {tr(`editor:mapEditor.bsp.${k}`)}
+              </button>
+            ))}
+          </div>
+        </div>
         {recent.length > 0 && (
           <div className="editor-recent-files">
             <h4>

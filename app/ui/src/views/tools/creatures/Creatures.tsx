@@ -254,15 +254,25 @@ export default function Creatures() {
     setTypes(types.filter((x) => x.name !== t.name));
     setSel(Math.max(0, at - 1));
   };
-  const save = () =>
+  const putTypes = async () => {
+    const r = await saveTypes(types);
+    if (r.error) {
+      toast(serverText(r), true);
+      return false;
+    }
+    toast(r.message ? serverText(r, "message") : tx("saved"));
+    if (r.status) {
+      qc.setQueryData(["tools", "creatures"], r.status);
+      reset(r.status);
+    }
+    return true;
+  };
+  const save = () => run(tx("busy.saving"), async () => void (await putTypes()));
+  /** saved first (as Weapon and Class Studio do), then `next`: Publish…, Send to servers…, Export */
+  const onceSaved = (next: () => void) =>
     run(tx("busy.saving"), async () => {
-      const r = await saveTypes(types);
-      if (r.error) return toast(serverText(r), true);
-      toast(r.message ? serverText(r, "message") : tx("saved"));
-      if (r.status) {
-        qc.setQueryData(["tools", "creatures"], r.status);
-        reset(r.status);
-      }
+      if (errors.length) return toast(serverText(errors[0], "text"), true);
+      if (!dirty || (await putTypes())) next();
     });
   /** Playtest (the header's button, this studio's one way to play): with creatures in the
    *  running game, saves what's left, applies it and puts one in front of you; otherwise starts a
@@ -479,7 +489,7 @@ export default function Creatures() {
                   onRemove={() => void remove()}
                   removeAs={isBuiltin(t.name) ? { label: tx("putBack"), danger: false, disabled: !changedFromShipped(t) && !rowOf(t.name)?.inFile, title: !changedFromShipped(t) && !rowOf(t.name)?.inFile ? tx("cameAppNothingPut") : tx("putBack") } : undefined}
                 >
-                  <ShareButton card={() => creatureCard(t, document.querySelector(".cs-side"))} />
+                  <ShareButton label={tr("toolsCommon:studio.pictureCard")} card={() => creatureCard(t, document.querySelector(".cs-side"))} />
                 </ItemRow>
                 <p className="cs-summary">{typeSummary(t)}</p>
                 <UsedBy name={t.name} />
@@ -556,12 +566,14 @@ export default function Creatures() {
           where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
           save={{ onClick: save }}
           undo={() => reset(st)}
-          actions={[
-            { label: tx("sendServers"), hidden: st.server, disabled: dirty || !ownNames.length, title: dirty ? tx("saveFirst") : !ownNames.length ? tx("makeTypeOwnFirst") : tx("putTypesServersModels"), onClick: () => setSending(true) },
-          ]}
+          publish={{
+            disabled: !t || isBuiltin(t.name) || !!st.server || !!placed || !!inst,
+            title: st.server ? tr("toolsCommon:studio.noServerFile") : inst ? tr("toolsCommon:studio.fromCommunity") : placed ? tr("toolsCommon:studio.placedOnMap") : t && isBuiltin(t.name) ? tr("toolsCommon:studio.builtIn") : !t ? tr("toolsCommon:studio.pickFirst") : tx("shareCommunityPackedUnder"),
+            onClick: () => t && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:creature:${t.name}`))),
+          }}
+          send={{ disabled: !!st.server || !ownNames.length, title: st.server ? tr("toolsCommon:studio.noServerFile") : !ownNames.length ? tx("makeTypeOwnFirst") : tx("putTypesServersModels"), onClick: () => onceSaved(() => setSending(true)) }}
           more={[
-            { label: tx("share"), hidden: !t || isBuiltin(t.name) || st.server || !!placed || !!inst, disabled: dirty || !t || !savedNames.includes(t.name), title: dirty || !t || !savedNames.includes(t.name) ? tx("saveFirstNote") : undefined, note: tx("shareCommunityPackedUnder"), onClick: () => t && useNav.getState().go("tools", `community:publish:creature:${t.name}`) },
-            { label: tr("toolsCommon:export.menu"), hidden: !t || st.server || !!placed || !!inst, disabled: dirty || !t || (!isBuiltin(t.name) && !savedNames.includes(t.name)), title: dirty ? tx("saveFirst") : undefined, note: tr("toolsCommon:export.menuNote"), onClick: () => setExporting(true) },
+            { label: tr("toolsCommon:export.menu"), hidden: !t || st.server || !!placed || !!inst, disabled: !t, note: tr("toolsCommon:export.menuNote"), onClick: () => onceSaved(() => setExporting(true)) },
           ]}
           reset={{ tool: "creatures", match: ["addons/amxmodx/configs/gamemodes/creatures.ini"] }}
         >

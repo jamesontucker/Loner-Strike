@@ -497,9 +497,9 @@ export const CASES: Case[] = [
   } },
 
   // Try it with bots and Timings (editor-insights-120; the panels' own checks: editor-insights.spec.ts)
-  { id: "map.tryWithBots", menu: "Map", label: "Try it with bots…", check: async (p) => tabShown(p, "Try with bots") },
+  { id: "map.tryWithBots", menu: "Map", label: "Quick bot test…", check: async (p) => tabShown(p, "Quick bot test") },
   { id: "map.timings", menu: "Map", label: "Timings", check: async (p) => tabShown(p, "Timings") },
-  { id: "panel.bots", menu: "View", label: "Panel: Try with bots", check: async (p) => tabShown(p, "Try with bots") },
+  { id: "panel.bots", menu: "View", label: "Panel: Quick bot test", check: async (p) => tabShown(p, "Quick bot test") },
   { id: "panel.timings", menu: "View", label: "Panel: Timings", check: async (p) => tabShown(p, "Timings") },
 
   // ---- Help ------------------------------------------------------------------------------

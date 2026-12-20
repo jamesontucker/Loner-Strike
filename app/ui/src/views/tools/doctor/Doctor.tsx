@@ -18,6 +18,7 @@ import { checkMap, copyFiles, learnMap, learnResult, writeRes, type FileRow, typ
 import { Empty, Loading } from "../common";
 import { MapBrowser, rememberMap, type MapBadge } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
+import { ReadyForBots } from "../common/ReadyForBots";
 import "./doctor.css";
 import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "doctor");
@@ -250,6 +251,8 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
 
       <div className="tools-viewer doc-body">
         <div className="doc-report">
+          {/* 2.0 (P5): what bots have for this map, at the top of the report */}
+          {!unreadable && <ReadyForBots map={map} teach={learning ? undefined : () => teach(false)} refresh={q.dataUpdatedAt} />}
           <div className="doc-summary">
             <div className={`doc-verdict ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>
               <strong>{count.bad ? plural(count.bad, "problem") : count.warn ? plural(count.warn, "thingWorthLook") : tx("allGood")}</strong>

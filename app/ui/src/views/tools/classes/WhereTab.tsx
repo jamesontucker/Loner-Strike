@@ -5,6 +5,7 @@ import { Segmented } from "../../../ui";
 import { AddToModes, ModesField } from "../common/StudioKit";
 import type { ModeClasses } from "./classesApi";
 import { Block, More, Problems, Slide } from "./parts";
+import { isZombieMode } from "../common/zombieModes";
 import type { TabProps } from "./Editor";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
@@ -35,6 +36,8 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   const inIt = (m: ModeRow) => m.classes.find((x) => x.class === c.name);
   const on = (modes ?? []).filter(inIt);
   const works = on.filter((m) => !only.length || only.includes(m.id));
+  // (2.0: in a zombie mode, who can be it, humans or zombies, is the setting that matters: shown, not under More)
+  const zombieOn = works.some((m) => isZombieMode(m.id));
   const seg = (k: "team" | "side" | "role", list: string[]) => <Segmented label={tx(`key.${k}`)} values={list.join(" ")} labels={list.map((x) => tx(`${k}.${x}`)).join("|")} current={c[k]} onPick={(v) => set(k, v)} />;
   /** the team that really can: the class's own and the mode's, both */
   const teamIn = (m: ModeRow) => {
@@ -60,7 +63,8 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
     c.team === "any" && !narrowed.length ? { ok: true, text: tx("check.team.any") } : { ok: false, text: c.team !== "any" ? tx(`check.team.${c.team}`) : narrowed.map((m) => tx("check.modeTeam", { mode: m.name, who: tx(`team.${inIt(m)!.team}`) })).join(" "), ...(readOnly && c.team !== "any" ? {} : { fix: tx("check.fix.everyone"), run: onEveryone }) },
     ...works.filter((m) => m.pick !== "menu").map((m): Check => ({ ok: false, text: `${m.name}: ${tx(`where.how.${m.pick}`)}`, fix: tx("where.change"), run: () => onMode(m.id) })),
     ...(c.limit > 0 ? [{ ok: false, text: tx("check.limit", { count: c.limit }), ...fixable("limit", () => set("limit", 0)) }] : []),
-    ...(c.side !== "any" ? [{ ok: false, text: tx(`check.side.${c.side}`), ...fixable("both", () => set("side", "any")) }] : []),
+    // (zombies or humans only, in the zombie modes, is a choice, not a problem)
+    ...(c.side !== "any" ? [{ ok: true, text: tx(`check.side.${c.side}`) }] : []),
     ...(c.role !== "any" ? [{ ok: false, text: tx(`check.role.${c.role}`), ...fixable("both", () => set("role", "any")) }] : []),
     ...(loadsNext ? [{ ok: false, text: tx("check.map") }] : []),
   ];
@@ -84,6 +88,11 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
         <Block title={tx("key.team")} problems={p("team")}>
           {seg("team", limits.teams)}
         </Block>
+        {zombieOn && (
+          <Block title={tx("key.side")} note={tr("toolsCommon:zp.sideShown")} problems={p("side")}>
+            {seg("side", limits.sides)}
+          </Block>
+        )}
       </fieldset>
       <More label={tx("check.title")}>
         <ul className="cl-checks">
@@ -107,7 +116,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
           )}
         </ul>
       </More>
-      <More hint={limits2 || tx("moreHints.where")} open={p("limit", "bot", "side", "role", "modes").length > 0}>
+      <More hint={limits2 || tx("moreHints.where")} open={p("limit", "bot", ...(zombieOn ? [] : ["side"]), "role", "modes").length > 0}>
         {modes && modes.length > 0 && (
           <div className="cl-under">
             <button type="button" className="btn small" onClick={() => onMode(on[0]?.id)}>
@@ -120,9 +129,11 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
           <Block title={tx("key.modes")} note={tx("note.modes")} problems={p("modes")}>
             <ModesField value={c.modes} modes={modes ?? []} label={tx("key.modes")} empty={tx("modesAll")} onChange={(v) => set("modes", v)} />
           </Block>
-          <Block title={tx("key.side")} problems={p("side")}>
-            {seg("side", limits.sides)}
-          </Block>
+          {!zombieOn && (
+            <Block title={tx("key.side")} problems={p("side")}>
+              {seg("side", limits.sides)}
+            </Block>
+          )}
           <Block title={tx("key.role")} problems={p("role")}>
             {seg("role", limits.roles)}
           </Block>

@@ -171,6 +171,9 @@ test("Publish…: says the budget first when near a limit, then opens Community'
   }
   await expect(bar).toBeVisible({ timeout: 30_000 });
   const name = await page.evaluate(() => (window as unknown as { __lsEditor: { getState: () => { doc: { name: string } } } }).__lsEditor.getState().doc.name);
+  // (2.0, UX audit C: Publish on a map that isn't in the game compiles it in first, ux-c-editor.spec.ts;
+  //  here the app's map list doesn't answer, so Publish goes straight on as it did)
+  await page.route("**/api/maps", (r) => r.abort());
   await page.locator(".ed-bar-actions").getByRole("button", { name: "Publish…" }).click();
   await expect.poll(() => decodeURIComponent(page.url())).toMatch(/community:publish:/);
   void name;

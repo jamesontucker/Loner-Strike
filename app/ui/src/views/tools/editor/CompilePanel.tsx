@@ -29,6 +29,7 @@ import { ProfilePicker } from "./CompileProfiles"; // 2.0 (editor parity): saved
 import { keepProfile, profileFor } from "./parityApi";
 import { NumInput } from "../../../numInput";
 import { NoGameHelp } from "../../NoGameHelp";
+import { openPage } from "../../../hubs"; // 2.0 (UX audit C): the compiled map's next steps
 
 const PRESETS: { id: Preset; label: string; hint: string }[] = [
   { id: "fast", get label() { return tr("editor:compilePanel.fast"); }, get hint() { return tr("editor:compilePanel.quickLightingAndNoVisibility"); } },
@@ -291,7 +292,8 @@ export function CompilePanel() {
   };
 
   /** Starts a compile and follows it; the finished job when it compiled. */
-  const compile = async (install: boolean, as?: string): Promise<Job | null> => {
+  /** (2.0, UX audit C: `ifCan`, a plain Compile, puts the map in the game too when it can) */
+  const compile = async (install: boolean, as?: string, ifCan = false): Promise<Job | null> => {
     compileStarted.current = false;
     const n = (as ?? name).trim();
     const why = mapNameProblem(n);
@@ -310,6 +312,7 @@ export function CompilePanel() {
       ...(profile ? { profile } : {}),
       name: n || undefined,
       install,
+      ...(ifCan && !install ? { installIfCan: true } : {}),
       allCores,
       ...(cordoned ? { cordons: cd.boxes, cordonOptions: { seal: cd.seal, keepLights: cd.keepLights, spawn: install, ...(cam ? { spawnAt: cam } : {}) } } : {}),
     });
@@ -343,8 +346,13 @@ export function CompilePanel() {
   };
 
   const onCompile = async () => {
-    const j = await compile(false);
-    if (j?.result?.map) toast(tr("editor:compilePanel.mapInTime", { map: j.result.map, time: secs(j.seconds) }));
+    const j = await compile(false, undefined, true);
+    const map = j?.result?.map;
+    if (!map) return null;
+    // (in the game: its .res too, as a playtest writes it, so the download list is right)
+    if (j.result?.installed) await api.writeRes(map);
+    toast(tr(j.result?.installed ? "editor:compilePanel.mapInTimeInGame" : "editor:compilePanel.mapInTime", { map, time: secs(j.seconds) }));
+    return j;
   };
 
   /** 1.0.1: bots taught the map, following the app's job; Stop and Skip end it early. */
@@ -394,10 +402,38 @@ export function CompilePanel() {
     }
   };
 
+  // 2.0 (UX audit C): Playtest saves the project first. A map with a project file is saved as it
+  // is; a map never saved asks once (Save first, or play without saving: it's in the recovery copy)
+  const askedUnsaved = useRef<number | null>(null);
+  const saveBeforePlay = async (): Promise<boolean> => {
+    const ed = useEditor.getState();
+    const d = ed.doc;
+    if (!d?.dirty) return true;
+    if (d.saved) {
+      await ed.file("save");
+      return true;
+    }
+    if (askedUnsaved.current === d.docId) return true;
+    askedUnsaved.current = d.docId;
+    return ask(tr("editor:compilePanel.saveBeforePlaytest", { name: d.name || tr("editor:mapEditor.untitled") }), {
+      ok: tr("editor:compilePanel.playWithoutSaving"),
+      save: {
+        label: () => tr("editor:compilePanel.saveFirst"),
+        busy: () => tr("editor:store.busy.save"),
+        failed: () => tr("editor:compilePanel.notSavedYet"),
+        run: async () => {
+          await useEditor.getState().file("save");
+          return !!useEditor.getState().doc?.saved;
+        },
+      },
+    });
+  };
+
   const onPlaytest = async () => {
     // P5: a limit over 90% (Budget panel) is said first, never a silent block
     const over = await budgetWarnings();
     if (over.length && !(await ask(tr("editor:compilePanel.nearTheEnginesLimits", { over: over.join("; ") }), { ok: tr("editor:compilePanel.playtestAnyway") }))) return;
+    if (!(await saveBeforePlay())) return;
     ptStop.current = null;
     setPtAsked(null);
     setTeachDetail("");
@@ -654,6 +690,19 @@ export function CompilePanel() {
     return null;
   };
 
+  // 2.0 (UX audit C): Publish asked for a map that isn't in the game: compile it in, then Publish
+  const publishAsked = useP5((x) => x.publishAsked);
+  useEffect(() => {
+    const p = useP5.getState();
+    if (!status || status.error || publishAsked <= p.publishDone) return;
+    p.set({ publishDone: publishAsked });
+    if (running) return toast(tr("editor:compilePanel.aCompileIsRunningAlready"), true);
+    void onCompile().then((j) => {
+      if (j?.result?.installed && j.result.map) useNav.getState().go("tools", `community:publish:${j.result.map}`);
+      else if (j?.result?.map) toast(tr("editor:compilePanel.notInGameSoNoPublish", { map: j.result.map }), true);
+    });
+  }, [publishAsked, status]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // P5: Playtest asked for from anywhere (F5, Map > Playtest, the editor bar's button)
   const asked = useP5((x) => x.playtestAsked);
   useEffect(() => {
@@ -749,6 +798,9 @@ export function CompilePanel() {
         </div>
       )}
       {status.noGame ? <NoGameHelp className="no-game-help compile-nogame" level={3} title={tr("editor:compilePanel.noGameTitle")} need={tr("editor:compilePanel.noGameNeed")} compact /> : !status.canRun && status.cantRun && <p className="small-note compile-bad">{status.cantRun}</p>}
+
+      {/* 2.0 (UX audit C): after a compile, one quiet row: where the map is, and the next steps */}
+      {done && !running && <CompiledNext done={done} />}
 
       <h4 className="compile-head">{tr("editor:compilePanel.compile")}</h4>
       <label className={`editor-field${nameBad ? " compile-field-bad" : ""}`}>
@@ -920,16 +972,7 @@ export function CompilePanel() {
       {done && (
         <p className="small-note">
           <Trans t={tr} k="editor:compilePanel.compiledIn" vars={{ map: done.map, size: mb(done.bytes ?? 0), time: secs(job!.seconds) }} components={{ b: <strong /> }} />
-          {done.installed ? tr("editor:compilePanel.inTheGamesMaps") : ""}
           {done.backup ? tr("editor:compilePanel.theMap") : ""}
-          {done.installed && (
-            <>
-              {" "}
-              <button type="button" className="linklike" title={tr("editor:compilePanel.makeAPackageToShare")} onClick={() => useNav.getState().go("tools", `community:publish:${done.map}`)}>
-                {tr("editor:compilePanel.publish")}
-              </button>
-            </>
-          )}
         </p>
       )}
 
@@ -1082,3 +1125,44 @@ export function CompilePanel() {
 
 export default CompilePanel;
 
+
+/** 2.0 (UX audit C): after a compile, one quiet row at the top of the panel: the map, whether it's
+ *  in the game and the bots know it, and what's next (play it with a friend, host it, publish it). */
+function CompiledNext({ done }: { done: Partial<api.CompileResult> & { installed?: boolean } }) {
+  const ask = useConfirm();
+  const map = done.map ?? "";
+  // (the panel was scrolled to the Compile button or the running stage: the row comes into sight)
+  const row = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    row.current?.scrollIntoView({ block: "nearest" });
+  }, [map, done.installed]);
+  const bots = done.nav?.state === "current" ? "botsKnowIt" : done.nav?.state === "changed" ? "botsKnowOlder" : "botsDontKnowIt";
+  return (
+    <p ref={row} className="compile-next small-note" role="status">
+      <span className="compile-next-facts">
+        <span className="ok">{tr("editor:compilePanel.next.compiled", { map })}</span>
+        {done.installed ? (
+          <span className="ok">{tr("editor:compilePanel.next.inGame")}</span>
+        ) : (
+          <span className="no" title={done.notInGame ?? undefined}>
+            {done.notInGame ? tr("editor:compilePanel.next.notInGameWhy", { why: done.notInGame }) : tr("editor:compilePanel.next.notInGame")}
+          </span>
+        )}
+        {done.installed && <span className={bots === "botsKnowIt" ? "ok" : "no"}>{tr(`editor:compilePanel.next.${bots}`)}</span>}
+      </span>
+      {done.installed && (
+        <span className="compile-next-actions">
+          <button type="button" className="linklike" title={tr("editor:compilePanel.next.friendTitle")} onClick={() => void openPage("friends", ask)}>
+            {tr("editor:compilePanel.next.friend")}
+          </button>
+          <button type="button" className="linklike" title={tr("editor:compilePanel.next.hostTitle")} onClick={() => useNav.getState().go("servers", "new")}>
+            {tr("editor:compilePanel.next.host")}
+          </button>
+          <button type="button" className="linklike" title={tr("editor:compilePanel.makeAPackageToShare")} onClick={() => useNav.getState().go("tools", `community:publish:${map}`)}>
+            {tr("editor:compilePanel.next.publish")}
+          </button>
+        </span>
+      )}
+    </p>
+  );
+}

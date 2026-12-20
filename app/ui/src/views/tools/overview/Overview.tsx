@@ -13,8 +13,8 @@ import { useEffect, useState } from "react";
 import { useToolArg } from "../../../stores/tools";
 import { useReportAddress } from "../common/address";
 import { Banner, Info, LoadError, Segmented, Switch, useConfirm, useToast } from "../../../ui";
-import { isAbort } from "../../../api";
-import { deadEnd, errorText } from "../common/api";
+import { getJson, isAbort } from "../../../api";
+import { deadEnd, errorText, post } from "../common/api";
 import { useNav } from "../../../store";
 import { Loading } from "../common";
 import { MapBrowser, rememberMap } from "../common/MapBrowser";
@@ -125,6 +125,17 @@ function Picture({ pic, alt, view, onView, tag }: { pic: ReturnType<typeof usePi
 
 function Maker({ map, onBack }: { map: string; onBack: () => void }) {
   const toast = useToast();
+  const seeInGame = async () => {
+    const state = await getJson<{ game_open?: boolean }>("/api/state").catch(() => ({ game_open: false }));
+    let restart = false;
+    if (state.game_open) {
+      if (!(await confirm(tx("seeInGameRestart", { map }), { ok: tx("seeInGameRestartOk", { map }) }))) return;
+      restart = true;
+    }
+    const r: { ok?: boolean; error?: string } = await post<{ ok?: boolean; error?: string }>("/api/app/launch", { map, restart }).catch(() => ({ error: tx("seeInGameFailed") }));
+    if (r.error || !r.ok) toast(serverText(r) || tx("seeInGameFailed"), true);
+    else toast(tx("seeInGameStarting", { map }));
+  };
   const confirm = useConfirm();
   const qc = useQueryClient();
   const info = useQuery({ queryKey: ["tools", "overview", map], queryFn: ({ signal }) => overviewInfo(map, signal), retry: false });
@@ -326,6 +337,8 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
                 <span>{done}</span>
                 <span className="small-note muted"><Trans t={tx} k="spectateOnAndPressThe" vars={{ map }} /></span>
                 <div className="row">
+                  {/* 2.0 (P8): see it where it's used. The app can start the map, not put you in spectator mode. */}
+                  <button className="btn small primary" title={tx("seeInGameTitle", { map })} onClick={() => void seeInGame()}>{tx("seeInGame")}</button>
                   <button className="btn small" onClick={() => setShow("split")}>{tx("compareOldOne")}</button>
                 </div>
               </div>

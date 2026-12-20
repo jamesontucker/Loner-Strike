@@ -1087,6 +1087,17 @@ function Studio({ maps }: ToolProps) {
         save={{ onClick: () => save() }}
         undo={saved ? () => st.edit(() => saved) : null}
         actions={[{ get label() { return tr("studio:studioPage.install"); }, get busyLabel() { return tr("studio:studioPage.compilingAndInstalling"); }, onClick: () => install(), disabled: errors > 0, get title() { return tr("studio:studioPage.compileAndAdd"); } }]}
+        // (2.0, UX audit C: Publish… here as in every studio, saved first; a weapon's logic goes with its weapon)
+        publish={{
+          disabled: !graph || errors > 0 || !!graph.mode.weapon,
+          title: !graph ? tr("toolsCommon:studio.pickFirst") : graph.mode.weapon ? tr("studio:studioPage.publishWeaponLogic") : errors > 0 ? tr("studio:studioPage.publishFixFirst") : undefined,
+          onClick: () => void (async () => {
+            const g = useStudio.getState().graph;
+            // (after the save is seen: leaving at once would still ask about unsaved changes)
+            if (g && (!dirty || (await save(false)))) setTimeout(() => go("tools", `community:publish:mode:${g.mode.id}`));
+          })(),
+        }}
+        send={{ disabled: true, title: tr("studio:studioPage.sendNo"), onClick: () => undefined }}
         more={[
           { get label() { return tr("studio:studioPage.showCode"); }, onClick: () => showCode(), get note() { return tr("studio:studioPage.thePluginThisGraphBecomes"); } },
           { get label() { return tr("studio:studioPage.openInPluginStudio"); }, onClick: () => openCode(), get note() { return tr("studio:studioPage.readOnlySaveACopy"); } },
