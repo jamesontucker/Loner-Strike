@@ -656,6 +656,8 @@ forward ls_on_shop_buy(ent, id, const item[], price);
  * The type has to be precached (ls_creature_precache).
  */
 native ls_turret_setup(price = 2500, Float:life = 150.0, per_player = 1, const type[] = "turret", health = 0, bool:bots = true);
+/** The same with on/off apart from the price: on, and price 0 is free (bots are offered one whenever on). */
+native ls_turret_config(bool:on, price = 2500, Float:life = 150.0, per_player = 1, const type[] = "turret", health = 0, bool:bots = true);
 native ls_turret_give(id, n = 1);
 native ls_turret_kits(id);
 /** Places one where the player looks: pay = at the set price, else from a kit. Returns the entity. */

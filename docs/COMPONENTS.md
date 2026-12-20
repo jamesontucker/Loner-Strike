@@ -524,7 +524,9 @@ otherwise a CS player model stands in, without gestures. Last Stand's keeper (`l
 ### Turrets
 Friendly creatures (the game DLL's `friendly=1 owner=`, brain ls-next3 cfd2c3d or later): they shoot creatures,
 creatures go for them, players' shots don't hurt them and their kills are the owner's.
-`ls_turret_setup(price, life, per_player, type[], health, bots)` turns them on (price 0 = off). A player
+`ls_turret_setup(price, life, per_player, type[], health, bots)` turns them on (price 0 = off);
+`ls_turret_config(on, price, life, per_player, type[], health, bots)` is the same with on/off apart, so price 0
+is free (Last Stand's armory uses it: its ON column, bots included, and its PRICE). A player
 gets a kit from a shop line with `give=turret` (or `ls_turret_give`) and presses USE where it should
 stand; it goes 64 u in front of them on the floor, if there's room and no other turret within 80 u. Bots
 are offered one at a gate (`offer <bot> turret x y z 0 cost`) and pay and place it where they hold USE
