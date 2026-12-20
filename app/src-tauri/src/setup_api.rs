@@ -316,6 +316,8 @@ mod tests {
 
     #[tokio::test]
     async fn scan_job_and_guards() {
+        // (not while a test holds setup's one job slot: the job looked at below is idle)
+        let _turn = crate::setup::SLOT_TEST.lock().unwrap_or_else(|e| e.into_inner());
         let st = state();
         let (code, v) = call(&st, "GET", "/api/setup/scan", None, false).await;
         assert_eq!(code, StatusCode::OK);

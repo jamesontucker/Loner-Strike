@@ -1171,7 +1171,8 @@ mod wait_tests {
 #[cfg(test)]
 pub static SLOT_TEST: Mutex<()> = Mutex::new(());
 
-/// Until the slot is free again (a test's job ended), 20 s at most
+/// Until the slot is free again (a test's job ended), 20 s at most; then no job at all, as the
+/// other tests expect it (setup_api's sees "idle", not the test job's "done")
 #[cfg(test)]
 pub fn wait_idle_for_test() {
     let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
@@ -1179,6 +1180,8 @@ pub fn wait_idle_for_test() {
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
     assert_ne!(current().state, "running", "a test's job didn't end");
+    *CURRENT.lock().unwrap() = None;
+    *GIVES_WAY.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 #[cfg(test)]
