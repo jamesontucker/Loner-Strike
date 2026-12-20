@@ -1892,6 +1892,8 @@ impl Restore {
             let r = e.remote.clone().ok_or(INTERNAL)?;
             job.run(&step("srv-upload"), || {
                 let n = if self.is_new() { servers::upload(&e)? } else { servers::sync(&e, false)?.0 as u64 };
+                // (put back: the soundboard the machine had may not be what it has now, STAB L4)
+                crate::botvoice::micspam::forget_sent(&e.id);
                 // what the machine keeps itself (bans, admins, mutes) goes straight there:
                 // the background sync never sends those
                 for key in &owned {

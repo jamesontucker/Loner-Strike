@@ -821,6 +821,42 @@ fn has_botvoice(dir: &Path) -> bool {
     dir.join("addons/amxmodx/plugins/gm_botvoice.amxx").is_file()
 }
 
+/// Whether mic spam is on in a game (gm_micspam, a setting for every mode): as its last status
+/// said (status.json, which a server on a Linux machine sends back with each status), else its
+/// saved settings (global.cfg). Read here, never over SSH.
+fn micspam_on(dir: &Path) -> bool {
+    let data = dir.join("addons/amxmodx/data/gamemodes");
+    if let Ok(bytes) = std::fs::read(data.join("status.json")) {
+        let said = crate::rcon::latin1(&bytes).lines().find_map(|l| {
+            let v: Value = serde_json::from_str(l).ok()?;
+            (v["t"] == "setting" && v["cvar"] == "gm_micspam").then(|| v["value"].as_str().map(str::trim).unwrap_or("") != "0")
+        });
+        if let Some(on) = said {
+            return on;
+        }
+    }
+    crate::app_api::cfg_values(&data.join("global.cfg")).into_iter().any(|(k, v)| k.eq_ignore_ascii_case("gm_micspam") && !v.trim().is_empty() && v.trim() != "0")
+}
+
+/// Whether a server on a Linux machine is sent the soundboard (STAB L4): it has gm_botvoice (in the
+/// copy here, which setup keeps as the machine's) and mic spam is on there
+fn wants_board(game_dir: &Path) -> bool {
+    has_botvoice(game_dir) && micspam_on(game_dir)
+}
+
+/// How long after its `n`th failure in a row a server is tried again: 5 minutes, doubling, 6 hours
+/// at most (a machine that's gone isn't asked over SSH every 5 minutes for good)
+fn retry_after(n: u32) -> Duration {
+    Duration::from_secs((300u64 << n.saturating_sub(1).min(7)).min(6 * 3600))
+}
+
+/// A server's files were made again or put back (setup again, a backup restored): what it was sent
+/// may be gone there, so the soundboard goes again at the next look
+pub fn forget_sent(id: &str) {
+    let _ = std::fs::remove_file(remote_mark_path(id));
+    sync_state().failed.remove(id);
+}
+
 /// Into one game: put in, and the game told to read it again when it's running
 fn into_game(b: &Board, g: &crate::game::Game) {
     if g.remote.is_some() || !has_botvoice(&g.dir) {
@@ -841,7 +877,8 @@ struct Sync {
     at: Option<Instant>,
     /// remote servers being sent the soundboard now, and when one last failed
     sending: std::collections::HashSet<String>,
-    failed: std::collections::HashMap<String, Instant>,
+    /// when one last failed, and how many times in a row (retry_after)
+    failed: std::collections::HashMap<String, (Instant, u32)>,
 }
 
 static SYNC_STATE: std::sync::OnceLock<Mutex<Sync>> = std::sync::OnceLock::new();
@@ -869,7 +906,9 @@ pub fn sync(st: &Shared, now: bool) {
     }
     for e in crate::servers::load().into_iter().filter(|e| e.ready) {
         if e.remote.is_some() {
-            send_remote(&e, &b, now);
+            if wants_board(&e.dir.join(&e.game)) {
+                send_remote(&e, &b, now);
+            }
         } else if let Some(g) = crate::servers::game_for(&e.id, || None) {
             into_game(&b, &g);
         }
@@ -890,8 +929,8 @@ fn send_remote(e: &crate::servers::Entry, b: &Board, now: bool) {
     }
     {
         let mut s = sync_state();
-        // (one that failed is tried again after 5 minutes, or after a change)
-        if s.sending.contains(&e.id) || (!now && s.failed.get(&e.id).is_some_and(|t| t.elapsed() < Duration::from_secs(300))) {
+        // (one that failed is tried again later each time it fails again, or after a change)
+        if s.sending.contains(&e.id) || (!now && s.failed.get(&e.id).is_some_and(|(t, n)| t.elapsed() < retry_after(*n))) {
             return;
         }
         s.sending.insert(e.id.clone());
@@ -929,7 +968,8 @@ fn send_remote(e: &crate::servers::Entry, b: &Board, now: bool) {
             }
             Err(why) => {
                 eprintln!("mic spam: the soundboard didn't go to {}: {why}", e.id);
-                s.failed.insert(e.id.clone(), Instant::now());
+                let n = s.failed.get(&e.id).map_or(0, |f| f.1);
+                s.failed.insert(e.id.clone(), (Instant::now(), n.saturating_add(1)));
             }
         }
     });
@@ -1205,6 +1245,43 @@ pub fn routes() -> Router<Shared> {
 
 pub fn local_routes() -> Router<Shared> {
     Router::new().route("/api/micspam/pick", post(api_pick)).route("/api/micspam/pick-folder", post(api_pick_folder))
+}
+
+#[cfg(test)]
+mod stab_tests {
+    use super::*;
+
+    /// STAB L4: a Linux server gets the soundboard only with gm_botvoice and mic spam on (its last
+    /// status, else its saved settings: never asked over SSH), a failing one is tried again less
+    /// and less often, and a server made again or put back is sent it again
+    #[test]
+    fn the_soundboard_goes_only_where_it_plays() {
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "micspam-wants-").unwrap();
+        let data = root.join("addons/amxmodx/data/gamemodes");
+        std::fs::create_dir_all(&data).unwrap();
+        assert!(!wants_board(&root), "no gm_botvoice");
+        std::fs::create_dir_all(root.join("addons/amxmodx/plugins")).unwrap();
+        std::fs::write(root.join("addons/amxmodx/plugins/gm_botvoice.amxx"), b"x").unwrap();
+        assert!(!wants_board(&root), "mic spam off (its default)");
+        std::fs::write(data.join("global.cfg"), "bot_quota \"4\"\ngm_micspam \"1\"\n").unwrap();
+        assert!(wants_board(&root), "on in its saved settings");
+        // its last status says otherwise (switched off in game): that wins
+        std::fs::write(data.join("status.json"), "{\"t\":\"state\",\"map\":\"de_dust2\"}\n{\"t\":\"setting\",\"cvar\":\"gm_micspam\",\"value\":\"0\"}\n").unwrap();
+        assert!(!wants_board(&root));
+        std::fs::write(data.join("status.json"), "{\"t\":\"setting\",\"cvar\":\"gm_micspam\",\"value\":\"1\"}\n").unwrap();
+        assert!(wants_board(&root));
+        // backoff
+        assert_eq!((retry_after(1).as_secs(), retry_after(2).as_secs(), retry_after(3).as_secs()), (300, 600, 1200));
+        assert_eq!(retry_after(50).as_secs(), 6 * 3600);
+        // made again: the mark that it has this board goes
+        let mark = remote_mark_path("stab-l4");
+        std::fs::create_dir_all(mark.parent().unwrap()).unwrap();
+        std::fs::write(&mark, "board").unwrap();
+        sync_state().failed.insert("stab-l4".into(), (Instant::now(), 3));
+        forget_sent("stab-l4");
+        assert!(!mark.exists() && !sync_state().failed.contains_key("stab-l4"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }
 
 #[cfg(test)]

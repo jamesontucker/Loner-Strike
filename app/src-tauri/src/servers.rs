@@ -1982,6 +1982,11 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
     copy_navs(e);
     // the bases saved in Play, into the copy here: they go up with the rest (savedbases.rs)
     crate::savedbases::carry_quietly(e);
+    // set up again (all of it going up): the mic spammers' soundboard, sent straight to the machine
+    // and never part of the copy, goes again too (STAB L4)
+    if everything {
+        crate::botvoice::micspam::forget_sent(&e.id);
+    }
     let to = format!("{}/{}", crate::remote::server_dir(&e.id), e.game);
     let saved: Option<Manifest> = std::fs::read_to_string(manifest_path(e)).ok().and_then(|t| serde_json::from_str(&t).ok());
     let now = current_files(e);
@@ -3611,7 +3616,10 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
             }
             RemoteStart::new(id)
         };
-        if bots_changed {
+        // the Rules page's tables: the host's changes, kept in the copy here, back in their files
+        // there (an update may have laid the shipped ones in), then up with the rest (STAB M2)
+        let tables_changed = crate::modetables::before_start(&e.dir.join(&e.game));
+        if bots_changed || tables_changed {
             let _ = sync(&e, false);
         }
         // start options saved while the machine couldn't be reached go there first; and a
@@ -5116,7 +5124,7 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
     let mut args = vec!["-condebug".to_string()];
     let dir = client.hl.join(game);
     let borderless = crate::app_api::load_settings().overlay_borderless;
-    crate::overlay::before_play(&dir, borderless);
+    crate::overlay::before_join(&dir, borderless);
     if borderless {
         args.extend(crate::overlay::borderless_args(st.app.get().and_then(|a| crate::overlay::screen_size(a, &dir))));
     }

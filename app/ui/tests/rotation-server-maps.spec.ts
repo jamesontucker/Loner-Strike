@@ -154,6 +154,16 @@ test("another server's copy doesn't show on this one", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("STAB UI-04: a copy naming no server (to several servers, or started elsewhere) doesn't show on this one", async ({ page }) => {
+  const { errors } = await app(page, { job: () => ({ ...running("Copying maps to Dust2 only"), server: null }) });
+  await zeRotation(page);
+  await expect(page.getByTestId("rot-not-here")).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(page.getByTestId("rot-copying")).toHaveCount(0);
+  // and its Remove buttons and the like aren't held busy by it
+  expect(errors).toEqual([]);
+});
+
 test("a mode switched in game: the copy the app starts by itself shows, then what it added", async ({ page }) => {
   const box: { s?: { copied: boolean }; at?: number } = {};
   // (nothing for a few seconds, the switch is seen, the copy runs a few polls, then it's done)

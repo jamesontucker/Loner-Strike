@@ -316,6 +316,8 @@ mod tests {
 
     #[tokio::test]
     async fn scan_job_and_guards() {
+        // (not while a test holds setup's one job slot: the job looked at below is idle)
+        let _turn = crate::setup::SLOT_TEST.lock().unwrap_or_else(|e| e.into_inner());
         let st = state();
         let (code, v) = call(&st, "GET", "/api/setup/scan", None, false).await;
         assert_eq!(code, StatusCode::OK);
@@ -1266,7 +1268,11 @@ fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &
         updateswap::swap(&e.dir, changes).map_err(|why| match why {
             Why::Failed(why) => crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en(),
             Why::Edited(file) => edited(&file),
-        })
+        })?;
+        // the Rules page's tables: the host's changes back in the files the update laid in, before
+        // any of them goes to a Linux server's machine (modetables.rs, STAB M2)
+        crate::modetables::before_start(&e.dir.join(&e.game));
+        Ok::<(), String>(())
     };
     if e.remote.is_none() {
         swap()?;

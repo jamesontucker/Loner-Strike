@@ -904,15 +904,29 @@ pub fn host_var(key: &str) -> Option<String> {
     }
 }
 
+/// The app set GDK_BACKEND=x11 for its own window (linuxdesktop::use_xwayland: the person hadn't
+/// set one): it's the app's alone, so no program it starts gets it (STAB L3: a browser started by
+/// "Open in browser" on a Wayland desktop would run under XWayland, blurry with fractional scaling)
+static APP_GDK_BACKEND: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// linuxdesktop::use_xwayland set GDK_BACKEND itself
+pub fn app_set_gdk_backend() {
+    APP_GDK_BACKEND.store(true, std::sync::atomic::Ordering::SeqCst);
+}
+
 /// Applies host_env to a command; and its folder, when the app's own is inside the AppImage (its
 /// runtime starts the app there): the home folder, so a program left running (the browser, the game)
-/// isn't in a folder that's gone once the AppImage closes. A folder the caller sets wins.
+/// isn't in a folder that's gone once the AppImage closes. A folder the caller sets wins. The
+/// GDK_BACKEND the app set for itself (app_set_gdk_backend) is left out, AppImage or not.
 pub fn to_host(c: &mut Command) -> &mut Command {
     for (k, v) in host_env() {
         match v {
             Some(v) => c.env(k, v),
             None => c.env_remove(k),
         };
+    }
+    if APP_GDK_BACKEND.load(std::sync::atomic::Ordering::SeqCst) {
+        c.env_remove("GDK_BACKEND");
     }
     if let Some(appdir) = appimage_dir() {
         if std::env::current_dir().is_ok_and(|d| d.starts_with(&appdir)) {
@@ -1196,6 +1210,22 @@ mod host_env_tests {
 #[cfg(test)]
 mod tests {
     use std::process::Stdio;
+
+    /// STAB L3: the GDK_BACKEND=x11 the app set for its own window never reaches a program it starts
+    /// (a browser, the file manager, the game); one the person set themselves is theirs and stays
+    #[test]
+    fn the_apps_own_gdk_backend_stays_the_apps() {
+        let gdk = |c: &std::process::Command| c.get_envs().find(|(k, _)| *k == "GDK_BACKEND").map(|(_, v)| v.map(|v| v.to_os_string()));
+        super::app_set_gdk_backend();
+        let c = super::host_command("xdg-open");
+        assert_eq!(gdk(&c), Some(None), "taken out of the child's environment");
+        let c = super::command("xdg-open");
+        assert_eq!(gdk(&c), Some(None));
+        // (a caller that sets one itself, after: theirs)
+        let mut c = super::host_command("x");
+        c.env("GDK_BACKEND", "wayland");
+        assert_eq!(gdk(&c), Some(Some("wayland".into())));
+    }
 
     #[test]
     fn stamp_shape() {

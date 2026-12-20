@@ -84,7 +84,7 @@ pub fn is_shared(id: &str) -> bool {
 pub fn about_the_server(path: &str) -> bool {
     const PREFIXES: &[&str] = &[
         "/api/servers/", "/api/state", "/api/health", "/api/maps", "/api/modes/", "/thumb/", "/api/cmd", "/api/admins", "/api/community", "/api/extras", "/api/welcome",
-        "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/botsprays", "/api/gb/", "/api/sounds", "/api/mods/plugins", "/api/app/mode-settings", "/api/mapflag", "/api/control/me", "/api/control/invite",
+        "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/botsprays", "/api/gb/", "/api/sounds", "/api/mods/plugins", "/api/app/mode-settings", "/api/app/mode-tables", "/api/mapflag", "/api/control/me", "/api/control/invite",
     ];
     // "/api/servers/" covers a server's own pages, never the list itself; the others are a
     // path and what's under it ("/api/state", not "/api/statex")
@@ -468,7 +468,8 @@ mod tests {
 
     #[test]
     fn what_goes_to_the_owner() {
-        for p in ["/api/state", "/api/servers/sh-1/console", "/api/cmd", "/api/gb/jobs", "/thumb/de_dust2.png", "/api/control/me", "/api/app/mode-settings"] {
+        // (the Rules page's tables are the server's mod files, never your own game's: STAB M1)
+        for p in ["/api/state", "/api/servers/sh-1/console", "/api/cmd", "/api/gb/jobs", "/thumb/de_dust2.png", "/api/control/me", "/api/app/mode-settings", "/api/app/mode-tables"] {
             assert!(about_the_server(p), "{p}");
         }
         // this app's own: answered here

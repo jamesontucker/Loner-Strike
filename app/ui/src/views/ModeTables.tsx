@@ -8,7 +8,7 @@ import { useState } from "react";
 import { getJson, postJson, targetKey } from "../api";
 import { crossGo, pageOf } from "../hubs";
 import { hasText, serverText, tr } from "../i18n";
-import { BusyButton, useConfirm, useToast } from "../ui";
+import { BusyButton, LoadError, useConfirm, useToast } from "../ui";
 
 type Col = { key: string; kind: "int" | "float" | "bool"; min: number; max: number };
 type Row = { id: string; label: string; values: Record<string, string>; defaults: Record<string, string> };
@@ -30,13 +30,28 @@ const STUDIO: Record<string, [string, string]> = {
 };
 const TIER_COLORS = ["#d8d8d8", "#5fbf5f", "#5f8fdf", "#a46fdf", "#e0b040"];
 
+/** What's wrong with a cell's value, as the app checks it (modetables.rs tidy): a number in the
+ *  column's range, a whole one in a whole-number column. Null: fine. (STAB UI-05: marked here, never
+ *  rounded or refused by the app with nothing to show where) */
+export function cellProblem(c: Col, v: string): null | "number" | "range" | "whole" {
+  if (c.kind === "bool") return null;
+  const x = Number(v);
+  if (v.trim() === "" || !Number.isFinite(x)) return "number";
+  if (x < c.min || x > c.max) return "range";
+  if (c.kind === "int" && !Number.isInteger(x)) return "whole";
+  return null;
+}
+
 export function ModeTables({ mode }: { mode: string }) {
   const q = useQuery({
     queryKey: ["modeTables", targetKey(), mode],
     queryFn: () => getJson<Reply>(`/api/app/mode-tables?mode=${encodeURIComponent(mode)}`),
     enabled: HAS_TABLES.includes(mode),
   });
-  if (!HAS_TABLES.includes(mode) || !q.data) return null;
+  if (!HAS_TABLES.includes(mode)) return null;
+  // (the app or the server's machine didn't answer: said, with Try again, never an empty page: STAB UI-05)
+  if (q.isError && !q.data) return <LoadError text={tr("rules:tables.loadFailed")} onRetry={() => void q.refetch()} />;
+  if (!q.data) return null;
   if (q.data.error) return <p className="muted">{serverText(q.data)}</p>;
   return (
     <div className="mode-tables stack">
@@ -70,7 +85,13 @@ function GridTable({ mode, table }: { mode: string; table: Table }) {
     const r = table.rows.find((x) => x.id === id);
     return r && Object.entries(v).some(([k, val]) => val !== r.values[k]);
   });
-  const bad = changed.some(([, v]) => Object.values(v).some((x) => x.trim() === "" || !Number.isFinite(Number(x))));
+  const problemOf = (r: Row, c: Col) => {
+    const v = edits[r.id]?.[c.key];
+    return v === undefined || v === r.values[c.key] ? null : cellProblem(c, v);
+  };
+  const firstBad = table.rows.flatMap((r) => table.cols.filter((c) => r.values[c.key] !== undefined && problemOf(r, c)).map((c) => ({ r, c })))[0];
+  const bad = !!firstBad;
+  const num = (c: Col, x: number) => (c.kind === "int" ? String(Math.round(x)) : String(x));
   const offDefault = table.rows.filter((r) => Object.entries(r.defaults).some(([k, d]) => Number(r.values[k]) !== Number(d)));
   const studio = STUDIO[table.id];
   const send = async (rows: { id: string; values: Record<string, string> }[], what: "save" | "reset") => {
@@ -120,7 +141,8 @@ function GridTable({ mode, table }: { mode: string; table: Table }) {
                         aria-label={`${r.label}: ${tr(`rules:tables.cols.${c.key.toLowerCase()}`)}`}
                         value={value(r, c)}
                         title={r.defaults[c.key] !== undefined ? tr("rules:tables.default", { value: r.defaults[c.key] }) : undefined}
-                        className={edits[r.id]?.[c.key] !== undefined && edits[r.id][c.key] !== r.values[c.key] ? "edited" : undefined}
+                        aria-invalid={problemOf(r, c) ? true : undefined}
+                        className={[edits[r.id]?.[c.key] !== undefined && edits[r.id][c.key] !== r.values[c.key] ? "edited" : "", problemOf(r, c) ? "bad" : ""].filter(Boolean).join(" ") || undefined}
                         onChange={(e) => setEdits((x) => ({ ...x, [r.id]: { ...x[r.id], [c.key]: e.target.value } }))}
                       />
                       )}
@@ -160,6 +182,11 @@ function GridTable({ mode, table }: { mode: string; table: Table }) {
           </button>
         )}
       </div>
+      {firstBad && (
+        <p className="err-text" role="alert" data-testid="table-bad">
+          {tr(problemOf(firstBad.r, firstBad.c) === "whole" ? "rules:tables.badWhole" : "rules:tables.badCell", { row: firstBad.r.label, col: tr(`rules:tables.cols.${firstBad.c.key.toLowerCase()}`), min: num(firstBad.c, firstBad.c.min), max: num(firstBad.c, firstBad.c.max) })}
+        </p>
+      )}
     </section>
   );
 }
@@ -174,7 +201,8 @@ function LootTables({ mode, loot }: { mode: string; loot: Loot[] }) {
   const items = draft[table.name] ?? table.items;
   const edited = !!draft[table.name] && JSON.stringify(draft[table.name]) !== JSON.stringify(table.items);
   const total = items.reduce((n, i) => n + (Number(i.weight) || 0), 0);
-  const bad = items.length === 0 || items.some((i) => !/^[A-Za-z0-9_:.-]{1,23}$/.test(i.item) || !(i.weight >= 1));
+  // (as the app takes them: a weight from 1 to 1000, a tier from 1 to 5)
+  const bad = items.length === 0 || items.some((i) => !/^[A-Za-z0-9_:.-]{1,23}$/.test(i.item) || !(i.weight >= 1 && i.weight <= 1000) || !(i.tier >= 1 && i.tier <= 5));
   const put = (next: LootItem[]) => setDraft((d) => ({ ...d, [table.name]: next }));
   const change = (n: number, v: Partial<LootItem>) => put(items.map((x, i) => (i === n ? { ...x, ...v } : x)));
   const send = async (body: Record<string, unknown>, what: "save" | "reset") => {

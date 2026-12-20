@@ -14,8 +14,9 @@
 //! The mods read these files when a map starts, so a change counts from the next map. Some are
 //! files Loner-Strike ships (an update puts them back), so every change is also kept in
 //! `<data>/tables.ini` (`file<TAB>section<TAB>key<TAB>value`) and written into its file again
-//! before each start of the game or a server on this computer (`before_start`). New classes and
-//! weapons are Class Studio's and Weapon Studio's; these tables tune what's there.
+//! before each start of the game or a server (`before_start`; a server on a Linux machine: in the
+//! copy here, then sent up, see "reading and writing" below). New classes and weapons are Class
+//! Studio's and Weapon Studio's; these tables tune what's there.
 //!
 //! Routes: `GET /api/app/mode-tables?mode=<id>` (`{mode, tables: [{id, cols, rows}]}`),
 //! `POST /api/app/mode-tables` `{mode, table, rows: [{id, values: {col: "value"}}]}` or, for a
@@ -566,17 +567,28 @@ fn loot_text(tables: &[(String, Vec<(String, u32, u32)>)]) -> String {
 
 // ---- reading and writing a game's files ------------------------------------------------------
 
+// A server on a Linux machine (STAB H1, M2): its files are read as the server has them (ZP writes
+// its own on its first run there), held to the server's folder (remote::read_in: never through a
+// link out of it); and every change is written on the machine the way every other writer there
+// writes (remote::write_in: in the game's limits, folders made, written whole or not at all, never
+// through a link out of the folder) and into this computer's copy of the server too
+// (remote::put_game_file), tables.ini included. The copy here is the one source of truth for what
+// the host changed: before every start (servers.rs, here and on a machine) and after an update
+// goes into the copy (setup_api put_in), before_start writes those changes into the copy's files
+// again, and what it changed goes up with the sync. So an update that lays the shipped
+// zombieplague.ini or shconfig.cfg into the copy, and the upload after it, never undo them.
+
 fn read(g: &crate::game::Game, rel: &str) -> Result<Option<String>, String> {
     if let Some((r, dir)) = &g.remote {
-        return crate::remote::read_file_opt(r, &format!("{dir}/{rel}")).map(|b| b.map(|b| crate::rcon::latin1(&b)));
+        return crate::remote::read_in(r, &format!("{dir}/{rel}")).map(|b| b.map(|b| crate::rcon::latin1(&b)));
     }
     let p = g.dir.join(rel);
     Ok(p.is_file().then(|| crate::sys::read_latin1(&p).unwrap_or_default()))
 }
 
 fn write(g: &crate::game::Game, rel: &str, text: &str) -> Result<(), String> {
-    if let Some((r, dir)) = &g.remote {
-        return crate::remote::write_file(r, &format!("{dir}/{rel}"), &crate::sys::latin1_bytes(text));
+    if g.remote.is_some() {
+        return crate::remote::put_game_file(g, rel, &crate::sys::latin1_bytes(text));
     }
     let p = g.dir.join(rel);
     if let Some(d) = p.parent() {
@@ -617,10 +629,13 @@ fn loc_of(file: &str, section: &str, key: &str) -> Option<Loc> {
     Some(Loc::Key { file, section: section.to_string(), key: key.to_string() })
 }
 
-/// Before Play or a server start on this computer: the tables' changes back in their files (an
-/// update puts the shipped zombieplague.ini or shconfig.cfg back). Never stops the start.
-pub fn before_start(game_dir: &Path) {
-    let Ok(kept) = std::fs::read_to_string(game_dir.join(DATA).join(KEPT)) else { return };
+/// Before Play or a server's start (on this computer, or the copy here of one on a Linux machine),
+/// and after an update goes into a server's copy: the tables' changes back in their files (an
+/// update puts the shipped zombieplague.ini or shconfig.cfg back). Whether it changed a file (a
+/// server on a machine then gets them with a sync). Never stops the start.
+pub fn before_start(game_dir: &Path) -> bool {
+    let Ok(kept) = std::fs::read_to_string(game_dir.join(DATA).join(KEPT)) else { return false };
+    let mut wrote = false;
     let mut by_file: BTreeMap<&'static str, Vec<(Loc, String)>> = BTreeMap::new();
     for [f, s, k, v] in kept_lines(&kept) {
         if let Some(loc) = loc_of(&f, &s, &k) {
@@ -637,11 +652,13 @@ pub fn before_start(game_dir: &Path) {
             }
         }
         if new != text {
-            if let Err(e) = crate::sys::write_latin1_atomic(&p, &new) {
-                crate::diagnostics::log_error("mode tables", &format!("{rel}: {e}"));
+            match crate::sys::write_latin1_atomic(&p, &new) {
+                Ok(()) => wrote = true,
+                Err(e) => crate::diagnostics::log_error("mode tables", &format!("{rel}: {e}")),
             }
         }
     }
+    wrote
 }
 
 // ---- routes ---------------------------------------------------------------------------------
@@ -882,6 +899,78 @@ mod tests {
         before_start(&dir);
         assert_eq!(std::fs::read_to_string(dir.join(SH_CONFIG)).unwrap(), "batman_level 0\nbatman_health 300\n");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A server on a Linux machine, its copy here with the shipped shconfig.cfg, the machine stood in for
+    /// (remote::stand_in) with it too and ZP 5's own zp_zombieclasses.ini (ZP wrote it on its first run
+    /// there, in a folder the copy here doesn't have)
+    fn linux_server(root: &Path) -> (crate::game::Game, String, crate::remote::stand_in::Guard) {
+        let mut g = crate::game::Game::with_app_dir(&root.join("srv"), "cstrike", &root.join("app"));
+        let there = "loner-strike/servers/t/cstrike".to_string();
+        g.remote = Some((crate::remote::RemoteInfo { host: "192.0.2.1".into(), user: "ls".into(), key: root.join("key"), ssh_port: 22, host_key: None }, there.clone()));
+        std::fs::create_dir_all(g.dir.join("addons/amxmodx/configs/shero")).unwrap();
+        std::fs::write(g.dir.join(SH_CONFIG), SH_SHIPPED).unwrap();
+        let zp5 = "[Classic Zombie]\nNAME = Classic Zombie\nHEALTH = 1800\n";
+        let (sh_there, zp_there) = (format!("{there}/{SH_CONFIG}"), format!("{there}/{ZP5_ZOMBIES}"));
+        let m = crate::remote::stand_in::machine(&[(sh_there.as_str(), SH_SHIPPED.as_bytes()), (zp_there.as_str(), zp5.as_bytes())]);
+        (g, there, m)
+    }
+
+    /// The edits linux_server's tests make: a hero, a ZP 5 class, a loot table
+    fn edit_linux_server(g: &crate::game::Game) {
+        let edit = |mode: &str, table: &str, id: &str, k: &str, v: &str| {
+            let req: SetReq = serde_json::from_value(json!({"mode": mode, "table": table, "rows": [{"id": id, "values": {k: v}}]})).unwrap();
+            save(g, req)
+        };
+        assert_eq!(edit("shero", "sh_heroes", "batman", "health", "200"), Ok(1));
+        assert_eq!(edit("zp5", "zp5_zombies", "Classic Zombie", "HEALTH", "2500"), Ok(1));
+        let req: SetReq = serde_json::from_value(json!({"mode": "br", "table": "loot", "name": "default", "items": [{"item": "vest1", "weight": 5, "tier": 1}]})).unwrap();
+        assert_eq!(save(g, req), Ok(1));
+    }
+
+    /// STAB H1: a Linux server's tables are read and written held to its folder: every write through
+    /// the fenced writer (remote::write_in: the game's limits, folders made, whole or not at all,
+    /// never through a link out of the folder), never plain SFTP
+    #[test]
+    fn a_linux_servers_tables_go_through_the_fence() {
+        use crate::remote::stand_in;
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "modetables-fence-").unwrap();
+        let (g, there, m) = linux_server(&root);
+        edit_linux_server(&g);
+        let writes = stand_in::with(|m| m.writes.clone());
+        assert!(!writes.is_empty() && writes.iter().all(|(how, _)| *how == "write_in"), "every write fenced: {writes:?}");
+        let on_machine = |rel: &str| stand_in::with(|m| m.files.get(&format!("{there}/{rel}")).map(|b| crate::rcon::latin1(b)));
+        assert_eq!(on_machine(SH_CONFIG).as_deref().and_then(|t| cfg_get(t, "batman_health")).as_deref(), Some("200"));
+        assert_eq!(on_machine(ZP5_ZOMBIES).as_deref().and_then(|t| amx_get(t, "Classic Zombie", "HEALTH")).as_deref(), Some("2500"));
+        assert!(on_machine(&format!("{DATA}/{KEPT}")).is_some_and(|t| t.contains("batman_health\t200")));
+        drop(m);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// STAB M2: every change on a Linux server is in this computer's copy too, tables.ini with it (the
+    /// one source of truth), so an app update laying the shipped file into the copy, then the start
+    /// (before_start on the copy: what the sync then sends up), keep the host's change
+    #[test]
+    fn a_linux_servers_table_changes_stay_in_the_copy() {
+        use crate::remote::stand_in;
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "modetables-copy-").unwrap();
+        let (g, there, m) = linux_server(&root);
+        edit_linux_server(&g);
+        // the copy here: the same files as the machine, tables.ini and the loot table too (folders made)
+        let rels = [SH_CONFIG.to_string(), ZP5_ZOMBIES.to_string(), format!("{DATA}/{KEPT}"), format!("{DATA}/br.loot.ini")];
+        for rel in &rels {
+            let (a, b) = (std::fs::read(g.dir.join(rel)).ok(), stand_in::with(|m| m.files.get(&format!("{there}/{rel}")).cloned()));
+            assert!(a.is_some() && a == b, "{rel}: here {:?}, there {:?}", a.map(|b| crate::rcon::latin1(&b)), b.map(|b| crate::rcon::latin1(&b)));
+        }
+        let here = |rel: &str| std::fs::read(g.dir.join(rel)).ok().map(|b| crate::rcon::latin1(&b));
+        // an app update lays the shipped shconfig.cfg into the copy: the start (or the update's own
+        // put_in) writes the change back before anything goes up, and says so (the sync follows)
+        std::fs::write(g.dir.join(SH_CONFIG), SH_SHIPPED).unwrap();
+        assert!(before_start(&g.dir), "the change back in the copy");
+        assert_eq!(here(SH_CONFIG).as_deref().and_then(|t| cfg_get(t, "batman_health")).as_deref(), Some("200"));
+        assert!(!before_start(&g.dir), "nothing more to do");
+        drop(m);
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// The routes as the Rules page calls them, on the files Loner-Strike ships: each table edited, the

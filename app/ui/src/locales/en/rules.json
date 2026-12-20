@@ -303,6 +303,9 @@
     "defaults": "Back to the defaults",
     "defaultsAsk": "Put {{table}} back to the mod's own numbers?",
     "default": "Default: {{value}}",
+    "loadFailed": "Couldn't load these tables. The app, or the server's machine, didn't answer.",
+    "badCell": "{{row}} ({{col}}): type a number from {{min}} to {{max}}.",
+    "badWhole": "{{row}} ({{col}}): type a whole number from {{min}} to {{max}}.",
     "newClasses": "New classes: Class Studio",
     "newWeapons": "New weapons: Weapon Studio",
     "cols": {
@@ -361,7 +364,7 @@
       "yours": "changed",
       "shipped": "Back to the shipped table",
       "shippedAsk": "Put the {{table}} table back the way Loner-Strike ships it?",
-      "badItem": "Every item needs a name (a gun like ak47, or vest1, bandage, hp:50...) and a weight of 1 or more.",
+      "badItem": "Every item needs a name (a gun like ak47, or vest1, bandage, hp:50...) and a weight from 1 to 1000.",
       "tiers": {
         "1": "1 white",
         "2": "2 green",

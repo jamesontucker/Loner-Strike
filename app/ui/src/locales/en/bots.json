@@ -376,6 +376,7 @@
     "added_other": "Added {{count}} to the soundboard.",
     "notSound": "{{name}} isn't a sound file the soundboard takes. Use MP3, WAV, Ogg or FLAC.",
     "tooBig": "{{name}} is bigger than {{mb}} MB. Use a smaller file.",
+    "cantRead": "Couldn't add {{name}}: it couldn't be read (a file still in the cloud, or moved), or the app didn't answer. Try it again.",
     "play": "Play",
     "stop": "Stop",
     "playName": "Play {{name}}",

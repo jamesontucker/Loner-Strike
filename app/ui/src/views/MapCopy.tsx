@@ -259,11 +259,13 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
 export type MissingMap = { name: string; copy: boolean; czOnly?: boolean; mod?: number | null; why?: string };
 type Installed = { mod: number; section: string; name?: string; maps?: string[]; copied?: boolean };
 
-/** The copy running for this server, with its label ("Copying 4 maps for Zombie Escape…"), or null. */
+/** The copy running for this server, with its label ("Copying 4 maps for Zombie Escape…"), or null.
+ *  Only a copy naming this server (mapcopy.rs gives a copy to one server its id): one to several
+ *  servers, or started elsewhere, shows where it was started, never on every server's page (STAB UI-04). */
 export function useServerCopy(server: string) {
   // (a copy the app starts by itself, after a mode switched in game, shows within a few seconds)
   const job = useSetupJobWatch(4000).data;
-  if (job?.state !== "running" || job.kind !== KIND || (job.server && job.server !== server)) return null;
+  if (job?.state !== "running" || job.kind !== KIND || job.server !== server) return null;
   const step = job.steps.find((s) => s.state === "running") ?? job.steps[0];
   return step?.label || tr("mapCopy:copyProgress.copyingMaps");
 }
