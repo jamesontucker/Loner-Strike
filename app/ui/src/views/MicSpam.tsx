@@ -206,7 +206,15 @@ export function Soundboard({ server = false }: { server?: boolean } = {}) {
           t.problems.push(tr("bots:micspam.tooBig", { name: f.name, mb }));
           continue;
         }
-        const r = await post("/api/micspam/add", { name: f.name, data: await base64Of(f) });
+        // (one that can't be read, an iCloud or OneDrive placeholder or one deleted meanwhile, or an
+        // answer that didn't come: said with its name, and the rest still go: STAB UI-03)
+        let r: Board;
+        try {
+          r = await post("/api/micspam/add", { name: f.name, data: await base64Of(f) });
+        } catch {
+          t.problems.push(tr("bots:micspam.cantRead", { name: f.name }));
+          continue;
+        }
         if (r.error) t.problems.push(serverText(r));
         else {
           took(r);

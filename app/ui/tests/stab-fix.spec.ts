@@ -49,3 +49,34 @@ test("UI-02: a Mic spammers sample stops when its page closes, and only one play
   await board(page).locator(`[data-clip="${SONG.id}"] .ms-play`).click();
   await expect.poll(async () => (await media(page)).filter((m) => !m.paused).length).toBe(1);
 });
+
+test("UI-03: one file that can't be read is named, and the files after it still go", async ({ page }) => {
+  await page.addInitScript(() => {
+    const read = FileReader.prototype.readAsDataURL;
+    FileReader.prototype.readAsDataURL = function (this: FileReader, f: Blob) {
+      // (a file that went away or can't be read: an iCloud placeholder, one deleted meanwhile)
+      if ((f as File).name === "b.wav") {
+        setTimeout(() => this.onerror?.(new ProgressEvent("error") as ProgressEvent<FileReader>), 0);
+        return;
+      }
+      return read.call(this, f);
+    };
+  });
+  const posts: [string, Record<string, unknown>][] = [];
+  const b = micspam({ clips: micspam().clips });
+  await open(page, {
+    live: true, posts, micspam: b,
+    handle: (path, post, body) => (post && path === "/api/micspam/add" ? { ...b, clips: [...b.clips, { ...SONG, id: `u${(body as { name: string }).name}`, name: (body as { name: string }).name }], soundsAdded: 1, musicAdded: 0 } : undefined),
+  });
+  await page.locator('.bots-nav .settings-nav [data-part="micspam"]').click();
+  const tone = wav(1);
+  await board(page).locator('input[type="file"][accept]').setInputFiles([
+    { name: "a.wav", mimeType: "audio/wav", buffer: tone },
+    { name: "b.wav", mimeType: "audio/wav", buffer: tone },
+    { name: "c.wav", mimeType: "audio/wav", buffer: tone },
+  ]);
+  await expect.poll(() => posts.filter(([p]) => p === "/api/micspam/add").map(([, x]) => x.name)).toEqual(["a.wav", "c.wav"]);
+  await expect(page.getByText(/Couldn't add b\.wav/)).toBeVisible();
+  await expect(page.getByText(/Added 2/)).toBeVisible();
+  await expect(page.getByText("Couldn't reach the app. Try again.")).toHaveCount(0);
+});
