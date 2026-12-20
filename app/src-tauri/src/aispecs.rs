@@ -312,7 +312,7 @@ mod tests {
         assert_eq!(get(&v, "speech_base"), ("ok", "few-threads"));
         assert_eq!(get(&v, "speech_small"), ("slow", "below-min"));
         // a slow measured order model
-        let v = verdicts(&Facts { orders_ms: Some(2000), ..small });
+        let v = verdicts(&Facts { orders_ms: Some(2000), gpu: None, ..small });
         assert_eq!(get(&v, "orders_small"), ("slow", "measured"));
         // an old processor (no AVX2): no speech and no order model (ls-intent and ls-voice are made for AVX2;
         // the game's phrase matcher reads orders), AI Conversation still runs (llama.cpp picks its build)
