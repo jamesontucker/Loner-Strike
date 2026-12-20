@@ -29,6 +29,14 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Gate rule from here on (coordinator, after PL-1): every gate runs the merged pin's own build output, never a branch's binaries. Before the final
+install-4 gates, F:\ls-dev\c13\ghash.ps1 -Pin <pin> -Brain <dll> [-Exe <pkg exe>] checks every amxx (against F:\ls-dev\amxx123, built by g13a
+from the merged tree), mp.dll and the package exe in each gate copy (zz-upd, practice, aisrv, nights game, co-op server) and goes in the gate log.
+First run (r60d): zz-upd, practice, nights, co-op all OK; aisrv DIFFERENT - the voice gates only laid gm_botchat/botvoice/people/extras, so g13
+(install 2) and g14 (install 3) ran 33 older plugins beside them; r15vg.cmd now lays every merged plugin and logs ghash first. Rechecks owed:
+install 3's held-suggestion bench night and the Practice sugdead check (both ran sugdead's own gm_tactics.amxx) - again on the merged plugins once
+stab-fix-plugins (PL-1) lands. **Owner's install notes: install 3 (on the PC now) has the dead-caller regression (a suggestion to a dead caller is
+answered at once, not held); install 4 fixes it.**
 ## Install 4 also waits for (coordinator): stab-fix-app-120 (modetables remote writes, mode tables on shared servers, keeping remote edits,
 auto-copy and setup-slot issues, GDK leaking to child processes, the soundboard push, the mic-spam UI), stab-fix-career-120 (co-op with a Coach
 host, photos on import, HC-1, the Needs you fund check, Timeout in round 1, the lows), stab-fix-plugins-120 (PL-1: the dead-caller hold my install-3
