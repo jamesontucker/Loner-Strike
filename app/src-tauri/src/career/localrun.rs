@@ -184,7 +184,8 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     let req = crate::app_api::LaunchReq { map: Some(map.into()), mode: Some("classic".into()), bots: Some(15), settings, ..Default::default() };
     let r = crate::app_api::launch(st, true, req, crate::app_api::StartExtra::default()).await;
     assert!(r.get("ok").is_some(), "Quick play start: {r}");
-    tokio::time::sleep(Duration::from_secs(60)).await;
+    // (three rounds or so: a side's plan is optional some rounds - "LS_PLAN none" - so one round could pick none by chance)
+    tokio::time::sleep(Duration::from_secs(150)).await;
     stop_all();
     let g = st.game().unwrap();
     keep_logs(&g.dir, &out);
