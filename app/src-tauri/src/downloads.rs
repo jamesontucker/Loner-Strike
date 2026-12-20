@@ -59,6 +59,10 @@ fn client() -> &'static reqwest::blocking::Client {
             .connect_timeout(Duration::from_secs(15))
             .tcp_keepalive(Duration::from_secs(30))
             .timeout(STALL)
+            // (SEC-L2: redirects as every app client takes them, never down to http:// nor to this
+            // computer or the local network, by address or by name)
+            .redirect(crate::sys::redirect_policy())
+            .dns_resolver(crate::sys::redirect_dns())
             .build()
             .expect("https client")
     })

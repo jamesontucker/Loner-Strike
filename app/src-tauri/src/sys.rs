@@ -576,7 +576,7 @@ fn redirect_target(host: &str) -> bool {
 /// The app's HTTP clients' name lookups: a name a public address redirected to (REDIRECTED_TO)
 /// connects only to public addresses, whatever its DNS says by then. The rule is on the address
 /// connected to, not on the name's text.
-struct RedirectDns;
+pub struct RedirectDns;
 
 impl reqwest::dns::Resolve for RedirectDns {
     fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
@@ -646,6 +646,11 @@ fn redirect_hold(first: Option<&reqwest::Url>, to: &reqwest::Url) -> Option<Stri
     (first.and_then(|f| f.host_str()).map(str::to_ascii_lowercase).as_deref() != Some(&host.to_ascii_lowercase())).then(|| host.to_ascii_lowercase())
 }
 
+/// The name lookups every client that takes redirect_policy takes with it (RedirectDns)
+pub fn redirect_dns() -> std::sync::Arc<RedirectDns> {
+    std::sync::Arc::new(RedirectDns)
+}
+
 /// A blocking HTTPS client. Only use from std threads or spawn_blocking.
 /// For big downloads: hours for the whole download (a slow connection still gets there; a
 /// dropped one is resumed), and keepalives so a dead connection is noticed.
@@ -658,7 +663,7 @@ pub fn http_download() -> &'static reqwest::blocking::Client {
             .tcp_keepalive(Duration::from_secs(30))
             .timeout(Duration::from_secs(3 * 3600))
             .redirect(redirect_policy())
-            .dns_resolver(std::sync::Arc::new(RedirectDns))
+            .dns_resolver(redirect_dns())
             .build()
             .expect("https client")
     })
@@ -671,7 +676,7 @@ pub fn http() -> &'static reqwest::blocking::Client {
         reqwest::blocking::Client::builder()
             .connect_timeout(Duration::from_secs(15))
             .redirect(redirect_policy())
-            .dns_resolver(std::sync::Arc::new(RedirectDns))
+            .dns_resolver(redirect_dns())
             .build()
             .expect("https client")
     })
@@ -1534,6 +1539,40 @@ mod windows_tests {
         assert_eq!(redirect_hold(Some(&u("https://gamebanana.com/dl/1")), &u("https://GameBanana.com/dl/2")), None);
         assert_eq!(redirect_hold(Some(&u("https://gamebanana.com/dl/1")), &u("https://93.184.216.34/")), None);
         assert_eq!(redirect_hold(Some(&u("http://192.168.1.5/fastdl")), &u("http://nas.lan/fastdl")), None);
+    }
+
+    /// SEC-L2: every HTTP client the app builds follows redirects only by redirect_policy, with
+    /// its name lookups (RedirectDns), or never follows one (the pinned shared-control clients): no
+    /// client of its own (the downloads' had none) is led to this computer or the local network
+    #[test]
+    fn every_http_client_takes_the_redirect_guard() {
+        fn walk(d: &Path, out: &mut Vec<PathBuf>) {
+            for e in std::fs::read_dir(d).unwrap().flatten() {
+                let p = e.path();
+                if p.is_dir() {
+                    walk(&p, out);
+                } else if p.extension().is_some_and(|x| x == "rs") {
+                    out.push(p);
+                }
+            }
+        }
+        let mut files = vec![];
+        walk(&Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut files);
+        let mut clients = 0;
+        // (put together here, so this test isn't one)
+        let builder = ["Client", "::builder()"].concat();
+        for f in files {
+            let text = std::fs::read_to_string(&f).unwrap();
+            for (at, _) in text.match_indices(&builder) {
+                let chain = &text[at..at + text[at..].find(".build()").unwrap_or(text.len() - at)];
+                let guarded = chain.contains(".redirect(redirect_policy())") || chain.contains(".redirect(sys::redirect_policy())") || chain.contains(".redirect(crate::sys::redirect_policy())");
+                let dns = chain.contains(".dns_resolver(redirect_dns())") || chain.contains(".dns_resolver(sys::redirect_dns())") || chain.contains(".dns_resolver(crate::sys::redirect_dns())");
+                let never = chain.contains(".redirect(reqwest::redirect::Policy::none())");
+                assert!((guarded && dns) || never, "{}: a client without the redirect guard: {chain}", f.display());
+                clients += 1;
+            }
+        }
+        assert!(clients >= 5, "{clients}");
     }
 
     /// 2.0 security review: one IPv4 rule for every form of an address

@@ -378,6 +378,10 @@ fn too_big_read() -> ssh2::Error {
 
 /// Runs a shell command; its exit code and output (stderr folded in).
 pub fn exec(r: &RemoteInfo, cmd: &str) -> Result<(i32, String), String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::ran(cmd) {
+        return v;
+    }
     with_session(r, |s| {
         s.set_timeout(120_000);
         let mut ch = s.channel_session()?;
@@ -400,6 +404,10 @@ pub fn exec_quick(r: &RemoteInfo, cmd: &str) -> Result<(i32, String), String> {
 /// exec_quick with a longer limit, for commands that take a while to finish (stopping a
 /// server) but shouldn't wait behind an upload.
 pub fn exec_quick_for(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, String), String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::ran(cmd) {
+        return v;
+    }
     with_session_quick(r, |s, started| {
         s.set_timeout(secs * 1000);
         let mut ch = s.channel_session()?;
@@ -416,6 +424,10 @@ pub fn exec_quick_for(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, Stri
 /// exec_quick_for, with `input` on the command's stdin (what mustn't be in its arguments: every
 /// program of the account can read those in /proc)
 pub fn exec_quick_input(r: &RemoteInfo, cmd: &str, input: &[u8], secs: u32) -> Result<(i32, String), String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::ran(cmd) {
+        return v;
+    }
     with_session_quick(r, |s, started| {
         s.set_timeout(secs * 1000);
         let mut ch = s.channel_session()?;
@@ -448,6 +460,14 @@ pub fn exec_in_for(r: &RemoteInfo, id: &str, cmd: &str) -> Result<(i32, String),
 pub fn exec_quick_in(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, String), String> {
     let l = crate::gamelimits::of(r)?;
     exec_quick_for(r, &crate::gamelimits::command(l.as_ref(), cmd), secs)
+}
+
+/// exec_quick_for of a command that reads in the server's folder `dir` is in: in that server's
+/// fence, reading held to it too (SEC-H1). Refused for a folder outside every server's.
+pub fn exec_quick_reading(r: &RemoteInfo, dir: &str, cmd: &str, secs: u32) -> Result<(i32, String), String> {
+    let within = servers_folder(dir).ok_or_else(|| not_read_outside(dir))?;
+    let l = crate::gamelimits::of(r)?;
+    exec_quick_for(r, &crate::gamelimits::command_fenced(l.as_ref(), &crate::gamelimits::Fence::Reads(within), cmd), secs)
 }
 
 /// A script all of which is in a server's folder (fenced to `f`), its output passed on line by line
@@ -567,16 +587,11 @@ fn remove_sh(paths: &[String], held: &[Option<String>]) -> String {
 const READ_END: &[u8] = b"\nLS-READ-END";
 
 /// A file in a server's folder, or None if it isn't there. Any other failure is an error, never
-/// an empty file.
+/// an empty file. Every one is read_in (SEC-H1): held to that server's folder, in its fence with
+/// reading held to it too, so a link the game left there that leads out of it is refused, never
+/// followed (a map cycle made a link to another server's lsrcon.cfg came back whole before).
 pub fn read_file_opt(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, String> {
-    #[cfg(test)]
-    if let Some(v) = stand_in::read(path) {
-        return v;
-    }
-    let l = crate::gamelimits::of(r)?;
-    let p = shell_quote(path);
-    let cmd = crate::gamelimits::filter(l.as_ref(), &format!("export LC_ALL=C; if cat -- {p} 2>/dev/null; then printf '\\nLS-READ-END'; exit 0; fi; cat -- {p} 2>&1 >/dev/null | grep -q 'No such file' && exit 44; exit 45"));
-    read_by(r, path, &cmd)
+    read_in(r, path)
 }
 
 /// read_file_opt held to the server's own folder, as write_in writes: in its fence (the game's
@@ -590,9 +605,23 @@ pub fn read_in(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, String> {
         return v;
     }
     let l = crate::gamelimits::of(r)?;
-    let within = held_to(path)?;
-    let cmd = crate::gamelimits::filter_fenced(l.as_ref(), &fence_of(path), &read_in_sh(path, within.as_deref()));
-    read_by(r, path, &cmd)
+    read_by(r, path, &read_in_cmd(l.as_ref(), path)?)
+}
+
+/// read_in's command, as it goes to the machine: its script in the server's fence with reading
+/// held to that folder (SEC-H1: whatever a link on the way leads to by the time it's read)
+fn read_in_cmd(l: Option<&crate::gamelimits::Limits>, path: &str) -> Result<String, String> {
+    let within = held_to(path).map_err(|_| not_read_outside(path))?;
+    Ok(crate::gamelimits::filter_fenced(l, &read_fence_of(path), &read_in_sh(path, within.as_deref())))
+}
+
+/// The fence a read of a path runs in: its server's own folder, reading held to it too (SEC-H1)
+fn read_fence_of(path: &str) -> crate::gamelimits::Fence {
+    servers_folder(path).map(crate::gamelimits::Fence::Reads).unwrap_or(crate::gamelimits::Fence::Servers)
+}
+
+fn not_read_outside(path: &str) -> String {
+    crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", path).arg("details", "outside this server's folder").en()
 }
 
 /// read_in's command: the file and READ_END on the output; exit 44 when it isn't there, 45 (the
@@ -613,8 +642,53 @@ fn read_in_sh(path: &str, within: Option<&str>) -> String {
     )
 }
 
+/// Prints a file of a server's folder (`argv[2]`, from that folder `argv[1]` on), the last `argv[3]`
+/// bytes of it when that isn't 0, opening it a part at a time from the folder down with no link
+/// followed anywhere on the way or as the file itself (the kernel refuses each, O_NOFOLLOW): never
+/// another file, whatever the game swaps in meanwhile. Anything else (not there, a link, not a
+/// plain file, "..") prints nothing. (SEC-H1, for the reads the app makes every few seconds, a
+/// server's status and console: as safe as the fence without starting a service each time.)
+const PLAIN_READ_PY: &str = r#"import os, stat, sys
+try:
+    fd = os.open(sys.argv[1], os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+    parts, tail = sys.argv[2].split("/"), int(sys.argv[3])
+    if any(p in ("", ".", "..") for p in parts):
+        raise OSError("not a plain path")
+    for p in parts[:-1]:
+        n = os.open(p, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=fd)
+        os.close(fd)
+        fd = n
+    f = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=fd)
+    st = os.fstat(f)
+    if not stat.S_ISREG(st.st_mode):
+        raise OSError("not a plain file")
+    if tail and st.st_size > tail:
+        os.lseek(f, st.st_size - tail, 0)
+    while True:
+        b = os.read(f, 65536)
+        if not b:
+            break
+        sys.stdout.buffer.write(b)
+    sys.stdout.buffer.flush()
+except (OSError, ValueError):
+    pass
+"#;
+
+/// A command printing a file of a server's folder as PLAIN_READ_PY reads it (its last `tail` bytes
+/// when that isn't 0): nothing for one outside every server's folder. Runs from the home folder.
+pub fn plain_read_sh(path: &str, tail: u64) -> String {
+    match servers_folder(path) {
+        Some(w) => format!("/usr/bin/python3 -I -S -c {} {} {} {tail}", shell_quote(PLAIN_READ_PY), shell_quote(&w), shell_quote(&below(&w, path))),
+        None => "true".into(),
+    }
+}
+
 /// Runs a read command (read_file_opt's, read_in's) and takes the file from its output
 fn read_by(r: &RemoteInfo, path: &str, cmd: &str) -> Result<Option<Vec<u8>>, String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::ran(cmd) {
+        return v.map(|_| None);
+    }
     let (code, mut v, err) = with_session(r, |s| {
         s.set_timeout(120_000);
         let mut ch = s.channel_session()?;
@@ -2651,9 +2725,18 @@ pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
 
 /// The last lines of the server's console log.
 pub fn console(r: &RemoteInfo, id: &str, game: &str) -> Vec<String> {
-    exec_quick_in(r, &format!("tail -n 200 \"$HOME/{}/{game}/qconsole.log\" 2>/dev/null", server_dir(id)), 15)
-        .map(|(_, o)| o.lines().map(String::from).collect())
+    // (never through a link the game left: plain_read_sh. The last 64 KB, then its last 200 lines,
+    // a line cut at the start left out)
+    const TAIL: u64 = 64 << 10;
+    exec_quick(r, &format!("cd \"$HOME\" && {}", plain_read_sh(&format!("{}/{game}/qconsole.log", server_dir(id)), TAIL)))
+        .map(|(_, o)| last_lines(&o, 200, o.len() as u64 >= TAIL))
         .unwrap_or_default()
+}
+
+/// The last `n` lines of a file's end, the first one left out when the end was cut there
+fn last_lines(text: &str, n: usize, cut: bool) -> Vec<String> {
+    let lines: Vec<&str> = text.lines().skip(usize::from(cut)).collect();
+    lines[lines.len().saturating_sub(n)..].iter().map(|l| l.to_string()).collect()
 }
 
 /// Takes the server off the machine: the service, its folder, its website status page
@@ -2850,18 +2933,34 @@ fn listening_ports(text: &str) -> std::collections::BTreeSet<u16> {
         .collect()
 }
 
+/// Files of a server's folder (`rels` from `dir` in it), each None when it isn't there. Read in
+/// that server's fence with reading held to it (SEC-H1), and a file that is, or is reached through,
+/// a link leading out of the server's folder is taken as not there: never read.
 pub fn cat_files(r: &RemoteInfo, dir: &str, rels: &[&str]) -> Result<Vec<Option<Vec<u8>>>, String> {
-    let names = rels.iter().map(|f| shell_quote(f)).collect::<Vec<_>>().join(" ");
-    let cmd = format!(
-        "cd {} 2>/dev/null || exit 0; for f in {names}; do printf {}; if [ -f \"$f\" ]; then printf Y; cat \"$f\"; else printf N; fi; done",
-        shell_quote(dir),
-        shell_quote(&CAT_MARK.replace('\n', "\\n"))
-    );
-    let (code, out) = exec_quick_in(r, &cmd, 15)?;
+    let l = crate::gamelimits::of(r)?;
+    let (code, out) = exec_quick_for(r, &cat_files_cmd(l.as_ref(), dir, rels)?, 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntReadTheServersFiles", "Couldn't read the server's files ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(split_cat(&out, rels.len()))
+}
+
+/// cat_files' command, as it goes to the machine
+fn cat_files_cmd(l: Option<&crate::gamelimits::Limits>, dir: &str, rels: &[&str]) -> Result<String, String> {
+    let within = servers_folder(dir).ok_or_else(|| not_read_outside(dir))?;
+    Ok(crate::gamelimits::command_fenced(l, &crate::gamelimits::Fence::Reads(within.clone()), &cat_files_sh(&within, dir, rels)))
+}
+
+/// cat_files' script: each file where it really is (every link on the way followed), read only
+/// when that's in the server's folder `within`
+fn cat_files_sh(within: &str, dir: &str, rels: &[&str]) -> String {
+    let names = rels.iter().map(|f| shell_quote(f)).collect::<Vec<_>>().join(" ");
+    format!(
+        "W=$(realpath -e -- {w} 2>/dev/null) && cd {d} 2>/dev/null || exit 0; for f in {names}; do printf {m}; q=$(realpath -e -- \"$f\" 2>/dev/null) || q=; case \"$q\" in \"$W\"/*) ;; *) q= ;; esac; if [ -n \"$q\" ] && [ -f \"$q\" ]; then printf Y; cat -- \"$q\"; else printf N; fi; done",
+        w = shell_quote(within),
+        d = shell_quote(dir),
+        m = shell_quote(&CAT_MARK.replace('\n', "\\n"))
+    )
 }
 
 /// cat_files' output, file by file (Latin-1 text back to bytes).
@@ -2924,7 +3023,9 @@ pub fn take_log(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     let f = shell_quote(rel);
     let t = shell_quote(&format!("{rel}.taking"));
     // (a .taking left by a dropped connection is printed first, next time)
-    let cmd = format!("cd {} 2>/dev/null || exit 0; [ -e {t} ] || mv {f} {t} 2>/dev/null || exit 0; cat {t} && rm -f {t}", shell_quote(dir));
+    // (what's moved aside is read as plain_read_sh reads, never through a link the game made of it)
+    let read = plain_read_sh(&format!("{dir}/{rel}.taking"), 0);
+    let cmd = format!("cd {d} 2>/dev/null || exit 0; [ -e {t} ] || [ -L {t} ] || mv {f} {t} 2>/dev/null || exit 0; cd \"$HOME\" && {read} && cd {d} && rm -f {t}", d = shell_quote(dir));
     let (code, out) = exec_quick_in(r, &cmd, 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
@@ -2963,7 +3064,7 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     }
     let rel = format!("{}/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so", server_dir(id));
     let q = shell_quote(&rel);
-    let (_, out) = exec_quick_in(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"), 15)?;
+    let (_, out) = exec_quick_reading(r, &rel, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"), 15)?;
     match out.trim() {
         HAM_LINUX_SHA | "none" => return Ok(false),
         _ => {}
@@ -3217,6 +3318,39 @@ pub(crate) mod stand_in {
 
     pub fn with<T>(f: impl FnOnce(&Machine) -> T) -> T {
         MACHINE.with(|m| f(m.borrow().as_ref().expect("a machine stood in for")))
+    }
+
+    thread_local! {
+        static SENT: RefCell<Option<(Option<crate::gamelimits::Limits>, Vec<String>)>> = const { RefCell::new(None) };
+    }
+
+    /// Every command for a machine on this thread is kept, never sent (each answered with nothing,
+    /// exit 0), with `limits` as the machine's (gamelimits::of), until the guard goes: what the app
+    /// would ask a machine
+    pub fn commands(limits: Option<crate::gamelimits::Limits>) -> Sent {
+        SENT.with(|s| *s.borrow_mut() = Some((limits, vec![])));
+        Sent
+    }
+
+    pub struct Sent;
+    impl Sent {
+        pub fn all(&self) -> Vec<String> {
+            SENT.with(|s| s.borrow().as_ref().map(|s| s.1.clone()).unwrap_or_default())
+        }
+    }
+    impl Drop for Sent {
+        fn drop(&mut self) {
+            SENT.with(|s| *s.borrow_mut() = None);
+        }
+    }
+
+    pub(super) fn ran(cmd: &str) -> Option<Result<(i32, String), String>> {
+        SENT.with(|s| s.borrow_mut().as_mut().map(|s| s.1.push(cmd.to_string())).map(|_| Ok((0, String::new()))))
+    }
+
+    /// The machine's limits while commands() keeps them (Some(...)): gamelimits::of
+    pub fn limits() -> Option<Option<crate::gamelimits::Limits>> {
+        SENT.with(|s| s.borrow().as_ref().map(|s| s.0.clone()))
     }
 
     pub(super) fn read(path: &str) -> Option<Result<Option<Vec<u8>>, String>> {
@@ -4188,6 +4322,65 @@ print("ok")
             let (code, out) = read(bad);
             assert!(code == 45 && !out.contains("secret\n") && out.contains("Not read: outside this server's folder"), "{bad}: {code} {out}");
         }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// SEC-H1: every read the app makes of a Linux server's folder (a game file, users.ini, the map
+    /// cycle, the console) goes to the machine in that server's own fence with reading held to it
+    /// (lsjail --reads), or opened with no link followed (PLAIN_READ_PY): a link the game left to
+    /// another server's passwords is never followed. (The commands are printed, for the bench proof.)
+    #[test]
+    fn reads_of_a_servers_folder_stay_in_it() {
+        let l = crate::gamelimits::test_limits("cs", "/home/cs").unwrap();
+        let r = RemoteInfo { host: "bench.example".into(), user: "cs".into(), key: PathBuf::new(), ssh_port: 22, host_key: Some("SHA256:x".into()) };
+        let fence = "/usr/local/bin/lsjail --rw '/home/cs/loner-strike/servers/ls-secproof' --reads ";
+        let sent = stand_in::commands(Some(l.clone()));
+        let _ = read_file_opt(&r, "loner-strike/servers/ls-secproof/cstrike/mapcycle.txt");
+        let _ = cat_files(&r, "loner-strike/servers/ls-secproof/cstrike", &["mapcycle.txt", "addons/amxmodx/configs/users.ini"]);
+        let _ = console(&r, "ls-secproof", "cstrike");
+        let all = sent.all();
+        drop(sent);
+        let reads: Vec<&String> = all.iter().filter(|c| c.contains("ls-secproof")).collect();
+        assert!(reads.len() >= 3, "{all:#?}");
+        for c in &reads {
+            println!("SENT {c}");
+            assert!(c.contains(fence) || (c.starts_with("cd \"$HOME\" && /usr/bin/python3 -I -S -c ") && c.contains("O_NOFOLLOW")), "not held to the server's folder: {c}");
+        }
+        // what's outside every server's folder isn't read as one
+        let sent = stand_in::commands(Some(l));
+        assert!(read_file_opt(&r, "loner-strike/control/x/token").is_err() && cat_files(&r, "loner-strike/control", &["token"]).is_err());
+        assert!(sent.all().is_empty());
+    }
+
+    /// SEC-H1 on this machine: cat_files' script and PLAIN_READ_PY read what's in the server's
+    /// folder (a link to a file in it too, for cat_files) and nothing through a link out of it
+    #[test]
+    fn server_files_are_never_read_through_a_link_out() {
+        if !cfg!(target_os = "linux") || !Path::new("/usr/bin/python3").exists() {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-catfiles-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let server = root.join("loner-strike/servers/t");
+        let other = root.join("loner-strike/servers/b/cstrike");
+        std::fs::create_dir_all(server.join("cstrike/cfg")).unwrap();
+        std::fs::create_dir_all(&other).unwrap();
+        std::fs::write(other.join("lsrcon.cfg"), b"SECRET").unwrap();
+        std::fs::write(server.join("cstrike/server.cfg"), b"hostname x").unwrap();
+        link(&other.join("lsrcon.cfg"), &server.join("cstrike/mapcycle.txt"));
+        link(&other, &server.join("cstrike/out"));
+        link(&server.join("cstrike/server.cfg"), &server.join("cstrike/in.cfg"));
+        let w = "loner-strike/servers/t";
+        let (code, out) = run_here(&root, &cat_files_sh(w, "loner-strike/servers/t/cstrike", &["server.cfg", "in.cfg", "mapcycle.txt", "out/lsrcon.cfg", "../../b/cstrike/lsrcon.cfg", "none.cfg"]), b"");
+        assert_eq!(code, 0, "{out}");
+        assert_eq!(split_cat(&out, 6), vec![Some(b"hostname x".to_vec()), Some(b"hostname x".to_vec()), None, None, None, None], "{out}");
+        let read = |rel: &str, tail: u64| run_here(&root, &plain_read_sh(&format!("loner-strike/servers/t/cstrike/{rel}"), tail), b"");
+        assert_eq!(read("server.cfg", 0), (0, "hostname x".into()));
+        assert_eq!(read("server.cfg", 4), (0, "me x".into()));
+        for bad in ["mapcycle.txt", "out/lsrcon.cfg", "../../b/cstrike/lsrcon.cfg", "in.cfg", "cfg", "none.cfg"] {
+            assert_eq!(read(bad, 0), (0, String::new()), "{bad}");
+        }
+        assert_eq!(plain_read_sh("loner-strike/control/x/token", 0), "true", "outside every server's folder: nothing");
         let _ = std::fs::remove_dir_all(&root);
     }
 

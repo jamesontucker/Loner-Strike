@@ -577,11 +577,9 @@ fn drop_status_checks(text: &str) -> Vec<String> {
 fn console(e: &Entry) -> Vec<String> {
     if let Some(r) = &e.remote {
         // Linux HLTV prints its console to the service's journal rather than the log file
-        let cmd = format!(
-            "f=\"$HOME/{}/{CONSOLE_LOG}\"; if [ -s \"$f\" ]; then tail -c 24576 \"$f\"; fi",
-            crate::remote::server_dir(&e.id)
-        );
-        let mut out = crate::remote::exec_quick_in(r, &cmd, 15).map(|(_, o)| o).unwrap_or_default();
+        // (never through a link the game left there: remote::plain_read_sh, SEC-H1)
+        let cmd = format!("cd \"$HOME\" && {}", crate::remote::plain_read_sh(&format!("{}/{CONSOLE_LOG}", crate::remote::server_dir(&e.id)), 24576));
+        let mut out = crate::remote::exec_quick(r, &cmd).map(|(_, o)| o).unwrap_or_default();
         if out.trim().is_empty() {
             out = crate::remote::exec_quick(r, &format!("sudo -n journalctl -u {} -n 400 --no-pager -o cat 2>/dev/null", crate::remote::hltv_unit(&e.id))).map(|(_, o)| o).unwrap_or_default();
         }

@@ -106,7 +106,12 @@ fn local_key_refusal(req: &Request, key: &str) -> Option<Response> {
         let cookie = format!("{LOCAL_COOKIE}={key}; Path=/; HttpOnly; SameSite=Strict");
         return Some((StatusCode::SEE_OTHER, [(header::LOCATION, "/".to_string()), (header::SET_COOKIE, cookie), (header::CACHE_CONTROL, "no-store".to_string())]).into_response());
     }
-    let needs = path.starts_with("/api/") && !(path == "/api/botchat/reply" && req.method() == axum::http::Method::POST);
+    // (SEC-L4) every route but the UI's own files: the API, and the map pictures (/thumb/, which
+    // look a map up on GameBanana); the one exception, the match report the game's MOTD window
+    // opens (it can't send the key), only as a GET of a report token's shape (career::feel)
+    let api = path.starts_with("/api/") && !(path == "/api/botchat/reply" && req.method() == axum::http::Method::POST);
+    let motd = req.method() == axum::http::Method::GET && path.strip_prefix("/career-report/").is_some_and(|t| t.len() == 32 && t.bytes().all(|b| b.is_ascii_alphanumeric()));
+    let needs = api || path.starts_with("/thumb/") || (path.starts_with("/career-report") && !motd);
     if !needs || req.extensions().get::<InProcess>().is_some() {
         return None;
     }
@@ -737,6 +742,13 @@ mod tests {
         assert_eq!(refused(&req("GET", "/assets/index.js", None)), None);
         assert_eq!(refused(&req("POST", "/api/botchat/reply", None)), None);
         assert_eq!(refused(&req("GET", "/api/botchat/reply", None)), Some(StatusCode::FORBIDDEN));
+        // (SEC-L4) the map pictures too; the game's match report only as its MOTD window opens it
+        assert_eq!(refused(&req("GET", "/thumb/de_dust2.png?now=1", None)), Some(StatusCode::FORBIDDEN));
+        assert_eq!(refused(&req("GET", "/thumb/de_dust2.png", Some(&format!("ls_local={key}")))), None);
+        assert_eq!(refused(&req("GET", "/career-report/abcdefghijkmnpqrstuvwxyz23456789", None)), None);
+        for bad in [("POST", "/career-report/abcdefghijkmnpqrstuvwxyz23456789"), ("GET", "/career-report/short"), ("GET", "/career-report/abcdefghijkmnpqrstuvwxyz2345678/x"), ("GET", "/career-report/")] {
+            assert_eq!(refused(&req(bad.0, bad.1, None)), Some(StatusCode::FORBIDDEN), "{bad:?}");
+        }
         // the app's own in-process requests (MCP)
         let mut inproc = req("POST", "/api/cmd", None);
         inproc.extensions_mut().insert(InProcess);

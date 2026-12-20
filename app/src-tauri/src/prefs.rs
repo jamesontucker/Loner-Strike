@@ -376,7 +376,9 @@ pub(crate) fn machine_setup_files(g: &crate::game::Game) -> Option<Vec<(String, 
         crate::remote::shell_quote(dir),
         crate::remote::shell_quote(&FILE_MARK.replace('\n', "\\n"))
     );
-    let (code, out) = crate::remote::exec_quick_in(r, &cmd, 60).ok()?;
+    // (in the server's fence with reading held to its folder, SEC-H1: a file swapped for a link
+    // between find and cat leads nowhere)
+    let (code, out) = crate::remote::exec_quick_reading(r, dir, &cmd, 60).ok()?;
     if code != 0 {
         return None;
     }

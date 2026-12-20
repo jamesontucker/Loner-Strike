@@ -194,7 +194,8 @@ impl Rcon {
         let _guard = self.lock.lock().unwrap();
         let printf_mark = mark.replace('\n', "\\n");
         let (lsrcon, input) = self.lsrcon_cmd(r, pw_file, command)?;
-        let cmd = format!("{{ {} && {{ printf {}; cat {} 2>/dev/null; true; }}; }}", lsrcon, crate::remote::shell_quote(&printf_mark), crate::remote::shell_quote(file));
+        // (the file as remote::plain_read_sh reads it: never through a link the game made of it, SEC-H1)
+        let cmd = format!("{{ {} && {{ printf {}; ( cd \"$HOME\" && {} ); true; }}; }}", lsrcon, crate::remote::shell_quote(&printf_mark), crate::remote::plain_read_sh(file, 0));
         let sent = if input { crate::remote::exec_quick_input(r, &cmd, command.as_bytes(), 15) } else { crate::remote::exec_quick(r, &cmd) };
         match sent {
             Ok((0, out)) => {

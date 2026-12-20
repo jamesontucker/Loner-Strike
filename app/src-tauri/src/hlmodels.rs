@@ -85,10 +85,10 @@ fn copy_local(server: &Path, name: &str, src: &Path, want: &str) -> Result<bool,
 }
 
 fn copy_remote(r: &crate::remote::RemoteInfo, id: &str, name: &str, src: &Path, want: &str) -> Result<bool, String> {
-    use crate::remote::{exec_quick_in, shell_quote, write_in};
+    use crate::remote::{exec_quick_in, exec_quick_reading, shell_quote, write_in};
     let rel = format!("{}/valve/models/{name}.mdl", crate::remote::server_dir(id));
     let q = shell_quote(&rel);
-    let (_, out) = exec_quick_in(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"), 15)?;
+    let (_, out) = exec_quick_reading(r, &rel, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"), 15)?;
     let have = out.trim();
     // (no valve/models there: not an HLDS folder we know; left alone)
     if have == want || have == "none" {
