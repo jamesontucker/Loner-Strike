@@ -889,6 +889,14 @@ const REMOTE_MODE_SETTINGS: &str = "Couldn't reach the server's machine to read 
 /// The one-shot start file in the game folder (see api_launch); gamemodes.sma empties it.
 const START_CFG: &str = "loner_start.cfg";
 
+/// The one-shot start file in the game, noted in its record (a full uninstall takes it out:
+/// setup/record.rs OWNED)
+pub(crate) fn write_start_cfg(game_dir: &std::path::Path, text: &str) -> std::io::Result<()> {
+    crate::sys::write_atomic(&game_dir.join(START_CFG), text.as_bytes())?;
+    crate::setup::record::note_owned(game_dir, START_CFG);
+    Ok(())
+}
+
 /// A mode id that modes.ini lists.
 pub(crate) fn known_mode(g: &crate::game::Game, mode: &str) -> bool {
     let ini = g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini");
@@ -1192,7 +1200,6 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     // from +map: changing the resolution reloads the engine in the same process and runs the
     // command line again, and a second server start there crashes (Metamod keeps the game
     // DLL loaded with its old cvars). Emptied, the reload lands on the main menu instead.
-    let start_cfg = g.dir.join(START_CFG);
     let mut start: Vec<String> = Vec::new();
     // bot friends' files before every Play start (botfriends.rs), never on a Career night
     let career_night = extra.profile.is_some() || extra.args.iter().any(|a| a == "ls_career");
@@ -1227,7 +1234,7 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
 {}
 ", start.join("
 ")) };
-    if let Err(e) = crate::sys::write_atomic(&start_cfg, text.as_bytes()) {
+    if let Err(e) = write_start_cfg(&g.dir, &text) {
         return json!({"error": crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en()});
     }
     // (before the start file: localinfo has to be set when the map's plugins load)

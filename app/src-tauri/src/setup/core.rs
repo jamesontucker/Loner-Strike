@@ -530,6 +530,9 @@ pub fn left_over_config(rel: &str) -> bool {
 }
 
 pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &BTreeSet<String>) -> Result<(), String> {
+    // (the Game Mode Menu's data folder: its plugins write in it while the game runs, so it's
+    // Loner-Strike's as a whole and goes with a full uninstall; record.rs OWNED)
+    rec.own(super::GAMEMODES_DATA);
     let cfg_src = ctx.res.join("plugins").join("configs").join("gamemodes");
     let mode_ok = |m: &str| modes.contains(m);
     let mut wanted = BTreeSet::new();

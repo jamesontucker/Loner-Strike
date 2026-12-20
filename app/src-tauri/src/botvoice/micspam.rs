@@ -788,6 +788,8 @@ fn wanted(d: &Path, b: &Board) -> (String, Vec<(String, u64)>, String) {
 /// Puts the soundboard into a game folder (only the clips that are on; others' files go). True when
 /// something changed.
 pub fn install_into(d: &Path, b: &Board, game: &Path) -> Result<bool, String> {
+    // (Loner-Strike's in this game: a full uninstall takes it out with the record; setup/record.rs OWNED)
+    crate::setup::record::note_owned(game, GAME_DIR);
     let (ini, files, mark) = wanted(d, b);
     let dest = game.join(GAME_DIR);
     if std::fs::read_to_string(dest.join("board.txt")).is_ok_and(|m| m.trim() == mark) {

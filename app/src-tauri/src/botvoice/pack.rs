@@ -259,6 +259,9 @@ pub fn preview(id: &str) -> Option<PathBuf> {
     p.is_file().then_some(p)
 }
 
+/// The pack's folder in a game, as the record names it
+pub const GAME_REL: &str = "addons/amxmodx/data/gm_botvoice";
+
 /// The game's own pack folder
 pub fn in_game(game_dir: &Path) -> PathBuf {
     super::dir(game_dir)
@@ -283,7 +286,9 @@ pub fn install_into(game_dir: &Path) -> Result<bool, String> {
     install_from(&ver, &src, game_dir)
 }
 
-fn install_from(ver: &str, src: &Path, game_dir: &Path) -> Result<bool, String> {
+pub(crate) fn install_from(ver: &str, src: &Path, game_dir: &Path) -> Result<bool, String> {
+    // (Loner-Strike's in this game: a full uninstall takes it out with the record; setup/record.rs OWNED)
+    crate::setup::record::note_owned(game_dir, GAME_REL);
     if marked(game_dir, ver) {
         return Ok(false);
     }

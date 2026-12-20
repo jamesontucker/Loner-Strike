@@ -401,6 +401,8 @@ pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
         }
     }
     crate::sys::write_atomic(&dir.join(PROFILE), profile_db(c, &all, personality(g)).as_bytes()).map_err(fail)?;
+    // (Career's file in the game: a full uninstall takes it out with the record; setup/record.rs OWNED)
+    crate::setup::record::note_owned(dir, PROFILE);
     // (each player's voice from his card, by the name the game shows: gm_botvoice reads it at map start)
     crate::botvoice::pin_all(&crate::botvoice::dir(dir), &voice_pins(c, &all));
     // (and how much each talks on the mic: gm_botvoice's mic.ini)
@@ -898,7 +900,12 @@ mod tests {
         let data = d.join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).unwrap();
         std::fs::write(data.join(RESULT_FILE), "old").unwrap();
+        // (Loner-Strike set up there: its record notes Career's file, which a full uninstall then takes out)
+        let mut rec = crate::setup::record::Record::open(&d);
+        rec.begin("core");
+        rec.done("core", serde_json::json!(1)).unwrap();
         let id = write_files(None, &d, &data, &c, n).unwrap();
+        assert!(crate::setup::record::Record::open(&d).owned().contains(&PROFILE.to_string()), "BotProfile_Career.db is in the record");
         assert_eq!(id, "c_test_w1_0", "only what the command line keeps whole");
         assert!(!data.join(RESULT_FILE).exists(), "last night's result goes");
         assert!(d.join(PROFILE).is_file() && data.join(PEOPLE_FILE).is_file());
