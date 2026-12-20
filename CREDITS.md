@@ -201,4 +201,5 @@ AI Conversation (a local model writing bots' replies) downloads these only when 
 | Project | Authors | License |
 |---|---|---|
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (llama-server, release b12858) | Georgi Gerganov and contributors | MIT |
+| [Microsoft Visual C++ runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) 14.44 (msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll; Windows only) | Microsoft | Visual Studio 2022 "Redistributable Code" (its license terms and redist.txt allow shipping these files with an app). Unchanged, carried in the Windows app and put next to llama-server, which needs 14.40 or later; see app/src-tauri/resources/windows/vcrt/README.md |
 | Loner-Strike Conversation (run 8), Loner-Strike's fine-tune of [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Loner-Strike, on Qwen3.5 (Alibaba Cloud) | Apache-2.0 |
