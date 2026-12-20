@@ -518,3 +518,24 @@
 .hm-what-list li:first-child { border-top: 0; padding-top: 0; }
 /* a season's name over the lines from the season before (earlier.tsx recentClan) */
 .career .wk-con-season { text-align: center; opacity: .75; }
+/* Hardcore's three ways to die, each with how close (UX-d P3) */
+.hm-needs li.hm-fate { display: grid; gap: 6px; justify-content: stretch; align-items: stretch; }
+.hm-fate-head { display: flex; align-items: center; gap: 4px; }
+.hm-fate-head b { font-weight: 700; }
+.hm-needs .hm-fate-rows { gap: 0; }
+.hm-needs .hm-fate-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top go" "txt go"; gap: 2px 10px; align-items: center; justify-content: stretch; padding: 6px 0; border-top: 1px solid rgba(0, 0, 0, .2); }
+.hm-needs .hm-fate-rows li:first-child { padding-top: 6px; border-top: 1px solid rgba(0, 0, 0, .2); }
+.hm-fate-top { grid-area: top; display: flex; align-items: center; gap: 10px; }
+.hm-fate-rows li > .hm-fate-txt { grid-area: txt; }
+.hm-fate-rows li > button { grid-area: go; }
+.hm-fate-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; min-width: 84px; }
+.hm-fate-rows li.ok .hm-fate-name, .hm-fate-rows li.ok .hm-fate-txt b { color: var(--bone-dim); font-weight: 500; }
+.hm-fate-meter { display: flex; gap: 2px; width: 64px; }
+.hm-fate-meter i { flex: 1; height: 10px; background: #59634e; }
+.hm-fate-meter i.on { background: var(--wk-red, #e0785a); }
+.hm-fate-txt { display: grid; gap: 1px; min-width: 0; }
+.hm-fate-txt b { font-weight: 600; }
+.hm-fate-txt small { color: var(--bone-dim); font-size: 13px; }
+.hm-needs .hm-fate-quiet { margin-top: 10px; }
+.hm-needs .hm-fate-quiet > li { border-top: 1px solid rgba(0, 0, 0, .2); padding-top: 8px; }
+@media (max-width: 760px) { .hm-needs .hm-fate-rows li { grid-template-areas: "top go" "txt txt"; } }
