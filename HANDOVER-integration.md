@@ -46,6 +46,14 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## SEC-H1 command-level bench proof (2026-12-20 03:2x, testbench_ubuntu nerv): feat14 8a6b98de0's own builders (remote::tests::
+sec_h1_bench_commands, #[ignore], on the PC: 9 commands + the fence) run by scripts/sech1-proof.sh over the Mac's ssh. The bench's lsjail
+(Dec 13, dd713677) differed from this build's (5914af59): laid with the app's own install script (as ensure_fence does), the old one put
+back after. PASS all: server.cfg / users.ini / a link inside read; a missing file exit 44; mapcycle.txt -> the other server's lsrcon.cfg,
+motd.txt -> a file outside every server, out/x.cfg through a folder link: exit 45 "Not read: outside this server's folder"; cat_files
+Y,N,N,N,Y; console read, and as a link out: nothing; no SECRET anywhere; nothing left behind. setup::/remote::/gamelimits:: 80/0 (incl.
+a_compiled_part_is_outdated_when_a_shared_include_changes). sec_h1_on_a_real_machine (the app's own SSH path) waits for the owner's OK on a
+temporary bench key (coordinator asks in the morning).
 ## NEXT PIN (coordinator 2026-12-20) waits for: brain r13 (ls-120stabfix + zehuman-jp only if its ZE checks pass), winfix-120 (new agent:
 CS+CZ setup pick, no visible hlds console, firewall prompt, 1 GB server download heads-up + progress, uninstall puts the game back + removes
 firewall rules, in-place upgrade dialog, interrupted-setup notice; from the Windows bench r62 run, ~/loner-strike-bench/WINBENCH-2.0-r62.md),
