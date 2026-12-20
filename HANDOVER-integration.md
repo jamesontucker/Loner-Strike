@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Voice gate rule (coordinator 2026-12-20): F:\ls-dev\c13\vgx.ps1 now takes -Helpers <helpers-<pin>.txt> and runs hhash.ps1 before the bench:
+every "exe" its config starts hashed against the pin's own ls-voice(-vk)/ls-tts(-vk)/ls-intent(-vk) builds (OK / DIFFERENT / not in the list;
+llama-server printed as not ours); a difference or no list = exit 7, not run (old runner kept as vgx-before-helpers.ps1). helpers-install-r62.txt
+= c18 voice/tts + c10 intent. Checked: g20's configs HELPERS OK, g16's (c13v*11) DIFFERENT ls-voice-vk 5FE53EBAB759 / ls-tts-vk 1141DFB29D2E.
+Each new pin: write helpers-<pin>.txt from the pin's own helper builds, then the gate.
 ## Voice gate g20 after install 4 (02:29-02:52, tester stopped, GPU lock): the INSTALLED ls-voice-vk 9BE490EF33FB / ls-tts-vk 737B37C1FE8C /
 ls-intent-vk (configs c13v*20.json; g16 had run c13's older F:\ls-dev\c13 builds), plugins amxx123 (GHASH OK), brain r12. Every clip heard
 (Mg 24/24, Bog 20/20, Rnog 17/17, Lang 4/4; Whisper medians 226-246 ms, as g16's 212-300), none without a bot voice or chat after it.
