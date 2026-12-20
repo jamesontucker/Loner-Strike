@@ -2804,10 +2804,13 @@
   "calls": {
     "label": "Plan",
     "suggest": "Suggest it to {{name}}",
+    "suggestNext": "Suggest it for the next round",
+    "down": "{{name}} is dead. Your suggestion gets an answer when the next round starts.",
     "overrule": "Overrule: run it",
     "call": "Call it",
     "sending": "Sending…",
     "suggested": "Suggested {{plan}} to {{name}}. The answer comes in the game's chat.",
+    "suggestedDown": "Suggested {{plan}}. {{name}} is dead: the answer comes in the game's chat when the next round starts.",
     "called": "Called: {{plan}}."
   },
   "why": {
@@ -3217,6 +3220,7 @@
       "timeoutNone": "No timeouts left",
       "suggest": "Suggest a plan",
       "callPlan": "Call a plan",
+      "callerDown": "dead: a suggestion waits for the next round",
       "elsewhere": "Elsewhere:",
       "bots_": "(bots)",
       "locker": "Locker room:",

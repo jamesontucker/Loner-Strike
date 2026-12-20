@@ -417,7 +417,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
           <BusyButton className="wk-go" busy={a.starting} label={t("night.playAgain")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start(n.how === "watch" ? "watch" : "play")} />
         </div>
       )}
-      {n.state === "playing" && (n.how === "play" || n.how === "watch") && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
+      {n.state === "playing" && (n.how === "play" || n.how === "watch") && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} down={!!feed?.players?.some((p) => p.id === view.role?.caller && p.id !== "you" && !p.alive)} />}
       {(n.state === "playing" || n.state === "simulating") && <HalfTimeNotes c={c} n={n} talk={!!view.talk} />}
     </>
   );

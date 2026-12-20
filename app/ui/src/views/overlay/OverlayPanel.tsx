@@ -28,6 +28,8 @@ export type OvCareer = {
   side?: string;
   /** who calls: a name, or "" when you do */
   caller: string;
+  /** the bot caller is dead this round (the live feed): a suggestion waits for the next one */
+  callerDown?: boolean;
   plan?: string;
   /** your position's name (Anchor...) */
   pos: string;
@@ -285,7 +287,7 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
       </p>
       <dl className="ovd">
         <dt>{t(k("call"))}</dt>
-        <dd><b className="ok">{career.caller || t(k("youCall"))}</b></dd>
+        <dd><b className={career.callerDown ? "dim" : "ok"}>{career.caller || t(k("youCall"))}</b>{career.caller && career.callerDown && <span className="dim" data-caller-down> {t(k("callerDown"))}</span>}</dd>
         <dt>{t(k("plan"))}</dt>
         <dd>{career.plan || <span className="dim">{t(k("noPlan"))}</span>}</dd>
         <dt>{t(k("you"))}</dt>
