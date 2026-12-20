@@ -151,7 +151,14 @@
     "mapsTitle": "Maps",
     "autoRadar": "Make radars for maps that don't have one",
     "autoRadarNote": "A map with no overview (the map from above that spectators see) gets one drawn from the map in the background, and players joining your servers download it with the map. One that's already there is never replaced.",
-    "autoRadarMaking": "Making a radar for {{map}}…"
+    "autoRadarMaking": "Making a radar for {{map}}…",
+    "elsewhere": {
+      "title": "Looking for a setting in the game?",
+      "playercfg": "Crosshair, mouse, keys, sound and video: <link>Crosshair & config</link> in Library.",
+      "play": "Bots, round rules and effects for the games you start: <bots>Bots</bots>, <rules>Rules</rules> and <fun>Effects</fun> in Play.",
+      "server": "A dedicated server's: its own page under Host.",
+      "jump": "Or type the setting's name in Jump to ({{key}}): it finds single settings too."
+    }
   },
   "serversDir": {
     "title": "Servers folder",

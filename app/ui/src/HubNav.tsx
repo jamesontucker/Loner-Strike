@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { create } from "zustand";
 import { ON_THIS_COMPUTER } from "./api";
+import { setJumpServers, useSettingHits } from "./jumpSettings";
 import { ALL_PAGES, hubOf, HUBS, hubTarget, jumpKey, openPage, openSettingsPart, pageOf, pageWords, SETTINGS_PAGE, settingsPartWords, settingsParts, useCurrentPage, type HubDef, type HubId, type PageDef } from "./hubs";
 import { tr, useT } from "./i18n";
 import { Icon } from "./icons";
@@ -305,7 +306,10 @@ function JumpSheet({ onClose, label }: { onClose: () => void; label: string }) {
   const [at, setAt] = useState(0);
   const list = useRef<HTMLUListElement>(null);
   const servers = useServers().data?.servers ?? [];
+  setJumpServers(servers);
   const here = useCurrentPage();
+  // single settings by name (jumpSettings.ts): the game's, every row of Settings, Play and the server pages
+  const hits = useSettingHits(q);
   const items: JumpItem[] = useMemo(() => {
     const go = (key: string) => () => void openPage(key, ask);
     const pages = matchPages(q, { all: true }).filter((p) => p.key !== here).map((p): JumpItem => ({ id: p.key, label: jumpLabel(p), note: p.desc(), side: pageNote(p), run: go(p.key) }));
@@ -329,9 +333,11 @@ function JumpSheet({ onClose, label }: { onClose: () => void; label: string }) {
     const ranked = [
       ...parts.map((p, i) => ({ r: rank(p.label()) < 3 ? rank(p.label()) : 4, part: 0, i, it: { id: `set:${p.id}`, label: p.label(), note: tr("nav:section.settings"), side: t("group.app"), run: () => void openSettingsPart(p.id, ask) } as JumpItem })),
       ...pages.map((it, i) => ({ r: w.length ? rank(it.label) : 0, part: 1, i, it })),
+      // (a setting whose name matches comes with the pages that match as well, after them)
+      ...hits.map((h, i) => ({ r: h.rank === 2 ? 4 : h.rank + 1, part: 2, i, it: { id: h.id, label: h.label, note: h.note, side: h.side, run: () => h.go(ask) } as JumpItem })),
     ].sort((a, b) => a.r - b.r || a.part - b.part || a.i - b.i);
     return [...ranked.map((x) => x.it), ...tabs, ...srv, ...actsShown];
-  }, [q, servers, here, ask, t]);
+  }, [q, servers, here, ask, t, hits]);
   useEffect(() => setAt(0), [q]);
   useEffect(() => {
     list.current?.querySelector<HTMLElement>(`[data-i="${at}"]`)?.scrollIntoView({ block: "nearest" });

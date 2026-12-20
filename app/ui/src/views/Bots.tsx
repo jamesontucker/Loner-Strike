@@ -47,6 +47,14 @@ const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] =
   { id: "advanced", cvars: ["bot_walk", "bot_stop", "bot_zombie"], rest: "other" },
 ];
 
+/** Where a bot setting is on your own game's Bots page: its side list item (Jump to's settings) */
+export function botPartOf(cvar: string): string {
+  if (RESPOND.includes(cvar)) return "ai:respond";
+  if (MICSPAM.includes(cvar)) return "micspam";
+  const g = BOT_SECTIONS.find((x) => x.cvars.includes(cvar));
+  return `bots:${g?.id ?? "advanced"}`;
+}
+
 /** Your own game's settings for how bots respond, on its AI & voice tab (a server has them in the
  *  sections above, with the rest). */
 const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard", "gm_memory"];

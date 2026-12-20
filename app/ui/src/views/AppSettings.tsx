@@ -20,7 +20,7 @@ import { askBeforeQuit } from "../QuitGuard"; // 1.2
 import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
 import { useBotMemory } from "./botmemory/api"; // 2.0: What bots remember (Privacy)
 import { MemorySwitch } from "./botmemory/MemorySwitch";
-import { MEMORY_PAGE, openPage, SETTINGS_GROUPS, settingsParts, useSettingsSeen } from "../hubs";
+import { jumpKey, MEMORY_PAGE, openPage, SETTINGS_GROUPS, settingsParts, useSettingsSeen } from "../hubs";
 import { applyCvd, CVD_MODES, useCvd, type Cvd } from "../cvd"; // 2.0: Settings › Accessibility
 import { DeckSetting } from "./deck/Deck"; // 2.0: the Steam Deck's keyboard switch
 import { AutoRadarNow } from "./AutoRadar"; // 2.0: radars for maps that have none
@@ -260,7 +260,8 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     <section id="settings-updates" className={litClass("updates")}>
       <SectionHead docs="updates" title={t("updates.title")} />
       <div className="panel settings-list">
-        <div className="row between setting-line">
+        {/* (the version line isn't a setting: not in Jump to's index) */}
+        <div className="row between setting-line" data-no-jump>
           <div>
             <b>Loner-Strike {app?.version}</b>
             {app?.update ? (
@@ -458,6 +459,16 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
           <>
             <section className={litClass("game")} id="settings-game">
               <SectionHead title={t("game.title")} />
+              {/* (this part is the game's folder: the game's own settings live elsewhere, said here; ux-a P2) */}
+              <div className="panel settings-elsewhere" data-settings-elsewhere>
+                <b>{t("game.elsewhere.title")}</b>
+                <ul>
+                  {ON_THIS_COMPUTER && <li><Trans t={t} k="game.elsewhere.playercfg" components={{ link: <button type="button" className="link inline" onClick={() => void openPage("tools:playercfg", ask)} /> }} /></li>}
+                  <li><Trans t={t} k="game.elsewhere.play" components={{ bots: <button type="button" className="link inline" onClick={() => void openPage("bots", ask)} />, rules: <button type="button" className="link inline" onClick={() => void openPage("match", ask)} />, fun: <button type="button" className="link inline" onClick={() => void openPage("fun", ask)} /> }} /></li>
+                  <li>{t("game.elsewhere.server")}</li>
+                </ul>
+                <p className="muted small-note">{t("game.elsewhere.jump", { key: jumpKey() })}</p>
+              </div>
               <div className="panel">
                 {app?.game ? (
                   <>
