@@ -239,5 +239,25 @@
     "helpBots": "Automatic goes by the name and the Men and women slider on the Bots page. Voice, chat and AI Conversation follow it.",
     "helpFriend": "Automatic goes by the name and the Men and women slider, or by the career's mix in Career. Voice, chat and AI Conversation follow it.",
     "helpCareer": "Automatic goes by the career's mix of men and women. Voice, chat, AI Conversation and the texts (he or she) follow it."
+  },
+  "modeGroups": {
+    "classic": "Classic",
+    "dm": "Deathmatch",
+    "weapon": "Weapon only",
+    "zombies": "Zombies",
+    "survival": "Survival",
+    "movement": "Movement",
+    "party": "Party",
+    "rpg": "RPG",
+    "more": "More modes",
+    "moveTo": "Move to",
+    "moveLabel": "Move {{mode}} to…",
+    "putBack": "Put back where it came",
+    "onlyHere": "Only on this computer",
+    "movedTo": "{{mode}} is listed under {{group}} on this computer.",
+    "putBackDone": "{{mode}} is back in its own group.",
+    "yours": "Yours",
+    "community": "Community",
+    "added": "Added"
   }
 }

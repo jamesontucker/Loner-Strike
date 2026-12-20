@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useModeGroups } from "../modeGroups";
 import { SideNav } from "../SideNav";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useServerStartMode } from "../stores/serverStart";
@@ -474,6 +475,8 @@ export function SettingsPage({
   headed?: boolean;
 }) {
   const [q, setQ] = useState("");
+  // (the modes in their groups, as every mode list: modeGroups.ts)
+  const modeGroups = useModeGroups();
   const [picked, setPicked] = useState<string | null>(null);
   // the mode being edited: the one being played unless another is picked
   const [editId, setEditId] = useState<string | null>(null);
@@ -533,11 +536,12 @@ export function SettingsPage({
                 setPicked(null);
               }}
             >
-              {[...data.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => (
-                <option key={m.id} value={m.id}>{m.id === playing && !saved ? tr("rules:playingNow", { mode: modeName(m) }) : modeName(m)}</option>
-              ))}
+              {modeGroups.group(data.modes, (m) => m).map((g) => {
+                const opts = g.items.map((m) => <option key={m.id} value={m.id}>{m.id === playing && !saved ? tr("rules:playingNow", { mode: modeName(m) }) : modeName(m)}</option>);
+                return g.id ? <optgroup key={g.id} label={g.label}>{opts}</optgroup> : opts;
+              })}
             </select>
-            <OptionsInfo name={tr("mods:gameMode")} current={other ? other.id : playing} options={[...data.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => ({ value: m.id, label: modeName(m), note: modeDesc(m) || modeDescOf(m.id) }))} />
+            <OptionsInfo name={tr("mods:gameMode")} current={other ? other.id : playing} options={modeGroups.group(data.modes, (m) => m).flatMap((g) => g.items.map((m) => ({ value: m.id, label: modeName(m), note: modeDesc(m) || modeDescOf(m.id), group: g.label || undefined })))} />
           </label>
         )}
         {count > 6 && (

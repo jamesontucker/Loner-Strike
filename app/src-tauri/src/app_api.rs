@@ -52,6 +52,10 @@ pub struct Settings {
     /// no radars made for maps that have none (tools/autoradar.rs; on by default)
     #[serde(default)]
     pub no_auto_radar: bool,
+    /// the mode lists' "Move to…": a mode id to the group it's listed in on this computer (one of
+    /// extras::MODE_GROUPS or "more"), over its own (prefs.rs mode-groups)
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub mode_groups: std::collections::BTreeMap<String, String>,
     /// Settings › Accessibility: colors for deuteranopia, protanopia or tritanopia (None: normal)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color_vision: Option<String>,

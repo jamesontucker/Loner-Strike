@@ -9,6 +9,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { modeGroupsAnswer } from "./mode-groups-fake";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { drillCommunity, practice } from "./practice-fakes";
 
@@ -285,7 +286,7 @@ const BROWSER = [
 ];
 
 // ---- what changes when you click ---------------------------------------------------------
-const fresh = () => ({ game: "cstrike" as "cstrike" | "czero", overlay: { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false }, phone: { enabled: true, address: "http://192.168.1.20:8027/?k=fake", qr: "" }, bots: 9, colorVision: process.env.LS_FAKE_CVD || "normal", autoRadar: true, radarFirst: 0 });
+const fresh = () => ({ game: "cstrike" as "cstrike" | "czero", overlay: { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false }, phone: { enabled: true, address: "http://192.168.1.20:8027/?k=fake", qr: "" }, bots: 9, colorVision: process.env.LS_FAKE_CVD || "normal", autoRadar: true, radarFirst: 0, modeMoves: {} as Record<string, string> });
 let mutable = fresh();
 /** the Steam Deck's keyboard switch (deck.rs) and how often the page asked for the keyboard */
 const deckFake = { keyboard: true, opened: 0 };
@@ -429,6 +430,9 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     case "/api/app/phone":
       if (post) mutable.phone.enabled = !!body?.enabled;
       return mutable.phone;
+    // (where each mode is listed: mode-groups-fake.ts)
+    case "/api/app/mode-groups":
+      return modeGroupsAnswer(MODES.map((m) => m.id), mutable.modeMoves, post, body);
     case "/api/app/prefs":
       // (color vision: Settings › Accessibility; LS_FAKE_CVD starts the app in a mode)
       if (post && typeof body?.color_vision === "string") mutable.colorVision = body.color_vision;

@@ -1,4 +1,5 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Fragment, Suspense, useEffect, useRef, useState } from "react";
+import { useModeGroups } from "../modeGroups";
 import { MicSpamPage } from "./MicSpam";
 import { useQuery } from "@tanstack/react-query";
 import { DocsLink } from "./DocsLink";
@@ -783,6 +784,8 @@ export function ServerPage(props: {
   const firewallFirst = useFirewallFirst();
   // the mode it starts in (a server starts in the one it was last in)
   const [startModes, setStartModes] = useState<{ modes: { id: string; name: string }[]; mode: string } | null>(null);
+  // (the modes in their groups, as every mode list: modeGroups.ts)
+  const modeGroups = useModeGroups(s.id);
   const [startMode, setStartModeRaw] = useState<string | null>(null);
   const noteStartMode = useServerStartMode((st) => st.set);
   const setStartMode = (m: string) => {
@@ -835,9 +838,13 @@ export function ServerPage(props: {
     <label className="start-mode">
       <span className="muted">{tr("servers:serverPage.startIn")}</span>
       <select value={startMode ?? startModes.mode} onChange={(e) => setStartMode(e.target.value)} aria-label={tr("servers:serverPage.modeTheServerStartsIn")}>
-        {startModes.modes.map((m) => <option key={m.id} value={m.id}>{modeName(m)}</option>)}
+        {/* (in their groups, as every mode list: modeGroups.ts) */}
+        {modeGroups.group(startModes.modes, (m) => m).map((g) => {
+          const opts = g.items.map((m) => <option key={m.id} value={m.id}>{modeName(m)}</option>);
+          return g.id ? <optgroup key={g.id} label={g.label}>{opts}</optgroup> : opts;
+        })}
       </select>
-      <OptionsInfo name={tr("mods:gameMode")} current={startMode ?? startModes.mode} options={startModes.modes.map((m) => ({ value: m.id, label: modeName(m), note: modeDescOf(m.id) }))} />
+      <OptionsInfo name={tr("mods:gameMode")} current={startMode ?? startModes.mode} options={modeGroups.group(startModes.modes, (m) => m).flatMap((g) => g.items.map((m) => ({ value: m.id, label: modeName(m), note: modeDescOf(m.id), group: g.label || undefined })))} />
     </label>
   );
 
@@ -1020,8 +1027,13 @@ export function ServerPage(props: {
               {/* a stopped server's Modes tab picks the mode it starts in (the same pick as "Start in" in the header) */}
               {tab === "modes" && !off && role !== "moderator" && s.state !== "checking" && startModes && (
                 <div className="seg start-mode-cards" role="group" aria-label={tr("servers:serverPage.startsInMode")}>
-                  {startModes.modes.map((m) => (
-                    <button key={m.id} type="button" title={modeDescOf(m.id)} aria-pressed={(startMode ?? startModes.mode) === m.id} onClick={() => setStartMode(m.id)}>{modeName(m)}</button>
+                  {modeGroups.group(startModes.modes, (m) => m).map((g) => (
+                    <Fragment key={g.id || "all"}>
+                      {g.id && <span className="start-mode-group">{g.label}</span>}
+                      {g.items.map((m) => (
+                        <button key={m.id} type="button" title={modeDescOf(m.id)} aria-pressed={(startMode ?? startModes.mode) === m.id} onClick={() => setStartMode(m.id)}>{modeName(m)}</button>
+                      ))}
+                    </Fragment>
                   ))}
                 </div>
               )}

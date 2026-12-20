@@ -178,6 +178,9 @@ export const graphSchema = z.object({
     uid: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/).optional(),
     name: label(40),
     description: label(60).default(""),
+    /** where it's listed (the mode lists, the Game Mode Menu, votes): one of the fixed groups
+     *  (modeGroups.ts CATEGORY_IDS); left out (every mode from before): More modes */
+    category: z.enum(["classic", "dm", "weapon", "zombies", "survival", "movement", "party", "rpg"]).optional(),
     /** game settings for the mode's cfg (Set Setting's choices; the app checks them) */
     settings: z.array(z.object({ cvar: z.string().regex(/^[a-z_][a-z0-9_]{1,31}$/), value: z.number().finite().min(0).max(100000) })).max(32).optional(),
     /** a weapon's logic graph (Weapon Studio): the custom weapon it belongs to; not a mode */

@@ -43,6 +43,7 @@
 
 #include <amxmodx>
 #include <ls_lang>
+#include <ls_modegroups>
 #include <ls_motd>
 #include <amxmisc>
 #include <fakemeta>
@@ -59,6 +60,7 @@ native people_alias(id, const name[])
 // gamemodes.amxx (library gm_modes): the modes, the maps that suit one, switching
 native gm_modes_count()
 native gm_modes_info(mode, id[], idlen, name[], namelen)
+native gm_modes_group(mode)
 native gm_modes_current()
 native gm_modes_maps(mode, Array:out)
 native gm_modes_go(mode, const map[])
@@ -1750,6 +1752,23 @@ mode_pop(mode)
 
 // ---- nominating a mode -------------------------------------------------------------
 
+// The group a mode is listed under (More modes for one gamemodes doesn't know)
+mode_group(mode)
+{
+	new g = gm_modes_group(mode)
+	return g < 0 || g >= LS_GROUPS ? LS_GROUP_MORE : g
+}
+
+// "[Group] Mode", in who's language: the mode vote's and a search's items
+group_label(who, mode, out[], len)
+{
+	new name[48]
+	vote_name(who, mode, name, charsmax(name))
+	formatex(out, len, "%L", who, "PB_VOTE_MODE_ITEM", ls_group_name(who, mode_group(mode)), name)
+}
+
+// "nominatemode": the groups with a mode to nominate, then a group's modes (one group: its
+// modes). "nominatemode <name>": the modes matching it, as "[Group] Mode".
 nominate_mode(id, const query[])
 {
 	if (!mode_voting())
@@ -1758,35 +1777,128 @@ nominate_mode(id, const query[])
 		return client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "PB_TAG", id, "PB_TOO_LATE_TO_NOMINATE_2")
 	new Array:allowed = ArrayCreate(1)
 	allowed_modes(allowed)
-	new menu = menu_create(query[0] ? fmt("%L", id, "PB_NOMINATE_MODE_MATCHING", query) : fmt("%L", id, "PB_NOMINATE_MODE"), "nominate_mode_handler")
-	new name[48], mid[32], skip[2], en[48], found, only = -1
+	new name[96], mid[32], en[48], found, only = -1, count[LS_GROUPS], groups, group
 	for (new i = 0; i < ArraySize(allowed); i++)
 	{
 		new m = ArrayGetCell(allowed, i)
 		vote_name(id, m, name, charsmax(name))
-		vote_name(LANG_SERVER, m, skip, charsmax(skip))
 		gm_modes_info(m, mid, charsmax(mid), en, charsmax(en))
 		if (query[0] && containi(name, query) < 0 && containi(en, query) < 0 && containi(mid, query) < 0)
 			continue
-		menu_additem(menu, name, fmt("%d", m))
 		only = m
 		found++
+		if (!count[mode_group(m)]++)
+		{
+			groups++
+			group = mode_group(m)
+		}
 	}
-	ArrayDestroy(allowed)
 	if (!found)
 	{
-		menu_destroy(menu)
+		ArrayDestroy(allowed)
 		if (query[0])
 			return client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "PB_TAG", id, "PB_NO_MODE_IN_THE", query)
 		return client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "PB_TAG", id, "PB_THERE_ARE_NO_OTHER_2")
 	}
 	if (found == 1)
 	{
-		menu_destroy(menu)
+		ArrayDestroy(allowed)
 		return add_mode_nomination(id, only)
 	}
+	if (!query[0] && groups == 1)
+	{
+		ArrayDestroy(allowed)
+		return nominate_group(id, group)
+	}
+	new menu
+	if (query[0])
+	{
+		menu = menu_create(fmt("%L", id, "PB_NOMINATE_MODE_MATCHING", query), "nominate_mode_handler")
+		for (new i = 0; i < ArraySize(allowed); i++)
+		{
+			new m = ArrayGetCell(allowed, i)
+			vote_name(id, m, name, charsmax(name))
+			gm_modes_info(m, mid, charsmax(mid), en, charsmax(en))
+			if (containi(name, query) < 0 && containi(en, query) < 0 && containi(mid, query) < 0)
+				continue
+			group_label(id, m, name, charsmax(name))
+			menu_additem(menu, name, fmt("%d", m))
+		}
+		ls_menu_ready(menu, id, fmt("%L", id, "PB_NOMINATE_MODE_MATCHING", query), "nominate_mode_handler")
+	}
+	else
+	{
+		menu = menu_create(fmt("%L", id, "PB_NOMINATE_MODE"), "nominate_groups_handler")
+		for (new g = 0; g < LS_GROUPS; g++)
+			if (count[g])
+				menu_additem(menu, fmt("%L", id, "PB_NOMINATE_GROUP", ls_group_name(id, g), count[g]), fmt("%d", g))
+		ls_menu_ready(menu, id, fmt("%L", id, "PB_NOMINATE_MODE"), "nominate_groups_handler", 0)
+	}
+	ArrayDestroy(allowed)
 	menu_display(id, menu)
 	return PLUGIN_HANDLED
+}
+
+public nominate_groups_handler(id, menu, item)
+{
+	if (item >= 0)
+	{
+		new info[8], access, cb
+		menu_item_getinfo(menu, item, access, info, charsmax(info), _, _, cb)
+		menu_destroy(menu)
+		nominate_group(id, str_to_num(info))
+		return PLUGIN_HANDLED
+	}
+	menu_destroy(menu)
+	return PLUGIN_HANDLED
+}
+
+// One group's modes to nominate; 0 goes back to the groups (when there are more)
+nominate_group(id, group)
+{
+	if (!mode_voting() || g_Voting || g_Changing || g_EndStarted)
+		return nominate_mode(id, "")
+	new Array:allowed = ArrayCreate(1)
+	allowed_modes(allowed)
+	new count[LS_GROUPS], groups, name[48]
+	for (new i = 0; i < ArraySize(allowed); i++)
+		if (!count[mode_group(ArrayGetCell(allowed, i))]++)
+			groups++
+	if (!count[group])
+	{
+		ArrayDestroy(allowed)
+		return nominate_mode(id, "")
+	}
+	new title[96]
+	formatex(title, charsmax(title), "%L", id, groups > 1 ? "PB_NOMINATE_MODE_GROUP" : "PB_NOMINATE_MODE", ls_group_name(id, group))
+	// (more groups: 0 goes back to them)
+	new handler[32]
+	copy(handler, charsmax(handler), groups > 1 ? "nominate_group_handler" : "nominate_mode_handler")
+	new menu = menu_create(title, handler)
+	for (new i = 0; i < ArraySize(allowed); i++)
+	{
+		new m = ArrayGetCell(allowed, i)
+		if (mode_group(m) != group)
+			continue
+		vote_name(id, m, name, charsmax(name))
+		menu_additem(menu, name, fmt("%d", m))
+	}
+	ArrayDestroy(allowed)
+	ls_menu_ready(menu, id, title, handler, 7, groups > 1 ? "GM_MENU_BACK" : "GM_MENU_CLOSE")
+	menu_display(id, menu)
+	return PLUGIN_HANDLED
+}
+
+public nominate_group_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		if (is_user_connected(id))
+			nominate_mode(id, "")
+		return PLUGIN_HANDLED
+	}
+	return nominate_mode_handler(id, menu, item)
 }
 
 public nominate_mode_handler(id, menu, item)
@@ -1876,7 +1988,7 @@ begin_mode_vote(bool:end)
 	arrayset(g_MVCount, 0, sizeof g_MVCount)
 	arrayset(g_MVBot, 0, sizeof g_MVBot)
 	g_Phase = 1
-	new label[64]
+	new label[96]
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || is_user_bot(p) || is_user_hltv(p))
@@ -1884,7 +1996,7 @@ begin_mode_vote(bool:end)
 		new menu = menu_create(fmt("%L", p, "PB_VOTE_MODE_TITLE", VOTE_TIME), "mode_vote_handler")
 		for (new i = 0; i < g_MVOptions; i++)
 		{
-			vote_name(p, g_MVMode[i], label, charsmax(label))
+			group_label(p, g_MVMode[i], label, charsmax(label))
 			menu_additem(menu, i ? label : fmt("%L", p, "PB_VOTE_KEEP_MODE", label))
 		}
 		menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)

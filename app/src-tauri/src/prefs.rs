@@ -93,6 +93,56 @@ async fn api_prefs_set(headers: HeaderMap, Json(req): Json<PrefsReq>) -> Reply {
     ok(prefs_json(&s))
 }
 
+// ---- the mode lists' groups ------------------------------------------------------------
+
+/// Where each mode of the game (or the X-Target server) is listed: its modes.ini line's group
+/// (extras::parse_mode_groups: its own, else the built-in modes' by id, else More modes), and this
+/// computer's own "Move to…" over that.
+async fn api_mode_groups(State(st): State<Shared>) -> Json<Value> {
+    let g = st.game();
+    let modes = tokio::task::spawn_blocking(move || {
+        let text = g.and_then(|g| crate::remote::game_file(&g, "addons/amxmodx/configs/gamemodes/modes.ini").ok().flatten()).map(|b| crate::sys::game_text(&b)).unwrap_or_default();
+        crate::extras::parse_mode_groups(&text).into_iter().collect::<std::collections::BTreeMap<_, _>>()
+    })
+    .await
+    .unwrap_or_default();
+    let s = load_settings();
+    let mut groups: Vec<&str> = crate::extras::MODE_GROUPS.to_vec();
+    groups.push(crate::extras::MORE_MODES);
+    // (the built-in modes' order inside their group; the others come after them, by name)
+    let rank: std::collections::BTreeMap<&String, usize> = modes.keys().filter_map(|id| crate::extras::builtin_rank(id).map(|r| (id, r))).collect();
+    Json(json!({"groups": groups, "modes": modes, "rank": rank, "moved": s.mode_groups}))
+}
+
+#[derive(Deserialize)]
+struct MoveReq {
+    mode: String,
+    /// a group (MODE_GROUPS or "more"); null puts it back in its own
+    group: Option<String>,
+}
+
+/// "Move to…" on a mode's card: kept in the app's settings, so the overlay and the phone list it
+/// there too.
+async fn api_mode_move(headers: HeaderMap, Json(req): Json<MoveReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    let id_ok = !req.mode.is_empty() && req.mode.len() <= 31 && req.mode.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+    let group_ok = req.group.as_deref().map_or(true, |g| crate::extras::MODE_GROUPS.contains(&g) || g == crate::extras::MORE_MODES);
+    if !id_ok || !group_ok {
+        return fail(Msg::new("prefs.unknownModeGroup", "Unknown mode or group."));
+    }
+    let s = edit_settings(|s| match &req.group {
+        Some(g) => {
+            s.mode_groups.insert(req.mode.clone(), g.clone());
+        }
+        None => {
+            s.mode_groups.remove(&req.mode);
+        }
+    });
+    ok(json!({"ok": true, "moved": s.mode_groups}))
+}
+
 // ---- phones -----------------------------------------------------------------------
 
 /// A new phone access key: every phone signed in until now has to scan the new code.
@@ -443,6 +493,7 @@ async fn api_add_file(State(st): State<Shared>, headers: HeaderMap, Json(req): J
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/app/prefs", get(api_prefs).post(api_prefs_set))
+        .route("/api/app/mode-groups", get(api_mode_groups).post(api_mode_move))
         .route("/api/app/storage", get(api_storage))
         .route("/api/app/diagnostics", get(api_diagnostics))
 }

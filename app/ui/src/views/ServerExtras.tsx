@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useModeGroups } from "../modeGroups";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SideNav, type SideNavGroup } from "../SideNav";
 import { getJson, isAbort, isSharedId, ON_THIS_COMPUTER, postJson, targetKey, useActions, useQueuedSave } from "../api";
@@ -19,7 +20,6 @@ type Color = "default" | "green" | "red" | "blue" | "grey";
 type Ad = { text: string; color: Color };
 /** Modes A to Z, for the pickers. */
 /** Modes sorted by the name shown (translated). */
-const byShownName = <T extends { id: string; name: string }>(l: T[]) => [...l].sort((a, b) => shownMode(a).localeCompare(shownMode(b)));
 
 type Settings = {
   rotation_random: boolean;
@@ -243,6 +243,7 @@ const OWN_MAP_MODES = new Set(["kreedz", "surf", "soccerjam", "basebuilder", "de
 
 /** `server`: a server whose maps can come from your game (the computer's window only). */
 function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged }: { d: Data; maps: MapInfo[]; send: (p: string, b: unknown, done?: string) => Promise<boolean>; saveSettings: SaveSettings; onDirty: (v: boolean) => void; server: string | null; onMapsChanged: () => void }) {
+  const modeGroups = useModeGroups();
   const qc = useQueryClient();
   const ask = useConfirm();
   const { run, busy } = useActions();
@@ -340,18 +341,22 @@ function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged 
           <span className="select-with-info">
           <select value={scope} onChange={(e) => pickScope(e.target.value)} aria-label={tr("serverExtras:rotation.whichRotation")}>
             <option value="">{tr("serverExtras:rotation.mainRotationEveryMode", { file: d.rotation.file })}</option>
-            {byShownName(d.modes).map((m) => (
-              <option key={m.id} value={m.id}>
-                {shownMode(m)}
-                {d.rotation.modes[m.id] ? tr("serverExtras:rotation.ownList") : ""}
-                {m.id === d.current_mode ? tr("serverExtras:rotation.playingNow") : ""}
-              </option>
-            ))}
+            {/* (in their groups, as every mode list: modeGroups.ts) */}
+            {modeGroups.group(d.modes, (m) => m).map((g) => {
+              const opts = g.items.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {shownMode(m)}
+                  {d.rotation.modes[m.id] ? tr("serverExtras:rotation.ownList") : ""}
+                  {m.id === d.current_mode ? tr("serverExtras:rotation.playingNow") : ""}
+                </option>
+              ));
+              return g.id ? <optgroup key={g.id} label={g.label}>{opts}</optgroup> : opts;
+            })}
           </select>
           <OptionsInfo
             name={tr("serverExtras:rotation.whichRotation")}
             current={scope}
-            options={[{ value: "", label: tr("serverExtras:rotation.mainRotationEveryMode", { file: d.rotation.file }) }, ...byShownName(d.modes).map((m) => ({ value: m.id, label: shownMode(m), note: modeDescOf(m.id) }))]}
+            options={[{ value: "", label: tr("serverExtras:rotation.mainRotationEveryMode", { file: d.rotation.file }) }, ...modeGroups.group(d.modes, (m) => m).flatMap((g) => g.items.map((m) => ({ value: m.id, label: shownMode(m), note: modeDescOf(m.id), group: g.label || undefined })))]}
           />
           </span>
           <small>
@@ -748,6 +753,7 @@ function JoinsVotes({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }
 // ---- schedule ------------------------------------------------------------------------------
 
 function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; send: (p: string, b: unknown, done?: string) => Promise<boolean>; saveSettings: SaveSettings }) {
+  const modeGroups = useModeGroups();
   const empty = d.settings.empty;
   const { run, busy } = useActions();
   const pickEmpty = (what: "map" | "mode", v: string) => run(xk(`empty:${what}`), () => saveSettings((cur) => ({ empty: { ...cur.empty, [what]: v } })), what === "map" ? tr("serverExtras:schedule.savingTheMapToGo") : tr("serverExtras:schedule.savingTheModeToGo"));
@@ -785,14 +791,16 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
                   <span className="select-with-info">
                   <select className="sched-select" aria-label={tr("serverExtras:schedule.modeToGoBackTo")} value={empty.mode} disabled={busy(xk("empty:mode"))} onChange={(e) => pickEmpty("mode", e.target.value)}>
                     <option value="">{tr("serverExtras:schedule.keepTheCurrentMode")}</option>
-                    {byShownName(d.modes).map((m) => (
-                      <option key={m.id} value={m.id}>{shownMode(m)}</option>
-                    ))}
+                    {/* (in their groups, as every mode list: modeGroups.ts) */}
+                    {modeGroups.group(d.modes, (m) => m).map((g) => {
+                      const opts = g.items.map((m) => <option key={m.id} value={m.id}>{shownMode(m)}</option>);
+                      return g.id ? <optgroup key={g.id} label={g.label}>{opts}</optgroup> : opts;
+                    })}
                   </select>
                   <OptionsInfo
                     name={tr("serverExtras:schedule.modeToGoBackTo")}
                     current={empty.mode}
-                    options={[{ value: "", label: tr("serverExtras:schedule.keepTheCurrentMode") }, ...byShownName(d.modes).map((m) => ({ value: m.id, label: shownMode(m), note: modeDescOf(m.id) }))]}
+                    options={[{ value: "", label: tr("serverExtras:schedule.keepTheCurrentMode") }, ...modeGroups.group(d.modes, (m) => m).flatMap((g) => g.items.map((m) => ({ value: m.id, label: shownMode(m), note: modeDescOf(m.id), group: g.label || undefined })))]}
                   />
                   </span>
                 </div>

@@ -452,7 +452,10 @@
     "detailsWeapon": "Details · Weapon",
     "thisWeapon": "This weapon's logic",
     "weaponLogicTitle": "Weapon logic",
-    "weaponLogicNote": "The logic of {{weapon}} (Weapon Studio). It isn't a mode: compiled, it loads in every mode and reacts only to {{weapon}}'s events, so it starts from weapon events only (On Weapon Fire, On Weapon Hit, On Projectile Land...). It goes with the weapon when you share it or send it to a server."
+    "weaponLogicNote": "The logic of {{weapon}} (Weapon Studio). It isn't a mode: compiled, it loads in every mode and reacts only to {{weapon}}'s events, so it starts from weapon events only (On Weapon Fire, On Weapon Hit, On Projectile Land...). It goes with the weapon when you share it or send it to a server.",
+    "category": "Category",
+    "categoryNone": "None (listed under More modes)",
+    "categoryNote": "Where the mode is listed in the mode lists and the Game Mode Menu. Saved with the mode, so it goes with it when it's shared."
   },
   "modelPointPicker": {
     "bone": "Bone",
