@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Voice gate g20 after install 4 (02:29-02:52, tester stopped, GPU lock): the INSTALLED ls-voice-vk 9BE490EF33FB / ls-tts-vk 737B37C1FE8C /
+ls-intent-vk (configs c13v*20.json; g16 had run c13's older F:\ls-dev\c13 builds), plugins amxx123 (GHASH OK), brain r12. Every clip heard
+(Mg 24/24, Bog 20/20, Rnog 17/17, Lang 4/4; Whisper medians 226-246 ms, as g16's 212-300), none without a bot voice or chat after it.
+Mg acks said 9 typed 1 none 0, questions 8 heard / 5 replied; Bog 15 said / 0 none; Rnog said 7 typed 6 none 1 (o_everybody_come's 2nd time:
+understood, a bot chat 2.2 s and voice 3.0 s after, not counted as the ack - g16 had none 0 there); Lang 3 answered out loud in 1.75 s.
 ## Next pin, on feat14: 3b30133cd setup::shipped_version - a part that compiles (catalog "compile") also hashes plugins/scripting/include,
 every mods/*/addons/amxmodx/scripting/include and the compiler's pin (compiler_version: AMXX_BASE + _LINUX); the core also the mods'
 include folders + compiler; test a_compiled_part_is_outdated_when_a_shared_include_changes. Lang files are runtime (register_dictionary),
