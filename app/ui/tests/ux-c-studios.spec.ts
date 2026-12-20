@@ -73,6 +73,9 @@ async function skins(page: Page, draft: object | null = null) {
     handle: (path, post, body, query) => {
       if (path === "/api/tools/drafts/skins") return post ? { ok: true } : waiting ? { found: true, id: "d1", name: "Olive AK", time: 1765400000, data: waiting } : { found: false };
       if (path === "/api/tools/drafts/skins/discard") return (waiting = null), { ok: true };
+      // (Publish's check of the skin, as weaponskins.rs readiness answers it: without it the fake app's
+      // catch-all reply has no weapon and the page crashed once the check came back first)
+      if (path.startsWith("/api/tools/community/publish-skin/") && !post) return { id: decodeURIComponent(path.split("/").pop() ?? ""), name: "Olive AK", weapon: "ak47", label: "AK-47", textures: 2, models: ["models/v_ak47.mdl"], needs: [], blockers: [] };
       const a = skinsAnswer(path, query, body as Record<string, unknown> | null, saved);
       return a ? a.bytes ?? a.json : undefined;
     },
