@@ -29,6 +29,12 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4: ux-c-120 **36981add9** merged (11 commits, creator UX audit C; Rust too: StartReq.install_if_can, GET /api/tools/doctor/<map>/bots in
+MCP, drafts.rs skins, classes.rs Crawler starter) -> **install-r60f 95ccab373**. Its delta pass f14r16 (plugins + tsc, tools::/mcp:: + MCP coverage and
+questions, the fake suite, hostux + ux-c in Chromium and WebKit, the editor sweep with ux-c's updated specs, gen-reference --check) waits for the r12
+nights to end before the tree is synced (SYNCED60F), so no night recompiles outside a slot. r60d delta pass: green - fake suite 1150 + the 12 deck
+known, overlay 8/8 Chromium (browsers F:\ls-career\pw) and 8/8 WebKit, rotation/extras/career-archive 24/24. r12 regzez (1 round each): dustwood
+humans out 1 (stuck 22%), glacial zombies won (stuck 7%), ZM 0%, ZP5 0.3%, no error logs.
 ## Install 4: ux-b-120 **6e3d0bd11** merged clean (host UX audit B: not-answering header/top bar + red trouble dots, P1 Overview status card,
 P2 stopped local server set up before start, P5 whose settings + GameBanana Install target, P6 ZE/BR missing maps + Rotation opens on the playing
 mode, P8 GameBanana plugins pointer; UI only, its tsc clean, hostux.config LS_SPECS=all 432 passed) -> **install-r60e 1586178fa**. UI delta pass:
