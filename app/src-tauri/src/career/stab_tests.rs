@@ -160,3 +160,41 @@ fn hc1_losing_clan_leaver_leaves_at_the_turn() {
     let p = c.player(&id).unwrap();
     assert_eq!(p.clan, people::LEFT, "HC-1: warned he'd leave in the off-season, but he's still in the clan (morale {})", p.morale);
 }
+
+/// STAB-C2 / CALL-1: a co-op friend's player is never the bot caller: not when the caller goes to the
+/// bench (mend_caller, best_caller), not in the night file's fallback, not picked on the Team page
+#[test]
+fn stab_c2_a_coop_friend_is_never_the_bot_caller() {
+    let mut c = new_career("c-stab-c2", "cstrike", 1);
+    let me = c.clan.id.clone();
+    let five: Vec<String> = c.players.iter().filter(|p| p.clan == me && !p.bench).map(|p| p.id.clone()).collect();
+    let (bot_caller, human) = (five[0].clone(), five[1].clone());
+    {
+        let h = c.player_mut(&human).unwrap();
+        h.stats.teamwork = 99;
+        h.stats.nerve = 99;
+        h.extra.insert("coop".into(), json!("m1"));
+    }
+    c.extra.insert("role".into(), json!({"caller": bot_caller}));
+    let bench = c.players.iter().find(|p| p.clan == me && p.bench).map(|p| p.id.clone()).unwrap();
+    c.player_mut(&bot_caller).unwrap().bench = true;
+    c.player_mut(&bench).unwrap().bench = false;
+    assert!(role::mend_caller(&mut c));
+    let now = role::caller(&c);
+    assert!(now != "you" && !coop::is_human(c.player(&now).unwrap()), "STAB-C2: a co-op friend's player was made the bot caller ({now})");
+    assert_ne!(role::best_caller(&c), Some(human.clone()));
+    // the night file's fallback (a caller not in tonight's five): the best bot of them
+    let n = c.nights.iter().find(|n| n.kind == "match").unwrap().clone();
+    let mut d = c.clone();
+    d.extra.insert("role".into(), json!({"caller": bot_caller}));
+    let [home, _] = night::lineup(&d, &n);
+    let lines = role::ini_lines(&d, &n, &home, true);
+    let friend = clan::game_name(&c, c.player(&human).unwrap());
+    assert!(!lines.iter().any(|l| *l == format!("caller={friend}")), "STAB-C2: the night file names the friend as caller: {lines:?}");
+    // picked by hand: refused
+    assert!(role::set(&mut c, None, None, Some(&human)).is_err(), "a friend's player can't be set as the bot caller");
+    // an older save whose caller is a friend's player: mended on load
+    c.extra.insert("role".into(), json!({"caller": human}));
+    assert!(role::mend_caller(&mut c));
+    assert!(!coop::is_human(c.player(&role::caller(&c)).unwrap()));
+}

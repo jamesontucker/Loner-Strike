@@ -283,6 +283,7 @@
     "badWorld": "That isn't one of the Living world settings.",
     "badWorlds": "That isn't something the World Finals do.",
     "benchCaller": "The caller has to be one of your five: someone on the bench doesn't play.",
+    "friendCaller": "A friend plays that player in co-op, and the bot caller is a bot: pick one of your bots, or call yourself.",
     "bundleStrange": "That career file has something in it that doesn't belong in one ({{name}}).",
     "bundleTooBig": "This career is too big for one file (more than 24 GB with its recordings). Lower Career settings › Storage first.",
     "bundleWrite": "Couldn't write the career file ({{reason}}).",
