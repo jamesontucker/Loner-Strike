@@ -41,6 +41,8 @@ everywhere, hidden_maps.txt in game; its cargo 311 (2 pyrandom = no Python), Pla
 ## Brain **r12** built from ls-120r12 **de09fc17** (~/regamedll-feat14; r11b 710a4dc6 + zehuman bc5e3768 + modecvars c7f35d29 + bombstall 0b7ace4d,
 each --no-ff, all clean; bombstall: T bots stalling with an idle person on the bomb, new cvar bot_ls_afk_play default 1; CTs hunt the quiet last Ts
 after 15 s). Windows: F:\ls-dev\c13\rg12.cmd -> F:\ls-dev\r12brain\brain-r12.dll; Linux: testbench_ubuntu ~/int-linux/rg12 (ls-rgd11:outpost).
+Built: Windows **brain-r12.dll 67C7A8339A28**; Linux **cs-r12.so 8C9CEC2C6FB5** (~/int-linux/cs-r12.so, glibc_test 0). Brain gates f14r15
+(regzez r12 on r60d's plugins, Practice, the nights, voice gate g15).
 ## Queued for install 4: brain line **r12** = ls-120r11b 710a4dc6 + ls-120zehuman (**bc5e3768 final** with the dustwood boarding fix: dustwood 320 humans out 8/12, was 0/20; new cvar bot_ls_ride_ferry_edge
 default 1; a jurassicpark4 ladder-queue fix may follow - take it if it lands before bombstall is final; was 52559279: ZE human rear guard bot_ls_ze_cover 2,
 bot_ls_ze_guard 0.2; zombies crouch into fire bot_ls_zp_duck 1; glacial at 320 humans out 12/16 rounds, was 4/17; dustwood platform fix to come on the
