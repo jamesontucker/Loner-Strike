@@ -197,5 +197,8 @@
   },
   "install": "Install",
   "installInGame": "Install in your game",
-  "installOn": "Install on {{name}}"
+  "installOn": "Install on {{name}}",
+  "pluginsNote": "Plugins (.amxx or .sma files) aren't in this catalog. Download one from GameBanana, then add it with Add a plugin, or Add a folder for a download with its own models and sounds:",
+  "pluginsWhere": "Mods › Your own plugins ›",
+  "pluginsWhereServer": "this server's Mods › Your own plugins ›"
 }

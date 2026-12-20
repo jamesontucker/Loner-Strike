@@ -10,6 +10,7 @@ import { crossGo } from "../hubs";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
 import { fmtDate, hasText, serverText, tr, useT, fmtFixed } from "../i18n";
 import { LeftOutNotice } from "./LeftOut";
+import { showOwnPlugins } from "./Mods";
 /** (community) Get more sections → the Community browser's kinds */
 const COMMUNITY_KIND: Record<string, string> = { maps: "map", sprays: "spray", textures: "texture" };
 
@@ -268,6 +269,13 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
               </span>
             ))}
             .
+          </p>
+        )}
+        {/* GameBanana's AMX Mod X plugins aren't in this catalog: where they go (UX audit B, P8) */}
+        {!only && ON_THIS_COMPUTER && !isSharedId(targetKey()) && (
+          <p className="muted small-note" data-testid="gb-plugins">
+            {tr("getMore:pluginsNote")}{" "}
+            <button type="button" className="link inline" onClick={() => showOwnPlugins(!!server)}>{tr(server ? "getMore:pluginsWhereServer" : "getMore:pluginsWhere")}</button>
           </p>
         )}
         {(!only || sections.length > 1) && <div className="chips section-tabs" role="tablist" aria-label={tr("getMore:whatToGet")}>

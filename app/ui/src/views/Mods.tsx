@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { scrollToPart } from "../SideNav";
 import { getJson, isAbort, isSharedId, ON_THIS_COMPUTER, postJson, targetKey, useActions, useActivity, useStable } from "../api";
 import { openTab } from "./goto";
 import { Icon } from "../icons";
@@ -99,6 +100,12 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
     repairRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
     setLit(true);
   }, [focus, scan]);
+  // (asked for from Get maps & more: Your own plugins comes into view once it's there)
+  useEffect(() => {
+    if (!ownPluginsWanted) return;
+    ownPluginsWanted = false;
+    scrollToPart("#own-plugins");
+  }, []);
   useEffect(() => {
     if (!lit) return;
     const t = setTimeout(() => setLit(false), 2000);
@@ -307,6 +314,15 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
 
 /** AMX Mod X plugins the player adds themselves: a .amxx, a .sma compiled here, or a whole
  *  download (its plugins and what comes with them). */
+// Get maps & more's plugins line (UX audit B, P8): the next Mods page opens on Your own plugins
+let ownPluginsWanted = false;
+/** Opens Mods (your game's, or the open server's) at Your own plugins. */
+export function showOwnPlugins(server: boolean) {
+  ownPluginsWanted = true;
+  if (server) useNav.getState().openServerTab("mods");
+  else useNav.getState().go("mods");
+}
+
 function OwnPlugins() {
   const { t } = useT("mods");
   const toast = useToast();
@@ -357,7 +373,7 @@ function OwnPlugins() {
   const inPack = new Set(packs.flatMap((p) => p.plugins.map((n) => n.toLowerCase())));
   const adding = busy(key("add")) || busy(key("folder"));
   return (
-    <section>
+    <section id="own-plugins">
       <SectionHead docs="own-plugins" title={t("own.title")} note={t("own.note")}>
         {ON_THIS_COMPUTER && <BusyButton busy={busy(key("add"))} disabled={adding} label={t("own.add")} busyLabel={t("adding")} onClick={() => add(false)} />}
         {ON_THIS_COMPUTER && <BusyButton busy={busy(key("folder"))} disabled={adding} label={t("own.addFolder")} busyLabel={t("adding")} onClick={() => add(true)} />}
