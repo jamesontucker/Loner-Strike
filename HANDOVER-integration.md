@@ -29,6 +29,12 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4 package + bench installer (2026-12-20 00:07-): inst18 builds pkg18 from install-r62 (SOURCE18.txt, inst-c13\src); installer
+F:\ls-dev\install-c13-v11.ps1 (brain r12 67C7A8339A28, -OldBrain = r11b), rollback-c13k.ps1 -> install 3 (keep-c13-1598c05d5, exe B6360FAC9A66),
+do-install-r60.cmd / careers60.ps1. Bench (Windows VM, owner OK): rel18 = NSIS installer from install-r62 in S:\ls-agents\integration\rel18
+(sidecars voice/voice-vk/tts/tts-vk rebuilt from r62; intent/playitd as rel13; version set to 2.0.0 by --config for the bench only - the
+tree says 1.1.0 until the release bump). 1.1.0's released setup copied to S:\ls-agents\wintest (sha256 6FD3308EEF76...). Note: a fresh
+install fetches the released brain ls30 (foundation.rs), not r12, until the brain release is cut.
 ## **Install 4 pin install-r62 1e406c756** = r61 + the 5 Windows test fixes 920d47cd2 + ux-c f6013e36b (plugins-share-io: Import under More;
 left-out-banner ignores WebKit's cut-off-fetch reports) + ux-a adb7d320a (bot-unsaved clicks a Play row; BotVoices.tsx: a voices reply without
 pack/live no longer crashes the Bots page - a real-app fix) + ux-b 9eac6a43d (hostux-scope closes its sheet by its button; 10 s action timeout).
