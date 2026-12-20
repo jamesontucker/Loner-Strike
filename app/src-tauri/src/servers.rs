@@ -1982,6 +1982,11 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
     copy_navs(e);
     // the bases saved in Play, into the copy here: they go up with the rest (savedbases.rs)
     crate::savedbases::carry_quietly(e);
+    // set up again (all of it going up): the mic spammers' soundboard, sent straight to the machine
+    // and never part of the copy, goes again too (STAB L4)
+    if everything {
+        crate::botvoice::micspam::forget_sent(&e.id);
+    }
     let to = format!("{}/{}", crate::remote::server_dir(&e.id), e.game);
     let saved: Option<Manifest> = std::fs::read_to_string(manifest_path(e)).ok().and_then(|t| serde_json::from_str(&t).ok());
     let now = current_files(e);
