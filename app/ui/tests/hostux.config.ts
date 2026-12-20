@@ -14,7 +14,8 @@ export default defineConfig({
   workers: Number(process.env.LS_WORKERS) || 1,
   reporter: [["list"]],
   outputDir: process.env.LS_OUT || "../test-results",
-  use: { baseURL: `http://localhost:${port}`, headless: true },
+  // (a click that can't land fails in 10 s with its step named, not as the test's 30 s timeout)
+  use: { baseURL: `http://localhost:${port}`, headless: true, actionTimeout: 10_000 },
   projects: [
     { name: "large", use: { viewport: { width: 1440, height: 900 } } },
     { name: "small", use: { viewport: { width: 1024, height: 680 } } },
