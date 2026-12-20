@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Next pin, on feat14: 3b30133cd setup::shipped_version - a part that compiles (catalog "compile") also hashes plugins/scripting/include,
+every mods/*/addons/amxmodx/scripting/include and the compiler's pin (compiler_version: AMXX_BASE + _LINUX); the core also the mods'
+include folders + compiler; test a_compiled_part_is_outdated_when_a_shared_include_changes. Lang files are runtime (register_dictionary),
+not compiled in. Not changed: foundation_version leaves out AMX Mod X/Metamod (a pin bump of either alone isn't re-laid; changing it needs
+a LINUX_FOUNDATIONS entry - told the coordinator). f7c8e8a59 skin Publish guard. PC tree wt-120lf synced to 3b30133cd (TREE-AT.txt).
 ## **Install 4 INSTALLED 2026-12-20 02:16-02:24** (owner's PC): **install-r62 1e406c756**, exe ED978044188435A6 (pkg18), brain r12
 67C7A8339A28 in tester, game cstrike and czero; ls-voice/-vk, ls-tts/-vk from r62 (c18), ls-intent(-vk) c10; INSTALLEND 0. post60
 (post-r62.log): tester restarted, 8 metamod / 40 amxx plugins running, voice prefs read, order model "leek and nap go long and wait for me
