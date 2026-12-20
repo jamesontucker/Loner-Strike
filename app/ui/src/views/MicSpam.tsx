@@ -5,7 +5,7 @@
 // (Add files…, Add a folder…, or dropped here), tracks from the Sounds page, and a few clips made by Loner-Strike.
 
 import { useQuery } from "@tanstack/react-query";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, targetKey, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Switch, useAskText, useConfirm, useToast } from "../ui";
@@ -31,6 +31,14 @@ const SOUND_FILE = /\.(mp3|wav|ogg|oga|flac)$/i;
 const PACK_FILE = /\.(zip|rar|7z)$/i;
 /** gm_botvoice's SPAM_BASE: about 1 bot in this many is a mic spammer (an average one; the chatty, young ones more) */
 const ONE_IN: Record<string, number> = { "1": 25, "2": 11, "3": 5 };
+
+/** The one sample playing, whichever soundboard started it (STAB UI-02): a second Play stops the
+ *  first, even from a page opened again, and leaving the page stops it */
+let nowPlaying: HTMLAudioElement | null = null;
+function stopSample() {
+  nowPlaying?.pause();
+  nowPlaying = null;
+}
 
 /** The soundboard (one for the app); its Sounds page tracks are the game's or server's being looked at */
 export function useBoard() {
@@ -129,21 +137,36 @@ export function Soundboard({ server = false }: { server?: boolean } = {}) {
   const post = (path: string, body: Record<string, unknown>) => postJson<Board>(path, body);
 
   const stop = () => {
+    if (audio.current && nowPlaying === audio.current) stopSample();
     audio.current?.pause();
+    audio.current = null;
     setPlaying("");
   };
+  // leaving the page (another part of Bots, another page): what it plays stops with it
+  useEffect(() => () => {
+    if (audio.current && nowPlaying === audio.current) stopSample();
+    audio.current?.pause();
+    audio.current = null;
+  }, []);
   const play = (c: Clip) => {
     if (playing === c.id) return stop();
+    // (one at a time: whatever another soundboard, or this one, was playing)
+    stopSample();
     audio.current?.pause();
     const a = new Audio(`/api/micspam/sample/${encodeURIComponent(c.id)}?s=${c.secs}`);
-    a.onended = () => setPlaying("");
+    const done = () => {
+      if (audio.current === a) setPlaying("");
+    };
+    a.onended = done;
+    a.onpause = done;
     a.onerror = () => {
-      setPlaying("");
+      done();
       toast(tr("bots:micspam.sampleFailed"), true);
     };
     audio.current = a;
+    nowPlaying = a;
     setPlaying(c.id);
-    a.play().catch(() => setPlaying(""));
+    a.play().catch(() => done());
   };
 
   /** What adds came to, in one toast: "Added 34: 30 sounds, 4 songs. 2 weren't sound files. 5 left out: the
