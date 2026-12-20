@@ -452,6 +452,20 @@ fn install_coop_launcher(out: PathBuf, friend: String) {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore]
 async fn local_coop_real() {
+    coop_night_real(false).await;
+}
+
+/// COOP-1 the real way: the host's role is Coach, so he watches the co-op night from the side
+/// (coop::nights::start marks it `watch`). Kev, the friend in the five, must play for the clan
+/// (on its side, his line a person's in the result) while the host's own game stays in Spectator, and
+/// the night's feed must say "live" as soon as it goes live (TO-1: the overlay's Timeout in round 1)
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_coop_coach_real() {
+    coop_night_real(true).await;
+}
+
+async fn coop_night_real(coach: bool) {
     let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
     let hl = PathBuf::from(env("LS_LOCAL_GAME"));
     let src = PathBuf::from(env("LS_COOP_SERVER"));
@@ -479,7 +493,9 @@ async fn local_coop_real() {
     coop::set_on(&mut c, true).unwrap();
     let mut k = coop::get(&c);
     k.host = PERSON.into();
-    k.port = crate::tools::health::free_port().unwrap();
+    // (LS_COOP_PORT: a port of the run's own, where other agents' test servers bind 127.0.0.1 only and
+    // free_port's 0.0.0.0 check doesn't see them)
+    k.port = std::env::var("LS_COOP_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or_else(|| crate::tools::health::free_port().unwrap());
     coop::put(&mut c, &k);
     let steam = "STEAM_0:1:777001";
     let (m, _) = coop::link::test_add(&cid, "Kev", steam, "");
@@ -492,6 +508,9 @@ async fn local_coop_real() {
     c.player_mut(&out).unwrap().bench = true;
     c.player_mut(&pid).unwrap().bench = false;
     let friend = clan::game_name(&c, c.player(&pid).unwrap());
+    if coach {
+        role::set(&mut c, Some("coach"), None, None).unwrap();
+    }
     let night_id = up_to(&mut c, "match", &map);
     let mut k = coop::get(&c);
     k.ready = Some(coop::Ready { night: night_id.clone(), answers: [(m.id.clone(), "ready".to_string())].into_iter().collect(), ..Default::default() });
@@ -511,10 +530,19 @@ async fn local_coop_real() {
     println!("start-night: {v:?}");
     let v = v.expect("the co-op night starts");
     let match_id = v["match"].as_str().unwrap().to_string();
+    // (TO-1: the night's feed as it goes live: "live" before round 1's end, no rounds in it yet)
+    let feed = sim_dir(&load_open(&cid).unwrap(), &match_id).join(night::LIVE_FILE);
+    let mut live_at_start = false;
     // until the hidden run is over (its own minutes; 50 at most)
     let t0 = Instant::now();
     loop {
-        tokio::time::sleep(Duration::from_secs(10)).await;
+        for _ in 0..5 {
+            tokio::time::sleep(Duration::from_secs(2)).await;
+            let v = std::fs::read_to_string(&feed).ok().and_then(|t| night::parse_live(&t, &match_id));
+            if v.as_ref().is_some_and(|v| v["phase"] == "live" && v["log"].as_array().is_some_and(|l| l.is_empty())) {
+                live_at_start = true;
+            }
+        }
         let p = crate::tools::health::career_progress();
         let active = p.as_ref().is_some_and(|p| p["active"].as_bool().unwrap_or(false));
         if !active && t0.elapsed() > Duration::from_secs(60) {
@@ -556,8 +584,9 @@ async fn local_coop_real() {
     println!("coop: night {} state {} score {:?}", n.id, n.state, n.result.as_ref().map(|o| o.score));
     // the teams, for the host and for the friend
     let mut ok = true;
-    // (both people: the host and the friend, each on their clan's side; humans= names the friend too)
-    let who = format!("{PERSON},{friend}");
+    // (both people: the host and the friend, each on their clan's side; humans= names the friend too.
+    // A Coach host watches: only the friend plays)
+    let who = if coach { friend.clone() } else { format!("{PERSON},{friend}") };
     let check = Command::new(python()).arg(PathBuf::from(env("LS_STANDIN")).join("teamcheck.py")).arg(out.join(night::MATCH_FILE)).arg(&who).arg(&out).output().expect("teamcheck.py");
     let text = String::from_utf8_lossy(&check.stdout).to_string();
     std::fs::write(out.join("teamcheck.txt"), &text).unwrap();
@@ -568,6 +597,14 @@ async fn local_coop_real() {
     assert!(!result.is_empty(), "coop: the night has a result");
     assert!(result.contains(&friend) || result.contains("Kev"), "coop: the friend is in the result");
     assert_eq!(n.state, "done", "coop: the result came back into the career");
+    let o = n.result.as_ref().unwrap();
+    let people: Vec<&str> = o.teams[0].iter().filter(|l| l.bot == 0).map(|l| l.id.as_str()).collect();
+    println!("coop (coach {coach}): people in the clan's lines {people:?}, live at the start {live_at_start}");
+    assert!(people.contains(&pid.as_str()), "COOP-1: the friend played for the clan: {people:?}");
+    if coach {
+        assert!(!people.contains(&"you"), "COOP-1: the Coach host watched, he didn't play: {people:?}");
+        assert_eq!(o.teams[0].len(), 5, "COOP-1: the clan played five, the friend and four bots");
+    }
     assert!(ok, "coop: teamcheck failed");
     *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
     println!("LOCAL COOP PASS {}", json!({"night": n.id, "score": n.result.as_ref().map(|o| o.score), "lines": lines}));

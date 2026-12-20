@@ -299,7 +299,9 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         line("knife", (n.knife && resume.is_none()) as u8, ""),
         line("overtime", n.overtime as u8, ""),
         line("side0", resume.map_or("CT", |r| r.3), ""),
-        line("human", if you_play(n) { 0 } else { -1 }, ""),
+        // (your clan has people tonight: you, or on a co-op night its friends even while you coach
+        // from the side, hostwatch=1 in coop::ini_lines; -1 would turn co-op off: COOP-1)
+        line("human", if you_play(n) || n.how == "coop" { 0 } else { -1 }, ""),
         // (longer than a name may be: the server's name holds 63)
         line("hostname", cut_bytes(&crate::datafile::field(&server_title(c, n), "\";\\"), 60).to_string(), ""),
         line("team0", safe_name(&c.clan.name), QUOTED),

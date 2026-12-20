@@ -4526,6 +4526,9 @@ mod localrun;
 mod logic_tests;
 #[cfg(test)]
 mod nights_tests;
+// The Career stability review's findings (STAB-career.md), each as a regression test
+#[cfg(test)]
+mod stab_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
