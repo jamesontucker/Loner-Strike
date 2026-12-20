@@ -157,18 +157,32 @@ impl Limits {
 /// Puts the fence on a machine as this version has it, unless it's there already (the app's own
 /// text, as root, outside the sandbox: before anything runs inside it). Ok only once it's there.
 fn ensure_fence(r: &RemoteInfo) -> Result<(), String> {
-    use sha2::{Digest, Sha256};
-    let sha = format!("{:x}", Sha256::digest(crate::remote::lsjail_py().as_bytes()));
-    let check = format!("[ \"$(sha256sum < /usr/local/bin/lsjail 2>/dev/null | cut -c1-64)\" = {sha} ]");
-    let sh = format!("set -eu\n[ \"$(id -u)\" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\nif ! {check}; then\n{}fi\n{check}\n", crate::remote::lsjail_install_sh());
     let mut last = String::new();
-    let code = crate::remote::exec_stream(r, "bash -s", sh.as_bytes(), |l| {
+    let code = crate::remote::exec_stream(r, "bash -s", fence_sh().as_bytes(), |l| {
         if !l.trim().is_empty() {
             last = l.trim().to_string();
         }
     })?;
+    fence_answer(code, &last)
+}
+
+/// ensure_fence's script: the machine's lsjail is compared with this version's by its sha256, and put
+/// in again whenever it differs (an older app's fence, without --reads: SEC-H1), not only when it's
+/// missing; then compared again, so it ends 0 only with this version's fence there
+pub(crate) fn fence_sh() -> String {
+    use sha2::{Digest, Sha256};
+    let sha = format!("{:x}", Sha256::digest(crate::remote::lsjail_py().as_bytes()));
+    let check = format!("[ \"$(sha256sum < /usr/local/bin/lsjail 2>/dev/null | cut -c1-64)\" = {sha} ]");
+    format!("set -eu\n[ \"$(id -u)\" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\nif ! {check}; then\n{}fi\n{check}\n", crate::remote::lsjail_install_sh())
+}
+
+/// What ensure_fence makes of its script's end: anything but 0 (the account can't write /usr/local/bin,
+/// sudo wants a password, the install didn't take) is an error said as such, and `of` then refuses
+/// every command for the machine (nothing is run or read without the fence: no "as before 1.2" for a
+/// machine that can have it)
+fn fence_answer(code: i32, last: &str) -> Result<(), String> {
     if code != 0 {
-        return Err(crate::remote::problem(&last).unwrap_or_else(|| crate::i18n::Msg::new("gamelimits.fenceMissing", "Couldn't put the game's fence on the machine ({{reason}}), so nothing was done in the server's folder. Try again.").arg("reason", &last).en()));
+        return Err(crate::remote::problem(last).unwrap_or_else(|| crate::i18n::Msg::new("gamelimits.fenceMissing", "Couldn't put the game's fence on the machine ({{reason}}), so nothing was done in the server's folder. Try again.").arg("reason", last).en()));
     }
     Ok(())
 }
@@ -303,6 +317,58 @@ mod tests {
 
     fn cs() -> Limits {
         Limits::new("cs", 1000, "/home/cs").unwrap()
+    }
+
+    /// An older app's fence (SEC-H1: 1.1 and 2.0 betas' lsjail has no --reads) is replaced, not only a
+    /// missing one: the script compares the machine's lsjail with this version's by sha256, installs
+    /// it when they differ and compares again. On this machine (Linux), against a fence folder of the
+    /// test's own: an old fence is upgraded, a missing one put in, this version's left alone, and an
+    /// account that can't write there (sudo turned down) ends non-zero with the old one untouched -
+    /// which `of` turns into an error for every command, never into commands without the fence.
+    #[test]
+    fn an_old_fence_is_upgraded_and_a_failed_install_refuses() {
+        use sha2::{Digest, Sha256};
+        let sh = fence_sh();
+        let sha = format!("{:x}", Sha256::digest(crate::remote::lsjail_py().as_bytes()));
+        let check = format!("[ \"$(sha256sum < /usr/local/bin/lsjail 2>/dev/null | cut -c1-64)\" = {sha} ]");
+        // compared first, installed only inside "not this version's", compared again at the end
+        let (before, after) = sh.split_once(crate::remote::lsjail_install_sh()).expect("the install in it");
+        assert!(before.ends_with(&format!("if ! {check}; then\n")), "{before}");
+        assert_eq!(after, format!("fi\n{check}\n"));
+        assert!(sh.starts_with("set -eu\n"));
+        // a failed install is an error said as such
+        let e = fence_answer(1, "sudo: a password is required").unwrap_err();
+        assert!(e.contains("fence") || e.to_lowercase().contains("password"), "{e}");
+        assert!(fence_answer(0, "").is_ok());
+        if !cfg!(target_os = "linux") || !std::path::Path::new("/usr/bin/sha256sum").exists() || !std::path::Path::new("/usr/bin/python3").exists() {
+            return;
+        }
+        // the same script run here, its /usr/local/bin a folder of the test's own
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "fence-").unwrap();
+        let bin = root.join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        let local = sh.replace("/usr/local/bin/", &format!("{}/", bin.display()));
+        let run = |prelude: &str| {
+            let mut c = std::process::Command::new("/bin/bash");
+            c.arg("-c").arg(format!("{prelude}\n{local}")).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+            c.status().unwrap().code().unwrap_or(-1)
+        };
+        // (sudo stands in as running the command itself, as root's own does in the script)
+        let ok_sudo = "sudo() { [ \"$1\" = -n ] && shift; \"$@\"; }; export -f sudo";
+        let no_sudo = "sudo() { echo 'sudo: a password is required' >&2; return 1; }; export -f sudo";
+        let fence = bin.join("lsjail");
+        let now = || std::fs::read(&fence).ok().map(|b| format!("{:x}", Sha256::digest(&b)));
+        std::fs::write(&fence, b"#!/usr/bin/python3 -IS\n# an older lsjail, without --reads\n").unwrap();
+        let old = now();
+        assert_ne!(run(no_sudo), 0, "can't write there: not 0");
+        assert_eq!(now(), old, "the old fence untouched when it couldn't be put in");
+        assert_eq!(run(ok_sudo), 0);
+        assert_eq!(now().as_deref(), Some(sha.as_str()), "the old fence replaced by this version's");
+        assert_eq!(run(no_sudo), 0, "this version's there: nothing to write, so 0 even without sudo");
+        std::fs::remove_file(&fence).unwrap();
+        assert_eq!(run(ok_sudo), 0);
+        assert_eq!(now().as_deref(), Some(sha.as_str()), "a missing fence put in");
+        let _ = std::fs::remove_dir_all(root);
     }
 
     #[test]

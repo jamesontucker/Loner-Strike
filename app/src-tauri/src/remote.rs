@@ -4384,8 +4384,10 @@ print("ok")
         keep("console", &|| drop(console(&r, "ls-sech1", "cstrike")));
         let py = lsjail_py();
         lines.push(serde_json::json!({"name": "lsjail", "sha256": format!("{:x}", Sha256::digest(py.as_bytes())), "py": py, "install": lsjail_install_sh()}).to_string());
+        // (and the whole script ensure_fence sends: compare, install when it differs, compare again)
+        lines.push(serde_json::json!({"name": "fence_sh", "sh": crate::gamelimits::fence_sh()}).to_string());
         std::fs::write(&out, lines.join("\n") + "\n").unwrap();
-        println!("{} commands and the fence to {out}", lines.len() - 1);
+        println!("{} commands and the fence to {out}", lines.len() - 2);
     }
 
     /// SEC-H1 on a real machine through the app's own remote path (a bench, never someone's server):
