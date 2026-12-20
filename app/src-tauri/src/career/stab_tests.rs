@@ -278,3 +278,22 @@ fn stab_c7_a_failed_import_doesnt_use_up_the_transfer() {
     assert!(import_bundle(&to, &txt, &base.join("recs")).is_err(), "once on this computer");
     let _ = std::fs::remove_dir_all(&base);
 }
+
+/// STAB-C8: a change that benches the bot caller (a story, here) is saved with the handover, and the
+/// reply shows it at once: the new caller, and his line in #clan
+#[test]
+fn stab_c8_the_reply_shows_the_new_caller() {
+    let mut c = new_career("c-8", "cstrike", 1);
+    let me = c.clan.id.clone();
+    let old = c.players.iter().find(|p| p.clan == me && !p.bench).unwrap().id.clone();
+    role::set(&mut c, None, None, Some(&old)).unwrap();
+    let bench = c.players.iter().find(|p| p.clan == me && p.bench).map(|p| p.id.clone()).unwrap();
+    c.player_mut(&old).unwrap().bench = true;
+    c.player_mut(&bench).unwrap().bench = false;
+    let v = view(&c, None);
+    let now = v["career"]["role"]["caller"].as_str().unwrap_or("").to_string();
+    assert!(now != old && !now.is_empty(), "STAB-C8: the reply still names the benched caller ({now})");
+    assert_eq!(v["role"]["caller"].as_str(), Some(now.as_str()));
+    let last = v["career"]["messages"].as_array().unwrap().iter().rev().find(|m| m["chan"] == "#clan").unwrap();
+    assert_eq!((last["who"].as_str(), last["key"].as_str()), (Some(now.as_str()), Some("role.irc.callerBenched")), "STAB-C8: the handover line is in the reply");
+}

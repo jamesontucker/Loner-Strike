@@ -414,7 +414,7 @@ pub fn save_to(folder: &Path, c: &Career) -> Result<(), String> {
     }
     // (a bot caller benched or gone by this change: saved with the best of the five calling, role.rs)
     let mended;
-    let c = if c.extra.get("role").and_then(|r| r["caller"].as_str()).is_some_and(|id| id != "you" && !c.player(id).is_some_and(|p| p.clan == c.clan.id && !p.bench)) {
+    let c = if super::role::needs_mend(c) {
         let mut m = c.clone();
         super::role::mend_caller(&mut m);
         mended = m;

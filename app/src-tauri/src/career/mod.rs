@@ -250,6 +250,18 @@ fn fresh_id(root: &std::path::Path) -> String {
 
 /// What the page needs besides the career itself
 fn view(c: &Career, live: Option<Value>) -> Value {
+    // (a change that benched the caller - a story, tryouts, a lineup - is saved with the handover,
+    // save_to: the reply shows it too, the new caller and his line in #clan, not the old caller
+    // until the next reload; STAB-C8)
+    let mended;
+    let c = if role::needs_mend(c) {
+        let mut m = c.clone();
+        role::mend_caller(&mut m);
+        mended = m;
+        &mended
+    } else {
+        c
+    };
     let (live, sim, game, feel_live) = match live {
         Some(v) if v.get("sim").is_some() || v.get("live").is_some() => (v["live"].clone(), v["sim"].clone(), v["game"].clone(), v.get("feel").cloned()),
         other => (other.unwrap_or(Value::Null), Value::Null, Value::Null, None),

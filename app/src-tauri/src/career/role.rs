@@ -57,6 +57,11 @@ pub fn best_caller(c: &Career) -> Option<String> {
     c.players.iter().filter(|p| can_call(c, p)).max_by_key(|p| call_score(p)).map(|p| p.id.clone())
 }
 
+/// Whether the bot caller saved isn't one who can call any more (mend_caller would hand it over)
+pub fn needs_mend(c: &Career) -> bool {
+    get(c)["caller"].as_str().is_some_and(|id| id != "you" && !c.player(id).is_some_and(|p| can_call(c, p)))
+}
+
 /// A bot caller who isn't one of your five any more (benched by a lineup swap, a story, tryouts, a
 /// rebuilt world; or gone from the clan): the best of the five calls instead, or you with nobody starting,
 /// and the clan's channel says so - never a benched caller the night file then leaves out without a word.
