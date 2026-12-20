@@ -259,7 +259,7 @@ test("Game Mode Studio keeps weapons' logic apart from the modes", async ({ page
   expect(played).toBe(0);
   await page.goto("/tools-dev.html?open=community:publish");
   await page.getByRole("group", { name: "Community" }).getByRole("button", { name: "Publish" }).click();
-  await page.getByRole("button", { name: "A game mode", exact: true }).click();
+  await page.getByRole("button", { name: "Game mode", exact: true }).click();
   await expect(page.locator(".tl-map", { hasText: "Arena" })).toBeVisible();
   await expect(page.getByText("Field rifle logic")).toHaveCount(0);
 });

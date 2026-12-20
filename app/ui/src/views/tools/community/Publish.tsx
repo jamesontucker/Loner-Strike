@@ -7,7 +7,9 @@
 // credits, then the action. After packing: the upload steps, the terms tick and Add to Community.
 //
 // Other tools hand over a map with go("tools", "community:publish:<map>"), the Game Mode Studio a
-// mode with "community:publish:mode:<id>", the prefab library a prefab with "community:publish:prefab:<id>".
+// mode with "community:publish:mode:<id>", the prefab library a prefab with "community:publish:prefab:<id>",
+// the other studios "community:publish:weapon:|class:|creature:|skin:|drill:<id>". 2.0 (P7): the landing
+// lists every kind too, each with what you've made of it.
 
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
@@ -32,10 +34,12 @@ const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 const MAX_SHOTS = 6;
 const MAX_SHOT = 8 << 20;
-type What = "map" | "mode" | "prefab";
+type What = "map" | "mode" | "prefab" | "weapon" | "class" | "creature" | "skin" | "drill";
+/** 2.0 (P7): every kind Publish takes, in the landing's order */
+const KINDS: What[] = ["map", "mode", "prefab", "weapon", "class", "creature", "skin", "drill"];
 
 export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[]; map?: string; onMap: (m: string | undefined) => void; onDone: () => void }) {
-  const [what, setWhat] = useState<What>(map?.startsWith("mode:") ? "mode" : map?.startsWith("prefab:") ? "prefab" : "map");
+  const [what, setWhat] = useState<What>("map");
   if (map?.startsWith("mode:")) return <PublishMode id={map.slice(5)} onBack={() => onMap(undefined)} onDone={onDone} />;
   if (map?.startsWith("prefab:")) return <PublishPrefab id={map.slice(7)} onBack={() => onMap(undefined)} onDone={onDone} />;
   // CP-kind: a creature, handed over by Creature Studio's Share… ("community:publish:creature:<type>")
@@ -57,7 +61,7 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
         <RegisterForm file="" onDone={onDone} />
       </details>
       <Step n={1} title={tx("publishing")}>
-        <Segmented label={tx("whatPublish")} values="map mode prefab" labels={[tx("whatMap"), tx("whatMode"), tx("whatPrefab")].join("|")} current={what} onPick={(v) => setWhat(v as What)} />
+        <Segmented label={tx("whatPublish")} values={KINDS} labels={KINDS.map((k) => tx(`kinds.${k}.label`))} current={what} onPick={(v) => setWhat(v as What)} />
         {what === "map" && (
           <>
             <p className="muted small-note">{tx("mapMadeCheckedPacked")}</p>
@@ -66,6 +70,8 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
         )}
         {what === "mode" && <ModeList onPick={(id) => onMap(`mode:${id}`)} />}
         {what === "prefab" && <PrefabList onPick={(id) => onMap(`prefab:${id}`)} />}
+        {(what === "weapon" || what === "class" || what === "creature" || what === "skin" || what === "drill") && <KindList key={what} kind={what} onPick={(id) => onMap(`${what}:${id}`)} />}
+        <p className="muted small-note" data-testid="cm-pub-plugins">{tx("kinds.plugins")}</p>
       </Step>
     </div>
   );
@@ -217,6 +223,69 @@ function ModeList({ onPick }: { onPick: (id: string) => void }) {
             <button className="tl-map" onClick={() => onPick(g.id)}>
               <span className="tl-map-name">{g.name}</span>
               <span className="muted small-note">{g.nodes != null ? tx("nodes", { count: g.nodes }) : ""}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+type KindRow = { id: string; name: string; note?: string };
+/** 2.0 (P7): what you've made of a kind a studio hands over (weapons, classes, creatures, skins,
+ *  drills), from that studio's own list; each opens the same publish page the studio's button does. */
+async function kindRows(kind: "weapon" | "class" | "creature" | "skin" | "drill"): Promise<KindRow[]> {
+  const fail = (r: unknown) => {
+    const e = (r as { error?: string } | null | undefined)?.error;
+    if (!r || e) throw new Error(e || tx("kinds.couldntLoad"));
+  };
+  if (kind === "weapon") {
+    const r = await weaponStatus();
+    fail(r);
+    return (r.weapons ?? []).map((w) => ({ id: w.name, name: w.display || w.name, note: w.summary }));
+  }
+  if (kind === "class") {
+    const r = await classStatus();
+    fail(r);
+    return (r.classes ?? []).map((c) => ({ id: c.name, name: c.display || c.name, note: c.summary }));
+  }
+  if (kind === "creature") {
+    const r = await creatureStatus();
+    fail(r);
+    return (r.types ?? []).filter((t) => !t.builtin && t.inFile).map((t) => ({ id: t.name, name: t.display || t.name, note: t.summary }));
+  }
+  if (kind === "skin") {
+    const r = await getJson<{ skins?: { id: string; name: string; weapon: string; earned?: unknown }[]; error?: string }>("/api/tools/skins/list");
+    fail(r);
+    return (r.skins ?? []).filter((x) => !x.earned).map((x) => ({ id: x.id, name: x.name, note: x.weapon }));
+  }
+  const r = await getJson<{ drills?: { id: string; name: string; map: string; builtin: boolean }[]; error?: string }>("/api/practice/drills");
+  fail(r);
+  return (r.drills ?? []).filter((d) => !d.builtin).map((d) => ({ id: d.id, name: d.name, note: d.map }));
+}
+const KIND_STUDIO: Record<"weapon" | "class" | "creature" | "skin" | "drill", () => void> = {
+  weapon: () => useNav.getState().go("tools", "weapons"),
+  class: () => useNav.getState().go("tools", "classes"),
+  creature: () => useNav.getState().go("tools", "creatures"),
+  skin: () => useNav.getState().go("tools", "skins"),
+  drill: () => openPracticeBuild(),
+};
+
+function KindList({ kind, onPick }: { kind: "weapon" | "class" | "creature" | "skin" | "drill"; onPick: (id: string) => void }) {
+  const q = useQuery({ queryKey: ["tools", "community", "kind-list", kind], queryFn: () => kindRows(kind), retry: false });
+  if (q.isPending) return <Loading text={tx("kinds.loading")} />;
+  if (q.isError) return <LoadError text={errorText(q.error, tx("kinds.couldntLoad"))} onRetry={() => q.refetch()} />;
+  const open = <button className="btn" onClick={KIND_STUDIO[kind]}>{tx(`kinds.${kind}.open`)}</button>;
+  if (!q.data.length) return <Empty title={tx(`kinds.${kind}.none`)} text={tx(`kinds.${kind}.make`)}>{open}</Empty>;
+  return (
+    <>
+      <p className="muted small-note">{tx(`kinds.${kind}.note`)}</p>
+      <ul className="tl-maps" data-testid={`cm-pub-${kind}-list`}>
+        {q.data.map((x) => (
+          <li key={x.id}>
+            <button className="tl-map" onClick={() => onPick(x.id)}>
+              <span className="tl-map-name">{x.name}</span>
+              {x.note && <span className="muted small-note">{x.note}</span>}
             </button>
           </li>
         ))}

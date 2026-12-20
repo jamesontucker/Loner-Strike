@@ -791,5 +791,54 @@
   "openYourPage": "Open {{name}} on GameBanana",
   "changelogBulkAdd": "Changelog (Bulk Add)",
   "noChangelogLines": "No changelog lines.",
-  "updateRegisterAgain": "Once GameBanana has checked the new file, add the page again: Community then offers the new version."
+  "updateRegisterAgain": "Once GameBanana has checked the new file, add the page again: Community then offers the new version.",
+  "kinds": {
+    "map": {
+      "label": "Map"
+    },
+    "mode": {
+      "label": "Game mode"
+    },
+    "prefab": {
+      "label": "Prefab"
+    },
+    "weapon": {
+      "label": "Weapon",
+      "note": "Weapons you made in Weapon Studio: each is packed with its model, sounds and logic.",
+      "none": "No weapons of your own yet",
+      "make": "Make one in Weapon Studio, then publish it from here or from its Publish… button.",
+      "open": "Open Weapon Studio"
+    },
+    "class": {
+      "label": "Class",
+      "note": "Classes you made in Class Studio: each is packed with its looks and abilities.",
+      "none": "No classes of your own yet",
+      "make": "Make one in Class Studio, then publish it from here or from its Publish… button.",
+      "open": "Open Class Studio"
+    },
+    "creature": {
+      "label": "Creature",
+      "note": "Creature types you made and saved in Creature Studio: each is packed with its model and sounds.",
+      "none": "No creatures of your own yet",
+      "make": "Make a type in Creature Studio and save it, then publish it from here or from its Publish… button.",
+      "open": "Open Creature Studio"
+    },
+    "skin": {
+      "label": "Skin",
+      "note": "Skins you saved in Skin Studio (looks earned in Career stay yours).",
+      "none": "No skins of your own yet",
+      "make": "Make one in Skin Studio and save it, then publish it from here or from its Publish… button.",
+      "open": "Open Skin Studio"
+    },
+    "drill": {
+      "label": "Drill",
+      "note": "Practice drills you built.",
+      "none": "No drills of your own yet",
+      "make": "Build one in Play › Practice, then publish it from here or from its Publish button.",
+      "open": "Build a drill"
+    },
+    "plugins": "Plugins (AMX Mod X code) aren't published here: Community shares only content and Game Mode Studio modes, nothing that runs code. To share a plugin, post its .sma on AlliedModders or GameBanana yourself.",
+    "loading": "Loading what you made…",
+    "couldntLoad": "Couldn't load what you made."
+  }
 }
