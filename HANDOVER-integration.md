@@ -46,6 +46,15 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Fence upgrade (coordinator 2026-12-20): ensure_fence already compares the machine's lsjail with this version's by sha256 and puts it in
+again when it differs, then compares again (not only when missing); a failed install is an Err from `of`, so every command/read for that
+machine is refused with "Couldn't put the game's fence on the machine (...)", never run unfenced. Cannot-machines (no systemd-run / no
+passwordless sudo) run as before 1.2 by design (logged); their read scripts still refuse links out by realpath. 61c9ca7cb: fence_sh() /
+fence_answer() split out, test an_old_fence_is_upgraded_and_a_failed_install_refuses (shape everywhere; on Linux runs the script on a folder
+of its own: old -> upgraded, missing -> put in, current -> 0 without writing, sudo refused -> non-zero and the old one untouched) - PC 7/0,
+its Linux half at the next pin's Linux gate. Bench (testbench_ubuntu, the real Dec 13 dd713677 fence, the build's own fence_sh): sudo
+refused -> exit 1 "sudo: a password is required", fence untouched; as the app runs it -> exit 0, 5914af59; again -> 0, not rewritten;
+dd713677 put back.
 ## SEC-H1 command-level bench proof (2026-12-20 03:2x, testbench_ubuntu nerv): feat14 8a6b98de0's own builders (remote::tests::
 sec_h1_bench_commands, #[ignore], on the PC: 9 commands + the fence) run by scripts/sech1-proof.sh over the Mac's ssh. The bench's lsjail
 (Dec 13, dd713677) differed from this build's (5914af59): laid with the app's own install script (as ensure_fence does), the old one put
