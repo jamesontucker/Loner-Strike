@@ -8,7 +8,9 @@ micspam2 bec3e30ba, srvmaps d1073e5ef, rehlds-ls11 1b8ed12f3, wktest 2cedbbea8. 
 war3ft/items.ini as shipped files, their Rules tables; rerun g13a, modetables, mcp::, Rules Playwright on it), r60tests 35fe4e9c3 (overlay key text
 in server-sections.spec), then **install-r60c 0713fb3cb** (+ career-growth 82acb233e: season archive/<year>-<season>.json, stats.json, compact
 career.json, GET /api/career/:id/archive/:season, export/import/transfer carry them, S-02..S-05; its runs: unit 554, career Playwright 590, soak
-7x10 + 3 seasons; week.css conflict - both blocks kept; built off e01d201f2, so rerun the full cargo + career specs on r60c) (app only; hardcore and
+7x10 + 3 seasons; week.css conflict - both blocks kept; built off e01d201f2, so rerun the full cargo + career specs on r60c) then **install-r60d 32ce509cb** (+ hardcore a70f28740: Hardcore only, fate.unpaid, fate.dead.why, S-06; conflicts Week.tsx/home.tsx: Career
+IA's Needs you list with Hardcore's warnings first (urgent), IA's fund row skipped when Hardcore's broke/billsDue says it, skipLocker left out as
+Career IA removed it, HARD_GO kept) (app only;
 hardcore to come). App gates f14r14a/b on brain r11b (g13a, selftests, cargo full + MCP; Playwright fake/configs, WebKit touched + career-overlay
 + rotation-server-maps, editor); the ZE/ZP regs (ZP 4.3 speed 189 -> 300), Practice, nights and the voice gate wait for brain r12. Brain r12 trial
 merge (merge-tree, ~/regamedll-feat14): ls-120zehuman bc5e3768 + ls-120modecvars c7f35d29 + ls-120bombstall 64b811c8 on r11b 710a4dc6 - clean
