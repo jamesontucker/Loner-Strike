@@ -4352,6 +4352,110 @@ print("ok")
         assert!(sent.all().is_empty());
     }
 
+    /// SEC-H1's command-level bench proof: the exact commands this build sends a machine (from the real
+    /// builders, through read_file_opt / game_file's read_in, cat_files and console, as stand_in::commands
+    /// keeps them) for a server folder ls-sech1 of an account LS_PROOF_USER with home LS_PROOF_HOME,
+    /// written one per line as JSON to LS_PROOF_OUT, with the fence this build puts on a machine
+    /// (lsjail_py and its install script, as ensure_fence sends them). Run them on the bench as the
+    /// app would (scripts/sech1-proof.sh). `cargo test -- --ignored sec_h1_bench_commands --nocapture`
+    #[test]
+    #[ignore]
+    fn sec_h1_bench_commands() {
+        use sha2::{Digest, Sha256};
+        let env = |k: &str| std::env::var(k).unwrap_or_default();
+        let (user, home, out) = (env("LS_PROOF_USER"), env("LS_PROOF_HOME"), env("LS_PROOF_OUT"));
+        assert!(!user.is_empty() && home.starts_with('/') && !out.is_empty(), "LS_PROOF_USER, LS_PROOF_HOME, LS_PROOF_OUT");
+        let l = crate::gamelimits::test_limits(&user, &home);
+        let r = RemoteInfo { host: "bench".into(), user: user.clone(), key: PathBuf::new(), ssh_port: 22, host_key: Some("SHA256:x".into()) };
+        let dir = format!("{}/cstrike", server_dir("ls-sech1"));
+        let mut lines = vec![];
+        let mut keep = |name: &str, f: &dyn Fn()| {
+            let sent = stand_in::commands(l.clone());
+            f();
+            for (i, c) in sent.all().into_iter().enumerate() {
+                lines.push(serde_json::json!({"name": format!("{name}#{i}"), "cmd": c}).to_string());
+            }
+        };
+        for rel in ["server.cfg", "addons/amxmodx/configs/users.ini", "listenserver.cfg", "nothing.cfg", "mapcycle.txt", "motd.txt", "out/x.cfg"] {
+            keep(&format!("read {rel}"), &|| drop(read_file_opt(&r, &format!("{dir}/{rel}"))));
+        }
+        // (game_file on a remote game is read_file_opt of "<its folder>/<rel>": the reads above)
+        keep("cat_files", &|| drop(cat_files(&r, &dir, &["server.cfg", "mapcycle.txt", "motd.txt", "out/x.cfg", "listenserver.cfg"])));
+        keep("console", &|| drop(console(&r, "ls-sech1", "cstrike")));
+        let py = lsjail_py();
+        lines.push(serde_json::json!({"name": "lsjail", "sha256": format!("{:x}", Sha256::digest(py.as_bytes())), "py": py, "install": lsjail_install_sh()}).to_string());
+        std::fs::write(&out, lines.join("\n") + "\n").unwrap();
+        println!("{} commands and the fence to {out}", lines.len() - 1);
+    }
+
+    /// SEC-H1 on a real machine through the app's own remote path (a bench, never someone's server):
+    /// LS_BENCH_HOST, LS_BENCH_USER, LS_BENCH_KEY (LS_BENCH_PORT), then
+    /// `cargo test -- --ignored sec_h1_on_a_real_machine --nocapture`. Two server folders of its own
+    /// (ls-sech1, ls-sech1other): the first's files are read as the app reads them (read_file_opt /
+    /// read_in, cat_files, console), its links that lead out - to the other server's lsrcon.cfg, to a
+    /// file outside every server, a folder out - are refused or read as missing, never followed, and
+    /// a link inside the folder still reads. Everything it made is removed again.
+    #[test]
+    #[ignore]
+    fn sec_h1_on_a_real_machine() {
+        let env = |k: &str| std::env::var(k).unwrap_or_default();
+        let mut r = RemoteInfo { host: env("LS_BENCH_HOST"), user: env("LS_BENCH_USER"), key: env("LS_BENCH_KEY").into(), ssh_port: env("LS_BENCH_PORT").parse().unwrap_or(22), host_key: None };
+        let (fingerprint, _, _) = probe(&r).unwrap();
+        r.host_key = Some(fingerprint);
+        // (set up and checked outside the app's fences, as its own setup does)
+        let out = |cmd: &str| exec(&r, cmd).unwrap().1.trim().to_string();
+        println!("{}: limits {:?}", r.host, crate::gamelimits::of(&r));
+        let (a, b) = (server_dir("ls-sech1"), server_dir("ls-sech1other"));
+        let clean = || out(&format!("rm -rf {a} {b} ls-sech1-outside.txt ls-sech1-outdir"));
+        clean();
+        out(&format!(
+            "mkdir -p {a}/cstrike/cfg {a}/cstrike/addons/amxmodx/configs {b}/cstrike ls-sech1-outdir && printf 'rcon_password SECRET-B' > {b}/cstrike/lsrcon.cfg && printf 'SECRET-HOME' > ls-sech1-outside.txt && printf 'SECRET-DIR' > ls-sech1-outdir/x.cfg && \
+             printf 'hostname sech1' > {a}/cstrike/server.cfg && printf '\"STEAM_0:0:1\" \"\" \"abcdefghijklmnopqrstu\" \"ce\"' > {a}/cstrike/addons/amxmodx/configs/users.ini && printf 'line one\nline two\n' > {a}/cstrike/qconsole.log && \
+             ln -s ../../ls-sech1other/cstrike/lsrcon.cfg {a}/cstrike/mapcycle.txt && ln -s \"$HOME/ls-sech1-outside.txt\" {a}/cstrike/motd.txt && ln -s \"$HOME/ls-sech1-outdir\" {a}/cstrike/out && ln -s server.cfg {a}/cstrike/listenserver.cfg"
+        ));
+        let dir = format!("{a}/cstrike");
+        let text = |v: Option<Vec<u8>>| v.map(|b| String::from_utf8_lossy(&b).to_string());
+        let mut fails = 0;
+        let mut check = |name: &str, ok: bool, detail: String| {
+            println!("{} {name}: {detail}", if ok { "PASS" } else { "FAIL" });
+            fails += usize::from(!ok);
+        };
+        // ordinary reads work
+        let cfg = read_file_opt(&r, &format!("{dir}/server.cfg"));
+        check("server.cfg read", cfg.as_ref().is_ok_and(|v| text(v.clone()).as_deref() == Some("hostname sech1")), format!("{cfg:?}"));
+        let users = read_file_opt(&r, &format!("{dir}/addons/amxmodx/configs/users.ini"));
+        check("users.ini read", users.as_ref().is_ok_and(|v| text(v.clone()).is_some_and(|t| t.contains("STEAM_0:0:1"))), format!("{:?}", users.as_ref().map(|v| v.as_ref().map(|b| b.len()))));
+        let inside = read_file_opt(&r, &format!("{dir}/listenserver.cfg"));
+        check("a link inside the folder reads", inside.as_ref().is_ok_and(|v| text(v.clone()).as_deref() == Some("hostname sech1")), format!("{inside:?}"));
+        let none = read_file_opt(&r, &format!("{dir}/nothing.cfg"));
+        check("a missing file is None", matches!(none, Ok(None)), format!("{none:?}"));
+        // links that lead out: refused, never their content
+        for (name, rel) in [("link to the other server's lsrcon.cfg", "mapcycle.txt"), ("link to a file outside every server", "motd.txt"), ("through a folder link out", "out/x.cfg")] {
+            let got = read_file_opt(&r, &format!("{dir}/{rel}"));
+            let leaked = format!("{got:?}").contains("SECRET");
+            check(name, !leaked && !matches!(got, Ok(Some(_))), format!("{got:?}"));
+        }
+        // cat_files: the plain ones back, the links out as missing
+        let cat = cat_files(&r, &dir, &["server.cfg", "mapcycle.txt", "motd.txt", "out/x.cfg", "listenserver.cfg"]);
+        let shown = format!("{:?}", cat.as_ref().map(|v| v.iter().map(|f| text(f.clone())).collect::<Vec<_>>()));
+        check(
+            "cat_files",
+            !shown.contains("SECRET") && cat.as_ref().is_ok_and(|v| v.len() == 5 && text(v[0].clone()).as_deref() == Some("hostname sech1") && v[1].is_none() && v[2].is_none() && v[3].is_none()),
+            shown,
+        );
+        // the console: read with no link followed, and a console that's a link out reads nothing
+        let lines = console(&r, "ls-sech1", "cstrike");
+        check("console read", lines == vec!["line one".to_string(), "line two".to_string()], format!("{lines:?}"));
+        out(&format!("rm {dir}/qconsole.log && ln -s ../../ls-sech1other/cstrike/lsrcon.cfg {dir}/qconsole.log"));
+        let lines = console(&r, "ls-sech1", "cstrike");
+        check("a console that's a link out", !format!("{lines:?}").contains("SECRET"), format!("{lines:?}"));
+        // nothing outside was changed
+        check("outside left as it was", out(&format!("cat {b}/cstrike/lsrcon.cfg; cat ls-sech1-outside.txt")) == "rcon_password SECRET-BSECRET-HOME", String::new());
+        clean();
+        check("cleaned up", out(&format!("ls -d {a} {b} ls-sech1-outside.txt ls-sech1-outdir 2>/dev/null; true")).is_empty(), String::new());
+        assert_eq!(fails, 0, "SEC-H1 on {}: {fails} failed", r.host);
+    }
+
     /// SEC-H1 on this machine: cat_files' script and PLAIN_READ_PY read what's in the server's
     /// folder (a link to a file in it too, for cat_files) and nothing through a link out of it
     #[test]
