@@ -18,8 +18,10 @@ Bots › AI & voice) and says what your computer will get.
 
 **The smallest computer we support for the AI features** (2.0): 64-bit Windows 10 or 11 (or a Mac),
 a processor with AVX2 (Intel from 2013, AMD from 2015) and 4 threads, 8 GB of memory, no graphics card.
-That runs AI Conversation Light, the small order model and Talk to the bots (Base) together beside the
-game (checked on a 4-thread Haswell Xeon with 8 GB and no graphics card, testbench_win, 2026-12-20).
+On testbench_win (a 4-thread Haswell Xeon E5-2660 v3, 8 GB, no graphics card, 2026-12-20) AI Conversation
+Light and the small order model ran a whole game beside it: llama-server 1.27 GB working set (1.0 GB private),
+ls-intent 0.73 GB, the game 0.4 GB; 7.4 GB committed of a 10.6 GB limit, 1.8-2.2 GB free. (That VM has no
+microphone, so Talk to the bots wasn't part of that run.)
 Without AVX2 only AI Conversation runs (llama.cpp picks a build for the processor); orders go to the
 game's phrase matcher and talking to the bots isn't offered. Talking to the bots needs a microphone:
 with none the app says "Voice: no microphone".
