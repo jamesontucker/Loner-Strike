@@ -476,7 +476,9 @@ fn run_games(hl: &Path, games: &[&str], list: &PackList, fetch: &dyn Fn(&str) ->
         if !dir.is_dir() {
             continue;
         }
-        for m in &list.maps {
+        // (SEC-L3: the list comes from the download site as the files do, so a map name in it goes
+        // into a path or a link only when it's a plain one, archive::safe_map)
+        for m in list.maps.iter().filter(|m| crate::archive::safe_map(&m.map)) {
             let Some(step) = step_for(&dir, m) else { continue };
             match install(&game_dir, &dir, m, &step, fetch, keep_going) {
                 Ok(true) => match step {
@@ -779,6 +781,32 @@ mod tests {
         assert!(set_up_games(&hl).is_empty());
         set_up_here(&hl.join("cstrike"));
         assert_eq!(set_up_games(&hl), vec!["cstrike"]);
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// SEC-L3: a map name in the list that isn't a plain one (archive::safe_map) is passed over:
+    /// nothing fetched or written for it, whatever the game folder has
+    #[test]
+    fn only_plain_map_names_from_the_list() {
+        let hl = dir("names");
+        let maps = hl.join("cstrike/maps");
+        for m in ["de_ok", "de x", "de_ok;y"] {
+            std::fs::write(maps.join(format!("{m}.bsp")), vec![0u8; 300]).unwrap();
+        }
+        let packed = nav(5, 300, 6);
+        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() };
+        let list = PackList { maps: vec![pair("de x"), pair("de_ok;y"), pair("de_ok")] };
+        let asked = std::sync::Mutex::new(Vec::<String>::new());
+        let p2 = packed.clone();
+        let fetch = |url: &str| -> Result<Vec<u8>, String> {
+            asked.lock().unwrap().push(url.to_string());
+            Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() })
+        };
+        set_up_here(&hl.join("cstrike"));
+        let out = run_games(&hl, &["cstrike"], &list, &fetch, &|_| true);
+        assert_eq!((out.added, out.failed.len()), (vec!["de_ok".to_string()], 0), "{:?}", out.failed);
+        assert!(asked.lock().unwrap().iter().all(|u| u.contains("/de_ok.")), "{:?}", asked.lock().unwrap());
+        assert!(!maps.join("de x.nav").exists() && !maps.join("de_ok;y.nav").exists() && maps.join("de_ok.nav").exists());
         let _ = std::fs::remove_dir_all(&hl);
     }
 
