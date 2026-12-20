@@ -500,10 +500,17 @@ Function un.ConfirmShow ; Add add a `Delete app data` check box
   Pop $DeleteAppDataCheckbox
   SendMessage $HWNDPARENT ${WM_GETFONT} 0 0 $1
   SendMessage $DeleteAppDataCheckbox ${WM_SETFONT} $1 1
-  ; Loner-Strike: the game put back, ticked, under the data box
+  ; Loner-Strike: the game put back, ticked, under the data box. ($1 is the font now: the inner dialog
+  ; is found again for its parent; two lines high, as wide as the page. r63 Windows bench: made with $1
+  ; as its parent it was never created, so the box didn't show and the game was kept.)
+  FindWindow $8 "#32770" "" $HWNDPARENT
   IntOp $5 130 * $2
   IntOp $5 $5 / 96
-  System::Call 'user32::CreateWindowEx(i r3, w "${__NSD_CheckBox_CLASS}", w "Put my game back the way Steam had it (your own maps, configs, saves and demos stay)", i ${__NSD_CheckBox_STYLE}, i r4, i r5, i r6, i r7, p r1, i0, i0, i0) i .s'
+  IntOp $6 440 * $2
+  IntOp $6 $6 / 96
+  IntOp $7 36 * $2
+  IntOp $7 $7 / 96
+  System::Call 'user32::CreateWindowEx(i r3, w "${__NSD_CheckBox_CLASS}", w "Put my game back the way Steam had it (your own maps, configs, saves and demos stay)", i ${__NSD_CheckBox_STYLE}, i r4, i r5, i r6, i r7, p r8, i0, i0, i0) i .s'
   Pop $RestoreGameCheckbox
   SendMessage $RestoreGameCheckbox ${WM_SETFONT} $1 1
   ${If} $RestoreGameCheckboxState = 1
@@ -513,7 +520,10 @@ FunctionEnd
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE un.ConfirmLeave
 Function un.ConfirmLeave
   SendMessage $DeleteAppDataCheckbox ${BM_GETCHECK} 0 0 $DeleteAppDataCheckboxState
-  SendMessage $RestoreGameCheckbox ${BM_GETCHECK} 0 0 $RestoreGameCheckboxState
+  ; Loner-Strike: (a box that couldn't be made leaves the default, ticked)
+  ${If} $RestoreGameCheckbox <> 0
+    SendMessage $RestoreGameCheckbox ${BM_GETCHECK} 0 0 $RestoreGameCheckboxState
+  ${EndIf}
 FunctionEnd
 !define MUI_PAGE_CUSTOMFUNCTION_PRE un.SkipIfPassive
 !insertmacro MUI_UNPAGE_CONFIRM

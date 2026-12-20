@@ -48,7 +48,11 @@ up = re.search(r"; Upgrading\n  \$\{ElseIf\} \$R0 = 1\n(.*?)\n  ; Downgrading", 
 need("an upgrade (PageReinstall's $R0 = 1) has to skip the page: StrCpy $LSUpgrade 1, then Abort, first", up and re.match(r"\s*;[^\n]*\n\s*StrCpy \$LSUpgrade 1\n\s*Abort\n", up.group(1)))
 need("the folder page has to be skipped on an upgrade (SkipIfPassiveOrUpgrade)", "!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassiveOrUpgrade\n!insertmacro MUI_PAGE_DIRECTORY" in nsi and "${IfThen} $LSUpgrade = 1  ${|} Abort ${|}" in nsi)
 need("the uninstaller's Put my game back box", "Put my game back the way Steam had it" in nsi and "Pop $RestoreGameCheckbox" in nsi)
-need("the box is read on leaving the page", "SendMessage $RestoreGameCheckbox ${BM_GETCHECK} 0 0 $RestoreGameCheckboxState" in nsi)
+# (its parent is the inner dialog, found again: $1 holds the font by then, and a box made with the font as
+# its parent is never created; r63 Windows bench)
+box = re.search(r'Put my game back the way Steam had it[^"]*", i \$\{__NSD_CheckBox_STYLE\}, i r4, i r5, i r6, i r7, p (r\d)', nsi)
+need("the box's parent is the inner dialog found again (FindWindow into that register), not $1", box and box.group(1) != "r1" and f'FindWindow ${box.group(1)[1]} "#32770" "" $HWNDPARENT' in nsi)
+need("the box is read on leaving the page, only when it was made", re.search(r"\$\{If\} \$RestoreGameCheckbox <> 0\n\s*SendMessage \$RestoreGameCheckbox \$\{BM_GETCHECK\} 0 0 \$RestoreGameCheckboxState", nsi))
 need("ticked by default and unticked by /KEEPGAME (un.onInit)", re.search(r'StrCpy \$RestoreGameCheckboxState 1\n\s*\$\{GetOptions\} \$CMDLINE "/KEEPGAME"', nsi))
 need("hooks.nsh runs the cleanup before the files go (PREUNINSTALL, LS_UNINSTALL_CLEANUP)", re.search(r"!macro NSIS_HOOK_PREUNINSTALL\n(?:.*\n)*?\s*!insertmacro LS_UNINSTALL_CLEANUP", hooks))
 need("the cleanup never runs on an update and reads the box", "${If} $UpdateMode <> 1" in hooks and "$RestoreGameCheckboxState = 1" in hooks and "--uninstall-cleanup" in hooks)
@@ -59,7 +63,7 @@ if "--tauri" in sys.argv:
     mine = nsi.splitlines()
     # (the header and every line in a Loner-Strike: block are ours)
     extra = [l for l in difflib.unified_diff(theirs, mine, lineterm="", n=0) if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
-    allowed = re.compile(r"^\+(;.*|\s*;.*|\s*StrCpy \$LSUpgrade 1|\s*Abort|Var (LSUpgrade|RestoreGameCheckbox|RestoreGameCheckboxState)|\s*IntOp \$5 .*|\s*System::Call 'user32::CreateWindowEx.*Put my game back.*|\s*Pop \$RestoreGameCheckbox|\s*SendMessage \$RestoreGameCheckbox .*|\s*\$\{If\} \$RestoreGameCheckboxState = 1|\s*\$\{EndIf\}|\s*StrCpy \$RestoreGameCheckboxState [01]|\s*\$\{GetOptions\} \$CMDLINE \"/KEEPGAME\" \$R0|\s*\$\{IfNot\} \$\{Errors\}|Function SkipIfPassiveOrUpgrade|\s*\$\{IfThen\} \$(PassiveMode|LSUpgrade) = 1  \$\{\|\} Abort \$\{\|\}|FunctionEnd|!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassiveOrUpgrade|\s*)$")
+    allowed = re.compile(r"^\+(;.*|\s*;.*|\s*StrCpy \$LSUpgrade 1|\s*Abort|Var (LSUpgrade|RestoreGameCheckbox|RestoreGameCheckboxState)|\s*IntOp \$[567] .*|\s*FindWindow \$8 \"#32770\" \"\" \$HWNDPARENT|\s*\$\{If\} \$RestoreGameCheckbox <> 0|\s*System::Call 'user32::CreateWindowEx.*Put my game back.*|\s*Pop \$RestoreGameCheckbox|\s*SendMessage \$RestoreGameCheckbox .*|\s*\$\{If\} \$RestoreGameCheckboxState = 1|\s*\$\{EndIf\}|\s*StrCpy \$RestoreGameCheckboxState [01]|\s*\$\{GetOptions\} \$CMDLINE \"/KEEPGAME\" \$R0|\s*\$\{IfNot\} \$\{Errors\}|Function SkipIfPassiveOrUpgrade|\s*\$\{IfThen\} \$(PassiveMode|LSUpgrade) = 1  \$\{\|\} Abort \$\{\|\}|FunctionEnd|!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassiveOrUpgrade|\s*)$")
     for l in extra:
         if l.startswith("-") and l != "-!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassive":
             problems.append(f"a line of Tauri's is gone: {l[1:]}")
