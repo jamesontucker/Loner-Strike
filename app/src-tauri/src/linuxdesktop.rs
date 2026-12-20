@@ -66,6 +66,8 @@ pub fn use_xwayland() {
     let v = |k: &str| std::env::var(k).ok();
     if wants_xwayland(v("XDG_SESSION_TYPE").as_deref(), v("WAYLAND_DISPLAY").as_deref(), v("DISPLAY").as_deref(), v("GDK_BACKEND").as_deref(), v("LS_WAYLAND").as_deref(), crate::deck::game_mode()) {
         std::env::set_var("GDK_BACKEND", "x11");
+        // (the app's alone: the programs it starts don't get it, sys::to_host)
+        crate::sys::app_set_gdk_backend();
     }
 }
 
