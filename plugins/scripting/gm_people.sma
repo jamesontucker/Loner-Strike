@@ -80,6 +80,9 @@ native hb_bot_level(id)
 native botchat_say_now(id, const section[], other, bool:team)
 native botchat_say(id, const section[], other, Float:chance)
 
+// a people.ini / people_fixed.ini line, and its traits field (a Career card with every trait and long custom ones
+// is over 200 characters; the app keeps a bot's line to 250)
+#define PEOPLE_LINE 1024
 #define PLUGIN  "People"
 #define VERSION "1.0"
 #define AUTHOR  "gamemodes"
@@ -507,10 +510,12 @@ bool:read_people_file(const path[], bool:peopleOnly)
 	new f = fopen(path, "rt")
 	if (!f)
 		return false
-	new line[256], section[16]
+	// (static: these lines are long, and read_fixed has one as long; neither calls itself)
+	static line[PEOPLE_LINE]
+	new section[16]
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line))
+		read_whole_line(f, line, charsmax(line), path)
 		trim(line)
 		if (!line[0] || line[0] == ';')
 			continue
@@ -545,7 +550,8 @@ bool:read_people_file(const path[], bool:peopleOnly)
 // archetype and the traits are the last two fields and the name is all before them
 read_fixed(const line[])
 {
-	new name[32], arch[32], fixed[200]
+	new name[32], arch[32]
+	static fixed[PEOPLE_LINE]
 	new bars = 0, pos = 0
 	for (new i = 0; line[i]; i++)
 		if (line[i] == '|')
@@ -914,6 +920,24 @@ value_index(const list[], const val[])
 }
 
 // The field from `pos` up to the next | (returns where the next one starts)
+// A line of a people file. AMX Mod X's fgets drops the rest of a line longer than the buffer itself (the next read is
+// the next line), so a line that fills it is logged once a file. A Career night's and a bot friend's [people] lines
+// have no length check of their own (app night.rs, botfriends.rs), and their last fields - micspam=, utility= - were
+// cut at 199 characters (PL-6): the buffers are 1024 now
+read_whole_line(f, line[], len, const path[])
+{
+	fgets(f, line, len)
+	new n = strlen(line)
+	if (n < len || line[n - 1] == '^n')
+		return
+	static warned[160]
+	if (!equal(warned, path))
+	{
+		copy(warned, charsmax(warned), path)
+		log_amx("gm_people: a line in %s is longer than %d characters; the rest of it is left out", path, len)
+	}
+}
+
 split_field(const src[], pos, out[], len)
 {
 	new n
@@ -956,10 +980,11 @@ load_hobbies(const path[])
 	new f = fopen(path, "rt")
 	if (f)
 	{
-		new line[256], section[16], bool:in
+		static line[PEOPLE_LINE]
+		new section[16], bool:in
 		while (!feof(f))
 		{
-			fgets(f, line, charsmax(line))
+			read_whole_line(f, line, charsmax(line), path)
 			trim(line)
 			if (!line[0] || line[0] == ';')
 				continue
@@ -2558,6 +2583,26 @@ public cmd_selftest()
 	st_check(fHi >= 0 && g_FixUtil[fHi] == 85 && g_FixAim[fHi] == 70 && g_FixTeam[fHi] == 40, fmt("[people] utility=85 read beside aim= and teamwork= (%d)", fHi >= 0 ? g_FixUtil[fHi] : -2))
 	st_check(fNone >= 0 && g_FixUtil[fNone] == -1, "[people] without utility=: none (the brain goes by skill)")
 	st_check(fOver >= 0 && g_FixUtil[fOver] == 100, "[people] utility=150: 100")
+
+	// 7. a long [people] line keeps its last fields (PL-6: a Career card with every trait was cut at 199 characters,
+	// "micspam=music" read as "micspam=musi"); one past the buffer has the rest left out, not read as a line
+	{
+		static text[1800]
+		new long[1200], n
+		formatex(text, charsmax(text), "[people]^n[bH]StLong|-|humor=goofy warmth=neutral talk=spammer ego=showoff age=adult skill=average temper=normal style=objective region=us sex=woman aim=100 reflexes=100 aggression=100 teamwork=100 voice=us_woman_bright_03 utility=55 micspam=music^n")
+		for (n = 0; n < 1100; n++)
+			long[n] = 'x'
+		long[n] = 0
+		add(text, charsmax(text), "StHuge|-|aim=40 ")
+		add(text, charsmax(text), long)
+		add(text, charsmax(text), "^nStAfter|-|aim=33^n")
+		st_file("_st_people_long.ini", text, path, charsmax(path))
+		read_people_file(path, true)
+		delete_file(path)
+		new fLong = fixed_index("StLong"), fHuge = fixed_index("StHuge"), fAfter = fixed_index("StAfter"), fJunk = fixed_index("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+		st_check(fLong >= 0 && g_FixSpam[fLong] == 1 && g_FixUtil[fLong] == 55 && g_FixAim[fLong] == 100, fmt("a Career line with every trait, a voice and long values: micspam=music and utility=55 read (%d %d)", fLong >= 0 ? g_FixSpam[fLong] : -9, fLong >= 0 ? g_FixUtil[fLong] : -9))
+		st_check(fHuge >= 0 && g_FixAim[fHuge] == 40 && fAfter >= 0 && g_FixAim[fAfter] == 33 && fJunk < 0, fmt("a line past 1023 characters: its start read, the rest left out, the next line read as itself (%d %d %d, %d chars)", fHuge, fAfter, fJunk, strlen(text)))
+	}
 
 	// back to the game's own files
 	load_people()
