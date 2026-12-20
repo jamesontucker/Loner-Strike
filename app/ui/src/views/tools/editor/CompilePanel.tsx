@@ -401,10 +401,38 @@ export function CompilePanel() {
     }
   };
 
+  // 2.0 (UX audit C): Playtest saves the project first. A map with a project file is saved as it
+  // is; a map never saved asks once (Save first, or play without saving: it's in the recovery copy)
+  const askedUnsaved = useRef<number | null>(null);
+  const saveBeforePlay = async (): Promise<boolean> => {
+    const ed = useEditor.getState();
+    const d = ed.doc;
+    if (!d?.dirty) return true;
+    if (d.saved) {
+      await ed.file("save");
+      return true;
+    }
+    if (askedUnsaved.current === d.docId) return true;
+    askedUnsaved.current = d.docId;
+    return ask(tr("editor:compilePanel.saveBeforePlaytest", { name: d.name || tr("editor:mapEditor.untitled") }), {
+      ok: tr("editor:compilePanel.playWithoutSaving"),
+      save: {
+        label: () => tr("editor:compilePanel.saveFirst"),
+        busy: () => tr("editor:store.busy.save"),
+        failed: () => tr("editor:compilePanel.notSavedYet"),
+        run: async () => {
+          await useEditor.getState().file("save");
+          return !!useEditor.getState().doc?.saved;
+        },
+      },
+    });
+  };
+
   const onPlaytest = async () => {
     // P5: a limit over 90% (Budget panel) is said first, never a silent block
     const over = await budgetWarnings();
     if (over.length && !(await ask(tr("editor:compilePanel.nearTheEnginesLimits", { over: over.join("; ") }), { ok: tr("editor:compilePanel.playtestAnyway") }))) return;
+    if (!(await saveBeforePlay())) return;
     ptStop.current = null;
     setPtAsked(null);
     setTeachDetail("");
