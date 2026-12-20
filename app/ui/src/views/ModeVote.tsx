@@ -5,11 +5,14 @@ import { useTarget } from "../queries";
 import type { Online } from "../types";
 import { BusyButton, Info, useToast } from "../ui";
 import { modeName } from "../gameText";
+import { Fragment } from "react";
+import { useModeGroups } from "../modeGroups";
 
 type ModeVoteData = { modes: { id: string; name: string }[]; chosen: string[]; custom: boolean; error?: string };
 
 /** Which modes players can vote for (rock the vote and the vote at map end), for the Rules page. */
 export function ModeVoteList({ data }: { data: Online }) {
+  const modeGroups = useModeGroups();
   const target = useTarget();
   const qc = useQueryClient();
   const toast = useToast();
@@ -61,11 +64,17 @@ export function ModeVoteList({ data }: { data: Online }) {
       ) : (
         <>
           <div className="share-with">
-            {d.modes.map((m) => (
-              <label key={m.id} className="follow-toggle small-note">
-                <input type="checkbox" checked={chosen.includes(m.id)} disabled={working} onChange={(e) => tick(m.id, e.target.checked)} /> {modeName(m)}
-                {m.id === "zp5" && !zombieToo && <span className="muted"> {tr("misc:modeVote.asZp")}</span>}
-              </label>
+            {/* (in their groups, as every mode list: modeGroups.ts) */}
+            {modeGroups.group(d.modes, (m) => m).map((g) => (
+              <Fragment key={g.id || "all"}>
+                {g.id && <span className="mode-vote-group" role="heading" aria-level={4}>{g.label}</span>}
+                {g.items.map((m) => (
+                  <label key={m.id} className="follow-toggle small-note">
+                    <input type="checkbox" checked={chosen.includes(m.id)} disabled={working} onChange={(e) => tick(m.id, e.target.checked)} /> {modeName(m)}
+                    {m.id === "zp5" && !zombieToo && <span className="muted"> {tr("misc:modeVote.asZp")}</span>}
+                  </label>
+                ))}
+              </Fragment>
             ))}
           </div>
           {d.custom && (

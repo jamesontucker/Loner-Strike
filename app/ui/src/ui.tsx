@@ -1,4 +1,4 @@
-import { Component, createContext, lazy, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Component, createContext, Fragment, lazy, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cmd, options, sameValue } from "./api";
 import { DocsLink } from "./views/DocsLink";
@@ -566,7 +566,7 @@ export function placePopup(anchor: DOMRect, pop: HTMLElement, side: "top" | "bot
 }
 
 /** One choice of a dropdown, with the line that says what it does (OptionsInfo). */
-export type OptionNote = { value: string; label: string; note?: string };
+export type OptionNote = { value: string; label: string; note?: string; /** a heading it comes under (the mode lists' groups): shown once, before the first of it */ group?: string };
 
 /** An (i) button beside a dropdown whose choices each have a description: it opens a list of
  *  every choice with its line, so nobody has to pick one to learn what it means (Bot style, the
@@ -595,14 +595,17 @@ export function OptionsInfo({ name, options, current }: { name: string; options:
               <button type="button" className="btn small" onClick={() => setOpen(false)}>{tr("common:close")}</button>
             </div>
             <dl className="options-info-list">
-              {options.map((o) => (
-                <div key={o.value} className={o.value === current ? "on" : undefined}>
+              {options.map((o, i) => (
+                <Fragment key={o.value}>
+                {o.group && o.group !== options[i - 1]?.group && <div className="options-info-group-row"><dt className="options-info-group" role="heading" aria-level={3}>{o.group}</dt></div>}
+                <div className={o.value === current ? "on" : undefined}>
                   <dt>
                     {o.label}
                     {o.value === current && <span className="tag">{tr("common:optionsInfo.current")}</span>}
                   </dt>
                   {o.note && <dd>{o.note}</dd>}
                 </div>
+                </Fragment>
               ))}
             </dl>
           </div>

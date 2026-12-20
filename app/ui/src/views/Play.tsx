@@ -24,6 +24,8 @@ import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
+import { groupLabel, MODE_GROUP_IDS, useModeGroups, useMoveMode } from "../modeGroups";
+import { Menu } from "../menu";
 import { ModeMapsMissing } from "./MapCopy";
 import { keyLabel, openSettingsAt, useOverlaySettings } from "./overlay/OverlaySettings";
 
@@ -53,6 +55,9 @@ function ModeCards({ modes, current, busy, onPick, live, search, recent }: { mod
     if (!TOUCH) find.current?.focus();
   }, []);
   const listed = [...modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => ({ m, src: modeSource(m.id, community, origins) }));
+  // (in their groups: Classic first, More modes last; ux-a-modes-120)
+  const groups = useModeGroups();
+  const move = useMoveMode();
   const long = listed.length > 6;
   const query = search && long ? q.trim().toLocaleLowerCase() : "";
   const matches = (m: { id: string; name: string; desc?: string }) => !query || modeName(m).toLocaleLowerCase().includes(query) || (!!m.desc && modeDesc(m).toLocaleLowerCase().includes(query));
@@ -60,21 +65,36 @@ function ModeCards({ modes, current, busy, onPick, live, search, recent }: { mod
   // (the last few played that are still here, while not searching or showing only some; in a
   // game, not the one playing now: its card says so in the list)
   const lately = query || only !== "all" ? [] : (recent ?? []).filter((id) => !(live && id === current)).map((id) => listed.find((x) => x.m.id === id)).filter((x) => !!x).slice(0, RECENT_SHOWN);
-  // (where a mode came from only says something when they don't all come from the same place)
-  const mixed = new Set(listed.map((x) => x.src.kind)).size > 1;
   const card = ({ m, src }: (typeof listed)[number]) => {
     const rating = BOT_RATING[m.id] ?? "great";
+    const at = groups.groupOf(m.id);
     return (
-      <button key={m.id} className="mode" aria-pressed={current === m.id} disabled={!!busy} aria-busy={busy === m.id} onClick={() => onPick(m.id)}>
+      <div key={m.id} className="mode-wrap">
+      <button className="mode" aria-pressed={current === m.id} disabled={!!busy} aria-busy={busy === m.id} onClick={() => onPick(m.id)}>
         <span className="mode-icon">
           <Icon name={m.id} size={26} />
         </span>
         {live && current === m.id && <span className="tag mode-now">{t("modes.playingNow")}</span>}
         <span className="mode-name">{busy === m.id && <span className="spinner" aria-hidden="true" />}{modeName(m)}</span>
         {m.desc && <span className="mode-desc"><bdi>{modeDesc(m)}</bdi></span>}
-        {mixed && <span className="mode-src"><SourceBadge s={src} /></span>}
+        {/* (a mode that isn't built in says whose it is, in whatever group it's in) */}
+        {src.kind !== "builtin" && <span className="mode-src"><SourceBadge s={{ ...src, label: t(`common:modeGroups.${src.kind === "mine" ? "yours" : src.kind}`) }} /></span>}
         <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>
       </button>
+      {/* Move to…: where this computer lists it (the app's settings: the overlay and the phone too) */}
+      {groups.ready && (
+        <Menu
+          className="mode-move"
+          caret={false}
+          ariaLabel={t("common:modeGroups.moveLabel", { mode: modeName(m) })}
+          label={<span aria-hidden="true">⋯</span>}
+          groups={[
+            { title: t("common:modeGroups.moveTo"), items: MODE_GROUP_IDS.map((g) => ({ label: groupLabel(g), pressed: at.group === g, on: () => void (g !== at.group && move(m, g === at.own ? null : g)) })) },
+            { items: at.moved ? [{ label: t("common:modeGroups.putBack"), on: () => void move(m, null) }] : [], note: t("common:modeGroups.onlyHere") },
+          ]}
+        />
+      )}
+      </div>
     );
   };
   const filter = long && <SourceFilter label={t("modes.show")} kinds={listed.map((x) => x.src.kind)} value={only} onChange={setOnly} />;
@@ -93,9 +113,22 @@ function ModeCards({ modes, current, busy, onPick, live, search, recent }: { mod
         <div className="modes">{lately.map(card)}</div>
       </section>
     )}
-    {lately.length > 0 && <h3 className="modes-head">{t("modes.all")}</h3>}
     {query && shown.length === 0 && <p className="muted" role="status">{t("modes.noMatch", { q: q.trim() })}</p>}
-    <div className="modes">{shown.map(card)}</div>
+    {/* the modes in their groups (a search keeps them, without the empty ones); until the app has
+        said where each goes, one list A to Z */}
+    {groups.ready ? (
+      groups.group(shown, (x) => x.m).map((g) => (
+        <section key={g.id} className="modes-group" aria-label={g.label} data-group={g.id}>
+          <h3 className="modes-head">{g.label}</h3>
+          <div className="modes">{g.items.map(card)}</div>
+        </section>
+      ))
+    ) : (
+      <>
+        {lately.length > 0 && <h3 className="modes-head">{t("modes.all")}</h3>}
+        <div className="modes">{shown.map(card)}</div>
+      </>
+    )}
     </>
   );
 }

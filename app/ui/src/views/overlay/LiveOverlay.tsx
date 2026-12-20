@@ -7,6 +7,7 @@ import { useGameState, useMaps } from "../../queries";
 import { botTarget, type Online } from "../../types";
 import { BOT_STYLES } from "../../games";
 import { modeName } from "../../gameText";
+import { useModeGroups } from "../../modeGroups";
 import { useCommand, useToast } from "../../ui";
 import { useT, type T } from "../../i18n";
 import { CallBox } from "../career/parts";
@@ -141,6 +142,7 @@ export default function LiveOverlay() {
   const { run: once, busy } = useActions();
   const tk = targetKey();
   const st = online?.state;
+  const modeGroups = useModeGroups();
   // (a co-op night runs on the hidden server: the game here is only a client of it, so look anyway)
   const view = useCareerNight(true);
   // (the coach's half-time notes for tonight, in his own words with AI Conversation: halftime.rs)
@@ -163,6 +165,8 @@ export default function LiveOverlay() {
     online: !!online,
     mode: st ? modeName(online!.modes.find((x) => x.id === st.mode) ?? { id: st.mode }) : "",
     modes: (online?.modes ?? []).map((x) => ({ id: x.id, name: modeName(x) })),
+    // (the Switch menu in the mode lists' groups)
+    modeGroups: modeGroups.ready ? modeGroups.group(online?.modes ?? [], (x) => x).map((g) => ({ label: g.label, modes: g.items.map((x) => ({ id: x.id, name: modeName(x) })) })) : undefined,
     map: st?.map ?? "",
     maps: maps.filter((x) => !x.hidden).map((x) => x.name),
     nextmap: st?.nextmap ?? "",

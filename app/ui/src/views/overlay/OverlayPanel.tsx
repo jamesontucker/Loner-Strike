@@ -90,6 +90,8 @@ export type OvModel = {
   online: boolean;
   mode: string;
   modes: { id: string; name: string }[];
+  /** the modes in their groups (modeGroups.ts), for the Switch menu; left out: one list */
+  modeGroups?: { label: string; modes: { id: string; name: string }[] }[];
   map: string;
   maps: string[];
   nextmap: string;
@@ -151,7 +153,7 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
           {lock || !m.online ? (
             <button type="button" className="ovmini" {...L} disabled>{t(k("switch"))}</button>
           ) : (
-            <Menu className="ovmini" caret={false} label={spin("mode", t(k("switch")))} items={m.modes.map((x) => ({ label: x.name, on: () => a.mode(x.id), pressed: x.name === m.mode, busy: a.busy("mode") }))} />
+            <Menu className="ovmini" caret={false} label={spin("mode", t(k("switch")))} groups={(m.modeGroups ?? [{ label: "", modes: m.modes }]).map((g) => ({ title: g.label || undefined, items: g.modes.map((x) => ({ label: x.name, on: () => a.mode(x.id), pressed: x.name === m.mode, busy: a.busy("mode") })) }))} />
           )}
         </dd>
         <dt>{t(k("map"))}</dt>
