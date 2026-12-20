@@ -3,7 +3,10 @@
 //   npx playwright test tests/winbench-r62.spec.ts
 // LS_SHOTS=<folder> also saves pictures.
 import { expect, test, type Page } from "@playwright/test";
-import { features, open } from "./app-fakes";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { features, guideOff, open } from "./app-fakes";
 
 const BOTH = { installs: [{ hl: "C:\\Games\\Half-Life", kind: "steam", steam: false, games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: false, components: [], foreign: false }, { id: "czero", name: "Condition Zero", installed: false, components: [], foreign: false }] }], catalog: [], native_mac: false };
 const NONE = { installs: [], catalog: [], native_mac: false };
@@ -81,4 +84,75 @@ test("r62-1: Change picks one of the two, and Install sends that one", async ({ 
   await expect(page.locator(".chooser .found")).not.toContainText("Condition Zero");
   await page.getByRole("button", { name: "Install" }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/setup/install")?.[1]?.games).toEqual(["cstrike"]);
+});
+
+// ---- finding 4: the first "Let bots play" downloads Valve's server ---------------------------
+
+const here = dirname(fileURLToPath(import.meta.url));
+const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
+
+function careerFakes(base: { ready: boolean; getting?: boolean }) {
+  const posts: [string, unknown][] = [];
+  const views = { fresh: fixture("fresh"), simulating: fixture("simulating") };
+  let now: keyof typeof views = "fresh";
+  return {
+    posts,
+    base,
+    handle: (path: string, post: boolean, body: unknown) => {
+      if (path === "/api/servers/base") return { ready: base.ready, mb: 1100, minutes: [10, 20], getting: !!base.getting };
+      if (path === "/api/servers/base/get" && post) return posts.push([path, body]), (base.getting = true), { ok: true, job: "base1" };
+      if (!path.startsWith("/api/career")) return undefined;
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
+      if (path === "/api/career") return fixture("list");
+      if (path.endsWith("/skip")) return (now = "simulating"), views.simulating;
+      return views[now];
+    },
+  };
+}
+
+test.describe("r62-4", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
+    await guideOff(page);
+  });
+
+  test("before Valve's server is here: the week offers it with its size, and the first Let bots play says what it downloads", async ({ page }) => {
+    const c = careerFakes({ ready: false });
+    const { errors } = await open(page, { section: "career", handle: c.handle });
+    const tonight = page.locator(".wk-day.now");
+    const offer = page.locator("[data-base-offer]").first();
+    await expect(offer).toContainText("about 1100 MB");
+    await expect(offer).toContainText("10 to 20 minutes");
+    await shot(page, "base-offer");
+    // the first bots match asks first; Cancel starts nothing
+    await tonight.getByRole("button", { name: "Let bots play" }).click();
+    const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toContainText("downloads Valve's dedicated server (about 1100 MB)");
+    await expect(dialog).toContainText("usually 10 to 20 minutes");
+    await shot(page, "first-skip-ask");
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    expect(c.posts.filter(([p]) => p.endsWith("/skip"))).toEqual([]);
+    // Download and play: the night starts (the hidden server downloads it, with its progress)
+    await tonight.getByRole("button", { name: "Let bots play" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Download and play" }).click();
+    await expect.poll(() => c.posts.find(([p]) => p.endsWith("/skip"))?.[0]).toBe("/api/career/c-20430-1/skip");
+    expect(errors).toEqual([]);
+  });
+
+  test("Download it now starts the download, and the week shows how far it is", async ({ page }) => {
+    const c = careerFakes({ ready: false });
+    await open(page, { section: "career", handle: c.handle, answers: { "/api/setup/job": { id: "base1", state: "running", kind: "server", steps: [{ id: "cstrike/base-download", label: "Downloading the server from Valve", state: "running", detail: "312 of 1,100 MB" }], progress: 0.3 } } });
+    await page.locator("[data-base-offer]").first().getByRole("button", { name: "Download it now" }).click();
+    await expect.poll(() => c.posts.find(([p]) => p === "/api/servers/base/get")?.[1]).toEqual({ game: "cstrike" });
+    await expect(page.locator("[data-base-offer]").first()).toContainText("Downloading Valve's server for Let bots play: 30%");
+    await shot(page, "base-getting");
+  });
+
+  test("with Valve's server here, nothing is offered and Let bots play starts at once", async ({ page }) => {
+    const c = careerFakes({ ready: true });
+    await open(page, { section: "career", handle: c.handle });
+    await page.locator(".wk-day.now").getByRole("button", { name: "Let bots play" }).click();
+    await expect.poll(() => c.posts.find(([p]) => p.endsWith("/skip"))?.[0]).toBe("/api/career/c-20430-1/skip");
+    await expect(page.locator("[data-base-offer]")).toHaveCount(0);
+  });
 });

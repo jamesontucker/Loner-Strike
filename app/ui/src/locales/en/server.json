@@ -1593,6 +1593,7 @@
     "movedSystem": "that's a system folder",
     "movedTheirs": "that folder, or the link, isn't owned by the account Loner-Strike signs in as",
     "noCounterStrike1": "No Counter-Strike 1.6 or Condition Zero folder in there.",
+    "noGameFound": "Loner-Strike didn't find the game on this computer.",
     "onlyServerWhoseSetup": "Only a server whose setup didn't finish can be tried again.",
     "peopleArePlayingRestart": "People are playing on it. Restart the machine when they've left.",
     "pickCS16": "Pick CS 1.6 or Condition Zero.",
@@ -1674,6 +1675,7 @@
       "yourChangesToWereReplaced": "Your changes to {{path}} were replaced by this version's; yours is kept under Settings, Backups & defaults."
     },
     "couldntMakeWorkFolder": "Couldn't make a work folder ({{reason}}).",
+    "didntStart": "It didn't start.",
     "fetch": {
       "couldntMakeTheDownloadFolder": "Couldn't make the download folder {{cache}} ({{reason}}).",
       "downloadIsntFileLoner": "The download of {{what}} isn't the file Loner-Strike was tested with, so setup stopped to keep your game safe. Check for a Loner-Strike update in Settings, or try again later.",

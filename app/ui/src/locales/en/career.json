@@ -469,7 +469,14 @@
     "mapInsteadAsk": "{{map}} isn't on this computer and can't be downloaded right now (offline, or both GameBanana and our backup copy failed). Play tonight on {{instead}} instead? The night says so afterward.",
     "mapNoSourceAsk": "{{map}} isn't on this computer, and Loner-Strike can't download it: it isn't one of the maps it knows where to get. Put it in the game's maps folder and press Play again, or play tonight on {{instead}} instead? The night says so afterward.",
     "mapInsteadOk": "Play on {{map}}",
-    "mapWas": "Instead of {{was}}, which couldn't be downloaded"
+    "mapWas": "Instead of {{was}}, which couldn't be downloaded",
+    "firstSkipAsk": "The first bots match downloads Valve's dedicated server (about {{mb}} MB) and sets up the hidden server: usually {{min}} to {{max}} minutes, with its progress on the night. After that, bots matches start in about a minute.",
+    "firstSkipOk": "Download and play",
+    "baseGetting": "Valve's server is still downloading. Let bots play works once it's in.",
+    "baseOffer": "Let bots play needs Valve's dedicated server, about {{mb}} MB. It downloads by itself the first time, which takes {{min}} to {{max}} minutes; get it now and your first bots match starts right away.",
+    "baseGet": "Download it now",
+    "baseStarting": "Starting the download…",
+    "baseProgress": "Downloading Valve's server for Let bots play: {{pct}}%"
   },
   "lineup": {
     "title": "Tonight's five",

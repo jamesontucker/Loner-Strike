@@ -5633,6 +5633,70 @@ async fn api_security(UrlPath(id): UrlPath<String>, on: Option<axum::Extension<c
     answer(tokio::task::spawn_blocking(move || get(&id).ok_or("That server isn't there any more.".to_string()).and_then(|e| security_items(&e))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en().into())))
 }
 
+// ---- Valve's server, ahead of the first bots match --------------------------------------
+
+/// About how much Valve's dedicated server download is (app 90 with cstrike and czero, plus
+/// SteamCMD itself): what the first "Let bots play" fetched on the r62 Windows bench.
+pub(crate) const BASE_MB: u32 = 1100;
+
+/// Whether Career's "Let bots play" (the map simulator's hidden server) can start without first
+/// downloading Valve's server: a server of the player's on this computer to copy, or Valve's
+/// download (`.base`, shared with every server the app makes) already whole. The first bots match
+/// otherwise downloads about 1 GB and sets the hidden server up, about 15 minutes on the r62
+/// Windows bench, with no word before the click (finding 4).
+fn base_view(client: &Install, game: &str) -> Value {
+    let own = !crate::tools::health::sources(game).is_empty();
+    let whole = root_for(client).is_ok_and(|r| base_problem(&r.join(".base"), game).is_none());
+    let job = setup::current();
+    let getting = job.state == "running" && job.steps.iter().any(|s| s.id == format!("{game}/base-download"));
+    json!({"ready": own || whole, "own_server": own, "mb": BASE_MB, "minutes": [10, 20], "getting": getting})
+}
+
+#[derive(Deserialize)]
+struct BaseQuery {
+    #[serde(default)]
+    game: Option<String>,
+}
+
+fn base_game(q: Option<String>, st: &Shared) -> String {
+    q.filter(|g| ["cstrike", "czero"].contains(&g.as_str())).unwrap_or_else(|| st.local_game().map(|g| crate::tools::health::game_folder(&g).to_string()).unwrap_or_else(|| "cstrike".into()))
+}
+
+async fn api_base(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<BaseQuery>) -> (StatusCode, Json<Value>) {
+    let game = base_game(q.game, &st);
+    answer(tokio::task::spawn_blocking(move || client(&st).ok_or_else(|| crate::i18n::Msg::new("servers.noGameFound", "Loner-Strike didn't find the game on this computer.").en()).map(|c| base_view(&c, &game))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en())))
+}
+
+/// Downloads Valve's server now (setup's job, with its progress), so the first bots match starts
+/// in about a minute: offered on Career's home and before the first "Let bots play".
+async fn api_base_get(State(st): State<Shared>, headers: HeaderMap, Json(q): Json<BaseQuery>) -> (StatusCode, Json<Value>) {
+    if !crate::panel_api::from_panel(&headers) {
+        return forbidden();
+    }
+    let game = base_game(q.game, &st);
+    answer(
+        tokio::task::spawn_blocking(move || -> Result<Value, String> {
+            let c = client(&st).ok_or_else(|| crate::i18n::Msg::new("servers.noGameFound", "Loner-Strike didn't find the game on this computer.").en())?;
+            if base_view(&c, &game)["ready"] == json!(true) {
+                return Ok(json!({"ok": true, "ready": true}));
+            }
+            let base = root_for(&c)?.join(".base");
+            let g = game.clone();
+            let steps = vec![
+                setup::server_step(&g, "base-steamcmd", "Getting SteamCMD (Valve's server downloader)", 1.0),
+                setup::server_step(&g, "base-download", "Downloading the server from Valve (about 1 GB, the first time only)", 8.0),
+            ];
+            let job = setup::start_job("server", steps, move |job| {
+                job.run(&format!("{g}/base-steamcmd"), || ensure_steamcmd(job))?;
+                job.run(&format!("{g}/base-download"), || download_hlds(job, &base, &g))
+            })?;
+            Ok(json!({"ok": true, "job": job}))
+        })
+        .await
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("setup.didntStart", "It didn't start.").en())),
+    )
+}
+
 // ---- Windows' firewall (winfirewall.rs) ---------------------------------------------------
 
 /// What the player said when the app asked about the firewall rule for this server: "added",
@@ -5979,6 +6043,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/servers/:id/modes", route_get(api_modes))
         .route("/api/servers/:id/next-steps", route_get(api_next_steps))
         .route("/api/servers/:id/rcon-password", post(api_set_rcon_password))
+        .route("/api/servers/base", route_get(api_base))
+        .route("/api/servers/base/get", post(api_base_get))
         .route("/api/servers/:id/firewall", route_get(api_firewall).post(api_firewall_set))
         .route("/api/servers/:id/security", route_get(api_security))
         .route("/api/servers/:id/security/fix", post(api_security_fix))

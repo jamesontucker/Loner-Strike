@@ -322,6 +322,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/servers/:id/next-steps"),
     ("POST", "/api/servers/:id/rcon-password"),
     ("POST", "/api/servers/:id/rcon-password/show"),
+    ("GET", "/api/servers/base"),
+    ("POST", "/api/servers/base/get"),
     ("GET", "/api/servers/:id/firewall"),
     ("GET", "/api/servers/:id/security"),
     ("POST", "/api/servers/:id/security/fix"),
@@ -2346,6 +2348,8 @@ pub const CHANGES: &[&str] = &[
     "/api/servers/:id/hltv/:action",
     "/api/servers/:id/security/fix",
     "/api/servers/:id/voice",
+    // (Valve's dedicated server into the app's servers folder, ahead of the first bots match)
+    "/api/servers/base/get",
     "/api/servers/pick-folder",
     "/api/servers/pick-key",
     "/api/servers/select",
