@@ -29,6 +29,10 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4 waits for UX audits (coordinator, owner approved): ux-c-120 (creator tools: the editor's compile "next steps" strip, one button set
+across the studios, the .bsp start card, a Ready-for-bots checklist, ZP-aware hints, Publish offering every kind, tool naming; fixes: Publish needing
+Playtest first, Playtest not saving, Skin Studio recovery and Ctrl+S, Game Mode Studio's Publish), then UX audit B (host) and A's picks. Plan: a UI delta
+pass when each lands - tsc, the fake suite + the touched specs, WebKit on the touched specs (and the editor sweep for the editor/studio ones).
 ## Queued for install 4: wktest-120 **2cedbbea8** (integration, test-only): career-looks/-ux/-team's software WebGL launch flags for Chromium only
 (given to WebKit they forced a fresh WebKit launch that hung at play-wk test 372, career-ux:57, in install 3's run). Check: tsc + those specs in
 Chromium and WebKit. srvmaps-120 a268efb57 + 1ef12e4a2 (helper; rotation maps copied when the host turns a mode on / saves a rotation, local
