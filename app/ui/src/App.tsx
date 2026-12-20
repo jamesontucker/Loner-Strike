@@ -365,7 +365,7 @@ function Shell() {
       const what = (e as CustomEvent<string>).detail;
       if (what.startsWith("hub:")) {
         const hub = HUBS.find((h) => h.id === what.slice(4));
-        if (hub) void openPage(hubTarget(hub.id), ask);
+        if (hub) void openPage(hubTarget(hub.id, { go: true }), ask);
       } else if (what.startsWith("section:")) {
         // (1.1's id for Moderation)
         const id = what.slice(8) === "community" ? "moderation" : what.slice(8);
@@ -469,7 +469,7 @@ function Shell() {
       const hub = n >= 1 && n <= 9 ? HUBS[n - 1] : undefined;
       if (hub) {
         e.preventDefault();
-        void openPage(hubTarget(hub.id), ask);
+        void openPage(hubTarget(hub.id, { go: true }), ask);
       }
     };
     window.addEventListener("keydown", key);
