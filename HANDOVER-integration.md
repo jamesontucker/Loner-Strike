@@ -46,6 +46,9 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## **install-r63d 27c3d30d7** = r63c + navwk-120 ecdfff9cb (hubs.ts: the clicked Create page is current at once while Tools loads - the WebKit
+nav-hubs:150 red was a real slow-load bug; new slowed-modules test; owner 34/34 WebKit + Chromium x2). Gate tree synced (2 files); track A
+unaffected (UI only); track B's later steps run with it. pkg22 rebuilding from r63d (inst22-r63c.log kept); NSIS reruns with r63d's hubs.ts.
 ## **install-r63c 06f9ba92e** (cut 15:3x, after install 5) = r63 + r63b (uninstaller box) + cpuai c3087dfe8 + winfix d5f29efd7 (+14188483f) +
 ux-a-modes cba950f2d (mode groups); PC tree = the pin (63 changed files blob-checked). Helper sources unchanged since r63: c21 builds reused,
 helpers-install-r63c.txt = r63's list. Running: inst22 -> pkg22 (installer v13, same brain r13c; rollback-c13m -> install 5, keep-c13-0b8e6b289
