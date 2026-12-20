@@ -264,23 +264,41 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
             "" => String::new(),
             m => format!(" micspam={m}"),
         };
-        out.push(format!(
-            // (utility: the scouting rating; the bot brain plays their grenades by it, ls_bot utility)
-            "{}|{}|{}{} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={}{micspam}",
-            // (the in-game name: gm_people takes the tag off by its own rules, and reads a name
-            // with a bar in it, "bH|Leek", as the fields before the last two)
-            super::clan::game_name(c, p),
-            arch,
-            traits.join(" "),
-            region,
-            p.stats.aim,
-            p.stats.reflexes,
-            p.stats.aggression,
-            p.stats.teamwork,
-            p.stats.utility.min(100)
-        ));
+        // (utility: the scouting rating; the bot brain plays their grenades by it, ls_bot utility)
+        let words = format!("{}{region} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={}{micspam}", traits.join(" "), p.stats.aim, p.stats.reflexes, p.stats.aggression, p.stats.teamwork, p.stats.utility.min(100));
+        // (the in-game name: gm_people takes the tag off by its own rules, and reads a name with a bar
+        // in it, "bH|Leek", as the fields before the last two)
+        out.push(people_line(&super::clan::game_name(c, p), arch, words.split_whitespace().map(String::from).collect()));
     }
     out.join("\r\n") + "\r\n"
+}
+
+/// What gm_people reads of a [people] line (read_people_file, read_fixed): the line into 256 bytes, the
+/// words after the second bar into 200, each word into 32. Anything past is cut off, or read as a
+/// line of its own
+const PEOPLE_LINE: usize = 255;
+const PEOPLE_FIXED: usize = 199;
+const PEOPLE_WORD: usize = 31;
+
+/// The words a [people] line can't do without: who they are to gm_people (sex, voice), how they play
+/// (the skills, utility, temper, style), their mic spam and region. Everything else is a trait
+fn people_key(w: &str) -> bool {
+    ["sex=", "voice=", "micspam=", "aim=", "reflexes=", "aggression=", "teamwork=", "utility=", "temper=", "style=", "region="].iter().any(|k| w.starts_with(k))
+}
+
+/// A [people] line, "name|arch|words", that gm_people reads whole: as it is when it fits; else the
+/// traits go from the last one back until it does, never a key word (`people_key`). Eight long traits
+/// from an imported player card once pushed utility= and micspam= off the end (PPL-1)
+pub fn people_line(name: &str, arch: &str, words: Vec<String>) -> String {
+    let head = format!("{name}|{arch}|");
+    let room = PEOPLE_FIXED.min(PEOPLE_LINE.saturating_sub(head.len()));
+    let mut words: Vec<String> = words.into_iter().filter(|w| !w.is_empty() && w.len() <= PEOPLE_WORD).collect();
+    let len = |w: &[String]| w.iter().map(String::len).sum::<usize>() + w.len().saturating_sub(1);
+    while len(&words) > room {
+        let Some(i) = words.iter().rposition(|w| !people_key(w)) else { break };
+        words.remove(i);
+    }
+    head + &words.join(" ")
 }
 
 /// career_match.ini (gm_scrim)

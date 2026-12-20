@@ -343,3 +343,34 @@ async fn hc2_the_finales_continue_runs_the_death_check() {
     assert!(consequences::dead(&back).is_some(), "HC-2: the clan that walked out went on past the finale (now {} {})", back.season, back.year);
     assert_eq!((back.season.as_str(), back.year), ("winter", era::FINALE_YEAR), "it ended where it died");
 }
+
+/// PPL-1: a player with eight long traits (an imported .lsplayer card keeps eight under 24 characters)
+/// still gets his skills, utility and mic spam to gm_people: the line fits what gm_people reads (256
+/// bytes a line, 200 after the second bar, 32 a word) by dropping traits, never a key word
+#[test]
+fn ppl1_a_long_people_line_keeps_utility_and_micspam() {
+    let mut c = new_career("c-ppl1", "cstrike", 1);
+    let me = c.clan.id.clone();
+    let id = c.players.iter().find(|p| p.clan == me && !p.bench).unwrap().id.clone();
+    {
+        let p = c.player_mut(&id).unwrap();
+        p.traits = (0..8).map(|i| format!("hobby=collect_{i}abcdefgh")).collect::<Vec<_>>().join(" ");
+        assert!(p.traits.split_whitespace().all(|t| t.len() < 24));
+        p.extra.insert("micspam".into(), json!("music"));
+        p.stats.utility = 77;
+    }
+    let p = c.player(&id).unwrap().clone();
+    let ini = night::people_ini(&c, &[&p]);
+    let name = clan::game_name(&c, &p);
+    let line = ini.split("\r\n").find(|l| l.starts_with(&format!("{name}|"))).unwrap();
+    let fixed = line.splitn(3, '|').nth(2).unwrap();
+    assert!(line.len() <= 255 && fixed.len() <= 199, "PPL-1: gm_people cuts this line ({} bytes, {} after the bars): {line}", line.len(), fixed.len());
+    for k in ["sex=", "aim=", "reflexes=", "aggression=", "teamwork=", "utility=77", "micspam=music", "temper=", "style="] {
+        assert!(fixed.split(' ').any(|w| w.starts_with(k)), "PPL-1: {k} lost from the people line: {line}");
+    }
+    assert!(fixed.contains("hobby=collect_0abcdefgh"), "the first traits stay as far as they fit: {line}");
+    // a short line is as it always was
+    let q = c.players.iter().find(|q| q.clan == me && q.id != id).unwrap().clone();
+    let short = night::people_ini(&c, &[&q]);
+    assert!(short.contains(&format!(" utility={}", q.stats.utility.min(100))), "{short}");
+}
