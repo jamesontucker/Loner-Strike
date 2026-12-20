@@ -51,7 +51,8 @@ test("Plugin Studio: share line, Export and Import with a taken name", async ({ 
   await expect(page.locator(".toast", { hasText: "Saved qa.sma, helpers.inc." })).toBeVisible();
   expect(posts.find((p) => p.url.includes("/export"))!.body).toEqual({ folder: "mine", name: "qa.sma" });
 
-  await page.getByRole("button", { name: "Import…" }).click();
+  await bar.getByRole("button", { name: /More/ }).click();
+  await page.getByRole("menuitem", { name: /^Import…/ }).click();
   const dialog = page.getByRole("alertdialog");
   await expect(dialog).toContainText("There's already a qa.sma in My plugins");
   const box = dialog.getByRole("textbox");
@@ -68,8 +69,7 @@ test("Plugin Studio: share line, Export and Import with a taken name", async ({ 
   // the first imported file opens
   await expect(page.locator(".tl-actionbar")).toContainText("qa_new.sma");
 
-  // Community link goes to the Game Mode Studio
-  await note.getByRole("button", { name: "Game Mode Studio" }).click();
-  await expect(page.getByRole("heading", { name: "Game Mode Studio", level: 2 })).toBeVisible();
+  // (where to share a plugin instead, and that a mode is published from Game Mode Studio: Publish…'s reason)
+  await expect(bar.getByRole("button", { name: "Publish…" })).toHaveAttribute("title", /GameBanana or AlliedModders.*Game Mode Studio/);
   expect(problems).toEqual([]);
 });
