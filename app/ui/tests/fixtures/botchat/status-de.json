@@ -2028,19 +2028,19 @@
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1905,
+          "n": 1920,
           "text": "@bombe liegt, absichern"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1906,
+          "n": 1921,
           "text": "@liegt a"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1907,
+          "n": 1922,
           "text": "@bombe liegt!!"
         }
       ],
@@ -2054,25 +2054,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 874,
+          "n": 889,
           "text": "bhop lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 875,
+          "n": 890,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 876,
+          "n": 891,
           "text": "wiiie"
         },
         {
           "cond": "S",
           "file": "botchat.ini",
-          "n": 877,
+          "n": 892,
           "text": "kanns noch"
         },
         {
@@ -2135,36 +2135,118 @@
     },
     {
       "english": 0,
+      "group": "bomb",
+      "lines": [
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 763,
+          "text": "@vergiss die bombe, jagen"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 764,
+          "text": "@keine bombe, alle killen"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 765,
+          "text": "@scheiß auf die bombe, hunten"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 766,
+          "text": "@einfach alle umhauen"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 767,
+          "text": "@ok, jagd"
+        }
+      ],
+      "name": "call_hunt",
+      "note": "the bomb still isn't coming: the Ts go for the kills instead"
+    },
+    {
+      "english": 0,
+      "group": "bomb",
+      "lines": [
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 755,
+          "text": "@komm leg die bombe"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 756,
+          "text": "@{place} ist clear, komm legen"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 757,
+          "text": "@bombe auf {place}, komm"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 758,
+          "text": "@{other} bring die bombe"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 759,
+          "text": "@{other} leg endlich"
+        },
+        {
+          "cond": "*",
+          "file": "botchat.ini",
+          "n": 760,
+          "text": "@{place} gehört uns, bring die c4"
+        }
+      ],
+      "name": "call_plant",
+      "note": "the one with the bomb hasn't moved all round, or it was dropped: the Ts take a site and call them over to plant it ({other} the one with the bomb, {place} where they hold)"
+    },
+    {
+      "english": 0,
       "group": "rivals",
       "lines": [
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 833,
+          "n": 848,
           "text": "@nice {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 834,
+          "n": 849,
           "text": "@go {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 835,
+          "n": 850,
           "text": "@ns {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 836,
+          "n": 851,
           "text": "@gj {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 837,
+          "n": 852,
           "text": "@{tag} lol"
         },
         {
@@ -2238,31 +2320,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 849,
+          "n": 864,
           "text": "@ich hol {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 850,
+          "n": 865,
           "text": "@{other} gehört mir"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 851,
+          "n": 866,
           "text": "@achtung {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 852,
+          "n": 867,
           "text": "@wo ist {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 853,
+          "n": 868,
           "text": "@schon wieder {other}"
         },
         {
@@ -2342,43 +2424,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 840,
+          "n": 855,
           "text": "hey {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 841,
+          "n": 856,
           "text": "jo {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 842,
+          "n": 857,
           "text": "{other} :)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 843,
+          "n": 858,
           "text": "endlich {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 844,
+          "n": 859,
           "text": "hi {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 845,
+          "n": 860,
           "text": "wb {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 846,
+          "n": 861,
           "text": "moin {other}"
         },
         {
@@ -2536,31 +2618,31 @@
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1892,
+          "n": 1907,
           "text": "knapp"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1893,
+          "n": 1908,
           "text": "ty ty"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1894,
+          "n": 1909,
           "text": "lol owned"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1895,
+          "n": 1910,
           "text": "sag ich doch"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1896,
+          "n": 1911,
           "text": "ninja"
         }
       ],
@@ -2882,91 +2964,91 @@
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1850,
+          "n": 1865,
           "text": "keine awp kein spass"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1851,
+          "n": 1866,
           "text": "hört auf mich awp hure zu nennen"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1852,
+          "n": 1867,
           "text": "wtf wo ist mein team"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1853,
+          "n": 1868,
           "text": "warum kommt keiner mit"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1854,
+          "n": 1869,
           "text": "campen hat nicht geklappt lol"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1855,
+          "n": 1870,
           "text": "hatte messer draussen lol"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1856,
+          "n": 1871,
           "text": "lag!!"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1857,
+          "n": 1872,
           "text": "ich hab zuerst geschossen"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1858,
+          "n": 1873,
           "text": "wtf hab ihn getroffen"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1859,
+          "n": 1874,
           "text": "reg ist so scheisse"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1860,
+          "n": 1875,
           "text": "chokeee"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1861,
+          "n": 1876,
           "text": "hatte grad ne nade in der hand"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1862,
+          "n": 1877,
           "text": "ok vielleicht doch nicht die tmp"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1863,
+          "n": 1878,
           "text": "nt ich"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1864,
+          "n": 1879,
           "text": "holt mal einer die bombe"
         }
       ],
@@ -3076,25 +3158,25 @@
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1867,
+          "n": 1882,
           "text": "lag"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1868,
+          "n": 1883,
           "text": "wie"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1869,
+          "n": 1884,
           "text": "wtf"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1870,
+          "n": 1885,
           "text": "camper vom camper gekillt lol"
         }
       ],
@@ -3180,13 +3262,13 @@
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1873,
+          "n": 1888,
           "text": "ok du gewinnst"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1874,
+          "n": 1889,
           "text": "messer revanche?"
         }
       ],
@@ -3360,25 +3442,25 @@
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1899,
+          "n": 1914,
           "text": "ninja defuse!!"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1900,
+          "n": 1915,
           "text": "lol ninja"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1901,
+          "n": 1916,
           "text": "die haben nicht gecheckt"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1902,
+          "n": 1917,
           "text": "geninjat"
         }
       ],
@@ -3440,13 +3522,13 @@
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1910,
+          "n": 1925,
           "text": "sag ich doch, defusen"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1911,
+          "n": 1926,
           "text": "ninja"
         }
       ],
@@ -3690,61 +3772,61 @@
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1733,
+          "n": 1748,
           "text": "hi all"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1734,
+          "n": 1749,
           "text": "jo"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1735,
+          "n": 1750,
           "text": "hi all, sry falls ich lagge"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1736,
+          "n": 1751,
           "text": "hi, was ist nextmap"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1737,
+          "n": 1752,
           "text": "moin leute"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1738,
+          "n": 1753,
           "text": "hi"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1739,
+          "n": 1754,
           "text": "hi, admin da?"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1740,
+          "n": 1755,
           "text": "h1 4ll"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1741,
+          "n": 1756,
           "text": "j0"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1742,
+          "n": 1757,
           "text": "moin"
         },
         {
@@ -4154,85 +4236,85 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 920,
+          "n": 935,
           "text": "ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 921,
+          "n": 936,
           "text": "ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 922,
+          "n": 937,
           "text": "nice"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 923,
+          "n": 938,
           "text": "ns {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 924,
+          "n": 939,
           "text": "stark"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 925,
+          "n": 940,
           "text": "nice {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 926,
+          "n": 941,
           "text": "wp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 927,
+          "n": 942,
           "text": "gj"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 928,
+          "n": 943,
           "text": "{weapon} ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 929,
+          "n": 944,
           "text": "nice {weapon}"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 930,
+          "n": 945,
           "text": "zu easy lol"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 931,
+          "n": 946,
           "text": "wenigstens einer trifft"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 932,
+          "n": 947,
           "text": "ns {other}, wie immer"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 933,
+          "n": 948,
           "text": "schöner schuss"
         }
       ],
@@ -4246,91 +4328,91 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 936,
+          "n": 951,
           "text": "ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 937,
+          "n": 952,
           "text": "ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 938,
+          "n": 953,
           "text": "hs ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 939,
+          "n": 954,
           "text": "nice hs"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 940,
+          "n": 955,
           "text": "sauberer hs"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 941,
+          "n": 956,
           "text": "tap"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 942,
+          "n": 957,
           "text": "ns {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 943,
+          "n": 958,
           "text": "{weapon} hs lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 944,
+          "n": 959,
           "text": "{weapon} tap ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 945,
+          "n": 960,
           "text": "nice {weapon}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 946,
+          "n": 961,
           "text": "sauber"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 947,
+          "n": 962,
           "text": "nice tap"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 948,
+          "n": 963,
           "text": "wie triffst du sowas"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 949,
+          "n": 964,
           "text": "dein aim heute lol"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 950,
+          "n": 965,
           "text": "schöner schuss"
         }
       ],
@@ -4344,43 +4426,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 953,
+          "n": 968,
           "text": "lol gemessert"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 954,
+          "n": 969,
           "text": "haha messer"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 955,
+          "n": 970,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 956,
+          "n": 971,
           "text": "humiliation lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 957,
+          "n": 972,
           "text": "messer ns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 958,
+          "n": 973,
           "text": "haha gemessert"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 959,
+          "n": 974,
           "text": "{other} schon wieder mitm messer lol"
         }
       ],
@@ -4394,31 +4476,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 962,
+          "n": 977,
           "text": "schöne nade"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 963,
+          "n": 978,
           "text": "nade lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 964,
+          "n": 979,
           "text": "lol die nade"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 965,
+          "n": 980,
           "text": "gute nade"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 966,
+          "n": 981,
           "text": "ns"
         }
       ],
@@ -4786,367 +4868,367 @@
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1745,
+          "n": 1760,
           "text": "drop awp"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1746,
+          "n": 1761,
           "text": "@hat einer kohle für awp"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1747,
+          "n": 1762,
           "text": "@ich awp mitte"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1748,
+          "n": 1763,
           "text": "@nicht mitte peeken, ich awp"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1749,
+          "n": 1764,
           "text": "@go go go"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1750,
+          "n": 1765,
           "text": "@b rush"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1751,
+          "n": 1766,
           "text": "@rush a, mir nach"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1752,
+          "n": 1767,
           "text": "@hört auf zu warten"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1753,
+          "n": 1768,
           "text": "@flash und rein"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1754,
+          "n": 1769,
           "text": "@warum warten wir immer"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1755,
+          "n": 1770,
           "text": "@ich halt a"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1756,
+          "n": 1771,
           "text": "@ich pass auf b auf"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1757,
+          "n": 1772,
           "text": "@ich bleib hier"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1758,
+          "n": 1773,
           "text": "@wenn die kommen seh ich die"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1759,
+          "n": 1774,
           "text": "@messerrunde?"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1760,
+          "n": 1775,
           "text": "jemand messern?"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1761,
+          "n": 1776,
           "text": "@mit messer rennt man schneller"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1762,
+          "n": 1777,
           "text": "@hab ne he"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1763,
+          "n": 1778,
           "text": "@flashe"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1764,
+          "n": 1779,
           "text": "@smoke mitte"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1765,
+          "n": 1780,
           "text": "@wer will nades"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1766,
+          "n": 1781,
           "text": "lag"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1767,
+          "n": 1782,
           "text": "laaaag"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1768,
+          "n": 1783,
           "text": "hab 250 ping wtf"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1769,
+          "n": 1784,
           "text": "laggt noch wer?"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1770,
+          "n": 1785,
           "text": "brb inet fixen"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1771,
+          "n": 1786,
           "text": "mein bruder saugt schon wieder"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1772,
+          "n": 1787,
           "text": "nextmap?"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1773,
+          "n": 1788,
           "text": "timeleft"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1774,
+          "n": 1789,
           "text": "map wechseln"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1775,
+          "n": 1790,
           "text": "schon wieder die map"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1776,
+          "n": 1791,
           "text": "votemap?"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1777,
+          "n": 1792,
           "text": "wer will dust2"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1778,
+          "n": 1793,
           "text": "tmp ftw"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1779,
+          "n": 1794,
           "text": "lacht nicht über meine waffe"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1780,
+          "n": 1795,
           "text": "@pumpgun runde"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1781,
+          "n": 1796,
           "text": "dual elites beste waffe"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1782,
+          "n": 1797,
           "text": "m3 rockt auf der map"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1783,
+          "n": 1798,
           "text": "@leise"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1784,
+          "n": 1799,
           "text": "@ich geh hintenrum"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1785,
+          "n": 1800,
           "text": "@ich geh denen in den rücken"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1786,
+          "n": 1801,
           "text": "will einer in nen clan"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1787,
+          "n": 1802,
           "text": "unser clan sucht noch leute"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1788,
+          "n": 1803,
           "text": "addet mich im icq"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1789,
+          "n": 1804,
           "text": "brauchen noch 2 für nen cw heute"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1790,
+          "n": 1805,
           "text": "wir haben ts falls einer will"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1791,
+          "n": 1806,
           "text": "@wer hat c4"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1792,
+          "n": 1807,
           "text": "@bombe aufheben"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1793,
+          "n": 1808,
           "text": "@legt die bombe leute"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1794,
+          "n": 1809,
           "text": "@los legen"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1795,
+          "n": 1810,
           "text": "@holt mal einer die geiseln"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1796,
+          "n": 1811,
           "text": "guckt mal mein spray"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1797,
+          "n": 1812,
           "text": "wer hat das gesprayt"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1798,
+          "n": 1813,
           "text": "geiles spray lol"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1799,
+          "n": 1814,
           "text": "kein campen"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1800,
+          "n": 1815,
           "text": "admin da?"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1801,
+          "n": 1816,
           "text": "lest die regeln"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1802,
+          "n": 1817,
           "text": "kein spawncampen bitte"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1803,
+          "n": 1818,
           "text": "w00t"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1804,
+          "n": 1819,
           "text": "l33t"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1805,
+          "n": 1820,
           "text": "r0xx0r"
         },
         {
@@ -6240,85 +6322,85 @@
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1808,
+          "n": 1823,
           "text": "hab ihn lol"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1809,
+          "n": 1824,
           "text": "1 schuss"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1810,
+          "n": 1825,
           "text": "lol owned"
         },
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1811,
+          "n": 1826,
           "text": "go go go"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1812,
+          "n": 1827,
           "text": "sag ich doch, die kommen hier"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1813,
+          "n": 1828,
           "text": "@halte noch"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1814,
+          "n": 1829,
           "text": "lol"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1815,
+          "n": 1830,
           "text": "boom"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1816,
+          "n": 1831,
           "text": "lol tmp"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1817,
+          "n": 1832,
           "text": "sag ich doch, die waffe ist gut"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1818,
+          "n": 1833,
           "text": "ok"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1819,
+          "n": 1834,
           "text": "0wn3d"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1820,
+          "n": 1835,
           "text": "pwnd"
         },
         {
           "cond": "3",
           "file": "botchat.ini",
-          "n": 1821,
+          "n": 1836,
           "text": "pwn3d"
         }
       ],
@@ -6392,31 +6474,31 @@
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1824,
+          "n": 1839,
           "text": "1 schuss 1 kill"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1825,
+          "n": 1840,
           "text": "hab ihn lol"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1826,
+          "n": 1841,
           "text": "die rennen immer mitte lol"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1827,
+          "n": 1842,
           "text": "awp"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1828,
+          "n": 1843,
           "text": "ns ich"
         }
       ],
@@ -6618,43 +6700,43 @@
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1835,
+          "n": 1850,
           "text": "lol gemessert"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1836,
+          "n": 1851,
           "text": "mitm messer pwned"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1837,
+          "n": 1852,
           "text": "stich stich"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1838,
+          "n": 1853,
           "text": "abgestochen"
         },
         {
           "cond": "5 rude=1",
           "file": "botchat.ini",
-          "n": 1839,
+          "n": 1854,
           "text": "komm her noob"
         },
         {
           "cond": "5",
           "file": "botchat.ini",
-          "n": 1840,
+          "n": 1855,
           "text": "ahahaha"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1841,
+          "n": 1856,
           "text": "psst"
         }
       ],
@@ -6716,25 +6798,25 @@
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1844,
+          "n": 1859,
           "text": "boom"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1845,
+          "n": 1860,
           "text": "nade ftw"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1846,
+          "n": 1861,
           "text": "sag ich doch, ich nade"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1847,
+          "n": 1862,
           "text": "lol nade"
         }
       ],
@@ -6808,49 +6890,49 @@
         {
           "cond": "Z enemies=3",
           "file": "botchat.ini",
-          "n": 1882,
+          "n": 1897,
           "text": "@1v3, na dann"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1883,
+          "n": 1898,
           "text": "@ruhig bleiben"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1884,
+          "n": 1899,
           "text": "@nicht reden"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1885,
+          "n": 1900,
           "text": "@psst"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1886,
+          "n": 1901,
           "text": "@ok"
         },
         {
           "cond": "6",
           "file": "botchat.ini",
-          "n": 1887,
+          "n": 1902,
           "text": "@leise bitte"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1888,
+          "n": 1903,
           "text": "@halte"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1889,
+          "n": 1904,
           "text": "@ich geh zur bombe"
         }
       ],
@@ -7190,19 +7272,19 @@
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1958,
+          "n": 1973,
           "text": "mein inet ist scheisse, cu"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1959,
+          "n": 1974,
           "text": "cu, kommt in unseren clan"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1960,
+          "n": 1975,
           "text": "muss weg, map ist eh scheisse"
         },
         {
@@ -7656,19 +7738,19 @@
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1877,
+          "n": 1892,
           "text": "1hp ich versteck mich"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1878,
+          "n": 1893,
           "text": "1hp lol"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1879,
+          "n": 1894,
           "text": "mein ping lol"
         }
       ],
@@ -7682,127 +7764,127 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 755,
+          "n": 770,
           "text": "gg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 756,
+          "n": 771,
           "text": "gg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 757,
+          "n": 772,
           "text": "gg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 758,
+          "n": 773,
           "text": "gg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 759,
+          "n": 774,
           "text": "gg all"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 760,
+          "n": 775,
           "text": "ggs"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 761,
+          "n": 776,
           "text": "gg wp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 762,
+          "n": 777,
           "text": "gg leute"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 763,
+          "n": 778,
           "text": "ggwp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 764,
+          "n": 779,
           "text": "gg :)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 765,
+          "n": 780,
           "text": "gg knapp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 766,
+          "n": 781,
           "text": "gg lol"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 767,
+          "n": 782,
           "text": "gg oder so"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 768,
+          "n": 783,
           "text": "gg wp"
         },
         {
           "cond": "f",
           "file": "botchat.ini",
-          "n": 769,
+          "n": 784,
           "text": "gg all :)"
         },
         {
           "cond": "k rude=1",
           "file": "botchat.ini",
-          "n": 770,
+          "n": 785,
           "text": "gg noobs"
         },
         {
           "cond": "o",
           "file": "botchat.ini",
-          "n": 771,
+          "n": 786,
           "text": "gg jungs"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1936,
+          "n": 1951,
           "text": "nextmap?"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1937,
+          "n": 1952,
           "text": "vote dust2 next"
         },
         {
           "cond": "7",
           "file": "botchat.ini",
-          "n": 1938,
+          "n": 1953,
           "text": "gg all, kommt in unseren clan"
         },
         {
           "cond": "l",
           "file": "botchat.ini",
-          "n": 1939,
+          "n": 1954,
           "text": "gg, sry für den lag"
         },
         {
@@ -7978,103 +8060,103 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 774,
+          "n": 789,
           "text": "alles ausser {map}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 775,
+          "n": 790,
           "text": "dust2"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 776,
+          "n": 791,
           "text": "dust2 plz"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 777,
+          "n": 792,
           "text": "inferno"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 778,
+          "n": 793,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 779,
+          "n": 794,
           "text": "aztec plz"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 780,
+          "n": 795,
           "text": "kein aztec"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 781,
+          "n": 796,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 782,
+          "n": 797,
           "text": "mir egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 783,
+          "n": 798,
           "text": "gute wahl"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 784,
+          "n": 799,
           "text": "naja"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1928,
+          "n": 1943,
           "text": "dust2!!"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1929,
+          "n": 1944,
           "text": "alles ausser aztec"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1930,
+          "n": 1945,
           "text": "iceworld lol"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1931,
+          "n": 1946,
           "text": "kein office mehr"
         },
         {
           "cond": "v",
           "file": "botchat.ini",
-          "n": 1932,
+          "n": 1947,
           "text": "de_dust2 plz"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1933,
+          "n": 1948,
           "text": "egal welche, hauptsache lange awp linien"
         },
         {
@@ -8418,121 +8500,121 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 787,
+          "n": 802,
           "text": "dm plz"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 788,
+          "n": 803,
           "text": "deathmatch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 789,
+          "n": 804,
           "text": "gungame plz"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 790,
+          "n": 805,
           "text": "zombies plz"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 791,
+          "n": 806,
           "text": "keine zombies"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 792,
+          "n": 807,
           "text": "classic passt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 793,
+          "n": 808,
           "text": "alles ausser knife"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 794,
+          "n": 809,
           "text": "war3 plz"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 795,
+          "n": 810,
           "text": "hns lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 796,
+          "n": 811,
           "text": "kein hns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 797,
+          "n": 812,
           "text": "deathrun plz"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 798,
+          "n": 813,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 799,
+          "n": 814,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 800,
+          "n": 815,
           "text": "mir egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 801,
+          "n": 816,
           "text": "endlich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 802,
+          "n": 817,
           "text": "naja"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 803,
+          "n": 818,
           "text": "gute wahl"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 804,
+          "n": 819,
           "text": "ich spiel nur classic"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 805,
+          "n": 820,
           "text": "gungame ist das beste"
         },
         {
           "cond": "S",
           "file": "botchat.ini",
-          "n": 806,
+          "n": 821,
           "text": "als nächstes surf plz"
         },
         {
@@ -8684,73 +8766,73 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 809,
+          "n": 824,
           "text": "schon wieder {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 810,
+          "n": 825,
           "text": "wtf {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 811,
+          "n": 826,
           "text": "ok {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 812,
+          "n": 827,
           "text": "{other} hör auf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 813,
+          "n": 828,
           "text": "wie {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 814,
+          "n": 829,
           "text": "{other} lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 815,
+          "n": 830,
           "text": "wo bist du {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 816,
+          "n": 831,
           "text": "{other} :/"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 817,
+          "n": 832,
           "text": "ich hasse {other}"
         },
         {
           "cond": "H",
           "file": "botchat.ini",
-          "n": 818,
+          "n": 833,
           "text": "{other} cheatet doch >hack"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 819,
+          "n": 834,
           "text": "{other} 1on1 jetzt"
         },
         {
           "cond": "c",
           "file": "botchat.ini",
-          "n": 820,
+          "n": 835,
           "text": "{other} ist gut"
         }
       ],
@@ -8764,49 +8846,49 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 823,
+          "n": 838,
           "text": "endlich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 824,
+          "n": 839,
           "text": "endlich {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 825,
+          "n": 840,
           "text": "hab dich {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 826,
+          "n": 841,
           "text": "haha {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 827,
+          "n": 842,
           "text": "jaaa"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 828,
+          "n": 843,
           "text": ":)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 829,
+          "n": 844,
           "text": "rache"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 830,
+          "n": 845,
           "text": "na endlich"
         }
       ],
@@ -8948,13 +9030,13 @@
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1831,
+          "n": 1846,
           "text": "noscope lol"
         },
         {
           "cond": "a",
           "file": "botchat.ini",
-          "n": 1832,
+          "n": 1847,
           "text": "habt ihr das gesehen"
         }
       ],
@@ -8968,43 +9050,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1351,
+          "n": 1366,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1352,
+          "n": 1367,
           "text": "stimmt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1353,
+          "n": 1368,
           "text": "lol jo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1354,
+          "n": 1369,
           "text": "haha"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1355,
+          "n": 1370,
           "text": "jep"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1356,
+          "n": 1371,
           "text": "fair"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1357,
+          "n": 1372,
           "text": "ja echt"
         }
       ],
@@ -9018,37 +9100,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1399,
+          "n": 1414,
           "text": "{carrier} hat sie"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1400,
+          "n": 1415,
           "text": "{carrier}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1401,
+          "n": 1416,
           "text": "{carrier} hat sie, {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1402,
+          "n": 1417,
           "text": "{carrier}, {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1403,
+          "n": 1418,
           "text": "{carrier} hat sie glaub ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1404,
+          "n": 1419,
           "text": "{place}, {carrier} hat sie"
         }
       ],
@@ -9062,31 +9144,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1422,
+          "n": 1437,
           "text": "liegt {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1423,
+          "n": 1438,
           "text": "ist {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1424,
+          "n": 1439,
           "text": "einer hat sie {place} gedroppt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1425,
+          "n": 1440,
           "text": "liegt am boden {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1426,
+          "n": 1441,
           "text": "{place}, aufheben"
         }
       ],
@@ -9100,37 +9182,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1407,
+          "n": 1422,
           "text": "ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1408,
+          "n": 1423,
           "text": "hab ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1409,
+          "n": 1424,
           "text": "ich hab sie"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1410,
+          "n": 1425,
           "text": "hab sie, {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1411,
+          "n": 1426,
           "text": "hab sie, geh {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1412,
+          "n": 1427,
           "text": "ich, ich leg"
         }
       ],
@@ -9144,43 +9226,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1390,
+          "n": 1405,
           "text": "{place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1391,
+          "n": 1406,
           "text": "liegt {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1392,
+          "n": 1407,
           "text": "ist {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1393,
+          "n": 1408,
           "text": "{place} glaub ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1394,
+          "n": 1409,
           "text": "{place}, los"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1395,
+          "n": 1410,
           "text": "{place} beeilung"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1396,
+          "n": 1411,
           "text": "{place}, entschärfen"
         }
       ],
@@ -9194,49 +9276,49 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1429,
+          "n": 1444,
           "text": "keine ahnung"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1430,
+          "n": 1445,
           "text": "nicht gesehen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1431,
+          "n": 1446,
           "text": "kp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1432,
+          "n": 1447,
           "text": "b?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1433,
+          "n": 1448,
           "text": "weiss nicht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1434,
+          "n": 1449,
           "text": "hab sie nicht gesehen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1435,
+          "n": 1450,
           "text": "wahrscheinlich b"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1436,
+          "n": 1451,
           "text": "guck aufs radar"
         }
       ],
@@ -9250,31 +9332,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1415,
+          "n": 1430,
           "text": "du hast sie lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1416,
+          "n": 1431,
           "text": "drück mal 5 lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1417,
+          "n": 1432,
           "text": "du lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1418,
+          "n": 1433,
           "text": "du hast die"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1419,
+          "n": 1434,
           "text": "du hast sie {other}"
         }
       ],
@@ -9288,133 +9370,133 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1150,
+          "n": 1165,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1151,
+          "n": 1166,
           "text": "nein"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1152,
+          "n": 1167,
           "text": "was"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1153,
+          "n": 1168,
           "text": "bin kein bot"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1154,
+          "n": 1169,
           "text": "lol nee"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1155,
+          "n": 1170,
           "text": "bots?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1156,
+          "n": 1171,
           "text": "schön wärs lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1157,
+          "n": 1172,
           "text": "nö"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1158,
+          "n": 1173,
           "text": "ja klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1159,
+          "n": 1174,
           "text": "lol wieso"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1160,
+          "n": 1175,
           "text": "nee lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1161,
+          "n": 1176,
           "text": "wie kommst du da drauf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1162,
+          "n": 1177,
           "text": "bin echt"
         },
         {
           "cond": "u",
           "file": "botchat.ini",
-          "n": 1163,
+          "n": 1178,
           "text": "spiel halt wie einer"
         },
         {
           "cond": "j",
           "file": "botchat.ini",
-          "n": 1164,
+          "n": 1179,
           "text": "piep piep"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1165,
+          "n": 1180,
           "text": "schön wärs, dann würd ich treffen"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1166,
+          "n": 1181,
           "text": "bots wären besser"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1167,
+          "n": 1182,
           "text": "ein bot der dich weghaut lol"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1168,
+          "n": 1183,
           "text": "danke oder so lol"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1169,
+          "n": 1184,
           "text": "nein, bin nur neu"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1170,
+          "n": 1185,
           "text": "{other} du kennst mich doch lol"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1171,
+          "n": 1186,
           "text": "lol {other}, wir haben schon zusammen gespielt"
         }
       ],
@@ -9464,61 +9546,61 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1194,
+          "n": 1209,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1195,
+          "n": 1210,
           "text": "und?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1196,
+          "n": 1211,
           "text": "nennt sich halten"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1197,
+          "n": 1212,
           "text": "klappt doch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1198,
+          "n": 1213,
           "text": ":)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1199,
+          "n": 1214,
           "text": "ist ne position"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1200,
+          "n": 1215,
           "text": "bist mir doch reingelaufen"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1201,
+          "n": 1216,
           "text": "hauptsache es klappt"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1202,
+          "n": 1217,
           "text": "und es klappt lol"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1203,
+          "n": 1218,
           "text": "{other}, sagst du jedes mal"
         }
       ],
@@ -9532,115 +9614,115 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1099,
+          "n": 1114,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1100,
+          "n": 1115,
           "text": "ez?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1101,
+          "n": 1116,
           "text": "klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1102,
+          "n": 1117,
           "text": "glück"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1103,
+          "n": 1118,
           "text": "wart mal die nächste runde ab"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1104,
+          "n": 1119,
           "text": "war aber knapp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1105,
+          "n": 1120,
           "text": "eine runde lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1106,
+          "n": 1121,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1107,
+          "n": 1122,
           "text": "freu dich"
         },
         {
           "cond": "s rude=1",
           "file": "botchat.ini",
-          "n": 1108,
+          "n": 1123,
           "text": "halt die fresse"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 1109,
+          "n": 1124,
           "text": "mal sehen"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1110,
+          "n": 1125,
           "text": "egal"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1111,
+          "n": 1126,
           "text": "ja ja"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1112,
+          "n": 1127,
           "text": "cool"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1113,
+          "n": 1128,
           "text": "guck mal auf den score lol"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1114,
+          "n": 1129,
           "text": "geniess es solange es geht"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1115,
+          "n": 1130,
           "text": "ok :("
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1116,
+          "n": 1131,
           "text": "lol {other} hör auf"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1117,
+          "n": 1132,
           "text": "sagt {other} lol"
         }
       ],
@@ -9654,121 +9736,121 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1023,
+          "n": 1038,
           "text": "gg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1024,
+          "n": 1039,
           "text": "gg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1025,
+          "n": 1040,
           "text": "ggs"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1026,
+          "n": 1041,
           "text": "gg wp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1027,
+          "n": 1042,
           "text": "gg all"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1028,
+          "n": 1043,
           "text": "gg :)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1029,
+          "n": 1044,
           "text": "danke gg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1030,
+          "n": 1045,
           "text": "gg knapp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1031,
+          "n": 1046,
           "text": "gg wp all"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 1032,
+          "n": 1047,
           "text": "gg oder so"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 1033,
+          "n": 1048,
           "text": "gg wp"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1034,
+          "n": 1049,
           "text": "gg, war grottig"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1035,
+          "n": 1050,
           "text": "jo gg"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1036,
+          "n": 1051,
           "text": "gg. mist"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1037,
+          "n": 1052,
           "text": "gg, easy"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1038,
+          "n": 1053,
           "text": "gg wp"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1039,
+          "n": 1054,
           "text": "ggs, hat spass gemacht"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1040,
+          "n": 1055,
           "text": "gg wp all :)"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1041,
+          "n": 1056,
           "text": "gg {other}"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1042,
+          "n": 1057,
           "text": "ggwp {other}"
         }
       ],
@@ -9782,73 +9864,73 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1045,
+          "n": 1060,
           "text": "gl"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1046,
+          "n": 1061,
           "text": "gl hf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1047,
+          "n": 1062,
           "text": "dir auch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1048,
+          "n": 1063,
           "text": "glhf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1049,
+          "n": 1064,
           "text": "danke dir auch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1050,
+          "n": 1065,
           "text": "hf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1051,
+          "n": 1066,
           "text": "gl :)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1052,
+          "n": 1067,
           "text": "du auch"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1053,
+          "n": 1068,
           "text": "brauch ich auch"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1054,
+          "n": 1069,
           "text": "brauch ich nicht lol"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1055,
+          "n": 1070,
           "text": "danke, dir auch"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1056,
+          "n": 1071,
           "text": "gl {other}"
         }
       ],
@@ -9862,169 +9944,169 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 908,
+          "n": 923,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 909,
+          "n": 924,
           "text": "nein"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 910,
+          "n": 925,
           "text": "k"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 911,
+          "n": 926,
           "text": "klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 912,
+          "n": 927,
           "text": "lol ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 913,
+          "n": 928,
           "text": "bin halt gut"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 914,
+          "n": 929,
           "text": "mach doch ne demo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 915,
+          "n": 930,
           "text": "lol nee"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 916,
+          "n": 931,
           "text": "heul doch"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 917,
+          "n": 932,
           "text": "nennt sich aim"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1174,
+          "n": 1189,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1175,
+          "n": 1190,
           "text": "nein"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1176,
+          "n": 1191,
           "text": "klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1177,
+          "n": 1192,
           "text": "lol ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1178,
+          "n": 1193,
           "text": "bin halt gut"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1179,
+          "n": 1194,
           "text": "mach ne demo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1180,
+          "n": 1195,
           "text": "lol nee"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1181,
+          "n": 1196,
           "text": "dann spec mich doch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1182,
+          "n": 1197,
           "text": "dann nimm ne demo auf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1183,
+          "n": 1198,
           "text": "nennt sich aim lol"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 1184,
+          "n": 1199,
           "text": "heul doch"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 1185,
+          "n": 1200,
           "text": "nennt sich aim"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1186,
+          "n": 1201,
           "text": "schön wärs lol"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1187,
+          "n": 1202,
           "text": "guck mal mein score"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1188,
+          "n": 1203,
           "text": "nee, nur ein guter abend"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1189,
+          "n": 1204,
           "text": "danke oder so"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1190,
+          "n": 1205,
           "text": "nein?"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1191,
+          "n": 1206,
           "text": "{other} komm schon lol"
         }
       ],
@@ -10038,199 +10120,199 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 969,
+          "n": 984,
           "text": "hi"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 970,
+          "n": 985,
           "text": "moin"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 971,
+          "n": 986,
           "text": "jo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 972,
+          "n": 987,
           "text": "hi {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 973,
+          "n": 988,
           "text": "moin {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 974,
+          "n": 989,
           "text": "re"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 975,
+          "n": 990,
           "text": "hallo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 976,
+          "n": 991,
           "text": "jo {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 977,
+          "n": 992,
           "text": "hey"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 978,
+          "n": 993,
           "text": "tach"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 979,
+          "n": 994,
           "text": "na"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 980,
+          "n": 995,
           "text": "nabend"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 981,
+          "n": 996,
           "text": "hi du"
         },
         {
           "cond": "f",
           "file": "botchat.ini",
-          "n": 982,
+          "n": 997,
           "text": "hey {other} :)"
         },
         {
           "cond": "o",
           "file": "botchat.ini",
-          "n": 983,
+          "n": 998,
           "text": "nabend"
         },
         {
           "cond": "x",
           "file": "botchat.ini",
-          "n": 984,
+          "n": 999,
           "text": "hallo freund"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 985,
+          "n": 1000,
           "text": "hi"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 986,
+          "n": 1001,
           "text": "moin"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 987,
+          "n": 1002,
           "text": "jo. die map killt mich"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 988,
+          "n": 1003,
           "text": "hi. guck nicht auf meinen score"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 989,
+          "n": 1004,
           "text": "jo {other}"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 990,
+          "n": 1005,
           "text": "na {other}"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 991,
+          "n": 1006,
           "text": "moin, bist spät dran lol"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 992,
+          "n": 1007,
           "text": "hi {other}"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 993,
+          "n": 1008,
           "text": "hallo :)"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 994,
+          "n": 1009,
           "text": "hi all, grad erst rein"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 995,
+          "n": 1010,
           "text": "hi, bin neu hier"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 996,
+          "n": 1011,
           "text": "jo {other}"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 997,
+          "n": 1012,
           "text": "ey {other}"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 998,
+          "n": 1013,
           "text": "{other} wb"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 999,
+          "n": 1014,
           "text": "ah moin {other}"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1000,
+          "n": 1015,
           "text": "na {other}, lange her"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1001,
+          "n": 1016,
           "text": "{other} schon wieder lol, hi"
         }
       ],
@@ -10244,139 +10326,139 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1506,
+          "n": 1521,
           "text": "die waren {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1507,
+          "n": 1522,
           "text": "von {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1508,
+          "n": 1523,
           "text": "die waren {place}, hast nicht gecheckt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1509,
+          "n": 1524,
           "text": "{weapon}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1510,
+          "n": 1525,
           "text": "der hatte {weapon}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1511,
+          "n": 1526,
           "text": "{weapon} von {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1512,
+          "n": 1527,
           "text": "{hs} lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1513,
+          "n": 1528,
           "text": "{hs}, da konntest nix machen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1514,
+          "n": 1529,
           "text": "der war hinter der kiste"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1515,
+          "n": 1530,
           "text": "lag"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1516,
+          "n": 1531,
           "text": "geflasht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1517,
+          "n": 1532,
           "text": "du warst geflasht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1518,
+          "n": 1533,
           "text": "der hat gecampt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1519,
+          "n": 1534,
           "text": "hinter dir"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1520,
+          "n": 1535,
           "text": "wallbang"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1521,
+          "n": 1536,
           "text": "hat dich prefired"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1522,
+          "n": 1537,
           "text": "bist voll reingepeekt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1523,
+          "n": 1538,
           "text": "glücksspray"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1524,
+          "n": 1539,
           "text": "der hat da gewartet"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1525,
+          "n": 1540,
           "text": "jo hab ich gesehen, komisch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1526,
+          "n": 1541,
           "text": "lag glaub ich"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1527,
+          "n": 1542,
           "text": "ist mir auch passiert"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1528,
+          "n": 1543,
           "text": "so gut war der nicht, hast halt verfehlt"
         }
       ],
@@ -10390,103 +10472,103 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1004,
+          "n": 1019,
           "text": "gut und dir?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1005,
+          "n": 1020,
           "text": "nicht schlecht, du?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1006,
+          "n": 1021,
           "text": "geht, bisschen laggy"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1007,
+          "n": 1022,
           "text": "müde lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1008,
+          "n": 1023,
           "text": "kann nicht klagen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1009,
+          "n": 1024,
           "text": "passt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1010,
+          "n": 1025,
           "text": "gut gut"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1011,
+          "n": 1026,
           "text": "naja"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1012,
+          "n": 1027,
           "text": "gut, selbst?"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1013,
+          "n": 1028,
           "text": "schlecht, guck mal mein score"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1014,
+          "n": 1029,
           "text": "schon besser gewesen lol"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1015,
+          "n": 1030,
           "text": "sterb dauernd"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1016,
+          "n": 1031,
           "text": "gut, läuft heut"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1017,
+          "n": 1032,
           "text": "super lol"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1018,
+          "n": 1033,
           "text": "gut danke, und dir?"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1019,
+          "n": 1034,
           "text": "gut alter, du?"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1020,
+          "n": 1035,
           "text": "wie immer lol"
         }
       ],
@@ -10500,115 +10582,115 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1206,
+          "n": 1221,
           "text": "hier auch lag"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1207,
+          "n": 1222,
           "text": "jo laggt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1208,
+          "n": 1223,
           "text": "same"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1209,
+          "n": 1224,
           "text": "bei mir kein lag"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1210,
+          "n": 1225,
           "text": "reg ist heut mies"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1211,
+          "n": 1226,
           "text": "liegt am server"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1212,
+          "n": 1227,
           "text": "hitreg ist komisch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1213,
+          "n": 1228,
           "text": "hier auch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1214,
+          "n": 1229,
           "text": "geht bei mir"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1215,
+          "n": 1230,
           "text": "jo heut ist schlimm"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1216,
+          "n": 1231,
           "text": "mein ping passt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1217,
+          "n": 1232,
           "text": "vielleicht choke"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 1218,
+          "n": 1233,
           "text": "hier laggts immer"
         },
         {
           "cond": "o",
           "file": "botchat.ini",
-          "n": 1219,
+          "n": 1234,
           "text": "ist schon die ganze woche so"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1220,
+          "n": 1235,
           "text": "jo deswegen sterb ich"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1221,
+          "n": 1236,
           "text": "unspielbar"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1222,
+          "n": 1237,
           "text": "bei mir passts lol"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1223,
+          "n": 1238,
           "text": "bin über wlan sorry"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1224,
+          "n": 1239,
           "text": "ist schon den ganzen abend so {other}"
         }
       ],
@@ -10622,31 +10704,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1302,
+          "n": 1317,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1303,
+          "n": 1318,
           "text": "haha"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1304,
+          "n": 1319,
           "text": ":)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1305,
+          "n": 1320,
           "text": ":D"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1306,
+          "n": 1321,
           "text": "ha"
         }
       ],
@@ -10723,121 +10805,121 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1329,
+          "n": 1344,
           "text": "?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1330,
+          "n": 1345,
           "text": "was"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1331,
+          "n": 1346,
           "text": "ja?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1332,
+          "n": 1347,
           "text": "jo?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1333,
+          "n": 1348,
           "text": "ich?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1334,
+          "n": 1349,
           "text": "lol was"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1335,
+          "n": 1350,
           "text": "jo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1336,
+          "n": 1351,
           "text": "was hab ich gemacht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1337,
+          "n": 1352,
           "text": "was los"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1338,
+          "n": 1353,
           "text": "hm"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1339,
+          "n": 1354,
           "text": "was gibts"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1340,
+          "n": 1355,
           "text": "bin da"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1341,
+          "n": 1356,
           "text": "was"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1342,
+          "n": 1357,
           "text": "lass mich in ruhe lol"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1343,
+          "n": 1358,
           "text": "was los"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1344,
+          "n": 1359,
           "text": "ja?"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1345,
+          "n": 1360,
           "text": "ja?"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1346,
+          "n": 1361,
           "text": "hi"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1347,
+          "n": 1362,
           "text": "was gibts {other}"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1348,
+          "n": 1363,
           "text": "was {other}"
         }
       ],
@@ -10851,43 +10933,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1484,
+          "n": 1499,
           "text": "{nextmap}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1485,
+          "n": 1500,
           "text": "{nextmap} glaub ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1486,
+          "n": 1501,
           "text": "als nächstes {nextmap}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1487,
+          "n": 1502,
           "text": "{nextmap} next"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1488,
+          "n": 1503,
           "text": "{nextmap} angeblich"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1489,
+          "n": 1504,
           "text": "{nextmap}, endlich"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1490,
+          "n": 1505,
           "text": "{nextmap} glaub ich"
         }
       ],
@@ -10901,25 +10983,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1493,
+          "n": 1508,
           "text": "kp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1494,
+          "n": 1509,
           "text": "tipp nextmap"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1495,
+          "n": 1510,
           "text": "keine ahnung"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1496,
+          "n": 1511,
           "text": "wahrscheinlich vote"
         }
       ],
@@ -10933,133 +11015,133 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1059,
+          "n": 1074,
           "text": "ty"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1060,
+          "n": 1075,
           "text": "thx"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1061,
+          "n": 1076,
           "text": "danke"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1062,
+          "n": 1077,
           "text": "lol thx"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1063,
+          "n": 1078,
           "text": "glück"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1064,
+          "n": 1079,
           "text": "ty :)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1065,
+          "n": 1080,
           "text": "war glück"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1066,
+          "n": 1081,
           "text": "glückstreffer"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1067,
+          "n": 1082,
           "text": "danke alter"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1068,
+          "n": 1083,
           "text": "merci"
         },
         {
           "cond": "u",
           "file": "botchat.ini",
-          "n": 1069,
+          "n": 1084,
           "text": "glückstreffer"
         },
         {
           "cond": "x",
           "file": "botchat.ini",
-          "n": 1070,
+          "n": 1085,
           "text": "danke"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1071,
+          "n": 1086,
           "text": "endlich mal was getroffen"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1072,
+          "n": 1087,
           "text": "wurde auch zeit lol"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1073,
+          "n": 1088,
           "text": "thx, der erste die ganze map"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1074,
+          "n": 1089,
           "text": "ty ty"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1075,
+          "n": 1090,
           "text": "war easy"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1076,
+          "n": 1091,
           "text": "läuft heut"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1077,
+          "n": 1092,
           "text": "danke"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1078,
+          "n": 1093,
           "text": "ty :)"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1079,
+          "n": 1094,
           "text": "thx {other}"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1080,
+          "n": 1095,
           "text": "lol ty"
         }
       ],
@@ -11073,169 +11155,169 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1120,
+          "n": 1135,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1121,
+          "n": 1136,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1122,
+          "n": 1137,
           "text": "cool"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1123,
+          "n": 1138,
           "text": "klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1124,
+          "n": 1139,
           "text": "sagt der richtige"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1125,
+          "n": 1140,
           "text": "komm runter"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1126,
+          "n": 1141,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1127,
+          "n": 1142,
           "text": "lol ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1128,
+          "n": 1143,
           "text": "guck mal auf den score"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1129,
+          "n": 1144,
           "text": "und?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1130,
+          "n": 1145,
           "text": "chill mal lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1131,
+          "n": 1146,
           "text": "ist nur ein spiel alter"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 1132,
+          "n": 1147,
           "text": "heul doch"
         },
         {
           "cond": "s rude=1",
           "file": "botchat.ini",
-          "n": 1133,
+          "n": 1148,
           "text": "halts maul"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 1134,
+          "n": 1149,
           "text": "guck auf den score"
         },
         {
           "cond": "c",
           "file": "botchat.ini",
-          "n": 1135,
+          "n": 1150,
           "text": "lol chill"
         },
         {
           "cond": "u",
           "file": "botchat.ini",
-          "n": 1136,
+          "n": 1151,
           "text": "ich weiss"
         },
         {
           "cond": "f",
           "file": "botchat.ini",
-          "n": 1137,
+          "n": 1152,
           "text": "sei nett lol"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1138,
+          "n": 1153,
           "text": "ich weiss, lass mich"
         },
         {
           "cond": "- rude=1",
           "file": "botchat.ini",
-          "n": 1139,
+          "n": 1154,
           "text": "fresse"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1140,
+          "n": 1155,
           "text": "ja ja"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1141,
+          "n": 1156,
           "text": "guck mal auf den score lol"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1142,
+          "n": 1157,
           "text": "wer ist nochmal top frag"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1143,
+          "n": 1158,
           "text": "lol ok"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1144,
+          "n": 1159,
           "text": "sorry, lern noch"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1145,
+          "n": 1160,
           "text": "kenn die map noch nicht"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1146,
+          "n": 1161,
           "text": "lol {other} komm schon"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1147,
+          "n": 1162,
           "text": "{other}, hatten wir doch schon"
         }
       ],
@@ -11249,55 +11331,55 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1282,
+          "n": 1297,
           "text": "np"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1283,
+          "n": 1298,
           "text": "np :)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1284,
+          "n": 1299,
           "text": "gern"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1285,
+          "n": 1300,
           "text": "klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1286,
+          "n": 1301,
           "text": "np alter"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1287,
+          "n": 1302,
           "text": "jederzeit"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1288,
+          "n": 1303,
           "text": "jo"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1289,
+          "n": 1304,
           "text": "np np"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1290,
+          "n": 1305,
           "text": "np {other}"
         }
       ],
@@ -11385,85 +11467,85 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1083,
+          "n": 1098,
           "text": "ty"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1084,
+          "n": 1099,
           "text": "knapp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1085,
+          "n": 1100,
           "text": "fast"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1086,
+          "n": 1101,
           "text": "nächstes mal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1087,
+          "n": 1102,
           "text": "jo nt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1088,
+          "n": 1103,
           "text": "mist"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1089,
+          "n": 1104,
           "text": "so knapp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1090,
+          "n": 1105,
           "text": "hatte ihn"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1091,
+          "n": 1106,
           "text": "der hatte noch 1 hp"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1092,
+          "n": 1107,
           "text": "egal"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1093,
+          "n": 1108,
           "text": "mist"
         },
         {
           "cond": "- rude=1",
           "file": "botchat.ini",
-          "n": 1094,
+          "n": 1109,
           "text": "nt am arsch, alles verkackt"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1095,
+          "n": 1110,
           "text": "nächstes mal"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1096,
+          "n": 1111,
           "text": "danke"
         }
       ],
@@ -11539,151 +11621,151 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1242,
+          "n": 1257,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1243,
+          "n": 1258,
           "text": "k"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1244,
+          "n": 1259,
           "text": "komme"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1245,
+          "n": 1260,
           "text": "ok komme"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1246,
+          "n": 1261,
           "text": "direkt hinter dir"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1247,
+          "n": 1262,
           "text": "go"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1248,
+          "n": 1263,
           "text": "bin unterwegs"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1249,
+          "n": 1264,
           "text": "klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1250,
+          "n": 1265,
           "text": "kk"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1251,
+          "n": 1266,
           "text": "bin dabei"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1252,
+          "n": 1267,
           "text": "nö"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1253,
+          "n": 1268,
           "text": "wart auf mich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1254,
+          "n": 1269,
           "text": "nee lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1255,
+          "n": 1270,
           "text": "ok go go"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1256,
+          "n": 1271,
           "text": "ok komme b"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1257,
+          "n": 1272,
           "text": "folge dir"
         },
         {
           "cond": "t",
           "file": "botchat.ini",
-          "n": 1258,
+          "n": 1273,
           "text": "ok los"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 1259,
+          "n": 1274,
           "text": "nö"
         },
         {
           "cond": "u",
           "file": "botchat.ini",
-          "n": 1260,
+          "n": 1275,
           "text": "ich versuchs"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1261,
+          "n": 1276,
           "text": "sterb eh wieder"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1262,
+          "n": 1277,
           "text": "meinetwegen"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1263,
+          "n": 1278,
           "text": "jo los"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1264,
+          "n": 1279,
           "text": "ok mir nach"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1265,
+          "n": 1280,
           "text": "ok"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1266,
+          "n": 1281,
           "text": "ok {other}, go"
         }
       ],
@@ -11697,55 +11779,55 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 897,
+          "n": 912,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 898,
+          "n": 913,
           "text": "k"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 899,
+          "n": 914,
           "text": "jo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 900,
+          "n": 915,
           "text": "kk"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 901,
+          "n": 916,
           "text": "komme"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 902,
+          "n": 917,
           "text": "nö"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 903,
+          "n": 918,
           "text": "go"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 904,
+          "n": 919,
           "text": "ok"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 905,
+          "n": 920,
           "text": "nein"
         }
       ],
@@ -11759,49 +11841,49 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1319,
+          "n": 1334,
           "text": "?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1320,
+          "n": 1335,
           "text": "kp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1321,
+          "n": 1336,
           "text": "keine ahnung"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1322,
+          "n": 1337,
           "text": "vielleicht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1323,
+          "n": 1338,
           "text": "weiss nicht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1324,
+          "n": 1339,
           "text": "gute frage"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1325,
+          "n": 1340,
           "text": "frag den admin"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1326,
+          "n": 1341,
           "text": "kein plan"
         }
       ],
@@ -11815,55 +11897,55 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1439,
+          "n": 1454,
           "text": "{us} {them}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1440,
+          "n": 1455,
           "text": "{us} {them} für uns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1441,
+          "n": 1456,
           "text": "{us}-{them} für uns"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1442,
+          "n": 1457,
           "text": "wir führen mit {diff}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1443,
+          "n": 1458,
           "text": "plus {diff}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1444,
+          "n": 1459,
           "text": "{us} {them}, wir"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1445,
+          "n": 1460,
           "text": "{us} {them} glaub ich"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1446,
+          "n": 1461,
           "text": "{us} {them}, easy"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1447,
+          "n": 1462,
           "text": "{us} {them}, aber nicht wegen mir lol"
         }
       ],
@@ -11877,61 +11959,61 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1450,
+          "n": 1465,
           "text": "{us} {them}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1451,
+          "n": 1466,
           "text": "{them} {us} für die"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1452,
+          "n": 1467,
           "text": "wir liegen {diff} hinten"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1453,
+          "n": 1468,
           "text": "minus {diff}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1454,
+          "n": 1469,
           "text": "{us} {them} lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1455,
+          "n": 1470,
           "text": "verlieren {us} {them}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1456,
+          "n": 1471,
           "text": "{us} {them}, nicht so geil"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1457,
+          "n": 1472,
           "text": "{us} {them}, übel"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1458,
+          "n": 1473,
           "text": "frag nicht"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1459,
+          "n": 1474,
           "text": "{us} {them} aber wir kommen zurück"
         }
       ],
@@ -11945,37 +12027,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1462,
+          "n": 1477,
           "text": "{us} {us}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1463,
+          "n": 1478,
           "text": "unentschieden"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1464,
+          "n": 1479,
           "text": "gleichstand {us} {us}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1465,
+          "n": 1480,
           "text": "{us} zu {us}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1466,
+          "n": 1481,
           "text": "gleich, {us} {us}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1467,
+          "n": 1482,
           "text": "knapp, jeder {us}"
         }
       ],
@@ -11989,67 +12071,67 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1269,
+          "n": 1284,
           "text": "np"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1270,
+          "n": 1285,
           "text": "passt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1271,
+          "n": 1286,
           "text": "np lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1272,
+          "n": 1287,
           "text": "alles gut"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1273,
+          "n": 1288,
           "text": "kein ding"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1274,
+          "n": 1289,
           "text": "np alter"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1275,
+          "n": 1290,
           "text": "passiert"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1276,
+          "n": 1291,
           "text": "schon ok"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1277,
+          "n": 1292,
           "text": "egal"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1278,
+          "n": 1293,
           "text": "np"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1279,
+          "n": 1294,
           "text": "lol np {other}"
         }
       ],
@@ -12137,37 +12219,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1470,
+          "n": 1485,
           "text": "{timeleft}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1471,
+          "n": 1486,
           "text": "noch {timeleft}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1472,
+          "n": 1487,
           "text": "so {timeleft}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1473,
+          "n": 1488,
           "text": "ungefähr {timeleft}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1474,
+          "n": 1489,
           "text": "{timeleft} glaub ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1475,
+          "n": 1490,
           "text": "ca {timeleft}"
         }
       ],
@@ -12181,25 +12263,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1478,
+          "n": 1493,
           "text": "kein timelimit glaub ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1479,
+          "n": 1494,
           "text": "kein timer?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1480,
+          "n": 1495,
           "text": "kp, kein timelimit"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1481,
+          "n": 1496,
           "text": "für immer lol"
         }
       ],
@@ -12213,61 +12295,61 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 885,
+          "n": 900,
           "text": "k"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 886,
+          "n": 901,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 887,
+          "n": 902,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 888,
+          "n": 903,
           "text": "glück"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 889,
+          "n": 904,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 890,
+          "n": 905,
           "text": "nächste runde"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 891,
+          "n": 906,
           "text": "ja ja"
         },
         {
           "cond": "rude=1",
           "file": "botchat.ini",
-          "n": 892,
+          "n": 907,
           "text": "halts maul"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 893,
+          "n": 908,
           "text": "klar"
         },
         {
           "cond": "c",
           "file": "botchat.ini",
-          "n": 894,
+          "n": 909,
           "text": "lol ok"
         }
       ],
@@ -12281,79 +12363,79 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1227,
+          "n": 1242,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1228,
+          "n": 1243,
           "text": "k"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1229,
+          "n": 1244,
           "text": "warte"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1230,
+          "n": 1245,
           "text": "halte"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1231,
+          "n": 1246,
           "text": "ok halte"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1232,
+          "n": 1247,
           "text": "kk"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1233,
+          "n": 1248,
           "text": "beeil dich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1234,
+          "n": 1249,
           "text": "ok aber schnell"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1235,
+          "n": 1250,
           "text": "ok, wo bist du"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1236,
+          "n": 1251,
           "text": "wart am spawn"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1237,
+          "n": 1252,
           "text": "meinetwegen"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1238,
+          "n": 1253,
           "text": "ok aber in 10 sek geh ich rein"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1239,
+          "n": 1254,
           "text": "ok"
         }
       ],
@@ -12367,43 +12449,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1293,
+          "n": 1308,
           "text": "wb"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1294,
+          "n": 1309,
           "text": "wb {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1295,
+          "n": 1310,
           "text": "wb :)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1296,
+          "n": 1311,
           "text": "willkommen zurück"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1297,
+          "n": 1312,
           "text": "wb alter"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1298,
+          "n": 1313,
           "text": "wb {other}"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1299,
+          "n": 1314,
           "text": "{other} wb"
         }
       ],
@@ -12417,31 +12499,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1499,
+          "n": 1514,
           "text": "{map}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1500,
+          "n": 1515,
           "text": "ist {map}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1501,
+          "n": 1516,
           "text": "{map} lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1502,
+          "n": 1517,
           "text": "{map}, guck aufs scoreboard"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1503,
+          "n": 1518,
           "text": "das ist {map}"
         }
       ],
@@ -12455,85 +12537,85 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1360,
+          "n": 1375,
           "text": "{place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1361,
+          "n": 1376,
           "text": "{place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1362,
+          "n": 1377,
           "text": "{place} glaub ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1363,
+          "n": 1378,
           "text": "war {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1364,
+          "n": 1379,
           "text": "die waren {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1365,
+          "n": 1380,
           "text": "zuletzt {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1366,
+          "n": 1381,
           "text": "guck {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1367,
+          "n": 1382,
           "text": "{place}, aufpassen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1368,
+          "n": 1383,
           "text": "einer {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1369,
+          "n": 1384,
           "text": "vor 10 sek {place}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1370,
+          "n": 1385,
           "text": "wahrscheinlich {place}"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1371,
+          "n": 1386,
           "text": "{place}, wie immer"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1372,
+          "n": 1387,
           "text": "{place}, low"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1373,
+          "n": 1388,
           "text": "{place} {other}"
         }
       ],
@@ -12547,73 +12629,73 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1376,
+          "n": 1391,
           "text": "keine ahnung"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1377,
+          "n": 1392,
           "text": "nicht gesehen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1378,
+          "n": 1393,
           "text": "kp, nicht gesehen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1379,
+          "n": 1394,
           "text": "b glaub ich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1380,
+          "n": 1395,
           "text": "mitte?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1381,
+          "n": 1396,
           "text": "kp, war tot"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1382,
+          "n": 1397,
           "text": "hab die nicht gesehen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1383,
+          "n": 1398,
           "text": "wahrscheinlich b"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1384,
+          "n": 1399,
           "text": "irgendwo a"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1385,
+          "n": 1400,
           "text": "kein plan"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1386,
+          "n": 1401,
           "text": "kp, war schon wieder tot"
         },
         {
           "cond": "^",
           "file": "botchat.ini",
-          "n": 1387,
+          "n": 1402,
           "text": "sorry nicht gesehen"
         }
       ],
@@ -12627,49 +12709,49 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1309,
+          "n": 1324,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1310,
+          "n": 1325,
           "text": "was"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1311,
+          "n": 1326,
           "text": "was ist passiert"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1312,
+          "n": 1327,
           "text": "lag?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1313,
+          "n": 1328,
           "text": "haha"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1314,
+          "n": 1329,
           "text": "jo wtf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1315,
+          "n": 1330,
           "text": "hab ich gesehen lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1316,
+          "n": 1331,
           "text": "passiert"
         }
       ],
@@ -13623,31 +13705,31 @@
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1921,
+          "n": 1936,
           "text": "warum warten wir jede runde"
         },
         {
           "cond": "4",
           "file": "botchat.ini",
-          "n": 1922,
+          "n": 1937,
           "text": "wir sollten mehr campen"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1923,
+          "n": 1938,
           "text": "wir haben nicht mal gelegt"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1924,
+          "n": 1939,
           "text": "teams sind unfair"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1925,
+          "n": 1940,
           "text": "admin teams bitte"
         }
       ],
@@ -13757,31 +13839,31 @@
         {
           "cond": "e",
           "file": "botchat.ini",
-          "n": 1914,
+          "n": 1929,
           "text": "jede runde go go go"
         },
         {
           "cond": "8",
           "file": "botchat.ini",
-          "n": 1915,
+          "n": 1930,
           "text": "so spielt man auf ziel"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1916,
+          "n": 1931,
           "text": "nades gewinnen spiele"
         },
         {
           "cond": "y",
           "file": "botchat.ini",
-          "n": 1917,
+          "n": 1932,
           "text": "tmp ftw"
         },
         {
           "cond": "Z",
           "file": "botchat.ini",
-          "n": 1918,
+          "n": 1933,
           "text": "ok gg"
         }
       ],
@@ -13881,49 +13963,49 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 880,
+          "n": 895,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 881,
+          "n": 896,
           "text": ":)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 882,
+          "n": 897,
           "text": "musste sein"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1942,
+          "n": 1957,
           "text": "guckt mal mein spray"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1943,
+          "n": 1958,
           "text": "spray war?"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1944,
+          "n": 1959,
           "text": "hör auf über meins zu sprayen"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1945,
+          "n": 1960,
           "text": "cooles spray"
         },
         {
           "cond": "9",
           "file": "botchat.ini",
-          "n": 1946,
+          "n": 1961,
           "text": "camper war hier"
         },
         {
@@ -14163,61 +14245,61 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1721,
+          "n": 1736,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1722,
+          "n": 1737,
           "text": "stimmt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1723,
+          "n": 1738,
           "text": "haha"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1724,
+          "n": 1739,
           "text": "fair"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1725,
+          "n": 1740,
           "text": "lol jo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1726,
+          "n": 1741,
           "text": "ja echt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1727,
+          "n": 1742,
           "text": "same"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1728,
+          "n": 1743,
           "text": "nö"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1729,
+          "n": 1744,
           "text": "wahrscheinlich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1730,
+          "n": 1745,
           "text": "ja ja"
         }
       ],
@@ -14231,25 +14313,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1637,
+          "n": 1652,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1638,
+          "n": 1653,
           "text": "hol sie"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1639,
+          "n": 1654,
           "text": "beeil dich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1640,
+          "n": 1655,
           "text": "ist aufm radar"
         }
       ],
@@ -14263,85 +14345,85 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1531,
+          "n": 1546,
           "text": "egal alter"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1532,
+          "n": 1547,
           "text": "guck mein steam lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1533,
+          "n": 1548,
           "text": "denk was du willst"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1534,
+          "n": 1549,
           "text": "lol ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1535,
+          "n": 1550,
           "text": "ok klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1536,
+          "n": 1551,
           "text": "bots laggen nicht so"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1537,
+          "n": 1552,
           "text": "bin am laptop deswegen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1538,
+          "n": 1553,
           "text": "alter ich tipp hier"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1539,
+          "n": 1554,
           "text": "glaub was du willst"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1540,
+          "n": 1555,
           "text": "jo bin ein bot. piep"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1541,
+          "n": 1556,
           "text": "egal"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1542,
+          "n": 1557,
           "text": "als bot wär ich besser"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1543,
+          "n": 1558,
           "text": "ein bot mit dem score? danke"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1544,
+          "n": 1559,
           "text": "{other}, wir haben schon 20 maps gespielt lol"
         }
       ],
@@ -14355,31 +14437,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1581,
+          "n": 1596,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1582,
+          "n": 1597,
           "text": "klappt doch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1583,
+          "n": 1598,
           "text": "ok ich geh weg"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1584,
+          "n": 1599,
           "text": "hauptsache es klappt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1585,
+          "n": 1600,
           "text": "ist ein legit spot"
         }
       ],
@@ -14393,25 +14475,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1709,
+          "n": 1724,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1710,
+          "n": 1725,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1711,
+          "n": 1726,
           "text": "ja ja"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1712,
+          "n": 1727,
           "text": "nächstes mal"
         }
       ],
@@ -14425,43 +14507,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1572,
+          "n": 1587,
           "text": "ja ja"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1573,
+          "n": 1588,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1574,
+          "n": 1589,
           "text": "mal sehen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1575,
+          "n": 1590,
           "text": "lol ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1576,
+          "n": 1591,
           "text": "nächste runde"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1577,
+          "n": 1592,
           "text": "freu dich"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1578,
+          "n": 1593,
           "text": "klar"
         }
       ],
@@ -14475,37 +14557,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1609,
+          "n": 1624,
           "text": "jo knapp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1610,
+          "n": 1625,
           "text": "hat spass gemacht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1611,
+          "n": 1626,
           "text": "nächste map"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1612,
+          "n": 1627,
           "text": "du auch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1613,
+          "n": 1628,
           "text": "gutes spiel"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1614,
+          "n": 1629,
           "text": "jo geile map"
         }
       ],
@@ -14519,19 +14601,19 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1617,
+          "n": 1632,
           "text": "thx"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1618,
+          "n": 1633,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1619,
+          "n": 1634,
           "text": "mal sehen"
         }
       ],
@@ -14545,61 +14627,61 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1547,
+          "n": 1562,
           "text": "dann nimm ne demo auf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1548,
+          "n": 1563,
           "text": "lol ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1549,
+          "n": 1564,
           "text": "spec mich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1550,
+          "n": 1565,
           "text": "ja ja"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1551,
+          "n": 1566,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1552,
+          "n": 1567,
           "text": "spiel seit jahren alter"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1553,
+          "n": 1568,
           "text": "sag dem admin er soll gucken"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1554,
+          "n": 1569,
           "text": "nur ne gute runde"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1555,
+          "n": 1570,
           "text": "schön wärs lol"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1556,
+          "n": 1571,
           "text": "danke lol"
         }
       ],
@@ -14613,55 +14695,55 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1588,
+          "n": 1603,
           "text": "was geht"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1589,
+          "n": 1604,
           "text": "grad erst rein"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1590,
+          "n": 1605,
           "text": "bin schon ne weile da"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1591,
+          "n": 1606,
           "text": "laggy heute"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1592,
+          "n": 1607,
           "text": "schon wieder die map lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1593,
+          "n": 1608,
           "text": "wie läufts"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1594,
+          "n": 1609,
           "text": "schön dass leute da sind"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1595,
+          "n": 1610,
           "text": "lol"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1596,
+          "n": 1611,
           "text": "lange her {other}"
         }
       ],
@@ -14675,37 +14757,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1650,
+          "n": 1665,
           "text": "jo passiert"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1651,
+          "n": 1666,
           "text": "lag wahrscheinlich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1652,
+          "n": 1667,
           "text": "pech"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1653,
+          "n": 1668,
           "text": "die hatten glück"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1654,
+          "n": 1669,
           "text": "jo komisch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1655,
+          "n": 1670,
           "text": "passiert mir dauernd"
         }
       ],
@@ -14719,49 +14801,49 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1599,
+          "n": 1614,
           "text": "nice"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1600,
+          "n": 1615,
           "text": "same"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1601,
+          "n": 1616,
           "text": "cool"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1602,
+          "n": 1617,
           "text": "haha jo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1603,
+          "n": 1618,
           "text": "freut mich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1604,
+          "n": 1619,
           "text": "gut gut"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1605,
+          "n": 1620,
           "text": "chill grad"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1606,
+          "n": 1621,
           "text": "könnte schlimmer sein"
         }
       ],
@@ -14775,31 +14857,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1665,
+          "n": 1680,
           "text": "np"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1666,
+          "n": 1681,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1667,
+          "n": 1682,
           "text": "weiter so"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1668,
+          "n": 1683,
           "text": "reiß es raus"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1669,
+          "n": 1684,
           "text": ":)"
         }
       ],
@@ -14813,31 +14895,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1702,
+          "n": 1717,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1703,
+          "n": 1718,
           "text": "sry"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1704,
+          "n": 1719,
           "text": "musste sein"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1705,
+          "n": 1720,
           "text": "ja ja"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1706,
+          "n": 1721,
           "text": "lol gg"
         }
       ],
@@ -14851,37 +14933,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1622,
+          "n": 1637,
           "text": "jo ist übel"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1623,
+          "n": 1638,
           "text": "ist schon den ganzen abend so"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1624,
+          "n": 1639,
           "text": "liegt vielleicht am server"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1625,
+          "n": 1640,
           "text": "hab 80 ping also kp"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1626,
+          "n": 1641,
           "text": "meine reg passt aber"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1627,
+          "n": 1642,
           "text": "vielleicht mal neu starten"
         }
       ],
@@ -14895,25 +14977,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1691,
+          "n": 1706,
           "text": "lol ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1692,
+          "n": 1707,
           "text": "was willst du"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1693,
+          "n": 1708,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1694,
+          "n": 1709,
           "text": "lol was"
         }
       ],
@@ -14927,25 +15009,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1715,
+          "n": 1730,
           "text": "ernsthaft hör auf"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1716,
+          "n": 1731,
           "text": "lol ok du bist gut"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1717,
+          "n": 1732,
           "text": "lass mich in ruhe"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1718,
+          "n": 1733,
           "text": "ok du rockst grad"
         }
       ],
@@ -14959,31 +15041,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1658,
+          "n": 1673,
           "text": "lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1659,
+          "n": 1674,
           "text": "war glück"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1660,
+          "n": 1675,
           "text": "jo der war gut"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1661,
+          "n": 1676,
           "text": ":)"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1662,
+          "n": 1677,
           "text": "ty ty"
         }
       ],
@@ -14997,67 +15079,67 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1559,
+          "n": 1574,
           "text": "ok alter"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1560,
+          "n": 1575,
           "text": "egal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1561,
+          "n": 1576,
           "text": "chill"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1562,
+          "n": 1577,
           "text": "ist nur ein spiel lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1563,
+          "n": 1578,
           "text": "lol angepisst?"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1564,
+          "n": 1579,
           "text": "dann spiel doch"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1565,
+          "n": 1580,
           "text": "klar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1566,
+          "n": 1581,
           "text": "ok kumpel"
         },
         {
           "cond": "-",
           "file": "botchat.ini",
-          "n": 1567,
+          "n": 1582,
           "text": "lass gut sein"
         },
         {
           "cond": "+",
           "file": "botchat.ini",
-          "n": 1568,
+          "n": 1583,
           "text": "scoreboard"
         },
         {
           "cond": "=",
           "file": "botchat.ini",
-          "n": 1569,
+          "n": 1584,
           "text": "lol {other}"
         }
       ],
@@ -15071,19 +15153,19 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1697,
+          "n": 1712,
           "text": "jo"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1698,
+          "n": 1713,
           "text": "nächstes mal"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1699,
+          "n": 1714,
           "text": "mist"
         }
       ],
@@ -15097,37 +15179,37 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1672,
+          "n": 1687,
           "text": "komme"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1673,
+          "n": 1688,
           "text": "wart auf mich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1674,
+          "n": 1689,
           "text": "ok go"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1675,
+          "n": 1690,
           "text": "bin hinter dir"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1676,
+          "n": 1691,
           "text": "wo bist du"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1677,
+          "n": 1692,
           "text": "ok ok"
         }
       ],
@@ -15141,31 +15223,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1643,
+          "n": 1658,
           "text": "wir können noch gewinnen"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1644,
+          "n": 1659,
           "text": "jo ist übel"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1645,
+          "n": 1660,
           "text": "zeit fürs comeback"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1646,
+          "n": 1661,
           "text": "ist noch lang"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1647,
+          "n": 1662,
           "text": "jo läuft ganz ok"
         }
       ],
@@ -15179,19 +15261,19 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1686,
+          "n": 1701,
           "text": "passt schon"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1687,
+          "n": 1702,
           "text": "echt np"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1688,
+          "n": 1703,
           "text": "lol kein ding"
         }
       ],
@@ -15205,25 +15287,25 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1680,
+          "n": 1695,
           "text": "ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1681,
+          "n": 1696,
           "text": "wie lang"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1682,
+          "n": 1697,
           "text": "beeil dich"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1683,
+          "n": 1698,
           "text": "ok bereit?"
         }
       ],
@@ -15237,31 +15319,31 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1630,
+          "n": 1645,
           "text": "kp jetzt"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1631,
+          "n": 1646,
           "text": "war grad noch da"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1632,
+          "n": 1647,
           "text": "wahrscheinlich rotiert"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1633,
+          "n": 1648,
           "text": "guck aufs radar"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 1634,
+          "n": 1649,
           "text": "keine ahnung jetzt"
         }
       ],
@@ -15359,13 +15441,13 @@
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1954,
+          "n": 1969,
           "text": "sry nade"
         },
         {
           "cond": "g",
           "file": "botchat.ini",
-          "n": 1955,
+          "n": 1970,
           "text": "sorry meine nade"
         }
       ],
@@ -15469,19 +15551,19 @@
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1949,
+          "n": 1964,
           "text": "hör auf zu tk'n"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1950,
+          "n": 1965,
           "text": "tker, admin kick den"
         },
         {
           "cond": "K",
           "file": "botchat.ini",
-          "n": 1951,
+          "n": 1966,
           "text": "ff ist an, pass auf"
         }
       ],
@@ -15883,43 +15965,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 865,
+          "n": 880,
           "text": "nein"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 866,
+          "n": 881,
           "text": "f2"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 867,
+          "n": 882,
           "text": "der ist ok"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 868,
+          "n": 883,
           "text": "nee lol"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 869,
+          "n": 884,
           "text": "warum"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 870,
+          "n": 885,
           "text": "lasst ihn"
         },
         {
           "cond": "c",
           "file": "botchat.ini",
-          "n": 871,
+          "n": 886,
           "text": "chillt mal"
         },
         {
@@ -15987,43 +16069,43 @@
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 856,
+          "n": 871,
           "text": "ja"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 857,
+          "n": 872,
           "text": "f1"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 858,
+          "n": 873,
           "text": "kick"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 859,
+          "n": 874,
           "text": "bye {other}"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 860,
+          "n": 875,
           "text": "gevotet"
         },
         {
           "cond": "*",
           "file": "botchat.ini",
-          "n": 861,
+          "n": 876,
           "text": "f1 lol"
         },
         {
           "cond": "s",
           "file": "botchat.ini",
-          "n": 862,
+          "n": 877,
           "text": "endlich"
         },
         {

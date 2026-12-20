@@ -242,7 +242,8 @@ public addLevel(id, Float:Exp){
 	}
 }
 public Float:needXpClass(lvl){
-	return float(lvl * 45);
+	// (Loner-Strike: never 0 - a class open at level 0 divided by it in every XP readout, nan%)
+	return float(max(lvl, 1) * 45);
 }
 public addLevelClass(id, Float:Exp){
 		

@@ -2344,6 +2344,14 @@ bool:clips_of(kind)
 }
 
 // What this bot plays at the server's settings now (SK_NONE: it isn't a spammer here)
+// The settings still let a clip of this kind play: bot voice and mic spam on, and its kind's switch
+bool:spam_kind_allowed(kind)
+{
+	if (!get_pcvar_num(g_pOn) || (g_pVoice && !get_pcvar_num(g_pVoice)) || !spam_on())
+		return false
+	return kind == SK_MUSIC ? get_pcvar_num(g_pSpamMusic) != 0 : kind == SK_SOUND ? get_pcvar_num(g_pSpamSounds) != 0 : false
+}
+
 spam_kind(id)
 {
 	if (!g_Spam[id] || !get_pcvar_num(g_pOn) || (g_pVoice && !get_pcvar_num(g_pVoice)))
@@ -2493,12 +2501,19 @@ spam_tick(Float:now)
 		g_WaitNext = now + 15.0
 	for (new i = 1; i <= MaxClients; i++)
 	{
+		// (mic spam, or this clip's kind, turned off: the clip playing stops now, not up to a minute later)
+		if (g_SpamOn[i] && g_File[i] && !spam_kind_allowed(g_SpamKindNow[i]))
+		{
+			g_SpreeLeft[i] = 0
+			stop(i)
+		}
 		if (!g_Spam[i] || !is_user_connected(i))
 			continue
-		// a sound spammer's run: the clip again, when the channel lets it (dropped after a while)
+		// a sound spammer's run: the clip again, when the channel lets it (dropped after a while, and at once when
+		// mic spam or its sounds were turned off, or this bot is no longer a sound spammer at the setting now)
 		if (g_SpreeLeft[i] > 0 && !g_File[i] && now >= g_SpreeAt[i])
 		{
-			if (now - g_SpreeAt[i] > 6.0 || now < g_SpamQuiet[i])
+			if (now - g_SpreeAt[i] > 6.0 || now < g_SpamQuiet[i] || spam_kind(i) != SK_SOUND)
 				spree_end(i, now)
 			else if (!g_QN && channel_free(now) && listeners(i) > 0)
 			{
@@ -3072,6 +3087,30 @@ public cmd_selftest()
 	st_check(spam_member(true, -1, 100, 400) && !spam_member(true, -1, 400, 400), "by personality: its roll against the threshold")
 	// songs or sounds off
 	st_check(spam_kind_pick(SK_MUSIC, false, true) == SK_SOUND && spam_kind_pick(SK_SOUND, true, false) == SK_MUSIC && spam_kind_pick(SK_MUSIC, false, false) == SK_NONE && spam_kind_pick(SK_SOUND, true, true) == SK_SOUND, "music or sounds off: the other kind, or none")
+	// turned off while a clip plays or a sound run has repeats left (PL-5): neither may go on
+	{
+		new on = get_pcvar_num(g_pOn), sp = get_pcvar_num(g_pSpam), mu = get_pcvar_num(g_pSpamMusic), so = get_pcvar_num(g_pSpamSounds)
+		new vo = g_pVoice ? get_pcvar_num(g_pVoice) : 1
+		set_pcvar_num(g_pOn, 1)
+		set_pcvar_num(g_pSpam, 1)
+		set_pcvar_num(g_pSpamMusic, 1)
+		set_pcvar_num(g_pSpamSounds, 1)
+		new bool:both = spam_kind_allowed(SK_MUSIC) && spam_kind_allowed(SK_SOUND)
+		set_pcvar_num(g_pSpamSounds, 0)
+		new bool:nosounds = spam_kind_allowed(SK_MUSIC) && !spam_kind_allowed(SK_SOUND)
+		set_pcvar_num(g_pSpamSounds, 1)
+		set_pcvar_num(g_pSpam, 0)
+		new bool:off = !spam_kind_allowed(SK_MUSIC) && !spam_kind_allowed(SK_SOUND)
+		set_pcvar_num(g_pSpam, 1)
+		set_pcvar_num(g_pOn, 0)
+		new bool:voiceoff = !spam_kind_allowed(SK_SOUND)
+		set_pcvar_num(g_pOn, on)
+		set_pcvar_num(g_pSpam, sp)
+		set_pcvar_num(g_pSpamMusic, mu)
+		set_pcvar_num(g_pSpamSounds, so)
+		// (sv_voiceenable 0 on this server: nothing plays at all)
+		st_check((vo ? both && nosounds : !both) && off && voiceoff && !spam_kind_allowed(SK_NONE), "mic spam, its sounds or bot voice turned off: a clip playing and a sound run's repeats stop")
+	}
 	// a Career match's live rounds
 	st_check(spam_allowed(false, false) && spam_allowed(true, true) && !spam_allowed(true, false), "Career live rounds: only a bot whose personality fits")
 	// the scoreboard's mute

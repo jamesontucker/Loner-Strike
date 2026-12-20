@@ -11170,7 +11170,9 @@ new g_fwPerk, g_fwDown, g_fwRevive, g_fwBledOut, g_fwUpgraded, g_fwBox, g_fwPick
 
 /* turrets: friendly creatures (the fork's friendly=1) a player places from a kit; bots by W2's offer */
 #define MAX_TUR 16
-new g_turPrice, Float:g_turLife = 150.0, g_turPer = 1, g_turType[24] = "turret", g_turHealth, bool:g_turBots = true;
+/* g_turOn: turrets on (bots offered one, the offer hint); g_turPrice what one costs, 0 free (ls_turret_config).
+   ls_turret_setup's price 0 is off, as 1.0 documents it */
+new bool:g_turOn, g_turPrice, Float:g_turLife = 150.0, g_turPer = 1, g_turType[24] = "turret", g_turHealth, bool:g_turBots = true;
 new g_turKits[33];
 new g_turEnt[MAX_TUR], g_turOwner[MAX_TUR], Float:g_turUntil[MAX_TUR];
 new Float:g_turOfferOrg[33][3];
@@ -11282,6 +11284,7 @@ stock up_natives()
 	register_native("ls_wave_cap_now", "n_wave_cap_now");
 	register_native("ls_wave_creatures_ok", "n_wave_creatures_ok");
 	register_native("ls_turret_setup", "n_turret_setup");
+	register_native("ls_turret_config", "n_turret_config");
 	register_native("ls_turret_give", "n_turret_give");
 	register_native("ls_turret_kits", "n_turret_kits");
 	register_native("ls_turret_place", "n_turret_place");
@@ -12289,7 +12292,7 @@ public up_prethink(id)
 			turret_place(id, false);
 			return FMRES_IGNORED;
 		}
-		if (bot && g_turOffered[id] && g_turPrice > 0 && cs_get_user_money(id) >= g_turPrice
+		if (bot && g_turOffered[id] && g_turOn && cs_get_user_money(id) >= g_turPrice
 			&& get_distance_f(g_porg[id], g_turOfferOrg[id]) < 450.0 && turret_count(id) < g_turPer)
 		{
 			g_upUseNext[id] = now + 1.0;
@@ -13040,7 +13043,7 @@ stock up_offers(p)
 	   they still hardly used: lstand2-120 put it back) */
 	new w = gun_of(p);
 	new bool:benchFirst = g_nperks[p] >= 2 && g_wave >= 6 && w && wpn_level(w) == 1 && count_comps(K_BENCH) > 0;
-	if (!perksFirst && g_turPrice > 0 && g_turBots && turret_count(p) < g_turPer)
+	if (!perksFirst && g_turOn && g_turBots && turret_count(p) < g_turPer)
 	{
 		/* where: a gate (barricade), a different one per bot */
 		new gates[16], ng = 0;
@@ -13202,7 +13205,7 @@ stock up_tick(bool:sec)
 	for (new p = 1; p <= MaxClients; p++)
 		if (g_turKits[p] > 0 && g_alive[p] && !g_bot[p])
 			hud_add(p, false, "%L", p, "CP_TURRET_KIT_PRESS_USE");
-	if (!any && g_turPrice <= 0)
+	if (!any && !g_turOn)
 		return;
 	if (!any)
 	{
@@ -15275,14 +15278,31 @@ public bool:n_wave_creatures_ok(plugin, params)
 public n_turret_setup(plugin, params)
 {
 	g_turPrice = max(get_param(1), 0);
-	g_turLife = get_param_f(2);
-	g_turPer = max(get_param(3), 1);
-	get_string(4, g_turType, charsmax(g_turType));
+	g_turOn = g_turPrice > 0;
+	turret_setup_rest(2);
+	return 1;
+}
+
+/* ls_turret_config(bool:on, price, Float:life, per_player, const type[], health, bool:bots): on/off apart from the
+   price, so 0 is free (Last Stand's armory: a turret at price 0 was free for people and off for the bots, PL-8) */
+public n_turret_config(plugin, params)
+{
+	g_turOn = get_param(1) != 0;
+	g_turPrice = max(get_param(2), 0);
+	turret_setup_rest(3);
+	return 1;
+}
+
+/* the rest of the setup natives' params, from param `at`: life, per_player, type, health, bots */
+turret_setup_rest(at)
+{
+	g_turLife = get_param_f(at);
+	g_turPer = max(get_param(at + 1), 1);
+	get_string(at + 2, g_turType, charsmax(g_turType));
 	if (!g_turType[0])
 		copy(g_turType, charsmax(g_turType), "turret");
-	g_turHealth = get_param(5);
-	g_turBots = get_param(6) != 0;
-	return 1;
+	g_turHealth = get_param(at + 3);
+	g_turBots = get_param(at + 4) != 0;
 }
 
 public n_turret_give(plugin, params)

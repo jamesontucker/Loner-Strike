@@ -473,7 +473,8 @@ public round_setup()
 	find_shop();
 	find_upgrades();
 	/* turrets: from the armory (a kit), bots by the brain's offer */
-	ls_turret_setup(turrets_ok() && g_shopOn[SH_TURRET] ? g_shopPrice[SH_TURRET] : 0, 150.0, 1, "turret", 0, true);
+	/* (the armory's ON column turns them on, for the bots too; its PRICE 0 is a free turret, not off) */
+	ls_turret_config(turrets_ok() && g_shopOn[SH_TURRET], g_shopPrice[SH_TURRET], 150.0, 1, "turret", 0, true);
 	round_clock(floatround(get_pcvar_float(g_cPrepare)));
 	toast(0, 5.0, false, "LST_LAST_STAND_HOLD_THE", get_pcvar_num(g_cPrepare));
 	bots_to_shop(get_pcvar_num(g_cPrepare));

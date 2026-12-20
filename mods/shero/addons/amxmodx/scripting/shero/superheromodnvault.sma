@@ -406,6 +406,9 @@ new bool:gAutoBalance
 new bool:gLongTermXP = true
 // (Loner-Strike: which XP table readINI loaded, -1 none yet; see cvarCheck)
 new gLoadedLongTerm = -1
+// (Loner-Strike: the table readINI last tried, loaded or not: a missing or broken one is tried again only when
+// sh_savexp changes, not every round - cvarCheck runs at each round start, and logged the same error each time)
+new gTriedLongTerm = -1
 new bool:gObjectiveXP = true
 new gCMDProj = 0
 
@@ -1046,11 +1049,13 @@ public cvarCheck()
 	// (Loner-Strike: plugin_cfg runs readINI before this first reads sh_savexp, and the config's value
 	// lands later still, so the short-term table (XPLEVELS/XPGIVEN) was never loaded with sh_savexp 0.
 	// The table for the setting as it is now: loaded again when it differs from the one in use.)
-	if ( gLoadedLongTerm != -1 && gLoadedLongTerm != _:gLongTermXP ) {
+	if ( gLoadedLongTerm != -1 && gLoadedLongTerm != _:gLongTermXP && gTriedLongTerm != _:gLongTermXP ) {
 		readINI()
 		for ( new id = 1; id <= MaxClients; id++ )
 			if ( is_user_connected(id) ) testLevel(id)
 	}
+	// (back to the table in use: a later change tries the other one again)
+	else if ( gLoadedLongTerm == _:gLongTermXP ) gTriedLongTerm = gLoadedLongTerm
 	gMaxPowers = get_pcvar_num(sh_maxpowers)
 	gObjectiveXP = (get_pcvar_num(sh_objectivexp) <= 0) ? false : true
 	if ( !gLongTermXP ) gAutoBalance = get_pcvar_num(sh_autobalance) ? true : false
@@ -5214,6 +5219,7 @@ public plugin_end()
 //----------------------------------------------------------------------------------------------
 readINI()
 {
+	gTriedLongTerm = _:gLongTermXP
 	new levelINIFile[128]
 	formatex(levelINIFile, charsmax(levelINIFile), "%s/superhero.ini", gSHConfigDir)
 

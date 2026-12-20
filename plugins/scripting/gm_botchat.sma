@@ -8750,6 +8750,7 @@ new bool:g_Swing[33]                      // holding for someone till they swing
 new Float:g_SwingFrom[33][3], Float:g_SwingUntil[33]
 new g_DuelBot, g_DuelHuman, Float:g_DuelUntil, g_DuelFans[4], g_DuelNFans, g_DuelScore[2], Float:g_DuelHitAt[2]
 new g_EvSerial = -1                       // the brain's last event read (ls_bot_ev)
+new g_TCallSerial = -1                    // the brain's last T call read (ls_call_t; -1: none read yet this map)
 new bool:g_SeekSent
 new g_Seeker, g_SeekBy, Float:g_SeekUntil, Float:g_SeekGoAt, bool:g_SeekTeam
 new g_RaceBot, g_RaceHuman, Float:g_RaceTo[3], Float:g_RaceUntil
@@ -9112,6 +9113,7 @@ notice_topfrag()
 public task_watch()
 {
 	new Float:now = get_gametime()
+	t_calls()
 	for (new i = 1; i <= MaxClients; i++)
 	{
 		if (!is_user_alive(i))
@@ -17354,6 +17356,52 @@ duel_hit(who)
 }
 
 // The brain's events, each new one once: ls_bot_ev = "<serial> <what> ..."
+// The brain's calls for the Ts (ls_call_t "<serial> <caller>|<call>|<place>", brain r12 ls-120bombstall): with the
+// bomb on someone who never moved (an afk person) or dropped, the Ts take a site and call him over - "plant" - and
+// when he still doesn't come, go for the kills - "hunt". The bot who called says so in team chat ([call_plant],
+// [call_hunt]); the rest of the calls (a Career caller's "rotate") are gm_scrim's. The first value seen on a map is
+// the last map's
+t_calls()
+{
+	static p
+	if (!p)
+		p = get_cvar_pointer("ls_call_t")
+	if (!p)
+		return
+	new v[96], serial[12], rest[84]
+	get_pcvar_string(p, v, charsmax(v))
+	strtok2(v, serial, charsmax(serial), rest, charsmax(rest), ' ', TRIM_FULL)
+	new n = serial[0] ? str_to_num(serial) : 0
+	if (n == g_TCallSerial)
+		return
+	new bool:first = g_TCallSerial < 0
+	g_TCallSerial = n
+	if (first || !serial[0])
+		return
+	new who[32], call[16], at[40]
+	strtok2(rest, who, charsmax(who), rest, charsmax(rest), '|')
+	strtok2(rest, call, charsmax(call), at, charsmax(at), '|')
+	new bool:plant = bool:equal(call, "plant")
+	if (!plant && !equal(call, "hunt"))
+		return
+	new bot = 0, name[32]
+	for (new i = 1; i <= MaxClients && !bot; i++)
+	{
+		if (!is_user_alive(i) || !is_user_bot(i) || get_user_team(i) != 1)
+			continue
+		get_user_name(i, name, charsmax(name))
+		if (equal(name, who))
+			bot = i
+	}
+	if (!bot)
+		return
+	// (plant: said to the one with the bomb, where the bot holds; hunt: to the team)
+	new carrier = plant ? bomb_carrier(1) : 0
+	place_of(bot, g_CtxPlace, charsmax(g_CtxPlace))
+	want(bot, plant ? "call_plant" : "call_hunt", carrier, 1.0, random_float(0.4, 1.2), 0, true)
+	g_CtxPlace[0] = 0
+}
+
 public task_events()
 {
 	new ev[96], serial[12], what[16], rest[80]

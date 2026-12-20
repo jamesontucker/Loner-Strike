@@ -332,17 +332,13 @@ public tactics_said(id, const said[])
 		// (a suggestion still waiting for a dead caller is over: this call is the side's now)
 		g_PendId[team] = 0
 		client_print(id, print_chat, "%L", id, equal(res, "next") ? "TAC_NEXT" : "TAC_RUNNING", text)
-		// (over the caller's head: it wins, and he remembers)
-		if (caller)
+		// (over the caller's head: it wins, and he remembers; over a dead caller's too, and he still answers -
+		// caller_says puts a dead caller's answer in a living person's own chat, N-06)
+		new boss = caller ? caller : career_caller_down(id, team)
+		if (boss)
 		{
 			g_Overruled++
-			caller_says(caller, id, team, "fine. your call")
-			career_count()
-		}
-		// (a call over a dead caller's head counts as an overrule too)
-		else if (career_caller_down(id, team))
-		{
-			g_Overruled++
+			caller_says(boss, id, team, "fine. your call")
 			career_count()
 		}
 		return 1
@@ -420,7 +416,9 @@ watch_side(id)
 	return callfunc_end()
 }
 
-// The bot caller on the person's side tonight (bot_ls_caller names him), alive; 0 none
+// The bot caller on the person's side tonight (bot_ls_caller names him), alive; 0 none. A dead one is
+// career_caller_down's: a suggestion to him waits for the next round (g_PendId, TAC_CALLER_DOWN), and an
+// overrule over his head still gets his answer (N-06)
 career_caller(id, team)
 {
 	if (!get_cvar_pointer("bot_ls_caller") || !is_user_connected(id) || is_user_bot(id))
@@ -429,11 +427,9 @@ career_caller(id, team)
 	get_cvar_string("bot_ls_caller", want, charsmax(want))
 	if (!want[0])
 		return 0
-	// (dead too, or between rounds: a suggestion then is for the next round, and he still answers;
-	// N-06: it was dropped without a word while he was dead)
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (!is_user_connected(p) || !is_user_bot(p) || get_user_team(p) != team)
+		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || get_user_team(p) != team)
 			continue
 		get_user_name(p, name, charsmax(name))
 		if (equali(name, want))
@@ -499,17 +495,20 @@ caller_says(caller, id, team, const text[])
 // The caller's team chat line. The game drops a line said within 0.66 s of the same player's last one (ReGameDLL
 // Host_Say, m_flLastTalk), and a caller often talks as a round starts - his spot calls, gm_botchat - which is when
 // a held suggestion's answer comes: so a line too soon waits its turn (a few tries) instead of being lost
-caller_type(caller, const line[], tries = 0)
+// (a line put off keeps the caller's userid: a bot that left in the wait, and whoever took his slot - a person
+// too - says nothing)
+caller_type(caller, const line[], tries = 0, userid = 0)
 {
-	if (!is_user_connected(caller))
+	if (!is_user_connected(caller) || !is_user_bot(caller) || (userid && get_user_userid(caller) != userid))
 		return
 	new Float:wait = get_ent_data_float(caller, "CBasePlayer", "m_flLastTalk") + 0.7 - get_gametime()
 	if (wait > 0.0 && wait < 3.0 && tries < 6)
 	{
-		new data[66]
+		new data[67]
 		data[0] = caller
 		data[1] = tries + 1
-		copy(data[2], charsmax(data) - 2, line)
+		data[2] = get_user_userid(caller)
+		copy(data[3], charsmax(data) - 3, line)
 		set_task(wait, "task_caller_type", 0, data, sizeof data)
 		return
 	}
@@ -518,7 +517,7 @@ caller_type(caller, const line[], tries = 0)
 
 public task_caller_type(const data[])
 {
-	caller_type(data[0], data[2], data[1])
+	caller_type(data[0], data[3], data[1], data[2])
 }
 
 career_count()

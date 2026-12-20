@@ -1156,6 +1156,7 @@ public task_reapply_saved()
 	formatex(path, charsmax(path), "%s/global.cfg", g_DataDir)
 	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/mode_%s.cfg", g_DataDir, g_ModeId[g_Cur])
+	strip_hidden_saved(path)
 	apply_cfg_now(path)
 	// server name and password from the panel's Friends tab
 	formatex(path, charsmax(path), "%s/friends.cfg", g_DataDir)
@@ -1565,6 +1566,7 @@ apply_all(bool:restart)
 	formatex(path, charsmax(path), "%s/global.cfg", g_DataDir)
 	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/mode_%s.cfg", g_DataDir, g_ModeId[g_Cur])
+	strip_hidden_saved(path)
 	apply_cfg_now(path)
 	for (new a = 0; a < g_AddonCount; a++)
 	{
@@ -1660,7 +1662,8 @@ load_saved()
 			if (scope == SC_GLOBAL && equali(cvar, "bot_quota"))
 				copy(g_PlayBots, charsmax(g_PlayBots), val)
 			new s = find_setting(cvar)
-			if (s != -1 && SETTINGS[s][SD_Scope] == scope)
+			// (a row this mode hides now - MODE_REPLACED - is the mode's own: strip_hidden_saved drops it)
+			if (s != -1 && SETTINGS[s][SD_Scope] == scope && !(scope == SC_MODE && replaced_here(SETTINGS[s][SD_Cvar])))
 			{
 				g_SavedHas[s] = true
 				copy(g_SavedVal[s], charsmax(g_SavedVal[]), val)
@@ -1668,6 +1671,55 @@ load_saved()
 		}
 		fclose(f)
 	}
+	saved_file(SC_MODE, path, charsmax(path))
+	strip_hidden_saved(path)
+}
+
+// A mode's saved file without the rows this mode hides (MODE_REPLACED): one saved before the row was hidden here
+// (Zombie Escape's Endless rounds up to install-r57) would still override the mode's own cfg every map - ZE's
+// mp_round_infinite "0" ended a round the moment a lone zombie fell - and the host can't see it to undo it.
+// The file is written again only when it has one; every other line stays as it was
+strip_hidden_saved(const path[])
+{
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new Array:keep = ArrayCreate(128), line[128], raw[128], cvar[32], dropped = 0
+	while (!feof(f))
+	{
+		if (!fgets(f, raw, charsmax(raw)))
+			break
+		copy(line, charsmax(line), raw)
+		trim(line)
+		if (line[0] && line[0] != '/')
+		{
+			parse(line, cvar, charsmax(cvar))
+			new s = find_setting(cvar)
+			if (s != -1 && SETTINGS[s][SD_Scope] == SC_MODE && replaced_here(SETTINGS[s][SD_Cvar]))
+			{
+				log_amx("Saved %s for mode %s dropped: the mode sets it itself (the row is hidden there)", line, g_ModeId[g_Cur])
+				dropped++
+				continue
+			}
+		}
+		if (line[0])
+			ArrayPushString(keep, line)
+	}
+	fclose(f)
+	if (dropped)
+	{
+		f = fopen(path, "wt")
+		if (f)
+		{
+			for (new i = 0, n = ArraySize(keep); i < n; i++)
+			{
+				ArrayGetString(keep, i, line, charsmax(line))
+				fprintf(f, "%s^n", line)
+			}
+			fclose(f)
+		}
+	}
+	ArrayDestroy(keep)
 }
 
 write_saved(scope)

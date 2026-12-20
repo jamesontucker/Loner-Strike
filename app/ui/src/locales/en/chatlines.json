@@ -397,6 +397,8 @@
     "defused": "The bomb's defused",
     "defuse_ninja": "A ninja defuse",
     "they_defused": "The other team defused",
+    "call_plant": "Calling the bomb carrier over to plant",
+    "call_hunt": "Giving up on the bomb: hunting",
     "low_hp": "It's low on health",
     "last_alive": "It's the last one alive",
     "nice_shot": "A teammate's nice shot",
