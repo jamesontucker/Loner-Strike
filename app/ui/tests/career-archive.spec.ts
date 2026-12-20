@@ -153,3 +153,36 @@ test("STAB-C4: a season whose file won't read doesn't block the seasons before i
   expect(f.asked).toEqual(["2004-spring", "2003-winter"]);
   expect(errors).toEqual([]);
 });
+
+test("STAB-C5: a career that gets a deleted one's id never shows that one's past seasons", async ({ page }) => {
+  // (c-20430-1's spring 2004 read; then it's deleted and a new career started the same day gets the id
+  // again, fresh_id, and plays into its own summer, all in the same app session)
+  const f = career();
+  let second = false;
+  const handle = f.handle;
+  f.handle = (path: string) => {
+    if (second && path.endsWith("/archive/2004-spring")) {
+      f.asked.push("2004-spring (new)");
+      return { key: "2004-spring", season: "spring", year: 2004, earlier: false, messages: [{ n: 7, chan: "#clan", who: "leek", key: "irc.matchWon", args: { us: 16, them: 9, vs: "Brand New Foes", map: "de_inferno" }, night: "w3" }], events: [] };
+    }
+    return handle(path);
+  };
+  // (the page's own clock, so its 20 s reload can be run on)
+  await page.clock.install();
+  const { errors } = await open(page, { section: "career", handle: f.handle });
+  await careerTab(page, "Locker room");
+  await page.locator(".career-irc-chan").filter({ hasText: /#/ }).first().click();
+  const log = page.locator(".career-irc-log");
+  await log.locator(".career-irc-earlier button").click();
+  await expect(log).toContainText("Old Rivals");
+  // the new career: the same id, started later; the page's next reload brings it
+  second = true;
+  (f.v as { career: { created: number } }).career.created += 86_000;
+  await page.clock.runFor(21_000);
+  await expect(log.locator(".career-irc-earlier button")).toHaveText("Show Spring 2004");
+  await expect(log).not.toContainText("Old Rivals");
+  await log.locator(".career-irc-earlier button").click();
+  await expect(log).toContainText("Brand New Foes");
+  await expect(log).not.toContainText("Old Rivals");
+  expect(errors).toEqual([]);
+});

@@ -17,7 +17,9 @@ const read = new Map<string, Season>();
 /** seasons whose file isn't there or doesn't read (the app said so): passed over, so the older ones
  *  still open (STAB-C4) */
 const missing = new Set<string>();
-const at = (c: { id: string }, key: string) => `${c.id}|${key}`;
+/** a career and one of its seasons: by its id and its start too, since an id comes back once its
+ *  career is deleted (fresh_id), and another career's Locker room must never show (STAB-C5) */
+const at = (c: { id: string; created?: number }, key: string) => `${c.id}|${c.created ?? 0}|${key}`;
 
 /** The season's name as the page writes it: "Fall 2005" (or "Fall 2005 and before", an older save's) */
 export function seasonName(t: T, s: { season: string; year: number; earlier?: boolean }) {
@@ -33,7 +35,7 @@ export function useEarlier(view: View) {
   const index: ArchiveLine[] = view.archive ?? [];
   const [, setTick] = useState(0);
   const [busy, setBusy] = useState(false);
-  const me = c;
+  const me = c as { id: string; created?: number };
   const got = index.map((x) => read.get(at(me, x.key))).filter((s): s is Season => !!s);
   const next = [...index].reverse().find((x) => !read.has(at(me, x.key)) && !missing.has(at(me, x.key)));
   // oldest first, each line with its season's name; a rival's words picked as they are this season
