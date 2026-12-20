@@ -13,7 +13,7 @@ import { card } from "../share/cards";
 
 const F = (k: string, v?: Vars) => tr(`friends:${k}`, v);
 
-type Share = {
+export type Share = {
   installed: boolean;
   connected: boolean;
   claim: { code: string; url: string; step: string; error: string } | null;
@@ -30,7 +30,7 @@ type Share = {
   shared_port?: number;
   ok?: boolean;
 };
-type Direct = { on: boolean; address: string | null; error: string | null; shared_address: boolean; port?: number };
+export type Direct = { on: boolean; address: string | null; error: string | null; shared_address: boolean; port?: number };
 type VLans = Partial<Record<"zerotier" | "radmin" | "hamachi", string>>;
 
 type Method = "lan" | "direct" | "playit" | "tailscale" | "zerotier" | "radmin" | "hamachi";
@@ -51,16 +51,26 @@ const METHODS: { id: Method; name: string; blurb: string; tag?: string }[] = [
 const OS: "mac" | "windows" | null = !ON_THIS_COMPUTER ? null : /Mac/.test(navigator.platform) ? "mac" : /Win/.test(navigator.platform) ? "windows" : null;
 
 /** The game friends need: the one the page is about (CZ for a Condition Zero game or server: cz-pass Z-15) */
-function useGameName() {
+export function useGameName() {
   const id = useAppInfo().data?.game?.id;
   return id ? gameTitle(id) : "Counter-Strike";
+}
+
+/** Where friends outside this network reach a game or server on `port`, as Who can join's
+ *  Direct and playit.gg steps work it out (each serves one game or server at a time): Direct's
+ *  address (or the server's own public address, host:port), else playit's while it shares this port. */
+export function outsideAddress(sh: Share | null, direct: Direct | null, port: number, publicAddress?: string | null): { address: string; how: "direct" | "playit" } | null {
+  if (direct?.on && direct.address && (direct.port ?? port) === port && !direct.shared_address) return { address: publicAddress || direct.address, how: "direct" };
+  const tunnelHere = sh?.shared_port === undefined || sh.shared_port === port;
+  if (sh && sh.method === "playit" && sh.phase === "online" && tunnelHere && sh.address) return { address: `${sh.address.ip || sh.address.host}:${sh.address.port}`, how: "playit" };
+  return null;
 }
 
 /** What the top bar says while a sharing action runs. */
 const SHARE_LABEL = ["connect", "disconnect", "cancel", "start", "stop", "server", "method"];
 
 
-function inviteText(game: string, name: string, pw: string, addr: string, intro: string[], lanTab: boolean) {
+export function inviteText(game: string, name: string, pw: string, addr: string, intro: string[], lanTab: boolean) {
   return [
     name ? F("invite.joinNamed", { game, name }) : F("invite.join", { game }),
     ...(intro.length ? ["", ...intro] : []),

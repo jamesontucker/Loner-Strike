@@ -41,6 +41,7 @@ import { englishText, tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName, shownAs } from "../gameText";
 import { ServerMemory } from "./botmemory/ServerMemory";
 import { NoGameHelp } from "./NoGameHelp";
+import { ServerStatus } from "./ServerStatus";
 
 /** A security check's reason (the backend sends English, by the item's id): the translation
  *  while it's still the English of one of its keys (rcon has two). */
@@ -1000,6 +1001,7 @@ export function ServerPage(props: {
           ) : (
           // (a tab that fails leaves the page and its bar, so the other tabs are still a click away)
           <PageBoundary key={tab}>
+          {tab === "overview" && !role && <ServerStatus s={s} data={data} answer={answer} visibility={VISIBILITY().find((v) => v.id === s.visibility)?.name ?? ""} onTab={(t) => void pick(t)} />}
           {tab === "overview" && !role && <NextSteps server={s} onTab={(t) => void pick(t)} />}
           {tab === "overview" && (s.shared && s.maxplayers === undefined ? <Skeleton rows={3} /> : <ServerDetails key={s.shared ? "loaded" : s.id} server={s} maps={maps} onChanged={onChanged} />)}
           {tab === "join" && (
