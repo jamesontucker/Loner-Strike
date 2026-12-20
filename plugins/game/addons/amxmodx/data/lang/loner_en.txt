@@ -1103,6 +1103,7 @@ DM_MENU_PREV = Previous page
 DM_MENU_NEXT = Next page
 DM_MENU_CLOSE = Close
 DM_CHOOSE_PISTOL = \yChoose your pistol
+DM_NO_GUNS_ON = None of the guns this Gun menu offers is on in the Guns table, so the gun menu falls back to Everything.
 
 RC_TAG = Race
 RC_LAP_OF = Lap %d of %d

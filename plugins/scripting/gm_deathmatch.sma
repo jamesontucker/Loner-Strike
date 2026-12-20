@@ -20,6 +20,7 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <ls_navspawns>
+#include <ls_friends>
 
 // gm_people (optional): the bot's playstyle (an AWPer keeps to the AWP)
 native people_get(id, const key[])
@@ -97,6 +98,7 @@ new g_Secondary[33] = { -1, ... }
 new bool:g_Remember[33]
 
 new g_pDelay, g_pProtect, g_pRandom, g_pGrenade, g_pGuns, g_pFreeForAll
+new bool:g_NoGunsTold, bool:g_NoGunsLogged
 new g_pArmor, g_pFlash, g_pSmoke
 new g_FwSpawn
 
@@ -474,17 +476,56 @@ public task_equip(taskid)
 	}
 }
 
+// The Gun menu (gmdm_guns) as it plays: a kind with no gun of it on in the Guns table (Snipers with the AWP and the
+// Scout off, say) is the default menu instead - Everything - and the host is told once a map. The menu was empty:
+// no primary, so no pistol menu either, knife and pistol every life with no word why (PL-9)
 guns_kind()
 {
-	return clamp(get_pcvar_num(g_pGuns), GUNS_ALL, GUNS_PISTOLS)
+	new kind = clamp(get_pcvar_num(g_pGuns), GUNS_ALL, GUNS_PISTOLS)
+	if (kind == GUNS_PISTOLS || kind_has_gun(kind))
+		return kind
+	no_guns_told()
+	return GUNS_ALL
+}
+
+bool:kind_has_gun(kind)
+{
+	for (new i = 0; i < sizeof PRIMARY; i++)
+		if (g_PrimOn[i] && (kind == GUNS_ALL || PRIMARY_KIND[i] == kind))
+			return true
+	return false
 }
 
 bool:primary_allowed(i)
 {
+	new kind = guns_kind()
+	// (every gun off in the Guns table: as if all were on, as the pistols are)
+	if (kind == GUNS_ALL && !kind_has_gun(GUNS_ALL))
+		return true
 	if (!g_PrimOn[i])
 		return false
-	new kind = guns_kind()
 	return kind == GUNS_ALL || PRIMARY_KIND[i] == kind
+}
+
+// Tells the host (the listen server's, or gm_friends_you's; on a dedicated server its admins) once a map that the
+// Gun menu fell back to Everything; logged once
+no_guns_told()
+{
+	if (g_NoGunsTold)
+		return
+	if (!g_NoGunsLogged)
+	{
+		g_NoGunsLogged = true
+		log_amx("Deathmatch: no gun the Gun menu (gmdm_guns %d) offers is on in dm_guns.ini - using Everything", get_pcvar_num(g_pGuns))
+	}
+	new you = lsf_you()
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_connected(id) || is_user_bot(id) || (you ? id != you : !(get_user_flags(id) & ADMIN_CFG)))
+			continue
+		client_print(id, print_chat, "[%L] %L", id, "DM_TAG", id, "DM_NO_GUNS_ON")
+		g_NoGunsTold = true
+	}
 }
 
 // a pistol that's on: this one, else the first one on (all of them off: as if all were on)
