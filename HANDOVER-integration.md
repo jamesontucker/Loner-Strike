@@ -29,6 +29,13 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## **Install 4 pin install-r62 1e406c756** = r61 + the 5 Windows test fixes 920d47cd2 + ux-c f6013e36b (plugins-share-io: Import under More;
+left-out-banner ignores WebKit's cut-off-fetch reports) + ux-a adb7d320a (bot-unsaved clicks a Play row; BotVoices.tsx: a voices reply without
+pack/live no longer crashes the Bots page - a real-app fix) + ux-b 9eac6a43d (hostux-scope closes its sheet by its button; 10 s action timeout).
+r61's final gates: track A all green (cargo 2535 + those 5, fixed: 5/5; ghash OK; ZE/ZP: humans out on dustwood and glacial at 320; Practice; SUGDEAD,
+nights incl. Quick-play 11 era picks, HELD - PL-1 on merged plugins - and COOPCOACH pass); track B: 5 reds fixed above, 3 harness slips rerun (r18re).
+Final delta f14r19 on r62 (g13a, ghash, gn13, fake suite, bots.config, the fixed specs in Chromium and WebKit). The practice copy's stale
+gm_tactics: sugdead.py's cleanup, fixed (restores amxx123's).
 ## **Install 4 FINAL pin install-r61 afe90aace** (everything merged): + stab-fix-career **40b559721** clean (COOP-1 Coach host's co-op, TO-1
 Timeout in round 1, STAB-C1 photos on import, HC-1/HC-2, IA-1 fund week, C2/CALL-1 can_call (a friend's player never the bot caller), C3-C8, PPL-1
 people line, CUT-1; its career:: 431/0, career specs 624, local_coop_coach_real) + MCP fixes c41345d15/afe90aace (compile/start's install_if_can and
