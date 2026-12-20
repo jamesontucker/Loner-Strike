@@ -744,7 +744,8 @@ fn start_titled(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: 
         .enumerate()
         .map(|(i, e)| setup::server_step(&e.game, &format!("copy-{i}"), title.clone().unwrap_or_else(|| format!("Copying maps to {}", e.name)), n as f64 + if e.remote.is_some() { (n as f64 / 4.0).max(2.0) } else { 0.0 }))
         .collect();
-    let server = (title.is_some() && list.len() == 1).then(|| list[0].id.clone());
+    // (with its one server, titled or not: only that server's pages show it, STAB UI-04)
+    let server = (list.len() == 1).then(|| list[0].id.clone());
     start_copy(hl, local, maps, list, steps, update, title, server, auto)
 }
 
