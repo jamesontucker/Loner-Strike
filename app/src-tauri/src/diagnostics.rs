@@ -54,7 +54,8 @@ fn log_error_to(path: &Path, place: &str, msg: &str) {
         seen.insert(key, Instant::now());
     }
     // (local time, like the game's logs: it was UTC and read 8 hours off next to them)
-    let line = format!("{} {}: {}\n", crate::sys::local_stamp(), place, mask(&msg.replace(['\r', '\n'], " ")));
+    // (a helper's last lines, joined by \u{1}, each on a line of its own)
+    let line = format!("{} {}: {}\n", crate::sys::local_stamp(), place, mask(&msg.replace(['\r', '\n'], " ")).replace('\u{1}', "\n"));
     static WRITE: Mutex<()> = Mutex::new(());
     let _w = WRITE.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(d) = path.parent() {
@@ -70,6 +71,29 @@ fn log_error_to(path: &Path, place: &str, msg: &str) {
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
         let _ = f.write_all(line.as_bytes());
     }
+}
+
+/// The helper programs' log (llama-server, ls-voice, ls-intent, ls-tts): how each ended when it ended by
+/// itself, with its exit code and last lines, masked like the error log and kept as small. One line also
+/// goes in the error log, so Copy diagnostics shows it.
+fn helpers_log_path() -> PathBuf {
+    crate::sys::app_dir().join("helpers.log")
+}
+
+/// Notes that a helper program stopped (or failed to start): `what` in one line, then its last
+/// output lines (`tail`), indented.
+pub fn log_helper(helper: &str, what: &str, tail: &[String]) {
+    if cfg!(test) {
+        return;
+    }
+    log_error(helper, what);
+    log_helper_to(&helpers_log_path(), helper, what, tail)
+}
+
+fn log_helper_to(path: &Path, helper: &str, what: &str, tail: &[String]) {
+    let lines: Vec<String> = tail.iter().map(|l| l.trim()).filter(|l| !l.is_empty()).map(|l| format!("    | {}", l.chars().take(300).collect::<String>())).collect();
+    let msg = if lines.is_empty() { what.to_string() } else { format!("{what}\u{1}{}", lines.join("\u{1}")) };
+    log_error_to(path, helper, &msg);
 }
 
 /// The last `n` lines of the error log.
@@ -222,6 +246,8 @@ pub struct Facts {
     /// the last setup job: (kind, state, error, notes, didn't compile)
     pub job: Option<(String, String, Option<String>, Vec<String>, Vec<String>)>,
     pub errors: Vec<String>,
+    /// the helper programs' log: its last lines (how llama-server, ls-voice and the others last ended)
+    pub helpers: Vec<String>,
     /// values to take out wherever they show up
     pub secrets: Vec<String>,
 }
@@ -317,6 +343,10 @@ pub fn build(f: &Facts) -> String {
     if let Some((file, lines)) = &f.amxx_errors {
         out.push(format!("Last AMX Mod X errors ({file}):"));
         out.extend(lines.iter().map(|l| format!("  {l}")));
+    }
+    if !f.helpers.is_empty() {
+        out.push("Helper programs (how they last ended):".into());
+        out.extend(f.helpers.iter().map(|l| format!("  {l}")));
     }
     out.push(format!("Recent errors ({}):", f.errors.len()));
     out.extend(f.errors.iter().map(|l| format!("  {l}")));
@@ -428,6 +458,7 @@ pub fn gather(st: &crate::server::Shared, version: String) -> Facts {
         amxx_errors,
         job,
         errors: recent_errors(&log_path(), 30),
+        helpers: recent_errors(&helpers_log_path(), 40),
         secrets,
     }
 }
@@ -534,6 +565,7 @@ mod tests {
             amxx_errors: Some(("error_20261106.log".into(), vec![format!("L 11/06/2026 - 22:10:01: [AMXX] rcon {RCON} failed")])),
             job: Some(("server".into(), "failed".into(), Some(format!("Couldn't log in with {KEY}")), vec![], vec![])),
             errors: vec![format!("20261106-101010 POST /api/share: token={PHONE} expired"), format!("20261106-101011 sync: {JOIN} rejected")],
+            helpers: vec!["20261106-101012 llama-server: AI Conversation Light stopped as it started (exit code 0xC0000005)".into()],
             secrets: vec![RCON.into(), JOIN.into(), HLTV_PW.into(), TUNNEL.into(), PHONE.into()],
         }
     }
@@ -575,6 +607,21 @@ mod tests {
         assert_eq!(lines.len(), 2, "{lines:?}");
         assert!(lines[0].contains("203.x.x.x") && !lines[0].contains("nope"), "{lines:?}");
         assert_eq!(recent_errors(&log, 1).len(), 1);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// A helper that ended by itself: one line saying how, then its last output lines (masked), each on
+    /// a line of its own
+    #[test]
+    fn helper_log_keeps_its_last_lines() {
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-diag-h").unwrap();
+        let log = dir.join("helpers.log");
+        log_helper_to(&log, "llama-server", "stopped (exit code 0xC0000005)", &["load_backend: loaded CPU backend".into(), "".into(), "listening on 203.0.113.9".into()]);
+        let lines = recent_errors(&log, 30);
+        assert_eq!(lines.len(), 3, "{lines:?}");
+        assert!(lines[0].contains("llama-server: stopped (exit code 0xC0000005)"), "{lines:?}");
+        assert_eq!(lines[1], "    | load_backend: loaded CPU backend");
+        assert!(lines[2].contains("203.x.x.x"), "{lines:?}");
         let _ = std::fs::remove_dir_all(dir);
     }
 }

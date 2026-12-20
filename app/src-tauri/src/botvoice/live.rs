@@ -178,10 +178,13 @@ const RESTARTS_MAX: usize = 3;
 /// as the processor build; one that never got ready, or kept ending, is given up on
 fn reap_ended(r: &mut Runner, stop: &mut Vec<Child>, now: Instant) {
     let Some(x) = r.run.as_mut() else { return };
-    if matches!(x.child.try_wait(), Ok(None)) {
-        return;
-    }
+    let code = match x.child.try_wait() {
+        Ok(None) => return,
+        Ok(Some(st)) => st.code(),
+        Err(_) => None,
+    };
     let (was_ready, on_card) = (x.ready, x.on_card);
+    crate::diagnostics::log_helper("ls-tts", &format!("ended by itself ({}, {}, {})", crate::smartchat::runtime::exit_text(code), if was_ready { "after it was ready" } else { "before it was ready" }, if on_card { "graphics card" } else { "processor" }), &crate::orders::log_tail(&pack::dir().join("ls-tts.log"), 20));
     // (it ended by itself: stop_child still unties it from the app)
     stop.extend(r.run.take().map(|x| x.child));
     r.runs_on = None;

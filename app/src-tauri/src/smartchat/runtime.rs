@@ -93,6 +93,47 @@ fn remove_runtime_in(d: &Path) {
     }
 }
 
+// ---- the Visual C++ runtime --------------------------------------------------------------
+
+/// Microsoft's Visual C++ runtime that llama.cpp's Windows builds need (they link it, not in), put next to
+/// llama-server. Without these the system's copy is used, and a PC whose copy is older than the build's
+/// compiler (Steam's redistributable left 14.28 from 2020 on many) crashes in it at once, before a line of
+/// output: 0xC0000005 in msvcp140.dll's mutex code (the build's compiler, MSVC 17.10 and later, needs 14.40
+/// or later). The app-local copies are found first (a program's own folder comes before System32).
+/// x64 Microsoft.VC143.CRT 14.44.35211 from Visual Studio 2022's redistributable folder (Redist\MSVC\
+/// 14.44.35112): Microsoft lets an app ship these files with itself (resources/windows/vcrt/README.md).
+#[cfg(windows)]
+pub(crate) const VCRT: &[(&str, &[u8])] = &[
+    ("msvcp140.dll", include_bytes!("../../resources/windows/vcrt/msvcp140.dll")),
+    ("vcruntime140.dll", include_bytes!("../../resources/windows/vcrt/vcruntime140.dll")),
+    ("vcruntime140_1.dll", include_bytes!("../../resources/windows/vcrt/vcruntime140_1.dll")),
+];
+#[cfg(not(windows))]
+pub(crate) const VCRT: &[(&str, &[u8])] = &[];
+
+/// The runtime next to the llama-server in `exe_dir`: each file written unless it's already exactly
+/// the app's copy (an older one, or one a user put there, is replaced). Err: a file couldn't be
+/// written (one in use by a running llama-server stays as it is).
+pub fn ensure_crt(exe_dir: &Path) -> Result<(), String> {
+    ensure_files(exe_dir, VCRT)
+}
+
+fn ensure_files(dir: &Path, files: &[(&str, &[u8])]) -> Result<(), String> {
+    let mut err = None;
+    for (name, bytes) in files {
+        let p = dir.join(name);
+        if std::fs::metadata(&p).is_ok_and(|m| m.len() == bytes.len() as u64) && std::fs::read(&p).ok().as_deref() == Some(*bytes) {
+            continue;
+        }
+        let tmp = dir.join(format!("{name}.part"));
+        if let Err(e) = std::fs::write(&tmp, bytes).and_then(|_| std::fs::rename(&tmp, &p)) {
+            let _ = std::fs::remove_file(&tmp);
+            err.get_or_insert(format!("{name}: {e}"));
+        }
+    }
+    err.map_or(Ok(()), Err)
+}
+
 /// Older llama.cpp builds and leftover partial downloads (this release's two builds stay: one may be
 /// running while the other comes).
 pub fn tidy_old() {
@@ -136,6 +177,10 @@ pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
     };
     let _ = std::fs::remove_dir_all(&tmp);
     let unpacked = unpacked.and_then(|_| {
+        // (the Visual C++ runtime goes in before it's renamed into place: a whole folder always has it)
+        if let Some(d) = exe_in(&part).as_deref().and_then(Path::parent) {
+            ensure_crt(d)?;
+        }
         let _ = std::fs::remove_dir_all(&dest);
         std::fs::rename(&part, &dest).map_err(|e| e.to_string())
     });
@@ -393,6 +438,12 @@ impl Server {
             .stderr(Stdio::piped());
         let (on_card, place) = placement(m, vk_build, card_ok);
         cmd.args(place);
+        // (a llama.cpp downloaded before the app put the Visual C++ runtime next to it gets it now)
+        if let Some(d) = exe.parent() {
+            if let Err(e) = ensure_crt(d) {
+                crate::hostwatch::mark(&format!("llama-server's Visual C++ runtime couldn't be put next to it ({e})"));
+            }
+        }
         let mut child = crate::sys::spawn_tied(cmd).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntStartLlamaServer", "Couldn't start llama-server ({{reason}}).").arg("reason", &e).en())?;
         let log = Arc::new(Mutex::new(VecDeque::new()));
         for pipe in [child.stdout.take().map(|p| Box::new(p) as Box<dyn Read + Send>), child.stderr.take().map(|p| Box::new(p) as Box<dyn Read + Send>)].into_iter().flatten() {
@@ -410,29 +461,26 @@ impl Server {
         Ok(Server { child, port, model: m, slots, log, on_card })
     }
 
-    /// Still running? Err(why) once it has stopped.
+    /// Still running? Err(why) once it has stopped (and how it ended goes in the helpers' log).
     pub fn alive(&mut self) -> Result<(), String> {
-        match self.child.try_wait() {
-            Ok(None) => Ok(()),
-            _ => Err(self.why()),
-        }
+        let code = match self.child.try_wait() {
+            Ok(None) => return Ok(()),
+            Ok(Some(st)) => st.code(),
+            Err(_) => None,
+        };
+        let why = self.why(code);
+        crate::diagnostics::log_helper("llama-server", &format!("{} ({}) {why}", self.model.name, exit_text(code)), &self.tail());
+        Err(why)
     }
 
-    /// A short reason from its output: the last error line, if it printed one.
-    pub fn why(&self) -> String {
-        let log = self.log.lock().unwrap_or_else(|e| e.into_inner());
-        let err = log.iter().rev().find(|l| {
-            let l = l.to_lowercase();
-            l.contains("error") || l.contains("failed") || l.contains("unknown model") || l.contains("not enough")
-        });
-        match err {
-            Some(l) => {
-                let l = l.trim();
-                let l = l.split_once(": ").map(|(_, r)| r).filter(|r| r.len() > 8).unwrap_or(l);
-                format!("llama-server stopped: {}", l.chars().take(140).collect::<String>())
-            }
-            None => "llama-server stopped unexpectedly.".into(),
-        }
+    /// Its last lines of output (at most 40).
+    pub fn tail(&self) -> Vec<String> {
+        self.log.lock().unwrap_or_else(|e| e.into_inner()).iter().cloned().collect()
+    }
+
+    /// A short reason in plain words, from how it ended (`code`) and its output.
+    pub fn why(&self, code: Option<i32>) -> String {
+        why_stopped(&self.tail(), code)
     }
 
     /// Loaded and answering.
@@ -447,6 +495,52 @@ impl Server {
 
     pub fn stop(self) {
         crate::sys::stop_child(self.child, Duration::from_secs(2));
+    }
+}
+
+/// An exit code as Windows writes it (0xC0000005), or as it is elsewhere ("no exit code": a signal).
+pub fn exit_text(code: Option<i32>) -> String {
+    match code {
+        Some(c) if cfg!(windows) && c < 0 => format!("exit code 0x{:08X}", c as u32),
+        Some(c) => format!("exit code {c}"),
+        None => "no exit code".into(),
+    }
+}
+
+/// Why llama-server stopped, in plain words: what its exit code means when it said nothing first (a
+/// crash as it started), else its last error line, else that it stopped unexpectedly. The exit code is
+/// always said, for a bug report.
+pub fn why_stopped(log: &[String], code: Option<i32>) -> String {
+    let ex = exit_text(code);
+    let said = log.iter().any(|l| !l.trim().is_empty());
+    let lower: Vec<String> = log.iter().map(|l| l.to_lowercase()).collect();
+    let no_memory = lower.iter().any(|l| l.contains("failed to allocate") || l.contains("out of memory") || l.contains("bad_alloc") || l.contains("not enough memory"));
+    match code.map(|c| c as u32) {
+        // (STATUS_ILLEGAL_INSTRUCTION: a build for a newer processor than this one)
+        Some(0xC000_001D) => return crate::i18n::Msg::new("smartchat.runtime.cpuCantRun", "llama-server stopped: this computer's processor can't run it ({{code}}). Copy the diagnostics from Settings for a bug report.").arg("code", &ex).en(),
+        // (STATUS_DLL_NOT_FOUND, STATUS_INVALID_IMAGE_FORMAT, STATUS_ENTRYPOINT_NOT_FOUND: a file of it is missing or the wrong one)
+        Some(0xC000_0135) | Some(0xC000_007B) | Some(0xC000_0139) => return crate::i18n::Msg::new("smartchat.runtime.filesMissing", "llama-server couldn't start: one of its files is missing or damaged ({{code}}). An antivirus may have removed it: remove the AI Conversation model and download it again.").arg("code", &ex).en(),
+        // (STATUS_NO_MEMORY, STATUS_COMMITMENT_LIMIT)
+        Some(0xC000_0017) | Some(0xC000_012D) => return crate::i18n::Msg::new("smartchat.runtime.outOfMemory", "llama-server ran out of memory ({{code}}). Close other programs, or pick the Light model.").arg("code", &ex).en(),
+        _ => {}
+    }
+    if no_memory {
+        return crate::i18n::Msg::new("smartchat.runtime.outOfMemory", "llama-server ran out of memory ({{code}}). Close other programs, or pick the Light model.").arg("code", &ex).en();
+    }
+    if !said && code.is_some_and(|c| c != 0) {
+        return crate::i18n::Msg::new("smartchat.runtime.crashedAtStart", "llama-server crashed as it started ({{code}}), before it wrote anything. Copy the diagnostics from Settings for a bug report.").arg("code", &ex).en();
+    }
+    let err = log.iter().rev().find(|l| {
+        let l = l.to_lowercase();
+        l.contains("error") || l.contains("failed") || l.contains("unknown model") || l.contains("not enough")
+    });
+    match err {
+        Some(l) => {
+            let l = l.trim();
+            let l = l.split_once(": ").map(|(_, r)| r).filter(|r| r.len() > 8).unwrap_or(l);
+            format!("llama-server stopped: {} ({ex})", l.chars().take(140).collect::<String>())
+        }
+        None => crate::i18n::Msg::new("smartchat.runtime.stoppedUnexpectedly", "llama-server stopped unexpectedly ({{code}}).").arg("code", &ex).en(),
     }
 }
 
@@ -465,6 +559,45 @@ pub fn warm(port: u16) {
 mod tests {
     use super::*;
     use catalog::PromptMode;
+
+    /// The Visual C++ runtime goes next to llama-server: written when missing or not exactly the app's
+    /// copy (testbench_win's System32 had 14.28 and llama-server crashed in it at once), left alone when it is
+    #[test]
+    fn crt_files_are_put_next_to_it() {
+        let d = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-vcrt").unwrap();
+        let files: &[(&str, &[u8])] = &[("msvcp140.dll", b"new runtime"), ("vcruntime140.dll", b"v")];
+        std::fs::write(d.join("msvcp140.dll"), b"old 14.28 runtime").unwrap();
+        ensure_files(&d, files).unwrap();
+        assert_eq!(std::fs::read(d.join("msvcp140.dll")).unwrap(), b"new runtime");
+        assert_eq!(std::fs::read(d.join("vcruntime140.dll")).unwrap(), b"v");
+        let t = std::fs::metadata(d.join("vcruntime140.dll")).unwrap().modified().unwrap();
+        ensure_files(&d, files).unwrap();
+        assert_eq!(std::fs::metadata(d.join("vcruntime140.dll")).unwrap().modified().unwrap(), t, "the same file isn't written again");
+        assert!(!d.join("msvcp140.dll.part").exists());
+        let _ = std::fs::remove_dir_all(&d);
+        // (the Windows app carries the three, whole)
+        #[cfg(windows)]
+        {
+            assert_eq!(VCRT.len(), 3);
+            assert!(VCRT.iter().all(|(_, b)| b.len() > 40_000 && b.starts_with(b"MZ")));
+        }
+    }
+
+    /// Why it stopped, in plain words, with the exit code always there
+    #[test]
+    fn why_it_stopped_says_it_plainly() {
+        let none: Vec<String> = vec![];
+        // the 14.28 runtime crash: nothing written, 0xC0000005
+        let w = why_stopped(&none, Some(0xC000_0005u32 as i32));
+        assert!(w.contains("crashed as it started") && w.contains("0xC0000005") == cfg!(windows), "{w}");
+        assert!(why_stopped(&none, Some(0xC000_001Du32 as i32)).contains("processor can't run it"));
+        assert!(why_stopped(&none, Some(0xC000_0135u32 as i32)).contains("missing or damaged"));
+        assert!(why_stopped(&["ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 6442450944".into()], Some(1)).contains("ran out of memory"));
+        let w = why_stopped(&["main: loading model".into(), "error: unknown model architecture: 'qwen9'".into()], Some(1));
+        assert!(w.starts_with("llama-server stopped: unknown model architecture") && w.contains("exit code 1"), "{w}");
+        let w = why_stopped(&["main: loading model".into()], None);
+        assert!(w.contains("stopped unexpectedly") && w.contains("no exit code"), "{w}");
+    }
 
     /// R-049: removing the last model takes llama.cpp and its download with it, never the models
     /// folder: another model's partial download there (Full while Light is removed) carries on

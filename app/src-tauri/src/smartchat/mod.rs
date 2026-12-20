@@ -520,10 +520,12 @@ pub fn tick(st: &Shared) {
                     gone.push(i);
                     continue;
                 }
-                if x.ready {
-                    let n = r.crashed.get(x.server.model.id).map_or(0, |(n, _, _)| *n);
-                    r.crashed.insert(x.server.model.id.into(), (n + 1, Instant::now(), true));
-                }
+                // (ready or still loading: started again after CRASH_RETRY, up to CRASH_RETRIES a game. One
+                // that stopped while loading may have met a moment short of memory as the map loaded; one
+                // that can't start at all fails the same way each time and stays failed after the last try,
+                // with the reason shown)
+                let n = r.crashed.get(x.server.model.id).map_or(0, |(n, _, _)| *n);
+                r.crashed.insert(x.server.model.id.into(), (n + 1, Instant::now(), true));
                 r.failed.insert(x.server.model.id.into(), why);
                 gone.push(i);
             } else if !x.ready {
@@ -828,7 +830,12 @@ pub(crate) fn status_for(m: &'static Model, wanted: bool) -> Value {
     with_run(|r| {
         let x = r.get(m.id);
         let (state, reason) = if let Some(why) = r.failed.get(m.id) {
-            ("failed", Some(format!("{}: {why}", m.name)))
+            // (a crash whose retry is still to come says when)
+            let retry = r.crashed.get(m.id).filter(|(n, _, pending)| *pending && *n <= CRASH_RETRIES).map(|(n, at, _)| (*n, CRASH_RETRY.saturating_sub(at.elapsed()).as_secs().max(1)));
+            let when = retry.map(|(n, secs)| {
+                crate::i18n::Msg::new("smartchat.retrySoon", "It starts again in {{secs}} s (try {{n}} of {{max}}).").arg("secs", &secs).arg("n", &n).arg("max", &CRASH_RETRIES).en()
+            });
+            ("failed", Some(format!("{}: {why}{}", m.name, when.map(|w| format!(" {w}")).unwrap_or_default())))
         } else if x.is_some_and(|x| x.ready) {
             ("ready", None)
         } else if x.is_some() {
