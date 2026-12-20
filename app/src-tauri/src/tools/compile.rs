@@ -2976,22 +2976,25 @@ mod tests {
         assert_eq!(find_wad(&names[1], folder, &roots, &in_game), Some(real(project.join("textures/extra.wad"))));
         assert_eq!(find_wad(&names[2], folder, &roots, &in_game), Some(real(game.join("halflife.wad"))));
         assert_eq!(find_wad(&names[0], None, &roots, &in_game), None, "without the project's folder it isn't found (the old bug)");
-        // through CrossOver: copied next to the map (wine can't see the project), packed into the .bsp
-        let mut l = wine();
-        let b = dir.join("Bottles/Steam/drive_c");
-        l.tools = b.join("Loner-Strike/Compiler/sdhlt-v1.3.1/tools");
-        let work = b.join("Loner-Strike/Compiler/work/regamedll");
-        let find = |n: &str| find_wad(n, folder, &roots, &in_game);
-        let w = resolve_wads(&names, &find, &l, &work.join("wads")).unwrap();
-        assert_eq!(w.missing, vec!["nowhere.wad"]);
-        assert_eq!(w.bad, vec![("gunshop.wad".to_string(), "it's empty (0 bytes)".to_string())]);
-        assert_eq!(w.paths[0], "C:\\Loner-Strike\\Compiler\\work\\regamedll\\wads\\regamedll_zedit.wad");
-        assert_eq!(w.paths[1], "C:\\Loner-Strike\\Compiler\\work\\regamedll\\wads\\extra.wad");
-        assert!(work.join("wads/regamedll_zedit.wad").is_file());
-        assert_eq!(w.include, vec!["regamedll_zedit.wad", "extra.wad"]);
-        let e = wad_errors(&w, true).unwrap();
-        assert!(e.contains("nowhere.wad") && e.contains("project folder") && e.contains("gunshop.wad (it's empty (0 bytes))"), "{e}");
-        assert!(wad_errors(&Wads::default(), true).is_none());
+        // through CrossOver (the Mac and Linux only: its bottle paths are /-paths, and Windows runs the tools itself):
+        // copied next to the map (wine can't see the project), packed into the .bsp
+        if !cfg!(windows) {
+            let mut l = wine();
+            let b = dir.join("Bottles/Steam/drive_c");
+            l.tools = b.join("Loner-Strike/Compiler/sdhlt-v1.3.1/tools");
+            let work = b.join("Loner-Strike/Compiler/work/regamedll");
+            let find = |n: &str| find_wad(n, folder, &roots, &in_game);
+            let w = resolve_wads(&names, &find, &l, &work.join("wads")).unwrap();
+            assert_eq!(w.missing, vec!["nowhere.wad"]);
+            assert_eq!(w.bad, vec![("gunshop.wad".to_string(), "it's empty (0 bytes)".to_string())]);
+            assert_eq!(w.paths[0], "C:\\Loner-Strike\\Compiler\\work\\regamedll\\wads\\regamedll_zedit.wad");
+            assert_eq!(w.paths[1], "C:\\Loner-Strike\\Compiler\\work\\regamedll\\wads\\extra.wad");
+            assert!(work.join("wads/regamedll_zedit.wad").is_file());
+            assert_eq!(w.include, vec!["regamedll_zedit.wad", "extra.wad"]);
+            let e = wad_errors(&w, true).unwrap();
+            assert!(e.contains("nowhere.wad") && e.contains("project folder") && e.contains("gunshop.wad (it's empty (0 bytes))"), "{e}");
+            assert!(wad_errors(&Wads::default(), true).is_none());
+        }
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -3037,16 +3040,18 @@ mod tests {
         }
         // an absolute path inside the game's folder is fine
         assert!(f(&game.join("halflife.wad").to_string_lossy()).is_some());
-        // a file named .wad that isn't one is never copied or packed
-        let mut l = wine();
-        let b = dir.join("Bottles/Steam/drive_c");
-        l.tools = b.join("Loner-Strike/Compiler/sdhlt-v1.3.1/tools");
-        let work = b.join("Loner-Strike/Compiler/work/proj");
-        let w = resolve_wads(&["fake.wad".to_string(), "../../.ssh/id_rsa".into(), "//evil/share/x.wad".into()], &|n: &str| f(n), &l, &work.join("wads")).unwrap();
-        assert_eq!(w.bad.len(), 1);
-        assert_eq!(w.missing.len(), 2);
-        assert!(w.include.is_empty());
-        assert!(!work.join("wads").exists(), "nothing was copied");
+        // a file named .wad that isn't one is never copied or packed (through CrossOver: the Mac and Linux only)
+        if !cfg!(windows) {
+            let mut l = wine();
+            let b = dir.join("Bottles/Steam/drive_c");
+            l.tools = b.join("Loner-Strike/Compiler/sdhlt-v1.3.1/tools");
+            let work = b.join("Loner-Strike/Compiler/work/proj");
+            let w = resolve_wads(&["fake.wad".to_string(), "../../.ssh/id_rsa".into(), "//evil/share/x.wad".into()], &|n: &str| f(n), &l, &work.join("wads")).unwrap();
+            assert_eq!(w.bad.len(), 1);
+            assert_eq!(w.missing.len(), 2);
+            assert!(w.include.is_empty());
+            assert!(!work.join("wads").exists(), "nothing was copied");
+        }
         std::fs::remove_dir_all(&dir).ok();
     }
 

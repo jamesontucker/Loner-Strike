@@ -1732,11 +1732,18 @@ mod tests {
         assert_eq!(import_problem("ok.sma", b"public plugin_init() {}\r\n\tx();\n"), None);
         // import: a taken name is never overwritten; renamed, it comes in
         std::fs::write(pick.join("hello.sma"), "new one").unwrap();
-        std::fs::write(pick.join("con.inc"), "x").unwrap();
-        let files = vec![pick.join("hello.sma"), pick.join("con.inc")];
+        // (Windows can't make a file called con.inc at all - it's the console device - so there the refusal is
+        // import_problem's, above, and the plan has the one file)
+        let reserved = !cfg!(windows);
+        if reserved {
+            std::fs::write(pick.join("con.inc"), "x").unwrap();
+        }
+        let files = if reserved { vec![pick.join("hello.sma"), pick.join("con.inc")] } else { vec![pick.join("hello.sma")] };
         let plan = import_plan(&mine, &files);
         assert_eq!(plan[0]["taken"], true);
-        assert!(plan[1]["problem"].as_str().unwrap().contains("Windows keeps"));
+        if reserved {
+            assert!(plan[1]["problem"].as_str().unwrap().contains("Windows keeps"));
+        }
         let none = std::collections::HashMap::new();
         assert!(import_into(&mine, &files, &none).unwrap_err().contains("already a file called hello.sma"));
         assert!(std::fs::read_to_string(mine.join("hello.sma")).unwrap().contains("plugin_init"));

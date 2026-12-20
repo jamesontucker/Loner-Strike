@@ -1238,10 +1238,15 @@ mod slot_tests {
 // ---- test helpers ------------------------------------------------------------------------
 
 /// Runs python3 -I -c script and returns its stdout, or None if Python isn't available
-/// (comparison tests then skip).
+/// (comparison tests then skip). LS_PYTHON names the interpreter where python3 isn't it (Windows: the
+/// Microsoft Store's python3 is a stub that only offers to install Python, and is taken as none)
 #[cfg(test)]
 pub fn test_python(script: &str) -> Option<String> {
-    let out = crate::sys::host_command("python3").arg("-c").arg(script).output().ok()?;
+    let exe = std::env::var("LS_PYTHON").ok().filter(|p| !p.is_empty()).unwrap_or_else(|| "python3".into());
+    let out = crate::sys::host_command(&exe).arg("-c").arg(script).output().ok()?;
+    if !out.status.success() && String::from_utf8_lossy(&out.stderr).contains("Microsoft Store") {
+        return None;
+    }
     if !out.status.success() {
         panic!("python failed: {}", String::from_utf8_lossy(&out.stderr));
     }
