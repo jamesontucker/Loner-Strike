@@ -80,6 +80,7 @@ mod servercontent;
 mod botsprays;
 mod servers;
 mod webstatus;
+mod winfirewall; // Windows' firewall rule for the servers the player hosts
 mod welcome;
 mod setup;
 mod setup_api;

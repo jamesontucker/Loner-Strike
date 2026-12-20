@@ -322,6 +322,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/servers/:id/next-steps"),
     ("POST", "/api/servers/:id/rcon-password"),
     ("POST", "/api/servers/:id/rcon-password/show"),
+    ("GET", "/api/servers/:id/firewall"),
     ("GET", "/api/servers/:id/security"),
     ("POST", "/api/servers/:id/security/fix"),
     ("GET", "/api/servers/:id/voice"),
@@ -850,6 +851,7 @@ pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/coop/friend/officer", "co-op Career: only on the sharing listener, for a friend's Loner-Strike with its own key (career/coop/link.rs guard); never the app window's"),
     ("POST", "/api/coop/friend/forget", "co-op Career: only on the sharing listener, for a friend's Loner-Strike with its own key (career/coop/link.rs guard); never the app window's"),
     ("POST", "/api/coop/friend/steam", "co-op Career: only on the sharing listener, for a friend's Loner-Strike with its own key (career/coop/link.rs guard); never the app window's"),
+    ("POST", "/api/servers/:id/firewall", "adds a Windows firewall rule through Windows' administrator prompt, which only the person at the computer answers"),
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
     ("POST", "/api/cards/discord/hook", "sets the person's Discord webhook for share cards, a secret; posting a card there is /api/cards/discord/post (asks)"),
     ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own"),
@@ -2060,6 +2062,8 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         let action = parts.last().copied().unwrap_or("");
         return match action {
             "start" | "join" if !on("restart") => Policy::Change,
+            // (LEFT_OUT: Windows' administrator prompt, answered by the person at the computer)
+            "firewall" => Policy::UserOnly("Adding a Windows firewall rule goes through Windows' administrator prompt, which only the person at the computer answers.".into()),
             "delete" => Policy::Ask("delete this server and its files".into()),
             "rebuild" | "retry" => Policy::Ask(format!("{action} this server from scratch")),
             "put-back" => Policy::Ask("put this server back to its last good version (its files sent to its machine again; it stays stopped until that's done)".into()),

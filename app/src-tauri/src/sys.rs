@@ -439,13 +439,64 @@ pub fn keep_std_handles() {
 /// A UDP port nothing holds: tried on every address and, when the server binds one, on that
 /// address too (on Windows a bind to all addresses can succeed while another program holds the
 /// port on one of them).
+///
+/// On Windows it's looked up in the system's list of UDP ports instead (GetExtendedUdpTable) and
+/// nothing is bound: the app binding a port on every address makes Windows' firewall ask about
+/// Loner-Strike itself ("allow public and private networks to access this app?"), which a check
+/// before Career's hidden server did on the r62 Windows bench. Any program on the port, on any
+/// address, makes it taken there.
 pub fn udp_port_free(ip: Option<&str>, port: u16) -> bool {
+    #[cfg(windows)]
+    if let Some(held) = win_udp::ports() {
+        return !held.contains(&port);
+    }
     let all = std::net::UdpSocket::bind(("0.0.0.0", port)).is_ok();
     let one = match ip.filter(|i| !i.is_empty()) {
         Some(i) => std::net::UdpSocket::bind((i, port)).is_ok(),
         None => std::net::UdpSocket::bind(("127.0.0.1", port)).is_ok(),
     };
     all && one
+}
+
+/// The UDP ports programs hold on this computer's IPv4 addresses (GetExtendedUdpTable's basic
+/// table: an address and a port per socket). None: the list couldn't be read.
+#[cfg(windows)]
+mod win_udp {
+    #[link(name = "iphlpapi")]
+    extern "system" {
+        fn GetExtendedUdpTable(table: *mut u8, size: *mut u32, order: i32, af: u32, class: i32, reserved: u32) -> u32;
+    }
+    const AF_INET: u32 = 2;
+    const UDP_TABLE_BASIC: i32 = 0;
+    const ERROR_INSUFFICIENT_BUFFER: u32 = 122;
+
+    pub fn ports() -> Option<std::collections::HashSet<u16>> {
+        let mut size = 0u32;
+        let mut buf: Vec<u8> = Vec::new();
+        for _ in 0..4 {
+            // (SAFETY: the table is written into buf, at most `size` bytes, which it says it needs)
+            let r = unsafe { GetExtendedUdpTable(if buf.is_empty() { std::ptr::null_mut() } else { buf.as_mut_ptr() }, &mut size, 0, AF_INET, UDP_TABLE_BASIC, 0) };
+            match r {
+                0 if !buf.is_empty() => return parse(&buf),
+                0 | ERROR_INSUFFICIENT_BUFFER => buf = vec![0u8; size as usize + 256],
+                _ => return None,
+            }
+            size = buf.len() as u32;
+        }
+        None
+    }
+
+    /// MIB_UDPTABLE: a u32 count, then each row's address and port (u32 each, the port's two bytes
+    /// first, in network order)
+    pub(super) fn parse(b: &[u8]) -> Option<std::collections::HashSet<u16>> {
+        let n = u32::from_le_bytes(b.get(..4)?.try_into().ok()?) as usize;
+        let mut out = std::collections::HashSet::new();
+        for i in 0..n {
+            let row = b.get(4 + i * 8..4 + i * 8 + 8)?;
+            out.insert(u16::from_be_bytes([row[4], row[5]]));
+        }
+        Some(out)
+    }
 }
 
 /// Two Windows paths name the same folder: case-blind for every letter (not only ASCII:

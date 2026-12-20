@@ -409,7 +409,7 @@ fn allow_proxies(e: &Entry) {
 fn spawn(e: &Entry) -> Result<Child, String> {
     let port = port_of(e);
     // anything else on the port (another program) would make HLTV give up quietly
-    if std::net::UdpSocket::bind(("0.0.0.0", port)).is_err() {
+    if !crate::sys::udp_port_free(None, port) {
         return Err(crate::i18n::Msg::new("hltv.portUseAnotherProgram", "Port {{port}} is in use by another program. Pick another HLTV port.").arg("port", &port).en());
     }
     let admin = new_admin();

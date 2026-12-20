@@ -5633,6 +5633,79 @@ async fn api_security(UrlPath(id): UrlPath<String>, on: Option<axum::Extension<c
     answer(tokio::task::spawn_blocking(move || get(&id).ok_or("That server isn't there any more.".to_string()).and_then(|e| security_items(&e))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en().into())))
 }
 
+// ---- Windows' firewall (winfirewall.rs) ---------------------------------------------------
+
+/// What the player said when the app asked about the firewall rule for this server: "added",
+/// "declined" (asked once; Host › the server can still add it).
+fn firewall_file(e: &Entry) -> PathBuf {
+    e.dir.join("loner-strike-firewall.txt")
+}
+
+/// Whether Windows' firewall still has to let this server in: a server of this computer's on
+/// Windows that other computers join (every visibility) with no rule for its program. `ask`: the
+/// app hasn't asked about it yet (the first Start asks, Host's page offers it after).
+fn firewall_view(e: &Entry) -> Value {
+    if !cfg!(windows) || e.remote.is_some() || e.kind == "crossover" {
+        return json!({"needed": false});
+    }
+    let exe = e.dir.join(HLDS_WINDOWLESS);
+    let has = crate::winfirewall::has_rule(&exe);
+    let said = std::fs::read_to_string(firewall_file(e)).unwrap_or_default().trim().to_string();
+    json!({"needed": has == Some(false), "unknown": has.is_none(), "ask": has == Some(false) && said.is_empty(), "said": said, "rule": crate::winfirewall::RULE_NAME})
+}
+
+/// A program the firewall rule may be for: hlds-windowless.exe or hltv.exe, straight in the folder
+/// of a server on this computer from the server list, by an absolute path with no "." or ".." in it.
+fn firewall_program_ok(p: &Path) -> bool {
+    use std::path::Component;
+    let named = p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(HLDS_WINDOWLESS) || n.eq_ignore_ascii_case("hltv.exe"));
+    let plain = p.is_absolute() && !p.components().any(|c| matches!(c, Component::CurDir | Component::ParentDir));
+    named && plain && p.parent().is_some_and(|dir| load().iter().any(|e| e.remote.is_none() && e.dir == dir))
+}
+
+async fn api_firewall(UrlPath(id): UrlPath<String>, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>) -> (StatusCode, Json<Value>) {
+    if !crate::server::owner(&on, &phone) {
+        return forbidden();
+    }
+    answer(tokio::task::spawn_blocking(move || get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en()).map(|e| firewall_view(&e))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en())))
+}
+
+#[derive(Deserialize)]
+struct FirewallSet {
+    /// true: add the rule (Windows' administrator prompt); false: not now (asked, so the first
+    /// Start doesn't ask again)
+    add: bool,
+}
+
+/// Adds the rule for this server's program (and its HLTV's), or notes that the player said not now.
+async fn api_firewall_set(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<FirewallSet>) -> (StatusCode, Json<Value>) {
+    // (the computer's owner, at the computer: Windows' prompt shows there)
+    if !crate::panel_api::from_panel(&headers) || !crate::server::owner(&on, &phone) || phone.is_some() {
+        return forbidden();
+    }
+    answer(
+        tokio::task::spawn_blocking(move || -> Result<Value, String> {
+            let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+            if !req.add {
+                let _ = std::fs::write(firewall_file(&e), "declined\n");
+                return Ok(firewall_view(&e));
+            }
+            let exe = e.dir.join(HLDS_WINDOWLESS);
+            let hltv = e.dir.join("hltv.exe");
+            // (a rule only ever for a server program of the app's own: in a server folder from its list)
+            if ![&exe, &hltv].iter().all(|p| firewall_program_ok(p)) {
+                return Err(crate::i18n::Msg::new("firewall.notAServer", "That isn't one of your servers' programs.").en());
+            }
+            let hltv_name = format!("{} (HLTV)", e.name);
+            crate::winfirewall::add_rules(&[(exe.as_path(), e.name.as_str()), (hltv.as_path(), hltv_name.as_str())])?;
+            let _ = std::fs::write(firewall_file(&e), "added\n");
+            Ok(firewall_view(&e))
+        })
+        .await
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.").en())),
+    )
+}
+
 #[derive(Deserialize)]
 struct SecurityFix {
     item: String,
@@ -5906,6 +5979,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/servers/:id/modes", route_get(api_modes))
         .route("/api/servers/:id/next-steps", route_get(api_next_steps))
         .route("/api/servers/:id/rcon-password", post(api_set_rcon_password))
+        .route("/api/servers/:id/firewall", route_get(api_firewall).post(api_firewall_set))
         .route("/api/servers/:id/security", route_get(api_security))
         .route("/api/servers/:id/security/fix", post(api_security_fix))
         // a POST, so it carries X-Panel (a plain GET from the page doesn't)

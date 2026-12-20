@@ -1074,6 +1074,11 @@
   "features": {
     "setupNeedsSpace": "Setup needs about {{need}} free on {{place}} for the game's files, and there's {{free}}. Free some space, then try again."
   },
+  "firewall": {
+    "addFailed": "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.",
+    "cancelled": "The firewall rule wasn't added: Windows' prompt was closed. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server.",
+    "notAServer": "That isn't one of your servers' programs."
+  },
   "game": {
     "noAnswer": "The game didn't answer in time. It may be busy (a map loading, bots joining) or not hosting a map right now. Try again in a moment.",
     "offline": "No game is loaded. Start one from Play.",
