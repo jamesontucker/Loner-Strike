@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## install-r63 brain (coordinator: every shipped brain a clean build): rg13c wiped the intermediates and rebuilt 40d3bdb8 -> F:\ls-dev\r13brain\
+brain-r13c.dll 8E0C6E398BCE; .text byte-identical to the incremental 688FA2D035A5 (only .rdata's 24 stamp bytes differ). Installer v12 lays r13c
+(v12 now 8EA84B90C943). OWED too: a clean Linux cs-r13.so (the bench build reused its CMake build folder) when Ubuntu is back.
+zp5 on zm_ice_attack3 (r21 gate: 1 roundend / 1 kill / stuck 482): A/B r12,r13,r12,r13 = roundend 2,1,3,0 kills 6,5,18,6, stuck 0 each; brainfix:
+no r13 change runs in that window (no movers/plans/defuse/people, ZE off, the nav passes BR-1) -> 4 more pairs running (zp5ab2).
 ## **Install 5 pin install-r63 0b8e6b289** (2026-12-20 10:50) = feat14: sec-fix 034580842, sidecar-fix d5563183e, ux-d 0fcf9ec1a, include fix
 3b30133cd, skin guard f7c8e8a59, fence/no-follow 61c9ca7cb + 9845f0cd3, i18n a25bd9f6d + 9b80bec2c, winfix-120 8fa1e9334 -> 8fee77141, ux-d2-120
 4d1f4e6e3 -> 0b8e6b289 (clean; all 5 i18n checks 0); brain r13 40d3bdb8 (688FA2D035A5 / cs-r13.so b6a4c72b5bba). PC tree = the pin (91 changed
