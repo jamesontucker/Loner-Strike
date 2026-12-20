@@ -10,7 +10,7 @@ export type Over = (p: string, post: boolean, body: Body | null, srv: string | n
 export async function hostApp(page: Page, o: { section?: string; servers?: () => Body[]; over?: Over; init?: Record<string, string> } = {}) {
   resetFake();
   const errors: string[] = [];
-  const posts: [string, Body][] = [];
+  const posts: [string, Body, string | null][] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route("**/thumb/**", (r) => r.fulfill({ status: 404 }));
   await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
@@ -23,8 +23,8 @@ export async function hostApp(page: Page, o: { section?: string; servers?: () =>
     } catch {
       body = {};
     }
-    if (post) posts.push([url.pathname, body ?? {}]);
     const target = (await req.headerValue("x-target")) || null;
+    if (post) posts.push([url.pathname, body ?? {}, target]);
     const srv = target && target !== "local" ? target : null;
     const mine = o.over?.(url.pathname, post, body, srv, url);
     if (mine !== undefined) return r.fulfill({ json: mine });

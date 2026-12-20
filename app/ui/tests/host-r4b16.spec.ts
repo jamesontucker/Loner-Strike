@@ -178,11 +178,12 @@ test("U-108: a stopped server's Modes tab picks the mode it starts in; Rules and
   const startBox = (await page.locator(".waiting").getByRole("button", { name: "Start the server" }).boundingBox())!;
   expect(startBox.y).toBeGreaterThan(pickBox.y + pickBox.height - 1);
   await shot(page, "stopped-modes");
+  // (ux-b-120: a stopped server on this computer sets its Rules and Bots up before it starts)
   await tabs(page).getByRole("button", { name: "Rules", exact: true }).click();
-  await expect(page.locator(".waiting")).toContainText("These settings are read from the running server. Start it to see and change them.");
-  await expect(page.locator(".waiting .start-mode-cards")).toHaveCount(0);
+  await expect(page.getByTestId("starts-with")).toContainText("what you set here is what it starts with");
+  await expect(page.locator(".waiting")).toHaveCount(0);
   await tabs(page).getByRole("button", { name: "Bots", exact: true }).click();
-  await expect(page.locator(".waiting")).toContainText("It starts with the bots it had last time");
+  await expect(page.getByTestId("starts-with")).toBeVisible();
   await tabs(page).getByRole("button", { name: "Modes", exact: true }).click();
   await page.locator(".waiting").getByRole("button", { name: "Start the server" }).click();
   await expect.poll(() => posts.find(([p]) => p.endsWith("/start"))?.[1]).toEqual({ mode: expect.any(String) });

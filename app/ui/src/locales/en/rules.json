@@ -394,5 +394,6 @@
       "row": "Item",
       "note": "Each item's price. A new player pays 70% of it, rising to the full price at the top level."
     }
-  }
+  },
+  "savedNoteServer": "Changes apply when it starts."
 }

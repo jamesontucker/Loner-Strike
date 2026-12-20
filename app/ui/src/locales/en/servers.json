@@ -865,5 +865,8 @@
     "lanNote": "Only people on your network see it.",
     "lsListed": "It's on the Loner-Strike server list too.",
     "change": "Change ›"
+  },
+  "startsWith": {
+    "note": "{{name}} is stopped: what you set here is what it starts with."
   }
 }

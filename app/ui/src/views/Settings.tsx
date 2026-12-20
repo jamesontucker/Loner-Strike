@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SideNav } from "../SideNav";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useServerStartMode } from "../stores/serverStart";
 import { currentTarget, getJson, isSharedId, options, postJson, sameValue, targetKey, useActions } from "../api";
 import { PlayBases } from "./PlayBases";
 import { ModeTables } from "./ModeTables";
@@ -180,11 +181,12 @@ export type Saved = {
   reset: (what: "shared" | "mode") => Promise<boolean>;
 };
 
-/** The note on every page without a game: where the changes go. */
+/** The note on every page without a game: where the changes go (a server: when it starts). */
 export let SAVED_NOTE = "";
 const relabel = () => {
   SAVED_NOTE = tr("rules:savedNote");
 };
+export const savedNoteNow = () => (currentTarget() && !isSharedId(currentTarget()!) ? tr("rules:savedNoteServer") : SAVED_NOTE);
 relabel();
 useLang.subscribe(relabel);
 
@@ -253,8 +255,10 @@ export function useSaved() {
   const gameId = useAppInfo().data?.game?.id;
   // your own game starts in the mode on Play's form, a server in the one it ran last
   const draftMode = usePlayDrafts((s) => (gameId && !currentTarget() ? s.drafts[gameId]?.mode : undefined));
+  // (a stopped server: the mode picked in Start in on its page, stores/serverStart.ts)
+  const startMode = useServerStartMode((s) => (currentTarget() ? s.mode[currentTarget()!] : undefined));
   const [picked, setPicked] = useState<string | null>(null);
-  const want = picked ?? draftMode ?? "";
+  const want = picked ?? draftMode ?? startMode ?? "";
   const q = useQuery({
     queryKey: ["savedSettings", targetKey(), want],
     queryFn: () => getJson<SavedView>(`/api/app/saved-settings${want ? `?mode=${encodeURIComponent(want)}` : ""}`),
@@ -312,7 +316,7 @@ export function WithSaved({ title, children }: { /** left out: the page has its 
   if (data) return <>{children(data, saved)}</>;
   return (
     <div className="stack">
-      {title && <SectionHead title={title} note={SAVED_NOTE} />}
+      {title && <SectionHead title={title} note={savedNoteNow()} />}
       {error ? <p className="muted">{error}</p> : q.isError ? <LoadError text={tr("rules:loadSavedFailed")} onRetry={() => q.refetch()} /> : <Skeleton rows={4} />}
     </div>
   );
@@ -497,7 +501,7 @@ export function SettingsPage({
       : [];
   const tab = tabs.length ? (tabs.find(([id]) => id === picked) ?? tabs[0])[0] : undefined;
   const searching = q.trim().length > 0;
-  const headNote = editing ? tr("rules:editingNote", { mode: modeName(editing.mode) }) : saved ? `${SAVED_NOTE} ${note}`.trim() : note;
+  const headNote = editing ? tr("rules:editingNote", { mode: modeName(editing.mode) }) : saved ? `${savedNoteNow()} ${note}`.trim() : note;
   return (
     <div className="stack">
       <div>

@@ -4,7 +4,7 @@ import { targetKey, useActions } from "../api";
 import { useNav } from "../store";
 import type { Online } from "../types";
 import { Banner, BusyButton, SectionHead, Segmented, Switch, useCommand } from "../ui";
-import { SAVED_NOTE, usePending, WithSaved, type Saved } from "./Settings";
+import { savedNoteNow, usePending, WithSaved, type Saved } from "./Settings";
 import { SourceBadge } from "./tools/community/chip";
 
 /** Add-ons with their switch on Sounds instead (one switch for each, in one place). */
@@ -35,7 +35,7 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="mods-and-sounds" title={tr("misc:addons.title")} note={saved ? `${tr("misc:addons.everyMode")} ${SAVED_NOTE}` : tr("misc:addons.note")} />
+        <SectionHead docs="mods-and-sounds" title={tr("misc:addons.title")} note={saved ? `${tr("misc:addons.everyMode")} ${savedNoteNow()}` : tr("misc:addons.note")} />
         {needsRestart && (
           <Banner action={<BusyButton className="btn primary" busy={busy("restartmap")} label={tr("misc:addons.restartMap")} busyLabel={tr("misc:addons.restarting")} onClick={() => once(key("restartmap"), () => run("gm_restartmap"), tr("misc:addons.restartingMap"))} />}>
             {tr("misc:addons.restartToApply")}
