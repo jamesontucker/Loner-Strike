@@ -1070,8 +1070,61 @@ pub fn use_our_brain(install: &Install, res: &Path, game: &str) -> Result<String
 pub fn start_install(plan: InstallPlan, res: PathBuf, store: Option<Arc<MapStore>>) -> Result<String, String> {
     let job = begin("install", plan.steps.clone())?;
     let id = job.view().id;
-    spawn_job(job, move |job| run_install(job, &plan, &res, store));
+    // (the player's game: noted until the job ends, so a setup the app was closed or killed in the
+    // middle of is said at the next start; a server's folder has its own update journal)
+    let note = (!plan.install.dedicated).then(|| unfinished_note(&plan));
+    if let Some(n) = &note {
+        let _ = note_unfinished(n);
+    }
+    spawn_job(job, move |job| {
+        run_install(job, &plan, &res, store);
+        if note.is_some() {
+            clear_unfinished();
+        }
+    });
     Ok(id)
+}
+
+// ---- a setup that didn't finish --------------------------------------------------------
+
+/// What a setup of the player's game was doing when it started: written as it starts, removed as
+/// it ends (done or failed: the player saw how it ended). Still there at the next start means the
+/// app was closed or killed in the middle (r62 Windows bench, finding 8: killed at "Installing
+/// Parachute", 32%, the next start said nothing). The game is left consistent (each part's files
+/// go in before its record says so), so the app offers to finish it, or Repair.
+fn unfinished_path() -> PathBuf {
+    crate::sys::app_dir().join("setup-unfinished.json")
+}
+
+fn unfinished_note(plan: &InstallPlan) -> Value {
+    json!({
+        "hl": plan.install.hl.to_string_lossy(),
+        "games": plan.games,
+        "components": plan.components.iter().filter_map(|c| c["id"].as_str()).collect::<Vec<_>>(),
+        "started": crate::sys::now() as i64,
+    })
+}
+
+fn note_unfinished(note: &Value) -> Result<(), String> {
+    let p = unfinished_path();
+    if let Some(d) = p.parent() {
+        std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
+    }
+    std::fs::write(&p, serde_json::to_string_pretty(note).unwrap_or_default()).map_err(|e| e.to_string())
+}
+
+pub fn clear_unfinished() {
+    let _ = std::fs::remove_file(unfinished_path());
+}
+
+/// The setup of the player's game that didn't finish last time, while none is running now: {hl,
+/// games, components, started}, the way to start it again with POST /api/setup/install.
+pub fn unfinished() -> Option<Value> {
+    if current().state == "running" {
+        return None;
+    }
+    let v: Value = serde_json::from_str(&std::fs::read_to_string(unfinished_path()).ok()?).ok()?;
+    (v["hl"].is_string() && v["games"].is_array()).then_some(v)
 }
 
 pub fn start_uninstall(plan: UninstallPlan, res: PathBuf, store: Option<Arc<MapStore>>) -> Result<String, String> {
@@ -1079,6 +1132,18 @@ pub fn start_uninstall(plan: UninstallPlan, res: PathBuf, store: Option<Arc<MapS
     let id = job.view().id;
     spawn_job(job, move |job| run_uninstall(job, &plan, &res, store));
     Ok(id)
+}
+
+/// A full removal run on the caller's thread, outside the one-job slot: the Windows uninstaller's
+/// cleanup (uninstall.rs), a process of its own with nothing else running. Err: how it ended.
+pub fn uninstall_now(plan: UninstallPlan, res: &Path, store: Option<Arc<MapStore>>) -> Result<(), String> {
+    let job = Job::new("uninstall", plan.steps.clone());
+    run_uninstall(&job, &plan, res, store);
+    let v = job.view();
+    match v.state.as_str() {
+        "done" => Ok(()),
+        _ => Err(v.error.unwrap_or_else(|| "it stopped".into())),
+    }
 }
 
 /// A job that runs on the caller's thread (tests).
@@ -1219,6 +1284,34 @@ pub fn wait_idle_for_test() {
     assert_ne!(current().state, "running", "a test's job didn't end");
     *CURRENT.lock().unwrap() = None;
     *GIVES_WAY.lock().unwrap_or_else(|e| e.into_inner()) = None;
+}
+
+#[cfg(test)]
+mod unfinished_tests {
+    use super::*;
+
+    /// r62 finding 8: a setup noted as it starts and never cleared (the app killed in the middle)
+    /// is there at the next start, with what to run again; cleared, it's gone; and while a job runs
+    /// it isn't said (it's this session's own).
+    #[test]
+    fn a_setup_the_app_was_killed_in_is_said_at_the_next_start() {
+        let _ = std::fs::remove_file(unfinished_path());
+        assert!(unfinished().is_none());
+        let note = json!({"hl": "C:\\Games\\Half-Life", "games": ["cstrike"], "components": ["mode-zombie", "addon-parachute"], "started": 1});
+        note_unfinished(&note).unwrap();
+        // (the slot shared with other tests' jobs: none of ours runs)
+        if current().state != "running" {
+            let u = unfinished().unwrap();
+            assert_eq!(u["games"], json!(["cstrike"]));
+            assert_eq!(u["components"], json!(["mode-zombie", "addon-parachute"]));
+        }
+        clear_unfinished();
+        assert!(unfinished().is_none());
+        // a damaged note is no note
+        std::fs::write(unfinished_path(), "{not json").unwrap();
+        assert!(unfinished().is_none());
+        clear_unfinished();
+    }
 }
 
 #[cfg(test)]

@@ -29,6 +29,7 @@ import { FUN_NOTE, MatchButtons, RULES_NOTE, SavedSettingsPage, SettingsPage } f
 import { Welcome } from "./views/Welcome";
 import { isYourGamePage, YourGame } from "./views/YourGame";
 import { WhatsNew } from "./views/WhatsNew";
+import { UnfinishedSetup } from "./views/UnfinishedSetup";
 import { anySetUp, Setup } from "./views/Setup";
 // 2.0: the sidebar's hubs (hubs.ts), Jump to (⌘K) and the cross-links' Back to
 import { HubNav, JumpPalette, useJump, type HubStatus } from "./HubNav";
@@ -663,6 +664,8 @@ function Shell() {
           {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
           <WhatsNew version={app?.version} />
           <AppUpdateBar app={localApp} barHidden={section === "settings"} />
+          {/* a setup the app was closed in the middle of: said once at the top, with Finish setup */}
+          {ON_THIS_COMPUTER && !setupOpen && <UnfinishedSetup />}
           {/* (not on the servers list: it's about your servers, which show their own updates; on a
               server's page its own notice has its Loner-Strike parts, this bar only its own mods) */}
           {/* (on the phone, only on Settings and Host: it can only say "Update on the computer", and on

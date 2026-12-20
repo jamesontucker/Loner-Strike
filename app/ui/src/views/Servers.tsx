@@ -135,6 +135,41 @@ function useJoinRestart() {
   };
 }
 
+type Firewall = { needed?: boolean; ask?: boolean; rule?: string; error?: string };
+
+/** Windows' firewall, the first time a server of this computer's starts (r62 Windows bench,
+ *  finding 3; winfirewall.rs): what's about to happen, and a rule named "Loner-Strike game server"
+ *  through Windows' administrator prompt, instead of Windows' own question naming the program by
+ *  its build ("The Half-Life Dedicated Server, Commit: …"). Start without it is there too.
+ *  Resolves false when the player cancelled the start. */
+export function useFirewallFirst() {
+  const ask = useConfirm();
+  const toast = useToast();
+  return async (s: ServerInfo): Promise<boolean> => {
+    if (s.host || s.shared || !ON_THIS_COMPUTER || !/Win/.test(navigator.platform)) return true;
+    const fw = await getJsonAt<Firewall>(`/api/servers/${s.id}/firewall`, null).catch((): Firewall => ({}));
+    if (!fw.needed || !fw.ask) return true;
+    let added: Firewall | null = null;
+    const go = await ask(tr("servers:firewall.ask", { name: s.name, rule: fw.rule ?? "Loner-Strike game server" }), {
+      ok: tr("servers:firewall.without"),
+      save: {
+        label: tr("servers:firewall.allow"),
+        busy: tr("servers:firewall.waiting"),
+        failed: () => serverText(added ?? {}) || tr("servers:firewall.failed"),
+        run: async () => {
+          added = await postJson<Firewall>(`/api/servers/${s.id}/firewall`, { add: true }).catch((): Firewall => ({ error: tr("servers:firewall.failed") }));
+          // (it didn't work or the prompt was closed: said, and the server starts anyway)
+          if (added.error) toast(serverText(added), true);
+          return true;
+        },
+      },
+    });
+    if (!go) return false;
+    if (!added) await postJson(`/api/servers/${s.id}/firewall`, { add: false }).catch(() => null);
+    return true;
+  };
+}
+
 /** Where Join goes: your server's, or for one shared with you, through its owner's app
  *  (which gives yours the address and password; it's never shown) */
 const joinPath = (s: ServerInfo) => (s.shared ? `/api/control/shared/${s.id}/join` : `/api/servers/${s.id}/join`);
@@ -353,6 +388,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
 
   const { run: once, busy } = useActions();
   const joinRestart = useJoinRestart();
+  const firewallFirst = useFirewallFirst();
   const act = async (s: ServerInfo, action: string) => {
     if (action === "delete") {
       const [q, ok] = deleteQuestion(s);
@@ -361,6 +397,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     if (action === "rebuild" && !(await ask(wipeQuestion(s), { ok: tr("servers:servers.wipeAndRebuild"), danger: true }))) return;
     // the list doesn't know who's on, so stopping always asks
     if (action === "stop" && !(await ask(tr("servers:sharedCard.stopAsk", { name: s.name }), { ok: tr("servers:servers.stopTheServer"), danger: true }))) return;
+    if (action === "start" && !(await firewallFirst(s))) return;
     return once(`${s.id}:${action}`, async () => {
     let r: Reply | null = await post(action === "join" ? joinPath(s) : `/api/servers/${s.id}/${action}`);
     if (r.need_restart_game) r = await joinRestart(s);
@@ -743,6 +780,7 @@ export function ServerPage(props: {
 
   const { run: once, busy: busyKey } = useActions();
   const joinRestart = useJoinRestart();
+  const firewallFirst = useFirewallFirst();
   // the mode it starts in (a server starts in the one it was last in)
   const [startModes, setStartModes] = useState<{ modes: { id: string; name: string }[]; mode: string } | null>(null);
   const [startMode, setStartModeRaw] = useState<string | null>(null);
@@ -776,6 +814,7 @@ export function ServerPage(props: {
         : action === "stop" && !data ? tr("servers:sharedCard.stopAsk", { name: s.name }) : null;
       if (q && !(await ask(q, { ok: action === "stop" ? tr("servers:servers.stopTheServer") : tr("servers:serverPage.restartServer"), danger: true }))) return;
     }
+    if (action === "start" && !(await firewallFirst(s))) return;
     return once(`${s.id}:${action}`, async () => {
     const startIn = action === "start" && startMode && startMode !== startModes?.mode ? { mode: startMode } : {};
     let r: Reply | null = await post(action === "join" ? joinPath(s) : `/api/servers/${s.id}/${action}`, startIn);

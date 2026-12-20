@@ -1686,7 +1686,8 @@ pub(crate) fn spawn(client: &crate::steam::Install, dir: &Path, args: &[String],
 pub(crate) fn free_port() -> Result<u16, String> {
     let taken: HashSet<u16> = crate::servers::load().iter().filter(|e| e.remote.is_none()).map(|e| e.port).collect();
     (27150..27200)
-        .find(|p| !taken.contains(p) && std::net::UdpSocket::bind(("0.0.0.0", *p)).is_ok())
+        // (the hidden server binds 127.0.0.1: nothing else is bound to look, so Windows' firewall never asks)
+        .find(|p| !taken.contains(p) && crate::sys::udp_port_free(Some("127.0.0.1"), *p))
         .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortHidden", "No free port for the hidden server.").en())
 }
 

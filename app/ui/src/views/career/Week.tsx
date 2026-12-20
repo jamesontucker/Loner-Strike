@@ -9,7 +9,7 @@ import { Crest } from "./art";
 import { ClockControls, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
 import { failed, oldWaiting, type Fail, type Career as CareerData, type Clock, type Fate, type Night, type RoleView, type View } from "./types";
-import { clanName, clanOf, feed, goTo, pick, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, NoGameLine, useGameReady, type Day, type DayItem } from "./weekKit";
+import { clanName, clanOf, feed, goTo, pick, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, NoGameLine, HiddenServerOffer, useGameReady, type Day, type DayItem } from "./weekKit";
 import "./week.css";
 import MoreLinks from "./more/Links";
 import { kindOf, nightKind } from "./more/leagueKit";
@@ -357,6 +357,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
         <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
         <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
       </div>
+      {gameReady && <HiddenServerOffer game={c.game} quick={c.league?.level === "quick"} />}
     </>
   );
   const liveLine = live && live.phase === "live" ? <p className="career-live-score wk-live-score">{t("night.liveScore", { round: live.round + 1, max: live.maxrounds, us: live.score[0], them: live.score[1] })}</p> : null;

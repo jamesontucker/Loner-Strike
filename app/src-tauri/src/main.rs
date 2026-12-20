@@ -80,6 +80,8 @@ mod servercontent;
 mod botsprays;
 mod servers;
 mod webstatus;
+mod uninstall; // the Windows uninstaller's cleanup: the game put back, the firewall rules removed
+mod winfirewall; // Windows' firewall rule for the servers the player hosts
 mod welcome;
 mod setup;
 mod setup_api;
@@ -104,6 +106,10 @@ use tauri::{WebviewUrl, WebviewWindowBuilder};
 const PORT: u16 = 8027;
 
 fn main() {
+    // `loner-strike --uninstall-cleanup [--keep-game]`: the Windows uninstaller's, no window (uninstall.rs)
+    if let Some(keep_game) = uninstall::wanted() {
+        std::process::exit(uninstall::run(keep_game));
+    }
     // `loner-strike --mcp-stdio`: the AI agents bridge only (mcp/stdio.rs), no window
     if mcp::stdio::wanted() {
         return mcp::stdio::run();

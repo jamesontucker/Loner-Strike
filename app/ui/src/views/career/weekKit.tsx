@@ -2,12 +2,14 @@
 // actions (play, watch, skip, turn down, stop, start over), opening a recording in Replay, and
 // the week's seven days worked out from the real nights.
 import { useTools } from "../../stores/tools";
-import { getJson, postJson, useActions } from "../../api";
-import { fmtDate, gameLanguage, tr, useT } from "../../i18n";
+import { getJson, getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
+import { fmtDate, gameLanguage, serverText, tr, useT } from "../../i18n";
+import { useQuery } from "@tanstack/react-query";
+import { useSetupJob } from "../../queries";
 import { useActivityStore, useNav } from "../../store";
 import { useState } from "react";
 import { useAppInfo } from "../../queries";
-import { useConfirm, useToast } from "../../ui";
+import { BusyButton, useConfirm, useToast } from "../../ui";
 import { failed, type Career as CareerData, type Clock, type Fixture, type Night, type Outcome, type View } from "./types";
 import type { GbJob } from "../../types";
 import type { Tab } from "./parts";
@@ -57,6 +59,52 @@ export function picked(tab: Tab): string | null {
 }
 /** Opens a page for a night */
 export const goTo = (openTab: (t: Tab) => void, tab: Tab, night: string) => (pick(tab, night), openTab(tab));
+
+// ---- Valve's server, before the first bots match ----------------------------------------
+
+/** servers.rs base_view: whether "Let bots play" needs Valve's server downloaded first */
+type BaseState = { ready: boolean; own_server?: boolean; mb: number; minutes: [number, number]; getting: boolean };
+
+/** Under the night's buttons until Valve's server is here: the first "Let bots play" downloads it
+ *  (about 1 GB) and sets the hidden server up, so it's offered now, with its progress while it
+ *  comes (r62 Windows bench, finding 4: the first scrim's result came 15 minutes after the click). */
+export function HiddenServerOffer({ game, quick }: { game: string; quick?: boolean }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const [asked, setAsked] = useState(0);
+  const q = useQuery({
+    queryKey: ["serversBase", game, asked],
+    queryFn: ({ signal }) => getJsonAt<BaseState>(`/api/servers/base?game=${encodeURIComponent(game)}`, null, signal),
+    enabled: ON_THIS_COMPUTER && !quick,
+    refetchInterval: (r) => (r.state.data?.getting ? 2000 : false),
+  });
+  const job = useSetupJob().data;
+  const b = q.data;
+  if (!b || b.ready !== false || quick) return null;
+  const step = job?.state === "running" ? job.steps.find((s) => s.state === "running") : undefined;
+  const get = () =>
+    run(`career:base:${game}`, async () => {
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/servers/base/get", { game }).catch(() => ({ error: t("errors.unreachable") }));
+      if (r.error) return toast(serverText(r), true);
+      setAsked((n) => n + 1);
+    }, t("night.baseStarting"));
+  return (
+    <div className="wk-sm career-base-offer" role="note" data-base-offer>
+      {b.getting ? (
+        <p aria-live="polite">
+          {t("night.baseProgress", { pct: Math.round((job?.progress ?? 0) * 100) })}
+          {step?.detail ? <span className="wk-dim"> · {step.detail}</span> : null}
+        </p>
+      ) : (
+        <>
+          <p>{t("night.baseOffer", { mb: b.mb, min: b.minutes[0], max: b.minutes[1] })}</p>
+          <BusyButton className="wk-btn wk-small" busy={busy(`career:base:${game}`)} label={t("night.baseGet")} busyLabel={t("night.baseStarting")} onClick={get} />
+        </>
+      )}
+    </div>
+  );
+}
 
 // ---- the night's actions -----------------------------------------------------------------
 
@@ -118,9 +166,11 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
     }
   };
   /** play or watch in the game, or skip (bots on a hidden server); a stopped night goes on or starts over */
-  const start = (how: "play" | "watch" | "skip", resume = false) =>
-    n &&
-    run(key, async () => {
+  const start = async (how: "play" | "watch" | "skip", resume = false) => {
+    if (!n) return;
+    // (the first bots match downloads Valve's server: said first, with its size and how long; r62 finding 4)
+    if (how === "skip" && c.league?.level !== "quick" && !(await firstBotsMatch(c.game))) return;
+    return run(key, async () => {
       const path = how === "skip" ? "skip" : "play";
       const body = how === "skip" ? { night: n.id, resume } : { night: n.id, how, resume, lang: gameLanguage() };
       const go = () => postJson<View | { ok: false; error: string; missingMap?: MissingMap }>(`/api/career/${encodeURIComponent(c.id)}/${path}`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
@@ -136,6 +186,16 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
       const quick = how === "skip" && r.career.nights.find((x) => x.id === n.id)?.state === "done";
       toast(quick ? t("night.quickDone") : how === "skip" ? t("night.skipStarted") : how === "watch" ? t("night.watchStarted") : t("night.started"));
     }, how === "skip" ? t("night.skipStarting") : t("night.starting"));
+  };
+  /** Whether a bots match can start now: Valve's server is here (or a server of the player's to
+   *  copy), or the player said yes to downloading it first; false while it's downloading */
+  const firstBotsMatch = async (game: string): Promise<boolean> => {
+    const b = await getJson<BaseState>(`/api/servers/base?game=${encodeURIComponent(game)}`).catch(() => null);
+    // (only a clear "not here": an older app, or none to ask, plays on as before)
+    if (!b || b.ready !== false) return true;
+    if (b.getting) return toast(t("night.baseGetting"), true), false;
+    return ask(t("night.firstSkipAsk", { mb: b.mb, min: b.minutes[0], max: b.minutes[1] }), { ok: t("night.firstSkipOk") });
+  };
   const decline = () =>
     n &&
     run(declineKey, async () => {

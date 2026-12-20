@@ -45,6 +45,11 @@ pub(crate) const HLDS: &str = if crate::gamebin::LINUX { "hlds_linux" } else { "
 pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &str, quiet_wine: bool) -> Result<std::process::Command, String> {
     let hlds = hlds_in(dir);
     steam_appid_file(dir, game);
+    // (Windows: its windowless copy, with no console window of its own: windowless_hlds)
+    #[cfg(windows)]
+    if kind != "crossover" {
+        return Ok(sys::command(windowless_hlds(dir)));
+    }
     if kind == "crossover" {
         let mut c = sys::command(CROSSOVER_WINE);
         let win = windows_path(&hlds).ok_or_else(|| crate::i18n::Msg::new("servers.serverHasInsideGames", "The server has to be inside the game's CrossOver bottle.").en())?;
@@ -60,6 +65,81 @@ pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &
     }
     #[allow(unreachable_code)]
     Ok(sys::command(&hlds))
+}
+
+/// The windowless copy of a server folder's hlds.exe that Windows starts (windowless_hlds).
+pub(crate) const HLDS_WINDOWLESS: &str = "hlds-windowless.exe";
+
+/// The programs a server's process can be: its hlds (hlds_linux) and, on Windows, the windowless
+/// copy it's started as (a server started by an older version ran hlds.exe itself).
+pub(crate) fn hlds_programs(dir: &Path) -> Vec<PathBuf> {
+    if cfg!(windows) {
+        vec![dir.join(HLDS_WINDOWLESS), hlds_in(dir)]
+    } else {
+        vec![hlds_in(dir)]
+    }
+}
+
+/// hlds.exe (Valve's, and ReHLDS's from its source) is a windowed program that makes its own
+/// console window: its text console calls AllocConsole and then brings that window to the top
+/// (SetWindowPos with SWP_SHOWWINDOW). So CREATE_NO_WINDOW, which only applies to console
+/// programs, doesn't keep it off the desktop, and a hidden start (SW_HIDE) is undone a moment later.
+/// That window was the black "Console" over the app for Career's hidden server and every hosted
+/// one, which a player closes, ending the match (r62 Windows bench, finding 2).
+///
+/// The same program marked as a console program (the PE header's subsystem, 2 to 3; nothing else
+/// changes) and started with CREATE_NO_WINDOW gets a console with no window before its first
+/// line runs: its AllocConsole fails as it already has one (which its code allows), the window it
+/// looks for to bring up isn't there, typed input is never read (Loner-Strike's ReHLDS and Valve's
+/// hlds both take no console as nothing typed) and its console writes go to the output it's given,
+/// the server's log (WriteFile to its standard output). The app talks to its servers over RCON and
+/// shows their console from qconsole.log and that log (Host › the server's Console).
+///
+/// The copy sits next to hlds.exe (its DLLs are found the same way) and is made again whenever
+/// hlds.exe changes (an engine update). Any problem making it (a read-only folder, the copy in use
+/// by a server that's still running with an older one): hlds.exe itself, with its window.
+#[cfg(windows)]
+pub(crate) fn windowless_hlds(dir: &Path) -> PathBuf {
+    let hlds = hlds_in(dir);
+    let copy = dir.join(HLDS_WINDOWLESS);
+    let Ok(bytes) = std::fs::read(&hlds) else { return hlds };
+    let Some(want) = console_subsystem(&bytes) else { return hlds };
+    if std::fs::read(&copy).is_ok_and(|b| b == want) {
+        return copy;
+    }
+    let tmp = dir.join(format!("{HLDS_WINDOWLESS}.part"));
+    if std::fs::write(&tmp, &want).is_ok() && std::fs::rename(&tmp, &copy).is_ok() {
+        return copy;
+    }
+    let _ = std::fs::remove_file(&tmp);
+    hlds
+}
+
+/// A Windows program's bytes marked as a console program (IMAGE_SUBSYSTEM_WINDOWS_CUI), from a
+/// windowed one (IMAGE_SUBSYSTEM_WINDOWS_GUI) or one that's a console program already. None when
+/// it isn't a PE file, or is neither.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) fn console_subsystem(bytes: &[u8]) -> Option<Vec<u8>> {
+    let u16_at = |i: usize| bytes.get(i..i + 2).map(|b| u16::from_le_bytes([b[0], b[1]]));
+    let pe = bytes.get(0x3c..0x40).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as usize)?;
+    if bytes.get(..2) != Some(&b"MZ"[..]) || bytes.get(pe..pe + 4) != Some(&b"PE\0\0"[..]) {
+        return None;
+    }
+    // the optional header (after the 4-byte signature and the 20-byte file header), PE32 or PE32+;
+    // Subsystem is at the same offset in both
+    let opt = pe + 24;
+    if !matches!(u16_at(opt)?, 0x10b | 0x20b) {
+        return None;
+    }
+    let at = opt + 68;
+    match u16_at(at)? {
+        2 | 3 => {
+            let mut out = bytes.to_vec();
+            out[at..at + 2].copy_from_slice(&3u16.to_le_bytes());
+            Some(out)
+        }
+        _ => None,
+    }
 }
 
 /// One of Valve's Linux server programs in a server folder (hlds_linux, hltv): runnable, finding
@@ -3394,10 +3474,11 @@ fn end_leftover(e: &Entry) {
     if let Some((pid, started)) = crate::procmatch::parse_pid_file(&text) {
         // (CrossOver's wine is given the server's Windows path, C:\...\hlds.exe)
         let win = windows_path(&e.hlds());
-        // (ended, then waited for: Windows lets go of its files only once it's really gone)
-        if crate::procmatch::end_if_ours(pid, started, &e.hlds(), win.as_deref()) {
+        // (ended, then waited for: Windows lets go of its files only once it's really gone; on
+        // Windows it ran as the windowless copy, or as hlds.exe from an older version)
+        if let Some(exe) = hlds_programs(&e.dir).into_iter().find(|exe| crate::procmatch::end_if_ours(pid, started, exe, win.as_deref())) {
             for _ in 0..50 {
-                if !crate::procmatch::is_ours(pid, started, &e.hlds(), win.as_deref()) {
+                if !crate::procmatch::is_ours(pid, started, &exe, win.as_deref()) {
                     break;
                 }
                 std::thread::sleep(Duration::from_millis(100));
@@ -3439,7 +3520,7 @@ pub(crate) fn process_alive(e: &Entry) -> bool {
 /// Whether the program the app started in an earlier session (its pid file) is still running
 fn left_alive(e: &Entry) -> bool {
     let Some((pid, started)) = std::fs::read_to_string(pid_file(e)).ok().and_then(|t| crate::procmatch::parse_pid_file(&t)) else { return false };
-    crate::procmatch::is_ours(pid, started, &e.hlds(), windows_path(&e.hlds()).as_deref())
+    hlds_programs(&e.dir).iter().any(|exe| crate::procmatch::is_ours(pid, started, exe, windows_path(&e.hlds()).as_deref()))
 }
 
 /// Waits until a server's program has really ended and nothing holds its files (a stop, or the
@@ -5552,6 +5633,143 @@ async fn api_security(UrlPath(id): UrlPath<String>, on: Option<axum::Extension<c
     answer(tokio::task::spawn_blocking(move || get(&id).ok_or("That server isn't there any more.".to_string()).and_then(|e| security_items(&e))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en().into())))
 }
 
+// ---- Valve's server, ahead of the first bots match --------------------------------------
+
+/// About how much Valve's dedicated server download is (app 90 with cstrike and czero, plus
+/// SteamCMD itself): what the first "Let bots play" fetched on the r62 Windows bench.
+pub(crate) const BASE_MB: u32 = 1100;
+
+/// Whether Career's "Let bots play" (the map simulator's hidden server) can start without first
+/// downloading Valve's server: a server of the player's on this computer to copy, or Valve's
+/// download (`.base`, shared with every server the app makes) already whole. The first bots match
+/// otherwise downloads about 1 GB and sets the hidden server up, about 15 minutes on the r62
+/// Windows bench, with no word before the click (finding 4).
+fn base_view(client: &Install, game: &str) -> Value {
+    let own = !crate::tools::health::sources(game).is_empty();
+    let whole = root_for(client).is_ok_and(|r| base_problem(&r.join(".base"), game).is_none());
+    let job = setup::current();
+    let getting = job.state == "running" && job.steps.iter().any(|s| s.id == format!("{game}/base-download"));
+    json!({"ready": own || whole, "own_server": own, "mb": BASE_MB, "minutes": [10, 20], "getting": getting})
+}
+
+#[derive(Deserialize)]
+struct BaseQuery {
+    #[serde(default)]
+    game: Option<String>,
+}
+
+fn base_game(q: Option<String>, st: &Shared) -> String {
+    q.filter(|g| ["cstrike", "czero"].contains(&g.as_str())).unwrap_or_else(|| st.local_game().map(|g| crate::tools::health::game_folder(&g).to_string()).unwrap_or_else(|| "cstrike".into()))
+}
+
+async fn api_base(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<BaseQuery>) -> (StatusCode, Json<Value>) {
+    let game = base_game(q.game, &st);
+    answer(tokio::task::spawn_blocking(move || client(&st).ok_or_else(|| crate::i18n::Msg::new("servers.noGameFound", "Loner-Strike didn't find the game on this computer.").en()).map(|c| base_view(&c, &game))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en())))
+}
+
+/// Downloads Valve's server now (setup's job, with its progress), so the first bots match starts
+/// in about a minute: offered on Career's home and before the first "Let bots play".
+async fn api_base_get(State(st): State<Shared>, headers: HeaderMap, Json(q): Json<BaseQuery>) -> (StatusCode, Json<Value>) {
+    if !crate::panel_api::from_panel(&headers) {
+        return forbidden();
+    }
+    let game = base_game(q.game, &st);
+    answer(
+        tokio::task::spawn_blocking(move || -> Result<Value, String> {
+            let c = client(&st).ok_or_else(|| crate::i18n::Msg::new("servers.noGameFound", "Loner-Strike didn't find the game on this computer.").en())?;
+            if base_view(&c, &game)["ready"] == json!(true) {
+                return Ok(json!({"ok": true, "ready": true}));
+            }
+            let base = root_for(&c)?.join(".base");
+            let g = game.clone();
+            let steps = vec![
+                setup::server_step(&g, "base-steamcmd", "Getting SteamCMD (Valve's server downloader)", 1.0),
+                setup::server_step(&g, "base-download", "Downloading the server from Valve (about 1 GB, the first time only)", 8.0),
+            ];
+            let job = setup::start_job("server", steps, move |job| {
+                job.run(&format!("{g}/base-steamcmd"), || ensure_steamcmd(job))?;
+                job.run(&format!("{g}/base-download"), || download_hlds(job, &base, &g))
+            })?;
+            Ok(json!({"ok": true, "job": job}))
+        })
+        .await
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("setup.didntStart", "It didn't start.").en())),
+    )
+}
+
+// ---- Windows' firewall (winfirewall.rs) ---------------------------------------------------
+
+/// What the player said when the app asked about the firewall rule for this server: "added",
+/// "declined" (asked once; Host › the server can still add it).
+fn firewall_file(e: &Entry) -> PathBuf {
+    e.dir.join("loner-strike-firewall.txt")
+}
+
+/// Whether Windows' firewall still has to let this server in: a server of this computer's on
+/// Windows that other computers join (every visibility) with no rule for its program. `ask`: the
+/// app hasn't asked about it yet (the first Start asks, Host's page offers it after).
+fn firewall_view(e: &Entry) -> Value {
+    if !cfg!(windows) || e.remote.is_some() || e.kind == "crossover" {
+        return json!({"needed": false});
+    }
+    let exe = e.dir.join(HLDS_WINDOWLESS);
+    let has = crate::winfirewall::has_rule(&exe);
+    let said = std::fs::read_to_string(firewall_file(e)).unwrap_or_default().trim().to_string();
+    json!({"needed": has == Some(false), "unknown": has.is_none(), "ask": has == Some(false) && said.is_empty(), "said": said, "rule": crate::winfirewall::RULE_NAME})
+}
+
+/// A program the firewall rule may be for: hlds-windowless.exe or hltv.exe, straight in the folder
+/// of a server on this computer from the server list, by an absolute path with no "." or ".." in it.
+fn firewall_program_ok(p: &Path) -> bool {
+    use std::path::Component;
+    let named = p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(HLDS_WINDOWLESS) || n.eq_ignore_ascii_case("hltv.exe"));
+    let plain = p.is_absolute() && !p.components().any(|c| matches!(c, Component::CurDir | Component::ParentDir));
+    named && plain && p.parent().is_some_and(|dir| load().iter().any(|e| e.remote.is_none() && e.dir == dir))
+}
+
+async fn api_firewall(UrlPath(id): UrlPath<String>, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>) -> (StatusCode, Json<Value>) {
+    if !crate::server::owner(&on, &phone) {
+        return forbidden();
+    }
+    answer(tokio::task::spawn_blocking(move || get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en()).map(|e| firewall_view(&e))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en())))
+}
+
+#[derive(Deserialize)]
+struct FirewallSet {
+    /// true: add the rule (Windows' administrator prompt); false: not now (asked, so the first
+    /// Start doesn't ask again)
+    add: bool,
+}
+
+/// Adds the rule for this server's program (and its HLTV's), or notes that the player said not now.
+async fn api_firewall_set(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<FirewallSet>) -> (StatusCode, Json<Value>) {
+    // (the computer's owner, at the computer: Windows' prompt shows there)
+    if !crate::panel_api::from_panel(&headers) || !crate::server::owner(&on, &phone) || phone.is_some() {
+        return forbidden();
+    }
+    answer(
+        tokio::task::spawn_blocking(move || -> Result<Value, String> {
+            let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+            if !req.add {
+                let _ = std::fs::write(firewall_file(&e), "declined\n");
+                return Ok(firewall_view(&e));
+            }
+            let exe = e.dir.join(HLDS_WINDOWLESS);
+            let hltv = e.dir.join("hltv.exe");
+            // (a rule only ever for a server program of the app's own: in a server folder from its list)
+            if ![&exe, &hltv].iter().all(|p| firewall_program_ok(p)) {
+                return Err(crate::i18n::Msg::new("firewall.notAServer", "That isn't one of your servers' programs.").en());
+            }
+            let hltv_name = format!("{} (HLTV)", e.name);
+            crate::winfirewall::add_rules(&[(exe.as_path(), e.name.as_str()), (hltv.as_path(), hltv_name.as_str())])?;
+            let _ = std::fs::write(firewall_file(&e), "added\n");
+            Ok(firewall_view(&e))
+        })
+        .await
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.").en())),
+    )
+}
+
 #[derive(Deserialize)]
 struct SecurityFix {
     item: String,
@@ -5825,6 +6043,9 @@ pub fn routes() -> Router<Shared> {
         .route("/api/servers/:id/modes", route_get(api_modes))
         .route("/api/servers/:id/next-steps", route_get(api_next_steps))
         .route("/api/servers/:id/rcon-password", post(api_set_rcon_password))
+        .route("/api/servers/base", route_get(api_base))
+        .route("/api/servers/base/get", post(api_base_get))
+        .route("/api/servers/:id/firewall", route_get(api_firewall).post(api_firewall_set))
         .route("/api/servers/:id/security", route_get(api_security))
         .route("/api/servers/:id/security/fix", post(api_security_fix))
         // a POST, so it carries X-Panel (a plain GET from the page doesn't)
@@ -7191,6 +7412,53 @@ mod tests {
         // a list saved with the plain flag still loads
         let old: Entry = serde_json::from_str(r#"{"id":"x","name":"x","game":"cstrike","port":27016,"dir":"/x","kind":"windows","bottle":null,"pending_restart":true}"#).unwrap();
         assert!(old.pending_restart.files && !old.pending_restart.options);
+    }
+
+    /// r62 finding 2: hlds.exe's windowless copy differs from it only in the subsystem (windowed
+    /// to console); a console program stays one, and what isn't a Windows program is left alone.
+    #[test]
+    fn windowless_hlds_is_hlds_marked_as_a_console_program() {
+        let pe = |magic: u16, subsystem: u16| {
+            let mut b = vec![0u8; 0x200];
+            b[..2].copy_from_slice(b"MZ");
+            b[0x3c..0x40].copy_from_slice(&0x80u32.to_le_bytes());
+            b[0x80..0x84].copy_from_slice(b"PE\0\0");
+            b[0x98..0x9a].copy_from_slice(&magic.to_le_bytes());
+            b[0x98 + 68..0x98 + 70].copy_from_slice(&subsystem.to_le_bytes());
+            b
+        };
+        for magic in [0x10b, 0x20b] {
+            let gui = pe(magic, 2);
+            let cui = console_subsystem(&gui).unwrap();
+            assert_eq!(cui, pe(magic, 3));
+            assert_eq!(gui.iter().zip(&cui).filter(|(a, b)| a != b).count(), 1, "one byte changes");
+            assert_eq!(console_subsystem(&cui).unwrap(), cui);
+        }
+        assert!(console_subsystem(&pe(0x10b, 1)).is_none(), "a driver isn't touched");
+        assert!(console_subsystem(&pe(0x999, 2)).is_none());
+        assert!(console_subsystem(b"#!/bin/sh\n").is_none());
+        assert!(console_subsystem(&[]).is_none());
+        let mut short = pe(0x10b, 2);
+        short[0x3c..0x40].copy_from_slice(&0xffffu32.to_le_bytes());
+        assert!(console_subsystem(&short).is_none());
+    }
+
+    /// On Windows, a real hlds.exe (LS_HLDS_EXE): the copy is made next to it, is a console program,
+    /// and runs from an ssh session (no window station; hlds.exe itself exits there at once).
+    #[test]
+    #[ignore]
+    #[cfg(windows)]
+    fn windowless_hlds_copy_of_a_real_server() {
+        let dir = PathBuf::from(std::env::var("LS_HLDS_DIR").unwrap());
+        let copy = windowless_hlds(&dir);
+        assert_eq!(copy, dir.join(HLDS_WINDOWLESS));
+        let b = std::fs::read(&copy).unwrap();
+        assert_eq!(console_subsystem(&b).unwrap(), b);
+        // made again only when hlds.exe changes
+        let t = std::fs::metadata(&copy).unwrap().modified().unwrap();
+        std::thread::sleep(Duration::from_millis(1100));
+        windowless_hlds(&dir);
+        assert_eq!(std::fs::metadata(&copy).unwrap().modified().unwrap(), t);
     }
 
     #[test]

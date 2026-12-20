@@ -871,5 +871,12 @@
   },
   "scope": {
     "own": "{{name}}'s own. Your game's are in {{where}}."
+  },
+  "firewall": {
+    "ask": "Let other computers join {{name}}? Windows' firewall blocks a new server until it's allowed. Loner-Strike can add one rule for it, named \"{{rule}}\": Windows asks you to confirm (an administrator prompt from Windows PowerShell). Without it, Windows may ask by itself, naming the server's program \"The Half-Life Dedicated Server\".",
+    "allow": "Allow and start",
+    "waiting": "Waiting for Windows…",
+    "without": "Start without it",
+    "failed": "Windows didn't add the firewall rule. The server still starts."
   }
 }

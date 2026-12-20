@@ -142,6 +142,14 @@ jobs:
         shell: bash
         run: ./scripts/check-installer-helpers.sh
 
+      # the Windows installer is Tauri's template with Loner-Strike's changes (in-place upgrades, the
+      # uninstaller's Put my game back): it's for this CLI's bundler, and the changes are all there
+      - name: The Windows installer template is the CLI's, with Loner-Strike's changes
+        shell: bash
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -I ./scripts/check-nsis-template.py
+
       # a tag must match the app's version, or the updater would offer the wrong thing
       - name: Check the tag matches the app's version
         if: github.ref_type == 'tag'

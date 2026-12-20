@@ -35,9 +35,11 @@
 
 ; An install over an older one (an upgrade, an app update, a reinstall) copies this version's files over
 ; the old ones but doesn't remove what this version no longer ships (1.1.0's
-; plugins/configs/gamemodes/help.txt and linux/* stayed, after an uninstall too). Tauri runs the old
-; version's uninstaller first only on an upgrade with "Uninstall before installing" picked, never for an
-; app update (/UPDATE) or "Do not uninstall". So it runs here, the same way Tauri's own upgrade runs it
+; plugins/configs/gamemodes/help.txt and linux/* stayed, after an uninstall too). Tauri's template ran the
+; old version's uninstaller only on an upgrade with "Uninstall before installing" picked, in front of the
+; player (its own window, r62 Windows bench finding 6); Loner-Strike's copy (installer.nsi) skips that page
+; for an upgrade, so an upgrade is always in place, and never for an app update (/UPDATE). So it runs here,
+; quietly (/S), the same way Tauri's own upgrade runs it
 ; (in place, as an update: shortcuts, the autostart entry and the app's data stay), whenever it hasn't
 ; run yet: the old uninstaller deletes exactly the files that version installed, one by one, from its
 ; own list, and only folders that are left empty. A file of the person's own is never on that list.
@@ -119,10 +121,45 @@
   !endif
 !macroend
 
+; Uninstalling (never an update, /UPDATE): the app, still here and closed, puts the game back the way
+; Steam had it when "Put my game back the way Steam had it" is ticked (installer.nsi; ticked by default,
+; /KEEPGAME unticks it): Library > Mods > Remove for every game folder it set up, from its records of what
+; it installed, so the game's liblist.gam and dlls are Steam's again and the player's own files stay. Then it
+; removes its firewall rules (one administrator prompt from Windows, only when there are any). Without this
+; an uninstall left the game on Metamod with the brain and 213 plugins, and nothing to undo them (r62 Windows
+; bench, finding 5). uninstall.rs; what it did is in %TEMP%\loner-strike-uninstall.log.
+; Its exit codes: 3, the game is running (nothing changed): asked to close it, and tried again; 1, a game
+; couldn't be put back completely: said, and the uninstall goes on only when the player says so.
+!macro LS_UNINSTALL_CLEANUP
+  ${If} $UpdateMode <> 1
+  ${AndIf} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+    ${If} $RestoreGameCheckboxState = 1
+      StrCpy $R9 ""
+      DetailPrint "Putting your game back the way Steam had it..."
+    ${Else}
+      StrCpy $R9 " --keep-game"
+      DetailPrint "Removing Loner-Strike's firewall rules..."
+    ${EndIf}
+    ls_cleanup_again:
+    ClearErrors
+    ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --uninstall-cleanup$R9' $R8
+    ${If} ${Errors}
+      DetailPrint "Loner-Strike didn't start to put the game back."
+    ${ElseIf} $R8 = 3
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Counter-Strike is running. Close it, then click Retry to put your game back the way Steam had it.$\r$\n$\r$\nCancel uninstalls Loner-Strike and leaves the game as it is." /SD IDCANCEL IDRETRY ls_cleanup_again
+    ${ElseIf} $R8 <> 0
+      MessageBox MB_YESNO|MB_ICONEXCLAMATION "Loner-Strike couldn't put all of your game back the way Steam had it (what happened is in $TEMP\loner-strike-uninstall.log).$\r$\n$\r$\nUninstall anyway? Library > Mods > Remove in Loner-Strike can try again if you keep it." /SD IDYES IDYES ls_cleanup_done
+      Abort "Loner-Strike wasn't uninstalled."
+    ${EndIf}
+    ls_cleanup_done:
+  ${EndIf}
+!macroend
+
 ; The same order as the install: the app's check first, so a Cancel there changes nothing.
 !macro NSIS_HOOK_PREUNINSTALL
   !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
   !insertmacro LS_STOP_HELPERS
+  !insertmacro LS_UNINSTALL_CLEANUP
   !insertmacro LS_DELETE_DATA_FAST
 !macroend
 
