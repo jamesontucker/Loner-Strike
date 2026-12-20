@@ -471,6 +471,10 @@ fn fence_of(path: &str) -> crate::gamelimits::Fence {
 /// once all of it has come, so a connection cut part way leaves the file as it was. (Written into,
 /// not replaced: the file may be a link, or one that shared control's service holds.)
 pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::write("write_in", path, data) {
+        return v;
+    }
     let l = crate::gamelimits::of(r)?;
     let within = held_to(path)?;
     let cmd = write_in_sh(path, data.len(), within.as_deref());
@@ -565,13 +569,56 @@ const READ_END: &[u8] = b"\nLS-READ-END";
 /// A file in a server's folder, or None if it isn't there. Any other failure is an error, never
 /// an empty file.
 pub fn read_file_opt(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::read(path) {
+        return v;
+    }
     let l = crate::gamelimits::of(r)?;
     let p = shell_quote(path);
     let cmd = crate::gamelimits::filter(l.as_ref(), &format!("export LC_ALL=C; if cat -- {p} 2>/dev/null; then printf '\\nLS-READ-END'; exit 0; fi; cat -- {p} 2>&1 >/dev/null | grep -q 'No such file' && exit 44; exit 45"));
+    read_by(r, path, &cmd)
+}
+
+/// read_file_opt held to the server's own folder, as write_in writes: in its fence (the game's
+/// limits for that folder), and with ONLY_IN_THE_SERVERS_FOLDER a link on the way, or the file
+/// itself as a link, is followed only while it leads to somewhere in the folder; one leading out
+/// of it is refused ("Not read: outside this server's folder"), never read. (STAB H1: a game's
+/// files read by the app to be written back, the Rules page's tables)
+pub fn read_in(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::read(path) {
+        return v;
+    }
+    let l = crate::gamelimits::of(r)?;
+    let within = held_to(path)?;
+    let cmd = crate::gamelimits::filter_fenced(l.as_ref(), &fence_of(path), &read_in_sh(path, within.as_deref()));
+    read_by(r, path, &cmd)
+}
+
+/// read_in's command: the file and READ_END on the output; exit 44 when it isn't there, 45 (the
+/// reason on the error output) when it can't be read or leads out of the folder
+fn read_in_sh(path: &str, within: Option<&str>) -> String {
+    let Some(w) = within else {
+        let p = shell_quote(path);
+        return format!("export LC_ALL=C; [ -e {p} ] || exit 44; if cat -- {p}; then printf '\\nLS-READ-END'; exit 0; fi; exit 45");
+    };
+    let rel = below(w, path);
+    let (dir, name) = rel.rsplit_once('/').unwrap_or((".", &rel));
+    format!(
+        "export LC_ALL=C; ls_no='Not read'; F={into}; eval \"$F\"; W=$(realpath -e -- {w} 2>/dev/null) || exit 44; ls_into \"$W\" \"$W\" {dir} look >&2; c=$?; [ $c = 2 ] && exit 44; [ $c = 0 ] || exit 45; p=\"$ls_dir\"/{name}; if [ -L \"$p\" ]; then q=$(realpath -e -- \"$p\" 2>/dev/null) || exit 44; case \"$q\" in \"$W\"/*) p=$q ;; *) echo \"Not read: outside this server's folder ($p is a link to $q).\" >&2; exit 45 ;; esac; fi; [ -f \"$p\" ] || exit 44; if cat -- \"$p\"; then printf '\\nLS-READ-END'; exit 0; fi; exit 45",
+        w = shell_quote(w),
+        dir = shell_quote(dir),
+        name = shell_quote(name),
+        into = shell_quote(INTO_SH),
+    )
+}
+
+/// Runs a read command (read_file_opt's, read_in's) and takes the file from its output
+fn read_by(r: &RemoteInfo, path: &str, cmd: &str) -> Result<Option<Vec<u8>>, String> {
     let (code, mut v, err) = with_session(r, |s| {
         s.set_timeout(120_000);
         let mut ch = s.channel_session()?;
-        ch.exec(&cmd)?;
+        ch.exec(cmd)?;
         ch.send_eof()?;
         let mut v = Vec::new();
         (&mut ch).take(MAX_READ + 1).read_to_end(&mut v).map_err(|e| ssh2::Error::new(ssh2::ErrorCode::Session(-7), Box::leak(e.to_string().into_boxed_str())))?;
@@ -796,6 +843,10 @@ pub fn list_files(r: &RemoteInfo, dir: &str) -> Result<std::collections::HashSet
 
 /// Writes a small file on the machine (replacing it): never in a server's folder (write_in).
 pub fn write_file(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
+    #[cfg(test)]
+    if let Some(v) = stand_in::write("write_file", path, data) {
+        return v;
+    }
     with_session(r, |s| {
         let sftp = s.sftp()?;
         let mut f = sftp.create(Path::new(path))?;
@@ -3131,6 +3182,58 @@ pub fn setup_env(id: &str, game: &str) -> String {
     env.join(" ")
 }
 
+/// Tests: a machine stood in for on this thread (`stand_in::machine`), so code that reads and
+/// writes a Linux server's files can be checked without one. It records which writer each write
+/// went through (write_in, fenced; write_file, never in a server's folder).
+#[cfg(test)]
+pub(crate) mod stand_in {
+    use std::cell::RefCell;
+    use std::collections::BTreeMap;
+
+    #[derive(Default)]
+    pub struct Machine {
+        /// path (from the home folder) -> content
+        pub files: BTreeMap<String, Vec<u8>>,
+        /// (writer, path), in order
+        pub writes: Vec<(&'static str, String)>,
+    }
+
+    thread_local! {
+        static MACHINE: RefCell<Option<Machine>> = const { RefCell::new(None) };
+    }
+
+    /// Stands in for every machine on this thread until the guard goes
+    pub fn machine(files: &[(&str, &[u8])]) -> Guard {
+        MACHINE.with(|m| *m.borrow_mut() = Some(Machine { files: files.iter().map(|(p, b)| (p.to_string(), b.to_vec())).collect(), writes: vec![] }));
+        Guard
+    }
+
+    pub struct Guard;
+    impl Drop for Guard {
+        fn drop(&mut self) {
+            MACHINE.with(|m| *m.borrow_mut() = None);
+        }
+    }
+
+    pub fn with<T>(f: impl FnOnce(&Machine) -> T) -> T {
+        MACHINE.with(|m| f(m.borrow().as_ref().expect("a machine stood in for")))
+    }
+
+    pub(super) fn read(path: &str) -> Option<Result<Option<Vec<u8>>, String>> {
+        MACHINE.with(|m| m.borrow().as_ref().map(|m| Ok(m.files.get(path).cloned())))
+    }
+
+    pub(super) fn write(how: &'static str, path: &str, data: &[u8]) -> Option<Result<(), String>> {
+        MACHINE.with(|m| {
+            let mut m = m.borrow_mut();
+            let m = m.as_mut()?;
+            m.writes.push((how, path.to_string()));
+            m.files.insert(path.to_string(), data.to_vec());
+            Some(Ok(()))
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
 
@@ -4053,6 +4156,37 @@ print("ok")
                     std::fs::create_dir_all(root.join("outside")).unwrap();
                 }
             }
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// read_in (STAB H1): a file in the server's folder comes back whole, one that isn't there is
+    /// exit 44, and held to the folder a link out of it (on the way, or as the file) is never read
+    #[test]
+    fn a_file_is_read_only_inside_the_servers_folder() {
+        if !cfg!(target_os = "linux") {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("ls-readin-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let server = root.join("loner-strike/servers/t");
+        std::fs::create_dir_all(server.join("cstrike/cfg")).unwrap();
+        std::fs::create_dir_all(root.join("outside")).unwrap();
+        std::fs::write(root.join("outside/secret"), b"secret").unwrap();
+        std::fs::write(server.join("cstrike/cfg/a.ini"), b"a = 1").unwrap();
+        link(&root.join("outside"), &server.join("cstrike/out"));
+        link(&root.join("outside/secret"), &server.join("cstrike/s.ini"));
+        link(&server.join("cstrike/cfg/a.ini"), &server.join("cstrike/in.ini"));
+        let w = "loner-strike/servers/t";
+        let p = |rel: &str| format!("loner-strike/servers/t/cstrike/{rel}");
+        let read = |rel: &str| run_here(&root, &read_in_sh(&p(rel), Some(w)), b"");
+        assert_eq!(read("cfg/a.ini"), (0, "a = 1\nLS-READ-END".to_string()));
+        assert_eq!(read("in.ini").0, 0, "a link to a file in it");
+        assert_eq!(read("cfg/none.ini").0, 44);
+        assert_eq!(read("nofolder/x.ini").0, 44);
+        for bad in ["s.ini", "out/secret", "../../../../outside/secret"] {
+            let (code, out) = read(bad);
+            assert!(code == 45 && !out.contains("secret\n") && out.contains("Not read: outside this server's folder"), "{bad}: {code} {out}");
         }
         let _ = std::fs::remove_dir_all(&root);
     }
