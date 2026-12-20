@@ -2669,11 +2669,19 @@ fn import_bundle(root: &std::path::Path, path: &std::path::Path, recs: &std::pat
         }
         let _ = std::fs::remove_dir_all(&dir);
     };
-    if let Err(e) = consequences::accept_import(root, &mut c, &file) {
+    let tid = match consequences::accept_import(root, &mut c, &file) {
+        Ok(t) => t,
+        Err(e) => {
+            undo(&written);
+            return Err(e);
+        }
+    };
+    if let Err(e) = save::save_to(&dir, &c) {
         undo(&written);
         return Err(e);
     }
-    if let Err(e) = save::save_to(&dir, &c) {
+    // (the transfer file used only once the career is safely here: STAB-C7)
+    if let Err(e) = consequences::import_done(root, tid.as_deref()) {
         undo(&written);
         return Err(e);
     }
@@ -2707,13 +2715,20 @@ async fn api_import_career(headers: HeaderMap, Json(req): Json<ImportCareerReq>)
         };
         // (Hardcore: only from its transfer file, once on this computer)
         let file: Value = serde_json::from_str(req.text.trim_start_matches('\u{feff}')).unwrap_or_default();
-        if let Err(e) = consequences::accept_import(&save::root(), &mut c, &file) {
-            return err(e);
-        }
+        let tid = match consequences::accept_import(&save::root(), &mut c, &file) {
+            Ok(t) => t,
+            Err(e) => return err(e),
+        };
         let dir = save::dir(&id);
         // (the people's photos the file carries: each made again from its bytes)
         persona::import_photos(&dir, &mut c, &file["photos"]);
         if let Err(e) = save::save_to(&dir, &c) {
+            let _ = std::fs::remove_dir_all(&dir);
+            return err(e);
+        }
+        // (the transfer file used only once the career is safely here: STAB-C7)
+        if let Err(e) = consequences::import_done(&save::root(), tid.as_deref()) {
+            let _ = std::fs::remove_dir_all(&dir);
             return err(e);
         }
         for j in journal {

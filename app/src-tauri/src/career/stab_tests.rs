@@ -251,3 +251,30 @@ fn stab_c6_imported_recording_parts_are_plain_names() {
     assert!(ended_rounds("../../../../Windows/win.ini").is_none() && ended_rounds("/etc/passwd").is_none());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// STAB-C7: a Hardcore transfer file is used up only once the career it brings is saved: an import
+/// whose save fails (a full disk) can be tried again with the same file
+#[test]
+fn stab_c7_a_failed_import_doesnt_use_up_the_transfer() {
+    let base = scratch("transfer");
+    let (from, to) = (base.join("from"), base.join("to"));
+    let mut c = new_career("c-7", "cstrike", 1);
+    c.consequences = "hardcore".into();
+    let tid = consequences::begin_transfer(&mut c).unwrap();
+    let dir = from.join(&c.id);
+    save::save_to(&dir, &c).unwrap();
+    let mut file = save::export(&dir, &c);
+    file["transfer"] = json!(tid);
+    let txt = base.join("c.lscareer.json");
+    std::fs::write(&txt, file.to_string()).unwrap();
+    save::FAIL_SAVES.with(|f| f.set(true));
+    let first = import_bundle(&to, &txt, &base.join("recs"));
+    save::FAIL_SAVES.with(|f| f.set(false));
+    assert!(first.is_err(), "the save failed");
+    assert_eq!(std::fs::read_dir(&to).into_iter().flatten().flatten().filter(|e| e.path().is_dir()).count(), 0, "nothing of the failed import stays");
+    let again = import_bundle(&to, &txt, &base.join("recs"));
+    assert!(again.is_ok(), "STAB-C7: the same transfer file after the failed save: {:?}", again.err());
+    // and then it's used
+    assert!(import_bundle(&to, &txt, &base.join("recs")).is_err(), "once on this computer");
+    let _ = std::fs::remove_dir_all(&base);
+}

@@ -396,9 +396,19 @@ pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     Some((c, copy))
 }
 
+#[cfg(test)]
+thread_local! {
+    /// (tests: this thread's next saves fail, as on a full disk)
+    pub static FAIL_SAVES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// Saves a career: the current file moves down the copies (keeping three), then the new one
 /// goes in atomically. A career from a newer app is never written over.
 pub fn save_to(folder: &Path, c: &Career) -> Result<(), String> {
+    #[cfg(test)]
+    if FAIL_SAVES.with(|f| f.get()) {
+        return Err(crate::i18n::Msg::new("career.couldntSave", "Couldn't save the career ({{reason}}).").arg("reason", "disk full (test)").en());
+    }
     if c.version > VERSION {
         return Err(crate::i18n::Msg::new("career.newerSave", "This career was saved by a newer Loner-Strike. Update the app to play it.").en());
     }
