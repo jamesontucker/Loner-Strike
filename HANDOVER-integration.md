@@ -46,6 +46,12 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## For install-r63c (right after install 5, coordinator): install-r63b d009164a5 (winfix 5bae7ac86: the uninstaller's Put my game back box;
+NSIS only, owner's pkg21 unchanged); cpuai-120 c3087dfe8 -> 74466c894 (VC++ 14.44 runtime next to llama-server, helpers.log, stop reasons,
+no-microphone, ls-intent AVX2; PC 98/0 + 93/0, bench proof winfix-proof/cpuai-proof.txt; gate S:\ls-agents\cpuai\crtgate.ps1); winfix
+14188483f (uninstall leftovers) + its record-at-write-time follow-up (helper of a24d7cbc9550473c7, coming). zp5 6v6: noise (r12 18 rounds/55
+kills, r13 15/44); install 5 goes on r13c. CPU-only voice gate c13vCpu21 + capcpu.py (4 CPUs, 4.5 GB job); r63c repoints its chat at a
+llama.cpp copy with the pin's vcrt.
 ## install-r63 brain (coordinator: every shipped brain a clean build): rg13c wiped the intermediates and rebuilt 40d3bdb8 -> F:\ls-dev\r13brain\
 brain-r13c.dll 8E0C6E398BCE; .text byte-identical to the incremental 688FA2D035A5 (only .rdata's 24 stamp bytes differ). Installer v12 lays r13c
 (v12 now 8EA84B90C943). OWED too: a clean Linux cs-r13.so (the bench build reused its CMake build folder) when Ubuntu is back.
