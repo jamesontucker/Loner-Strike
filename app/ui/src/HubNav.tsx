@@ -42,7 +42,7 @@ export function HubNav({ status, servers, pagePill, greyed, onGo, sheet }: { sta
             // (Career while you're in a career: the careers list; the phone's sheet closes)
             else if (h.id === "career" && hereHub === "career" && careersFromInside()) {
               if (sheet) onGo("career");
-            } else onGo(hubTarget(h.id));
+            } else onGo(hubTarget(h.id, { go: true }));
           }}
           onGo={onGo}
         />

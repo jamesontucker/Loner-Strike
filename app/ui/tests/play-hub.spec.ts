@@ -1,7 +1,8 @@
 // The Play hub's rows by what they're for (ux-a-120, the UX audit's P3): Quick play, Practice and
 // Match reviews first; Your game's settings (Bots, Bot people, Bot chat, Rules, Effects, Add-ons,
 // Rotation & extras); In a game (Players); Online. Bot people and Bot chat moved here from Library ›
-// Yours, so going between them and Bots no longer changes hubs; every way in still lands.
+// Yours, so going between them and Bots no longer changes hubs; every way in still lands, and a
+// Library that remembered one of them opens it in its new place.
 //   npx playwright test -c tests/bots.config.ts play-hub      (LS_SHOTS=<folder>: pictures)
 import { expect, test, type Page } from "@playwright/test";
 import { app, jump, openPage, shot } from "./ux-a-fakes";
@@ -39,13 +40,8 @@ test("Bots ↔ Bot people and Bot chat: the sidebar stays on Play", async ({ pag
   await expect(hub(page, "Play")).toHaveAttribute("aria-expanded", "true");
 });
 
-test("every way in still lands: links by page key, Jump to, and a Library last page from before", async ({ page }) => {
-  // (Library's last page was Bot people before the move: Library opens on Maps instead)
-  await app(page, "maps", { idle: true, saved: { "ls.hubLast": JSON.stringify({ library: "tools:people", play: "tools:botchat" }) } });
-  await hub(page, "Play").click();
-  await expect(current(page)).toHaveText("Bot chat");
-  await hub(page, "Library").click();
-  await expect(current(page)).toHaveText("Maps");
+test("every way in still lands: links by page key, Jump to", async ({ page }) => {
+  await app(page, "maps", { idle: true });
   await openPage(page, "tools:people");
   await expect(current(page)).toHaveText("Bot people");
   await expect(hub(page, "Play")).toHaveAttribute("aria-expanded", "true");
@@ -55,3 +51,29 @@ test("every way in still lands: links by page key, Jump to, and a Library last p
   await hit.click();
   await expect(current(page)).toHaveText("Bot chat");
 });
+
+// (someone coming from before the move: Library remembered Bot people, or Bot chat, as its page)
+for (const [key, name] of [["tools:people", "Bot people"], ["tools:botchat", "Bot chat"]] as const) {
+  test(`a Library that remembered ${name} opens it in its new place, once`, async ({ page }) => {
+    const { errors } = await app(page, "play", { idle: true, saved: { "ls.hubLast": JSON.stringify({ library: key, play: "play" }) } });
+    await expect(current(page)).toHaveText("Quick play");
+    // (the folded Library says where a click goes)
+    await expect(side(page).locator(".sr-only", { hasText: `Opens ${name}` })).toHaveCount(1);
+    await hub(page, "Library").click();
+    await expect(current(page)).toHaveText(name);
+    await expect(hub(page, "Play")).toHaveAttribute("aria-expanded", "true");
+    // the memory moved with it: Play reopens it, Library its own first page
+    const last = await page.evaluate(() => JSON.parse(localStorage.getItem("ls.hubLast") ?? "{}"));
+    expect(last.play).toBe(key);
+    expect(last.library).toBeUndefined();
+    await hub(page, "Library").click();
+    await expect(current(page)).toHaveText("Maps");
+    await hub(page, "Play").click();
+    await expect(current(page)).toHaveText(name);
+    // and after a restart too
+    await page.reload();
+    await hub(page, "Library").click();
+    await expect(current(page)).toHaveText("Maps");
+    expect(errors).toEqual([]);
+  });
+}

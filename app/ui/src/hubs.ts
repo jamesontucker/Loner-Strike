@@ -261,26 +261,48 @@ function readLast(): Partial<Record<HubId, string>> {
     return {};
   }
 }
-export const useHubLast = create<{ last: Partial<Record<HubId, string>>; note: (hub: HubId, key: string) => void }>((set, get) => ({
+const keepLast = (last: Partial<Record<HubId, string>>) => {
+  try {
+    localStorage.setItem(LAST, JSON.stringify(last));
+  } catch {
+    // storage off: just not remembered
+  }
+};
+export const useHubLast = create<{ last: Partial<Record<HubId, string>>; note: (hub: HubId, key: string) => void; move: (from: HubId, key: string) => void }>((set, get) => ({
   last: readLast(),
   note: (hub, key) => {
     if (get().last[hub] === key) return;
     const last = { ...get().last, [hub]: key };
     set({ last });
-    try {
-      localStorage.setItem(LAST, JSON.stringify(last));
-    } catch {
-      // storage off: just not remembered
-    }
+    keepLast(last);
+  },
+  /** a page remembered in the hub it was in before it moved: remembered in its new hub instead */
+  move: (from, key) => {
+    const to = hubOf(key);
+    const last = { ...get().last };
+    delete last[from];
+    if (to) last[to] = key;
+    set({ last });
+    keepLast(last);
   },
 }));
+/** Pages that moved hub, by the hub they were in (2.0's ux-a-120: Bot people and Bot chat from
+ *  Library › Yours to Play, beside Bots). A hub that still remembers one opens it in its new place
+ *  once, and the memory moves with it. */
+const MOVED_FROM: Record<string, HubId> = { "tools:people": "library", "tools:botchat": "library" };
 /** The page a click on a hub opens: the one you had open there (a server: "servers@<id>"), else
- *  its first. */
-export function hubTarget(hub: HubId): string {
+ *  its first. `go`: it's being opened now (not only named, as in the hub's label). */
+export function hubTarget(hub: HubId, o: { go?: boolean } = {}): string {
   const h = HUBS.find((x) => x.id === hub);
   if (!h) return "play";
   const last = useHubLast.getState().last[hub];
   if (last && (pageOf(last.split("@")[0]) && hubOf(last.split("@")[0]) === hub)) return last;
+  // (Library › Bot people from before the move: the same page, in Play now)
+  if (last && MOVED_FROM[last] === hub && pageOf(last)) {
+    // (once it's opened: the hub then opens its own pages again)
+    if (o.go) useHubLast.getState().move(hub, last);
+    return last;
+  }
   return h.pages[0].key;
 }
 
