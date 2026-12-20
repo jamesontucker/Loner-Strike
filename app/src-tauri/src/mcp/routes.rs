@@ -1812,8 +1812,8 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if let Some((_, what)) = overwrites.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
     }
-    // (install_if_can, UX audit C's plain Compile: it puts the map in the game too when it can, so it asks the same)
-    if route == "/api/tools/compile/start" && (on("install") || on("install_if_can")) {
+    // (install_if_can - or its alias installIfCan - UX audit C's plain Compile: it puts the map in the game too when it can, so it asks the same)
+    if route == "/api/tools/compile/start" && (on("install") || on("install_if_can") || on("installIfCan")) {
         return Policy::Ask("compile a map and install it into the game".into());
     }
     // a new prefab only adds to the library; replacing one of yours overwrites it
