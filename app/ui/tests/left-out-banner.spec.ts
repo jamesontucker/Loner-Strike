@@ -29,12 +29,15 @@ async function open(page: Page, tool: "classes" | "weapons", content: { current:
   await page.route("**/api/servercontent", (r) => r.fulfill({ json: content.current }));
   await page.goto(`/tools-dev.html?open=${tool}`);
 }
+// (WebKit reports a fetch that page.reload() cut off as "Fetch API cannot load … due to access
+//  control checks", a page error; Chromium doesn't. Those are the reload's, not the page's)
+const aborted = (m: string) => / due to access control checks\.?$/.test(m);
 const banner = (page: Page) => page.locator("section.left-out");
 const clock = (t: number) => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(t * 1000);
 
 test("Class Studio: which game, the classes' file, no button to the studio it's in", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("pageerror", (e) => aborted(e.message) || errors.push(e.message));
   const content = { current: status(now - 60) as unknown };
   await open(page, "classes", content);
   await expect(banner(page)).toBeVisible({ timeout: 30_000 });
@@ -59,7 +62,7 @@ test("Class Studio: which game, the classes' file, no button to the studio it's 
 
 test("Weapon Studio: its weapons only, and the banner goes once the list is empty", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("pageerror", (e) => aborted(e.message) || errors.push(e.message));
   if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const content = { current: status(now - 3 * 86400) as unknown };
   await open(page, "weapons", content);
