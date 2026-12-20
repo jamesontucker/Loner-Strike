@@ -294,6 +294,9 @@ export function waiter(c: View["career"]) {
   return c.players.find((p) => p.id === e?.who)?.name ?? e?.who ?? "";
 }
 
+/** A Hardcore warning's page, where it can be acted on (consequences.rs warnings) */
+export const HARD_GO: Record<string, Tab> = { broke: "fund", billsDue: "fund", relegation: "league", walkout: "team", leaving: "team", slipping: "team" };
+
 export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
   const { t } = useT("career");
   const c = view.career;
@@ -330,6 +333,18 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
   // (who misses this week's nights: real life, told a week ahead)
   const away = (view.more?.life?.away ?? []).filter((a) => a.now);
   if (away.length && featureOn(view, "life")) rows.push({ key: "away", text: t("home.needsAway", { count: away.length, names: away.map((a) => name(a.id)).join(", ") }), why: t("home.needsAwayWhy"), go: t("home.awayGo"), act: () => openMore(openTab as never, "m-life") });
+  // (Hardcore: what could end the clan, first, each with where to act on it; S-06)
+  if (view.consequences?.level === "hardcore") {
+    const hard = (view.consequences.warnings ?? []).filter((w) => HARD_GO[w.key]).map((w) => ({
+      key: `hc-${w.key}`,
+      tag: t("home.hardTag"),
+      urgent: true,
+      text: `${t(`warnings.${w.key}.title`)} ${t(`warnings.${w.key}.text`, w.args as Record<string, string | number>)}`,
+      go: t(`home.hardGo.${HARD_GO[w.key]}`),
+      act: () => openTab(HARD_GO[w.key]),
+    }));
+    rows.unshift(...hard);
+  }
   const tired = (view.more?.rest?.players ?? []).filter((p) => p.word === "tired" || p.word === "worn");
   if (tired.length && featureOn(view, "burnout")) {
     const names = tired.map((p) => name(p.id));
@@ -345,7 +360,8 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
   }
   // (the fund can't pay the server and Vent: you lose them that week; K-15)
   const money = fundWeek(view);
-  if (money.short) rows.push({ key: "fund", urgent: true, text: t("home.needsFund"), why: t("home.needsFundWhy", { fund: c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`, out: money.cost }), go: t("home.fundGo"), act: () => openTab("fund") });
+  // (Hardcore's own fund warning says it already: one row, not two)
+  if (money.short && !rows.some((r) => r.key === "hc-broke" || r.key === "hc-billsDue")) rows.push({ key: "fund", urgent: true, text: t("home.needsFund"), why: t("home.needsFundWhy", { fund: c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`, out: money.cost }), go: t("home.fundGo"), act: () => openTab("fund") });
   return (
     <section className="hm-needs wk-box" aria-label={t("home.needs")} data-needs={rows.length}>
       <h2>

@@ -29,6 +29,7 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
   const lines = last ? m.ledger.filter((x) => x.week === last.week && x.season === last.season && x.year === last.year).flatMap((x) => x.lines) : [];
   const weekly = m.ledger.filter((x) => x.night).pop();
   const net = weekly ? weekly.lines.reduce((n, l) => n + l.amount, 0) : 0;
+  const danger = view.consequences?.level === "hardcore" ? view.consequences.warnings.filter((w) => w.key === "broke" || w.key === "billsDue") : [];
   const set = (what: "server" | "vent", on: boolean) =>
     run(`career:money:${c.id}:${what}`, async () => {
       const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/money`, { what, on }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
@@ -53,6 +54,15 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
       {intro && <p className="rooms-dim career-fund-intro">{intro}</p>}
       {onClose && <button type="button" className="rooms-x" autoFocus aria-label={t("rooms.fund.close")} onClick={onClose}>✕</button>}
       <p>{t("rooms.fund.intro")} {t("money.note", { chip: m.costs.chipIn })}</p>
+      {/* (Hardcore: the unpaid weeks counted toward the clan's end, said where the money is; S-06) */}
+      {danger.length > 0 && (
+        <div className="career-warnings career-warn career-fund-broke" role="status">
+          {danger.map((w) => (
+            <p key={w.key}><b>{t(`warnings.${w.key}.title`)}</b> {t(`warnings.${w.key}.text`, w.args as Record<string, string | number>)}</p>
+          ))}
+          {danger.some((w) => w.key === "broke") && <p>{t("rooms.fund.brokeFix")}</p>}
+        </div>
+      )}
 
       <h3>{t("rooms.fund.thisWeek")}</h3>
       {last ? (

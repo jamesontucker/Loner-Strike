@@ -641,6 +641,7 @@ export function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<
         <h1>{c.clan.name}</h1>
         <p className="career-memorial-years">{t("fate.ended", { season: t(`seasons.${m.season || "spring"}`), year: m.year })}</p>
         <p>{t(`fate.how.${m.how}.text`, { clan: c.clan.name, place: m.place, clans: m.clans })}</p>
+        {m.why && hasText(`career:fate.why.${m.how}`) && <p className="career-memorial-why">{t(`fate.why.${m.how}`, m.why as Record<string, string | number>)}</p>}
       </section>
       <section className="career-memorial-record">
         <div className="panel"><span>{t("fate.seasons")}</span><b>{m.seasons}</b></div>

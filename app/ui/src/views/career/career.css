@@ -323,6 +323,7 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-memorial { max-width: 900px; }
 .career-memorial-hero { text-align: center; padding: 28px 20px; border-top: 4px solid var(--bone-faint); }
 .career-memorial-hero h1 { font-family: var(--stencil); font-size: 40px; margin: 4px 0; }
+.career-memorial-why { color: var(--bone-dim); font-size: 14px; margin-top: 4px; }
 .career-memorial-hero p { max-width: 560px; margin: 6px auto; line-height: 1.45; }
 .career-memorial-years { color: var(--bone-dim); }
 .career-memorial-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }

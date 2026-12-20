@@ -286,9 +286,16 @@ pub fn genders_for_new(c: &mut Career) {
 pub const LEFT: &str = "left";
 
 /// Your players who want out (plan 2.3: low morale and cold toward you, or very cold): they go in
-/// the off-season unless something changes before then
+/// the off-season unless something changes before then. On Hardcore a losing clan loses its people
+/// too: while it's losing, anyone miserable enough (consequences.rs `Hard::quit_morale`) but a
+/// friend in co-op wants out whatever they think of you (S-06).
 pub fn wants_out(c: &Career) -> Vec<String> {
-    c.players.iter().filter(|p| p.clan == c.clan.id && ((p.morale <= -3 && p.feel <= -2) || p.feel <= -4)).map(|p| p.id.clone()).collect()
+    let quit = super::consequences::quit_morale(c);
+    c.players
+        .iter()
+        .filter(|p| p.clan == c.clan.id && ((p.morale <= -3 && p.feel <= -2) || p.feel <= -4 || quit.is_some_and(|q| p.morale <= q && !super::coop::is_human(p))))
+        .map(|p| p.id.clone())
+        .collect()
 }
 
 /// The off-season: those who want out leave (a last line in #clan, the name greyed out). The bench

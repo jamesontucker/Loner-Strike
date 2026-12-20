@@ -16,7 +16,7 @@ import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
 import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
-import { GuideHandoff, NeedsYou, readyStart, stepKey, useGuide, waiter } from "./home";
+import { GuideHandoff, HARD_GO, NeedsYou, readyStart, stepKey, useGuide, waiter } from "./home";
 import { Glance, NewNote, NewSeason } from "./homeStatus";
 import { startReady } from "./nav";
 import { gameOf, KeepButton } from "./live/WatchMatch";
@@ -27,7 +27,9 @@ export default function Week({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
   const c = view.career;
   const { days, tonight } = weekDays(c, view.clock);
-  const warnings = view.consequences?.warnings ?? [];
+  // (Hardcore's own warnings are in Needs you, each with where to act; the rest stay here)
+  const hard = view.consequences?.level === "hardcore";
+  const warnings = (view.consequences?.warnings ?? []).filter((w) => !(hard && HARD_GO[w.key]));
   const tonightDay = days.find((d) => d.items.some((x) => nightOf(x) === tonight));
   const dayName = (d: Day | undefined) => (d?.date ? fmtDate(d.date, { weekday: "long" }) : "");
   const realtime = view.clock?.pace === "realtime";
