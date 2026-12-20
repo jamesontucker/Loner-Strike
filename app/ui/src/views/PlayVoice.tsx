@@ -47,6 +47,8 @@ export type Status = {
   heard: string[];
   log: string[];
   silent: boolean;
+  /** no microphone on this computer (ls-voice said so, or it lists none) */
+  no_mic?: boolean;
   error: { error: string } | null;
   /** the language and speech model (voice.rs), shared with servers' voice */
   choice?: VoiceChoiceInfo;
@@ -65,6 +67,7 @@ function statusLine(st: Status, saving: boolean): Line {
   if (st.mode === "off") return { text: tr("misc:voice.off"), tone: "" };
   if (!st.installed) return { text: st.install_error ? serverText({ error: st.install_error }) : tx("needsModels"), tone: "err" };
   if (st.silent) return { text: st.mac ? tx("silentMac") : tx("silentWindows"), tone: "err" };
+  if (st.no_mic) return { text: tx("noMic"), tone: "err" };
   if (st.error) return { text: tx("notWorking", { reason: serverText(st.error) }), tone: "err" };
   if (!st.running) return { text: st.hosting ? tx("starting") : tx("waiting"), tone: "", spin: st.hosting };
   if (!st.ready) return { text: tx("starting"), tone: "", spin: true };

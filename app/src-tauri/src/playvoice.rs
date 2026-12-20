@@ -555,6 +555,7 @@ pub fn tick(st: &Shared) {
                     crate::voice::card_build_failed();
                 }
                 let why = live.error.clone().unwrap_or_else(|| crate::i18n::Msg::new("playvoice.stopped", "Voice stopped ({{reason}}).").arg("reason", &code).en());
+                crate::diagnostics::log_helper("ls-voice", &format!("Play voice ended by itself ({}, {}): {why}", crate::smartchat::runtime::exit_text(code.code()), if live.ready { "after it was ready" } else { "before it was ready" }), &live.log.iter().cloned().collect::<Vec<_>>());
                 let sig = pr.sig.clone();
                 ended(r, sig, why, live.ready, now);
                 r.last = live;
@@ -655,22 +656,34 @@ pub fn stop_all() {
 
 /// The microphones (ls-voice --list-mics), the default first. Looked up at most every 15 s.
 fn mics() -> Vec<Value> {
-    static CACHE: Mutex<Option<(Instant, Vec<Value>)>> = Mutex::new(None);
+    mics_known().unwrap_or_default()
+}
+
+/// The microphones, or None when ls-voice couldn't be asked (it isn't here, or didn't answer)
+fn mics_known() -> Option<Vec<Value>> {
+    static CACHE: Mutex<Option<(Instant, Option<Vec<Value>>)>> = Mutex::new(None);
     if let Some((at, l)) = CACHE.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         if at.elapsed() < Duration::from_secs(15) {
             return l.clone();
         }
     }
-    let mut list = Vec::new();
+    let mut list = None;
     if let Some(exe) = crate::voice::program("ls-voice", "voice-agent").filter(|_| supported()) {
         let mut c = crate::sys::command(exe);
         c.arg("--list-mics");
         if let Some((_, out, _)) = crate::sys::run_output(c, Duration::from_secs(5)) {
-            list = parse_mics(&out);
+            list = Some(parse_mics(&out));
         }
     }
     *CACHE.lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), list.clone()));
     list
+}
+
+/// No microphone here: ls-voice said so when it started, or (while it isn't running and Play voice is
+/// on) the computer lists none. A computer with no sound input at all (a virtual machine, a PC whose
+/// headset is unplugged) shows that in plain words instead of "not working".
+fn no_mic(error: Option<&str>, running: bool, on: bool, list: impl FnOnce() -> Option<Vec<Value>>) -> bool {
+    error.is_some_and(|e| e.contains("no microphone")) || !running && on && list().is_some_and(|l| l.is_empty())
 }
 
 /// `--list-mics` output ("*" before the default) as {name, default}, the default first.
@@ -713,8 +726,11 @@ fn status(st: &Shared) -> Value {
     } else {
         failed.or_else(|| meter.as_ref().and_then(|m| m.error.clone()))
     };
+    let on = p.mode() != "off" && supported() && program && crate::voice::installed();
+    let no_mic = no_mic(error.as_deref(), running, on, mics_known);
     json!({
         "mode": p.mode(),
+        "no_mic": no_mic,
         "key": key,
         "picked_key": p.key,
         "voice_key": voice,
@@ -891,6 +907,19 @@ mod tests {
 
     fn map(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
         pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
+    }
+
+    /// A computer with no microphone (testbench_win: a VM with no sound device) says so, not "not
+    /// working": from ls-voice's own error, or from an empty list before it runs; a list that couldn't be
+    /// read, or Play voice off, says nothing
+    #[test]
+    fn no_microphone_is_said_plainly() {
+        assert!(no_mic(Some("no microphone found"), false, true, || None));
+        assert!(no_mic(None, false, true, || Some(vec![])));
+        assert!(!no_mic(None, false, true, || None), "couldn't ask: not known");
+        assert!(!no_mic(None, false, false, || Some(vec![])), "off: not asked");
+        assert!(!no_mic(None, true, true, || Some(vec![])), "running: it has one open");
+        assert!(!no_mic(None, false, true, || Some(vec![json!({"name": "Mic", "default": true})])));
     }
 
     /// SC-3: a build that gets ready and then crashes (the card's driver on its first real line) is

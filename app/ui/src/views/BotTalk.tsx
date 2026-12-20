@@ -58,6 +58,7 @@ export function voiceTalk(st: VoiceStatus): TalkStatus | null {
   if (st.installing) return { text: tt("voiceDownloading", { pct: Math.round(st.progress * 100) }), tone: "" };
   if (st.mode === "off") return { text: tt("voiceOff"), tone: "" };
   if (st.silent) return { text: tt("voiceNoSound"), tone: "err" };
+  if (st.no_mic && st.installed) return { text: tt("voiceNoMic"), tone: "err" };
   if (!st.installed || st.error) return { text: tt("voiceProblem"), tone: "err" };
   return { text: st.mode === "ptt" ? tt("voiceKey", { key: keyLabel(st.key) }) : tt("voiceOn"), tone: "ok" };
 }

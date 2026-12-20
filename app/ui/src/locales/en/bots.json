@@ -76,6 +76,7 @@
     "voiceKey": "Voice: on, hold {{key}}",
     "voiceDownloading": "Voice: downloading, {{pct}}%",
     "voiceNoSound": "Voice: no sound",
+    "voiceNoMic": "Voice: no microphone",
     "voiceProblem": "Voice: not working",
     "aiOff": "AI Conversation: off",
     "aiOn": "AI Conversation: on",

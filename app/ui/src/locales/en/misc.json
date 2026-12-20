@@ -274,6 +274,7 @@
     "notWorking": "Not working: {{reason}}",
     "silentMac": "No sound from the microphone. Allow Loner-Strike in System Settings, Privacy & Security, Microphone, then turn this off and on again.",
     "silentWindows": "No sound from the microphone. Check it isn't muted, and that Windows lets apps use it (Settings, Privacy, Microphone).",
+    "noMic": "No microphone found on this computer. Plug one in (or a headset), then turn this off and on again. Until then, type your orders to the bots.",
     "unsupported": "Voice commands from your microphone work in the Windows and Mac apps.",
     "noProgram": "This copy of Loner-Strike doesn't include the voice program. Reinstalling the app should fix it.",
     "key": "Push-to-talk key",

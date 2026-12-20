@@ -817,6 +817,8 @@ struct Proc {
     /// the card's build, and when it started (one that stops early falls back to the processor's)
     card: bool,
     started: Instant,
+    /// its output's log (for the helpers' log when it ends by itself)
+    log: Option<PathBuf>,
 }
 
 #[derive(Default)]
@@ -896,6 +898,7 @@ fn alive(r: &mut Runs, id: &str) -> bool {
 fn ended(r: &mut Runs, id: &str, now: Instant, status: Option<std::process::ExitStatus>) {
     if let Some(p) = r.procs.remove(id) {
         sys::untie(p.child.id());
+        crate::diagnostics::log_helper("ls-voice", &format!("a server's voice ({id}) ended by itself ({})", crate::smartchat::runtime::exit_text(status.and_then(|s| s.code()))), &p.log.as_deref().map(|d| crate::orders::log_tail(d, 20)).unwrap_or_default());
         if p.card && status.is_some_and(|s| card_fault(s, now.duration_since(p.started) < Duration::from_secs(60))) {
             card_build_failed();
         }
@@ -987,7 +990,9 @@ pub fn start(e: &Entry) -> Result<(), String> {
             }
             std::thread::sleep(Duration::from_secs(2));
         }
-        let result = match (up, servers::get(&id)) {
+        let entry = servers::get(&id);
+        let log_path = entry.as_ref().map(|e| e.dir.join(OUT_LOG)).unwrap_or_default();
+        let result = match (up, entry) {
             (false, _) => Err(crate::i18n::Msg::new("voice.serverDidntComeVoice", "The server didn't come up, so voice wasn't started.").en()),
             (true, None) => Err(crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en()),
             // (turned off, or off and on again, while it waited: not this one's to start)
@@ -1003,7 +1008,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
                 // its voice; a leftover ends itself once its server is gone, or at the next start)
                 Ok(child) if still => {
                     r.errors.remove(&id);
-                    r.procs.insert(id.clone(), Proc { child, card, started: Instant::now() });
+                    r.procs.insert(id.clone(), Proc { child, card, started: Instant::now(), log: Some(log_path) });
                     None
                 }
                 Ok(child) => Some(child),
@@ -1566,12 +1571,12 @@ mod tests {
     fn server_voice_that_dies_mid_session_is_started_again() {
         let mut r = Runs::default();
         // (running: left alone)
-        r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now() });
+        r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now(), log: None });
         assert!(alive(&mut r, "s1") && r.restart.is_empty());
         // killed: noticed, to be started again (watch() does it), said so on its page
         for n in 1..=RESTARTS_MAX {
             if n > 1 {
-                r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now() });
+                r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now(), log: None });
             }
             let p = r.procs.get_mut("s1").unwrap();
             p.child.kill().unwrap();
@@ -1582,7 +1587,7 @@ mod tests {
             r.restart.remove("s1");
         }
         // one more within 10 minutes: left for a person to turn off and on
-        r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now() });
+        r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now(), log: None });
         let p = r.procs.get_mut("s1").unwrap();
         p.child.kill().unwrap();
         p.child.wait().unwrap();
@@ -1638,13 +1643,13 @@ mod tests {
         // a card build that ended with 0 (its server gone) within a minute: not the card
         card_retry();
         let mut r = Runs::default();
-        r.procs.insert("s2".into(), Proc { child: sleeper(), card: true, started: Instant::now() });
+        r.procs.insert("s2".into(), Proc { child: sleeper(), card: true, started: Instant::now(), log: None });
         let p = r.procs.get_mut("s2").unwrap();
         p.child.kill().unwrap();
         p.child.wait().unwrap();
         ended(&mut r, "s2", Instant::now(), Some(ended_with(0)));
         assert!(!VK_FAILED.load(std::sync::atomic::Ordering::SeqCst));
-        r.procs.insert("s2".into(), Proc { child: sleeper(), card: true, started: Instant::now() });
+        r.procs.insert("s2".into(), Proc { child: sleeper(), card: true, started: Instant::now(), log: None });
         let p = r.procs.get_mut("s2").unwrap();
         p.child.kill().unwrap();
         p.child.wait().unwrap();

@@ -127,10 +127,13 @@ const RESTARTS_MAX: usize = 3;
 /// build; one that never got ready, or kept ending, is given up on
 fn reap_ended(r: &mut Runner, now: Instant) {
     let Some(x) = r.run.as_mut() else { return };
-    if matches!(x.child.try_wait(), Ok(None)) {
-        return;
-    }
+    let code = match x.child.try_wait() {
+        Ok(None) => return,
+        Ok(Some(st)) => st.code(),
+        Err(_) => None,
+    };
     let (was_ready, on_card) = (x.ready, x.on_card);
+    crate::diagnostics::log_helper("ls-intent", &format!("ended by itself ({}, {}, {})", crate::smartchat::runtime::exit_text(code), if was_ready { "after it was ready" } else { "before it was ready" }, if on_card { "graphics card build" } else { "processor build" }), &log_tail(&err_log(), 20));
     r.run = None;
     r.runs_on = None;
     r.deaths.retain(|t| now.duration_since(*t) < Duration::from_secs(600));
@@ -348,6 +351,19 @@ fn games(st: &Shared) -> Vec<(String, std::sync::Arc<crate::game::Game>)> {
         .collect()
 }
 
+/// ls-intent's own output (written again at each start; its last lines go in the helpers' log when it
+/// ends by itself)
+fn err_log() -> PathBuf {
+    crate::sys::app_dir().join("ls-intent.log")
+}
+
+/// The last `n` lines of a log file.
+pub(crate) fn log_tail(path: &std::path::Path, n: usize) -> Vec<String> {
+    let text = std::fs::read(path).map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
+    let lines: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).collect();
+    lines[lines.len().saturating_sub(n)..].iter().map(|l| l.to_string()).collect()
+}
+
 /// Something on this computer has voice commands or AI Conversation on.
 fn wanted() -> bool {
     load_settings().smart_chat || crate::playvoice::is_on() || crate::servers::load().iter().any(|e| e.remote.is_none() && (e.chatty.enabled || e.voice.enabled))
@@ -365,6 +381,11 @@ fn start(model: &std::path::Path, no_card: bool) -> Option<Running> {
     let stub = tests::STUB_EXE.lock().unwrap_or_else(|e| e.into_inner()).clone();
     #[cfg(not(test))]
     let stub: Option<PathBuf> = None;
+    // (its processor build is made for AVX2 and FMA, like ls-voice's: an older processor would crash it
+    // at once, so the game's phrase matcher reads orders there)
+    if stub.is_none() && crate::voice::cpu_too_old().is_some() {
+        return None;
+    }
     let card = stub.is_none() && !no_card && card_here();
     let vk = (card && !cfg!(target_os = "macos")).then(|| crate::voice::program("ls-intent-vk", "intent-agent")).flatten();
     let on_card = card && (vk.is_some() || cfg!(target_os = "macos"));
@@ -380,7 +401,9 @@ fn start(model: &std::path::Path, no_card: bool) -> Option<Running> {
     }
     // (it ends when its stdin closes: the app keeps it open, so a crashed app leaves no model behind)
     cmd.arg("--parent-stdin");
-    cmd.stdout(Stdio::piped()).stderr(Stdio::null());
+    // (what it writes on the way goes to a log of its own, for the helpers' log when it ends by itself)
+    let err = std::fs::File::create(err_log()).map(Stdio::from).unwrap_or_else(|_| Stdio::null());
+    cmd.stdout(Stdio::piped()).stderr(err);
     let mut child = crate::sys::spawn_tied(cmd).ok()?;
     // its "ready" line says it's warm and where the model went
     let said_ready = Arc::new(AtomicBool::new(false));

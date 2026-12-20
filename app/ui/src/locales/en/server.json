@@ -1747,13 +1747,19 @@
     "noAnswerFromTheModel": "No answer from the model.",
     "noSuchServer": "No such server.",
     "notItsLanguage": "This model doesn't write that language, so a written line would be used.",
+    "retrySoon": "It starts again in {{secs}} s (try {{n}} of {{max}}).",
     "runtime": {
       "couldntFindFreePort": "Couldn't find a free port on this computer.",
       "couldntMakeFolderWhy": "Couldn't make the folder for {{what}} ({{reason}}).",
       "couldntStartLlamaServer": "Couldn't start llama-server ({{reason}}).",
       "couldntUnpackLlamaCpp": "Couldn't unpack llama.cpp ({{reason}}).",
+      "cpuCantRun": "llama-server stopped: this computer's processor can't run it ({{code}}). Copy the diagnostics from Settings for a bug report.",
+      "crashedAtStart": "llama-server crashed as it started ({{code}}), before it wrote anything. Copy the diagnostics from Settings for a bug report.",
       "downloadIsntFileLoner": "The download of {{what}} isn't the file Loner-Strike expects (it changed upstream), so it wasn't kept.",
-      "llamaCppDownloadMissing": "The llama.cpp download is missing llama-server."
+      "filesMissing": "llama-server couldn't start: one of its files is missing or damaged ({{code}}). An antivirus may have removed it: remove the AI Conversation model and download it again.",
+      "llamaCppDownloadMissing": "The llama.cpp download is missing llama-server.",
+      "outOfMemory": "llama-server ran out of memory ({{code}}). Close other programs, or pick the Light model.",
+      "stoppedUnexpectedly": "llama-server stopped unexpectedly ({{code}})."
     },
     "smarterChatDoesntRun": "AI Conversation doesn't run on this kind of computer yet.",
     "tooSlowSoAWritten": "Too slow, so a written line would be used.",

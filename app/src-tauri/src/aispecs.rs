@@ -176,21 +176,29 @@ fn ram_at_least(ram: u64, gb: u64) -> bool {
 /// (feature, "rec" | "ok" | "slow" | "no", why) for this computer
 pub fn verdicts(f: &Facts) -> Vec<(&'static str, &'static str, &'static str)> {
     let mut out = vec![];
-    out.push(match f.orders_ms {
-        Some(ms) if ms <= 600 => ("orders_small", "rec", "measured"),
-        Some(ms) if ms <= 1500 => ("orders_small", "ok", "measured"),
-        Some(_) => ("orders_small", "slow", "measured"),
-        None if f.card => ("orders_small", "rec", "card"),
-        None if f.cores >= 4 => ("orders_small", "rec", "cpu"),
-        None => ("orders_small", "ok", "few-threads"),
-    });
-    if f.big_offered {
-        out.push(match (f.big_fits, f.orders_ms.is_some()) {
-            (true, true) => ("orders_big", "rec", "measured"),
-            (true, false) => ("orders_big", "rec", "apple"),
-            (false, true) => ("orders_big", "slow", "measured"),
-            (false, false) => ("orders_big", "ok", "not-measured"),
+    // (ls-intent's processor code is made for AVX2, like ls-voice's: without it orders go to the phrase matcher)
+    if !f.avx2 {
+        out.push(("orders_small", "no", "no-avx2"));
+        if f.big_offered {
+            out.push(("orders_big", "no", "no-avx2"));
+        }
+    } else {
+        out.push(match f.orders_ms {
+            Some(ms) if ms <= 600 => ("orders_small", "rec", "measured"),
+            Some(ms) if ms <= 1500 => ("orders_small", "ok", "measured"),
+            Some(_) => ("orders_small", "slow", "measured"),
+            None if f.card => ("orders_small", "rec", "card"),
+            None if f.cores >= 4 => ("orders_small", "rec", "cpu"),
+            None => ("orders_small", "ok", "few-threads"),
         });
+        if f.big_offered {
+            out.push(match (f.big_fits, f.orders_ms.is_some()) {
+                (true, true) => ("orders_big", "rec", "measured"),
+                (true, false) => ("orders_big", "rec", "apple"),
+                (false, true) => ("orders_big", "slow", "measured"),
+                (false, false) => ("orders_big", "ok", "not-measured"),
+            });
+        }
     }
     let enough = |t: usize, gb: u64| f.cores >= t && ram_at_least(f.ram, gb);
     // (on the card the processor's threads don't decide it; Full there is the pick)
@@ -303,11 +311,17 @@ mod tests {
         assert_eq!(get(&v, "voices_live").0, "slow");
         assert_eq!(get(&v, "speech_base"), ("ok", "few-threads"));
         assert_eq!(get(&v, "speech_small"), ("slow", "below-min"));
-        // an old processor: no speech; a slow measured order model
+        // a slow measured order model
+        let v = verdicts(&Facts { orders_ms: Some(2000), ..small });
+        assert_eq!(get(&v, "orders_small"), ("slow", "measured"));
+        // an old processor (no AVX2): no speech and no order model (ls-intent and ls-voice are made for AVX2;
+        // the game's phrase matcher reads orders), AI Conversation still runs (llama.cpp picks its build)
         let old = Facts { avx2: false, orders_ms: Some(2000), ..small };
         let v = verdicts(&old);
         assert_eq!(get(&v, "speech_base").0, "no");
-        assert_eq!(get(&v, "orders_small"), ("slow", "measured"));
+        assert_eq!(get(&v, "orders_small"), ("no", "no-avx2"));
+        assert_eq!(get(&v, "orders_big"), ("no", "no-avx2"));
+        assert_eq!(get(&v, "ai_light"), ("rec", "fits"));
         // the big one isn't listed while it isn't offered
         assert!(verdicts(&Facts { big_offered: false, ..pc() }).iter().all(|x| x.0 != "orders_big"));
     }
