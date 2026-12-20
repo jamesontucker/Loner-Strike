@@ -40,9 +40,13 @@ test("GameBanana's Install names where it goes: your game, or the server", async
   await page.locator(".content").getByText("surf_mesa").first().click();
   await expect(page.locator(".sheet").getByRole("button", { name: "Install in your game" })).toBeVisible();
   await shot(page, "hostux-gb-install-game");
-  await page.keyboard.press("Escape");
+  // (closed with its own button: an Escape pressed while the sheet was still opening could miss it
+  // under load, leaving it over the sidebar; the merged install-4 run timed out there at 1024)
+  await page.locator(".sheet").getByRole("button", { name: "Close", exact: true }).click();
+  await expect(page.locator(".sheet")).toHaveCount(0);
   await openServer(page, "Dust2 only");
   await openTab(page, "more");
+  await expect(page.locator(".server-nav [aria-current=page]")).toHaveText("Get maps & more");
   await page.locator(".content").getByText("surf_mesa").first().click();
   await expect(page.locator(".sheet").getByRole("button", { name: "Install on Dust2 only" })).toBeVisible();
   await shot(page, "hostux-gb-install-server");
