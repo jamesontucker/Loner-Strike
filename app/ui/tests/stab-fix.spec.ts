@@ -144,3 +144,13 @@ test("UI-05: a value the app would round or refuse is marked, said, and never se
   await expect.poll(() => posts.filter(([p]) => p === "/api/app/mode-tables").map(([, b]) => b.rows)).toEqual([[{ id: "batman", values: { health: "200", gravity: "0.8" } }]]);
   expect(errors).toEqual([]);
 });
+
+test("UI-06: Jump to finds Auto radar (Settings › Game)", async ({ page }) => {
+  await open(page, { section: "play" });
+  await page.locator(".jump-btn").click();
+  const jump = page.getByRole("dialog", { name: "Jump to" });
+  for (const word of ["radar", "overview"]) {
+    await jump.getByRole("combobox").fill(word);
+    await expect(jump.getByRole("option").filter({ hasText: /^Game/ }).filter({ hasText: "Settings" })).toHaveCount(1);
+  }
+});

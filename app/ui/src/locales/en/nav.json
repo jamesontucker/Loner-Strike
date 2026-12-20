@@ -313,7 +313,7 @@
     "settings_app": "app language start quit close",
     "settings_notifications": "notifications alerts notify sound",
     "settings_privacy": "privacy memory remember data forget",
-    "settings_game": "game folder steam cs 1.6 condition zero switch",
+    "settings_game": "game folder steam cs 1.6 condition zero switch radar overview auto radar minimap maps",
     "settings_setup": "setup install repair reinstall uninstall remove",
     "settings_downloads": "downloads models ai voice voices size features install",
     "settings_backup": "backup restore export import save",
