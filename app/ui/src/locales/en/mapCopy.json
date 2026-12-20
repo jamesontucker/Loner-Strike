@@ -87,5 +87,14 @@
     "remove": "Remove",
     "removing": "Removing…",
     "removed": "Removed {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} is playing, and {{count}} of its maps isn't on this server.",
+    "notOnServer_other": "{{mode}} is playing, and {{count}} of its maps aren't on this server.",
+    "notOnServerBefore_one": "{{count}} of {{mode}}'s maps isn't on this server.",
+    "notOnServerBefore_other": "{{count}} of {{mode}}'s maps aren't on this server.",
+    "copiedWhenSwitching": "They're copied to the server as it switches.",
+    "copyAfter": "Copy them from the Modes page once it's switched.",
+    "rotation": "Its rotation is in Rotation & extras ›"
   }
 }

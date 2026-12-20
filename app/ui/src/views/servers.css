@@ -22,3 +22,6 @@
 .status-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-faint); }
 .status-value { margin: 6px 0 4px; font-weight: 600; }
 @media (max-width: 1100px) { .status-grid { grid-template-columns: 1fr; } }
+/* a mode's maps a server lacks, over its mode cards and in the switch (MapCopy.tsx ModeMapsMissing) */
+.mode-maps-missing { margin: 0 0 12px; }
+.mode-maps-missing p { margin: 0; }
