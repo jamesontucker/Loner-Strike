@@ -246,6 +246,56 @@ fn core_is_outdated_until_its_plugins_build() {
     let _ = std::fs::remove_dir_all(root);
 }
 
+/// A part that compiles its plugins in the game is outdated when what they're built with changes, not
+/// only its own folder: the shared includes (plugins/scripting/include) and every mod's include folder
+/// (install 4: Hide and Seek stayed built against an ls_cmd.inc from before 97d85998d). A part that
+/// compiles nothing isn't; the compiler's pin is in both the core's and a compiling part's fingerprint.
+#[test]
+fn a_compiled_part_is_outdated_when_a_shared_include_changes() {
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "incver-").unwrap();
+    // (each variant its own resource folder: shipped_version is worked out once per folder and part)
+    let res = |name: &str, ls_cmd: &str, zombie_inc: &str, own: &str| {
+        let r = root.join(name);
+        let w = |rel: &str, text: &str| {
+            let p = r.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, text).unwrap();
+        };
+        w("catalog/components.json", r#"{"components": [{"id": "mode-hns", "kind": "mode"}, {"id": "mode-maps", "kind": "mode"}]}"#);
+        w("catalog/parts/mode-hns.json", r#"{"id": "mode-hns", "kind": "mode", "vendor": "mods/hns", "compile": [{"src": "hns/hidenseek.sma", "out": "hidenseek"}]}"#);
+        w("catalog/parts/mode-maps.json", r#"{"id": "mode-maps", "kind": "mode", "vendor": "mods/maps"}"#);
+        w("mods/hns/addons/amxmodx/scripting/hns/hidenseek.sma", own);
+        w("mods/maps/maps/x.txt", "a map list");
+        w("mods/zombie/addons/amxmodx/scripting/include/zombieplague.inc", zombie_inc);
+        w("plugins/scripting/include/ls_cmd.inc", ls_cmd);
+        r
+    };
+    let v = |r: &std::path::Path, id: &str| shipped_version(r, id);
+    let base = res("a", "stock ls_brain_now() {}", "native zp_get();", "#include <ls_cmd>");
+    let same = res("b", "stock ls_brain_now() {}", "native zp_get();", "#include <ls_cmd>");
+    let inc = res("c", "stock ls_brain_now() { ls_cmd_said(); }", "native zp_get();", "#include <ls_cmd>");
+    let modinc = res("d", "stock ls_brain_now() {}", "native zp_get(); native zp_set();", "#include <ls_cmd>");
+    let own = res("e", "stock ls_brain_now() {}", "native zp_get();", "#include <ls_cmd> // changed");
+    assert_eq!(v(&base, "mode-hns"), v(&same, "mode-hns"), "the same files, the same fingerprint");
+    assert_ne!(v(&base, "mode-hns"), v(&inc, "mode-hns"), "a shared include changed");
+    assert_ne!(v(&base, "mode-hns"), v(&modinc, "mode-hns"), "a mod's include folder changed");
+    assert_ne!(v(&base, "mode-hns"), v(&own, "mode-hns"), "its own source changed");
+    // a part that compiles nothing doesn't change with the includes
+    assert_eq!(v(&base, "mode-maps"), v(&inc, "mode-maps"));
+    assert_eq!(v(&base, "mode-maps"), v(&modinc, "mode-maps"));
+    // the core: its plugins/ tree has the shared includes; a mod's include folder is in it too
+    assert_ne!(v(&base, "core"), v(&modinc, "core"));
+    // so a game whose mode was set up before the include changed is offered it again
+    let game = root.join("game");
+    let mut rec = Record::open(&game);
+    rec.done("mode-hns", json!(v(&base, "mode-hns"))).unwrap();
+    assert!(outdated(&base, &rec).is_empty());
+    assert_eq!(outdated(&inc, &rec), vec!["mode-hns".to_string()]);
+    assert!(compile_inputs(&base).iter().any(|p| p.ends_with("mods/zombie/addons/amxmodx/scripting/include")));
+    assert!(compiler_version().len() == 16);
+    let _ = std::fs::remove_dir_all(root);
+}
+
 /// A 0.1.2 game (foundation noted as 1, the original ReGameDLL) is offered the forked one
 /// once; after that the foundation isn't flagged again
 #[test]

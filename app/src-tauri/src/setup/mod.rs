@@ -124,10 +124,29 @@ pub fn shipped_version(res: &Path, id: &str) -> String {
         for c in crate::tools::tactics::era::CZ_MAPS {
             h.update(format!("{} {} {:?} {:?}", c.map, c.of, c.offset, c.moves).as_bytes());
         }
+        // (and what its plugins are built with besides plugins/: the mods' include folders - gm_zpbots and
+        // friends include a mode's own - and the compiler)
+        for inc in compile_inputs(res).into_iter().skip(1) {
+            h.update(inc.strip_prefix(res).unwrap_or(&inc).to_string_lossy().replace('\\', "/").as_bytes());
+            tree(&mut h, &inc);
+        }
+        h.update(compiler_version().as_bytes());
     } else if let Some(c) = components::load_catalog(res).ok().and_then(|cat| cat.into_iter().find(|c| c["id"] == id)) {
         h.update(c.to_string().as_bytes());
         if let Some(v) = c["vendor"].as_str() {
             tree(&mut h, &res.join(v));
+        }
+        // a part that compiles its plugins in the game is built with more than its own folder: the
+        // shared includes (plugins/scripting/include, which our bot fixes include: ls_cmd, ls_plans...),
+        // every mod's include folder (they all land in the game's scripting/include) and the compiler.
+        // A change to any of them is an update too, or its plugins stay built against the old ones
+        // (install 4: Hide and Seek's built against an ls_cmd.inc from before 97d85998d)
+        if c["compile"].as_array().is_some_and(|b| !b.is_empty()) {
+            for inc in compile_inputs(res) {
+                h.update(inc.strip_prefix(res).unwrap_or(&inc).to_string_lossy().replace('\\', "/").as_bytes());
+                tree(&mut h, &inc);
+            }
+            h.update(compiler_version().as_bytes());
         }
         // our bot fixes for a downloaded mod: a change to them is an update too
         for p in c["patches"].as_array().into_iter().flatten().filter_map(|p| p.as_str()) {
@@ -138,6 +157,24 @@ pub fn shipped_version(res: &Path, id: &str) -> String {
     let v = format!("{:x}", h.finalize())[..16].to_string();
     CACHE.lock().unwrap().get_or_insert_with(Default::default).insert(key, v.clone());
     v
+}
+
+/// The folders a compiled part's plugins are built against besides its own: our shared includes and
+/// every mod's include folder (sorted, so the fingerprint doesn't depend on the folder listing's order)
+pub fn compile_inputs(res: &Path) -> Vec<PathBuf> {
+    let mut dirs = vec![res.join("plugins").join("scripting").join("include")];
+    let mut mods: Vec<PathBuf> = std::fs::read_dir(res.join("mods"))
+        .map(|rd| rd.flatten().map(|e| e.path().join("addons").join("amxmodx").join("scripting").join("include")).filter(|p| p.is_dir()).collect())
+        .unwrap_or_default();
+    mods.sort();
+    dirs.extend(mods);
+    dirs
+}
+
+/// The plugin compiler (amxxpc and the stock includes come with AMX Mod X): a new pinned release
+/// rebuilds every compiled part
+pub fn compiler_version() -> String {
+    format!("{}{}", &foundation::AMXX_BASE.sha256[..8], &foundation::AMXX_BASE_LINUX.sha256[..8])
 }
 
 /// The foundation's version: our ReGameDLL and (for servers) ReHLDS and Reunion, so a new
