@@ -26,7 +26,8 @@ use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::process::{Child, Stdio};
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 /// One of Loner-Strike's fine-tunes of Qwen3 (Apache 2.0), on its mirror.
@@ -96,6 +97,8 @@ struct Running {
     started: Instant,
     /// the graphics card build, asked to put the model on the card
     on_card: bool,
+    /// it said "ready on" (after its warm-up, SC-4): only then is it ready, whatever its port does
+    said_ready: Arc<AtomicBool>,
 }
 
 #[derive(Default)]
@@ -379,19 +382,22 @@ fn start(model: &std::path::Path, no_card: bool) -> Option<Running> {
     cmd.arg("--parent-stdin");
     cmd.stdout(Stdio::piped()).stderr(Stdio::null());
     let mut child = crate::sys::spawn_tied(cmd).ok()?;
-    // its "ready" line says where the model went
+    // its "ready" line says it's warm and where the model went
+    let said_ready = Arc::new(AtomicBool::new(false));
     if let Some(out) = child.stdout.take() {
+        let said = said_ready.clone();
         std::thread::spawn(move || {
             use std::io::BufRead;
             for l in std::io::BufReader::new(out).lines().map_while(Result::ok) {
                 if let Some(at) = l.find("ready on ") {
                     let place = l[at..].split_once(" (").map(|(_, w)| w.trim_end_matches(')').to_string()).unwrap_or_else(|| "cpu".into());
                     with_run(|r| r.runs_on = Some(place));
+                    said.store(true, Ordering::SeqCst);
                 }
             }
         });
     }
-    Some(Running { child, port, file: model.to_path_buf(), ready: false, started: Instant::now(), on_card })
+    Some(Running { child, port, file: model.to_path_buf(), ready: false, started: Instant::now(), on_card, said_ready })
 }
 
 /// A graphics card the model can use: Vulkan's loader (installed with a card's driver: vulkan-1.dll
@@ -413,9 +419,9 @@ fn card_here() -> bool {
 /// "cpu", from its ready line; not yet said: measured another time). Takes RUN once (not under it).
 fn measure(port: u16, small: bool) {
     use std::io::{Read, Write};
-    // (the ready line comes as it starts listening: a moment for it)
+    // (ready means its ready line was read, which says the place: a moment for it all the same)
     let mut place = None;
-    for _ in 0..20 {
+    for _ in 0..50 {
         place = with_run(|r| r.run.as_ref().filter(|x| x.port == port).and(r.runs_on.clone()));
         if place.is_some() {
             break;
@@ -490,7 +496,7 @@ fn keep_running(file: Option<PathBuf>, no_games: bool, start: impl FnOnce(&std::
         reap_ended(r, Instant::now());
         if let Some(x) = r.run.as_mut() {
             if !x.ready {
-                probe = Some((x.port, x.started));
+                probe = Some((x.port, x.started, x.said_ready.load(Ordering::SeqCst)));
             }
         }
         (true, probe)
@@ -499,11 +505,12 @@ fn keep_running(file: Option<PathBuf>, no_games: bool, start: impl FnOnce(&std::
         crate::sys::stop_child(c, Duration::from_secs(1));
     }
     let Some(file) = file.filter(|_| go_on) else { return String::new() };
-    // 2. (it listens once the model's loaded)
-    let listens = probe.map(|(port, _)| std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), Duration::from_millis(200)).is_ok());
+    // 2. (it listens once the model's loaded and warmed, and says "ready on": both, SC-4; a port that
+    // answers alone was taken as ready during the warm-up of builds that listened first)
+    let listens = probe.map(|(port, _, said)| said && std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), Duration::from_millis(200)).is_ok());
     // 3. what the look found (the same run still), and whether to start one
     let start_with = with_run(|r| {
-        if let (Some((port, started)), Some(ok)) = (probe, listens) {
+        if let (Some((port, started, _)), Some(ok)) = (probe, listens) {
             if let Some(x) = r.run.as_mut().filter(|x| x.port == port && x.started == started) {
                 x.ready = ok;
                 if ok {
@@ -793,7 +800,7 @@ mod tests {
         let mut child = sleeper();
         child.kill().unwrap();
         child.wait().unwrap();
-        Running { child, port: 1, file: PathBuf::from("m.gguf"), ready, started: Instant::now(), on_card }
+        Running { child, port: 1, file: PathBuf::from("m.gguf"), ready, started: Instant::now(), on_card, said_ready: Default::default() }
     }
 
     #[test]
@@ -802,7 +809,7 @@ mod tests {
         let mut r = Runner::default();
         // (still running: left alone)
         let mut alive = sleeper();
-        r.run = Some(Running { child: sleeper(), port: 1, file: PathBuf::from("m.gguf"), ready: true, started: now, on_card: true });
+        r.run = Some(Running { child: sleeper(), port: 1, file: PathBuf::from("m.gguf"), ready: true, started: now, on_card: true, said_ready: Default::default() });
         reap_ended(&mut r, now);
         assert!(r.run.is_some());
         let _ = r.run.take().map(|mut x| x.child.kill());
@@ -883,8 +890,12 @@ mod tests {
         // the AI & voice tab's look at it isn't kept waiting
         assert!(!with_run(|r| r.failed));
         assert_eq!(tick_once(Some(model.clone()), false), "", "still nothing on its port");
-        // its port listens: ready, and the games are told where
+        // its port listens, but it hasn't said "ready on" (still warming up): not ready yet (SC-4)
         let l = std::net::TcpListener::bind(("127.0.0.1", port)).unwrap();
+        assert_eq!(tick_once(Some(model.clone()), false), "", "a port that answers isn't ready before the ready line");
+        assert!(with_run(|r| r.run.as_ref().is_some_and(|x| !x.ready)));
+        // it said so: ready, and the games are told where
+        with_run(|r| r.run.as_ref().unwrap().said_ready.store(true, Ordering::SeqCst));
         assert_eq!(tick_once(Some(model.clone()), false), format!("127.0.0.1:{port}"));
         assert!(with_run(|r| r.run.as_ref().is_some_and(|x| x.ready)));
         drop(l);

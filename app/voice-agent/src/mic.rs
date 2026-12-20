@@ -315,9 +315,12 @@ pub fn run(v: &[String]) {
     println!("ls-voice: listening to {name} ({} Hz), {}", rate, if a.mode == Mode::Always { "always on" } else { "push to talk" });
 
     console.send("state starting");
-    let (tx, rx) = mpsc::channel::<Clip>();
+    let lines = std::sync::Arc::new(crate::lines::Lines::default());
     let how = crate::Hearing::new(&a.model, a.threads, &a.language);
-    let worker = std::thread::spawn(move || crate::hear(rx, how, game::Game::in_dir(&data), true));
+    let worker = {
+        let lines = lines.clone();
+        std::thread::spawn(move || crate::hear(&lines, how, game::Game::in_dir(&data), true))
+    };
 
     let mut seg = Segmenter::new(a.mode);
     let mut frames = Frames::new(rate);
@@ -350,9 +353,8 @@ pub fn run(v: &[String]) {
         // (held lines go as soon as the game answers; ones older than HOLD are dropped)
         if !held.is_empty() && console.status().is_some() {
             for (at, audio) in held.drain(..) {
-                if at.elapsed() <= HOLD && tx.send(Clip { who: "host".into(), sound: Sound::Pcm16k(audio), key: a.mode == Mode::PushToTalk }).is_err() {
-                    eprintln!("ls-voice: the hearing stopped");
-                    std::process::exit(1);
+                if at.elapsed() <= HOLD {
+                    lines.push(Clip { who: "host".into(), sound: Sound::Pcm16k(audio), key: a.mode == Mode::PushToTalk, queued: Instant::now() });
                 }
             }
         }
@@ -371,7 +373,8 @@ pub fn run(v: &[String]) {
                     }
                     continue;
                 }
-                if tx.send(Clip { who: "host".into(), sound: Sound::Pcm16k(audio), key: a.mode == Mode::PushToTalk }).is_err() {
+                lines.push(Clip { who: "host".into(), sound: Sound::Pcm16k(audio), key: a.mode == Mode::PushToTalk, queued: Instant::now() });
+                if worker.is_finished() {
                     eprintln!("ls-voice: the hearing stopped");
                     let _ = worker.join();
                     std::process::exit(1);

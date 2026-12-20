@@ -94,8 +94,10 @@ const DIR: &str = "loner-strike/botvoice";
 /// ls-tts listens this far above its server's port, on 127.0.0.1 (27015 -> 27915; voice 600, AI
 /// Conversation 700, orders 800)
 const PORT_OFFSET: u16 = 900;
-/// Raised whenever the unit's text changes
-const UNIT_REV: &str = "loner-strike tts unit 1";
+/// Raised whenever the unit's text changes (2: --wait 6500, gm_botvoice's longer chat-line wait). The
+/// unit's text is in applied_key() as well (unit_key), so a change reaches servers set up before even
+/// when this isn't raised.
+const UNIT_REV: &str = "loner-strike tts unit 2";
 /// The programs in the app's resources (their sha256 files beside them), and on the machine
 const RES: &str = "linux/ls-tts/ls-tts";
 const RES_VK: &str = "linux/ls-tts/ls-tts-vk";
@@ -126,15 +128,38 @@ fn data_dir(e: &Entry) -> String {
     format!("{}/{}/addons/amxmodx/data", remote::server_dir(&e.id), e.game)
 }
 
-/// The pack's, the model's and ls-tts's checksums together: a new app with any of them new sets the
-/// server up again (and tests again)
+/// The pack's, the model's, ls-tts's and the service unit's checksums together: a new app with any of
+/// them new sets the server up again (and tests again)
 pub fn applied_key() -> String {
     let sha = |rel: &str| shipped_sha(rel).unwrap_or_else(|| "none".into());
-    format!("pack {} {}|tts {} {}|model {} {}", PACK.version, &PACK.sha256[..12], &sha(RES)[..sha(RES).len().min(12)], &sha(RES_VK)[..sha(RES_VK).len().min(12)], &TALKER.sha256[..12], &CODEC.sha256[..12])
+    format!(
+        "pack {} {}|tts {} {}|model {} {}|unit {}",
+        PACK.version,
+        &PACK.sha256[..12],
+        &sha(RES)[..sha(RES).len().min(12)],
+        &sha(RES_VK)[..sha(RES_VK).len().min(12)],
+        &TALKER.sha256[..12],
+        &CODEC.sha256[..12],
+        unit_key()
+    )
 }
 
-/// A program's sha256 as the app ships it (its .sha256 file), without reading the program
-fn shipped_sha(rel: &str) -> Option<String> {
+/// The service's unit as every server gets it alike: its rev, its text and the settings filled into it
+/// (SC-5, 2.0 review: applied_key had only the programs and models, so a change to the unit alone, like
+/// this cut's --wait 6500, never reached servers set up before; UNIT_REV was written but never compared)
+fn unit_key() -> String {
+    unit_key_of(local::TTS_CEILING_MS)
+}
+
+fn unit_key_of(wait_ms: u32) -> String {
+    use sha2::{Digest, Sha256};
+    let text = format!("{UNIT_REV}\n{LIVE_ON}\n{SOCKETS}\nwait {wait_ms} usable {} memmax {MEM_MAX_MB} memkb {MEM_KB} ready {READY_WAIT_S} worse {FRAMES_WORSE_MS}", local::USABLE_MS);
+    Sha256::digest(text.as_bytes()).iter().take(6).map(|b| format!("{b:02x}")).collect()
+}
+
+/// A program's sha256 as the app ships it (its .sha256 file), without reading the program (voice.rs
+/// too, for ls-voice and ls-intent)
+pub(crate) fn shipped_sha(rel: &str) -> Option<String> {
     let mut places: Vec<std::path::PathBuf> = super::pack::res().map(|r| vec![r.join(rel)]).unwrap_or_default();
     if cfg!(debug_assertions) {
         places.push(crate::setup::repo_root().join("app/src-tauri/resources").join(rel));
@@ -1014,6 +1039,20 @@ pub fn routes() -> Router<crate::server::Shared> {
 mod tests {
     use super::*;
 
+    /// SC-5: a change to the service's unit alone (this cut: --wait 4000 -> 6500) changes what a server
+    /// was set up with, so the next start sets it up again
+    #[test]
+    fn a_unit_change_alone_sets_servers_up_again() {
+        let k = applied_key();
+        assert!(k.ends_with(&format!("|unit {}", unit_key_of(local::TTS_CEILING_MS))), "{k}");
+        assert_ne!(unit_key_of(4000), unit_key_of(6500));
+        assert!(!k.contains(&unit_key_of(4000)));
+        // (what a server set up by 2.0's earlier cuts recorded: no unit in it)
+        let before = k.rsplit_once("|unit ").unwrap().0;
+        assert_ne!(before, k);
+        assert!(LIVE_ON.contains("--wait __WAITMS__"), "the wait is filled into the unit");
+    }
+
     fn server(id: &str, port: u16) -> Entry {
         let mut e: Entry = serde_json::from_value(json!({"id": id, "name": format!("Server {id}"), "game": "cstrike", "port": port, "dir": "/tmp/x",
             "kind": "linux", "ready": true, "maxplayers": 12}))
@@ -1086,9 +1125,10 @@ mod tests {
         assert!(at("@@STEP model") < off_now && off_now < at("sudo -n systemctl stop lonerstrike-a-tts"), "{on}");
         assert!(at("@@RESULT $VERDICT") < on.rfind("' \"$LIVE\" \"$WAIT\" > \"$B/next-a.cfg\"").unwrap());
         // sandboxed like ls-voice, below the game, with sec-120's socket list
-        for l in ["CPUWeight=20", "Nice=10", "ProtectSystem=strict", "ProtectHome=read-only", "IPAddressAllow=localhost", "PartOf=lonerstrike-a.service", "InaccessiblePaths=-/run/user -/run/dbus", "NoNewPrivileges=yes", "# loner-strike tts unit 1"] {
+        for l in ["CPUWeight=20", "Nice=10", "ProtectSystem=strict", "ProtectHome=read-only", "IPAddressAllow=localhost", "PartOf=lonerstrike-a.service", "InaccessiblePaths=-/run/user -/run/dbus", "NoNewPrivileges=yes"] {
             assert!(on.contains(l), "{l}");
         }
+        assert!(on.contains(&format!("# {UNIT_REV}\n")));
         // (ls-tts's ceiling: a chat line may wait up to 6 s while the model is slow)
         assert!(on.contains(&format!("--port 27915 --device $DEV --takes $TAKES --wait {}", local::TTS_CEILING_MS)));
         // the card only when asked and there

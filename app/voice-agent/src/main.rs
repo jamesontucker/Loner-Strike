@@ -23,13 +23,14 @@
 mod clean;
 mod game;
 mod lang;
+mod lines;
 mod mic;
 mod segment;
 mod steam;
 
 use std::collections::{HashMap, HashSet};
 use std::net::UdpSocket;
-use std::sync::mpsc;
+use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -44,6 +45,10 @@ const LONGEST: Duration = Duration::from_secs(12);
 const FEWEST: usize = 4;
 /// A key held this long (0.6 s at 16 kHz) with nothing heard in it: the player's told so.
 const MISS_SAMPLES: usize = 9600;
+/// One player's talk kept at most (SC-1): far over a real 12 s line (the game's packets are ~100 bytes
+/// each 60 ms, 20 KB for 12 s), far under what 4 KB packets as fast as they come could pile up
+const TALK_BYTES: usize = 256 * 1024;
+const TALK_PACKETS: usize = 1024;
 
 struct Args {
     feed: u16,
@@ -90,9 +95,21 @@ struct Talk {
     last: Instant,
     /// the last packet said the key was let go
     key_up: bool,
+    /// the bytes kept
+    bytes: usize,
 }
 
 impl Talk {
+    /// Keeps a packet, unless the talk already holds TALK_BYTES or TALK_PACKETS (false: dropped)
+    fn keep(&mut self, p: &[u8]) -> bool {
+        if self.packets.len() >= TALK_PACKETS || self.bytes + p.len() > TALK_BYTES {
+            return false;
+        }
+        self.bytes += p.len();
+        self.packets.push(p.to_vec());
+        true
+    }
+
     /// Over: the key let go (and nothing more since), a pause, or a very long talk
     fn over(&self) -> bool {
         (self.key_up && self.last.elapsed() >= KEY_UP) || self.last.elapsed() > PAUSE || self.first.elapsed() > LONGEST
@@ -107,6 +124,8 @@ pub(crate) struct Clip {
     /// said with a key held (push to talk, or a player's voice on a server): nothing heard in it
     /// is worth saying so
     pub key: bool,
+    /// when it started waiting to be heard (lines.rs sets it)
+    pub queued: Instant,
 }
 
 pub(crate) enum Sound {
@@ -171,12 +190,16 @@ fn main() {
     // (short: a line that's over is seen within 20 ms, not on the next packet or a 100 ms wait)
     feed.set_read_timeout(Some(Duration::from_millis(20))).ok();
 
-    // the hearing: one thread, one line at a time, so voice keeps coming in while it works
-    let (tx, rx) = mpsc::channel::<Clip>();
+    // the hearing: one thread, one line at a time, so voice keeps coming in while it works; what
+    // waits for it is bounded and never old (lines.rs)
+    let lines = Arc::new(lines::Lines::default());
     let data = a.rcon_password_file.clone();
     let how = Hearing::new(&a.model, a.threads, &a.language);
     game::Game::beside(std::path::Path::new(&data)).send("state starting");
-    let worker = thread::spawn(move || hear(rx, how, game::Game::beside(std::path::Path::new(&data)), false));
+    let worker = {
+        let lines = lines.clone();
+        thread::spawn(move || hear(&lines, how, game::Game::beside(std::path::Path::new(&data)), false))
+    };
 
     let console = game::Game::beside(std::path::Path::new(&a.rcon_password_file));
     let mut told: Option<Instant> = None;
@@ -190,6 +213,8 @@ fn main() {
     let mut talking: HashMap<u32, Talk> = HashMap::new();
     // (who has been heard at all: said once each, so the log shows voice is arriving)
     let mut heard_from: HashSet<u32> = HashSet::new();
+    // (said once each: a player whose talk outgrew TALK_BYTES / TALK_PACKETS)
+    let mut overflowed: HashSet<u32> = HashSet::new();
     // (said once: whether this game's voice marks the key let go, so lines are heard without the pause)
     let mut key_up_said = false;
     let mut buf = [0u8; 8192];
@@ -228,8 +253,10 @@ fn main() {
                     println!("ls-voice: voice coming in from #{userid}");
                 }
                 let now = Instant::now();
-                let t = talking.entry(userid).or_insert_with(|| Talk { packets: Vec::new(), first: now, last: now, key_up: false });
-                t.packets.push(buf[9..n].to_vec());
+                let t = talking.entry(userid).or_insert_with(|| Talk { packets: Vec::new(), first: now, last: now, key_up: false, bytes: 0 });
+                if !t.keep(&buf[9..n]) && overflowed.insert(userid) {
+                    println!("ls-voice: #{userid} sent more voice in one line than a player can ({} packets, {} KB): the rest of it is dropped", t.packets.len(), t.bytes / 1024);
+                }
                 t.last = now;
                 t.key_up = steam::ends_talk(&buf[9..n]);
                 if t.key_up && !key_up_said {
@@ -245,12 +272,15 @@ fn main() {
             .collect();
         for userid in done {
             if let Some(t) = talking.remove(&userid) {
-                if t.packets.len() >= FEWEST && tx.send(Clip { who: userid.to_string(), sound: Sound::Packets(t.packets), key: true }).is_err() {
-                    eprintln!("ls-voice: the hearing stopped");
-                    let _ = worker.join();
-                    std::process::exit(1);
+                if t.packets.len() >= FEWEST {
+                    lines.push(Clip { who: userid.to_string(), sound: Sound::Packets(t.packets), key: true, queued: Instant::now() });
                 }
             }
+        }
+        if worker.is_finished() {
+            eprintln!("ls-voice: the hearing stopped");
+            let _ = worker.join();
+            std::process::exit(1);
         }
     }
 }
@@ -371,7 +401,7 @@ fn understand(heard: &str, names: &[String], lang: &'static str) -> Option<Strin
 }
 
 /// Lines in, text out to the bots. `app`: Play voice, telling the app what's going on (mic.rs).
-pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, app: bool) {
+pub(crate) fn hear(lines: &lines::Lines, how: Hearing, console: game::Game, app: bool) {
     let mut ear = match Ear::load(&how) {
         Ok(e) => e,
         Err(e) => {
@@ -396,7 +426,26 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
     let mut names: Vec<String> = Vec::new();
     let mut looked: Option<Instant> = None;
     let mut undecoded = 0;
-    for clip in rx {
+    // (said once each: a player whose packets claimed more sound than real ones carry, SC-1)
+    let mut cut_said: HashSet<String> = HashSet::new();
+    let mut dropped_said: Option<Instant> = None;
+    loop {
+        // (what fell behind, said at most every 10 s)
+        if due(dropped_said, Duration::from_secs(10)) {
+            let d = lines.take_dropped();
+            if d.any() {
+                println!(
+                    "ls-voice: hearing fell behind: {} lines dropped unheard ({} waited over {} s, {} had a newer line from the same player, {} for room)",
+                    d.stale + d.replaced + d.full,
+                    d.stale,
+                    lines::STALE.as_secs(),
+                    d.replaced,
+                    d.full
+                );
+                dropped_said = Some(Instant::now());
+            }
+        }
+        let Some(clip) = lines.next(Duration::from_secs(1)) else { continue };
         let t0 = Instant::now();
         let (audio, dumped) = match clip.sound {
             Sound::Pcm16k(a) => {
@@ -405,8 +454,18 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
                 (a, dumped)
             }
             Sound::Packets(packets) => {
-                let pcm = steam::decode(&packets);
-                let rate = steam::rate(&packets);
+                let d = steam::decode(&packets);
+                let rate = d.rate;
+                if d.cut() && cut_said.insert(clip.who.clone()) {
+                    println!(
+                        "ls-voice: #{}'s voice claimed {:.1}s of sound in {} packets, more than real packets carry: cut to {:.1}s",
+                        clip.who,
+                        d.claimed as f64 / rate as f64,
+                        packets.len(),
+                        d.pcm.len() as f64 / rate as f64
+                    );
+                }
+                let pcm = d.pcm;
                 if pcm.len() < rate as usize / 4 {
                     // (said the first few times: voice arriving that never turns into sound is a format problem)
                     if undecoded < 3 && pcm.len() < rate as usize / 50 {
@@ -415,8 +474,16 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
                     }
                     continue;
                 }
-                let audio = steam::to_16k(&pcm, rate);
-                let dumped = dump_clip(&pcm, rate, &audio);
+                // (a line that's mostly silence never reaches Whisper: it makes words up in it. Play
+                // voice's lines are cut from the microphone by segment.rs, which has its own measure)
+                let Some(sound) = steam::sound_only(&pcm, rate) else {
+                    if clip.key && pcm.len() as u64 * 16000 >= MISS_SAMPLES as u64 * rate as u64 {
+                        console.send(&format!("miss {}", clip.who));
+                    }
+                    continue;
+                };
+                let audio = steam::to_16k(&sound, rate);
+                let dumped = dump_clip(&sound, rate, &audio);
                 (audio, dumped)
             }
         };
@@ -629,10 +696,33 @@ mod due_tests {
         // start)): every source file of ls-voice, read as written
         for (name, src) in [("main.rs", include_str!("main.rs")), ("mic.rs", include_str!("mic.rs")), ("game.rs", include_str!("game.rs")),
             ("segment.rs", include_str!("segment.rs")), ("steam.rs", include_str!("steam.rs")), ("clean.rs", include_str!("clean.rs")),
-            ("lang.rs", include_str!("lang.rs"))]
+            ("lang.rs", include_str!("lang.rs")), ("lines.rs", include_str!("lines.rs"))]
         {
             let bad = ["Instant", "::now() - "].concat();
             assert!(!src.contains(&bad), "{name} sets an Instant back by subtracting");
         }
+    }
+}
+
+#[cfg(test)]
+mod talk_tests {
+    use super::{Talk, TALK_BYTES, TALK_PACKETS};
+    use std::time::Instant;
+
+    /// SC-1: a player's talk is kept up to a size, however many 4 KB packets come before it ends
+    #[test]
+    fn a_talk_holds_only_so_much() {
+        let now = Instant::now();
+        let mut t = Talk { packets: Vec::new(), first: now, last: now, key_up: false, bytes: 0 };
+        let big = vec![0u8; 4096];
+        let kept = (0..5000).filter(|_| t.keep(&big)).count();
+        assert!(t.bytes <= TALK_BYTES && kept == TALK_BYTES / 4096, "{kept} kept, {} bytes", t.bytes);
+        // (small packets: up to TALK_PACKETS)
+        let mut t = Talk { packets: Vec::new(), first: now, last: now, key_up: false, bytes: 0 };
+        let kept = (0..5000).filter(|_| t.keep(&[0u8; 20])).count();
+        assert_eq!(kept, TALK_PACKETS);
+        // (the game's own: 12 s of 60 ms packets of ~110 bytes, all kept)
+        let mut t = Talk { packets: Vec::new(), first: now, last: now, key_up: false, bytes: 0 };
+        assert!((0..200).all(|_| t.keep(&[0u8; 110])));
     }
 }
