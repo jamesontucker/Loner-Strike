@@ -183,8 +183,35 @@ fn stats_key(v: &Value) -> String {
     key(v["season"].as_str().unwrap_or(""), v["year"].as_u64().unwrap_or(0) as u32)
 }
 
+/// stats.json's copies (stats.json.1-3, newest first), as career.json keeps its own (save.rs): the
+/// file holds every past season's matches, and career.json no longer does (STAB-C3)
+const STATS_COPIES: usize = 3;
+
+fn stats_copy(folder: &Path, n: usize) -> std::path::PathBuf {
+    folder.join(format!("{STATS}.{n}"))
+}
+
+/// stats.json's seasons, or the newest good copy's when it's damaged or gone
 fn read_stats(folder: &Path) -> Vec<Value> {
-    read_summed(&folder.join(STATS)).and_then(|v| v["seasons"].as_array().cloned()).unwrap_or_default()
+    std::iter::once(folder.join(STATS))
+        .chain((1..=STATS_COPIES).map(|n| stats_copy(folder, n)))
+        .find_map(|p| read_summed(&p).and_then(|v| v["seasons"].as_array().cloned()))
+        .unwrap_or_default()
+}
+
+/// stats.json written, then copied as its newest copy (the older ones move down); a stats.json that's
+/// there but doesn't read is kept aside as stats.json.bad, never just written over
+fn write_stats(folder: &Path, all: Vec<Value>) -> Result<(), String> {
+    let file = folder.join(STATS);
+    if file.is_file() && read_summed(&file).is_none() {
+        let _ = std::fs::rename(&file, folder.join(format!("{STATS}.bad")));
+    }
+    write_summed(&file, json!({"seasons": all}))?;
+    for n in (1..STATS_COPIES).rev() {
+        let _ = std::fs::rename(stats_copy(folder, n), stats_copy(folder, n + 1));
+    }
+    let _ = std::fs::copy(&file, stats_copy(folder, 1));
+    Ok(())
 }
 
 /// Adds stats seasons to a list, one per season (a season kept again replaces its line)
@@ -232,7 +259,7 @@ pub fn write_out(folder: &Path, c: &Career) -> Result<(), String> {
         let mut all = read_stats(folder);
         merge_stats(&mut all, old.map(Vec::as_slice).unwrap_or(&[]));
         merge_stats(&mut all, &c.moved.stats);
-        write_summed(&folder.join(STATS), json!({"seasons": all}))?;
+        write_stats(folder, all)?;
     }
     Ok(())
 }

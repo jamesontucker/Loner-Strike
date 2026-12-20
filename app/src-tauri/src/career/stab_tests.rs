@@ -198,3 +198,30 @@ fn stab_c2_a_coop_friend_is_never_the_bot_caller() {
     assert!(role::mend_caller(&mut c));
     assert!(!coop::is_human(c.player(&role::caller(&c)).unwrap()));
 }
+
+/// STAB-C3: stats.json has copies like career.json: damaged once, the next season turn still has every
+/// earlier season's stats, and the damaged file is kept aside, not written over
+#[test]
+fn stab_c3_damaged_stats_json_keeps_past_seasons() {
+    let dir = scratch("stats");
+    let mut c = new_career("c-3", "cstrike", 1);
+    c.extra.insert("history".into(), json!([{"season": "spring", "year": 2004}]));
+    c.moved.stats = vec![json!({"season": "spring", "year": 2004, "matches": [{"night": "m1"}]})];
+    save::save_to(&dir, &c).unwrap();
+    for _ in 0..4 {
+        let c = save::load_from(&dir).unwrap().0;
+        save::save_to(&dir, &c).unwrap();
+    }
+    // (a torn write / disk error: stats.json unreadable)
+    std::fs::write(dir.join(archive::STATS), "{\"seasons\": [").unwrap();
+    let back = save::load_from(&dir).unwrap().0;
+    assert_eq!(archive::stats(&dir, &back).len(), 1, "STAB-C3: read from the copy while stats.json is damaged");
+    let mut c = back;
+    c.extra.insert("history".into(), json!([{"season": "spring", "year": 2004}, {"season": "summer", "year": 2004}]));
+    c.moved.stats = vec![json!({"season": "summer", "year": 2004, "matches": [{"night": "m2"}]})];
+    save::save_to(&dir, &c).unwrap();
+    let back = save::load_from(&dir).unwrap().0;
+    assert_eq!(archive::stats(&dir, &back).len(), 2, "STAB-C3: spring 2004's stats are gone for good");
+    assert!(dir.join(format!("{}.bad", archive::STATS)).is_file(), "the damaged stats.json is kept aside");
+    let _ = std::fs::remove_dir_all(&dir);
+}
