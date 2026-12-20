@@ -35,9 +35,11 @@
 
 ; An install over an older one (an upgrade, an app update, a reinstall) copies this version's files over
 ; the old ones but doesn't remove what this version no longer ships (1.1.0's
-; plugins/configs/gamemodes/help.txt and linux/* stayed, after an uninstall too). Tauri runs the old
-; version's uninstaller first only on an upgrade with "Uninstall before installing" picked, never for an
-; app update (/UPDATE) or "Do not uninstall". So it runs here, the same way Tauri's own upgrade runs it
+; plugins/configs/gamemodes/help.txt and linux/* stayed, after an uninstall too). Tauri's template ran the
+; old version's uninstaller only on an upgrade with "Uninstall before installing" picked, in front of the
+; player (its own window, r62 Windows bench finding 6); Loner-Strike's copy (installer.nsi) skips that page
+; for an upgrade, so an upgrade is always in place, and never for an app update (/UPDATE). So it runs here,
+; quietly (/S), the same way Tauri's own upgrade runs it
 ; (in place, as an update: shortcuts, the autostart entry and the app's data stay), whenever it hasn't
 ; run yet: the old uninstaller deletes exactly the files that version installed, one by one, from its
 ; own list, and only folders that are left empty. A file of the person's own is never on that list.

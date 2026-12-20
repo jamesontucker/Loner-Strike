@@ -1,6 +1,11 @@
 ; Loner-Strike's copy of Tauri's NSIS template (tauri-bundler 2.10.4, the one @tauri-apps/cli 2.12.4
 ; builds with; tauri.conf.json bundle > windows > nsis > template). Changed from Tauri's, each marked
 ; "Loner-Strike:" where it is:
+; - An upgrade from an older version installs in place, with no "Already Installed" page and no old
+;   uninstaller window: hooks.nsh's LS_REMOVE_OLD_VERSION removes the old version's files quietly
+;   (/S /UPDATE: settings, servers, the game's setup and shortcuts all stay). Tauri's page defaulted
+;   to "Uninstall before installing" and ran the old uninstaller in front of the player (r62 Windows
+;   bench, finding 6). The same version again and a downgrade still show Tauri's page.
 ; - The uninstaller's first page has "Put my game back the way Steam had it", ticked (r62 finding
 ;   5; hooks.nsh LS_UNINSTALL_CLEANUP). /KEEPGAME unticks it from the command line.
 ; scripts/check-nsis-template.py checks this file against Tauri's and that the changes are there.
@@ -191,6 +196,8 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 ; 4. Custom page to ask user if he wants to reinstall/uninstall
 ;    only if a previous installation was detected
 Var ReinstallPageCheck
+; Loner-Strike: 1 when this is an upgrade from an older version (in place: the folder page is skipped too)
+Var LSUpgrade
 Page custom PageReinstall PageLeaveReinstall
 
 ; Find a previous WiX installation and set $R6 to its uninstall registry key, or to "" if none.
@@ -263,6 +270,9 @@ Function PageReinstall
     !insertmacro MUI_HEADER_TEXT "$(alreadyInstalled)" "$(chooseMaintenanceOption)"
   ; Upgrading
   ${ElseIf} $R0 = 1
+    ; Loner-Strike: an upgrade installs in place, without this page (see the top of the file)
+    StrCpy $LSUpgrade 1
+    Abort
     StrCpy $R1 "$(olderOrUnknownVersionInstalled)"
     StrCpy $R2 "$(uninstallBeforeInstalling)"
     StrCpy $R3 "$(dontUninstall)"
@@ -417,7 +427,8 @@ Function PageLeaveReinstall
 FunctionEnd
 
 ; 5. Choose install directory page
-!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassive
+; Loner-Strike: not for an upgrade, which goes into the folder the old version is in
+!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassiveOrUpgrade
 !insertmacro MUI_PAGE_DIRECTORY
 
 ; 6. Start menu shortcut page
@@ -977,6 +988,10 @@ FunctionEnd
 
 Function SkipIfPassive
   ${IfThen} $PassiveMode = 1  ${|} Abort ${|}
+FunctionEnd
+Function SkipIfPassiveOrUpgrade
+  ${IfThen} $PassiveMode = 1  ${|} Abort ${|}
+  ${IfThen} $LSUpgrade = 1  ${|} Abort ${|}
 FunctionEnd
 Function un.SkipIfPassive
   ${IfThen} $PassiveMode = 1  ${|} Abort ${|}

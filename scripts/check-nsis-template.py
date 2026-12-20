@@ -5,8 +5,9 @@ The copy is Tauri's own template for one tauri-bundler version (the one release.
 @tauri-apps/cli builds with) with Loner-Strike's changes, each marked "Loner-Strike:". It fails when:
   - tauri.conf.json doesn't point at the copy, or release.yml's CLI isn't the version the copy is
     from (a newer CLI's template can differ: take its installer.nsi and make the changes again);
-  - one of the changes is missing: the uninstaller's "Put my game back the way Steam had it"
-    (ticked unless /KEEPGAME), which hooks.nsh's LS_UNINSTALL_CLEANUP reads;
+  - one of the changes is missing: an upgrade installs in place (no "Already Installed" page, no
+    folder page), and the uninstaller's "Put my game back the way Steam had it" (ticked unless
+    /KEEPGAME), which hooks.nsh's LS_UNINSTALL_CLEANUP reads;
   - with --tauri <tauri-bundler's installer.nsi>: anything else differs from Tauri's.
 
   python3 scripts/check-nsis-template.py [--tauri path/to/installer.nsi]
@@ -43,6 +44,9 @@ def need(what, ok):
     if not ok:
         problems.append(what)
 
+up = re.search(r"; Upgrading\n  \$\{ElseIf\} \$R0 = 1\n(.*?)\n  ; Downgrading", nsi, re.S)
+need("an upgrade (PageReinstall's $R0 = 1) has to skip the page: StrCpy $LSUpgrade 1, then Abort, first", up and re.match(r"\s*;[^\n]*\n\s*StrCpy \$LSUpgrade 1\n\s*Abort\n", up.group(1)))
+need("the folder page has to be skipped on an upgrade (SkipIfPassiveOrUpgrade)", "!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipIfPassiveOrUpgrade\n!insertmacro MUI_PAGE_DIRECTORY" in nsi and "${IfThen} $LSUpgrade = 1  ${|} Abort ${|}" in nsi)
 need("the uninstaller's Put my game back box", "Put my game back the way Steam had it" in nsi and "Pop $RestoreGameCheckbox" in nsi)
 need("the box is read on leaving the page", "SendMessage $RestoreGameCheckbox ${BM_GETCHECK} 0 0 $RestoreGameCheckboxState" in nsi)
 need("ticked by default and unticked by /KEEPGAME (un.onInit)", re.search(r'StrCpy \$RestoreGameCheckboxState 1\n\s*\$\{GetOptions\} \$CMDLINE "/KEEPGAME"', nsi))
@@ -66,4 +70,4 @@ for p in problems:
     print(f"::error::{p}")
 if problems:
     sys.exit(1)
-print("installer.nsi: Tauri's template with Loner-Strike's changes (Put my game back)")
+print("installer.nsi: Tauri's template with Loner-Strike's changes (in-place upgrade, Put my game back)")
