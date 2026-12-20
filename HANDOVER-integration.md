@@ -29,6 +29,14 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## **Install 4 FINAL pin install-r61 afe90aace** (everything merged): + stab-fix-career **40b559721** clean (COOP-1 Coach host's co-op, TO-1
+Timeout in round 1, STAB-C1 photos on import, HC-1/HC-2, IA-1 fund week, C2/CALL-1 can_call (a friend's player never the bot caller), C3-C8, PPL-1
+people line, CUT-1; its career:: 431/0, career specs 624, local_coop_coach_real) + MCP fixes c41345d15/afe90aace (compile/start's install_if_can and
+installIfCan shown and asked like install: the r60i run's every_question test caught it). The r60i passes (f14r16/17) were stopped for this final
+round. Final gates f14r18a (g13a; every gate copy laid from amxx123 + brain r12, ghash logged; selftests, ls_sites; gn13 full cargo + MCP + night;
+regzez; Practice; the Practice dead-caller check on amxx123; person16 all nights; personh held bench; personcc co-op Coach host; then the quiet voice
+gate g16) and f14r18b (pw13; bots.config both widths; botchat/bot-unsaved/creator/left-out/r4b15/global-look/onboarding/sexpick/czpass; hostux
+LS_SPECS=all, ux-c, stab-fix, overlay; WebKit play-wk, configs, overlay, hostux, ux-c; editor sweep r18ed; gen-reference --check).
 ## Brain r12 gates (f14r15, on install-r60d's plugins, 17:36-19:58): regzez clean (no error logs; dustwood humans out, glacial zombies won, ZM 0%,
 ZP5 0.3%, 1 round each); Practice as install 3 (no refusals, no amx errors); nights: co-op, Coach, bench, inferno 0, Quick-play local_nights_real 101
 (0 era picks: the night's log not flushed and a 60 s window - not r12: the bombstall agent's bench run of cs-r12.so picked; test fixed b763b5b0f +
