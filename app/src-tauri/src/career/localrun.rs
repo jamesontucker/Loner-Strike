@@ -98,6 +98,16 @@ fn install_launcher(out: PathBuf) {
 }
 
 fn stop_all() {
+    // (the server's log file is written in blocks: it's closed first, so the last lines - a round's plan picks, the caller's
+    // answers - are in it when keep_logs takes it; a killed server loses what it still held. The co-op server's own copy
+    // answers on its port the same way; no answer: nothing lost but those lines)
+    let port = RUN.lock().unwrap().as_ref().filter(|r| r.server.is_some()).map(|r| r.port);
+    if let (Some(port), Ok(hl)) = (port, std::env::var("LS_LOCAL_GAME")) {
+        let g = crate::game::Game::on_port(&PathBuf::from(hl), "cstrike", port, false);
+        if g.rcon.send("log off").is_ok() {
+            std::thread::sleep(Duration::from_secs(2));
+        }
+    }
     if let Some(mut r) = RUN.lock().unwrap().take() {
         for c in [r.friend.take(), r.person.take(), r.server.take()].into_iter().flatten() {
             let mut c = c;
