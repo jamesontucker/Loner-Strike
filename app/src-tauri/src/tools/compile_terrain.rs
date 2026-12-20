@@ -173,7 +173,7 @@ fn try_compile(hl: &Path, install: &Path, name: &str, doc: MapDocument, preset: 
     // a slot's share of the PC: SDHLT below normal priority with 4 threads
     layout.threads = Some(4);
     let dirs = crate::goldsrc::wad::search_dirs(hl, false);
-    let p = Plan { layout: layout.clone(), install_from: install.to_path_buf(), name: name.into(), preset, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None };
+    let p = Plan { layout: layout.clone(), install_from: install.to_path_buf(), name: name.into(), preset, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None, not_in_game: None };
     begin("compile", "test").unwrap();
     let t0 = std::time::Instant::now();
     let r = run_compile(p);

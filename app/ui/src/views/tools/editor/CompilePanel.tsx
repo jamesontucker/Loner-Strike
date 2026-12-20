@@ -291,7 +291,8 @@ export function CompilePanel() {
   };
 
   /** Starts a compile and follows it; the finished job when it compiled. */
-  const compile = async (install: boolean, as?: string): Promise<Job | null> => {
+  /** (2.0, UX audit C: `ifCan`, a plain Compile, puts the map in the game too when it can) */
+  const compile = async (install: boolean, as?: string, ifCan = false): Promise<Job | null> => {
     compileStarted.current = false;
     const n = (as ?? name).trim();
     const why = mapNameProblem(n);
@@ -310,6 +311,7 @@ export function CompilePanel() {
       ...(profile ? { profile } : {}),
       name: n || undefined,
       install,
+      ...(ifCan && !install ? { installIfCan: true } : {}),
       allCores,
       ...(cordoned ? { cordons: cd.boxes, cordonOptions: { seal: cd.seal, keepLights: cd.keepLights, spawn: install, ...(cam ? { spawnAt: cam } : {}) } } : {}),
     });
@@ -343,8 +345,13 @@ export function CompilePanel() {
   };
 
   const onCompile = async () => {
-    const j = await compile(false);
-    if (j?.result?.map) toast(tr("editor:compilePanel.mapInTime", { map: j.result.map, time: secs(j.seconds) }));
+    const j = await compile(false, undefined, true);
+    const map = j?.result?.map;
+    if (!map) return null;
+    // (in the game: its .res too, as a playtest writes it, so the download list is right)
+    if (j.result?.installed) await api.writeRes(map);
+    toast(tr(j.result?.installed ? "editor:compilePanel.mapInTimeInGame" : "editor:compilePanel.mapInTime", { map, time: secs(j.seconds) }));
+    return j;
   };
 
   /** 1.0.1: bots taught the map, following the app's job; Stop and Skip end it early. */
@@ -653,6 +660,19 @@ export function CompilePanel() {
     }
     return null;
   };
+
+  // 2.0 (UX audit C): Publish asked for a map that isn't in the game: compile it in, then Publish
+  const publishAsked = useP5((x) => x.publishAsked);
+  useEffect(() => {
+    const p = useP5.getState();
+    if (!status || status.error || publishAsked <= p.publishDone) return;
+    p.set({ publishDone: publishAsked });
+    if (running) return toast(tr("editor:compilePanel.aCompileIsRunningAlready"), true);
+    void onCompile().then((j) => {
+      if (j?.result?.installed && j.result.map) useNav.getState().go("tools", `community:publish:${j.result.map}`);
+      else if (j?.result?.map) toast(tr("editor:compilePanel.notInGameSoNoPublish", { map: j.result.map }), true);
+    });
+  }, [publishAsked, status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // P5: Playtest asked for from anywhere (F5, Map > Playtest, the editor bar's button)
   const asked = useP5((x) => x.playtestAsked);
@@ -1081,4 +1101,5 @@ export function CompilePanel() {
 }
 
 export default CompilePanel;
+
 

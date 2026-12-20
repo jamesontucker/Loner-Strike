@@ -2449,6 +2449,7 @@
       "crossoverIsntInstalledInApplications": "CrossOver isn't installed in Applications. The compiler runs through it, like the game.",
       "mapHasNoBrushes": "The map has no brushes yet. Draw a room first.",
       "mapLeaksSoCant": "The map leaks, so it can't be finished. Close the gap the red line goes through, then compile again.",
+      "notPutInGame": "Compiled, but not put in your game: {{why}}",
       "sdhltDownloadIsntFile": "The SDHLT download isn't the file Loner-Strike was tested with, so it wasn't used. Try again later.",
       "sdhltsLinuxDownloadMissing": "SDHLT's Linux download is missing some of its programs, so it wasn't used.",
       "sdhltsLinuxProgramsDidnt": "SDHLT's Linux programs didn't match the file Loner-Strike was tested with, so they weren't used. Try again later.",
