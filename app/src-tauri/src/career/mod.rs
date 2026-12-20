@@ -3150,6 +3150,9 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     // (a clan you took over judges the season against what it expected: takeover.rs)
     let before = c.clone();
     takeover::judge(c);
+    // (who wants out, judged on the season that ended: the new league's table is 0-0, and Hardcore's
+    // "keeps losing" would no longer count, HC-1; api_next_season's death check reads the same)
+    let going = people::wants_out(c);
     if let Err(e) = ladder::next_season(c, &|m| map_for(&game, m)) {
         *c = before;
         return Err(e);
@@ -3158,7 +3161,7 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     // (a new year: older, some retire, the maps change: era.rs)
     let retired = if c.season == "spring" { era::new_year(c) } else { vec![] };
     people::assign_genders(c);
-    let gone = people::leave(c);
+    let gone = people::leave(c, &going);
     // (a clan that took in players you kicked lets its extras go: an older save's too, S-04)
     let others: Vec<String> = c.others.iter().map(|o| o.id.clone()).collect();
     for o in others {

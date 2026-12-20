@@ -299,9 +299,11 @@ pub fn wants_out(c: &Career) -> Vec<String> {
 }
 
 /// The off-season: those who want out leave (a last line in #clan, the name greyed out). The bench
-/// fills the starting four. Returns who left.
-pub fn leave(c: &mut Career) -> Vec<String> {
-    let going = wants_out(c);
+/// fills the starting four. `going` is `wants_out` as the season ended, worked out before the new
+/// league's 0-0 table (a Hardcore clan's losing no longer shows there: HC-1); whoever isn't in the
+/// clan by now (retired) stays where he is. Returns who left.
+pub fn leave(c: &mut Career, going: &[String]) -> Vec<String> {
+    let going: Vec<String> = going.iter().filter(|id| c.player(id).is_some_and(|p| p.clan == c.clan.id)).cloned().collect();
     let (season, year) = (c.season.clone(), c.year);
     for id in &going {
         if let Some(p) = c.player_mut(id) {
@@ -406,7 +408,8 @@ mod tests {
         c.player_mut(&mine[1]).unwrap().feel = -4;
         c.player_mut(&mine[2]).unwrap().morale = -5;
         assert_eq!(wants_out(&c), vec![mine[0].clone(), mine[1].clone()], "low morale alone isn't enough");
-        let gone = leave(&mut c);
+        let going = wants_out(&c);
+        let gone = leave(&mut c, &going);
         assert_eq!(gone.len(), 2);
         assert_eq!(c.player(&mine[0]).unwrap().clan, LEFT);
         assert!(c.messages.iter().any(|m| m.who == mine[1] && m.key == "irc.leaving"));

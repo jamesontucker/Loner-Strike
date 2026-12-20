@@ -129,3 +129,34 @@ fn stab_c1_the_veteran_keeps_his_photo() {
     assert!(persona::photo_of(&m, &carried).is_empty(), "no file anywhere: no stamp");
     let _ = std::fs::remove_dir_all(&base);
 }
+
+/// HC-1: on Hardcore a losing clan's miserable player "wants out" (S-06 quit_morale) and is warned as
+/// leaving: at the season's turn he leaves, although the new league's table is 0-0 by then
+#[test]
+fn hc1_losing_clan_leaver_leaves_at_the_turn() {
+    let mut c = new_career("c-stabhc1", "cstrike", 1);
+    c.consequences = "hardcore".into();
+    let me = c.clan.id.clone();
+    c.extra.insert("history".into(), json!([{"season": "winter", "year": 2003, "division": "open", "place": 6, "clans": 8, "won": 2, "lost": 5}]));
+    c.league.as_mut().unwrap().level = "quick".into();
+    for _ in 0..40 {
+        let Some(n) = c.nights.iter().find(|n| n.state != "done" && n.kind == "match").cloned() else { break };
+        let o = save::Outcome { score: [3, 16], how: "play".into(), ..Default::default() };
+        c.night_mut(&n.id).unwrap().state = "done".into();
+        season::after_my_night(&mut c, &n, &o);
+    }
+    assert!(!c.league.as_ref().unwrap().ended.is_empty(), "season over");
+    assert!(consequences::keeps_losing(&c), "losing two seasons running");
+    for p in c.players.iter_mut().filter(|p| p.clan == me) {
+        p.morale = 0;
+        p.feel = 1;
+    }
+    let id = c.players.iter().find(|p| p.clan == me && !p.bench && p.id != "you").unwrap().id.clone();
+    c.player_mut(&id).unwrap().morale = consequences::HARD.quit_morale;
+    assert_eq!(people::wants_out(&c), vec![id.clone()], "wants out before the turn");
+    assert!(consequences::warnings(&c).iter().any(|w| w["key"] == "leaving"), "warned: will leave in the off-season");
+    assert_eq!(consequences::death(&c, &people::wants_out(&c)), None);
+    turn_season(&mut c).unwrap();
+    let p = c.player(&id).unwrap();
+    assert_eq!(p.clan, people::LEFT, "HC-1: warned he'd leave in the off-season, but he's still in the clan (morale {})", p.morale);
+}
