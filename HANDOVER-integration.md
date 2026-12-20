@@ -46,6 +46,10 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Brain r13 (2026-12-20 10:2x): ls-120r13 **40d3bdb8** = ls-120r12 de09fc17 + ls-120stabfix ecafab34 (--no-ff; STAB BR-1..BR-13, brainfix's
+final head; its own checks on s3 builds of that head: nav crash, plan switching, ride stops, fuzz c1/z1, dustwood, classic - all passed). Built
+here from the merged branch: Windows rg13.cmd -> F:\ls-dev\r13brain\brain-r13.dll, Linux ~/int-linux/lbld13.sh -> ~/int-linux/cs-r13.so (brainfix's
+brain-s3.dll / cs-s3.so not used). zehuman-jp waits for its owner's ZE word.
 ## Links in a server folder (coordinator 2026-12-20, decided: stay strict): the app makes none there (only ~/.steam/sdk32/steamclient.so
 on a Linux machine, and the local steamclient.so on this computer; every other ln -s/symlink is in tests); stock HLDS has none. Only an owner's
 own links reach the reads: out of the folder refused everywhere, inside refused on "Cannot" hosts. No in-folder link following added.
