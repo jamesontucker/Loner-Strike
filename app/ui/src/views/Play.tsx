@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { fitsMode, MODE_PREFIX, STOCK_NAME } from "../modeMaps";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson, getJsonAt, ON_THIS_COMPUTER, postJson, SETUP_ON_COMPUTER, targetKey, useActions, useActivity } from "../api";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, BOT_STYLE_GROUP, BOT_STYLE_NOTE, BOT_STYLES, gameTitle } from "../games";
@@ -23,7 +24,7 @@ import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
-import { ServerCopyBusy } from "./MapCopy";
+import { ModeMapsMissing } from "./MapCopy";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -575,8 +576,10 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
       {!own && (
         <section>
           <SectionHead docs="playing" title={t("live.gameMode")} note={<>{t("live.reloads")} <ModesNote /></>}>{getMoreModes()}</SectionHead>
+          {/* the mode playing: its maps this server doesn't have, and the copy running for them, over the cards */}
+          {ON_THIS_COMPUTER && <ModeMapsMissing server={tk} mode={st.mode} modeName={now ? modeName(now) : st.mode} serverMaps={maps} />}
           <ModeCards live modes={data.modes} current={st.mode} busy={modeBusy} onPick={(id) => { const m = data.modes.find((x) => x.id === id); if (m) setSwitching(m); }} />
-          {ON_THIS_COMPUTER && <ServerCopyBusy server={tk} />}
+
         </section>
       )}
       {recent.length > 0 && (
@@ -893,27 +896,6 @@ function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string
   );
 }
 
-// Map names that suit a mode, for modes without their own map list
-const MODE_PREFIX: Record<string, string[]> = {
-  zombie: ["zm_", "zp_", "ze_"], zp5: ["zm_", "zp_", "ze_"], ze: ["ze_"], hns: ["hns_", "hide_", "hide"], deathrun: ["deathrun_", "dr_"], deathrace: ["deathrace_"], fun: ["fun_", "crazy", "supercrazy", "megacrazy"], race: ["race_", "kart_", "ka_kart", "he_kart"], jailbreak: ["jail_", "jb_"],
-  br: ["br_", "de_aztec", "cs_italy", "de_dust2", "de_inferno", "de_train"],
-  laststand: ["ls_", "de_dust2", "de_inferno", "de_nuke", "de_aztec", "cs_office"],
-  kreedz: ["kz_", "bkz_", "xc_", "kzm_"], surf: ["surf_"], soccerjam: ["soccerjam", "sj_"], basebuilder: ["bb_", "basebuilder"],
-  paintball: ["pb_", "paintball", "cspaintball"], knife: ["ka_", "knife", "35hp"], grenadewar: ["he_"], awp: ["awp_"], scoutz: ["scoutz", "scout"],
-  pistols: ["aim_", "fy_", "pistol"], deagle: ["aim_", "fy_", "deagle"], classic: ["de_", "cs_", "as_"], war3: ["de_", "cs_"], shero: ["de_", "cs_"],
-};
-
-/** A whole stock map's name in MODE_PREFIX (not a prefix like "de_"): a map a mode also plays on */
-const STOCK_NAME = /^(de|cs|as)_./;
-
-/** Does a map suit the mode by its name? For Zombie Escape also the escape maps from before
- *  ze_, named zm_ (the app finds them: zm_escape.rs), unless the player turned them off. */
-function fitsMode(mode: string | undefined, m: MapInfo, zm: boolean): boolean {
-  const n = m.name.toLowerCase();
-  if ((MODE_PREFIX[mode ?? ""] ?? []).some((p) => n.startsWith(p))) return true;
-  return mode === "ze" && zm && !!m.zmEscape;
-}
-
 // Per mode: show every map (off by default) and, in Zombie Escape, the old zm_ escape maps
 // (on by default). Kept in this browser only.
 const MAP_PREFS = "ls.mapPrefs";
@@ -1079,6 +1061,8 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
               </>
             )}
           </div>
+          {/* a server: the mode's maps it doesn't have, and what switching does about them (UX audit B, P6) */}
+          {!same && target && ON_THIS_COMPUTER && <ModeMapsMissing before server={target} mode={mode.id} modeName={modeName(mode)} serverMaps={maps} onGetMaps={() => { onClose(); useNav.getState().openServerTab("maps"); }} />}
           <div className="row">
             <button className="btn primary" disabled={same && !chosen} onClick={() => onGo(chosen)}>
               {same ? (chosen ? t("switch.changeTo", { map: chosen }) : t("switch.changeToAny")) : t("launch.playMode", { mode: modeName(mode), map: chosen ?? map })}

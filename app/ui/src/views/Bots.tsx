@@ -15,7 +15,7 @@ import { MICSPAM, MicSpamPage } from "./MicSpam";
 import { OrderAsk } from "./OrderFiles";
 import { PlayVoice } from "./PlayVoice";
 import { openDownloadsPage } from "./Downloads";
-import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
+import { savedNoteNow, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
 import { MemoryLink } from "./botmemory/MemoryLink";
 import { useNav } from "../store";
@@ -166,7 +166,7 @@ function useRespond(): string[] {
 function Respond({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
   const respond = useRespond();
   const only = { ...data, settings: data.settings.filter((s) => respond.includes(s.cvar)) };
-  return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? SAVED_NOTE : undefined, cvars: respond, extra: <MemoryLink /> }]} />;
+  return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? savedNoteNow() : undefined, cvars: respond, extra: <MemoryLink /> }]} />;
 }
 
 /** Talk vs type for your own game (or its next game), in the Bot voices block */

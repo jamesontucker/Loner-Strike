@@ -23,7 +23,8 @@ import { Maps } from "./Maps";
 import { Mods } from "./Mods";
 import { PlayLive } from "./Play";
 import { Players } from "./Players";
-import { FUN_NOTE, MatchButtons, RULES_NOTE, SettingsPage } from "./Settings";
+import { FUN_NOTE, MatchButtons, RULES_NOTE, SavedSettingsPage, SettingsPage, WithSaved } from "./Settings";
+import { useServerStartMode } from "../stores/serverStart";
 import type { Scan } from "./Setup";
 import { Community } from "./Community";
 import { ConsoleInput } from "./ConsoleInput";
@@ -36,10 +37,12 @@ import "./servers.css";
 import { capName, NameLeft } from "../serverName";
 import { noteTab, resolveTab, SECTION_IDS, SECTION_TABS, sectionLabel, sectionOf, sectionWhy, TABS, type ServerTab } from "../serverSections";
 import { SideNav, SideNavHost, type SideNavGroup, type SubNav } from "../SideNav";
+import { useLiveAnswer } from "../serverLive";
 import { englishText, tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName, shownAs } from "../gameText";
 import { ServerMemory } from "./botmemory/ServerMemory";
 import { NoGameHelp } from "./NoGameHelp";
+import { ServerStatus } from "./ServerStatus";
 
 /** A security check's reason (the backend sends English, by the item's id): the translation
  *  while it's still the English of one of its keys (rcon has two). */
@@ -140,7 +143,7 @@ const joinPath = (s: ServerInfo) => (s.shared ? `/api/control/shared/${s.id}/joi
 function StateTag({ s, inline }: { s: ServerInfo; inline?: boolean }) {
   if (s.unreachable) return <span className={`live off-line${inline ? " inline" : ""}`}>{tr("servers:stateTag.cantReach")} {s.shared ? "it" : s.host}</span>;
   return (
-    <span className={`live${inline ? " inline" : ""}${s.state === "running" ? " on" : ""}`}>
+    <span className={`live${inline ? " inline" : ""}${s.state === "running" ? " on" : s.state === "crashed" || s.state === "failed" ? " bad" : ""}`}>
       {STATE()[s.state]}
       {s.state === "running" ? ` · ${uptime(s.uptime)}` : ""}
     </span>
@@ -537,6 +540,8 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
 }
 
 type Tab = ServerTab;
+/** The live tabs a stopped server on this computer sets up before it starts */
+const SAVED_TABS: Tab[] = ["match", "fun", "addons", "bots", "micspam"];
 /** The tabs a server shared with you opens, by your role there (the owner's app decides
  *  what actually goes through; these are the pages that role uses). Mods need setup on
  *  the owner's side, so they aren't here yet. The rest show dimmed. */
@@ -740,7 +745,12 @@ export function ServerPage(props: {
   const joinRestart = useJoinRestart();
   // the mode it starts in (a server starts in the one it was last in)
   const [startModes, setStartModes] = useState<{ modes: { id: string; name: string }[]; mode: string } | null>(null);
-  const [startMode, setStartMode] = useState<string | null>(null);
+  const [startMode, setStartModeRaw] = useState<string | null>(null);
+  const noteStartMode = useServerStartMode((st) => st.set);
+  const setStartMode = (m: string) => {
+    setStartModeRaw(m);
+    noteStartMode(s.id, m);
+  };
   useEffect(() => {
     if (running) return;
     // (with the panel header: only the app's own pages can send it)
@@ -816,8 +826,15 @@ export function ServerPage(props: {
     }, tr("servers:busy.wiping", { name: s.name }));
   };
 
+  // running but not answering: the header says so, as the top bar does (serverLive.ts)
+  const answer = useLiveAnswer(running && !off, !!data, s.id);
   // a live tab waits for the server's answer; after a few seconds it says why it's waiting
-  const needsLive = !locked && TABS().find((t) => t.id === tab)?.live && !data;
+  // a stopped server on this computer: its Game tabs set what it starts with (the next start's
+  // files, saved.rs, as Play's pages do with no game; checked on a bench server: applied at its
+  // start, each map and a mode switch). One on another machine still waits (saved.rs refuses it).
+  const startsWithSaved = !running && !s.host && !role && !off && s.loner && s.ready && (s.state === "stopped" || s.state === "crashed");
+  const setUpBeforeStart = startsWithSaved && SAVED_TABS.includes(tab);
+  const needsLive = !locked && TABS().find((t) => t.id === tab)?.live && !data && !setUpBeforeStart;
   const [slow, setSlow] = useState(false);
   const [tries, setTries] = useState(0);
   useEffect(() => {
@@ -862,7 +879,7 @@ export function ServerPage(props: {
               {(role ? [tr("servers:servers.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : tr("servers:portNumber", { port: s.port })])
                 .filter(Boolean)
                 .map((part, i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{part} · </span>)}
-              <span style={{ whiteSpace: "nowrap" }}><StateTag s={s} inline /></span>{!role && <> <CrashBadge id={s.id} inline /></>}
+              <span style={{ whiteSpace: "nowrap" }}>{answer === "quiet" ? <span className="live inline off-line" title={tr("servers:stateTag.notAnsweringWhy")}>{tr("servers:stateTag.notAnswering")}</span> : <StateTag s={s} inline />}</span>{!role && <> <CrashBadge id={s.id} inline /></>}
             </p>
           </div>
           <div className="row">
@@ -897,7 +914,13 @@ export function ServerPage(props: {
           of its own (Rotation & extras, Rules, Sounds) shows them under it (SideNavHost) */}
       <SideNav className="server-nav" viewClassName="stack" label={tr("servers:sectionsOf", { name: s.name })} current={tab} onPick={(t) => void pick(t as Tab)} groups={navGroups} sub={inner}>
       <SideNavHost.Provider value={setInner}>
-      {bar.find((x) => x.id === sectionOf(tab))?.why && <p className="sec-why muted">{bar.find((x) => x.id === sectionOf(tab))!.why}</p>}
+      {bar.find((x) => x.id === sectionOf(tab))?.why && (
+        <p className="sec-why muted">
+          {bar.find((x) => x.id === sectionOf(tab))!.why}
+          {/* whose these are: this server's own, and where your game's are (UX audit B, P5) */}
+          {!role && (sectionOf(tab) === "game" || sectionOf(tab) === "library") && <span data-testid="server-scope"> · {tr("servers:scope.own", { name: s.name, where: tr(sectionOf(tab) === "library" ? "nav:hub.library" : "nav:hub.play") })}</span>}
+        </p>
+      )}
       {!role && s.state === "setting-up" && (
         <div className="banner" role="status">
           <JobProgress server={s.id} long={!!s.host} onEnd={() => void reloadServers()} />
@@ -997,6 +1020,13 @@ export function ServerPage(props: {
           ) : (
           // (a tab that fails leaves the page and its bar, so the other tabs are still a click away)
           <PageBoundary key={tab}>
+          {setUpBeforeStart && (
+            <div className="banner" role="status" data-testid="starts-with">
+              <span>{tr("servers:startsWith.note", { name: s.name })}</span>
+              <BusyButton className="btn small primary" busy={busy("start")} disabled={!!s.updating} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} />
+            </div>
+          )}
+          {tab === "overview" && !role && <ServerStatus s={s} data={data} answer={answer} visibility={VISIBILITY().find((v) => v.id === s.visibility)?.name ?? ""} onTab={(t) => void pick(t)} />}
           {tab === "overview" && !role && <NextSteps server={s} onTab={(t) => void pick(t)} />}
           {tab === "overview" && (s.shared && s.maxplayers === undefined ? <Skeleton rows={3} /> : <ServerDetails key={s.shared ? "loaded" : s.id} server={s} maps={maps} onChanged={onChanged} />)}
           {tab === "join" && (
@@ -1011,8 +1041,12 @@ export function ServerPage(props: {
           {tab === "skins" && <ServerSkins />}
           {/* what a server can send players: maps, weapon skins and player models */}
           {tab === "more" && <GetMore server onInstalled={reloadMaps} />}
-          {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p> : undefined} />}
+          {tab === "bots" && (data || setUpBeforeStart) && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p> : undefined} />}
           {tab === "micspam" && data && <MicSpamPage data={data} refresh={refresh} server={!role && !s.shared ? "own" : "shared"} />}
+          {tab === "micspam" && !data && setUpBeforeStart && <WithSaved>{(d, saved) => <MicSpamPage data={d} refresh={refresh} saved={saved} server="own" />}</WithSaved>}
+          {tab === "match" && !data && setUpBeforeStart && <SavedSettingsPage cat={2} />}
+          {tab === "fun" && !data && setUpBeforeStart && <SavedSettingsPage cat={3} />}
+          {tab === "addons" && !data && setUpBeforeStart && <Addons data={null} refresh={refresh} />}
           {/* AI Conversation: each server its own switch (the owner's) */}
           {tab === "match" && data && (
             <SettingsPage docs="pages" title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>

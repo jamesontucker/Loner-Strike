@@ -11,6 +11,7 @@ import { BusyButton, Sheet, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
 import { tr, serverText, fmtFixed } from "../i18n";
 import { TabLink } from "./goto";
+import { fitsMode, MODE_PREFIX, STOCK_NAME } from "../modeMaps";
 
 const COPY_NOTE = () => (tr("mapCopy:copyNote.playersDownloadEachMapThe"));
 const KIND = "mapcopy";
@@ -365,6 +366,61 @@ export function RotationMaps({ server, maps, installed, onChanged }: { server: s
           </ul>
         </div>
       )}
+    </div>
+  );
+}
+
+/** A mode's maps a server doesn't have (UX audit B, P6): the ones its rotation names (its own list
+ *  on the server, else the list that came with the mode), else your game's maps named for it (Battle
+ *  Royale's br_). `before`: in the mode switch, what switching does about them (a server on this
+ *  computer copies the ones its rotation names, from your game, as it switches); after: under the
+ *  modes while it plays, with Copy them and the way to get the rest. Nothing when it has them all. */
+export function ModeMapsMissing({ server, mode, modeName, serverMaps, before, onGetMaps }: { server: string; mode: string; modeName: string; serverMaps: MapInfo[]; before?: boolean; onGetMaps?: () => void }) {
+  const qc = useQueryClient();
+  const { copy, running, busy } = useCopy();
+  const copying = useServerCopy(server);
+  const extrasQ = useQuery({ queryKey: ["modeMapsOwn", server], queryFn: () => getJsonAt<{ rotation?: { modes?: Record<string, string[]> } }>("/api/extras", server), staleTime: 30000 });
+  const listQ = useQuery({ queryKey: ["modeMaps", server, mode], queryFn: () => getJsonAt<string[]>(`/api/modes/${encodeURIComponent(mode)}/maps`, server).then((l) => (Array.isArray(l) ? l : [])), staleTime: 60000 });
+  const own = extrasQ.data?.rotation?.modes?.[mode];
+  const listed = own?.length ? own : listQ.data ?? [];
+  // (no list: your game's maps named for the mode, as the switch's map picker suggests them)
+  const gameQ = useQuery({ queryKey: ["modeMapsGame", mode], queryFn: () => getJsonAt<MapInfo[]>("/api/maps", null), enabled: listQ.isSuccess && !listed.length && !!MODE_PREFIX[mode], staleTime: 60000 });
+  const has = new Set(serverMaps.map((m) => m.name.toLowerCase()));
+  const wanted = listed.length ? listed : (Array.isArray(gameQ.data) ? gameQ.data : []).filter((m) => !m.hidden && !m.broken && !STOCK_NAME.test(m.name) && fitsMode(mode, m, false)).map((m) => m.name);
+  const lacking = [...new Set(wanted.filter((m) => !has.has(m.toLowerCase())))];
+  const missingQ = useQuery({
+    queryKey: ["modeMapsMissing", server, mode, lacking.join(",")],
+    queryFn: () => getJsonAt<{ missing?: MissingMap[]; error?: string; local?: boolean }>(`/api/mapcopy/missing?server=${encodeURIComponent(server)}&maps=${encodeURIComponent(lacking.join(","))}`, null),
+    enabled: lacking.length > 0,
+  });
+  const missing = lacking.length && !missingQ.data?.error ? missingQ.data?.missing ?? [] : [];
+  if (!missing.length && !(copying && !before)) return null;
+  const can = missing.filter((m) => m.copy);
+  const cannot = missing.filter((m) => !m.copy);
+  // a server here copies its rotation's missing maps from your game as it switches (mapcopy.rs)
+  const copiesItself = !!missingQ.data?.local && listed.length > 0;
+  const key = `mapcopy:mode:${server}:${mode}`;
+  const copyThem = () => copy(key, can.map((m) => m.name), [server], tr("mapCopy:copyFromGame.copying"), () => {
+    void qc.invalidateQueries({ queryKey: ["modeMapsMissing", server] });
+    void qc.invalidateQueries({ queryKey: ["rotationMissing", server] });
+  });
+  return (
+    <div className={`stack-tight mode-maps-missing${before ? " before" : ""}`} data-testid={before ? "mode-maps-before" : "mode-maps-after"}>
+      {!before && <ServerCopyBusy server={server} />}
+      {missing.length > 0 && <p className={before ? "" : "err-text"}>{tr(before ? "mapCopy:modeMaps.notOnServerBefore" : "mapCopy:modeMaps.notOnServer", { count: missing.length, mode: modeName })}</p>}
+      {can.length > 0 && (
+        <div className="row">
+          <span className="muted">{tr("mapCopy:rotation.yourGameHas", { maps: can.map((m) => m.name).join(", ") })} {before ? tr(copiesItself ? "mapCopy:modeMaps.copiedWhenSwitching" : "mapCopy:modeMaps.copyAfter") : ""}</span>
+          {!before && <BusyButton className="btn small" busy={busy(key) || !!copying} disabled={running} label={tr("mapCopy:rotation.copyThem")} busyLabel={tr("mapCopy:copyFromGame.copying")} onClick={copyThem} />}
+        </div>
+      )}
+      {cannot.length > 0 && (
+        <p className="muted">
+          {tr("mapCopy:rotation.notInYourGame", { count: cannot.length })} {cannot.map((m) => m.name).join(", ")}.{" "}
+          {onGetMaps ? <button type="button" className="link inline" onClick={onGetMaps}>{tr("mapCopy:rotation.getMaps")}</button> : <TabLink tab="maps">{tr("mapCopy:rotation.getMaps")}</TabLink>} {tr("mapCopy:rotation.getMapsNote")}
+        </p>
+      )}
+      {!before && <span className="small-note"><TabLink tab="extras">{tr("mapCopy:modeMaps.rotation")}</TabLink></span>}
     </div>
   );
 }

@@ -246,8 +246,9 @@ function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged 
   const qc = useQueryClient();
   const ask = useConfirm();
   const { run, busy } = useActions();
-  // opens on the mode being played when it has its own list (that's the one in use), else the main rotation
-  const [scope, setScope] = useState(() => (d.current_mode && d.rotation.modes[d.current_mode] ? d.current_mode : ""));
+  // opens on the rotation in use: the mode being played when it has its own list, or plays on maps
+  // made for it (Zombie Escape's, which also lists the ones the server lacks), else the main one
+  const [scope, setScope] = useState(() => (d.current_mode && (d.rotation.modes[d.current_mode] || OWN_MAP_MODES.has(d.current_mode)) && d.modes.some((m) => m.id === d.current_mode) ? d.current_mode : ""));
   const [draft, setDraft] = useState<string[] | null>(null);
   const [query, setQuery] = useState("");
   const dragFrom = useRef<number | null>(null);
