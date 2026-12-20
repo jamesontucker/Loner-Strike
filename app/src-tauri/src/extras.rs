@@ -468,6 +468,57 @@ fn write_main_rotation(g: &Game, maps: &[String]) -> Result<(), String> {
     crate::remote::put_game_file(g, &name, text.as_bytes())
 }
 
+// ---- mode groups -------------------------------------------------------------------------
+// Where a mode is listed (the Game Mode Menu, votes, the app's mode lists): a sixth quoted field on
+// its modes.ini line. A line from before without it: the built-in modes' own group by id, else More
+// modes ("more", always last). Game Mode Studio writes a mode's category there; a Community mode's
+// comes with it.
+
+/// The groups, in their order (More modes, "more", comes after them).
+pub const MODE_GROUPS: &[&str] = &["classic", "dm", "weapon", "zombies", "survival", "movement", "party", "rpg"];
+/// Modes in no group of their own
+pub const MORE_MODES: &str = "more";
+
+/// The built-in modes' groups (the same as their modes.ini lines say), for a line without its own.
+const BUILTIN_GROUPS: &[(&str, &[&str])] = &[
+    ("classic", &["classic", "match", "practice"]),
+    ("dm", &["csdm", "csdm_ffa", "gungame", "gungame_solo", "gungame_team"]),
+    ("weapon", &["awp", "scoutz", "deagle", "pistols", "knife", "grenadewar"]),
+    ("zombies", &["zombie", "zp5", "ze", "basebuilder"]),
+    ("survival", &["laststand", "br", "br_duo", "br_squads"]),
+    ("movement", &["kreedz", "surf", "race", "deathrace", "deathrun"]),
+    ("party", &["hns", "jailbreak", "paintball", "soccerjam", "fun"]),
+    ("rpg", &["shero", "war3"]),
+];
+
+/// A built-in mode's group, by its id
+pub fn builtin_group(id: &str) -> Option<&'static str> {
+    BUILTIN_GROUPS.iter().find(|(_, ids)| ids.contains(&id)).map(|(g, _)| *g)
+}
+
+/// A built-in mode's place in its group (the lists show them in this order, the rest after them)
+pub fn builtin_rank(id: &str) -> Option<usize> {
+    BUILTIN_GROUPS.iter().find_map(|(_, ids)| ids.iter().position(|x| *x == id))
+}
+
+/// Each mode's group from modes.ini: (id, group), the group one of MODE_GROUPS or MORE_MODES.
+pub fn parse_mode_groups(text: &str) -> Vec<(String, String)> {
+    text.lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with(';') && !l.starts_with("//"))
+        .filter_map(|l| {
+            let w = crate::saved::words(l);
+            let id = w.first()?.clone();
+            if !valid_mode(&id) || w.len() < 2 {
+                return None;
+            }
+            let own = w.get(5).map(String::as_str).filter(|g| MODE_GROUPS.contains(g));
+            let group = own.or_else(|| builtin_group(&id)).unwrap_or(MORE_MODES);
+            Some((id, group.to_string()))
+        })
+        .collect()
+}
+
 /// Game Mode Menu modes from modes.ini: (id, name).
 pub fn parse_modes(text: &str) -> Vec<(String, String)> {
     text.lines()
@@ -1115,6 +1166,28 @@ mod tests {
         assert_eq!(rotation_in_use(&g, "ze"), ["ze_glacial_facility_dp"], "its own list, once it has one");
         assert_eq!((mode_name(&g, "ze").as_str(), mode_name(&g, "gone").as_str()), ("Zombie Escape", "gone"));
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn mode_groups_from_modes_ini() {
+        let text = "; modes\nclassic \"Classic\" \"x\" \"\" \"w\" \"classic\"\nze \"Zombie Escape\" \"x\" \"\" \"\"\nlava \"Lava\" \"\" \"\" \"\" \"party\"\nmine \"Mine\" \"\" \"\" \"\" \"\"\nold \"Old\"\nodd \"Odd\" \"\" \"\" \"\" \"nope\"\nBad-Id \"No\" \"\" \"\" \"\" \"party\"\n";
+        let g = parse_mode_groups(text);
+        // its own group; a built-in mode's line from before: its group by id; none or unknown: More modes
+        assert_eq!(g, vec![("classic".into(), "classic".into()), ("ze".into(), "zombies".into()), ("lava".into(), "party".into()), ("mine".into(), "more".into()), ("old".into(), "more".into()), ("odd".into(), "more".into())]);
+        // the 5 fields parse_modes reads are the same with the sixth there
+        assert_eq!(parse_modes(text).len(), 6);
+    }
+
+    #[test]
+    fn shipped_modes_ini_has_every_group() {
+        // every line Loner-Strike ships says its group, and it's the built-in table's
+        let text = std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/configs/gamemodes/modes.ini")).unwrap();
+        let lines: Vec<Vec<String>> = text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')).map(crate::saved::words).collect();
+        assert!(lines.len() >= 34);
+        for w in lines {
+            assert_eq!(w.len(), 6, "six fields: {w:?}");
+            assert_eq!(Some(w[5].as_str()), builtin_group(&w[0]), "{}", w[0]);
+        }
     }
 
     #[test]

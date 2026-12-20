@@ -548,7 +548,9 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     // (mode settings: the Game Mode Menu's "options" opens their admin menu)
     let options = if graph::mode_settings(g).is_empty() { String::new() } else { graph::settings_menu_cmd(id) };
     // (the menu's room is in bytes: a longer name would be cut in the middle of a letter there)
-    let line = format!("{id}  \"{}\"  \"{}\"  \"{options}\"  \"\"", graph::menu_text(&g.mode.name, graph::MENU_NAME), graph::menu_text(&g.mode.description, graph::MENU_DESCRIPTION));
+    // (the sixth field: its group in the mode lists; "" More modes)
+    let group = if crate::extras::MODE_GROUPS.contains(&g.mode.category.as_str()) { g.mode.category.as_str() } else { "" };
+    let line = format!("{id}  \"{}\"  \"{}\"  \"{options}\"  \"\"  \"{group}\"", graph::menu_text(&g.mode.name, graph::MENU_NAME), graph::menu_text(&g.mode.description, graph::MENU_DESCRIPTION));
     let mut lines: Vec<String> = ini.lines().map(|l| l.trim_end_matches('\r').to_string()).collect();
     match lines.iter().position(|l| l.split_whitespace().next() == Some(id.as_str())) {
         Some(i) => lines[i] = line,
@@ -2506,6 +2508,39 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
     }
 
+    /// A mode's category: saved with the graph and back, a graph from before has none, and the
+    /// modes.ini line says it in its sixth field ("" for none); one the list doesn't know is refused.
+    #[test]
+    fn mode_category_saved_loaded_and_on_its_modes_ini_line() {
+        let game = temp("game_category");
+        let cfg = game.join("addons/amxmodx/configs");
+        let ini = cfg.join("gamemodes/modes.ini");
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        std::fs::create_dir_all(game.join("addons/amxmodx/plugins")).unwrap();
+        std::fs::write(&ini, "classic  \"Classic\"  \"x\"  \"\"  \"w\"  \"classic\"\n").unwrap();
+        // from before: no category
+        let old = graph::parse(TEMPLATE).unwrap();
+        assert_eq!(old.mode.category, "");
+        assert!(!serde_json::to_string(&old).unwrap().contains("category"), "an old graph stays as it was");
+        let mut g = graph::parse(TEMPLATE).unwrap();
+        g.mode.id = "lava".into();
+        g.mode.category = "party".into();
+        let back = graph::parse(&serde_json::to_string(&g).unwrap()).unwrap();
+        assert_eq!(back.mode.category, "party");
+        register_mode(&cfg, &g, &gen::plugin_name("lava")).unwrap();
+        let mut none = graph::parse(TEMPLATE).unwrap();
+        none.mode.id = "plain".into();
+        register_mode(&cfg, &none, &gen::plugin_name("plain")).unwrap();
+        let text = std::fs::read_to_string(&ini).unwrap();
+        let groups = crate::extras::parse_mode_groups(&text);
+        assert!(groups.contains(&("lava".into(), "party".into())) && groups.contains(&("plain".into(), "more".into())) && groups.contains(&("classic".into(), "classic".into())), "{text}");
+        assert!(text.lines().any(|l| l.starts_with("plain") && l.ends_with("\"\"  \"\"")), "{text}");
+        let mut bad = graph::parse(TEMPLATE).unwrap();
+        bad.mode.category = "fishing".into();
+        assert!(graph::validate(&bad).iter().any(|p| p.level == "error" && p.message.contains("category")));
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
     /// A mode's name in another alphabet isn't spoiled by installing or removing other modes.
     #[test]
     fn mode_names_in_any_alphabet_are_kept() {
@@ -2801,7 +2836,7 @@ mod tests {
         let cfg = game.join("addons/amxmodx/configs");
         register_mode(&cfg, &g, "studio_rifle_reward").unwrap();
         let ini = std::fs::read_to_string(gm.join("modes.ini")).unwrap();
-        assert_eq!(ini, "; modes\r\nclassic  \"Classic\"  \"Bombs\"  \"\"  \"w\"\r\nrifle_reward  \"Rifle Reward\"  \"Every kill earns the killer a rifle\"  \"\"  \"\"\r\n");
+        assert_eq!(ini, "; modes\r\nclassic  \"Classic\"  \"Bombs\"  \"\"  \"w\"\r\nrifle_reward  \"Rifle Reward\"  \"Every kill earns the killer a rifle\"  \"\"  \"\"  \"\"\r\n");
         assert!(std::fs::read_to_string(gm.join("rifle_reward.plugins.ini")).unwrap().contains("\r\nstudio_rifle_reward.amxx\r\n"));
         assert!(installed(&game, "rifle_reward"));
         // again, renamed: the line is replaced, not added

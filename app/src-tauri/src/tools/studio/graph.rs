@@ -754,6 +754,11 @@ pub struct ModeInfo {
     pub name: String,
     #[serde(default)]
     pub description: String,
+    /// where the mode is listed (the Game Mode Menu, votes, the app's mode lists): one of
+    /// extras::MODE_GROUPS; empty (every graph from before): More modes. Saved with the mode, so
+    /// it goes with it when it's shared (Community, a graph file).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub category: String,
     /// game settings for the mode's cfg (run after base.cfg each map): the same allow-list as
     /// the Set Setting node
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -2018,6 +2023,9 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     p.extend(super::tables::validate(&g.data_tables, &g.enums.iter().map(|e| (e.id.clone(), e.values.len())).collect::<Vec<_>>()));
     if !valid_label(&g.mode.description, 60) {
         p.push(Problem::err(None, Msg::new("studio.check.modeDescriptionLength", "The mode's description can be up to 60 letters, digits, spaces or plain punctuation (no * / \\ \" ^).").en()));
+    }
+    if !g.mode.category.is_empty() && !crate::extras::MODE_GROUPS.contains(&g.mode.category.as_str()) {
+        p.push(Problem::err(None, Msg::new("studio.check.modeCategoryUnknown", "The mode's category isn't one of the mode list's groups (Classic, Deathmatch, Weapon only, Zombies, Survival, Movement, Party, RPG).").en()));
     }
     let allowed = allowed_settings();
     for st in &g.mode.settings {

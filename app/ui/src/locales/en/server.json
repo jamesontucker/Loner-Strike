@@ -1430,6 +1430,7 @@
     "openLinkFailed": "Couldn't open the link ({{reason}}).",
     "setupRunning": "Wait for setup to finish first.",
     "unknownColorVision": "Unknown color vision mode: use normal, deuteranopia, protanopia or tritanopia.",
+    "unknownModeGroup": "Unknown mode or group.",
     "unknownSection": "Unknown section."
   },
   "remote": {
@@ -1898,6 +1899,7 @@
       "memberBadId": "{{what}} “{{name}}” has a bad or repeated input, output or field id.",
       "memberTypeUnknown": "{{what}} “{{name}}”: “{{member}}” has a type this app doesn't know.",
       "membersTooMany": "{{what}} “{{name}}” has more than {{max}} inputs, outputs or fields.",
+      "modeCategoryUnknown": "The mode's category isn't one of the mode list's groups (Classic, Deathmatch, Weapon only, Zombies, Survival, Movement, Party, RPG).",
       "modeDescriptionLength": "The mode's description can be up to 60 letters, digits, spaces or plain punctuation (no * / \\ \" ^).",
       "modeDescriptionShortened": "The mode's description is too long for the game's menu, which will show “{{shown}}”.",
       "modeIdNeeds": "The mode's id needs 2 to 24 small letters, digits or _ (starting with a letter).",

@@ -95,7 +95,7 @@ fn shared_bot_fun(d: &Def) -> bool {
 }
 
 /// Pawn's parse(): words, or "quoted strings".
-fn words(line: &str) -> Vec<String> {
+pub(crate) fn words(line: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut rest = line.trim_start();
     while !rest.is_empty() {

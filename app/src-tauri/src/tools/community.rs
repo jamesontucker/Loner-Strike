@@ -285,6 +285,10 @@ pub struct ModeMeta {
     /// the maps it plays on and the content it needs (requirements.rs; the Studio's Details)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub requirements: Option<ModeRequirements>,
+    /// its group in the mode lists (extras::MODE_GROUPS), from the mode's own category when it's
+    /// published; "" (every entry from before, or none picked): More modes
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub category: String,
 }
 
 /// What a mode plays on and needs, as listed.
@@ -777,6 +781,10 @@ pub fn parse_index(bytes: &[u8]) -> Result<Index, String> {
                 return false;
             }
             m.maps.retain(|x| crate::maps::safe_arg(x));
+            // (a group the list knows, else none: More modes)
+            if !crate::extras::MODE_GROUPS.contains(&m.category.as_str()) {
+                m.category = String::new();
+            }
             let known: Vec<String> = RISKS.iter().filter(|(c, _)| m.capabilities.iter().any(|x| x == c)).map(|(c, _)| c.to_string()).collect();
             m.capabilities = known;
             if let Some(r) = &mut m.requirements {
@@ -3159,6 +3167,8 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
             review: Review::None,
             maps,
             capabilities: super::studio::graph::capabilities(&g).iter().map(|c| c.to_string()).collect(),
+            // (its group in the mode lists, as the Studio's Category says)
+            category: if crate::extras::MODE_GROUPS.contains(&g.mode.category.as_str()) { g.mode.category.clone() } else { String::new() },
             requirements: needs.map(|r| {
                 let mut m = ModeRequirements::from_report(r);
                 m.clean();
@@ -5115,6 +5125,13 @@ mod tests {
         let have = HashSet::new();
         let row = entry(None, Some(&idx.items[1]), false, &have).unwrap();
         assert_eq!(row["modes"], json!(["Mode A"]), "cards show the modes' names");
+    }
+
+    #[test]
+    fn index_mode_category_known_or_none() {
+        let idx = parse_index(br#"{"schema": 1, "items": [{"kind": "mode", "gb": 1, "name": "A", "mode": {"id": "a", "category": "zombies"}}, {"kind": "mode", "gb": 2, "name": "B", "mode": {"id": "b", "category": "nope"}}, {"kind": "mode", "gb": 3, "name": "C", "mode": {"id": "c"}}]}"#).unwrap();
+        let cat = |i: usize| idx.items[i].mode.as_ref().unwrap().category.clone();
+        assert_eq!((cat(0).as_str(), cat(1).as_str(), cat(2).as_str()), ("zombies", "", ""));
     }
 
     #[test]
