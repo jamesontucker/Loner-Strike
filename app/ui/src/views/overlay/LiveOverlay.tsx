@@ -165,6 +165,8 @@ export default function LiveOverlay() {
     styles: BOT_STYLES,
     botList: (online?.players ?? []).filter((p) => p.bot).map((p) => ({ uid: p.uid, name: p.name, kills: p.frags })),
     career: view && (st?.lsc || coopNight) ? withHalf(careerModel(view, t, samples), half) : null,
+    friendlyFire: live("mp_friendlyfire") === undefined ? null : live("mp_friendlyfire") === "1",
+    timeLimit: live("mp_timelimit") === undefined ? null : Math.round(Number(live("mp_timelimit")) || 0),
   };
   const c = view?.career;
 
@@ -193,6 +195,10 @@ export default function LiveOverlay() {
               if (!me) return toast(t("overlay2.panel.noGame"), true);
               if (await run("gm_order", [String(me.uid), o], true)) toast(t("overlay2.panel.orderSent", { order: t(`overlay2.panel.orders.${o}`) }));
             }, t("overlay2.saving")),
+          // (the round's rules: the same commands as the quick bar's Round menu and the Rules page)
+          restartRound: () => once(key("restart"), () => run("gm_match", ["restart"]), t("overlay2.saving")),
+          friendlyFire: (on) => once(key("ff"), () => run("gm_set", ["mp_friendlyfire", on ? "1" : "0"]), t("overlay2.saving")),
+          timeLimit: (n) => once(key("time"), () => run("gm_set", ["mp_timelimit", String(n)]), t("overlay2.saving")),
           vote: () =>
             once(key("vote"), async () => {
               if (await run("gm_do", ["votemap"], true)) toast(t("overlay2.panel.voteStarted"));

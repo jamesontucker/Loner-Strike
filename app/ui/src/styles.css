@@ -2834,3 +2834,5 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 .jump-found { outline-color: var(--signal); }
 /* Settings › Game: where the game's own settings are */
 .settings-elsewhere ul { margin: 6px 0 4px 18px; padding: 0; display: grid; gap: 4px; }
+/* Quick play while your game runs: the overlay key */
+.overlay-key-line { margin: 2px 0 10px; }

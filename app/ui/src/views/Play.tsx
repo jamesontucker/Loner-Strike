@@ -25,6 +25,7 @@ import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
 import { ModeMapsMissing } from "./MapCopy";
+import { keyLabel, openSettingsAt, useOverlaySettings } from "./overlay/OverlaySettings";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -134,6 +135,23 @@ function SheetActions({ close }: { close: () => void }) {
 
 /** The quiet line under Play: how voice and AI Conversation are set, the pages with the rest, and
  *  what else the page has (your own game only). */
+/** While your game runs: which key opens the overlay in it (the UX audit's P6), or why none does,
+ *  with the way to Settings › Overlay. Only on the computer the game runs on. */
+function OverlayKeyLine() {
+  const { t } = useT("play");
+  const o = useOverlaySettings();
+  const ask = useConfirm();
+  const v = o.ovs;
+  if (!ON_THIS_COMPUTER || !v || typeof v.key !== "string") return null;
+  const key = keyLabel(v.key);
+  const k = !v.key_on ? "live.keyOff" : v.conflict ? "live.keyTaken" : v.menu ? "live.keyMenu" : "live.keyOverlay";
+  return (
+    <p className="small-note overlay-key-line" data-overlay-key>
+      <Trans t={t} k={k} vars={{ key, cmd: v.conflict ?? "" }} components={{ link: <button type="button" className="link inline" onClick={() => openSettingsAt("overlay", ask, { key: "play", label: tr("nav:page.quickPlay") })} /> }} />
+    </p>
+  );
+}
+
 function PlayLinks({ children }: { children?: React.ReactNode }) {
   const { t } = useT("play");
   const go = useNav.getState().go;
@@ -517,6 +535,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
       {own && (
         <section>
           <PlayLinks />
+          <OverlayKeyLine />
           <SectionHead docs="playing" title={t("live.gameMode")} />
           <CoachRecordingNote />
           <div className="panel row between now-mode">

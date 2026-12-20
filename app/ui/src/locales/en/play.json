@@ -109,7 +109,11 @@
     "switchMode": "Switch mode…",
     "reloads": "Switching reloads the map.",
     "changeMapAsk": "Change the map to {{map}}? Everyone playing moves to it.",
-    "changeMap": "Change map"
+    "changeMap": "Change map",
+    "keyOverlay": "In the game, {{key}} opens the overlay: bots, orders, the round and maps without leaving it. <link>Settings › Overlay</link>",
+    "keyMenu": "In the game, {{key}} opens Loner-Strike's in-game menu. <link>Settings › Overlay</link>",
+    "keyTaken": "{{key}} already does “{{cmd}}” in your game, so the overlay has no key yet: <link>pick another in Settings › Overlay</link>.",
+    "keyOff": "The overlay key is off: say /overlay in the game, or <link>turn the key on in Settings › Overlay</link>."
   },
   "maps": {
     "recent": "Recently played",

@@ -97,3 +97,7 @@
 .ovwin-off { padding: 18px 14px; color: var(--bone-dim); }
 .overlay-bar .overlay-bar-btns { display: flex; gap: 4px; }
 .overlay-bar .overlay-bar-btns .btn[aria-pressed="true"] { color: var(--signal); }
+/* the Game tab's Round row (ux-a P6): restart, friendly fire, time limit */
+.ovround .ovseg-small { flex: 0 0 auto; }
+.ovround .ovseg-small button { flex: none; padding: 4px 10px; }
+.ovwin .ovround .ovseg-small button { padding: 7px 12px; }
