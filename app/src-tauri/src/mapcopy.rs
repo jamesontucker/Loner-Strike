@@ -717,10 +717,21 @@ fn start_titled(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: 
         .map(|(i, e)| setup::server_step(&e.game, &format!("copy-{i}"), title.clone().unwrap_or_else(|| format!("Copying maps to {}", e.name)), n as f64 + if e.remote.is_some() { (n as f64 / 4.0).max(2.0) } else { 0.0 }))
         .collect();
     let server = (title.is_some() && list.len() == 1).then(|| list[0].id.clone());
-    STOP.store(false, Ordering::SeqCst);
-    *RESULT.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    start_copy(hl, local, maps, list, steps, update, title, server)
+}
+
+/// The copy's job, for these servers (`list`, ready) and their steps
+#[allow(clippy::too_many_arguments)]
+fn start_copy(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, list: Vec<Entry>, steps: Vec<setup::Step>, update: Vec<String>, title: Option<String>, server: Option<String>) -> Result<String, String> {
+    let n = maps.len();
     let count = list.len();
-    setup::start_job_for(JOB_KIND, server.as_deref(), steps, move |job| {
+    // (a Stop and the last result are this copy's only once it has the slot: one that couldn't
+    // start never undoes a Stop pressed on the copy running, STAB L1)
+    let started = || {
+        STOP.store(false, Ordering::SeqCst);
+        *RESULT.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    };
+    setup::start_job_as(JOB_KIND, server.as_deref(), steps, started, move |job| {
         let mut out = Outcome::default();
         let mut fresh = -(sys::now() * 1000.0) as i64;
         for (i, e) in list.iter().enumerate() {
@@ -1134,6 +1145,31 @@ pub fn local_routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn entry(id: &str) -> Entry {
+        serde_json::from_value(json!({"id": id, "name": id, "game": "cstrike", "port": 27016, "dir": std::env::temp_dir().join("ls-mapcopy-none"), "kind": "windows", "bottle": null, "ready": true})).unwrap()
+    }
+
+    /// STAB L1: an automatic copy that can't start (setup's slot is taken: here the copy being
+    /// stopped) never undoes the Stop pressed on it
+    #[test]
+    fn a_copy_that_cant_start_leaves_a_stop_alone() {
+        let _turn = setup::SLOT_TEST.lock().unwrap_or_else(|e| e.into_inner());
+        setup::wait_idle_for_test();
+        let (tx, rx) = std::sync::mpsc::channel::<()>();
+        setup::start_job_for(JOB_KIND, None, vec![], move |_| {
+            let _ = rx.recv_timeout(std::time::Duration::from_secs(10));
+            Ok(())
+        })
+        .unwrap();
+        // the host pressed Stop on the copy running; a mode switch then tries its own copy
+        STOP.store(true, Ordering::SeqCst);
+        let r = start_copy(std::env::temp_dir(), Map::new(), vec!["ze_x".into()], vec![entry("s1")], vec![], vec![], Some("Copying 1 map for Zombie Escape".into()), Some("s1".into()));
+        assert!(r.is_err());
+        assert!(STOP.load(Ordering::SeqCst), "the Stop pressed stays");
+        drop(tx);
+        setup::wait_idle_for_test();
+    }
 
     fn temp(tag: &str) -> PathBuf {
         sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), tag).unwrap()

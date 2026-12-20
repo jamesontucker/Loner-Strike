@@ -950,12 +950,23 @@ pub fn current() -> JobView {
     CURRENT.lock().unwrap().as_ref().map(|j| j.view()).unwrap_or_else(JobView::idle)
 }
 
+fn busy_message() -> String {
+    crate::i18n::Msg::new("setup.setupAlreadyWorkingSomething", "Setup is already working on something. Wait for it to finish.").en().into()
+}
+
 fn begin(kind: &str, steps: Vec<Step>) -> Result<Arc<Job>, String> {
+    begin_as(kind, steps, || {})
+}
+
+/// The slot for a new job. `started` runs once it has the slot, still holding it (nothing sees the
+/// job before).
+fn begin_as(kind: &str, steps: Vec<Step>, started: impl FnOnce()) -> Result<Arc<Job>, String> {
     let mut cur = CURRENT.lock().unwrap();
     if cur.as_ref().map(|j| j.view().state == "running").unwrap_or(false) {
-        return Err(crate::i18n::Msg::new("setup.setupAlreadyWorkingSomething", "Setup is already working on something. Wait for it to finish.").en().into());
+        return Err(busy_message());
     }
     let job = Job::new(kind, steps);
+    started();
     *cur = Some(job.clone());
     Ok(job)
 }
@@ -1043,7 +1054,13 @@ pub fn start_job(kind: &str, steps: Vec<Step>, f: impl FnOnce(&Job) -> Result<()
 
 /// start_job for one server (its id goes with the job, so only that server shows it).
 pub fn start_job_for(kind: &str, server: Option<&str>, steps: Vec<Step>, f: impl FnOnce(&Job) -> Result<(), String> + Send + 'static) -> Result<String, String> {
-    let job = begin(kind, steps)?;
+    start_job_as(kind, server, steps, || {}, f)
+}
+
+/// start_job_for with `started`, run once the job has the slot, before it runs (never when it
+/// didn't get it: STAB L1, a copy that couldn't start never undoes a Stop pressed on another).
+pub fn start_job_as(kind: &str, server: Option<&str>, steps: Vec<Step>, started: impl FnOnce(), f: impl FnOnce(&Job) -> Result<(), String> + Send + 'static) -> Result<String, String> {
+    let job = begin_as(kind, steps, started)?;
     job.view.lock().unwrap().server = server.map(String::from);
     let id = job.view().id;
     spawn_job(job, move |job| match f(job) {
@@ -1118,6 +1135,20 @@ mod wait_tests {
         // never closed: the plain message with Retry
         assert_eq!(wait_for_closed_game(|| true, |_| {}, || {}, 3).unwrap_err(), STILL_OPEN);
     }
+}
+
+/// Tests that hold setup's one job slot take turns (setup's other tests never use it)
+#[cfg(test)]
+pub static SLOT_TEST: Mutex<()> = Mutex::new(());
+
+/// Until the slot is free again (a test's job ended), 20 s at most
+#[cfg(test)]
+pub fn wait_idle_for_test() {
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    while current().state == "running" && std::time::Instant::now() < until {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    assert_ne!(current().state, "running", "a test's job didn't end");
 }
 
 // ---- test helpers ------------------------------------------------------------------------
