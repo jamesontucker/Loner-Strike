@@ -192,12 +192,15 @@ fn main() {
         }
         return;
     }
-    let listener = std::net::TcpListener::bind(("127.0.0.1", a.port)).unwrap_or_else(|e| {
+    // (the first line reads the whole model in: that's done before anyone waits for it, and before it
+    // listens)
+    let listener = listen_when_warm(a.port, || {
+        asker.answer("t\tbot\ta\thello", 1.0);
+    })
+    .unwrap_or_else(|e| {
         eprintln!("ls-intent: can't listen on {}: {e}", a.port);
         std::process::exit(1);
     });
-    // (the first line reads the whole model in: that's done before anyone waits for it)
-    asker.answer("t\tbot\ta\thello", 1.0);
     println!("ls-intent: ready on 127.0.0.1:{} ({})", a.port, where_it_runs(on_card));
     for c in listener.incoming() {
         let Ok(mut c) = c else { continue };
@@ -206,6 +209,15 @@ fn main() {
         let _ = c.set_write_timeout(Some(Duration::from_millis(500)));
         let _ = c.write_all(format!("{}\n", asker.answer(&l, a.gate)).as_bytes());
     }
+}
+
+/// The port, listened on once `warm` is done: until then nothing answers there, so neither the app nor a
+/// game takes it as ready while the model still reads in (SC-4, 2.0 review: it listened first, and a
+/// connect succeeded during the warm-up; the first order then waited out the game's wait, and the app's
+/// speed test could miss the "ready" line). The same order as ls-tts: warm, then listen.
+fn listen_when_warm(port: u16, warm: impl FnOnce()) -> std::io::Result<std::net::TcpListener> {
+    warm();
+    std::net::TcpListener::bind(("127.0.0.1", port))
 }
 
 /// The one line asked, however slowly it comes in pieces (the game sends it a bit at a time when its
@@ -245,5 +257,26 @@ fn where_it_runs(on_card: bool) -> String {
     match card {
         Some(d) => format!("gpu: {}, {} MB free", d.description, d.memory_free >> 20),
         None => "cpu".into(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::listen_when_warm;
+    use std::time::Duration;
+
+    /// SC-4: nothing answers on its port until the warm-up is done
+    #[test]
+    fn it_listens_only_once_warm() {
+        let port = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap().local_addr().unwrap().port();
+        let addr = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+        let mut answered_while_warming = None;
+        let l = listen_when_warm(port, || {
+            answered_while_warming = Some(std::net::TcpStream::connect_timeout(&addr, Duration::from_millis(300)).is_ok());
+        })
+        .unwrap();
+        assert_eq!(answered_while_warming, Some(false), "a connect during the warm-up got through");
+        assert!(std::net::TcpStream::connect_timeout(&addr, Duration::from_millis(300)).is_ok());
+        drop(l);
     }
 }
