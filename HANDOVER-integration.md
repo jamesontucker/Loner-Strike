@@ -29,6 +29,11 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4: ux-a follow-up 359be18ae (Library's remembered Bot people/Bot chat opens in Play) -> 1a59e7233; stab-fix-app-120 **b08d35d65** merged
+clean (14 commits: H1 remote read_in/write_in for Linux tables, M2 table edits to the machine and the copy here, M1/UI-01 mode-tables in
+about_the_server + control::rules Admins only, L3 GDK_BACKEND out of child processes, L4 soundboard push only with gm_botvoice + mic spam on and
+backoff, L5 join hint, L1/L2 mapcopy slot order and giving way, UI-02..06; its tests 9/9 cargo + 6/6 Playwright failed with fixes reverted; stab-fix
+config 71/71 Chromium, WebKit 20) -> **install-r60h 039f5adcc**. The pending f14r16 pass now runs the whole crate and tests/stab-fix.config.ts too.
 ## Install 4: ux-a-120 **7a1f65d70** merged clean (UX audit A: Jump to finds single settings via src/jumpIndex.json, Bots' list groups,
 the overlay's Round row, the Play hub grouped with Bot people/Bot chat beside Bots; UI only; its specs 31 + the touched ones green) -> **install-r60g
 aff7ee803**; the f14r16 pass (synced to r60g) adds tests/bots.config.ts both widths (ux-a's five specs, jump-index ~5.6 min large only). Merge note:
