@@ -336,7 +336,9 @@ public setHumanClass(id){
 			set_user_maxspeed(id, userMaxSpeed[id]);
 			
 			if(hasClassHuman(id, class)){
-				
+				// (Loner-Strike bb_unlocks 2: a class it never bought is open at level 0 - start it at 1, as a
+				// bought one starts, so its level-scaled powers work and its XP readout isn't nan%)
+				if(userHumanLevel[id][class] < 1) userHumanLevel[id][class] = 1;
 			
 				new bool:isProHealth = didPro(id, pro_BETON);
 				
