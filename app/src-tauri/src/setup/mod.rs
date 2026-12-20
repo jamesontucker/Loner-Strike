@@ -513,6 +513,9 @@ fn step(game: &str, id: &str, label: impl Into<String>, weight: f64) -> Step {
     Step { id: format!("{game}/{id}"), label: label.into(), state: "pending".into(), detail: String::new(), game: game.into(), transfer: None, weight, frac: 0.0 }
 }
 
+/// The Game Mode Menu's data folder in a game (record.rs OWNED)
+pub const GAMEMODES_DATA: &str = "addons/amxmodx/data/gamemodes";
+
 // ---- installing ------------------------------------------------------------------------
 
 /// What an install request asks for, checked before anything changes.

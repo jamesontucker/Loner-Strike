@@ -57,6 +57,8 @@ fn core_parts_install_and_undo() {
         let modes: BTreeSet<String> = core::CORE_MODES.iter().map(|s| s.to_string()).collect();
         let addons: BTreeSet<String> = ["quakesounds".to_string()].into();
         core::configs(&mut rec, &ctx, &modes, &addons).unwrap();
+        // (the Game Mode Menu's data folder is Loner-Strike's as a whole: record.rs OWNED)
+        assert!(rec.owned().contains(&GAMEMODES_DATA.to_string()));
         core::bot_styles(&mut rec, &ctx, g).unwrap();
         core::binds(&mut rec).unwrap();
         rec.done("core", json!(1)).unwrap();

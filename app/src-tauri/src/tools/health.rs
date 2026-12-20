@@ -1525,6 +1525,16 @@ pub(crate) fn recorder_current(am: &Path) -> bool {
     out.is_file() && std::fs::read_to_string(&stamp).map(|s| s.trim() == hash_hex(SIMREC_SMA)).unwrap_or(false)
 }
 
+/// gm_simrec's files in a game Loner-Strike set up (Career puts the recorder in the player's own):
+/// noted in its record, so a full uninstall takes them out (setup/record.rs OWNED). A hidden
+/// server's folder has no record: nothing.
+pub(crate) fn note_recorder(am: &Path) {
+    let Some(game) = am.parent().and_then(Path::parent) else { return };
+    for rel in ["addons/amxmodx/plugins/gm_simrec.amxx", "addons/amxmodx/plugins/gm_simrec.amxx.src", "addons/amxmodx/scripting/gm_simrec.sma"] {
+        crate::setup::record::note_owned(game, rel);
+    }
+}
+
 /// Builds gm_simrec.amxx in the hidden server (once per version of its source); Career puts it
 /// in the player's own game the same way (career/mod.rs)
 pub(crate) fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> Result<(), String> {
@@ -1558,6 +1568,7 @@ pub(crate) fn ensure_recorder(install: &crate::steam::Install, am: &Path, server
         });
     }
     let _ = std::fs::write(stamp, hash);
+    note_recorder(am);
     Ok(())
 }
 

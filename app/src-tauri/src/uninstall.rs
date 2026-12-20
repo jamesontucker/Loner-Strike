@@ -292,6 +292,66 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
+    /// Every file the app writes into the game while it's used goes into the record as it's written
+    /// (setup/record.rs OWNED), and the full uninstall takes them out through the record alone, with
+    /// no leftovers pass.
+    #[test]
+    fn what_the_app_writes_into_the_game_is_recorded_and_uninstalled() {
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "owned-").unwrap();
+        let g = root.join("cstrike");
+        std::fs::create_dir_all(g.join("dlls")).unwrap();
+        std::fs::write(g.join("liblist.gam"), "game \"Counter-Strike\"\r\ngamedll \"dlls\\mp.dll\"\r\n").unwrap();
+        // not set up yet: nothing is recorded, and no record is made
+        crate::app_api::write_start_cfg(&g, "").unwrap();
+        assert!(!crate::setup::record::Record::path_in(&g).exists(), "no record made for a game Loner-Strike isn't in");
+        let mut rec = crate::setup::record::Record::open(&g);
+        rec.begin("foundation");
+        crate::setup::foundation::liblist(&mut rec).unwrap();
+        rec.done("foundation", serde_json::json!(1)).unwrap();
+
+        // each writer, as the app runs it
+        let pack = root.join("pack");
+        std::fs::create_dir_all(pack.join("kai")).unwrap();
+        std::fs::write(pack.join("voices.ini"), "kai m 30 English 1\n").unwrap();
+        std::fs::write(pack.join("kai").join("hi.ogg"), b"ogg").unwrap();
+        assert!(crate::botvoice::pack::install_from("t1", &pack, &g).unwrap());
+        let board_dir = root.join("micspam");
+        std::fs::create_dir_all(&board_dir).unwrap();
+        crate::botvoice::micspam::install_into(&board_dir, &crate::botvoice::micspam::Board::default(), &g).unwrap();
+        crate::app_api::write_start_cfg(&g, "map de_dust2\n").unwrap();
+        let am = g.join("addons/amxmodx");
+        for f in ["plugins/gm_simrec.amxx", "plugins/gm_simrec.amxx.src", "scripting/gm_simrec.sma"] {
+            std::fs::create_dir_all(am.join(f).parent().unwrap()).unwrap();
+            std::fs::write(am.join(f), b"x").unwrap();
+        }
+        crate::tools::health::note_recorder(&am);
+        // (a record opened before those notes and saved after keeps them: a setup running meanwhile)
+        let mut open_before = crate::setup::record::Record::open(&g);
+        crate::setup::record::note_owned(&g, crate::setup::GAMEMODES_DATA);
+        std::fs::create_dir_all(g.join(crate::setup::GAMEMODES_DATA)).unwrap();
+        std::fs::write(g.join(crate::setup::GAMEMODES_DATA).join("status.json"), b"{}").unwrap();
+        open_before.data.extra.insert("x".into(), serde_json::json!(1));
+        open_before.save().unwrap();
+
+        let owned = crate::setup::record::Record::open(&g).owned();
+        for rel in [crate::botvoice::pack::GAME_REL, crate::botvoice::micspam::GAME_DIR, "loner_start.cfg", "addons/amxmodx/plugins/gm_simrec.amxx", "addons/amxmodx/plugins/gm_simrec.amxx.src", "addons/amxmodx/scripting/gm_simrec.sma", crate::setup::GAMEMODES_DATA] {
+            assert!(owned.iter().any(|o| o == rel), "{rel} is in the record: {owned:?}");
+            assert!(g.join(rel).exists(), "{rel} was written");
+        }
+        // a path out of the game is never noted
+        crate::setup::record::note_owned(&g, "../outside.txt");
+        assert!(!crate::setup::record::Record::open(&g).owned().iter().any(|o| o.contains("..")));
+
+        // the full uninstall, through the record alone
+        crate::setup::record::Record::open(&g).uninstall(None).unwrap();
+        for rel in owned {
+            assert!(!g.join(&rel).exists(), "{rel} went with the record");
+        }
+        assert!(!g.join("addons").exists(), "nothing of Loner-Strike's left");
+        assert!(g.join("liblist.gam").is_file());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
     #[test]
     fn the_flag_is_the_uninstallers_only() {
         assert_eq!(FLAG, "--uninstall-cleanup");

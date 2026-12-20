@@ -60,6 +60,8 @@ pub struct Record {
     pub broken: bool,
     component: Option<String>,
     unsaved: usize,
+    /// note_owned's count when this was opened (or last merged)
+    notes_seen: u64,
 }
 
 /// A path inside the game folder from a '/'-separated relative path, or None if it
@@ -127,7 +129,7 @@ impl Record {
                 Err(_) => (Data::default(), true),
             },
         };
-        Record { game: game_dir.to_path_buf(), dir, path, data, broken, component: None, unsaved: 0 }
+        Record { game: game_dir.to_path_buf(), dir, path, data, broken, component: None, unsaved: 0, notes_seen: OWNED_NOTES.load(std::sync::atomic::Ordering::SeqCst) }
     }
 
     /// Every component installed here ("foundation", "core", "mode-zp5"...).
@@ -269,6 +271,8 @@ impl Record {
             let before = navs_before(&self.game, &self.data.files);
             self.data.extra.insert(NAVS_BEFORE.into(), Value::from(before));
         }
+        // (paths written into the game while this record was open, by another writer: note_owned)
+        self.merge_owned_on_disk();
         std::fs::create_dir_all(&self.dir).map_err(|e| couldnt("save", "the install record", e))?;
         let tmp = self.path.with_extension("json.tmp");
         let text = serde_json::to_string_pretty(&self.data).unwrap_or_default();
@@ -353,6 +357,7 @@ impl Record {
                 self.save()?;
             }
             failed.extend(crate::navpack::undo(&self.game));
+            failed.extend(self.remove_owned());
             if failed.is_empty() {
                 failed.extend(remove_learned(&self.game, self.data.extra.get(NAVS_BEFORE)));
                 if let Err(e) = clean_userconfig(&self.game) {
@@ -395,6 +400,113 @@ pub fn copy2(src: &Path, dst: &Path) -> std::io::Result<()> {
         }
     }
     Ok(())
+}
+
+// ---- what Loner-Strike writes into a game while it's used (r63 Windows bench) ---------------------
+
+/// The record's list of paths Loner-Strike wrote into the game while it was used, outside any
+/// component's install ("loner_start.cfg", "addons/amxmodx/data/gm_botvoice"): a file, or a folder
+/// whose contents its plugins also write as they run. A full uninstall removes each (Record::uninstall);
+/// before the list, uninstall.rs's leftovers pass did it from a list of its own (r63 Windows bench:
+/// 25,617 such files stayed after the record's own were gone).
+pub const OWNED: &str = "owned";
+
+static OWNED_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+/// Counts note_owned's writes, so a record open meanwhile merges the list on disk when it saves
+/// (and only then: a setup saves its record often)
+static OWNED_NOTES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Notes that Loner-Strike wrote `rel` (a file or a folder) into this game, when Loner-Strike is set up
+/// there (its record is on disk and readable); otherwise nothing: a game folder without Loner-Strike's
+/// record isn't one it set up (a hidden server's, an imported folder), and none is made for it.
+pub fn note_owned(game_dir: &Path, rel: &str) {
+    let _g = OWNED_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    if inside(game_dir, rel).is_none() {
+        return;
+    }
+    // (noted already, the usual case before each game: no need to read the whole record)
+    match std::fs::read_to_string(Record::path_in(game_dir)) {
+        Err(_) => return,
+        Ok(t) if t.contains(&format!("\"{OWNED}\"")) && t.contains(&serde_json::to_string(rel).unwrap_or_default()) => {
+            if Record::open(game_dir).owned().iter().any(|o| o == rel) {
+                return;
+            }
+        }
+        Ok(_) => {}
+    }
+    let mut rec = Record::open(game_dir);
+    if rec.broken || rec.owned().iter().any(|o| o == rel) {
+        return;
+    }
+    rec.own(rel);
+    if rec.save().is_ok() {
+        OWNED_NOTES.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+
+impl Record {
+    /// The paths Loner-Strike wrote into the game outside the record's files (OWNED)
+    pub fn owned(&self) -> Vec<String> {
+        owned_in(&self.data.extra)
+    }
+
+    /// Notes `rel` as Loner-Strike's in this record (saved with it)
+    pub fn own(&mut self, rel: &str) {
+        let mut list = self.owned();
+        if !list.iter().any(|o| o == rel) {
+            list.push(rel.to_string());
+            list.sort();
+            self.data.extra.insert(OWNED.into(), Value::from(list));
+        }
+    }
+
+    /// The list on disk joined with this one's: a writer noted a path (note_owned) after this record
+    /// was opened, and this save mustn't drop it.
+    fn merge_owned_on_disk(&mut self) {
+        let now = OWNED_NOTES.load(std::sync::atomic::Ordering::SeqCst);
+        if now == self.notes_seen {
+            return;
+        }
+        self.notes_seen = now;
+        let Ok(t) = std::fs::read_to_string(&self.path) else { return };
+        let Ok(disk) = serde_json::from_str::<Data>(&t) else { return };
+        for rel in owned_in(&disk.extra) {
+            self.own(&rel);
+        }
+    }
+
+    /// Removes what the OWNED list names: only paths inside the game, and a link as a link (never
+    /// what it points to). The errors, for the files that couldn't go.
+    fn remove_owned(&mut self) -> Vec<String> {
+        let mut failed = vec![];
+        let mut left = vec![];
+        for rel in self.owned() {
+            let Some(p) = inside(&self.game, &rel) else { continue };
+            let Ok(meta) = std::fs::symlink_metadata(&p) else { continue };
+            let r = if meta.is_dir() { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) };
+            match r {
+                Ok(()) => {
+                    if let Some(d) = p.parent() {
+                        prune(d, &self.game);
+                    }
+                }
+                Err(e) => {
+                    failed.push(couldnt("remove", &rel, e));
+                    left.push(rel);
+                }
+            }
+        }
+        if left.is_empty() {
+            self.data.extra.remove(OWNED);
+        } else {
+            self.data.extra.insert(OWNED.into(), Value::from(left));
+        }
+        failed
+    }
+}
+
+fn owned_in(extra: &serde_json::Map<String, Value>) -> Vec<String> {
+    extra.get(OWNED).and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default()
 }
 
 // ---- files Loner-Strike makes in a game outside the record (U3) ---------------------------------
