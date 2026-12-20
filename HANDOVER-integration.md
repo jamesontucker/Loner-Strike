@@ -46,6 +46,13 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## **Install 5 INSTALLED 2026-12-20 15:17-15:2x** (owner's PC): install-r63 0b8e6b289, exe A9B6E439154D (pkg21), brain r13c 8E0C6E398BCE in tester,
+cstrike, czero; helpers from the pin (c21: voice 25D33A3C0825/vk ED0D17B88828, intent 65FBA05D4031/vk 6AACDAE8C7DC, tts 71A861A9AA9B/vk DAD51740D809);
+every compiled part rebuilt by the include fix (outdated list had all modes). post-r63.log: tester running, 8/40 plugins, voice heard both clips,
+order model leek+nap goto long ; hold (0.641) / none, careers 46/46 same, Jurassic as before (game yes, tester no). amxcmp: tester/game/czero all
+the pin's code but gungame (compile env, as before) and gm_simrec in the game (sim tool) - hidenseek/hns_bot_stealth now current. Gates r21a/b:
+see the coordinator report (all green but WebKit nav-hubs.spec.ts:150 "short window: the sidebar scrolls", WebKit only, new since r62 - Studios
+fold state; to the nav owner, recheck in r63c). Rollback: rollback-c13l.ps1 -> install 4.
 ## For install-r63c (right after install 5, coordinator): install-r63b d009164a5 (winfix 5bae7ac86: the uninstaller's Put my game back box;
 NSIS only, owner's pkg21 unchanged); cpuai-120 c3087dfe8 -> 74466c894 (VC++ 14.44 runtime next to llama-server, helpers.log, stop reasons,
 no-microphone, ls-intent AVX2; PC 98/0 + 93/0, bench proof winfix-proof/cpuai-proof.txt; gate S:\ls-agents\cpuai\crtgate.ps1); winfix
