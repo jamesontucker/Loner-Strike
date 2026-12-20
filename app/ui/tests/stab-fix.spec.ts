@@ -80,3 +80,67 @@ test("UI-03: one file that can't be read is named, and the files after it still 
   await expect(page.getByText(/Added 2/)).toBeVisible();
   await expect(page.getByText("Couldn't reach the app. Try again.")).toHaveCount(0);
 });
+
+// ---- the Rules page's tables (UI-05) ----------------------------------------------------------------
+const HEROES = {
+  mode: "shero",
+  tables: [{
+    id: "sh_heroes",
+    cols: [{ key: "health", kind: "int", min: 1, max: 1000 }, { key: "gravity", kind: "float", min: 0.1, max: 3 }],
+    rows: [{ id: "batman", label: "Batman", values: { health: "125", gravity: "1.0" }, defaults: { health: "125", gravity: "1.0" } }],
+  }],
+};
+async function rules(page: Page, tables: () => "fail" | object) {
+  const posts: [string, Record<string, unknown>][] = [];
+  const modes = [...MODES, { ...MODES[0], id: "shero", name: "SuperHero" }];
+  // (the Rules page's mode tab shows with one of the mode's own settings: SuperHero's top level)
+  const top = { cvar: "sh_maxlevels", name: "Top level", cat: 2, scope: 2, value: "10", values: "5 10 20", labels: "5|10|20", visible: 1 };
+  const live = { ...LIVE, modes, state: { ...LIVE.state, mode: "shero" }, settings: [...LIVE.settings, top] };
+  const r = await open(page, { live: true, modes, posts, handle: (path, post) => (!post && path === "/api/state" ? live : undefined) });
+  // (after the page is up: this answer wins over the fake app's)
+  await page.route("**/api/app/mode-tables*", (x) => {
+    if (x.request().method() === "POST") {
+      posts.push(["/api/app/mode-tables", x.request().postDataJSON() as Record<string, unknown>]);
+      return x.fulfill({ json: { ok: true, changed: 1 } });
+    }
+    const t = tables();
+    return t === "fail" ? x.fulfill({ status: 500, body: "no" }) : x.fulfill({ json: t });
+  });
+  await page.evaluate(() => import("/src/store.ts").then((m) => m.useNav.getState().go("match")));
+  return { ...r, posts };
+}
+
+test("UI-05: the tables say when they couldn't load, with Try again", async ({ page }) => {
+  let fail = true;
+  const { errors } = await rules(page, () => (fail ? "fail" : HEROES));
+  const err = page.getByText("Couldn't load these tables.", { exact: false });
+  await expect(err).toBeVisible({ timeout: 15_000 });
+  fail = false;
+  await page.getByRole("alert").filter({ hasText: "Couldn't load these tables." }).getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { name: "Heroes" })).toBeVisible();
+  await expect(err).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("UI-05: a value the app would round or refuse is marked, said, and never sent", async ({ page }) => {
+  const { posts, errors } = await rules(page, () => HEROES);
+  await expect(page.getByRole("heading", { name: "Heroes" })).toBeVisible({ timeout: 15_000 });
+  const health = page.getByRole("spinbutton", { name: "Batman: Health" });
+  const save = page.locator(".mode-table").getByRole("button", { name: "Save" });
+  await health.fill("1.5");
+  await expect(health).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByTestId("table-bad")).toHaveText("Batman (Health): type a whole number from 1 to 1000.");
+  await expect(save).toBeDisabled();
+  await health.fill("99999");
+  await expect(page.getByTestId("table-bad")).toHaveText("Batman (Health): type a number from 1 to 1000.");
+  await expect(save).toBeDisabled();
+  await page.getByRole("spinbutton", { name: "Batman: Gravity" }).fill("0.05");
+  await health.fill("200");
+  await expect(health).not.toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByTestId("table-bad")).toHaveText("Batman (Gravity): type a number from 0.1 to 3.");
+  await page.getByRole("spinbutton", { name: "Batman: Gravity" }).fill("0.8");
+  await expect(page.getByTestId("table-bad")).toHaveCount(0);
+  await save.click();
+  await expect.poll(() => posts.filter(([p]) => p === "/api/app/mode-tables").map(([, b]) => b.rows)).toEqual([[{ id: "batman", values: { health: "200", gravity: "0.8" } }]]);
+  expect(errors).toEqual([]);
+});
