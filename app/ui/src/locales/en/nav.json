@@ -37,7 +37,9 @@
     "app": "App",
     "yourGame": "Your game",
     "content": "Content",
-    "yours": "Yours"
+    "yours": "Yours",
+    "yourGameSettings": "Your game's settings",
+    "inAGame": "In a game"
   },
   "funTitle": "Effects",
   "skipToPage": "Skip to page",

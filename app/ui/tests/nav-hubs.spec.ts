@@ -181,7 +181,8 @@ test("cross-links: Bots ↔ Bot people, Playtest, Back to", async ({ page }) => 
   await app(page, "bots");
   await page.getByRole("button", { name: /Who the bots are: Bot people/ }).click();
   await expect(side(page).getByRole("button", { name: "Bot people" })).toHaveAttribute("aria-current", "page");
-  await expect(hub(page, "Library")).toHaveAttribute("aria-expanded", "true");
+  // (Bot people sits beside Bots in Play since ux-a-120: the sidebar stays where it was)
+  await expect(hub(page, "Play")).toHaveAttribute("aria-expanded", "true");
   const back = page.locator(".back-pill");
   await expect(back).toHaveText(/Back to Bots/);
   await shot(page, "back-pill");

@@ -66,25 +66,31 @@ export const HUBS: HubDef[] = [
     id: "play",
     icon: "play",
     label: () => tr("nav:hub.play"),
-    groups: [{ id: "online", label: () => tr("nav:group.online") }],
-    pages: [
+    // (ux-a-120, the UX audit's P3: the rows by what they're for. First, untitled: start something;
+    // then what sets up the games you start, with Bot people and Bot chat beside Bots (separate
+    // pages still, moved from Library › Yours so Bots' links stay in this hub); what needs a game;
+    // playing online)
+    groups: [{ id: "setup", label: () => tr("nav:group.yourGameSettings") }, { id: "ingame", label: () => tr("nav:group.inAGame") }, { id: "online", label: () => tr("nav:group.online") }],
+    pages: real([
       sec("play", "play", { label: () => tr("nav:page.quickPlay") }),
       sec("practice", "csdm"),
       sec("reviews", "stats"),
-      sec("bots", "bots", { live: true }),
+      sec("bots", "bots", { live: true, group: "setup" }),
+      tool("people", "setup"),
+      tool("botchat", "setup"),
       // (Bots › Memory: what bots remember about you; a tab of the Bots page, found by Jump to)
       { key: "bots:memory", section: "bots", icon: "memory", label: () => tr("nav:page.botMemory"), desc: () => tr("nav:desc.botMemory"), tab: true },
       // (Bots › Mic spammers: bots playing music or sounds on the mic, and the soundboard)
       { key: "bots:micspam", section: "bots", icon: "bots", label: () => tr("nav:page.botMicspam"), desc: () => tr("nav:desc.botMicspam"), tab: true },
-      sec("match", "rules", { live: true }),
-      sec("fun", "effects", { live: true }),
-      sec("addons", "addons", { live: true }),
-      sec("extras", "extras"),
-      sec("players", "players", { live: true }),
+      sec("match", "rules", { live: true, group: "setup" }),
+      sec("fun", "effects", { live: true, group: "setup" }),
+      sec("addons", "addons", { live: true, group: "setup" }),
+      sec("extras", "extras", { group: "setup" }),
+      sec("players", "players", { live: true, group: "ingame" }),
       sec("friends", "friends", { group: "online" }),
       // (Find servers joins from the computer the game is on: a phone had only a page saying so; r5 V-026)
       ...(ON_THIS_COMPUTER ? [sec("browser", "browser", { group: "online" })] : []),
-    ],
+    ]),
   },
   {
     id: "host",
@@ -129,8 +135,6 @@ export const HUBS: HubDef[] = [
       sec("more", "more", { group: "content" }),
       tool("playercfg", "yours"),
       tool("spray", "yours"),
-      tool("people", "yours"),
-      tool("botchat", "yours"),
       tool("demos", "yours"),
     ]),
   },

@@ -2,6 +2,9 @@
 // the app's own page with the whole fake app behind it (fake-app/fake-api.ts), plus the answers it
 // doesn't give (the AI features, bot voices, Crosshair & config).
 import { expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { answer, resetFake } from "./fake-app/fake-api";
 import { ai, bv, features, micspam, voice } from "./app-fakes";
 
@@ -10,6 +13,10 @@ export const CFG = {
   games: [{ game: "cstrike", label: "Counter-Strike 1.6", exists: true, current: { crosshair: "1", cl_crosshair_color: "50 250 50", cl_crosshair_size: "auto", cl_crosshair_translucent: "1", cl_dynamiccrosshair: "1", sensitivity: "2.5", zoom_sensitivity_ratio: "1.2", m_rawinput: "1", m_filter: "0", volume: "0.6", voice_enable: "1", voice_scale: "1" }, binds: {}, ours: { settings: {}, binds: [] }, hasBlock: false, ownLines: 0, overridden: [], canRestore: false }],
   running: false,
 };
+const here = dirname(fileURLToPath(import.meta.url));
+const fx = (n: string) => JSON.parse(readFileSync(join(here, "fixtures", "botchat", `${n}.json`), "utf8"));
+/** Bot people and Bot chat's answers (the fake app's are bare): their fixtures */
+const BOT_PAGES = { "/api/tools/people": fx("people-status"), "/api/tools/people/hobby-words": fx("hobby-words-en"), "/api/tools/people/hobby-uses": fx("hobby-uses-wow"), "/api/tools/people/check": { problems: [], who: [] }, "/api/tools/botchat": fx("status-en"), "/api/tools/botchat/check": fx("check-line") };
 const NO_DL = { items: [], percent: null, all_paused: false, wanted: [] };
 /** Chat commands' words (chatwords.rs): the fake app has none, and Rotation & extras' Chat commands part reads them */
 const CW_IDS = ["weapons", "use", "class", "abilities", "help", "welcome", "rtv", "nominate", "rtm", "votekick", "voteban", "report", "vip", "donate", "gm", "guns", "shop", "ready", "score", "pause"];
@@ -32,7 +39,7 @@ export async function app(page: Page, section = "play", o: AppOpts = {}) {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route("**/thumb/**", (r) => r.fulfill({ status: 404 }));
   await page.route((u) => /^https?:$/.test(u.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(u.hostname), (r) => r.abort());
-  const gaps: Record<string, unknown> = { "/api/features": features(), "/api/downloads": NO_DL, "/api/botvoice": bv(), "/api/micspam": micspam(), "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] }, "/api/tools/playercfg": CFG, "/api/chatwords": CHATWORDS, "/api/playvoice": voice(false), "/api/smartchat": ai(false) };
+  const gaps: Record<string, unknown> = { "/api/features": features(), "/api/downloads": NO_DL, "/api/botvoice": bv(), "/api/micspam": micspam(), "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] }, "/api/tools/playercfg": CFG, "/api/chatwords": CHATWORDS, "/api/playvoice": voice(false), "/api/smartchat": ai(false), ...BOT_PAGES };
   await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
     const req = r.request();
     const url = new URL(req.url());
