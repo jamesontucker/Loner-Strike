@@ -583,7 +583,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await shot(page, "fate-hardcore");
   await page.locator(".career-menu-all").click();
   await page.getByRole("button", { name: "More for Basement Heroes" }).click();
-  await expect(page.getByRole("menuitem", { name: "Export this career" })).toHaveCount(0);
+  await expect(page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Settings…" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("the career stops on this computer");
