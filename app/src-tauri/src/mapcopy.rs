@@ -484,6 +484,32 @@ pub fn apply(p: &Plan, t: &Target) -> Result<(), String> {
 static STOP: AtomicBool = AtomicBool::new(false);
 /// How the last run went (for the toast at its end)
 static RESULT: Mutex<Option<Value>> = Mutex::new(None);
+/// The running copy is an automatic one that gave its slot up to a job the host started (STAB L2):
+/// it stops between maps and goes back in the queue
+static GAVE_WAY: AtomicBool = AtomicBool::new(false);
+/// Automatic copies waiting for setup's one job slot (server id, mode: "" the main rotation), the
+/// latest for a server only: a switch seen while the slot was taken (an install, an update, another
+/// copy) is copied once the slot is free, never dropped (watch_modes tries them every 10 s)
+static WAITING: Mutex<Vec<(String, String)>> = Mutex::new(Vec::new());
+
+/// What stops an automatic copy for a job the host starts (setup begin_as)
+fn give_way() {
+    GAVE_WAY.store(true, Ordering::SeqCst);
+    STOP.store(true, Ordering::SeqCst);
+}
+
+/// An automatic copy for `id` (its rotation for `mode`) waits for the slot; it replaces one waiting
+/// for that server (the mode it plays now is the one whose maps it needs)
+fn wait_for_slot(id: &str, mode: &str) {
+    let mut w = WAITING.lock().unwrap_or_else(|e| e.into_inner());
+    w.retain(|(s, _)| s != id);
+    w.push((id.to_string(), mode.to_string()));
+}
+
+/// The automatic copies waiting, taken out (they're asked for again if the slot is still taken)
+fn take_waiting() -> Vec<(String, String)> {
+    std::mem::take(&mut *WAITING.lock().unwrap_or_else(|e| e.into_inner()))
+}
 
 /// The last run's counts, for diagnostics ("copied 3, already there 1, ...").
 pub fn last_summary() -> Option<String> {
@@ -695,12 +721,14 @@ pub fn start(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: Vec
 
 /// `start`, with `update`: maps whose own files replace older copies this app put on the servers.
 pub fn start_with(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: Vec<String>, update: Vec<String>) -> Result<String, String> {
-    start_titled(hl, local, maps, ids, update, None)
+    start_titled(hl, local, maps, ids, update, None, None)
 }
 
 /// `start_with`, saying what the copy is for: `title` ("Copying 4 maps for Zombie Escape") is its
 /// label while it runs, and the job goes with its one server (so that server's page shows it).
-fn start_titled(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: Vec<String>, update: Vec<String>, title: Option<String>) -> Result<String, String> {
+/// `auto`: an automatic copy (after_rotation_choice) for that mode, which gives its slot up to a
+/// job the host starts and then waits for the slot again (wait_for_slot).
+fn start_titled(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: Vec<String>, update: Vec<String>, title: Option<String>, auto: Option<String>) -> Result<String, String> {
     let mut seen = HashSet::new();
     let maps: Vec<String> = maps.into_iter().filter(|m| servers::safe_map(m) && seen.insert(m.to_lowercase())).take(MAX_MAPS).collect();
     if maps.is_empty() {
@@ -717,21 +745,24 @@ fn start_titled(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: 
         .map(|(i, e)| setup::server_step(&e.game, &format!("copy-{i}"), title.clone().unwrap_or_else(|| format!("Copying maps to {}", e.name)), n as f64 + if e.remote.is_some() { (n as f64 / 4.0).max(2.0) } else { 0.0 }))
         .collect();
     let server = (title.is_some() && list.len() == 1).then(|| list[0].id.clone());
-    start_copy(hl, local, maps, list, steps, update, title, server)
+    start_copy(hl, local, maps, list, steps, update, title, server, auto)
 }
 
 /// The copy's job, for these servers (`list`, ready) and their steps
 #[allow(clippy::too_many_arguments)]
-fn start_copy(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, list: Vec<Entry>, steps: Vec<setup::Step>, update: Vec<String>, title: Option<String>, server: Option<String>) -> Result<String, String> {
+fn start_copy(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, list: Vec<Entry>, steps: Vec<setup::Step>, update: Vec<String>, title: Option<String>, server: Option<String>, auto: Option<String>) -> Result<String, String> {
     let n = maps.len();
     let count = list.len();
     // (a Stop and the last result are this copy's only once it has the slot: one that couldn't
     // start never undoes a Stop pressed on the copy running, STAB L1)
     let started = || {
         STOP.store(false, Ordering::SeqCst);
+        GAVE_WAY.store(false, Ordering::SeqCst);
         *RESULT.lock().unwrap_or_else(|e| e.into_inner()) = None;
     };
-    setup::start_job_as(JOB_KIND, server.as_deref(), steps, started, move |job| {
+    let gives_way = auto.is_some().then_some(give_way as fn());
+    let again = auto.zip(server.clone());
+    setup::start_job_as(JOB_KIND, server.as_deref(), steps, gives_way, started, move |job| {
         let mut out = Outcome::default();
         let mut fresh = -(sys::now() * 1000.0) as i64;
         for (i, e) in list.iter().enumerate() {
@@ -802,6 +833,12 @@ fn start_copy(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, list: V
             job.relabel(&id, format!("Copied maps to {}", e.name));
             if out.stopped {
                 break;
+            }
+        }
+        // (an automatic copy stopped for the host's job: the rest when the slot is free again)
+        if let Some((mode, id)) = &again {
+            if out.stopped && GAVE_WAY.load(Ordering::SeqCst) {
+                wait_for_slot(id, mode);
             }
         }
         let result = out.to_json(count);
@@ -941,7 +978,12 @@ pub fn after_rotation_choice(g: &crate::game::Game, mode: &str, local: Option<&c
     };
     let pages = HashMap::new();
     rotation_copy(&e, Some(local.hl.as_path()), &listed, &server_maps(&e), &pages, &title, &|maps, label| {
-        start_titled(local.hl.clone(), local.store.records(), maps, vec![e.id.clone()], Vec::new(), Some(label))
+        let r = start_titled(local.hl.clone(), local.store.records(), maps, vec![e.id.clone()], Vec::new(), Some(label), Some(mode.to_string()));
+        // setup's slot taken (an install, an update, a copy): this one waits for it (STAB L2)
+        if r.is_err() && setup::current().state == "running" {
+            wait_for_slot(&e.id, mode);
+        }
+        r
     })
 }
 
@@ -980,6 +1022,16 @@ pub fn watch_modes(st: Shared) {
     }
     std::thread::spawn(|| loop {
         std::thread::sleep(std::time::Duration::from_secs(10));
+        // the automatic copies that waited for setup's slot, once it's free (STAB L2)
+        if setup::current().state != "running" {
+            for (id, mode) in take_waiting() {
+                if let Some(g) = servers::game_for(&id, || None) {
+                    if let Some(c) = mode_turned_on(&g, &mode) {
+                        eprintln!("map copy: {id} ({mode}), after waiting for setup: {}", c["label"].as_str().unwrap_or_default());
+                    }
+                }
+            }
+        }
         for e in servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && servers::running(&e.id)) {
             let Some(g) = servers::game_for(&e.id, || None) else { continue };
             let status = g.state();
@@ -1151,9 +1203,10 @@ mod tests {
     }
 
     /// STAB L1: an automatic copy that can't start (setup's slot is taken: here the copy being
-    /// stopped) never undoes the Stop pressed on it
+    /// stopped) never undoes the Stop pressed on it; and (L2) it waits for the slot, the latest
+    /// switch per server, instead of being dropped
     #[test]
-    fn a_copy_that_cant_start_leaves_a_stop_alone() {
+    fn a_copy_that_cant_start_leaves_a_stop_alone_and_waits() {
         let _turn = setup::SLOT_TEST.lock().unwrap_or_else(|e| e.into_inner());
         setup::wait_idle_for_test();
         let (tx, rx) = std::sync::mpsc::channel::<()>();
@@ -1164,11 +1217,18 @@ mod tests {
         .unwrap();
         // the host pressed Stop on the copy running; a mode switch then tries its own copy
         STOP.store(true, Ordering::SeqCst);
-        let r = start_copy(std::env::temp_dir(), Map::new(), vec!["ze_x".into()], vec![entry("s1")], vec![], vec![], Some("Copying 1 map for Zombie Escape".into()), Some("s1".into()));
+        let r = start_copy(std::env::temp_dir(), Map::new(), vec!["ze_x".into()], vec![entry("s1")], vec![], vec![], Some("Copying 1 map for Zombie Escape".into()), Some("s1".into()), Some("ze".into()));
         assert!(r.is_err());
         assert!(STOP.load(Ordering::SeqCst), "the Stop pressed stays");
         drop(tx);
         setup::wait_idle_for_test();
+        // waiting: one per server, the latest switch
+        take_waiting();
+        wait_for_slot("s1", "ze");
+        wait_for_slot("s2", "");
+        wait_for_slot("s1", "zp5");
+        assert_eq!(take_waiting(), vec![("s2".to_string(), String::new()), ("s1".to_string(), "zp5".to_string())]);
+        assert!(take_waiting().is_empty());
     }
 
     fn temp(tag: &str) -> PathBuf {

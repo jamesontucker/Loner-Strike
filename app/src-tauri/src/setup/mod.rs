@@ -950,25 +950,54 @@ pub fn current() -> JobView {
     CURRENT.lock().unwrap().as_ref().map(|j| j.view()).unwrap_or_else(JobView::idle)
 }
 
+/// The running job when it's one the app started by itself that gives the slot up to one the host
+/// starts (an automatic map copy, mapcopy.rs: STAB L2): its id and what stops it
+static GIVES_WAY: Mutex<Option<(String, fn())>> = Mutex::new(None);
+/// How long a job the host starts waits for one that gives way to stop (it stops between maps)
+const GIVE_WAY_WAIT: std::time::Duration = std::time::Duration::from_secs(15);
+
 fn busy_message() -> String {
     crate::i18n::Msg::new("setup.setupAlreadyWorkingSomething", "Setup is already working on something. Wait for it to finish.").en().into()
 }
 
 fn begin(kind: &str, steps: Vec<Step>) -> Result<Arc<Job>, String> {
-    begin_as(kind, steps, || {})
+    begin_as(kind, steps, None, || {})
 }
 
-/// The slot for a new job. `started` runs once it has the slot, still holding it (nothing sees the
-/// job before).
-fn begin_as(kind: &str, steps: Vec<Step>, started: impl FnOnce()) -> Result<Arc<Job>, String> {
-    let mut cur = CURRENT.lock().unwrap();
-    if cur.as_ref().map(|j| j.view().state == "running").unwrap_or(false) {
-        return Err(busy_message());
+/// The slot for a new job. `gives_way`: it's one the app starts by itself, which a job the host
+/// starts may stop (that one waits up to GIVE_WAY_WAIT for it to end); one that gives way never
+/// stops another. `started` runs once it has the slot, still holding it (nothing sees the job before).
+/// (The caller is on a blocking thread: setup's starts all are.)
+fn begin_as(kind: &str, steps: Vec<Step>, gives_way: Option<fn()>, started: impl FnOnce()) -> Result<Arc<Job>, String> {
+    let until = std::time::Instant::now() + GIVE_WAY_WAIT;
+    let mut asked = false;
+    let (mut steps, mut started) = (Some(steps), Some(started));
+    loop {
+        {
+            let mut cur = CURRENT.lock().unwrap();
+            let running = cur.as_ref().map(|j| j.view()).filter(|v| v.state == "running");
+            let Some(now) = running else {
+                let job = Job::new(kind, steps.take().unwrap_or_default());
+                *GIVES_WAY.lock().unwrap_or_else(|e| e.into_inner()) = gives_way.map(|stop| (job.view().id, stop));
+                if let Some(f) = started.take() {
+                    f();
+                }
+                *cur = Some(job.clone());
+                return Ok(job);
+            };
+            let stop = GIVES_WAY.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|(id, _)| *id == now.id).map(|(_, stop)| *stop);
+            match stop {
+                Some(stop) if gives_way.is_none() && std::time::Instant::now() < until => {
+                    if !asked {
+                        stop();
+                        asked = true;
+                    }
+                }
+                _ => return Err(busy_message()),
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
     }
-    let job = Job::new(kind, steps);
-    started();
-    *cur = Some(job.clone());
-    Ok(job)
 }
 
 /// Runs a job on its own thread. A panic fails the job instead of leaving it
@@ -1054,13 +1083,14 @@ pub fn start_job(kind: &str, steps: Vec<Step>, f: impl FnOnce(&Job) -> Result<()
 
 /// start_job for one server (its id goes with the job, so only that server shows it).
 pub fn start_job_for(kind: &str, server: Option<&str>, steps: Vec<Step>, f: impl FnOnce(&Job) -> Result<(), String> + Send + 'static) -> Result<String, String> {
-    start_job_as(kind, server, steps, || {}, f)
+    start_job_as(kind, server, steps, None, || {}, f)
 }
 
-/// start_job_for with `started`, run once the job has the slot, before it runs (never when it
-/// didn't get it: STAB L1, a copy that couldn't start never undoes a Stop pressed on another).
-pub fn start_job_as(kind: &str, server: Option<&str>, steps: Vec<Step>, started: impl FnOnce(), f: impl FnOnce(&Job) -> Result<(), String> + Send + 'static) -> Result<String, String> {
-    let job = begin_as(kind, steps, started)?;
+/// start_job_for with `gives_way` (begin_as: a job the app starts by itself, which a job the host
+/// starts may stop), and `started`, run once the job has the slot, before it runs (never when
+/// it didn't get it: STAB L1, a copy that couldn't start never undoes a Stop pressed on another).
+pub fn start_job_as(kind: &str, server: Option<&str>, steps: Vec<Step>, gives_way: Option<fn()>, started: impl FnOnce(), f: impl FnOnce(&Job) -> Result<(), String> + Send + 'static) -> Result<String, String> {
+    let job = begin_as(kind, steps, gives_way, started)?;
     job.view.lock().unwrap().server = server.map(String::from);
     let id = job.view().id;
     spawn_job(job, move |job| match f(job) {
@@ -1149,6 +1179,57 @@ pub fn wait_idle_for_test() {
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
     assert_ne!(current().state, "running", "a test's job didn't end");
+}
+
+#[cfg(test)]
+mod slot_tests {
+    use super::*;
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+
+    static STOPPED: AtomicBool = AtomicBool::new(false);
+    fn stop_it() {
+        STOPPED.store(true, Ordering::SeqCst);
+    }
+
+    /// STAB L2: a job the app starts by itself (an automatic map copy) gives the slot up to one the
+    /// host starts: it's asked to stop, and the host's job goes once it has. One that gives way
+    /// never takes the slot from the host's, and STAB L1: `started` runs only for the job that got it.
+    #[test]
+    fn a_background_job_gives_way_to_the_hosts() {
+        let _turn = SLOT_TEST.lock().unwrap_or_else(|e| e.into_inner());
+        wait_idle_for_test();
+        STOPPED.store(false, Ordering::SeqCst);
+        let ran = std::sync::Arc::new(AtomicUsize::new(0));
+        let r2 = ran.clone();
+        start_job_as("test-auto", None, vec![], Some(stop_it), move || { r2.fetch_add(1, Ordering::SeqCst); }, |_| {
+            let until = std::time::Instant::now() + std::time::Duration::from_secs(10);
+            while !STOPPED.load(Ordering::SeqCst) && std::time::Instant::now() < until {
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(ran.load(Ordering::SeqCst), 1);
+        // the host's install: waits for the background job to stop, then has the slot
+        let (tx, rx) = std::sync::mpsc::channel::<()>();
+        let host = start_job_for("test-host", None, vec![], move |_| {
+            let _ = rx.recv_timeout(std::time::Duration::from_secs(10));
+            Ok(())
+        });
+        assert!(host.is_ok(), "{host:?}");
+        assert!(STOPPED.load(Ordering::SeqCst), "the background job was asked to stop");
+        assert_eq!(current().kind, "test-host");
+        // a background job while the host's runs: refused at once, and its `started` never runs
+        let r3 = ran.clone();
+        let t = std::time::Instant::now();
+        let auto = start_job_as("test-auto", None, vec![], Some(stop_it), move || { r3.fetch_add(1, Ordering::SeqCst); }, |_| Ok(()));
+        assert!(auto.is_err() && t.elapsed() < std::time::Duration::from_secs(2));
+        assert_eq!(ran.load(Ordering::SeqCst), 1, "started ran only for the job that got the slot");
+        // and another of the host's while the host's runs: refused as before (nothing to stop)
+        assert!(start_job_for("test-host2", None, vec![], |_| Ok(())).is_err());
+        drop(tx);
+        wait_idle_for_test();
+    }
 }
 
 // ---- test helpers ------------------------------------------------------------------------
