@@ -32,7 +32,11 @@ Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - r
 ## Merged into feat14 after the install-4 pin (not in install-r62): sec-fix-120 **41356a35c** -> 034580842 clean (SEC-H1 Linux server reads
 under the fence / no-follow reader, SEC-L1 map copy .lsh/.lsp checks, SEC-L2 downloads redirect guard, SEC-L3 nav pack map names, SEC-L4
 /thumb/ + /career-report need the window key bar the MOTD token GET). Needs the next pin's gates + a Linux-host check when testbench_ubuntu is
-back from the Windows VM; coordinator to say if it joins install 4.
+back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux-d bug fixes, wkclip). SEC-L4 proof (secl4test-120 0b9581faa on
+41356a35c: local-key.spec + 3 tests): serve_with_local_key built from sec-fix (S:\ls-agents\integration\secl4, target-gn), server:: unit 16/0,
+Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
+open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
+/career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
 ## Install 4 package + bench installer (2026-12-20 00:07-): inst18 builds pkg18 from install-r62 (SOURCE18.txt, inst-c13\src); installer
 F:\ls-dev\install-c13-v11.ps1 (brain r12 67C7A8339A28, -OldBrain = r11b), rollback-c13k.ps1 -> install 3 (keep-c13-1598c05d5, exe B6360FAC9A66),
 do-install-r60.cmd / careers60.ps1. Bench (Windows VM, owner OK): rel18 = NSIS installer from install-r62 in S:\ls-agents\integration\rel18
