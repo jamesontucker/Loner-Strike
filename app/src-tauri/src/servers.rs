@@ -45,6 +45,11 @@ pub(crate) const HLDS: &str = if crate::gamebin::LINUX { "hlds_linux" } else { "
 pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &str, quiet_wine: bool) -> Result<std::process::Command, String> {
     let hlds = hlds_in(dir);
     steam_appid_file(dir, game);
+    // (Windows: its windowless copy, with no console window of its own: windowless_hlds)
+    #[cfg(windows)]
+    if kind != "crossover" {
+        return Ok(sys::command(windowless_hlds(dir)));
+    }
     if kind == "crossover" {
         let mut c = sys::command(CROSSOVER_WINE);
         let win = windows_path(&hlds).ok_or_else(|| crate::i18n::Msg::new("servers.serverHasInsideGames", "The server has to be inside the game's CrossOver bottle.").en())?;
@@ -60,6 +65,81 @@ pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &
     }
     #[allow(unreachable_code)]
     Ok(sys::command(&hlds))
+}
+
+/// The windowless copy of a server folder's hlds.exe that Windows starts (windowless_hlds).
+pub(crate) const HLDS_WINDOWLESS: &str = "hlds-windowless.exe";
+
+/// The programs a server's process can be: its hlds (hlds_linux) and, on Windows, the windowless
+/// copy it's started as (a server started by an older version ran hlds.exe itself).
+pub(crate) fn hlds_programs(dir: &Path) -> Vec<PathBuf> {
+    if cfg!(windows) {
+        vec![dir.join(HLDS_WINDOWLESS), hlds_in(dir)]
+    } else {
+        vec![hlds_in(dir)]
+    }
+}
+
+/// hlds.exe (Valve's, and ReHLDS's from its source) is a windowed program that makes its own
+/// console window: its text console calls AllocConsole and then brings that window to the top
+/// (SetWindowPos with SWP_SHOWWINDOW). So CREATE_NO_WINDOW, which only applies to console
+/// programs, doesn't keep it off the desktop, and a hidden start (SW_HIDE) is undone a moment later.
+/// That window was the black "Console" over the app for Career's hidden server and every hosted
+/// one, which a player closes, ending the match (r62 Windows bench, finding 2).
+///
+/// The same program marked as a console program (the PE header's subsystem, 2 to 3; nothing else
+/// changes) and started with CREATE_NO_WINDOW gets a console with no window before its first
+/// line runs: its AllocConsole fails as it already has one (which its code allows), the window it
+/// looks for to bring up isn't there, typed input is never read (Loner-Strike's ReHLDS and Valve's
+/// hlds both take no console as nothing typed) and its console writes go to the output it's given,
+/// the server's log (WriteFile to its standard output). The app talks to its servers over RCON and
+/// shows their console from qconsole.log and that log (Host › the server's Console).
+///
+/// The copy sits next to hlds.exe (its DLLs are found the same way) and is made again whenever
+/// hlds.exe changes (an engine update). Any problem making it (a read-only folder, the copy in use
+/// by a server that's still running with an older one): hlds.exe itself, with its window.
+#[cfg(windows)]
+pub(crate) fn windowless_hlds(dir: &Path) -> PathBuf {
+    let hlds = hlds_in(dir);
+    let copy = dir.join(HLDS_WINDOWLESS);
+    let Ok(bytes) = std::fs::read(&hlds) else { return hlds };
+    let Some(want) = console_subsystem(&bytes) else { return hlds };
+    if std::fs::read(&copy).is_ok_and(|b| b == want) {
+        return copy;
+    }
+    let tmp = dir.join(format!("{HLDS_WINDOWLESS}.part"));
+    if std::fs::write(&tmp, &want).is_ok() && std::fs::rename(&tmp, &copy).is_ok() {
+        return copy;
+    }
+    let _ = std::fs::remove_file(&tmp);
+    hlds
+}
+
+/// A Windows program's bytes marked as a console program (IMAGE_SUBSYSTEM_WINDOWS_CUI), from a
+/// windowed one (IMAGE_SUBSYSTEM_WINDOWS_GUI) or one that's a console program already. None when
+/// it isn't a PE file, or is neither.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) fn console_subsystem(bytes: &[u8]) -> Option<Vec<u8>> {
+    let u16_at = |i: usize| bytes.get(i..i + 2).map(|b| u16::from_le_bytes([b[0], b[1]]));
+    let pe = bytes.get(0x3c..0x40).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as usize)?;
+    if bytes.get(..2) != Some(&b"MZ"[..]) || bytes.get(pe..pe + 4) != Some(&b"PE\0\0"[..]) {
+        return None;
+    }
+    // the optional header (after the 4-byte signature and the 20-byte file header), PE32 or PE32+;
+    // Subsystem is at the same offset in both
+    let opt = pe + 24;
+    if !matches!(u16_at(opt)?, 0x10b | 0x20b) {
+        return None;
+    }
+    let at = opt + 68;
+    match u16_at(at)? {
+        2 | 3 => {
+            let mut out = bytes.to_vec();
+            out[at..at + 2].copy_from_slice(&3u16.to_le_bytes());
+            Some(out)
+        }
+        _ => None,
+    }
 }
 
 /// One of Valve's Linux server programs in a server folder (hlds_linux, hltv): runnable, finding
@@ -3394,10 +3474,11 @@ fn end_leftover(e: &Entry) {
     if let Some((pid, started)) = crate::procmatch::parse_pid_file(&text) {
         // (CrossOver's wine is given the server's Windows path, C:\...\hlds.exe)
         let win = windows_path(&e.hlds());
-        // (ended, then waited for: Windows lets go of its files only once it's really gone)
-        if crate::procmatch::end_if_ours(pid, started, &e.hlds(), win.as_deref()) {
+        // (ended, then waited for: Windows lets go of its files only once it's really gone; on
+        // Windows it ran as the windowless copy, or as hlds.exe from an older version)
+        if let Some(exe) = hlds_programs(&e.dir).into_iter().find(|exe| crate::procmatch::end_if_ours(pid, started, exe, win.as_deref())) {
             for _ in 0..50 {
-                if !crate::procmatch::is_ours(pid, started, &e.hlds(), win.as_deref()) {
+                if !crate::procmatch::is_ours(pid, started, &exe, win.as_deref()) {
                     break;
                 }
                 std::thread::sleep(Duration::from_millis(100));
@@ -3439,7 +3520,7 @@ pub(crate) fn process_alive(e: &Entry) -> bool {
 /// Whether the program the app started in an earlier session (its pid file) is still running
 fn left_alive(e: &Entry) -> bool {
     let Some((pid, started)) = std::fs::read_to_string(pid_file(e)).ok().and_then(|t| crate::procmatch::parse_pid_file(&t)) else { return false };
-    crate::procmatch::is_ours(pid, started, &e.hlds(), windows_path(&e.hlds()).as_deref())
+    hlds_programs(&e.dir).iter().any(|exe| crate::procmatch::is_ours(pid, started, exe, windows_path(&e.hlds()).as_deref()))
 }
 
 /// Waits until a server's program has really ended and nothing holds its files (a stop, or the
@@ -7191,6 +7272,53 @@ mod tests {
         // a list saved with the plain flag still loads
         let old: Entry = serde_json::from_str(r#"{"id":"x","name":"x","game":"cstrike","port":27016,"dir":"/x","kind":"windows","bottle":null,"pending_restart":true}"#).unwrap();
         assert!(old.pending_restart.files && !old.pending_restart.options);
+    }
+
+    /// r62 finding 2: hlds.exe's windowless copy differs from it only in the subsystem (windowed
+    /// to console); a console program stays one, and what isn't a Windows program is left alone.
+    #[test]
+    fn windowless_hlds_is_hlds_marked_as_a_console_program() {
+        let pe = |magic: u16, subsystem: u16| {
+            let mut b = vec![0u8; 0x200];
+            b[..2].copy_from_slice(b"MZ");
+            b[0x3c..0x40].copy_from_slice(&0x80u32.to_le_bytes());
+            b[0x80..0x84].copy_from_slice(b"PE\0\0");
+            b[0x98..0x9a].copy_from_slice(&magic.to_le_bytes());
+            b[0x98 + 68..0x98 + 70].copy_from_slice(&subsystem.to_le_bytes());
+            b
+        };
+        for magic in [0x10b, 0x20b] {
+            let gui = pe(magic, 2);
+            let cui = console_subsystem(&gui).unwrap();
+            assert_eq!(cui, pe(magic, 3));
+            assert_eq!(gui.iter().zip(&cui).filter(|(a, b)| a != b).count(), 1, "one byte changes");
+            assert_eq!(console_subsystem(&cui).unwrap(), cui);
+        }
+        assert!(console_subsystem(&pe(0x10b, 1)).is_none(), "a driver isn't touched");
+        assert!(console_subsystem(&pe(0x999, 2)).is_none());
+        assert!(console_subsystem(b"#!/bin/sh\n").is_none());
+        assert!(console_subsystem(&[]).is_none());
+        let mut short = pe(0x10b, 2);
+        short[0x3c..0x40].copy_from_slice(&0xffffu32.to_le_bytes());
+        assert!(console_subsystem(&short).is_none());
+    }
+
+    /// On Windows, a real hlds.exe (LS_HLDS_EXE): the copy is made next to it, is a console program,
+    /// and runs from an ssh session (no window station; hlds.exe itself exits there at once).
+    #[test]
+    #[ignore]
+    #[cfg(windows)]
+    fn windowless_hlds_copy_of_a_real_server() {
+        let dir = PathBuf::from(std::env::var("LS_HLDS_DIR").unwrap());
+        let copy = windowless_hlds(&dir);
+        assert_eq!(copy, dir.join(HLDS_WINDOWLESS));
+        let b = std::fs::read(&copy).unwrap();
+        assert_eq!(console_subsystem(&b).unwrap(), b);
+        // made again only when hlds.exe changes
+        let t = std::fs::metadata(&copy).unwrap().modified().unwrap();
+        std::thread::sleep(Duration::from_millis(1100));
+        windowless_hlds(&dir);
+        assert_eq!(std::fs::metadata(&copy).unwrap().modified().unwrap(), t);
     }
 
     #[test]
