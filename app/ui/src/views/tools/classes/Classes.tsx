@@ -565,7 +565,7 @@ export default function Classes() {
       )}
       {sheet === "send" && <SendClasses own={savedNames} start={c?.name} shown={(n) => (saved ?? []).find((x) => x.name === n)?.display || n} onClose={() => setSheet("")} />}
       {sheet === "export" && c && <ExportSheet kind="class" name={c.name} onClose={() => setSheet("")} />}
-      {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} how={tx("play.how")} switchLabel={tx("play.switch")} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
+      {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} how={tx("play.how")} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
       {sheet === "modes" && shown && modeList && modes.data && <ClassModes c={shown} own={!installed} modes={modeList} picks={modes.data.picks} start={inIds} onSave={setModes} onClose={() => setSheet("")} />}
 
       <ActionBar
@@ -584,11 +584,13 @@ export default function Classes() {
         }
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
-        actions={[
-          { label: tx(dirty ? "saveSend" : "sendServers"), hidden: st.server, disabled: !list.length, title: list.length ? tx("sendNote") : tx("makeOneFirst"), onClick: () => onceSaved(() => setSheet("send")) },
-        ]}
+        publish={{
+          disabled: !c || !!st.server || part === "modes",
+          title: st.server ? tr("toolsCommon:studio.noServerFile") : installed ? tr("toolsCommon:studio.fromCommunity") : !c || part === "modes" ? tr("toolsCommon:studio.pickFirst") : undefined,
+          onClick: () => c && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))),
+        }}
+        send={{ disabled: !!st.server || !list.length, title: st.server ? tr("toolsCommon:studio.noServerFile") : list.length ? tx("sendNote") : tx("makeOneFirst"), onClick: () => onceSaved(() => setSheet("send")) }}
         more={[
-          { label: dirty ? tx("saveShare") : tr("weapons:share"), hidden: !c || st.server || part === "modes", note: tr("weapons:shareNote"), onClick: () => c && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
           { label: tr("toolsCommon:export.menu"), hidden: !c || st.server || part === "modes", note: tr("toolsCommon:export.menuNote"), onClick: () => c && onceSaved(() => setSheet("export")) },
         ]}
         reset={{ tool: "classes", match: ["addons/amxmodx/configs/gamemodes/classes.ini"] }}

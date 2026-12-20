@@ -549,7 +549,7 @@ export default function Weapons() {
                 />
                 <ItemRow name={shown.display || shown.name} busy={!!working} onDuplicate={installed ? undefined : () => w && void addFrom(w, true)} onRemove={installed ? undefined : () => void remove()}>
                   {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(byNow)} />}
-                  <ShareButton card={() => weaponCard(shown, document.querySelector(".ws-show"))} />
+                  <ShareButton label={tr("toolsCommon:studio.pictureCard")} card={() => weaponCard(shown, document.querySelector(".ws-show"))} />
                 </ItemRow>
               </div>
               <section className="panel ws-show" aria-label={tx("preview")}>
@@ -621,7 +621,7 @@ export default function Weapons() {
         </div>
       )}
 
-      {playing && it && <PlaySheet name={it.display || it.name} how={tx(byNow)} switchLabel={tx("giveNow")} modes={modeList} on={(part ? modeList : onIn).map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={() => void run(tx("busy.giving"), give)} onClose={() => setPlaying(false)} />}
+      {playing && it && <PlaySheet name={it.display || it.name} how={tx(byNow)} modes={modeList} on={(part ? modeList : onIn).map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={() => void run(tx("busy.giving"), give)} onClose={() => setPlaying(false)} />}
       {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
       {choosing && it && <WeaponModes w={it} modes={modeList} onChange={editMode} onClose={() => setChoosing(false)} />}
       {listing && (
@@ -647,11 +647,13 @@ export default function Weapons() {
         where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${serverText(errors[0], "text")}` : tx("fileFor", { game: st.game })}
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
-        actions={[
-          { label: dirty ? tr("classes:saveSend") : tx("sendServers"), hidden: st.server, onClick: () => onceSaved(() => setSending(true)), disabled: !list.length, title: !list.length ? tx("makeOneFirst") : tx("sendNote") },
-        ]}
+        publish={{
+          disabled: !w || !!st.server || tab === "modes",
+          title: st.server ? tr("toolsCommon:studio.noServerFile") : installed ? tr("toolsCommon:studio.fromCommunity") : !w || tab === "modes" ? tr("toolsCommon:studio.pickFirst") : undefined,
+          onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))),
+        }}
+        send={{ disabled: !!st.server || !list.length, title: st.server ? tr("toolsCommon:studio.noServerFile") : !list.length ? tx("makeOneFirst") : tx("sendNote"), onClick: () => onceSaved(() => setSending(true)) }}
         more={[
-          { label: dirty ? tr("classes:saveShare") : tx("share"), hidden: !w || st.server || tab === "modes", note: tx("shareNote"), onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))) },
           { label: tr("toolsCommon:export.menu"), hidden: !w || st.server || tab === "modes", note: tr("toolsCommon:export.menuNote"), onClick: () => w && onceSaved(() => setExporting(true)) },
         ]}
         reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}

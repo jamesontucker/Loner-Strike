@@ -4,6 +4,10 @@
 // going on at the left (unsaved changes / saved ✓ / things to fix / working…), the actions at
 // the right, Save last, everything else in a "More" menu, with "Reset to Loner-Strike's
 // default…" at the end of it (the safety net's restore, with a sheet listing the files).
+// The studios (2.0, UX audit C) share one set of verbs, always in this order at the right:
+// [the studio's own actions] · Publish… · Send to servers… · More · Save, and Cmd/Ctrl+S saves.
+// A studio passes `publish` and `send` even where they don't apply, disabled with the reason as
+// the title, so every studio's bar reads the same.
 //
 //   <ActionBar
 //     dirty={dirty} errors={errors.length} working={working}
@@ -37,6 +41,9 @@ export type BarAction = {
   note?: ReactNode;
 };
 
+/** Publish… or Send to servers…: the label is the bar's own (the same in every studio) */
+export type StudioVerb = { onClick: () => unknown; disabled?: boolean; title?: string; busyLabel?: string };
+
 export type ActionBarProps = {
   /** there are changes not saved yet */
   dirty: boolean;
@@ -57,6 +64,10 @@ export type ActionBarProps = {
   undo?: (() => unknown) | null;
   /** buttons before Save (keep it to one or two) */
   actions?: BarAction[];
+  /** the studios' Publish… (to Community), after `actions` */
+  publish?: StudioVerb | null;
+  /** the studios' Send to servers…, after Publish… */
+  send?: StudioVerb | null;
   /** the "More" menu */
   more?: BarAction[];
   /** "Reset to Loner-Strike's default…" at the end of More. `match`: the files (default: History's list for the tool) */
@@ -66,7 +77,7 @@ export type ActionBarProps = {
   className?: string;
 };
 
-export function ActionBar({ dirty, errors = 0, working, where, info, status, save, saveKey, undo, actions = [], more = [], reset, children, className = "" }: ActionBarProps) {
+export function ActionBar({ dirty, errors = 0, working, where, info, status, save, saveKey, undo, actions = [], publish, send, more = [], reset, children, className = "" }: ActionBarProps) {
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (dirty) setSaved(false);
@@ -132,6 +143,9 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
     if (!saveKey) return;
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "s") return;
+      // (Plugin Studio's code editor saves on its own Cmd/Ctrl+S; the window guards (windowsGuards.ts)
+      // stop the browser's own Save page for every key, so defaultPrevented can't tell)
+      if ((e.target as Element | null)?.closest?.(".monaco-editor")) return;
       e.preventDefault();
       // (a dialog open over the page is answered first)
       if (e.repeat || key.current.saveOff || document.querySelector(".sheet-backdrop")) return;
@@ -190,6 +204,8 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
             .map((a, i) => (
               <BarButton key={i} a={a} working={working} busy={busy} />
             ))}
+          {publish && <BarButton a={{ label: tx("studio.publish"), title: verbTitle(publish, tx("studio.publishTitle"), dirty), disabled: publish.disabled, busyLabel: publish.busyLabel, onClick: publish.onClick }} working={working} busy={busy} />}
+          {send && <BarButton a={{ label: tx("studio.send"), title: verbTitle(send, tx("studio.sendTitle"), dirty), disabled: send.disabled, busyLabel: send.busyLabel, onClick: send.onClick }} working={working} busy={busy} />}
           {menu.length > 0 && <MenuButton label={tx("more")} items={menu} side="top" align="end" title={tx("moreActions")} />}
           {save && (
             <BarButton
@@ -212,6 +228,12 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
     </div>
   );
 }
+
+/** a studio verb's title: its own (or the usual), and "Saves first." while there are unsaved changes */
+const verbTitle = (v: StudioVerb, usual: string, dirty: boolean) => {
+  const own = v.title ?? usual;
+  return dirty && !v.disabled ? `${own} ${tx("studio.savesFirst")}` : own;
+};
 
 function BarButton({ a, working, busy, primary }: { a: BarAction; working?: string | null; busy: boolean; primary?: boolean }) {
   const mine = !!a.busyLabel && working === a.busyLabel;

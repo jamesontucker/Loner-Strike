@@ -273,11 +273,11 @@ test("both studios have the same save bar, and Duplicate and Remove beside the n
     const button = (n: string) => bar(page).getByRole("button", { name: n, exact: true });
     const here = crumbs(page).locator(".here");
     await expect(here).toHaveText(name, { timeout: 20_000 });
-    await expect(bar(page).getByRole("button")).toHaveText(["Send to servers…", /More/, "Save"]);
+    await expect(bar(page).getByRole("button")).toHaveText(["Publish…", "Send to servers…", /More/, "Save"]);
     await page.waitForTimeout(1500);
     await page.screenshot({ path: info.outputPath(`same-${tool}.png`) });
     await bar(page).getByRole("button", { name: "More" }).click();
-    await expect(page.getByRole("menuitem").first()).toContainText("Share");
+    await expect(page.getByRole("menuitem").first()).toContainText("Export");
     await page.screenshot({ path: info.outputPath(`same-${tool}-more.png`) });
     await page.keyboard.press("Escape");
     // asked first, and Undo changes brings it back

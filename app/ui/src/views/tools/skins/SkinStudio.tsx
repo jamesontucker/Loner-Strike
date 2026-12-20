@@ -21,6 +21,7 @@ import { MenuButton } from "../common/Menu";
 import { holdPointer } from "../common/pointerHold";
 import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
+import { ActionBar } from "../common/ActionBar";
 import { gameLanguage, hasText, serverText, tr, type Vars } from "../../../i18n";
 import { decodeParts, fitPicture, glow, isPlain, plainLook, render, START_COLOR, TINTS, type Fill, type Look, type RecolorMode } from "./paint";
 import {
@@ -149,6 +150,7 @@ export default function SkinStudio() {
   const pickRef = useRef<Pick | null>(null);
   // dev builds: the browser tests find the model's surface on screen
   if (import.meta.env.DEV) (window as unknown as { __lsSkinPick?: typeof pickRef }).__lsSkinPick = pickRef;
+  const savedId = useRef<string | undefined>(undefined);
   useDirty("skins", dirty);
   const file = useRef<HTMLInputElement>(null);
 
@@ -690,6 +692,7 @@ export default function SkinStudio() {
       const r = await saveSkin(f);
       if (r.error || !r.id) return (toast(r.error ?? tx("couldntSave"), true), false);
       setSkinId(r.id);
+      savedId.current = r.id;
       setDirty(false);
       if (andApply) {
         const a = await applySkin(r.id);
@@ -706,6 +709,8 @@ export default function SkinStudio() {
       setBusy(null);
     }
   };
+
+  const unsaved = dirty || (!skinId && edited > 0);
 
   /** Playtest (the header's button): puts the skin on (saved first when changed), then starts
    *  the game on your last mode and map (restarted if it's open: skins load with the map) and puts
@@ -792,8 +797,8 @@ export default function SkinStudio() {
   };
 
   /** New skin for this weapon or model: from the game's own look, or from what's in the game now. */
-  const fresh = async (fromCurrent = false) => {
-    if (dirty && !(await ask(tx("dropChanges"), { ok: tx("startOver") }))) return;
+  const fresh = async (fromCurrent = false, quiet = false) => {
+    if (!quiet && dirty && !(await ask(tx("dropChanges"), { ok: tx("startOver") }))) return;
     setCurrent(fromCurrent);
     forget();
     setEdits({});
@@ -816,6 +821,14 @@ export default function SkinStudio() {
       setBusy(null);
     }
   };
+
+  /** saved first when there's anything unsaved (as every studio's Publish… and Send to servers… are), then `next` with its id */
+  const savedThen = async (next: (id: string) => unknown) => {
+    if (unsaved && !(await save(false))) return;
+    const id = savedId.current ?? skinId;
+    if (id) await next(id);
+  };
+  const workingLabel = !busy ? null : busy === "save" ? tx("busy.saving") : busy === "apply" || busy.startsWith("apply:") ? tx("busy.applying") : busy === "revert" || busy.startsWith("revert:") ? tx("busy.reverting") : busy === "play" ? tx("busy.play") : busy === "import" ? tx("busy.opening") : busy === "all" ? tx("busy.all") : tx("busy.working");
 
   if (weapons.isPending) return <Loading text={tx("reading")} />;
   if (weapons.isError) return <LoadError text={errorText(weapons.error, tx("couldntRead"))} onRetry={() => weapons.refetch()} />;
@@ -861,7 +874,7 @@ export default function SkinStudio() {
         }}
       />
 
-      {/* the top bar: your skins, a new one, what it's for, its name and saving (one row, wraps) */}
+      {/* the top bar: your skins, a new one, what it's for and its name (saving is the bar at the bottom, as in every studio) */}
       <div className="panel sks-bar" role="group" aria-label={tx("bar")}>
         <div className="sks-bar-row">
           <div className="sks-bar-part">
@@ -900,14 +913,7 @@ export default function SkinStudio() {
           <div className="sks-bar-part sks-bar-name">
             <label className="sks-bar-label" htmlFor="sks-name">{tx("name")}</label>
             <input id="sks-name" type="text" maxLength={40} value={name} placeholder={tx("namePlaceholder", { weapon: weapon?.label ?? "" })} onChange={(e) => (setName(e.target.value), setDirty(true))} />
-            <span className={`sks-status ${status}`} role="status">{status !== "new" && tx(`status.${status}`)}</span>
-          </div>
-          <div className="sks-bar-part sks-bar-save">
-            {appliedHere && weapon && (
-              <BusyButton className="btn" busy={busy === "revert"} disabled={!!busy} label={tx("takeOutWeapon", { weapon: label(weapon.id) })} busyLabel={tx("busy.reverting")} onClick={() => void act("revert", () => revertSkin({ weapon: weapon.id }), revertedText(weapon.id))} />
-            )}
-            <BusyButton className="btn" busy={busy === "save"} disabled={!!busy || edited === 0} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save(false)} />
-            <BusyButton className="btn primary" busy={busy === "apply"} disabled={!!busy || edited === 0} label={tx("saveApply")} busyLabel={tx("busy.applying")} onClick={() => void save(true)} />
+            {(status === "inGame" || status === "saved") && <span className={`sks-status ${status}`} role="status">{tx(`status.${status}`)}</span>}
           </div>
         </div>
       </div>
@@ -945,7 +951,7 @@ export default function SkinStudio() {
                   items={[
                     { label: tx("edit"), onClick: () => void open(s) },
                     { label: tx("saveFile"), note: tx("shareHelp"), disabled: !!busy, onClick: () => void act(`share:${s.id}`, () => exportSkin(s.id), tx("sharedFile")) },
-                    { label: tx("publishTo"), note: tx("publishHelp"), onClick: () => useNav.getState().go("tools", `community:publish:skin:${s.id}`) },
+                    { label: tr("toolsCommon:studio.publish"), note: tx("publishHelp"), onClick: () => useNav.getState().go("tools", `community:publish:skin:${s.id}`) },
                     { label: tx("servers.menu"), note: tx("servers.help"), hidden: !sendable(s.weapon), onClick: () => setServers(servers === s.id ? null : s.id) },
                     { label: tx("delete"), danger: true, separator: true, disabled: !!busy, onClick: async () => void ((await ask(tx("deleteAsk", { name: s.name }), { ok: tx("delete"), danger: true })) && act(`del:${s.id}`, () => deleteSkin(s.id), tx("deleted", { name: s.name }))) },
                   ]}
@@ -1015,6 +1021,7 @@ export default function SkinStudio() {
                 <button type="button" className="btn small" disabled={!hist.current.past.length} onClick={() => travel(true)} title={tx("undoKey")}>{tx("undo")}</button>
                 <button type="button" className="btn small" disabled={!hist.current.future.length} onClick={() => travel(false)} title={tx("redoKey")}>{tx("redo")}</button>
                 <ShareButton
+                  label={tr("toolsCommon:studio.pictureCard")}
                   card={() => {
                     const facts: Pair[] = [[tx("shareFacts.textures"), edited - stickerCount], [tx("shareFacts.stickers"), stickerCount]];
                     const main = canvasIn(document.querySelector(".sks-view"));
@@ -1181,6 +1188,34 @@ export default function SkinStudio() {
           )}
         </section>
       </div>
+      <ActionBar
+        saveKey
+        dirty={unsaved}
+        working={workingLabel}
+        where={tx("barWhere")}
+        save={{ onClick: () => save(false), busyLabel: tx("busy.saving"), disabled: !unsaved || edited === 0 }}
+        actions={[
+          { label: tx("takeOutWeapon", { weapon: weapon ? label(weapon.id) : "" }), busyLabel: tx("busy.reverting"), hidden: !appliedHere || !weapon, onClick: () => weapon && act("revert", () => revertSkin({ weapon: weapon.id }), revertedText(weapon.id)) },
+          { label: unsaved ? tx("saveApply") : tx("putInGameBar"), busyLabel: tx("busy.applying"), hidden: !unsaved && (!skinId || !!open1?.applied), disabled: edited === 0 && !skinId, onClick: () => (unsaved ? save(true) : skinId && act("apply", () => applySkin(skinId), tx("applied", { name: name.trim() }))) },
+        ]}
+        publish={{
+          disabled: edited === 0 && !skinId,
+          title: edited === 0 && !skinId ? tr("toolsCommon:studio.pickFirst") : tx("publishHelp"),
+          // (after the save is seen: leaving at once would still ask about unsaved changes)
+          onClick: () => void savedThen((id) => setTimeout(() => useNav.getState().go("tools", `community:publish:skin:${id}`))),
+        }}
+        send={{
+          disabled: (edited === 0 && !skinId) || !sendable(weaponId),
+          title: !sendable(weaponId) ? tx("servers.notSendable") : edited === 0 && !skinId ? tr("toolsCommon:studio.pickFirst") : tx("servers.help"),
+          onClick: () => void savedThen((id) => (setSkinsOpen(true), setServers(id))),
+        }}
+        more={[
+          { label: tx("saveFile"), note: tx("shareHelp"), disabled: edited === 0 && !skinId, onClick: () => void savedThen((id) => act(`share:${id}`, () => exportSkin(id), tx("sharedFile"))) },
+          { label: tx("openFile"), onClick: () => void act("import", importSkin, tx("imported")) },
+          { label: tx("delete"), danger: true, hidden: !skinId, onClick: async () => void (skinId && (await ask(tx("deleteAsk", { name: name.trim() || skinId }), { ok: tx("delete"), danger: true })) && act(`del:${skinId}`, () => deleteSkin(skinId), tx("deleted", { name: name.trim() || skinId })).then(() => fresh(current, true))) },
+        ]}
+        reset={false}
+      />
     </div>
   );
 }

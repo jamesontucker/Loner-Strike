@@ -12,12 +12,10 @@ const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 type Mode = { id: string; name: string };
 
-export function PlaySheet({ name, how, switchLabel, modes, on, running, loaded, working, onStart, onSwitch, onClose }: {
+export function PlaySheet({ name, how, modes, on, running, loaded, working, onStart, onSwitch, onClose }: {
   name: string;
   /** how players get it in the game */
   how: string;
-  /** the one the running map has, at once */
-  switchLabel: string;
   modes: Mode[];
   /** the ids of those it's on in */
   on: string[];
@@ -59,7 +57,7 @@ export function PlaySheet({ name, how, switchLabel, modes, on, running, loaded, 
           <BusyButton className="btn primary" busy={!!working} disabled={!!working || !mode || state.isPending} label={tx(open ? "play.restart" : "play.start")} busyLabel={working ?? ""} onClick={() => onStart(mode, open)} />
           {loaded && (
             <button type="button" className="btn" disabled={!!working} onClick={onSwitch}>
-              {switchLabel}
+              {tr("toolsCommon:kit.useNow")}
             </button>
           )}
           <button type="button" className="btn" disabled={!!working} onClick={onClose}>

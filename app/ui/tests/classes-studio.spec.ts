@@ -318,13 +318,13 @@ test("Share opens the publish page; an installed class is read only with Remix",
   await expect(page.getByRole("textbox", { name: "Name", exact: true })).toBeDisabled();
   await page.locator(".cl-more > summary").first().click();
   await expect(page.getByText("Look as a CT")).toBeVisible();
-  await page.getByRole("button", { name: "Make my copy" }).click();
+  await page.getByRole("button", { name: "Remix…" }).click();
   await expect(page.getByText(/Made ninja, your own copy of gb42_ninja/)).toBeVisible();
   expect(seen.remix[0]).toEqual({ name: "gb42_ninja", to: "" });
   await expect(page.getByRole("textbox", { name: "Name", exact: true })).toBeEnabled();
-  // Share: the class's publish page
+  // Publish…: the class's publish page
   await pick(page, /Scout/);
-  await menu(page, "Share");
+  await page.locator(".tl-actionbar").getByRole("button", { name: "Publish…" }).click();
   const pub = page.getByTestId("cm-pub-class");
   await expect(pub).toContainText("models/player/broken/broken.mdl", { timeout: 30_000 });
   await expect(pub).toContainText("plasma");

@@ -58,14 +58,14 @@ test("Creature Studio: one line beside the tabs, New type… opens Start from…
   const own = page.locator(".cs-main .sk-own");
   await expect(own.getByRole("button", { name: "Duplicate Zombie" })).toBeEnabled();
   await expect(own.getByRole("button", { name: "Put back" })).toBeDisabled();
-  await expect(page.locator(".cs-main .sk-item").getByRole("button", { name: /Share/ })).toBeVisible();
-  // a type of your own: Remove ‹name›, red; Send to servers… in the bar, Share… and Export in More
+  await expect(page.locator(".cs-main .sk-item").getByRole("button", { name: "Picture card" })).toBeVisible();
+  // a type of your own: Remove ‹name›, red; Publish… and Send to servers… in the bar, Export in More
   await list.getByRole("option", { name: /Swamp Thing/ }).click();
   await expect(own.getByRole("button", { name: /^Remove The Swamp Thing/ })).toHaveClass(/danger/);
   const bar = page.locator(".tl-actionbar");
   await expect(bar.getByRole("button", { name: "Send to servers…" })).toBeEnabled();
   await bar.getByRole("button", { name: /More/ }).click();
-  await expect(page.getByRole("menuitem", { name: /Share…/ })).toBeVisible();
+  await expect(bar.getByRole("button", { name: "Publish…" })).toBeEnabled();
   await expect(page.getByRole("menuitem", { name: /Export/ })).toBeVisible();
   await page.keyboard.press("Escape");
 

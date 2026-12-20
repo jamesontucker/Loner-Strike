@@ -998,7 +998,8 @@
     "weaponLogicRun": "Weapon logic: Compile installs it; try the weapon in game",
     "myWeaponLogic": "Weapon logic",
     "backToWeapon": "Back to Weapon Studio",
-    "logicFor": "Logic for {{name}}"
+    "logicFor": "Logic for {{name}}",
+    "sendNo": "Game Mode Studio doesn't send modes to servers yet. Install puts it in your own game."
   },
   "tabBar": {
     "graphs": "Graphs",

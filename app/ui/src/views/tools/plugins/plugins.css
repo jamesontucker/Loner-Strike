@@ -135,6 +135,3 @@
 .ps-new-error { color: #f0b9a6; }
 
 /* where sharing would be: plugins aren't shared, modes are */
-.ps-share-note { margin: 4px 0 0; font-size: 12px; }
-.ps-share { gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
-.ps-share .ps-share-note { margin: 0; flex: 1 1 260px; }

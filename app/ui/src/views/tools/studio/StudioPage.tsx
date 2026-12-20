@@ -1087,6 +1087,7 @@ function Studio({ maps }: ToolProps) {
         save={{ onClick: () => save() }}
         undo={saved ? () => st.edit(() => saved) : null}
         actions={[{ get label() { return tr("studio:studioPage.install"); }, get busyLabel() { return tr("studio:studioPage.compilingAndInstalling"); }, onClick: () => install(), disabled: errors > 0, get title() { return tr("studio:studioPage.compileAndAdd"); } }]}
+        send={{ disabled: true, title: tr("studio:studioPage.sendNo"), onClick: () => undefined }}
         more={[
           { get label() { return tr("studio:studioPage.showCode"); }, onClick: () => showCode(), get note() { return tr("studio:studioPage.thePluginThisGraphBecomes"); } },
           { get label() { return tr("studio:studioPage.openInPluginStudio"); }, onClick: () => openCode(), get note() { return tr("studio:studioPage.readOnlySaveACopy"); } },
