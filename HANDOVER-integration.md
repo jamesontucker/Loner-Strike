@@ -29,6 +29,12 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Brain r12 gates (f14r15, on install-r60d's plugins, 17:36-19:58): regzez clean (no error logs; dustwood humans out, glacial zombies won, ZM 0%,
+ZP5 0.3%, 1 round each); Practice as install 3 (no refusals, no amx errors); nights: co-op, Coach, bench, inferno 0, Quick-play local_nights_real 101
+(0 era picks: the night's log not flushed and a 60 s window - not r12: the bombstall agent's bench run of cs-r12.so picked; test fixed b763b5b0f +
+a8cf8d091, rerun owed); voice gate g15 on r12 + every merged plugin (ghash: aisrv plugins OK; each run's brain line r12 67C7A8339A28): none silent -
+Mg 14 heard / 12 said, Bog 18 / 16 said + 2 typed, Rnog 15 / 8 said + 2 typed, Lang none. Post-merge rechecks f14r17 (after r16's plugin build on
+r60i): personh (held bench night, merged gm_tactics), ghash, personn (Quick-play night), the Practice dead-caller check with amxx123's gm_tactics.
 ## Install 4: stab-fix-plugins-120 **4deede779** merged clean (PL-1 career_caller living only again - the dead-caller hold back, overrule over a dead
 caller still answered and counted, N-08 kept; PL-4 held line only by that bot (userid); PL-2 base.cfg immunity 0 + ls_heal_slot 1; PL-3 hidden saved
 rows dropped; PL-5 mic spam/sounds/voice off ends a run; PL-6 people buffers 1024; PL-7 BB levels; PL-8 ls_turret_config; PL-9 DM no-guns fallback;
