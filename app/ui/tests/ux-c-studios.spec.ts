@@ -101,6 +101,18 @@ test.describe("the same save bar in every studio", () => {
     });
   }
 
+  test("Game Mode Studio: Publish… · Send to servers… (off, says why) · More · Save, after Install", async ({ page }) => {
+    await fakeAll(page);
+    await blankMode(page);
+    expect(await verbs(page)).toEqual(VERBS);
+    const send = bar(page).getByRole("button", { name: "Send to servers…" });
+    await expect(send).toBeDisabled();
+    await expect(send).toHaveAttribute("title", /doesn't send modes to servers/);
+    const texts = (await bar(page).locator(".tl-ab-actions button").allInnerTexts()).map((t) => t.trim());
+    expect(texts.indexOf("Install")).toBeLessThan(texts.indexOf("Publish…"));
+    await picture(page, "bar-studio");
+  });
+
   test("Plugin Studio: Publish… and Send to servers… in their places, off, with the reason", async ({ page }) => {
     await fakeAll(page);
     await studio(page, "plugins");
@@ -170,6 +182,17 @@ test.describe("Publish… saves first, then opens that thing's Publish page", ()
     await expect.poll(() => w.length).toBe(1);
     await expect(page.locator(".tools-head h2")).toHaveText("Community", { timeout: 20_000 });
     await expect.poll(() => asked.some((p) => p === "/api/tools/community/publish-weapon/rifle")).toBe(true);
+  });
+
+  test("Game Mode Studio (it had no way to Publish)", async ({ page }) => {
+    await fakeAll(page);
+    const asked = community(page);
+    await blankMode(page);
+    // (an edit: the mode's description)
+    await page.getByRole("textbox").filter({ hasText: "" }).nth(1).fill("One on one.").catch(() => undefined);
+    await bar(page).getByRole("button", { name: "Publish…" }).click();
+    await expect(page.locator(".tools-head h2")).toHaveText("Community", { timeout: 20_000 });
+    await expect.poll(() => asked.some((p) => p.includes("aim_duel_rules"))).toBe(true);
   });
 
   test("Creature Studio saves first too (it used to be off until saved)", async ({ page }) => {
