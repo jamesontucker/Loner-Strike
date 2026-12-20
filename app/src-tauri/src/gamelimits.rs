@@ -123,11 +123,21 @@ pub enum Fence {
     Setup(String),
     /// the servers' folder (work that isn't for one server)
     Servers,
+    /// one server's own folder, with reading held to it too (and to the system's own: lsjail
+    /// --reads, as the game's own JAIL): what the app reads there to show, keep or write back. A
+    /// link the game left in its folder, to another server's passwords or the account's files,
+    /// then leads to nothing the kernel lets it read, whatever the timing (SEC-H1)
+    Reads(String),
 }
 
 impl Fence {
     pub fn server(id: &str) -> Fence {
         Fence::Folder(crate::remote::server_dir(id))
+    }
+
+    /// Reads, for server `id`
+    pub fn reads(id: &str) -> Fence {
+        Fence::Reads(crate::remote::server_dir(id))
     }
 }
 
@@ -139,6 +149,7 @@ impl Limits {
             Fence::Folder(p) => format!("/usr/local/bin/lsjail --rw {}", at(p)),
             Fence::Setup(p) => format!("/usr/local/bin/lsjail --rw {} --rw {h}/loner-strike/steamcmd --rw {h}/loner-strike/steam", at(p)),
             Fence::Servers => format!("/usr/local/bin/lsjail --rw {h}/loner-strike/servers"),
+            Fence::Reads(p) => format!("/usr/local/bin/lsjail --rw {} --reads", at(p)),
         }
     }
 }
@@ -251,6 +262,10 @@ static KNOWN: Mutex<Option<HashMap<String, Answer>>> = Mutex::new(None);
 
 /// How a machine does it, asked once a run of the app (None: it can't, or its account is odd)
 pub fn of(r: &RemoteInfo) -> Result<Option<Limits>, String> {
+    #[cfg(test)]
+    if let Some(l) = crate::remote::stand_in::limits() {
+        return Ok(l);
+    }
     let key = key(r);
     let can = |a: &Answer| match a {
         Answer::Can(l) => Some(l.clone()),
@@ -378,6 +393,8 @@ mod tests {
         assert_eq!(l.jail(&Fence::server("x")), "/usr/local/bin/lsjail --rw '/home/cs/loner-strike/servers/x'");
         assert_eq!(l.jail(&Fence::Setup(crate::remote::server_dir("x"))), "/usr/local/bin/lsjail --rw '/home/cs/loner-strike/servers/x' --rw /home/cs/loner-strike/steamcmd --rw /home/cs/loner-strike/steam");
         assert_eq!(l.jail(&Fence::Folder("/srv/a b".into())), "/usr/local/bin/lsjail --rw '/srv/a b'");
+        // (SEC-H1) reading held to that one server's folder too
+        assert_eq!(l.jail(&Fence::reads("x")), "/usr/local/bin/lsjail --rw '/home/cs/loner-strike/servers/x' --reads");
         assert!(shell(Some(&l)).ends_with(&format!(" {} /bin/bash -s", l.jail(&Fence::Servers))) && filter(Some(&l), "x").contains(&format!(" {} /bin/bash -c ", l.jail(&Fence::Servers))));
         let part = script_fenced(Some(&l), &Fence::server("x"), "@IN\necho\n@OUT\n");
         assert!(part.contains(&l.jail(&Fence::server("x"))) && !part.contains("--rw /home/cs/loner-strike/servers "), "{part}");
