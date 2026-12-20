@@ -46,6 +46,15 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## **Install 4 INSTALLED 2026-12-20 02:16-02:24** (owner's PC): **install-r62 1e406c756**, exe ED978044188435A6 (pkg18), brain r12
+67C7A8339A28 in tester, game cstrike and czero; ls-voice/-vk, ls-tts/-vk from r62 (c18), ls-intent(-vk) c10; INSTALLEND 0. post60
+(post-r62.log): tester restarted, 8 metamod / 40 amxx plugins running, voice prefs read, order model "leek and nap go long and wait for me
+there" -> leek+nap: goto long ; leek+nap: hold (0.641), "what a nice day it is" -> none; ls-voice files test right; Career saves 46/46 the
+same; Jurassic sounds in the game, not in the tester (as install 3). Plugins (amxcmp.py: compiled code+data, the debug part names the compile
+folder): tester 180, game 181, czero 180 the same as the pin's builds, except hidenseek/hns_bot_stealth in tester + game cstrike (compiled
+12-15 against an older ls_cmd.inc: a mode's update fingerprint, setup::shipped_version, hashes only mods/<mode> + its catalog entry, not the
+shared plugins/scripting/include it compiles with - an updater bug, czero's fresh copies match), gungame everywhere (compile environment;
+czero's was compiled today from r62) and gm_simrec in the game (a sim tool, not in plugins.ini). Rollback: rollback-c13k.ps1 -> install 3.
 ## Install 4 package + bench installer (2026-12-20 00:07-): inst18 builds pkg18 from install-r62 (SOURCE18.txt, inst-c13\src); installer
 F:\ls-dev\install-c13-v11.ps1 (brain r12 67C7A8339A28, -OldBrain = r11b), rollback-c13k.ps1 -> install 3 (keep-c13-1598c05d5, exe B6360FAC9A66),
 do-install-r60.cmd / careers60.ps1. Bench (Windows VM, owner OK): rel18 = NSIS installer from install-r62 in S:\ls-agents\integration\rel18
