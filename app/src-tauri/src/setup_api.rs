@@ -243,6 +243,23 @@ pub fn routes() -> Router<Shared> {
         .route("/api/setup/scan", get(scan))
         .route("/api/setup/job", get(job))
         .route("/api/setup/running", get(running))
+        .route("/api/setup/unfinished", get(unfinished))
+}
+
+/// A setup of the player's game that didn't finish last time (setup::unfinished): {unfinished:
+/// {hl, games, components, started} | null}.
+async fn unfinished() -> Response {
+    let v = tokio::task::spawn_blocking(setup::unfinished).await.ok().flatten();
+    reply(StatusCode::OK, json!({"unfinished": v}))
+}
+
+/// Not now: the note goes, and isn't said again (Mods' Repair is there any time).
+async fn unfinished_dismiss(headers: HeaderMap) -> Response {
+    if !from_panel(&headers) {
+        return reply(StatusCode::FORBIDDEN, json!({"error": "forbidden"}));
+    }
+    let _ = tokio::task::spawn_blocking(setup::clear_unfinished).await;
+    reply(StatusCode::OK, json!({"ok": true}))
 }
 
 /// The app window only: installing and removing change the game's files, so a phone
@@ -252,6 +269,7 @@ pub fn local_routes() -> Router<Shared> {
         .route("/api/setup/install", post(install))
         .route("/api/setup/use-our-brain", post(use_our_brain))
         .route("/api/setup/uninstall", post(uninstall))
+        .route("/api/setup/unfinished/dismiss", post(unfinished_dismiss))
 }
 
 #[cfg(test)]

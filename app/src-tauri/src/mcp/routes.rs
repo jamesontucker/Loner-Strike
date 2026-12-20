@@ -343,6 +343,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/setup/job"),
     ("GET", "/api/setup/running"),
     ("GET", "/api/setup/scan"),
+    ("GET", "/api/setup/unfinished"),
+    ("POST", "/api/setup/unfinished/dismiss"),
     ("POST", "/api/setup/uninstall"),
     ("POST", "/api/setup/use-our-brain"),
     ("GET", "/api/share"),
@@ -2350,6 +2352,8 @@ pub const CHANGES: &[&str] = &[
     "/api/servers/:id/voice",
     // (Valve's dedicated server into the app's servers folder, ahead of the first bots match)
     "/api/servers/base/get",
+    // (forgets the note of a setup that didn't finish; Mods' Repair is still there)
+    "/api/setup/unfinished/dismiss",
     "/api/servers/pick-folder",
     "/api/servers/pick-key",
     "/api/servers/select",

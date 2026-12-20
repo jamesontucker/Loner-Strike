@@ -208,5 +208,13 @@
       "small": "Small",
       "big": "Big"
     }
+  },
+  "unfinished": {
+    "title": "Setup didn't finish last time.",
+    "text": "Loner-Strike was closed while it was setting up {{games}}. The game works as it is; Finish setup puts in the rest, or Repair goes over all of it.",
+    "finish": "Finish setup",
+    "repair": "Repair",
+    "later": "Not now",
+    "saving": "Saving…"
   }
 }

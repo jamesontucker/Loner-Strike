@@ -156,3 +156,40 @@ test.describe("r62-4", () => {
     await expect(page.locator("[data-base-offer]")).toHaveCount(0);
   });
 });
+
+// ---- finding 8: a setup the app was killed in the middle of -------------------------------
+
+const UNFINISHED = { hl: "C:\\Games\\Half-Life", games: ["cstrike"], components: ["mode-zombie", "addon-parachute"], started: 1766200000 };
+
+test("r62-7: the next start says setup didn't finish, and Finish setup runs the same setup again", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const { errors } = await open(page, {
+    section: "play",
+    posts,
+    handle: (path, post) => (path === "/api/setup/install" && post ? { ok: true, job: "j2" } : undefined),
+    answers: { "/api/setup/unfinished": { unfinished: UNFINISHED }, "/api/setup/job": { state: "idle", steps: [], progress: 0 } },
+  });
+  const banner = page.locator("[data-unfinished-setup]");
+  await expect(banner).toContainText("Setup didn't finish last time.");
+  await expect(banner).toContainText("while it was setting up Counter-Strike 1.6");
+  await expect(banner.getByRole("button", { name: "Repair" })).toBeVisible();
+  await shot(page, "unfinished");
+  await banner.getByRole("button", { name: "Finish setup" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/setup/install")?.[1]).toEqual({ hl: UNFINISHED.hl, games: ["cstrike"], components: ["mode-zombie", "addon-parachute"] });
+  await expect(banner).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("r62-7: Not now forgets it; with nothing unfinished nothing shows", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  await open(page, { section: "play", posts, answers: { "/api/setup/unfinished": { unfinished: UNFINISHED }, "/api/setup/job": { state: "idle", steps: [], progress: 0 } } });
+  await page.locator("[data-unfinished-setup]").getByRole("button", { name: "Not now" }).click();
+  await expect.poll(() => posts.some(([p]) => p === "/api/setup/unfinished/dismiss")).toBe(true);
+  await expect(page.locator("[data-unfinished-setup]")).toHaveCount(0);
+});
+
+test("r62-7: nothing unfinished, no banner", async ({ page }) => {
+  await open(page, { section: "play", answers: { "/api/setup/unfinished": { unfinished: null } } });
+  await expect(page.locator(".shell")).toBeVisible();
+  await expect(page.locator("[data-unfinished-setup]")).toHaveCount(0);
+});
