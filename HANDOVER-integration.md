@@ -29,6 +29,10 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4: ux-b-120 **6e3d0bd11** merged clean (host UX audit B: not-answering header/top bar + red trouble dots, P1 Overview status card,
+P2 stopped local server set up before start, P5 whose settings + GameBanana Install target, P6 ZE/BR missing maps + Rotation opens on the playing
+mode, P8 GameBanana plugins pointer; UI only, its tsc clean, hostux.config LS_SPECS=all 432 passed) -> **install-r60e 1586178fa**. UI delta pass:
+tsc, hostux.config (Chromium) + the fake suite, WebKit on its specs.
 ## Install 4 waits for UX audits (coordinator, owner approved): ux-c-120 (creator tools: the editor's compile "next steps" strip, one button set
 across the studios, the .bsp start card, a Ready-for-bots checklist, ZP-aware hints, Publish offering every kind, tool naming; fixes: Publish needing
 Playtest first, Playtest not saving, Skin Studio recovery and Ctrl+S, Game Mode Studio's Publish), then UX audit B (host) and A's picks. Plan: a UI delta
