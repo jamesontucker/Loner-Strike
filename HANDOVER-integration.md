@@ -29,6 +29,10 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Merged into feat14 after the install-4 pin (not in install-r62): sec-fix-120 **41356a35c** -> 034580842 clean (SEC-H1 Linux server reads
+under the fence / no-follow reader, SEC-L1 map copy .lsh/.lsp checks, SEC-L2 downloads redirect guard, SEC-L3 nav pack map names, SEC-L4
+/thumb/ + /career-report need the window key bar the MOTD token GET). Needs the next pin's gates + a Linux-host check when testbench_ubuntu is
+back from the Windows VM; coordinator to say if it joins install 4.
 ## Install 4 package + bench installer (2026-12-20 00:07-): inst18 builds pkg18 from install-r62 (SOURCE18.txt, inst-c13\src); installer
 F:\ls-dev\install-c13-v11.ps1 (brain r12 67C7A8339A28, -OldBrain = r11b), rollback-c13k.ps1 -> install 3 (keep-c13-1598c05d5, exe B6360FAC9A66),
 do-install-r60.cmd / careers60.ps1. Bench (Windows VM, owner OK): rel18 = NSIS installer from install-r62 in S:\ls-agents\integration\rel18
