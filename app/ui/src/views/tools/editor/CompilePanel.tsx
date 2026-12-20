@@ -29,6 +29,7 @@ import { ProfilePicker } from "./CompileProfiles"; // 2.0 (editor parity): saved
 import { keepProfile, profileFor } from "./parityApi";
 import { NumInput } from "../../../numInput";
 import { NoGameHelp } from "../../NoGameHelp";
+import { openPage } from "../../../hubs"; // 2.0 (UX audit C): the compiled map's next steps
 
 const PRESETS: { id: Preset; label: string; hint: string }[] = [
   { id: "fast", get label() { return tr("editor:compilePanel.fast"); }, get hint() { return tr("editor:compilePanel.quickLightingAndNoVisibility"); } },
@@ -798,6 +799,9 @@ export function CompilePanel() {
       )}
       {status.noGame ? <NoGameHelp className="no-game-help compile-nogame" level={3} title={tr("editor:compilePanel.noGameTitle")} need={tr("editor:compilePanel.noGameNeed")} compact /> : !status.canRun && status.cantRun && <p className="small-note compile-bad">{status.cantRun}</p>}
 
+      {/* 2.0 (UX audit C): after a compile, one quiet row: where the map is, and the next steps */}
+      {done && !running && <CompiledNext done={done} />}
+
       <h4 className="compile-head">{tr("editor:compilePanel.compile")}</h4>
       <label className={`editor-field${nameBad ? " compile-field-bad" : ""}`}>
         {tr("editor:compilePanel.mapName")}
@@ -968,16 +972,7 @@ export function CompilePanel() {
       {done && (
         <p className="small-note">
           <Trans t={tr} k="editor:compilePanel.compiledIn" vars={{ map: done.map, size: mb(done.bytes ?? 0), time: secs(job!.seconds) }} components={{ b: <strong /> }} />
-          {done.installed ? tr("editor:compilePanel.inTheGamesMaps") : ""}
           {done.backup ? tr("editor:compilePanel.theMap") : ""}
-          {done.installed && (
-            <>
-              {" "}
-              <button type="button" className="linklike" title={tr("editor:compilePanel.makeAPackageToShare")} onClick={() => useNav.getState().go("tools", `community:publish:${done.map}`)}>
-                {tr("editor:compilePanel.publish")}
-              </button>
-            </>
-          )}
         </p>
       )}
 
@@ -1131,3 +1126,43 @@ export function CompilePanel() {
 export default CompilePanel;
 
 
+/** 2.0 (UX audit C): after a compile, one quiet row at the top of the panel: the map, whether it's
+ *  in the game and the bots know it, and what's next (play it with a friend, host it, publish it). */
+function CompiledNext({ done }: { done: Partial<api.CompileResult> & { installed?: boolean } }) {
+  const ask = useConfirm();
+  const map = done.map ?? "";
+  // (the panel was scrolled to the Compile button or the running stage: the row comes into sight)
+  const row = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    row.current?.scrollIntoView({ block: "nearest" });
+  }, [map, done.installed]);
+  const bots = done.nav?.state === "current" ? "botsKnowIt" : done.nav?.state === "changed" ? "botsKnowOlder" : "botsDontKnowIt";
+  return (
+    <p ref={row} className="compile-next small-note" role="status">
+      <span className="compile-next-facts">
+        <span className="ok">{tr("editor:compilePanel.next.compiled", { map })}</span>
+        {done.installed ? (
+          <span className="ok">{tr("editor:compilePanel.next.inGame")}</span>
+        ) : (
+          <span className="no" title={done.notInGame ?? undefined}>
+            {done.notInGame ? tr("editor:compilePanel.next.notInGameWhy", { why: done.notInGame }) : tr("editor:compilePanel.next.notInGame")}
+          </span>
+        )}
+        {done.installed && <span className={bots === "botsKnowIt" ? "ok" : "no"}>{tr(`editor:compilePanel.next.${bots}`)}</span>}
+      </span>
+      {done.installed && (
+        <span className="compile-next-actions">
+          <button type="button" className="linklike" title={tr("editor:compilePanel.next.friendTitle")} onClick={() => void openPage("friends", ask)}>
+            {tr("editor:compilePanel.next.friend")}
+          </button>
+          <button type="button" className="linklike" title={tr("editor:compilePanel.next.hostTitle")} onClick={() => useNav.getState().go("servers", "new")}>
+            {tr("editor:compilePanel.next.host")}
+          </button>
+          <button type="button" className="linklike" title={tr("editor:compilePanel.makeAPackageToShare")} onClick={() => useNav.getState().go("tools", `community:publish:${map}`)}>
+            {tr("editor:compilePanel.next.publish")}
+          </button>
+        </span>
+      )}
+    </p>
+  );
+}

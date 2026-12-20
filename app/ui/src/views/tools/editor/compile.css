@@ -67,3 +67,10 @@
 .compile-live-time { color: var(--bone-dim); font-variant-numeric: tabular-nums; }
 .compile-live-actions { display: flex; gap: 6px; margin-left: auto; }
 .compile-step, .compile-stage { scroll-margin-top: 44px; }
+
+/* 2.0 (UX audit C): after a compile, one quiet row: where the map is and what's next */
+.compile-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0 0 8px; color: var(--bone-dim); }
+.compile-next-facts { display: inline-flex; flex-wrap: wrap; gap: 2px 10px; }
+.compile-next-facts .ok::before { content: "✓ "; color: var(--signal); }
+.compile-next-facts .no::before { content: "· "; }
+.compile-next-actions { display: inline-flex; flex-wrap: wrap; gap: 2px 12px; margin-left: auto; }
