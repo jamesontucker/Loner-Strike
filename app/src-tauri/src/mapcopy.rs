@@ -312,7 +312,29 @@ pub fn needed_files(f: &Finder, hl: &Path, m: &LocalMap) -> (Vec<(String, PathBu
             }
         }
     }
-    (have, missing)
+    (have.into_iter().filter_map(|(rel, p)| as_a_download_would(hl, rel, p)).collect(), missing)
+}
+
+/// SEC-L1: the bot brain's files for a map (.lsh hints, .lsp plans) that came from a game server
+/// (what the game downloaded: cstrike_downloads, czero_downloads) are that server's, not the
+/// player's: they go with the map only as a GameBanana download's would (archive::plan): hints
+/// only when they're hints (hints::installable), plans only when they're plans that can be shared
+/// (tacticsmap::shareable), and then as shared_name (one the bots don't read until the person adds
+/// it in Tactics). Anything else is left out.
+fn as_a_download_would(hl: &Path, rel: String, p: PathBuf) -> Option<(String, PathBuf)> {
+    let low = rel.to_ascii_lowercase();
+    let downloaded = p.strip_prefix(hl).ok().and_then(|r| r.components().next()).is_some_and(|c| c.as_os_str().to_string_lossy().to_ascii_lowercase().ends_with("_downloads"));
+    if !downloaded {
+        return Some((rel, p));
+    }
+    if low.ends_with(".lsh") {
+        return crate::tools::hints::installable(&p).then_some((rel, p));
+    }
+    if low.ends_with(".lsp") {
+        let ok = std::fs::metadata(&p).is_ok_and(|m| m.len() <= crate::tools::tactics::format::MAX_FILE as u64) && std::fs::read(&p).is_ok_and(|b| crate::tools::tacticsmap::shareable(&b).is_some());
+        return ok.then(|| (crate::tools::tacticsmap::shared_name(&rel), p));
+    }
+    Some((rel, p))
 }
 
 // ---- what the server has, and the plan for one map --------------------------------------------
@@ -1344,6 +1366,34 @@ mod tests {
         let f = Finder::default();
         let (files, _) = needed_files(&f, &hl, &m);
         assert!(files.iter().any(|(r, p)| r == "maps/de_test.lsh" && p.ends_with("de_test.lsh")), "{files:?}");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// SEC-L1: a downloaded map's bot brain files (.lsh, .lsp) came from the server it was downloaded
+    /// from: they go to the player's servers only as a GameBanana download's would (real hints;
+    /// plans that can be shared, as maps/<map>.shared.lsp), never unchecked
+    #[test]
+    fn a_downloaded_maps_brain_files_go_only_as_a_download_would() {
+        let root = temp("mapcopy-dlbrain-");
+        let hl = root.join("hl");
+        let rels = |hl: &Path| {
+            let f = Finder::default();
+            let m = find_local(&f, hl, "kz_zen", "cstrike").unwrap();
+            needed_files(&f, hl, &m).0.into_iter().map(|(r, _)| r).collect::<Vec<_>>()
+        };
+        let plans: &[u8] = b"lsp 1\nplan t name=Rush\ngroup 1\nstop 1 2 3\n";
+        put(&hl, "cstrike_downloads/maps/kz_zen.bsp", &bsp(ENTS));
+        put(&hl, "cstrike_downloads/maps/kz_zen.lsh", b"lsh 1\n\0\x01 not hints");
+        put(&hl, "cstrike_downloads/maps/kz_zen.lsp", b"lsp 1\nplan t name=A\"; quit\ngroup 1\nstop 1 2 3\n");
+        let got = rels(&hl);
+        assert!(!got.iter().any(|r| r.ends_with(".lsh") || r.ends_with(".lsp")), "unchecked: {got:?}");
+        put(&hl, "cstrike_downloads/maps/kz_zen.lsh", b"lsh 1\ncamp 1 2 3\n");
+        put(&hl, "cstrike_downloads/maps/kz_zen.lsp", plans);
+        let got = rels(&hl);
+        assert!(got.contains(&"maps/kz_zen.lsh".to_string()) && got.contains(&"maps/kz_zen.shared.lsp".to_string()) && !got.contains(&"maps/kz_zen.lsp".to_string()), "{got:?}");
+        // the player's own plans for it (made in Tactics, in the game's own maps folder) go as they are
+        put(&hl, "cstrike/maps/kz_zen.lsp", plans);
+        assert!(rels(&hl).contains(&"maps/kz_zen.lsp".to_string()));
         let _ = std::fs::remove_dir_all(&root);
     }
 
