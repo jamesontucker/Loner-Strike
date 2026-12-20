@@ -190,8 +190,9 @@ pub fn export_photos(career_dir: &Path, c: &Career) -> Value {
 /// A career file's photos into the career that came from it (the import route, before it's saved): each
 /// made again from its bytes (`clean_photo`) under its new stamp; one the file doesn't carry, or that
 /// isn't a picture, is gone (the default picture). Model picks that aren't one of ours go too.
-pub fn import_photos(career_dir: &Path, c: &mut Career, photos: &Value) {
+pub fn import_photos(career_dir: &Path, c: &mut Career, photos: &Value) -> Vec<PathBuf> {
     use base64::Engine;
+    let mut written = Vec::new();
     let people: Vec<String> = c.players.iter().map(|p| p.id.clone()).chain(std::iter::once(YOU.to_string())).collect();
     for who in people {
         // (nobody's looks made where there were none: an empty "you" once came in with every
@@ -206,6 +207,7 @@ pub fn import_photos(career_dir: &Path, c: &mut Career, photos: &Value) {
         let stamp = bytes.and_then(|b| clean_photo(&b).ok()).and_then(|png| write_photo(career_dir, &png).ok());
         match stamp {
             Some(s) => {
+                written.extend(photo_file(career_dir, &s));
                 m.insert("photo".into(), json!(s));
             }
             None => {
@@ -213,6 +215,32 @@ pub fn import_photos(career_dir: &Path, c: &mut Career, photos: &Value) {
             }
         }
     }
+    written
+}
+
+/// Photos named in `c` that `to_dir` doesn't have, copied from `from_dir` (a career made from another:
+/// the era's veteran keeps his face, STAB-C1); a stamp whose file isn't there either goes, so no
+/// portrait ever points at nothing. Returns the files written
+pub fn carry_photos(c: &mut Career, from_dir: &Path, to_dir: &Path) -> Vec<PathBuf> {
+    let people: Vec<String> = c.players.iter().map(|p| p.id.clone()).chain(std::iter::once(YOU.to_string())).collect();
+    let mut written = Vec::new();
+    for who in people {
+        let stamp = photo_of(c, &who);
+        if stamp.is_empty() {
+            continue;
+        }
+        let (Some(to), Some(from)) = (photo_file(to_dir, &stamp), photo_file(from_dir, &stamp)) else { continue };
+        if to.is_file() {
+            continue;
+        }
+        let ok = std::fs::read(&from).ok().is_some_and(|png| std::fs::create_dir_all(photo_dir(to_dir)).is_ok() && crate::sys::write_atomic(&to, &png).is_ok());
+        if ok {
+            written.push(to);
+        } else if let Some(m) = looks_mut(c, &who) {
+            m.remove("photo");
+        }
+    }
+    written
 }
 
 // ---- the model on each side -------------------------------------------------------------------

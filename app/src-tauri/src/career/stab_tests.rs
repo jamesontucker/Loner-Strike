@@ -53,3 +53,79 @@ fn coop1_a_coach_hosts_coop_night_lets_the_friends_play() {
     let ini = night::match_ini(&c, &plays, "x");
     assert!(ini.contains("human=0\r\n") && ini.contains("hostwatch=0\r\n"), "{ini}");
 }
+
+fn png() -> Vec<u8> {
+    let img = image::RgbaImage::from_pixel(32, 32, image::Rgba([200, 10, 10, 255]));
+    let mut out = std::io::Cursor::new(Vec::new());
+    image::DynamicImage::ImageRgba8(img).write_to(&mut out, image::ImageFormat::Png).unwrap();
+    out.into_inner()
+}
+
+fn scratch(name: &str) -> std::path::PathBuf {
+    let d = std::env::temp_dir().join(format!("ls-stab-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    d
+}
+
+/// STAB-C1: a career file through the page's import (import-file -> import_bundle), as a zip career
+/// file and as the plain JSON text of one from before, keeps every person's photo
+#[test]
+fn stab_c1_bundle_import_keeps_photos() {
+    let base = scratch("photo");
+    let (here, recs, there, recs2) = (base.join("here"), base.join("recs"), base.join("there"), base.join("recs2"));
+    std::fs::create_dir_all(&recs).unwrap();
+    let mut c = new_career("c-1", "cstrike", 1);
+    let dir = here.join(&c.id);
+    std::fs::create_dir_all(&dir).unwrap();
+    let who = c.players.iter().find(|p| p.clan == c.clan.id).unwrap().id.clone();
+    persona::set_photo(&mut c, &dir, &who, &png()).unwrap();
+    save::save_to(&dir, &c).unwrap();
+    let file = save::export(&dir, &c);
+    assert_eq!(file["photos"].as_object().map(|o| o.len()), Some(1), "the file carries the photo");
+    let zip = base.join("c.lscareer");
+    bundle::write(&zip, &file, &bundle::parts(&c, &dir, &recs)).unwrap();
+    let txt = base.join("c.json");
+    std::fs::write(&txt, file.to_string()).unwrap();
+    for p in [&zip, &txt] {
+        let back = import_bundle(&there, p, &recs2).unwrap();
+        let nd = there.join(&back.id);
+        let stamp = persona::photo_of(&back, &who);
+        let on_disk = !stamp.is_empty() && persona::photo_file(&nd, &stamp).is_some_and(|f| f.is_file());
+        assert!(on_disk, "STAB-C1 {}: the imported career names photo {stamp:?} but its folder has no photos/ file", p.display());
+        // and it goes out again with the next export
+        assert_eq!(save::export(&nd, &back)["photos"].as_object().map(|o| o.len()), Some(1), "STAB-C1: re-exported with its photo");
+    }
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// STAB-C1 (era): the veteran a new career takes from the old one keeps his photo: the file comes
+/// along, or the stamp goes (never a portrait pointing at nothing)
+#[test]
+fn stab_c1_the_veteran_keeps_his_photo() {
+    let base = scratch("vet");
+    let (od, nd) = (base.join("old"), base.join("new"));
+    let mut old = new_career("c-old", "cstrike", 1);
+    let me = old.clan.id.clone();
+    for p in old.players.iter_mut().filter(|p| p.clan == me) {
+        p.stats.aim = 10;
+    }
+    let vet = old.players.iter().find(|p| p.clan == me).unwrap().id.clone();
+    old.player_mut(&vet).unwrap().stats.aim = 99;
+    // (nobody of that name in the new world, so the veteran comes along as himself, vet_<id>)
+    old.player_mut(&vet).unwrap().name = "Zed Onlyhere".into();
+    persona::set_photo(&mut old, &od, &vet, &png()).unwrap();
+    let mut n = new_career("c-new", "cstrike", 1);
+    era::carry_over(&mut n, &old);
+    let carried = format!("vet_{vet}");
+    assert!(n.player(&carried).is_some(), "the veteran came along");
+    persona::carry_photos(&mut n, &od, &nd);
+    let stamp = persona::photo_of(&n, &carried);
+    assert!(!stamp.is_empty() && persona::photo_file(&nd, &stamp).is_some_and(|f| f.is_file()), "STAB-C1: the veteran's photo came along");
+    // a stamp whose file is nowhere: dropped
+    let mut m = new_career("c-new2", "cstrike", 1);
+    era::carry_over(&mut m, &old);
+    persona::carry_photos(&mut m, &base.join("gone"), &base.join("new2"));
+    assert!(persona::photo_of(&m, &carried).is_empty(), "no file anywhere: no stamp");
+    let _ = std::fs::remove_dir_all(&base);
+}

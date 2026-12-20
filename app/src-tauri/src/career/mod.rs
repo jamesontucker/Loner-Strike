@@ -1604,6 +1604,8 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
                 n.extra.insert("women".into(), json!(people::women_share(&c)));
                 let _ = curve::set(&mut n, curve::setting(&c));
                 era::carry_over(&mut n, &c);
+                // (the veteran's photo comes with him: STAB-C1)
+                persona::carry_photos(&mut n, &save::dir(&c.id), &save::dir(&nid));
                 past::write(&mut n);
                 for p in n.players.iter_mut().filter(|p| p.extra.get("veteran").is_none()) {
                     p.extra.remove("g");
@@ -2656,7 +2658,10 @@ fn import_bundle(root: &std::path::Path, path: &std::path::Path, recs: &std::pat
     let (mut c, journal) = save::import(&text, &id)?;
     let file: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).unwrap_or_default();
     let dir = root.join(&id);
-    let written = if bundle::is_zip(path) { bundle::unpack(path, &c, &dir, recs)? } else { vec![] };
+    let mut written = if bundle::is_zip(path) { bundle::unpack(path, &c, &dir, recs)? } else { vec![] };
+    // (the people's photos the file carries, each made again from its bytes: a zip career file, the
+    // plain JSON text of one from before, and a Hardcore transfer all come in here; STAB-C1)
+    written.extend(persona::import_photos(&dir, &mut c, &file["photos"]));
     let undo = |w: &[std::path::PathBuf]| {
         for f in w {
             let _ = std::fs::remove_file(f);
