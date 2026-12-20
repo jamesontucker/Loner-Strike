@@ -16,7 +16,7 @@ import { Portrait } from "./models";
 import "./rooms.css";
 
 
-export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "m-news" | MoreTab;
+export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "past" | "m-news" | MoreTab;
 
 export type StartWith = NewClan | { roster: string } | { takeover: string; /** the region whose Open it's in (regions.rs; none: North America) */ region?: string };
 export type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };

@@ -165,8 +165,9 @@ test("Inside a short career: Settings' Length row turns it normal between season
   await expect(row).toContainText("Normal seasons");
   await expect(row).toContainText("Short seasons until Spring 2006");
   await expect(row.getByRole("button", { name: "Normal seasons from next season" })).toHaveCount(0);
-  // the League page: the champions, newest first, the older ones folded
+  // League › Past seasons: the champions, newest first, the older ones folded (UX-d P6)
   await tab(page, "League").click();
+  await careerTab(page, "past seasons");
   const past = page.locator(".career-past");
   await expect(past.getByRole("heading", { name: "League history" })).toBeVisible();
   await expect(past).toContainText("The Dial Tone League since spring 2003. Night Shift and Last Bullet have met in 3 finals.");

@@ -18,14 +18,13 @@ import "./league.css";
 import { ReputationBox, type Reputation } from "./Week";
 import "./week.css";
 import MoreLinks from "./more/Links";
-import { PastChampions } from "./pastKit";
 import { ShareButton } from "../../share/ShareButton";
 import { card } from "../../share/cards";
 import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
 import { divName } from "./league/names";
 import { CareerLeagueEditor, OwnLeague } from "./league/CareerLeague";
-import { GameRow, RegionCaption, RegionalCups, WorldHistory, type WorldsMore } from "./league/Regions";
+import { GameRow, RegionCaption, RegionalCups, type WorldsMore } from "./league/Regions";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -193,7 +192,7 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
 /** Your own nights from a season before this one (career/recordings.rs PAST): its big nights kept for
  *  Replay, under that season in the history (K-16: they couldn't be opened anywhere) */
 type PastRecording = { id: string; night: string; name: string; always: boolean; season: string; year: number; vs: string; kind: string };
-function PastReplays({ c, season, year }: { c: CareerData; season: string; year: number }) {
+export function PastReplays({ c, season, year }: { c: CareerData; season: string; year: number }) {
   const { t } = useT("career");
   const replay = useReplay();
   const list = ((c as CareerData & { pastRecordings?: PastRecording[] }).pastRecordings ?? []).filter((r) => r.always && !(r as { part?: boolean }).part && r.season === season && r.year === year);
@@ -496,21 +495,9 @@ export function League({ view, setView, openTab }: TabProps) {
           </section>
         );
       })}
-      {(view.ladder?.history ?? []).length > 0 && (
-        <section>
-          <SectionHead title={t("ladder.history")} />
-          <ul className="panel career-history">
-            {view.ladder!.history.map((h, i) => (
-              <li key={i}>
-                {t("ladder.line", { season: t(`seasons.${h.season}`), year: h.year, league: h.league, place: h.place, won: h.won, lost: h.lost, ended: t(`ladder.ended.${h.ended || "missed"}`) })}
-                <PastReplays c={c} season={h.season} year={h.year} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <PastChampions view={view} />
-      <WorldHistory view={view} />
+      {/* (the seasons before this one, the league's champions and the World Finals: League › Past
+          seasons, the past's one front door; here the last season in a line; UX-d P6) */}
+      <PastLine view={view} openTab={openTab} />
       <StatsExport c={c} />
       {/* (careerux: scrim reputation lives with the league now, not on Home) */}
       {/* (once there's something to say: a scrim played, or a line about how you've treated other clans) */}
@@ -732,6 +719,19 @@ export function Legacy({ l }: { l: Memorial & { clan?: string } }) {
     <section className="lg-box career-legacy">
       <h3>{t("era.legacy")}</h3>
       <p>{t("era.legacyLine", { seasons: l.seasons, won: l.won, lost: l.lost, titles: l.titles, best: l.best ? t("fate.bestLine", { division: t(`ladder.divisions.${l.best.division}`), place: l.best.place }) : "-" })}</p>
+    </section>
+  );
+}
+
+/** League's line to Past seasons: the last season in a line, or what the page holds */
+function PastLine({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
+  const { t } = useT("career");
+  const last = (view.ladder?.history ?? []).slice(-1)[0];
+  return (
+    <section className="panel lg-pastline" data-past-line>
+      <b>{t("pastSeasons.title")}</b>
+      <span className="wk-dim">{last ? t("pastSeasons.last", { line: t("ladder.line", { season: t(`seasons.${last.season}`), year: last.year, league: last.league, place: last.place, won: last.won, lost: last.lost, ended: t(`ladder.ended.${last.ended || "missed"}`) }) }) : t("pastSeasons.lineNone")}</span>
+      <button type="button" className="link inline" onClick={() => openTab("past")}>{t("pastSeasons.open")}</button>
     </section>
   );
 }

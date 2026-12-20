@@ -19,6 +19,8 @@ export function menuParent(t: string): Tab {
   // (Friends & co-op is one page under Team; the old Career settings › Co-op opens it: CAREER-IA P-07)
   if (t === "tryouts" || t === "coop" || t === "coop-rules") return "team";
   if (t === "fund") return "clan";
+  // (past seasons: League's, its front door for everything before this season; UX-d P6)
+  if (t === "past") return "league";
   // (Help has its own row now, under Career settings: P-08)
   if (t === "help") return "help";
   if (WEB_PAGES.includes(t)) return "browser";
@@ -51,7 +53,7 @@ export function buildMenu(view: View, t: T): MenuItem[] {
         sub("coop", t("menu.friendsCoop")),
       ],
     },
-    { id: "league", label: t("tabs.league"), icon: "stats", subs: [sub("league", t("menu.overview")), sub("m-rivals", t("menu.rivals")), ...(on("cups") && hadCup(view) ? [sub("m-cup", t("menu.cups"))] : [])] },
+    { id: "league", label: t("tabs.league"), icon: "stats", subs: [sub("league", t("menu.overview")), sub("m-rivals", t("menu.rivals")), ...(on("cups") && hadCup(view) ? [sub("m-cup", t("menu.cups"))] : []), sub("past", t("menu.pastSeasons"))] },
     {
       id: "browser",
       label: t("tabs.browser"),

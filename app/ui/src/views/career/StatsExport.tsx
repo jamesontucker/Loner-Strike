@@ -44,7 +44,7 @@ export function StatsExport({ c, compact }: { c: Career; compact?: boolean }) {
   // (the files are saved where the person at the computer picks: not from the phone, F7-02)
   if (!ON_THIS_COMPUTER) return null;
   return (
-    <section className={`panel career-stats-export${compact ? " compact" : ""}`} aria-label={t("stats.title")}>
+    <section className={`panel career-stats-export${compact ? " compact" : ""}`} aria-label={t("stats.title")} data-stats-export>
       <div className="cse-text">
         <h3>
           {t("stats.title")} <Info text={t("stats.info")} />

@@ -379,9 +379,13 @@ test("the end of a season: how it ended, up the ladder, the next season", async 
   await page.getByRole("button", { name: "Start next season" }).click();
   expect(c.posts.some(([p]) => p.endsWith("/next-season"))).toBe(true);
   await expect(page.locator(".career-menu-line")).toContainText("Summer 2004 · week 1");
+  await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
+  // (the season before: League's line, then League › Past seasons; UX-d P6)
+  await expect(page.locator("[data-past-line]")).toContainText("finished 1 of 8");
+  await careerTab(page, "past seasons");
   await expect(page.locator(".career-history li")).toHaveCount(1);
   await expect(page.locator(".career-history li").first()).toContainText("finished 1 of 8");
-  await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
+  await tab(page, "League").click();
   await shot(page, "next-season");
   expect(await noSideScroll(page)).toBe(true);
 });

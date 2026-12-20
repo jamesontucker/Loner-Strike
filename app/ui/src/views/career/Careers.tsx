@@ -2,6 +2,7 @@
 // career, your other careers with Open and More, New career, import a career file, the Hall of
 // Fame and graveyard with a memorial. With no career yet: the first-time hero and Quick start.
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { TO_HALL } from "./PastSeasons";
 import { getJson, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
 import { fmtDate, fmtFixed, Trans, useT, type T } from "../../i18n";
 import { Menu } from "../../menu";
@@ -52,6 +53,18 @@ export default function Careers({ list, current, view, open, create, quick, star
       .then((r) => (setHall(Array.isArray(r?.hall) ? r.hall : []), setRounds(Array.isArray(r?.rounds) ? r.rounds : [])))
       .catch(() => setHall([]));
   }, []);
+  // (League › Past seasons' Hall of Fame: the page opens at it, once the hall is in; UX-d P6)
+  useEffect(() => {
+    if (hall === null) return;
+    let go = false;
+    try {
+      go = sessionStorage.getItem(TO_HALL) === "1";
+      sessionStorage.removeItem(TO_HALL);
+    } catch {
+      /* private window */
+    }
+    if (go) requestAnimationFrame(() => document.querySelector(".career-graveyard")?.scrollIntoView({ block: "start" }));
+  }, [hall]);
   const alive = list.filter((s) => !s.dead);
   const fallen = list.filter((s) => s.dead);
   const cur = alive.find((s) => s.id === current) ?? alive[0];

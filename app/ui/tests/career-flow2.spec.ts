@@ -10,7 +10,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { careerNav, guideOff, newCareerStep, open, shot as picture } from "./app-fakes";
+import { careerNav, careerTab, guideOff, newCareerStep, open, shot as picture } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -130,6 +130,8 @@ test("League: week 8 is on the road from week 1, the region's league in its hist
   await expect(road.locator(".lg-step")).toHaveCount(8);
   await expect(road.locator(".lg-step").last()).toContainText("Week 8: by the table");
   await expect(page.locator(".lg-stage")).toContainText("Week 1 of 8");
+  // (the league's champions before you: League › Past seasons; UX-d P6)
+  await careerTab(page, "past seasons");
   await expect(page.locator(".career-past")).toContainText("The Night Bus League since spring 2003.");
   await expect(page.locator(".career-past")).not.toContainText("Dial Tone");
   await shot(page, "league-road");
