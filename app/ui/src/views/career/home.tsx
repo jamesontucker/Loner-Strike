@@ -330,6 +330,10 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
     const left = tf.lockWeek - c.week + 1;
     if (!tf.locked && left >= 1 && left <= 2) rows.push({ key: "window", text: t("home.needsWindow", { count: left }), why: t("home.needsWindowWhy", { week: tf.lockWeek }), go: t("home.transfersGo"), act: () => openMore(openTab as never, "m-transfers") });
   }
+  // (co-op on with a friend in the five: the ready check comes before the night, on tonight's page,
+  // where the solo three would play it without them; UX-d P2. From the view: no co-op poll here, S-034)
+  const mates = (c as { coop?: { on?: boolean } }).coop?.on ? c.players.filter((p) => p.clan === c.clan.id && !p.bench && (p as { coop?: string }).coop) : [];
+  if (mates.length && c.nights.some((n) => n.state === "next")) rows.push({ key: "coop", urgent: true, text: t("home.needsCoop", { count: mates.length, names: mates.map((p) => p.name).join(", ") }), why: t("home.needsCoopWhy"), go: t("home.coopGo"), act: () => openTab("night") });
   // (who misses this week's nights: real life, told a week ahead)
   const away = (view.more?.life?.away ?? []).filter((a) => a.now);
   if (away.length && featureOn(view, "life")) rows.push({ key: "away", text: t("home.needsAway", { count: away.length, names: away.map((a) => name(a.id)).join(", ") }), why: t("home.needsAwayWhy"), go: t("home.awayGo"), act: () => openMore(openTab as never, "m-life") });

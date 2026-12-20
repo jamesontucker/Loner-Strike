@@ -26,6 +26,7 @@ import { KD, LiveMap } from "./live/LiveMap";
 import { useLive, useWatchSpeed, warmMapPicture, type LivePlayer } from "./live/useLive";
 import WatchMatch, { SpeedPick } from "./live/WatchMatch";
 import { recentClan } from "./earlier";
+import { CoopTonight } from "./coop/CoopHost";
 
 export default function MatchNightPage({ view, setView, openTab }: TabProps) {
   const c = view.career;
@@ -86,6 +87,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
   const theirWins = theirs.filter((f) => (f.a === n.vs ? f.score![0] > f.score![1] : f.score![1] > f.score![0])).length;
   const bench = c.players.find((p) => p.clan === c.clan.id && p.bench);
   const youPlay = view.next?.id === n.id ? view.next.you_play !== false : !coachRole;
+  const coopOn = !!(c as { coop?: { on?: boolean } }).coop?.on;
   // the clan channel's last lines: the server console's chat
   // (a new season's first night: the last lines before it, with their season: earlier.tsx)
   const chat = recentClan(view, t, 4);
@@ -132,7 +134,11 @@ function MatchNight({ n, view, setView, openTab }: P) {
                       <button type="button" className="wk-go" onClick={() => openTab("tryouts")}>{t("night.openTryouts")}</button>
                     </>
                   )}
-                  {!(coachRole && n.kind !== "tryout") && <BusyButton className={short ? "wk-btn" : "wk-go"} busy={a.starting} label={t("night.playIt")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady || short} onClick={() => a.start("play")} />}
+                  {/* (co-op on: the ready check and the co-op night's start lead, as on Home's day card, and
+                    the three below play it without your friends, said so and not the main button; UX-d P2) */}
+                <CoopTonight view={view} n={n} setView={setView} openTab={openTab} />
+                {coopOn && <p className="wk-sm wk-golive-solo" data-solo-ways>{t("night.withoutFriends")}</p>}
+                {!(coachRole && n.kind !== "tryout") && <BusyButton className={short || coopOn ? "wk-btn" : "wk-go"} busy={a.starting} label={t("night.playIt")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady || short} onClick={() => a.start("play")} />}
                   <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("watch")}>{t("night.watch")}</button>
                   <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("skip")}>{t("week2.skip")}</button>
                 </>

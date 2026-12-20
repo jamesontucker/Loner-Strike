@@ -5380,6 +5380,10 @@
     "needsAway_other": "{{names}} can't make it this week",
     "needsAwayWhy": "Real life. The bench plays; with nobody on the bench, it's four against five.",
     "awayGo": "Who's away",
+    "needsCoop_one": "Co-op tonight: {{names}} is in the five",
+    "needsCoop_other": "Co-op tonight: {{names}} are in the five",
+    "needsCoopWhy": "Start the ready check on tonight's page first. Play it, Watch and Let bots play there play the night without your friends.",
+    "coopGo": "Open tonight",
     "lockerThenReady": "Locker room first, then Get ready",
     "getReadyFirst": "Get ready first",
     "glance": {
