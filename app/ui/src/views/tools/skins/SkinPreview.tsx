@@ -10,13 +10,16 @@ const NO_BODY: number[] = [];
 
 export default function SkinPreview({ id }: { id: string }) {
   const skin = useQuery({ queryKey: ["skins", "file", id], queryFn: () => getSkin(id) });
-  const m = skin.data?.models.find((x) => x.slot === "v") ?? skin.data?.models[0];
+  // (a skin file without models - old or hand-edited - says so instead of taking the page down)
+  const models = skin.data?.models ?? [];
+  const m = models.find((x) => x.slot === "v") ?? models[0];
   const base = useQuery({ queryKey: ["skins", "model", m?.path, false], queryFn: () => modelTextures(m!.path, false), enabled: !!m, staleTime: Infinity, refetchOnWindowFocus: false });
   const bundle = useQuery({ queryKey: ["skins", "bundle", m?.path, false], queryFn: ({ signal }) => skinBundle(m!.path, false, signal), enabled: !!m, staleTime: Infinity, refetchOnWindowFocus: false });
   const item = useMemo(() => (m ? { folder: "", path: m.path } : null), [m?.path]); // eslint-disable-line react-hooks/exhaustive-deps
-  const urls = useMemo(() => base.data?.textures.map((t) => m?.textures.find((x) => x.index === t.index && x.width === t.width && x.height === t.height)?.png ?? t.png), [base.data, m]);
+  const urls = useMemo(() => base.data?.textures.map((t) => (m?.textures ?? []).find((x) => x.index === t.index && x.width === t.width && x.height === t.height)?.png ?? t.png), [base.data, m]);
   const err = skin.error || base.error || bundle.error;
   if (err) return <p className="muted">{String((err as Error).message || err)}</p>;
+  if (skin.data && !m) return <p className="muted">{tr("skins:couldntOpenModel")}</p>;
   if (!m || !item || !bundle.data || !urls) return <p className="muted"><span className="spinner" aria-hidden="true" /> {tr("skins:loading3d")}</p>;
   return <ModelView item={item} bundle={bundle.data} skin={0} body={NO_BODY} anim={null} playing={false} wire={false} camera="skin-publish" textureUrls={urls} />;
 }

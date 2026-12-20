@@ -225,6 +225,23 @@ test.describe("Publish… saves first, then opens that thing's Publish page", ()
   });
 });
 
+test("a skin file without its weapon or models still opens on Publish, said as it is", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await skins(page);
+  // (an old or hand-edited skin file: the check has no weapon or lists, the file no models)
+  await page.route("**/api/tools/community/publish-skin/**", (r) => (r.request().method() === "GET" ? r.fulfill({ json: { id: "s1", name: "Olive AK", textures: 1 } }) : r.fallback()));
+  await page.route("**/api/tools/skins/get?**", (r) => r.fulfill({ json: { id: "s1", name: "Olive AK", dither: false } }));
+  await page.getByRole("button", { name: "Olive drab" }).click();
+  await page.getByPlaceholder("My AK-47").fill("Olive AK");
+  await bar(page).getByRole("button", { name: "Publish…" }).click();
+  await expect(page.locator(".tools-head h2")).toHaveText("Community", { timeout: 40_000 });
+  const pub = page.getByTestId("cm-pub-skin");
+  await expect(pub).toContainText("Olive AK");
+  await expect(pub).toContainText("Couldn't open that model.");
+  expect(errors).toEqual([]);
+});
+
 test.describe("Skin Studio keeps a recovery copy, like every studio", () => {
   test("unsaved changes are written to it", async ({ page }) => {
     test.setTimeout(60_000);

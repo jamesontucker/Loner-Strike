@@ -1274,7 +1274,10 @@ function PublishSkin({ id, onBack, onDone }: { id: string; onBack: () => void; o
   if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, tx("couldntReadSkin"))} onRetry={() => q.refetch()} /></div>;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
   const r = q.data;
-  const weapon = r.label || r.weapon.replace(/^custom:/, "");
+  // (a skin file without its weapon or lists - an old or hand-edited one - still opens here, said as it is)
+  const weapon = r.label || (r.weapon ?? "").replace(/^custom:/, "") || r.name || id;
+  const needs = r.needs ?? [];
+  const blockers = r.blockers ?? [];
   const snap = () => {
     const c = view.current?.querySelector("canvas");
     try {
@@ -1292,15 +1295,15 @@ function PublishSkin({ id, onBack, onDone }: { id: string; onBack: () => void; o
       if (res.error) return toast(serverText(res), true);
       setDone({ pkg: res.package, form: res.form });
     });
-  const blocked = r.blockers.length > 0;
+  const blocked = blockers.length > 0;
   return (
     <div className="cm-pub" data-testid="cm-pub-skin">
       {head}
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: tx("skinKind"), why: tx("skinSharedAs", { textures: tr("skins:changedCount", { count: r.textures }).replace(/\.$/, ""), weapon }) },
-          ...r.needs.map((n) => ({ state: "ok" as const, title: tx("skinKind"), why: tx("skinNeeds", { weapon: n }) })),
-          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          { state: "ok", title: tx("skinKind"), why: tx("skinSharedAs", { textures: tr("skins:changedCount", { count: r.textures ?? 0 }).replace(/\.$/, ""), weapon }) },
+          ...needs.map((n) => ({ state: "ok" as const, title: tx("skinKind"), why: tx("skinNeeds", { weapon: n }) })),
+          ...blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>
