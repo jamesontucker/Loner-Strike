@@ -170,6 +170,32 @@ test("a short window with Create unfolded: the sidebar scrolls as one column, Se
   expect(b!.y + b!.height).toBeLessThanOrEqual(settings!.y + 1);
 });
 
+test("a studio picked while Create's page is still loading is the page you're on at once (r63 WebKit)", async ({ page }) => {
+  test.setTimeout(60_000);
+  // (the Tools page and its tools load slowly, as on a busy machine or WebKit's first open)
+  await page.route((u) => /\/src\/views\/tools\//.test(u.pathname), async (r) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await r.fallback();
+  });
+  await page.setViewportSize({ width: 1024, height: 680 });
+  await app(page, "play");
+  await hub(page, "Create").click();
+  await side(page).locator(".hub-group-fold").nth(0).click();
+  const studio = side(page).getByRole("button", { name: "Game Mode Studio" });
+  await studio.click();
+  // marked before its page is up (well before: it takes seconds here), and its group stays open
+  // when another is looked in
+  const soon = { timeout: 600 };
+  await expect(studio).toHaveAttribute("aria-current", "page", soon);
+  await expect(page.locator(".tools-head h2")).toHaveCount(0);
+  await side(page).locator(".hub-group-fold", { hasText: "Test & fix" }).click();
+  await expect(studio).toBeVisible(soon);
+  await expect(side(page).getByRole("button", { name: "Replay" })).toBeVisible(soon);
+  await expect(studio).toHaveAttribute("aria-current", "page", soon);
+  // and the page that comes up is that studio
+  await expect(page.locator(".tools-head h2")).toHaveText("Game Mode Studio", { timeout: 45_000 });
+});
+
 test("a single-page hub that's open (Career) takes only its row", async ({ page }) => {
   await app(page, "career");
   const c = await hub(page, "Career").boundingBox();

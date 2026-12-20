@@ -247,8 +247,20 @@ export function hubOf(key: string): HubId | null {
 export const useCurrentPage = () => {
   const section = useNav((s) => s.section);
   const t = useToolPage((s) => s.tool);
-  return pageKey(section, t);
+  // a tool asked for (the sidebar, a card, a link) is the page you're on at once, while Create's
+  // page and the tool's code still load: the Tools page takes the address (focus) only once it's
+  // up, and until then the sidebar said Overview, so on a slow load (WebKit, a busy machine) the
+  // studio you clicked wasn't marked and its group folded at the next click
+  const asked = useNav((s) => (s.section === "tools" && s.focus ? askedTool(s.focus) : null));
+  return pageKey(section, asked ?? t);
 };
+/** The tool an address opens ("studio", "doctor:de_dust2", "overview": ""), or null when it's no page of Create's. */
+function askedTool(address: string): string | null {
+  const text = address.trim().replace(/^ls-tools:/, "");
+  const tool = text.split(":")[0];
+  if (!tool || tool === "overview") return "";
+  return ALL_PAGES.some((p) => p.key === `tools:${tool}`) ? tool : null;
+}
 
 // ---- each hub's last page ---------------------------------------------------------------
 
