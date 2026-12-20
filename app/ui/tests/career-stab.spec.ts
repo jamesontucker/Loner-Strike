@@ -1,6 +1,6 @@
-// The Career stability review's UI findings (loner-strike-bench/stab/STAB-career.md): IA-1 (Needs
-// you's fund check), STAB-C4 (an earlier season whose file won't read), STAB-C5 (the earlier-seasons
-// cache across careers). Every request is faked; fixtures from the Rust side (tests/fixtures/career).
+// The Career stability review's UI findings (loner-strike-bench/stab/STAB-career.md): IA-1, Needs
+// you's fund check (STAB-C4 and C5, the earlier seasons, are in career-archive.spec.ts). Every request
+// is faked; fixtures from the Rust side (tests/fixtures/career).
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

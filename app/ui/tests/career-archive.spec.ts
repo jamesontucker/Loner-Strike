@@ -130,3 +130,26 @@ test("a new season's shoutbox keeps the last lines before it, under their season
   await shot(page, "shoutbox-new-season");
   expect(errors).toEqual([]);
 });
+
+test("STAB-C4: a season whose file won't read doesn't block the seasons before it", async ({ page }) => {
+  // (spring 2004's file is gone, a career folder copied without archive/; winter 2003's is fine)
+  const f = career();
+  const handle = f.handle;
+  f.handle = (path: string) => (path.endsWith("/archive/2004-spring") ? (f.asked.push("2004-spring"), { ok: false, error: "That season's Locker room isn't on this computer." }) : handle(path));
+  const { errors } = await open(page, { section: "career", handle: f.handle });
+  await careerTab(page, "Locker room");
+  await page.locator(".career-irc-chan").filter({ hasText: /#/ }).first().click();
+  const log = page.locator(".career-irc-log");
+  const more = log.locator(".career-irc-earlier button");
+  await expect(more).toHaveText("Show Spring 2004");
+  await more.click();
+  await expect(page.getByText("That season's Locker room isn't on this computer.")).toBeVisible();
+  // the one before it opens
+  await expect(more).toHaveText("Show Winter 2003 and before");
+  await more.click();
+  await expect(log.locator(".career-irc-season").first()).toHaveText("— Winter 2003 and before —");
+  await expect(log).toContainText("Ancient Foes");
+  await expect(more).toHaveCount(0);
+  expect(f.asked).toEqual(["2004-spring", "2003-winter"]);
+  expect(errors).toEqual([]);
+});
