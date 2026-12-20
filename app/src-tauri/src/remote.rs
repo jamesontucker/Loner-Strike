@@ -612,6 +612,10 @@ pub fn read_in(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, String> {
 /// held to that folder (SEC-H1: whatever a link on the way leads to by the time it's read)
 fn read_in_cmd(l: Option<&crate::gamelimits::Limits>, path: &str) -> Result<String, String> {
     let within = held_to(path).map_err(|_| not_read_outside(path))?;
+    // (no fence on this machine: nothing may be looked at first and read after - NOFOLLOW_READ_PY)
+    if let (None, Some(w)) = (l, within.as_deref()) {
+        return Ok(nofollow_read_sh(w, path));
+    }
     Ok(crate::gamelimits::filter_fenced(l, &read_fence_of(path), &read_in_sh(path, within.as_deref())))
 }
 
@@ -673,6 +677,103 @@ try:
 except (OSError, ValueError):
     pass
 "#;
+
+/// The reads of a machine that runs the app's commands without the fence ("as before 1.2": no
+/// systemd-run, or no sudo without a password; gamelimits::of None). There nothing holds a read to the
+/// server's folder but the read itself, so it can't look first and read after (a game that swaps a
+/// link in between would get another file read): each part of the path is opened from the one before
+/// with no link followed (O_NOFOLLOW, dir_fd), from the server's own folder down - itself reached the
+/// same way from loner-strike/ - so a link anywhere, the file itself one too, is refused by the kernel
+/// at the open, whatever is swapped in when. (A link that stays in the folder is refused too there:
+/// only with the fence is one followed.)
+///   argv[1] "one": argv[2] the server's folder, argv[3] the path below it: the file then "\nLS-READ-END",
+///           exit 44 when it isn't there, 45 with "Not read: ..." on the error output when it's refused
+///   argv[1] "cat": argv[2] the folder, argv[3] the folder below it the names are in, argv[4..] the names:
+///           for each, CAT_MARK then "Y" and the file or "N" (cat_files_sh's output)
+const NOFOLLOW_READ_PY: &str = r#"import errno, os, stat, sys
+NF = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
+class Refused(Exception):
+    pass
+def parts(p):
+    ps = [x for x in p.split("/") if x not in ("", ".")]
+    if ".." in ps:
+        raise Refused("a .. in it")
+    return ps
+def down(fd, ps):
+    for p in ps:
+        try:
+            n = os.open(p, NF | os.O_DIRECTORY, dir_fd=fd)
+        except OSError as e:
+            if e.errno == errno.ENOENT:
+                raise
+            raise Refused(p + " is a link or not a folder")
+        os.close(fd)
+        fd = n
+    return fd
+def folder(w):
+    # (the home folder's own path up to loner-strike/ as it is; from there on, no link)
+    i = w.split("/").index("loner-strike") if "loner-strike" in w.split("/") else -1
+    pre, rest = "/".join(w.split("/")[:i]) if i > 0 else "", "/".join(w.split("/")[i:]) if i >= 0 else w
+    fd = os.open(pre or ".", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+    return down(fd, parts(rest))
+def read(fd, name):
+    try:
+        f = os.open(name, NF | os.O_NONBLOCK, dir_fd=fd)
+    except OSError as e:
+        if e.errno == errno.ENOENT:
+            raise
+        raise Refused(name + " is a link")
+    try:
+        if not stat.S_ISREG(os.fstat(f).st_mode):
+            raise Refused(name + " is not a plain file")
+        out = []
+        while True:
+            b = os.read(f, 65536)
+            if not b:
+                return b"".join(out)
+            out.append(b)
+    finally:
+        os.close(f)
+def one(w, rel):
+    ps = parts(rel)
+    if not ps:
+        raise Refused("not a file")
+    fd = down(folder(w), ps[:-1])
+    try:
+        return read(fd, ps[-1])
+    finally:
+        os.close(fd)
+o = sys.stdout.buffer
+if sys.argv[1] == "one":
+    try:
+        o.write(one(sys.argv[2], sys.argv[3]) + b"\nLS-READ-END")
+        o.flush()
+    except FileNotFoundError:
+        sys.exit(44)
+    except (Refused, OSError) as e:
+        sys.stderr.write("Not read: outside this server's folder or not a plain file (%s: %s)\n" % (sys.argv[3], e))
+        sys.exit(45)
+else:
+    for name in sys.argv[4:]:
+        o.write(b"\n@@LS-FILE@@\n")
+        try:
+            b = one(sys.argv[2], (sys.argv[3] + "/" + name) if sys.argv[3] not in ("", ".") else name)
+            o.write(b"Y" + b)
+        except (Refused, OSError):
+            o.write(b"N")
+    o.flush()
+"#;
+
+/// NOFOLLOW_READ_PY's command for one file (read_in on a machine without the fence)
+fn nofollow_read_sh(within: &str, path: &str) -> String {
+    format!("cd \"$HOME\" && /usr/bin/python3 -I -S -c {} one {} {}", shell_quote(NOFOLLOW_READ_PY), shell_quote(within), shell_quote(&below(within, path)))
+}
+
+/// NOFOLLOW_READ_PY's command for cat_files (a machine without the fence)
+fn nofollow_cat_sh(within: &str, dir: &str, rels: &[&str]) -> String {
+    let names = rels.iter().map(|f| shell_quote(f)).collect::<Vec<_>>().join(" ");
+    format!("cd \"$HOME\" && /usr/bin/python3 -I -S -c {} cat {} {} {names}", shell_quote(NOFOLLOW_READ_PY), shell_quote(within), shell_quote(&below(within, dir)))
+}
 
 /// A command printing a file of a server's folder as PLAIN_READ_PY reads it (its last `tail` bytes
 /// when that isn't 0): nothing for one outside every server's folder. Runs from the home folder.
@@ -2948,6 +3049,9 @@ pub fn cat_files(r: &RemoteInfo, dir: &str, rels: &[&str]) -> Result<Vec<Option<
 /// cat_files' command, as it goes to the machine
 fn cat_files_cmd(l: Option<&crate::gamelimits::Limits>, dir: &str, rels: &[&str]) -> Result<String, String> {
     let within = servers_folder(dir).ok_or_else(|| not_read_outside(dir))?;
+    if l.is_none() {
+        return Ok(nofollow_cat_sh(&within, dir, rels));
+    }
     Ok(crate::gamelimits::command_fenced(l, &crate::gamelimits::Fence::Reads(within.clone()), &cat_files_sh(&within, dir, rels)))
 }
 
@@ -4370,7 +4474,8 @@ print("ok")
         let dir = format!("{}/cstrike", server_dir("ls-sech1"));
         let mut lines = vec![];
         let mut keep = |name: &str, f: &dyn Fn()| {
-            let sent = stand_in::commands(l.clone());
+            // ("nofence ...": the same reads on a machine that runs commands without the fence)
+            let sent = stand_in::commands(if name.starts_with("nofence ") { None } else { l.clone() });
             f();
             for (i, c) in sent.all().into_iter().enumerate() {
                 lines.push(serde_json::json!({"name": format!("{name}#{i}"), "cmd": c}).to_string());
@@ -4382,6 +4487,10 @@ print("ok")
         // (game_file on a remote game is read_file_opt of "<its folder>/<rel>": the reads above)
         keep("cat_files", &|| drop(cat_files(&r, &dir, &["server.cfg", "mapcycle.txt", "motd.txt", "out/x.cfg", "listenserver.cfg"])));
         keep("console", &|| drop(console(&r, "ls-sech1", "cstrike")));
+        for rel in ["server.cfg", "addons/amxmodx/configs/users.ini", "listenserver.cfg", "nothing.cfg", "mapcycle.txt", "motd.txt", "out/x.cfg"] {
+            keep(&format!("nofence read {rel}"), &|| drop(read_file_opt(&r, &format!("{dir}/{rel}"))));
+        }
+        keep("nofence cat_files", &|| drop(cat_files(&r, &dir, &["server.cfg", "mapcycle.txt", "motd.txt", "out/x.cfg", "listenserver.cfg"])));
         let py = lsjail_py();
         lines.push(serde_json::json!({"name": "lsjail", "sha256": format!("{:x}", Sha256::digest(py.as_bytes())), "py": py, "install": lsjail_install_sh()}).to_string());
         // (and the whole script ensure_fence sends: compare, install when it differs, compare again)
@@ -4487,7 +4596,38 @@ print("ok")
             assert_eq!(read(bad, 0), (0, String::new()), "{bad}");
         }
         assert_eq!(plain_read_sh("loner-strike/control/x/token", 0), "true", "outside every server's folder: nothing");
+        // a machine without the fence (gamelimits::of None): read_in and cat_files open each part with
+        // no link followed - the plain file read, every link refused at its open (the one inside too),
+        // and a server folder that's itself a link refused
+        let home = |cmd: String| format!("HOME='{}'; {cmd}", root.display());
+        let one = |rel: &str| run_here(&root, &home(read_in_cmd(None, &format!("{w}/cstrike/{rel}")).unwrap()), b"");
+        assert_eq!(one("server.cfg"), (0, "hostname x\nLS-READ-END".into()));
+        assert_eq!(one("none.cfg").0, 44);
+        for bad in ["mapcycle.txt", "out/lsrcon.cfg", "in.cfg", "../../b/cstrike/lsrcon.cfg"] {
+            let (code, out) = one(bad);
+            assert!(code == 45 && out.starts_with("Not read") && !out.contains("SECRET"), "{bad}: {code} {out}");
+        }
+        let (code, out) = run_here(&root, &home(cat_files_cmd(None, &format!("{w}/cstrike"), &["server.cfg", "in.cfg", "mapcycle.txt", "out/lsrcon.cfg", "none.cfg"]).unwrap()), b"");
+        assert_eq!(code, 0, "{out}");
+        assert_eq!(split_cat(&out, 5), vec![Some(b"hostname x".to_vec()), None, None, None, None], "{out}");
+        std::fs::rename(&server, root.join("loner-strike/servers/t.real")).unwrap();
+        link(&root.join("loner-strike/servers/b"), &server);
+        let (code, out) = one("lsrcon.cfg");
+        assert!(code == 45 && !out.contains("SECRET"), "the server's folder a link: {code} {out}");
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A machine without the fence is sent no sudo, systemd-run or lsjail for a read, and its reads
+    /// are NOFOLLOW_READ_PY (no look first, read after)
+    #[test]
+    fn reads_without_the_fence_never_look_then_read() {
+        let p = "loner-strike/servers/x/cstrike/mapcycle.txt";
+        for c in [read_in_cmd(None, p).unwrap(), cat_files_cmd(None, "loner-strike/servers/x/cstrike", &["a.cfg", "b.cfg"]).unwrap()] {
+            assert!(c.contains("O_NOFOLLOW") && c.contains("dir_fd") && !c.contains("realpath") && !c.contains("sudo") && !c.contains("lsjail"), "{c}");
+        }
+        // with the fence, as before (lsjail --reads)
+        let l = crate::gamelimits::test_limits("cs", "/home/cs").unwrap();
+        assert!(read_in_cmd(Some(&l), p).unwrap().contains("--reads"));
     }
 
     /// Removing in a server's folder: what's there goes (a file that's a link: the link), what isn't

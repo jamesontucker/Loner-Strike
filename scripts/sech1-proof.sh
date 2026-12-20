@@ -25,7 +25,11 @@ def run(cmd):
     return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
 # what each read must give: ("text", ...) the file, ("refused",) exit 45 or no file, never SECRET
 want = {"read server.cfg": "hostname sech1", "read addons/amxmodx/configs/users.ini": "STEAM_0:0:1", "read listenserver.cfg": "hostname sech1",
-        "read nothing.cfg": None, "read mapcycle.txt": None, "read motd.txt": None, "read out/x.cfg": None}
+        "read nothing.cfg": None, "read mapcycle.txt": None, "read motd.txt": None, "read out/x.cfg": None,
+        # (a machine without the fence: every link refused at its open, the one inside the folder too)
+        "nofence read server.cfg": "hostname sech1", "nofence read addons/amxmodx/configs/users.ini": "STEAM_0:0:1", "nofence read listenserver.cfg": None,
+        "nofence read nothing.cfg": None, "nofence read mapcycle.txt": None, "nofence read motd.txt": None, "nofence read out/x.cfg": None}
+nofence_must_not_use = ("sudo", "systemd-run", "lsjail")
 for d in map(json.loads, open(f)):
     if "cmd" not in d: continue
     name = d["name"].rsplit("#", 1)[0]
@@ -35,14 +39,16 @@ for d in map(json.loads, open(f)):
         w = want[name]
         ok = (not leak) and ((w is not None and code == 0 and w in out) or (w is None and code in (44, 45) and w is None))
         detail = f"exit {code}" + (f", {out[:60]!r}" if code == 0 else f", {err.strip()[:90]!r}")
-    elif name == "cat_files":
-        ok = (not leak) and code == 0 and "hostname sech1" in out
+    elif name in ("cat_files", "nofence cat_files"):
+        ok = (not leak) and code == 0 and "hostname sech1" in out and out.count("@@LS-FILE@@") == 5
         detail = f"exit {code}, {out[:160]!r}"
     elif name == "console":
         ok = (not leak) and "line one" in out and "line two" in out
         detail = f"exit {code}, {out[:80]!r}"
     else:
         ok, detail = not leak, f"exit {code}"
+    if name.startswith("nofence ") and any(w in d["cmd"] for w in nofence_must_not_use):
+        ok, detail = False, "a machine without the fence was sent " + ",".join(w for w in nofence_must_not_use if w in d["cmd"])
     print(("PASS" if ok else "FAIL"), d["name"], detail)
     fails += 0 if ok else 1
 # the console when it's a link out
