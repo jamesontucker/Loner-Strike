@@ -66,7 +66,9 @@ export function useEarlier(view: View) {
       setBusy(false);
     }
   };
-  return { older, next, load, busy };
+  /** that season read in (or known missing): Past seasons' link stops reading there */
+  const has = (key: string) => read.has(at(me, key)) || missing.has(at(me, key));
+  return { older, next, load, busy, has };
 }
 
 /** The button at the top of a log: the season before the ones shown */

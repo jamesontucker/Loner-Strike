@@ -3723,7 +3723,33 @@
         },
         "key": "leaving"
       }
-    ]
+    ],
+    "risk": {
+      "money": {
+        "unpaid": 3,
+        "limit": 5,
+        "now": true,
+        "billsDue": true,
+        "bills": 10,
+        "fund": -12
+      },
+      "roster": {
+        "out": 1,
+        "limit": 3,
+        "names": [
+          "Leek"
+        ],
+        "slipping": []
+      },
+      "table": {
+        "open": true,
+        "before": false,
+        "place": 1,
+        "clans": 8,
+        "zone": 1,
+        "played": 0
+      }
+    }
   },
   "crests": [],
   "era": {

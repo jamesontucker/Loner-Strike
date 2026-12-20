@@ -1,4 +1,5 @@
 // Career's page parts (the tabs' sections), used by Career.tsx and the tab files.
+import { JoinWays } from "./more/JoinWays";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
@@ -15,7 +16,7 @@ import { Portrait } from "./models";
 import "./rooms.css";
 
 
-export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "m-news" | MoreTab;
+export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "past" | "m-news" | MoreTab;
 
 export type StartWith = NewClan | { roster: string } | { takeover: string; /** the region whose Open it's in (regions.rs; none: North America) */ region?: string };
 export type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
@@ -243,6 +244,8 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
     }, what === "night" ? t("tryouts.settingUp") : t("night.saving"));
   return (
     <div className="stack career-tryouts">
+      {/* (Recruit with Tryouts open, once the clan has its five: the other ways too; UX-d P4) */}
+      {info.ready && <JoinWays view={view} openTab={openTab} here="tryouts" />}
       <section>
         <SectionHead title={t("tryouts.title")} note={t(coach ? "tryouts.noteCoach" : "tryouts.note", { tag: info.tag })} />
         <p className={`panel ${info.ready ? "" : "career-warn"}`}>

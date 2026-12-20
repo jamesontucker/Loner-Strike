@@ -22,6 +22,7 @@ import ResultPage from "./ResultPage";
 import WhyLost from "./WhyLost";
 import Team from "./Team";
 import LineupStep from "./LineupStep";
+import PastSeasons from "./PastSeasons";
 import LeagueTab from "./LeagueTab";
 import PracticeTab from "./PracticeTab";
 import Scouting from "./Scouting";
@@ -44,7 +45,7 @@ import { divName } from "./league/names";
 /** the career's menu (careerux): one list in the app's sidebar, Home first (the old Week) */
 export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan", "settings"];
 /** pages reached from the menu's items or from a page (Practice and Scouting: Get ready's steps) */
-const PAGES: Tab[] = ["result", "lineup", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
+const PAGES: Tab[] = ["result", "lineup", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "past", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
 
 /** A career file to the app (Import a career): its bytes as they are, a career file with its
  *  recordings and pictures (K-27) or one from before. The reply's status is read first: a file past
@@ -420,6 +421,7 @@ export default function Career() {
         </div>
       )}
       {shown === "help" && <Help view={view} openTab={setTab} />}
+      {shown === "past" && <PastSeasons view={view} setView={setOpenView} openTab={setTab} />}
       {shown === "fund" && view.money && (
         <div className="wk-page career-fund-page">
           <Fund view={view} setView={setOpenView} intro={t("menu.fundSub")} />

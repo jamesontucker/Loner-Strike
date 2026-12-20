@@ -203,7 +203,7 @@ test("More menus: what the old career menu did, for each career", async ({ page 
   // a Hardcore career: easing it, the transfer instead of an export
   const ns = page.locator(".rooms-car").filter({ hasText: "Night Shift" });
   await ns.getByRole("button", { name: "More for Night Shift" }).click();
-  await expect(page.getByRole("menuitem", { name: "Export this career" })).toHaveCount(0);
+  await expect(page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Move to another computer…" })).toBeVisible();
   // (consequences and pace are in the career's own Settings: More has "Settings…", not copies of them)
   await expect(page.getByRole("menuitem", { name: "Switch to your own pace" })).toHaveCount(0);
@@ -214,8 +214,8 @@ test("More menus: what the old career menu did, for each career", async ({ page 
   await page.keyboard.press("Escape");
   // the current career's: export and delete
   await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
-  await expect(page.getByRole("menuitem", { name: "Export this career" })).toBeVisible();
-  await expect(page.getByRole("menuitem", { name: "Export your clan as a roster" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Save the roster only (.lsroster)" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete it" }).click();
   await expect.poll(() => c.posts.length).toBe(1);

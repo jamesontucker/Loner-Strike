@@ -56,9 +56,9 @@ test("K-27: Export says the career file's size first, then saves it with everyth
     return undefined;
   });
   await more(page, v.career.clan.name);
-  await page.getByRole("menuitem", { name: "Export this career" }).click();
+  await page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" }).click();
   const ask = page.getByRole("alertdialog");
-  await expect(ask).toContainText("with its recordings, scrapbook pictures and your clan site's banner and music");
+  await expect(ask).toContainText("Goes with it: the career and its past seasons, people's photos, its recordings, the Scoreboards pictures and your clan site's banner and music.");
   await expect(ask).toContainText("about 245 MB: 23 recordings (230 MB), pictures 9 MB, the site 4 MB");
   await shot(page, "career-r5b-export-ask");
   await ask.getByRole("button", { name: "Save the career" }).click();
@@ -72,7 +72,7 @@ test("K-27: a career too big for one file says so before anything is made", asyn
   const v = fixture("fresh");
   const { posts } = await visit(page, v, "week", (path) => (path.endsWith("/export/size") ? { ...SIZE, total: 25 << 30, fits: false } : undefined));
   await more(page, v.career.clan.name);
-  await page.getByRole("menuitem", { name: "Export this career" }).click();
+  await page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" }).click();
   await expect(page.getByText("more than one career file holds (24 GB)")).toBeVisible();
   expect(posts).toEqual([]);
 });
@@ -91,7 +91,7 @@ test("K-27: on a phone the career file downloads in parts, joined into one file"
   const url = new URL(page.url());
   await page.goto(`${url.protocol}//phone.localhost:${url.port}/`);
   await more(page, v.career.clan.name);
-  await page.getByRole("menuitem", { name: "Export this career" }).click();
+  await page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" }).click();
   const download = page.waitForEvent("download");
   await page.getByRole("alertdialog").getByRole("button", { name: "Save the career" }).click();
   const got = await download;
@@ -139,7 +139,7 @@ test("K-27: the Hardcore transfer asks with the file's size, and everything goes
   await more(page, v.career.clan.name);
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
   const ask = page.getByRole("alertdialog");
-  await expect(ask).toContainText("Everything goes with it: its recordings, scrapbook pictures and your clan site's banner and music.");
+  await expect(ask).toContainText("Goes with it: the career and its past seasons, people's photos, its recordings, the Scoreboards pictures and your clan site's banner and music.");
   await expect(ask).toContainText("about 245 MB");
   await expect(ask).not.toContainText("don't go with it");
   expect(posts).toEqual([]);

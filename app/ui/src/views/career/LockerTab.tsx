@@ -20,6 +20,7 @@ import { picked } from "./weekKit";
 import { divName } from "./league/names";
 import { LooksButton } from "./looksKit";
 import { EarlierButton, seasonName, useEarlier, withEarlier } from "./earlier";
+import { LOCKER_SEASON } from "./PastSeasons";
 
 export default function LockerTab({ view, setView, openTab }: TabProps) {
   // (the Career additions' way in here is a channel: #pickup opens its page, when PUGs are on)
@@ -208,6 +209,36 @@ function Locker({ view, c, setView, talk, pickup, locker }: { view: View; c: Car
     above.current = log.current ? log.current.scrollHeight - log.current.scrollTop : 0;
     await earlier.load();
   } };
+  // (League › Past seasons' "Its Locker room": read back to that season, a season at a time as the
+  // button does, then show where it starts; UX-d P6)
+  const [goSeason, setGoSeason] = useState(() => {
+    try {
+      return sessionStorage.getItem(LOCKER_SEASON) ?? "";
+    } catch {
+      return "";
+    }
+  });
+  const goLoading = useRef(false);
+  useEffect(() => {
+    if (!goSeason || earlier.busy || goLoading.current) return;
+    if (!earlier.has(goSeason) && earlier.next) {
+      goLoading.current = true;
+      void earlier.load().finally(() => (goLoading.current = false));
+      return;
+    }
+    try {
+      sessionStorage.removeItem(LOCKER_SEASON);
+    } catch {
+      /* private window */
+    }
+    const entry = (view.archive ?? []).find((a) => a.key === goSeason);
+    setGoSeason("");
+    if (!entry) return;
+    // (the clan's channel: where a season's lines are)
+    setChan("#clan");
+    const name = seasonName(t, entry);
+    requestAnimationFrame(() => requestAnimationFrame(() => [...document.querySelectorAll(".career-irc-season")].find((e) => e.textContent?.includes(name))?.scrollIntoView({ block: "start" })));
+  }, [goSeason, earlier.busy, earlier.older.length]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="career-irc">
       <nav className="career-irc-chans" aria-label={t("locker.network")}>

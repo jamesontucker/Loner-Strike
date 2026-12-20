@@ -5,7 +5,7 @@ import { fmtDate, useT } from "../../i18n";
 import { useConfirm } from "../../ui";
 import type { Tab } from "./parts";
 import type { TabProps } from "./tabProps";
-import { oldWaiting, type Night, type View } from "./types";
+import { oldWaiting, type Night, type Risk, type View } from "./types";
 import { featureOn } from "./more/Links";
 import { nextReal } from "./more/leagueKit";
 import { isMore, openMore } from "./more/pages";
@@ -336,7 +336,10 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
   const away = (view.more?.life?.away ?? []).filter((a) => a.now);
   if (away.length && featureOn(view, "life")) rows.push({ key: "away", text: t("home.needsAway", { count: away.length, names: away.map((a) => name(a.id)).join(", ") }), why: t("home.needsAwayWhy"), go: t("home.awayGo"), act: () => openMore(openTab as never, "m-life") });
   // (Hardcore: what could end the clan, first, each with where to act on it; S-06)
-  if (view.consequences?.level === "hardcore") {
+  // (UX-d P3: the three ways to die as meters, one block first; the warnings' paragraphs only for a
+  // view without them)
+  const risk = view.consequences?.level === "hardcore" ? view.consequences.risk : null;
+  if (view.consequences?.level === "hardcore" && !risk) {
     const hard = (view.consequences.warnings ?? []).filter((w) => HARD_GO[w.key]).map((w) => ({
       key: `hc-${w.key}`,
       tag: t("home.hardTag"),
@@ -347,6 +350,8 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
     }));
     rows.unshift(...hard);
   }
+  const danger = risk ? riskDanger(risk) : false;
+  if (risk && danger) rows.unshift({ key: "hc-fate", urgent: true, text: "", go: "", act: () => undefined });
   const tired = (view.more?.rest?.players ?? []).filter((p) => p.word === "tired" || p.word === "worn");
   if (tired.length && featureOn(view, "burnout")) {
     const names = tired.map((p) => name(p.id));
@@ -363,7 +368,7 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
   // (the fund can't pay the server and Vent: you lose them that week; K-15)
   const money = fundWeek(view);
   // (Hardcore's own fund warning says it already: one row, not two)
-  if (money.short && !rows.some((r) => r.key === "hc-broke" || r.key === "hc-billsDue")) rows.push({ key: "fund", urgent: true, text: t("home.needsFund"), why: t("home.needsFundWhy", { fund: c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`, out: money.cost }), go: t("home.fundGo"), act: () => openTab("fund") });
+  if (money.short && !risk && !rows.some((r) => r.key === "hc-broke" || r.key === "hc-billsDue")) rows.push({ key: "fund", urgent: true, text: t("home.needsFund"), why: t("home.needsFundWhy", { fund: c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`, out: money.cost }), go: t("home.fundGo"), act: () => openTab("fund") });
   return (
     <section className="hm-needs wk-box" aria-label={t("home.needs")} data-needs={rows.length}>
       <h2>
@@ -372,7 +377,7 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
       </h2>
       {rows.length ? (
         <ul>
-          {rows.map((r) => (
+          {rows.map((r) => r.key === "hc-fate" && risk ? <HardcoreFate key="fate" risk={risk} openTab={openTab} /> : (
             <li key={r.key} className={r.urgent ? "urgent" : undefined} data-need={r.key}>
               <span className="hm-needs-txt">
                 <b>{r.tag && <em className="hm-tag">{r.tag}</em>}{r.text}</b>
@@ -385,7 +390,60 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
       ) : (
         <p className="wk-dim wk-sm">{t("home.needsNone")}</p>
       )}
+      {risk && !danger && <ul className="hm-fate-quiet"><HardcoreFate risk={risk} openTab={openTab} /></ul>}
     </section>
+  );
+}
+
+/** Hardcore: any of the three ways to die closer than nothing (a meter not empty, next week's bills) */
+const riskDanger = (r: Risk) => r.money.unpaid > 0 || r.money.billsDue || r.roster.out > 0 || r.roster.slipping.length > 0 || r.table.before || lastInOpen(r);
+const lastInOpen = (r: Risk) => r.table.open && r.table.place > 0 && r.table.played > 0 && r.table.place + r.table.zone > r.table.clans;
+
+/** Hardcore's three ways to die (consequences.rs risk and death), each with a meter of how close it
+ *  is, one plain line, and the warnings' button to act on it while it's in danger (UX-d P3) */
+function HardcoreFate({ risk: r, openTab }: { risk: Risk; openTab: TabProps["openTab"] }) {
+  const { t } = useT("career");
+  const lastNow = lastInOpen(r);
+  const rows = [
+    {
+      id: "money", now: Math.min(r.money.unpaid, r.money.limit), of: r.money.limit, bad: r.money.unpaid > 0 || r.money.billsDue,
+      line: r.money.unpaid > 0 ? t("home.fate.moneyLine", { unpaid: r.money.unpaid, limit: r.money.limit }) : t("home.fate.moneySafe"),
+      more: r.money.billsDue ? t("home.fate.moneyBills", { bills: r.money.bills, fund: r.money.fund < 0 ? `-$${-r.money.fund}` : `$${r.money.fund}` }) : r.money.unpaid > 0 ? t(r.money.now ? "home.fate.moneyNow" : "home.fate.moneyPaid", { limit: r.money.limit }) : "",
+      tab: "fund" as const,
+    },
+    {
+      id: "roster", now: Math.min(r.roster.out, r.roster.limit), of: r.roster.limit, bad: r.roster.out > 0 || r.roster.slipping.length > 0,
+      line: r.roster.out > 0 ? t("home.fate.rosterLine", { count: r.roster.out, out: r.roster.out, limit: r.roster.limit, names: r.roster.names.join(", ") }) : t("home.fate.rosterSafe"),
+      more: r.roster.slipping.length ? t("home.fate.rosterSlipping", { names: r.roster.slipping.join(", ") }) : r.roster.out > 0 ? t("home.fate.rosterRule", { limit: r.roster.limit }) : "",
+      tab: "team" as const,
+    },
+    {
+      id: "table", now: (r.table.before ? 1 : 0) + (lastNow ? 1 : 0), of: 2, bad: r.table.before || lastNow,
+      line: !r.table.open ? t("home.fate.tableUp") : r.table.before ? (r.table.place > 0 && r.table.played > 0 ? t("home.fate.tableBefore", { place: r.table.place, clans: r.table.clans }) : t("home.fate.tableBeforeNoPlace")) : r.table.place > 0 && r.table.played > 0 ? t("home.fate.tableNow", { place: r.table.place, clans: r.table.clans }) : t("home.fate.tableRule"),
+      more: !r.table.open ? "" : r.table.before ? t("home.fate.tableBeforeMore") : r.table.place > 0 && r.table.played > 0 ? t("home.fate.tableRule") : "",
+      tab: "league" as const,
+    },
+  ];
+  return (
+    <li className={`hm-fate${riskDanger(r) ? " urgent" : ""}`} data-need="hardcore">
+      <div className="hm-fate-head"><em className="hm-tag">{t("home.hardTag")}</em><b>{t("home.fate.title")}</b></div>
+      <ul className="hm-fate-rows">
+        {rows.map((x) => (
+          <li key={x.id} className={x.bad ? "bad" : "ok"} data-fate={x.id}>
+            <span className="hm-fate-top">
+              <span className="hm-fate-name">{t(`home.fate.${x.id}`)}</span>
+              {(x.id !== "table" || r.table.open) && (
+                <span className="hm-fate-meter" role="meter" aria-label={t(`home.fate.${x.id}`)} aria-valuemin={0} aria-valuemax={x.of} aria-valuenow={x.now} aria-valuetext={x.line}>
+                  {Array.from({ length: x.of }, (_, i) => <i key={i} className={i < x.now ? "on" : ""} />)}
+                </span>
+              )}
+            </span>
+            <span className="hm-fate-txt"><b>{x.line}</b>{x.more && <small>{x.more}</small>}</span>
+            {x.bad && <button type="button" className="wk-btn wk-small" onClick={() => openTab(x.tab)}>{t(`home.hardGo.${x.tab}`)}</button>}
+          </li>
+        ))}
+      </ul>
+    </li>
   );
 }
 

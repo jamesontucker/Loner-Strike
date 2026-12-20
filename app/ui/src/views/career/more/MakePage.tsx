@@ -13,6 +13,7 @@ import type { TabProps } from "../tabProps";
 import { FLAGS } from "./flags";
 import { Hdr, P } from "./peopleKit";
 import { divName } from "../league/names";
+import { JoinWays } from "./JoinWays";
 
 const MIN = 20;
 const MAX = 95;
@@ -20,7 +21,7 @@ const GUNS = ["ak47", "m4a1", "awp", "mp5", "galil", "famas", "deagle"];
 const STYLES: [string, number][] = [["calm", 25], ["balanced", 50], ["aggressive", 80]];
 const styleOf = (a: number) => (a < 38 ? "calm" : a < 65 ? "balanced" : "aggressive");
 
-export default function MakePage({ view, setView }: TabProps) {
+export default function MakePage({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -59,6 +60,8 @@ export default function MakePage({ view, setView }: TabProps) {
   const at = (v: number) => `${Math.max(0, Math.min(100, (v / scale) * 100))}%`;
   return (
     <div className="mp mp-make" data-more="MakePage">
+      {/* (Recruit, while Tryouts are closed: how a player joins, before the editor; UX-d P4) */}
+      {!view.tryouts && <JoinWays view={view} openTab={openTab} here="make" />}
       <Hdr title={t(P("make.title"))} sub={t(P(custom ? "make.subCustom" : "make.sub"))}>
         <FilePick label={t(P("make.import"))} accept=".lsplayer,.lsroster,.json" disabled={busy(key)} onText={(text) => bring(text)} />
         <button type="button" className="btn" disabled={!ok} onClick={() => saveFile(fileName(), file())}>{t(P("make.save"))}</button>

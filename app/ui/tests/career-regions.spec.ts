@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot as picture, careerNav, newCareerStep } from "./app-fakes";
+import { open, shot as picture, careerNav, careerTab, newCareerStep } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -307,6 +307,8 @@ test("league: the World Finals without you, and the world's history", async ({ p
   await expect(lan).toContainText("Played without you, a group day a league week.");
   await expect(lan.locator(".career-veto")).toHaveCount(0);
   await expect(lan.locator("table")).toHaveCount(2);
+  // (the world's history: League › Past seasons; UX-d P6)
+  await careerTab(page, "past seasons");
   const hist = page.locator("[data-world-history]");
   await expect(hist).toHaveAttribute("data-world-history", "2");
   await expect(hist.locator("li")).toHaveCount(2);

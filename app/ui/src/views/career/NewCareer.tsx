@@ -509,9 +509,20 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                   <FilePick label={t("first.roster")} accept=".lsroster,.json" disabled={busy} onText={setRoster} />
                   {roster && <span className="rooms-ok rooms-small">✓ {t("rooms.newc.rosterPicked")}</span>}
                 </div>
-                <p className="rooms-small rooms-dim">{t("first.orImport")}</p>
-                <div className="rooms-row"><FilePick label={t("first.import")} accept=".lscareer,.json" disabled={busy} onFile={importCareer} /></div>
-                <MakePlayer />
+                {/* (one job here, a roster as your starting clan; UX-d P5: a career file goes on from
+                    the Careers page's Import, and the player editor makes a file for someone else) */}
+                <p className="rooms-small rooms-dim nc-file-aside" data-career-import-aside>
+                  {t("rooms.newc.fileCareerAside")}{" "}
+                  {cancel ? (
+                    <button type="button" className="link inline" onClick={cancel}>{t("rooms.newc.fileCareerBack")}</button>
+                  ) : (
+                    <FilePick label={t("first.import")} accept=".lscareer,.json" disabled={busy} onFile={importCareer} />
+                  )}
+                </p>
+                <details className="rooms-small nc-make-fold" data-make-fold>
+                  <summary>{t("rooms.newc.makeFold")}</summary>
+                  <MakePlayer />
+                </details>
               </div>
             )}
           </Sec>

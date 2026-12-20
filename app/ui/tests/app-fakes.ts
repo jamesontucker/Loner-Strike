@@ -160,7 +160,7 @@ export async function shot(page: Page, name: string) {
  *  sidebar; a page inside Get ready or under a menu item (Practice, Scouting, Tryouts, Lineup...) is
  *  opened through the page's own history, the same path Back and Forward take. */
 const CAREER_MENU: Record<string, string> = { week: "Home", "this week": "Home", home: "Home", "locker room": "Locker room", team: "Team", league: "League", browser: "Web", web: "Web", clan: "Clan", settings: "Career settings", "career settings": "Career settings", help: "Help" };
-const CAREER_PAGE: Record<string, string> = { practice: "practice", scouting: "scouting", tryouts: "tryouts", lineup: "lineup", "match night": "night", result: "result" };
+const CAREER_PAGE: Record<string, string> = { practice: "practice", scouting: "scouting", tryouts: "tryouts", lineup: "lineup", "match night": "night", result: "result", "past seasons": "past" };
 export async function careerTab(page: Page, name: string) {
   const k = name.toLowerCase();
   if (CAREER_MENU[k]) return page.locator(".career-menu .career-menu-item").filter({ hasText: new RegExp(`^\\s*${CAREER_MENU[k]}\\s*\\d*\\s*$`) }).first().click();

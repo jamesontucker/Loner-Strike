@@ -460,8 +460,8 @@ pub fn warnings(c: &Career) -> Vec<Value> {
             out.push(json!({"key": "broke", "args": {"count": unpaid, "weeks": fate(c)["broke"], "fund": fund, "limit": hard().broke_weeks, "now": now}}));
         }
         // (the bills come first on Hardcore: a fund under them misses them next match week)
-        let bills: i32 = [("server", super::money::SERVER), ("vent", super::money::VENT)].iter().filter(|(w, _)| super::money::wants(c, w)).map(|(_, v)| super::length::per_week(c, *v)).sum();
-        if bills_first(c) && bills > 0 && c.fund < bills && c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
+        let bills = week_bills(c);
+        if bills_due(c) {
             let fund = if c.fund < 0 { format!("-${}", -c.fund) } else { format!("${}", c.fund) };
             out.push(json!({"key": "billsDue", "args": {"fund": fund, "bills": bills}}));
         }
@@ -482,6 +482,38 @@ pub fn warnings(c: &Career) -> Vec<Value> {
         out.push(json!({"key": "leaving", "args": {"names": leaving.join(", "), "count": leaving.len()}}));
     }
     out
+}
+
+/// The server and Vent you keep, a match week
+fn week_bills(c: &Career) -> i32 {
+    [("server", super::money::SERVER), ("vent", super::money::VENT)].iter().filter(|(w, _)| super::money::wants(c, w)).map(|(_, v)| super::length::per_week(c, *v)).sum()
+}
+
+/// Hardcore: next match week's bills are more than the fund has (they're paid first), mid-season
+fn bills_due(c: &Career) -> bool {
+    let bills = week_bills(c);
+    bills_first(c) && bills > 0 && c.fund < bills && c.league.as_ref().is_some_and(|s| s.ended.is_empty())
+}
+
+/// Hardcore's three ways to die, each with how close it is now, for Home's meters (UX-d P3; the same
+/// rules as `death`): the money (this season's unpaid match weeks of `broke_weeks`, whether the last
+/// one went unpaid, next week's bills), the roster (starters who want out of `WALKOUT`, and who's one
+/// bad week from it), the table (the bottom of Open last season, and the place now). Null unless a
+/// living Hardcore clan.
+pub fn risk(c: &Career) -> Value {
+    if !hardcore(c) || dead(c).is_some() {
+        return Value::Null;
+    }
+    let h = hard();
+    let leaving = super::people::wants_out(c);
+    let out: Vec<String> = leaving.iter().filter_map(|id| c.player(id)).filter(|p| !p.bench).map(|p| p.name.clone()).collect();
+    let (place, clans) = place(c);
+    let played = c.league.as_ref().map(|s| s.fixtures.iter().filter(|f| f.score.is_some() && (f.a == c.clan.id || f.b == c.clan.id)).count()).unwrap_or(0);
+    json!({
+        "money": {"unpaid": unpaid_weeks(c), "limit": h.broke_weeks, "now": fate(c)["broke"].as_u64().unwrap_or(0) > 0, "billsDue": bills_due(c), "bills": week_bills(c), "fund": c.fund},
+        "roster": {"out": out.len(), "limit": WALKOUT, "names": out, "slipping": slipping(c)},
+        "table": {"open": division(c) == "open", "before": bottom_of_open_before(c), "place": place, "clans": clans, "zone": h.drop_zone, "played": played},
+    })
 }
 
 /// New warnings into #clan (each once a season)
@@ -658,6 +690,7 @@ pub fn view(folder: &Path, c: &Career) -> Value {
         "levels": LEVELS,
         "badgeLost": badge_lost(c),
         "warnings": warnings(c),
+        "risk": risk(c),
         "dead": dead(c),
         "fell": fate(c).get("fell").cloned(),
         "moved": c.extra.get("moved").cloned(),
@@ -970,6 +1003,32 @@ mod tests {
         let mut s = career("standard");
         s.fund = 0;
         assert!(!warnings(&s).iter().any(|w| w["key"] == "billsDue"), "Standard: the chip-ins pay them, no warning");
+    }
+
+    #[test]
+    fn risk_says_how_close_each_way_to_die_is() {
+        // (UX-d P3: Home's meters read these, the same rules as `death`)
+        let mut c = career("hardcore");
+        let r = risk(&c);
+        assert_eq!((r["money"]["unpaid"].as_u64(), r["money"]["limit"].as_u64()), (Some(0), Some(hard().broke_weeks)));
+        assert_eq!((r["roster"]["out"].as_u64(), r["roster"]["limit"].as_u64()), (Some(0), Some(WALKOUT as u64)));
+        assert_eq!((r["table"]["open"].as_bool(), r["table"]["before"].as_bool()), (Some(true), Some(false)));
+        after_week(&mut c, true);
+        after_week(&mut c, true);
+        c.fund = 3;
+        let r = risk(&c);
+        assert_eq!((r["money"]["unpaid"].as_u64(), r["money"]["now"].as_bool(), r["money"]["billsDue"].as_bool()), (Some(2), Some(true), Some(true)));
+        // a starter who wants out counts; a bench one doesn't
+        let me = c.clan.id.clone();
+        let starter = c.players.iter().find(|p| p.clan == me && !p.bench).map(|p| p.id.clone()).unwrap();
+        let bench = c.players.iter().find(|p| p.clan == me && p.bench).map(|p| p.id.clone()).expect("the story clan has a bench");
+        for p in c.players.iter_mut().filter(|p| p.id == starter || p.id == bench) {
+            p.feel = -5;
+        }
+        let r = risk(&c);
+        assert_eq!(r["roster"]["out"].as_u64(), Some(1), "starters only");
+        // Standard: nothing
+        assert!(risk(&career("standard")).is_null());
     }
 
     #[test]

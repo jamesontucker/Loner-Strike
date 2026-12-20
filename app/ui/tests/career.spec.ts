@@ -379,9 +379,13 @@ test("the end of a season: how it ended, up the ladder, the next season", async 
   await page.getByRole("button", { name: "Start next season" }).click();
   expect(c.posts.some(([p]) => p.endsWith("/next-season"))).toBe(true);
   await expect(page.locator(".career-menu-line")).toContainText("Summer 2004 · week 1");
+  await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
+  // (the season before: League's line, then League › Past seasons; UX-d P6)
+  await expect(page.locator("[data-past-line]")).toContainText("finished 1 of 8");
+  await careerTab(page, "past seasons");
   await expect(page.locator(".career-history li")).toHaveCount(1);
   await expect(page.locator(".career-history li").first()).toContainText("finished 1 of 8");
-  await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
+  await tab(page, "League").click();
   await shot(page, "next-season");
   expect(await noSideScroll(page)).toBe(true);
 });
@@ -570,11 +574,11 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   const c = career(VIEWS(), "hardcore-warn");
   await open(page, { section: "career", handle: c.handle });
   await expect(page.locator(".career-badge")).toHaveText(/^Hardcore/);
-  // (S-06: Hardcore's warnings are in Needs you, each with where to act on it)
+  // (S-06, UX-d P3: Hardcore's three ways to die are in Needs you as meters, each with where to act on it)
   const warn = page.locator(".hm-needs");
-  await expect(warn).toContainText("The fund can't pay its bills.");
-  await expect(warn).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 5 unpaid weeks in one season, still broke when it ends, and the clan is done.");
-  await expect(warn).toContainText("Someone wants out.");
+  await expect(warn.locator("[data-fate=money]")).toContainText("3 of 5 match weeks unpaid this season");
+  await expect(warn.locator("[data-fate=money]")).toContainText("Next week's $10 can't be paid from -$12");
+  await expect(warn.locator("[data-fate=roster]")).toContainText("1 of 3 starters wants out (Leek)");
   await expect(warn.getByRole("button", { name: "Open the fund" })).toBeVisible();
   await expect(warn.getByRole("button", { name: "See the team" })).toBeVisible();
   await expect(page.locator(".career-warnings")).toHaveCount(0);
@@ -583,7 +587,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await shot(page, "fate-hardcore");
   await page.locator(".career-menu-all").click();
   await page.getByRole("button", { name: "More for Basement Heroes" }).click();
-  await expect(page.getByRole("menuitem", { name: "Export this career" })).toHaveCount(0);
+  await expect(page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Settings…" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("the career stops on this computer");
@@ -607,19 +611,22 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
 
 test("S-06: Hardcore's danger in Needs you, on the Fund page, and Standard's Week as it was", async ({ page }) => {
   const views = VIEWS();
-  const v = structuredClone(views["hardcore-warn"]) as { consequences: { warnings: { key: string; args: Record<string, unknown> }[] } };
+  const v = structuredClone(views["hardcore-warn"]) as { consequences: { warnings: { key: string; args: Record<string, unknown> }[]; risk: { roster: { slipping: string[] }; table: { before: boolean; place: number; played: number } } } };
   v.consequences.warnings.push({ key: "billsDue", args: { fund: "-$12", bills: 10 } }, { key: "slipping", args: { names: "Celery, Nap", count: 2 } }, { key: "relegation", args: { place: 7, clans: 8, count: 1 } });
+  Object.assign(v.consequences.risk.roster, { slipping: ["Celery", "Nap"] });
+  Object.assign(v.consequences.risk.table, { before: true, place: 7, played: 3 });
   views["hardcore-warn"] = v;
   const c = career(views, "hardcore-warn");
   await open(page, { section: "career", handle: c.handle });
   const needs = page.locator(".hm-needs");
-  await expect(needs).toContainText("Morale is cracking. Celery, Nap are one bad week from wanting out.");
-  await expect(needs).toContainText("One more season at the bottom and the league drops you. Last in Open last season, and 7 of 8 now. Finish last again and the admins drop the clan.");
+  await expect(needs.locator("[data-fate=roster]")).toContainText("Celery, Nap: one bad week from wanting out.");
+  await expect(needs.locator("[data-fate=table]")).toContainText("Last in Open last season; 7 of 8 now");
+  await expect(needs.locator("[data-fate=table]")).toContainText("Last again and the league drops the clan.");
   await expect(needs.locator("li").first()).toContainText("Hardcore");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "hardcore-needs");
-  // the Fund: the unpaid weeks counted, and the ways out
-  await expect(needs.getByRole("button", { name: "Open the fund" })).toHaveCount(2);
+  // the Fund: the unpaid weeks counted, and the ways out (one fund line in Needs you, its one button)
+  await expect(needs.getByRole("button", { name: "Open the fund" })).toHaveCount(1);
   await needs.getByRole("button", { name: "Open the fund" }).first().click();
   const fund = page.locator(".career-fund-broke");
   await expect(fund).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 5 unpaid weeks in one season, still broke when it ends, and the clan is done.");
