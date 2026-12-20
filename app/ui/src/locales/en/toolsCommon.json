@@ -710,5 +710,15 @@
     "fromCommunity": "It came from Community: Remix it to make your own copy, then publish that.",
     "placedOnMap": "It's placed on a map: publish the map, or Duplicate it into a type of your own.",
     "savesFirst": "Saves first."
+  },
+  "zp": {
+    "classZombie": "In {{modes}} it's a zombie class: players pick it in ZP's zombie class menu (say /zpmenu) and play it once they're infected.",
+    "classHuman5": "In {{modes}} humans pick it in ZP's human class menu (say /zpmenu).",
+    "classHuman4": "In {{modes}} humans pick it from the /class menu; ZP picks the zombies' classes.",
+    "weapon": "In {{modes}} it's a ZP extra item: humans buy it with ammo packs (say /zpmenu, then Extra items).",
+    "startingClass": "Starting the game. Pick it in ZP's menu: say /zpmenu.",
+    "startingWeapon": "Starting the game. Buy it as a ZP extra item: say /zpmenu.",
+    "inSaved": "{{name}} is in. It loads with the next map. {{how}}",
+    "sideShown": "It's in a zombie mode: set whether humans, zombies or both can be it."
   }
 }

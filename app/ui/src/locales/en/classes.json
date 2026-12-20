@@ -315,7 +315,8 @@
     "scout": "Fast and light. Dashes and jumps twice.",
     "tank": "Slow and hard to kill. Has a shield and a scream.",
     "medic": "Heals everyone near.",
-    "jumper": "Flies with a jetpack and climbs walls."
+    "jumper": "Flies with a jetpack and climbs walls.",
+    "crawler": "A zombie for the zombie modes: tough, quick, leaps at people."
   },
   "mySuggested": "My {{name}}",
   "myClass": "My class",

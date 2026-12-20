@@ -27,6 +27,7 @@ import { ClassModes, type Tuned } from "./ClassModes";
 import { ModesTab } from "./ModesTab";
 import { Gallery } from "./parts";
 import { PlaySheet } from "../common/PlaySheet";
+import { isZombieMode, withZombie, zombieClassHow } from "../common/zombieModes";
 import { SendClasses } from "./SendClasses";
 import { ExportSheet } from "../common/ExportSheet";
 import { StartCards } from "./StartCards";
@@ -189,11 +190,14 @@ export default function Classes() {
     const have = new Set([...l, ...(status.data?.installed ?? [])].map((x) => x.name));
     const came = new Set<string>();
     let picked = false;
+    // (the modes something came into: the zombie modes say their own way)
+    const cameTo: { id: string; name: string }[] = [];
     for (const m of changedModes(e)) {
       for (const x of e[m.id].classes)
         if (!m.classes.some((y) => y.class === x.class)) {
           came.add(x.class);
           picked ||= e[m.id].pick === "menu";
+          if (!cameTo.some((y) => y.id === m.id)) cameTo.push({ id: m.id, name: modeName({ id: m.id, name: m.name }) });
         }
       // (a class that's gone can't be in a list)
       const lists = { ...e[m.id], classes: e[m.id].classes.filter((x) => have.has(x.class)) };
@@ -214,7 +218,11 @@ export default function Classes() {
     const one = fresh.find((x) => x.name === c?.name) ?? fresh[0];
     if (!quiet && one) toast(kit("savedOff", { name: one.display || one.name }), false, { label: kit("turnOn"), run: () => (setPart("classes"), setInst(null), setSel(l.indexOf(one)), setSheet("modes")) }, 10_000);
     // (one that just went into a mode: how players get it there)
-    else if (!quiet) toast(came.size ? tx(picked ? "in.pick" : "in.given", { count: came.size, name: [...came].map((n) => [...l, ...(status.data?.installed ?? [])].find((x) => x.name === n)?.display || n).join(", ") }) : said || tx("saved"));
+    else if (!quiet && came.size === 1 && cameTo.length && cameTo.every((m) => isZombieMode(m.id))) {
+      const n = [...came][0];
+      const x = [...l, ...(status.data?.installed ?? [])].find((y) => y.name === n);
+      toast(tr("toolsCommon:zp.inSaved", { name: x?.display || n, how: zombieClassHow(x?.side ?? "any", cameTo) }));
+    } else if (!quiet) toast(came.size ? tx(picked ? "in.pick" : "in.given", { count: came.size, name: [...came].map((n) => [...l, ...(status.data?.installed ?? [])].find((x) => x.name === n)?.display || n).join(", ") }) : said || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
     return true;
   };
@@ -389,7 +397,7 @@ export default function Classes() {
       const r = await post<{ ok?: boolean; error?: string }>("/api/app/launch", { mode, lang: gameLanguage(), ...(restart ? { restart: true } : {}) });
       if (r.error) return toast(serverText(r), true);
       stale.current = false;
-      toast(tx("play.starting"));
+      toast(isZombieMode(mode) ? tr("toolsCommon:zp.startingClass") : tx("play.starting"));
       setSheet("");
     });
 
@@ -508,7 +516,7 @@ export default function Classes() {
                     {modeList && <AddToModes className="btn cl-addto" on={onIn.length > 0} busy={!!working} onClick={() => setSheet("modes")} />}
                   </div>
                   <ItemRow name={nameOf(shown)} busy={!!working} full={all.length >= st.limits.maxClasses} onDuplicate={c ? () => add(c) : undefined} onRemove={c ? () => void remove() : undefined}>
-                    {modeList && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.pick === "menu") ? "howPick" : "howGiven")} />}
+                    {modeList && <ModesLine on={onIn.length > 0} how={withZombie(tx(onIn.some((m) => m.pick === "menu") ? "howPick" : "howGiven"), zombieClassHow(shown.side, onIn), onIn.length > 0 && onIn.every((m) => isZombieMode(m.id)))} />}
                   </ItemRow>
                 </header>
                 <ClassStage ref={stage} c={shown} tab={tab} caption={spawnsWith} menu={menuOf(onIn.find((m) => m.id === menuMode) ?? onIn[0])} onFlat={() => setFlat(true)} />
@@ -565,7 +573,7 @@ export default function Classes() {
       )}
       {sheet === "send" && <SendClasses own={savedNames} start={c?.name} shown={(n) => (saved ?? []).find((x) => x.name === n)?.display || n} onClose={() => setSheet("")} />}
       {sheet === "export" && c && <ExportSheet kind="class" name={c.name} onClose={() => setSheet("")} />}
-      {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} how={tx("play.how")} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
+      {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} how={(mode) => (isZombieMode(mode) ? zombieClassHow(shown?.side ?? "any", (modeList ?? []).filter((m) => m.id === mode)) : tx("play.how"))} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
       {sheet === "modes" && shown && modeList && modes.data && <ClassModes c={shown} own={!installed} modes={modeList} picks={modes.data.picks} start={inIds} onSave={setModes} onClose={() => setSheet("")} />}
 
       <ActionBar

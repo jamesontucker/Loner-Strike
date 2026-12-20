@@ -250,3 +250,39 @@ test.describe("Skin Studio keeps a recovery copy, like every studio", () => {
     expect(sent.some(([p]) => p === "/api/tools/drafts/skins/discard")).toBe(true);
   });
 });
+
+test.describe("the zombie modes say how they really offer it", () => {
+  const ZP = { id: "zombie", name: "Zombie Plague", own: true, pick: "menu", when: "spawn", change: "next" };
+
+  test("Class Studio: ZP's own menu, the zombie side shown, and zombies-only isn't a problem", async ({ page }) => {
+    await fakeAll(page);
+    await page.route("**/api/tools/classes/modes", (r) =>
+      r.fulfill({ json: { modes: [{ ...ZP, classes: [{ class: "scout", team: "any" }] }, { id: "classic", name: "Classic", own: false, pick: "menu", when: "spawn", change: "next", classes: [] }], classes: [{ name: "scout", display: "Scout", team: "any" }], picks: ["menu", "team", "random", "forced"], whens: ["spawn", "round"], changes: ["next", "now"] } }),
+    );
+    await studio(page, "classes");
+    // (Zombie Plague 4.3: humans keep /class, ZP picks the zombies)
+    await expect(page.getByText(/In Zombie Plague humans pick it from the \/class menu; ZP picks the zombies' classes\./).first()).toBeVisible({ timeout: 20_000 });
+    await page.getByRole("tab", { name: "Who can pick it" }).click();
+    // (who can be it in a zombie mode: out of More)
+    const side = page.getByRole("group", { name: "In zombie modes" }).first();
+    await expect(side).toBeVisible();
+    await side.getByRole("button", { name: "Zombies" }).click();
+    await expect(page.getByText(/zombie class: players pick it in ZP's zombie class menu/).first()).toBeVisible();
+    await page.getByText("Someone can't pick it?").click();
+    const check = page.locator(".cl-checks li", { hasText: "Only zombies in zombie modes." });
+    await expect(check).toHaveClass(/ok/);
+    await expect(check.getByRole("button")).toHaveCount(0);
+    await picture(page, "zp-class");
+  });
+
+  test("Weapon Studio: a ZP extra item, bought with ammo packs", async ({ page }) => {
+    await fakeAll(page);
+    await page.route("**/api/tools/weapons/modes", (r) =>
+      r.fulfill({ json: { modes: [{ id: "zombie", name: "Zombie Plague", own: true, offers: [{ weapon: "rifle", price: null, team: null, give: "buy" }] }], weapons: [{ name: "rifle", display: "Field rifle", cost: 2500, team: "any" }] } }),
+    );
+    await studio(page, "weapons");
+    await expect(page.getByText(/ZP extra item: humans buy it with ammo packs/).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("say /weapons to buy it")).toHaveCount(0);
+    await picture(page, "zp-weapon");
+  });
+});
