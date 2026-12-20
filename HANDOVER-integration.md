@@ -29,6 +29,12 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4 also waits for (coordinator): stab-fix-app-120 (modetables remote writes, mode tables on shared servers, keeping remote edits,
+auto-copy and setup-slot issues, GDK leaking to child processes, the soundboard push, the mic-spam UI), stab-fix-career-120 (co-op with a Coach
+host, photos on import, HC-1, the Needs you fund check, Timeout in round 1, the lows), stab-fix-plugins-120 (PL-1: the dead-caller hold my install-3
+merge fbc4048e7 lost - career-nights' N-06 made career_caller() take a dead caller, so sugdead's "down" path never runs; base.cfg immunity, the ZE
+endless-rounds reset, the people line length; gm_botchat lines for bombstall's ls_call_t plant/hunt), and ux-a-120 (find any setting, Bots' list
+groups, overlay round controls, Play hub grouping). The final install-4 gates run on the tree with all of them merged.
 ## Install 4: ux-c-120 **36981add9** merged (11 commits, creator UX audit C; Rust too: StartReq.install_if_can, GET /api/tools/doctor/<map>/bots in
 MCP, drafts.rs skins, classes.rs Crawler starter) -> **install-r60f 95ccab373**. Its delta pass f14r16 (plugins + tsc, tools::/mcp:: + MCP coverage and
 questions, the fake suite, hostux + ux-c in Chromium and WebKit, the editor sweep with ux-c's updated specs, gen-reference --check) waits for the r12
