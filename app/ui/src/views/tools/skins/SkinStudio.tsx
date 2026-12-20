@@ -13,7 +13,7 @@ import { StudioPlayAction } from "../../../stores/studioPlay";
 import { giveInGame, liveStatus as weaponLive } from "../weapons/weaponsApi";
 import { getAnimation, type Animation, type ModelBundle } from "../assets/assetsApi";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { useDirty, useNav } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
@@ -22,6 +22,7 @@ import { holdPointer } from "../common/pointerHold";
 import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
 import { ActionBar } from "../common/ActionBar";
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { gameLanguage, hasText, serverText, tr, type Vars } from "../../../i18n";
 import { decodeParts, fitPicture, glow, isPlain, plainLook, render, START_COLOR, TINTS, type Fill, type Look, type RecolorMode } from "./paint";
 import {
@@ -47,6 +48,8 @@ const isHand = (n: string) => /glove|finger|hand|sleeve|wrist|view_skin/i.test(n
 /** per texture (path#index): its look, and what that look is as the game's 8-bit texture;
  *  `baked`: opened from a skin saved before looks were kept (its colors are in its picture) */
 type Edit = { look: Look; png?: string; colors?: number; baked?: boolean };
+/** Skin Studio's recovery copy (common/drafts.tsx): the open skin as it's being edited */
+type SkinDraft = { weaponId: string; slot?: Slot; current?: boolean; edits?: Record<string, Edit>; layers?: Record<string, SkinLayer[]>; name?: string; skinId?: string; dither?: boolean; fit?: "stretch" | "cover" };
 
 /** A model's files only change when a skin is applied or reverted (those refresh them), so the
  *  page never reads them again on its own: a new answer would set the 3D view up again. */
@@ -150,6 +153,8 @@ export default function SkinStudio() {
   const pickRef = useRef<Pick | null>(null);
   // dev builds: the browser tests find the model's surface on screen
   if (import.meta.env.DEV) (window as unknown as { __lsSkinPick?: typeof pickRef }).__lsSkinPick = pickRef;
+  // (a new skin with changes is unsaved too, before anything else is touched)
+  const unsavedRef = useRef(false);
   const savedId = useRef<string | undefined>(undefined);
   useDirty("skins", dirty);
   const file = useRef<HTMLInputElement>(null);
@@ -710,7 +715,27 @@ export default function SkinStudio() {
     }
   };
 
+  // 2.0 (UX audit C): like every studio, unsaved work is kept in a recovery copy and saved on quit
   const unsaved = dirty || (!skinId && edited > 0);
+  unsavedRef.current = unsaved;
+  useSaveOnQuit("skins", async () => !unsavedRef.current || save(false), () => void discardDraft("skins"));
+  useDraft("skins", unsaved, () => (edited > 0 ? { name: name.trim() || draftText("untitled"), data: { weaponId, slot, current, edits, layers, name, skinId, dither, fit } satisfies SkinDraft } : null));
+  const recover = (d: SkinDraft) => {
+    if (!d?.weaponId || !weapons.data?.weapons.some((w) => w.id === d.weaponId)) return false;
+    forget();
+    setWeaponId(d.weaponId);
+    setSlot(d.slot ?? "v");
+    setCurrent(!!d.current);
+    setEdits(d.edits ?? {});
+    setLayers(d.layers ?? {});
+    setSel(-1);
+    setName(d.name ?? "");
+    setSkinId(d.skinId);
+    setDither(d.dither ?? true);
+    setFit(d.fit ?? "stretch");
+    setDirty(true);
+    return true;
+  };
 
   /** Playtest (the header's button): puts the skin on (saved first when changed), then starts
    *  the game on your last mode and map (restarted if it's open: skins load with the map) and puts
@@ -752,8 +777,8 @@ export default function SkinStudio() {
     toast(tx("play.buyIt", { weapon: label(weaponId) }));
   };
 
-  const open = async (s: SavedSkin) => {
-    if (dirty && !(await ask(tx("dropChanges"), { ok: tx("open") }))) return;
+  const open = async (s: SavedSkin, quiet = false) => {
+    if (!quiet && dirty && !(await ask(tx("dropChanges"), { ok: tx("open") }))) return;
     const f = await getSkin(s.id).catch((e) => (toast(errorText(e), true), null));
     if (!f) return;
     setWeaponId(f.weapon);
@@ -828,6 +853,13 @@ export default function SkinStudio() {
     const id = savedId.current ?? skinId;
     if (id) await next(id);
   };
+  /** "Undo changes": back to the saved skin (or a new one, if it was never saved) */
+  const undoChanges = async () => {
+    const s = (saved.data?.skins ?? []).find((x) => x.id === skinId);
+    if (s) await open(s, true);
+    else await fresh(current, true);
+    discardDraft("skins");
+  };
   const workingLabel = !busy ? null : busy === "save" ? tx("busy.saving") : busy === "apply" || busy.startsWith("apply:") ? tx("busy.applying") : busy === "revert" || busy.startsWith("revert:") ? tx("busy.reverting") : busy === "play" ? tx("busy.play") : busy === "import" ? tx("busy.opening") : busy === "all" ? tx("busy.all") : tx("busy.working");
 
   if (weapons.isPending) return <Loading text={tx("reading")} />;
@@ -874,6 +906,7 @@ export default function SkinStudio() {
         }}
       />
 
+      <DraftBanner<SkinDraft> tool="skins" hidden={unsaved} onRecover={(d) => recover(d)} />
       {/* the top bar: your skins, a new one, what it's for and its name (saving is the bar at the bottom, as in every studio) */}
       <div className="panel sks-bar" role="group" aria-label={tx("bar")}>
         <div className="sks-bar-row">
@@ -1194,6 +1227,7 @@ export default function SkinStudio() {
         working={workingLabel}
         where={tx("barWhere")}
         save={{ onClick: () => save(false), busyLabel: tx("busy.saving"), disabled: !unsaved || edited === 0 }}
+        undo={() => void undoChanges()}
         actions={[
           { label: tx("takeOutWeapon", { weapon: weapon ? label(weapon.id) : "" }), busyLabel: tx("busy.reverting"), hidden: !appliedHere || !weapon, onClick: () => weapon && act("revert", () => revertSkin({ weapon: weapon.id }), revertedText(weapon.id)) },
           { label: unsaved ? tx("saveApply") : tx("putInGameBar"), busyLabel: tx("busy.applying"), hidden: !unsaved && (!skinId || !!open1?.applied), disabled: edited === 0 && !skinId, onClick: () => (unsaved ? save(true) : skinId && act("apply", () => applySkin(skinId), tx("applied", { name: name.trim() }))) },

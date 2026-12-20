@@ -222,3 +222,31 @@ test.describe("Publish… saves first, then opens that thing's Publish page", ()
   });
 });
 
+test.describe("Skin Studio keeps a recovery copy, like every studio", () => {
+  test("unsaved changes are written to it", async ({ page }) => {
+    test.setTimeout(60_000);
+    const sent = await skins(page);
+    await page.getByRole("button", { name: "Olive drab" }).click();
+    await page.getByPlaceholder("My AK-47").fill("Olive AK");
+    // (written every 15 seconds while there are unsaved changes)
+    await expect.poll(() => sent.filter(([p]) => p === "/api/tools/drafts/skins").length, { timeout: 25_000 }).toBeGreaterThan(0);
+    const d = sent.find(([p]) => p === "/api/tools/drafts/skins")![1] as { name: string; data: { weaponId: string; name: string; edits: object } };
+    expect(d.name).toBe("Olive AK");
+    expect(d.data.weaponId).toBe("ak47");
+    expect(Object.keys(d.data.edits).length).toBeGreaterThan(0);
+  });
+
+  test("a copy left behind comes back with Recover, and Undo changes goes back to the saved skin", async ({ page }) => {
+    const sent = await skins(page, { weaponId: "ak47", slot: "v", name: "Olive AK", edits: {}, layers: {}, dither: true, fit: "stretch" });
+    await expect(page.locator(".tools-draft")).toContainText("Olive AK");
+    await picture(page, "skins-recover");
+    await page.getByRole("button", { name: "Recover" }).click();
+    await expect(page.getByPlaceholder("My AK-47")).toHaveValue("Olive AK");
+    await expect(bar(page)).toContainText("Unsaved changes");
+    await expect(page.locator(".tools-draft")).toHaveCount(0);
+    await bar(page).getByRole("button", { name: "Undo changes" }).click();
+    await expect(page.getByPlaceholder("My AK-47")).toHaveValue("");
+    await expect(bar(page)).not.toContainText("Unsaved changes");
+    expect(sent.some(([p]) => p === "/api/tools/drafts/skins/discard")).toBe(true);
+  });
+});
