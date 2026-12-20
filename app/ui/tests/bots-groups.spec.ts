@@ -44,3 +44,14 @@ test("Quick play's AI Conversation link opens AI Conversation, and Voice opens T
   expect(top, "Talk to the bots at the top of the page").toBeLessThan(120);
   await shot(page, "voice-link-landed");
 });
+
+test("a bot voices reply without its parts says it couldn't load, and the page stays", async ({ page }) => {
+  // (the poll read the reply's parts before the block did: the whole Bots page crashed, r61's U-102)
+  const { errors } = await app(page, "bots", { idle: true, own: { "/api/smartchat": ai(false), "/api/playvoice": voice(false), "/api/botvoice": { error: "The app couldn't read that." } } });
+  await list(page).locator('[data-part="ai:voices"]').click();
+  await expect(page.locator("[data-bots-tab]")).toHaveAttribute("data-bots-tab", "ai");
+  await expect(page.locator('.bots-view [data-ai="voices"]')).toContainText("Couldn't");
+  await page.waitForTimeout(4500);
+  await expect(page.locator("[data-bots-tab]")).toHaveAttribute("data-bots-tab", "ai");
+  expect(errors).toEqual([]);
+});

@@ -26,14 +26,16 @@ export type BvInfo = {
 
 const KEY = ["botvoice"];
 const reload = () => queryClient.invalidateQueries({ queryKey: KEY });
-const downloading = (d?: BvInfo) => d?.pack.percent != null || d?.live.percent != null;
+// (a reply without the parts, {error} or an older app's, is "couldn't load" in the block below,
+// not a crash of the whole Bots page from here: the poll reads it before the block does)
+const downloading = (d?: BvInfo) => d?.pack?.percent != null || d?.live?.percent != null;
 
 /** This computer's bot voices; faster while something downloads, so its progress moves. */
 export function useBotVoices() {
   return useQuery({
     queryKey: KEY,
     queryFn: ({ signal }) => getJsonAt<BvInfo>("/api/botvoice", null, signal),
-    refetchInterval: (q) => (downloading(q.state.data) || ["starting", "measuring", "testing"].includes(q.state.data?.live.state ?? "") ? 1000 : 4000),
+    refetchInterval: (q) => (downloading(q.state.data) || ["starting", "measuring", "testing"].includes(q.state.data?.live?.state ?? "") ? 1000 : 4000),
   });
 }
 

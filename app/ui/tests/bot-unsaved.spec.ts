@@ -151,8 +151,8 @@ test("Bot chat: leaving with unsaved lines asks first, from the sidebar and from
   await openChatSection(page, /Joining the server/);
   await page.locator(".bc-line:not(.mine)").first().getByRole("button", { name: "Turn off" }).click();
   await unsaved(page);
-  // another page in the sidebar: Cancel stays, the edit with it
-  await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Maps", exact: true }).click();
+  // another page in the sidebar (Bot chat is in Play, beside Bots, since ux-a-120): Cancel stays, the edit with it
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Rules", exact: true }).click();
   await expect(leaveAsked(page)).toBeVisible();
   await shot(page, "r4b1-botchat-leave-asks");
   await leaveAsked(page).getByRole("button", { name: "Cancel" }).click();
