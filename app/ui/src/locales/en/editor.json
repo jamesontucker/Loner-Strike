@@ -259,7 +259,7 @@
     "theGameWasLeftOpen": "The game was left open.",
     "stoppedBeforeTeachingBots": "Stopped before teaching bots.",
     "teachingBotsWasStopped": "Teaching bots was stopped.",
-    "mapKnowledgeTheBotsBuild": "Map knowledge: the bots build it on each server the first time the map runs (a minute or two). No simulator run was started.",
+    "mapKnowledgeTheBotsBuild": "Map knowledge: bots work out their map knowledge (sightlines, cover, angles) from the nav whenever the map runs with bots: in your game, on a server or in the Map simulator. It takes a few minutes and is saved as they go. No simulator run was started.",
     "youHaveNoServersSet": "You have no servers set up, so nothing was sent.",
     "onlyThisOnce": "Only this once.",
     "gettingAHiddenServerReady": "Getting a hidden server ready",

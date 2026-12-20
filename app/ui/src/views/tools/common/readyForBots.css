@@ -1,0 +1,13 @@
+/* 2.0 (P5): "Ready for bots", a compact checklist (common/ReadyForBots.tsx) */
+.ready-bots { padding: 10px 14px; background: var(--panel); box-shadow: var(--raised); border-radius: 3px; min-width: 0; }
+.ready-bots-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; }
+.ready-bots-head .small-note { font-weight: 600; }
+.ready-bots-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 4px 16px; }
+.ready-bots-rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; font-size: 13px; }
+.ready-bots-rows li::before { content: "✓"; flex: none; width: 12px; color: var(--ok); font-weight: 700; }
+.ready-bots-rows li.no::before { content: "·"; color: var(--warn); }
+.ready-bots-rows li.opt::before { content: "·"; color: var(--bone-faint); }
+.ready-bots-label { font-weight: 600; color: var(--bone); }
+.ready-bots-state { min-width: 0; overflow-wrap: anywhere; }
+.ready-bots-do { font-size: 13px; }
+.sheet-body .ready-bots { margin-top: 12px; }

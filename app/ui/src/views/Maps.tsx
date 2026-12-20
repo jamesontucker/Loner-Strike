@@ -5,6 +5,7 @@ import { useNav } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { MapInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
+import { ReadyForBots } from "./tools/common/ReadyForBots";
 import { JobProgress } from "./JobProgress";
 import { CommunityChip, communityMap, useCommunity, useOrigins } from "./tools/community/chip";
 import { MenuButton } from "./tools/common/Menu";
@@ -451,6 +452,8 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
               )}
               <button className="btn" onClick={() => setPicked(null)}>{t("close")}</button>
             </div>
+            {/* 2.0 (P5): what bots have for it, under the actions (your own game's maps; the tools read those) */}
+            {ON_THIS_COMPUTER && !currentTarget() && !picked.other && !picked.broken && <ReadyForBots map={picked.name} onOpen={() => setPicked(null)} />}
           </div>
         </Sheet>
       )}
