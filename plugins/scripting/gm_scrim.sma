@@ -3099,6 +3099,9 @@ lsc_live()
 	// (co-op: someone who dropped in the knife round is waited for at the first freeze time)
 	if (g_LscCoop && lsc_waiting())
 		set_task(2.5, "task_lsc_hold_want")
+	// (the night's feed says live now, a resumed night's score in it: the app's Timeout trusts the newer
+	// of this and scrim_status.json, and the warmup's feed said warmup until round 1 ended; TO-1)
+	lsc_write_live()
 }
 
 // The caller and your spot for the brain, and the calls said in team chat (a brain without them:

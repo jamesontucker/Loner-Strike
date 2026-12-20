@@ -604,6 +604,7 @@ async fn coop_night_real(coach: bool) {
     if coach {
         assert!(!people.contains(&"you"), "COOP-1: the Coach host watched, he didn't play: {people:?}");
         assert_eq!(o.teams[0].len(), 5, "COOP-1: the clan played five, the friend and four bots");
+        assert!(live_at_start, "TO-1: the night's feed said live from the start, so Timeout works in round 1");
     }
     assert!(ok, "coop: teamcheck failed");
     *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
