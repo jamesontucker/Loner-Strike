@@ -1246,6 +1246,7 @@
     "couldntReadUserconfig": "Couldn't read userconfig.cfg ({{reason}}), so the push-to-talk key wasn't changed.",
     "couldntSaveKey": "Couldn't save the push-to-talk key in userconfig.cfg ({{reason}}).",
     "didntStart": "Voice didn't start ({{reason}}).",
+    "keptStopping": "Voice stopped by itself 3 times in 10 minutes, so it was left off ({{reason}}). Its log below may say why. Turn Play voice off and on again to restart it.",
     "keyCantBeBound": "The game can't use that key for push to talk. Pick another.",
     "keyTaken": "That key is taken (shooting, or Loner-Strike's own menus). Pick another.",
     "noProgram": "This copy of Loner-Strike doesn't include the voice program. Reinstalling the app should fix it.",

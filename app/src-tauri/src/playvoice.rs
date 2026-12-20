@@ -45,6 +45,12 @@ const AWAY_GRACE: Duration = Duration::from_secs(20);
 const METER_KEEPALIVE: Duration = Duration::from_secs(6);
 /// Starts that fail in a row before it waits for a change (settings, or a new game).
 const TRIES: u32 = 3;
+/// How often Play voice that ended by itself after it was ready is started again within RESTART_WINDOW
+/// before it's left off until the host turns it off and on (a server's voice: voice.rs RESTARTS_MAX)
+const RESTARTS_MAX: usize = 3;
+const RESTART_WINDOW: Duration = Duration::from_secs(600);
+/// The card's build crashing this soon after it was ready is the card's fault too (voice.rs: a minute)
+const CARD_EARLY: Duration = Duration::from_secs(60);
 
 pub const START: &str = "// >>> Loner-Strike: Play voice push to talk (start)";
 pub const END: &str = "// <<< Loner-Strike: Play voice push to talk (end)";
@@ -407,6 +413,54 @@ struct Runner {
     told: bool,
     /// the running one's ready was put on the hosting timeline
     ready_marked: bool,
+    /// when the running one was first seen ready
+    ready_at: Option<Instant>,
+    /// when one that was ready ended by itself, and what it was started with (the last RESTART_WINDOW)
+    deaths: Vec<(String, Instant)>,
+    /// it kept ending after it was ready (RESTARTS_MAX in RESTART_WINDOW): what it was started with and
+    /// why, left off until the host turns Play voice off and on (or the settings change it)
+    gave_up: Option<(String, String)>,
+}
+
+/// The running one ended by itself (`why`). One that was ready counts toward RESTARTS_MAX in
+/// RESTART_WINDOW, then it's left off with a clear message (SC-3, 2.0 review: the count of failed starts
+/// was cleared at ready, so a build that crashed on its first real line after getting ready was started
+/// again every 5 s for good, reloading Whisper onto the card each time). One that never got ready is a
+/// failed start: TRIES in a row, then it waits for a change.
+fn ended(r: &mut Runner, sig: String, why: String, was_ready: bool, now: Instant) {
+    if !was_ready {
+        let tries = r.failed.as_ref().filter(|f| f.0 == sig).map_or(0, |f| f.3) + 1;
+        r.failed = Some((sig, why, now, tries));
+        return;
+    }
+    r.deaths.retain(|(s, t)| *s == sig && now.duration_since(*t) < RESTART_WINDOW);
+    if r.deaths.len() < RESTARTS_MAX {
+        r.deaths.push((sig.clone(), now));
+        crate::hostwatch::mark("ls-voice ended by itself after it was ready: started again");
+        r.failed = Some((sig, why, now, 1));
+    } else {
+        let msg = crate::i18n::Msg::new("playvoice.keptStopping", "Voice stopped by itself 3 times in 10 minutes, so it was left off ({{reason}}). Its log below may say why. Turn Play voice off and on again to restart it.").arg("reason", &why).en();
+        crate::hostwatch::mark("ls-voice kept ending after it was ready: left off");
+        r.failed = Some((sig.clone(), msg.clone(), now, TRIES));
+        r.gave_up = Some((sig, msg));
+    }
+}
+
+/// Whether a start with `sig` may go now: not given up on, fewer than TRIES failed starts in a row,
+/// and 5 s a failed start since the last
+fn may_start(r: &Runner, sig: &str, now: Instant) -> bool {
+    if r.gave_up.as_ref().is_some_and(|g| g.0 == sig) {
+        return false;
+    }
+    let (tries, at) = r.failed.as_ref().filter(|f| f.0 == sig).map_or((0, None), |f| (f.3, Some(f.2)));
+    tries < TRIES && at.map_or(true, |a| now.duration_since(a) > Duration::from_secs(5 * tries as u64))
+}
+
+/// Play voice turned off or on by the host: what kept it off is forgotten
+fn fresh_start(r: &mut Runner) {
+    r.deaths.clear();
+    r.gave_up = None;
+    r.failed = None;
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -494,14 +548,15 @@ pub fn tick(st: &Shared) {
                 // (the card's build that said Whisper couldn't start on the card, or crashed before it was
                 // ready with the microphone open and no microphone error: the processor's from the next
                 // try. A game that went away, or a microphone problem, isn't the card's fault)
-                let early = !live.ready && !live.mic.is_empty() && live.error.is_none();
+                // (or crashed within a minute of getting ready: on its first real lines, after the warm-up)
+                let now = Instant::now();
+                let early = live.error.is_none() && (!live.ready && !live.mic.is_empty() || r.ready_at.is_some_and(|t| now.duration_since(t) < CARD_EARLY));
                 if pr.sig.contains("ls-voice-vk") && crate::voice::card_fault(code, early) {
                     crate::voice::card_build_failed();
                 }
                 let why = live.error.clone().unwrap_or_else(|| crate::i18n::Msg::new("playvoice.stopped", "Voice stopped ({{reason}}).").arg("reason", &code).en());
                 let sig = pr.sig.clone();
-                let tries = r.failed.as_ref().filter(|f| f.0 == sig).map_or(0, |f| f.3) + 1;
-                r.failed = Some((sig, why, Instant::now(), tries));
+                ended(r, sig, why, live.ready, now);
                 r.last = live;
                 if let Some(pr) = r.main.take() {
                     stop.push(pr);
@@ -511,6 +566,8 @@ pub fn tick(st: &Shared) {
                     crate::hostwatch::mark("ls-voice ready (Whisper loaded and warmed)");
                     r.ready_marked = true;
                 }
+                r.ready_at.get_or_insert_with(Instant::now);
+                // (a start that worked: the failed starts in a row are over; ended() keeps the deaths)
                 r.failed = None;
             }
         }
@@ -533,8 +590,8 @@ pub fn tick(st: &Shared) {
             }
         }
         if let (Some((exe, args, sig)), true) = (&want, r.main.is_none()) {
-            let (tries, at) = r.failed.as_ref().filter(|f| f.0 == *sig).map_or((0, None), |f| (f.3, Some(f.2)));
-            if tries < TRIES && at.map_or(true, |a| a.elapsed() > Duration::from_secs(5 * tries as u64)) {
+            let tries = r.failed.as_ref().filter(|f| f.0 == *sig).map_or(0, |f| f.3);
+            if may_start(r, sig, Instant::now()) {
                 // (the meter gives the microphone up first)
                 if let Some((m, _)) = r.meter.take() {
                     stop.push(m);
@@ -543,6 +600,7 @@ pub fn tick(st: &Shared) {
                     Ok(pr) => {
                         crate::hostwatch::mark("ls-voice started (Play voice)");
                         r.ready_marked = false;
+                        r.ready_at = None;
                         r.main = Some(pr)
                     }
                     Err(e) => r.failed = Some((sig.clone(), e, Instant::now(), tries + 1)),
@@ -558,7 +616,7 @@ pub fn tick(st: &Shared) {
         let why = with_run(|r| {
             let why = if want.is_none() {
                 Some("missing")
-            } else if r.main.is_none() && r.failed.as_ref().is_some_and(|f| f.3 >= TRIES) {
+            } else if r.main.is_none() && (r.gave_up.is_some() || r.failed.as_ref().is_some_and(|f| f.3 >= TRIES)) {
                 Some("stopped")
             } else {
                 None
@@ -632,7 +690,9 @@ fn status(st: &Shared) -> Value {
     let (installing, progress, install_error) = crate::voice::install_state();
     let (running, live, meter, failed) = with_run(|r| {
         let main = r.main.as_ref().map(Proc::live);
-        (main.is_some(), main.unwrap_or_else(|| r.last.clone()), r.meter.as_ref().map(|(m, _)| m.live()), r.failed.as_ref().map(|f| f.1.clone()))
+        // (left off after it kept ending: said until the host turns it off and on, through new games too)
+        let failed = r.gave_up.as_ref().map(|g| g.1.clone()).or_else(|| r.failed.as_ref().map(|f| f.1.clone()));
+        (main.is_some(), main.unwrap_or_else(|| r.last.clone()), r.meter.as_ref().map(|(m, _)| m.live()), failed)
     });
     let (voice, key) = match &local {
         Some(g) => {
@@ -729,6 +789,15 @@ async fn api_save(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<
         if req.mode.as_deref().is_some_and(|m| m == "always" || m == "ptt") && prefs().mode() == "off" {
             crate::voice::card_retry();
         }
+        // (turned off or on: voice that kept ending gets its starts back)
+        let to = match req.mode.as_deref() {
+            Some("always" | "ptt") => "on",
+            Some(_) => "off",
+            None => "",
+        };
+        if !to.is_empty() && (to == "off") != (prefs().mode() == "off") {
+            with_run(fresh_start);
+        }
         edit(|p| {
             if let Some(m) = req.mode.as_deref() {
                 p.mode = match m {
@@ -822,6 +891,53 @@ mod tests {
 
     fn map(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
         pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
+    }
+
+    /// SC-3: a build that gets ready and then crashes (the card's driver on its first real line) is
+    /// started again 3 times in 10 minutes, like a server's voice, then left off with a clear message:
+    /// not again 5 s later for good. A new game doesn't undo that; turning it off and on does.
+    #[test]
+    fn voice_that_keeps_ending_after_ready_is_left_off() {
+        let mut r = Runner::default();
+        let sig = "ls-voice-vk\u{1}--mic".to_string();
+        let t0 = Instant::now();
+        let mut now = t0;
+        for n in 1..=RESTARTS_MAX {
+            assert!(may_start(&r, &sig, now), "start {n}");
+            // (it got ready: tick clears the failed starts)
+            r.failed = None;
+            now += Duration::from_secs(20);
+            ended(&mut r, sig.clone(), "Voice stopped (exit code: 0xc0000005).".into(), true, now);
+            assert!(r.gave_up.is_none(), "death {n} is started again");
+            assert!(!may_start(&r, &sig, now) && may_start(&r, &sig, now + Duration::from_secs(6)), "5 s later");
+            now += Duration::from_secs(6);
+        }
+        r.failed = None;
+        now += Duration::from_secs(20);
+        ended(&mut r, sig.clone(), "Voice stopped (exit code: 0xc0000005).".into(), true, now);
+        let why = r.gave_up.as_ref().map(|g| g.1.clone()).expect("left off");
+        assert!(why.contains("3 times in 10 minutes") && why.contains("Turn Play voice off and on"), "{why}");
+        assert!(!may_start(&r, &sig, now + Duration::from_secs(3600)));
+        // (a new game clears the failed starts: still left off)
+        r.failed = None;
+        assert!(!may_start(&r, &sig, now + Duration::from_secs(60)));
+        // the processor's build (the card was blamed) is another start
+        assert!(may_start(&r, "ls-voice\u{1}--mic", now));
+        // turned off and on: started again
+        fresh_start(&mut r);
+        assert!(may_start(&r, &sig, now));
+        // deaths 10 minutes apart never add up
+        let mut r = Runner::default();
+        for n in 0..10u64 {
+            ended(&mut r, sig.clone(), "x".into(), true, t0 + Duration::from_secs(601 * n));
+            assert!(r.gave_up.is_none());
+        }
+        // never ready: TRIES failed starts in a row, then it waits for a change
+        let mut r = Runner::default();
+        for _ in 0..TRIES {
+            ended(&mut r, sig.clone(), "x".into(), false, t0);
+        }
+        assert!(!may_start(&r, &sig, t0 + Duration::from_secs(3600)) && r.gave_up.is_none());
     }
 
     #[test]
