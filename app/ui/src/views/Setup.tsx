@@ -64,6 +64,9 @@ const GIB = 1073741824;
 /** About how big every game mode and add-on is together (MB) */
 const MODES_MB = 85;
 
+/** The games an install has, CS 1.6 first */
+const gamesOf = (i?: SetupInstall): string[] => (["cstrike", "czero"] as const).filter((id) => i?.games.some((g) => g.id === id));
+
 const IS_MAC = typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
 
 /** onClose: back to the app without setting up; onDone: setup finished. */
@@ -98,7 +101,19 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   const [installIdx, setInstallIdx] = useState(0);
   const install = scan.installs[installIdx];
   // every game this Steam has, CS 1.6 first
-  const [games, setGames] = useState<string[]>(() => (["cstrike", "czero"] as const).filter((id) => install?.games.some((g) => g.id === id)));
+  const [games, setGames] = useState<string[]>(() => gamesOf(install));
+  // the install can come after setup opened: "No game found", then Choose the game folder or Look
+  // again (the same setup, now with a scan that has it). The pick made with none is empty, so it's
+  // made again from what was found, as at the start: every game there (r62 Windows bench: "Found"
+  // with no name, and Install said "Pick a game to set up."). A pick that's still all there stays.
+  const installGames = gamesOf(install).join(",");
+  useEffect(() => {
+    setGames((cur) => {
+      const there = gamesOf(install);
+      const kept = cur.filter((g) => there.includes(g));
+      return kept.length === cur.length && kept.length ? cur : kept.length ? kept : there;
+    });
+  }, [install?.hl, installGames]);
   const [preset, setPreset] = useState<"all" | "basics" | "pick">("all");
   const usable = useMemo(() => scan.catalog.filter((c) => !c.games || c.games.some((g) => games.includes(g))), [scan.catalog, games]);
   // "Let me pick" starts empty: "Everything" is there for all of it
@@ -168,6 +183,8 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
 
   const { run, busy } = useActions();
   const start = () => run("setup:install", async () => {
+    // (nothing picked: the game step, which says what's there, not a toast with nowhere to go)
+    if (!games.length) return setStage("games");
     const r = await postJson<{ ok?: boolean; job?: string; error?: string }>("/api/setup/install", {
       hl: install.hl,
       games,
