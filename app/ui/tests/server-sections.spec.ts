@@ -192,7 +192,8 @@ test("the header says each thing once: one update notice, the needs-a-look count
   await expect(item(page, /^\s*Health/).locator(".attn")).toHaveText("2");
   await expect(page.locator(".sec-why")).toHaveText("Is it up, can people get in");
   await item(page, "Modes").click();
-  await expect(page.locator(".sec-why")).toHaveText("What's played and how");
+  // (and whose these are: ux-b-120)
+  await expect(page.locator(".sec-why")).toHaveText("What's played and how · Dust2 only's own. Your game's are in Play.");
   // × hides it until something new is waiting
   await item(page, "Overview").click();
   await expect(notice).toHaveCount(1);

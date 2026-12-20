@@ -797,7 +797,7 @@
       "overview": "Is it up, can people get in",
       "game": "What's played and how",
       "players": "Who's on, who runs it, what they did",
-      "library": "What's on the server: the same pages as the Library hub",
+      "library": "What's on the server and what it sends players",
       "advanced": "Set once, rarely changed"
     },
     "attn": {
@@ -868,5 +868,8 @@
   },
   "startsWith": {
     "note": "{{name}} is stopped: what you set here is what it starts with."
+  },
+  "scope": {
+    "own": "{{name}}'s own. Your game's are in {{where}}."
   }
 }

@@ -195,5 +195,7 @@
       "one": "Texture"
     }
   },
-  "install": "Install"
+  "install": "Install",
+  "installInGame": "Install in your game",
+  "installOn": "Install on {{name}}"
 }

@@ -1214,12 +1214,19 @@ function srvUptime(s: number) {
   return tr("nav:uptime.days", { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600) });
 }
 
+/** Library's pages that change your game (each server has the same ones on its page) */
+const LIBRARY_GAME_PAGES = ["maps", "mods", "skins", "sounds", "more"] as const;
+
 /** Which game the page controls, under the top bar on every page: your own game, or the
  *  open server with a way back. */
 function Where({ server, game, listing, onBack }: { server: ServerInfo | null; game: string | null; listing?: boolean; onBack: () => void }) {
   const { t } = useT("nav");
-  const hub = hubOf(useCurrentPage());
-  const aboutGame = !hub || hub === "play" || hub === "host";
+  const pageNow = useCurrentPage();
+  const hub = hubOf(pageNow);
+  // Library's content pages change your game too (its maps, mods, skins, sounds, downloads), so
+  // they name it like Play's do, and say each server has its own (UX audit B, P5)
+  const libraryContent = (LIBRARY_GAME_PAGES as readonly string[]).includes(pageNow);
+  const aboutGame = !hub || hub === "play" || hub === "host" || libraryContent;
   const backShown = useBackPillShown();
   if (server) {
     return (
@@ -1250,6 +1257,7 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
       <Icon name="play" size={16} />
       <span className="where-text" title={game ? `${t("where.yourGame")} · ${game}` : t("where.yourGame")}>
         {t("where.yourGame")}{game && <> · <b>{game}</b></>}
+        {(hub === "play" || libraryContent) && <span className="where-note" data-testid="where-scope"> · {t("where.gameScope")}</span>}
       </span>
       <BackPill />
     </div>

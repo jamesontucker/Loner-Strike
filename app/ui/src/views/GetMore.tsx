@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { addFromFile, getJson, isAbort, ON_THIS_COMPUTER, isSharedId, postJson, targetKey, useActions, usePoll, useStable } from "../api";
-import { useAppInfo, useGameState, useMaps } from "../queries";
+import { useAppInfo, useGameState, useMaps, useServers } from "../queries";
 import { useNav, type Section } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
@@ -48,12 +48,16 @@ const size = (n: number) => (n > 1048576 ? tr("common:units.mb", { n: fmtFixed(n
  *  Your own game's Get more opens on the kind in the nav focus ("skins"), from a page's Get button. */
 export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr("getMore:getMore"), back }: { onInstalled: () => void; server?: boolean; only?: string[]; title?: string; back?: { label: string; go: () => void } }) {
   const onInstalled = useStable(onInstalledProp);
+  // where Install puts it, named on the button: your game, or the open server (UX audit B, P5)
+  const openId = useNav((n) => n.server);
+  const serverName = useServers(!!server).data?.servers.find((x) => x.id === openId)?.name;
   const ask = useConfirm();
   const toast = useToast();
   const [section, setSection] = useState(() => {
     const f = useNav.getState().focus;
     return only?.[0] ?? (!server && f && KINDS.includes(f) ? f : "maps");
   });
+  const installLabel = server ? (section !== "maps" ? tr("getMore:useOnThisServer") : serverName ? tr("getMore:installOn", { name: serverName }) : tr("getMore:install")) : tr("getMore:installInGame");
   const [sections, setSections] = useState<GbSection[]>(FALLBACK_SECTIONS());
   const [cat, setCat] = useState<number | null>(null);
   const [sort, setSort] = useState("popular");
@@ -381,7 +385,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
                       {f.listed === false && <p className="muted small-note">{tr("getMore:checkedAfter")}</p>}
                     </div>
                     {f.virus ? <span className="muted">{tr("getMore:virusFlag")}</span> : f.supported ? (
-                      <BusyButton className="btn primary" busy={busy(key(`install:${open.id}:${f.id}`))} disabled={!!jobFor(open.id)} label={jobFor(open.id) ? jobText(jobFor(open.id)!) : server && section !== "maps" ? tr("getMore:useOnThisServer") : tr("getMore:install")} busyLabel={tr("getMore:installing")} onClick={() => install(open.id, f.id, open.name)} />
+                      <BusyButton className="btn primary" busy={busy(key(`install:${open.id}:${f.id}`))} disabled={!!jobFor(open.id)} label={jobFor(open.id) ? jobText(jobFor(open.id)!) : installLabel} busyLabel={tr("getMore:installing")} onClick={() => install(open.id, f.id, open.name)} />
                     ) : <span className="muted">{tr("getMore:cantOpen")}</span>}
                   </li>
                 ))}

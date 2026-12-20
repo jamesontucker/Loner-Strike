@@ -914,7 +914,13 @@ export function ServerPage(props: {
           of its own (Rotation & extras, Rules, Sounds) shows them under it (SideNavHost) */}
       <SideNav className="server-nav" viewClassName="stack" label={tr("servers:sectionsOf", { name: s.name })} current={tab} onPick={(t) => void pick(t as Tab)} groups={navGroups} sub={inner}>
       <SideNavHost.Provider value={setInner}>
-      {bar.find((x) => x.id === sectionOf(tab))?.why && <p className="sec-why muted">{bar.find((x) => x.id === sectionOf(tab))!.why}</p>}
+      {bar.find((x) => x.id === sectionOf(tab))?.why && (
+        <p className="sec-why muted">
+          {bar.find((x) => x.id === sectionOf(tab))!.why}
+          {/* whose these are: this server's own, and where your game's are (UX audit B, P5) */}
+          {!role && (sectionOf(tab) === "game" || sectionOf(tab) === "library") && <span data-testid="server-scope"> · {tr("servers:scope.own", { name: s.name, where: tr(sectionOf(tab) === "library" ? "nav:hub.library" : "nav:hub.play") })}</span>}
+        </p>
+      )}
       {!role && s.state === "setting-up" && (
         <div className="banner" role="status">
           <JobProgress server={s.id} long={!!s.host} onEnd={() => void reloadServers()} />

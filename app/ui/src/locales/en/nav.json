@@ -176,7 +176,8 @@
     "sharedAdmin": "shared with you as admin",
     "sharedModerator": "shared with you as moderator",
     "back": "Back to my game",
-    "yourGame": "Your game"
+    "yourGame": "Your game",
+    "gameScope": "Your game's. Each server has its own, on its page under Host."
   },
   "waiting": {
     "gameOpenComputer": "This works in a game you host. {{game}} is open, but not hosting a game: start a game from its New Game menu, or pick one on Play and Loner-Strike restarts it.",
