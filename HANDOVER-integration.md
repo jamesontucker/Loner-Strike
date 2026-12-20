@@ -46,6 +46,13 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## NEXT PIN (coordinator 2026-12-20) waits for: brain r13 (ls-120stabfix + zehuman-jp only if its ZE checks pass), winfix-120 (new agent:
+CS+CZ setup pick, no visible hlds console, firewall prompt, 1 GB server download heads-up + progress, uninstall puts the game back + removes
+firewall rules, in-place upgrade dialog, interrupted-setup notice; from the Windows bench r62 run, ~/loner-strike-bench/WINBENCH-2.0-r62.md),
+and the Ubuntu bench back for sec-fix's Linux check. Already on feat14: sec-fix 034580842, sidecar-fix d5563183e, ux-d 0fcf9ec1a, include fix
+3b30133cd, skin guard f7c8e8a59, test-only wkclip/secl4test/uxcskin, i18n a25bd9f6d + 9b80bec2c. Its gates: g13a (with the i18n checks),
+ghash, gn13, fake + bots + hostux + ux-c + career specs (Chromium + WebKit), voice gate with helpers-<pin>.txt, ZE/ZP regs on r13, nights,
+Linux compile + sec-fix Linux-host reads on testbench_ubuntu.
 ## Voice gate rule (coordinator 2026-12-20): F:\ls-dev\c13\vgx.ps1 now takes -Helpers <helpers-<pin>.txt> and runs hhash.ps1 before the bench:
 every "exe" its config starts hashed against the pin's own ls-voice(-vk)/ls-tts(-vk)/ls-intent(-vk) builds (OK / DIFFERENT / not in the list;
 llama-server printed as not ours); a difference or no list = exit 7, not run (old runner kept as vgx-before-helpers.ps1). helpers-install-r62.txt
