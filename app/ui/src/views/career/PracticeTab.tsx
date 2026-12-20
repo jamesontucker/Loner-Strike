@@ -14,6 +14,7 @@ import { failed, type Career as CareerData, type Fail, type Night, type View } f
 import "./league.css";
 import "./practice.css";
 import { divName } from "./league/names";
+import { EarlierButton, seasonName, useEarlier, withEarlier } from "./earlier";
 
 /** What a round of practice teaches (knows.rs): a dry run 6, a scrim 5; plans not run that week fade 2 */
 const RATE = { dryrun: 6, spar: 5 } as const;
@@ -260,11 +261,14 @@ function FindScrim({ view, setView, booked, map, day }: { view: View; setView: (
   const { run, busy } = useActions();
   const c = view.career;
   const chan = "#find-a-scrim";
-  const lines = c.messages.filter((m) => m.chan === chan);
+  const now = c.messages.filter((m) => m.chan === chan);
+  // (the channel in the seasons before, read when asked: earlier.tsx)
+  const earlier = useEarlier(view);
+  const lines = withEarlier(earlier.older, chan, now, seasonName(t, { season: c.season, year: c.year }));
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
-  }, [lines.length]);
+  }, [now.length]);
   const nick = (who: string) => (who === "you" ? `[${c.clan.tag}]${t("locker.you")}` : c.players.find((p) => p.id === who)?.name ?? who);
   const nextMatch = c.nights.find((n) => n.state !== "done" && n.kind === "match");
   const foe = nextMatch ? (c.others.find((o) => o.id === nextMatch.vs)?.name ?? "").toLowerCase() : "";
@@ -284,7 +288,10 @@ function FindScrim({ view, setView, booked, map, day }: { view: View; setView: (
     <section className="pr-fsc" aria-label={chan}>
       <div className="pr-ttl"><b>{chan}</b><span>{t("practice2.topic")}</span></div>
       <div className="pr-log" ref={log} role="log">
-        {lines.map((m, i) => {
+        <EarlierButton e={earlier} />
+        {lines.map((l, i) => {
+          if (l.kind === "season") return <div key={`s${i}`} className="pr-ln pr-sys career-irc-season">— {l.name} —</div>;
+          const m = l.m;
           const text = t(gk(m.key, m.args?.g, m.args?.off), { ...(m.args as Record<string, string>), chan: chan.slice(1) });
           return (
             <div key={i} className="pr-ln">

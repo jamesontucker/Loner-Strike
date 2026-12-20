@@ -257,6 +257,8 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     // (the season's matches kept for the stats export under this season and year, before they
     // move on: statsexport.rs)
     super::statsexport::keep_season(c);
+    // (the season's Locker room into its own file, its messages and answered questions: archive.rs)
+    super::archive::move_season(c);
     // the season and year on
     let si = SEASONS.iter().position(|x| *x == c.season).unwrap_or(0);
     if si + 1 >= SEASONS.len() {
@@ -475,7 +477,7 @@ mod tests {
         assert!(c.nights.iter().all(|n| n.state != "done"));
         assert!(super::super::calendar::first_week_done(&c), "the first-week guide is once a career");
         // the stats export keeps the season under its own name
-        let kept = c.extra["statsSeasons"].as_array().unwrap();
+        let kept = &c.moved.stats;
         assert_eq!(kept.len(), 1);
         assert_eq!((kept[0]["season"].as_str().unwrap(), kept[0]["year"].as_u64().unwrap() as u32), (season.as_str(), year), "kept under the season it was");
         assert_eq!(kept[0]["matches"].as_array().unwrap().len(), 1);

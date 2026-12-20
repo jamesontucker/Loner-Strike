@@ -505,3 +505,5 @@
 .hm-what-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .hm-what-list li { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px solid rgba(0, 0, 0, .2); }
 .hm-what-list li:first-child { border-top: 0; padding-top: 0; }
+/* a season's name over the lines from the season before (earlier.tsx recentClan) */
+.career .wk-con-season { text-align: center; opacity: .75; }

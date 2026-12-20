@@ -194,6 +194,11 @@ pub fn import_photos(career_dir: &Path, c: &mut Career, photos: &Value) {
     use base64::Engine;
     let people: Vec<String> = c.players.iter().map(|p| p.id.clone()).chain(std::iter::once(YOU.to_string())).collect();
     for who in people {
+        // (nobody's looks made where there were none: an empty "you" once came in with every
+        // imported career, soak S-05)
+        if looks_of(c, &who).is_none() {
+            continue;
+        }
         let Some(m) = looks_mut(c, &who) else { continue };
         clean_models(m);
         let Some(old) = m.get("photo").and_then(Value::as_str).map(String::from) else { continue };
@@ -668,6 +673,19 @@ mod tests {
             c.players.push(Player { id: "p1".into(), name: "Leek".into(), clan: c.clan.id.clone(), ..Default::default() });
         }
         c
+    }
+
+    /// Soak S-05: importing a career with no looks of yours keeps it without them (no empty "you")
+    #[test]
+    fn importing_photos_adds_no_empty_you() {
+        let mut c = career();
+        c.extra.remove("you");
+        let before = c.clone();
+        let dir = std::env::temp_dir().join(format!("ls-persona-s05-{}", std::process::id()));
+        import_photos(&dir, &mut c, &serde_json::json!({}));
+        assert!(c.extra.get("you").is_none());
+        assert_eq!(c, before);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

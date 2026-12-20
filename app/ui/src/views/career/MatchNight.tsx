@@ -25,6 +25,7 @@ import { TrailSwitch } from "../TrailSwitch";
 import { KD, LiveMap } from "./live/LiveMap";
 import { useLive, useWatchSpeed, warmMapPicture, type LivePlayer } from "./live/useLive";
 import WatchMatch, { SpeedPick } from "./live/WatchMatch";
+import { recentClan } from "./earlier";
 
 export default function MatchNightPage({ view, setView, openTab }: TabProps) {
   const c = view.career;
@@ -86,7 +87,8 @@ function MatchNight({ n, view, setView, openTab }: P) {
   const bench = c.players.find((p) => p.clan === c.clan.id && p.bench);
   const youPlay = view.next?.id === n.id ? view.next.you_play !== false : !coachRole;
   // the clan channel's last lines: the server console's chat
-  const chat = c.messages.filter((m) => m.chan === "#clan").slice(-4);
+  // (a new season's first night: the last lines before it, with their season: earlier.tsx)
+  const chat = recentClan(view, t, 4);
   const steps = [
     { done: view.waiting === 0, title: t("week2.night.steps.locker"), sub: view.waiting ? t("night.waitingAnswers", { count: view.waiting }) : t("week2.night.steps.lockerOk") },
     { done: false, title: t("week2.night.steps.game"), sub: t("week2.night.steps.gameSub") },
@@ -130,9 +132,9 @@ function MatchNight({ n, view, setView, openTab }: P) {
             <div className="sys">{rulesLine(n, c)}</div>
             {/* (the clan's channel under the server's lines, said as such: not server chat; C-025) */}
             {chat.length > 0 && <div className="sys wk-con-chan">{t("week2.night.conChan", { chan: `#${slug(c.clan.name)}` })}</div>}
-            {chat.map((m) => (
+            {chat.map((x, i) => x.kind === "season" ? <div key={`s${i}`} className="sys wk-con-season">— {x.name} —</div> : ((m) => (
               <div key={m.n} className="wk-con-irc">&lt;{m.who === "you" ? t("lineup.you") : c.players.find((p) => p.id === m.who)?.name ?? m.who}&gt; {t(gk(m.key, m.args?.g, m.args?.off), { ...(m.args as Record<string, string>), chan: slug(c.clan.name) })}</div>
-            ))}
+            ))(x.m))}
             {view.recordings && view.recordings.keep !== 0 && <div className="sys">* {t("week2.night.conRecorded")}</div>}
           </div>
           {isNext && n.state === "next" && (

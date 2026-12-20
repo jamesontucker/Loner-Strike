@@ -1800,7 +1800,11 @@ mod tests {
             assert!(v["world"]["regions"].as_array().unwrap().len() == 7);
             // saved here and read back the same
             save::save_to(&folder, &c).unwrap();
-            assert_eq!(save::load_from(&folder).unwrap().0, c, "{name}");
+            // (an older save's stats seasons go to stats.json on its first save: archive.rs)
+            let mut saved = c.clone();
+            saved.extra.remove(super::super::archive::STATS_KEY);
+            assert_eq!(save::load_from(&folder).unwrap().0, saved, "{name}");
+            assert_eq!(super::super::archive::stats(&folder, &saved).len(), c.extra.get(super::super::archive::STATS_KEY).and_then(|v| v.as_array()).map_or(0, |a| a.iter().filter(|s| super::super::ladder::history(&c).iter().any(|h| h["season"] == s["season"] && h["year"] == s["year"])).count()), "{name}: the stats seasons in stats.json");
             c.fund = c.fund.max(2000);
             c.league.as_mut().unwrap().level = "quick".into();
             // what's waiting (premade-week6 had real league matches queued on Balanced) settles on Quick

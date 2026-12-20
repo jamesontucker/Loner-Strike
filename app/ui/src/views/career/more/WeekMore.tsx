@@ -6,6 +6,7 @@ import { postJson, useActions } from "../../../api";
 import { fmtDate, useT } from "../../../i18n";
 import { BusyButton, useToast } from "../../../ui";
 import { slug } from "../parts";
+import { recentClan } from "../earlier";
 import type { TabProps } from "../tabProps";
 import { failed, type Night, type View } from "../types";
 import { goTo, weekDays, type Day } from "../weekKit";
@@ -133,7 +134,8 @@ export function RestPanels({ view }: { view: View }) {
   const nextRest = c.nights.find((x) => x.state !== "done" && kindOf(x) === "rest");
   const restDay = dayOf(days, nextRest);
   const name = (id: string) => c.players.find((p) => p.id === id)?.name ?? id;
-  const chat = c.messages.filter((m) => m.chan === "#clan" && m.who && m.who !== "*").slice(-3);
+  // (a new season's first week: the last lines before it, with their season: earlier.tsx)
+  const chat = recentClan(view, t, 3, (m) => !!m.who && m.who !== "*");
   const line = (p: { id: string; tired: number; word: string }) =>
     p.word === "worn" ? t(restDay ? "moreLeague.tired.wornDay" : "moreLeague.tired.worn", { day: restDay }) : p.word === "tired" ? t("moreLeague.tired.tired") : p.tired < 20 ? t("moreLeague.tired.fresh") : t("moreLeague.tired.fine");
   return (
@@ -174,9 +176,11 @@ export function RestPanels({ view }: { view: View }) {
           {chat.length ? (
             <div className="lg-event plain">
               <div className="eb">
-                {chat.map((m) => (
-                  <div key={m.n}>
-                    <span className="nn">{`<${m.who === "you" ? t("locker.you") : name(m.who)}>`}</span> {postText(m.key, m.args)}
+                {chat.map((x, i) => x.kind === "season" ? (
+                  <div key={`s${i}`} className="wk-dim" data-season>— {x.name} —</div>
+                ) : (
+                  <div key={x.m.n}>
+                    <span className="nn">{`<${x.m.who === "you" ? t("locker.you") : name(x.m.who)}>`}</span> {postText(x.m.key, x.m.args)}
                   </div>
                 ))}
               </div>

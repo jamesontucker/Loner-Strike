@@ -288,12 +288,13 @@ fn l07_retirements_open_tryouts_once() {
         for p in c.players.iter_mut().filter(|p| p.clan == me) {
             p.age = 45;
         }
-        let m0 = c.messages.len();
+        // (the season's lines move out at the turn, archive.rs: the turn's own are numbered from here)
+        let n0 = c.next_n();
         turn_season(&mut c).unwrap();
         let retired = c.players.iter().filter(|p| p.extra.get("left").is_some_and(|l| l["why"] == "retired")).count();
         if tryouts::signed(&c) < tryouts::NEED && retired >= 2 {
-            let reopens = c.messages[m0..].iter().filter(|m| m.key.starts_with("tryouts.irc.reopen")).count();
-            let orphans = c.messages[m0..].iter().filter(|m| m.chan == "#findclan" && c.player(&m.who).is_none()).count();
+            let reopens = c.messages.iter().filter(|m| m.n >= n0 && m.key.starts_with("tryouts.irc.reopen")).count();
+            let orphans = c.messages.iter().filter(|m| m.n >= n0 && m.chan == "#findclan" && c.player(&m.who).is_none()).count();
             assert_eq!((reopens, orphans), (1, 0));
             return;
         }

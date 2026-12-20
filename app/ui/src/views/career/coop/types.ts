@@ -30,7 +30,8 @@ export type FriendView = {
   next: { id: string; /** the night's uid (unique across seasons) */ key?: string; kind: string; vs: string; map: string; at: number | null; state: string; how: string; in_five: boolean } | null;
   table: { name: string; division: string; rows: { clan: string; ours: boolean; played: number; won: number; lost: number; drawn: number; diff: number }[] } | null;
   results: { night: string; kind: string; vs: string; map: string; score: [number, number]; how: string; mine: { k: number; d: number; hs: number; adr: number; mvp: boolean } | null }[];
-  clan: { n: number; who: string; name: string; key: string; args: Record<string, unknown> }[];
+  /** #clan's last lines; at a season's start the ones before it carry their season (archive.rs recent) */
+  clan: { n: number; who: string; name: string; key: string; args: Record<string, unknown>; season?: string; year?: number }[];
   ready: { night: string; since: number; wait: number; mine: string | null; answers: { name: string; answer: string }[] } | null;
   server: { up: boolean; night: string; in: boolean; live?: { round: number; maxrounds: number; score: [number, number] } | null } | null;
   budget: { cap: number; min: number; max: number; positions: string[]; guns: string[]; full: boolean };
