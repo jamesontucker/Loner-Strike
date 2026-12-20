@@ -35,6 +35,13 @@ do-install-r60.cmd / careers60.ps1. Bench (Windows VM, owner OK): rel18 = NSIS i
 (sidecars voice/voice-vk/tts/tts-vk rebuilt from r62; intent/playitd as rel13; version set to 2.0.0 by --config for the bench only - the
 tree says 1.1.0 until the release bump). 1.1.0's released setup copied to S:\ls-agents\wintest (sha256 6FD3308EEF76...). Note: a fresh
 install fetches the released brain ls30 (foundation.rs), not r12, until the brain release is cut.
+Built: pkg18 exe ED978044188435A6... (INST18END 0); v11 4E4623D4886E...; rel18 Loner-Strike_2.0.0_x64-setup.exe BE3E7D8E4334074F...
+(112569851 B, in wintest as ...-r62-1e406c756.exe; first try failed on resources\linux placeholders, added as rel13 had them). Found: installs 3/4
+laid 12-16 ls-voice/ls-tts builds (no 52f41fdeb, the first-hour Instant panic fix): stage18 now lays rel18's r62-built ones (F:\ls-dev\c18:
+voice B7C26FD001FA, voice-vk 9BE490EF33FB, tts D226D37BB020, tts-vk 737B37C1FE8C); rollback-c13k lays install 3's back (now D50A1C75EA3B).
+side18 on r62: tts 24/0, voice 38/0. r18re: stab-fix 71 / wk 70+1 skip, uxc-wk 32, hostux-wk 216 + 1 red (WebKit can't grant clipboard
+permissions): test-only fix wkclip-120 b8570f227, WebKit 6/6 Chromium 12/12 - merge into feat14 after the install. f14r19: G13A 0, GHASH OK,
+gn13 TESTS 2540/0 (MCP coverage, questions, nights), Playwright parts running.
 ## **Install 4 pin install-r62 1e406c756** = r61 + the 5 Windows test fixes 920d47cd2 + ux-c f6013e36b (plugins-share-io: Import under More;
 left-out-banner ignores WebKit's cut-off-fetch reports) + ux-a adb7d320a (bot-unsaved clicks a Play row; BotVoices.tsx: a voices reply without
 pack/live no longer crashes the Bots page - a real-app fix) + ux-b 9eac6a43d (hostux-scope closes its sheet by its button; 10 s action timeout).
