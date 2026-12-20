@@ -106,12 +106,81 @@ fn put_games_back(log: &mut Log) -> i32 {
     code
 }
 
-/// Library › Mods › Remove for one game, run here (setup::uninstall_now).
+/// Library › Mods › Remove for one game, run here (setup::uninstall_now), then what Loner-Strike and
+/// the AMX Mod X it put in wrote there outside its record (leftovers).
 fn put_back(install: &crate::steam::Install, game: &str, res: &Path) -> Result<(), String> {
+    let game_dir = install.hl.join(game);
+    let amxx_ours = amxx_was_ours(&crate::setup::record::Record::open(&game_dir));
     let plan = crate::setup::plan_uninstall(install.clone(), &[game.to_string()], None, res)?;
     let hl = install.hl.clone();
     let store = std::sync::Arc::new(crate::gamebanana::MapStore::new(&hl, &hl.join(game), &crate::sys::app_dir(), std::sync::Arc::new(std::sync::Mutex::new(None))));
-    crate::setup::uninstall_now(plan, res, Some(store))
+    crate::setup::uninstall_now(plan, res, Some(store))?;
+    leftovers(&game_dir, amxx_ours);
+    Ok(())
+}
+
+/// Whether AMX Mod X was Loner-Strike's own (its module in the record with no original kept: the
+/// game had none before setup), so what it wrote while it ran is Loner-Strike's to take away too.
+fn amxx_was_ours(rec: &crate::setup::record::Record) -> bool {
+    rec.data.files.get("addons/amxmodx/dlls/amxmodx_mm.dll").is_some_and(|f| f.backup.is_none())
+}
+
+/// What's left in a game folder after the record's files are gone, written by Loner-Strike and its
+/// plugins while the game ran rather than installed (r63 Windows bench: 25,604 files stayed under
+/// addons\amxmodx after the record's own were removed, nearly all the bot voice pack):
+/// - always: the bot voice pack and the plugins' own data (data\gm_botvoice, gm_micspam, gamemodes),
+///   Loner-Strike's own plugins (gm_*) and mode sources it compiled from (scripting\zp5*), and the
+///   files the app writes into the game (loner_start.cfg, BotProfile_Career.db);
+/// - when AMX Mod X was Loner-Strike's: what AMX Mod X itself wrote while it ran (logs, data\vault,
+///   data\lang, data\csstats.dat, configs\cmdaccess.ini, configs\zp50).
+/// Anything else stays (a plugin of the player's own, their maps and plans); folders left empty go.
+/// Returns how many entries were removed.
+pub(crate) fn leftovers(game_dir: &Path, amxx_ours: bool) -> usize {
+    let amxx = game_dir.join("addons").join("amxmodx");
+    let mut gone = 0;
+    let mut rm = |p: PathBuf| {
+        let ok = if p.is_dir() { std::fs::remove_dir_all(&p).is_ok() } else { p.is_file() && std::fs::remove_file(&p).is_ok() };
+        if ok {
+            gone += 1;
+        }
+    };
+    for d in ["data/gm_botvoice", "data/gm_micspam", "data/gamemodes", "scripting/zp5", "scripting/zp5_include"] {
+        rm(amxx.join(d));
+    }
+    for d in ["plugins", "scripting"] {
+        for e in std::fs::read_dir(amxx.join(d)).into_iter().flatten().flatten() {
+            if e.file_name().to_string_lossy().starts_with("gm_") && e.path().is_file() {
+                rm(e.path());
+            }
+        }
+    }
+    for f in ["loner_start.cfg", "BotProfile_Career.db"] {
+        rm(game_dir.join(f));
+    }
+    if amxx_ours {
+        for d in ["logs", "data/vault", "data/lang", "data/csstats.dat", "configs/cmdaccess.ini", "configs/zp50"] {
+            rm(amxx.join(d));
+        }
+    }
+    prune_empty(&game_dir.join("addons"));
+    gone
+}
+
+/// Removes the folders under (and including) `dir` that hold no files.
+fn prune_empty(dir: &Path) -> bool {
+    let Ok(rd) = std::fs::read_dir(dir) else { return false };
+    let mut empty = true;
+    for e in rd.flatten() {
+        let p = e.path();
+        if p.is_dir() && !p.is_symlink() {
+            if !prune_empty(&p) {
+                empty = false;
+            }
+        } else {
+            empty = false;
+        }
+    }
+    empty && std::fs::remove_dir(dir).is_ok()
 }
 
 /// Folders whose programs' firewall rules are the app's: its own folder and its servers'.
@@ -175,6 +244,51 @@ mod tests {
         for (f, t) in own {
             assert_eq!(std::fs::read_to_string(g.join(f)).unwrap(), t, "{f} is the player's");
         }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// r63 Windows bench: after the record's files went, the bot voice pack, the plugins' data and
+    /// AMX Mod X's own runtime files stayed. They go; a plugin of the player's own and their plans stay.
+    #[test]
+    fn leftovers_go_and_the_players_own_stay() {
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "leftover-").unwrap();
+        let g = root.join("cstrike");
+        let made = [
+            "addons/amxmodx/data/gm_botvoice/preview/kai.ogg",
+            "addons/amxmodx/data/gm_botvoice/voices.ini",
+            "addons/amxmodx/data/gm_micspam/x.wav",
+            "addons/amxmodx/data/gamemodes/status.json",
+            "addons/amxmodx/plugins/gm_simrec.amxx",
+            "addons/amxmodx/scripting/gm_simrec.sma",
+            "addons/amxmodx/scripting/zp5/zp50_core.sma",
+            "addons/amxmodx/logs/L20261220.log",
+            "addons/amxmodx/data/vault/x.vault",
+            "addons/amxmodx/data/csstats.dat",
+            "addons/amxmodx/configs/cmdaccess.ini",
+            "loner_start.cfg",
+            "BotProfile_Career.db",
+        ];
+        let own = ["addons/amxmodx/plugins/my_plugin.amxx", "maps/de_dust2.mine.lsp", "config.cfg"];
+        for f in made.iter().chain(own.iter()) {
+            let p = g.join(f);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, b"x").unwrap();
+        }
+        assert!(leftovers(&g, true) >= 10);
+        for f in made {
+            assert!(!g.join(f).exists(), "{f} should go");
+        }
+        for f in own {
+            assert!(g.join(f).is_file(), "{f} is the player's");
+        }
+        // (the empty folders went, the one with the player's plugin stayed)
+        assert!(!g.join("addons/amxmodx/data").exists() && !g.join("addons/amxmodx/logs").exists());
+        assert!(g.join("addons/amxmodx/plugins").is_dir());
+        // AMX Mod X the player had before: its own files stay
+        std::fs::create_dir_all(g.join("addons/amxmodx/logs")).unwrap();
+        std::fs::write(g.join("addons/amxmodx/logs/L1.log"), b"x").unwrap();
+        leftovers(&g, false);
+        assert!(g.join("addons/amxmodx/logs/L1.log").is_file());
         let _ = std::fs::remove_dir_all(&root);
     }
 
