@@ -1055,7 +1055,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/community/unlist", &["key", "action"]),
     ("/api/tools/community/update", &["key"]),
     ("/api/tools/compile/logs/open", &["map", "which"]),
-    ("/api/tools/compile/start", &["name", "preset", "profile", "install", "cordon", "cordons", "cordon_options", "all_cores"]),
+    ("/api/tools/compile/start", &["name", "preset", "profile", "install", "install_if_can", "cordon", "cordons", "cordon_options", "all_cores"]),
     ("/api/tools/compile/profiles/delete", &["name"]),
     ("/api/tools/compile/profiles/save", &["name", "replace", "note", "stages", "switches"]),
     ("/api/tools/creatures/send", &["types", "remove"]),
@@ -1812,7 +1812,8 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if let Some((_, what)) = overwrites.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
     }
-    if route == "/api/tools/compile/start" && on("install") {
+    // (install_if_can, UX audit C's plain Compile: it puts the map in the game too when it can, so it asks the same)
+    if route == "/api/tools/compile/start" && (on("install") || on("install_if_can")) {
         return Policy::Ask("compile a map and install it into the game".into());
     }
     // a new prefab only adds to the library; replacing one of yours overwrites it
