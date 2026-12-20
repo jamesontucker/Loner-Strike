@@ -22,7 +22,7 @@ export function openTab(tab: string, sub?: string) {
   pendingSub = sub ? { sub, at: Date.now() } : null;
   if (nav.server) return nav.openServerTab(tab as Section);
   // (your own game's AI & voice is a tab of its Bots page)
-  if (["ai", "voice", "chatty", "aiConversation"].includes(tab)) return openBots("ai");
+  if (["ai", "voice", "chatty", "aiConversation"].includes(tab)) return openBots("ai", tab === "voice" ? "voice" : tab === "ai" ? "" : "chat");
   const page = OWN_PAGE[tab];
   if (page) nav.go(page);
 }

@@ -93,7 +93,8 @@ test("Settings: the same list; a narrow window has the select with its groups", 
 test("Bots: its groups, AI & voice's blocks and Memory in one list; a block opens its tab", async ({ page }) => {
   // (Bots' own fakes: AI & voice's answers)
   const { errors } = await open(page, { voice: voice(true), ai: ai(true) });
-  await expect(heads(page, "bots-nav")).toHaveText(["Bots", "AI & voice"]);
+  // (grouped by who's talking, ux-a-120)
+  await expect(heads(page, "bots-nav")).toHaveText(["How they play", "What bots say", "What you say to them", "Who they are"]);
   await expect(on(page, "bots-nav")).toHaveText("Difficulty & style");
   await items(page, "bots-nav").filter({ hasText: /^Bot voices$/ }).click();
   await expect(page.locator("[data-bots-tab]")).toHaveAttribute("data-bots-tab", "ai");
