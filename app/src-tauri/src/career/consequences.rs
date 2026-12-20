@@ -53,7 +53,7 @@ pub struct Hard {
     pub losing_seasons: usize,
 }
 
-pub const HARD: Hard = Hard { quit_morale: -4, broke_weeks: 4, drop_zone: 1, bills_first: true, losing_seasons: 2 };
+pub const HARD: Hard = Hard { quit_morale: -4, broke_weeks: 5, drop_zone: 1, bills_first: true, losing_seasons: 2 };
 
 /// Hardcore's pressures now (one function, so a test build's soak can try others)
 pub fn hard() -> Hard {

@@ -573,7 +573,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   // (S-06: Hardcore's warnings are in Needs you, each with where to act on it)
   const warn = page.locator(".hm-needs");
   await expect(warn).toContainText("The fund can't pay its bills.");
-  await expect(warn).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 4 unpaid weeks in one season, still broke when it ends, and the clan is done.");
+  await expect(warn).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 5 unpaid weeks in one season, still broke when it ends, and the clan is done.");
   await expect(warn).toContainText("Someone wants out.");
   await expect(warn.getByRole("button", { name: "Open the fund" })).toBeVisible();
   await expect(warn.getByRole("button", { name: "See the team" })).toBeVisible();
@@ -619,9 +619,10 @@ test("S-06: Hardcore's danger in Needs you, on the Fund page, and Standard's Wee
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "hardcore-needs");
   // the Fund: the unpaid weeks counted, and the ways out
-  await needs.getByRole("button", { name: "Open the fund" }).click();
+  await expect(needs.getByRole("button", { name: "Open the fund" })).toHaveCount(2);
+  await needs.getByRole("button", { name: "Open the fund" }).first().click();
   const fund = page.locator(".career-fund-broke");
-  await expect(fund).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 4 unpaid weeks in one season, still broke when it ends, and the clan is done.");
+  await expect(fund).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 5 unpaid weeks in one season, still broke when it ends, and the clan is done.");
   await expect(fund).toContainText("Ways out: win");
   await expect(fund).toContainText("The fund can't cover next week's bills. It has -$12, and the server and Vent you keep cost $10 a match week. On Hardcore the bills are paid first, before anyone chips in");
   expect(await noSideScroll(page)).toBe(true);
