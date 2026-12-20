@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## **install-r63c 06f9ba92e** (cut 15:3x, after install 5) = r63 + r63b (uninstaller box) + cpuai c3087dfe8 + winfix d5f29efd7 (+14188483f) +
+ux-a-modes cba950f2d (mode groups); PC tree = the pin (63 changed files blob-checked). Helper sources unchanged since r63: c21 builds reused,
+helpers-install-r63c.txt = r63's list. Running: inst22 -> pkg22 (installer v13, same brain r13c; rollback-c13m -> install 5, keep-c13-0b8e6b289
+A9B6E439154D); rel21n (NSIS only, r63c src) for the bench's 1.1.0 -> r63c -> uninstall recheck; gates f14r22a (+ crtgate.ps1 with the pin's
+vcrt, CRTGATE) / f14r22b; r22vg incl. Cpu with F:\ls-dev\c22\llama-cpu (the CPU llama.cpp + the pin's vcrt 0F885B50/D5E4D9A3/1F2D41C4).
 ## **Install 5 INSTALLED 2026-12-20 15:17-15:2x** (owner's PC): install-r63 0b8e6b289, exe A9B6E439154D (pkg21), brain r13c 8E0C6E398BCE in tester,
 cstrike, czero; helpers from the pin (c21: voice 25D33A3C0825/vk ED0D17B88828, intent 65FBA05D4031/vk 6AACDAE8C7DC, tts 71A861A9AA9B/vk DAD51740D809);
 every compiled part rebuilt by the include fix (outdated list had all modes). post-r63.log: tester running, 8/40 plugins, voice heard both clips,
