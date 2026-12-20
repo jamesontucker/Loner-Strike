@@ -28,14 +28,16 @@ function add(key: string, v: string) {
   }
 }
 
-/** A match week's money: what comes in (the last week's ledger, else the members' chip-in) and what
- *  the server and Vent cost; short: the fund can't pay them (K-15: the fund never goes below $0,
- *  what matters is that it can't pay) */
+/** A match week's money: what comes in (the last match week's ledger entry, else the members' chip-in)
+ *  and what the server and Vent cost; short: the fund can't pay them (K-15: the fund never goes below $0,
+ *  what matters is that it can't pay). Only a match week's entry (its `night`) is a week's money: gear,
+ *  cup fees and prizes, Locker room spends and the season's turn are entries of their own, already in
+ *  the fund, and taken as the week they made a false "can't pay" (or hid a real one; IA-1) */
 export function fundWeek(view: View) {
   const c = view.career;
   const m = view.money;
   const members = c.players.filter((p) => p.clan === c.clan.id && p.id !== "you").length;
-  const last = m?.ledger?.[m.ledger.length - 1];
+  const last = m?.ledger?.filter((x) => x.night).pop();
   const moneyIn = last ? last.lines.filter((l) => l.amount > 0).reduce((x, l) => x + l.amount, 0) : (m?.costs.chipIn ?? 0) * members;
   const cost = m ? (m.keep.server ? m.costs.server : 0) + (m.keep.vent ? m.costs.vent : 0) : 0;
   const moneyOut = last ? -last.lines.filter((l) => l.amount < 0).reduce((x, l) => x + l.amount, 0) : cost;
