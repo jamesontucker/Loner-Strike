@@ -29,6 +29,12 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Install 4: stab-fix-plugins-120 **4deede779** merged clean (PL-1 career_caller living only again - the dead-caller hold back, overrule over a dead
+caller still answered and counted, N-08 kept; PL-4 held line only by that bot (userid); PL-2 base.cfg immunity 0 + ls_heal_slot 1; PL-3 hidden saved
+rows dropped; PL-5 mic spam/sounds/voice off ends a run; PL-6 people buffers 1024; PL-7 BB levels; PL-8 ls_turret_config; PL-9 DM no-guns fallback;
+PL-10 SH XP table; [call_plant]/[call_hunt] for r12's ls_call_t in every language; its selftests people 32, botvoice 40, botchat 1492) -> **install-r60i
+c91c41ae6** (also local tests' log flush b763b5b0f). Owed on it: the held-suggestion bench night + Practice dead-caller check on the merged plugins
+(ghash first).
 ## Install 4: ux-a follow-up 359be18ae (Library's remembered Bot people/Bot chat opens in Play) -> 1a59e7233; stab-fix-app-120 **b08d35d65** merged
 clean (14 commits: H1 remote read_in/write_in for Linux tables, M2 table edits to the machine and the copy here, M1/UI-01 mode-tables in
 about_the_server + control::rules Admins only, L3 GDK_BACKEND out of child processes, L4 soundboard push only with gm_botvoice + mic spam on and
