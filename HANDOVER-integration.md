@@ -46,6 +46,15 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Brain r13 BUILT from ls-120r13 40d3bdb8: Windows F:\ls-dev\r13brain\brain-r13.dll sha256 688fa2d035a56adc... (MSBuild rc 0, incremental);
+Linux testbench_ubuntu ~/int-linux/cs-r13.so sha256 b6a4c72b5bba8b94... (glibc_test rc 0, max GLIBC_2.7).
+## SEC-H1 through the app's own SSH path (owner-approved temporary key, 2026-12-20 ~10:3x): throwaway ed25519 in F:\ls-dev\tmp\sech1, its
+line appended on the bench with from="192.168.68.52" + comment ls-integration-sech1-temp; remote::tests::sec_h1_on_a_real_machine from the PC
+(feat14 9845f0cd3 tree): limits Some(nerv); 12/12 PASS (server.cfg / users.ini / inside link read; missing None; the 3 links out Err "Not read:
+outside this server's folder"; cat_files Y,N,N,N,Y; console read; console as a link out: nothing; outside unchanged; cleaned up). ensure_fence
+put this build's lsjail (5914af59) on - real upgrade path - and dd713677 was put back after. Removed: the authorized_keys line (0 left, the
+owner's Mac login still works, file 600), the key folder on the PC, the test folders (0 left); the PC's ssh to the bench is refused again.
+(The PC's known_hosts got the bench's host key at an earlier accept-new probe - left, not ours to edit.)
 ## Brain r13 (2026-12-20 10:2x): ls-120r13 **40d3bdb8** = ls-120r12 de09fc17 + ls-120stabfix ecafab34 (--no-ff; STAB BR-1..BR-13, brainfix's
 final head; its own checks on s3 builds of that head: nav crash, plan switching, ride stops, fuzz c1/z1, dustwood, classic - all passed). Built
 here from the merged branch: Windows rg13.cmd -> F:\ls-dev\r13brain\brain-r13.dll, Linux ~/int-linux/lbld13.sh -> ~/int-linux/cs-r13.so (brainfix's
