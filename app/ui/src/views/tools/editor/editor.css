@@ -253,3 +253,7 @@
 }
 .editor-page .tools-canvas { min-height: 240px; }
 .editor-page .ed-dock-bottom-area:not(.folded) { flex: 0 1 auto; min-height: 96px; }
+
+/* 2.0 (UX audit C): the start card's "Fixing a map you already have?" */
+.editor-start-bsp { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, rgba(255,255,255,.08)); }
+.editor-start-bsp p { margin: 0 0 8px; }
