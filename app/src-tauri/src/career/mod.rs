@@ -1596,6 +1596,17 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
         }
         match req.what.as_str() {
             "continue" => {
+                // (a Hardcore clan that has earned its end ends here too, never carried past it; HC-2)
+                match season_end_death(&mut c) {
+                    Ok(true) => {
+                        return match save::save_to(&save::dir(&c.id), &c) {
+                            Ok(()) => ok(view(&c, None)),
+                            Err(e) => err(e),
+                        }
+                    }
+                    Ok(false) => {}
+                    Err(e) => return err(e),
+                }
                 era::go_on_after(&mut c);
                 if let Err(e) = turn_season(&mut c) {
                     return err(e);
@@ -3125,33 +3136,15 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
             return err(crate::i18n::Msg::new("career.finaleFirst", "That was the era's last season. See its finale in League first.").en());
         }
         // Hardcore: the clan may die here (last in Open twice, broke all season, the roster walking out)
-        if let Some(how) = consequences::death(&c, &people::wants_out(&c)) {
-            if let Some(s) = c.league.as_ref() {
-                if !s.ended.is_empty() {
-                    if let Some(why) = worlds::holds_season(&c) {
-                        return err(why);
-                    }
+        match season_end_death(&mut c) {
+            Ok(true) => {
+                return match save::save_to(&save::dir(&c.id), &c) {
+                    Ok(()) => ok(view(&c, None)),
+                    Err(e) => err(e),
                 }
             }
-            if c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
-                return err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
-            }
-            // (its match on the hidden server, a regional cup's or the LAN's, stops with it; L-05)
-            yield_league(&mut c);
-            consequences::die(&mut c, how, now());
-            // (and into the Hall of Fame with the legacies)
-            if let Some(mut d) = consequences::dead(&c) {
-                d["clan"] = json!(c.clan.name);
-                d["tag"] = json!(c.clan.tag);
-                d["career"] = json!(c.id);
-                d["custom"] = json!(budget::custom_world(&c));
-                era::add_to_hall(&save::root(), &d);
-            }
-            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "died", "how": how, "season": c.season, "year": c.year}));
-            return match save::save_to(&save::dir(&c.id), &c) {
-                Ok(()) => ok(view(&c, None)),
-                Err(e) => err(e),
-            };
+            Ok(false) => {}
+            Err(e) => return err(e),
         }
         if let Err(e) = turn_season(&mut c) {
             return err(e);
@@ -3162,6 +3155,36 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         }
     })
     .await
+}
+
+/// Hardcore, as the season turns: the clan dies here when it has earned it (last in Open twice, broke
+/// all season, the roster walking out), into the Hall of Fame. Whether it died (the caller saves it);
+/// an error when the season can't turn yet. Both ways on: Next season and the era finale's Continue (HC-2)
+fn season_end_death(c: &mut Career) -> Result<bool, String> {
+    let Some(how) = consequences::death(c, &people::wants_out(c)) else { return Ok(false) };
+    if let Some(s) = c.league.as_ref() {
+        if !s.ended.is_empty() {
+            if let Some(why) = worlds::holds_season(c) {
+                return Err(why);
+            }
+        }
+    }
+    if c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
+        return Err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
+    }
+    // (its match on the hidden server, a regional cup's or the LAN's, stops with it; L-05)
+    yield_league(c);
+    consequences::die(c, how, now());
+    // (and into the Hall of Fame with the legacies)
+    if let Some(mut d) = consequences::dead(c) {
+        d["clan"] = json!(c.clan.name);
+        d["tag"] = json!(c.clan.tag);
+        d["career"] = json!(c.id);
+        d["custom"] = json!(budget::custom_world(c));
+        era::add_to_hall(&save::root(), &d);
+    }
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "died", "how": how, "season": c.season, "year": c.year}));
+    Ok(true)
 }
 
 /// The season turns: the ladder, then the off-season (those who want out leave; tryouts open when

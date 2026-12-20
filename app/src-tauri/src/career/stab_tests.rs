@@ -297,3 +297,49 @@ fn stab_c8_the_reply_shows_the_new_caller() {
     let last = v["career"]["messages"].as_array().unwrap().iter().rev().find(|m| m["chan"] == "#clan").unwrap();
     assert_eq!((last["who"].as_str(), last["key"].as_str()), (Some(now.as_str()), Some("role.irc.callerBenched")), "STAB-C8: the handover line is in the reply");
 }
+
+/// HC-2: at the era's finale, a Hardcore clan that has earned its end (here three of the four who
+/// play with you walking out) can't pick Continue past it: Continue runs the same death check as
+/// Next season
+#[tokio::test(flavor = "multi_thread")]
+async fn hc2_the_finales_continue_runs_the_death_check() {
+    use axum::extract::{Path as UrlPath, State};
+    use axum::http::HeaderMap;
+    use axum::Json;
+    let mut h = HeaderMap::new();
+    h.insert("x-panel", "1".parse().unwrap());
+    let st = std::sync::Arc::new(crate::server::AppState {
+        current: std::sync::RwLock::new(None),
+        hosts: std::sync::RwLock::new(vec!["127.0.0.1:1".into()]),
+        lan_hosts: std::sync::RwLock::new(vec![]),
+        token: std::sync::RwLock::new(String::new()),
+        app: std::sync::OnceLock::new(),
+        phone: std::sync::Mutex::new(crate::app_api::Phone::default()),
+    });
+    let mut c = new_career("c-stab-hc2", "cstrike", 1);
+    c.consequences = "hardcore".into();
+    c.year = era::FINALE_YEAR;
+    c.season = "winter".into();
+    c.league.as_mut().unwrap().level = "quick".into();
+    for _ in 0..40 {
+        let Some(n) = c.nights.iter().find(|n| n.state != "done" && n.kind == "match").cloned() else { break };
+        let o = save::Outcome { score: [16, 10], how: "play".into(), ..Default::default() };
+        c.night_mut(&n.id).unwrap().state = "done".into();
+        season::after_my_night(&mut c, &n, &o);
+    }
+    assert!(era::finale_due(&c), "2007's end: the finale");
+    let me = c.clan.id.clone();
+    for p in c.players.iter_mut().filter(|p| p.clan == me && !p.bench && p.id != "you").take(3) {
+        p.feel = -5;
+    }
+    assert_eq!(consequences::death(&c, &people::wants_out(&c)), Some("walkout"));
+    let dir = save::dir(&c.id);
+    let _ = std::fs::remove_dir_all(&dir);
+    save::save_to(&dir, &c).unwrap();
+    let (_, Json(v)) = api_finale(State(st), UrlPath(c.id.clone()), h, Json(FinaleReq { what: "continue".into() })).await;
+    let back = load(&c.id).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(v["error"].is_null(), "{v}");
+    assert!(consequences::dead(&back).is_some(), "HC-2: the clan that walked out went on past the finale (now {} {})", back.season, back.year);
+    assert_eq!((back.season.as_str(), back.year), ("winter", era::FINALE_YEAR), "it ended where it died");
+}
