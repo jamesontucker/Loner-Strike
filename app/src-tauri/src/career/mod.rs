@@ -783,6 +783,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
             }
             let _ = std::fs::remove_file(g.dir.join(format!("maps/{}.knows", knows::FILE)));
         }
+        let this_try = o.clone();
         if o.resumed_at > 0 {
             if let Some(before) = &n.so_far {
                 o = night::merge(before, &o, o.resumed_at);
@@ -791,7 +792,7 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         // (a night whose clans got mixed across the sides isn't taken as played: it stops at the
         // last good round and goes on from there, never a result built on the wrong teams; N-01)
         if let Some(cut) = o.log.iter().position(|r| r.mixed) {
-            let mut kept = night::cut_at(&o, cut);
+            let mut kept = night::cut_mixed(n.so_far.as_ref().filter(|_| this_try.resumed_at > 0), &this_try, &o, cut);
             // (this try's recording kept with what's kept of it, as a stop's is: N-03)
             if let Some(r) = recording.filter(|_| cut as u32 > o.resumed_at) {
                 kept.parts.push((r, o.resumed_at));

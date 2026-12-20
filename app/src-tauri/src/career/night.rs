@@ -642,13 +642,53 @@ pub fn cut_at(o: &Outcome, r: usize) -> Outcome {
     for t in 0..2 {
         for l in out.teams[t].iter_mut() {
             let key = |who: &str| who == l.id || (!l.name.is_empty() && who == l.name);
+            // (from the kept rounds' kills and log: the kills, headshots, deaths, each round's 3K/4K/5K
+            // as gm_scrim counts them, the clutches)
             l.k = out.kills.iter().filter(|k| key(&k.by)).count() as u32;
             l.d = out.kills.iter().filter(|k| key(&k.of)).count() as u32;
             l.hs = out.kills.iter().filter(|k| key(&k.by) && k.hs).count() as u32;
+            let mut per_round = std::collections::BTreeMap::<u32, u32>::new();
+            for k in out.kills.iter().filter(|k| key(&k.by)) {
+                *per_round.entry(k.round).or_default() += 1;
+            }
+            l.k3 = per_round.values().filter(|n| **n == 3).count() as u32;
+            l.k4 = per_round.values().filter(|n| **n == 4).count() as u32;
+            l.k5 = per_round.values().filter(|n| **n >= 5).count() as u32;
+            l.clutch = out.log.iter().filter(|x| !x.clutch.is_empty() && key(&x.clutch)).count() as u32;
+            // (what's counted for the whole try only - damage, plants, defuses, team kills - in the
+            // share of their rounds that's kept: never the dropped rounds' too, CUT-1)
+            // (a line without its rounds: the try's)
+            let (played, kept) = if l.rounds > 0 { (l.rounds, l.rounds.min(out.rounds)) } else { ((o.log.len() as u32).max(1), out.rounds) };
+            let share = |v: u32| ((v as u64 * kept as u64 + played as u64 / 2) / played as u64) as u32;
+            l.dmg = share(l.dmg);
+            l.plant = share(l.plant);
+            l.defuse = share(l.defuse);
+            l.tk = share(l.tk);
             l.rounds = l.rounds.min(out.rounds);
         }
     }
+    // (the opening duels of the kept rounds only; none kept: none)
+    if !o.kills.is_empty() {
+        for l in out.teams.iter_mut().flatten() {
+            l.ok = 0;
+            l.od = 0;
+        }
+        recount_openings(&mut out);
+    }
     out
+}
+
+/// A night whose clans got mixed in round `cut` (of `o`, this try merged with the part before it when
+/// it went on from a stop, `before`, at `o.resumed_at`): what's kept. The part before a resume is
+/// kept as it was, and only this try is cut: cutting the merged night counted the whole try's
+/// damage and multi-kills on top of the kept part's (CUT-1)
+pub fn cut_mixed(before: Option<&Outcome>, this_try: &Outcome, merged: &Outcome, cut: usize) -> Outcome {
+    let from = this_try.resumed_at as usize;
+    match before {
+        Some(b) if from > 0 && cut >= from => merge(b, &cut_at(this_try, cut - from), from as u32),
+        Some(b) if from > 0 => cut_at(b, cut),
+        _ => cut_at(merged, cut),
+    }
 }
 
 pub fn merge(before: &Outcome, rest: &Outcome, from: u32) -> Outcome {
