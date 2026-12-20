@@ -438,6 +438,9 @@ export function modelAnim(path: string, seq: number): Buffer | null {
 }
 
 /** Answers for a page (Playwright's route): JSON, bytes, or undefined for "not a skins route". */
+// the saved skins' whole files (what /api/tools/skins/get gives back), per test's saved list
+const FILES = new WeakMap<Record<string, unknown>[], Map<string, Record<string, unknown>>>();
+
 export function skinsAnswer(path: string, search: URLSearchParams, body: Record<string, unknown> | null, saved: Record<string, unknown>[]): { json?: unknown; bytes?: Buffer } | undefined {
   if (path === "/api/tools/assets/model/anim") {
     const a = modelAnim(search.get("path") ?? "", Number(search.get("seq") ?? 0));
@@ -459,7 +462,14 @@ export function skinsAnswer(path: string, search: URLSearchParams, body: Record<
       const row = { id, name: body?.name, weapon: body?.weapon, created: 1, applied: false, textures: 1 };
       if (i >= 0) saved[i] = row;
       else saved.push(row);
+      if (!FILES.has(saved)) FILES.set(saved, new Map());
+      FILES.get(saved)!.set(id, { ...(body ?? {}), id });
       return { json: { ok: true, id } };
+    }
+    // (Community's Publish draws the saved skin from its file: skinsApi getSkin)
+    case "get": {
+      const f = FILES.get(saved)?.get(search.get("id") ?? "");
+      return { json: f ?? { error: "That skin isn't saved." } };
     }
     case "apply": return { json: { ok: true, files: 3 } };
     case "decals": return { json: { textures: [], outlines: [] } };
