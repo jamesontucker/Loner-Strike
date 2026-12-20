@@ -194,7 +194,9 @@ main.content:focus { outline: none; }
 .side-server-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .side-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--bone-faint); }
 .side-dot.on { background: var(--ok); box-shadow: none; }
-.side-dot.warn { background: var(--warn); box-shadow: none; }
+/* trouble (crashed, setup didn't finish, can't reach it): a red diamond outline, never read as the
+   running dot (--warn sat right beside --ok at 8px) */
+.side-dot.warn { background: none; box-shadow: inset 0 0 0 2px var(--danger); border-radius: 1px; transform: rotate(45deg) scale(.9); }
 .side-div { margin: 4px 4px 0; padding: 6px 4px 2px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--bone-faint); letter-spacing: .04em; text-transform: uppercase; }
 /* your game, the Host list's first row: "Your game · hosts when you play" */
 .your-game-row .side-server-name { flex: 0 1 auto; }
@@ -1997,6 +1999,8 @@ code.secret { padding: 5px 8px; background: var(--line); box-shadow: var(--sunke
 
 /* ---- servers, HLTV, friends (UX pass) ---- */
 .live.off-line { color: var(--warn); }
+.live.bad { color: var(--danger); }
+.live.bad::before { background: var(--danger); }
 .live.off-line::before { background: var(--warn); }
 .unreachable { display: grid; gap: 6px; padding: 8px 12px; border-inline-start: 3px solid var(--warn); background: var(--panel); }
 .unreachable p { margin: 0; }

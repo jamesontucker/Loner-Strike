@@ -36,6 +36,7 @@ import "./servers.css";
 import { capName, NameLeft } from "../serverName";
 import { noteTab, resolveTab, SECTION_IDS, SECTION_TABS, sectionLabel, sectionOf, sectionWhy, TABS, type ServerTab } from "../serverSections";
 import { SideNav, SideNavHost, type SideNavGroup, type SubNav } from "../SideNav";
+import { useLiveAnswer } from "../serverLive";
 import { englishText, tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName, shownAs } from "../gameText";
 import { ServerMemory } from "./botmemory/ServerMemory";
@@ -140,7 +141,7 @@ const joinPath = (s: ServerInfo) => (s.shared ? `/api/control/shared/${s.id}/joi
 function StateTag({ s, inline }: { s: ServerInfo; inline?: boolean }) {
   if (s.unreachable) return <span className={`live off-line${inline ? " inline" : ""}`}>{tr("servers:stateTag.cantReach")} {s.shared ? "it" : s.host}</span>;
   return (
-    <span className={`live${inline ? " inline" : ""}${s.state === "running" ? " on" : ""}`}>
+    <span className={`live${inline ? " inline" : ""}${s.state === "running" ? " on" : s.state === "crashed" || s.state === "failed" ? " bad" : ""}`}>
       {STATE()[s.state]}
       {s.state === "running" ? ` · ${uptime(s.uptime)}` : ""}
     </span>
@@ -816,6 +817,8 @@ export function ServerPage(props: {
     }, tr("servers:busy.wiping", { name: s.name }));
   };
 
+  // running but not answering: the header says so, as the top bar does (serverLive.ts)
+  const answer = useLiveAnswer(running && !off, !!data, s.id);
   // a live tab waits for the server's answer; after a few seconds it says why it's waiting
   const needsLive = !locked && TABS().find((t) => t.id === tab)?.live && !data;
   const [slow, setSlow] = useState(false);
@@ -862,7 +865,7 @@ export function ServerPage(props: {
               {(role ? [tr("servers:servers.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : tr("servers:portNumber", { port: s.port })])
                 .filter(Boolean)
                 .map((part, i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{part} · </span>)}
-              <span style={{ whiteSpace: "nowrap" }}><StateTag s={s} inline /></span>{!role && <> <CrashBadge id={s.id} inline /></>}
+              <span style={{ whiteSpace: "nowrap" }}>{answer === "quiet" ? <span className="live inline off-line" title={tr("servers:stateTag.notAnsweringWhy")}>{tr("servers:stateTag.notAnswering")}</span> : <StateTag s={s} inline />}</span>{!role && <> <CrashBadge id={s.id} inline /></>}
             </p>
           </div>
           <div className="row">

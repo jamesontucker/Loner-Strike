@@ -37,6 +37,7 @@ import type { Summary as CareerSummary } from "./views/career/types";
 import { careersFromInside } from "./views/career/careerMenu";
 import { TrailSwitch } from "./views/TrailSwitch";
 import { serverText, tr, Trans, useT, type T } from "./i18n";
+import { useLiveAnswer } from "./serverLive";
 import { modeName } from "./gameText";
 import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
 import { domKey, keyLabel, OVS, useOverlaySettings } from "./views/overlay/OverlaySettings";
@@ -1102,6 +1103,9 @@ export function StripThumb({ map }: { map: string }) {
 
 function Strip({ data, reconnecting, lost, reason, app, server, srv, srvPage, gameOpen }: { data: Online | null; reconnecting: boolean; lost: boolean; reason: string; app: AppInfo | null; server?: string; srv?: ServerInfo | null; /** its page is open (it says its own updates) */ srvPage?: boolean; gameOpen: boolean }) {
   const { t } = useT("nav");
+  // a server whose process runs but whose console doesn't answer: the same words as its page
+  // (serverLive.ts), not "Not running"
+  const answer = useLiveAnswer(!!srv && srv.state === "running" && !srv.unreachable, !!data, srv?.id);
   if (!data) {
     return (
       <header className="strip" data-tauri-drag-region>
@@ -1119,7 +1123,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, srvPage, ga
           {ON_THIS_COMPUTER && !OVERLAY && <OverlayButton />}
           {ON_THIS_COMPUTER && !OVERLAY && <RadioButton />}
           <Working />
-          <span className={`live${lost ? " off-line" : ""}`}>{lost ? t("strip.cantReach") : gameOpen ? t("strip.notHosting") : t("strip.notRunning")}</span>
+          <span className={`live${lost || answer === "quiet" ? " off-line" : ""}`}>{lost ? t("strip.cantReach") : answer === "quiet" ? t("strip.notAnswering") : answer === "connecting" ? t("strip.connecting") : gameOpen ? t("strip.notHosting") : t("strip.notRunning")}</span>
         </div>
         <Working phone />
       </header>

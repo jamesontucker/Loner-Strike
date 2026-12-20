@@ -16,7 +16,9 @@
     "restartAndJoin": "Restart and join"
   },
   "stateTag": {
-    "cantReach": "Can't reach"
+    "cantReach": "Can't reach",
+    "notAnswering": "Running · not answering",
+    "notAnsweringWhy": "Its process is running, but its console hasn't answered for a while."
   },
   "serverUpdates": {
     "waiting": "Updates waiting for this server ({{what}}).",

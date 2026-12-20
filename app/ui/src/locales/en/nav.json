@@ -161,7 +161,9 @@
     "healthTab": "Its Health tab",
     "updateWaiting": "Update waiting",
     "reconnecting": "Reconnecting…",
-    "live": "Live"
+    "live": "Live",
+    "notAnswering": "Not answering",
+    "connecting": "Connecting…"
   },
   "uptime": {
     "justStarted": "just started",
