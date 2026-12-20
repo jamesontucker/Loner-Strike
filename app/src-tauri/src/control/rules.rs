@@ -107,7 +107,8 @@ pub fn check(a: &Ask, known_setting: &dyn Fn(&str, &str) -> bool) -> Verdict {
             | ["api", "sounds"]
             | ["api", "sounds", "file"]
             | ["api", "mods", "plugins"]
-            | ["api", "app", "mode-settings"],
+            | ["api", "app", "mode-settings"]
+            | ["api", "app", "mode-tables"],
         ) => admins(),
 
         // ---- the game, live --------------------------------------------------------
@@ -171,6 +172,9 @@ pub fn check(a: &Ask, known_setting: &dyn Fn(&str, &str) -> bool) -> Verdict {
         }
         ("POST", ["api", "mapflag"]) => admins(),
         ("POST", ["api", "sounds", "track"] | ["api", "sounds", "announcer"] | ["api", "sounds", "addon"]) => admins(),
+        // the Rules page's tables: only the mode's own table files, every value checked against its
+        // column's range there (modetables.rs save), so the body needs nothing trimmed here
+        ("POST", ["api", "app", "mode-tables"]) => admins(),
         ("POST", ["api", "app", "mode-settings"]) => {
             if !admin {
                 return deny(NOT_ROLE);
@@ -539,6 +543,12 @@ quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x", "user Bo
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "rcon_password", "value": "a"})))));
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "servercfgfile", "value": "x.cfg"})))));
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "mapchangecfgfile", "value": "x.cfg"})))));
+        // the Rules page's tables (STAB M1): an Admin's, as the mode settings are; never a Moderator's
+        let row = json!({"mode": "zp5", "table": "zp5_zombies", "rows": [{"id": "Classic Zombie", "values": {"HEALTH": "2500"}}]});
+        assert!(ok(&ask(a, "GET", "/api/app/mode-tables", None)));
+        assert!(ok(&ask(a, "POST", "/api/app/mode-tables", Some(&row))));
+        assert!(!ok(&ask(Role::Moderator, "GET", "/api/app/mode-tables", None)));
+        assert!(!ok(&ask(Role::Moderator, "POST", "/api/app/mode-tables", Some(&row))));
     }
 
     #[test]
