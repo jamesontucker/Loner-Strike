@@ -1,6 +1,7 @@
 // The side panel: the selected node's settings and help (or the mode's name and the problem
 // list when nothing is selected).
 
+import { CATEGORY_IDS, groupLabel } from "../../../modeGroups";
 import { categoryLabel } from "./nodeLang";
 import { useEffect, useState, type ReactNode } from "react";
 import { ColorField } from "./ColorField";
@@ -1054,6 +1055,18 @@ export function Inspector() {
           <span>{tr("studio:inspector.description")}</span>
           <input className="st-field" value={graph.mode.description} maxLength={60} onChange={(e) => edit((g) => ({ ...g, mode: { ...g.mode, description: cleanLabel(e.target.value, 60) } }))} />
         </label>
+        {!graph.mode.weapon && (
+          // (where it's listed in the mode lists and the Game Mode Menu; saved with the mode, so
+          // it goes with it when it's shared)
+          <label className="st-side-field">
+            <span>{tr("studio:inspector.category")}</span>
+            <select className="st-field" value={graph.mode.category ?? ""} onChange={(e) => edit((g) => ({ ...g, mode: { ...g.mode, category: (e.target.value || undefined) as typeof g.mode.category } }))}>
+              <option value="">{tr("studio:inspector.categoryNone")}</option>
+              {CATEGORY_IDS.map((c) => <option key={c} value={c}>{groupLabel(c)}</option>)}
+            </select>
+            <small className="st-muted">{tr("studio:inspector.categoryNote")}</small>
+          </label>
+        )}
         <div className="st-side-field">
           <span>{tr("studio:inspector.id")}</span>
           <code className="st-muted">{graph.mode.id}</code>
