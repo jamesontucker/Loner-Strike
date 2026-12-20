@@ -2828,3 +2828,11 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 .mode-table input.edited { outline: 1px solid var(--signal); }
 .mode-table .row-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
 .mode-table .sort { margin-bottom: 8px; }
+
+/* ---- Jump to's settings (jumpSettings.ts): the row it opened, lit for a moment ---- */
+.setting, .setting-line, .tl-row { transition: outline-color .6s, background-color .6s; outline: 2px solid transparent; outline-offset: 2px; }
+.jump-found { outline-color: var(--signal); }
+/* Settings › Game: where the game's own settings are */
+.settings-elsewhere ul { margin: 6px 0 4px 18px; padding: 0; display: grid; gap: 4px; }
+/* Quick play while your game runs: the overlay key */
+.overlay-key-line { margin: 2px 0 10px; }

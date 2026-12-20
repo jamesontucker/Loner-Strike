@@ -22,8 +22,8 @@ for (const [name, fake, voiceSays, aiSays] of STATES) {
     await tab(page, "AI & voice").click();
     await expect(block(page, "Talk to the bots").locator(".sc-status").first()).toHaveText(voiceSays);
     await expect(block(page, "AI Conversation").locator(".sc-status").first()).toHaveText(aiSays);
-    // in this order
-    expect(await page.locator(".talk-block h3, .settings-group h3, .talk-fold > summary").allInnerTexts()).toEqual([expect.stringContaining("Talk to the bots"), expect.stringContaining("AI Conversation"), expect.stringContaining("Bot voices"), "How bots respond", "What you can tell the bots"]);
+    // in this order: what bots say, then what you say to them (ux-a-120: the list's order)
+    expect(await page.locator(".talk-block h3, .settings-group h3, .talk-fold > summary").allInnerTexts()).toEqual([expect.stringContaining("AI Conversation"), expect.stringContaining("Bot voices"), expect.stringContaining("Talk to the bots"), "What you can tell the bots", "How bots respond"]);
     const rows = block(page, "How bots respond").locator(".setting .name");
     for (const [i, t] of ["Bots follow orders", "Typed chat", "Bots answer your chat", "Show what voice heard", "Bots remember you"].entries()) await expect(rows.nth(i)).toContainText(t);
     // the language and speech model are folded once set up, and say nothing about 1 GB
@@ -227,7 +227,7 @@ test.describe("on Linux", () => {
     await page.addInitScript(() => localStorage.setItem("ls.lang", "zh-CN"));
     // (section given: the page's heading is in Chinese, so open() doesn't look for "Bots")
     const { errors } = await open(page, { section: "bots", ai: ai(true, AI_ON("ready")) });
-    await page.locator(".bots-nav .settings-nav-group").nth(1).locator(".settings-nav-item").first().click();
+    await page.locator('.bots-nav .settings-nav [data-part="ai:chat"]').click();
     await expect(page.locator(".sc-langs")).toHaveCount(2);
     await expect(page.locator(".sc-langs").last()).toHaveText("The Linux game can't show Chinese, Japanese or Korean chat.");
     await shot(page, "ai-langs-linux-zh");

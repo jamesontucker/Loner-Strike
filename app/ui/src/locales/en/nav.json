@@ -37,7 +37,9 @@
     "app": "App",
     "yourGame": "Your game",
     "content": "Content",
-    "yours": "Yours"
+    "yours": "Yours",
+    "yourGameSettings": "Your game's settings",
+    "inAGame": "In a game"
   },
   "funTitle": "Effects",
   "skipToPage": "Skip to page",
@@ -282,7 +284,7 @@
   "jump": {
     "button": "Jump to…",
     "title": "Jump to",
-    "placeholder": "Type a page, a server or a tool",
+    "placeholder": "Type a page, a setting, a server or a tool",
     "results": "Pages",
     "nothing": "Nothing matches “{{search}}”.",
     "keys": "↑ ↓ to choose, Enter to go, Esc to close.",
@@ -319,7 +321,8 @@
     "settings_backup": "backup restore export import save",
     "settings_storage": "storage disk space cache clean clear",
     "settings_help": "help diagnostics trouble problem support logs",
-    "settings_about": "about version credits terms license"
+    "settings_about": "about version credits terms license",
+    "onServer": "{{server}} › {{where}}"
   },
   "backTo": "Back to {{page}}",
   "crossLink": {

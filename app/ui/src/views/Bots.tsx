@@ -9,7 +9,7 @@ import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from ".
 import { SeeAlso } from "../crossLinks";
 import { BotCommands } from "./BotCommands";
 import { BotSprays } from "./BotSprays";
-import { BotTalkStatus, setBotsTab, useBotsTab, usePlayVoice, type BotsTab } from "./BotTalk";
+import { BotTalkStatus, setBotsTab, takeBotsAsk, useBotsAsk, useBotsTab, usePlayVoice, type BotsTab } from "./BotTalk";
 import { BotVoices } from "./BotVoices";
 import { MICSPAM, MicSpamPage } from "./MicSpam";
 import { OrderAsk } from "./OrderFiles";
@@ -20,6 +20,7 @@ import { SmarterChat } from "./SmarterChat";
 import { MemoryLink } from "./botmemory/MemoryLink";
 import { useNav } from "../store";
 import { scrollToPart, SideNav } from "../SideNav";
+import { openPage } from "../hubs";
 // Bots › Memory (what bots remember about you): its own chunk, loaded when the tab opens
 const MemoryTab = lazy(() => import("./botmemory/BotMemory"));
 
@@ -46,6 +47,14 @@ const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] =
   { id: "voting", cvars: ["gm_botvotes"] },
   { id: "advanced", cvars: ["bot_walk", "bot_stop", "bot_zombie"], rest: "other" },
 ];
+
+/** Where a bot setting is on your own game's Bots page: its side list item (Jump to's settings) */
+export function botPartOf(cvar: string): string {
+  if (RESPOND.includes(cvar)) return "ai:respond";
+  if (MICSPAM.includes(cvar)) return "micspam";
+  const g = BOT_SECTIONS.find((x) => x.cvars.includes(cvar));
+  return `bots:${g?.id ?? "advanced"}`;
+}
 
 /** Your own game's settings for how bots respond, on its AI & voice tab (a server has them in the
  *  sections above, with the rest). */
@@ -94,11 +103,15 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
     return () => watch.disconnect();
   }, [tab]);
   const botGroups: [string, string][] = shown ?? BOT_NAV.map((id) => [id, id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${id}`)]);
-  const aiParts: [string, string][] = [["voice", tr("misc:playVoice.use")], ["chat", tr("bots:smartChat.title")], ["voices", tr("bots:botVoices.title")], ["respond", tr("bots:respond.title")], ["commands", tr("misc:botCommands.title")]];
+  const aiParts: [string, string][] = [["chat", tr("bots:smartChat.title")], ["voices", tr("bots:botVoices.title")], ["voice", tr("misc:playVoice.use")], ["commands", tr("misc:botCommands.title")], ["respond", tr("bots:respond.title")]];
+  const aiLabel = (id: string) => aiParts.find(([x]) => x === id)![1];
   const [part, setPart] = useState("");
   const first = tab === "bots" ? botGroups[0]?.[0] ?? "" : tab === "ai" ? aiParts[0][0] : "";
   const at = part && (tab === "bots" ? botGroups.some(([id]) => id === part) : tab === "ai" ? aiParts.some(([id]) => id === part) : false) ? part : first;
+  const ask = useConfirm();
   const pick = (id: string) => {
+    // (Who they are: Bot people and Bot chat are pages of their own)
+    if (id.startsWith("go:")) return void openPage(id.slice(3), ask);
     const [t, p = ""] = id.split(":") as [BotsTab, string?];
     // (another tab's first part: that tab opens at its top, the list where it was)
     const opensTop = t !== tab && (t === "micspam" || p === (t === "bots" ? botGroups[0]?.[0] : aiParts[0][0]));
@@ -106,6 +119,40 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
     setPart(p);
     if (p && !opensTop) scrollToPart(t === "bots" ? `.bots-view section[data-group="${p}"]` : `.bots-view [data-ai="${p}"]`);
   };
+  const asked = useBotsAsk();
+  // (the keeping-it-there timer lives past the ask being taken, until the page closes)
+  const keeping = useRef<() => void>(() => undefined);
+  useEffect(() => () => keeping.current(), []);
+  useEffect(() => {
+    if (!asked) return;
+    takeBotsAsk();
+    pick(asked);
+    // kept there for a moment: the blocks above it load and grow, and the page may be put back at
+    // its top as it opens; it stops as soon as you scroll or click yourself
+    const [t, p] = asked.split(":");
+    if (!p) return;
+    keeping.current();
+    const sel = t === "bots" ? `.bots-view section[data-group="${p}"]` : `.bots-view [data-ai="${p}"]`;
+    const box = document.querySelector(".content");
+    let yours = false;
+    const mine = () => void (yours = true);
+    const events = ["wheel", "keydown", "pointerdown", "touchstart"] as const;
+    events.forEach((e) => box?.addEventListener(e, mine, { passive: true }));
+    const started = Date.now();
+    const stop = () => {
+      clearInterval(keep);
+      events.forEach((e) => box?.removeEventListener(e, mine));
+    };
+    const keep = setInterval(() => {
+      const el = document.querySelector(sel);
+      if (yours || !el || !box || Date.now() - started > 3000) return stop();
+      const off = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      // (the page itself, not the window around it)
+      if (Math.abs(off) > 60 && box.scrollHeight - box.clientHeight > box.scrollTop + 5) box.scrollTo({ top: box.scrollTop + off - 12 });
+    }, 250);
+    keeping.current = stop;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [asked]);
   return (
     <div>
       <SectionHead docs={tab === "bots" || tab === "micspam" ? "bot-settings" : "talking-to-bots"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
@@ -116,11 +163,25 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
         label={tr("bots:title")}
         current={tab === "memory" || tab === "micspam" ? tab : `${tab}:${at}`}
         onPick={pick}
+        // (grouped by who's talking, the UX audit's P4: what bots say, what you say to them; the
+        // ids are the tabs' and parts' as before, so links, Jump to and the index still find them)
         groups={[
-          { id: "bots", label: tabs[0][1], items: botGroups.map(([id, label]) => ({ id: `bots:${id}`, label })) },
-          { id: "ai", label: tabs[1][1], items: aiParts.map(([id, label]) => ({ id: `ai:${id}`, label })) },
-          { id: "micspam", items: [{ id: "micspam", label: tabs[3][1] }] },
-          { id: "memory", items: [{ id: "memory", label: tabs[2][1] }] },
+          { id: "bots", label: tr("bots:nav.howTheyPlay"), items: botGroups.filter(([id]) => id !== "talking").map(([id, label]) => ({ id: `bots:${id}`, label })) },
+          { id: "say", label: tr("bots:nav.whatBotsSay"), items: [
+            ...botGroups.filter(([id]) => id === "talking").map(([id, label]) => ({ id: `bots:${id}`, label })),
+            { id: "ai:chat", label: aiLabel("chat") },
+            { id: "ai:voices", label: aiLabel("voices") },
+            { id: "micspam", label: tabs[3][1] },
+          ] },
+          { id: "you", label: tr("bots:nav.whatYouSay"), items: [
+            { id: "ai:voice", label: aiLabel("voice") },
+            { id: "ai:commands", label: aiLabel("commands") },
+            { id: "ai:respond", label: aiLabel("respond") },
+          ] },
+          { id: "who", label: tr("bots:nav.whoTheyAre"), items: [
+            ...(ON_THIS_COMPUTER ? [{ id: "go:tools:people", label: tr("bots:nav.botPeople") }, { id: "go:tools:botchat", label: tr("bots:nav.botChat") }] : []),
+            { id: "memory", label: tabs[2][1] },
+          ] },
         ]}
       >
       <div data-bots-tab={tab}>
@@ -137,12 +198,13 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
               <button type="button" className="link" onClick={openDownloadsPage}>{tr("downloads:linkBots")}</button>
             </p>
           )}
-          <div data-ai="voice"><PlayVoice /></div>
-          <OrderAsk />
+          {/* (in the list's order: what bots say, then what you say to them) */}
           <div data-ai="chat"><SmarterChat /></div>
           <div data-ai="voices"><BotVoices talk={data ? <Talk data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Talk data={d} refresh={refresh} saved={saved} />}</WithSaved>} /></div>
-          <div data-ai="respond">{data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}</div>
+          <div data-ai="voice"><PlayVoice /></div>
+          <OrderAsk />
           <div data-ai="commands"><BotCommands folded /></div>
+          <div data-ai="respond">{data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}</div>
         </div>
       ) : data ? (
         <BotsPage data={data} refresh={refresh} own />

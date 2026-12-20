@@ -650,7 +650,8 @@ export function Info({ text }: { text: ReactNode }) {
   // hover is for a mouse: a tap fires enter (and no leave) on touch screens
   const mouse = (e: ReactPointerEvent) => e.pointerType === "mouse";
   return (
-    <span className="info" ref={box} onPointerEnter={(e) => mouse(e) && setHover(true)} onPointerLeave={(e) => mouse(e) && setHover(false)}>
+    // (data-info: its text for Jump to's index of setting rows, jump-index.spec.ts)
+    <span className="info" ref={box} data-info={typeof text === "string" ? text : undefined} onPointerEnter={(e) => mouse(e) && setHover(true)} onPointerLeave={(e) => mouse(e) && setHover(false)}>
       <button
         type="button"
         className="info-btn"

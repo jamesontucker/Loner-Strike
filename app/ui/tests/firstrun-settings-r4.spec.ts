@@ -219,8 +219,12 @@ test("U-095: Jump to finds Settings' parts by name and by the words people use",
   await expect(first(sheet)).toContainText("Downloads & features · Settings");
   await shot(page, "jump-downloads");
   await page.keyboard.press("Escape");
-  // Enter on one opens Settings on that part
+  // a setting by its own name comes first, with its part (ux-a-120: Jump to finds single settings)
   sheet = await jump("text size");
+  await expect(first(sheet)).toContainText("Text size · Settings › Accessibility");
+  await page.keyboard.press("Escape");
+  // Enter on one opens Settings on that part
+  sheet = await jump("accessibility");
   await expect(first(sheet)).toContainText("Accessibility · Settings");
   await page.keyboard.press("Enter");
   await expect(page.locator(".settings-lit")).toContainText("Accessibility");

@@ -15,15 +15,20 @@ import { keyLabel } from "./tools/playercfg/catalog";
 
 export type BotsTab = "bots" | "ai" | "micspam" | "memory";
 /** The Bots page's open tab, per target, kept while the app runs (as a server's page keeps its tab). */
-const useTabs = create<{ open: Record<string, BotsTab> }>(() => ({ open: {} }));
+const useTabs = create<{ open: Record<string, BotsTab>; ask: string | null }>(() => ({ open: {}, ask: null }));
+/** A part a link asked the Bots page for ("ai:chat"), until the page has opened it */
+export const useBotsAsk = () => useTabs((s) => s.ask);
+export const takeBotsAsk = () => useTabs.setState({ ask: null });
 export const useBotsTab = (): BotsTab => useTabs((s) => s.open[targetKey()] ?? "bots");
 export function setBotsTab(tab: BotsTab, target = targetKey()) {
   useTabs.setState((s) => ({ open: { ...s.open, [target]: tab } }));
   document.querySelector(".content")?.scrollTo({ top: 0 });
 }
-/** Opens your own game's Bots page on one of its tabs. */
-export function openBots(tab: BotsTab) {
+/** Opens your own game's Bots page on one of its tabs, and on one of its parts ("chat": AI
+ *  Conversation) when asked: scrolled to it, its item lit in the list. */
+export function openBots(tab: BotsTab, part = "") {
   setBotsTab(tab, "local");
+  if (part) useTabs.setState({ ask: `${tab}:${part}` });
   useNav.getState().go("bots");
 }
 
@@ -81,11 +86,12 @@ export function useBotTalk(): { voice: TalkStatus | null; ai: TalkStatus | null;
  *  with the tab's name. `quiet`: muted, dots between. */
 export function BotTalkStatus({ lead = false, quiet = false, children }: { lead?: boolean; quiet?: boolean; children?: ReactNode }) {
   const { voice, ai, loading } = useBotTalk();
-  const list: TalkStatus[] = [...(lead ? [{ text: tr("servers:tabs.aiVoice"), tone: "" as const }] : []), ...[voice, ai].filter((s) => s !== null)];
+  // (each opens its own part: Voice the voice commands, AI Conversation its block; ux-a P4)
+  const list: (TalkStatus & { part: string })[] = [...(lead ? [{ text: tr("servers:tabs.aiVoice"), tone: "" as const, part: "" }] : []), ...(voice ? [{ ...voice, part: "voice" }] : []), ...(ai ? [{ ...ai, part: "chat" }] : [])];
   return (
     <div className={`bot-talk small-note${quiet ? " quiet" : ""}${loading ? " loading" : ""}`}>
       {list.map((s, i) => (
-        <button key={i} type="button" className={`link inline ${s.tone}`} onClick={() => openBots("ai")}>
+        <button key={i} type="button" className={`link inline ${s.tone}`} onClick={() => openBots("ai", s.part)}>
           {s.text}
         </button>
       ))}

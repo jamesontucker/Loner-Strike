@@ -429,5 +429,13 @@
     "leftOut_other": "{{count}} were left out: the soundboard is full.",
     "moreProblems_one": "And 1 more file wasn't added.",
     "moreProblems_other": "And {{count}} more files weren't added."
+  },
+  "nav": {
+    "howTheyPlay": "How they play",
+    "whatBotsSay": "What bots say",
+    "whatYouSay": "What you say to them",
+    "whoTheyAre": "Who they are",
+    "botPeople": "Bot people ›",
+    "botChat": "Bot chat ›"
   }
 }

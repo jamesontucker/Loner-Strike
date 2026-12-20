@@ -3235,7 +3235,15 @@
       "kicked": "Kicked {{name}} from this game.",
       "nothingNew": "nothing new",
       "sameAsBots": "The same bot count as Play › Bots.",
-      "changesNow": "Changes now, in this game."
+      "changesNow": "Changes now, in this game.",
+      "roundRow": "Round",
+      "restartRound": "Restart round",
+      "friendlyFire": "Friendly fire",
+      "ffOff": "Off",
+      "ffOn": "On",
+      "timeLimit": "Time limit",
+      "noLimit": "No limit",
+      "minutes": "{{n}} min"
     },
     "menuLines": {
       "title": "Loner-Strike",

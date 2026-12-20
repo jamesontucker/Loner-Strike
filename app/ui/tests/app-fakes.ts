@@ -219,12 +219,15 @@ export function features(m: Machine = "pc", o: { downloads?: object; free?: numb
   };
 }
 
-/** Bots' list down the left (SideNav.tsx): "Bots" and "AI & voice" are its headings (their first
- *  item opens that tab), "Memory" is an item. */
+/** Bots' list down the left (SideNav.tsx), grouped by who's talking (ux-a-120): "Bots" opens the
+ *  Bots tab (How they play's first item), "AI & voice" the AI & voice tab (its first block, AI
+ *  Conversation), "Memory" is an item. */
 export const botsTab = (page: Page, name: "Bots" | "AI & voice" | "Memory" | string): Locator =>
   name === "Memory"
     ? page.locator('.bots-nav .settings-nav [data-part="memory"]')
-    : page.locator(".bots-nav .settings-nav-group").filter({ has: page.locator(".settings-nav-head", { hasText: new RegExp(`^${name}$`) }) }).locator(".settings-nav-item").first();
+    : name === "AI & voice"
+      ? page.locator('.bots-nav .settings-nav [data-part="ai:chat"]')
+      : page.locator('.bots-nav .settings-nav [data-part^="bots:"]').first();
 /** the Bots tab that's open: data-bots-tab is bots, ai or memory */
 export const botsTabOpen = (page: Page) => page.locator("[data-bots-tab]");
 /** an item in a page's list down the left (SideNav.tsx), by its name */

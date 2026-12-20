@@ -151,7 +151,8 @@ test("old ways in: tab ids, older tab names and section names, servers@<id>:<tab
   // Jump to finds the open server's tabs
   await page.keyboard.press(`${MOD}+k`);
   await page.getByRole("combobox", { name: "Jump to" }).fill("rotation");
-  await page.locator(".jump-palette [role=option]", { hasText: "Rotation & extras" }).filter({ hasText: "Zombie night" }).click();
+  // (the page; single settings on it are found too, after it: ux-a-120)
+  await page.locator(".jump-palette [role=option]", { hasText: /^Rotation & extras ·/ }).filter({ hasText: "Zombie night" }).click();
   await expect(selected).toHaveText("Rotation & extras");
   await inSection(page, "Game");
   // its own parts under it, the first open

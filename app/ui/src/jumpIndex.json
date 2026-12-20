@@ -1,0 +1,1988 @@
+{
+ "_note": "Written by tests/jump-index.spec.ts (LS_WRITE_JUMP_INDEX=1) from the pages themselves; read by src/jumpSettings.ts. Don't edit by hand.",
+ "rows": [
+  {
+   "label": "k:bots:smartChat.model",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:chat"
+    }
+   ],
+   "where": [
+    "k:bots:smartChat.title"
+   ]
+  },
+  {
+   "label": "k:bots:smartChat.use",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:chat"
+    }
+   ],
+   "where": [
+    "k:bots:smartChat.title"
+   ]
+  },
+  {
+   "label": "k:misc:playVoice.key",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:voice"
+    }
+   ],
+   "where": [
+    "k:misc:playVoice.use"
+   ]
+  },
+  {
+   "label": "k:misc:playVoice.mic",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:voice"
+    }
+   ],
+   "where": [
+    "k:misc:playVoice.use"
+   ]
+  },
+  {
+   "label": "k:misc:voice.title",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:voice"
+    }
+   ],
+   "where": [
+    "k:misc:playVoice.use"
+   ]
+  },
+  {
+   "label": "k:misc:voiceChoice.language",
+   "info": "k:misc:voiceChoice.languageInfo",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:voice"
+    }
+   ],
+   "where": [
+    "k:misc:playVoice.use"
+   ]
+  },
+  {
+   "label": "k:bots:botVoices.live",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:voices"
+    }
+   ],
+   "where": [
+    "k:bots:botVoices.title"
+   ]
+  },
+  {
+   "label": "k:bots:botVoices.use",
+   "page": "bots",
+   "path": [
+    {
+     "p": "ai:voices"
+    }
+   ],
+   "where": [
+    "k:bots:botVoices.title"
+   ]
+  },
+  {
+   "label": "k:botmemory:switch.title",
+   "note": "k:botmemory:switch.note",
+   "page": "bots",
+   "path": [
+    {
+     "p": "memory"
+    }
+   ],
+   "where": [
+    "k:botmemory:tab"
+   ]
+  },
+  {
+   "label": "k:serverExtras:messages.howOftenOneMessageEach",
+   "page": "extras",
+   "path": [
+    {
+     "p": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:messages.mentionLonerStrike",
+   "note": "k:serverExtras:messages.every20MinutesWhileOther",
+   "page": "extras",
+   "path": [
+    {
+     "p": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:messages.order",
+   "page": "extras",
+   "path": [
+    {
+     "p": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:messages.showMessages",
+   "page": "extras",
+   "path": [
+    {
+     "p": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.awayPlayers",
+   "note": "k:serverExtras:kickers.someoneWhoDoesntPressA",
+   "page": "extras",
+   "path": [
+    {
+     "p": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.highPing",
+   "note": "k:serverExtras:kickers.someoneWhoseConnectionStaysSlow",
+   "page": "extras",
+   "path": [
+    {
+     "p": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.moveToSpectatorAfter",
+   "note": "k:serverExtras:kickers.ofDoingNothingWhileAlive",
+   "page": "extras",
+   "path": [
+    {
+     "p": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.thenKickAfter",
+   "note": "k:serverExtras:kickers.unlessTheyJoinATeam",
+   "page": "extras",
+   "path": [
+    {
+     "p": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.botsCanBeVoteKicked",
+   "note": "k:serverExtras:joinsVotes.handyWhenABotIs",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.joinAndLeaveMessages",
+   "note": "k:serverExtras:joinsVotes.notOnMapChangesOnly",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.leaveOutBots",
+   "note": "k:serverExtras:joinsVotes.botsComeAndGoA",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.playersNeeded",
+   "note": "k:serverExtras:joinsVotes.realPlayersOnTheServer",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.showTheCountry",
+   "note": "k:serverExtras:joinsVotes.playersOnYourOwnNetwork",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.timeBetweenVotes",
+   "note": "k:serverExtras:joinsVotes.afterOneVoteEndsBefore",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.voteBan",
+   "note": "k:serverExtras:joinsVotes.keepsThemOutForA",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.voteKick",
+   "note": "k:serverExtras:joinsVotes.someoneKickedThisWayCan",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.yesVotesNeeded",
+   "note": "k:serverExtras:joinsVotes.outOfEveryoneWhoCan",
+   "page": "extras",
+   "path": [
+    {
+     "p": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:rotation.mapVotesUseTheRotation",
+   "note": "k:serverExtras:rotation.whenPlayersVoteForThe",
+   "page": "extras",
+   "path": [
+    {
+     "p": "rotation"
+    }
+   ],
+   "where": [
+    "k:serverExtras:rotation.mapRotation"
+   ]
+  },
+  {
+   "label": "k:serverExtras:rotation.randomOrder",
+   "note": "k:serverExtras:rotation.theNextMapIsA",
+   "page": "extras",
+   "path": [
+    {
+     "p": "rotation"
+    }
+   ],
+   "where": [
+    "k:serverExtras:rotation.mapRotation"
+   ]
+  },
+  {
+   "label": "k:serverExtras:schedule.goBackToASet",
+   "note": "k:serverExtras:schedule.yourOwnGameClosesWhen",
+   "page": "extras",
+   "path": [
+    {
+     "p": "schedule"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.whenItEmpties"
+   ]
+  },
+  {
+   "label": "k:botmemory:servers.clearTitle",
+   "note": "k:botmemory:servers.clearNote",
+   "page": "servers:ai",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:botmemory:servers.switchTitle",
+   "note": "k:botmemory:servers.note",
+   "page": "servers:ai",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:bots:botVoices.live",
+   "page": "servers:ai",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:bots:botVoices.use",
+   "page": "servers:ai",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:bots:serverChat.use",
+   "page": "servers:ai",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:misc:voice.understand",
+   "page": "servers:ai",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:misc:voiceChoice.language",
+   "info": "k:misc:voiceChoice.languageInfo",
+   "page": "servers:ai",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:serverExtras:messages.howOftenOneMessageEach",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:messages.mentionLonerStrike",
+   "note": "k:serverExtras:messages.every20MinutesWhileOther",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:messages.order",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:messages.showMessages",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "chat"
+    }
+   ],
+   "where": [
+    "k:serverExtras:messages.chatMessages"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.awayPlayers",
+   "note": "k:serverExtras:kickers.someoneWhoDoesntPressA",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.highPing",
+   "note": "k:serverExtras:kickers.someoneWhoseConnectionStaysSlow",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.moveToSpectatorAfter",
+   "note": "k:serverExtras:kickers.ofDoingNothingWhileAlive",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:kickers.thenKickAfter",
+   "note": "k:serverExtras:kickers.unlessTheyJoinATeam",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "kickers"
+    }
+   ],
+   "where": [
+    "k:serverExtras:kickers.awayPing"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.botsCanBeVoteKicked",
+   "note": "k:serverExtras:joinsVotes.handyWhenABotIs",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.joinAndLeaveMessages",
+   "note": "k:serverExtras:joinsVotes.notOnMapChangesOnly",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.leaveOutBots",
+   "note": "k:serverExtras:joinsVotes.botsComeAndGoA",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.playersNeeded",
+   "note": "k:serverExtras:joinsVotes.realPlayersOnTheServer",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.showTheCountry",
+   "note": "k:serverExtras:joinsVotes.playersOnYourOwnNetwork",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.timeBetweenVotes",
+   "note": "k:serverExtras:joinsVotes.afterOneVoteEndsBefore",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.voteBan",
+   "note": "k:serverExtras:joinsVotes.keepsThemOutForA",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.voteKick",
+   "note": "k:serverExtras:joinsVotes.someoneKickedThisWayCan",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:joinsVotes.yesVotesNeeded",
+   "note": "k:serverExtras:joinsVotes.outOfEveryoneWhoCan",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "people"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.joinsVotes"
+   ]
+  },
+  {
+   "label": "k:serverExtras:rotation.mapVotesUseTheRotation",
+   "note": "k:serverExtras:rotation.whenPlayersVoteForThe",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "rotation"
+    }
+   ],
+   "where": [
+    "k:serverExtras:rotation.mapRotation"
+   ]
+  },
+  {
+   "label": "k:serverExtras:rotation.randomOrder",
+   "note": "k:serverExtras:rotation.theNextMapIsA",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "rotation"
+    }
+   ],
+   "where": [
+    "k:serverExtras:rotation.mapRotation"
+   ]
+  },
+  {
+   "label": "k:serverExtras:schedule.after",
+   "note": "k:serverExtras:schedule.withNobodyPlaying",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "schedule"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.whenItEmpties"
+   ]
+  },
+  {
+   "label": "k:serverExtras:schedule.goBackToASet",
+   "note": "k:serverExtras:schedule.soTheNextPeopleTo",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "schedule"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.whenItEmpties"
+   ]
+  },
+  {
+   "label": "k:serverExtras:schedule.map",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "schedule"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.whenItEmpties"
+   ]
+  },
+  {
+   "label": "k:serverExtras:schedule.modeKeepTheModeOr",
+   "page": "servers:extras",
+   "path": [
+    {
+     "s": "schedule"
+    }
+   ],
+   "where": [
+    "k:serverExtras:extrasTabs.whenItEmpties"
+   ]
+  },
+  {
+   "label": "k:serverExtras:dailyRestartSection.atThisComputersTimePick",
+   "page": "servers:health",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:serverExtras:dailyRestartSection.restartEveryDay",
+   "note": "k:serverExtras:dailyRestartSection.onlyWhileTheServerIs",
+   "page": "servers:health",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:servers:updates.updateByItselfWhenNobodys",
+   "page": "servers:health",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:hltv:hltv.hltv",
+   "note": "k:hltv:hltv.savesStraightAwayItStarts",
+   "info": "k:hltv:hltv.letsPeopleWatchWithoutJoining",
+   "page": "servers:hltv",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:hltv:hltv.recordDemosSavesEveryMap",
+   "note": "k:hltv:hltv.savesEveryMapToA",
+   "page": "servers:hltv",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:servers:joinSettings.onTheLonerStrikeServer",
+   "page": "servers:join",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:servers:ownCopies.allowPlayersWithTheirOwn",
+   "page": "servers:join",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:moderation:reportsTab.letPlayersReport",
+   "note": "k:moderation:reportsTab.sayReportInTheGame",
+   "page": "servers:moderation",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:servers:serverDetails.botsPlayOnAnEmpty",
+   "info": "k:servers:serverDetails.keepsBotsPlayingWhenNobodys",
+   "page": "servers:overview",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:servers:serverDetails.keepRunningAfterIClose",
+   "page": "servers:overview",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:servers:serverDetails.tellMeWhenSomeoneJoins",
+   "note": "k:servers:serverDetails.aNotificationOnWhenA",
+   "page": "servers:overview",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:moderation:rolesCard.honorLonerStrikeSupporters",
+   "note": "k:moderation:rolesCard.supportersOnThisServerGet",
+   "page": "servers:share",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:moderation:rolesCard.letLonerStrikeDiscordModerators",
+   "note": "k:moderation:rolesCard.applicationsAlsoGoToThe",
+   "page": "servers:share",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:moderation:rolesCard.takeModeratorApplications",
+   "note": "k:moderation:rolesCard.playersCanApplyToModerate",
+   "page": "servers:share",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:sounds:announcer",
+   "note": "k:sounds:quake.announcerNote",
+   "page": "servers:sounds",
+   "path": [
+    {
+     "s": "quake"
+    }
+   ],
+   "where": [
+    "k:sounds:quakeSounds"
+   ]
+  },
+  {
+   "label": "k:moderation:statsTab.countGamesAgainstBots",
+   "note": "k:moderation:statsTab.killsAndDeathsAgainstBots",
+   "page": "servers:stats",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:moderation:statsTab.startOverClearsEveryPlayers",
+   "page": "servers:stats",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:serverExtras:fastDownloads.fastDownloads",
+   "note": "k:webStatus:webStatus.playersGetMissingMapsSounds",
+   "page": "servers:webstatus",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:webStatus:webStatus.visitCounterCountsEachVisit",
+   "page": "servers:webstatus",
+   "path": [],
+   "where": []
+  },
+  {
+   "label": "k:settings:access.colorVision",
+   "note": "k:settings:access.colorVisionNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "accessibility"
+    }
+   ],
+   "where": [
+    "k:settings:access.title"
+   ]
+  },
+  {
+   "label": "k:settings:app.textSize",
+   "note": "k:settings:app.thisComputer",
+   "page": "settings",
+   "path": [
+    {
+     "p": "accessibility"
+    }
+   ],
+   "where": [
+    "k:settings:access.title"
+   ]
+  },
+  {
+   "label": "k:agents:changes.title",
+   "note": "k:agents:changes.note",
+   "page": "settings",
+   "path": [
+    {
+     "p": "agents"
+    }
+   ],
+   "where": [
+    "k:agents:aiAgents"
+   ]
+  },
+  {
+   "label": "k:agents:connect.title",
+   "note": "k:agents:connect.note",
+   "page": "settings",
+   "path": [
+    {
+     "p": "agents"
+    }
+   ],
+   "where": [
+    "k:agents:aiAgents"
+   ]
+  },
+  {
+   "label": "k:agents:limits.title",
+   "note": "k:agents:limits.text",
+   "page": "settings",
+   "path": [
+    {
+     "p": "agents"
+    }
+   ],
+   "where": [
+    "k:agents:aiAgents"
+   ]
+  },
+  {
+   "label": "k:agents:log.title",
+   "note": "k:agents:log.note",
+   "page": "settings",
+   "path": [
+    {
+     "p": "agents"
+    }
+   ],
+   "where": [
+    "k:agents:aiAgents"
+   ]
+  },
+  {
+   "label": "k:agents:setup.title",
+   "note": "k:agents:setup.note",
+   "info": "k:agents:setup.http",
+   "page": "settings",
+   "path": [
+    {
+     "p": "agents"
+    }
+   ],
+   "where": [
+    "k:agents:aiAgents"
+   ]
+  },
+  {
+   "label": "k:agents:token.keep",
+   "note": "k:agents:token.keepNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "agents"
+    }
+   ],
+   "where": [
+    "k:agents:aiAgents"
+   ]
+  },
+  {
+   "label": "k:settings:app.language",
+   "note": "k:settings:app.thisComputer",
+   "page": "settings",
+   "path": [
+    {
+     "p": "app"
+    }
+   ],
+   "where": [
+    "k:settings:app.title"
+   ]
+  },
+  {
+   "label": "k:backup:defaults.backups",
+   "page": "settings",
+   "path": [
+    {
+     "p": "backup"
+    }
+   ],
+   "where": [
+    "k:settings:backup.title"
+   ]
+  },
+  {
+   "label": "k:settings:backup.daily",
+   "note": "k:settings:backup.dailyNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "backup"
+    }
+   ],
+   "where": [
+    "k:settings:backup.title"
+   ]
+  },
+  {
+   "label": "k:settings:backup.restore",
+   "note": "k:settings:backup.restoreNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "backup"
+    }
+   ],
+   "where": [
+    "k:settings:backup.title"
+   ]
+  },
+  {
+   "label": "k:settings:backup.toFile",
+   "note": "k:settings:backup.passwords",
+   "page": "settings",
+   "path": [
+    {
+     "p": "backup"
+    }
+   ],
+   "where": [
+    "k:settings:backup.title"
+   ]
+  },
+  {
+   "label": "k:downloads:page.autoOn",
+   "note": "k:downloads:page.autoOnNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "downloads"
+    }
+   ],
+   "where": [
+    "k:downloads:manage"
+   ]
+  },
+  {
+   "label": "k:downloads:page.kept",
+   "note": "k:downloads:page.keptNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "downloads"
+    }
+   ],
+   "where": [
+    "k:downloads:manage"
+   ]
+  },
+  {
+   "label": "k:downloads:page.live",
+   "page": "settings",
+   "path": [
+    {
+     "p": "downloads"
+    }
+   ],
+   "where": [
+    "k:downloads:manage"
+   ]
+  },
+  {
+   "label": "k:downloads:page.orders",
+   "page": "settings",
+   "path": [
+    {
+     "p": "downloads"
+    }
+   ],
+   "where": [
+    "k:downloads:manage"
+   ]
+  },
+  {
+   "label": "k:downloads:page.pack",
+   "page": "settings",
+   "path": [
+    {
+     "p": "downloads"
+    }
+   ],
+   "where": [
+    "k:downloads:manage"
+   ]
+  },
+  {
+   "label": "k:downloads:page.speech",
+   "page": "settings",
+   "path": [
+    {
+     "p": "downloads"
+    }
+   ],
+   "where": [
+    "k:downloads:manage"
+   ]
+  },
+  {
+   "label": "k:downloads:what.ai",
+   "page": "settings",
+   "path": [
+    {
+     "p": "downloads"
+    }
+   ],
+   "where": [
+    "k:downloads:manage"
+   ]
+  },
+  {
+   "label": "k:settings:game.autoRadar",
+   "note": "k:settings:game.autoRadarNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "game"
+    }
+   ],
+   "where": [
+    "k:settings:jump.groups.game"
+   ]
+  },
+  {
+   "label": "k:settings:help.diagnostics",
+   "note": "k:settings:help.diagnosticsNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "help"
+    }
+   ],
+   "where": [
+    "k:settings:help.title"
+   ]
+  },
+  {
+   "label": "k:settings:trouble.friends",
+   "page": "settings",
+   "path": [
+    {
+     "p": "help"
+    }
+   ],
+   "where": [
+    "k:settings:help.title"
+   ]
+  },
+  {
+   "label": "k:settings:trouble.noBots",
+   "page": "settings",
+   "path": [
+    {
+     "p": "help"
+    }
+   ],
+   "where": [
+    "k:settings:help.title"
+   ]
+  },
+  {
+   "label": "k:settings:trouble.server",
+   "page": "settings",
+   "path": [
+    {
+     "p": "help"
+    }
+   ],
+   "where": [
+    "k:settings:help.title"
+   ]
+  },
+  {
+   "label": "k:settings:careerNotify.background",
+   "note": "k:settings:careerNotify.backgroundNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:settings:careerNotify.batch",
+   "note": "k:settings:careerNotify.batchNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:settings:careerNotify.idle",
+   "note": "k:settings:careerNotify.idleNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:settings:careerNotify.keep.tray.title",
+   "note": "k:settings:careerNotify.keep.tray.note",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:settings:careerNotify.master",
+   "note": "k:settings:careerNotify.masterNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:settings:careerNotify.quiet",
+   "note": "k:settings:careerNotify.quietNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:settings:careerNotify.test.title",
+   "note": "k:settings:careerNotify.click.linux",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:settings:notifications.joins",
+   "note": "k:settings:notifications.joinsNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "notifications"
+    }
+   ],
+   "where": [
+    "k:settings:notifications.title"
+   ]
+  },
+  {
+   "label": "k:career:overlay2.borderless",
+   "note": "k:career:overlay2.borderlessOffWin",
+   "page": "settings",
+   "path": [
+    {
+     "p": "overlay"
+    }
+   ],
+   "where": [
+    "k:settings:overlay.title"
+   ]
+  },
+  {
+   "label": "k:career:overlay2.menuKey",
+   "page": "settings",
+   "path": [
+    {
+     "p": "overlay"
+    }
+   ],
+   "where": [
+    "k:settings:overlay.title"
+   ]
+  },
+  {
+   "label": "k:career:overlay2.phonePage",
+   "page": "settings",
+   "path": [
+    {
+     "p": "overlay"
+    }
+   ],
+   "where": [
+    "k:settings:overlay.title"
+   ]
+  },
+  {
+   "label": "k:settings:overlay.key",
+   "page": "settings",
+   "path": [
+    {
+     "p": "overlay"
+    }
+   ],
+   "where": [
+    "k:settings:overlay.title"
+   ]
+  },
+  {
+   "label": "k:settings:overlay.looks",
+   "note": "k:settings:overlay.looksNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "overlay"
+    }
+   ],
+   "where": [
+    "k:settings:overlay.title"
+   ]
+  },
+  {
+   "label": "k:settings:phone.access",
+   "note": "k:settings:phone.accessNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "phone"
+    }
+   ],
+   "where": [
+    "k:settings:phone.title"
+   ]
+  },
+  {
+   "label": "k:settings:phone.signOutAll",
+   "note": "k:settings:phone.signOutAllNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "phone"
+    }
+   ],
+   "where": [
+    "k:settings:phone.title"
+   ]
+  },
+  {
+   "label": "k:botmemory:switch.title",
+   "note": "k:botmemory:switch.note",
+   "page": "settings",
+   "path": [
+    {
+     "p": "privacy"
+    }
+   ],
+   "where": [
+    "k:botmemory:privacy.title"
+   ]
+  },
+  {
+   "label": "k:botmemory:title",
+   "note": "k:botmemory:privacy.memoryNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "privacy"
+    }
+   ],
+   "where": [
+    "k:botmemory:privacy.title"
+   ]
+  },
+  {
+   "label": "k:settings:storage.folder",
+   "page": "settings",
+   "path": [
+    {
+     "p": "storage"
+    }
+   ],
+   "where": [
+    "k:settings:storage.title"
+   ]
+  },
+  {
+   "label": "k:settings:storage.pictures",
+   "note": "k:settings:storage.picturesNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "storage"
+    }
+   ],
+   "where": [
+    "k:settings:storage.title"
+   ]
+  },
+  {
+   "label": "k:settings:updates.auto",
+   "note": "k:settings:updates.autoNote",
+   "page": "settings",
+   "path": [
+    {
+     "p": "updates"
+    }
+   ],
+   "where": [
+    "k:settings:updates.title"
+   ]
+  },
+  {
+   "label": "k:playercfg:color",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-crosshair"
+    }
+   ],
+   "where": [
+    "k:playercfg:crosshair"
+   ]
+  },
+  {
+   "label": "k:playercfg:moves",
+   "note": "k:playercfg:opensWhileRunJump",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-crosshair"
+    }
+   ],
+   "where": [
+    "k:playercfg:crosshair"
+   ]
+  },
+  {
+   "label": "k:playercfg:seeThrough",
+   "note": "k:playercfg:blendsPictureOffSolid",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-crosshair"
+    }
+   ],
+   "where": [
+    "k:playercfg:crosshair"
+   ]
+  },
+  {
+   "label": "k:playercfg:showCrosshair",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-crosshair"
+    }
+   ],
+   "where": [
+    "k:playercfg:crosshair"
+   ]
+  },
+  {
+   "label": "k:playercfg:size",
+   "info": "k:playercfg:autoPicksScreenSize",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-crosshair"
+    }
+   ],
+   "where": [
+    "k:playercfg:crosshair"
+   ]
+  },
+  {
+   "label": "k:playercfg:whileWatchingOthers",
+   "note": "k:playercfg:showsCrosshairSpectate",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-crosshair"
+    }
+   ],
+   "where": [
+    "k:playercfg:crosshair"
+   ]
+  },
+  {
+   "label": "k:playercfg:awpQuickSwitch",
+   "note": "k:playercfg:knifeStraightBackSkip",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyArmorHelmet",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyAwp",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyDefuseKit",
+   "note": "k:playercfg:counterTerrorists",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyDesertEagle",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyFullAmmo",
+   "note": "k:playercfg:bothGuns",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyGrenades",
+   "note": "k:playercfg:oneHeTwoFlashbangs",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyMenu",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:buyTeamsRifle",
+   "note": "k:playercfg:akTerroristMCounter",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:chatEveryone",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:chatTeam",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:dropWeapon",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:duck",
+   "note": "k:playercfg:secondDuckKey",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:jump",
+   "note": "k:playercfg:secondJumpKeyOften",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:jumpDuckOnce",
+   "note": "k:playercfg:getsOntoHigherBoxes",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:lastWeapon",
+   "note": "k:playercfg:swapsWeaponBeforeQuick",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:pushTalk",
+   "note": "k:playercfg:holdTalkMicrophone",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:showNetGraph",
+   "note": "k:playercfg:pressShowPingFrame",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:use",
+   "note": "k:playercfg:doorsHostagesDefusing",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-keys"
+    }
+   ],
+   "where": [
+    "k:playercfg:keys"
+   ]
+  },
+  {
+   "label": "k:playercfg:rawMouseInput",
+   "note": "k:playercfg:readsMouseDirectlyWithout",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-mouse"
+    }
+   ],
+   "where": [
+    "k:playercfg:mouse"
+   ]
+  },
+  {
+   "label": "k:playercfg:sensitivity",
+   "info": "k:playercfg:farViewTurnsMove",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-mouse"
+    }
+   ],
+   "where": [
+    "k:playercfg:mouse"
+   ]
+  },
+  {
+   "label": "k:playercfg:smoothMouse",
+   "note": "k:playercfg:averagesMovementOverTwo",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-mouse"
+    }
+   ],
+   "where": [
+    "k:playercfg:mouse"
+   ]
+  },
+  {
+   "label": "k:playercfg:zoomedSensitivity",
+   "info": "k:playercfg:zoomedSensitivityInfo",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-mouse"
+    }
+   ],
+   "where": [
+    "k:playercfg:mouse"
+   ]
+  },
+  {
+   "label": "k:playercfg:commandsSecond",
+   "note": "k:playercfg:clCmdrateOftenSend",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-network"
+    }
+   ],
+   "where": [
+    "k:playercfg:network"
+   ]
+  },
+  {
+   "label": "k:playercfg:rate",
+   "note": "k:playercfg:bytesSecondServerMay",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-network"
+    }
+   ],
+   "where": [
+    "k:playercfg:network"
+   ]
+  },
+  {
+   "label": "k:playercfg:smoothing",
+   "info": "k:playercfg:exInterpFarBehind",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-network"
+    }
+   ],
+   "where": [
+    "k:playercfg:network"
+   ]
+  },
+  {
+   "label": "k:playercfg:updatesSecond",
+   "note": "k:playercfg:clUpdaterateOftenServer",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-network"
+    }
+   ],
+   "where": [
+    "k:playercfg:network"
+   ]
+  },
+  {
+   "label": "k:playercfg:fastWeaponSwitch",
+   "note": "k:playercfg:numberKeysWheelSwitch",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:frameRateLimit",
+   "info": "k:playercfg:frameRateLimitInfo",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:gameVolume",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:gunRightHand",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:namesMiddle",
+   "note": "k:playercfg:showsAimMiddleScreen",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:netGraph",
+   "info": "k:playercfg:pingFrameRateLoss",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:sameModelEveryone",
+   "note": "k:playercfg:onePlayerModelPer",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:showFramesSecond",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:solidRadar",
+   "note": "k:playercfg:solidRadarInsteadSee",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:switchBetterWeaponsPick",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:voiceChat",
+   "note": "k:playercfg:hearOtherPlayersMicrophones",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
+   "label": "k:playercfg:voiceVolume",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  }
+ ]
+}

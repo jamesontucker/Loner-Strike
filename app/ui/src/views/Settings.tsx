@@ -40,6 +40,19 @@ const settingLabels = (s: Setting) =>
 export const SLIDER_SETTINGS = ["gm_personality", "gm_women", "gm_botvoice_talk"];
 const listed = (s: Setting) => s.visible && !SLIDER_SETTINGS.includes(s.cvar);
 
+/** Jump to's index of the game's settings (jumpSettings.ts): a setting's row as the pages show it
+ *  (shown at all, its name, the words its filter finds it by) and its Rules section. */
+export const settingRow = {
+  listed,
+  name: settingName,
+  words: (s: Setting) => `${settingName(s)} ${NOTES[s.cvar] ?? ""} ${INFO[s.cvar] ?? ""} ${s.name} ${s.cvar}`,
+  ruleTab: (cvar: string) => ruleTab(cvar),
+  /** the next game's settings the pages show (as useSaved works them out: the mode's own, the style's) */
+  shownSaved: (v: { mode?: string; modes?: Mode[]; settings?: Setting[]; foundation?: boolean }) =>
+    (v.settings ?? []).filter((s) => s.visible && savedVisible(s, v.modes?.find((m) => m.id === v.mode), v.settings ?? [], !!v.foundation)),
+  ruleTabLabel: (id: string) => (id === "mode" ? "" : tr(`rules:tabs.${RULE_TABS.find(([x]) => x === id)?.[1] ?? id}`)),
+};
+
 /** The game's scope for a setting saved per mode (0: not saved, 1: every mode, 2: this mode). */
 const SCOPE_MODE = 2;
 const SCOPE_EVERY = 1;
@@ -370,7 +383,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
         // our own names for the bot styles (the game's menu has older ones)
         const labels = style ? options(s.values, s.labels).map(([v, l]) => BOT_STYLES.find(([id]) => id === v)?.[1] ?? l).join("|") : settingLabels(s);
         return (
-          <div className="setting" key={s.cvar}>
+          <div className="setting" key={s.cvar} data-cvar={s.cvar}>
             <div className="name">
               {settingName(s)}
               {INFO[s.cvar] && !NOTES[s.cvar] && <Info text={INFO[s.cvar]} />}

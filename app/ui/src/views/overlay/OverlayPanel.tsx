@@ -98,6 +98,10 @@ export type OvModel = {
   styles: [string, string][];
   botList: { uid: number; name: string; kills: number }[];
   career: OvCareer | null;
+  /** the round's rules (the UX audit's P6): friendly fire and the time limit in minutes (0: none);
+   *  null where the game doesn't have the setting, undefined where the panel doesn't show them */
+  friendlyFire?: boolean | null;
+  timeLimit?: number | null;
 };
 export type OvActions = {
   mode: (id: string) => void;
@@ -109,11 +113,17 @@ export type OvActions = {
   order: (key: string) => void;
   vote: () => void;
   timeout: () => void;
+  /** the round: start it over, friendly fire, the time limit (left out: the panel shows no Round row) */
+  restartRound?: () => void;
+  friendlyFire?: (on: boolean) => void;
+  timeLimit?: (minutes: number) => void;
   /** a slow action is running (spinner + label) */
   busy: (key: string) => boolean;
 };
 
 const DIFFS = [0, 1, 2, 3];
+/** The time limits offered (minutes; 0: none), as Quick play offers them */
+const TIME_LIMITS = [0, 10, 20, 30, 45, 60];
 
 /** The panel, as in the mockup. `head`: its title line's right side (the overlay window puts its own buttons there). */
 export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: OvActions; callBox?: (close: () => void) => ReactNode; head?: ReactNode; initial?: OvTab }) {
@@ -173,6 +183,35 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
           <Menu className="ovmini" caret={false} label={spin("style", `${m.styles.find(([v]) => v === m.style)?.[1] ?? m.style} ▾`)} items={m.styles.map(([v, l]) => ({ label: l, on: () => a.style(v), pressed: v === m.style }))} />
         )}
       </div>
+      {a.restartRound && (
+        <>
+          <span className="ovl2">{t(k("roundRow"))}</span>
+          <div className="ovrow ovround" data-ov-round>
+            <button type="button" className="ovmini" disabled={lock || !m.online || a.busy("restart")} title={lock ? t(k("lockedWhy")) : undefined} onClick={a.restartRound}>{spin("restart", t(k("restartRound")))}</button>
+            <span className="ovl2 ovright">{t(k("friendlyFire"))}</span>
+            <div className="ovseg ovseg-small" role="group" aria-label={t(k("friendlyFire"))}>
+              {[false, true].map((on) => (
+                <button key={String(on)} type="button" aria-pressed={m.friendlyFire === on} disabled={lock || !m.online || m.friendlyFire == null || a.busy("ff")} title={lock ? t(k("lockedWhy")) : undefined} onClick={() => a.friendlyFire?.(on)}>
+                  {t(k(on ? "ffOn" : "ffOff"))}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="ovrow">
+            <span className="ovl2">{t(k("timeLimit"))}</span>
+            {lock || !m.online || m.timeLimit == null ? (
+              <button type="button" className="ovmini" {...L} disabled>{(m.timeLimit == null ? "—" : m.timeLimit === 0 ? t(k("noLimit")) : t(k("minutes"), { n: m.timeLimit })) + " ▾"}</button>
+            ) : (
+              <Menu
+                className="ovmini"
+                caret={false}
+                label={spin("time", `${m.timeLimit === 0 ? t(k("noLimit")) : t(k("minutes"), { n: m.timeLimit })} ▾`)}
+                items={[...new Set([...TIME_LIMITS, m.timeLimit])].sort((x, y) => x - y).map((n) => ({ label: n === 0 ? t(k("noLimit")) : t(k("minutes"), { n }), on: () => a.timeLimit?.(n), pressed: n === m.timeLimit }))}
+              />
+            )}
+          </div>
+        </>
+      )}
       {lock ? <p className="ovnote">{t(k("locked"))}</p> : <p className="ovnote">{t(k("changesNow"))}</p>}
     </>
   );
