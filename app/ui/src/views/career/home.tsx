@@ -400,7 +400,7 @@ export function GetReadyRail({ view, tab, openTab }: Pick<TabProps, "view" | "op
   const play = () => {
     if (tab !== "night") return openTab("night");
     // (on the night itself: to its Play it / Watch / Let bots play)
-    document.querySelector(".wk-three-night")?.scrollIntoView({ block: "center" });
+    (document.querySelector("[data-night-go]") ?? document.querySelector(".wk-three-night"))?.scrollIntoView({ block: "center" });
   };
   return (
     <nav className="hm-rail" aria-label={t("menu.getReady")}>
