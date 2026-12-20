@@ -225,6 +225,70 @@ fn applied_key() -> String {
     format!("{}{}", prefs().key(), if crate::orders::offered() { "+orders" } else { "" })
 }
 
+/// What a Linux server's voice service is set up from besides that: its unit's rev and the programs sent
+/// (SC-5, 2.0 review: a new ls-voice or unit never reached servers set up before; UNIT_REV was written
+/// into the unit but never compared). Kept after applied_key in the server's `voice.applied`, "|" between.
+fn setup_key() -> String {
+    let sha = |rel: &str| crate::botvoice::linux::shipped_sha(rel).map_or_else(|| "none".to_string(), |s| s[..12].to_string());
+    format!("{UNIT_REV}|voice {}{}", sha(RES), if crate::orders::offered() { format!("|intent {}", sha(INTENT_RES)) } else { String::new() })
+}
+
+/// What a server set up now records
+fn applied_full() -> String {
+    format!("{}|{}", applied_key(), setup_key())
+}
+
+/// The language and model part of what a server was set up with (all of it, from before setup_key)
+fn chosen_part(applied: &str) -> &str {
+    applied.split('|').next().unwrap_or("")
+}
+
+/// A server set up with the language and model picked now, but from another unit or programs: set up
+/// again by itself (one with another language picked since waits for its owner: the tab says so)
+fn needs_setup_again(applied: &str, chosen: &str, full: &str) -> bool {
+    !applied.is_empty() && chosen_part(applied) == chosen && applied != full
+}
+
+/// Before a Linux server starts (servers.rs, in the background, as bot voices do): its voice set up again
+/// when this app sends another ls-voice, ls-intent or unit than the one it was set up with
+pub fn after_update(id: &str) {
+    let Some(e) = servers::get(id).filter(|e| e.remote.is_some() && e.voice.enabled) else { return };
+    if !needs_setup_again(&e.voice.applied, &applied_key(), &applied_full()) {
+        return;
+    }
+    let busy = with_setup(|m| {
+        if m.get(id).is_some_and(|s| !s.done) {
+            return true;
+        }
+        m.insert(id.into(), Setup { on: true, step: "connect".into(), ..Default::default() });
+        false
+    });
+    if busy {
+        return;
+    }
+    let id = id.to_string();
+    std::thread::spawn(move || {
+        // (debug builds find the programs in the repo too: shipped())
+        let res = remote_apply(&e, true, &crate::botvoice::pack::res().unwrap_or_default());
+        with_setup(|m| {
+            if let Some(s) = m.get_mut(&id) {
+                s.done = true;
+                s.error = res.as_ref().err().cloned();
+            }
+        });
+        match res {
+            Ok(()) => {
+                let _ = servers::edit(|l| {
+                    if let Some(x) = l.iter_mut().find(|x| x.id == id && x.voice.enabled) {
+                        x.voice.applied = applied_full();
+                    }
+                });
+            }
+            Err(why) => crate::diagnostics::log_error("voice", &format!("{id}: set up again after the update: {why}")),
+        }
+    });
+}
+
 /// What the current choice needs that isn't here yet: (url, sha256, what it is, where, bytes).
 fn missing(p: &Prefs) -> Vec<(&'static str, &'static str, &'static str, PathBuf, u64)> {
     let m = p.speech();
@@ -389,7 +453,7 @@ const INTENT_RES: &str = "linux/ls-intent/ls-intent";
 const INTENT_BIN: &str = "loner-strike/bin/ls-intent";
 /// The models on the machine, shared by its servers
 const REMOTE_DIR: &str = "loner-strike/voice";
-/// Raised whenever the unit's text changes: a unit without it is written again
+/// Raised whenever the unit's text changes: a server set up with another is set up again (after_update)
 const UNIT_REV: &str = "loner-strike voice unit 6";
 
 pub fn unit(id: &str) -> String {
@@ -1078,7 +1142,7 @@ fn status(e: &Entry) -> Value {
         "model_bytes": if e.remote.is_some() { prefs().speech().bytes + if crate::orders::offered() { crate::orders::SMALL.bytes } else { 0 } } else { model_bytes() },
         "enabled": e.voice.enabled,
         // (a Linux server set up with another language or model than the one picked now)
-        "outdated": e.remote.is_some() && e.voice.enabled && e.voice.applied != applied_key(),
+        "outdated": e.remote.is_some() && e.voice.enabled && chosen_part(&e.voice.applied) != applied_key(),
         "choice": choice_json(),
         "supported": true,
         "running": running,
@@ -1385,7 +1449,7 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             servers::edit(|l| {
                 if let Some(x) = l.iter_mut().find(|x| x.id == id) {
                     x.voice.enabled = req.enabled;
-                    x.voice.applied = if req.enabled { applied_key() } else { String::new() };
+                    x.voice.applied = if req.enabled { applied_full() } else { String::new() };
                 }
             })?;
             return Ok(status(&entry(&id)?));
@@ -1461,6 +1525,27 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// SC-5: a server's voice set up from another unit or ls-voice is set up again at its next start; one
+    /// with another language picked since waits for its owner (the tab says it's outdated)
+    #[test]
+    fn a_new_program_or_unit_sets_voice_up_again() {
+        let chosen = "en:base+orders";
+        let full = format!("{chosen}|{UNIT_REV}|voice 0123456789ab|intent ba9876543210");
+        // (set up before setup_key: the language part only)
+        assert!(needs_setup_again(chosen, chosen, &full));
+        // (another unit rev, another ls-voice)
+        assert!(needs_setup_again(&format!("{chosen}|loner-strike voice unit 5|voice 0123456789ab|intent ba9876543210"), chosen, &full));
+        assert!(needs_setup_again(&format!("{chosen}|{UNIT_REV}|voice ffffffffffff|intent ba9876543210"), chosen, &full));
+        // (set up with all of it now)
+        assert!(!needs_setup_again(&full, chosen, &full));
+        // (another language picked since, or voice off: left to the owner)
+        assert!(!needs_setup_again("de:base+orders|x", chosen, &full));
+        assert!(!needs_setup_again("", chosen, &full));
+        assert_eq!(chosen_part(&full), chosen);
+        assert_eq!(chosen_part(chosen), chosen);
+        assert!(setup_key().starts_with(UNIT_REV));
+    }
 
     // (a stand-in for ls-voice that waits until it's killed)
     fn sleeper() -> Child {
