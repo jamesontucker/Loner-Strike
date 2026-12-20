@@ -5124,7 +5124,7 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
     let mut args = vec!["-condebug".to_string()];
     let dir = client.hl.join(game);
     let borderless = crate::app_api::load_settings().overlay_borderless;
-    crate::overlay::before_play(&dir, borderless);
+    crate::overlay::before_join(&dir, borderless);
     if borderless {
         args.extend(crate::overlay::borderless_args(st.app.get().and_then(|a| crate::overlay::screen_size(a, &dir))));
     }

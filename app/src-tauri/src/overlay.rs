@@ -673,6 +673,30 @@ pub fn sync_userconfig(dir: &Path) -> Result<(Vec<String>, Option<String>), Stri
 /// Before Play starts the game: the key's lines in place for this start (and whether it's borderless),
 /// and the key's hint for the game to say while it's one of the player's first games
 pub fn before_play(dir: &Path, borderless: bool) {
+    before_start(dir, borderless, Start::Play);
+}
+
+/// Before the game starts to join a server (servers.rs launch_join: a dedicated server, a friend's,
+/// a co-op night): the key's lines as for Play, but no hint (STAB L5). Only the player's own Play
+/// game says it (gm_extras on a listen server reads the hint file), so a join would use one of the
+/// first HINTS starts up without ever showing it.
+pub fn before_join(dir: &Path, borderless: bool) {
+    before_start(dir, borderless, Start::Join);
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Start {
+    Play,
+    Join,
+}
+
+/// The key's hint for this start, if it says one (and so counts one of the first HINTS): Play's
+/// own game only, the key on and bound
+fn hint_for(p: &Prefs, conflict: &Option<String>, start: Start) -> Option<String> {
+    (start == Start::Play && !p.off && conflict.is_none() && p.hints < HINTS).then(|| key_label(&p.key()))
+}
+
+fn before_start(dir: &Path, borderless: bool, start: Start) {
     STARTED_BORDERLESS.store(borderless, Ordering::SeqCst);
     // (a new nonce for this start; not while the game is open: it still has the old alias)
     if !crate::sys::game_running() {
@@ -686,7 +710,7 @@ pub fn before_play(dir: &Path, borderless: bool) {
         }
     };
     let p = key_prefs();
-    let say = (!p.off && conflict.is_none() && p.hints < HINTS).then(|| key_label(&p.key()));
+    let say = hint_for(&p, &conflict, start);
     let f = dir.join("addons/amxmodx/data/gamemodes").join(HINT_FILE);
     if let Some(label) = say {
         if f.parent().is_some_and(|d| std::fs::create_dir_all(d).is_ok()) && std::fs::write(&f, format!("{label}\n")).is_ok() {
@@ -1031,6 +1055,23 @@ pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/app/overlay", get(api_overlay_get).post(api_overlay))
         .route("/api/app/overlay/settings", get(api_settings_get).post(api_settings_set))
+}
+
+#[cfg(test)]
+mod stab_tests {
+    use super::*;
+
+    /// STAB L5: joining a server never says (nor counts) the overlay key's hint: only Play's own game
+    /// shows it, so the first HINTS starts are Play's
+    #[test]
+    fn joins_dont_use_up_the_hints() {
+        let p = Prefs::default();
+        assert!(!p.off && p.hints < HINTS);
+        assert!(hint_for(&p, &None, Start::Play).is_some());
+        assert_eq!(hint_for(&p, &None, Start::Join), None);
+        assert_eq!(hint_for(&p, &Some("Bound to something else".into()), Start::Play), None);
+        assert_eq!(hint_for(&Prefs { hints: HINTS, ..Prefs::default() }, &None, Start::Play), None);
+    }
 }
 
 #[cfg(test)]
