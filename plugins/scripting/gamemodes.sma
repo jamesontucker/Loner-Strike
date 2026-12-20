@@ -31,6 +31,7 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <ls_lang>
+#include <ls_modegroups>
 #include <ls_motd>
 #include <ls_cmd>
 #include <ls_friends>
@@ -574,6 +575,7 @@ new g_ModeName[MAX_MODES + 1][48]
 new g_ModeDesc[MAX_MODES + 1][64]
 new g_ModeCmd[MAX_MODES + 1][32]
 new g_ModeFlags[MAX_MODES + 1][8]
+new g_ModeGroup[MAX_MODES + 1]     // where it's listed (ls_modegroups.inc: LS_GROUP_ID)
 new g_ModeCount
 new g_Cur
 
@@ -749,6 +751,7 @@ public plugin_natives()
 	register_library("gm_modes")
 	register_native("gm_modes_count", "n_modes_count")
 	register_native("gm_modes_info", "n_modes_info")
+	register_native("gm_modes_group", "n_modes_group")
 	register_native("gm_modes_current", "n_modes_current")
 	register_native("gm_modes_maps", "n_modes_maps")
 	register_native("gm_modes_go", "n_modes_go")
@@ -1302,7 +1305,7 @@ career_cleanup()
 
 load_modes()
 {
-	new path[192], line[256], id[32], name[48], desc[64], cmd[32], flags[8]
+	new path[192], line[256], id[32], name[48], desc[64], cmd[32], flags[8], group[16]
 	formatex(path, charsmax(path), "%s/gamemodes/modes.ini", g_CfgDir)
 
 	new f = fopen(path, "rt")
@@ -1311,6 +1314,7 @@ load_modes()
 		log_amx("Missing %s", path)
 		copy(g_ModeId[0], charsmax(g_ModeId[]), "classic")
 		copy(g_ModeName[0], charsmax(g_ModeName[]), "Classic")
+		g_ModeGroup[0] = 0
 		g_ModeCount = 1
 		return
 	}
@@ -1323,8 +1327,8 @@ load_modes()
 		if (!line[0] || line[0] == ';' || line[0] == '/')
 			continue
 
-		id[0] = name[0] = desc[0] = cmd[0] = flags[0] = 0
-		parse(line, id, charsmax(id), name, charsmax(name), desc, charsmax(desc), cmd, charsmax(cmd), flags, charsmax(flags))
+		id[0] = name[0] = desc[0] = cmd[0] = flags[0] = group[0] = 0
+		parse(line, id, charsmax(id), name, charsmax(name), desc, charsmax(desc), cmd, charsmax(cmd), flags, charsmax(flags), group, charsmax(group))
 		if (!id[0])
 			continue
 		if (g_ModeCount >= MAX_MODES)
@@ -1338,6 +1342,8 @@ load_modes()
 		copy(g_ModeDesc[g_ModeCount], charsmax(g_ModeDesc[]), desc)
 		copy(g_ModeCmd[g_ModeCount], charsmax(g_ModeCmd[]), cmd)
 		copy(g_ModeFlags[g_ModeCount], charsmax(g_ModeFlags[]), flags)
+		// (no group, as in a line from before groups: the built-in mode's own, else More modes)
+		g_ModeGroup[g_ModeCount] = ls_mode_group(id, group)
 		g_ModeCount++
 	}
 	fclose(f)
@@ -1368,6 +1374,7 @@ public srv_modes_reload()
 	copy(desc, charsmax(desc), g_ModeDesc[g_Cur])
 	copy(cmd, charsmax(cmd), g_ModeCmd[g_Cur])
 	copy(flags, charsmax(flags), g_ModeFlags[g_Cur])
+	new group = g_ModeGroup[g_Cur]
 
 	g_ModeCount = 0
 	load_modes()
@@ -1383,6 +1390,7 @@ public srv_modes_reload()
 		copy(g_ModeDesc[g_Cur], charsmax(g_ModeDesc[]), desc)
 		copy(g_ModeCmd[g_Cur], charsmax(g_ModeCmd[]), cmd)
 		copy(g_ModeFlags[g_Cur], charsmax(g_ModeFlags[]), flags)
+		g_ModeGroup[g_Cur] = group
 	}
 	g_GoMode = go[0] ? find_mode(go) : -1
 	g_NextMode = next[0] ? find_mode(next) : -1
@@ -4473,12 +4481,71 @@ bool:help_say(id, const msg[])
 // Game mode menu
 // ---------------------------------------------------------------------------
 
+// How many modes each group has; returns how many groups have any
+mode_groups(count[LS_GROUPS])
+{
+	new used
+	for (new i = 0; i < g_ModeCount; i++)
+		if (!count[g_ModeGroup[i]]++)
+			used++
+	return used
+}
+
+// The mode list opens on the groups (only ones with modes, More modes last), then a page per
+// group; one group only: straight to its modes.
 show_modes(id)
 {
+	new count[LS_GROUPS]
+	if (mode_groups(count) <= 1)
+	{
+		show_mode_group(id, g_ModeGroup[g_Cur])
+		return
+	}
 	new title[192]
 	formatex(title, charsmax(title), "%L", id, "GM_MODES_TITLE")
 	new menu = gm_menu(title, "modes_handler")
-	new text[192], desc[128], info[8], first = 0
+	if (g_ModeCmd[g_Cur][0])
+		menu_additem(menu, fmt("%L", id, "GM_MODES_OPTIONS", mode_shown(id, g_Cur)), "opt")
+	for (new g = 0; g < LS_GROUPS; g++)
+		if (count[g])
+			menu_additem(menu, fmt("%L", id, g == g_ModeGroup[g_Cur] ? "GM_MODES_GROUP_CURRENT" : "GM_MODES_GROUP", ls_group_name(id, g), count[g]), fmt("g%d", g))
+	// (one page when it fits: 9 at most)
+	menu_nav(menu, id, "GM_MENU_NEXT", "GM_MENU_BACK", 0, 0)
+	menu_display(id, menu)
+}
+
+public modes_handler(id, menu, item)
+{
+	if (item == MENU_EXIT)
+	{
+		menu_destroy(menu)
+		// also called on disconnect: nothing to reopen then
+		if (!is_user_connected(id))
+			return PLUGIN_HANDLED
+		show_main(id)
+		return PLUGIN_HANDLED
+	}
+	new info[8]
+	get_info(menu, item, info, charsmax(info))
+	menu_destroy(menu)
+
+	if (equal(info, "opt"))
+	{
+		client_cmd(id, g_ModeCmd[g_Cur])
+		return PLUGIN_HANDLED
+	}
+	show_mode_group(id, str_to_num(info[1]))
+	return PLUGIN_HANDLED
+}
+
+// One group's modes: the current one marked, the others with their description
+show_mode_group(id, group)
+{
+	new count[LS_GROUPS], groups = mode_groups(count)
+	new title[192]
+	formatex(title, charsmax(title), "%L", id, groups > 1 ? "GM_MODES_GROUP_TITLE" : "GM_MODES_TITLE", ls_group_name(id, group))
+	new menu = gm_menu(title, "modegroup_handler")
+	new text[192], desc[128], info[8], items, list[MAX_MODES + 1], n
 	// what one line may take for 4 modes a page in 512 bytes (ls_menu_fit's count): a longer
 	// description (a translation can take twice the bytes) is shortened, ending in an ellipsis.
 	// Shorter lines still get 5-7 a page.
@@ -4487,13 +4554,16 @@ show_modes(id)
 	formatex(next, charsmax(next), "%L", id, "GM_MENU_NEXT")
 	formatex(ex, charsmax(ex), "%L", id, "GM_MENU_BACK")
 	new room = (LS_MENU_MAX - (strlen(title) + 21) - (strlen(back) + strlen(next) + strlen(ex) + 26)) / 4 - 8
-	if (g_ModeCmd[g_Cur][0])
+	// (the groups were skipped: the current mode's options here)
+	if (groups <= 1 && g_ModeCmd[g_Cur][0])
 	{
 		menu_additem(menu, fmt("%L", id, "GM_MODES_OPTIONS", mode_shown(id, g_Cur)), "opt")
-		first = 1
+		items++
 	}
 	for (new i = 0; i < g_ModeCount; i++)
 	{
+		if (g_ModeGroup[i] != group)
+			continue
 		if (i == g_Cur)
 			formatex(text, charsmax(text), "%L", id, "GM_MODES_CURRENT", mode_shown(id, i))
 		else if (ls_mode_desc(id, g_ModeId[i], g_ModeDesc[i], desc, charsmax(desc)))
@@ -4509,25 +4579,30 @@ show_modes(id)
 			copy(text, charsmax(text), mode_shown(id, i))
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, text, info)
+		list[n++] = i
 	}
 	// still fewer than 4 a page (long names, a long title): names only
 	if (ls_menu_per(menu, title, back, next, ex) < 4)
-		for (new i = 0; i < g_ModeCount; i++)
-			if (i != g_Cur)
-				menu_item_setname(menu, first + i, mode_shown(id, i))
+		for (new k = 0; k < n; k++)
+			if (list[k] != g_Cur)
+				menu_item_setname(menu, items + k, mode_shown(id, list[k]))
 	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
-public modes_handler(id, menu, item)
+public modegroup_handler(id, menu, item)
 {
 	if (item == MENU_EXIT)
 	{
 		menu_destroy(menu)
-		// also called on disconnect: nothing to reopen then
 		if (!is_user_connected(id))
 			return PLUGIN_HANDLED
-		show_main(id)
+		// back to the groups (one group: the main menu)
+		new count[LS_GROUPS]
+		if (mode_groups(count) > 1)
+			show_modes(id)
+		else
+			show_main(id)
 		return PLUGIN_HANDLED
 	}
 	new info[8]
@@ -4674,7 +4749,7 @@ public maproot_handler(id, menu, item)
 		menu_destroy(menu)
 		if (!is_user_connected(id))
 			return PLUGIN_HANDLED
-		if (g_PickMode[id] >= 0) show_modes(id)
+		if (g_PickMode[id] >= 0 && g_PickMode[id] < g_ModeCount) show_mode_group(id, g_ModeGroup[g_PickMode[id]])
 		else show_main(id)
 		return PLUGIN_HANDLED
 	}
@@ -5926,8 +6001,8 @@ public srv_status()
 	{
 		json_escape(g_ModeName[i], esc, charsmax(esc))
 		json_escape(g_ModeDesc[i], esc2, charsmax(esc2))
-		fprintf(f, "{^"t^":^"mode^",^"id^":^"%s^",^"name^":^"%s^",^"desc^":^"%s^",^"flags^":^"%s^",^"options^":%d}^n",
-			g_ModeId[i], esc, esc2, g_ModeFlags[i], g_ModeCmd[i][0] != 0)
+		fprintf(f, "{^"t^":^"mode^",^"id^":^"%s^",^"name^":^"%s^",^"desc^":^"%s^",^"flags^":^"%s^",^"options^":%d,^"group^":^"%s^"}^n",
+			g_ModeId[i], esc, esc2, g_ModeFlags[i], g_ModeCmd[i][0] != 0, LS_GROUP_ID[g_ModeGroup[i]])
 	}
 
 	new svals[256], slabels[640]
@@ -7867,6 +7942,15 @@ public n_modes_info(plugin, params)
 	set_string(2, g_ModeId[i], get_param(3))
 	set_string(4, g_ModeName[i], get_param(5))
 	return 1
+}
+
+// gm_modes_group(mode): the group it's listed under (ls_modegroups.inc: LS_GROUP_ID), -1 none
+public n_modes_group(plugin, params)
+{
+	new i = get_param(1)
+	if (i < 0 || i >= g_ModeCount)
+		return -1
+	return g_ModeGroup[i]
 }
 
 // gm_modes_current(): the mode playing now (-1 in a Tour of Duty match)
