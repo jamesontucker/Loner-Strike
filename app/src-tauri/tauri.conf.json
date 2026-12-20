@@ -54,6 +54,7 @@
       "nsis": {
         "installMode": "currentUser",
         "installerHooks": "./nsis/hooks.nsh",
+        "template": "./nsis/installer.nsi",
         "installerIcon": "icons/icon.ico",
         "uninstallerIcon": "icons/icon.ico",
         "headerImage": "nsis/header.bmp",

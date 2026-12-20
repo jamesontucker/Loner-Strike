@@ -1081,6 +1081,18 @@ pub fn start_uninstall(plan: UninstallPlan, res: PathBuf, store: Option<Arc<MapS
     Ok(id)
 }
 
+/// A full removal run on the caller's thread, outside the one-job slot: the Windows uninstaller's
+/// cleanup (uninstall.rs), a process of its own with nothing else running. Err: how it ended.
+pub fn uninstall_now(plan: UninstallPlan, res: &Path, store: Option<Arc<MapStore>>) -> Result<(), String> {
+    let job = Job::new("uninstall", plan.steps.clone());
+    run_uninstall(&job, &plan, res, store);
+    let v = job.view();
+    match v.state.as_str() {
+        "done" => Ok(()),
+        _ => Err(v.error.unwrap_or_else(|| "it stopped".into())),
+    }
+}
+
 /// A job that runs on the caller's thread (tests).
 #[cfg(test)]
 pub fn job_for_test(kind: &str, steps: &[Step]) -> Arc<Job> {

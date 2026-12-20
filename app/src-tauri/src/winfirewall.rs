@@ -98,6 +98,49 @@ pub fn add_rules(_programs: &[(&Path, &str)]) -> Result<(), String> {
     Ok(())
 }
 
+/// The PowerShell lines that find the app's rules: Loner-Strike's group, and every rule for a
+/// program in one of `folders` (what Windows made when Allow was clicked for loner-strike.exe or a
+/// server's hlds.exe), into $names.
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) fn find_script(folders: &[std::path::PathBuf]) -> String {
+    let dirs: Vec<String> = folders.iter().map(|d| ps_text(&d.to_string_lossy())).collect();
+    format!(
+        "$dirs = @({})\n\
+         $r = @(Get-NetFirewallRule -Group {} -ErrorAction SilentlyContinue)\n\
+         $r += @(Get-NetFirewallApplicationFilter -ErrorAction SilentlyContinue | Where-Object {{ $p = $_.Program; $dirs | Where-Object {{ $_ -and $p -like ([WildcardPattern]::Escape($_.TrimEnd('\\')) + '\\*') }} }} | Get-NetFirewallRule -ErrorAction SilentlyContinue)\n\
+         $names = @($r | ForEach-Object {{ $_.Name }} | Sort-Object -Unique)\n",
+        if dirs.is_empty() { "''".to_string() } else { dirs.join(",") },
+        ps_text(RULE_GROUP)
+    )
+}
+
+/// Removes the app's firewall rules (find_script): counted first without asking, then removed
+/// through Windows' administrator prompt only when there are any. Ok: how many.
+#[cfg(windows)]
+pub fn remove_rules(folders: &[std::path::PathBuf]) -> Result<usize, String> {
+    let find = find_script(folders);
+    let count = crate::sys::run_output(powershell(&format!("{find}$names.Count\n")), std::time::Duration::from_secs(120))
+        .and_then(|(ok, out, _)| if ok { out.trim().parse::<usize>().ok() } else { None })
+        .ok_or("Windows' firewall couldn't be read")?;
+    if count == 0 {
+        return Ok(0);
+    }
+    let inner = encoded(&format!("$ErrorActionPreference = 'Stop'\n{find}if ($names.Count) {{ Remove-NetFirewallRule -Name $names }}\nexit 0\n"));
+    let outer = format!(
+        "try {{ $p = Start-Process -FilePath 'powershell.exe' -Verb RunAs -WindowStyle Hidden -Wait -PassThru -ArgumentList '-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand','{inner}'; if ($p.ExitCode -eq 0) {{ 'removed' }} else {{ 'failed' }} }} catch {{ if ($_.Exception.Message -match 'cancel') {{ 'cancelled' }} else {{ 'failed' }} }}\n"
+    );
+    match crate::sys::run_output(powershell(&outer), std::time::Duration::from_secs(300)).map(|(_, out, _)| out.trim().to_string()).as_deref() {
+        Some("removed") => Ok(count),
+        Some("cancelled") => Err("Windows' prompt was closed".into()),
+        _ => Err("Windows didn't remove them".into()),
+    }
+}
+
+#[cfg(not(windows))]
+pub fn remove_rules(_folders: &[std::path::PathBuf]) -> Result<usize, String> {
+    Ok(0)
+}
+
 #[cfg(windows)]
 fn encoded(script: &str) -> String {
     use base64::Engine;
@@ -134,6 +177,17 @@ mod tests {
         // the old rule for the same program goes first, only Loner-Strike's own
         assert!(s.find("Remove-NetFirewallRule").unwrap() < s.find("New-NetFirewallRule").unwrap());
         assert!(s.trim_end().ends_with("exit 0"));
+    }
+
+    #[test]
+    fn the_uninstall_finds_the_groups_rules_and_ones_for_programs_in_the_apps_folders() {
+        let s = find_script(&[std::path::PathBuf::from(r"C:\Users\x\AppData\Local\Loner-Strike"), std::path::PathBuf::from(r"C:\Users\x\AppData\Local\Loner-Strike\Servers\abc")]);
+        let t = texts(&s);
+        assert!(t.contains(&r"C:\Users\x\AppData\Local\Loner-Strike".to_string()) && t.contains(&RULE_GROUP.to_string()), "{t:?}");
+        assert!(s.contains("Get-NetFirewallRule -Group ([Text.Encoding]"));
+        assert!(s.contains("[WildcardPattern]::Escape($_.TrimEnd('\\')) + '\\*'"), "{s}");
+        // (no folder: nothing matches a program, only the group)
+        assert!(find_script(&[]).starts_with("$dirs = @('')"));
     }
 
     /// Security review (winfix): a server's name or folder with any of PowerShell's quotes ('
