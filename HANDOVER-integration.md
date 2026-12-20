@@ -46,6 +46,14 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Unfenced reads hardened (coordinator 2026-12-20): 9845f0cd3 - on a machine without the fence (gamelimits::of None: "Cannot"/"Odd")
+read_in and cat_files are NOFOLLOW_READ_PY (dir_fd + O_NOFOLLOW from loner-strike/ down, every part; refused at the open, no look-then-read),
+never sudo/systemd-run/lsjail. A link inside the folder is refused there too (only fenced machines follow one). Tests: reads_without_the_fence_
+never_look_then_read + Linux cases in server_files_are_never_read_through_a_link_out (incl. a server folder that's itself a link); PC remote::
+gamelimits:: 34/0. Bench (testbench_ubuntu, 17 commands from the build's builders, run directly for the no-fence half; this build's lsjail laid
+for the fenced half, dd713677 put back): all PASS - nofence server.cfg/users.ini read, nothing.cfg 44, listenserver.cfg (link inside),
+mapcycle.txt, motd.txt, out/x.cfg exit 45, cat Y,N,N,N,N, no SECRET, nothing left. Cannot hosts are rare: the hosting setup itself refuses
+without passwordless sudo (remote.rs setup "sudo -n true || fail"); they come only from systemd < 245, sudo taken away later, or an odd home.
 ## Fence upgrade (coordinator 2026-12-20): ensure_fence already compares the machine's lsjail with this version's by sha256 and puts it in
 again when it differs, then compares again (not only when missing); a failed install is an Err from `of`, so every command/read for that
 machine is refused with "Couldn't put the game's fence on the machine (...)", never run unfenced. Cannot-machines (no systemd-run / no
