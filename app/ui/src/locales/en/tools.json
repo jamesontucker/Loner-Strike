@@ -100,7 +100,7 @@
     },
     "health": {
       "label": "Map simulator",
-      "blurb": "Bots play a match on a map for a few minutes; a report shows where they fight, fall, get stuck or never go."
+      "blurb": "Bots play a full match out of sight, and a report shows where they fight, fall, get stuck or never go. Playtest is you playing it."
     },
     "navfix": {
       "label": "Nav fixer",
@@ -116,7 +116,7 @@
     },
     "radar": {
       "label": "Radar maker",
-      "blurb": "Make a map's overview: the top-down picture spectators and HLTV viewers see, drawn from the map."
+      "blurb": "Make a map's radar (its overview): the top-down picture spectators and HLTV viewers see, drawn from the map."
     },
     "playercfg": {
       "label": "Crosshair & config",

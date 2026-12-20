@@ -181,13 +181,13 @@ function recording(): string {
 test("Try it with bots: what it needs, then the heat map from a result, hot spots and out of date", async ({ page }) => {
   await open(page);
   await build(page);
-  await menu(page, /^Try it with bots/);
-  const panel = page.getByRole("region", { name: "Try it with bots" });
+  await menu(page, /^Quick bot test/);
+  const panel = page.getByRole("region", { name: "Quick bot test" });
   await expect(panel).toBeVisible();
   await expect(panel).toContainText("Bots play a few quick rounds");
   // the test app has no compiler: it says what's needed and where
   await expect(panel.getByRole("button", { name: "Open the Compile panel" })).toBeVisible({ timeout: 15000 });
-  await expect(panel).toContainText("Bots haven't tried this map yet.");
+  await expect(panel).toContainText("No quick bot test on this map yet.");
   await shot(page, "bots-first");
   // a result, as a run keeps it
   const dir = mkdtempSync(join(tmpdir(), "ls-insights-"));
@@ -200,8 +200,8 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   const back = page.getByRole("button", { name: /^Back to/ });
   if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
   await page.locator(".ed-pane").first().waitFor();
-  await menu(page, /^Try it with bots/);
-  const p2 = page.getByRole("region", { name: "Try it with bots" });
+  await menu(page, /^Quick bot test/);
+  const p2 = page.getByRole("region", { name: "Quick bot test" });
   await expect(p2).toContainText("2 rounds played", { timeout: 15000 });
   await expect(p2).toContainText("Terrorists won 1 (50%)");
   await expect(p2).toContainText("CTs won 1 (50%)");
@@ -226,7 +226,7 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   // a click on Inspect gives the column back as the person had it
   await page.getByRole("tab", { name: "Inspect", exact: true }).click();
   await expect(page.locator('[data-dock-body="right2"]')).toBeVisible();
-  await expect(page.getByRole("region", { name: "Try it with bots" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Quick bot test" })).toBeVisible();
 });
 
 // ---- second review, batch B5 (REVIEW-2.0-r2.md S-006) ---------------------------------------
@@ -314,8 +314,8 @@ test("Try it with bots: a hot spot looked at again lets the ring go; another map
   const back = page.getByRole("button", { name: /^Back to/ });
   if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
   await page.locator(".ed-pane").first().waitFor();
-  await menu(page, /^Try it with bots/);
-  const panel = page.getByRole("region", { name: "Try it with bots" });
+  await menu(page, /^Quick bot test/);
+  const panel = page.getByRole("region", { name: "Quick bot test" });
   await expect(panel).toContainText("2 rounds played", { timeout: 15000 });
   const hot = panel.locator(".ins-hot-item").first();
   await hot.click();
@@ -330,7 +330,7 @@ test("Try it with bots: a hot spot looked at again lets the ring go; another map
   const now = await ins(page);
   expect(now.focus).toBeNull();
   expect(now.bots == null || now.bots.result === false).toBe(true);
-  await expect(page.getByRole("region", { name: "Try it with bots" })).toContainText("Bots haven't tried this map yet.", { timeout: 20000 });
+  await expect(page.getByRole("region", { name: "Quick bot test" })).toContainText("No quick bot test on this map yet.", { timeout: 20000 });
   expect((await ins(page)).bots?.result ?? false).toBe(false);
   await shot(page, "bots-another-map");
   expect(errors, errors.join("\n")).toEqual([]);
