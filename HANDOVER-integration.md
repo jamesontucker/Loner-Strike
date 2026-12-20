@@ -33,6 +33,10 @@ Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - r
 career*/overlay-round/small-screens 818 + 56 on the final tree); wkclip-120 b8570f227 -> dc6cff04c; secl4test-120 0b9581faa -> 50e045135.
 sidecar-fix-120 **8a1188532** -> d5563183e clean (SC-1..5; build ls-voice/-vk, ls-intent/-vk from the pin, not afterbin). i18n-rust.py --check
 was red since install-r58d (en/server.json missing friendCaller move + 5 mic spam/soundboard keys; English falls back fine): regenerated a25bd9f6d.
+g13a (from the next pin on, coordinator): runs every i18n --check (i18n-check, i18n-rust, i18n-game-to-app, i18n-studio-nodes,
+botlang-choices); "I18N FAILED: ..." and exit 3 on any (old step kept as g13a-before-i18n.ps1). On r62: i18n-rust and i18n-game-to-app red -
+the second was loner_en.txt's Mic spammers menu text from before micspam2 (GMS_GM_MICSPAM_V 4 choices, _BOTS/_RATE missing; the game
+already fell back to gamemodes.sma's labels, the app's modeSettings.json was right): fixed 9b80bec2c. All five clean on feat14.
 Still to come for the next pin (coordinator): brain r13 (ls-120stabfix + zehuman-jp only if its ZE checks pass).
 ## Merged into feat14 after the install-4 pin (not in install-r62): sec-fix-120 **41356a35c** -> 034580842 clean (SEC-H1 Linux server reads
 under the fence / no-follow reader, SEC-L1 map copy .lsh/.lsp checks, SEC-L2 downloads redirect guard, SEC-L3 nav pack map names, SEC-L4
