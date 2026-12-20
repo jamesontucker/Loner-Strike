@@ -23,13 +23,14 @@
 mod clean;
 mod game;
 mod lang;
+mod lines;
 mod mic;
 mod segment;
 mod steam;
 
 use std::collections::{HashMap, HashSet};
 use std::net::UdpSocket;
-use std::sync::mpsc;
+use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -123,6 +124,8 @@ pub(crate) struct Clip {
     /// said with a key held (push to talk, or a player's voice on a server): nothing heard in it
     /// is worth saying so
     pub key: bool,
+    /// when it started waiting to be heard (lines.rs sets it)
+    pub queued: Instant,
 }
 
 pub(crate) enum Sound {
@@ -187,12 +190,16 @@ fn main() {
     // (short: a line that's over is seen within 20 ms, not on the next packet or a 100 ms wait)
     feed.set_read_timeout(Some(Duration::from_millis(20))).ok();
 
-    // the hearing: one thread, one line at a time, so voice keeps coming in while it works
-    let (tx, rx) = mpsc::channel::<Clip>();
+    // the hearing: one thread, one line at a time, so voice keeps coming in while it works; what
+    // waits for it is bounded and never old (lines.rs)
+    let lines = Arc::new(lines::Lines::default());
     let data = a.rcon_password_file.clone();
     let how = Hearing::new(&a.model, a.threads, &a.language);
     game::Game::beside(std::path::Path::new(&data)).send("state starting");
-    let worker = thread::spawn(move || hear(rx, how, game::Game::beside(std::path::Path::new(&data)), false));
+    let worker = {
+        let lines = lines.clone();
+        thread::spawn(move || hear(&lines, how, game::Game::beside(std::path::Path::new(&data)), false))
+    };
 
     let console = game::Game::beside(std::path::Path::new(&a.rcon_password_file));
     let mut told: Option<Instant> = None;
@@ -265,12 +272,15 @@ fn main() {
             .collect();
         for userid in done {
             if let Some(t) = talking.remove(&userid) {
-                if t.packets.len() >= FEWEST && tx.send(Clip { who: userid.to_string(), sound: Sound::Packets(t.packets), key: true }).is_err() {
-                    eprintln!("ls-voice: the hearing stopped");
-                    let _ = worker.join();
-                    std::process::exit(1);
+                if t.packets.len() >= FEWEST {
+                    lines.push(Clip { who: userid.to_string(), sound: Sound::Packets(t.packets), key: true, queued: Instant::now() });
                 }
             }
+        }
+        if worker.is_finished() {
+            eprintln!("ls-voice: the hearing stopped");
+            let _ = worker.join();
+            std::process::exit(1);
         }
     }
 }
@@ -391,7 +401,7 @@ fn understand(heard: &str, names: &[String], lang: &'static str) -> Option<Strin
 }
 
 /// Lines in, text out to the bots. `app`: Play voice, telling the app what's going on (mic.rs).
-pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, app: bool) {
+pub(crate) fn hear(lines: &lines::Lines, how: Hearing, console: game::Game, app: bool) {
     let mut ear = match Ear::load(&how) {
         Ok(e) => e,
         Err(e) => {
@@ -418,7 +428,24 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
     let mut undecoded = 0;
     // (said once each: a player whose packets claimed more sound than real ones carry, SC-1)
     let mut cut_said: HashSet<String> = HashSet::new();
-    for clip in rx {
+    let mut dropped_said: Option<Instant> = None;
+    loop {
+        // (what fell behind, said at most every 10 s)
+        if due(dropped_said, Duration::from_secs(10)) {
+            let d = lines.take_dropped();
+            if d.any() {
+                println!(
+                    "ls-voice: hearing fell behind: {} lines dropped unheard ({} waited over {} s, {} had a newer line from the same player, {} for room)",
+                    d.stale + d.replaced + d.full,
+                    d.stale,
+                    lines::STALE.as_secs(),
+                    d.replaced,
+                    d.full
+                );
+                dropped_said = Some(Instant::now());
+            }
+        }
+        let Some(clip) = lines.next(Duration::from_secs(1)) else { continue };
         let t0 = Instant::now();
         let (audio, dumped) = match clip.sound {
             Sound::Pcm16k(a) => {
@@ -669,7 +696,7 @@ mod due_tests {
         // start)): every source file of ls-voice, read as written
         for (name, src) in [("main.rs", include_str!("main.rs")), ("mic.rs", include_str!("mic.rs")), ("game.rs", include_str!("game.rs")),
             ("segment.rs", include_str!("segment.rs")), ("steam.rs", include_str!("steam.rs")), ("clean.rs", include_str!("clean.rs")),
-            ("lang.rs", include_str!("lang.rs"))]
+            ("lang.rs", include_str!("lang.rs")), ("lines.rs", include_str!("lines.rs"))]
         {
             let bad = ["Instant", "::now() - "].concat();
             assert!(!src.contains(&bad), "{name} sets an Instant back by subtracting");
