@@ -215,7 +215,7 @@
       "avatarsSub": "On the forum and in comments.",
       "counter": "Hit counter",
       "preview": "Live preview",
-      "logoNote": "The site always uses your clan logo from the Clan tab: banner, tab icon, 88x31 button, sponsors and trophies. Change the logo and the site follows."
+      "logoNote": "The site always uses your clan logo from Clan › Crest & tag: banner, tab icon, 88x31 button, sponsors and trophies. Change the logo and the site follows."
     },
     "rival": {
       "title": "{{name}}'s website",
@@ -3610,7 +3610,7 @@
       "logo": "Logo",
       "logoToday": "Today: colors<br/>(field, border, letters)",
       "logoNext": "Logo editor",
-      "logoNextText": "Shape, pattern, symbol and colors: in the Clan room once the career starts.",
+      "logoNextText": "Shape, pattern, symbol and colors: in Clan › Crest & tag once the career starts.",
       "buildNote": "You start in <0>Open</0> with $60 in the clan fund and an empty roster. Tryouts come from #findclan.",
       "rosterNote": "Someone's clan as your starting clan: its players are signed from the start.",
       "makeTitle": "Make a player",
@@ -5241,7 +5241,7 @@
     "scrapOn": "Turn on the scoreboard screenshot ›",
     "fundSub": "What comes in each match week, what it pays for, and where more money can come from.",
     "friendsCoop": "Friends & co-op",
-    "friendsCoopSub": "Friends play in your clan as themselves, from their own Loner-Strike. Invite one, see who's in, and set how co-op nights run, all on this page."
+    "friendsCoopSub": "Invite a friend, see who's in, and set how co-op nights run, all on this page."
   },
   "browser": {
     "lead": "The web around your clan: your site, the league forums, fragwire.net and HLTV. Links stay in this window.",

@@ -233,8 +233,8 @@ test("the first-week guide: a clanmate walks you through, a step bar on every pa
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
   const { errors } = await open(page, { section: "career", handle: c.handle });
   const bar = page.locator(".hm-guide");
-  // step 1 of 6, in a clanmate's voice (IRC style), and Home's one button is the guide's step
-  await expect(bar).toContainText(/step 1 of 6/i);
+  // step 1 of 7, in a clanmate's voice (IRC style), and Home's one button is the guide's step
+  await expect(bar).toContainText(/step 1 of 7/i);
   await expect(bar.locator(".hm-guide-say b")).toHaveText(/^<.+>$/);
   await expect(page.locator(".hm-next .wk-go")).toHaveText("Open Team");
   await page.locator(".hm-next .wk-go").click();
@@ -242,7 +242,7 @@ test("the first-week guide: a clanmate walks you through, a step bar on every pa
   // the bar follows you, with Next on the step's own page
   await expect(bar).toBeVisible();
   await bar.getByRole("button", { name: /Next/ }).click();
-  await expect(bar).toContainText(/step 2 of 6/i);
+  await expect(bar).toContainText(/step 2 of 7/i);
   // the later steps are locked until you get there
   await expect(bar.getByRole("button", { name: /Read the result/ })).toBeDisabled();
   // Skip asks first, then the guide is gone (Career settings › Help brings it back)

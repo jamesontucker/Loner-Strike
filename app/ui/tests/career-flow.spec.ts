@@ -66,14 +66,14 @@ test("a new career still gets the guide, and Help brings it back in a later seas
   const f = fake(first);
   await inside(page, "week");
   await open(page, { section: "career", handle: f.handle });
-  await expect(page.locator(".hm-guide")).toContainText(/step 1 of 6/i);
+  await expect(page.locator(".hm-guide")).toContainText(/step 1 of 7/i);
   // season 2, with the guide asked for again from Career settings › Help: it runs on its Next buttons
   const later = fixture("fresh") as V;
   later.firstWeekDone = true;
   f.set(later);
   await page.evaluate((id) => localStorage.setItem("ls.career.guide.again", JSON.stringify([id])), first.career.id);
   await page.reload();
-  await expect(page.locator(".hm-guide")).toContainText(/step 1 of 6/i);
+  await expect(page.locator(".hm-guide")).toContainText(/step 1 of 7/i);
 });
 
 test("your own clan with nobody signed: the guide starts at Tryouts; a quiet Locker room says so", async ({ page }) => {
@@ -88,7 +88,9 @@ test("your own clan with nobody signed: the guide starts at Tryouts; a quiet Loc
   await expect(page.locator(".hm-next .wk-go")).toHaveText("Open Tryouts");
   // the locked step after it doesn't promise someone's waiting: nobody is
   await expect(bar.getByRole("button", { name: /Look round the Locker room/ })).toBeDisabled();
-  await expect(bar).not.toContainText("Answer the Locker room");
+  // (answering is its own later step, after the first night's result: UX-d P8)
+  await expect(bar.locator(".hm-guide-steps li").nth(1)).toHaveText("🔒 Look round the Locker room");
+  await expect(bar.locator(".hm-guide-steps li").nth(5)).toHaveText("🔒 Answer the Locker room");
   await shot(page, "own-guide");
   expect(errors).toEqual([]);
 });
