@@ -29,6 +29,9 @@ the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder pack
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
 tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
+## Also merged for the next pin: ux-d-120 **e5eeb4404** -> 0fcf9ec1a clean (Career UX-d P1/P2/P3 text/P7/P8 + career-uxd.spec; agent: tsc 0,
+career*/overlay-round/small-screens 818 + 56 on the final tree); wkclip-120 b8570f227 -> dc6cff04c; secl4test-120 0b9581faa -> 50e045135.
+Still to come for the next pin (coordinator): sidecar-fix, brain r13 (ls-120stabfix + zehuman-jp only if its ZE checks pass).
 ## Merged into feat14 after the install-4 pin (not in install-r62): sec-fix-120 **41356a35c** -> 034580842 clean (SEC-H1 Linux server reads
 under the fence / no-follow reader, SEC-L1 map copy .lsh/.lsp checks, SEC-L2 downloads redirect guard, SEC-L3 nav pack map names, SEC-L4
 /thumb/ + /career-report need the window key bar the MOTD token GET). Needs the next pin's gates + a Linux-host check when testbench_ubuntu is
