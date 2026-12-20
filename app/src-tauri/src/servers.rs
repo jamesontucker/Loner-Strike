@@ -3611,7 +3611,10 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
             }
             RemoteStart::new(id)
         };
-        if bots_changed {
+        // the Rules page's tables: the host's changes, kept in the copy here, back in their files
+        // there (an update may have laid the shipped ones in), then up with the rest (STAB M2)
+        let tables_changed = crate::modetables::before_start(&e.dir.join(&e.game));
+        if bots_changed || tables_changed {
             let _ = sync(&e, false);
         }
         // start options saved while the machine couldn't be reached go there first; and a

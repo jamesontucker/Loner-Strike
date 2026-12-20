@@ -1266,7 +1266,11 @@ fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &
         updateswap::swap(&e.dir, changes).map_err(|why| match why {
             Why::Failed(why) => crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en(),
             Why::Edited(file) => edited(&file),
-        })
+        })?;
+        // the Rules page's tables: the host's changes back in the files the update laid in, before
+        // any of them goes to a Linux server's machine (modetables.rs, STAB M2)
+        crate::modetables::before_start(&e.dir.join(&e.game));
+        Ok::<(), String>(())
     };
     if e.remote.is_none() {
         swap()?;
