@@ -1,4 +1,5 @@
 // Career's page parts (the tabs' sections), used by Career.tsx and the tab files.
+import { JoinWays } from "./more/JoinWays";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
@@ -243,6 +244,8 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
     }, what === "night" ? t("tryouts.settingUp") : t("night.saving"));
   return (
     <div className="stack career-tryouts">
+      {/* (Recruit with Tryouts open, once the clan has its five: the other ways too; UX-d P4) */}
+      {info.ready && <JoinWays view={view} openTab={openTab} here="tryouts" />}
       <section>
         <SectionHead title={t("tryouts.title")} note={t(coach ? "tryouts.noteCoach" : "tryouts.note", { tag: info.tag })} />
         <p className={`panel ${info.ready ? "" : "career-warn"}`}>

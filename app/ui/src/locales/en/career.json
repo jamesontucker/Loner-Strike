@@ -1728,6 +1728,28 @@
       "rules": "{{year}}: league matches are MR{{rounds}}, and the map pool is {{maps}}."
     }
   },
+  "recruit": {
+    "title": "Recruit",
+    "sub": "How a new player joins {{clan}}, and what's open now.",
+    "tryouts": "Tryouts",
+    "tryoutsWhat": "Candidates from #findclan. Watch them in a tryout night, or read a report, then sign them.",
+    "tryoutsOpen_one": "Open: {{count}} candidate waiting.",
+    "tryoutsOpen_other": "Open: {{count}} candidates waiting.",
+    "tryoutsClosed": "Closed now. They open when you bring someone in (Make a player), or at the season's turn when retirements leave the clan short.",
+    "openTryouts": "Open Tryouts ›",
+    "transfers": "Transfers",
+    "transfersWhat": "Go after another clan's player. Loyalty, money and what he remembers decide it.",
+    "transfersOpen_one": "Open: {{count}} week until the roster lock.",
+    "transfersOpen_other": "Open: {{count}} weeks until the roster lock.",
+    "transfersLocked": "Rosters are locked until the off-season.",
+    "transfersOff": "Off in this career: Transfers are part of the Full living world.",
+    "livingWorld": "Living world ›",
+    "openTransfers": "Open Transfers ›",
+    "make": "Make a player",
+    "makeWhat": "Your own design, within the budget. He joins Tryouts as a candidate, and you sign him there.",
+    "makeHere": "Below.",
+    "openMake": "Make a player ›"
+  },
   "tryouts": {
     "title": "Tryouts",
     "note": "Your roster for {{tag}}. A clan needs five: you and four. A fifth sits on the bench.",
