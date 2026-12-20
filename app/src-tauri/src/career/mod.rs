@@ -667,7 +667,8 @@ fn leftovers(g: &crate::game::Game) {
 
 /// The rounds that ended in a recording, at their starts (game time)
 fn ended_rounds(name: &str) -> Option<Vec<f32>> {
-    let f = std::fs::File::open(crate::localdata::dir("tools/recordings").join(name)).ok()?;
+    // (only a plain name of ours, really in the recordings folder: a name can come from a career file; STAB-C6)
+    let f = std::fs::File::open(recordings::file_in(&crate::localdata::dir("tools/recordings"), name)?).ok()?;
     let r = crate::tools::replay::parse_recording(std::io::BufReader::new(f)).ok()?;
     Some(r.rounds.iter().filter(|x| x.end.is_some()).map(|x| x.start).collect())
 }

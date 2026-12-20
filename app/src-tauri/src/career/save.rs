@@ -500,13 +500,18 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     }
     // (a recording is a file on the computer it came from: only a plain name of ours is kept, and
     // it's only used if that file is in this computer's recordings folder)
-    for o in c.nights.iter_mut().filter_map(|n| n.result.as_mut()) {
-        if o.recording.as_deref().is_some_and(|r| !super::recordings::plain_name(r)) {
-            o.recording = None;
-        }
-        for note in o.coach.iter_mut() {
-            if note.replay.as_ref().is_some_and(|(r, _)| !super::recordings::plain_name(r)) {
-                note.replay = None;
+    // (a night's result and a stopped night's part so far alike, and each earlier try's recording,
+    // `parts`, N-03: opened by name when the night's result comes in; STAB-C6)
+    for n in c.nights.iter_mut() {
+        for o in [n.result.as_mut(), n.so_far.as_mut()].into_iter().flatten() {
+            if o.recording.as_deref().is_some_and(|r| !super::recordings::plain_name(r)) {
+                o.recording = None;
+            }
+            o.parts.retain(|(r, _)| super::recordings::plain_name(r));
+            for note in o.coach.iter_mut() {
+                if note.replay.as_ref().is_some_and(|(r, _)| !super::recordings::plain_name(r)) {
+                    note.replay = None;
+                }
             }
         }
     }

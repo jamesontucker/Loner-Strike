@@ -225,3 +225,29 @@ fn stab_c3_damaged_stats_json_keeps_past_seasons() {
     assert!(dir.join(format!("{}.bad", archive::STATS)).is_file(), "the damaged stats.json is kept aside");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// STAB-C6: an imported career's recording parts (N-03) are names from a file: only a plain name of
+/// ours stays, in a night's result and in a stopped night's part so far; and the recordings a result
+/// is matched against are opened only from the recordings folder
+#[test]
+fn stab_c6_imported_recording_parts_are_plain_names() {
+    let dir = scratch("parts");
+    let mut c = new_career("c-6", "cstrike", 1);
+    let bad = ["../../../../Windows/win.ini", "/etc/passwd", "C:\\\\Windows\\\\win.ini", "career-a/../../b.csv"];
+    let parts = |good: &str| bad.iter().map(|b| (b.to_string(), 0u32)).chain([(good.to_string(), 3)]).collect::<Vec<_>>();
+    c.nights[0].state = "stopped".into();
+    c.nights[0].so_far = Some(save::Outcome { parts: parts("career-x_1.csv"), log: vec![Default::default(); 3], ..Default::default() });
+    c.nights[1].state = "done".into();
+    c.nights[1].result = Some(save::Outcome { parts: parts("career-y_2.csv"), recording: Some("../z.csv".into()), ..Default::default() });
+    save::save_to(&dir, &c).unwrap();
+    let text = save::export(&dir, &c).to_string();
+    let (back, _) = save::import(&text, "c-6b").unwrap();
+    let so_far = back.nights[0].so_far.as_ref().unwrap();
+    assert_eq!(so_far.parts, vec![("career-x_1.csv".to_string(), 3)], "STAB-C6: a stopped night's parts from a file are plain names only");
+    let r = back.nights[1].result.as_ref().unwrap();
+    assert_eq!(r.parts, vec![("career-y_2.csv".to_string(), 3)], "STAB-C6: a result's parts from a file are plain names only");
+    assert_eq!(r.recording, None);
+    // (a path never reaches the file system: a recording outside the folder isn't opened)
+    assert!(ended_rounds("../../../../Windows/win.ini").is_none() && ended_rounds("/etc/passwd").is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
