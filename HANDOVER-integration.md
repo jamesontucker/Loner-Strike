@@ -31,7 +31,9 @@ tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/
 Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
 ## Also merged for the next pin: ux-d-120 **e5eeb4404** -> 0fcf9ec1a clean (Career UX-d P1/P2/P3 text/P7/P8 + career-uxd.spec; agent: tsc 0,
 career*/overlay-round/small-screens 818 + 56 on the final tree); wkclip-120 b8570f227 -> dc6cff04c; secl4test-120 0b9581faa -> 50e045135.
-Still to come for the next pin (coordinator): sidecar-fix, brain r13 (ls-120stabfix + zehuman-jp only if its ZE checks pass).
+sidecar-fix-120 **8a1188532** -> d5563183e clean (SC-1..5; build ls-voice/-vk, ls-intent/-vk from the pin, not afterbin). i18n-rust.py --check
+was red since install-r58d (en/server.json missing friendCaller move + 5 mic spam/soundboard keys; English falls back fine): regenerated a25bd9f6d.
+Still to come for the next pin (coordinator): brain r13 (ls-120stabfix + zehuman-jp only if its ZE checks pass).
 ## Merged into feat14 after the install-4 pin (not in install-r62): sec-fix-120 **41356a35c** -> 034580842 clean (SEC-H1 Linux server reads
 under the fence / no-follow reader, SEC-L1 map copy .lsh/.lsp checks, SEC-L2 downloads redirect guard, SEC-L3 nav pack map names, SEC-L4
 /thumb/ + /career-report need the window key bar the MOTD token GET). Needs the next pin's gates + a Linux-host check when testbench_ubuntu is
