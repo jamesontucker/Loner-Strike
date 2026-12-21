@@ -121,6 +121,11 @@ test("first-map tour: offered once, Not now, replay from Help, steps tick off", 
   await page.keyboard.press("F5");
   await expect(step(4)).toHaveAttribute("aria-checked", "true");
   await expect(tour).toContainText("That's a map.");
+  // (the new map was never saved: Playtest asks first, Save first or Play without saving; Escape leaves it)
+  const unsaved = page.getByRole("alertdialog").filter({ hasText: "hasn't been saved as a project yet" });
+  await expect(unsaved).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(unsaved).toHaveCount(0);
   await tour.getByRole("button", { name: "Close the tour" }).click();
   await expect(tour).toHaveCount(0);
 });

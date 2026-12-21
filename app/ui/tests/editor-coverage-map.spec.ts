@@ -100,6 +100,10 @@ for (const via of ["the bar's Playtest button", "Map > Playtest", "F5", "the Com
       await menu(page, "Map", "Compile and play…");
       await page.locator(".compile-playtest").getByRole("button", { name: "Playtest" }).click();
     }
+    // the test map was never saved as a project: Playtest asks once (Save first, or play without saving)
+    const unsaved = page.getByRole("alertdialog").filter({ hasText: "hasn't been saved as a project yet" });
+    await unsaved.getByRole("button", { name: "Play without saving" }).click();
+    await expect(unsaved).toHaveCount(0);
     await expect.poll(() => sent.map((s) => s.url), { timeout: 20_000 }).toContain("/api/app/launch");
     const start = sent.find((s) => s.url.endsWith("/start"))!.body!;
     expect(start.install).toBe(true);
