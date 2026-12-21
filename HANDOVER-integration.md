@@ -197,6 +197,11 @@ on r14-i once its gates are green, rerun if r15 becomes final. Merge only after 
 _cthold/_ctposts/_trade. 14-lane mirage/contra ablation (tactics5 protocol) to ~07:45 (asked <= 10 lanes until r14-i gates end), then defaults,
 clean build, r13/r14 gates + chemistry recheck ~09:30. Caller A/B: sharp callers T win 61.0 vs 56.2 (480 r). Chemistry v1 made high-chem LOSE
 ~8 pts -> softened, recheck. Old r15 hashes void.
+## r14 FINAL CANDIDATE NOW brain-k: ls-120r14 4af2a135 (clean), sha256 824d2bd893a2e72e063018d9d2c790042089dcfa0b0818d25a9f15d77cdc3a84; supersedes
+brain-i (its gate results void). Security: CNavArea::Load rejects area IDs > 1,000,000 as corrupt .nav (covers m_nextID wrap + ID-sized tables;
+the flagged s_areaIdx table is only in the awp2 redesign branch ls-120r14-awp2 b1d9ba4a / brain-l e85c1997, which also got a table guard).
+Gates on k rerunning (+ crafted IDs 0xFFFFFFFF / 0x10000000 / 900000), ETA 06:40; Practice + pair ~07:30. Callers told to grep r15 for ID tables;
+Linux agent rebuilds cs.so on 4af2a135; tactics5 restages on k.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
