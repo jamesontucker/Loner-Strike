@@ -770,6 +770,8 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
   const [snd, setSnd] = useState<SoundInfo | null>(null);
   const [frame, setFrame] = useState(0);
   const [look, setLook] = useState(false);
+  // (the picture itself didn't load: a sprite the app can't draw)
+  const [noPicture, setNoPicture] = useState(false);
   useEditor((s) => s.doc?.revision);
   useEffect(() => {
     setCredits(null);
@@ -777,12 +779,15 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
     setSnd(null);
     setFrame(0);
     setLook(false);
+    setNoPicture(false);
     if (!a) return;
     let live = true;
     setChecking(true);
     void assetCredits(a).then((c) => live && (setCredits(c), setChecking(false)));
-    if (a.kind === "sprite") void spriteInfo(a).then((i) => live && setSpr(i));
-    if (a.kind === "sound") void soundInfo(a).then((i) => live && setSnd(i));
+    // (the app not answering, or not with what it reads, is a sprite or sound it couldn't read: the
+    // preview says so instead of a broken picture, and nothing is left unhandled)
+    if (a.kind === "sprite") void spriteInfo(a).then((i) => live && setSpr(i), () => live && setSpr({ frames: 0, width: 0, height: 0, format: "", orientation: "", size: 0, error: "not reached" }));
+    if (a.kind === "sound") void soundInfo(a).then((i) => live && setSnd(i), () => live && setSnd({ format: "", error: "not reached" }));
     return () => {
       live = false;
     };
@@ -801,7 +806,13 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
       <span className="mono small-note p5-cb-path">{a.path}</span>
       {a.kind === "sprite" && (
         <div className="p5-cb-preview">
-          <img src={spriteUrl(a, frame)} alt={`${a.name}, frame ${frame + 1}`} />
+          {spr?.error || noPicture ? (
+            <span className="small-note muted p5-cb-nopreview" role="note">
+              {tr("editor:contentBrowser.noSpritePreview")}
+            </span>
+          ) : (
+            <img src={spriteUrl(a, frame)} alt={`${a.name}, frame ${frame + 1}`} onError={() => setNoPicture(true)} />
+          )}
         </div>
       )}
       {a.kind === "model" &&

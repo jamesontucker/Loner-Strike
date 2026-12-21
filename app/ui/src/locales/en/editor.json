@@ -489,6 +489,7 @@
     "nothingUses": "Nothing in the map uses {{name}}",
     "frames_one": "{{count}} frame",
     "frames_other": "{{count}} frames",
+    "noSpritePreview": "No preview: the app couldn't read this sprite.",
     "mono": "mono",
     "stereo": "stereo",
     "loops": ", loops",
