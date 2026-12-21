@@ -394,6 +394,10 @@ else release once from f5b. All told.
 ## tactics5 on f5b: brain-r mirage CT screen both fail (site holds -10.1, MD -6.8; 477-480 r over 4 lanes, half SE 3.8-4.3); contra wave on brain-r
 stopped. f5b waves: train T (4+4) + mirage CT plain/MD (4+4) ~75 min, then contra CT plain/site holds/last-stops-free. Corrected its belief that f5b
 has rotation off (f5b = rotate 1); asked it not to name waves f5a/f5c (brain names).
+## fullsuite-120 FINAL a4d58aeff MERGED -> 513fc1fef (40 commits, 86 files; fixtures.config + default skips). Its final runs: Chromium L+S 612/0 (18 skip),
+fixtures 30/30, WebKit 298/8 (one burst after navfix-fly's Ctrl+Z didn't take; alone 46/46 x2). navfix-fly WebKit undo flake (2 in ~8 loaded runs) ->
+root cause asked (real app fix or test fix proven 20/20 under load). Delete S:\ls-agents\fullsuite (15 GB), careernames\target (12 GB), crestsync
+after the final pin: asked the coordinator.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
