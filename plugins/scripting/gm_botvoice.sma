@@ -107,8 +107,8 @@ native botchat_age(id)
 #define LEAD 0.12         // sent this early, so a slow frame doesn't make a gap
 #define PER_FRAME 3       // at most this many packets a frame, when catching up
 #define MAX_VOICES 1024
-#define MAX_LINES 320       // (pack 2d: 78 lines and the native casts' own, ~180)
-#define MAX_PHRASES 2048
+#define MAX_LINES 1024      // (pack 2e: 2d's ~255, the callers' calls and core lines, every native cast's core lines: ~600)
+#define MAX_PHRASES 4096
 // a live line's answer, "OK<tab>" and the clip in base64: decoded into the clip's file as it comes, so a line is
 // never cut by a buffer here (a 16000-byte one cut every live line past ~2.9 s mid-word). "ERR<tab>why" is kept
 // up to LIVE_HEAD; a clip past LIVE_CLIP bytes (lsv-encode's 1000 packets of 400 at most) is typed after all.
@@ -1064,7 +1064,9 @@ bool:all_hear(bot, bool:team)
 	return n > 0
 }
 
-// ---- bot chat asks: botvoice_say(id, text[], team, lang[]) -> 1 when the bot says it (don't type it) ----
+// ---- bot chat asks: botvoice_say(id, text[], team, lang[], call) -> 1 when the bot says it (don't type it) ----
+// call 1: a caller's call (gm_tactics' plan, gm_scrim's buy / rotate / spot calls): said whenever it can be, its pack
+// clip or else a live line, never left to the talk-vs-type dice; nothing to say it with: typed, as before
 // lang: the line's language (LS_LANG_DIR: "en", "de", "pt-BR"...; "" from an older bot chat: the language the
 // bot chats in)
 
@@ -1085,7 +1087,7 @@ public n_say(plugin, params)
 	// (a longer line is cut by get_string byte by byte: never end on half a letter)
 	ls_utf8_trim(text)
 	line_lang(id, params >= 4 ? 4 : 0, code, charsmax(code))
-	return say(id, text, get_param(3) != 0, code)
+	return say(id, text, get_param(3) != 0, code, params >= 5 && get_param(5) != 0)
 }
 
 // The line's language from a native's parameter, else the bot's chat language
@@ -1142,10 +1144,10 @@ planned(id, const text[], &ack)
 	return g_PlanSay[id] ? 1 : 0
 }
 
-say(id, const text[], bool:team, const code[])
+say(id, const text[], bool:team, const code[], bool:call = false)
 {
 	new line, st, ack, plan = planned(id, text, ack)
-	new c = choose(id, text, team, line, st, plan, ack, code)
+	new c = choose(id, text, team, line, st, plan, ack, code, call)
 	if (c < 0)
 	{
 		if (st >= 0)
@@ -1160,10 +1162,16 @@ say(id, const text[], bool:team, const code[])
 	return 1
 }
 
+// a caller's call is said whenever there's something to say it with: the voice's pack clip, else a live line
+bool:call_said(bool:call, line, bool:live)
+{
+	return call && (line >= 0 || live)
+}
+
 // Talk or type: 1 said (line: its pack line, or -1 to say it live), 0 typed by choice, -1 it can't be
 // said (st: why, -1 when it isn't for the stats). `plan` (a choice made ahead, planned()): 1 or 0 skips
 // the dice, the rest is checked as ever. `code`: the line's language; live lines only in the model's own.
-choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[] = "")
+choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[] = "", bool:call = false)
 {
 	st = -1
 	line = -1
@@ -1205,6 +1213,8 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[]
 		st = spoken ? ST_NOVOICE : ST_NOLANG
 		return -1
 	}
+	if (call_said(call, line, live))
+		return 1
 	if (plan >= 0)
 		return plan
 	new Float:talk = get_pcvar_float(g_pTalk) / 100.0, Float:w = habit_weight(g_Habit[id])
@@ -3210,6 +3220,15 @@ st_case(&pass, &fail, const what[], sex, band, said, lang, cast, lo, hi, bool:na
 public cmd_selftest()
 {
 	g_StPass = g_StFail = 0
+	// (pack 2e: a caller's call is said when it can be; a plan's name as gm_tactics types it reaches the pack's phrase)
+	st_check(call_said(true, 3, false) && call_said(true, -1, true) && !call_said(true, -1, false) && !call_said(false, 3, true), "a caller's call: its clip or a live line, never the dice")
+	new nt[64]
+	copy(nt, charsmax(nt), "era-style: Fake B, take A")
+	norm(nt)
+	st_check(equal(nt, "era style fake b take a") != 0, fmt("a plan's name as typed: ^"%s^"", nt))
+	copy(nt, charsmax(nt), "rotate bombsite a")
+	norm(nt)
+	st_check(equal(nt, "rotate bombsite a") != 0, "a caller's rotate as typed")
 	st_stop("stop the music", 1)
 	st_stop("TURN THAT CRAP OFF!!", 1)
 	st_stop("lol turn it off pls", 1)
