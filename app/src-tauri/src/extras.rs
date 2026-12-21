@@ -1231,4 +1231,86 @@ mod tests {
         assert!(!downloadable("addons/amxmodx/plugins/x.amxx") && !downloadable("dlls/mp.dll") && !downloadable("server.cfg"));
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    /// SEC-H1 end to end on a real machine (a bench, never someone's server), through the Rotation
+    /// page's own save (write_main_rotation, as POST /api/extras/rotation runs it) and its listing
+    /// (main_rotation): the game swaps mapcycle.txt for a link out of its folder (another server's
+    /// lsrcon.cfg, a file in the home folder, /etc/passwd); saving must fail, leave no
+    /// mapcycle-original.txt with the target's bytes in this computer's copy, write nothing through
+    /// the link and change nothing outside. First, with LS_BENCH_OLD_LSJAIL (a file on the machine
+    /// holding an older app's lsjail), that one is put in as the fence, and `of` must replace it with
+    /// this version's (ensure_fence's upgrade). LS_BENCH_HOST/USER/KEY(/PORT), then
+    /// `cargo test sec_h1_rotation_save_on_a_real_machine -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn sec_h1_rotation_save_on_a_real_machine() {
+        use crate::remote::{self, RemoteInfo};
+        use sha2::{Digest, Sha256};
+        let env = |k: &str| std::env::var(k).unwrap_or_default();
+        let mut r = RemoteInfo { host: env("LS_BENCH_HOST"), user: env("LS_BENCH_USER"), key: env("LS_BENCH_KEY").into(), ssh_port: env("LS_BENCH_PORT").parse().unwrap_or(22), host_key: None };
+        let (fingerprint, _, _) = remote::probe(&r).unwrap();
+        r.host_key = Some(fingerprint);
+        // (set up and checked outside the app's fences, as its own setup does)
+        let out = |cmd: &str| remote::exec(&r, cmd).unwrap().1.trim().to_string();
+        let mut fails = 0;
+        let mut check = |name: &str, ok: bool, detail: String| {
+            println!("{} {name}: {detail}", if ok { "PASS" } else { "FAIL" });
+            fails += usize::from(!ok);
+        };
+        // the old fence upgraded
+        let want = format!("{:x}", Sha256::digest(remote::lsjail_py().as_bytes()));
+        let on = || out("sha256sum < /usr/local/bin/lsjail 2>/dev/null | cut -c1-64");
+        let old = env("LS_BENCH_OLD_LSJAIL");
+        if !old.is_empty() {
+            out(&format!("sudo -n install -m 755 -o root -g root -- {} /usr/local/bin/lsjail", remote::shell_quote(&old)));
+            let before = on();
+            check("an older lsjail is the machine's fence", !before.is_empty() && before != want, before);
+        }
+        let l = crate::gamelimits::of(&r);
+        println!("{}: limits {l:?}", r.host);
+        check("the machine has the limits", matches!(l, Ok(Some(_))), String::new());
+        let now = on();
+        check("the fence is this version's after `of`", now == want, format!("{now} (this version's {want})"));
+        let (a, b) = (remote::server_dir("ls-sech1rot"), remote::server_dir("ls-sech1rotb"));
+        let clean = || out(&format!("rm -rf {a} {b} ls-sech1rot-outside.txt"));
+        clean();
+        out(&format!(
+            "mkdir -p {a}/cstrike/maps {b}/cstrike && printf 'rcon_password SECRET-B' > {b}/cstrike/lsrcon.cfg && printf 'SECRET-HOME' > ls-sech1rot-outside.txt && printf 'hostname sech1rot' > {a}/cstrike/server.cfg"
+        ));
+        let dir = format!("{a}/cstrike");
+        let outside = || out(&format!("cat {b}/cstrike/lsrcon.cfg; cat ls-sech1rot-outside.txt; sha256sum < /etc/passwd | cut -c1-64"));
+        let outside_before = outside();
+        let game = |tag: &str| {
+            let hl = tmp(&format!("sech1rot-{tag}"));
+            let mut g = Game::with_app_dir(&hl, "cstrike", &hl.join("app"));
+            g.remote = Some((r.clone(), dir.clone()));
+            g
+        };
+        // an ordinary save still works: the old rotation kept here, the new one on the machine
+        out(&format!("printf 'de_aztec\\n' > {dir}/mapcycle.txt"));
+        let g = game("plain");
+        let listed = main_rotation(&g);
+        check("plain: the page lists the machine's rotation", listed.as_ref().is_ok_and(|(n, m)| n == "mapcycle.txt" && m == &vec!["de_aztec".to_string()]), format!("{listed:?}"));
+        let saved = write_main_rotation(&g, &["de_dust2".into()]);
+        let keep = std::fs::read_to_string(g.data.join("mapcycle-original.txt")).ok();
+        check("plain: saved", saved.is_ok() && out(&format!("cat {dir}/mapcycle.txt")) == "de_dust2" && keep.as_deref() == Some("de_aztec\n"), format!("{saved:?}, kept {keep:?}"));
+        let _ = std::fs::remove_dir_all(&g.hl);
+        // the game's links out: refused, never read, never written through
+        for (tag, target) in [("other", "../../ls-sech1rotb/cstrike/lsrcon.cfg".to_string()), ("home", "\"$HOME/ls-sech1rot-outside.txt\"".to_string()), ("etc", "/etc/passwd".to_string())] {
+            out(&format!("rm -f {dir}/mapcycle.txt && ln -s {target} {dir}/mapcycle.txt"));
+            let g = game(tag);
+            let listed = main_rotation(&g);
+            let shown = format!("{listed:?}");
+            check(&format!("{tag}: the page's listing"), !shown.contains("SECRET") && !shown.contains("root"), shown);
+            let saved = write_main_rotation(&g, &["de_dust2".into()]);
+            let keep = std::fs::read(g.data.join("mapcycle-original.txt")).ok();
+            let leaked = keep.as_ref().is_some_and(|k| { let t = String::from_utf8_lossy(k); t.contains("SECRET") || t.contains("root:") });
+            check(&format!("{tag}: the save"), saved.is_err() && !leaked, format!("{saved:?}, mapcycle-original.txt here: {:?}", keep.map(|k| k.len())));
+            check(&format!("{tag}: still the game's link, nothing written through it"), out(&format!("[ -L {dir}/mapcycle.txt ] && echo link")) == "link" && outside() == outside_before, String::new());
+            let _ = std::fs::remove_dir_all(&g.hl);
+        }
+        clean();
+        check("cleaned up", out(&format!("ls -d {a} {b} ls-sech1rot-outside.txt 2>/dev/null; true")).is_empty(), String::new());
+        assert_eq!(fails, 0, "SEC-H1 rotation on {}: {fails} failed", r.host);
+    }
 }
