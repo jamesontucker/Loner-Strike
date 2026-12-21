@@ -133,8 +133,19 @@ export function terrainDown(c: TerrainDown) {
   let cursor: Vec3 = first;
   sender.add([[first[0], first[1]]]);
   useTerrain.setState({ cursor: first, stroking: true });
-  // Raise, Lower and Smooth keep working while held still (one dab every 90 ms)
-  const repeat = ts.mode === "sculpt" && REPEATS.includes(ts.brush) ? window.setInterval(() => sender.add([[cursor[0], cursor[1]]]), 90) : 0;
+  // Raise, Lower and Smooth keep working while held still: one dab for every 90 ms held, by the
+  // clock (a busy page runs the timer late, and holding still then built half the hill: WebKit on a
+  // big map), at most ten at once after a long stall
+  let dabbed = performance.now();
+  const repeat =
+    ts.mode === "sculpt" && REPEATS.includes(ts.brush)
+      ? window.setInterval(() => {
+          const due = Math.floor((performance.now() - dabbed) / 90);
+          if (due < 1) return;
+          dabbed += due * 90;
+          sender.add(Array.from({ length: Math.min(due, 10) }, (): [number, number] => [cursor[0], cursor[1]]));
+        }, 90)
+      : 0;
   const move = (m: PointerEvent) => {
     const t = useTerrain.getState();
     const p = groundPoint(t.info?.group === group ? t.info : null, c.ray(m), null) ?? onPlaneZ(c.ray(m), last[2]);
