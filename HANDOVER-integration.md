@@ -299,6 +299,10 @@ gate. fin3 mirage/contra screen running.
 contrast 2.30 -> 3.17 (3e43ccf77), navfix text (eb80a5eef), radar "Writes North up" keys (e992601c4); 14 test-only. Open: 595 idle spinner
 animations (WebKit editor 14 fps idle), studio-cap-edit x3 + studio-final-perf (Chromium), default-config skips + fixtures.config, new shard reds.
 Merge on its FINAL hash only.
+## r15 Practice A/B (callers, same load, brain-r 09:13-09:37 then fin3 09:37-10:02): drills identical, 0 AMXX errors; weapon-mode kills r vs fin3
+pistols 24/20, deagle 22/26, AWP 48/29, scout 12/29 (total 106/104), swings follow each run's bot-quota ramp -> noise, not an r15 drop
+(S:\ls-agents\callers15\prac\run\p15r.out, p15fin3b.out). NOTE: Practice weapon kills vary ~2x run to run -> not usable as a brain bar alone.
+Chem retune candidate fin4: r15 de51afe2, sha256 41a6ca84b4d8faf3bb4dd6c626fd6e59280074ef2e5f067cd10b03237f70168a, A/B results ~10:40.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
