@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## **install-r64 cd3944f8c** (cut 21:5x) = r63d + careernames b9791cf83 + d3ec5a6d6 (renames) + winfix c18734807 + edsweep 1720d6484 (Compile
+panel says Compiled once b3b00c130 + 7 spec fixes). PC tree = the pin (222 files blob-checked). Helpers unchanged since r63 (c21,
+helpers-install-r64.txt). Proof the editor reds predate r63d: the sweep on an install-r63 tree (wt-r63) had the same 19 Chromium + 3 WebKit
+(pw-sweepr63s.out / pw-webkitr63w.out). Running from 21:55: inst23 -> pkg23 (installer v14, rollback-c13n -> r63d keep-c13-27c3d30d7
+DCBA6495375A), NSIS rel21n, gates f14r23a / f14r23b (editor r23ed.cmd: per-pin outputs pw-*r23s/r23w; stab-fix WebKit --global-timeout), r23vg.
 ## **install-r63d INSTALLED 2026-12-20 20:40-20:4x** (owner's PC): pkg22 exe DCBA6495375A (27c3d30d7), installer v13, brain r13c 8E0C6E398BCE in
 game cstrike/czero; the tester's brain copy FAILED in v13 (winfix renamed the hidden server to hlds-windowless.exe: v13's Up() only knew hlds,
 so it never stopped the tester; mp.dll in use, the tester kept the released CAABCE770403) - fixed by hand (fixbrain2.ps1: stop via the window API
