@@ -406,6 +406,10 @@ links only, never follow them); then list what was deleted + space freed here.
 vs base p 0.29); crafted-nav table tests on brain-u 7/7 alive. -> NOTHING on top of f5b; release ONCE from f5b (a27b751b). Windows dll
 S:\ls-agents\callers15\brain-f5b.dll sha256 d45bef5a...7277 (certutil-checked); Linux cs.so a2ae1876... from the Linux agent after its smoke ->
 sniper packs ls31, tag-only push, GitHub release, mirror upload, sha checks, then the foundation.rs pin on feat14 513fc1fef+.
+## navfix undo flake = REAL app bug: NavFixer act() returned while busy, undo read stale busy/st -> a Ctrl+Z pressed while an edit's answer arrived was
+dropped (any slow PC). Fix: requests queue in order, Undo/Redo read the live query cache (navfix-undo-120 08ecc5564 + spec 1dea0167f, fails on old
+code) -> MERGED 7a38f7f17. Under load: WebKit x20 60/60, large+small x10 60/60; navfix-*/qa4-t2/tools 179/1 (tools.spec:124 focus-mode editor WebKit,
+canvas > 90 s once; rerun 10/10) -> watch tools.spec:124 in the final pin's full run.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
