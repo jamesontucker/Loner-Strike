@@ -20,6 +20,7 @@ book ct won name=Era-style: anti-eco nade stack
 book ct gun name=CSS upper A, lower A, mid, 2 B
 book ct gun name=CONTRA-C: A low and high, B AWP choke
 book ct gun name=Era-style: 3-1-1 A heavy
+book ct gun name=Era-style: eco stack B
 plan t often=rarely id=contra-plan src=CSS era=2005-2007 conf=well ref=CSS-contra name=CSS 2-1-2 spread, bomb left mid
 finish name=Era-style: default, A at 0:45
 finish name=Era-style: B split west and south
@@ -302,98 +303,119 @@ stop 100 1150 -340
 stop 875 1175 -332
 stop 1300 1075 -268
 stop 1536 768 -256
-stop 1200 250 -244 throw=flash
+stop 1200 250 -244 do=hold on=contact throw=flash
+post 1536 768 -256
 group 1 name=Lower A
 stop 100 1150 -340
 stop 875 1175 -332
 stop 1300 1075 -268
 stop 1536 768 -256
-stop 1225 600 -449
+stop 1225 600 -449 do=hold on=contact
+post 1536 768 -256
 group 1 for=rotator need=1 name=Mid
 stop 100 1150 -340
-stop -100 750 -241
+stop -100 750 -241 do=hold on=contact
+post -150 250 -214
 group 2 for=anchor name=B
 stop 100 1150 -340
 stop -650 1150 -340
 stop -1050 1000 -292
 stop -1486 926 -256
-stop -1450 600 -232 throw=flash
+stop -1450 600 -232 do=hold on=contact throw=flash
+post -1486 926 -256
+post -1650 950 -256
 plan ct src=CONTRA-C era=2005 conf=well id=p5-contra-c ref=CONTRA-C name=CONTRA-C: A low and high, B AWP choke
 group 2 name=A: one low, one high crossfire
 stop 100 1150 -340
 stop 875 1175 -332
 stop 1300 1075 -268
 stop 1536 768 -256
-stop 1225 600 -449 throw=flash
+stop 1225 600 -449 do=hold on=contact throw=flash
+post 1536 768 -256
+post 1200 250 -244
 group 1 for=rotator need=1 name=Mid: window room
 stop 100 1150 -340
-stop -100 750 -241
+stop -100 750 -241 do=hold on=contact
+post -150 250 -214
 group 2 for=awp name=B: AWP on the choke, defensive back
 stop 100 1150 -340
 stop -650 1150 -340
 stop -1050 1000 -292
 stop -1486 926 -256
-stop -1450 600 -232
+stop -1450 600 -232 do=hold on=contact
+post -1486 926 -256
+post -1650 950 -256
 plan ct when=pistol id=contra-era-ctpistol src=era-style era=2005-2007 conf=inferred name=Era-style: pistol 2-1-2
 group 2 name=A
 stop 100 1150 -340
 stop 875 1175 -332
 stop 1300 1075 -268
 stop 1536 768 -256
-stop 1200 250 -244 throw=flash
+stop 1200 250 -244 do=hold on=contact throw=flash
+post 1536 768 -256
+post 1225 600 -449
 group 1 for=rotator need=1 name=Mid
 stop 100 1150 -340
-stop -100 750 -241
+stop -100 750 -241 do=hold on=contact
 group 2 for=anchor name=B
 stop 100 1150 -340
 stop -650 1150 -340
 stop -1050 1000 -292
 stop -1486 926 -256
-stop -1450 600 -232 throw=flash
+stop -1450 600 -232 do=hold on=contact throw=flash
+post -1486 926 -256
 plan ct id=contra-era-ct311 src=era-style era=2005-2007 conf=inferred name=Era-style: 3-1-1 A heavy
 group 3 name=A: upper, lower, outside
 stop 100 1150 -340
 stop 875 1175 -332
 stop 1300 1075 -268
 stop 1536 768 -256
-stop 1200 250 -244 throw=flash
+stop 1200 250 -244 do=hold on=contact throw=flash
+post 1536 768 -256
+post 1225 600 -449
+post 1750 850 -268
 group 1 for=rotator need=1 name=Mid
 stop 100 1150 -340
-stop -100 750 -241
+stop -100 750 -241 do=hold on=contact
 group 1 for=anchor need=1 name=B
 stop 100 1150 -340
 stop -650 1150 -340
 stop -1050 1000 -292
 stop -1486 926 -256
-stop -1450 600 -232
+stop -1450 600 -232 do=hold on=contact
+post -1486 926 -256
 plan ct id=contra-era-ctantieco src=era-style era=2005-2007 conf=inferred name=Era-style: anti-eco nade stack
 group 2 name=A, HEs
 stop 100 1150 -340
 stop 875 1175 -332
 stop 1300 1075 -268
 stop 1536 768 -256
-stop 1200 250 -244 throw=he
+stop 1200 250 -244 do=hold on=contact throw=he
+post 1536 768 -256
 group 1 for=rotator need=1 name=Mid
 stop 100 1150 -340
-stop -100 750 -241 throw=he
+stop -100 750 -241 do=hold on=contact throw=he
 group 2 for=anchor name=B, HEs
 stop 100 1150 -340
 stop -650 1150 -340
 stop -1050 1000 -292
 stop -1486 926 -256
-stop -1450 600 -232 throw=he
+stop -1450 600 -232 do=hold on=contact throw=he
+post -1486 926 -256
 plan ct when=broke buy=save id=contra-era-cteco src=era-style era=2005-2007 conf=inferred often=rarely name=Era-style: eco stack B
 group 3 gun=save name=B, HEs
 stop 100 1150 -340
 stop -650 1150 -340
 stop -1050 1000 -292
 stop -1486 926 -256
-stop -1450 600 -232 throw=he
+stop -1450 600 -232 do=hold on=contact throw=he
+post -1486 926 -256
 group 1 gun=save name=Mid
 stop 100 1150 -340
-stop -100 750 -241
+stop -100 750 -241 do=hold on=contact
 group 1 gun=save name=A
 stop 100 1150 -340
 stop 875 1175 -332
 stop 1300 1075 -268
-stop 1536 768 -256
+stop 1536 768 -256 do=hold on=contact
+post 1536 768 -256
