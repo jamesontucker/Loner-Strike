@@ -51,6 +51,13 @@ before/after sims, the r13 regression gates). Final review pin's brain = r14 onc
 that agent): brainfix's own (crafted nav BR-1, crafted .lsp BR-3, ls_ride stoptest, fuzz c1/z1, dustwood, quick classic) + integration's (gord13
 regzez on zz-upd old/new; zp5ab x3 = 6 windows per brain on zm_ice_attack3; Practice sfrun all drills with the fixed bot-count harness; SUGDEAD;
 nights person16/personh/personcc; the voice gate; clean build + .text compare; Linux glibc_test).
+## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
+deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
+a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
+drop it too (pwd covers it). Verify on the final pin: full bots.config 0 deck fails, deck.config 12/12. (2) botfriends.spec x6 (:57/:198/:318):
+careernames b9791cf83 renamed Nap->Sable in the spec, fixture tests/fixtures/botfriends/list.json still Nap -> naming agent a7156be2c9b50824d.
+(3) walk-studio.spec:25 screenshot timeout 8 s (75/75 on r63d): rerun alone after track B. r14 agent ac353af8441220f8e told r13's gates,
+paths, bars, A side brain-r13c and to use its own server copies (S:\ls-agents\snipe14).
 ## Voice gate rule (coordinator): NOLOCK (r23vg couldn't get F:\gpu-lock in 120 min) = r64's voice gate RED / not run, never a pass or a skip -
 report it, take the lock and run the gate properly before r64 or the final pin counts as green. Handshake with the voice remake job: r23vg writes
 F:\gpu-want before taking the (file) lock, deletes it after release.
