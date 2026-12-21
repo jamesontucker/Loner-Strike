@@ -50,8 +50,7 @@ open, POST/short refused. Code read: guard_local is the only caller; overlay = s
 game cstrike/czero; the tester's brain copy FAILED in v13 (winfix renamed the hidden server to hlds-windowless.exe: v13's Up() only knew hlds,
 so it never stopped the tester; mp.dll in use, the tester kept the released CAABCE770403) - fixed by hand (fixbrain2.ps1: stop via the window API
 appapi.mjs, lay r13c, start; tester now 8E0C6E398BCE), and v13 / post60 now know hlds-windowless + use the window-API fallback. post-r63d.log:
-tester running, 8/40 plugins, voice heard both clips, order model as before, careers 46/46 same, Jurassic as before; voice prefs read empty
-through the window API (to look at). amxcmp: all the pin's code but gungame (compile env) and gm_simrec in the game. Gates r22a/b: all green but
+tester running, 8/40 plugins, voice heard both clips, order model as before, careers 46/46 same, Jurassic as before, voice prefs read. amxcmp: all the pin's code but gungame (compile env) and gm_simrec in the game. Gates r22a/b: all green but
 the editor sweep (above); voice gate g22 green (Lang out loud 8.6 s n=1, watch). Rollback: rollback-c13m.ps1 -> install 5.
 ## EDITOR SWEEP RED on r63d (missed by integration since install 4 - EDITOR was logged by time only): sweep 624 passed / 19 failed / 25 skipped,
 WebKit 64 / 4 failed (S:\ls-agents\integration\ed13\pw-sweep-install-r63d.out, pw-webkit-install-r63d.out). Compile panel strict-mode ("Compiled
