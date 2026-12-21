@@ -1724,6 +1724,17 @@ fn brain_switches_of_1_2_0() {
     }
 }
 
+/// The r15 brain's caller, chemistry and plan switches are typed and readable with changes off.
+#[test]
+fn caller_and_plan_switches_of_r15() {
+    for c in ["bot_ls_caller_read", "bot_ls_chem", "bot_ls_plan_rotate", "bot_ls_plan_fallback", "bot_ls_plan_cthold", "bot_ls_plan_ctposts", "bot_ls_plan_trade", "bot_ls_plan_pairs"] {
+        assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
+        assert_eq!(debug::BRAIN_CVARS.iter().filter(|(n, _)| *n == c).count(), 1, "{c} once");
+        assert_eq!(debug::console_policy(c, false), Ok(debug::Console::Read), "{c} reads with changes off");
+        assert_eq!(debug::console_policy(&format!("{c} 1"), true), Ok(debug::Console::Change), "{c} 1");
+    }
+}
+
 /// The surf switches (the lines file and its build mode, surf-120) are typed and readable with changes off.
 #[test]
 fn surf_switches() {
