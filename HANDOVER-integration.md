@@ -420,6 +420,12 @@ without the 48.3 lane +3.1). mirage CT holds-to-0:35 FAILS (book 8.2 worse, SE 4
 ## Linux r15 cs.so OK TO SHIP: testbench_ubuntu /home/nerv/linuxchk/brain/cs-r15-clean.so sha256 a2ae1876a79b07b5a0f5cb3da8cdd2b70cdc8d54ef1e4d3758f5b75fdcbc4ebc
 (a27b751b, clean, glibc rc 0); smoke WITH Metamod/AMXX all alive 0 crashes, bots join, broken navs refused (logs ~/linuxchk/gates/res). Sent to the
 sniper agent -> release packaging from f5b (Windows d45bef5a... + this .so). Linux agent done unless f5c (no f5c: awp2 none proved out).
+## BRAIN RELEASED (sniper agent): ReGameDLL 5.30.0.814-ls31 = r15 a27b751b7ce5879d3517de0953a09be6516dc4b6 (tag-only push; push range 424 commits
+scanned: 1 author, 0 Co-Authored-By/Claude, no secrets). Zip regamedll-bin-5.30.0.814-ls31.zip sha256 c73f85d1faa440218fa6113654177b963be6d747da567c63b070338e58ee685e
+(mp.dll d45bef5a... = brain-f5b, cs.so a2ae1876... = Linux clean), on GitHub + dl.lonerstrike.com (upload-only), sha verified both. Pin pin31-120
+fba67a213 MERGED -> e748f3520 (REGAMEDLL -> ls31, LINUX_FOUNDATIONS c73f85d150118f3f29745559 = ls31 + ReHLDS ls12 + Reunion 0.2.0.34; old entries kept).
+PC tests: --ignored pinned_brain_installs PASS (real download, mirror first, sha); setup::/remote::/setup_api:: 92/1 (edited_configs_are_kept = CRLF
+clone artifact; check in the LF gate tree); the_current_linux_foundation_is_known PASS. awp2 stays a follow-up (all off).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
