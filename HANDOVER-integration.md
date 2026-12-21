@@ -114,6 +114,11 @@ above) / 87 skipped; botchat 16/0. r14's foundation.rs commit goes on 7999ade5a 
 commit snipe-120 181d544be (BRAIN_CVARS + docs/MCP.md + test, mcp:: 92/0). Forwarded to tactics5 as candidate. Coordinator: owner asked for
 the awareness too; ships on by default, BUT each switch (awp/_call/_peek/_nades/_lane/_trade) must show its own A/B gain, else off by default or
 dropped (and coordinator told). Merge r14 + snipe-120 after that + r13's gates green. A/B sims to ~02:00, then r13's gates.
+## winfix r64 bench gate GREEN (2026-12-21 00:30; ~/loner-strike-bench/WINBENCH-2.0-winfix.md "r64 round: install gate"): 1.1.0 Everything ->
+r64 -> Update all (17 parts x2), F3 mode groups, new career CXL/crests/roster, night 1 full 12 rounds + result page, auto radar, uninstall Put my
+game back 0 missing / 7 CZ navs (1 extra cstrike\demoheader.dmf = engine's, left by Stop-Process). Findings: MOTD (merged 70e222beb); report
+title cut at 31 bytes -> fixed here 539b05658 (report_title steps down; test the_report_title_fits_the_games_31_bytes; amxxpc clean on the PC,
+F:\ls-dev\tmp\ctitle; cargo runs in the final pin's gate). Bench -> rehlds12 (go sent 00:3x) -> Linux.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
