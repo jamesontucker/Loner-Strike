@@ -310,14 +310,24 @@ class Client:
 
     def frag(self, fid, chunk):
         bid, total = (fid >> 16) & 0xFFFF, fid & 0xFFFF
+        if bid == 1:
+            # (a new fragmented message: its pieces are numbered 1..total again)
+            self.frags = {}
         self.frags[bid] = chunk
-        if len(self.frags) < total or self.spawncount is not None:
+        if len(self.frags) < total:
             return
         data = b''.join(self.frags[i] for i in sorted(self.frags))
         self.frags = {}
         if data[:4] == b'BZ2\x00':
-            data = bz2.decompress(data[4:])
-        self.serverinfo(data)
+            try:
+                data = bz2.decompress(data[4:])
+            except (OSError, ValueError):
+                return
+        if self.spawncount is None:
+            self.serverinfo(data)
+        elif getattr(self, "hear_words", None):
+            # (a busy round start's reliable messages come in pieces: a chat print in them is read whole)
+            self.hear(data)
 
     def serverinfo(self, data):
         i = data.find(b'\x0b\x30\x00\x00\x00')  # svc_serverinfo, protocol 48
