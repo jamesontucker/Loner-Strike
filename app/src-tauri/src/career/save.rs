@@ -393,6 +393,8 @@ pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     super::regions::migrate(&mut c);
     // (a bot caller benched or gone since: the best of the five calls, role.rs)
     super::role::mend_caller(&mut c);
+    // (seasons on the clan and calling experience, seeded once for a career from before: together.rs)
+    super::together::migrate(&mut c);
     Some((c, copy))
 }
 

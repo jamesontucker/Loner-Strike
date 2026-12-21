@@ -442,6 +442,13 @@ export function RolePanel({ view, setView, compact, line }: { view: View; setVie
               {mine.filter((p) => (!p.bench && !(p as { coop?: string }).coop) || p.id === r.caller).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
             <small className="career-role-why">{t(r.caller === "you" ? (r.kind === "coach" ? "rooms.newc.callerText.youCoach" : "rooms.newc.callerText.you") : r.kind === "coach" ? "rooms.newc.callerText.botCoach" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
+            {/* (how the bot caller reads the game and calls, as the brain plays him: together.rs calling) */}
+            {r.caller !== "you" && r.reads?.[r.caller] && (
+              <small className="career-role-why" data-calling-read>
+                {t("role.readsGame")}: <b>{t(`role.reads.${r.reads[r.caller].read}`)}</b> · {t("role.callStyle")}: <b>{t(`role.styles.${r.reads[r.caller].style}`)}</b>
+                <Info text={t("role.readInfo")} />
+              </small>
+            )}
           </label>
           {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
         </div>

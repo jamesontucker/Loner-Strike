@@ -169,6 +169,7 @@ export default function Transfers({ view, setView }: TabProps) {
               {blocked && <p className="mp-warn" data-blocked>{blocked}</p>}
               {said && <p className="mp-answer mp-mt8" data-answer={said.answer}>{t(P(`tx.answers.${said.answer}`), { name: c.players.find((p) => p.id === said.who)?.name ?? said.who, clan: clanName(c, (log.find((l) => l.approach === said.who)?.clan) ?? "") })}</p>}
               <p className="mp-note mp-mt8">{t(P("tx.note"), { clan: targetClan?.name ?? "", weeks: 2 })}</p>
+              <p className="mp-note mp-mt8" data-no-chem>{t("team2.noChem")}</p>
             </>
           )}
           <h3 className="mp-mt">{t(P("tx.moves"))}</h3>

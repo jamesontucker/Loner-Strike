@@ -711,6 +711,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
         {known === "report" && p.report && <p className="sm dim">{t("tryouts.reportLine", { best: t(`lineup.${p.report.best}`).toLowerCase(), worst: t(`lineup.${p.report.worst}`).toLowerCase() })}</p>}
         {p.tryout && <p className="sm">{t("tryouts.tryoutLine", { k: p.tryout.k, d: p.tryout.d, us: p.tryout.score[0], them: p.tryout.score[1] })}</p>}
         <p className="sm dim">{t(gk(`tryouts.known.${known}`, p.g))}</p>
+        <p className="sm dim" data-no-chem>{t("team2.noChem")}</p>
         <div className="row team-acts">
           {known === "unknown" && <BusyButton className="btn small" busy={b("report")} label={t("tryouts.report")} busyLabel={t("night.saving")} onClick={() => act("report")} />}
           {known !== "seen" && <BusyButton className="btn small" busy={b("night")} label={t("tryouts.night")} busyLabel={t("tryouts.settingUp")} disabled={!!tryoutOn} onClick={() => act("night")} />}
@@ -720,6 +721,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
     );
   }
   const ours = p.clan === c.clan.id;
+  const together = view.together?.[p.id];
   const last = [...p.memories].reverse()[0];
   return (
     <>
@@ -732,6 +734,13 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
         <span>{t("lineup.feel")}: <b>{t(`lineup.moods.${clamp(p.feel, -5, 5)}`)}</b></span>
         <span>{t("lineup.morale")}: <b>{t(`lineup.moods.${clamp(p.morale, -5, 5)}`)}</b></span>
         {p.micHabit && !ours && <span>{t("team2.mic")}: <b>{t(`team2.mics.${p.micHabit}`)}</b></span>}
+        {/* (how long he's played with this clan: chemistry builds over the seasons, together.rs) */}
+        {ours && together && (
+          <span data-together>
+            {t("team2.together")}: <b>{together.seasons > 0 ? t("team2.togetherSeasons", { count: together.seasons }) : t("team2.togetherFirst")}</b>
+            <Info text={t("team2.togetherInfo")} />
+          </span>
+        )}
       </p>
       {p.micHabit && ours && <MicPick view={view} setView={setView} p={p} />}
       {mine.length > 0 && (

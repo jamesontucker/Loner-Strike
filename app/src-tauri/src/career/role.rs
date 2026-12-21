@@ -235,7 +235,9 @@ pub fn call_line(how: &str, plan: &str) -> Result<String, String> {
 }
 
 pub fn view(c: &Career) -> Value {
-    json!({"kind": kind(c), "pos": pos(c), "caller": caller(c), "kinds": KINDS, "positions": POSITIONS})
+    // (each of your players' calling read and style, as the brain will play him calling: together.rs)
+    let reads: serde_json::Map<String, Value> = c.players.iter().filter(|p| p.clan == c.clan.id).map(|p| (p.id.clone(), super::together::calling(c, p))).collect();
+    json!({"kind": kind(c), "pos": pos(c), "caller": caller(c), "kinds": KINDS, "positions": POSITIONS, "reads": reads})
 }
 
 #[cfg(test)]
@@ -291,6 +293,13 @@ mod tests {
         assert_eq!(get(&c)["caller"], json!(best));
         assert_eq!(c.messages.last().map(|m| (m.who.as_str(), m.key.as_str())), Some((best.as_str(), "role.irc.callerLeft")));
         assert!(!mend_caller(&mut c), "once");
+        // the page's calling read for each of yours, the same words the brain's numbers make
+        let v = view(&c);
+        let me = c.clan.id.clone();
+        for p in c.players.iter().filter(|p| p.clan == me) {
+            assert_eq!(v["reads"][&p.id], super::super::together::calling(&c, p), "{}", p.id);
+        }
+        assert!(v["reads"].get("lawnchair").is_none(), "yours only");
     }
 
     #[test]

@@ -8,7 +8,8 @@
 //!   clutches) and a little aim.
 //! - The two together are capped at +-8% (`CAP`), so skill and tactics decide most rounds.
 //! - **Growth**: slow, from rounds played, by age, toward a talent ceiling (`ceiling`): a few points
-//!   a season for a young player, none from 28, reflexes slip from 33.
+//!   a season for a young player; from 28 a slow gain in game sense (nerve, utility, teamwork) while
+//!   reflexes start slipping from 30 (`vet_rates`, from real CS and esports data).
 //!
 //! The night is played with `tonight(p)`: the profile, the [people] line and the quick model all
 //! read it, so the page's numbers and the bots' agree.
@@ -149,12 +150,14 @@ pub fn after_night(c: &mut Career, night_kind: &str, o: &Outcome, asked_to_sit: 
             let steps = played / ROUNDS_PER_STEP;
             p.extra.insert("rounds".into(), serde_json::json!(played % ROUNDS_PER_STEP));
             for _ in 0..steps {
-                if let Some(what) = grow(p) {
+                for what in grow(p) {
                     changes.push((p.id.clone(), what, 1));
                 }
             }
         }
     }
+    // calling experience and chemistry from tonight's rounds (together.rs)
+    super::together::after_night(c, o);
     // sat out a match without asking: -1 every second one (a sixth man expects some nights off,
     // not all of them)
     if night_kind == "match" {
@@ -177,15 +180,83 @@ pub fn after_night(c: &mut Career, night_kind: &str, o: &Outcome, asked_to_sit: 
     changes
 }
 
+/// Growth steps a year for a player who plays every night (a season of nights is about 300 rounds,
+/// `ROUNDS_PER_STEP` a step, four seasons a year)
+pub const STEPS_PER_YEAR: f32 = 24.0;
+
+/// A veteran's year, in stat points: (game sense gained, reflexes lost) at `age`.
+///
+/// The curve, from real data:
+/// - Mechanics peak young and fade from the mid twenties: HLTV's top-20 players averaged the most kills
+///   a round at 20 (0.74 against top-20 teams) and the fewest at 29 (0.65), a "gradual but steady"
+///   decline, about 1.3% a year; nobody made the top 20 after 29 (NER0cs, "When do Counter-Strike
+///   players peak?", HLTV.org, 2022-04-16, https://www.hltv.org/news/33610/when-do-counter-strike-players-peak).
+///   In 3,305 StarCraft 2 players aged 16-44, in-game response times start slowing at 24, about 150 ms
+///   slower at 39 than at 24 (some 10 ms a year), and skill doesn't stop it (Thompson, Blair & Henrey,
+///   "Over the Hill at 24: Persistent Age-Related Cognitive-Motor Decline in Reaction Times in an
+///   Ecologically Valid Video Game Task Begins in Early Adulthood", PLOS ONE 9(4) e94215, 2014,
+///   https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094215). On a reflexes stat
+///   around 75 that's about a point a year; the young still grow toward their ceiling until 28 here
+///   (practice outweighs it), so the slip shows from 30: 1 a year at 30-32, then steeper, 2 at 33-35
+///   and 3 from 36 (a game choice so the thirties end careers the way era.rs retires them; the
+///   sources give a straight slope).
+/// - Game sense keeps coming: in-game leaders and support players average older and stay effective
+///   into their thirties (HLTV, above), and the older StarCraft players made up for slower hands with
+///   the interface and simpler strategies (Thompson et al., above). So from 28: 1.5 points a year in
+///   nerve, utility or teamwork (the lowest of them), 1 a year from 32, up to `VET_TOP`.
+pub fn vet_rates(age: u8) -> (f32, f32) {
+    let gain = match age {
+        0..=27 => 0.0,
+        28..=31 => 1.5,
+        _ => 1.0,
+    };
+    let slip = match age {
+        0..=29 => 0.0,
+        30..=32 => 1.0,
+        33..=35 => 2.0,
+        _ => 3.0,
+    };
+    (gain, slip)
+}
+
+/// The most a veteran's game sense grows to
+pub const VET_TOP: u8 = 90;
+
 /// One growth step: a young player gets better at what their position uses most, until their
-/// ceiling; past thirty reflexes slip instead. Which stat moved ("aim", "reflexes"...), if any.
-fn grow(p: &mut Player) -> Option<&'static str> {
+/// ceiling; from 28 a veteran gains game sense slowly and from 30 his reflexes slip (`vet_rates`,
+/// in parts of a point kept in the player's extra "vet" {g, r}, 48 parts a point; a caller's calling experience grows
+/// a little faster with age too, together.rs). Which stats moved ("aim", "slower"...)
+fn grow(p: &mut Player) -> Vec<&'static str> {
     if p.age >= 28 {
-        if p.stats.reflexes > 30 && p.age >= 33 {
-            p.stats.reflexes -= 1;
-            return Some("slower");
+        let mut out = Vec::new();
+        let (gain, slip) = vet_rates(p.age);
+        // (parts of a point counted whole: a point is 2 x STEPS_PER_YEAR parts, and a year's rate in
+        // points adds 2 x rate parts a step, so a year of steps adds exactly the rate)
+        let whole = (2.0 * STEPS_PER_YEAR) as u64;
+        let part = |key: &str| p.extra.get("vet").and_then(|v| v[key].as_u64()).unwrap_or(0);
+        let mut g = part("g") + (2.0 * gain).round() as u64;
+        let mut r = part("r") + (2.0 * slip).round() as u64;
+        if g >= whole {
+            g -= whole;
+            let s = &mut p.stats;
+            let pick = [("nerve", s.nerve), ("utility", s.utility), ("teamwork", s.teamwork)].into_iter().filter(|(_, v)| *v < VET_TOP).min_by_key(|(_, v)| *v).map(|(w, _)| w);
+            match pick {
+                Some("nerve") => s.nerve += 1,
+                Some("utility") => s.utility += 1,
+                Some(_) => s.teamwork += 1,
+                None => {}
+            }
+            out.extend(pick);
         }
-        return None;
+        if r >= whole {
+            r -= whole;
+            if p.stats.reflexes > 30 {
+                p.stats.reflexes -= 1;
+                out.push("slower");
+            }
+        }
+        p.extra.insert("vet".into(), serde_json::json!({"g": g, "r": r}));
+        return out;
     }
     let cap = ceiling(p);
     p.extra.insert("ceiling".into(), serde_json::json!(cap));
@@ -204,7 +275,7 @@ fn grow(p: &mut Player) -> Option<&'static str> {
         _ => s.utility,
     };
     // (the lower of the position's two main stats, then the third once both are at the ceiling)
-    let w = order[..2].iter().copied().filter(|w| at(&p.stats, w) < cap).min_by_key(|w| at(&p.stats, w)).or_else(|| order[2..].iter().copied().find(|w| at(&p.stats, w) < cap))?;
+    let Some(w) = order[..2].iter().copied().filter(|w| at(&p.stats, w) < cap).min_by_key(|w| at(&p.stats, w)).or_else(|| order[2..].iter().copied().find(|w| at(&p.stats, w) < cap)) else { return vec![] };
     let s = &mut p.stats;
     match w {
         "aim" => s.aim += 1,
@@ -213,13 +284,13 @@ fn grow(p: &mut Player) -> Option<&'static str> {
         "teamwork" => s.teamwork += 1,
         _ => s.utility += 1,
     }
-    Some(match w {
+    vec![match w {
         "aim" => "aim",
         "reflexes" => "reflexes",
         "nerve" => "nerve",
         "teamwork" => "teamwork",
         _ => "utility",
-    })
+    }]
 }
 
 /// The share of women among the players the world makes (the Men <-> Women slider), percent
@@ -391,10 +462,57 @@ mod tests {
         }
         assert!(kid.stats.aim <= cap && kid.stats.reflexes <= cap && kid.stats.aim >= cap - 1);
         let mut old = Player { id: "o".into(), age: 43, stats: Stats { reflexes: 58, ..Default::default() }, ..Default::default() };
-        assert_eq!(grow(&mut old), Some("slower"));
-        assert_eq!(old.stats.reflexes, 57);
+        // (3 a year at 43: a point every eight steps)
+        let slips = (0..8).flat_map(|_| grow(&mut old)).filter(|w| *w == "slower").count();
+        assert_eq!((slips, old.stats.reflexes), (1, 57));
         let mut prime = Player { id: "p".into(), age: 28, ..Default::default() };
-        assert_eq!(grow(&mut prime), None);
+        assert!(grow(&mut prime).is_empty(), "a part of a point at a time");
+    }
+
+    fn year(p: &mut Player) -> Vec<&'static str> {
+        (0..STEPS_PER_YEAR as usize).flat_map(|_| grow(p)).collect()
+    }
+
+    #[test]
+    fn veterans_gain_game_sense_slowly_and_lose_reflexes_slowly() {
+        let stats = Stats { aim: 70, reflexes: 70, nerve: 60, teamwork: 55, aggression: 50, utility: 58 };
+        // a 30-year-old's year: a point or two of game sense (the lowest first), a point of reflexes
+        let mut vet = Player { id: "v".into(), pos: "support".into(), age: 30, stats: stats.clone(), ..Default::default() };
+        let moved = year(&mut vet);
+        let sense = vet.stats.nerve as i32 + vet.stats.teamwork as i32 + vet.stats.utility as i32 - (60 + 55 + 58);
+        assert!((1..=2).contains(&sense), "{moved:?}");
+        assert_eq!(vet.stats.teamwork, 56, "teamwork was the lowest");
+        assert_eq!(vet.stats.reflexes, 69);
+        assert_eq!(vet.stats.aim, 70, "aim holds");
+        // a 22-year-old still grows fastest mechanically: many points in a year (to his ceiling), no slip
+        let mut kid = Player { id: "k".into(), pos: "entry".into(), age: 22, stats: stats.clone(), ..Default::default() };
+        let cap = ceiling(&kid);
+        year(&mut kid);
+        let mech = kid.stats.aim as i32 + kid.stats.reflexes as i32 - 140;
+        assert!(mech >= 5 && kid.stats.aim <= cap && kid.stats.reflexes <= cap, "{mech} to {cap}");
+        assert!(mech > sense && kid.stats.reflexes > vet.stats.reflexes);
+        // older: the slip steepens (31 < 34 < 37), game sense slows after 31
+        let lost = |age: u8| {
+            let mut p = Player { id: "x".into(), age, stats: stats.clone(), ..Default::default() };
+            for _ in 0..3 {
+                year(&mut p);
+            }
+            70 - p.stats.reflexes as i32
+        };
+        assert_eq!((lost(28), lost(31), lost(34), lost(37)), (0, 3, 6, 9));
+        assert!(vet_rates(29).0 > vet_rates(33).0);
+        // game sense stops at VET_TOP
+        let mut top = Player { id: "t".into(), age: 29, stats: Stats { nerve: VET_TOP, teamwork: VET_TOP, utility: VET_TOP, reflexes: 70, ..Default::default() }, ..Default::default() };
+        for _ in 0..5 {
+            year(&mut top);
+        }
+        assert_eq!((top.stats.nerve, top.stats.teamwork, top.stats.utility), (VET_TOP, VET_TOP, VET_TOP));
+        // never under 30 reflexes
+        let mut done = Player { id: "d".into(), age: 40, stats: Stats { reflexes: 31, ..Default::default() }, ..Default::default() };
+        for _ in 0..3 {
+            year(&mut done);
+        }
+        assert_eq!(done.stats.reflexes, 30);
     }
 
     #[test]
