@@ -111,8 +111,9 @@ gpu-want handshake tested end to end 23:09 (off the card and F:\gpu-lock gone in
 above) / 87 skipped; botchat 16/0. r14's foundation.rs commit goes on 7999ade5a or later (told).
 ## r14 CANDIDATE (ac353af8441220f8e): S:\ls-agents\snipe14\brain-e.dll sha256 b9a38cb4bc5ebb91d986cb25142bd71141a9fd6d4b2b9324c7f20fcde8d2b1f0
 (certutil checked), ls-120r14 ad2ea6b5 = r13 + 6 sniper commits (3 hurt-zone dropped) + enemy-AWP awareness (bot_ls_awp*, on by default). App
-commit snipe-120 181d544be (BRAIN_CVARS + docs/MCP.md + test, mcp:: 92/0). Forwarded to tactics5 as candidate. Scope question to the
-coordinator (awareness was not in "the 9 commits"); r14 merge held until answered. A/B sims to ~02:00, then r13's gates.
+commit snipe-120 181d544be (BRAIN_CVARS + docs/MCP.md + test, mcp:: 92/0). Forwarded to tactics5 as candidate. Coordinator: owner asked for
+the awareness too; ships on by default, BUT each switch (awp/_call/_peek/_nades/_lane/_trade) must show its own A/B gain, else off by default or
+dropped (and coordinator told). Merge r14 + snipe-120 after that + r13's gates green. A/B sims to ~02:00, then r13's gates.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
