@@ -665,10 +665,12 @@ const ERA_BOOKS: &[(&str, &str)] = &[
 /// after three re-tune rounds each: train T (61.3 vs 55-56 PC, 64 vs 51-55 bench), mirage CT (PC 56.1 vs 60.8, bench 52 vs
 /// 65), contra CT (PC 55.0 vs 61-62, bench 50 vs 64-66) - those sides play as plain bots do
 /// (round 5, 2026-12-21, PC, plrun3 protocol, T win plain vs book) train T: the gun book is only the five demo-calibrated
-/// plays (the research plays stay in the file, out of the gun book): brain r13c 64.4 vs 65.8 (478/479 r), final-brain proof
-/// on r14 c1cbb411 61.0 vs 63.1 (477/477) - proven. mirage CT and contra CT stay out: no book variant held up on new waves
-/// (r13c: mirage CT 7.4 worse, contra CT 5.9 worse), and a CT plan with no stops at all (each CT's only stop its spawn) was
-/// 15.7 / 10.9 worse than plain bots (239/239 r): the cost is the brain's CT plan mode on these maps, not the books
+/// plays (the research plays stay in the file, out of the gun book): brain r13c 64.4 vs 65.8 (478/479 r), r14 c1cbb411
+/// 61.0 vs 63.1 (477/477); final-brain proof on r15 a27b751b (brain-f5b) 58.7 vs 65.6 (479/479 r, 4 lanes an arm: plain
+/// 61.7/67.2/58.3/48.3, book 66.7/71.7/66.4/57.5; SE over 15-round halves 5.0) - proven. mirage CT and contra CT stay
+/// out: no book variant held up on new waves (r13c: mirage CT 7.4 worse, contra CT 5.9 worse; brain-f5b: mirage CT with
+/// its holds ending at 0:35 8.2 worse, 477/480 r), and on r13c a CT plan with no stops at all was 15.7 / 10.9 worse than
+/// plain bots (239/239 r)
 pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, false), ("de_prodigy", true, true), ("de_piranesi", true, true), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", true, true), ("de_forge", true, true), ("de_russka", true, true), ("de_contra", true, false), ("de_cpl_fire", true, true)];
 
 /// The sources every style plays (map guides, common knowledge, the era's usual setups)
