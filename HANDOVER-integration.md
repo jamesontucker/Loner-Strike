@@ -402,6 +402,10 @@ after the final pin: asked the coordinator.
 S:\ls-agents\crestsync. First move each folder's logs/reports to S:\ls-agents\_logs\<name>; check each path is under S:\ls-agents\ with only agent
 output (no junctions/paths outside it, none of the owner's S: projects - check for reparse points, e.g. fullsuite\pw junctions: remove the junction
 links only, never follow them); then list what was deleted + space freed here.
+## awp2 VERDICT: none proves out (Welch over half-run clusters; peek worse on all 3 maps, lane p 0.24 / nothing on top of peek+trade, trade p 0.21; all
+vs base p 0.29); crafted-nav table tests on brain-u 7/7 alive. -> NOTHING on top of f5b; release ONCE from f5b (a27b751b). Windows dll
+S:\ls-agents\callers15\brain-f5b.dll sha256 d45bef5a...7277 (certutil-checked); Linux cs.so a2ae1876... from the Linux agent after its smoke ->
+sniper packs ls31, tag-only push, GitHub release, mirror upload, sha checks, then the foundation.rs pin on feat14 513fc1fef+.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
