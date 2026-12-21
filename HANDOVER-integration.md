@@ -138,7 +138,9 @@ S:\ls-agents\linuxchk\*.log). Temp SSH key 00:32-00:40 owner re-approved ~23:10 
 skip, uxc 33, stab-fix 71/1 skip, bot-unsaved 13, creator-tools 10, r4b15 11, global-look 15). Reds (rerun x3 alone, F:\ls-dev\c13\wkre64.cmd,
 r23-wkre.log): (1) botchat "Lines in" stays en: REAL (dirty for a render after Save -> switch asks) -> fixed f1b4797a6 (after() resets from the
 answer's status); rerun 3/3 pass = timing. (2) career-ia F-27 crest "access control" (blob URL in reruns, 3/3): writes are atomic + re-sent;
-WebKit crest sync + pageerror cause -> careernames a7156be2c9b50824d. (3) play-hub x2 "Importing a module script failed" (2/2, rerun 1/6):
+WebKit crest sync + pageerror cause -> careernames a7156be2c9b50824d. VERDICT not an app bug: WebKit writes all 16 crests
+without a reload (valid 512 PNGs, no errors); WebKit raises "access control" pageerrors for CAUGHT fetches answered during a reload (9/10
+probe). Test-only crestsync-120 23afc4df0 (F-27 waits for 1+others /crest posts) -> merged 1043343ca; WebKit 12/0 x3, Chromium 24/0. (3) play-hub x2 "Importing a module script failed" (2/2, rerun 1/6):
 test-only (embedded assets; lazyPage reload-once) -> test waits networkidle before reload 1f1ebdedc; verify x10 on the final pin.
 ## NIGHT-lock (2026-12-21 01:00, in RULES.txt): every real night takes atomic mkdir F:\ls-buildslots\NIGHT-lock (owner.txt), removed after the
 night + HKCU restore. After COOPCOACH: reviewfix a34156d005b4a237b (2 PL-11 nights) first, then careerroles a21fca542ae40a616 (3 nights).
