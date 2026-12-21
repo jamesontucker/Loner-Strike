@@ -307,6 +307,11 @@ Chem retune candidate fin4: r15 de51afe2, sha256 41a6ca84b4d8faf3bb4dd6c626fd6e5
 all-shot 30.4 vs 30.5%, blind 16 vs 5%, AWP kills/rnd 9.46 both -> the dust2/aztec 43 vs 70% gap = bucket shift (r13 fires edge shots blind; r14 holds
 them -> marginal visible shots) + small n; pooled 500-1000 all-shot 42 vs 42%. zp5 12 pairs: kills 96 vs 81, round ends 36 vs 31, stuck 22 vs 11,
 per-pair 5/6/1 -> noise (ZP paths match r13). Remaining: Practice r13c->r (10:45), dustwood pairs 3-4 (10:36). Shards still suspended.
+## r15 CANDIDATE fin4 (supersedes fin3): ls-120r15 de51afe2 on r14 c1cbb411, S:\ls-agents\callers15\brain-fin4.dll sha256
+41a6ca84b4d8faf3bb4dd6c626fd6e59280074ef2e5f067cd10b03237f70168a. Chem scaled ~0.3: T full/CT none vs swap 61.2 vs 59.1% (480 r/arm, 4 maps);
+recruit test (+8 skill, chem 0 vs mates at 100) recruit's team still ahead (dust2 54.6 vs 53.3, inferno 63.3 vs 59.7). Gates on fin4 (A = brain-r)
+10:57 -> ~12:20. CT plan mode: contra null follows trade partners less (LsPlanNoTail at assignment stopped every follow) -> fix on SEPARATE branch
+ls-120r15ct f1107768 (brain-ct1 af43ed63...), A/B ~12:20; fin4 is r15 unless ct1 proves out before the pin.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
