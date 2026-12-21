@@ -174,6 +174,12 @@ gap exception in 31e42aba/b0121426). r14 not final until settled; r15 (callers) 
 so shots fired with the view still turning/knocked (still visible 500-1500 u: r13 80% n=30 vs r14 54% n=134; bullet stray median 10 vs 5.5 u).
 h: timer restarts while blocked/edge; flinch settles (bot_ls_snipe_flinch on); bot_ls_snipe_gap switch (on); trade default 0; ls_snipe holdtest.
 A/B r13c / g-off / h-off / h-no-flinch queued, then ablation round 2, gates, Practice. snipe-120 BRAIN_CVARS must gain flinch/gap/trade defaults.
+## r64 VOICE GATE GREEN (r23vg2: QUIET 02:41 after 46 min, lock TOOK, VGEND 03:17; HELPERS OK x5; vg-<cfg>23.log): Mg questions 8 heard/7 asked/7
+replied (r63d 8/4/4), Bog + Rnog chat medians 997/868 ms (r63d 1024/886), Lang out loud 1850 ms n=1 (r63d 8583: the watch item better), Cpu
+8/7/7 typed 7 (r63d 8/6/6), server fps median 250 everywhere. NOTE my 01:54 abort stopped the owner's tester and the rerun saved it as "not
+running" -> left off; restored 04:35 (testerctl start, tester hlds back). Editor sweep r23ed started 04:36 (outputs pwed13r23s/r23w).
+r14 brain-h A/B: hit rate restored (500-1000 46%, 1000-1500 39% vs r13c 41/39; old g 16% at 1000-1500), kills/holder-round 0.73 vs 0.77;
+flinch never triggers -> default 0; ablation round 2 to ~05:45, then final defaults, clean build, gates, Practice.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
