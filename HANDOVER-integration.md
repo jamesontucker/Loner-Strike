@@ -129,6 +129,11 @@ night mode, (b) new real night with suggest/overrule, (c) stand-in "lets do <pla
 COORDINATOR: agent spawned (careerroles-120) for all three; REQUIRED in the final pin's person gates (not green without them). Its nights get a
 window from me that never overlaps person16/personh/personcc (shared HKCU Half-Life) or WAITING-integration.
 r64 person16 so far: NIGHTS PASS (scrim 1-11, match 0-7), COOP PASS, COACH PASS, BENCH PASS; inferno running.
+## Linux checks (aea86394c2e45eeef, 2026-12-21 ~00:50): clean cs-r13.so testbench_ubuntu ~/linuxchk/brain/cs-r13-clean.so 3eaf5ee0...ac6f1, glibc
+rc 0 (GLIBC_2.7); vs incremental only the build-info length (same-URL clean rebuild: .text/.data identical). SEC-H1 e2e from the PC all PASS
+(rotation save + old lsjail upgrade, remote 12/12, gamelimits real + sandbox_proof 0 FAILS, send-back, owner folders; logs
+S:\ls-agents\linuxchk\*.log). Temp SSH key 00:32-00:40 owner re-approved ~23:10 for this run, removed + verified. Merged linuxchk-120
+686a41cac -> dc672c3f6. Owed: brainfix's gates on the clean .so, Linux cargo + Linux-only halves, clean cs-r14.so, lsjail dd713677 back.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
