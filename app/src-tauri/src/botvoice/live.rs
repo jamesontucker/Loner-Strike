@@ -1005,7 +1005,7 @@ async fn api_fit(axum::extract::State(st): axum::extract::State<Shared>, axum::e
         let mix = get("gm_botlang_mix").trim().parse::<f32>().unwrap_or(0.0) as i32;
         let lang = super::chat_lang(q.name.trim(), get("gm_botlang").trim(), mix, get("gm_botlang_other").trim(), &crate::smartchat::reply::app_lang());
         let age = super::age_band(&format!("age={}", q.age.trim()), q.age.trim().parse::<u8>().ok());
-        let voices: Vec<&str> = if q.sex == "m" || q.sex == "f" { super::fitting(&cast, &natives, &q.sex, lang, age).into_iter().map(|v| v.id.as_str()).collect() } else { vec![] };
+        let voices: Vec<&str> = if q.sex == "m" || q.sex == "f" { super::fitting(&cast, &natives, &q.sex, lang, age, q.age.trim().parse::<u8>().ok()).into_iter().map(|v| v.id.as_str()).collect() } else { vec![] };
         json!({"installed": !cast.is_empty(), "lang": lang, "langName": crate::smartchat::lang::english_name(lang), "voices": voices})
     })
     .await

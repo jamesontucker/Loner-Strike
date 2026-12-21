@@ -468,7 +468,7 @@ pub fn voices_for(g: Option<&crate::game::Game>, c: &Career, who: &str) -> Value
     let lang = chat_lang(g, c, p);
     let sex = super::people::gender(p);
     let age = crate::botvoice::age_band(&p.traits, Some(p.age));
-    let fit: Vec<&str> = crate::botvoice::fitting(&cast, &natives, sex, lang, age).into_iter().map(|v| v.id.as_str()).collect();
+    let fit: Vec<&str> = crate::botvoice::fitting(&cast, &natives, sex, lang, age, Some(p.age)).into_iter().map(|v| v.id.as_str()).collect();
     json!({"installed": !cast.is_empty(), "lang": lang, "langName": crate::smartchat::lang::english_name(lang), "sex": sex, "age": age.map(|a| crate::botvoice::AGES[a]), "voices": fit})
 }
 
@@ -494,10 +494,10 @@ pub fn set_voice(g: Option<&crate::game::Game>, c: &mut Career, who: &str, voice
     }
     let lang = chat_lang(g, c, p);
     let age = crate::botvoice::age_band(&p.traits, Some(p.age));
-    if !crate::botvoice::fitting(&cast, &natives, &v.sex, lang, None).iter().any(|x| x.id == voice) {
+    if !crate::botvoice::fitting(&cast, &natives, &v.sex, lang, None, None).iter().any(|x| x.id == voice) {
         return Err(crate::i18n::Msg::new("looks.voiceOtherLang", "That voice doesn't speak the language this player chats in.").en());
     }
-    if !crate::botvoice::fitting(&cast, &natives, &v.sex, lang, age).iter().any(|x| x.id == voice) {
+    if !crate::botvoice::fitting(&cast, &natives, &v.sex, lang, age, Some(p.age)).iter().any(|x| x.id == voice) {
         return Err(crate::i18n::Msg::new("looks.voiceOtherAge", "That voice doesn't fit this player's age.").en());
     }
     c.player_mut(who).ok_or_else(no_one)?.extra.insert("voice".into(), json!(voice));
