@@ -13,7 +13,9 @@ W = os.environ.get('VR_W', 'S:/ls-agents/voiceremake'); OLD = 'S:/ls-agents/voic
 SRC = OLD + '/gm_botvoice-2d.zip'; ZIP = sys.argv[1]; os.makedirs(os.path.dirname(ZIP) or '.', exist_ok=True)
 VA = W + '/voices-after'; PL = W + '/packlines'
 load = lambda f: json.load(open(f'{W}/{f}', encoding='utf-8')) if os.path.exists(f'{W}/{f}') else {}
-NC = load('natclips.json'); RN = load('res_nat.json'); RE = load('res_ages_en.json'); DA = load('design_ages.json')
+NC = load('natclips.json'); RN = {**load('res_nat.json'), **load('res_natcore.json')}; DA = load('design_ages.json')
+# (the English voices' new clips: the English age voices' pack lines and every non-native voice's calls)
+RE = {**load('res_ages_en.json'), **load('res_calls_en.json')}
 # (agecheck.py, the strict gate: its bad clips and dropped age voices stay out)
 AC = load('agecheck.json'); assert AC, 'run agecheck.py first'
 BADC = set(AC['bad_clips']); OKV = {n for n, v in AC['voices'].items() if v['ok']}
@@ -39,7 +41,7 @@ with zipfile.ZipFile(SRC) as src, zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED
     z.writestr('gm_botvoice/voices.ini', vini)
     lini = src.read('gm_botvoice/lines.ini').decode('utf-8')
     cut = lini.find("; pack 2d: the native casts")
-    lini = (lini[:cut] if cut >= 0 else lini).rstrip('\n') + '\n' + open(W + '/natlines2.ini', encoding='utf-8').read()
+    lini = (lini[:cut] if cut >= 0 else lini).rstrip('\n') + '\n' + open(W + '/calls.ini', encoding='utf-8').read() + open(W + '/natlines2.ini', encoding='utf-8').read()
     z.writestr('gm_botvoice/lines.ini', lini)
     grp = lambda v: AGE[v]['group'] if v in AGE else 'cast'
     # the native clips (2d's casts and the age natives)
@@ -52,9 +54,9 @@ with zipfile.ZipFile(SRC) as src, zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED
             z.write(f, f'gm_botvoice/{v}/{line}.lsv'); stat[code][grp(v) + ' clips'] += 1
         else:
             stat[code][grp(v) + ' missing'] += 1
-    # the English age voices' clips
+    # the English voices' new clips (the English age voices' pack lines, every non-native voice's calls)
     for jid, r in RE.items():
-        if r['voice'] not in OKV:
+        if r['voice'] in AGE and r['voice'] not in OKV:
             continue
         f = f"{PL}/{r['voice']}/{r['line']}.lsv"
         if r.get('ok') and jid not in BADC and os.path.exists(f):

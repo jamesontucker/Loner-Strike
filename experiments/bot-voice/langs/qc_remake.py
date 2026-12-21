@@ -9,6 +9,7 @@ import os, sys, json, glob, random, shutil, statistics as S, collections, iterto
 W = os.environ.get('VR_W', 'S:/ls-agents/voiceremake'); OLD = 'S:/ls-agents/voicelangs2'
 load = lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 RN = load(W + '/res_nat.json'); RE = load(W + '/res_ages_en.json'); R2 = load(OLD + '/res_pack.json')
+RC = load(W + '/res_calls_en.json'); RNC = load(W + '/res_natcore.json')
 DA = load(W + '/design_ages.json'); C = load(W + '/cast_ages.json'); AC = load(W + '/agecheck.json').get('voices', {})
 AGE = {v['name']: dict(v, code=code) for code, L in C['langs'].items() for v in L['voices']}
 grp = lambda v: AGE[v]['group'] if v in AGE else 'cast'
@@ -21,13 +22,16 @@ def rows(R, tag):
     out = []
     for r in R.values():
         f = final(r)
-        out.append(dict(set=tag, lang=r['voice'].split('_')[0] if '_' in r['voice'] else 'en', group=grp(r['voice']), voice=r['voice'], line=r.get('line'),
+        g = grp(r['voice'])
+        if g == 'cast' and tag in ('calls_en', 'natcore'):
+            g = 'calls' if tag == 'calls_en' else 'core'
+        out.append(dict(set=tag, lang=(r.get('code') or 'en')[:2], group=g, voice=r['voice'], line=r.get('line'),
                         text=r['text'], ok=bool(r.get('ok')), tries=len(r.get('tries', [])), dur=f and f.get('dur'), rms=f and f.get('rms_db'),
                         peak=f and f.get('peak'), clip=f and f.get('clipped_samples'), cer=f and f.get('cer'), heard=f and f.get('heard'),
                         file=r.get('final'), res=tag))
     return out
 
-new = rows(RN, 'new') + rows(RE, 'new_en'); old = rows(R2, '2d')
+new = rows(RN, 'new') + rows(RE, 'new_en') + rows(RC, 'calls_en') + rows(RNC, 'natcore'); old = rows(R2, '2d')
 # speech rate: seconds per character of the line, against the median of the same line in the same language
 by_line = collections.defaultdict(list)
 for x in old + new:
@@ -91,7 +95,7 @@ rnd = random.Random(20)
 lst = ['file\tvoice\tsex\tage\tkind\tdescription / line\twhisper heard']
 import soundfile as sf
 def take_src(x):
-    return f"{W}/out/{'res_nat' if x['res'] == 'new' else 'res_ages_en'}/{x['file']}"
+    return f"{W}/out/{dict(new='res_nat', new_en='res_ages_en', calls_en='res_calls_en', natcore='res_natcore')[x['res']]}/{x['file']}"
 for n, a in sorted(qc['ages'].items()):
     s = DA.get(n) or {}
     if not s.get('bake') or a['dropped'] or not (AC.get(n) or {}).get('ok'):

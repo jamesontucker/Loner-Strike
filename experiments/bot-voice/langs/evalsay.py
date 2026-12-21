@@ -28,7 +28,11 @@ if not jobs:
     sys.exit(0)
 # (a second worker of the same run shares the card: the lock is the run's, but it waits like the first for the
 # user's game, the integration agent's runs and anyone else's lock)
-if J.get('worker'):
+if J.get('worker') and os.environ.get('YIELD_EXIT'):
+    # (the remake's second worker: it starts only on a clear card, holding no lock of its own; it leaves it like the first)
+    if game() or integration_gpu() or foreign_lock() or gpu_wanted():
+        log('yielding: the card is wanted'); sys.exit(2)
+elif J.get('worker'):
     t0 = time.time()
     while (game() or integration_gpu() or (foreign_lock() and 'voicelangs2' not in (foreign_lock() or ''))) and time.time() - t0 < 300 * 60:
         time.sleep(30)
@@ -78,7 +82,9 @@ try:
         n += 1
         # (every 8 lines, ~10-30 s: someone asking for the card (F:/gpu-want) gets it within a minute)
         if n % 8 == 0 and (game() or foreign_lock() or integration_gpu() or gpu_wanted()):
-            if J.get('worker'):
+            if J.get('worker') and os.environ.get('YIELD_EXIT'):
+                log('yielding: the card is wanted'); break
+            elif J.get('worker'):
                 while game() or integration_gpu() or foreign_lock():
                     time.sleep(30)
             elif not wait_clear(300):
@@ -137,6 +143,7 @@ try:
             save()
 finally:
     save(); p.kill(); p.wait()
-    if not J.get('worker'):
+    # (VR_KEEPLOCK: par.py's other worker may still be on the card; the chain drops the lock when both are gone)
+    if not J.get('worker') and not os.environ.get('VR_KEEPLOCK'):
         drop_lock()
 log('SAY DONE', sum(1 for r in res.values() if r.get('final')), 'clips,', sum(1 for r in res.values() if r.get('ok')), 'pass')

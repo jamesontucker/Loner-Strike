@@ -19,6 +19,7 @@ import goofy
 FF = 'C:/ffmpeg/bin/ffmpeg.exe'
 load = lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 RN = load(W + '/res_nat.json'); RE = load(W + '/res_ages_en.json'); R2 = load(OLD + '/res_pack.json')
+RC = load(W + '/res_calls_en.json'); RNC = load(W + '/res_natcore.json')
 C = load(W + '/cast_ages.json'); DA = load(W + '/design_ages.json')
 AGE = {v['name']: dict(v, code=code) for code, L in C['langs'].items() for v in L['voices']}
 PASS_MIN = 0.75; LOUD_REF = -23.6; LOUD_TOL = 8.0
@@ -33,13 +34,13 @@ def decode(path):
 
 # the same line's length across voices of a language (2d's and this run's passing takes)
 durs = collections.defaultdict(list)
-for R in (R2, RN, RE):
+for R in (R2, RN, RE, RC, RNC):
     for r in R.values():
         f = final(r)
         if r.get('ok') and f and f.get('dur'):
             durs[(r['code'], r['text'])].append(f['dur'])
 bad = []; per_voice = collections.defaultdict(lambda: dict(n=0, ok=0, files=[]))
-for name, R in (('res_nat', RN), ('res_ages_en', RE)):
+for name, R in (('res_nat', RN), ('res_ages_en', RE), ('res_calls_en', RC), ('res_natcore', RNC)):
     for jid, r in R.items():
         f = final(r); v = r['voice']; why = []
         if not r.get('ok') or not f:

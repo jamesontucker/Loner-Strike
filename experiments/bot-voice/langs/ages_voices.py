@@ -63,6 +63,26 @@ for n in kept_age:
     rows.append(f"{n} {v['sex']} {v['age']} {v['model']} {v['id']}" + ('' if v['code'] == 'en' else ' native'))
 with open(VA + '/voices.ini', 'a', encoding='utf-8') as f:
     f.write('; 2.0 age groups: kids 12-15 and very old 75-90 (castspec_ages.py)\n' + '\n'.join(rows) + '\n')
+# voices-all: every voice that isn't a native cast's (pack 2d's English / regional voices and the kept English age
+# voices), for callset.py's jobs (ls-tts --voices)
+VALL = W + '/voices-all'
+if os.path.isdir(VALL):
+    shutil.rmtree(VALL)
+os.makedirs(VALL)
+arows = []
+for l in open(PACK + '/voices.ini', encoding='utf-8'):
+    f = l.split()
+    if len(f) >= 5 and not l.startswith(';') and f[-1] != 'native' and os.path.exists(f'{PACK}/{f[0]}/voice.spk'):
+        os.makedirs(f'{VALL}/{f[0]}')
+        for fn in ('voice.spk', 'voice.txt'):
+            if os.path.exists(f'{PACK}/{f[0]}/{fn}'):
+                shutil.copy(f'{PACK}/{f[0]}/{fn}', f'{VALL}/{f[0]}/{fn}')
+        arows.append(l.strip())
+for r in rows:
+    if not r.endswith(' native'):
+        n = r.split()[0]; shutil.copytree(f'{VA}/{n}', f'{VALL}/{n}'); arows.append(r)
+open(VALL + '/voices.ini', 'w', encoding='utf-8').write('; voices-all: the non-native voices (callset.py)\n' + '\n'.join(arows) + '\n')
+print(len(arows), 'voices in voices-all')
 made = collections.Counter(age[n]['code'] for n in age)
 print('AGES VOICES DONE', len(kept_age), 'kept of', len(age), 'baked of', sum(len(L['voices']) for L in C['langs'].values()))
 for code in C['langs']:
