@@ -14,10 +14,13 @@ SRC = OLD + '/gm_botvoice-2d.zip'; ZIP = sys.argv[1]; os.makedirs(os.path.dirnam
 VA = W + '/voices-after'; PL = W + '/packlines'
 load = lambda f: json.load(open(f'{W}/{f}', encoding='utf-8')) if os.path.exists(f'{W}/{f}') else {}
 NC = load('natclips.json'); RN = load('res_nat.json'); RE = load('res_ages_en.json'); DA = load('design_ages.json')
+# (agecheck.py, the strict gate: its bad clips and dropped age voices stay out)
+AC = load('agecheck.json'); assert AC, 'run agecheck.py first'
+BADC = set(AC['bad_clips']); OKV = {n for n, v in AC['voices'].items() if v['ok']}
 C = json.load(open(W + '/cast_ages.json', encoding='utf-8'))
 AGE = {v['name']: dict(v, code=code) for code, L in C['langs'].items() for v in L['voices']}
 rows = [l.split() for l in open(VA + '/voices.ini', encoding='utf-8') if l.strip() and not l.startswith(';')]
-agerows = [r for r in rows if r[0] in AGE]
+agerows = [r for r in rows if r[0] in AGE and r[0] in OKV]
 stat = collections.defaultdict(collections.Counter)
 with zipfile.ZipFile(SRC) as src, zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
     vini = src.read('gm_botvoice/voices.ini').decode('utf-8')
@@ -42,15 +45,19 @@ with zipfile.ZipFile(SRC) as src, zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED
     # the native clips (2d's casts and the age natives)
     for key, c in sorted(NC.items()):
         v, line = c['voice'], c['line']; f = f'{PL}/{v}/{line}.lsv'; code = v.split('_')[0]
-        ok = c['from'] == '2d' or (RN.get(c.get('job')) or {}).get('ok')
+        if v in AGE and v not in OKV:
+            continue
+        ok = c['from'] == '2d' or ((RN.get(c.get('job')) or {}).get('ok') and c.get('job') not in BADC)
         if ok and os.path.exists(f):
             z.write(f, f'gm_botvoice/{v}/{line}.lsv'); stat[code][grp(v) + ' clips'] += 1
         else:
             stat[code][grp(v) + ' missing'] += 1
     # the English age voices' clips
-    for r in RE.values():
+    for jid, r in RE.items():
+        if r['voice'] not in OKV:
+            continue
         f = f"{PL}/{r['voice']}/{r['line']}.lsv"
-        if r.get('ok') and os.path.exists(f):
+        if r.get('ok') and jid not in BADC and os.path.exists(f):
             z.write(f, f"gm_botvoice/{r['voice']}/{r['line']}.lsv"); stat['en'][grp(r['voice']) + ' clips'] += 1
         else:
             stat['en'][grp(r['voice']) + ' missing'] += 1

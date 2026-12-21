@@ -9,7 +9,7 @@ import os, sys, json, glob, random, shutil, statistics as S, collections, iterto
 W = os.environ.get('VR_W', 'S:/ls-agents/voiceremake'); OLD = 'S:/ls-agents/voicelangs2'
 load = lambda p: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 RN = load(W + '/res_nat.json'); RE = load(W + '/res_ages_en.json'); R2 = load(OLD + '/res_pack.json')
-DA = load(W + '/design_ages.json'); C = load(W + '/cast_ages.json')
+DA = load(W + '/design_ages.json'); C = load(W + '/cast_ages.json'); AC = load(W + '/agecheck.json').get('voices', {})
 AGE = {v['name']: dict(v, code=code) for code, L in C['langs'].items() for v in L['voices']}
 grp = lambda v: AGE[v]['group'] if v in AGE else 'cast'
 
@@ -94,7 +94,7 @@ def take_src(x):
     return f"{W}/out/{'res_nat' if x['res'] == 'new' else 'res_ages_en'}/{x['file']}"
 for n, a in sorted(qc['ages'].items()):
     s = DA.get(n) or {}
-    if not s.get('bake') or a['dropped']:
+    if not s.get('bake') or a['dropped'] or not (AC.get(n) or {}).get('ok'):
         continue
     d = f"{L}/{a['lang']}/{a['group']}"; os.makedirs(d, exist_ok=True); tag = f"{n}_{a['sex']}{a['age']}"
     au, sr = sf.read(s['bake']); sf.write(f'{d}/{tag}__0_preview.ogg', au[:int(sr * 6)], sr, format='OGG', subtype='VORBIS')
