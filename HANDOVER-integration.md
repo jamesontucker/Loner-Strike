@@ -398,6 +398,10 @@ has rotation off (f5b = rotate 1); asked it not to name waves f5a/f5c (brain nam
 fixtures 30/30, WebKit 298/8 (one burst after navfix-fly's Ctrl+Z didn't take; alone 46/46 x2). navfix-fly WebKit undo flake (2 in ~8 loaded runs) ->
 root cause asked (real app fix or test fix proven 20/20 under load). Delete S:\ls-agents\fullsuite (15 GB), careernames\target (12 GB), crestsync
 after the final pin: asked the coordinator.
+## DELETE OK (coordinator) AFTER the final pin is built and its gates are green: S:\ls-agents\fullsuite, S:\ls-agents\careernames\target,
+S:\ls-agents\crestsync. First move each folder's logs/reports to S:\ls-agents\_logs\<name>; check each path is under S:\ls-agents\ with only agent
+output (no junctions/paths outside it, none of the owner's S: projects - check for reparse points, e.g. fullsuite\pw junctions: remove the junction
+links only, never follow them); then list what was deleted + space freed here.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
