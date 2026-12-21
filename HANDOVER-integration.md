@@ -216,6 +216,13 @@ covers a cut long poll). webkit3 now on studio-3d small x3 (Chromium, fail witho
 COVERAGE GAP: ~115 of 249 spec files are in NO gate list (only the default playwright.config / tools-dev runs them): studio-*, weapons-*,
 range-*, skin-*, most editor-*, tactics*, community-*, callouts, radio, send-modes, local-key, qa4-*, ... Proposed to the coordinator: the final
 pin adds the full default config (large+small) + LS_WEBKIT_ALL=1 WebKit, with an agent to triage reds.
+## FULL-SUITE BASELINE (coordinator: required gates for the final pin, 0 unexplained failures): F:\ls-dev\wt-120lf synced to feat14 2649778f1
+(38 files, blobchk 0 differ, TREE-AT). F:\ls-dev\c13\fullbase.cmd (task fullbase via F:\ls-dev\mk20.ps1 = 20 h limit, guard): slot1/2 ->
+cargo test --no-fail-fast into target-gn (tn-base.log), release slot, then S:\ls-agents\integration\ed13\pwfull.ps1 -Runs "full wkall" -Tag base
+(copy of pwed13: default config, every spec large+small -> pw-fullbase.out / out-fullbase; then LS_WEBKIT_ALL=1 every spec webkit ->
+pw-wkallbase.out / out-wkallbase; log pwbase.log). First start 06:47 stopped by me (mk.ps1's 6 h limit too short), restarted 06:5x.
+Lists by area go to the coordinator after each pass (it spawns a triage agent). FYI: a Windows Firewall notification dialog process
+(rundll32 FirewallControlPanel, PID 16912) has been open on the PC since 2026-12-19 06:55 - not from tonight.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
