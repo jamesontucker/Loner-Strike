@@ -49,8 +49,8 @@ const fn p(id: &'static str, name: &'static str, pos: &'static str, s: [u8; 6], 
 /// Basement Heroes: you and five (one on the bench).
 pub const HOME: ClanSeed = ClanSeed {
     id: "bh",
-    name: "Basement Heroes",
-    tag: "bH",
+    name: "Ascension",
+    tag: "aSc",
     region: "us",
     players: &[
         p("leek", "Leek", "entry", [78, 74, 52, 52, 82, 50], "ak47", 19, "us", "-", "talk=chatty humor=goofy age=teen hobby=music", 2, 105),
@@ -66,8 +66,8 @@ pub const HOME: ClanSeed = ClanSeed {
 /// were 3-4 skill points better, so a small gap on paper is a big one in the game.
 pub const RIVAL: ClanSeed = ClanSeed {
     id: "ns",
-    name: "Night Shift",
-    tag: "NS",
+    name: "Rampage Gaming",
+    tag: "rmp",
     region: "us",
     players: &[
         p("lawnchair", "lawnchair", "awp", [78, 76, 70, 64, 48, 52], "awp", 20, "us", "clutch_player", "ego=showoff", -1, 100),
@@ -81,8 +81,8 @@ pub const RIVAL: ClanSeed = ClanSeed {
 /// Sauna Rush: a friendly clan from the Night Bus League for the first scrim.
 pub const SPARRING: ClanSeed = ClanSeed {
     id: "sr",
-    name: "Sauna Rush",
-    tag: "SR",
+    name: "Hiisi",
+    tag: "hii",
     region: "fi",
     players: &[
         p("kiuas", "kiuas", "entry", [70, 72, 62, 64, 74, 52], "ak47", 23, "fi", "-", "talk=quiet humor=dry hobby=hockey", 0, 95),
@@ -119,8 +119,8 @@ pub const LAN: &str = "World Cyber Gathering";
 
 pub const DIAL_UP: ClanSeed = ClanSeed {
     id: "duh",
-    name: "Dial-Up Heroes",
-    tag: "DUH",
+    name: "Velocity Gaming",
+    tag: "vG",
     region: "us",
     players: &[
         p("modem", "m0d3m", "entry", [58, 60, 52, 54, 74, 48], "ak47", 16, "us", "-", "age=teen humor=goofy hobby=runescape", 0, 110),
@@ -133,8 +133,8 @@ pub const DIAL_UP: ClanSeed = ClanSeed {
 
 pub const NO_SCOPE: ClanSeed = ClanSeed {
     id: "nsn",
-    name: "No Scope Needed",
-    tag: "NSN",
+    name: "Absolute Zero",
+    tag: "a0",
     region: "us",
     players: &[
         p("quickscope", "qu1ckscope", "awp", [68, 70, 58, 54, 56, 46], "awp", 18, "us", "awp_whore", "", 0, 100),
@@ -147,8 +147,8 @@ pub const NO_SCOPE: ClanSeed = ClanSeed {
 
 pub const WARRIORS_56K: ClanSeed = ClanSeed {
     id: "56k",
-    name: "56k Warriors",
-    tag: "56k",
+    name: "Lethal Injection",
+    tag: "LI",
     region: "us",
     players: &[
         p("packetloss", "pktl0ss", "entry", [54, 56, 48, 50, 72, 44], "ak47", 17, "us", "-", "humor=troll", 0, 110),
@@ -161,8 +161,8 @@ pub const WARRIORS_56K: ClanSeed = ClanSeed {
 
 pub const LAST_BULLET: ClanSeed = ClanSeed {
     id: "lb",
-    name: "Last Bullet",
-    tag: "LB",
+    name: "Syndicate",
+    tag: "SyN",
     region: "us",
     players: &[
         p("magdump", "m4gdump", "entry", [70, 72, 60, 62, 78, 50], "ak47", 21, "us", "-", "", 0, 105),
@@ -175,8 +175,8 @@ pub const LAST_BULLET: ClanSeed = ClanSeed {
 
 pub const CTRL_ALT: ClanSeed = ClanSeed {
     id: "cad",
-    name: "Ctrl Alt Defeat",
-    tag: "CAD",
+    name: "Kinetic",
+    tag: "kNt",
     region: "us",
     players: &[
         p("escape", "EscKey", "entry", [66, 68, 56, 58, 76, 48], "ak47", 20, "us", "-", "", 0, 105),
@@ -189,8 +189,8 @@ pub const CTRL_ALT: ClanSeed = ClanSeed {
 
 pub const PIXEL_REAPERS: ClanSeed = ClanSeed {
     id: "pr",
-    name: "Pixel Reapers",
-    tag: "PR",
+    name: "Outlaws",
+    tag: "OL",
     region: "us",
     players: &[
         p("deadpixel", "d3adpixel", "entry", [70, 70, 54, 60, 78, 48], "ak47", 19, "us", "-", "", 0, 105),
