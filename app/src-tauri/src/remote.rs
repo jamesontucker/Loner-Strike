@@ -4242,6 +4242,13 @@ print("ok")
             let mut h = tar::Header::new_gnu();
             h.set_size(data.len() as u64);
             h.set_mode(0o644);
+            if name.split('/').any(|p| p == "..") {
+                // (a hostile archive's name, written as is: the tar crate's own set_path refuses "..")
+                h.as_old_mut().name[..name.len()].copy_from_slice(name.as_bytes());
+                h.set_cksum();
+                tar.append(&h, *data).unwrap();
+                continue;
+            }
             h.set_cksum();
             tar.append_data(&mut h, name, *data).unwrap();
         }
@@ -4422,8 +4429,10 @@ print("ok")
         assert_eq!(read("in.ini").0, 0, "a link to a file in it");
         assert_eq!(read("cfg/none.ini").0, 44);
         assert_eq!(read("nofolder/x.ini").0, 44);
+        // (the reason goes to the error output, which read_by reads apart: both here, the script grouped)
+        let read_all = |rel: &str| run_here(&root, &format!("{{ {}\n}}", read_in_sh(&p(rel), Some(w))), b"");
         for bad in ["s.ini", "out/secret", "../../../../outside/secret"] {
-            let (code, out) = read(bad);
+            let (code, out) = read_all(bad);
             assert!(code == 45 && !out.contains("secret\n") && out.contains("Not read: outside this server's folder"), "{bad}: {code} {out}");
         }
         let _ = std::fs::remove_dir_all(&root);

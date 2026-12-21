@@ -210,11 +210,15 @@ def load():
         comp = Component(c["id"], c.get("name", c["id"]))
         comp.kind, comp.modes, comp.addons = c.get("kind"), c.get("modes", []), c.get("addons", [])
         vendor = ROOT / c["vendor"] if c.get("vendor") else None
+        # (the vendor's own files by their lower-case paths: a case-sensitive disk (Linux) finds
+        # configs/war3ft/war3FT.cfg only by its own spelling)
+        in_vendor = set()
         if vendor:
             for p in vendor.rglob("*"):
                 if p.is_file():
                     rel = low(str(p.relative_to(vendor)))
                     comp.files.add(rel)
+                    in_vendor.add(rel)
                     if rel.startswith("addons/amxmodx/configs/") and p.suffix.lower() in (".ini", ".cfg"):
                         comp.configs[p] = read(p)
         shas = {}
@@ -227,7 +231,7 @@ def load():
                 comp.files.add(low(item["to"]))
                 shas[low(item["to"])] = item.get("sha256")
         for d in comp.files:
-            if d.startswith("addons/amxmodx/configs/") and d.endswith((".ini", ".cfg")) and not (vendor and (vendor / d).is_file()):
+            if d.startswith("addons/amxmodx/configs/") and d.endswith((".ini", ".cfg")) and d not in in_vendor:
                 comp.fetched_sources.append((d, shas.get(d)))
         scripting = vendor / "addons/amxmodx/scripting" if vendor else None
         for cp in c.get("compile", []):
