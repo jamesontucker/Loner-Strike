@@ -46,6 +46,9 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Voice gate rule (coordinator): NOLOCK (r23vg couldn't get F:\gpu-lock in 120 min) = r64's voice gate RED / not run, never a pass or a skip -
+report it, take the lock and run the gate properly before r64 or the final pin counts as green. Handshake with the voice remake job: r23vg writes
+F:\gpu-want before taking the (file) lock, deletes it after release.
 ## Owner (via coordinator): no PC install until the voice remake and the Linux checks are done; fixes from them come as hashes for a final pin.
 Voice remake agent (PC GPU): r64's voice gate must not overlap its GPU job (expected r23vg ~01:30-02:15, after track B ends). Linux checks
 agent: switches NERV to Ubuntu after winfix's r64 bench pass; owed there - the Linux-only test halves (gamelimits an_old_fence_is_upgraded...,
