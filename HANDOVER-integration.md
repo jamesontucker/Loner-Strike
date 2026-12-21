@@ -283,6 +283,11 @@ now -> r13c vs r ON THE SAME COPY back to back required). Final pair r13c vs r (
 19%, long hit 33 vs 25%, still visible 500-1000 u 43% vs 70% (n 44/30) -> awp_india A/B queued. Dustwood 600 s pair 1: r13c humans 2/2 vs r14
 zombies x2 then humans; zp5 6 pairs kills r13c 60 vs r14 30 (round ends similar, stuck similar) -> 6 more alternating pairs; asked for an explanation
 if it holds. PC load 09:0x: CPU 77%, commit 58/73 GB (voiceremake 14.2 GB, my shards 4.8 GB). r14 final not settled; ETA ~10:30.
+## 09:18 SHARDS SUSPENDED (coordinator: brain correctness first): F:\ls-dev\c13\shpause.ps1 -Do suspend|resume|list (NtSuspendProcess on the
+pwshard children: Playwright, browsers, node/Vite, tools-dev; 59 of 68). Asked voiceremake to pause design.py (~5.6 cores) and the sniper agent to run
+its deciding same-session A/Bs now (awp_india still-target, zp5 x6, dustwood 600 s pair 2, Practice r13c vs r on one copy). RESUME the shards when
+it reports done (expect a few timeout reds on the tests in flight at the pause: rerun those). The 500-1000 u still-target gap must be explained
+before r14 is final (coordinator).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
