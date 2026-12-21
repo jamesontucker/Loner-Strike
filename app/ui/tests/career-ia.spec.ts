@@ -105,7 +105,8 @@ test("Home: the season over leads, with the fund's warning in Needs you", async 
 });
 
 test("F-27: a new season's first Home says what changed, once", async ({ page }) => {
-  const { errors } = await visit(page, fixture("next-season"), "week");
+  const v = fixture("next-season");
+  const { errors, posts } = await visit(page, v, "week");
   const card = page.locator("[data-new-season]");
   await expect(card).toContainText("New season: Summer 2004");
   await expect(card).toContainText("Moved up from Open to Main.");
@@ -115,6 +116,9 @@ test("F-27: a new season's first Home says what changed, once", async ({ page })
   await expect(card).toContainText("Over the off-season");
   await card.getByRole("button", { name: "Got it" }).click();
   await expect(card).toHaveCount(0);
+  // (every clan's crest picture written before the reload, crestFiles.ts: WebKit reports a request
+  // answered while the page reloads as a page error, even one the page catches)
+  await expect.poll(() => posts.filter(([p]) => p.endsWith("/crest")).length).toBe(1 + v.career.others.length);
   await page.reload();
   await page.locator(".career").first().waitFor();
   await expect(page.locator("[data-new-season]")).toHaveCount(0);
