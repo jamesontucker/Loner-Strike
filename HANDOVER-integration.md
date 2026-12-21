@@ -51,6 +51,12 @@ before/after sims, the r13 regression gates). Final review pin's brain = r14 onc
 that agent): brainfix's own (crafted nav BR-1, crafted .lsp BR-3, ls_ride stoptest, fuzz c1/z1, dustwood, quick classic) + integration's (gord13
 regzez on zz-upd old/new; zp5ab x3 = 6 windows per brain on zm_ice_attack3; Practice sfrun all drills with the fixed bot-count harness; SUGDEAD;
 nights person16/personh/personcc; the voice gate; clean build + .text compare; Linux glibc_test).
+## FINAL REVIEW PIN contents (coordinator 2026-12-20 ~23:00, owner approved; agents send hashes): r64 cd3944f8c + (a) brain r14 published as
+the 2.0 brain release and foundation.rs pinned to it (sniper agent, once r14 green; the review build downloads it like a player's), (b) the 48
+mode downloads mirrored on dl.lonerstrike.com + app pointed at the mirror (catalog), (c) one more Tactics round: train T, mirage CT, contra CT
+(books), (d) ReHLDS ls12 with a clean firewall name, pinned; reviewfix (version 2.0.0, editor tour step, Career random-bot test, NEEDS-A-PERSON
+refresh); deck fix a9f90b099 + botfriends fix (naming agent); Linux checks + voice remake fixes. Slot order (added to F:\ls-buildslots\RULES.txt):
+integration, r14 brain, tactics, rest. Still no install on the owner's PC without the coordinator's explicit go.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
