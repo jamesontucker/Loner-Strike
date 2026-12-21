@@ -46,6 +46,13 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## **install-r63d INSTALLED 2026-12-20 20:40-20:4x** (owner's PC): pkg22 exe DCBA6495375A (27c3d30d7), installer v13, brain r13c 8E0C6E398BCE in
+game cstrike/czero; the tester's brain copy FAILED in v13 (winfix renamed the hidden server to hlds-windowless.exe: v13's Up() only knew hlds,
+so it never stopped the tester; mp.dll in use, the tester kept the released CAABCE770403) - fixed by hand (fixbrain2.ps1: stop via the window API
+appapi.mjs, lay r13c, start; tester now 8E0C6E398BCE), and v13 / post60 now know hlds-windowless + use the window-API fallback. post-r63d.log:
+tester running, 8/40 plugins, voice heard both clips, order model as before, careers 46/46 same, Jurassic as before; voice prefs read empty
+through the window API (to look at). amxcmp: all the pin's code but gungame (compile env) and gm_simrec in the game. Gates r22a/b: all green but
+the editor sweep (above); voice gate g22 green (Lang out loud 8.6 s n=1, watch). Rollback: rollback-c13m.ps1 -> install 5.
 ## EDITOR SWEEP RED on r63d (missed by integration since install 4 - EDITOR was logged by time only): sweep 624 passed / 19 failed / 25 skipped,
 WebKit 64 / 4 failed (S:\ls-agents\integration\ed13\pw-sweep-install-r63d.out, pw-webkit-install-r63d.out). Compile panel strict-mode ("Compiled
 cov_map" twice since ux-c P2 2925b8a1b, in install-r62), Playtest x4 toContain, Teach bots + send, Forget the portals, first-map tour, insights heat
