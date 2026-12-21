@@ -391,6 +391,9 @@ BRAIN to the coordinator (awaiting confirm); then tactics5 proofs, release packa
 variants on f5b (pooled lanes, half SEs). Linux agent: clean cs.so from a27b751b. Final pin: Career nights + voice gate on f5b. RELEASE + foundation.rs
 pin HELD until the awp2 verdict (~14:20): a switch that clearly proves out -> f5c on top (clean build, own gates + ZE gates) and release once from f5c;
 else release once from f5b. All told.
+## tactics5 on f5b: brain-r mirage CT screen both fail (site holds -10.1, MD -6.8; 477-480 r over 4 lanes, half SE 3.8-4.3); contra wave on brain-r
+stopped. f5b waves: train T (4+4) + mirage CT plain/MD (4+4) ~75 min, then contra CT plain/site holds/last-stops-free. Corrected its belief that f5b
+has rotation off (f5b = rotate 1); asked it not to name waves f5a/f5c (brain names).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
