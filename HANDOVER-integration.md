@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## EDITOR SWEEP RED on r63d (missed by integration since install 4 - EDITOR was logged by time only): sweep 624 passed / 19 failed / 25 skipped,
+WebKit 64 / 4 failed (S:\ls-agents\integration\ed13\pw-sweep-install-r63d.out, pw-webkit-install-r63d.out). Compile panel strict-mode ("Compiled
+cov_map" twice since ux-c P2 2925b8a1b, in install-r62), Playtest x4 toContain, Teach bots + send, Forget the portals, first-map tour, insights heat
+map, skin recolor; WebKit insights x2, studio-steps x2. Coordinator asked. From now on: every gate step's counts read, sweep outputs kept per pin.
+careernames d3ec5a6d6 (renames) -> 74fa2edaf.
 ## NEXT PIN after install-r63d (merged on feat14): careernames-120 b9791cf83 -> d97508180 (Career 2.0 names; gm_botchat leetspeak name match;
 order-names-check 0 problems) + winfix-120 c18734807 -> 570b2e349 (uninstall after a 1.1.0 upgrade leaves nothing: navpack_shipped.txt 444
 hashes, record-at-write sweep ~35 writers, note_original/note_write for teach-bots + Rotation, LS_VERIFY_NOTE; bench 1.1.0->it->uninstall: 0 extra,
