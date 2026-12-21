@@ -56,6 +56,7 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <ls_hudplan>
+#include <ls_botsay>
 
 #define PLUGIN  "Match mode"
 #define VERSION "1.0"
@@ -3208,7 +3209,7 @@ public lsc_calls_tick()
 			new you[32]
 			get_user_name(person, you, charsmax(you))
 			lsc_place(at, place, charsmax(place))
-			engclient_cmd(bot, "say_team", fmt(ct ? "%s you hold %s" : "%s you take %s", you, place))
+			ls_bot_say(bot, true, fmt(ct ? "%s you hold %s" : "%s you take %s", you, place))
 		}
 	}
 	// a call mid-round: "<serial> <caller>|<call>|<place>"
@@ -3224,7 +3225,7 @@ public lsc_calls_tick()
 		if (bot && equali(who, g_LscCaller) && equal(call, "rotate"))
 		{
 			lsc_place(at, place, charsmax(place))
-			engclient_cmd(bot, "say_team", fmt("rotate %s", place))
+			ls_bot_say(bot, true, fmt("rotate %s", place))
 		}
 	}
 }
@@ -3889,7 +3890,7 @@ public task_lsc_say(const data[])
 		if (is_user_connected(p) && is_user_bot(p) && get_user_userid(p) == data[0])
 		{
 			if (is_user_alive(p))
-				engclient_cmd(p, "say_team", data[1])
+				ls_bot_say(p, true, data[1])
 			return
 		}
 }
@@ -3961,7 +3962,7 @@ lsc_calls_tick_coop()
 		if (bot && equali(who, g_LscCaller) && equal(call, "rotate"))
 		{
 			lsc_place(at, place, charsmax(place))
-			engclient_cmd(bot, "say_team", fmt("rotate %s", place))
+			ls_bot_say(bot, true, fmt("rotate %s", place))
 		}
 	}
 }

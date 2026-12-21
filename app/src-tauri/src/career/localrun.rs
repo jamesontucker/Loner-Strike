@@ -585,6 +585,12 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
         println!("  heard: {h}");
     }
     let suggestions = said.iter().filter(|s| s.kind == "suggest").count();
+    // (a bot's line the game wouldn't take at once - too soon after his last - is put off, never lost: ls_botsay.inc)
+    let amx = logs(out, "amx_");
+    let put_off = amx.lines().filter(|l| l.contains("[botsay]") && l.contains("put off")).count();
+    let lost: Vec<&str> = amx.lines().filter(|l| l.contains("[botsay]") && l.contains("not said")).collect();
+    println!("{label}: bot lines put off {put_off}, lost {}", lost.len());
+    assert!(lost.is_empty(), "{label}: bot lines never said: {lost:?}");
     // (each suggestion and overrule counted - the ones said in the night's last round may wait for a round that never
     // comes - whichever way it was said; and a spoken one shown to the person as heard)
     let now_said = |kind: &str| said.iter().filter(|s| s.kind == kind && !last(s)).count() as u32;
