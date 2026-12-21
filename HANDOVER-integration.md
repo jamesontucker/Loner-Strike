@@ -61,6 +61,9 @@ integration, r14 brain, tactics, rest. Still no install on the owner's PC withou
 14 bots (humans never counted): regamedll cs_bot_manager.cpp:1096 caps bots at maxplayers - humans - 1 with bot_auto_vacate; the harness
 server is maxplayers 16 + 1 tester = 14 max (Play uses maxplayers 32, app_api.rs:1232). sfprac.py now prints "quota N: B bots + H humans (max M
 bots)" (old: sfprac-before-split.py).
+## Bench order (testbench_win, one VM at a time): winfix r64 pass -> rehlds12 a1a9b0f8996c86922 (~20 min, C:\wbtest-ls12 only, -nomaster +sv_lan 1,
+firewall prompt Name screenshot, cleanup + rule list before/after) -> Linux checks aea86394c2e45eeef switches NERV to Ubuntu (I tell each in turn).
+ReHLDS ls12 = ls11 3d97bc4 + CI cfaf17b (rcedit FileDescription "Loner-Strike game server"/"... HLTV server", ProductName Loner-Strike).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
