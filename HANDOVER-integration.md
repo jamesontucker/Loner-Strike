@@ -205,6 +205,11 @@ Linux agent rebuilds cs.so on 4af2a135; tactics5 restages on k.
 ## awp2 (coordinator): the redesign of peek/lane/trade (nades via peek), owner-approved in principle; each must prove its own per-switch A/B gain
 to go in on top of r14 final (r15 rebases); else stays off. Before ANY awp2 merge: its s_areaIdx table carries the size_t guard (not only the central
 Load check) + crafted-nav test (0xFFFFFFFF / 0x10000000 / 900000 / huge sparse top / >10,000 areas) + r13 gates. Sniper agent told.
+## r14 FINAL CANDIDATE NOW brain-n: ls-120r14 761833f3, sha256 2867c0ba1c8824c366f0812bfa2f4158dd7c21da2f384b580aff4661a5a9e70d (supersedes k).
+zp5ab on k found a real r14 regression: stuckspots 2/1/1 vs r13c 0/0/0 (ice_attack3 1720-1750 110): LsAwpDied lacked the zombie-mode guard (a
+human's AWP kill taught zombies AWP spots -> jiggle-peek -> stuck). Fix: one Mode() check (LsFight, not solo/ZP/ZE) on every awareness entry.
+k partial: dustwood zombies won both, glacial r14 humans out 2/2 (12), errors/dumps 0. Gates on n: ETA 07:05, Practice 07:25, zp5 x6 + pair 08:10.
+awp2 rebased on n: 4103d7f8 / brain-o 37f1d5a9 (crafted navs + A/B after). tactics5 restages on n.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
