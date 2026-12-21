@@ -366,6 +366,9 @@ smoke + 4 crafted navs alive. Linux agent done with NERV; Ubuntu left up (paused
 0 dumps/errors, glacial 2/2 both, dustwood 600 s x3 r13 4/6 vs t 2/5 (p ~0.6, code = r13 in ZE), ZE fuzz alive. holdtest 5/5 (6th refused: overlap)
 -> 6th requested. brain-r's other gates stand. Linux smoke 12/12 alive. r15 (fin4) rebases onto ec453f2d -> clean build + ZE gates/fuzz -> final brain.
 awp2 A/B on ec453f2d resumes (~2 h). Release held until the final brain is named.
+## Full-suite WebKit shard 2/2 ended 12:16: 813/68/49 skip. New -> triage: field-look :77/:103 (goto interrupted by a 2nd navigation), sim-replay-qa4
+x4 (launches Chromium in the webkit project; old pw-wk path -> harness, pw-all fixes), studio-keys-after-delete :12 (60 s wait), studio-ux :170 (count
+0 vs 1), studio-v3 :227 (8 vs 9). Rest own-config/stray/known. WebKit shard 1 still running.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
