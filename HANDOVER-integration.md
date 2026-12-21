@@ -294,6 +294,11 @@ Pack 2e not built: 139/160 kid/old voices have passing references; gated pack + 
 train T PROVEN on brain-r (sha checked per arm): book 63.1% vs plain 61.0% T win (477/477 r; SE 3.1; bar <= 5 worse). mirage/contra CT keep the
 fallback. Merge HELD until the final brain is decided (r14-r: merge as is; r15: rerun ~70 min first). Cargo tactics:: / career::playbook in the merged
 gate. fin3 mirage/contra screen running.
+## fullsuite-120 interim (triage ac2091000f3013ba7; 19 local commits eb80a5eef..8578543b7 on 612f52a0b, NOT final): real fixes - spray font scan
+1 GB/24.5 s -> name tables 0.3 s (425145f53), FontPicker 9.7 s freeze -> 0.2-0.4 s (fac5d06a1), terrain dabs follow the clock (be5f7d032), .tl-check
+contrast 2.30 -> 3.17 (3e43ccf77), navfix text (eb80a5eef), radar "Writes North up" keys (e992601c4); 14 test-only. Open: 595 idle spinner
+animations (WebKit editor 14 fps idle), studio-cap-edit x3 + studio-final-perf (Chromium), default-config skips + fixtures.config, new shard reds.
+Merge on its FINAL hash only.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
