@@ -1240,23 +1240,25 @@ mod tests {
     fn steams_teardown_code_after_a_clean_quit_is_set_apart() {
         // Windows: every quit of the stock hl.exe ends 0xC0000409 (Steam's crashhandler.dll) after
         // "Server module shutdown." The night's word says it shut down cleanly: not evidence
+        // (the night began now: a dump the machine already has, an hlds' in /tmp/dumps on Linux, isn't this night's)
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs();
         let folder = std::env::temp_dir().join(format!("ls-crash-teardown-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let w = Watch { match_id: "m1".into(), pid: 1, seen_at: 1, ended_at: Some(2), code: Some(0xC000_0409), ..Default::default() };
         write_json(&folder.join(WATCH), &w);
         let live = |end: &str| format!(r#"{{"id":"m1","end":"{end}","ts":1}}"#);
-        let e = gather(&folder, None, None, Some(&live("left")), "m1", 1);
+        let e = gather(&folder, None, None, Some(&live("left")), "m1", now);
         assert_eq!((e.code, e.teardown_code), (None, Some(0xC000_0409)));
         assert_eq!(classify(&e), ("quit", "left"));
         let v = serde_json::to_value(&e).unwrap();
         assert!(v.get("code").is_none() && v["teardown_code"] == 0xC000_0409u32, "{v}");
         // no word from the night (it went without one): the same code is a crash
-        let e = gather(&folder, None, None, Some(&live("")), "m1", 1);
+        let e = gather(&folder, None, None, Some(&live("")), "m1", now);
         assert_eq!((e.code, e.teardown_code), (Some(0xC000_0409), None));
         assert_eq!(classify(&e), ("crash", "crash_code"));
         // another crash code after a clean shutdown stays where it was (the quit is still the quit)
         write_json(&folder.join(WATCH), &Watch { code: Some(0xC000_0005), ..w });
-        let e = gather(&folder, None, None, Some(&live("shutdown")), "m1", 1);
+        let e = gather(&folder, None, None, Some(&live("shutdown")), "m1", now);
         assert_eq!((e.code, e.teardown_code), (Some(0xC000_0005), None));
         let _ = std::fs::remove_dir_all(&folder);
     }
