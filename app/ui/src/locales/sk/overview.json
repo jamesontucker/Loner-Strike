@@ -91,6 +91,8 @@
   "turnAuto": "Auto",
   "turnNorth": "Sever hore",
   "turnSideways": "Nabok",
+  "wayNorth": "Sever hore",
+  "waySideways": "Nabok",
   "writesFiles": "{{game}}/overviews/{{map}}.txt a .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Zapíše {{what}}",

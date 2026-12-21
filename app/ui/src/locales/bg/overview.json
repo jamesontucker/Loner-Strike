@@ -91,6 +91,8 @@
   "turnAuto": "Авто",
   "turnNorth": "Север горе",
   "turnSideways": "Настрани",
+  "wayNorth": "Север горе",
+  "waySideways": "Настрани",
   "writesFiles": "{{game}}/overviews/{{map}}.txt и .{{format}}",
   "wayAuto": "{{way}} (Авто)",
   "writes": "Записва {{what}}",

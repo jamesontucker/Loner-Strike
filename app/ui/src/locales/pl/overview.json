@@ -91,6 +91,8 @@
   "turnAuto": "Auto",
   "turnNorth": "Północ u góry",
   "turnSideways": "Bokiem",
+  "wayNorth": "Północ u góry",
+  "waySideways": "Bokiem",
   "writesFiles": "{{game}}/overviews/{{map}}.txt i .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Zapisuje: {{what}}",

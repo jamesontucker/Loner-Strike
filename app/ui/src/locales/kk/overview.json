@@ -91,6 +91,8 @@
   "turnAuto": "Авто",
   "turnNorth": "Солтүстік жоғарыда",
   "turnSideways": "Бүйірінен",
+  "wayNorth": "Солтүстік жоғарыда",
+  "waySideways": "Бүйірінен",
   "writesFiles": "{{game}}/overviews/{{map}}.txt және .{{format}}",
   "wayAuto": "{{way}} (Авто)",
   "writes": "Жазады: {{what}}",

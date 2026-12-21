@@ -91,6 +91,8 @@
   "turnAuto": "Automaatne",
   "turnNorth": "Põhi üleval",
   "turnSideways": "Külili",
+  "wayNorth": "Põhi üleval",
+  "waySideways": "Külili",
   "writesFiles": "{{game}}/overviews/{{map}}.txt ja .{{format}}",
   "wayAuto": "{{way}} (automaatne)",
   "writes": "Kirjutab: {{what}}",

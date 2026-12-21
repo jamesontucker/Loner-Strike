@@ -91,6 +91,8 @@
   "turnAuto": "Automaticky",
   "turnNorth": "Sever nahoře",
   "turnSideways": "Na šířku",
+  "wayNorth": "Sever nahoře",
+  "waySideways": "Na šířku",
   "writesFiles": "{{game}}/overviews/{{map}}.txt a .{{format}}",
   "wayAuto": "{{way}} (automaticky)",
   "writes": "Zapíše {{what}}",

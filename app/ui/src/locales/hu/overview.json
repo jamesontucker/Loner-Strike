@@ -91,6 +91,8 @@
   "turnAuto": "Automatikus",
   "turnNorth": "Észak felül",
   "turnSideways": "Oldalra",
+  "wayNorth": "Észak felül",
+  "waySideways": "Oldalra",
   "writesFiles": "{{game}}/overviews/{{map}}.txt és .{{format}}",
   "wayAuto": "{{way}} (Automatikus)",
   "writes": "Kimenet: {{what}}",

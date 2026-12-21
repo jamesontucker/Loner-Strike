@@ -91,6 +91,8 @@
   "turnAuto": "Automatski",
   "turnNorth": "Sjever gore",
   "turnSideways": "Bočno",
+  "wayNorth": "Sjever gore",
+  "waySideways": "Bočno",
   "writesFiles": "{{game}}/overviews/{{map}}.txt i .{{format}}",
   "wayAuto": "{{way}} (automatski)",
   "writes": "Zapisuje: {{what}}",

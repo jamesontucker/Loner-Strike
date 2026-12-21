@@ -91,6 +91,8 @@
   "turnAuto": "Avto",
   "turnNorth": "Şimal yuxarıda",
   "turnSideways": "Yan",
+  "wayNorth": "Şimal yuxarıda",
+  "waySideways": "Yan",
   "writesFiles": "{{game}}/overviews/{{map}}.txt və .{{format}}",
   "wayAuto": "{{way}} (Avto)",
   "writes": "Yazır: {{what}}",

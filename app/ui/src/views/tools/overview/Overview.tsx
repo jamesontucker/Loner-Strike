@@ -374,7 +374,7 @@ function zoomCentre(v: View, f: number): View {
 function writes(orient: string, frame: { zoom: number; rotated: boolean }): string {
   const auto = orient === "auto";
   const rotated = auto ? frame.rotated : orient === "north";
-  const way = rotated ? tx("turnNorth") : tx("turnSideways");
+  const way = rotated ? tx("wayNorth") : tx("waySideways");
   const what = auto ? tx("wayAuto", { way }) : way;
   return rotated === frame.rotated ? tx("writesZoom", { what, zoom: fmtNumber(frame.zoom, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }) : tx("writes", { what });
 }

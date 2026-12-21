@@ -91,6 +91,8 @@
   "turnAuto": "Otomatis",
   "turnNorth": "Utara di atas",
   "turnSideways": "Menyamping",
+  "wayNorth": "Utara di atas",
+  "waySideways": "Menyamping",
   "writesFiles": "{{game}}/overviews/{{map}}.txt dan .{{format}}",
   "wayAuto": "{{way}} (Otomatis)",
   "writes": "Menulis {{what}}",
