@@ -431,7 +431,12 @@ export class RangeStage {
   private frame = (now: number) => {
     this.raf = 0;
     if (this.gone) return;
-    const real = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0.016;
+    // (what's played keeps the clock's time on a slow computer too, the camera's moves with it: the sim
+    // takes its own 10 ms steps however long a frame was, so a frame of a quarter second is 25 of them;
+    // only a longer stall is cut short. It was 50 ms a frame (the camera's 100 ms): under 20 frames a
+    // second everything played in slow motion, at 2 a second a 3 s slow took 30 s, and WebKit drawing
+    // 3D without a GPU is that slow.)
+    const real = this.last ? Math.min((now - this.last) / 1000, 0.25) : 0.016;
     // a slow computer: fewer particles, then fewer pixels
     if (this.last && now - this.last > 45) {
       if (++this.slow === 30) this.fx.quality = 0.5;
@@ -439,7 +444,7 @@ export class RangeStage {
     }
     this.last = now;
     const busy = this.sim.busy;
-    const dt = Math.min(real, 0.05) * this.speed;
+    const dt = real * this.speed;
     if (busy || this.sim.strolls || this.fx.busy || this.nums.length || this.guides.length || this.handMove) {
       this.sim.advance(dt);
       this.clock += dt;
