@@ -95,7 +95,11 @@ rnd = random.Random(20)
 lst = ['file\tvoice\tsex\tage\tkind\tdescription / line\twhisper heard']
 import soundfile as sf
 def take_src(x):
-    return f"{W}/out/{dict(new='res_nat', new_en='res_ages_en', calls_en='res_calls_en', natcore='res_natcore')[x['res']]}/{x['file']}"
+    n = dict(new='res_nat', new_en='res_ages_en', calls_en='res_calls_en', natcore='res_natcore')[x['res']]
+    for d in (n, n + '_p0', n + '_p1'):
+        if os.path.exists(f"{W}/out/{d}/{x['file']}"):
+            return f"{W}/out/{d}/{x['file']}"
+    return f"{W}/out/{n}/{x['file']}"
 for n, a in sorted(qc['ages'].items()):
     s = DA.get(n) or {}
     if not s.get('bake') or a['dropped'] or not (AC.get(n) or {}).get('ok'):

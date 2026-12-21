@@ -30,7 +30,18 @@ def final(r):
 
 def decode(path):
     r = subprocess.run([FF, '-v', 'error', '-i', path, '-f', 'wav', '-ar', '24000', '-ac', '1', 'pipe:1'], capture_output=True, creationflags=0x08000000)
-    return sf.read(io.BytesIO(r.stdout), dtype='float32')
+    try:
+        return sf.read(io.BytesIO(r.stdout), dtype='float32')
+    except Exception:
+        return np.zeros(0, np.float32), 24000
+
+def take(name, f):
+    """a take's file: evalsay's folder is its results file's name (par.py's parts: <name>_p0, _p1)"""
+    for d in (name, name + '_p0', name + '_p1'):
+        p = f'{W}/out/{d}/{f}'
+        if os.path.exists(p):
+            return p
+    return None
 
 # the same line's length across voices of a language (2d's and this run's passing takes)
 durs = collections.defaultdict(list)
@@ -56,7 +67,10 @@ for name, R in (('res_nat', RN), ('res_ages_en', RE), ('res_calls_en', RC), ('re
         if why:
             bad.append(dict(id=jid, voice=v, line=r.get('line'), why=why))
         elif v in AGE:
-            per_voice[v]['ok'] += 1; per_voice[v]['files'].append(f"{W}/out/{name}/{r['final']}")
+            per_voice[v]['ok'] += 1
+            p = take(name, r['final'])
+            if p:
+                per_voice[v]['files'].append(p)
 bad_ids = {b['id'] for b in bad}
 voices = {}
 for n, a in AGE.items():
