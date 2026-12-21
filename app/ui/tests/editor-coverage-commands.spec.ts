@@ -40,7 +40,7 @@ for (const c of CASES) {
     const m = await testMap(page);
     const ctx = c.setup ? await c.setup(page, m) : undefined;
     if (c.hidden) await palette(page, c.label);
-    else await menu(page, c.menu, c.label);
+    else await menu(page, c.menu, c.menuLabel ?? c.label);
     await c.check(page, m, ctx);
     if (c.undo) {
       await expect.poll(() => st(page, (s) => !!s.doc.undo)).toBe(true);

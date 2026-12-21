@@ -43,7 +43,8 @@ export const EXTRAS_CASES: Case[] = [
   { id: "view.animate", menu: "View", label: "Animate textures on/off", ...flips("animate") },
   { id: "view.toggled", menu: "View", label: "Show toggled textures (+A) on/off", ...flips("toggled") },
   { id: "map.portals", menu: "Map", label: "Show or hide portals", ...flips("portals") },
-  { id: "map.clearPortals", menu: "Map", label: "Forget the portals", setup: async (p) => {
+  // (U-026: once loaded, the item names the file it forgets)
+  { id: "map.clearPortals", menu: "Map", label: "Forget the portals", menuLabel: "Forget the portals (cov.prt)", setup: async (p) => {
     const dir = join(tmpdir(), `ls-cov-prt-${process.pid}`);
     mkdirSync(dir, { recursive: true });
     const f = join(dir, "cov.prt");

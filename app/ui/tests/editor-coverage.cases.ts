@@ -15,6 +15,8 @@ export type Case = {
   id: string;
   menu: "File" | "Edit" | "View" | "Select" | "Map" | "Tools" | "Help";
   label: string;
+  /** the label the menu shows once the case's setup ran, when it says more than the command's own (U-026: "Forget the portals (cov.prt)") */
+  menuLabel?: string;
   /** palette and keys only (not in the menu bar) */
   hidden?: boolean;
   setup?: (p: Page, m: TestMap) => Promise<Ctx>;
