@@ -188,6 +188,10 @@ Gates + Practice + final-vs-r13c pair running (ETA 06:45 / 07:10). Coordinator t
 (r63d's 19 gone); WebKit 65/3/1: NEW classes-studio:432 (rg-view stays "playing"), classes-studio:477 (status stays "Press play"),
 editor-insights:253 (access-control pageerror on editor/state?wait long poll). r63d's 4 WebKit reds fixed. Asked the coordinator for an agent
 (real-bug check first). r64 ALL steps done; report sent.
+## tactics5 interim (~06:00): branch tactics5-120 12ae42735 + 3063624ef (net: de_train.lsp only). train T candidate passes on r13c (gun book =
+5 "Demo:" plays; plain vs book 64.4 vs 65.8 over 478/479 r). mirage CT + contra CT keep the fallback: a null CT plan is already 15.7/10.9 worse
+than plain -> cost is the brain's CT plan mode, not the books (suggested brain look; coordinator told). Final-brain proof (480 r/arm, ~75 min)
+on r14-i once its gates are green, rerun if r15 becomes final. Merge only after the proof on the final brain.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
