@@ -29,11 +29,19 @@ async function open(page: Page, studio: "weapons" | "classes") {
   await fakeStudios(page, { weapons: weaponStatus(), classes: classStatus() });
   await fakeModels(page);
   await page.goto(`/tools-dev.html?open=${studio}`);
-  await expect(page.locator("[role=option], .cl-switch").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
+  // (in a window 1180 wide or less each studio's list is behind the item's own button: .ws-switch, .cl-switch)
+  await expect(page.locator("[role=option], .cl-switch, .ws-switch").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".rg-view canvas")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".rg-wait")).toHaveCount(0);
 }
 const made = (page: Page) => page.evaluate(() => window.made);
+/** Another weapon: from the list, or (a smaller window) from the sheet the weapon's own button opens. */
+async function pickWeapon(page: Page, i: number) {
+  // (the weapons' own list: the Model tab's selects have options too)
+  const list = page.getByRole("listbox", { name: "Weapons", exact: true });
+  if (!(await list.isVisible())) await page.locator(".ws-switch[aria-haspopup=dialog]").click();
+  await list.getByRole("option").nth(i).click();
+}
 const lose = (page: Page, sel: string) => page.evaluate((s) => document.querySelector<HTMLCanvasElement>(s)!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(), sel);
 const loseAndRestore = (page: Page, sel: string) =>
   page.evaluate(async (s) => {
@@ -82,9 +90,9 @@ test("the model view: another weapon doesn't start a reload loop, and the angle 
   expect(apart(first, turned)).toBeGreaterThan(0.1);
   const n = await made(page);
   // another weapon and back, animations, an edit: the same view
-  await page.getByRole("option").nth(1).click();
+  await pickWeapon(page, 1);
   await page.waitForTimeout(800);
-  await page.getByRole("option").nth(0).click();
+  await pickWeapon(page, 0);
   for (const m of ["Reload", "Draw", "Idle"]) await page.locator(".cs-moves").getByRole("button", { name: m, exact: true }).click();
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Renamed");
   await page.waitForTimeout(4000);
