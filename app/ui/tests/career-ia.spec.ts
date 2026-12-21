@@ -117,8 +117,9 @@ test("F-27: a new season's first Home says what changed, once", async ({ page })
   await card.getByRole("button", { name: "Got it" }).click();
   await expect(card).toHaveCount(0);
   // (every clan's crest picture written before the reload, crestFiles.ts: WebKit reports a request
-  // answered while the page reloads as a page error, even one the page catches)
-  await expect.poll(() => posts.filter(([p]) => p.endsWith("/crest")).length).toBe(1 + v.career.others.length);
+  // answered while the page reloads as a page error, even one the page catches; drawing 16 of them
+  // took over 5 s on a busy test machine, so this waits up to 30)
+  await expect.poll(() => posts.filter(([p]) => p.endsWith("/crest")).length, { timeout: 30_000 }).toBe(1 + v.career.others.length);
   await page.reload();
   await page.locator(".career").first().waitFor();
   await expect(page.locator("[data-new-season]")).toHaveCount(0);
