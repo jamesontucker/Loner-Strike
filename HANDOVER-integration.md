@@ -347,6 +347,10 @@ editor-content :41/:83 WebKit: Playwright WebKit (Windows) drops the app's own d
 mirage plain 55.5/43.3, null fin4 42.0, null ct1 39.2/40.0, book t5md 36.7. Null CT plan within plain's spread -> no plan-mode brain bug left;
 ct1 no gain -> NOT included (ls-120r15ct side branch); mirage/contra CT stay on the fallback (book content). Method flag: identical arms differ up to
 21 pts at 120 r -> pool 4+ lanes, report per-lane, investigate outliers (tactics5 told). r15 = fin4 rebased onto r14's ZE head.
+## LANE NOISE explained (tactics5, 72 arms): no harness cause; rounds streak within 15-round halves (after 3 T wins next T 71.5%, after 0 45.5%) ->
+120-round arm SD ~6.6 not 4.5; binomial SEs understate ~1.5x. RULE for every win-rate A/B: pool 4+ lanes, report per lane, SE over halves
+(S:\ls-agents\tactics5\clusterab.py t|ct plainDirs bookDirs). train T still passes (book +2.1, SE 4.7). r14 switch decisions stand (own measures /
+AWP deaths). r15 bot_ls_plan_rotate default flip (mirage 51.7 vs 39.2, contra 37.5 vs 33.6 at 120 r) is weak under half SEs -> proposed recheck.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
