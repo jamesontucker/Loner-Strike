@@ -46,6 +46,9 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## INSTALLS ON HOLD (owner via coordinator, 2026-12-20 ~22:3x): "I don't want to install on my PC until everything is done". Do NOT install r64
+(or anything) on the owner's PC, even with all gates and the bench green: finish the gates + bench, report, wait for the coordinator's explicit go.
+The standing install pre-authorization is suspended until then.
 ## install-r64 INSTALL GATE (coordinator, owner's ask): tracks A + B green AND winfix's r64 bench pass reported green (1.1.0 -> r64 -> Update all,
 Quick play with mode groups, New career with the new names/crests, Career night 1, auto radar, uninstall 0 extra / 0 missing). A real bench
 bug: hold, tell the coordinator. Bench still running when the gates end: wait; ask the coordinator if it's over ~1 h behind.
