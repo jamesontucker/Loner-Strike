@@ -6,9 +6,9 @@
 # Whisper like the natives' lines.
 # Out: jobs_pack_ages_en.json (evalsay.py jobs_pack_ages_en.json res_pack_ages_en.json).
 import os, sys, json, subprocess
-W = os.environ.get('W', 'S:/ls-agents/voicelangs2')
-PACK = os.environ.get('PACK', 'C:/Users/Jameson/AppData/Local/gg.lonerstrike.app/data/bot-voices/pack-2d/gm_botvoice')
-EXE = W + '/ls-tts-vk-final.exe'
+W = os.environ.get('VR_W', os.environ.get('W', 'S:/ls-agents/voiceremake'))
+PACK = os.environ.get('PACK', W + '/pack2d/gm_botvoice')   # (pack 2d's lines.ini, unpacked from its zip)
+EXE = 'S:/ls-agents/voicelangs2/ls-tts-vk-final.exe'   # (pack 2d's ls-tts: speech.rs unchanged since)
 C = json.load(open(W + '/cast_ages.json', encoding='utf-8'))
 
 def spoken(text):
@@ -29,6 +29,6 @@ voices = [v['name'] for v in C['langs']['en']['voices'] if os.path.exists(f"{W}/
 ACCEPT = {'gg': ['gg', 'g g', 'gee gee', 'GG'], 'ok': ['ok', 'okay', 'OK'], 'okay': ['ok', 'okay', 'OK'], 'lol': ['lol', 'lul', 'LOL'], 'nt': ['nt', 'n t', 'NT']}
 jobs = [dict(id=f'{v}__{i}', set='pack', lang='en', code='en', whisper='en', voice=v, line=i, text=t, expect=t,
              accept=ACCEPT.get(i, []), english_ok=True) for v in voices for i, t in lines]
-json.dump(dict(exe=EXE, voices=W + '/voices-after', port=51995, lsv_dir=W + '/packlines', jobs=jobs),
+json.dump(dict(exe=EXE, voices=W + '/voices-after', port=51997, lsv_dir=W + '/packlines', jobs=jobs),
           open(W + '/jobs_pack_ages_en.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(lines), 'English lines x', len(voices), 'voices =', len(jobs), 'jobs')

@@ -4,12 +4,12 @@
 #      references were too lively without it); kept only when whole, calm and at a plausible pitch (ref_check).
 #   2. Base fingerprint (x-vector) of the reference, a bake (Base says a calm line from it), the bake's
 #      fingerprint = voice.spk (and voice.txt: its pitch). Portuguese men get the looser pitch-swing limit.
-# State: design.json (resumable). Stop: create S:/ls-agents/voicelangs2/STOP.
+# State: design.json (resumable). Stop: create <W>/STOP.
 # The 2.0 age groups (castspec_ages.py): CAST=cast_ages.json STATE=design_ages.json python design.py. Each voice there
 # brings its own check limits ("limits": pitch window, pitch sd, slew; "even": False for the breaking voices, which
 # never get "Even, steady intonation."), English among the languages (not a native cast).
 import os, sys, json, copy, time, glob
-sys.path.insert(0, 'F:/ls-tts'); sys.path.insert(0, 'S:/ls-agents/voicelangs2')
+sys.path.insert(0, 'F:/ls-tts'); sys.path.insert(0, os.environ.get('VR_W', 'S:/ls-agents/voiceremake'))
 from vlc2 import *
 import vlc2
 low()
@@ -17,7 +17,9 @@ import torch, soundfile as sf, goofy
 # (the card's memory is shared with the installed app's ls-tts and the desktop (WDDM pages idle ones out). The model and
 # its batch stay under this, Whisper runs on the processor, and a call that would go past it is split)
 vlc2.WHISPER_DEV = 'cpu'
-torch.cuda.set_per_process_memory_fraction(0.6, 0)
+# (VR_FRAC / VR_CHUNK: a card that's mostly taken by other programs (the installed app's helpers, a browser) pages a
+# model that doesn't fit into system memory and crawls; a smaller share and smaller chunks keep it all on the card)
+torch.cuda.set_per_process_memory_fraction(float(os.environ.get('VR_FRAC', '0.6')), 0)
 C = json.load(open(W + '/' + os.environ.get('CAST', 'cast.json'), encoding='utf-8')); R = W + '/refs'; V = W + '/voices'
 os.makedirs(R, exist_ok=True); os.makedirs(V, exist_ok=True)
 STATE = W + '/' + os.environ.get('STATE', 'design.json'); st = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
@@ -33,7 +35,7 @@ for code, Lg in C['langs'].items():
 import gc
 from concurrent.futures import ThreadPoolExecutor
 POOL = ThreadPoolExecutor(3)   # the checks (Whisper and pitch on the processor) run while the card makes the next batch
-CHUNK = {'design': 5, 'bake': 5}
+CHUNK = {'design': int(os.environ.get('VR_CHUNK', '5')), 'bake': int(os.environ.get('VR_CHUNK', '5'))}
 
 def chunked(kind, call, n):
     """call(a, b) for the items a..b in chunks that fit the card (a chunk that runs out of its memory: one smaller,

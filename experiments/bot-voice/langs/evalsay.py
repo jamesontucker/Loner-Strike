@@ -11,6 +11,8 @@
 # <lsv_dir>/<voice>/<line>.lsv (the pack's made-ahead lines); a line no take of passes gets none.
 import os, sys, json, time, socket, subprocess, base64, shutil, io
 sys.path.insert(0, 'S:/ls-agents/voicelangs2'); sys.path.insert(0, 'S:/ls-agents/voicelangs')
+if os.environ.get('VR_W'):   # (the 2.0 remake's folder: its vlc2 first)
+    sys.path.insert(0, os.environ['VR_W'])
 from vlc2 import *
 import lsvogg
 low()
@@ -74,7 +76,8 @@ try:
         if stop_asked():
             log('STOP'); break
         n += 1
-        if n % 25 == 0 and (game() or foreign_lock() or integration_gpu()):
+        # (every 8 lines, ~10-30 s: someone asking for the card (F:/gpu-want) gets it within a minute)
+        if n % 8 == 0 and (game() or foreign_lock() or integration_gpu() or gpu_wanted()):
             if J.get('worker'):
                 while game() or integration_gpu() or foreign_lock():
                     time.sleep(30)
