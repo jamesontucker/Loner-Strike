@@ -6,10 +6,14 @@ friend joining. No game, no window, no Steam: it never draws or moves, it only s
 sends client commands.
 
   standin.py <port> <name> [--cmds FILE] [--script "0.5:jointeam 1;0.6:joinclass 5;40:say /ready"]
-             [--secs N] [--host 127.0.0.1] [--bind 127.0.0.2] [--password PW]
+             [--secs N] [--host 127.0.0.1] [--bind 127.0.0.2] [--password PW] [--hear "Running |No plan like"]
 
 --bind: send from that address (a co-op friend on the same computer: gm_scrim takes only 127.0.0.1
 for the host). --password: the server's join password (a co-op night has one).
+
+--hear: words to watch for in what the server sends this person (a plugin's chat print, others' chat):
+each text with one of them ('|' between them) is logged once as "heard: <text>", as the person's screen
+would show it. A test reads them: gm_tactics' "Running <plan>." for a plan call, a bot caller's answer.
 
 --script: "<seconds after spawn>:<client command>;..." sent in order. --cmds FILE: every new line
 written to FILE later is sent as a client command too (a test runner drives it). Prints one line
@@ -22,6 +26,7 @@ a failed Steam validation is let in when sv_lan is on). Never point it at a publ
 import argparse
 import bz2
 import os
+import re
 import socket
 import struct
 import sys
@@ -239,6 +244,8 @@ class Client:
                 self.new_at = time.time()
         if getattr(self, "voice_dir", None):
             self.voice(body)
+        if getattr(self, "hear_words", None):
+            self.hear(body)
         pos = 0
         if w1 & (1 << 30):
             hdr = []
@@ -254,6 +261,16 @@ class Client:
                 if stream == 0:
                     self.frag(fid, rest[off:off + ln])
         return 'packet'
+
+    def hear(self, body):
+        # a text message in what came (TextMsg / SayText carry their text as plain bytes, ended by a 0): each
+        # printable run with one of the words, once (a reliable message sent again isn't heard twice)
+        now = time.time()
+        for run in re.findall(rb'[\x20-\x7e]{4,}', body):
+            t = run.decode('latin-1').strip()
+            if any(w in t for w in self.hear_words) and now - self.heard.get(t, 0.0) > 3.0:
+                self.heard[t] = now
+                say('heard:', t)
 
     def voice(self, body):
         # bot voices the server sends this client (svc_voicedata 53: byte sender slot, short length, the packet;
@@ -326,10 +343,13 @@ def main():
     ap.add_argument('--secs', type=float, default=3600)
     ap.add_argument('--bind', default='', help='the address to send from (127.0.0.2: a co-op friend)')
     ap.add_argument('--password', default='', help="the server's join password (a co-op night's)")
+    ap.add_argument('--hear', default='', help="words ('|' between) to log when the server shows them to this person: heard: <text>")
     ap.add_argument('--voice-dir', default='', help='keep the bot voice the server sends this client: a log line per clip and the clip as .lsv here')
     a = ap.parse_args()
     c = Client(a.host, a.port, a.name, a.bind, a.password)
     c.vrun = None
+    c.hear_words = [w for w in a.hear.split('|') if w]
+    c.heard = {}
     if a.voice_dir:
         os.makedirs(a.voice_dir, exist_ok=True)
         c.voice_dir = a.voice_dir
