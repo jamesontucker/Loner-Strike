@@ -414,6 +414,9 @@ canvas > 90 s once; rerun 10/10) -> watch tools.spec:124 in the final pin's full
 ~/zechase/srv{,2,3} had liblist.gam (+ server.cfg, mapcycle.txt, motd.txt...) hardlinked to the bench's Steam game; the uninstall test's Remove
 everything restored Steam's liblist in place -> those servers lost Metamod. Linux agent gave each its own liblist.gam (metamod.so); shared cfg files
 untouched. Coordinator told (pass to the jurassic agent). Release waits for the green smoke.
+## tactics5 wave-T1 on f5b: train T PROVEN (plain lanes 61.7/67.2/58.3/48.3 = 58.7%, book 66.7/71.7/66.4/57.5 = 65.6%, 479 r each, book +6.9 SE 5.0;
+without the 48.3 lane +3.1). mirage CT holds-to-0:35 FAILS (book 8.2 worse, SE 4.3) -> fallback. tactics5-120 980d3a8a7 MERGED -> 36ecdbd42
+(de_train.lsp -31 lines, de_train T PROVEN in era.rs + playbook.rs with f5b numbers). wave-C2 contra CT on f5b running (~75 min); a pass = one more commit.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
