@@ -79,7 +79,7 @@ async function shotOpen(page: Page, select: Locator, name: string) {
   await shot(page, name);
   await page.evaluate(() => document.querySelectorAll(".shot-open-list").forEach((e) => e.remove()));
 }
-/** a select's group headings, in order */
+/** a select's group headings, in order (polled: a select can show before its modes are in) */
 const optgroups = (select: Locator) => select.locator("optgroup").evaluateAll((l) => l.map((g) => (g as HTMLOptGroupElement).label));
 const groupOfOption = (select: Locator, value: string) => select.locator(`option[value="${value}"]`).evaluate((o) => (o.parentElement as HTMLOptGroupElement).label ?? "");
 const headings = (scope: Locator) => scope.locator(".modes-group > .modes-head").allTextContents();
@@ -158,7 +158,7 @@ test("Rules' Settings for, its i, and the mode vote list", async ({ page }) => {
   const { errors } = await app(page, "match", { idle: true, own: answers(true).own });
   const select = page.locator(".mode-pick select");
   await expect(select).toBeVisible();
-  expect(await optgroups(select)).toEqual(ORDER);
+  await expect.poll(() => optgroups(select)).toEqual(ORDER);
   expect(await groupOfOption(select, "lava")).toBe("Party");
   expect(await groupOfOption(select, "jet")).toBe("More modes");
   // a closed select, normal size
@@ -179,7 +179,7 @@ test("a server's Start in, and its i", async ({ page }) => {
   await openPage(page, "servers@s2:overview");
   const select = page.locator(".start-mode select");
   await expect(select).toBeVisible({ timeout: 15_000 });
-  expect(await optgroups(select)).toEqual(ORDER);
+  await expect.poll(() => optgroups(select)).toEqual(ORDER);
   await expect(select).toHaveValue("zombie");
   expect((await select.boundingBox())!.height).toBeLessThan(60);
   await select.scrollIntoViewIfNeeded();
@@ -195,12 +195,12 @@ test("Rotation & extras: Which rotation and When it empties", async ({ page }) =
   const { errors } = await app(page, "extras", { own: answers().own });
   const rot = page.getByRole("combobox", { name: "Which rotation" });
   await expect(rot).toBeVisible({ timeout: 15_000 });
-  expect(await optgroups(rot)).toEqual(ORDER);
+  await expect.poll(() => optgroups(rot)).toEqual(ORDER);
   await shotOpen(page, rot, "15-which-rotation-open");
   await page.locator(".extras-nav").getByText("When it empties", { exact: true }).first().click();
   const empty = page.getByRole("combobox", { name: "Mode to go back to" });
   await expect(empty).toBeVisible();
-  expect(await optgroups(empty)).toEqual(ORDER);
+  await expect.poll(() => optgroups(empty)).toEqual(ORDER);
   expect((await empty.boundingBox())!.height).toBeLessThan(60);
   await shot(page, "16-when-it-empties-closed");
   await shotOpen(page, empty, "17-when-it-empties-open");

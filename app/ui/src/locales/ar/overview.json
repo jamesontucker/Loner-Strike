@@ -91,6 +91,8 @@
   "turnAuto": "تلقائي",
   "turnNorth": "الشمال للأعلى",
   "turnSideways": "جانبي",
+  "wayNorth": "الشمال للأعلى",
+  "waySideways": "جانبي",
   "writesFiles": "{{game}}/overviews/{{map}}.txt و.{{format}}",
   "wayAuto": "{{way}} (تلقائي)",
   "writes": "يكتب: {{what}}",

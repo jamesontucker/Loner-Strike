@@ -227,6 +227,8 @@ test("QA4-B F6.1, F6.7: Mode settings shows the mode on a Timeline tab; an overs
   await expect(modeBtn).toHaveAttribute("aria-pressed", "false");
   await modeBtn.click();
   await expect(page.getByRole("heading", { name: "This mode" })).toBeVisible();
+  // (under 1200 px the button is in More, which closes when one of its items is picked)
+  await more(page);
   await expect(modeBtn).toHaveAttribute("aria-pressed", "true");
   // the curve's highest point is inside the lane (it overshoots well past 100)
   const ys = await page.locator(".st-tl-lane polyline").first().evaluate((el) => (el.getAttribute("points") ?? "").split(" ").map((p) => Number(p.split(",")[1])));

@@ -91,6 +91,8 @@
   "turnAuto": "Automatiškai",
   "turnNorth": "Šiaurė viršuje",
   "turnSideways": "Pasukta šonu",
+  "wayNorth": "Šiaurė viršuje",
+  "waySideways": "Pasukta šonu",
   "writesFiles": "{{game}}/overviews/{{map}}.txt ir .{{format}}",
   "wayAuto": "{{way}} (automatiškai)",
   "writes": "Įrašo: {{what}}",

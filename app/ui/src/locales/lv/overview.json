@@ -91,6 +91,8 @@
   "turnAuto": "Auto",
   "turnNorth": "Ziemeļi augšā",
   "turnSideways": "Sāniski",
+  "wayNorth": "Ziemeļi augšā",
+  "waySideways": "Sāniski",
   "writesFiles": "{{game}}/overviews/{{map}}.txt un .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Raksta: {{what}}",

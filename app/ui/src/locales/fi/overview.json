@@ -91,6 +91,8 @@
   "turnAuto": "Automaattinen",
   "turnNorth": "Pohjoinen ylös",
   "turnSideways": "Sivuttain",
+  "wayNorth": "Pohjoinen ylös",
+  "waySideways": "Sivuttain",
   "writesFiles": "{{game}}/overviews/{{map}}.txt ja .{{format}}",
   "wayAuto": "{{way}} (automaattinen)",
   "writes": "Kirjoittaa: {{what}}",

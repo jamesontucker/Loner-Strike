@@ -92,7 +92,9 @@ test("casts: an Entity dropped on a Creature pin offers Insert As Creature", asy
     nodes: [
       { id: "rs", type: "event.round_started", pos: { x: 0, y: 0 }, params: {} },
       { id: "pe", type: "flow.pick_entity", pos: { x: 0, y: 160 }, params: { by: "class", name: "info_player_start" } },
-      { id: "set", type: "var.set", pos: { x: 260, y: 160 }, params: { var: "boss" } },
+      // (clear of Pick Entity's right edge: its settings make it wider than 260, and a node on top of
+      // its Entity pin takes the press)
+      { id: "set", type: "var.set", pos: { x: 420, y: 160 }, params: { var: "boss" } },
     ],
     edges: [{ id: "w1", from: { node: "rs", pin: "then" }, to: { node: "pe", pin: "exec" } }],
   }));

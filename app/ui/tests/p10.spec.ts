@@ -209,7 +209,8 @@ test("spray: lettering fonts from this computer (picker, search, drawn with the 
   const options = list.getByRole("option");
   await expect.poll(() => options.count(), { timeout: 20_000 }).toBeGreaterThan(20);
   // search, keys: pick the first installed match with Enter
-  const fam = process.platform === "win32" ? "Arial" : "Menlo";
+  // (a family no built-in's name contains: "Arial" also finds the built-in Arial Black)
+  const fam = process.platform === "win32" ? "Segoe UI" : "Menlo";
   await page.getByRole("combobox", { name: "Search fonts" }).fill(fam);
   await expect(groups).toHaveCount(1);
   await expect(options.first()).toHaveCSS("font-family", new RegExp(fam));

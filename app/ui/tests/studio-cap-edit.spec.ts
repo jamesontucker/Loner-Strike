@@ -202,9 +202,11 @@ for (const n of [400, 952, 2000]) {
 
     // 4. connect a wire: an exec output to an empty exec input, both in view
     const pair = await page.evaluate(() => {
+      // (on the canvas, not under the side panels around it: a drop on the My mode list is no wire)
+      const pane = document.querySelector(".react-flow__pane")!.getBoundingClientRect();
       const vis = (el: Element) => {
         const r = el.getBoundingClientRect();
-        return r.width > 0 && r.y > 120 && r.y < innerHeight - 60 && r.x > 320 && r.x < innerWidth - 360 ? r : null;
+        return r.width > 0 && r.y > pane.y + 50 && r.y < pane.bottom - 50 && r.x > pane.x + 50 && r.x < pane.right - 50 ? r : null;
       };
       const src = [...document.querySelectorAll(".react-flow__handle.source")].map((e) => [e, vis(e)] as const).find(([, r]) => r);
       if (!src) return null;
@@ -228,7 +230,12 @@ for (const n of [400, 952, 2000]) {
     out.selectAllMs = await until(page, t0, () => expect(page.locator(".react-flow__node.selected").first()).toBeAttached());
     const anyId = await inView("");
     const head = (await page.locator(`.react-flow__node[data-id="${anyId}"] .st-node-title`).first().boundingBox())!;
-    out.moveAll = await frames(page, () => drag(page, { x: head.x + 20, y: head.y + head.height / 2 }, { x: -120, y: -60 }));
+    // (ending well inside the canvas: a node in view can sit 30 px from its top, and a drag past an
+    // edge pans the view under it for as long as the mouse stays there, the whole graph out of view)
+    const from = { x: head.x + 20, y: head.y + head.height / 2 };
+    const now = (await pane.boundingBox())!;
+    const to = { x: Math.min(Math.max(from.x - 120, now.x + 80), now.x + now.width - 80), y: Math.min(Math.max(from.y - 60, now.y + 80), now.y + now.height - 80) };
+    out.moveAll = await frames(page, () => drag(page, from, { x: to.x - from.x, y: to.y - from.y }));
     t0 = Date.now();
     await page.keyboard.press("ControlOrMeta+z");
     out.undoMoveAllMs = await until(page, t0, () => page.waitForTimeout(0));

@@ -91,6 +91,8 @@
   "turnAuto": "אוטומטי",
   "turnNorth": "צפון למעלה",
   "turnSideways": "לרוחב",
+  "wayNorth": "צפון למעלה",
+  "waySideways": "לרוחב",
   "writesFiles": "קבצים: {{game}}/overviews/{{map}}.txt ו־.{{format}}",
   "wayAuto": "{{way}} (אוטומטי)",
   "writes": "כותב: {{what}}",

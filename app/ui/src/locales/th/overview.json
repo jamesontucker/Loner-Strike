@@ -91,6 +91,8 @@
   "turnAuto": "อัตโนมัติ",
   "turnNorth": "เหนืออยู่บน",
   "turnSideways": "แนวนอน",
+  "wayNorth": "เหนืออยู่บน",
+  "waySideways": "แนวนอน",
   "writesFiles": "{{game}}/overviews/{{map}}.txt และ .{{format}}",
   "wayAuto": "{{way}} (อัตโนมัติ)",
   "writes": "เขียน {{what}}",

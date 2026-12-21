@@ -44,6 +44,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, sym
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { FIXTURE_SPECS, writeGameFixtures } from "../app/ui/tests/game-fixtures.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -180,39 +181,16 @@ function cloneGame() {
   // an APFS clone: the whole game, sharing its blocks until something writes
   execFileSync("cp", ["-c", "-R", GAME, GAME_CLONE]);
 }
-/** What some specs expect of their game, written into the clone (never the real game):
- *  creature-picker.spec.ts wants your own type my_runner (creature-send.spec.ts qa_crawler), jo.ghoul installed by a package
- *  (skin-studio-links.spec.ts a custom weapon, [pink_rifle])
- *  (mode-77) and Last Stand's waves using my_runner. */
+/** What some specs expect of their game, written into the clone (never the real game): see
+ *  app/ui/tests/game-fixtures.mjs (tests/fixtures.config.ts writes the same). */
 function specFixtures() {
   if (DRY) return;
-  const gm = join(GAME_CLONE, "cstrike/addons/amxmodx/configs/gamemodes");
-  mkdirSync(gm, { recursive: true });
-  const ini = join(gm, "creatures.ini");
-  const had = existsSync(ini) ? readFileSync(ini, "latin1") : "; creatures.ini\n";
-  if (!/^\[my_runner\]/m.test(had)) {
-    // yours first, then the installed block at the end (as the app keeps them)
-    const block = "; >>> from mode-77\n; types: jo.ghoul\n[jo.ghoul]\nbase = zombie\nname = Ghoul\nhp = 333\n; <<< end mode-77\n";
-    const at = had.indexOf("; >>> from ");
-    // (creature-send.spec.ts wants qa_crawler, a type of the player's own, too)
-    const mine = "[my_runner]\nbase = runner\nname = My runner\nhp = 70\n[qa_crawler]\nbase = zombie\nname = QA crawler\nhp = 50\n";
-    const text = at < 0 ? `${had.trimEnd()}\n${mine}${block}` : `${had.slice(0, at)}${mine}${had.slice(at)}${block}`;
-    writeFileSync(ini, text, "latin1");
-  }
-  // (skin-studio-links.spec.ts: a custom weapon in the game's weapons.ini, [pink_rifle] on the AK-47)
-  const weapons = join(gm, "weapons.ini");
-  const wi = existsSync(weapons) ? readFileSync(weapons, "latin1") : "";
-  if (!/^\[pink_rifle\]/m.test(wi)) writeFileSync(weapons, `${wi.trimEnd()}\n[pink_rifle]\nname = Pink Rifle\nbase = ak47\nclass = rifle\n`.trimStart(), "latin1");
-  const waves = join(gm, "waves.ini");
-  const w = existsSync(waves) ? readFileSync(waves, "latin1") : "; waves.ini\n";
-  if (!/my_runner/.test(w)) {
-    const text = /^\[laststand\]/m.test(w) ? w.replace(/^\[laststand\]\s*\n/m, (m) => `${m}wave 1+ = my_runner 2\n`) : `${w.trimEnd()}\n[laststand]\nwave 1+ = my_runner 2 zombie 3\n`;
-    writeFileSync(waves, text, "latin1");
-  }
+  writeGameFixtures(GAME_CLONE);
 }
 // Specs that need their own game state, run after the rest with it written into the clone (it
-// would change what other specs see: creatures-qa4 wants Last Stand's own lineup, no waves.ini)
-const FIXTURE_SPECS = ["creature-picker.spec.ts", "creature-send.spec.ts", "skin-studio-links.spec.ts"];
+// would change what other specs see: creatures-qa4 wants Last Stand's own lineup, no waves.ini).
+// (skins2-trim.spec.ts also wants Career's trim skins in the app folder: not made here, so it fails
+// in this pass unless they are; tests/fixtures.config.ts makes them with LS_DEV_BIN)
 function ui() {
   cloneGame();
   rmSync(APP_DIR, { recursive: true, force: true });

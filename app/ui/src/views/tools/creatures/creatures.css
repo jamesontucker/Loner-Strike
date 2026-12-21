@@ -119,6 +119,11 @@
 .cs-moves { display: flex; flex-wrap: wrap; gap: 4px; }
 .cs-nomodel { padding: 12px; background: var(--bg); border-radius: 2px; }
 .cs-try { display: grid; gap: 8px; justify-items: start; padding-top: 10px; border-top: 1px solid var(--bevel-lo); }
+/* (beside the preview in a 1024 window its column is about 120 px: the note and the button wrap
+   inside it instead of running past the window) */
+.cs-try { min-width: 0; }
+.cs-try > * { max-width: 100%; }
+.cs-try .btn { white-space: normal; text-align: left; }
 
 /* waves */
 .cs-waves { display: grid; gap: 14px; min-width: 0; }

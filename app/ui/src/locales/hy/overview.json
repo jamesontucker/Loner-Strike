@@ -91,6 +91,8 @@
   "turnAuto": "Ավտո",
   "turnNorth": "Հյուսիսը վերևում",
   "turnSideways": "Կողքի վրա",
+  "wayNorth": "Հյուսիսը վերևում",
+  "waySideways": "Կողքի վրա",
   "writesFiles": "{{game}}/overviews/{{map}}.txt և .{{format}}",
   "wayAuto": "{{way}} (Ավտո)",
   "writes": "Գրում է՝ {{what}}",

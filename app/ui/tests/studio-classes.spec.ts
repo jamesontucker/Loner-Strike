@@ -17,6 +17,9 @@ test("the mode's Classes list and the class nodes", async ({ page }, info) => {
   page.on("pageerror", (e) => errors.push(e.message));
   // both side panels shown (a small window starts with Details folded)
   await page.addInitScript(() => localStorage.setItem("ls.studio.panels", JSON.stringify({ left: true, right: true, minimap: false })));
+  // (between both panels at 1024 the graph opens on its first part, readable, and only nodes on
+  // screen are drawn: draw them all, as the other Studio specs do, so Set Class is there to see)
+  await page.addInitScript(() => ((window as unknown as { __studioAll: boolean }).__studioAll = true));
   const graph = {
     schema: "loner-strike/graph", version: 4, mode: { id: "medics", uid: "8b0f5c1e-1d2a-4b3c-9d4e-5f6a7b8c9d0f", name: "Medics", description: "" },
     variables: [], comments: [],

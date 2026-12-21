@@ -91,6 +91,8 @@
   "turnAuto": "Авто",
   "turnNorth": "Хойд зүг дээш",
   "turnSideways": "Хажуу тийш",
+  "wayNorth": "Хойд зүг дээш",
+  "waySideways": "Хажуу тийш",
   "writesFiles": "{{game}}/overviews/{{map}}.txt ба .{{format}}",
   "wayAuto": "{{way}} (Авто)",
   "writes": "Бичих: {{what}}",

@@ -115,6 +115,37 @@ fn is_font_file(p: &Path) -> bool {
     matches!(p.extension().and_then(|e| e.to_str()).map(|e| e.to_ascii_lowercase()).as_deref(), Some("ttf" | "otf" | "ttc"))
 }
 
+/// A font file with only what `face_offsets` and `names` read filled in (the header, each face's
+/// table directory and its `name` table), the rest zeros: a computer with many fonts has a gigabyte
+/// or more of them, and reading them whole took the picker 25 s on one (2.0's full-suite triage).
+fn name_parts(p: &Path, len: usize) -> Option<Vec<u8>> {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut f = std::fs::File::open(p).ok()?;
+    let mut b = vec![0u8; len];
+    let mut fill = |b: &mut Vec<u8>, at: usize, n: usize| -> Option<()> {
+        let end = at.checked_add(n)?.min(b.len());
+        if at >= end {
+            return Some(());
+        }
+        f.seek(SeekFrom::Start(at as u64)).ok()?;
+        f.read_exact(&mut b[at..end]).ok()
+    };
+    fill(&mut b, 0, 12)?;
+    if b.get(0..4) == Some(b"ttcf") {
+        let n = be32(&b, 8).unwrap_or(0).min(64) as usize;
+        fill(&mut b, 12, n * 4)?;
+    }
+    for dir in face_offsets(&b) {
+        fill(&mut b, dir, 12)?;
+        let tables = be16(&b, dir + 4).unwrap_or(0).min(256) as usize;
+        fill(&mut b, dir + 12, tables * 16)?;
+        if let Some((off, n)) = table(&b, dir, b"name") {
+            fill(&mut b, off, n)?;
+        }
+    }
+    Some(b)
+}
+
 /// Every face in the font folders (hidden families, whose names start with "." on macOS, left out).
 pub fn scan() -> Vec<Face> {
     let mut faces = Vec::new();
@@ -134,7 +165,7 @@ pub fn scan() -> Vec<Face> {
                 if meta.len() > 80 << 20 {
                     continue;
                 }
-                let Ok(bytes) = std::fs::read(&p) else { continue };
+                let Some(bytes) = name_parts(&p, meta.len() as usize) else { continue };
                 for (i, dir_at) in face_offsets(&bytes).into_iter().enumerate() {
                     if let Some((family, style)) = names(&bytes, dir_at) {
                         if !family.starts_with('.') {
@@ -288,6 +319,17 @@ mod tests {
         assert_eq!(names(&one, 0), Some(("Test Serif".into(), "Bold".into())));
         let (o, l) = table(&one, 0, b"zzzz").unwrap();
         assert_eq!(&one[o..o + l], b"abcdefg");
+        // the scan reads only those parts of a file: the same names, from a plain font and a collection
+        let dir = std::env::temp_dir().join(format!("ls-fontparts-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (file, bytes, want) in [("a.ttf", &a, vec![("Test Sans", "Regular")]), ("both.ttc", &ttc, vec![("Test Sans", "Regular"), ("Test Serif", "Bold")])] {
+            let path = dir.join(file);
+            std::fs::write(&path, bytes).unwrap();
+            let part = name_parts(&path, bytes.len()).unwrap();
+            let got: Vec<(String, String)> = face_offsets(&part).into_iter().filter_map(|d| names(&part, d)).collect();
+            assert_eq!(got, want.iter().map(|(f, s)| (f.to_string(), s.to_string())).collect::<Vec<_>>(), "{file}");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
         // nonsense is no font
         assert!(face_offsets(b"hello").is_empty());
         assert_eq!(names(&[0, 1, 0, 0, 0, 9], 0), None);

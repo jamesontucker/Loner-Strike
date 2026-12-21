@@ -42,6 +42,9 @@ const unfold = (page: Page) =>
 async function open(page: Page, studio: string) {
   await fakeStudios(page);
   await fakeModels(page);
+  // (Weapon Studio's list is behind the weapon's own button in a window 1180 wide or less
+  // (dfd9a73af): open it wide, where the list is, to pick from; the tests then go through every width)
+  if (studio === "weapons") await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`/tools-dev.html?open=${studio}`);
   await expect(page.locator(studio === "classes" ? ".cl-tabs" : "button.cs-item").first()).toBeVisible({ timeout: 30_000 });
 }

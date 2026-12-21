@@ -91,6 +91,8 @@
   "turnAuto": "Αυτόματα",
   "turnNorth": "Βορράς πάνω",
   "turnSideways": "Πλάγια",
+  "wayNorth": "Βορράς πάνω",
+  "waySideways": "Πλάγια",
   "writesFiles": "{{game}}/overviews/{{map}}.txt και .{{format}}",
   "wayAuto": "{{way}} (Αυτόματα)",
   "writes": "Γράφει: {{what}}",

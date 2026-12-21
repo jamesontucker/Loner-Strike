@@ -91,6 +91,8 @@
   "turnAuto": "자동",
   "turnNorth": "북쪽이 위",
   "turnSideways": "옆으로",
+  "wayNorth": "북쪽이 위",
+  "waySideways": "옆으로",
   "writesFiles": "{{game}}/overviews/{{map}}.txt 및 .{{format}}",
   "wayAuto": "{{way}} (자동)",
   "writes": "저장: {{what}}",

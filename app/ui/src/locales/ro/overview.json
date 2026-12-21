@@ -91,6 +91,8 @@
   "turnAuto": "Auto",
   "turnNorth": "Nordul în sus",
   "turnSideways": "Pe lateral",
+  "wayNorth": "Nordul în sus",
+  "waySideways": "Pe lateral",
   "writesFiles": "{{game}}/overviews/{{map}}.txt și .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Scrie {{what}}",

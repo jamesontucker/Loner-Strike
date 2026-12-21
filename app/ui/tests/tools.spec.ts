@@ -308,7 +308,7 @@ test("map workspaces: radar compare and zoom, callouts paint and undo, doctor ch
 // Plugin Studio (R): Loner-Strike's plugins are read only with a way back, the editor's docs
 // (hover, F12 into the include, the "/" menu, Help & docs). Writes only to My plugins, which
 // lives in the dev server's temp app folder.
-test("Plugin Studio: shipped plugins are read only, docs, go to definition and the / menu", async ({ page }, info) => {
+test("Plugin Studio: shipped plugins are read only, docs, go to definition and the / menu", async ({ page, browserName }, info) => {
   const problems: string[] = [];
   page.on("console", (m) => {
     if (m.type() === "error" && !IGNORED.some((r) => r.test(m.text()))) problems.push(`console: ${m.text()}`);
@@ -337,7 +337,9 @@ test("Plugin Studio: shipped plugins are read only, docs, go to definition and t
 
   // hover docs on a native, with its AMX Mod X page
   // (find it: the editor only draws the lines on screen)
-  await page.keyboard.press("ControlOrMeta+f");
+  // (the code editor takes its keys from the browser's own name: Playwright's WebKit says it's a Mac
+  // on every computer, so there Find is Cmd+F even on Windows)
+  await page.keyboard.press(browserName === "webkit" || process.platform === "darwin" ? "Meta+f" : "Control+f");
   await page.keyboard.type("register_plugin(");
   await page.keyboard.press("Enter");
   await page.keyboard.press("Escape");

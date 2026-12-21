@@ -65,6 +65,25 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
     list.current?.querySelector<HTMLElement>(`[data-i="${at}"]`)?.scrollIntoView({ block: "nearest" });
   }, [at, open]);
 
+  // each installed family is shown in itself once it's near the list's view: setting all of them at
+  // once looked up every face together and froze the page for seconds on a computer with 400
+  // families (WebKit and Chromium both)
+  const [near, setNear] = useState<ReadonlySet<string>>(() => new Set());
+  useEffect(() => {
+    const root = list.current;
+    if (!open || !root || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (seen) => {
+        const add = seen.filter((e) => e.isIntersecting).map((e) => (e.target as HTMLElement).dataset.font ?? "");
+        setNear((had) => (add.some((f) => f && !had.has(f)) ? new Set([...had, ...add.filter(Boolean)]) : had));
+      },
+      { root, rootMargin: "240px 0px" },
+    );
+    root.querySelectorAll<HTMLElement>("[data-font]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [open, items]);
+  const faceOf = (i: Item) => (i.group === "builtin" || near.has(i.value) || typeof IntersectionObserver === "undefined" ? fontCss(i.value) : undefined);
+
   // a click outside closes it; Esc closes only the list (caught before the composer's keys,
   // wherever focus is), and focus goes into the search box
   useEffect(() => {
@@ -151,10 +170,11 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
                   <div
                     id={`${id}-${n}`}
                     data-i={n}
+                    data-font={i.group === "system" ? i.value : undefined}
                     role="option"
                     aria-selected={i.value === value}
                     className={`sc-font-item${n === at ? " at" : ""}`}
-                    style={{ fontFamily: fontCss(i.value) }}
+                    style={{ fontFamily: faceOf(i) }}
                     onPointerMove={() => setAt(n)}
                     onClick={() => pick(i)}
                   >

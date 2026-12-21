@@ -33,6 +33,13 @@ async function open(page: Page, tool: "classes" | "weapons", content: { current:
 //  control checks", a page error; Chromium doesn't. Those are the reload's, not the page's)
 const aborted = (m: string) => / due to access control checks\.?$/.test(m);
 const banner = (page: Page) => page.locator("section.left-out");
+/** A reload once the page's own files are in: one that cuts off a page file still on its way makes
+ *  WebKit report "Importing a module script failed." for the page it left (play-hub.spec.ts too);
+ *  the app loads its pages from inside itself, and lazyPage reloads once if one is ever missing. */
+async function settledReload(page: Page) {
+  await page.waitForLoadState("networkidle");
+  await page.reload();
+}
 const clock = (t: number) => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(t * 1000);
 
 test("Class Studio: which game, the classes' file, no button to the studio it's in", async ({ page }) => {
@@ -49,13 +56,13 @@ test("Class Studio: which game, the classes' file, no button to the studio it's 
   // Dismiss: gone, and still gone after a reload
   await banner(page).getByRole("button", { name: "Dismiss" }).click();
   await expect(banner(page)).toHaveCount(0);
-  await page.reload();
+  await settledReload(page);
   // (the studio back: "+ New class" beside the list, or "+ New" in the header where the window is too narrow for the list)
   await expect(page.getByRole("button", { name: /^\+ New( class)?$/ }).first()).toBeVisible({ timeout: 30_000 });
   await expect(banner(page)).toHaveCount(0);
   // a later game that leaves something out shows again
   content.current = status(now);
-  await page.reload();
+  await settledReload(page);
   await expect(banner(page)).toBeVisible({ timeout: 30_000 });
   expect(errors).toEqual([]);
 });

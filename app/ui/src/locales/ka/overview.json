@@ -91,6 +91,8 @@
   "turnAuto": "ავტო",
   "turnNorth": "ჩრდილოეთი ზემოთ",
   "turnSideways": "გვერდულად",
+  "wayNorth": "ჩრდილოეთი ზემოთ",
+  "waySideways": "გვერდულად",
   "writesFiles": "{{game}}/overviews/{{map}}.txt და .{{format}}",
   "wayAuto": "{{way}} (ავტო)",
   "writes": "ჩაწერს: {{what}}",
