@@ -328,6 +328,10 @@ awp2 A/B on brain-s running (off the final).
 ## COORDINATOR: take the ZE-only hold-fire change (mode check; classic + other modes keep r14's order). Prove ZE = r13 (ZE gates + ZE fuzz + dustwood
 pairs if time), classic unchanged (holdtest 6/6), clean build -> new r14 final. r15 rebases: clean build + ZE gates/fuzz on its own final build
 only (its other gates on brain-r stand). Sniper + callers told.
+## Full-suite Chromium shards 2+3 ended 11:11 (59/60 failed; ~35 own-config/stray each, rest on the triage list). New reds -> triage verdicts (no app
+bugs): career-ia F-27 small = load timing (16 crests drawn one by one; poll 5 s -> 30 s, 61020abc3); editor-coverage-commands Quad small = my 09:18
+suspend (in flight, timed out in setup; 17 "did not run" = its serial followers; rerun queued); studio-overflow :59/:93 small = stale test (Weapon
+Studio list behind .ws-switch <= 1180 px; open at 1440 then sweep). Final fullsuite hash after its runs.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
