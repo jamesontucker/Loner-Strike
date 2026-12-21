@@ -28,7 +28,7 @@ export function HltvLine({ n, view }: { n: Night; view: View }) {
 /** "about 1,000": rounded to a friendly number */
 const roundTo = (v: number) => (v >= 1000 ? Math.round(v / 100) * 100 : v >= 200 ? Math.round(v / 10) * 10 : v);
 
-/** a night's name in a crowd list: "vs Night Shift", "Sunday Frag Cup semifinal" */
+/** a night's name in a crowd list: "vs Rampage Gaming", "Go4Frags Cup semifinal" */
 function crowdName(t: ReturnType<typeof useT>["t"], view: View, n: Night) {
   if (kindOf(n) === "cup") return `${more(n).cupName ?? ""} ${nightKind(t, n).toLowerCase()}`.trim();
   return t("moreLeague.hltv.vs", { clan: clanName(view.career, n.vs) });

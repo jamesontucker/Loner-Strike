@@ -1,4 +1,9 @@
 {
+  "terms": {
+    "worldLan": "World Cyber Gathering",
+    "worldLanOld": "World Finals",
+    "parody": "Teams and players at the World Cyber Gathering are affectionate parodies of the 2000s scene."
+  },
   "title": "Career",
   "moreSite": {
     "title": "Your clan's website",
@@ -293,12 +298,12 @@
   "first": {
     "title": "Career",
     "text": "You run a clan. Its nights are real CS: you and four named bots against another clan's five, on a real map. Between nights the clan talks in the Locker room, and people remember what you said and what happened.",
-    "clan": "You start with Basement Heroes: four regulars, one on the bench, and you.",
-    "nights": "First a scrim against Sauna Rush, then a match night against Night Shift, the league's unbeaten side.",
+    "clan": "You start with Ascension: four regulars, one on the bench, and you.",
+    "nights": "First a scrim against Hiisi, then a match night against Rampage Gaming, the league's unbeaten side.",
     "start": "Start a career",
     "starting": "Starting your career…",
     "started": "Career started.",
-    "premadeTitle": "Basement Heroes",
+    "premadeTitle": "Ascension",
     "ownTitle": "Your own clan",
     "ownText": "Name it, pick a tag, and hold tryouts. You start with nobody but you, $60 and a server password nobody remembers.",
     "name": "Clan name",
@@ -306,7 +311,7 @@
     "tag": "Tag",
     "style": "Tag style",
     "region": "Home country",
-    "regionLine": "You start in the {{league}}, {{region}}'s league. Its best clans play for the World Finals.",
+    "regionLine": "You start in the {{league}}, {{region}}'s league. Its best clans play for the {{worldLan}}.",
     "colors": "Crest colors",
     "color": {
       "0": "Background",
@@ -457,7 +462,7 @@
     "saving": "Saving…",
     "quickDone": "Done. The result is in, from the league report.",
     "tryout": "Tryout night",
-    "lan": "World Finals",
+    "lan": "{{worldLan}}",
     "dryrun": "Dry run",
     "mapGetting": "Getting {{map}}…",
     "mapGettingPct": "Getting {{map}}… {{pct}}%",
@@ -704,7 +709,7 @@
     "ethan": "43, Houston. An accountant. Keeps the clan budget in a spreadsheet nobody asked for.",
     "lawnchair": "20. Best AWP in the league, and they'll tell you about it.",
     "clamp": "21. Swings first, thinks later. Mostly swings.",
-    "kevin": "26. Every clan has a Kevin. Night Shift's is the quiet one.",
+    "kevin": "26. Every clan has a Kevin. Theirs is the quiet one.",
     "radiator": "24. Holds B like it owes them money.",
     "soggy": "17. Nobody knows how they got there. They're always there.",
     "kiuas": "23. Goes in first and says sorry after.",
@@ -723,7 +728,7 @@
       "5": "forgot it",
       "6": "its on the sticky on the forum",
       "7": "the beta didnt need passwords",
-      "8": "Nap has joined",
+      "8": "Sable has joined",
       "9": "sorry im late",
       "10": "practice is tomorrow",
       "11": "then im early",
@@ -1545,7 +1550,7 @@
       "semi": "The semifinal on {{map}}.",
       "final": "The final on {{map}}."
     },
-    "whereLan": "The World Finals, on {{map}}.",
+    "whereLan": "The {{worldLan}}, on {{map}}.",
     "stakes": {
       "unbeaten": "{{clan}} have not lost all season.",
       "winless": "{{clan}} haven't won a match yet.",
@@ -1566,14 +1571,14 @@
     "playoffs": "Playoffs",
     "flyOut": "The champion flies out",
     "titleDecided": "Top four play off",
-    "worldFinals": "World Finals",
+    "worldFinals": "{{worldLan}}",
     "ballroom": "A ballroom in Rotterdam",
     "semi": "Semi",
     "final": "Final",
     "groups": "Groups",
     "grandFinal": "Grand final",
     "cutNote": "Above the dashes goes to the playoffs.",
-    "mapLabel": "World map of the regions, with the way to the World Finals",
+    "mapLabel": "World map of the regions, with the way to the {{worldLan}}",
     "regionsLabel": "Regions",
     "home": "Your region",
     "fromThere": "From here: {{clans}}.",
@@ -1622,11 +1627,11 @@
   },
   "worldView": {
     "title": "Regional cups",
-    "info": "Every region plays a cup of its four best clans late in the season: semifinals, then the final and a third-place game. The winners fly to the World Finals with your region's top two.",
+    "info": "Every region plays a cup of its four best clans late in the season: semifinals, then the final and a third-place game. The winners fly to the {{worldLan}} with your region's top two.",
     "path": {
-      "top": "Two from your region fly to the World Finals: the {{top}} champion and the {{cup}} winner. Win both and the runner-up goes too.",
-      "wildcard": "Lead {{division}} after week {{week}} and you're the {{cup}}'s wild card, against three of the region's best. Reach its final and you fly to the World Finals.",
-      "watch": "Your region's best play the {{cup}}: the {{top}}'s top four on paper. Its two finalists fly to the World Finals. One division under the top, the leader gets a wild card into it."
+      "top": "Two from your region fly to the {{worldLan}}: the {{top}} champion and the {{cup}} winner. Win both and the runner-up goes too.",
+      "wildcard": "Lead {{division}} after week {{week}} and you're the {{cup}}'s wild card, against three of the region's best. Reach its final and you fly to the {{worldLan}}.",
+      "watch": "Your region's best play the {{cup}}: the {{top}}'s top four on paper. Its two finalists fly to the {{worldLan}}. One division under the top, the leader gets a wild card into it."
     },
     "drawnAfter": "The cups are drawn after week {{week}}. Semifinals in week {{semi}}, the finals after.",
     "youreIn": "You're in",
@@ -1652,7 +1657,7 @@
     "cupWon": "{{clan}} won it",
     "cupWonLine": "{{clan}} won the {{cup}}. {{second}} came second.",
     "onServer": "Played by bots on the hidden server",
-    "fieldTitle": "Who flies to the World Finals",
+    "fieldTitle": "Who flies to the {{worldLan}}",
     "fieldSoon": "Set once every regional cup is over (and, in the top division, its final).",
     "field": {
       "champion": "{{top}} champion",
@@ -1672,7 +1677,7 @@
     "lanAway": "Played without you, a group day a league week. Bots play it like the league's matches.",
     "lanStayed": "You stayed home. It's played without you.",
     "lanChampion": "{{clan}} are the world champions.",
-    "historyTitle": "World Finals",
+    "historyTitle": "{{worldLan}}",
     "historyLine": "{{season}} {{year}}: {{clan}} world champions, {{second}} second.",
     "historyCups": "Cups: {{cups}}.",
     "youThere": {
@@ -1699,13 +1704,13 @@
     }
   },
   "news": {
-    "cupDrawn": "The {{cup}} is drawn: {{clans}}. The two finalists fly to the World Finals.",
-    "cupDrawnIn": "You're in the {{cup}}: {{clans}}. Win it and you fly to the World Finals.",
+    "cupDrawn": "The {{cup}} is drawn: {{clans}}. The two finalists fly to the {{worldLan}}.",
+    "cupDrawnIn": "You're in the {{cup}}: {{clans}}. Win it and you fly to the {{worldLan}}.",
     "cupWon": "{{clan}} win the {{cup}}, {{ws}}-{{ls}} over {{l}} in the final.",
     "cupWonForfeit": "{{clan}} win the {{cup}} after {{l}} forfeited the final, {{ws}}-{{ls}}.",
     "cupWonNoShow": "{{clan}} win the {{cup}}: {{l}} never showed up for the final.",
-    "cupAbroad": "{{clan}} win the {{cup}} and fly to the World Finals.",
-    "worldsField": "The World Finals' eight: {{clans}}.",
+    "cupAbroad": "{{clan}} win the {{cup}} and fly to the {{worldLan}}.",
+    "worldsField": "The {{worldLan}} field: {{clans}}.",
     "worldChampion": "{{clan}} are the world champions.",
     "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",
     "rout": "{{w}} ran over {{l}}, {{ws}}-{{ls}}. Somebody check on {{l}}.",
@@ -1743,7 +1748,7 @@
     "locker": "Its Locker room ({{season}}) ›",
     "more": "More from the past",
     "last": "Last season: {{line}}",
-    "lineNone": "Every season you finish, the league's champions before you and the World Finals.",
+    "lineNone": "Every season you finish, the league's champions before you and the {{worldLan}}.",
     "open": "All past seasons ›",
     "links": {
       "scoreboards": { "name": "Scoreboards", "what": "The final scoreboard of every night, as screenshots." },
@@ -2262,8 +2267,8 @@
     "broke": "(the fund couldn't pay)",
     "seasonPrize": "Prize money from the {{name}}",
     "leagueEntry": "Entry fee for the {{name}}",
-    "worldsTrip": "The World Finals: the trip and the entry",
-    "worldsPrize": "World Finals prize money",
+    "worldsTrip": "The {{worldLan}}: the trip and the entry",
+    "worldsPrize": "{{worldLan}} prize money",
     "kept": {
       "server": "The server stays.",
       "vent": "Vent stays."
@@ -2274,20 +2279,20 @@
     }
   },
   "worlds": {
-    "title": "World Finals",
-    "invited": "You made the Invite final: you're invited to the World Finals LAN. Flights and the entry cost ${{cost}} from the fund.",
-    "invitedChampion": "You won the {{top}}: you're one of your region's two at the World Finals LAN.",
-    "invitedCup": "You won the {{cup}}: you're one of your region's two at the World Finals LAN.",
-    "invitedCupRunnerUp": "You reached the {{cup}} final: you're one of your region's two at the World Finals LAN.",
-    "invitedRunnerUp": "You were the {{top}} runner-up, and its champion won the {{cup}} too, so the second ticket is yours: you're going to the World Finals LAN.",
-    "invitedField": "You're in the World Finals field: you're invited to the LAN.",
+    "title": "{{worldLan}}",
+    "invited": "You made the Invite final: you're invited to the {{worldLan}} LAN. Flights and the entry cost ${{cost}} from the fund.",
+    "invitedChampion": "You won the {{top}}: you're one of your region's two at the {{worldLan}} LAN.",
+    "invitedCup": "You won the {{cup}}: you're one of your region's two at the {{worldLan}} LAN.",
+    "invitedCupRunnerUp": "You reached the {{cup}} final: you're one of your region's two at the {{worldLan}} LAN.",
+    "invitedRunnerUp": "You were the {{top}} runner-up, and its champion won the {{cup}} too, so the second ticket is yours: you're going to the {{worldLan}} LAN.",
+    "invitedField": "You're in the {{worldLan}} field: you're invited to the LAN.",
     "invitedCost": "Flights and the entry cost ${{cost}} from the fund.",
     "go": "Go to the LAN (${{cost}})",
     "stay": "Stay home",
     "stayNote": "Stay home and your place goes to the next clan of your region. That can't be undone.",
     "stayNoteInstead": "Stay home and {{clan}} goes in your place. That can't be undone.",
-    "stayAsk": "Stay home? Your place goes to the next clan of your region and the World Finals start without you. You can't change this later.",
-    "stayAskInstead": "Stay home? Your place goes to {{clan}} and the World Finals start without you. You can't change this later.",
+    "stayAsk": "Stay home? Your place goes to the next clan of your region and the LAN starts without you. You can't change this later.",
+    "stayAskInstead": "Stay home? Your place goes to {{clan}} and the LAN starts without you. You can't change this later.",
     "stayOk": "Stay home for good",
     "short": "The fund has ${{fund}} and the trip costs ${{cost}}. Win some money first, or stay home.",
     "note": "Eight clans, two groups of four (each plays the others once), the top two of each to the semifinals, then the final. Semifinals and final are best of three, maps by veto.",
@@ -2311,7 +2316,7 @@
       "semi": "Out in the semifinals. ${{prize}}. {{champion}} won it.",
       "group": "Out in the group stage. The buffet was good. {{champion}} won it."
     },
-    "titleLast": "World Finals: the last big LAN"
+    "titleLast": "{{worldLan}}: the last big LAN"
   },
   "talk": {
     "raw": "{{text}}",
@@ -2406,7 +2411,7 @@
     "now": "{{count}} nights recorded, {{mb}} MB.",
     "keep": "Keep the last (nights)",
     "cap": "At most (MB)",
-    "note": "Finals, semifinals and World Finals games are always kept. Past these, the oldest go first; their results, scoreboards and the coach's notes stay.",
+    "note": "Finals, semifinals and {{worldLan}} games are always kept. Past these, the oldest go first; their results, scoreboards and the coach's notes stay.",
     "save": "Save",
     "saved": "Recording settings saved."
   },
@@ -2705,7 +2710,7 @@
   "people": {
     "title": "Players",
     "note": "How many of the players the world makes are women: candidates, other clans, everyone not written into the story. Clan chat, AI Conversation, the texts and their voices in the game follow it.",
-    "written": "You can change it later in Career settings. The people written into the story keep who they are: Sauna Rush and Night Shift are men, and so are Basement Heroes' players except Celery.",
+    "written": "You can change it later in Career settings. The people written into the story keep who they are: Hiisi and Rampage Gaming are men, and so are Ascension's players except Mara.",
     "fromNow": "Changes only the players made from now on: candidates, other clans and anyone new. Your current teammates and everyone you've already met keep who they are.",
     "saving": "Saving men to women…",
     "slider": "Men to women",
@@ -2719,7 +2724,7 @@
     "later": "Moves the curve from now on: the clans you meet next, how fast they improve, and on Gentle, how high the very best play. What's done stays.",
     "gentle": {
       "name": "Gentle",
-      "text": "Softer clans at the bottom, a slower climb in skill, and the very top softened, World Finals included, so the best stay in reach."
+      "text": "Softer clans at the bottom, a slower climb in skill, and the very top softened, the {{worldLan}} included, so the best stay in reach."
     },
     "normal": {
       "name": "Normal",
@@ -2786,7 +2791,7 @@
     "dryRunText": "Your five walk your plans on the next match's map with nobody shooting back. Learns the plans the most.",
     "addDryRun": "Put on a dry run",
     "spar": "Practice match",
-    "sparText": "12 rounds against Sauna Rush playing a style you pick, on the next match's map.",
+    "sparText": "12 rounds against your sparring clan playing a style you pick, on the next match's map.",
     "styleLabel": "They play like",
     "styles": {
       "rush": "Rushers",
@@ -3466,7 +3471,7 @@
       "why3": "Your clan chats in the Locker room, and they remember what you said.",
       "startFirst": "Start your first career",
       "quick": "Quick start",
-      "quickSub": "recommended settings, Basement Heroes",
+      "quickSub": "recommended settings, Ascension",
       "newWords": "New to the lingo? Words with a dotted line explain themselves: tap <0>scrim</0> or <1>Open</1>.",
       "noneTitle": "No careers yet",
       "noneText": "Each career is its own world: its own clans, players and rivalries. You can run several side by side. Got a career file from another computer? <0>Import it</0>.",
@@ -3489,9 +3494,9 @@
       "title": "New career",
       "sub": "Four short steps. The summary on the side shows what you'll get, and Start works from any step.",
       "world": "The world",
-      "worldText": "A fresh world: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
+      "worldText": "A fresh world: the CXL, its clans, made-up players and their rivalries, and the 2000s scene's pros, lovingly parodied. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
       "worldTextYear": "A world from {{year}}: the {{league}}, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
-      "premadeLeague": "Dial Tone League",
+      "premadeLeague": "CXL – Cyberstrike Amateur League",
       "startYear": "Starts in",
       "springYear": "Spring {{year}}",
       "yearSub": {
@@ -3641,12 +3646,12 @@
           "sub": "a .lsroster file someone made"
         }
       },
-      "takeNote": "The Dial Tone League, North America. Bad ping, good people, and a server password nobody remembers. Pick a clan.",
+      "takeNote": "The CXL, North America. Bad ping, good people, and a server password nobody remembers. Pick a clan.",
       "takeNoteRegion": "The {{league}}, {{region}}. {{note}} Pick a clan.",
       "takeRegion": "The region to take over a clan in",
       "premadeTag": "The story clan",
-      "premadeGoal": "The story clan. Expectations: make the playoffs, and beat Night Shift once.",
-      "premadeText": "Four regulars, one on the bench, and you. First a scrim against Sauna Rush, then a match night against Night Shift.",
+      "premadeGoal": "The story clan. Expectations: make the playoffs, and beat Rampage Gaming once.",
+      "premadeText": "Four regulars, one on the bench, and you. First a scrim against Hiisi, then a match night against Rampage Gaming.",
       "rival": "Rival:",
       "rivalLine": "{{name}}, the league's unbeaten side.",
       "aim": "{{pos}}, aim {{aim}}",
@@ -3737,7 +3742,7 @@
       "server": "<0>Your server</0> (${{cost}} a week): home matches and <1>scrims</1> on your own server, low ping. Without it you play on theirs.",
       "vent": "<0>Vent</0> (${{cost}} a week): without it, calls are typed and teamwork drops a little.",
       "entry": "<0>League entry</0> from Premier up (a season's fee).",
-      "lan": "<0>LAN trips</0>: the World Finals flight and entry (about ${{cost}}). Can't pay, can't go.",
+      "lan": "<0>LAN trips</0>: the {{worldLan}} flight and entry (about ${{cost}}). Can't pay, can't go.",
       "keep": "Keep it",
       "moreFrom": "Where more comes from",
       "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand). Sponsors want results.",
@@ -3780,7 +3785,7 @@
       "fewer": "Fewer",
       "more": "More",
       "finals": "Finals and big matches always kept",
-      "finalsSub": "semifinals, finals, World Finals games",
+      "finalsSub": "semifinals, finals, {{worldLan}} games",
       "cap": "Size cap: <0>{{size}}</0>. The oldest goes first; its result, scoreboard and the coach's notes stay.",
       "capLabel": "Size cap",
       "now": "This career: {{count}} matches recorded, {{size}}.",
@@ -5122,7 +5127,7 @@
   },
   "leagueEditor": {
     "pickTitle": "League",
-    "premade": "The Dial Tone League",
+    "premade": "The CXL",
     "premadeSub": "The pre-made world and its ladder",
     "premadeCustom": "The pre-made world. Make it a league of your own between seasons.",
     "own": "A league of your own",
@@ -5164,7 +5169,7 @@
     "mapsLoading": "Looking for your maps…",
     "mapsNone": "No bomb or hostage maps found.",
     "tiers": "Tiers",
-    "tiersNote": "The top tier first. Win a tier's playoffs to go up, finish last to drop. With your clan in the top tier, its champion and the winner of your region's cup fly to the World Finals; with your clan lower down, the cup's two finalists go.",
+    "tiersNote": "The top tier first. Win a tier's playoffs to go up, finish last to drop. With your clan in the top tier, its champion and the winner of your region's cup fly to the {{worldLan}}; with your clan lower down, the cup's two finalists go.",
     "tierName": "Tier name",
     "clansCount_one": "{{count}} clan",
     "clansCount_other": "{{count}} clans",
@@ -5178,7 +5183,7 @@
     "noTier": "In no tier",
     "noTierNote": "In the world, not in the league",
     "sparring": "Practice partner",
-    "sparringInfo": "The clan you scrim, try players out against and practice with. Without one: Sauna Rush.",
+    "sparringInfo": "The clan you scrim, try players out against and practice with. Without one: Hiisi.",
     "sparringAdd": "Make your own practice partner",
     "sparringName": "Practice Partners",
     "start": "Your clan starts in",
@@ -5352,13 +5357,13 @@
     "matchLine": "a league match: it counts for the table",
     "scrimLine": "a scrim: not in the table, it trains your plans",
     "playoffLine": "a playoff: win and you go on, lose and the season is over",
-    "worldsGo": "You're in the World Finals: go to the LAN (${{cost}} from the fund for the trip and the entry) or stay home. It can't be undone.",
-    "worldsVeto": "Your map veto for the World Finals semifinal is waiting.",
+    "worldsGo": "You're in the {{worldLan}}: go to the LAN (${{cost}} from the fund for the trip and the entry) or stay home. It can't be undone.",
+    "worldsVeto": "Your map veto for the {{worldLan}} semifinal is waiting.",
     "decide": "Decide",
     "veto": "Veto a map",
     "replayOffer": "Relaxed: you can replay the night against {{vs}} until the next one is played.",
     "cupLine": "a cup game: win and you go on to the next round",
-    "lanLine": "a World Finals game, at the LAN",
+    "lanLine": "a {{worldLan}} game, at the LAN",
     "tryoutLine": "a tryout: see a candidate play before you sign",
     "practiceLine": "practice: nothing counts, it's for learning your plans",
     "playNow": "To tonight ›",
@@ -5614,7 +5619,7 @@
       "reputation": "Scrim reputation: whether clans can count on you to show up and finish.",
       "knows": "Knows it: how well each player knows a plan, 0 to 100. Practice raises it.",
       "cups": "Weekend cups: one-day brackets for prize money. Never required.",
-      "worlds": "World Finals: the LAN at the end of the season, for the top clans of each region.",
+      "worlds": "{{worldLan}}: the LAN at the end of the season, for the top clans of each region.",
       "away": "Away: a player who misses a night for real-life reasons, with a week's warning.",
       "transfers": "Transfers: bigger clans can try to take your star; you can go after theirs."
     }
@@ -5835,6 +5840,6 @@
     "notOnLine": "This match isn't being played right now. It plays when the hidden server gets to it.",
     "waiting": "Waiting for the bots to spawn…",
     "botsPlay": "Bots playing it",
-    "lanGames": "The other clans' World Finals games"
+    "lanGames": "The other clans' {{worldLan}} games"
   }
 }

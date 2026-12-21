@@ -2,16 +2,24 @@
   "career": {
     "clan": {
       "id": "bh",
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "region": "us",
-      "tag": "bH"
+      "tag": "aSc",
+      "logo": {
+        "sh": 0,
+        "pat": 3,
+        "sym": 38,
+        "c1": "#6b4a86",
+        "c2": "#4d3463",
+        "c3": "#d9cf8d"
+      }
     },
     "consequences": "standard",
     "created": 1765000000,
     "cup": {
       "entry": 5,
       "id": "c325",
-      "name": "PingKing Weekend Cup",
+      "name": "ClanHub OpenCup",
       "offered": 325,
       "prize": 30,
       "state": "offer"
@@ -528,15 +536,15 @@
       ],
       "level": "full",
       "maxrounds": 24,
-      "name": "Dial Tone League",
+      "name": "CXL Open",
       "news": [
         {
           "args": {
-            "l": "Night Shift",
+            "l": "Rampage Gaming",
             "ls": 9,
             "map": "de_dust2",
             "quick": false,
-            "w": "Basement Heroes",
+            "w": "Ascension",
             "ws": 16
           },
           "key": "news.win",
@@ -544,11 +552,11 @@
         },
         {
           "args": {
-            "l": "56k Warriors",
+            "l": "Lethal Injection",
             "ls": 7,
             "map": "de_dust2",
             "quick": true,
-            "w": "Last Bullet",
+            "w": "Syndicate",
             "ws": 13
           },
           "key": "news.win",
@@ -556,11 +564,11 @@
         },
         {
           "args": {
-            "l": "Pixel Reapers",
+            "l": "Outlaws",
             "ls": 13,
             "map": "de_dust2",
             "quick": true,
-            "w": "Dial-Up Heroes",
+            "w": "Velocity Gaming",
             "ws": 16
           },
           "key": "news.win",
@@ -568,11 +576,11 @@
         },
         {
           "args": {
-            "l": "No Scope Needed",
+            "l": "Absolute Zero",
             "ls": 9,
             "map": "de_dust2",
             "quick": true,
-            "w": "Ctrl Alt Defeat",
+            "w": "Kinetic",
             "ws": 13
           },
           "key": "news.win",
@@ -580,7 +588,7 @@
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ascension",
             "lost": 0,
             "won": 1
           },
@@ -597,11 +605,11 @@
         },
         {
           "args": {
-            "l": "Last Bullet",
+            "l": "Syndicate",
             "ls": 9,
             "map": "de_inferno",
             "quick": false,
-            "w": "Basement Heroes",
+            "w": "Ascension",
             "ws": 16
           },
           "key": "news.win",
@@ -609,11 +617,11 @@
         },
         {
           "args": {
-            "l": "Pixel Reapers",
+            "l": "Outlaws",
             "ls": 5,
             "map": "de_inferno",
             "quick": true,
-            "w": "Night Shift",
+            "w": "Rampage Gaming",
             "ws": 13
           },
           "key": "news.win",
@@ -621,11 +629,11 @@
         },
         {
           "args": {
-            "l": "Ctrl Alt Defeat",
+            "l": "Kinetic",
             "ls": 10,
             "map": "de_inferno",
             "quick": true,
-            "w": "56k Warriors",
+            "w": "Lethal Injection",
             "ws": 13
           },
           "key": "news.upset",
@@ -633,11 +641,11 @@
         },
         {
           "args": {
-            "l": "Dial-Up Heroes",
+            "l": "Velocity Gaming",
             "ls": 6,
             "map": "de_inferno",
             "quick": true,
-            "w": "No Scope Needed",
+            "w": "Absolute Zero",
             "ws": 13
           },
           "key": "news.win",
@@ -645,7 +653,7 @@
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ascension",
             "lost": 0,
             "won": 2
           },
@@ -662,11 +670,11 @@
         },
         {
           "args": {
-            "l": "Pixel Reapers",
+            "l": "Outlaws",
             "ls": 9,
             "map": "de_nuke",
             "quick": false,
-            "w": "Basement Heroes",
+            "w": "Ascension",
             "ws": 16
           },
           "key": "news.win",
@@ -674,11 +682,11 @@
         },
         {
           "args": {
-            "l": "Ctrl Alt Defeat",
+            "l": "Kinetic",
             "ls": 5,
             "map": "de_nuke",
             "quick": true,
-            "w": "Last Bullet",
+            "w": "Syndicate",
             "ws": 13
           },
           "key": "news.win",
@@ -686,11 +694,11 @@
         },
         {
           "args": {
-            "l": "No Scope Needed",
+            "l": "Absolute Zero",
             "ls": 11,
             "map": "de_nuke",
             "quick": true,
-            "w": "Night Shift",
+            "w": "Rampage Gaming",
             "ws": 13
           },
           "key": "news.close",
@@ -698,11 +706,11 @@
         },
         {
           "args": {
-            "l": "Dial-Up Heroes",
+            "l": "Velocity Gaming",
             "ls": 14,
             "map": "de_nuke",
             "quick": true,
-            "w": "56k Warriors",
+            "w": "Lethal Injection",
             "ws": 16
           },
           "key": "news.close",
@@ -710,7 +718,7 @@
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ascension",
             "lost": 0,
             "won": 3
           },
@@ -719,7 +727,7 @@
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ascension",
             "played": 3
           },
           "key": "news.unbeaten",
@@ -735,11 +743,11 @@
         },
         {
           "args": {
-            "l": "Ctrl Alt Defeat",
+            "l": "Kinetic",
             "ls": 11,
             "map": "de_train",
             "quick": false,
-            "w": "Basement Heroes",
+            "w": "Ascension",
             "ws": 16
           },
           "key": "news.win",
@@ -747,11 +755,11 @@
         },
         {
           "args": {
-            "l": "No Scope Needed",
+            "l": "Absolute Zero",
             "ls": 12,
             "map": "de_train",
             "quick": false,
-            "w": "Pixel Reapers",
+            "w": "Outlaws",
             "ws": 16
           },
           "key": "news.win",
@@ -759,11 +767,11 @@
         },
         {
           "args": {
-            "l": "Last Bullet",
+            "l": "Syndicate",
             "ls": 12,
             "map": "de_train",
             "quick": false,
-            "w": "Dial-Up Heroes",
+            "w": "Velocity Gaming",
             "ws": 16
           },
           "key": "news.win",
@@ -771,11 +779,11 @@
         },
         {
           "args": {
-            "l": "56k Warriors",
+            "l": "Lethal Injection",
             "ls": 12,
             "map": "de_train",
             "quick": false,
-            "w": "Night Shift",
+            "w": "Rampage Gaming",
             "ws": 16
           },
           "key": "news.win",
@@ -783,7 +791,7 @@
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ascension",
             "lost": 0,
             "won": 4
           },
@@ -792,7 +800,7 @@
         },
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ascension",
             "played": 4
           },
           "key": "news.unbeaten",
@@ -809,7 +817,7 @@
         {
           "args": {
             "clans": "Midnight Ghosts, Plastic Comets, Hollow Pixels, Atomic Wolves",
-            "cup": "Dial Tone Cup"
+            "cup": "CXL Cup"
           },
           "key": "news.cupDrawn",
           "week": 4
@@ -1003,7 +1011,7 @@
       {
         "args": {
           "entry": 5,
-          "name": "Respawn Weekend Open",
+          "name": "ESWS Online Qualifier",
           "prize": 30
         },
         "chan": "#clan",
@@ -1015,7 +1023,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap",
+          "name": "Sable",
           "vsId": "lb"
         },
         "chan": "nap",
@@ -1027,7 +1035,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap",
+          "name": "Sable",
           "vsId": "lb"
         },
         "chan": "nap",
@@ -1039,7 +1047,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap",
+          "name": "Sable",
           "vsId": "lb"
         },
         "chan": "nap",
@@ -1051,7 +1059,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Celery",
+          "name": "Mara",
           "vsId": "cad"
         },
         "chan": "celery",
@@ -1063,7 +1071,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Celery",
+          "name": "Mara",
           "vsId": "cad"
         },
         "chan": "celery",
@@ -1075,7 +1083,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Celery",
+          "name": "Mara",
           "vsId": "cad"
         },
         "chan": "celery",
@@ -1087,7 +1095,7 @@
       {
         "args": {
           "entry": 5,
-          "name": "PingKing Weekend Cup",
+          "name": "ClanHub OpenCup",
           "prize": 30
         },
         "chan": "#clan",
@@ -1097,12 +1105,12 @@
         "who": "*"
       }
     ],
-    "name": "Basement Heroes",
+    "name": "Ascension",
     "news": [
       {
         "args": {
-          "a": "Basement Heroes",
-          "b": "Night Shift",
+          "a": "Ascension",
+          "b": "Rampage Gaming",
           "map": "de_dust2",
           "them": 9,
           "us": 16
@@ -1116,8 +1124,8 @@
       },
       {
         "args": {
-          "a": "Basement Heroes",
-          "b": "Last Bullet",
+          "a": "Ascension",
+          "b": "Syndicate",
           "map": "de_inferno",
           "them": 9,
           "us": 16
@@ -1131,8 +1139,8 @@
       },
       {
         "args": {
-          "a": "Basement Heroes",
-          "b": "Pixel Reapers",
+          "a": "Ascension",
+          "b": "Outlaws",
           "map": "de_nuke",
           "them": 9,
           "us": 16
@@ -1146,8 +1154,8 @@
       },
       {
         "args": {
-          "a": "Basement Heroes",
-          "b": "Ctrl Alt Defeat",
+          "a": "Ascension",
+          "b": "Kinetic",
           "map": "de_train",
           "them": 11,
           "us": 16
@@ -1649,51 +1657,115 @@
     "others": [
       {
         "id": "56k",
-        "name": "56k Warriors",
+        "name": "Lethal Injection",
         "region": "us",
-        "tag": "56k"
+        "tag": "LI",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 2,
+          "c1": "#1d1f19",
+          "c2": "#333828",
+          "c3": "#8fae4f"
+        }
       },
       {
         "id": "duh",
-        "name": "Dial-Up Heroes",
+        "name": "Velocity Gaming",
         "region": "us",
-        "tag": "DUH"
+        "tag": "vG",
+        "logo": {
+          "sh": 3,
+          "pat": 2,
+          "sym": 39,
+          "c1": "#24395c",
+          "c2": "#4b93b8",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "nsn",
-        "name": "No Scope Needed",
+        "name": "Absolute Zero",
         "region": "us",
-        "tag": "NSN"
+        "tag": "a0",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 28,
+          "c1": "#4b93b8",
+          "c2": "#357292",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "cad",
-        "name": "Ctrl Alt Defeat",
+        "name": "Kinetic",
         "region": "us",
-        "tag": "CAD"
+        "tag": "kNt",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 40,
+          "c1": "#e0912e",
+          "c2": "#b5701f",
+          "c3": "#1d1f19"
+        }
       },
       {
         "id": "pr",
-        "name": "Pixel Reapers",
+        "name": "Outlaws",
         "region": "us",
-        "tag": "PR"
+        "tag": "OL",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 6,
+          "c1": "#7c2a2a",
+          "c2": "#541d1d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "lb",
-        "name": "Last Bullet",
+        "name": "Syndicate",
         "region": "us",
-        "tag": "LB"
+        "tag": "SyN",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 23,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#d9cf8d"
+        }
       },
       {
         "id": "ns",
-        "name": "Night Shift",
+        "name": "Rampage Gaming",
         "region": "us",
-        "tag": "NS"
+        "tag": "rmp",
+        "logo": {
+          "sh": 6,
+          "pat": 2,
+          "sym": 3,
+          "c1": "#1d1f19",
+          "c2": "#c2452d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "sr",
-        "name": "Sauna Rush",
+        "name": "Hiisi",
         "region": "fi",
-        "tag": "SR"
+        "tag": "hii",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 38,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "invite",
@@ -1754,20 +1826,36 @@
       {
         "division": "world",
         "id": "wf3",
-        "name": "Gato Preto",
+        "name": "Feito no Rio",
         "region": "br",
         "style": "rush",
-        "tag": "GP",
-        "zone": "sa"
+        "tag": "FnR",
+        "zone": "sa",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 11,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e3b02b"
+        }
       },
       {
         "division": "world",
         "id": "wsa2",
-        "name": "Fome Zero",
+        "name": "g4x",
         "region": "br",
         "style": "plain",
-        "tag": "FZ",
-        "zone": "sa"
+        "tag": "g4x",
+        "zone": "sa",
+        "logo": {
+          "sh": 3,
+          "pat": 0,
+          "sym": 1,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#e3b02b"
+        }
       },
       {
         "division": "world",
@@ -1781,137 +1869,257 @@
       {
         "division": "world",
         "id": "wsa4",
-        "name": "Cobre Fino",
+        "name": "Eternity",
         "region": "cl",
         "style": "awp",
-        "tag": "CF",
-        "zone": "sa"
+        "tag": "eTy",
+        "zone": "sa",
+        "logo": {
+          "sh": 0,
+          "pat": 7,
+          "sym": 31,
+          "c1": "#4b93b8",
+          "c2": "#e9e6d8",
+          "c3": "#b5891c"
+        }
       },
       {
         "division": "world",
         "id": "wf1",
-        "name": "Frostbyte Five",
+        "name": "Pirates in Pyjamas",
         "region": "se",
         "style": "awp",
-        "tag": "fb5",
-        "zone": "eu"
+        "tag": "PiP",
+        "zone": "eu",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 20,
+          "c1": "#e3b02b",
+          "c2": "#b5891c",
+          "c3": "#1d1f19"
+        }
       },
       {
         "division": "world",
         "id": "wf2",
-        "name": "Kebab Shop Kings",
+        "name": "SX Esports",
         "region": "de",
         "style": "slow",
-        "tag": "KSK",
-        "zone": "eu"
+        "tag": "SX",
+        "zone": "eu",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 15,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#4b93b8"
+        }
       },
       {
         "division": "world",
         "id": "wf4",
-        "name": "Polar Night",
+        "name": "ratsports",
         "region": "fi",
         "style": "rush",
-        "tag": "PN",
-        "zone": "eu"
+        "tag": "rat",
+        "zone": "eu",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 19,
+          "c1": "#c2452d",
+          "c2": "#8f3020",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "weu4",
-        "name": "Tea Break Tactics",
+        "name": "Frantic",
         "region": "uk",
         "style": "fakes",
-        "tag": "TBT",
-        "zone": "eu"
+        "tag": "frn",
+        "zone": "eu",
+        "logo": {
+          "sh": 3,
+          "pat": 2,
+          "sym": 1,
+          "c1": "#e0912e",
+          "c2": "#1d1f19",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "wf6",
-        "name": "Kvass",
+        "name": "Vortex.pro",
         "region": "ru",
         "style": "plain",
-        "tag": "kvs",
-        "zone": "ee"
+        "tag": "Vx",
+        "zone": "ee",
+        "logo": {
+          "sh": 1,
+          "pat": 6,
+          "sym": 29,
+          "c1": "#1d1f19",
+          "c2": "#e0912e",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "wee2",
-        "name": "Block Nine",
+        "name": "Hexagram",
         "region": "pl",
         "style": "rush",
-        "tag": "B9",
-        "zone": "ee"
+        "tag": "Hx",
+        "zone": "ee",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 23,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#c2452d"
+        }
       },
       {
         "division": "world",
         "id": "wee3",
-        "name": "Tram Depot",
+        "name": "Backward Gaming",
         "region": "ua",
         "style": "slow",
-        "tag": "TD",
-        "zone": "ee"
+        "tag": "BWD",
+        "zone": "ee",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 26,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "wee4",
-        "name": "Samovar",
+        "name": "h3k",
         "region": "ru",
         "style": "awp",
-        "tag": "SMV",
-        "zone": "ee"
+        "tag": "h3k",
+        "zone": "ee",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 10,
+          "c1": "#4b93b8",
+          "c2": "#357292",
+          "c3": "#1d1f19"
+        }
       },
       {
         "division": "world",
         "id": "wf5",
-        "name": "Seoul Static",
+        "name": "WeMade WOLF",
         "region": "kr",
         "style": "fakes",
-        "tag": "SST",
-        "zone": "as"
+        "tag": "WOLF",
+        "zone": "as",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 21,
+          "c1": "#e0912e",
+          "c2": "#b5701f",
+          "c3": "#1d1f19"
+        }
       },
       {
         "division": "world",
         "id": "was2",
-        "name": "PC Bang Ghosts",
+        "name": "Prototype_kr",
         "region": "kr",
         "style": "slow",
-        "tag": "PBG",
-        "zone": "as"
+        "tag": "pkr",
+        "zone": "as",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 5,
+          "c1": "#24395c",
+          "c2": "#1a2740",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "was3",
-        "name": "Instant Noodle Union",
+        "name": "wNw",
         "region": "cn",
         "style": "rush",
-        "tag": "INU",
-        "zone": "as"
+        "tag": "wNw",
+        "zone": "as",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 6,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "was4",
-        "name": "Last Train",
+        "name": "Taloo",
         "region": "jp",
         "style": "awp",
-        "tag": "LTR",
-        "zone": "as"
+        "tag": "TL",
+        "zone": "as",
+        "logo": {
+          "sh": 3,
+          "pat": 0,
+          "sym": 7,
+          "c1": "#c2452d",
+          "c2": "#8f3020",
+          "c3": "#e3b02b"
+        }
       },
       {
         "division": "world",
         "id": "wme1",
-        "name": "Cape Lag",
+        "name": "Desperado Gaming",
         "region": "za",
         "style": "rush",
-        "tag": "CL",
-        "zone": "me"
+        "tag": "DSP",
+        "zone": "me",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 6,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#e3b02b"
+        }
       },
       {
         "division": "world",
         "id": "wme2",
-        "name": "Bosphorus Five",
+        "name": "Dark Corridor",
         "region": "tr",
         "style": "fakes",
-        "tag": "B5",
-        "zone": "me"
+        "tag": "DC",
+        "zone": "me",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 13,
+          "c1": "#1a2740",
+          "c2": "#1d1f19",
+          "c3": "#c2452d"
+        }
       },
       {
         "division": "world",
@@ -1952,20 +2160,36 @@
       {
         "division": "world",
         "id": "woc3",
-        "name": "Southern Cross",
+        "name": "Team Antibody",
         "region": "au",
         "style": "slow",
-        "tag": "SX",
-        "zone": "oc"
+        "tag": "AB",
+        "zone": "oc",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 27,
+          "c1": "#e9e6d8",
+          "c2": "#c9c5b0",
+          "c3": "#24395c"
+        }
       },
       {
         "division": "world",
         "id": "woc4",
-        "name": "Arvo Rush",
+        "name": "Mindbreak",
         "region": "au",
         "style": "fakes",
-        "tag": "AR",
-        "zone": "oc"
+        "tag": "MB",
+        "zone": "oc",
+        "logo": {
+          "sh": 6,
+          "pat": 2,
+          "sym": 8,
+          "c1": "#1d1f19",
+          "c2": "#c2452d",
+          "c3": "#e9e6d8"
+        }
       }
     ],
     "pace": "own",
@@ -1985,7 +2209,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": -3,
-        "name": "Leek",
+        "name": "Vex",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -2013,7 +2237,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": -3,
-        "name": "Nap",
+        "name": "Sable",
         "pitch": 95,
         "pos": "awp",
         "region": "uk",
@@ -2041,7 +2265,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": -3,
-        "name": "Celery",
+        "name": "Mara",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -2069,7 +2293,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": -3,
-        "name": "Squishy",
+        "name": "Jace",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -2124,7 +2348,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "pktl0ss",
+        "name": "Dex",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -2151,7 +2375,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "ch0kept",
+        "name": "Graves",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -2178,7 +2402,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "L4gSw1tch",
+        "name": "Shiv",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -2205,7 +2429,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "d1altone",
+        "name": "Hank",
         "pitch": 85,
         "pos": "support",
         "region": "us",
@@ -2232,7 +2456,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "60p1ng",
+        "name": "Kestrel",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -2259,7 +2483,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "m0d3m",
+        "name": "Zane",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -2286,7 +2510,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "hndshk",
+        "name": "Hawk",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -2313,7 +2537,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "busys1gnal",
+        "name": "Benji",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -2340,7 +2564,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "aOl_kw",
+        "name": "Milo",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -2367,7 +2591,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "baudr8",
+        "name": "Ozzy",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -2394,7 +2618,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "qu1ckscope",
+        "name": "Kelvin",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -2421,7 +2645,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "H4rdscope",
+        "name": "Blitz",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -2448,7 +2672,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "xhair",
+        "name": "Arlo",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -2475,7 +2699,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "fl1ck",
+        "name": "Nix",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -2502,7 +2726,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "tapd4nce",
+        "name": "Dune",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -2529,7 +2753,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "EscKey",
+        "name": "Kai",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -2556,7 +2780,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "blu3screen",
+        "name": "Ash",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -2583,7 +2807,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "alttab",
+        "name": "Silas",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -2610,7 +2834,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "SysRq",
+        "name": "Quinn",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -2637,7 +2861,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "taskmgr",
+        "name": "Bram",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -2664,7 +2888,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "d3adpixel",
+        "name": "Reno",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -2718,7 +2942,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "moire",
+        "name": "Rowan",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -2745,7 +2969,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "aliasing",
+        "name": "Shade",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -2772,7 +2996,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "vsync",
+        "name": "Boone",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -2799,7 +3023,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "m4gdump",
+        "name": "Dutch",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -2826,7 +3050,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "Ch4mber",
+        "name": "Vaughn",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -2853,7 +3077,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "r3load",
+        "name": "Lex",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -2880,7 +3104,7 @@
         "micHabit": "never",
         "micSet": false,
         "morale": 0,
-        "name": "tr4cer",
+        "name": "Wraith",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -2907,7 +3131,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "c4sing",
+        "name": "Marlow",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -2934,7 +3158,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "lawnchair",
+        "name": "Riot",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -2961,7 +3185,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "clamp",
+        "name": "Brock",
         "pitch": 95,
         "pos": "entry",
         "region": "us",
@@ -3015,7 +3239,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "radiator",
+        "name": "Talon",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -3042,7 +3266,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "soggy",
+        "name": "Jinx",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -4149,7 +4373,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "g4to",
+        "name": "fax",
         "pitch": 108,
         "pos": "entry",
         "region": "br",
@@ -4176,7 +4400,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "farof4",
+        "name": "cugo",
         "pitch": 105,
         "pos": "awp",
         "region": "br",
@@ -4203,7 +4427,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "p1ranha",
+        "name": "KOKO",
         "pitch": 112,
         "pos": "support",
         "region": "br",
@@ -4230,7 +4454,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "tup1",
+        "name": "brunin",
         "pitch": 93,
         "pos": "lurk",
         "region": "br",
@@ -4257,7 +4481,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "revont",
+        "name": "nuk",
         "pitch": 106,
         "pos": "anchor",
         "region": "br",
@@ -4284,7 +4508,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "c4ipirinha",
+        "name": "Lancer",
         "pitch": 96,
         "pos": "entry",
         "region": "ar",
@@ -4311,7 +4535,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "M0rtar",
+        "name": "jimbo",
         "pitch": 91,
         "pos": "awp",
         "region": "br",
@@ -4338,7 +4562,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b4rranco",
+        "name": "gAuLeZ",
         "pitch": 85,
         "pos": "support",
         "region": "br",
@@ -4365,7 +4589,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "feij4o",
+        "name": "alishe",
         "pitch": 90,
         "pos": "lurk",
         "region": "br",
@@ -4392,7 +4616,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "m4te",
+        "name": "mazon",
         "pitch": 91,
         "pos": "anchor",
         "region": "br",
@@ -4554,7 +4778,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "p4mpa",
+        "name": "Frog",
         "pitch": 107,
         "pos": "entry",
         "region": "cl",
@@ -4581,7 +4805,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "g4ucho",
+        "name": "PasteK",
         "pitch": 90,
         "pos": "awp",
         "region": "cl",
@@ -4608,7 +4832,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "bolinh4",
+        "name": "M0cktel",
         "pitch": 105,
         "pos": "support",
         "region": "cl",
@@ -4635,7 +4859,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "s4udade",
+        "name": "mesitas",
         "pitch": 96,
         "pos": "lurk",
         "region": "cl",
@@ -4662,7 +4886,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "m4laco",
+        "name": "chapeau",
         "pitch": 108,
         "pos": "anchor",
         "region": "cl",
@@ -4689,7 +4913,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "fr0zt",
+        "name": "SpawnZ",
         "pitch": 112,
         "pos": "entry",
         "region": "se",
@@ -4716,7 +4940,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "byt3r",
+        "name": "wally",
         "pitch": 108,
         "pos": "awp",
         "region": "se",
@@ -4743,7 +4967,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "sn0wbird",
+        "name": "RobbiN",
         "pitch": 100,
         "pos": "support",
         "region": "se",
@@ -4770,7 +4994,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "k4l1",
+        "name": "zeta",
         "pitch": 106,
         "pos": "lurk",
         "region": "fr",
@@ -4797,7 +5021,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "v1king",
+        "name": "outs",
         "pitch": 111,
         "pos": "anchor",
         "region": "dk",
@@ -4824,7 +5048,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "d0ner",
+        "name": "Potty",
         "pitch": 86,
         "pos": "entry",
         "region": "de",
@@ -4851,7 +5075,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "schn1tzel",
+        "name": "fisher",
         "pitch": 107,
         "pos": "awp",
         "region": "de",
@@ -4878,7 +5102,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "k4ffee",
+        "name": "elemoNt",
         "pitch": 109,
         "pos": "support",
         "region": "de",
@@ -4905,7 +5129,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "blitzk",
+        "name": "aww",
         "pitch": 94,
         "pos": "lurk",
         "region": "de",
@@ -4932,7 +5156,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "s4mba",
+        "name": "HeatOff",
         "pitch": 106,
         "pos": "anchor",
         "region": "se",
@@ -4959,7 +5183,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "s4una",
+        "name": "goro",
         "pitch": 113,
         "pos": "entry",
         "region": "fi",
@@ -4986,7 +5210,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "kaam0s",
+        "name": "Wizzard",
         "pitch": 111,
         "pos": "awp",
         "region": "fi",
@@ -5013,7 +5237,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "lumi5",
+        "name": "PopsT",
         "pitch": 110,
         "pos": "support",
         "region": "fi",
@@ -5040,7 +5264,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "p0hj0la",
+        "name": "neon",
         "pitch": 100,
         "pos": "lurk",
         "region": "nl",
@@ -5067,7 +5291,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "h4n",
+        "name": "RoaminR",
         "pitch": 99,
         "pos": "anchor",
         "region": "fi",
@@ -5094,7 +5318,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "cuppa",
+        "name": "fl0rist",
         "pitch": 87,
         "pos": "entry",
         "region": "uk",
@@ -5121,7 +5345,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "kn4ckered",
+        "name": "dns",
         "pitch": 87,
         "pos": "awp",
         "region": "uk",
@@ -5148,7 +5372,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "R0ck",
+        "name": "cOrn",
         "pitch": 100,
         "pos": "support",
         "region": "uk",
@@ -5175,7 +5399,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "bl1ghty",
+        "name": "Arky",
         "pitch": 98,
         "pos": "lurk",
         "region": "uk",
@@ -5202,7 +5426,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "fj0rd",
+        "name": "Tentpeg",
         "pitch": 102,
         "pos": "anchor",
         "region": "uk",
@@ -5229,7 +5453,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "medv3d",
+        "name": "TeX",
         "pitch": 110,
         "pos": "entry",
         "region": "ru",
@@ -5256,7 +5480,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "bors4",
+        "name": "F_1SH",
         "pitch": 90,
         "pos": "awp",
         "region": "ru",
@@ -5283,7 +5507,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "t0lstoy",
+        "name": "gruuve",
         "pitch": 98,
         "pos": "support",
         "region": "ru",
@@ -5310,7 +5534,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "sp4tnik",
+        "name": "Snoozy",
         "pitch": 101,
         "pos": "lurk",
         "region": "ru",
@@ -5337,7 +5561,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "kv4s",
+        "name": "Sully",
         "pitch": 110,
         "pos": "anchor",
         "region": "ru",
@@ -5364,7 +5588,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "f1zz",
+        "name": "TaS",
         "pitch": 96,
         "pos": "entry",
         "region": "pl",
@@ -5391,7 +5615,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "p4nelka",
+        "name": "LUp",
         "pitch": 111,
         "pos": "awp",
         "region": "pl",
@@ -5418,7 +5642,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "p1erogi",
+        "name": "Lourd",
         "pitch": 92,
         "pos": "support",
         "region": "pl",
@@ -5445,7 +5669,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "Br33ze",
+        "name": "NERO",
         "pitch": 101,
         "pos": "lurk",
         "region": "ua",
@@ -5472,7 +5696,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b0rsch",
+        "name": "kubek",
         "pitch": 97,
         "pos": "anchor",
         "region": "pl",
@@ -5499,7 +5723,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "k3ttle",
+        "name": "XomBa",
         "pitch": 96,
         "pos": "entry",
         "region": "ua",
@@ -5526,7 +5750,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "z4pek",
+        "name": "brrr",
         "pitch": 100,
         "pos": "awp",
         "region": "ua",
@@ -5553,7 +5777,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "k4sza",
+        "name": "Flatbread",
         "pitch": 92,
         "pos": "support",
         "region": "ua",
@@ -5580,7 +5804,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "sl4vsquat",
+        "name": "Zenitron",
         "pitch": 89,
         "pos": "lurk",
         "region": "ua",
@@ -5607,7 +5831,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "bl0kada",
+        "name": "exe",
         "pitch": 100,
         "pos": "anchor",
         "region": "ua",
@@ -5634,7 +5858,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "tr4mvai",
+        "name": "yeAst",
         "pitch": 110,
         "pos": "entry",
         "region": "ru",
@@ -5661,7 +5885,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "s4lo",
+        "name": "anv1l",
         "pitch": 103,
         "pos": "awp",
         "region": "pl",
@@ -5688,7 +5912,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "v4renyky",
+        "name": "AdreNalin",
         "pitch": 87,
         "pos": "support",
         "region": "ru",
@@ -5715,7 +5939,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "sm3tana",
+        "name": "Nurtle",
         "pitch": 91,
         "pos": "lurk",
         "region": "ru",
@@ -5742,7 +5966,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "g0pnik",
+        "name": "Polaar",
         "pitch": 110,
         "pos": "anchor",
         "region": "ru",
@@ -5769,7 +5993,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "j1nbo",
+        "name": "BaBa",
         "pitch": 88,
         "pos": "entry",
         "region": "kr",
@@ -5796,7 +6020,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "s3oul",
+        "name": "clapper",
         "pitch": 90,
         "pos": "awp",
         "region": "kr",
@@ -5823,7 +6047,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "k1mchi",
+        "name": "frenemy",
         "pitch": 96,
         "pos": "support",
         "region": "kr",
@@ -5850,7 +6074,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b4duk",
+        "name": "loky",
         "pitch": 95,
         "pos": "lurk",
         "region": "jp",
@@ -5877,7 +6101,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "v0dka",
+        "name": "mel",
         "pitch": 114,
         "pos": "anchor",
         "region": "kr",
@@ -5904,7 +6128,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b4ngseat",
+        "name": "Heeyo",
         "pitch": 107,
         "pos": "entry",
         "region": "kr",
@@ -5931,7 +6155,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "r4myeon",
+        "name": "duo",
         "pitch": 89,
         "pos": "awp",
         "region": "kr",
@@ -5958,7 +6182,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "s0ju",
+        "name": "termy",
         "pitch": 88,
         "pos": "support",
         "region": "kr",
@@ -5985,7 +6209,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "ud0n",
+        "name": "bale",
         "pitch": 104,
         "pos": "lurk",
         "region": "kr",
@@ -6012,7 +6236,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "t4mago",
+        "name": "Muffy",
         "pitch": 103,
         "pos": "anchor",
         "region": "jp",
@@ -6039,7 +6263,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "k1mbap",
+        "name": "Jingle",
         "pitch": 97,
         "pos": "entry",
         "region": "cn",
@@ -6066,7 +6290,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "t0kki",
+        "name": "sakulo",
         "pitch": 98,
         "pos": "awp",
         "region": "cn",
@@ -6093,7 +6317,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "m4hjong",
+        "name": "alecs",
         "pitch": 102,
         "pos": "support",
         "region": "cn",
@@ -6120,7 +6344,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "g4lbi",
+        "name": "milk",
         "pitch": 85,
         "pos": "lurk",
         "region": "cn",
@@ -6147,7 +6371,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "n0ri",
+        "name": "tKo",
         "pitch": 111,
         "pos": "anchor",
         "region": "jp",
@@ -6174,7 +6398,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b0ba",
+        "name": "fx",
         "pitch": 93,
         "pos": "entry",
         "region": "kr",
@@ -6201,7 +6425,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "d1msum",
+        "name": "GoodPistol",
         "pitch": 88,
         "pos": "awp",
         "region": "jp",
@@ -6228,7 +6452,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "s4kura",
+        "name": "olex",
         "pitch": 88,
         "pos": "support",
         "region": "jp",
@@ -6255,7 +6479,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "p4chinko",
+        "name": "tbd",
         "pitch": 111,
         "pos": "lurk",
         "region": "jp",
@@ -6282,7 +6506,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "w0nton",
+        "name": "KorL",
         "pitch": 103,
         "pos": "anchor",
         "region": "kr",
@@ -6309,7 +6533,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "k0shari",
+        "name": "VamoosE",
         "pitch": 110,
         "pos": "entry",
         "region": "za",
@@ -6336,7 +6560,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b1ltong",
+        "name": "racoon",
         "pitch": 95,
         "pos": "awp",
         "region": "za",
@@ -6363,7 +6587,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "br4ai",
+        "name": "pence",
         "pitch": 114,
         "pos": "support",
         "region": "za",
@@ -6390,7 +6614,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "r00ibos",
+        "name": "incaN",
         "pitch": 86,
         "pos": "lurk",
         "region": "za",
@@ -6417,7 +6641,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "l0adshed",
+        "name": "Detrona",
         "pitch": 96,
         "pos": "anchor",
         "region": "za",
@@ -6444,7 +6668,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "v3ld",
+        "name": "chill",
         "pitch": 91,
         "pos": "entry",
         "region": "tr",
@@ -6471,7 +6695,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "j4cana",
+        "name": "xylo",
         "pitch": 96,
         "pos": "awp",
         "region": "tr",
@@ -6498,7 +6722,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b4klava",
+        "name": "Rumel",
         "pitch": 86,
         "pos": "support",
         "region": "tr",
@@ -6525,7 +6749,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "k4hve",
+        "name": "vanza",
         "pitch": 110,
         "pos": "lurk",
         "region": "eg",
@@ -6552,7 +6776,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "s1mit",
+        "name": "hodj",
         "pitch": 93,
         "pos": "anchor",
         "region": "tr",
@@ -7119,7 +7343,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "g4lah",
+        "name": "Messy",
         "pitch": 93,
         "pos": "entry",
         "region": "au",
@@ -7146,7 +7370,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "j4ndal",
+        "name": "sunrizE",
         "pitch": 96,
         "pos": "awp",
         "region": "au",
@@ -7173,7 +7397,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "c4ssowary",
+        "name": "Apocalypso",
         "pitch": 108,
         "pos": "support",
         "region": "au",
@@ -7200,7 +7424,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "s3rvo",
+        "name": "puppyjoN",
         "pitch": 111,
         "pos": "lurk",
         "region": "au",
@@ -7227,7 +7451,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "p4vlova",
+        "name": "sOdA",
         "pitch": 93,
         "pos": "anchor",
         "region": "au",
@@ -7254,7 +7478,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "b0gan",
+        "name": "fizz",
         "pitch": 111,
         "pos": "entry",
         "region": "au",
@@ -7281,7 +7505,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "l4mington",
+        "name": "Currandus",
         "pitch": 90,
         "pos": "awp",
         "region": "au",
@@ -7308,7 +7532,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "r00",
+        "name": "dav1nci",
         "pitch": 90,
         "pos": "support",
         "region": "au",
@@ -7335,7 +7559,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "w0mbat",
+        "name": "sk8z",
         "pitch": 97,
         "pos": "lurk",
         "region": "au",
@@ -7362,7 +7586,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "t1mtam",
+        "name": "Doggity",
         "pitch": 106,
         "pos": "anchor",
         "region": "au",
@@ -7427,7 +7651,7 @@
             "them": 9,
             "us": 16,
             "viewers": 120,
-            "vs": "Night Shift"
+            "vs": "Rampage Gaming"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -7444,7 +7668,7 @@
             "them": 9,
             "us": 16,
             "viewers": 120,
-            "vs": "Last Bullet"
+            "vs": "Syndicate"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -7461,7 +7685,7 @@
             "them": 9,
             "us": 16,
             "viewers": 120,
-            "vs": "Pixel Reapers"
+            "vs": "Outlaws"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -7478,7 +7702,7 @@
             "them": 11,
             "us": 16,
             "viewers": 120,
-            "vs": "Ctrl Alt Defeat"
+            "vs": "Kinetic"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -7542,7 +7766,7 @@
             "paper",
             "paper"
           ],
-          "name": "Dial Tone Cup",
+          "name": "CXL Cup",
           "places": [],
           "region": "na"
         },
@@ -7592,7 +7816,7 @@
             "top",
             "top"
           ],
-          "name": "Corner Cafe Cup",
+          "name": "LLC Cup",
           "places": [],
           "region": "sa"
         },
@@ -7639,7 +7863,7 @@
             "top",
             "top"
           ],
-          "name": "Night Bus Cup",
+          "name": "EuroLeague Cup",
           "places": [],
           "region": "eu"
         },
@@ -7689,7 +7913,7 @@
             "top",
             "top"
           ],
-          "name": "Stairwell Cup",
+          "name": "ECL Cup",
           "places": [],
           "region": "ee"
         },
@@ -7739,7 +7963,7 @@
             "top",
             "top"
           ],
-          "name": "Seat 14 Cup",
+          "name": "PC Bang Cup",
           "places": [],
           "region": "as"
         },
@@ -7786,7 +8010,7 @@
             "top",
             "top"
           ],
-          "name": "Rooftop Cup",
+          "name": "NetWeb Cup",
           "places": [],
           "region": "me"
         },
@@ -7836,7 +8060,7 @@
             "top",
             "top"
           ],
-          "name": "High Ping Cup",
+          "name": "CFL Cup",
           "places": [],
           "region": "oc"
         }
@@ -7846,7 +8070,8 @@
       "season": "spring",
       "year": 2004
     },
-    "year": 2004
+    "year": 2004,
+    "worldNames": 2
   },
   "clock": {
     "asked": 0,
@@ -8078,22 +8303,22 @@
       {
         "id": "leek",
         "levels": [],
-        "name": "Leek"
+        "name": "Vex"
       },
       {
         "id": "nap",
         "levels": [],
-        "name": "Nap"
+        "name": "Sable"
       },
       {
         "id": "celery",
         "levels": [],
-        "name": "Celery"
+        "name": "Mara"
       },
       {
         "id": "squishy",
         "levels": [],
-        "name": "Squishy"
+        "name": "Jace"
       },
       {
         "id": "ethan",
@@ -8238,7 +8463,7 @@
       "cup": {
         "entry": 5,
         "id": "c325",
-        "name": "PingKing Weekend Cup",
+        "name": "ClanHub OpenCup",
         "offered": 325,
         "prize": 30,
         "state": "offer"
@@ -8783,7 +9008,7 @@
           "l": 0,
           "label": "",
           "moments": [],
-          "name": "Ctrl Alt Defeat",
+          "name": "Kinetic",
           "streak": 1,
           "w": 1,
           "why": null
@@ -8796,7 +9021,7 @@
           "l": 0,
           "label": "",
           "moments": [],
-          "name": "Last Bullet",
+          "name": "Syndicate",
           "streak": 1,
           "w": 1,
           "why": null
@@ -8809,7 +9034,7 @@
           "l": 0,
           "label": "",
           "moments": [],
-          "name": "Night Shift",
+          "name": "Rampage Gaming",
           "streak": 1,
           "w": 1,
           "why": null
@@ -8822,7 +9047,7 @@
           "l": 0,
           "label": "",
           "moments": [],
-          "name": "Pixel Reapers",
+          "name": "Outlaws",
           "streak": 1,
           "w": 1,
           "why": null
@@ -8855,8 +9080,8 @@
       "news": [
         {
           "args": {
-            "a": "Basement Heroes",
-            "b": "Night Shift",
+            "a": "Ascension",
+            "b": "Rampage Gaming",
             "map": "de_dust2",
             "them": 9,
             "us": 16
@@ -8870,8 +9095,8 @@
         },
         {
           "args": {
-            "a": "Basement Heroes",
-            "b": "Last Bullet",
+            "a": "Ascension",
+            "b": "Syndicate",
             "map": "de_inferno",
             "them": 9,
             "us": 16
@@ -8885,8 +9110,8 @@
         },
         {
           "args": {
-            "a": "Basement Heroes",
-            "b": "Pixel Reapers",
+            "a": "Ascension",
+            "b": "Outlaws",
             "map": "de_nuke",
             "them": 9,
             "us": 16
@@ -8900,8 +9125,8 @@
         },
         {
           "args": {
-            "a": "Basement Heroes",
-            "b": "Ctrl Alt Defeat",
+            "a": "Ascension",
+            "b": "Kinetic",
             "map": "de_train",
             "them": 11,
             "us": 16
@@ -8922,7 +9147,7 @@
             "them": 9,
             "us": 16,
             "viewers": 120,
-            "vs": "Night Shift"
+            "vs": "Rampage Gaming"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -8939,7 +9164,7 @@
             "them": 9,
             "us": 16,
             "viewers": 120,
-            "vs": "Last Bullet"
+            "vs": "Syndicate"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -8956,7 +9181,7 @@
             "them": 9,
             "us": 16,
             "viewers": 120,
-            "vs": "Pixel Reapers"
+            "vs": "Outlaws"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -8973,7 +9198,7 @@
             "them": 11,
             "us": 16,
             "viewers": 120,
-            "vs": "Ctrl Alt Defeat"
+            "vs": "Kinetic"
           },
           "by": "celery",
           "key": "more.site.post.won",
@@ -8995,7 +9220,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "56k Warriors",
+          "name": "Lethal Injection",
           "rivalry": 0,
           "theme": "chrome"
         },
@@ -9009,7 +9234,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Dial-Up Heroes",
+          "name": "Velocity Gaming",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -9023,7 +9248,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "No Scope Needed",
+          "name": "Absolute Zero",
           "rivalry": 0,
           "theme": "camo"
         },
@@ -9037,7 +9262,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Ctrl Alt Defeat",
+          "name": "Kinetic",
           "rivalry": 2,
           "theme": "carbon"
         },
@@ -9051,7 +9276,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Pixel Reapers",
+          "name": "Outlaws",
           "rivalry": 0,
           "theme": "chrome"
         },
@@ -9065,7 +9290,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Last Bullet",
+          "name": "Syndicate",
           "rivalry": 0,
           "theme": "carbon"
         },
@@ -9079,7 +9304,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Night Shift",
+          "name": "Rampage Gaming",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -9093,7 +9318,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Sauna Rush",
+          "name": "Hiisi",
           "rivalry": 0,
           "theme": "inferno"
         },
@@ -9205,7 +9430,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Gato Preto",
+          "name": "Feito no Rio",
           "rivalry": 0,
           "theme": "carbon"
         },
@@ -9219,7 +9444,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Fome Zero",
+          "name": "g4x",
           "rivalry": 0,
           "theme": "inferno"
         },
@@ -9247,7 +9472,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Cobre Fino",
+          "name": "Eternity",
           "rivalry": 0,
           "theme": "inferno"
         },
@@ -9261,7 +9486,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Frostbyte Five",
+          "name": "Pirates in Pyjamas",
           "rivalry": 0,
           "theme": "plasma"
         },
@@ -9275,7 +9500,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Kebab Shop Kings",
+          "name": "SX Esports",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -9289,7 +9514,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Polar Night",
+          "name": "ratsports",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -9303,7 +9528,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Tea Break Tactics",
+          "name": "Frantic",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -9317,7 +9542,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Kvass",
+          "name": "Vortex.pro",
           "rivalry": 0,
           "theme": "camo"
         },
@@ -9331,7 +9556,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Block Nine",
+          "name": "Hexagram",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -9345,7 +9570,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Tram Depot",
+          "name": "Backward Gaming",
           "rivalry": 0,
           "theme": "carbon"
         },
@@ -9359,7 +9584,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Samovar",
+          "name": "h3k",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -9373,7 +9598,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Seoul Static",
+          "name": "WeMade WOLF",
           "rivalry": 0,
           "theme": "carbon"
         },
@@ -9387,7 +9612,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "PC Bang Ghosts",
+          "name": "Prototype_kr",
           "rivalry": 0,
           "theme": "camo"
         },
@@ -9401,7 +9626,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Instant Noodle Union",
+          "name": "wNw",
           "rivalry": 0,
           "theme": "chrome"
         },
@@ -9415,7 +9640,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Last Train",
+          "name": "Taloo",
           "rivalry": 0,
           "theme": "camo"
         },
@@ -9429,7 +9654,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Cape Lag",
+          "name": "Desperado Gaming",
           "rivalry": 0,
           "theme": "carbon"
         },
@@ -9443,7 +9668,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Bosphorus Five",
+          "name": "Dark Corridor",
           "rivalry": 0,
           "theme": "camo"
         },
@@ -9513,7 +9738,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Southern Cross",
+          "name": "Team Antibody",
           "rivalry": 0,
           "theme": "chrome"
         },
@@ -9527,7 +9752,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Arvo Rush",
+          "name": "Mindbreak",
           "rivalry": 0,
           "theme": "inferno"
         }
@@ -9631,7 +9856,7 @@
   },
   "past": {
     "founded": 2003,
-    "league": "Dial Tone League",
+    "league": "CXL Open",
     "rivalry": null,
     "seasons": []
   },
@@ -9894,7 +10119,7 @@
           "paper",
           "paper"
         ],
-        "name": "Dial Tone Cup",
+        "name": "CXL Cup",
         "places": [],
         "region": "na"
       },
@@ -9903,38 +10128,38 @@
           {
             "country": "br",
             "id": "wsa2",
-            "name": "Fome Zero",
+            "name": "g4x",
             "star": {
               "id": "wsa2p2",
-              "name": "M0rtar",
+              "name": "jimbo",
               "pos": "awp"
             },
             "strength": 81.9000015258789,
-            "tag": "FZ"
+            "tag": "g4x"
           },
           {
             "country": "cl",
             "id": "wsa4",
-            "name": "Cobre Fino",
+            "name": "Eternity",
             "star": {
               "id": "wsa4p3",
-              "name": "bolinh4",
+              "name": "M0cktel",
               "pos": "support"
             },
             "strength": 73.5999984741211,
-            "tag": "CF"
+            "tag": "eTy"
           },
           {
             "country": "br",
             "id": "wf3",
-            "name": "Gato Preto",
+            "name": "Feito no Rio",
             "star": {
               "id": "wf3p2",
-              "name": "farof4",
+              "name": "cugo",
               "pos": "awp"
             },
             "strength": 72.0,
-            "tag": "GP"
+            "tag": "FnR"
           },
           {
             "country": "ar",
@@ -9996,7 +10221,7 @@
           "top",
           "top"
         ],
-        "name": "Corner Cafe Cup",
+        "name": "LLC Cup",
         "places": [],
         "region": "sa"
       },
@@ -10005,50 +10230,50 @@
           {
             "country": "de",
             "id": "wf2",
-            "name": "Kebab Shop Kings",
+            "name": "SX Esports",
             "star": {
               "id": "wf2p2",
-              "name": "schn1tzel",
+              "name": "fisher",
               "pos": "awp"
             },
             "strength": 86.80000305175781,
-            "tag": "KSK"
+            "tag": "SX"
           },
           {
             "country": "uk",
             "id": "weu4",
-            "name": "Tea Break Tactics",
+            "name": "Frantic",
             "star": {
               "id": "weu4p1",
-              "name": "cuppa",
+              "name": "fl0rist",
               "pos": "entry"
             },
             "strength": 85.69999694824219,
-            "tag": "TBT"
+            "tag": "frn"
           },
           {
             "country": "fi",
             "id": "wf4",
-            "name": "Polar Night",
+            "name": "ratsports",
             "star": {
               "id": "wf4p1",
-              "name": "s4una",
+              "name": "goro",
               "pos": "entry"
             },
             "strength": 83.4000015258789,
-            "tag": "PN"
+            "tag": "rat"
           },
           {
             "country": "se",
             "id": "wf1",
-            "name": "Frostbyte Five",
+            "name": "Pirates in Pyjamas",
             "star": {
               "id": "wf1p4",
-              "name": "k4l1",
+              "name": "zeta",
               "pos": "lurk"
             },
             "strength": 75.5,
-            "tag": "fb5"
+            "tag": "PiP"
           }
         ],
         "games": [
@@ -10095,7 +10320,7 @@
           "top",
           "top"
         ],
-        "name": "Night Bus Cup",
+        "name": "EuroLeague Cup",
         "places": [],
         "region": "eu"
       },
@@ -10104,50 +10329,50 @@
           {
             "country": "pl",
             "id": "wee2",
-            "name": "Block Nine",
+            "name": "Hexagram",
             "star": {
               "id": "wee2p1",
-              "name": "f1zz",
+              "name": "TaS",
               "pos": "entry"
             },
             "strength": 81.4000015258789,
-            "tag": "B9"
+            "tag": "Hx"
           },
           {
             "country": "ru",
             "id": "wf6",
-            "name": "Kvass",
+            "name": "Vortex.pro",
             "star": {
               "id": "wf6p1",
-              "name": "medv3d",
+              "name": "TeX",
               "pos": "entry"
             },
             "strength": 77.80000305175781,
-            "tag": "kvs"
+            "tag": "Vx"
           },
           {
             "country": "ua",
             "id": "wee3",
-            "name": "Tram Depot",
+            "name": "Backward Gaming",
             "star": {
               "id": "wee3p3",
-              "name": "k4sza",
+              "name": "Flatbread",
               "pos": "support"
             },
             "strength": 75.19999694824219,
-            "tag": "TD"
+            "tag": "BWD"
           },
           {
             "country": "ru",
             "id": "wee4",
-            "name": "Samovar",
+            "name": "h3k",
             "star": {
               "id": "wee4p1",
-              "name": "tr4mvai",
+              "name": "yeAst",
               "pos": "entry"
             },
             "strength": 74.9000015258789,
-            "tag": "SMV"
+            "tag": "h3k"
           }
         ],
         "games": [
@@ -10197,7 +10422,7 @@
           "top",
           "top"
         ],
-        "name": "Stairwell Cup",
+        "name": "ECL Cup",
         "places": [],
         "region": "ee"
       },
@@ -10206,50 +10431,50 @@
           {
             "country": "cn",
             "id": "was3",
-            "name": "Instant Noodle Union",
+            "name": "wNw",
             "star": {
               "id": "was3p1",
-              "name": "k1mbap",
+              "name": "Jingle",
               "pos": "entry"
             },
             "strength": 82.5999984741211,
-            "tag": "INU"
+            "tag": "wNw"
           },
           {
             "country": "kr",
             "id": "wf5",
-            "name": "Seoul Static",
+            "name": "WeMade WOLF",
             "star": {
               "id": "wf5p2",
-              "name": "s3oul",
+              "name": "clapper",
               "pos": "awp"
             },
             "strength": 81.0,
-            "tag": "SST"
+            "tag": "WOLF"
           },
           {
             "country": "kr",
             "id": "was2",
-            "name": "PC Bang Ghosts",
+            "name": "Prototype_kr",
             "star": {
               "id": "was2p1",
-              "name": "b4ngseat",
+              "name": "Heeyo",
               "pos": "entry"
             },
             "strength": 75.9000015258789,
-            "tag": "PBG"
+            "tag": "pkr"
           },
           {
             "country": "jp",
             "id": "was4",
-            "name": "Last Train",
+            "name": "Taloo",
             "star": {
               "id": "was4p2",
-              "name": "d1msum",
+              "name": "GoodPistol",
               "pos": "awp"
             },
             "strength": 73.80000305175781,
-            "tag": "LTR"
+            "tag": "TL"
           }
         ],
         "games": [
@@ -10299,7 +10524,7 @@
           "top",
           "top"
         ],
-        "name": "Seat 14 Cup",
+        "name": "PC Bang Cup",
         "places": [],
         "region": "as"
       },
@@ -10308,26 +10533,26 @@
           {
             "country": "tr",
             "id": "wme2",
-            "name": "Bosphorus Five",
+            "name": "Dark Corridor",
             "star": {
               "id": "wme2p2",
-              "name": "j4cana",
+              "name": "xylo",
               "pos": "awp"
             },
             "strength": 77.0,
-            "tag": "B5"
+            "tag": "DC"
           },
           {
             "country": "za",
             "id": "wme1",
-            "name": "Cape Lag",
+            "name": "Desperado Gaming",
             "star": {
               "id": "wme1p2",
-              "name": "b1ltong",
+              "name": "racoon",
               "pos": "awp"
             },
             "strength": 75.9000015258789,
-            "tag": "CL"
+            "tag": "DSP"
           },
           {
             "country": "eg",
@@ -10398,7 +10623,7 @@
           "top",
           "top"
         ],
-        "name": "Rooftop Cup",
+        "name": "NetWeb Cup",
         "places": [],
         "region": "me"
       },
@@ -10431,26 +10656,26 @@
           {
             "country": "au",
             "id": "woc3",
-            "name": "Southern Cross",
+            "name": "Team Antibody",
             "star": {
               "id": "woc3p1",
-              "name": "g4lah",
+              "name": "Messy",
               "pos": "entry"
             },
             "strength": 76.5999984741211,
-            "tag": "SX"
+            "tag": "AB"
           },
           {
             "country": "au",
             "id": "woc4",
-            "name": "Arvo Rush",
+            "name": "Mindbreak",
             "star": {
               "id": "woc4p2",
-              "name": "l4mington",
+              "name": "Currandus",
               "pos": "awp"
             },
             "strength": 75.5999984741211,
-            "tag": "AR"
+            "tag": "MB"
           }
         ],
         "games": [
@@ -10500,7 +10725,7 @@
           "top",
           "top"
         ],
-        "name": "High Ping Cup",
+        "name": "CFL Cup",
         "places": [],
         "region": "oc"
       }
@@ -10519,134 +10744,134 @@
           {
             "country": "us",
             "id": "bh",
-            "name": "Basement Heroes",
+            "name": "Ascension",
             "star": {
               "id": "nap",
-              "name": "Nap",
+              "name": "Sable",
               "pos": "awp"
             },
             "strength": 68.0999984741211,
-            "tag": "bH"
+            "tag": "aSc"
           },
           {
             "country": "us",
             "id": "56k",
-            "name": "56k Warriors",
+            "name": "Lethal Injection",
             "star": {
               "id": "sixtyping",
-              "name": "60p1ng",
+              "name": "Kestrel",
               "pos": "awp"
             },
             "strength": 52.599998474121094,
-            "tag": "56k"
+            "tag": "LI"
           },
           {
             "country": "us",
             "id": "duh",
-            "name": "Dial-Up Heroes",
+            "name": "Velocity Gaming",
             "star": {
               "id": "handshake",
-              "name": "hndshk",
+              "name": "Hawk",
               "pos": "awp"
             },
             "strength": 56.0,
-            "tag": "DUH"
+            "tag": "vG"
           },
           {
             "country": "us",
             "id": "nsn",
-            "name": "No Scope Needed",
+            "name": "Absolute Zero",
             "star": {
               "id": "quickscope",
-              "name": "qu1ckscope",
+              "name": "Kelvin",
               "pos": "awp"
             },
             "strength": 61.900001525878906,
-            "tag": "NSN"
+            "tag": "a0"
           },
           {
             "country": "us",
             "id": "cad",
-            "name": "Ctrl Alt Defeat",
+            "name": "Kinetic",
             "star": {
               "id": "bluescreen",
-              "name": "blu3screen",
+              "name": "Ash",
               "pos": "awp"
             },
             "strength": 62.5,
-            "tag": "CAD"
+            "tag": "kNt"
           },
           {
             "country": "us",
             "id": "pr",
-            "name": "Pixel Reapers",
+            "name": "Outlaws",
             "star": {
               "id": "scythe",
               "name": "scythe",
               "pos": "awp"
             },
             "strength": 65.5,
-            "tag": "PR"
+            "tag": "OL"
           },
           {
             "country": "us",
             "id": "lb",
-            "name": "Last Bullet",
+            "name": "Syndicate",
             "star": {
               "id": "chamber",
-              "name": "Ch4mber",
+              "name": "Vaughn",
               "pos": "awp"
             },
             "strength": 67.19999694824219,
-            "tag": "LB"
+            "tag": "SyN"
           },
           {
             "country": "us",
             "id": "ns",
-            "name": "Night Shift",
+            "name": "Rampage Gaming",
             "star": {
               "id": "lawnchair",
-              "name": "lawnchair",
+              "name": "Riot",
               "pos": "awp"
             },
             "strength": 67.80000305175781,
-            "tag": "NS"
+            "tag": "rmp"
           }
         ],
         "countries": [
           "us",
           "ca"
         ],
-        "cup": "Dial Tone Cup",
+        "cup": "CXL Cup",
         "home": true,
         "id": "na",
-        "league": "Dial Tone League"
+        "league": "CXL – Cyberstrike Amateur League"
       },
       {
         "clans": [
           {
             "country": "br",
             "id": "wf3",
-            "name": "Gato Preto",
+            "name": "Feito no Rio",
             "star": {
               "id": "wf3p2",
-              "name": "farof4",
+              "name": "cugo",
               "pos": "awp"
             },
             "strength": 72.0,
-            "tag": "GP"
+            "tag": "FnR"
           },
           {
             "country": "br",
             "id": "wsa2",
-            "name": "Fome Zero",
+            "name": "g4x",
             "star": {
               "id": "wsa2p2",
-              "name": "M0rtar",
+              "name": "jimbo",
               "pos": "awp"
             },
             "strength": 81.9000015258789,
-            "tag": "FZ"
+            "tag": "g4x"
           },
           {
             "country": "ar",
@@ -10663,14 +10888,14 @@
           {
             "country": "cl",
             "id": "wsa4",
-            "name": "Cobre Fino",
+            "name": "Eternity",
             "star": {
               "id": "wsa4p3",
-              "name": "bolinh4",
+              "name": "M0cktel",
               "pos": "support"
             },
             "strength": 73.5999984741211,
-            "tag": "CF"
+            "tag": "eTy"
           }
         ],
         "countries": [
@@ -10678,60 +10903,60 @@
           "ar",
           "cl"
         ],
-        "cup": "Corner Cafe Cup",
+        "cup": "LLC Cup",
         "home": false,
         "id": "sa",
-        "league": "Corner Cafe League"
+        "league": "Liga Latina de Clanes"
       },
       {
         "clans": [
           {
             "country": "se",
             "id": "wf1",
-            "name": "Frostbyte Five",
+            "name": "Pirates in Pyjamas",
             "star": {
               "id": "wf1p4",
-              "name": "k4l1",
+              "name": "zeta",
               "pos": "lurk"
             },
             "strength": 75.5,
-            "tag": "fb5"
+            "tag": "PiP"
           },
           {
             "country": "de",
             "id": "wf2",
-            "name": "Kebab Shop Kings",
+            "name": "SX Esports",
             "star": {
               "id": "wf2p2",
-              "name": "schn1tzel",
+              "name": "fisher",
               "pos": "awp"
             },
             "strength": 86.80000305175781,
-            "tag": "KSK"
+            "tag": "SX"
           },
           {
             "country": "fi",
             "id": "wf4",
-            "name": "Polar Night",
+            "name": "ratsports",
             "star": {
               "id": "wf4p1",
-              "name": "s4una",
+              "name": "goro",
               "pos": "entry"
             },
             "strength": 83.4000015258789,
-            "tag": "PN"
+            "tag": "rat"
           },
           {
             "country": "uk",
             "id": "weu4",
-            "name": "Tea Break Tactics",
+            "name": "Frantic",
             "star": {
               "id": "weu4p1",
-              "name": "cuppa",
+              "name": "fl0rist",
               "pos": "entry"
             },
             "strength": 85.69999694824219,
-            "tag": "TBT"
+            "tag": "frn"
           }
         ],
         "countries": [
@@ -10744,60 +10969,60 @@
           "dk",
           "es"
         ],
-        "cup": "Night Bus Cup",
+        "cup": "EuroLeague Cup",
         "home": false,
         "id": "eu",
-        "league": "Night Bus League"
+        "league": "ClanHub EuroLeague"
       },
       {
         "clans": [
           {
             "country": "ru",
             "id": "wf6",
-            "name": "Kvass",
+            "name": "Vortex.pro",
             "star": {
               "id": "wf6p1",
-              "name": "medv3d",
+              "name": "TeX",
               "pos": "entry"
             },
             "strength": 77.80000305175781,
-            "tag": "kvs"
+            "tag": "Vx"
           },
           {
             "country": "pl",
             "id": "wee2",
-            "name": "Block Nine",
+            "name": "Hexagram",
             "star": {
               "id": "wee2p1",
-              "name": "f1zz",
+              "name": "TaS",
               "pos": "entry"
             },
             "strength": 81.4000015258789,
-            "tag": "B9"
+            "tag": "Hx"
           },
           {
             "country": "ua",
             "id": "wee3",
-            "name": "Tram Depot",
+            "name": "Backward Gaming",
             "star": {
               "id": "wee3p3",
-              "name": "k4sza",
+              "name": "Flatbread",
               "pos": "support"
             },
             "strength": 75.19999694824219,
-            "tag": "TD"
+            "tag": "BWD"
           },
           {
             "country": "ru",
             "id": "wee4",
-            "name": "Samovar",
+            "name": "h3k",
             "star": {
               "id": "wee4p1",
-              "name": "tr4mvai",
+              "name": "yeAst",
               "pos": "entry"
             },
             "strength": 74.9000015258789,
-            "tag": "SMV"
+            "tag": "h3k"
           }
         ],
         "countries": [
@@ -10805,60 +11030,60 @@
           "ru",
           "ua"
         ],
-        "cup": "Stairwell Cup",
+        "cup": "ECL Cup",
         "home": false,
         "id": "ee",
-        "league": "Stairwell League"
+        "league": "Eastern Cyber League"
       },
       {
         "clans": [
           {
             "country": "kr",
             "id": "wf5",
-            "name": "Seoul Static",
+            "name": "WeMade WOLF",
             "star": {
               "id": "wf5p2",
-              "name": "s3oul",
+              "name": "clapper",
               "pos": "awp"
             },
             "strength": 81.0,
-            "tag": "SST"
+            "tag": "WOLF"
           },
           {
             "country": "kr",
             "id": "was2",
-            "name": "PC Bang Ghosts",
+            "name": "Prototype_kr",
             "star": {
               "id": "was2p1",
-              "name": "b4ngseat",
+              "name": "Heeyo",
               "pos": "entry"
             },
             "strength": 75.9000015258789,
-            "tag": "PBG"
+            "tag": "pkr"
           },
           {
             "country": "cn",
             "id": "was3",
-            "name": "Instant Noodle Union",
+            "name": "wNw",
             "star": {
               "id": "was3p1",
-              "name": "k1mbap",
+              "name": "Jingle",
               "pos": "entry"
             },
             "strength": 82.5999984741211,
-            "tag": "INU"
+            "tag": "wNw"
           },
           {
             "country": "jp",
             "id": "was4",
-            "name": "Last Train",
+            "name": "Taloo",
             "star": {
               "id": "was4p2",
-              "name": "d1msum",
+              "name": "GoodPistol",
               "pos": "awp"
             },
             "strength": 73.80000305175781,
-            "tag": "LTR"
+            "tag": "TL"
           }
         ],
         "countries": [
@@ -10866,36 +11091,36 @@
           "cn",
           "jp"
         ],
-        "cup": "Seat 14 Cup",
+        "cup": "PC Bang Cup",
         "home": false,
         "id": "as",
-        "league": "Seat 14 League"
+        "league": "PC Bang Pro League"
       },
       {
         "clans": [
           {
             "country": "za",
             "id": "wme1",
-            "name": "Cape Lag",
+            "name": "Desperado Gaming",
             "star": {
               "id": "wme1p2",
-              "name": "b1ltong",
+              "name": "racoon",
               "pos": "awp"
             },
             "strength": 75.9000015258789,
-            "tag": "CL"
+            "tag": "DSP"
           },
           {
             "country": "tr",
             "id": "wme2",
-            "name": "Bosphorus Five",
+            "name": "Dark Corridor",
             "star": {
               "id": "wme2p2",
-              "name": "j4cana",
+              "name": "xylo",
               "pos": "awp"
             },
             "strength": 77.0,
-            "tag": "B5"
+            "tag": "DC"
           },
           {
             "country": "eg",
@@ -10927,10 +11152,10 @@
           "tr",
           "eg"
         ],
-        "cup": "Rooftop Cup",
+        "cup": "NetWeb Cup",
         "home": false,
         "id": "me",
-        "league": "Rooftop League"
+        "league": "NetWeb Gaming League"
       },
       {
         "clans": [
@@ -10961,40 +11186,40 @@
           {
             "country": "au",
             "id": "woc3",
-            "name": "Southern Cross",
+            "name": "Team Antibody",
             "star": {
               "id": "woc3p1",
-              "name": "g4lah",
+              "name": "Messy",
               "pos": "entry"
             },
             "strength": 76.5999984741211,
-            "tag": "SX"
+            "tag": "AB"
           },
           {
             "country": "au",
             "id": "woc4",
-            "name": "Arvo Rush",
+            "name": "Mindbreak",
             "star": {
               "id": "woc4p2",
-              "name": "l4mington",
+              "name": "Currandus",
               "pos": "awp"
             },
             "strength": 75.5999984741211,
-            "tag": "AR"
+            "tag": "MB"
           }
         ],
         "countries": [
           "au",
           "nz"
         ],
-        "cup": "High Ping Cup",
+        "cup": "CFL Cup",
         "home": false,
         "id": "oc",
-        "league": "High Ping League"
+        "league": "CyberFragger League"
       }
     ],
     "top": "invite",
-    "topName": "Dial Tone Invite",
+    "topName": "CXL Invite",
     "waiting": 9,
     "weeks": {
       "cut": 4,
@@ -11004,7 +11229,7 @@
   },
   "worlds": {
     "cost": 160,
-    "cup": "Dial Tone Cup",
+    "cup": "CXL Cup",
     "holds": null,
     "how": null,
     "instead": null,
@@ -11017,7 +11242,7 @@
       "de_aztec"
     ],
     "qualified": false,
-    "top": "Dial Tone Invite",
+    "top": "CXL Invite",
     "waitingField": false,
     "waitingSure": null
   },

@@ -1768,8 +1768,8 @@ fn botfriends_routes_follow_the_policy() {
 fn botmemory_routes_follow_the_policy() {
     let none = json!({});
     assert_eq!(routes::policy("GET", "/api/botmemory", &none), routes::Policy::Read);
-    match routes::policy("POST", "/api/botmemory/clear", &json!({"bot": "Nap"})) {
-        routes::Policy::Ask(w) => assert!(w.contains("this bot remembers") && w.contains("Nap"), "{w}"),
+    match routes::policy("POST", "/api/botmemory/clear", &json!({"bot": "Sable"})) {
+        routes::Policy::Ask(w) => assert!(w.contains("this bot remembers") && w.contains("Sable"), "{w}"),
         other => panic!("clearing one bot asks: {other:?}"),
     }
     match routes::policy("POST", "/api/botmemory/clear", &none) {
@@ -1783,8 +1783,8 @@ fn botmemory_routes_follow_the_policy() {
         other => panic!("clearing a server's asks: {other:?}"),
     }
     // one moment: asks, naming the bot, the kind and when it first happened
-    match routes::policy("POST", "/api/botmemory/forget", &json!({"bot": "Nap", "kind": "tk", "first": 1700000000})) {
-        routes::Policy::Ask(w) => assert!(w.contains("one moment") && w.contains("Nap") && w.contains("tk") && w.contains("1700000000"), "{w}"),
+    match routes::policy("POST", "/api/botmemory/forget", &json!({"bot": "Sable", "kind": "tk", "first": 1700000000})) {
+        routes::Policy::Ask(w) => assert!(w.contains("one moment") && w.contains("Sable") && w.contains("tk") && w.contains("1700000000"), "{w}"),
         other => panic!("forgetting a moment asks: {other:?}"),
     }
     // the switch is a plain change (on or off, your game's or a server's)

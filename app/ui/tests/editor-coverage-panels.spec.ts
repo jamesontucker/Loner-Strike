@@ -53,9 +53,9 @@ test("Inspect, a brush: Transform fields, textures, wall thickness and every but
   }
   await select(page, { brushes: [m.a] });
   // Flip X / Y / Z and Turn 90° buttons
-  for (const ax of ["X", "Y", "Z"]) {
+  for (const brrr of ["X", "Y", "Z"]) {
     const before = await st(page, (s) => s.doc.revision);
-    await page.locator(".tools-panel").getByRole("button", { name: ax, exact: true }).first().click();
+    await page.locator(".tools-panel").getByRole("button", { name: brrr, exact: true }).first().click();
     await expect.poll(() => st(page, (s) => s.doc.revision)).not.toBe(before);
   }
   // Paste special… opens its dialog

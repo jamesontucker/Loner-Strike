@@ -716,9 +716,9 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_toasts_launch_the_page_and_never_the_installed_app_in_tests() {
-        let x = wintoast::xml("A & B: Career", "<Leek> in #clan wants an answer.", "loner-strike-notifytest://career/c-1/locker/~clan");
+        let x = wintoast::xml("A & B: Career", "<Vex> in #clan wants an answer.", "loner-strike-notifytest://career/c-1/locker/~clan");
         assert!(x.contains(r#"launch="loner-strike-notifytest://career/c-1/locker/~clan""#) && x.contains(r#"activationType="protocol""#));
-        assert!(x.contains("A &amp; B") && x.contains("&lt;Leek&gt;"));
+        assert!(x.contains("A &amp; B") && x.contains("&lt;Vex&gt;"));
         assert_eq!(wintoast::aumid(), std::env::var("LS_TOAST_AUMID").unwrap_or_else(|_| wintoast::TEST_AUMID.into()));
         assert_ne!(wintoast::aumid(), "gg.lonerstrike.app");
         assert_ne!(wintoast::scheme(), crate::deeplink::SCHEME);

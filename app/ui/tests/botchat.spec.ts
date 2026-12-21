@@ -338,7 +338,7 @@ test("Hobbies: taking one out says what names it first; renaming Loner-Strike's 
 // wrong (U-005); taking out one Career players and bot friends are into says so (U-042)
 test("Hobbies: renamed twice is one rename; words checked as typed; Career players and bot friends named", async ({ page }) => {
   const posts: Post[] = [];
-  const uses = { ...fx("hobby-uses-wow"), kinds: [], pairs: [], named: [], chat: { shipped: { en: 3 }, mine: [], words: [] }, career: ["Celery (Basement Heroes)", "Nap (Basement Heroes)", "Ethan007 (Basement Heroes)"], friends: ["Pip"], builtin: true };
+  const uses = { ...fx("hobby-uses-wow"), kinds: [], pairs: [], named: [], chat: { shipped: { en: 3 }, mine: [], words: [] }, career: ["Mara (Ascension)", "Sable (Ascension)", "Ethan007 (Ascension)"], friends: ["Pip"], builtin: true };
   const errors = await openHobbies(page, posts, uses);
   const rows = page.locator(".pp-hob-row");
   // skate (its own word "skateboarding") -> skating -> boarding
@@ -367,7 +367,7 @@ test("Hobbies: renamed twice is one rename; words checked as typed; Career playe
   // taking out work: Career's players and a bot friend into it keep it (one of Loner-Strike's own)
   await rows.filter({ hasText: "bots type “work”" }).getByRole("button", { name: "Remove" }).click();
   const sheet = page.getByRole("group", { name: /Taking out/ });
-  await expect(sheet).toContainText("3 Career players are into it (Celery (Basement Heroes), Nap (Basement Heroes), and Ethan007 (Basement Heroes))");
+  await expect(sheet).toContainText("3 Career players are into it (Mara (Ascension), Sable (Ascension), and Ethan007 (Ascension))");
   await expect(sheet).toContainText("1 bot friend is into it (Pip)");
   await expect(sheet).toContainText("They keep it: the game always knows Loner-Strike's own hobbies.");
   await expect(sheet).not.toContainText("Nothing names it");

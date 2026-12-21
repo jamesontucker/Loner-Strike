@@ -2,25 +2,25 @@
   "careers": [
     {
       "badgeLost": false,
-      "clan": "Basement Heroes",
+      "clan": "Ascension",
       "consequences": "standard",
       "dead": null,
       "game": "cstrike",
       "id": "c-20430-1",
       "losses": 1,
       "moved": false,
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "nights": 7,
       "pace": "own",
       "played": 1796853825,
       "season": "spring",
-      "tag": "bH",
+      "tag": "aSc",
       "week": 5,
       "wins": 3,
       "year": 2004,
       "card": {
         "league": {
-          "name": "Dial Tone League",
+          "name": "CXL Open",
           "division": "open"
         },
         "place": 2,
@@ -28,13 +28,13 @@
         "next": [
           {
             "kind": "scrim",
-            "vs": "Sauna Rush",
+            "vs": "Hiisi",
             "map": "de_parkade",
             "at": null
           },
           {
             "kind": "match",
-            "vs": "Night Shift",
+            "vs": "Rampage Gaming",
             "map": "de_parkade",
             "at": null
           }
@@ -43,7 +43,7 @@
         "role": {
           "kind": "player",
           "pos": "anchor",
-          "caller": "Celery"
+          "caller": "Mara"
         },
         "seed": "c-20430-1",
         "rivals": "normal",
@@ -61,25 +61,25 @@
     },
     {
       "badgeLost": false,
-      "clan": "Night Shift",
+      "clan": "Rampage Gaming",
       "consequences": "hardcore",
       "dead": null,
       "game": "cstrike",
       "id": "c-20430-2",
       "losses": 19,
       "moved": false,
-      "name": "Night Shift",
+      "name": "Rampage Gaming",
       "nights": 0,
       "pace": "realtime",
       "played": 1796253825,
       "season": "winter",
-      "tag": "NS",
+      "tag": "rmp",
       "week": 3,
       "wins": 41,
       "year": 2005,
       "card": {
         "league": {
-          "name": "Dial Tone League",
+          "name": "CXL Open",
           "division": "main"
         },
         "place": 3,
@@ -87,7 +87,7 @@
         "next": [
           {
             "kind": "match",
-            "vs": "Last Bullet",
+            "vs": "Syndicate",
             "map": "de_ferry",
             "at": 1797000000
           }
@@ -140,7 +140,7 @@
       "year": 2004,
       "card": {
         "league": {
-          "name": "Dial Tone League",
+          "name": "CXL Open",
           "division": "open"
         },
         "place": 4,
@@ -148,13 +148,13 @@
         "next": [
           {
             "kind": "scrim",
-            "vs": "Sauna Rush",
+            "vs": "Hiisi",
             "map": "de_parkade",
             "at": null
           },
           {
             "kind": "match",
-            "vs": "Night Shift",
+            "vs": "Rampage Gaming",
             "map": "de_parkade",
             "at": null
           }
@@ -199,7 +199,7 @@
       "year": 2006,
       "card": {
         "league": {
-          "name": "Dial Tone League",
+          "name": "CXL Open",
           "division": "premier"
         },
         "place": 1,
@@ -207,13 +207,13 @@
         "next": [
           {
             "kind": "scrim",
-            "vs": "Sauna Rush",
+            "vs": "Hiisi",
             "map": "de_parkade",
             "at": null
           },
           {
             "kind": "match",
-            "vs": "Night Shift",
+            "vs": "Rampage Gaming",
             "map": "de_parkade",
             "at": null
           }
@@ -240,7 +240,7 @@
     },
     {
       "badgeLost": false,
-      "clan": "Basement Heroes",
+      "clan": "Ascension",
       "consequences": "hardcore",
       "dead": {
         "how": "walkout",
@@ -251,12 +251,12 @@
       "id": "c-20430-5",
       "losses": 0,
       "moved": false,
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "nights": 0,
       "pace": "own",
       "played": 1796853825,
       "season": "summer",
-      "tag": "bH",
+      "tag": "aSc",
       "week": 1,
       "wins": 0,
       "year": 2004

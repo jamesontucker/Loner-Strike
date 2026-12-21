@@ -62,7 +62,7 @@ fn bots1(ini: &str) -> usize {
     ini.lines().find(|l| l.starts_with("bots1=")).map(|l| l["bots1=".len()..].trim_matches('"').split(',').filter(|s| !s.is_empty()).count()).unwrap_or(0)
 }
 
-/// Plays the season to its end (the World Finals stayed home from); `score` a fixed score for a
+/// Plays the season to its end (the World Cyber Gathering stayed home from); `score` a fixed score for a
 /// night, None the quick model. False when it got stuck.
 fn play_out(c: &mut Career, score: &dyn Fn(&Career, &Night) -> Option<[u32; 2]>) -> bool {
     for _ in 0..500 {
@@ -425,7 +425,7 @@ fn l13_names_fit_in_bytes() {
     let host = ini.lines().find(|l| l.starts_with("hostname=")).unwrap()["hostname=".len()..].len();
     assert!(host <= 60, "{host}");
     // (Latin names as before)
-    assert_eq!(night::safe_name("Leek"), "Leek");
+    assert_eq!(night::safe_name("Vex"), "Vex");
 }
 
 /// L-14: deleting a career takes its recordings, never one another career still names

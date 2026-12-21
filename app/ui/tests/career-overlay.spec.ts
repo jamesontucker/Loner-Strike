@@ -116,7 +116,7 @@ test("the Overlay page: a Career match adds the Career tab, and mode, map and bo
   await expect(panel.locator(".ovsc")).toContainText("9 : 7");
   await expect(panel).toContainText("Round 17, second half, you are T");
   await expect(panel.getByRole("button", { name: "Timeout (1 left)" })).toBeVisible();
-  await expect(pg.locator(".ovhmsg")).toContainText("Celery: you hold mid doors");
+  await expect(pg.locator(".ovhmsg")).toContainText("Mara: you hold mid doors");
   await shot(page, "19-career");
   await panel.getByRole("tab", { name: "Game" }).click();
   await expect(panel.getByRole("button", { name: "Switch…" })).toBeDisabled();
@@ -295,14 +295,14 @@ test("the overlay window over a Career night: the Career tab first, the league's
   await expect(panel.getByRole("tab", { name: "Career" })).toHaveAttribute("aria-selected", "true");
   await expect(panel.locator(".ovsc")).toContainText("4 : 3");
   await expect(panel).toContainText("Round 8, second half");
-  await expect(panel.locator(".ovd")).toContainText("Celery");
+  await expect(panel.locator(".ovd")).toContainText("Mara");
   await shot(page, "window-career");
   await panel.getByRole("button", { name: "Timeout" }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/scrim/action")?.[1]).toEqual({ action: "timeout" });
   // suggest a plan to the caller: the Career page's call box
   await panel.getByRole("button", { name: "Suggest a plan" }).click();
   await panel.getByRole("combobox", { name: "Plan" }).fill("Rush B");
-  await panel.getByRole("button", { name: "Suggest it to Celery" }).click();
+  await panel.getByRole("button", { name: "Suggest it to Mara" }).click();
   await expect.poll(() => posts.find(([p]) => p.endsWith("/call"))?.[1]).toMatchObject({ how: "suggest", plan: "Rush B" });
   await panel.getByRole("tab", { name: "Game" }).click();
   await expect(panel.getByRole("button", { name: "Switch…" })).toBeDisabled();

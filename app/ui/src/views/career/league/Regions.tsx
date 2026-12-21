@@ -1,6 +1,6 @@
 // The world on the League tab (career/regions.rs, Career phase B): the seven regions on the map with
 // their leagues and best clans, this season's regional cups (yours as a bracket, the others as
-// cards), who flies to the World Finals and how, and the world's history. A first-time player gets
+// cards), who flies to the World Cyber Gathering and how, and the world's history. A first-time player gets
 // the "how do I get there" line for where they stand now.
 import { postJson, useActions } from "../../../api";
 import { useT, type T } from "../../../i18n";
@@ -11,8 +11,9 @@ import "./regions.css";
 import { failed, type Career, type Fail, type View, type WorldClan, type WorldGame, type WorldView } from "../types";
 import type { Tab } from "../parts";
 import { goTo, howLabel, useReplay } from "../weekKit";
+import { WorldBadge } from "../worldBadges";
 
-/** The career view's World Finals extras (regions.rs worlds_view): how you got into the field, your
+/** The career view's World Cyber Gathering extras (regions.rs worlds_view): how you got into the field, your
  *  top division's and your region's cup's names, who goes if you stay home, and whether a trip
  *  waiting on the field is sure (else it hangs on your region's cup: the champion's name, and
  *  whether you can still win the cup yourself) */
@@ -23,7 +24,7 @@ const clanOf = (c: Career, id: string): ClanLike => (id === c.clan.id ? c.clan :
 
 export const regionName = (t: T, id: string) => t(`league2.regions.${id}.name`);
 
-/** How your region's clans get to the World Finals, from where you stand now */
+/** How your region's clans get to the World Cyber Gathering, from where you stand now */
 export function pathLine(t: T, view: View) {
   const w = view.world;
   const c = view.career;
@@ -43,7 +44,7 @@ function gameState(t: T, g: WorldGame) {
   return t("league.toPlay");
 }
 
-/** A cup's or the World Finals' game; with `openTab`, Watch live while it's on the hidden server and
+/** A cup's or the World Cyber Gathering's game; with `openTab`, Watch live while it's on the hidden server and
  *  Replay once its recording is in (the live match page: career/live/) */
 export function GameRow({ c, g, label, openTab }: { c: Career; g: WorldGame; label: string; openTab?: (t: Tab) => void }) {
   const { t } = useT("career");
@@ -104,7 +105,7 @@ export function RegionCaption({ view, sel }: { view: View; sel: string }) {
   return (
     <div className="lg-wcap rg-cap" data-region={sel}>
       <p>
-        <b className="lg-sig">{r.home ? c.league?.name ?? r.league : r.league}.</b> {/* (a league of your own isn't the region's story league: no note under it; K-43) */}{!(r.home && c.customLeague) && t(`league2.regions.${sel}.note`)}
+        <b className="lg-sig"><WorldBadge name={r.home ? c.league?.name ?? r.league : r.league} size={22} />{r.home ? c.league?.name ?? r.league : r.league}.</b> {/* (a league of your own isn't the region's story league: no note under it; K-43) */}{!(r.home && c.customLeague) && t(`league2.regions.${sel}.note`)}
         {best && <> {t("worldView.toBeat", { clan: best.name })}</>}
         {!r.home && !best && <> {t("worldView.unknown", { cup: r.cup, week: w.weeks.cut })}</>}
       </p>
@@ -135,7 +136,7 @@ function SettleButton({ view, setView }: { view: View; setView: (v: View) => voi
   return <BusyButton className="btn" busy={busy(key)} label={t("worldView.settle", { count: view.world?.waiting ?? 0 })} busyLabel={t("worldView.settling")} onClick={settle} />;
 }
 
-/** This season's regional cups: how your region's clans get to the World Finals, your cup as a
+/** This season's regional cups: how your region's clans get to the World Cyber Gathering, your cup as a
  * bracket, the other six as cards, and who flies once it's known */
 export function RegionalCups({ view, setView, openTab }: { view: View; setView: (v: View) => void; openTab?: (t: Tab) => void }) {
   const { t } = useT("career");
@@ -185,7 +186,7 @@ export function RegionalCups({ view, setView, openTab }: { view: View; setView: 
   );
 }
 
-/** Who flies to the World Finals (once it's known), and the trip waiting on the last cups */
+/** Who flies to the World Cyber Gathering (once it's known), and the trip waiting on the last cups */
 function Field({ view, setView }: { view: View; setView: (v: View) => void }) {
   const { t } = useT("career");
   const c = view.career;
@@ -221,7 +222,7 @@ function Field({ view, setView }: { view: View; setView: (v: View) => void }) {
   );
 }
 
-/** The World Finals and the regional cups of seasons past */
+/** The World Cyber Gathering and the regional cups of seasons past */
 export function WorldHistory({ view }: { view: View }) {
   const { t } = useT("career");
   const h = view.world?.history ?? [];

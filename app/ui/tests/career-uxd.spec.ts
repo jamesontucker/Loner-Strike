@@ -91,7 +91,7 @@ function coopCareer() {
   v.career.coop = { on: true };
   v.career.players = v.career.players.map((p: V) => (p.id === "squishy" ? { ...p, bench: true } : p));
   v.career.players.push({ id: "coop-m1", name: "Kev", clan: v.career.clan.id, pos: "entry", stats: { aim: 60, reflexes: 55, nerve: 50, teamwork: 50, aggression: 70, utility: 45 }, gun: "ak47", age: 24, region: "uk", feel: 0, morale: 0, bench: false, memories: [], coop: "m1" });
-  const friend = { id: "m1", name: "Kev", steam: true, player: { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady" }, seen: Math.floor(Date.now() / 1000) - 10, online: true, officer: false, version: "2.0.0", added: "2026-12-10 20:00", ready: null, measured: null };
+  const friend = { id: "m1", name: "Kev", steam: true, player: { id: "coop-m1", name: "Kev", game_name: "[aSc]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady" }, seen: Math.floor(Date.now() / 1000) - 10, online: true, officer: false, version: "2.0.0", added: "2026-12-10 20:00", ready: null, measured: null };
   const hv = {
     on: true, host: "Gizmo", settings: { wait: 3, pings: false, balance: true, binding: false, spectators: false, port: 27015, game_address: "" },
     friends: [friend], invites: [], max_friends: 4, people: 2, cap: 10, reach: { addresses: ["203.0.113.40"], port: 27030 }, ready: null as V | null, server: null,
@@ -166,10 +166,10 @@ test("P3: New career's Hardcore says how a clan really dies", async ({ page }) =
   await expect(page.locator(".content")).not.toContainText("broke a whole season");
 });
 
-/** the overlay window over a Career night where Celery calls, his live state from the night's feed */
+/** the overlay window over a Career night where Mara calls, his live state from the night's feed */
 async function overlay(page: Page, celeryAlive: boolean, posts: [string, Record<string, unknown>][]) {
   const view = fixture("calling");
-  const feed = { ok: true, on: true, phase: "live", round: 7, maxrounds: 12, half: 2, score: [4, 3], players: [{ n: 3, id: "celery", name: "[bH]Celery", clan: 0, bot: true, side: "CT", alive: celeryAlive, hp: celeryAlive ? 100 : 0, x: null, y: null, z: null, yaw: null, k: 2, d: 3 }], kills: [], last: 0 };
+  const feed = { ok: true, on: true, phase: "live", round: 7, maxrounds: 12, half: 2, score: [4, 3], players: [{ n: 3, id: "celery", name: "[aSc]Mara", clan: 0, bot: true, side: "CT", alive: celeryAlive, hp: celeryAlive ? 100 : 0, x: null, y: null, z: null, yaw: null, k: 2, d: 3 }], kills: [], last: 0 };
   const handle = (path: string) => {
     if (path === "/api/career") {
       const l = fixture("list");
@@ -196,19 +196,19 @@ test("P7: a dead bot caller: the overlay says so, and the call box says his answ
   const panel = await overlay(page, false, posts);
   await expect(panel.locator(".ovd [data-caller-down]")).toHaveText(/dead: a suggestion waits for the next round/, { timeout: 8000 });
   await panel.getByRole("button", { name: "Suggest a plan" }).click();
-  await expect(panel.locator("[data-caller-down]").last()).toHaveText("Celery is dead. Your suggestion gets an answer when the next round starts.");
+  await expect(panel.locator("[data-caller-down]").last()).toHaveText("Mara is dead. Your suggestion gets an answer when the next round starts.");
   await expect(panel.getByRole("button", { name: /^Suggest it to/ })).toHaveCount(0);
   await panel.getByRole("combobox", { name: "Plan" }).fill("Rush B");
   await panel.getByRole("button", { name: "Suggest it for the next round" }).click();
   await expect.poll(() => posts.find(([p]) => p.endsWith("/call"))?.[1]).toMatchObject({ how: "suggest", plan: "Rush B" });
-  await expect(page.getByText("Suggested Rush B. Celery is dead: the answer comes in the game's chat when the next round starts.")).toBeVisible();
+  await expect(page.getByText("Suggested Rush B. Mara is dead: the answer comes in the game's chat when the next round starts.")).toBeVisible();
   await shot(page, "overlay-caller-dead");
 });
 
 test("P7: a living caller is suggested to by name, as before", async ({ page }) => {
   const panel = await overlay(page, true, []);
   await panel.getByRole("button", { name: "Suggest a plan" }).click();
-  await expect(panel.getByRole("button", { name: "Suggest it to Celery" })).toBeVisible({ timeout: 8000 });
+  await expect(panel.getByRole("button", { name: "Suggest it to Mara" })).toBeVisible({ timeout: 8000 });
   await expect(panel.locator("[data-caller-down]")).toHaveCount(0);
 });
 

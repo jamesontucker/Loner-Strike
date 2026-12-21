@@ -146,7 +146,7 @@ fn bills(c: &mut Career, night: &str, lines: &mut Vec<Value>) {
 
 /// One spend or income outside the week's money (gear, a cup, a transfer), in the ledger
 /// One money move outside the week's bills (a cup, gear, a Locker room spend, the season's prize
-/// and entry fee, the World Finals): its own entry, stamped with the week and season it's in
+/// and entry fee, the World Cyber Gathering): its own entry, stamped with the week and season it's in
 pub fn ledger(c: &mut Career, line: Value) {
     ledger_lines(c, vec![line]);
 }

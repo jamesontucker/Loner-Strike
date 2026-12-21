@@ -152,21 +152,21 @@ mod tests {
     #[test]
     fn a_friend_comes_to_tryouts_known_and_as_themselves() {
         let mut c = own();
-        let id = recruit(&mut c, "f1", &card("Nap")).unwrap();
+        let id = recruit(&mut c, "f1", &card("Sable")).unwrap();
         let p = c.player(&id).unwrap();
         assert_eq!((p.clan.as_str(), p.arch.as_str(), p.traits.as_str(), tryouts::known(p)), (TRIAL, "joker", "humor=dry temper=chill", "seen"));
         assert_eq!(p.extra["friend"], json!("f1"));
         assert_eq!(p.stats.aim, 70, "their own level, never more");
-        assert!(recruit(&mut c, "f1", &card("Nap")).is_err(), "once");
+        assert!(recruit(&mut c, "f1", &card("Sable")).is_err(), "once");
         // a name clash gets a number
-        let other = recruit(&mut c, "f2", &card("Nap")).unwrap();
-        assert_eq!(c.player(&other).unwrap().name, "Nap2");
+        let other = recruit(&mut c, "f2", &card("Sable")).unwrap();
+        assert_eq!(c.player(&other).unwrap().name, "Sable2");
         // signed, the friend plays for you like anyone signed
         tryouts::sign(&mut c, &id).unwrap();
         assert_eq!(c.player(&id).map(|p| p.clan.clone()), Some(c.clan.id.clone()));
         // a premade career's clan isn't holding tryouts
         let mut pre = crate::career::new_career("c-p", "cstrike", 7);
-        assert!(recruit(&mut pre, "f1", &card("Nap")).is_err());
+        assert!(recruit(&mut pre, "f1", &card("Sable")).is_err());
     }
 
     #[test]
@@ -185,7 +185,7 @@ mod tests {
         assert!(home.iter().any(|p| p.id == id) && !home.iter().any(|p| p.id == "leek"));
         assert_eq!(home.len(), 4);
         assert!(ringer(&mut c, "f2", &card("Other"), Some("nap")).unwrap_err().contains("One ringer"));
-        // the night not over: still there; done: home, Leek back
+        // the night not over: still there; done: home, Vex back
         tidy(&mut c);
         assert!(c.player(&id).is_some());
         c.night_mut(&night).unwrap().state = "done".into();

@@ -854,7 +854,7 @@ pub fn default_answers(c: &mut Career) {
         if e.answer.is_some() {
             continue;
         }
-        // ("Leek waited for your answer..."; a server's or a stranger's question: nobody's name)
+        // ("Vex waited for your answer..."; a server's or a stranger's question: nobody's name)
         match c.player(&e.who).map(|p| p.name.clone()) {
             Some(name) => story::say(c, &e.chan, "*", "lockerroom:noAnswer", json!({"name": name}), &e.night),
             None => story::say(c, &e.chan, "*", "lockerroom:noAnswerAll", json!({}), &e.night),
@@ -1010,7 +1010,7 @@ pub fn view(c: &Career) -> Value {
             None if super::more::ours(&e.id) => Some(super::more::default_choice(c, e)),
             None => None,
         };
-        // (who `other` points at, by name, for the page's "Leek likes you less")
+        // (who `other` points at, by name, for the page's "Vex likes you less")
         let role_name = |r: &str| -> String {
             let id = match r {
                 "with" => e.args.get("withId").and_then(|v| v.as_str()).map(String::from),

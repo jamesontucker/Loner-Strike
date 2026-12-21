@@ -438,7 +438,7 @@ fn spoke_lately(c: &Career, who: &str, night: &str) -> bool {
     lately(c, night, 2).iter().any(|e| e.who == who)
 }
 
-/// Who tells a win's story ("my kid watched the last round"): the pre-made clan's dad (Celery)
+/// Who tells a win's story ("my kid watched the last round"): the pre-made clan's dad (Mara)
 /// when he played, else one of yours who played tonight old enough to have a kid, the best of
 /// them first; never the one who told it last, and nobody when it was told after the last four
 /// nights, two weeks (a story told every win is no story)
@@ -590,10 +590,10 @@ mod tests {
             rounds: us + them,
             map: "de_dust2".into(),
             teams: [
-                vec![line("you", "Player", 9, 7, 1, 1, 0), line("leek", "Leek", 12, 6, 4, 1, 0), line("nap", "Nap", 8, 8, 1, 2, 1), line("celery", "Celery", 5, 9, 0, 1, 0), line("squishy", "Squishy", 3, 10, 0, 4, 0)],
+                vec![line("you", "Player", 9, 7, 1, 1, 0), line("leek", "Vex", 12, 6, 4, 1, 0), line("nap", "Sable", 8, 8, 1, 2, 1), line("celery", "Mara", 5, 9, 0, 1, 0), line("squishy", "Jace", 3, 10, 0, 4, 0)],
                 vec![line("kiuas", "kiuas", 10, 8, 2, 1, 0)],
             ],
-            log: vec![super::super::save::Round { w: 0, side: "CT".into(), why: "elim".into(), clutch: "Nap".into(), vs: 2, ..Default::default() }],
+            log: vec![super::super::save::Round { w: 0, side: "CT".into(), why: "elim".into(), clutch: "Sable".into(), vs: 2, ..Default::default() }],
             ..Default::default()
         }
     }
@@ -607,7 +607,7 @@ mod tests {
         // (one about the scrim and one of the season's calls: two questions, not four)
         assert_eq!(ev, [("scrimStar", "leek"), ("move", "squishy")]);
         // the next scrim (a match between): the other one turns up: the worst, with his own deaths
-        // (Squishy 10)... once Squishy hasn't just been asked something; and the other call
+        // (Jace 10)... once Jace hasn't just been asked something; and the other call
         let mut n2 = n.clone();
         n2.id = "w1".into();
         n2.kind = "match".into();
@@ -616,21 +616,21 @@ mod tests {
         n3.id = "s2".into();
         after_night(&mut c, &n3, &outcome(7, 5));
         let ev: Vec<(&str, &str)> = c.events.iter().filter(|e| e.night == "s2").map(|e| (e.id.as_str(), e.who.as_str())).collect();
-        assert_eq!(ev, [("poach", "leek")], "Squishy spoke two nights ago, Leek was the star last time: no small talk tonight");
+        assert_eq!(ev, [("poach", "leek")], "Jace spoke two nights ago, Vex was the star last time: no small talk tonight");
         let mut n4 = n.clone();
         n4.id = "s3".into();
         after_night(&mut c, &n4, &outcome(7, 5));
         let worst = c.events.iter().find(|e| e.id == "scrimWorst").expect("the worst's turn");
         assert_eq!((worst.who.as_str(), worst.night.as_str()), ("squishy", "s3"));
         assert_eq!(worst.args["d"], 10);
-        assert_eq!(worst.args["star"], "Leek");
+        assert_eq!(worst.args["star"], "Vex");
         // everyone who played remembers the scrim with their own numbers
         let m = &c.player("celery").unwrap().memories;
         assert!(m.iter().any(|x| x.key == "memories.nightScrimWon" && x.args["d"] == 9), "{m:?}");
         assert_eq!(c.events[0].args["k"], 12);
-        // the score in the channel, and Nap's 1v2 remembered by Nap
-        assert!(c.messages.iter().any(|m| m.key == "irc.scrimWon" && m.args["us"] == 7 && m.args["vs"] == "Sauna Rush"));
-        assert!(c.messages.iter().any(|m| m.key == "irc.clutched" && m.args["name"] == "Nap" && m.args["vs"] == 2));
+        // the score in the channel, and Sable's 1v2 remembered by Sable
+        assert!(c.messages.iter().any(|m| m.key == "irc.scrimWon" && m.args["us"] == 7 && m.args["vs"] == "Hiisi"));
+        assert!(c.messages.iter().any(|m| m.key == "irc.clutched" && m.args["name"] == "Sable" && m.args["vs"] == 2));
         assert!(c.player("nap").unwrap().memories.iter().any(|m| m.key == "memories.clutched"));
         assert_eq!(waiting(&c), c.events.len());
     }
@@ -656,7 +656,7 @@ mod tests {
         after_night(&mut c, &n, &outcome(5, 7));
         // (the season's other call and the worst, as later scrims ask them)
         ask(&mut c, "poach", "leek", "leek", json!({"vs": "Night Shift"}), "scrim1");
-        ask(&mut c, "scrimWorst", "squishy", "squishy", json!({"k": 3, "d": 10, "star": "Leek", "starId": "leek"}), "scrim1");
+        ask(&mut c, "scrimWorst", "squishy", "squishy", json!({"k": 3, "d": 10, "star": "Vex", "starId": "leek"}), "scrim1");
         let squishy = c.player("squishy").unwrap().feel;
         let move_at = c.events.iter().position(|e| e.id == "move").unwrap();
         answer(&mut c, move_at, 1).unwrap();
@@ -691,7 +691,7 @@ mod tests {
         o.teams[1] = vec![line("lawnchair", "lawnchair", 25, 12, 5, 1, 1)];
         after_night(&mut c, &n, &o);
         let e = c.events.iter().find(|e| e.id == "afterLoss").unwrap();
-        assert_eq!((e.who.as_str(), e.args["blamed"].as_str(), e.args["od"].as_u64()), ("leek", Some("Squishy"), Some(4)));
+        assert_eq!((e.who.as_str(), e.args["blamed"].as_str(), e.args["od"].as_u64()), ("leek", Some("Jace"), Some(4)));
         // one question a match: the rival's taunt waits for the next one; he remembers tonight anyway
         assert!(!c.events.iter().any(|e| e.id == "rivalTaunt"));
         assert_eq!(c.player("lawnchair").unwrap().memories[0].key, "memories.beat");
@@ -717,7 +717,7 @@ mod tests {
         }
         after_night(&mut c, &n, &q);
         assert!(!c.events.iter().any(|e| e.id == "afterLoss"));
-        // a win asks something else: Celery's kid, once in a while, never by the same one twice running
+        // a win asks something else: Mara's kid, once in a while, never by the same one twice running
         let mut c = new_career("c-w", "cstrike", 1);
         after_night(&mut c, &n, &outcome(16, 9));
         assert!(c.events.iter().any(|e| e.id == "afterWin" && e.who == "celery"));
@@ -747,14 +747,14 @@ mod tests {
             c.events.iter().filter(|e| e.night == "scrim1").map(|e| e.id.clone()).collect::<Vec<_>>()
         };
         // a 10-2 win: everyone's line is good, the lowest went 10-7: no "sorry about tonight"
-        let good = vec![line("leek", "Leek", 22, 4, 4, 0, 0), line("celery", "Celery", 14, 6, 1, 0, 0), line("squishy", "Squishy", 10, 7, 0, 1, 0)];
+        let good = vec![line("leek", "Vex", 22, 4, 4, 0, 0), line("celery", "Mara", 14, 6, 1, 0, 0), line("squishy", "Jace", 10, 7, 0, 1, 0)];
         let asked = scrim("c-bad1", good);
         assert!(!asked.contains(&"scrimWorst".to_string()), "{asked:?}");
         // even, a 5-5 night: not a bad one either
-        let even = vec![line("leek", "Leek", 22, 4, 4, 0, 0), line("squishy", "Squishy", 5, 5, 0, 1, 0)];
+        let even = vec![line("leek", "Vex", 22, 4, 4, 0, 0), line("squishy", "Jace", 5, 5, 0, 1, 0)];
         assert!(!scrim("c-bad2", even).contains(&"scrimWorst".to_string()));
         // 3-10: that one says sorry
-        let bad = vec![line("leek", "Leek", 22, 4, 4, 0, 0), line("squishy", "Squishy", 3, 10, 0, 4, 0)];
+        let bad = vec![line("leek", "Vex", 22, 4, 4, 0, 0), line("squishy", "Jace", 3, 10, 0, 4, 0)];
         assert!(scrim("c-bad3", bad).contains(&"scrimWorst".to_string()));
     }
 

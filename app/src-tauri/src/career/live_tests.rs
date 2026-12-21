@@ -23,14 +23,14 @@ fn s_row(t: f32, id: u8, team: u8, x: f32, y: f32, hp: i32) -> String {
 #[test]
 fn the_recording_is_read_in_pieces_as_it_grows() {
     let mut t = Tail::default();
-    let text = "P,1,Tester,0\nP,2,Leek,1\nR,10.00,start\n".to_string() + &s_row(10.1, 1, 1, 100.0, 200.0, 100) + &s_row(10.1, 2, 2, -50.0, 75.0, 88) + "K,12.00,1,2,1,ak47\nE,13.00,1,planted,\nR,20.00,end,1\n";
+    let text = "P,1,Tester,0\nP,2,Vex,1\nR,10.00,start\n".to_string() + &s_row(10.1, 1, 1, 100.0, 200.0, 100) + &s_row(10.1, 2, 2, -50.0, 75.0, 88) + "K,12.00,1,2,1,ak47\nE,13.00,1,planted,\nR,20.00,end,1\n";
     // (cut anywhere: a part line waits for its rest)
     let b = text.as_bytes();
     for chunk in b.chunks(7) {
         t.bytes(chunk);
     }
     assert_eq!(t.names.get(&1), Some(&("Tester".to_string(), false)));
-    assert_eq!(t.names.get(&2), Some(&("Leek".to_string(), true)));
+    assert_eq!(t.names.get(&2), Some(&("Vex".to_string(), true)));
     let s = t.spots[&2];
     assert_eq!((s.team, s.x, s.y, s.yaw, s.hp), (2, -50.0, 75.0, 90.0, 88));
     assert_eq!(t.kills.len(), 1);
@@ -74,7 +74,7 @@ fn only_whats_new_is_read_each_time() {
     t.read_more().unwrap();
     assert_eq!(t.kills.len(), 2);
     // a new file under the same name (shorter): read from the start
-    std::fs::write(&p, "P,5,Nap,1\n").unwrap();
+    std::fs::write(&p, "P,5,Sable,1\n").unwrap();
     t.read_more().unwrap();
     assert_eq!((t.names.len(), t.kills.len()), (1, 0));
     // the newest recording of a folder is the one written last (since the night started)
@@ -94,36 +94,36 @@ fn live_json(rounds: u64, ts: u64, us: &[(&str, u32, u32)], them: &[(&str, u32, 
 
 #[test]
 fn kills_and_deaths_add_the_round_being_played_to_the_last_counted() {
-    // a knife round (its end), live round 1 (Leek kills Kevin), round 2 on: Kevin kills Leek, Nap kills Celery (a teammate), Kevin falls to his death
+    // a knife round (its end), live round 1 (Vex kills Kevin), round 2 on: Kevin kills Vex, Sable kills Mara (a teammate), Kevin falls to his death
     let mut t = Tail::default();
-    t.bytes(b"P,2,Leek,1\nP,3,Kevin,1\nP,4,Nap,1\nP,5,Celery,1\n");
+    t.bytes(b"P,2,Vex,1\nP,3,Kevin,1\nP,4,Sable,1\nP,5,Mara,1\n");
     t.bytes((s_row(5.0, 2, 1, 0.0, 0.0, 100) + &s_row(5.0, 3, 2, 0.0, 0.0, 100) + &s_row(5.0, 4, 1, 0.0, 0.0, 100) + &s_row(5.0, 5, 1, 0.0, 0.0, 100)).as_bytes());
     t.bytes(b"R,10.00,start\nR,30.00,end,1\nR,40.00,start\nK,45.00,2,3,1,ak47\nR,60.00,end,1\nR,70.00,start\nK,75.00,3,2,0,awp\nK,76.00,4,5,0,m4a1\nK,77.00,0,3,0,world\n");
-    let live = live_json(1, 1000, &[("Leek", 1, 0), ("Nap", 0, 0), ("Celery", 0, 0)], &[("Kevin", 0, 1)]);
+    let live = live_json(1, 1000, &[("Vex", 1, 0), ("Sable", 0, 0), ("Mara", 0, 0)], &[("Kevin", 0, 1)]);
     // the recording last written right with the json: not worked out yet, the json's numbers only
     t.mtime = 1001;
     let mut off = None;
     let kd1 = kd(&t, &live, &mut off);
     assert_eq!(off, None);
-    assert_eq!(kd1["Leek"], (1, 0));
+    assert_eq!(kd1["Vex"], (1, 0));
     // written 2 s later: the knife round's end is the one before the match (off 1)
     t.mtime = 1002;
     let kd2 = kd(&t, &live, &mut off);
     assert_eq!(off, Some(1));
-    assert_eq!(kd2["Leek"], (1, 1), "Kevin's kill this round");
+    assert_eq!(kd2["Vex"], (1, 1), "Kevin's kill this round");
     assert_eq!(kd2["Kevin"], (1, 2), "his kill, and his fall");
-    assert_eq!(kd2["Nap"], (0, 0), "a teammate killed isn't a kill");
-    assert_eq!(kd2["Celery"], (0, 1));
+    assert_eq!(kd2["Sable"], (0, 0), "a teammate killed isn't a kill");
+    assert_eq!(kd2["Mara"], (0, 1));
     // round 2 ends: the json has it at once, the recording a second later: nothing added twice
-    let live2 = live_json(2, 1010, &[("Leek", 1, 1), ("Nap", 0, 0), ("Celery", 0, 1)], &[("Kevin", 1, 2)]);
+    let live2 = live_json(2, 1010, &[("Vex", 1, 1), ("Sable", 0, 0), ("Mara", 0, 1)], &[("Kevin", 1, 2)]);
     let kd3 = kd(&t, &live2, &mut off);
-    assert_eq!(kd3["Leek"], (1, 1));
+    assert_eq!(kd3["Vex"], (1, 1));
     assert_eq!(kd3["Kevin"], (1, 2));
     t.bytes(b"R,80.00,end,2\n");
     assert_eq!(kd(&t, &live2, &mut off)["Kevin"], (1, 2), "after the end, before the next start");
     t.bytes(b"R,90.00,start\nK,91.00,2,3,1,deagle\n");
     let kd4 = kd(&t, &live2, &mut off);
-    assert_eq!((kd4["Leek"], kd4["Kevin"]), ((2, 1), (1, 3)));
+    assert_eq!((kd4["Vex"], kd4["Kevin"]), ((2, 1), (1, 3)));
     // not live (warm-up, knife): no numbers
     let mut warm = live2.clone();
     warm["phase"] = json!("knife");
@@ -489,7 +489,7 @@ fn the_live_maps_picture_of_a_real_map() {
 /// A regional cup's game between two other clans on the hidden server (career-regions): the live
 /// feed knows its clans by its queue entry, its result keeps its recording, Replay later keeps that
 /// past the career's last N, and its file name (career-<id>_f<cup code>_<try>_...) is in the trim's
-/// pattern like a league fixture's; World Finals codes too.
+/// pattern like a league fixture's; World Cyber Gathering codes too.
 #[test]
 fn cup_and_world_finals_games_watch_keep_and_trim_like_fixtures() {
     // (the hidden server's one running match is the process's: tools::health career_live_test_lock)
@@ -559,7 +559,7 @@ fn cup_and_world_finals_games_watch_keep_and_trim_like_fixtures() {
     }
     let others = super::super::recordings::others(&c, &dir);
     assert_eq!(others.iter().map(|o| (o.0.clone(), o.3)).collect::<Vec<_>>(), vec![(name.clone(), true), (lan.clone(), false)], "both in the pattern; the cup game's kept by hand");
-    // keep none: the World Finals' unkept one goes, the cup game's kept one stays; let go, it goes and its game loses the name
+    // keep none: the World Cyber Gathering's unkept one goes, the cup game's kept one stays; let go, it goes and its game loses the name
     super::super::recordings::set(&mut c, 1, 50);
     c.extra.insert("recordings".into(), json!({"keep": 1, "cap_mb": 50}));
     let gone = super::super::recordings::others_to_trim(&others, 0, 50 << 20, SystemTime::now());

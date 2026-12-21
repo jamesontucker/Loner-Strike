@@ -382,10 +382,10 @@ fn cut1_a_mixed_cut_counts_nothing_twice() {
     use super::save::{Kill, Line, Outcome, Round};
     let k = |r: u32, by: &str, of: &str| Kill { round: r, by: by.into(), of: of.into(), ..Default::default() };
     let round = |mixed: bool, clutch: &str| Round { w: 0, mixed, clutch: clutch.into(), ..Default::default() };
-    // a night in one go: 6 rounds, mixed from round 4 (index 3); Leek's 3K in round 0 and 4K in round 4, a clutch in 1 and 5
+    // a night in one go: 6 rounds, mixed from round 4 (index 3); Vex's 3K in round 0 and 4K in round 4, a clutch in 1 and 5
     let mut kills = vec![k(0, "leek", "a"), k(0, "leek", "b"), k(0, "leek", "c"), k(1, "leek", "a")];
     kills.extend((0..4).map(|_| k(4, "leek", "a")));
-    let line = |dmg: u32, rounds: u32| Line { id: "leek".into(), name: "Leek".into(), dmg, k3: 1, k4: 1, clutch: 2, plant: 2, defuse: 2, tk: 2, rounds, ..Default::default() };
+    let line = |dmg: u32, rounds: u32| Line { id: "leek".into(), name: "Vex".into(), dmg, k3: 1, k4: 1, clutch: 2, plant: 2, defuse: 2, tk: 2, rounds, ..Default::default() };
     let o = Outcome {
         log: vec![round(false, ""), round(false, "leek"), round(false, ""), round(true, ""), round(false, ""), round(false, "leek")],
         kills,
@@ -397,12 +397,12 @@ fn cut1_a_mixed_cut_counts_nothing_twice() {
     assert_eq!((l.k, l.k3, l.k4, l.clutch), (4, 1, 0, 1), "CUT-1: the dropped rounds' 4K and clutch counted");
     assert_eq!((l.dmg, l.plant, l.defuse, l.tk, l.rounds), (300, 1, 1, 1, 3), "CUT-1: the whole try's damage and the like kept for half its rounds");
     // after a resume: 4 rounds before (kept as they were), then a try of 4 mixed from its third (index 2)
-    let before = Outcome { log: vec![round(false, ""); 4], kills: vec![k(0, "leek", "a")], teams: [vec![Line { id: "leek".into(), name: "Leek".into(), k: 1, dmg: 400, k3: 0, rounds: 4, ..Default::default() }], vec![]], ..Default::default() };
+    let before = Outcome { log: vec![round(false, ""); 4], kills: vec![k(0, "leek", "a")], teams: [vec![Line { id: "leek".into(), name: "Vex".into(), k: 1, dmg: 400, k3: 0, rounds: 4, ..Default::default() }], vec![]], ..Default::default() };
     let try2 = Outcome {
         resumed_at: 4,
         log: vec![round(false, ""), round(false, ""), round(true, ""), round(false, "")],
         kills: vec![k(0, "leek", "a"), k(3, "leek", "a"), k(3, "leek", "b"), k(3, "leek", "c")],
-        teams: [vec![Line { id: "leek".into(), name: "Leek".into(), k: 4, dmg: 400, k3: 1, clutch: 1, rounds: 4, ..Default::default() }], vec![]],
+        teams: [vec![Line { id: "leek".into(), name: "Vex".into(), k: 4, dmg: 400, k3: 1, clutch: 1, rounds: 4, ..Default::default() }], vec![]],
         ..Default::default()
     };
     let merged = night::merge(&before, &try2, 4);

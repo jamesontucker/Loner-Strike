@@ -57,7 +57,7 @@ function fives(c: CareerData, n: Night, view: View): [Player[], Player[]] {
   return [start(c.clan.id), start(n.vs)];
 }
 
-/** "League match against Night Shift, Sunday 9:00 pm, de_dust2." */
+/** "League match against Rampage Gaming, Sunday 9:00 pm, de_dust2." */
 function nightLine(c: CareerData, n: Night, t: T) {
   const round = roundName(c, n);
   const kind = round || nightKind(t, n);

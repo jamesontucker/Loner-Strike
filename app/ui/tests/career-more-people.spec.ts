@@ -91,21 +91,21 @@ test("Gear: the shop, who has what, buying asks with the price; a broken PC asks
   const c = moreCareer("more-full", (v) => {
     v.more.gear.players.find((p: any) => p.id === "leek").gear = ["headset", "mouse"];
     v.more.gear.players.find((p: any) => p.id === "celery").gear = ["headset"];
-    ask(v, "pcBroke", "leek", { name: "Leek", repair: 15 }, 3);
+    ask(v, "pcBroke", "leek", { name: "Vex", repair: 15 }, 3);
   });
   const { errors } = await openMore(page, c, "m-gear");
   await expect(page.locator("[data-item]")).toHaveCount(4);
   await expect(page.locator('[data-item="headset"]')).toHaveClass(/own/);
-  await expect(page.locator('[data-item="headset"]')).toContainText("Leek and Celery have one");
+  await expect(page.locator('[data-item="headset"]')).toContainText("Vex and Mara have one");
   await expect(page.locator('[data-gear-player="nap"]')).toContainText("old PSU");
   await expect(page.locator('[data-question="pcBroke"]')).toContainText("Clan fund pays, get a new PSU ($15)");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "gear");
   await onPhone(page, "gear");
   await page.locator('[data-item="mouse"]').getByRole("button", { name: "Buy for…" }).click();
-  await page.locator('[data-item="mouse"] .mp-pick').getByRole("button", { name: "Squishy" }).click();
+  await page.locator('[data-item="mouse"] .mp-pick').getByRole("button", { name: "Jace" }).click();
   const dlg = page.getByRole("alertdialog");
-  await expect(dlg).toContainText("Buy an optical mouse for Squishy? $9");
+  await expect(dlg).toContainText("Buy an optical mouse for Jace? $9");
   await dlg.getByRole("button", { name: "Buy, $9" }).click();
   await expect.poll(() => c.morePosts().at(-1)).toEqual({ do: "buy", what: "mouse", who: "squishy" });
   // the broken PC: answered like in the Locker room
@@ -125,21 +125,21 @@ test("Gear: nothing broken shows the spares and the repair cost", async ({ page 
 
 const offerState = (v: any) => {
   const t = v.more.transfers;
-  t.offer = { who: "nap", name: "Nap", from: "duh", them: "Dial-Up Heroes", fee: 25, pay: 20, week: ABS };
+  t.offer = { who: "nap", name: "Sable", from: "duh", them: "Velocity Gaming", fee: 25, pay: 20, week: ABS };
   t.warned = ABS - 1;
   t.loyalty = 6;
   t.pull = 4;
   t.log = [
-    { approach: "modem", name: "m0d3m", clan: "duh", quiet: true, answer: "no" },
-    { who: "leek", name: "Leek", from: "sr", stayed: true, choice: 1 },
+    { approach: "modem", name: "Zane", clan: "duh", quiet: true, answer: "no" },
+    { who: "leek", name: "Vex", from: "sr", stayed: true, choice: 1 },
   ];
-  ask(v, "poachOffer", "nap", { who: "nap", name: "Nap", from: "duh", them: "Dial-Up Heroes", fee: 25, pay: 20 }, 3, 1);
+  ask(v, "poachOffer", "nap", { who: "nap", name: "Sable", from: "duh", them: "Velocity Gaming", fee: 25, pay: 20 }, 3, 1);
 };
 
 test("Transfers: the offer for your star, the timeline, going after their player", async ({ page }) => {
   const c = moreCareer("more-full", offerState, { poach: (v) => ({ ...structuredClone(v), did: { answer: "no" } }) });
   const { errors } = await openMore(page, c, "m-transfers");
-  await expect(page.getByRole("heading", { name: "They want Nap" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "They want Sable" })).toBeVisible();
   await expect(page.locator("[data-roster]")).toHaveText("Roster 6 / 8: five play, the rest on the bench");
   await expect(page.locator("[data-timeline] li")).toHaveCount(2);
   await expect(page.locator('[data-question="poachOffer"]')).toContainText("The fund pays you to stay ($20)");
@@ -182,15 +182,15 @@ test("#pickup: this week's PUG, a find to invite, who got noticed; reachable fro
   await expect(pickup).toHaveCount(1);
   await expect(page.locator('[data-more-link="m-pickup"]')).toHaveCount(0);
   await pickup.click();
-  await expect(page.locator(".career-irc-log")).toContainText("<Leek>");
+  await expect(page.locator(".career-irc-log")).toContainText("<Vex>");
   await page.locator('[data-more-link="m-pickup"]').click();
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-pickup");
   await expect(careerMenuItem(page, "Locker room")).toHaveAttribute("data-open", "true");
   const lines = page.locator(".mp-pug .career-irc-line");
   expect(await lines.count()).toBeGreaterThanOrEqual(2);
-  await expect(lines.last()).toContainText("<Leek>");
-  await expect(page.locator("[data-pug-who]")).toContainText("Nap");
-  await expect(page.locator("[data-noticed]")).toContainText("Other clans saw Nap");
+  await expect(lines.last()).toContainText("<Vex>");
+  await expect(page.locator("[data-pug-who]")).toContainText("Sable");
+  await expect(page.locator("[data-noticed]")).toContainText("Other clans saw Sable");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "pickup");
   await onPhone(page, "pickup");
@@ -215,7 +215,7 @@ test("Real life: who's away and when; the question with its choices", async ({ p
       { id: "celery", why: "exams", inWeeks: 1, weeks: 2, now: false, all: true },
       { id: "leek", why: "job", inWeeks: 0, weeks: 1, now: true, all: false },
     ];
-    ask(v, "lifeAway", "celery", { name: "Celery", why: "exams" }, 2);
+    ask(v, "lifeAway", "celery", { name: "Mara", why: "exams" }, 2);
   });
   const { errors } = await openMore(page, c, "m-life");
   await expect(page.locator('[data-away-player="celery"]')).toContainText("Weeks 6 to 7");
@@ -232,15 +232,15 @@ test("Real life: who's away and when; the question with its choices", async ({ p
 const unlocks = (v: any) => {
   const w = { year: 2004, season: "spring", week: 3 };
   v.more.looks.unlocks = [
-    { id: "cup_c1", kind: "trophy", who: "", args: { kind: "cup", name: "Sunday Frag Cup", year: 2004 }, ...w },
-    { id: "cup_c2", kind: "trophy", who: "", args: { kind: "cupFinal", name: "Corner Cafe Cup", year: 2003 }, year: 2003, season: "fall", week: 8 },
-    { id: "rival_firstWin_ns", kind: "trophy", who: "", args: { kind: "firstWin", vs: "ns", vsName: "Night Shift" }, ...w },
-    { id: "engrave_leek_ak47", kind: "gun_engrave", who: "leek", args: { gun: "ak47", name: "Leek", kills: 500 }, ...w },
+    { id: "cup_c1", kind: "trophy", who: "", args: { kind: "cup", name: "Go4Frags Cup", year: 2004 }, ...w },
+    { id: "cup_c2", kind: "trophy", who: "", args: { kind: "cupFinal", name: "LLC Cup", year: 2003 }, year: 2003, season: "fall", week: 8 },
+    { id: "rival_firstWin_ns", kind: "trophy", who: "", args: { kind: "firstWin", vs: "ns", vsName: "Rampage Gaming" }, ...w },
+    { id: "engrave_leek_ak47", kind: "gun_engrave", who: "leek", args: { gun: "ak47", name: "Vex", kills: 500 }, ...w },
     { id: "clutch_nap", kind: "clutch_decal", who: "nap", args: { gun: "awp", vs: 3 }, ...w },
     { id: "sponsor_pixelCorner_open", kind: "sponsor_patch", who: "", args: { who: "pixelCorner", div: "open", size: "small" }, ...w },
     { id: "lan_gold_1", kind: "lan_gold", who: "", args: { name: "Spring Frag Fest LAN" }, ...w },
   ];
-  v.more.looks.former = [{ id: "engrave_toxic_ak47", kind: "gun_engrave", who: "toxic", args: { gun: "ak47", name: "Toxic", kills: 500 }, year: 2003, season: "fall", week: 5, nowAt: "ns", nowAtName: "Night Shift" }];
+  v.more.looks.former = [{ id: "engrave_toxic_ak47", kind: "gun_engrave", who: "toxic", args: { gun: "ak47", name: "Toxic", kills: 500 }, year: 2003, season: "fall", week: 5, nowAt: "ns", nowAtName: "Rampage Gaming" }];
   v.more.looks.progress.find((p: any) => p.who === "nap").kills = 412;
   v.more.rivalry.rivals[2].heat = 50;
 };
@@ -250,7 +250,7 @@ test("Trophy cabinet: shelves, former members, unlocks with progress, buying jer
   const { errors } = await openMore(page, c, "m-cabinet");
   await expect(page.locator('[data-shelf="lan"] figure:not(.lock)')).toHaveCount(1);
   await expect(page.locator('[data-shelf="cups"] figure')).toHaveCount(3);
-  await expect(page.locator('[data-shelf="former"]')).toContainText("Took it to Night Shift");
+  await expect(page.locator('[data-shelf="former"]')).toContainText("Took it to Rampage Gaming");
   await expect(page.locator('[data-progress="nap"]')).toContainText("412 / 500");
   await expect(page.locator('[data-skin-studio="later"]')).toHaveCount(0);
   const skins = page.locator('[data-skin-studio="on"]');

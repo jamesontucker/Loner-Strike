@@ -26,7 +26,7 @@ use std::collections::BTreeMap;
 pub const KINDS: &[&str] = &["night", "sim", "message", "scrim", "transfer", "results", "taunt", "cup", "worlds", "milestone"];
 /// The kinds each Living world preset turns on (a kind switched by hand wins). Standard stays
 /// quiet (the user's word, 2026-12-10): match nights and what needs your answer (messages, poaching
-/// and transfer offers), a simulated night finished and the World Finals; nothing else unless asked.
+/// and transfer offers), a simulated night finished and the World Cyber Gathering; nothing else unless asked.
 const FOCUSED: &[&str] = &["night", "message"];
 const STANDARD: &[&str] = &["night", "sim", "message", "transfer", "worlds"];
 
@@ -241,9 +241,9 @@ pub fn moments(c: &Career, now: u64) -> Vec<Moment> {
         let id = cup["id"].as_str().unwrap_or_default();
         out.push(base("cup", format!("cup:{id}"), "cup", String::new(), msg("career.notify.cup", "You're invited to the {{cup}} this weekend. Join it or let it go.").arg("cup", name).en(), open(&c.id, "m-cup", "")));
     }
-    // the World Finals
+    // the World Cyber Gathering
     if super::worlds::qualified(c) {
-        out.push(base("worlds", format!("worlds:{}:{}", c.year, c.season), "worlds", String::new(), msg("career.notify.worlds", "{{clan}} qualified for the World Finals LAN!").arg("clan", &c.clan.name).en(), open(&c.id, "league", "")));
+        out.push(base("worlds", format!("worlds:{}:{}", c.year, c.season), "worlds", String::new(), msg("career.notify.worlds", "{{clan}} qualified for the {{worldLan}} LAN!").arg("clan", &c.clan.name).arg("worldLan", super::world::lan_name(c)).en(), open(&c.id, "league", "")));
     }
     // earned trophies and looks (not the ones bought from the fund)
     for l in c.extra.get("looks").and_then(|v| v.as_array()).into_iter().flatten() {
@@ -477,7 +477,7 @@ mod tests {
     fn presets_decide_until_a_kind_is_switched() {
         let s = Settings::default();
         // Focused: match nights and messages waiting for an answer; Standard (quiet) adds a
-        // simulated night finished, transfer offers (they need an answer) and the World Finals; Full everything
+        // simulated night finished, transfer offers (they need an answer) and the World Cyber Gathering; Full everything
         for k in KINDS {
             assert_eq!(wanted(&s, "focused", k), ["night", "message"].contains(k), "focused {k}");
             assert_eq!(wanted(&s, "standard", k), ["night", "sim", "message", "transfer", "worlds"].contains(k), "standard {k}");
@@ -519,7 +519,7 @@ mod tests {
         assert!(m.label.starts_with('#') && !m.label.contains(' '));
         // the ids stay the same (seen once, never again)
         assert_eq!(moments(&c, 100).iter().map(|m| m.id.clone()).collect::<Vec<_>>(), moments(&c, 999).iter().map(|m| m.id.clone()).collect::<Vec<_>>());
-        // a night the bots played, a scrim offered, a cup, the World Finals, a trophy
+        // a night the bots played, a scrim offered, a cup, the World Cyber Gathering, a trophy
         c.nights = vec![
             Night { id: "w1".into(), kind: "match".into(), vs: c.others[0].id.clone(), state: "done".into(), result: Some(Outcome { score: [16, 9], map: "de_dust2".into(), how: "skip".into(), ..Default::default() }), ..Default::default() },
             Night { id: "w2".into(), kind: "match".into(), state: "done".into(), result: Some(Outcome { how: "play".into(), ..Default::default() }), ..Default::default() },

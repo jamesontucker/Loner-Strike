@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getJson, isAbort, postJson, useActions } from "../../api";
-import { useLang, useT } from "../../i18n";
+import { setWorldNames, useLang, useT } from "../../i18n";
 import { useNav } from "../../store";
 import { Info, LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
 import { failed, type Fail, type Summary, type View } from "./types";
@@ -87,6 +87,8 @@ export default function Career() {
   const view = useMemo(() => (rawView ? rivalWords(rawView) : null), [rawView, lang]);
   // (each person's own photo and model, for every picture of them: models.tsx)
   noteLooks(view?.career);
+  // (the LAN's name in the text, {{worldLan}}: a career saved before 2.0's names keeps its own, oldworld.rs)
+  setWorldNames(view && inside && (view.career.worldNames ?? 2) < 2 ? "old" : "new");
   // (the side menu's "Week N · clan" and the Locker room count come from the careers list: fetched
   // again when the week or what's waiting changes here, so the two never read different weeks)
   const qc = useQueryClient();
@@ -512,7 +514,7 @@ function CareerHead({ view, tab, anchor = "", readyStep = -1, watching, go, leav
   const trail = watching
     ? [{ label: view.career.clan.name, go: "week" }, { label: menu.find((i) => i.id === "league")?.label ?? t("tabs.league"), go: "league" }, { label: t("menu.watching") }]
     : crumbs(view, tab, menu, t, inWindow, readyStep, anchor, whyOutcome);
-  // (every trail starts at the careers list: Careers › Basement Heroes › Locker room)
+  // (every trail starts at the careers list: Careers › Ascension › Locker room)
   const careers = <button type="button" className="link inline" data-crumb="careers" onClick={leave}>{t("menu.careers")}</button>;
   return (
     <header className="career-head">

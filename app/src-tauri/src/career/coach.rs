@@ -608,12 +608,12 @@ mod tests {
         let mut log: Vec<Round> = (0..6).map(|i| Round { w: if i < 4 { 1 } else { 0 }, side: if i < 4 { "T".into() } else { "CT".into() }, ..Default::default() }).collect();
         log.extend((0..6).map(|_| Round { w: 0, side: "T".into(), ..Default::default() }));
         let mut kills = vec![];
-        // their T rounds (0-5): the first kill at B between 0:50 and 0:58, Nap dying
+        // their T rounds (0-5): the first kill at B between 0:50 and 0:58, Sable dying
         for (r, t) in [(0, 50.0), (1, 55.0), (2, 58.0), (3, 52.0)] {
             kills.push(kill(r, t, "kevin", "nap", 150));
         }
         kills.push(kill(4, 30.0, "leek", "kevin", 300));
-        // then Leek opens your T rounds
+        // then Vex opens your T rounds
         for r in 6..12 {
             kills.push(kill(r, 20.0, "leek", "clamp", 300));
         }
@@ -622,7 +622,7 @@ mod tests {
         let marks = one_recording("rec-1", &starts);
         let n = notes(&o, &ours, &places, Some(&marks));
         assert_eq!(n.iter().map(|x| (x.kind.as_str(), x.key.as_str())).collect::<Vec<_>>(), [("keep", "coach.keepOpenings"), ("cost", "coach.costPlaceAlone"), ("try", "coach.tryTiming")]);
-        // (Nap's four deaths at B: nobody traded one; so "go in pairs" isn't said twice)
+        // (Sable's four deaths at B: nobody traded one; so "go in pairs" isn't said twice)
         assert_eq!(n[1].args["alone"], 4);
         assert!(n.iter().all(|x| x.key != "coach.tryTrades"), "{n:?}");
         // (a pin on the coach's map where it happened, and plain words for the coach's own)
@@ -700,7 +700,7 @@ mod tests {
     #[test]
     fn why_a_round_was_lost() {
         let mut o = Outcome::default();
-        o.teams[0].push(super::super::save::Line { id: "leek".into(), name: "Leek".into(), ..Default::default() });
+        o.teams[0].push(super::super::save::Line { id: "leek".into(), name: "Vex".into(), ..Default::default() });
         o.teams[1].push(super::super::save::Line { id: "".into(), name: "clamp".into(), ..Default::default() });
         o.log.push(Round { w: 1, side: "CT".into(), why: "defuse".into(), buy: [2, 0], plans: vec!["Rush B".into(), "2-2-1 B".into()], rec: vec![0, 1, 2, 1], clutch: "clamp".into(), vs: 2, you: Some((0, "BombsiteB".into())), ..Default::default() });
         o.kills = vec![

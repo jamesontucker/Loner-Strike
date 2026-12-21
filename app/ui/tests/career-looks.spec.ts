@@ -112,7 +112,7 @@ function looksCareer() {
   const v = fixture("career", "after-match");
   const t = fixture("career", "own-tryouts");
   v.career.players.push(...t.career.players.filter((p: any) => p.clan === "trial").slice(0, 3));
-  v.tryouts = { ...t.tryouts, signed: 5, ready: true, tag: "bH" };
+  v.tryouts = { ...t.tryouts, signed: 5, ready: true, tag: "aSc" };
   const photos = new Map<string, Buffer>();
   const posts: [string, any][] = [];
   let now = v;
@@ -187,12 +187,12 @@ test("Looks: a photo of your own, a model on each side and a voice, shown everyw
   await openCareer(page, c, 700);
   await everywhere(page, "before");
   await careerNav(page, "Team").click();
-  // Leek's sheet: Looks
+  // Vex's sheet: Looks
   await page.locator('.team-tab [data-person="leek"]').first().click();
   await page.locator('.team-sheet [data-looks="leek"]').click();
   const dlg = page.locator('[data-looks-dialog="leek"]');
   await expect(dlg).toBeVisible();
-  await expect(dlg.getByRole("heading", { name: "Leek: looks" })).toBeVisible();
+  await expect(dlg.getByRole("heading", { name: "Vex: looks" })).toBeVisible();
   await expect(dlg).toContainText("Right now it's their model's picture.");
   await shot(page, "dialog-before");
   // a file that isn't a picture: a plain message, nothing sent
@@ -269,12 +269,12 @@ test("Looks: a photo of your own, a model on each side and a voice, shown everyw
   await rd.getByRole("button", { name: "Close" }).click();
   // the photos everywhere they show
   await everywhere(page, "after");
-  // (Scouting: the rival's and Leek's photos side by side, and the rival's in the list)
+  // (Scouting: the rival's and Vex's photos side by side, and the rival's in the list)
   await careerNav(page, "Scouting").click();
   await expect.poll(() => page.locator('.career-portrait[data-photo="1"]').count()).toBeGreaterThanOrEqual(3);
-  // (the Locker room: Leek's whois)
+  // (the Locker room: Vex's whois)
   await careerNav(page, "Locker room").click();
-  await page.locator(".career-irc-nick").filter({ hasText: /^[@+]?Leek$/ }).first().click();
+  await page.locator(".career-irc-nick").filter({ hasText: /^[@+]?Vex$/ }).first().click();
   await expect(page.locator(".career-person .career-portrait[data-photo]")).toBeVisible();
   await page.waitForTimeout(500);
   await shot(page, "locker-leek");

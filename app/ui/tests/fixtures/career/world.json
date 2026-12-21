@@ -3,7 +3,7 @@
     {
       "goal": "win",
       "id": "bh",
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "premade": true,
       "rank": 1,
       "region": "us",
@@ -12,25 +12,33 @@
           "age": 22,
           "aim": 84,
           "id": "nap",
-          "name": "Nap",
+          "name": "Sable",
           "pos": "awp"
         },
         {
           "age": 19,
           "aim": 78,
           "id": "leek",
-          "name": "Leek",
+          "name": "Vex",
           "pos": "entry"
         }
       ],
       "strength": 68.5,
       "style": "plain",
-      "tag": "bH"
+      "tag": "aSc",
+      "logo": {
+        "sh": 0,
+        "pat": 3,
+        "sym": 38,
+        "c1": "#6b4a86",
+        "c2": "#4d3463",
+        "c3": "#d9cf8d"
+      }
     },
     {
       "goal": "playoffs",
       "id": "ns",
-      "name": "Night Shift",
+      "name": "Rampage Gaming",
       "premade": false,
       "rank": 2,
       "region": "us",
@@ -39,25 +47,33 @@
           "age": 20,
           "aim": 78,
           "id": "lawnchair",
-          "name": "lawnchair",
+          "name": "Riot",
           "pos": "awp"
         },
         {
           "age": 21,
           "aim": 70,
           "id": "clamp",
-          "name": "clamp",
+          "name": "Brock",
           "pos": "entry"
         }
       ],
       "strength": 67.5,
       "style": "awp",
-      "tag": "NS"
+      "tag": "rmp",
+      "logo": {
+        "sh": 6,
+        "pat": 2,
+        "sym": 3,
+        "c1": "#1d1f19",
+        "c2": "#c2452d",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "playoffs",
       "id": "lb",
-      "name": "Last Bullet",
+      "name": "Syndicate",
       "premade": false,
       "rank": 3,
       "region": "us",
@@ -66,25 +82,33 @@
           "age": 23,
           "aim": 74,
           "id": "chamber",
-          "name": "Ch4mber",
+          "name": "Vaughn",
           "pos": "awp"
         },
         {
           "age": 21,
           "aim": 70,
           "id": "magdump",
-          "name": "m4gdump",
+          "name": "Dutch",
           "pos": "entry"
         }
       ],
       "strength": 67.0999984741211,
       "style": "slow",
-      "tag": "LB"
+      "tag": "SyN",
+      "logo": {
+        "sh": 7,
+        "pat": 0,
+        "sym": 23,
+        "c1": "#1d1f19",
+        "c2": "#2d3126",
+        "c3": "#d9cf8d"
+      }
     },
     {
       "goal": "playoffs",
       "id": "pr",
-      "name": "Pixel Reapers",
+      "name": "Outlaws",
       "premade": false,
       "rank": 4,
       "region": "us",
@@ -100,18 +124,26 @@
           "age": 19,
           "aim": 70,
           "id": "deadpixel",
-          "name": "d3adpixel",
+          "name": "Reno",
           "pos": "entry"
         }
       ],
       "strength": 65.0,
       "style": "rush",
-      "tag": "PR"
+      "tag": "OL",
+      "logo": {
+        "sh": 0,
+        "pat": 0,
+        "sym": 6,
+        "c1": "#7c2a2a",
+        "c2": "#541d1d",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "playoffs",
       "id": "cad",
-      "name": "Ctrl Alt Defeat",
+      "name": "Kinetic",
       "premade": false,
       "rank": 5,
       "region": "us",
@@ -120,25 +152,33 @@
           "age": 24,
           "aim": 68,
           "id": "bluescreen",
-          "name": "blu3screen",
+          "name": "Ash",
           "pos": "awp"
         },
         {
           "age": 20,
           "aim": 66,
           "id": "escape",
-          "name": "EscKey",
+          "name": "Kai",
           "pos": "entry"
         }
       ],
       "strength": 62.29999923706055,
       "style": "fakes",
-      "tag": "CAD"
+      "tag": "kNt",
+      "logo": {
+        "sh": 5,
+        "pat": 0,
+        "sym": 40,
+        "c1": "#e0912e",
+        "c2": "#b5701f",
+        "c3": "#1d1f19"
+      }
     },
     {
       "goal": "playoffs",
       "id": "nsn",
-      "name": "No Scope Needed",
+      "name": "Absolute Zero",
       "premade": false,
       "rank": 6,
       "region": "us",
@@ -147,25 +187,33 @@
           "age": 18,
           "aim": 68,
           "id": "quickscope",
-          "name": "qu1ckscope",
+          "name": "Kelvin",
           "pos": "awp"
         },
         {
           "age": 20,
           "aim": 64,
           "id": "hardscope",
-          "name": "H4rdscope",
+          "name": "Blitz",
           "pos": "entry"
         }
       ],
       "strength": 61.5,
       "style": "awp",
-      "tag": "NSN"
+      "tag": "a0",
+      "logo": {
+        "sh": 1,
+        "pat": 0,
+        "sym": 28,
+        "c1": "#4b93b8",
+        "c2": "#357292",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "surprise",
       "id": "duh",
-      "name": "Dial-Up Heroes",
+      "name": "Velocity Gaming",
       "premade": false,
       "rank": 7,
       "region": "us",
@@ -174,25 +222,33 @@
           "age": 19,
           "aim": 60,
           "id": "handshake",
-          "name": "hndshk",
+          "name": "Hawk",
           "pos": "awp"
         },
         {
           "age": 16,
           "aim": 58,
           "id": "modem",
-          "name": "m0d3m",
+          "name": "Zane",
           "pos": "entry"
         }
       ],
       "strength": 55.70000076293945,
       "style": "rush",
-      "tag": "DUH"
+      "tag": "vG",
+      "logo": {
+        "sh": 3,
+        "pat": 2,
+        "sym": 39,
+        "c1": "#24395c",
+        "c2": "#4b93b8",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "notLast",
       "id": "56k",
-      "name": "56k Warriors",
+      "name": "Lethal Injection",
       "premade": false,
       "rank": 8,
       "region": "us",
@@ -201,20 +257,28 @@
           "age": 21,
           "aim": 56,
           "id": "sixtyping",
-          "name": "60p1ng",
+          "name": "Kestrel",
           "pos": "awp"
         },
         {
           "age": 17,
           "aim": 54,
           "id": "packetloss",
-          "name": "pktl0ss",
+          "name": "Dex",
           "pos": "entry"
         }
       ],
       "strength": 52.099998474121094,
       "style": "rush",
-      "tag": "56k"
+      "tag": "LI",
+      "logo": {
+        "sh": 1,
+        "pat": 0,
+        "sym": 2,
+        "c1": "#1d1f19",
+        "c2": "#333828",
+        "c3": "#8fae4f"
+      }
     }
   ]
 }

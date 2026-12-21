@@ -498,7 +498,7 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
         return Err(bad());
     }
     check_nights(&c)?;
-    // (the league's, the regional cups' and the World Finals' maps: names, never paths; regions.rs)
+    // (the league's, the regional cups' and the World Cyber Gathering's maps: names, never paths; regions.rs)
     super::regions::check_untrusted(&c)?;
     c.id = id.into();
     sanitize_clans(&mut c);
@@ -532,7 +532,7 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
 }
 
 /// The night kinds the app makes: the season's matches, scrims, tryouts, Map knowledge's dry
-/// runs, the World Finals, cups and the rest night ("pub", "pickup" and "practice" are read
+/// runs, the World Cyber Gathering, cups and the rest night ("pub", "pickup" and "practice" are read
 /// as kinds in feel.rs and rest.rs). A night in a career file is one of them, or none (F7-01).
 pub const NIGHT_KINDS: &[&str] = &["match", "scrim", "tryout", "dryrun", "lan", super::cups::KIND, "pub", "pickup", "practice", super::rest::KIND];
 
@@ -748,7 +748,7 @@ mod tests {
         for (what, edit) in [
             ("an unknown kind", Box::new(|v: &mut Value| v["nights"][1]["kind"] = serde_json::json!("bots1=x")) as Box<dyn Fn(&mut Value)>),
             ("a kind with a quote", Box::new(|v: &mut Value| v["nights"][1]["kind"] = serde_json::json!("match\";quit;\""))),
-            ("ESC in a player's name", Box::new(|v: &mut Value| v["players"][0]["name"] = serde_json::json!("Leek\u{1b}[2J"))),
+            ("ESC in a player's name", Box::new(|v: &mut Value| v["players"][0]["name"] = serde_json::json!("Vex\u{1b}[2J"))),
             ("a tab in a region", Box::new(|v: &mut Value| v["players"][0]["region"] = serde_json::json!("us\tx"))),
             ("NUL in a clan name", Box::new(|v: &mut Value| v["clan"]["name"] = serde_json::json!("bH\u{0}"))),
             ("a line break in a key", Box::new(|v: &mut Value| v["extra\nkey"] = serde_json::json!(1))),
@@ -784,7 +784,7 @@ mod tests {
     fn unknown_fields_are_kept() {
         let mut v = serde_json::to_value(sample()).unwrap();
         v["from_the_future"] = serde_json::json!({"a": 1});
-        v["players"] = serde_json::json!([{"id": "leek", "name": "Leek", "shoe_size": 44}]);
+        v["players"] = serde_json::json!([{"id": "leek", "name": "Vex", "shoe_size": 44}]);
         let c: Career = serde_json::from_value(v).unwrap();
         let back = serde_json::to_value(&c).unwrap();
         assert_eq!(back["from_the_future"]["a"], 1);

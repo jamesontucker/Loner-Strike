@@ -8,7 +8,7 @@ import type { PastView, View } from "./types";
 
 type Season = PastView["seasons"][number];
 
-/** "Fall 2005: Night Shift beat No-Scope Nation 16-12 in the final" */
+/** "Fall 2005: Rampage Gaming beat No-Scope Nation 16-12 in the final" */
 function line(t: T, s: Season) {
   const vars = { season: t(`seasons.${s.season}`), year: s.year, w: s.championName, l: s.runnerUpName, ws: s.final?.[0], ls: s.final?.[1], league: s.league ?? "" };
   return t(s.league && s.division !== "open" ? "league2.past.lineLeague" : "league2.past.line", vars);

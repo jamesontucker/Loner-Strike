@@ -7,7 +7,7 @@
 //! - **Each new year**: veterans may retire (from 30, more likely with age: a farewell line in your
 //!   channel; your clan opens tryouts; another clan signs new talent in their place), and the news
 //!   says what changed.
-//! - **2007, the era's finale**: that year's World Finals are "the last Dallas". When 2007's last
+//! - **2007, the era's finale**: that year's World Cyber Gathering is "the last Dallas". When 2007's last
 //!   season ends, the career's legacy is written up and goes into the Hall of Fame (all careers on
 //!   this computer, careers/hall.json), and there are two ways on: **continue** (endless years after
 //!   2007) or **a new career with carry-overs** (a world code, a veteran from your clan, a little
@@ -170,10 +170,10 @@ pub(super) fn new_talent(c: &mut Career, clan: &str, old: &str) {
     super::people::assign_genders(c);
 }
 
-/// The era's finale is on: 2007's last season ended (and the World Finals, if you went)
+/// The era's finale is on: 2007's last season ended (and the World Cyber Gathering, if you went)
 pub fn finale_due(c: &Career) -> bool {
     c.year == FINALE_YEAR && c.season == "winter" && c.league.as_ref().is_some_and(|s| !s.ended.is_empty()) && c.extra.get("legacy").is_none()
-        // (your LAN over or not yours, the trip decided: worlds.rs; a World Finals played without you never waits)
+        // (your LAN over or not yours, the trip decided: worlds.rs; a World Cyber Gathering played without you never waits)
         && super::worlds::holds_season(c).is_none()
 }
 

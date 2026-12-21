@@ -427,7 +427,7 @@
       ],
       "level": "quick",
       "maxrounds": 24,
-      "name": "Night Bus League",
+      "name": "EuroLeague Open",
       "news": [],
       "paused": false,
       "queue": [],
@@ -889,72 +889,136 @@
     "others": [
       {
         "id": "sr",
-        "name": "Sauna Rush",
+        "name": "Hiisi",
         "region": "fi",
-        "tag": "SR"
+        "tag": "hii",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 38,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "open",
         "id": "euo1",
-        "name": "Toast Rush",
+        "name": "Team Insanity",
         "region": "es",
         "style": "rush",
-        "tag": "TR",
-        "zone": "eu"
+        "tag": "iNs",
+        "zone": "eu",
+        "logo": {
+          "sh": 0,
+          "pat": 2,
+          "sym": 29,
+          "c1": "#6b4a86",
+          "c2": "#1d1f19",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "open",
         "id": "euo2",
-        "name": "Grey Weather",
+        "name": "aXiom",
         "region": "uk",
         "style": "slow",
-        "tag": "GW",
-        "zone": "eu"
+        "tag": "aX",
+        "zone": "eu",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 10,
+          "c1": "#24395c",
+          "c2": "#1a2740",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "open",
         "id": "euo3",
-        "name": "Les Campeurs",
+        "name": "Les Furieux",
         "region": "dk",
         "style": "fakes",
-        "tag": "LC",
-        "zone": "eu"
+        "tag": "LF",
+        "zone": "eu",
+        "logo": {
+          "sh": 0,
+          "pat": 1,
+          "sym": 33,
+          "c1": "#24395c",
+          "c2": "#c2452d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "open",
         "id": "euo4",
-        "name": "Pasta B",
+        "name": "Squadra Rossa",
         "region": "nl",
         "style": "slow",
-        "tag": "PB",
-        "zone": "eu"
+        "tag": "SqR",
+        "zone": "eu",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 39,
+          "c1": "#c2452d",
+          "c2": "#8f3020",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "open",
         "id": "euo5",
-        "name": "Kein Ping",
+        "name": "dynamiX",
         "region": "fr",
         "style": "slow",
-        "tag": "KP",
-        "zone": "eu"
+        "tag": "dX",
+        "zone": "eu",
+        "logo": {
+          "sh": 0,
+          "pat": 7,
+          "sym": 8,
+          "c1": "#1d1f19",
+          "c2": "#c2452d",
+          "c3": "#e3b02b"
+        }
       },
       {
         "division": "open",
         "id": "euo6",
-        "name": "Fika Break",
+        "name": "Nordic Wolves",
         "region": "fr",
         "style": "awp",
-        "tag": "FB",
-        "zone": "eu"
+        "tag": "NW",
+        "zone": "eu",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 21,
+          "c1": "#24395c",
+          "c2": "#1a2740",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "open",
         "id": "euo7",
-        "name": "Last Bus Home",
+        "name": "eXcellence",
         "region": "uk",
         "style": "slow",
-        "tag": "LBH",
-        "zone": "eu"
+        "tag": "eXc",
+        "zone": "eu",
+        "logo": {
+          "sh": 6,
+          "pat": 3,
+          "sym": 7,
+          "c1": "#1d1f19",
+          "c2": "#b5891c",
+          "c3": "#e3b02b"
+        }
       }
     ],
     "pace": "own",
@@ -2454,7 +2518,8 @@
     "startYear": 2004,
     "version": 1,
     "week": 1,
-    "year": 2004
+    "year": 2004,
+    "worldNames": 2
   },
   "clock": {
     "asked": 0,
@@ -2959,7 +3024,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Sauna Rush",
+          "name": "Hiisi",
           "rivalry": 0,
           "theme": "inferno"
         },
@@ -2973,7 +3038,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Toast Rush",
+          "name": "Team Insanity",
           "rivalry": 0,
           "theme": "carbon"
         },
@@ -2987,7 +3052,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Grey Weather",
+          "name": "aXiom",
           "rivalry": 0,
           "theme": "camo"
         },
@@ -3001,7 +3066,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Les Campeurs",
+          "name": "Les Furieux",
           "rivalry": 0,
           "theme": "chrome"
         },
@@ -3015,7 +3080,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Pasta B",
+          "name": "Squadra Rossa",
           "rivalry": 0,
           "theme": "inferno"
         },
@@ -3029,7 +3094,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Kein Ping",
+          "name": "dynamiX",
           "rivalry": 0,
           "theme": "plasma"
         },
@@ -3043,7 +3108,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Fika Break",
+          "name": "Nordic Wolves",
           "rivalry": 0,
           "theme": "desert"
         },
@@ -3057,7 +3122,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Last Bus Home",
+          "name": "eXcellence",
           "rivalry": 0,
           "theme": "carbon"
         }
@@ -3156,7 +3221,7 @@
   },
   "past": {
     "founded": 2003,
-    "league": "Night Bus League",
+    "league": "EuroLeague Open",
     "rivalry": null,
     "seasons": []
   },
@@ -3343,10 +3408,10 @@
           "us",
           "ca"
         ],
-        "cup": "Dial Tone Cup",
+        "cup": "CXL Cup",
         "home": false,
         "id": "na",
-        "league": "Dial Tone League"
+        "league": "CXL – Cyberstrike Amateur League"
       },
       {
         "clans": [],
@@ -3355,10 +3420,10 @@
           "ar",
           "cl"
         ],
-        "cup": "Corner Cafe Cup",
+        "cup": "LLC Cup",
         "home": false,
         "id": "sa",
-        "league": "Corner Cafe League"
+        "league": "Liga Latina de Clanes"
       },
       {
         "clans": [
@@ -3373,86 +3438,86 @@
           {
             "country": "es",
             "id": "euo1",
-            "name": "Toast Rush",
+            "name": "Team Insanity",
             "star": {
               "id": "euo1p2",
               "name": "C1pher",
               "pos": "awp"
             },
             "strength": 53.29999923706055,
-            "tag": "TR"
+            "tag": "iNs"
           },
           {
             "country": "uk",
             "id": "euo2",
-            "name": "Grey Weather",
+            "name": "aXiom",
             "star": {
               "id": "euo2p3",
               "name": "t4pas",
               "pos": "support"
             },
             "strength": 59.5,
-            "tag": "GW"
+            "tag": "aX"
           },
           {
             "country": "dk",
             "id": "euo3",
-            "name": "Les Campeurs",
+            "name": "Les Furieux",
             "star": {
               "id": "euo3p4",
               "name": "G4uge",
               "pos": "lurk"
             },
             "strength": 60.79999923706055,
-            "tag": "LC"
+            "tag": "LF"
           },
           {
             "country": "nl",
             "id": "euo4",
-            "name": "Pasta B",
+            "name": "Squadra Rossa",
             "star": {
               "id": "euo4p1",
               "name": "fj0rd",
               "pos": "entry"
             },
             "strength": 64.9000015258789,
-            "tag": "PB"
+            "tag": "SqR"
           },
           {
             "country": "fr",
             "id": "euo5",
-            "name": "Kein Ping",
+            "name": "dynamiX",
             "star": {
               "id": "euo5p2",
               "name": "fuz3",
               "pos": "awp"
             },
             "strength": 65.69999694824219,
-            "tag": "KP"
+            "tag": "dX"
           },
           {
             "country": "fr",
             "id": "euo6",
-            "name": "Fika Break",
+            "name": "Nordic Wolves",
             "star": {
               "id": "euo6p2",
               "name": "dr1ft",
               "pos": "awp"
             },
             "strength": 69.0999984741211,
-            "tag": "FB"
+            "tag": "NW"
           },
           {
             "country": "uk",
             "id": "euo7",
-            "name": "Last Bus Home",
+            "name": "eXcellence",
             "star": {
               "id": "euo7p3",
               "name": "R00k",
               "pos": "support"
             },
             "strength": 75.5,
-            "tag": "LBH"
+            "tag": "eXc"
           }
         ],
         "countries": [
@@ -3465,10 +3530,10 @@
           "dk",
           "es"
         ],
-        "cup": "Night Bus Cup",
+        "cup": "EuroLeague Cup",
         "home": true,
         "id": "eu",
-        "league": "Night Bus League"
+        "league": "ClanHub EuroLeague"
       },
       {
         "clans": [],
@@ -3477,10 +3542,10 @@
           "ru",
           "ua"
         ],
-        "cup": "Stairwell Cup",
+        "cup": "ECL Cup",
         "home": false,
         "id": "ee",
-        "league": "Stairwell League"
+        "league": "Eastern Cyber League"
       },
       {
         "clans": [],
@@ -3489,10 +3554,10 @@
           "cn",
           "jp"
         ],
-        "cup": "Seat 14 Cup",
+        "cup": "PC Bang Cup",
         "home": false,
         "id": "as",
-        "league": "Seat 14 League"
+        "league": "PC Bang Pro League"
       },
       {
         "clans": [],
@@ -3501,10 +3566,10 @@
           "tr",
           "eg"
         ],
-        "cup": "Rooftop Cup",
+        "cup": "NetWeb Cup",
         "home": false,
         "id": "me",
-        "league": "Rooftop League"
+        "league": "NetWeb Gaming League"
       },
       {
         "clans": [],
@@ -3512,14 +3577,14 @@
           "au",
           "nz"
         ],
-        "cup": "High Ping Cup",
+        "cup": "CFL Cup",
         "home": false,
         "id": "oc",
-        "league": "High Ping League"
+        "league": "CyberFragger League"
       }
     ],
     "top": "invite",
-    "topName": "Night Bus Invite",
+    "topName": "EuroLeague Invite",
     "waiting": 0,
     "weeks": {
       "cut": 4,
@@ -3529,7 +3594,7 @@
   },
   "worlds": {
     "cost": 160,
-    "cup": "Night Bus Cup",
+    "cup": "EuroLeague Cup",
     "holds": null,
     "how": null,
     "instead": null,
@@ -3542,7 +3607,7 @@
       "de_aztec"
     ],
     "qualified": false,
-    "top": "Night Bus Invite",
+    "top": "EuroLeague Invite",
     "waitingField": false,
     "waitingSure": null
   },

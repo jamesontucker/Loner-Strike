@@ -105,7 +105,7 @@ fn money_the_fund_doesnt_have_is_never_spent() {
     default_answers(&mut c);
     assert_eq!(c.events[i].answer, Some(free));
     assert!(c.fund >= 0, "{}", c.fund);
-    // the first slice's too (Leek's jerseys, $20)
+    // the first slice's too (Vex's jerseys, $20)
     story::ask(&mut c, "poach", "leek", "leek", json!({"vs": "x"}), "w1");
     let i = c.events.len() - 1;
     c.fund = 5;

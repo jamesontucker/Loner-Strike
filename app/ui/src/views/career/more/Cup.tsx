@@ -14,6 +14,7 @@ import type { Cup as CupData, CupGame } from "./types-league";
 import { ShareButton } from "../../../share/ShareButton";
 import { card } from "../../../share/cards";
 import { FLAGS } from "./flags";
+import { WorldBadge } from "../worldBadges";
 
 type Slot = { a: string; b: string; sa?: number; sb?: number; win?: string };
 
@@ -52,7 +53,7 @@ export default function Cup({ view, setView, openTab }: TabProps) {
     <div className="wk-page lgm" data-more="Cup">
       <section className="wk-hdr">
         <div>
-          <h2>{showing ? showing.name : t("moreLeague.cup.title")}</h2>
+          <h2>{showing && <WorldBadge name={showing.name} size={44} />}{showing ? showing.name : t("moreLeague.cup.title")}</h2>
           <p className="wk-dim">{showing ? `${t("moreLeague.cup.sub")}${placeLine ? ` ${placeLine}` : ""}` : t("moreLeague.cup.subNone")}</p>
         </div>
         {showing && (

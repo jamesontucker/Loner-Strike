@@ -365,8 +365,8 @@ mod tests {
         let celery = c.player("celery").unwrap().clone();
         let them = c.players.iter().find(|p| p.clan == "ns").unwrap().clone();
         let text = file_text(&c, &[&celery], &[&them], &["Rush B".into(), "Split A".into()], &["3-1-1 A".into()]);
-        assert!(text.contains("Celery\tRush B\t80\n"));
-        assert!(text.contains(&format!("Celery\tSplit A\t{START}\n")));
+        assert!(text.contains("Mara\tRush B\t80\n"));
+        assert!(text.contains(&format!("Mara\tSplit A\t{START}\n")));
         assert!(text.contains(&format!("{}\t3-1-1 A\t{THEIRS}\n", them.name)));
         let rec = record(&out());
         let rush = rec.iter().find(|r| r["plan"] == "Rush B").unwrap();
@@ -403,7 +403,7 @@ mod tests {
         let id2 = practice_night(&mut c, "spar", "rival").unwrap();
         let n = c.night(&id2).unwrap().clone();
         assert_eq!((n.kind.as_str(), n.maxrounds), ("scrim", 12));
-        // the sparring clan plays as your rival (Night Shift: AWP-heavy) that night
+        // the sparring clan plays as your rival (Rampage Gaming: AWP-heavy) that night
         let st = styled(&c, &n).unwrap();
         assert_eq!(st.others.iter().find(|o| o.id == n.vs).unwrap().extra["style"], "awp");
         assert!(styled(&c, &c.nights[0].clone()).is_none(), "no style asked: as it is");

@@ -1,5 +1,5 @@
 //! The world's past (length.rs, the user's decision 2026-12-10): a career that starts after
-//! spring 2003 finds the Dial Tone League already going, and the league's history goes on with it.
+//! spring 2003 finds the CXL Open already going, and the league's history goes on with it.
 //!
 //! - **The seasons before**: the league began in spring 2003. Each season before the career's
 //!   start is played out by the quick model between the league's clans as they were (a round robin,
@@ -140,7 +140,7 @@ pub fn write(c: &mut Career) {
             p.age = p.age.saturating_sub((2004 - start) as u8).max(15);
         }
     }
-    // the league as it was: its clans (a clan you took over among them, Basement Heroes not yet; in
+    // the league as it was: its clans (a clan you took over among them, Ascension not yet; in
     // another region, its Open's clans: regions.rs)
     let clans: Vec<String> = super::regions::open_known(c).into_iter().filter(|id| *id == c.clan.id || c.others.iter().any(|o| o.id == *id)).collect();
     if clans.len() < 4 {
@@ -308,7 +308,7 @@ mod tests {
             let played: Vec<u64> = s["table"].as_array().unwrap().iter().map(|r| r[1].as_u64().unwrap() + r[2].as_u64().unwrap()).collect();
             assert!(played.iter().all(|&p| p == played[0]), "{played:?}");
         }
-        // Basement Heroes (a new clan) has no past; the titles add up
+        // Ascension (a new clan) has no past; the titles add up
         assert_eq!(record_of(&c, "bh"), (0, 0));
         let titles: usize = world::LEAGUE.iter().map(|o| record_of(&c, o.id).0).sum();
         assert_eq!(titles, 12);

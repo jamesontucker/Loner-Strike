@@ -14,8 +14,8 @@ function full(edit?: (v: any) => void) {
   return moreCareer("more-full", (v) => {
     const s = v.more.site;
     s.shouts = [
-      { who: "clamp", key: "more.site.vandal.2", args: { tag: "bH" }, vandal: false, when: { season: "spring", week: 3, year: 2004 } },
-      { who: "lawnchair", key: "more.site.vandal.0", args: { tag: "bH" }, vandal: true, when: { season: "spring", week: 4, year: 2004 } },
+      { who: "clamp", key: "more.site.vandal.2", args: { tag: "aSc" }, vandal: false, when: { season: "spring", week: 3, year: 2004 } },
+      { who: "lawnchair", key: "more.site.vandal.0", args: { tag: "aSc" }, vandal: true, when: { season: "spring", week: 4, year: 2004 } },
     ];
     s.custom.blocks = [
       { id: "nextMatch", on: true },
@@ -26,7 +26,7 @@ function full(edit?: (v: any) => void) {
       { id: "sponsors", on: true },
       { id: "online", on: true },
     ];
-    s.forum = [{ id: "claim1", title: "more.forum.claim.0.title", args: { name: "Nap", tag: "bH" }, posts: [{ who: "lawnchair", key: "more.forum.claim.0", args: { name: "Nap", tag: "bH" }, when: { season: "spring", week: 4, year: 2004 } }] }];
+    s.forum = [{ id: "claim1", title: "more.forum.claim.0.title", args: { name: "Sable", tag: "aSc" }, posts: [{ who: "lawnchair", key: "more.forum.claim.0", args: { name: "Sable", tag: "aSc" }, when: { season: "spring", week: 4, year: 2004 } }] }];
     v.more.rep.localSponsor = { who: "pixelCorner", pays: 6 };
     const w3 = v.career.nights.find((n: any) => n.id === "w3");
     const w4 = v.career.nights.find((n: any) => n.id === "w4");
@@ -79,17 +79,17 @@ test("your site: the logo, the theme, posts from the nights, blocks in order, th
   const c = full();
   const { errors } = await openMore(page, c, "m-site");
   const site = page.locator('[data-more="ClanSite"]');
-  await expect(site.locator(".ms-plate")).toContainText("BASEMENT HEROES");
+  await expect(site.locator(".ms-plate")).toContainText("ASCENSION");
   await expect(site.locator(".ms-plate .career-crest")).toBeVisible();
   await expect(site.locator(".ms-web")).toHaveAttribute("data-theme", "camo");
   // posts: the newest night first, the star's picture, a link to the result and the demo
-  await expect(site.locator(".ms-post").first()).toContainText("bH 13 : 9 Ctrl Alt Defeat");
+  await expect(site.locator(".ms-post").first()).toContainText("aSc 13 : 9 Kinetic");
   await expect(site.locator(".ms-post")).toHaveCount(4);
   await expect(site.locator(".ms-post").nth(1).locator(".ft")).toContainText("Demo");
   // blocks: next match with its real opponent, the vandal styled, the radio not playing
   await expect(site.locator('[data-block="nextMatch"]')).toContainText(/vs/);
   await expect(site.locator(".ms-shout .vd")).toContainText("lucky noobs");
-  await expect(site.locator(".ms-shout")).toContainText("Leek");
+  await expect(site.locator(".ms-shout")).toContainText("Vex");
   await expect(site.locator(".ms-amp")).toHaveAttribute("data-state", "stopped");
   await expect(site.locator('[data-block="sponsors"]')).toContainText("PIXEL CORNER");
   await expect(site.locator(".ms-hits")).toHaveText(/^\d{6}$/);
@@ -108,7 +108,7 @@ test("the site's nav: roster cards, matches to the result, demos to Replay, foru
   const site = page.locator('[data-more="ClanSite"]');
   await expect(site).toHaveAttribute("data-page", "roster");
   await expect(site.locator(".ms-card")).toHaveCount(6);
-  await expect(site.locator('[data-card="you"]')).toContainText("[bH]You");
+  await expect(site.locator('[data-card="you"]')).toContainText("[aSc]You");
   await expect(site.locator('[data-demo="w4"]')).toContainText("career_bh_w4_de_cbble.dem");
   expect(await noSideScroll(page)).toBe(true);
   await page.waitForTimeout(800);
@@ -138,7 +138,7 @@ test("forums opens the league forum, the sponsors page shows the real sponsor an
 
 test("clear spam deletes the vandal lines (highest first), with a busy label", async ({ page }) => {
   const c = full((v) => {
-    v.more.site.shouts.push({ who: "kevin", key: "more.site.vandal.1", args: { tag: "bH" }, vandal: true });
+    v.more.site.shouts.push({ who: "kevin", key: "more.site.vandal.1", args: { tag: "aSc" }, vandal: true });
   });
   await openMore(page, c, "m-site");
   await page.getByRole("button", { name: "Clear spam" }).click();
@@ -157,7 +157,7 @@ test("FRAGAMP: plays your file on press through the lo-fi graph, autoplay off by
   if (await webAudio(page)) {
     await expect(amp).toHaveAttribute("data-state", "playing");
     await expect(amp).toHaveAttribute("data-graph", /^lofi/);
-    await expect(amp).toContainText("Now playing on [bH] radio");
+    await expect(amp).toContainText("Now playing on [aSc] radio");
   } else {
     // (not "Press play.": pressing it again wouldn't help)
     await expect(amp).toHaveAttribute("data-state", "error");
@@ -215,7 +215,7 @@ test("the customizer: theme, colors, blocks, radio options; save sends the whole
   const c = full();
   const { errors } = await openMore(page, c, "m-custom");
   const cz = page.locator('[data-more="SiteCustomizer"]');
-  await expect(cz.locator('[data-preview] .ms-plate')).toContainText("BASEMENT HEROES");
+  await expect(cz.locator('[data-preview] .ms-plate')).toContainText("ASCENSION");
   await expect(cz.getByRole("button", { name: "Save" })).toBeDisabled();
   expect(await noSideScroll(page)).toBe(true);
   await page.waitForTimeout(800);
@@ -232,7 +232,7 @@ test("the customizer: theme, colors, blocks, radio options; save sends the whole
   await cz.locator('[data-opt="autoplay"] input').check();
   await cz.locator('[data-block-row="poll"] input').uncheck();
   await cz.getByRole("button", { name: "Move Shoutbox up" }).click();
-  await cz.getByLabel("Site title").fill("BASEMENT HEROES 2004");
+  await cz.getByLabel("Site title").fill("ASCENSION 2004");
   await cz.getByRole("button", { name: "Undo changes" }).click();
   await expect(cz.locator("[data-preview]")).toHaveAttribute("data-theme", "camo");
   await cz.locator('[data-theme-pick="plasma"]').click();
@@ -293,10 +293,10 @@ test("a rival's site: the hottest rival by default, their theme, head to head, t
   const { errors } = await openMore(page, c, "m-rivalsite");
   const rs = page.locator('[data-more="RivalSite"]');
   await expect(rs).toHaveAttribute("data-clan", "ns");
-  await expect(rs.locator(".ms-plate")).toContainText("NIGHT SHIFT");
+  await expect(rs.locator(".ms-plate")).toContainText("RAMPAGE GAMING");
   const theme = c.view.more.site.rivalSites.find((s: any) => s.clan === "ns").theme;
   await expect(rs.locator(".ms-web")).toHaveAttribute("data-theme", theme);
-  await expect(rs.locator('[data-block="h2h"]')).toContainText("Night Shift 3 – 1 bH");
+  await expect(rs.locator('[data-block="h2h"]')).toContainText("Rampage Gaming 3 – 1 aSc");
   await expect(rs.locator('[data-block="h2h"]')).toContainText("HOT");
   await expect(rs.locator(".ms-post").first()).toContainText("we finish what we started");
   expect(await noSideScroll(page)).toBe(true);

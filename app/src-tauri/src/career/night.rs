@@ -267,7 +267,7 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
         // (utility: the scouting rating; the bot brain plays their grenades by it, ls_bot utility)
         let words = format!("{}{region} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={}{micspam}", traits.join(" "), p.stats.aim, p.stats.reflexes, p.stats.aggression, p.stats.teamwork, p.stats.utility.min(100));
         // (the in-game name: gm_people takes the tag off by its own rules, and reads a name with a bar
-        // in it, "bH|Leek", as the fields before the last two)
+        // in it, "bH|Vex", as the fields before the last two)
         out.push(people_line(&super::clan::game_name(c, p), arch, words.split_whitespace().map(String::from).collect()));
     }
     out.join("\r\n") + "\r\n"
@@ -356,15 +356,15 @@ pub fn ini_kind(n: &Night) -> &'static str {
     }
 }
 
-/// The server's name tonight, era-style, for the scoreboard: "bH vs SR - scrim", "bH vs NS - Dial
-/// Tone League week 1", "bH vs NS - Dial Tone League final", "bH vs KSK - World Finals"
+/// The server's name tonight, era-style, for the scoreboard: "aSc vs hii - scrim", "aSc vs rmp - CXL
+/// Open week 1", "aSc vs rmp - CXL Open final", "aSc vs PiP - World Cyber Gathering"
 pub fn server_title(c: &Career, n: &Night) -> String {
     let tag = |id: &str| if id == c.clan.id { c.clan.tag.clone() } else { c.others.iter().find(|o| o.id == id).map(|o| o.tag.clone()).unwrap_or_default() };
     let league = c.league.as_ref().map(|s| s.name.clone()).unwrap_or_default();
     let what = match n.kind.as_str() {
         "scrim" => "scrim".to_string(),
         "tryout" => "tryout".to_string(),
-        "lan" => "World Finals".to_string(),
+        "lan" => super::world::lan_name(c).to_string(),
         "cup" => super::cups::title(n),
         _ => match n.id.as_str() {
             "semi" => format!("{league} semifinal"),
@@ -757,7 +757,7 @@ mod tests {
         let k = |round: u32, t: f32, by: &str, of: &str| Kill { round, t, by: by.into(), of: of.into(), ..Default::default() };
         let l = |id: &str, ok: u32| Line { id: id.into(), name: id.into(), ok, od: ok, ..Default::default() };
         let mut o = Outcome { teams: [vec![l("leek", 3), l("nap", 2)], vec![l("kevin", 2)]], ..Default::default() };
-        // round 0: Leek first; round 1 two kills at once around a restart, the earlier counts; round 2: Kevin
+        // round 0: Vex first; round 1 two kills at once around a restart, the earlier counts; round 2: Kevin
         o.kills = vec![k(0, 10.0, "leek", "kevin"), k(0, 20.0, "kevin", "nap"), k(1, 5.0, "nap", "kevin"), k(1, 4.0, "kevin", "leek"), k(2, 30.0, "kevin", "nap")];
         recount_openings(&mut o);
         let ok: u32 = o.teams.iter().flatten().map(|x| x.ok).sum();
@@ -769,10 +769,10 @@ mod tests {
     #[test]
     fn the_servers_name_tonight() {
         let c = super::super::new_career("c-host", "cstrike", 1);
-        assert_eq!(server_title(&c, c.night("scrim1").unwrap()), "bH vs SR - scrim");
-        assert_eq!(server_title(&c, c.night("w1").unwrap()), "bH vs NS - Dial Tone League week 1");
+        assert_eq!(server_title(&c, c.night("scrim1").unwrap()), "aSc vs hii - scrim");
+        assert_eq!(server_title(&c, c.night("w1").unwrap()), "aSc vs rmp - CXL Open week 1");
         let ini = match_ini(&c, c.night("w1").unwrap(), "c_host_w1_1");
-        assert!(ini.contains("hostname=bH vs NS - Dial Tone League week 1\r\n"), "{ini}");
+        assert!(ini.contains("hostname=aSc vs rmp - CXL Open week 1\r\n"), "{ini}");
     }
 
     /// A Career woman whose name says nothing (no [names] hint; in game gm_women 10 would mostly make
@@ -801,15 +801,15 @@ mod tests {
     #[test]
     fn files_for_a_night() {
         let mut c = career();
-        // (as a new career has them: the written people as written, Celery a woman)
+        // (as a new career has them: the written people as written, Mara a woman)
         super::super::people::assign_genders(&mut c);
         let n = c.night("scrim1").unwrap();
         let [home, away] = lineup(&c, n);
         // four of yours (the bench sits out, you take a place) and their five
-        assert_eq!(home.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Leek", "Nap", "Celery", "Squishy"]);
+        assert_eq!(home.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Vex", "Sable", "Mara", "Jace"]);
         assert_eq!(away.len(), 5);
         let ini = match_ini(&c, n, "c_test_scrim1_1");
-        for line in ["id=c_test_scrim1_1", "kind=scrim", "maxrounds=12", "playall=1", "knife=0", "overtime=0", "side0=CT", "human=0", "team0=Basement Heroes", "team1=Sauna Rush", "bots0=[bH]Leek,[bH]Nap,[bH]Celery,[bH]Squishy"] {
+        for line in ["id=c_test_scrim1_1", "kind=scrim", "maxrounds=12", "playall=1", "knife=0", "overtime=0", "side0=CT", "human=0", "team0=Ascension", "team1=Hiisi", "bots0=[aSc]Vex,[aSc]Sable,[aSc]Mara,[aSc]Jace"] {
             assert!(ini.contains(&format!("{line}\r\n")), "{line}\n{ini}");
         }
         // (their five wear their tag the way their clan does)
@@ -819,22 +819,22 @@ mod tests {
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
         let db = profile_db(&c, &all, 100);
         assert!(db.contains("\r\nTemplate Career\r\nEnd\r\n"), "{db}");
-        assert!(db.contains("\r\nCareer \"[bH]Nap\"\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
+        assert!(db.contains("\r\nCareer \"[aSc]Sable\"\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
         assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
         let people = people_ini(&c, &all);
         let leek_util = home[0].stats.utility;
-        assert!(people.contains(&format!("\r\n[bH]Leek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us sex=man aim=78 reflexes=74 aggression=82 teamwork=52 utility={leek_util}\r\n")), "{people}");
-        assert!(people.contains("\r\n[bH]Celery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us sex=woman aim=62"), "{people}");
+        assert!(people.contains(&format!("\r\n[aSc]Vex|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us sex=man aim=78 reflexes=74 aggression=82 teamwork=52 utility={leek_util}\r\n")), "{people}");
+        assert!(people.contains("\r\n[aSc]Mara|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us sex=woman aim=62"), "{people}");
         // a style in the traits wins over the position's
-        assert!(people.contains("\r\n[bH]Squishy|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
+        assert!(people.contains("\r\n[aSc]Jace|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
     }
 
     #[test]
     fn every_player_tonight_carries_their_utility_for_the_brain() {
         let mut c = career();
         // (two of yours rated far apart: the brain plays their grenades by these numbers)
-        c.players.iter_mut().find(|p| p.name == "Leek").unwrap().stats.utility = 10;
-        c.players.iter_mut().find(|p| p.name == "Nap").unwrap().stats.utility = 90;
+        c.players.iter_mut().find(|p| p.name == "Vex").unwrap().stats.utility = 10;
+        c.players.iter_mut().find(|p| p.name == "Sable").unwrap().stats.utility = 90;
         let n = c.night("scrim1").unwrap().clone();
         let [home, away] = lineup(&c, &n);
         let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
@@ -846,7 +846,7 @@ mod tests {
             let line = lines.iter().find(|l| l.starts_with(&format!("{name}|"))).unwrap_or_else(|| panic!("{name}\n{people}"));
             assert!(line.ends_with(&format!(" utility={}", p.stats.utility)), "{line}");
         }
-        for (who, want) in [("Leek", 10), ("Nap", 90)] {
+        for (who, want) in [("Vex", 10), ("Sable", 90)] {
             let name = super::super::clan::game_name(&c, c.players.iter().find(|p| p.name == who).unwrap());
             let line = lines.iter().find(|l| l.starts_with(&format!("{name}|"))).unwrap_or_else(|| panic!("{name}\n{people}"));
             assert!(line.ends_with(&format!(" utility={want}")), "{line}");
@@ -856,7 +856,7 @@ mod tests {
     #[test]
     fn gentle_softens_the_other_clans_top_in_the_profiles() {
         let mut c = career();
-        // a rival at the very top, and yours (Nap plays at 97)
+        // a rival at the very top, and yours (Sable plays at 97)
         let rival = c.players.iter_mut().find(|p| p.clan != "bh").unwrap();
         rival.stats.aim = 95;
         rival.stats.reflexes = 95;
@@ -868,7 +868,7 @@ mod tests {
             let line = &db[db.rfind("\tSkill = ").unwrap() + 9..];
             line[..line.find('\r').unwrap()].parse::<u8>().unwrap()
         };
-        let nap = c.players.iter().find(|p| p.name == "Nap").unwrap().id.clone();
+        let nap = c.players.iter().find(|p| p.name == "Sable").unwrap().id.clone();
         let (r_normal, n_normal) = (skill(&c, &rid), skill(&c, &nap));
         assert!(r_normal >= 95 && n_normal == 97, "{r_normal} {n_normal}");
         super::super::curve::set(&mut c, "steep").unwrap();
@@ -1026,7 +1026,7 @@ mod tests {
     }
 
     /// what gm_scrim writes (lsc_write_result), with the person as "Player"
-    pub const RESULT: &str = r#"{"id":"c_test_w1_0","kind":"match","map":"de_dust2","date":"2026-12-08 21:40","ts":1,"maxrounds":30,"rounds":29,"overtime":0,"human":0,"score":[16,13],"winner":0,"teams":[{"name":"Basement Heroes","players":[{"name":"Leek","bot":1,"k":21,"d":19,"hs":9,"dmg":2380,"ok":5,"od":6,"clutch":0,"k3":2,"k4":0,"k5":0,"plant":3,"defuse":0,"tk":0,"rounds":29},{"name":"Player","bot":0,"k":24,"d":17,"hs":11,"dmg":2710,"ok":4,"od":2,"clutch":1,"k3":1,"k4":1,"k5":0,"plant":1,"defuse":2,"tk":0,"rounds":29}]},{"name":"Night Shift","players":[{"name":"lawnchair","bot":1,"k":27,"d":18,"hs":14,"dmg":2900,"ok":7,"od":3,"clutch":2,"k3":3,"k4":0,"k5":0,"plant":0,"defuse":1,"tk":0,"rounds":29}]}],"log":[{"w":1,"side":"T","why":"elim","clutch":"","vs":0},{"w":0,"side":"CT","why":"defuse","clutch":"Player","vs":2,"buy":[2,0]}],"kills":[[0,41.5,"lawnchair","Leek",100,-200,64,900,-150,0,1,"awp"],[1,12.0,"Player","lawnchair",5,6,7,8,9,10,0,"m4a1"]],"complete":1}"#;
+    pub const RESULT: &str = r#"{"id":"c_test_w1_0","kind":"match","map":"de_dust2","date":"2026-12-08 21:40","ts":1,"maxrounds":30,"rounds":29,"overtime":0,"human":0,"score":[16,13],"winner":0,"teams":[{"name":"Basement Heroes","players":[{"name":"Vex","bot":1,"k":21,"d":19,"hs":9,"dmg":2380,"ok":5,"od":6,"clutch":0,"k3":2,"k4":0,"k5":0,"plant":3,"defuse":0,"tk":0,"rounds":29},{"name":"Player","bot":0,"k":24,"d":17,"hs":11,"dmg":2710,"ok":4,"od":2,"clutch":1,"k3":1,"k4":1,"k5":0,"plant":1,"defuse":2,"tk":0,"rounds":29}]},{"name":"Night Shift","players":[{"name":"Riot","bot":1,"k":27,"d":18,"hs":14,"dmg":2900,"ok":7,"od":3,"clutch":2,"k3":3,"k4":0,"k5":0,"plant":0,"defuse":1,"tk":0,"rounds":29}]}],"log":[{"w":1,"side":"T","why":"elim","clutch":"","vs":0},{"w":0,"side":"CT","why":"defuse","clutch":"Player","vs":2,"buy":[2,0]}],"kills":[[0,41.5,"Riot","Vex",100,-200,64,900,-150,0,1,"awp"],[1,12.0,"Player","Riot",5,6,7,8,9,10,0,"m4a1"]],"complete":1}"#;
 
     #[test]
     fn reads_the_result() {
@@ -1056,14 +1056,14 @@ mod tests {
         let mut c = c.clone();
         super::super::clan::set(&mut c, &serde_json::json!({"tagStyle": "tag|"})).unwrap();
         let gn = |name: &str| super::super::clan::game_name(&c, c.players.iter().find(|p| p.name == name).unwrap());
-        let (leek, lawn) = (gn("Leek"), gn("lawnchair"));
-        assert_eq!(leek, "bH|Leek");
-        assert_ne!(lawn, "lawnchair");
-        let tagged = RESULT.replace("\"Leek\"", &format!("\"{leek}\"")).replace("\"lawnchair\"", &format!("\"{lawn}\""));
+        let (leek, lawn) = (gn("Vex"), gn("Riot"));
+        assert_eq!(leek, "aSc|Vex");
+        assert_ne!(lawn, "Riot");
+        let tagged = RESULT.replace("\"Vex\"", &format!("\"{leek}\"")).replace("\"Riot\"", &format!("\"{lawn}\""));
         let n = c.night("w1").unwrap();
         let t = parse_result(&tagged, "c_test_w1_0", &c, n).unwrap();
-        assert_eq!(t.teams[0].iter().map(|l| (l.id.as_str(), l.name.as_str())).collect::<Vec<_>>(), [("you", "Player"), ("leek", "Leek")]);
-        assert_eq!((t.teams[1][0].id.as_str(), t.teams[1][0].name.as_str()), ("lawnchair", "lawnchair"));
+        assert_eq!(t.teams[0].iter().map(|l| (l.id.as_str(), l.name.as_str())).collect::<Vec<_>>(), [("you", "Player"), ("leek", "Vex")]);
+        assert_eq!((t.teams[1][0].id.as_str(), t.teams[1][0].name.as_str()), ("lawnchair", "Riot"));
         assert_eq!((t.kills[0].by.as_str(), t.kills[0].of.as_str()), ("lawnchair", "leek"));
         assert_eq!((t.teams[0][1].ok, t.teams[1][0].ok), (r.teams[0][1].ok, r.teams[1][0].ok));
     }
@@ -1077,9 +1077,9 @@ mod tests {
         let mut c = career();
         let mut n = c.night("w1").unwrap().clone();
         n.how = "watch".into();
-        assert_eq!(lineup(&c, &n)[0].iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Leek", "Nap", "Celery", "Squishy", "Ethan007"]);
+        assert_eq!(lineup(&c, &n)[0].iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Vex", "Sable", "Mara", "Jace", "Ethan007"]);
         let ini = match_ini(&c, &n, "x");
-        assert!(ini.contains("human=-1\r\n") && ini.contains("bots0=[bH]Leek,[bH]Nap,[bH]Celery,[bH]Squishy,[bH]Ethan007\r\n"), "{ini}");
+        assert!(ini.contains("human=-1\r\n") && ini.contains("bots0=[aSc]Vex,[aSc]Sable,[aSc]Mara,[aSc]Jace,[aSc]Ethan007\r\n"), "{ini}");
         n.how = "skip".into();
         assert!(match_ini(&c, &n, "x").contains("human=-1\r\n"));
         n.how = "play".into();

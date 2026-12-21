@@ -23,7 +23,7 @@ export function fxTone(k: string) {
   return "";
 }
 
-/** One effect in words ("Leek likes you more", "$40 out of the clan fund") */
+/** One effect in words ("Vex likes you more", "$40 out of the clan fund") */
 export function useFxText() {
   const { t } = useT("lockerroom");
   return (fx: Fx, asker: string, hintKey: string, args: Record<string, unknown>) => {

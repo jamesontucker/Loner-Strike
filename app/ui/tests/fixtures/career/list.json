@@ -8,7 +8,7 @@
         "keep": 10,
         "league": {
           "division": "open",
-          "name": "Dial Tone League"
+          "name": "CXL Open"
         },
         "mb": 0.0,
         "next": [
@@ -16,13 +16,13 @@
             "at": null,
             "kind": "scrim",
             "map": "de_dust2",
-            "vs": "Sauna Rush"
+            "vs": "Hiisi"
           },
           {
             "at": null,
             "kind": "match",
             "map": "de_dust2",
-            "vs": "Night Shift"
+            "vs": "Rampage Gaming"
           }
         ],
         "place": 1,
@@ -42,19 +42,19 @@
         "waiting": 0,
         "warnings": []
       },
-      "clan": "Basement Heroes",
+      "clan": "Ascension",
       "consequences": "standard",
       "dead": null,
       "game": "cstrike",
       "id": "c-20430-1",
       "losses": 0,
       "moved": false,
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "nights": 0,
       "pace": "own",
       "played": 1765000000,
       "season": "spring",
-      "tag": "bH",
+      "tag": "aSc",
       "week": 1,
       "wins": 0,
       "year": 2004

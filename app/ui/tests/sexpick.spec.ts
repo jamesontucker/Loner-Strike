@@ -184,18 +184,18 @@ test("Career co-op: a friend makes their player", async ({ page }) => {
   const state = { joined: [] as any[] };
   const fixture = (n: string) => read("career", n);
   const view = () => ({
-    career: { id: "c-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", year: 2004, season: "spring", week: 6, consequences: "standard", pace: "own" },
+    career: { id: "c-1", clan: "Ascension", tag: "aSc", game: "cstrike", year: 2004, season: "spring", week: 6, consequences: "standard", pace: "own" },
     host: "Gizmo",
     me: { id: "m1", name: "Kev", officer: false, made: false, steam: true, player: null, talked: [] },
-    roster: [{ id: "leek", name: "Leek", game_name: "[bH]Leek", pos: "support", gun: "m4a1", age: 22, region: "us", bench: false, human: false, form: "steady", mark: "" }],
+    roster: [{ id: "leek", name: "Vex", game_name: "[aSc]Vex", pos: "support", gun: "m4a1", age: 22, region: "us", bench: false, human: false, form: "steady", mark: "" }],
     people: 1,
-    next: { id: "w6", kind: "match", vs: "Night Shift", map: "de_dust2", at: null, state: "next", how: "", in_five: false },
-    table: { name: "Dial Tone League", division: "open", rows: [] },
+    next: { id: "w6", kind: "match", vs: "Rampage Gaming", map: "de_dust2", at: null, state: "next", how: "", in_five: false },
+    table: { name: "CXL Open", division: "open", rows: [] },
     results: [], clan: [], ready: null, server: null,
     budget: { cap: 260, min: 20, max: 95, positions: ["entry", "awp", "support", "lurk", "anchor"], guns: ["ak47", "m4a1", "awp"], full: false },
     avail: null, votes: [], suggestions: [], offnights: { left: 2 }, version: "2.0.0", scrapbook: [],
   });
-  const joined = { id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: null };
+  const joined = { id: "cj-1", clan: "Ascension", tag: "aSc", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: null };
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
   const { errors } = await open(page, {
     section: "career",
@@ -207,7 +207,7 @@ test("Career co-op: a friend makes their player", async ({ page }) => {
       if (!path.startsWith("/api/coop")) return undefined;
       if (path === "/api/coop/joined") return { joined: state.joined, hall: [] };
       if (path === "/api/coop/joined/accept") {
-        if (body?.peek) return { clan: "Basement Heroes", host: "Gizmo", game: "cstrike" };
+        if (body?.peek) return { clan: "Ascension", host: "Gizmo", game: "cstrike" };
         state.joined = [joined];
         return { ok: true, joined };
       }

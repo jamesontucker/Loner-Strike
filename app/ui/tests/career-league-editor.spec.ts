@@ -56,7 +56,7 @@ test("New career: a league of your own, edited, goes with the request", async ({
   await expect(page.locator("[data-league-pick]")).toHaveCount(0);
   await page.locator("[data-custom-toggle]").click();
   const pick = page.locator("[data-league-pick]");
-  await expect(pick.getByRole("radio", { name: /The Dial Tone League/ })).toHaveAttribute("aria-checked", "true");
+  await expect(pick.getByRole("radio", { name: /^The CXL\b/ })).toHaveAttribute("aria-checked", "true");
   await pick.getByRole("radio", { name: /A league of your own/ }).click();
   await expect(pick).toContainText("4 tiers, ");
   // (K-23: taking over a clan of the league, you start in its tier: the list's first, an Invite clan)
@@ -64,7 +64,7 @@ test("New career: a league of your own, edited, goes with the request", async ({
   await shot(page, "league-pick");
   // the take-over list is the league's clans, tier names on them
   await newCareerStep(page, "Your clan");
-  await expect(page.locator(".rooms-tlist")).toContainText("Night Shift");
+  await expect(page.locator(".rooms-tlist")).toContainText("Rampage Gaming");
   await expect(page.locator(".rooms-tlist")).toContainText("· Open");
   await newCareerStep(page, "More options");
   // the editor

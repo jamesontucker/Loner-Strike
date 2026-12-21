@@ -56,7 +56,7 @@ pub struct Moment {
     pub detail: u32,
     /// unix seconds it fades at
     pub until: i64,
-    /// in plain words, as the bot would remember it ("you clutched a 1v3 with Nap on inferno")
+    /// in plain words, as the bot would remember it ("you clutched a 1v3 with Sable on inferno")
     pub text: String,
 }
 
@@ -510,7 +510,7 @@ mod tests {
 
     const FILE: &str = "; Written by Loner-Strike (gm_people): what bots remember about you. The app reads it; don't edit.\n\
 you=STEAM_0:1:42\n[bots]\n; bot|nickname|kind:map:first:last:strength:detail:until,...|feeling:days:killed_you:you_killed:last_seen\n\
-Nap|clutch god|clutch:de_inferno:1000:2000:2:3:9000,tk:de_dust2:1500:1500:2:0:1600|25:4:3:7:20000\n\
+Sable|clutch god|clutch:de_inferno:1000:2000:2:3:9000,tk:de_dust2:1500:1500:2:0:1600|25:4:3:7:20000\n\
 Mira||rude:cs_office:100:100:1:0:500\n\
 Kat|dave|\n\
 Zed|||5:2:0:1:20001\n";
@@ -521,14 +521,14 @@ Zed|||5:2:0:1:20001\n";
         assert_eq!(m.you, "STEAM_0:1:42");
         assert_eq!(m.bots.len(), 3, "{m:?}"); // (Mira's only moment has faded)
         let nap = &m.bots[0];
-        assert_eq!((nap.bot.as_str(), nap.nickname.as_str()), ("Nap", "clutch god"));
+        assert_eq!((nap.bot.as_str(), nap.nickname.as_str()), ("Sable", "clutch god"));
         assert_eq!(nap.moments.len(), 1); // (the tk faded at 1600)
         let c = &nap.moments[0];
         assert!(c.good && c.kind == "clutch" && c.detail == 3 && c.strength == 2 && c.until == 9000 && c.first == 1000);
-        assert_eq!(c.text, "you clutched a 1v3 with Nap on your side on inferno");
+        assert_eq!(c.text, "you clutched a 1v3 with Sable on your side on inferno");
         let n = nap.numbers.as_ref().unwrap();
         assert_eq!((n.feeling, n.days, n.killed_you, n.you_killed, n.last_seen), (25, 4, 3, 7, 20000 * 86400));
-        assert_eq!(n.text, "Nap likes you; 4 days together; killed you 3 times, you killed Nap 7 times");
+        assert_eq!(n.text, "Sable likes you; 4 days together; killed you 3 times, you killed Sable 7 times");
         // (a bot with only a nickname stays, and one with only days together)
         assert_eq!(m.bots[1].bot, "Kat");
         assert!(m.bots[1].moments.is_empty() && m.bots[1].numbers.is_none());
@@ -538,19 +538,19 @@ Zed|||5:2:0:1:20001\n";
         let early = parse(FILE, 1550);
         let tk = early.bots[0].moments.iter().find(|m| m.kind == "tk").unwrap();
         assert!(!tk.good);
-        assert_eq!(tk.text, "you teamkilled Nap on dust2");
+        assert_eq!(tk.text, "you teamkilled Sable on dust2");
         // junk is skipped, nothing panics
         assert!(parse("[bots]\n|x|\nA|b|zzz:1:2,clutch:a|1:2\n", 0).bots.iter().all(|b| b.moments.is_empty() && b.numbers.is_none()));
     }
 
     #[test]
     fn promises_kept_and_broken_are_moments() {
-        let m = parse("you=x\n[bots]\nNap||kept:de_dust2:10:10:2:1:900,broke:de_aztec:20:20:2:1:900\n", 0);
+        let m = parse("you=x\n[bots]\nSable||kept:de_dust2:10:10:2:1:900,broke:de_aztec:20:20:2:1:900\n", 0);
         let ms = &m.bots[0].moments;
         assert!(ms[0].good && ms[0].kind == "kept");
-        assert_eq!(ms[0].text, "you promised Nap a drop on dust2 and kept your word");
+        assert_eq!(ms[0].text, "you promised Sable a drop on dust2 and kept your word");
         assert!(!ms[1].good && ms[1].kind == "broke");
-        assert_eq!(ms[1].text, "you promised Nap a drop on aztec and didn't come through");
+        assert_eq!(ms[1].text, "you promised Sable a drop on aztec and didn't come through");
     }
 
     #[test]
@@ -559,13 +559,13 @@ Zed|||5:2:0:1:20001\n";
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join(MEMORIES_FILE), FILE).unwrap();
-        clear(&dir, Some("nap"), 5000).unwrap();
+        clear(&dir, Some("sable"), 5000).unwrap();
         let left = parse(&std::fs::read_to_string(dir.join(MEMORIES_FILE)).unwrap(), 0);
-        assert!(left.bots.iter().all(|b| b.bot != "Nap"));
+        assert!(left.bots.iter().all(|b| b.bot != "Sable"));
         assert_eq!(left.you, "STEAM_0:1:42");
         clear(&dir, None, 6000).unwrap();
         assert!(parse(&std::fs::read_to_string(dir.join(MEMORIES_FILE)).unwrap(), 0).bots.is_empty());
-        assert_eq!(std::fs::read_to_string(dir.join(FORGET_FILE)).unwrap(), "bot|nap|5000\nall|6000\n");
+        assert_eq!(std::fs::read_to_string(dir.join(FORGET_FILE)).unwrap(), "bot|sable|5000\nall|6000\n");
         // (a name that could break the file is refused)
         assert!(clear(&dir, Some("a|b"), 1).is_err());
         assert!(forget_line(Some(""), 1).is_err());
@@ -578,18 +578,18 @@ Zed|||5:2:0:1:20001\n";
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join(MEMORIES_FILE), FILE).unwrap();
-        forget_moment(&dir, "Nap", "clutch", 1000, 7000).unwrap();
+        forget_moment(&dir, "Sable", "clutch", 1000, 7000).unwrap();
         let left = parse(&std::fs::read_to_string(dir.join(MEMORIES_FILE)).unwrap(), 1550);
-        let nap = left.bots.iter().find(|b| b.bot == "Nap").unwrap();
+        let nap = left.bots.iter().find(|b| b.bot == "Sable").unwrap();
         // (the tk and the numbers and nickname stay; the clutch is gone)
         assert_eq!(nap.moments.iter().map(|m| m.kind.as_str()).collect::<Vec<_>>(), ["tk"]);
         assert_eq!(nap.nickname, "clutch god");
         assert_eq!(nap.numbers.as_ref().map(|n| n.days), Some(4));
         assert!(left.bots.iter().any(|b| b.bot == "Kat"));
-        assert_eq!(std::fs::read_to_string(dir.join(FORGET_FILE)).unwrap(), "moment|Nap|clutch|1000|7000\n");
+        assert_eq!(std::fs::read_to_string(dir.join(FORGET_FILE)).unwrap(), "moment|Sable|clutch|1000|7000\n");
         // (a kind gm_people doesn't have, or no time, is refused: nothing written)
-        assert!(forget_moment(&dir, "Nap", "hug", 1000, 1).is_err());
-        assert!(forget_moment(&dir, "Nap", "tk", 0, 1).is_err());
+        assert!(forget_moment(&dir, "Sable", "hug", 1000, 1).is_err());
+        assert!(forget_moment(&dir, "Sable", "tk", 0, 1).is_err());
         assert!(forget_moment(&dir, "N|ap", "tk", 1500, 1).is_err());
         assert_eq!(std::fs::read_to_string(dir.join(FORGET_FILE)).unwrap().lines().count(), 1);
         let _ = std::fs::remove_dir_all(&dir);

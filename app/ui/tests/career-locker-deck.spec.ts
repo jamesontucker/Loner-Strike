@@ -18,7 +18,7 @@ const noSideScroll = (page: Page) => page.evaluate(() => document.documentElemen
 type Ev = { id: string; who: string; chan: string; night: string; args: Record<string, unknown>; answer: number | null };
 type Msg = { n: number; chan: string; who: string; key: string; args: Record<string, unknown>; night: string };
 
-/** after-match (a loss to Last Bullet) plus two of the deck's questions: the LAN money in #clan,
+/** after-match (a loss to Syndicate) plus two of the deck's questions: the LAN money in #clan,
  *  and the league admins' dispute in #league; and the "locker" part of the view as deck.rs writes it */
 function career() {
   const v = fixture("after-match") as { career: { events: Ev[]; messages: Msg[]; fund: number }; locker?: unknown; talk?: boolean };
@@ -27,10 +27,10 @@ function career() {
   c.events.forEach((e) => (e.answer = e.answer ?? 0));
   let n = Math.max(...c.messages.map((m) => m.n));
   const say = (chan: string, who: string, key: string, args: Record<string, unknown>) => c.messages.push({ n: ++n, chan, who, key, args, night: "w1" });
-  const lan = { name: "Celery", g: "m", cost: 60 };
+  const lan = { name: "Mara", g: "m", cost: 60 };
   ["0", "1", "2"].forEach((i) => say("#clan", "celery", `lockerroom:ev.lanMoney.say.${i}`, lan));
   c.events.push({ id: "lanMoney", who: "celery", chan: "#clan", night: "w1", args: lan, answer: null });
-  const dispute = { name: "", g: "m", vs: "Last Bullet", us: 4, them: 16, league: "Dial Tone League", vsId: "lb" };
+  const dispute = { name: "", g: "m", vs: "Syndicate", us: 4, them: 16, league: "CXL Open", vsId: "lb" };
   ["0", "1"].forEach((i) => say("#league", "*", `lockerroom:ev.disputeFiled.say.${i}`, dispute));
   c.events.push({ id: "disputeFiled", who: "*", chan: "#league", night: "w1", args: dispute, answer: null });
   const at = (id: string) => c.events.findIndex((e) => e.id === id);
@@ -80,7 +80,7 @@ test("a deck question: what's going on, what each answer does, and the answer it
   await page.locator(".career-irc-chan").filter({ hasText: /#/ }).first().click();
   const box = page.locator(".career-irc-answer[data-event='lanMoney']");
   await expect(box).toBeVisible();
-  // the lines Celery said, then the context for a new player
+  // the lines Mara said, then the context for a new player
   const log = page.locator(".career-irc-log");
   await expect(log).toContainText(words.ev.lanMoney.say["0"].replace("$60", "$60"));
   await expect(box.locator(".lk-ctx")).toContainText("What's going on");
@@ -92,7 +92,7 @@ test("a deck question: what's going on, what each answer does, and the answer it
   await expect(choices.nth(0).locator(".lk-chip")).toHaveText(["The whole clan's morale goes up", "$60 out of the clan fund"]);
   await expect(choices.nth(0).locator(".lk-chip").nth(1)).toHaveClass(/bad/);
   await expect(choices.nth(0).locator(".lk-chip").nth(0)).toHaveClass(/good/);
-  await expect(choices.nth(1).locator(".lk-chip")).toHaveText(["Celery likes you more"]);
+  await expect(choices.nth(1).locator(".lk-chip")).toHaveText(["Mara likes you more"]);
   await expect(choices.nth(2).locator(".lk-chip")).toHaveText(["The whole clan's morale goes down"]);
   await expect(box.locator(".lk-default")).toHaveText("If you don't answer before the next night starts, answer 2 is picked for you.");
   expect(await noSideScroll(page)).toBe(true);
@@ -115,11 +115,11 @@ test("the league's channel: the admins' dispute, with what each answer does to t
   await league.click();
   // (the server's lines: no nick, no double star)
   const line = page.locator(".career-irc-line.system").filter({ hasText: "filed a dispute" });
-  await expect(line).toContainText("[Dial Tone League] Last Bullet has filed a dispute on your match (4-16)");
+  await expect(line).toContainText("[CXL Open] Syndicate has filed a dispute on your match (4-16)");
   await expect(line).not.toContainText("* *");
   const box = page.locator(".career-irc-answer[data-event='disputeFiled']");
   await expect(box.locator("p").first()).toHaveText("Waiting for your answer");
-  await expect(box.locator(".lk-ctx")).toContainText("filed a dispute with the Dial Tone League admins");
+  await expect(box.locator(".lk-ctx")).toContainText("filed a dispute with the CXL Open admins");
   await expect(box.locator(".lk-choice").nth(1).locator(".lk-chip")).toHaveText(["The whole clan's morale goes up", "The rivalry heats up", "Your clan's reputation goes down"]);
   await expect(box.locator(".lk-default")).toContainText("answer 1 is picked");
   await shot(page, "league");

@@ -461,7 +461,7 @@ pub fn is_tactics(bytes: &[u8]) -> bool {
 mod tests {
     use super::*;
 
-    const FILE: &str = "lsp 1\nweather rain name=x y\nthrow id=3 how=jump kind=smoke name=Mid doors\nbook t order\nbook t pistol name=Tunnel rush\nbook t gun\nplan t often=often when=any name=Long split\nfinish name=A hit\nelse name=B hit\nif awp=long name=Cat\ngroup 3 for=entry name=Long\nwho name=Nap\nstop -760 -640.5 128\nstop 1430 1500 0 do=wait throw=flash,#3 zap=1\npost 1 2 3 yaw=90\ndance 1\nplan zombies name=Swarm\ngroup 1\nstop 1 2 3\n";
+    const FILE: &str = "lsp 1\nweather rain name=x y\nthrow id=3 how=jump kind=smoke name=Mid doors\nbook t order\nbook t pistol name=Tunnel rush\nbook t gun\nplan t often=often when=any name=Long split\nfinish name=A hit\nelse name=B hit\nif awp=long name=Cat\ngroup 3 for=entry name=Long\nwho name=Sable\nstop -760 -640.5 128\nstop 1430 1500 0 do=wait throw=flash,#3 zap=1\npost 1 2 3 yaw=90\ndance 1\nplan zombies name=Swarm\ngroup 1\nstop 1 2 3\n";
 
     #[test]
     fn tactics_round_trip() {
@@ -470,7 +470,7 @@ mod tests {
         assert!(problem(&t).is_none(), "{:?}", problem(&t));
         assert_eq!(t.plans.len(), 2);
         let g = &t.plans[0].groups[0];
-        assert_eq!((g.count, g.name.as_str(), g.who.as_str()), (3, "Long", "Nap"));
+        assert_eq!((g.count, g.name.as_str(), g.who.as_str()), (3, "Long", "Sable"));
         assert_eq!(g.stops[1].opts["zap"], "1");
         assert_eq!(g.lines, ["dance 1"]);
         assert_eq!(t.plans[0].lines, ["if awp=long name=Cat"]);

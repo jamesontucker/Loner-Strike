@@ -327,8 +327,8 @@
         "note": "A weekend cup to join or let go."
       },
       "worlds": {
-        "name": "World Finals qualification",
-        "note": "Your clan made it to the World Finals LAN."
+        "name": "{{worldLan}} qualification",
+        "note": "Your clan made it to the {{worldLan}} LAN."
       },
       "milestone": {
         "name": "Trophies and awards",
@@ -341,7 +341,7 @@
     "background": "Only when Loner-Strike is in the background",
     "backgroundNote": "What you're already looking at in the app never pops up.",
     "batch": "Group them",
-    "batchNote": "Several at once arrive as one: \"3 new messages in #basement-heroes\".",
+    "batchNote": "Several at once arrive as one: \"3 new messages in #ascension\".",
     "quiet": "Quiet hours",
     "quietNote": "Nothing pops up in these hours. What came in arrives together afterward.",
     "from": "From",

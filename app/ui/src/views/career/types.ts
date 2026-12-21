@@ -63,6 +63,8 @@ export type Season = { division?: string; name: string; clans: string[]; fixture
 export type SimProblem = { fixture: number; error: string; at: number; tries: number; max: number };
 export type Row = { clan: string; played: number; won: number; lost: number; drawn: number; rounds_for: number; rounds_against: number };
 export type Career = {
+  /** 2 in a career made with 2.0's names (world.rs); 1 in a save from before them, which keeps its own names */
+  worldNames?: number;
   /** Men to women (people.rs): the share of women among the players made from now on; an older save: 10 */
   women?: number;
   /** a Custom world (budget.rs) and its league of your own (custom.rs: the tiers bottom first) */
@@ -99,7 +101,7 @@ export type Ledger = { week: number; /** the season it belongs to (older entries
 export type Money = { keep: { server: boolean; vent: boolean }; costs: { server: number; vent: number; chipIn: number }; sponsor: { who: string; pays: number } | null; ledger: Ledger[] };
 export type Series = { id: string; a: string; b: string; bans: [string, string][]; maps: string[]; games: [number, number][]; wins: [number, number] };
 export type Lan = { w: { year: number; groups: [string[], string[]]; fixtures: Fixture[]; series: Series[]; ended: string; paid?: number; champion?: string; championId?: string; stayed?: boolean; /** played without you (regions.rs) */ away?: boolean }; tables: [Row[], Row[]]; veto: Series | null };
-/** The world (regions.rs): a game of a regional cup or the World Finals between two clans, its queue entry `q` */
+/** The world (regions.rs): a game of a regional cup or the World Cyber Gathering between two clans, its queue entry `q` */
 export type WorldGame = { q: number; stage: string; a: string; b: string; map: string; score: [number, number] | null; how: string; note?: string; tries?: number; queued: boolean; running: boolean; goesOn: number; mine: boolean; /** on the hidden server now: its match id (the live match page); its recording for Replay, kept by hand */ match?: string | null; recording?: string | null; keep?: boolean };
 export type WorldClan = { id: string; name: string; tag: string; country: string; strength: number; star?: { id: string; name: string; pos: string } | null };
 export type WorldEntry = { clan: string; name: string; region: string; how: "champion" | "cup" | "cupRunnerUp" | "runnerUp" | "instead" };
@@ -111,7 +113,7 @@ export type WorldView = {
   drawn: boolean;
   weeks: { cut: number; semi: number; final: number };
   reached: number;
-  /** how your region's clans get to the World Finals from your division */
+  /** how your region's clans get to the World Cyber Gathering from your division */
   path: "top" | "wildcard" | "watch";
   top: string;
   topName: string;

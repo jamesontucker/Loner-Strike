@@ -89,7 +89,7 @@ export function buildMenu(view: View, t: T): MenuItem[] {
  *  (K-32: "fragwire.net" has a dot, so it was taken for a key: "career:fragwire.net") */
 const WEB_NAMES: Record<string, string> = { "m-site": "menu.ourSite", "m-forum": "menu.forums", "m-thread": "menu.forums", "m-news": "=fragwire.net", "m-hltv": "menu.hltv", "m-rivalsite": "browser.rivalSites", "m-claim": "menu.claim" };
 
-/** "Basement Heroes › Team › Transfers": each step with where it goes (the last one is the page) */
+/** "Ascension › Team › Transfers": each step with where it goes (the last one is the page) */
 export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage: string, readyStep: number, anchor = "", whyOutcome?: "won" | "lost" | "tied"): { label: string; go?: string }[] {
   const c = view.career;
   const parent = menuParent(tab);

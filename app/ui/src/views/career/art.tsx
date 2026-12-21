@@ -1,7 +1,7 @@
 // Clan crests drawn as SVG (crestArt.ts has the shapes, patterns and symbols). Every clan
 // has one: its saved logo (the Clan tab's editor) or one picked from its name.
 import { useId } from "react";
-import { PATN, SHP, SYM, type Logo } from "./crestArt";
+import { PATN, PICKED, SHP, SYM, SYM_ORDER, type Logo } from "./crestArt";
 
 export type { Logo };
 
@@ -14,7 +14,7 @@ export function hash(s: string) {
 }
 
 /** the palette the editor offers */
-export const COLORS = ["#e9e6d8", "#d9cf8d", "#e0912e", "#c2452d", "#7c2a2a", "#8fae4f", "#2f6b4f", "#4b93b8", "#24395c", "#1a2740", "#6b4a86", "#1d1f19"];
+export const COLORS = ["#e9e6d8", "#d9cf8d", "#e3b02b", "#e0912e", "#c2452d", "#7c2a2a", "#8fae4f", "#2f6b4f", "#4b93b8", "#24395c", "#1a2740", "#6b4a86", "#1d1f19"];
 /** color sets that read well together (field, pattern, symbol) */
 export const COMBOS: [string, string, string][] = [["#7c2a2a", "#541d1d", "#e9e6d8"], ["#1d1f19", "#2d3126", "#c2452d"], ["#2f6b4f", "#22513b", "#e9e6d8"], ["#24395c", "#4b93b8", "#e9e6d8"], ["#6b4a86", "#4d3463", "#d9cf8d"], ["#c2452d", "#8f3020", "#1d1f19"], ["#e0912e", "#b5701f", "#1d1f19"], ["#4b93b8", "#357292", "#1d1f19"], ["#e9e6d8", "#c9c5b0", "#24395c"], ["#1d1f19", "#333828", "#8fae4f"], ["#24395c", "#1a2740", "#d9cf8d"]];
 
@@ -33,15 +33,17 @@ export function asLogo(v: unknown): Logo | null {
 export function logoFor(seed: string, colors?: string[]): Logo {
   const h = hash(seed);
   const c = colors && colors.length === 3 && colors.every((x) => HEX.test(x)) ? (colors as [string, string, string]) : COMBOS[(h >>> 3) % COMBOS.length];
-  // (the letters symbol is the editor's choice only: the picked ones are pictures)
-  return { sh: (h >>> 7) % SHP.length, pat: (h >>> 11) % PATN.length, sym: (h >>> 15) % (SYM.length - 1), c1: c[0], c2: c[1], c3: c[2] };
+  // (the letters symbol is the editor's choice only: the picked ones are pictures, the first PICKED
+  // so a name keeps the crest it had before 2.0's symbols)
+  return { sh: (h >>> 7) % SHP.length, pat: (h >>> 11) % PATN.length, sym: (h >>> 15) % PICKED, c1: c[0], c2: c[1], c3: c[2] };
 }
 
 /** a random logo (the editor's Surprise me) */
 export function surprise(): Logo {
   const r = (n: number) => Math.floor(Math.random() * n);
   const c = COMBOS[r(COMBOS.length)];
-  return { sh: r(SHP.length), pat: r(PATN.length), sym: r(SYM.length - 1), c1: c[0], c2: c[1], c3: c[2] };
+  const pics = SYM_ORDER.filter((i) => SYM[i][0] !== "letters");
+  return { sh: r(SHP.length), pat: r(PATN.length), sym: pics[r(pics.length)], c1: c[0], c2: c[1], c3: c[2] };
 }
 
 /** a clan's tag from its name, when it has none (the mockup's tagOf) */

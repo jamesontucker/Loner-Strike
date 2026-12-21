@@ -54,7 +54,7 @@ async function visit(page: Page, v: V, tab: string, more: (path: string, post: b
 
 test("P3: Hardcore's three ways to die as meters, with how close each is and the warnings' buttons", async ({ page }) => {
   const v = fixture("hardcore-warn");
-  Object.assign(v.consequences.risk.roster, { slipping: ["Celery", "Nap"] });
+  Object.assign(v.consequences.risk.roster, { slipping: ["Mara", "Sable"] });
   Object.assign(v.consequences.risk.table, { before: true, place: 7, played: 3 });
   const { errors } = await visit(page, v, "week");
   const fate = page.locator(".hm-needs [data-need=hardcore]");
@@ -65,8 +65,8 @@ test("P3: Hardcore's three ways to die as meters, with how close each is and the
   await expect(money.getByRole("meter")).toHaveAttribute("aria-valuemax", "5");
   await expect(money).toContainText("Next week's $10 can't be paid from -$12");
   const roster = fate.locator("[data-fate=roster]");
-  await expect(roster).toContainText("1 of 3 starters wants out (Leek)");
-  await expect(roster).toContainText("Celery, Nap: one bad week from wanting out.");
+  await expect(roster).toContainText("1 of 3 starters wants out (Vex)");
+  await expect(roster).toContainText("Mara, Sable: one bad week from wanting out.");
   await expect(roster.getByRole("meter")).toHaveAttribute("aria-valuenow", "1");
   const table = fate.locator("[data-fate=table]");
   await expect(table).toContainText("Last in Open last season; 7 of 8 now");

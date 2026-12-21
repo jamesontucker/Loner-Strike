@@ -36,11 +36,11 @@
 .clan2-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .clan2 .clan2-tags button { font: 13px "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; padding: 8px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .clan2-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
-.clan2-grid.clan2-sym { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.clan2-grid.clan2-sym { grid-template-columns: repeat(11, minmax(0, 1fr)); }
 .clan2 .clan2-grid button { padding: 4px; aspect-ratio: 1; display: grid; place-items: center; background: var(--side); }
 .clan2-grid button svg { width: 100%; height: 100%; }
 .clan2 .clan2-grid [aria-pressed="true"], .clan2 .clan2-tags [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--signal); background: #262b20; }
-.clan2-sw { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.clan2-sw { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
 .clan2 .clan2-sw button { padding: 0; aspect-ratio: 1; background: var(--x); box-shadow: inset 0 0 0 1px var(--line); }
 .clan2 .clan2-sw button:hover { background: var(--x); filter: brightness(1.1); }
 .clan2 .clan2-sw [aria-pressed="true"] { box-shadow: 0 0 0 2px #262b20, 0 0 0 4px var(--signal); position: relative; }

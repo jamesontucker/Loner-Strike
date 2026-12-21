@@ -15,8 +15,8 @@ const fits = (page: Page, sel: string) => page.locator(sel).first().evaluate((e)
 
 type Talked = Record<string, unknown> & { id: number; who: string };
 const base = { person: "you", map: "", note: "", key: "", args: {}, week: 2, weight: 1, state: "", outcome: {}, until: 8, src: "typed", nights: 0 };
-/** what the Locker room left: Nap's promise (broken in the game: held 1 of 4), his AWP (kept), a plan for
- *  inferno, an argument with Squishy, Leek's ask, a written choice's promise to Ethan */
+/** what the Locker room left: Sable's promise (broken in the game: held 1 of 4), his AWP (kept), a plan for
+ *  inferno, an argument with Jace, Vex's ask, a written choice's promise to Ethan */
 const TALKED: Talked[] = [
   { ...base, id: 1, who: "nap", kind: "promise", act: "hold", what: "b", map: "de_inferno", state: "broken", weight: -1, outcome: { night: "w1", held: 1, of: 4 } },
   { ...base, id: 2, who: "nap", kind: "promise", act: "drop", what: "awp", state: "kept", outcome: { night: "w1", dropped: 1 } },
@@ -64,7 +64,7 @@ test("the Locker room: what each bot remembers from it, how it went, and forgett
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await careerTab(page, "Locker room");
   const nicks = page.locator(".career-irc-nick");
-  await nicks.filter({ hasText: "Nap" }).click();
+  await nicks.filter({ hasText: "Sable" }).click();
   const box = page.locator(".career-talked");
   await expect(box.locator("h4")).toHaveText("From the Locker room");
   const items = box.locator("li");
@@ -85,16 +85,16 @@ test("the Locker room: what each bot remembers from it, how it went, and forgett
   await expect(items).toHaveCount(2);
   expect(c.posts.at(-1)).toEqual(["/api/career/c-20430-1/talked/forget", { id: 2 }]);
   await expect(page.locator(".toast, [role=status]").filter({ hasText: "Forgotten." }).first()).toBeVisible();
-  // forget all of Nap's
-  await box.getByRole("button", { name: "Forget what Nap remembers from here" }).click();
+  // forget all of Sable's
+  await box.getByRole("button", { name: "Forget what Sable remembers from here" }).click();
   await expect(box).toHaveCount(0);
   expect(c.posts.at(-1)).toEqual(["/api/career/c-20430-1/talked/forget", { who: "nap" }]);
   // a written choice's moment reads in the page's words; an argument, an ask
   await nicks.filter({ hasText: "Ethan007" }).click();
   await expect(box.locator("li")).toContainText(["You promised a start next match"]);
-  await nicks.filter({ hasText: "Squishy" }).click();
+  await nicks.filter({ hasText: "Jace" }).click();
   await expect(box.locator("li")).toContainText(["You argued: “called him trash”"]);
-  await nicks.filter({ hasText: "Leek" }).click();
+  await nicks.filter({ hasText: "Vex" }).click();
   await expect(box.locator("li").first()).toContainText("You asked them to slow down");
   await expect(box.locator("li").first()).toContainText("(agreed)");
   expect(errors).toEqual([]);
@@ -104,7 +104,7 @@ test("typing in the Locker room: a remembered line says so", async ({ page }) =>
   const c = career();
   await open(page, { section: "career", handle: c.handle });
   await careerTab(page, "Locker room");
-  await page.locator(".career-irc-nick").filter({ hasText: "Celery" }).click();
+  await page.locator(".career-irc-nick").filter({ hasText: "Mara" }).click();
   // (a private message to her: no event waiting there)
   const input = page.locator(".career-irc-type input");
   await input.fill("ill hold a tonight, promise");

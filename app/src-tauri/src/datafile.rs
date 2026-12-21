@@ -58,8 +58,8 @@ mod tests {
         assert_eq!(line("k\n=ey", 5, ""), "key=5");
         assert_eq!(line("map", "de_dust2", "").lines().count(), 1);
         // (what a plain value holds is kept: names with tags, accents, bars where they're fine)
-        assert_eq!(field("[bH]Leek Ñandú|2", QUOTED), "[bH]Leek Ñandú|2");
-        assert!(clean("de_dust2", WORD) && clean("bH|Leek", QUOTED));
+        assert_eq!(field("[bH]Vex Ñandú|2", QUOTED), "[bH]Vex Ñandú|2");
+        assert!(clean("de_dust2", WORD) && clean("bH|Vex", QUOTED));
         assert!(!clean("a\nb", "") && !clean("a|b", WORD) && !clean("a;b", QUOTED) && !clean("a\u{7f}", ""));
     }
 }

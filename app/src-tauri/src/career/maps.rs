@@ -1,6 +1,6 @@
 //! The maps Career's nights are played on, and the check before a night starts.
 //!
-//! The year's pools (era.rs) and the World Finals' (worlds.rs) are the stock maps plus the 1.6
+//! The year's pools (era.rs) and the World Cyber Gathering's (worlds.rs) are the stock maps plus the 1.6
 //! era's competition maps, which are core content: setup's core-funmaps step downloads them
 //! from GameBanana with the rest of the fun and popular maps (catalog/funmaps.json), unchanged,
 //! and the nav pack (navpack.rs) puts their bot navs next to them. When GameBanana can't send one

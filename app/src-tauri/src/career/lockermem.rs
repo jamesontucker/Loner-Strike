@@ -1016,7 +1016,7 @@ mod tests {
     }
 
     fn f(text: &str) -> Vec<String> {
-        found_in(text, "Nap").into_iter().map(|f| format!("{}/{}/{}/{}", f.kind, f.act, f.what, f.map)).collect()
+        found_in(text, "Sable").into_iter().map(|f| format!("{}/{}/{}/{}", f.kind, f.act, f.what, f.map)).collect()
     }
 
     #[test]
@@ -1051,14 +1051,14 @@ mod tests {
     #[test]
     fn the_model_is_checked_against_the_line() {
         // a valid answer, its words from the line
-        let m = from_model("promise: hold b", "trust me bro b is mine all night, promise", "Nap");
+        let m = from_model("promise: hold b", "trust me bro b is mine all night, promise", "Sable");
         assert_eq!(m.map(|f| (f.kind, f.act, f.what)), Some(("promise", "hold".into(), "b".into())));
         // words that aren't in the line, an unknown kind, too long: nothing
-        assert!(from_model("promise: drop you an awp", "trust me bro b is mine", "Nap").is_none());
-        assert!(from_model("secret: hold b", "hold b", "Nap").is_none());
-        assert!(from_model("plan: we go b and then we go a and then mid and long", "we go b and then we go a and then mid and long", "Nap").is_none());
-        assert!(from_model("none", "lol", "Nap").is_none());
-        let p = from_model("plan: b rush on inferno", "inferno tonight, everyone b rush ok", "Nap").unwrap();
+        assert!(from_model("promise: drop you an awp", "trust me bro b is mine", "Sable").is_none());
+        assert!(from_model("secret: hold b", "hold b", "Sable").is_none());
+        assert!(from_model("plan: we go b and then we go a and then mid and long", "we go b and then we go a and then mid and long", "Sable").is_none());
+        assert!(from_model("none", "lol", "Sable").is_none());
+        let p = from_model("plan: b rush on inferno", "inferno tonight, everyone b rush ok", "Sable").unwrap();
         assert_eq!((p.kind, p.map.as_str()), ("plan", "de_inferno"));
         assert!(model_prompt("hi \n there").ends_with("Line: hi there\nOut:"));
         assert!(worth_asking("i swear b is mine") && !worth_asking("gg"));
@@ -1127,7 +1127,7 @@ mod tests {
         let t = &list(&c)[0];
         assert_eq!((t.kind.as_str(), t.act.as_str(), t.src.as_str(), t.key.as_str()), ("promise", "start", "choice", "lockermem.choice.bench.0"));
         assert!(!t.note.is_empty());
-        let e = Event { id: "afterLoss".into(), who: "nap".into(), chan: "#clan".into(), args: json!({"blamedId": "squishy", "blamed": "Squishy"}).as_object().cloned().unwrap(), ..Default::default() };
+        let e = Event { id: "afterLoss".into(), who: "nap".into(), chan: "#clan".into(), args: json!({"blamedId": "squishy", "blamed": "Jace"}).as_object().cloned().unwrap(), ..Default::default() };
         from_choice(&mut c, &e, 0);
         let ask = list(&c).into_iter().find(|t| t.kind == "ask").unwrap();
         assert_eq!((ask.who.as_str(), ask.act.as_str(), ask.state.as_str()), ("squishy", "calm", "agreed"));
@@ -1179,18 +1179,18 @@ mod tests {
         println!("{text}");
         assert!(text.contains("id=m1\r\n") && text.contains("map=de_inferno"));
         let rows: Vec<Vec<&str>> = text.lines().filter(|l| !l.starts_with(';') && l.contains('\t')).map(|l| l.split('\t').collect()).collect();
-        let nap: Vec<&Vec<&str>> = rows.iter().filter(|r| r[1].ends_with("Nap")).collect();
-        assert_eq!(nap.len(), PER_NIGHT, "three for Nap at most");
+        let nap: Vec<&Vec<&str>> = rows.iter().filter(|r| r[1].ends_with("Sable")).collect();
+        assert_eq!(nap.len(), PER_NIGHT, "three for Sable at most");
         // the open promise and the plan for this map first; the dust2 plan isn't tonight's
         assert_eq!((nap[0][3], nap[0][4], nap[0][5], nap[0][6]), ("promise", "hold", "b", "open"));
         assert!(nap.iter().any(|r| r[3] == "plan" && r[5] == "rush b"));
         assert!(!rows.iter().any(|r| r[5] == "rush a"));
         assert!(nap[0][7].starts_with("{p} promised in irc to hold b on inferno"), "{}", nap[0][7]);
-        assert!(rows.iter().any(|r| r[1].ends_with("Leek") && r[3] == "ask" && r[6] == "agreed"));
+        assert!(rows.iter().any(|r| r[1].ends_with("Vex") && r[3] == "ask" && r[6] == "agreed"));
         // an agreed ask changes how he plays tonight
         assert_eq!(nudge(&c, &n, "leek"), (-15, 0));
         let people = crate::career::night::people_ini_for(&c, Some(&n), &crate::career::night::lineup(&c, &n)[0]);
-        let leek = people.lines().find(|l| l.contains("Leek|")).unwrap();
+        let leek = people.lines().find(|l| l.contains("Vex|")).unwrap();
         let aggr = crate::career::people::tonight(c.player("leek").unwrap()).stats.aggression as i32;
         assert!(!crate::career::night::people_ini(&c, &crate::career::night::lineup(&c, &n)[0]).contains(&format!("aggression={}", aggr - 15)), "only on your nights");
         assert!(leek.contains(&format!("aggression={}", (aggr - 15).clamp(0, 100))), "{leek}");
@@ -1236,7 +1236,7 @@ mod tests {
             map: map.into(),
             how: "play".into(),
             teams: [
-                vec![Line { id: "you".into(), name: "Player".into(), k: 20, d: 10, rounds: us + them, ..Default::default() }, Line { id: "nap".into(), name: "Nap".into(), bot: 1, k: 10, d: 12, rounds: us + them, ..Default::default() }, Line { id: "leek".into(), name: "Leek".into(), bot: 1, k: 12, d: 12, od: 1, rounds: us + them, ..Default::default() }],
+                vec![Line { id: "you".into(), name: "Player".into(), k: 20, d: 10, rounds: us + them, ..Default::default() }, Line { id: "nap".into(), name: "Sable".into(), bot: 1, k: 10, d: 12, rounds: us + them, ..Default::default() }, Line { id: "leek".into(), name: "Vex".into(), bot: 1, k: 12, d: 12, od: 1, rounds: us + them, ..Default::default() }],
                 vec![],
             ],
             ..Default::default()
@@ -1282,9 +1282,9 @@ mod tests {
     }
 
     /// The bench night's career and night: a match night on de_inferno, skipped (bots alone), with
-    /// Locker room moments planted as the Locker room would keep them: Nap promised "hold b" and an
-    /// AWP, Leek agreed "rush b on inferno", Celery agreed to stop rushing (she plays it calmer) and
-    /// got a nickname, Squishy was called trash, and the rival's taunt got answered. Ethan, who
+    /// Locker room moments planted as the Locker room would keep them: Sable promised "hold b" and an
+    /// AWP, Vex agreed "rush b on inferno", Mara agreed to stop rushing (she plays it calmer) and
+    /// got a nickname, Jace was called trash, and the rival's taunt got answered. Ethan, who
     /// takes your place on a skipped night, stands in for you (bench=).
     fn bench_career() -> (Career, Night) {
         let mut c = super::super::new_career("c-lockermem-bench", "cstrike", 1);

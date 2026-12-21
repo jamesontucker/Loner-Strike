@@ -1,4 +1,4 @@
-//! The World Finals LAN (CAREER-PLAN.md 2.5 and 2.10, Slice 6): the Invite division's two
+//! The World Cyber Gathering LAN (CAREER-PLAN.md 2.5 and 2.10, Slice 6): the Invite division's two
 //! finalists fly to it, with six clans from the other regions. Two groups of four play each other
 //! once (Bo1), the top two of each go to the semifinals, then a final: both best of three, the maps
 //! by thumbs-down veto (each side strikes one of the five, you first; the three left are played in
@@ -83,7 +83,7 @@ const WORLD: &[(&str, &str, &str, &str)] = &[
 pub(super) const HANDLES: &[&str] = &["fr0zt", "byt3r", "sn0wbird", "k4l1", "v1king", "d0ner", "schn1tzel", "k4ffee", "blitzk", "s4mba", "g4to", "farof4", "p1ranha", "tup1", "revont", "s4una", "kaam0s", "lumi5", "p0hj0la", "h4n", "j1nbo", "s3oul", "k1mchi", "b4duk", "v0dka", "medv3d", "bors4", "t0lstoy", "sp4tnik", "kv4s"];
 
 /// The six from the other regions, with their players (level 74-86): a season from before regions
-/// (no world drawn) goes to the World Finals against these
+/// (no world drawn) goes to the World Cyber Gathering against these
 pub(super) fn world_clans(c: &mut Career) -> Vec<String> {
     let mut out = Vec::new();
     for (k, (id, name, tag, region)) in WORLD.iter().enumerate() {
@@ -121,7 +121,7 @@ pub(super) fn world_clans(c: &mut Career) -> Vec<String> {
     out
 }
 
-/// This season's call on the trip is yours: you're one of the World Finals' eight (regions.rs; a
+/// This season's call on the trip is yours: you're one of the World Cyber Gathering's eight (regions.rs; a
 /// season from before regions: the Invite final's two), and you haven't gone or stayed yet
 pub fn qualified(c: &Career) -> bool {
     if c.extra.get("worlds").is_some() {
@@ -133,7 +133,7 @@ pub fn qualified(c: &Career) -> bool {
     }
 }
 
-/// You're through to the World Finals but the field isn't set yet (another region's cup is still
+/// You're through to the World Cyber Gathering but the field isn't set yet (another region's cup is still
 /// being played): the trip waits on it
 pub fn waiting_for_field(c: &Career) -> bool {
     c.extra.get("worlds").is_none() && super::regions::going(c) && !qualified(c)
@@ -142,13 +142,13 @@ pub fn waiting_for_field(c: &Career) -> bool {
 /// The season can't turn yet: the trip's to decide, or your LAN is on
 pub fn holds_season(c: &Career) -> Option<String> {
     if qualified(c) {
-        return Some(crate::i18n::Msg::new("career.lanDecide", "You're going to the World Finals: go, or stay home, first.").en());
+        return Some(crate::i18n::Msg::new("career.lanDecide", "You're going to the {{worldLan}}: go, or stay home, first.").arg("worldLan", super::world::lan_name(c)).en());
     }
     if waiting_for_field(c) {
-        return Some(crate::i18n::Msg::new("career.lanField", "The World Finals' field waits on the regional cups still being played. Wait for them, or settle the rest from the report on the League page.").en());
+        return Some(crate::i18n::Msg::new("career.lanField", "The field of the {{worldLan}} waits on the regional cups still being played. Wait for them, or settle the rest from the report on the League page.").arg("worldLan", super::world::lan_name(c)).en());
     }
     if get(c).is_some_and(|w| w.ended.is_empty() && w.extra.get("stayed").is_none() && w.extra.get("away").is_none()) {
-        return Some(crate::i18n::Msg::new("career.lanOn", "Finish the World Finals first.").en());
+        return Some(crate::i18n::Msg::new("career.lanOn", "Finish the {{worldLan}} first.").arg("worldLan", super::world::lan_name(c)).en());
     }
     None
 }
@@ -156,7 +156,7 @@ pub fn holds_season(c: &Career) -> Option<String> {
 /// Going (the fund pays the trip) or not. Going: the field, the groups, the group days' nights.
 pub fn go(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
     if !qualified(c) {
-        return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the World Finals.").en());
+        return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the {{worldLan}}.").arg("worldLan", super::world::lan_name(c)).en());
     }
     let cost = TRAVEL + ENTRY;
     if c.fund < cost {
@@ -181,7 +181,7 @@ pub fn go(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String
     Ok(())
 }
 
-/// The World Finals of these eight (the first two, your region's, in different groups): with you
+/// The World Cyber Gathering of these eight (the first two, your region's, in different groups): with you
 /// (your group nights), or without you (`with_me` false: played a group day a league week)
 pub fn start(c: &mut Career, field: &[String], with_me: bool, map_for: &dyn Fn(&str) -> String) {
     if field.len() < 8 {

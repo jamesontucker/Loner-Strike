@@ -16,7 +16,7 @@
     "cup": {
       "entry": 5,
       "id": "c328",
-      "name": "Caffeine Clash",
+      "name": "DreamLAN Online Qualifier",
       "offered": 328,
       "prize": 30,
       "state": "skipped"
@@ -60,7 +60,7 @@
         "args": {
           "d": 10,
           "k": 10,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "id": "scrimStar",
@@ -1505,7 +1505,7 @@
           "map": "de_dust2",
           "them": 7,
           "us": 5,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "irc.scrimLost",
@@ -1517,7 +1517,7 @@
         "args": {
           "d": 10,
           "k": 10,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.say.0",
@@ -1529,7 +1529,7 @@
         "args": {
           "d": 10,
           "k": 10,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.say.1",
@@ -1567,7 +1567,7 @@
         "args": {
           "d": 10,
           "k": 10,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.choices.0.label",
@@ -1579,7 +1579,7 @@
         "args": {
           "d": 10,
           "k": 10,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.choices.0.reply",
@@ -1730,7 +1730,7 @@
       {
         "args": {
           "entry": 5,
-          "name": "Respawn Weekend Open",
+          "name": "ESWS Online Qualifier",
           "prize": 30
         },
         "chan": "#clan",
@@ -2382,7 +2382,7 @@
       {
         "args": {
           "entry": 5,
-          "name": "Sunday Frag Cup",
+          "name": "Go4Frags Cup",
           "prize": 30
         },
         "chan": "#clan",
@@ -2914,7 +2914,7 @@
       {
         "args": {
           "entry": 5,
-          "name": "Respawn Weekend Open",
+          "name": "ESWS Online Qualifier",
           "prize": 30
         },
         "chan": "#clan",
@@ -3414,7 +3414,7 @@
       {
         "args": {
           "entry": 5,
-          "name": "Caffeine Clash",
+          "name": "DreamLAN Online Qualifier",
           "prize": 30
         },
         "chan": "#clan",
@@ -10709,9 +10709,17 @@
     "others": [
       {
         "id": "sr",
-        "name": "Sauna Rush",
+        "name": "Hiisi",
         "region": "fi",
-        "tag": "SR"
+        "tag": "hii",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 38,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "cw1",
@@ -13653,7 +13661,8 @@
     "startYear": 2004,
     "version": 1,
     "week": 9,
-    "year": 2004
+    "year": 2004,
+    "worldNames": 2
   },
   "clock": {
     "asked": 0,
@@ -14135,7 +14144,7 @@
       "cup": {
         "entry": 5,
         "id": "c328",
-        "name": "Caffeine Clash",
+        "name": "DreamLAN Online Qualifier",
         "offered": 328,
         "prize": 30,
         "state": "skipped"
@@ -14843,7 +14852,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Sauna Rush",
+          "name": "Hiisi",
           "rivalry": 0,
           "theme": "inferno"
         },

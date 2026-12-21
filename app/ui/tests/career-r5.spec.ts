@@ -54,7 +54,7 @@ test.describe("Real time week strip", () => {
     nights.splice(w1, 0, { ...nights[w1], id: "c3r1", kind: "cup", vs: v.career.others[0].id, at: nights[w1].at - 86400 - 5.5 * 3600, cup: "c3", cupName: "Frag Fest", round: 1 });
     const { errors } = await visit(page, v, "week");
     const day = (text: string) => page.locator(".wk-day").filter({ hasText: text });
-    await expect(day("Night Shift")).toContainText("Sun");
+    await expect(day("Rampage Gaming")).toContainText("Sun");
     await expect(day(v.career.others[0].name)).toContainText("Sat");
     // (the scrim can be played now: it's on today, Wednesday, and only today is "tonight")
     await expect(page.locator(".wk-day.now")).toContainText("Wed");
@@ -93,10 +93,10 @@ test("K-13 / K-38: the fund's ledger names a local sponsor and the clan's looks,
   expect(errors).toEqual([]);
 });
 
-test("K-21: Home's Needs you has the World Finals choice, with its cost", async ({ page }) => {
+test("K-21: Home's Needs you has the World Cyber Gathering choice, with its cost", async ({ page }) => {
   const { errors } = await visit(page, fixture("regions-invited"), "week");
   const needs = page.locator(".hm-needs");
-  await expect(needs).toContainText("You're in the World Finals");
+  await expect(needs).toContainText("You're in the World Cyber Gathering");
   await expect(needs).toContainText("$160");
   await needs.getByRole("button", { name: "Decide" }).click();
   await expect(page.getByText("Go to the LAN").first()).toBeVisible();
@@ -145,7 +145,7 @@ test("K-20: the match page says the game closed with no result, and has the way 
 
 test("K-24: a regional cup's third-place game isn't called the cup final", async ({ page }) => {
   const v = fixture("fresh");
-  Object.assign((v.career.nights as V[])[0], { kind: "cup", rcup: "na", cupName: "Dial Tone Cup", round: 3, stage: "third" });
+  Object.assign((v.career.nights as V[])[0], { kind: "cup", rcup: "na", cupName: "CXL Cup", round: 3, stage: "third" });
   const { errors } = await visit(page, v, "week");
   await expect(page.locator(".wk-day.now")).toContainText("Cup third-place game");
   await expect(page.locator(".wk-day.now")).not.toContainText("Cup final");

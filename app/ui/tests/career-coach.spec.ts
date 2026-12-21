@@ -146,17 +146,17 @@ test("the coach's own words stay with their night: another night under Other nig
   const notes = page.locator(".wk-coach-box .wk-coach li");
   await expect(notes.nth(0)).toContainText("Split A is our bread and butter.");
   const chips = page.locator(".wk-other-results");
-  await chips.getByRole("button", { name: /Sauna Rush/ }).click();
+  await chips.getByRole("button", { name: /Hiisi/ }).click();
   await expect(notes).toHaveCount(1);
   await expect(notes.nth(0)).toContainText("Rush B won 3 of 4 rounds. Keep calling it.");
   await expect(page.locator(".wk-coach-box")).not.toContainText("bread and butter");
   await expect.poll(() => f.posts.filter(([p, b]) => p.endsWith("/coach-say") && (b as { night: string }).night === "scrim1").length).toBe(1);
   // back to the match night: its words again, from the first answer (asked once)
-  await chips.getByRole("button", { name: /Night Shift/ }).click();
+  await chips.getByRole("button", { name: /Rampage Gaming/ }).click();
   await expect(notes.nth(0)).toContainText("Split A is our bread and butter.");
   expect(f.posts.filter(([p, b]) => p.endsWith("/coach-say") && (b as { night: string }).night === "w1").length).toBe(1);
   // and the scrim again: nothing was said last time, so it's asked again
-  await chips.getByRole("button", { name: /Sauna Rush/ }).click();
+  await chips.getByRole("button", { name: /Hiisi/ }).click();
   await expect.poll(() => f.posts.filter(([p, b]) => p.endsWith("/coach-say") && (b as { night: string }).night === "scrim1").length).toBe(2);
   await expect(page.locator(".wk-coach-box")).not.toContainText("bread and butter");
 });

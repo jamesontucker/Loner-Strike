@@ -50,7 +50,7 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       }
       if (path.endsWith("/practice")) return views[now];
       if (path.endsWith("/call")) return { ok: true };
-      if (path.endsWith("/why")) return { ok: true, round: (body as { round: number }).round, won: false, reasons: [{ key: "why.openedLost", args: { by: "clamp", of: "Leek", t: 12.4, traded: false } }, { key: "why.buys", args: { ours: "force", theirs: "full" } }, { key: "why.ended", args: { why: "defuse", won: false } }], said: null };
+      if (path.endsWith("/why")) return { ok: true, round: (body as { round: number }).round, won: false, reasons: [{ key: "why.openedLost", args: { by: "clamp", of: "Vex", t: 12.4, traded: false } }, { key: "why.buys", args: { ours: "force", theirs: "full" } }, { key: "why.ended", args: { why: "defuse", won: false } }], said: null };
       if (path.endsWith("/role")) {
         const v = structuredClone(views[now]) as { role: Record<string, string> };
         Object.assign(v.role, body as object);
@@ -125,14 +125,14 @@ test("first time: start a career, then the week", async ({ page }) => {
   // New career opens on Quick start
   await page.getByRole("button", { name: "Start your first career" }).click();
   await page.locator("[data-quick-start]").getByRole("button", { name: "Start career" }).click();
-  await expect(page.locator(".career-menu-who .career-menu-name b")).toHaveText("Basement Heroes");
+  await expect(page.locator(".career-menu-who .career-menu-name b")).toHaveText("Ascension");
   expect(c.posts.map(([p]) => p)).toEqual(["/api/career/new"]);
   // the two nights, the scrim first with Play; tonight's five with their numbers
   const nights = page.locator(".career-night");
   await expect(nights).toHaveCount(2);
-  await expect(nights.nth(0)).toContainText("Sauna Rush");
+  await expect(nights.nth(0)).toContainText("Hiisi");
   await expect(nights.nth(0)).toContainText("12 rounds");
-  await expect(nights.nth(1)).toContainText("Night Shift");
+  await expect(nights.nth(1)).toContainText("Rampage Gaming");
   await expect(nights.nth(1)).toContainText("League round 1");
   await expect(nights.nth(0).getByRole("button", { name: "Play it", exact: true })).toBeEnabled();
   await expect(nights.nth(1).getByRole("button")).toHaveText(["Get ready"]);
@@ -140,7 +140,7 @@ test("first time: start a career, then the week", async ({ page }) => {
   await shot(page, "week");
   // tonight's five and the bench: the Team tab
   await tab(page, "Team").click();
-  await expect(page.locator(".team-plate b")).toHaveText(["Celery", "Leek", "You", "Nap", "Squishy"]);
+  await expect(page.locator(".team-plate b")).toHaveText(["Mara", "Vex", "You", "Sable", "Jace"]);
   await expect(page.locator(".team-bench")).toContainText("Ethan007");
   await tab(page, "Week").click();
   expect(errors).toEqual([]);
@@ -173,7 +173,7 @@ test("after the scrim: the Locker room waits, the answers go back", async ({ pag
   await expect(tab(page, "Locker room")).toContainText(String(views["after-scrim"].waiting));
   await tab(page, "Locker room").click();
   const log = page.getByRole("log");
-  await expect(log).toContainText("vs Sauna Rush");
+  await expect(log).toContainText("vs Hiisi");
   // the event's lines, then its numbered answers
   const answers = page.locator(".career-irc-choice");
   await expect(answers.first()).toBeVisible();
@@ -206,10 +206,10 @@ test("the result: score, player of the match, rounds, scoreboards, what it chang
   await expect(page.locator(".career-potm b")).not.toBeEmpty();
   await expect(page.locator(".career-changed")).toContainText("remembers");
   // the scrim's result too
-  await page.getByRole("button", { name: /Scrim: vs Sauna Rush/ }).click();
-  await expect(page.locator(".career-hero")).toContainText("Sauna Rush");
+  await page.getByRole("button", { name: /Scrim: vs Hiisi/ }).click();
+  await expect(page.locator(".career-hero")).toContainText("Hiisi");
   expect(await noSideScroll(page)).toBe(true);
-  await page.getByRole("button", { name: /Match night: vs Night Shift/ }).click();
+  await page.getByRole("button", { name: /Match night: vs Rampage Gaming/ }).click();
   await shot(page, "result");
   expect(errors).toEqual([]);
 });
@@ -217,9 +217,9 @@ test("the result: score, player of the match, rounds, scoreboards, what it chang
 test("Play links back to the career", async ({ page }) => {
   const c = career(VIEWS(), "fresh");
   await open(page, { section: "play", handle: c.handle });
-  await expect(page.locator(".continue-career")).toContainText("Continue your career: Basement Heroes, Spring 2004 week 1");
+  await expect(page.locator(".continue-career")).toContainText("Continue your career: Ascension, Spring 2004 week 1");
   await page.locator(".continue-career").getByRole("button", { name: "Open Career" }).click();
-  await expect(page.locator(".career-menu-who")).toContainText("Basement Heroes");
+  await expect(page.locator(".career-menu-who")).toContainText("Ascension");
 });
 
 test("skip: bots play it on a hidden server, with its progress and Stop", async ({ page }) => {
@@ -302,10 +302,10 @@ test("the league: the table, the week's matches and how each was played, the lev
   await tab(page, "League").click();
   const rows = page.locator(".career-table tbody tr");
   await expect(rows).toHaveCount(8);
-  // the playoff line under 4th, you marked, Night Shift the rival
+  // the playoff line under 4th, you marked, Rampage Gaming the rival
   await expect(rows.nth(3)).toHaveClass(/cut/);
   await expect(page.locator(".career-table tr.you")).toHaveCount(1);
-  await expect(page.locator(".career-table tr", { hasText: "Night Shift" }).locator(".career-rival")).toBeVisible();
+  await expect(page.locator(".career-table tr", { hasText: "Rampage Gaming" }).locator(".career-rival")).toBeVisible();
   // the week's matches: real ones played by bots, the league report's, one being played now
   await expect(page.locator('.career-fx-how[data-how="quick"]').first()).toHaveText("League report");
   await expect(page.locator(".career-fixture", { hasText: "Round 12 of 30" })).toHaveCount(1);
@@ -373,13 +373,13 @@ test("the end of a season: how it ended, up the ladder, the next season", async 
   const c = career(VIEWS(), "season-end");
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "League").click();
-  await expect(page.locator(".career-ended")).toContainText("Champions of the Dial Tone League");
+  await expect(page.locator(".career-ended")).toContainText("Champions of the CXL Open");
   await expect(page.locator(".career-next-div")).toHaveText("Promoted: next season you play in Main.");
   await shot(page, "season-end");
   await page.getByRole("button", { name: "Start next season" }).click();
   expect(c.posts.some(([p]) => p.endsWith("/next-season"))).toBe(true);
   await expect(page.locator(".career-menu-line")).toContainText("Summer 2004 · week 1");
-  await expect(page.getByRole("heading", { name: /Dial Tone League Main/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /CXL Main/i })).toBeVisible();
   // (the season before: League's line, then League › Past seasons; UX-d P6)
   await expect(page.locator("[data-past-line]")).toContainText("finished 1 of 8");
   await careerTab(page, "past seasons");
@@ -390,7 +390,7 @@ test("the end of a season: how it ended, up the ladder, the next season", async 
   expect(await noSideScroll(page)).toBe(true);
 });
 
-test("the World Finals: invited, going, the groups and the map veto", async ({ page }) => {
+test("the World Cyber Gathering: invited, going, the groups and the map veto", async ({ page }) => {
   const c = career(VIEWS(), "worlds-invited");
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "League").click();
@@ -442,7 +442,7 @@ test("without AI Conversation: typing still gets an answer, a written one in the
   // (the reply takes a moment: they're shown typing meanwhile)
   await open(page, { section: "career", handle: c.handle, slow: { "/api/career/c-20430-1/reply": 1500 } });
   await tab(page, "Locker room").click();
-  // #clan: Nap's question waits there; the written choices stay, and you can type too
+  // #clan: Sable's question waits there; the written choices stay, and you can type too
   await expect(page.locator(".career-irc-choice").first()).toBeVisible();
   await page.locator(".career-irc-chans").getByRole("button", { name: "#find-a-scrim" }).click();
   const input = page.locator(".career-irc-type input");
@@ -490,15 +490,15 @@ test("answering in a private message keeps it open; the reply arrives after a ty
   const before = (views["after-scrim"] as { career: { fund: number } }).career.fund;
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "Locker room").click();
-  await page.locator(".career-irc-chans").getByRole("button", { name: /^Leek/ }).click();
-  await expect(page.locator(".career-irc-topic b")).toHaveText("Leek");
+  await page.locator(".career-irc-chans").getByRole("button", { name: /^Vex/ }).click();
+  await expect(page.locator(".career-irc-topic b")).toHaveText("Vex");
   const lastClock = await page.locator(".career-irc-time").last().textContent();
   await page.locator(".career-irc-choice").first().click();
   await expect(page.locator(".career-menu-fund")).toContainText(`$${before - 20}`);
-  // not instant: nothing yet; the view stays with Leek
+  // not instant: nothing yet; the view stays with Vex
   await expect(page.locator(".career-irc-log")).not.toContainText("ok but i want number 69");
   await page.clock.runFor(12_000);
-  await expect(page.locator(".career-irc-topic b")).toHaveText("Leek");
+  await expect(page.locator(".career-irc-topic b")).toHaveText("Vex");
   await expect(page.locator(".career-irc-log")).toContainText("ok but i want number 69");
   // the clock moved on
   const newClock = await page.locator(".career-irc-time").last().textContent();
@@ -510,10 +510,10 @@ test("answering in the clan channel keeps it open; a reply elsewhere gets its ma
   const c = career(VIEWS(), "after-scrim");
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "Locker room").click();
-  await page.locator(".career-irc-chans").getByRole("button", { name: /^#basement-heroes/ }).click();
+  await page.locator(".career-irc-chans").getByRole("button", { name: /^#ascension/ }).click();
   await page.locator(".career-irc-choice").first().click();
   await page.clock.runFor(60_000);
-  await expect(page.locator(".career-irc-topic b")).toHaveText("#basement-heroes");
+  await expect(page.locator(".career-irc-topic b")).toHaveText("#ascension");
 });
 
 test("the round boxes have a legend and each round its story", async ({ page }) => {
@@ -578,7 +578,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   const warn = page.locator(".hm-needs");
   await expect(warn.locator("[data-fate=money]")).toContainText("3 of 5 match weeks unpaid this season");
   await expect(warn.locator("[data-fate=money]")).toContainText("Next week's $10 can't be paid from -$12");
-  await expect(warn.locator("[data-fate=roster]")).toContainText("1 of 3 starters wants out (Leek)");
+  await expect(warn.locator("[data-fate=roster]")).toContainText("1 of 3 starters wants out (Vex)");
   await expect(warn.getByRole("button", { name: "Open the fund" })).toBeVisible();
   await expect(warn.getByRole("button", { name: "See the team" })).toBeVisible();
   await expect(page.locator(".career-warnings")).toHaveCount(0);
@@ -586,7 +586,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "fate-hardcore");
   await page.locator(".career-menu-all").click();
-  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("button", { name: "More for Ascension" }).click();
   await expect(page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Settings…" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
@@ -597,7 +597,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   expect(c.posts.map((p) => p[0])).toEqual(["/api/career/c-20430-1/transfer", "/api/career/c-20430-1/transfer-file/save"]);
   await expect(page.getByText("Saved the transfer file as BH-transfer.lscareer.")).toBeVisible();
   // easing it: More's "Settings…" opens the career's own Settings, where the consequences are
-  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("button", { name: "More for Ascension" }).click();
   await page.getByRole("menuitem", { name: "Settings…" }).click();
   await expect(page.getByRole("heading", { name: "Career settings" })).toBeVisible();
   await page.locator(".rooms-this").getByRole("button", { name: "Make it Standard" }).click();
@@ -612,14 +612,14 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
 test("S-06: Hardcore's danger in Needs you, on the Fund page, and Standard's Week as it was", async ({ page }) => {
   const views = VIEWS();
   const v = structuredClone(views["hardcore-warn"]) as { consequences: { warnings: { key: string; args: Record<string, unknown> }[]; risk: { roster: { slipping: string[] }; table: { before: boolean; place: number; played: number } } } };
-  v.consequences.warnings.push({ key: "billsDue", args: { fund: "-$12", bills: 10 } }, { key: "slipping", args: { names: "Celery, Nap", count: 2 } }, { key: "relegation", args: { place: 7, clans: 8, count: 1 } });
-  Object.assign(v.consequences.risk.roster, { slipping: ["Celery", "Nap"] });
+  v.consequences.warnings.push({ key: "billsDue", args: { fund: "-$12", bills: 10 } }, { key: "slipping", args: { names: "Mara, Sable", count: 2 } }, { key: "relegation", args: { place: 7, clans: 8, count: 1 } });
+  Object.assign(v.consequences.risk.roster, { slipping: ["Mara", "Sable"] });
   Object.assign(v.consequences.risk.table, { before: true, place: 7, played: 3 });
   views["hardcore-warn"] = v;
   const c = career(views, "hardcore-warn");
   await open(page, { section: "career", handle: c.handle });
   const needs = page.locator(".hm-needs");
-  await expect(needs.locator("[data-fate=roster]")).toContainText("Celery, Nap: one bad week from wanting out.");
+  await expect(needs.locator("[data-fate=roster]")).toContainText("Mara, Sable: one bad week from wanting out.");
   await expect(needs.locator("[data-fate=table]")).toContainText("Last in Open last season; 7 of 8 now");
   await expect(needs.locator("[data-fate=table]")).toContainText("Last again and the league drops the clan.");
   await expect(needs.locator("li").first()).toContainText("Hardcore");
@@ -637,7 +637,7 @@ test("S-06: Hardcore's danger in Needs you, on the Fund page, and Standard's Wee
   // Standard: the same warning keys stay on the Week as before, nothing in Needs you, nothing on the Fund
   const s = structuredClone(views["hardcore-warn"]) as { consequences: { level: string; warnings: { key: string; args: Record<string, unknown> }[] } };
   s.consequences.level = "standard";
-  s.consequences.warnings = [{ key: "leaving", args: { names: "Leek", count: 1 } }];
+  s.consequences.warnings = [{ key: "leaving", args: { names: "Vex", count: 1 } }];
   views["hardcore-warn"] = s;
   await page.evaluate(() => localStorage.setItem("ls.career.tab", "week"));
   await page.reload();
@@ -664,12 +664,12 @@ test("Hardcore transfer: a cancelled save keeps the file, and a moved career sav
   };
   await open(page, { section: "career", handle });
   await page.locator(".career-menu-all").click();
-  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("button", { name: "More for Ascension" }).click();
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make the transfer file" }).click();
   await expect(page.getByText("The transfer file is kept in this career's folder.")).toBeVisible();
   // the moved career: its file to save again from More (and from its own page, inside it)
-  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("button", { name: "More for Ascension" }).click();
   await expect(page.getByRole("menuitem", { name: "Move to another computer…" })).toHaveCount(0);
   await page.getByRole("menuitem", { name: "Save the transfer file again" }).click();
   await expect(page.getByText("Saved the transfer file as BH-transfer.lscareer.")).toBeVisible();
@@ -714,10 +714,10 @@ test("S-014: a moved career whose transfer file is only here says so, and deleti
   // the Careers page: More > Delete this career
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
   await page.reload();
-  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   const ask = page.getByRole("alertdialog");
-  await expect(ask).toContainText("This career's transfer file is only saved here. Deleting the career deletes it too, and the career can't be moved anywhere again. Delete Basement Heroes anyway?");
+  await expect(ask).toContainText("This career's transfer file is only saved here. Deleting the career deletes it too, and the career can't be moved anywhere again. Delete Ascension anyway?");
   await expect(ask.getByRole("button", { name: "Delete it and the file" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "delete-only-here");
@@ -737,7 +737,7 @@ test("S-014: when the page didn't know the file is only here, the app's answer a
   const m = movedCareer(false, [{ ok: true, file: "BH-transfer.lscareer", path: "/fake/BH-transfer.lscareer" }]);
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
   await open(page, { section: "career", handle: m.handle });
-  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete it" }).click();
   // refused (code transferOnlyHere): the separate question, then cancelled: nothing more sent
@@ -747,7 +747,7 @@ test("S-014: when the page didn't know the file is only here, the app's answer a
   expect(m.deletes).toEqual([{}]);
   await expect(page.getByText("Career deleted.")).toHaveCount(0);
   // again, agreeing to lose the file this time
-  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete it" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Delete it and the file" }).click();
@@ -758,7 +758,7 @@ test("S-014: when the page didn't know the file is only here, the app's answer a
 // ---- third review, batch 4 (REVIEW-2.0-r3.md T-018) ----------------------------------------
 
 const TID = "ab12cd34ab12cd34";
-const TRANSFER_FILE = JSON.stringify({ format: "lscareer", version: 1, transfer: TID, clan: { name: "Basement Heroes" } });
+const TRANSFER_FILE = JSON.stringify({ format: "lscareer", version: 1, transfer: TID, clan: { name: "Ascension" } });
 
 /** a zip as career/bundle.rs writes one: its entries stored, career.json first (K-27) */
 function crc32(b: Buffer) {
@@ -901,11 +901,11 @@ test("T-018: on a phone, a download nothing said finished is said as that; a che
   await expect(moved.locator("[data-transfer-downloaded], [data-transfer-only-here]")).toHaveCount(0);
   // the Careers page (the same page load: the check is seen by its More menu): one plain question
   await backToCareers(page);
-  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await expect(page.getByRole("menuitem", { name: "Check the download" })).toHaveCount(0);
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   const ask = page.getByRole("alertdialog");
-  await expect(ask).toContainText("Delete Basement Heroes and everything saved in it? This can't be undone.");
+  await expect(ask).toContainText("Delete Ascension and everything saved in it? This can't be undone.");
   await expect(ask).not.toContainText("transfer file");
   await ask.getByRole("button", { name: "Delete it", exact: true }).click();
   await expect(page.getByText("Career deleted.")).toBeVisible();
@@ -917,7 +917,7 @@ test("T-018: deleting on a phone: download first, then check it, in the one ques
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
   await open(page, { section: "career", handle: m.handle });
   await asPhone(page);
-  const more = () => page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  const more = () => page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await more();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   const ask = page.getByRole("alertdialog");
@@ -985,17 +985,17 @@ test("T-018: a download the app was told of earlier is said as that, on the phon
   await expect(moved.getByRole("button", { name: "Check the download" })).toHaveCount(0);
   await shot(page, "moved-computer-downloaded");
   await backToCareers(page);
-  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("This career's transfer file was downloaded to a phone or tablet, but the app can't tell whether that download finished");
   await expect(page.getByRole("alertdialog").getByRole("button", { name: "Save the transfer file first" })).toBeVisible();
   await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
   // the phone: its own words, with the check as the third way
   await asPhone(page);
-  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   const ask = page.getByRole("alertdialog");
-  await expect(ask).toContainText("You downloaded this career's transfer file, but the app can't tell whether the download finished. If it didn't, deleting Basement Heroes deletes the only copy");
+  await expect(ask).toContainText("You downloaded this career's transfer file, but the app can't tell whether the download finished. If it didn't, deleting Ascension deletes the only copy");
   await expect(ask.getByRole("button", { name: "Check the download" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "delete-phone-downloaded");
@@ -1024,10 +1024,10 @@ test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standa
   const c = career(VIEWS(), "dead");
   await open(page, { section: "career", handle: c.handle });
   const m = page.locator(".career-memorial");
-  await expect(m.locator("h1")).toHaveText("Basement Heroes");
+  await expect(m.locator("h1")).toHaveText("Ascension");
   await expect(m).toContainText("Three of the four who played with you left in one off-season.");
   // (S-06: the numbers that ended it, on the screen that tells it)
-  await expect(m.locator(".career-memorial-why")).toHaveText("Who left: Leek, Nap, Celery.");
+  await expect(m.locator(".career-memorial-why")).toHaveText("Who left: Vex, Sable, Mara.");
   await expect(m.locator(".career-memorial-record")).toContainText("Seasons");
   // (U-067: the Hall of Fame's look: the crest greyed, the five with portraits, numbered moments)
   await expect(m.locator(".career-memorial-hero .rooms-gs")).toHaveCount(1);
@@ -1100,7 +1100,7 @@ test("Real time: open minutes before, the bots at the time, asking to move it, o
   const c = career(VIEWS(), "realtime-open");
   await open(page, { section: "career", handle: c.handle });
   await expect(page.locator(".career-night").first()).toContainText("It fell through");
-  const match = page.locator(".career-night").filter({ hasText: "Night Shift" });
+  const match = page.locator(".career-night").filter({ hasText: "Rampage Gaming" });
   await expect(match).toContainText("in 5 min");
   await expect(match.getByRole("button", { name: "Play it", exact: true })).toBeEnabled();
   // (asking to move it and the bots at the time: under the week's strip)
@@ -1151,20 +1151,20 @@ test("kicking a clan member from the Locker room: how he finds out, then he's ba
   const c = career(VIEWS(), "after-match");
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "Locker room").click();
-  await page.locator(".career-irc-nicks").getByRole("button", { name: "Leek" }).click();
-  await page.getByRole("button", { name: "Kick Leek from the clan…" }).click();
-  const how = page.getByRole("group", { name: "Kick Leek from the clan…" });
-  await expect(how).toContainText("How does Leek find out?");
+  await page.locator(".career-irc-nicks").getByRole("button", { name: "Vex" }).click();
+  await page.getByRole("button", { name: "Kick Vex from the clan…" }).click();
+  const how = page.getByRole("group", { name: "Kick Vex from the clan…" });
+  await expect(how).toContainText("How does Vex find out?");
   await shot(page, "kick-ask");
   await how.getByRole("button", { name: "Just change the topic" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/kick", { player: "leek", told: false }]);
-  await expect(page.getByText("Leek is gone. And already talking in #find-a-scrim.")).toBeVisible();
+  await expect(page.getByText("Vex is gone. And already talking in #find-a-scrim.")).toBeVisible();
   const former = page.locator(".career-irc-nick.former");
-  await expect(former).toHaveText(["Leek"]);
+  await expect(former).toHaveText(["Vex"]);
   await former.click();
-  await expect(page.locator(".career-person")).toContainText("Plays for Night Shift now.");
-  await expect(page.getByRole("button", { name: /Kick Leek/ })).toHaveCount(0);
+  await expect(page.locator(".career-person")).toContainText("Plays for Rampage Gaming now.");
+  await expect(page.getByRole("button", { name: /Kick Vex/ })).toHaveCount(0);
   await page.locator(".career-irc-chans").getByRole("button", { name: /find-a-scrim/ }).click();
   // (new lines come in at chat speed, one after another)
   await expect(page.locator(".career-irc-log")).toContainText("i know how you play", { timeout: 20000 });
@@ -1172,14 +1172,14 @@ test("kicking a clan member from the Locker room: how he finds out, then he's ba
   await shot(page, "kick-revenge");
 });
 
-test("take over a clan: the league's clans with what they expect, then Night Shift is yours", async ({ page }) => {
+test("take over a clan: the league's clans with what they expect, then Rampage Gaming is yours", async ({ page }) => {
   const c = career(VIEWS(), "none");
   await open(page, { section: "career", handle: c.handle });
   await page.getByRole("button", { name: "Start your first career" }).click();
   await newCareerStep(page, "Your clan");
   const cards = page.locator(".career-take");
   await expect(cards).toHaveCount(8);
-  await cards.filter({ hasText: "Night Shift" }).click();
+  await cards.filter({ hasText: "Rampage Gaming" }).click();
   await expect(page.locator(".rooms-tdet")).toContainText("Expectations:");
   await expect(page.locator(".rooms-tdet .rooms-stars li")).not.toHaveCount(0);
   expect(await noSideScroll(page)).toBe(true);
@@ -1187,11 +1187,11 @@ test("take over a clan: the league's clans with what they expect, then Night Shi
   await page.getByRole("button", { name: "Start career" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/new", { kind: "takeover", clan: "ns", consequences: "standard", pace: "own", women: 10, rivals: "normal", role: "player", pos: "anchor", caller: "bot" }]);
-  await expect(page.locator(".career-menu-who .career-menu-name b")).toHaveText("Night Shift");
+  await expect(page.locator(".career-menu-who .career-menu-name b")).toHaveText("Rampage Gaming");
   await tab(page, "League").click();
   await expect(page.locator(".career-expect")).toContainText("This season the clan expects:");
   await tab(page, "Locker room").click();
-  await expect(page.locator(".career-irc-log")).toContainText("you are now the captain of Night Shift");
+  await expect(page.locator(".career-irc-log")).toContainText("you are now the captain of Rampage Gaming");
   await shot(page, "takeover-locker");
 });
 
@@ -1259,7 +1259,7 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   const panel = await rolePanel(page);
   await expect(panel.getByRole("combobox", { name: "Who calls" })).toHaveValue("celery");
   await expect(panel.getByRole("combobox", { name: "Starting position" })).toHaveValue("awp");
-  await expect(panel).toContainText("Celery calls.");
+  await expect(panel).toContainText("Mara calls.");
   await shot(page, "role-week");
   await panel.getByRole("combobox", { name: "Who calls" }).selectOption("you");
   await expect.poll(() => c.posts.length).toBe(1);
@@ -1373,7 +1373,7 @@ test("practice: what they know, a practice match on, the plans on the result", a
   await open(page, { section: "career", handle: c.handle });
   const night = page.locator(".career-night.next").first();
   // (U-063: a sentence that names who you play and how they play)
-  await expect(night).toContainText("12 rounds, all played: Sauna Rush playing like your rival, Night Shift.");
+  await expect(night).toContainText("12 rounds, all played: Hiisi playing like your rival, Rampage Gaming.");
   await expect(night.getByRole("button", { name: "Call it off" })).toBeVisible();
   await tab(page, "Practice").click();
   const table = page.getByRole("table", { name: "How well they know each plan" });
@@ -1461,7 +1461,7 @@ test("in the overlay window: its own bar, the compact app, Career's next night",
   await bar.getByRole("button", { name: "Full app" }).click();
   // (no top bar button to open it: the Career page's own Overlay page button stays)
   await expect(page.locator("button.qb").filter({ hasText: /^Overlay$/ })).toBeHidden();
-  await expect(page.locator(".career-menu-who")).toContainText("Basement Heroes");
+  await expect(page.locator(".career-menu-who")).toContainText("Ascension");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "overlay");
   await bar.getByRole("button", { name: "Back to game" }).click();
@@ -1499,10 +1499,10 @@ test("calls during your night: suggest a plan to your caller, or overrule", asyn
   await page.locator(".career-night.next").getByRole("button", { name: "Open the match" }).click();
   const box = page.locator(".career-calls");
   await box.getByRole("combobox", { name: "Plan" }).fill("Rush B");
-  await box.getByRole("button", { name: "Suggest it to Celery" }).click();
+  await box.getByRole("button", { name: "Suggest it to Mara" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/call", { how: "suggest", plan: "Rush B" }]);
-  await expect(page.getByText("Suggested Rush B to Celery.")).toBeVisible();
+  await expect(page.getByText("Suggested Rush B to Mara.")).toBeVisible();
   await box.getByRole("button", { name: "Overrule: run it" }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/call", { how: "call", plan: "Rush B" }]);
@@ -1519,7 +1519,7 @@ test("ask the coach why a round was lost", async ({ page }) => {
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/why", { night: "w1", round: 0 }]);
   const ans = page.locator(".career-why-answer");
   await expect(ans).toContainText("Why we lost round 1");
-  await expect(ans).toContainText("clamp got the first kill on Leek at 12.4 s, and nobody traded it.");
+  await expect(ans).toContainText("clamp got the first kill on Vex at 12.4 s, and nobody traded it.");
   await expect(ans).toContainText("We were on a force buy, they were on a full buy.");
   await expect(ans).toContainText("It ended: defused.");
   await shot(page, "why");

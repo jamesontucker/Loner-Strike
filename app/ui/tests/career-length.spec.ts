@@ -35,11 +35,11 @@ function shortView() {
   const s = (season: string, year: number, champion: string, championName: string, runnerUp: string, runnerUpName: string, before = true) => ({ season, year, division: "open", league: null, champion, championName, runnerUp, runnerUpName, final: [16, 12], before });
   v.past = {
     founded: 2003,
-    rivalry: { a: "ns", b: "lb", aName: "Night Shift", bName: "Last Bullet", finals: 3 },
+    rivalry: { a: "ns", b: "lb", aName: "Rampage Gaming", bName: "Syndicate", finals: 3 },
     seasons: [
-      s("winter", 2005, "ns", "Night Shift", "lb", "Last Bullet"), s("fall", 2005, "lb", "Last Bullet", "ns", "Night Shift"), s("summer", 2005, "ns", "Night Shift", "pr", "Pixel Reapers"),
-      s("spring", 2005, "56k", "56k Warriors", "ns", "Night Shift"), s("winter", 2004, "ns", "Night Shift", "lb", "Last Bullet"), s("fall", 2004, "pr", "Pixel Reapers", "cad", "Ctrl+Alt+Defeat"),
-      s("summer", 2004, "lb", "Last Bullet", "duh", "Dial-Up Demons"), s("spring", 2004, "ns", "Night Shift", "nsn", "No-Scope Nation"),
+      s("winter", 2005, "ns", "Rampage Gaming", "lb", "Syndicate"), s("fall", 2005, "lb", "Syndicate", "ns", "Rampage Gaming"), s("summer", 2005, "ns", "Rampage Gaming", "pr", "Outlaws"),
+      s("spring", 2005, "56k", "Lethal Injection", "ns", "Rampage Gaming"), s("winter", 2004, "ns", "Rampage Gaming", "lb", "Syndicate"), s("fall", 2004, "pr", "Outlaws", "cad", "Ctrl+Alt+Defeat"),
+      s("summer", 2004, "lb", "Syndicate", "duh", "Dial-Up Demons"), s("spring", 2004, "ns", "Rampage Gaming", "nsn", "No-Scope Nation"),
     ],
   };
   return v;
@@ -97,7 +97,7 @@ test("New career: the start year and season length, the estimate as you pick", a
   await narrow(page, "new-default");
   // 2003: the league's first season, no past
   await years.getByRole("radio", { name: /Spring 2003/ }).click();
-  await expect(world).toContainText("The Dial Tone League's first season");
+  await expect(world).toContainText("The CXL – Cyberstrike Amateur League's first season");
   await expect(est).toHaveText(/About 20 seasons/);
   // spring 2006, short seasons: 8 seasons of 8 nights, about 30 hours; the text says why it's fair
   await years.getByRole("radio", { name: /Spring 2006/ }).click();
@@ -170,9 +170,9 @@ test("Inside a short career: Settings' Length row turns it normal between season
   await careerTab(page, "past seasons");
   const past = page.locator(".career-past");
   await expect(past.getByRole("heading", { name: "League history" })).toBeVisible();
-  await expect(past).toContainText("The Dial Tone League since spring 2003. Night Shift and Last Bullet have met in 3 finals.");
+  await expect(past).toContainText("The CXL Open since spring 2003. Rampage Gaming and Syndicate have met in 3 finals.");
   await expect(past.locator("> .panel > ul > li")).toHaveCount(6);
-  await expect(past.locator("li").first()).toContainText("Winter 2005: Night Shift beat Last Bullet 16-12 in the final · before you");
+  await expect(past.locator("li").first()).toContainText("Winter 2005: Rampage Gaming beat Syndicate 16-12 in the final · before you");
   await expect(past.getByText("2 more seasons")).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   // (the history is far down the page, which scrolls inside the window: a picture of it alone)
@@ -191,15 +191,15 @@ test("Inside a short career: Settings' Length row turns it normal between season
 test("A rival's site shows its league titles from the history", async ({ page }) => {
   const c = moreCareer("more-full", (v) => {
     v.past = { founded: 2003, rivalry: null, seasons: [
-      { season: "winter", year: 2003, division: "open", league: null, champion: "ns", championName: "Night Shift", runnerUp: "lb", runnerUpName: "Last Bullet", final: [16, 9], before: true },
-      { season: "summer", year: 2003, division: "open", league: null, champion: "ns", championName: "Night Shift", runnerUp: "pr", runnerUpName: "Pixel Reapers", final: [16, 14], before: true },
-      { season: "spring", year: 2003, division: "open", league: null, champion: "lb", championName: "Last Bullet", runnerUp: "ns", runnerUpName: "Night Shift", final: [16, 12], before: true },
+      { season: "winter", year: 2003, division: "open", league: null, champion: "ns", championName: "Rampage Gaming", runnerUp: "lb", runnerUpName: "Syndicate", final: [16, 9], before: true },
+      { season: "summer", year: 2003, division: "open", league: null, champion: "ns", championName: "Rampage Gaming", runnerUp: "pr", runnerUpName: "Outlaws", final: [16, 14], before: true },
+      { season: "spring", year: 2003, division: "open", league: null, champion: "lb", championName: "Syndicate", runnerUp: "ns", runnerUpName: "Rampage Gaming", final: [16, 12], before: true },
     ] };
   });
   const { errors } = await openMore(page, c, "m-rivalsite", "ns");
   const block = page.locator('[data-more="RivalSite"] [data-block="titles"]');
   await expect(block).toContainText("League titles");
-  await expect(block.locator("li")).toHaveText(["Winter 2003: beat Last Bullet 16-9", "Summer 2003: beat Pixel Reapers 16-14"]);
+  await expect(block.locator("li")).toHaveText(["Winter 2003: beat Syndicate 16-9", "Summer 2003: beat Outlaws 16-14"]);
   if (process.env.LS_SHOTS) await page.locator('[data-more="RivalSite"] .lcol').first().screenshot({ path: `${process.env.LS_SHOTS}/length-rivalsite-${page.viewportSize()!.width}.png` });
   expect(errors).toEqual([]);
 });

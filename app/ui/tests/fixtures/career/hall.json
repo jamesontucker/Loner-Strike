@@ -7,7 +7,7 @@
         "place": 1
       },
       "career": "c-20430-8",
-      "clan": "Basement Heroes",
+      "clan": "Ascension",
       "clans": 8,
       "division": "main",
       "fund": 160,
@@ -21,7 +21,7 @@
           "recording": null,
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         }
       ],
       "place": 1,
@@ -30,28 +30,28 @@
           "age": 19,
           "aim": 79,
           "id": "leek",
-          "name": "Leek",
+          "name": "Vex",
           "pos": "entry"
         },
         {
           "age": 22,
           "aim": 85,
           "id": "nap",
-          "name": "Nap",
+          "name": "Sable",
           "pos": "awp"
         },
         {
           "age": 31,
           "aim": 62,
           "id": "celery",
-          "name": "Celery",
+          "name": "Mara",
           "pos": "support"
         },
         {
           "age": 18,
           "aim": 70,
           "id": "squishy",
-          "name": "Squishy",
+          "name": "Jace",
           "pos": "lurk"
         },
         {
@@ -96,28 +96,28 @@
           "age": 19,
           "aim": 79,
           "id": "leek",
-          "name": "Leek",
+          "name": "Vex",
           "pos": "entry"
         },
         {
           "age": 22,
           "aim": 85,
           "id": "nap",
-          "name": "Nap",
+          "name": "Sable",
           "pos": "awp"
         },
         {
           "age": 31,
           "aim": 62,
           "id": "celery",
-          "name": "Celery",
+          "name": "Mara",
           "pos": "support"
         },
         {
           "age": 18,
           "aim": 70,
           "id": "squishy",
-          "name": "Squishy",
+          "name": "Jace",
           "pos": "lurk"
         },
         {

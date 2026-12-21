@@ -74,8 +74,8 @@ test("Shift-drag a face in 3D pulls out a new brush", async ({ page }) => {
   // the new brush sits against one face of the box, on the grid, as wide as that face
   const touching = [0, 1, 2].filter((i) => made.min[i] === src.max[i] || made.max[i] === src.min[i]);
   expect(touching.length).toBe(1);
-  const ax = touching[0];
-  for (const i of [0, 1, 2].filter((i) => i !== ax)) expect([made.min[i], made.max[i]]).toEqual([src.min[i], src.max[i]]);
+  const brrr = touching[0];
+  for (const i of [0, 1, 2].filter((i) => i !== brrr)) expect([made.min[i], made.max[i]]).toEqual([src.min[i], src.max[i]]);
   for (const x of [...made.min, ...made.max]) expect(Math.abs(x % 16), `${x} on the grid`).toBe(0);
   // the new brush is the one picked
   const size = [0, 1, 2].map((i) => made.max[i] - made.min[i]).join(" × ");

@@ -66,7 +66,7 @@ test("Play: the Bot friends row, folded to its count, ticks who comes, always br
   await row.getByRole("button", { name: "Change" }).click();
   await expect(row.getByRole("button", { name: "Hide" })).toHaveAttribute("aria-expanded", "true");
   await expect(row.locator(".bf-item")).toHaveCount(4);
-  await expect(row.getByRole("checkbox", { name: "Bring Nap" })).toBeChecked();
+  await expect(row.getByRole("checkbox", { name: "Bring Sable" })).toBeChecked();
   await expect(row.getByRole("checkbox", { name: "Bring Kettle" })).not.toBeChecked();
   await expect(row).toContainText("Bot friends count toward the bot count: 9 bots means 2 friends and 7 others.");
   await shot(page, "play-row");
@@ -166,7 +166,7 @@ const PEOPLE = {
   game: "cstrike",
   people: { archetypes: ["just_plays", "joker", "salty_vet", "polite_regular"].map(arch), weights: [], conflicts: [] },
   problems: [],
-  names: ["Nap", "Gravel"],
+  names: ["Sable", "Gravel"],
   regulars: [],
   newBeside: false,
   canRestore: false,
@@ -209,7 +209,7 @@ test("People: the friends list, remove, export and import", async ({ page }) => 
   // export: the card as a .lsplayer download
   const download = page.waitForEvent("download");
   await cards.nth(0).getByRole("button", { name: "Export" }).click();
-  expect((await download).suggestedFilename()).toBe("Nap.lsplayer");
+  expect((await download).suggestedFilename()).toBe("Sable.lsplayer");
   // remove asks first
   await cards.nth(2).getByRole("button", { name: "Remove" }).click();
   await expect(page.getByText("Remove Kettle from your bot friends?")).toBeVisible();
@@ -328,7 +328,7 @@ test("Career: friends come to tryouts as known recruits", async ({ page }) => {
   await expect.poll(() => c.posts.at(-1)).toEqual([expect.stringMatching(/\/api\/career\/.+\/friends$/), { what: "recruit", friend: "f1" }]);
   await expect(rec.locator("li").nth(0)).toContainText("In this career");
   // the candidate card is marked
-  const cand = page.locator(".career-cand", { hasText: "Nap" });
+  const cand = page.locator(".career-cand", { hasText: "Sable" });
   await expect(cand.locator(".bf-mark")).toHaveText("Friend");
   expect(await noSideScroll(page)).toBe(true);
 });
@@ -346,7 +346,7 @@ test("Career: a friend as a ringer for the next night", async ({ page }) => {
   await shot(page, "career-ringer");
   await ringer.getByRole("button", { name: "Bring a ringer" }).click();
   await expect.poll(() => c.posts.at(-1)).toEqual([expect.stringMatching(/\/friends$/), { what: "ringer", friend: "f2", sitout: "leek" }]);
-  await expect(ringer).toContainText("Mira is your ringer for the next night. Leek sits it out.");
+  await expect(ringer).toContainText("Mira is your ringer for the next night. Vex sits it out.");
   await expect(page.locator(".team-plate", { hasText: "Mira" }).locator(".bf-mark")).toHaveText("Ringer");
   await shot(page, "career-ringer-set");
   await ringer.getByRole("button", { name: "Send home" }).click();

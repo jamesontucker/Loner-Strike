@@ -43,18 +43,13 @@ pub fn entry(division: &str) -> i32 {
 
 /// The league's name in a division of this career (a custom league's own: custom.rs)
 pub fn league_name_in(c: &Career, division: &str) -> String {
-    super::custom::tier_name(c, division).unwrap_or_else(|| super::regions::league_name(super::regions::home(c), division))
+    super::custom::tier_name(c, division).unwrap_or_else(|| super::regions::league_name_for(c, super::regions::home(c), division))
 }
 
-/// The Dial Tone League's name in a division (North America's; another region's: regions.rs)
+/// The CXL's name in a division (North America's: "CXL Open" ... "CXL Invite"; another region's:
+/// regions.rs)
 pub fn league_name(division: &str) -> String {
-    match division {
-        "main" => "Dial Tone League Main",
-        "premier" => "Dial Tone Premier",
-        "invite" => "Dial Tone Invite",
-        _ => world::LEAGUE_NAME,
-    }
-    .into()
+    super::regions::league_name("na", division)
 }
 
 fn roll(c: &Career, key: &str) -> u32 {
@@ -121,9 +116,9 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
             let rival = super::regions::open_rival(c);
             return fit(all, need, &[rival.as_str()]);
         }
-        // (a clan you took over is you: Basement Heroes plays in its place, takeover.rs)
+        // (a clan you took over is you: Ascension plays in its place, takeover.rs)
         let all: Vec<String> = world::LEAGUE.iter().map(|s| if s.id == c.clan.id { world::HOME.id.to_string() } else { s.id.to_string() }).collect();
-        // (a short season: the rival and Basement Heroes always in, the rest in the league's order)
+        // (a short season: the rival and Ascension always in, the rest in the league's order)
         return fit(all, need, &[world::RIVAL.id, world::HOME.id]);
     }
     let have: Vec<String> = c.others.iter().filter(|o| o.extra.get("division").and_then(|v| v.as_str()) == Some(division)).map(|o| o.id.clone()).collect();
@@ -224,7 +219,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     if s.ended.is_empty() {
         return Err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
     }
-    // (the World Finals first, when you're there or deciding; a year's LAN goes into the history)
+    // (the World Cyber Gathering first, when you're there or deciding; a year's LAN goes into the history)
     if let Some(why) = super::worlds::holds_season(c) {
         return Err(why);
     }
@@ -365,7 +360,7 @@ mod tests {
         let fund = c.fund;
         next_season(&mut c, &|m| m.to_string()).unwrap();
         let s = c.league.as_ref().unwrap();
-        assert_eq!((s.division.as_str(), s.name.as_str()), ("main", "Dial Tone League Main"));
+        assert_eq!((s.division.as_str(), s.name.as_str()), ("main", "CXL Main"));
         assert_eq!((c.season.as_str(), c.year, c.week), ("summer", 2004, 1));
         assert_eq!(c.fund, fund + 100, "Open's champions: $100, no entry for Main");
         // (K-14: the prize in the ledger, on the new season's page)

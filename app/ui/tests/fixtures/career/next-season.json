@@ -10,9 +10,17 @@
     },
     "clan": {
       "id": "bh",
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "region": "us",
-      "tag": "bH"
+      "tag": "aSc",
+      "logo": {
+        "sh": 0,
+        "pat": 3,
+        "sym": 38,
+        "c1": "#6b4a86",
+        "c2": "#4d3463",
+        "c3": "#d9cf8d"
+      }
     },
     "consequences": "standard",
     "created": 1765000000,
@@ -28,7 +36,7 @@
         "clans": 8,
         "division": "open",
         "ended": "champions",
-        "league": "Dial Tone League",
+        "league": "CXL Open",
         "lost": 0,
         "moments": [
           {
@@ -38,7 +46,7 @@
             "recording": null,
             "them": 8,
             "us": 16,
-            "vs": "Night Shift"
+            "vs": "Rampage Gaming"
           }
         ],
         "place": 1,
@@ -459,13 +467,13 @@
       ],
       "level": "quick",
       "maxrounds": 24,
-      "name": "Dial Tone League Main",
+      "name": "CXL Main",
       "news": [
         {
           "args": {
-            "clan": "Basement Heroes",
+            "clan": "Ascension",
             "entry": 0,
-            "league": "Dial Tone League Main",
+            "league": "CXL Main",
             "prize": 100
           },
           "key": "news.promoted",
@@ -822,7 +830,7 @@
           "map": "",
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -834,7 +842,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -846,7 +854,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -858,7 +866,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -941,7 +949,7 @@
           "map": "",
           "them": 8,
           "us": 16,
-          "vs": "Last Bullet"
+          "vs": "Syndicate"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -953,7 +961,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Last Bullet"
+          "vs": "Syndicate"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -965,7 +973,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Last Bullet"
+          "vs": "Syndicate"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -977,7 +985,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Last Bullet"
+          "vs": "Syndicate"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1043,7 +1051,7 @@
       },
       {
         "args": {
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "squishy",
         "key": "events.tired.say.0",
@@ -1053,7 +1061,7 @@
       },
       {
         "args": {
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "squishy",
         "key": "events.tired.say.1",
@@ -1063,7 +1071,7 @@
       },
       {
         "args": {
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "squishy",
         "key": "events.tired.say.2",
@@ -1076,7 +1084,7 @@
           "map": "",
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1088,7 +1096,7 @@
         "args": {
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1100,7 +1108,7 @@
         "args": {
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1112,7 +1120,7 @@
         "args": {
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1149,7 +1157,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap"
+          "name": "Sable"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1160,7 +1168,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Leek"
+          "name": "Vex"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1171,7 +1179,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "#clan",
         "key": "irc.grew.nerve",
@@ -1195,7 +1203,7 @@
           "map": "",
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1207,7 +1215,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1219,7 +1227,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1231,7 +1239,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1268,7 +1276,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap"
+          "name": "Sable"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1279,7 +1287,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Leek"
+          "name": "Vex"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1301,7 +1309,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "#clan",
         "key": "irc.grew.nerve",
@@ -1338,7 +1346,7 @@
           "map": "",
           "them": 15,
           "us": 19,
-          "vs": "No Scope Needed"
+          "vs": "Absolute Zero"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1350,7 +1358,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "No Scope Needed"
+          "vs": "Absolute Zero"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1362,7 +1370,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "No Scope Needed"
+          "vs": "Absolute Zero"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1374,7 +1382,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "No Scope Needed"
+          "vs": "Absolute Zero"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1413,7 +1421,7 @@
           "map": "",
           "them": 15,
           "us": 19,
-          "vs": "Dial-Up Heroes"
+          "vs": "Velocity Gaming"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1425,7 +1433,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Dial-Up Heroes"
+          "vs": "Velocity Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1437,7 +1445,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Dial-Up Heroes"
+          "vs": "Velocity Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1449,7 +1457,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Dial-Up Heroes"
+          "vs": "Velocity Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1486,7 +1494,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap"
+          "name": "Sable"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1497,7 +1505,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Leek"
+          "name": "Vex"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1519,7 +1527,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "#clan",
         "key": "irc.grew.aim",
@@ -1586,7 +1594,7 @@
           "map": "",
           "them": 15,
           "us": 19,
-          "vs": "56k Warriors"
+          "vs": "Lethal Injection"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1598,7 +1606,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "56k Warriors"
+          "vs": "Lethal Injection"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1610,7 +1618,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "56k Warriors"
+          "vs": "Lethal Injection"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1622,7 +1630,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "56k Warriors"
+          "vs": "Lethal Injection"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1659,7 +1667,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap"
+          "name": "Sable"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1670,7 +1678,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Leek"
+          "name": "Vex"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1692,7 +1700,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "#clan",
         "key": "irc.grew.nerve",
@@ -1705,7 +1713,7 @@
           "map": "",
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1717,7 +1725,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1729,7 +1737,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1741,7 +1749,7 @@
         "args": {
           "them": 15,
           "us": 19,
-          "vs": "Ctrl Alt Defeat"
+          "vs": "Kinetic"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1780,7 +1788,7 @@
           "map": "",
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1792,7 +1800,7 @@
         "args": {
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1804,7 +1812,7 @@
         "args": {
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1816,7 +1824,7 @@
         "args": {
           "them": 13,
           "us": 16,
-          "vs": "Pixel Reapers"
+          "vs": "Outlaws"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1853,7 +1861,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap"
+          "name": "Sable"
         },
         "chan": "#clan",
         "key": "irc.grew.aim",
@@ -1864,7 +1872,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Leek"
+          "name": "Vex"
         },
         "chan": "#clan",
         "key": "irc.grew.aim",
@@ -1875,7 +1883,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "#clan",
         "key": "irc.grew.aim",
@@ -1899,7 +1907,7 @@
           "map": "",
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -1911,7 +1919,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -1923,7 +1931,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -1935,7 +1943,7 @@
         "args": {
           "them": 8,
           "us": 16,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -1972,7 +1980,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Leek"
+          "name": "Vex"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1983,7 +1991,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap"
+          "name": "Sable"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -1994,7 +2002,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "#clan",
         "key": "irc.grew.nerve",
@@ -2045,7 +2053,7 @@
       },
       {
         "args": {
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "squishy",
         "key": "events.tired.say.0",
@@ -2055,7 +2063,7 @@
       },
       {
         "args": {
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "squishy",
         "key": "events.tired.say.1",
@@ -2065,7 +2073,7 @@
       },
       {
         "args": {
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "squishy",
         "key": "events.tired.say.2",
@@ -2074,7 +2082,7 @@
         "who": "squishy"
       }
     ],
-    "name": "Basement Heroes",
+    "name": "Ascension",
     "nights": [
       {
         "how": "",
@@ -2332,51 +2340,115 @@
     "others": [
       {
         "id": "56k",
-        "name": "56k Warriors",
+        "name": "Lethal Injection",
         "region": "us",
-        "tag": "56k"
+        "tag": "LI",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 2,
+          "c1": "#1d1f19",
+          "c2": "#333828",
+          "c3": "#8fae4f"
+        }
       },
       {
         "id": "duh",
-        "name": "Dial-Up Heroes",
+        "name": "Velocity Gaming",
         "region": "us",
-        "tag": "DUH"
+        "tag": "vG",
+        "logo": {
+          "sh": 3,
+          "pat": 2,
+          "sym": 39,
+          "c1": "#24395c",
+          "c2": "#4b93b8",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "nsn",
-        "name": "No Scope Needed",
+        "name": "Absolute Zero",
         "region": "us",
-        "tag": "NSN"
+        "tag": "a0",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 28,
+          "c1": "#4b93b8",
+          "c2": "#357292",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "cad",
-        "name": "Ctrl Alt Defeat",
+        "name": "Kinetic",
         "region": "us",
-        "tag": "CAD"
+        "tag": "kNt",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 40,
+          "c1": "#e0912e",
+          "c2": "#b5701f",
+          "c3": "#1d1f19"
+        }
       },
       {
         "id": "pr",
-        "name": "Pixel Reapers",
+        "name": "Outlaws",
         "region": "us",
-        "tag": "PR"
+        "tag": "OL",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 6,
+          "c1": "#7c2a2a",
+          "c2": "#541d1d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "lb",
-        "name": "Last Bullet",
+        "name": "Syndicate",
         "region": "us",
-        "tag": "LB"
+        "tag": "SyN",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 23,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#d9cf8d"
+        }
       },
       {
         "id": "ns",
-        "name": "Night Shift",
+        "name": "Rampage Gaming",
         "region": "us",
-        "tag": "NS"
+        "tag": "rmp",
+        "logo": {
+          "sh": 6,
+          "pat": 2,
+          "sym": 3,
+          "c1": "#1d1f19",
+          "c2": "#c2452d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "sr",
-        "name": "Sauna Rush",
+        "name": "Hiisi",
         "region": "fi",
-        "tag": "SR"
+        "tag": "hii",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 38,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "main",
@@ -2459,7 +2531,7 @@
               "k": 18,
               "them": 8,
               "us": 16,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2473,7 +2545,7 @@
               "k": 18,
               "them": 8,
               "us": 16,
-              "vsName": "Last Bullet"
+              "vsName": "Syndicate"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2487,7 +2559,7 @@
               "k": 21,
               "them": 13,
               "us": 16,
-              "vsName": "Pixel Reapers"
+              "vsName": "Outlaws"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2501,7 +2573,7 @@
               "k": 28,
               "them": 15,
               "us": 19,
-              "vsName": "Ctrl Alt Defeat"
+              "vsName": "Kinetic"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2515,7 +2587,7 @@
               "k": 28,
               "them": 15,
               "us": 19,
-              "vsName": "No Scope Needed"
+              "vsName": "Absolute Zero"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2529,7 +2601,7 @@
               "k": 28,
               "them": 15,
               "us": 19,
-              "vsName": "Dial-Up Heroes"
+              "vsName": "Velocity Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2543,7 +2615,7 @@
               "k": 28,
               "them": 15,
               "us": 19,
-              "vsName": "56k Warriors"
+              "vsName": "Lethal Injection"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2553,7 +2625,7 @@
           }
         ],
         "morale": 5,
-        "name": "Leek",
+        "name": "Vex",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -2589,7 +2661,7 @@
               "k": 18,
               "them": 8,
               "us": 16,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2603,7 +2675,7 @@
               "k": 18,
               "them": 8,
               "us": 16,
-              "vsName": "Last Bullet"
+              "vsName": "Syndicate"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2617,7 +2689,7 @@
               "k": 25,
               "them": 13,
               "us": 16,
-              "vsName": "Pixel Reapers"
+              "vsName": "Outlaws"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2631,7 +2703,7 @@
               "k": 33,
               "them": 15,
               "us": 19,
-              "vsName": "Ctrl Alt Defeat"
+              "vsName": "Kinetic"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2645,7 +2717,7 @@
               "k": 33,
               "them": 15,
               "us": 19,
-              "vsName": "No Scope Needed"
+              "vsName": "Absolute Zero"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2659,7 +2731,7 @@
               "k": 33,
               "them": 15,
               "us": 19,
-              "vsName": "Dial-Up Heroes"
+              "vsName": "Velocity Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2673,7 +2745,7 @@
               "k": 33,
               "them": 15,
               "us": 19,
-              "vsName": "56k Warriors"
+              "vsName": "Lethal Injection"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2683,7 +2755,7 @@
           }
         ],
         "morale": 5,
-        "name": "Nap",
+        "name": "Sable",
         "pitch": 95,
         "pos": "awp",
         "region": "uk",
@@ -2718,7 +2790,7 @@
               "k": 12,
               "them": 8,
               "us": 16,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2732,7 +2804,7 @@
               "k": 12,
               "them": 8,
               "us": 16,
-              "vsName": "Last Bullet"
+              "vsName": "Syndicate"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2746,7 +2818,7 @@
               "k": 16,
               "them": 13,
               "us": 16,
-              "vsName": "Pixel Reapers"
+              "vsName": "Outlaws"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2760,7 +2832,7 @@
               "k": 19,
               "them": 15,
               "us": 19,
-              "vsName": "Ctrl Alt Defeat"
+              "vsName": "Kinetic"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2774,7 +2846,7 @@
               "k": 19,
               "them": 15,
               "us": 19,
-              "vsName": "No Scope Needed"
+              "vsName": "Absolute Zero"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2788,7 +2860,7 @@
               "k": 19,
               "them": 15,
               "us": 19,
-              "vsName": "Dial-Up Heroes"
+              "vsName": "Velocity Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2802,7 +2874,7 @@
               "k": 19,
               "them": 15,
               "us": 19,
-              "vsName": "56k Warriors"
+              "vsName": "Lethal Injection"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2812,7 +2884,7 @@
           }
         ],
         "morale": 5,
-        "name": "Celery",
+        "name": "Mara",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -2848,7 +2920,7 @@
               "k": 8,
               "them": 8,
               "us": 16,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2862,7 +2934,7 @@
               "k": 8,
               "them": 8,
               "us": 16,
-              "vsName": "Last Bullet"
+              "vsName": "Syndicate"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2876,7 +2948,7 @@
               "k": 12,
               "them": 13,
               "us": 16,
-              "vsName": "Pixel Reapers"
+              "vsName": "Outlaws"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2890,7 +2962,7 @@
               "k": 16,
               "them": 15,
               "us": 19,
-              "vsName": "Ctrl Alt Defeat"
+              "vsName": "Kinetic"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -2904,7 +2976,7 @@
               "k": 16,
               "them": 15,
               "us": 19,
-              "vsName": "No Scope Needed"
+              "vsName": "Absolute Zero"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2918,7 +2990,7 @@
               "k": 16,
               "them": 15,
               "us": 19,
-              "vsName": "Dial-Up Heroes"
+              "vsName": "Velocity Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2932,7 +3004,7 @@
               "k": 16,
               "them": 15,
               "us": 19,
-              "vsName": "56k Warriors"
+              "vsName": "Lethal Injection"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2946,7 +3018,7 @@
               "k": 9,
               "them": 8,
               "us": 16,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2956,7 +3028,7 @@
           }
         ],
         "morale": 5,
-        "name": "Squishy",
+        "name": "Jace",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -2991,7 +3063,7 @@
               "k": 7,
               "them": 8,
               "us": 16,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3005,7 +3077,7 @@
               "k": 7,
               "them": 8,
               "us": 16,
-              "vsName": "Last Bullet"
+              "vsName": "Syndicate"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3019,7 +3091,7 @@
               "k": 12,
               "them": 13,
               "us": 16,
-              "vsName": "Pixel Reapers"
+              "vsName": "Outlaws"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -3033,7 +3105,7 @@
               "k": 18,
               "them": 15,
               "us": 19,
-              "vsName": "Ctrl Alt Defeat"
+              "vsName": "Kinetic"
             },
             "count": 2,
             "key": "memories.nightMatchWon",
@@ -3047,7 +3119,7 @@
               "k": 18,
               "them": 15,
               "us": 19,
-              "vsName": "No Scope Needed"
+              "vsName": "Absolute Zero"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3061,7 +3133,7 @@
               "k": 18,
               "them": 15,
               "us": 19,
-              "vsName": "Dial-Up Heroes"
+              "vsName": "Velocity Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3075,7 +3147,7 @@
               "k": 18,
               "them": 15,
               "us": 19,
-              "vsName": "56k Warriors"
+              "vsName": "Lethal Injection"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3089,7 +3161,7 @@
               "k": 6,
               "them": 8,
               "us": 16,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3139,7 +3211,7 @@
           }
         ],
         "morale": 0,
-        "name": "pktl0ss",
+        "name": "Dex",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -3167,7 +3239,7 @@
         "id": "chokepoint",
         "memories": [],
         "morale": 0,
-        "name": "ch0kept",
+        "name": "Graves",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -3195,7 +3267,7 @@
         "id": "lagswitch",
         "memories": [],
         "morale": 0,
-        "name": "L4gSw1tch",
+        "name": "Shiv",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -3223,7 +3295,7 @@
         "id": "dialtone",
         "memories": [],
         "morale": 0,
-        "name": "d1altone",
+        "name": "Hank",
         "pitch": 85,
         "pos": "support",
         "region": "us",
@@ -3251,7 +3323,7 @@
         "id": "sixtyping",
         "memories": [],
         "morale": 0,
-        "name": "60p1ng",
+        "name": "Kestrel",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -3279,7 +3351,7 @@
         "id": "modem",
         "memories": [],
         "morale": 0,
-        "name": "m0d3m",
+        "name": "Zane",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -3319,7 +3391,7 @@
           }
         ],
         "morale": 0,
-        "name": "hndshk",
+        "name": "Hawk",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -3347,7 +3419,7 @@
         "id": "busysignal",
         "memories": [],
         "morale": 0,
-        "name": "busys1gnal",
+        "name": "Benji",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -3375,7 +3447,7 @@
         "id": "aol",
         "memories": [],
         "morale": 0,
-        "name": "aOl_kw",
+        "name": "Milo",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -3403,7 +3475,7 @@
         "id": "baud",
         "memories": [],
         "morale": 0,
-        "name": "baudr8",
+        "name": "Ozzy",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -3443,7 +3515,7 @@
           }
         ],
         "morale": 0,
-        "name": "qu1ckscope",
+        "name": "Kelvin",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -3471,7 +3543,7 @@
         "id": "hardscope",
         "memories": [],
         "morale": 0,
-        "name": "H4rdscope",
+        "name": "Blitz",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3499,7 +3571,7 @@
         "id": "crosshair",
         "memories": [],
         "morale": 0,
-        "name": "xhair",
+        "name": "Arlo",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -3527,7 +3599,7 @@
         "id": "flick",
         "memories": [],
         "morale": 0,
-        "name": "fl1ck",
+        "name": "Nix",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3555,7 +3627,7 @@
         "id": "tapdance",
         "memories": [],
         "morale": 0,
-        "name": "tapd4nce",
+        "name": "Dune",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -3585,7 +3657,7 @@
         "id": "escape",
         "memories": [],
         "morale": 0,
-        "name": "EscKey",
+        "name": "Kai",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3627,7 +3699,7 @@
           }
         ],
         "morale": 0,
-        "name": "blu3screen",
+        "name": "Ash",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -3657,7 +3729,7 @@
         "id": "alttab",
         "memories": [],
         "morale": 0,
-        "name": "alttab",
+        "name": "Silas",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3686,7 +3758,7 @@
         "id": "sysrq",
         "memories": [],
         "morale": 0,
-        "name": "SysRq",
+        "name": "Quinn",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -3715,7 +3787,7 @@
         "id": "taskmgr",
         "memories": [],
         "morale": 0,
-        "name": "taskmgr",
+        "name": "Bram",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -3745,7 +3817,7 @@
         "id": "deadpixel",
         "memories": [],
         "morale": 0,
-        "name": "d3adpixel",
+        "name": "Reno",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3817,7 +3889,7 @@
         "id": "moire",
         "memories": [],
         "morale": 0,
-        "name": "moire",
+        "name": "Rowan",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -3847,7 +3919,7 @@
         "id": "aliasing",
         "memories": [],
         "morale": 0,
-        "name": "aliasing",
+        "name": "Shade",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3876,7 +3948,7 @@
         "id": "vsync",
         "memories": [],
         "morale": 0,
-        "name": "vsync",
+        "name": "Boone",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -3904,7 +3976,7 @@
         "id": "magdump",
         "memories": [],
         "morale": 0,
-        "name": "m4gdump",
+        "name": "Dutch",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3932,7 +4004,7 @@
         "id": "chamber",
         "memories": [],
         "morale": 0,
-        "name": "Ch4mber",
+        "name": "Vaughn",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -3960,7 +4032,7 @@
         "id": "reload",
         "memories": [],
         "morale": 0,
-        "name": "r3load",
+        "name": "Lex",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -4000,7 +4072,7 @@
           }
         ],
         "morale": 0,
-        "name": "tr4cer",
+        "name": "Wraith",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -4028,7 +4100,7 @@
         "id": "casing",
         "memories": [],
         "morale": 0,
-        "name": "c4sing",
+        "name": "Marlow",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -4069,7 +4141,7 @@
           }
         ],
         "morale": 0,
-        "name": "lawnchair",
+        "name": "Riot",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -4110,7 +4182,7 @@
           }
         ],
         "morale": 0,
-        "name": "clamp",
+        "name": "Brock",
         "pitch": 95,
         "pos": "entry",
         "region": "us",
@@ -4168,7 +4240,7 @@
         "id": "radiator",
         "memories": [],
         "morale": 0,
-        "name": "radiator",
+        "name": "Talon",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -4197,7 +4269,7 @@
         "id": "soggy",
         "memories": [],
         "morale": 0,
-        "name": "soggy",
+        "name": "Jinx",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -5176,7 +5248,8 @@
     "season": "summer",
     "version": 1,
     "week": 1,
-    "year": 2004
+    "year": 2004,
+    "worldNames": 2
   },
   "clock": {
     "asked": 0,
@@ -5227,22 +5300,22 @@
       {
         "id": "leek",
         "levels": [],
-        "name": "Leek"
+        "name": "Vex"
       },
       {
         "id": "nap",
         "levels": [],
-        "name": "Nap"
+        "name": "Sable"
       },
       {
         "id": "celery",
         "levels": [],
-        "name": "Celery"
+        "name": "Mara"
       },
       {
         "id": "squishy",
         "levels": [],
-        "name": "Squishy"
+        "name": "Jace"
       },
       {
         "id": "ethan",
@@ -5265,7 +5338,7 @@
         "clans": 8,
         "division": "open",
         "ended": "champions",
-        "league": "Dial Tone League",
+        "league": "CXL Open",
         "lost": 0,
         "moments": [
           {
@@ -5275,7 +5348,7 @@
             "recording": null,
             "them": 8,
             "us": 16,
-            "vs": "Night Shift"
+            "vs": "Rampage Gaming"
           }
         ],
         "place": 1,

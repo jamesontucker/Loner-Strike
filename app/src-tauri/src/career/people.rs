@@ -351,7 +351,7 @@ mod tests {
         let mut c = super::super::new_career("c-people", "cstrike", 1);
         let leek = c.player("leek").unwrap().clone();
         let nap_before = c.player("nap").unwrap().morale;
-        // a won match: Leek carried; Nap had a shocker; Ethan sat out (not asked), Squishy asked
+        // a won match: Vex carried; Sable had a shocker; Ethan sat out (not asked), Jace asked
         let mut o = Outcome { score: [16, 10], rounds: 26, ..Default::default() };
         o.teams[0] = vec![line("leek", 30, 12, 26), line("nap", 5, 22, 26), line("celery", 18, 17, 26), line("you", 20, 15, 26)];
         o.teams[1] = vec![line("lawnchair", 20, 20, 26)];
@@ -363,7 +363,7 @@ mod tests {
         // 40 + 26 rounds: one growth step for a 19-year-old entry (aim or reflexes, whichever is lower)
         assert_eq!(p.stats.aim as u32 + p.stats.reflexes as u32, leek.stats.aim as u32 + leek.stats.reflexes as u32 + 1);
         assert_eq!(p.extra["rounds"], 16);
-        // Nap: the win (+1) and a shocker (-1)
+        // Sable: the win (+1) and a shocker (-1)
         assert_eq!(c.player("nap").unwrap().morale, nap_before);
         // Ethan sat out (not asked): nothing the first time, -1 the second
         assert!(!ch.iter().any(|(id, _, _)| id == "ethan"));

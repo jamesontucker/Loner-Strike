@@ -28,7 +28,7 @@ const DRILLS = [
   { ...card("cm-mod-612345", "prefire", "de_dust2", "Mid to B prefire", "Every angle from mid doors to B window", 9, "community"), builtin: false, author: "frag_queen", community: { key: "mod-612345", model: "Mod", id: 612345, url: "https://gamebanana.com/mods/612345" } },
 ];
 
-const career = { host: { id: "c1", clan: "Basement Heroes", left: 1, form: [0.1, 0.05], utility: 2 }, joined: [], per_week: 2, min_active_minutes: 10 };
+const career = { host: { id: "c1", clan: "Ascension", left: 1, form: [0.1, 0.05], utility: 2 }, joined: [], per_week: 2, min_active_minutes: 10 };
 
 const summary = (id: string, drill: string, kind: string, ago: number, active: number, o: Record<string, unknown> = {}) => ({
   id, drill, name: null, kind, map: "de_dust2", player: "Jinx", started: NOW - ago, ended: NOW - ago + active * 60 + 300, final: true,

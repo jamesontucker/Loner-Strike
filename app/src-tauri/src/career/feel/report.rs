@@ -220,8 +220,8 @@ mod tests {
         Outcome {
             score: [16, 14],
             map: "de_dust2".into(),
-            teams: [vec![l("[bH]Squishy", "squishy", 31, 17, 14, 2880, 4), l("[bH]You", "you", 24, 18, 12, 2430, 7)], vec![l("NS^lawnchair", "", 29, 19, 9, 2700, 5)]],
-            log: vec![super::super::super::save::Round { w: 0, side: "CT".into(), clutch: "[bH]Squishy".into(), vs: 3, ..Default::default() }],
+            teams: [vec![l("[bH]Jace", "squishy", 31, 17, 14, 2880, 4), l("[bH]You", "you", 24, 18, 12, 2430, 7)], vec![l("NS^lawnchair", "", 29, 19, 9, 2700, 5)]],
+            log: vec![super::super::super::save::Round { w: 0, side: "CT".into(), clutch: "[bH]Jace".into(), vs: 3, ..Default::default() }],
             ..Default::default()
         }
     }
@@ -231,10 +231,10 @@ mod tests {
         let c = crate::career::new_career("rep1", "cstrike", 1);
         let n = Night { id: "w6".into(), kind: "match".into(), vs: "ns".into(), maxrounds: 30, ..Default::default() };
         let o = outcome();
-        let feel = serde_json::json!({"hltv": {"peak": 1284}, "money": [{"who": "[bH]Squishy", "earned": 41250}]});
-        let x = Extra { level: "on".into(), quotes: 2, ladder: Some(([3, 2], [1, 1])), looks: vec![("Clutch decal".into(), "Squishy".into())], feel: Some(feel), title: "Lonernet Open".into(), when: "Sunday 9:00 pm".into() };
+        let feel = serde_json::json!({"hltv": {"peak": 1284}, "money": [{"who": "[bH]Jace", "earned": 41250}]});
+        let x = Extra { level: "on".into(), quotes: 2, ladder: Some(([3, 2], [1, 1])), looks: vec![("Clutch decal".into(), "Jace".into())], feel: Some(feel), title: "Lonernet Open".into(), when: "Sunday 9:00 pm".into() };
         let h = html(&c, &n, &o, &x);
-        for want in ["16 : 14", "[bH]Squishy", "MVP", "1v3", "$41,250", "HLTV peak 1,284", "LOOKS UNLOCKED", "Clutch decal", "&#9650;1", "on their forum", "in the Locker room", "MR15"] {
+        for want in ["16 : 14", "[bH]Jace", "MVP", "1v3", "$41,250", "HLTV peak 1,284", "LOOKS UNLOCKED", "Clutch decal", "&#9650;1", "on their forum", "in the Locker room", "MR15"] {
             assert!(h.contains(want), "{want} missing");
         }
         assert!(!h.contains("<script") && !h.contains("@font-face"));

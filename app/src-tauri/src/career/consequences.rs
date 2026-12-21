@@ -1058,7 +1058,7 @@ mod tests {
     fn the_memorial_and_going_on() {
         let mut c = career("hardcore");
         lost(&mut c.nights[0], 13, 2);
-        c.nights[0].result.as_mut().unwrap().teams[0].push(super::super::save::Line { name: "Celery".into(), id: "celery".into(), k5: 1, ..Default::default() });
+        c.nights[0].result.as_mut().unwrap().teams[0].push(super::super::save::Line { name: "Mara".into(), id: "celery".into(), k5: 1, ..Default::default() });
         c.extra.insert("history".into(), json!([{"division": "main", "place": 2, "won": 5, "lost": 2, "ended": "champions", "moments": [{"key": "bigWin"}]}]));
         for _ in 0..hard().broke_weeks {
             after_week(&mut c, true);
@@ -1069,7 +1069,7 @@ mod tests {
         assert_eq!(d["why"]["count"], hard().broke_weeks, "the death screen's numbers");
         assert_eq!(d["titles"], 1);
         assert_eq!(d["best"]["division"], "main");
-        assert!(d["moments"].as_array().unwrap().iter().any(|m| m["key"] == "ace" && m["who"] == "Celery"));
+        assert!(d["moments"].as_array().unwrap().iter().any(|m| m["key"] == "ace" && m["who"] == "Mara"));
         assert!(check_open(&c).is_err());
         c.fund = -30;
         assert_eq!(go_on(&mut c).unwrap(), "broke");
