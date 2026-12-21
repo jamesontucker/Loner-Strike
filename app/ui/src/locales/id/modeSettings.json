@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Ras"
+    "name": "Ras",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standar 8",
+      "2": "Plus Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ultimate",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Waktu loot"
+    "name": "Waktu loot",
+    "options": {
+      "0": "10 dtk",
+      "1": "15 dtk",
+      "2": "20 dtk",
+      "3": "40 dtk"
+    }
   },
   "br_zone_start": {
-    "name": "Zona mulai setelah"
+    "name": "Zona mulai setelah",
+    "options": {
+      "0": "20 dtk",
+      "1": "30 dtk",
+      "2": "40 dtk",
+      "3": "90 dtk"
+    }
   },
   "lst_overrun": {
     "name": "Base jebol setelah",

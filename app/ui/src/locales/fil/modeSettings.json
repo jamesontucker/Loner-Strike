@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Mga race"
+    "name": "Mga race",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standard 8",
+      "2": "May Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ng ultimate",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Oras ng pag-loot"
+    "name": "Oras ng pag-loot",
+    "options": {
+      "0": "10 seg",
+      "1": "15 seg",
+      "2": "20 seg",
+      "3": "40 seg"
+    }
   },
   "br_zone_start": {
-    "name": "Magsisimula ang zone pagkalipas ng"
+    "name": "Magsisimula ang zone pagkalipas ng",
+    "options": {
+      "0": "20 seg",
+      "1": "30 seg",
+      "2": "40 seg",
+      "3": "90 seg"
+    }
   },
   "lst_overrun": {
     "name": "Bagsak ang base pagkalipas ng",
