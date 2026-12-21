@@ -184,6 +184,10 @@ flinch never triggers -> default 0; ablation round 2 to ~05:45, then final defau
 rounds/arm): call ON (dry peeks 0.63 vs 1.67); peek OFF (no gain, AWP deaths 2.74 vs 2.03 worse on all maps, kills 9.52 vs 7.77); lane OFF; trade OFF;
 nades 1 but inert without peek; flinch OFF; edge/offangle/gap on. App snipe-120 c52673be6 (all switches + defaults; mcp:: rerun in flight).
 Gates + Practice + final-vs-r13c pair running (ETA 06:45 / 07:10). Coordinator told: owner's peek/lane/trade asks are off in 2.0 (no gain).
+## r64 EDITOR SWEEP (outputs S:\ls-agents\integration\ed13\pw-sweepr23s.out / pw-webkitr23w.out, pwr23s.log / pwr23w.log): Chromium 643/0/25 skip
+(r63d's 19 gone); WebKit 65/3/1: NEW classes-studio:432 (rg-view stays "playing"), classes-studio:477 (status stays "Press play"),
+editor-insights:253 (access-control pageerror on editor/state?wait long poll). r63d's 4 WebKit reds fixed. Asked the coordinator for an agent
+(real-bug check first). r64 ALL steps done; report sent.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
