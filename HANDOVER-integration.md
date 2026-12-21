@@ -122,6 +122,11 @@ F:\ls-dev\tmp\ctitle; cargo runs in the final pin's gate). Bench -> rehlds12 (go
 ## ls12 firewall proof (rehlds12, testbench_win 00:23): prompt reads "Loner-Strike game server", Publisher ReHLDS Dev Team
 (~/loner-strike-bench/rehlds12-shots/ls12-fw-prompt.png, seen); release hlds.exe 287601ac + windowless copy, -nomaster +sv_lan 1 port 27222;
 cleanup: 2 Cancel rules removed, inbound 278 -> 278, folder + task gone. Bench -> Linux agent (go sent ~00:35); winfix's final-pin pass later.
+## Career ways to play vs real nights (coordinator ask, 00:45): (a) Coach + bot caller = local_bench_real only (stops after 1 suggestion +
+timeout, ~103 s; r64 PASS), (a') co-op Coach host = local_coop_coach_real (caller "you", full night); (b) play + bot caller (UI/Quick default) =
+NO real night; (c) play + you call = local_nights_real full (r64 PASS 2128 s) but the stand-in never calls. Proposed for the final pin: (a) full
+night mode, (b) new real night with suggest/overrule, (c) stand-in "lets do <plan>" calls followed. Asked the coordinator for an agent.
+r64 person16 so far: NIGHTS PASS (scrim 1-11, match 0-7), COOP PASS, COACH PASS, BENCH PASS; inferno running.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
