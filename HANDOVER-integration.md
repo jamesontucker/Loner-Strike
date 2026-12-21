@@ -62,6 +62,8 @@ deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
 drop it too (pwd covers it). Verify on the final pin: full bots.config 0 deck fails, deck.config 12/12. (2) botfriends.spec x6 (:57/:198/:318):
 careernames b9791cf83 renamed Nap->Sable in the spec, fixture tests/fixtures/botfriends/list.json still Nap -> naming agent a7156be2c9b50824d.
+FIXED: careernames b4da04569 (fixture -> Sable; also restores 4 non-Career specs whose "ax" the rename made "brrr", incl. the
+.st-tl-ax selector in studio-timeline-layout.spec; blobs = 9660ac9a6) -> merged b7483fb9c. Agent: Chromium 44/0, WebKit 22/0, cargo botfriends::/botmemory:: pass.
 (3) walk-studio.spec:25 screenshot timeout 8 s (75/75 on r63d): rerun alone after track B. r14 agent ac353af8441220f8e told r13's gates,
 paths, bars, A side brain-r13c and to use its own server copies (S:\ls-agents\snipe14).
 ## Voice gate rule (coordinator): NOLOCK (r23vg couldn't get F:\gpu-lock in 120 min) = r64's voice gate RED / not run, never a pass or a skip -
