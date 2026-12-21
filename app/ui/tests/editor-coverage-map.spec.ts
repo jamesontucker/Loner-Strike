@@ -51,7 +51,10 @@ test("Compile panel: quality, name, all cores, Compile sends them and says it's 
   await p.getByRole("button", { name: "Compile", exact: true }).click();
   await expect.poll(() => sent.find((s) => s.url.endsWith("/start"))?.body ?? null).toMatchObject({ preset: "fast", name: "cov_map", allCores: true });
   expect(sent.find((s) => s.url.endsWith("/start"))!.body!.install ?? false).toBe(false);
-  await expect(p.getByText(/Compiled cov_map/)).toBeVisible();
+  // said once: the row at the top says what was compiled and where it is; the line under the form adds time and size
+  await expect(p.locator(".compile-next")).toContainText("Compiled cov_map");
+  await expect(p.getByText(/Compiled cov_map/)).toHaveCount(1);
+  await expect(p.locator(".compile-stats")).toHaveText("The compile took 3 sec. The map file is 0.0 MB.");
   await p.getByText("Compiler output").click();
   await expect(p.locator("pre")).toContainText("line");
 });

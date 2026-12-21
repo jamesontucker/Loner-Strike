@@ -969,9 +969,10 @@ export function CompilePanel() {
         </div>
       )}
 
+      {/* (the row at the top says "Compiled <map>"; this line only adds the time, the size and the backup) */}
       {done && (
-        <p className="small-note">
-          <Trans t={tr} k="editor:compilePanel.compiledIn" vars={{ map: done.map, size: mb(done.bytes ?? 0), time: secs(job!.seconds) }} components={{ b: <strong /> }} />
+        <p className="small-note compile-stats">
+          {tr("editor:compilePanel.compiledStats", { size: mb(done.bytes ?? 0), time: secs(job!.seconds) })}
           {done.backup ? tr("editor:compilePanel.theMap") : ""}
         </p>
       )}

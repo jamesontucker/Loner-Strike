@@ -336,7 +336,7 @@
     "notSavedYet": "It wasn't saved. Save it, or play without saving.",
     "mapInTimeInGame": "Compiled {{map}} in {{time}}. It's in your game.",
     "notInGameSoNoPublish": "{{map}} compiled, but it isn't in your game (the compile's warning says why), so it can't be published yet.",
-    "compiledIn": "Compiled <b>{{map}}</b> ({{size}}) in {{time}}.",
+    "compiledStats": "The compile took {{time}}. The map file is {{size}}.",
     "lastCompileOk": "<b>Last compile</b> of {{map}}: compiled {{when}}.",
     "lastCompileStopped": "<b>Last compile</b> of {{map}}: stopped {{when}}.",
     "lastCompileFailed": "<b>Last compile</b> of {{map}}: didn't finish {{when}}.",
