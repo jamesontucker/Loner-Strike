@@ -357,6 +357,10 @@ impl Record {
                 self.save()?;
             }
             failed.extend(crate::navpack::undo(&self.game));
+            // (and the pack files 1.1.0 laid before the pack kept its ledger: by their sha256)
+            failed.extend(crate::navpack::remove_unnoted(&self.game));
+            // (the game's files Loner-Strike wrote over outside a setup, kept first: note_original)
+            failed.extend(self.put_back_originals());
             failed.extend(self.remove_owned());
             if failed.is_empty() {
                 failed.extend(remove_learned(&self.game, self.data.extra.get(NAVS_BEFORE)));
@@ -444,6 +448,71 @@ pub fn note_owned(game_dir: &Path, rel: &str) {
     }
 }
 
+/// The record's list of the game's files Loner-Strike wrote over outside a setup (a nav the bots
+/// learned over Valve's own, the map rotation the Rotation page wrote), each kept first in
+/// backup-originals/: a full removal puts them back (r63d Windows bench: 1.1.0 wrote over 7 of
+/// Condition Zero's own navs with nothing kept).
+pub const ORIGINALS: &str = "originals";
+const ORIGINALS_DIR: &str = "backup-originals";
+
+/// Keeps the file at `rel` as it is now, before Loner-Strike writes over it outside a setup: a full
+/// removal puts it back. Once per file (the first original is the one kept), and only in a game
+/// Loner-Strike set up (as note_owned); nothing for a file the record already has (its own, or
+/// one a setup kept) or one that isn't there (then it's new: note_owned, or note_write).
+pub fn note_original(game_dir: &Path, rel: &str) {
+    let _g = OWNED_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let Some(full) = inside(game_dir, rel) else { return };
+    if !full.is_file() || !Record::path_in(game_dir).is_file() {
+        return;
+    }
+    let mut rec = Record::open(game_dir);
+    let mut list = originals_in(&rec.data.extra);
+    if rec.broken || rec.ours(rel) || list.iter().any(|o| o == rel) {
+        return;
+    }
+    let to = rec.dir.join(ORIGINALS_DIR).join(rel);
+    if to.parent().is_some_and(|d| std::fs::create_dir_all(d).is_err()) || copy2(&full, &to).is_err() {
+        return;
+    }
+    list.push(rel.to_string());
+    list.sort();
+    rec.data.extra.insert(ORIGINALS.into(), Value::from(list));
+    if rec.save().is_ok() {
+        OWNED_NOTES.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+
+/// Before Loner-Strike writes `rel` outside a setup: the file there kept (note_original), or, when
+/// there's none, the new one noted as Loner-Strike's (note_owned).
+pub fn note_write(game_dir: &Path, rel: &str) {
+    if inside(game_dir, rel).is_some_and(|p| p.is_file()) {
+        note_original(game_dir, rel);
+    } else {
+        note_owned(game_dir, rel);
+    }
+}
+
+fn originals_in(extra: &serde_json::Map<String, Value>) -> Vec<String> {
+    extra.get(ORIGINALS).and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default()
+}
+
+/// Takes `rel` off the list (note_owned): the player made the file there their own since (the Radar
+/// maker's radar over one the auto radar made), so a removal leaves it.
+pub fn forget_owned(game_dir: &Path, rel: &str) {
+    let _g = OWNED_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    match std::fs::read_to_string(Record::path_in(game_dir)) {
+        Ok(t) if t.contains(&serde_json::to_string(rel).unwrap_or_default()) => {}
+        _ => return,
+    }
+    let mut rec = Record::open(game_dir);
+    let list = rec.owned();
+    if rec.broken || !list.iter().any(|o| o == rel) {
+        return;
+    }
+    rec.data.extra.insert(OWNED.into(), Value::from(list.into_iter().filter(|o| o != rel).collect::<Vec<_>>()));
+    let _ = rec.save();
+}
+
 impl Record {
     /// The paths Loner-Strike wrote into the game outside the record's files (OWNED)
     pub fn owned(&self) -> Vec<String> {
@@ -473,6 +542,44 @@ impl Record {
         for rel in owned_in(&disk.extra) {
             self.own(&rel);
         }
+        let mut kept = originals_in(&self.data.extra);
+        for rel in originals_in(&disk.extra) {
+            if !kept.contains(&rel) {
+                kept.push(rel);
+            }
+        }
+        if !kept.is_empty() {
+            kept.sort();
+            self.data.extra.insert(ORIGINALS.into(), Value::from(kept));
+        }
+    }
+
+    /// Puts back what the ORIGINALS list kept (note_original), over what Loner-Strike wrote there.
+    /// The errors, for the files that couldn't be put back (they stay on the list).
+    fn put_back_originals(&mut self) -> Vec<String> {
+        let mut failed = vec![];
+        let mut left = vec![];
+        for rel in originals_in(&self.data.extra) {
+            let src = self.dir.join(ORIGINALS_DIR).join(&rel);
+            let Some(dst) = inside(&self.game, &rel) else { continue };
+            if !src.is_file() {
+                continue;
+            }
+            if dst.exists() {
+                crate::sys::make_writable(&dst);
+            }
+            if let Err(e) = copy2(&src, &dst) {
+                failed.push(couldnt("put back", &rel, e));
+                left.push(rel);
+            }
+        }
+        if left.is_empty() {
+            self.data.extra.remove(ORIGINALS);
+            let _ = std::fs::remove_dir_all(self.dir.join(ORIGINALS_DIR));
+        } else {
+            self.data.extra.insert(ORIGINALS.into(), Value::from(left));
+        }
+        failed
     }
 
     /// Removes what the OWNED list names: only paths inside the game, and a link as a link (never

@@ -193,3 +193,52 @@ test("r62-7: nothing unfinished, no banner", async ({ page }) => {
   await expect(page.locator(".shell")).toBeVisible();
   await expect(page.locator("[data-unfinished-setup]")).toHaveCount(0);
 });
+
+// ---- r63d: the game's own files 1.1.0's nav pack wrote over -----------------------------------
+
+const VERIFY = "Steam's Verify integrity of game files will put back 7 of Counter-Strike: Condition Zero's own files.";
+const REMOVED = { id: "j9", state: "done", kind: "uninstall", steps: [], progress: 1, notes: [VERIFY], notes_keys: ["setup.verifyPutsBack"], notes_args: [{ count: 7, game: "Counter-Strike: Condition Zero" }] };
+
+function removing(posts: [string, Record<string, unknown>][], job: object) {
+  let started = false;
+  return {
+    section: "settings",
+    posts,
+    handle: (path: string, post: boolean) => {
+      if (path === "/api/setup/uninstall" && post) {
+        started = true;
+        return { ok: true, job: "j9" };
+      }
+      if (path === "/api/setup/job") return started ? job : { state: "idle", steps: [], progress: 0 };
+      if (path === "/api/app/restart" && post) return { ok: true };
+      return undefined;
+    },
+  };
+}
+
+test("r63d: Settings › Remove from the game says how many of the game's own files Steam's Verify puts back, before the app restarts", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const { errors } = await open(page, removing(posts, REMOVED));
+  await page.getByRole("button", { name: "Setup", exact: true }).first().click();
+  await page.getByRole("button", { name: /^Remove from Counter-Strike/ }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: /^Remove from Counter-Strike/ }).click();
+  const note = page.getByRole("alertdialog");
+  await expect(note).toContainText(VERIFY, { timeout: 10_000 });
+  // (only something to read: OK, no Cancel; the restart waits for it)
+  await expect(note.getByRole("button", { name: "Cancel" })).toHaveCount(0);
+  expect(posts.some(([p]) => p === "/api/app/restart")).toBe(false);
+  await shot(page, "verify-note");
+  await note.getByRole("button", { name: "OK" }).click();
+  await expect.poll(() => posts.some(([p]) => p === "/api/app/restart")).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("r63d: with nothing for Steam to put back, the app restarts with no note", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  await open(page, removing(posts, { ...REMOVED, notes: [], notes_keys: [], notes_args: [] }));
+  await page.getByRole("button", { name: "Setup", exact: true }).first().click();
+  await page.getByRole("button", { name: /^Remove from Counter-Strike/ }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: /^Remove from Counter-Strike/ }).click();
+  await expect.poll(() => posts.some(([p]) => p === "/api/app/restart"), { timeout: 10_000 }).toBe(true);
+  await expect(page.getByText("Verify integrity")).toHaveCount(0);
+});

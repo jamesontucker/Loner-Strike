@@ -737,7 +737,7 @@ pub fn learn_result() -> Option<Value> {
 /// The learned nav into this computer's game: next to the map's .bsp, and over the one in
 /// the other game folder too when that one is being learned again (the game would find
 /// that one first otherwise). Nothing is deleted.
-fn install_nav(hl: &Path, m: &LocalMap, nav: &Path, relearn: bool) -> Result<(), String> {
+pub(crate) fn install_nav(hl: &Path, m: &LocalMap, nav: &Path, relearn: bool) -> Result<(), String> {
     let modified = std::fs::metadata(nav).and_then(|x| x.modified()).map_err(|e| format!("the saved file couldn't be read ({e})."))?;
     let mut dests = vec![m.bsp.with_file_name(format!("{}.nav", m.name))];
     if relearn {
@@ -752,6 +752,11 @@ fn install_nav(hl: &Path, m: &LocalMap, nav: &Path, relearn: bool) -> Result<(),
         dests[0] = p;
     }
     for d in dests {
+        // (a nav there already, Valve's own on a Condition Zero map or the player's: kept in the
+        // install record first, and put back by a full removal)
+        if let (Some(game_dir), Some(name)) = (d.parent().and_then(Path::parent), d.file_name()) {
+            crate::setup::record::note_original(game_dir, &format!("maps/{}", name.to_string_lossy()));
+        }
         place(nav, &d, modified).map_err(|e| format!("the file couldn't be saved in the game's maps folder ({e})."))?;
     }
     Ok(())

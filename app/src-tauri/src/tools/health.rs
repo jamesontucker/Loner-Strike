@@ -1530,7 +1530,7 @@ pub(crate) fn recorder_current(am: &Path) -> bool {
 /// server's folder has no record: nothing.
 pub(crate) fn note_recorder(am: &Path) {
     let Some(game) = am.parent().and_then(Path::parent) else { return };
-    for rel in ["addons/amxmodx/plugins/gm_simrec.amxx", "addons/amxmodx/plugins/gm_simrec.amxx.src", "addons/amxmodx/scripting/gm_simrec.sma"] {
+    for rel in ["addons/amxmodx/plugins/gm_simrec.amxx", "addons/amxmodx/plugins/gm_simrec.amxx.src", "addons/amxmodx/scripting/gm_simrec.sma", "addons/amxmodx/data/simrec"] {
         crate::setup::record::note_owned(game, rel);
     }
 }
@@ -1552,6 +1552,8 @@ pub(crate) fn ensure_recorder(install: &crate::steam::Install, am: &Path, server
         return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
     let src = am.join("scripting").join("gm_simrec.sma");
+    // (noted before it's written: a compile that fails leaves nothing unrecorded behind)
+    note_recorder(am);
     write(&src, SIMREC_SMA)?;
     let _ = std::fs::remove_file(&out);
     let mut cmd = crate::setup::core::windows_command(install, &exe);

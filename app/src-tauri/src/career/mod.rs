@@ -540,6 +540,8 @@ fn plans_into_game(g: &crate::game::Game, c: &Career, n: &Night) -> Result<Optio
     let fail = |e: std::io::Error| crate::i18n::Msg::new("career.couldntPrepare", "Couldn't get the game ready for tonight ({{reason}}).").arg("reason", &e).en();
     crate::sys::write_atomic(&ini, text.as_bytes()).map_err(fail)?;
     for (rel, text) in plans {
+        // (in the install record: a full removal takes the plans away even when a night never ended)
+        crate::setup::record::note_owned(&g.dir, &rel);
         crate::sys::write_atomic(&g.dir.join(rel), text.as_bytes()).map_err(fail)?;
     }
     Ok(None)
@@ -654,6 +656,7 @@ fn take_recording(g: &crate::game::Game, n: &Night, match_id: &str, wait: bool) 
     std::fs::copy(&biggest, out.join(&name)).ok()?;
     let left: Vec<String> = mine.iter().filter(|p| std::fs::remove_file(p).is_err()).map(|p| p.display().to_string()).collect();
     if !left.is_empty() {
+        crate::setup::record::note_owned(&g.dir, "addons/amxmodx/data/simrec");
         let _ = std::fs::write(g.dir.join("addons/amxmodx/data/simrec/.left"), left.join("\n"));
     }
     Some(name)

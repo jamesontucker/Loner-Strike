@@ -172,6 +172,9 @@ fn ensure_at(game_dir: &Path, rel: &str, fixed: &Path) -> Result<Outcome, String
             }
             b = dir.join(format!("{}.replaced-{}-{n}", file_name(), today()));
         }
+        if let Ok(rel) = b.strip_prefix(game_dir) {
+            crate::setup::record::note_owned(game_dir, &rel.to_string_lossy().replace('\\', "/"));
+        }
         std::fs::copy(&p, &b).map_err(|e| crate::i18n::Msg::new("hamguard.couldntKeepCopyHam", "Couldn't keep a copy of the Ham Sandwich module that was there ({{reason}}).").arg("reason", &e).en())?;
         backup = Some(b);
     }

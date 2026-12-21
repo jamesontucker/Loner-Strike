@@ -250,10 +250,10 @@ export class PageBoundary extends Component<{ children: ReactNode }, { failed: b
  *  open with that error under the field and the text kept (`busy` is the button's label meanwhile,
  *  e.g. "Renaming…"). */
 type AskOpts = { /** a third way: done first, then a yes (false: it couldn't, and the question stays). `label` and
- *  `failed` may be read again after each run (a third way done in steps, T-018) */ save?: { label: string | (() => string); busy: string | (() => string); failed: string | (() => string); run: () => Promise<boolean> }; ok?: string; danger?: boolean; check?: (answer: string) => Promise<string | null | undefined> | string | null | undefined; busy?: string };
+ *  `failed` may be read again after each run (a third way done in steps, T-018) */ save?: { label: string | (() => string); busy: string | (() => string); failed: string | (() => string); run: () => Promise<boolean> }; ok?: string; danger?: boolean; /** only something to read: OK and no Cancel */ info?: boolean; check?: (answer: string) => Promise<string | null | undefined> | string | null | undefined; busy?: string };
 /** A text box under the question (optional unless `required`). */
 type AskInput = { label: string; placeholder?: string; max?: number; value?: string };
-type Ask = { save?: AskOpts["save"]; text: string; ok: string; danger: boolean; input?: AskInput; check?: AskOpts["check"]; busy?: string; done: (answer: string | null) => void };
+type Ask = { save?: AskOpts["save"]; text: string; ok: string; danger: boolean; info?: boolean; input?: AskInput; check?: AskOpts["check"]; busy?: string; done: (answer: string | null) => void };
 type AskFns = {
   ask: (text: string, opts?: AskOpts) => Promise<boolean>;
   askText: (text: string, input: AskInput, opts?: AskOpts) => Promise<string | null>;
@@ -280,7 +280,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         setSaving(false);
         setQ((old) => {
           old?.done(null);
-          return { text, ok: opts?.ok ?? tr("common:actions.ok"), danger: !!opts?.danger, input, check: opts?.check, busy: opts?.busy, save: opts?.save, done: resolve };
+          return { text, ok: opts?.ok ?? tr("common:actions.ok"), danger: !!opts?.danger, info: !!opts?.info, input, check: opts?.check, busy: opts?.busy, save: opts?.save, done: resolve };
         });
       }),
     [],
@@ -360,7 +360,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
               </p>
             )}
             <div className="row ask-buttons">
-              <button type="button" className="btn" disabled={saving} autoFocus={q.danger && !q.input && !q.save} onClick={() => close(false)}>{tr("common:actions.cancel")}</button>
+              {!q.info && <button type="button" className="btn" disabled={saving} autoFocus={q.danger && !q.input && !q.save} onClick={() => close(false)}>{tr("common:actions.cancel")}</button>}
               <button type="submit" className={`btn ${q.danger ? (q.save ? "danger" : "danger strong") : "primary"}`} autoFocus={!q.danger && !q.input && !q.save} disabled={checking || saving} aria-busy={checking || undefined}>
                 {checking ? (
                   <>

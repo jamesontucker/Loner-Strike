@@ -1409,6 +1409,7 @@ async fn api_command(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Com
             };
             cmds.push(debug::Command::Set { var: v.id.clone(), who: if v.scope == "mode" { 0 } else { set.who }, value: debug::set_value(&v.ty, &raw)? });
         }
+        debug::note_dir(&game.dir);
         debug::send(&debug::cmd_file(&game.dir, &req.mode), &cmds).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntReachPlugin", "Couldn't reach the plugin ({{reason}}).").arg("reason", &e).en())?;
         Ok(json!({"ok": true}))
     })

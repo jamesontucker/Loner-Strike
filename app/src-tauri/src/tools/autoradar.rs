@@ -307,11 +307,7 @@ pub fn make(job: &Want) -> Outcome {
     edit_state(|s| {
         s.insert("writing".into(), json!(k));
     });
-    let written = (|| -> std::io::Result<()> {
-        std::fs::create_dir_all(&dir)?;
-        crate::sys::write_atomic(&dir.join(format!("{}.bmp", m.name)), &bmp)?;
-        crate::sys::write_atomic(&dir.join(format!("{}.txt", m.name)), txt.as_bytes())
-    })();
+    let written = put(&m, &dir, &bmp, &txt);
     if let Err(e) = written {
         // (a picture without its file isn't left behind)
         let _ = std::fs::remove_file(dir.join(format!("{}.bmp", m.name)));
@@ -333,6 +329,19 @@ pub fn make(job: &Want) -> Outcome {
     // a server on another machine whose copy this is: it goes up with the next upload
     crate::servers::mark_changed_dir(&m.hl.join(&m.game));
     Outcome::Made { secs: t.elapsed().as_secs_f32(), res }
+}
+
+/// Writes a radar made into the game's overviews folder (the picture, then the overview file that
+/// names it), each noted in the game's install record as it's written: a full removal of Loner-Strike
+/// takes them away (r63d Windows bench: they stayed).
+fn put(m: &MapFile, dir: &Path, bmp: &[u8], txt: &str) -> std::io::Result<()> {
+    std::fs::create_dir_all(dir)?;
+    let game_dir = m.hl.join(&m.game);
+    for (ext, bytes) in [("bmp", bmp), ("txt", txt.as_bytes())] {
+        crate::setup::record::note_owned(&game_dir, &format!("overviews/{}.{ext}", m.name));
+        crate::sys::write_atomic(&dir.join(format!("{}.{ext}", m.name)), bytes)?;
+    }
+    Ok(())
 }
 
 /// What a .res made only to send the overview says first (Remove takes it off with the map)
@@ -360,6 +369,12 @@ fn list_in_res(m: &MapFile) -> Result<bool, String> {
         None => format!("{RES_MARK} so players get the map's overview\r\n\r\n{}\r\n", missing.join("\r\n")),
     };
     crate::sys::write_atomic(&dest, text.as_bytes()).map_err(|e| e.to_string())?;
+    // (one made only for the overview is Loner-Strike's: in the install record of the folder it's in)
+    if old.is_none() {
+        if let (Some(game_dir), Some(name)) = (dest.parent().and_then(Path::parent), dest.file_name()) {
+            crate::setup::record::note_owned(game_dir, &format!("maps/{}", name.to_string_lossy()));
+        }
+    }
     Ok(true)
 }
 
@@ -389,6 +404,39 @@ pub fn forget(game_dir: &Path, map: &str) {
             let _ = std::fs::remove_file(res);
         }
     }
+}
+
+/// Loner-Strike removed from a game (a full removal): every radar the auto radar made there (its
+/// overview file says so: overview::is_auto) with its picture, and each .res it made only to send
+/// one (RES_MARK). The install record notes the ones made since (make); this also finds the ones made
+/// before it did (r63d Windows bench: 6 files stayed). A radar the player made stays. How many went.
+pub fn remove_all(game_dir: &Path) -> usize {
+    let f = Finder::default();
+    let mut gone = 0;
+    let dir = game_dir.join("overviews");
+    for e in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
+        let p = e.path();
+        if !p.extension().is_some_and(|x| x.eq_ignore_ascii_case("txt")) || !crate::sys::read_latin1(&p).is_ok_and(|t| overview::is_auto(&t)) {
+            continue;
+        }
+        let Some(stem) = p.file_stem().map(|s| s.to_string_lossy().to_string()) else { continue };
+        if std::fs::remove_file(&p).is_ok() {
+            gone += 1;
+        }
+        for ext in ["bmp", "tga"] {
+            if let Some(img) = f.find(&dir, &format!("{stem}.{ext}")) {
+                gone += usize::from(std::fs::remove_file(img).is_ok());
+            }
+        }
+    }
+    let _ = std::fs::remove_dir(&dir);
+    for e in std::fs::read_dir(game_dir.join("maps")).into_iter().flatten().flatten() {
+        let p = e.path();
+        if p.extension().is_some_and(|x| x.eq_ignore_ascii_case("res")) && crate::sys::read_latin1(&p).is_ok_and(|t| t.starts_with(RES_MARK)) {
+            gone += usize::from(std::fs::remove_file(&p).is_ok());
+        }
+    }
+    gone
 }
 
 // ---- the start-up pass ----------------------------------------------------------------------
@@ -544,6 +592,55 @@ mod tests {
         std::fs::write(maps.join("de_dust2.bsp"), b"x").unwrap();
         let d = MapFile { name: "de_dust2".into(), bsp: maps.join("de_dust2.bsp"), game: "cstrike".into(), hl: root.clone(), czero: false };
         assert!(!list_in_res(&d).unwrap() && !maps.join("de_dust2.res").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// r63d Windows bench: the auto radar's files stayed after an uninstall. What it writes is noted in
+    /// the install record as it's written (a full removal takes it), a radar the player makes over it
+    /// in the Radar maker is theirs again, and a removal also finds the ones made before (by what
+    /// their file says); the player's own radar and the game's stay.
+    #[test]
+    fn the_auto_radars_files_are_in_the_install_record_and_go_with_it() {
+        let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir(), "autoradar-record-").unwrap();
+        let game = root.join("cstrike");
+        let maps = game.join("maps");
+        let ov = game.join("overviews");
+        std::fs::create_dir_all(&maps).unwrap();
+        std::fs::create_dir_all(&ov).unwrap();
+        std::fs::write(ov.join("de_dust2.txt"), "// Valve's").unwrap();
+        std::fs::write(ov.join("de_dust2.bmp"), b"BM valve").unwrap();
+        std::fs::write(ov.join("mine.txt"), "// the player's own").unwrap();
+        let mut rec = crate::setup::record::Record::open(&game);
+        rec.begin("foundation");
+        rec.done("foundation", json!(1)).unwrap();
+        let auto = format!("// {}\r\nglobal\r\n{{\r\n}}\r\n", overview::AUTO_MARK);
+        for name in ["deathrace_a", "deathrace_b"] {
+            std::fs::write(maps.join(format!("{name}.bsp")), b"x").unwrap();
+            let m = MapFile { name: name.into(), bsp: maps.join(format!("{name}.bsp")), game: "cstrike".into(), hl: root.clone(), czero: false };
+            put(&m, &ov, b"BM auto", &auto).unwrap();
+            assert!(list_in_res(&m).unwrap());
+        }
+        let owned = crate::setup::record::Record::open(&game).owned();
+        for rel in ["overviews/deathrace_a.bmp", "overviews/deathrace_a.txt", "maps/deathrace_a.res", "overviews/deathrace_b.txt"] {
+            assert!(owned.iter().any(|o| o == rel), "{rel} noted: {owned:?}");
+        }
+        // the player made deathrace_b's radar their own in the Radar maker
+        for e in ["txt", "bmp", "tga"] {
+            crate::setup::record::forget_owned(&game, &format!("overviews/deathrace_b.{e}"));
+        }
+        std::fs::write(ov.join("deathrace_b.txt"), "// made in the Radar maker").unwrap();
+        // one made before the record noted them (r63d)
+        std::fs::write(ov.join("deathrace_c.txt"), &auto).unwrap();
+        std::fs::write(ov.join("deathrace_c.bmp"), b"BM auto").unwrap();
+        crate::setup::record::Record::open(&game).uninstall(None).unwrap();
+        crate::setup::remove_leftovers(&game);
+        for f in ["overviews/deathrace_a.txt", "overviews/deathrace_a.bmp", "maps/deathrace_a.res", "overviews/deathrace_c.txt", "overviews/deathrace_c.bmp"] {
+            assert!(!game.join(f).exists(), "{f} taken away");
+        }
+        for f in ["overviews/deathrace_b.txt", "overviews/de_dust2.txt", "overviews/de_dust2.bmp", "overviews/mine.txt", "maps/deathrace_a.bsp"] {
+            assert!(game.join(f).exists(), "{f} stays");
+        }
         let _ = std::fs::remove_dir_all(&root);
     }
 

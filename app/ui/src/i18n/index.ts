@@ -385,6 +385,17 @@ export function stepText(step: { label: string; detail?: string | null }): strin
 
 /** A list of messages from the app (`notes`, `warnings`, `errors`), each in the current
  *  language when the reply has its key (`notes_keys` / `notes_args`, one per item). */
+/** After a removal: how many of the game's own files Steam's Verify integrity of game files will put back
+ *  (ones Loner-Strike 1.1.0's nav pack wrote over without keeping a copy): a note of the setup job's */
+export const VERIFY_NOTE = "setup.verifyPutsBack";
+
+/** The items of a reply's list (serverList) that are one server message, by its key, translated
+ *  ("setup.verifyPutsBack" among a setup job's notes). */
+export function serverListOf(reply: object | null | undefined, key: string, field = "notes"): string[] {
+  const keys = ((reply as Record<string, unknown> | null | undefined)?.[`${field}_keys`] ?? []) as (string | null)[];
+  return serverList(reply, field).filter((_, i) => keys[i] === key);
+}
+
 export function serverList(reply: object | null | undefined, field = "notes"): string[] {
   const r = reply as Record<string, unknown> | null | undefined;
   const items = r && Array.isArray(r[field]) ? (r[field] as unknown[]) : [];

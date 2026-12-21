@@ -883,10 +883,12 @@ fn remove_maps(store: &Option<Arc<MapStore>>, mods: &[i64]) -> usize {
 
 /// Files Loner-Strike writes in a game folder while it's in use, outside the record: the health
 /// check's liblist.gam backups (liblist.gam.steam-<stamp>, made when Steam had reset it) and the
-/// bot brain's crash and watchdog logs. Removed on a full uninstall; returns how many.
+/// bot brain's crash and watchdog logs; and the auto radar's radars (autoradar::remove_all, also the
+/// ones made before the record noted them). Removed on a full uninstall; returns how many.
 pub(crate) fn remove_leftovers(game_dir: &Path) -> usize {
-    let Ok(rd) = std::fs::read_dir(game_dir) else { return 0 };
-    rd.flatten()
+    let radars = crate::tools::autoradar::remove_all(game_dir);
+    let Ok(rd) = std::fs::read_dir(game_dir) else { return radars };
+    radars + rd.flatten()
         .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
         .filter(|e| {
             let name = e.file_name().to_string_lossy().to_string();
@@ -910,6 +912,10 @@ fn uninstall_game(job: &Job, plan: &UninstallPlan, ctx: &Ctx, g: &str) -> Result
             run_step(job, &format!("{g}/remove"), || {
                 rec.uninstall(None)?;
                 remove_leftovers(&plan.install.hl.join(g));
+                // (the game's own files 1.1.0's nav pack wrote over without keeping them: Steam's to put back)
+                if let Some(text) = verify_note(&plan.install.hl.join(g), g) {
+                    job.view.lock().unwrap().notes.push(text);
+                }
                 // what the Game Mode Menu and the admin list write themselves, outside the
                 // record (left in place only when AMX Mod X was the player's own)
                 let configs = plan.install.hl.join(g).join("addons/amxmodx/configs");
@@ -969,6 +975,16 @@ fn uninstall_game(job: &Job, plan: &UninstallPlan, ctx: &Ctx, g: &str) -> Result
         }
     }
     Ok(())
+}
+
+/// After a full removal: how many of the game's own files only Steam's Verify integrity of game
+/// files can put back (the ones 1.1.0's nav pack wrote over without keeping a copy), in a sentence
+/// for the player; None when there are none.
+pub fn verify_note(game_dir: &Path, game: &str) -> Option<String> {
+    let n = crate::navpack::unnoted(game_dir).stock.len();
+    (n > 0).then(|| {
+        crate::i18n::Msg::plural("setup.verifyPutsBack", "Steam's Verify integrity of game files will put back {{count}} of {{game}}'s own files.", "Steam's Verify integrity of game files will put back {{count}} of {{game}}'s own files.").count(n).arg("game", game_name(game)).en().into()
+    })
 }
 
 pub fn run_uninstall(job: &Job, plan: &UninstallPlan, res: &Path, store: Option<Arc<MapStore>>) {

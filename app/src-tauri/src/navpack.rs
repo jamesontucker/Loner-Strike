@@ -444,6 +444,110 @@ pub fn undo(game_dir: &Path) -> Vec<String> {
     failed
 }
 
+// ---- the pack files an older version laid without noting them (r63d Windows bench) ------------
+
+/// The sha256 of every file the pack published (.nav, .lsv, .lss: current and earlier lists, and
+/// the earlier pack navs their entries replace), never one of the games' own files
+/// (scripts/navpack-shipped.py).
+const SHIPPED: &str = include_str!("navpack_shipped.txt");
+/// The last list a run here read, in the app's folder (its files count as shipped too)
+const LAST_LIST: &str = "navpack-list.json";
+
+/// SHIPPED, and the files of the last list read here (only what it publishes: an entry's
+/// "replaces" can be Valve's own nav, which a _cz map's pack nav gives way to)
+fn shipped() -> std::collections::HashSet<String> {
+    let mut set: std::collections::HashSet<String> = SHIPPED.lines().map(str::trim).filter(|l| l.len() == 64 && !l.starts_with('#')).map(str::to_string).collect();
+    if let Some(list) = std::fs::read(sys::app_dir().join(LAST_LIST)).ok().and_then(|b| serde_json::from_slice::<PackList>(&b).ok()) {
+        for m in list.maps {
+            set.extend([m.nav_sha256, m.lsv_sha256, m.lss_sha256].into_iter().filter(|h| h.len() == 64).map(|h| h.to_ascii_lowercase()));
+        }
+    }
+    set
+}
+
+fn pack_file(name: &str) -> bool {
+    let n = name.to_ascii_lowercase();
+    n.ends_with(".nav") || n.ends_with(".lsv") || n.ends_with(".lss")
+}
+
+fn game_id(game_dir: &Path) -> String {
+    game_dir.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default()
+}
+
+/// What the pack files left in a game's maps folder after undo are: those an older version
+/// (1.1.0, before the ledger) laid without noting them. Each is one of the pack's files, by its
+/// sha256, and only those: the player's own navs, and navs the bots learned, are never matched.
+#[derive(Debug, Default, PartialEq)]
+pub struct Unnoted {
+    /// beside the game's own files: removable ("maps/de_dust2.nav")
+    pub extra: Vec<String>,
+    /// the game's own files (Steam's) the pack wrote over with no copy kept: only Steam's
+    /// Verify integrity of game files can put them back
+    pub stock: Vec<String>,
+}
+
+pub fn unnoted(game_dir: &Path) -> Unnoted {
+    unnoted_in(game_dir, &shipped())
+}
+
+fn unnoted_in(game_dir: &Path, set: &std::collections::HashSet<String>) -> Unnoted {
+    let game = game_id(game_dir);
+    let mut out = Unnoted::default();
+    for e in std::fs::read_dir(game_dir.join("maps")).into_iter().flatten().flatten() {
+        let name = e.file_name().to_string_lossy().to_string();
+        if !pack_file(&name) || !e.file_type().is_ok_and(|t| t.is_file()) {
+            continue;
+        }
+        let Ok(b) = std::fs::read(e.path()) else { continue };
+        if !set.contains(&sha_hex(&b)) {
+            continue;
+        }
+        let rel = format!("maps/{name}");
+        if crate::tools::doctor::is_stock(&rel, &game) {
+            out.stock.push(rel);
+        } else {
+            out.extra.push(rel);
+        }
+    }
+    out.extra.sort();
+    out.stock.sort();
+    out
+}
+
+/// Removes the pack files an older version laid unnoted (unnoted's extra), and the bot brain's map
+/// knowledge for a nav removed with them (made for that nav alone: one the brain rebuilt there
+/// since, which no list has). The game's own files it wrote over stay (unnoted's stock): a CZ map
+/// keeps a nav until Steam puts Valve's back. What couldn't be removed, in words.
+pub fn remove_unnoted(game_dir: &Path) -> Vec<String> {
+    remove_unnoted_in(game_dir, &shipped())
+}
+
+fn remove_unnoted_in(game_dir: &Path, set: &std::collections::HashSet<String>) -> Vec<String> {
+    let _pass = PASS.lock().unwrap_or_else(|p| p.into_inner());
+    let found = unnoted_in(game_dir, set);
+    let mut failed = vec![];
+    let mut navs_gone = vec![];
+    for rel in &found.extra {
+        match std::fs::remove_file(game_dir.join(rel)) {
+            Ok(()) if rel.to_ascii_lowercase().ends_with(".nav") => navs_gone.push(rel[5..rel.len() - 4].to_ascii_lowercase()),
+            Ok(()) => {}
+            Err(e) => failed.push(format!("{rel} ({e})")),
+        }
+    }
+    let maps = game_dir.join("maps");
+    for stem in navs_gone {
+        if let Some(lsv) = find(&maps, &stem, "lsv") {
+            let ours = std::fs::read(&lsv).is_ok_and(|b| b.get(0..4) == Some(b"LSV2"));
+            if ours && !crate::tools::doctor::is_stock(&format!("maps/{stem}.lsv"), &game_id(game_dir)) {
+                if let Err(e) = std::fs::remove_file(&lsv) {
+                    failed.push(format!("maps/{stem}.lsv ({e})"));
+                }
+            }
+        }
+    }
+    failed
+}
+
 /// The games in `hl` the pack is for: those with Loner-Strike's bots set up.
 pub fn set_up_games(hl: &Path) -> Vec<&'static str> {
     GAMES.into_iter().filter(|g| set_up(&hl.join(g))).collect()
@@ -497,7 +601,10 @@ fn run_games(hl: &Path, games: &[&str], list: &PackList, fetch: &dyn Fn(&str) ->
 /// The published list, then every map this computer's game has (in the background: at setup,
 /// at start, and after maps or mods come in).
 pub fn run(hl: &Path) -> Result<Outcome, String> {
-    let mut list: PackList = serde_json::from_slice(&get(LIST_URL)?).map_err(|e| format!("the nav list couldn't be read ({e})"))?;
+    let bytes = get(LIST_URL)?;
+    let mut list: PackList = serde_json::from_slice(&bytes).map_err(|e| format!("the nav list couldn't be read ({e})"))?;
+    // (kept for a removal: a list published after this build names files an older version laid unnoted)
+    let _ = sys::write_atomic(&sys::app_dir().join(LAST_LIST), &bytes);
     // (LONER_STRIKE_NAVPACK_SKIP=ze_x,de_y: those maps' own navs stay, to try one before it's published)
     let skip = std::env::var("LONER_STRIKE_NAVPACK_SKIP").unwrap_or_default().to_lowercase();
     list.maps.retain(|m| !skip.split(',').any(|s| s.trim() == m.map));
@@ -1127,5 +1234,77 @@ mod tests {
     fn reads_lists_with_and_without_lines() {
         let l: PackList = serde_json::from_str(r#"{"maps": [{"map": "de_a", "bsp": 1, "nav_sha256": "a", "lsv_sha256": "b", "replaces": []}, {"map": "surf_b", "bsp": 2, "nav_sha256": "c", "lsv_sha256": "d", "replaces": [], "lss_sha256": "e"}]}"#).unwrap();
         assert_eq!((l.maps[0].lss_sha256.as_str(), l.maps[1].lss_sha256.as_str()), ("", "e"));
+    }
+
+    /// The list of every file the pack published (navpack_shipped.txt): sha256s only, the live pack's
+    /// in it, and never one of Valve's own files (Condition Zero's _cz navs, which entries "replace")
+    #[test]
+    fn the_shipped_list_is_the_packs_files_only() {
+        let set = shipped();
+        assert!(SHIPPED.lines().filter(|l| !l.starts_with('#')).all(|l| l.len() == 64 && l.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())));
+        assert!(set.len() >= 440, "{}", set.len());
+        // (de_dust2's nav in the live pack, 2026-12-20; and 1.1.0's _cz nav for dust2, laid over Valve's)
+        assert!(set.contains("647ace75a7ecd65e7490805a10c2760e8b7ed5b4989b9f449220f8b7e64b41e4"));
+        assert!(set.contains("4c7e21b41cd5a64c648a6e0e7652348e9863de2a9f988e73d090e54e09b0c093"));
+        // Valve's own de_dust2_cz.nav and de_inferno_cz.nav (Steam's files)
+        for valve in ["34b8eaac89d4c7fae848c137c98d62a3894c564927b29e8555d3646bbb1e490d", "aa269a28e20f8ffc5ee645c23070fea8fd9b33d1c6c72e4e5611a71012cfeb08"] {
+            assert!(!set.contains(valve), "{valve}");
+        }
+    }
+
+    /// r63d Windows bench: 1.1.0 laid the pack with no ledger, so an uninstall after an upgrade left 55
+    /// navs and map knowledge files beside the stock maps, and 7 of Condition Zero's own navs written
+    /// over. A full removal now takes every file that is one of the pack's (by sha256) and the map
+    /// knowledge of a nav it takes; the player's own stay; the game's own files written over stay
+    /// (a CZ map keeps a nav) and are counted for Steam's Verify integrity of game files.
+    #[test]
+    fn a_removal_takes_the_pack_files_1_1_0_laid_unnoted() {
+        let hl = dir("unnoted");
+        let game = hl.join("czero");
+        let maps = game.join("maps");
+        std::fs::create_dir_all(&maps).unwrap();
+        set_up_here(&game);
+        // (a record from 1.1.0: no list of the navs there before)
+        let mut rec = crate::setup::record::Record::open(&game);
+        rec.data.extra.remove(crate::setup::record::NAVS_BEFORE);
+        rec.save().unwrap();
+        let tag = format!("{}-{:?}", std::process::id(), std::time::SystemTime::now());
+        let pack = |what: &str| format!("pack {what} {tag}").into_bytes();
+        let files: Vec<(&str, Vec<u8>)> = vec![
+            ("de_dust2_cz.nav", pack("cz nav")),
+            ("de_dust2_cz.lsv", pack("cz lsv")),
+            ("de_x.nav", pack("x nav")),
+            ("de_x.lsv", b"LSV2 the brain rebuilt this one for the pack's nav".to_vec()),
+            ("de_y.lsv", pack("y lsv")),
+            ("surf_z.lss", pack("z lines")),
+            ("mine.nav", b"the player's own nav".to_vec()),
+            ("mine.lsv", b"LSV2 knowledge for the player's own nav".to_vec()),
+            ("de_dust2_cz.bsp", b"the map".to_vec()),
+        ];
+        for (f, b) in &files {
+            std::fs::write(maps.join(f), b).unwrap();
+        }
+        let set: std::collections::HashSet<String> = ["cz nav", "cz lsv", "x nav", "y lsv", "z lines"].iter().map(|w| sha_hex(&pack(w))).collect();
+        let found = unnoted_in(&game, &set);
+        assert_eq!(found.extra, ["maps/de_dust2_cz.lsv", "maps/de_x.nav", "maps/de_y.lsv", "maps/surf_z.lss"]);
+        assert_eq!(found.stock, ["maps/de_dust2_cz.nav"]);
+        // the whole removal, with the pack's files known from the last list read here
+        let list = serde_json::json!({"maps": [
+            {"map": "de_dust2_cz", "bsp": 1, "nav_sha256": sha_hex(&pack("cz nav")), "lsv_sha256": sha_hex(&pack("cz lsv")), "replaces": ["34b8eaac89d4c7fae848c137c98d62a3894c564927b29e8555d3646bbb1e490d"]},
+            {"map": "de_x", "bsp": 1, "nav_sha256": sha_hex(&pack("x nav")), "lsv_sha256": sha_hex(&pack("y lsv"))},
+            {"map": "surf_z", "bsp": 1, "nav_sha256": "0", "lsv_sha256": "0", "lss_sha256": sha_hex(&pack("z lines"))}]});
+        std::fs::create_dir_all(sys::app_dir()).unwrap();
+        std::fs::write(sys::app_dir().join(LAST_LIST), list.to_string()).unwrap();
+        crate::setup::record::Record::open(&game).uninstall(None).unwrap();
+        for f in ["de_dust2_cz.lsv", "de_x.nav", "de_x.lsv", "de_y.lsv", "surf_z.lss"] {
+            assert!(!maps.join(f).exists(), "{f} taken away");
+        }
+        for (f, b) in files.iter().filter(|(f, _)| ["de_dust2_cz.nav", "mine.nav", "mine.lsv", "de_dust2_cz.bsp"].contains(f)) {
+            assert_eq!(&std::fs::read(maps.join(f)).unwrap(), b, "{f} stays");
+        }
+        assert_eq!(crate::setup::verify_note(&game, "czero").as_deref(), Some("Steam's Verify integrity of game files will put back 1 of Counter-Strike: Condition Zero's own files."));
+        // (nothing to say for a game with none)
+        assert_eq!(crate::setup::verify_note(&hl.join("cstrike"), "cstrike"), None);
+        let _ = std::fs::remove_dir_all(&hl);
     }
 }

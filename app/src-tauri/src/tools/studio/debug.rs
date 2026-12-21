@@ -20,6 +20,17 @@ pub fn dir(game_dir: &Path) -> PathBuf {
     game_dir.join("addons/amxmodx/data/studio")
 }
 
+/// The folder in the game's install record (a full removal of Loner-Strike takes it), once per game
+/// folder in a run: the page writes in it at every read.
+pub(crate) fn note_dir(game_dir: &Path) {
+    static NOTED: std::sync::Mutex<Vec<PathBuf>> = std::sync::Mutex::new(Vec::new());
+    let mut noted = NOTED.lock().unwrap_or_else(|e| e.into_inner());
+    if !noted.iter().any(|g| g == game_dir) {
+        crate::setup::record::note_owned(game_dir, "addons/amxmodx/data/studio");
+        noted.push(game_dir.to_path_buf());
+    }
+}
+
 pub fn events_file(game_dir: &Path, mode: &str) -> PathBuf {
     dir(game_dir).join(format!("{mode}.events"))
 }
@@ -33,6 +44,7 @@ pub fn seen_file(game_dir: &Path, mode: &str) -> PathBuf {
 /// Notes that the page read up to `next` (best effort: a missing note only means the plugin
 /// keeps writing everything).
 pub fn mark_seen(game_dir: &Path, mode: &str, next: u64) {
+    note_dir(game_dir);
     let _ = std::fs::write(seen_file(game_dir, mode), format!("{next}\n"));
 }
 
@@ -52,6 +64,7 @@ fn bp_line(ids: &[String]) -> String {
 
 /// Saves the breakpoints for the next map load and tells the running plugin.
 pub fn set_breakpoints(game_dir: &Path, mode: &str, ids: Vec<String>) -> std::io::Result<()> {
+    note_dir(game_dir);
     std::fs::create_dir_all(dir(game_dir))?;
     crate::sys::write_atomic(&bp_file(game_dir, mode), format!("{}\n", bp_line(&ids)).as_bytes())?;
     send(&cmd_file(game_dir, mode), &[Command::Breakpoints(ids)])

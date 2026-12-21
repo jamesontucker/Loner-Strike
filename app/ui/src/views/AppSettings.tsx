@@ -13,7 +13,7 @@ import { OverlaySettingsSection } from "./overlay/OverlaySettings";
 import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
-import { serverText, tr, Trans, useT, fmtFixed, gameDraws, isPseudo, LANGUAGES, useLang } from "../i18n";
+import { serverListOf, serverText, tr, Trans, useT, VERIFY_NOTE, fmtFixed, gameDraws, isPseudo, LANGUAGES, useLang } from "../i18n";
 import { DocsLink } from "./DocsLink";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { askBeforeQuit } from "../QuitGuard"; // 1.2
@@ -247,6 +247,9 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
       if (!j) return toast(t("setup.lostTrack"), true);
       if (j.state === "error") toast(serverText(j) || t("setup.removeFailed"), true);
       else {
+        // (the game's own files 1.1.0's nav pack wrote over: Steam's Verify puts them back. Said before the restart)
+        const verify = serverListOf(j, VERIFY_NOTE);
+        if (verify.length) await ask(verify.join(" "), { info: true });
         // that was the last game with Loner-Strike: the intro shows again next time, like a first run
         if (!other) {
           try { localStorage.removeItem("ls.setupLater"); } catch { /* private window */ }
@@ -747,6 +750,7 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
   const working = busy("app:remove-everything");
 
   const go = () => run("app:remove-everything", async () => {
+    const verify: string[] = [];
     // each game the normal way first: original files back, Loner-Strike's out
     for (const g of games) {
       setStep(t("nuke.removingFrom", { game: gameTitle(g.id) }));
@@ -758,6 +762,7 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
       const j = await waitForSetupJob();
       if (!j || j.state === "error") setStep("");
       if (!j || j.state === "error") return toast(serverText(j) || t("nuke.removeFailed", { game: gameTitle(g.id) }), true);
+      verify.push(...serverListOf(j, VERIFY_NOTE));
     }
     setStep(t("nuke.deleting"));
     type Done = { ok?: boolean; error?: string; failed?: string[] };
@@ -771,7 +776,7 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
     if (failed.length) {
       setStep("");
       setLeft(failed);
-    } else setStep(t("nuke.done"));
+    } else setStep([t("nuke.done"), ...verify].join(" "));
   }, t("nuke.removing"));
   const quit = () => run("app:quit", async () => {
     await postJson("/api/app/remove-everything/quit").catch(() => null); // the app going away can drop the reply

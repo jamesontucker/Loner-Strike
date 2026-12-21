@@ -1526,6 +1526,10 @@ fn install(m: &MapFile, req: &InstallReq) -> Result<Value, String> {
             let _ = std::fs::remove_file(i);
         }
     }
+    // (the player's radar from here on, not the auto radar's: a removal of Loner-Strike leaves it)
+    for e in ["txt", "bmp", "tga"] {
+        crate::setup::record::forget_owned(&m.hl.join(&m.game), &format!("overviews/{}.{e}", m.name));
+    }
     let save = super::doctor::save_file;
     let mut backed = save(&dir.join(format!("{}.{ext}", m.name)), &bytes).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveThePicture", "Couldn't save the picture ({{reason}}).").arg("reason", &e).en())?;
     backed |= save(&dir.join(format!("{}.txt", m.name)), write_txt(&m.name, &fr, &image_rel).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveTheOverviewFile", "Couldn't save the overview file ({{reason}}).").arg("reason", &e).en())?;
