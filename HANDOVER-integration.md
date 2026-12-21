@@ -353,6 +353,10 @@ ct1 no gain -> NOT included (ls-120r15ct side branch); mirage/contra CT stay on 
 AWP deaths). r15 bot_ls_plan_rotate default flip (mirage 51.7 vs 39.2, contra 37.5 vs 33.6 at 120 r) is weak under half SEs -> proposed recheck.
 ## COORDINATOR: callers reruns bot_ls_plan_rotate on/off (4+ lanes/arm, clusterab.py half SEs) in parallel with r14 ZE gating; off clearly better -> 0,
 noise -> r14's behavior. Same rule for any other r15 default resting on win rates. Callers told.
+## tactics5 CT book round (coordinator ask) on brain-r from ~12:00 (12 then 8 lanes; reruns on the final brain): contra book lets T plant A 43-45% vs
+32-34% plain (A holds forward at te6/alow); new variant = holds on their site + crossfire within 450, mid stays, no posts, eco stack out. Waves:
+mirage (plain/site holds/MD x4), contra (plain/site holds x4), done ~14:30; pooled 4 lanes, half SEs; PROVEN commit only if a side passes ON THE FINAL
+BRAIN (final != brain-r: r14 ZE head + r15).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
