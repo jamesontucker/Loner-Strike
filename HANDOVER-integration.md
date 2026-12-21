@@ -151,6 +151,11 @@ with gm_botchat_humans 0. Runner S:\ls-agents\careerroles\night.ps1 (after COOPC
 ## Brain plan change (coordinator ~01:15, owner approved smarter bot callers): a callers agent builds ls-120r15 on r14 + app branch callers-120
 (Career caller experience, calling-read display). FINAL brain = r15 if it passes, else r14. The sniper agent publishes ONCE from the final brain
 (holds the release + foundation.rs pin until then). Tactics proofs must land on the final brain. Final pin later. (Sniper + tactics5 told.)
+## Linux checks cont. (~01:30): Linux cargo compile rc 0 (test profile, debuginfo off: full debuginfo OOMs the 7.7 GB VM); Linux-only halves 2/2
+(an_old_fence... + server_files_are_never_read_through_a_link_out), remote:: + gamelimits:: 43/0; whole suite 2609/5/127 ign -> 5 test/check-only
+Linux issues fixed in linuxchk-120 69ac477eb (remote read_all grouping, hostile tar name written raw, mode-resources-check vendor case, crash
+test started=now, sys test binary replaced by own run) -> merged here; 5/0 on Linux. brainfix gates on clean cs-r13.so 3eaf5ee0: c1/st/q1/
+n1/n2/p2/z1/d1 all END ALIVE, 0 crash lines. Next: Linux .deb (release thin LTO) + app checks incl. ls12 hosting.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
