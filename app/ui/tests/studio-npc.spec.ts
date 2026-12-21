@@ -26,6 +26,9 @@ test.beforeEach(async ({ page }) => {
     localStorage.setItem("ls.studio.tour", JSON.stringify({ offered: true, never: false }));
   }, roomy);
   for (const r of WRITES) await page.route(`**/api/tools/studio/${r}`, (route) => route.fulfill({ json: { ok: true, problems: [], output: "(a test)", installedAs: ID } }));
+  // (no kept work from an earlier run: its seven added nodes came back as unsaved work on the
+  // next open, and a 1024 canvas then had no empty spot left for the last one)
+  await page.route("**/api/tools/drafts/**", (route) => route.fulfill({ json: { found: false, ok: true } }));
 });
 
 test("the NPC nodes come from the palette, and Say and Choose shows its replies", async ({ page }) => {
