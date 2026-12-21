@@ -235,6 +235,11 @@ it) -> "Running <plan>." and picked. Real bugs fixed: gm_botchat heard_line skip
 lost at round start (ls_botsay.inc: put off + verified retry, gm_tactics + gm_scrim); gm_extras "ask host" on dedicated (test-only localinfo).
 FINAL PIN person gates add: cargo test local_nights_real / local_botcaller_real / local_bench_night_real -- --ignored --nocapture (README),
 each under NIGHT-lock, on the final brain + the pin's plugins. REQUIRED.
+## r14 next final candidate ls-120r14 8d9e9473 (security MEDIUM): nav_file.cpp prunes links/approaches/encounters resolving to nothing,
+links to ID 0 or missing areas = corrupt, null checks in the other nav-load loops. Found: a nav with one area ID 900000 crashed brain-n (null
+links; stock loader, likely r13 too - r13c run queued). brain-n gates: fuzz/ride/lsp/crafted navs alive 0 dumps; dustwood r14 no round end in
+window (more stuck) + zp5ab 1/0/1 vs 0/0/0 -> longer same-session A/B required before "noise"; holdtest 0/6 in 3 of 6 runs -> cause owed.
+Build waited for a slot 07:13 (callers15 held 2 slots for sims) -> asked callers15 to free one. Full-suite shards (5) running since 07:03.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
