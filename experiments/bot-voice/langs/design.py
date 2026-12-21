@@ -42,6 +42,7 @@ def chunked(kind, call, n):
     for the rest of the run)"""
     out, sr, a = [], None, 0
     while a < n:
+        yield_check()
         b = min(n, a + CHUNK[kind]); failed = False
         try:
             w, sr = call(a, b)
@@ -142,7 +143,12 @@ def designs():
                     for k in range(3):
                         texts.append(C['langs'][v['code']]['ref']); langs.append(v['model']); ins.append(instruct(v, rnd)); who.append((n, k))
                 torch.manual_seed(4100 + rnd * 97 + i); t0 = time.time()
-                w, sr = chunked('design', lambda a, b: vd.generate_voice_design(text=texts[a:b], language=langs[a:b], instruct=ins[a:b], max_new_tokens=320), len(texts))
+                try:
+                    w, sr = chunked('design', lambda a, b: vd.generate_voice_design(text=texts[a:b], language=langs[a:b], instruct=ins[a:b], max_new_tokens=320), len(texts))
+                except YieldNow:
+                    if prev:
+                        finish(*prev)
+                    return 'stop'
                 log('round', rnd, 'batch', i // BATCH, 'of', (len(need) + BATCH - 1) // BATCH, len(texts), 'takes in %.1f s' % (time.time() - t0))
                 futs = []
                 for (n, k), x in zip(who, w):
@@ -217,7 +223,12 @@ def bakes():
                     for k in range(3):
                         texts.append(C['langs'][v['code']]['bake']); langs.append(v['model']); prompts.append(it); who.append((n, k))
                 torch.manual_seed(700 + rnd * 31 + i); t0 = time.time()
-                w, sr = chunked('bake', lambda a, b: base.generate_voice_clone(text=texts[a:b], language=langs[a:b], voice_clone_prompt=prompts[a:b], max_new_tokens=280), len(texts))
+                try:
+                    w, sr = chunked('bake', lambda a, b: base.generate_voice_clone(text=texts[a:b], language=langs[a:b], voice_clone_prompt=prompts[a:b], max_new_tokens=280), len(texts))
+                except YieldNow:
+                    if prev:
+                        done |= finish(*prev)
+                    return 'stop'
                 log('bake round', rnd, 'batch', i // BATCH, 'of', (len(left) + BATCH - 1) // BATCH, len(texts), 'takes in %.1f s' % (time.time() - t0))
                 futs = []
                 for (n, k), x in zip(who, w):

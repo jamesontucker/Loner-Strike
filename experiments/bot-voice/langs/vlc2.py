@@ -82,8 +82,10 @@ def wait_clear(deadline_min=90):
             return True
         # (YIELD_EXIT: the chain runs this step again once it's clear. Waiting here would keep the step's model on the
         # card, and the integration agent's voice gate measures latency on an idle card)
+        # (the lock stays this job's until its process has left the card: the step's finally drops it, and so does the
+        # chain once the step's process is gone)
         if why and os.environ.get('YIELD_EXIT'):
-            log('yielding:', why); drop_lock(); return False
+            log('yielding:', why); return False
         if time.time() - t0 > deadline_min * 60:
             log('giving up waiting:', why); return False
         log('waiting:', why); drop_lock(); time.sleep(30)
@@ -94,6 +96,15 @@ def gpu_wanted():
         return os.path.exists('F:/gpu-want') and ME not in open('F:/gpu-want', encoding='utf-8', errors='replace').read()
     except OSError:
         return True
+
+class YieldNow(Exception):
+    """raised between a step's model calls when someone else needs the card (YIELD_EXIT)"""
+
+def yield_check():
+    """YIELD_EXIT: raise YieldNow when the owner's game or someone else's F:/gpu-want shows up (between model calls:
+    the card is free within a chunk's time, ~30 s, not a whole batch's)"""
+    if os.environ.get('YIELD_EXIT') and (gpu_wanted() or game()):
+        log('yielding mid-batch:', 'the game is running' if game() else 'gpu-want'); raise YieldNow()
 
 def stop_asked():
     return os.path.exists(W + '/STOP')
