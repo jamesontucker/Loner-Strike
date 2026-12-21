@@ -78,7 +78,7 @@ pub const REGIONS: &[Region] = &[
         countries: &["br", "ar", "cl"],
         bias: -1,
         open: &[("Tormenta", "TRM", 55), ("Os Brabos", "OSB", 58), ("Guerreiros", "GRR", 60), ("Los Lobos", "LBS", 64), ("Relâmpago", "RLP", 67), ("Caçadores", "CCD", 70), ("Bala Perdida", "BP", 74)],
-        top: &[("wf3", "Feito no Rio", "FnR", "br", "rush"), ("wsa2", "g4x", "g4x", "br", "plain"), ("wsa3", "Los Tranquilos", "LT", "ar", "slow"), ("wsa4", "Eternity", "eTy", "ar", "awp")],
+        top: &[("wf3", "Feito no Rio", "FnR", "br", "rush"), ("wsa2", "g4x", "g4x", "br", "plain"), ("wsa3", "Los Tranquilos", "LT", "ar", "slow"), ("wsa4", "Curious Aim", "CA", "ar", "awp")],
         handles: &["Tatu", "Pedro", "Leco", "Biel", "Duda", "Lalo", "Memo", "Pipo", "Tito", "Bruxo", "Toro", "Zeca", "Beto", "Mono", "Chino", "Cuervo", "Rayo", "Pancho", "Nene", "Facu"],
     },
     Region {
@@ -98,7 +98,7 @@ pub const REGIONS: &[Region] = &[
         countries: &["pl", "ru", "ua"],
         bias: 2,
         open: &[("Arsenal", "ARS", 55), ("Delirium", "DLR", 57), ("Legion", "LGN", 60), ("Zenith", "ZNT", 63), ("Dynamo", "DNM", 66), ("Kometa", "KMT", 70), ("Red Star", "RS", 77)],
-        top: &[("wf6", "Vortex.pro", "Vx", "ru", "rush"), ("wee2", "Hexagram", "Hx", "pl", "fakes"), ("wee3", "Backward Gaming", "BWD", "ru", "slow"), ("wee4", "h3k", "h3k", "ru", "awp")],
+        top: &[("wf6", "Vortex.pro", "Vx", "ru", "rush"), ("wee2", "Hexagram", "Hx", "pl", "fakes"), ("wee3", "freeZe", "frZ", "ru", "slow"), ("wee4", "h3k", "h3k", "ru", "awp")],
         handles: &["Kuba", "Bartek", "Maciek", "Wojtek", "Sasha", "Dima", "Vova", "Kolya", "Zhenya", "Taras", "Bogdan", "Lyosha", "Grisha", "Roma", "Lev", "Tolik", "Fedya", "Yarik", "Igor", "Artem"],
     },
     Region {
@@ -108,7 +108,7 @@ pub const REGIONS: &[Region] = &[
         countries: &["kr", "cn", "jp"],
         bias: 1,
         open: &[("Phantom", "PTM", 56), ("Storm", "STM", 59), ("Red Dragon", "RD", 62), ("Ronin", "RNN", 65), ("Eclipse", "ECL", 68), ("Thunder", "THD", 71), ("Black Tiger", "BT", 77)],
-        top: &[("wf5", "WeMade WOLF", "WOLF", "kr", "fakes"), ("was2", "Prototype_kr", "pkr", "kr", "slow"), ("was3", "wNw", "wNw", "cn", "rush"), ("was4", "Taloo", "TL", "cn", "awp")],
+        top: &[("wf5", "WeMade WOLF", "WOLF", "kr", "fakes"), ("was2", "Prototype_kr", "pkr", "kr", "slow"), ("was3", "wNw", "wNw", "cn", "rush"), ("was4", "Packer Gaming", "PG", "cn", "awp")],
         handles: &["Jun", "Hyuk", "Jae", "Sung", "Hwan", "Wei", "Chen", "Feng", "Hao", "Kenji", "Ryo", "Kaito", "Daichi", "Sora", "Yuki", "Seojin", "Jian", "Haru", "Gen", "Minho"],
     },
     Region {
@@ -128,7 +128,7 @@ pub const REGIONS: &[Region] = &[
         countries: &["au", "nz"],
         bias: -1,
         open: &[("Outback", "OB", 54), ("Southern Lights", "SL", 57), ("Riptide", "RPT", 60), ("Kiwi Strike", "KS", 62), ("Bushfire", "BF", 65), ("Redback", "RB", 69), ("Taipan", "TPN", 73)],
-        top: &[("woc1", "Drop Bears", "DB", "au", "rush"), ("woc2", "Kiwi Flick", "KF", "nz", "awp"), ("woc3", "Team Antibody", "AB", "au", "slow"), ("woc4", "Mindbreak", "MB", "au", "fakes")],
+        top: &[("woc1", "Drop Bears", "DB", "au", "rush"), ("woc2", "Kiwi Flick", "KF", "nz", "awp"), ("woc3", "Sequel Gaming", "SQL", "au", "slow"), ("woc4", "junction zer0", "jz0", "au", "fakes")],
         handles: &["Bazza", "Davo", "Jacko", "Fergo", "Shane", "Kenzie", "Lachie", "Tama", "Wiremu", "Hemi", "Nikau", "Fozz", "Scotty", "Mitch", "Hamish", "Riley", "Rhys", "Coops", "Benno", "Tuck"],
     },
 ];

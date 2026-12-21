@@ -99,6 +99,26 @@ test("a parody clan's five: Pirates in Pyjamas in Scouting", async ({ page }) =>
   await shot(page, "pip-five");
 });
 
+test("a parody clan's five: Packer Gaming in Scouting", async ({ page }) => {
+  const v = fixture("worlds-veto");
+  // (Packer Gaming, Asia's best, made as regions.rs top_clans makes it: tonight's LAN game against them)
+  const pip = v.career.others.find((o: V) => o.id === "wf1");
+  v.career.others.push({ ...structuredClone(pip), id: "was4", name: "Packer Gaming", tag: "PG", region: "cn", logo: { sh: 3, pat: 0, sym: 22, c1: "#c2452d", c2: "#8f3020", c3: "#e3b02b" } });
+  const five = ["BBQ", "Qu3enZ", "bassulki", "Kozy", "foreva"];
+  v.career.players.filter((p: V) => p.clan === "wf1").forEach((p: V, i: number) => v.career.players.push({ ...structuredClone(p), id: `was4p${i + 1}`, clan: "was4", name: five[i], region: "cn" }));
+  for (const n of v.career.nights) if (n.kind !== "lan") n.state = "done";
+  const lan = v.career.nights.find((n: V) => n.state !== "done" && n.kind === "lan");
+  if (lan) lan.vs = "was4";
+  else v.career.nights.push({ ...structuredClone(v.career.nights[0]), id: "lan_x", kind: "lan", vs: "was4", state: "next" });
+  v.next = null;
+  await open(page, { section: "career", handle: career(v).handle });
+  await careerNav(page, "Scouting").click();
+  const people = page.getByRole("navigation", { name: "People to scout" });
+  for (const h of five) await expect(people).toContainText(h);
+  await expect(people.locator(".sc-pers").filter({ hasText: "Qu3enZ" })).toContainText("AWPer");
+  await shot(page, "packer-five");
+});
+
 test("the Clan tab's crest editor: the new pieces after the old, letters last", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.career.tab", "clan"));
   await open(page, { section: "career", handle: career(fixture("league")).handle });
