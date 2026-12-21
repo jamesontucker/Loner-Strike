@@ -428,7 +428,7 @@ pub(crate) fn clean_public_address(text: &str) -> Result<Option<String>, String>
 }
 
 /// The host part of a public address (without any :port).
-fn public_host(a: &str) -> &str {
+pub(crate) fn public_host(a: &str) -> &str {
     a.split_once(':').map_or(a, |(h, _)| h)
 }
 

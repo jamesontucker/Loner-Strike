@@ -101,3 +101,4 @@
 .ovround .ovseg-small { flex: 0 0 auto; }
 .ovround .ovseg-small button { flex: none; padding: 4px 10px; }
 .ovwin .ovround .ovseg-small button { padding: 7px 12px; }
+.ovwin-on { padding: 6px 14px 0; margin: 0; }
