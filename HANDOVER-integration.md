@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Brain r14 (owner approved, coordinator): ls-120r14 = r13 + the 9 ls-120fun sniper commits, built by a new agent (clean Windows build, sniper
+before/after sims, the r13 regression gates). Final review pin's brain = r14 once green; the Linux agent builds a clean cs-r14.so. r13's gates (for
+that agent): brainfix's own (crafted nav BR-1, crafted .lsp BR-3, ls_ride stoptest, fuzz c1/z1, dustwood, quick classic) + integration's (gord13
+regzez on zz-upd old/new; zp5ab x3 = 6 windows per brain on zm_ice_attack3; Practice sfrun all drills with the fixed bot-count harness; SUGDEAD;
+nights person16/personh/personcc; the voice gate; clean build + .text compare; Linux glibc_test).
 ## Voice gate rule (coordinator): NOLOCK (r23vg couldn't get F:\gpu-lock in 120 min) = r64's voice gate RED / not run, never a pass or a skip -
 report it, take the lock and run the gate properly before r64 or the final pin counts as green. Handshake with the voice remake job: r23vg writes
 F:\gpu-want before taking the (file) lock, deletes it after release.
