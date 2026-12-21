@@ -44,12 +44,12 @@ test("Timeline tab: headers are their lanes' height and aligned; values beside t
     expect((await head.locator("input").boundingBox())!.width).toBeGreaterThan(40);
   }
   // the value range of the number track: in its header, not in the lane (where keys go)
-  const brrr = heads.nth(1).locator(".st-tl-brrr");
+  const ax = heads.nth(1).locator(".st-tl-ax");
   // (the lane's top and bottom: the keys' range with a little room)
-  await expect(brrr).toHaveCount(2);
-  await expect(brrr.first()).toHaveText(/^\d+$/);
+  await expect(ax).toHaveCount(2);
+  await expect(ax.first()).toHaveText(/^\d+$/);
   const laneBox = (await page.locator("svg.st-tl-lane").nth(1).boundingBox())!;
-  for (const el of await brrr.all()) {
+  for (const el of await ax.all()) {
     const b = (await el.boundingBox())!;
     expect(b.x + b.width, "the value labels end before the lane").toBeLessThanOrEqual(laneBox.x);
   }

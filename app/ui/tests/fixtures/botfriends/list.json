@@ -5,7 +5,7 @@
       "card": {
         "format": "lsplayer",
         "version": 1,
-        "name": "Nap",
+        "name": "Sable",
         "country": "se",
         "age": 22,
         "pos": "lurk",
@@ -165,7 +165,7 @@
     "when": 1765280000,
     "players": [
       {
-        "name": "Nap",
+        "name": "Sable",
         "arch": "joker",
         "traits": "humor=dry temper=chill style=lurker aim=66 reflexes=62 aggression=40 teamwork=70",
         "kills": 12,
