@@ -61,7 +61,7 @@ pub const BRAIN_CVARS: &[(&str, &str)] = &[
     ("ls_creature_budget", "Creature think budget (40)."),
     ("bot_ls_caller_read", "0/1 (1). The caller's game sense: his skill, calling experience (Career's callxp, ls_bot caller) and teamwork decide how well he reads the other side (stacks, hits, pace) and how much he acts on it; his personality is his calling style (aggressive, careful, creative). 0: the round's call as in r14."),
     ("bot_ls_chem", "0/1 (1). Chemistry (Career's chem, ls_bot chem): a new face misses a trade or hesitates on a mid-round call a little more often; mates who know each other swing a trade and go from a meeting a little sooner and cover each other's angles a little better. Neutral when the app sends none."),
-    ("bot_ls_plan_rotate", "0/1 (0). A CT plan's own rotation on info (two Ts seen at a site, or enough heard): everyone but one on each other site goes there. Off by default: on mirage and contra it cost the CTs rounds (fakes pulled the setup off its sites); off, the brain's own read of a hit still sends the free CTs."),
+    ("bot_ls_plan_rotate", "0/1 (1). A CT plan's own rotation on info (two Ts seen at a site, or enough heard): everyone but one on each other site goes there; each CT's site is the one its spot is nearest. Off is no better on mirage and contra once rounds are clustered by half."),
     ("bot_ls_plan_fallback", "0/1 (1). The CTs on a hit site, two or more down, fall back toward the help before retaking."),
     ("bot_ls_plan_cthold", "0/1 (1). CTs keep their plan's setup with two or more left (else, like Ts, it drops at half down)."),
     ("bot_ls_plan_ctposts", "0/1 (1). After a plant the CTs meet at the plan's posts on that site and retake together."),
