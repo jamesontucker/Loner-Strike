@@ -311,16 +311,16 @@ careerNew.waiting = 1;
   const when = (week: number) => ({ year: 2004, season: "spring", week });
   const v = career;
   v.more.site.forum = [
-    { id: `rumor${W5 - 2}`, title: "more.forum.rumor.0.title", args: { name: "Celery", them: "Night Shift" }, posts: [{ who: "*", key: "more.forum.rumor.0", args: { name: "Celery", them: "Night Shift" }, when: when(3) }] },
-    { id: `claim${W5}`, title: "more.forum.claim.0.title", args: { tag: "bH", name: "Nap" }, posts: [{ who: "escape", key: "more.forum.claim.0", args: { tag: "bH", name: "Nap" }, when: when(5) }, { who: "nap", key: "more.forum.claim.1", args: { tag: "bH", name: "Nap" }, when: when(5) }, { who: "admin", key: "more.forum.verdict.notProven", args: { name: "Nap" }, when: when(5) }] },
+    { id: `rumor${W5 - 2}`, title: "more.forum.rumor.0.title", args: { name: "Mara", them: "Rampage Gaming" }, posts: [{ who: "*", key: "more.forum.rumor.0", args: { name: "Mara", them: "Rampage Gaming" }, when: when(3) }] },
+    { id: `claim${W5}`, title: "more.forum.claim.0.title", args: { tag: "aSc", name: "Sable" }, posts: [{ who: "escape", key: "more.forum.claim.0", args: { tag: "aSc", name: "Sable" }, when: when(5) }, { who: "nap", key: "more.forum.claim.1", args: { tag: "aSc", name: "Sable" }, when: when(5) }, { who: "admin", key: "more.forum.verdict.notProven", args: { name: "Sable" }, when: when(5) }] },
   ];
-  v.more.site.news.push({ key: "more.news.claim", args: { tag: "bH", name: "Nap", by: "Ctrl Alt Defeat" }, when: when(5) }, { key: "more.news.derby", args: { a: "Basement Heroes", b: "Night Shift", us: 11, them: 13, map: "de_nuke" }, when: when(5) });
+  v.more.site.news.push({ key: "more.news.claim", args: { tag: "aSc", name: "Sable", by: "Kinetic" }, when: when(5) }, { key: "more.news.derby", args: { a: "Ascension", b: "Rampage Gaming", us: 11, them: 13, map: "de_nuke" }, when: when(5) });
   const r = v.more.rivalry.rivals as { clan: string }[];
   const set = (id: string, o: object) => {
     const x = r.find((y) => y.clan === id);
     if (x) Object.assign(x, o);
   };
-  set("ns", { heat: 84, active: true, label: "grudge", w: 1, l: 3, streak: -2, why: ["more.rivalry.why.assigned", "more.rivalry.why.closeLoss", "more.rivalry.why.claim"], moments: [{ key: "more.rivalry.moment.won", args: { us: 13, them: 11, map: "de_dust2", best: "Leek" }, year: 2003, season: "fall", week: 3 }] });
+  set("ns", { heat: 84, active: true, label: "grudge", w: 1, l: 3, streak: -2, why: ["more.rivalry.why.assigned", "more.rivalry.why.closeLoss", "more.rivalry.why.claim"], moments: [{ key: "more.rivalry.moment.won", args: { us: 13, them: 11, map: "de_dust2", best: "Vex" }, year: 2003, season: "fall", week: 3 }] });
   set("cad", { heat: 45, active: true, label: "derby" });
 }
 careerNew.more = structuredClone(career.more);
@@ -332,13 +332,13 @@ const careerList = (() => {
   const l = fixture("list");
   // the half-season career first (week 5), then the same clan's brand-new career (week 1: the
   // first-week guide shows there)
-  return { careers: [{ ...l.careers[0], id: career.career.id, week: career.career.week, name: "Basement Heroes" }, { ...l.careers[0], name: "Basement Heroes (new)" }] };
+  return { careers: [{ ...l.careers[0], id: career.career.id, week: career.career.week, name: "Ascension" }, { ...l.careers[0], name: "Ascension (new)" }] };
 })();
 /** the host's co-op panel: co-op on, Kev joined and in the five (career-coop.spec's fake host) */
 const coopHost = {
   on: true, host: "You",
   settings: { wait: 3, pings: false, balance: true, binding: false, spectators: false, port: 27015, game_address: "" },
-  friends: [{ id: "m1", name: "Kev", steam: true, player: { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady" }, seen: Math.floor(Date.now() / 1000) - 10, online: true, officer: false, version: "2.0.0", added: "2026-12-10 20:00", ready: null, measured: null }],
+  friends: [{ id: "m1", name: "Kev", steam: true, player: { id: "coop-m1", name: "Kev", game_name: "[aSc]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady" }, seen: Math.floor(Date.now() / 1000) - 10, online: true, officer: false, version: "2.0.0", added: "2026-12-10 20:00", ready: null, measured: null }],
   invites: [], max_friends: 4, people: 2, cap: 10,
   reach: { addresses: ["203.0.113.40"], port: 27030 },
   ready: null, server: null,
@@ -391,7 +391,7 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
       return {
         ok: true, game: true, on: true, you: "STEAM_0:1:42",
         bots: [
-          { bot: "Nap", nickname: "clutch god", numbers: { feeling: 24, days: 4, killed_you: 3, you_killed: 7, last_seen: now - 86400, text: "" }, moments: [mo("clutch", "de_inferno", 3, true, 3), mo("kept", "de_dust2", 1, true, 1)] },
+          { bot: "Sable", nickname: "clutch god", numbers: { feeling: 24, days: 4, killed_you: 3, you_killed: 7, last_seen: now - 86400, text: "" }, moments: [mo("clutch", "de_inferno", 3, true, 3), mo("kept", "de_dust2", 1, true, 1)] },
           { bot: "Mira", nickname: "", numbers: { feeling: -12, days: 2, killed_you: 5, you_killed: 1, last_seen: now - 2 * 86400, text: "" }, moments: [mo("broke", "de_aztec", 2, false, 1)] },
         ],
         servers: SERVERS.filter((x) => !x.shared).map((x) => ({ id: x.id, name: x.name, remote: !!x.host, on: true })),

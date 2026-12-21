@@ -1,7 +1,7 @@
 //! Pace (CAREER-PLAN.md 9.4b): your own pace, or Real time, picked when a career starts.
 //!
 //! On Real time the match nights are on the real clock: your two nights a week at a local time
-//! (default the era's Sunday and Wednesday, 7:30 pm). Each match night (World Finals games too)
+//! (default the era's Sunday and Wednesday, 7:30 pm). Each match night (World Cyber Gathering games too)
 //! takes the next free slot in order, so an in-world week goes by every half real week.
 //!
 //! - A night opens 15 minutes before its time and has to be started by 15 minutes after
@@ -165,7 +165,7 @@ pub fn to_own(c: &mut Career) -> Result<(), String> {
     Ok(())
 }
 
-/// A night that's on the clock (match nights and World Finals games)
+/// A night that's on the clock (match nights and World Cyber Gathering games)
 pub fn scheduled_kind(n: &Night) -> bool {
     n.kind == "match" || n.kind == "lan" || n.kind == super::cups::KIND
 }

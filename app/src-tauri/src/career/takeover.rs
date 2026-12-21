@@ -1,13 +1,13 @@
-//! Taking over a clan (CAREER-PLAN.md 9.6, mockup v5 takeOver): instead of Basement Heroes or a
-//! clan of your own, you become the captain of any clan in the Dial Tone League, or in another
+//! Taking over a clan (CAREER-PLAN.md 9.6, mockup v5 takeOver): instead of Ascension or a
+//! clan of your own, you become the captain of any clan in the CXL Open, or in another
 //! region's Open (New career's region picker, regions.rs region_world: its seven written clans; the
-//! one you take is replaced by the region's newcomer, Basement Heroes staying in North America).
+//! one you take is replaced by the region's newcomer, Ascension staying in North America).
 //!
 //! - **The pick**: the league's eight clans by strength, each with what taking it over means
 //!   (the top team: win the league; the bottom: don't finish last; the one above it: the regional
 //!   underdog, surprise somebody; the rest: make the playoffs), its two best players and its style.
 //! - **The clan**: its five become yours; you take a starting spot and its weakest starter sits on
-//!   the bench. Basement Heroes takes its place in the league as one more clan. Your rival is the
+//!   the bench. Ascension takes its place in the league as one more clan. Your rival is the
 //!   strongest of the rest. Its players don't know you yet: the star is wary (-1), the rest neutral.
 //! - **Expectations** each season, by where the clan stands among the league on paper at the start:
 //!   met, the clan's morale goes up and they remember it; missed, it goes down (a top team that
@@ -37,7 +37,7 @@ pub fn goal_for(i: usize, n: usize) -> &'static str {
 }
 
 /// The clans you could take over in a fresh world (the league's eight, the strongest first; in
-/// another region its Open's seven: Basement Heroes are North America's, regions.rs)
+/// another region its Open's seven: Ascension are North America's, regions.rs)
 pub fn options(fresh: &Career) -> Vec<Value> {
     let na = super::regions::home(fresh) == "na";
     let mut ids: Vec<String> = if na { vec![fresh.clan.id.clone()] } else { vec![] };
@@ -62,13 +62,13 @@ pub fn options(fresh: &Career) -> Vec<Value> {
         .collect()
 }
 
-/// A fresh career taken over: `clan` becomes yours (Basement Heroes, when it's them, is the
+/// A fresh career taken over: `clan` becomes yours (Ascension, when it's them, is the
 /// pre-made start as it is)
 pub fn take_over(c: &mut Career, clan: &str, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
     if clan == c.clan.id {
         return Ok(());
     }
-    // (your region's Open: the Dial Tone League's, or another region's, regions.rs)
+    // (your region's Open: the CXL's, or another region's, regions.rs)
     let known = super::regions::open_known(c);
     let target = c.others.iter().find(|o| o.id == clan && known.iter().any(|k| k == clan)).cloned().ok_or_else(|| crate::i18n::Msg::new("career.noSuchClan", "That clan isn't in the league.").en())?;
     let na = super::regions::home(c) == "na";
@@ -77,12 +77,12 @@ pub fn take_over(c: &mut Career, clan: &str, map_for: &dyn Fn(&str) -> String) -
     if na {
         c.others.push(old.clone());
     } else {
-        // (another region: Basement Heroes go home with their people)
+        // (another region: Ascension go home with their people)
         c.players.retain(|p| p.clan != old.id);
     }
     c.name = target.name.clone();
     c.clan = target.clone();
-    // the clan in the eighth place: Basement Heroes, or another region's newcomer
+    // the clan in the eighth place: Ascension, or another region's newcomer
     let filler = if na { old.id.clone() } else { super::regions::newcomer(c) };
     // you take a starting spot: their weakest starter sits
     let weakest = c.players.iter().filter(|p| p.clan == clan && !p.bench).min_by_key(|p| (p.stats.aim as u32 * 2 + p.stats.reflexes as u32, p.id.clone())).map(|p| p.id.clone());
@@ -98,10 +98,10 @@ pub fn take_over(c: &mut Career, clan: &str, map_for: &dyn Fn(&str) -> String) -
         p.morale = 0;
         p.memories.clear();
     }
-    // a fresh calendar: the preseason scrim, then the season with Basement Heroes (or the newcomer) in their place
+    // a fresh calendar: the preseason scrim, then the season with Ascension (or the newcomer) in their place
     let others: Vec<String> = known.iter().cloned().filter(|id| id != clan).chain([filler.clone()]).collect();
     let rival = others.iter().max_by(|a, b| strength(c, a).total_cmp(&strength(c, b))).cloned().unwrap_or_default();
-    // (a short season: five of them, the rival and Basement Heroes among them, length.rs)
+    // (a short season: five of them, the rival and Ascension among them, length.rs)
     let others = super::ladder::fit(others, super::length::division_size(c) - 1, &[rival.as_str(), filler.as_str()]);
     super::calendar::fresh(c);
     let scrim = &world::NIGHTS[0];
@@ -229,13 +229,13 @@ mod tests {
         let mut c = fresh();
         take_over(&mut c, "ns", &|m| m.to_string()).unwrap();
         assert_eq!(c.clan.id, "ns");
-        assert_eq!(c.name, "Night Shift");
+        assert_eq!(c.name, "Rampage Gaming");
         assert!(c.others.iter().any(|o| o.id == "bh"));
         assert!(!c.others.iter().any(|o| o.id == "ns"));
         // four of theirs start with you, one sits
         assert_eq!(c.players.iter().filter(|p| p.clan == "ns" && !p.bench).count(), 4);
         assert_eq!(c.players.iter().filter(|p| p.clan == "ns" && p.bench).count(), 1);
-        // the league: you and seven, Basement Heroes among them, no night against yourself
+        // the league: you and seven, Ascension among them, no night against yourself
         let s = c.league.as_ref().unwrap();
         assert_eq!(s.clans.len(), 8);
         assert!(s.clans.contains(&"bh".to_string()));
@@ -316,7 +316,7 @@ mod tests {
         assert!(o.iter().all(|x| x["stars"].as_array().unwrap().len() == 2));
         // North America's is the pre-made world's, unchanged
         assert_eq!(options(&fresh_in("na")).len(), 8);
-        // take over the Night Bus League's weakest
+        // take over the EuroLeague Open's weakest
         let mut c = fresh_in("eu");
         let pick = o[6]["id"].as_str().unwrap().to_string();
         take_over(&mut c, &pick, &|m| m.to_string()).unwrap();
@@ -324,7 +324,7 @@ mod tests {
         assert_eq!(super::super::regions::home(&c), "eu");
         assert!(!c.others.iter().any(|x| x.id == "bh") && !c.players.iter().any(|p| p.clan == "bh"), "Basement Heroes stay in North America");
         let s = c.league.as_ref().unwrap();
-        assert_eq!((s.name.as_str(), s.clans.len()), ("Night Bus League", 8));
+        assert_eq!((s.name.as_str(), s.clans.len()), ("EuroLeague Open", 8));
         assert!(s.clans.contains(&"euo8".to_string()), "the newcomer in the eighth place: {:?}", s.clans);
         assert!(s.clans.iter().all(|id| *id == c.clan.id || id.starts_with("euo")));
         assert_eq!(c.players.iter().filter(|p| p.clan == pick && !p.bench).count(), 4);

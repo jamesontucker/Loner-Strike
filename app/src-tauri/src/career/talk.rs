@@ -332,10 +332,10 @@ mod tests {
     #[test]
     fn the_prompt_knows_who_and_what_they_remember() {
         let c = super::super::new_career("c-talk", "cstrike", 1);
-        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()], false).unwrap();
-        assert_eq!((r.bot.as_str(), r.relation.as_str()), ("Celery", "clanmate"));
+        let r = request(&c, "celery", "how's the kid?", &["<Vex> gg".into()], &["You paused the match when the kid woke up".into()], false).unwrap();
+        assert_eq!((r.bot.as_str(), r.relation.as_str()), ("Mara", "clanmate"));
         assert!(r.events.iter().any(|e| e.contains("paused")) && r.events.iter().any(|e| e.contains("likes you")));
-        assert_eq!(r.history, ["<Leek> gg"]);
+        assert_eq!(r.history, ["<Vex> gg"]);
         assert!(request(&c, "nobody", "hi", &[], &[], false).is_none());
         // whose clan it is: you run it; a teammate is only in it, a recruit trying out isn't an old rival
         assert!(r.traits.starts_with(&format!("a player in {}, which you run; not its leader;", c.clan.name)), "{}", r.traits);
@@ -402,7 +402,7 @@ mod tests {
         assert_eq!(r.history, ["<Kev> schön gespielt"]);
         assert!(r.events.iter().any(|e| e == "Du hast gewonnen"), "{:?}", r.events);
         let p = crate::smartchat::reply::trained_prompt(&r, 10);
-        assert!(p.contains("you>Celery: привет, как дела? ну\n") && p.contains("Kev>team: schön gespielt"), "{p}");
+        assert!(p.contains("you>Mara: привет, как дела? ну\n") && p.contains("Kev>team: schön gespielt"), "{p}");
         assert_eq!(request(&c, "celery", &"я".repeat(300), &[], &[], false).unwrap().message.chars().count(), 160);
         // the reply's language is the line's: Russian here, told to the trained model's card
         assert_eq!(r.lang, "ru");
@@ -412,7 +412,7 @@ mod tests {
         assert_eq!(gg.lang, "");
         assert_eq!(gg.with_lang("de").lang, "de");
         // a game's request (the plugin's JSON) keeps its language too, and names the bot's
-        let game: crate::smartchat::reply::ReplyReq = serde_json::from_value(json!({"bot": "Nap", "message": "schön\u{7}", "history": ["<a> привет"], "lang": "ua"})).unwrap();
+        let game: crate::smartchat::reply::ReplyReq = serde_json::from_value(json!({"bot": "Sable", "message": "schön\u{7}", "history": ["<a> привет"], "lang": "ua"})).unwrap();
         let game = game.tidy();
         assert_eq!((game.message.as_str(), game.history.len(), game.lang.as_str()), ("schön", 1, "uk"));
         assert_eq!(game.history[0], "<a> привет");
@@ -424,14 +424,14 @@ mod tests {
     fn the_locker_rooms_prompt_is_the_locker_room() {
         let mut c = super::super::new_career("c-talk-prompt", "cstrike", 1);
         super::super::lockermem::from_typed(&mut c, "celery", "you", "ill hold b on inferno", None, None);
-        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()], false).unwrap();
+        let r = request(&c, "celery", "how's the kid?", &["<Vex> gg".into()], &["You paused the match when the kid woke up".into()], false).unwrap();
         for fmt in [9, 10] {
             let p = crate::smartchat::reply::trained_prompt(&r, fmt);
-            assert!(p.contains(&format!("[game] the clan's IRC channel \u{b7} clan {}\n[card] Celery: ", crate::smartchat::reply::plain(&c.clan.name, 40))), "{p}");
+            assert!(p.contains(&format!("[game] the clan's IRC channel \u{b7} clan {}\n[card] Mara: ", crate::smartchat::reply::plain(&c.clan.name, 40))), "{p}");
             assert!(p.contains("\n[people] friend: you\n"), "{p}");
-            assert!(p.contains("You paused the match when the kid woke up") && p.contains("Celery likes you"), "{p}");
+            assert!(p.contains("You paused the match when the kid woke up") && p.contains("Mara likes you"), "{p}");
             assert!(p.contains("\n[memory] remembers: you promised in irc to hold b on inferno"), "{p}");
-            assert!(p.contains("\n[chat]\nLeek>team: gg\nyou>Celery: how's the kid?\nCelery>you:<|im_end|>"), "{p}");
+            assert!(p.contains("\n[chat]\nVex>team: gg\nyou>Mara: how's the kid?\nMara>you:<|im_end|>"), "{p}");
             for gone in ["dust2", "[round]", "[you]"] {
                 assert!(!p.contains(gone), "{gone}: {p}");
             }

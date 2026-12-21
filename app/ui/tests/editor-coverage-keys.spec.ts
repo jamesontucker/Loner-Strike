@@ -111,10 +111,10 @@ test("arrows and Page Up/Down nudge what's picked one grid step; Undo puts it ba
   await openEditor(page);
   const m = await testMap(page);
   await select(page, { brushes: [m.a] });
-  for (const [k, ax, d] of [["ArrowRight", 0, 16], ["ArrowLeft", 0, -16], ["ArrowUp", 1, 16], ["ArrowDown", 1, -16], ["PageUp", 2, 16], ["PageDown", 2, -16]] as const) {
-    const before = (await boundsOf(page, m.a))![0][ax];
+  for (const [k, brrr, d] of [["ArrowRight", 0, 16], ["ArrowLeft", 0, -16], ["ArrowUp", 1, 16], ["ArrowDown", 1, -16], ["PageUp", 2, 16], ["PageDown", 2, -16]] as const) {
+    const before = (await boundsOf(page, m.a))![0][brrr];
     await key(page, k);
-    await expect.poll(async () => (await boundsOf(page, m.a))![0][ax]).toBe(before + d);
+    await expect.poll(async () => (await boundsOf(page, m.a))![0][brrr]).toBe(before + d);
   }
   await key(page, "ArrowRight");
   await expect.poll(async () => (await boundsOf(page, m.a))![0][0]).toBe(16);

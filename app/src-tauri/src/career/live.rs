@@ -444,7 +444,7 @@ fn target(st: &Shared, c: &Career, ask: &Ask) -> Result<Target, Off> {
     let mid = ask.match_id.as_deref().ok_or(Off::NotOn)?;
     let l = crate::tools::health::career_live().filter(|l| l.match_id == mid).ok_or(Off::NotOn)?;
     // (a league fixture: its clans; else the clans career_live.json names, once it's there)
-    // (a league fixture, a regional cup's or the World Finals' game: regions.rs)
+    // (a league fixture, a regional cup's or the World Cyber Gathering's game: regions.rs)
     let fixture = c.league.as_ref().and_then(|s| s.running.as_ref().filter(|r| r.1 == mid)).and_then(|r| super::regions::fixture(c, r.0));
     let sides = fixture.as_ref().map(|f| fixture_sides(c, &f.a, &f.b));
     let map = fixture.as_ref().map(|f| f.map.clone()).unwrap_or_default();
@@ -964,7 +964,7 @@ async fn api_keep(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
                     n.extra.remove(super::recordings::KEEP_MARK);
                 }
             }),
-            // (a league fixture, a regional cup's or the World Finals' game: its queue entry, regions.rs)
+            // (a league fixture, a regional cup's or the World Cyber Gathering's game: its queue entry, regions.rs)
             // (its recording's name kept at the career's level too, so it outlives the season: U-015;
             // one still being played gets its name when it's in, recordings::note_kept)
             (_, Some(i)) => super::regions::fixture(&c, i).map(|f| {

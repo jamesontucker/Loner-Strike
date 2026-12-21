@@ -459,13 +459,13 @@ fn an_unanswered_question_takes_its_default_and_never_blocks() {
 
 #[test]
 fn the_first_deck_still_reads_whats_true_in_the_clan() {
-    // (Slice 4's test, on the data deck: Nap at the bottom of his morale is late; Ethan on the
+    // (Slice 4's test, on the data deck: Sable at the bottom of his morale is late; Ethan on the
     // bench wants a start; both change the next match, so both come at once)
     let mut c = new_career("c-deck", "cstrike", 1);
     c.week = 4;
     let n = Night { id: "w3".into(), kind: "match".into(), vs: "ns".into(), ..Default::default() };
     let mut o = Outcome { score: [16, 8], ..Default::default() };
-    o.teams[0] = vec![Line { id: "leek".into(), name: "Leek".into(), k: 28, d: 8, ok: 4, rounds: 24, ..Default::default() }];
+    o.teams[0] = vec![Line { id: "leek".into(), name: "Vex".into(), k: 28, d: 8, ok: 4, rounds: 24, ..Default::default() }];
     for p in c.players.iter_mut() {
         p.morale = 0;
     }
@@ -583,7 +583,7 @@ fn sitting_out_needs_a_bench() {
     c.player_mut("nap").unwrap().morale = -3;
     let n = Night { id: "w3".into(), kind: "match".into(), vs: "ns".into(), ..Default::default() };
     let mut o = Outcome { score: [16, 8], ..Default::default() };
-    o.teams[0] = vec![Line { id: "leek".into(), name: "Leek".into(), k: 28, d: 8, ok: 4, rounds: 24, ..Default::default() }];
+    o.teams[0] = vec![Line { id: "leek".into(), name: "Vex".into(), k: 28, d: 8, ok: 4, rounds: 24, ..Default::default() }];
     run(&mut c, &n, &o);
     assert!(!c.events.iter().any(|e| e.id == "late"), "{:?}", c.events.iter().map(|e| &e.id).collect::<Vec<_>>());
     c.events.clear();

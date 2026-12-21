@@ -155,9 +155,9 @@ mod tests {
         }
         // with salt on, a hot-headed loser sometimes rages
         assert!((0..40).any(|i| SALTY_LOST_HOT.contains(&gg(hot, false, Salt::On, &format!("x{i}")).as_str())));
-        let (d, w, l) = dead(warm, "[bH]Nap", Salt::Light, "s");
+        let (d, w, l) = dead(warm, "[bH]Sable", Salt::Light, "s");
         assert!(!d.is_empty() && !w.is_empty() && !l.is_empty());
-        assert!(DEAD_WON.iter().any(|x| x.replace("{n}", "[bH]Nap") == w));
+        assert!(DEAD_WON.iter().any(|x| x.replace("{n}", "[bH]Sable") == w));
         assert_eq!(clean("a|b\"c\nd"), "abcd");
         assert!(clean(&"x".repeat(200)).len() <= 120);
     }

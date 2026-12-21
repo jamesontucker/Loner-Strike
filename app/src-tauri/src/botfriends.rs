@@ -915,8 +915,8 @@ mod tests {
         assert!(add(&mut s, &card("One more", 60), "made", 5).unwrap_err().contains("32 friends"));
         // names are one friend each, whatever the case
         let mut t = Store::default();
-        add(&mut t, &card("Nap", 60), "bot", 1).unwrap();
-        assert!(add(&mut t, &card("nap", 60), "made", 1).is_err());
+        add(&mut t, &card("Sable", 60), "bot", 1).unwrap();
+        assert!(add(&mut t, &card("sable", 60), "made", 1).is_err());
         // eight invited at once; a ninth is refused, unticking makes room
         let ids: Vec<String> = s.friends.iter().map(|f| f.id.clone()).collect();
         for id in &ids[..MAX_INVITED] {
@@ -953,7 +953,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("ls-botfriends-{}", std::process::id()));
         let path = dir.join(STORE_FILE);
         let mut s = Store::default();
-        add(&mut s, &card("Nap", 60), "bot", 7).unwrap();
+        add(&mut s, &card("Sable", 60), "bot", 7).unwrap();
         s.notes.push(Note { name: "Mira".into(), reason: "tk".into(), at: 3 });
         save(&path, &s).unwrap();
         let back = load(&path);
@@ -977,14 +977,14 @@ mod tests {
         assert_eq!(st.aggression, 100);
         assert_eq!(f.card.arch, "", "an archetype gm_people can't read is dropped");
         assert_eq!(f.kind, "real");
-        add(&mut s, &card("Nap", 60), "weird", 1).unwrap();
+        add(&mut s, &card("Sable", 60), "weird", 1).unwrap();
         assert_eq!((s.friends[1].card.arch.as_str(), s.friends[1].kind.as_str()), ("joker", "made"));
     }
 
     #[test]
     fn export_is_the_card_and_import_is_a_made_friend() {
         let mut s = Store::default();
-        let id = add(&mut s, &card("Nap", 60), "bot", 1).unwrap();
+        let id = add(&mut s, &card("Sable", 60), "bot", 1).unwrap();
         s.friends[0].history = History { games: 9, last: 5, affinity: 4, kills: 30, deaths: 20 };
         let file = export(&s, &id).unwrap();
         let text = serde_json::to_string(&file).unwrap();
@@ -1012,23 +1012,23 @@ mod tests {
     #[test]
     fn invited_friends_keep_their_card_voice() {
         let mut s = Store::default();
-        let mut c = card("Nap", 60);
+        let mut c = card("Sable", 60);
         c.voice = "m0208".into();
         let a = add(&mut s, &c, "bot", 1).unwrap();
         let mut c2 = card("Mira", 70);
         c2.voice = "w6364_lite".into();
         add(&mut s, &c2, "made", 1).unwrap();
-        let mut c3 = card("Leek", 50);
+        let mut c3 = card("Vex", 50);
         c3.voice = "Not/Valid".into();
         let l = add(&mut s, &c3, "made", 1).unwrap();
         for id in [&a, &l] {
             update(&mut s, id, &Change { invited: Some(true), ..Default::default() }).unwrap();
         }
-        assert_eq!(voice_pins(&s), vec![("Nap".to_string(), "m0208".to_string())]);
+        assert_eq!(voice_pins(&s), vec![("Sable".to_string(), "m0208".to_string())]);
         let d = std::env::temp_dir().join(format!("ls-friends-voices-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         crate::botvoice::pin_all(&crate::botvoice::dir(&d), &voice_pins(&s));
-        assert_eq!(crate::botvoice::voice_of(&crate::botvoice::dir(&d), "Nap").as_deref(), Some("m0208"));
+        assert_eq!(crate::botvoice::voice_of(&crate::botvoice::dir(&d), "Sable").as_deref(), Some("m0208"));
         let _ = std::fs::remove_dir_all(&d);
     }
 
@@ -1039,8 +1039,8 @@ mod tests {
         let d = std::env::temp_dir().join(format!("ls-friends-unpin-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         let vdir = crate::botvoice::dir(&d);
-        crate::botvoice::pin_all(&vdir, &[("Nap".to_string(), "m0208".to_string())]);
-        assert_eq!(crate::botvoice::pinned(&vdir).get("Nap").map(String::as_str), Some("m0208"));
+        crate::botvoice::pin_all(&vdir, &[("Sable".to_string(), "m0208".to_string())]);
+        assert_eq!(crate::botvoice::pinned(&vdir).get("Sable").map(String::as_str), Some("m0208"));
         assert_eq!(before_play_with(&Store::default(), &d, None), None);
         assert!(crate::botvoice::pinned(&vdir).is_empty(), "the old pin is gone");
         assert!(!d.join(DATA_DIR).join(FRIENDS_INI).exists(), "no friends' files made for a game without friends");
@@ -1056,18 +1056,18 @@ mod tests {
     #[test]
     fn friends_ini_and_profiles_as_the_plugins_read_them() {
         let mut s = Store::default();
-        let a = add(&mut s, &card("Nap", 60), "bot", 1).unwrap();
+        let a = add(&mut s, &card("Sable", 60), "bot", 1).unwrap();
         let b = add(&mut s, &card("Mira", 80), "real", 1).unwrap();
-        add(&mut s, &card("Leek", 50), "made", 1).unwrap();
+        add(&mut s, &card("Vex", 50), "made", 1).unwrap();
         update(&mut s, &a, &Change { invited: Some(true), team: Some("with".into()), ..Default::default() }).unwrap();
         update(&mut s, &b, &Change { always: Some(true), ..Default::default() }).unwrap();
         let ini = friends_ini(&s);
         let lines: Vec<&str> = ini.lines().collect();
         assert!(lines[0].starts_with("; Written by Loner-Strike"));
         assert_eq!(lines[1], "[people]");
-        assert_eq!(lines[2], "Nap|joker|humor=dry temper=normal style=lurker region=se aim=60 reflexes=70 aggression=40 teamwork=70");
+        assert_eq!(lines[2], "Sable|joker|humor=dry temper=normal style=lurker region=se aim=60 reflexes=70 aggression=40 teamwork=70");
         let fr = lines.iter().position(|l| *l == "[friends]").unwrap();
-        assert_eq!(&lines[fr + 2..], ["Mira|1|random|1|real", "Nap|1|with|0|bot", "Leek|0|random|0|made"]);
+        assert_eq!(&lines[fr + 2..], ["Mira|1|random|1|real", "Sable|1|with|0|bot", "Vex|0|random|0|made"]);
         assert!(ini.ends_with("\r\n"));
         // a man or a woman chosen on the card goes on its line (gm_people: ahead of the name); automatic writes none
         assert!(!ini.contains("sex="));
@@ -1082,10 +1082,10 @@ mod tests {
         assert!(db.contains("\tDifficulty = EASY+NORMAL+HARD+EXPERT"));
         // invited only, always-bring first; skill from the card like a Career night's
         let mira = db.find("LSFriend Mira").unwrap();
-        let nap = db.find("LSFriend Nap").unwrap();
-        assert!(mira < nap && !db.contains("LSFriend Leek"));
+        let nap = db.find("LSFriend Sable").unwrap();
+        assert!(mira < nap && !db.contains("LSFriend Vex"));
         let p = player_of(&s.friends[0].card, "x", "").unwrap();
-        assert!(db.contains(&format!("LSFriend Nap\r\n\tSkill = {}\r\n\tAggression = 40\r\n\tTeamwork = 70\r\n\tWeaponPreference = ak47", night::profile_skill(&p))));
+        assert!(db.contains(&format!("LSFriend Sable\r\n\tSkill = {}\r\n\tAggression = 40\r\n\tTeamwork = 70\r\n\tWeaponPreference = ak47", night::profile_skill(&p))));
         // not stronger than a stranger with the same numbers
         let stranger = Player { stats: p.stats.clone(), ..Default::default() };
         assert_eq!(night::profile_skill(&p), night::profile_skill(&stranger));
@@ -1104,13 +1104,13 @@ mod tests {
         let secret = data.join(crate::gamesecrets::FRIENDS);
         std::fs::write(&secret, "{\"name\":\"x\",\"pw\":\"y\"}").unwrap();
         let mut s = Store::default();
-        let a = add(&mut s, &card("Nap", 60), "bot", 1).unwrap();
+        let a = add(&mut s, &card("Sable", 60), "bot", 1).unwrap();
         write_game_files(&data, &s).unwrap();
         assert!(data.join(FRIENDS_INI).is_file() && !data.join(PROFILES_FILE).exists(), "no profiles while nobody's invited");
         assert_eq!(FRIENDS_INI, "botfriends.ini");
         update(&mut s, &a, &Change { invited: Some(true), ..Default::default() }).unwrap();
         write_game_files(&data, &s).unwrap();
-        assert!(std::fs::read_to_string(data.join(PROFILES_FILE)).unwrap().contains("LSFriend Nap"));
+        assert!(std::fs::read_to_string(data.join(PROFILES_FILE)).unwrap().contains("LSFriend Sable"));
         update(&mut s, &a, &Change { invited: Some(false), ..Default::default() }).unwrap();
         write_game_files(&data, &s).unwrap();
         assert!(!data.join(PROFILES_FILE).exists());
@@ -1118,17 +1118,17 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    const LAST: &str = "map=de_dust2\nmode=classic\nwhen=1000\n[players]\n; name|archetype|traits|kills|deaths|rel|fam|bot|friend\nNap|joker|humor=dry temper=chill style=lurker aim=60 reflexes=55 aggression=40 teamwork=70|12|9|3|4|1|1\nGuy|-|style=awper aim=80 reflexes=70 aggression=30 teamwork=50|3|2|-1|1|1|0\nyou|-||20|5|0|0|0|0\n";
+    const LAST: &str = "map=de_dust2\nmode=classic\nwhen=1000\n[players]\n; name|archetype|traits|kills|deaths|rel|fam|bot|friend\nSable|joker|humor=dry temper=chill style=lurker aim=60 reflexes=55 aggression=40 teamwork=70|12|9|3|4|1|1\nGuy|-|style=awper aim=80 reflexes=70 aggression=30 teamwork=50|3|2|-1|1|1|0\nyou|-||20|5|0|0|0|0\n";
 
     #[test]
     fn the_last_game_is_read() {
         let g = parse_last_game(LAST).unwrap();
         assert_eq!((g.map.as_str(), g.mode.as_str(), g.when, g.players.len()), ("de_dust2", "classic", 1000, 3));
-        assert_eq!(g.players[0], LastPlayer { name: "Nap".into(), arch: "joker".into(), traits: "humor=dry temper=chill style=lurker aim=60 reflexes=55 aggression=40 teamwork=70".into(), kills: 12, deaths: 9, rel: 3, fam: 4, bot: true, friend: true });
+        assert_eq!(g.players[0], LastPlayer { name: "Sable".into(), arch: "joker".into(), traits: "humor=dry temper=chill style=lurker aim=60 reflexes=55 aggression=40 teamwork=70".into(), kills: 12, deaths: 9, rel: 3, fam: 4, bot: true, friend: true });
         assert_eq!((g.players[1].arch.as_str(), g.players[1].rel, g.players[2].bot), ("", -1, false));
         assert!(parse_last_game("").is_none());
         // a bot's card from it: its person and numbers
-        let c = card_from_people("Nap", "joker", &g.players[0].traits);
+        let c = card_from_people("Sable", "joker", &g.players[0].traits);
         assert_eq!((c.arch.as_str(), c.pos.as_str(), c.traits.as_str()), ("joker", "lurk", "style=lurker temper=chill humor=dry"));
         // every trait as the plugins write them: the person's first, hobbies and role dropped
         let all = card_from_people("Pip", "-", "warmth=warm ego=normal temper=tilty talk=chatty humor=goofy age=teen skill=good role=regular region=fi style=rusher hobby=wow hobby=cars aim=50 reflexes=60 aggression=70 teamwork=40");
@@ -1146,7 +1146,7 @@ mod tests {
     #[test]
     fn the_last_game_counts_into_the_history_once() {
         let mut s = Store::default();
-        add(&mut s, &card("Nap", 60), "bot", 1).unwrap();
+        add(&mut s, &card("Sable", 60), "bot", 1).unwrap();
         let mut g = parse_last_game(LAST).unwrap();
         assert!(apply_last_game(&mut s, &g));
         assert_eq!(s.friends[0].history, History { games: 1, last: 1000, affinity: 3, kills: 12, deaths: 9 });
@@ -1169,17 +1169,17 @@ mod tests {
 
     #[test]
     fn events_add_and_unfriend() {
-        let text = "add|Nap|joker|humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70|500\nnonsense\nadd||x||1\nunfriend|Mira|insult|600\nunfriend|Nobody|tk|600\n";
+        let text = "add|Sable|joker|humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70|500\nnonsense\nadd||x||1\nunfriend|Mira|insult|600\nunfriend|Nobody|tk|600\n";
         let ev = parse_events(text);
         assert_eq!(ev.len(), 3);
-        assert_eq!(ev[0], Event::Add { name: "Nap".into(), arch: "joker".into(), traits: "humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70".into(), at: 500 });
+        assert_eq!(ev[0], Event::Add { name: "Sable".into(), arch: "joker".into(), traits: "humor=dry temper=calm aim=60 reflexes=55 aggression=40 teamwork=70".into(), at: 500 });
         assert_eq!(ev[1], Event::Unfriend { name: "Mira".into(), reason: "insult".into(), at: 600 });
         let mut s = Store::default();
         add(&mut s, &card("Mira", 70), "made", 1).unwrap();
         assert!(apply_events(&mut s, &ev, 9));
-        assert_eq!(s.friends.iter().map(|f| (f.card.name.as_str(), f.kind.as_str(), f.added)).collect::<Vec<_>>(), [("Nap", "bot", 500)]);
+        assert_eq!(s.friends.iter().map(|f| (f.card.name.as_str(), f.kind.as_str(), f.added)).collect::<Vec<_>>(), [("Sable", "bot", 500)]);
         assert_eq!(s.notes, [Note { name: "Mira".into(), reason: "insult".into(), at: 600 }]);
-        // again: Nap is a friend already, Mira is gone; nothing changes
+        // again: Sable is a friend already, Mira is gone; nothing changes
         assert!(!apply_events(&mut s, &ev, 9));
         // a full list takes no more
         let mut full = Store::default();
@@ -1196,7 +1196,7 @@ mod tests {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/tests/fixtures/botfriends/list.json");
         let fixture: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
         let mut s = Store::default();
-        add(&mut s, &card("Nap", 60), "bot", 1).unwrap();
+        add(&mut s, &card("Sable", 60), "bot", 1).unwrap();
         s.notes.push(Note::default());
         let v = view(&s, parse_last_game(LAST), true);
         let keys = |v: &Value| v.as_object().map(|o| { let mut k: Vec<String> = o.keys().cloned().collect(); k.sort(); k }).unwrap_or_default();

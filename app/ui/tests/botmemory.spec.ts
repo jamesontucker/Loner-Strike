@@ -25,7 +25,7 @@ const MAPS = ["de_dust2", "de_inferno", "de_nuke", "cs_office", "de_aztec", "de_
 /** 80 bots: four known ones first (newest), then 76 others, older and older */
 function bots(): B[] {
   const list: B[] = [
-    { bot: "Nap", nickname: "clutch god", numbers: nums(25, 4, 3, 7, 0.2), moments: [m("clutch", "de_inferno", 3, true, { detail: 3, last: NOW - DAY }), m("kept", "de_dust2", 1, true, { detail: 1 }), m("tk", "de_dust2", 2, false)] },
+    { bot: "Sable", nickname: "clutch god", numbers: nums(25, 4, 3, 7, 0.2), moments: [m("clutch", "de_inferno", 3, true, { detail: 3, last: NOW - DAY }), m("kept", "de_dust2", 1, true, { detail: 1 }), m("tk", "de_dust2", 2, false)] },
     { bot: "Mira", nickname: "", numbers: nums(-15, 2, 5, 1, 0.4), moments: [m("broke", "de_aztec", 2, false, { detail: 1 }), m("rude", "cs_office", 1, false)] },
     { bot: "Bandit", nickname: "stabby", numbers: null, moments: [m("knifed", "de_nuke", 0.5, false), m("knife", "de_nuke", 5, true), m("trade", "de_inferno", 4, true)] },
     { bot: "Kettle", nickname: "", numbers: nums(35, 6, 0, 2, 0.8), moments: [] },
@@ -107,9 +107,9 @@ test("80 bots: the switch first, compact rows newest first, 20 at a time, collap
   await expect(page.locator(".bm-bots-head")).toContainText("80 bots remember something about you.");
   await expect(rows(page)).toHaveCount(20);
   await expect(page.locator(".bm-more")).toContainText("Showing 20 of 80");
-  // newest first: Nap, Mira, Kettle (last played), then Bandit by its newest moment
-  await expect(rows(page).locator(".bm-row-name b").first()).toHaveText("Nap");
-  const nap = row(page, "Nap");
+  // newest first: Sable, Mira, Kettle (last played), then Bandit by its newest moment
+  await expect(rows(page).locator(".bm-row-name b").first()).toHaveText("Sable");
+  const nap = row(page, "Sable");
   await expect(nap).toContainText('calls you "clutch god"');
   await expect(nap.locator(".bm-feel")).toHaveText("Likes you");
   await expect(nap.locator(".bm-count")).toHaveText("3 memories · 1 bad");
@@ -153,24 +153,24 @@ test("search and filters find a bot among 80", async ({ page }) => {
 test("a row opens inline: memories by kind, Forget one (asked, spinner), Forget me", async ({ page }) => {
   const f = memory();
   await openMemory(page, f, { "/api/botmemory/forget": 900, "/api/botmemory/clear": 700 });
-  const nap = row(page, "Nap");
+  const nap = row(page, "Sable");
   await nap.locator(".bm-row-head").click();
   await expect(nap.locator(".bm-row-head")).toHaveAttribute("aria-expanded", "true");
   const body = nap.locator(".bm-row-body");
   await expect(body.locator(".bm-group h4")).toHaveText(["Clutches", "Promises", "Teamkills"]);
-  await expect(body).toContainText("You clutched a 1v3 with Nap on your side on inferno");
+  await expect(body).toContainText("You clutched a 1v3 with Sable on your side on inferno");
   await expect(body).toContainText("more than once");
-  await expect(body).toContainText("You promised Nap a drop on dust2 and gave it");
-  await expect(body).toContainText("Nap likes you · 4 days together · killed you 3 times · you killed them 7 times");
+  await expect(body).toContainText("You promised Sable a drop on dust2 and gave it");
+  await expect(body).toContainText("Sable likes you · 4 days together · killed you 3 times · you killed them 7 times");
   await expect(body.locator(".bm-moment.bad")).toContainText("a bad one: fades in 6 days");
-  await expect(body.locator(".bm-card-foot")).toContainText("Nap forgets everything about you: moments, nickname and how they feel about you.");
+  await expect(body.locator(".bm-card-foot")).toContainText("Sable forgets everything about you: moments, nickname and how they feel about you.");
   await shots(page, "open");
-  const tk = body.locator(".bm-moment", { hasText: "You teamkilled Nap" });
+  const tk = body.locator(".bm-moment", { hasText: "You teamkilled Sable" });
   await tk.getByRole("button", { name: "Forget" }).click();
-  await expect(page.getByRole("alertdialog")).toContainText('Nap forgets this for good: "You teamkilled Nap on dust2". The bot\'s other memories stay.');
+  await expect(page.getByRole("alertdialog")).toContainText('Sable forgets this for good: "You teamkilled Sable on dust2". The bot\'s other memories stay.');
   await page.getByRole("alertdialog").getByRole("button", { name: "Forget it" }).click();
   await expect(tk.getByRole("button", { name: "Forgetting…" })).toBeDisabled();
-  await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botmemory/forget", { bot: "Nap", kind: "tk", first: NOW - 2 * DAY }]);
+  await expect.poll(() => f.posts.at(-1)).toEqual(["/api/botmemory/forget", { bot: "Sable", kind: "tk", first: NOW - 2 * DAY }]);
   await expect(body.locator(".bm-moment")).toHaveCount(2);
   await expect(nap.locator(".bm-count")).toHaveText("2 memories");
   // opening another row closes this one
@@ -301,7 +301,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const PEOPLE = {
   game: "cstrike",
   people: { archetypes: [{ name: "joker", weight: 10, letter: "c", style: "-", fixed: [], group: "" }], weights: [], conflicts: [] },
-  problems: [], names: ["Nap", "Gravel", "Zed"], regulars: [], newBeside: false, canRestore: false,
+  problems: [], names: ["Sable", "Gravel", "Zed"], regulars: [], newBeside: false, canRestore: false,
   catalog: { traits: [], hobbies: [], letters: [] },
 };
 
@@ -320,12 +320,12 @@ test("Bot people: a regular and a bot friend who remember you show it, opened in
   });
   await page.goto("/tools-dev.html?open=people");
   await page.getByRole("button", { name: "Regulars' names", exact: true }).click();
-  const nap = page.locator(".pp-name-row", { hasText: "Nap" });
+  const nap = page.locator(".pp-name-row", { hasText: "Sable" });
   await expect(nap.getByRole("button", { name: "Remembers you: 3 memories" })).toBeVisible();
   // (a name no bot remembers you by: nothing)
   await expect(page.locator(".pp-name-row", { hasText: "Zed" }).locator(".bm-inline")).toHaveCount(0);
   await nap.getByRole("button", { name: "Remembers you: 3 memories" }).click();
-  await expect(nap).toContainText("You clutched a 1v3 with Nap on your side on inferno");
+  await expect(nap).toContainText("You clutched a 1v3 with Sable on your side on inferno");
   await expect(nap.getByRole("button", { name: "Forget me" })).toBeVisible();
   await shots(page, "people-names");
   await page.getByRole("button", { name: "Bot friends", exact: true }).click();

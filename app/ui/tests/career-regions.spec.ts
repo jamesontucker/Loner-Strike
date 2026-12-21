@@ -1,7 +1,7 @@
 // The world in Career (views/career/league/Regions.tsx, LeagueTab.tsx, NewCareer.tsx; career/regions.rs):
 // a new clan's home country picks its region and league; the League tab's map with the regions'
 // leagues and best clans, the regional cups (yours as a bracket, the others as cards), the wild
-// card run, who flies to the World Finals, "Don't wait", the World Finals without you and the
+// card run, who flies to the World Cyber Gathering, "Don't wait", the World Cyber Gathering without you and the
 // world's history. Every request faked; the views are the Rust side's (regions_ui_fixtures).
 // LS_SHOTS=<folder>: pictures at the project's width and on a phone.
 import { expect, test, type Page } from "@playwright/test";
@@ -81,12 +81,12 @@ test("new career: the home country picks the region and its league", async ({ pa
   // the countries grouped by region, seven of them
   await expect(home.locator("optgroup")).toHaveCount(7);
   await expect(home.locator('optgroup[label="Western Europe"] option')).toHaveCount(8);
-  await expect(form.locator("[data-region-line]")).toHaveText("You start in the Dial Tone League, North America's league. Its best clans play for the World Finals.");
+  await expect(form.locator("[data-region-line]")).toHaveText("You start in the CXL – Cyberstrike Amateur League, North America's league. Its best clans play for the World Cyber Gathering.");
   await home.selectOption("fi");
-  await expect(form.locator("[data-region-line]")).toHaveText("You start in the Night Bus League, Western Europe's league. Its best clans play for the World Finals.");
+  await expect(form.locator("[data-region-line]")).toHaveText("You start in the ClanHub EuroLeague, Western Europe's league. Its best clans play for the World Cyber Gathering.");
   await shots(page, "new-country");
   await home.selectOption("kr");
-  await expect(form.locator("[data-region-line]")).toContainText("Seat 14 League, Asia's league");
+  await expect(form.locator("[data-region-line]")).toContainText("PC Bang Pro League, Asia's league");
   await form.getByLabel("Clan name").fill("Sauna Snipers");
   await form.getByLabel("Tag", { exact: true }).fill("SS");
   await page.locator(".rooms-ncr").getByRole("button", { name: "Start career" }).click();
@@ -121,16 +121,16 @@ test("new career: take over a clan in another region", async ({ page }) => {
   const picker = page.getByRole("group", { name: "The region to take over a clan in" });
   await expect(picker.getByRole("button")).toHaveCount(7);
   await expect(picker.getByRole("button", { name: "North America" })).toHaveAttribute("aria-pressed", "true");
-  // North America: the Dial Tone League with the story clan
+  // North America: the CXL Open with the story clan
   const list = page.locator(".rooms-tlist");
-  await expect(list).toContainText("Basement Heroes");
-  await expect(page.locator("[data-take-region]")).toContainText("The Dial Tone League, North America.");
+  await expect(list).toContainText("Ascension");
+  await expect(page.locator("[data-take-region]")).toContainText("The CXL, North America.");
   // Western Europe: its seven, the strongest first, what each expects
   await picker.getByRole("button", { name: "Western Europe" }).click();
-  await expect(page.locator("[data-take-region]")).toHaveText("The Night Bus League, Western Europe. Nine languages on one vent server. All of them are swearing. Pick a clan.");
+  await expect(page.locator("[data-take-region]")).toHaveText("The ClanHub EuroLeague, Western Europe. Nine languages on one vent server. All of them are swearing. Pick a clan.");
   await expect(list.getByRole("radio")).toHaveCount(7);
-  await expect(list).not.toContainText("Basement Heroes");
-  await expect(list.getByRole("radio").first()).toContainText("Last Bus Home");
+  await expect(list).not.toContainText("Ascension");
+  await expect(list.getByRole("radio").first()).toContainText("eXcellence");
   await expect(list.getByRole("radio").first()).toContainText("Top team");
   expect(asked).toContain("eu");
   const pick = list.getByRole("radio").nth(6);
@@ -153,20 +153,20 @@ test("league: your region on the map, the others' best clans, the cups on the hi
   // the map: North America is home; Western Europe's best clans, and the team to beat
   const map = page.locator(".lg-mapbox");
   await expect(map.locator(".rg-cap")).toHaveAttribute("data-region", "na");
-  await expect(map.locator(".rg-cap")).toContainText("Dial Tone League.");
+  await expect(map.locator(".rg-cap")).toContainText("CXL Open.");
   await map.getByRole("group", { name: "Regions" }).getByRole("button", { name: "Western Europe" }).click();
   const cap = map.locator(".rg-cap");
   await expect(cap).toHaveAttribute("data-region", "eu");
-  await expect(cap).toContainText("Night Bus League.");
+  await expect(cap).toContainText("ClanHub EuroLeague.");
   await expect(cap).toContainText("Team to beat:");
   await expect(cap.locator(".rg-clan")).toHaveCount(4);
-  await expect(cap).toContainText("Night Bus Cup:");
+  await expect(cap).toContainText("EuroLeague Cup:");
   // the cups: yours from Open is the Invite's four best; the path for where you stand
   const cups = page.locator("[data-regional-cups]");
   await expect(cups).toHaveAttribute("data-regional-cups", "drawn");
-  await expect(cups).toContainText("Your region's best play the Dial Tone Cup");
+  await expect(cups).toContainText("Your region's best play the CXL Cup");
   const mine = cups.locator(".rg-home");
-  await expect(mine.getByRole("heading", { name: "Dial Tone Cup" })).toBeVisible();
+  await expect(mine.getByRole("heading", { name: "CXL Cup" })).toBeVisible();
   await expect(mine.locator(".rg-clan .rg-how")).toHaveText(["Best on paper", "Best on paper", "Best on paper", "Best on paper"]);
   await expect(mine.locator(".rg-game")).toHaveCount(2);
   // six other cups; some games played, one on the hidden server now, the rest waiting in line
@@ -188,9 +188,9 @@ test("league: the wild card from Premier, your semifinal next", async ({ page })
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await league(page);
   const cups = page.locator("[data-regional-cups]");
-  await expect(cups).toContainText("Lead Premier after week 4 and you're the Night Bus Cup's wild card");
+  await expect(cups).toContainText("Lead Premier after week 4 and you're the EuroLeague Cup's wild card");
   const mine = cups.locator(".rg-home");
-  await expect(mine.getByRole("heading", { name: /Night Bus Cup/ })).toContainText("You're in");
+  await expect(mine.getByRole("heading", { name: /EuroLeague Cup/ })).toContainText("You're in");
   await expect(mine.locator(".rg-clan.you .rg-how")).toHaveText("Wild card");
   await expect(mine.locator(".rg-game.mine .rg-game-how")).toHaveText("Your night");
   await expect(mine.locator(".rg-game")).toHaveCount(2);
@@ -198,13 +198,13 @@ test("league: the wild card from Premier, your semifinal next", async ({ page })
   expect(errors).toEqual([]);
 });
 
-test("league: through to the World Finals, the draw waiting on the cups, and Don't wait", async ({ page }) => {
+test("league: through to the World Cyber Gathering, the draw waiting on the cups, and Don't wait", async ({ page }) => {
   const invited = fixture("regions-invited");
   const c = career("waiting", (path) => (path.endsWith("/regions") ? invited : undefined));
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await league(page);
   // the season's over: it can't turn yet, and why
-  await expect(page.locator(".lg-ended")).toContainText("The World Finals' field waits on the regional cups still being played.");
+  await expect(page.locator(".lg-ended")).toContainText("The World Cyber Gathering' field waits on the regional cups still being played.");
   await expect(page.locator(".lg-ended").getByRole("button", { name: "Start next season" })).toHaveCount(0);
   const field = page.locator("[data-field]");
   await expect(field).toContainText(/You're going, but the draw waits on \d+ regional cup games? still being played\./);
@@ -215,15 +215,15 @@ test("league: through to the World Finals, the draw waiting on the cups, and Don
   // settled: the eight, how each got there; the trip to decide
   await expect(page.locator("[data-field]")).toHaveAttribute("data-field", "8");
   await expect(page.locator("[data-field] .rg-clan")).toHaveCount(8);
-  await expect(page.locator("[data-field] .rg-clan.you .rg-how")).toHaveText("Dial Tone Invite champion");
-  await expect(page.locator("[data-field]")).toContainText("Dial Tone Invite runner-up");
+  await expect(page.locator("[data-field] .rg-clan.you .rg-how")).toHaveText("CXL Invite champion");
+  await expect(page.locator("[data-field]")).toContainText("CXL Invite runner-up");
   // the card says how you got in (not the old "Invite final"), what it costs, and what staying home gives away (U-016)
   const card = page.locator(".career-worlds-go");
   await expect(card).toBeVisible();
   const instead = String(invited.worlds.instead);
   expect(invited.worlds.how).toBe("champion");
   expect(instead.length).toBeGreaterThan(0);
-  await expect(card).toContainText(`You won the ${invited.worlds.top}: you're one of your region's two at the World Finals LAN. Flights and the entry cost $${invited.worlds.cost} from the fund.`);
+  await expect(card).toContainText(`You won the ${invited.worlds.top}: you're one of your region's two at the World Cyber Gathering LAN. Flights and the entry cost $${invited.worlds.cost} from the fund.`);
   await expect(card).not.toContainText("Invite final");
   await expect(card).toContainText(`Stay home and ${instead} goes in your place. That can't be undone.`);
   await card.scrollIntoViewIfNeeded();
@@ -231,7 +231,7 @@ test("league: through to the World Finals, the draw waiting on the cups, and Don
   // Stay home asks first, naming who goes; Cancel sends nothing
   await card.getByRole("button", { name: "Stay home" }).click();
   const ask = page.getByRole("alertdialog");
-  await expect(ask).toContainText(`Stay home? Your place goes to ${instead} and the World Finals start without you. You can't change this later.`);
+  await expect(ask).toContainText(`Stay home? Your place goes to ${instead} and the LAN starts without you. You can't change this later.`);
   await picture(page, "regions-stay-ask");
   await ask.getByRole("button", { name: "Cancel" }).click();
   await expect(ask).toHaveCount(0);
@@ -276,7 +276,7 @@ test("league: lost the league's final, the trip hangs on the cup; a no-show and 
   expect(errors).toEqual([]);
 });
 
-test("league: the World Finals' other games say Semifinal and Final (U-054)", async ({ page }) => {
+test("league: the World Cyber Gathering' other games say Semifinal and Final (U-054)", async ({ page }) => {
   const c = career("away");
   const games = c.view.world.lanGames as V[];
   const g = games[0];
@@ -298,7 +298,7 @@ test("league: the World Finals' other games say Semifinal and Final (U-054)", as
   expect(errors).toEqual([]);
 });
 
-test("league: the World Finals without you, and the world's history", async ({ page }) => {
+test("league: the World Cyber Gathering without you, and the world's history", async ({ page }) => {
   const c = career("away");
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await league(page);
@@ -313,7 +313,7 @@ test("league: the World Finals without you, and the world's history", async ({ p
   await expect(hist).toHaveAttribute("data-world-history", "2");
   await expect(hist.locator("li")).toHaveCount(2);
   await expect(hist.locator("li").first()).toContainText("world champions");
-  await expect(hist.locator("li").first()).toContainText("Cups: Dial Tone Cup:");
+  await expect(hist.locator("li").first()).toContainText("Cups: CXL Cup:");
   await shots(page, "away");
   expect(errors).toEqual([]);
 });

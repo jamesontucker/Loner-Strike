@@ -28,8 +28,8 @@ function career() {
   let n = Math.max(...c.messages.map((m) => m.n));
   const say = (chan: string, who: string, key: string, args: Record<string, unknown>) => c.messages.push({ n: ++n, chan, who, key, args, night: "w1" });
   // (a busy channel: the log has lines to show)
-  for (let i = 0; i < 6; i++) say("#clan", i % 2 ? "leek" : "celery", "irc.matchWon", { us: 16, them: 9 + i, vs: "Last Bullet", map: "de_dust2" });
-  const race = { name: "Leek", g: "m", division: "main" };
+  for (let i = 0; i < 6; i++) say("#clan", i % 2 ? "leek" : "celery", "irc.matchWon", { us: 16, them: 9 + i, vs: "Syndicate", map: "de_dust2" });
+  const race = { name: "Vex", g: "m", division: "main" };
   ["0", "1", "2"].forEach((i) => say("#clan", "leek", `lockerroom:ev.promotionRace.say.${i}`, race));
   c.events.push({ id: "promotionRace", who: "leek", chan: "#clan", night: "w1", args: race, answer: null });
   const i = c.events.length - 1;

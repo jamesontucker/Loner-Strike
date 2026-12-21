@@ -8,7 +8,7 @@
         "keep": 10,
         "league": {
           "division": "open",
-          "name": "Dial Tone League"
+          "name": "CXL Open"
         },
         "mb": 0.0,
         "next": [
@@ -16,13 +16,13 @@
             "at": null,
             "kind": "scrim",
             "map": "de_inferno",
-            "vs": "Sauna Rush"
+            "vs": "Hiisi"
           },
           {
             "at": null,
             "kind": "match",
             "map": "de_inferno",
-            "vs": "Last Bullet"
+            "vs": "Syndicate"
           }
         ],
         "place": 8,
@@ -42,19 +42,19 @@
         "waiting": 4,
         "warnings": []
       },
-      "clan": "Basement Heroes",
+      "clan": "Ascension",
       "consequences": "standard",
       "dead": null,
       "game": "cstrike",
       "id": "c-20430-1",
       "losses": 1,
       "moved": false,
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "nights": 2,
       "pace": "own",
       "played": 1796873749,
       "season": "spring",
-      "tag": "bH",
+      "tag": "aSc",
       "week": 2,
       "wins": 0,
       "year": 2004
@@ -67,7 +67,7 @@
         "keep": 10,
         "league": {
           "division": "main",
-          "name": "Dial Tone League Main"
+          "name": "CXL Main"
         },
         "mb": 0.0,
         "next": [
@@ -75,7 +75,7 @@
             "at": null,
             "kind": "scrim",
             "map": "de_dust2",
-            "vs": "Sauna Rush"
+            "vs": "Hiisi"
           },
           {
             "at": null,
@@ -101,7 +101,7 @@
         "waiting": 0,
         "warnings": []
       },
-      "clan": "Basement Heroes",
+      "clan": "Ascension",
       "consequences": "hardcore",
       "dead": {
         "how": "walkout",
@@ -112,12 +112,12 @@
       "id": "c-20430-5",
       "losses": 0,
       "moved": false,
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "nights": 0,
       "pace": "own",
       "played": 1796873749,
       "season": "summer",
-      "tag": "bH",
+      "tag": "aSc",
       "week": 1,
       "wins": 0,
       "year": 2004

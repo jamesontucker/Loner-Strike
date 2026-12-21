@@ -54,21 +54,21 @@ test("the Clan tab: the wall, the editor, the pictures", async ({ page }) => {
   const tab = page.locator(".clan2");
   await expect(tab).toBeVisible();
   await expect(careerMenuItem(page, "Clan")).toHaveAttribute("data-open", "true");
-  await expect(tab.getByLabel("Clan name")).toHaveValue("Basement Heroes");
-  await expect(tab.getByLabel("Tag", { exact: true })).toHaveValue("bH");
-  await expect(tab.getByRole("group", { name: "Symbol", exact: true }).getByRole("button")).toHaveCount(18);
+  await expect(tab.getByLabel("Clan name")).toHaveValue("Ascension");
+  await expect(tab.getByLabel("Tag", { exact: true })).toHaveValue("aSc");
+  await expect(tab.getByRole("group", { name: "Symbol", exact: true }).getByRole("button")).toHaveCount(43);
   await expect(tab.getByRole("group", { name: "Shape" }).getByRole("button")).toHaveCount(8);
   await expect(tab.getByRole("group", { name: "Pattern" }).getByRole("button")).toHaveCount(8);
-  await expect(tab.getByRole("group", { name: "Main color" }).getByRole("button")).toHaveCount(12);
+  await expect(tab.getByRole("group", { name: "Main color" }).getByRole("button")).toHaveCount(13);
   await expect(tab.getByRole("group", { name: "Symbol", exact: true }).getByRole("button", { name: "lamp" })).toHaveAttribute("aria-pressed", "true");
   await expect(tab.getByRole("group", { name: "Main color" }).getByRole("button", { name: "#24395c" })).toHaveAttribute("aria-pressed", "true");
   // the scoreboard: you and your four, tagged the way you wear it
-  await expect(tab.locator(".clan2-board > div:not(.clan2-h) > span:first-child")).toHaveText(["[bH]You", "[bH]Leek", "[bH]Nap", "[bH]Celery", "[bH]Squishy"]);
+  await expect(tab.locator(".clan2-board > div:not(.clan2-h) > span:first-child")).toHaveText(["[aSc]You", "[aSc]Vex", "[aSc]Sable", "[aSc]Mara", "[aSc]Jace"]);
   // (a scoreboard at the start of a match: no made-up scores; no roadmap box; the logo switch is there, off)
   await expect(tab.locator(".clan2-board > div:not(.clan2-h) > span:last-child")).toHaveText(["0", "0", "0", "0", "0"]);
   await expect(tab).not.toContainText("Logo editor");
   await expect(tab.getByRole("switch", { name: "Logo on your players" })).toHaveAttribute("aria-checked", "false");
-  await expect(tab.getByRole("group", { name: "How you wear the tag" }).getByRole("button")).toHaveText(["[bH]Leek", "bH|Leek", "-=bH=-Leek", "bH.Leek", "{bH}Leek", "~bH~Leek"]);
+  await expect(tab.getByRole("group", { name: "How you wear the tag" }).getByRole("button")).toHaveText(["[aSc]Vex", "aSc|Vex", "-=aSc=-Vex", "aSc.Vex", "{aSc}Vex", "~aSc~Vex"]);
   // every clan's crest picture is written once (none were there)
   await expect.poll(() => crestPosts(c).length).toBe(1 + fixture("fresh").career.others.length);
   const png = String(crestPosts(c)[0].png);
@@ -135,8 +135,8 @@ test("a clan edit saved as the tab closes never shows over the career opened nex
   const ns = () => {
     const v = fixture("after-match");
     v.career.id = "c-20430-2";
-    v.career.clan.name = "Night Shift";
-    v.career.clan.tag = "NS";
+    v.career.clan.name = "Rampage Gaming";
+    v.career.clan.tag = "rmp";
     return v;
   };
   const handle = (path: string, post: boolean, body: unknown) => (path === "/api/career" ? fixture("rooms-list") : path === "/api/career/c-20430-2" ? ns() : c.handle(path, post, body));
@@ -146,29 +146,29 @@ test("a clan edit saved as the tab closes never shows over the career opened nex
   await tab.getByRole("group", { name: "Shape" }).getByRole("button", { name: "Shape 2" }).click();
   // (to another career at once, inside the editor's half-second wait: saved as the tab closes)
   await page.locator(".career-menu-all").click();
-  await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
-  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  await page.locator(".rooms-car").filter({ hasText: "Rampage Gaming" }).getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.locator(".career-menu-who")).toContainText("Rampage Gaming");
   await expect.poll(() => clanPosts(c).length).toBe(1);
   // (past the save's reply: still the career opened)
   await page.waitForTimeout(2000);
-  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  await expect(page.locator(".career-menu-who")).toContainText("Rampage Gaming");
 });
 
 test("how you wear the tag: the names show it, and it saves", async ({ page }) => {
   const c = career();
   await open(page, { section: "career", handle: c.handle });
   const tab = page.locator(".clan2");
-  await tab.getByRole("button", { name: "-=bH=-Leek" }).click();
-  await expect(tab.getByRole("button", { name: "-=bH=-Leek" })).toHaveAttribute("aria-pressed", "true");
-  await expect(tab.locator(".clan2-board > div:not(.clan2-h) > span:first-child").first()).toHaveText("-=bH=-You");
+  await tab.getByRole("button", { name: "-=aSc=-Vex" }).click();
+  await expect(tab.getByRole("button", { name: "-=aSc=-Vex" })).toHaveAttribute("aria-pressed", "true");
+  await expect(tab.locator(".clan2-board > div:not(.clan2-h) > span:first-child").first()).toHaveText("-=aSc=-You");
   await expect.poll(() => clanPosts(c)).toEqual([{ tagStyle: "-=tag=-" }]);
   // a new tag: everywhere on the wall, saved, and the crest picture again
   await tab.getByLabel("Tag", { exact: true }).fill("BH2");
-  await expect(tab.locator(".clan2-board")).toContainText("-=BH2=-Leek");
+  await expect(tab.locator(".clan2-board")).toContainText("-=BH2=-Vex");
   await expect(tab.locator(".clan2-banner text")).toHaveText("BH2");
   await tab.getByLabel("Tag", { exact: true }).press("Enter");
-  await expect.poll(() => clanPosts(c)[1]).toEqual({ name: "Basement Heroes", tag: "BH2" });
-  await expect(page.locator(".career-top, .career").first()).toContainText("Basement Heroes");
+  await expect.poll(() => clanPosts(c)[1]).toEqual({ name: "Ascension", tag: "BH2" });
+  await expect(page.locator(".career-top, .career").first()).toContainText("Ascension");
 });
 
 test("the logo on your players: the vest shows it, and it saves", async ({ page }) => {

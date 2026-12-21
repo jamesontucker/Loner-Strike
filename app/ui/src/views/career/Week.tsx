@@ -525,7 +525,7 @@ function BotsPlaying({ view, setView, openTab }: { view: View; setView?: TabProp
   }
   // the league's match being played
   if (s?.running) {
-    // (a league fixture, a regional cup's or a World Finals game: live/WatchMatch.tsx gameOf)
+    // (a league fixture, a regional cup's or a World Cyber Gathering game: live/WatchMatch.tsx gameOf)
     const f = gameOf(view, s.running[0], t);
     const ls = view.league_sim;
     const p = parse(ls?.run.detail ?? "");
@@ -613,7 +613,7 @@ function NextUpGo({ view, n, setView, openTab, day }: { view: View; n: Night; se
   );
 }
 
-/** Home's Next up: what kind of night it is, in a line (K-11: cup, World Finals and tryout nights read
+/** Home's Next up: what kind of night it is, in a line (K-11: cup, World Cyber Gathering and tryout nights read
  *  "a scrim: practice that counts a little", playoffs "a league match") */
 function nextLine(n: Night): string {
   if (n.kind === "match") return n.id === "semi" || n.id === "final" ? "home.playoffLine" : "home.matchLine";

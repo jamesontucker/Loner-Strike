@@ -27,7 +27,7 @@ async function shots(page: Page, name: string) {
 }
 
 /** the scrim reputation the app sends (career/reputation.rs view) */
-const REP = { level: "reliable", score: 0.72, lines: [{ good: true, key: "showed", args: { n: 3, of: 4 } }, { good: true, key: "toLast", args: {} }, { good: true, key: "noQuit", args: {} }, { good: false, key: "declined", args: { clan: "Night Shift", count: 2 } }, { good: false, key: "noShows", args: { count: 1 } }] };
+const REP = { level: "reliable", score: 0.72, lines: [{ good: true, key: "showed", args: { n: 3, of: 4 } }, { good: true, key: "toLast", args: {} }, { good: true, key: "noQuit", args: {} }, { good: false, key: "declined", args: { clan: "Rampage Gaming", count: 2 } }, { good: false, key: "noShows", args: { count: 1 } }] };
 
 function career(views: Record<string, Record<string, unknown>>, start: string) {
   let now = start;
@@ -46,7 +46,7 @@ function career(views: Record<string, Record<string, unknown>>, start: string) {
       if (path.endsWith("/stop")) return { ok: true };
       if (path.endsWith("/decline")) return views[now];
       if (path.endsWith("/call")) return { ok: true };
-      if (path.endsWith("/why")) return { ok: true, round: (body as { round: number }).round, won: false, reasons: [{ key: "why.openedLost", args: { by: "clamp", of: "Leek", t: 12.4, traded: false } }, { key: "why.ended", args: { why: "defuse", won: false } }], said: null };
+      if (path.endsWith("/why")) return { ok: true, round: (body as { round: number }).round, won: false, reasons: [{ key: "why.openedLost", args: { by: "clamp", of: "Vex", t: 12.4, traded: false } }, { key: "why.ended", args: { why: "defuse", won: false } }], said: null };
       return views[now];
     },
   };
@@ -71,12 +71,12 @@ test("the week: tonight's scrim with its three ways, the free days in a row as o
   await expect(days.nth(0)).toContainText("Feb 16");
   await expect(days.nth(0)).toContainText("2 free days");
   await expect(days.nth(1)).toContainText("Scrim");
-  await expect(days.nth(1)).toContainText("Sauna Rush");
+  await expect(days.nth(1)).toContainText("Hiisi");
   await expect(days.nth(1)).toContainText("tonight");
   await expect(days.nth(2)).toContainText("Thu - Sat");
   await expect(days.nth(2)).toContainText("3 free days");
   await expect(days.nth(3)).toContainText("Match night");
-  await expect(days.nth(3)).toContainText("Night Shift");
+  await expect(days.nth(3)).toContainText("Rampage Gaming");
   await expect(days.nth(3)).toContainText("League round 1");
   await expect(page.locator(".wk-day.rest")).toHaveCount(2);
   await expect(page.locator(".wk-day.wk-free[data-days='3']")).toHaveCount(1);
@@ -89,7 +89,7 @@ test("the week: tonight's scrim with its three ways, the free days in a row as o
   await expect(days.nth(3).getByRole("button", { name: "Get ready" })).toBeVisible();
   // (careerux: Home's one next thing, with one main button; on your own pace no rhythm line)
   await expect(page.locator(".hm-next")).toContainText("Wednesday");
-  await expect(page.locator(".hm-next")).toContainText("Sauna Rush");
+  await expect(page.locator(".hm-next")).toContainText("Hiisi");
   await expect(page.getByRole("button", { name: "Get ready for Wednesday" })).toBeVisible();
   await expect(page.locator(".wk-rhythm")).toHaveCount(0);
   expect(await noSideScroll(page)).toBe(true);
@@ -97,7 +97,7 @@ test("the week: tonight's scrim with its three ways, the free days in a row as o
   // the reputation from the app: on the League page now
   await careerTab(page, "League");
   await expect(page.locator(".wk-rep-box")).toContainText("Reliable");
-  await expect(page.locator(".wk-rep-box")).toContainText("Turned Night Shift down 2 times");
+  await expect(page.locator(".wk-rep-box")).toContainText("Turned Rampage Gaming down 2 times");
   await expect(page.getByRole("meter", { name: "Scrim reputation" })).toHaveAttribute("aria-valuenow", "72");
   await careerTab(page, "Home");
   await tonight.getByRole("button", { name: "Let bots play" }).click();
@@ -131,7 +131,7 @@ test("the week mid-season: results with how they went, Why you lost, the feed an
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "league");
   await sun.getByRole("button", { name: "Why you lost" }).click();
-  await expect(page.getByRole("heading", { name: "Why you lost, 4 : 16 against Last Bullet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Why you lost, 4 : 16 against Syndicate" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -143,7 +143,7 @@ test("a lost night opens Why you lost: the coach's notes, every round, the coach
   // (last week's match: from its result, the coach's notes open every round)
   await page.locator(".wk-coach-box").getByRole("button", { name: "Why you lost" }).click();
   const r = views["after-match"].career.nights[1].result;
-  await expect(page.getByRole("heading", { name: "Why you lost, 4 : 16 against Night Shift" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Why you lost, 4 : 16 against Rampage Gaming" })).toBeVisible();
   await expect(page.locator(".wk-wn")).toHaveCount(r.coach.length);
   await expect(page.locator(".wk-rstrip li")).toHaveCount(r.log.length);
   await expect(page.locator(".wk-rtab tbody tr")).toHaveCount(r.log.length);
@@ -181,9 +181,9 @@ test("the result: Defeat with the score, player of the match, coach's notes, wha
   await expect(page.locator(".wk-rs-btns .wk-go")).toContainText("Open the Locker room");
   await expect(page.getByRole("button", { name: "Back home" })).toBeVisible();
   // the scrim's result too
-  await page.getByRole("button", { name: /Scrim: vs Sauna Rush/ }).click();
-  await expect(page.locator(".career-hero")).toContainText("Sauna Rush");
-  await page.getByRole("button", { name: /Match night: vs Night Shift/ }).click();
+  await page.getByRole("button", { name: /Scrim: vs Hiisi/ }).click();
+  await expect(page.locator(".career-hero")).toContainText("Hiisi");
+  await page.getByRole("button", { name: /Match night: vs Rampage Gaming/ }).click();
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "result");
   await page.getByRole("button", { name: "Back home" }).click();
@@ -200,9 +200,9 @@ test("match night: the lineup, the steps, the server, your caller, tonight; Play
   await careerTab(page, "League");
   await page.locator(".lg-stage").getByRole("button", { name: "Get ready" }).click();
   await expect(page.locator(".wk-ritn")).toHaveText("Match night");
-  await expect(page.locator(".wk-vsline")).toContainText("League round 1 against Night Shift");
+  await expect(page.locator(".wk-vsline")).toContainText("League round 1 against Rampage Gaming");
   await expect(page.locator(".wk-rit li")).toHaveCount(6);
-  await expect(page.locator(".wk-con")).toContainText("Basement Heroes vs Night Shift");
+  await expect(page.locator(".wk-con")).toContainText("Ascension vs Rampage Gaming");
   await expect(page.getByRole("heading", { name: "Your caller" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tonight" })).toBeVisible();
   // the Locker room waits first
@@ -264,7 +264,7 @@ test("the match you play: the live score and the calls to your caller", async ({
 test("Real time: tonight's time on the card, moving it under the strip, the pace panel", async ({ page }) => {
   const c = career(VIEWS(), "realtime");
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  const match = page.locator(".wk-night").filter({ hasText: "Night Shift" });
+  const match = page.locator(".wk-night").filter({ hasText: "Rampage Gaming" });
   await expect(match).toContainText("Match night");
   await expect(page.locator(".wk-rhythm")).toContainText("Your match nights:");
   await expect(page.getByText("Arranged in IRC")).toBeVisible();

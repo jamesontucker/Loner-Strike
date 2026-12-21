@@ -81,21 +81,21 @@ test("the result: one line for what the five remember, a goal says which night s
   // a player who left the clan, with a memory of last season's night with the same id
   const lineup = w1.result.teams[0].map((l: V) => l.id).filter(Boolean);
   const left = v.career.players.find((p: V) => p.clan !== v.career.clan.id && !lineup.includes(p.id) && p.clan !== w1.vs);
-  left.memories = [{ week: 1, night: "w1", key: "memories.scrimWorst.0", args: { d: 7, k: 5, star: "Nap", starId: "nap" }, weight: 2, count: 1 }];
+  left.memories = [{ week: 1, night: "w1", key: "memories.scrimWorst.0", args: { d: 7, k: 5, star: "Sable", starId: "nap" }, weight: 2, count: 1 }];
   const mine = v.career.players.filter((p: V) => lineup.includes(p.id));
-  mine.forEach((p: V) => (p.memories = [{ week: 1, night: "w1", key: "memories.nightMatchLost", args: { us: w1.result.score[0], them: w1.result.score[1], vsName: "Night Shift", k: 10, d: 12 }, weight: -1, count: 1 }]));
+  mine.forEach((p: V) => (p.memories = [{ week: 1, night: "w1", key: "memories.nightMatchLost", args: { us: w1.result.score[0], them: w1.result.score[1], vsName: "Rampage Gaming", k: 10, d: 12 }, weight: -1, count: 1 }]));
   const f = fake(v);
   const { errors } = await open(page, { section: "career", handle: f.handle });
   const changed = page.locator(".career-changed");
   await expect(changed).toBeVisible();
   const many = changed.locator('li[data-changed="many"]');
   await expect(many).toHaveCount(1);
-  await expect(many).toContainText("remember it: lost to Night Shift");
+  await expect(many).toContainText("remember it: lost to Rampage Gaming");
   await expect(many).toContainText(`${mine[0].name} 10-12`);
   await expect(changed).not.toContainText(left.name);
   const goals = page.locator("[data-feel-goals]");
   await expect(goals).toContainText("Missed: plant 2 bombs (1 of 2)");
-  await expect(goals).toContainText("Set after Scrim vs Sauna Rush. You won 5 of 6 T rounds last time");
+  await expect(goals).toContainText("Set after Scrim vs Hiisi. You won 5 of 6 T rounds last time");
   await shot(page, "result");
   expect(errors).toEqual([]);
 });
@@ -105,7 +105,7 @@ test("Why you lost: each round points at its note, the note is written once (C-0
   const v = fixture("after-match");
   const w1 = v.career.nights.find((n: V) => n.id === "w1");
   w1.result.coach = [
-    { kind: "keep", key: "coach.keepBest", args: { name: "Nap", k: 15, d: 16 }, rounds: [], replay: null },
+    { kind: "keep", key: "coach.keepBest", args: { name: "Sable", k: 15, d: 16 }, rounds: [], replay: null },
     { kind: "cost", key: "coach.costPlace", args: { place: "Alley", count: 15, deaths: 42 }, rounds: [1, 2, 3, 4], replay: null },
   ];
   const f = fake(v);
@@ -122,7 +122,7 @@ test("Why you lost: each round points at its note, the note is written once (C-0
 
 test("League: week 8 is on the road from week 1, the region's league in its history (C-018, C-016)", async ({ page }) => {
   const v = fixture("regions-eu-new");
-  v.past.seasons = [{ season: "fall", year: 2003, division: "open", league: "Night Bus League", champion: "euo7", championName: "Last Bus Home", runnerUp: "euo6", runnerUpName: "Fika Break", final: [13, 9], before: true }];
+  v.past.seasons = [{ season: "fall", year: 2003, division: "open", league: "EuroLeague Open", champion: "euo7", championName: "eXcellence", runnerUp: "euo6", runnerUpName: "Nordic Wolves", final: [13, 9], before: true }];
   const f = fake(v);
   const { errors } = await open(page, { section: "career", handle: f.handle });
   await careerNav(page, "League").click();
@@ -132,13 +132,13 @@ test("League: week 8 is on the road from week 1, the region's league in its hist
   await expect(page.locator(".lg-stage")).toContainText("Week 1 of 8");
   // (the league's champions before you: League › Past seasons; UX-d P6)
   await careerTab(page, "past seasons");
-  await expect(page.locator(".career-past")).toContainText("The Night Bus League since spring 2003.");
+  await expect(page.locator(".career-past")).toContainText("The EuroLeague Open since spring 2003.");
   await expect(page.locator(".career-past")).not.toContainText("Dial Tone");
   await shot(page, "league-road");
   expect(errors).toEqual([]);
 });
 
-test("season end: the playoffs and the World Finals played without you show who won, not ? (C-027)", async ({ page }) => {
+test("season end: the playoffs and the World Cyber Gathering played without you show who won, not ? (C-027)", async ({ page }) => {
   const v = fixture("regions-away");
   const s = v.career.league;
   const me = v.career.clan.id;
@@ -172,7 +172,7 @@ test("Career settings: Rival skill in the takeover list's numbers, one storage l
   const f = fake(v);
   const { errors } = await open(page, { section: "career", handle: f.handle });
   const clans = v.world.regions.find((r: V) => r.home).clans.filter((x: V) => x.id !== v.career.clan.id).map((x: V) => Math.round(x.strength));
-  await expect(page.getByText(`The Night Bus League's other clans now: strength ${Math.min(...clans)} to ${Math.max(...clans)}`)).toBeVisible();
+  await expect(page.getByText(`The EuroLeague Open's other clans now: strength ${Math.min(...clans)} to ${Math.max(...clans)}`)).toBeVisible();
   await expect(page.locator(".career-recordings")).toContainText("Up to 500 MB");
   await expect(page.locator(".career-recordings")).not.toContainText("2 GB");
   await expect(page.getByText("Open clans about")).toHaveCount(0);
@@ -183,7 +183,7 @@ test("Career settings: Rival skill in the takeover list's numbers, one storage l
 test("the fund: a Locker room spend is a line of the week (C-024)", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.career.tab", "fund"));
   const v = fixture("after-match");
-  v.money.ledger.push({ week: 2, night: "", fund: 23, lines: [{ key: "more.money.locker", label: "lockerroom:ev.lanMoney.choices.0.label", args: { name: "Celery", cost: 15 }, amount: -15 }] });
+  v.money.ledger.push({ week: 2, night: "", fund: 23, lines: [{ key: "more.money.locker", label: "lockerroom:ev.lanMoney.choices.0.label", args: { name: "Mara", cost: 15 }, amount: -15 }] });
   v.career.fund = 23;
   const f = fake(v);
   const { errors } = await open(page, { section: "career", handle: f.handle });
@@ -201,7 +201,7 @@ test("the Locker room after your season ended says next season; sitting out with
   const v = fixture("after-match");
   const c = v.career;
   c.events.forEach((e: V) => (e.answer = e.answer ?? 0));
-  c.events.push({ id: "warmupRoutine", who: "nap", chan: "#clan", night: "w1", args: { name: "Nap", g: "m", off: true }, answer: null });
+  c.events.push({ id: "warmupRoutine", who: "nap", chan: "#clan", night: "w1", args: { name: "Sable", g: "m", off: true }, answer: null });
   const i = c.events.length - 1;
   v.locker = { pending: [{ i, id: "warmupRoutine", key: "lockerroom:ev.warmupRoutine", ctx: "lockerroom:ev.warmupRoutine.context", choices: 2, default: 0, deck: true, fx: [[{ k: "teamUp" }], [{ k: "sitOutNoBench" }]] }] };
   const f = fake(v);
@@ -240,8 +240,8 @@ test("new career: the region's league in the world text; the takeover preview an
   await page.getByRole("group", { name: "Your clan" }).getByRole("button", { name: /Build your own/ }).click();
   await page.locator(".career-own").getByLabel("Home country").selectOption("de");
   await newCareerStep(page, "More options");
-  await expect(page.getByText(/A world from \d+: the Night Bus League/)).toBeVisible();
-  await expect(page.getByText(/the Dial Tone League, its clans/)).toHaveCount(0);
+  await expect(page.getByText(/A world from \d+: the ClanHub EuroLeague/)).toBeVisible();
+  await expect(page.getByText(/the CXL Open, its clans/)).toHaveCount(0);
   await shot(page, "newc-world");
   // take over a clan in Western Europe: the preview asked with a seed, the start sends the same
   await newCareerStep(page, "Your clan");

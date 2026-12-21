@@ -1,3 +1,16 @@
+//! The world's names before 2.0's parody world (the 2.0 naming set: world.rs, regions.rs). A save
+//! made before it (no career extra "worldNames") keeps every name it had: its clans and players are
+//! stored in it, and what the game still names later (another region's best clans when they're
+//! first made, the division names of a season to come, the regional cups, the weekend cups, the
+//! LAN's name) comes from here, so an old career never shows old and new names side by side.
+
+use super::regions::Region;
+
+/// The LAN at the end of the season, as an old save calls it
+pub const LAN: &str = "World Finals";
+
+/// The weekend cups' names of before (cups.rs NAMES)
+pub const CUPS: &[&str] = &["Sunday Frag Cup", "PingKing Weekend Cup", "Nightshift Open", "Headshot Hut Cup", "LowFPS Invitational", "Double Door Cup", "Caffeine Clash", "Respawn Weekend Open"];
 
 /// The regions as they were named (the same ids, countries, strength and handles)
 pub const REGIONS: &[Region] = &[
@@ -72,16 +85,3 @@ pub const REGIONS: &[Region] = &[
         handles: &["th0ngs", "s4nga", "v3gemite", "t1nnie", "b4rbie", "d1nkum", "str4ya", "w4llaby", "k00kaburra", "s1lverfern", "j4ndal", "p4vlova", "l4mington", "g4lah", "r00", "s3rvo", "w0mbat", "t1mtam", "b0gan", "c4ssowary"],
     },
 ];
-
-/// The weekend cups' names of before (cups.rs NAMES)
-pub const CUPS: &[&str] = &["Sunday Frag Cup", "PingKing Weekend Cup", "Nightshift Open", "Headshot Hut Cup", "LowFPS Invitational", "Double Door Cup", "Caffeine Clash", "Respawn Weekend Open"];
-
-/// The LAN at the end of the season, as an old save calls it
-pub const LAN: &str = "World Finals";
-//! The world's names before 2.0's parody world (the 2.0 naming set: world.rs, regions.rs). A save
-//! made before it (no career extra "worldNames") keeps every name it had: its clans and players are
-//! stored in it, and what the game still names later (another region's best clans when they're
-//! first made, the division names of a season to come, the regional cups, the weekend cups, the
-//! LAN's name) comes from here, so an old career never shows old and new names side by side.
-
-use super::regions::Region;

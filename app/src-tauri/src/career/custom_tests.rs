@@ -84,7 +84,7 @@ fn play(c: &mut Career, nights: usize) {
 fn play_season(c: &mut Career) {
     play(c, 200);
     assert!(!c.league.as_ref().unwrap().ended.is_empty(), "the season ends: {:?}", c.nights.iter().filter(|n| n.state != "done").map(|n| &n.id).collect::<Vec<_>>());
-    // (the top tier's champion goes to the World Finals since regions: stayed home, these seasons
+    // (the top tier's champion goes to the World Cyber Gathering since regions: stayed home, these seasons
     // are about the league; regions.rs)
     if cr::worlds::qualified(c) {
         cr::regions::stay_home(c).unwrap();
@@ -371,7 +371,7 @@ fn four_tiers_up_and_down_the_ladder_with_their_names() {
         assert!(s.name.starts_with("Basement LAN League "), "{}", s.name);
     }
     assert_eq!(c.league.as_ref().unwrap().name, "Basement LAN League Champions");
-    // the top tier: the World Finals for its finalists
+    // the top tier: the World Cyber Gathering for its finalists
     let mut top = c.clone();
     {
         let me = top.clan.id.clone();

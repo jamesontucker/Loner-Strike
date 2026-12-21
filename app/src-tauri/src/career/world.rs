@@ -1,6 +1,7 @@
 //! The pre-made world of Career's first slice: your clan (the mockup's cast), the rival you
-//! meet on match night (Night Shift) and the clan you scrim first (Sauna Rush). Invented
-//! people only (CAREER-PLAN.md 9.1). Text about them (bios, lines) lives in the panel's
+//! meet on match night (Rampage Gaming) and the clan you scrim first (Hiisi). Invented
+//! people only (CAREER-PLAN.md 9.1); the World Cyber Gathering's clans and players are
+//! affectionate parodies of the 2000s scene (regions.rs top, PROS below). Text about them (bios, lines) lives in the panel's
 //! "career" namespace under the player's id, so it translates; names stay as they are.
 
 /// The five starting positions (CAREER-PLAN.md 9.3), as Tactics' group roles name them.
@@ -46,7 +47,7 @@ const fn p(id: &'static str, name: &'static str, pos: &'static str, s: [u8; 6], 
     Seed { id, name, pos, aim: s[0], reflexes: s[1], nerve: s[2], teamwork: s[3], aggression: s[4], utility: s[5], gun, age, region, arch, traits, feel, pitch }
 }
 
-/// Basement Heroes: you and five (one on the bench).
+/// Ascension: you and five (one on the bench).
 pub const HOME: ClanSeed = ClanSeed {
     id: "bh",
     name: "Ascension",
@@ -61,7 +62,7 @@ pub const HOME: ClanSeed = ClanSeed {
     ],
 };
 
-/// Night Shift: the league's unbeaten side, the rival on match night. About even with your five on
+/// Rampage Gaming: the league's unbeaten side, the rival on match night. About even with your five on
 /// paper (a first match night should be winnable): real nights at 5v5 went 4-16 and 1-16 when they
 /// were 3-4 skill points better, so a small gap on paper is a big one in the game.
 pub const RIVAL: ClanSeed = ClanSeed {
@@ -78,7 +79,7 @@ pub const RIVAL: ClanSeed = ClanSeed {
     ],
 };
 
-/// Sauna Rush: a friendly clan from the Night Bus League for the first scrim.
+/// Hiisi: a friendly Finnish clan from the ClanHub EuroLeague for the first scrim.
 pub const SPARRING: ClanSeed = ClanSeed {
     id: "sr",
     name: "Hiisi",
@@ -201,7 +202,7 @@ pub const PIXEL_REAPERS: ClanSeed = ClanSeed {
     ],
 };
 
-/// The league's clans besides yours (the order the calendar seeds from; Night Shift last, so it's
+/// The league's clans besides yours (the order the calendar seeds from; Rampage Gaming last, so it's
 /// week 1's opponent)
 pub const LEAGUE: &[&ClanSeed] = &[&WARRIORS_56K, &DIAL_UP, &NO_SCOPE, &CTRL_ALT, &PIXEL_REAPERS, &LAST_BULLET, &RIVAL];
 
@@ -235,7 +236,6 @@ pub const NIGHTS: &[NightSeed] = &[
     NightSeed { id: "scrim1", kind: "scrim", vs: "sr", map: "de_dust2", maxrounds: 12, playall: true, knife: false, overtime: false },
 ];
 
-/// One of a World Cyber Gathering clan's five: a parody handle of a player of the 2003-07 lineup
 /// The crests of 2.0's clans, as the Clan tab's editor makes them (art.tsx Logo: shape, pattern,
 /// symbol; field, pattern and symbol colors; crestArt.ts has the pieces). The World Cyber
 /// Gathering's parody clans echo the colors of the teams they nod to, with a twist on their motif
@@ -338,6 +338,7 @@ pub fn logo_for(name: &str) -> Option<serde_json::Value> {
     LOGOS.iter().find(|(n, _, _)| *n == name).map(|(_, [sh, pat, sym], [c1, c2, c3])| serde_json::json!({"sh": sh, "pat": pat, "sym": sym, "c1": c1, "c2": c2, "c3": c3}))
 }
 
+/// One of a World Cyber Gathering clan's five: a parody handle of a player of the 2003-07 lineup
 /// the clan nods to (handles only: no real names, no likenesses) and whether they called the
 /// team's game
 pub struct Pro {

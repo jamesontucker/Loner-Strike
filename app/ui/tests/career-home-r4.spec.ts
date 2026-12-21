@@ -105,7 +105,7 @@ test("watching another clan's match: under League, without your night's Get read
     return v;
   };
   const { errors } = await open(page, { section: "career", handle });
-  const card = page.locator(".wk-bgq .wk-well").filter({ hasText: "Night Shift" }).first();
+  const card = page.locator(".wk-bgq .wk-well").filter({ hasText: "Rampage Gaming" }).first();
   await card.getByRole("button", { name: "Watch live" }).click();
   await expect(page.getByTestId("watch-match")).toBeVisible();
   const check = async () => {

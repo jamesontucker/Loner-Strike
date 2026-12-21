@@ -421,7 +421,7 @@ async fn a_friends_app_joins_over_pinned_tls() {
     let c = career(&format!("c-coop-tls-{}", crate::control::random_hex(3)));
     crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
     crate::control::test_share_addresses(vec![format!("127.0.0.1:{port}")]);
-    let (_, text) = link::invite(&c.id, "Basement Heroes", "cstrike", "Gizmo").unwrap();
+    let (_, text) = link::invite(&c.id, "Ascension", "cstrike", "Gizmo").unwrap();
     // a forged invite (another certificate's fingerprint) never reaches anything
     let mut forged = link::decode_invite(&text).unwrap();
     forged.f = "c".repeat(64);
@@ -430,7 +430,7 @@ async fn a_friends_app_joins_over_pinned_tls() {
     assert!(r.unwrap_err().contains("isn't the Loner-Strike that made this invite"));
     // the real one
     let j = tokio::task::spawn_blocking(move || friend::accept(&text, "Kev", "STEAM_0:1:77")).await.unwrap().unwrap();
-    assert_eq!((j.clan.as_str(), j.host.as_str()), ("Basement Heroes", "Gizmo"));
+    assert_eq!((j.clan.as_str(), j.host.as_str()), ("Ascension", "Gizmo"));
     let id = j.id.clone();
     let v = tokio::task::spawn_blocking(move || friend::view(&id)).await.unwrap().unwrap();
     assert_eq!(v["online"], true, "{v}");
@@ -507,7 +507,7 @@ fn each_persons_calls_and_drops_come_from_the_result() {
 
 #[test]
 fn the_host_on_the_nights_server_by_steamid_else_from_this_computer() {
-    let status = "hostname: x\n#      userid name uniqueid connected ping loss state adr\n#  2 \"[bH]Kev\" 7 STEAM_0:1:4242 05:00 30 0 active 203.0.113.9:27005\n#  3 \"Gizmo\" 8 STEAM_0:0:99 05:00 5 0 active 127.0.0.1:27005\n#  4 \"[bH]Nap\" 9 BOT active\n";
+    let status = "hostname: x\n#      userid name uniqueid connected ping loss state adr\n#  2 \"[aSc]Kev\" 7 STEAM_0:1:4242 05:00 30 0 active 203.0.113.9:27005\n#  3 \"Gizmo\" 8 STEAM_0:0:99 05:00 5 0 active 127.0.0.1:27005\n#  4 \"[aSc]Sable\" 9 BOT active\n";
     assert_eq!(nights::host_userid(status, "STEAM_0:0:99", true), Some(8));
     assert_eq!(nights::host_userid(status, "", true), Some(8), "no SteamID: the one from this computer");
     assert_eq!(nights::host_userid(status, "", false), None, "through a tunnel: never by address");
@@ -581,7 +581,7 @@ async fn coop_night_real() {
     let feel_ini = std::fs::read_to_string(data.join(crate::career::feel::INI)).unwrap();
     println!("career_feel.ini:\n{feel_ini}");
     assert!(feel_ini.lines().filter(|l| l.starts_with("you=")).count() >= 2, "the host and Kev");
-    assert!(feel_ini.lines().any(|l| l.starts_with("contract=") && l.contains("[bH]Kev")), "Kev's own contract");
+    assert!(feel_ini.lines().any(|l| l.starts_with("contract=") && l.contains("[aSc]Kev")), "Kev's own contract");
     let files = nights::stage_files(&stage);
     let _ = std::fs::remove_dir_all(&stage);
     c.night_mut(&night).unwrap().extra.insert("feel".into(), plan);

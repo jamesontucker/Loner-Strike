@@ -156,14 +156,14 @@ test("the scrapbook keeps past seasons' nights", async ({ page }) => {
   const c = feelCareer("feel-after");
   const book0 = c.view.feel.scrapbook;
   book0[0] = { ...book0[0], night: "w1_c2", id: "w1", pictures: ["w1_c2.png"] };
-  book0.push({ night: "w1", id: "w1", kind: "match", vs: "", vsName: "Night Shift", score: [16, 9], map: "de_inferno", pictures: ["w1.png"], lines: [], past: true, season: "spring", year: 2003 });
+  book0.push({ night: "w1", id: "w1", kind: "match", vs: "", vsName: "Rampage Gaming", score: [16, 9], map: "de_inferno", pictures: ["w1.png"], lines: [], past: true, season: "spring", year: 2003 });
   // (After the match opens this season's night by its uid)
   const { errors } = await openOn(page, c, "m-scrapbook", "w1_c2");
   const book = page.locator("[data-feel-scrapbook]");
   await expect(book.locator(".feel-polaroid figcaption")).toContainText("16 - 14");
   await expect(book.locator("[data-scrap-past]")).toHaveCount(0);
-  await book.getByRole("button", { name: /16 - 9 Night Shift/ }).click();
-  await expect(book.locator(".feel-polaroid figcaption")).toContainText("16 - 9 Night Shift");
+  await book.getByRole("button", { name: /16 - 9 Rampage Gaming/ }).click();
+  await expect(book.locator(".feel-polaroid figcaption")).toContainText("16 - 9 Rampage Gaming");
   await expect(book.locator("[data-scrap-past]")).toHaveText("From Spring 2003");
   await expect(book.locator(".feel-polaroid img")).toHaveAttribute("src", /\/scrapbook\/w1\.png$/);
   await book.getByRole("button", { name: "Delete" }).click();

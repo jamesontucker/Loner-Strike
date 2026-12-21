@@ -42,15 +42,15 @@ async function share(page: Page, renders: any[], scope = page.locator("body")) {
 
 test("trophy cabinet: the cabinet's card", async ({ page }) => {
   const c = moreCareer("more-full", (v) => {
-    v.more.looks.unlocks.push({ id: "cup1", kind: "trophy", who: "", args: { kind: "cup", name: "Sunday Frag Cup" }, year: 2004, season: "spring", week: 4 });
+    v.more.looks.unlocks.push({ id: "cup1", kind: "trophy", who: "", args: { kind: "cup", name: "Go4Frags Cup" }, year: 2004, season: "spring", week: 4 });
   });
   const renders = sharing(c);
   const { errors } = await openMore(page, c, "m-cabinet");
   const card = await share(page, renders, page.locator('[data-more="Cabinet"]'));
   expect(card.template).toBe("trophy_cabinet");
-  expect(card.data.clan).toMatchObject({ name: c.view.career.clan.name, tag: "bH" });
+  expect(card.data.clan).toMatchObject({ name: c.view.career.clan.name, tag: "aSc" });
   expect(card.data.clan.colors).toHaveLength(3);
-  expect(card.data.trophies).toEqual([{ name: "Sunday Frag Cup", year: "2004", kind: "cup" }]);
+  expect(card.data.trophies).toEqual([{ name: "Go4Frags Cup", year: "2004", kind: "cup" }]);
   expect(errors).toEqual([]);
 });
 
@@ -63,14 +63,14 @@ test("rivals: the rivalry card with the head-to-head", async ({ page }) => {
   const card = await share(page, renders, page.locator("[data-focus]"));
   expect(card.template).toBe("rivalry");
   expect(card.data.head_to_head).toBe("1-3");
-  expect(card.data.clan.tag).toBe("bH");
+  expect(card.data.clan.tag).toBe("aSc");
   expect(card.data.rival.name).toBe(c.view.career.others.find((o: any) => o.id === "ns").name);
   expect(errors).toEqual([]);
 });
 
 test("claim: the verdict card says not proven", async ({ page }) => {
   const c = moreCareer("more-full", (v) => {
-    v.more.accuse = { claim: { who: "nap", name: "Nap", by: "cad", night: "w2", week: W5, sent: true, state: "decided", verdict: "notProven" }, hasDemo: true, past: [] };
+    v.more.accuse = { claim: { who: "nap", name: "Sable", by: "cad", night: "w2", week: W5, sent: true, state: "decided", verdict: "notProven" }, hasDemo: true, past: [] };
     if (!Array.isArray(v.career.events)) v.career.events = [];
   });
   const renders = sharing(c);
@@ -79,14 +79,14 @@ test("claim: the verdict card says not proven", async ({ page }) => {
   await page.getByRole("button", { name: "Answer the claim or file one…" }).click();
   const card = await share(page, renders, page.locator(".ls-browser-sheet"));
   expect(card.template).toBe("verdict");
-  expect(card.data).toMatchObject({ accused: "Nap [bH]", verdict: "notProven" });
+  expect(card.data).toMatchObject({ accused: "Sable [aSc]", verdict: "notProven" });
   expect(errors).toEqual([]);
 });
 
 test("cup: the bracket card", async ({ page }) => {
   const c = moreCareer("more-full", (v) => {
     v.more.cups.cup = {
-      id: `c${W5}`, name: "Sunday Frag Cup", state: "on", entry: 5, prize: 30, offered: W5, slots: ["bh", "sr", "56k", "duh", "nsn", "cad", "pr", "lb"], round: 2, alive: ["bh", "duh", "cad", "pr"],
+      id: `c${W5}`, name: "Go4Frags Cup", state: "on", entry: 5, prize: 30, offered: W5, slots: ["bh", "sr", "56k", "duh", "nsn", "cad", "pr", "lb"], round: 2, alive: ["bh", "duh", "cad", "pr"],
       games: [{ r: 1, a: "bh", b: "sr", sa: 13, sb: 7 }, { r: 1, a: "56k", b: "duh", sa: 9, sb: 13 }, { r: 1, a: "nsn", b: "cad", sa: 11, sb: 13 }, { r: 1, a: "pr", b: "lb", sa: 13, sb: 5 }],
     };
   });
@@ -94,7 +94,7 @@ test("cup: the bracket card", async ({ page }) => {
   const { errors } = await openMore(page, c, "m-cup");
   const card = await share(page, renders);
   expect(card.template).toBe("cup_bracket");
-  expect(card.data.cup).toBe("Sunday Frag Cup");
+  expect(card.data.cup).toBe("Go4Frags Cup");
   expect(card.data.rounds).toHaveLength(3);
   expect(card.data.rounds[0][0]).toMatchObject({ sa: 13, sb: 7 });
   expect(errors).toEqual([]);
@@ -110,7 +110,7 @@ test("transfers: a signed player's card", async ({ page }) => {
   const card = await share(page, renders, page.locator("[data-moves]"));
   expect(card.template).toBe("transfer");
   expect(card.data).toMatchObject({ kind: "signed", player: "Kevin" });
-  expect(card.data.to.tag).toBe("bH");
+  expect(card.data.to.tag).toBe("aSc");
   expect(errors).toEqual([]);
 });
 
@@ -127,11 +127,11 @@ test("result: the match card", async ({ page }) => {
 });
 
 test("trophy cabinet: Make the skins sends a sticker picture per earned look", async ({ page }) => {
-  const plan = ["urban", "gsg9", "sas", "gign", "terror", "leet", "arctic", "guerilla"].map((m) => ({ unlock: "lan1", target: `player:${m}`, spot: "back", size: 0.6, opacity: 1, show: { crest: true, star: true, style: "star" }, skin: null, gone: null, earned: { source: "career", unlock: "lan1", label: "[bH] LAN star" } }));
+  const plan = ["urban", "gsg9", "sas", "gign", "terror", "leet", "arctic", "guerilla"].map((m) => ({ unlock: "lan1", target: `player:${m}`, spot: "back", size: 0.6, opacity: 1, show: { crest: true, star: true, style: "star" }, skin: null, gone: null, earned: { source: "career", unlock: "lan1", label: "[aSc] LAN star" } }));
   const c = moreCareer(
     "more-full",
     (v) => {
-      v.more.looks.unlocks.push({ id: "lan1", kind: "lan_gold", who: "", args: { name: "World Finals" }, year: 2004, season: "spring", week: 9 });
+      v.more.looks.unlocks.push({ id: "lan1", kind: "lan_gold", who: "", args: { name: "World Cyber Gathering" }, year: 2004, season: "spring", week: 9 });
       v.more.looks.skins = plan;
     },
     { skins: (v) => ((v.more.looks.skins = v.more.looks.skins.map((p: any) => ({ ...p, skin: "s" }))), { ...structuredClone(v), did: { made: 8, deleted: 0, failed: [] } }) },

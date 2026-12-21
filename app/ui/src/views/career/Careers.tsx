@@ -165,7 +165,7 @@ function Badges({ s }: { s: Summary }) {
   );
 }
 
-/** "CS 1.6, Dial Tone League (North America), Open league. Spring 2004, week 5." */
+/** "CS 1.6, CXL Open (North America), Open league. Spring 2004, week 5." */
 function LeagueLine({ s, long }: { s: Summary; long?: boolean }) {
   const { t } = useT("career");
   const k = s.card;

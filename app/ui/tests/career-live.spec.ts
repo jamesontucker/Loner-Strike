@@ -60,13 +60,13 @@ function feed(o: { players: P[]; kills?: object[]; last?: number; score?: [numbe
 }
 const kill = (n: number, by: string, byId: string, byClan: number, bySide: string, of: string, ofId: string, ofClan: number, ofSide: string, weapon: string, hs = false) => ({ n, t: 90 + n, by, byId, byClan, bySide, of, ofId, ofClan, ofSide, hs, weapon, at: [0, 0], round: true });
 
-// your scrim against Sauna Rush on de_dust2: you and four of yours on T, theirs on CT
+// your scrim against Hiisi on de_dust2: you and four of yours on T, theirs on CT
 const US: P[] = [
   { n: 1, id: "you", name: "Tester", clan: 0, side: "T", at: [-420, 980], yaw: 90, k: 5, d: 3 },
-  { n: 2, id: "leek", name: "Leek", clan: 0, side: "T", at: [-1450, 1950], yaw: 80, k: 6, d: 4, alive: false },
-  { n: 3, id: "nap", name: "Nap", clan: 0, side: "T", at: [380, 330], yaw: 60, k: 4, d: 3 },
-  { n: 4, id: "celery", name: "Celery", clan: 0, side: "T", at: [-600, -700], yaw: 45, k: 2, d: 5 },
-  { n: 5, id: "squishy", name: "Squishy", clan: 0, side: "T", at: [-1800, 1200], yaw: 90, k: 3, d: 4 },
+  { n: 2, id: "leek", name: "Vex", clan: 0, side: "T", at: [-1450, 1950], yaw: 80, k: 6, d: 4, alive: false },
+  { n: 3, id: "nap", name: "Sable", clan: 0, side: "T", at: [380, 330], yaw: 60, k: 4, d: 3 },
+  { n: 4, id: "celery", name: "Mara", clan: 0, side: "T", at: [-600, -700], yaw: 45, k: 2, d: 5 },
+  { n: 5, id: "squishy", name: "Jace", clan: 0, side: "T", at: [-1800, 1200], yaw: 90, k: 3, d: 4 },
 ];
 const THEM: P[] = [
   { n: 6, id: "kiuas", name: "kiuas", clan: 1, side: "CT", at: [-1500, 2500], yaw: -90, k: 7, d: 3 },
@@ -111,11 +111,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("your night in your game: the map with everyone on it, the kill feed, kills and deaths as they come", async ({ page }) => {
-  const f1 = feed({ players: [...US, ...THEM], kills: [kill(14, "kiuas", "kiuas", 1, "CT", "Leek", "leek", 0, "T", "awp", true), kill(15, "Tester", "you", 0, "T", "sisu", "sisu", 1, "CT", "ak47")], last: 15, fallen: [{ at: [-1450, 1950], side: "T" }, { at: [250, 2300], side: "CT" }] });
-  // a second later: everyone moved on, Nap traded with tonttu, the bomb's down at A
+  const f1 = feed({ players: [...US, ...THEM], kills: [kill(14, "kiuas", "kiuas", 1, "CT", "Vex", "leek", 0, "T", "awp", true), kill(15, "Tester", "you", 0, "T", "sisu", "sisu", 1, "CT", "ak47")], last: 15, fallen: [{ at: [-1450, 1950], side: "T" }, { at: [250, 2300], side: "CT" }] });
+  // a second later: everyone moved on, Sable traded with tonttu, the bomb's down at A
   const us2 = moved(US, 60, 120).map((p) => (p.id === "nap" ? { ...p, alive: false, d: 4 } : p));
   const them2 = moved(THEM, -40, -60).map((p) => (p.id === "tonttu" ? { ...p, k: 6 } : p));
-  const f2 = feed({ players: [...us2, ...them2], kills: [kill(16, "tonttu", "tonttu", 1, "CT", "Nap", "nap", 0, "T", "m4a1")], last: 16, fallen: [{ at: [-1450, 1950], side: "T" }, { at: [250, 2300], side: "CT" }, { at: [440, 450], side: "T" }], bomb: [1150, 2500] });
+  const f2 = feed({ players: [...us2, ...them2], kills: [kill(16, "tonttu", "tonttu", 1, "CT", "Sable", "nap", 0, "T", "m4a1")], last: 16, fallen: [{ at: [-1450, 1950], side: "T" }, { at: [250, 2300], side: "CT" }, { at: [440, 450], side: "T" }], bomb: [1150, 2500] });
   // (the first answers for 4 s, then the next second's)
   const c = career({ playing: fixture("playing") }, "playing", [f1, f1, f1, f1, f2]);
   const { errors } = await open(page, { section: "career", handle: c.handle, game_open: true });
@@ -124,7 +124,7 @@ test("your night in your game: the map with everyone on it, the kill feed, kills
   await expect(map.locator("svg")).toBeVisible();
   await expect(map.locator("svg")).toHaveAttribute("aria-label", "de_dust2 from above, with everyone on it");
   const before = await map.locator('.lv-dot[data-name="Tester"]').evaluate((e) => (e as SVGGElement).style.transform);
-  // the living on the map (Leek and sisu are dead), you marked out
+  // the living on the map (Vex and sisu are dead), you marked out
   await expect(map.locator(".lv-dot")).toHaveCount(8);
   await expect(map.locator(".lv-dot.you text")).toHaveText("You");
   await expect(map.locator(".lv-dot.T")).toHaveCount(4);
@@ -133,19 +133,19 @@ test("your night in your game: the map with everyone on it, the kill feed, kills
   // the kill feed: who, the gun, a headshot, whom; you by name as "You"
   const rows = map.locator(".lv-feed li");
   await expect(rows).toHaveCount(2);
-  await expect(rows.first()).toHaveText(/kiuas\s*AWP\s*HS\s*Leek/);
+  await expect(rows.first()).toHaveText(/kiuas\s*AWP\s*HS\s*Vex/);
   await expect(rows.nth(1)).toHaveText(/You\s*AK-47\s*sisu/);
   // the score boxes by side, the roster with kills big and deaths small, the dead dimmed
   await expect(page.getByTestId("score-us")).toHaveClass(/\bT\b/);
-  const leek = page.getByTestId("live-player").filter({ hasText: "Leek" });
+  const leek = page.getByTestId("live-player").filter({ hasText: "Vex" });
   await expect(leek.locator(".lv-kd")).toHaveAttribute("aria-label", "6 kills, 4 deaths");
   await expect(leek).toHaveClass(/dead/);
   await expect(page.getByTestId("live-player").filter({ hasText: "kiuas" }).locator(".lv-kd b")).toHaveText("7");
   await shots(page, "career-live-night");
-  // a second later: Nap down, the trade in the feed, the bomb, dots moved
+  // a second later: Sable down, the trade in the feed, the bomb, dots moved
   await expect(rows).toHaveCount(3, { timeout: 10_000 });
-  await expect(rows.nth(2)).toHaveText(/tonttu\s*M4A1\s*Nap/);
-  await expect(page.getByTestId("live-player").filter({ hasText: "Nap" })).toHaveClass(/dead/);
+  await expect(rows.nth(2)).toHaveText(/tonttu\s*M4A1\s*Sable/);
+  await expect(page.getByTestId("live-player").filter({ hasText: "Sable" })).toHaveClass(/dead/);
   await expect(page.getByTestId("live-player").filter({ hasText: "tonttu" }).locator(".lv-kd b")).toHaveText("6");
   await expect(map.locator(".lv-bomb")).toBeVisible();
   await expect(map.locator(".lv-dot")).toHaveCount(7);
@@ -217,20 +217,20 @@ test("another clan's match: Watch live from the week, Replay later, then Replay 
   const p = (n: number, id: string, name: string, clan: 0 | 1, side: "T" | "CT", at: [number, number], k: number, d: number, alive = true): P => ({ n, id, name, clan, side, at, yaw: clan ? -90 : 90, k, d, alive });
   const players = [
     p(1, "lawnchair", "lawnchair", 0, "T", [-700, -600], 9, 2), p(2, "clamp", "clamp", 0, "T", [-1500, 1300], 7, 6), p(3, "kevin", "Kevin", 0, "T", [-300, 900], 16, 2), p(4, "radiator", "radiator", 0, "T", [400, 400], 10, 6), p(5, "soggy", "soggy", 0, "T", [-900, 300], 4, 6, false),
-    p(6, "quickscope", "qu1ckscope", 1, "CT", [1100, 2450], 6, 9), p(7, "hardscope", "H4rdscope", 1, "CT", [-1450, 2550], 5, 10), p(8, "crosshair", "xhair", 1, "CT", [200, 2200], 5, 9), p(9, "flick", "fl1ck", 1, "CT", [-400, 1600], 4, 10, false), p(10, "tapdance", "tapd4nce", 1, "CT", [700, 1300], 2, 8),
+    p(6, "quickscope", "Kelvin", 1, "CT", [1100, 2450], 6, 9), p(7, "hardscope", "Blitz", 1, "CT", [-1450, 2550], 5, 10), p(8, "crosshair", "Arlo", 1, "CT", [200, 2200], 5, 9), p(9, "flick", "Nix", 1, "CT", [-400, 1600], 4, 10, false), p(10, "tapdance", "Dune", 1, "CT", [700, 1300], 2, 8),
   ];
-  const f = feed({ players, match: mid, score: [7, 4], round: 12, speed: { own: 3, now: 1 }, kills: [kill(40, "Kevin", "kevin", 0, "T", "fl1ck", "flick", 1, "CT", "deagle", true)], last: 40 });
+  const f = feed({ players, match: mid, score: [7, 4], round: 12, speed: { own: 3, now: 1 }, kills: [kill(40, "Kevin", "kevin", 0, "T", "Nix", "flick", 1, "CT", "deagle", true)], last: 40 });
   const c = career({ league: v }, "league", [f]);
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  const card = page.locator(".wk-bgq .wk-well").filter({ hasText: "Night Shift" }).first();
+  const card = page.locator(".wk-bgq .wk-well").filter({ hasText: "Rampage Gaming" }).first();
   await expect(card).toContainText("7 : 4");
   await card.getByRole("button", { name: "Watch live" }).click();
   const watch = page.getByTestId("watch-match");
   await expect(watch).toBeVisible();
-  await expect(watch.locator(".wk-sb")).toContainText("Night Shift");
+  await expect(watch.locator(".wk-sb")).toContainText("Rampage Gaming");
   await expect(watch.locator(".wk-sc").first()).toHaveText("7");
   await expect(watch.getByTestId("live-map").locator(".lv-dot")).toHaveCount(8);
-  await expect(watch.locator(".lv-feed li").first()).toHaveText(/Kevin\s*Deagle\s*HS\s*fl1ck/);
+  await expect(watch.locator(".lv-feed li").first()).toHaveText(/Kevin\s*Deagle\s*HS\s*Nix/);
   await expect(watch.getByTestId("live-player").filter({ hasText: "Kevin" }).locator(".lv-kd")).toHaveAttribute("aria-label", "16 kills, 2 deaths");
   await expect(watch.getByTestId("live-player")).toHaveCount(10);
   await expect.poll(() => c.posts.find(([p]) => p.endsWith("/live/watch"))?.[1]).toEqual({ match: mid, speed: 1 });
@@ -257,7 +257,7 @@ test("another clan's match: Watch live from the week, Replay later, then Replay 
   expect(errors).toEqual([]);
 });
 
-test("regional cup and World Finals games: Watch live from the week and the League, Replay later, Replay once played", async ({ page }) => {
+test("regional cup and World Cyber Gathering games: Watch live from the week and the League, Replay later, Replay once played", async ({ page }) => {
   // (career-regions: a cup's game between two other clans running on the hidden server, another one played and recorded)
   const v = fixture("regions-watch");
   const q = 1048577;
@@ -271,14 +271,14 @@ test("regional cup and World Finals games: Watch live from the week and the Leag
   const f = feed({ players: [], match: run.match, score: [5, 3], round: 9, speed: { own: 3, now: 1 } });
   const c = career({ w: v }, "w", [f]);
   const { errors } = await open(page, { section: "career", handle: c.handle });
-  const card = page.locator(".wk-bgq .wk-well").filter({ hasText: "Dial Tone Cup" }).first();
+  const card = page.locator(".wk-bgq .wk-well").filter({ hasText: "CXL Cup" }).first();
   await expect(card).toContainText("5 : 3");
   await card.getByRole("button", { name: "Replay later" }).click();
   await expect.poll(() => c.posts.find(([p]) => p.endsWith("/live/keep"))?.[1]).toEqual({ fixture: q, keep: true });
   await expect(card.getByRole("button", { name: "Kept for Replay" })).toBeVisible();
   await card.getByRole("button", { name: "Watch live" }).click();
   const watch = page.getByTestId("watch-match");
-  await expect(watch.locator(".wk-sb")).toContainText("Dial Tone Cup");
+  await expect(watch.locator(".wk-sb")).toContainText("CXL Cup");
   await expect(watch.locator(".wk-sc").first()).toHaveText("5");
   await expect.poll(() => c.posts.find(([p]) => p.endsWith("/live/watch"))?.[1]).toEqual({ match: run.match, speed: 1 });
   await expect(watch.getByTestId("live-player")).toHaveCount(10);
@@ -292,7 +292,7 @@ test("regional cup and World Finals games: Watch live from the week and the Leag
   await rec.getByRole("button", { name: "Replay" }).click();
   await expect.poll(() => c.gets).toContain("/api/tools/recordings");
   expect(errors).toEqual([]);
-  // the World Finals played without you: a recorded game has Replay
+  // the World Cyber Gathering played without you: a recorded game has Replay
   const away = fixture("regions-away");
   away.world.lanGames[1].recording = "career-c_20430_1_f2097153_1_de_nuke_1.csv";
   const c2 = career({ a: away }, "a", [{ ok: true, on: false, why: "noton" }]);

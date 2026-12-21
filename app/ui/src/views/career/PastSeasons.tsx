@@ -1,6 +1,6 @@
 // League › Past seasons (UX-d P6): one front door for everything before this season. Your seasons
 // (how each ended, its big nights kept for Replay, its Locker room), the league's champions before
-// you and the World Finals, then where the rest of the past lives: Scoreboards, Trophies, Rivals,
+// you and the World Cyber Gathering, then where the rest of the past lives: Scoreboards, Trophies, Rivals,
 // your stats file and the Hall of Fame (the Careers page).
 import { useT } from "../../i18n";
 import { SectionHead } from "../../ui";

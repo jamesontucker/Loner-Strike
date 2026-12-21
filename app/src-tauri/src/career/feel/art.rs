@@ -294,11 +294,11 @@ mod tests {
         std::fs::create_dir_all(&d).unwrap();
         let o = Outcome {
             score: [16, 14],
-            teams: [vec![Line { name: "[bH]Nap".into(), id: "nap".into(), k: 27, d: 15, ..Default::default() }], vec![Line { name: "NS^toxic".into(), k: 21, d: 21, ..Default::default() }]],
+            teams: [vec![Line { name: "[bH]Sable".into(), id: "nap".into(), k: 27, d: 15, ..Default::default() }], vec![Line { name: "NS^toxic".into(), k: 21, d: 21, ..Default::default() }]],
             ..Default::default()
         };
         let svg = scoreboard_svg("Lonernet Open :: Week 6 :: bH vs NS", &o, "", None);
-        assert!(svg.contains("[bH]Nap") && svg.contains("Counter-Terrorists - 1 players") && svg.contains("Spectators: HLTV"));
+        assert!(svg.contains("[bH]Sable") && svg.contains("Counter-Terrorists - 1 players") && svg.contains("Spectators: HLTV"));
         let (png, w, _) = crate::share::card::rasterize(&svg, 800, 600).unwrap();
         assert_eq!(w, 800);
         assert!(png.len() > 1000);

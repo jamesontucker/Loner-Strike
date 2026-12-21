@@ -8,9 +8,17 @@
     },
     "clan": {
       "id": "bh",
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "region": "us",
-      "tag": "bH"
+      "tag": "aSc",
+      "logo": {
+        "sh": 0,
+        "pat": 3,
+        "sym": 38,
+        "c1": "#6b4a86",
+        "c2": "#4d3463",
+        "c3": "#d9cf8d"
+      }
     },
     "consequences": "standard",
     "created": 1765000000,
@@ -20,7 +28,7 @@
         "args": {
           "d": 4,
           "k": 20,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "id": "scrimStar",
@@ -32,7 +40,7 @@
         "args": {
           "d": 7,
           "k": 5,
-          "star": "Nap",
+          "star": "Sable",
           "starId": "nap"
         },
         "chan": "celery",
@@ -43,7 +51,7 @@
       {
         "answer": 0,
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "squishy",
         "id": "move",
@@ -53,7 +61,7 @@
       {
         "answer": 0,
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "leek",
         "id": "poach",
@@ -63,7 +71,7 @@
       {
         "answer": null,
         "args": {
-          "blamed": "Celery",
+          "blamed": "Mara",
           "blamedId": "celery",
           "g": "m",
           "od": 4,
@@ -91,7 +99,7 @@
       {
         "answer": null,
         "args": {
-          "name": "Celery"
+          "name": "Mara"
         },
         "chan": "celery",
         "id": "late",
@@ -534,7 +542,7 @@
       ],
       "level": "balanced",
       "maxrounds": 24,
-      "name": "Dial Tone League",
+      "name": "CXL Open",
       "news": [],
       "paused": false,
       "queue": [
@@ -712,7 +720,7 @@
           "map": "de_dust2",
           "them": 3,
           "us": 9,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "irc.scrimWon",
@@ -722,7 +730,7 @@
       },
       {
         "args": {
-          "name": "Nap",
+          "name": "Sable",
           "vs": 3
         },
         "chan": "#clan",
@@ -735,7 +743,7 @@
         "args": {
           "d": 4,
           "k": 20,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.say.0",
@@ -747,7 +755,7 @@
         "args": {
           "d": 4,
           "k": 20,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.say.1",
@@ -759,7 +767,7 @@
         "args": {
           "d": 7,
           "k": 5,
-          "star": "Nap",
+          "star": "Sable",
           "starId": "nap"
         },
         "chan": "celery",
@@ -772,7 +780,7 @@
         "args": {
           "d": 7,
           "k": 5,
-          "star": "Nap",
+          "star": "Sable",
           "starId": "nap"
         },
         "chan": "celery",
@@ -783,7 +791,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "squishy",
         "key": "events.move.say.0",
@@ -793,7 +801,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "squishy",
         "key": "events.move.say.1",
@@ -803,7 +811,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "squishy",
         "key": "events.move.say.2",
@@ -813,7 +821,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "leek",
         "key": "events.poach.say.0",
@@ -823,7 +831,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "leek",
         "key": "events.poach.say.1",
@@ -835,7 +843,7 @@
         "args": {
           "d": 4,
           "k": 20,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.choices.0.label",
@@ -847,7 +855,7 @@
         "args": {
           "d": 4,
           "k": 20,
-          "vs": "Sauna Rush"
+          "vs": "Hiisi"
         },
         "chan": "#clan",
         "key": "events.scrimStar.choices.0.reply",
@@ -859,7 +867,7 @@
         "args": {
           "d": 7,
           "k": 5,
-          "star": "Nap",
+          "star": "Sable",
           "starId": "nap"
         },
         "chan": "celery",
@@ -872,7 +880,7 @@
         "args": {
           "d": 7,
           "k": 5,
-          "star": "Nap",
+          "star": "Sable",
           "starId": "nap"
         },
         "chan": "celery",
@@ -883,7 +891,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "squishy",
         "key": "events.move.choices.0.label",
@@ -893,7 +901,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "squishy",
         "key": "events.move.choices.0.reply",
@@ -903,7 +911,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "leek",
         "key": "events.poach.choices.0.label",
@@ -913,7 +921,7 @@
       },
       {
         "args": {
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "leek",
         "key": "events.poach.choices.0.reply",
@@ -926,7 +934,7 @@
           "map": "de_dust2",
           "them": 16,
           "us": 4,
-          "vs": "Night Shift"
+          "vs": "Rampage Gaming"
         },
         "chan": "#clan",
         "key": "irc.matchLost",
@@ -936,7 +944,7 @@
       },
       {
         "args": {
-          "name": "Nap",
+          "name": "Sable",
           "vs": 4
         },
         "chan": "#clan",
@@ -947,7 +955,7 @@
       },
       {
         "args": {
-          "blamed": "Celery",
+          "blamed": "Mara",
           "blamedId": "celery",
           "g": "m",
           "od": 4,
@@ -962,7 +970,7 @@
       },
       {
         "args": {
-          "blamed": "Celery",
+          "blamed": "Mara",
           "blamedId": "celery",
           "g": "m",
           "od": 4,
@@ -977,7 +985,7 @@
       },
       {
         "args": {
-          "blamed": "Celery",
+          "blamed": "Mara",
           "blamedId": "celery",
           "g": "m",
           "od": 4,
@@ -1018,7 +1026,7 @@
       },
       {
         "args": {
-          "name": "Celery"
+          "name": "Mara"
         },
         "chan": "celery",
         "key": "events.late.say.0",
@@ -1028,7 +1036,7 @@
       },
       {
         "args": {
-          "name": "Celery"
+          "name": "Mara"
         },
         "chan": "celery",
         "key": "events.late.say.1",
@@ -1038,7 +1046,7 @@
       },
       {
         "args": {
-          "name": "Celery"
+          "name": "Mara"
         },
         "chan": "celery",
         "key": "events.late.say.2",
@@ -1067,7 +1075,7 @@
         "who": "ethan"
       }
     ],
-    "name": "Basement Heroes",
+    "name": "Ascension",
     "nights": [
       {
         "how": "",
@@ -1090,7 +1098,7 @@
               "args": {
                 "id": "leek",
                 "lost": 1,
-                "name": "Leek",
+                "name": "Vex",
                 "won": 3
               },
               "key": "coach.keepOpenings",
@@ -2565,7 +2573,7 @@
                 0,
                 0
               ],
-              "clutch": "Nap",
+              "clutch": "Sable",
               "plans": [],
               "rec": [],
               "side": "T",
@@ -2668,7 +2676,7 @@
                 "k3": 3,
                 "k4": 0,
                 "k5": 0,
-                "name": "Nap",
+                "name": "Sable",
                 "od": 0,
                 "ok": 2,
                 "plant": 2,
@@ -2687,7 +2695,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Leek",
+                "name": "Vex",
                 "od": 1,
                 "ok": 3,
                 "plant": 2,
@@ -2725,7 +2733,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Celery",
+                "name": "Mara",
                 "od": 3,
                 "ok": 0,
                 "plant": 1,
@@ -2744,7 +2752,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Squishy",
+                "name": "Jace",
                 "od": 0,
                 "ok": 1,
                 "plant": 0,
@@ -2880,7 +2888,7 @@
                 "d": 16,
                 "id": "nap",
                 "k": 15,
-                "name": "Nap"
+                "name": "Sable"
               },
               "key": "coach.keepBest",
               "kind": "keep",
@@ -5397,7 +5405,7 @@
                 0,
                 0
               ],
-              "clutch": "Nap",
+              "clutch": "Sable",
               "plans": [],
               "rec": [],
               "side": "T",
@@ -5501,7 +5509,7 @@
                 "k3": 1,
                 "k4": 1,
                 "k5": 0,
-                "name": "Nap",
+                "name": "Sable",
                 "od": 3,
                 "ok": 1,
                 "plant": 1,
@@ -5520,7 +5528,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Squishy",
+                "name": "Jace",
                 "od": 2,
                 "ok": 2,
                 "plant": 1,
@@ -5539,7 +5547,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Celery",
+                "name": "Mara",
                 "od": 4,
                 "ok": 1,
                 "plant": 1,
@@ -5558,7 +5566,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Leek",
+                "name": "Vex",
                 "od": 1,
                 "ok": 1,
                 "plant": 0,
@@ -5598,7 +5606,7 @@
                 "k3": 1,
                 "k4": 0,
                 "k5": 0,
-                "name": "clamp",
+                "name": "Brock",
                 "od": 1,
                 "ok": 5,
                 "plant": 2,
@@ -5617,7 +5625,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "lawnchair",
+                "name": "Riot",
                 "od": 1,
                 "ok": 5,
                 "plant": 3,
@@ -5655,7 +5663,7 @@
                 "k3": 1,
                 "k4": 0,
                 "k5": 0,
-                "name": "radiator",
+                "name": "Talon",
                 "od": 1,
                 "ok": 2,
                 "plant": 2,
@@ -5674,7 +5682,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "soggy",
+                "name": "Jinx",
                 "od": 3,
                 "ok": 0,
                 "plant": 0,
@@ -5911,51 +5919,115 @@
     "others": [
       {
         "id": "56k",
-        "name": "56k Warriors",
+        "name": "Lethal Injection",
         "region": "us",
-        "tag": "56k"
+        "tag": "LI",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 2,
+          "c1": "#1d1f19",
+          "c2": "#333828",
+          "c3": "#8fae4f"
+        }
       },
       {
         "id": "duh",
-        "name": "Dial-Up Heroes",
+        "name": "Velocity Gaming",
         "region": "us",
-        "tag": "DUH"
+        "tag": "vG",
+        "logo": {
+          "sh": 3,
+          "pat": 2,
+          "sym": 39,
+          "c1": "#24395c",
+          "c2": "#4b93b8",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "nsn",
-        "name": "No Scope Needed",
+        "name": "Absolute Zero",
         "region": "us",
-        "tag": "NSN"
+        "tag": "a0",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 28,
+          "c1": "#4b93b8",
+          "c2": "#357292",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "cad",
-        "name": "Ctrl Alt Defeat",
+        "name": "Kinetic",
         "region": "us",
-        "tag": "CAD"
+        "tag": "kNt",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 40,
+          "c1": "#e0912e",
+          "c2": "#b5701f",
+          "c3": "#1d1f19"
+        }
       },
       {
         "id": "pr",
-        "name": "Pixel Reapers",
+        "name": "Outlaws",
         "region": "us",
-        "tag": "PR"
+        "tag": "OL",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 6,
+          "c1": "#7c2a2a",
+          "c2": "#541d1d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "lb",
-        "name": "Last Bullet",
+        "name": "Syndicate",
         "region": "us",
-        "tag": "LB"
+        "tag": "SyN",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 23,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#d9cf8d"
+        }
       },
       {
         "id": "ns",
-        "name": "Night Shift",
+        "name": "Rampage Gaming",
         "region": "us",
-        "tag": "NS"
+        "tag": "rmp",
+        "logo": {
+          "sh": 6,
+          "pat": 2,
+          "sym": 3,
+          "c1": "#1d1f19",
+          "c2": "#c2452d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "sr",
-        "name": "Sauna Rush",
+        "name": "Hiisi",
         "region": "fi",
-        "tag": "SR"
+        "tag": "hii",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 38,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e9e6d8"
+        }
       }
     ],
     "pace": "own",
@@ -5980,7 +6052,7 @@
               "k": 9,
               "them": 3,
               "us": 9,
-              "vsName": "Sauna Rush"
+              "vsName": "Hiisi"
             },
             "count": 1,
             "key": "memories.nightScrimWon",
@@ -5990,7 +6062,7 @@
           },
           {
             "args": {
-              "vs": "Night Shift"
+              "vs": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.poach.0",
@@ -6004,7 +6076,7 @@
               "k": 4,
               "them": 16,
               "us": 4,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchLost",
@@ -6014,7 +6086,7 @@
           }
         ],
         "morale": 0,
-        "name": "Leek",
+        "name": "Vex",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -6045,7 +6117,7 @@
           {
             "args": {
               "vs": 3,
-              "vsName": "Sauna Rush"
+              "vsName": "Hiisi"
             },
             "count": 1,
             "key": "memories.clutched",
@@ -6059,7 +6131,7 @@
               "k": 20,
               "them": 3,
               "us": 9,
-              "vsName": "Sauna Rush"
+              "vsName": "Hiisi"
             },
             "count": 1,
             "key": "memories.nightScrimWon",
@@ -6071,7 +6143,7 @@
             "args": {
               "d": 4,
               "k": 20,
-              "vs": "Sauna Rush"
+              "vs": "Hiisi"
             },
             "count": 1,
             "key": "memories.scrimStar.0",
@@ -6082,7 +6154,7 @@
           {
             "args": {
               "vs": 4,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.clutched",
@@ -6096,7 +6168,7 @@
               "k": 15,
               "them": 16,
               "us": 4,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchLost",
@@ -6106,7 +6178,7 @@
           }
         ],
         "morale": 4,
-        "name": "Nap",
+        "name": "Sable",
         "pitch": 95,
         "pos": "awp",
         "region": "uk",
@@ -6140,7 +6212,7 @@
               "k": 5,
               "them": 3,
               "us": 9,
-              "vsName": "Sauna Rush"
+              "vsName": "Hiisi"
             },
             "count": 1,
             "key": "memories.nightScrimWon",
@@ -6152,7 +6224,7 @@
             "args": {
               "d": 7,
               "k": 5,
-              "star": "Nap",
+              "star": "Sable",
               "starId": "nap"
             },
             "count": 1,
@@ -6163,7 +6235,7 @@
           },
           {
             "args": {
-              "vs": "Night Shift"
+              "vs": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.move.other0",
@@ -6177,7 +6249,7 @@
               "k": 9,
               "them": 16,
               "us": 4,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchLost",
@@ -6187,7 +6259,7 @@
           }
         ],
         "morale": -2,
-        "name": "Celery",
+        "name": "Mara",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -6221,7 +6293,7 @@
               "k": 5,
               "them": 3,
               "us": 9,
-              "vsName": "Sauna Rush"
+              "vsName": "Hiisi"
             },
             "count": 1,
             "key": "memories.nightScrimWon",
@@ -6231,7 +6303,7 @@
           },
           {
             "args": {
-              "vs": "Night Shift"
+              "vs": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.move.0",
@@ -6245,7 +6317,7 @@
               "k": 10,
               "them": 16,
               "us": 4,
-              "vsName": "Night Shift"
+              "vsName": "Rampage Gaming"
             },
             "count": 1,
             "key": "memories.nightMatchLost",
@@ -6255,7 +6327,7 @@
           }
         ],
         "morale": 0,
-        "name": "Squishy",
+        "name": "Jace",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -6305,7 +6377,7 @@
         "id": "packetloss",
         "memories": [],
         "morale": 0,
-        "name": "pktl0ss",
+        "name": "Dex",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -6329,7 +6401,7 @@
         "id": "chokepoint",
         "memories": [],
         "morale": 0,
-        "name": "ch0kept",
+        "name": "Graves",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -6353,7 +6425,7 @@
         "id": "lagswitch",
         "memories": [],
         "morale": 0,
-        "name": "L4gSw1tch",
+        "name": "Shiv",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -6377,7 +6449,7 @@
         "id": "dialtone",
         "memories": [],
         "morale": 0,
-        "name": "d1altone",
+        "name": "Hank",
         "pitch": 85,
         "pos": "support",
         "region": "us",
@@ -6401,7 +6473,7 @@
         "id": "sixtyping",
         "memories": [],
         "morale": 0,
-        "name": "60p1ng",
+        "name": "Kestrel",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -6425,7 +6497,7 @@
         "id": "modem",
         "memories": [],
         "morale": 0,
-        "name": "m0d3m",
+        "name": "Zane",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -6449,7 +6521,7 @@
         "id": "handshake",
         "memories": [],
         "morale": 0,
-        "name": "hndshk",
+        "name": "Hawk",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -6473,7 +6545,7 @@
         "id": "busysignal",
         "memories": [],
         "morale": 0,
-        "name": "busys1gnal",
+        "name": "Benji",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -6497,7 +6569,7 @@
         "id": "aol",
         "memories": [],
         "morale": 0,
-        "name": "aOl_kw",
+        "name": "Milo",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -6521,7 +6593,7 @@
         "id": "baud",
         "memories": [],
         "morale": 0,
-        "name": "baudr8",
+        "name": "Ozzy",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -6545,7 +6617,7 @@
         "id": "quickscope",
         "memories": [],
         "morale": 0,
-        "name": "qu1ckscope",
+        "name": "Kelvin",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -6569,7 +6641,7 @@
         "id": "hardscope",
         "memories": [],
         "morale": 0,
-        "name": "H4rdscope",
+        "name": "Blitz",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -6593,7 +6665,7 @@
         "id": "crosshair",
         "memories": [],
         "morale": 0,
-        "name": "xhair",
+        "name": "Arlo",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -6617,7 +6689,7 @@
         "id": "flick",
         "memories": [],
         "morale": 0,
-        "name": "fl1ck",
+        "name": "Nix",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -6641,7 +6713,7 @@
         "id": "tapdance",
         "memories": [],
         "morale": 0,
-        "name": "tapd4nce",
+        "name": "Dune",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -6665,7 +6737,7 @@
         "id": "escape",
         "memories": [],
         "morale": 0,
-        "name": "EscKey",
+        "name": "Kai",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -6689,7 +6761,7 @@
         "id": "bluescreen",
         "memories": [],
         "morale": 0,
-        "name": "blu3screen",
+        "name": "Ash",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -6713,7 +6785,7 @@
         "id": "alttab",
         "memories": [],
         "morale": 0,
-        "name": "alttab",
+        "name": "Silas",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -6737,7 +6809,7 @@
         "id": "sysrq",
         "memories": [],
         "morale": 0,
-        "name": "SysRq",
+        "name": "Quinn",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -6761,7 +6833,7 @@
         "id": "taskmgr",
         "memories": [],
         "morale": 0,
-        "name": "taskmgr",
+        "name": "Bram",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -6785,7 +6857,7 @@
         "id": "deadpixel",
         "memories": [],
         "morale": 0,
-        "name": "d3adpixel",
+        "name": "Reno",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -6833,7 +6905,7 @@
         "id": "moire",
         "memories": [],
         "morale": 0,
-        "name": "moire",
+        "name": "Rowan",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -6857,7 +6929,7 @@
         "id": "aliasing",
         "memories": [],
         "morale": 0,
-        "name": "aliasing",
+        "name": "Shade",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -6881,7 +6953,7 @@
         "id": "vsync",
         "memories": [],
         "morale": 0,
-        "name": "vsync",
+        "name": "Boone",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -6905,7 +6977,7 @@
         "id": "magdump",
         "memories": [],
         "morale": 0,
-        "name": "m4gdump",
+        "name": "Dutch",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -6929,7 +7001,7 @@
         "id": "chamber",
         "memories": [],
         "morale": 0,
-        "name": "Ch4mber",
+        "name": "Vaughn",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -6953,7 +7025,7 @@
         "id": "reload",
         "memories": [],
         "morale": 0,
-        "name": "r3load",
+        "name": "Lex",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -6977,7 +7049,7 @@
         "id": "tracer",
         "memories": [],
         "morale": 0,
-        "name": "tr4cer",
+        "name": "Wraith",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -7001,7 +7073,7 @@
         "id": "casing",
         "memories": [],
         "morale": 0,
-        "name": "c4sing",
+        "name": "Marlow",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -7028,7 +7100,7 @@
         "id": "lawnchair",
         "memories": [],
         "morale": 0,
-        "name": "lawnchair",
+        "name": "Riot",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -7068,7 +7140,7 @@
           }
         ],
         "morale": 0,
-        "name": "clamp",
+        "name": "Brock",
         "pitch": 95,
         "pos": "entry",
         "region": "us",
@@ -7124,7 +7196,7 @@
         "id": "radiator",
         "memories": [],
         "morale": 0,
-        "name": "radiator",
+        "name": "Talon",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -7152,7 +7224,7 @@
         "id": "soggy",
         "memories": [],
         "morale": 0,
-        "name": "soggy",
+        "name": "Jinx",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -7315,7 +7387,8 @@
     "season": "spring",
     "version": 1,
     "week": 2,
-    "year": 2004
+    "year": 2004,
+    "worldNames": 2
   },
   "clock": {
     "asked": 0,
@@ -7366,22 +7439,22 @@
       {
         "id": "leek",
         "levels": [],
-        "name": "Leek"
+        "name": "Vex"
       },
       {
         "id": "nap",
         "levels": [],
-        "name": "Nap"
+        "name": "Sable"
       },
       {
         "id": "celery",
         "levels": [],
-        "name": "Celery"
+        "name": "Mara"
       },
       {
         "id": "squishy",
         "levels": [],
-        "name": "Squishy"
+        "name": "Jace"
       },
       {
         "id": "ethan",

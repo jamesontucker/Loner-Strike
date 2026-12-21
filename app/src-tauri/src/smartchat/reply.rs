@@ -661,16 +661,16 @@ pub fn answer_text(mode: PromptMode, v: &Value) -> Option<String> {
 /// says, never a made-up round.
 ///
 ///   [game] the clan's IRC channel · clan Dial-Up Demons   (or "[game] inferno classic" for a map)
-///   [card] Celery: dad gamer · warm tilty us, 31 years old · mood happy · lang en
+///   [card] Mara: dad gamer · warm tilty us, 31 years old · mood happy · lang en
 ///   [people] friend: you
 ///   [round] round 11 · us 4 them 6 · live                 (only with a score: the Try it sheet)
 ///   [you] alive
-///   [events] Celery likes you · you paused the match ...
+///   [events] Mara likes you · you paused the match ...
 ///   [memory] remembers: you promised in irc to hold b · calls them: clutch god
 ///   [chat]
-///   Leek>team: gg
-///   you>Celery: how's the kid?
-///   Celery>you:
+///   Vex>team: gg
+///   you>Mara: how's the kid?
+///   Mara>you:
 pub fn trained_prompt(r: &ReplyReq, fmt: u32) -> String {
     const DOT: &str = " \u{b7} ";
     let mut lines: Vec<String> = Vec::new();
@@ -772,7 +772,7 @@ fn card_arch(p: &str) -> String {
     }
 }
 
-/// A line of an earlier chat as the model's [chat] shows it ("Who>To: text"): an IRC line ("<Leek> gg")
+/// A line of an earlier chat as the model's [chat] shows it ("Who>To: text"): an IRC line ("<Vex> gg")
 /// was said to the channel, as team chat is; "Who: text" to everyone; anything else as it is.
 fn chat_line(l: &str) -> Option<String> {
     let l = l.trim();
@@ -1575,22 +1575,22 @@ mod tests {
     /// before, never a made-up round on dust2
     #[test]
     fn trained_prompt_outside_a_round() {
-        let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Celery", "persona": "dad gamer", "mood": "happy", "human": "you", "message": "how's the kid?",
-            "history": ["<Leek> gg", "<you> anyone on tonight?"], "context": {"place": "the clan's IRC channel", "clan": "Dial-Up Demons", "week": 3},
-            "traits": "warm tilty us, a man, 31 years old, plays rifler", "relation": "clanmate", "events": ["Celery likes you"],
+        let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Mara", "persona": "dad gamer", "mood": "happy", "human": "you", "message": "how's the kid?",
+            "history": ["<Vex> gg", "<you> anyone on tonight?"], "context": {"place": "the clan's IRC channel", "clan": "Dial-Up Demons", "week": 3},
+            "traits": "warm tilty us, a man, 31 years old, plays rifler", "relation": "clanmate", "events": ["Mara likes you"],
             "memory": ["you promised in irc to hold b on inferno"], "nickname": "boss", "lobby": "normal"})).unwrap().tidy();
         let p = trained_prompt(&r, 10);
         let body = p.split("<|im_start|>user\n").nth(1).unwrap().split("<|im_end|>").next().unwrap();
         assert_eq!(body, "[game] the clan's IRC channel \u{b7} clan Dial-Up Demons\n\
-            [card] Celery: dad gamer \u{b7} warm tilty us, a man, 31 years old, plays rifler \u{b7} mood happy \u{b7} lang en\n\
+            [card] Mara: dad gamer \u{b7} warm tilty us, a man, 31 years old, plays rifler \u{b7} mood happy \u{b7} lang en\n\
             [people] friend: you\n\
-            [events] Celery likes you\n\
+            [events] Mara likes you\n\
             [memory] remembers: you promised in irc to hold b on inferno \u{b7} calls them: boss\n\
             [chat]\n\
-            Leek>team: gg\n\
+            Vex>team: gg\n\
             you>team: anyone on tonight?\n\
-            you>Celery: how's the kid?\n\
-            Celery>you:");
+            you>Mara: how's the kid?\n\
+            Mara>you:");
         for gone in ["dust2", "[round]", "[you]", "m4a1", "$2400"] {
             assert!(!p.contains(gone), "{gone}: {p}");
         }
@@ -1640,7 +1640,7 @@ mod tests {
     /// Memories and a nickname reach the model's line about who it is; at most 3, cut to size.
     #[test]
     fn memory_and_nickname_in_the_prompt() {
-        let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Nap", "human": "Player", "message": "hi",
+        let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Sable", "human": "Player", "message": "hi",
             "memory": ["Player promised in irc to hold b on inferno", "Player clutched a 1v3 with you on inferno, 3 days ago", "Player teamkilled you on dust2, yesterday", "a fourth"],
             "nickname": "clutch god"})).unwrap().tidy();
         assert_eq!(r.memory.len(), 3);
@@ -1648,7 +1648,7 @@ mod tests {
         assert!(w.contains("remembers: Player promised in irc to hold b on inferno; Player clutched a 1v3 with you on inferno, 3 days ago; Player teamkilled you on dust2, yesterday"), "{w}");
         assert!(w.contains("calls Player \"clutch god\""), "{w}");
         assert!(!w.contains("a fourth"));
-        let none = serde_json::from_value::<ReplyReq>(json!({"bot": "Nap", "human": "Player"})).unwrap().tidy();
+        let none = serde_json::from_value::<ReplyReq>(json!({"bot": "Sable", "human": "Player"})).unwrap().tidy();
         assert!(!none.who().contains("remembers") && !none.who().contains("calls"));
     }
 

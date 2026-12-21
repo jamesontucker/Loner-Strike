@@ -2,7 +2,7 @@
 //! top, the other clans getting better over a season and over the years. The setting (Gentle /
 //! Normal / Steep) moves the whole curve; each clan still has its own form and growth (people.rs).
 //!
-//! - **Where it starts**: the Dial Tone League's clans as written, shifted by the setting when the
+//! - **Where it starts**: the CXL's clans as written, shifted by the setting when the
 //!   career starts (Gentle -5, Steep +4 on aim, reflexes, nerve and teamwork).
 //! - **Up the ladder**: a division's new clans are made around its level (ladder.rs), moved by the
 //!   setting (Gentle lower, Steep higher, more so the higher the division), plus a point a year
@@ -11,7 +11,7 @@
 //! - **Over a season**: after each of your match nights, every starter of the other clans in your
 //!   league may get a point in one skill (Gentle 15%, Normal 30%, Steep 45%; seeded; raised by
 //!   8/6 in a short season, so a season's growth is the same).
-//! - **At the World Finals**: the six world clans are made around their own level, moved by the
+//! - **At the World Cyber Gathering**: the six world clans are made around their own level, moved by the
 //!   setting (Gentle -7, Steep +3) but not by the years: the world's best are as good in any year.
 //! - **Gentle's soft top**: on Gentle, a rival bot's skill in the brain (its profile plus what its
 //!   personality adds) above 82 counts half (100 plays as 91), so no rival reaches the full pro
@@ -117,7 +117,7 @@ pub fn level(c: &Career, division: &str, base: (u32, u32)) -> (u32, u32) {
     (m(base.0), m(base.1))
 }
 
-/// The World Finals' level moved by the setting (worlds.rs): no year term, the world's best are
+/// The World Cyber Gathering's level moved by the setting (worlds.rs): no year term, the world's best are
 /// the world's best whatever the year. Gentle -7 puts their full-pro share near Gentle Invite's.
 pub fn worlds_shift(c: &Career) -> i32 {
     match setting(c) {
@@ -381,8 +381,8 @@ mod tests {
     }
 
     /// Bot skill shares at the pro end (CAREER-PLAN.md 9.4b, tactics-research/YARDSTICK.md): the
-    /// other clans of a division (or the World Finals) over many careers. Without `shift`, the old
-    /// World Finals: Normal's level whatever the setting. Without `knee`, no soft top.
+    /// other clans of a division (or the World Cyber Gathering) over many careers. Without `shift`, the old
+    /// World Cyber Gathering: Normal's level whatever the setting. Without `knee`, no soft top.
     /// Returns (mean profile, share 95+ on the profile, share 85+ in the brain, share 95+ in the
     /// brain), the brain's skill being the profile plus the personality at `personality`.
     fn pro_end(setting: &str, at: &str, year: u32, shift: bool, knee: bool, personality: u32, careers: usize) -> (f32, f32, f32, f32) {
@@ -413,11 +413,11 @@ mod tests {
         let n = 120;
         let before = |s: &str, at: &str| pro_end(s, at, 2007, false, false, 100, n);
         let after = |s: &str, at: &str| pro_end(s, at, 2007, true, true, 100, n);
-        // before: Gentle met the World Finals' full pros as Normal does, many more than at its own Invite
+        // before: Gentle met the World Cyber Gathering's full pros as Normal does, many more than at its own Invite
         let wn = before("normal", "worlds");
         assert_eq!(before("gentle", "worlds"), wn);
         assert!(wn.1 > 0.25 && wn.3 > 0.5 && before("gentle", "invite").1 < 0.05, "{wn:?}");
-        // the shift alone: Gentle's World Finals about as tough as its Invite
+        // the shift alone: Gentle's World Cyber Gathering about as tough as its Invite
         let (ws, is) = (pro_end("gentle", "worlds", 2007, true, false, 100, n), before("gentle", "invite"));
         assert!(ws.0 < wn.0 - 5.0 && (ws.1 - is.1).abs() < 0.04, "{ws:?} {is:?}");
         // with the soft top: no rival on Gentle at the full pro end in the brain, personality and
@@ -429,7 +429,7 @@ mod tests {
             }
         }
         assert!(after("gentle", "invite").2 < before("gentle", "invite").2);
-        // Normal as it was; Steep's World Finals tougher than Normal's
+        // Normal as it was; Steep's World Cyber Gathering tougher than Normal's
         for at in ["invite", "worlds"] {
             assert_eq!(after("normal", at), before("normal", at), "{at}");
         }

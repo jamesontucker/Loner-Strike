@@ -699,7 +699,7 @@ pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
 }
 
 /// The research books are pro play (the CPL/ESL teams, the 2008 league demos): a lower division plays a simpler
-/// version of them (`tier`: 0 Open, 1 Main, 2 Premier, 3 Invite and the World Finals). Open and Main clans
+/// version of them (`tier`: 0 Open, 1 Main, 2 Premier, 3 Invite and the World Cyber Gathering). Open and Main clans
 /// keep the plays that are simple enough for their level - fewer groups, fewer synced waits and calls, no fakes
 /// in Open - with defaults and rushes weighted up, less utility (Open: a flash at most; Main: no smokes) and
 /// looser timing (no waits on a teammate's time); Premier and up play the whole book.
@@ -778,7 +778,7 @@ pub fn era_book_any(map: &str, style_name: &str, year: u32, tier: u8) -> Option<
 
 pub const TIER_PRO: u8 = 3;
 
-/// A Career night's level: its league division (Open 0, Main 1, Premier 2, Invite 3); the World Finals (`lan`) are 3
+/// A Career night's level: its league division (Open 0, Main 1, Premier 2, Invite 3); the World Cyber Gathering (`lan`) are 3
 pub fn tier_of(division: &str, kind: &str) -> u8 {
     if kind == "lan" {
         return TIER_PRO;

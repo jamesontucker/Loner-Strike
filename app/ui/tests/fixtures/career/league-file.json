@@ -1376,7 +1376,7 @@
     "sparring": {
       "colors": [],
       "key": "sparring",
-      "name": "Sauna Rush",
+      "name": "Hiisi",
       "players": [
         {
           "age": 23,
@@ -1497,7 +1497,7 @@
       "region": "fi",
       "strength": 64,
       "style": "slow",
-      "tag": "SR"
+      "tag": "hii"
     },
     "start": 0,
     "tiers": [

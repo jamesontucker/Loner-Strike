@@ -58,8 +58,8 @@ export function until(at: number, now: number) {
 
 // ---- This week ---------------------------------------------------------------------------
 
-/** A practice match's sparring clan and how it plays, as a sentence: "Sauna Rush on AWPs",
- *  "Sauna Rush playing like your rival (Night Shift)" (U-063: the picker's labels stay labels) */
+/** A practice match's sparring clan and how it plays, as a sentence: "Hiisi on AWPs",
+ *  "Hiisi playing like your rival (Rampage Gaming)" (U-063: the picker's labels stay labels) */
 export function sparLine(n: Night, c?: CareerData) {
   const name = (id: string) => (id === c?.clan.id ? c.clan.name : c?.others.find((o) => o.id === id)?.name);
   const clan = (n.vs && name(n.vs)) || tr("career:practice.sparClan");

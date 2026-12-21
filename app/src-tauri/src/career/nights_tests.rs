@@ -81,7 +81,7 @@ fn n01_a_mixed_night_is_cut_at_the_last_good_round() {
         score: [6, 3],
         log: vec![Round { w: 0, ..Default::default() }, Round { w: 1, ..Default::default() }, Round { w: 0, ..Default::default() }, Round { w: 0, mixed: true, ..Default::default() }, Round { w: 0, ..Default::default() }],
         kills: vec![k(0, "leek", "kev"), k(1, "kev", "leek"), k(2, "leek", "kev"), k(3, "leek", "celery"), k(4, "nap", "celery")],
-        teams: [vec![Line { id: "leek".into(), name: "Leek".into(), k: 3, d: 1, ..Default::default() }, Line { id: "nap".into(), name: "Nap".into(), k: 1, ..Default::default() }], vec![Line { id: "kev".into(), name: "Kevin".into(), k: 1, d: 2, ..Default::default() }]],
+        teams: [vec![Line { id: "leek".into(), name: "Vex".into(), k: 3, d: 1, ..Default::default() }, Line { id: "nap".into(), name: "Sable".into(), k: 1, ..Default::default() }], vec![Line { id: "kev".into(), name: "Kevin".into(), k: 1, d: 2, ..Default::default() }]],
         ..Default::default()
     };
     let cut = o.log.iter().position(|r| r.mixed).unwrap();

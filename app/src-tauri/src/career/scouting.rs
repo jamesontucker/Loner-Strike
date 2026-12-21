@@ -139,13 +139,13 @@ mod tests {
     #[test]
     fn what_they_ran_from_your_nights_and_their_matches() {
         let mut c = super::super::new_career("c-scout", "cstrike", 1);
-        // your night vs Night Shift: they're team 1. Round 1: they won on T with "Pick, then A";
+        // your night vs Rampage Gaming: they're team 1. Round 1: they won on T with "Pick, then A";
         // round 2: you won on CT (they were T, "Pick, then A" lost); round 3: you won on T (they CT "3-1-1 A")
         let o = Outcome { log: vec![r(1, "T", "Pick, then A", "2-1-2"), r(0, "CT", "Pick, then A", "3-1-1 A"), r(0, "T", "Execute A", "3-1-1 A")], ..Default::default() };
         let n = c.night_mut("w1").unwrap();
         n.state = "done".into();
         n.result = Some(o);
-        // a league match, Night Shift as the fixture's second clan: they won on T with "Pick, then B"
+        // a league match, Rampage Gaming as the fixture's second clan: they won on T with "Pick, then B"
         let s = c.league.as_mut().unwrap();
         s.fixtures.push(Fixture { a: "lb".into(), b: "ns".into(), log: vec![r(1, "T", "Pick, then B", "2-2-1 B")], score: Some([0, 1]), ..Default::default() });
         let rep = report(&c, "ns");

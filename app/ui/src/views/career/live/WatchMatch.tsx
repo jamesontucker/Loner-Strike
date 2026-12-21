@@ -16,12 +16,12 @@ import { KD, LiveMap } from "./LiveMap";
 import { useLive, useWatchSpeed, type LivePlayer } from "./useLive";
 import "../week.css";
 
-/** regions.rs queue entries: a regional cup's game from CUP_BASE, a World Finals game from LAN_BASE */
+/** regions.rs queue entries: a regional cup's game from CUP_BASE, a World Cyber Gathering game from LAN_BASE */
 const CUP_BASE = 1 << 20;
 const LAN_BASE = 1 << 21;
 
 /** A match between two other clans by its queue entry: a league fixture, a regional cup's game or a
- *  World Finals game (the world view's), with what the page heads it with */
+ *  World Cyber Gathering game (the world view's), with what the page heads it with */
 export type Game = { q: number; a: string; b: string; map: string; score: [number, number] | null; recording?: string | null; keep?: boolean; head: string };
 export function gameOf(view: View, q: number, t: T): Game | null {
   const c = view.career;
@@ -82,7 +82,7 @@ export function KeepButton({ view, setView, fixture, night, kept }: { view: View
         // (the page shows it at once; the next look at the career has it too)
         const next: View = structuredClone(view);
         if (fixture !== undefined && fixture < CUP_BASE && next.career.league?.fixtures[fixture]) next.career.league.fixtures[fixture].keep = !kept;
-        // (a cup's or the World Finals' game: the world view's)
+        // (a cup's or the World Cyber Gathering's game: the world view's)
         for (const g of [...(next.world?.lanGames ?? []), ...(next.world?.cups ?? []).flatMap((k) => k.games)]) if (g.q === fixture) g.keep = !kept;
         const nn = night ? next.career.nights.find((n) => n.id === night) : undefined;
         if (nn) (nn as { keepRecording?: boolean }).keepRecording = !kept;
@@ -97,7 +97,7 @@ export function KeepButton({ view, setView, fixture, night, kept }: { view: View
 export default function WatchMatch({ which, view, setView, openTab }: { which: string } & TabProps) {
   const { t } = useT("career");
   const c = view.career;
-  // "match:<queue entry>:<match id>" (a league fixture's index, a cup's or the World Finals' code)
+  // "match:<queue entry>:<match id>" (a league fixture's index, a cup's or the World Cyber Gathering's code)
   const [, idx, mid] = which.split(":");
   const i = Number(idx);
   const s = c.league;

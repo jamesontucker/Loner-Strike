@@ -2,9 +2,17 @@
   "career": {
     "clan": {
       "id": "bh",
-      "name": "Basement Heroes",
+      "name": "Ascension",
       "region": "us",
-      "tag": "bH"
+      "tag": "aSc",
+      "logo": {
+        "sh": 0,
+        "pat": 3,
+        "sym": 38,
+        "c1": "#6b4a86",
+        "c2": "#4d3463",
+        "c3": "#d9cf8d"
+      }
     },
     "consequences": "standard",
     "created": 1765000000,
@@ -438,7 +446,7 @@
       ],
       "level": "balanced",
       "maxrounds": 24,
-      "name": "Dial Tone League",
+      "name": "CXL Open",
       "news": [],
       "paused": false,
       "queue": [],
@@ -588,7 +596,7 @@
           "map": "de_inferno",
           "them": 14,
           "us": 16,
-          "vs": "Gato Preto"
+          "vs": "Feito no Rio"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -600,7 +608,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Gato Preto"
+          "vs": "Feito no Rio"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -612,7 +620,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Gato Preto"
+          "vs": "Feito no Rio"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -624,7 +632,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Gato Preto"
+          "vs": "Feito no Rio"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -663,7 +671,7 @@
           "map": "de_train",
           "them": 14,
           "us": 16,
-          "vs": "Kvass"
+          "vs": "Vortex.pro"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -675,7 +683,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Kvass"
+          "vs": "Vortex.pro"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -687,7 +695,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Kvass"
+          "vs": "Vortex.pro"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -699,7 +707,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Kvass"
+          "vs": "Vortex.pro"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -738,7 +746,7 @@
           "map": "de_dust2",
           "them": 14,
           "us": 16,
-          "vs": "Polar Night"
+          "vs": "ratsports"
         },
         "chan": "#clan",
         "key": "irc.matchWon",
@@ -750,7 +758,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Polar Night"
+          "vs": "ratsports"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.0",
@@ -762,7 +770,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Polar Night"
+          "vs": "ratsports"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.1",
@@ -774,7 +782,7 @@
         "args": {
           "them": 14,
           "us": 16,
-          "vs": "Polar Night"
+          "vs": "ratsports"
         },
         "chan": "#clan",
         "key": "events.afterWin.say.2",
@@ -811,7 +819,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Leek"
+          "name": "Vex"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -822,7 +830,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Squishy"
+          "name": "Jace"
         },
         "chan": "#clan",
         "key": "irc.grew.nerve",
@@ -833,7 +841,7 @@
       {
         "args": {
           "g": "m",
-          "name": "Nap"
+          "name": "Sable"
         },
         "chan": "#clan",
         "key": "irc.grew.reflexes",
@@ -853,7 +861,7 @@
         "who": "*"
       }
     ],
-    "name": "Basement Heroes",
+    "name": "Ascension",
     "nights": [
       {
         "how": "",
@@ -1460,7 +1468,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Leek",
+                "name": "Vex",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1479,7 +1487,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Celery",
+                "name": "Mara",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1498,7 +1506,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Squishy",
+                "name": "Jace",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1517,7 +1525,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Nap",
+                "name": "Sable",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1557,7 +1565,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "tup1",
+                "name": "brunin",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1576,7 +1584,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "farof4",
+                "name": "cugo",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1595,7 +1603,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "revont",
+                "name": "nuk",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1614,7 +1622,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "g4to",
+                "name": "fax",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -1633,7 +1641,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "p1ranha",
+                "name": "KOKO",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2003,7 +2011,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Leek",
+                "name": "Vex",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2022,7 +2030,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Celery",
+                "name": "Mara",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2041,7 +2049,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Squishy",
+                "name": "Jace",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2060,7 +2068,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Nap",
+                "name": "Sable",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2100,7 +2108,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "sp4tnik",
+                "name": "Snoozy",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2119,7 +2127,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "bors4",
+                "name": "F_1SH",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2138,7 +2146,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "kv4s",
+                "name": "Sully",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2157,7 +2165,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "t0lstoy",
+                "name": "gruuve",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2176,7 +2184,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "medv3d",
+                "name": "TeX",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2588,7 +2596,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Celery",
+                "name": "Mara",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2607,7 +2615,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Leek",
+                "name": "Vex",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2626,7 +2634,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Squishy",
+                "name": "Jace",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2645,7 +2653,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "Nap",
+                "name": "Sable",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2685,7 +2693,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "p0hj0la",
+                "name": "neon",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2704,7 +2712,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "kaam0s",
+                "name": "Wizzard",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2723,7 +2731,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "h4n",
+                "name": "RoaminR",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2742,7 +2750,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "s4una",
+                "name": "goro",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2761,7 +2769,7 @@
                 "k3": 0,
                 "k4": 0,
                 "k5": 0,
-                "name": "lumi5",
+                "name": "PopsT",
                 "od": 0,
                 "ok": 0,
                 "plant": 0,
@@ -2782,99 +2790,211 @@
     "others": [
       {
         "id": "56k",
-        "name": "56k Warriors",
+        "name": "Lethal Injection",
         "region": "us",
-        "tag": "56k"
+        "tag": "LI",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 2,
+          "c1": "#1d1f19",
+          "c2": "#333828",
+          "c3": "#8fae4f"
+        }
       },
       {
         "id": "duh",
-        "name": "Dial-Up Heroes",
+        "name": "Velocity Gaming",
         "region": "us",
-        "tag": "DUH"
+        "tag": "vG",
+        "logo": {
+          "sh": 3,
+          "pat": 2,
+          "sym": 39,
+          "c1": "#24395c",
+          "c2": "#4b93b8",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "nsn",
-        "name": "No Scope Needed",
+        "name": "Absolute Zero",
         "region": "us",
-        "tag": "NSN"
+        "tag": "a0",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 28,
+          "c1": "#4b93b8",
+          "c2": "#357292",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "cad",
-        "name": "Ctrl Alt Defeat",
+        "name": "Kinetic",
         "region": "us",
-        "tag": "CAD"
+        "tag": "kNt",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 40,
+          "c1": "#e0912e",
+          "c2": "#b5701f",
+          "c3": "#1d1f19"
+        }
       },
       {
         "id": "pr",
-        "name": "Pixel Reapers",
+        "name": "Outlaws",
         "region": "us",
-        "tag": "PR"
+        "tag": "OL",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 6,
+          "c1": "#7c2a2a",
+          "c2": "#541d1d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "lb",
-        "name": "Last Bullet",
+        "name": "Syndicate",
         "region": "us",
-        "tag": "LB"
+        "tag": "SyN",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 23,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#d9cf8d"
+        }
       },
       {
         "id": "ns",
-        "name": "Night Shift",
+        "name": "Rampage Gaming",
         "region": "us",
-        "tag": "NS"
+        "tag": "rmp",
+        "logo": {
+          "sh": 6,
+          "pat": 2,
+          "sym": 3,
+          "c1": "#1d1f19",
+          "c2": "#c2452d",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "id": "sr",
-        "name": "Sauna Rush",
+        "name": "Hiisi",
         "region": "fi",
-        "tag": "SR"
+        "tag": "hii",
+        "logo": {
+          "sh": 7,
+          "pat": 0,
+          "sym": 38,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "wf1",
-        "name": "Frostbyte Five",
+        "name": "Pirates in Pyjamas",
         "region": "se",
         "style": "awp",
-        "tag": "fb5"
+        "tag": "PiP",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 20,
+          "c1": "#e3b02b",
+          "c2": "#b5891c",
+          "c3": "#1d1f19"
+        }
       },
       {
         "division": "world",
         "id": "wf2",
-        "name": "Kebab Shop Kings",
+        "name": "SX Esports",
         "region": "de",
         "style": "slow",
-        "tag": "KSK"
+        "tag": "SX",
+        "logo": {
+          "sh": 5,
+          "pat": 0,
+          "sym": 15,
+          "c1": "#1d1f19",
+          "c2": "#2d3126",
+          "c3": "#4b93b8"
+        }
       },
       {
         "division": "world",
         "id": "wf3",
-        "name": "Gato Preto",
+        "name": "Feito no Rio",
         "region": "br",
         "style": "fakes",
-        "tag": "GP"
+        "tag": "FnR",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 11,
+          "c1": "#2f6b4f",
+          "c2": "#22513b",
+          "c3": "#e3b02b"
+        }
       },
       {
         "division": "world",
         "id": "wf4",
-        "name": "Polar Night",
+        "name": "ratsports",
         "region": "fi",
         "style": "rush",
-        "tag": "PN"
+        "tag": "rat",
+        "logo": {
+          "sh": 1,
+          "pat": 0,
+          "sym": 19,
+          "c1": "#c2452d",
+          "c2": "#8f3020",
+          "c3": "#e9e6d8"
+        }
       },
       {
         "division": "world",
         "id": "wf5",
-        "name": "Seoul Static",
+        "name": "WeMade WOLF",
         "region": "kr",
         "style": "plain",
-        "tag": "SST"
+        "tag": "WOLF",
+        "logo": {
+          "sh": 0,
+          "pat": 0,
+          "sym": 21,
+          "c1": "#e0912e",
+          "c2": "#b5701f",
+          "c3": "#1d1f19"
+        }
       },
       {
         "division": "world",
         "id": "wf6",
-        "name": "Kvass",
+        "name": "Vortex.pro",
         "region": "ru",
         "style": "slow",
-        "tag": "kvs"
+        "tag": "Vx",
+        "logo": {
+          "sh": 1,
+          "pat": 6,
+          "sym": 29,
+          "c1": "#1d1f19",
+          "c2": "#e0912e",
+          "c3": "#e9e6d8"
+        }
       }
     ],
     "pace": "own",
@@ -2901,7 +3021,7 @@
               "k": 13,
               "them": 14,
               "us": 16,
-              "vsName": "Gato Preto"
+              "vsName": "Feito no Rio"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2915,7 +3035,7 @@
               "k": 13,
               "them": 14,
               "us": 16,
-              "vsName": "Kvass"
+              "vsName": "Vortex.pro"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2929,7 +3049,7 @@
               "k": 15,
               "them": 14,
               "us": 16,
-              "vsName": "Polar Night"
+              "vsName": "ratsports"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2939,7 +3059,7 @@
           }
         ],
         "morale": 5,
-        "name": "Leek",
+        "name": "Vex",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -2975,7 +3095,7 @@
               "k": 10,
               "them": 14,
               "us": 16,
-              "vsName": "Gato Preto"
+              "vsName": "Feito no Rio"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -2989,7 +3109,7 @@
               "k": 10,
               "them": 14,
               "us": 16,
-              "vsName": "Kvass"
+              "vsName": "Vortex.pro"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3003,7 +3123,7 @@
               "k": 10,
               "them": 14,
               "us": 16,
-              "vsName": "Polar Night"
+              "vsName": "ratsports"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3013,7 +3133,7 @@
           }
         ],
         "morale": 3,
-        "name": "Nap",
+        "name": "Sable",
         "pitch": 95,
         "pos": "awp",
         "region": "uk",
@@ -3048,7 +3168,7 @@
               "k": 13,
               "them": 14,
               "us": 16,
-              "vsName": "Gato Preto"
+              "vsName": "Feito no Rio"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3062,7 +3182,7 @@
               "k": 13,
               "them": 14,
               "us": 16,
-              "vsName": "Kvass"
+              "vsName": "Vortex.pro"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3076,7 +3196,7 @@
               "k": 16,
               "them": 14,
               "us": 16,
-              "vsName": "Polar Night"
+              "vsName": "ratsports"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3086,7 +3206,7 @@
           }
         ],
         "morale": 4,
-        "name": "Celery",
+        "name": "Mara",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -3122,7 +3242,7 @@
               "k": 10,
               "them": 14,
               "us": 16,
-              "vsName": "Gato Preto"
+              "vsName": "Feito no Rio"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3136,7 +3256,7 @@
               "k": 10,
               "them": 14,
               "us": 16,
-              "vsName": "Kvass"
+              "vsName": "Vortex.pro"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3150,7 +3270,7 @@
               "k": 12,
               "them": 14,
               "us": 16,
-              "vsName": "Polar Night"
+              "vsName": "ratsports"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3160,7 +3280,7 @@
           }
         ],
         "morale": 3,
-        "name": "Squishy",
+        "name": "Jace",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3195,7 +3315,7 @@
               "k": 4,
               "them": 14,
               "us": 16,
-              "vsName": "Gato Preto"
+              "vsName": "Feito no Rio"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3209,7 +3329,7 @@
               "k": 4,
               "them": 14,
               "us": 16,
-              "vsName": "Kvass"
+              "vsName": "Vortex.pro"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3223,7 +3343,7 @@
               "k": 8,
               "them": 14,
               "us": 16,
-              "vsName": "Polar Night"
+              "vsName": "ratsports"
             },
             "count": 1,
             "key": "memories.nightMatchWon",
@@ -3258,7 +3378,7 @@
         "id": "packetloss",
         "memories": [],
         "morale": 0,
-        "name": "pktl0ss",
+        "name": "Dex",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -3282,7 +3402,7 @@
         "id": "chokepoint",
         "memories": [],
         "morale": 0,
-        "name": "ch0kept",
+        "name": "Graves",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -3306,7 +3426,7 @@
         "id": "lagswitch",
         "memories": [],
         "morale": 0,
-        "name": "L4gSw1tch",
+        "name": "Shiv",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -3330,7 +3450,7 @@
         "id": "dialtone",
         "memories": [],
         "morale": 0,
-        "name": "d1altone",
+        "name": "Hank",
         "pitch": 85,
         "pos": "support",
         "region": "us",
@@ -3354,7 +3474,7 @@
         "id": "sixtyping",
         "memories": [],
         "morale": 0,
-        "name": "60p1ng",
+        "name": "Kestrel",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -3378,7 +3498,7 @@
         "id": "modem",
         "memories": [],
         "morale": 0,
-        "name": "m0d3m",
+        "name": "Zane",
         "pitch": 110,
         "pos": "entry",
         "region": "us",
@@ -3402,7 +3522,7 @@
         "id": "handshake",
         "memories": [],
         "morale": 0,
-        "name": "hndshk",
+        "name": "Hawk",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -3426,7 +3546,7 @@
         "id": "busysignal",
         "memories": [],
         "morale": 0,
-        "name": "busys1gnal",
+        "name": "Benji",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -3450,7 +3570,7 @@
         "id": "aol",
         "memories": [],
         "morale": 0,
-        "name": "aOl_kw",
+        "name": "Milo",
         "pitch": 115,
         "pos": "lurk",
         "region": "us",
@@ -3474,7 +3594,7 @@
         "id": "baud",
         "memories": [],
         "morale": 0,
-        "name": "baudr8",
+        "name": "Ozzy",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -3498,7 +3618,7 @@
         "id": "quickscope",
         "memories": [],
         "morale": 0,
-        "name": "qu1ckscope",
+        "name": "Kelvin",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -3522,7 +3642,7 @@
         "id": "hardscope",
         "memories": [],
         "morale": 0,
-        "name": "H4rdscope",
+        "name": "Blitz",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3546,7 +3666,7 @@
         "id": "crosshair",
         "memories": [],
         "morale": 0,
-        "name": "xhair",
+        "name": "Arlo",
         "pitch": 95,
         "pos": "support",
         "region": "us",
@@ -3570,7 +3690,7 @@
         "id": "flick",
         "memories": [],
         "morale": 0,
-        "name": "fl1ck",
+        "name": "Nix",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3594,7 +3714,7 @@
         "id": "tapdance",
         "memories": [],
         "morale": 0,
-        "name": "tapd4nce",
+        "name": "Dune",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -3618,7 +3738,7 @@
         "id": "escape",
         "memories": [],
         "morale": 0,
-        "name": "EscKey",
+        "name": "Kai",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3642,7 +3762,7 @@
         "id": "bluescreen",
         "memories": [],
         "morale": 0,
-        "name": "blu3screen",
+        "name": "Ash",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -3666,7 +3786,7 @@
         "id": "alttab",
         "memories": [],
         "morale": 0,
-        "name": "alttab",
+        "name": "Silas",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3690,7 +3810,7 @@
         "id": "sysrq",
         "memories": [],
         "morale": 0,
-        "name": "SysRq",
+        "name": "Quinn",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -3714,7 +3834,7 @@
         "id": "taskmgr",
         "memories": [],
         "morale": 0,
-        "name": "taskmgr",
+        "name": "Bram",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -3738,7 +3858,7 @@
         "id": "deadpixel",
         "memories": [],
         "morale": 0,
-        "name": "d3adpixel",
+        "name": "Reno",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3786,7 +3906,7 @@
         "id": "moire",
         "memories": [],
         "morale": 0,
-        "name": "moire",
+        "name": "Rowan",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -3810,7 +3930,7 @@
         "id": "aliasing",
         "memories": [],
         "morale": 0,
-        "name": "aliasing",
+        "name": "Shade",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3834,7 +3954,7 @@
         "id": "vsync",
         "memories": [],
         "morale": 0,
-        "name": "vsync",
+        "name": "Boone",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -3858,7 +3978,7 @@
         "id": "magdump",
         "memories": [],
         "morale": 0,
-        "name": "m4gdump",
+        "name": "Dutch",
         "pitch": 105,
         "pos": "entry",
         "region": "us",
@@ -3882,7 +4002,7 @@
         "id": "chamber",
         "memories": [],
         "morale": 0,
-        "name": "Ch4mber",
+        "name": "Vaughn",
         "pitch": 95,
         "pos": "awp",
         "region": "us",
@@ -3906,7 +4026,7 @@
         "id": "reload",
         "memories": [],
         "morale": 0,
-        "name": "r3load",
+        "name": "Lex",
         "pitch": 90,
         "pos": "support",
         "region": "us",
@@ -3930,7 +4050,7 @@
         "id": "tracer",
         "memories": [],
         "morale": 0,
-        "name": "tr4cer",
+        "name": "Wraith",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -3954,7 +4074,7 @@
         "id": "casing",
         "memories": [],
         "morale": 0,
-        "name": "c4sing",
+        "name": "Marlow",
         "pitch": 85,
         "pos": "anchor",
         "region": "us",
@@ -3978,7 +4098,7 @@
         "id": "lawnchair",
         "memories": [],
         "morale": 0,
-        "name": "lawnchair",
+        "name": "Riot",
         "pitch": 100,
         "pos": "awp",
         "region": "us",
@@ -4002,7 +4122,7 @@
         "id": "clamp",
         "memories": [],
         "morale": 0,
-        "name": "clamp",
+        "name": "Brock",
         "pitch": 95,
         "pos": "entry",
         "region": "us",
@@ -4050,7 +4170,7 @@
         "id": "radiator",
         "memories": [],
         "morale": 0,
-        "name": "radiator",
+        "name": "Talon",
         "pitch": 90,
         "pos": "anchor",
         "region": "us",
@@ -4074,7 +4194,7 @@
         "id": "soggy",
         "memories": [],
         "morale": 0,
-        "name": "soggy",
+        "name": "Jinx",
         "pitch": 110,
         "pos": "lurk",
         "region": "us",
@@ -4218,7 +4338,7 @@
         "id": "wf1p1",
         "memories": [],
         "morale": 0,
-        "name": "fr0zt",
+        "name": "SpawnZ",
         "pitch": 111,
         "pos": "entry",
         "region": "se",
@@ -4242,7 +4362,7 @@
         "id": "wf1p2",
         "memories": [],
         "morale": 0,
-        "name": "byt3r",
+        "name": "wally",
         "pitch": 85,
         "pos": "awp",
         "region": "se",
@@ -4266,7 +4386,7 @@
         "id": "wf1p3",
         "memories": [],
         "morale": 0,
-        "name": "sn0wbird",
+        "name": "RobbiN",
         "pitch": 93,
         "pos": "support",
         "region": "se",
@@ -4290,7 +4410,7 @@
         "id": "wf1p4",
         "memories": [],
         "morale": 0,
-        "name": "k4l1",
+        "name": "zeta",
         "pitch": 112,
         "pos": "lurk",
         "region": "se",
@@ -4314,7 +4434,7 @@
         "id": "wf1p5",
         "memories": [],
         "morale": 0,
-        "name": "v1king",
+        "name": "outs",
         "pitch": 96,
         "pos": "anchor",
         "region": "se",
@@ -4338,7 +4458,7 @@
         "id": "wf2p1",
         "memories": [],
         "morale": 0,
-        "name": "d0ner",
+        "name": "Potty",
         "pitch": 90,
         "pos": "entry",
         "region": "de",
@@ -4362,7 +4482,7 @@
         "id": "wf2p2",
         "memories": [],
         "morale": 0,
-        "name": "schn1tzel",
+        "name": "fisher",
         "pitch": 87,
         "pos": "awp",
         "region": "de",
@@ -4386,7 +4506,7 @@
         "id": "wf2p3",
         "memories": [],
         "morale": 0,
-        "name": "k4ffee",
+        "name": "elemoNt",
         "pitch": 108,
         "pos": "support",
         "region": "de",
@@ -4410,7 +4530,7 @@
         "id": "wf2p4",
         "memories": [],
         "morale": 0,
-        "name": "blitzk",
+        "name": "aww",
         "pitch": 105,
         "pos": "lurk",
         "region": "de",
@@ -4434,7 +4554,7 @@
         "id": "wf2p5",
         "memories": [],
         "morale": 0,
-        "name": "s4mba",
+        "name": "HeatOff",
         "pitch": 110,
         "pos": "anchor",
         "region": "de",
@@ -4461,7 +4581,7 @@
         "id": "wf3p1",
         "memories": [],
         "morale": 0,
-        "name": "g4to",
+        "name": "fax",
         "pitch": 93,
         "pos": "entry",
         "region": "br",
@@ -4489,7 +4609,7 @@
         "id": "wf3p2",
         "memories": [],
         "morale": 0,
-        "name": "farof4",
+        "name": "cugo",
         "pitch": 101,
         "pos": "awp",
         "region": "br",
@@ -4517,7 +4637,7 @@
         "id": "wf3p3",
         "memories": [],
         "morale": 0,
-        "name": "p1ranha",
+        "name": "KOKO",
         "pitch": 113,
         "pos": "support",
         "region": "br",
@@ -4557,7 +4677,7 @@
           }
         ],
         "morale": 0,
-        "name": "tup1",
+        "name": "brunin",
         "pitch": 99,
         "pos": "lurk",
         "region": "br",
@@ -4585,7 +4705,7 @@
         "id": "wf3p5",
         "memories": [],
         "morale": 0,
-        "name": "revont",
+        "name": "nuk",
         "pitch": 92,
         "pos": "anchor",
         "region": "br",
@@ -4613,7 +4733,7 @@
         "id": "wf4p1",
         "memories": [],
         "morale": 0,
-        "name": "s4una",
+        "name": "goro",
         "pitch": 96,
         "pos": "entry",
         "region": "fi",
@@ -4641,7 +4761,7 @@
         "id": "wf4p2",
         "memories": [],
         "morale": 0,
-        "name": "kaam0s",
+        "name": "Wizzard",
         "pitch": 104,
         "pos": "awp",
         "region": "fi",
@@ -4669,7 +4789,7 @@
         "id": "wf4p3",
         "memories": [],
         "morale": 0,
-        "name": "lumi5",
+        "name": "PopsT",
         "pitch": 102,
         "pos": "support",
         "region": "fi",
@@ -4709,7 +4829,7 @@
           }
         ],
         "morale": 0,
-        "name": "p0hj0la",
+        "name": "neon",
         "pitch": 107,
         "pos": "lurk",
         "region": "fi",
@@ -4737,7 +4857,7 @@
         "id": "wf4p5",
         "memories": [],
         "morale": 0,
-        "name": "h4n",
+        "name": "RoaminR",
         "pitch": 92,
         "pos": "anchor",
         "region": "fi",
@@ -4762,7 +4882,7 @@
         "id": "wf5p1",
         "memories": [],
         "morale": 0,
-        "name": "j1nbo",
+        "name": "BaBa",
         "pitch": 113,
         "pos": "entry",
         "region": "kr",
@@ -4786,7 +4906,7 @@
         "id": "wf5p2",
         "memories": [],
         "morale": 0,
-        "name": "s3oul",
+        "name": "clapper",
         "pitch": 113,
         "pos": "awp",
         "region": "kr",
@@ -4810,7 +4930,7 @@
         "id": "wf5p3",
         "memories": [],
         "morale": 0,
-        "name": "k1mchi",
+        "name": "frenemy",
         "pitch": 113,
         "pos": "support",
         "region": "kr",
@@ -4834,7 +4954,7 @@
         "id": "wf5p4",
         "memories": [],
         "morale": 0,
-        "name": "b4duk",
+        "name": "loky",
         "pitch": 104,
         "pos": "lurk",
         "region": "kr",
@@ -4858,7 +4978,7 @@
         "id": "wf5p5",
         "memories": [],
         "morale": 0,
-        "name": "v0dka",
+        "name": "mel",
         "pitch": 114,
         "pos": "anchor",
         "region": "kr",
@@ -4885,7 +5005,7 @@
         "id": "wf6p1",
         "memories": [],
         "morale": 0,
-        "name": "medv3d",
+        "name": "TeX",
         "pitch": 109,
         "pos": "entry",
         "region": "ru",
@@ -4913,7 +5033,7 @@
         "id": "wf6p2",
         "memories": [],
         "morale": 0,
-        "name": "bors4",
+        "name": "F_1SH",
         "pitch": 103,
         "pos": "awp",
         "region": "ru",
@@ -4941,7 +5061,7 @@
         "id": "wf6p3",
         "memories": [],
         "morale": 0,
-        "name": "t0lstoy",
+        "name": "gruuve",
         "pitch": 113,
         "pos": "support",
         "region": "ru",
@@ -4981,7 +5101,7 @@
           }
         ],
         "morale": 0,
-        "name": "sp4tnik",
+        "name": "Snoozy",
         "pitch": 112,
         "pos": "lurk",
         "region": "ru",
@@ -5009,7 +5129,7 @@
         "id": "wf6p5",
         "memories": [],
         "morale": 0,
-        "name": "kv4s",
+        "name": "Sully",
         "pitch": 107,
         "pos": "anchor",
         "region": "ru",
@@ -5295,7 +5415,8 @@
       ],
       "year": 2004
     },
-    "year": 2004
+    "year": 2004,
+    "worldNames": 2
   },
   "clock": {
     "asked": 0,
@@ -5346,22 +5467,22 @@
       {
         "id": "leek",
         "levels": [],
-        "name": "Leek"
+        "name": "Vex"
       },
       {
         "id": "nap",
         "levels": [],
-        "name": "Nap"
+        "name": "Sable"
       },
       {
         "id": "celery",
         "levels": [],
-        "name": "Celery"
+        "name": "Mara"
       },
       {
         "id": "squishy",
         "levels": [],
-        "name": "Squishy"
+        "name": "Jace"
       },
       {
         "id": "ethan",

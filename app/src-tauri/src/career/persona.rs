@@ -698,7 +698,7 @@ mod tests {
     fn career() -> Career {
         let mut c = super::super::new_career("looks-test", "cstrike", 1);
         if c.players.is_empty() {
-            c.players.push(Player { id: "p1".into(), name: "Leek".into(), clan: c.clan.id.clone(), ..Default::default() });
+            c.players.push(Player { id: "p1".into(), name: "Vex".into(), clan: c.clan.id.clone(), ..Default::default() });
         }
         c
     }

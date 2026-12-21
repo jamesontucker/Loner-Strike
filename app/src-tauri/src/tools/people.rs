@@ -225,7 +225,7 @@ pub fn shipped_hobbies() -> Vec<Hobby> {
     out
 }
 
-/// Whether a line is a section heading as gm_people reads it ("[bH]Leek|-|..." is a person, not one)
+/// Whether a line is a section heading as gm_people reads it ("[bH]Vex|-|..." is a person, not one)
 fn heading(t: &str) -> Option<&str> {
     if t.starts_with('[') && !t.contains('|') {
         t[1..].split(']').next()
@@ -554,7 +554,7 @@ fn fixed_line(f: &Fixed) -> String {
 }
 
 /// gm_people's read_fixed: with more than two bars the name is everything before the last two
-/// fields ("bH|Leek|-|..." is bH|Leek).
+/// fields ("bH|Vex|-|..." is bH|Vex).
 fn parse_fixed(t: &str, hobbies: &[String]) -> Option<Fixed> {
     let parts: Vec<&str> = t.split('|').collect();
     let (name, arch, rest) = match parts.len() {
@@ -656,7 +656,7 @@ fn file_hobby_ids(text: &str) -> Vec<String> {
         if t.is_empty() || t.starts_with(';') {
             continue;
         }
-        // (a heading has no bar: "[bH]Leek|-|..." is a person in [people])
+        // (a heading has no bar: "[bH]Vex|-|..." is a person in [people])
         if t.starts_with('[') && !t.contains('|') {
             on = t[1..].split(']').next().unwrap_or("").eq_ignore_ascii_case("hobbies");
             if on {
@@ -688,7 +688,7 @@ pub fn parse(text: &str) -> Doc {
     let mut blanks = 0;
     for line in text.lines() {
         let t = line.trim();
-        // (gm_people read_people_file: a heading has no bar; "[bH]Leek|-|..." is a person in [people])
+        // (gm_people read_people_file: a heading has no bar; "[bH]Vex|-|..." is a person in [people])
         if t.starts_with('[') && !t.contains('|') {
             if let Some(mut s) = cur.take() {
                 s.gap = blanks;
@@ -2542,7 +2542,7 @@ pub fn hobby_uses_answer(f: &Files, id: &str, people: Option<People>) -> Result<
     Ok(v)
 }
 
-/// Who outside people.ini is written into a hobby: Career's people ("Leek (Basement Heroes)": its
+/// Who outside people.ini is written into a hobby: Career's people ("Vex (Basement Heroes)": its
 /// world's clans, and every saved career's players) and bot friends (their names). `careers`: the
 /// careers' folder; `friends`: botfriends.json.
 pub fn hobby_uses_elsewhere(id: &str, careers: &Path, friends: &Path) -> (Vec<String>, Vec<String>) {
@@ -2815,17 +2815,17 @@ mod tests {
         assert!(!doc.write(&doc.people).lines().any(|l| l.trim() == "[people]"));
         let mut p = doc.people.clone();
         p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, sex: String::new(), voice: String::new(), micspam: String::new(), other: vec![] });
-        p.fixed.push(Fixed { name: "bH|Leek".into(), arch: "just_plays".into(), traits: vec![Pair { key: "humor".into(), value: "dry".into() }, Pair { key: "hobby".into(), value: "wow".into() }], aim: Some(40), ..Default::default() });
+        p.fixed.push(Fixed { name: "bH|Vex".into(), arch: "just_plays".into(), traits: vec![Pair { key: "humor".into(), value: "dry".into() }, Pair { key: "hobby".into(), value: "wow".into() }], aim: Some(40), ..Default::default() });
         let out = doc.write(&p);
         assert!(out.contains("[people]\n; Named bots"), "{out}");
         assert!(out.contains("Cliffe|-|style=awper aim=85 reflexes=75 aggression=100\n"));
-        assert!(out.contains("bH|Leek|just_plays|humor=dry hobby=wow aim=40\n"));
+        assert!(out.contains("bH|Vex|just_plays|humor=dry hobby=wow aim=40\n"));
         let back = parse(&out);
         assert_eq!(back.people.fixed, p.fixed);
         assert_eq!(back.write(&back.people), out);
         assert!(check(&p).iter().all(|x| !x.error), "{:?}", check(&p));
         // who: the kind, the traits and the skill the aim means (a name with a bar is matched whole)
-        let (a, t, h) = who(&p, "bH|Leek").unwrap();
+        let (a, t, h) = who(&p, "bH|Vex").unwrap();
         assert_eq!(p.archetypes[a].name, "just_plays");
         assert_eq!((TRAITS[4].1[t[4]], TRAITS[6].1[t[6]]), ("dry", "newbie"));
         assert_eq!(HOBBIES[h[0]], "wow");
@@ -3117,12 +3117,12 @@ mod tests {
         assert_eq!(parse(&out2).people.hobbies, Some(shipped_hobbies()));
         assert!(out2.contains("style|14 22 14 18 6 6 3 4 3 6 3\n\n[hobbies]\nwc3|10\n") && out2.contains("birdwatching|1|age=old:3\n\n[conflicts]"), "{}", &out2[..2400]);
         assert_eq!(out2, ship, "the same list as a fresh install");
-        // CRLF stays CRLF; a [bH]Leek|-|... person line isn't a heading
+        // CRLF stays CRLF; a [bH]Vex|-|... person line isn't a heading
         let crlf = mine.replace('\n', "\r\n");
         let out3 = add_new_hobbies(&crlf, &ship, &sixteen).unwrap();
         assert!(!out3.replace("\r\n", "").contains('\n') && out3.contains("skate|20\r\nstarcraft|6|region=kr:16\r\n"));
-        let with_person = format!("{mine}\n[people]\n[bH]Leek|-|hobby=wow\n");
-        assert!(add_new_hobbies(&with_person, &ship, &sixteen).unwrap().ends_with("[people]\n[bH]Leek|-|hobby=wow\n"));
+        let with_person = format!("{mine}\n[people]\n[bH]Vex|-|hobby=wow\n");
+        assert!(add_new_hobbies(&with_person, &ship, &sixteen).unwrap().ends_with("[people]\n[bH]Vex|-|hobby=wow\n"));
         // the game's 64 at most
         let full: String = (0..100).map(|i| format!("own{i}|5\n")).collect();
         let crowded = format!("[hobbies]\n{full}[conflicts]\n");
@@ -3412,12 +3412,12 @@ mod tests {
         let friends = root.join("botfriends.json");
         std::fs::write(&friends, r#"{"version":1,"friends":[{"id":"f1","card":{"name":"Pip","traits":"talk=chatty hobby=work"}},{"id":"f2","card":{"name":"Zed","traits":"hobby=cars"}}]}"#).unwrap();
         let (career, fr) = hobby_uses_elsewhere("work", &root.join("careers"), &friends);
-        for want in ["Celery", "Nap", "Ethan007"] {
+        for want in ["Mara", "Sable", "Ethan007"] {
             assert!(career.iter().any(|c| c.starts_with(&format!("{want} ("))), "{want} in {career:?}");
         }
         assert_eq!(fr, vec!["Pip".to_string()]);
         let (career, _) = hobby_uses_elsewhere("music", &root.join("careers"), &friends);
-        assert!(career.iter().any(|c| c.starts_with("Leek (")), "{career:?}");
+        assert!(career.iter().any(|c| c.starts_with("Vex (")), "{career:?}");
         let (career, fr) = hobby_uses_elsewhere("knitting", &root.join("careers"), &friends);
         assert!(career.is_empty() && fr.is_empty());
         std::fs::remove_dir_all(&root).ok();

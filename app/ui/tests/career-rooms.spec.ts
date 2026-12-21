@@ -68,23 +68,23 @@ test("the start page: Continue, the other careers with their More menus, the gra
   const { errors } = await open(page, { section: "career", handle: c.handle });
   const hero = page.locator(".rooms-hero");
   await expect(page.getByRole("heading", { name: "Career", level: 1 })).toBeVisible();
-  await expect(hero.getByRole("heading", { name: "Basement Heroes" })).toBeVisible();
-  await expect(hero).toContainText("CS 1.6, Dial Tone League (USA), Open league. Spring 2004, week 5.");
+  await expect(hero.getByRole("heading", { name: "Ascension" })).toBeVisible();
+  await expect(hero).toContainText("CS 1.6, CXL Open (USA), Open league. Spring 2004, week 5.");
   await expect(hero.locator(".rooms-bdg")).toHaveText(["Standard", "Own pace"]);
   await expect(hero.locator(".rooms-upn")).toContainText("Up next");
-  await expect(hero.locator(".rooms-upn")).toContainText("scrim vs Sauna Rush");
-  await expect(hero.locator(".rooms-upn")).toContainText("league match vs Night Shift");
+  await expect(hero.locator(".rooms-upn")).toContainText("scrim vs Hiisi");
+  await expect(hero.locator(".rooms-upn")).toContainText("league match vs Rampage Gaming");
   await expect(hero.locator(".rooms-cnt")).toHaveText("2");
   await expect(hero.locator(".rooms-cnt")).toHaveAttribute("title", "waiting for your answer");
   await expect(hero.locator(".rooms-mini")).toContainText("3 won, 1 lost, 2nd");
-  await expect(hero.locator(".rooms-mini")).toContainText("Captain, Anchor. Celery calls.");
+  await expect(hero.locator(".rooms-mini")).toContainText("Captain, Anchor. Mara calls.");
   await expect(hero.locator(".rooms-mini")).toContainText("1.8 GB");
   // the glossary: Open explains itself
   await hero.getByRole("button", { name: "Open", exact: true }).click();
   await expect(page.getByRole("tooltip")).toContainText("Open is the bottom league");
   const rows = page.locator(".rooms-car");
   await expect(rows).toHaveCount(3);
-  await expect(rows.nth(0)).toContainText("Night Shift");
+  await expect(rows.nth(0)).toContainText("Rampage Gaming");
   await expect(rows.nth(0).locator(".rooms-bdg")).toHaveText(["Hardcore", "Real time", "The ultimate run"]);
   await expect(rows.nth(0)).toContainText("Took over an existing clan");
   await expect(rows.nth(0).locator(".rooms-warn")).toContainText("clamp, kevin");
@@ -115,23 +115,23 @@ test("Up next names a cup night in words, never a raw key (R-012)", async ({ pag
   const handle = (path: string, post: boolean, body: unknown) => {
     if (path !== "/api/career") return c.handle(path, post, body);
     const l = fixture("rooms-list") as { careers: { card: { next: unknown[] } }[] };
-    l.careers[0].card.next = [{ kind: "cup", vs: "Sauna Rush", map: "de_parkade", at: null }, { kind: "match", vs: "Night Shift", map: "de_parkade", at: null }];
+    l.careers[0].card.next = [{ kind: "cup", vs: "Hiisi", map: "de_parkade", at: null }, { kind: "match", vs: "Rampage Gaming", map: "de_parkade", at: null }];
     return l;
   };
   await open(page, { section: "career", handle });
   const upn = page.locator(".rooms-hero .rooms-upn");
-  await expect(upn).toContainText("cup match vs Sauna Rush");
+  await expect(upn).toContainText("cup match vs Hiisi");
   await expect(upn).not.toContainText("career:");
 });
 
-/** two careers to switch between: Basement Heroes (no night played) and Night Shift (two) */
+/** two careers to switch between: Ascension (no night played) and Rampage Gaming (two) */
 function twoCareers() {
   const c = career("fresh");
   const ns = () => {
     const v = fixture("after-match") as { career: { id: string; clan: { name: string; tag: string } } };
     v.career.id = "c-20430-2";
-    v.career.clan.name = "Night Shift";
-    v.career.clan.tag = "NS";
+    v.career.clan.name = "Rampage Gaming";
+    v.career.clan.tag = "rmp";
     return v;
   };
   return (path: string, post: boolean, body: unknown) => (path === "/api/career/c-20430-2" ? ns() : c.handle(path, post, body));
@@ -142,8 +142,8 @@ test("switching careers opens the page asked for, never the other career's Resul
   await page.locator(".rooms-hero").getByRole("button", { name: "Continue" }).click();
   await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
   await page.locator(".career-menu-all").click();
-  await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
-  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  await page.locator(".rooms-car").filter({ hasText: "Rampage Gaming" }).getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.locator(".career-menu-who")).toContainText("Rampage Gaming");
   await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
   expect(errors).toEqual([]);
 });
@@ -158,7 +158,7 @@ test("the way back to the careers list: the trail's Careers, All careers, the Ca
   // the trail starts at the list
   await continueIn();
   await careerMenuItem(page, "Team").click();
-  await expect(page.locator(".career-crumb")).toHaveText(/^Careers\s*›\s*Basement Heroes\s*›\s*Team/);
+  await expect(page.locator(".career-crumb")).toHaveText(/^Careers\s*›\s*Ascension\s*›\s*Team/);
   await page.locator(".career-crumb").getByRole("button", { name: "Careers" }).click();
   await expect(list).toBeVisible();
   // All careers: a row of its own, at the menu's text size
@@ -179,7 +179,7 @@ test("the way back to the careers list: the trail's Careers, All careers, the Ca
   await expect(page.locator(".career-crumb")).toContainText("Team");
   // the clan's name and tag: its Home
   await page.locator(".career-menu-who").click();
-  await expect(page.locator(".career-crumb")).toHaveText(/^Careers\s*›\s*Basement Heroes\s*›\s*Home$/);
+  await expect(page.locator(".career-crumb")).toHaveText(/^Careers\s*›\s*Ascension\s*›\s*Home$/);
   // a phone: the Career tab does the same, and the trail is there
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".career-crumb").getByRole("button", { name: "Careers" })).toBeVisible();
@@ -190,19 +190,19 @@ test("the way back to the careers list: the trail's Careers, All careers, the Ca
 
 test("a slow reply for the career left behind never shows over the one opened (R-043)", async ({ page }) => {
   await open(page, { section: "career", handle: twoCareers(), slow: { "/api/career/c-20430-1": 2500 } });
-  await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
-  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  await page.locator(".rooms-car").filter({ hasText: "Rampage Gaming" }).getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.locator(".career-menu-who")).toContainText("Rampage Gaming");
   // (past the left career's reply: still the one opened)
   await page.waitForTimeout(3000);
-  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  await expect(page.locator(".career-menu-who")).toContainText("Rampage Gaming");
 });
 
 test("More menus: what the old career menu did, for each career", async ({ page }) => {
   const c = career("fresh");
   await open(page, { section: "career", handle: c.handle });
   // a Hardcore career: easing it, the transfer instead of an export
-  const ns = page.locator(".rooms-car").filter({ hasText: "Night Shift" });
-  await ns.getByRole("button", { name: "More for Night Shift" }).click();
+  const ns = page.locator(".rooms-car").filter({ hasText: "Rampage Gaming" });
+  await ns.getByRole("button", { name: "More for Rampage Gaming" }).click();
   await expect(page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Move to another computer…" })).toBeVisible();
   // (consequences and pace are in the career's own Settings: More has "Settings…", not copies of them)
@@ -213,7 +213,7 @@ test("More menus: what the old career menu did, for each career", async ({ page 
   await shot(page, "more");
   await page.keyboard.press("Escape");
   // the current career's: export and delete
-  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Ascension" }).click();
   await expect(page.getByRole("menuitem", { name: "Export the whole career (.lscareer)" })).toBeVisible();
   await expect(page.getByRole("menuitem", { name: "Save the roster only (.lsroster)" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
@@ -239,7 +239,7 @@ test("the first time: the hero, Quick start with the recommended settings", asyn
   // New career opens on Quick start: every choice in plain words, each with Change
   await first.getByRole("button", { name: "Start your first career" }).click();
   const quick = page.locator("[data-quick-start]");
-  await expect(quick).toContainText("Basement Heroes");
+  await expect(quick).toContainText("Ascension");
   await expect(quick.locator('[data-quick="world"]')).toContainText("Lively");
   await expect(quick.locator('[data-quick="you"]')).toContainText("Captain, Anchor");
   await expect(quick.locator('[data-quick="results"]')).toContainText("Standard");
@@ -264,7 +264,7 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   await page.getByRole("button", { name: "Set it up yourself" }).click();
   const steps = page.getByRole("navigation", { name: "New career steps" });
   const sum = page.locator(".rooms-ncr");
-  await expect(sum).toContainText("Basement Heroes");
+  await expect(sum).toContainText("Ascension");
   // (K-42: the rivals' real range, from the takeover list's strengths)
   await expect(sum).toContainText("Normal, 52–68 rising");
   await steps.getByRole("button", { name: "3. How it plays" }).click();
@@ -286,9 +286,9 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   await steps.getByRole("button", { name: "1. Your clan" }).click();
   const list = page.getByRole("radiogroup", { name: "Take over a clan" });
   await expect(list.getByRole("radio")).toHaveCount(8);
-  await list.getByRole("radio", { name: /Night Shift/ }).click();
+  await list.getByRole("radio", { name: /Rampage Gaming/ }).click();
   await expect(page.locator(".rooms-tdet")).toContainText("Middle of the table.");
-  await expect(sum).toContainText("Night Shift");
+  await expect(sum).toContainText("Rampage Gaming");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "new");
   await phone(page, "new", async () => {
@@ -365,18 +365,18 @@ test("the Locker room: IRC modes, nick colors, the person with an away message a
   await expect(page.locator(".career-irc-bang").first()).toHaveAttribute("title", "waiting for your answer");
   // @ for the caller, + for the bench
   const nicks = page.locator(".career-irc-nick");
-  await expect(nicks.filter({ hasText: "@Celery" })).toHaveCount(1);
+  await expect(nicks.filter({ hasText: "@Mara" })).toHaveCount(1);
   await expect(nicks.filter({ hasText: "+Ethan007" })).toHaveCount(1);
   // each person's color, the same every time
-  const leek = page.locator(".career-irc-log .career-irc-who", { hasText: "<Leek>" }).first();
+  const leek = page.locator(".career-irc-log .career-irc-who", { hasText: "<Vex>" }).first();
   const color = await leek.evaluate((e) => getComputedStyle(e).color);
-  expect(await page.locator(".career-irc-log .career-irc-who", { hasText: "<Leek>" }).last().evaluate((e) => getComputedStyle(e).color)).toBe(color);
-  expect(color).not.toBe(await page.locator(".career-irc-log .career-irc-who", { hasText: "<Squishy>" }).first().evaluate((e) => getComputedStyle(e).color));
+  expect(await page.locator(".career-irc-log .career-irc-who", { hasText: "<Vex>" }).last().evaluate((e) => getComputedStyle(e).color)).toBe(color);
+  expect(color).not.toBe(await page.locator(".career-irc-log .career-irc-who", { hasText: "<Jace>" }).first().evaluate((e) => getComputedStyle(e).color));
   // the topic
-  await page.locator(".career-irc-chans").getByRole("button", { name: /^#basement-heroes/ }).click();
+  await page.locator(".career-irc-chans").getByRole("button", { name: /^#ascension/ }).click();
   await expect(page.locator(".career-irc-topic span")).toContainText("BE ON TIME");
   // the person: picture, mood, away message, the memory timeline
-  await nicks.filter({ hasText: "Squishy" }).click();
+  await nicks.filter({ hasText: "Jace" }).click();
   const who = page.locator(".career-person");
   await expect(who.locator(".career-portrait")).toBeVisible();
   await expect(who.locator(".rooms-awy")).toContainText("roommate needs the phone");
@@ -384,7 +384,7 @@ test("the Locker room: IRC modes, nick colors, the person with an away message a
   expect(await fits(page, ".career-irc")).toBe(true);
   await shot(page, "locker");
   await phone(page, "locker", undefined, ".career-irc");
-  await nicks.filter({ hasText: "Celery" }).click();
+  await nicks.filter({ hasText: "Mara" }).click();
   await expect(who.locator(".rooms-awy")).toContainText("not now");
   expect(errors).toEqual([]);
 });
@@ -401,7 +401,7 @@ test("Settings: this career's recordings, every career's size, its own settings"
   await expect(store.getByRole("radio", { name: /The last 15 matches/ })).toBeVisible();
   const sizes = page.locator(".rooms-sizes tbody tr");
   await expect(sizes).toHaveCount(5);
-  await expect(page.locator(".rooms-sizes")).toContainText("Night Shift");
+  await expect(page.locator(".rooms-sizes")).toContainText("Rampage Gaming");
   await expect(page.locator(".rooms-this")).toContainText("Hardcore");
   expect(await fits(page, ".rooms-settings")).toBe(true);
   await shot(page, "settings");

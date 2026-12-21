@@ -388,8 +388,8 @@ mod tests {
         assert_eq!(ids(super::fitting(&cast, &natives, "m", "pl", None)), ["a", "b"], "no Polish cast: the main one");
         assert_eq!(ids(super::fitting(&cast, &natives, "f", "en", None)), ["c"]);
         assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", Some(2))), ["b"], "an adult: not the teen's voice");
-        assert_eq!(super::chat_lang("Leek", "auto", 0, "en", "de"), "de", "auto: the host's language");
-        assert_eq!(super::chat_lang("Leek", "en", 0, "en", "de"), "en");
+        assert_eq!(super::chat_lang("Vex", "auto", 0, "en", "de"), "de", "auto: the host's language");
+        assert_eq!(super::chat_lang("Vex", "en", 0, "en", "de"), "en");
     }
 
     use super::*;
@@ -400,12 +400,12 @@ mod tests {
         assert_eq!(hash("", ""), 0x811C9DC5 & 0x7FFF_FFFF);
         assert_eq!(mic_habit("anyone", "talk=silent", None), "never");
         // a chatty teen showoff loves it, a quiet cold old-timer rarely talks, whatever his name
-        for n in ["a", "b", "c", "Leek", "kiuas", "Ethan007"] {
+        for n in ["a", "b", "c", "Vex", "kiuas", "Ethan007"] {
             assert_eq!(mic_habit(n, "talk=chatty age=teen ego=showoff", None), "loves", "{n}");
             assert_eq!(mic_habit(n, "talk=quiet warmth=cold age=old", None), "rarely", "{n}");
         }
         // stable for a name
-        assert_eq!(mic_habit("Leek", "talk=normal", Some(19)), mic_habit("Leek", "talk=normal", Some(19)));
+        assert_eq!(mic_habit("Vex", "talk=normal", Some(19)), mic_habit("Vex", "talk=normal", Some(19)));
         // the card's age counts when its traits don't say: young players talk more
         let young = (0..200).filter(|i| mic_habit(&format!("p{i}"), "talk=normal", Some(16)) == "loves").count();
         let old = (0..200).filter(|i| mic_habit(&format!("p{i}"), "talk=normal", Some(45)) == "loves").count();
@@ -418,12 +418,12 @@ mod tests {
     #[test]
     fn mic_ini_keeps_others_and_skips_bad_names() {
         let d = tmp("mic");
-        mic_all(&d, &[("[bH]Leek".into(), "loves"), ("Nap".into(), "rarely")]);
-        mic_all(&d, &[("Nap".into(), "sometimes"), ("a\tb".into(), "loves"), ("Zed".into(), "never")]);
+        mic_all(&d, &[("[bH]Vex".into(), "loves"), ("Sable".into(), "rarely")]);
+        mic_all(&d, &[("Sable".into(), "sometimes"), ("a\tb".into(), "loves"), ("Zed".into(), "never")]);
         let m = mic_habits(&d);
         assert_eq!(m.len(), 2);
-        assert_eq!(m["[bH]Leek"], "loves");
-        assert_eq!(m["Nap"], "sometimes");
+        assert_eq!(m["[bH]Vex"], "loves");
+        assert_eq!(m["Sable"], "sometimes");
     }
 
     fn tmp(tag: &str) -> PathBuf {

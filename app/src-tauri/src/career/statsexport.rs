@@ -711,7 +711,7 @@ mod tests {
             teams: [
                 vec![
                     Line { name: "Player".into(), id: "you".into(), k: 24, d: 17, hs: 11, dmg: 2710, ok: 4, od: 2, clutch: 1, rounds: 29, ..Default::default() },
-                    Line { name: "=cmd|Leek".into(), id: c.players[0].id.clone(), bot: 1, k: 21, d: 0, hs: 9, dmg: 2380, rounds: 29, ..Default::default() },
+                    Line { name: "=cmd|Vex".into(), id: c.players[0].id.clone(), bot: 1, k: 21, d: 0, hs: 9, dmg: 2380, rounds: 29, ..Default::default() },
                 ],
                 vec![Line { name: "lawnchair, jr".into(), bot: 1, k: 27, d: 18, rounds: 29, ..Default::default() }],
             ],
@@ -749,7 +749,7 @@ mod tests {
         // CSV: BOM, header, quoting, a formula-looking name kept as text
         let pm = csv(get("player_matches"));
         assert!(pm.starts_with("\u{feff}Season,Night,Opponent,Map,Player,"));
-        assert!(pm.contains(",'=cmd|Leek,"), "{pm}");
+        assert!(pm.contains(",'=cmd|Vex,"), "{pm}");
         assert!(pm.contains(",\"lawnchair, jr\","));
         assert!(pm.lines().all(|l| l.split(',').count() >= 2));
         // JSON: keys from the columns, the about words with them

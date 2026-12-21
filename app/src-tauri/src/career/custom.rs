@@ -5,7 +5,7 @@
 //! - **The file** (`.lsleague`, JSON): `{format: "lsleague", version: 1, name, length, maps, tiers,
 //!   clans, sparring, start}`. Tiers go from the bottom (where a new clan starts) up, at most four;
 //!   they ride the ladder's divisions in order (open, main, premier, invite), so promotion,
-//!   relegation, prize money, sponsors and the World Finals (the top tier's champion and its
+//!   relegation, prize money, sponsors and the World Cyber Gathering (the top tier's champion and its
 //!   region's cup winner, regions.rs) work as in any career. A tier lists 2-40 clans; you make one more (or you are one
 //!   you took over). A clan has 0-12 players (`rosters::PlayerFile`, plus an optional `real` name
 //!   and `key`); fewer than five are made up to five at its strength. `maps` empty: the era's pool.
@@ -14,7 +14,7 @@
 //!   quotes, separators, markup or control characters), keys and map names plain words (never a
 //!   path), regions, styles, crests and colors as the clan page knows them. What can be fixed is
 //!   fixed with a note (a clashing player name gets a number); what can't is refused with why.
-//! - **Defaults are invented**: the template is the pre-made world (the Dial Tone League and the
+//! - **Defaults are invented**: the template is the pre-made world (the CXL Open and the
 //!   ladder's made-up clans) or a small league of made-up clans. Never real rosters; people may
 //!   type any names they like into their own world.
 //! - **Seasons** (season.rs, length.rs): a tier bigger than the season's weeks plays the first
@@ -70,7 +70,7 @@ pub struct LeagueFile {
     /// the tiers, the bottom first
     pub tiers: Vec<TierFile>,
     pub clans: Vec<ClanEntry>,
-    /// the practice partner (scrims, tryouts, practice nights); none: Sauna Rush
+    /// the practice partner (scrims, tryouts, practice nights); none: Hiisi
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sparring: Option<ClanEntry>,
     /// the tier a new career's own clan starts in (0: the bottom)
@@ -407,8 +407,8 @@ fn entry_of(c: &Career, clan: &Clan) -> ClanEntry {
     }
 }
 
-/// The pre-made world as a league file: the Dial Tone League and the ladder's three tiers above it
-/// (the clans a career makes for them, from `seed`), Sauna Rush as the practice partner. All
+/// The pre-made world as a league file: the CXL Open and the ladder's three tiers above it
+/// (the clans a career makes for them, from `seed`), Hiisi as the practice partner. All
 /// invented.
 pub fn template_dialtone(seed: &str, game: &str) -> LeagueFile {
     let mut c = super::new_career(seed, game, 0);
@@ -612,7 +612,7 @@ fn next_id(c: &Career) -> usize {
     c.others.iter().chain([&c.clan]).filter_map(|o| o.id.strip_prefix("cw").and_then(|n| n.parse::<usize>().ok())).max().unwrap_or(0) + 1
 }
 
-/// The practice partner from the file (Sauna Rush's place: scrims, tryouts and practice nights
+/// The practice partner from the file (Hiisi's place: scrims, tryouts and practice nights
 /// play it): its name and look, and its players
 fn set_sparring(c: &mut Career, e: &ClanEntry) -> Result<(), String> {
     let id = super::world::SPARRING.id.to_string();

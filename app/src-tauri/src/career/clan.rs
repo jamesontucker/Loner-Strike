@@ -178,7 +178,7 @@ pub fn worn_tag(c: &Career, p: &Player) -> String {
 }
 
 /// A player's name in the game on a Career night: his clan's tag the way the clan wears it, then
-/// his name ("[bH]Leek", "bH|Leek", "-=bH=-Leek"), within the game's 31 characters (the name
+/// his name ("[bH]Vex", "bH|Vex", "-=bH=-Vex"), within the game's 31 characters (the name
 /// gives way, never the tag). Every file of the night uses it; results map it back (bare_of).
 pub fn game_name(c: &Career, p: &Player) -> String {
     let bare = super::night::safe_name(&p.name);
@@ -256,16 +256,16 @@ mod tests {
     #[test]
     fn names_wear_the_tag() {
         let mut c = career();
-        let leek = c.players.iter().find(|p| p.name == "Leek").unwrap().clone();
-        assert_eq!(game_name(&c, &leek), "[bH]Leek");
-        for (style, want) in [("tag|", "bH|Leek"), ("-=tag=-", "-=bH=-Leek"), ("tag.", "bH.Leek"), ("{tag}", "{bH}Leek"), ("~tag~", "~bH~Leek"), ("(tag)", "(bH)Leek")] {
+        let leek = c.players.iter().find(|p| p.name == "Vex").unwrap().clone();
+        assert_eq!(game_name(&c, &leek), "[aSc]Vex");
+        for (style, want) in [("tag|", "aSc|Vex"), ("-=tag=-", "-=aSc=-Vex"), ("tag.", "aSc.Vex"), ("{tag}", "{aSc}Vex"), ("~tag~", "~aSc~Vex"), ("(tag)", "(aSc)Vex")] {
             set(&mut c, &json!({"tagStyle": style})).unwrap();
             assert_eq!(game_name(&c, &leek), want);
         }
         // a candidate on tryout has no tag yet
         let mut t = leek.clone();
         t.clan = TRIAL.into();
-        assert_eq!(game_name(&c, &t), "Leek");
+        assert_eq!(game_name(&c, &t), "Vex");
         // another clan wears its own tag, the same way every night
         let o = c.others[0].clone();
         let theirs = c.players.iter().find(|p| p.clan == o.id).unwrap();
@@ -287,10 +287,10 @@ mod tests {
         assert!(n.starts_with("-=ABCDE=-"));
         // marks the files or the engine can't carry leave the tag
         c.clan.tag = "a\"b,c".into();
-        p.name = "Leek".into();
-        assert_eq!(game_name(&c, &p), "-=abc=-Leek");
+        p.name = "Vex".into();
+        assert_eq!(game_name(&c, &p), "-=abc=-Vex");
         c.clan.tag = "..".into();
-        assert_eq!(game_name(&c, &p), "Leek");
+        assert_eq!(game_name(&c, &p), "Vex");
     }
 
     #[test]

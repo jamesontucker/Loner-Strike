@@ -73,7 +73,7 @@ test("the Locker room reads the seasons before when asked, newest first", async 
   const log = page.locator(".career-irc-log");
   // nothing of the past read until asked; no private message from back then yet
   expect(f.asked).toEqual([]);
-  await expect(page.locator(".career-irc-chan").filter({ hasText: /^Nap$/ })).toHaveCount(0);
+  await expect(page.locator(".career-irc-chan").filter({ hasText: /^Sable$/ })).toHaveCount(0);
   const more = log.locator(".career-irc-earlier button");
   await expect(more).toHaveText("Show Spring 2004");
   await more.click();
@@ -82,7 +82,7 @@ test("the Locker room reads the seasons before when asked, newest first", async 
   await expect(log).toContainText("Old Rivals");
   expect(f.asked).toEqual(["2004-spring"]);
   // the private message from spring is a channel now
-  await expect(page.locator(".career-irc-chan").filter({ hasText: /^Nap$/ })).toHaveCount(1);
+  await expect(page.locator(".career-irc-chan").filter({ hasText: /^Sable$/ })).toHaveCount(1);
   await shot(page, "locker-spring");
   // an older save's season: "and before"
   await expect(more).toHaveText("Show Winter 2003 and before");

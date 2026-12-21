@@ -6,7 +6,7 @@
 //!    nights. The brain gives you a group of that kind in each plan (bot_ls_you_kind) and fills the
 //!    rest with bots.
 //! 3. **Who calls**: you, or one of your four as the in-game leader. A bot caller picks how plans
-//!    finish, tells you your spot at the start of each round ("Celery: you hold bombsite b") and
+//!    finish, tells you your spot at the start of each round ("Mara: you hold bombsite b") and
 //!    calls the rotation on CT. You can suggest a plan in chat ("how about rush b": he may say no,
 //!    by how much he trusts you) or overrule him ("lets do rush b": it wins, and he remembers).
 //!
@@ -249,7 +249,7 @@ mod tests {
 
     #[test]
     fn taking_the_awp_swaps_with_your_awper_and_the_bench_doesnt_call() {
-        // (K-30: "You · AWPer" next to "Nap · AWPer")
+        // (K-30: "You · AWPer" next to "Sable · AWPer")
         let mut c = career();
         let me = c.clan.id.clone();
         let awper = c.players.iter().find(|p| p.clan == me && !p.bench && p.pos == "awp").map(|p| p.id.clone());
@@ -300,7 +300,7 @@ mod tests {
         let n = c.nights[0].clone();
         let five: Vec<&super::super::save::Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).collect();
         let lines = ini_lines(&c, &n, &five, true);
-        assert!(lines.contains(&"caller=[bH]Celery".to_string()), "{lines:?}");
+        assert!(lines.contains(&"caller=[aSc]Mara".to_string()), "{lines:?}");
         assert!(lines.iter().any(|l| l.starts_with("trust=")));
         assert!(lines.contains(&"youpos=entry".to_string()));
         assert!(!ini_lines(&c, &n, &five, false).iter().any(|l| l.starts_with("youpos")), "watching: no spot");

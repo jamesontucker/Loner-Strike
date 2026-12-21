@@ -59,7 +59,8 @@ pub const TAG_STYLES: &[&str] = &["[tag]", "tag|", "-=tag=-", "tag.", "{tag}", "
 /// twelve were 1.x's, the rest came with regions)
 pub const REGIONS: &[&str] = &["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au", "ca", "es", "ar", "cl", "ua", "kr", "cn", "jp", "za", "tr", "eg", "nz"];
 
-/// Era handles for candidates (made up; the first eight not taken in this career are used)
+/// Handles for candidates (made up, real-feeling and easy to give orders to by name; the first eight
+/// not taken in this career are used)
 const HANDLES: &[&str] = &[
     "Riggs", "Cobalt", "Pike", "Hopper", "Exo", "Frey", "Dov", "Mercer", "Kip", "Ruckus", "Lazer", "Wren", "Flint", "Jax", "Clyde", "Banks",
     "Mace", "Hugo", "Nolan", "Knox", "Vin", "Zed", "Rudy", "Boyd",
@@ -527,7 +528,7 @@ mod tests {
     }
 
     /// A tryout night's files for the bench (as a skipped one: him and another candidate against
-    /// two of Sauna Rush): `LS_CAREER_OUT=<dir> cargo test career_tryout_files -- --ignored`
+    /// two of Hiisi): `LS_CAREER_OUT=<dir> cargo test career_tryout_files -- --ignored`
     #[test]
     #[ignore]
     fn career_tryout_files() {

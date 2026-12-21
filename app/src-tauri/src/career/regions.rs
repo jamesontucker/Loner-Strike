@@ -2,12 +2,12 @@
 //! 2.0.0). The world is seven regions, each with its own league and clans; you play in yours.
 //!
 //! - **Your region** comes from your clan's home country (New career's Home country), so a clan
-//!   from Finland starts in the Night Bus League (Western Europe), one from Brazil in the Corner
-//!   Cafe League. The pre-made world and a takeover are the Dial Tone League's (North America).
+//!   from Finland starts in the EuroLeague Open (Western Europe), one from Brazil in the Liga
+//!   Latina de Clanes. The pre-made world and a takeover are the CXL's (North America).
 //!   Kept as career extra "region". A save from before regions is in North America: its leagues,
-//!   clans and history are the Dial Tone League's (`migrate`).
+//!   clans and history are the CXL's (`migrate`).
 //! - **Leagues**: every region has the same ladder (Open, Main, Premier, Invite), named after its
-//!   league ("Night Bus League", "Night Bus League Main", "Night Bus Premier", "Night Bus Invite").
+//!   league ("EuroLeague Open", "EuroLeague Main", "EuroLeague Premier", "EuroLeague Invite").
 //!   Open's clans are written per region (the v5 mockup's); the divisions above are made by the
 //!   ladder (ladder.rs), their clans from the region's countries.
 //! - **Regional cups** (the season's weeks 5-8, short seasons 3-5): every region plays a four-clan
@@ -15,20 +15,20 @@
 //!   region's best: the top division's top four at the cut (after week 4) when you're in it; its
 //!   three best on paper and the division below's leader (a wild card: you, if you lead it) when
 //!   you're one division under; its four best on paper otherwise. The other six regions' cups are
-//!   between each region's four best clans (made once a career, around the World Finals' level:
+//!   between each region's four best clans (made once a career, around the World Cyber Gathering's level:
 //!   Rival skill moves them, curve.rs worlds_shift).
-//! - **Qualifying for the World Finals** (eight clans): two from your region, the top division's
+//! - **Qualifying for the World Cyber Gathering** (eight clans): two from your region, the top division's
 //!   champion and the regional cup's winner (the same clan: the top division's runner-up goes);
 //!   when you're below the top division, the cup's two finalists. One from each other region: its
 //!   cup's winner. A season with no world drawn (a save from before) keeps the old rule: the
 //!   Invite final's two (worlds.rs).
-//! - **Played by the same sim as the league**: every cup game and World Finals game between two
+//! - **Played by the same sim as the league**: every cup game and World Cyber Gathering game between two
 //!   other clans goes by the career's Match simulation level (season.rs): Full plays them all on
 //!   the hidden server, Balanced the ones of your next opponent and your rivals, Quick and Light
 //!   none (the quick model). They wait in the league's queue; a queue entry names a league fixture,
-//!   a cup game (CUP_BASE) or a World Finals game (LAN_BASE). Your own cup games are nights of kind
+//!   a cup game (CUP_BASE) or a World Cyber Gathering game (LAN_BASE). Your own cup games are nights of kind
 //!   "cup" ("rc_semi", "rc_final", "rc_third"), played, watched or skipped like any.
-//! - **When you're not going**, the World Finals are played without you, a group day a league week
+//! - **When you're not going**, the World Cyber Gathering is played without you, a group day a league week
 //!   (all of it once your season's over); the champion goes into the world's history. Starting the
 //!   next season settles what's left from the quick model.
 //!
@@ -51,12 +51,12 @@ pub struct Region {
     /// how strong its best are against the world's (skill points)
     pub bias: i32,
     /// its Open division's clans (name, tag, level), the strongest last (the season's rival); North
-    /// America's are the Dial Tone League's written ones (world.rs)
+    /// America's are the CXL's written ones (world.rs)
     pub open: &'static [(&'static str, &'static str, u32)],
     /// its best clans, the four its regional cup is between when it isn't yours (id, name, tag,
     /// country, style); "wf.." are the World Finals clans of before (worlds.rs), kept by id
     pub top: &'static [(&'static str, &'static str, &'static str, &'static str, &'static str)],
-    /// handles for its made players
+    /// handles for its made players (one or two syllables, easy to say and to give orders to)
     pub handles: &'static [&'static str],
 }
 
@@ -159,7 +159,7 @@ pub fn set_home(c: &mut Career, id: &str) {
     c.extra.insert(KEY.into(), json!(id));
 }
 
-/// A save from before regions (no "region"): placed in North America, the Dial Tone League's
+/// A save from before regions (no "region"): placed in North America, the CXL's
 /// region, where its clans, rivals and history are (read when the career loads, save.rs)
 pub fn migrate(c: &mut Career) {
     if c.extra.get(KEY).is_none() {
@@ -314,7 +314,7 @@ fn make_clan(c: &mut Career, id: &str, name: &str, tag: &str, country: &str, sty
     c.others.push(clan);
 }
 
-/// Another region's best (made for the cups and the World Finals): never a scrim partner, a
+/// Another region's best (made for the cups and the World Cyber Gathering): never a scrim partner, a
 /// weekend cup's clan or a poacher at home
 pub fn abroad(o: &Clan) -> bool {
     o.extra.get("division").and_then(Value::as_str) == Some("world")
@@ -322,7 +322,7 @@ pub fn abroad(o: &Clan) -> bool {
 
 // ---- your region's Open --------------------------------------------------------------------------
 
-/// Your region's Open clans, the strongest last (North America: the Dial Tone League's written
+/// Your region's Open clans, the strongest last (North America: the CXL's written
 /// ones; another region's made the first time, at their written levels)
 pub fn open_ids(c: &mut Career) -> Vec<String> {
     let home = home(c);
@@ -351,13 +351,13 @@ pub fn open_known(c: &Career) -> Vec<String> {
     (1..=n).map(|i| format!("{home}o{i}")).collect()
 }
 
-/// Your region's Open rival (the strongest, written last: Night Shift in North America)
+/// Your region's Open rival (the strongest, written last: Rampage Gaming in North America)
 pub fn open_rival(c: &Career) -> String {
     open_known(c).last().cloned().unwrap_or_else(|| super::world::RIVAL.id.to_string())
 }
 
 /// The newcomer to your region's Open (another region's): a clan you took over leaves its eighth
-/// place to it, as Basement Heroes take it in North America. A made-up name, a new clan's level.
+/// place to it, as Ascension take it in North America. A made-up name, a new clan's level.
 pub fn newcomer(c: &mut Career) -> String {
     let home = home(c);
     let id = format!("{home}o8");
@@ -374,7 +374,7 @@ pub fn newcomer(c: &mut Career) -> String {
 }
 
 /// A fresh world in another region for taking over one of its clans (New career, Take over a
-/// clan): that region's Open, Basement Heroes standing in until you pick (they go home when you
+/// clan): that region's Open, Ascension standing in until you pick (they go home when you
 /// do: takeover.rs). North America's is the pre-made world as it is.
 pub fn region_world(c: &mut Career, region_id: &str, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
     let Some(r) = region(region_id) else { return Err(crate::i18n::Msg::new("career.badRegion", "That isn't one of the regions.").en()) };
@@ -392,7 +392,7 @@ pub fn region_world(c: &mut Career, region_id: &str, map_for: &dyn Fn(&str) -> S
 }
 
 /// A new career with your own clan placed in its home country's region: another region's Open
-/// replaces the Dial Tone League's clans (Sauna Rush stays: the practice partner)
+/// replaces the CXL's clans (Hiisi stays: the practice partner)
 pub fn place(c: &mut Career) {
     let r = of_country(&c.clan.region);
     set_home(c, r);
@@ -423,7 +423,7 @@ pub struct Cup {
     pub places: Vec<String>,
 }
 
-/// One of the World Finals' eight
+/// One of the World Cyber Gathering's eight
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
 #[serde(default)]
 pub struct Entry {
@@ -441,9 +441,9 @@ pub struct World {
     pub season: String,
     /// the seven regions' cups, the map's order
     pub cups: Vec<Cup>,
-    /// the World Finals' eight once known: your region's two first
+    /// the World Cyber Gathering's eight once known: your region's two first
     pub field: Vec<Entry>,
-    /// the league week reached when the World Finals began without you (a group day a week after it)
+    /// the league week reached when the World Cyber Gathering began without you (a group day a week after it)
     pub lan_from: u32,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
@@ -512,7 +512,7 @@ fn best(c: &Career, ids: &[String], n: usize) -> Vec<String> {
     v.into_iter().take(n).map(|(id, _)| id).collect()
 }
 
-/// Another region's four best (made once a career: around the World Finals' level, its own bias,
+/// Another region's four best (made once a career: around the World Cyber Gathering's level, its own bias,
 /// moved by Rival skill)
 pub fn top_clans(c: &mut Career, region_id: &str) -> Vec<String> {
     let Some(r) = region_in(c, region_id) else { return vec![] };
@@ -529,10 +529,6 @@ pub fn top_clans(c: &mut Career, region_id: &str) -> Vec<String> {
                 None => id.strip_prefix("wf").and_then(|n| n.parse::<usize>().ok()).map(|n| super::worlds::HANDLES.iter().skip((n - 1) * 5).take(5).copied().collect()),
             };
             make_clan(c, id, name, tag, country, style, level, "world", region_id, handles.as_deref());
-        }
-        // (a World Finals clan made before regions: now its region's)
-        if let Some(o) = c.others.iter_mut().find(|o| o.id == *id) {
-            o.extra.insert("zone".into(), json!(region_id));
             // (the AWPer's parody aims a little better; the in-game leader's calls: teamwork and utility)
             for (j, pro) in pros.into_iter().flatten().enumerate() {
                 let pid = format!("{id}p{}", j + 1);
@@ -548,6 +544,10 @@ pub fn top_clans(c: &mut Career, region_id: &str) -> Vec<String> {
                     }
                 }
             }
+        }
+        // (a World Cyber Gathering clan made before regions: now its region's)
+        if let Some(o) = c.others.iter_mut().find(|o| o.id == *id) {
+            o.extra.insert("zone".into(), json!(region_id));
         }
         out.push(id.to_string());
     }
@@ -630,7 +630,7 @@ fn cup_map(c: &Career, key: &str) -> String {
     super::map_for(&c.game, &m)
 }
 
-/// The queue entry of a cup game (CUP_BASE + cup * 8 + game) and of a World Finals game
+/// The queue entry of a cup game (CUP_BASE + cup * 8 + game) and of a World Cyber Gathering game
 pub const CUP_BASE: usize = 1 << 20;
 pub const LAN_BASE: usize = 1 << 21;
 
@@ -840,7 +840,7 @@ pub fn settle_all(c: &mut Career) -> usize {
             settle(c, code);
             n += 1;
         }
-        // (an away World Finals' days all due now)
+        // (an away World Cyber Gathering's days all due now)
         super::worlds::play_due(c, true);
     }
     n
@@ -934,9 +934,9 @@ pub fn after_my_night(c: &mut Career, n: &Night, o: &Outcome) {
     tick(c);
 }
 
-/// What the cups and the World Finals do next (after any result, any week): the draw at the cut,
+/// What the cups and the World Cyber Gathering do next (after any result, any week): the draw at the cut,
 /// the finals once the semifinals are in (and the league reached the semifinals' week), the places,
-/// the World Finals' field, and the World Finals without you. Safe to call any time.
+/// the World Cyber Gathering's field, and the World Cyber Gathering without you. Safe to call any time.
 pub fn tick(c: &mut Career) {
     let Some(s) = c.league.clone() else { return };
     let (cut, semi_w, _) = weeks(&s);
@@ -1055,7 +1055,7 @@ fn cup_over(c: &mut Career, cup: &Cup, places: &[String]) {
     }
 }
 
-/// Your region's two for the World Finals, once both are known: the top division's champion and
+/// Your region's two for the World Cyber Gathering, once both are known: the top division's champion and
 /// the cup's winner (the same clan: the top division's runner-up) when you're in the top
 /// division, else the cup's two finalists
 fn home_slots(c: &Career, w: &World) -> Option<Vec<Entry>> {
@@ -1079,7 +1079,7 @@ fn home_slots(c: &Career, w: &World) -> Option<Vec<Entry>> {
     Some(vec![e(&hc.places[0], "cup"), e(&hc.places[1], "cupRunnerUp")])
 }
 
-/// Whether you're going to the World Finals (going_how)
+/// Whether you're going to the World Cyber Gathering (going_how)
 #[derive(Clone, Debug, PartialEq)]
 pub enum Going {
     /// one of your region's two for sure (in the field, named by home_slots, or the top division's champion)
@@ -1094,7 +1094,7 @@ fn can_win(cup: &Cup, id: &str) -> bool {
     cup.places.is_empty() && cup.clans.iter().any(|x| x == id) && !cup.games.iter().filter(|f| f.stage != "third" && f.score.is_some() && (f.a == id || f.b == id)).any(|f| knockout_winner(f) != id)
 }
 
-/// You're one of your region's two for the World Finals (known before the rest of the field is)
+/// You're one of your region's two for the World Cyber Gathering (known before the rest of the field is)
 /// (also when it may be you and your region's cup is still being played: you lost the top
 /// division's final and its champion, or you, may still win the cup)
 pub fn going(c: &Career) -> bool {
@@ -1129,7 +1129,7 @@ pub fn going_how(c: &Career) -> Option<Going> {
     Some(Going::Maybe { champion, in_cup })
 }
 
-/// The World Finals' eight, once every slot is known: your region's two, then each other region's
+/// The World Cyber Gathering's eight, once every slot is known: your region's two, then each other region's
 /// cup winner
 fn field_now(c: &Career, w: &World) -> Option<Vec<Entry>> {
     let home = home(c);
@@ -1140,7 +1140,7 @@ fn field_now(c: &Career, w: &World) -> Option<Vec<Entry>> {
     Some(field)
 }
 
-/// The field is set: the news; you're going (worlds.rs qualified), or the World Finals begin
+/// The field is set: the news; you're going (worlds.rs qualified), or the World Cyber Gathering begin
 /// without you
 fn field_set(c: &mut Career) {
     let Some(w) = get(c) else { return };
@@ -1189,7 +1189,7 @@ fn instead_of_me(c: &Career, w: &World) -> Option<String> {
     next.into_iter().find(|id| *id != me && !id.is_empty() && !w.field.iter().any(|e| e.clan == *id))
 }
 
-/// The career view's World Finals extras (mod.rs view's "worlds"): how you got into the field
+/// The career view's World Cyber Gathering extras (mod.rs view's "worlds"): how you got into the field
 /// (the invite card's words, U-016), who'd go in your place if you stay home, and whether a trip
 /// waiting on the field is sure or still hangs on your region's cup (U-055)
 pub fn worlds_view(c: &Career, out: &mut Value) {
@@ -1228,7 +1228,7 @@ pub fn cup_pending_for_me(c: &Career) -> bool {
 }
 
 /// You stay home: the next of your region's goes in your place (the top division's runner-up, the
-/// cup's runner-up, then the cup's third), and the World Finals begin without you
+/// cup's runner-up, then the cup's third), and the World Cyber Gathering begin without you
 pub fn stay_home(c: &mut Career) -> Result<(), String> {
     let Some(mut w) = get(c) else { return Err(crate::i18n::Msg::new("career.noWorlds", "There's no LAN on.").en()) };
     let me = c.clan.id.clone();
@@ -1251,7 +1251,7 @@ pub fn stay_home(c: &mut Career) -> Result<(), String> {
     Ok(())
 }
 
-/// The season turns: what the world hasn't played is settled, the World Finals' champion and the
+/// The season turns: what the world hasn't played is settled, the World Cyber Gathering's champion and the
 /// cups go into the world's history, and the world goes (ladder.rs next_season calls it first)
 pub fn close_season(c: &mut Career) {
     // (the recordings kept by hand outlive their fixtures: recordings.rs, U-015)
@@ -1321,7 +1321,7 @@ fn game_view(c: &Career, code: usize, f: &Fixture) -> Value {
     })
 }
 
-/// Every regional cup and World Finals game of the season with its queue entry (the live match
+/// Every regional cup and World Cyber Gathering game of the season with its queue entry (the live match
 /// page's recordings: recordings.rs)
 pub fn world_games(c: &Career) -> Vec<(usize, Fixture)> {
     let mut out: Vec<(usize, Fixture)> = Vec::new();
@@ -1337,7 +1337,7 @@ pub fn world_games(c: &Career) -> Vec<(usize, Fixture)> {
 }
 
 /// The page's world: every region (its league, its clans you know), this season's cups, the
-/// World Finals' field, the history
+/// World Cyber Gathering's field, the history
 pub fn view(c: &Career) -> Value {
     let home = home(c);
     let w = get(c);
@@ -1446,6 +1446,79 @@ mod tests {
         c
     }
 
+    /// 2.0's names (the owner's naming set): the parody clans with their parody fives, the AWPer's
+    /// parody on the AWP, crests, the leagues, cups and the LAN; a save from before 2.0's names (no
+    /// "worldNames") keeps every name it had, even for what's made later
+    #[test]
+    fn the_parody_world_and_old_saves_keep_their_names() {
+        let mut c = premade("c-names");
+        assert!(world::new_names(&c));
+        top_clans(&mut c, "eu");
+        let pip = c.others.iter().find(|o| o.id == "wf1").unwrap();
+        assert_eq!((pip.name.as_str(), pip.tag.as_str(), pip.region.as_str()), ("Pirates in Pyjamas", "PiP", "se"));
+        assert!(pip.extra.get("logo").is_some(), "its written crest");
+        let five: Vec<&str> = c.players.iter().filter(|p| p.clan == "wf1").map(|p| p.name.as_str()).collect();
+        assert_eq!(five, ["SpawnZ", "wally", "RobbiN", "zeta", "outs"]);
+        assert_eq!(c.players.iter().find(|p| p.clan == "wf1" && p.pos == "awp").unwrap().name, "wally");
+        assert_eq!(c.clan.name, "Ascension");
+        assert_eq!((c.clan_name("ns"), c.clan_name("sr")), ("Rampage Gaming".to_string(), "Hiisi".to_string()));
+        assert_eq!((ladder::league_name_in(&c, "open"), ladder::league_name_in(&c, "premier")), ("CXL Open".to_string(), "CXL Premier".to_string()));
+        assert_eq!((cup_name_for(&c, "eu"), world::lan_name(&c), full_league(&c)), ("EuroLeague Cup".to_string(), "World Cyber Gathering", "CXL – Cyberstrike Amateur League"));
+        // an old save: the names of before, for what it has and what's made later
+        let mut old = premade("c-names-old");
+        old.extra.remove(world::NAMES_KEY);
+        top_clans(&mut old, "eu");
+        assert_eq!(old.clan_name("wf1"), "Frostbyte Five");
+        assert_eq!(old.players.iter().find(|p| p.id == "wf1p1").unwrap().name, "fr0zt");
+        assert!(old.others.iter().find(|o| o.id == "wf1").unwrap().extra.get("logo").is_none(), "picked from its name, as before");
+        assert_eq!((ladder::league_name_in(&old, "open"), ladder::league_name_in(&old, "main"), ladder::league_name_in(&old, "premier")), ("Dial Tone League".to_string(), "Dial Tone League Main".to_string(), "Dial Tone Premier".to_string()));
+        assert_eq!((cup_name_for(&old, "eu"), world::lan_name(&old)), ("Night Bus Cup".to_string(), "World Finals"));
+    }
+
+    /// Every parody handle once (and never one of the made handles), short and plain ASCII; every
+    /// parody clan written in the table, with a crest; every 2.0 clan has its crest
+    #[test]
+    fn the_parody_fives_and_crests_are_whole() {
+        let all: Vec<String> = world::PROS.iter().flat_map(|(_, five)| five.iter().map(|p| p.handle.to_lowercase())).collect();
+        assert!(unique(&all), "every handle once");
+        assert!(world::PROS.iter().flat_map(|(_, f)| f.iter()).all(|p| p.handle.len() <= 12 && p.handle.chars().all(|ch| ch.is_ascii_graphic())));
+        let made: Vec<String> = REGIONS.iter().flat_map(|r| r.handles.iter()).chain(ladder::HANDLES.iter()).map(|h| h.to_lowercase()).collect();
+        assert!(all.iter().all(|h| !made.contains(h)), "never a made handle");
+        for (id, five) in world::PROS {
+            assert!(REGIONS.iter().any(|r| r.top.iter().any(|t| t.0 == *id)), "{id}");
+            assert_eq!(five.iter().filter(|p| p.igl).count(), 1, "{id}: one in-game leader");
+        }
+        let kept = ["Los Tranquilos", "Nile Delay", "Braai Squad", "Drop Bears", "Kiwi Flick"];
+        for r in REGIONS {
+            for (id, name, ..) in r.top {
+                assert!(kept.contains(name) || world::pros(id).is_some(), "{name}: its five");
+                assert!(kept.contains(name) || world::logo_for(name).is_some(), "{name}: its crest");
+            }
+            for (name, ..) in r.open {
+                assert!(world::logo_for(name).is_some(), "{name}: its crest");
+            }
+        }
+        for s in world::LEAGUE.iter().copied().chain([&world::HOME, &world::SPARRING]) {
+            assert!(world::logo_for(s.name).is_some(), "{}: its crest", s.name);
+        }
+        // (variety: no symbol on more than three clans, never two in one league table)
+        let sym = |name: &str| world::logo_for(name).and_then(|l| l["sym"].as_u64());
+        let mut count = std::collections::BTreeMap::new();
+        for (_, [_, _, s], _) in world::LOGOS {
+            *count.entry(*s).or_insert(0) += 1;
+        }
+        assert!(count.values().all(|n| *n <= 3), "{count:?}");
+        let mut tables: Vec<Vec<&str>> = vec![world::LEAGUE.iter().map(|s| s.name).chain([world::HOME.name]).collect()];
+        for r in REGIONS {
+            tables.push(r.open.iter().map(|o| o.0).collect());
+            tables.push(r.top.iter().map(|t| t.1).collect());
+        }
+        for t in tables {
+            let syms: Vec<u64> = t.iter().filter_map(|n| sym(n)).collect();
+            assert!(unique(&syms), "{t:?}");
+        }
+    }
+
     /// A career's season in another division (its clans by the ladder), from its first week
     fn in_division(id: &str, division: &str) -> Career {
         in_division_of(premade(id), division)
@@ -1543,12 +1616,12 @@ mod tests {
         let c = own("c-rg-fi", "fi");
         assert_eq!(home(&c), "eu");
         let s = c.league.as_ref().unwrap();
-        assert_eq!((s.name.as_str(), s.rival.as_str(), s.clans.len()), ("Night Bus League", "euo7", 8));
+        assert_eq!((s.name.as_str(), s.rival.as_str(), s.clans.len()), ("EuroLeague Open", "euo7", 8));
         assert!(s.clans.iter().all(|id| *id == c.clan.id || id.starts_with("euo")), "{:?}", s.clans);
-        assert_eq!(c.clan_name("euo7"), "Last Bus Home");
-        assert_eq!(c.night("w1").unwrap().vs, "euo7", "week 1: the region's rival, as Night Shift is in North America");
-        assert!(!c.others.iter().any(|o| world::LEAGUE.iter().any(|s| s.id == o.id)), "no Dial Tone clans");
-        assert!(c.others.iter().any(|o| o.id == world::SPARRING.id), "Sauna Rush stays the practice partner");
+        assert_eq!(c.clan_name("euo7"), "eXcellence");
+        assert_eq!(c.night("w1").unwrap().vs, "euo7", "week 1: the region's rival, as Rampage Gaming is in North America");
+        assert!(!c.others.iter().any(|o| world::LEAGUE.iter().any(|s| s.id == o.id)), "no CXL clans");
+        assert!(c.others.iter().any(|o| o.id == world::SPARRING.id), "Hiisi stays the practice partner");
         for p in c.players.iter().filter(|p| p.clan.starts_with("euo")) {
             assert_eq!(of_country(&p.region), "eu", "{} from {}", p.name, p.region);
         }
@@ -1559,17 +1632,17 @@ mod tests {
         // up the ladder: named after the region, its clans from there
         let mut up = c.clone();
         let main = ladder::clans_for(&mut up, "main");
-        assert_eq!((ladder::league_name_in(&up, "main").as_str(), ladder::league_name_in(&up, "invite").as_str()), ("Night Bus League Main", "Night Bus Invite"));
+        assert_eq!((ladder::league_name_in(&up, "main").as_str(), ladder::league_name_in(&up, "invite").as_str()), ("EuroLeague Main", "EuroLeague Invite"));
         assert!(main.iter().all(|id| of_country(&up.others.iter().find(|o| o.id == *id).unwrap().region) == "eu"));
         // Brazil, Korea, Australia
-        for (k, r, league) in [("br", "sa", "Corner Cafe League"), ("kr", "as", "Seat 14 League"), ("nz", "oc", "High Ping League"), ("za", "me", "Rooftop League"), ("ua", "ee", "Stairwell League")] {
+        for (k, r, league) in [("br", "sa", "LLC Open"), ("kr", "as", "PC Bang Open"), ("nz", "oc", "CFL Open"), ("za", "me", "NetWeb Open"), ("ua", "ee", "ECL Open")] {
             let x = own(&format!("c-rg-{k}"), k);
             assert_eq!((home(&x), x.league.as_ref().unwrap().name.as_str()), (r, league), "{k}");
         }
-        // the pre-made world and a US clan: North America's Dial Tone League, Night Shift
+        // the pre-made world and a US clan: North America's CXL Open, Rampage Gaming
         for x in [premade("c-rg-pre"), own("c-rg-us", "us"), own("c-rg-ca", "ca")] {
             let s = x.league.as_ref().unwrap();
-            assert_eq!((home(&x), s.name.as_str(), s.rival.as_str()), ("na", "Dial Tone League", "ns"));
+            assert_eq!((home(&x), s.name.as_str(), s.rival.as_str()), ("na", "CXL Open", "ns"));
         }
         // every home country is in one region; every region has its countries, cup clans, Open
         for k in tryouts::REGIONS {
@@ -1626,7 +1699,7 @@ mod tests {
         assert!(ids().iter().filter(|r| **r != "na").all(|r| w.field.iter().filter(|e| e.region == *r).count() == 1));
         assert_eq!((w.field[0].how.as_str(), w.field[1].how.as_str()), ("cup", "cupRunnerUp"));
         assert_eq!(w.field[0].clan, w.cups[0].places[0]);
-        // not you: the World Finals begin without you, a group day a league week
+        // not you: the World Cyber Gathering begin without you, a group day a league week
         let l = worlds::get(&c).expect("the LAN without you");
         assert!(l.extra.get("away").is_some() && !worlds::qualified(&c) && worlds::holds_season(&c).is_none());
         let day1 = l.fixtures.iter().filter(|f| f.stage == "group" && f.week == 1).all(|f| f.score.is_some());
@@ -1802,8 +1875,8 @@ mod tests {
         // (called through a name: night.rs is the one place the profile goes through it, curve.rs's test)
         let soft = curve::soft_top;
         assert!(soft(&gc, "wf1", 99, add) < 99 && curve::brain_skill(soft(&gc, "wf1", 99, add), add) < 95.0, "{}", p.name);
-        // the old World Finals clans keep their written handles
-        assert_eq!(gc.players.iter().filter(|p| p.clan == "wf1").map(|p| p.name.as_str()).collect::<Vec<_>>(), ["fr0zt", "byt3r", "sn0wbird", "k4l1", "v1king"]);
+        // the parody clans: their parody fives (world.rs PROS)
+        assert_eq!(gc.players.iter().filter(|p| p.clan == "wf1").map(|p| p.name.as_str()).collect::<Vec<_>>(), ["SpawnZ", "wally", "RobbiN", "zeta", "outs"]);
         // they never scrim you, play your weekend cups or poach
         assert!(gc.others.iter().filter(|o| abroad(o)).count() == 4);
         assert!(!season::scrim_partner(&gc, 3, "ns").starts_with('w'));
@@ -1843,7 +1916,7 @@ mod tests {
     }
 
     /// The c13 saves (tests/career-c13: written by the c13 app, before regions) load, are placed in
-    /// North America, and play on into seasons with cups and the World Finals
+    /// North America, and play on into seasons with cups and the World Cyber Gathering
     #[test]
     fn c13_saves_migrate_and_play_on() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/career-c13");
@@ -2005,14 +2078,14 @@ mod tests {
     #[test]
     fn co_op_in_a_region() {
         let mut p = in_division_of(own("c-rg-coop", "se"), "premier");
-        assert_eq!((home(&p), p.league.as_ref().unwrap().name.as_str()), ("eu", "Night Bus Premier"));
+        assert_eq!((home(&p), p.league.as_ref().unwrap().name.as_str()), ("eu", "EuroLeague Premier"));
         super::super::coop::link::forget_career(&p.id);
         super::super::coop::set_on(&mut p, true).unwrap();
         let m = super::super::coop::link::test_mate("rg1", &p.id, "Kev", "STEAM_0:1:77");
         to_week(&mut p, 4);
         let night = p.nights.iter().find(|n| n.id == NIGHT_SEMI).cloned().expect("your semifinal night");
-        assert_eq!((night.kind.as_str(), night.extra["cupName"].as_str(), night.extra["stage"].as_str()), ("cup", Some("Night Bus Cup"), Some("semi")));
-        assert_eq!(super::super::night::server_title(&p, &night).contains("Night Bus Cup semifinal"), true);
+        assert_eq!((night.kind.as_str(), night.extra["cupName"].as_str(), night.extra["stage"].as_str()), ("cup", Some("EuroLeague Cup"), Some("semi")));
+        assert_eq!(super::super::night::server_title(&p, &night).contains("EuroLeague Cup semifinal"), true);
         // (the week's rest night and scrim come first on the calendar: passed)
         for n in p.nights.iter_mut().take_while(|n| n.id != NIGHT_SEMI).filter(|n| n.state != "done") {
             n.state = "done".into();
@@ -2257,7 +2330,7 @@ mod tests {
         let mut tk = new_career("c-world", "cstrike", 1_765_000_000);
         region_world(&mut tk, "eu", &|m| m.to_string()).unwrap();
         put("takeover-eu", json!({"clans": super::super::takeover::options(&tk), "region": home(&tk), "league": ladder::league_name_in(&tk, "open")}));
-        // a Finnish clan just made: the Night Bus League
+        // a Finnish clan just made: the EuroLeague Open
         let mut fi = own("c-20440-1", "fi");
         tidy(&mut fi);
         put("eu-new", super::super::view(&fi, None));
@@ -2290,7 +2363,7 @@ mod tests {
         to_week(&mut p, 4);
         tidy(&mut p);
         put("wildcard", super::super::view(&p, None));
-        // Invite, the season over, through to the World Finals and the draw waiting on two cups
+        // Invite, the season over, through to the World Cyber Gathering and the draw waiting on two cups
         let mut i = in_division("c-20440-4", "invite");
         i.league.as_mut().unwrap().level = "full".into();
         for _ in 0..200 {
@@ -2330,7 +2403,7 @@ mod tests {
         super::put(&mut m, &mw);
         tidy(&mut m);
         put("maybe", super::super::view(&m, None));
-        // still in Open in a third season, the World Finals without you begun, two seasons of history
+        // still in Open in a third season, the World Cyber Gathering without you begun, two seasons of history
         let mut a = premade("c-20440-5");
         season_out(&mut a, 4, 16, false);
         turn_season(&mut a).unwrap();

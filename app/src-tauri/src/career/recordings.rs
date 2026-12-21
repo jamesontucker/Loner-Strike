@@ -76,7 +76,7 @@ fn kept_by_hand(c: &Career, night_id: &str) -> bool {
 }
 
 /// The other clans' recordings kept by hand, by file name, at the career's level (U-015): a league
-/// fixture, a regional cup's or a World Finals game goes when the season turns, and its kept
+/// fixture, a regional cup's or a World Cyber Gathering game goes when the season turns, and its kept
 /// recording must not go with it
 pub const KEPT_OTHERS: &str = "keptRecordings";
 
@@ -182,7 +182,7 @@ fn prefix(c: &Career) -> String {
 }
 
 /// Whether a recording name is one of the other clans' matches on the hidden server: a league
-/// fixture, a regional cup's or a World Finals game (<career>_f<queue entry>_<try>,
+/// fixture, a regional cup's or a World Cyber Gathering game (<career>_f<queue entry>_<try>,
 /// season::fixture_match_id; a cup's and the LAN's entries are regions.rs CUP_BASE / LAN_BASE codes)
 fn fixture_file(c: &Career, name: &str) -> bool {
     let Some(rest) = name.strip_prefix(&prefix(c)).and_then(|r| r.strip_prefix('f')) else { return false };
@@ -195,7 +195,7 @@ fn fixture_file(c: &Career, name: &str) -> bool {
 /// kept by hand), oldest first
 pub fn others(c: &Career, dir: &std::path::Path) -> Vec<(String, u64, std::time::SystemTime, bool)> {
     let nights: std::collections::HashSet<String> = c.nights.iter().filter_map(|n| n.result.as_ref()?.recording.clone()).collect();
-    // (the league's fixtures, and the regional cups' and World Finals' games: regions.rs)
+    // (the league's fixtures, and the regional cups' and World Cyber Gathering's games: regions.rs)
     let world = super::regions::world_games(c);
     let mut pinned: std::collections::HashSet<String> = c.league.iter().flat_map(|s| s.fixtures.iter()).chain(world.iter().map(|(_, f)| f)).filter(|f| f.keep).filter_map(|f| f.recording.clone()).collect();
     // (and the ones kept from seasons before: their fixtures are gone)

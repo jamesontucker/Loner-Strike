@@ -12,28 +12,28 @@ const when = (week: number) => ({ year: 2004, season: "spring", week });
 
 function forum(v: any) {
   v.more.site.forum = [
-    { id: `rumor${W5 - 2}`, title: "more.forum.rumor.0.title", args: { name: "Celery", them: "Night Shift" }, posts: [{ who: "*", key: "more.forum.rumor.0", args: { name: "Celery", them: "Night Shift" }, when: when(3) }] },
+    { id: `rumor${W5 - 2}`, title: "more.forum.rumor.0.title", args: { name: "Mara", them: "Rampage Gaming" }, posts: [{ who: "*", key: "more.forum.rumor.0", args: { name: "Mara", them: "Rampage Gaming" }, when: when(3) }] },
     {
       id: `claim${W5}`,
       title: "more.forum.claim.0.title",
-      args: { tag: "bH", name: "Nap" },
+      args: { tag: "aSc", name: "Sable" },
       posts: [
-        { who: "escape", key: "more.forum.claim.0", args: { tag: "bH", name: "Nap" }, when: when(5) },
-        { who: "nap", key: "more.forum.claim.1", args: { tag: "bH", name: "Nap" }, when: when(5) },
-        { who: "admin", key: "more.forum.verdict.notProven", args: { name: "Nap" }, when: when(5) },
+        { who: "escape", key: "more.forum.claim.0", args: { tag: "aSc", name: "Sable" }, when: when(5) },
+        { who: "nap", key: "more.forum.claim.1", args: { tag: "aSc", name: "Sable" }, when: when(5) },
+        { who: "admin", key: "more.forum.verdict.notProven", args: { name: "Sable" }, when: when(5) },
       ],
     },
   ];
   v.more.site.news.push(
-    { key: "more.news.claim", args: { tag: "bH", name: "Nap", by: "Ctrl Alt Defeat" }, when: when(5) },
-    { key: "more.news.derby", args: { a: "Basement Heroes", b: "Night Shift", us: 11, them: 13, map: "de_nuke" }, when: when(5) },
+    { key: "more.news.claim", args: { tag: "aSc", name: "Sable", by: "Kinetic" }, when: when(5) },
+    { key: "more.news.derby", args: { a: "Ascension", b: "Rampage Gaming", us: 11, them: 13, map: "de_nuke" }, when: when(5) },
   );
 }
 
 function rivals(v: any) {
   const r = v.more.rivalry.rivals;
   const ns = r.find((x: any) => x.clan === "ns");
-  Object.assign(ns, { heat: 84, active: true, label: "grudge", w: 1, l: 3, streak: -2, why: ["more.rivalry.why.assigned", "more.rivalry.why.closeLoss", "more.rivalry.why.claim"], moments: [{ key: "more.rivalry.moment.won", args: { us: 13, them: 11, map: "de_dust2", best: "Leek" }, year: 2003, season: "fall", week: 3 }] });
+  Object.assign(ns, { heat: 84, active: true, label: "grudge", w: 1, l: 3, streak: -2, why: ["more.rivalry.why.assigned", "more.rivalry.why.closeLoss", "more.rivalry.why.claim"], moments: [{ key: "more.rivalry.moment.won", args: { us: 13, them: 11, map: "de_dust2", best: "Vex" }, year: 2003, season: "fall", week: 3 }] });
   Object.assign(r.find((x: any) => x.clan === "cad"), { heat: 45, active: true, label: "derby" });
   Object.assign(r.find((x: any) => x.clan === "pr"), { heat: 8, friendly: true });
   v.career.nights.find((n: any) => n.id === "w5").vs = "ns";
@@ -41,14 +41,14 @@ function rivals(v: any) {
 
 function claim(v: any) {
   v.more.accuse = {
-    claim: { who: "nap", name: "Nap", by: "cad", night: "w4", week: W5, sent: false, state: "open" },
+    claim: { who: "nap", name: "Sable", by: "cad", night: "w4", week: W5, sent: false, state: "open" },
     hasDemo: true,
-    past: [{ who: "leek", name: "Leek", by: "sr", night: "w0", week: 284, sent: true, state: "decided", verdict: "cleared" }],
+    past: [{ who: "leek", name: "Vex", by: "sr", night: "w0", week: 284, sent: true, state: "decided", verdict: "cleared" }],
   };
   // (the view's career.events can come back as the Living world's events settings: the flattened
   // career extra "events" shares the name; reported. The questions list is rebuilt here.)
   if (!Array.isArray(v.career.events)) v.career.events = [];
-  v.career.events.push({ id: "claimDemo", who: "celery", chan: "#clan", night: "w4", args: { vs: "Ctrl Alt Defeat", name: "Nap" }, answer: null });
+  v.career.events.push({ id: "claimDemo", who: "celery", chan: "#clan", night: "w4", args: { vs: "Kinetic", name: "Sable" }, answer: null });
   v.more.open.push({ id: "claimDemo", who: "celery", default: 0, choices: 2 });
   v.career.nights.find((n: any) => n.id === "w4").result.recording = "career-w4.dem";
   forum(v);
@@ -64,16 +64,16 @@ const SLOTS = ["bh", "sr", "56k", "duh", "nsn", "cad", "pr", "lb"];
 function cup(v: any, state: "on" | "offer" = "on") {
   const id = `c${W5}`;
   if (state === "offer") {
-    v.more.cups.cup = { id, name: "Sunday Frag Cup", state: "offer", entry: 5, prize: 30, offered: W5 };
+    v.more.cups.cup = { id, name: "Go4Frags Cup", state: "offer", entry: 5, prize: 30, offered: W5 };
     return;
   }
   v.more.cups.cup = {
-    id, name: "Sunday Frag Cup", state: "on", entry: 5, prize: 30, offered: W5, slots: SLOTS, round: 2, alive: ["bh", "duh", "cad", "pr"],
+    id, name: "Go4Frags Cup", state: "on", entry: 5, prize: 30, offered: W5, slots: SLOTS, round: 2, alive: ["bh", "duh", "cad", "pr"],
     games: [{ r: 1, a: "bh", b: "sr", sa: 13, sb: 7 }, { r: 1, a: "56k", b: "duh", sa: 9, sb: 13 }, { r: 1, a: "nsn", b: "cad", sa: 11, sb: 13 }, { r: 1, a: "pr", b: "lb", sa: 13, sb: 5 }],
   };
-  v.more.cups.history = [{ name: "Nightshift Open", place: "semi", year: 2003, season: "fall", week: 8 }];
+  v.more.cups.history = [{ name: "QuackNet Sunday Cup", place: "semi", year: 2003, season: "fall", week: 8 }];
   const at = v.career.nights.findIndex((n: any) => n.id === "w5");
-  const base = { knife: false, map: "de_dust2", maxrounds: 24, note: "", overtime: true, playall: false, so_far: null, started: 0, starts: 0, seen: false, cup: id, cupName: "Sunday Frag Cup" };
+  const base = { knife: false, map: "de_dust2", maxrounds: 24, note: "", overtime: true, playall: false, so_far: null, started: 0, starts: 0, seen: false, cup: id, cupName: "Go4Frags Cup" };
   v.career.nights.splice(at, 0,
     { ...base, id: `${id}r1`, kind: "cup", vs: "sr", state: "done", how: "play", round: 1, result: { ...v.career.nights.find((n: any) => n.id === "w4").result, score: [13, 7], how: "play" } },
     { ...base, id: `${id}r2`, kind: "cup", vs: "duh", map: "de_cbble", state: "next", round: 2, result: null },
@@ -107,10 +107,10 @@ test("forum and news: threads, fragwire, a thread opens, clan names open their s
   await expect(page.locator(".lg-feed li")).toHaveCount(6);
   await expect(page.locator(".lg-feed li.hot").first()).toContainText("Derby");
   await check(page, "forum", errors);
-  await page.getByRole("button", { name: "[bH] are cheaters" }).click();
+  await page.getByRole("button", { name: "[aSc] are cheaters" }).click();
   await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-thread");
   await expect(page.locator("[data-post]")).toHaveCount(3);
-  await expect(page.locator('[data-post="3"]')).toContainText("Admin: nothing found against Nap");
+  await expect(page.locator('[data-post="3"]')).toContainText("Admin: nothing found against Sable");
   await check(page, "thread", errors);
   // the window's own Back, then a clan's name opens its site in the same window
   await page.locator(".ls-browser .ie-tools").getByRole("button", { name: /Back/ }).click();
@@ -152,7 +152,7 @@ test("claim: the case, the demo answered here, claiming them asks first and says
   const c = moreCareer("more-full", claim);
   const { errors } = await openMore(page, c, "m-claim");
   await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-claim");
-  await expect(page.locator(".ls-browser")).toContainText("Nap");
+  await expect(page.locator(".ls-browser")).toContainText("Sable");
   // (careerux: the admins' page is in the window; answering and claiming are the app's, in a sheet)
   await page.getByRole("button", { name: "Answer the claim or file one…" }).click();
   const sheet = page.locator(".ls-browser-sheet");
@@ -194,7 +194,7 @@ test("cup: the bracket with your round on the Week", async ({ page }) => {
   await expect(page.locator('[data-round="2"] .lg-mt2').first()).toContainText("Your night");
   await check(page, "cup", errors);
   await careerTab(page, "Week");
-  await expect(page.locator(`.wk-day.lg-cup:has([aria-label^="Cup semifinal"])`)).toContainText("Sunday Frag Cup");
+  await expect(page.locator(`.wk-day.lg-cup:has([aria-label^="Cup semifinal"])`)).toContainText("Go4Frags Cup");
   await check(page, "cup-week", errors);
 });
 
@@ -216,7 +216,7 @@ test("week: rest nights, one click names the next real night and rests both", as
   const cta = page.locator("[data-rest-cta] button");
   await expect(cta).toHaveText(/^Rest and go on to \w+day$/);
   await expect(page.locator('[data-tired="leek"]')).toContainText("Worn out");
-  await expect(page.locator('[data-rest-instead="s6"]')).toContainText("Leek is worn out");
+  await expect(page.locator('[data-rest-instead="s6"]')).toContainText("Vex is worn out");
   await check(page, "week-rest", errors);
   await cta.click();
   await expect.poll(() => c.morePosts()).toEqual([{ do: "rest" }, { do: "rest" }]);

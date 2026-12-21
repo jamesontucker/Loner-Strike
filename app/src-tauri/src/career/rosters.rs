@@ -320,7 +320,7 @@ mod tests {
         let mut c = super::super::new_career("c-rost", "cstrike", 1);
         // your clan out as a roster, and parsed back
         let r = roster_of(&c);
-        assert_eq!((r.clan.name.as_str(), r.players.len()), ("Basement Heroes", 5));
+        assert_eq!((r.clan.name.as_str(), r.players.len()), ("Ascension", 5));
         let text = serde_json::to_string(&r).unwrap();
         let back = parse(&text).unwrap();
         assert_eq!(back, r);
@@ -330,7 +330,7 @@ mod tests {
         // as candidates: names that clash get a number
         let n = as_candidates(&mut c, &back).unwrap();
         assert_eq!(n, 5);
-        assert!(c.players.iter().any(|p| p.clan == "trial" && p.name == "Leek2"));
+        assert!(c.players.iter().any(|p| p.clan == "trial" && p.name == "Vex2"));
         // as a rival: in the career, joining the league next season
         let id = as_rival(&mut c, &back).unwrap();
         assert_eq!(c.players.iter().filter(|p| p.clan == id).count(), 5);

@@ -31,7 +31,7 @@ function host() {
     votes: [] as Body[], suggestions: [] as Body[], offnights: [] as Body[], former: [],
   };
   const posts: [string, Body][] = [];
-  const friend = (ready: string | null, online = true) => ({ id: "m1", name: "Kev", steam: true, player: { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady" }, seen: Math.floor(Date.now() / 1000) - (online ? 10 : 3000), online, officer: false, version: "2.0.0", added: "2026-12-10 20:00", ready, measured: null });
+  const friend = (ready: string | null, online = true) => ({ id: "m1", name: "Kev", steam: true, player: { id: "coop-m1", name: "Kev", game_name: "[aSc]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady" }, seen: Math.floor(Date.now() / 1000) - (online ? 10 : 3000), online, officer: false, version: "2.0.0", added: "2026-12-10 20:00", ready, measured: null });
   return {
     posts, hv, view,
     /** Kev used the invite and made his player: he's in the five */
@@ -177,29 +177,29 @@ test.describe("the host", () => {
 /** The friend's app: the clans they play in, one clan's view through the host's app */
 function friendApp() {
   const state = { joined: [] as Body[], online: true, made: false, ready: null as Body | null, server: false, said: [] as string[], officer: false, talked: [] as { id: number; who: string; kind: string; state: string; text: string }[], steam: true, gameOpen: false };
-  const card = { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady", mark: "+", stats: { aim: 58, reflexes: 55, nerve: 50, teamwork: 52, aggression: 70, utility: 45 }, morale: 0, bio: null, drift: { aim: 1 }, memories: [] };
+  const card = { id: "coop-m1", name: "Kev", game_name: "[aSc]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady", mark: "+", stats: { aim: 58, reflexes: 55, nerve: 50, teamwork: 52, aggression: 70, utility: 45 }, morale: 0, bio: null, drift: { aim: 1 }, memories: [] };
   const roster = () => [
-    { id: "leek", name: "Leek", game_name: "[bH]Leek", pos: "support", gun: "m4a1", age: 22, region: "us", bench: false, human: false, form: "steady", mark: "" },
-    { id: "nap", name: "Nap", game_name: "[bH]Nap", pos: "awp", gun: "awp", age: 25, region: "se", bench: false, human: false, form: "hot", mark: "" },
+    { id: "leek", name: "Vex", game_name: "[aSc]Vex", pos: "support", gun: "m4a1", age: 22, region: "us", bench: false, human: false, form: "steady", mark: "" },
+    { id: "nap", name: "Sable", game_name: "[aSc]Sable", pos: "awp", gun: "awp", age: 25, region: "se", bench: false, human: false, form: "hot", mark: "" },
     ...(state.made ? [card] : []),
-    { id: "ethan", name: "Ethan007", game_name: "[bH]Ethan007", pos: "lurk", gun: "ak47", age: 16, region: "us", bench: true, human: false, form: "cold", mark: "" },
+    { id: "ethan", name: "Ethan007", game_name: "[aSc]Ethan007", pos: "lurk", gun: "ak47", age: 16, region: "us", bench: true, human: false, form: "cold", mark: "" },
   ];
   const view = () => ({
-    career: { id: "c-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", year: 2004, season: "spring", week: 6, consequences: "standard", pace: "own" },
+    career: { id: "c-1", clan: "Ascension", tag: "aSc", game: "cstrike", year: 2004, season: "spring", week: 6, consequences: "standard", pace: "own" },
     host: "Gizmo",
     me: { id: "m1", name: "Kev", officer: state.officer, made: state.made, steam: state.steam, player: state.made ? card : null, talked: state.talked },
     roster: roster(), people: state.made ? 2 : 1,
-    next: { id: "w6", kind: "match", vs: "Night Shift", map: "de_dust2", at: null, state: "next", how: "", in_five: state.made },
-    table: { name: "Dial Tone League", division: "open", rows: [{ clan: "Night Shift", ours: false, played: 5, won: 4, lost: 1, drawn: 0, diff: 30 }, { clan: "Basement Heroes", ours: true, played: 5, won: 3, lost: 2, drawn: 0, diff: 12 }] },
-    results: [{ night: "w5", kind: "match", vs: "Sauna Rush", map: "de_inferno", score: [16, 11], how: "coop", mine: { k: 21, d: 14, hs: 9, adr: 82, mvp: true } }],
-    clan: [{ n: 1, who: "you", name: "Gizmo", key: "talk.raw", args: { text: "ok we run long A first half" } }, { n: 2, who: "nap", name: "Nap", key: "talk.raw", args: { text: "long is mine. dont peek it kev" } }, ...state.said.map((s, i) => ({ n: 10 + i, who: "coop-m1", name: "Kev", key: "talk.raw", args: { text: s } }))],
+    next: { id: "w6", kind: "match", vs: "Rampage Gaming", map: "de_dust2", at: null, state: "next", how: "", in_five: state.made },
+    table: { name: "CXL Open", division: "open", rows: [{ clan: "Rampage Gaming", ours: false, played: 5, won: 4, lost: 1, drawn: 0, diff: 30 }, { clan: "Ascension", ours: true, played: 5, won: 3, lost: 2, drawn: 0, diff: 12 }] },
+    results: [{ night: "w5", kind: "match", vs: "Hiisi", map: "de_inferno", score: [16, 11], how: "coop", mine: { k: 21, d: 14, hs: 9, adr: 82, mvp: true } }],
+    clan: [{ n: 1, who: "you", name: "Gizmo", key: "talk.raw", args: { text: "ok we run long A first half" } }, { n: 2, who: "nap", name: "Sable", key: "talk.raw", args: { text: "long is mine. dont peek it kev" } }, ...state.said.map((s, i) => ({ n: 10 + i, who: "coop-m1", name: "Kev", key: "talk.raw", args: { text: s } }))],
     ready: state.ready, server: state.server ? { up: true, night: "w6", in: true } : null,
     budget: { cap: 260, min: 20, max: 95, positions: ["entry", "awp", "support", "lurk", "anchor"], guns: ["ak47", "m4a1", "awp"], full: false },
-    avail: null, votes: [{ id: "v1", kind: "plan", night: "w6", about: "T opening on de_dust2", options: ["Long", "Mid"], mine: null, count: [1, 0], bots: [{ name: "Nap", pick: 0 }], picked: null, binding: false }],
+    avail: null, votes: [{ id: "v1", kind: "plan", night: "w6", about: "T opening on de_dust2", options: ["Long", "Mid"], mine: null, count: [1, 0], bots: [{ name: "Sable", pick: 0 }], picked: null, binding: false }],
     suggestions: [], offnights: { left: 2 }, version: "2.0.0",
-    scrapbook: [{ night: "w5", kind: "match", vs: "Sauna Rush", map: "de_inferno", score: [16, 11], mine: { k: 21, d: 14, hs: 9, adr: 82, clutch: 1, rating: 1.24, mvp: true }, lines: [] }],
+    scrapbook: [{ night: "w5", kind: "match", vs: "Hiisi", map: "de_inferno", score: [16, 11], mine: { k: 21, d: 14, hs: 9, adr: 82, clutch: 1, rating: 1.24, mvp: true }, lines: [] }],
   });
-  const joined = { id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: { id: "w6", kind: "match", vs: "Night Shift", map: "de_dust2", at: 1765400000, state: "next", how: "", in_five: true }, card, as_of: 1765390000 } };
+  const joined = { id: "cj-1", clan: "Ascension", tag: "aSc", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: { id: "w6", kind: "match", vs: "Rampage Gaming", map: "de_dust2", at: 1765400000, state: "next", how: "", in_five: true }, card, as_of: 1765390000 } };
   const posts: [string, Body][] = [];
   return {
     state, posts,
@@ -214,7 +214,7 @@ function friendApp() {
       if (post) posts.push([path, b]);
       if (path === "/api/coop/joined") return { joined: state.joined, hall: [] };
       if (path === "/api/coop/joined/accept") {
-        if (b.peek) return { clan: "Basement Heroes", host: "Gizmo", game: "cstrike" };
+        if (b.peek) return { clan: "Ascension", host: "Gizmo", game: "cstrike" };
         state.joined = [joined];
         return { ok: true, joined };
       }
@@ -267,7 +267,7 @@ test.describe("the friend", () => {
   // R-041: no SteamID at join: a plain note and Send my SteamID
   test("Close and join restarts the game; a missing SteamID is said and can be sent", async ({ page }) => {
     const f = friendApp();
-    f.state.joined = [{ id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
+    f.state.joined = [{ id: "cj-1", clan: "Ascension", tag: "aSc", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
     f.state.made = true;
     f.state.steam = false;
     f.state.server = true;
@@ -296,7 +296,7 @@ test.describe("the friend", () => {
     await expect(box).toContainText("Clans you play in");
     // (your name in their clan comes from Steam where there is one)
     await box.getByLabel(/paste their invite/).fill(INVITE);
-    await expect(box.locator("[data-coop-peek]")).toContainText("Basement Heroes, Gizmo's career");
+    await expect(box.locator("[data-coop-peek]")).toContainText("Ascension, Gizmo's career");
     await box.getByRole("button", { name: "Join the clan" }).click();
     const clan = page.locator("[data-coop-friend]");
     await expect(clan.locator("[data-coop-status]")).toContainText("Connected to Gizmo's app");
@@ -310,7 +310,7 @@ test.describe("the friend", () => {
     await shot(page, "friend-team");
     // the ready check
     f.state.ready = { night: "w6", since: 0, wait: 3, mine: null, answers: [{ name: "Kev", answer: "" }] };
-    await expect(clan.locator("[data-coop-readycheck]")).toContainText("Ready check: vs Night Shift on de_dust2", { timeout: 9000 });
+    await expect(clan.locator("[data-coop-readycheck]")).toContainText("Ready check: vs Rampage Gaming on de_dust2", { timeout: 9000 });
     await clan.locator("[data-coop-readycheck]").getByRole("button", { name: "Ready", exact: true }).click();
     await expect.poll(() => f.posts.find(([, b]) => b.do === "ready")?.[1].answer).toBe("ready");
     await shot(page, "friend-ready");
@@ -341,7 +341,7 @@ test.describe("the friend", () => {
 
   test("an officer starts the ready check and swaps two of the clan; votes on a plan pick", async ({ page }) => {
     const f = friendApp();
-    f.state.joined = [{ id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
+    f.state.joined = [{ id: "cj-1", clan: "Ascension", tag: "aSc", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
     f.state.made = true;
     f.state.officer = true;
     await open(page, { section: "career", handle: f.handle });
@@ -361,11 +361,11 @@ test.describe("the friend", () => {
 
   test("what the bots remember from what Kev said: his own list, forget one, forget all", async ({ page }) => {
     const f = friendApp();
-    f.state.joined = [{ id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
+    f.state.joined = [{ id: "cj-1", clan: "Ascension", tag: "aSc", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
     f.state.made = true;
     f.state.talked = [
-      { id: 4, who: "Nap", kind: "promise", state: "", text: "you promised in irc to hold b on inferno" },
-      { id: 5, who: "Leek", kind: "argument", state: "", text: "you called him trash in irc" },
+      { id: 4, who: "Sable", kind: "promise", state: "", text: "you promised in irc to hold b on inferno" },
+      { id: 5, who: "Vex", kind: "argument", state: "", text: "you called him trash in irc" },
     ];
     await open(page, { section: "career", handle: f.handle });
     await page.locator("[data-coop-joined]").getByRole("button", { name: "Open" }).click();
@@ -373,7 +373,7 @@ test.describe("the friend", () => {
     await clan.getByRole("button", { name: "My player" }).click();
     const box = clan.locator("[data-coop-talked]");
     await expect(box).toContainText("What the bots remember from what you said");
-    await expect(box).toContainText("Nap: you promised in irc to hold b on inferno");
+    await expect(box).toContainText("Sable: you promised in irc to hold b on inferno");
     await shot(page, "friend-talked");
     await box.locator(".coop-talked").first().getByRole("button", { name: "Forget" }).click();
     await expect.poll(() => f.posts.find(([, b]) => b.do === "forget")?.[1]).toEqual({ do: "forget", id: 4 });
@@ -385,13 +385,13 @@ test.describe("the friend", () => {
 
   test("host offline: the next night's time and their own card, nothing else", async ({ page }) => {
     const f = friendApp();
-    f.state.joined = [{ id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
+    f.state.joined = [{ id: "cj-1", clan: "Ascension", tag: "aSc", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
     f.state.online = false;
     await open(page, { section: "career", handle: f.handle });
     await page.locator("[data-coop-joined]").getByRole("button", { name: "Open" }).click();
     const off = page.locator("[data-coop-offline]");
     await expect(off.locator("[data-coop-status]")).toHaveText("Host offline");
-    await expect(off).toContainText("Next: vs Night Shift on de_dust2");
+    await expect(off).toContainText("Next: vs Rampage Gaming on de_dust2");
     await expect(off.locator("[data-coop-card]")).toContainText("Kev");
     await expect(off.locator(".coop-tabs")).toHaveCount(0);
     await shot(page, "friend-offline");

@@ -260,6 +260,8 @@ export function Help({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
             </li>
           ))}
         </ul>
+        {/* (2.0's world: the World Cyber Gathering's clans and players are parodies; an old save keeps its own names) */}
+        {(view.career.worldNames ?? 2) >= 2 && <p className="wk-dim" data-parody-note>{t("terms.parody")}</p>}
       </section>
       <section className="wk-box">
         <h2>{t("help.whereTitle")}</h2>
@@ -312,7 +314,7 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
   }
   const cup = view.more?.cups?.cup;
   if (cup?.state === "offer" && featureOn(view, "cups")) rows.push({ key: "cup", tag: t("home.new"), text: t("home.cupOffer", { name: cup.name, entry: view.more?.cups.entry ?? 5, prize: view.more?.cups.prize ?? 30 }), go: t("home.look"), act: () => openMore(openTab as never, "m-cup") });
-  // (the World Finals: the trip to decide, then your semifinal's map veto, both on the League page; K-21)
+  // (the World Cyber Gathering: the trip to decide, then your semifinal's map veto, both on the League page; K-21)
   const lan = view.worlds?.lan;
   if (view.worlds?.qualified && !lan) rows.push({ key: "worlds", tag: t("home.new"), text: t("home.worldsGo", { cost: view.worlds.cost }), go: t("home.decide"), act: () => openTab("league") });
   if (lan?.veto) rows.push({ key: "veto", text: t("home.worldsVeto"), go: t("home.veto"), act: () => openTab("league") });

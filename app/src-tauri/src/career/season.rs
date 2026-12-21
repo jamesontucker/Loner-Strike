@@ -1,4 +1,4 @@
-//! A season (CAREER-PLAN.md 2.5 and 3, Slice 3): the Dial Tone League's eight clans, seven
+//! A season (CAREER-PLAN.md 2.5 and 3, Slice 3): the CXL's eight clans, seven
 //! round-robin weeks and a positional week 8, then the top four's semifinals and a final (short
 //! seasons, length.rs: six clans, five weeks and a positional week 6, the same playoffs). Your
 //! nights are your fixtures; the week's other matches are played after yours, by the player's
@@ -38,7 +38,7 @@ pub struct Season {
     pub fixtures: Vec<Fixture>,
     /// the Match simulation level (LEVELS)
     pub level: String,
-    /// the season's rival (seeded: Night Shift)
+    /// the season's rival (seeded: Rampage Gaming)
     pub rival: String,
     /// rivals made by results: a clan that beat you by three rounds or fewer, or that you beat by
     /// two or fewer (the newest last, two at most)
@@ -73,7 +73,7 @@ fn args(v: Value) -> Map<String, Value> {
 /// The season for a new career: the clans, the round-robin weeks, and your nights for them
 pub fn start(c: &mut Career, map_for: &dyn Fn(&str) -> String) {
     let others = super::ladder::clans_for(c, "open");
-    // (your region's Open: the Dial Tone League and Night Shift in North America, regions.rs)
+    // (your region's Open: the CXL Open and Rampage Gaming in North America, regions.rs)
     let name = super::ladder::league_name_in(c, "open");
     let rival = super::regions::open_rival(c);
     start_with(c, others, &name, "open", &rival, map_for);
@@ -380,7 +380,7 @@ pub fn play_week(c: &mut Career, week: u32, stage: &str) {
 
 /// A real match of the queue is in: its score
 pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
-    // (a regional cup's or the World Finals' game: regions.rs)
+    // (a regional cup's or the World Cyber Gathering's game: regions.rs)
     if !matches!(super::regions::at(i), super::regions::At::League(_)) {
         super::regions::result_in(c, i, o, "skip");
         return;
@@ -452,7 +452,7 @@ pub fn orphans(c: &Career, failed_only: bool) -> Vec<usize> {
 /// table, the semifinals, the final, the end)
 pub fn advance(c: &mut Career) {
     advance_league(c);
-    // (the regional cups and the World Finals move with the league: regions.rs)
+    // (the regional cups and the World Cyber Gathering move with the league: regions.rs)
     super::regions::tick(c);
 }
 
@@ -609,7 +609,7 @@ pub fn next_real(c: &Career) -> Option<usize> {
 
 /// The files for a real league match between two other clans (nobody of yours: both fives are bots)
 pub fn fixture_files(c: &Career, i: usize, match_id: &str, personality: u32) -> Option<Vec<(String, String)>> {
-    // (a league fixture, or a regional cup's or the World Finals' game: regions.rs)
+    // (a league fixture, or a regional cup's or the World Cyber Gathering's game: regions.rs)
     let f = super::regions::fixture(c, i)?;
     let f = &f;
     let maxrounds = super::regions::rounds_for(c, i);
@@ -774,7 +774,7 @@ mod tests {
         assert_eq!(s.clans.len(), 8);
         assert_eq!(s.fixtures.len(), 28);
         assert_eq!(s.level, "balanced");
-        // week 1: Night Shift (the first plays the last in the circle)
+        // week 1: Rampage Gaming (the first plays the last in the circle)
         let w1 = c.night("w1").unwrap();
         assert_eq!((w1.vs.as_str(), w1.map.as_str()), ("ns", "de_dust2"));
         assert_eq!(c.nights.iter().filter(|n| n.id.starts_with('w')).count(), 7);
@@ -805,7 +805,7 @@ mod tests {
         assert_eq!(table[0].clan, "bh", "seven wins");
         let w8 = c.night("w8").unwrap().clone();
         assert_eq!(w8.vs, table[1].clan);
-        assert!(s.news.iter().any(|n| n.key == "news.unbeaten" && n.args["clan"] == "Basement Heroes"));
+        assert!(s.news.iter().any(|n| n.key == "news.unbeaten" && n.args["clan"] == "Ascension"));
         play_mine(&mut c, 16, 14);
         // a close win makes a rival, with a line in the news
         let s8 = c.league.clone().unwrap();
@@ -876,7 +876,7 @@ mod tests {
         let s = c.league.clone().unwrap();
         // a 9-16 loss isn't close: no new rival
         assert!(s.rivals.is_empty());
-        // week 1's three others: the ones with Night Shift (the rival) or week 2's opponent are queued
+        // week 1's three others: the ones with Rampage Gaming (the rival) or week 2's opponent are queued
         let w2 = c.night("w2").unwrap().vs.clone();
         let others: Vec<(usize, &Fixture)> = s.fixtures.iter().enumerate().filter(|(_, f)| f.week == 1 && f.a != "bh" && f.b != "bh").collect();
         for (i, f) in &others {

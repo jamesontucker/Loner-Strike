@@ -207,7 +207,7 @@ pub fn night_kind(n: &Night) -> &'static str {
     }
 }
 
-/// A final: the league's, the World Finals' (its final series) or a cup's last round
+/// A final: the league's, the World Cyber Gathering's (its final series) or a cup's last round
 pub fn is_final(n: &Night) -> bool {
     match n.kind.as_str() {
         "match" => n.id == "final",

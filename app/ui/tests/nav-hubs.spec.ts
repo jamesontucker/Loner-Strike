@@ -9,7 +9,7 @@ import { open } from "./app-fakes";
 const MOD = process.platform === "darwin" ? "Meta" : "Control";
 const side = (page: Page) => page.locator("aside");
 const hub = (page: Page, name: string) => side(page).locator(".hub-head", { hasText: name });
-const career = { careers: [{ id: "c1", name: "Basement", clan: "Basement Heroes", tag: "BH", game: "cstrike", year: 2004, season: "spring", week: 3, played: 2, nights: 10, wins: 1, losses: 1, card: { waiting: 4 } }] };
+const career = { careers: [{ id: "c1", name: "Basement", clan: "Ascension", tag: "BH", game: "cstrike", year: 2004, season: "spring", week: 3, played: 2, nights: 10, wins: 1, losses: 1, card: { waiting: 4 } }] };
 const SERVERS = { servers: [
   { id: "s1", name: "Dust2 only", state: "running", uptime: 600, outdated: [], shared: null },
   { id: "s2", name: "Zombie night", state: "stopped", uptime: 0, outdated: [], shared: null },
@@ -37,7 +37,7 @@ test("six hubs: the one you're in unfolds, the others are one row with a line an
   await expect(side(page).getByRole("button", { name: "Quick play" })).toHaveAttribute("aria-current", "page");
   await expect(side(page).getByRole("button", { name: "Find servers" })).toBeVisible();
   // the folded hubs: what they'd open, and their pills
-  await expect(hub(page, "Career")).toContainText("Week 3 · Basement Heroes");
+  await expect(hub(page, "Career")).toContainText("Week 3 · Ascension");
   await expect(hub(page, "Career").locator(".attn")).toHaveText("4");
   await expect(hub(page, "Host")).toContainText("1 of 2 running");
   await expect(hub(page, "Host")).toHaveAttribute("aria-expanded", "false");
@@ -286,11 +286,11 @@ test("Career → Skin Studio → Back to Career", async ({ page }) => {
   await page.evaluate(async () => {
     const url = performance.getEntriesByType("resource").map((e) => e.name).find((n) => /\/src\/hubs\.ts/.test(n)) ?? "/src/hubs.ts";
     const m = await import(/* @vite-ignore */ url);
-    await m.crossGo("tools:skins", null, { key: "career", label: "Career · Basement Heroes" });
+    await m.crossGo("tools:skins", null, { key: "career", label: "Career · Ascension" });
   });
   await expect(side(page).getByRole("button", { name: "Skin Studio" })).toHaveAttribute("aria-current", "page");
   const back = page.locator(".back-pill");
-  await expect(back).toHaveText(/Back to Career · Basement Heroes/);
+  await expect(back).toHaveText(/Back to Career · Ascension/);
   await shot(page, "back-to-career");
   await back.click();
   await expect(hub(page, "Career")).toHaveAttribute("aria-current", "page");

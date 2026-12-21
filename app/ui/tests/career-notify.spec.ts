@@ -33,10 +33,10 @@ function notifyFake(o: { preset?: string; platform?: string; permission?: string
     kinds: KINDS.map((id) => ({ id, on: settings.kinds[id] ?? PRESET[preset].includes(id), preset: PRESET[preset].includes(id), set: id in settings.kinds })),
     permission: o.permission ?? "granted",
     recent: [
-      { id: "ev:1", kind: "message", career: "c-20430-1", title: "Basement Heroes: Career", body: "Celery in #basement-heroes wants an answer.", open: "career:c-20430-1:locker:#clan", at: 1796873000, state: "shown" },
-      { id: "fx:1", kind: "results", career: "c-20430-1", title: "Basement Heroes: Career", body: "3 league results came in.", open: "career:c-20430-1:league", at: 1796872000, state: "shown" },
+      { id: "ev:1", kind: "message", career: "c-20430-1", title: "Ascension: Career", body: "Mara in #ascension wants an answer.", open: "career:c-20430-1:locker:#clan", at: 1796873000, state: "shown" },
+      { id: "fx:1", kind: "results", career: "c-20430-1", title: "Ascension: Career", body: "3 league results came in.", open: "career:c-20430-1:league", at: 1796872000, state: "shown" },
     ],
-    next: [{ career: "c-20430-1", clan: "Basement Heroes", night: "w2", kind: "match", vs: "Night Shift", map: "de_dust2", at: o.realtime ? 1796900000 : null, realtime: !!o.realtime, open: "career:c-20430-1:night:w2" }],
+    next: [{ career: "c-20430-1", clan: "Ascension", night: "w2", kind: "match", vs: "Rampage Gaming", map: "de_dust2", at: o.realtime ? 1796900000 : null, realtime: !!o.realtime, open: "career:c-20430-1:night:w2" }],
     realtime: !!o.realtime,
     trayAvailable: true,
     platform: o.platform ?? "windows",
@@ -85,10 +85,10 @@ test("Settings › Notifications: Career's switches follow the preset, each can 
   const { errors } = await open(page, { section: "settings", handle: f.handle, slow: { "/api/app/notifications/test": 600 } });
   await settingsPart(page, "notifications");
   await expect(part(page).getByRole("heading", { name: "Career", level: 3 })).toBeVisible();
-  // Standard is quiet: match nights, what needs an answer, a simulated night finished, the World Finals
+  // Standard is quiet: match nights, what needs an answer, a simulated night finished, the World Cyber Gathering
   await expect(sw(page, "Match nights")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Simulated nights finished")).toHaveAttribute("aria-checked", "true");
-  await expect(sw(page, "World Finals qualification")).toHaveAttribute("aria-checked", "true");
+  await expect(sw(page, "World Cyber Gathering qualification")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Poaching and transfer offers")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Cup invites")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "League results")).toHaveAttribute("aria-checked", "false");
@@ -251,10 +251,10 @@ test("the phone page shows the same reminders and the next night, a tap from the
   const card = page.locator(".career-reminders").first();
   await expect(card).toBeVisible();
   await expect(card).toContainText("Up next");
-  await expect(card).toContainText("Match night vs Night Shift on de_dust2");
-  await expect(card).toContainText("Celery in #basement-heroes wants an answer.");
+  await expect(card).toContainText("Match night vs Rampage Gaming on de_dust2");
+  await expect(card).toContainText("Mara in #ascension wants an answer.");
   await shot(page, "notify-phone");
   await card.getByRole("button", { name: /wants an answer/ }).click();
-  await expect(page.locator(".career-irc-chan[aria-current=true]")).toHaveText(/basement|clan/i);
+  await expect(page.locator(".career-irc-chan[aria-current=true]")).toHaveText(/ascension|clan/i);
   expect(errors).toEqual([]);
 });

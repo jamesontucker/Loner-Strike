@@ -158,10 +158,10 @@ const careerFixture = () => read("career", "more-full");
 function careerFake(posts: [string, unknown][]) {
   const view = careerFixture();
   return (path: string, post: boolean, body: unknown) => {
-    if (path === "/api/career") return { careers: [{ id: view.career.id, name: "Basement Heroes", clan: view.career.clan.name, tag: view.career.clan.tag, season: view.career.season, year: view.career.year, week: view.career.week, wins: 3, losses: 1, played: 1, consequences: "standard" }] };
+    if (path === "/api/career") return { careers: [{ id: view.career.id, name: "Ascension", clan: view.career.clan.name, tag: view.career.clan.tag, season: view.career.season, year: view.career.year, week: view.career.week, wins: 3, losses: 1, played: 1, consequences: "standard" }] };
     if (path.endsWith("/stats/export")) {
       posts.push([path, body]);
-      return (body as { format: string }).format === "csv" ? { ok: true, folder: "Basement Heroes - Career stats", path: "C:\\Users\\you\\Documents\\Basement Heroes - Career stats" } : { ok: true, file: "Basement Heroes - Career stats.json", path: "C:\\x.json" };
+      return (body as { format: string }).format === "csv" ? { ok: true, folder: "Ascension - Career stats", path: "C:\\Users\\you\\Documents\\Ascension - Career stats" } : { ok: true, file: "Ascension - Career stats.json", path: "C:\\x.json" };
     }
     if (path.startsWith("/api/career/")) return view;
     return undefined;
@@ -178,10 +178,10 @@ test("Career: stats save for a spreadsheet from the League page (the Team page h
   await expect(box).toContainText(/\d+ matches so far/);
   await expect(box.getByRole("button", { name: "Save for a spreadsheet (CSV)…" })).toBeVisible();
   await box.getByRole("button", { name: "Save for a spreadsheet (CSV)…" }).click();
-  await expect(page.getByText('Saved in the folder "Basement Heroes - Career stats"')).toBeVisible();
+  await expect(page.getByText('Saved in the folder "Ascension - Career stats"')).toBeVisible();
   expect(posts.at(-1)![1]).toEqual({ format: "csv" });
   await box.getByRole("button", { name: "Save as JSON…" }).click();
-  await expect(page.getByText("Saved as Basement Heroes - Career stats.json.")).toBeVisible();
+  await expect(page.getByText("Saved as Ascension - Career stats.json.")).toBeVisible();
   // the (i) says what's in them
   await box.locator("button.info, [aria-label*='More about'], .info-btn").first().click().catch(() => undefined);
   await page.waitForTimeout(200);

@@ -2,7 +2,7 @@
 
 You run a clan around 2004; its nights are real CS matches with named bots, played in the game.
 Design: ~/loner-strike-bench/season-mockup/CAREER-PLAN.md (the plan) and the v5 mockup. This file is
-what's built. Slice 1 ("One scrim and one night vs Night Shift"): a pre-made clan (Basement Heroes),
+what's built. Slice 1 ("One scrim and one night vs Night Shift", now Rampage Gaming): a pre-made clan (Basement Heroes, now Ascension),
 a 12-round scrim against Sauna Rush, a match night against Night Shift, the real result back, the
 Locker room reacting, people remembering. Slice 2: watch a night (you spectate, the bench plays),
 skip it (your five play it on a hidden server at 3x), stop and go on from the last round (the crash
@@ -116,9 +116,14 @@ fund, the World Finals.
   ($8) and Vent ($2) out, or going without (morale); spare change and small donations, +$2 to +$5
   a week by itself (`drift`, its own ledger line); `/:id/money` {what, on}; a ledger (Locker room
   answers that move the fund get their own line too, deck.rs).
-- `regions.rs` (2.0.0, Career phase B): seven regions (North America's Dial Tone League, South
-  America's Corner Cafe League, Western Europe's Night Bus League, Eastern Europe's Stairwell League,
-  Asia's Seat 14 League, Africa and Middle East's Rooftop League, Oceania's High Ping League). Your
+- `regions.rs` (2.0.0, Career phase B): seven regions (North America's CXL – Cyberstrike Amateur
+  League, South America's Liga Latina de Clanes, Western Europe's ClanHub EuroLeague, Eastern
+  Europe's Eastern Cyber League, Asia's PC Bang Pro League, Africa and Middle East's NetWeb Gaming
+  League, Oceania's CyberFragger League; divisions "CXL Open", "CXL Main", "CXL Premier", "CXL
+  Invite", cups "CXL Cup"). 2.0's names are an obvious parody of the 2000s scene: the LAN is the
+  World Cyber Gathering, its clans parody the era's pro teams with parody handles of their
+  2003-07 players (world.rs PROS, crests in LOGOS). A save from before them (no extra `worldNames`)
+  keeps every name it had, also for what it makes later (oldworld.rs). Your
   clan's home country puts you in its region (extra `region`; the pre-made world, a takeover and a
   save from before regions are North America's). Every region plays a four-clan cup in weeks 5-8
   (short seasons 3-5), drawn after the cut: yours between the top division's top four (you in it),

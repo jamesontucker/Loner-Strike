@@ -53,9 +53,9 @@ test("opening Career any other way (the sidebar) hides it too", async ({ page })
 });
 
 test("not with a career already (Continue your career is there), and not without a game", async ({ page }) => {
-  await open(page, { section: "play", answers: { "/api/career": { careers: [{ id: "ns", clan: "Night Shift", tag: "NS", year: 2004, week: 3, season: "spring" }] } } });
+  await open(page, { section: "play", answers: { "/api/career": { careers: [{ id: "ns", clan: "Rampage Gaming", tag: "rmp", year: 2004, week: 3, season: "spring" }] } } });
   await startForm(page);
-  await expect(page.locator(".continue-career")).toContainText("Night Shift");
+  await expect(page.locator(".continue-career")).toContainText("Rampage Gaming");
   await expect(card(page)).toHaveCount(0);
   const p2 = await page.context().newPage();
   await open(p2, { section: "play", noGame: true, answers: NO_CAREERS });

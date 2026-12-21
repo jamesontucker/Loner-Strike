@@ -217,9 +217,9 @@ mod tests {
     /// A night's live file after `rounds` rounds of an MR`max/2`
     fn live(id: &str, rounds: u32, max: u32) -> String {
         let log: Vec<Value> = (0..rounds).map(|i| json!({"w": if i % 3 == 0 { 1 } else { 0 }, "side": "CT", "buy": [0, 0]})).collect();
-        let kills: Vec<Value> = (0..rounds).map(|i| json!([i, 20.0, "Kevin", "Leek", 0, 0, 0, 100, 50, 0, 0, "ak47"])).collect();
+        let kills: Vec<Value> = (0..rounds).map(|i| json!([i, 20.0, "Kevin", "Vex", 0, 0, 0, 100, 50, 0, 0, "ak47"])).collect();
         json!({"id": id, "complete": 0, "map": "de_dust2", "rounds": rounds, "maxrounds": max, "half": if rounds >= max / 2 { 2 } else { 1 }, "score": [0, 0],
-               "teams": [{"players": [{"name": "Leek", "bot": 1}, {"name": "Nap", "bot": 1}]}, {"players": [{"name": "Kevin", "bot": 1}]}], "log": log, "kills": kills})
+               "teams": [{"players": [{"name": "Vex", "bot": 1}, {"name": "Sable", "bot": 1}]}, {"players": [{"name": "Kevin", "bot": 1}]}], "log": log, "kills": kills})
         .to_string()
     }
 

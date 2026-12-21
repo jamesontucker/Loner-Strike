@@ -1,5 +1,5 @@
 // The League tab (mockup v5 09-league): the next match on the stage, the season road (league,
-// playoffs, World Finals), the world map and the table; then the World Finals LAN, the week's
+// playoffs, World Cyber Gathering), the world map and the table; then the World Cyber Gathering LAN, the week's
 // matches, the seasons played, the league's settings and news. The era's finale and legacy sit
 // on top when they're due.
 import { StatsExport } from "./StatsExport";
@@ -59,7 +59,7 @@ const RK: Record<string, string> = { n: "na", s: "sa", e: "eu", x: "ee", a: "as"
 const REGION_ORDER = ["na", "sa", "eu", "ee", "as", "me", "oc"];
 /** where each region's line starts (longitude, latitude) */
 const AT: Record<string, [number, number]> = { na: [-95, 40], sa: [-57, -12], eu: [3, 47], ee: [38, 56], as: [104, 32], me: [21, 8], oc: [134, -25] };
-/** The World Finals' ballroom (Rotterdam) */
+/** The World Cyber Gathering's ballroom (Rotterdam) */
 const FINALS: [number, number] = [4.5, 52];
 /** the app's home countries (gm_people regions) on the map */
 export const CONTINENT: Record<string, string> = { us: "na", ca: "na", br: "sa", ar: "sa", cl: "sa", uk: "eu", de: "eu", se: "eu", fi: "eu", fr: "eu", nl: "eu", dk: "eu", es: "eu", pl: "ee", ru: "ee", ua: "ee", kr: "as", cn: "as", jp: "as", za: "me", tr: "me", eg: "me", au: "oc", nz: "oc" };
@@ -496,7 +496,7 @@ export function League({ view, setView, openTab }: TabProps) {
           </section>
         );
       })}
-      {/* (the seasons before this one, the league's champions and the World Finals: League › Past
+      {/* (the seasons before this one, the league's champions and the World Cyber Gathering: League › Past
           seasons, the past's one front door; here the last season in a line; UX-d P6) */}
       <PastLine view={view} openTab={openTab} />
       <StatsExport c={c} />
@@ -566,7 +566,7 @@ export function FixtureRow({ f, i, s, you, nm, sim, openTab }: { f: Fixture; i: 
   );
 }
 
-// ---- the World Finals LAN ---------------------------------------------------------------------
+// ---- the World Cyber Gathering LAN ---------------------------------------------------------------------
 
 /** The invite card's words by how you got into the field (regions.rs Entry.how) */
 const INVITED: Record<string, string> = { champion: "worlds.invitedChampion", cup: "worlds.invitedCup", cupRunnerUp: "worlds.invitedCupRunnerUp", runnerUp: "worlds.invitedRunnerUp" };

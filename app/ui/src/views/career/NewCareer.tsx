@@ -2,7 +2,7 @@
 // world (the year it starts in and how long its seasons are, with the estimate updating as you
 // pick: length.rs; its code and its people), Consequences, Pace (Real time's nights and time), Rival skill
 // with its range chart, you in the clan (role, position, who calls), and your clan: take one over
-// (Basement Heroes, the story clan, or a league clan), build your own, or bring a roster file. The
+// (Ascension, the story clan, or a league clan), build your own, or bring a roster file. The
 // summary at the side (a sticky bar on a phone) starts it.
 import { useEffect, useState, type ReactNode } from "react";
 import { getJson } from "../../api";
@@ -202,7 +202,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const clans = league ? [...league.options].sort((a, b) => b.tier - a.tier || a.rank - b.rank) : takeList ? [...takeList.filter((o) => o.premade), ...takeList.filter((o) => !o.premade)] : [];
   const sel = clans.find((o) => o.id === pick) ?? clans[0];
   // the league this career starts in (your own league, your home country's region, the region of
-  // the clan you take over; the Dial Tone League in North America), for the world's lines (C-016)
+  // the clan you take over; the CXL Open in North America), for the world's lines (C-016)
   const startLeague =
     league?.league.name ||
     (mode === "build" ? homeRegion?.league : mode === "take" && takeRegion !== "na" ? inRegion?.league || regions.find((g) => g.id === takeRegion)?.league : "") ||
@@ -266,7 +266,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <p className="rooms-small rooms-dim">{t(`league.levels.${sim}.text`)}</p>
             </div>
 
-            <p className="rooms-small rooms-dim">{t("rooms.newc.worldTextYear", { year: startYear, finale: choices.finale, league: startLeague })}</p>
+            <p className="rooms-small rooms-dim">{t("rooms.newc.worldTextYear", { year: startYear, finale: choices.finale, league: startLeague })} {t("terms.parody")}</p>
             <div className="rooms-rl rooms-when">
               <span className="rooms-lab">{t("rooms.newc.startYear")}</span>
               <Seg radio label={t("rooms.newc.startYear")} value={String(startYear)} set={(v) => setStartYear(Number(v))} disabled={busy} className="rooms-years" options={choices.years.map((y) => ({ v: String(y), name: t("rooms.newc.springYear", { year: y }), sub: t(`rooms.newc.yearSub.${y}`, { rounds: y <= 2004 ? 12 : 15 }) }))} />

@@ -3,7 +3,7 @@
     {
       "goal": "win",
       "id": "euo7",
-      "name": "Last Bus Home",
+      "name": "eXcellence",
       "premade": false,
       "rank": 1,
       "region": "fr",
@@ -25,12 +25,20 @@
       ],
       "strength": 76.69999694824219,
       "style": "slow",
-      "tag": "LBH"
+      "tag": "eXc",
+      "logo": {
+        "sh": 6,
+        "pat": 3,
+        "sym": 7,
+        "c1": "#1d1f19",
+        "c2": "#b5891c",
+        "c3": "#e3b02b"
+      }
     },
     {
       "goal": "playoffs",
       "id": "euo6",
-      "name": "Fika Break",
+      "name": "Nordic Wolves",
       "premade": false,
       "rank": 2,
       "region": "se",
@@ -52,12 +60,20 @@
       ],
       "strength": 69.80000305175781,
       "style": "fakes",
-      "tag": "FB"
+      "tag": "NW",
+      "logo": {
+        "sh": 0,
+        "pat": 0,
+        "sym": 21,
+        "c1": "#24395c",
+        "c2": "#1a2740",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "playoffs",
       "id": "euo5",
-      "name": "Kein Ping",
+      "name": "dynamiX",
       "premade": false,
       "rank": 3,
       "region": "se",
@@ -79,12 +95,20 @@
       ],
       "strength": 66.4000015258789,
       "style": "awp",
-      "tag": "KP"
+      "tag": "dX",
+      "logo": {
+        "sh": 0,
+        "pat": 7,
+        "sym": 8,
+        "c1": "#1d1f19",
+        "c2": "#c2452d",
+        "c3": "#e3b02b"
+      }
     },
     {
       "goal": "playoffs",
       "id": "euo4",
-      "name": "Pasta B",
+      "name": "Squadra Rossa",
       "premade": false,
       "rank": 4,
       "region": "fi",
@@ -106,12 +130,20 @@
       ],
       "strength": 63.79999923706055,
       "style": "slow",
-      "tag": "PB"
+      "tag": "SqR",
+      "logo": {
+        "sh": 7,
+        "pat": 0,
+        "sym": 39,
+        "c1": "#c2452d",
+        "c2": "#8f3020",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "playoffs",
       "id": "euo3",
-      "name": "Les Campeurs",
+      "name": "Les Furieux",
       "premade": false,
       "rank": 5,
       "region": "uk",
@@ -133,12 +165,20 @@
       ],
       "strength": 61.20000076293945,
       "style": "plain",
-      "tag": "LC"
+      "tag": "LF",
+      "logo": {
+        "sh": 0,
+        "pat": 1,
+        "sym": 33,
+        "c1": "#24395c",
+        "c2": "#c2452d",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "surprise",
       "id": "euo2",
-      "name": "Grey Weather",
+      "name": "aXiom",
       "premade": false,
       "rank": 6,
       "region": "fr",
@@ -160,12 +200,20 @@
       ],
       "strength": 57.5,
       "style": "rush",
-      "tag": "GW"
+      "tag": "aX",
+      "logo": {
+        "sh": 0,
+        "pat": 0,
+        "sym": 10,
+        "c1": "#24395c",
+        "c2": "#1a2740",
+        "c3": "#e9e6d8"
+      }
     },
     {
       "goal": "notLast",
       "id": "euo1",
-      "name": "Toast Rush",
+      "name": "Team Insanity",
       "premade": false,
       "rank": 7,
       "region": "de",
@@ -187,9 +235,17 @@
       ],
       "strength": 53.5,
       "style": "slow",
-      "tag": "TR"
+      "tag": "iNs",
+      "logo": {
+        "sh": 0,
+        "pat": 2,
+        "sym": 29,
+        "c1": "#6b4a86",
+        "c2": "#1d1f19",
+        "c3": "#e9e6d8"
+      }
     }
   ],
-  "league": "Night Bus League",
+  "league": "ClanHub EuroLeague",
   "region": "eu"
 }
