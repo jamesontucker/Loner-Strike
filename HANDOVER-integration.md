@@ -369,6 +369,11 @@ awp2 A/B on ec453f2d resumes (~2 h). Release held until the final brain is named
 ## Full-suite WebKit shard 2/2 ended 12:16: 813/68/49 skip. New -> triage: field-look :77/:103 (goto interrupted by a 2nd navigation), sim-replay-qa4
 x4 (launches Chromium in the webkit project; old pw-wk path -> harness, pw-all fixes), studio-keys-after-delete :12 (60 s wait), studio-ux :170 (count
 0 vs 1), studio-v3 :227 (8 vs 9). Rest own-config/stray/known. WebKit shard 1 still running.
+## triage verdicts WebKit shard 2: field-look = Vite cold-cache reload (harness; passes warm) -> FINAL PIN shards must start with a WARM vitecache
+(copy a warmed cache into each shard's vitecache before the run, or a warm-up page load before Playwright); sim-replay-qa4 = harness (pw-all);
+studio-keys-after-delete = predates 7c22acd3d, rerunning; studio-ux :170 + studio-v3 :227 REAL (Playwright WebKit on Windows drops
+application/x-studio-* drag types; Canvas keeps in-page drags as fallback, in verification). Also in verification: React Flow fitView race on
+the 400-node graph (studio-cap-perf 36/36), texture-drag fallback editor-batch :113.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
