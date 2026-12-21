@@ -185,6 +185,7 @@ fn open(app: &tauri::AppHandle) -> Result<bool, String> {
         let _ = w.show();
         let _ = w.set_always_on_top(true);
         let _ = w.set_focus();
+        focus_now_linux(&w);
         if taking {
             shown_now();
             if from_game() {
@@ -223,12 +224,63 @@ fn open(app: &tauri::AppHandle) -> Result<bool, String> {
         let _ = w.set_size(tauri::PhysicalSize::new(pw.max(200) as u32, ph.max(200) as u32));
     }
     let _ = w.set_focus();
+    focus_now_linux(&w);
     if from_game() {
         cursor_onto(&w);
     }
     watch_fullscreen();
     Ok(true)
 }
+
+/// Linux: the focus for the overlay over the game. tao's set_focus is dropped while the window
+/// isn't visible yet (show() above is only queued), and GNOME turns down the app's own request
+/// (gtk present, even with the X server's time) for a window shown again over the game the player
+/// is pressing keys in: it only "demanded attention", and the game kept the mouse and keys
+/// (linuxchk, Ubuntu 22.04 GNOME on X11). So: presented on the app's thread, then, once GTK has
+/// mapped it, activated as a pager or taskbar asks (_NET_ACTIVE_WINDOW, source 2), which window
+/// managers honor. Native Wayland (LS_WAYLAND=1): no X11 window, the plain present only.
+#[cfg(target_os = "linux")]
+fn focus_now_linux(w: &tauri::WebviewWindow) {
+    let w2 = w.clone();
+    let _ = w.run_on_main_thread(move || {
+        use gtk::prelude::*;
+        let Ok(win) = w2.gtk_window() else { return };
+        win.present();
+        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(120), move || {
+            if let Some(x) = win.window().and_then(|g| g.downcast::<gdkx11::X11Window>().ok()) {
+                activate_x11(x.xid());
+            }
+        });
+    });
+}
+
+/// _NET_ACTIVE_WINDOW for an X11 window, as a pager asks it (source 2, CurrentTime), on a
+/// connection of its own
+#[cfg(target_os = "linux")]
+fn activate_x11(xid: std::os::raw::c_ulong) {
+    use x11_dl::xlib;
+    let Ok(x) = xlib::Xlib::open() else { return };
+    // SAFETY: a display of our own, opened and closed here; the event is fully initialized
+    unsafe {
+        let d = (x.XOpenDisplay)(std::ptr::null());
+        if d.is_null() {
+            return;
+        }
+        let mut ev: xlib::XClientMessageEvent = std::mem::zeroed();
+        ev.type_ = xlib::ClientMessage;
+        ev.window = xid;
+        ev.message_type = (x.XInternAtom)(d, c"_NET_ACTIVE_WINDOW".as_ptr(), 0);
+        ev.format = 32;
+        ev.data.set_long(0, 2);
+        ev.data.set_long(1, 0);
+        let mut e = xlib::XEvent { client_message: ev };
+        (x.XSendEvent)(d, (x.XDefaultRootWindow)(d), 0, xlib::SubstructureRedirectMask | xlib::SubstructureNotifyMask, &mut e);
+        (x.XFlush)(d);
+        (x.XCloseDisplay)(d);
+    }
+}
+#[cfg(not(target_os = "linux"))]
+fn focus_now_linux(_: &tauri::WebviewWindow) {}
 
 fn shown_now() {
     *SHOWN_AT.lock().unwrap_or_else(|e| e.into_inner()) = Some(std::time::Instant::now());
