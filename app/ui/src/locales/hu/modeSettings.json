@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Fajok"
+    "name": "Fajok",
+    "options": {
+      "0": "Classic 4",
+      "1": "Alap 8",
+      "2": "Plusz Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ulti cooldown",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Lootolási idő"
+    "name": "Lootolási idő",
+    "options": {
+      "0": "10 mp",
+      "1": "15 mp",
+      "2": "20 mp",
+      "3": "40 mp"
+    }
   },
   "br_zone_start": {
-    "name": "A zóna indulása"
+    "name": "A zóna indulása",
+    "options": {
+      "0": "20 mp",
+      "1": "30 mp",
+      "2": "40 mp",
+      "3": "90 mp"
+    }
   },
   "lst_overrun": {
     "name": "Bázis elesik ennyi után",

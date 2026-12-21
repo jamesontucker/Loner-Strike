@@ -903,6 +903,32 @@ mod tests {
         assert_eq!(world::POSITIONS.iter().map(|p| style_for(p)).collect::<Vec<_>>(), ["rusher", "awper", "lurker", "nader", "careful"]);
     }
 
+    /// PL-11: the game's quota manager fills a gap from the loaded profiles at random, so on a
+    /// Career night (bot_profile_db BotProfile_Career.db) it can only bring back one of tonight's
+    /// players: the file holds the night's bots (career_match.ini's bots0 and bots1) and nobody else.
+    /// (local_night_bot_drop_real checks it on a real night: a bot kicked mid-round, no stranger.)
+    #[test]
+    fn the_nights_profiles_are_tonights_players_only() {
+        let c = career();
+        for id in ["w1", "scrim1"] {
+            let Some(n) = c.night(id) else { continue };
+            let d = std::env::temp_dir().join(format!("ls-career-pl11-{id}-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&d);
+            let data = d.join("addons/amxmodx/data/gamemodes");
+            std::fs::create_dir_all(&data).unwrap();
+            write_files(None, &d, &data, &c, n).unwrap();
+            let db = std::fs::read_to_string(d.join(PROFILE)).unwrap();
+            let mut profiles: Vec<String> = db.lines().filter_map(|l| l.strip_prefix("Career \"")).map(|r| r.trim_end_matches('"').to_string()).collect();
+            let ini = std::fs::read_to_string(data.join(MATCH_FILE)).unwrap();
+            let mut bots: Vec<String> = ini.lines().filter_map(|l| l.strip_prefix("bots0=").or_else(|| l.strip_prefix("bots1="))).flat_map(|v| v.trim_matches('"').split(',').map(str::to_string).collect::<Vec<_>>()).filter(|b| !b.is_empty()).collect();
+            profiles.sort();
+            bots.sort();
+            assert!(!bots.is_empty(), "{ini}");
+            assert_eq!(profiles, bots, "{id}: BotProfile_Career.db is tonight's bots and nobody else");
+            let _ = std::fs::remove_dir_all(&d);
+        }
+    }
+
     #[test]
     fn writes_and_clears() {
         let c = career();

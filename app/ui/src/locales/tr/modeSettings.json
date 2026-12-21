@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Irklar"
+    "name": "Irklar",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standart 8",
+      "2": "Artı Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate bekleme süresi",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Loot süresi"
+    "name": "Loot süresi",
+    "options": {
+      "0": "10 sn",
+      "1": "15 sn",
+      "2": "20 sn",
+      "3": "40 sn"
+    }
   },
   "br_zone_start": {
-    "name": "Bölge başlama süresi"
+    "name": "Bölge başlama süresi",
+    "options": {
+      "0": "20 sn",
+      "1": "30 sn",
+      "2": "40 sn",
+      "3": "90 sn"
+    }
   },
   "lst_overrun": {
     "name": "Üs düşme süresi",

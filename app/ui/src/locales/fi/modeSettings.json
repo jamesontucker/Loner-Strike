@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Rodut"
+    "name": "Rodut",
+    "options": {
+      "0": "Classic 4",
+      "1": "Vakio 8",
+      "2": "Lisäksi Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ultimaten latausaika",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Keräilyaika"
+    "name": "Keräilyaika",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Alue alkaa kutistua"
+    "name": "Alue alkaa kutistua",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Tukikohta kaatuu",

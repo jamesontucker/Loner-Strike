@@ -228,9 +228,55 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
     play_night_as(st, cid, night_id, label, Calls::You).await
 }
 
+/// One of the night's bots kicked from the server copy 25 s into the first live round (PL-11): what
+/// came back in its place, read after the night (`drop_check`)
+struct Drop {
+    live_at: Option<Instant>,
+    kicked: Option<String>,
+}
+
+/// The night's bots (career_match.ini's bots0 and bots1, by game name)
+fn night_bots(ini: &str) -> Vec<String> {
+    ini.lines()
+        .filter_map(|l| l.strip_prefix("bots0=").or_else(|| l.strip_prefix("bots1=")))
+        .flat_map(|v| v.trim().trim_matches('"').split(',').map(|n| n.trim().to_string()).collect::<Vec<_>>())
+        .filter(|n| !n.is_empty())
+        .collect()
+}
+
+/// The bots that came into the game, in order (the game's own log: `"Name<3><BOT><>" entered the game`)
+fn bots_entered(log: &str) -> Vec<String> {
+    log.lines()
+        .filter(|l| l.contains("<BOT>") && l.ends_with("entered the game"))
+        .filter_map(|l| l.split_once(": \"").map(|(_, r)| r))
+        .filter_map(|r| r.find("<BOT>").and_then(|b| r[..b].rfind('<')).map(|i| r[..i].to_string()))
+        .collect()
+}
+
+/// The AMX and game logs kept in `out` (amx_*.log, hl_*.log), each as one text
+fn kept_logs(out: &Path) -> (String, String) {
+    let (mut amx, mut hl) = (String::new(), String::new());
+    for e in std::fs::read_dir(out).into_iter().flatten().flatten() {
+        let n = e.file_name().to_string_lossy().to_string();
+        let text = String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).to_string();
+        if n.starts_with("amx_") && n.ends_with(".log") {
+            amx.push_str(&text);
+        } else if n.starts_with("hl_") && n.ends_with(".log") {
+            hl.push_str(&text);
+        }
+    }
+    (amx, hl)
+}
+
 /// One night played in "your game" (a Coach's watched from Spectator: api_play how "watch"), with the stand-in
 /// taking part in the calls the way `calls` says, each checked after the night (check_calls)
 async fn play_night_as(st: &crate::server::Shared, cid: &str, night_id: &str, label: &str, calls: Calls) -> Value {
+    play_night_run(st, cid, night_id, label, calls, false).await
+}
+
+/// play_night_as, and with `drop_one` one of the night's bots kicked 25 s into the first live round (PL-11, drop_check)
+async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, label: &str, calls: Calls, drop_one: bool) -> Value {
+    let mut drop = Drop { live_at: None, kicked: None };
     let out = out_dir(label);
     install_launcher(out.clone());
     let coach = calls == Calls::Coach;
@@ -254,6 +300,9 @@ async fn play_night_as(st: &crate::server::Shared, cid: &str, night_id: &str, la
         if let Some(rg) = &rg {
             let live = std::fs::read_to_string(g.data.join(night::LIVE_FILE)).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).unwrap_or(Value::Null);
             driver.tick(rg, &map, &live).await;
+        }
+        if drop_one && drop.kicked.is_none() {
+            drop_tick(&g, &mut drop);
         }
         // (the Career page and the overlay ask for the career every few seconds while the night is on:
         // that's when the coach's half-time notes come in, halftime.rs)
@@ -321,6 +370,9 @@ async fn play_night_as(st: &crate::server::Shared, cid: &str, night_id: &str, la
     std::fs::write(out.join("teamcheck.txt"), &text).unwrap();
     println!("{text}");
     let lines = night_lines(&out, label);
+    if drop_one {
+        drop_check(&out, label, &drop);
+    }
     assert!(finished, "{label}: the night has a result");
     assert_eq!(n.state, "done", "{label}: the result came back into the career");
     assert!(check.status.success(), "{label}: teamcheck failed");
@@ -651,6 +703,53 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
     json!({"caller": caller, "calls": o.calls, "said": said.len(), "called": called.len(), "answers": answers, "fine": fine, "spots": spots, "trail": trail.len(), "heard": heard.len()})
 }
 
+/// Once the match is live (gm_scrim's "lineup at the start" line), 25 s on: one of the other clan's
+/// bots kicked through the server's console, as a team-kill kick or an admin would
+fn drop_tick(g: &crate::game::Game, drop: &mut Drop) {
+    let Some(at) = drop.live_at else {
+        // (tonight's line: "[Match] Career night <id> lineup at the start", not an earlier run's)
+        let ini = std::fs::read_to_string(g.data.join(night::MATCH_FILE)).unwrap_or_default();
+        let Some(id) = ini.lines().find_map(|l| l.strip_prefix("id=")).map(|v| v.trim().trim_matches('"').to_string()) else { return };
+        let mark = format!("Career night {id} lineup at the start");
+        let logs = g.dir.join("addons/amxmodx/logs");
+        let live = std::fs::read_dir(&logs).into_iter().flatten().flatten().any(|e| String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).contains(&mark));
+        if live {
+            drop.live_at = Some(Instant::now());
+        }
+        return;
+    };
+    if at.elapsed() < Duration::from_secs(25) {
+        return;
+    }
+    let ini = std::fs::read_to_string(g.data.join(night::MATCH_FILE)).unwrap_or_default();
+    let away = ini.lines().find_map(|l| l.strip_prefix("bots1=")).unwrap_or("").trim().trim_matches('"').split(',').next().unwrap_or("").trim().to_string();
+    assert!(!away.is_empty(), "the other clan's bots in career_match.ini: {ini}");
+    let port = RUN.lock().unwrap().as_ref().map(|r| r.port).expect("the night's server");
+    let gs = crate::game::Game::on_port(&g.hl, "cstrike", port, false);
+    let r = gs.rcon.send(&format!("kick \"{away}\""));
+    println!("PL-11: kicked {away} 25 s into the first live round: {r:?}");
+    assert!(r.is_ok(), "the kick through rcon: {r:?}");
+    drop.kicked = Some(away);
+}
+
+/// After the night with a bot kicked (PL-11): nobody but the night's players came in (no random
+/// profile filling the gap, in that round or the next freeze), nobody had to be put out as a
+/// stranger, and the kicked one came back by name
+fn drop_check(out: &Path, label: &str, drop: &Drop) {
+    let kicked = drop.kicked.clone().unwrap_or_else(|| panic!("{label}: the match went live and a bot was kicked"));
+    let night = night_bots(&std::fs::read_to_string(out.join(night::MATCH_FILE)).unwrap_or_default());
+    assert!(night.contains(&kicked), "{kicked} is one of {night:?}");
+    let (amx, hl) = kept_logs(out);
+    let entered = bots_entered(&hl);
+    let strangers: Vec<&String> = entered.iter().filter(|n| !night.contains(n)).collect();
+    let outs: Vec<&str> = amx.lines().filter(|l| l.contains("isn't one of tonight's players")).collect();
+    let back = entered.iter().filter(|n| **n == kicked).count();
+    println!("PL-11 {label}: kicked {kicked}; bots in {}, {kicked} {back} time(s); strangers {strangers:?}; put out {outs:?}", entered.len());
+    assert!(strangers.is_empty(), "{label}: a bot that isn't one of tonight's players came in: {strangers:?}");
+    assert!(outs.is_empty(), "{label}: gm_scrim had to put a stranger out: {outs:?}");
+    assert!(back >= 2, "{label}: {kicked} came back by name ({back} entries)");
+}
+
 /// What the night's AMX logs say beyond the teams: gm_careerfeel's LIVE ON 3 (its three restarts,
 /// logged with ls_feel_log), bot voice lines (gm_botvoice_log) and the plan trail. With the game
 /// feel on tonight (career_feel_result.json written), LIVE ON 3 must have run all three steps.
@@ -787,6 +886,40 @@ async fn local_nights_real() {
     let b = play_night(&st, &cid, &matchn, "match").await;
     *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
     println!("LOCAL NIGHTS PASS {a} {b}");
+}
+
+/// PL-11: one of the other clan's bots kicked 25 s into a solo night's first live round. The game's
+/// quota manager fills a gap from its random profiles whenever bot_quota is above the bots in, and a
+/// named bot_add raises the quota: neither may bring a stranger into a Career night. Checked from the
+/// server's own log (every bot that entered is one of the night's) and gm_scrim's (it never had to
+/// put a stranger out), and the kicked one is back by name. LS_LOCAL_ROUNDS: 6 is enough (the
+/// stranger, when there was one, came in the round after the kick and went out the round after).
+///   `cargo test local_night_bot_drop_real -- --ignored --nocapture`
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_night_bot_drop_real() {
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE] {
+        let _ = std::fs::remove_file(g.data.join(f));
+    }
+    let cid = format!("c-drop-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, "cstrike", 1);
+    let scrim = up_to(&mut c, "scrim", &map);
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let a = play_night_run(&st, &cid, &scrim, "drop", Calls::You, true).await;
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    println!("BOT DROP PASS {a}");
+}
+
+#[test]
+fn bot_drop_logs_read() {
+    let ini = "id=\"x\"\r\nbots0=\"[aSc]Vex,[aSc]Sable\"\r\nbots1=Riot,Kev Jr\r\n";
+    assert_eq!(night_bots(ini), ["[aSc]Vex", "[aSc]Sable", "Riot", "Kev Jr"]);
+    let log = "L 12/20/2026 - 22:00:01: \"[aSc]Vex<3><BOT><>\" entered the game\nL 12/20/2026 - 22:00:02: \"Tester<4><STEAM_ID_LAN><>\" entered the game\nL 12/20/2026 - 22:01:00: \"Kev Jr<9><BOT><TERRORIST>\" entered the game\nL 12/20/2026 - 22:01:01: \"Riot<5><BOT><CT>\" say \"entered the game\"";
+    assert_eq!(bots_entered(log), ["[aSc]Vex", "Kev Jr"]);
 }
 
 /// The co-op night's "game": servers::launch_join's start (+password, +connect 127.0.0.1:<port>)

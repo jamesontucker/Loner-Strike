@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Rasės"
+    "name": "Rasės",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standartinės 8",
+      "2": "Su Chameleonu"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate atvėsimas",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Laikas lootui"
+    "name": "Laikas lootui",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Zona pradeda trauktis po"
+    "name": "Zona pradeda trauktis po",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Bazė krenta po",

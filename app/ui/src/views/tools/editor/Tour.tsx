@@ -1,8 +1,9 @@
-// P5: the first-map tour: five steps that tick off as you do them (draw a room, Hollow, add a
-// light, spawns for both teams, F5 Playtest). Offered once after the first New map ("Not now",
-// "Don't show again"); Help > First map tour starts it any time. A slim strip under the bar, in
-// the page's flow, so it never covers the views or a control: the steps as ticks, the next one
-// spelled out.
+// P5: the first-map tour: four steps that tick off as you do them, from what New map gives you (a
+// ready room with a sun and two spawns a side, tools/editor.rs starter_map): add cover with the
+// Box tool, add a light, place the spawns (move or add one), F5 Playtest. Offered once after the
+// first New map ("Not now", "Don't show again"); Help > First map tour starts it any time. A slim
+// strip under the bar, in the page's flow, so it never covers the views or a control: the steps
+// as ticks, the next one spelled out.
 
 import { useEffect, useMemo } from "react";
 import { create } from "zustand";
@@ -31,29 +32,39 @@ function write(v: Saved) {
 }
 
 /** Where the map was when the tour started (steps compare against it). */
-type Start = { docId: number; brushes: number; lights: number; playtests: number };
+type Start = { docId: number; brushes: number; lights: number; playtests: number; spawns: string; bothSpawns: boolean };
+
+type Ent = { id: number; classname: string; keys: [string, string][] };
+const SPAWNS = ["info_player_start", "info_player_deathmatch"];
+/** The spawns as they stand (which ones and where): moving or adding one changes it. */
+const spawnSig = (ents: Ent[]) =>
+  ents
+    .filter((e) => SPAWNS.includes(e.classname))
+    .map((e) => `${e.id}:${e.classname}@${e.keys.find(([k]) => k === "origin")?.[1] ?? ""}`)
+    .sort()
+    .join(" ");
+const bothSpawns = (ents: Ent[]) => SPAWNS.every((c) => ents.some((e) => e.classname === c));
 
 type TourState = Saved & {
   /** "offer": the one-time question; "on": the steps; null: nothing shown */
   mode: "offer" | "on" | null;
   folded: boolean;
   start: Start | null;
-  hollowed: boolean;
   set: (p: Partial<TourState>) => void;
 };
 
-export const useTour = create<TourState>((set) => ({ ...read(), mode: null, folded: false, start: null, hollowed: false, set }));
+export const useTour = create<TourState>((set) => ({ ...read(), mode: null, folded: false, start: null, set }));
 
 function baseline(): Start | null {
   const s = useEditor.getState();
   const d = s.doc;
   if (!d) return null;
-  return { docId: d.docId, brushes: s.brushes.size, lights: d.entities.filter((e) => e.classname.startsWith("light")).length, playtests: useP5.getState().playtestAsked };
+  return { docId: d.docId, brushes: s.brushes.size, lights: d.entities.filter((e) => e.classname.startsWith("light")).length, playtests: useP5.getState().playtestAsked, spawns: spawnSig(d.entities), bothSpawns: bothSpawns(d.entities) };
 }
 
 /** Help > First map tour (and the offer's Start). */
 export function startTour() {
-  useTour.getState().set({ mode: "on", folded: false, start: baseline(), hollowed: false });
+  useTour.getState().set({ mode: "on", folded: false, start: baseline() });
 }
 
 function finish(never = false) {
@@ -83,7 +94,7 @@ function Offer() {
   return (
     <aside className="banner p5-tour" role="dialog" aria-label={tr("editor:tour.firstMapTour")} aria-modal="false">
       <span>
-        <strong>{tr("editor:tour.newToMakingMaps")}</strong> {tr("editor:tour.aShortTourDraw")}
+        <strong>{tr("editor:tour.newToMakingMaps")}</strong> {tr("editor:tour.aShortTourCover")}
       </span>
       <div className="p5-tour-actions">
         <button type="button" className="btn small primary" onClick={() => (write({ offered: true, never: false }), startTour())}>
@@ -106,26 +117,23 @@ function Steps() {
   const doc = useEditor((s) => s.doc);
   const brushes = useEditor((s) => s.brushes);
   const asked = useP5((p) => p.playtestAsked);
-  // Hollow: seen as the last undo step at some point
-  useEffect(() => {
-    if (doc?.undo === "Hollow" && !t.hollowed) t.set({ hollowed: true });
-  }, [doc?.undo]); // eslint-disable-line react-hooks/exhaustive-deps
   // another map opened: the steps start over from it
   useEffect(() => {
-    if (doc && t.start && doc.docId !== t.start.docId) t.set({ start: baseline(), hollowed: false });
+    if (doc && t.start && doc.docId !== t.start.docId) t.set({ start: baseline() });
   }, [doc?.docId]); // eslint-disable-line react-hooks/exhaustive-deps
   const st = t.start;
   const ents = doc?.entities ?? [];
-  const has = (c: string) => ents.some((e) => e.classname === c);
+  // (New map's room is already there: the first step puts something in it, not a second room.
+  // Its spawns are there too: the step ticks once one is moved or added, or, on a map that had
+  // none, once both teams have one.)
   const steps = useMemo(
     () => [
-      { short: tr("editor:tour.room"), done: !!st && brushes.size > st.brushes, text: tr("editor:tour.drawARoomTheBox", { keys: keyHint("tool.box") }) },
-      { short: tr("editor:tour.hollow"), done: t.hollowed, text: tr("editor:tour.hollowItWithTheBox", { keys: keyHint("edit.hollow") }) },
+      { short: tr("editor:tour.cover"), done: !!st && brushes.size > st.brushes, text: tr("editor:tour.addCoverTheBox", { keys: keyHint("tool.box") }) },
       { short: tr("editor:tour.light"), done: !!st && ents.filter((e) => e.classname.startsWith("light")).length > st.lights, text: tr("editor:tour.addALightTheEntity", { entity: keyHint("tool.entity") }) },
-      { short: tr("editor:tour.spawns"), done: has("info_player_start") && has("info_player_deathmatch"), text: tr("editor:tour.spawnsForBothTeamsInfo") },
+      { short: tr("editor:tour.spawns"), done: !!st && bothSpawns(ents) && (!st.bothSpawns || spawnSig(ents) !== st.spawns), text: tr("editor:tour.placeTheSpawns", { entity: keyHint("tool.entity") }) },
       { short: tr("editor:tour.play"), done: !!st && asked > st.playtests, text: tr("editor:tour.playItPlaytestCompiles", { keys: keyHint("map.playtest") }) },
     ],
-    [st, brushes, ents, t.hollowed, asked], // eslint-disable-line react-hooks/exhaustive-deps
+    [st, brushes, ents, asked], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const n = steps.filter((s) => s.done).length;
   const all = n === steps.length;

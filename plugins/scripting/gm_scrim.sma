@@ -1977,6 +1977,20 @@ public task_pausable_off()
 public client_disconnected(id, bool:drop, message[], maxlen)
 {
 	lsc_person_out(id, message)
+	// one of a solo night's bots gone (kicked, a team-kill kick, the game making room): the quota
+	// follows the bots that are left, so the game adds no random profile in its place, and it comes
+	// back by name (live: lsc_keep_teams in a moment; warmup: task_lsc_add) (PL-11)
+	if (g_Lsc && !g_LscCoop && is_user_bot(id) && !is_user_hltv(id) && g_Phase != PH_NONE && g_Phase != PH_OVER && lsc_clan_of(id) >= 0)
+	{
+		new left = 0
+		for (new p = 1; p <= MaxClients; p++)
+			if (p != id && is_user_connected(p) && is_user_bot(p) && !is_user_hltv(p))
+				left++
+		if (get_cvar_num("bot_quota") > left)
+			set_cvar_num("bot_quota", left)
+		if (g_Phase == PH_LIVE && !task_exists(TASK_LSC_KEEP))
+			set_task(0.3, "task_lsc_keep", TASK_LSC_KEEP)
+	}
 	// the person leaving a solo Career night's server (on their own listen server the shutdown follows);
 	// on a co-op night people drop and come back while the night goes on (lsc_person_out)
 	if (g_Lsc && !g_LscCoop && !is_user_bot(id))
@@ -2851,16 +2865,21 @@ bool:lsc_side_empty()
 
 // A solo Career night, live: the night's players as they were, on their clan's side. A listed bot
 // that's gone comes back (by name, on its side), one on the wrong side moves, a bot that isn't
-// tonight's goes, the quota is the night's players; the person goes to their clan's side. `respawn`:
-// at a new round's freeze, everyone moved spawns there; mid-round only the dead move (N-01: after a
-// person's drop and rejoin the clans came back mixed across the sides and stayed so).
+// tonight's goes; the person goes to their clan's side. `respawn`: at a new round's freeze, everyone
+// moved spawns there; mid-round only the dead move (N-01: after a person's drop and rejoin the clans
+// came back mixed across the sides and stayed so).
+// The quota (PL-11): the game's quota manager (every 0.3 s) adds a random profile whenever bot_quota
+// is above the bots in, and bot_add_<side> "<name>" raises bot_quota by one. So it's never set to the
+// whole night ahead of a named add (that left it one past the night once the add came in: a stranger
+// in the next freeze, playing a round). It follows the night's bots that are in, and each named add
+// brings it up by one. The strangers' kicks and the quota go through the command buffer in order
+// (kicks, then the quota, then the adds), so the game never sees a quota below the bots still in
+// (it would kick one of its own choosing) or above them (it would add one).
 lsc_keep_teams(bool:respawn)
 {
 	if (!g_Lsc || g_LscCoop || g_Phase != PH_LIVE || !g_LscSidesKnown)
 		return
-	new want = g_LscBotN[0] + g_LscBotN[1] + lsc_standins()
-	if (get_cvar_num("bot_quota") != want)
-		set_cvar_num("bot_quota", want)
+	new have = 0, out = 0
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || !is_user_bot(p) || is_user_hltv(p))
@@ -2871,8 +2890,16 @@ lsc_keep_teams(bool:respawn)
 			get_user_name(p, name, charsmax(name))
 			log_amx("[Match] Career night %s: %s isn't one of tonight's players: out", g_LscId, name)
 			server_cmd("kick #%d", get_user_userid(p))
+			out++
 		}
+		else
+			have++
 	}
+	// (now: the bots that are in, strangers too, until their kicks run; after the kicks, the night's)
+	if (get_cvar_num("bot_quota") != have + out)
+		set_cvar_num("bot_quota", have + out)
+	if (out)
+		server_cmd("bot_quota %d", have)
 	for (new c = 0; c < 2; c++)
 	{
 		new CsTeams:side = lsc_live_side(c)

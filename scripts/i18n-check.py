@@ -133,7 +133,9 @@ def amxx_of(langs):
 
 
 def main(argv):
-    only = set(argv)
+    # (flags like --check are the gate's habit, not language codes: a "--check" taken as one
+    # checked no language at all and always passed)
+    only = {a for a in argv if not a.startswith("-")}
     problems = []
     print("App (app/ui/src/locales):")
     en = app_catalog("en")

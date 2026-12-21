@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Rases"
+    "name": "Rases",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standarta 8",
+      "2": "Plus Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate atjaunošanās",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Lūtošanas laiks"
+    "name": "Lūtošanas laiks",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Zona sākas pēc"
+    "name": "Zona sākas pēc",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Bāze krīt pēc",
