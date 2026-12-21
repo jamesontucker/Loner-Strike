@@ -382,6 +382,11 @@ batch/terrain/perf + extras + bots-tabs). New: cd33fa87f Studio left-panel drags
 fd992b6db editor texture drag fallback (editor-batch :52/:91/:113 WebKit); f4c436c04 Studio opening view re-runs at 0.8/2/4 s only when no node is in
 view (400-node graph opened empty in WebKit); spec fixes studio-help:156, studio-npc small, studio-ux H2 small, studio-overflow. field-look +
 sim-replay-qa4 pass in WebKit, Quad 4/4. Note: Playwright WebKit on Windows runs --disable-accelerated-compositing (WebGL slow; not the Mac app).
+## r15 FINAL CANDIDATE f5b: ls-120r15 a27b751b (11 commits on r14 ec453f2d), S:\ls-agents\callers15\brain-f5b.dll sha256
+d45bef5ace6e34dda699fa0eadc2ac353c5eda3c34eded704be08e3c1a237277; app callers-120 ff1a77a76 (rotate default 1, mcp:: 92/0, 59 switches, merges clean).
+Rotate recheck (4 lanes, half SEs): off worse mirage 6.7 (SE 4.2), contra 2.8 (SE 4.3) -> default 1 (= r14's switch; includes the nearest-site
+correctness fix inside Rotate). ZE gates f5b vs brain-t: 0 dumps/errors, glacial humans 2/2, ZE fuzz alive, frame times in line. Proposed as the FINAL
+BRAIN to the coordinator (awaiting confirm); then tactics5 proofs, release packaging + foundation pin, callers-120 merge, final pin nights + voice gate.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
