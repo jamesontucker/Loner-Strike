@@ -220,7 +220,8 @@ def bakes():
                     tmpl = base.create_voice_clone_prompt(ref_audio=s['ref'], x_vector_only_mode=True)
                     it = copy.copy(tmpl[0]); r = it.ref_spk_embedding; it.ref_spk_embedding = xvec(s['ref']).reshape(r.shape).to(r.dtype).to(r.device)
                     reff[n] = goofy.feats(*sf.read(s['ref']))
-                    for k in range(3):
+                    # (VR_BAKE_TAKES: takes a voice a round; the second round is there for one with none passing)
+                    for k in range(int(os.environ.get('VR_BAKE_TAKES', '3'))):
                         texts.append(C['langs'][v['code']]['bake']); langs.append(v['model']); prompts.append(it); who.append((n, k))
                 torch.manual_seed(700 + rnd * 31 + i); t0 = time.time()
                 try:

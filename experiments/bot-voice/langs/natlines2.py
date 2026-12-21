@@ -245,6 +245,11 @@ for code, variants in VARIANTS.items():
             if site(best) and len({w for t in cands for w in norm(t).split() if w in ('a', 'b')}) > 1:
                 # (every translation names a site and they differ: one line a site)
                 phrases = [p for p in phrases if set(p.split()) & {'a', 'b'} == set(norm(best).split()) & {'a', 'b'}]
+            # (a lines.ini row fits gm_botvoice's 255-byte line: the most typed phrases first, the rest left out)
+            while len(f"{lid} = {'|'.join(phrases)}".encode('utf-8')) > 250 and len(phrases) > 1:
+                phrases = phrases[:-1]
+            if norm(best) not in phrases and pnorm(best) not in phrases:
+                phrases = [norm(best)] + phrases[:-1] if phrases else [norm(best)]
             lines.append([lid, phrases]); said[lid] = (v, spoken(v, best)); CORE_LIDS.add(lid)
     said_by_code[code] = said
 
