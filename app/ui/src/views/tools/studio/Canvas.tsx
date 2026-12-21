@@ -1,7 +1,7 @@
 // The node canvas: React Flow showing our graph (store.ts). Every change goes back into the
 // graph JSON through graphOps, so undo/redo, saving and the compiler only ever see our format.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent as ReactDragEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
   Background,
   BackgroundVariant,
@@ -109,6 +109,18 @@ export const DRAG_PART = "application/x-studio-part";
 /** a library item's id */
 export const DRAG_LIB = "application/x-studio-library";
 export const DRAG_SNIPPET = "application/x-studio-snippet";
+/** The drag from the left panel now under way, for a drag whose data came through the system
+ *  without the app's own types (WebKit on Windows kept only text/plain, text/uri-list, text/html). */
+const pageDrag: { current: { type: string; value: string } | null } = { current: null };
+/** A left-panel drag starts: its data, and the same kept here. */
+export function startDrag(e: ReactDragEvent, type: string, value: string) {
+  e.dataTransfer.setData(type, value);
+  e.dataTransfer.effectAllowed = "copy";
+  pageDrag.current = { type, value };
+}
+export const endDrag = () => void (pageDrag.current = null);
+const dragHas = (e: ReactDragEvent, type: string) => e.dataTransfer.types.includes(type) || pageDrag.current?.type === type;
+const dragGet = (e: ReactDragEvent, type: string) => e.dataTransfer.getData(type) || (pageDrag.current?.type === type ? pageDrag.current.value : "");
 
 /** (one data object for every React Flow node: a new {} each render would defeat their memo) */
 const NO_DATA = {};
@@ -779,17 +791,18 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
         mouse.current = { x: e.clientX, y: e.clientY };
       }}
       onDragOver={(e) => {
-        if (e.dataTransfer.types.includes(DRAG_VAR) || e.dataTransfer.types.includes(DRAG_SNIPPET) || e.dataTransfer.types.includes(DRAG_PART) || e.dataTransfer.types.includes(DRAG_LIB)) {
+        if (dragHas(e, DRAG_VAR) || dragHas(e, DRAG_SNIPPET) || dragHas(e, DRAG_PART) || dragHas(e, DRAG_LIB)) {
           e.preventDefault();
           e.dataTransfer.dropEffect = "copy";
         }
       }}
       onDrop={(e) => {
         const flow = rf.screenToFlowPosition({ x: e.clientX, y: e.clientY });
-        const v = e.dataTransfer.getData(DRAG_VAR);
-        const sn = e.dataTransfer.getData(DRAG_SNIPPET);
-        const part = e.dataTransfer.getData(DRAG_PART);
-        const lib = e.dataTransfer.getData(DRAG_LIB);
+        const v = dragGet(e, DRAG_VAR);
+        const sn = dragGet(e, DRAG_SNIPPET);
+        const part = dragGet(e, DRAG_PART);
+        const lib = dragGet(e, DRAG_LIB);
+        endDrag();
         if (!v && !sn && !part && !lib) return;
         e.preventDefault();
         if (lib) {

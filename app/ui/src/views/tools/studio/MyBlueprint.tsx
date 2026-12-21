@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useStudio } from "./store";
 import { nodeDef, typeColor } from "./registry";
 import { addCustomEvent, addTimeline, addEnum, addEventGraph, addFunction, addLocal, addMacro, addMarker, addStruct, addVariable, makeSnippet, removeEventGraph, renameEventGraph, type Snippet } from "./graphOps";
-import { addFromLibrary, DRAG_LIB, DRAG_PART, DRAG_SNIPPET, DRAG_VAR, type CanvasApi } from "./Canvas";
+import { addFromLibrary, DRAG_LIB, DRAG_PART, DRAG_SNIPPET, DRAG_VAR, endDrag, startDrag, type CanvasApi } from "./Canvas";
 import { extractItem, itemFile, itemId, LIBRARY_SET, readItem, type LibItem } from "./library";
 import { deleteItem, saveItem } from "./libraryApi";
 import { LABEL_CHARS } from "./schema";
@@ -208,10 +208,8 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
               <button
                 type="button"
                 draggable
-                onDragStart={(e) => {
-                  e.dataTransfer.setData(DRAG_LIB, it.id);
-                  e.dataTransfer.effectAllowed = "copy";
-                }}
+                onDragStart={(e) => startDrag(e, DRAG_LIB, it.id)}
+                onDragEnd={endDrag}
                 className="st-mb-item"
                 onDoubleClick={() => add(it)}
                 onContextMenu={(e) =>
@@ -379,20 +377,16 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
   /** drag props for a My mode item: what it is, for the canvas's drop (dropOps.ts) */
   const dragAs = (payload: string) => ({
     draggable: true,
-    onDragStart: (e: React.DragEvent) => {
-      e.dataTransfer.setData(DRAG_PART, payload);
-      e.dataTransfer.effectAllowed = "copy";
-    },
+    onDragStart: (e: React.DragEvent) => startDrag(e, DRAG_PART, payload),
+    onDragEnd: endDrag,
   });
   const varItem = (v: (typeof graph.variables)[number], local = false) => (
     <button
       key={v.id}
       type="button"
       draggable
-      onDragStart={(e) => {
-        e.dataTransfer.setData(DRAG_VAR, v.id);
-        e.dataTransfer.effectAllowed = "copy";
-      }}
+      onDragStart={(e) => startDrag(e, DRAG_VAR, v.id)}
+      onDragEnd={endDrag}
       className={`st-mb-item${selectedVar === v.id ? " on" : ""}`}
       onClick={() => selectVar(v.id)}
       {...itemKeys(v.id, v.name)}
@@ -407,11 +401,8 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       key={id}
       type="button"
       draggable={!!drag}
-      onDragStart={(e) => {
-        if (!drag) return;
-        e.dataTransfer.setData(DRAG_PART, drag);
-        e.dataTransfer.effectAllowed = "copy";
-      }}
+      onDragStart={(e) => drag && startDrag(e, DRAG_PART, drag)}
+      onDragEnd={endDrag}
       className={`st-mb-item${part === id ? " on" : ""}${tab === id ? " open" : ""}`}
       onClick={() => selectPart(id)}
       onDoubleClick={() => openable && openTab(id)}
@@ -703,10 +694,8 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
             key={m.id}
             type="button"
             draggable
-            onDragStart={(e) => {
-              e.dataTransfer.setData(DRAG_PART, `marker:${m.id}`);
-              e.dataTransfer.effectAllowed = "copy";
-            }}
+            onDragStart={(e) => startDrag(e, DRAG_PART, `marker:${m.id}`)}
+            onDragEnd={endDrag}
             className={`st-mb-item${part === `mk:${m.id}` ? " on" : ""}`}
             onClick={() => selectPart(`mk:${m.id}`)}
             {...itemKeys(`mk:${m.id}`, m.label)}
@@ -729,10 +718,8 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
             <button
               type="button"
               draggable
-              onDragStart={(e) => {
-                e.dataTransfer.setData(DRAG_SNIPPET, s.id);
-                e.dataTransfer.effectAllowed = "copy";
-              }}
+              onDragStart={(e) => startDrag(e, DRAG_SNIPPET, s.id)}
+              onDragEnd={endDrag}
               className="st-mb-item"
               onClick={() => api?.snippetAtCenter(s)}
               onContextMenu={(e) =>
