@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Practice deagle kills 9 (r22p) vs 36 (r21p) - checked (coordinator): no product bug. A weapon mode's own count (sampled 3/6/12/20 s after the
+switch, sfprac.py now records <mode>_quota_own): Execute(9)->AWP 11,11,12,14; ->Deagle 13,14,15,15 - every mode climbs to the saved 15
+(global.cfg), Execute's 9 never carries over. The harness's rcon('bot_quota 10') (sfprac.py line 283) raced that ramp (r21 ended at 15 bots,
+r22 at 10); it now forces 10 after the 20 s sampling. pkg22 rebuilt from r63d: exe DCBA6495375A; crtgate PASS (old crashes 0xC0000005, app's
+vcrt: --version 0, completion 199 ms); r63d NSIS 663E8CE3D09D in wintest, handed to the winfix bench by the coordinator.
 ## **install-r63d 27c3d30d7** = r63c + navwk-120 ecdfff9cb (hubs.ts: the clicked Create page is current at once while Tools loads - the WebKit
 nav-hubs:150 red was a real slow-load bug; new slowed-modules test; owner 34/34 WebKit + Chromium x2). Gate tree synced (2 files); track A
 unaffected (UI only); track B's later steps run with it. pkg22 rebuilding from r63d (inst22-r63c.log kept); NSIS reruns with r63d's hubs.ts.
