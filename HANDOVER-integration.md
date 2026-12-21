@@ -210,6 +210,12 @@ zp5ab on k found a real r14 regression: stuckspots 2/1/1 vs r13c 0/0/0 (ice_atta
 human's AWP kill taught zombies AWP spots -> jiggle-peek -> stuck). Fix: one Mode() check (LsFight, not solo/ZP/ZE) on every awareness entry.
 k partial: dustwood zombies won both, glacial r14 humans out 2/2 (12), errors/dumps 0. Gates on n: ETA 07:05, Practice 07:25, zp5 x6 + pair 08:10.
 awp2 rebased on n: 4103d7f8 / brain-o 37f1d5a9 (crafted navs + A/B after). tactics5 restages on n.
+## webkit3-120 c087c6f62 merged -> 2649778f1: REAL bug - Test range playback capped 50 ms/frame (slow motion below 20 fps; Class/Weapon Studio
+range; WebKitGTK without GPU) -> real time, stalls > 0.25 s cut (5e480cf53); editor-insights:253 test-only (build() waits for quiet; editor-sync
+covers a cut long poll). webkit3 now on studio-3d small x3 (Chromium, fail without the branch too) + ContentBrowser.tsx:784 missing .catch.
+COVERAGE GAP: ~115 of 249 spec files are in NO gate list (only the default playwright.config / tools-dev runs them): studio-*, weapons-*,
+range-*, skin-*, most editor-*, tactics*, community-*, callouts, radio, send-modes, local-key, qa4-*, ... Proposed to the coordinator: the final
+pin adds the full default config (large+small) + LS_WEBKIT_ALL=1 WebKit, with an agent to triage reds.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
