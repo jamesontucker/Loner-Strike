@@ -42,6 +42,7 @@
  "fetch": [
   {
    "archive": "https://codeload.github.com/KoRrNiK/BaseBuilder-TURBO/tar.gz/9927f7ad8da126ef70155cff00737045a1ca31d1",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-basebuilder/BaseBuilder-TURBO-9927f7ad8da126ef70155cff00737045a1ca31d1.tar.gz", "sha256": "0c22697bab0fb47e57cb938dee0b723df9e77bdd760e671f0212290cc334d1a2", "size": 33806875},
    "strip": "BaseBuilder-TURBO-9927f7ad8da126ef70155cff00737045a1ca31d1/cstrike/",
    "files": {
     "models/basebuildervt/v_death.mdl": "a8db91b1d45156819a70718688790a6085b0d6904c3ea6b45e07465ec42e10d6",
@@ -206,16 +207,19 @@
   },
   {
    "url": "https://raw.githubusercontent.com/ecks3/zp508-similar-to-zod/9f74a1455538ca9d6f3bbf4d91cfca515c1dbb48/sound/warcraft3/frostnova.wav",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-basebuilder/frostnova.wav", "sha256": "85a3328b347db847c05407ae771a2d4b7c65e25aeff7c34ef75f5634643fe86d", "size": 39544},
    "to": "sound/warcraft3/frostnova.wav",
    "sha256": "85a3328b347db847c05407ae771a2d4b7c65e25aeff7c34ef75f5634643fe86d"
   },
   {
    "url": "https://raw.githubusercontent.com/ecks3/zp508-similar-to-zod/9f74a1455538ca9d6f3bbf4d91cfca515c1dbb48/sound/warcraft3/impalehit.wav",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-basebuilder/impalehit.wav", "sha256": "c86d33c5ac5f2546fe5bad6e84d6f89f6a2170f6fa8ac1dfd1a762b3a786f23b", "size": 36888},
    "to": "sound/warcraft3/impalehit.wav",
    "sha256": "c86d33c5ac5f2546fe5bad6e84d6f89f6a2170f6fa8ac1dfd1a762b3a786f23b"
   },
   {
    "url": "https://raw.githubusercontent.com/ecks3/zp508-similar-to-zod/9f74a1455538ca9d6f3bbf4d91cfca515c1dbb48/sound/warcraft3/impalelaunch1.wav",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-basebuilder/impalelaunch1.wav", "sha256": "219e69a7e3ee441760860762f7c0845b1edee6b358448859c5a81ff60954fa84", "size": 35048},
    "to": "sound/warcraft3/impalelaunch1.wav",
    "sha256": "219e69a7e3ee441760860762f7c0845b1edee6b358448859c5a81ff60954fa84"
   }

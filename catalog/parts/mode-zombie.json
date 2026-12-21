@@ -27,6 +27,7 @@
  "fetch": [
   {
    "archive": "https://codeload.github.com/ecks3/zp508-similar-to-zod/tar.gz/9f74a1455538ca9d6f3bbf4d91cfca515c1dbb48",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-zombie/zp508-similar-to-zod-9f74a1455538ca9d6f3bbf4d91cfca515c1dbb48.tar.gz", "sha256": "b6e718b201a0dfcc2cb9a14cc673b846f89742d124487a1fb00180c8b86395aa", "size": 31740175},
    "strip": "zp508-similar-to-zod-9f74a1455538ca9d6f3bbf4d91cfca515c1dbb48/",
    "files": {
     "models/player/zombie_source/zombie_source.mdl": "e1b2a27420db72c6b37f23f699544c69f032c14d2e8eb05fd56f2544d37c43c4",

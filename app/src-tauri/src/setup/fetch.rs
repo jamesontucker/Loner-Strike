@@ -70,6 +70,47 @@ pub fn mirror_url(url: &str) -> String {
     format!("{MIRROR}/{}", url.split('?').next().unwrap_or(url).rsplit('/').next().unwrap_or(""))
 }
 
+/// Where the modes' and add-ons' backup copies are: `mods/<component>/<file>` (the Quake sounds'
+/// under mods/addon-quakesounds), each beside a README.txt crediting its authors, with
+/// mods/README.txt and mods/index.json listing them all.
+pub const BACKUPS: &str = "https://dl.lonerstrike.com/mods/";
+
+/// A third-party download's backup copy on Loner-Strike's download server: a catalog fetch
+/// item's "mirror" ({"url", "sha256", "size"}), the original file unchanged. Like the era maps'
+/// copies (gamebanana.rs `Mirrored`), the original comes first and the copy is used only when
+/// the original can't send that file (down, gone, or a different file now); either way the file
+/// must have its SHA-256. (The other pinned downloads, the foundation's, use `mirror_url` first.)
+#[derive(Debug, Clone, PartialEq)]
+pub struct Backup {
+    pub url: String,
+    pub sha256: String,
+    pub size: u64,
+}
+
+impl Backup {
+    /// A fetch item's backup copy; None when it has none, or one that isn't on Loner-Strike's
+    /// download server or has no proper SHA-256
+    pub fn of(item: &serde_json::Value) -> Option<Backup> {
+        let m = &item["mirror"];
+        let url = m["url"].as_str()?;
+        let sha = m["sha256"].as_str()?.to_lowercase();
+        let ok = sha.len() == 64 && sha.bytes().all(|b| b.is_ascii_hexdigit()) && (url.starts_with(BACKUPS) || cfg!(test));
+        ok.then(|| Backup { url: url.to_string(), sha256: sha, size: m["size"].as_u64().unwrap_or(0) })
+    }
+}
+
+/// The original only (a few tries), checked by `sha` when it's pinned: a download with a backup
+/// copy, which comes after it.
+pub fn download_original(url: &str, sha: Option<&str>, what: &str, p: &dyn Progress) -> Result<PathBuf, String> {
+    download_from(url, url, sha, what, p, true)
+}
+
+/// A download's backup copy, kept in the cache as `url`'s file: only the copy with its own SHA-256.
+pub fn download_backup(url: &str, b: &Backup, what: &str, p: &dyn Progress) -> Result<PathBuf, String> {
+    p.detail(&format!("Downloading {what} from Loner-Strike's backup copy"));
+    download_from(&b.url, url, Some(&b.sha256), what, p, true)
+}
+
 /// Path to a cached copy of url, downloading it if needed. With sha, the file must
 /// match it exactly (a changed upstream file stops the install), and Loner-Strike's
 /// mirror is tried first. `what` names the download for the progress line ("AMX Mod X").
@@ -117,7 +158,8 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
     loop {
         let again = |tries: usize| {
             p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingTryingAgain", "Downloading {{what}} (trying again)").arg("what", &what).en());
-            std::thread::sleep(Duration::from_secs(WAITS[tries]));
+            // (a test's stand-in server: milliseconds)
+            std::thread::sleep(if cfg!(test) { Duration::from_millis(WAITS[tries]) } else { Duration::from_secs(WAITS[tries]) });
         };
         let mut req = crate::sys::http_download().get(from).header("User-Agent", USER_AGENT);
         if have > 0 {

@@ -227,91 +227,109 @@
  "fetch": [
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/player/masterchief/masterchief.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/masterchief.mdl", "sha256": "2139162389f4bfec7fc5f1da7ed3a742efc7960c436e1d321818101af7227dd2", "size": 2044616},
    "to": "models/player/masterchief/masterchief.mdl",
    "sha256": "2139162389f4bfec7fc5f1da7ed3a742efc7960c436e1d321818101af7227dd2"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/player/masterchief_ct/masterchief_ct.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/masterchief_ct.mdl", "sha256": "27fbfbd9e38fcb2b07f81cbcf36aa74e00baee8cf0f36218f8cd38c312f531ea", "size": 2044616},
    "to": "models/player/masterchief_ct/masterchief_ct.mdl",
    "sha256": "27fbfbd9e38fcb2b07f81cbcf36aa74e00baee8cf0f36218f8cd38c312f531ea"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/player/masterchief_t/masterchief_t.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/masterchief_t.mdl", "sha256": "dabf91bea07deb85e6eb8d3ef8e4b4ec5a1f30e3d7065a1006fcd17463b06ff3", "size": 2044616},
    "to": "models/player/masterchief_t/masterchief_t.mdl",
    "sha256": "dabf91bea07deb85e6eb8d3ef8e4b4ec5a1f30e3d7065a1006fcd17463b06ff3"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/bomberman_bomb.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/bomberman_bomb.mdl", "sha256": "28094dbda5fd1c669e9e5d9cee62f88ff3ae9f9e6662c4c970b4d8864b2a92a8", "size": 8760},
    "to": "models/shmod/bomberman_bomb.mdl",
    "sha256": "28094dbda5fd1c669e9e5d9cee62f88ff3ae9f9e6662c4c970b4d8864b2a92a8"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/chucky_knife.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/chucky_knife.mdl", "sha256": "eff3e28801f2b800a0d16e7650125b0f8165b90a509ecdf077f2b7450eed685f", "size": 163476},
    "to": "models/shmod/chucky_knife.mdl",
    "sha256": "eff3e28801f2b800a0d16e7650125b0f8165b90a509ecdf077f2b7450eed685f"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/darthmaul_knife.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/darthmaul_knife.mdl", "sha256": "8a062f56e6dc2f4c16478f060ff09af316257b8d603ec0c89738c09bde548f74", "size": 96856},
    "to": "models/shmod/darthmaul_knife.mdl",
    "sha256": "8a062f56e6dc2f4c16478f060ff09af316257b8d603ec0c89738c09bde548f74"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/darthmaul_p_knife.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/darthmaul_p_knife.mdl", "sha256": "ce8c4fba5df9892aefbfc76c663ba3e6acf801cccdd5a32f23e839bae10dd654", "size": 17080},
    "to": "models/shmod/darthmaul_p_knife.mdl",
    "sha256": "ce8c4fba5df9892aefbfc76c663ba3e6acf801cccdd5a32f23e839bae10dd654"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/freezed.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/freezed.mdl", "sha256": "2f6e2e411094ac4f72e0cdf58f0792b932e0481e0d17e2bdd66c1f6cc133e22c", "size": 9088},
    "to": "models/shmod/freezed.mdl",
    "sha256": "2f6e2e411094ac4f72e0cdf58f0792b932e0481e0d17e2bdd66c1f6cc133e22c"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/frieza_friezadisc.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/frieza_friezadisc.mdl", "sha256": "0cd7a2a24d34a235fffbfea1d4a2a7d2bdc8fcebb132b5c8c934e5b97d4dfd53", "size": 8204},
    "to": "models/shmod/frieza_friezadisc.mdl",
    "sha256": "0cd7a2a24d34a235fffbfea1d4a2a7d2bdc8fcebb132b5c8c934e5b97d4dfd53"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/masterchief_p_p90.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/masterchief_p_p90.mdl", "sha256": "e533bd12a61bbffa56da377755e3e9ca8da57ecf38a85f465a30e3b169180f8b", "size": 33424},
    "to": "models/shmod/masterchief_p_p90.mdl",
    "sha256": "e533bd12a61bbffa56da377755e3e9ca8da57ecf38a85f465a30e3b169180f8b"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/masterchief_v_p90.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/masterchief_v_p90.mdl", "sha256": "0a2947e817cf111ea142c0edbe9a3e42e1dfa0224a34da7cbbc76dd5330da720", "size": 342596},
    "to": "models/shmod/masterchief_v_p90.mdl",
    "sha256": "0a2947e817cf111ea142c0edbe9a3e42e1dfa0224a34da7cbbc76dd5330da720"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/morpheus_mp5.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/morpheus_mp5.mdl", "sha256": "a4a367468851da3f95f66a9979d48fbe5d93b4ef26917a8261b899364c4123e9", "size": 714020},
    "to": "models/shmod/morpheus_mp5.mdl",
    "sha256": "a4a367468851da3f95f66a9979d48fbe5d93b4ef26917a8261b899364c4123e9"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/wall.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/wall.mdl", "sha256": "b39ccc53b448e281507e04047bc4ea852d932c5ba5a3fa9d31619f04d6d85e5b", "size": 62444},
    "to": "models/shmod/wall.mdl",
    "sha256": "b39ccc53b448e281507e04047bc4ea852d932c5ba5a3fa9d31619f04d6d85e5b"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/models/shmod/wolv_knife.mdl",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/wolv_knife.mdl", "sha256": "b9caab340932edb6ff761c3a1d67d086e41af1e09937ddd9b587ba958810e461", "size": 118996},
    "to": "models/shmod/wolv_knife.mdl",
    "sha256": "b9caab340932edb6ff761c3a1d67d086e41af1e09937ddd9b587ba958810e461"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/sound/shmod/freezed.wav",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/freezed.wav", "sha256": "baaaa8d898c976f7ab01f7f8163d494a3bd188c4b935c3c11513e9ef7bde48d3", "size": 37898},
    "to": "sound/shmod/freezed.wav",
    "sha256": "baaaa8d898c976f7ab01f7f8163d494a3bd188c4b935c3c11513e9ef7bde48d3"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/sound/shmod/frieza_destructodisc.wav",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/frieza_destructodisc.wav", "sha256": "92a3a799e04060f737581ff7144a78f335d187d5a83a4b1ac7cea7c0ebb363cd", "size": 115758},
    "to": "sound/shmod/frieza_destructodisc.wav",
    "sha256": "92a3a799e04060f737581ff7144a78f335d187d5a83a4b1ac7cea7c0ebb363cd"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/sound/shmod/yoda_forcepush.wav",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/yoda_forcepush.wav", "sha256": "616188177b56e52f5aa6c99da4a60e5054bb55c1b17e56ba00493653ed10ec26", "size": 34618},
    "to": "sound/shmod/yoda_forcepush.wav",
    "sha256": "616188177b56e52f5aa6c99da4a60e5054bb55c1b17e56ba00493653ed10ec26"
   },
   {
    "url": "https://raw.githubusercontent.com/OneAimlessRobot/my_amxx_plugins/ce0a4157ee82044c741fc7da22c19ba3fc656e3a/cstrike/sprites/shmod/iceball.spr",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-shero/iceball.spr", "sha256": "b775fd4b9876d600044e2a2291f6eca19cdee0fb3433b0517c3bab1c0489f50e", "size": 17274},
    "to": "sprites/shmod/iceball.spr",
    "sha256": "b775fd4b9876d600044e2a2291f6eca19cdee0fb3433b0517c3bab1c0489f50e"
   }

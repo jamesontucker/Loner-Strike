@@ -22,6 +22,7 @@
  "fetch": [
   {
    "archive": "https://codeload.github.com/wc3mods/war3ft/tar.gz/37b46d27d65d6aaff35047e1e3eb7a92af7c09c0",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-war3/war3ft-37b46d27d65d6aaff35047e1e3eb7a92af7c09c0.tar.gz", "sha256": "bae947427e24912024f572cf2ac5582d0a9219e5bcce0a7ea8909353e0b58ffc", "size": 6829729},
    "strip": "war3ft-37b46d27d65d6aaff35047e1e3eb7a92af7c09c0/hl_assets/",
    "files": {
     "sound/warcraft3/DispelMagicTarget.wav": "0b874a3425e1d0d3caaebc40b9b10e3688774f3ebde1228989dcaf948c39d2b0",
