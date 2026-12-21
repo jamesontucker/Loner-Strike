@@ -180,6 +180,10 @@ replied (r63d 8/4/4), Bog + Rnog chat medians 997/868 ms (r63d 1024/886), Lang o
 running" -> left off; restored 04:35 (testerctl start, tester hlds back). Editor sweep r23ed started 04:36 (outputs pwed13r23s/r23w).
 r14 brain-h A/B: hit rate restored (500-1000 46%, 1000-1500 39% vs r13c 41/39; old g 16% at 1000-1500), kills/holder-round 0.73 vs 0.77;
 flinch never triggers -> default 0; ablation round 2 to ~05:45, then final defaults, clean build, gates, Practice.
+## r14 FINAL CANDIDATE ls-120r14 c380be7f, brain-i sha256 0d484a8717e2...191e4d (clean). Per-switch A/B pooled (dust2/inferno/aztec, 27-31
+rounds/arm): call ON (dry peeks 0.63 vs 1.67); peek OFF (no gain, AWP deaths 2.74 vs 2.03 worse on all maps, kills 9.52 vs 7.77); lane OFF; trade OFF;
+nades 1 but inert without peek; flinch OFF; edge/offangle/gap on. App snipe-120 c52673be6 (all switches + defaults; mcp:: rerun in flight).
+Gates + Practice + final-vs-r13c pair running (ETA 06:45 / 07:10). Coordinator told: owner's peek/lane/trade asks are off in 2.0 (no gain).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
