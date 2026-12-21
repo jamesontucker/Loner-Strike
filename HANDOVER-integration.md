@@ -441,6 +441,18 @@ us-english, keys): they read --check properly.
 ## reviewfix-120 b516c00f2 MERGED -> e314aae0f (155 files: 2.0.0, tour, PL-11, choice counts in 44 languages, i18n-check/us-english fixes). Its PC run on the
 rebased tree: cargo targeted 46/0, tsc/I18N/KEYS/ENGLISH/ORDERNAMES 0, whats-new-200 6/6 + 3/3, editor-bar 10/10 + 5/5. PL-11 real nights to rerun on
 the final pin.
+## FINAL PIN GATE SCRIPTS PREPARED (2026-12-21 ~15:45; coordinator: cut ONCE with voice pack 2e pin + linuxfix2 + contra CT result; pack ETA 17-18):
+F:\ls-dev\c13\f14r24a.cmd (track A: g13a, upd/ghash on brain ls31 F:\ls-dev\r15brain\brain-ls31.dll = f5b d45bef5a (certutil-checked copy),
+selftests, gn13 cargo, ZE/ZP BR_OLD r13c, Practice r24p, sugdead, crtgate, NIGHT-lock (nightlock.ps1, self-tested) around person24 + personh + personcc,
+then voice gate r24vg after R24BEND); person24.cmd = person16 + local_bench_night_real, local_botcaller_real, local_night_bot_drop_real (PL-11);
+f14r24b.cmd (track B: strayck.ps1 vs tests-tracked-<PIN>.txt (tested: STRAY none on 2649778f1), pw24.cmd = deck.config + walk + site (pw.c13fake dropped:
+bots.config covers), the Chromium + WebKit gate configs with F:\ls-dev\pw-all, then after TESTEND the WHOLE suite via pwfull.ps1 -Tag r24 (3+2 shards;
+pwshard warms Vite with ed13\warm.cjs, runs fixtures.config on shard 1), waits for all SHARDEND (12 h), genref); r24vg.cmd (configs c13v*24.json copied
+from 23; brain ls31). Placeholders to fill at cut: FINAL-PIN-HASH (f14r24a/b), FINAL-PIN-NAME (r24vg helpers file + ghash). Editor sweep r23ed dropped:
+the whole suite covers it.
+CUT STEPS: merge contra CT result + linuxfix2 + voice pack 2e pin -> branch the pin -> synclf14b 2649778f1 -> pin + blobchk + TREE-AT -> tests-tracked
+list -> fill placeholders -> rel21 -Pin (helpers + NSIS) + inst/pkg/stage + installer v15 -> mk f14r24a + mk20 f14r24b -> winfix bench pass (Windows
+VM switch = coordinator) -> report; NO install without the coordinator's go.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
