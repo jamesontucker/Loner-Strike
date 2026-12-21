@@ -74,6 +74,8 @@ pub struct Sprites {
 pub fn make_sprites(dir: &Path, match_id: &str, crest: Option<&Path>, lan: Option<(&str, &[String])>) -> Sprites {
     let out = dir.join(DIR);
     let mut s = Sprites::default();
+    // (the folder is Loner-Strike's: in the install record, so a full removal takes it)
+    crate::setup::record::note_owned(dir, DIR);
     if std::fs::create_dir_all(&out).is_err() {
         return s;
     }

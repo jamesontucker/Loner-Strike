@@ -460,6 +460,8 @@ fn rotation_text(old: Option<&[u8]>, data: &Path, maps: &[String], main: bool) -
 /// there; this computer's copy kept the same).
 fn write_main_rotation(g: &Game, maps: &[String]) -> Result<(), String> {
     if g.remote.is_none() {
+        // (the game's own mapcycle.txt: kept in the install record first, put back by a full removal)
+        crate::setup::record::note_original(&g.dir, &cycle_name(&g.dir));
         return write_rotation(&rotation_path(g, ""), &g.data, maps, true);
     }
     let (name, _) = main_rotation(g)?;

@@ -664,6 +664,8 @@ fn play(places: &[Place], game: &crate::game::Game, at: &str, name: &str) -> Res
     // started through a cfg, so names with - survive (see playable_name); -novid so the intro
     // video doesn't run over the demo
     let dir = game.hl.join(&p.game);
+    // (in the install record, as loner_start.cfg: a full removal takes it)
+    crate::setup::record::note_owned(&dir, PLAY_CFG);
     crate::sys::write_atomic(&dir.join(PLAY_CFG), format!("// Written by Loner-Strike to watch a demo\r\n{command}\r\n").as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en())?;
     let appid = if p.game == "czero" { "80" } else { "10" };
     crate::steam::launch(&game.hl, appid, &["-condebug".into(), "-novid".into(), "+exec".into(), PLAY_CFG.into()])?;

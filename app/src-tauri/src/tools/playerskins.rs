@@ -195,6 +195,8 @@ pub fn write_clan_model(g: &crate::game::Game, tag: &str, model: &str, logo_png:
     let mut written = Vec::new();
     for d in game_dirs {
         let dest = d.join(&rel);
+        // (the model's folder is Loner-Strike's: in the install record, so a full removal takes it)
+        crate::setup::record::note_owned(d, &format!("models/player/{name}"));
         let r = dest.parent().map_or(Ok(()), std::fs::create_dir_all).map_err(|e| e.to_string()).and_then(|_| crate::sys::write_atomic(&dest, &out).map_err(|e| e.to_string()));
         if let Err(e) = r {
             for w in &written {
@@ -261,6 +263,8 @@ pub fn write_skin_model(g: &crate::game::Game, id: &str, game_dirs: &[&Path]) ->
     let mut written = Vec::new();
     for d in game_dirs {
         let dest = d.join(&dest_rel);
+        // (the model's folder is Loner-Strike's: in the install record, so a full removal takes it)
+        crate::setup::record::note_owned(d, &format!("models/player/{name}"));
         // (the same file already there: left as it is)
         if std::fs::read(&dest).ok().as_deref() == Some(&out[..]) {
             continue;

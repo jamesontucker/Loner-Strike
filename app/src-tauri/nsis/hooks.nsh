@@ -163,7 +163,28 @@
   !insertmacro LS_DELETE_DATA_FAST
 !macroend
 
+; At the uninstall's end: the game's own files only Steam can put back (ones Loner-Strike 1.1.0's nav pack
+; wrote over without keeping a copy: Condition Zero's _cz navs), as the cleanup found them (uninstall.rs
+; VERIFY_FILE: "Steam's Verify integrity of game files will put back 7 of Counter-Strike: Condition Zero's
+; own files."). Nothing when there are none; never in a silent uninstall.
+!macro LS_VERIFY_NOTE
+  ${If} $UpdateMode <> 1
+  ${AndIf} ${FileExists} "$TEMP\loner-strike-uninstall-verify.txt"
+    ClearErrors
+    FileOpen $R7 "$TEMP\loner-strike-uninstall-verify.txt" r
+    ${IfNot} ${Errors}
+      FileRead $R7 $R6
+      FileClose $R7
+      ${If} $R6 != ""
+        MessageBox MB_OK|MB_ICONINFORMATION "Your game is back the way Steam had it, except for files Loner-Strike 1.1.0 changed without keeping a copy.$\r$\n$\r$\n$R6$\r$\n$\r$\nIn Steam: right-click the game in your Library > Properties > Installed Files > Verify integrity of game files." /SD IDOK
+      ${EndIf}
+    ${EndIf}
+    Delete "$TEMP\loner-strike-uninstall-verify.txt"
+  ${EndIf}
+!macroend
+
 !macro NSIS_HOOK_POSTUNINSTALL
+  !insertmacro LS_VERIFY_NOTE
   ${If} $UpdateMode <> 1
     SetShellVarContext current
     ; setup's cache from 0.1.3 and earlier (always here, wherever the app was installed)

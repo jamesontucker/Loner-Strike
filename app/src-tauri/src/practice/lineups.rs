@@ -277,6 +277,8 @@ pub fn install(game: &crate::game::Game, map: &str) -> Result<(), String> {
     if std::fs::read_to_string(&p).ok().as_deref() == Some(text.as_str()) {
         return Ok(());
     }
+    // (in the install record: a full removal takes it, or puts back one that was there)
+    crate::setup::record::note_write(&game.dir, &format!("maps/{map}.lineups.lsp"));
     crate::sys::write_atomic(&p, text.as_bytes()).map_err(|e| e.to_string())
 }
 

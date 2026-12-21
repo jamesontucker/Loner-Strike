@@ -7,7 +7,8 @@ The copy is Tauri's own template for one tauri-bundler version (the one release.
     from (a newer CLI's template can differ: take its installer.nsi and make the changes again);
   - one of the changes is missing: an upgrade installs in place (no "Already Installed" page, no
     folder page), and the uninstaller's "Put my game back the way Steam had it" (ticked unless
-    /KEEPGAME), which hooks.nsh's LS_UNINSTALL_CLEANUP reads;
+    /KEEPGAME), which hooks.nsh's LS_UNINSTALL_CLEANUP reads, and the note at its end of the game's own
+    files only Steam's Verify can put back (LS_VERIFY_NOTE, uninstall.rs VERIFY_FILE);
   - with --tauri <tauri-bundler's installer.nsi>: anything else differs from Tauri's.
 
   python3 scripts/check-nsis-template.py [--tauri path/to/installer.nsi]
@@ -56,6 +57,16 @@ need("the box is read on leaving the page, only when it was made", re.search(r"\
 need("ticked by default and unticked by /KEEPGAME (un.onInit)", re.search(r'StrCpy \$RestoreGameCheckboxState 1\n\s*\$\{GetOptions\} \$CMDLINE "/KEEPGAME"', nsi))
 need("hooks.nsh runs the cleanup before the files go (PREUNINSTALL, LS_UNINSTALL_CLEANUP)", re.search(r"!macro NSIS_HOOK_PREUNINSTALL\n(?:.*\n)*?\s*!insertmacro LS_UNINSTALL_CLEANUP", hooks))
 need("the cleanup never runs on an update and reads the box", "${If} $UpdateMode <> 1" in hooks and "$RestoreGameCheckboxState = 1" in hooks and "--uninstall-cleanup" in hooks)
+# (r63d: what only Steam's Verify can put back, said at the end; the file is uninstall.rs VERIFY_FILE)
+UNINSTALL_RS = open(os.path.join(ROOT, "app", "src-tauri", "src", "uninstall.rs"), encoding="utf-8").read()
+verify_file = re.search(r'pub const VERIFY_FILE: &str = "([^"]+)";', UNINSTALL_RS)
+need("uninstall.rs names the file it leaves for the uninstaller (VERIFY_FILE)", verify_file)
+need("hooks.nsh shows that file at the uninstall's end (POSTUNINSTALL, LS_VERIFY_NOTE), never on an update, and deletes it",
+     verify_file
+     and re.search(r"!macro NSIS_HOOK_POSTUNINSTALL\n\s*!insertmacro LS_VERIFY_NOTE", hooks)
+     and re.search(r"!macro LS_VERIFY_NOTE\n\s*\$\{If\} \$UpdateMode <> 1", hooks)
+     and hooks.count("$TEMP\\" + verify_file.group(1)) >= 3
+     and "/SD IDOK" in hooks)
 
 if "--tauri" in sys.argv:
     theirs = open(sys.argv[sys.argv.index("--tauri") + 1], encoding="utf-8").read().splitlines()

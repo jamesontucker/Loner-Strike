@@ -13,7 +13,7 @@ import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO } from "../games";
 import { CommunityModes, OwnModes } from "./tools/community/Hooks";
 import { SourceBadge } from "./tools/community/chip";
 import { PluginPack, type OwnPack, type PackSummary } from "./PluginPack";
-import { tr, useT, serverText, serverList, stepText } from "../i18n";
+import { tr, useT, serverText, serverList, serverListOf, stepText, VERIFY_NOTE } from "../i18n";
 import { addonName, catalogDesc, catalogName, modeName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
 
@@ -163,7 +163,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       if (!j) toast(t("lostTrack"), true);
       else if (j.state === "done" && j.failed_compiles?.length) toast([t("doneNotBuilt", { list: j.failed_compiles.join(", ") }), ...buildNotes(j)].join(" "), true);
       else if (j.state === "done" && !id && again) toast(running || !game.dedicated ? t("repairedRestart") : t("repaired"));
-      else if (j.state === "done") toast(t(`${remove ? "doneRemoved" : again ? "doneReinstalled" : "doneInstalled"}${whole}${server}${running ? "Next" : ""}`, { what, game: gameName }));
+      else if (j.state === "done") toast([t(`${remove ? "doneRemoved" : again ? "doneReinstalled" : "doneInstalled"}${whole}${server}${running ? "Next" : ""}`, { what, game: gameName }), ...(remove ? serverListOf(j, VERIFY_NOTE) : [])].join(" "));
       else toast(serverText(j) || t(`${remove ? "removeFailed" : "installFailed"}${whole}${server}`, { what, game: gameName }), true);
       onChanged();
     }, label);

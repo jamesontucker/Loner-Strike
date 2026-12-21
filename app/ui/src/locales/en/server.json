@@ -1702,7 +1702,9 @@
     },
     "removedMapDownloads_one": "Removed {{count}} map download",
     "removedMapDownloads_other": "Removed {{count}} map downloads",
-    "setupAlreadyWorkingSomething": "Setup is already working on something. Wait for it to finish."
+    "setupAlreadyWorkingSomething": "Setup is already working on something. Wait for it to finish.",
+    "verifyPutsBack_one": "Steam's Verify integrity of game files will put back {{count}} of {{game}}'s own files.",
+    "verifyPutsBack_other": "Steam's Verify integrity of game files will put back {{count}} of {{game}}'s own files."
   },
   "setupApi": {
     "couldntLookForTheGame": "Couldn't look for the game.",

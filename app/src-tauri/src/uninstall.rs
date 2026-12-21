@@ -14,6 +14,11 @@
 //!   made for the app's programs when someone clicked Allow (loner-strike.exe, the servers'
 //!   hlds.exe): through one administrator prompt, and only when there are any.
 //!
+//! - **What only Steam can put back**: the game's own files Loner-Strike 1.1.0's nav pack wrote over
+//!   without keeping a copy (Condition Zero's _cz navs; navpack::unnoted): one line for the player in
+//!   %TEMP%\loner-strike-uninstall-verify.txt, which the uninstaller shows at its end
+//!   ("Steam's Verify integrity of game files will put back 7 of Counter-Strike: Condition Zero's own files.").
+//!
 //! What it did goes to %TEMP%\loner-strike-uninstall.log. Exit codes: 0 done; 3 the game is
 //! running (nothing changed: the uninstaller asks to close it and tries again); 1 a game
 //! couldn't be put back completely (the uninstaller says so and asks whether to go on).
@@ -23,6 +28,8 @@ use std::path::{Path, PathBuf};
 
 pub const FLAG: &str = "--uninstall-cleanup";
 pub const KEEP_GAME: &str = "--keep-game";
+/// What the uninstaller shows the player at its end (nsis/hooks.nsh LS_VERIFY_NOTE), when there's anything
+pub const VERIFY_FILE: &str = "loner-strike-uninstall-verify.txt";
 
 /// Whether the app was started by the uninstaller (the flag), and with --keep-game.
 pub fn wanted() -> Option<bool> {
@@ -43,6 +50,7 @@ impl Log {
 
 pub fn run(keep_game: bool) -> i32 {
     let mut log = Log(std::fs::File::create(std::env::temp_dir().join("loner-strike-uninstall.log")).ok());
+    let _ = std::fs::remove_file(std::env::temp_dir().join(VERIFY_FILE));
     log.say(&format!("Loner-Strike {} uninstall cleanup (keep the game as it is: {keep_game})", env!("CARGO_PKG_VERSION")));
     let mut code = 0;
     if !keep_game {
@@ -93,6 +101,7 @@ fn put_games_back(log: &mut Log) -> i32 {
         }
     };
     let mut code = 0;
+    let mut verify = vec![];
     for (install, g) in games {
         let where_ = install.hl.join(&g);
         match put_back(&install, &g, &res) {
@@ -102,6 +111,13 @@ fn put_games_back(log: &mut Log) -> i32 {
                 log.say(&format!("Couldn't put {} back completely: {e}", where_.display()));
             }
         }
+        if let Some(text) = crate::setup::verify_note(&where_, &g) {
+            log.say(&text);
+            verify.push(text);
+        }
+    }
+    if !verify.is_empty() {
+        let _ = std::fs::write(std::env::temp_dir().join(VERIFY_FILE), verify.join(" "));
     }
     code
 }
@@ -350,6 +366,100 @@ mod tests {
         assert!(!g.join("addons").exists(), "nothing of Loner-Strike's left");
         assert!(g.join("liblist.gam").is_file());
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// r63d Windows bench: what Loner-Strike writes over in a game outside a setup is kept first and
+    /// put back by a full removal (a nav the bots learned over Valve's own Condition Zero nav, the
+    /// main map rotation), and what it makes new there goes (note_write); a record opened before
+    /// and saved after keeps the list.
+    #[test]
+    fn the_games_files_written_over_outside_a_setup_are_put_back() {
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "originals-").unwrap();
+        let g = root.join("czero");
+        std::fs::create_dir_all(g.join("maps")).unwrap();
+        let valve = b"Valve's own de_dust2_cz nav".to_vec();
+        std::fs::write(g.join("maps/de_dust2_cz.nav"), &valve).unwrap();
+        std::fs::write(g.join("maps/de_dust2_cz.bsp"), b"map").unwrap();
+        std::fs::write(g.join("mapcycle.txt"), "de_dust2_cz\r\nde_aztec_cz\r\n").unwrap();
+        std::fs::write(g.join("maps/de_x.lineups.lsp"), "a community one").unwrap();
+        // not set up: nothing kept, nothing made
+        crate::setup::record::note_original(&g, "mapcycle.txt");
+        assert!(!crate::setup::record::Record::path_in(&g).exists());
+        let mut rec = crate::setup::record::Record::open(&g);
+        rec.begin("foundation");
+        rec.done("foundation", serde_json::json!(1)).unwrap();
+        let mut open_before = crate::setup::record::Record::open(&g);
+
+        // Maps › teach bots on a CZ map: the hidden server's nav over Valve's
+        let learned = root.join("learned.nav");
+        std::fs::write(&learned, b"the nav the bots learned").unwrap();
+        let m = crate::navs::LocalMap { name: "de_dust2_cz".into(), game: "czero".into(), bsp: g.join("maps/de_dust2_cz.bsp") };
+        crate::navs::install_nav(&root, &m, &learned, false).unwrap();
+        assert_eq!(std::fs::read(g.join("maps/de_dust2_cz.nav")).unwrap(), b"the nav the bots learned");
+        // twice: the first original is the one kept
+        crate::navs::install_nav(&root, &m, &learned, false).unwrap();
+        // the Rotation page over the game's mapcycle.txt (extras.rs), a Practice file over one that was there, one new
+        crate::setup::record::note_original(&g, "mapcycle.txt");
+        std::fs::write(g.join("mapcycle.txt"), "de_x\n").unwrap();
+        crate::setup::record::note_write(&g, "maps/de_x.lineups.lsp");
+        std::fs::write(g.join("maps/de_x.lineups.lsp"), "Loner-Strike's").unwrap();
+        crate::setup::record::note_write(&g, "maps/de_x.practice.lsp");
+        std::fs::write(g.join("maps/de_x.practice.lsp"), "drill").unwrap();
+        crate::setup::record::note_original(&g, "../outside.txt");
+        open_before.save().unwrap();
+
+        let rec = crate::setup::record::Record::open(&g);
+        let kept: Vec<String> = rec.data.extra[crate::setup::record::ORIGINALS].as_array().unwrap().iter().map(|v| v.as_str().unwrap().to_string()).collect();
+        assert_eq!(kept, ["mapcycle.txt", "maps/de_dust2_cz.nav", "maps/de_x.lineups.lsp"]);
+        assert!(rec.owned().iter().any(|o| o == "maps/de_x.practice.lsp"));
+
+        crate::setup::record::Record::open(&g).uninstall(None).unwrap();
+        assert_eq!(std::fs::read(g.join("maps/de_dust2_cz.nav")).unwrap(), valve, "Valve's nav back");
+        assert_eq!(std::fs::read_to_string(g.join("mapcycle.txt")).unwrap(), "de_dust2_cz\r\nde_aztec_cz\r\n");
+        assert_eq!(std::fs::read_to_string(g.join("maps/de_x.lineups.lsp")).unwrap(), "a community one");
+        assert!(!g.join("maps/de_x.practice.lsp").exists());
+        assert!(!g.join("addons").exists(), "the kept copies went with the record");
+        assert_eq!(crate::setup::verify_note(&g, "czero"), None);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// The r63d sweep: every place the app writes into a player's game outside a setup (not the
+    /// player's own work from a Tools page, which stays theirs), and how a full removal knows it:
+    /// noted in the install record as it's written (note_owned / note_write / note_original), or
+    /// removed by name or by what it says (setup::remove_leftovers, uninstall_game, Record::uninstall).
+    /// A new writer into the game goes on this list with what records it.
+    #[test]
+    fn every_writer_into_the_game_is_recorded() {
+        let writers: &[(&str, &str, &[&str])] = &[
+            ("the bot voice pack (data/gm_botvoice)", include_str!("botvoice/pack.rs"), &["note_owned(game_dir, GAME_REL)"]),
+            ("the soundboard (data/gm_micspam)", include_str!("botvoice/micspam.rs"), &["note_owned(game, GAME_DIR)"]),
+            ("loner_start.cfg at each game start", include_str!("app_api.rs"), &["note_owned(game_dir, START_CFG)"]),
+            ("Career's BotProfile_Career.db", include_str!("career/night.rs"), &["note_owned(dir, PROFILE)"]),
+            ("Career's plan files (maps/<map>.career_*.lsp, career.knows)", include_str!("career/mod.rs"), &["note_owned(&g.dir, &rel)"]),
+            ("Career's recordings folder (data/simrec)", include_str!("career/mod.rs"), &["note_owned(&g.dir, \"addons/amxmodx/data/simrec\")"]),
+            ("gm_simrec and its recordings folder", include_str!("tools/health.rs"), &["\"addons/amxmodx/data/simrec\"]", "note_recorder(am);\n    write(&src, SIMREC_SMA)"]),
+            ("Career's sprites (sprites/lonerstrike/career)", include_str!("career/feel/art.rs"), &["note_owned(dir, DIR)"]),
+            ("Career's clan and skin models (models/player/lsc*, lss*)", include_str!("tools/playerskins.rs"), &["note_owned(d, &format!(\"models/player/{name}\"))"]),
+            ("the auto radar's overviews", include_str!("tools/autoradar.rs"), &["note_owned(&game_dir, &format!(\"overviews/{}.{ext}\", m.name))", "note_owned(game_dir, &format!(\"maps/{}\""]),
+            ("the auto radar's overviews made before they were noted", include_str!("setup/mod.rs"), &["autoradar::remove_all(game_dir)"]),
+            ("the Radar maker's own radar over an auto one (the player's from then on)", include_str!("tools/overview.rs"), &["forget_owned("]),
+            ("Practice's drill plan (maps/<map>.practice.lsp)", include_str!("practice/mod.rs"), &["note_write(&g.dir, &format!(\"maps/{map}.practice.lsp\"))"]),
+            ("Practice's lineups (maps/<map>.lineups.lsp)", include_str!("practice/lineups.rs"), &["note_write(&game.dir, &format!(\"maps/{map}.lineups.lsp\"))"]),
+            ("Game Mode Studio's debug notes (data/studio)", include_str!("tools/studio/debug.rs"), &["note_owned(game_dir, \"addons/amxmodx/data/studio\")", "note_dir(game_dir);\n    let _ = std::fs::write(", "note_dir(game_dir);\n    std::fs::create_dir_all"]),
+            ("Game Mode Studio's debug commands", include_str!("tools/studio/mod.rs"), &["debug::note_dir(&game.dir);\n        debug::send("]),
+            ("Demos' ls_playdemo.cfg", include_str!("tools/demos.rs"), &["note_owned(&dir, PLAY_CFG)"]),
+            ("the Ham Sandwich module that replaced ours, kept aside", include_str!("hamguard.rs"), &["note_owned(game_dir, &rel"]),
+            ("Maps › teach bots over a nav that was there", include_str!("navs.rs"), &["note_original(game_dir, &format!(\"maps/{}\""]),
+            ("the Rotation page over the game's mapcycle.txt", include_str!("extras.rs"), &["note_original(&g.dir, &cycle_name(&g.dir))"]),
+            ("the nav pack (its ledger), and the files 1.1.0 laid unnoted", include_str!("setup/record.rs"), &["navpack::undo(&self.game)", "navpack::remove_unnoted(&self.game)", "self.put_back_originals()", "self.remove_owned()", "clean_userconfig(&self.game)"]),
+            ("the Game Mode Menu's plugin lists and the admins block", include_str!("setup/mod.rs"), &["[\"plugins-gamemode.ini\", \"plugins-gmaddons.ini\"]", "admins::strip_users("]),
+            ("the health check's liblist.gam copies and the brain's logs", include_str!("setup/mod.rs"), &["liblist.gam.steam-", "ls_crash.log"]),
+        ];
+        for (what, src, needles) in writers {
+            for n in *needles {
+                assert!(src.contains(n), "{what}: no {n:?}");
+            }
+        }
     }
 
     #[test]

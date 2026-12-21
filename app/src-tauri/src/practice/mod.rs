@@ -303,6 +303,7 @@ async fn api_start(State(st): State<Shared>, headers: HeaderMap, on: Option<axum
                 let plan: String = req.plan.clone().unwrap_or_else(|| d.plan.name.clone()).chars().filter(|c| !c.is_control()).take(40).collect();
                 let style = req.style.clone().unwrap_or_else(|| "plain".into());
                 let text = mapfill::execute_text(&g, &map, c, &plan, &side, &style);
+                crate::setup::record::note_write(&g.dir, &format!("maps/{map}.practice.lsp"));
                 crate::sys::write_atomic(&g.dir.join("maps").join(format!("{map}.practice.lsp")), text.as_bytes()).map_err(|e| e.to_string())?;
                 d.plan = drill::PlanPick { name: crate::tools::tactics::format::plain(&plan).replace(' ', "_"), side };
                 if let Some(dr) = req.dryrun {
