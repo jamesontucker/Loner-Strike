@@ -265,6 +265,10 @@ skips: deck/site-*/walk-flows/local-key; B studio-3d fixed; C ~25 specs + editor
 2nd shard's servers failed to bind (found by triage agent ac2091000f3013ba7). Fixed "(10 + $i)", both WebKit shards stopped by PID, outputs kept as
 pw-wkall{1,2}of2base-sharedK10.*, relaunched 08:21 on 8521/5521 + 8522/5522 (binary 692E6F3FA623 = 2649778f1's test build). Interim WebKit-only
 reds VOID. Chromium shards (K 1-3) fine.
+## FULL-SUITE harness fixes 2+3 (triage agent): stray specs in wt-120lf (not in git) moved to F:\ls-dev\c13\stray-tests\ (audit4/audit4.spec+config,
+c10-shots.spec, zz-tactics-real.spec: 22 baseline reds VOID); zz-*wk configs stay (track B, config only). editor-checks-webkit launches WebKit under
+large/small -> pwshard now uses F:\ls-dev\pw-all (junctions: F:\ls-career\pw chromium/headless/ffmpeg/winldd + F:\ls-dev\pw-wk webkit-2388).
+FINAL PIN: before its run, check wt-120lf has no untracked spec files (git ls-files vs dir).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
