@@ -138,7 +138,12 @@ fn player(seed: &world::Seed, clan: &str) -> Player {
 }
 
 fn clan(seed: &world::ClanSeed) -> Clan {
-    Clan { id: seed.id.into(), name: seed.name.into(), tag: seed.tag.into(), region: seed.region.into(), ..Default::default() }
+    let mut k = Clan { id: seed.id.into(), name: seed.name.into(), tag: seed.tag.into(), region: seed.region.into(), ..Default::default() };
+    // (its written crest, world.rs LOGOS)
+    if let Some(l) = world::logo_for(seed.name) {
+        k.extra.insert("logo".into(), l);
+    }
+    k
 }
 
 /// Whether the league plays on the quick model (Match simulation Quick: no server ever runs)

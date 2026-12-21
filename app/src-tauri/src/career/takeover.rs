@@ -56,6 +56,7 @@ pub fn options(fresh: &Career) -> Vec<Value> {
                 "id": id, "name": clan.name, "tag": clan.tag, "region": clan.region,
                 "strength": (*s * 10.0).round() / 10.0, "rank": i + 1, "goal": goal_for(i, n),
                 "style": super::playbook::style_of(id, &clan.extra), "stars": stars, "premade": *id == fresh.clan.id,
+                "logo": clan.extra.get("logo"),
             })
         })
         .collect()

@@ -236,6 +236,108 @@ pub const NIGHTS: &[NightSeed] = &[
 ];
 
 /// One of a World Cyber Gathering clan's five: a parody handle of a player of the 2003-07 lineup
+/// The crests of 2.0's clans, as the Clan tab's editor makes them (art.tsx Logo: shape, pattern,
+/// symbol; field, pattern and symbol colors; crestArt.ts has the pieces). The World Cyber
+/// Gathering's parody clans echo the colors of the teams they nod to, with a twist on their motif
+/// made from the editor's own pieces (never a real logo's artwork); the clans you can take over get
+/// plain, serious ones; none draws letters (the tag is beside the crest wherever it shows). A clan
+/// not listed gets one picked from its name.
+pub const LOGOS: &[(&str, [u8; 3], [&str; 3])] = &[
+    // (symbols: 0 lamp, 1 bolt, 2 crosshair, 3 skull, 5 monitor, 6 spade, 7 crown, 8 bomb, 10 headset,
+    // 11 star, 13 moon, 14 fox, 15 knife, 18 duck, 19 rat, 20 pirate, 21 wolf, 22 cube, 23 hexstar,
+    // 24 globe, 25 trophy, 26 rewind, 27 antibody, 28 snowflake, 29 swirl, 30 cloud, 31 sun, 32 wave,
+    // 33 flame, 34 snake, 35 spider, 36 kiwi, 37 hammer, 38 peak, 39 chevrons, 40 gear, 41 eagle, 42 four;
+    // no symbol on more than three clans, never two in one league table)
+    // the World Cyber Gathering
+    ("simpLicity", [0, 2, 2], ["#1d1f19", "#c2452d", "#e9e6d8"]),
+    ("Team 4D", [1, 1, 22], ["#1a2740", "#24395c", "#e9e6d8"]),
+    ("Evil Masterminds", [7, 0, 0], ["#24395c", "#1a2740", "#e9e6d8"]),
+    ("United 6", [0, 5, 11], ["#24395c", "#c2452d", "#e9e6d8"]),
+    ("Pirates in Pyjamas", [0, 0, 20], ["#e3b02b", "#b5891c", "#1d1f19"]),
+    ("SX Esports", [5, 0, 15], ["#1d1f19", "#2d3126", "#4b93b8"]),
+    ("ratsports", [1, 0, 19], ["#c2452d", "#8f3020", "#e9e6d8"]),
+    ("Frantic", [3, 2, 1], ["#e0912e", "#1d1f19", "#e9e6d8"]),
+    ("Vortex.pro", [1, 6, 29], ["#1d1f19", "#e0912e", "#e9e6d8"]),
+    ("Hexagram", [1, 0, 23], ["#1d1f19", "#2d3126", "#c2452d"]),
+    ("Backward Gaming", [0, 0, 26], ["#2f6b4f", "#22513b", "#e9e6d8"]),
+    ("h3k", [5, 0, 10], ["#4b93b8", "#357292", "#1d1f19"]),
+    ("Feito no Rio", [0, 0, 11], ["#2f6b4f", "#22513b", "#e3b02b"]),
+    ("g4x", [3, 0, 1], ["#1d1f19", "#2d3126", "#e3b02b"]),
+    ("Eternity", [0, 7, 31], ["#4b93b8", "#e9e6d8", "#b5891c"]),
+    ("WeMade WOLF", [0, 0, 21], ["#e0912e", "#b5701f", "#1d1f19"]),
+    ("Prototype_kr", [5, 0, 5], ["#24395c", "#1a2740", "#e9e6d8"]),
+    ("wNw", [1, 0, 6], ["#1d1f19", "#2d3126", "#e9e6d8"]),
+    ("Taloo", [3, 0, 7], ["#c2452d", "#8f3020", "#e3b02b"]),
+    ("Desperado Gaming", [7, 0, 6], ["#1d1f19", "#2d3126", "#e3b02b"]),
+    ("Dark Corridor", [0, 0, 13], ["#1a2740", "#1d1f19", "#c2452d"]),
+    ("Team Antibody", [1, 0, 27], ["#e9e6d8", "#c9c5b0", "#24395c"]),
+    ("Mindbreak", [6, 2, 8], ["#1d1f19", "#c2452d", "#e9e6d8"]),
+    // North America (the CXL)
+    ("Ascension", [0, 3, 38], ["#6b4a86", "#4d3463", "#d9cf8d"]),
+    ("Rampage Gaming", [6, 2, 3], ["#1d1f19", "#c2452d", "#e9e6d8"]),
+    ("Lethal Injection", [1, 0, 2], ["#1d1f19", "#333828", "#8fae4f"]),
+    ("Velocity Gaming", [3, 2, 39], ["#24395c", "#4b93b8", "#e9e6d8"]),
+    ("Absolute Zero", [1, 0, 28], ["#4b93b8", "#357292", "#e9e6d8"]),
+    ("Kinetic", [5, 0, 40], ["#e0912e", "#b5701f", "#1d1f19"]),
+    ("Outlaws", [0, 0, 6], ["#7c2a2a", "#541d1d", "#e9e6d8"]),
+    ("Syndicate", [7, 0, 23], ["#1d1f19", "#2d3126", "#d9cf8d"]),
+    // the first scrim's clan
+    ("Hiisi", [7, 0, 38], ["#2f6b4f", "#22513b", "#e9e6d8"]),
+    // Western Europe (the ClanHub EuroLeague)
+    ("Team Insanity", [0, 2, 29], ["#6b4a86", "#1d1f19", "#e9e6d8"]),
+    ("aXiom", [0, 0, 10], ["#24395c", "#1a2740", "#e9e6d8"]),
+    ("Les Furieux", [0, 1, 33], ["#24395c", "#c2452d", "#e9e6d8"]),
+    ("Squadra Rossa", [7, 0, 39], ["#c2452d", "#8f3020", "#e9e6d8"]),
+    ("dynamiX", [0, 7, 8], ["#1d1f19", "#c2452d", "#e3b02b"]),
+    ("Nordic Wolves", [0, 0, 21], ["#24395c", "#1a2740", "#e9e6d8"]),
+    ("eXcellence", [6, 3, 7], ["#1d1f19", "#b5891c", "#e3b02b"]),
+    // Eastern Europe (the Eastern Cyber League)
+    ("Arsenal", [0, 0, 37], ["#7c2a2a", "#541d1d", "#e9e6d8"]),
+    ("Delirium", [1, 0, 29], ["#6b4a86", "#4d3463", "#d9cf8d"]),
+    ("Legion", [6, 0, 41], ["#7c2a2a", "#541d1d", "#d9cf8d"]),
+    ("Zenith", [3, 0, 38], ["#4b93b8", "#357292", "#e9e6d8"]),
+    ("Dynamo", [1, 0, 40], ["#24395c", "#1a2740", "#e9e6d8"]),
+    ("Kometa", [1, 6, 24], ["#1a2740", "#24395c", "#e3b02b"]),
+    ("Red Star", [0, 0, 11], ["#c2452d", "#8f3020", "#e9e6d8"]),
+    // South America (the Liga Latina de Clanes)
+    ("Tormenta", [6, 0, 30], ["#1a2740", "#24395c", "#e3b02b"]),
+    ("Os Brabos", [0, 0, 37], ["#2f6b4f", "#22513b", "#e3b02b"]),
+    ("Guerreiros", [7, 0, 15], ["#7c2a2a", "#541d1d", "#e9e6d8"]),
+    ("Los Lobos", [0, 0, 21], ["#24395c", "#1a2740", "#e9e6d8"]),
+    ("Relâmpago", [3, 0, 1], ["#2f6b4f", "#22513b", "#e3b02b"]),
+    ("Caçadores", [1, 2, 2], ["#1d1f19", "#2f6b4f", "#e9e6d8"]),
+    ("Bala Perdida", [6, 0, 3], ["#c2452d", "#8f3020", "#1d1f19"]),
+    // Asia (the PC Bang Pro League)
+    ("Phantom", [7, 0, 3], ["#6b4a86", "#4d3463", "#e9e6d8"]),
+    ("Storm", [1, 0, 30], ["#4b93b8", "#357292", "#1d1f19"]),
+    ("Red Dragon", [0, 6, 33], ["#c2452d", "#7c2a2a", "#e3b02b"]),
+    ("Ronin", [2, 0, 15], ["#1d1f19", "#2d3126", "#e9e6d8"]),
+    ("Eclipse", [1, 0, 13], ["#1a2740", "#24395c", "#e3b02b"]),
+    ("Thunder", [3, 0, 37], ["#e3b02b", "#b5891c", "#1d1f19"]),
+    ("Black Tiger", [0, 5, 14], ["#1d1f19", "#e0912e", "#e9e6d8"]),
+    // Africa and the Middle East (the NetWeb Gaming League)
+    ("Sahara Storm", [0, 3, 31], ["#d9cf8d", "#e0912e", "#7c2a2a"]),
+    ("Saqr", [1, 0, 41], ["#2f6b4f", "#22513b", "#e9e6d8"]),
+    ("Lions of Cairo", [0, 0, 14], ["#e3b02b", "#b5891c", "#7c2a2a"]),
+    ("Anatolia", [0, 0, 13], ["#c2452d", "#8f3020", "#e9e6d8"]),
+    ("Desert Eagles", [7, 2, 34], ["#d9cf8d", "#e0912e", "#1d1f19"]),
+    ("Springbok Gaming", [0, 3, 39], ["#2f6b4f", "#b5891c", "#e3b02b"]),
+    ("Jozi Kings", [6, 2, 7], ["#1d1f19", "#2f6b4f", "#e3b02b"]),
+    // Oceania (the CyberFragger League)
+    ("Outback", [3, 0, 31], ["#e0912e", "#b5701f", "#1d1f19"]),
+    ("Southern Lights", [0, 6, 24], ["#1a2740", "#2f6b4f", "#e9e6d8"]),
+    ("Riptide", [0, 3, 32], ["#4b93b8", "#24395c", "#e9e6d8"]),
+    ("Kiwi Strike", [7, 0, 36], ["#1d1f19", "#2d3126", "#e9e6d8"]),
+    ("Bushfire", [6, 3, 33], ["#e0912e", "#c2452d", "#1d1f19"]),
+    ("Redback", [0, 0, 35], ["#1d1f19", "#2d3126", "#c2452d"]),
+    ("Taipan", [0, 0, 34], ["#7c2a2a", "#541d1d", "#d9cf8d"]),
+];
+
+/// A 2.0 clan's crest by its name (art.tsx Logo), when it has one written
+pub fn logo_for(name: &str) -> Option<serde_json::Value> {
+    LOGOS.iter().find(|(n, _, _)| *n == name).map(|(_, [sh, pat, sym], [c1, c2, c3])| serde_json::json!({"sh": sh, "pat": pat, "sym": sym, "c1": c1, "c2": c2, "c3": c3}))
+}
+
 /// the clan nods to (handles only: no real names, no likenesses) and whether they called the
 /// team's game
 pub struct Pro {

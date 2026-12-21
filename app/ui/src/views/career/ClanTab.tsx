@@ -7,7 +7,7 @@ import { postJson } from "../../api";
 import { tr, useT } from "../../i18n";
 import { Switch, useToast } from "../../ui";
 import { clanLogo, COLORS, crestSvg, escMarkup, safeId, safeLogo, surprise, type Logo } from "./art";
-import { PATN, SHP, SYM } from "./crestArt";
+import { PATN, SHP, SYM, SYM_ORDER } from "./crestArt";
 import { syncCrests, writeCrest } from "./crestFiles";
 import { failed, type Fail, type View } from "./types";
 import type { TabProps } from "./tabProps";
@@ -105,12 +105,12 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
   };
   const shown = tag || "?";
   const five = c.players.filter((p) => p.clan === c.clan.id && !p.bench && !p.left).slice(0, 4);
-  const sample = five[0]?.name ?? "Leek";
+  const sample = five[0]?.name ?? "Vex";
   const styles = WEAR.includes(style) ? WEAR : [...WEAR, style];
 
-  const grid = (k: "sym" | "sh" | "pat", n: number, label: (i: number) => string, art: (i: number) => string) => (
+  const grid = (k: "sym" | "sh" | "pat", n: number, label: (i: number) => string, art: (i: number) => string, order?: number[]) => (
     <div className={`clan2-grid clan2-${k}`} role="group" aria-label={t(`clan2.${k}`)}>
-      {Array.from({ length: n }, (_, i) => (
+      {(order ?? Array.from({ length: n }, (_, i) => i)).map((i) => (
         <button key={i} type="button" aria-pressed={logo[k] === i} aria-label={label(i)} onClick={() => edit({ [k]: i } as Partial<Logo>)} dangerouslySetInnerHTML={{ __html: art(i) }} />
       ))}
     </div>
@@ -169,7 +169,7 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
         <div className="clan2-b">
         <div>
           <span className="clan2-lab">{t("clan2.sym")}</span>
-          {grid("sym", SYM.length, (i) => SYM[i][0], symArt)}
+          {grid("sym", SYM.length, (i) => SYM[i][0], symArt, SYM_ORDER)}
         </div>
         <div>
           <span className="clan2-lab">{t("clan2.sh")}</span>

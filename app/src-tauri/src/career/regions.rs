@@ -297,6 +297,10 @@ fn make_clan(c: &mut Career, id: &str, name: &str, tag: &str, country: &str, sty
     clan.extra.insert("division".into(), json!(division));
     clan.extra.insert("zone".into(), json!(region_id));
     clan.extra.insert("style".into(), json!(style));
+    // (a 2.0 clan's written crest, world.rs LOGOS; an old save's names have none: picked from the name)
+    if let Some(l) = super::world::logo_for(name) {
+        clan.extra.insert("logo".into(), l);
+    }
     for (j, pos) in super::ladder::POS.iter().enumerate() {
         let pid = format!("{id}p{}", j + 1);
         let h = match handles.and_then(|h| h.get(j)) {

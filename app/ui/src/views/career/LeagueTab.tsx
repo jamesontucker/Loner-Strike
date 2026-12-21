@@ -25,6 +25,7 @@ import { clanRef, crestImages } from "./shareCards";
 import { divName } from "./league/names";
 import { CareerLeagueEditor, OwnLeague } from "./league/CareerLeague";
 import { GameRow, RegionCaption, RegionalCups, type WorldsMore } from "./league/Regions";
+import { WorldBadge } from "./worldBadges";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -346,7 +347,7 @@ function Road({ view, nm }: { view: View; nm: Names }) {
         </ol>
       </section>
       <section className={`lg-leg${lanOn ? " on" : ""}`} aria-label={t("league2.worldFinals")}>
-        <header><b>{t("league2.worldFinals")}</b><span>{t("league2.ballroom")}</span></header>
+        <header><b><WorldBadge name={t("league2.worldFinals")} size={20} />{t("league2.worldFinals")}</b><span>{t("league2.ballroom")}</span></header>
         <ol className="lg-steps">
           {lanWithout && lanOver ? (
             <>
@@ -376,7 +377,7 @@ function Table({ view, nm }: { view: View; nm: Names }) {
   const table: Row[] = view.table ?? [];
   return (
     <section className="lg-box lg-tablebox">
-      <h2 className="lg-h2">{s.name}</h2>
+      <h2 className="lg-h2"><WorldBadge name={s.name} />{s.name}</h2>
       <table className="career-table lg-table">
         <thead>
           <tr>
@@ -599,7 +600,7 @@ export function WorldFinals({ view, setView, name, tag, openTab }: { view: View;
     };
     return (
       <section className="lg-box career-worlds-go">
-        <h2 className="lg-h2">{t(last ? "worlds.titleLast" : "worlds.title")}</h2>
+        <h2 className="lg-h2"><WorldBadge name={t("worlds.title")} />{t(last ? "worlds.titleLast" : "worlds.title")}</h2>
         <p>{invited}</p>
         <div className="row">
           <BusyButton className="lg-go" busy={working} label={t("worlds.go", { cost: wf.cost })} busyLabel={t("night.saving")} disabled={c.fund < wf.cost} onClick={() => post("go")} />
@@ -616,7 +617,7 @@ export function WorldFinals({ view, setView, name, tag, openTab }: { view: View;
   const away = !!lan.w.away;
   return (
     <section className="lg-box career-worlds" data-lan={away ? "away" : "you"}>
-      <h2 className="lg-h2">{t(last ? "worlds.titleLast" : "worlds.title")}</h2>
+      <h2 className="lg-h2"><WorldBadge name={t("worlds.title")} />{t(last ? "worlds.titleLast" : "worlds.title")}</h2>
       <p className="lg-small lg-dim">{away ? t(lan.w.stayed ? "worldView.lanStayed" : "worldView.lanAway") : t("worlds.note")}</p>
       {away && lan.w.champion && <p className="panel">{t("worldView.lanChampion", { clan: lan.w.champion })}</p>}
       {lan.w.ended && <p className={`panel career-ended ${lan.w.ended}`}>{t(`worlds.ended.${lan.w.ended}`, { champion: lan.w.champion ?? "", prize: lan.w.paid ?? 0 })}</p>}

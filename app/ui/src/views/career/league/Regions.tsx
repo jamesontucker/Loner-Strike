@@ -11,6 +11,7 @@ import "./regions.css";
 import { failed, type Career, type Fail, type View, type WorldClan, type WorldGame, type WorldView } from "../types";
 import type { Tab } from "../parts";
 import { goTo, howLabel, useReplay } from "../weekKit";
+import { WorldBadge } from "../worldBadges";
 
 /** The career view's World Finals extras (regions.rs worlds_view): how you got into the field, your
  *  top division's and your region's cup's names, who goes if you stay home, and whether a trip
@@ -104,7 +105,7 @@ export function RegionCaption({ view, sel }: { view: View; sel: string }) {
   return (
     <div className="lg-wcap rg-cap" data-region={sel}>
       <p>
-        <b className="lg-sig">{r.home ? c.league?.name ?? r.league : r.league}.</b> {/* (a league of your own isn't the region's story league: no note under it; K-43) */}{!(r.home && c.customLeague) && t(`league2.regions.${sel}.note`)}
+        <b className="lg-sig"><WorldBadge name={r.home ? c.league?.name ?? r.league : r.league} size={22} />{r.home ? c.league?.name ?? r.league : r.league}.</b> {/* (a league of your own isn't the region's story league: no note under it; K-43) */}{!(r.home && c.customLeague) && t(`league2.regions.${sel}.note`)}
         {best && <> {t("worldView.toBeat", { clan: best.name })}</>}
         {!r.home && !best && <> {t("worldView.unknown", { cup: r.cup, week: w.weeks.cut })}</>}
       </p>
