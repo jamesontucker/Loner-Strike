@@ -53,10 +53,10 @@ pub const HOME: ClanSeed = ClanSeed {
     tag: "aSc",
     region: "us",
     players: &[
-        p("leek", "Leek", "entry", [78, 74, 52, 52, 82, 50], "ak47", 19, "us", "-", "talk=chatty humor=goofy age=teen hobby=music", 2, 105),
-        p("nap", "Nap", "awp", [84, 80, 56, 58, 45, 48], "awp", 22, "uk", "-", "talk=quiet humor=dry age=adult hobby=sleep hobby=work", 1, 95),
-        p("celery", "Celery", "support", [62, 60, 74, 88, 35, 80], "m4a1", 31, "us", "helpful_vet", "warmth=warm age=adult hobby=work", 3, 90),
-        p("squishy", "Squishy", "lurk", [68, 70, 66, 60, 50, 55], "ak47", 18, "us", "-", "style=lurker warmth=cold talk=quiet age=teen", 2, 110),
+        p("leek", "Vex", "entry", [78, 74, 52, 52, 82, 50], "ak47", 19, "us", "-", "talk=chatty humor=goofy age=teen hobby=music", 2, 105),
+        p("nap", "Sable", "awp", [84, 80, 56, 58, 45, 48], "awp", 22, "uk", "-", "talk=quiet humor=dry age=adult hobby=sleep hobby=work", 1, 95),
+        p("celery", "Mara", "support", [62, 60, 74, 88, 35, 80], "m4a1", 31, "us", "helpful_vet", "warmth=warm age=adult hobby=work", 3, 90),
+        p("squishy", "Jace", "lurk", [68, 70, 66, 60, 50, 55], "ak47", 18, "us", "-", "style=lurker warmth=cold talk=quiet age=teen", 2, 110),
         p("ethan", "Ethan007", "support", [64, 58, 70, 74, 40, 72], "mp5", 43, "us", "-", "age=old humor=dry talk=normal hobby=work", 0, 85),
     ],
 };
@@ -70,11 +70,11 @@ pub const RIVAL: ClanSeed = ClanSeed {
     tag: "rmp",
     region: "us",
     players: &[
-        p("lawnchair", "lawnchair", "awp", [78, 76, 70, 64, 48, 52], "awp", 20, "us", "clutch_player", "ego=showoff", -1, 100),
-        p("clamp", "clamp", "entry", [70, 72, 54, 60, 80, 50], "ak47", 21, "us", "-", "humor=troll hobby=wrestling", 0, 95),
+        p("lawnchair", "Riot", "awp", [78, 76, 70, 64, 48, 52], "awp", 20, "us", "clutch_player", "ego=showoff", -1, 100),
+        p("clamp", "Brock", "entry", [70, 72, 54, 60, 80, 50], "ak47", 21, "us", "-", "humor=troll hobby=wrestling", 0, 95),
         p("kevin", "Kevin", "support", [66, 64, 68, 78, 42, 76], "m4a1", 26, "us", "-", "warmth=neutral talk=quiet", 0, 100),
-        p("radiator", "radiator", "anchor", [66, 64, 74, 72, 34, 64], "m4a1", 24, "us", "patient_holder", "", 0, 90),
-        p("soggy", "soggy", "lurk", [62, 66, 60, 58, 56, 54], "ak47", 17, "us", "-", "age=teen humor=goofy hobby=skatepark", 0, 110),
+        p("radiator", "Talon", "anchor", [66, 64, 74, 72, 34, 64], "m4a1", 24, "us", "patient_holder", "", 0, 90),
+        p("soggy", "Jinx", "lurk", [62, 66, 60, 58, 56, 54], "ak47", 17, "us", "-", "age=teen humor=goofy hobby=skatepark", 0, 110),
     ],
 };
 
@@ -123,11 +123,11 @@ pub const DIAL_UP: ClanSeed = ClanSeed {
     tag: "vG",
     region: "us",
     players: &[
-        p("modem", "m0d3m", "entry", [58, 60, 52, 54, 74, 48], "ak47", 16, "us", "-", "age=teen humor=goofy hobby=runescape", 0, 110),
-        p("handshake", "hndshk", "awp", [60, 56, 58, 50, 40, 44], "awp", 19, "us", "-", "talk=quiet", 0, 100),
-        p("busysignal", "busys1gnal", "support", [52, 54, 60, 62, 38, 60], "m4a1", 24, "us", "-", "warmth=warm", 0, 95),
-        p("aol", "aOl_kw", "lurk", [54, 58, 50, 48, 52, 46], "ak47", 15, "us", "-", "age=kid hobby=pokemon", 0, 115),
-        p("baud", "baudr8", "anchor", [56, 52, 62, 58, 32, 52], "m4a1", 31, "us", "-", "age=adult hobby=linux", 0, 90),
+        p("modem", "Zane", "entry", [58, 60, 52, 54, 74, 48], "ak47", 16, "us", "-", "age=teen humor=goofy hobby=runescape", 0, 110),
+        p("handshake", "Hawk", "awp", [60, 56, 58, 50, 40, 44], "awp", 19, "us", "-", "talk=quiet", 0, 100),
+        p("busysignal", "Benji", "support", [52, 54, 60, 62, 38, 60], "m4a1", 24, "us", "-", "warmth=warm", 0, 95),
+        p("aol", "Milo", "lurk", [54, 58, 50, 48, 52, 46], "ak47", 15, "us", "-", "age=kid hobby=pokemon", 0, 115),
+        p("baud", "Ozzy", "anchor", [56, 52, 62, 58, 32, 52], "m4a1", 31, "us", "-", "age=adult hobby=linux", 0, 90),
     ],
 };
 
@@ -137,11 +137,11 @@ pub const NO_SCOPE: ClanSeed = ClanSeed {
     tag: "a0",
     region: "us",
     players: &[
-        p("quickscope", "qu1ckscope", "awp", [68, 70, 58, 54, 56, 46], "awp", 18, "us", "awp_whore", "", 0, 100),
-        p("hardscope", "H4rdscope", "entry", [64, 66, 56, 56, 76, 48], "ak47", 20, "us", "-", "ego=showoff", 0, 105),
-        p("crosshair", "xhair", "support", [58, 60, 62, 66, 40, 64], "m4a1", 22, "us", "-", "", 0, 95),
-        p("flick", "fl1ck", "lurk", [62, 66, 54, 56, 54, 50], "ak47", 17, "us", "-", "age=teen", 0, 110),
-        p("tapdance", "tapd4nce", "anchor", [60, 58, 64, 62, 34, 56], "m4a1", 26, "us", "-", "humor=dry", 0, 90),
+        p("quickscope", "Kelvin", "awp", [68, 70, 58, 54, 56, 46], "awp", 18, "us", "awp_whore", "", 0, 100),
+        p("hardscope", "Blitz", "entry", [64, 66, 56, 56, 76, 48], "ak47", 20, "us", "-", "ego=showoff", 0, 105),
+        p("crosshair", "Arlo", "support", [58, 60, 62, 66, 40, 64], "m4a1", 22, "us", "-", "", 0, 95),
+        p("flick", "Nix", "lurk", [62, 66, 54, 56, 54, 50], "ak47", 17, "us", "-", "age=teen", 0, 110),
+        p("tapdance", "Dune", "anchor", [60, 58, 64, 62, 34, 56], "m4a1", 26, "us", "-", "humor=dry", 0, 90),
     ],
 };
 
@@ -151,11 +151,11 @@ pub const WARRIORS_56K: ClanSeed = ClanSeed {
     tag: "LI",
     region: "us",
     players: &[
-        p("packetloss", "pktl0ss", "entry", [54, 56, 48, 50, 72, 44], "ak47", 17, "us", "-", "humor=troll", 0, 110),
-        p("chokepoint", "ch0kept", "anchor", [52, 50, 58, 56, 30, 50], "m4a1", 29, "us", "-", "", 0, 90),
-        p("lagswitch", "L4gSw1tch", "lurk", [50, 54, 46, 46, 56, 42], "galil", 16, "us", "blames_lag", "", 0, 115),
-        p("dialtone", "d1altone", "support", [48, 50, 56, 60, 36, 58], "mp5", 35, "us", "-", "age=adult hobby=nfl", 0, 85),
-        p("sixtyping", "60p1ng", "awp", [56, 52, 52, 48, 42, 40], "awp", 21, "us", "-", "", 0, 100),
+        p("packetloss", "Dex", "entry", [54, 56, 48, 50, 72, 44], "ak47", 17, "us", "-", "humor=troll", 0, 110),
+        p("chokepoint", "Graves", "anchor", [52, 50, 58, 56, 30, 50], "m4a1", 29, "us", "-", "", 0, 90),
+        p("lagswitch", "Shiv", "lurk", [50, 54, 46, 46, 56, 42], "galil", 16, "us", "blames_lag", "", 0, 115),
+        p("dialtone", "Hank", "support", [48, 50, 56, 60, 36, 58], "mp5", 35, "us", "-", "age=adult hobby=nfl", 0, 85),
+        p("sixtyping", "Kestrel", "awp", [56, 52, 52, 48, 42, 40], "awp", 21, "us", "-", "", 0, 100),
     ],
 };
 
@@ -165,11 +165,11 @@ pub const LAST_BULLET: ClanSeed = ClanSeed {
     tag: "SyN",
     region: "us",
     players: &[
-        p("magdump", "m4gdump", "entry", [70, 72, 60, 62, 78, 50], "ak47", 21, "us", "-", "", 0, 105),
-        p("chamber", "Ch4mber", "awp", [74, 70, 66, 60, 44, 48], "awp", 23, "us", "quiet_good_player", "", 0, 95),
-        p("reload", "r3load", "support", [64, 62, 68, 74, 40, 72], "m4a1", 27, "us", "-", "warmth=warm", 0, 90),
-        p("tracer", "tr4cer", "lurk", [68, 70, 62, 60, 54, 52], "ak47", 19, "us", "-", "talk=silent", 0, 110),
-        p("casing", "c4sing", "anchor", [66, 64, 72, 68, 32, 60], "m4a1", 30, "us", "patient_holder", "", 0, 85),
+        p("magdump", "Dutch", "entry", [70, 72, 60, 62, 78, 50], "ak47", 21, "us", "-", "", 0, 105),
+        p("chamber", "Vaughn", "awp", [74, 70, 66, 60, 44, 48], "awp", 23, "us", "quiet_good_player", "", 0, 95),
+        p("reload", "Lex", "support", [64, 62, 68, 74, 40, 72], "m4a1", 27, "us", "-", "warmth=warm", 0, 90),
+        p("tracer", "Wraith", "lurk", [68, 70, 62, 60, 54, 52], "ak47", 19, "us", "-", "talk=silent", 0, 110),
+        p("casing", "Marlow", "anchor", [66, 64, 72, 68, 32, 60], "m4a1", 30, "us", "patient_holder", "", 0, 85),
     ],
 };
 
@@ -179,11 +179,11 @@ pub const CTRL_ALT: ClanSeed = ClanSeed {
     tag: "kNt",
     region: "us",
     players: &[
-        p("escape", "EscKey", "entry", [66, 68, 56, 58, 76, 48], "ak47", 20, "us", "-", "", 0, 105),
-        p("bluescreen", "blu3screen", "awp", [68, 64, 60, 56, 42, 46], "awp", 24, "us", "-", "humor=dry hobby=overclocking", 0, 95),
-        p("alttab", "alttab", "lurk", [62, 66, 56, 56, 52, 50], "ak47", 18, "us", "afk_er", "", 0, 110),
-        p("sysrq", "SysRq", "support", [58, 58, 64, 70, 38, 68], "m4a1", 33, "us", "stats_nerd", "", 0, 90),
-        p("taskmgr", "taskmgr", "anchor", [62, 60, 66, 64, 30, 56], "m4a1", 28, "us", "-", "", 0, 85),
+        p("escape", "Kai", "entry", [66, 68, 56, 58, 76, 48], "ak47", 20, "us", "-", "", 0, 105),
+        p("bluescreen", "Ash", "awp", [68, 64, 60, 56, 42, 46], "awp", 24, "us", "-", "humor=dry hobby=overclocking", 0, 95),
+        p("alttab", "Silas", "lurk", [62, 66, 56, 56, 52, 50], "ak47", 18, "us", "afk_er", "", 0, 110),
+        p("sysrq", "Quinn", "support", [58, 58, 64, 70, 38, 68], "m4a1", 33, "us", "stats_nerd", "", 0, 90),
+        p("taskmgr", "Bram", "anchor", [62, 60, 66, 64, 30, 56], "m4a1", 28, "us", "-", "", 0, 85),
     ],
 };
 
@@ -193,11 +193,11 @@ pub const PIXEL_REAPERS: ClanSeed = ClanSeed {
     tag: "OL",
     region: "us",
     players: &[
-        p("deadpixel", "d3adpixel", "entry", [70, 70, 54, 60, 78, 48], "ak47", 19, "us", "-", "", 0, 105),
+        p("deadpixel", "Reno", "entry", [70, 70, 54, 60, 78, 48], "ak47", 19, "us", "-", "", 0, 105),
         p("scythe", "scythe", "awp", [72, 68, 62, 58, 44, 46], "awp", 22, "us", "backline_awper", "", 0, 95),
-        p("moire", "moire", "support", [62, 62, 66, 70, 38, 70], "m4a1", 25, "us", "-", "", 0, 90),
-        p("aliasing", "aliasing", "lurk", [66, 68, 58, 58, 56, 50], "galil", 17, "us", "-", "age=teen", 0, 110),
-        p("vsync", "vsync", "anchor", [64, 62, 70, 66, 32, 58], "m4a1", 29, "us", "-", "", 0, 85),
+        p("moire", "Rowan", "support", [62, 62, 66, 70, 38, 70], "m4a1", 25, "us", "-", "", 0, 90),
+        p("aliasing", "Shade", "lurk", [66, 68, 58, 58, 56, 50], "galil", 17, "us", "-", "age=teen", 0, 110),
+        p("vsync", "Boone", "anchor", [64, 62, 70, 66, 32, 58], "m4a1", 29, "us", "-", "", 0, 85),
     ],
 };
 
@@ -234,3 +234,77 @@ pub struct NightSeed {
 pub const NIGHTS: &[NightSeed] = &[
     NightSeed { id: "scrim1", kind: "scrim", vs: "sr", map: "de_dust2", maxrounds: 12, playall: true, knife: false, overtime: false },
 ];
+
+/// One of a World Cyber Gathering clan's five: a parody handle of a player of the 2003-07 lineup
+/// the clan nods to (handles only: no real names, no likenesses) and whether they called the
+/// team's game
+pub struct Pro {
+    pub handle: &'static str,
+    pub igl: bool,
+}
+
+const fn pro(handle: &'static str) -> Pro {
+    Pro { handle, igl: false }
+}
+
+const fn igl(handle: &'static str) -> Pro {
+    Pro { handle, igl: true }
+}
+
+/// The parody clans' fives by clan id (regions.rs top), in the made clan's order of positions:
+/// entry, AWP, support, lurk, anchor (ladder.rs POS). The AWPer parody holds the AWP, the in-game
+/// leader's parody calls (more teamwork and utility, regions.rs top_clans). The kept clans (Los
+/// Tranquilos, Nile Delay, Braai Squad, Drop Bears, Kiwi Flick) have no era lineup: made handles.
+pub const PROS: &[(&str, [Pro; 5])] = &[
+    // simpLicity: compLexity, 2005-06
+    ("wna1", [pro("tr1pod"), pro("fRaD"), pro("Stormy"), pro("sunburn"), igl("Wardrobe")]),
+    // Team 4D: Team 3D, WCG 2005
+    ("wna2", [pro("Lambo"), pro("KFlat"), pro("mythod"), igl("Dominoz"), pro("Volcanic")]),
+    // Evil Masterminds: Evil Geniuses, 2005
+    ("wna3", [pro("shaPuma"), pro("pinkpanther"), pro("LoRi"), pro("In_Embers"), igl("Stevensong")]),
+    // United 6: United5, 2005
+    ("wna4", [pro("CatMaN"), pro("hanez"), igl("PaTyoJoE"), pro("kmood"), pro("DeRose")]),
+    // Pirates in Pyjamas: Ninjas in Pyjamas, 2006
+    ("wf1", [pro("SpawnZ"), pro("wally"), igl("RobbiN"), pro("zeta"), pro("outs")]),
+    // SX Esports: SK Gaming, 2003
+    ("wf2", [pro("Potty"), pro("fisher"), pro("elemoNt"), pro("aww"), igl("HeatOff")]),
+    // ratsports: mousesports, 2005
+    ("wf4", [pro("goro"), pro("Wizzard"), pro("PopsT"), pro("neon"), igl("RoaminR")]),
+    // Frantic: fnatic, 2006
+    ("weu4", [pro("fl0rist"), pro("dns"), igl("cOrn"), pro("Arky"), pro("Tentpeg")]),
+    // Vortex.pro: Virtus.pro, 2005
+    ("wf6", [pro("TeX"), pro("F_1SH"), igl("gruuve"), pro("Snoozy"), pro("Sully")]),
+    // Hexagram: Pentagram's golden five, 2006-07
+    ("wee2", [pro("TaS"), pro("LUp"), igl("Lourd"), pro("NERO"), pro("kubek")]),
+    // Backward Gaming: forZe, ESWC 2005
+    ("wee3", [pro("XomBa"), pro("brrr"), igl("Flatbread"), pro("Zenitron"), pro("exe")]),
+    // h3k: k23, WCG 2005
+    ("wee4", [pro("yeAst"), pro("anv1l"), igl("AdreNalin"), pro("Nurtle"), pro("Polaar")]),
+    // Feito no Rio: mibr, 2006
+    ("wf3", [pro("fax"), pro("cugo"), igl("KOKO"), pro("brunin"), pro("nuk")]),
+    // g4x: g3nerationX, 2006
+    ("wsa2", [pro("Lancer"), pro("jimbo"), igl("gAuLeZ"), pro("alishe"), pro("mazon")]),
+    // Eternity: FA, Argentina's WCG 2005 five
+    ("wsa4", [pro("Frog"), pro("PasteK"), igl("M0cktel"), pro("mesitas"), pro("chapeau")]),
+    // WeMade WOLF: the Korean five of ESWC 2006
+    ("wf5", [pro("BaBa"), pro("clapper"), igl("frenemy"), pro("loky"), pro("mel")]),
+    // Prototype_kr: project_kr, 2006
+    ("was2", [pro("Heeyo"), pro("duo"), igl("termy"), pro("bale"), pro("Muffy")]),
+    // wNw: wNv, 2005-06
+    ("was3", [pro("Jingle"), pro("sakulo"), igl("alecs"), pro("milk"), pro("tKo")]),
+    // Taloo: TyLoo's first five
+    ("was4", [pro("fx"), pro("GoodPistol"), igl("olex"), pro("tbd"), pro("KorL")]),
+    // Desperado Gaming: Bravado Gaming
+    ("wme1", [pro("VamoosE"), pro("racoon"), igl("pence"), pro("incaN"), pro("Detrona")]),
+    // Dark Corridor: Dark Passage, 2006
+    ("wme2", [pro("chill"), pro("xylo"), igl("Rumel"), pro("vanza"), pro("hodj")]),
+    // Team Antibody: Sequential, WCG 2007 (later Team Immunity)
+    ("woc3", [pro("Messy"), pro("sunrizE"), pro("Apocalypso"), igl("puppyjoN"), pro("sOdA")]),
+    // Mindbreak: function zer0, ESWC 2006
+    ("woc4", [pro("fizz"), pro("Currandus"), igl("dav1nci"), pro("sk8z"), pro("Doggity")]),
+];
+
+/// A parody clan's five (PROS), by clan id
+pub fn pros(id: &str) -> Option<&'static [Pro; 5]> {
+    PROS.iter().find(|(k, _)| *k == id).map(|(_, five)| five)
+}

@@ -69,7 +69,7 @@ pub const REGIONS: &[Region] = &[
         bias: 0,
         open: &[],
         top: &[("wna1", "simpLicity", "sL", "us", "fakes"), ("wna2", "Team 4D", "4D", "us", "plain"), ("wna3", "Evil Masterminds", "EM", "ca", "awp"), ("wna4", "United 6", "U6", "us", "rush")],
-        handles: &["r4ccoon", "b1sc0tti", "tr4ilmix", "k0dak", "hoser", "m4ple", "fl4nnel", "dr1vethru", "p0utine", "b1gg4lp", "s0da", "ch4mp", "fr3ew4y", "m0ose", "l4ker", "sn0wplow", "c0ldbrew", "r4nch", "t1pjar", "gr1ddle"],
+        handles: &["Ryder", "Dusk", "Mav", "Logan", "Jett", "Brody", "Tanner", "Sawyer", "Hux", "Grady", "Rocco", "Bishop", "Bodie", "Kane", "Archer", "Nash", "Blaze", "Fletch", "Duke", "Rhett"],
     },
     Region {
         id: "sa",
@@ -79,7 +79,7 @@ pub const REGIONS: &[Region] = &[
         bias: -1,
         open: &[("Tormenta", "TRM", 55), ("Os Brabos", "OSB", 58), ("Guerreiros", "GRR", 60), ("Los Lobos", "LBS", 64), ("Relâmpago", "RLP", 67), ("Caçadores", "CCD", 70), ("Bala Perdida", "BP", 74)],
         top: &[("wf3", "Feito no Rio", "FnR", "br", "rush"), ("wsa2", "g4x", "g4x", "br", "plain"), ("wsa3", "Los Tranquilos", "LT", "ar", "slow"), ("wsa4", "Eternity", "eTy", "ar", "awp")],
-        handles: &["c4ipirinha", "feij4o", "tr0vao", "c4rnaval", "m4te", "t4ngo", "r1o", "p4mpa", "g4ucho", "bolinh4", "s4udade", "p1ca", "m4laco", "c0xinha", "p4stel", "g0leiro", "b4rranco", "ch1mi", "c4lor", "f4rofa"],
+        handles: &["Tatu", "Pedro", "Leco", "Biel", "Duda", "Lalo", "Memo", "Pipo", "Tito", "Bruxo", "Toro", "Zeca", "Beto", "Mono", "Chino", "Cuervo", "Rayo", "Pancho", "Nene", "Facu"],
     },
     Region {
         id: "eu",
@@ -89,7 +89,7 @@ pub const REGIONS: &[Region] = &[
         bias: 2,
         open: &[("Team Insanity", "iNs", 54), ("aXiom", "aX", 58), ("Les Furieux", "LF", 61), ("Squadra Rossa", "SqR", 64), ("dynamiX", "dX", 66), ("Nordic Wolves", "NW", 69), ("eXcellence", "eXc", 76)],
         top: &[("wf1", "Pirates in Pyjamas", "PiP", "se", "awp"), ("wf2", "SX Esports", "SX", "se", "fakes"), ("wf4", "ratsports", "rat", "de", "plain"), ("weu4", "Frantic", "frn", "se", "rush")],
-        handles: &["cuppa", "kn4ckered", "bl1ghty", "cr0issant", "b4guette", "fr1kandel", "st4mppot", "h4gel", "hygg3", "t4pas", "s1esta", "k1ppers", "drizzl3", "qu3ue", "b1scuit", "m4ckerel", "fj0rd", "g4lette", "w4ffle", "br0llie"],
+        handles: &["Jens", "Lasse", "Kalle", "Olli", "Sven", "Moritz", "Basti", "Timo", "Jules", "Florian", "Remy", "Thijs", "Sander", "Daan", "Pelle", "Mads", "Iker", "Rafa", "Gaz", "Robbo"],
     },
     Region {
         id: "ee",
@@ -99,7 +99,7 @@ pub const REGIONS: &[Region] = &[
         bias: 2,
         open: &[("Arsenal", "ARS", 55), ("Delirium", "DLR", 57), ("Legion", "LGN", 60), ("Zenith", "ZNT", 63), ("Dynamo", "DNM", 66), ("Kometa", "KMT", 70), ("Red Star", "RS", 77)],
         top: &[("wf6", "Vortex.pro", "Vx", "ru", "rush"), ("wee2", "Hexagram", "Hx", "pl", "fakes"), ("wee3", "Backward Gaming", "BWD", "ru", "slow"), ("wee4", "h3k", "h3k", "ru", "awp")],
-        handles: &["p1erogi", "b0rsch", "z4pek", "k4sza", "bl0kada", "tr4mvai", "s4lo", "v4renyky", "sm3tana", "g0pnik", "p4nelka", "k0mpot", "b4bushka", "m4rshrutka", "k1osk", "b4nya", "sl4vsquat", "p0dyezd", "s0lyanka", "kv4rtira"],
+        handles: &["Kuba", "Bartek", "Maciek", "Wojtek", "Sasha", "Dima", "Vova", "Kolya", "Zhenya", "Taras", "Bogdan", "Lyosha", "Grisha", "Roma", "Lev", "Tolik", "Fedya", "Yarik", "Igor", "Artem"],
     },
     Region {
         id: "as",
@@ -109,7 +109,7 @@ pub const REGIONS: &[Region] = &[
         bias: 1,
         open: &[("Phantom", "PTM", 56), ("Storm", "STM", 59), ("Red Dragon", "RD", 62), ("Ronin", "RNN", 65), ("Eclipse", "ECL", 68), ("Thunder", "THD", 71), ("Black Tiger", "BT", 77)],
         top: &[("wf5", "WeMade WOLF", "WOLF", "kr", "fakes"), ("was2", "Prototype_kr", "pkr", "kr", "slow"), ("was3", "wNw", "wNw", "cn", "rush"), ("was4", "Taloo", "TL", "cn", "awp")],
-        handles: &["b4ngseat", "r4myeon", "s0ju", "k1mbap", "t0kki", "g4lbi", "n0ri", "b0ba", "d1msum", "w0nton", "m4hjong", "ud0n", "t4mago", "s4kura", "k4raoke", "b3nto", "sh1nkansen", "p4chinko", "t0fu", "m0chi"],
+        handles: &["Jun", "Hyuk", "Jae", "Sung", "Hwan", "Wei", "Chen", "Feng", "Hao", "Kenji", "Ryo", "Kaito", "Daichi", "Sora", "Yuki", "Seojin", "Jian", "Haru", "Gen", "Minho"],
     },
     Region {
         id: "me",
@@ -119,7 +119,7 @@ pub const REGIONS: &[Region] = &[
         bias: -2,
         open: &[("Sahara Storm", "SS", 53), ("Saqr", "SQR", 57), ("Lions of Cairo", "LoC", 60), ("Anatolia", "ANT", 63), ("Desert Eagles", "DE", 66), ("Springbok Gaming", "SBG", 70), ("Jozi Kings", "JZK", 74)],
         top: &[("wme1", "Desperado Gaming", "DSP", "za", "rush"), ("wme2", "Dark Corridor", "DC", "tr", "fakes"), ("wme3", "Nile Delay", "ND", "eg", "slow"), ("wme4", "Braai Squad", "BRS", "za", "plain")],
-        handles: &["br4ai", "b1ltong", "r00ibos", "l0adshed", "j4cana", "b4klava", "k4hve", "s1mit", "l4hmacun", "k0shari", "f4lafel", "p4pyrus", "sh1sha", "h4bibi", "s4fari", "v3ld", "b0erie", "dj3mbe", "m1ntea", "c4iro"],
+        handles: &["Thabo", "Sipho", "Lindo", "Ruan", "Jaco", "Pieter", "Emre", "Burak", "Yusuf", "Ozan", "Cem", "Mert", "Omar", "Karim", "Tarek", "Ziad", "Hany", "Amr", "Bongani", "Lwazi"],
     },
     Region {
         id: "oc",
@@ -129,7 +129,7 @@ pub const REGIONS: &[Region] = &[
         bias: -1,
         open: &[("Outback", "OB", 54), ("Southern Lights", "SL", 57), ("Riptide", "RPT", 60), ("Kiwi Strike", "KS", 62), ("Bushfire", "BF", 65), ("Redback", "RB", 69), ("Taipan", "TPN", 73)],
         top: &[("woc1", "Drop Bears", "DB", "au", "rush"), ("woc2", "Kiwi Flick", "KF", "nz", "awp"), ("woc3", "Team Antibody", "AB", "au", "slow"), ("woc4", "Mindbreak", "MB", "au", "fakes")],
-        handles: &["th0ngs", "s4nga", "v3gemite", "t1nnie", "b4rbie", "d1nkum", "str4ya", "w4llaby", "k00kaburra", "s1lverfern", "j4ndal", "p4vlova", "l4mington", "g4lah", "r00", "s3rvo", "w0mbat", "t1mtam", "b0gan", "c4ssowary"],
+        handles: &["Bazza", "Davo", "Jacko", "Fergo", "Shane", "Kenzie", "Lachie", "Tama", "Wiremu", "Hemi", "Nikau", "Fozz", "Scotty", "Mitch", "Hamish", "Riley", "Rhys", "Coops", "Benno", "Tuck"],
     },
 ];
 
@@ -516,13 +516,34 @@ pub fn top_clans(c: &mut Career, region_id: &str) -> Vec<String> {
     for (id, name, tag, country, style) in r.top {
         if !c.others.iter().any(|o| o.id == *id) {
             let level = (72 + (roll(c, &format!("{id}/level")) % 13) as i32 + r.bias + super::curve::worlds_shift(c)).clamp(55, 92) as u32;
-            // (the World Finals clans of before keep their written handles)
-            let handles: Option<Vec<&str>> = id.strip_prefix("wf").and_then(|n| n.parse::<usize>().ok()).map(|n| super::worlds::HANDLES.iter().skip((n - 1) * 5).take(5).copied().collect());
+            // (2.0's parody clans: their parody handles, world.rs PROS; an old save's World Cyber Gathering
+            // clans of before keep their written handles)
+            let pros = if super::world::new_names(c) { super::world::pros(id) } else { None };
+            let handles: Option<Vec<&str>> = match pros {
+                Some(five) => Some(five.iter().map(|p| p.handle).collect()),
+                None if super::world::new_names(c) => None,
+                None => id.strip_prefix("wf").and_then(|n| n.parse::<usize>().ok()).map(|n| super::worlds::HANDLES.iter().skip((n - 1) * 5).take(5).copied().collect()),
+            };
             make_clan(c, id, name, tag, country, style, level, "world", region_id, handles.as_deref());
         }
         // (a World Finals clan made before regions: now its region's)
         if let Some(o) = c.others.iter_mut().find(|o| o.id == *id) {
             o.extra.insert("zone".into(), json!(region_id));
+            // (the AWPer's parody aims a little better; the in-game leader's calls: teamwork and utility)
+            for (j, pro) in pros.into_iter().flatten().enumerate() {
+                let pid = format!("{id}p{}", j + 1);
+                if let Some(p) = c.players.iter_mut().find(|p| p.id == pid) {
+                    let up = |v: u8, by: u8| v.saturating_add(by).min(94);
+                    if p.pos == "awp" {
+                        p.stats.aim = up(p.stats.aim, 3);
+                    }
+                    if pro.igl {
+                        p.stats.teamwork = up(p.stats.teamwork, 8);
+                        p.stats.utility = up(p.stats.utility, 5);
+                        p.stats.nerve = up(p.stats.nerve, 3);
+                    }
+                }
+            }
         }
         out.push(id.to_string());
     }

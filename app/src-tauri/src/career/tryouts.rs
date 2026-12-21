@@ -61,8 +61,8 @@ pub const REGIONS: &[&str] = &["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "
 
 /// Era handles for candidates (made up; the first eight not taken in this career are used)
 const HANDLES: &[&str] = &[
-    "ph33r", "Gr4v3", "c0balt", "m0usepad", "bunnyh0p", "eXo", "fr4gile", "dedl1ne", "T0pN0tch", "k3bab", "Ruckuz", "lazer", "wobbl3", "Sp4rkle", "j1tter", "MrCl3an",
-    "b4ndaid", "gl1tch", "Hu5h", "n00dle", "Spr1nkles", "ventm4n", "zzz", "T4ngo",
+    "Riggs", "Cobalt", "Pike", "Hopper", "Exo", "Frey", "Dov", "Mercer", "Kip", "Ruckus", "Lazer", "Wren", "Flint", "Jax", "Clyde", "Banks",
+    "Mace", "Hugo", "Nolan", "Knox", "Vin", "Zed", "Rudy", "Boyd",
 ];
 /// The positions the eight cover (the first five: one of each)
 const POSITIONS: &[&str] = &["entry", "awp", "support", "lurk", "anchor", "entry", "support", "lurk"];

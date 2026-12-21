@@ -7442,8 +7442,26 @@ name_parts(id, parts[][24], max)
 // The words a name is called by (lowercase `name`): its letter runs, less a clan tag ("x.tag.x bob",
 // ".:fox:. kit", "team8 | dime", "ivan @ esaints", "banana *vip*") and less everyday words when it has
 // another ("the real hiro" is hiro: "the" in a line isn't them; "flash" alone stays Flash)
-name_parts_of(const name[], parts[][24], max)
+name_parts_of(const raw[], parts[][24], max)
 {
+	// (leetspeak between letters read as the letter, as a player says the name: "kr0n" is "kron",
+	// "m0d3m" "modem"; digits at a word's ends stay digits: "ethan007" is "ethan")
+	new name[32]
+	copy(name, charsmax(name), raw)
+	for (new c = 1; name[c] && name[c + 1]; c++)
+	{
+		if (!isalpha(name[c - 1]) || !isalpha(name[c + 1]))
+			continue
+		switch (name[c])
+		{
+			case '0': name[c] = 'o'
+			case '1': name[c] = 'i'
+			case '3': name[c] = 'e'
+			case '4': name[c] = 'a'
+			case '5': name[c] = 's'
+			case '7': name[c] = 't'
+		}
+	}
 	new tok[8][32], nt, i
 	while (name[i] && nt < sizeof tok)
 	{
