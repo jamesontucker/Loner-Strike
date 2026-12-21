@@ -374,6 +374,9 @@ x4 (launches Chromium in the webkit project; old pw-wk path -> harness, pw-all f
 studio-keys-after-delete = predates 7c22acd3d, rerunning; studio-ux :170 + studio-v3 :227 REAL (Playwright WebKit on Windows drops
 application/x-studio-* drag types; Canvas keeps in-page drags as fallback, in verification). Also in verification: React Flow fitView race on
 the 400-node graph (studio-cap-perf 36/36), texture-drag fallback editor-batch :113.
+## r14 final holdtest 6/6 on brain-t (dust2 x2, aztec x2, inferno x2). snipe-120 c52673be6 MERGED -> a6688ab17 (BRAIN_CVARS snipe/_open/_edge/_offangle/
+_trap 0/_gap/_flinch 0, awp/_call/_peek 0/_nades/_lane 0/_trade 0 = brain-t defaults; mcp:: 92/0). callers-120 merge-tree vs snipe-120 clean (no name
+collisions). awp2 A/B on brain-u (awp2 on ec453f2d, 2f65d211...) from 12:19.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
