@@ -432,6 +432,12 @@ package*, CHANGELOG "## 2.0.0", semver dev-dep; tests compat::version_2_0_0_ever
 (BotProfile_Career.db holds only tonight's bots) - quota hygiene kept + tests. Real nights old/fixed gm_scrim PASS (NIGHT-lock). NEEDS-A-PERSON.md
 rewritten (164 boxes, 10 areas; old kept). Its "I18N 1 / ENGLISH 1": the gate's checks (i18n-check, -rust, -game-to-app, -studio-nodes, botlang-choices,
 us-english --check, i18n-keys-check) are all 0 on feat14 head -> asked which checker it used.
+## GATE HOLE FOUND (reviewfix): scripts/i18n-check.py --check was vacuous - main() treated every argument as a language filter, so "--check" checked
+no language and exited 0 (g13a's i18n step has been a false green for i18n-check since it was added). Real bug it hid: GMS_WC3_RACES_V / GMS_BR_DROP_V /
+GMS_BR_ZONE_START_V had fewer choices than English in all 44 languages (menu labels shifted by one). Fixed in reviewfix b516c00f2 (choices added in each
+language's number format, "Classic 4" English until translation, modeSettings.json regenerated; i18n-check treats -flags as flags). us-english-check
+ALLOW path matching fixed for Windows backslashes. I checked the other gate scripts' arg handling (i18n-rust, -game-to-app, -studio-nodes, botlang-choices,
+us-english, keys): they read --check properly.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
