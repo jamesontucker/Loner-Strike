@@ -1298,22 +1298,28 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
         }
         let (servers, server_errors) = crate::servers::remove_local_all();
         failed.extend(server_errors);
+        let mut maybe_yours = Vec::new();
         for install in crate::steam::find_installs() {
             for game in &install.games {
-                failed.extend(clear_game_leftovers(&install.hl.join(game)));
+                let (f, left) = clear_game_leftovers(&install.hl.join(game));
+                failed.extend(f);
+                maybe_yours.extend(left.into_iter().map(|rel| format!("{game}/{rel}")));
             }
         }
         // loner-strike:// as the AppImage registered it (Linux: its entry, icon, mimeapps line; U4)
         #[cfg(target_os = "linux")]
         crate::linuxdesktop::unregister();
+        // (said before the app's own folder goes: it holds what each game's removal found, AMXX_AT_REMOVAL)
+        let note = crate::setup::left_in_place_note(&maybe_yours);
         failed.extend(remove_own_dirs());
-        json!({"ok": true, "servers": servers, "failed": failed})
+        json!({"ok": true, "servers": servers, "failed": failed, "left_in_place": note})
     })
     .await
     .unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("appApi.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error part way. Some things may be left.").en()}));
     // with nothing left over the app quits by itself; otherwise the page lists what's left
     // and quits when the player has seen it (api_quit_after_remove)
-    let clean = r.get("failed").and_then(|f| f.as_array()).is_some_and(|f| f.is_empty());
+    // (with things left in place as maybe the player's, it waits too, so the list can be read)
+    let clean = r.get("failed").and_then(|f| f.as_array()).is_some_and(|f| f.is_empty()) && r.get("left_in_place").is_none_or(Value::is_null);
     if r.get("ok").is_some() && clean {
         quit_soon();
     }
@@ -1360,29 +1366,53 @@ async fn api_quit_after_remove(headers: HeaderMap) -> (StatusCode, Json<Value>) 
     (StatusCode::OK, Json(json!({"ok": true})))
 }
 
-/// What a removal leaves in a game folder on purpose (so setting up again keeps it):
-/// Loner-Strike's own data, and AMX Mod X's leftovers when AMX Mod X itself was ours and
-/// is gone. Never anything the player had before: their own AMX Mod X keeps its plugins
-/// and modules, so then only Loner-Strike's data folder goes.
-fn clear_game_leftovers(game_dir: &Path) -> Vec<String> {
+/// What a game's removal leaves in its folder on purpose (so setting up again keeps it): Loner-Strike's
+/// own data, and what AMX Mod X and the plugins wrote as they ran (stats, vaults, logs). Taken only
+/// as far as it's Loner-Strike's (the owner's rule, linuxfix2-120): its data folder always, and
+/// AMX Mod X's run-time files when the game's removal found AMX Mod X was put in fresh
+/// (record::amxx_at_removal, record::remove_runtime). Never anything the player had before, nor a
+/// plugin they added: what can't be told stays and is named (the second list, record::maybe_yours).
+/// Returns (what couldn't be deleted, what was left in place as maybe the player's).
+pub(crate) fn clear_game_leftovers(game_dir: &Path) -> (Vec<String>, Vec<String>) {
     let mut failed = Vec::new();
     let amxx = game_dir.join("addons/amxmodx");
     let ours = amxx.join("data/gamemodes");
-    let theirs = ["plugins", "modules", "dlls", "scripting"].iter().any(|d| amxx.join(d).is_dir());
-    let target = if theirs { ours } else { amxx.clone() };
-    if target.is_dir() {
-        if let Err(err) = std::fs::remove_dir_all(&target) {
-            failed.push(format!("{} ({err})", target.display()));
+    if ours.is_dir() {
+        if let Err(err) = std::fs::remove_dir_all(&ours) {
+            failed.push(format!("{} ({err})", ours.display()));
         }
     }
-    // an addons folder left empty goes too
+    // (a game Loner-Strike was never in, or whose removal didn't finish: nothing more to take)
+    let set_up = crate::setup::record::amxx_at_removal(game_dir);
+    let amxx_ours = set_up == Some(true);
+    if amxx_ours {
+        failed.extend(crate::setup::record::remove_runtime(game_dir, true));
+    }
+    let maybe = if set_up.is_some() || amxx.is_dir() { crate::setup::record::maybe_yours(game_dir, amxx_ours) } else { Vec::new() };
+    // folders left empty go (the player's own files keep theirs)
+    prune_empty_dirs(&amxx);
     let _ = std::fs::remove_dir(game_dir.join("addons"));
     // the one-shot file the app starts a game from (api_launch)
     match std::fs::remove_file(game_dir.join(START_CFG)) {
         Err(e) if e.kind() != std::io::ErrorKind::NotFound => failed.push(format!("{} ({e})", game_dir.join(START_CFG).display())),
         _ => {}
     }
-    failed
+    (failed, maybe)
+}
+
+/// Removes the empty folders under (and including) `dir`, never a file
+fn prune_empty_dirs(dir: &Path) -> bool {
+    let Ok(rd) = std::fs::read_dir(dir) else { return false };
+    let mut empty = true;
+    for e in rd.flatten() {
+        let p = e.path();
+        if p.is_dir() && !p.is_symlink() {
+            empty &= prune_empty_dirs(&p);
+        } else {
+            empty = false;
+        }
+    }
+    empty && std::fs::remove_dir(dir).is_ok()
 }
 
 /// The app window only: updating or restarting the app and switching its game.
@@ -1592,18 +1622,40 @@ mod start_tests {
     #[test]
     fn leftovers_only_go_when_amxx_was_ours() {
         let t = std::env::temp_dir().join(format!("ls-left-{}", std::process::id()));
-        // ours: AMX Mod X's binaries were removed, only runtime data is left
+        let put = |p: &Path| {
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, b"x").unwrap();
+        };
+        // ours (the game's removal found AMX Mod X put in fresh): its run-time files go, the empty folders too
         let a = t.join("a");
-        std::fs::create_dir_all(a.join("addons/amxmodx/data/gamemodes")).unwrap();
-        std::fs::create_dir_all(a.join("addons/amxmodx/logs")).unwrap();
-        assert!(clear_game_leftovers(&a).is_empty());
+        for f in ["addons/amxmodx/data/gamemodes/status.json", "addons/amxmodx/logs/L1.log", "addons/amxmodx/data/csstats.dat", "addons/amxmodx/data/vault/gm_people.vault"] {
+            put(&a.join(f));
+        }
+        crate::setup::record::note_amxx_at_removal(&a, true);
+        let (failed, left) = clear_game_leftovers(&a);
+        assert!(failed.is_empty() && left.is_empty(), "{failed:?} {left:?}");
         assert!(!a.join("addons").exists());
-        // theirs: their own AMX Mod X stays, only our data goes
+        // theirs: their own AMX Mod X and its data stay, only our data folder goes; our vaults are named
         let b = t.join("b");
-        std::fs::create_dir_all(b.join("addons/amxmodx/data/gamemodes")).unwrap();
-        std::fs::create_dir_all(b.join("addons/amxmodx/plugins")).unwrap();
-        assert!(clear_game_leftovers(&b).is_empty());
-        assert!(b.join("addons/amxmodx/plugins").is_dir() && !b.join("addons/amxmodx/data/gamemodes").exists());
+        for f in ["addons/amxmodx/data/gamemodes/status.json", "addons/amxmodx/plugins/theirs.amxx", "addons/amxmodx/data/csstats.dat", "addons/amxmodx/data/vault/gm_people.vault", "addons/amxmodx/data/vault/theirs.vault"] {
+            put(&b.join(f));
+        }
+        crate::setup::record::note_amxx_at_removal(&b, false);
+        let (failed, left) = clear_game_leftovers(&b);
+        assert!(failed.is_empty());
+        assert!(!b.join("addons/amxmodx/data/gamemodes").exists());
+        for f in ["addons/amxmodx/plugins/theirs.amxx", "addons/amxmodx/data/csstats.dat", "addons/amxmodx/data/vault/gm_people.vault", "addons/amxmodx/data/vault/theirs.vault"] {
+            assert!(b.join(f).is_file(), "{f} stays");
+        }
+        assert!(left.iter().any(|l| l == "addons/amxmodx/data/vault/gm_people.vault") && !left.iter().any(|l| l.contains("theirs")), "{left:?}");
+        // never noted (removed by an older app): can't be told, so it all stays and is named
+        let c = t.join("c");
+        for f in ["addons/amxmodx/logs/L1.log", "addons/amxmodx/data/csstats.dat"] {
+            put(&c.join(f));
+        }
+        let (_, left) = clear_game_leftovers(&c);
+        assert!(c.join("addons/amxmodx/data/csstats.dat").is_file() && c.join("addons/amxmodx/logs/L1.log").is_file());
+        assert_eq!(left, ["addons/amxmodx/data/csstats.dat"]);
         let _ = std::fs::remove_dir_all(&t);
     }
 }

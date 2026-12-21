@@ -643,6 +643,154 @@ fn uninstall_removes_leftovers() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
+/// linuxfix2-120 (the Ubuntu bench: Remove everything left csstats.dat, the gm_people, gm_botmemory and
+/// gm_trail vaults, AMX Mod X's logs, cmdaccess.ini and a Ham Sandwich copy kept aside). The owner's
+/// rule: only what Loner-Strike put in the game goes. Run as Remove everything runs it: each game's
+/// removal (which keeps stats and the plugins' data on purpose, as its question says), then
+/// app_api::clear_game_leftovers.
+/// - AMX Mod X put in fresh (the record's AMXX_BEFORE: its folder had nothing): the folder is
+///   Loner-Strike's, so what it and its plugins wrote as they ran goes with it; a plugin the player
+///   added since, and its source, stay.
+/// - AMX Mod X the player had: their plugin, config, data and vaults stay untouched, their module
+///   comes back, only what the record lists goes; Loner-Strike's own vaults there are left in
+///   place and named in the summary (maybe_yours), as is a Ham copy kept aside.
+/// On both games' modules (the Windows/CrossOver .dll and the Linux _i386.so).
+#[test]
+fn a_full_removal_takes_only_what_loner_strike_put_in() {
+    use crate::setup::record::{maybe_yours, Record, AMXX_MODULES, AMXX_RUNTIME};
+    let runtime = [
+        "addons/amxmodx/data/csstats.dat",
+        "addons/amxmodx/data/vault/gm_people.vault",
+        "addons/amxmodx/data/vault/gm_botmemory.vault",
+        "addons/amxmodx/data/vault/gm_trail.vault",
+        "addons/amxmodx/data/leaderboard/top.txt",
+        "addons/amxmodx/logs/L1221000.log",
+        "addons/amxmodx/configs/cmdaccess.ini",
+        "addons/amxmodx/modules/hamsandwich_amxx_i386.so.replaced-20261125",
+    ];
+    // the player's, from before setup (their own AMX Mod X) or added since (into ours)
+    let players = [
+        ("addons/amxmodx/plugins/my_plugin.amxx", "mine"),
+        ("addons/amxmodx/scripting/my_plugin.sma", "mine"),
+        ("addons/amxmodx/configs/my_plugin.cfg", "mine"),
+        ("addons/amxmodx/data/vault/my_plugin.vault", "mine"),
+        ("addons/amxmodx/data/csstats.dat", "their stats"),
+        ("config.cfg", "mine"),
+        ("maps/my_map.res", "my_map.wad\r\n"),
+    ];
+    for module in AMXX_MODULES {
+        for theirs_before in [false, true] {
+            let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "amxxrt-").unwrap();
+            let g = root.join("cstrike");
+            std::fs::create_dir_all(&g).unwrap();
+            let put = |rel: &str, text: &str| {
+                let p = g.join(rel);
+                std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+                std::fs::write(p, text).unwrap();
+            };
+            if theirs_before {
+                put(module, "their amxx");
+                put("addons/amxmodx/configs/plugins.ini", "my_plugin.amxx\r\n");
+                for (f, t) in players {
+                    put(f, t);
+                }
+            }
+            // setup: AMX Mod X's module and plugins.ini (each kept first when the player had one), a plugin of ours
+            let mut rec = Record::open(&g);
+            rec.begin("foundation");
+            let src = root.join("ours");
+            std::fs::write(&src, b"ours").unwrap();
+            rec.copy(&src, module).unwrap();
+            rec.copy(&src, "addons/amxmodx/configs/plugins.ini").unwrap();
+            rec.copy(&src, "addons/amxmodx/plugins/gm_extras.amxx").unwrap();
+            rec.done("foundation", serde_json::json!(1)).unwrap();
+            assert_eq!(Record::open(&g).amxx_ours(), !theirs_before, "{module}");
+            // the game runs: AMX Mod X and the plugins write
+            for f in runtime {
+                if !(theirs_before && f.ends_with("csstats.dat")) {
+                    put(f, "ran");
+                }
+            }
+            if !theirs_before {
+                // the player adds a plugin of their own to ours
+                put("addons/amxmodx/plugins/my_plugin.amxx", "mine");
+                put("addons/amxmodx/scripting/my_plugin.sma", "mine");
+                put("config.cfg", "mine");
+            }
+            // the game's removal (uninstall_game): decided from the record, then the record's files
+            let amxx_ours = Record::open(&g).amxx_ours();
+            crate::setup::record::note_amxx_at_removal(&g, amxx_ours);
+            Record::open(&g).uninstall(None).unwrap();
+            super::remove_leftovers(&g);
+            assert!(!g.join("addons/amxmodx/plugins/gm_extras.amxx").exists(), "a recorded file goes");
+            for f in runtime.iter().filter(|f| !(theirs_before && f.ends_with("csstats.dat"))) {
+                assert!(g.join(f).is_file(), "{f}: a game's Remove keeps stats and data, as its question says");
+            }
+            // then Remove everything's pass
+            let (failed, left) = crate::app_api::clear_game_leftovers(&g);
+            assert!(failed.is_empty(), "{failed:?}");
+            if theirs_before {
+                assert_eq!(std::fs::read_to_string(g.join(module)).unwrap(), "their amxx", "their module put back");
+                assert_eq!(std::fs::read_to_string(g.join("addons/amxmodx/configs/plugins.ini")).unwrap(), "my_plugin.amxx\r\n");
+                for (f, t) in players {
+                    assert_eq!(std::fs::read_to_string(g.join(f)).unwrap(), t, "{f} is the player's: untouched ({module})");
+                }
+                // run-time files that can't be told from theirs: left, and named
+                let named = left.clone();
+                assert_eq!(named, maybe_yours(&g, amxx_ours));
+                for f in runtime.iter().filter(|f| !f.ends_with("csstats.dat")) {
+                    assert!(g.join(f).is_file(), "{f} left in place");
+                }
+                for f in ["addons/amxmodx/data/vault/gm_people.vault", "addons/amxmodx/data/vault/gm_trail.vault", "addons/amxmodx/modules/hamsandwich_amxx_i386.so.replaced-20261125"] {
+                    assert!(named.iter().any(|n| n == f), "{f} named: {named:?}");
+                }
+                assert!(!named.iter().any(|n| n.contains("my_plugin")), "the player's own aren't even named: {named:?}");
+                assert!(super::left_in_place_note(&named).is_some_and(|t| t.starts_with("Left in place, may be yours: ")));
+            } else {
+                assert!(!g.join(module).exists());
+                for f in runtime {
+                    assert!(!g.join(f).exists(), "{f} goes with the AMX Mod X Loner-Strike put in ({module})");
+                }
+                for rel in AMXX_RUNTIME {
+                    assert!(!g.join(rel).exists(), "{rel}");
+                }
+                for f in ["addons/amxmodx/plugins/my_plugin.amxx", "addons/amxmodx/scripting/my_plugin.sma", "config.cfg"] {
+                    assert_eq!(std::fs::read_to_string(g.join(f)).unwrap(), "mine", "{f} the player added stays");
+                }
+                assert!(left.is_empty(), "nothing left to name: {left:?}");
+                assert_eq!(super::left_in_place_note(&left), None);
+            }
+            let _ = std::fs::remove_dir_all(&root);
+        }
+    }
+}
+
+/// A record from before AMXX_BEFORE: AMX Mod X counts as put in fresh only when no file the record
+/// lists under addons/amxmodx had one kept from before
+#[test]
+fn an_older_record_tells_a_fresh_amx_mod_x_by_its_backups() {
+    use crate::setup::record::{Record, AMXX_BEFORE};
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "amxxold-").unwrap();
+    let g = root.join("cstrike");
+    std::fs::create_dir_all(g.join("addons/amxmodx/configs")).unwrap();
+    let src = root.join("ours");
+    std::fs::write(&src, b"ours").unwrap();
+    let mut rec = Record::open(&g);
+    rec.begin("foundation");
+    rec.copy(&src, "addons/amxmodx/dlls/amxmodx_mm.dll").unwrap();
+    rec.done("foundation", serde_json::json!(1)).unwrap();
+    let mut old = Record::open(&g);
+    old.data.extra.remove(AMXX_BEFORE);
+    assert!(old.amxx_ours());
+    // a config of the player's that setup wrote over (kept first): their AMX Mod X folder
+    std::fs::write(g.join("addons/amxmodx/configs/users.ini"), "mine").unwrap();
+    old.begin("foundation");
+    old.copy(&src, "addons/amxmodx/configs/users.ini").unwrap();
+    old.done("foundation", serde_json::json!(1)).unwrap();
+    assert!(!old.amxx_ours());
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 #[test]
 fn funmaps_pick_maps_out_of_a_pack() {
     // a pack (as unpacked, nested archives and all) with two maps, of which setup takes one:

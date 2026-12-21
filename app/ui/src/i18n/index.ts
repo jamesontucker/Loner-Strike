@@ -407,6 +407,8 @@ export function stepText(step: { label: string; detail?: string | null }): strin
 /** After a removal: how many of the game's own files Steam's Verify integrity of game files will put back
  *  (ones Loner-Strike 1.1.0's nav pack wrote over without keeping a copy): a note of the setup job's */
 export const VERIFY_NOTE = "setup.verifyPutsBack";
+/** After a removal: what was left in place because it may be the player's (record.rs maybe_yours) */
+export const LEFT_IN_PLACE_NOTE = "setup.leftInPlaceMaybeYours";
 
 /** The items of a reply's list (serverList) that are one server message, by its key, translated
  *  ("setup.verifyPutsBack" among a setup job's notes). */

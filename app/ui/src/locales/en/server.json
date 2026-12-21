@@ -1690,6 +1690,7 @@
       "unpacking": "Unpacking {{what}}"
     },
     "gameIsntHalfLife": "That game isn't in this Half-Life folder.",
+    "leftInPlaceMaybeYours": "Left in place, may be yours: {{files}}{{more}}",
     "leftOutOfModeList": "Left out of the mode list until their plugins build: {{modes}}.",
     "noteForGame": "{{game}}: {{note}}",
     "pickGameRemoveLoner": "Pick a game to remove Loner-Strike from.",
