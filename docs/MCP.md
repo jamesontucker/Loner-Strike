@@ -182,7 +182,30 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
 `changelevel`, `restart`, `exec` and `sv_downloadurl` ask first. Never allowed: `;` chains,
 `rcon_password` and `rcon`.
 
-## New in 1.2.0
+## New in 2.0.0
+- **Practice** (Play > Practice): `practice_overview` (R: the kinds of drill (grenades, aim, targets, dm,
+  prefire, retake, execute, custom), every drill, the maps with lineups), `practice_lineups` (R: a map's
+  grenade lineups: where to stand, where to look, where it lands), `practice_drills` (R: every drill in full),
+  `practice_placed` (R: bot spots, spawns and bomb spots saved in the game with F3 > Build a drill here),
+  `practice_plans` (R: the plans an execute drill can run on a map), `practice_sessions` and
+  `practice_session` (R: results and mistakes); `practice_do` (C: act in the running drill: rethrow, next
+  lineup, noclip, more or fewer bots...); `practice_start`, `practice_drill_save` and `practice_offnight`
+  (A: a 10+ minute session counted as a Career off-night).
+- **Coach** (Play > Match reviews): `coach_reviews`, `coach_review` (R: a review, and with `round` why that
+  round was won or lost); `coach_set` (A: record and review the next Classic Quick play games; off by default).
+- **A Studio mode's settings** for the game or one of the person's servers: `mode_settings_get` (R: label,
+  help, group, type, range, start value and the current value); `mode_settings_set`, `mode_settings_reset` (A).
+- **Map editor**: Terrain (`editor_terrain_read` R; `editor_terrain_create`, `editor_terrain_sculpt`,
+  `editor_terrain_paint`, `editor_terrain_import` (a heightmap), `editor_terrain_settings` C); `editor_timings`
+  (R: seconds from each team's spawns to the bomb sites, hostages and mid, with no compile); the Quick bot test
+  (`editor_bot_test` A: compiles, bots play quick rounds; `editor_bot_test_status` R: with the heat map;
+  `editor_bot_test_cancel` C); `editor_export` (C: the open map as Hammer's .rmf or J.A.C.K.'s .jmf);
+  `editor_triangulate` (C: J.A.C.K.'s Triangulate for invalid solids); `editor_view`, `editor_background` (C:
+  view settings and a background picture in a flat view); `editor_portals`, `editor_animated` (R: the compiled
+  map's portals and the animated textures it uses).
+- **Brain switches** of the 2.0 brain's callers and plans: `bot_ls_caller_read` (how well a caller reads the
+  round), `bot_ls_chem` (team chemistry), `bot_ls_plan_rotate`, `bot_ls_plan_fallback`, `bot_ls_plan_cthold`,
+  `bot_ls_plan_ctposts`, `bot_ls_plan_trade`, `bot_ls_plan_pairs`.
 - **Map hints** (the Hints layer of the Nav fixer and Map editor, `maps/<map>.lsh`): `hints_read` (R),
   `hints_save` (A: the whole list; `[]` removes the file), `hints_import` (A: a SyPB, YaPB, E-Bot or PODBot
   waypoint file, base64, into hints; nothing is saved until `hints_save`). A `base` hint is a Base spot
@@ -216,14 +239,14 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
   `/api/servers/:id/chatty` (read), POST (asks); GET `/api/voice/prefs` (read), POST (asks; the page's own
   `app_lang` is the person's); `/api/voice/install` and `/uninstall` ask with their own words. Play voice:
   GET `/api/playvoice` and `/mics` read; turning it on is the person's (above).
-- **Bot voices** (2.0): GET `/api/botvoice` (read: the voice pack, live lines, where they run and how fast),
+- **Bot voices**: GET `/api/botvoice` (read: the voice pack, live lines, where they run and how fast),
   `/api/botvoice/voices` (the voices a card can carry) and `/api/botvoice/preview/:id` (a voice's sample, audio/ogg);
   POST `/set {on, live, device: auto|cpu}` is a plain change unless it turns live lines on without the
   voice model (asks: a 2.3 GB download); `/download {what: pack|model}` and `/remove` ask. Switching live
   lines on is a test first: too slow, they stay off and `live.state` says `slow` with the measured time.
   Once on, they never turn off by themselves: `live.state` `paused` (with `pausedMs`, the game's frame
   time) while a game is busy.
-- **Bot voices on a Linux server** (2.0): GET `/api/servers/:id/botvoice` (read: the pack, live lines'
+- **Bot voices on a Linux server**: GET `/api/servers/:id/botvoice` (read: the pack, live lines'
   `state` (off, testing, ready, stopped, paused, paused-update, slow, frames, failed), the last test's
   `ms`, frame times and where it ran, and a running setup's step); POST `{pack, live, device: auto|cpu}`
   is a plain change, except `live: true`, which asks with the model's size: it downloads the voice model
@@ -238,7 +261,7 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
   check change); `compile/install` (asks), `compile/logs` (read), `compile/logs/open` (asks),
   `compile/playtest-log` (change).
 
-## Tools (207)
+## Tools (258)
 R = read (works with changes off). C = needs Allow changes (edits to the open map or draft are undoable).
 A = needs Allow changes and may ask the person.
 
@@ -263,13 +286,18 @@ A = needs Allow changes and may ask the person.
 | Content Browser and prefabs | `content_list` (models, sprites, sounds with sources), `content_credits` (who made it, may it be shared), `editor_assets` (files the map names: found or missing), `prefabs_list` (R); `editor_place_asset`, `editor_place_prefab`, `prefab_save` (C; A when replacing); `editor_copy_assets` (A into the game). Recording permission or typing a credit is the person's alone |
 | Gameplay panel | `components_library`, `components_pack`, `editor_kits` (R); `components_load_pack`, `editor_place_marker`, `editor_made_for` (C); `components_save_pack` (A) |
 | Compile and playtest | `compile_status`, `compile_progress` (R: steps, problems in plain words with brush/entity ids, the leak line) ; `compile_start` (fast, normal, final, or `profile`), `compile_cancel` (C; A with install); `compile_setup`, `playtest` (A) |
-| Map editor: Hammer / J.A.C.K. parity (2.0) | `editor_decals` (decals.wad), `editor_skies` (sky boxes with their sides), `editor_texlights` (the map's texture lights), `compile_profiles` (built-in and saved profiles, every SDHLT switch per stage with ranges), `compile_check_switches` (R); `editor_place_decal`, `editor_path` (path_corner/path_track: add next, insert, reverse), `editor_set_texlights`, `compile_profile_save` (C); `compile_profile_delete` (A). `editor_textures` `used: true` lists only the map's textures; set the sky with `editor_world` `{set: {skyname}}`; func_detail and the compiler's other entities come with the FGD (`editor_tie`, `editor_add_entity`) |
+| Map editor: Hammer / J.A.C.K. parity | `editor_decals` (decals.wad), `editor_skies` (sky boxes with their sides), `editor_texlights` (the map's texture lights), `compile_profiles` (built-in and saved profiles, every SDHLT switch per stage with ranges), `compile_check_switches` (R); `editor_place_decal`, `editor_path` (path_corner/path_track: add next, insert, reverse), `editor_set_texlights`, `compile_profile_save` (C); `compile_profile_delete` (A). `editor_textures` `used: true` lists only the map's textures; set the sky with `editor_world` `{set: {skyname}}`; func_detail and the compiler's other entities come with the FGD (`editor_tie`, `editor_add_entity`) |
+| Map editor: terrain, timings and the Quick bot test | `editor_terrain_read`, `editor_timings`, `editor_bot_test_status` (with the heat map) (R); `editor_terrain_create`, `editor_terrain_sculpt`, `editor_terrain_paint`, `editor_terrain_import`, `editor_terrain_settings`, `editor_bot_test_cancel` (C); `editor_bot_test` (A: compiles the map and runs a hidden server with bots for 2 to 10 minutes) |
+| Map editor: extras | `editor_portals`, `editor_animated` (R); `editor_export` (.rmf or .jmf), `editor_triangulate`, `editor_view`, `editor_background` (C) |
 | Nav fixer | `nav_open`, `nav_problems`, `nav_reach` (R); `nav_add_area`, `nav_link`, `nav_unlink`, `nav_edit`, `nav_undo`, `nav_redo` (C); `nav_save` (A) |
 | Callouts | `callouts_read`, `callouts_suggest` (R); `callouts_save` (A) |
 | Replay | `replay_list`, `replay_summary`, `replay_trace` (a bot's trace in a time window; `every` gives its path) (R) |
 | Servers and play | `servers_list`, `server_status`, `server_crashes` (R: crashes newest first with the fault, stack and last lines, the 24-hour count, known-bad module warnings such as the official Ham Sandwich; Discord crash alerts are turned on in the app, and through `app_call` they ask); `server_start`, `server_set_bots` (C); `server_stop`, `server_change_map` (A). Everything else (making and configuring servers, rotation, HLTV, admins, the web panel's controls, launching the game) goes through `app_call` |
 | **Console and logs** | `console_send` (allowlist above), `console_log` (console / amxx / errors; `contains`, `prefixes`, `errors`; `cursor` to follow) |
 | **Bot brain** | `brain_settings`, `brain_trace_read`, `mode_status`, `creatures_list` (R); `brain_set` (typed switches: `bot_ls_trace`, `bot_ls_surf` 0/1/2/3, `bot_ls_surf_build`, `bot_ls_fight`, `bot_ls_hints`, rides, vehicles, Zombie Escape...), `brain_trace` (on/off plus `ls_mark` notes) (C) |
+| Practice | `practice_overview`, `practice_lineups`, `practice_drills`, `practice_placed`, `practice_plans`, `practice_sessions`, `practice_session` (R); `practice_do` (C); `practice_start`, `practice_drill_save`, `practice_offnight` (A) |
+| Coach (match reviews) | `coach_reviews`, `coach_review` (R); `coach_set` (A) |
+| Studio mode settings | `mode_settings_get` (R); `mode_settings_set`, `mode_settings_reset` (A) |
 | Recorder | `recording_status` (R), `recording_set` (C: pause or resume gm_simrec where it's loaded) |
 | Game Mode Studio: graphs | `studio_status`, `studio_nodes` (the catalog the All Actions palette shows), `studio_node_help` (F1: what a node does, its pins and settings), `studio_graphs`, `studio_graph_read`, `studio_validate` (the quick check), `studio_code` (paged: the plugin made from a graph) (R); `studio_graph_save`, `studio_graph_delete`, `studio_uninstall` (A) |
 | Game Mode Studio: editing | `studio_draft` (R: every node with its pins resolved, wires, variables, Functions, Macros, structs, enums, comments, markers, problems); `studio_draft_open` (saved, new or a template), `studio_edit` (add/remove nodes and wires, pin values, breakpoints, variables, Functions, Macros, structs, enums, comments, map markers, mode settings, snippets, event graph tabs, custom events, Timelines; all or nothing, one undo step), `studio_draft_undo`, `studio_draft_redo` (C); `studio_draft_save` (A) |
