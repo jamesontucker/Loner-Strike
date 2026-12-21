@@ -80,28 +80,35 @@ for n, a in qc['ages'].items():
     agg[k]['baked'] += a['bake']; agg[k]['kept'] += bool(a['bake'] and not a['dropped'])
 for k in sorted(agg):
     print(' ', k, dict(agg[k]))
-# the listening set
+# the listening set (the owner's review: do the kids and the very old sound their age?): every kept kid and very old
+# voice, its preview (the calm bake line it was made from, ~6 s) and 3 of its made-ahead lines (passing takes, short
+# and longer ones), as listen\<lang>\<kid|old>\<voice>_<sex><age>__*.ogg; plus 2 lines of the 2d casts a language
+# for comparison (listen\<lang>\cast). LIST.tsv: file, voice, sex, age, kind, what it says, what Whisper heard.
 L = W + '/listen'
 if os.path.isdir(L):
     shutil.rmtree(L)
 rnd = random.Random(20)
-lst = []
-for k in qc['by']:
-    lang, g = k.split('/')
-    xs = [x for x in new if x['lang'] == lang and x['group'] == g and x['ok']]
-    for x in rnd.sample(xs, min(3 if g == 'cast' else 6, len(xs))):
-        d = f'{L}/{lang}/{g}'; os.makedirs(d, exist_ok=True)
-        src = f"{W}/out/{'res_nat' if x['res'] == 'new' else 'res_ages_en'}/{x['file']}"
-        if os.path.exists(src):
-            dst = f"{d}/{x['voice']}__{x['line']}.ogg"; shutil.copy(src, dst)
-            age = AGE.get(x['voice'], {}).get('age', '')
-            lst.append(f"{lang}/{g}/{os.path.basename(dst)}\tage {age}\tline: {x['text']}\theard: {x['heard']}")
-for n, a in qc['ages'].items():
+lst = ['file\tvoice\tsex\tage\tkind\tdescription / line\twhisper heard']
+import soundfile as sf
+def take_src(x):
+    return f"{W}/out/{'res_nat' if x['res'] == 'new' else 'res_ages_en'}/{x['file']}"
+for n, a in sorted(qc['ages'].items()):
     s = DA.get(n) or {}
-    if s.get('bake') and not a['dropped']:
-        d = f"{L}/{a['lang']}/{a['group']}/preview"; os.makedirs(d, exist_ok=True); shutil.copy(s['bake'], f'{d}/{n}_age{a["age"]}.wav')
-        lst.append(f"{a['lang']}/{a['group']}/preview/{n}_age{a['age']}.wav\tage {a['age']} {a['sex']} {a.get('kind')}\tbake (calm line), ref pitch {a['ref_hz']} Hz")
-if lst:
-    os.makedirs(L, exist_ok=True)
-    open(L + '/LIST.txt', 'w', encoding='utf-8').write('\n'.join(lst) + '\n')
-print('QC DONE', len(lst), 'files in the listening set')
+    if not s.get('bake') or a['dropped']:
+        continue
+    d = f"{L}/{a['lang']}/{a['group']}"; os.makedirs(d, exist_ok=True); tag = f"{n}_{a['sex']}{a['age']}"
+    au, sr = sf.read(s['bake']); sf.write(f'{d}/{tag}__0_preview.ogg', au[:int(sr * 6)], sr, format='OGG', subtype='VORBIS')
+    lst.append(f"{a['lang']}/{a['group']}/{tag}__0_preview.ogg\t{n}\t{a['sex']}\t{a['age']}\t{a.get('kind')}\t{AGE[n]['en']}\t(bake line)")
+    xs = sorted((x for x in new if x['voice'] == n and x['ok'] and os.path.exists(take_src(x))), key=lambda x: len(x['text']))
+    pick = ([xs[0], xs[len(xs) // 2], xs[-1]] if len(xs) >= 3 else xs)
+    for k, x in enumerate(pick, 1):
+        dst = f"{d}/{tag}__{k}_{x['line']}.ogg"; shutil.copy(take_src(x), dst)
+        lst.append(f"{a['lang']}/{a['group']}/{os.path.basename(dst)}\t{n}\t{a['sex']}\t{a['age']}\t{a.get('kind')}\t{x['text']}\t{x['heard']}")
+for lang in sorted({x['lang'] for x in new}):
+    xs = [x for x in new if x['lang'] == lang and x['group'] == 'cast' and x['ok'] and os.path.exists(take_src(x))]
+    for x in rnd.sample(xs, min(2, len(xs))):
+        d = f'{L}/{lang}/cast'; os.makedirs(d, exist_ok=True); dst = f"{d}/{x['voice']}__{x['line']}.ogg"; shutil.copy(take_src(x), dst)
+        lst.append(f"{lang}/cast/{os.path.basename(dst)}\t{x['voice']}\t\t\tadult (pack 2d cast)\t{x['text']}\t{x['heard']}")
+os.makedirs(L, exist_ok=True)
+open(L + '/LIST.tsv', 'w', encoding='utf-8').write('\n'.join(lst) + '\n')
+print('QC DONE', len(lst) - 1, 'files in the listening set')
