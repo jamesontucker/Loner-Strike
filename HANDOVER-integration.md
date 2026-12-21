@@ -288,6 +288,8 @@ pwshard children: Playwright, browsers, node/Vite, tools-dev; 59 of 68). Asked v
 its deciding same-session A/Bs now (awp_india still-target, zp5 x6, dustwood 600 s pair 2, Practice r13c vs r on one copy). RESUME the shards when
 it reports done (expect a few timeout reds on the tests in flight at the pause: rerun those). The 500-1000 u still-target gap must be explained
 before r14 is final (coordinator).
+## voiceremake (09:2x): design.py + chain pinned to 2 cores (affinity 0xC000) for the brain A/Bs, GPU continues; restore when integration says.
+Pack 2e not built: 139/160 kid/old voices have passing references; gated pack + upload + hash ETA ~15:00-16:00 (cap may slow it a little).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
