@@ -315,6 +315,11 @@ ls-120r15ct f1107768 (brain-ct1 af43ed63...), A/B ~12:20; fin4 is r15 unless ct1
 ## tactics5 fin3 screen (239/240 r per arm, T win plain vs book): mirage CT t5md 55.2 vs 58.8 (book 3.5 worse, inside the bar, one wave = screen only);
 contra CT t5ca 50.6 vs 70.3 (book 19.7 worse: bomb down 73-81% vs 47-56%). Branch 6b65d035b unchanged (only train T proven). On the final brain:
 train T rerun + mirage CT proof on t5md (480 r/side) + contra CT if ct1 changes it. Nothing of tactics5 running now.
+## fullsuite-120 candidate b9814dc8f (32 commits on 612f52a0b; verification run going, FINAL hash to follow). New real fixes: e864d9379 595 idle
+Content Browser spinners (WebKit idle editor 14 -> 61 fps), 7c22acd3d empty Studio canvas press takes the keys (Ctrl+A/Z/V), 15a8f7f3e node list
+cursor follows real mouse only (WebKit Enter opened a folder), d27e219fd Creature Studio Try-it box 2 px overflow at 1024. Default config ignores
+deck/site-*/walk-*/local-key + 4 fixture specs -> tests/fixtures.config.ts (LS_DEV_BIN = the shard's ls_dev.exe). pwshard.ps1 now runs fixtures.config
+after shard 1 of each kind (old: pwshard-before-fixtures.ps1). WebKit on Windows reports a Mac UA and no media requests (specs say so).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
