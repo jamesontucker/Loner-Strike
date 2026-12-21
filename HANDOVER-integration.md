@@ -140,6 +140,9 @@ r23-wkre.log): (1) botchat "Lines in" stays en: REAL (dirty for a render after S
 answer's status); rerun 3/3 pass = timing. (2) career-ia F-27 crest "access control" (blob URL in reruns, 3/3): writes are atomic + re-sent;
 WebKit crest sync + pageerror cause -> careernames a7156be2c9b50824d. (3) play-hub x2 "Importing a module script failed" (2/2, rerun 1/6):
 test-only (embedded assets; lazyPage reload-once) -> test waits networkidle before reload 1f1ebdedc; verify x10 on the final pin.
+## NIGHT-lock (2026-12-21 01:00, in RULES.txt): every real night takes atomic mkdir F:\ls-buildslots\NIGHT-lock (owner.txt), removed after the
+night + HKCU restore. After COOPCOACH: reviewfix a34156d005b4a237b (2 PL-11 nights) first, then careerroles a21fca542ae40a616 (3 nights).
+The FINAL PIN's person16/personh/personcc must take NIGHT-lock too (wrap them). r64 person16: NIGHTS/COOP/COACH/BENCH/INFERNO all 0.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
