@@ -893,6 +893,18 @@ const REMOTE_MODE_SETTINGS: &str = "Couldn't reach the server's machine to read 
 /// The one-shot start file in the game folder (see api_launch); gamemodes.sma empties it.
 const START_CFG: &str = "loner_start.cfg";
 
+/// The welcome window's file while the game runs (gm_pubserver's no_motd.txt: one that isn't there,
+/// so no window; the plugin's own welcome screen takes its place)
+const NO_MOTD: &str = "addons/amxmodx/data/gamemodes/no_motd.txt";
+
+/// How the start file starts the server, after its bot roster. The motdfile goes first: the game
+/// you play in is the server's first player, put in before gm_pubserver swaps Valve's motd.txt
+/// out (plugin_cfg), so it opened Valve's page on every first join, and HL25 drew it as an empty
+/// white "Half-Life" window (r64 Windows bench). Steam's own motd.txt is never touched.
+fn server_start_lines(map: &str) -> [String; 3] {
+    [format!("motdfile \"{NO_MOTD}\""), "maxplayers 32".into(), format!("map {map}")]
+}
+
 /// The one-shot start file in the game, noted in its record (a full uninstall takes it out:
 /// setup/record.rs OWNED)
 pub(crate) fn write_start_cfg(game_dir: &std::path::Path, text: &str) -> std::io::Result<()> {
@@ -1229,8 +1241,7 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         } else if let Some(f) = style {
             start.push(format!("bot_profile_db \"{f}\""));
         }
-        start.push("maxplayers 32".into());
-        start.push(format!("map {m}"));
+        start.extend(server_start_lines(&m));
         // no radar for it yet: made in the background while the game starts, there from its next load
         crate::tools::autoradar::want_in(&g, &m);
     }
@@ -1616,5 +1627,27 @@ mod update_check_tests {
     fn b11_an_answered_update_check_counts_as_checked() {
         assert!(matches!(update_answer(Ok(None)), Some(None)));
         assert!(UPDATE_CHECKED.load(std::sync::atomic::Ordering::Relaxed));
+    }
+}
+
+#[cfg(test)]
+mod motd_tests {
+    use super::*;
+
+    /// r64 Windows bench: Quick play opened an empty white "Half-Life" window on the first join
+    /// (Valve's motd.txt, sent before gm_pubserver swapped it out). The start file now names
+    /// gm_pubserver's own file (one that isn't there) before the map starts, so the first join
+    /// gets no window either; and Steam's motd.txt is never what the game shows us.
+    #[test]
+    fn the_first_join_never_opens_valves_motd() {
+        let lines = server_start_lines("de_dust2");
+        let motd = lines.iter().position(|l| l.starts_with("motdfile ")).expect("a motdfile line");
+        let map = lines.iter().position(|l| l == "map de_dust2").expect("the map line");
+        assert!(motd < map, "{lines:?}");
+        assert_eq!(lines[motd], format!("motdfile \"{NO_MOTD}\""));
+        // (the same file gm_pubserver uses for every later map, and that nothing ever writes)
+        let plugin = include_str!("../../../plugins/scripting/gm_pubserver.sma");
+        assert!(plugin.contains(&format!("set_cvar_string(\"motdfile\", \"{NO_MOTD}\")")));
+        assert!(!NO_MOTD.contains("..") && !NO_MOTD.contains(':') && !NO_MOTD.eq_ignore_ascii_case("motd.txt"));
     }
 }
