@@ -68,3 +68,27 @@ test("edits patch the document; outside changes arrive by themselves; idle means
   expect(urls.slice(at).filter((u) => !waiting(u)), urls.slice(at).join("\n")).toEqual([]);
   expect(urls.slice(at).length, urls.slice(at).join("\n")).toBeLessThanOrEqual(2);
 });
+
+test("a cut long poll comes back by itself and nothing made while it was down is lost", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await open(page);
+  const usedStore = await page.evaluate(() => !!(window as unknown as { __lsEditor?: unknown }).__lsEditor);
+  test.skip(!usedStore, "the page's store isn't exposed in this build");
+  const rev = () => page.evaluate(() => (window as unknown as { __lsEditor: { getState: () => { doc: { revision: number } } } }).__lsEditor.getState().doc.revision);
+  const n = Number((await things(page).innerText()).match(/(\d+) things/)![1]);
+  // the next wait is cut (as a dropped connection or the app's server going away does)
+  let cut = 0;
+  await page.route("**/api/tools/editor/state?wait=**", (r) => (cut++ === 0 ? r.abort("connectionreset") : r.continue()));
+  // a change from outside answers the wait already out; the page asks again, and that one is cut
+  await api(page, "/api/tools/editor/cmd", { op: "add_entity", classname: "light", origin: [0, 0, 64] });
+  await expect(things(page)).toContainText(`${n + 1} things`, { timeout: 4000 });
+  await expect.poll(() => cut, { timeout: 4000 }).toBeGreaterThan(0);
+  // two more while it's down: both arrive once it asks again (3 s later), none lost
+  await api(page, "/api/tools/editor/cmd", { op: "add_entity", classname: "light", origin: [64, 0, 64] });
+  await api(page, "/api/tools/editor/cmd", { op: "add_entity", classname: "light", origin: [128, 0, 64] });
+  await expect(things(page)).toContainText(`${n + 3} things`, { timeout: 8000 });
+  expect(await rev()).toBe((await api(page, "/api/tools/editor/state")).revision);
+  expect(cut).toBeGreaterThan(1);
+  expect(errors, errors.join("\n")).toEqual([]);
+});

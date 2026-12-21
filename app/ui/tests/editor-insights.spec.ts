@@ -46,8 +46,43 @@ async function open(page: Page) {
   await page.locator(".ed-pane").first().waitFor();
 }
 
+/** the long polls, and the test's own look at the revision */
+const quiet = (u: string) => u.startsWith("/api/tools/editor/state?wait=") || u.startsWith("/api/tools/editor/selection?after=") || u === "/api/tools/editor/state";
+
+/** Reloads once the page has caught up with the map: nothing in flight but the two long polls
+ *  (`state?wait=` at the map's own revision, `selection?after=`), which nothing will answer now, and
+ *  no other ask for 1.5 s (the checks run 1.2 s after a change). WebKit reports a request answered
+ *  while the page reloads as a page error ("Fetch API cannot load ... due to access control checks"),
+ *  even one the page catches (editorApi.ts waitState does); one cut off still waiting reports nothing. */
+async function reloadSettled(page: Page, flying: Set<string>, lastAsk: { at: number }) {
+  await expect
+    .poll(async () => {
+      const rev = (await api(page, "/api/tools/editor/state")).revision;
+      const left = [...flying].filter((u) => !quiet(u));
+      const polling = [...flying].some((u) => u.startsWith(`/api/tools/editor/state?wait=${rev}&`));
+      return !left.length && polling && Date.now() - lastAsk.at > 1500 ? "settled" : `rev ${rev}, in flight: ${[...flying].join(" ")}`;
+    }, { timeout: 20000, intervals: [250] })
+    .toBe("settled");
+  await page.reload();
+}
+
 /** The L map (as tools/editor/insights.rs's tests build it), named de_insight_test. */
 async function build(page: Page) {
+  // (what the page has asked for and not had back yet, for the reload at the end)
+  const flying = new Set<string>(), lastAsk = { at: Date.now() };
+  const path = (u: string) => {
+    const x = new URL(u);
+    return x.pathname + x.search;
+  };
+  const asked = (r: { url: () => string }) => {
+    const u = path(r.url());
+    if (!quiet(u)) lastAsk.at = Date.now();
+    flying.add(u);
+  };
+  const back = (r: { url: () => string }) => void flying.delete(path(r.url()));
+  page.on("request", asked);
+  page.on("requestfinished", back);
+  page.on("requestfailed", back);
   await api(page, "/api/tools/editor/new", {});
   const doc = await api(page, "/api/tools/editor/doc");
   if (doc.brushes?.length || doc.entities?.length) await cmd(page, { op: "delete", brushes: doc.brushes.map((b: { id: number }) => b.id), entities: doc.entities.map((e: { id: number }) => e.id) });
@@ -68,9 +103,12 @@ async function build(page: Page) {
   await cmd(page, { op: "tie", brushes: b.created.brushes, classname: "func_bomb_target" });
   await cmd(page, { op: "add_entity", classname: "light", origin: [1500, 128, 200] });
   await api(page, "/api/tools/editor/settings", { mapName: "de_insight_test" });
-  await page.reload();
-  const back = page.getByRole("button", { name: /^Back to/ });
-  if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
+  await reloadSettled(page, flying, lastAsk);
+  page.off("request", asked);
+  page.off("requestfinished", back);
+  page.off("requestfailed", back);
+  const again = page.getByRole("button", { name: /^Back to/ });
+  if (await again.waitFor({ timeout: 5000 }).then(() => true, () => false)) await again.click();
   await page.locator(".ed-pane").first().waitFor();
 }
 
