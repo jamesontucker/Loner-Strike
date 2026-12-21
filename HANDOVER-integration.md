@@ -261,6 +261,10 @@ in line. Pending: 3 more zp5 pairs, dustwood 600 s x2, Practice, r13c-vs-r pair 
 ## FULL-SUITE triage agent spawned by the coordinator (branch fullsuite-120, S:\ls-agents\fullsuite, own ports) with the interim list (A config
 skips: deck/site-*/walk-flows/local-key; B studio-3d fixed; C ~25 specs + editor-content :41/:83 WebKit). Updated lists go to the COORDINATOR
 (it forwards); the agent may send hashes directly.
+## FULL-SUITE FIX (08:21): pwfull.ps1 gave both WebKit shards K 10 ("10 + $i" in a PS array literal) -> one tools-dev/Vite/game copy shared,
+2nd shard's servers failed to bind (found by triage agent ac2091000f3013ba7). Fixed "(10 + $i)", both WebKit shards stopped by PID, outputs kept as
+pw-wkall{1,2}of2base-sharedK10.*, relaunched 08:21 on 8521/5521 + 8522/5522 (binary 692E6F3FA623 = 2649778f1's test build). Interim WebKit-only
+reds VOID. Chromium shards (K 1-3) fine.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
