@@ -23,7 +23,8 @@ test("a report shows the map with layers, rounds and fights", async ({ page, req
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`/tools-dev.html?open=health:report:${id}`);
-  await expect(page.getByRole("heading", { name: "The map", exact: true })).toBeVisible();
+  // (a run that didn't finish marks each part Partial: 44d0fd76f)
+  await expect(page.getByRole("heading", { name: /^The map( Partial)?$/ })).toBeVisible();
   const svg = page.locator(".sim-map-svg");
   await expect(svg).toBeVisible({ timeout: 30_000 });
   await expect(svg.locator("image")).toHaveCount(1, { timeout: 30_000 });
