@@ -340,6 +340,9 @@ testing. Bench: ~/.profile cargo line guarded (GNOME never started before), QXL 
 (latest ec453f2d -> 1c96a7e0...).
 ## Full-suite CHROMIUM PASS COMPLETE (11:22): shard1 1210/35/33 skip, shard2 1242/58/42 skip/17 dnr, shard3 1023/59/67 skip; all reds classified
 (stray / own-config / triage list); new from shard 1: extras.spec :171 (own extras.config, in no gate) -> triage. WebKit shards (rerun from 08:21) running.
+## triage update: extras :171 = suspend artifact (screenshot timeout while suspended; 42/42 x2 at large/small/WebKit; stays under the default config).
+editor-content :41/:83 WebKit: Playwright WebKit (Windows) drops the app's own drag MIME types -> the view also accepts drags known to come from the page
+(422aba114; editor-content + editor-kits 48/48 x2). studio-overflow fafcb25f4 (4/4). studio-cap-perf 400 WebKit timed out once under load -> rerun.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
