@@ -227,6 +227,16 @@ export function Palette({
     return out;
   }, [list, favs, recent, opened, searching, at.only]);
   const box = useRef<HTMLDivElement>(null);
+  // the mouse takes the cursor only when it really moves: WebKit sends a row that comes in under a
+  // still mouse (the list changing as you type) a mouseenter too, and the folder that slid under it
+  // took the cursor from the best match, so Enter opened the folder instead of placing the node
+  const lastXY = useRef<{ x: number; y: number } | null>(null);
+  const hover = (n: number) => (e: { clientX: number; clientY: number }) => {
+    const was = lastXY.current;
+    lastXY.current = { x: e.clientX, y: e.clientY };
+    if (was && was.x === e.clientX && was.y === e.clientY) return;
+    if (was) setCur(n);
+  };
   // searching: the cursor on the best match (Enter places it), not its folder
   const cur = curSet ?? (searching ? Math.max(0, rows.findIndex((r) => r.kind === "item")) : 0);
   useEffect(() => {
@@ -306,13 +316,13 @@ export function Palette({
               data-row={n}
               className={`st-palette-folder${n === cur ? " cur" : ""}`}
               style={{ paddingLeft: 8 + r.depth * 14 }}
-              onMouseEnter={() => setCur(n)}
+              onMouseEnter={hover(n)} onMouseMove={hover(n)}
               onClick={() => toggle(r.id)}
             >
               <span className="st-palette-caret">{r.open ? "▾" : "▸"}</span> {r.label} <span className="st-palette-count">{r.count}</span>
             </button>
           ) : (
-            <div key={`${r.folder}|${itemKey(r.it)}`} className={`st-palette-row${n === cur ? " cur" : ""}`} role="treeitem" style={{ paddingLeft: 8 + r.depth * 14 }} onMouseEnter={() => setCur(n)}>
+            <div key={`${r.folder}|${itemKey(r.it)}`} className={`st-palette-row${n === cur ? " cur" : ""}`} role="treeitem" style={{ paddingLeft: 8 + r.depth * 14 }} onMouseEnter={hover(n)} onMouseMove={hover(n)}>
               <button type="button" data-row={n} className="st-palette-item" onClick={() => pick(r.it)} title={r.it.help}>
                 <span className="st-palette-title">{r.it.title}</span>
                 <span className="st-palette-help">{r.it.help}</span>
