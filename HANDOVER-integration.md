@@ -361,6 +361,11 @@ BRAIN (final != brain-r: r14 ZE head + r15).
 then pager-style _NET_ACTIVE_WINDOW via x11-dl once mapped; Linux-only deps gtk/gdkx11 0.18, x11-dl 2.21 (already in the tree via tauri/tao);
 non-Linux stub. Proof (deb, LTO off): GNOME X11 3/3 F9 focused + Esc returns; GNOME Wayland (XWayland) 3/3. Linux r14 ec453f2d .so 1c96a7e0...
 smoke + 4 crafted navs alive. Linux agent done with NERV; Ubuntu left up (paused jurassic agent); winfix's final-pin pass needs the Windows switch later.
+## r14 FINAL = ls-120r14 ec453f2d, brain-t: Windows sha256 50407434ffe3e7e47bc013c97d7fc9d6920bf7ce8ad6e1ed77d518dfb02cb874; Linux clean cs.so
+1c96a7e0dfea0c96bc23a98f62437e135e47507703dab6f56899fe4f37f84b16 (glibc rc 0). = c1cbb411 + ZE-only hold-fire (r13 order). ZE vs r13c same session:
+0 dumps/errors, glacial 2/2 both, dustwood 600 s x3 r13 4/6 vs t 2/5 (p ~0.6, code = r13 in ZE), ZE fuzz alive. holdtest 5/5 (6th refused: overlap)
+-> 6th requested. brain-r's other gates stand. Linux smoke 12/12 alive. r15 (fin4) rebases onto ec453f2d -> clean build + ZE gates/fuzz -> final brain.
+awp2 A/B on ec453f2d resumes (~2 h). Release held until the final brain is named.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
