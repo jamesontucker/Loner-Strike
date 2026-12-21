@@ -351,6 +351,8 @@ ct1 no gain -> NOT included (ls-120r15ct side branch); mirage/contra CT stay on 
 120-round arm SD ~6.6 not 4.5; binomial SEs understate ~1.5x. RULE for every win-rate A/B: pool 4+ lanes, report per lane, SE over halves
 (S:\ls-agents\tactics5\clusterab.py t|ct plainDirs bookDirs). train T still passes (book +2.1, SE 4.7). r14 switch decisions stand (own measures /
 AWP deaths). r15 bot_ls_plan_rotate default flip (mirage 51.7 vs 39.2, contra 37.5 vs 33.6 at 120 r) is weak under half SEs -> proposed recheck.
+## COORDINATOR: callers reruns bot_ls_plan_rotate on/off (4+ lanes/arm, clusterab.py half SEs) in parallel with r14 ZE gating; off clearly better -> 0,
+noise -> r14's behavior. Same rule for any other r15 default resting on win rates. Callers told.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
