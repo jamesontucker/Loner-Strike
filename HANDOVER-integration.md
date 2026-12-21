@@ -254,6 +254,10 @@ Practice on fin3 after. tactics5's r15b screen on fin3 from 08:15 (8 lanes).
 Chromium 24/24 x3, WebKit 4/4); 82fca89cc APP fix (ContentBrowser sprite/sound details failures handled: "No preview: the app couldn't read this
 sprite."; new editor-content test, 6/6 Chromium, 4/4 WebKit; adds an editor.json key -> i18n checks in the final pin). FOR TRIAGE LIST: editor-content
 :41 (drag a model onto the map) and :83 (sprite details > 5 s, badge stuck "Checking...") fail in WebKit on old code too, in no gate.
+## brain-r core gates GREEN (~08:15): fuzz classic+ZE, lsp, ride 5/5, crafted navs (big/NaN/0xFFFFFFFF/0x10000000/900000/sparse/link-0/link-missing)
+alive 0 dumps 0 errors; r13c CRASHES (0xC0000409) on ID-900000 + link-missing navs = pre-existing, fixed in r14. holdtest 36/36. Same-session ZE/
+zombie: glacial 2/2 escapes both; dustwood 360 s no round end both, stuck 26 vs 31; zombie stuck 0 vs 3; zp5 r13c 0/1/13 vs r14 1/1/0; frame times
+in line. Pending: 3 more zp5 pairs, dustwood 600 s x2, Practice, r13c-vs-r pair (to ~09:20). tactics5 GO given for train T on brain-r.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
