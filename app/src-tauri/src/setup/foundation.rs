@@ -89,6 +89,17 @@ pub const LINUX_FOUNDATIONS: &[LinuxFoundation] = &[
         rh: pin("https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls11/rehlds-bin-3.15.0.896-ls11.zip", "9ba40c4882e4eb441b47925d2f7d25034805e430d8f092e31403ade9bd6f2fd2", "ReHLDS"),
         reapi: pin("https://github.com/rehlds/ReAPI/releases/download/5.29.0.358/reapi-bin-5.29.0.358.zip", "f33a7435540bea8706db3fa948e51a85b511f5b18c383b97402a204dc5419195", "ReAPI"),
     },
+    // 2.0's final review build (ReGameDLL ls30, ReHLDS ls12: ls11's engine, its Windows hlds.exe named
+    // "Loner-Strike game server" for the firewall prompt; the Linux files are ls11's code rebuilt; Reunion 0.2.0.34)
+    LinuxFoundation {
+        version: "741d8ce250118f3f29745559",
+        mm: pin("https://github.com/Bots-United/metamod-p/releases/download/v1.21p109/metamod-p-v1.21p109-linux_ubuntu1804.tar.xz", "3b77d804cd5687ee18a8535ec02d085e42c9d0da1c12a0683c6aeb25e88d3e1e", "Metamod-P"),
+        amxx: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-base-linux.tar.gz", "d82d1d65c907f358c48bdebc07e20084e7e8c4f4d0e95af275e8b43f32815c7e", "AMX Mod X"),
+        amxxcs: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-cstrike-linux.tar.gz", "6a7541a213ef71c47c1348b3457722e95669c0135c60102d5cb5a876341aa808", "AMX Mod X's Counter-Strike module"),
+        rg: pin("https://github.com/jamesontucker/ReGameDLL_CS/releases/download/5.30.0.814-ls30/regamedll-bin-5.30.0.814-ls30.zip", "741d8ce2636f922abd06c20e99b0cc3117828fecca326674a531c1409d8ad39f", "ReGameDLL"),
+        rh: pin("https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls12/rehlds-bin-3.15.0.896-ls12.zip", "50118f3f3533d023f5788a0c18054b0f6cf81e0b77782f7835b85ebb216d76f6", "ReHLDS"),
+        reapi: pin("https://github.com/rehlds/ReAPI/releases/download/5.29.0.358/reapi-bin-5.29.0.358.zip", "f33a7435540bea8706db3fa948e51a85b511f5b18c383b97402a204dc5419195", "ReAPI"),
+    },
 ];
 
 /// The Linux foundation a server's machine got from the version of the app whose foundation
@@ -119,8 +130,8 @@ pub const REGAMEDLL: Pinned = Pinned {
 /// Loner-Strike's fork of ReHLDS (github.com/jamesontucker/ReHLDS, branch loner-strike): the
 /// engine for dedicated servers
 pub const REHLDS: Pinned = Pinned {
-    url: "https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls11/rehlds-bin-3.15.0.896-ls11.zip",
-    sha256: "9ba40c4882e4eb441b47925d2f7d25034805e430d8f092e31403ade9bd6f2fd2",
+    url: "https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls12/rehlds-bin-3.15.0.896-ls12.zip",
+    sha256: "50118f3f3533d023f5788a0c18054b0f6cf81e0b77782f7835b85ebb216d76f6",
     what: "ReHLDS",
 };
 pub const REAPI: Pinned = Pinned {
