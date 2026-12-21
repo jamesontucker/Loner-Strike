@@ -1748,7 +1748,7 @@ fn last_stand_switches_of_c20() {
 #[test]
 fn sniper_and_awp_switches_of_r14() {
     for c in [
-        "bot_ls_snipe", "bot_ls_snipe_open", "bot_ls_snipe_edge", "bot_ls_snipe_offangle", "bot_ls_snipe_trap",
+        "bot_ls_snipe", "bot_ls_snipe_open", "bot_ls_snipe_edge", "bot_ls_snipe_offangle", "bot_ls_snipe_trap", "bot_ls_snipe_gap", "bot_ls_snipe_flinch",
         "bot_ls_awp", "bot_ls_awp_call", "bot_ls_awp_peek", "bot_ls_awp_nades", "bot_ls_awp_lane", "bot_ls_awp_trade",
     ] {
         assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
