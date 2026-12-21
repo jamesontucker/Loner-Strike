@@ -344,7 +344,7 @@ test("terrain: an area past the world's edge says why in red, and the views keep
   expect(errors, errors.join("\n")).toEqual([]);
 });
 
-test("terrain: a press lost to another window or the system ends the stroke and frees the camera (S-005)", async ({ page }) => {
+test("terrain: a press lost to another window or the system ends the stroke and frees the camera (S-005)", async ({ page, browserName }) => {
   test.setTimeout(240_000);
   const errors: string[] = [];
   pageErrors(page, errors);
@@ -385,6 +385,9 @@ test("terrain: a press lost to another window or the system ends the stroke and 
       },
       [how, cx, cy] as const,
     );
+    // (WebKit fires lostpointercapture when it next handles a pointer event, as the spec has it,
+    // not at the release: the next move ends the stroke there, before the move itself is handled)
+    if (how === "lostpointercapture" && browserName === "webkit") await page.mouse.move(cx + 31, cy + 10);
     await expect(panel(page)).toHaveAttribute("data-stroking", "0", { timeout: 20000 });
     await idle(page);
     // the button is still down here, but nothing sculpts any more: not held still, not moved
