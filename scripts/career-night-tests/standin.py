@@ -266,7 +266,8 @@ class Client:
         # a text message in what came (TextMsg / SayText carry their text as plain bytes, ended by a 0): each
         # printable run with one of the words, once (a reliable message sent again isn't heard twice)
         now = time.time()
-        for run in re.findall(rb'[\x20-\x7e]{4,}', body):
+        # (a chat line's color codes, 1-4, are taken out first: "^4Heard:^1 ..." is one text)
+        for run in re.findall(rb'[\x20-\x7e]{4,}', re.sub(rb'[\x01-\x04]', b'', body)):
             t = run.decode('latin-1').strip()
             if any(w in t for w in self.hear_words) and now - self.heard.get(t, 0.0) > 3.0:
                 self.heard[t] = now

@@ -51,6 +51,17 @@ class Hear(unittest.TestCase):
             standin.say = old
         self.assertEqual(got, ['heard: Running Long A split.'])
 
+    def test_a_colored_line_is_one_text(self):
+        c = standin.Client.__new__(standin.Client)
+        c.hear_words, c.heard = ['Heard:'], {}
+        got = []
+        old, standin.say = standin.say, lambda *a: got.append(' '.join(str(x) for x in a))
+        try:
+            c.hear(b'\x4c\x1a\x02\x04Heard:\x01 "suggest long a"\x00')
+        finally:
+            standin.say = old
+        self.assertEqual(got, ['heard: Heard: "suggest long a"'])
+
 
 if __name__ == '__main__':
     unittest.main()
