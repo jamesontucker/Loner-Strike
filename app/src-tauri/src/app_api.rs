@@ -128,6 +128,11 @@ pub struct Settings {
     /// window can sit on top of it (on for a new install on Windows: first_settings)
     #[serde(default)]
     pub overlay_borderless: bool,
+    /// the person set overlay_borderless themselves (Settings › Overlay): kept as they set it; until
+    /// then a platform whose default moved after their settings were saved gets the default
+    /// (platform_defaults: Linux, linuxfix2-120)
+    #[serde(default)]
+    pub overlay_borderless_chosen: bool,
     /// and /overlay or the ls_overlay key in the game opens the Loner-Strike menu in the game
     /// (for true fullscreen) instead of the window
     #[serde(default)]
@@ -178,6 +183,7 @@ pub fn load_settings() -> Settings {
         // never an empty one), and never save them over it
         Err(_) => return Settings { token: new_token(), ..Settings::default() },
     };
+    platform_defaults(&mut s);
     if s.token.len() < 16 {
         let _g = SETTINGS.lock().unwrap_or_else(|e| e.into_inner());
         s.token = new_token();
@@ -186,11 +192,28 @@ pub fn load_settings() -> Settings {
     s
 }
 
-/// A new install's settings: the defaults, and on Windows the game started borderless (Settings ›
-/// Overlay), so the overlay can show over it: a game in true fullscreen minimizes when the overlay
-/// takes the focus. (Existing players' settings files keep theirs: a missing field there is off.)
+/// Whether Play starts the game borderless by default (Settings › Overlay), so the overlay can show
+/// over it: on Windows a game in true fullscreen minimizes when the overlay takes the focus, and on
+/// Linux (the owner's call, linuxfix2-120) the overlay takes the focus over the borderless window on
+/// GNOME X11 and Wayland alike. Not on a Mac: under CrossOver a window the size of the screen is a
+/// full-screen window to Wine, lifted over everything (the overlay too), so the borderless window
+/// there leaves out the menu bar and the Dock (overlay::screen_size): smaller than the game in
+/// fullscreen, so it stays the player's pick.
+pub(crate) const BORDERLESS_DEFAULT: bool = cfg!(any(windows, target_os = "linux"));
+
+/// A new install's settings: the defaults, with the game started borderless where that's the default.
+/// (Existing Windows players' settings files keep theirs: a missing field there is off.)
 fn first_settings() -> Settings {
-    Settings { overlay_borderless: cfg!(windows), ..Settings::default() }
+    Settings { overlay_borderless: BORDERLESS_DEFAULT, ..Settings::default() }
+}
+
+/// Defaults that moved for players who never set them: on Linux the game starts borderless unless
+/// the person set it themselves (overlay_borderless_chosen), whatever their saved file says, since
+/// a file from before saved the old default. Windows keeps install 4's rule (new installs only).
+fn platform_defaults(s: &mut Settings) {
+    if cfg!(target_os = "linux") && !s.overlay_borderless_chosen {
+        s.overlay_borderless = BORDERLESS_DEFAULT;
+    }
 }
 
 /// Changes settings in one step, so two changes at once can't undo each other.
@@ -205,6 +228,7 @@ pub fn edit_settings(f: impl FnOnce(&mut Settings)) -> Settings {
                 if from_before_2_0(&t) {
                     from_1_x(&mut fresh);
                 }
+                platform_defaults(&mut fresh);
                 s = fresh;
             }
         }
@@ -1460,11 +1484,36 @@ mod first_settings_tests {
     /// file without the field (an existing player's, from before) keeps it off
     #[test]
     fn a_new_install_on_windows_plays_borderless() {
-        assert_eq!(super::first_settings().overlay_borderless, cfg!(windows));
+        assert_eq!(super::first_settings().overlay_borderless, cfg!(any(windows, target_os = "linux")));
         let mut v = serde_json::to_value(super::Settings::default()).unwrap();
         v.as_object_mut().unwrap().remove("overlay_borderless");
         let old: super::Settings = serde_json::from_value(v).unwrap();
         assert!(!old.overlay_borderless);
+    }
+
+    /// linuxfix2-120: Linux starts the game borderless by default, like Windows (the Mac doesn't:
+    /// BORDERLESS_DEFAULT). A Linux player who never set it gets the new default, even with the old
+    /// default (off) saved in their file; one who set it keeps their choice, on or off. Windows and
+    /// the Mac keep what the file says.
+    #[test]
+    fn linux_plays_borderless_unless_the_player_set_it() {
+        assert_eq!(super::BORDERLESS_DEFAULT, cfg!(any(windows, target_os = "linux")));
+        assert!(!cfg!(target_os = "macos") || !super::BORDERLESS_DEFAULT, "the Mac: off by default");
+        let saved = |on: bool, chosen: bool| {
+            let mut s = super::Settings { overlay_borderless: on, overlay_borderless_chosen: chosen, ..super::Settings::default() };
+            super::platform_defaults(&mut s);
+            s.overlay_borderless
+        };
+        let linux = cfg!(target_os = "linux");
+        assert_eq!(saved(false, false), linux, "never set: the default (Linux on; elsewhere what was saved)");
+        assert!(saved(true, false));
+        assert!(!saved(false, true), "set off by the player: stays off");
+        assert!(saved(true, true));
+        // a file from before the field: never set
+        let mut v = serde_json::to_value(super::Settings::default()).unwrap();
+        v.as_object_mut().unwrap().remove("overlay_borderless_chosen");
+        let old: super::Settings = serde_json::from_value(v).unwrap();
+        assert!(!old.overlay_borderless_chosen);
     }
 }
 

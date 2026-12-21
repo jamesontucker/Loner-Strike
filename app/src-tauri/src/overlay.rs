@@ -1170,6 +1170,8 @@ async fn api_settings_set(State(st): State<Shared>, headers: HeaderMap, Json(req
         let s = crate::app_api::edit_settings(|s| {
             if let Some(v) = req.borderless {
                 s.overlay_borderless = v;
+                // (the player's own choice from here on: app_api::platform_defaults leaves it)
+                s.overlay_borderless_chosen = true;
             }
             if let Some(v) = req.menu {
                 s.overlay_menu = v;
