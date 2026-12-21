@@ -312,6 +312,9 @@ per-pair 5/6/1 -> noise (ZP paths match r13). Remaining: Practice r13c->r (10:45
 recruit test (+8 skill, chem 0 vs mates at 100) recruit's team still ahead (dust2 54.6 vs 53.3, inferno 63.3 vs 59.7). Gates on fin4 (A = brain-r)
 10:57 -> ~12:20. CT plan mode: contra null follows trade partners less (LsPlanNoTail at assignment stopped every follow) -> fix on SEPARATE branch
 ls-120r15ct f1107768 (brain-ct1 af43ed63...), A/B ~12:20; fin4 is r15 unless ct1 proves out before the pin.
+## tactics5 fin3 screen (239/240 r per arm, T win plain vs book): mirage CT t5md 55.2 vs 58.8 (book 3.5 worse, inside the bar, one wave = screen only);
+contra CT t5ca 50.6 vs 70.3 (book 19.7 worse: bomb down 73-81% vs 47-56%). Branch 6b65d035b unchanged (only train T proven). On the final brain:
+train T rerun + mirage CT proof on t5md (480 r/side) + contra CT if ct1 changes it. Nothing of tactics5 running now.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
