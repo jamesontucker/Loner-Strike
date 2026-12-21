@@ -190,3 +190,25 @@ test("Undo takes back a drawn area", async ({ page }) => {
   await expect(page.getByText("No unsaved changes")).toBeVisible({ timeout: 15_000 });
   await expect(page.locator(".tools-bar button", { hasText: /^Undo$/ })).toBeDisabled();
 });
+
+test("Undo pressed while the drawn area is still on its way takes it back once it's in", async ({ page }) => {
+  // (the area's answer held back: a Ctrl+Z while the page waits for it used to be dropped, the
+  // key handler seeing the page busy; the undo now waits its turn)
+  await page.route("**/api/tools/navfix/*/edit", async (r) => {
+    const res = await r.fetch();
+    await new Promise((ok) => setTimeout(ok, 1200));
+    await r.fulfill({ response: res });
+  });
+  await open(page, "top");
+  const a = await findArea(page, "top");
+  await page.keyboard.press("d");
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move(a.x + 30, a.y + 24, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.locator(".navfix-busy")).toBeVisible();
+  await page.keyboard.press(process.platform === "darwin" ? "Meta+z" : "Control+z");
+  await expect(page.getByText(/^Added area \d+/)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("No unsaved changes")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator(".tools-bar button", { hasText: /^Undo$/ })).toBeDisabled();
+});
