@@ -410,6 +410,10 @@ sniper packs ls31, tag-only push, GitHub release, mirror upload, sha checks, the
 dropped (any slow PC). Fix: requests queue in order, Undo/Redo read the live query cache (navfix-undo-120 08ecc5564 + spec 1dea0167f, fails on old
 code) -> MERGED 7a38f7f17. Under load: WebKit x20 60/60, large+small x10 60/60; navfix-*/qa4-t2/tools 179/1 (tools.spec:124 focus-mode editor WebKit,
 canvas > 90 s once; rerun 10/10) -> watch tools.spec:124 in the final pin's full run.
+## Linux r15 cs.so a2ae1876... handover HELD: first smoke ran without Metamod/AMXX (proved nothing) -> rerun ~35 min. Cause: the paused jurassic agent's
+~/zechase/srv{,2,3} had liblist.gam (+ server.cfg, mapcycle.txt, motd.txt...) hardlinked to the bench's Steam game; the uninstall test's Remove
+everything restored Steam's liblist in place -> those servers lost Metamod. Linux agent gave each its own liblist.gam (metamod.so); shared cfg files
+untouched. Coordinator told (pass to the jurassic agent). Release waits for the green smoke.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
