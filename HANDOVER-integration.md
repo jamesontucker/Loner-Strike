@@ -438,6 +438,9 @@ GMS_BR_ZONE_START_V had fewer choices than English in all 44 languages (menu lab
 language's number format, "Classic 4" English until translation, modeSettings.json regenerated; i18n-check treats -flags as flags). us-english-check
 ALLOW path matching fixed for Windows backslashes. I checked the other gate scripts' arg handling (i18n-rust, -game-to-app, -studio-nodes, botlang-choices,
 us-english, keys): they read --check properly.
+## reviewfix-120 b516c00f2 MERGED -> e314aae0f (155 files: 2.0.0, tour, PL-11, choice counts in 44 languages, i18n-check/us-english fixes). Its PC run on the
+rebased tree: cargo targeted 46/0, tsc/I18N/KEYS/ENGLISH/ORDERNAMES 0, whats-new-200 6/6 + 3/3, editor-bar 10/10 + 5/5. PL-11 real nights to rerun on
+the final pin.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
