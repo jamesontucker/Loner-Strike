@@ -306,7 +306,13 @@ test("Timings: the ring lets go on a second look, a failed refresh says so, anot
 test("Try it with bots: a hot spot looked at again lets the ring go; another map drops the heat map (S-006)", async ({ page }) => {
   test.setTimeout(150_000);
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  let reloading = false;
+  page.on("pageerror", (e) => {
+    // (WebKit says "... due to access control checks" for a fetch the reload cuts off, here the light's sprite
+    // the 3D view was still asking for, as in editor-popout-hold.spec.ts: not the page's error. Only then.)
+    if (reloading && /due to access control checks/.test(String(e))) return;
+    errors.push(String(e));
+  });
   await open(page);
   await build(page);
   const dir = mkdtempSync(join(tmpdir(), "ls-insights-"));
@@ -314,7 +320,9 @@ test("Try it with bots: a hot spot looked at again lets the ring go; another map
   writeFileSync(rec, recording());
   const r = await api(page, "/api/tools/editor/insights/bots/fixture", { recording: rec });
   expect(r.ok, JSON.stringify(r)).toBe(true);
+  reloading = true;
   await page.reload();
+  reloading = false;
   const back = page.getByRole("button", { name: /^Back to/ });
   if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
   await page.locator(".ed-pane").first().waitFor();
