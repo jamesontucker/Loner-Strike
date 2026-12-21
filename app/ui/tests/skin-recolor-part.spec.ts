@@ -103,7 +103,11 @@ test("Recolor a part: pick it in the list, Tint, Color and Strength, one Undo pe
   const slider = amount.locator('input[type="range"]');
   const out = amount.locator("output");
   await expect(out).toHaveText("100");
+  // (the save bar is pinned at the window's bottom: at 1440x900 the slider sits under it until the page
+  // scrolls, as a person scrolls to it; then the drag starts on the slider itself)
+  await slider.evaluate((e) => e.scrollIntoView({ block: "center" }));
   const b = (await slider.boundingBox())!;
+  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.matches('input[type="range"]') ?? false, [b.x + b.width - 3, b.y + b.height / 2]), "nothing over the slider").toBe(true);
   await page.mouse.move(b.x + b.width - 3, b.y + b.height / 2);
   await page.mouse.down();
   await page.mouse.move(b.x + b.width * 0.6, b.y + b.height / 2, { steps: 5 });
