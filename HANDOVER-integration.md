@@ -343,6 +343,10 @@ testing. Bench: ~/.profile cargo line guarded (GNOME never started before), QXL 
 ## triage update: extras :171 = suspend artifact (screenshot timeout while suspended; 42/42 x2 at large/small/WebKit; stays under the default config).
 editor-content :41/:83 WebKit: Playwright WebKit (Windows) drops the app's own drag MIME types -> the view also accepts drags known to come from the page
 (422aba114; editor-content + editor-kits 48/48 x2). studio-overflow fafcb25f4 (4/4). studio-cap-perf 400 WebKit timed out once under load -> rerun.
+## CT plan-mode VERDICT (callers): contra plain 51.3/30.0 (identical arms!), null fin4 45.0, null ct1 49.6/45.0, book t5cd 33.6 (plants 78% vs 58-68%);
+mirage plain 55.5/43.3, null fin4 42.0, null ct1 39.2/40.0, book t5md 36.7. Null CT plan within plain's spread -> no plan-mode brain bug left;
+ct1 no gain -> NOT included (ls-120r15ct side branch); mirage/contra CT stay on the fallback (book content). Method flag: identical arms differ up to
+21 pts at 120 r -> pool 4+ lanes, report per-lane, investigate outliers (tactics5 told). r15 = fin4 rebased onto r14's ZE head.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
