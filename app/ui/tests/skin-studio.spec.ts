@@ -146,7 +146,7 @@ test("Skin Studio: Share makes a skin card with the 3D view's picture", async ({
     if (r.url().includes("/api/cards/render") && r.method() === "POST") posted.push(r.postDataJSON());
   });
   await page.waitForTimeout(800);
-  await page.locator(".sks-share").getByRole("button", { name: "Share a card of this" }).click();
+  await page.locator(".sks-share").getByRole("button", { name: "Picture card" }).click();
   await expect.poll(() => posted.length).toBeGreaterThan(0);
   const c = posted[0];
   expect(c.template).toBe("skin");
