@@ -135,7 +135,9 @@ function install() {
       }
       return;
     }
-    if (!(types.includes(PREFAB_MIME) || types.includes(COMPONENT_MIME)) || !sceneAt(e.clientX, e.clientY)) {
+    // (a card dragged from this page is known by `dragging` too: a drag that comes through the
+    // system's drag data can lose the app's own types, keeping only text: WebKit on Windows)
+    if (!(types.includes(PREFAB_MIME) || types.includes(COMPONENT_MIME) || dragging.current) || !sceneAt(e.clientX, e.clientY)) {
       if (useP4.getState().ghost) useP4.getState().set({ ghost: null });
       return;
     }
@@ -158,8 +160,9 @@ function install() {
       });
       return;
     }
-    const id = e.dataTransfer?.getData(PREFAB_MIME);
-    const comp = e.dataTransfer?.getData(COMPONENT_MIME);
+    const own = dragging.current;
+    const id = e.dataTransfer?.getData(PREFAB_MIME) || (own && !own.component ? own.id : "");
+    const comp = e.dataTransfer?.getData(COMPONENT_MIME) || (own?.component ? own.id : "");
     if ((!id && !comp) || !sceneAt(e.clientX, e.clientY)) return;
     e.preventDefault();
     if (comp) void placeComponentAt(comp, e.clientX, e.clientY);
