@@ -46,6 +46,9 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## install-r64 INSTALL GATE (coordinator, owner's ask): tracks A + B green AND winfix's r64 bench pass reported green (1.1.0 -> r64 -> Update all,
+Quick play with mode groups, New career with the new names/crests, Career night 1, auto radar, uninstall 0 extra / 0 missing). A real bench
+bug: hold, tell the coordinator. Bench still running when the gates end: wait; ask the coordinator if it's over ~1 h behind.
 ## **install-r64 cd3944f8c** (cut 21:5x) = r63d + careernames b9791cf83 + d3ec5a6d6 (renames) + winfix c18734807 + edsweep 1720d6484 (Compile
 panel says Compiled once b3b00c130 + 7 spec fixes). PC tree = the pin (222 files blob-checked). Helpers unchanged since r63 (c21,
 helpers-install-r64.txt). Proof the editor reds predate r63d: the sweep on an install-r63 tree (wt-r63) had the same 19 Chromium + 3 WebKit
