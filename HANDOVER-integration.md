@@ -338,6 +338,8 @@ PASS (9 bots), real client join, bots leave/return, 0 Steam kicks, watchdog knoc
 on F9 doesn't take focus when shown again (tao drops set_focus before show) -> first fix f830ed5bb NOT to merge; second approach (_NET_ACTIVE_WINDOW)
 testing. Bench: ~/.profile cargo line guarded (GNOME never started before), QXL crashed Xorg twice. Linux r14 builds follow the r14 agent
 (latest ec453f2d -> 1c96a7e0...).
+## Full-suite CHROMIUM PASS COMPLETE (11:22): shard1 1210/35/33 skip, shard2 1242/58/42 skip/17 dnr, shard3 1023/59/67 skip; all reds classified
+(stray / own-config / triage list); new from shard 1: extras.spec :171 (own extras.config, in no gate) -> triage. WebKit shards (rerun from 08:21) running.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
