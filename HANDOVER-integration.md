@@ -72,6 +72,10 @@ S:\ls-agents\ runs; r23vg.cmd calls it first and drops the marker on every exit 
 zip 50118f3f..., hlds.exe 287601ac..., swds.dll cbf6379a..., engine_i486.so d22d6b61...; on GitHub + dl.lonerstrike.com. Pin rehlds-ls12-120
 3a1726b9f (foundation.rs only: REHLDS -> ls12, new LinuxFoundation 741d8ce250118f3f29745559). Merge after its cargo counts; r14's foundation
 commit goes on top. PC: unit 52/0, a2s 1/2/0 pass, bots kept over join/leave. Bench firewall shot after winfix (~01:30). Linux agent told.
+## winfix MOTD (r64 bench): blank white "Half-Life" window on the first join = Valve's stock HTML motd.txt sent before gm_pubserver's plugin_cfg
+sets motdfile to no_motd.txt (the local player joins first). Fix winfix-120 32f49dc39 (app_api.rs server_start_lines: motdfile before map; test
+the_first_join_never_opens_valves_motd) -> merged 70e222beb. Owner's PC (read-only check): same stock motd.txt, so installs 4/5 showed it too.
+Live check owed on the final pin's bench pass.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
