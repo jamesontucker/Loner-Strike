@@ -126,6 +126,8 @@ cleanup: 2 Cancel rules removed, inbound 278 -> 278, folder + task gone. Bench -
 timeout, ~103 s; r64 PASS), (a') co-op Coach host = local_coop_coach_real (caller "you", full night); (b) play + bot caller (UI/Quick default) =
 NO real night; (c) play + you call = local_nights_real full (r64 PASS 2128 s) but the stand-in never calls. Proposed for the final pin: (a) full
 night mode, (b) new real night with suggest/overrule, (c) stand-in "lets do <plan>" calls followed. Asked the coordinator for an agent.
+COORDINATOR: agent spawned (careerroles-120) for all three; REQUIRED in the final pin's person gates (not green without them). Its nights get a
+window from me that never overlaps person16/personh/personcc (shared HKCU Half-Life) or WAITING-integration.
 r64 person16 so far: NIGHTS PASS (scrim 1-11, match 0-7), COOP PASS, COACH PASS, BENCH PASS; inferno running.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
