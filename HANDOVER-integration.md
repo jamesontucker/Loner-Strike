@@ -247,6 +247,9 @@ never built). = n + nav-load MEDIUM fix (8adeb8a2 + 8d9e9473: prune unresolved l
 GetNavAreaByID users null-checked) + holdtest harness fix (c1cbb411: crouched sniper teleported mid-air, AWP air spread 0.85 -> stood on the floor;
 timing 18/18). Gates on r: ETA 08:10, Practice 08:30, pair 09:00, ZE dustwood long A/B 09:10; r13c on the crafted navs (pre-existing?). Forwarded
 to callers15 (rebase r15) and tactics5 (restage); sniper tells Linux.
+## r15 rebased on brain-r: ls-120r15 93767235, S:\ls-agents\callers15\brain-fin3.dll sha256 f7698246e562a93742a8a4bd98792e3769b0ed0fbe1b749add550460aad4d11c.
+Gates (r14's set, A = brain-r, B = fin3) from 07:25, ETA ~08:50; callers cut to 10 lanes + 1 gate server on slot1 for brain-r's perf gates;
+Practice on fin3 after. tactics5's r15b screen on fin3 from 08:15 (8 lanes).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
