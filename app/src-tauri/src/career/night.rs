@@ -234,6 +234,10 @@ pub fn people_ini(c: &Career, players: &[&Player]) -> String {
 pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> String {
     let mut out = vec!["; Written by Loner-Strike for a Career night (read only on one).".to_string(), "[people]".into()];
     for p in players {
+        // (callxp: their calling experience; chem: their average chemistry with the others of their clan
+        // in tonight's lineup, 0 with none; the brain: ls_bot caller / ls_bot chem, together.rs)
+        let callxp = super::together::call_xp(c, p).round().clamp(0.0, 100.0) as u8;
+        let chem = super::together::chem_with(c, p, players);
         let mut p = super::people::tonight(p);
         if let Some(n) = n {
             let (a, t) = super::lockermem::nudge(c, n, &p.id);
@@ -265,10 +269,6 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
             m => format!(" micspam={m}"),
         };
         // (utility: the scouting rating; the bot brain plays their grenades by it, ls_bot utility)
-        // (callxp: their calling experience; chem: their average chemistry with the others of their clan
-        // in tonight's lineup, 0 with none; the brain: ls_bot caller / ls_bot chem, together.rs)
-        let callxp = super::together::call_xp(c, p).round().clamp(0.0, 100.0) as u8;
-        let chem = super::together::chem_with(c, p, players);
         let words = format!("{}{region} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={} callxp={callxp} chem={chem}{micspam}", traits.join(" "), p.stats.aim, p.stats.reflexes, p.stats.aggression, p.stats.teamwork, p.stats.utility.min(100));
         // (the in-game name: gm_people takes the tag off by its own rules, and reads a name with a bar
         // in it, "bH|Vex", as the fields before the last two)
