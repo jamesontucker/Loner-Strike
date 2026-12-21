@@ -325,6 +325,9 @@ ZE dustwood 4 pairs x 600 s: escapes r13c 4/6 vs r14 3/9 (Fisher p ~0.3), stuck 
 order for human scout/AWP holders. Offer: 1-line LsSnipeHoldFire uses r13's order in ZE (rebuild + ZE gates/fuzz ~1 h); recommended to the coordinator,
 its call. Linux clean cs.so for brain-r addd152c... Shards RESUMED (shpause -Do resume). Voice remake at 6 cores until r15 gates end (~12:20).
 awp2 A/B on brain-s running (off the final).
+## COORDINATOR: take the ZE-only hold-fire change (mode check; classic + other modes keep r14's order). Prove ZE = r13 (ZE gates + ZE fuzz + dustwood
+pairs if time), classic unchanged (holdtest 6/6), clean build -> new r14 final. r15 rebases: clean build + ZE gates/fuzz on its own final build
+only (its other gates on brain-r stand). Sniper + callers told.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
