@@ -332,6 +332,12 @@ only (its other gates on brain-r stand). Sniper + callers told.
 bugs): career-ia F-27 small = load timing (16 crests drawn one by one; poll 5 s -> 30 s, 61020abc3); editor-coverage-commands Quad small = my 09:18
 suspend (in flight, timed out in setup; 17 "did not run" = its serial followers; rerun queued); studio-overflow :59/:93 small = stale test (Weapon
 Studio list behind .ws-switch <= 1180 px; open at 1440 then sweep). Final fullsuite hash after its runs.
+## Linux checks (~11:30): .deb from 69ac477eb (feat14 855b3854f + its 2 commits) on Ubuntu 22.04 X11 PASS: Update all (CS 25 + CZ), mode groups, New
+career (crests, CXL, WCG, Cup), Game Mode Studio Make it mine, auto radar, borderless. ls12 hosting: engine d22d6b61, -nomaster +sv_lan 1, a2stest ALL
+PASS (9 bots), real client join, bots leave/return, 0 Steam kicks, watchdog knock 18/18, Metamod-P GLIBC_2.4 OK. FOUND (real, Linux GNOME/X11): overlay
+on F9 doesn't take focus when shown again (tao drops set_focus before show) -> first fix f830ed5bb NOT to merge; second approach (_NET_ACTIVE_WINDOW)
+testing. Bench: ~/.profile cargo line guarded (GNOME never started before), QXL crashed Xorg twice. Linux r14 builds follow the r14 agent
+(latest ec453f2d -> 1c96a7e0...).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
