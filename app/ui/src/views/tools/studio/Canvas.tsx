@@ -207,22 +207,6 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     [edit, select, sizeOf, toast, openTab, rf],
   );
 
-  // a new tab: show its graph, readable (all of it, or its first part when all of it would be
-  // too small to read: UX review H1)
-  useEffect(() => {
-    const t = setTimeout(() => {
-      const box = wrap.current?.getBoundingClientRect();
-      const ns = rf.getNodes().filter((n) => n.type !== "comment");
-      const cs = rf.getNodes().filter((n) => n.type === "comment");
-      const r = (n: (typeof ns)[number]) => ({ x: n.position.x, y: n.position.y, w: n.measured?.width ?? (n.width as number) ?? 230, h: n.measured?.height ?? (n.height as number) ?? 110 });
-      const v = startView(ns.map(r), cs.map(r), { w: box?.width ?? 800, h: box?.height ?? 600 });
-      if (v.fit || !box) return void rf.fitView({ padding: 0.2, maxZoom: 1.1 });
-      // the part's top left at the canvas's top left, at a readable zoom (the whole part when it fits)
-      const zoom = Math.max(READABLE + 0.2, Math.min(1, box.width / (v.rect.w + 60), box.height / (v.rect.h + 60)));
-      void rf.setViewport({ x: -v.rect.x * zoom + 24, y: -v.rect.y * zoom + 24, zoom });
-    }, 60);
-    return () => clearTimeout(t);
-  }, [tab, rf]);
 
   // (development: tests set the zoom; see scripts and the crispness checks)
   useEffect(() => {
@@ -295,6 +279,37 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     for (const id of [...cache.keys()]) if (!keep.has(id)) cache.delete(id);
     return out;
   }, [view.comments, view.nodes, sel, dragPos]);
+
+  // a new tab: show its graph, readable (all of it, or its first part when all of it would be
+  // too small to read: UX review H1)
+  const frameTab = useCallback(() => {
+    const box = wrap.current?.getBoundingClientRect();
+    const ns = rf.getNodes().filter((n) => n.type !== "comment");
+    const cs = rf.getNodes().filter((n) => n.type === "comment");
+    const r = (n: (typeof ns)[number]) => ({ x: n.position.x, y: n.position.y, w: n.measured?.width ?? (n.width as number) ?? 230, h: n.measured?.height ?? (n.height as number) ?? 110 });
+    const v = startView(ns.map(r), cs.map(r), { w: box?.width ?? 800, h: box?.height ?? 600 });
+    if (v.fit || !box) return void rf.fitView({ padding: 0.2, maxZoom: 1.1 });
+    // the part's top left at the canvas's top left, at a readable zoom (the whole part when it fits)
+    const zoom = Math.max(READABLE + 0.2, Math.min(1, box.width / (v.rect.w + 60), box.height / (v.rect.h + 60)));
+    void rf.setViewport({ x: -v.rect.x * zoom + 24, y: -v.rect.y * zoom + 24, zoom });
+  }, [rf]);
+  useEffect(() => {
+    const t = setTimeout(frameTab, 60);
+    // (and if the view still shows none of the graph's nodes once it has come in: React Flow's own
+    // first fit, from the few nodes it had measured with only those on screen drawn, could land
+    // after this and off the graph, an empty canvas: WebKit, the 400-node final-check graph)
+    const empty = () => {
+      const box = wrap.current?.getBoundingClientRect();
+      const ns = rf.getNodes();
+      if (!box || !ns.length) return;
+      const vp = rf.getViewport();
+      const x0 = -vp.x / vp.zoom, y0 = -vp.y / vp.zoom, x1 = x0 + box.width / vp.zoom, y1 = y0 + box.height / vp.zoom;
+      const seen = ns.some((n) => n.position.x < x1 && n.position.x + (n.measured?.width ?? 230) > x0 && n.position.y < y1 && n.position.y + (n.measured?.height ?? 110) > y0);
+      if (!seen) frameTab();
+    };
+    const checks = [800, 2000, 4000].map((ms) => setTimeout(empty, ms));
+    return () => [t, ...checks].forEach(clearTimeout);
+  }, [tab, rf, frameTab]);
   // far out, wires are drawn plainly (straight, no arrows)
   const far = useStore((s) => s.transform[2] < 0.35);
 
