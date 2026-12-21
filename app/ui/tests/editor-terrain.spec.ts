@@ -41,14 +41,32 @@ async function open(page: Page) {
   await page.locator(".ed-pane").first().waitFor();
 }
 
+// WebKit reports a fetch that a reload cuts off as a page error ("Fetch API cannot load ... due to
+// access control checks"), even one the page catches (editor-insights.spec.ts, editor-flat.spec.ts):
+// those, and only while one of this file's reloads is under way, aren't the page's errors.
+let reloading = false;
+const pageErrors = (page: Page, errors: string[]) =>
+  page.on("pageerror", (e) => {
+    if (!(reloading && /due to access control checks/.test(String(e)))) errors.push(String(e));
+  });
+/** The page reloaded and back on the map. */
+async function reloadBack(page: Page) {
+  reloading = true;
+  try {
+    await page.reload();
+    const back = page.getByRole("button", { name: /^Back to/ });
+    if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
+    await page.locator(".ed-pane").first().waitFor();
+  } finally {
+    reloading = false;
+  }
+}
+
 /** An empty map (the new map's starter room taken out), the page caught up. */
 async function emptyMap(page: Page) {
   const doc = await api(page, "/api/tools/editor/doc");
   await api(page, "/api/tools/editor/cmd", { op: "delete", brushes: doc.brushes.map((b: { id: number }) => b.id), entities: doc.entities.map((e: { id: number }) => e.id) });
-  await page.reload();
-  const back = page.getByRole("button", { name: /^Back to/ });
-  if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
-  await page.locator(".ed-pane").first().waitFor();
+  await reloadBack(page);
 }
 
 const panel = (page: Page) => page.getByTestId("terrain-panel");
@@ -96,7 +114,7 @@ async function settle(page: Page) {
 test("terrain: create, sculpt, walkable, paint, heightmap, budget, help", async ({ page }) => {
   test.setTimeout(240_000);
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  pageErrors(page, errors);
   await open(page);
   await emptyMap(page);
 
@@ -253,10 +271,7 @@ async function withTerrains(page: Page, specs: { min: [number, number]; max: [nu
     expect(r.error ?? null).toBeNull();
     groups.push(r.terrain.group as number);
   }
-  await page.reload();
-  const back = page.getByRole("button", { name: /^Back to/ });
-  if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
-  await page.locator(".ed-pane").first().waitFor();
+  await reloadBack(page);
   return groups;
 }
 
@@ -285,7 +300,7 @@ const threeDStopped = (page: Page) => page.getByText("The 3D view stopped");
 test("terrain: an area past the world's edge says why in red, and the views keep drawing (S-004)", async ({ page }) => {
   test.setTimeout(120_000);
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  pageErrors(page, errors);
   await open(page);
   await emptyMap(page);
   // (a thin wall at the world's east edge, for the Top view to frame there later)
@@ -332,7 +347,7 @@ test("terrain: an area past the world's edge says why in red, and the views keep
 test("terrain: a press lost to another window or the system ends the stroke and frees the camera (S-005)", async ({ page }) => {
   test.setTimeout(240_000);
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  pageErrors(page, errors);
   await open(page);
   await emptyMap(page);
   const [g] = await withTerrains(page, [{ min: [-768, -768], max: [768, 768], height: 0 }]);
@@ -411,7 +426,7 @@ test("terrain: a press lost to another window or the system ends the stroke and 
 test("terrain: a heightmap picked again imports again; another terrain brings its own heights; unpainted slope rules survive refreshes (S-022, S-023)", async ({ page }) => {
   test.setTimeout(240_000);
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  pageErrors(page, errors);
   await open(page);
   await emptyMap(page);
   const [g1, g2] = await withTerrains(page, [
