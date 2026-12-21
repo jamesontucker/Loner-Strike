@@ -23,7 +23,7 @@ import { propItems } from "./inspectMenus";
 import { DecalToolOptions, SkyChooseButton } from "./ParityPanels"; // 2.0 (editor parity)
 import { serverText, tr } from "../../../i18n";
 import { ArchStart } from "./P5Dialogs"; // P5
-import { TEXTURE_MIME } from "./P4Scene"; // P5: textures drag onto faces
+import { TEXTURE_MIME, textureDrag } from "./P4Scene"; // P5: textures drag onto faces
 import { useP5 } from "./p5store"; // P5
 import { TerrainOptions, TerrainPanel, TerrainPickedNote } from "./TerrainTool"; // the terrain tool
 import { RampOptions, RampPanel, RampSelected } from "./RampTool"; // surf ramps
@@ -900,8 +900,12 @@ export function TextureBrowser() {
               e.dataTransfer.setData(TEXTURE_MIME, t.name);
               e.dataTransfer.setData("text/plain", t.name);
               e.dataTransfer.effectAllowed = "copy";
+              textureDrag.current = t.name;
             }}
-            onDragEnd={() => useP5.getState().set({ dropFace: null })}
+            onDragEnd={() => {
+              textureDrag.current = null;
+              useP5.getState().set({ dropFace: null });
+            }}
           >
             <img src={texUrl(t.name)} alt="" loading="lazy" />
             <span>{t.name}</span>
