@@ -250,6 +250,10 @@ to callers15 (rebase r15) and tactics5 (restage); sniper tells Linux.
 ## r15 rebased on brain-r: ls-120r15 93767235, S:\ls-agents\callers15\brain-fin3.dll sha256 f7698246e562a93742a8a4bd98792e3769b0ed0fbe1b749add550460aad4d11c.
 Gates (r14's set, A = brain-r, B = fin3) from 07:25, ETA ~08:50; callers cut to 10 lanes + 1 gate server on slot1 for brain-r's perf gates;
 Practice on fin3 after. tactics5's r15b screen on fin3 from 08:15 (8 lanes).
+## webkit3-120 82fca89cc MERGED -> 8256911ec: e26d594ef test-only (studio-3d small: Weapon Studio folds its list behind a sheet button at <=1180 px;
+Chromium 24/24 x3, WebKit 4/4); 82fca89cc APP fix (ContentBrowser sprite/sound details failures handled: "No preview: the app couldn't read this
+sprite."; new editor-content test, 6/6 Chromium, 4/4 WebKit; adds an editor.json key -> i18n checks in the final pin). FOR TRIAGE LIST: editor-content
+:41 (drag a model onto the map) and :83 (sprite details > 5 s, badge stuck "Checking...") fail in WebKit on old code too, in no gate.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
