@@ -46,6 +46,10 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## NEXT PIN after install-r63d (merged on feat14): careernames-120 b9791cf83 -> d97508180 (Career 2.0 names; gm_botchat leetspeak name match;
+order-names-check 0 problems) + winfix-120 c18734807 -> 570b2e349 (uninstall after a 1.1.0 upgrade leaves nothing: navpack_shipped.txt 444
+hashes, record-at-write sweep ~35 writers, note_original/note_write for teach-bots + Rotation, LS_VERIFY_NOTE; bench 1.1.0->it->uninstall: 0 extra,
+0 missing, 7 changed = the noted CZ navs, identical after Steam verify). Clean merges, 5 i18n checks 0, check-nsis-template 0.
 ## Practice deagle kills 9 (r22p) vs 36 (r21p) - checked (coordinator): no product bug. A weapon mode's own count (sampled 3/6/12/20 s after the
 switch, sfprac.py now records <mode>_quota_own): Execute(9)->AWP 11,11,12,14; ->Deagle 13,14,15,15 - every mode climbs to the saved 15
 (global.cfg), Execute's 9 never carries over. The harness's rcon('bot_quota 10') (sfprac.py line 283) raced that ramp (r21 ended at 15 bots,
