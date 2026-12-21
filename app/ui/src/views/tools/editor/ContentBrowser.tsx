@@ -101,6 +101,9 @@ export function usesOf(a: { kind: string; path: string }) {
 function Thumb({ a, size }: { a: AssetItem; size: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [url, setUrl] = useState<string | null | undefined>(() => (a.kind === "model" ? cachedThumb(a) : undefined));
+  // (a model's picture is drawn once its tile comes into view; until then the tile is still, not a
+  // spinner: hundreds of tiles each spinning kept the idle editor drawing every frame)
+  const [asked, setAsked] = useState(false);
   useEffect(() => {
     if (a.kind !== "model" || url !== undefined) return;
     const el = box.current;
@@ -109,6 +112,7 @@ function Thumb({ a, size }: { a: AssetItem; size: number }) {
     const io = new IntersectionObserver((ents) => {
       if (!ents.some((x) => x.isIntersecting)) return;
       io.disconnect();
+      setAsked(true);
       void modelThumb(a).then((u) => live && setUrl(u));
     });
     io.observe(el);
@@ -129,9 +133,9 @@ function Thumb({ a, size }: { a: AssetItem; size: number }) {
         <img src={url} alt="" draggable={false} />
       ) : url === null ? (
         <span className="muted small-note">{tr("editor:contentBrowser.noPicture")}</span>
-      ) : (
+      ) : asked ? (
         <span className="spinner" aria-label={tr("editor:contentBrowser.drawingTheModel")} />
-      )}
+      ) : null}
     </div>
   );
 }
