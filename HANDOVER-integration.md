@@ -3,6 +3,29 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## mirrormods-120 (mode download backup copies agent, 2026-12-20 22:10-23:35): ready to merge, uploads done, nothing installed or pushed
+Owner OK'd 2026-12-20 (B4 / D-001 + D-002). Branch **mirrormods-120** off feat14-120 a7f250dc0, code commit **2156dd615**.
+- **Mirror:** https://dl.lonerstrike.com/mods/<component id>/<file> + README.txt per folder (catalog credits, original URL, size,
+  SHA-256, takedown contact), mods/README.txt, mods/index.json; addon-quakesounds also has the MIT LICENSE.txt. 79 files in 11 folders
+  (78 unique downloads; zp508 tarball under both mode-zombie and mode-zp5), 93 keys, 129 MB. Upload-only (If-None-Match '*'), nothing
+  existed under mods/ before; every file downloaded back over HTTPS and checked (size + SHA-256, READMEs byte for byte). Not at the
+  top level, so r2-sync.sh's cleanup never touches it.
+- **Covered:** the 48 pinned downloads from the audit (Parachute, Gun Game, Base Builder wavs, SuperHero 18, SoccerJam 25), the 6
+  codeload tarballs without an archive hash (DICE, BaseBuilder-TURBO, PaintBall, war3ft, zp508 x2: their copy has its own SHA-256)
+  and the 25 Quake sounds' announcer files (plugins/configs/quake/sounds.json; core setup, also raw.githubusercontent only).
+  All originals were up and matched their pins (tarballs: every listed inner file matched); no re-pin.
+- **App:** each fetch item gains "mirror" {url, sha256, size} (one inserted line per item). setup/fetch.rs `Backup` (only
+  https://dl.lonerstrike.com/mods/ outside tests), download_original, download_backup; components.rs fetch_all -> get_checked: the
+  original first (as the era maps), the copy when the download fails or the archive's files don't match; an original host that failed
+  once in an install goes straight to the copies (no 37 s retry per file). Archive files are all checked before any is placed. Items
+  without "mirror" keep the old path (flat mirror_url first for pinned ones). scripts/mode-resources-check.py downloads the same way.
+  CREDITS.md explains the copies; catalog credits unchanged.
+- **Tests (PC slot2, -j 2, below normal, guard.ps1; S:\ls-agents\mirrormods):** setup:: 56 passed (new: every_download_has_a_backup_copy,
+  backup_copies x6), "catalog" filter 8/8, live_mod_backup_copies (ignored, network) ok. mode-resources-check, i18n-rust --check and
+  us-english-check clean (Mac, light).
+- **Merge notes:** touches setup/fetch.rs, setup/components.rs, setup/tests.rs, 10 catalog/parts files, quake sounds.json, CREDITS.md,
+  scripts/mode-resources-check.py. A changed catalog fetch item needs a new copy staged + uploaded (bench mods-mirror/stage.py, upload.sh).
+
 ## Install 4 (integration, 2026-12-19 15:20-): merged into feat14 (--no-ff, all clean): modes-settings 3e4aff0d6, overlay-audit e0f0725b0,
 micspam2 bec3e30ba, srvmaps d1073e5ef, rehlds-ls11 1b8ed12f3, wktest 2cedbbea8. **Pin install-r60 84ea26186**, then **install-r60b 48f10f1b9** (+ modes-settings 7d9cdd988: dm_guns.ini, laststand.shop.ini,
 war3ft/items.ini as shipped files, their Rules tables; rerun g13a, modetables, mcp::, Rules Playwright on it), r60tests 35fe4e9c3 (overlay key text

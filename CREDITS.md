@@ -57,6 +57,8 @@ The MultiModServer collection as a whole is published under GPL-3.0. Warcraft 3'
 | Quake sounds (miscstats) | AMX Mod X Development Team | Comes with AMX Mod X | GPL-3.0-or-later |
 | Quake sounds' announcer | Hattrick (ClaudiuHKS) | The announcer sounds from [Advanced Quake Sounds](https://github.com/ClaudiuHKS/AdvancedQuakeSounds), downloaded at install from a fixed commit and checked | MIT |
 
+So these modes and add-ons stay installable if an original site is down or a file is removed, Loner-Strike keeps a backup copy of each file it downloads for them (Gun Game, Zombie Plague, Zombie Plague Advanced, Warcraft 3, SuperHero, Paintball, Base Builder, SoccerJam, D.I.C.E., Parachute and the Quake sounds' announcer) on its own download server, `https://dl.lonerstrike.com/mods/<mode or add-on>/`: the original download unchanged, byte for byte (not repacked, nothing added or removed), beside a README.txt naming its authors and its original address (`mods/README.txt` lists them all; the announcer's MIT license is beside its files). The app always tries the original first and uses the copy only when the original can't send that exact file; either way the file must match the SHA-256 in the catalog (catalog/parts, plugins/configs/quake/sounds.json). The credits above stay the same either way. Authors: to have a copy taken down or a credit changed, email legal@nanoshrineinteractive.com.
+
 Round-end music ships with freely licensed tracks from OpenGameArt by Tri-Tachyon, marcelofg55 and OwlishMedia (CC BY 4.0) and Emma_MA, Umplix and Zane Little Music (CC0); each track's author, license and link is listed in `sound/roundsound/CREDITS.txt`.
 
 ## Sound packs

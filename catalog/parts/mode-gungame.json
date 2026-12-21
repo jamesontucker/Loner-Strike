@@ -24,6 +24,7 @@
  "fetch": [
   {
    "archive": "https://gungame-amxx.org/files/download.php?file=v213c/gg_213c_full.zip",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-gungame/gg_213c_full.zip", "sha256": "6e693826f5eaf2173470c16e009cef02f5205ec80bdb225f76c7526aaf5ebd9c", "size": 864862},
    "sha256": "6e693826f5eaf2173470c16e009cef02f5205ec80bdb225f76c7526aaf5ebd9c",
    "strip": "",
    "files": {

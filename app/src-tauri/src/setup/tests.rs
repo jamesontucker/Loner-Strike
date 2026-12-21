@@ -855,3 +855,207 @@ fn core_setup_lays_practice() {
     assert!(ini.lines().any(|l| l.starts_with("practice ")), "{ini}");
     let _ = std::fs::remove_dir_all(root);
 }
+
+/// Every third-party download the modes, add-ons and Quake sounds fetch has its backup copy on
+/// Loner-Strike's download server (dl.lonerstrike.com/mods/<id>/), with its SHA-256 and size:
+/// the pinned file itself where the catalog pins one. And the authors stay credited.
+#[test]
+fn every_download_has_a_backup_copy() {
+    let res = repo_root();
+    let mut lists: Vec<(String, String, Value)> = components::load_catalog(&res).unwrap().into_iter().map(|c| (c["id"].as_str().unwrap().to_string(), c["credits"].as_str().unwrap_or_default().to_string(), c["fetch"].clone())).collect();
+    let quake: Value = serde_json::from_str(&std::fs::read_to_string(res.join("plugins/configs/quake/sounds.json")).unwrap()).unwrap();
+    lists.push(("addon-quakesounds".into(), quake["_note"].as_str().unwrap().to_string(), quake["fetch"].clone()));
+    let mut n = 0;
+    for (id, credits, fetch) in lists {
+        for item in fetch.as_array().into_iter().flatten() {
+            let url = item["archive"].as_str().or(item["url"].as_str()).unwrap_or_else(|| panic!("{id}: a download without an address"));
+            let b = fetch::Backup::of(item).unwrap_or_else(|| panic!("{id}: {url} has no backup copy"));
+            assert!(b.url.starts_with(&format!("{}{id}/", fetch::BACKUPS)) && b.url.len() > fetch::BACKUPS.len() + id.len() + 1, "{id}: {}", b.url);
+            assert!(b.size > 0, "{id}: {url}");
+            if let Some(sha) = item["sha256"].as_str() {
+                assert_eq!(b.sha256, sha.to_lowercase(), "{id}: {url}: the copy is the pinned file");
+            }
+            assert!(!credits.trim().is_empty(), "{id}: no credits");
+            n += 1;
+        }
+    }
+    assert!(n >= 79, "{n} downloads");
+}
+
+/// The real backup copies (network): each one comes from dl.lonerstrike.com whole, with the
+/// catalog's size and SHA-256. `cargo test -- --ignored live_mod_backup_copies`
+#[test]
+#[ignore]
+fn live_mod_backup_copies() {
+    use sha2::{Digest, Sha256};
+    use std::io::Read;
+    let res = repo_root();
+    let mut items: Vec<Value> = components::load_catalog(&res).unwrap().into_iter().flat_map(|c| c["fetch"].as_array().cloned().unwrap_or_default()).collect();
+    let quake: Value = serde_json::from_str(&std::fs::read_to_string(res.join("plugins/configs/quake/sounds.json")).unwrap()).unwrap();
+    items.extend(quake["fetch"].as_array().cloned().unwrap());
+    for item in &items {
+        let b = fetch::Backup::of(item).unwrap();
+        let mut body = Vec::new();
+        crate::sys::http_download().get(&b.url).send().unwrap().error_for_status().unwrap().read_to_end(&mut body).unwrap();
+        let sha: String = Sha256::digest(&body).iter().map(|x| format!("{x:02x}")).collect();
+        assert_eq!((body.len() as u64, sha.as_str()), (b.size, b.sha256.as_str()), "{}", b.url);
+    }
+}
+
+/// Mode downloads with a backup copy: the original first, the copy on Loner-Strike's download
+/// server when the original can't send that file, each checked. A stand-in server plays both.
+mod backup_copies {
+    use super::*;
+    use std::collections::HashMap;
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+
+    fn sha(b: &[u8]) -> String {
+        use sha2::{Digest, Sha256};
+        Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect()
+    }
+
+    type Hits = Arc<Mutex<HashMap<String, usize>>>;
+
+    /// Answers each path with its (status, body); counts the requests for each
+    fn serve(routes: Vec<(&str, u16, Vec<u8>)>) -> (String, Hits) {
+        let routes: HashMap<String, (u16, Vec<u8>)> = routes.into_iter().map(|(p, s, b)| (p.to_string(), (s, b))).collect();
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", l.local_addr().unwrap());
+        let hits: Hits = Arc::new(Mutex::new(HashMap::new()));
+        let h = hits.clone();
+        std::thread::spawn(move || {
+            for mut s in l.incoming().flatten() {
+                let mut req = [0u8; 4096];
+                let got = s.read(&mut req).unwrap_or(0);
+                let line = String::from_utf8_lossy(&req[..got]).lines().next().unwrap_or("").to_string();
+                let path = line.split(' ').nth(1).unwrap_or("").to_string();
+                *h.lock().unwrap().entry(path.clone()).or_insert(0) += 1;
+                let (status, body) = routes.get(&path).cloned().unwrap_or((404, b"not here".to_vec()));
+                let _ = s.write_all(format!("HTTP/1.1 {status} X\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len()).as_bytes());
+                let _ = s.write_all(&body);
+            }
+        });
+        (base, hits)
+    }
+
+    fn hits(h: &Hits, path: &str) -> usize {
+        h.lock().unwrap().get(path).copied().unwrap_or(0)
+    }
+
+    fn zip_of(files: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut w = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        for (name, data) in files {
+            w.start_file(*name, zip::write::SimpleFileOptions::default()).unwrap();
+            w.write_all(data).unwrap();
+        }
+        w.finish().unwrap().into_inner()
+    }
+
+    /// A single-file item: `to` from base+path, pinned to `good`, its copy at base+copy
+    fn file_item(base: &str, path: &str, to: &str, good: &[u8], copy: Option<&str>) -> Value {
+        let mut it = json!({"url": format!("{base}{path}"), "to": to, "sha256": sha(good)});
+        if let Some(c) = copy {
+            it["mirror"] = json!({"url": format!("{base}{c}"), "sha256": sha(good), "size": good.len()});
+        }
+        it
+    }
+
+    /// Runs fetch_all for a component with these items into a fresh game folder; the folder
+    /// (kept until the result is dropped) and the outcome
+    fn run(items: Vec<Value>) -> (TempDir, Result<(), String>) {
+        let root = TempDir(crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "backups-").unwrap());
+        let hl = root.0.join("Half-Life");
+        fake_game(&hl, "cstrike");
+        let install = install_at(&hl);
+        let res = repo_root();
+        let ctx = Ctx { install: &install, res: &res, progress: &Quiet, store: None };
+        let mut rec = Record::open(&hl.join("cstrike"));
+        rec.begin("mode-test");
+        let tmp = TempDir::new().unwrap();
+        let urls: Vec<String> = items.iter().filter_map(|i| i["archive"].as_str().or(i["url"].as_str()).map(String::from)).collect();
+        let r = components::fetch_all(&mut rec, &ctx, &json!({"name": "Test Mode", "fetch": items}), &tmp);
+        // (the downloads' cache: these addresses are this test's own)
+        for u in urls {
+            let _ = std::fs::remove_file(fetch::cache_dir().join(fetch::cache_name(&u)));
+        }
+        (root, r)
+    }
+
+    fn placed(root: &TempDir, rel: &str) -> Option<Vec<u8>> {
+        std::fs::read(root.0.join("Half-Life/cstrike").join(rel)).ok()
+    }
+
+    #[test]
+    fn the_original_first_and_the_copy_when_it_cant_send_it() {
+        let (a, b) = (b"sound one".to_vec(), b"sound two".to_vec());
+        let (base, h) = serve(vec![("/orig/a.wav", 200, a.clone()), ("/copy/a.wav", 200, a.clone()), ("/copy/b.wav", 200, b.clone())]);
+        // (b.wav: the original answers 404, gone)
+        let (root, r) = run(vec![file_item(&base, "/orig/a.wav", "sound/t/a.wav", &a, Some("/copy/a.wav")), file_item(&base, "/orig/b.wav", "sound/t/b.wav", &b, Some("/copy/b.wav"))]);
+        r.unwrap();
+        assert_eq!(placed(&root, "sound/t/a.wav"), Some(a));
+        assert_eq!(placed(&root, "sound/t/b.wav"), Some(b));
+        assert_eq!(hits(&h, "/copy/a.wav"), 0, "the original worked: its copy isn't touched");
+        assert_eq!((hits(&h, "/orig/b.wav"), hits(&h, "/copy/b.wav")), (1, 1));
+    }
+
+    #[test]
+    fn a_host_that_is_down_goes_straight_to_the_copies() {
+        let (a, b) = (b"sound one".to_vec(), b"sound two".to_vec());
+        let (orig, oh) = serve(vec![("/a.wav", 503, vec![]), ("/b.wav", 503, vec![])]);
+        let (copy, ch) = serve(vec![("/a.wav", 200, a.clone()), ("/b.wav", 200, b.clone())]);
+        let mut items = vec![file_item(&orig, "/a.wav", "sound/t/a.wav", &a, None), file_item(&orig, "/b.wav", "sound/t/b.wav", &b, None)];
+        items[0]["mirror"] = json!({"url": format!("{copy}/a.wav"), "sha256": sha(&a), "size": a.len()});
+        items[1]["mirror"] = json!({"url": format!("{copy}/b.wav"), "sha256": sha(&b), "size": b.len()});
+        let (root, r) = run(items);
+        r.unwrap();
+        assert_eq!(placed(&root, "sound/t/a.wav"), Some(a));
+        assert_eq!(placed(&root, "sound/t/b.wav"), Some(b));
+        assert!(hits(&oh, "/a.wav") > 1, "the original asked again a few times");
+        assert_eq!(hits(&oh, "/b.wav"), 0, "not waited on again");
+        assert_eq!((hits(&ch, "/a.wav"), hits(&ch, "/b.wav")), (1, 1));
+    }
+
+    #[test]
+    fn an_archive_that_changed_upstream_uses_the_copy() {
+        // (no pinned archive sha256, like GitHub's tarballs: only the files inside tell)
+        let good = zip_of(&[("pkg/sound/t/x.wav", b"the tested sound")]);
+        let changed = zip_of(&[("pkg/sound/t/x.wav", b"another sound")]);
+        let (base, h) = serve(vec![("/orig/pkg.zip", 200, changed), ("/copy/pkg.zip", 200, good.clone())]);
+        let item = json!({"archive": format!("{base}/orig/pkg.zip"), "strip": "pkg/", "files": {"sound/t/x.wav": sha(b"the tested sound")},
+            "mirror": {"url": format!("{base}/copy/pkg.zip"), "sha256": sha(&good), "size": good.len()}});
+        let (root, r) = run(vec![item]);
+        r.unwrap();
+        assert_eq!(placed(&root, "sound/t/x.wav").as_deref(), Some(&b"the tested sound"[..]));
+        assert_eq!((hits(&h, "/orig/pkg.zip"), hits(&h, "/copy/pkg.zip")), (1, 1));
+    }
+
+    #[test]
+    fn a_copy_that_isnt_the_file_is_refused() {
+        let a = b"sound one".to_vec();
+        let (base, h) = serve(vec![("/copy/a.wav", 200, b"something else".to_vec())]);
+        let (root, r) = run(vec![file_item(&base, "/orig/a.wav", "sound/t/a.wav", &a, Some("/copy/a.wav"))]);
+        let e = r.unwrap_err();
+        assert!(e.contains("backup copy couldn't be used either"), "{e}");
+        assert_eq!(placed(&root, "sound/t/a.wav"), None, "nothing went in");
+        assert!(hits(&h, "/copy/a.wav") >= 1);
+    }
+
+    #[test]
+    fn without_a_copy_there_is_no_fallback() {
+        let (base, h) = serve(vec![("/copy/a.wav", 200, b"sound".to_vec())]);
+        let item = json!({"url": format!("{base}/orig/a.wav"), "to": "sound/t/a.wav"});
+        let (root, r) = run(vec![item]);
+        assert!(r.unwrap_err().contains("404"));
+        assert_eq!(hits(&h, "/copy/a.wav"), 0);
+        assert_eq!(placed(&root, "sound/t/a.wav"), None);
+    }
+
+    #[test]
+    fn a_copy_needs_its_sha256() {
+        let ok = json!({"mirror": {"url": "https://dl.lonerstrike.com/mods/mode-x/a.wav", "sha256": "A".repeat(64), "size": 1}});
+        assert_eq!(fetch::Backup::of(&ok).map(|b| b.sha256), Some("a".repeat(64)));
+        assert!(fetch::Backup::of(&json!({"mirror": {"url": "https://dl.lonerstrike.com/mods/mode-x/a.wav", "sha256": "abc"}})).is_none());
+        assert!(fetch::Backup::of(&json!({})).is_none());
+    }
+}

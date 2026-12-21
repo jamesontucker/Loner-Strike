@@ -435,19 +435,25 @@ def file_sha(p):
     return h.hexdigest()
 
 
-def download(url, want, to):
-    """The pinned archive into `to` (mirror first when the catalog pins its sha256, as setup does)."""
+def download(url, want, to, backup=None):
+    """The pinned archive into `to`, as setup gets it: with a backup copy (the catalog item's
+    "mirror", dl.lonerstrike.com/mods/...) the original first and the copy after it, checked by
+    the copy's sha256; without one, the mirror's same-named file first when the sha256 is pinned."""
     if to.is_file() and (not want or file_sha(to) == want):
         return None
     base = url.split("?")[0].rsplit("/", 1)[-1]
     why = "no source answered"
-    for u in ([f"{MIRROR}/{base}"] if want else []) + [url]:
+    if backup:
+        tries = [(url, want), (backup["url"], backup["sha256"])]
+    else:
+        tries = ([(f"{MIRROR}/{base}", want)] if want else []) + [(url, want)]
+    for u, sha in tries:
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "loner-strike-check"})
             with urllib.request.urlopen(req, timeout=120) as r, open(to, "wb") as f:
                 for b in iter(lambda: r.read(1 << 20), b""):
                     f.write(b)
-            if not want or file_sha(to) == want:
+            if not sha or file_sha(to) == sha:
                 return None
             why = f"{u} isn't the pinned file (sha256 differs)"
         except OSError as e:
@@ -489,7 +495,7 @@ def rescan(archives, fetch):
                     continue
                 w = archives / archive_dir(item["archive"])
                 w.mkdir(parents=True, exist_ok=True)
-                why = download(item["archive"], item.get("sha256"), w / "download")
+                why = download(item["archive"], item.get("sha256"), w / "download", item.get("mirror"))
                 if why:
                     problems.append(f"{f.stem}: couldn't download {item['archive']} ({why})")
                 elif not (w / "x").is_dir():
