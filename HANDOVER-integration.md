@@ -357,6 +357,10 @@ noise -> r14's behavior. Same rule for any other r15 default resting on win rate
 32-34% plain (A holds forward at te6/alow); new variant = holds on their site + crossfire within 450, mid stays, no posts, eco stack out. Waves:
 mirage (plain/site holds/MD x4), contra (plain/site holds x4), done ~14:30; pooled 4 lanes, half SEs; PROVEN commit only if a side passes ON THE FINAL
 BRAIN (final != brain-r: r14 ZE head + r15).
+## Linux overlay focus FIX merged: linuxchk-120 ebd2e576b (replaces f830ed5bb) -> 4c29074a9. overlay.rs focus_now_linux: present on the app thread,
+then pager-style _NET_ACTIVE_WINDOW via x11-dl once mapped; Linux-only deps gtk/gdkx11 0.18, x11-dl 2.21 (already in the tree via tauri/tao);
+non-Linux stub. Proof (deb, LTO off): GNOME X11 3/3 F9 focused + Esc returns; GNOME Wayland (XWayland) 3/3. Linux r14 ec453f2d .so 1c96a7e0...
+smoke + 4 crafted navs alive. Linux agent done with NERV; Ubuntu left up (paused jurassic agent); winfix's final-pin pass needs the Windows switch later.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
