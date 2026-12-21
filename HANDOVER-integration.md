@@ -46,6 +46,11 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Owner (via coordinator): no PC install until the voice remake and the Linux checks are done; fixes from them come as hashes for a final pin.
+Voice remake agent (PC GPU): r64's voice gate must not overlap its GPU job (expected r23vg ~01:30-02:15, after track B ends). Linux checks
+agent: switches NERV to Ubuntu after winfix's r64 bench pass; owed there - the Linux-only test halves (gamelimits an_old_fence_is_upgraded...,
+remote server_files_are_never_read_through_a_link_out's no-follow cases), the Linux cargo compile, and a CLEAN cs-r13.so from ls-120r13
+40d3bdb8 (the bench one reused its CMake build folder).
 ## INSTALLS ON HOLD (owner via coordinator, 2026-12-20 ~22:3x): "I don't want to install on my PC until everything is done". Do NOT install r64
 (or anything) on the owner's PC, even with all gates and the bench green: finish the gates + bench, report, wait for the coordinator's explicit go.
 The standing install pre-authorization is suspended until then.
