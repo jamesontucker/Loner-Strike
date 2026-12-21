@@ -103,7 +103,7 @@ def sections_in_code():
     return found
 
 
-STYLE_SECTIONS = {"_laugh", "_word", "_short", "_city", "_job_kid", "_job_teen", "_job_young", "_job_mid", "_job_old",
+STYLE_SECTIONS = {"_laugh", "_word", "_short", "_city", "_job_kid", "_job_teen", "_job_young", "_job_mid", "_job_old", "_job_elder",
                   "_fmt", "_hobby", "_emote"}
 
 

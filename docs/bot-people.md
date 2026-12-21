@@ -296,6 +296,12 @@ players). Bot people › Named bots lists them, edits them (kind, play style, th
   woman, its age, where it's from); no two bots on a server share one (`assigned.ini`, `retired.ini`).
   Every voice is invented: Qwen3-TTS voice design from a plain written description, blended and baked
   (experiments/bot-voice/cast), never a copy of a real person.
+- **Ages:** a bot's voice fits the age it says in chat (gm_botchat's made-up life: kid 13-15, teen 15-19,
+  adult 19-34, old 35-48, and about one old bot in ten a grandpa or grandma gamer of 72-88). Voice bands:
+  kid 12-16, teen 15-21, adult 22-45, old 40-90, the very old voices (75-90) only for the grandpa gamers.
+  First a voice of its band near its age, then any of its band, then the nearest age the pack has (a pack
+  from before the 2.0 kid and very old voices). A kid or grandpa gamer on such a stand-in gets one of its
+  own once the pack has it; every other stored voice stays. `gm_botvoice_selftest` checks the match.
 - The voice pack (`addons/amxmodx/data/gm_botvoice`): `voices.ini`, `lines.ini`, `<voice>/<line>.lsv` (the
   made-ahead lines as the game's own voice packets), `<voice>/voice.spk` (the fingerprint), `voice.txt`
   (its calm pitch), `preview/`. The app downloads it once (botvoice/pack.rs, checked by sha256) and puts

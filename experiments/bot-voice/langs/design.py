@@ -5,6 +5,9 @@
 #   2. Base fingerprint (x-vector) of the reference, a bake (Base says a calm line from it), the bake's
 #      fingerprint = voice.spk (and voice.txt: its pitch). Portuguese men get the looser pitch-swing limit.
 # State: design.json (resumable). Stop: create S:/ls-agents/voicelangs2/STOP.
+# The 2.0 age groups (castspec_ages.py): CAST=cast_ages.json STATE=design_ages.json python design.py. Each voice there
+# brings its own check limits ("limits": pitch window, pitch sd, slew; "even": False for the breaking voices, which
+# never get "Even, steady intonation."), English among the languages (not a native cast).
 import os, sys, json, copy, time, glob
 sys.path.insert(0, 'F:/ls-tts'); sys.path.insert(0, 'S:/ls-agents/voicelangs2')
 from vlc2 import *
@@ -15,9 +18,9 @@ import torch, soundfile as sf, goofy
 # its batch stay under this, Whisper runs on the processor, and a call that would go past it is split)
 vlc2.WHISPER_DEV = 'cpu'
 torch.cuda.set_per_process_memory_fraction(0.6, 0)
-C = json.load(open(W + '/cast.json', encoding='utf-8')); R = W + '/refs'; V = W + '/voices'
+C = json.load(open(W + '/' + os.environ.get('CAST', 'cast.json'), encoding='utf-8')); R = W + '/refs'; V = W + '/voices'
 os.makedirs(R, exist_ok=True); os.makedirs(V, exist_ok=True)
-STATE = W + '/design.json'; st = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
+STATE = W + '/' + os.environ.get('STATE', 'design.json'); st = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
 def save(): json.dump(st, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 EVEN = ' Even, steady intonation.'
 EVEN_RU = ' Ровная, спокойная интонация.'
@@ -56,19 +59,25 @@ def ref_check(f, v, text):
     sex, age = v['sex'], v['age']
     hzmax = ((245 if age < 35 else 225) if sex == 'f' else (150 if age < 35 else 135)) + 15; hzmin = 150 if sex == 'f' else 75
     sdmax = 4.2 if sex == 'f' else 3.6
+    lm = v.get('limits')
+    if lm:   # (a kid's or a very old voice: its own window, castspec_ages.py LIMITS)
+        hzmin, hzmax = lm['hz']; sdmax = lm['sd']
     lim = 0.35 if v['wcode'] in ('ja', 'zh', 'ko') else 0.3   # (scripts Whisper may spell another way: kanji/kana, spacing)
     # (Mandarin's tones swing the pitch fast in any calm voice: its takes' median slew was 66, every other language's
     # 47; its limit sits that much higher, as Portuguese men's bakes got a looser one)
     slewmax = 72 if v['code'] == 'zh' else 58
+    if lm:
+        slewmax = lm['slew'] + (14 if v['code'] == 'zh' else 0)
     ok = c <= lim and end_ok(text, h, v['wcode']) and 6.0 <= d <= 13.5 and ft and ft['sd'] <= sdmax and ft['slew'] <= slewmax and hzmin <= ft['hz'] <= hzmax and det == v['wcode']
     calm = (max(0, ft['sd'] - 3.4) + max(0, ft['slew'] - 56) / 20 + max(0, ft['hz'] - hzmax + 15) / 30 + c) if ft else 9
     return bool(ok), calm, dict(dur=round(d, 1), cer=round(c, 2), heard=h, lang=det, hz=round(ft['hz']) if ft else 0, sd=round(ft['sd'], 2) if ft else 0, slew=round(ft['slew']) if ft else 0)
 
 def instruct(v, rnd):
     L = C['langs'][v['code']]; ru = v['code'] == 'ru'
+    even = (v.get('limits') or {}).get('even', True)
     if rnd == 0:
-        return v['native'] + (EVEN_RU if ru else '') + L['calm']
-    return v['en'] + (EVEN if rnd >= 3 or ru else '') + C['calm_en']
+        return v['native'] + (EVEN_RU if ru and even else '') + L['calm']
+    return v['en'] + (EVEN if (rnd >= 3 or ru) and even else '') + C['calm_en']
 
 def designs():
     todo = [n for n in VOX if not (st.get(n) or {}).get('ref') and not (st.get(n) or {}).get('gave_up')]
@@ -157,12 +166,15 @@ def bakes():
     def check(n, rnd, k, f, x, sr):
         v = VOX[n]; t = C['langs'][v['code']]['bake']
         det, pd, pt, h = hear(x, sr, v['wcode']); c = cer(t, h, v['wcode']); ft = goofy.feats(x, sr)
-        g = goofy.goof(ft, reff[n], v['sex']) if ft and reff.get(n) else 9
+        g = goofy.goof(ft, reff[n], v['sex'], v['limits']['bake_hz'][1] - 30 if v.get('limits') else None) if ft and reff.get(n) else 9
         # (the listening test's final bakes (vl_design2.py) took 76 for every voice: 62, first for Portuguese men, threw
         # out most deep men's bakes, where the pitch tracker's octave slips read as fast swings)
         slew = 76
         lim = 0.3 if v['wcode'] in ('ja', 'zh', 'ko') else 0.25
-        ok = c <= lim and end_ok(t, h, v['wcode']) and ft and HZ[v['sex']][0] <= ft['hz'] <= HZ[v['sex']][1] and ft['sd'] <= 3.9 and ft['slew'] <= slew and g <= 1.0
+        hz, sdb = HZ[v['sex']], 3.9
+        if v.get('limits'):   # (a kid's or a very old voice: its own window, its waver)
+            hz, sdb, slew = v['limits']['bake_hz'], v['limits']['sd'] + 0.3, max(slew, v['limits']['slew'] + 12)
+        ok = c <= lim and end_ok(t, h, v['wcode']) and ft and hz[0] <= ft['hz'] <= hz[1] and ft['sd'] <= sdb and ft['slew'] <= slew and g <= 1.0
         sc = (max(0, ft['sd'] - 3.4) + max(0, ft['slew'] - 56) / 20 + 4 * c + g) if ft else 9
         log(n, 'bake', rnd, k, 'ok' if ok else 'no', 'cer %.2f' % c, 'hz %d sd %.2f slew %d goof %.2f' % (ft['hz'], ft['sd'], ft['slew'], g) if ft else '', h)
         return n, f, bool(ok), sc, ft
