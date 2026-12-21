@@ -303,6 +303,10 @@ Merge on its FINAL hash only.
 pistols 24/20, deagle 22/26, AWP 48/29, scout 12/29 (total 106/104), swings follow each run's bot-quota ramp -> noise, not an r15 drop
 (S:\ls-agents\callers15\prac\run\p15r.out, p15fin3b.out). NOTE: Practice weapon kills vary ~2x run to run -> not usable as a brain bar alone.
 Chem retune candidate fin4: r15 de51afe2, sha256 41a6ca84b4d8faf3bb4dd6c626fd6e59280074ef2e5f067cd10b03237f70168a, A/B results ~10:40.
+## brain-r deciding A/Bs (quiet PC, same session, alternating): awp_india still-target 500-1000 u r13c 39% (n28) vs r14 42% (n31), 1000-1500 34 vs 40%,
+all-shot 30.4 vs 30.5%, blind 16 vs 5%, AWP kills/rnd 9.46 both -> the dust2/aztec 43 vs 70% gap = bucket shift (r13 fires edge shots blind; r14 holds
+them -> marginal visible shots) + small n; pooled 500-1000 all-shot 42 vs 42%. zp5 12 pairs: kills 96 vs 81, round ends 36 vs 31, stuck 22 vs 11,
+per-pair 5/6/1 -> noise (ZP paths match r13). Remaining: Practice r13c->r (10:45), dustwood pairs 3-4 (10:36). Shards still suspended.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
