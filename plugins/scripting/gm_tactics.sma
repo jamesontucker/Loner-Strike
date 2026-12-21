@@ -23,6 +23,7 @@
 #include <ls_cmd>
 #include <ls_lang>
 #include <ls_plans>
+#include <ls_botsay>
 
 #define PLUGIN  "GM Tactics"
 #define VERSION "1.0"
@@ -492,32 +493,12 @@ caller_says(caller, id, team, const text[])
 	caller_type(caller, fmt("%s, %s", name[at], text))
 }
 
-// The caller's team chat line. The game drops a line said within 0.66 s of the same player's last one (ReGameDLL
-// Host_Say, m_flLastTalk), and a caller often talks as a round starts - his spot calls, gm_botchat - which is when
-// a held suggestion's answer comes: so a line too soon waits its turn (a few tries) instead of being lost
-// (a line put off keeps the caller's userid: a bot that left in the wait, and whoever took his slot - a person
-// too - says nothing)
-caller_type(caller, const line[], tries = 0, userid = 0)
+// The caller's team chat line: never lost to the game's 0.66 s rule when he's just said something (his spot call
+// for you at the round's start, the plan's name) - ls_botsay.inc puts it off till it can be said, and tries again
+// if it wasn't
+caller_type(caller, const line[])
 {
-	if (!is_user_connected(caller) || !is_user_bot(caller) || (userid && get_user_userid(caller) != userid))
-		return
-	new Float:wait = get_ent_data_float(caller, "CBasePlayer", "m_flLastTalk") + 0.7 - get_gametime()
-	if (wait > 0.0 && wait < 3.0 && tries < 6)
-	{
-		new data[67]
-		data[0] = caller
-		data[1] = tries + 1
-		data[2] = get_user_userid(caller)
-		copy(data[3], charsmax(data) - 3, line)
-		set_task(wait, "task_caller_type", 0, data, sizeof data)
-		return
-	}
-	engclient_cmd(caller, "say_team", line)
-}
-
-public task_caller_type(const data[])
-{
-	caller_type(data[0], data[3], data[1], data[2])
+	ls_bot_say(caller, true, line)
 }
 
 career_count()
@@ -590,7 +571,7 @@ public task_now()
 		new line[48]
 		copy(line, charsmax(line), now)
 		strtolower(line)
-		engclient_cmd(bots[random(nb)], "say_team", line)
+		ls_bot_say(bots[random(nb)], true, line)
 	}
 }
 
