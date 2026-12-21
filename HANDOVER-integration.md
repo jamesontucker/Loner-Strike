@@ -106,6 +106,9 @@ career::localrun::local_night_bot_drop_real. Its 2 real nights (old/fixed) run o
 ## Voice remake a61c78d7a0edd1576: GPU job since 22:59 (S:\ls-agents\voiceremake, ~4.5 GB VRAM then ls-tts-vk ~3 GB, Whisper CPU 3-6 threads);
 gpu-want handshake tested end to end 23:09 (off the card and F:\gpu-lock gone in 75 s); whole chain waits (<= 4 h) while gpu-want exists; GPU done
 ~06:00-07:00, then pack + QC on CPU; pack hash comes to integration for the final pin.
+## Merged for the final pin so far (feat14-120): deck a9f90b099, botfriends b7483fb9c, MOTD 70e222beb, mirrormods dab6c5f15, ReHLDS ls12
+7999ade5a (rehlds12 filtered cargo 81/0/10 ign; full run pending). r64 bots.config: 1241 passed / 18 failed (= 12 deck + 6 botfriends, both fixed
+above) / 87 skipped; botchat 16/0. r14's foundation.rs commit goes on 7999ade5a or later (told).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
