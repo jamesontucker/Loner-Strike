@@ -148,6 +148,9 @@ The FINAL PIN's person16/personh/personcc must take NIGHT-lock too (wrap them). 
 ## careerroles a21fca542ae40a616 (careerroles-120, local 571a2f728 so far): REAL bug fixed there - gm_botchat heard_line returned before
 gm_tactics when "Typed chat" or "Bots answer your chat" was Off, so plan calls/suggestions/overrules did nothing for those players; (c) proves it
 with gm_botchat_humans 0. Runner S:\ls-agents\careerroles\night.ps1 (after COOPCOACH + reviewfix's NIGHTEND, NIGHT-lock). r64 personh PASS.
+## Brain plan change (coordinator ~01:15, owner approved smarter bot callers): a callers agent builds ls-120r15 on r14 + app branch callers-120
+(Career caller experience, calling-read display). FINAL brain = r15 if it passes, else r14. The sniper agent publishes ONCE from the final brain
+(holds the release + foundation.rs pin until then). Tactics proofs must land on the final brain. Final pin later. (Sniper + tactics5 told.)
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
