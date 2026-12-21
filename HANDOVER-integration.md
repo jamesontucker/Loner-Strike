@@ -166,6 +166,10 @@ r23vg exits NOTQUIET (10) instead of running if not quiet in 90 min. Rerun task 
 ## r15 CANDIDATE (callers a226b5c39328e398e): ls-120r15 e97fa40a, S:\ls-agents\callers15\brain-d.dll sha256 e26a9679...0bd6 (clean fresh-clone
 MSBuild); app callers-120 3207ddd6d (off feat14 02894a005; career:: 443/0, Playwright career 196/0, gm_people amxxpc clean). Not final: r13/r14
 regression proofs owed. Its runners hold on WAITING-integration (servers stopped for the r64 voice gate).
+## r14 A/B (interim ~02:10): awareness works on its own measures (dry peeks 4.28 -> 0.68/rnd, blind long shots ~halved, fps = r13c); trade shows
+nothing yet (-> default 0 if round 2 agrees). REGRESSION SUSPECT in the sniper commits (awareness off): still visible AWP targets hit 61->40%
+(500-1000 u), 51->30% (1000-1500 u), kills/holder-round 0.76 -> 0.57 (~1.7 SE); shot choice not aim. Bisect queued (edge / offangle / "shot now"
+gap exception in 31e42aba/b0121426). r14 not final until settled; r15 (callers) told to rebase onto r14's final.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
