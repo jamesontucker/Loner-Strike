@@ -426,6 +426,12 @@ scanned: 1 author, 0 Co-Authored-By/Claude, no secrets). Zip regamedll-bin-5.30.
 fba67a213 MERGED -> e748f3520 (REGAMEDLL -> ls31, LINUX_FOUNDATIONS c73f85d150118f3f29745559 = ls31 + ReHLDS ls12 + Reunion 0.2.0.34; old entries kept).
 PC tests: --ignored pinned_brain_installs PASS (real download, mirror first, sha); setup::/remote::/setup_api:: 92/1 (edited_configs_are_kept = CRLF
 clone artifact; check in the LF gate tree); the_current_linux_foundation_is_known PASS. awp2 stays a follow-up (all off).
+## reviewfix-120 0d23ae9e7 (rebased on feat14 22a9fce57; merge after its rebased cargo/checks rerun): 9b2ddb018 Version 2.0.0 (tauri.conf, Cargo,
+package*, CHANGELOG "## 2.0.0", semver dev-dep; tests compat::version_2_0_0_everywhere_and_updates_reach_it + whats-new-200.spec; updater semver
+1.1.0/1.2.0 -> 2.0.0); 1f525276e editor tour Cover/Light/Spawns/Play (old step keys out of 45 languages); 0d23ae9e7 PL-11: can't happen
+(BotProfile_Career.db holds only tonight's bots) - quota hygiene kept + tests. Real nights old/fixed gm_scrim PASS (NIGHT-lock). NEEDS-A-PERSON.md
+rewritten (164 boxes, 10 areas; old kept). Its "I18N 1 / ENGLISH 1": the gate's checks (i18n-check, -rust, -game-to-app, -studio-nodes, botlang-choices,
+us-english --check, i18n-keys-check) are all 0 on feat14 head -> asked which checker it used.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
