@@ -479,7 +479,11 @@ impl Driver {
     fn voice_request(&self, line: &str) -> std::io::Result<()> {
         let dir = self.data.join("lsvoice");
         std::fs::create_dir_all(&dir)?;
-        let name = format!("{}-test-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0), self.said.len());
+        // (each request its own file, as ls-voice numbers them: the "heard" and "ask" of one line are written in the
+        // same millisecond, and one name for both put the second over the first)
+        static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let n = N.fetch_add(1, Ordering::SeqCst);
+        let name = format!("{}-{}-{n}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0), std::process::id());
         let tmp = dir.join(format!("{name}.tmp"));
         std::fs::write(&tmp, format!("{line}\n"))?;
         std::fs::rename(&tmp, dir.join(format!("{name}.cmd")))
