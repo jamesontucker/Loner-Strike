@@ -76,6 +76,10 @@ commit goes on top. PC: unit 52/0, a2s 1/2/0 pass, bots kept over join/leave. Be
 sets motdfile to no_motd.txt (the local player joins first). Fix winfix-120 32f49dc39 (app_api.rs server_start_lines: motdfile before map; test
 the_first_join_never_opens_valves_motd) -> merged 70e222beb. Owner's PC (read-only check): same stock motd.txt, so installs 4/5 showed it too.
 Live check owed on the final pin's bench pass.
+## reviewfix a34156d005b4a237b (reviewfix-120, S:\ls-agents\reviewfix): PL-11 random bot in a Career night = real (bot_add raises bot_quota;
+a listed bot leaving mid-live gets a random fill, lsc_keep_teams re-add leaves quota want+1); fix gm_scrim 7451dff11 + ignored test
+career::localrun::local_night_bot_drop_real. Its 2 real nights (old/fixed) run on a copy of integration\game only after COOPCOACH in r23a.log
+(the person nights share HKCU Half-Life) and not while WAITING-integration is up.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
