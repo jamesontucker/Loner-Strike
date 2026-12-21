@@ -30,6 +30,31 @@ mod tests {
         std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/compat/1.0/").to_string() + rel).unwrap_or_else(|e| panic!("tests/compat/1.0/{rel}: {e}"))
     }
 
+    /// 2.0.0 everywhere: the version the app shows and writes (the footer and About read Tauri's
+    /// package version from tauri.conf.json; the MCP server, the uninstall log and saved files use
+    /// Cargo's) is the same in tauri.conf.json, Cargo.toml and package.json; CHANGELOG.md has its
+    /// section (What's new and the release notes read "## <version>"); and Tauri's updater, which
+    /// offers a release whose semver is greater than the running app's, offers it to 1.1.0 users
+    /// and to the 1.2.0-labeled test builds, and not again to 2.0.0 itself.
+    #[test]
+    fn version_2_0_0_everywhere_and_updates_reach_it() {
+        let conf: serde_json::Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let pkg: serde_json::Value = serde_json::from_str(include_str!("../../ui/package.json")).unwrap();
+        assert_eq!(APP_VERSION, "2.0.0");
+        assert_eq!(conf["version"], APP_VERSION, "tauri.conf.json");
+        assert_eq!(pkg["version"], APP_VERSION, "app/ui/package.json");
+        let heading = format!("## {APP_VERSION}");
+        assert!(include_str!("../../../CHANGELOG.md").lines().any(|l| l.trim() == heading), "CHANGELOG.md has no {heading}: What's new would show nothing after the update");
+        let v = |s: &str| semver::Version::parse(s).unwrap();
+        for old in ["1.0.0", "1.0.3", "1.1.0", "1.2.0"] {
+            assert!(v(APP_VERSION) > v(old), "{old} isn't offered {APP_VERSION}");
+        }
+        assert!(v(APP_VERSION) <= v("2.0.0"), "2.0.0 is offered itself again");
+        // (shared servers and co-op Career: 2.0.x apps play together, a 1.x one is asked to update)
+        assert!(crate::control::same_series("2.0.1", APP_VERSION));
+        assert!(!crate::control::same_series("1.1.0", APP_VERSION) && !crate::control::same_series("1.2.0", APP_VERSION));
+    }
+
     #[test]
     fn compat_newer_messages() {
         let m = newer("map project", Some("1.4.2"));
