@@ -24,6 +24,19 @@ async function shot(page: Page, name: string) {
 
 type Ed = { getState: () => { doc: { brushes: { id: number }[]; revision: number }; sel: { brushes: number[] }; preview: unknown; working: number; select: (s: object) => void } };
 
+/** Pages that are reloading (openWithBox): WebKit reports a fetch the old page had in flight as a page
+ *  error ("Fetch API cannot load ... due to access control checks"), the 3D view's models, the long
+ *  polls; not the page's error, as in editor-insights.spec.ts. Only then. */
+const reloading = new WeakSet<Page>();
+const pageErrors = (page: Page) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => {
+    if (reloading.has(page) && /due to access control checks/.test(String(e))) return;
+    errors.push(String(e));
+  });
+  return errors;
+};
+
 async function openWithBox(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem("ls.editor.nav", JSON.stringify({ preset: "unreal", speed: 3 }));
@@ -40,11 +53,13 @@ async function openWithBox(page: Page) {
   // (the push spec's box: its corner is on the starting camera's line, its top face under the middle)
   const r = await api(page, "/api/tools/editor/cmd", { op: "add_box", min: [-192, -64, 0], max: [-64, 64, 128], texture: "CRATE01" });
   const id = r.created.brushes[0] as number;
+  reloading.add(page);
   await page.reload();
   const back = page.getByRole("button", { name: /^Back to/ });
   if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
   await page.locator(".ed-pane").first().waitFor();
   await page.waitForTimeout(2500);
+  reloading.delete(page);
   // (the press's pointer, for the events the system would send)
   await page.evaluate(() => window.addEventListener("pointerdown", (e) => ((window as unknown as { __pid: number }).__pid = e.pointerId), true));
   return id;
@@ -78,8 +93,7 @@ async function lose(page: Page, how: "pointercancel" | "blur" | "lostpointercapt
 }
 
 test("a face push lost mid-drag keeps what it got to as one undo step, then moves nothing", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  const errors = pageErrors(page);
   const id = await openWithBox(page);
   await page.locator(".ed-layouts button").nth(0).click(); // Single
   for (const how of ["pointercancel", "lostpointercapture", "blur"] as const) {
@@ -124,8 +138,7 @@ test("a face push lost mid-drag keeps what it got to as one undo step, then move
 });
 
 test("in the Top view a lost press draws no box, picks nothing and moves nothing", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  const errors = pageErrors(page);
   const id = await openWithBox(page);
   await page.locator(".ed-layouts button").nth(0).click(); // Single
   await page.getByRole("button", { name: "Top", exact: true }).first().click();
@@ -209,8 +222,7 @@ async function gizmoSpot(page: Page): Promise<[number, number]> {
 }
 
 test("a 3D gizmo move is one undo step; lost mid-drag it moves nothing and stops following", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  const errors = pageErrors(page);
   const id = await openWithBox(page);
   await page.locator(".ed-layouts button").nth(0).click(); // Single
   await page.evaluate((b) => (window as unknown as { __lsEditor: Ed }).__lsEditor.getState().select({ brushes: [b], entities: [], face: null }), id);
