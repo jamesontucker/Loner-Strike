@@ -240,6 +240,8 @@ links to ID 0 or missing areas = corrupt, null checks in the other nav-load loop
 links; stock loader, likely r13 too - r13c run queued). brain-n gates: fuzz/ride/lsp/crafted navs alive 0 dumps; dustwood r14 no round end in
 window (more stuck) + zp5ab 1/0/1 vs 0/0/0 -> longer same-session A/B required before "noise"; holdtest 0/6 in 3 of 6 runs -> cause owed.
 Build waited for a slot 07:13 (callers15 held 2 slots for sims) -> asked callers15 to free one. Full-suite shards (5) running since 07:03.
+## callers15 freed slot3 (keeps slot1 only). r15 candidate pre-rebase: 92053525 / brain-fin2 a3fae8b5; app callers-120 dce21260c (mcp:: 92/0, 8 new
+switches, bot_ls_plan_rotate default 0 - ask why in its final report). Rebases onto r14 8d9e9473 when built.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
