@@ -221,7 +221,11 @@ pin adds the full default config (large+small) + LS_WEBKIT_ALL=1 WebKit, with an
 cargo test --no-fail-fast into target-gn (tn-base.log), release slot, then S:\ls-agents\integration\ed13\pwfull.ps1 -Runs "full wkall" -Tag base
 (copy of pwed13: default config, every spec large+small -> pw-fullbase.out / out-fullbase; then LS_WEBKIT_ALL=1 every spec webkit ->
 pw-wkallbase.out / out-wkallbase; log pwbase.log). First start 06:47 stopped by me (mk.ps1's 6 h limit too short), restarted 06:5x.
-Lists by area go to the coordinator after each pass (it spawns a triage agent). FYI: a Windows Firewall notification dialog process
+Lists by area go to the coordinator after each pass (it spawns a triage agent).
+SHARDED (coordinator): after the cargo step, pwfull.ps1 now starts guarded 20 h tasks sh-<kind><i>of<n><Tag> (cmd files in
+ed13\sh\) running ed13\pwshard.ps1: Chromium full 3 shards (K 1-3) + WebKit all 2 shards (K 11-12) side by side, each with its own tools-dev
+(port 8510+K), Vite (5510+K, own cache/config), game copy (robocopy hl13 -> ed13\sh\<name>\hl), app dir and outputs (ed13\pw-<name>.out/.log,
+sh\<name>\out). The FINAL PIN runs the same way from the start. First failing list goes out as soon as any shard ends. FYI: a Windows Firewall notification dialog process
 (rundll32 FirewallControlPanel, PID 16912) has been open on the PC since 2026-12-19 06:55 - not from tonight.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
