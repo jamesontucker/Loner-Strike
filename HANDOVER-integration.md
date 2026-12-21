@@ -68,6 +68,10 @@ ReHLDS ls12 = ls11 3d97bc4 + CI cfaf17b (rcedit FileDescription "Loner-Strike ga
 timed gates: F:\ls-dev\c13\quietpc.ps1 raises F:\ls-buildslots\WAITING-integration and waits (<= 90 min) until no other agent's hlds under
 S:\ls-agents\ runs; r23vg.cmd calls it first and drops the marker on every exit (old: r23vg-before-quiet.cmd). tactics5 a0eca9d78b890e058
 (12 lanes, S:\ls-agents\tactics5) and the r14 agent hold off while it is up.
+## ReHLDS ls12 (rehlds12 a1a9b0f8996c86922): released 3.15.0.896-ls12 (tag cfaf17b = ls11 3d97bc4 + build.yml rcedit; CI 50747901378 green),
+zip 50118f3f..., hlds.exe 287601ac..., swds.dll cbf6379a..., engine_i486.so d22d6b61...; on GitHub + dl.lonerstrike.com. Pin rehlds-ls12-120
+3a1726b9f (foundation.rs only: REHLDS -> ls12, new LinuxFoundation 741d8ce250118f3f29745559). Merge after its cargo counts; r14's foundation
+commit goes on top. PC: unit 52/0, a2s 1/2/0 pass, bots kept over join/leave. Bench firewall shot after winfix (~01:30). Linux agent told.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
