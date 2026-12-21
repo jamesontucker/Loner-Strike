@@ -349,6 +349,27 @@ test("team: a player's mic habit on his card: yours can be set, another clan's o
   await shot(page, "card-mic");
 });
 
+test("team: the caller's read, how long each has played with the clan, and a new player's chemistry", async ({ page }) => {
+  // (together.rs: role.reads from the same fn as the night file's numbers; together's seasons per player)
+  const v = team() as V & { role: Record<string, unknown>; together: unknown };
+  v.role = { ...v.role, caller: "celery", reads: { celery: { read: "sharp", style: "careful" }, leek: { read: "raw", style: "aggressive" } } };
+  v.together = { leek: { seasons: 3, chem: 74 }, nap: { seasons: 0, chem: 12 }, celery: { seasons: 3, chem: 74 } };
+  const c = career(v);
+  await openTeam(page, c);
+  const line = page.locator("#cs-role [data-role-line]");
+  await line.getByRole("button", { name: "Change..." }).click();
+  await expect(line.locator("[data-calling-read]")).toContainText("Reads the game: sharp · Style: careful");
+  await page.getByRole("button", { name: "Vex, Entry" }).click();
+  const sheet = page.locator(".team-sheet");
+  await expect(sheet.locator("[data-together]")).toContainText("Played together: 3 seasons");
+  await page.getByRole("button", { name: "Sable, AWPer" }).click();
+  await expect(sheet.locator("[data-together]")).toContainText("Played together: first season");
+  await page.locator(".team-lfc .team-pers").first().click();
+  await expect(sheet.locator("[data-no-chem]")).toHaveText("A new player starts with no chemistry with your team. It builds over the nights you play together.");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "card-together");
+});
+
 test("team: without the game's models the portraits and stage keep their stand-ins", async ({ page }) => {
   const c = career(team());
   await open(page, { section: "career", handle: c.handle });

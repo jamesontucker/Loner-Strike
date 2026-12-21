@@ -234,6 +234,10 @@ pub fn people_ini(c: &Career, players: &[&Player]) -> String {
 pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> String {
     let mut out = vec!["; Written by Loner-Strike for a Career night (read only on one).".to_string(), "[people]".into()];
     for p in players {
+        // (callxp: their calling experience; chem: their average chemistry with the others of their clan
+        // in tonight's lineup, 0 with none; the brain: ls_bot caller / ls_bot chem, together.rs)
+        let callxp = super::together::call_xp(c, p).round().clamp(0.0, 100.0) as u8;
+        let chem = super::together::chem_with(c, p, players);
         let mut p = super::people::tonight(p);
         if let Some(n) = n {
             let (a, t) = super::lockermem::nudge(c, n, &p.id);
@@ -265,7 +269,7 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
             m => format!(" micspam={m}"),
         };
         // (utility: the scouting rating; the bot brain plays their grenades by it, ls_bot utility)
-        let words = format!("{}{region} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={}{micspam}", traits.join(" "), p.stats.aim, p.stats.reflexes, p.stats.aggression, p.stats.teamwork, p.stats.utility.min(100));
+        let words = format!("{}{region} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={} callxp={callxp} chem={chem}{micspam}", traits.join(" "), p.stats.aim, p.stats.reflexes, p.stats.aggression, p.stats.teamwork, p.stats.utility.min(100));
         // (the in-game name: gm_people takes the tag off by its own rules, and reads a name with a bar
         // in it, "bH|Vex", as the fields before the last two)
         out.push(people_line(&super::clan::game_name(c, p), arch, words.split_whitespace().map(String::from).collect()));
@@ -281,9 +285,10 @@ const PEOPLE_FIXED: usize = 199;
 const PEOPLE_WORD: usize = 31;
 
 /// The words a [people] line can't do without: who they are to gm_people (sex, voice), how they play
-/// (the skills, utility, temper, style), their mic spam and region. Everything else is a trait
+/// (the skills, utility, calling experience, chemistry, temper, style), their mic spam and region.
+/// Everything else is a trait
 fn people_key(w: &str) -> bool {
-    ["sex=", "voice=", "micspam=", "aim=", "reflexes=", "aggression=", "teamwork=", "utility=", "temper=", "style=", "region="].iter().any(|k| w.starts_with(k))
+    ["sex=", "voice=", "micspam=", "aim=", "reflexes=", "aggression=", "teamwork=", "utility=", "callxp=", "chem=", "temper=", "style=", "region="].iter().any(|k| w.starts_with(k))
 }
 
 /// A [people] line, "name|arch|words", that gm_people reads whole: as it is when it fits; else the
@@ -823,7 +828,10 @@ mod tests {
         assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
         let people = people_ini(&c, &all);
         let leek_util = home[0].stats.utility;
-        assert!(people.contains(&format!("\r\n[aSc]Vex|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us sex=man aim=78 reflexes=74 aggression=82 teamwork=52 utility={leek_util}\r\n")), "{people}");
+        let leek_xp = super::super::together::call_xp(&c, home[0]).round() as u8;
+        let leek_chem = super::super::together::chem_with(&c, home[0], &all);
+        assert!(leek_chem > 0, "Vex has played with his clan");
+        assert!(people.contains(&format!("\r\n[aSc]Vex|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us sex=man aim=78 reflexes=74 aggression=82 teamwork=52 utility={leek_util} callxp={leek_xp} chem={leek_chem}\r\n")), "{people}");
         assert!(people.contains("\r\n[aSc]Mara|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us sex=woman aim=62"), "{people}");
         // a style in the traits wins over the position's
         assert!(people.contains("\r\n[aSc]Jace|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
@@ -844,12 +852,16 @@ mod tests {
         for p in &all {
             let name = super::super::clan::game_name(&c, p);
             let line = lines.iter().find(|l| l.starts_with(&format!("{name}|"))).unwrap_or_else(|| panic!("{name}\n{people}"));
-            assert!(line.ends_with(&format!(" utility={}", p.stats.utility)), "{line}");
+            assert!(line.contains(&format!(" utility={} callxp=", p.stats.utility)), "{line}");
+            // (and their calling experience and chemistry with tonight's clanmates: ls_bot caller / chem)
+            let xp = super::super::together::call_xp(&c, p).round() as u8;
+            let chem = super::super::together::chem_with(&c, p, &all);
+            assert!(line.ends_with(&format!(" callxp={xp} chem={chem}")), "{line}");
         }
         for (who, want) in [("Vex", 10), ("Sable", 90)] {
             let name = super::super::clan::game_name(&c, c.players.iter().find(|p| p.name == who).unwrap());
             let line = lines.iter().find(|l| l.starts_with(&format!("{name}|"))).unwrap_or_else(|| panic!("{name}\n{people}"));
-            assert!(line.ends_with(&format!(" utility={want}")), "{line}");
+            assert!(line.contains(&format!(" utility={want} ")), "{line}");
         }
     }
 

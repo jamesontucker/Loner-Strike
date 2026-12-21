@@ -46,7 +46,8 @@
 	(people_get), which plays the bot by them instead of by its name; aggression and teamwork are
 	what the bot brain is told (send_persona) instead of what the traits make of them; utility
 	(Career's scouting rating) is how well the brain has it use grenades (ls_bot utility), else
-	its skill.
+	its skill. callxp= and chem= (0-100, Career only) are a player's calling experience and his
+	chemistry with tonight's clanmates (ls_bot caller / ls_bot chem; -1 without: neutral).
 	Hobbies: people.ini's [hobbies] lists them ("id|how common", 160 at most; Bot people > Hobbies),
 	a third field "region=uk:12 age=kid:0" (trait=value:weight, the last that fits wins) how common
 	one is for some people: then the hobbies are worked out again once who the bot is is settled
@@ -160,6 +161,9 @@ new g_FixAim[MAX_FIXED], g_FixReflex[MAX_FIXED]
 new g_FixAggr[MAX_FIXED], g_FixTeam[MAX_FIXED]
 // ... and how well the bot brain has them use grenades, 0-100 (-1: by their skill)
 new g_FixUtil[MAX_FIXED]
+// ... and a Career player's calling experience (callxp=) and his chemistry with tonight's clanmates (chem=),
+// 0-100 (-1: not told, so the brain plays them neutral)
+new g_FixCallXp[MAX_FIXED], g_FixChem[MAX_FIXED]
 // a voice from the bot voice pack, picked for them (voice=<id>, Named bots' Voice; "" none): gm_botvoice asks
 // for it (people_voice) and keeps it as a card's voice
 new g_FixVoice[MAX_FIXED][24]
@@ -340,6 +344,8 @@ send_persona(id)
 		server_cmd("ls_bot %d persona -1 -1 -1 1 1 -1", id)
 		server_cmd("ls_bot %d chatter -1", id)
 		server_cmd("ls_bot %d utility -1", id)
+		server_cmd("ls_bot %d caller -1", id)
+		server_cmd("ls_bot %d chem -1", id)
 		return
 	}
 	if (!person(id))
@@ -364,6 +370,11 @@ send_persona(id)
 	// how well it uses grenades, 0-100: a [people] entry's utility= (Career's scouting rating);
 	// -1 when it has none, so the brain goes by its skill (an older brain ignores it)
 	server_cmd("ls_bot %d utility %d", id, person_utility(id))
+	// a Career player's calling experience and chemistry with his clanmates tonight, 0-100: how well he reads
+	// the game when he calls, and how readily he trades, covers and follows the call; -1 outside Career
+	// (neutral; an older brain ignores both)
+	server_cmd("ls_bot %d caller %d", id, person_callxp(id))
+	server_cmd("ls_bot %d chem %d", id, person_chem(id))
 }
 
 // A person's grenade rating from its [people] entry, 0-100 (-1: none)
@@ -371,6 +382,20 @@ person_utility(id)
 {
 	new f = g_FixOf[id]
 	return f >= 0 ? g_FixUtil[f] : -1
+}
+
+// A Career person's calling experience from its [people] entry, 0-100 (-1: none)
+person_callxp(id)
+{
+	new f = g_FixOf[id]
+	return f >= 0 ? g_FixCallXp[f] : -1
+}
+
+// A Career person's chemistry with tonight's clanmates from its [people] entry, 0-100 (-1: none)
+person_chem(id)
+{
+	new f = g_FixOf[id]
+	return f >= 0 ? g_FixChem[f] : -1
 }
 
 // The aggression and teamwork (0-1) the brain plays a bot by, and its playstyle (person() first)
@@ -591,6 +616,7 @@ read_fixed(const line[])
 		g_FixTrait[f][t] = -1
 	g_FixHobby[f][0] = g_FixHobby[f][1] = -1
 	g_FixAim[f] = g_FixReflex[f] = g_FixAggr[f] = g_FixTeam[f] = g_FixUtil[f] = -1
+	g_FixCallXp[f] = g_FixChem[f] = -1
 	g_FixSex[f] = -1
 	g_FixVoice[f][0] = 0
 	g_FixSpam[f] = -1
@@ -641,6 +667,17 @@ read_fixed(const line[])
 		if (equal(tok, "utility=", 8))
 		{
 			g_FixUtil[f] = clamp(str_to_num(tok[8]), 0, 100)
+			continue
+		}
+		// callxp=NN and chem=NN (0-100): calling experience and chemistry with tonight's clanmates (send_persona)
+		if (equal(tok, "callxp=", 7))
+		{
+			g_FixCallXp[f] = clamp(str_to_num(tok[7]), 0, 100)
+			continue
+		}
+		if (equal(tok, "chem=", 5))
+		{
+			g_FixChem[f] = clamp(str_to_num(tok[5]), 0, 100)
 			continue
 		}
 		new t, v
@@ -1981,6 +2018,10 @@ public n_get(plugin, params)
 		return g_FixOf[id] >= 0 ? g_FixReflex[g_FixOf[id]] : -1
 	if (equal(key, "utility"))
 		return person_utility(id)
+	if (equal(key, "callxp"))
+		return person_callxp(id)
+	if (equal(key, "chem"))
+		return person_chem(id)
 	// "woman": 1 for a woman, 0 for a man (her voice, how she's talked about, AI Conversation)
 	if (equal(key, "woman"))
 		return is_woman(id) ? 1 : 0
@@ -2583,13 +2624,23 @@ public cmd_selftest()
 	st_check(fHi >= 0 && g_FixUtil[fHi] == 85 && g_FixAim[fHi] == 70 && g_FixTeam[fHi] == 40, fmt("[people] utility=85 read beside aim= and teamwork= (%d)", fHi >= 0 ? g_FixUtil[fHi] : -2))
 	st_check(fNone >= 0 && g_FixUtil[fNone] == -1, "[people] without utility=: none (the brain goes by skill)")
 	st_check(fOver >= 0 && g_FixUtil[fOver] == 100, "[people] utility=150: 100")
+	// 6b. callxp= and chem= (Career's calling experience and chemistry): the same, kept 0-100, -1 without
+	read_fixed("[uT]StCallHi|-|temper=chill aim=70 utility=85 callxp=64 chem=37")
+	read_fixed("StCallNone|-|temper=chill aim=70 reflexes=60")
+	read_fixed("StCallOver|-|callxp=150 chem=250")
+	read_fixed("StCallLow|-|callxp=-5 chem=0")
+	new fCHi = fixed_index("StCallHi"), fCNone = fixed_index("StCallNone"), fCOver = fixed_index("StCallOver"), fCLow = fixed_index("StCallLow")
+	st_check(fCHi >= 0 && g_FixCallXp[fCHi] == 64 && g_FixChem[fCHi] == 37 && g_FixUtil[fCHi] == 85, fmt("[people] callxp=64 chem=37 read beside utility= (%d %d)", fCHi >= 0 ? g_FixCallXp[fCHi] : -2, fCHi >= 0 ? g_FixChem[fCHi] : -2))
+	st_check(fCNone >= 0 && g_FixCallXp[fCNone] == -1 && g_FixChem[fCNone] == -1, "[people] without callxp= and chem=: none (the brain plays neutral)")
+	st_check(fCOver >= 0 && g_FixCallXp[fCOver] == 100 && g_FixChem[fCOver] == 100, "[people] callxp=150 chem=250: 100")
+	st_check(fCLow >= 0 && g_FixCallXp[fCLow] == 0 && g_FixChem[fCLow] == 0, "[people] callxp=-5 chem=0: 0")
 
 	// 7. a long [people] line keeps its last fields (PL-6: a Career card with every trait was cut at 199 characters,
 	// "micspam=music" read as "micspam=musi"); one past the buffer has the rest left out, not read as a line
 	{
 		static text[1800]
 		new long[1200], n
-		formatex(text, charsmax(text), "[people]^n[bH]StLong|-|humor=goofy warmth=neutral talk=spammer ego=showoff age=adult skill=average temper=normal style=objective region=us sex=woman aim=100 reflexes=100 aggression=100 teamwork=100 voice=us_woman_bright_03 utility=55 micspam=music^n")
+		formatex(text, charsmax(text), "[people]^n[bH]StLong|-|humor=goofy warmth=neutral talk=spammer ego=showoff age=adult skill=average temper=normal style=objective region=us sex=woman aim=100 reflexes=100 aggression=100 teamwork=100 voice=us_woman_bright_03 utility=55 callxp=48 chem=71 micspam=music^n")
 		for (n = 0; n < 1100; n++)
 			long[n] = 'x'
 		long[n] = 0
@@ -2600,6 +2651,7 @@ public cmd_selftest()
 		read_people_file(path, true)
 		delete_file(path)
 		new fLong = fixed_index("StLong"), fHuge = fixed_index("StHuge"), fAfter = fixed_index("StAfter"), fJunk = fixed_index("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+		st_check(fLong >= 0 && g_FixCallXp[fLong] == 48 && g_FixChem[fLong] == 71, fmt("a Career line with every trait: callxp=48 and chem=71 read (%d %d)", fLong >= 0 ? g_FixCallXp[fLong] : -9, fLong >= 0 ? g_FixChem[fLong] : -9))
 		st_check(fLong >= 0 && g_FixSpam[fLong] == 1 && g_FixUtil[fLong] == 55 && g_FixAim[fLong] == 100, fmt("a Career line with every trait, a voice and long values: micspam=music and utility=55 read (%d %d)", fLong >= 0 ? g_FixSpam[fLong] : -9, fLong >= 0 ? g_FixUtil[fLong] : -9))
 		st_check(fHuge >= 0 && g_FixAim[fHuge] == 40 && fAfter >= 0 && g_FixAim[fAfter] == 33 && fJunk < 0, fmt("a line past 1023 characters: its start read, the rest left out, the next line read as itself (%d %d %d, %d chars)", fHuge, fAfter, fJunk, strlen(text)))
 	}

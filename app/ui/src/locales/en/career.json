@@ -2782,7 +2782,12 @@
     "trailWhy": "Plan trail: your route in the plan shows on the ground in freeze time. Handy while you learn the plans; turn it off once you know them.",
     "change": "Change...",
     "done": "Done",
-    "lineCaller": "{{name}} calls"
+    "lineCaller": "{{name}} calls",
+    "readsGame": "Reads the game",
+    "reads": { "sharp": "sharp", "average": "average", "raw": "raw" },
+    "callStyle": "Style",
+    "styles": { "aggressive": "aggressive", "careful": "careful", "creative": "creative" },
+    "readInfo": "From skill, calling experience and teamwork. Calling experience grows with every round called. The style comes from how this player likes to play."
   },
   "practice": {
     "title": "Practice",
@@ -4034,7 +4039,13 @@
       "never": "never (types)"
     },
     "micAuto": "Automatic ({{habit}})",
-    "micInfo": "How much this player talks on the voice chat on Career nights, instead of typing. Talk vs type on the Bots page sets the overall level; someone who loves the mic talks well above it, someone shy mostly types. Automatic goes by who they are: how chatty, how old, how much of a show-off."
+    "micInfo": "How much this player talks on the voice chat on Career nights, instead of typing. Talk vs type on the Bots page sets the overall level; someone who loves the mic talks well above it, someone shy mostly types. Automatic goes by who they are: how chatty, how old, how much of a show-off.",
+    "together": "Played together",
+    "togetherSeasons_one": "{{count}} season",
+    "togetherSeasons_other": "{{count}} seasons",
+    "togetherFirst": "first season",
+    "togetherInfo": "Teammates who have played together longer trade and cover each other a little better and follow the call with less hesitation. It builds slowly over the nights you play together, so a clearly better player is still worth bringing in.",
+    "noChem": "A new player starts with no chemistry with your team. It builds over the nights you play together."
   },
   "more": {
     "events": {
