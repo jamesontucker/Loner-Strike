@@ -387,6 +387,10 @@ d45bef5ace6e34dda699fa0eadc2ac353c5eda3c34eded704be08e3c1a237277; app callers-12
 Rotate recheck (4 lanes, half SEs): off worse mirage 6.7 (SE 4.2), contra 2.8 (SE 4.3) -> default 1 (= r14's switch; includes the nearest-site
 correctness fix inside Rotate). ZE gates f5b vs brain-t: 0 dumps/errors, glacial humans 2/2, ZE fuzz alive, frame times in line. Proposed as the FINAL
 BRAIN to the coordinator (awaiting confirm); then tactics5 proofs, release packaging + foundation pin, callers-120 merge, final pin nights + voice gate.
+## COORDINATOR CONFIRMED r15 f5b (a27b751b, d45bef5a...) = final brain candidate. callers-120 ff1a77a76 MERGED -> 3b45daa7b. tactics5: train T + passing CT
+variants on f5b (pooled lanes, half SEs). Linux agent: clean cs.so from a27b751b. Final pin: Career nights + voice gate on f5b. RELEASE + foundation.rs
+pin HELD until the awp2 verdict (~14:20): a switch that clearly proves out -> f5c on top (clean build, own gates + ZE gates) and release once from f5c;
+else release once from f5b. All told.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
