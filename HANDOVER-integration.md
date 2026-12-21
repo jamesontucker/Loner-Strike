@@ -134,6 +134,12 @@ rc 0 (GLIBC_2.7); vs incremental only the build-info length (same-URL clean rebu
 (rotation save + old lsjail upgrade, remote 12/12, gamelimits real + sandbox_proof 0 FAILS, send-back, owner folders; logs
 S:\ls-agents\linuxchk\*.log). Temp SSH key 00:32-00:40 owner re-approved ~23:10 for this run, removed + verified. Merged linuxchk-120
 686a41cac -> dc672c3f6. Owed: brainfix's gates on the clean .so, Linux cargo + Linux-only halves, clean cs-r14.so, lsjail dd713677 back.
+## r64 WebKit (PW webkit 00:46): play-wk 420/3 fail/12 skip, botchat-wk 7/1, others 0 failed (czpass 5, left-out 2, overlay 8, hostux 218/30
+skip, uxc 33, stab-fix 71/1 skip, bot-unsaved 13, creator-tools 10, r4b15 11, global-look 15). Reds (rerun x3 alone, F:\ls-dev\c13\wkre64.cmd,
+r23-wkre.log): (1) botchat "Lines in" stays en: REAL (dirty for a render after Save -> switch asks) -> fixed f1b4797a6 (after() resets from the
+answer's status); rerun 3/3 pass = timing. (2) career-ia F-27 crest "access control" (blob URL in reruns, 3/3): writes are atomic + re-sent;
+WebKit crest sync + pageerror cause -> careernames a7156be2c9b50824d. (3) play-hub x2 "Importing a module script failed" (2/2, rerun 1/6):
+test-only (embedded assets; lazyPage reload-once) -> test waits networkidle before reload 1f1ebdedc; verify x10 on the final pin.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
