@@ -170,6 +170,10 @@ regression proofs owed. Its runners hold on WAITING-integration (servers stopped
 nothing yet (-> default 0 if round 2 agrees). REGRESSION SUSPECT in the sniper commits (awareness off): still visible AWP targets hit 61->40%
 (500-1000 u), 51->30% (1000-1500 u), kills/holder-round 0.76 -> 0.57 (~1.7 SE); shot choice not aim. Bisect queued (edge / offangle / "shot now"
 gap exception in 31e42aba/b0121426). r14 not final until settled; r15 (callers) told to rebase onto r14's final.
+## r14 fix candidate brain-h: ls-120r14 f128fe74, sha256 3b6de915...a431. Root cause: hold-fire settle timer counted time held at a wall/edge,
+so shots fired with the view still turning/knocked (still visible 500-1500 u: r13 80% n=30 vs r14 54% n=134; bullet stray median 10 vs 5.5 u).
+h: timer restarts while blocked/edge; flinch settles (bot_ls_snipe_flinch on); bot_ls_snipe_gap switch (on); trade default 0; ls_snipe holdtest.
+A/B r13c / g-off / h-off / h-no-flinch queued, then ablation round 2, gates, Practice. snipe-120 BRAIN_CVARS must gain flinch/gap/trade defaults.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
