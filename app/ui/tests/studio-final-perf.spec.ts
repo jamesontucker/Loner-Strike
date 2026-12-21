@@ -80,13 +80,17 @@ test("400-node graph: open, pan, drag, wire, connect, undo", async ({ page }) =>
   await painted(page);
   const openMs = Date.now() - t0;
   const pane = page.locator(".react-flow__pane");
-  const box = (await pane.boundingBox())!;
-  const mid = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  let box = (await pane.boundingBox())!;
+  let mid = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   const out: Record<string, unknown> = { nodes: g.nodes.length, edges: g.edges.length, openMs };
   const undoMs: number[] = [];
 
   for (const [zoom, label] of [[1, "zoom 1"], [0.25, "zoomed out"]] as const) {
     await pane.click({ position: { x: 5, y: 5 } });
+    // (the canvas as it is now: the panel under it can have grown since it opened, 501 -> 391 px tall,
+    // and a drag ending in its bottom 40 px pans the view)
+    box = (await pane.boundingBox())!;
+    mid = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     await page.evaluate((z) => (window as unknown as { __studioZoom: (z: number) => void }).__studioZoom(z), zoom);
     await expect.poll(() => page.locator(".react-flow__viewport").evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(zoom, 2);
     await page.waitForTimeout(300);
