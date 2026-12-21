@@ -386,6 +386,9 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
   const mounted = useRef(true);
   const onPressStart = useCallback(
     (e: ReactPointerEvent) => {
+      // a press on the empty canvas gives it the keys (React Flow keeps its pane from taking focus,
+      // so with focus left in the My mode list or on the page, Select all, Undo and Paste went nowhere)
+      if ((e.target as Element).closest?.(".react-flow__pane") && !wrap.current?.contains(document.activeElement)) wrap.current?.focus({ preventScroll: true });
       if (press.current) return; // (another pointer while one is down: the first one is watched)
       const pid = e.pointerId;
       const selBefore = useStudio.getState().selected;
@@ -584,6 +587,10 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     });
     return () => cancelAnimationFrame(id);
   }, [graph]);
+  // the node list closed with its search box focused (Escape, a pick): the keys come back here
+  useEffect(() => {
+    if (!palette && keysHere.current && (document.activeElement === document.body || !document.activeElement)) wrap.current?.focus({ preventScroll: true });
+  }, [palette]);
   const removeSelected = useCallback(() => {
     const ids = [...useStudio.getState().selected, ...selEdges];
     if (!ids.length) return;
