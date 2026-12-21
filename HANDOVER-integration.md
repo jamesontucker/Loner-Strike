@@ -158,6 +158,11 @@ test started=now, sys test binary replaced by own run) -> merged here; 5/0 on Li
 n1/n2/p2/z1/d1 all END ALIVE, 0 crash lines. Next: Linux .deb (release thin LTO) + app checks incl. ls12 hosting.
 ## r64 COOPCOACH 01:34: local_coop_coach_real PASS (de_inferno, overtime, 10-13, 2498 s; host watched, friend in the clan's lines, live at
 start). All r64 person nights green. Night agents (reviewfix, then careerroles) may start under NIGHT-lock. Track A now waits for track B (editor).
+## r64 track B end 01:53 (GENREF 0). VOICE GATE NOT RUN YET: first start 01:53 passed quietpc by mistake (Get-Process can't read other sessions'
+paths; 25 hlds ran: tactics5 12, callers15 11, snipe14 2) -> stopped my own tree by PID 01:54, lock released, gpu-want deleted, log kept
+r23-vg-aborted1.log ("VG 0" in r23a.log is the guard's code after the kill, NOT a pass). quietpc now uses CIM ExecutablePath (unreadable = busy);
+r23vg exits NOTQUIET (10) instead of running if not quiet in 90 min. Rerun task r23vg2 started ~02:00 with WAITING-integration up. Editor sweep
+(r23ed.cmd, per-pin outputs) after the voice gate.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
