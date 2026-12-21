@@ -184,9 +184,13 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   await menu(page, /^Quick bot test/);
   const panel = page.getByRole("region", { name: "Quick bot test" });
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText("Bots play a few quick rounds");
-  // the test app has no compiler: it says what's needed and where
-  await expect(panel.getByRole("button", { name: "Open the Compile panel" })).toBeVisible({ timeout: 15000 });
+  // (P8: one name, and how it differs from the Map simulator and Playtest)
+  await expect(panel).toContainText("A quick bot test: bots play a few quick rounds on your map, out of sight.");
+  // without SDHLT it says what's needed and where; with it (the sweep's app folder has it) it offers the run
+  const compiler = await page.evaluate(async () => !!(await (await fetch("/api/tools/compile/status", { headers: { "X-Panel": "1" } })).json()).installed);
+  if (compiler) await expect(panel.getByRole("button", { name: "Start the quick bot test" })).toBeVisible({ timeout: 15000 });
+  else await expect(panel.getByRole("button", { name: "Open the Compile panel" })).toBeVisible({ timeout: 15000 });
+  await expect(panel.getByRole("button", { name: compiler ? "Open the Compile panel" : "Start the quick bot test" })).toHaveCount(0);
   await expect(panel).toContainText("No quick bot test on this map yet.");
   await shot(page, "bots-first");
   // a result, as a run keeps it
@@ -302,7 +306,13 @@ test("Timings: the ring lets go on a second look, a failed refresh says so, anot
 test("Try it with bots: a hot spot looked at again lets the ring go; another map drops the heat map (S-006)", async ({ page }) => {
   test.setTimeout(150_000);
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  let reloading = false;
+  page.on("pageerror", (e) => {
+    // (WebKit says "... due to access control checks" for a fetch the reload cuts off, here the light's sprite
+    // the 3D view was still asking for, as in editor-popout-hold.spec.ts: not the page's error. Only then.)
+    if (reloading && /due to access control checks/.test(String(e))) return;
+    errors.push(String(e));
+  });
   await open(page);
   await build(page);
   const dir = mkdtempSync(join(tmpdir(), "ls-insights-"));
@@ -310,7 +320,9 @@ test("Try it with bots: a hot spot looked at again lets the ring go; another map
   writeFileSync(rec, recording());
   const r = await api(page, "/api/tools/editor/insights/bots/fixture", { recording: rec });
   expect(r.ok, JSON.stringify(r)).toBe(true);
+  reloading = true;
   await page.reload();
+  reloading = false;
   const back = page.getByRole("button", { name: /^Back to/ });
   if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
   await page.locator(".ed-pane").first().waitFor();

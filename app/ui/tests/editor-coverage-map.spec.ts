@@ -51,7 +51,10 @@ test("Compile panel: quality, name, all cores, Compile sends them and says it's 
   await p.getByRole("button", { name: "Compile", exact: true }).click();
   await expect.poll(() => sent.find((s) => s.url.endsWith("/start"))?.body ?? null).toMatchObject({ preset: "fast", name: "cov_map", allCores: true });
   expect(sent.find((s) => s.url.endsWith("/start"))!.body!.install ?? false).toBe(false);
-  await expect(p.getByText(/Compiled cov_map/)).toBeVisible();
+  // said once: the row at the top says what was compiled and where it is; the line under the form adds time and size
+  await expect(p.locator(".compile-next")).toContainText("Compiled cov_map");
+  await expect(p.getByText(/Compiled cov_map/)).toHaveCount(1);
+  await expect(p.locator(".compile-stats")).toHaveText("The compile took 3 sec. The map file is 0.0 MB.");
   await p.getByText("Compiler output").click();
   await expect(p.locator("pre")).toContainText("line");
 });
@@ -97,6 +100,10 @@ for (const via of ["the bar's Playtest button", "Map > Playtest", "F5", "the Com
       await menu(page, "Map", "Compile and play…");
       await page.locator(".compile-playtest").getByRole("button", { name: "Playtest" }).click();
     }
+    // the test map was never saved as a project: Playtest asks once (Save first, or play without saving)
+    const unsaved = page.getByRole("alertdialog").filter({ hasText: "hasn't been saved as a project yet" });
+    await unsaved.getByRole("button", { name: "Play without saving" }).click();
+    await expect(unsaved).toHaveCount(0);
     await expect.poll(() => sent.map((s) => s.url), { timeout: 20_000 }).toContain("/api/app/launch");
     const start = sent.find((s) => s.url.endsWith("/start"))!.body!;
     expect(start.install).toBe(true);

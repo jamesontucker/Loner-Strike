@@ -169,8 +169,27 @@ test("the save bar is at the window's bottom, on a short page and a long one", a
 
 test("the range is muted in both studios, and stays muted", async ({ page }, info) => {
   await page.addInitScript(() => {
-    const w = window as unknown as { heard: number };
+    const w = window as unknown as { heard: number; AudioContext?: unknown };
     w.heard = 0;
+    if (typeof AudioContext === "undefined") {
+      // (Playwright's WebKit on Windows has no Web Audio at all; the Mac app's WebKit has it. A stand-in with
+      // what the range's SoundPlayer uses, so mute is checked there too: every start() is a sound heard)
+      class Node { connect<T>(n: T) { return n; } disconnect() {} }
+      class Source extends Node { buffer: unknown = null; onended: (() => void) | null = null; start() { w.heard++; } stop() {} }
+      class Gain extends Node { gain = { value: 1 }; }
+      class Ctx {
+        state = "running";
+        sampleRate = 22050;
+        destination = new Node();
+        async resume() {}
+        createBuffer(channels: number, length: number, sampleRate: number) { return { numberOfChannels: channels, length, sampleRate, duration: length / sampleRate }; }
+        async decodeAudioData() { return this.createBuffer(1, 4000, 22050); }
+        createBufferSource() { return new Source(); }
+        createGain() { return new Gain(); }
+      }
+      w.AudioContext = Ctx;
+      return;
+    }
     AudioContext.prototype.decodeAudioData = async function () {
       return this.createBuffer(1, 4000, 22050);
     } as typeof AudioContext.prototype.decodeAudioData;

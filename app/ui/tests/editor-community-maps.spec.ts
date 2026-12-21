@@ -121,7 +121,7 @@ test("after a Final compile: Teach bots and send to my servers, step by step, wi
   await expect(page.locator(".compile-sendout")).toContainText("Sending to 3 servers…", { timeout: 15_000 });
   const summary = page.locator(".compile-sendout-summary");
   await expect(summary).toContainText("Bots learned qa_final.", { timeout: 15_000 });
-  await expect(summary).toContainText("Map knowledge: the bots build it on each server");
+  await expect(summary).toContainText("Map knowledge: bots work out their map knowledge (sightlines, cover, angles) from the nav whenever the map runs with bots");
   await expect(summary).toContainText("Copied qa_final to Alone Together and Box.");
   await expect(summary).toContainText("Far Away: couldn't reach Far Away.");
   // in order; the copy brings your own map up to date where this app put it before
