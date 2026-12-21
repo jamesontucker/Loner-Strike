@@ -147,8 +147,11 @@ export type ServerInfo = {
   address?: string;
   /** a domain name (or IP, optionally with :port) pointing at it, shown in place of the IP */
   public_address?: string | null;
-  /** the address shown and shared: the public address when set, else `address` */
+  /** the address shown and shared: the public address when set, else the machine's, else this
+   *  computer's LAN address (never 127.0.0.1 unless lan_unknown) */
   connect?: string;
+  /** on this computer, no public address, and its LAN address can't be told: say so, don't show one */
+  lan_unknown?: boolean;
   /** on another machine: why it didn't answer last time (it's shown stopped meanwhile) */
   unreachable?: string | null;
   /** What waits for a restart, kept by the app so it survives reloads. Older apps send just

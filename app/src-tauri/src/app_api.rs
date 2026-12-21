@@ -8,7 +8,6 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::net::UdpSocket;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use tauri_plugin_updater::UpdaterExt;
@@ -272,21 +271,13 @@ pub struct Phone {
     error: Option<crate::i18n::Msg>,
 }
 
-/// This computer's address on the local network.
-fn lan_ip() -> Option<String> {
-    let s = UdpSocket::bind("0.0.0.0:0").ok()?;
-    s.connect("10.255.255.255:1").ok()?;
-    let ip = s.local_addr().ok()?.ip();
-    (!ip.is_loopback() && !ip.is_unspecified()).then(|| ip.to_string())
-}
-
 pub fn start_phone(st: &Shared) {
     let mut phone = st.phone.lock().unwrap();
     if phone.stop.is_some() {
         return;
     }
     phone.error = None;
-    let Some(ip) = lan_ip() else {
+    let Some(ip) = crate::lanaddr::lan_ip() else {
         phone.error = Some(crate::i18n::Msg::new("phone.noNetwork", "This computer isn't on a network right now."));
         return;
     };
@@ -576,7 +567,7 @@ async fn api_update_install(State(st): State<Shared>, headers: HeaderMap) -> (St
 // ---- LAN parties -------------------------------------------------------------------
 /// This computer's address on the local network, for friends in the same room.
 async fn api_lan(State(st): State<Shared>) -> Json<Value> {
-    Json(json!({"ip": lan_ip(), "port": game_port(&st)}))
+    Json(json!({"ip": crate::lanaddr::lan_ip(), "port": game_port(&st)}))
 }
 
 fn game_port(st: &Shared) -> u16 {

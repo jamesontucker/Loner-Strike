@@ -530,13 +530,30 @@ impl Entry {
         }
     }
 
+    /// Where friends on this network join a server on this computer: the address it listens
+    /// on when one is set, else this computer's LAN address (lanaddr.rs). None for a server on
+    /// another machine, and when this computer's LAN address can't be told (no network, only
+    /// tunnels): 127.0.0.1 is never shown for friends to join (linuxfix2-120).
+    pub(crate) fn lan_address(&self) -> Option<String> {
+        if self.remote.is_some() {
+            return None;
+        }
+        let ip = match self.bind_ip() {
+            Some(ip) if ip != "0.0.0.0" && !ip.starts_with("127.") => ip,
+            _ => crate::lanaddr::lan_ip()?,
+        };
+        Some(format!("{ip}:{}", self.port))
+    }
+
     /// The address shown and shared: the public address when one is set (with the port
-    /// added unless it names one or the port is the game's usual 27015), else `address`.
+    /// added unless it names one or the port is the game's usual 27015), else the server's on
+    /// another machine, else this computer's on the LAN (lan_address; `address` only when that
+    /// can't be told, and the servers list says so with lan_unknown).
     pub fn connect(&self) -> String {
         match &self.public_address {
             Some(a) if a.contains(':') || self.port == 27015 => a.clone(),
             Some(a) => format!("{a}:{}", self.port),
-            None => self.address(),
+            None => self.lan_address().unwrap_or_else(|| self.address()),
         }
     }
 
@@ -4129,6 +4146,8 @@ pub(crate) fn view(e: &Entry) -> Value {
            "imported": e.imported, "loner": loner, "dir": e.dir,
            "host": e.remote.as_ref().map(|r| r.host.clone()), "address": e.address(),
            "public_address": e.public_address, "connect": e.connect(), "pending_restart": pending.view(),
+           // a server on this computer whose LAN address can't be told: the page says so instead of an address
+           "lan_unknown": e.remote.is_none() && e.public_address.is_none() && e.lan_address().is_none(),
            "listen_ip": e.listen_ip, "extra_args": e.extra_args, "tick_rate": e.tick_rate.unwrap_or(300), "password": join_password(e),
            "bots_when_empty": bots_when_empty(e), "bots_when_empty_set": e.bots_when_empty.is_some(), "keep_running": e.remote.is_none() && keeps_running(e), "extra_folders": e.extra_folders, "suggested_folders": e.suggested_folders, "notify_joins": notifies_joins(e), "notify_helpers": notifies_helpers(e), "ls_listed": e.ls_listed,
            "unreachable": e.remote.as_ref().and_then(|_| unreachable(&e.id)),
@@ -6917,10 +6936,19 @@ mod tests {
         }
         e.visibility = "lan".into();
         assert_eq!(e.bind_ip(), None, "This network: left to hlds");
-        // unset: the same as before
-        assert_eq!(e.connect(), "127.0.0.1:27016");
-        assert_eq!(e.connect(), e.address());
+        // unset: Join on this computer uses 127.0.0.1, but friends are shown this computer's
+        // LAN address, never 127.0.0.1 (linuxfix2-120); unknown only without a real network
         assert_eq!(e.join_address(), "127.0.0.1:27016");
+        match crate::lanaddr::lan_ip() {
+            Some(ip) => {
+                assert_eq!(e.connect(), format!("{ip}:27016"));
+                assert_eq!(e.lan_address(), Some(format!("{ip}:27016")));
+                assert!(!e.connect().starts_with("127."));
+            }
+            None => assert_eq!(e.lan_address(), None, "the servers list says lan_unknown"),
+        }
+        e.listen_ip = "0.0.0.0".into();
+        assert_eq!(e.lan_address(), crate::lanaddr::lan_ip().map(|ip| format!("{ip}:27016")), "every address: the LAN one is shown");
         e.listen_ip = "192.168.1.20".into();
         assert_eq!(e.connect(), "192.168.1.20:27016");
         e.public_address = Some("home.example.com".into());
