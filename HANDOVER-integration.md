@@ -269,6 +269,12 @@ reds VOID. Chromium shards (K 1-3) fine.
 c10-shots.spec, zz-tactics-real.spec: 22 baseline reds VOID); zz-*wk configs stay (track B, config only). editor-checks-webkit launches WebKit under
 large/small -> pwshard now uses F:\ls-dev\pw-all (junctions: F:\ls-career\pw chromium/headless/ffmpeg/winldd + F:\ls-dev\pw-wk webkit-2388).
 FINAL PIN: before its run, check wt-120lf has no untracked spec files (git ls-files vs dir).
+## r15 FINAL SET (callers): ls-120r15 93767235 (9 commits on r14 c1cbb411), fin3 sha256 f7698246...d11c; app callers-120 dce21260c (career:: 443/0,
+Career PW 196/0, mcp:: 92/0, 8 new switches). Switches: caller_read ON (poor calls T 15.4->5.6%, CT 15.6->8.1%; T win +2.8 noise), chem ON (+8-11 T
+win), plan_rotate default 0 (off better: mirage 51.7 vs 39.2, contra 37.5 vs 33.6), plan_pairs 0, fallback/cthold/ctposts/trade = r14. Gates fine
+(0 dumps/errors). OPEN before r15 final: dustwood frame-time pair 144/2 vs 372/7 (which side?), Practice weapon kills fin3 < r13c (28/29/24/25 vs
+45/36/29/32) -> brain-r vs fin3 back to back. CT plan mode on mirage/contra NOT closed (coordinator's call: trace A/B or fallback as follow-up).
+callers-120 merges only once the final brain is decided.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
