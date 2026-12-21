@@ -93,9 +93,29 @@ pub const SPARRING: ClanSeed = ClanSeed {
     ],
 };
 
-/// The Dial Tone League (CAREER-PLAN.md 2.5: made-up names, the mockup's strengths): you, Night
-/// Shift and six more. Each clan's players sit around its strength.
-pub const LEAGUE_NAME: &str = "Dial Tone League";
+/// The CXL, North America's league (CAREER-PLAN.md 2.5: made-up names, the mockup's strengths):
+/// you, Rampage Gaming and six more. Each clan's players sit around its strength.
+pub const LEAGUE_NAME: &str = "CXL – Cyberstrike Amateur League";
+
+/// Career extra "worldNames": 2 in a career made with 2.0's names (this file, regions.rs, cups.rs).
+/// A save without it was made before them and keeps the names it had (oldworld.rs).
+pub const NAMES_KEY: &str = "worldNames";
+pub const NAMES: u64 = 2;
+
+/// Whether this career uses 2.0's names (a save from before keeps its own: oldworld.rs)
+pub fn new_names(c: &super::save::Career) -> bool {
+    c.extra.get(NAMES_KEY).and_then(|v| v.as_u64()).is_some_and(|n| n >= NAMES)
+}
+
+/// The LAN at the end of the season: the World Cyber Gathering (an old save: the World Cyber Gathering)
+pub fn lan_name(c: &super::save::Career) -> &'static str {
+    if new_names(c) {
+        LAN
+    } else {
+        super::oldworld::LAN
+    }
+}
+pub const LAN: &str = "World Cyber Gathering";
 
 pub const DIAL_UP: ClanSeed = ClanSeed {
     id: "duh",

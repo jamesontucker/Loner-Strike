@@ -243,7 +243,26 @@ function lookup(lang: string, ns: string, key: string, vars?: Vars): string {
   return `${ns}:${key}`;
 }
 
-const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (all, k: string) => (vars[k] === undefined || vars[k] === null ? all : String(vars[k]))) : s);
+// ---- world terms -----------------------------------------------------------------------
+/** Names a text puts in by itself when the caller doesn't pass them: {{worldLan}}, the LAN at the
+ *  end of Career's season ("World Cyber Gathering"; a career saved before 2.0's names keeps "World
+ *  Finals": career:terms.worldLanOld). The open career sets which (setWorldNames). */
+let worldNames: "new" | "old" = "new";
+export function setWorldNames(which: "new" | "old") {
+  worldNames = which;
+}
+const TERMS: Record<string, () => string> = {
+  worldLan: () => lookup(useLang.getState().lang, "career", worldNames === "old" ? "terms.worldLanOld" : "terms.worldLan"),
+};
+
+const fill = (s: string, vars?: Vars) =>
+  s.includes("{{")
+    ? s.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (all, k: string) => {
+        const v = vars?.[k];
+        if (v !== undefined && v !== null) return String(v);
+        return TERMS[k] ? TERMS[k]() : all;
+      })
+    : s;
 
 const split = (full: string, ns: string) => {
   const i = full.indexOf(":");

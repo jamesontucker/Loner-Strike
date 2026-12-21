@@ -43,18 +43,12 @@ pub fn entry(division: &str) -> i32 {
 
 /// The league's name in a division of this career (a custom league's own: custom.rs)
 pub fn league_name_in(c: &Career, division: &str) -> String {
-    super::custom::tier_name(c, division).unwrap_or_else(|| super::regions::league_name(super::regions::home(c), division))
+    super::custom::tier_name(c, division).unwrap_or_else(|| super::regions::league_name_for(c, super::regions::home(c), division))
 }
 
 /// The Dial Tone League's name in a division (North America's; another region's: regions.rs)
 pub fn league_name(division: &str) -> String {
-    match division {
-        "main" => "Dial Tone League Main",
-        "premier" => "Dial Tone Premier",
-        "invite" => "Dial Tone Invite",
-        _ => world::LEAGUE_NAME,
-    }
-    .into()
+    super::regions::league_name("na", division)
 }
 
 fn roll(c: &Career, key: &str) -> u32 {

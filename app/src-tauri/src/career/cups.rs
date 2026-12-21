@@ -25,8 +25,9 @@ pub const ENTRY: i32 = 5;
 pub const PRIZE: i32 = 30;
 pub const ROUNDS: u32 = 3;
 pub const MAXROUNDS: u32 = 24;
-/// Invented cup names (never a real organizer's)
-const NAMES: &[&str] = &["Sunday Frag Cup", "PingKing Weekend Cup", "Nightshift Open", "Headshot Hut Cup", "LowFPS Invitational", "Double Door Cup", "Caffeine Clash", "Respawn Weekend Open"];
+/// The weekend cups: parodies of the era's online cups and ladders (never a real organizer's name;
+/// an old save keeps the ones of before, oldworld.rs)
+pub const NAMES: &[&str] = &["Go4Frags Cup", "ClanHub OpenCup", "QuackNet Sunday Cup", "TeamFrag Ladder Cup", "LANfare Weekend", "CXL Weekend Ladder", "DreamLAN Online Qualifier", "ESWS Online Qualifier"];
 
 fn cup(c: &Career) -> Option<Value> {
     c.extra.get("cup").filter(|v| v.is_object()).cloned()
@@ -68,7 +69,8 @@ pub fn after_week(c: &mut Career) {
     if events::roll(c, "cupOffer") % 100 >= 70 {
         return;
     }
-    let name = NAMES[events::roll(c, "cupName") as usize % NAMES.len()];
+    let names = if super::world::new_names(c) { NAMES } else { super::oldworld::CUPS };
+    let name = names[events::roll(c, "cupName") as usize % names.len()];
     let id = format!("c{w}");
     put(c, json!({"id": id, "name": name, "state": "offer", "entry": ENTRY, "prize": PRIZE, "offered": w}));
     c.extra.insert("cupLast".into(), json!(w));

@@ -327,8 +327,8 @@
         "note": "A weekend cup to join or let go."
       },
       "worlds": {
-        "name": "World Finals qualification",
-        "note": "Your clan made it to the World Finals LAN."
+        "name": "{{worldLan}} qualification",
+        "note": "Your clan made it to the {{worldLan}} LAN."
       },
       "milestone": {
         "name": "Trophies and awards",

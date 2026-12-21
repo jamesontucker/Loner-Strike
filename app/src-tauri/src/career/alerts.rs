@@ -243,7 +243,7 @@ pub fn moments(c: &Career, now: u64) -> Vec<Moment> {
     }
     // the World Finals
     if super::worlds::qualified(c) {
-        out.push(base("worlds", format!("worlds:{}:{}", c.year, c.season), "worlds", String::new(), msg("career.notify.worlds", "{{clan}} qualified for the World Finals LAN!").arg("clan", &c.clan.name).en(), open(&c.id, "league", "")));
+        out.push(base("worlds", format!("worlds:{}:{}", c.year, c.season), "worlds", String::new(), msg("career.notify.worlds", "{{clan}} qualified for the {{worldLan}} LAN!").arg("clan", &c.clan.name).arg("worldLan", super::world::lan_name(c)).en(), open(&c.id, "league", "")));
     }
     // earned trophies and looks (not the ones bought from the fund)
     for l in c.extra.get("looks").and_then(|v| v.as_array()).into_iter().flatten() {

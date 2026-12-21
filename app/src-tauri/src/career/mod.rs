@@ -81,7 +81,7 @@ pub mod playbook;
 pub mod quick;
 pub mod recordings;
 pub mod bundle; // the career file with everything: recordings, scrapbook pictures, the clan site (K-27)
-pub mod regions; // 2.0.0 Career phase B: seven regions, regional cups, the World Finals' field
+pub mod regions; // 2.0.0 Career phase B: seven regions, regional cups, the World Cyber Gathering's field
 pub mod reputation;
 pub mod role;
 pub mod rosters;
@@ -97,6 +97,7 @@ pub mod deck; // the Locker room deck as data (deck.json): events, chatter, what
 pub mod takeover;
 pub mod talk;
 pub mod world;
+pub mod oldworld; // the world's names before 2.0's (an old save keeps them)
 pub mod live; // the live match page: the map, the kill feed, K/D (2.0 Career phase B)
 
 use crate::panel_api::from_panel;
@@ -199,6 +200,8 @@ pub fn new_career_with(id: &str, game: &str, at: u64, start: &Start) -> Career {
     }
     // (the pre-made world is the Dial Tone League's: North America, regions.rs)
     regions::set_home(&mut c, "na");
+    // (2.0's names: a save from before has no mark and keeps its own, oldworld.rs)
+    c.extra.insert(world::NAMES_KEY.into(), json!(world::NAMES));
     c.nights = world::NIGHTS
         .iter()
         .map(|n| Night { id: n.id.into(), kind: n.kind.into(), vs: n.vs.into(), map: map_for(game, n.map), maxrounds: n.maxrounds, playall: n.playall, knife: n.knife, overtime: n.overtime, state: "next".into(), ..Default::default() })
@@ -305,6 +308,10 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     // (the Locker room's waiting questions: what each is about and what each answer does, deck.rs)
     out["locker"] = deck::view(c);
     out["feel"] = feel_v;
+    // (which names the page's text uses, {{worldLan}}: 1 in a save from before 2.0's names, world.rs)
+    if !world::new_names(c) {
+        out["career"][world::NAMES_KEY] = json!(1);
+    }
     // the regions, this season's cups and the World Finals' field (regions.rs)
     out["world"] = regions::view(c);
     out["worlds"]["waitingField"] = json!(worlds::waiting_for_field(c));

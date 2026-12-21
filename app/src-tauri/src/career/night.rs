@@ -364,7 +364,7 @@ pub fn server_title(c: &Career, n: &Night) -> String {
     let what = match n.kind.as_str() {
         "scrim" => "scrim".to_string(),
         "tryout" => "tryout".to_string(),
-        "lan" => "World Finals".to_string(),
+        "lan" => super::world::lan_name(c).to_string(),
         "cup" => super::cups::title(n),
         _ => match n.id.as_str() {
             "semi" => format!("{league} semifinal"),

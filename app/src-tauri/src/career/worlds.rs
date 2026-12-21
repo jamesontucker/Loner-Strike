@@ -142,13 +142,13 @@ pub fn waiting_for_field(c: &Career) -> bool {
 /// The season can't turn yet: the trip's to decide, or your LAN is on
 pub fn holds_season(c: &Career) -> Option<String> {
     if qualified(c) {
-        return Some(crate::i18n::Msg::new("career.lanDecide", "You're going to the World Finals: go, or stay home, first.").en());
+        return Some(crate::i18n::Msg::new("career.lanDecide", "You're going to the {{worldLan}}: go, or stay home, first.").arg("worldLan", super::world::lan_name(c)).en());
     }
     if waiting_for_field(c) {
-        return Some(crate::i18n::Msg::new("career.lanField", "The World Finals' field waits on the regional cups still being played. Wait for them, or settle the rest from the report on the League page.").en());
+        return Some(crate::i18n::Msg::new("career.lanField", "The field of the {{worldLan}} waits on the regional cups still being played. Wait for them, or settle the rest from the report on the League page.").arg("worldLan", super::world::lan_name(c)).en());
     }
     if get(c).is_some_and(|w| w.ended.is_empty() && w.extra.get("stayed").is_none() && w.extra.get("away").is_none()) {
-        return Some(crate::i18n::Msg::new("career.lanOn", "Finish the World Finals first.").en());
+        return Some(crate::i18n::Msg::new("career.lanOn", "Finish the {{worldLan}} first.").arg("worldLan", super::world::lan_name(c)).en());
     }
     None
 }
@@ -156,7 +156,7 @@ pub fn holds_season(c: &Career) -> Option<String> {
 /// Going (the fund pays the trip) or not. Going: the field, the groups, the group days' nights.
 pub fn go(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
     if !qualified(c) {
-        return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the World Finals.").en());
+        return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the {{worldLan}}.").arg("worldLan", super::world::lan_name(c)).en());
     }
     let cost = TRAVEL + ENTRY;
     if c.fund < cost {

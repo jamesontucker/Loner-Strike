@@ -158,15 +158,16 @@ fn season_label(season: &str, year: u32) -> String {
     }
 }
 
-/// "w3" Week 3, "semi" Semifinal, "final" Final, "scrim1" Scrim, a LAN's nights World Finals
-fn stage(night: &str, kind: &str) -> String {
+/// "w3" Week 3, "semi" Semifinal, "final" Final, "scrim1" Scrim, a LAN's nights the LAN's name
+/// (`lan`: world.rs lan_name)
+fn stage(night: &str, kind: &str, lan: &str) -> String {
     if let Some(w) = night.strip_prefix('w').filter(|w| !w.is_empty() && w.chars().all(|c| c.is_ascii_digit())) {
         return format!("Week {w}");
     }
     match night {
         "semi" => "Semifinal".into(),
         "final" => "Final".into(),
-        _ if night.starts_with("lan_") => "World Finals".into(),
+        _ if night.starts_with("lan_") => lan.into(),
         _ if night.starts_with("cup") => "Cup".into(),
         _ => match kind {
             "scrim" => "Scrim".into(),
@@ -346,7 +347,7 @@ pub fn tables(c: &Career) -> Vec<Table> {
         let best = r.teams[0].iter().max_by(|a, b| super::people::rating(a).total_cmp(&super::people::rating(b)));
         matches.rows.push(vec![
             json!(season_label(&r.season, r.year)),
-            json!(stage(&r.night, &r.kind)),
+            json!(stage(&r.night, &r.kind, super::world::lan_name(c))),
             json!(r.vs),
             json!(kind_word(&r.kind)),
             json!(r.map),
@@ -378,7 +379,7 @@ pub fn tables(c: &Career) -> Vec<Table> {
         for (side, lines) in r.teams.iter().enumerate() {
             let clan = if side == 0 { c.clan.name.clone() } else { r.vs.clone() };
             for l in lines {
-                let mut row = vec![json!(season_label(&r.season, r.year)), json!(stage(&r.night, &r.kind)), json!(r.vs), json!(r.map), json!(l.name), json!(l.id), json!(clan), yes(side == 0), json!(l.rounds)];
+                let mut row = vec![json!(season_label(&r.season, r.year)), json!(stage(&r.night, &r.kind, super::world::lan_name(c))), json!(r.vs), json!(r.map), json!(l.name), json!(l.id), json!(clan), yes(side == 0), json!(l.rounds)];
                 row.extend(line_cells(l));
                 per.rows.push(row);
                 let key = (if l.id.is_empty() { format!("name:{}", l.name) } else { l.id.clone() }, clan.clone());
@@ -467,7 +468,7 @@ pub fn tables(c: &Career) -> Vec<Table> {
             let has_buy = x.buy != [0, 0] || r.log.iter().any(|y| y.buy != [0, 0]);
             rounds.rows.push(vec![
                 json!(season_label(&r.season, r.year)),
-                json!(stage(&r.night, &r.kind)),
+                json!(stage(&r.night, &r.kind, super::world::lan_name(c))),
                 json!(r.vs),
                 json!(r.map),
                 json!(i + 1),
@@ -503,7 +504,7 @@ pub fn tables(c: &Career) -> Vec<Table> {
             col("lost", "Lost", "League matches lost"),
             col("finish", "Finish", "Champions, Final, Semifinal, Missed the playoffs, or In progress"),
             col("prize", "Prize", "Prize money won"),
-            col("worldFinals", "World Finals", "Yes when the clan went to the World Finals (LAN)"),
+            if super::world::new_names(c) { col("worldFinals", "World Cyber Gathering", "Yes when the clan went to the World Cyber Gathering (LAN)") } else { col("worldFinals", "World Finals", "Yes when the clan went to the World Finals (LAN)") },
         ],
         rows: vec![],
     };

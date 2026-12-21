@@ -437,7 +437,7 @@ pub fn template_dialtone(seed: &str, game: &str) -> LeagueFile {
         t.name = s.into();
     }
     let sparring = c.others.iter().find(|o| o.id == super::world::SPARRING.id).map(|o| entry_of(&c, o));
-    LeagueFile { format: FORMAT.into(), version: VERSION, name: super::world::LEAGUE_NAME.into(), length: "normal".into(), maps: vec![], tiers: tier_files, clans, sparring, start: 0 }
+    LeagueFile { format: FORMAT.into(), version: VERSION, name: super::regions::full_league(&c).into(), length: "normal".into(), maps: vec![], tiers: tier_files, clans, sparring, start: 0 }
 }
 
 /// A small league of made-up clans: one tier of seven, their players made at mixed strengths
@@ -801,7 +801,7 @@ pub fn export(c: &Career) -> LeagueFile {
         tier_files.push(TierFile { name: name.clone(), clans: keys });
     }
     let sparring = c.others.iter().find(|o| o.id == super::world::SPARRING.id).map(|o| entry_of(c, o));
-    let name = st["name"].as_str().map(String::from).unwrap_or_else(|| super::world::LEAGUE_NAME.into());
+    let name = st["name"].as_str().map(String::from).unwrap_or_else(|| super::regions::full_league(c).into());
     let length = st["length"].as_str().map(String::from).unwrap_or_else(|| super::length::length(c).into());
     let maps = st["maps"].as_array().map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default();
     // (as checked: a clan of more than 12 players keeps its first 12, and so on)

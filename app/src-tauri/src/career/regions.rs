@@ -63,8 +63,8 @@ pub struct Region {
 pub const REGIONS: &[Region] = &[
     Region {
         id: "na",
-        league: "Dial Tone League",
-        short: "Dial Tone",
+        league: "CXL – Cyberstrike Amateur League",
+        short: "CXL",
         countries: &["us", "ca"],
         bias: 0,
         open: &[],
@@ -73,8 +73,8 @@ pub const REGIONS: &[Region] = &[
     },
     Region {
         id: "sa",
-        league: "Corner Cafe League",
-        short: "Corner Cafe",
+        league: "Liga Latina de Clanes",
+        short: "LLC",
         countries: &["br", "ar", "cl"],
         bias: -1,
         open: &[("Cafe con Lag", "CCL", 55), ("Ping 300", "P3", 58), ("Eco Eterno", "EE", 60), ("Sem Grana", "SG", 64), ("Los del Fondo", "LDF", 67), ("Ultima Moneda", "UM", 70), ("Bala Perdida", "BP", 74)],
@@ -83,8 +83,8 @@ pub const REGIONS: &[Region] = &[
     },
     Region {
         id: "eu",
-        league: "Night Bus League",
-        short: "Night Bus",
+        league: "ClanHub EuroLeague",
+        short: "EuroLeague",
         countries: &["uk", "de", "fr", "nl", "se", "fi", "dk", "es"],
         bias: 2,
         open: &[("Toast Rush", "TR", 54), ("Grey Weather", "GW", 58), ("Les Campeurs", "LC", 61), ("Pasta B", "PB", 64), ("Kein Ping", "KP", 66), ("Fika Break", "FB", 69), ("Last Bus Home", "LBH", 76)],
@@ -93,8 +93,8 @@ pub const REGIONS: &[Region] = &[
     },
     Region {
         id: "ee",
-        league: "Stairwell League",
-        short: "Stairwell",
+        league: "Eastern Cyber League",
+        short: "ECL",
         countries: &["pl", "ru", "ua"],
         bias: 2,
         open: &[("Pirated Copy", "PC", 55), ("Cold Radiator", "CR", 57), ("Zero Frags", "ZF", 60), ("Balcony Snipers", "BS", 63), ("Dacha Weekend", "DW", 66), ("Kefir Power", "KFP", 70), ("Seventh Floor", "7F", 77)],
@@ -103,8 +103,8 @@ pub const REGIONS: &[Region] = &[
     },
     Region {
         id: "as",
-        league: "Seat 14 League",
-        short: "Seat 14",
+        league: "PC Bang Pro League",
+        short: "PC Bang",
         countries: &["kr", "cn", "jp"],
         bias: 1,
         open: &[("Cup Noodle Five", "CN5", 56), ("Broken Headset", "BH4", 59), ("Smoke Break", "SB", 62), ("Night Package", "NP", 65), ("One More Hour", "OMH", 68), ("Lucky Keyboard", "LK", 71), ("Row Nine", "R9", 77)],
@@ -113,8 +113,8 @@ pub const REGIONS: &[Region] = &[
     },
     Region {
         id: "me",
-        league: "Rooftop League",
-        short: "Rooftop",
+        league: "NetWeb Gaming League",
+        short: "NetWeb",
         countries: &["za", "tr", "eg"],
         bias: -2,
         open: &[("Two Bar Signal", "2BS", 53), ("Satellite Delay", "SD", 57), ("Mint Tea Rush", "MTR", 60), ("Load Shedding", "LS", 63), ("Rooftop Five", "R5", 66), ("Generator Gang", "GG", 70), ("Power Cut", "PWC", 74)],
@@ -123,8 +123,8 @@ pub const REGIONS: &[Region] = &[
     },
     Region {
         id: "oc",
-        league: "High Ping League",
-        short: "High Ping",
+        league: "CyberFragger League",
+        short: "CFL",
         countries: &["au", "nz"],
         bias: -1,
         open: &[("Sunburnt", "SB", 54), ("Low Tide", "LT", 57), ("Meat Pie Eco", "MPE", 60), ("Servo Run", "SR", 62), ("Tinny Rush", "TNR", 65), ("300 Ping Club", "3PC", 69), ("Magpie Season", "MS", 73)],
@@ -168,20 +168,59 @@ pub fn migrate(c: &mut Career) {
     }
 }
 
-/// A division's league name in a region
+/// The regions as this career names them: 2.0's world, or the names of before for a save made
+/// before it (oldworld.rs: an old career keeps every name it had)
+pub fn table(c: &Career) -> &'static [Region] {
+    if super::world::new_names(c) {
+        REGIONS
+    } else {
+        super::oldworld::REGIONS
+    }
+}
+
+/// A region as this career names it
+pub fn region_in(c: &Career, id: &str) -> Option<&'static Region> {
+    table(c).iter().find(|r| r.id == id)
+}
+
+/// A division's league name in a region: its short name and the division ("CXL Open", "CXL Main",
+/// "CXL Premier", "CXL Invite")
 pub fn league_name(region_id: &str, division: &str) -> String {
-    let r = region(region_id).unwrap_or(&REGIONS[0]);
-    match division {
-        "main" => format!("{} Main", r.league),
-        "premier" => format!("{} Premier", r.short),
-        "invite" => format!("{} Invite", r.short),
+    division_name(region(region_id).unwrap_or(&REGIONS[0]), division, true)
+}
+
+/// A division's league name in a region, as this career names it (an old save: "Dial Tone League",
+/// "Dial Tone League Main", "Dial Tone Premier", "Dial Tone Invite")
+pub fn league_name_for(c: &Career, region_id: &str, division: &str) -> String {
+    let new = super::world::new_names(c);
+    division_name(region_in(c, region_id).unwrap_or(&table(c)[0]), division, new)
+}
+
+fn division_name(r: &Region, division: &str, new: bool) -> String {
+    match (division, new) {
+        ("main", true) => format!("{} Main", r.short),
+        ("main", false) => format!("{} Main", r.league),
+        ("premier", _) => format!("{} Premier", r.short),
+        ("invite", _) => format!("{} Invite", r.short),
+        (_, true) => format!("{} Open", r.short),
         _ => r.league.to_string(),
     }
 }
 
-/// A region's cup
+/// Your region's league by its whole name ("CXL – Cyberstrike Amateur League"), as this career
+/// names it
+pub fn full_league(c: &Career) -> &'static str {
+    region_in(c, home(c)).unwrap_or(&table(c)[0]).league
+}
+
+/// A region's cup ("CXL Cup")
 pub fn cup_name(region_id: &str) -> String {
     format!("{} Cup", region(region_id).unwrap_or(&REGIONS[0]).short)
+}
+
+/// A region's cup, as this career names it
+pub fn cup_name_for(c: &Career, region_id: &str) -> String {
+    format!("{} Cup", region_in(c, region_id).unwrap_or(&table(c)[0]).short)
 }
 
 /// A country for one of a region's made people or clans, seeded by `key`
@@ -198,7 +237,9 @@ fn roll(c: &Career, key: &str) -> u32 {
 /// from words the way people wrote them ("v3lvet", "s0cket"); numbered only when every one of
 /// those is taken (C-022: a "2" read like the same person twice on a scoreboard)
 pub fn handle(c: &Career, region_id: &str, key: &str) -> String {
-    let r = region(region_id).unwrap_or(&REGIONS[0]);
+    // (2.0's handles are real-feeling ones, easy to give orders to by name; an old save keeps the
+    // handles of before for the people it makes later, oldworld.rs)
+    let r = region_in(c, region_id).unwrap_or(&table(c)[0]);
     let taken = |h: &str| c.players.iter().any(|p| p.name.eq_ignore_ascii_case(h));
     let start = roll(c, &format!("handle/{key}")) as usize;
     let all: Vec<&str> = r.handles.iter().chain(super::ladder::HANDLES.iter()).copied().collect();
@@ -284,7 +325,7 @@ pub fn open_ids(c: &mut Career) -> Vec<String> {
     if home == "na" {
         return super::world::LEAGUE.iter().map(|s| s.id.to_string()).collect();
     }
-    let r = region(home).expect("a region");
+    let r = region_in(c, home).expect("a region");
     let mut out = Vec::new();
     for (i, (name, tag, level)) in r.open.iter().enumerate() {
         let id = format!("{home}o{}", i + 1);
@@ -302,7 +343,7 @@ pub fn open_known(c: &Career) -> Vec<String> {
     if home == "na" {
         return super::world::LEAGUE.iter().map(|s| s.id.to_string()).collect();
     }
-    let n = region(home).map_or(0, |r| r.open.len());
+    let n = region_in(c, home).map_or(0, |r| r.open.len());
     (1..=n).map(|i| format!("{home}o{i}")).collect()
 }
 
@@ -470,7 +511,7 @@ fn best(c: &Career, ids: &[String], n: usize) -> Vec<String> {
 /// Another region's four best (made once a career: around the World Finals' level, its own bias,
 /// moved by Rival skill)
 pub fn top_clans(c: &mut Career, region_id: &str) -> Vec<String> {
-    let Some(r) = region(region_id) else { return vec![] };
+    let Some(r) = region_in(c, region_id) else { return vec![] };
     let mut out = Vec::new();
     for (id, name, tag, country, style) in r.top {
         if !c.others.iter().any(|o| o.id == *id) {
@@ -527,7 +568,7 @@ fn draw(c: &mut Career) {
             let n = ids.len();
             (ids, vec!["top".to_string(); n])
         };
-        cups.push(Cup { region: r.id.into(), name: cup_name(r.id), clans, how, ..Default::default() });
+        cups.push(Cup { region: r.id.into(), name: cup_name_for(c, r.id), clans, how, ..Default::default() });
     }
     // (a top division of fewer than four: no cup, its best on paper go)
     for k in cups.iter_mut().filter(|k| k.clans.len() < 4) {
@@ -1130,7 +1171,7 @@ pub fn worlds_view(c: &Career, out: &mut Value) {
     let w = get(c);
     let me = &c.clan.id;
     let home = home(c);
-    let cup = w.as_ref().and_then(|w| w.cups.iter().find(|k| k.region == home)).map(|k| k.name.clone()).unwrap_or_else(|| cup_name(home));
+    let cup = w.as_ref().and_then(|w| w.cups.iter().find(|k| k.region == home)).map(|k| k.name.clone()).unwrap_or_else(|| cup_name_for(c, home));
     out["how"] = json!(w.as_ref().and_then(|w| w.field.iter().find(|e| e.clan == *me)).map(|e| e.how.clone()));
     out["cup"] = json!(cup);
     out["top"] = json!(super::ladder::league_name_in(c, top_division(c)));
@@ -1166,7 +1207,7 @@ pub fn cup_pending_for_me(c: &Career) -> bool {
 pub fn stay_home(c: &mut Career) -> Result<(), String> {
     let Some(mut w) = get(c) else { return Err(crate::i18n::Msg::new("career.noWorlds", "There's no LAN on.").en()) };
     let me = c.clan.id.clone();
-    let Some(slot) = w.field.iter().position(|e| e.clan == me) else { return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the World Finals.").en()) };
+    let Some(slot) = w.field.iter().position(|e| e.clan == me) else { return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the {{worldLan}}.").arg("worldLan", super::world::lan_name(c)).en()) };
     let home = home(c);
     match instead_of_me(c, &w) {
         Some(id) => w.field[slot] = Entry { clan: id, region: home.into(), how: "instead".into() },
@@ -1286,7 +1327,7 @@ pub fn view(c: &Career) -> Value {
     } else {
         "watch"
     };
-    let regions: Vec<Value> = REGIONS
+    let regions: Vec<Value> = table(c)
         .iter()
         .map(|r| {
             // (the clans of it you know: yours, its best)
@@ -1295,7 +1336,7 @@ pub fn view(c: &Career) -> Value {
             } else {
                 r.top.iter().filter(|t| c.others.iter().any(|o| o.id == t.0)).map(|t| clan_card(c, t.0)).collect()
             };
-            json!({"id": r.id, "league": r.league, "cup": cup_name(r.id), "countries": r.countries, "home": r.id == home, "clans": known})
+            json!({"id": r.id, "league": r.league, "cup": cup_name_for(c, r.id), "countries": r.countries, "home": r.id == home, "clans": known})
         })
         .collect();
     let cups: Vec<Value> = w

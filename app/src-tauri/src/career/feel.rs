@@ -593,7 +593,7 @@ fn season_label(c: &Career) -> String {
 
 fn tag_line(c: &Career, n: &Night) -> String {
     match n.kind.as_str() {
-        "lan" => "World Finals".into(),
+        "lan" => super::world::lan_name(c).into(),
         "cup" => n.extra.get("cupName").and_then(|v| v.as_str()).unwrap_or("Cup").to_string(),
         "match" => c.league.as_ref().map(|s| s.name.clone()).unwrap_or_default(),
         _ => c.clan.tag.clone(),
