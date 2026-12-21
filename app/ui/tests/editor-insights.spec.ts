@@ -184,9 +184,13 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   await menu(page, /^Quick bot test/);
   const panel = page.getByRole("region", { name: "Quick bot test" });
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText("Bots play a few quick rounds");
-  // the test app has no compiler: it says what's needed and where
-  await expect(panel.getByRole("button", { name: "Open the Compile panel" })).toBeVisible({ timeout: 15000 });
+  // (P8: one name, and how it differs from the Map simulator and Playtest)
+  await expect(panel).toContainText("A quick bot test: bots play a few quick rounds on your map, out of sight.");
+  // without SDHLT it says what's needed and where; with it (the sweep's app folder has it) it offers the run
+  const compiler = await page.evaluate(async () => !!(await (await fetch("/api/tools/compile/status", { headers: { "X-Panel": "1" } })).json()).installed);
+  if (compiler) await expect(panel.getByRole("button", { name: "Start the quick bot test" })).toBeVisible({ timeout: 15000 });
+  else await expect(panel.getByRole("button", { name: "Open the Compile panel" })).toBeVisible({ timeout: 15000 });
+  await expect(panel.getByRole("button", { name: compiler ? "Open the Compile panel" : "Start the quick bot test" })).toHaveCount(0);
   await expect(panel).toContainText("No quick bot test on this map yet.");
   await shot(page, "bots-first");
   // a result, as a run keeps it
