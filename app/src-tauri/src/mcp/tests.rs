@@ -1744,6 +1744,25 @@ fn last_stand_switches_of_c20() {
     }
 }
 
+/// The sniper and enemy-AWP switches (brain r14) are typed (brain_set takes them) and readable with changes off.
+#[test]
+fn sniper_and_awp_switches_of_r14() {
+    for c in [
+        "bot_ls_snipe", "bot_ls_snipe_open", "bot_ls_snipe_edge", "bot_ls_snipe_offangle", "bot_ls_snipe_trap",
+        "bot_ls_awp", "bot_ls_awp_call", "bot_ls_awp_peek", "bot_ls_awp_nades", "bot_ls_awp_lane", "bot_ls_awp_trade",
+    ] {
+        assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
+        assert_eq!(debug::console_policy(c, false), Ok(debug::Console::Read), "{c} reads with changes off");
+        assert_eq!(debug::console_policy(&format!("{c} 0"), true), Ok(debug::Console::Change), "{c} 0");
+    }
+    // (each listed once: brain_settings shows one line a switch)
+    let mut names: Vec<&str> = debug::BRAIN_CVARS.iter().map(|c| c.0).collect();
+    names.sort_unstable();
+    let n = names.len();
+    names.dedup();
+    assert_eq!(n, names.len(), "a brain switch is listed twice");
+}
+
 /// Bot friends (botfriends.rs): reading the list or a card is reading; adding, inviting, a team
 /// and importing are plain changes; removing a friend asks (its history goes) and says which.
 #[test]
