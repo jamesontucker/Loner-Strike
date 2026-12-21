@@ -259,19 +259,19 @@ pub const LOGOS: &[(&str, [u8; 3], [&str; 3])] = &[
     ("Frantic", [3, 2, 1], ["#e0912e", "#1d1f19", "#e9e6d8"]),
     ("Vortex.pro", [1, 6, 29], ["#1d1f19", "#e0912e", "#e9e6d8"]),
     ("Hexagram", [1, 0, 23], ["#1d1f19", "#2d3126", "#c2452d"]),
-    ("Backward Gaming", [0, 0, 26], ["#2f6b4f", "#22513b", "#e9e6d8"]),
+    ("freeZe", [5, 0, 28], ["#1a2740", "#24395c", "#4b93b8"]),
     ("h3k", [5, 0, 10], ["#4b93b8", "#357292", "#1d1f19"]),
     ("Feito no Rio", [0, 0, 11], ["#2f6b4f", "#22513b", "#e3b02b"]),
     ("g4x", [3, 0, 1], ["#1d1f19", "#2d3126", "#e3b02b"]),
-    ("Eternity", [0, 7, 31], ["#4b93b8", "#e9e6d8", "#b5891c"]),
+    ("Curious Aim", [0, 7, 31], ["#4b93b8", "#e9e6d8", "#b5891c"]),
     ("WeMade WOLF", [0, 0, 21], ["#e0912e", "#b5701f", "#1d1f19"]),
     ("Prototype_kr", [5, 0, 5], ["#24395c", "#1a2740", "#e9e6d8"]),
     ("wNw", [1, 0, 6], ["#1d1f19", "#2d3126", "#e9e6d8"]),
-    ("Taloo", [3, 0, 7], ["#c2452d", "#8f3020", "#e3b02b"]),
+    ("Packer Gaming", [3, 0, 22], ["#c2452d", "#8f3020", "#e3b02b"]),
     ("Desperado Gaming", [7, 0, 6], ["#1d1f19", "#2d3126", "#e3b02b"]),
     ("Dark Corridor", [0, 0, 13], ["#1a2740", "#1d1f19", "#c2452d"]),
-    ("Team Antibody", [1, 0, 27], ["#e9e6d8", "#c9c5b0", "#24395c"]),
-    ("Mindbreak", [6, 2, 8], ["#1d1f19", "#c2452d", "#e9e6d8"]),
+    ("Sequel Gaming", [1, 0, 10], ["#e9e6d8", "#c9c5b0", "#24395c"]),
+    ("junction zer0", [6, 2, 40], ["#1d1f19", "#c2452d", "#e9e6d8"]),
     // North America (the CXL)
     ("Ascension", [0, 3, 38], ["#6b4a86", "#4d3463", "#d9cf8d"]),
     ("Rampage Gaming", [6, 2, 3], ["#1d1f19", "#c2452d", "#e9e6d8"]),
@@ -376,10 +376,10 @@ pub const PROS: &[(&str, [Pro; 5])] = &[
     // Frantic: fnatic, 2006
     ("weu4", [pro("fl0rist"), pro("dns"), igl("cOrn"), pro("Arky"), pro("Tentpeg")]),
     // Vortex.pro: Virtus.pro, 2005
-    ("wf6", [pro("TeX"), pro("F_1SH"), igl("gruuve"), pro("Snoozy"), pro("Sully")]),
+    ("wf6", [pro("TeX"), pro("F1SH"), igl("gruuve"), pro("Snoozy"), pro("Sully")]),
     // Hexagram: Pentagram's golden five, 2006-07
     ("wee2", [pro("TaS"), pro("LUp"), igl("Lourd"), pro("NERO"), pro("kubek")]),
-    // Backward Gaming: forZe, ESWC 2005
+    // freeZe: forZe, ESWC 2005
     ("wee3", [pro("XomBa"), pro("brrr"), igl("Flatbread"), pro("Zenitron"), pro("exe")]),
     // h3k: k23, WCG 2005
     ("wee4", [pro("yeAst"), pro("anv1l"), igl("AdreNalin"), pro("Nurtle"), pro("Polaar")]),
@@ -387,7 +387,7 @@ pub const PROS: &[(&str, [Pro; 5])] = &[
     ("wf3", [pro("fax"), pro("cugo"), igl("KOKO"), pro("brunin"), pro("nuk")]),
     // g4x: g3nerationX, 2006
     ("wsa2", [pro("Lancer"), pro("jimbo"), igl("gAuLeZ"), pro("alishe"), pro("mazon")]),
-    // Eternity: FA, Argentina's WCG 2005 five
+    // Curious Aim: FA ("Furious Aim"), Argentina's WCG 2005 five
     ("wsa4", [pro("Frog"), pro("PasteK"), igl("M0cktel"), pro("mesitas"), pro("chapeau")]),
     // WeMade WOLF: the Korean five of ESWC 2006
     ("wf5", [pro("BaBa"), pro("clapper"), igl("frenemy"), pro("loky"), pro("mel")]),
@@ -395,16 +395,16 @@ pub const PROS: &[(&str, [Pro; 5])] = &[
     ("was2", [pro("Heeyo"), pro("duo"), igl("termy"), pro("bale"), pro("Muffy")]),
     // wNw: wNv, 2005-06
     ("was3", [pro("Jingle"), pro("sakulo"), igl("alecs"), pro("milk"), pro("tKo")]),
-    // Taloo: TyLoo's first five
-    ("was4", [pro("fx"), pro("GoodPistol"), igl("olex"), pro("tbd"), pro("KorL")]),
+    // Packer Gaming: Hacker Gaming, CPL Winter 2006
+    ("was4", [pro("BBQ"), pro("Qu3enZ"), pro("bassulki"), igl("Kozy"), pro("foreva")]),
     // Desperado Gaming: Bravado Gaming
     ("wme1", [pro("VamoosE"), pro("racoon"), igl("pence"), pro("incaN"), pro("Detrona")]),
     // Dark Corridor: Dark Passage, 2006
     ("wme2", [pro("chill"), pro("xylo"), igl("Rumel"), pro("vanza"), pro("hodj")]),
-    // Team Antibody: Sequential, WCG 2007 (later Team Immunity)
+    // Sequel Gaming: Sequential, WCG 2007 (later Team Immunity)
     ("woc3", [pro("Messy"), pro("sunrizE"), pro("Apocalypso"), igl("puppyjoN"), pro("sOdA")]),
-    // Mindbreak: function zer0, ESWC 2006
-    ("woc4", [pro("fizz"), pro("Currandus"), igl("dav1nci"), pro("sk8z"), pro("Doggity")]),
+    // junction zer0: function zer0, ESWC 2006
+    ("woc4", [pro("fizz"), pro("Currandus"), igl("dav1nci"), pro("Skeez"), pro("Doggity")]),
 ];
 
 /// A parody clan's five (PROS), by clan id

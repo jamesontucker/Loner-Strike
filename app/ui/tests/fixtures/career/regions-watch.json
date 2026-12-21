@@ -1869,10 +1869,10 @@
       {
         "division": "world",
         "id": "wsa4",
-        "name": "Eternity",
+        "name": "Curious Aim",
         "region": "cl",
         "style": "awp",
-        "tag": "eTy",
+        "tag": "CA",
         "zone": "sa",
         "logo": {
           "sh": 0,
@@ -1988,18 +1988,18 @@
       {
         "division": "world",
         "id": "wee3",
-        "name": "Backward Gaming",
+        "name": "freeZe",
         "region": "ua",
         "style": "slow",
-        "tag": "BWD",
+        "tag": "frZ",
         "zone": "ee",
         "logo": {
-          "sh": 0,
+          "sh": 5,
           "pat": 0,
-          "sym": 26,
-          "c1": "#2f6b4f",
-          "c2": "#22513b",
-          "c3": "#e9e6d8"
+          "sym": 28,
+          "c1": "#1a2740",
+          "c2": "#24395c",
+          "c3": "#4b93b8"
         }
       },
       {
@@ -2073,15 +2073,15 @@
       {
         "division": "world",
         "id": "was4",
-        "name": "Taloo",
+        "name": "Packer Gaming",
         "region": "jp",
         "style": "awp",
-        "tag": "TL",
+        "tag": "PG",
         "zone": "as",
         "logo": {
           "sh": 3,
           "pat": 0,
-          "sym": 7,
+          "sym": 22,
           "c1": "#c2452d",
           "c2": "#8f3020",
           "c3": "#e3b02b"
@@ -2160,15 +2160,15 @@
       {
         "division": "world",
         "id": "woc3",
-        "name": "Team Antibody",
+        "name": "Sequel Gaming",
         "region": "au",
         "style": "slow",
-        "tag": "AB",
+        "tag": "SQL",
         "zone": "oc",
         "logo": {
           "sh": 1,
           "pat": 0,
-          "sym": 27,
+          "sym": 10,
           "c1": "#e9e6d8",
           "c2": "#c9c5b0",
           "c3": "#24395c"
@@ -2177,15 +2177,15 @@
       {
         "division": "world",
         "id": "woc4",
-        "name": "Mindbreak",
+        "name": "junction zer0",
         "region": "au",
         "style": "fakes",
-        "tag": "MB",
+        "tag": "jz0",
         "zone": "oc",
         "logo": {
           "sh": 6,
           "pat": 2,
-          "sym": 8,
+          "sym": 40,
           "c1": "#1d1f19",
           "c2": "#c2452d",
           "c3": "#e9e6d8"
@@ -5480,7 +5480,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "F_1SH",
+        "name": "F1SH",
         "pitch": 90,
         "pos": "awp",
         "region": "ru",
@@ -6398,7 +6398,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "fx",
+        "name": "BBQ",
         "pitch": 93,
         "pos": "entry",
         "region": "kr",
@@ -6425,7 +6425,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "GoodPistol",
+        "name": "Qu3enZ",
         "pitch": 88,
         "pos": "awp",
         "region": "jp",
@@ -6452,7 +6452,7 @@
         "micHabit": "loves",
         "micSet": false,
         "morale": 0,
-        "name": "olex",
+        "name": "bassulki",
         "pitch": 88,
         "pos": "support",
         "region": "jp",
@@ -6479,7 +6479,7 @@
         "micHabit": "rarely",
         "micSet": false,
         "morale": 0,
-        "name": "tbd",
+        "name": "Kozy",
         "pitch": 111,
         "pos": "lurk",
         "region": "jp",
@@ -6506,7 +6506,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "KorL",
+        "name": "foreva",
         "pitch": 103,
         "pos": "anchor",
         "region": "kr",
@@ -7559,7 +7559,7 @@
         "micHabit": "sometimes",
         "micSet": false,
         "morale": 0,
-        "name": "sk8z",
+        "name": "Skeez",
         "pitch": 97,
         "pos": "lurk",
         "region": "au",
@@ -9472,7 +9472,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Eternity",
+          "name": "Curious Aim",
           "rivalry": 0,
           "theme": "inferno"
         },
@@ -9570,7 +9570,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Backward Gaming",
+          "name": "freeZe",
           "rivalry": 0,
           "theme": "carbon"
         },
@@ -9640,7 +9640,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Taloo",
+          "name": "Packer Gaming",
           "rivalry": 0,
           "theme": "camo"
         },
@@ -9738,7 +9738,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Team Antibody",
+          "name": "Sequel Gaming",
           "rivalry": 0,
           "theme": "chrome"
         },
@@ -9752,7 +9752,7 @@
             "personal": [],
             "sponsor": null
           },
-          "name": "Mindbreak",
+          "name": "junction zer0",
           "rivalry": 0,
           "theme": "inferno"
         }
@@ -10140,14 +10140,14 @@
           {
             "country": "cl",
             "id": "wsa4",
-            "name": "Eternity",
+            "name": "Curious Aim",
             "star": {
               "id": "wsa4p3",
               "name": "M0cktel",
               "pos": "support"
             },
             "strength": 73.5999984741211,
-            "tag": "eTy"
+            "tag": "CA"
           },
           {
             "country": "br",
@@ -10353,14 +10353,14 @@
           {
             "country": "ua",
             "id": "wee3",
-            "name": "Backward Gaming",
+            "name": "freeZe",
             "star": {
               "id": "wee3p3",
               "name": "Flatbread",
               "pos": "support"
             },
             "strength": 75.19999694824219,
-            "tag": "BWD"
+            "tag": "frZ"
           },
           {
             "country": "ru",
@@ -10467,14 +10467,14 @@
           {
             "country": "jp",
             "id": "was4",
-            "name": "Taloo",
+            "name": "Packer Gaming",
             "star": {
               "id": "was4p2",
-              "name": "GoodPistol",
+              "name": "Qu3enZ",
               "pos": "awp"
             },
             "strength": 73.80000305175781,
-            "tag": "TL"
+            "tag": "PG"
           }
         ],
         "games": [
@@ -10656,26 +10656,26 @@
           {
             "country": "au",
             "id": "woc3",
-            "name": "Team Antibody",
+            "name": "Sequel Gaming",
             "star": {
               "id": "woc3p1",
               "name": "Messy",
               "pos": "entry"
             },
             "strength": 76.5999984741211,
-            "tag": "AB"
+            "tag": "SQL"
           },
           {
             "country": "au",
             "id": "woc4",
-            "name": "Mindbreak",
+            "name": "junction zer0",
             "star": {
               "id": "woc4p2",
               "name": "Currandus",
               "pos": "awp"
             },
             "strength": 75.5999984741211,
-            "tag": "MB"
+            "tag": "jz0"
           }
         ],
         "games": [
@@ -10888,14 +10888,14 @@
           {
             "country": "cl",
             "id": "wsa4",
-            "name": "Eternity",
+            "name": "Curious Aim",
             "star": {
               "id": "wsa4p3",
               "name": "M0cktel",
               "pos": "support"
             },
             "strength": 73.5999984741211,
-            "tag": "eTy"
+            "tag": "CA"
           }
         ],
         "countries": [
@@ -11003,14 +11003,14 @@
           {
             "country": "ua",
             "id": "wee3",
-            "name": "Backward Gaming",
+            "name": "freeZe",
             "star": {
               "id": "wee3p3",
               "name": "Flatbread",
               "pos": "support"
             },
             "strength": 75.19999694824219,
-            "tag": "BWD"
+            "tag": "frZ"
           },
           {
             "country": "ru",
@@ -11076,14 +11076,14 @@
           {
             "country": "jp",
             "id": "was4",
-            "name": "Taloo",
+            "name": "Packer Gaming",
             "star": {
               "id": "was4p2",
-              "name": "GoodPistol",
+              "name": "Qu3enZ",
               "pos": "awp"
             },
             "strength": 73.80000305175781,
-            "tag": "TL"
+            "tag": "PG"
           }
         ],
         "countries": [
@@ -11186,26 +11186,26 @@
           {
             "country": "au",
             "id": "woc3",
-            "name": "Team Antibody",
+            "name": "Sequel Gaming",
             "star": {
               "id": "woc3p1",
               "name": "Messy",
               "pos": "entry"
             },
             "strength": 76.5999984741211,
-            "tag": "AB"
+            "tag": "SQL"
           },
           {
             "country": "au",
             "id": "woc4",
-            "name": "Mindbreak",
+            "name": "junction zer0",
             "star": {
               "id": "woc4p2",
               "name": "Currandus",
               "pos": "awp"
             },
             "strength": 75.5999984741211,
-            "tag": "MB"
+            "tag": "jz0"
           }
         ],
         "countries": [
