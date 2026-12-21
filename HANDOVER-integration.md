@@ -290,6 +290,10 @@ it reports done (expect a few timeout reds on the tests in flight at the pause: 
 before r14 is final (coordinator).
 ## voiceremake (09:2x): design.py + chain pinned to 2 cores (affinity 0xC000) for the brain A/Bs, GPU continues; restore when integration says.
 Pack 2e not built: 139/160 kid/old voices have passing references; gated pack + upload + hash ETA ~15:00-16:00 (cap may slow it a little).
+## tactics5 report: tactics5-120 6b65d035b (off feat14 72d9969cc; de_train.lsp -31 "book t gun" lines + de_train T PROVEN in era.rs + playbook.rs).
+train T PROVEN on brain-r (sha checked per arm): book 63.1% vs plain 61.0% T win (477/477 r; SE 3.1; bar <= 5 worse). mirage/contra CT keep the
+fallback. Merge HELD until the final brain is decided (r14-r: merge as is; r15: rerun ~70 min first). Cargo tactics:: / career::playbook in the merged
+gate. fin3 mirage/contra screen running.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
