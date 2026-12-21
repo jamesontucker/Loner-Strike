@@ -417,6 +417,9 @@ untouched. Coordinator told (pass to the jurassic agent). Release waits for the 
 ## tactics5 wave-T1 on f5b: train T PROVEN (plain lanes 61.7/67.2/58.3/48.3 = 58.7%, book 66.7/71.7/66.4/57.5 = 65.6%, 479 r each, book +6.9 SE 5.0;
 without the 48.3 lane +3.1). mirage CT holds-to-0:35 FAILS (book 8.2 worse, SE 4.3) -> fallback. tactics5-120 980d3a8a7 MERGED -> 36ecdbd42
 (de_train.lsp -31 lines, de_train T PROVEN in era.rs + playbook.rs with f5b numbers). wave-C2 contra CT on f5b running (~75 min); a pass = one more commit.
+## Linux r15 cs.so OK TO SHIP: testbench_ubuntu /home/nerv/linuxchk/brain/cs-r15-clean.so sha256 a2ae1876a79b07b5a0f5cb3da8cdd2b70cdc8d54ef1e4d3758f5b75fdcbc4ebc
+(a27b751b, clean, glibc rc 0); smoke WITH Metamod/AMXX all alive 0 crashes, bots join, broken navs refused (logs ~/linuxchk/gates/res). Sent to the
+sniper agent -> release packaging from f5b (Windows d45bef5a... + this .so). Linux agent done unless f5c (no f5c: awp2 none proved out).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
