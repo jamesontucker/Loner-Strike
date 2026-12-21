@@ -453,6 +453,11 @@ the whole suite covers it.
 CUT STEPS: merge contra CT result + linuxfix2 + voice pack 2e pin -> branch the pin -> synclf14b 2649778f1 -> pin + blobchk + TREE-AT -> tests-tracked
 list -> fill placeholders -> rel21 -Pin (helpers + NSIS) + inst/pkg/stage + installer v15 -> mk f14r24a + mk20 f14r24b -> winfix bench pass (Windows
 VM switch = coordinator) -> report; NO install without the coordinator's go.
+## BENCH VM ORDER (coordinator): Ubuntu stays up until linuxfix2's Linux checks are done; then I switch NERV to Windows myself (ssh nerv_root virsh:
+shut Ubuntu down cleanly, start testbench_win, one VM at a time) as soon as the final pin's installer exists, and tell the coordinator; winfix's final-pin
+bench pass; after gates + bench green the coordinator runs the timeboxed ze_jurassicpark4 try on Ubuntu.
+Baseline WebKit shard 1 ended 12:27 (885/29/33 skip/17 dnr): beyond stray/own-config/fixed: bots-tabs :40, class-studio-page :207, coach-reviews :173,
+editor-flatperf :64, editor-lost-press :80/:211 (baseline code) -> asked the triage agent to check them on the current head before the cut.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
