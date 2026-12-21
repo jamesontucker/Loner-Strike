@@ -320,6 +320,11 @@ Content Browser spinners (WebKit idle editor 14 -> 61 fps), 7c22acd3d empty Stud
 cursor follows real mouse only (WebKit Enter opened a folder), d27e219fd Creature Studio Try-it box 2 px overflow at 1024. Default config ignores
 deck/site-*/walk-*/local-key + 4 fixture specs -> tests/fixtures.config.ts (LS_DEV_BIN = the shard's ls_dev.exe). pwshard.ps1 now runs fixtures.config
 after shard 1 of each kind (old: pwshard-before-fixtures.ps1). WebKit on Windows reports a Mac UA and no media requests (specs say so).
+## brain-r DECIDING RUNS DONE (~10:55): Practice same copy r13c vs r14 pistols 33/43, deagle 34/30, AWP 10/27, scout 30/32, drills match, 0 amx errors.
+ZE dustwood 4 pairs x 600 s: escapes r13c 4/6 vs r14 3/9 (Fisher p ~0.3), stuck 200 vs 183; glacial both 2/2. Only ZE difference: sniper hold-fire
+order for human scout/AWP holders. Offer: 1-line LsSnipeHoldFire uses r13's order in ZE (rebuild + ZE gates/fuzz ~1 h); recommended to the coordinator,
+its call. Linux clean cs.so for brain-r addd152c... Shards RESUMED (shpause -Do resume). Voice remake at 6 cores until r15 gates end (~12:20).
+awp2 A/B on brain-s running (off the final).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
