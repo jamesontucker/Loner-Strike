@@ -1,7 +1,8 @@
 // Map editor: one bar (menus on the left; Save, Playtest, Publish on the right; everything the
 // old button row had is in a menu with its keys), the bottom panels fold and stay folded, and
 // the first-map tour (offered once on the first New map, Not now / Don't show again, Help >
-// First map tour, steps tick off as you do them). Runs on editor-dev.html against the tools dev
+// First map tour, steps tick off as you do them, from New map's ready room: cover, a light, the
+// spawns, Playtest). Runs on editor-dev.html against the tools dev
 // server; P5 also runs it in WebKit.
 import { expect, test, type Page } from "@playwright/test";
 
@@ -82,6 +83,9 @@ test("first-map tour: offered once, Not now, replay from Help, steps tick off", 
   await newMap(page, "fresh");
   const offer = page.getByRole("dialog", { name: "First map tour" });
   await expect(offer).toBeVisible();
+  // (2.0 review, UX-c J1: New map's room is already there, so the tour never asks for a room)
+  await expect(offer).toContainText("New map's room is ready");
+  await expect(offer).not.toContainText(/draw a room|hollow/i);
   // it never blocks: it's above the views, not on them
   const ob = (await offer.boundingBox())!;
   const pb = (await page.locator(".editor-main").boundingBox())!;
@@ -93,9 +97,12 @@ test("first-map tour: offered once, Not now, replay from Help, steps tick off", 
   await (await menu(page, "Help")).getByRole("menuitem", { name: /^First map tour/ }).click();
   const tour = page.getByRole("complementary", { name: "First map tour" });
   await expect(tour).toBeVisible();
-  await expect(tour).toContainText("1 of 5"); // (a new map has spawns for both teams)
+  // (New map's spawns are there, but nothing is ticked until you do something)
+  await expect(tour).toContainText("0 of 4");
   const step = (i: number) => tour.locator(".p5-tour-steps li").nth(i);
-  // draw a room (the Box tool in Top)
+  await expect(tour.locator(".p5-tour-steps li .p5-tour-short")).toHaveText(["Cover", "Light", "Spawns", "Play"]);
+  await expect(tour.locator(".p5-tour-next")).toContainText("Add cover to New map's room");
+  // cover (the Box tool in Top)
   await page.locator(".editor-tool", { hasText: "Box" }).first().click();
   expect((await tour.boundingBox())!.y + (await tour.boundingBox())!.height).toBeLessThanOrEqual((await page.locator(".editor-main").boundingBox())!.y + 1);
   await page.locator('.ed-menubar [aria-label="View"] button', { hasText: /^Top$/ }).click();
@@ -107,19 +114,19 @@ test("first-map tour: offered once, Not now, replay from Help, steps tick off", 
   await page.mouse.move(c[0] + 60, c[1] + 40, { steps: 6 });
   await page.mouse.up();
   await expect(step(0)).toHaveAttribute("aria-checked", "true");
-  // hollow it (the box just drawn is picked: Inspect's Hollow)
-  await page.locator(".editor-tool", { hasText: "Select" }).first().click();
-  await page.getByRole("button", { name: "Hollow", exact: true }).click();
-  await expect(step(1)).toHaveAttribute("aria-checked", "true", { timeout: 8000 });
   // a light
   await api(page, "/api/tools/editor/cmd", { op: "add_entity", classname: "light", origin: [0, 0, 120] });
   // (picked up from outside within a moment)
+  await expect(step(1)).toHaveAttribute("aria-checked", "true", { timeout: 8000 });
+  // the spawns: not ticked for being there, ticked once one is added (or moved)
+  await expect(step(2)).toHaveAttribute("aria-checked", "false");
+  await expect(tour.locator(".p5-tour-next")).toContainText("Place the spawns");
+  await api(page, "/api/tools/editor/cmd", { op: "add_entity", classname: "info_player_deathmatch", origin: [384, 192, 36] });
   await expect(step(2)).toHaveAttribute("aria-checked", "true", { timeout: 8000 });
-  await expect(step(3)).toHaveAttribute("aria-checked", "true");
   // F5
   await page.locator(".ed-pane").first().hover();
   await page.keyboard.press("F5");
-  await expect(step(4)).toHaveAttribute("aria-checked", "true");
+  await expect(step(3)).toHaveAttribute("aria-checked", "true");
   await expect(tour).toContainText("That's a map.");
   // (the new map was never saved: Playtest asks first, Save first or Play without saving; Escape leaves it)
   const unsaved = page.getByRole("alertdialog").filter({ hasText: "hasn't been saved as a project yet" });
