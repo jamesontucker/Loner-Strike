@@ -227,6 +227,14 @@ ed13\sh\) running ed13\pwshard.ps1: Chromium full 3 shards (K 1-3) + WebKit all 
 (port 8510+K), Vite (5510+K, own cache/config), game copy (robocopy hl13 -> ed13\sh\<name>\hl), app dir and outputs (ed13\pw-<name>.out/.log,
 sh\<name>\out). The FINAL PIN runs the same way from the start. First failing list goes out as soon as any shard ends. FYI: a Windows Firewall notification dialog process
 (rundll32 FirewallControlPanel, PID 16912) has been open on the PC since 2026-12-19 06:55 - not from tonight.
+## careerroles-120 0566f74cb MERGED -> 9ab799dd8. All three ways-to-play nights PASS on the PC (r13c, NIGHT-lock, guard, HKCU unchanged):
+(a) local_bench_night_real (= local_bench_real + LS_BENCH_FULL=1): Coach on Spectator, bot caller, scrim 12 rounds, 6 suggestions + 2 overrules
+(typed/voice/overlay), calls 6/5/2, half-time notes, teamcheck; (b) local_botcaller_real: anchor + bot caller, 7 spot calls, 22 picks, 4
+suggestions/answers, 1 overrule; (c) local_nights_real: every "lets do" (typed, voice, with Typed chat / Bots answer your chat Off, overlay Call
+it) -> "Running <plan>." and picked. Real bugs fixed: gm_botchat heard_line skipped gm_tactics when chat options Off (tactics_offer); caller lines
+lost at round start (ls_botsay.inc: put off + verified retry, gm_tactics + gm_scrim); gm_extras "ask host" on dedicated (test-only localinfo).
+FINAL PIN person gates add: cargo test local_nights_real / local_botcaller_real / local_bench_night_real -- --ignored --nocapture (README),
+each under NIGHT-lock, on the final brain + the pin's plugins. REQUIRED.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
