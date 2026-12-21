@@ -54,9 +54,10 @@ test("the NPC nodes come from the palette, and Say and Choose shows its replies"
     // (a spot of empty canvas, whatever the window size: the first point on a grid, from the
     // top right, where nothing covers the canvas)
     const spot = await page.evaluate((b) => {
-      // (every point of a node-sized box around the spot must be canvas: the palette opens only
-      // on the canvas itself)
-      const free = (x: number, y: number) => [[0, 0], [-80, -40], [80, -40], [-80, 40], [80, 40], [0, -40], [0, 40]].every(([dx, dy]) => document.elementFromPoint(b.x + x + dx, b.y + y + dy)?.classList.contains("react-flow__pane"));
+      // (a small box around the spot must be canvas: the palette opens only on the canvas itself.
+      // At 1024 the view is at its farthest out (zoom 0.2), where a node is about 46 x 22 px: a
+      // box of 160 x 80, as at first, left no spot for the seventh node now and then)
+      const free = (x: number, y: number) => [[0, 0], [-50, -25], [50, -25], [-50, 25], [50, 25], [0, -25], [0, 25]].every(([dx, dy]) => document.elementFromPoint(b.x + x + dx, b.y + y + dy)?.classList.contains("react-flow__pane"));
       for (let y = 50; y < b.height - 40; y += 50)
         for (let x = b.width - 140; x > 80; x -= 60) if (free(x, y)) return { x, y };
       return null;
