@@ -8,7 +8,7 @@
 // LS_SHOTS=<folder>: also saves pictures.
 import { expect, test, type Page } from "@playwright/test";
 import { open } from "./app-fakes";
-import { pngUrl, skinsAnswer } from "./skin-fakes";
+import { modelTextures, pngUrl, skinsAnswer } from "./skin-fakes";
 
 type Body = Record<string, unknown>;
 
@@ -154,10 +154,12 @@ test("a saved skin opens again with its recolors changeable, not baked in", asyn
 });
 
 test("a skin saved before looks were kept opens as before, with a note", async ({ page }) => {
-  // (a 1.x / early 2.0 file: the textures' PNGs only)
-  const png = pngUrl(64, 64, new Uint8Array(64 * 64 * 4).map((_, i) => (i % 4 === 3 ? 255 : i % 4 === 0 ? 200 : 60)));
+  // (a 1.x / early 2.0 file: the textures' PNGs only; the magazine's index and size as the model
+  // answered has them: the made-up one, or the game's own v_ak47.mdl when LS_TEST_GAME is set)
+  const mag = modelTextures("models/v_ak47.mdl").textures.find((t) => /^magazine/i.test(t.name))!;
+  const png = pngUrl(mag.width, mag.height, new Uint8Array(mag.width * mag.height * 4).map((_, i) => (i % 4 === 3 ? 255 : i % 4 === 0 ? 200 : 60)));
   const files: Record<string, Body> = {
-    old1: { id: "old1", name: "Old red mag", weapon: "ak47", dither: true, models: [{ slot: "v", path: "models/v_ak47.mdl", textures: [{ index: 1, name: "magazine.bmp", width: 64, height: 64, masked: false, png }], layers: [] }] },
+    old1: { id: "old1", name: "Old red mag", weapon: "ak47", dither: true, models: [{ slot: "v", path: "models/v_ak47.mdl", textures: [{ index: mag.index, name: mag.name, width: mag.width, height: mag.height, masked: false, png }], layers: [] }] },
   };
   const { errors } = await openStudio(page, files);
   await openSaved(page, "Old red mag");
