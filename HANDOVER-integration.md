@@ -119,6 +119,9 @@ r64 -> Update all (17 parts x2), F3 mode groups, new career CXL/crests/roster, n
 game back 0 missing / 7 CZ navs (1 extra cstrike\demoheader.dmf = engine's, left by Stop-Process). Findings: MOTD (merged 70e222beb); report
 title cut at 31 bytes -> fixed here 539b05658 (report_title steps down; test the_report_title_fits_the_games_31_bytes; amxxpc clean on the PC,
 F:\ls-dev\tmp\ctitle; cargo runs in the final pin's gate). Bench -> rehlds12 (go sent 00:3x) -> Linux.
+## ls12 firewall proof (rehlds12, testbench_win 00:23): prompt reads "Loner-Strike game server", Publisher ReHLDS Dev Team
+(~/loner-strike-bench/rehlds12-shots/ls12-fw-prompt.png, seen); release hlds.exe 287601ac + windowless copy, -nomaster +sv_lan 1 port 27222;
+cleanup: 2 Cancel rules removed, inbound 278 -> 278, folder + task gone. Bench -> Linux agent (go sent ~00:35); winfix's final-pin pass later.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
