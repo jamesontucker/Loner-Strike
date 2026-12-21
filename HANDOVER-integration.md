@@ -377,6 +377,11 @@ the 400-node graph (studio-cap-perf 36/36), texture-drag fallback editor-batch :
 ## r14 final holdtest 6/6 on brain-t (dust2 x2, aztec x2, inferno x2). snipe-120 c52673be6 MERGED -> a6688ab17 (BRAIN_CVARS snipe/_open/_edge/_offangle/
 _trap 0/_gap/_flinch 0, awp/_call/_peek 0/_nades/_lane 0/_trade 0 = brain-t defaults; mcp:: 92/0). callers-120 merge-tree vs snipe-120 clean (no name
 collisions). awp2 A/B on brain-u (awp2 on ec453f2d, 2f65d211...) from 12:19.
+## fullsuite-120 candidate a4d58aeff (on 612f52a0b), final verification running (WebKit + Chromium L/S over changed + all studio-* + editor-content/
+batch/terrain/perf + extras + bots-tabs). New: cd33fa87f Studio left-panel drags survive WebKit's lost drag types (studio-ux :170, studio-v3 :227);
+fd992b6db editor texture drag fallback (editor-batch :52/:91/:113 WebKit); f4c436c04 Studio opening view re-runs at 0.8/2/4 s only when no node is in
+view (400-node graph opened empty in WebKit); spec fixes studio-help:156, studio-npc small, studio-ux H2 small, studio-overflow. field-look +
+sim-replay-qa4 pass in WebKit, Quad 4/4. Note: Playwright WebKit on Windows runs --disable-accelerated-compositing (WebGL slow; not the Mac app).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
