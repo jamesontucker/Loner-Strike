@@ -261,6 +261,7 @@ p { text-wrap: pretty; }
 
 /* top */
 .release-banner { background: var(--signal); color: var(--ink); font-family: var(--text); font-weight: 600; font-size: 1rem; line-height: 1.35; text-align: center; padding: 9px 16px; box-shadow: inset 0 -1px 0 var(--bevel-lo); }
+.release-banner .rb-new { display: inline-block; margin-right: 6px; padding: 2px 7px 1px; border-radius: 2px; background: var(--ink); color: var(--signal); font-weight: 800; letter-spacing: .08em; font-size: .9em; line-height: 1.25; vertical-align: 1px; box-shadow: inset 1px 1px 0 rgba(255,255,230,.12); }
 .release-banner a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .release-banner a:hover, .release-banner a:focus-visible { text-decoration-thickness: 2px; }
 .top { position: sticky; top: 0; z-index: 5; background: rgba(53,60,47,.94); backdrop-filter: blur(6px); box-shadow: 0 1px 0 var(--bevel-lo); }
@@ -799,7 +800,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
 </head>
 <body>
 
-<div class="release-banner" id="release-banner" role="note">Loner-Strike 2.0 is out. <a href="docs#whats-new" data-event="What's new (banner)">What's new</a> · <a href="#get" data-event="Get it (banner)">Get it</a></div>
+<div class="release-banner" id="release-banner" role="note"><b class="rb-new">NEW:</b> Loner-Strike 2.0. Career mode, bots that talk back, and a whole lot more. <a href="docs#whats-new" data-event="What's new (banner)">What's new</a> · <a href="#get" data-event="Get it (banner)">Get it</a></div>
 
 <header class="top">
   <div class="wrap">
