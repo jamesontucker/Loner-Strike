@@ -5785,7 +5785,7 @@ async fn api_firewall_set(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: 
             Ok(firewall_view(&e))
         })
         .await
-        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.").en())),
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server: click Allow.").en())),
     )
 }
 

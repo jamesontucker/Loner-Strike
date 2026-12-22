@@ -87,8 +87,8 @@ pub fn add_rules(programs: &[(&Path, &str)]) -> Result<(), String> {
     match said.as_str() {
         "added" => Ok(()),
         // (No, or not answered: Windows closes its prompt itself after two minutes)
-        "cancelled" | "unanswered" => Err(crate::i18n::Msg::new("firewall.cancelled", "The firewall rule wasn't added: Windows' prompt was closed. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server.").en()),
-        _ => Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.").en()),
+        "cancelled" | "unanswered" => Err(crate::i18n::Msg::new("firewall.cancelled", "The firewall rule wasn't added: Windows' prompt was closed. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server.").en()),
+        _ => Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server: click Allow.").en()),
     }
 }
 
