@@ -341,6 +341,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/servers/pick-key"),
     ("POST", "/api/servers/remote"),
     ("POST", "/api/servers/remote/probe"),
+    ("POST", "/api/servers/remote/scan"),
+    ("POST", "/api/servers/remote/adopt"),
     ("POST", "/api/servers/select"),
     ("POST", "/api/setup/install"),
     ("GET", "/api/setup/job"),
@@ -1011,6 +1013,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/servers/import", &[]),
     ("/api/servers/remote", &["name", "game", "host", "user", "key", "ssh_port", "port", "template", "components", "visibility", "password"]),
     ("/api/servers/remote/probe", &["host", "user", "key", "ssh_port"]),
+    ("/api/servers/remote/scan", &["host", "user", "key", "ssh_port"]),
+    ("/api/servers/remote/adopt", &["host", "user", "key", "ssh_port", "ids"]),
     ("/api/setup/install", &["components", "games", "hl", "repair"]),
     ("/api/setup/uninstall", &["components", "games", "hl"]),
     ("/api/setup/use-our-brain", &["hl", "game"]),
@@ -1158,6 +1162,8 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/weapons/send", &["servers", "plans"], "the servers are named by what people call them (servers_in), and the app fills in the plans from this question (send_plan)"),
     ("/api/servers/:id", &["extra_args"], "refused: never from an agent"),
     ("/api/servers/remote", &["host_key"], "refused: the person confirms the fingerprint in the app"),
+    ("/api/servers/remote/scan", &["host_key", "ids"], "the fingerprint is refused (the person confirms it in the app); ids: only adding reads them"),
+    ("/api/servers/remote/adopt", &["host_key"], "refused: the person confirms the fingerprint in the app"),
     ("/api/servers/remote/probe", &["name", "game", "port", "template", "components", "visibility", "host_key", "password"], "only connecting: it takes no notice of these"),
     ("/api/voice/prefs", &["app_lang"], "refused: never from an agent"),
     ("/api/tools/community/try", &["risks", "withWeapons"], "in the question's own words"),
@@ -1615,6 +1621,17 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     // which machine it really is: the person compares its fingerprint in the app (app_call fills in
     // the one they confirmed before, and only then: servers::confirmed_key)
+    if ["/api/servers/remote/scan", "/api/servers/remote/adopt"].contains(&route) && given("host_key") {
+        return user_only("Confirming a machine's fingerprint is off limits to agents (leave host_key out: a machine the person already confirmed is used as it is).");
+    }
+    // servers already running on a machine, taken over here: which ones, by id, in the question
+    if route == "/api/servers/remote/adopt" {
+        let ids: Vec<&str> = b("ids").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
+        if ids.is_empty() || ids.iter().any(|i| i.is_empty() || i.len() > 64 || !i.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')) {
+            return Policy::UserOnly("ids is a list of the servers' ids, as the scan names them.".into());
+        }
+        return Policy::Ask(format!("add the servers {} that already run on another machine to your servers (their files are copied to this computer; nothing on the machine changes, and their updates are offered after)", ids.join(", ")));
+    }
     if route == "/api/servers/remote" && given("host_key") {
         return user_only("Confirming a machine's fingerprint is off limits to agents (leave host_key out: a machine the person already confirmed is used as it is).");
     }
@@ -1702,6 +1719,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/browser/connect", "start the game and join a server on the internet"),
         ("/api/browser/favorite", "change your server favorites"),
         ("/api/servers/remote/probe", "connect to another machine over SSH"),
+        ("/api/servers/remote/scan", "connect to another machine over SSH and look for Loner-Strike servers on it (reads only)"),
         ("/api/navs/send", "send a nav to your servers"),
         ("/api/backup/restore", "put a backup back over your current settings"),
         ("/api/backup/app-prefs", "put back the app's preferences from a backup"),
@@ -2072,6 +2090,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             // (LEFT_OUT: Windows' administrator prompt, answered by the person at the computer)
             "firewall" => Policy::UserOnly("Adding a Windows firewall rule goes through Windows' administrator prompt, which only the person at the computer answers.".into()),
             "delete" => Policy::Ask("delete this server and its files".into()),
+            "forget" => Policy::Ask("remove this server from this computer only (it keeps running on its machine as it is; this computer's copy of it is deleted)".into()),
             "rebuild" | "retry" => Policy::Ask(format!("{action} this server from scratch")),
             "put-back" => Policy::Ask("put this server back to its last good version (its files sent to its machine again; it stays stopped until that's done)".into()),
             "reinstall" => Policy::Ask("reinstall this server's files (Valve's server checked, Loner-Strike's foundation and every file sent to its machine again; it's stopped meanwhile)".into()),

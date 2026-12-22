@@ -6,7 +6,7 @@ You do four things by hand: rent the machine, make an SSH key, open the game por
 
 ## What you need
 
-- Loner-Strike on Windows, or on a Mac with the game in CrossOver (the app builds the server's plugins on your computer before uploading them).
+- Loner-Strike on Windows, on Linux, or on a Mac with the game in CrossOver, with the game set up in it (the app builds the server's plugins on your computer before uploading them).
 - A machine with **Ubuntu 22.04 or newer, or Debian 12 or newer** on an **x86 (AMD or Intel) CPU**. Ubuntu 24.04 or 22.04 is the safest choice. Older systems (Ubuntu 20.04, Debian 11) aren't supported: setup stops and says so.
 - A **public IPv4 address**. IPv6-only machines don't work.
 - About 15 to 30 minutes, most of it waiting for downloads.
@@ -140,8 +140,8 @@ Leave SSH (TCP 22) open as it is. The app uses it to set up and manage the serve
 2. Where it runs: **A Linux server (VPS)**.
 3. **Address:** the machine's public IP address.
 4. **User:** `ubuntu` or `root`, as above.
-5. **SSH key:** click Browse and pick the private key, the file *without* `.pub` (`loner-strike`). On a Mac the `.ssh` folder is hidden in the file picker: press Cmd+Shift+G and type `~/.ssh`, or press Cmd+Shift+. to show hidden files.
-6. Click **Check the server**. The app connects and shows the machine's fingerprint (`SHA256:...`).
+5. **SSH key:** click Browse and pick the private key, the file *without* `.pub` (`loner-strike`). The picker opens in your `.ssh` folder. If you go elsewhere: on a Mac press Cmd+Shift+G and type `~/.ssh` (or Cmd+Shift+. to show hidden files); on Linux press Ctrl+H to show hidden folders.
+6. Click **Check the machine**. The app connects and shows the machine's fingerprint (`SHA256:...`).
    - If you've connected with `ssh` from this computer before, it says whether the fingerprint matches what your computer has on record.
    - If it's the first time, you can compare it with what the machine itself shows: run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` in your provider's web console.
    - From then on the app refuses to connect if the fingerprint changes.
@@ -238,6 +238,22 @@ The server shows as Setup didn't finish, with two buttons. **Try again** carries
 
 **The machine got a new IP address.**
 The app keeps the old one. Give the machine a fixed address (Oracle reserved IP, Lightsail static IP) to avoid this. Otherwise delete the server in the app and add it again with the new address.
+
+## Moving to another computer, or after a reinstall
+
+The servers keep running on the machine whatever happens to your computer. To manage them from a new computer, or after reinstalling Loner-Strike:
+
+1. On the new computer, set up the game in Loner-Strike as usual.
+2. Open **Servers**, then **Add one you already run** (also in the Host list beside New server), and pick **A Linux server (VPS)**.
+3. Fill in the machine's address, the user Loner-Strike logged in with when it made the servers (the folder `~/loner-strike/servers` is in that user's home), and an SSH key that user accepts. A new computer needs its own key: add its `.pub` line to that user's `~/.ssh/authorized_keys` on the machine (from the old computer, or your provider's web console).
+4. Click **Check the machine**, compare the fingerprint, then **Look for servers**. It only reads; nothing on the machine changes.
+5. It lists every Loner-Strike server there, says which can be added (and why not, for the others) and what will and won't happen. Pick the ones you want and click **Add**.
+
+Each server is copied to the new computer with its id, port, name, settings, admins, passwords, map rotation and plugins, while it keeps running. Nothing is made again and Valve's server isn't downloaded again. A server made by an older Loner-Strike then gets the update to this version: it goes in by itself when nobody's playing (Auto update), or press Update now.
+
+Left as they are: the website status page on the machine (Website, downloads & Discord shows it as off here, and the app doesn't change it), and AI Conversation or bot voices running there until you turn them on again from the server's page.
+
+**On the old computer**, if you still have it: open each server's **Health** tab and use **Remove from this computer only**. It takes the server off that computer's list and leaves it running on the machine. Don't use Delete there: Delete removes the server from the machine too. Two computers managing the same server would each send their own copy.
 
 ## Removing it
 

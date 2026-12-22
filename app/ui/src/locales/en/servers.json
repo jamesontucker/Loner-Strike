@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Remove \"{{name}}\" from Loner-Strike? Its folder stays where it is.",
     "deleteStopsItAndDeletes": "Delete \"{{name}}\"? Stops it and deletes its folder on {{host}}. The machine itself keeps running (and costing money) at your provider until you delete it there.",
-    "deleteItsFolderMapsSettings": "Delete \"{{name}}\"? Its folder, maps, settings and admins are deleted. Your own game isn't touched."
+    "deleteItsFolderMapsSettings": "Delete \"{{name}}\"? Its folder, maps, settings and admins are deleted. Your own game isn't touched.",
+    "removeFromThisComputer": "Remove \"{{name}}\" from this computer only? It keeps running on {{host}} as it is, and another computer can add it with Add one you already run."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Rebuild \"{{name}}\" from scratch? Everything in its folder on {{host}} is deleted (its settings, admins, bans, stats and any maps added to it) and it's set up again like when you made it. Takes 5 to 15 minutes."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Stop the server first to reinstall it.",
     "reinstallsExtra_one": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL and the {{count}} extra mode and add-ons on it. Fixes a server that won't start or lost its mods. Settings, admins and maps stay.",
     "reinstallsExtra_other": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL and the {{count}} extra modes and add-ons on it. Fixes a server that won't start or lost its mods. Settings, admins and maps stay.",
-    "reinstallsBuiltIn": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL and the built-in modes. Fixes a server that won't start or lost its mods. Settings, admins and maps stay."
+    "reinstallsBuiltIn": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL and the built-in modes. Fixes a server that won't start or lost its mods. Settings, admins and maps stay.",
+    "removeFromThisComputer": "Remove from this computer only",
+    "removeFromThisComputerText": "Takes it off this computer's list and deletes this computer's copy of it. It keeps running on {{host}} as it is. Add it on another computer with Add one you already run."
   },
   "console": {
     "consoleCopied": "Console copied.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Bans, maps and your plugins stay as they are",
     "serverFolder": "Server folder",
     "browse": "Browse",
-    "onAMacTheFolder": "On a Mac the folder has to be inside a CrossOver bottle, so it can run. For a server on a Linux VPS, use New server instead.",
+    "onAMacTheFolder": "On a Mac the folder has to be inside a CrossOver bottle, so it can run.",
     "addServer": "Add server",
     "cancel": "Cancel",
     "addedMoved_one": "Added. {{count}} admin and VIP moved to the Admins page.",
@@ -880,5 +883,47 @@
     "waiting": "Waiting for Windows…",
     "without": "Start without it",
     "failed": "Windows didn't add the firewall rule. The server still starts."
+  },
+  "addExisting": {
+    "tip": "A server Loner-Strike already set up: on a Linux machine (made from another computer, or before a reinstall), or in a folder on this computer",
+    "whereItRuns": "Where it runs",
+    "onALinuxMachine": "A Linux server (VPS)",
+    "inAFolderHere": "A folder on this computer"
+  },
+  "adoptServers": {
+    "intro": "For servers Loner-Strike set up on a Linux machine from another computer, or before you reinstalled: it finds them there and adds them here as they are. Nothing is set up again.",
+    "userInfo": "The account Loner-Strike logged in with when it set up the servers (often cs, ubuntu or root). The servers are in that account's loner-strike folder.",
+    "lookForServers": "Look for servers",
+    "lookingShort": "Looking…",
+    "looking": "Looking for servers on {{host}}…",
+    "lookReadsOnly": "Only reads: nothing on the machine changes.",
+    "couldntLook": "Couldn't look for servers on the machine.",
+    "foundOn_one": "Found {{count}} server on {{host}}",
+    "foundOn_other": "Found {{count}} servers on {{host}}",
+    "noneOn": "No Loner-Strike servers on {{host}}",
+    "noneWhy": "Loner-Strike looked in the loner-strike/servers folder of this account, for servers with a lonerstrike service. If the servers run under another account, log in as that one.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "running",
+    "stopped": "stopped",
+    "olderVersion": "Made by an older Loner-Strike: once it's added, the update to this version is offered.",
+    "whatHappens": "What happens",
+    "willList": "They join your servers here with the same names, ports and ids, and keep their settings, admins, passwords, map rotations and plugins.",
+    "willCopy": "Their files are copied to this computer (about {{size}}), which Loner-Strike keeps in step with the machine from then on.",
+    "keepsRunning": "They keep running while they're copied. Players don't notice.",
+    "thenUpdate": "Then the update to this version: it goes in by itself when nobody's playing (Auto update on each server's Overview), or press Update now. It stops the server for a few minutes.",
+    "wontHappen": "What doesn't happen",
+    "noNewServers": "No new servers are made, and Valve's server isn't downloaded again.",
+    "noMachineChanges": "Nothing on the machine changes now: not the servers, their files, its firewall or its other programs.",
+    "websiteStays": "The website status page on the machine keeps running as it is. Loner-Strike here doesn't change it.",
+    "aiStays": "AI Conversation and bot voices on the machine are left as they are. Turn them on again from the server's page to manage them from here.",
+    "otherComputer": "If another computer still has these servers in its list, remove them there with Remove from this computer only (on the server's Health tab), not Delete: Delete deletes them on the machine too. Two computers would each send their own copy.",
+    "addThem_one": "Add {{count}} server",
+    "addThem_other": "Add {{count}} servers",
+    "adding": "Adding…",
+    "lookAgain": "Look again",
+    "copyingTitle_one": "Copying {{count}} server from {{host}}…",
+    "copyingTitle_other": "Copying {{count}} servers from {{host}}…",
+    "added_one": "Added {{count}} server.",
+    "added_other": "Added {{count}} servers."
   }
 }

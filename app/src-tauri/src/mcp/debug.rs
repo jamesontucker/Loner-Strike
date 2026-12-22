@@ -683,7 +683,7 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
     let policy = upgraded.unwrap_or(policy);
     // a server on another machine: only one whose fingerprint the person has confirmed in the app
     let mut confirmed = None;
-    if method == "POST" && path == "/api/servers/remote" {
+    if method == "POST" && ["/api/servers/remote", "/api/servers/remote/scan", "/api/servers/remote/adopt"].contains(&path) {
         let host = s(&body, "host").unwrap_or("").to_string();
         let port = match &body["ssh_port"] {
             Value::Null => Some(22),

@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "That has characters the game's console can't take.",
     "theGameDidntAcceptLoner": "The game didn't accept Loner-Strike's console password. Restart the map once."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: AI Conversation or bot voices run on the machine. Turn them on again from the server's page if you want them; until then they're left as they are.",
+    "alreadyAdded": "It's in your servers already.",
+    "copyBroke": "The copy from the machine broke off ({{reason}}). Try again.",
+    "copying": "Copying {{name}} from {{host}} ({{size}})",
+    "couldntLookOnMachine": "Couldn't look for servers on the machine ({{details}}).",
+    "couldntSaveCopy": "Couldn't save the server's copy on this computer ({{reason}}).",
+    "filesLeftOut": "{{name}}: {{count}} files weren't copied here (logs, demos, very big files or names this computer can't use). They stay on the machine as they are.",
+    "folderThere": "A folder named {{id}} is already in this computer's servers folder.",
+    "forgetOnlyRemote": "Only a server on a Linux machine can be removed from this computer alone.",
+    "idTaken": "Another of your servers, {{name}}, has the same id ({{id}}), so this one can't be added too.",
+    "noPort": "Its service doesn't say which port it uses.",
+    "noPython": "The machine has no python3, which looking for servers needs. Install it (sudo apt install python3), then try again.",
+    "noRecord": "Loner-Strike's record of what's installed isn't in its folder, so it can't be updated from here.",
+    "notCounterStrike": "It isn't a Counter-Strike 1.6 or Condition Zero server.",
+    "notThereNow": "{{id}} isn't on the machine any more.",
+    "optionLeftOut": "{{name}}: the start option {{option}} isn't kept (the app can't run it as a start option).",
+    "pickOne": "Pick at least one server to add.",
+    "tooBig": "Its folder is empty, or too big to copy here."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Check for updates first.",
     "closeCounterStrikeComputer": "Close Counter-Strike on the computer, then start the game.",
