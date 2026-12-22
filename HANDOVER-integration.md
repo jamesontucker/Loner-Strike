@@ -616,6 +616,9 @@ read-only SCAN_PY -> pick -> PACK_PY tar (O_NOFOLLOW, logs/demos/>256 MB out, ba
 linux-server.md; strings English-only (44 languages + stale importServer.onAMacTheFolder for the translation pass). Gates: cargo adopt/servers/remote/mcp 179/0,
 route coverage, tsc/i18n 0, Playwright 6/6. NOT in r65b: after winfix, Ubuntu .deb from r65b + this branch (+ Esc if ready) -> throwaway-server proof -> merge ->
 live move. Asked which credentials its "read-only scan of the live box over the Mac's ssh" used (after the bench key removal); coordinator told.
+## Live-box scan answer (VPS agent): the owner's own access from this Mac (the one its brief named for box access), the new flow's read-only SCAN_PY only (unit files,
+records, friends, HLTV cfg, systemctl is-active/is-enabled, sizes without following links); wrote/started/stopped/installed nothing. Self-flagged vs "never on the
+live box"; won't touch the box again until the move unless the coordinator says. Coordinator told.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
