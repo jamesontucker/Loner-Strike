@@ -150,5 +150,9 @@
   "textureCountMatchingMaps_many": "{{count}} текстур по запросу «{{query}}» в картах",
   "textureCountMatchingMaps_other": "{{count}} текстуры по запросу «{{query}}» в картах",
   "mapsScopeSuffix": " · текстуры, встроенные в карты",
-  "andMore": "и ещё {{count}}"
+  "andMore": "и ещё {{count}}",
+  "no3d": "Этот компьютер не может показать здесь 3D.",
+  "view3dStopped": "3D-просмотр на этом компьютере постоянно останавливается. Твоя работа не пострадает.",
+  "tryAgain": "Повторить",
+  "resetView": "Сбросить вид"
 }

@@ -638,3 +638,164 @@ Bot people (people.json): archetypes as player nicknames — Люркер, Тр�
 | recovery copy / draft | копия для восстановления / черновик | Recover «Восстановить», Discard «Отбросить», Untitled «Без названия» |
 | unsaved changes (quit dialog) | несохранённые изменения | where.* in prepositional: «в редакторе карт», «в Студии режимов» |
 | `{{what}}` = The Function / Macro / struct / Custom Event | Функция / Макрос / Структура / Своё событие | always at the start: «{{what}} «{{name}}»: …» |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_ru.txt. Inflect like any noun.
+
+- Career → **Career** (name, Latin letters, never «карьера»; indeclinable, agrees as feminine like «карьера»: «Новая Career», «твоя Career», «в Career»); where a case would show or a noun is needed: «режим Career», «настройки Career»
+- Careers (list) → **Все Career** (list title); in sentences «твои Career», «список Career»
+- New career → **Новая Career**
+- Home (career tab) → **Главная**
+- The week / Week → **Неделя** («Эта неделя»)
+- Locker room → **Раздевалка** (the clan's IRC chat; sports word for the team's own room)
+- Team (tab) → **Команда**
+- League → **Лига**
+- Web (in-app browser) → **Интернет** (era word; clan sites, forum, news)
+- Career settings → **Настройки Career**
+- Living world → **Живой мир**; presets Focused / Lively / Full → Сдержанный / Оживлённый / Полный
+- Custom world → **Свой мир** (песочница: без лимита очков, вне Зала славы)
+- clan → **клан** (never «клуб», «гильдия»)
+- clan tag → **клан-тег** (glossary)
+- clan fund → **касса клана** (header short: «Касса»); chip in → скинуться
+- night → **вечер** (one evening's game, never «ночь»): игровой вечер, вечер матча, вечер кланвара, кубковый вечер
+- match night → **вечер матча** (матч лиги, идёт в таблицу)
+- scrim → **кланвар** (glossary; pl. кланвары; «кв» in chat)
+- rest night / free day → **свободный вечер / выходной**
+- Play it / Watch / Let bots play → **Играть / Смотреть / Пусть играют боты** (three different ways a night goes; «Играть» = start the match)
+- hidden server → **скрытый сервер** (glossary)
+- Match simulation → **Симуляция матчей**; Quick / Light / Balanced / Full → Быстрая / Лёгкая / Сбалансированная / Полная
+- Tryouts → **Отбор** (page; «на отборе», «отборочный вечер»)
+- Transfers → **Трансферы** (трансфер)
+- roster lock → **заморозка состава**
+- ringer → **замена на вечер** (short «замена»; «взять замену»)
+- bench → **запасной** (the player) / **на скамейке** («сидит на скамейке»); tab label «Запас»
+- Captain / Coach (role) → **Капитан / Тренер**
+- caller / in-game leader (IGL) → **коллер / лидер в игре (IGL)**; short «коллер», «IGL»
+- Entry, AWPer, Lurker, Support, Anchor → **Энтри, Авапер, Люркер, Саппорт, Опорный** (Russian CS role words in Cyrillic)
+- morale / form / nerve → **мораль / форма / нервы**; on fire / steady / a bit cold → в ударе / ровно / подостыл
+- Played together (chemistry) → **Сыгранность** (football word for players who know each other's game)
+- Scrim reputation → **Репутация в кланварах**
+- rival / Rival skill → **принципиальный соперник** (short «соперник») / **Сила соперников**; Gentle / Normal / Steep → Мягкая / Обычная / Жёсткая
+- Consequences → **Последствия**; Relaxed / Standard / Hardcore → Мягкие / Обычные / Хардкор
+- Pace → **Темп**; Your own pace / Real time → Свой темп / Реальное время
+- Open, Main, Premier, Invite → **kept** (division names, Latin letters)
+- playoffs / semifinal / final / table → **плей-офф / полуфинал / финал / таблица**
+- Weekend cup / Regional cups → **Кубок выходных / Региональные кубки**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Зал славы / Наследие / последний сезон** («финал» is the final match)
+- Trophy cabinet / Scoreboards → **Витрина трофеев / Таблицы счёта** (glossary scoreboard)
+- Gear (era hardware from the fund) → **Железо** (CRT, мышь, наушники; «снаряжение» is in-game gear)
+- Away → **Отсутствуют** (person: «отсутствует»: сессия, работа, переезд)
+- Make a player → **Создать игрока**
+- Co-op / officer → **Кооп / зам** (friend with admin rights in the clan: «зам капитана»)
+- ready check (co-op) → **проверка готовности**
+- Practice → **Тренировка** (section and Career practice)
+- Drills → **Упражнения**
+- Dry run → **Холостой прогон** (your five walk the plans, nobody shoots back)
+- Practice match / sparring clan → **Тренировочный матч / спарринг-клан**
+- Lineup library / Jump throw key → **Библиотека раскидок / клавиша джамп-броска** («раскидка» = grenade lineup)
+- Tactics (tool) → **Тактики**
+- plan / Playbook / Saved throws → **план / План на матч / Сохранённые броски**
+- Plan trail → **След плана**
+- Quick play → **Быстрая игра**
+- Match reviews / the coach → **Разборы матчей / тренер**; a review → «разбор»
+- Quick bot test → **Быстрый тест ботами**
+- test range → **стрельбище**
+- Weapon Studio / Class Studio / Skin Studio → **Студия оружия / Студия классов / Студия скинов** (like Студия существ; в Студии оружия)
+- Weapons & items → **Оружие и предметы**
+- base weapon → **базовое оружие**
+- class → **класс**
+- power / ability → **сила / способность** (a способность fires up to 4 силы)
+- sticker / recolor → **стикер / перекраска** (перекрасить)
+- Mode balance / Bot people / Bot chat → **Баланс режимов / Личности ботов / Чат ботов**
+- AI Conversation → **Разговоры с ИИ** (glossary; in «» as a name, declined; never Chatty bots / Smarter chat)
+- Bot voices → **Голоса ботов**
+- voice pack / pack lines / live lines → **голосовой пак / фразы из пака / живые фразы**
+- Talk vs type → **Голос или чат**
+- Mic spammers → **Спамеры в микро** (music and sound clips on the mic)
+- Men and women → **Парни и девушки**
+- Memory / Bots remember you → **Память / Боты помнят тебя**
+- Bot friends → **Друзья-боты**
+- looks (Photo, Model, Voice) → **Облик (Фото, Модель, Голос)**
+- AI & voice (server tab) → **ИИ и голос** (glossary)
+- Overlay / overlay key → **Оверлей / клавиша оверлея**
+- In-game menu → **Меню в игре**
+- Phone page / Use on your phone → **С телефона / Открыть на телефоне** (glossary «С телефона», «панель на телефоне»)
+- borderless window → **окно без рамки**
+- Share / share card → **Поделиться / карточка** («карточка результата»)
+- Steam Deck controls → **Управление Steam Deck**
+- Get maps & more (sidebar, was Get more «Ещё контент») → **Карты и контент**
+- Create / Host / Library (hub sections) → **Создать / Хостинг / Библиотека** («Моя библиотека»)
+- Scouting (career tab) / scouting report → **Разведка** / **отчёт разведки**
+- Recruit (career page) → **Набор**
+- forfeit / no-show → **техническое поражение** / **неявка**
+- wild card (regional cup) → **уайлд-кард**
+- trade (avenge a teammate's death) → **размен**, разменять
+- Soundboard (mic spammers) → **Саундборд**
+- shoutbox (clan site) → **шаутбокс**
+- off-night (co-op practice that counts) → **вечер вне матчей** (тренировка аима, микс)
+- "a person" in Bot chat section names → **Человек** («Человек кемпит»), "someone" → кто-то, "it" (the bot) → he-forms
+- Steam Deck View button → **кнопка «Вид»**; Game Mode → игровой режим; Edit Layout → «Изменить раскладку»
+- forfeit / no-show → **техническое поражение / неявка** (app-02 translator)
+- overrule (the caller) → **перебить (решение коллера)**; suggest → предложить (app-02 translator)
+- tier (league editor) → **уровень** («Уровень {{n}}»); map pool → **маппул** (app-02 translator)
+- invalid solid / Triangulate (map editor) → **невалидный браш / Триангулировать** («Триангулировать невалидные браши»)
+- Terrain (editor tool) → **Ландшафт**; Sculpt / Paint by slope / Resample → Лепить / Покраска по уклону / Пересетить; heightmap → карта высот
+- Surf ramp / Ramp tool → **Серф-рампа / «Рампа»**
+- Timings (editor panel) → **Тайминги**
+- Sky box / Texture lights / Decal tool → **Скайбокс / Светящиеся текстуры / «Декаль»**
+- compile profile / switch → **профиль компиляции / параметр**; path corner → **точка пути**
+- Weapon test (Map simulator) → **Тест оружия**; Time to kill / Win share → Время до убийства / Доля побед
+- transfer file (Hardcore career move) → **файл переноса** (not «трансфер», which is a player transfer)
+- crest (clan) → **герб**
+- fence (`gamelimits`, Linux sandbox for the app's commands) → **ограждение** («ограждение игры»)
+- went live (match after warmup / lo3) → **пошёл в лайв**, «в лайве»
+- Allow players with their own copy of the game (servers) → **Пускать игроков со своей копией игры**
+- custom weapon (Weapon Studio, in node titles) → **своё оружие** («Выстрел своего оружия», «Отобрать своё оружие», «Есть своё оружие?»; like «Своё событие») (nodes-01 translator)
+- Class Studio powers (Studio nodes) → Замедление, Заморозка, Поджог, Отравление, Метка (красное свечение), Отбрасывание, Лечение, Скорость, Щит, Усиление урона, Невидимость, Гравитация, Двойной прыжок, Лазанье по стенам, Джетпак; Apply / Clear / Has Power → «Применить силу» / «Снять силы» / «Есть сила?»; pin Strength → **Мощность** (сила is the power itself) (nodes-01 translator)
+- Hint spot nodes → «Ближайшая / Случайная подсказка», «Все подсказки»; Base spot → **Точка базы** (nodes-01 translator)
+- Named bot(s) → **именной бот / Именные боты** (tab); kind of person → типаж (glossary); Hobbies → **Хобби** (app-05 translator)
+- execute (Practice drill) → **заход (на точку)**, tab/tag «Заходы»; era demos → «Демки эпохи»; off-night → вечер вне матчей (app-05 translator)
+- option labels quoted in rules notes (match modeSettings): Rare / Some / Lots → «Мало» / «Средне» / «Много»; Now and then / Often / Constantly → «Иногда» / «Часто» / «Постоянно»; Like a pub → «Как на паблике»; Classic / Faster / Everything open → «Классика» / «Быстрее» / «Всё открыто»; Saved / This map only → «Сохранять» / «Только эта карта»; Kept → «Остаются»; Scarce → «Мало»; Auto → «Авто» (app-05 translator)
+- overview (Radar maker) → **радар** (overview in parentheses where English has it) (app-05 translator)
+- Jump to (search, nav) → **быстрый переход** (app-06 translator)
+- Shop prices (`lst_shop_scale`) → **Цены в арсенале**; Bots use tactics (`bot_ls_plans`) → **Боты используют тактики** (app-06 translator)
+- ZP extra items / ammo packs → **доп. предметы / аммопаки** (as `zp_starting_ammo_packs`) (app-06 translator)
+- Tactics: stop → **точка** (маршрута); site → **плент** («плент A», never «точка» there); Execute / Default / Fake → Заход / Дефолт / Фейк (app-06 translator)
+- Skin Studio recolor modes Tint / Hue / Color → **Тонировка / Тон / Цвет** (app-06 translator)
+- Game Mode Menu groups (loner_ru.txt) → Классика / Deathmatch / Одно оружие / Зомби / Выживание / Мувмент / Пати / RPG / Другие режимы; "(classic ZE)" in values → «(классика ZE)» (game-01 translator)
+- Practice in game (PRAC_): retake → **ретейк**, prefire → **префайр**, challenge → **челлендж**, target drills → «Упражнения с мишенями», path preview → «Превью траектории», "%s on %s" (plan on T/CT) → «%s за %s»; Scrapbook (CF_) → «Таблицы счёта» as in the app (game-01 translator)
+- death crates: BR/LS (crates from dead players) → **ящики с убитых**; Death Race (harmful crates) → **смертельные ящики** (game-01 translator)
+- player numbers (Career, Bot friends) Aim / Reflexes / Nerve / Teamwork / Utility / Aggression → **Аим / Реакция / Нервы / Командность / Гранаты / Агрессия** (app-01 translator)
+- place ordinal (`header.ord`) → **«{{n}}-е»**, sentences add «место» («{{place}} место в {{league}}»); the book (all plans) → **плейбук**; sparring team → **спарринг-клан** (app-01 translator)
+- rivalry: Derby / Grudge → **ДЕРБИ / РЕВАНШ**; scale Friendly / Rivals / Heated / Bad blood → Дружба / Соперники / Жарко / Вражда; cheating claim → **обвинение в читерстве**, verdicts Оправдан / Не доказано / Виновен (app-01 translator)
+- LAN café (Career flavor, sponsors) → **компьютерный клуб** (era word); away message (IRC) → **away-статус**; in-game call phrases («how about rush b», «lets do split A») stay English: gm_tactics parses them (app-02 translator)
+- Custom world badge CUSTOM → **СВОЙ** («с пометкой «Свой»»); Game feel levels Off / Light / On → **Выкл / Кратко / Вкл** (app-02 translator)
+- sign (a player, Career) → **подписать** («Подпиши их на Отборе»); Clans you play in / Join a friend's clan (co-op) → **«Кланы, где ты играешь» / «Вступить в клан друга»**; league table heads P/W/L/D → **И / В / П / Н** (app-03 translator)
+- Downloads & features → **Загрузки и функции**; Talk to the bots → **«Говорить с ботами»** (as shipped in misc.json; not «Говори»); speech / order model → **модель речи / модель приказов**; phrase matcher → **распознавание фраз**; live lines voice model → **голосовая модель живых фраз** (app-03 translator)
+- drill (shared practice drill) → **упражнение**, Build a drill → «Создать упражнение»; coach buys full / save / force / pistol → фулл / эко / форс / пистолетка; GameBanana changelog types (Feature, Bugfix…) kept English (app-03 translator)
+- Bot chat condition ops (`op.*`) → «—», «— не», «— не ниже, чем», «— выше, чем» («Эго — не ниже, чем скромный»); flying creatures: roost / flock → насест / стая, Controller / Stukabat → Контроллер / Стукабат (app-03 translator)
+- Locker room IRC client lines → «* топик сменён: «…»», «* Выход: {{name}} (причина)», «* Смена ника: {{name}} → {{name}}|wall», «* {{name}} ставит режим: +m», «* {{name}} теперь away (…)»; bot lines avoid gendered past tense (present tense or impersonal), no «(а)» in chat voice (app-04 translator)
+- Locker room effect chips → colon form «{{who}}: относится к тебе лучше», «{{who}}: мораль растёт»; fx.someone → «Собеседник» (app-04 translator)
+- LAN café (Career flavor) → **компьютерный клуб** («клуб»); msn (era messenger) → «аська»; era playbooks (bot styles) → «схемы той эпохи» (app-04 translator)
+- Background pictures (map editor) → **Фоновые картинки**; Collision «Custom» → «Своя»; compile stage switch → параметр (app-04 translator)
+- Downloads & features (Settings) → **Загрузки и функции**; Talk to the bots → «Говорить с ботами»; order model / speech model → модель приказов / модель речи (app-06 translator)
+- Weapon Studio: power-up → **бонус**; fire modes Semi / Auto / Burst / Pump / Bolt → Полуавтомат / Автомат / Очередь / Помпа / Затвор; spread Laser / Cone / Pattern → Лазер / Конус / Узор; split child → дочерний снаряд, Part only → «Только как часть»; logic graph → граф логики (app-06 translator)
+- Tactics templates (typed in chat) → Раш, Заход, Сплит, Дефолт, Фейк, Контакт, Пик и заход, Эко-раш, Антиэко, Стак, Пуш и отход, Удержание и ретейк; buy Save / Buy anyway → Сейв / Форс; pistol round → пистолетка (app-06 translator)
+- Accessibility / Color vision (Settings) → **Специальные возможности / Цветовое зрение**; share card Story → «Сторис»; Export for any server → «Экспорт для любого сервера»; Chat commands (server tab) → «Команды чата» (app-06 translator)
+- Skin parts: slide → «Кожух-затвор», bolt → «Затвор», handguard → «Цевьё», spoon (grenade) → «Спусковой рычаг» (app-06 translator)
+- Bot Say → **«Бот: написать в чат»** (pin Said «Отправлено»); weapon events «Альт. огонь / Попадание / Перезарядка своего оружия», «Приземление снаряда / коснулся / отскочил», getter «Своё оружие в руках», «Держит своё оружие?» (nodes-01 translator)
+- Jailbreak / race / ZE event nodes → «Назначен начальник», «Отдан приказ», «Зэк объявлен бунтарём», «Фрикилл», «Последнее желание началось / окончено», «Камеры открыты»; «Гонка началась / окончена», «Чекпоинт пройден», «Круг пройден», «Финиш гонщика»; «Первый зомби», «Игрок заражён», «Побег открыт», «Человек спасся»; jail order Go to → «Идти к точке», Race → «Забег» (nodes-01 translator)
+- Playtest (cross-link button, Plugin Studio) → **Плейтест** (in «» in sentences: «Плейтест» запустит игру) (app-05 translator)
+- LAN café (Career flavor) → **компьютерный клуб**, in chat «клуб» (app-05 translator)
+- Locker room memories (`mem.*`) → «Ты» + past verb, no object pronoun (the bot's sex is unknown): «Ты назвал лучшим на сервере» (app-05 translator)
+- Overlay Pin / Unpin → **Закрепить / Открепить** (app-05 translator)
+- Tactics template Plant and hold → **Закладка и удержание** («плент» is the site, not the plant) (lead)
+- collision box (editor model) → **коробка коллизии** («Коллизия: коробка» / «Своя»); portal file (.prt) → **файл порталов**; terrain/ramp piece / cell → **кусок / ячейка** (holes → «дыры») (rust-01 translator)
+- English-only args `{{s}}` / `{{that}}` (tools.classes.removeUsed*, share.stillUsed) sit inside an English fragment in parentheses with the English `{{users}}` list (rust-01 translator)
+- Jailbreak bot chat (warden/guards): rebels / KOS → **бунтуют, бунтующие** («бунтуют: {site}»), freeday → **фридей**, freekill → **фрикил**, last request / LR → **лр** («последнее желание»), warden → **начальник**, prisoner → **зек**, Simon says → «саймон говорит» (botchat-01 translator)
+- Locker room memories in match chat: IRC → **ирка** («в ирке»); `{said}` / `{ask}` / `{plan}` arrive as English phrases, so lines frame them («твои слова: {said}», «будет тебе {ask}»); `{moment_when}` is English too: left out of Russian lines (botchat-01 translator)
+- Hide and Seek teams hiders / seekers → **прячущиеся / ищущие**; boosting → бустинг; frost grenade (FN, ZP) → **ледяная граната**; Death Race kept as a name, slipstream → слипстрим (game-01 translator)
+- Jailbreak warden orders and the `go` call are parsed in English: JB_SAY_ORDERS keeps the examples English, marked «(по-английски)»; custom weapon in game → «Своё оружие» as in the app (game-01 translator)

@@ -71,7 +71,7 @@
     "restartingHltv": "Перезапуск HLTV на {{name}}…",
     "startingHltvOn": "Запуск HLTV на {{name}}…",
     "startingBusy": "Запуск…",
-    "followingNoDelay": "Следит за матчем без задержки"
+    "followingNoDelay": "Следит за матчем вживую, без задержки"
   },
   "addresses": {
     "copied": "Скопировано",

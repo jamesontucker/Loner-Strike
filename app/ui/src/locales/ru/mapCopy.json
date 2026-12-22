@@ -78,5 +78,37 @@
   },
   "busy": {
     "copyingMap": "Копирование {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} карта из этой ротации отсутствует на этом сервере.",
+    "notOnServer_few": "{{count}} карты из этой ротации отсутствуют на этом сервере.",
+    "notOnServer_many": "{{count}} карт из этой ротации отсутствуют на этом сервере.",
+    "notOnServer_other": "{{count}} карты из этой ротации отсутствуют на этом сервере.",
+    "yourGameHas": "В твоей игре есть {{maps}}.",
+    "copyThem": "Скопировать их",
+    "notInYourGame_one": "В твоей игре тоже нет:",
+    "notInYourGame_few": "В твоей игре тоже нет:",
+    "notInYourGame_many": "В твоей игре тоже нет:",
+    "notInYourGame_other": "В твоей игре тоже нет:",
+    "gameBananaPage": "Страница на GameBanana",
+    "getMaps": "Найти карты",
+    "getMapsNote": "найдёт их для этого сервера.",
+    "added": "Добавлены из твоей игры для этой ротации:",
+    "remove": "Убрать",
+    "removing": "Удаление…",
+    "removed": "Убрано: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Идёт {{mode}}, и {{count}} карта этого режима отсутствует на этом сервере.",
+    "notOnServer_few": "Идёт {{mode}}, и {{count}} карты этого режима отсутствуют на этом сервере.",
+    "notOnServer_many": "Идёт {{mode}}, и {{count}} карт этого режима отсутствуют на этом сервере.",
+    "notOnServer_other": "Идёт {{mode}}, и {{count}} карты этого режима отсутствуют на этом сервере.",
+    "notOnServerBefore_one": "{{count}} карта режима {{mode}} отсутствует на этом сервере.",
+    "notOnServerBefore_few": "{{count}} карты режима {{mode}} отсутствуют на этом сервере.",
+    "notOnServerBefore_many": "{{count}} карт режима {{mode}} отсутствуют на этом сервере.",
+    "notOnServerBefore_other": "{{count}} карты режима {{mode}} отсутствуют на этом сервере.",
+    "copiedWhenSwitching": "Они скопируются на сервер при переключении.",
+    "copyAfter": "Скопируй их на странице режимов после переключения.",
+    "rotation": "Его ротация — в разделе «Ротация и прочее» ›"
   }
 }
