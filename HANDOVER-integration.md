@@ -825,6 +825,21 @@ whole files 10x with logging + the play set with traces running.
 - **INFERNO verdict: not reproduced in 2 runs** (run a on r65: 2 era picks; run 2 on r65b: 3). The book and PROVEN row haven't changed, and the pick logic is unchanged since 46929814 (60% per team-round on a pub, the book 70% of those). r24's "0 picks in 6 team-decisions" counts as a rare draw (roughly 0.4-4% by that logic). No brain change.
 - r25vg started 07:13: QUIET after 0 min (no heavy job; careerfix's queue holds while WAITING-integration is up), GHASH OK, GPU TOOK.
 
+### r65b 08:05: voice gate r25 (clean, all 5 configs) GREEN; Cpu root-caused; install started 08:08
+- r25vg 07:13-07:49: QUIET after 0 min, GHASH OK, helpers OK, VG 0. System CPU median 1-2% (r24 was 18-23%).
+  - Mg: orders 14/14, understood 454 ms, said 7 typed 3 none 0; questions 8, replied 5.
+  - Bog: 18/18, 453 ms, said 14 typed 0 none 0.
+  - Rnog: 15/15, 485 ms, said 11 typed 2 none 0.
+  - Lang: 3/3 replied.
+  - Cpu: 14/14, understood 2533 ms; said 2 typed 3 none 1 (6 orders with someone alive, 8 with nobody); questions 8, AI asked 4, replied 4.
+- **Cpu vs r23, root cause = the r23 run, not the product.** Every CPU-config run caps the helpers to 4 cores (capcpu). In r23 ls-voice.exe was never capped: no "capped pid ... ls-voice" line, voice CPU 40%. In r21, r22, r24 and r25 it was capped once (voice CPU 69-73%).
+  - Speech-to-text ("talk end -> text ready") follows that exactly: r21 2472, r22 2551, **r23 1429**, r24 2539, r25 2429 ms median. whisper_ms per question: 1.3 s in r23, 2.3-2.6 s in r25.
+  - Every later stage is the same or faster in r25: order model 286 ms (r23 449); reply asked -> text 1342 (1455); bots have it -> understood 16 ms (16).
+  - So r25 matches the capped baselines r21 and r22 (understood 2616 / 2773 ms); r23 was optimistic.
+  - Answer counts follow the game state: the asker was dead for 3 of 8 questions (r23: 0) and 8 orders had nobody to take them (r23: 1); with no team alive, "no line" is correct. Cpu acks "none 1" also happened in r22 and r24.
+  - Left to watch: Cpu q_cool decided reply "cool as ever" but the stand-in recorded no answer; Mg s_q_tips "no line" with the team alive (gm_botchat's random no-line choice; r23 threaded it). Both in the morning list, not blocking.
+- Install: track A R25AEND 07:49, track B green (career-hint fix 8629dba92), winfix green, game closed, install-c13-v15 -Check "ready: tester running=True outdated=[]". do-install-r65b started 08:08 (task install-r65b).
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
