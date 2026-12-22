@@ -4,13 +4,14 @@
 // Every request is faked (Vite only):   npx playwright test -c tests/bots.config.ts career-hint
 // LS_SHOTS=<folder> also saves pictures.
 import { expect, test, type Page } from "@playwright/test";
-import { open, shot } from "./app-fakes";
+import { asks, open, shot } from "./app-fakes";
 
 const NO_CAREERS = { "/api/career": { careers: [] } };
 const card = (page: Page) => page.locator(".career-hint");
 const startForm = async (page: Page) => expect(page.getByRole("button", { name: /^Play Classic on/ })).toBeVisible();
 
 test("it shows on the first visit, beside the Start a game form, and × hides it for good", async ({ page }) => {
+  const net = asks(page);
   const { errors } = await open(page, { section: "play", answers: NO_CAREERS });
   await startForm(page);
   await expect(card(page)).toContainText("New in 2.0: Career, run your own Counter-Strike clan.");
@@ -25,6 +26,7 @@ test("it shows on the first visit, beside the Start a game form, and × hides it
   await card(page).getByRole("button", { name: "Hide this" }).click();
   await expect(card(page)).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("ls.careerHint"))).toBe("1");
+  await net.quiet();
   await page.reload();
   await startForm(page);
   await expect(card(page)).toHaveCount(0);
@@ -32,12 +34,15 @@ test("it shows on the first visit, beside the Start a game form, and × hides it
 });
 
 test("opening Career from the card hides it, after a reload too", async ({ page }) => {
+  const net = asks(page);
   const { errors } = await open(page, { section: "play", answers: NO_CAREERS });
   await card(page).getByRole("button", { name: "Open Career" }).click();
   await expect(page.getByRole("heading", { name: "Run a Counter-Strike clan", level: 1 })).toBeVisible();
   await page.locator(".sidebar").getByRole("button", { name: /^Play/ }).first().click();
   await startForm(page);
   await expect(card(page)).toHaveCount(0);
+  // (Career's page asked for its portraits' models; a reload cutting one off is a page error in WebKit, b25)
+  await net.quiet();
   await page.reload();
   await startForm(page);
   await expect(card(page)).toHaveCount(0);
