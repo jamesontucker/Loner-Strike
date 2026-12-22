@@ -120,6 +120,8 @@
   "moved": "Premešteno",
   "nameOn": "{{name}} uključeno",
   "nameOff": "{{name}} isključeno",
+  "turningOn": "Uključivanje: {{name}}…",
+  "turningOff": "Isključivanje: {{name}}…",
   "byAuthor": "autor: {{author}}",
   "nextMapNote": "Promene zvuka počinju na sledećoj mapi.",
   "turning": {

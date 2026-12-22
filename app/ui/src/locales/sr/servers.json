@@ -16,7 +16,19 @@
     "restartAndJoin": "Restartuj i uđi"
   },
   "stateTag": {
-    "cantReach": "Nedostupan"
+    "cantReach": "Nedostupan",
+    "notAnswering": "Radi · ne odgovara",
+    "notAnsweringWhy": "Proces radi, ali konzola već neko vreme ne odgovara."
+  },
+  "serverUpdates": {
+    "waiting": "Ažuriranja čekaju ovaj server ({{what}}).",
+    "whatsInThem": "Šta je u njima",
+    "hide": "Sakrij do novih ažuriranja",
+    "title": "Ažuriranja za server {{name}}",
+    "madeHere": "Pravi se ovde na tvom računaru, pa se šalje na server ako je na drugoj mašini. Podešavanja, admini i mape ostaju.",
+    "settingsOnHealth": "Podešavanje za to je u kartici „Stanje“.",
+    "openHealth": "Otvori „Stanje“",
+    "close": "Zatvori"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Ažuriranja čekaju red: upravo se instaliraju ažuriranja drugog servera.",
@@ -103,7 +115,14 @@
     "settingUpALinuxServer": "Postavljanje Linux servera",
     "stepByStepFromRenting": "Korak po korak, od iznajmljivanja mašine do prve igre",
     "settingUpALinuxServer2": "postavljanje Linux servera",
-    "joiningBusy": "Ulazak…"
+    "joiningBusy": "Ulazak…",
+    "noGameTitle": "Za hostovanje treba igra",
+    "needsGame": "Serveri se prave od tvoje kopije igre Counter-Strike 1.6 ili Condition Zero: prvo nabavi igru.",
+    "needsGameLong": "Server se pravi od tvoje kopije igre Counter-Strike 1.6 ili Condition Zero, a ulaziš na njega tom igrom, pa Loner-Strike-u prvo treba igra na ovom računaru. Ovde nije našao nijednu od njih.",
+    "needsSetup": "Prvo podesi Loner-Strike u svojoj igri: serveri se prave od nje.",
+    "notSetUpTitle": "Prvo podesi Loner-Strike",
+    "notSetUpText": "Loner-Strike je našao igru {{game}}, ali tamo još nije podešen. Server se pravi od tvoje igre sa Loner-Strike-om u njoj (modovi, pluginovi i mape), pa je prvo podesi, a onda ovde napravi server.",
+    "setItUp": "Podesi"
   },
   "lockedFor": {
     "adminsOnly": "Samo admini",
@@ -165,6 +184,10 @@
     "thisNeedsTheServerRunning": "Za ovo server mora da radi, a {{host}} ne odgovara.",
     "thisNeedsTheServerRunning2": "Za ovo server mora da radi. Pokreće ga vlasnik ili admin.",
     "thisNeedsTheServerRunning3": "Za ovo server mora da radi.",
+    "stoppedModes": "Izaberi mod u kom se pokreće ovde ili u „Pokreni u“ iznad, pa pokreni server. Kad radi, ova stranica menja modove uživo.",
+    "stoppedSettings": "Ova podešavanja se čitaju sa servera dok radi. Pokreni ga da ih vidiš i menjaš.",
+    "stoppedBots": "Ova podešavanja se čitaju sa servera dok radi. Pokreni ga da ih vidiš i menjaš. Pokreće se sa botovima koje je imao prošli put (nov server počinje sa 9).",
+    "startsInMode": "Mod u kom se pokreće",
     "connectingToTheServer": "Povezivanje sa serverom…",
     "theServerIsntAnsweringYet": "Server još ne odgovara.",
     "openTheConsole": "Otvori konzolu",
@@ -175,7 +198,7 @@
     "getMaps": "Preuzmi mape",
     "backToMaps": "Nazad na mape",
     "rules": "Pravila",
-    "funEffects": "Zabava i efekti",
+    "funEffects": "Efekti",
     "modsCopiedTo": "Modovi kopirani na {{name}}",
     "startingIn": "Pokretanje: {{name}}, mod {{mode}}…",
     "itsOwnersLonerStrike": "Loner-Strike njegovog vlasnika",
@@ -242,7 +265,16 @@
     "unsavedChanges": "Nesačuvane izmene",
     "giveTheServerAName": "Daj serveru ime.",
     "visibilityChange": "{{visibility}}. To, lozinku i adresu menjaš u kartici <TabLink>Ko može da uđe</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, sa lozinkom za ulaz. To, lozinku i adresu menjaš u kartici <TabLink>Ko može da uđe</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, sa lozinkom za ulaz. To, lozinku i adresu menjaš u kartici <TabLink>Ko može da uđe</TabLink>.",
+    "otherFolders": "Drugi folderi koje igra sme da čita",
+    "otherFoldersInfo": "Folderi na mašini servera, jedan po redu, koje igra sme da čita pored svog: mape ili drugi sadržaj koji držiš na drugom mestu, recimo /mnt/maps. Igra ne može da ih menja. Link iz foldera servera na neko drugo mesto više nije dovoljan: igra je ograđena na svoj folder i ove.",
+    "foundLinked": "Na ove foldere vode linkovi iz foldera ovog servera. Moguće je da je te linkove napravila sama igra.",
+    "allowFolder": "Dozvoli",
+    "foundLinkedHow": "Dozvoli samo foldere napravljene baš za ovaj server, recimo mape koje držiš na drugom disku. Dozvoljeni idu u listu iznad; sačuvaj da bi se koristili.",
+    "notThese": "Ne ove",
+    "blockedLinks": "Igra više ne može da prati ove linkove u folderu servera: vode u home folder, sistemski folder ili folder drugog servera, a ograda je drži van njih. Mape ili modeli do kojih vode se neće otvoriti.",
+    "blockedLinksHow": "Kopiraj ili premesti ono do čega vode u folder servera, ili u sopstveni folder van home foldera (recimo /mnt/maps), pa taj folder dozvoli iznad.",
+    "gotIt": "Važi"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Sačuvano, ali {{server}} još nije na listi servera: {{error}}",
@@ -401,7 +433,7 @@
     "closeWithoutMakingIt": "Zatvori bez pravljenja",
     "couldntCheckTheServer": "Provera servera nije uspela.",
     "connectingTo": "Povezivanje sa {{host}}…",
-    "sameModesSettingsAdminsAnd": "Isti modovi, podešavanja, admini i mape kao tvoja igra",
+    "sameModesSettingsAdminsAnd": "Isti modovi, podešavanja, admini, pluginovi i mape kao tvoja igra",
     "copyThisServersSetup": "Kopiraj podešavanje ovog servera",
     "theBasicsClassicDeathmatchKnife": "Osnove: klasični, deathmatch, nož, surf i ostali ugrađeni modovi",
     "settingUpOnItTakes": "Podešavanje na {{host}}. Traje 5 do 15 minuta. Drži Loner-Strike otvoren dok se ne završi.",
@@ -464,7 +496,8 @@
     "myGame": "Moja igra",
     "startFresh": "Od nule",
     "portUsedBy": "{{port}} – „{{server}}“",
-    "portUsedByHltv": "{{port}} – HLTV na „{{server}}“"
+    "portUsedByHltv": "{{port}} – HLTV na „{{server}}“",
+    "makingTheServer": "Pravljenje servera…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Zatvoriti bez dodavanja servera?",
@@ -495,9 +528,9 @@
     "useAJoinPasswordFor": "Koristi lozinku za ulaz za privatne igre. Promeni je kad neko više ne treba da ulazi.",
     "onlyInstallModsMapsAnd": "Instaliraj modove, mape i pluginove samo sa mesta kojima veruješ: plugin radi na tvom računaru ili mašini.",
     "letTheRightPeopleIn": "Pusti prave ljude",
-    "thisNetworkOnlyYourWi": "Ova mreža: samo tvoj Wi-Fi ili LAN. Svako sa adresom: drugari kojima je pošalješ. Na Steam listi: svako, i javno prikazuje adresu servera (za server na tvom računaru, to je tvoja kućna adresa).",
+    "thisNetworkOnlyYourWi": "Ova mreža: samo tvoj Wi-Fi ili LAN. Svako sa adresom: drugari kojima je pošalješ. Na Steam listi: svako, i adresa servera je javno vidljiva (za server na tvom računaru, to je tvoja kućna adresa).",
     "friendsOutsideYourNetworkNeed": "Drugarima van tvoje mreže treba način da uđu: prosledi UDP port servera na ruteru ili svi igrajte preko virtuelnog LAN-a (ZeroTier, Radmin VPN, Tailscale). Vidi karticu „Ko može da uđe“ servera.",
-    "onWindowsAllowLonerStrike": "Na Windows-u dozvoli Loner-Strike i server kroz firewall kad pita, inače ljudi ne mogu da se povežu. Kliknuto „Cancel“? „Windows Security › Allow an app through firewall › hlds.exe“: štikliraj Private i Public.",
+    "onWindowsAllowLonerStrike": "Na Windows-u dozvoli Loner-Strike i server kroz firewall kad pita, inače ljudi ne mogu da se povežu. Kliknuto „Cancel“? „Windows Security › Allow an app through firewall › Loner-Strike game server“: štikliraj Private i Public.",
     "shareTheWorkSharedControl": "Podeli posao (Zajedničko upravljanje)",
     "inviteOnlyPeopleYouTrust": "Pozivaj samo ljude kojima veruješ i daj im prvo ulogu moderatora: kikovanje, utišavanje, kratki banovi i menjanje mape pokrivaju većinu večeri.",
     "makeSomeoneAnAdminWhen": "Daj nekom ulogu admina kad treba da menja podešavanja, modove, mape i restartuje. „Ko može da uđe“, lozinke, mašina i brisanje ostaju tebi.",
@@ -677,7 +710,7 @@
     "mods": "Modovi",
     "skinsModels": "Skinovi i modeli",
     "sounds": "Zvukovi",
-    "getMore": "Preuzmi još",
+    "getMore": "Preuzmi mape i još",
     "communityContent": "Sadržaj zajednice",
     "server": "Server",
     "game": "Igra",
@@ -742,6 +775,10 @@
       "label": "Igra u svom sandboxu",
       "why": "Servis igre je iz starijeg Loner-Strike-a. Ažurira se pri sledećem pokretanju servera."
     },
+    "applimits": {
+      "label": "I izmene Loner-Strike-a u sandboxu",
+      "why": "Ova mašina ne može da pokrene ono što Loner-Strike radi u folderu servera (otpremanja, podešavanja, izmene) sa ograničenjima igre, pa to radi bez njih. Treba systemd 245 ili noviji (Ubuntu 20.04, Debian 11 i noviji) i sudo bez lozinke za korisnika kojim se Loner-Strike prijavljuje."
+    },
     "memory": {
       "why": "Memorija je skoro potrošena, pa mašina može da uspori ili zaustavi server. Pomaže manje botova ili servera na ovoj mašini, ili paket sa više memorije."
     },
@@ -752,5 +789,117 @@
       "label": "Logovi pod kontrolom",
       "why": "Ništa ne skraćuje logove servera, pa rastu dok se disk ne napuni. Loner-Strike može da ih skraćuje jednom dnevno."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Pusti igrače sa sopstvenom kopijom igre<span>Svako dobija svoj ID koji se ne može poklopiti ni sa čijim drugim. Od sledećeg pokretanja</span>",
+    "allowPlayersWithTheirOwn2": "Pusti igrače sa sopstvenom kopijom igre",
+    "onFromTheNextStart": "Igrači sa sopstvenom kopijom igre mogu da uđu od sledećeg pokretanja",
+    "offFromTheNextStart": "Igrači sa sopstvenom kopijom igre ne mogu da uđu od sledećeg pokretanja",
+    "ownReunionSafe": "Ovaj server učitava ručno podešen Reunion, i njegov reunion.cfg je bezbedan. Igrači sa sopstvenom kopijom igre mogu da uđu",
+    "ownReunionUnsafe": "Ovaj server učitava ručno podešen Reunion, a njegov reunion.cfg nije bezbedan: igrač bi mogao da preuzme tuđi ID. Loner-Strike ga ostavlja kakav jeste i server se i dalje pokreće. Da bude bezbedan, podesi ovo u reunion.cfg, pa restartuj server:",
+    "ownReunionSalt": "(32 slova i cifre, ne počinje sa 0)",
+    "ownReunionUnknown": "Ovaj server učitava ručno podešen Reunion, ali njegov reunion.cfg nije mogao da se proveri",
+    "claimWaiting": "Čeka se da tvoja igra uđe i preuzme ovaj server kao tvoj (još {{secs}} s)",
+    "claimDone": "Tvoja igra je preuzela ovaj server: ti si Vlasnik kad uđeš sa ovog računara",
+    "claimRefused": "Server je odbio preuzimanje od tvoje igre. Pritisni „Uđi“ ponovo",
+    "claimOtherId": "Druga kopija igre je ranije preuzela ovaj server. Da ga preuzmeš ovom, ukloni starog Vlasnika na stranici „Admini“, pa pritisni „Uđi“ ponovo",
+    "claimExpired": "Tvoja igra nije preuzela server na vreme. Pritisni „Uđi“ ponovo"
+  },
+  "sections": {
+    "overview": "Pregled",
+    "game": "Igra",
+    "players": "Igrači",
+    "library": "Biblioteka",
+    "advanced": "Napredno",
+    "why": {
+      "overview": "Da li radi, mogu li ljudi da uđu",
+      "game": "Šta se igra i kako",
+      "players": "Ko je unutra, ko ga vodi, šta su radili",
+      "library": "Šta je na serveru i šta šalje igračima",
+      "advanced": "Podesi jednom, retko se menja"
+    },
+    "attn": {
+      "reports_one": "{{count}} prijava čeka",
+      "reports_few": "{{count}} prijave čekaju",
+      "reports_other": "{{count}} prijava čeka",
+      "updates_one": "{{count}} Loner-Strike ažuriranje čeka",
+      "updates_few": "{{count}} Loner-Strike ažuriranja čekaju",
+      "updates_other": "{{count}} Loner-Strike ažuriranja čeka"
+    },
+    "needsLook": "Treba pogledati"
+  },
+  "nextSteps": {
+    "title": "Sledeći koraci za nov server",
+    "left_one": "Ostalo: {{count}} od {{total}}",
+    "left_few": "Ostalo: {{count}} od {{total}}",
+    "left_other": "Ostalo: {{count}} od {{total}}",
+    "doneWord": "gotovo",
+    "mode": "Izaberi mod",
+    "modeNote": "„Igra › Modovi“, ili mod pored „Pokreni server“.",
+    "maps": "Podesi rotaciju mapa",
+    "mapsNote": "„Igra › Rotacija i dodaci“: mape koje igra, redom.",
+    "join": "Odluči ko može da uđe",
+    "joinNote": "Lozinka, i da li je na listama servera.",
+    "admin": "Dodaj admina",
+    "adminNote": "„Igrači › Admini“: ko može da kuca komande na njemu, prvo ti."
+  },
+  "sendBack": {
+    "what": "Ažuriranje ovog servera nije prošlo na njegovoj mašini, a verzija koju je imao pre toga još nije vraćena. Loner-Strike sam pokušava ponovo na svakih nekoliko minuta. Server ostaje zaustavljen dok se ne vrati, da nikad ne radi napola ažuriran.",
+    "putBack": "Vrati ovaj server na poslednju ispravnu verziju",
+    "puttingBack": "Vraćanje…",
+    "reinstall": "Ponovo instaliraj fajlove ovog servera",
+    "reinstalling": "Ponovna instalacija…",
+    "how": "Vraćanje ponovo šalje na mašinu fajlove koje je server imao pre ažuriranja. Ako to stalno ne uspeva (razlog je iznad), ponovna instalacija šalje sve iznova onako kako ih ima ova verzija Loner-Strike-a: proverava se Valve-ov server, pa mozak botova i svaki fajl. Podešavanja, statistika i banovi ostaju. Posle bilo čega od toga ažuriranje se nudi ponovo.",
+    "putBackDone": "Vraćen je na poslednju ispravnu verziju.",
+    "reinstallGoing": "Ponovna instalacija fajlova. Pokreni server kad se završi.",
+    "short": "Ažuriranje nije prošlo na mašini, a poslednja ispravna verzija još nije vraćena, pa ostaje zaustavljen. Otvori server da ga vratiš."
+  },
+  "status": {
+    "headUp": "Radi na mapi {{map}} · {{who}} od {{max}}",
+    "headConnecting": "Radi · povezivanje…",
+    "headQuiet": "Radi, ali ne odgovara",
+    "headStopped": "Zaustavljen",
+    "headCrashed": "Zaustavljen posle pada",
+    "noteUp": "Drugari sada mogu da uđu.",
+    "noteConnecting": "Pokreće se. Traje nekoliko sekundi.",
+    "noteQuiet": "Proces radi, ali konzola ne odgovara, pa se odavde ne vidi šta igra. Restartuj ga; ako se to ponavlja, pogledaj",
+    "noteCrashed": "Zaustavio se sam od sebe. Šta se desilo i šta da probaš piše u kartici",
+    "noteStopped": "Pokreni ga, pa pošalji drugarima adresu.",
+    "toHealth": "Stanje ›",
+    "friendsJoin": "Drugari ulaze na",
+    "reachMachine": "Na internetu, na adresi svoje mašine.",
+    "reachDirect": "Sa interneta („Direktno“ je uključeno). Na tvom Wi-Fi-ju: {{lan}}.",
+    "reachPlayit": "Sa interneta preko playit.gg, dok je Loner-Strike otvoren. Na tvom Wi-Fi-ju: {{lan}}.",
+    "reachLan": "Podešen je na „Ova mreža“: mogu da uđu samo ljudi na tvom Wi-Fi-ju ili LAN-u.",
+    "reachLanOnly": "Za sada radi samo na tvom Wi-Fi-ju ili LAN-u.",
+    "lanUnknown": "Adresa ovog računara na tvojoj mreži nije mogla da se utvrdi (nije na mreži, ili je samo na VPN-u ili virtuelnom adapteru). Nađi njegovu IPv4 adresu u podešavanjima mreže; drugari ulaze na tu adresu sa :{{port}} na kraju.",
+    "lanUnknownShort": "adresa nepoznata (vidi podešavanja mreže)",
+    "letThemIn": "Pusti drugare izvan tvoje mreže ›",
+    "copyInvite": "Kopiraj pozivnicu",
+    "copyAddress": "Kopiraj adresu",
+    "copiedInvite": "Pozivnica je kopirana. Nalepi je drugarima.",
+    "copiedAddress": "Adresa je kopirana",
+    "copyFailed": "Kopiranje nije uspelo",
+    "whoFinds": "Ko ga nalazi",
+    "withPassword": " · lozinka {{pw}}",
+    "noPassword": " · bez lozinke",
+    "listedNote": "Svako ga može naći u kartici Internet u igri.",
+    "unlistedNote": "Nepoznati ga ne mogu naći; drugarima treba adresa.",
+    "lanNote": "Vide ga samo ljudi na tvojoj mreži.",
+    "lsListed": "Nalazi se i na Loner-Strike listi servera.",
+    "change": "Promeni ›"
+  },
+  "startsWith": {
+    "note": "Server {{name}} je zaustavljen: ono što ovde podesiš je ono sa čim se pokreće."
+  },
+  "scope": {
+    "own": "Samo za server {{name}}. Podešavanja tvoje igre su u: {{where}}."
+  },
+  "firewall": {
+    "ask": "Pustiti druge računare da uđu na server {{name}}? Windows firewall blokira nov server dok se ne dozvoli. Loner-Strike može da doda jedno pravilo za njega, pod imenom „{{rule}}“: Windows traži da potvrdiš (administratorski upit iz Windows PowerShell-a). Bez toga Windows može sam da pita, a program servera će zvati „Loner-Strike game server“.",
+    "allow": "Dozvoli i pokreni",
+    "waiting": "Čeka se Windows…",
+    "without": "Pokreni bez toga",
+    "failed": "Windows nije dodao pravilo u firewall. Server se ipak pokreće."
   }
 }

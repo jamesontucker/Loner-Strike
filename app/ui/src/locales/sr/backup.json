@@ -5,8 +5,19 @@
     "bans": "Banovani igrači i IP adrese, i utišavanja",
     "rotation": "Ciklus mapa, rotacija svakog moda i omiljene mape",
     "plugins": "Pluginovi ručno dodati na stranici „Modovi“",
+    "creations": "Oružje, klase, stvorenja i talasi iz studija, sa modelima i zvucima koje koriste, grafovi i podešavanja modova iz Studija modova, izvorni kod iz Studija pluginova i skinovi iz Studija skinova",
     "content": "Tvoje dodate mape, modeli i zvuci, muzika za rundu i skinovi, i GameBanana preuzimanja. Za tvoju igru, ručno ubačene mape razlikuju se od Valve-ovih samo kad neki server ovde ima Valve-ove fajlove za poređenje",
     "mods": "Instalirani modovi i dodaci"
+  },
+  "toBuild": {
+    "title": "Modovi koje treba ponovo izgraditi",
+    "build": "Izgradi",
+    "building": "Izgradnja…",
+    "built": "Mod {{name}} je izgrađen. Možeš odmah da ga igraš.",
+    "done": "Izgrađeno",
+    "failed": "Mod {{name}} ima probleme koje prvo treba popraviti. Otvori ga u Studiju modova.",
+    "studio": "Otvori u Studiju modova",
+    "community": "Otvori Zajednicu"
   },
   "prefsNote": "Provera ažuriranja pri pokretanju aplikacije, rad servera posle zatvaranja aplikacije, i obaveštenja o ulascima i pomoćnicima. Ne pristup sa telefona, koja igra je izabrana ni folderi: to pripada ovom računaru.",
   "passwordsNote": "Lozinka konzole (RCON), lozinka za ulaz, HLTV lozinka za posmatrače, Discord webhookovi, token tunela za statusni sajt i lozinke u fajlovima podešavanja (rcon_password i sv_password u server.cfg, lozinke admina u users.ini). Zaključavaju se lozinkom koju ovde izabereš i traže se pri vraćanju.",

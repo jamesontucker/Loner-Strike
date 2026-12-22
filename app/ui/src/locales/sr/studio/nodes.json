@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Daj oružje",
-      "help": "Daje živom igraču oružje i rezervne metke. Ne radi ništa za mrtvog igrača ili onog koji već ima to oružje (debager to označi). Ime oružja može da se poveže (recimo iz tabele podataka): ak47, deagle, knife...",
-      "more": "Daje oružje sa rezervnom municijom. Igrač koji već ima nešto u tom slotu dobija ga takođe; prvo „Oduzmi oružja“ za čistu opremu.",
+      "help": "Daje živom igraču oružje i rezervne metke: oružje iz igre ili sopstveno iz Studija oružja (lsw:ime). Ne radi ništa za mrtvog igrača ni za igrača koji već ima to oružje iz igre (debager označava oba slučaja). Ime oružja može da se poveže (recimo iz tabele podataka): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Oružje iz igre dolazi sa rezervnim mecima („Rezervni meci“). Oružje koje igrač već ima ne daje se ponovo: igra samo dodaje okvir u rezervne metke, ako ima mesta, kao kad se pokupi isto oružje. Drugo oružje za isti slot daje se svejedno, pa igrač nosi oba: prvo „Oduzmi oružja“ za čistu opremu. Bot ne dobija oružje koje mu podešavanja botova ne dozvoljavaju. Sopstveno oružje (lsw:ime, treba plugin Studija oružja na serveru) zauzima svoj slot: ono što je bilo tu baca se, a dolazi sa svojim okvirom i rezervnom municijom iz Studija oružja („Rezervni meci“ se ne koristi); ako ga igrač već ima, menja se novim.",
       "example": "Kad se igrač spawnuje, pokreće se „Daj oružje“.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botovi: cilj",
-      "help": "Daje botovima nešto da rade kod entiteta: da ga brane ili zauzmu, koriste (drže USE), pljačkaju, ili da odu i drže poziciju tamo, sa prioritetom (0-100), nekoliko sekundi, unutar radijusa. Uticaj ličnosti: 0 slušaju tačno; 50 kao obično; 100 odlučuju ličnost i veština svakog bota (oprezan može da odbije rizičan zadatak, spor kreće kasnije).",
+      "help": "Daje botovima nešto da rade kod entiteta: da ga brane ili zauzmu, koriste (drže USE), pljačkaju, ili da odu i drže poziciju tamo, sa prioritetom (0-100), nekoliko sekundi, unutar radijusa. Ili lov na igrača: poveži igrača u „Kod“ i botovi ga jure gde god da ide (lovljeni igrač, ako je bot, ne lovi samog sebe). Uticaj ličnosti: 0 slušaju tačno; 50 kao obično; 100 odlučuju ličnost i veština svakog bota (oprezan može da odbije rizičan zadatak, spor kreće kasnije).",
       "example": "Kad runda počne, pokreće se „Botovi: cilj“.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Cilj",
-          "help": "Izaberi: Brani ga, Zauzmi ga, Koristi ga, Opljačkaj ga, Idi i drži tamo, Lovi ga (igrač ili stvorenje, gde god da ide).",
+          "help": "Izaberi: Brani ga, Zauzmi ga, Koristi ga, Opljačkaj ga, Idi i drži tamo, Lovi igrača (gde god da ide).",
           "choices": {
             "defend": "Brani ga",
             "capture": "Zauzmi ga",
             "use": "Koristi ga",
             "loot": "Opljačkaj ga",
             "go_hold": "Idi i drži tamo",
-            "hunt": "Lovi ga (igrač ili stvorenje, gde god da ide)"
+            "hunt": "Lovi igrača (gde god da ide)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Ciljevi",
-          "help": "Izaberi: Svi, Odbrana, Zauzimanje, Upotreba, Pljačka, Idi i drži.",
+          "help": "Izaberi: Svi, Odbrana, Zauzimanje, Upotreba, Pljačka, Idi i drži, Lov.",
           "choices": {
             "0": "Svi",
             "defend": "Odbrana",
             "capture": "Zauzimanje",
             "use": "Upotreba",
             "loot": "Pljačka",
-            "go_hold": "Idi i drži"
+            "go_hold": "Idi i drži",
+            "hunt": "Lov"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Botovi: ponuda",
-      "help": "Kaže botovima da se ovde nešto može kupiti ili upotrebiti za cenu (perk, sto za unapređenja, kutija iznenađenja, zamka, mesto za kupolu); uzimaju to kao što bi čovek, kad imaju para i kad je mirno. Uticaj ličnosti: 0 slušaju tačno; 50 kao obično; 100 odlučuju ličnost i veština svakog bota (oprezan može da odbije rizičan zadatak, spor kreće kasnije).",
+      "help": "Kaže botovima da se ovde nešto može kupiti ili upotrebiti za cenu (perk, sto za unapređenja, kutija iznenađenja, zamka, mesto za kupolu); uzimaju to kao što bi čovek, kad imaju para i kad je mirno. Ili nešto na šta se pritiska E, ili bonus preko kog prelaze (bez cene: helti kad su povređeni, oružje kad nemaju glavno, sve ostalo po težini). Uticaj ličnosti: 0 slušaju tačno; 50 kao obično; 100 odlučuju ličnost i veština svakog bota (oprezan može da odbije rizičan zadatak, spor kreće kasnije).",
       "example": "Kad runda počne, pokreće se „Botovi: ponuda“.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Pohlepan",
             "skilled": "Vešt",
             "novice": "Početnik"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot kaže",
+      "help": "Bot kaže repliku u četu, svima ili samo svom timu. Za sastavljanje poveži „Tekst“ iz noda „Formatiraj tekst“ ili iz promenljive; povezana „Vrednost“ ide posle teksta. Za čoveka ne radi ništa. „Rečeno“ je „ne“ kad replika nije rečena (čet botova isključen ili previše replika odjednom).",
+      "more": "Replika ide zajedno sa ostalim četom bota, pa se kaže trenutak kasnije, a mrtav bot piše kao mrtvi. Do 120 znakova; komande za čet i kodovi boja nikad ne prolaze. Važi hostovo podešavanje četa botova: kad je isključeno, botovi ne kažu ništa.",
+      "cost": "Bot kaže repliku najviše na svakih 1,5 sekundi, a svi botovi zajedno 5 odjednom, pa jednu u sekundi. Više od toga se ne kaže. Posle „Igrač napisao“ proveri da igrač nije bot, inače botovi odgovaraju jedni drugima.",
+      "example": "Kad se igrač spawnuje, pokreće se „Bot kaže“ i ispisuje se rezultat.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: igrač. Treba veza."
+        },
+        "text": {
+          "label": "Tekst",
+          "help": "Replika. Ostavi prazno da se koristi podešavanje."
+        },
+        "value": {
+          "label": "Vrednost",
+          "help": "Vrednost. Opciono."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "said": {
+          "label": "Rečeno",
+          "help": "Da kad je replika krenula."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
+        "chat": {
+          "label": "Čet",
+          "help": "Izaberi: Svi, Svoj tim.",
+          "choices": {
+            "all": "Svi",
+            "team": "Svoj tim"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Početni indeks",
-          "help": "Broj od 0 do 7."
+          "help": "Broj od 0 do 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Razbijeno staklo",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Sopstveno oružje: pucanj",
+      "help": "Pokreće se kad sopstveno oružje (Studio oružja) opali: strelac, ime oružja i odakle hitac kreće i kuda ide. Ostavi ime oružja prazno za bilo koje.",
+      "example": "„Sopstveno oružje: pucanj“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Strelac",
+          "help": "Strelac: igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        },
+        "pos": {
+          "label": "Vrh cevi",
+          "help": "Vrh cevi: položaj ili smer (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Nišan",
+          "help": "Nišan: položaj ili smer (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Sopstveno oružje: alt pucanj",
+      "help": "Pokreće se kad se upotrebi alt pucanj sopstvenog oružja (desni taster): gde nosilac nišani i ko je tamo.",
+      "example": "„Sopstveno oružje: alt pucanj“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        },
+        "pos": {
+          "label": "Mesto nišana",
+          "help": "Mesto nišana: položaj ili smer (X, Y, Z)."
+        },
+        "target": {
+          "label": "Na nišanu",
+          "help": "Na nišanu: entitet (stvar na mapi)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Sopstveno oružje: pogodak",
+      "help": "Pokreće se kad metak, projektil ili lanac sopstvenog oružja pogodi igrača ili bilo šta što prima štetu.",
+      "example": "„Sopstveno oružje: pogodak“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Strelac",
+          "help": "Strelac: igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        },
+        "victim": {
+          "label": "Pogođeno",
+          "help": "Pogođeno: entitet (stvar na mapi)."
+        },
+        "pos": {
+          "label": "Mesto pogotka",
+          "help": "Mesto pogotka: položaj ili smer (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Šteta",
+          "help": "Šteta: broj."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Sopstveno oružje: projektil pao",
+      "help": "Pokreće se kad projektil sopstvenog oružja eksplodira (udar, fitilj, daljinski): gde, normala površine i šta je pogođeno.",
+      "example": "„Sopstveno oružje: projektil pao“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Vlasnik",
+          "help": "Vlasnik: igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entitet (stvar na mapi)."
+        },
+        "pos": {
+          "label": "Položaj",
+          "help": "Položaj."
+        },
+        "normal": {
+          "label": "Normala",
+          "help": "Normala: položaj ili smer (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Pogođeno",
+          "help": "Pogođeno: entitet (stvar na mapi)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Sopstveno oružje: dodir projektila",
+      "help": "Pokreće se kad projektil sopstvenog oružja dodirne igrača (pre nego što eksplodira, zalepi se ili prođe kroz njega).",
+      "example": "„Sopstveno oružje: dodir projektila“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Vlasnik",
+          "help": "Vlasnik: igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entitet (stvar na mapi)."
+        },
+        "victim": {
+          "label": "Dodirnuto",
+          "help": "Dodirnuto: entitet (stvar na mapi)."
+        },
+        "pos": {
+          "label": "Položaj",
+          "help": "Položaj."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Sopstveno oružje: projektil se odbio",
+      "help": "Pokreće se svaki put kad se projektil sopstvenog oružja odbije (ili metak rikošetira).",
+      "example": "„Sopstveno oružje: projektil se odbio“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Vlasnik",
+          "help": "Vlasnik: igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entitet (stvar na mapi)."
+        },
+        "pos": {
+          "label": "Položaj",
+          "help": "Položaj."
+        },
+        "normal": {
+          "label": "Normala",
+          "help": "Normala: položaj ili smer (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Sopstveno oružje: punjenje",
+      "help": "Pokreće se kad sopstveno oružje počne punjenje ili kad se pritisne njegov taster za punjenje (uz ponašanja za punjenje).",
+      "example": "„Sopstveno oružje: punjenje“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Sopstveno oružje: vađenje",
+      "help": "Pokreće se kad igrač izvadi sopstveno oružje.",
+      "example": "„Sopstveno oružje: vađenje“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Sopstveno oružje: ubistvo",
+      "help": "Pokreće se kad sopstveno oružje ubije: ubica, žrtva i mesto gde je žrtva pala.",
+      "example": "„Sopstveno oružje: ubistvo“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Ubica",
+          "help": "Ubica: igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst."
+        },
+        "victim": {
+          "label": "Žrtva",
+          "help": "Žrtva: igrač."
+        },
+        "pos": {
+          "label": "Položaj",
+          "help": "Položaj."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Sopstveno oružje: predmet upotrebljen",
+      "help": "Pokreće se kad se predmet iz Studija oružja pokupi (predmeti na dodir) ili upotrebi iz džepa (predmeti koji se nose).",
+      "example": "„Sopstveno oružje: predmet upotrebljen“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "weapon": {
+          "label": "Predmet",
+          "help": "Predmet: tekst."
+        },
+        "used": {
+          "label": "Iz džepa",
+          "help": "Iz džepa: da ili ne."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Sopstveno oružje: kupljeno",
+      "help": "Pokreće se kad igrač ili bot kupi sopstveno oružje ili predmet (Studio oružja): iz menija oružja, iz konzole ili kad bot sam kupuje. Ne za municiju, ni za oružje koje se dobije ili nađe. Ostavi ime oružja prazno za bilo koje.",
+      "example": "„Sopstveno oružje: kupljeno“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Ime u Studiju oružja, na primer plasma_rifle."
+        },
+        "price": {
+          "label": "Cena",
+          "help": "Koliko je plaćeno (0 u modu gde je oružje besplatno)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime oružja",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Sopstveno oružje u ruci",
+      "help": "Sopstveno oružje (Studio oružja) koje igrač drži u rukama: njegovo ime, na primer plasma_rifle. Prazan tekst za oružje iz igre ili za mrtvog igrača.",
+      "example": "Kad se igrač spawnuje, „Sopstveno oružje u ruci“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Oružje",
+          "help": "Ime u Studiju oružja; prazno ako ga nema."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Da li drži sopstveno oružje",
+      "help": "Da li igrač drži ovo sopstveno oružje (Studio oružja) u rukama? Ostavi oružje prazno za bilo koje sopstveno oružje.",
+      "example": "Kad se igrač spawnuje, „Da li drži sopstveno oružje“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Drži",
+          "help": "Drži: da ili ne."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Oružje",
+          "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Da li ima sopstveno oružje",
+      "help": "Da li igrač nosi ovo sopstveno oružje (u rukama ili ne) ili ima ovaj predmet u džepu? „Ne“ za mrtvog igrača.",
+      "example": "Kad se igrač spawnuje, „Da li ima sopstveno oružje“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ima ga",
+          "help": "Ima ga: da ili ne."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Oružje",
+          "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Oduzmi sopstveno oružje",
+      "help": "Oduzima igraču sopstveno oružje (ili sve primerke nekog predmeta); ostalo oružje ostaje. „Oduzeto“ je „ne“ kad igrač to nema, kad je mrtav ili kad sopstveno oružje nije pokrenuto.",
+      "more": "Poveži „Sopstveno oružje u ruci“ u „Oružje“ da oduzmeš ono što igrač drži u rukama. Za davanje koristi „Daj oružje“.",
+      "example": "Kad se igrač spawnuje, pokreće se „Oduzmi sopstveno oružje“ i ispisuje se rezultat.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        },
+        "weapon": {
+          "label": "Oružje",
+          "help": "Oružje: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "done": {
+          "label": "Oduzeto",
+          "help": "Da kad je igrač imao oružje i više ga nema."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Oružje",
+          "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Otvori meni oružja",
+      "help": "Otvara igraču meni sopstvenog oružja, kao komanda /weapons: oružje koje ovaj mod nudi njegovom timu. Kupovina i dalje prati pravila moda (buy zona, vreme za kupovinu, novac). „Otvoreno“ je „ne“ za botove ili gde mod ne nudi ništa.",
+      "more": "Koje je oružje u njemu određuje lista „Sopstveno oružje“ moda (panel moda ili kartica „Modovi“ u Studiju oružja).",
+      "example": "Kucanje /guns ili !guns otvara meni sopstvenog oružja: reč tvog moda za to, u podešavanju noda „Komanda u četu“.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "opened": {
+          "label": "Otvoreno",
+          "help": "Da kad se meni otvorio."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Klasa izabrana",
+      "help": "Pokreće se kad se igraču primeni klasa (Studio klasa): na svakom spawnu sa klasom (izabranom iz menija ili dodeljenom od moda), pri izboru ili menjaču klase koji važi odmah, i uz „Postavi klasu“ (odmah za živog igrača, na sledećem spawnu za mrtvog). „Postavi klasu“ u ovom toku ga ponovo pokreće. Ostavi ime klase prazno za bilo koju.",
+      "example": "„Klasa izabrana“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime klase",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Sposobnost upotrebljena",
+      "help": "Pokreće se pošto igrač upotrebi jednu od sposobnosti svoje klase (slot 1 do 16): tasterom, kao bot ili preko noda „Upotrebi sposobnost“. Ostavi ime klase prazno za bilo koju.",
+      "example": "„Sposobnost upotrebljena“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: broj."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ime klase",
+          "help": "Ime, kako ga mapa ili igra zna (slova, cifre, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Postavi klasu",
+      "help": "Igrač odmah dobija tu klasu (ime iz Studija klasa, na primer medic): njen helti, brzinu, model, oružje i sposobnosti. Prazna klasa oduzima klasu. „Gotovo“ je „ne“ kad gm_classes nije pokrenut ili takva klasa ne postoji.",
+      "example": "Kad se igrač spawnuje, pokreće se „Postavi klasu“ i ispisuje se rezultat.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "done": {
+          "label": "Gotovo",
+          "help": "Gotovo: da ili ne."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasa",
+          "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Klasa igrača",
+      "help": "Klasa koju igrač sada ima (njeno ime, na primer medic) ili prazan tekst ako je nema.",
+      "example": "Kad se igrač spawnuje, „Klasa igrača“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klasa",
+          "help": "Klasa: tekst."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Da li je ova klasa",
+      "help": "Da li igrač ima ovu klasu? Više imena razdvojenih razmakom: bilo koje od njih.",
+      "example": "Kad se igrač spawnuje, „Da li je ova klasa“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst. Ostavi prazno da se koristi podešavanje."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Jeste",
+          "help": "Jeste: da ili ne."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasa",
+          "help": "Tekst: slova, cifre, razmaci i obični znaci interpunkcije. Ako je veza uključena u istoimeni pin, koristi se ona."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Upotrebi sposobnost",
+      "help": "Upotrebljava jednu od sposobnosti igračeve klase kao da je pritisnut njen taster (cooldown i upotrebe se računaju). „Pokrenuto“ je „ne“ kad je sposobnost na cooldownu, kad su upotrebe potrošene ili kad igrač nema takvu sposobnost.",
+      "example": "Kad se igrač spawnuje, pokreće se „Upotrebi sposobnost“ i ispisuje se rezultat.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "ran": {
+          "label": "Pokrenuto",
+          "help": "Pokrenuto: da ili ne."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Sposobnost",
+          "help": "Izaberi: Sposobnost 1, Sposobnost 2, Sposobnost 3, Sposobnost 4, Sposobnost 5, Sposobnost 6, Sposobnost 7, Sposobnost 8, Sposobnost 9, Sposobnost 10, Sposobnost 11, Sposobnost 12 i još 4.",
+          "choices": {
+            "1": "Sposobnost 1",
+            "2": "Sposobnost 2",
+            "3": "Sposobnost 3",
+            "4": "Sposobnost 4",
+            "5": "Sposobnost 5",
+            "6": "Sposobnost 6",
+            "7": "Sposobnost 7",
+            "8": "Sposobnost 8",
+            "9": "Sposobnost 9",
+            "10": "Sposobnost 10",
+            "11": "Sposobnost 11",
+            "12": "Sposobnost 12",
+            "13": "Sposobnost 13",
+            "14": "Sposobnost 14",
+            "15": "Sposobnost 15",
+            "16": "Sposobnost 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Resetuj cooldown sposobnosti",
+      "help": "Odmah završava cooldown sposobnosti igračeve klase (ili svih): ponovo je spremna.",
+      "example": "Kad se igrač spawnuje, pokreće se „Resetuj cooldown sposobnosti“.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Sposobnost",
+          "help": "Izaberi: Sve, Sposobnost 1, Sposobnost 2, Sposobnost 3, Sposobnost 4, Sposobnost 5, Sposobnost 6, Sposobnost 7, Sposobnost 8, Sposobnost 9, Sposobnost 10, Sposobnost 11 i još 5.",
+          "choices": {
+            "0": "Sve",
+            "1": "Sposobnost 1",
+            "2": "Sposobnost 2",
+            "3": "Sposobnost 3",
+            "4": "Sposobnost 4",
+            "5": "Sposobnost 5",
+            "6": "Sposobnost 6",
+            "7": "Sposobnost 7",
+            "8": "Sposobnost 8",
+            "9": "Sposobnost 9",
+            "10": "Sposobnost 10",
+            "11": "Sposobnost 11",
+            "12": "Sposobnost 12",
+            "13": "Sposobnost 13",
+            "14": "Sposobnost 14",
+            "15": "Sposobnost 15",
+            "16": "Sposobnost 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Otvori meni klasa",
+      "help": "Otvara igraču meni klasa, kao komanda /class: klase moda, birane po njegovim pravilima. „Otvoreno“ je „ne“ za botove ili gde igrači ne biraju (nema klasa ili ih mod dodeljuje).",
+      "more": "Koje su klase u njemu i da li izbor važi odmah ili na sledećem spawnu određuje lista „Klase“ moda. Njeno „Kako igrači dobijaju klasu“ mora biti „Izbor iz menija“.",
+      "example": "Kucanje /hero ili !hero otvara meni klasa: reč tvog moda za to, u podešavanju noda „Komanda u četu“.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "opened": {
+          "label": "Otvoreno",
+          "help": "Da kad se meni otvorio."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Primeni moć",
+      "help": "Stavlja jednu od moći iz Studija klasa na živog igrača na nekoliko sekundi: usporavanje, zamrzavanje, paljenje, štit, brzina, nevidljivost i druge. Jačina 0 je uobičajena. „Ko“ dobija frag za paljenje i otrov, a odbacivanje gura od njega. Završava se smrću i na sledećem spawnu.",
+      "more": "Šta znači „Jačina“: za „Usporavanje“, „Brzina“ i „Gravitacija“ to je množilac normalnog (0,5 je pola); za „Paljenje“, „Otrov“ i „Lečenje“ helti u sekundi; za „Štit“ deo pogotka spreda koji zaustavlja (0 do 1); za moć „Pojačana šteta“ množilac štete; za „Nevidljivost“ od 1 (ne vidi se) do 255 (vidi se); za „Dupli skok“ broj dodatnih skokova; za „Odbacivanje“, „Penjanje po zidu“ i „Jetpack“ koliko jako. Odbacivanje deluje odmah, bez obzira na „Sekunde“. U modu sa klasama igrač dobija klasu 0,2 sekunde posle spawna i ona briše moći: tamo kreni od „Klasa izabrana“, ne od „Igrač se spawnovao“.",
+      "example": "Kad se igrač spawnuje, pokreće se „Primeni moć“ i ispisuje se rezultat.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        },
+        "secs": {
+          "label": "Sekunde",
+          "help": "Sekunde: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "strength": {
+          "label": "Jačina",
+          "help": "Jačina: broj. Ostavi prazno da se koristi podešavanje."
+        },
+        "by": {
+          "label": "Ko",
+          "help": "Ko: igrač. Opciono."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "done": {
+          "label": "Primenjeno",
+          "help": "Primenjeno: da ili ne."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Moć",
+          "help": "Izaberi: Usporavanje, Zamrzavanje, Paljenje, Otrov, Označavanje (crveni sjaj), Odbacivanje, Lečenje, Brzina, Štit, Pojačana šteta, Nevidljivost, Gravitacija i još 3.",
+          "choices": {
+            "slow": "Usporavanje",
+            "freeze": "Zamrzavanje",
+            "burn": "Paljenje",
+            "poison": "Otrov",
+            "mark": "Označavanje (crveni sjaj)",
+            "knockback": "Odbacivanje",
+            "heal": "Lečenje",
+            "speed": "Brzina",
+            "shield": "Štit",
+            "power": "Pojačana šteta",
+            "invisible": "Nevidljivost",
+            "gravity": "Gravitacija",
+            "double_jump": "Dupli skok",
+            "wall_climb": "Penjanje po zidu",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Sekunde",
+          "help": "Broj od 0,1 do 600. Ako je veza uključena u istoimeni pin, koristi se ona."
+        },
+        "strength": {
+          "label": "Jačina",
+          "help": "Broj od 0 do 3000. Ako je veza uključena u istoimeni pin, koristi se ona."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Ukloni moći",
+      "help": "Završava jednu moć na igraču ili sve: od noda „Primeni moć“, sposobnosti klase ili sopstvenog oružja. Moć klase koja traje do smrti ostaje.",
+      "example": "Kad se igrač spawnuje, pokreće se „Ukloni moći“.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Moć",
+          "help": "Izaberi: Sve, Usporavanje, Zamrzavanje, Paljenje, Otrov, Označavanje (crveni sjaj), Lečenje, Brzina, Štit, Pojačana šteta, Nevidljivost, Gravitacija i još 3.",
+          "choices": {
+            "all": "Sve",
+            "slow": "Usporavanje",
+            "freeze": "Zamrzavanje",
+            "burn": "Paljenje",
+            "poison": "Otrov",
+            "mark": "Označavanje (crveni sjaj)",
+            "heal": "Lečenje",
+            "speed": "Brzina",
+            "shield": "Štit",
+            "power": "Pojačana šteta",
+            "invisible": "Nevidljivost",
+            "gravity": "Gravitacija",
+            "double_jump": "Dupli skok",
+            "wall_climb": "Penjanje po zidu",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Da li ima moć",
+      "help": "Da li je ova moć sada na igraču? Od noda „Primeni moć“, sposobnosti klase ili sopstvenog oružja.",
+      "example": "Kad se igrač spawnuje, „Da li ima moć“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ima je",
+          "help": "Ima je: da ili ne."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Moć",
+          "help": "Izaberi: Usporavanje, Zamrzavanje, Paljenje, Otrov, Označavanje (crveni sjaj), Lečenje, Brzina, Štit, Pojačana šteta, Nevidljivost, Gravitacija, Dupli skok i još 2.",
+          "choices": {
+            "slow": "Usporavanje",
+            "freeze": "Zamrzavanje",
+            "burn": "Paljenje",
+            "poison": "Otrov",
+            "mark": "Označavanje (crveni sjaj)",
+            "heal": "Lečenje",
+            "speed": "Brzina",
+            "shield": "Štit",
+            "power": "Pojačana šteta",
+            "invisible": "Nevidljivost",
+            "gravity": "Gravitacija",
+            "double_jump": "Dupli skok",
+            "wall_climb": "Penjanje po zidu",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Najbliža oznaka",
+      "help": "Oznaka mape ove vrste najbliža položaju i smer u kom gleda. Mesta su oznake mape (Editor mapa ili Popravka nava, „Oznake“); na mapi bez njih ne nalazi se ništa.",
+      "more": "Mesto je na visini poda: dodaj 36 na Z da tamo postaviš igrača. Oznaka za samo jedan tim važi samo za taj tim; oznaka bez tima važi za oba.",
+      "example": "Kad runda počne, „Najbliža oznaka“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "pos": {
+          "label": "Položaj",
+          "help": "Položaj. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mesto",
+          "help": "Mesto: položaj ili smer (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Smer",
+          "help": "Smer u kom gleda, u stepenima (0 kad oznaka to ne kaže)."
+        },
+        "found": {
+          "label": "Nađeno",
+          "help": "Nađeno: da ili ne."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Vrsta",
+          "help": "Izaberi: Mesto za kampovanje, Snajpersko mesto, Tačka za odbranu, Dugme, Mesto za bazu, Skok, Čučanj, Zona za izbegavanje.",
+          "choices": {
+            "camp": "Mesto za kampovanje",
+            "sniper": "Snajpersko mesto",
+            "hold": "Tačka za odbranu",
+            "use": "Dugme",
+            "base": "Mesto za bazu",
+            "jump": "Skok",
+            "duck": "Čučanj",
+            "avoid": "Zona za izbegavanje"
+          }
+        },
+        "team": {
+          "label": "Tim",
+          "help": "Izaberi: Bilo koji tim, Teroristi, Kontra-teroristi.",
+          "choices": {
+            "any": "Bilo koji tim",
+            "t": "Teroristi",
+            "ct": "Kontra-teroristi"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Nasumična oznaka",
+      "help": "Jedna od oznaka mape ove vrste, svaki put druga kad se čita. Mesta su oznake mape (Editor mapa ili Popravka nava, „Oznake“); na mapi bez njih ne nalazi se ništa.",
+      "more": "Sačuvaj mesto u promenljivu kad ti isto treba dvaput. Mesto je na visini poda: dodaj 36 na Z da tamo postaviš igrača.",
+      "example": "Kad runda počne, „Nasumična oznaka“ se čita i ispisuje u konzolu servera.",
+      "out": {
+        "out": {
+          "label": "Mesto",
+          "help": "Mesto: položaj ili smer (X, Y, Z)."
+        },
+        "found": {
+          "label": "Nađeno",
+          "help": "Nađeno: da ili ne."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Vrsta",
+          "help": "Izaberi: Mesto za kampovanje, Snajpersko mesto, Tačka za odbranu, Dugme, Mesto za bazu, Skok, Čučanj, Zona za izbegavanje.",
+          "choices": {
+            "camp": "Mesto za kampovanje",
+            "sniper": "Snajpersko mesto",
+            "hold": "Tačka za odbranu",
+            "use": "Dugme",
+            "base": "Mesto za bazu",
+            "jump": "Skok",
+            "duck": "Čučanj",
+            "avoid": "Zona za izbegavanje"
+          }
+        },
+        "team": {
+          "label": "Tim",
+          "help": "Izaberi: Bilo koji tim, Teroristi, Kontra-teroristi.",
+          "choices": {
+            "any": "Bilo koji tim",
+            "t": "Teroristi",
+            "ct": "Kontra-teroristi"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Sve oznake",
+      "help": "Sve oznake mape ove vrste, kao niz položaja (prazan kad ih nema). Mesta su oznake mape (Editor mapa ili Popravka nava, „Oznake“); na mapi bez njih ne nalazi se ništa.",
+      "out": {
+        "out": {
+          "label": "Mesta",
+          "help": "Mesta: lista položaja ili smerova (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Vrsta",
+          "help": "Izaberi: Mesto za kampovanje, Snajpersko mesto, Tačka za odbranu, Dugme, Mesto za bazu, Skok, Čučanj, Zona za izbegavanje.",
+          "choices": {
+            "camp": "Mesto za kampovanje",
+            "sniper": "Snajpersko mesto",
+            "hold": "Tačka za odbranu",
+            "use": "Dugme",
+            "base": "Mesto za bazu",
+            "jump": "Skok",
+            "duck": "Čučanj",
+            "avoid": "Zona za izbegavanje"
+          }
+        },
+        "team": {
+          "label": "Tim",
+          "help": "Izaberi: Bilo koji tim, Teroristi, Kontra-teroristi.",
+          "choices": {
+            "any": "Bilo koji tim",
+            "t": "Teroristi",
+            "ct": "Kontra-teroristi"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Novi upravnik",
+      "help": "Pokreće se kad čuvar postane upravnik: izborom, na svoj zahtev ili preuzimanjem uloge.",
+      "example": "„Novi upravnik“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Upravnik",
+          "help": "Upravnik: igrač."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Naređenje dato",
+      "help": "Pokreće se kad zatvorenici dobiju naređenje. „Upravnik“ je niko kad je naređenje dao zatvor.",
+      "example": "„Naređenje dato“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Upravnik",
+          "help": "Upravnik: igrač."
+        },
+        "order": {
+          "label": "Naređenje",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide ili none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Novi buntovnik",
+      "help": "Pokreće se kad zatvorenik postane KOS (ubij na licu mesta): zbog pobune ili kad ispadne iz neke upravnikove igre.",
+      "example": "„Novi buntovnik“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Zatvorenik",
+          "help": "Zatvorenik: igrač."
+        },
+        "why": {
+          "label": "Razlog",
+          "help": "Razlog: tekst."
+        },
+        "game": {
+          "label": "Ispadanje iz igre",
+          "help": "Ispadanje iz igre: da ili ne."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill",
+      "help": "Pokreće se kad čuvar ubije zatvorenika koji nije KOS.",
+      "example": "„Freekill“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "guard": {
+          "label": "Čuvar",
+          "help": "Čuvar: igrač."
+        },
+        "victim": {
+          "label": "Zatvorenik",
+          "help": "Zatvorenik: igrač."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Poslednja želja počela",
+      "help": "Pokreće se kad počne duel poslednjeg zatvorenika.",
+      "example": "„Poslednja želja počela“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "prisoner": {
+          "label": "Zatvorenik",
+          "help": "Zatvorenik: igrač."
+        },
+        "guard": {
+          "label": "Čuvar",
+          "help": "Čuvar: igrač."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette ili race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Poslednja želja završena",
+      "help": "Pokreće se kad se završi duel poslednje želje. „Pobednik“ je niko kad niko nije pobedio.",
+      "example": "„Poslednja želja završena“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "winner": {
+          "label": "Pobednik",
+          "help": "Pobednik: igrač."
+        },
+        "loser": {
+          "label": "Gubitnik",
+          "help": "Gubitnik: igrač."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: tekst."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Ćelije otvorene",
+      "help": "Pokreće se kad se ćelije otvore. „Igrač“ je onaj ko ih je otvorio, ili niko.",
+      "example": "„Ćelije otvorene“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "how": {
+          "label": "Kako",
+          "help": "bot_press, human_press, menu, auto ili freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Upravnik",
+      "help": "Živi upravnik, ili niko.",
+      "example": "Kad runda počne, „Upravnik“ se čita i ispisuje u konzolu servera.",
+      "out": {
+        "out": {
+          "label": "Upravnik",
+          "help": "Upravnik: igrač."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Da li je buntovnik",
+      "help": "Da li je ovaj zatvorenik KOS? „Ne“ za čuvare i mrtve.",
+      "example": "Kad se igrač spawnuje, „Da li je buntovnik“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Buntovnik",
+          "help": "Buntovnik: da ili ne."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Daj naređenje",
+      "help": "Daje zatvorenicima naređenje kao da je upravnikovo, i prvo otvara ćelije kad treba da budu otvorene. „Položaj“ je odredište za „Idite do“, „Trka“ i „Crveno svetlo“ (bez veze: mesto gde upravnik gleda). „Dato“ je „ne“ kad runda ne traje, tokom poslednje želje ili bez upravnika („Otvori ćelije“ i „Freeday“ rade i bez njega).",
+      "cost": "Najviše jedno naređenje u sekundi.",
+      "example": "Kad runda počne, pokreće se „Daj naređenje“ i ispisuje se rezultat.",
+      "in": {
+        "exec": {
+          "help": "Pokreće ovaj nod."
+        },
+        "pos": {
+          "label": "Položaj",
+          "help": "Položaj. Opciono."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "done": {
+          "label": "Dato",
+          "help": "Dato: da ili ne."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Naređenje",
+          "help": "Izaberi: Otvori ćelije, Freeday, Ostanite gde ste, Pratite upravnika, Idite do, Trka, Boks, Simon kaže, Crveno svetlo, zeleno svetlo, Poslednji koji reaguje, Žmurke, Otkaži naređenje.",
+          "choices": {
+            "open": "Otvori ćelije",
+            "freeday": "Freeday",
+            "stay": "Ostanite gde ste",
+            "follow": "Pratite upravnika",
+            "goto": "Idite do",
+            "race": "Trka",
+            "box": "Boks",
+            "simon": "Simon kaže",
+            "redlight": "Crveno svetlo, zeleno svetlo",
+            "react": "Poslednji koji reaguje",
+            "hide": "Žmurke",
+            "none": "Otkaži naređenje"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Trka počela",
+      "help": "Pokreće se kad trka počne.",
+      "example": "„Trka počela“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "laps": {
+          "label": "Krugovi",
+          "help": "Krugovi: broj."
+        },
+        "checkpoints": {
+          "label": "Checkpointi",
+          "help": "Checkpointi: broj."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Trka: checkpoint pređen",
+      "help": "Pokreće se kad trkač prođe kroz svoj sledeći checkpoint.",
+      "example": "„Trka: checkpoint pređen“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: broj."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Trka: krug završen",
+      "help": "Pokreće se kad trkač završi krug (i poslednji).",
+      "example": "„Trka: krug završen“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "lap": {
+          "label": "Krug",
+          "help": "Krug: broj."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Trka: trkač u cilju",
+      "help": "Pokreće se kad trkač pređe ciljnu liniju.",
+      "example": "„Trka: trkač u cilju“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "place": {
+          "label": "Mesto",
+          "help": "Mesto: broj."
+        },
+        "secs": {
+          "label": "Sekunde",
+          "help": "Sekunde: broj."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Trka završena",
+      "help": "Pokreće se kad je trka gotova. „Pobednik“ je niko kad niko nije stigao do cilja.",
+      "example": "„Trka završena“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Pobednik",
+          "help": "Pobednik: igrač."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Mesto u trci",
+      "help": "Mesto trkača, krug na kom je i broj checkpointa koje je prošao u tom krugu. 0 kad nije u trci.",
+      "example": "Kad se igrač spawnuje, „Mesto u trci“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mesto",
+          "help": "Mesto: broj."
+        },
+        "lap": {
+          "label": "Krug",
+          "help": "Krug: broj."
+        },
+        "checkpoint": {
+          "label": "Checkpointi",
+          "help": "Checkpointi: broj."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Prvi zombi",
+      "help": "Pokreće se za svakog prvog zombija kad infekcija počne.",
+      "example": "„Prvi zombi“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Zombi",
+          "help": "Zombi: igrač."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Igrač zaražen",
+      "help": "Pokreće se kad zombi zarazi čoveka. Ne za prve zombije ni za one koji se vraćaju.",
+      "example": "„Igrač zaražen“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "attacker": {
+          "label": "Izvor zaraze",
+          "help": "Izvor zaraze: igrač."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "ZE: čovek pritisnuo dugme",
+      "help": "Pokreće se kad čovek pritisne neko dugme mape: poziva prevoz, otvara vrata.",
+      "example": "„ZE: čovek pritisnuo dugme“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        },
+        "button": {
+          "label": "Dugme",
+          "help": "Dugme: entitet (stvar na mapi)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Izlaz otvoren",
+      "help": "Pokreće se kad se aktivira kraj mape i niko se više ne vraća. „Igrač“ je onaj ko ga je aktivirao, ili niko.",
+      "example": "„Izlaz otvoren“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Igrač pobegao",
+      "help": "Pokreće se za svakog čoveka koji se izvukao kad je runda dobijena begom.",
+      "example": "„Igrač pobegao“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Runda bega završena",
+      "help": "Pokreće se kad se završi runda u modu Zombie Escape: ko je pobedio i zašto.",
+      "example": "„Runda bega završena“ ispisuje u konzolu servera ono što daje.",
+      "out": {
+        "then": {
+          "help": "Nastavlja kad završi."
+        },
+        "humans": {
+          "label": "Ljudi pobedili",
+          "help": "Ljudi pobedili: da ili ne."
+        },
+        "why": {
+          "label": "Razlog",
+          "help": "Razlog: tekst."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Da li je zombi",
+      "help": "Da li je ovaj igrač živ zombi?",
+      "example": "Kad se igrač spawnuje, „Da li je zombi“ se čita i ispisuje u konzolu servera.",
+      "in": {
+        "player": {
+          "label": "Igrač",
+          "help": "Igrač. Treba veza."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombi",
+          "help": "Zombi: da ili ne."
         }
       }
     }

@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Kopiranje: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} mapa iz ove rotacije nije na ovom serveru.",
+    "notOnServer_few": "{{count}} mape iz ove rotacije nisu na ovom serveru.",
+    "notOnServer_other": "{{count}} mapa iz ove rotacije nije na ovom serveru.",
+    "yourGameHas": "Tvoja igra ima: {{maps}}.",
+    "copyThem": "Kopiraj ih",
+    "notInYourGame_one": "Ni u tvojoj igri:",
+    "notInYourGame_few": "Ni u tvojoj igri:",
+    "notInYourGame_other": "Ni u tvojoj igri:",
+    "gameBananaPage": "Stranica na GameBanani",
+    "getMaps": "Preuzmi mape",
+    "getMapsNote": "ih pronalazi za ovaj server.",
+    "added": "Dodato iz tvoje igre za ovu rotaciju:",
+    "remove": "Ukloni",
+    "removing": "Uklanjanje…",
+    "removed": "Uklonjeno: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Igra se mod {{mode}}, a {{count}} njegova mapa nije na ovom serveru.",
+    "notOnServer_few": "Igra se mod {{mode}}, a {{count}} njegove mape nisu na ovom serveru.",
+    "notOnServer_other": "Igra se mod {{mode}}, a {{count}} njegovih mapa nije na ovom serveru.",
+    "notOnServerBefore_one": "{{count}} mapa moda {{mode}} nije na ovom serveru.",
+    "notOnServerBefore_few": "{{count}} mape moda {{mode}} nisu na ovom serveru.",
+    "notOnServerBefore_other": "{{count}} mapa moda {{mode}} nije na ovom serveru.",
+    "copiedWhenSwitching": "Kopiraju se na server dok se mod menja.",
+    "copyAfter": "Kopiraj ih sa stranice „Modovi“ kad se mod promeni.",
+    "rotation": "Rotacija moda je u odeljku „Rotacija i dodaci“ ›"
   }
 }

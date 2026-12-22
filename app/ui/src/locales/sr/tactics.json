@@ -1,0 +1,440 @@
+{
+  "pickMap": "Izaberi mapu za koju praviš planove",
+  "pickMapNote": "Mape na kojima se botovi snalaze.",
+  "makePlans": "Pravi planove",
+  "noNavMaps": "Botovi se još ne snalaze ni na jednoj tvojoj mapi. Doktor mapa može da ih nauči jednu.",
+  "otherMap": "Druga mapa",
+  "couldntOpen": "Otvaranje nije uspelo: {{map}}",
+  "couldntLoad": "Učitavanje planova mape nije uspelo.",
+  "reading": "Čitanje mape {{map}}…",
+  "noNav": "Botovi još ne znaju ovu mapu",
+  "noNavOne": "Botovima treba nav da se snađu na mapi pre nego što mogu da prate planove na njoj. Doktor mapa može da ga napravi.",
+  "openDoctor": "Otvori Doktora mapa",
+  "somewhere": "Neimenovano mesto",
+  "near": {
+    "site": "Blizu sajta {{site}}",
+    "t": "Blizu T spawna",
+    "ct": "Blizu CT spawna"
+  },
+  "noPlaces": "Nav ove mape nema imena mesta, pa se tačke imenuju po onome što je blizu.",
+  "addPlaces": "Imenuj mesta u Calloutima",
+  "groupN": "Grupa {{n}}",
+  "unnamed": "Plan bez imena",
+  "newPlan": "Nov plan",
+  "newPlanButton": "Nov plan…",
+  "plansFull": "Najviše planova na mapi: {{count}}.",
+  "modePlans_one": "+{{count}} plan za drugi mod igre",
+  "modePlans_few": "+{{count}} plana za druge modove igre",
+  "modePlans_other": "+{{count}} planova za druge modove igre",
+  "modePlansInfo": "Planovi za strane nekog moda (recimo tragači u Žmurkama) čuvaju se kakvi jesu.",
+  "everyone": "Svi",
+  "parts": "Deo",
+  "tabs": {
+    "plans": "Planovi",
+    "book": "Plan po rundama",
+    "throws": "Sačuvana bacanja"
+  },
+  "team": "Tim",
+  "undo": "Poništi",
+  "redo": "Ponovi",
+  "skipped_one": "{{count}} red planova ove mape nije mogao da se pročita. Pri čuvanju se izostavlja.",
+  "skipped_few": "{{count}} reda planova ove mape nisu mogla da se pročitaju. Pri čuvanju se izostavljaju.",
+  "skipped_other": "{{count}} redova planova ove mape nije moglo da se pročita. Pri čuvanju se izostavljaju.",
+  "newer": "Ovi planovi su napravljeni novijom verzijom Loner-Strike-a. Podešavanja koja ova verzija ne zna čuvaju se kakva jesu.",
+  "bots_one": "{{count}} bot",
+  "bots_few": "{{count}} bota",
+  "bots_other": "{{count}} botova",
+  "whenShort": {
+    "any": "Bilo koja runda",
+    "pistol": "Pištolj runde",
+    "broke": "Bez para"
+  },
+  "start": {
+    "t": "Još nema T planova",
+    "ct": "Još nema CT planova",
+    "text": "Počni od gotovog, recimo split ili rush, pa prevuci njegove tačke gde ti trebaju."
+  },
+  "newTitle": {
+    "t": "Nov T plan",
+    "ct": "Nov CT plan"
+  },
+  "whichSite": "Koji sajt?",
+  "placing": "Klikni gde grupa {{group}} ide sledeće. Esc otkazuje.",
+  "mapHint": "Prevuci tačku da je pomeriš. Prevuci mapu da je razgledaš, točkićem zumiraš.",
+  "madeToo": "Napravljeni su i: {{plans}}. Završava se jednim od njih.",
+  "removeAsk": "Ukloniti „{{plan}}“?",
+  "saving": "Čuvanje…",
+  "saved": "Sačuvano. Botovi ga koriste od sledeće runde.",
+  "couldntSave": "Čuvanje planova nije uspelo.",
+  "savedWhere": "Sačuvano uz mapu",
+  "saveInfo": "Planovi se čuvaju uz mapu, pa su u rezervnim kopijama i idu sa njom kad kopiraš mapu na server.",
+  "test": "Testiraj…",
+  "testNote": "Botovi igraju tvoje planove u Simulatoru mapa, a ti vidiš koliko često pobeđuju",
+  "testSaves": "Čuva, pa botovi igraju tvoje planove u Simulatoru mapa",
+  "setting": "Koliko često botovi koriste planove…",
+  "settingNote": "„Botovi koriste taktike“ na stranici „Botovi“",
+  "toServers": "Kopiraj na tvoje servere…",
+  "toServersNote": "Na stranici „Mape“: izaberi mapu, pa „Kopiraj na server“",
+  "record_one": "Dobijene runde do sada: {{won}} od {{count}}.",
+  "record_few": "Dobijene runde do sada: {{won}} od {{count}}.",
+  "record_other": "Dobijene runde do sada: {{won}} od {{count}}.",
+  "shared": {
+    "found_one": "Uz ovu mapu stiže {{count}} plan: {{names}}. Botovi koriste samo planove koje dodaš.",
+    "found_few": "Uz ovu mapu stižu {{count}} plana: {{names}}. Botovi koriste samo planove koje dodaš.",
+    "found_other": "Uz ovu mapu stiže {{count}} planova: {{names}}. Botovi koriste samo planove koje dodaš.",
+    "add": "Dodaj u moje planove",
+    "addMenu_one": "Dodaj plan koji je stigao uz mapu",
+    "addMenu_few": "Dodaj {{count}} plana koja su stigla uz mapu",
+    "addMenu_other": "Dodaj {{count}} planova koji su stigli uz mapu",
+    "adding": "Dodavanje…",
+    "added_one": "Dodato. Važi od sledeće runde.",
+    "added_few": "Dodato. Važi od sledeće runde.",
+    "added_other": "Dodato. Važi od sledeće runde.",
+    "full_one": "{{count}} plan nije dodat: mapa može da ima najviše {{max}}.",
+    "full_few": "{{count}} plana nisu dodata: mapa može da ima najviše {{max}}.",
+    "full_other": "{{count}} planova nije dodato: mapa može da ima najviše {{max}}."
+  },
+  "planSettings": "Podešavanja plana",
+  "planName": "Ime plana",
+  "sayIt": "Napiši ime u igri i tvoj tim ga igra.",
+  "useIt": "Koristi ga",
+  "when": {
+    "any": "Bilo koja runda",
+    "pistol": "Pištolj runde",
+    "broke": "Kad nema para"
+  },
+  "howOften": "Koliko često",
+  "often": {
+    "rarely": "Retko",
+    "normal": "Normalno",
+    "often": "Često",
+    "never": "Samo na poziv"
+  },
+  "more": "Još",
+  "moreSet": "Ovde je nešto podešeno",
+  "duplicate": "Dupliraj",
+  "removePlan": "Ukloni plan",
+  "remove": "Ukloni",
+  "buy": "Kupovina",
+  "buys": {
+    "any": "Kao inače",
+    "save": "Save",
+    "force": "Force buy"
+  },
+  "extras": "Višak botova",
+  "extrasInfo": "Gde idu botovi kad je tim veći od plana.",
+  "extrasBy": {
+    "auto": "Po svom izboru",
+    "big": "U najveću grupu",
+    "even": "Raspoređeno",
+    "free": "Igraju samostalno"
+  },
+  "min": "Najmanji tim",
+  "minInfo": "Plan se ne koristi ako tim ima manje igrača od ovoga.",
+  "limit": "Puta po poluvremenu",
+  "limitInfo": "Koliko najviše puta se koristi pre zamene strana.",
+  "noLimit": "Bez ograničenja",
+  "deadline": "Odustani posle",
+  "deadlineInfo": "Ako tim do tog trenutka ne krene unutra, igra sledeći plan ili samostalno.",
+  "none": "Nikad",
+  "secs": "s",
+  "otherwise": "Zatim igraj",
+  "otherwiseNone": "Samostalno",
+  "finish": "Završava se sa",
+  "finishInfo": "Plan je samo početak runde. Na kraju plana botovi biraju jedno od ovoga po onome što su videli.",
+  "modes": "Modovi igre",
+  "modesInfo": "Ništa izabrano: bilo koji običan mod. U modu koji se igra na svoj način, T i CT su njegove strane: Žmurke, oni koji se kriju (T) i tragači (CT); Jailbreak, zatvorenici (T) i čuvari (CT); Base Builder, graditelji (CT, poslednja tačka je gde grade); Poslednji otpor, branioci (CT); Zombie Plague, ljudi (CT). Battle Royale: bilo koja strana; svaka grupa je mesto skoka jednog tima, pa njegova ruta za loot.",
+  "addGroup": "Dodaj grupu",
+  "groupsFull": "Najviše grupa: {{count}}",
+  "groupName": "Ime grupe",
+  "howMany": "Koliko ih je u grupi {{group}}",
+  "fewer": "Manje u grupi {{group}}",
+  "moreIn": "Više u grupi {{group}}",
+  "removeGroup": "Ukloni grupu",
+  "addStop": "Dodaj tačku",
+  "stopsFull": "Najviše: {{count}}",
+  "clickMap": "Klikni na mapu…",
+  "removeStop": "Ukloni tačku {{n}}",
+  "doAt": "Na mestu: {{place}}",
+  "throwAt": "Baci na: {{place}}",
+  "acts": {
+    "go": "Nastavi dalje",
+    "wait": "Čekaj sve",
+    "hold": "Drži ovde",
+    "end": "Ulazi"
+  },
+  "noThrow": "Bez bacanja",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE granata"
+  },
+  "goneThrow": "Uklonjeno bacanje",
+  "savedThrows": "Sačuvana bacanja",
+  "who": "Najbolje za",
+  "whoInfo": "Posao dobija bot koji je u tome najbolji.",
+  "kinds": {
+    "any": "Bilo ko",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Nosilac bombe",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Zadatak",
+  "jobs": {
+    "any": "Bez",
+    "entry": "Ulazi prvi",
+    "trade": "Tradeuje",
+    "flank": "Flankuje",
+    "bait": "Privlači pažnju",
+    "alive": "Ostaje u životu"
+  },
+  "gun": "Oružje",
+  "gunInfo": "Šta pokušavaju da kupe, ako imaju para.",
+  "guns": {
+    "any": "Po svom izboru",
+    "awp": "AWP",
+    "rifle": "Puška",
+    "smg": "SMG",
+    "cheap": "Jeftino oružje",
+    "save": "Čuvaj pare"
+  },
+  "bot": "Ime bota",
+  "botInfo": "Bot sa ovim imenom dobija ovaj zadatak kad je u timu.",
+  "anyone": "Bilo ko",
+  "pri": "Kad fali ljudi",
+  "priInfo": "Koje grupe se popunjavaju prve kad je tim manji od plana.",
+  "pris": {
+    "1": "Popuni prvo",
+    "5": "Normalno",
+    "9": "Popuni poslednje"
+  },
+  "need": "Nikad prazno",
+  "needInfo": "Ako njen bot pogine, preuzima drugi",
+  "quiet": "Hodaj tiho",
+  "knife": "Trči sa nožem",
+  "knifeInfo": "Dok ne naiđu na nekoga",
+  "stay": "Nikad ne rotiraj",
+  "stayInfo": "Ostaju kad se bomba postavi na drugom mestu",
+  "post": "Posle planta",
+  "postInfoT": "Pozicije koje drže kad je bomba postavljena.",
+  "postInfoCt": "Gde se okupljaju kad je bomba postavljena, pre nego što zajedno uđu.",
+  "addSpot": "Dodaj poziciju",
+  "removeSpot": "Ukloni poziciju {{n}}",
+  "postSpotOf": "Posle planta, pozicija {{n}} grupe {{group}}",
+  "stopOf": "Tačka {{n}} grupe {{group}}",
+  "startOf": "Gde grupa {{group}} počinje",
+  "onContact": "Baci kad se pojave protivnici",
+  "waitFor": "Čekaj",
+  "waits": {
+    "all": "Sve",
+    "group": "Jednu grupu",
+    "for": "Neko vreme",
+    "until": "Do trenutka"
+  },
+  "theGroup": "Grupa",
+  "howLong": "Koliko dugo",
+  "leaveBy": "Kreni najkasnije",
+  "leaveByInfo": "Trenutak u rundi kad kreću dalje, čak i ako bi držali duže.",
+  "intoRound": "Vreme u rundi",
+  "goEarly": "Kreni ranije kad",
+  "ends": {
+    "contact": "Vide protivnika",
+    "kill": "Padne frag",
+    "smoke": "Padne smoke"
+  },
+  "facing": "Pogled",
+  "faces": {
+    "auto": "Odakle dolaze protivnici",
+    "0": "Desno (istok)",
+    "45": "Gore desno",
+    "90": "Gore (sever)",
+    "135": "Gore levo",
+    "180": "Levo (zapad)",
+    "225": "Dole levo",
+    "270": "Dole (jug)",
+    "315": "Dole desno"
+  },
+  "floor": "Sprat",
+  "floors": {
+    "low": "Donji",
+    "mid": "Srednji",
+    "top": "Gornji"
+  },
+  "problem": {
+    "noName": "Planu treba ime sa slovima ili brojevima.",
+    "sameName": "Drugi plan ovog tima već ima to ime.",
+    "noWay": "Botovi ne mogu da stignu ovde od prethodne tačke. Koristiće najbliže mesto do kog mogu da stignu, ili će je preskočiti."
+  },
+  "playPlan": "Pusti plan",
+  "playAgain": "Pusti ponovo",
+  "keepPlaying": "Nastavi",
+  "pause": "Pauza",
+  "timeline": "Vreme u rundi",
+  "log": {
+    "running": "Plan u toku: {{plan}}.",
+    "ready": "Svi spremni. Ulazimo.",
+    "flash": "{{group}}: flash ide",
+    "smoke": "{{group}}: smoke ide",
+    "he": "{{group}}: granata ide",
+    "hold": "{{group}}: držimo ovde"
+  },
+  "templates": {
+    "blank": {
+      "name": "Prazan plan",
+      "text": "Jedna grupa i jedna tačka"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Svi ulaze odjednom, iza flasha"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, pa ulaz sa tradeom iza"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Dve grupe udaraju sajt iz dva pravca"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Rašire se, pa biraju kako da završe"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Buka na jednom sajtu, napad na drugom"
+    },
+    "contact": {
+      "name": "Kontakt",
+      "text": "Prišunjaju se tiho, kreću kad ih vide"
+    },
+    "pick": {
+      "name": "Pick pa napad",
+      "text": "AWP uzme frag, pa svi kreću"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Jeftin rush kad nema para"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Parovi koji tradeuju, protiv tima bez para"
+    },
+    "postplant": {
+      "name": "Plant i hold",
+      "text": "Uzmu sajt, pa ga drže iz daljine"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Po dva na svakom sajtu, jedan na midu"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Tri na jednom sajtu, dva na drugom"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Skoro svi na jednom sajtu"
+    },
+    "push": {
+      "name": "Push pa nazad",
+      "text": "Dočekaju ih rano, pa drže sajt"
+    },
+    "retake": {
+      "name": "Hold i retake",
+      "text": "Drže, pa se okupe i zajedno rade retake"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Svi na jednom sajtu kad nema para"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T plan po rundama",
+      "ct": "CT plan po rundama"
+    },
+    "intro": "Koji plan se igra u kojoj rundi. Ostavi deo prazan i botovi biraju.",
+    "none": "Prvo napravi nekoliko planova, pa ovde odredi za koje runde su.",
+    "slot": {
+      "pistol": "Pištolj runda",
+      "won": "Posle dobijene pištolj runde",
+      "lost": "Posle izgubljene pištolj runde",
+      "gun": "Runde sa puškama",
+      "slump": "Posle niza poraza",
+      "last": "Poslednja runda poluvremena"
+    },
+    "info": {
+      "pistol": "Prva runda svakog poluvremena.",
+      "won": "Runda posle dobijene pištolj runde.",
+      "lost": "Runda posle izgubljene pištolj runde.",
+      "gun": "Sve ostale runde kad ima para za kupovinu.",
+      "slump": "Kad tim stalno gubi.",
+      "last": "Poslednja runda pre zamene strana."
+    },
+    "auto": "Botovi biraju.",
+    "normal": "Obična runda, bez plana",
+    "gone": "{{plan}} (uklonjen)",
+    "add": "Izaberi plan",
+    "another": "Dodaj još jedan",
+    "how": "Kako idu runde sa puškama",
+    "order": "Redom",
+    "mix": "Izmešano",
+    "planN": "Plan {{n}}",
+    "up": "Pomeri plan {{n}} gore",
+    "down": "Pomeri plan {{n}} dole",
+    "remove": "Izbaci plan {{n}}",
+    "full": "Najviše redova: {{count}}"
+  },
+  "throws": {
+    "none": "Na ovoj mapi još nema sačuvanih bacanja.",
+    "fromTo": "{{from}} na {{to}}",
+    "how": {
+      "duck": "čučeći",
+      "jump": "u skoku",
+      "run": "u trku"
+    },
+    "used_one": "u {{count}} planu",
+    "used_few": "u {{count}} plana",
+    "used_other": "u {{count}} planova",
+    "removeOne": "Ukloni: {{name}}",
+    "rename": "Preimenuj",
+    "renameOne": "Preimenuj: {{name}}",
+    "newName": "Novo ime",
+    "badName": "Daj mu ime sa slovima ili brojevima.",
+    "sameName": "Drugo sačuvano bacanje već ima to ime.",
+    "removeAsk_one": "{{count}} plan koristi „{{name}}“. Ukloniti ga i odatle?",
+    "removeAsk_few": "{{count}} plana koriste „{{name}}“. Ukloniti ga i odatle?",
+    "removeAsk_other": "{{count}} planova koristi „{{name}}“. Ukloniti ga i odatle?",
+    "howTo": "Kako se čuva bacanje",
+    "step1": "Igraj na mapi {{map}} i baci granatu gde želiš.",
+    "step2": "Odmah posle toga napiši /savethrow i ime, recimo /savethrow mid smoke.",
+    "step3": "Pojavljuje se ovde i na listi bacanja svakog plana."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Prvi pravac",
+    "Second way": "Drugi pravac",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Napad",
+    "Everyone": "Svi",
+    "AWP": "AWP",
+    "Others": "Ostali",
+    "First": "Prvi",
+    "Behind": "Pozadi",
+    "First site": "Prvi sajt",
+    "Other site": "Drugi sajt",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

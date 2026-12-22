@@ -40,7 +40,9 @@
     "peopleOfSlots_one": "{{count}} osoba od {{slots}} slotova",
     "peopleOfSlots_few": "{{count}} osobe od {{slots}} slotova",
     "peopleOfSlots_other": "{{count}} osoba od {{slots}} slotova",
-    "joiningBusy": "Ulazak na {{server}}…"
+    "joiningBusy": "Ulazak na {{server}}…",
+    "restartToJoin": "Counter-Strike je otvoren, ali ga nije pokrenuo Steam, pa ne može da promeni server. Zatvoriti ga i pokrenuti ponovo na serveru {{server}}? Sve nesačuvano u igri se gubi, a svi u igri koju hostuješ ispadaju.",
+    "restartAndJoin": "Restartuj i uđi"
   },
   "filterBar": {
     "game": "Igra",
@@ -97,7 +99,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Trenutno nema servera na listi. Hostuj jedan u „Serveri“ i uključi „Na Loner-Strike listi servera“ u njegovoj kartici „Ko može da uđe“.",
+    "noServersAreOnThe": "Trenutno nema servera na listi. Napravi jedan u „Hostuj › Novi server“ i uključi „Na Loner-Strike listi servera“ u njegovoj kartici „Ko može da uđe“.",
     "noFavoritesYetAddA": "Još nema omiljenih. Dodaj server po adresi ili izaberi jedan u drugoj kartici i pritisni „Dodaj u omiljene“.",
     "serversYouJoinFromHere": "Serveri na koje uđeš odavde pojavljuju se ovde.",
     "noGamesFoundOnYour": "Na tvojoj mreži nisu nađene igre. Proveri da igra radi na drugom računaru i da ste oboje na istom Wi-Fi-ju, pa klikni „Osveži sve“."

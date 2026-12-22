@@ -11,7 +11,7 @@
     "ban": "Banuj",
     "isBanned": "{{player}} je banovan",
     "banning": "Banovanje: {{player}}…",
-    "aTimedBanAlsoEnds": "Vremenski ban se završava i ako se server restartuje.",
+    "timedBanKept": "Važi i posle restarta i ažuriranja: Loner-Strike ga vraća dok je otvoren.",
     "banWeek": "Banovati {{player}} na nedelju dana? Izbacuje se ako igra. {{note}}",
     "banGood": "Banovati {{player}} zauvek? Izbacuje se ako igra. {{note}}"
   },

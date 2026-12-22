@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "Šta možeš da kažeš botovima",
-    "note": "Radi svaka formulacija slična ovima, u timskom četu, sa uključenim „Botovi odgovaraju na čet“. Botovi razumeju naredbe na srpskom (i na engleskom). Počni imenom bota da pitaš samo njega. Svaki bot odlučuje prema ličnosti: lurker može da ignoriše poziv, bogat može da ti kupi taj AWP, a uglavnom neko odgovori.",
+    "note": "Radi svaka formulacija slična ovima, u timskom četu, sa uključenim „Botovi odgovaraju na čet“. Botovi razumeju naredbe na srpskom (i na engleskom). Počni imenom bota da pitaš samo njega. Kad ima više ljudi, imenovani bot sluša onoga ko je poslednji pitao, a ostali botovi se ravnomerno raspodele. Svaki bot odlučuje prema ličnosti: lurker može da ignoriše poziv, bogat bot može da ti kupi taj AWP, a uglavnom neko odgovori.",
     "group": {
       "moving": "Kretanje",
+      "time": "Koliko dugo",
+      "teamwork": "Timska igra",
       "buying": "Kupovina",
       "grenades": "Granate",
       "callouts": "Callouti",
       "bomb": "Bomba",
       "questions": "Pitanja",
+      "games": "Igre",
       "fun": "Samo za zezanje"
     },
     "lines": {
-      "moving": "idi b, rašujemo a, split a, svi mid, b polako, fejk b, povlačimo se, čuvaj bok, prati me, osveti me, dođi ovamo, čekaj ovde, nema veze",
-      "buying": "eko, forsujemo, full buy, neka mi neko kupi awp, baci mi kalaš, daj mi bombu",
-      "grenades": "flešuj mi, fleš long, dim na mid, baci bombu na njih",
+      "moving": "prati me, idi b, rašujemo a, rotate, b polako, fejk b, povlačimo se, čuvaj bok, dođi ovamo, čekaj ovde, wait for my go, be quiet, spread out, you go first, get out of my way, nema veze",
+      "time": "drži b na 2 minuta, do plenta, do kraja runde, dok ne kažem stop",
+      "teamwork": "osveti me, bustuj me, pokrij me dok plentujem, ne pikuj čekaj me, watch that door, ne pucajte, he's low, protect Nap, let me clutch",
+      "buying": "eko, forsujemo, full buy, neka mi neko kupi awp, baci mi kalaš, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flešuj mi, can you guys flash the bomb site, dim na mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "dvojica long, awp mid, svi su na b, bomba b, jedan šort jedva živ",
-      "bomb": "plentuj b, plentuj ovde, idi defuzuj, gde je bomba",
+      "bomb": "plentuj b, don't plant yet, daj mi bombu, guard the bomb, idi defuzuj, gde je bomba",
       "questions": "pare?, koje oružje?, hp?, koliko fragova?, imaš pancir?, koliko ih je ostalo?, gde su?, gde si?, ko ima awp?, jesu na eko?",
-      "fun": "skačite, čučaj, sprejuj taj zid"
+      "games": "strat roulette, red light green light, simon says jump, nož na nož, trka do b, žmurke, samo pištolji sledeća runda",
+      "fun": "copy me, uradi nešto ludo, vozić, budi mi telohranitelj, shoot at the sky, bacite oružje, disco, pleši, ispljuj me, sprejuj taj zid"
     }
   },
   "docs": {
@@ -234,7 +240,7 @@
     "heard": "Šta je čuo (njegov log)",
     "removeOnComputer": "Da ga ukloniš, koristi računar na kom radi Loner-Strike.",
     "models": "Modeli za govor i razumevanje",
-    "limits": "Za sada samo engleski. Do botova stiže samo glas saigrača.",
+    "limits": "Do botova stiže samo glas saigrača.",
     "installSize": "Instaliraj ({{size}})",
     "installingPct": "Instaliranje… {{pct}}% od {{size}}",
     "installedShort": "Glasovne komande botovima su instalirane.",
@@ -270,6 +276,7 @@
     "notWorking": "Ne radi: {{reason}}",
     "silentMac": "Nema zvuka sa mikrofona. Dozvoli Loner-Strike u System Settings, Privacy & Security, Microphone, pa isključi i ponovo uključi ovo.",
     "silentWindows": "Nema zvuka sa mikrofona. Proveri da nije utišan i da Windows dozvoljava aplikacijama da ga koriste (Settings, Privacy, Microphone).",
+    "noMic": "Na ovom računaru nema mikrofona. Priključi mikrofon (ili slušalice sa mikrofonom), pa isključi i ponovo uključi ovu opciju. Do tada kucaj naredbe botovima.",
     "unsupported": "Glasovne komande sa mikrofona rade u Windows i Mac aplikaciji.",
     "noProgram": "Ova kopija Loner-Strike-a nema program za glas. Ponovna instalacija aplikacije bi trebalo da to popravi.",
     "key": "Push-to-talk taster",
@@ -291,7 +298,8 @@
     "askFirst": "Uključiti glasovne komande botovima? Dok hostuješ igru sa stranice „Igraj“, Loner-Strike sluša tvoj mikrofon i pretvara ono što kažeš u tekst na ovom računaru. Zvuk se nigde ne čuva niti šalje, i razume se samo tvoj glas.",
     "askFirstPtt": "Push-to-talk stavlja bind tastera u tvoj userconfig.cfg.",
     "askInstall": "Prvo mu trebaju modeli za govor ({{size}}), instalirani jednom za ovaj računar i deljeni sa glasom tvojih servera.",
-    "turnOn": "Uključi"
+    "turnOn": "Uključi",
+    "languageAndModel": "Jezik i model za govor"
   },
   "voiceChoice": {
     "language": "Jezik kojim govoriš",
@@ -306,7 +314,9 @@
     "smallSlow": "Na ovom računaru Small može da čuje svaku rečenicu tek posle nekoliko sekundi. Base je brži.",
     "recommended": "Preporučeno za ovaj računar",
     "downloaded": "Preuzeto",
-    "notDownloaded": "Preuzima se kad ga izabereš"
+    "notDownloaded": "Preuzima se kad ga izabereš",
+    "baseShort": "Brz, dovoljan za većinu igrača",
+    "smallShort": "Precizniji, oko tri puta sporiji"
   },
   "files": {
     "parts_one": "{{count}} deo",
@@ -407,6 +417,7 @@
     "stopRecPlain": "Zaustavi snimanje",
     "record": "Snimi demo",
     "more2": "Još",
+    "controls": "Kontrole igre",
     "chooseMap": "Izaberi mapu",
     "changeMapBtn": "Promeni mapu",
     "cancel": "Otkaži",
@@ -438,6 +449,8 @@
       "8": "Muzika iz video igara, u eteru od 2003.",
       "9": "Hitovi iz 2000-ih",
       "10": "Nu metal, od Korn-a do Linkin Park-a",
+      "11": "Rep i R&B iz 2000-ih, sa pariske hip-hop stanice Generations",
+      "12": "Stari R&B iz 90-ih i 2000-ih",
       "13": "Ambient i downtempo",
       "14": "Ambijentalne teksture bez ritma",
       "15": "Instrumentalni hip-hop i future soul",
