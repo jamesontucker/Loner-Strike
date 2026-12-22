@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Hledej, třeba „spawn“ nebo „door“",
   "follow": "Sledovat",
   "following": "Sleduje se",
+  "you": "Ty ({{name}})",
   "go": "Přejít na {{classname}}",
   "gravityZones": "Zóny gravitace",
   "greenAreasShelteredRed": "Zelené oblasti jsou kryté, červené otevřené. Vyber oblast a uvidíš, jak daleko je otevřená v 16 směrech (žlutá přikrčený, modrá stojící).",
+  "greenAreasShelteredRed_cvd": "Kryté oblasti: {{Good}}, otevřené: {{bad}}. Vyber oblast a uvidíš, jak daleko je otevřená v 16 směrech (žlutá v dřepu, modrá ve stoje).",
   "group": "Skupina",
   "heatMap": "Heatmapa",
   "height": "Výška",
@@ -53,7 +55,7 @@
   "now": "Právě teď",
   "keepCameraPlayerOrbit": "Držet kameru na tomto hráči (pohled Orbita)",
   "killed": "{{killer}} zabíjí {{victim}}",
-  "knowledgeBuiltDifferentNav": "Znalosti byly sestaveny pro jiný nav. Zahraj si mapu znovu s boty a sestaví se znovu.",
+  "knowledgeBuiltDifferentNav": "Znalosti byly sestaveny pro jiný nav. Znovu se spočítají, kdykoli mapa poběží s boty.",
   "layers": "Vrstvy",
   "leads": "Vede do",
   "locksAll": "Zámky (všechny)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Čtení toho, co se boti naučili…",
   "recentNotes": "Nedávné poznámky",
   "redMarksKillsPink": "Červené značky jsou zabití, růžové pády. Mezerník přehrává a pozastavuje.",
+  "redMarksKillsPink_cvd": "Křížky (barva: {{Kill}}) jsou zabití; křížky (barva: {{fall}}) s čárou z místa, kde hráč stál, jsou pády. Mezerník přehrává a pozastavuje.",
   "replay": "Přehrávání",
   "rotatingButtons": "Otočná tlačítka",
   "rotatingDoors": "Otočné dveře",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Kluzké oblasti",
   "solidWallsEntities": "Pevné zdi (entity)",
   "spawnPointsTOrange": "Spawny (T oranžově, CT modře), světla, předměty, zvuky a další značky.",
+  "spawnPointsTOrange_cvd": "Spawny (T: {{t}}, CT: {{ct}}), světla, předměty, zvuky a další značky.",
   "spawnsItems": "Spawny a předměty",
   "speed": "Rychlost",
   "spinningParts": "Rotující části",
@@ -179,6 +183,7 @@
   "corners": "Rohy",
   "pickAreaAnglesBots": "Vyber oblast a uvidíš úhly, které z ní boti hlídají; světlejší = důležitější.",
   "mapWalkableAreasBots": "Mapa průchozích oblastí, kterými se boti pohybují. Oblasti, do kterých nevede žádná jiná oblast (ostrovy), jsou červeně; jednosměrná propojení oranžově.",
+  "mapWalkableAreasBots_cvd": "Mapa průchozích oblastí, kterými se boti pohybují. Oblasti, do kterých nevede žádná jiná oblast (ostrovy) – barva: {{bad}}; jednosměrná propojení – barva: {{trap}}.",
   "yellowLineHeadingYellow": "Žlutá čára ukazuje, kam míří; žlutý sloupek je zvuk, který slyšel.",
   "world": "svět",
   "cutOffRest_one": ", {{count}} odříznutá od zbytku",
@@ -214,5 +219,7 @@
     "east": "Východ",
     "south": "Jih",
     "west": "Západ"
-  }
+  },
+  "playAll": "Přehrát vše",
+  "knowledgeHow": "Boti si znalosti mapy (výhledy, kryty, úhly) počítají z navu, kdykoli mapa běží s boty: ve tvé hře, na serveru nebo v Simulátoru map. Trvá to pár minut a průběžně se to ukládá."
 }

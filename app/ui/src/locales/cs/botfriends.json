@@ -1,0 +1,143 @@
+{
+  "title": "Botí kamarádi",
+  "row": {
+    "label": "Botí kamarádi",
+    "change": "Změnit",
+    "hide": "Skrýt",
+    "info": "Boti, které máš v oblibě, a tví vlastní boti (skuteční lidé jsou v sekci „Hrát s přáteli“). Zaškrtni, kdo přijde do této hry.",
+    "none": "Zatím žádní botí kamarádi. Přidej si nějakého po hře, nebo ho vytvoř na stránce Lidé botů.",
+    "count": "Přijde: {{count}} (max. {{max}})",
+    "countNote": "Botí kamarádi se počítají do počtu botů: botů celkem {{bots}} = kamarádi {{friends}} + ostatní {{rest}}.",
+    "countOver": "V této hře je botů jen {{bots}}, takže kamarádů přijde nejvýš {{bots}} (nejdřív ti s volbou „Brát vždy“).",
+    "max": "Najednou může přijít 8 kamarádů. Odškrtni někoho, ať můžeš vzít jiného.",
+    "invite": "Vzít s sebou: {{name}}",
+    "always": "Brát vždy",
+    "alwaysInfo": "Má přednost, když je botů málo.",
+    "team": "Tým pro: {{name}}",
+    "teams": {
+      "with": "S tebou",
+      "against": "Proti tobě",
+      "random": "Náhodně"
+    },
+    "manage": "Spravovat kamarády",
+    "saving": "Ukládání…"
+  },
+  "kinds": {
+    "bot": "Ze hry",
+    "made": "Vytvořený",
+    "real": "Podle skutečného hráče"
+  },
+  "last": {
+    "title": "Kdo byl v tvé poslední hře",
+    "note": "Mapa {{map}}, {{when}}. Přidej si bota, ať ho máš mezi kamarády.",
+    "kd": "zabití: {{kills}}, smrti: {{deaths}}",
+    "add": "Přidat do přátel",
+    "adding": "Přidávání…",
+    "isFriend": "V přátelích",
+    "full": "Seznam je plný (32). Pro přidání dalšího někoho odeber.",
+    "added": "Přidáno do přátel: {{name}}.",
+    "likes": {
+      "high": "Má tě v oblibě",
+      "mid": "Neutrální",
+      "low": "Moc tě nemusí"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} tě odebírá z přátel: moc teamkillů.",
+    "insult": "{{name}} tě odebírá z přátel: moc urážek.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Botí kamarádi",
+    "loading": "Načítání botích kamarádů…",
+    "title": "Tvoji botí kamarádi",
+    "note": "Kamarádi: {{count}} z {{max}}. Kamarádi hrají na své úrovni: o nic líp než kdokoli jiný se stejnými čísly.",
+    "empty": "Zatím žádní botí kamarádi. Přidej boty po hře na stránce Hrát, napiš ve hře /friend <jméno>, nebo si tady nějakého vytvoř.",
+    "remove": "Odebrat",
+    "removing": "Odebírání…",
+    "removeAsk": "Odebrat {{name}} z botích kamarádů? Zmizí i vaše společná historie. Bot se pořád může objevit jako štamgast.",
+    "removed": "Odebráno z přátel: {{name}}.",
+    "export": "Exportovat",
+    "import": "Importovat kamaráda",
+    "importing": "Importování…",
+    "imported": "Přidáno do přátel: {{name}}.",
+    "history": "Společné hry: {{games}}, naposledy {{when}}",
+    "historyNone": "Zatím žádná společná hra",
+    "make": "Vytvořit kamaráda",
+    "full": "Seznam je plný (32 kamarádů).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "miluje mikrofon",
+      "sometimes": "občas",
+      "rarely": "málokdy",
+      "never": "nikdy (píše)"
+    },
+    "micAuto": "Automaticky ({{habit}})",
+    "micAutoPlain": "Automaticky",
+    "micInfo": "Kolik tenhle kamarád ve tvých hrách mluví do hlasového chatu místo psaní. Celkovou míru nastavuje „Mluvit, nebo psát“ na stránce Boti; kdo mikrofon miluje, mluví výrazně víc, stydlín většinou píše. „Automaticky“ se řídí povahou: jak je ukecaný, jak starý a jak moc se předvádí."
+  },
+  "make": {
+    "title": "Vytvořit kamaráda",
+    "note": "Karta hráče jako v Career: rozděl {{budget}} b. mezi míření, reflexy, nervy, týmovou hru a utility. Agresivita je zdarma.",
+    "name": "Jméno",
+    "kind": "Druh",
+    "kindMade": "Vymyšlený",
+    "kindReal": "Podle skutečného hráče",
+    "realRule": "Podle skutečného hráče: chat vychází jen z povahy a nikdy o skutečném člověku nic netvrdí. Když ho sdílíš, odpovídáš za to ty.",
+    "arch": "Typ člověka",
+    "archNone": "Podle jména (náhodně)",
+    "traits": "Vlastnosti",
+    "traitAny": "Jakékoli",
+    "pos": "Pozice",
+    "gun": "Zbraň",
+    "left": "Zbývá bodů: {{count}}",
+    "over": "Přes rozpočet: {{count}} b.",
+    "add": "Přidat do přátel",
+    "adding": "Ukládání…",
+    "cancel": "Zrušit",
+    "added": "Přidáno do přátel: {{name}}."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Míření",
+    "reflexes": "Reflexy",
+    "nerve": "Nervy",
+    "teamwork": "Týmová hra",
+    "utility": "Utility",
+    "aggression": "Agresivita"
+  },
+  "career": {
+    "recruitTitle": "Botí kamarádi na tryoutech",
+    "recruitNote": "Na tryout můžou přijít i tvoji kamarádi. Znáš je, takže jejich čísla vidíš.",
+    "recruit": "Vzít na tryout",
+    "recruiting": "Ukládání…",
+    "recruited": "Na tryoutu: {{name}}.",
+    "there": "V této Career",
+    "mark": "V přátelích",
+    "none": "Zatím žádní botí kamarádi. Vytvoř si je na stránce Lidé botů.",
+    "ringerTitle": "Záskok",
+    "ringerNote": "Botí kamarád zaskočí jen na příští večer a pak jde domů.",
+    "ringerShort": "Chybí ti hráči do základu: díru zaplní záskok.",
+    "friend": "V přátelích",
+    "sitout": "Vynechá",
+    "pickFriend": "Vyber kamaráda",
+    "pickSitout": "Vyber, kdo vynechá",
+    "bring": "Vzít záskok",
+    "bringing": "Ukládání…",
+    "brought": "Příští večer zaskočí: {{name}}.",
+    "playing": "Tvůj záskok na příští večer: {{name}}.",
+    "satOut": "Tentokrát vynechá: {{name}}.",
+    "sendHome": "Poslat domů",
+    "sending": "Ukládání…",
+    "notNow": "Záskok se bere na příští scrim nebo zápas, ještě než začne."
+  },
+  "errors": {
+    "unreachable": "Nepodařilo se spojit s aplikací."
+  }
+}

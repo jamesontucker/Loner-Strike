@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Přijetí pozvánky",
     "madeAnInviteForA": "Vytvoření pozvánky pro moderátora",
     "typedInTheConsole": "Příkaz v konzoli: {{command}}",
+    "changedTheChatCommands": "Změna chatových příkazů",
     "changedTheModesInThe": "Změna režimů v hlasování o režimu",
     "changedA5v5Match": "Změna zápasu 5v5",
     "sent": "Odesláno: {{cmd}}",
@@ -50,7 +51,8 @@
     "mutedAPlayer": "Umlčení hráče",
     "setFor": "{{cvar}} nastaveno na {{value}} pro režim {{mode}}",
     "setTo": "{{cvar}} nastaveno na {{value}}",
-    "changedAModeSetting": "Změna nastavení režimu"
+    "changedAModeSetting": "Změna nastavení režimu",
+    "madeAChange": "Změna"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Ovládání Steam Decku",
+    "summary": "Nastav zadní tlačítka pro menu Loner-Strike, hlas a nákup.",
+    "where": "V herním režimu Steamu otevři Counter-Strike v knihovně, vyber ikonu ovladače a pak „Upravit rozložení“. Pokud tvoje rozložení ještě nemá klávesy klávesnice, začni od šablony Steamu „Klávesnice (WASD) a myš“. Pak nastav tato tlačítka a zbytek nech:",
+    "button": "Tlačítko",
+    "key": "Klávesa",
+    "does": "Co dělá",
+    "rows": {
+      "l4": {
+        "button": "L4 (vzadu, vlevo nahoře)",
+        "key": "F3",
+        "does": "Menu Loner-Strike: režimy, mapy, boti, zápas"
+      },
+      "r4": {
+        "button": "R4 (vzadu, vpravo nahoře)",
+        "key": "F4",
+        "does": "Rychlé menu"
+      },
+      "l5": {
+        "button": "L5 (vzadu, vlevo dole)",
+        "key": "K",
+        "does": "Podrž a mluv v hlasovém chatu"
+      },
+      "r5": {
+        "button": "R5 (vzadu, vpravo dole)",
+        "key": "B",
+        "does": "Nákupní menu"
+      },
+      "dpad": {
+        "button": "D-pad nahoru, vpravo, dolů, vlevo",
+        "key": "1 2 3 4",
+        "does": "Zbraně a první volby v menu"
+      },
+      "lpad": {
+        "button": "Levý trackpad jako kruhové menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Ostatní volby v menu (8 zpět, 9 další, 0 zavřít) a chat"
+      },
+      "view": {
+        "button": "Tlačítko Zobrazit (vlevo od displeje)",
+        "key": "Tab",
+        "does": "Skóre"
+      }
+    },
+    "chat": "Chat a /příkazy: stiskni Y pro chat, pak Steam + X pro klávesnici. Napiš text a na ní stiskni Enter.",
+    "rest": "Nákupní menu bere i kliknutí trackpadem. Víc v dokumentaci."
+  },
+  "keyboard": {
+    "title": "Otevřít klávesnici Steamu po klepnutí na textové pole",
+    "note": "Na dotykové obrazovce. Steam + X ji otevře kdykoli.",
+    "noteGameMode": "V herním režimu Steamu i po kliknutí trackpadem. Steam + X ji otevře kdykoli."
+  }
+}

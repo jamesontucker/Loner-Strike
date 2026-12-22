@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "Co můžeš botům říct",
-    "note": "V týmovém chatu funguje cokoli podobného, když je zapnuté „Boti ti odpovídají“. Začni jménem bota, ať se ptáš jen jeho. Každý bot se rozhodne podle své povahy: lurker může call ignorovat, bohatý ti tu AWP koupí a většinou někdo odpoví. Boti rozumí povelům česky i anglicky.",
+    "note": "V týmovém chatu funguje cokoli podobného, když je zapnuté „Boti ti odpovídají“. Začni jménem bota, ať se ptáš jen jeho. Když je vás víc, pojmenovaný bot poslouchá toho, kdo se ptal naposledy, a ostatní boti se rozdělí rovnoměrně. Každý bot se rozhodne podle své povahy: lurker může call ignorovat, bohatý ti tu AWP koupí a většinou někdo odpoví. Boti rozumí povelům česky i anglicky.",
     "group": {
       "moving": "Pohyb",
+      "time": "Na jak dlouho",
+      "teamwork": "Týmová hra",
       "buying": "Nákup",
       "grenades": "Granáty",
       "callouts": "Callouty",
       "bomb": "Bomba",
       "questions": "Otázky",
+      "games": "Hry",
       "fun": "Jen pro zábavu"
     },
     "lines": {
-      "moving": "jdem b, rush a, split a, všichni mid, b pomalu, fejk b, ustupte, hlídej flank, za mnou, pomsti mě, pojď sem, čekej tady, neřeš",
-      "buying": "eko, force, full buy, ať mi někdo koupí awp, hoď mi kalacha, dej mi bombu",
-      "grenades": "flashni mi, flash na long, smoke na mid, hoď na ně granát",
+      "moving": "za mnou, jdem b, rush a, rotate, b pomalu, fejk b, ustupte, hlídej flank, pojď sem, čekej tady, wait for my go, be quiet, spread out, you go first, get out of my way, neřeš",
+      "time": "drž b na 2 minuty, do plantu, do konce kola, dokud neřeknu stop",
+      "teamwork": "pomsti mě, boostni mě, kryj mě když plantím, nevykukuj počkej na mě, watch that door, nestřílejte, he's low, protect Nap, let me clutch",
+      "buying": "eko, forsujeme, kupujeme všechno, ať mi někdo koupí awp, hoď mi kalacha, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flashni mi, can you guys flash the bomb site, smoke na mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "dva long, awp mid, všichni jsou na b, bomba b, jeden short má málo",
-      "bomb": "plantni b, plantni tady, jdi defuzovat, kde je bomba",
+      "bomb": "plantni b, don't plant yet, dej mi bombu, guard the bomb, jdi defuzovat, kde je bomba",
       "questions": "prachy?, jakou zbraň?, hp?, kolik killů?, máš vestu?, kolik jich zbývá?, kde jsou?, kde jsi?, kdo má awp?, mají eco?",
-      "fun": "skákej, dřepuj, nasprejuj tu zeď"
+      "games": "strat roulette, red light green light, simon says jump, nůž na nůž, závod na b, na schovávanou, pistols only next round",
+      "fun": "copy me, udělej něco šílenýho, vláček, be my bodyguards, shoot at the sky, hoďte zbraně, disco, tancuj, roast me, nasprejuj tu zeď"
     }
   },
   "docs": {
@@ -234,7 +240,7 @@
     "heard": "Co zaslechl (jeho log)",
     "removeOnComputer": "Pro odebrání použij počítač, kde běží Loner-Strike.",
     "models": "Modely řeči a porozumění",
-    "limits": "Zatím jen angličtina. K botům se dostane jen hlas spoluhráčů.",
+    "limits": "K botům se dostane jen hlas spoluhráčů.",
     "installSize": "Nainstalovat ({{size}})",
     "installingPct": "Instalace… {{pct}} % z {{size}}",
     "installedShort": "Hlasové příkazy pro boty nainstalovány.",
@@ -270,6 +276,7 @@
     "notWorking": "Nefunguje: {{reason}}",
     "silentMac": "Z mikrofonu nejde žádný zvuk. Povol Loner-Strike v „Nastavení systému > Soukromí a zabezpečení > Mikrofon“ a pak tohle vypni a znovu zapni.",
     "silentWindows": "Z mikrofonu nejde žádný zvuk. Zkontroluj, že není ztlumený a že ho Windows aplikacím povolují („Nastavení > Ochrana osobních údajů > Mikrofon“).",
+    "noMic": "V tomto počítači není žádný mikrofon. Připoj ho (nebo headset) a pak tohle vypni a znovu zapni. Do té doby piš botům rozkazy do chatu.",
     "unsupported": "Hlasové příkazy z mikrofonu fungují v aplikacích pro Windows a Mac.",
     "noProgram": "Tahle kopie Loner-Strike neobsahuje hlasový program. Přeinstalace aplikace by to měla spravit.",
     "key": "Klávesa push-to-talk",
@@ -291,7 +298,8 @@
     "askFirst": "Zapnout hlasové příkazy pro boty? Když hostuješ hru ze stránky Hrát, Loner-Strike poslouchá tvůj mikrofon a na tomto počítači převádí, co říkáš, na text. Žádný zvuk se neukládá ani nikam neposílá a rozumí se jen tvému vlastnímu hlasu.",
     "askFirstPtt": "Push-to-talk přidá bind klávesy do tvého userconfig.cfg.",
     "askInstall": "Nejdřív potřebuje modely řeči ({{size}}), instalované jednou pro tento počítač a sdílené s hlasem tvých serverů.",
-    "turnOn": "Zapnout"
+    "turnOn": "Zapnout",
+    "languageAndModel": "Jazyk a model řeči"
   },
   "voiceChoice": {
     "language": "Jazyk, kterým mluvíš",
@@ -304,9 +312,11 @@
     "baseInfo": "Rychlý: krátkou hlášku na většině počítačů zachytí za výrazně méně než sekundu a stahuje se méně. Správná volba pro většinu hráčů.",
     "smallInfo": "Přesnější, hlavně s hlukem hry v pozadí a v jazycích, ve kterých se Base často plete, ale zhruba třikrát pomalejší a větší na stažení. Pro silné počítače.",
     "smallSlow": "Na tomhle počítači může Small každou hlášku zpracovávat i pár sekund. Base je rychlejší.",
-    "recommended": "Doporučeno pro toto PC",
+    "recommended": "Doporučeno pro tento počítač",
     "downloaded": "Staženo",
-    "notDownloaded": "Stáhne se po výběru"
+    "notDownloaded": "Stáhne se po výběru",
+    "baseShort": "Rychlý, správná volba pro většinu hráčů",
+    "smallShort": "Přesnější, zhruba třikrát pomalejší"
   },
   "files": {
     "parts_one": "{{count}} část",
@@ -407,6 +417,7 @@
     "stopRecPlain": "Zastavit nahrávání",
     "record": "Nahrát demo",
     "more2": "Další",
+    "controls": "Ovládání hry",
     "chooseMap": "Vyber mapu",
     "changeMapBtn": "Změnit mapu",
     "cancel": "Zrušit",
@@ -438,6 +449,8 @@
       "8": "Hudba z her, ve vysílání od roku 2003",
       "9": "Hity z let 2000",
       "10": "Nu metal, od Korn po Linkin Park",
+      "11": "Rap a R&B z let 2000 od pařížské hip-hopové stanice Generations",
+      "12": "Nostalgické R&B z 90. let a let 2000",
       "13": "Ambient a downtempo",
       "14": "Ambientní textury bez beatu",
       "15": "Instrumentální hip-hop a future soul",

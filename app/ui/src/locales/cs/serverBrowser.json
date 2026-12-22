@@ -40,7 +40,9 @@
     "peopleOfSlots_one": "{{count}} člověk z {{slots}} slotů",
     "peopleOfSlots_few": "{{count}} lidé z {{slots}} slotů",
     "peopleOfSlots_other": "{{count}} lidí z {{slots}} slotů",
-    "joiningBusy": "Připojování na server {{server}}…"
+    "joiningBusy": "Připojování na server {{server}}…",
+    "restartToJoin": "Counter-Strike je otevřený a nespustil ho Steam, takže nemůže přepnout server. Zavřít ho a spustit znovu na serveru {{server}}? Všechno neuložené ve hře se ztratí a každý ve hře, kterou hostuješ, se odpojí.",
+    "restartAndJoin": "Restartovat a připojit"
   },
   "filterBar": {
     "game": "Hra",
@@ -97,7 +99,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Na seznamu teď nejsou žádné servery. Hostuj nějaký na stránce Servery a na jeho kartě „Kdo se může připojit“ zapni „Na seznamu serverů Loner-Strike“.",
+    "noServersAreOnThe": "Na seznamu teď nejsou žádné servery. Vytvoř nějaký v „Hostovat › Nový server“ a na jeho kartě „Kdo se může připojit“ zapni „Na seznamu serverů Loner-Strike“.",
     "noFavoritesYetAddA": "Zatím žádné oblíbené. Přidej server podle adresy, nebo ho vyber na jiné kartě a stiskni „Přidat do oblíbených“.",
     "serversYouJoinFromHere": "Servery, na které se odsud připojíš, se ukážou tady.",
     "noGamesFoundOnYour": "Ve tvé síti nebyly nalezeny žádné hry. Zkontroluj, že hra na druhém počítači běží a že jste oba na stejné Wi-Fi, a pak klikni na Obnovit vše."

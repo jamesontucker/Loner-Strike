@@ -1,0 +1,193 @@
+{
+  "title": "Stahování",
+  "button": "Stahování",
+  "buttonLabel_one": "Stahování: běží {{count}}, {{pct}} %",
+  "buttonLabel_few": "Stahování: běží {{count}}, {{pct}} %",
+  "buttonLabel_other": "Stahování: běží {{count}}, {{pct}} %",
+  "buttonWaiting": "Stahování: čeká na další pokus",
+  "close": "Zavřít",
+  "pause": "Pozastavit",
+  "resume": "Pokračovat",
+  "pausing": "Pozastavování…",
+  "resuming": "Obnovování…",
+  "pauseAll": "Pozastavit vše",
+  "resumeAll": "Obnovit vše",
+  "cancel": "Zrušit stahování",
+  "cancelling": "Rušení…",
+  "cancelAsk": "{{name}}: zrušit stahování? Co je zatím stažené ({{got}} z {{size}}), se smaže a funkce se vypne. Když ji znovu zapneš, stáhne se od začátku.",
+  "pausedAt": "Pozastaveno na {{pct}} %",
+  "of": "{{pct}} % z {{size}}",
+  "starting": "Spouštění…",
+  "paused": "Pozastaveno",
+  "retrying": "Spojení spadlo. Zkouší se znovu…",
+  "lowSpace": "Pozastaveno: málo místa. Potřeba je {{need}} volného místa na {{place}}, volné je {{free}}. Uvolni trochu místa a pokračuje se samo.",
+  "lowSpaceShort": "Pozastaveno: málo místa",
+  "waitingRetry": "Čeká na další pokus: {{list}}",
+  "note": "Stahování běží samo, dokud je Loner-Strike otevřený, a příště pokračuje tam, kde skončilo.",
+  "manage": "Stahování a funkce",
+  "nothing": "Nic se nestahuje.",
+  "failed": "Stahování nejde změnit.",
+  "what": {
+    "ai": "AI konverzace",
+    "speech": "model řeči",
+    "orders": "model příkazů",
+    "live": "hlasový model živých hlášek"
+  },
+  "page": {
+    "title": "Stahování a funkce",
+    "note": "Všechno, co Loner-Strike stahuje pro tento počítač, na jednom místě. Sdílí to tvoje hra i tvoje servery tady.",
+    "machine": "Tento počítač: počet vláken {{cores}} · paměť {{ram}}",
+    "machineGpu": "Tento počítač: počet vláken {{cores}} · paměť {{ram}} · {{gpu}}",
+    "noCard": "žádná použitelná grafická karta",
+    "loadFailed": "Stahování nejde načíst. Zkus to za chvíli znovu.",
+    "runFull": "Spustit celou instalaci",
+    "autoOn": "Zapnout funkce, až se dokončí jejich stažení",
+    "autoOnNote": "Když je tohle vypnuté, stáhnou se a počkají, až je zapneš v „Hrát › Boti › AI a hlas“.",
+    "switchesIn": "Zapnout, vypnout a nastavit je můžeš v <bots>Hrát › Boti › AI a hlas</bots>.",
+    "downloaded": "Staženo",
+    "notDownloaded": "Nestaženo",
+    "downloading": "Stahování… {{pct}} %",
+    "unpacking": "Rozbalování…",
+    "download": "Stáhnout",
+    "downloadSize": "Stáhnout {{size}}",
+    "remove": "Odebrat",
+    "removing": "Odebírání…",
+    "starting": "Spouštění…",
+    "switching": "Přepínání…",
+    "saving": "Ukládání…",
+    "ai": "AI konverzace",
+    "aiNote": "Konverzace poháněná AI: boti odpovídají jako skuteční hráči a rozumí tomu, na co se jich ptáš.",
+    "aiRemoveAsk": "Odebrat {{name}} ({{size}}) z tohoto počítače? AI konverzace se vypne, dokud ji znovu nestáhneš.",
+    "speech": "Model řeči",
+    "speechNote": "Pro „Mluvit s boty“ a hlasové příkazy na tvých serverech tady.",
+    "speechRemoveAsk": "Odebrat model řeči? Hlasové příkazy se vypnou na všech serverech tady a „Mluvit s boty“ taky.",
+    "orders": "Model příkazů",
+    "ordersNote": "Přichází s AI konverzací nebo s modelem řeči: boti rozumí příkazům, ať jsou formulované jakkoli.",
+    "ordersRemoveAsk": "Odebrat model příkazů ({{size}})? Boti dál plní příkazy, které znají.",
+    "pack": "Balíček hlasů botů",
+    "packNote": "Hlasy botů. Stáhne se taky sám, když poprvé hostuješ hru.",
+    "packNotYet": "Zatím není k dispozici",
+    "live": "Hlasový model živých hlášek",
+    "liveNote": "Vytváří hlášky, které balíček hlasů nemá, vlastním hlasem bota. Běží jen, když se tady hostuje hra.",
+    "liveRemoveAsk": "Odebrat hlasový model ({{size}})? Živé hlášky se vypnou. Balíček hlasů zůstane.",
+    "kept": "Módy a mapy uchované pro přeinstalaci",
+    "keptNote": "Aby se při přeinstalaci nestahovaly znovu.",
+    "light": "Lehký",
+    "full": "Plný",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Doporučeno pro toto PC",
+    "ok": "Na tomto PC funguje",
+    "slow": "Na tomto PC pomalé"
+  },
+  "fitWhy": {
+    "card": "Nejlépe s grafickou kartou",
+    "apple": "Běží na grafice čipu",
+    "measured": "Podle měření na tomto počítači",
+    "memory": "Na Macu potřebuje 16 GB paměti",
+    "small-card": "Grafická karta je na to malá",
+    "no-card": "Potřebuje použitelnou grafickou kartu"
+  },
+  "linkGetMore": "AI funkce a další stahování: Stahování a funkce",
+  "linkBots": "Stahování, velikosti a odebrání: Nastavení › Stahování a funkce",
+  "specs": {
+    "needs": "Co potřebuje:",
+    "here": {
+      "rec": "Na tomto počítači běží dobře:",
+      "ok": "Na tomto počítači funguje:",
+      "slow": "Na tomto počítači je pomalé:",
+      "no": "Na tomto počítači nepoběží:"
+    },
+    "why": {
+      "measured": "příkaz tu trval {{ms}} ms.",
+      "card": "běží na grafické kartě ({{gpu}}).",
+      "cpu": "běží na procesoru (vláken: {{cores}}).",
+      "few-threads": "vláken: {{cores}}, takže o něco pomaleji.",
+      "apple": "čip Apple s 16 GB to zvládá rychle.",
+      "not-measured": "vybere se, až tu poběží ten malý a ukáže, že je dost rychlý.",
+      "fits": "vláken: {{cores}}, paměť: {{ram}}.",
+      "full-fits": "zvládne i „Plný“, který mluví líp.",
+      "below-min": "vláken: {{cores}}, paměť: {{ram}}, to je pod tím, co potřebuje.",
+      "near-min": "vláken: {{cores}}, paměť: {{ram}}: stačí, jen trochu pod doporučením.",
+      "any": "nic neběží, hlášky jsou připravené předem.",
+      "no-avx2": "procesor nemá AVX2 (Intel před rokem 2013, AMD před rokem 2015).",
+      "live": {
+        "measured": "hláška vytvořená tady přišla včas.",
+        "apple": "čip Apple s 16 GB vytvoří hlášku asi za půl sekundy.",
+        "memory": "Mac na to potřebuje 16 GB paměti.",
+        "card": "{{gpu}} na to má místo.",
+        "small-card": "{{gpu}} na to má málo vlastní paměti; na procesoru trvá hláška asi 5 s.",
+        "no-card": "není tu použitelná grafická karta; na procesoru trvá hláška asi 5 s.",
+        "measuredSlow": "hláška tady trvala přes 3 s, takže boti říkají hlášky z balíčku a zbytek píšou."
+      }
+    },
+    "more": "Minimum, doporučení a pomalejší počítače",
+    "min": "Minimum:",
+    "rec": "Doporučeno:",
+    "weaker": "Na pomalejším počítači:",
+    "measured": "Naměřeno na:",
+    "estimated": "(odhadnuto z měření)",
+    "feature": {
+      "orders_small": {
+        "name": "Porozumění příkazům (malý model)",
+        "short": "Funguje na většině PC. Grafická karta ho zrychlí, ale není potřeba.",
+        "min": "Procesor s AVX2 (Intel od roku 2013, AMD od roku 2015), 2 volná vlákna a 4 GB paměti; 0,4 GB na disku. Grafická karta není potřeba.",
+        "rec": "4 vlákna a 8 GB, nebo jakákoli grafická karta s 1 GB volné paměti: příkazům rozumí za výrazně méně než půl sekundy.",
+        "weaker": "Příkaz, kterému neporozumí do 1,5 s, jde do vestavěného porovnávače frází hry, takže jednoduché příkazy jako „hold B“ nebo „rush A“ pořád fungují. Bez AVX2 čte všechny příkazy porovnávač frází."
+      },
+      "orders_big": {
+        "name": "Porozumění příkazům (velký model)",
+        "short": "Rozumí víc. Nejlépe s grafickou kartou s 2 GB volné paměti nebo s čipem Apple s 16 GB.",
+        "minDisk": "Procesor s AVX2, 4 vlákna a 8 GB paměti; {{disk}} na disku.",
+        "rec": "Grafická karta s 2 GB volné paměti (asi 40 ms na příkaz) nebo čip Apple s 16 GB. Jen na procesoru to trvá 0,6 až 1,3 s.",
+        "weaker": "Vybere se jen tam, kde odpoví zhruba do sekundy; jinde se použije malý a příkaz, kterému se neporozumí do 1,5 s, jde do porovnávače frází."
+      },
+      "ai_light": {
+        "name": "AI konverzace (Lehký)",
+        "short": "Funguje na většině PC z posledních deseti let: 4 vlákna a 8 GB paměti.",
+        "min": "4 vlákna procesoru a 8 GB paměti (za běhu používá asi 1,2 až 1,6 GB); 0,55 GB na disku. Grafická karta není potřeba: běží na jakémkoli 64bitovém procesoru a vybere si pro něj nejrychlejší sestavení.",
+        "rec": "8 vláken: odpověď asi za 1 až 2,5 s. Na grafické kartě, která na to má místo (Vulkan: NVIDIA, AMD nebo Intel; asi 1 GB vedle živých hlášek a modelu příkazů), asi 0,2 s. Čip Apple odpoví asi za desetinu sekundy.",
+        "weaker": "Odpověď, která není včas hotová, se změní na napsanou hlášku, takže boti vždycky odpoví; na pomalejším počítači je napsaných hlášek víc."
+      },
+      "ai_full": {
+        "name": "AI konverzace (Plný)",
+        "short": "Potřebuje silný procesor (12 vláken a 16 GB paměti, doporučeno 16 vláken) nebo grafickou kartu s asi 2 GB volné paměti.",
+        "min": "6 jader / 12 vláken a 16 GB paměti (za běhu používá asi 2,7 GB); 1,3 GB na disku. Grafická karta není potřeba.",
+        "rec": "Grafická karta s asi 2 GB volné paměti vedle živých hlášek a modelu příkazů: odpověď asi za 0,25 s. Na procesoru 8 jader / 16 vláken a 16 GB nebo víc: asi 1,5 až 3 s. Čip Apple odpoví asi za 0,2 s.",
+        "weaker": "Pod 12 vlákny nebo 16 GB pořád funguje, ale odpovědi chodí pomaleji a víc z nich se mění na napsané hlášky: tam je lepší volba „Lehký“."
+      },
+      "voices_pack": {
+        "name": "Hlasy botů (balíček hlasů)",
+        "short": "Funguje na jakémkoli počítači: hlášky jsou připravené předem.",
+        "minDisk": "Jakýkoli počítač; {{disk}} na disku.",
+        "rec": "Jakýkoli počítač.",
+        "weaker": "Nic nemusí běžet: hlášky se přehrávají tak, jak jsou."
+      },
+      "voices_live": {
+        "name": "Živé hlasové hlášky",
+        "short": "Potřebuje grafickou kartu se 4 GB (doporučeno 6 GB) nebo čip Apple s 16 GB.",
+        "min": "Grafická karta se 4 GB vlastní paměti (NVIDIA, AMD nebo Intel, přes Vulkan) nebo čip Apple M s 16 GB; 2,3 GB na disku.",
+        "rec": "Grafická karta s 6 GB nebo víc: hláška asi za půl sekundy (0,7 s v zápase na RTX 2080 Ti). Čip Apple M s 16 GB nebo víc: asi 0,5 s.",
+        "weaker": "Na procesoru trvá hláška asi 5 s, na živé hlášky moc pomalé: boti řeknou, co má balíček hlasů, a zbytek napíšou. Pokud hláška tady trvá přes 3 s, živé hlášky se samy zase vypnou."
+      },
+      "speech_base": {
+        "name": "Mluvit s boty (Base)",
+        "short": "Funguje na většině PC: procesor od roku 2015 (s AVX2).",
+        "min": "Procesor s AVX2 (Intel od roku 2013, AMD od roku 2015) a 4 vlákna; 0,15 GB na disku. Grafická karta není potřeba.",
+        "rec": "8 vláken nebo víc: krátkou hlášku zachytí asi za 0,25 až 0,4 s. S grafickou kartou (Vulkan: NVIDIA, AMD nebo Intel) asi za desetinu sekundy.",
+        "weaker": "S méně vlákny trvá déle, než se řečené objeví (asi 0,7 s na 2). Bez AVX2 nepoběží: příkazy místo toho piš."
+      },
+      "speech_small": {
+        "name": "Mluvit s boty (Small)",
+        "short": "Správně zachytí víc slov. Potřebuje 16 vláken (doporučeno 24) nebo grafickou kartu.",
+        "min": "16 vláken procesoru s AVX2; 0,2 GB na disku.",
+        "rec": "Grafická karta (Vulkan: NVIDIA, AMD nebo Intel): krátká hláška asi za 0,1 s (0,3 s v zápase, včetně konce hlášky). Na procesoru 24 vláken nebo víc: asi 0,7 s.",
+        "weaker": "Pod 16 vlákny trvá zachycení hlášky asi 2 s: tam je lepší volba Base."
+      }
+    }
+  }
+}

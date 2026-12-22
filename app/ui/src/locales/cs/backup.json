@@ -5,8 +5,19 @@
     "bans": "Zabanovaní hráči a IP a umlčení",
     "rotation": "Cyklus map, rotace každého režimu a oblíbené mapy",
     "plugins": "Vlastní pluginy přidané na stránce Módy",
+    "creations": "Zbraně, třídy, tvorové a vlny ze studií i s modely a zvuky, které používají, grafy a nastavení režimů ze Studia herních režimů, zdrojáky ze Studia pluginů a skiny ze Studia skinů",
     "content": "Přidané mapy, modely a zvuky, hudba na konci kola, skiny a stažení z GameBanana. U tvé hry se ručně nakopírované mapy rozliší od map Valve jen tehdy, když tu nějaký server má soubory Valve na porovnání",
     "mods": "Nainstalované režimy a doplňky"
+  },
+  "toBuild": {
+    "title": "Režimy k novému sestavení",
+    "build": "Sestavit",
+    "building": "Sestavování…",
+    "built": "Sestaveno: {{name}}. Už se dá hrát.",
+    "done": "Sestaveno",
+    "failed": "Režim {{name}} má nejdřív problémy k opravě. Otevři ho ve Studiu herních režimů.",
+    "studio": "Otevřít ve Studiu herních režimů",
+    "community": "Otevřít Komunitu"
   },
   "prefsNote": "Kontrola aktualizací při spuštění aplikace, běh serverů po zavření aplikace a upozornění na připojení a pomocníky. Ne přístup z telefonu, vybraná hra ani složky: ty patří k tomuto počítači.",
   "passwordsNote": "Heslo konzole (RCON), heslo k serveru, heslo diváků HLTV, webhooky Discordu, token tunelu pro stav webu a hesla v souborech nastavení (rcon_password a sv_password v server.cfg, hesla adminů v users.ini). Zamknou se heslem, které tady vybereš, a při obnovení se na něj zeptáme.",

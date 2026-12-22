@@ -36,7 +36,7 @@
   "banNote": {
     "lift": "Admin nebo vlastník ho může zrušit v „Moderace > Bany“.",
     "liftYou": "Zrušit ho můžeš v „Moderace > Bany“.",
-    "timed": "Časový ban skončí i při restartu hry nebo serveru."
+    "timedKept": "Platí i po restartech a aktualizacích: Loner-Strike ho obnovuje, dokud je otevřený."
   },
   "banning": "Banování…",
   "bringing": "Přivádění…",
