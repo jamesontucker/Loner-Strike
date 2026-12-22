@@ -619,6 +619,10 @@ live move. Asked which credentials its "read-only scan of the live box over the 
 ## Live-box scan answer (VPS agent): the owner's own access from this Mac (the one its brief named for box access), the new flow's read-only SCAN_PY only (unit files,
 records, friends, HLTV cfg, systemctl is-active/is-enabled, sizes without following links); wrote/started/stopped/installed nothing. Self-flagged vs "never on the
 live box"; won't touch the box again until the move unless the coordinator says. Coordinator told.
+## winfix r65 bench, first results: GREEN 1.1.0 -> r65 -> Update all (2.0.0, 17 parts x2), ls31 D45BEF5A in both games, pack 2e downloaded ("179 MB"), F9 opens the
+overlay alive / dead / Spectator on a listen server (console-log path). RED: first-join "Half-Life" window still there = gm_pubserver's own welcome (task_welcome 2 s
+after join, titled with the hostname "Half-Life"; HTML draws white on the VM); r64's diagnosis was wrong (32f49dc39 harmless). Fix approved for r65b: skip the
+automatic welcome for a listen server's host (!is_dedicated_server() && id == 1) - winfix-120, with selftest; gates amxxpc + selftest + winfix in-game on r65b.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
