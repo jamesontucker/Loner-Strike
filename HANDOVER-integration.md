@@ -490,6 +490,10 @@ Merge after the answers + cargo counts.
 voiced (botvoice_say call 1), never typed twice. Plugins from d0982a27a: gm_botchat 1478/0 x2 (the 1473 was feat14's sma by mistake; branch adds 5 age
 checks), gm_botvoice 43/0, ages 35/0, amxxpc clean x5. cargo botvoice/persona/mcp_route_coverage 61/0/6 ign. WATCH: gm_botchat selftest "the answers to
 one order come close together" failed once in 3 (timing) -> if it shows in the gate, root cause.
+## gm_botchat selftest flake ROOT CAUSE (me): not timing - ans_gap() draws its spacing at random and the check took ONE draw with ans_gap(20) <= 10.0
+while the max is 10.8 s (4 x 1.1 + 16 x 0.4): simulated 5.0% of runs FAIL with nothing wrong. Players: a full side is <= 15 bots (max 8.8 s for the last
+answer; 7 answers <= 5.6 s) -> no app bug. Fix 06f6a2739 (test only): 200 draws against the function's real maxima (1: 0.6-1.1, 7: 5.61, 15: 8.81);
+simulated 0 of 20000 runs fail; amxxpc clean on the PC with the head's includes. The final pin's selftest gate runs it for real.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
