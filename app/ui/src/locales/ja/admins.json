@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "BANを読み込めませんでした。"
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": "期限付きのBANは、サーバーが再起動したときにも解除されます。",
+    "timedBanKept": "再起動やアップデートでも解除されません：Loner-Strikeが開いている間に再適用します。",
     "ban": "BAN",
     "banned": "BANしました",
     "banForMinutes_other": "「{{player}}」を{{count}}分間BANしますか？プレイ中ならキックされます。",
@@ -119,13 +119,19 @@
     "unban": "BAN解除",
     "unbanning": "BAN解除中…",
     "unban2": "「{{player}}」のBANを解除しますか？",
-    "nobodyIsBannedForGood": "無期限でBANされている人はいません。",
-    "bansForASetTime": "期限付きのBANは、期限が切れるかサーバーが再起動するまで続くため、ここには表示されません。早めに解除するには、ゲームかサーバーを再起動してください。",
+    "nobodyIsBanned": "BANされている人はいません。",
+    "timedBansListed": "期限付きのBANには残り時間が表示されます。再起動、アップデート、クラッシュでは解除されません：Loner-Strikeが開いている間に再適用します。",
+    "leftMinutes_other": "残り{{count}}分",
+    "leftHours_other": "残り{{count}}時間",
+    "leftDays_other": "残り{{count}}日",
+    "byName": " · 実行：{{name}}",
     "moderatorsBanForUpTo": "モデレーターは最大1週間までBANできます。無期限BANの解除は管理者かオーナーが行います。",
     "unbanned": "BANを解除しました"
   },
   "playerHistory": {
     "playerHistory": "プレイヤー履歴",
+    "bannedLeft": "BAN中 · {{left}}",
+    "unbanFirst": "ロールを与えるには、先にBANを解除してください。",
     "everyoneWhosJoinedNewestFirst": "参加したことのある全員（新しい順）。",
     "everyoneWhosJoinedNewestFirst2": "参加したことのある全員（新しい順）。ワンクリックでロールを与えたり、BANしたりできます。",
     "makeAnOwnerOwnersCan": "「{{name}}」をオーナーにしますか？オーナーはサーバーの設定を変更し、コンソールコマンドを実行できます。",

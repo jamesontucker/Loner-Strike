@@ -38,7 +38,9 @@
     "map": "マップ",
     "latency": "Ping",
     "peopleOfSlots_other": "{{slots}}枠中{{count}}人",
-    "joiningBusy": "「{{server}}」に参加中…"
+    "joiningBusy": "「{{server}}」に参加中…",
+    "restartToJoin": "Counter-StrikeはSteamから起動されていないため、サーバーを切り替えられません。閉じて{{server}}で起動し直しますか？ゲーム内の未保存の内容は失われ、自分がホストしているゲームの参加者は切断されます。",
+    "restartAndJoin": "再起動して参加"
   },
   "filterBar": {
     "game": "ゲーム",
@@ -91,7 +93,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "いまリストにはサーバーがありません。「サーバー」でホストし、その「参加できる人」タブで「Loner-Strikeのサーバーリストに掲載」をオンにしてください。",
+    "noServersAreOnThe": "いまリストにはサーバーがありません。「ホスト > 新しいサーバー」でサーバーを作り、その「参加できる人」タブで「Loner-Strikeのサーバーリストに掲載」をオンにしてください。",
     "noFavoritesYetAddA": "お気に入りはまだありません。アドレスでサーバーを追加するか、ほかのタブで選んで「お気に入りに追加」を押してください。",
     "serversYouJoinFromHere": "ここから参加したサーバーがここに表示されます。",
     "noGamesFoundOnYour": "ネットワーク上にゲームが見つかりません。もう一方のコンピューターでゲームが動いていて、同じWi-Fiにつながっているか確認してから、「すべて更新」をクリックしてください。"

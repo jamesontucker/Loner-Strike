@@ -103,7 +103,7 @@
   "systemCantShow3d": "このシステムでは3Dを表示できないため、モデルを表示できません。",
   "textureGameDraws": "ゲームでの描画どおりのテクスチャ",
   "adding": "追加中…",
-  "textureFileWadModel": "このコンピューターのテクスチャファイル（.wad）またはモデル（.mdl）。先にチェックしてからゲームにコピーします。ゲームのモデルを置き換える場合は元のものを保管し、「もっと探す」で新しいものを削除すると元に戻ります。",
+  "textureFileWadModel": "このコンピューターのテクスチャファイル（.wad）またはモデル（.mdl）。先にチェックしてからゲームにコピーします。ゲームのモデルを置き換える場合は元のものを保管し、「マップなどを入手」で新しいものを削除すると元に戻ります。",
   "all": "すべて",
   "playerModels": "プレイヤーモデル",
   "weaponsHand": "手に持った武器",
@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "全テクスチャファイルで「{{query}}」に一致するテクスチャ{{count}}個",
   "textureCountMatchingMaps_other": "マップ内で「{{query}}」に一致するテクスチャ{{count}}個",
   "mapsScopeSuffix": " · マップに内蔵されたテクスチャ",
-  "andMore": "他{{count}}個"
+  "andMore": "他{{count}}個",
+  "no3d": "このコンピューターではここに3Dを表示できません。",
+  "view3dStopped": "このコンピューターでは3Dビューが何度も止まります。作業内容は無事です。",
+  "tryAgain": "再試行",
+  "resetView": "ビューをリセット"
 }

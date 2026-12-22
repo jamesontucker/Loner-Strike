@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "{{map}}をコピー中…"
+  },
+  "rotation": {
+    "notOnServer_other": "このローテーションのマップ{{count}}個がこのサーバーにありません。",
+    "yourGameHas": "自分のゲームには{{maps}}があります。",
+    "copyThem": "コピーする",
+    "notInYourGame_other": "自分のゲームにもないもの：",
+    "gameBananaPage": "GameBananaのページ",
+    "getMaps": "マップを入手",
+    "getMapsNote": "でこのサーバー用に探せます。",
+    "added": "このローテーション用に自分のゲームから追加したもの：",
+    "remove": "外す",
+    "removing": "外しています…",
+    "removed": "{{maps}}を外しました。"
+  },
+  "modeMaps": {
+    "notOnServer_other": "{{mode}}がプレイ中ですが、そのマップのうち{{count}}個がこのサーバーにありません。",
+    "notOnServerBefore_other": "{{mode}}のマップのうち{{count}}個がこのサーバーにありません。",
+    "copiedWhenSwitching": "切り替え時にサーバーへコピーされます。",
+    "copyAfter": "切り替わったら「モード」ページからコピーしてください。",
+    "rotation": "ローテーションは「ローテーション他」にあります ›"
   }
 }

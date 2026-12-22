@@ -16,7 +16,19 @@
     "restartAndJoin": "再起動して参加"
   },
   "stateTag": {
-    "cantReach": "接続不可"
+    "cantReach": "接続不可",
+    "notAnswering": "稼働中・応答なし",
+    "notAnsweringWhy": "プロセスは動いていますが、コンソールがしばらく応答していません。"
+  },
+  "serverUpdates": {
+    "waiting": "このサーバーにアップデートがあります（{{what}}）。",
+    "whatsInThem": "内容",
+    "hide": "新しいアップデートまで非表示",
+    "title": "「{{name}}」のアップデート",
+    "madeHere": "このコンピューターで作り、サーバーが別のマシンにあればそこへアップロードします。設定、管理者、マップはそのままです。",
+    "settingsOnHealth": "その設定は「状態」にあります。",
+    "openHealth": "「状態」を開く",
+    "close": "閉じる"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "アップデートは順番待ちです。いま別のサーバーに適用中です。",
@@ -99,7 +111,14 @@
     "settingUpALinuxServer": "Linuxサーバーのセットアップ",
     "stepByStepFromRenting": "マシンのレンタルから最初のゲームまで順を追って説明します",
     "settingUpALinuxServer2": "Linuxサーバーのセットアップ",
-    "joiningBusy": "参加中…"
+    "joiningBusy": "参加中…",
+    "noGameTitle": "ホスティングにはゲームが必要です",
+    "needsGame": "サーバーは自分のCounter-Strike 1.6かCondition Zeroから作ります：先にゲームを入手してください。",
+    "needsGameLong": "サーバーは自分のCounter-Strike 1.6かCondition Zeroから作り、そのゲームで参加します。そのため、先にこのコンピューターにゲームが必要ですが、どちらも見つかりませんでした。",
+    "needsSetup": "先にゲームにLoner-Strikeをセットアップしてください：サーバーはそこから作ります。",
+    "notSetUpTitle": "先にLoner-Strikeをセットアップ",
+    "notSetUpText": "{{game}}が見つかりましたが、まだLoner-Strikeがセットアップされていません。サーバーはLoner-Strike入りのゲーム（モード、プラグイン、マップ）から作るので、先にセットアップしてから、ここでサーバーを作ってください。",
+    "setItUp": "セットアップ"
   },
   "lockedFor": {
     "adminsOnly": "管理者のみ",
@@ -161,6 +180,10 @@
     "thisNeedsTheServerRunning": "サーバーが動いている必要がありますが、{{host}}が応答しません。",
     "thisNeedsTheServerRunning2": "サーバーが動いている必要があります。オーナーか管理者が起動します。",
     "thisNeedsTheServerRunning3": "サーバーが動いている必要があります。",
+    "stoppedModes": "ここか上の「開始モード」で起動時のモードを選んでから、サーバーを起動してください。起動中は、このページでその場でモードを切り替えられます。",
+    "stoppedSettings": "これらの設定は起動中のサーバーから読み込みます。起動すると表示・変更できます。",
+    "stoppedBots": "これらの設定は起動中のサーバーから読み込みます。起動すると表示・変更できます。起動時のボットは前回と同じです（新しいサーバーは9体）。",
+    "startsInMode": "起動時のモード",
     "connectingToTheServer": "サーバーに接続中…",
     "theServerIsntAnsweringYet": "サーバーはまだ応答していません。",
     "openTheConsole": "コンソールを開く",
@@ -171,7 +194,7 @@
     "getMaps": "マップを入手",
     "backToMaps": "マップに戻る",
     "rules": "ルール",
-    "funEffects": "お楽しみ＆エフェクト",
+    "funEffects": "エフェクト",
     "modsCopiedTo": "MODを「{{name}}」にコピーしました",
     "startingIn": "「{{name}}」を{{mode}}で起動中…",
     "itsOwnersLonerStrike": "オーナーのLoner-Strike",
@@ -234,7 +257,16 @@
     "unsavedChanges": "未保存の変更",
     "giveTheServerAName": "サーバーに名前を付けてください。",
     "visibilityChange": "{{visibility}}。公開範囲、パスワード、アドレスは<TabLink>参加できる人</TabLink>で変更できます。",
-    "visibilityPasswordChange": "{{visibility}}、参加パスワードあり。公開範囲、パスワード、アドレスは<TabLink>参加できる人</TabLink>で変更できます。"
+    "visibilityPasswordChange": "{{visibility}}、参加パスワードあり。公開範囲、パスワード、アドレスは<TabLink>参加できる人</TabLink>で変更できます。",
+    "otherFolders": "ゲームが読めるほかのフォルダー",
+    "otherFoldersInfo": "サーバーのマシン上で、ゲームが自分のフォルダー以外に読めるフォルダーを1行に1つ書きます：別の場所に置いたマップなどのコンテンツ（/mnt/mapsなど）。ゲームはそれらを変更できません。サーバーのフォルダーから別の場所へのリンクだけでは、もう足りません：ゲームは自分のフォルダーとここに書いたフォルダーの中に閉じ込められています。",
+    "foundLinked": "このサーバーのフォルダーから、次のフォルダーへリンクされています。ゲーム自体がリンクを作った場合もあります。",
+    "allowFolder": "許可",
+    "foundLinkedHow": "許可するのは、このサーバー用に自分で作ったフォルダー（別のディスクに置いたマップなど）だけにしてください。許可したものは上のリストに入ります。保存すると使えます。",
+    "notThese": "許可しない",
+    "blockedLinks": "ゲームはサーバーのフォルダー内の次のリンクをもうたどれません：ホームフォルダー、システムフォルダー、ほかのサーバーのフォルダーを指していて、そこには入れないよう囲われています。リンク先のマップやモデルは開けません。",
+    "blockedLinksHow": "リンク先のものを、サーバーのフォルダーか、ホームフォルダーの外にある自分のフォルダー（/mnt/mapsなど）へコピーか移動し、そのフォルダーを上で許可してください。",
+    "gotIt": "OK"
   },
   "joinSettings": {
     "savedButIsntOnThe": "保存しましたが、「{{server}}」はまだサーバーリストに載っていません：{{error}}",
@@ -385,7 +417,7 @@
     "closeWithoutMakingIt": "作らずに閉じる",
     "couldntCheckTheServer": "サーバーを確認できませんでした。",
     "connectingTo": "{{host}}に接続中…",
-    "sameModesSettingsAdminsAnd": "自分のゲームと同じモード、設定、管理者、マップ",
+    "sameModesSettingsAdminsAnd": "自分のゲームと同じモード、設定、管理者、プラグイン、マップ",
     "copyThisServersSetup": "このサーバーの構成をコピー",
     "theBasicsClassicDeathmatchKnife": "基本セット：クラシック、デスマッチ、ナイフ、サーフなどの組み込みモード",
     "settingUpOnItTakes": "{{host}}でセットアップ中です。5～15分かかります。完了するまでLoner-Strikeを開いたままにしてください。",
@@ -448,7 +480,8 @@
     "myGame": "自分のゲーム",
     "startFresh": "新規",
     "portUsedBy": "{{port}}（「{{server}}」）",
-    "portUsedByHltv": "{{port}}（「{{server}}」のHLTV）"
+    "portUsedByHltv": "{{port}}（「{{server}}」のHLTV）",
+    "makingTheServer": "サーバーを作成中…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "サーバーを追加せずに閉じますか？",
@@ -477,9 +510,9 @@
     "useAJoinPasswordFor": "プライベートなゲームには参加パスワードを使い、入れたくない人が出たら変更してください。",
     "onlyInstallModsMapsAnd": "MOD、マップ、プラグインは信頼できる場所からだけインストールしてください。プラグインは自分のコンピューターやマシン上で動きます。",
     "letTheRightPeopleIn": "適切な人を入れる",
-    "thisNetworkOnlyYourWi": "このネットワーク：自分のWi-FiかLANのみ。アドレスを知っている人：アドレスを送ったフレンド。Steamに掲載：誰でも。サーバーのアドレスが公開されます（自分のPC上のサーバーなら自宅のアドレスです）。",
+    "thisNetworkOnlyYourWi": "このネットワーク：自分のWi-FiかLANのみ。アドレスを知っている人：アドレスを送ったフレンド。Steamに掲載：誰でも。サーバーのアドレスが公開されます（自分のコンピューター上のサーバーなら自宅のアドレスです）。",
     "friendsOutsideYourNetworkNeed": "ネットワーク外のフレンドには接続手段が必要です。ルーターでサーバーのUDPポートを転送するか、全員で仮想LAN（ZeroTier、Radmin VPN、Tailscale）を使ってください。サーバーの「参加できる人」タブを参照してください。",
-    "onWindowsAllowLonerStrike": "Windowsでは、確認が出たらLoner-Strikeとサーバーにファイアウォールの通過を許可してください。許可しないと接続できません。キャンセルを押してしまった場合：「Windows セキュリティ > ファイアウォールによるアプリケーションの許可 > hlds.exe」で「プライベート」と「パブリック」にチェックを入れます。",
+    "onWindowsAllowLonerStrike": "Windowsでは、確認が出たらLoner-Strikeとサーバーにファイアウォールの通過を許可してください。許可しないと接続できません。キャンセルを押してしまった場合：「Windows セキュリティ > ファイアウォールによるアプリケーションの許可 > Loner-Strike game server」で「プライベート」と「パブリック」にチェックを入れます。",
     "shareTheWorkSharedControl": "作業を分担する（共同管理）",
     "inviteOnlyPeopleYouTrust": "招待は信頼できる人だけにし、最初はモデレーターにしてください。キック、ミュート、短期BAN、マップ変更でたいていの夜は足ります。",
     "makeSomeoneAnAdminWhen": "設定、モード、マップ、再起動を変更する必要がある人は管理者にしてください。参加できる人、パスワード、マシン、削除は自分だけの権限です。",
@@ -641,7 +674,7 @@
     "mods": "MOD",
     "skinsModels": "スキン＆モデル",
     "sounds": "サウンド",
-    "getMore": "もっと探す",
+    "getMore": "マップなどを入手",
     "communityContent": "コミュニティのコンテンツ",
     "server": "サーバー",
     "game": "ゲーム",
@@ -706,6 +739,10 @@
       "label": "ゲームをサンドボックス内で実行",
       "why": "ゲームのサービスが古いLoner-Strikeのものです。サーバーの次回起動時に更新されます。"
     },
+    "applimits": {
+      "label": "Loner-Strike自身の変更もサンドボックス内で",
+      "why": "このマシンでは、Loner-Strikeがサーバーのフォルダーで行うこと（アップロード、設定、編集）をゲームの制限付きで実行できないため、制限なしで実行しています。必要なのはsystemd 245以降（Ubuntu 20.04、Debian 11以降）と、Loner-Strikeがサインインするユーザーのパスワードなしsudoです。"
+    },
     "memory": {
       "why": "メモリがほぼ使い切られているため、マシンが遅くなったりサーバーが停止したりするおそれがあります。このマシンのボットやサーバーを減らすか、メモリの多いプランにしてください。"
     },
@@ -716,5 +753,111 @@
       "label": "ログを適切に管理",
       "why": "サーバーのログを削る仕組みがないため、ディスクがいっぱいになるまで増え続けます。Loner-Strikeが1日1回削ることができます。"
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "自分のゲームコピーを使うプレイヤーを許可<span>各プレイヤーに、ほかの誰とも重ならない専用のIDが付きます。次回の起動から有効</span>",
+    "allowPlayersWithTheirOwn2": "自分のゲームコピーを使うプレイヤーを許可",
+    "onFromTheNextStart": "次回の起動から、自分のゲームコピーを使うプレイヤーが参加できます",
+    "offFromTheNextStart": "次回の起動から、自分のゲームコピーを使うプレイヤーは参加できません",
+    "ownReunionSafe": "このサーバーは自分でセットアップしたReunionを読み込んでいて、そのreunion.cfgは安全です。自分のゲームコピーを使うプレイヤーも参加できます",
+    "ownReunionUnsafe": "このサーバーは自分でセットアップしたReunionを読み込んでいますが、そのreunion.cfgは安全ではありません：プレイヤーがほかの人のIDを使えてしまいます。Loner-Strikeはそのままにしておき、サーバーは起動します。安全にするには、reunion.cfgで次を設定してからサーバーを再起動してください：",
+    "ownReunionSalt": "（英数字32文字、0以外で始まる）",
+    "ownReunionUnknown": "このサーバーは自分でセットアップしたReunionを読み込んでいますが、そのreunion.cfgを確認できませんでした",
+    "claimWaiting": "自分のゲームが参加して、このサーバーの所有を登録するのを待っています（残り{{secs}}秒）",
+    "claimDone": "自分のゲームがこのサーバーの所有を登録しました：このコンピューターから参加するとオーナーになります",
+    "claimRefused": "サーバーがゲームの所有登録を拒否しました。もう一度「参加」を押してください",
+    "claimOtherId": "別のゲームコピーがすでにこのサーバーの所有を登録しています。このコピーで登録するには、「管理者」ページで以前のオーナーを外してから、もう一度「参加」を押してください",
+    "claimExpired": "ゲームが時間内にサーバーの所有を登録しませんでした。もう一度「参加」を押してください"
+  },
+  "sections": {
+    "overview": "概要",
+    "game": "ゲーム",
+    "players": "プレイヤー",
+    "library": "ライブラリ",
+    "advanced": "詳細設定",
+    "why": {
+      "overview": "動いているか、入れるか",
+      "game": "何をどう遊ぶか",
+      "players": "誰がいて、誰が運営し、何をしたか",
+      "library": "サーバーにあるもの、プレイヤーに送るもの",
+      "advanced": "一度設定すればほぼ変えないもの"
+    },
+    "attn": {
+      "reports_other": "未対応の通報{{count}}件",
+      "updates_other": "Loner-Strikeのアップデート{{count}}件"
+    },
+    "needsLook": "要確認"
+  },
+  "nextSteps": {
+    "title": "新しいサーバーの次のステップ",
+    "left_other": "残り{{count}}／{{total}}",
+    "doneWord": "完了",
+    "mode": "モードを選ぶ",
+    "modeNote": "「ゲーム > モード」か、「サーバーを起動」の横のモード。",
+    "maps": "マップローテーションを決める",
+    "mapsNote": "「ゲーム > ローテーション他」：遊ぶマップとその順番。",
+    "join": "参加できる人を決める",
+    "joinNote": "パスワードと、サーバーリストに載せるかどうか。",
+    "admin": "管理者を追加",
+    "adminNote": "「プレイヤー > 管理者」：コマンドを使える人。まずは自分から。"
+  },
+  "sendBack": {
+    "what": "このサーバーのアップデートがマシンに適用できず、以前のバージョンもまだ戻せていません。Loner-Strikeが数分ごとに自動で再試行しています。中途半端に更新された状態で動かないよう、戻るまでサーバーは停止したままです。",
+    "putBack": "このサーバーを最後に正常だったバージョンに戻す",
+    "puttingBack": "戻し中…",
+    "reinstall": "このサーバーのファイルを再インストール",
+    "reinstalling": "再インストール中…",
+    "how": "「戻す」は、アップデート前のファイルをもう一度マシンに送ります。それが失敗し続ける場合（理由は上にあります）、「再インストール」はこのバージョンのLoner-Strikeにあるものをすべて送り直します：Valveのサーバーを確認してから、ボットの頭脳と全ファイルを送ります。設定、統計、BANはそのままです。どちらの後でも、アップデートは改めて提示されます。",
+    "putBackDone": "最後に正常だったバージョンに戻しました。",
+    "reinstallGoing": "ファイルを再インストール中です。終わったらサーバーを起動してください。",
+    "short": "アップデートがマシンに適用できず、最後に正常だったバージョンもまだ戻っていないため、停止したままです。サーバーを開いて元に戻してください。"
+  },
+  "status": {
+    "headUp": "{{map}}で稼働中 · {{who}}／{{max}}",
+    "headConnecting": "稼働中・接続中…",
+    "headQuiet": "稼働中ですが応答がありません",
+    "headStopped": "停止中",
+    "headCrashed": "クラッシュで停止",
+    "noteUp": "フレンドが今すぐ参加できます。",
+    "noteConnecting": "起動中です。数秒かかります。",
+    "noteQuiet": "プロセスは動いていますがコンソールが応答しないため、何をプレイ中か分かりません。再起動してください。繰り返す場合は次を参照：",
+    "noteCrashed": "ひとりでに停止しました。何が起きたか、何を試せばいいかは次にあります：",
+    "noteStopped": "起動してから、フレンドにアドレスを送ってください。",
+    "toHealth": "状態 ›",
+    "friendsJoin": "フレンドの参加先",
+    "reachMachine": "インターネットからマシンのアドレスで参加できます。",
+    "reachDirect": "インターネットから参加できます（ダイレクトがオン）。自分のWi-Fiでは：{{lan}}。",
+    "reachPlayit": "Loner-Strikeが開いている間、インターネットからplayit.gg経由で参加できます。自分のWi-Fiでは：{{lan}}。",
+    "reachLan": "「このネットワーク」に設定されています：自分のWi-FiかLANにいる人だけが参加できます。",
+    "reachLanOnly": "今のところ自分のWi-FiかLANでのみ使えます。",
+    "lanUnknown": "ネットワーク上のこのコンピューターのアドレスが分かりませんでした（ネットワークにつながっていないか、VPNや仮想アダプターだけ）。ネットワーク設定でIPv4アドレスを確認してください。フレンドはそのアドレスに:{{port}}を付けて参加します。",
+    "lanUnknownShort": "アドレス不明（ネットワーク設定を確認）",
+    "letThemIn": "ほかの場所のフレンドを入れる ›",
+    "copyInvite": "招待をコピー",
+    "copyAddress": "アドレスをコピー",
+    "copiedInvite": "招待をコピーしました。フレンドに貼り付けて送ってください。",
+    "copiedAddress": "アドレスをコピーしました",
+    "copyFailed": "コピーできませんでした",
+    "whoFinds": "見つけられる人",
+    "withPassword": " · パスワード：{{pw}}",
+    "noPassword": " · パスワードなし",
+    "listedNote": "ゲームの「Internet」タブで誰でも見つけられます。",
+    "unlistedNote": "知らない人には見つかりません。フレンドにはアドレスが必要です。",
+    "lanNote": "自分のネットワークにいる人にだけ表示されます。",
+    "lsListed": "Loner-Strikeのサーバーリストにも載っています。",
+    "change": "変更 ›"
+  },
+  "startsWith": {
+    "note": "「{{name}}」は停止中です：ここで設定した内容で起動します。"
+  },
+  "scope": {
+    "own": "「{{name}}」専用です。自分のゲームのものは{{where}}にあります。"
+  },
+  "firewall": {
+    "ask": "ほかのコンピューターから「{{name}}」に参加できるようにしますか？Windowsのファイアウォールは、許可されるまで新しいサーバーをブロックします。Loner-Strikeが「{{rule}}」という名前のルールを1つ追加できます：Windowsが確認を求めます（Windows PowerShellの管理者確認）。追加しない場合、Windowsが自分で確認を出すことがあり、そのときサーバーのプログラム名は「Loner-Strike game server」と表示されます。",
+    "allow": "許可して起動",
+    "waiting": "Windowsを待っています…",
+    "without": "許可せずに起動",
+    "failed": "Windowsがファイアウォールのルールを追加しませんでした。サーバーはそのまま起動します。"
   }
 }

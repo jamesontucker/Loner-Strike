@@ -112,6 +112,8 @@
   "moved": "移動しました",
   "nameOn": "「{{name}}」オン",
   "nameOff": "「{{name}}」オフ",
+  "turningOn": "「{{name}}」をオンにしています…",
+  "turningOff": "「{{name}}」をオフにしています…",
   "byAuthor": "作者：{{author}}",
   "nextMapNote": "サウンドの変更は次のマップから始まります。",
   "turning": {

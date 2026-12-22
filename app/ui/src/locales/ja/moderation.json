@@ -11,7 +11,7 @@
     "ban": "BAN",
     "isBanned": "「{{player}}」をBANしました",
     "banning": "「{{player}}」をBANしています…",
-    "aTimedBanAlsoEnds": "期限付きのBANは、サーバーが再起動したときにも解除されます。",
+    "timedBanKept": "再起動やアップデートをまたいでも続きます：Loner-Strikeが開いている間に元に戻します。",
     "banWeek": "「{{player}}」を1週間BANしますか？プレイ中ならキックされます。{{note}}",
     "banGood": "「{{player}}」を無期限でBANしますか？プレイ中ならキックされます。{{note}}"
   },

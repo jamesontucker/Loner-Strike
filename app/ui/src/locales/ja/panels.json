@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "検索（例：「spawn」「door」）",
   "follow": "追従",
   "following": "追従中",
+  "you": "自分（{{name}}）",
   "go": "{{classname}}へ移動",
   "gravityZones": "重力エリア",
   "greenAreasShelteredRed": "緑のエリアは遮蔽あり、赤は開けた場所。エリアを選ぶと16方向の開け具合を表示します（黄：しゃがみ、青：立ち）。",
+  "greenAreasShelteredRed_cvd": "{{Good}}のエリアは遮蔽あり、{{bad}}は開けた場所。エリアを選ぶと16方向の開け具合を表示します（黄：しゃがみ、青：立ち）。",
   "group": "グループ",
   "heatMap": "ヒートマップ",
   "height": "高さ",
@@ -53,7 +55,7 @@
   "now": "たった今",
   "keepCameraPlayerOrbit": "カメラをこのプレイヤーに固定（オービットビュー）",
   "killed": "{{killer}}が{{victim}}をキル",
-  "knowledgeBuiltDifferentNav": "マップ知識は別のnav用に作られています。ボットとマップをもう一度プレイすると再構築されます。",
+  "knowledgeBuiltDifferentNav": "マップ知識は別のnav用に作られています。ボット入りでマップを動かすたびに改めて算出されます。",
   "layers": "レイヤー",
   "leads": "起動先",
   "locksAll": "ロック（すべて）",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "ボットの学習内容を読み込み中…",
   "recentNotes": "最近のメモ",
   "redMarksKillsPink": "赤い印はキル、ピンクは落下です。スペースで再生/一時停止。",
+  "redMarksKillsPink_cvd": "{{Kill}}の×印はキル、立っていた場所から線が伸びる{{fall}}の×印は落下です。スペースで再生/一時停止。",
   "replay": "リプレイ",
   "rotatingButtons": "回転ボタン",
   "rotatingDoors": "回転ドア",
@@ -112,6 +115,7 @@
   "slipperyAreas": "滑るエリア",
   "solidWallsEntities": "固体の壁（エンティティ）",
   "spawnPointsTOrange": "スポーン地点（Tはオレンジ、CTは青）、ライト、アイテム、サウンドなどのマーカー。",
+  "spawnPointsTOrange_cvd": "スポーン地点（T：{{t}}、CT：{{ct}}）、ライト、アイテム、サウンドなどのマーカー。",
   "spawnsItems": "スポーンとアイテム",
   "speed": "速度",
   "spinningParts": "回転する部分",
@@ -179,6 +183,7 @@
   "corners": "角",
   "pickAreaAnglesBots": "エリアを選ぶと、ボットがそこから見張るアングルを表示します。明るいほど重要です。",
   "mapWalkableAreasBots": "ボットが移動に使う歩けるエリアのマップ。どこからもつながっていないエリア（孤立エリア）は赤、一方通行のリンクはオレンジで表示します。",
+  "mapWalkableAreasBots_cvd": "ボットが移動に使う歩けるエリアのマップ。どこからもつながっていないエリア（孤立エリア）は{{bad}}、一方通行のリンクは{{trap}}で表示します。",
   "yellowLineHeadingYellow": "黄色の線は向かっている先、黄色の柱は聞こえた物音です。",
   "world": "ワールド",
   "cutOffRest_other": "、孤立{{count}}個",
@@ -206,5 +211,7 @@
     "east": "東",
     "south": "南",
     "west": "西"
-  }
+  },
+  "playAll": "すべて再生",
+  "knowledgeHow": "ボットは、ボット入りでマップを動かすたびに（自分のゲーム、サーバー、マップシミュレーターのどこでも）navからマップ知識（射線、遮蔽、アングル）を算出します。数分かかり、進むごとに保存されます。"
 }
