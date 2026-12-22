@@ -39,7 +39,9 @@
     "latency": "Ping",
     "peopleOfSlots_one": "{{count}} άτομο από {{slots}} θέσεις",
     "peopleOfSlots_other": "{{count}} άτομα από {{slots}} θέσεις",
-    "joiningBusy": "Σύνδεση: {{server}}…"
+    "joiningBusy": "Σύνδεση: {{server}}…",
+    "restartToJoin": "Το Counter-Strike είναι ανοιχτό, αλλά δεν ξεκίνησε από το Steam, οπότε δεν μπορεί να αλλάξει server. Να κλείσει και να ξεκινήσει ξανά στον server {{server}}; Ό,τι δεν έχει αποθηκευτεί στο παιχνίδι χάνεται, και όποιος είναι σε παιχνίδι που κάνεις host αποσυνδέεται.",
+    "restartAndJoin": "Επανεκκίνηση και είσοδος"
   },
   "filterBar": {
     "game": "Παιχνίδι",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Δεν υπάρχουν servers στη λίστα αυτή τη στιγμή. Κάνε host έναν στους «Servers» και ενεργοποίησε το «Στη λίστα servers του Loner-Strike» στην καρτέλα «Ποιος μπαίνει».",
+    "noServersAreOnThe": "Δεν υπάρχουν servers στη λίστα αυτή τη στιγμή. Φτιάξε έναν από «Hosting › Νέος server» και ενεργοποίησε το «Στη λίστα servers του Loner-Strike» στην καρτέλα «Ποιος μπαίνει».",
     "noFavoritesYetAddA": "Κανένα αγαπημένο ακόμα. Πρόσθεσε έναν server με τη διεύθυνσή του ή διάλεξε έναν σε άλλη καρτέλα και πάτα «Προσθήκη στα αγαπημένα».",
     "serversYouJoinFromHere": "Οι servers όπου μπαίνεις από εδώ εμφανίζονται εδώ.",
     "noGamesFoundOnYour": "Δεν βρέθηκαν παιχνίδια στο δίκτυό σου. Έλεγξε ότι το παιχνίδι τρέχει στον άλλο υπολογιστή και ότι είστε και οι δύο στο ίδιο Wi-Fi, και μετά πάτα «Ανανέωση όλων»."

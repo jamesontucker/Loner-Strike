@@ -11,7 +11,7 @@
     "ban": "Ban",
     "isBanned": "Έγινε ban: {{player}}",
     "banning": "Ban: {{player}}…",
-    "aTimedBanAlsoEnds": "Ένα ban με διάρκεια λήγει επίσης αν γίνει επανεκκίνηση του server.",
+    "timedBanKept": "Διατηρείται μετά από επανεκκινήσεις και ενημερώσεις: το Loner-Strike το επαναφέρει όσο είναι ανοιχτό.",
     "banWeek": "Ban για μία εβδομάδα: {{player}}; Αν παίζει, γίνεται kick. {{note}}",
     "banGood": "Μόνιμο ban: {{player}}; Αν παίζει, γίνεται kick. {{note}}"
   },

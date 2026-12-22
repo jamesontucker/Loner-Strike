@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Δεν ήταν δυνατή η φόρτωση των bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Ένα ban με διάρκεια λήγει επίσης αν γίνει επανεκκίνηση του server.",
+    "timedBanKept": " Ισχύει και μετά από επανεκκινήσεις και ενημερώσεις: το Loner-Strike το επαναφέρει όσο είναι ανοιχτό.",
     "ban": "Ban",
     "banned": "Έγινε ban",
     "banForMinutes_one": "Ban για {{count}} λεπτό: {{player}}; Αν παίζει, γίνεται kick.",
@@ -124,13 +124,22 @@
     "unban": "Unban",
     "unbanning": "Γίνεται unban…",
     "unban2": "Unban: {{player}};",
-    "nobodyIsBannedForGood": "Κανείς δεν έχει μόνιμο ban.",
-    "bansForASetTime": "Τα bans με διάρκεια ισχύουν μέχρι να λήξουν ή να γίνει επανεκκίνηση του server, οπότε δεν εμφανίζονται εδώ. Για να αρθεί ένα νωρίτερα, κάνε επανεκκίνηση του παιχνιδιού ή του server.",
+    "nobodyIsBanned": "Κανείς δεν έχει ban.",
+    "timedBansListed": "Τα bans για ορισμένο χρόνο δείχνουν τον χρόνο που απομένει. Μια επανεκκίνηση, μια ενημέρωση ή ένα crash δεν τα τερματίζει: το Loner-Strike τα επαναφέρει όσο είναι ανοιχτό.",
+    "leftMinutes_one": "απομένει {{count}} λεπ.",
+    "leftMinutes_other": "απομένουν {{count}} λεπ.",
+    "leftHours_one": "απομένει {{count}} ώρ.",
+    "leftHours_other": "απομένουν {{count}} ώρ.",
+    "leftDays_one": "απομένει {{count}} ημέρα",
+    "leftDays_other": "απομένουν {{count}} ημέρες",
+    "byName": " · από: {{name}}",
     "moderatorsBanForUpTo": " Οι Συντονιστές κάνουν ban έως μία εβδομάδα. Ένας Admin ή ο ιδιοκτήτης αίρει τα μόνιμα bans.",
     "unbanned": "Έγινε unban"
   },
   "playerHistory": {
     "playerHistory": "Ιστορικό παικτών",
+    "bannedLeft": "Με ban · {{left}}",
+    "unbanFirst": "Κάνε πρώτα unban για να δώσεις ρόλο.",
     "everyoneWhosJoinedNewestFirst": "Όλοι όσοι έχουν μπει, πρώτα οι πιο πρόσφατοι.",
     "everyoneWhosJoinedNewestFirst2": "Όλοι όσοι έχουν μπει, πρώτα οι πιο πρόσφατοι. Δώσε ρόλο ή κάνε ban με ένα κλικ.",
     "makeAnOwnerOwnersCan": "Να γίνει ιδιοκτήτης ο παίκτης {{name}}; Οι ιδιοκτήτες μπορούν να αλλάζουν ρυθμίσεις του server και να τρέχουν εντολές κονσόλας.",

@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Αντιγραφή του map {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} map αυτής της εναλλαγής δεν υπάρχει σε αυτόν τον server.",
+    "notOnServer_other": "{{count}} maps αυτής της εναλλαγής δεν υπάρχουν σε αυτόν τον server.",
+    "yourGameHas": "Το παιχνίδι σου έχει: {{maps}}.",
+    "copyThem": "Αντιγραφή",
+    "notInYourGame_one": "Δεν υπάρχει ούτε στο παιχνίδι σου:",
+    "notInYourGame_other": "Δεν υπάρχουν ούτε στο παιχνίδι σου:",
+    "gameBananaPage": "Σελίδα GameBanana",
+    "getMaps": "Λήψη maps",
+    "getMapsNote": "τα βρίσκει για αυτόν τον server.",
+    "added": "Προστέθηκαν από το παιχνίδι σου για αυτή την εναλλαγή:",
+    "remove": "Αφαίρεση",
+    "removing": "Γίνεται αφαίρεση…",
+    "removed": "Αφαιρέθηκαν: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Παίζει το mode {{mode}}, και {{count}} από τα maps του δεν υπάρχει σε αυτόν τον server.",
+    "notOnServer_other": "Παίζει το mode {{mode}}, και {{count}} από τα maps του δεν υπάρχουν σε αυτόν τον server.",
+    "notOnServerBefore_one": "{{count}} από τα maps του mode {{mode}} δεν υπάρχει σε αυτόν τον server.",
+    "notOnServerBefore_other": "{{count}} από τα maps του mode {{mode}} δεν υπάρχουν σε αυτόν τον server.",
+    "copiedWhenSwitching": "Αντιγράφονται στον server κατά την αλλαγή.",
+    "copyAfter": "Αντίγραψέ τα από τη σελίδα «Modes» μόλις γίνει η αλλαγή.",
+    "rotation": "Η εναλλαγή του είναι στη σελίδα «Εναλλαγή και extra» ›"
   }
 }

@@ -116,6 +116,8 @@
   "moved": "Μετακινήθηκε",
   "nameOn": "{{name}}: ενεργό",
   "nameOff": "{{name}}: ανενεργό",
+  "turningOn": "Γίνεται ενεργοποίηση: {{name}}…",
+  "turningOff": "Γίνεται απενεργοποίηση: {{name}}…",
   "byAuthor": "από {{author}}",
   "nextMapNote": "Οι αλλαγές ήχων ξεκινούν από το επόμενο map.",
   "turning": {
