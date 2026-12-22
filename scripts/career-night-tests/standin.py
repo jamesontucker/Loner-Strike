@@ -268,9 +268,21 @@ class Client:
         # a text message in what came (TextMsg / SayText carry their text as plain bytes, ended by a 0): each
         # printable run with one of the words, once (a reliable message sent again isn't heard twice)
         now = time.time()
-        # (a player's chat line, SayText "#Cstrike_Chat_CT" with the name and the words as their own strings, is
-        # shown as the game shows it: "(name) words"; a bot caller's team chat answers come this way)
-        chats = [b'(' + n + b') ' + w.strip(b'\r\n') for n, w in re.findall(rb'#Cstrike_Chat_\w*\x00([^\x00]*)\x00([^\x00]*)\x00', body) if n and w]
+        # (who's in which slot: svc_updateuserinfo 13, byte slot, long userid, the userinfo string with \\name\\)
+        names = self.__dict__.setdefault('names', {})
+        for slot, info in re.findall(rb'\x0d([\x00-\x1f])[\s\S]{4}(\\[^\x00]*?\\name\\[^\x00]*)\x00', body):
+            kv = info.split(b'\\')[1:]
+            name = dict(zip(kv[0::2], kv[1::2])).get(b'name')
+            if name:
+                names[slot[0] + 1] = name
+        # (a player's chat line, SayText: the sender's entity index, "#Cstrike_Chat_CT", the name (empty: the game
+        # puts in the sender's) and the words as their own strings, is shown as the game shows it: "(name) words";
+        # a bot caller's team chat answers come this way)
+        chats = []
+        for idx, n, w in re.findall(rb'([\x01-\x20])#Cstrike_Chat_\w*\x00([^\x00]*)\x00([^\x00]*)\x00', body):
+            n = n or names.get(idx[0], b'')
+            if n and w:
+                chats.append(b'(' + n + b') ' + w.strip(b'\r\n'))
         # (a chat line's color codes, 1-4, are taken out first: "^4Heard:^1 ..." is one text)
         for run in chats + re.findall(rb'[\x20-\x7e]{4,}', re.sub(rb'[\x01-\x04]', b'', body)):
             t = re.sub(rb'[\x01-\x04]', b'', run).decode('latin-1').strip()
@@ -330,8 +342,9 @@ class Client:
                 return
         if self.spawncount is None:
             self.serverinfo(data)
-        elif getattr(self, "hear_words", None):
-            # (a busy round start's reliable messages come in pieces: a chat print in them is read whole)
+        if getattr(self, "hear_words", None):
+            # (a busy round start's reliable messages come in pieces: a chat print in them is read whole; the
+            # sign-on's pieces carry every player's userinfo, the names chat lines are shown with)
             self.hear(data)
 
     def serverinfo(self, data):
