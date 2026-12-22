@@ -43,7 +43,8 @@ the site has a code (`data-shot="C1"` in site/docs.html, a `SCREENSHOT` comment 
 
 | Slot | Stand-in file | Made from | Caption |
 |---|---|---|---|
-| K1 (as New career) | `career-new.webp` | names-new-takeover-1440.png | New career: take over a clan, or build your own |
+| K0 (first) | `career-team.webp` (1192 x 745) | The Team page's 3D stage, taken 2026-12-21 on the PC with the game's own player models (career-team.spec.ts's stage test, its example roster: Ascension's five), cropped to the stage and plates | Team: your five in 3D, and how they get along |
+| K1 (as New career, now last) | `career-new.webp` | names-new-takeover-1440.png | New career: take over a clan, or build your own |
 | K2 | `career-league.webp` | names-league-1440.png | The league table and the road through the season |
 | K3 | `career-scout.webp` | names-packer-five-1440.png | Scouting the other clan's five |
 | K4 (as Cups) | `career-cups.webp` | career-more-cup-offer-1440.png (sidebar cropped off) | A weekend cup: one day, eight clans, prize money |
@@ -56,6 +57,7 @@ change its line in `SETS.career` (name and caption) and the carousel's first `<i
 
 | Code | File | What to show |
 |---|---|---|
+| K0 | `career-team.webp` | Career › **Team › Roster**: the five on the 3D stage with the game's models loaded and lit, their plates and the relationship lines; crop to the stage and plates (16:10). The stand-in already is this page; retake it from the review build's own career. |
 | K1 | `career-home.webp` | Career › **Home**: this week's night card, the league table and the Locker room's latest lines. The Career menu open in the sidebar. (Can be the same picture as C1.) |
 | K2 | `career-league.webp` | **League › This season**: the division's table with your clan highlighted, a rival marked, and the regional cup's place on the calendar. |
 | K3 | `career-scout.webp` | Before a league night, **Get ready › Scout them** for the next opponent: what they ran on T and on CT, and the coach's line. |
