@@ -639,6 +639,9 @@ Dedicated Server") -> fixed 33bcde19d (r65b; English only, other languages lack 
 ("Called: b rush.", "we dont have that one"), F9 dead mid-round; Play it = the player's own listen game. Spectator not reachable in Play it (M menu has no Spectate) ->
 Watch night next, then the result page title, then uninstall (~2-2.5 h). REAL overlay findings: (1) Plan field's list (knows.plans) empty on a new clan; (2) "Plan: none
 called yet" doesn't update after the bot caller's call -> coordinator asked for an owner (careerroles / callers agent).
+## COORDINATOR (~21:00): both Career overlay bugs (empty plan list on a new clan; stale "Plan: none called yet") -> careerroles a21fca542ae40a616, branch careerfix-120,
+INTO r65b, gates cargo + plugin selftest + overlay Playwright both engines + a real night proof. HOLD r65b's installer for it unless it runs past ~2 h (then tell the
+coordinator). Its real night needs NIGHT-lock (my person nights hold it until COOPCOACH).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
