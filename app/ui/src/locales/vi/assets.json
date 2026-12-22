@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "{{count}} texture khớp “{{query}}” trong mọi file texture",
   "textureCountMatchingMaps_other": "{{count}} texture khớp “{{query}}” trong map",
   "mapsScopeSuffix": " · texture nằm bên trong map",
-  "andMore": "và {{count}} nữa"
+  "andMore": "và {{count}} nữa",
+  "no3d": "Máy tính này không vẽ được 3D ở đây.",
+  "view3dStopped": "Khung xem 3D cứ bị dừng trên máy tính này. Những gì bạn làm vẫn an toàn.",
+  "tryAgain": "Thử lại",
+  "resetView": "Đặt lại khung nhìn"
 }

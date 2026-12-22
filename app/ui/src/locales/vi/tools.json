@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · hướng {{degrees}}°",
   "getMap": "Tải map",
   "groups": {
-    "create": {
-      "label": "Sáng tạo",
-      "blurb": "Tự làm map, chế độ chơi, sinh vật và plugin."
+    "studios": {
+      "label": "Studio",
+      "blurb": "Tự làm map, chế độ chơi, vũ khí, class, sinh vật và plugin."
     },
-    "mapTools": {
-      "label": "Công cụ map",
-      "blurb": "Chuẩn bị map bất kỳ cho bot và người chơi: sửa phần thiếu, dạy bot, đặt tên các khu vực, làm radar."
+    "testFix": {
+      "label": "Test & sửa",
+      "blurb": "Cho bot chơi thử map hay chế độ, và sửa phần còn thiếu hoặc chỗ chúng bị kẹt."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Bổ sung cho map",
+      "blurb": "Đặt tên các khu vực của map, làm chiến thuật cho bot, làm radar, đi xem quanh map, và duyệt texture và model."
+    },
+    "watching": {
+      "label": "Xem",
+      "blurb": "Xem các trận bot đã ghi và demo của bạn."
+    },
+    "customize": {
       "label": "Cá nhân hóa",
       "blurb": "Biến game thành của bạn: tâm ngắm và phím, bot là ai, spray của bạn."
-    },
-    "watch": {
-      "label": "Xem & kiểm tra",
-      "blurb": "Xem quanh map, xem trận đấu của bot và demo, duyệt texture và model."
     },
     "share": {
       "label": "Chia sẻ",
@@ -66,6 +70,18 @@
       "label": "Studio chế độ chơi",
       "blurb": "Làm chế độ chơi từ node và dây nối, rồi chơi thử cùng bot và xem nó chạy."
     },
+    "weapons": {
+      "label": "Studio vũ khí",
+      "blurb": "Tạo vũ khí, vật phẩm và power-up, rồi thử chúng ở trường bắn 3D."
+    },
+    "skins": {
+      "label": "Studio skin",
+      "blurb": "Vẻ ngoài riêng cho vũ khí, model nhân vật và đôi tay: ảnh, màu và sticker, xem trực tiếp trong 3D."
+    },
+    "classes": {
+      "label": "Studio class",
+      "blurb": "Tạo kiểu người chơi của riêng bạn, như Scout hay Tank, cho mọi chế độ chơi."
+    },
     "creatures": {
       "label": "Studio sinh vật",
       "blurb": "Tạo sinh vật mà các chế độ tung ra: zombie, alien, súng máy và boss, cùng các đợt tấn công."
@@ -80,7 +96,7 @@
     },
     "health": {
       "label": "Mô phỏng map",
-      "blurb": "Bot chơi một trận trên map trong vài phút; báo cáo cho thấy chúng đánh nhau, rơi, kẹt ở đâu hay không bao giờ tới đâu."
+      "blurb": "Bot đánh trọn một trận ngoài tầm mắt bạn, và báo cáo cho thấy chúng đánh nhau, rơi, kẹt ở đâu hay không bao giờ tới đâu. Chơi thử là khi bạn tự chơi."
     },
     "navfix": {
       "label": "Sửa nav",
@@ -90,9 +106,13 @@
       "label": "Callout",
       "blurb": "Đặt tên các khu vực trên map, để bot báo được mình ở đâu và hiểu bạn nói chỗ nào."
     },
+    "tactics": {
+      "label": "Chiến thuật",
+      "blurb": "Làm chiến thuật cho một map: ai đi đâu, khi nào chờ, ném gì. Bot sẽ thực hiện."
+    },
     "radar": {
       "label": "Tạo radar",
-      "blurb": "Làm overview cho map: ảnh radar nhìn từ trên xuống mà người xem trong game và qua HLTV thấy, vẽ từ chính map."
+      "blurb": "Làm radar cho map (overview của nó): ảnh nhìn từ trên xuống mà người xem trong game và qua HLTV thấy, vẽ từ chính map."
     },
     "playercfg": {
       "label": "Tâm ngắm & config",
@@ -129,6 +149,10 @@
     "balance": {
       "label": "Cân bằng chế độ",
       "blurb": "Bot chơi một chế độ vài lần ở mỗi độ khó; xem phe nào thắng nhiều hơn và hơn bao nhiêu."
+    },
+    "botchat": {
+      "label": "Chat của bot",
+      "blurb": "Bot nói gì: duyệt từng câu, tắt câu và viết câu của riêng bạn, kèm ai nói và khi nào."
     }
   },
   "replaysComeMapSimulator": "Replay đến từ Mô phỏng map: bot chơi một map và bạn xem chúng đã đi đâu.",

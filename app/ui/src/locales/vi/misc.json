@@ -109,24 +109,30 @@
   },
   "botCommands": {
     "title": "Những gì bạn có thể bảo bot",
-    "note": "Cách nói gần giống các câu này đều được, trong chat đội, khi bật “Bot trả lời chat”. Bắt đầu bằng tên một bot để chỉ hỏi bot đó. Mỗi bot quyết định theo tính cách: lurker có thể lờ đi, bot nhiều tiền có thể mua cho bạn khẩu AWP, và thường sẽ có bot trả lời. Bot hiểu lệnh bằng tiếng Việt (có dấu hay không dấu đều được) và cả tiếng Anh.",
+    "note": "Cách nói gần giống các câu này đều được, trong chat đội, khi bật “Bot trả lời chat”. Bắt đầu bằng tên một bot để chỉ hỏi bot đó. Khi có nhiều người chơi, bot được gọi tên sẽ nghe người hỏi sau cùng, còn các bot khác được chia đều. Mỗi bot quyết định theo tính cách: lurker có thể lờ đi, bot nhiều tiền có thể mua cho bạn khẩu AWP, và thường sẽ có bot trả lời. Bot hiểu lệnh bằng tiếng Việt (có dấu hay không dấu đều được) và cả tiếng Anh.",
     "group": {
       "moving": "Di chuyển",
+      "time": "Trong bao lâu",
+      "teamwork": "Phối hợp",
       "buying": "Mua đồ",
       "grenades": "Lựu đạn",
       "callouts": "Callout",
       "bomb": "Bom",
       "questions": "Câu hỏi",
+      "games": "Trò chơi",
       "fun": "Cho vui"
     },
     "lines": {
-      "moving": "đi b, rush a, chia a, ae mid, đi b từ từ, fake b, lùi lại, canh sườn, theo tao, trade cho tao, lại đây, đợi ở đây, thôi khỏi",
-      "buying": "eco, force, full buy, ai mua cho tao con awp, quăng cho tao con ak, đưa bom cho tao",
-      "grenades": "flash cho tao, flash long, khói mid, ném lựu vào tụi nó",
+      "moving": "theo tao, đi b, rush a, rotate, đi b từ từ, giả b, lùi lại, canh sườn, lại đây, đợi ở đây, wait for my go, be quiet, spread out, you go first, get out of my way, thôi khỏi",
+      "time": "giữ b trong 2 phút, tới khi plant, tới hết round, tới khi tao bảo dừng",
+      "teamwork": "trade cho tao, kê tao, cover tao cài bom, don't peek wait for me, watch that door, đừng bắn vội, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, mua full, ai mua cho tao con awp, quăng cho tao con ak, mua giáp, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash cho tao, can you guys flash the bomb site, khói mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "2 đứa long, awp mid, tụi nó b hết, bom b, 1 đứa short yếu máu",
-      "bomb": "cài b, cài ở đây, đi gỡ bom, bom đâu",
+      "bomb": "cài b, don't plant yet, đưa bom cho tao, guard the bomb, đi gỡ bom, bom đâu",
       "questions": "còn bao nhiêu tiền?, cầm súng gì?, còn bao nhiêu máu?, giết được mấy đứa?, có giáp không?, còn mấy đứa?, tụi nó đâu?, mày đâu?, ai có awp?, tụi nó eco à?",
-      "fun": "nhảy, ngồi lên ngồi xuống, xịt sơn lên tường"
+      "games": "strat roulette, red light green light, simon says jump, đấu dao với tao, đua với tao tới b, trốn tìm, chỉ súng lục round sau",
+      "fun": "copy me, làm gì điên điên đi, conga, be my bodyguards, shoot at the sky, quăng súng xuống đất, disco, quẩy, roast me, xịt sơn lên tường"
     }
   },
   "docs": {
@@ -266,6 +272,7 @@
     "notWorking": "Không hoạt động: {{reason}}",
     "silentMac": "Micro không có âm thanh. Cho phép Loner-Strike trong “Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Micrô”, rồi tắt và bật lại mục này.",
     "silentWindows": "Micro không có âm thanh. Kiểm tra micro không bị tắt tiếng, và Windows cho phép app dùng nó (“Cài đặt > Quyền riêng tư > Micrô”).",
+    "noMic": "Không tìm thấy micro trên máy tính này. Cắm micro (hoặc tai nghe có mic), rồi tắt và bật lại mục này. Trong lúc chờ, hãy gõ lệnh cho bot.",
     "unsupported": "Lệnh giọng nói qua micro hoạt động trên app Windows và Mac.",
     "noProgram": "Bản Loner-Strike này không có chương trình giọng nói. Cài lại app sẽ sửa được.",
     "key": "Phím nhấn để nói",
@@ -287,7 +294,8 @@
     "askFirst": "Bật lệnh giọng nói cho bot? Khi bạn mở trận từ “Chơi”, Loner-Strike nghe micro của bạn và chuyển lời nói thành chữ trên máy tính này. Không âm thanh nào được lưu hay gửi đi đâu, và chỉ giọng của chính bạn được hiểu.",
     "askFirstPtt": "Nhấn để nói sẽ thêm một lệnh gán phím vào userconfig.cfg.",
     "askInstall": "Cần cài model nhận dạng giọng nói trước ({{size}}), một lần cho máy tính này và dùng chung với giọng nói trên các server của bạn.",
-    "turnOn": "Bật"
+    "turnOn": "Bật",
+    "languageAndModel": "Ngôn ngữ và model giọng nói"
   },
   "voiceChoice": {
     "language": "Ngôn ngữ bạn nói",
@@ -300,9 +308,11 @@
     "baseInfo": "Nhanh: nghe một câu ngắn trong chưa tới một giây trên hầu hết máy tính, và bản tải về nhỏ hơn. Lựa chọn hợp với đa số người chơi.",
     "smallInfo": "Chính xác hơn, nhất là khi có tiếng game ở nền và với những ngôn ngữ Base hay nghe sai, nhưng chậm hơn khoảng ba lần và bản tải về lớn hơn. Dành cho máy mạnh.",
     "smallSlow": "Trên máy tính này, Small có thể mất vài giây để nghe mỗi câu. Base nhanh hơn.",
-    "recommended": "Khuyên dùng cho PC này",
+    "recommended": "Khuyên dùng cho máy tính này",
     "downloaded": "Đã tải về",
-    "notDownloaded": "Tải về khi chọn"
+    "notDownloaded": "Tải về khi chọn",
+    "baseShort": "Nhanh, hợp với đa số người chơi",
+    "smallShort": "Chính xác hơn, chậm hơn khoảng ba lần"
   },
   "files": {
     "parts_other": "{{count}} phần",
@@ -397,6 +407,7 @@
     "stopRecPlain": "Dừng ghi",
     "record": "Ghi demo",
     "more2": "Khác",
+    "controls": "Điều khiển game",
     "chooseMap": "Chọn map",
     "changeMapBtn": "Đổi map",
     "cancel": "Hủy",
@@ -420,6 +431,8 @@
       "8": "Nhạc game, phát sóng từ năm 2003",
       "9": "Hit thập niên 2000",
       "10": "Nu metal, từ Korn đến Linkin Park",
+      "11": "Rap và R&B thập niên 2000, từ đài hip-hop Generations ở Paris",
+      "12": "R&B hoài niệm thập niên 90 và 2000",
       "13": "Ambient và downtempo",
       "14": "Ambient không nhịp",
       "15": "Hip-hop không lời và future soul",

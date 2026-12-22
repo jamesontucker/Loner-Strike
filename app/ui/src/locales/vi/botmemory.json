@@ -1,0 +1,135 @@
+{
+  "title": "Bot nhớ gì về bạn",
+  "note": "Bot nhớ những khoảnh khắc đã có cùng bạn trong “Chơi”, biệt danh chúng đặt cho bạn và cảm nhận của chúng về bạn, rồi thỉnh thoảng nhắc lại. Mọi thứ chỉ nằm trên máy tính này.",
+  "loading": "Đang tải những gì bot nhớ…",
+  "unreachable": "Không kết nối được với Loner-Strike. Thử lại sau giây lát.",
+  "saving": "Đang lưu…",
+  "clearing": "Đang xóa…",
+  "noGame": "Thiết lập game của bạn trước: trí nhớ của bot nằm trong đó.",
+  "switch": {
+    "title": "Bot nhớ bạn",
+    "note": "Bật: bot nhớ các pha clutch, trade, kill bằng dao, teamkill, lời thô lỗ và lời hứa, rồi thỉnh thoảng nhắc lại. Tắt: không nhớ hay nhắc gì mới, còn những gì đã lưu vẫn giữ đến khi bạn xóa. Mặc định bật.",
+    "turnedOn": "Bot lại nhớ bạn.",
+    "turnedOff": "Bot sẽ không nhớ gì mới và không nhắc lại gì nữa."
+  },
+  "botsTitle": "Bot đang nhớ bạn",
+  "botsNote_other": "{{count}} bot nhớ điều gì đó về bạn. Ký ức xấu phai nhanh hơn ký ức đẹp.",
+  "find": "Tìm bot",
+  "noMatch": "Không có bot nào tên “{{q}}” nhớ bạn.",
+  "empty": "Chưa bot nào nhớ gì về bạn.",
+  "emptyHow": "Chơi vài trận trong “Chơi”: bot nhớ pha clutch cùng nhau, một pha trade, kill bằng dao, teamkill, lời thô lỗ, lần bạn hứa drop súng cho chúng, và những ngày chơi cùng nhau.",
+  "nick": "gọi bạn là “{{nick}}”",
+  "nickInfo": "Biệt danh bot này thỉnh thoảng gọi bạn. Khi bạn bảo bot quên, biệt danh cũng đi cùng các ký ức khác.",
+  "noMoments": "Chưa có khoảnh khắc nào để kể, chỉ có thời gian chơi cùng nhau.",
+  "feeling": {
+    "loves": "{{bot}} rất quý bạn",
+    "likes": "{{bot}} quý bạn",
+    "neutral": "{{bot}} thấy bạn bình thường",
+    "dislikes": "{{bot}} không ưa bạn lắm",
+    "hates": "{{bot}} không chịu nổi bạn"
+  },
+  "numbers": {
+    "days_other": "{{count}} ngày bên nhau",
+    "noDays": "chưa trọn một ngày bên nhau",
+    "killedYou_other": "giết bạn {{count}} lần",
+    "youKilled_other": "bị bạn giết {{count}} lần",
+    "lastSeen": "lần cuối chơi cùng {{date}}"
+  },
+  "group": {
+    "clutch": "Clutch",
+    "trade": "Trade",
+    "promise": "Lời hứa",
+    "knife": "Kill bằng dao",
+    "tk": "Teamkill",
+    "rude": "Lời thô lỗ"
+  },
+  "moment": {
+    "clutch": "Bạn clutch 1v{{n}} với {{bot}} cùng phe trên map {{map}}",
+    "trade": "Bạn trade lại cái chết của {{bot}} trên map {{map}}",
+    "knife": "{{bot}} chém chết bạn bằng dao trên map {{map}}",
+    "knifed": "Bạn chém chết {{bot}} bằng dao trên map {{map}}",
+    "tk": "Bạn teamkill {{bot}} trên map {{map}}",
+    "rude": "Bạn thô lỗ với {{bot}} trên map {{map}}",
+    "kept": "Bạn hứa drop súng cho {{bot}} trên map {{map}} và đã giữ lời",
+    "broke": "Bạn hứa drop súng cho {{bot}} trên map {{map}} mà chẳng bao giờ drop",
+    "when": "{{date}}",
+    "again": "nhiều lần",
+    "fadesGood_other": "phai sau {{count}} ngày",
+    "fadesBad_other": "ký ức xấu: phai sau {{count}} ngày"
+  },
+  "forget": {
+    "button": "Quên",
+    "title": "Bot này quên hẳn khoảnh khắc này.",
+    "busy": "Đang xóa…",
+    "ask": "{{bot}} sẽ quên hẳn điều này: “{{what}}”. Các ký ức khác của bot vẫn còn.",
+    "ok": "Quên đi",
+    "done": "{{bot}} đã quên chuyện đó."
+  },
+  "forgetMe": {
+    "button": "Quên tôi đi",
+    "busy": "Đang xóa…",
+    "note": "{{bot}} quên mọi thứ về bạn: các khoảnh khắc, biệt danh và cảm nhận về bạn.",
+    "ask": "{{bot}} sẽ quên hẳn mọi thứ về bạn: mọi khoảnh khắc, biệt danh, những ngày bên nhau và cảm nhận về bạn.",
+    "ok": "Quên tôi đi",
+    "done": "{{bot}} đã quên bạn."
+  },
+  "clearAll": {
+    "title": "Xóa tất cả",
+    "note": "Mọi bot trong game của bạn quên hẳn mọi thứ về bạn. Server của bạn có trí nhớ riêng: xóa ở tab “AI & giọng nói” của từng server.",
+    "button": "Xóa tất cả",
+    "ask": "Mọi bot trong game của bạn sẽ quên hẳn mọi thứ về bạn: khoảnh khắc, biệt danh, những ngày bên nhau và cảm nhận.",
+    "ok": "Xóa tất cả",
+    "done": "Mọi bot đã quên bạn."
+  },
+  "servers": {
+    "title": "Bot nhớ người chơi",
+    "note": "Bot trên server này nhớ người chơi theo Steam ID: những khoảnh khắc cùng nhau, một biệt danh và cảm nhận về họ, rồi thỉnh thoảng nhắc lại. Mặc định bật, cả trên server công khai.",
+    "switchLabel": "Bot nhớ người chơi trên {{name}}",
+    "changedLive": "Đã đổi trên {{name}}.",
+    "changedNext": "Đã lưu: {{name}} sẽ dùng từ lần khởi động tới.",
+    "clear": "Xóa",
+    "clearAsk": "Bot trên {{name}} sẽ quên hẳn mọi thứ về mọi người chơi ở đó.",
+    "clearOk": "Xóa",
+    "cleared": "Bot trên {{name}} đã quên tất cả mọi người.",
+    "switchTitle": "Bot nhớ người chơi của server này",
+    "clearTitle": "Xóa trí nhớ của server này",
+    "clearNote": "Bot trên server này quên hẳn mọi thứ về mọi người chơi ở đó."
+  },
+  "careerNote": "Career giữ trí nhớ riêng trong file lưu của từng Career (“Cài đặt Career > Trí nhớ phòng thay đồ”).",
+  "link": "Bot nhớ gì về bạn",
+  "linkNote": "Xem và xóa những gì bot nhớ về bạn (“Bot > Trí nhớ”), hoặc tắt hẳn.",
+  "friendsLink": "Bạn bot nhớ gì",
+  "privacy": {
+    "title": "Quyền riêng tư",
+    "memory": "Bot nhớ gì về bạn",
+    "memoryNote": "Ký ức của từng bot về bạn, từng cái một: quên một cái, bảo một bot quên bạn, hoặc xóa tất cả. Công tắc riêng của các server cũng nằm ở đó. Mọi thứ chỉ nằm trên máy tính này.",
+    "open": "Xem bot nhớ gì"
+  },
+  "tab": "Trí nhớ",
+  "serversLine": "Bot trên server của bạn cũng nhớ người chơi: chỉnh trong từng server (tab “AI & giọng nói”).",
+  "filters": "Hiện",
+  "filter": {
+    "all": "Tất cả",
+    "likes": "Quý bạn",
+    "dislikes": "Không ưa bạn",
+    "bad": "Có ký ức xấu"
+  },
+  "feelShort": {
+    "loves": "Rất quý bạn",
+    "likes": "Quý bạn",
+    "neutral": "Bình thường",
+    "dislikes": "Không ưa bạn lắm",
+    "hates": "Không chịu nổi bạn",
+    "none": "Mới quen"
+  },
+  "count_other": "{{count}} ký ức",
+  "countNone": "Chưa có khoảnh khắc nào",
+  "countBad_other": "{{count}} xấu",
+  "last": "lần cuối chơi {{date}}",
+  "showing": "Đang hiện {{shown}}/{{count}}",
+  "showMore_other": "Hiện thêm {{count}}",
+  "noFilterMatch": "Không bot nào khớp bộ lọc đó.",
+  "remembersYou_other": "Nhớ bạn: {{count}} ký ức",
+  "remembersYouNone": "Nhớ bạn",
+  "remembersHide": "Ẩn những gì {{bot}} nhớ"
+}

@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Cho vũ khí",
-      "help": "Cho một người chơi còn sống một vũ khí và đạn dự phòng. Không làm gì với người chơi đã chết, hoặc người đã có vũ khí đó (debugger đánh dấu trường hợp này). Có thể nối dây tên vũ khí vào (ví dụ từ bảng dữ liệu): ak47, deagle, knife...",
-      "more": "Cho vũ khí kèm đạn dự trữ. Người chơi đã có một món ở slot đó vẫn nhận thêm; muốn phát lại đồ từ đầu thì dùng “Tước vũ khí” trước.",
+      "help": "Cho một người chơi còn sống một vũ khí và đạn dự phòng: vũ khí gốc, hoặc vũ khí tùy chỉnh từ Studio vũ khí (lsw:tên). Không làm gì với người chơi đã chết, hoặc người đã có vũ khí gốc đó (trình gỡ lỗi đánh dấu cả hai trường hợp). Có thể nối dây tên vũ khí vào (ví dụ từ bảng dữ liệu): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Vũ khí gốc kèm “Đạn dự phòng” trong túi. Món đã có thì không được cho lại: game chỉ thêm một băng đạn vào đạn dự phòng nếu còn chỗ, như khi nhặt thêm một khẩu giống vậy. Vũ khí khác cùng slot vẫn được cho thêm, nên người chơi mang cả hai: dùng “Tước vũ khí” trước để phát lại đồ từ đầu. Bot không được cho vũ khí mà cài đặt bot của nó không cho phép. Vũ khí tùy chỉnh (lsw:tên, cần plugin của Studio vũ khí trên server) chiếm slot của nó: món đang ở đó bị vứt ra, và nó kèm băng đạn cùng đạn dự trữ riêng từ Studio vũ khí (không dùng “Đạn dự phòng”); món đã có thì được đổi lấy một khẩu mới.",
       "example": "Khi một người chơi spawn, “Cho vũ khí” chạy.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bot: Mục tiêu",
-      "help": "Giao cho bot việc cần làm tại một entity: phòng thủ hoặc chiếm nó, dùng nó (giữ USE), lục đồ nó, hoặc tới đó giữ vị trí, với độ ưu tiên (0-100), trong vài giây, trong một bán kính. Ảnh hưởng tính cách: 0 thì bot làm đúng y lệnh; 50 như bình thường; 100 thì tính cách và trình độ của từng bot quyết định (bot cẩn thận có thể từ chối việc mạo hiểm, bot chậm chạp bắt đầu muộn hơn).",
+      "help": "Giao cho bot việc cần làm tại một entity: phòng thủ hoặc chiếm nó, dùng nó (giữ USE), lục đồ nó, hoặc tới đó giữ vị trí, với độ ưu tiên (0-100), trong vài giây, trong một bán kính. Hoặc săn một người chơi: nối dây người chơi vào “Tại”, và bot đuổi theo họ đi đâu theo đó (người bị săn, nếu là bot, không tự săn mình). Ảnh hưởng tính cách: 0 thì bot làm đúng y lệnh; 50 như bình thường; 100 thì tính cách và trình độ của từng bot quyết định (bot cẩn thận có thể từ chối việc mạo hiểm, bot chậm chạp bắt đầu muộn hơn).",
       "example": "Khi một round bắt đầu, “Bot: Mục tiêu” chạy.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Mục tiêu",
-          "help": "Chọn một: Phòng thủ, Chiếm, Dùng, Lục đồ, Tới đó giữ vị trí, Săn mục tiêu (người chơi hoặc sinh vật, đi đâu theo đó).",
+          "help": "Chọn một: Phòng thủ, Chiếm, Dùng, Lục đồ, Tới đó giữ vị trí, Săn mục tiêu (một người chơi, đi đâu theo đó).",
           "choices": {
             "defend": "Phòng thủ",
             "capture": "Chiếm",
             "use": "Dùng",
             "loot": "Lục đồ",
             "go_hold": "Tới đó giữ vị trí",
-            "hunt": "Săn mục tiêu (người chơi hoặc sinh vật, đi đâu theo đó)"
+            "hunt": "Săn mục tiêu (một người chơi, đi đâu theo đó)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Mục tiêu",
-          "help": "Chọn một: Tất cả, Phòng thủ, Chiếm, Dùng, Lục đồ, Tới và giữ vị trí.",
+          "help": "Chọn một: Tất cả, Phòng thủ, Chiếm, Dùng, Lục đồ, Tới và giữ vị trí, Săn.",
           "choices": {
             "0": "Tất cả",
             "defend": "Phòng thủ",
             "capture": "Chiếm",
             "use": "Dùng",
             "loot": "Lục đồ",
-            "go_hold": "Tới và giữ vị trí"
+            "go_hold": "Tới và giữ vị trí",
+            "hunt": "Săn"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Bot: Mời mua",
-      "help": "Báo cho bot biết thứ ở đây có thể mua hoặc dùng với một giá (kỹ năng, bàn nâng cấp, hộp bí ẩn, bẫy, chỗ đặt súng máy); chúng sẽ lấy như người thật, khi đủ tiền và tình hình yên ổn. Ảnh hưởng tính cách: 0 thì bot làm đúng y lệnh; 50 như bình thường; 100 thì tính cách và trình độ của từng bot quyết định (bot cẩn thận có thể từ chối việc mạo hiểm, bot chậm chạp bắt đầu muộn hơn).",
+      "help": "Báo cho bot biết thứ ở đây có thể mua hoặc dùng với một giá (kỹ năng, bàn nâng cấp, hộp bí ẩn, bẫy, chỗ đặt súng máy); bot sẽ lấy như người thật, khi đủ tiền và tình hình yên ổn. Hoặc thứ cần nhấn E, hoặc đồ nhặt được khi đi qua (không có giá: máu khi bị thương, vũ khí khi không có súng chính, mọi thứ khác theo trọng số của nó). Ảnh hưởng tính cách: 0 thì bot làm đúng y lệnh; 50 như bình thường; 100 thì tính cách và trình độ của từng bot quyết định (bot cẩn thận có thể từ chối việc mạo hiểm, bot chậm chạp bắt đầu muộn hơn).",
       "example": "Khi một round bắt đầu, “Bot: Mời mua” chạy.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Tham lam",
             "skilled": "Giỏi",
             "novice": "Gà mờ"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot chat",
+      "help": "Cho một bot gõ một câu trong chat, cho mọi người hoặc chỉ đội của nó. Nối dây “Văn bản” từ “Định dạng văn bản” hoặc một biến để ghép câu; “Giá trị” nối vào sẽ đứng sau văn bản. Không làm gì với người thật. “Đã nói” là không khi câu không được gửi (chat của bot đang tắt, hoặc quá nhiều câu cùng lúc).",
+      "more": "Câu được gửi cùng các câu chat khác của bot, nên nó hiện sau một lúc, và bot đã chết thì chat như người chết. Tối đa 120 ký tự; lệnh chat và mã màu không bao giờ lọt qua. Cài đặt chat của bot của chủ phòng có tác dụng: khi tắt, bot không nói gì.",
+      "cost": "Mỗi bot nói nhiều nhất một câu mỗi 1,5 giây, và tất cả bot cộng lại 5 câu cùng lúc rồi một câu mỗi giây. Vượt quá thì câu đó không được nói. Sau “Người chơi chat”, kiểm tra người chơi không phải bot, nếu không các bot sẽ trả lời nhau mãi.",
+      "example": "Khi một người chơi spawn, “Bot chat” chạy và kết quả được in ra.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: một người chơi. Cần nối dây."
+        },
+        "text": {
+          "label": "Văn bản",
+          "help": "Câu cần nói. Để trống để dùng cài đặt của node."
+        },
+        "value": {
+          "label": "Giá trị",
+          "help": "Giá trị. Không bắt buộc."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "said": {
+          "label": "Đã nói",
+          "help": "Có khi câu đã được gửi đi."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Văn bản",
+          "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Chọn một: Mọi người, Đội của bot.",
+          "choices": {
+            "all": "Mọi người",
+            "team": "Đội của bot"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Chỉ số bắt đầu",
-          "help": "Một số từ 0 đến 7."
+          "help": "Một số từ 0 đến 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Kính vỡ",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Khi vũ khí bắn",
+      "help": "Chạy khi một vũ khí tùy chỉnh (Studio vũ khí) bắn một phát: người bắn, tên vũ khí, và nơi phát bắn rời nòng và hướng bay. Để trống tên vũ khí để nhận mọi vũ khí.",
+      "example": "“Khi vũ khí bắn” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người bắn",
+          "help": "Người bắn: một người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        },
+        "pos": {
+          "label": "Đầu nòng",
+          "help": "Đầu nòng: một vị trí hoặc hướng (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Hướng ngắm",
+          "help": "Hướng ngắm: một vị trí hoặc hướng (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Khi bắn phụ",
+      "help": "Chạy khi dùng bắn phụ (chuột phải) của một vũ khí tùy chỉnh: chỗ người cầm đang ngắm và ai ở đó.",
+      "example": "“Khi bắn phụ” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        },
+        "pos": {
+          "label": "Vị trí ngắm",
+          "help": "Vị trí ngắm: một vị trí hoặc hướng (X, Y, Z)."
+        },
+        "target": {
+          "label": "Đang ngắm vào",
+          "help": "Đang ngắm vào: một entity (một vật trong map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Khi vũ khí trúng",
+      "help": "Chạy khi đạn, vật thể bay hoặc chuỗi xuyên của một vũ khí tùy chỉnh trúng một người chơi hoặc bất cứ thứ gì nhận sát thương.",
+      "example": "“Khi vũ khí trúng” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người bắn",
+          "help": "Người bắn: một người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        },
+        "victim": {
+          "label": "Vật bị trúng",
+          "help": "Vật bị trúng: một entity (một vật trong map)."
+        },
+        "pos": {
+          "label": "Vị trí trúng",
+          "help": "Vị trí trúng: một vị trí hoặc hướng (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Sát thương",
+          "help": "Sát thương: một số."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Khi vật thể bay chạm đất",
+      "help": "Chạy khi vật thể bay của một vũ khí tùy chỉnh phát nổ (va chạm, ngòi nổ, kích nổ từ xa): ở đâu, pháp tuyến của bề mặt, và nó trúng gì.",
+      "example": "“Khi vật thể bay chạm đất” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Chủ sở hữu",
+          "help": "Chủ sở hữu: một người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        },
+        "proj": {
+          "label": "Vật thể bay",
+          "help": "Vật thể bay: một entity (một vật trong map)."
+        },
+        "pos": {
+          "label": "Vị trí",
+          "help": "Vị trí."
+        },
+        "normal": {
+          "label": "Pháp tuyến",
+          "help": "Pháp tuyến: một vị trí hoặc hướng (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Vật bị trúng",
+          "help": "Vật bị trúng: một entity (một vật trong map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Khi vật thể bay đụng người chơi",
+      "help": "Chạy khi vật thể bay của một vũ khí tùy chỉnh chạm vào một người chơi (trước khi nó nổ, dính lại hoặc bay xuyên qua).",
+      "example": "“Khi vật thể bay đụng người chơi” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Chủ sở hữu",
+          "help": "Chủ sở hữu: một người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        },
+        "proj": {
+          "label": "Vật thể bay",
+          "help": "Vật thể bay: một entity (một vật trong map)."
+        },
+        "victim": {
+          "label": "Vật bị chạm",
+          "help": "Vật bị chạm: một entity (một vật trong map)."
+        },
+        "pos": {
+          "label": "Vị trí",
+          "help": "Vị trí."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Khi vật thể bay nảy",
+      "help": "Chạy mỗi lần vật thể bay của một vũ khí tùy chỉnh nảy (hoặc một viên đạn nảy bật).",
+      "example": "“Khi vật thể bay nảy” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Chủ sở hữu",
+          "help": "Chủ sở hữu: một người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        },
+        "proj": {
+          "label": "Vật thể bay",
+          "help": "Vật thể bay: một entity (một vật trong map)."
+        },
+        "pos": {
+          "label": "Vị trí",
+          "help": "Vị trí."
+        },
+        "normal": {
+          "label": "Pháp tuyến",
+          "help": "Pháp tuyến: một vị trí hoặc hướng (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Khi vũ khí nạp đạn",
+      "help": "Chạy khi một vũ khí tùy chỉnh bắt đầu nạp đạn, hoặc khi nhấn phím nạp đạn của nó (với năng lực gắn vào nạp đạn).",
+      "example": "“Khi vũ khí nạp đạn” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Khi rút vũ khí",
+      "help": "Chạy khi một người chơi rút một vũ khí tùy chỉnh ra.",
+      "example": "“Khi rút vũ khí” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Khi vũ khí hạ gục",
+      "help": "Chạy khi một vũ khí tùy chỉnh hạ gục: người hạ, nạn nhân và chỗ họ ngã xuống.",
+      "example": "“Khi vũ khí hạ gục” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người hạ",
+          "help": "Người hạ: một người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản."
+        },
+        "victim": {
+          "label": "Nạn nhân",
+          "help": "Nạn nhân: một người chơi."
+        },
+        "pos": {
+          "label": "Vị trí",
+          "help": "Vị trí."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Khi dùng vật phẩm",
+      "help": "Chạy khi một vật phẩm của Studio vũ khí được nhặt (vật phẩm chạm là nhận) hoặc được dùng từ túi đồ (vật phẩm mang theo).",
+      "example": "“Khi dùng vật phẩm” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "weapon": {
+          "label": "Vật phẩm",
+          "help": "Vật phẩm: văn bản."
+        },
+        "used": {
+          "label": "Dùng từ túi đồ",
+          "help": "Dùng từ túi đồ: có hoặc không."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Khi mua vũ khí tùy chỉnh",
+      "help": "Chạy khi một người chơi hoặc bot mua một vũ khí hay vật phẩm tùy chỉnh (Studio vũ khí): từ menu vũ khí, console hoặc bot tự mua. Không tính đạn của nó, và không tính món được cho hay nhặt được. Để trống tên vũ khí để nhận mọi vũ khí.",
+      "example": "“Khi mua vũ khí tùy chỉnh” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Tên của nó trong Studio vũ khí, như plasma_rifle."
+        },
+        "price": {
+          "label": "Giá",
+          "help": "Số tiền đã trả (0 trong chế độ phát súng miễn phí)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên vũ khí",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Vũ khí tùy chỉnh đang cầm",
+      "help": "Vũ khí tùy chỉnh (Studio vũ khí) trên tay một người chơi: tên của nó, như plasma_rifle. Văn bản trống nếu đang cầm vũ khí gốc của game hoặc người chơi đã chết.",
+      "example": "Khi một người chơi spawn, “Vũ khí tùy chỉnh đang cầm” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vũ khí",
+          "help": "Tên của nó trong Studio vũ khí; trống nếu không có."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Đang cầm vũ khí tùy chỉnh?",
+      "help": "Người chơi có đang cầm vũ khí tùy chỉnh (Studio vũ khí) này trên tay không? Để trống vũ khí để nhận mọi vũ khí tùy chỉnh.",
+      "example": "Khi một người chơi spawn, “Đang cầm vũ khí tùy chỉnh?” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản. Để trống để dùng cài đặt của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Đang cầm",
+          "help": "Đang cầm: có hoặc không."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Có vũ khí tùy chỉnh?",
+      "help": "Người chơi có mang vũ khí tùy chỉnh này (đang cầm hay không), hoặc có vật phẩm này trong túi đồ không? Không, nếu người chơi đã chết.",
+      "example": "Khi một người chơi spawn, “Có vũ khí tùy chỉnh?” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản. Để trống để dùng cài đặt của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Đang có",
+          "help": "Đang có: có hoặc không."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Thu vũ khí tùy chỉnh",
+      "help": "Thu một vũ khí tùy chỉnh của một người chơi (hoặc toàn bộ số vật phẩm đó họ có); các vũ khí khác của họ vẫn giữ. “Đã thu” là không khi họ không có nó, đã chết, hoặc vũ khí tùy chỉnh không chạy.",
+      "more": "Nối “Vũ khí tùy chỉnh đang cầm” vào “Vũ khí” để thu món đang trên tay họ. Để cho một món, dùng “Cho vũ khí”.",
+      "example": "Khi một người chơi spawn, “Thu vũ khí tùy chỉnh” chạy và kết quả được in ra.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        },
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Vũ khí: văn bản. Để trống để dùng cài đặt của node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "done": {
+          "label": "Đã thu",
+          "help": "Có khi họ đã có nó và giờ nó đã bị thu."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Vũ khí",
+          "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Mở menu vũ khí",
+      "help": "Mở menu vũ khí tùy chỉnh cho một người chơi, như khi gõ /weapons: những món chế độ này bán cho đội của họ. Việc mua vẫn theo luật của chế độ (khu mua đồ, thời gian mua đồ, tiền). “Đã mở” là không với bot, hoặc khi chế độ không bán món nào.",
+      "more": "Menu có những vũ khí nào là do danh sách “Vũ khí tùy chỉnh” của chế độ (bảng của chế độ, hoặc tab “Chế độ” của Studio vũ khí).",
+      "example": "Gõ /guns hoặc !guns sẽ mở menu vũ khí tùy chỉnh: từ riêng chế độ của bạn dùng cho nó, đặt trong cài đặt của “Lệnh chat”.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "opened": {
+          "label": "Đã mở",
+          "help": "Có khi menu đã mở."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Khi nhận class",
+      "help": "Chạy khi class của một người chơi (Studio class) được áp: mỗi lần spawn với một class (chọn từ menu hoặc do chế độ phát), một lựa chọn hoặc máy đổi class có hiệu lực ngay, và “Đặt class” (ngay với người còn sống, ở lần spawn sau với người đã chết). Một “Đặt class” trong luồng này sẽ chạy nó lần nữa. Để trống tên class để nhận mọi class.",
+      "example": "“Khi nhận class” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: văn bản."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên class",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Khi dùng chiêu",
+      "help": "Chạy sau khi một người chơi dùng một chiêu của class mình (slot 1 tới 16), bằng phím của nó, do bot, hoặc qua “Dùng chiêu”. Để trống tên class để nhận mọi class.",
+      "example": "“Khi dùng chiêu” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: văn bản."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: một số."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Tên class",
+          "help": "Tên đúng như trong map hoặc game (chữ cái, chữ số, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Đặt class",
+      "help": "Cho một người chơi thành class đó ngay (tên trong Studio class, như medic): máu, tốc độ, model, vũ khí và chiêu của nó. Class trống sẽ bỏ class của họ. “Xong” là không khi gm_classes không chạy hoặc không có class đó.",
+      "example": "Khi một người chơi spawn, “Đặt class” chạy và kết quả được in ra.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: văn bản. Để trống để dùng cài đặt của node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "done": {
+          "label": "Xong",
+          "help": "Xong: có hoặc không."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Class",
+          "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Class hiện tại",
+      "help": "Class người chơi đang có (tên của nó, như medic), hoặc văn bản trống nếu không có.",
+      "example": "Khi một người chơi spawn, “Class hiện tại” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Class",
+          "help": "Class: văn bản."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Là class?",
+      "help": "Class của người chơi có phải class này không? Nhiều tên cách nhau bằng dấu cách: khớp bất kỳ tên nào.",
+      "example": "Khi một người chơi spawn, “Là class?” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: văn bản. Để trống để dùng cài đặt của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Đúng",
+          "help": "Đúng: có hoặc không."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Class",
+          "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Dùng chiêu",
+      "help": "Dùng một chiêu trong class của người chơi như thể họ nhấn phím của nó (tính hồi chiêu và số lượt). “Đã chạy” là không khi chiêu đang hồi, hết lượt, hoặc họ không có chiêu đó.",
+      "example": "Khi một người chơi spawn, “Dùng chiêu” chạy và kết quả được in ra.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "ran": {
+          "label": "Đã chạy",
+          "help": "Đã chạy: có hoặc không."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Chiêu",
+          "help": "Chọn một: Chiêu 1, Chiêu 2, Chiêu 3, Chiêu 4, Chiêu 5, Chiêu 6, Chiêu 7, Chiêu 8, Chiêu 9, Chiêu 10, Chiêu 11, Chiêu 12 và 4 mục khác.",
+          "choices": {
+            "1": "Chiêu 1",
+            "2": "Chiêu 2",
+            "3": "Chiêu 3",
+            "4": "Chiêu 4",
+            "5": "Chiêu 5",
+            "6": "Chiêu 6",
+            "7": "Chiêu 7",
+            "8": "Chiêu 8",
+            "9": "Chiêu 9",
+            "10": "Chiêu 10",
+            "11": "Chiêu 11",
+            "12": "Chiêu 12",
+            "13": "Chiêu 13",
+            "14": "Chiêu 14",
+            "15": "Chiêu 15",
+            "16": "Chiêu 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Làm mới chiêu",
+      "help": "Kết thúc ngay hồi chiêu của một chiêu trong class của người chơi (hoặc tất cả): nó sẵn sàng trở lại.",
+      "example": "Khi một người chơi spawn, “Làm mới chiêu” chạy.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Chiêu",
+          "help": "Chọn một: Tất cả, Chiêu 1, Chiêu 2, Chiêu 3, Chiêu 4, Chiêu 5, Chiêu 6, Chiêu 7, Chiêu 8, Chiêu 9, Chiêu 10, Chiêu 11 và 5 mục khác.",
+          "choices": {
+            "0": "Tất cả",
+            "1": "Chiêu 1",
+            "2": "Chiêu 2",
+            "3": "Chiêu 3",
+            "4": "Chiêu 4",
+            "5": "Chiêu 5",
+            "6": "Chiêu 6",
+            "7": "Chiêu 7",
+            "8": "Chiêu 8",
+            "9": "Chiêu 9",
+            "10": "Chiêu 10",
+            "11": "Chiêu 11",
+            "12": "Chiêu 12",
+            "13": "Chiêu 13",
+            "14": "Chiêu 14",
+            "15": "Chiêu 15",
+            "16": "Chiêu 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Mở menu class",
+      "help": "Mở menu class cho một người chơi, như khi gõ /class: các class của chế độ, chọn theo luật của nó. “Đã mở” là không với bot, hoặc khi người chơi không được chọn (không có class, hoặc chế độ tự phát).",
+      "more": "Menu có những class nào, và lựa chọn có hiệu lực ngay hay từ lần spawn sau, là do danh sách “Class” của chế độ. Mục “Người chơi nhận class thế nào” của nó phải là “Chọn từ menu”.",
+      "example": "Gõ /hero hoặc !hero sẽ mở menu class: từ riêng chế độ của bạn dùng cho nó, đặt trong cài đặt của “Lệnh chat”.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "opened": {
+          "label": "Đã mở",
+          "help": "Có khi menu đã mở."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Áp năng lực",
+      "help": "Áp một năng lực của Studio class lên một người chơi còn sống trong vài giây: làm chậm, đóng băng, đốt cháy, khiên, tốc độ, tàng hình và nhiều hơn nữa. Độ mạnh 0 là mức thường. “Người gây ra” được tính kill với đốt cháy và độc, và đẩy lùi đẩy người chơi ra xa khỏi người này. Hết khi chết và ở lần spawn sau.",
+      "more": "Ý nghĩa của “Độ mạnh”: Làm chậm, Tốc độ và Trọng lực là bội số của mức thường (0,5 là một nửa); Đốt cháy, Độc và Hồi máu là máu mỗi giây; Khiên là phần sát thương từ phía trước mà nó chặn (0 tới 1); Power-up sát thương là hệ số sát thương; Tàng hình từ 1 (không thấy) tới 255 (thấy rõ); Nhảy đôi là số lần nhảy thêm; Đẩy lùi, Leo tường và Jetpack là mạnh cỡ nào. Đẩy lùi xảy ra ngay, bất kể “Giây” là bao nhiêu. Trong chế độ có class, class của người chơi được áp 0,2 giây sau khi spawn và xóa các năng lực: ở đó hãy bắt đầu từ “Khi nhận class”, không phải “Người chơi spawn”.",
+      "example": "Khi một người chơi spawn, “Áp năng lực” chạy và kết quả được in ra.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        },
+        "secs": {
+          "label": "Giây",
+          "help": "Giây: một số. Để trống để dùng cài đặt của node."
+        },
+        "strength": {
+          "label": "Độ mạnh",
+          "help": "Độ mạnh: một số. Để trống để dùng cài đặt của node."
+        },
+        "by": {
+          "label": "Người gây ra",
+          "help": "Người gây ra: một người chơi. Không bắt buộc."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "done": {
+          "label": "Đã áp",
+          "help": "Đã áp: có hoặc không."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Năng lực",
+          "help": "Chọn một: Làm chậm, Đóng băng, Đốt cháy, Độc, Đánh dấu (phát sáng đỏ), Đẩy lùi, Hồi máu, Tốc độ, Khiên, Power-up sát thương, Tàng hình, Trọng lực và 3 mục khác.",
+          "choices": {
+            "slow": "Làm chậm",
+            "freeze": "Đóng băng",
+            "burn": "Đốt cháy",
+            "poison": "Độc",
+            "mark": "Đánh dấu (phát sáng đỏ)",
+            "knockback": "Đẩy lùi",
+            "heal": "Hồi máu",
+            "speed": "Tốc độ",
+            "shield": "Khiên",
+            "power": "Power-up sát thương",
+            "invisible": "Tàng hình",
+            "gravity": "Trọng lực",
+            "double_jump": "Nhảy đôi",
+            "wall_climb": "Leo tường",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Giây",
+          "help": "Một số từ 0,1 đến 600. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "strength": {
+          "label": "Độ mạnh",
+          "help": "Một số từ 0 đến 3000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Gỡ năng lực",
+      "help": "Kết thúc một năng lực trên người chơi, hoặc tất cả: từ “Áp năng lực”, chiêu của class hoặc vũ khí tùy chỉnh. Năng lực của class kéo dài tới khi chết thì vẫn giữ.",
+      "example": "Khi một người chơi spawn, “Gỡ năng lực” chạy.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Năng lực",
+          "help": "Chọn một: Tất cả, Làm chậm, Đóng băng, Đốt cháy, Độc, Đánh dấu (phát sáng đỏ), Hồi máu, Tốc độ, Khiên, Power-up sát thương, Tàng hình, Trọng lực và 3 mục khác.",
+          "choices": {
+            "all": "Tất cả",
+            "slow": "Làm chậm",
+            "freeze": "Đóng băng",
+            "burn": "Đốt cháy",
+            "poison": "Độc",
+            "mark": "Đánh dấu (phát sáng đỏ)",
+            "heal": "Hồi máu",
+            "speed": "Tốc độ",
+            "shield": "Khiên",
+            "power": "Power-up sát thương",
+            "invisible": "Tàng hình",
+            "gravity": "Trọng lực",
+            "double_jump": "Nhảy đôi",
+            "wall_climb": "Leo tường",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Có năng lực?",
+      "help": "Năng lực này có đang ở trên người chơi không? Từ “Áp năng lực”, chiêu của class hoặc vũ khí tùy chỉnh.",
+      "example": "Khi một người chơi spawn, “Có năng lực?” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Đang có",
+          "help": "Đang có: có hoặc không."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Năng lực",
+          "help": "Chọn một: Làm chậm, Đóng băng, Đốt cháy, Độc, Đánh dấu (phát sáng đỏ), Hồi máu, Tốc độ, Khiên, Power-up sát thương, Tàng hình, Trọng lực, Nhảy đôi và 2 mục khác.",
+          "choices": {
+            "slow": "Làm chậm",
+            "freeze": "Đóng băng",
+            "burn": "Đốt cháy",
+            "poison": "Độc",
+            "mark": "Đánh dấu (phát sáng đỏ)",
+            "heal": "Hồi máu",
+            "speed": "Tốc độ",
+            "shield": "Khiên",
+            "power": "Power-up sát thương",
+            "invisible": "Tàng hình",
+            "gravity": "Trọng lực",
+            "double_jump": "Nhảy đôi",
+            "wall_climb": "Leo tường",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Chỗ gợi ý gần nhất",
+      "help": "Gợi ý loại này của map gần một vị trí nhất, và hướng nó quay. Các chỗ là gợi ý của map (“Trình sửa map” hoặc “Sửa nav”, “Gợi ý”); map không có gợi ý thì không tìm thấy gì.",
+      "more": "Một chỗ nằm ở độ cao mặt sàn: cộng 36 vào Z để đặt người chơi ở đó. Gợi ý cho một đội chỉ tính cho đội đó; gợi ý không có đội thì tính cho cả hai.",
+      "example": "Khi một round bắt đầu, “Chỗ gợi ý gần nhất” được đọc và in ra console của server.",
+      "in": {
+        "pos": {
+          "label": "Vị trí",
+          "help": "Vị trí. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Chỗ",
+          "help": "Chỗ: một vị trí hoặc hướng (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Hướng nhìn",
+          "help": "Hướng nó quay, tính bằng độ (0 khi gợi ý không ghi)."
+        },
+        "found": {
+          "label": "Tìm thấy",
+          "help": "Tìm thấy: có hoặc không."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Loại",
+          "help": "Chọn một: Chỗ camp, Chỗ bắn tỉa, Điểm phòng thủ, Nút bấm, Chỗ xây base, Nhảy, Ngồi, Vùng tránh.",
+          "choices": {
+            "camp": "Chỗ camp",
+            "sniper": "Chỗ bắn tỉa",
+            "hold": "Điểm phòng thủ",
+            "use": "Nút bấm",
+            "base": "Chỗ xây base",
+            "jump": "Nhảy",
+            "duck": "Ngồi",
+            "avoid": "Vùng tránh"
+          }
+        },
+        "team": {
+          "label": "Đội",
+          "help": "Chọn một: Đội bất kỳ, Khủng bố, Chống khủng bố.",
+          "choices": {
+            "any": "Đội bất kỳ",
+            "t": "Khủng bố",
+            "ct": "Chống khủng bố"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Chỗ gợi ý ngẫu nhiên",
+      "help": "Một gợi ý loại này của map, mỗi lần đọc là một cái khác. Các chỗ là gợi ý của map (“Trình sửa map” hoặc “Sửa nav”, “Gợi ý”); map không có gợi ý thì không tìm thấy gì.",
+      "more": "Lưu chỗ vào một biến khi cần dùng cùng một chỗ hai lần. Một chỗ nằm ở độ cao mặt sàn: cộng 36 vào Z để đặt người chơi ở đó.",
+      "example": "Khi một round bắt đầu, “Chỗ gợi ý ngẫu nhiên” được đọc và in ra console của server.",
+      "out": {
+        "out": {
+          "label": "Chỗ",
+          "help": "Chỗ: một vị trí hoặc hướng (X, Y, Z)."
+        },
+        "found": {
+          "label": "Tìm thấy",
+          "help": "Tìm thấy: có hoặc không."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Loại",
+          "help": "Chọn một: Chỗ camp, Chỗ bắn tỉa, Điểm phòng thủ, Nút bấm, Chỗ xây base, Nhảy, Ngồi, Vùng tránh.",
+          "choices": {
+            "camp": "Chỗ camp",
+            "sniper": "Chỗ bắn tỉa",
+            "hold": "Điểm phòng thủ",
+            "use": "Nút bấm",
+            "base": "Chỗ xây base",
+            "jump": "Nhảy",
+            "duck": "Ngồi",
+            "avoid": "Vùng tránh"
+          }
+        },
+        "team": {
+          "label": "Đội",
+          "help": "Chọn một: Đội bất kỳ, Khủng bố, Chống khủng bố.",
+          "choices": {
+            "any": "Đội bất kỳ",
+            "t": "Khủng bố",
+            "ct": "Chống khủng bố"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Mọi chỗ gợi ý",
+      "help": "Mọi gợi ý loại này của map, dưới dạng một mảng vị trí (trống khi không có). Các chỗ là gợi ý của map (“Trình sửa map” hoặc “Sửa nav”, “Gợi ý”); map không có gợi ý thì không tìm thấy gì.",
+      "out": {
+        "out": {
+          "label": "Các chỗ",
+          "help": "Các chỗ: một danh sách vị trí hoặc hướng (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Loại",
+          "help": "Chọn một: Chỗ camp, Chỗ bắn tỉa, Điểm phòng thủ, Nút bấm, Chỗ xây base, Nhảy, Ngồi, Vùng tránh.",
+          "choices": {
+            "camp": "Chỗ camp",
+            "sniper": "Chỗ bắn tỉa",
+            "hold": "Điểm phòng thủ",
+            "use": "Nút bấm",
+            "base": "Chỗ xây base",
+            "jump": "Nhảy",
+            "duck": "Ngồi",
+            "avoid": "Vùng tránh"
+          }
+        },
+        "team": {
+          "label": "Đội",
+          "help": "Chọn một: Đội bất kỳ, Khủng bố, Chống khủng bố.",
+          "choices": {
+            "any": "Đội bất kỳ",
+            "t": "Khủng bố",
+            "ct": "Chống khủng bố"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Khi thành quản ngục",
+      "help": "Chạy khi một cai ngục trở thành quản ngục: được chọn, tự nhận hoặc giành lấy.",
+      "example": "“Khi thành quản ngục” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Quản ngục",
+          "help": "Quản ngục: một người chơi."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Khi có lệnh",
+      "help": "Chạy khi tù nhân nhận một lệnh. “Quản ngục” là “không ai” khi nhà tù ra lệnh.",
+      "example": "“Khi có lệnh” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Quản ngục",
+          "help": "Quản ngục: một người chơi."
+        },
+        "order": {
+          "label": "Lệnh",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide hoặc none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Khi có kẻ nổi loạn",
+      "help": "Chạy khi một tù nhân bị KOS (giết ngay khi thấy): vì nổi loạn, hoặc vì bị loại khỏi một trò chơi của quản ngục.",
+      "example": "“Khi có kẻ nổi loạn” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Tù nhân",
+          "help": "Tù nhân: một người chơi."
+        },
+        "why": {
+          "label": "Lý do",
+          "help": "Lý do: văn bản."
+        },
+        "game": {
+          "label": "Thua trò chơi",
+          "help": "Thua trò chơi: có hoặc không."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Khi bị freekill",
+      "help": "Chạy khi một cai ngục giết một tù nhân không bị KOS.",
+      "example": "“Khi bị freekill” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "guard": {
+          "label": "Cai ngục",
+          "help": "Cai ngục: một người chơi."
+        },
+        "victim": {
+          "label": "Tù nhân",
+          "help": "Tù nhân: một người chơi."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Khi last request bắt đầu",
+      "help": "Chạy khi trận đấu của tù nhân cuối cùng bắt đầu.",
+      "example": "“Khi last request bắt đầu” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "prisoner": {
+          "label": "Tù nhân",
+          "help": "Tù nhân: một người chơi."
+        },
+        "guard": {
+          "label": "Cai ngục",
+          "help": "Cai ngục: một người chơi."
+        },
+        "kind": {
+          "label": "Kiểu đấu",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette hoặc race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Khi last request kết thúc",
+      "help": "Chạy khi trận đấu last request kết thúc. “Người thắng” là “không ai” khi không ai thắng.",
+      "example": "“Khi last request kết thúc” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "winner": {
+          "label": "Người thắng",
+          "help": "Người thắng: một người chơi."
+        },
+        "loser": {
+          "label": "Người thua",
+          "help": "Người thua: một người chơi."
+        },
+        "kind": {
+          "label": "Kiểu đấu",
+          "help": "Kiểu đấu: văn bản."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Khi buồng giam mở",
+      "help": "Chạy khi buồng giam mở. “Người chơi” là người đã mở, hoặc “không ai”.",
+      "example": "“Khi buồng giam mở” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "how": {
+          "label": "Cách mở",
+          "help": "bot_press, human_press, menu, auto hoặc freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Quản ngục hiện tại",
+      "help": "Quản ngục còn sống, hoặc “không ai”.",
+      "example": "Khi một round bắt đầu, “Quản ngục hiện tại” được đọc và in ra console của server.",
+      "out": {
+        "out": {
+          "label": "Quản ngục",
+          "help": "Quản ngục: một người chơi."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Là kẻ nổi loạn?",
+      "help": "Tù nhân này có đang bị KOS không? Không, với cai ngục và người đã chết.",
+      "example": "Khi một người chơi spawn, “Là kẻ nổi loạn?” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nổi loạn",
+          "help": "Nổi loạn: có hoặc không."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Ra lệnh cho tù nhân",
+      "help": "Ra lệnh cho tù nhân như lệnh của quản ngục, mở buồng giam trước nếu lệnh cần mở. “Vị trí” là nơi đến cho “Đi tới”, “Đua” và “Đèn đỏ, đèn xanh” (không nối dây: chỗ quản ngục đang nhìn). “Đã ra lệnh” là không khi không có round nào đang chạy, đang last request, hoặc không có quản ngục (“Mở buồng giam” và “Freeday” không cần quản ngục).",
+      "cost": "Nhiều nhất một lệnh mỗi giây.",
+      "example": "Khi một round bắt đầu, “Ra lệnh cho tù nhân” chạy và kết quả được in ra.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "pos": {
+          "label": "Vị trí",
+          "help": "Vị trí. Không bắt buộc."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "done": {
+          "label": "Đã ra lệnh",
+          "help": "Đã ra lệnh: có hoặc không."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Lệnh",
+          "help": "Chọn một: Mở buồng giam, Freeday, Đứng yên tại chỗ, Đi theo quản ngục, Đi tới, Đua, Đấm bốc, Simon bảo, Đèn đỏ, đèn xanh, Ai phản ứng chậm nhất bị loại, Trốn tìm, Hủy lệnh.",
+          "choices": {
+            "open": "Mở buồng giam",
+            "freeday": "Freeday",
+            "stay": "Đứng yên tại chỗ",
+            "follow": "Đi theo quản ngục",
+            "goto": "Đi tới",
+            "race": "Đua",
+            "box": "Đấm bốc",
+            "simon": "Simon bảo",
+            "redlight": "Đèn đỏ, đèn xanh",
+            "react": "Ai phản ứng chậm nhất bị loại",
+            "hide": "Trốn tìm",
+            "none": "Hủy lệnh"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Khi cuộc đua bắt đầu",
+      "help": "Chạy khi cuộc đua bắt đầu.",
+      "example": "“Khi cuộc đua bắt đầu” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "laps": {
+          "label": "Số vòng",
+          "help": "Số vòng: một số."
+        },
+        "checkpoints": {
+          "label": "Số checkpoint",
+          "help": "Số checkpoint: một số."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Khi qua checkpoint",
+      "help": "Chạy khi một tay đua đi qua checkpoint kế tiếp của họ.",
+      "example": "“Khi qua checkpoint” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: một số."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Khi xong một vòng",
+      "help": "Chạy khi một tay đua hoàn thành một vòng (cả vòng cuối).",
+      "example": "“Khi xong một vòng” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "lap": {
+          "label": "Vòng",
+          "help": "Vòng: một số."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Khi về đích",
+      "help": "Chạy khi một tay đua qua vạch đích.",
+      "example": "“Khi về đích” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "place": {
+          "label": "Thứ hạng",
+          "help": "Thứ hạng: một số."
+        },
+        "secs": {
+          "label": "Giây",
+          "help": "Giây: một số."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Khi cuộc đua kết thúc",
+      "help": "Chạy khi cuộc đua kết thúc. “Người thắng” là “không ai” khi không ai về đích.",
+      "example": "“Khi cuộc đua kết thúc” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người thắng",
+          "help": "Người thắng: một người chơi."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Thứ hạng trong cuộc đua",
+      "help": "Thứ hạng của một tay đua, vòng họ đang chạy và số checkpoint họ đã qua trong vòng đó. 0 khi họ không đua.",
+      "example": "Khi một người chơi spawn, “Thứ hạng trong cuộc đua” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Thứ hạng",
+          "help": "Thứ hạng: một số."
+        },
+        "lap": {
+          "label": "Vòng",
+          "help": "Vòng: một số."
+        },
+        "checkpoint": {
+          "label": "Số checkpoint",
+          "help": "Số checkpoint: một số."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Khi có zombie đầu tiên",
+      "help": "Chạy cho mỗi zombie đầu tiên khi đợt lây nhiễm bắt đầu.",
+      "example": "“Khi có zombie đầu tiên” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: một người chơi."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Khi bị lây nhiễm",
+      "help": "Chạy khi một zombie lây nhiễm một người. Không tính zombie đầu tiên hay zombie quay lại.",
+      "example": "“Khi bị lây nhiễm” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "attacker": {
+          "label": "Bị lây bởi",
+          "help": "Bị lây bởi: một người chơi."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Khi phe người bấm nút",
+      "help": "Chạy khi một người chơi phe người (không phải zombie) bấm một nút của map: gọi phương tiện, mở cửa.",
+      "example": "“Khi phe người bấm nút” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        },
+        "button": {
+          "label": "Nút",
+          "help": "Nút: một entity (một vật trong map)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Khi lối thoát mở",
+      "help": "Chạy khi điểm cuối của map được kích hoạt và không ai quay lại được nữa. “Người chơi” là người kích hoạt, hoặc “không ai”.",
+      "example": "“Khi lối thoát mở” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Khi thoát được",
+      "help": "Chạy cho mỗi người đã thoát được khi round thắng nhờ thoát.",
+      "example": "“Khi thoát được” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Khi round Zombie Escape kết thúc",
+      "help": "Chạy khi một round Zombie Escape kết thúc: ai thắng, và vì sao.",
+      "example": "“Khi round Zombie Escape kết thúc” in ra console của server những gì nó trả về.",
+      "out": {
+        "then": {
+          "help": "Chạy tiếp khi xong."
+        },
+        "humans": {
+          "label": "Phe người thắng",
+          "help": "Phe người thắng: có hoặc không."
+        },
+        "why": {
+          "label": "Lý do",
+          "help": "Lý do: văn bản."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Là zombie?",
+      "help": "Người chơi này có phải zombie còn sống không?",
+      "example": "Khi một người chơi spawn, “Là zombie?” được đọc và in ra console của server.",
+      "in": {
+        "player": {
+          "label": "Người chơi",
+          "help": "Người chơi. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: có hoặc không."
         }
       }
     }

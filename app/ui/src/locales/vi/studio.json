@@ -388,7 +388,64 @@
     },
     "on": "Bật",
     "playersTo": "đến",
-    "detailsKind": "Chi tiết · {{kind}}"
+    "detailsKind": "Chi tiết · {{kind}}",
+    "weapons": {
+      "title": "Vũ khí tùy chỉnh",
+      "help": "Những gì chế độ này đưa ra từ Studio vũ khí: cho mua (bằng /weapons: menu mua đồ của game không hiện được vũ khí mới), phát mỗi lần spawn, hoặc tắt; để trống giá hay phe thì vũ khí giữ giá và phe gốc của nó.",
+      "how": "Chế độ đưa ra {{name}} như thế nào",
+      "buy": "Cho mua",
+      "spawn": "Mỗi lần spawn",
+      "off": "Tắt",
+      "ownPrice": "giá gốc",
+      "price": "Giá của {{name}}",
+      "side": "Ai được có {{name}}",
+      "ownSide": "Phe gốc",
+      "both": "Cả hai",
+      "t": "Khủng bố",
+      "ct": "Chống khủng bố",
+      "add": "Thêm vũ khí…",
+      "makeFirst": "Tạo vũ khí trong Studio vũ khí trước.",
+      "noneOn": "Chế độ này chưa có vũ khí tùy chỉnh. Thêm những cái đã làm trong Studio vũ khí."
+    },
+    "classes": {
+      "title": "Class",
+      "none": "Thêm các class đã làm trong Studio class để chế độ này đưa ra. Không có class nào ở đây thì chế độ không có class.",
+      "pick": "Người chơi nhận class thế nào",
+      "when": "Khi nào",
+      "change": "Lựa chọn mới có hiệu lực",
+      "pickWord": {
+        "menu": "Chọn từ menu",
+        "team": "Theo đội",
+        "random": "Ngẫu nhiên",
+        "forced": "Chế độ tự đặt"
+      },
+      "pickNote": {
+        "menu": "Mỗi người chơi chọn từ menu (gõ /class để mở lại).",
+        "team": "Mỗi người chơi nhận class đầu tiên trong danh sách của đội mình.",
+        "random": "Mỗi người chơi nhận ngẫu nhiên một class trong số này.",
+        "forced": "Không ai chọn: các node “Đặt class” của chế độ phát class."
+      },
+      "whenWord": {
+        "spawn": "Mỗi lần spawn",
+        "round": "Mỗi round một lần"
+      },
+      "changeWord": {
+        "next": "Lần spawn tới",
+        "now": "Ngay lập tức"
+      },
+      "whoMay": "Ai được chọn {{name}}",
+      "whoGets": "Ai nhận {{name}}",
+      "missing": "(không có trong game này)",
+      "add": "Thêm class…",
+      "makeFirst": "Tạo class trong Studio class trước."
+    },
+    "detailsWeapon": "Chi tiết · Vũ khí",
+    "thisWeapon": "Logic của vũ khí này",
+    "weaponLogicTitle": "Logic vũ khí",
+    "weaponLogicNote": "Logic của {{weapon}} (Studio vũ khí). Đây không phải chế độ chơi: khi biên dịch, nó chạy trong mọi chế độ và chỉ phản ứng với sự kiện của {{weapon}}, nên nó chỉ bắt đầu từ sự kiện vũ khí (“Khi vũ khí bắn”, “Khi vũ khí trúng”, “Khi vật thể bay chạm đất”…). Nó đi kèm vũ khí khi bạn chia sẻ hoặc gửi lên server.",
+    "category": "Danh mục",
+    "categoryNone": "Không có (nằm trong “Chế độ khác”)",
+    "categoryNote": "Nơi chế độ hiện trong danh sách chế độ và trong Menu chế độ. Được lưu cùng chế độ, nên đi kèm khi chia sẻ."
   },
   "modelPointPicker": {
     "bone": "Xương",
@@ -690,7 +747,10 @@
       "starterLibrary": "Thư viện khởi đầu",
       "myLibrary": "Thư viện của tôi",
       "values": "Giá trị",
-      "actions": "Hành động"
+      "actions": "Hành động",
+      "jailbreak": "Jailbreak",
+      "racing": "Đua",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Các trường của một {{name}}.",
     "favorites": "Yêu thích"
@@ -921,7 +981,14 @@
     "runTheRealCompiler": "Chạy trình biên dịch thật cho chế độ này, không cài và không mở game ({{mod}}B hoặc F7)",
     "graphHasChanges": "Graph này có thay đổi chưa lưu. Vẫn tạo cái mới?",
     "thisGraphHasChangesThatArent": "Graph này có thay đổi chưa lưu. Vẫn mở ví dụ?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logic vũ khí: “Biên dịch” sẽ cài nó; thử vũ khí trong game",
+    "myWeaponLogic": "Logic vũ khí",
+    "backToWeapon": "Quay lại Studio vũ khí",
+    "logicFor": "Logic cho {{name}}",
+    "publishWeaponLogic": "Logic của vũ khí được đăng cùng vũ khí: dùng “Đăng…” trong Studio vũ khí.",
+    "publishFixFirst": "Sửa các lỗi trước: “Đăng” kiểm tra chế độ, rồi mới chia sẻ.",
+    "sendNo": "Studio chế độ chơi chưa gửi được chế độ lên server. “Cài” đưa nó vào game của bạn."
   },
   "tabBar": {
     "graphs": "Graph",
@@ -1152,7 +1219,11 @@
     "moreForName": "Thêm tùy chọn cho {{name}}",
     "nodes_other": "{{count}} node",
     "countAll_other": "{{count}} chế độ",
-    "countShown": "{{shown}}/{{count}}"
+    "countShown": "{{shown}}/{{count}}",
+    "weaponLogic": "Logic vũ khí",
+    "weaponLogicNote": "Những cái này thuộc về vũ khí làm trong Studio vũ khí. Chúng không phải chế độ chơi: mỗi cái chạy bất cứ khi nào vũ khí của nó được dùng.",
+    "forWeapon": "Vũ khí: {{name}}",
+    "openWeapon": "Mở trong Studio vũ khí"
   },
   "count": {
     "warnings_other": "{{count}} cảnh báo",
@@ -1296,7 +1367,7 @@
     },
     "quest": {
       "name": "Người giao nhiệm vụ",
-      "blurb": "Một NPC nhờ tìm mẩu giấy của ông ấy; mang về là được trả tiền. Cờ theo người chơi, một đoạn hội thoại và một vật tương tác được."
+      "blurb": "Một NPC nhờ bạn tìm mẩu giấy bị mất; mang về là được trả công. Cờ theo người chơi, một đoạn hội thoại và một vật tương tác được."
     },
     "exampleName": "{{name}} (ví dụ)",
     "tourName": "{{name}} (tour)"
@@ -1403,5 +1474,27 @@
       "color": "Màu {{number}}",
       "event": "Sự kiện {{number}}"
     }
+  },
+  "translations": {
+    "title": "Bản dịch",
+    "noTexts": "Chưa có tin nhắn, menu hay chữ HUD nào.",
+    "none_other": "{{count}} đoạn chữ người chơi đọc. Thêm ngôn ngữ để mỗi người chơi đọc bằng ngôn ngữ game của họ.",
+    "help": "Người chơi đọc chế độ bằng ngôn ngữ game của họ. Phần chưa dịch hiện bằng tiếng Anh.",
+    "count": "{{done}}/{{count}}",
+    "open": "Dịch…",
+    "intro": "Viết tin nhắn, chữ HUD và menu của chế độ bằng ngôn ngữ khác. Mỗi người chơi đọc chúng bằng ngôn ngữ game của họ; ô nào để trống thì hiện tiếng Anh. Chữ ghép từ giá trị (Định dạng văn bản, biến) giữ nguyên.",
+    "language": "Ngôn ngữ",
+    "add": "Thêm ngôn ngữ…",
+    "remove": "Gỡ {{lang}}",
+    "pickFirst": "Thêm một ngôn ngữ để bắt đầu.",
+    "english": "Tiếng Anh",
+    "in": "{{text}} bằng {{lang}}",
+    "unused_other": "{{count}} bản dịch dành cho chữ mà chế độ không còn nữa.",
+    "dropUnused": "Gỡ chúng",
+    "tooLong": "Quá dài để game hiển thị: {{bytes}}/{{max}} byte (chữ của một số ngôn ngữ chiếm 2 hoặc 3 byte). Rút ngắn lại.",
+    "note": "Cài chế độ sẽ ghi các bản dịch này vào từ điển trong game của nó. “Xuất cho mọi server” mang nó theo.",
+    "done": "Xong",
+    "exportSaveFirst": "Lưu chế độ trước.",
+    "exportButton": "Xuất…"
   }
 }

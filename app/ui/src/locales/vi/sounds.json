@@ -112,6 +112,8 @@
   "moved": "Đã chuyển",
   "nameOn": "{{name}}: bật",
   "nameOff": "{{name}}: tắt",
+  "turningOn": "Đang bật {{name}}…",
+  "turningOff": "Đang tắt {{name}}…",
   "byAuthor": "của {{author}}",
   "nextMapNote": "Thay đổi âm thanh bắt đầu từ map sau.",
   "turning": {

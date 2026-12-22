@@ -5,8 +5,19 @@
     "bans": "Người chơi và IP bị ban, và danh sách cấm chat/mic",
     "rotation": "Map cycle, xoay vòng của từng chế độ và map yêu thích",
     "plugins": "Plugin bạn tự thêm trên trang “Mod”",
+    "creations": "Vũ khí, class, sinh vật và các đợt từ các studio, cùng model và âm thanh chúng dùng, graph và cài đặt chế độ của Studio chế độ chơi, mã nguồn của Studio plugin và skin của Studio skin",
     "content": "Map, model và âm thanh bạn đã thêm, nhạc round và skin, và các bản tải từ GameBanana. Với game của bạn, map tự chép vào chỉ phân biệt được với map của Valve khi có một server ở đây chứa file của Valve để so sánh",
     "mods": "Các chế độ và add-on đã cài"
+  },
+  "toBuild": {
+    "title": "Chế độ cần biên dịch lại",
+    "build": "Biên dịch",
+    "building": "Đang biên dịch…",
+    "built": "Đã biên dịch {{name}}. Giờ chơi được rồi.",
+    "done": "Đã biên dịch",
+    "failed": "{{name}} còn lỗi cần sửa trước. Mở nó trong Studio chế độ chơi.",
+    "studio": "Mở trong Studio chế độ chơi",
+    "community": "Mở Cộng đồng"
   },
   "prefsNote": "Kiểm tra cập nhật khi app khởi động, giữ server chạy khi đóng app, và thông báo khi có người vào hay người cùng quản lý thao tác. Không gồm truy cập từ điện thoại, game đang chọn hay thư mục: những thứ đó thuộc về máy tính này.",
   "passwordsNote": "Mật khẩu console (RCON), mật khẩu vào server, mật khẩu người xem HLTV, webhook Discord, token tunnel trạng thái website, và mật khẩu trong file cài đặt (rcon_password và sv_password trong server.cfg, mật khẩu của admin trong users.ini). Chúng được khóa bằng mật khẩu bạn chọn ở đây, và sẽ được hỏi khi khôi phục.",

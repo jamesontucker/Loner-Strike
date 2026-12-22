@@ -1,0 +1,191 @@
+{
+  "title": "Tải về",
+  "button": "Tải về",
+  "buttonLabel_other": "Tải về: {{count}} mục đang tải, {{pct}}%",
+  "buttonWaiting": "Tải về: đang chờ thử lại",
+  "close": "Đóng",
+  "pause": "Tạm dừng",
+  "resume": "Tiếp tục",
+  "pausing": "Đang tạm dừng…",
+  "resuming": "Đang tiếp tục…",
+  "pauseAll": "Tạm dừng hết",
+  "resumeAll": "Tiếp tục hết",
+  "cancel": "Hủy tải",
+  "cancelling": "Đang hủy…",
+  "cancelAsk": "{{name}}: hủy tải về? Phần đã tải ({{got}}/{{size}}) sẽ bị xóa, và tính năng này tắt. Bật lại để tải từ đầu.",
+  "pausedAt": "Đã tạm dừng ở {{pct}}%",
+  "of": "{{pct}}% của {{size}}",
+  "starting": "Đang bắt đầu…",
+  "paused": "Đã tạm dừng",
+  "retrying": "Mất kết nối. Đang thử lại…",
+  "lowSpace": "Đã tạm dừng: sắp hết dung lượng. Cần trống {{need}} trên {{place}}, hiện còn {{free}}. Dọn bớt chỗ là nó tự tải tiếp.",
+  "lowSpaceShort": "Đã tạm dừng: sắp hết dung lượng",
+  "waitingRetry": "Đang chờ thử lại: {{list}}",
+  "note": "Các bản tải về tự chạy tiếp khi Loner-Strike đang mở, và tải tiếp từ chỗ dừng lần sau bạn mở app.",
+  "manage": "Tải về & tính năng",
+  "nothing": "Không có gì đang tải.",
+  "failed": "Không thay đổi được các bản tải về.",
+  "what": {
+    "ai": "Trò chuyện AI",
+    "speech": "model giọng nói",
+    "orders": "model hiểu lệnh",
+    "live": "model giọng cho câu nói trực tiếp"
+  },
+  "page": {
+    "title": "Tải về & tính năng",
+    "note": "Mọi thứ Loner-Strike tải về cho máy tính này, ở một chỗ. Game của bạn và các server của bạn trên máy này dùng chung.",
+    "machine": "Máy tính này: {{cores}} luồng · {{ram}} RAM",
+    "machineGpu": "Máy tính này: {{cores}} luồng · {{ram}} RAM · {{gpu}}",
+    "noCard": "không có card đồ họa dùng được",
+    "loadFailed": "Không tải được danh sách tải về. Thử lại sau giây lát.",
+    "runFull": "Chạy thiết lập đầy đủ",
+    "autoOn": "Bật tính năng khi tải xong",
+    "autoOnNote": "Khi tắt mục này, chúng tải về rồi chờ bạn bật ở “Chơi > Bot > AI & giọng nói”.",
+    "switchesIn": "Bật tắt và đổi cài đặt của chúng ở <bots>Chơi > Bot > AI & giọng nói</bots>.",
+    "downloaded": "Đã tải về",
+    "notDownloaded": "Chưa tải về",
+    "downloading": "Đang tải… {{pct}}%",
+    "unpacking": "Đang giải nén…",
+    "download": "Tải về",
+    "downloadSize": "Tải về {{size}}",
+    "remove": "Gỡ",
+    "removing": "Đang gỡ…",
+    "starting": "Đang bắt đầu…",
+    "switching": "Đang chuyển…",
+    "saving": "Đang lưu…",
+    "ai": "Trò chuyện AI",
+    "aiNote": "Trò chuyện bằng AI: bot đáp lại như người chơi thật và hiểu điều bạn hỏi.",
+    "aiRemoveAsk": "Gỡ {{name}} ({{size}}) khỏi máy tính này? Trò chuyện AI sẽ tắt cho đến khi bạn tải lại.",
+    "speech": "Model giọng nói",
+    "speechNote": "Cho “Nói chuyện với bot”, và lệnh giọng nói trên các server của bạn ở đây.",
+    "speechRemoveAsk": "Gỡ model giọng nói? Lệnh giọng nói sẽ tắt trên mọi server ở đây, cả “Nói chuyện với bot” cũng vậy.",
+    "orders": "Model hiểu lệnh",
+    "ordersNote": "Đi kèm Trò chuyện AI hoặc model giọng nói: bot hiểu lệnh dù nói theo kiểu gì.",
+    "ordersRemoveAsk": "Gỡ model hiểu lệnh ({{size}})? Bot vẫn làm theo những lệnh chúng biết.",
+    "pack": "Gói giọng bot",
+    "packNote": "Giọng của các bot. Nó cũng tự tải về lần đầu bạn mở server.",
+    "packNotYet": "Chưa có",
+    "live": "Model giọng cho câu nói trực tiếp",
+    "liveNote": "Tạo những câu gói giọng không có, bằng chính giọng của bot. Chỉ chạy khi có trận đang mở ở đây.",
+    "liveRemoveAsk": "Gỡ model giọng ({{size}})? Câu nói trực tiếp sẽ tắt. Gói giọng vẫn giữ.",
+    "kept": "Mod và map giữ lại để cài lại",
+    "keptNote": "Để khi cài lại không phải tải lại chúng.",
+    "light": "Nhẹ",
+    "full": "Đầy đủ",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Khuyên dùng cho máy này",
+    "ok": "Chạy được trên máy này",
+    "slow": "Chậm trên máy này"
+  },
+  "fitWhy": {
+    "card": "Tốt nhất khi có card đồ họa",
+    "apple": "Chạy trên phần đồ họa của chip",
+    "measured": "Theo kết quả đo trên máy này",
+    "memory": "Cần 16 GB RAM trên Mac",
+    "small-card": "Card đồ họa quá yếu cho nó",
+    "no-card": "Cần card đồ họa dùng được"
+  },
+  "linkGetMore": "Tính năng AI và các bản tải về khác: Tải về & tính năng",
+  "linkBots": "Tải về, dung lượng và Gỡ: Cài đặt > Tải về & tính năng",
+  "specs": {
+    "needs": "Cần gì:",
+    "here": {
+      "rec": "Chạy tốt trên máy này:",
+      "ok": "Chạy được trên máy này:",
+      "slow": "Chậm trên máy này:",
+      "no": "Không chạy được trên máy này:"
+    },
+    "why": {
+      "measured": "một lệnh mất {{ms}} ms ở đây.",
+      "card": "nó chạy trên card đồ họa ({{gpu}}).",
+      "cpu": "nó chạy trên CPU ({{cores}} luồng).",
+      "few-threads": "{{cores}} luồng, nên chậm hơn một chút.",
+      "apple": "chip Apple với 16 GB chạy nó nhanh.",
+      "not-measured": "nó được chọn khi bản nhỏ đã chạy ở đây và cho thấy đủ nhanh.",
+      "fits": "{{cores}} luồng và {{ram}} RAM.",
+      "full-fits": "máy chạy được cả bản Đầy đủ, trò chuyện hay hơn.",
+      "below-min": "{{cores}} luồng và {{ram}} RAM là dưới mức nó cần.",
+      "near-min": "{{cores}} luồng và {{ram}}: đủ, hơi dưới mức khuyên dùng.",
+      "any": "không có gì phải chạy, các câu được làm sẵn.",
+      "no-avx2": "CPU không có AVX2 (Intel trước 2013, AMD trước 2015).",
+      "live": {
+        "measured": "một câu tạo ở đây đã kịp lúc.",
+        "apple": "chip Apple với 16 GB tạo một câu trong khoảng nửa giây.",
+        "memory": "Mac cần 16 GB RAM cho nó.",
+        "card": "{{gpu}} đủ chỗ cho nó.",
+        "small-card": "{{gpu}} có quá ít bộ nhớ riêng cho nó; trên CPU một câu mất khoảng 5 s.",
+        "no-card": "không có card đồ họa dùng được; trên CPU một câu mất khoảng 5 s.",
+        "measuredSlow": "một câu tạo ở đây mất hơn 3 s, nên bot nói các câu trong gói và gõ phần còn lại."
+      }
+    },
+    "more": "Máy tối thiểu, khuyên dùng và máy chậm hơn",
+    "min": "Tối thiểu:",
+    "rec": "Khuyên dùng:",
+    "weaker": "Trên máy chậm hơn:",
+    "measured": "Đo trên:",
+    "estimated": "(ước tính từ các lần đo)",
+    "feature": {
+      "orders_small": {
+        "name": "Hiểu lệnh (Small)",
+        "short": "Chạy được trên hầu hết PC. Card đồ họa giúp nhanh hơn nhưng không bắt buộc.",
+        "min": "CPU có AVX2 (Intel từ 2013, AMD từ 2015), 2 luồng trống và 4 GB RAM; 0,4 GB ổ đĩa. Không cần card đồ họa.",
+        "rec": "4 luồng và 8 GB, hoặc card đồ họa bất kỳ còn trống 1 GB: lệnh được hiểu trong chưa tới nửa giây.",
+        "weaker": "Lệnh nào không hiểu được trong 1,5 s sẽ chuyển sang bộ so khớp câu có sẵn của game, nên lệnh đơn giản như “hold B” hay “rush A” vẫn chạy. Không có AVX2 thì bộ so khớp câu đọc mọi lệnh."
+      },
+      "orders_big": {
+        "name": "Hiểu lệnh (Big)",
+        "short": "Hiểu nhiều hơn. Tốt nhất với card đồ họa còn trống 2 GB, hoặc chip Apple với 16 GB.",
+        "minDisk": "CPU có AVX2, 4 luồng và 8 GB RAM; {{disk}} ổ đĩa.",
+        "rec": "Card đồ họa còn trống 2 GB (khoảng 40 ms mỗi lệnh), hoặc chip Apple với 16 GB. Chỉ có CPU thì mất 0,6 đến 1,3 s.",
+        "weaker": "Chỉ được chọn ở máy trả lời trong khoảng một giây; nơi khác dùng bản nhỏ, và lệnh không hiểu được trong 1,5 s sẽ chuyển sang bộ so khớp câu."
+      },
+      "ai_light": {
+        "name": "Trò chuyện AI (Nhẹ)",
+        "short": "Chạy được trên hầu hết PC trong mười năm gần đây: 4 luồng và 8 GB RAM.",
+        "min": "CPU 4 luồng và 8 GB RAM (dùng khoảng 1,2 đến 1,6 GB khi chạy); 0,55 GB ổ đĩa. Không cần card đồ họa: chạy trên mọi CPU 64-bit, và tự chọn bản dựng nhanh nhất cho CPU đó.",
+        "rec": "8 luồng: trả lời trong khoảng 1 đến 2,5 s. Trên card đồ họa đủ chỗ cho nó (Vulkan: NVIDIA, AMD hoặc Intel; khoảng 1 GB bên cạnh câu nói trực tiếp và model hiểu lệnh) khoảng 0,2 s. Chip Apple trả lời trong khoảng một phần mười giây.",
+        "weaker": "Câu trả lời nào không kịp sẽ thành một câu viết sẵn, nên bot luôn trả lời; trên máy chậm hơn thì nhiều câu viết sẵn hơn."
+      },
+      "ai_full": {
+        "name": "Trò chuyện AI (Đầy đủ)",
+        "short": "Cần CPU mạnh (12 luồng và 16 GB RAM, khuyên dùng 16 luồng), hoặc card đồ họa còn trống khoảng 2 GB.",
+        "min": "6 nhân / 12 luồng và 16 GB RAM (dùng khoảng 2,7 GB khi chạy); 1,3 GB ổ đĩa. Không cần card đồ họa.",
+        "rec": "Card đồ họa còn trống khoảng 2 GB bên cạnh câu nói trực tiếp và model hiểu lệnh: trả lời trong khoảng 0,25 s. Trên CPU, 8 nhân / 16 luồng và 16 GB trở lên: khoảng 1,5 đến 3 s. Chip Apple trả lời trong khoảng 0,2 s.",
+        "weaker": "Dưới 12 luồng hoặc 16 GB vẫn chạy, nhưng trả lời chậm hơn và nhiều câu thành câu viết sẵn hơn: ở đó bản Nhẹ là lựa chọn tốt hơn."
+      },
+      "voices_pack": {
+        "name": "Giọng bot (gói giọng)",
+        "short": "Chạy được trên mọi máy: các câu được làm sẵn.",
+        "minDisk": "Mọi máy tính; {{disk}} ổ đĩa.",
+        "rec": "Mọi máy tính.",
+        "weaker": "Không có gì phải chạy: các câu được phát nguyên như vậy."
+      },
+      "voices_live": {
+        "name": "Câu nói trực tiếp",
+        "short": "Cần card đồ họa 4 GB (khuyên dùng 6 GB), hoặc chip Apple với 16 GB.",
+        "min": "Card đồ họa có 4 GB bộ nhớ riêng (NVIDIA, AMD hoặc Intel, qua Vulkan), hoặc chip Apple M với 16 GB; 2,3 GB ổ đĩa.",
+        "rec": "Card đồ họa 6 GB trở lên: một câu trong khoảng nửa giây (0,7 s khi đang trong trận trên RTX 2080 Ti). Chip Apple M với 16 GB trở lên: khoảng 0,5 s.",
+        "weaker": "Trên CPU một câu mất khoảng 5 s, quá chậm để nói trực tiếp: bot nói những gì gói giọng có và gõ phần còn lại. Nếu một câu ở đây mất hơn 3 s, câu nói trực tiếp tự tắt lại."
+      },
+      "speech_base": {
+        "name": "Nói chuyện với bot (Base)",
+        "short": "Chạy được trên hầu hết PC: CPU từ 2015 trở đi (có AVX2).",
+        "min": "CPU có AVX2 (Intel từ 2013, AMD từ 2015) và 4 luồng; 0,15 GB ổ đĩa. Không cần card đồ họa.",
+        "rec": "8 luồng trở lên: một câu ngắn được nghe ra trong khoảng 0,25 đến 0,4 s. Có card đồ họa (Vulkan: NVIDIA, AMD hoặc Intel) thì khoảng một phần mười giây.",
+        "weaker": "Ít luồng hơn thì câu bạn nói hiện ra lâu hơn (khoảng 0,7 s với 2 luồng). Không có AVX2 thì không chạy được: hãy gõ lệnh thay vào đó."
+      },
+      "speech_small": {
+        "name": "Nói chuyện với bot (Small)",
+        "short": "Nghe đúng nhiều từ hơn. Cần 16 luồng (khuyên dùng 24), hoặc card đồ họa.",
+        "min": "CPU 16 luồng có AVX2; 0,2 GB ổ đĩa.",
+        "rec": "Card đồ họa (Vulkan: NVIDIA, AMD hoặc Intel): một câu ngắn trong khoảng 0,1 s (0,3 s khi đang trong trận, tính cả lúc hết câu). Trên CPU, 24 luồng trở lên: khoảng 0,7 s.",
+        "weaker": "Dưới 16 luồng một câu mất khoảng 2 s mới được nghe ra: ở đó bản Base là lựa chọn tốt hơn."
+      }
+    }
+  }
+}

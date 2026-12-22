@@ -34,7 +34,7 @@
   "banNote": {
     "lift": "Admin hoặc chủ server có thể gỡ ban trong “Quản lý > Ban”.",
     "liftYou": "Bạn có thể gỡ ban trong “Quản lý > Ban”.",
-    "timed": "Ban có thời hạn cũng hết khi game hoặc server khởi động lại."
+    "timedKept": "Lệnh ban vẫn còn qua các lần khởi động lại và cập nhật: Loner-Strike áp lại nó khi app đang mở."
   },
   "banning": "Đang ban…",
   "bringing": "Đang kéo về…",

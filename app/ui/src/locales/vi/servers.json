@@ -16,7 +16,19 @@
     "restartAndJoin": "Khởi động lại và vào"
   },
   "stateTag": {
-    "cantReach": "Không kết nối được"
+    "cantReach": "Không kết nối được",
+    "notAnswering": "Đang chạy · không phản hồi",
+    "notAnsweringWhy": "Tiến trình của nó vẫn chạy, nhưng console đã lâu không phản hồi."
+  },
+  "serverUpdates": {
+    "waiting": "Có bản cập nhật đang chờ cho server này ({{what}}).",
+    "whatsInThem": "Có gì mới",
+    "hide": "Ẩn đến khi có bản mới",
+    "title": "Bản cập nhật đang chờ cho {{name}}",
+    "madeHere": "Được tạo ở đây trên máy tính của bạn, rồi tải lên server nếu server ở máy khác. Cài đặt, admin và map của server vẫn giữ nguyên.",
+    "settingsOnHealth": "Cài đặt cho việc này nằm ở “Tình trạng”.",
+    "openHealth": "Mở Tình trạng",
+    "close": "Đóng"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Bản cập nhật đang chờ đến lượt: server khác đang được cập nhật.",
@@ -99,7 +111,14 @@
     "settingUpALinuxServer": "Thiết lập server Linux",
     "stepByStepFromRenting": "Từng bước, từ thuê máy đến trận đầu tiên",
     "settingUpALinuxServer2": "thiết lập server Linux",
-    "joiningBusy": "Đang vào…"
+    "joiningBusy": "Đang vào…",
+    "noGameTitle": "Mở server cần có game",
+    "needsGame": "Server được tạo từ bản Counter-Strike 1.6 hoặc Condition Zero của chính bạn: cài game trước đã.",
+    "needsGameLong": "Server được tạo từ bản Counter-Strike 1.6 hoặc Condition Zero của chính bạn, và bạn vào server bằng game đó, nên Loner-Strike cần có game trên máy tính này trước. Loner-Strike không tìm thấy game nào ở đây.",
+    "needsSetup": "Thiết lập Loner-Strike trong game của bạn trước: server được tạo từ đó.",
+    "notSetUpTitle": "Thiết lập Loner-Strike trước",
+    "notSetUpText": "Loner-Strike đã tìm thấy {{game}}, nhưng chưa được thiết lập ở đó. Server được tạo từ game của bạn có Loner-Strike bên trong (chế độ, plugin và map của nó), nên hãy thiết lập trước, rồi tạo server ở đây.",
+    "setItUp": "Thiết lập"
   },
   "lockedFor": {
     "adminsOnly": "Chỉ admin",
@@ -161,6 +180,10 @@
     "thisNeedsTheServerRunning": "Mục này cần server đang chạy, mà {{host}} không phản hồi.",
     "thisNeedsTheServerRunning2": "Mục này cần server đang chạy. Chủ server hoặc admin sẽ bật nó.",
     "thisNeedsTheServerRunning3": "Mục này cần server đang chạy.",
+    "stoppedModes": "Chọn chế độ khởi động ở đây hoặc ở “Bật với chế độ” bên trên, rồi bật server. Khi server đang chạy, trang này đổi chế độ ngay lập tức.",
+    "stoppedSettings": "Các cài đặt này được đọc từ server đang chạy. Khởi động server để xem và thay đổi.",
+    "stoppedBots": "Các cài đặt này được đọc từ server đang chạy. Khởi động server để xem và thay đổi. Server khởi động với số bot của lần trước (server mới khởi động với 9 bot).",
+    "startsInMode": "Chế độ khi khởi động",
     "connectingToTheServer": "Đang kết nối tới server…",
     "theServerIsntAnsweringYet": "Server chưa phản hồi.",
     "openTheConsole": "Mở console",
@@ -171,7 +194,7 @@
     "getMaps": "Tải map",
     "backToMaps": "Quay lại map",
     "rules": "Luật chơi",
-    "funEffects": "Vui nhộn & hiệu ứng",
+    "funEffects": "Hiệu ứng",
     "modsCopiedTo": "Đã sao chép mod sang {{name}}",
     "startingIn": "Đang bật {{name}} với chế độ {{mode}}…",
     "itsOwnersLonerStrike": "Loner-Strike của chủ server",
@@ -234,7 +257,16 @@
     "unsavedChanges": "Có thay đổi chưa lưu",
     "giveTheServerAName": "Đặt tên cho server.",
     "visibilityChange": "{{visibility}}. Đổi mục này, mật khẩu và địa chỉ trong <TabLink>Ai được vào</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, có mật khẩu vào server. Đổi mục này, mật khẩu và địa chỉ trong <TabLink>Ai được vào</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, có mật khẩu vào server. Đổi mục này, mật khẩu và địa chỉ trong <TabLink>Ai được vào</TabLink>.",
+    "otherFolders": "Thư mục khác mà game có thể đọc",
+    "otherFoldersInfo": "Thư mục trên máy của server, mỗi dòng một thư mục, mà game của server được đọc ngoài thư mục riêng của nó: map hay nội dung khác bạn để ở nơi khác, như /mnt/maps. Game không thay đổi được chúng. Một link trong thư mục server trỏ sang nơi khác giờ không còn đủ: game bị rào trong thư mục riêng của nó và các thư mục này.",
+    "foundLinked": "Các thư mục này được link từ thư mục của server này. Có thể chính game đã tạo các link đó.",
+    "allowFolder": "Cho phép",
+    "foundLinkedHow": "Chỉ cho phép những thư mục bạn tự tạo cho server này, như map bạn để trên ổ đĩa khác. Thư mục được cho phép sẽ vào danh sách bên trên; lưu để dùng chúng.",
+    "notThese": "Bỏ qua",
+    "blockedLinks": "Game của server không còn theo được các link này trong thư mục server: chúng dẫn vào thư mục home, thư mục hệ thống hoặc thư mục của server khác, những nơi sandbox của game không cho nó vào. Map hay model mà chúng trỏ tới sẽ không mở được.",
+    "blockedLinksHow": "Sao chép hoặc chuyển thứ chúng trỏ tới vào thư mục server, hoặc vào một thư mục của riêng bạn bên ngoài thư mục home (như /mnt/maps) rồi cho phép thư mục đó ở trên.",
+    "gotIt": "Đã hiểu"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Đã lưu, nhưng {{server}} chưa có trong danh sách server: {{error}}",
@@ -385,7 +417,7 @@
     "closeWithoutMakingIt": "Đóng không tạo",
     "couldntCheckTheServer": "Không kiểm tra được server.",
     "connectingTo": "Đang kết nối tới {{host}}…",
-    "sameModesSettingsAdminsAnd": "Cùng chế độ, cài đặt, admin và map như game của bạn",
+    "sameModesSettingsAdminsAnd": "Cùng chế độ, cài đặt, admin, plugin và map như game của bạn",
     "copyThisServersSetup": "Sao chép thiết lập của server này",
     "theBasicsClassicDeathmatchKnife": "Cơ bản: cổ điển, deathmatch, dao, surf và các chế độ có sẵn khác",
     "settingUpOnItTakes": "Đang thiết lập trên {{host}}. Mất 5 đến 15 phút. Giữ Loner-Strike mở cho đến khi xong.",
@@ -448,7 +480,8 @@
     "myGame": "Game của tôi",
     "startFresh": "Bắt đầu mới",
     "portUsedBy": "{{port}} bởi “{{server}}”",
-    "portUsedByHltv": "{{port}} bởi HLTV của “{{server}}”"
+    "portUsedByHltv": "{{port}} bởi HLTV của “{{server}}”",
+    "makingTheServer": "Đang tạo server…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Đóng mà không thêm server?",
@@ -477,9 +510,9 @@
     "useAJoinPasswordFor": "Dùng mật khẩu vào server cho trận riêng tư. Đổi mật khẩu khi có ai đó không nên vào nữa.",
     "onlyInstallModsMapsAnd": "Chỉ cài mod, map và plugin từ nguồn bạn tin tưởng: plugin chạy trên máy tính hoặc máy thuê của bạn.",
     "letTheRightPeopleIn": "Cho đúng người vào",
-    "thisNetworkOnlyYourWi": "Mạng này: chỉ Wi-Fi hoặc LAN của bạn. Ai có địa chỉ: bạn bè được bạn gửi địa chỉ. Hiện trên Steam: bất kỳ ai, và địa chỉ của server hiện công khai (với server trên PC của bạn, đó là địa chỉ mạng nhà bạn).",
+    "thisNetworkOnlyYourWi": "Mạng này: chỉ Wi-Fi hoặc LAN của bạn. Ai có địa chỉ: bạn bè được bạn gửi địa chỉ. Hiện trên Steam: bất kỳ ai, và địa chỉ của server hiện công khai (với server trên máy tính của bạn, đó là địa chỉ mạng nhà bạn).",
     "friendsOutsideYourNetworkNeed": "Bạn bè ngoài mạng của bạn cần đường vào: chuyển tiếp cổng UDP của server trên router, hoặc tất cả cùng chơi qua LAN ảo (ZeroTier, Radmin VPN, Tailscale). Xem tab “Ai được vào” của server.",
-    "onWindowsAllowLonerStrike": "Trên Windows, hãy cho phép Loner-Strike và server qua tường lửa khi được hỏi, nếu không người khác sẽ không kết nối được. Lỡ nhấn “Cancel”? Vào “Windows Security > Allow an app through firewall > hlds.exe”: tích “Private” và “Public”.",
+    "onWindowsAllowLonerStrike": "Trên Windows, hãy cho phép Loner-Strike và server qua tường lửa khi được hỏi, nếu không người khác sẽ không kết nối được. Lỡ nhấn “Cancel”? Vào “Windows Security > Allow an app through firewall > Loner-Strike game server”: tích “Private” và “Public”.",
     "shareTheWorkSharedControl": "Chia sẻ công việc (Cùng quản lý)",
     "inviteOnlyPeopleYouTrust": "Chỉ mời người bạn tin tưởng, và cho họ bắt đầu làm điều hành viên: kick, cấm chat, ban ngắn hạn và đổi map là đủ cho hầu hết các tối.",
     "makeSomeoneAnAdminWhen": "Cho ai đó làm admin khi họ cần đổi cài đặt, chế độ, map và khởi động lại. “Ai được vào”, mật khẩu, máy và việc xóa vẫn do bạn giữ.",
@@ -641,7 +674,7 @@
     "mods": "Mod",
     "skinsModels": "Skin & model",
     "sounds": "Âm thanh",
-    "getMore": "Tải thêm",
+    "getMore": "Tải map & thêm",
     "communityContent": "Nội dung cộng đồng",
     "server": "Server",
     "game": "Game",
@@ -706,6 +739,10 @@
       "label": "Game chạy trong sandbox",
       "why": "Service của game là từ bản Loner-Strike cũ hơn. Nó được cập nhật ở lần bật server tiếp theo."
     },
+    "applimits": {
+      "label": "Thay đổi của chính Loner-Strike cũng chạy trong sandbox",
+      "why": "Máy này không chạy được những gì Loner-Strike làm trong thư mục server (tải lên, cài đặt, chỉnh sửa) với các giới hạn của game, nên phần đó chạy không có giới hạn. Cần systemd 245 trở lên (Ubuntu 20.04, Debian 11 trở về sau) và sudo không cần mật khẩu cho user mà Loner-Strike đăng nhập."
+    },
     "memory": {
       "why": "Bộ nhớ gần cạn, nên máy có thể chậm đi hoặc dừng server. Giảm bot hoặc server trên máy này sẽ đỡ, hoặc dùng gói nhiều RAM hơn."
     },
@@ -716,5 +753,111 @@
       "label": "Log được kiểm soát",
       "why": "Không có gì cắt bớt log của server, nên log cứ lớn dần đến khi đầy ổ đĩa. Loner-Strike có thể cắt bớt mỗi ngày một lần."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Cho phép người chơi dùng bản game riêng<span>Mỗi người nhận một ID riêng không thể trùng với ai khác. Từ lần khởi động tới</span>",
+    "allowPlayersWithTheirOwn2": "Cho phép người chơi dùng bản game riêng",
+    "onFromTheNextStart": "Từ lần khởi động tới, người chơi dùng bản game riêng vào được",
+    "offFromTheNextStart": "Từ lần khởi động tới, người chơi dùng bản game riêng không vào được",
+    "ownReunionSafe": "Server này dùng Reunion do bạn tự cài, và reunion.cfg của nó an toàn. Người chơi dùng bản game riêng vào được",
+    "ownReunionUnsafe": "Server này dùng Reunion do bạn tự cài, và reunion.cfg của nó không an toàn: một người chơi có thể lấy ID của người khác. Loner-Strike để nguyên và server vẫn khởi động. Để an toàn, đặt các dòng này trong reunion.cfg, rồi khởi động lại server:",
+    "ownReunionSalt": "(32 chữ cái và chữ số, không bắt đầu bằng 0)",
+    "ownReunionUnknown": "Server này dùng Reunion do bạn tự cài, nhưng không kiểm tra được reunion.cfg của nó",
+    "claimWaiting": "Đang chờ game của bạn vào và nhận server này là của bạn (còn {{secs}} s)",
+    "claimDone": "Game của bạn đã nhận server này: bạn là chủ server khi vào từ máy tính này",
+    "claimRefused": "Server đã từ chối yêu cầu của game bạn. Nhấn “Vào” lần nữa",
+    "claimOtherId": "Một bản game khác đã nhận server này trước đó. Để nhận bằng bản này, gỡ chủ server cũ ở trang “Admin” của server, rồi nhấn “Vào” lần nữa",
+    "claimExpired": "Game của bạn không nhận server kịp. Nhấn “Vào” lần nữa"
+  },
+  "sections": {
+    "overview": "Tổng quan",
+    "game": "Game",
+    "players": "Người chơi",
+    "library": "Thư viện",
+    "advanced": "Nâng cao",
+    "why": {
+      "overview": "Có chạy không, người ta vào được không",
+      "game": "Chơi gì và chơi thế nào",
+      "players": "Ai đang chơi, ai quản lý, họ đã làm gì",
+      "library": "Server có gì và gửi gì cho người chơi",
+      "advanced": "Đặt một lần, ít khi đổi"
+    },
+    "attn": {
+      "reports_other": "{{count}} báo cáo đang chờ",
+      "updates_other": "{{count}} bản cập nhật Loner-Strike đang chờ"
+    },
+    "needsLook": "Cần xem"
+  },
+  "nextSteps": {
+    "title": "Bước tiếp theo cho server mới",
+    "left_other": "Còn {{count}}/{{total}}",
+    "doneWord": "xong",
+    "mode": "Chọn chế độ",
+    "modeNote": "Game > Chế độ, hoặc ô chế độ cạnh “Bật server”.",
+    "maps": "Đặt xoay vòng map",
+    "mapsNote": "Game > Xoay vòng & bổ sung: các map server chơi, theo thứ tự.",
+    "join": "Quyết định ai được vào",
+    "joinNote": "Mật khẩu, và có hiện trong danh sách server hay không.",
+    "admin": "Thêm admin",
+    "adminNote": "Người chơi > Admin: ai được chạy lệnh trên server, bạn trước tiên."
+  },
+  "sendBack": {
+    "what": "Một bản cập nhật của server này không cài được trên máy của nó, và bản trước đó chưa được đưa về lại. Loner-Strike tự thử lại vài phút một lần. Server vẫn dừng cho đến khi bản cũ về lại, nên không bao giờ chạy khi mới cập nhật một nửa.",
+    "putBack": "Đưa server này về bản tốt gần nhất",
+    "puttingBack": "Đang đưa về…",
+    "reinstall": "Cài lại file của server này",
+    "reinstalling": "Đang cài lại…",
+    "how": "Đưa về bản tốt gần nhất là gửi lại lên máy của server các file nó có trước bản cập nhật. Nếu việc đó cứ thất bại (lý do ở trên), cài lại sẽ gửi lại mọi thứ như phiên bản Loner-Strike này có: server của Valve được kiểm tra, rồi đến bộ não bot và từng file. Cài đặt, thống kê và ban của server vẫn giữ. Sau cả hai cách, bản cập nhật sẽ được đề xuất lại.",
+    "putBackDone": "Server đã về bản tốt gần nhất.",
+    "reinstallGoing": "Đang cài lại file. Khởi động server khi xong.",
+    "short": "Một bản cập nhật không cài được trên máy của server và bản tốt gần nhất chưa về lại, nên server vẫn dừng. Mở server để đưa nó về."
+  },
+  "status": {
+    "headUp": "Đang chạy map {{map}} · {{who}}/{{max}}",
+    "headConnecting": "Đang chạy · đang kết nối…",
+    "headQuiet": "Đang chạy, nhưng không phản hồi",
+    "headStopped": "Đã dừng",
+    "headCrashed": "Dừng sau khi crash",
+    "noteUp": "Bạn bè vào được rồi.",
+    "noteConnecting": "Đang khởi động. Mất vài giây.",
+    "noteQuiet": "Tiến trình vẫn chạy nhưng console không phản hồi, nên ở đây không biết server đang chơi gì. Khởi động lại; nếu vẫn bị, xem",
+    "noteCrashed": "Server tự dừng. Chuyện gì đã xảy ra và nên thử gì có ở",
+    "noteStopped": "Khởi động server, rồi gửi địa chỉ cho bạn bè.",
+    "toHealth": "Tình trạng ›",
+    "friendsJoin": "Bạn bè vào tại",
+    "reachMachine": "Trên internet tại địa chỉ của máy server.",
+    "reachDirect": "Từ internet (“Trực tiếp” đang bật). Trong Wi-Fi của bạn: {{lan}}.",
+    "reachPlayit": "Từ internet qua playit.gg, khi Loner-Strike đang mở. Trong Wi-Fi của bạn: {{lan}}.",
+    "reachLan": "Server đặt là “Mạng này”: chỉ người dùng Wi-Fi hoặc LAN của bạn vào được.",
+    "reachLanOnly": "Hiện chỉ dùng được trong Wi-Fi hoặc LAN của bạn.",
+    "lanUnknown": "Không xác định được địa chỉ của máy tính này trong mạng của bạn (máy không ở trong mạng nào, hoặc chỉ qua VPN hay card mạng ảo). Tìm địa chỉ IPv4 trong cài đặt mạng; bạn bè vào bằng địa chỉ đó kèm :{{port}}.",
+    "lanUnknownShort": "chưa rõ địa chỉ (xem cài đặt mạng)",
+    "letThemIn": "Cho bạn bè ở nơi khác vào ›",
+    "copyInvite": "Sao chép lời mời",
+    "copyAddress": "Sao chép địa chỉ",
+    "copiedInvite": "Đã sao chép lời mời. Dán cho bạn bè nhé.",
+    "copiedAddress": "Đã sao chép địa chỉ",
+    "copyFailed": "Không sao chép được",
+    "whoFinds": "Ai tìm thấy",
+    "withPassword": " · mật khẩu {{pw}}",
+    "noPassword": " · không mật khẩu",
+    "listedNote": "Ai cũng tìm thấy trong tab Internet của game.",
+    "unlistedNote": "Người lạ không tìm thấy; bạn bè cần địa chỉ.",
+    "lanNote": "Chỉ người trong mạng của bạn thấy server.",
+    "lsListed": "Server cũng có trong danh sách server Loner-Strike.",
+    "change": "Đổi ›"
+  },
+  "startsWith": {
+    "note": "{{name}} đang dừng: server sẽ khởi động với những gì bạn đặt ở đây."
+  },
+  "scope": {
+    "own": "Của riêng {{name}}. Phần của game bạn nằm ở {{where}}."
+  },
+  "firewall": {
+    "ask": "Cho máy tính khác vào {{name}}? Tường lửa Windows chặn server mới cho đến khi được cho phép. Loner-Strike có thể thêm một quy tắc cho nó, tên “{{rule}}”: Windows sẽ hỏi bạn xác nhận (hộp thoại quản trị viên từ Windows PowerShell). Nếu không, Windows có thể tự hỏi, với tên chương trình của server là “Loner-Strike game server”.",
+    "allow": "Cho phép và khởi động",
+    "waiting": "Đang chờ Windows…",
+    "without": "Khởi động không thêm quy tắc",
+    "failed": "Windows không thêm quy tắc tường lửa. Server vẫn khởi động."
   }
 }

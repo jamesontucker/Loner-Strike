@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Chuyện xảy ra ở đâu",
+    "yourDeaths": "Lần chết của bạn",
+    "theirDeaths": "Lần chết của họ",
+    "noMap": "Map của huấn luyện viên cần map {{map}} trong game của bạn.",
+    "loading": "Đang lấy map của huấn luyện viên…",
+    "death": "Round {{round}}, {{t}} s: {{of}} bị {{by}} hạ gục",
+    "pin": "Ghi chú {{n}}",
+    "label": "Map {{map}} của huấn luyện viên: lần chết của bạn, của họ, và chỗ các ghi chú của huấn luyện viên chỉ tới",
+    "drawing": "Đang vẽ map…",
+    "noPicture": "Không vẽ được hình map; các lần chết và ghi chú vẫn hiện."
+  },
+  "words": {
+    "writing": "Huấn luyện viên đang viết…",
+    "written": "Ghi chú đã viết"
+  },
+  "half": {
+    "title": "Giữa trận: huấn luyện viên",
+    "score": "{{us}} : {{them}} sau {{round}} round",
+    "kind": {
+      "keep": "Đang hiệu quả",
+      "cost": "Đang hại bạn",
+      "try": "Hiệp sau",
+      "later": "Khi bạn lại đánh bên {{side}}"
+    },
+    "none": "Hiệp một không có gì nổi bật.",
+    "what": "Từ những gì xảy ra ở hiệp một: tiền, các lần chết, trade, các site của họ và chiến thuật của bạn."
+  }
+}

@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Đã chấp nhận một lời mời",
     "madeAnInviteForA": "Đã tạo lời mời cho một điều hành viên",
     "typedInTheConsole": "Đã gõ vào console: {{command}}",
+    "changedTheChatCommands": "Đã đổi lệnh chat",
     "changedTheModesInThe": "Đã đổi các chế độ trong vote chế độ",
     "changedA5v5Match": "Đã đổi một trận 5v5",
     "sent": "Đã gửi {{cmd}}",
@@ -46,7 +47,8 @@
     "mutedAPlayer": "Đã cấm chat/mic một người chơi",
     "setFor": "Đã đặt {{cvar}} thành {{value}} cho chế độ {{mode}}",
     "setTo": "Đã đặt {{cvar}} thành {{value}}",
-    "changedAModeSetting": "Đã đổi một cài đặt chế độ"
+    "changedAModeSetting": "Đã đổi một cài đặt chế độ",
+    "madeAChange": "Đã thực hiện một thay đổi"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

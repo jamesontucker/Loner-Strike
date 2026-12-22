@@ -11,7 +11,7 @@
     "ban": "Ban",
     "isBanned": "Đã ban {{player}}",
     "banning": "Đang ban {{player}}…",
-    "aTimedBanAlsoEnds": "Ban có thời hạn cũng hết khi server khởi động lại.",
+    "timedBanKept": "Lệnh ban vẫn còn qua các lần khởi động lại và cập nhật: Loner-Strike áp lại nó khi app đang mở.",
     "banWeek": "Ban {{player}} một tuần? Nếu đang chơi, họ sẽ bị kick. {{note}}",
     "banGood": "Ban vĩnh viễn {{player}}? Nếu đang chơi, họ sẽ bị kick. {{note}}"
   },
