@@ -8,12 +8,20 @@ copy) with the same test build. Contact sheet: ~/loner-strike-bench/SITE-SHOTS-2
 - Done: C1, C2, P1, M1, S1, D1, D2, D3; K0-K3, K5, K6, K7 (plus Cups, Crest, New career retaken); H3 og.jpg (v=2.0.0);
   retakes maps.jpg, friends.jpg (+ app-friends), app-phone-server, tools (Create › Overview) and the Tools/editor/Studio
   shots site-shots takes.
-- Still to take (need the game running or a server, so a person): C3/P2/K8 overlay, K4 live match page,
-  play.jpg (Players in a live game), servers.jpg, app-servers, app-server-maps, app-website-status, crashes, roles-*,
-  health and replay (map simulator: a hidden server), demos. Kept from 1.0: radar (the new take drew a green
+- Taken 2026-12-22 afternoon (same r65b build; a hidden LAN server "Friday Frags" on 127.0.0.1, -nomaster, not
+  27015; the game from the agent's own copy, OK'd by the owner for this round): servers.jpg + app-servers (console,
+  no address on screen), app-server-maps, play.jpg + app-players (Players in a live game), health and replay (map
+  simulator, de_dust2), demos (three HLTV demos), P2 + K8 overlay (`overlay`: the overlay page composited over a
+  cs_havana game frame, Game tab), K4 `career-night` (a skipped league night played by bots on a hidden server,
+  watched live), the two new maps' renders `render-port` / `render-lab` (map viewer, 1092 x 682) and in-game
+  `br-port-game` (Battle Royale) and `ls-lab-game` (Last Stand, wave 1) for docs#br-port and docs#ls-lab.
+  Game frames are 1024 x 768: the PC has no monitor, so the game can't go bigger.
+- Not taken: C3 (a Career night is a listen server in your own game on 27015, which agents may not use; needs a
+  person), app-website-status (Linux only), roles-* (needs the live Discord/roles service), crashes (needs a real
+  crash). career-wcg is still the season 1 take ("Played without you"): the Quick start career stayed in Open
+  through the era's end, so it never qualified. Kept from 1.0: radar (the new take drew a green
   background), editor-compile (its log showed agent paths), editor-facesheet and editor-io (site-shots' steps no
   longer match the editor).
-
 Every picture the site still needs for 2.0, taken from the owner's final review build. Each placeholder on
 the site has a code (`data-shot="C1"` in site/docs.html, a `SCREENSHOT` comment next to it).
 

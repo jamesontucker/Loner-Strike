@@ -1228,8 +1228,8 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       <div class="window shots" data-set="servers" style="--shot-ratio: 1280 / 950">
         <div class="window-bar"><span></span><span></span><span></span>Loner-Strike</div>
         <figure class="shots-view">
-          <button type="button" class="tour-stage" aria-label="Open this screenshot larger"><img src="img/servers.jpg" alt="Your own server on a rented machine, with a live console" width="1280" height="950" loading="lazy"></button>
-          <figcaption class="tour-caption" aria-live="polite"><span class="tour-cap">Your own server on a rented machine, with a live console</span> <span class="tour-count"></span></figcaption>
+          <button type="button" class="tour-stage" aria-label="Open this screenshot larger"><img src="img/servers.jpg" alt="Your own server, with a live console" width="1280" height="950" loading="lazy"></button>
+          <figcaption class="tour-caption" aria-live="polite"><span class="tour-cap">Your own server, with a live console</span> <span class="tour-count"></span></figcaption>
         </figure>
       </div>
     </div>
@@ -2028,13 +2028,14 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   const SETS = {
     // docs/notes/SITE-SHOTLIST.md K7, K8
     practice: [later("practice", "Practice: the drills, with a grenade lineup picked")],
-    overlay: [later("overlay", "The overlay, over a game")],
+    overlay: [later("overlay", "The overlay over a game on your server: the mode, the map and the bots")],
     // from the 2.0 review build (a Quick start career, Ascension); docs/notes/SITE-SHOTLIST.md
     career: [
       v2("career-team", "Team: your five in 3D, and how they get along"),
       v2("career-home", "Home: the next night, what needs you, and the week"),
       v2("career-locker", "The Locker room: your players talk to you, and your answers stick"),
       v2("career-league", "The league table and the road through the season"),
+      v2("career-night", "A league match, live: everyone on the map, the kill feed and the score"),
       v2("career-scout", "Scouting the other clan's five"),
       v2("career-cups", "A weekend cup: one day, eight clans, prize money"),
       v2("career-wcg", "The World Cyber Gathering"),
@@ -2070,7 +2071,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       app("phone-server", "Run the game or a server from your phone", { tall: true }),
     ],
     servers: [
-      app("servers", "Your own server on a rented machine, with a live console"),
+      app("servers", "Your own server, with a live console"),
       app("server-maps", "Send your own maps to a server"),
       app("website-status", "Live player count for your website"),
     ],

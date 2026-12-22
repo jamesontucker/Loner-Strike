@@ -590,8 +590,10 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p class="crumb">Play</p>
   <h1>The overlay</h1>
   <p class="lead">Loner-Strike in a small window over your game: switch the mode, change the map, add bots and give orders without leaving it.</p>
-  <!-- SCREENSHOT: overlay (shot list P2) -->
-  <figure class="shot shot-pending" data-shot="P2" aria-hidden="true"><div><b>The overlay</b><span>Over a game on de_dust2, with its Game tab open</span></div></figure>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/overlay.webp" type="image/webp"><img src="img/2.0/overlay.png" alt="The overlay on the right of a game on cs_havana, on its Game tab: Classic, the map, bot difficulty Hard, 15 bots, Restart round, friendly fire and the time limit" width="1024" height="640" loading="lazy"></picture>
+    <figcaption>The overlay over a game on your own server, on its Game tab.</figcaption>
+  </figure>
   <h2 id="overlay-open">Open it</h2>
   <ul>
     <li>In a game you started or joined from Loner-Strike, press <span class="kbd">F9</span>, or say <code>/overlay</code>. It opens with your mouse free.</li>
@@ -1428,7 +1430,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="ls-start">Start it</h2>
   <ol>
     <li>On <b>Play</b>, set <b>Mode</b> to <b>Last Stand</b>.</li>
-    <li>Pick a map from <b>Maps for Last Stand</b>: ls_outpost, de_dust2, de_inferno, de_nuke, de_aztec or cs_office.</li>
+    <li>Pick a map from <b>Maps for Last Stand</b>: ls_outpost, ls_lab, de_dust2, de_inferno, de_nuke, de_aztec or cs_office.</li>
     <li>Press <b>Play Last Stand on</b> the map. Maps starting with <code>ls_</code> pick the mode by themselves.</li>
   </ol>
   <h2 id="ls-rounds">How a stand goes</h2>
@@ -1476,6 +1478,23 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>The keep in the north is the last stand; the armory is the shop.</li>
     <li>Supply drops land outside the west wall: take the ladder. Creatures can't climb.</li>
   </ul>
+  <h2 id="ls-lab">ls_lab</h2>
+  <p>Kestrel Annex, a research lab overrun by its own experiments, at night. Best for 8 to 24 players, safe at 32; players download only the map.</p>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/render-lab.webp" type="image/webp"><img src="img/2.0/render-lab.png" alt="ls_lab from above: the lab building around its atrium, the gallery, labs and offices, the yards outside" width="1092" height="682" loading="lazy"></picture>
+    <figcaption>ls_lab in the map viewer.</figcaption>
+  </figure>
+  <ul>
+    <li>The base is the atrium, open three floors up to a broken skylight, with a gallery all round it to shoot down from. Two stairs go up to it, and a ladder only defenders can climb.</li>
+    <li>Six gates: the cargo bay, the lobby, the service corridor and the blast door from the breached cells on the ground floor; the roof door from the helipad and the maintenance catwalk upstairs.</li>
+    <li>The security office is the armory, with the upgrade bench. The control room upstairs, one door and a window wall over the gallery, is the last stand.</li>
+    <li>Fliers drop in through the skylight, and bats roost in the hangar roof and drop on whoever goes in.</li>
+    <li>Perk machines stand at lab benches, with three mystery box spots. Supply drops land in the truck yard and on the helipad: out and back by the balcony ladders.</li>
+  </ul>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/ls-lab-game.webp" type="image/webp"><img src="img/2.0/ls-lab-game.png" alt="In the game on ls_lab: wave 1 with 29 creatures left, creatures in the atrium by the reception desk, and the gate list with four gates broken" width="1024" height="768" loading="lazy"></picture>
+    <figcaption>Last Stand on ls_lab: four gates are down and the creatures are in the atrium.</figcaption>
+  </figure>
   <h2 id="ls-settings">Settings</h2>
   <p><span class="kbd">F3</span> (or <code>say /ls</code>) in the game:</p>
   <div class="table"><table>
@@ -1511,7 +1530,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="br-start">Start it</h2>
   <ol>
     <li>On <b>Play</b>, set <b>Mode</b> to <b>Battle Royale</b>.</li>
-    <li>Pick br_valley, de_aztec, cs_italy, de_dust2, de_inferno or de_train. Maps starting with <code>br_</code> pick the mode by themselves.</li>
+    <li>Pick br_valley, br_port, de_aztec, cs_italy, de_dust2, de_inferno or de_train. Maps starting with <code>br_</code> pick the mode by themselves.</li>
     <li>Bots fill the server. A game only starts once a person has joined.</li>
   </ol>
   <h2 id="br-rounds">How a game goes</h2>
@@ -1563,6 +1582,23 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>A town, a factory, farms, a bunker (the best loot), radio hill (the best crate) and more.</li>
     <li>Bridges, fords and tunnels cross the river.</li>
   </ul>
+  <h2 id="br-port">br_port</h2>
+  <p>A harbor town climbing a hill above its port, on a summer evening. The same size as br_valley, with 32 spawns; players download only the map.</p>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/render-port.webp" type="image/webp"><img src="img/2.0/render-port.png" alt="br_port from above: the quays and cranes, the town on its terraces, the hills behind and the fuel tanks by the sea" width="1092" height="682" loading="lazy"></picture>
+    <figcaption>br_port in the map viewer.</figcaption>
+  </figure>
+  <ul>
+    <li>The port: a cargo ship at the main quay (its holds and strongroom below deck), two gantry cranes, warehouses, a container yard, the fishing harbor and a fuel depot with four tanks.</li>
+    <li>The town climbs from the market square over two terraces to the church and its bell tower; fort ruins, a cemetery and a villa on the hills; a lighthouse on the headland.</li>
+    <li>A whole level underneath: cellars, a cistern, the sewer, tunnels and sea caves, reached by stair trenches and ladder hatches. The best loot is in the customs vault down there and in the ship's strongroom.</li>
+    <li>The harbor is deep water you swim in: climb out by a ledge's steps or a ladder.</li>
+    <li>High places (the ship's bridge, the crane cabs, the bell tower, the lighthouse) have better loot, and most have a sniper rifle.</li>
+  </ul>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/br-port-game.webp" type="image/webp"><img src="img/2.0/br-port-game.png" alt="In the game on br_port, watching a bot after going out: six alive, the zone closing in a minute, the fuel tanks ahead and a loot crate on the quay" width="1024" height="768" loading="lazy"></picture>
+    <figcaption>Battle Royale on br_port: six left and the zone closing, by the fuel depot.</figcaption>
+  </figure>
   <h2 id="br-settings">Settings</h2>
   <p><span class="kbd">F3</span> (or <code>say /br</code>):</p>
   <div class="table"><table>
