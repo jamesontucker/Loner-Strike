@@ -57,7 +57,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Class Studio: kinds of player with up to 16 abilities
 - Skin Studio: your own look for weapons, player models and hands
 - Export a mode, weapon, class or creature for any AMX Mod X server
-- Map editor: terrain, surf ramps, run timings, a quick test with bots, and more of Hammer's tools
+- Map editor: terrain, surf ramps, run timings, a quick test with bots, and more common map-editing tools
 - Map hints show bots where to camp, snipe, jump and build
 - The map editor and Game Mode, Creature and Plugin Studio are out of beta
 
@@ -284,7 +284,7 @@ The full list:
 - Ramp tool (J): draw a path and get surf ramps whose pieces meet exactly, so nobody stops on a seam. Edit a ramp later from its settings.
 - Timings (Map menu): seconds from each team's spawn to the bomb sites, hostages and mid, with a knife or a rifle, and where the teams first meet.
 - Try it with bots (Map menu): compiles the map, bots play quick rounds, and a heat map shows their routes, fights and stuck spots.
-- Like Hammer and J.A.C.K.: a Decal tool (Shift+D), a sky picker with the sky in the 3D view, render modes and sprites as the game draws them, compile profiles, texture lights, func_detail, path tools, a "Used in this map" texture filter, Triangulate for invalid solids, Export for Hammer or J.A.C.K. (.rmf, .jmf), prefabs from .ol, .jol and .rmf files, background pictures, portal files, and animated textures in the 3D view.
+- More common map-editing tools: a Decal tool (Shift+D), a sky picker with the sky in the 3D view, render modes and sprites as the game draws them, compile profiles, texture lights, func_detail, path tools, a "Used in this map" texture filter, Triangulate for invalid solids, Export for Hammer or J.A.C.K. (.rmf, .jmf), prefabs from .ol, .jol and .rmf files, background pictures, portal files, and animated textures in the 3D view.
 - The tour starts from New map's ready room: cover, light, spawns, play.
 - Shortcuts follow your keyboard's letters (AZERTY, QWERTZ).
 
