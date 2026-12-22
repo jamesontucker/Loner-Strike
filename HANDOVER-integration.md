@@ -655,6 +655,9 @@ only followed the server's "reconnect" stufftext in fragmented (signon) packets,
 5 says) went nowhere (no Tester line in the log, gm_career_calls ""). 1-second race, nothing in r65's code; a real HL client follows reconnect. Fix f17554966 on
 careerfix-120 (standin.py only: reconnect followed in any packet, the script's post-spawn commands re-sent after the new spawn; test_standin.py passes). Gate: rerun
 local_bench_real + local_bench_night_real with it (careerroles' window + r65b's person gate).
+## r65b WebKit fixes (triage r65b-wk) MERGED b081618df: bc3da59f0 bots-tabs:40 (sticky list measured mid-scroll; 3/5 repro -> 20/20), 219ced668 skin-reopen-look:109 (waits
+for the discard answer, checks ok, then reloads; 20/20). Not reproduced yet: nav-hubs:150 (20/20 alone, 3x stab-fix 213, 32 slowed runs) and career-r5:96 (20/20 alone) ->
+whole files 10x with logging + the play set with traces running.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
