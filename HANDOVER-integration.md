@@ -567,6 +567,9 @@ Windows/CrossOver-only -> New server; Restore makes new); the owner's Mac app no
 workaround: give the Linux app the records + files, let the 2.0 update move them. HELD until the coordinator decides (workaround now vs build adopt flow).
 ## VPS agent confirms: the wrong .deb was installed on the bench but NEVER started -> nothing reached the Hetzner box (units/watchdogs unchanged since Dec 14,
 1.1 files untouched, A2S answers on both ports); wrong build purged (dpkg clean, /usr/lib/Loner-Strike gone). Move held for the coordinator's approach decision.
+## OWNER DECISION: build a real "adopt an existing VPS server" flow for 2.0 (VPS agent a8e4d0322eda36210), live move later with it; the VPS agent removes its key from
+the box now. linuxfix2 stops its .deb rebuild. NEW BENCH ORDER: Windows now (winfix on the r65b installer, else r65 + rerun r65b's changes) -> Ubuntu (Esc
+fix on r65b .deb, adopt-flow proof, live move) -> jurassic. Adopt flow lands after r65b with its own gates; the owner's Windows review install doesn't wait for it.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
