@@ -398,7 +398,64 @@
     },
     "on": "On",
     "playersTo": "hanggang",
-    "detailsKind": "Detalye · {{kind}}"
+    "detailsKind": "Detalye · {{kind}}",
+    "weapons": {
+      "title": "Mga custom weapon",
+      "help": "Ano ang iniaalok ng mode na ito mula sa Weapon Studio: bibilhin (gamit ang /weapons: hindi kayang ilista ng buy menu ng game ang mga bagong weapon), ibinibigay sa bawat spawn, o naka-off; kapag blangko ang presyo o side, ang sariling presyo o side ng weapon ang gagamitin.",
+      "how": "Paano iniaalok ng mode ang {{name}}",
+      "buy": "Bibilhin",
+      "spawn": "Bawat spawn",
+      "off": "Naka-off",
+      "ownPrice": "sariling presyo",
+      "price": "Presyo ng {{name}}",
+      "side": "Sino ang pwedeng magkaroon ng {{name}}",
+      "ownSide": "Sariling side",
+      "both": "Pareho",
+      "t": "Terrorist",
+      "ct": "Counter-Terrorist",
+      "add": "Magdagdag ng weapon…",
+      "makeFirst": "Gumawa muna ng weapon sa Weapon Studio.",
+      "noneOn": "Walang custom weapon sa mode na ito. Magdagdag ng mga ginawa sa Weapon Studio."
+    },
+    "classes": {
+      "title": "Mga class",
+      "none": "Magdagdag ng mga class na ginawa sa Class Studio na iaalok ng mode na ito. Kapag walang nakalagay rito, walang class ang mode.",
+      "pick": "Paano makakakuha ang mga player",
+      "when": "Kailan",
+      "change": "Kailan magagamit ang bagong pili",
+      "pickWord": {
+        "menu": "Pipili sa menu",
+        "team": "Ayon sa team",
+        "random": "Random",
+        "forced": "Ang mode ang magse-set"
+      },
+      "pickNote": {
+        "menu": "Pipili ang bawat player sa menu (i-type ang /class para buksan ulit ito).",
+        "team": "Makukuha ng bawat player ang unang class na nakalista para sa team nila.",
+        "random": "Makakakuha ang bawat player ng isa sa mga ito nang random.",
+        "forced": "Walang pumipili: ang mga node na “I-set ang class” ng mode ang nagbibigay ng mga ito."
+      },
+      "whenWord": {
+        "spawn": "Bawat spawn",
+        "round": "Isang beses bawat round"
+      },
+      "changeWord": {
+        "next": "Sa susunod na spawn",
+        "now": "Agad-agad"
+      },
+      "whoMay": "Sino ang pwedeng pumili ng {{name}}",
+      "whoGets": "Sino ang makakakuha ng {{name}}",
+      "missing": "(wala sa game na ito)",
+      "add": "Magdagdag ng class…",
+      "makeFirst": "Gumawa muna ng class sa Class Studio."
+    },
+    "detailsWeapon": "Detalye · Weapon",
+    "thisWeapon": "Logic ng weapon na ito",
+    "weaponLogicTitle": "Logic ng weapon",
+    "weaponLogicNote": "Ang logic ng {{weapon}} (Weapon Studio). Hindi ito mode: kapag na-compile, naglo-load ito sa bawat mode at tumutugon lang sa mga event ng {{weapon}}, kaya mga weapon event lang ang pinagsisimulan nito (Pumutok ang custom weapon, Tumama ang custom weapon, Sumabog ang projectile...). Kasama ito ng weapon kapag na-share mo ito o naipadala sa server.",
+    "category": "Kategorya",
+    "categoryNone": "Wala (nakalista sa “Iba pang mode”)",
+    "categoryNote": "Kung saan nakalista ang mode sa mga listahan ng mode at sa Menu ng mode. Naka-save kasama ng mode, kaya kasama ito kapag na-share."
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -703,7 +760,10 @@
       "starterLibrary": "Starter library",
       "myLibrary": "Library ko",
       "values": "Mga value",
-      "actions": "Mga action"
+      "actions": "Mga action",
+      "jailbreak": "Jailbreak",
+      "racing": "Karera",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Mga field ng isang {{name}}.",
     "favorites": "Favorites"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Patakbuhin ang totoong compiler sa mode na ito, nang hindi ini-install o sinisimulan ang game ({{mod}}B o F7)",
     "graphHasChanges": "May mga hindi pa naka-save na pagbabago ang graph na ito. Magsimula pa rin ng bago?",
     "thisGraphHasChangesThatArent": "May mga hindi pa naka-save na pagbabago ang graph na ito. Buksan pa rin ang halimbawa?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logic ng weapon: ini-install ito ng “I-compile”; subukan ang weapon sa game",
+    "myWeaponLogic": "Logic ng weapon",
+    "backToWeapon": "Bumalik sa Weapon Studio",
+    "logicFor": "Logic para sa {{name}}",
+    "publishWeaponLogic": "Ipina-publish ang logic ng weapon kasama ng weapon nito: i-click ang “I-publish…” nito sa Weapon Studio.",
+    "publishFixFirst": "Ayusin muna ang mga problema: chine-check muna ng “I-publish…” ang mode, tapos ishe-share ito.",
+    "sendNo": "Hindi pa nagpapadala ng mode sa mga server ang Game Mode Studio. Inilalagay ito ng “I-install” sa sarili mong game."
   },
   "tabBar": {
     "graphs": "Mga graph",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} node",
     "countAll_one": "{{count}} mode",
     "countAll_other": "{{count}} mode",
-    "countShown": "{{shown}} sa {{count}}"
+    "countShown": "{{shown}} sa {{count}}",
+    "weaponLogic": "Logic ng weapon",
+    "weaponLogicNote": "Para sa mga weapon na ginawa sa Weapon Studio ang mga ito. Hindi sila game mode: tumatakbo ang bawat isa tuwing ginagamit ang weapon nito.",
+    "forWeapon": "Weapon: {{name}}",
+    "openWeapon": "Buksan sa Weapon Studio"
   },
   "count": {
     "warnings_one": "{{count}} warning",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "The Quest Giver",
-      "blurb": "Pinapahanap sa iyo ng isang NPC ang sulat niya; ibalik mo at magbabayad siya. Flag bawat player, isang usapan at isang interactable."
+      "blurb": "Pinapahanap sa iyo ng isang NPC ang nawawalang sulat; ibalik mo at magbabayad ito. Flag bawat player, isang usapan at isang interactable."
     },
     "exampleName": "{{name}} (halimbawa)",
     "tourName": "{{name}} (tour)"
@@ -1444,5 +1515,29 @@
       "color": "Kulay {{number}}",
       "event": "Event {{number}}"
     }
+  },
+  "translations": {
+    "title": "Mga translation",
+    "noTexts": "Wala pang mensahe, menu o HUD text.",
+    "none_one": "{{count}} text na binabasa ng mga player. Magdagdag ng wika para mabasa ito ng bawat player sa wika ng game nila.",
+    "none_other": "{{count}} text na binabasa ng mga player. Magdagdag ng wika para mabasa ito ng bawat player sa wika ng game nila.",
+    "help": "Binabasa ng mga player ang mode sa wika ng game nila. Naka-English ang anumang hindi naisalin.",
+    "count": "{{done}} sa {{count}}",
+    "open": "Isalin…",
+    "intro": "Isulat sa ibang wika ang mga mensahe, HUD text at menu ng mode. Mababasa ito ng bawat player sa wika ng game nila; naka-English ang anumang iniwang blangko. Hindi nagbabago ang text na binuo mula sa mga value (“I-format ang text”, mga variable).",
+    "language": "Wika",
+    "add": "Magdagdag ng wika…",
+    "remove": "Alisin ang {{lang}}",
+    "pickFirst": "Magdagdag ng wika para magsimula.",
+    "english": "English",
+    "in": "{{text}} sa {{lang}}",
+    "unused_one": "{{count}} translation ang para sa text na wala na sa mode.",
+    "unused_other": "{{count}} translation ang para sa text na wala na sa mode.",
+    "dropUnused": "Alisin ang mga ito",
+    "tooLong": "Masyadong mahaba para maipakita ng game: {{bytes}} byte sa {{max}} (2 o 3 ang letra ng ibang wika). Paikliin ito.",
+    "note": "Isinusulat ang mga ito sa in-game dictionary ng mode kapag ini-install ito. Kasama ito sa “I-export para sa kahit anong server”.",
+    "done": "Tapos na",
+    "exportSaveFirst": "I-save muna ang mode.",
+    "exportButton": "I-export…"
   }
 }

@@ -1,0 +1,192 @@
+{
+  "title": "Mga download",
+  "button": "Mga download",
+  "buttonLabel_one": "Mga download: {{count}} tumatakbo, {{pct}}%",
+  "buttonLabel_other": "Mga download: {{count}} tumatakbo, {{pct}}%",
+  "buttonWaiting": "Mga download: naghihintay na sumubok ulit",
+  "close": "Isara",
+  "pause": "I-pause",
+  "resume": "Ituloy",
+  "pausing": "Pina-pause…",
+  "resuming": "Itinutuloy…",
+  "pauseAll": "I-pause lahat",
+  "resumeAll": "Ituloy lahat",
+  "cancel": "Kanselahin ang download",
+  "cancelling": "Kinakansela…",
+  "cancelAsk": "{{name}}: kanselahin ang download? Buburahin ang nakuha na nito ({{got}} sa {{size}}), at mao-off ito. I-on ulit para i-download ito mula sa simula.",
+  "pausedAt": "Naka-pause sa {{pct}}%",
+  "of": "{{pct}}% ng {{size}}",
+  "starting": "Sinisimulan…",
+  "paused": "Naka-pause",
+  "retrying": "Naputol ang koneksyon. Sinusubukan ulit…",
+  "lowSpace": "Naka-pause: kulang sa space. Kailangan nito ng {{need}} na bakante sa {{place}}, {{free}} lang ang meron. Magbakante ng space at kusa itong magtutuloy.",
+  "lowSpaceShort": "Naka-pause: kulang sa space",
+  "waitingRetry": "Naghihintay na sumubok ulit: {{list}}",
+  "note": "Kusang nagtutuloy ang mga download habang bukas ang Loner-Strike, at itutuloy mula sa naiwan sa susunod na buksan mo ito.",
+  "manage": "Downloads at features",
+  "nothing": "Walang dina-download.",
+  "failed": "Hindi mabago ang mga download.",
+  "what": {
+    "ai": "Usapang AI",
+    "speech": "ang speech model",
+    "orders": "ang order model",
+    "live": "ang voice model ng mga live na linya"
+  },
+  "page": {
+    "title": "Downloads at features",
+    "note": "Lahat ng dina-download ng Loner-Strike para sa computer na ito, nasa iisang lugar. Pareho itong ginagamit ng game mo at ng mga server mo rito.",
+    "machine": "Computer na ito: {{cores}} thread · {{ram}} memory",
+    "machineGpu": "Computer na ito: {{cores}} thread · {{ram}} memory · {{gpu}}",
+    "noCard": "walang magagamit na graphics card",
+    "loadFailed": "Hindi ma-load ang mga download. Subukan ulit maya-maya.",
+    "runFull": "Patakbuhin ang buong setup",
+    "autoOn": "I-on ang mga feature kapag tapos na ang download nila",
+    "autoOnNote": "Kapag naka-off ito, dina-download ang mga ito at naghihintay na i-on mo sa Maglaro › Mga bot › AI at boses.",
+    "switchesIn": "I-on o i-off ang mga ito at baguhin ang settings nila sa <bots>Maglaro › Mga bot › AI at boses</bots>.",
+    "downloaded": "Na-download",
+    "notDownloaded": "Hindi pa na-download",
+    "downloading": "Dina-download… {{pct}}%",
+    "unpacking": "Ina-unpack…",
+    "download": "I-download",
+    "downloadSize": "I-download {{size}}",
+    "remove": "Alisin",
+    "removing": "Inaalis…",
+    "starting": "Sinisimulan…",
+    "switching": "Lumilipat…",
+    "saving": "Sine-save…",
+    "ai": "Usapang AI",
+    "aiNote": "Usapang pinapagana ng AI: sumasagot ang mga bot gaya ng totoong player at naiintindihan nila ang hinihingi mo.",
+    "aiRemoveAsk": "Alisin ang {{name}} ({{size}}) sa computer na ito? Mao-off ang Usapang AI hanggang i-download mo ulit ito.",
+    "speech": "Speech model",
+    "speechNote": "Para sa “Kausapin ang mga bot”, at sa voice command sa mga server mo rito.",
+    "speechRemoveAsk": "Alisin ang speech model? Mao-off ang voice command sa bawat server dito, pati ang “Kausapin ang mga bot”.",
+    "orders": "Order model",
+    "ordersNote": "Kasama ng Usapang AI o ng speech model: naiintindihan ng mga bot ang mga utos kahit paano ito sabihin.",
+    "ordersRemoveAsk": "Alisin ang order model ({{size}})? Susundin pa rin ng mga bot ang mga utos na alam nila.",
+    "pack": "Voice pack ng bot",
+    "packNote": "Ang mga boses ng bot. Kusa rin itong darating sa unang beses na mag-host ka ng game.",
+    "packNotYet": "Hindi pa available",
+    "live": "Voice model ng mga live na linya",
+    "liveNote": "Ginagawa ang mga linyang wala sa voice pack, sa sariling boses ng bot. Tumatakbo lang habang may game na hino-host dito.",
+    "liveRemoveAsk": "Alisin ang voice model ({{size}})? Mao-off ang mga live na linya. Mananatili ang voice pack.",
+    "kept": "Mga mod at map na itinabi para sa pag-reinstall",
+    "keptNote": "Para hindi na i-download ulit ang mga ito kapag nag-reinstall.",
+    "light": "Light",
+    "full": "Full",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Rekomendado para sa computer na ito",
+    "ok": "Gumagana sa computer na ito",
+    "slow": "Mabagal sa computer na ito"
+  },
+  "fitWhy": {
+    "card": "Pinakamaganda kung may graphics card",
+    "apple": "Tumatakbo sa graphics ng chip",
+    "measured": "Ayon sa sukat sa computer na ito",
+    "memory": "Kailangan ng 16 GB na memory sa Mac",
+    "small-card": "Masyadong maliit ang graphics card para dito",
+    "no-card": "Kailangan ng magagamit na graphics card"
+  },
+  "linkGetMore": "Mga AI feature at iba pang download: Downloads at features",
+  "linkBots": "Mga download, laki at Alisin: Settings › Downloads at features",
+  "specs": {
+    "needs": "Ang kailangan nito:",
+    "here": {
+      "rec": "Maganda ang takbo sa computer na ito:",
+      "ok": "Gumagana sa computer na ito:",
+      "slow": "Mabagal sa computer na ito:",
+      "no": "Hindi kaya sa computer na ito:"
+    },
+    "why": {
+      "measured": "{{ms}} ms ang isang utos dito.",
+      "card": "tumatakbo ito sa graphics card ({{gpu}}).",
+      "cpu": "tumatakbo ito sa processor ({{cores}} thread).",
+      "few-threads": "{{cores}} thread, kaya medyo mas mabagal.",
+      "apple": "mabilis itong napapatakbo ng Apple chip na may 16 GB.",
+      "not-measured": "pipiliin ito kapag napatakbo na rito ang maliit at napatunayang sapat ang bilis.",
+      "fits": "{{cores}} thread at {{ram}} na memory.",
+      "full-fits": "kaya rin nito ang Full, na mas magaling makipag-usap.",
+      "below-min": "{{cores}} thread at {{ram}} na memory: kulang ito sa kailangan.",
+      "near-min": "{{cores}} thread at {{ram}}: sapat, medyo kulang sa rekomendado.",
+      "any": "walang tumatakbo, ginagawa nang maaga ang mga linya.",
+      "no-avx2": "walang AVX2 ang processor (Intel bago 2013, AMD bago 2015).",
+      "live": {
+        "measured": "umabot sa oras ang isang linyang ginawa rito.",
+        "apple": "nakakagawa ng linya ang Apple chip na may 16 GB sa loob ng mga kalahating segundo.",
+        "memory": "kailangan ng Mac ng 16 GB na memory para dito.",
+        "card": "may puwang para dito ang {{gpu}}.",
+        "small-card": "masyadong kaunti ang sariling memory ng {{gpu}} para dito; sa processor, mga 5 s ang isang linya.",
+        "no-card": "walang magagamit na graphics card; sa processor, mga 5 s ang isang linya.",
+        "measuredSlow": "lampas 3 s ang isang linyang ginawa rito, kaya sinasabi ng mga bot ang mga linya ng pack at tina-type ang iba."
+      }
+    },
+    "more": "Minimum, rekomendado at mas mabagal na computer",
+    "min": "Minimum:",
+    "rec": "Rekomendado:",
+    "weaker": "Sa mas mabagal na computer:",
+    "measured": "Sinukat sa:",
+    "estimated": "(tantiya mula sa mga sukat)",
+    "feature": {
+      "orders_small": {
+        "name": "Pag-intindi sa utos (maliit)",
+        "short": "Gumagana sa karamihan ng PC. Mas bumibilis ito kapag may graphics card pero hindi ito kailangan.",
+        "min": "Processor na may AVX2 (Intel mula 2013, AMD mula 2015), 2 bakanteng thread at 4 GB na memory; 0.4 GB na disk. Hindi kailangan ng graphics card.",
+        "rec": "4 thread at 8 GB, o kahit anong graphics card na may 1 GB na bakante: naiintindihan ang mga utos nang mas mabilis pa sa kalahating segundo.",
+        "weaker": "Ang utos na hindi naintindihan sa loob ng 1.5 s ay mapupunta sa sariling phrase matcher ng game, kaya gumagana pa rin ang mga simpleng utos gaya ng “hold B” o “rush A”. Kapag walang AVX2, ang phrase matcher ang bumabasa sa bawat utos."
+      },
+      "orders_big": {
+        "name": "Pag-intindi sa utos (malaki)",
+        "short": "Mas marami ang naiintindihan. Pinakamaganda sa graphics card na may 2 GB na bakante, o sa Apple chip na may 16 GB.",
+        "minDisk": "Processor na may AVX2, 4 na thread at 8 GB na memory; {{disk}} na disk.",
+        "rec": "Graphics card na may 2 GB na bakante (mga 40 ms bawat utos), o Apple chip na may 16 GB. Sa processor lang, 0.6 hanggang 1.3 s.",
+        "weaker": "Pinipili lang ito kung saan sumasagot ito sa loob ng mga isang segundo; sa iba, ang maliit ang gagamitin, at ang utos na hindi naintindihan sa 1.5 s ay mapupunta sa phrase matcher."
+      },
+      "ai_light": {
+        "name": "Usapang AI (Light)",
+        "short": "Gumagana sa karamihan ng PC mula sa nakaraang sampung taon: 4 na thread at 8 GB na memory.",
+        "min": "4 na thread ng processor at 8 GB na memory (mga 1.2 hanggang 1.6 GB ang gamit habang tumatakbo); 0.55 GB na disk. Hindi kailangan ng graphics card: tumatakbo ito sa kahit anong 64-bit na processor, at pinipili ang pinakamabilis na build para dito.",
+        "rec": "8 thread: sagot sa loob ng mga 1 hanggang 2.5 s. Sa graphics card na may puwang para dito (Vulkan: NVIDIA, AMD o Intel; mga 1 GB bukod sa live voice line at order model) mga 0.2 s. Sumasagot ang Apple chip sa loob ng mga ikasampung bahagi ng segundo.",
+        "weaker": "Ang sagot na hindi handa sa oras ay nagiging nakasulat na linya, kaya laging sumasagot ang mga bot; sa mas mabagal na computer, mas marami ang nakasulat na linya."
+      },
+      "ai_full": {
+        "name": "Usapang AI (Full)",
+        "short": "Kailangan ng malakas na processor (12 thread at 16 GB na memory, 16 thread ang rekomendado), o graphics card na may mga 2 GB na bakante.",
+        "min": "6 na core / 12 thread at 16 GB na memory (mga 2.7 GB ang gamit habang tumatakbo); 1.3 GB na disk. Hindi kailangan ng graphics card.",
+        "rec": "Graphics card na may mga 2 GB na bakante bukod sa live voice line at order model: sagot sa loob ng mga 0.25 s. Sa processor, 8 core / 16 thread at 16 GB o higit pa: mga 1.5 hanggang 3 s. Sumasagot ang Apple chip sa loob ng mga 0.2 s.",
+        "weaker": "Kapag mas mababa sa 12 thread o 16 GB, gumagana pa rin ito, pero mas mabagal ang sagot at mas marami ang nagiging nakasulat na linya: mas magandang piliin ang Light doon."
+      },
+      "voices_pack": {
+        "name": "Boses ng bot (ang voice pack)",
+        "short": "Gumagana sa kahit anong computer: ginawa nang maaga ang mga linya.",
+        "minDisk": "Kahit anong computer; {{disk}} na disk.",
+        "rec": "Kahit anong computer.",
+        "weaker": "Walang kailangang patakbuhin: pinapatugtog ang mga linya kung ano ang mga ito."
+      },
+      "voices_live": {
+        "name": "Mga live na voice line",
+        "short": "Kailangan ng graphics card na may 4 GB (6 GB ang rekomendado), o Apple chip na may 16 GB.",
+        "min": "Graphics card na may 4 GB na sariling memory (NVIDIA, AMD o Intel, gamit ang Vulkan), o Apple M chip na may 16 GB; 2.3 GB na disk.",
+        "rec": "Graphics card na may 6 GB o higit pa: isang linya sa loob ng mga kalahating segundo (0.7 s sa match sa RTX 2080 Ti). Apple M chip na may 16 GB o higit pa: mga 0.5 s.",
+        "weaker": "Sa processor, mga 5 s ang isang linya, masyadong mabagal para sabihin nang live: sinasabi ng mga bot ang nasa voice pack at tina-type ang iba. Kapag lampas 3 s ang isang linya rito, kusang mao-off ulit ang mga live na linya."
+      },
+      "speech_base": {
+        "name": "Kausapin ang mga bot (Base)",
+        "short": "Gumagana sa karamihan ng PC: processor mula 2015 pataas (may AVX2).",
+        "min": "Processor na may AVX2 (Intel mula 2013, AMD mula 2015) at 4 na thread; 0.15 GB na disk. Hindi kailangan ng graphics card.",
+        "rec": "8 thread o higit pa: naririnig ang maikling linya sa loob ng mga 0.25 hanggang 0.4 s. May graphics card (Vulkan: NVIDIA, AMD o Intel) mga ikasampung bahagi ng segundo.",
+        "weaker": "Kapag mas kaunti ang thread, mas matagal lumabas ang sinabi mo (mga 0.7 s sa 2). Kapag walang AVX2, hindi ito tatakbo: i-type na lang ang mga utos mo."
+      },
+      "speech_small": {
+        "name": "Kausapin ang mga bot (Small)",
+        "short": "Mas maraming salita ang naririnig nang tama. Kailangan ng 16 thread (24 ang rekomendado), o graphics card.",
+        "min": "16 na thread ng processor na may AVX2; 0.2 GB na disk.",
+        "rec": "Graphics card (Vulkan: NVIDIA, AMD o Intel): maikling linya sa loob ng mga 0.1 s (0.3 s sa match, kasama ang dulo ng linya). Sa processor, 24 thread o higit pa: mga 0.7 s.",
+        "weaker": "Kapag mas mababa sa 16 thread, mga 2 s bago marinig ang isang linya: mas magandang piliin ang Base doon."
+      }
+    }
+  }
+}

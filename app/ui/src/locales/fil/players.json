@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Pwede itong tanggalin ng Admin o ng may-ari sa “Moderation > Mga ban”.",
     "liftYou": "Pwede mo itong tanggalin sa “Moderation > Mga ban”.",
-    "timed": "Natatapos din ang may-orasang ban kapag nag-restart ang game o server."
+    "timedKept": "Tumatagal ito kahit mag-restart at mag-update: ibinabalik ito ng Loner-Strike habang bukas ito."
   },
   "banning": "Bina-ban…",
   "bringing": "Dinadala…",

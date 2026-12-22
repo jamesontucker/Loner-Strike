@@ -11,7 +11,7 @@
     "ban": "I-ban",
     "isBanned": "Na-ban si {{player}}",
     "banning": "Bina-ban si {{player}}…",
-    "aTimedBanAlsoEnds": "Natatapos din ang ban na may oras kapag nag-restart ang server.",
+    "timedBanKept": "Tumatagal ito kahit mag-restart at mag-update: ibinabalik ito ng Loner-Strike habang bukas ito.",
     "banWeek": "I-ban si {{player}} nang isang linggo? Mai-kick siya kung naglalaro siya. {{note}}",
     "banGood": "I-ban nang permanente si {{player}}? Mai-kick siya kung naglalaro siya. {{note}}"
   },

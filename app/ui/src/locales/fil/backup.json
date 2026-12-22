@@ -5,8 +5,19 @@
     "bans": "Mga na-ban na player at IP, at mga mute",
     "rotation": "Ang map cycle, rotation ng bawat mode at mga paboritong map",
     "plugins": "Mga plugin na ikaw mismo ang nagdagdag sa page na Mods",
+    "creations": "Mga armas, class, creature at wave mula sa mga studio, kasama ang mga model at sound na gamit nila, ang mga graph at settings ng mode sa Game Mode Studio, ang source sa Plugin Studio, at ang mga skin sa Skin Studio",
     "content": "Mga map, model at sound na idinagdag mo, round music at skin, at ang mga download mula sa GameBanana. Para sa game mo, naihihiwalay lang ang mga map na ikaw mismo ang kumopya sa mga map ng Valve kapag may server dito na may files ng Valve na mapagkukumparahan",
     "mods": "Mga naka-install na mode at add-on"
+  },
+  "toBuild": {
+    "title": "Mga mode na kailangang i-build ulit",
+    "build": "I-build",
+    "building": "Bini-build…",
+    "built": "Na-build ang {{name}}. Pwede mo na itong laruin.",
+    "done": "Na-build",
+    "failed": "May kailangang ayusin muna sa {{name}}. Buksan ito sa Game Mode Studio.",
+    "studio": "Buksan sa Game Mode Studio",
+    "community": "Buksan ang Komunidad"
   },
   "prefsNote": "Pag-check ng update pagbukas ng app, pagpapanatiling tumatakbo ng mga server pagsara ng app, at notification sa pagsali at sa helper. Hindi kasama ang phone access, kung anong game ang napili, o mga folder: para sa computer na ito ang mga iyon.",
   "passwordsNote": "Ang password ng console (RCON), ang password sa pagsali, ang password ng HLTV spectator, mga Discord webhook, ang tunnel token ng website status, at mga password sa settings files (rcon_password at sv_password sa server.cfg, password ng mga admin sa users.ini). Naka-lock ang mga ito gamit ang password na pipiliin mo dito, at hihingin kapag nagre-restore.",

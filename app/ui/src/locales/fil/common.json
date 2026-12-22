@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Hindi makakonekta sa app. Subukan ulit.",
     "addFailed": "Hindi maidagdag ang file na iyan.",
     "added": "Naidagdag",
-    "stillAdding": "Idinadagdag pa. Tingnan ang progress sa “Kumuha pa”.",
+    "stillAdding": "Idinadagdag pa. Tingnan ang progress sa “Kumuha ng map at iba pa”.",
     "lostComputer": "Naputol ang koneksyon sa Loner-Strike. Kung paulit-ulit itong nangyayari, i-restart ang app.",
     "lostPhone": "Hindi maabot ang computer mo. Siguraduhing naka-on ito at nasa parehong Wi-Fi ng phone na ito.",
     "leaveAsk": "Umalis nang hindi sine-save ang mga binago mo?",
     "leave": "Umalis",
-    "sending": "Ipinapadala…"
+    "sending": "Ipinapadala…",
+    "saveLeave": "I-save at umalis",
+    "saveLeaveFailed": "Hindi lahat na-save. Nandito pa rin ang mga binago mo."
   },
   "showAllMaps": "Ipakita lahat ng map",
   "size": "Laki",
@@ -207,7 +209,55 @@
       "studio": "Game Mode Studio",
       "plugins": "Plugin Studio",
       "creatures": "Creature Studio",
+      "weapons": "Weapon Studio",
+      "classes": "Class Studio",
       "other": "ibang page"
     }
+  },
+  "noGameHelp": {
+    "title": "Walang nahanap na game",
+    "needs": "Gumagana ang Loner-Strike sa sarili mong kopya ng Counter-Strike 1.6 o Condition Zero, at wala itong mahanap sa computer na ito.",
+    "store": "Kunin ito sa Steam: <cs>Counter-Strike 1.6</cs> o <cz>Condition Zero</cz>. Kapag naka-install na, i-click ang “Hanapin ulit”.",
+    "mac": "Sa Mac, ang Windows na bersyon ito, sa CrossOver (<how>paano</how>).",
+    "lookAgain": "Hanapin ulit",
+    "looking": "Hinahanap…",
+    "choose": "Pumili ng folder ng game",
+    "choosing": "Pumipili…",
+    "pickerFailed": "Hindi mabuksan ang folder picker.",
+    "unreachable": "Hindi makakonekta sa app.",
+    "found": "Nahanap na. Hinahanap ulit…",
+    "hint": "Naka-install sa kakaibang lugar, gaya ng ibang Steam library o drive? Piliin ang Half-Life folder: ang may cstrike o czero sa loob.",
+    "onComputer": "I-set up ang game sa computer na nagpapatakbo ng Loner-Strike.",
+    "getIt": "Kunin ang game",
+    "stillNone": "Wala pa ring nahanap na Counter-Strike 1.6 o Condition Zero. Kung nasa ibang Steam library o ibang drive ito, piliin ang Half-Life folder nito."
+  },
+  "sexPick": {
+    "label": "Lalaki o babae",
+    "auto": "Automatic",
+    "man": "Lalaki",
+    "woman": "Babae",
+    "helpBots": "Ang Automatic ay sumusunod sa pangalan at sa slider na “Lalaki at babae” sa page na Mga bot. Sumusunod dito ang boses, chat at Usapang AI.",
+    "helpFriend": "Ang Automatic ay sumusunod sa pangalan at sa slider na “Lalaki at babae”, o sa Career, sa halo nito ng lalaki at babae. Sumusunod dito ang boses, chat at Usapang AI.",
+    "helpCareer": "Ang Automatic ay sumusunod sa halo ng lalaki at babae sa Career. Sumusunod dito ang boses, chat, Usapang AI at ang mga text (siya, lalaki o babae)."
+  },
+  "modeGroups": {
+    "classic": "Klasiko",
+    "dm": "Deathmatch",
+    "weapon": "Iisang weapon",
+    "zombies": "Mga zombie",
+    "survival": "Survival",
+    "movement": "Movement",
+    "party": "Party",
+    "rpg": "RPG",
+    "more": "Iba pang mode",
+    "moveTo": "Ilipat sa",
+    "moveLabel": "Ilipat ang {{mode}} sa…",
+    "putBack": "Ibalik sa pinanggalingan",
+    "onlyHere": "Sa computer na ito lang",
+    "movedTo": "Nakalista ang {{mode}} sa ilalim ng {{group}} sa computer na ito.",
+    "putBackDone": "Bumalik na ang {{mode}} sa sarili nitong grupo.",
+    "yours": "Sa iyo",
+    "community": "Komunidad",
+    "added": "Idinagdag"
   }
 }

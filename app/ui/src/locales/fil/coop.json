@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · mga kaibigan sa clan na ito",
+  "sub": "Naglalaro ang mga kaibigan sa clan mo bilang sila mismo, mula sa sarili nilang Loner-Strike. Ang app mo ang may hawak ng Career at nagma-manage; diretsong kumokonekta ang mga app nila sa iyo, hindi kailanman dumadaan sa server ng kahit sino.",
+  "friendsCount_one": "{{count}} kaibigan, {{seats}} pwesto pa",
+  "friendsCount_other": "{{count}} kaibigan, {{seats}} pwesto pa",
+  "loading": "Nilo-load…",
+  "saving": "Sine-save…",
+  "unreachable": "Hindi sumagot ang Loner-Strike. Subukan ulit.",
+  "tryAgain": "Subukan ulit",
+  "trying": "Sinusubukan…",
+  "turnOn": "I-on ang co-op",
+  "turnOff": "I-off ang co-op",
+  "offAsk_one": "I-off ang co-op? Agad mawawalan ng access ang {{count}} kaibigan mo. Mananatili sa roster bilang bot ang player nila.",
+  "offAsk_other": "I-off ang co-op? Agad mawawalan ng access ang {{count}} kaibigan mo. Mananatili sa roster bilang bot ang player nila.",
+  "th": {
+    "friend": "Kaibigan",
+    "playsAs": "Naglalaro bilang",
+    "role": "Role",
+    "status": "Status"
+  },
+  "joinedWhen": "sumali {{when}}",
+  "makingPlayer": "(gagawa ng player pagsali)",
+  "bench": "bench",
+  "officer": {
+    "kicker": "Officer",
+    "sub": "Habang wala si {{host}}, pwede mong simulan ang ready check at i-set ang lima. Dapat naka-on pa rin ang app ni {{host}}.",
+    "in5": "Isa sa lima",
+    "other": "Ipalit kay",
+    "swap": "Ipalit",
+    "hostSub": "Kayang simulan ng officer ang ready check at magpalit sa lima habang wala ka. Dapat naka-on pa rin ang app mo."
+  },
+  "online": "Online",
+  "seen": "nakita {{when}}",
+  "app": "app {{version}}",
+  "noSteam": "walang SteamID: maglalaro bilang bot",
+  "never": "hindi pa kailanman",
+  "justNow": "kanina lang",
+  "minutesAgo_one": "{{count}} minuto ang nakalipas",
+  "minutesAgo_other": "{{count}} minuto ang nakalipas",
+  "hoursAgo_one": "{{count}} oras ang nakalipas",
+  "hoursAgo_other": "{{count}} oras ang nakalipas",
+  "noFriends": "Wala pa. Gumawa ng imbitasyon para sa bawat kaibigan.",
+  "removeNote": "Agad binabawi ng “Alisin” ang key nila: hindi na makikita ng app nila ang Career na ito. Ikaw ang pipili kung mananatili ang player nila bilang bot na itatabi mo, o aalis din.",
+  "remove": {
+    "btn": "Alisin…",
+    "ask": "Alisin si {{name}} sa clan? Agad matatapos ang access niya. Itabi ang player niya sa roster bilang bot?",
+    "keepBot": "Alisin, itabi bilang bot",
+    "goneAsk": "Alisin si {{name}} at paalisin din ang player niya?",
+    "gone": "Alisin, aalis ang player"
+  },
+  "invite": {
+    "title": "Imbitahin ang kaibigan",
+    "sub": "Isang code bawat kaibigan: isang beses lang ito gagana, sa loob ng isang araw. Dala nito kung nasaan ang app mo, ang fingerprint ng certificate nito at isang one-time secret.",
+    "make": "Gumawa ng imbitasyon",
+    "making": "Ginagawa ang imbitasyon…",
+    "copyMessage": "Kopyahin ang mensahe",
+    "copyCode": "Kopyahin ang code",
+    "copied": "Nakopya.",
+    "copyFailed": "Hindi makopya. Piliin ang code at ikaw na ang kumopya.",
+    "done": "Tapos na",
+    "howTheyUse": "Ipe-paste nila ito sa sarili nilang Loner-Strike: Career, Mga clan na sinasalihan mo, Sumali sa clan ng kaibigan. Ang Career na ito lang ang makikita nila: hindi kailanman ang mga file, settings, ibang Career o mga server mo.",
+    "pending": "Hindi pa nagagamit ang imbitasyon",
+    "expires_one": "mag-e-expire sa loob ng {{count}} oras",
+    "expires_other": "mag-e-expire sa loob ng {{count}} oras",
+    "notUsed": "Hinihintay na i-paste ito ng kaibigan mo.",
+    "cancel": "Kanselahin ang imbitasyon",
+    "full": "Hanggang limang tao lang ang co-op na clan: ikaw at apat na kaibigan."
+  },
+  "inviteMessage": "Sumali sa {{clan}} sa Career ko sa Loner-Strike! Sa Loner-Strike: Career, Mga clan na sinasalihan mo, Sumali sa clan ng kaibigan, tapos i-paste ang code na ito (isang beses lang gagana, sa loob ng isang araw):\n{{code}}",
+  "reach": {
+    "title": "Paano ka maaabot ng mga kaibigan",
+    "sub": "Parehong paraan ng “Maglaro kasama ang barkada”: network na ito, Direkta (binubuksan ng router mo ang mga port), playit.gg tunnel, o virtual LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Mga address kung saan naaabot ng mga kaibigan ang computer na ito (comma sa pagitan)",
+    "save": "I-save ang mga address",
+    "openPorts": "Buksan ang mga port sa router ko",
+    "opening": "Tinatanong ang router…",
+    "opened": "Binuksan ng router mo ang mga port. Naaabot ka ng mga kaibigan sa {{address}}.",
+    "check": "I-check kung naaabot",
+    "checking": "Tinitingnan…",
+    "reachable": "Naaabot",
+    "notReachable": "hindi maabot mula rito (baka hindi nagla-loop back ang router: pasubukan sa kaibigan)",
+    "none": "Magdagdag muna ng address.",
+    "ports": "Mga port: co-op link TCP {{link}}, ang game ng gabi UDP {{game}}.",
+    "allGood": "Naaabot ka ng mga kaibigan sa {{address}}.",
+    "details": "Detalye ng network",
+    "help": "Hindi ka pa nila maabot: paano ito ayusin"
+  },
+  "set": {
+    "title": "Mga co-op night",
+    "botTag": "Ipakita ang “BOT” sa scoreboard para sa mga bot (off: kapani-paniwalang ping)",
+    "balance": "Binibilang ng rival curve ang mga tao",
+    "binding": "Masusunod ang mga botohan sa pagpili ng plano (hindi kailanman pera, roster o kick)",
+    "spectators": "Pwedeng manood ang iba sa mga co-op night",
+    "wait": "Hintay ng ready check (minuto)",
+    "port": "Port ng night server (UDP)",
+    "gameAddress": "Address ng game para sa mga kaibigan (kapag hindi ito ang address mo na may ganoong port)",
+    "gameAddressHint": "hal. playit UDP tunnel: 147.185.221.10:41234",
+    "cap": "Limit ng roster kapag may co-op: {{count}} (hanggang limang tao at buong lima ng bot)."
+  },
+  "bal": {
+    "title": "Balanse",
+    "why": "Bakit mas mahirap ang ligang ito: {{people}} tao ang nasa roster mo, kaya {{shift}} puntos na mas malakas ang mga bagong clan na papasok. Nagbabago lang ito sa pagitan ng mga season, hindi kailanman sa gitna ng isa.",
+    "none": "{{people}} tao ang nasa roster mo. Isasama sila ng rival curve simula sa susunod na season (hindi kailanman sa gitna ng isa).",
+    "measured": "Nasukat: {{level}} (range {{lo}}-{{hi}}).",
+    "startUp": "Magsimula sa isang division na mas mataas",
+    "startUpAsk": "Magsimula sa Main sa halip na Open? Papalitan ng sa Main ang mga gabi ng Open season na hindi pa nalalaro. Bago lang ang unang match ng liga.",
+    "startedUp": "Nagsimula ang clan na ito sa isang division na mas mataas."
+  },
+  "s2": {
+    "title": "Mga botohan at mungkahi",
+    "about": "Botohan tungkol sa",
+    "aboutHint": "T opening sa de_dust2",
+    "options": "Mga pagpipilian (comma sa pagitan)",
+    "optionsHint": "Long, split sa mid, B rush",
+    "open": "Buksan ang botohan",
+    "pick": "Piliin ang {{option}}",
+    "picked": "Napili: {{option}}",
+    "suggestions": "Mga mungkahi",
+    "take": "Tanggapin",
+    "not": "Hindi ngayon",
+    "why": "Bakit (makikita nila)",
+    "taken": "tinanggap",
+    "notTaken": "hindi tinanggap",
+    "offnights": "Mga gabi ng practice ng mga kaibigan",
+    "offAim": "{{name}}: {{minutes}} minutong aim practice (linggo {{week}})",
+    "offPickup": "{{name}}: {{minutes}} minutong pickup game (linggo {{week}})",
+    "kind": {
+      "sign": "mag-sign ng player",
+      "rest": "gabing pahinga",
+      "scrim": "ilipat ang scrim",
+      "other": "iba pa"
+    }
+  },
+  "tonight": {
+    "title": "Co-op ngayong gabi",
+    "noneInFive": "Co-op: walang kaibigan mo sa lima ngayong gabi. Bot ang maglalaro para sa mga player nila kung kasama sila.",
+    "startSub_one": "{{count}} kaibigan ang nasa lima ngayong gabi. Simulan ang ready check: aabisuhan sila ng mga app nila.",
+    "startSub_other": "{{count}} kaibigan ang nasa lima ngayong gabi. Simulan ang ready check: aabisuhan sila ng mga app nila.",
+    "startReady": "Simulan ang ready check",
+    "host": "ikaw, ang host",
+    "ready": "Ready",
+    "cant": "Hindi ngayong gabi",
+    "noAnswer": "Wala pang sagot",
+    "offline": "offline ang app mula {{when}}",
+    "missing_one": "Kulang pa: {{count}} (kasama si {{name}}). Magpasok ng iba?",
+    "missing_other": "Kulang pa: {{count}} (kasama si {{name}}). Magpasok ng iba?",
+    "missingSub": "Binubuksan ang karaniwang palitan sa page na Team. O hintayin sila.",
+    "swap": "Ipalit…",
+    "wait": "Maghintay pa ng 5 minuto",
+    "cancel": "Kanselahin ang gabi",
+    "start": "Simulan ang co-op night ({{ready}} sa {{count}} ang ready)",
+    "starting": "Sinisimulan ang night server…",
+    "startNote": "Sa nakatagong server tumatakbo ang gabi; sasali rito ang game mo, pati ang mga kaibigan mong sumagot ng Ready. Bot ang maglalaro para sa hindi ready.",
+    "running": "Tuloy na ang co-op night. Sasali ang game mo sa night server; sasali ang mga kaibigan mula sa mga app nila.",
+    "rejoin": "Sumali sa gabi",
+    "rejoinNote": "Nag-crash o hindi nakasali ang game mo? Sumali ulit sa gabi. Bot muna ang maglalaro sa slot mo hanggang makabalik ka.",
+    "said": "Sabi ni {{name}}: {{answer}}"
+  },
+  "you": "Ikaw",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Mga clan na sinasalihan mo",
+    "none": "Wala pa. Kapag pinadalhan ka ng kaibigan ng co-op na imbitasyon, i-paste ito sa ibaba.",
+    "hosted": "Career ni {{host}}",
+    "next": "susunod: vs {{vs}}",
+    "open": "Buksan"
+  },
+  "join": {
+    "paste": "Sumali sa clan ng kaibigan: i-paste ang imbitasyon niya",
+    "peek": "{{clan}}, Career ni {{host}} ({{game}}).",
+    "name": "Pangalan mo sa clan nila",
+    "nameHint": "mula sa Steam name mo",
+    "btn": "Sumali sa clan",
+    "joining": "Sumasali…",
+    "done": "Nasa {{clan}} ka na. Gawin na ang player mo.",
+    "note": "Ang pangalan at SteamID mo lang ang mapupunta sa app ng kaibigan mo (para makilala ka ng night server nila), wala nang iba."
+  },
+  "back": "‹ Mga Career",
+  "head": {
+    "when": "Career ni {{host}} · {{season}} {{year}}, linggo {{week}}",
+    "hosted": "Career ni {{host}}",
+    "connected": "Nakakonekta sa app ni {{host}}",
+    "offline": "Offline ang host"
+  },
+  "offline": {
+    "title": "Offline ang host: hindi maabot ang Loner-Strike ni {{host}}",
+    "refused": "Tumanggi ang app ng host",
+    "asOf": "Huling naabot: {{when}}. Walang gagana kung wala ang host; itinatabi muna rito: ang oras ng susunod na gabi (para sa paalala) at ang sarili mong card.",
+    "next": "Susunod: vs {{vs}} sa {{map}}"
+  },
+  "tabs": {
+    "team": "Team",
+    "league": "Liga",
+    "locker": "Locker room",
+    "me": "Player ko",
+    "scrapbook": "Mga scoreboard"
+  },
+  "person": "Tao",
+  "bot": "Bot",
+  "captain": "Captain",
+  "coachHost": "Coach, nanonood mula sa gilid",
+  "thatsYou": "Ikaw yan",
+  "benchTitle": "Bench",
+  "teamNote": "Nakikita mo ang team, ang liga at ang Locker room. Kay {{host}} ang lineup, tryouts, pera at settings.",
+  "league": {
+    "clan": "Clan",
+    "played": "P",
+    "won": "W",
+    "lost": "L",
+    "diff": "+/-",
+    "none": "Wala pang season ng liga.",
+    "next": "Susunod: vs {{vs}} sa {{map}}",
+    "results": "Mga huling gabi",
+    "result": "vs {{vs}} sa {{map}}: {{us}}-{{them}}",
+    "mine": "ikaw {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Magsabi ng kahit ano sa {{chan}}…",
+    "send": "Ipadala",
+    "makeFirst": "Gawin muna ang player mo para makapag-usap sa #clan.",
+    "note": "Kay {{host}}, ang captain, pa rin napupunta ang mga desisyon ng clan."
+  },
+  "me": {
+    "kicker": "Player ko",
+    "nights_one": "{{count}} gabi ang nalaro bilang tao: {{k}} kill, {{d}} death.",
+    "nights_other": "{{count}} gabi ang nalaro bilang tao: {{k}} kill, {{d}} death.",
+    "whenBots": "Kapag nilaro ng mga bot ang isang gabi nang wala ka",
+    "drift": "Mula sa mga puntos noong ginawa ang player, unti-unting lumalapit sa talagang ginagawa mo sa mga gabi (▲ pinataas ito ng laro mo). Sa mga gabing nilalaro mo, galing sa ginagawa mo ang mga numero mo."
+  },
+  "make": {
+    "kicker": "Player mo",
+    "title": "Gawin ang player mo",
+    "editKicker": "Itsura ng player mo",
+    "editTitle": "Pangalan, pwesto at itsura",
+    "name": "Pangalan",
+    "country": "Bansa",
+    "age": "Edad",
+    "pos": "Pwesto",
+    "gun": "Baril",
+    "bio": "Bio",
+    "points": "Natitirang puntos: {{left}} (limit {{cap}})",
+    "note": "Gumagana lang ang mga puntos na ito kapag nilaro ng mga bot ang isang gabi nang wala ka. Sa mga gabing nilalaro mo, sa iyo ang mga numero mo.",
+    "btn": "Gawin ang player ko",
+    "save": "I-save",
+    "full": "Puno na ang roster ng clan. Pakiusapan ang host na magbakante."
+  },
+  "ready": {
+    "title": "Ready check: vs {{vs}} sa {{map}}",
+    "inFive": "Ikaw ang {{pos}}",
+    "bench": "Nasa bench ka ngayong gabi",
+    "count": "{{ready}} sa {{count}} ang sumagot ng ready",
+    "ready": "Ready",
+    "cant": "Hindi ngayong gabi",
+    "serverUp": "Tuloy na ang gabi: vs {{vs}}. Sumali na.",
+    "join": "Sumali sa gabi"
+  },
+  "avail": {
+    "ask": "vs {{vs}}, {{when}}: makakasali ka ba?",
+    "yes": "Oo",
+    "maybe": "Baka",
+    "no": "Hindi"
+  },
+  "steam": {
+    "note": "Hindi alam ng app ng host ang SteamID mo, kaya bot ang player mo sa mga co-op night. Ipadala ito mula sa Steam ng computer na ito (dapat tumatakbo ang Steam). Bibilang ito simula sa susunod na gabi.",
+    "send": "Ipadala ang SteamID ko",
+    "sent": "Naipadala. Sa iyo na ang player mo simula sa susunod na gabi."
+  },
+  "play": {
+    "joining": "Sinisimulan ang game at sumasali…",
+    "restartAsk": "Bukas ang game mo at hindi ito mautusang sumali sa server na ito. Isara ito at sumali?",
+    "restart": "Isara at sumali"
+  },
+  "leave": {
+    "btn": "Umalis sa clan…",
+    "ask": "Umalis sa {{clan}}? Maiiwan sa kanila ang player mo bilang bot; may kopya ka ng player mo at ng entry sa Hall of Fame.",
+    "done": "Umalis ka na sa clan."
+  },
+  "s2f": {
+    "kicker": "Mga botohan, mungkahi, gabi ng practice",
+    "binding": "masusunod",
+    "suggest": "Magmungkahi sa captain",
+    "suggestHint": "hal. i-sign yung AWPer galing #pickup",
+    "send": "Ipadala",
+    "waiting": "naghihintay ng sagot",
+    "offnight": "Gabi ng practice ({{left}} pa ngayong linggo)",
+    "aim": "Aim practice",
+    "pickup": "Pickup game",
+    "minutes": "Minuto",
+    "hits": "Tama %",
+    "kills": "Kill",
+    "deaths": "Death",
+    "sendOff": "Ipadala"
+  },
+  "hall": {
+    "title": "Hall of Fame: mga co-op clan",
+    "people_one": "{{count}} tao",
+    "people_other": "{{count}} tao",
+    "record": "{{w}}-{{l}} sa mga match ng liga",
+    "playedIn": "naglaro sa (Career ni {{host}})"
+  },
+  "ov": {
+    "vs": "vs {{vs}}",
+    "score": "Round {{round}} sa {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Wala pang co-op night na may scoreboard card.",
+    "alt": "Ang huling scoreboard vs {{vs}} sa {{map}}",
+    "mine": "ikaw {{k}}-{{d}}, {{adr}} damage bawat round, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "On: lalabas na BOT ang mga bot. Off (rekomendado): may kapani-paniwalang ping ang mga bot, gaya ng totoong scoreboard.",
+    "balance": "Rekomendado. Mas maraming tao sa lima, mas malakas na clan, kaya medyo mas malakas din ang mga bagong clan na papasok sa liga. Sa pagitan lang ng mga season nagbabago.",
+    "binding": "Off (rekomendado): payo lang ang botohan sa plano at ikaw ang pipili. On: ang botohan ang magpapasya. Hindi kailanman para sa pera, roster o kick.",
+    "spectators": "Hinahayaang manood ng co-op night sa server nito ang mga hindi naglalaro."
+  },
+  "joinLink": "Sumali sa clan ng kaibigan ›",
+  "talked": {
+    "kicker": "Ang naaalala ng mga bot sa mga sinabi mo",
+    "text": "Mga pangako, plano, pakiusap at away mula sa #clan. Binabanggit ito ng mga bot sa mga match. Sa iyo lang ang mga ito at nasa computer ng host lang.",
+    "forgetOne": "Ipalimot",
+    "forgetAll": "Ipalimot lahat",
+    "forgetting": "Kinakalimutan…"
+  }
+}

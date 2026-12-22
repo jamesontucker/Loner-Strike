@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Hindi ma-load ang mga ban."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Natatapos din ang ban na may oras kapag nag-restart ang server.",
+    "timedBanKept": " Tumatagal ito kahit mag-restart o mag-update: ibinabalik ito ng Loner-Strike habang bukas ito.",
     "ban": "I-ban",
     "banned": "Na-ban",
     "banForMinutes_one": "I-ban si {{player}} nang {{count}} minuto? Mai-kick siya kung naglalaro siya.",
@@ -124,13 +124,22 @@
     "unban": "I-unban",
     "unbanning": "Ina-unban…",
     "unban2": "I-unban si {{player}}?",
-    "nobodyIsBannedForGood": "Walang permanenteng naka-ban.",
-    "bansForASetTime": "Tumatagal ang ban na may takdang oras hanggang maubos ito o mag-restart ang server, kaya hindi sila nakalista dito. Para alisin nang maaga, i-restart ang game o server.",
+    "nobodyIsBanned": "Walang naka-ban.",
+    "timedBansListed": "Ipinapakita ng mga ban na may takdang oras kung gaano katagal pa ang natitira. Hindi ito natatapos sa restart, update o crash: ibinabalik ito ng Loner-Strike habang bukas ito.",
+    "leftMinutes_one": "{{count}} min pa",
+    "leftMinutes_other": "{{count}} min pa",
+    "leftHours_one": "{{count}} oras pa",
+    "leftHours_other": "{{count}} oras pa",
+    "leftDays_one": "{{count}} araw pa",
+    "leftDays_other": "{{count}} araw pa",
+    "byName": " · ni {{name}}",
     "moderatorsBanForUpTo": " Nakakapag-ban ang Moderator nang hanggang isang linggo; Admin o ang may-ari ang nag-aalis ng permanenteng ban.",
     "unbanned": "Na-unban"
   },
   "playerHistory": {
     "playerHistory": "History ng player",
+    "bannedLeft": "Naka-ban · {{left}}",
+    "unbanFirst": "I-unban muna siya para mabigyan ng role.",
     "everyoneWhosJoinedNewestFirst": "Lahat ng sumali, pinakabago muna.",
     "everyoneWhosJoinedNewestFirst2": "Lahat ng sumali, pinakabago muna. Bigyan ng role, o i-ban, sa isang click.",
     "makeAnOwnerOwnersCan": "Gawing may-ari si {{name}}? Kayang baguhin ng may-ari ang settings ng server at magpatakbo ng console command.",

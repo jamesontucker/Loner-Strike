@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · nakaharap sa {{degrees}}°",
   "getMap": "Kunin ang map",
   "groups": {
-    "create": {
-      "label": "Gumawa",
-      "blurb": "Gumawa ng sarili mong map, game mode, creature at plugin."
+    "studios": {
+      "label": "Mga Studio",
+      "blurb": "Gumawa ng sarili mong map, game mode, weapon, class, creature at plugin."
     },
-    "mapTools": {
-      "label": "Mga tool sa map",
-      "blurb": "Ihanda ang kahit anong map para sa bot at player: ayusin ang kulang, turuan ang mga bot, pangalanan ang mga lugar, gawin ang radar nito."
+    "testFix": {
+      "label": "I-test at ayusin",
+      "blurb": "Ipasubok sa mga bot ang map o mode, at ayusin ang kulang o kung saan sila naiipit."
     },
-    "personalize": {
-      "label": "I-personalize",
+    "mapExtras": {
+      "label": "Extras ng map",
+      "blurb": "Pangalanan ang mga lugar sa map, gumawa ng plano para sa mga bot nito, gawin ang radar nito, libutin ito, at mag-browse ng texture at model."
+    },
+    "watching": {
+      "label": "Manood",
+      "blurb": "Panoorin ang mga na-record na bot match at ang mga demo mo."
+    },
+    "customize": {
+      "label": "I-customize",
       "blurb": "Gawing sa iyo ang game: crosshair at key mo, kung sino ang mga bot, spray mo."
-    },
-    "watch": {
-      "label": "Manood at sumilip",
-      "blurb": "Silipin ang mga map, panoorin ang mga bot match at demo, mag-browse ng texture at model."
     },
     "share": {
       "label": "I-share",
@@ -70,6 +74,18 @@
       "label": "Game Mode Studio",
       "blurb": "Gumawa ng game mode mula sa mga node at wire, tapos i-playtest ito kasama ang mga bot at panoorin itong tumakbo."
     },
+    "weapons": {
+      "label": "Weapon Studio",
+      "blurb": "Gumawa ng weapon, item at power-up, at subukan ang mga ito sa 3D range."
+    },
+    "skins": {
+      "label": "Skin Studio",
+      "blurb": "Sarili mong itsura para sa baril, player model at mga kamay: larawan, kulay at sticker, live na makikita sa 3D."
+    },
+    "classes": {
+      "label": "Class Studio",
+      "blurb": "Gumawa ng sarili mong uri ng player, gaya ng Scout o Tank, para sa kahit anong game mode."
+    },
     "creatures": {
       "label": "Creature Studio",
       "blurb": "Gawin ang mga creature na kakalabanin mo sa mga mode: zombie, alien, turret at boss, kasama ang mga wave nila."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Map simulator",
-      "blurb": "Maglalaro ang mga bot ng match sa map nang ilang minuto; ipapakita ng report kung saan sila lumalaban, nahuhulog, naiipit o hindi kailanman pumupunta."
+      "blurb": "Maglalaro ang mga bot ng buong match nang hindi nakikita, at ipapakita ng report kung saan sila lumalaban, nahuhulog, naiipit o hindi kailanman pumupunta. Sa Playtest, ikaw ang naglalaro."
     },
     "navfix": {
       "label": "Nav fixer",
@@ -94,9 +110,13 @@
       "label": "Callouts",
       "blurb": "Pangalanan ang mga lugar sa map, para masabi ng mga bot kung nasaan sila at maintindihan nila kung saan ang tinutukoy mo."
     },
+    "tactics": {
+      "label": "Tactics",
+      "blurb": "Gumawa ng plano para sa map: sino ang pupunta saan, kailan sila maghihintay, ano ang ihahagis nila. Ang mga bot ang gagawa nito."
+    },
     "radar": {
       "label": "Radar maker",
-      "blurb": "Gawin ang overview ng map: ang larawang tanaw mula sa itaas na nakikita ng mga spectator at nanonood sa HLTV, iginuhit mula sa map."
+      "blurb": "Gawin ang radar ng map (ang overview nito): ang larawang tanaw mula sa itaas na nakikita ng mga spectator at nanonood sa HLTV, iginuhit mula sa map."
     },
     "playercfg": {
       "label": "Crosshair at config",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Mode balance",
       "blurb": "Nilalaro ng mga bot ang isang mode nang ilang beses sa bawat difficulty; tingnan kung aling side ang mas madalas manalo, at gaano kalayo."
+    },
+    "botchat": {
+      "label": "Bot chat",
+      "blurb": "Ang sinasabi ng mga bot: tingnan ang bawat linya, i-off ang mga linya at sumulat ng sarili mo, kasama kung sino ang nagsasabi at kailan."
     }
   },
   "replaysComeMapSimulator": "Galing sa Map simulator ang mga replay: naglalaro ang mga bot sa map at pinapanood mo kung saan sila pumunta.",

@@ -16,7 +16,19 @@
     "restartAndJoin": "I-restart at sumali"
   },
   "stateTag": {
-    "cantReach": "Hindi maabot"
+    "cantReach": "Hindi maabot",
+    "notAnswering": "Tumatakbo · hindi sumasagot",
+    "notAnsweringWhy": "Tumatakbo ang process nito, pero matagal nang hindi sumasagot ang console nito."
+  },
+  "serverUpdates": {
+    "waiting": "May mga update na naghihintay para sa server na ito ({{what}}).",
+    "whatsInThem": "Ano ang laman nila",
+    "hide": "Itago hanggang may bagong update",
+    "title": "Mga update na naghihintay para sa {{name}}",
+    "madeHere": "Ginagawa rito sa computer mo, tapos ina-upload sa server kung nasa ibang machine ito. Mananatili ang settings, mga admin at mga map nito.",
+    "settingsOnHealth": "Nasa Health ang setting para diyan.",
+    "openHealth": "Buksan ang Health",
+    "close": "Isara"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Naghihintay ng turn ang mga update: may ibang server pang ina-update ngayon.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Pag-set up ng Linux server",
     "stepByStepFromRenting": "Hakbang-hakbang, mula sa pag-renta ng machine hanggang sa unang game",
     "settingUpALinuxServer2": "pag-set up ng Linux server",
-    "joiningBusy": "Sumasali…"
+    "joiningBusy": "Sumasali…",
+    "noGameTitle": "Kailangan ng game para mag-host",
+    "needsGame": "Ginagawa ang mga server mula sa sarili mong kopya ng Counter-Strike 1.6 o Condition Zero: kunin muna ang game.",
+    "needsGameLong": "Ginagawa ang server mula sa sarili mong kopya ng Counter-Strike 1.6 o Condition Zero, at sasali ka rito gamit ang game na iyon, kaya kailangan muna ito ng Loner-Strike sa computer na ito. Wala itong nahanap na alinman sa dalawa rito.",
+    "needsSetup": "I-set up muna ang Loner-Strike sa game mo: mula rito ginagawa ang mga server.",
+    "notSetUpTitle": "I-set up muna ang Loner-Strike",
+    "notSetUpText": "Nahanap ng Loner-Strike ang {{game}}, pero hindi pa ito naka-set up doon. Ginagawa ang server mula sa game mo na may Loner-Strike (mga mode, plugin at map nito), kaya i-set up muna ito, tapos gumawa ng server dito.",
+    "setItUp": "I-set up"
   },
   "lockedFor": {
     "adminsOnly": "Admin lang",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Kailangan nitong tumatakbo ang server, at hindi sumasagot ang {{host}}.",
     "thisNeedsTheServerRunning2": "Kailangan nitong tumatakbo ang server. Ang may-ari o isang Admin ang magsisimula nito.",
     "thisNeedsTheServerRunning3": "Kailangan nitong tumatakbo ang server.",
+    "stoppedModes": "Piliin dito o sa “Simulan sa” sa itaas ang mode na sisimulan nito, tapos simulan ang server. Kapag tumatakbo na ito, live na nagpapalit ng mode ang page na ito.",
+    "stoppedSettings": "Binabasa ang settings na ito mula sa tumatakbong server. Simulan ito para makita at mabago ang mga ito.",
+    "stoppedBots": "Binabasa ang settings na ito mula sa tumatakbong server. Simulan ito para makita at mabago ang mga ito. Magsisimula ito kasama ang mga bot na mayroon ito noong huli (9 ang sa bagong server).",
+    "startsInMode": "Mode na sisimulan nito",
     "connectingToTheServer": "Kumokonekta sa server…",
     "theServerIsntAnsweringYet": "Hindi pa sumasagot ang server.",
     "openTheConsole": "Buksan ang console",
@@ -173,7 +196,7 @@
     "getMaps": "Kumuha ng map",
     "backToMaps": "Bumalik sa mga map",
     "rules": "Patakaran",
-    "funEffects": "Katuwaan at effects",
+    "funEffects": "Effects",
     "modsCopiedTo": "Nakopya ang mga mod sa {{name}}",
     "startingIn": "Sinisimulan ang {{name}} sa mode na {{mode}}…",
     "itsOwnersLonerStrike": "Loner-Strike ng may-ari nito",
@@ -238,7 +261,16 @@
     "unsavedChanges": "May hindi pa naka-save",
     "giveTheServerAName": "Bigyan ng pangalan ang server.",
     "visibilityChange": "{{visibility}}. Palitan ito, ang password at ang address sa <TabLink>Sino ang pwedeng sumali</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, may password sa pagsali. Palitan ito, ang password at ang address sa <TabLink>Sino ang pwedeng sumali</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, may password sa pagsali. Palitan ito, ang password at ang address sa <TabLink>Sino ang pwedeng sumali</TabLink>.",
+    "otherFolders": "Ibang folder na pwedeng basahin ng game nito",
+    "otherFoldersInfo": "Mga folder sa machine ng server, isa bawat linya, na pwedeng basahin ng game nito bukod sa sarili nitong folder: mga map o ibang content na iniimbak mo sa ibang lugar, gaya ng /mnt/maps. Hindi kayang baguhin ng game ang mga ito. Hindi na sapat ang link sa folder ng server papunta sa ibang lugar: nakabakod na ang game sa sarili nitong folder at sa mga ito.",
+    "foundLinked": "Naka-link ang mga folder na ito mula sa folder ng server na ito. Pwedeng ang game mismo ang gumawa ng mga link na iyon.",
+    "allowFolder": "Payagan",
+    "foundLinkedHow": "Payagan lang ang mga folder na ikaw mismo ang gumawa para sa server na ito, gaya ng mga map na nasa ibang disk. Mapupunta sa listahan sa itaas ang mga pinayagan; i-save para magamit ang mga ito.",
+    "notThese": "Huwag ang mga ito",
+    "blockedLinks": "Hindi na kayang sundan ng game nito ang mga link na ito sa folder ng server: papunta ang mga ito sa home folder, sa system folder o sa folder ng ibang server, na hindi nito mapasok dahil sa bakod. Hindi magbubukas ang mga map o model na tinuturo nila.",
+    "blockedLinksHow": "Kopyahin o ilipat ang tinuturo nila sa folder ng server, o sa sarili mong folder sa labas ng home folder (gaya ng /mnt/maps), tapos payagan ang folder na iyon sa itaas.",
+    "gotIt": "Sige, gets ko"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Na-save, pero wala pa sa listahan ng server ang {{server}}: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Isara nang hindi ginagawa",
     "couldntCheckTheServer": "Hindi matingnan ang server.",
     "connectingTo": "Kumokonekta sa {{host}}…",
-    "sameModesSettingsAdminsAnd": "Parehong mode, settings, admin at map ng sarili mong game",
+    "sameModesSettingsAdminsAnd": "Parehong mode, settings, admin, plugin at map ng sarili mong game",
     "copyThisServersSetup": "Kopyahin ang setup ng server na ito",
     "theBasicsClassicDeathmatchKnife": "Ang basics: klasiko, deathmatch, knife, surf at iba pang built-in na mode",
     "settingUpOnItTakes": "Sine-set up sa {{host}}. Aabutin ng 5 hanggang 15 minuto. Panatilihing bukas ang Loner-Strike hanggang matapos.",
@@ -456,7 +488,8 @@
     "myGame": "Game ko",
     "startFresh": "Magsimula sa bago",
     "portUsedBy": "{{port}} ng “{{server}}”",
-    "portUsedByHltv": "{{port}} ng HLTV sa “{{server}}”"
+    "portUsedByHltv": "{{port}} ng HLTV sa “{{server}}”",
+    "makingTheServer": "Ginagawa ang server…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Isara nang hindi idinadagdag ang server?",
@@ -486,9 +519,9 @@
     "useAJoinPasswordFor": "Gumamit ng password sa pagsali para sa mga private na game. Palitan ito kapag may hindi na dapat makapasok.",
     "onlyInstallModsMapsAnd": "Mag-install lang ng mod, map at plugin mula sa mga lugar na pinagkakatiwalaan mo: tumatakbo ang plugin sa computer o machine mo.",
     "letTheRightPeopleIn": "Papasukin ang tamang tao",
-    "thisNetworkOnlyYourWi": "Network na ito: Wi-Fi o LAN mo lang. Kahit sino na may address: mga kaibigang pinadalhan mo nito. Nakalista sa Steam: kahit sino, at ipinapakita nito sa publiko ang address ng server (para sa server sa PC mo, iyan ang address ng bahay mo).",
+    "thisNetworkOnlyYourWi": "Network na ito: Wi-Fi o LAN mo lang. Kahit sino na may address: mga kaibigang pinadalhan mo nito. Nakalista sa Steam: kahit sino, at ipinapakita nito sa publiko ang address ng server (para sa server sa computer mo, iyan ang address ng bahay mo).",
     "friendsOutsideYourNetworkNeed": "Kailangan ng daan papasok ng barkada na nasa labas ng network mo: i-forward ang UDP port ng server sa router mo, o maglaro kayong lahat sa virtual LAN (ZeroTier, Radmin VPN, Tailscale). Tingnan ang tab na “Sino ang pwedeng sumali” ng server.",
-    "onWindowsAllowLonerStrike": "Sa Windows, payagan ang Loner-Strike at ang server sa firewall kapag nagtanong ito, kung hindi ay hindi makakakonekta ang mga tao. Na-click mo ang Cancel? “Windows Security › Allow an app through firewall › hlds.exe”: i-check ang Private at Public.",
+    "onWindowsAllowLonerStrike": "Sa Windows, payagan ang Loner-Strike at ang server sa firewall kapag nagtanong ito, kung hindi ay hindi makakakonekta ang mga tao. Na-click mo ang Cancel? “Windows Security › Allow an app through firewall › Loner-Strike game server”: i-check ang Private at Public.",
     "shareTheWorkSharedControl": "Hatiin ang trabaho (Shared control)",
     "inviteOnlyPeopleYouTrust": "Imbitahin lang ang mga taong pinagkakatiwalaan mo, at gawin muna silang Moderator: sapat na ang pag-kick, pag-mute, maikling ban at pagpalit ng map sa karamihan ng gabi.",
     "makeSomeoneAnAdminWhen": "Gawing Admin ang isang tao kapag kailangan niyang baguhin ang settings, mode, map at mga restart. Sa iyo lang ang “Sino ang pwedeng sumali”, mga password, ang machine at pag-delete.",
@@ -659,7 +692,7 @@
     "mods": "Mods",
     "skinsModels": "Skins at models",
     "sounds": "Mga sound",
-    "getMore": "Kumuha pa",
+    "getMore": "Kumuha ng map at iba pa",
     "communityContent": "Content ng komunidad",
     "server": "Server",
     "game": "Game",
@@ -724,6 +757,10 @@
       "label": "Ang game sa sandbox nito",
       "why": "Galing sa lumang Loner-Strike ang service ng game. Maa-update ito sa susunod na start ng server."
     },
+    "applimits": {
+      "label": "Sa sandbox din ang sariling pagbabago ng Loner-Strike",
+      "why": "Hindi kayang patakbuhin ng machine na ito ang ginagawa ng Loner-Strike sa folder ng server (mga upload, settings, edit) nang may limit ng game, kaya tumatakbo iyon nang walang limit. Kailangan nito ng systemd 245 o mas bago (Ubuntu 20.04, Debian 11 at mas bago) at sudo na walang password para sa user na ginagamit ng Loner-Strike sa pag-sign in."
+    },
     "memory": {
       "why": "Halos ubos na ang memory, kaya baka bumagal ang machine o mahinto ang server. Makakatulong ang mas kaunting bot o server sa machine na ito, o plan na may mas maraming memory."
     },
@@ -734,5 +771,114 @@
       "label": "Kontrolado ang mga log",
       "why": "Walang nagbabawas sa mga log ng server, kaya lumalaki sila hanggang mapuno ang disk. Kayang bawasan ng Loner-Strike ang mga ito isang beses sa isang araw."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Payagan ang mga player na may sariling kopya ng game<span>May sariling ID ang bawat isa na hindi kapareho ng sa iba. Simula sa susunod na start</span>",
+    "allowPlayersWithTheirOwn2": "Payagan ang mga player na may sariling kopya ng game",
+    "onFromTheNextStart": "Makakasali ang mga player na may sariling kopya ng game simula sa susunod na start",
+    "offFromTheNextStart": "Hindi na makakasali ang mga player na may sariling kopya ng game simula sa susunod na start",
+    "ownReunionSafe": "Naglo-load ang server na ito ng Reunion na ikaw mismo ang nag-set up, at ligtas ang reunion.cfg nito. Makakasali ang mga player na may sariling kopya ng game",
+    "ownReunionUnsafe": "Naglo-load ang server na ito ng Reunion na ikaw mismo ang nag-set up, at hindi ligtas ang reunion.cfg nito: pwedeng makuha ng isang player ang ID ng iba. Hinahayaan ito ng Loner-Strike at magsisimula pa rin ang server. Para maging ligtas, i-set ang mga ito sa reunion.cfg, tapos i-restart ang server:",
+    "ownReunionSalt": "(32 letra at numero, hindi nagsisimula sa 0)",
+    "ownReunionUnknown": "Naglo-load ang server na ito ng Reunion na ikaw mismo ang nag-set up, pero hindi ma-check ang reunion.cfg nito",
+    "claimWaiting": "Hinihintay na sumali ang game mo at i-claim ang server na ito bilang iyo ({{secs}} seg na lang)",
+    "claimDone": "Na-claim ng game mo ang server na ito: ikaw ang May-ari nito kapag sumali ka mula sa computer na ito",
+    "claimRefused": "Tinanggihan ng server ang claim ng game mo. Pindutin ulit ang Sumali",
+    "claimOtherId": "May ibang kopya ng game na nag-claim na sa server na ito dati. Para i-claim ito gamit ang kopyang ito, alisin ang dating May-ari sa page na Mga admin nito, tapos pindutin ulit ang Sumali",
+    "claimExpired": "Hindi na-claim ng game mo ang server sa tamang oras. Pindutin ulit ang Sumali"
+  },
+  "sections": {
+    "overview": "Overview",
+    "game": "Game",
+    "players": "Mga player",
+    "library": "Library",
+    "advanced": "Advanced",
+    "why": {
+      "overview": "Tumatakbo ba, makakapasok ba ang mga tao",
+      "game": "Ano ang nilalaro at paano",
+      "players": "Sino ang nandiyan, sino ang nagpapatakbo, ano ang ginawa nila",
+      "library": "Ano ang nasa server at ano ang pinapadala nito sa mga player",
+      "advanced": "Isang beses i-set, bihirang baguhin"
+    },
+    "attn": {
+      "reports_one": "{{count}} report na naghihintay",
+      "reports_other": "{{count}} report na naghihintay",
+      "updates_one": "{{count}} update ng Loner-Strike na naghihintay",
+      "updates_other": "{{count}} update ng Loner-Strike na naghihintay"
+    },
+    "needsLook": "Kailangang tingnan"
+  },
+  "nextSteps": {
+    "title": "Mga susunod na hakbang para sa bagong server",
+    "left_one": "{{count}} sa {{total}} na lang",
+    "left_other": "{{count}} sa {{total}} na lang",
+    "doneWord": "tapos na",
+    "mode": "Piliin ang mode nito",
+    "modeNote": "Game › Mga mode, o ang mode sa tabi ng “Simulan ang server”.",
+    "maps": "I-set ang map rotation nito",
+    "mapsNote": "Game › Rotation at extras: ang mga map na nilalaro nito, nang sunod-sunod.",
+    "join": "Piliin kung sino ang pwedeng sumali",
+    "joinNote": "Password, at kung nasa mga listahan ng server ito.",
+    "admin": "Magdagdag ng admin",
+    "adminNote": "Mga player › Mga admin: kung sino ang pwedeng magpatakbo ng command dito, ikaw muna."
+  },
+  "sendBack": {
+    "what": "Hindi na-install sa machine nito ang update ng server na ito, at hindi pa naibabalik doon ang dating bersyon nito. Kusang sumusubok ulit ang Loner-Strike kada ilang minuto. Mananatiling nakahinto ang server hanggang maibalik ito, para hindi ito tumakbo nang kalahati lang ang update.",
+    "putBack": "Ibalik ang server na ito sa huling maayos na bersyon nito",
+    "puttingBack": "Ibinabalik…",
+    "reinstall": "I-reinstall ang mga file ng server na ito",
+    "reinstalling": "Nire-reinstall…",
+    "how": "Ipinapadala ulit ng “Ibalik” sa machine nito ang mga file na mayroon ito bago ang update. Kung paulit-ulit itong pumapalya (nasa itaas ang dahilan), ipinapadala ulit ng “I-reinstall” ang lahat gaya ng nasa bersyong ito ng Loner-Strike: chine-check ang server ng Valve, tapos ang utak ng bot at bawat file. Mananatili ang settings, stats at mga ban nito. Iaalok ulit ang update pagkatapos ng alinman sa dalawa.",
+    "putBackDone": "Balik na ito sa huling maayos na bersyon nito.",
+    "reinstallGoing": "Nire-reinstall ang mga file nito. Simulan ang server kapag tapos na iyon.",
+    "short": "Hindi na-install sa machine nito ang isang update at hindi pa naibabalik ang huling maayos na bersyon nito, kaya nakahinto ito. Buksan ang server para ibalik ito."
+  },
+  "status": {
+    "headUp": "Tumatakbo sa {{map}} · {{who}} sa {{max}}",
+    "headConnecting": "Tumatakbo · kumokonekta rito…",
+    "headQuiet": "Tumatakbo, pero hindi sumasagot",
+    "headStopped": "Nakahinto",
+    "headCrashed": "Huminto dahil nag-crash",
+    "noteUp": "Pwede nang sumali ang mga kaibigan.",
+    "noteConnecting": "Nagsisimula ito. Ilang segundo lang ito.",
+    "noteQuiet": "Tumatakbo ang process nito pero hindi sumasagot ang console nito, kaya walang makapagsabi rito kung ano ang nilalaro nito. I-restart ito; kung paulit-ulit itong nangyayari, tingnan ang",
+    "noteCrashed": "Kusa itong huminto. Ang nangyari at ang pwedeng subukan ay nasa",
+    "noteStopped": "Simulan ito, tapos ipadala sa mga kaibigan ang address.",
+    "toHealth": "Health ›",
+    "friendsJoin": "Sasali ang mga kaibigan sa",
+    "reachMachine": "Nasa internet sa address ng machine nito.",
+    "reachDirect": "Mula sa internet (naka-on ang Direkta). Sa Wi-Fi mo: {{lan}}.",
+    "reachPlayit": "Mula sa internet gamit ang playit.gg, habang bukas ang Loner-Strike. Sa Wi-Fi mo: {{lan}}.",
+    "reachLan": "Naka-set ito sa Network na ito: ang mga nasa Wi-Fi o LAN mo lang ang makakasali.",
+    "reachLanOnly": "Sa Wi-Fi o LAN mo lang muna ito gumagana.",
+    "lanUnknown": "Hindi malaman ang address ng computer na ito sa network mo (wala ito sa network, o nasa VPN o virtual adapter lang). Hanapin ang IPv4 address nito sa network settings mo; sasali ang mga kaibigan sa address na iyon na sinusundan ng :{{port}}.",
+    "lanUnknownShort": "hindi alam ang address (tingnan ang network settings mo)",
+    "letThemIn": "Papasukin ang mga kaibigan mula sa ibang lugar ›",
+    "copyInvite": "Kopyahin ang imbitasyon",
+    "copyAddress": "Kopyahin ang address",
+    "copiedInvite": "Nakopya ang imbitasyon. I-paste ito sa mga kaibigan mo.",
+    "copiedAddress": "Nakopya ang address",
+    "copyFailed": "Hindi ito makopya",
+    "whoFinds": "Sino ang makakahanap nito",
+    "withPassword": " · password {{pw}}",
+    "noPassword": " · walang password",
+    "listedNote": "Mahahanap ito ng kahit sino sa Internet tab ng game.",
+    "unlistedNote": "Hindi ito mahahanap ng mga hindi kilala; kailangan ng mga kaibigan ang address.",
+    "lanNote": "Ang mga nasa network mo lang ang nakakakita nito.",
+    "lsListed": "Nasa listahan din ito ng server ng Loner-Strike.",
+    "change": "Palitan ›"
+  },
+  "startsWith": {
+    "note": "Nakahinto ang {{name}}: ang ise-set mo rito ang gagamitin nito pagsimula."
+  },
+  "scope": {
+    "own": "Sariling setting ng {{name}}. Ang sa game mo ay nasa {{where}}."
+  },
+  "firewall": {
+    "ask": "Payagang sumali ang ibang computer sa {{name}}? Hinaharangan ng firewall ng Windows ang bagong server hanggang payagan ito. Kayang magdagdag ng Loner-Strike ng isang rule para dito, na may pangalang “{{rule}}”: ipapa-confirm ito sa iyo ng Windows (administrator prompt mula sa Windows PowerShell). Kung wala ito, baka kusang magtanong ang Windows, at “Loner-Strike game server” ang pangalan ng program ng server doon.",
+    "allow": "Payagan at simulan",
+    "waiting": "Hinihintay ang Windows…",
+    "without": "Simulan nang wala ito",
+    "failed": "Hindi naidagdag ng Windows ang firewall rule. Magsisimula pa rin ang server."
   }
 }

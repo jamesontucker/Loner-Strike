@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Kinokopya ang {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "Wala sa server na ito ang {{count}} map sa rotation na ito.",
+    "notOnServer_other": "Wala sa server na ito ang {{count}} map sa rotation na ito.",
+    "yourGameHas": "Nasa game mo ang {{maps}}.",
+    "copyThem": "Kopyahin ang mga ito",
+    "notInYourGame_one": "Wala rin sa game mo:",
+    "notInYourGame_other": "Wala rin sa game mo:",
+    "gameBananaPage": "Page sa GameBanana",
+    "getMaps": "Kumuha ng map",
+    "getMapsNote": "ang maghahanap ng mga ito para sa server na ito.",
+    "added": "Idinagdag mula sa game mo para sa rotation na ito:",
+    "remove": "Alisin",
+    "removing": "Inaalis…",
+    "removed": "Naalis: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Nilalaro ang {{mode}}, at wala sa server na ito ang {{count}} sa mga map nito.",
+    "notOnServer_other": "Nilalaro ang {{mode}}, at wala sa server na ito ang {{count}} sa mga map nito.",
+    "notOnServerBefore_one": "Wala sa server na ito ang {{count}} sa mga map ng {{mode}}.",
+    "notOnServerBefore_other": "Wala sa server na ito ang {{count}} sa mga map ng {{mode}}.",
+    "copiedWhenSwitching": "Kinokopya ang mga ito sa server habang lumilipat ito.",
+    "copyAfter": "Kopyahin ang mga ito mula sa page na “Mga mode” kapag nakalipat na.",
+    "rotation": "Nasa “Rotation at extras” ang rotation nito ›"
   }
 }

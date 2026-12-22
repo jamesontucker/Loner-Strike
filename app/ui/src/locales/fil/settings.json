@@ -33,15 +33,47 @@
     "autoNote": "Magtatanong muna ito bago mag-install ng kahit ano.",
     "autoLabel": "I-check kung may update pagbukas ng Loner-Strike"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike sa ibabaw ng game mo: Career, mga bot, mga utos at mga map nang hindi umaalis dito.",
+    "onComputer": "Nasa computer na nagpapatakbo ng Loner-Strike ang settings ng overlay.",
+    "phoneNote": "Buksan ang overlay sa phone mo: i-on ang access ng phone sa “Gamitin sa phone mo”, tapos i-scan ang QR code nito. Access ng phone: {{state}}.",
+    "on": "naka-on",
+    "off": "naka-off",
+    "phoneLink": "Gamitin sa phone mo →",
+    "looks": "Ano ang itsura nito",
+    "looksNote": "Preview ng overlay sa loob ng game, at kung ano ang gumagana saan (Windows, Mac, Linux).",
+    "looksLink": "Ano ang itsura nito →",
+    "moved": "Ipinapakita ng “Ano ang itsura nito” ang mga ito sa ibabaw ng larawan ng game; may parehong preview ang page na “Gabi ng match” sa Career.",
+    "key": "Key ng overlay",
+    "keyPick": "Ang key ng overlay",
+    "keyNote": "Pindutin ang {{key}} sa game na sinimulan o sinalihan mo mula sa Loner-Strike: magbubukas ang overlay at malaya ang mouse mo. Pindutin ulit ito, ang Esc o ang “Bumalik sa game”, o mag-click sa game, at naglalaro ka na ulit. Ang Loner-Strike ang magba-bind ng key para sa iyo sa userconfig.cfg ng game; hindi gagalawin ang iba mong bind.",
+    "keyOff": "Naka-off: walang key na naka-bind para sa overlay. I-type ang /overlay sa game, o ikaw mismo ang mag-bind ng key sa ls_overlay.",
+    "keyMenu": "Naka-on ang in-game menu, kaya menu ang binubuksan ng key na ito.",
+    "keyTaken": "Ginagawa na ng {{key}} ang “{{cmd}}” sa game mo, kaya hindi ito gagamitin para sa overlay. Pumili ng ibang key."
+  },
+  "jump": {
+    "label": "Mga section ng Settings",
+    "new": "bago",
+    "withNew": "{{part}} (bago)",
+    "updateWaiting": "May update na naghihintay",
+    "groups": {
+      "general": "Pangkalahatan",
+      "game": "Game",
+      "online": "Online",
+      "data": "Data at help"
+    }
+  },
   "phone": {
     "title": "Gamitin sa phone mo",
     "note": "Kontrolin ang game mula sa phone mo sa parehong Wi-Fi.",
     "access": "Access ng phone",
     "accessNote": "Ang mga phone lang na mag-scan ng code ang makakakonekta. I-off ito kapag hindi mo kailangan.",
+    "ownNetwork": "Para sa sarili mong network lang, gaya ng Wi-Fi sa bahay. Hindi encrypted ang link ng phone, kaya huwag itong i-on sa LAN party, café, school o anumang Wi-Fi na kasalo ang iba: pwedeng makuha ng ibang tao roon ang sign-in code ng phone.",
     "qrAlt": "QR code para buksan ang Loner-Strike sa phone mo",
     "scan": "I-scan gamit ang camera ng phone mo.",
     "orOpen": "O buksan ang address na ito sa phone mo at idagdag sa home screen:",
-    "firstVisit": "Kailangan ang code sa unang bisita (nasa QR ito). Pagkatapos noon, mananatiling naka-sign in ang phone.",
+    "firstVisit": "Kailangan ang code sa unang bisita (nasa QR ito). Pagkatapos noon, mananatiling naka-sign in ang phone habang ginagamit mo ito, at masa-sign out ito pagkalipas ng 30 araw na hindi ginagamit.",
     "windowsPrivate": "Kung hindi ito mabuksan ng phone, baka akala ng Windows ay public ang Wi-Fi na ito: sa “Settings > Network & internet”, buksan ang Wi-Fi mo at piliin ang “Private network”.",
     "macFirewall": "Kung tinanong ng Mac mo kung pwedeng tumanggap ng papasok na koneksyon ang Loner-Strike, piliin ang “Allow”. Para baguhin ito mamaya: “System Settings > Network > Firewall”.",
     "loadFailed": "Hindi ma-load ang access ng phone.",
@@ -57,6 +89,28 @@
     "changeFailed": "Hindi mabago ang access ng phone.",
     "turningOn": "Ino-on ang access ng phone…",
     "turningOff": "Ino-off ang access ng phone…"
+  },
+  "access": {
+    "title": "Accessibility",
+    "colorVision": "Paningin sa kulay",
+    "colorVisionNote": "Mga kulay na madaling makilala ng mata mo, at may hugis at salita kung saan kulay lang dati ang nagsasabi: panalo at talong round, maganda at pangit, status dot, kulay ng team at mga chart. Sa computer na ito at sa phone mo.",
+    "cvOff": "Karaniwang kulay",
+    "cvOffNote": "Ang sariling olive at gold na kulay ng Loner-Strike.",
+    "cvDeut": "Pula-berde (deuteranopia)",
+    "cvDeutNote": "Magkamukha ang berde at pula. Ito ang pinakakaraniwan. Asul ang maganda, orange ang pangit.",
+    "cvProt": "Pula-berde (protanopia)",
+    "cvProtNote": "Madilim ang pula at malapit sa berde. Asul ang maganda, orange ang pangit.",
+    "cvTrit": "Asul-dilaw (tritanopia)",
+    "cvTritNote": "Magkamukha ang asul at berde, pati ang dilaw at pink. Teal ang maganda, pula ang pangit.",
+    "preview": "Itsura nito:",
+    "wonLost": "panalo, talo",
+    "running": "tumatakbo",
+    "trouble": "kailangang tingnan",
+    "good": "maganda",
+    "bad": "pangit",
+    "terrorists": "Terrorist",
+    "cts": "Counter-Terrorist",
+    "saving": "Sine-save ang paningin sa kulay…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "Pumipili…",
     "choosingFolder": "Pumipili ng folder…",
     "pickInfo": "Para sa game na hindi kusang nahanap ng Loner-Strike, gaya ng nasa ibang drive. Nakalista sa itaas ang mga folder na idinagdag mo; inaalis lang ng “Kalimutan” ang isa sa listahan at walang dine-delete.",
-    "added": "Naidagdag. Patakbuhin ang buong setup para i-set up ang game dito."
+    "added": "Naidagdag. Patakbuhin ang buong setup para i-set up ang game dito.",
+    "folders": "Mga Half-Life folder na tinitingnan ng Loner-Strike:",
+    "mapsTitle": "Mga map",
+    "autoRadar": "Gumawa ng radar para sa mga map na wala nito",
+    "autoRadarNote": "Ang map na walang overview (ang map mula sa itaas na nakikita ng mga spectator) ay gagawan ng isa mula sa map sa background, at ida-download ito kasama ng map ng mga player na sumasali sa mga server mo. Hindi kailanman papalitan ang dati nang nandoon.",
+    "autoRadarMaking": "Gumagawa ng radar para sa {{map}}…",
+    "elsewhere": {
+      "title": "May hinahanap na setting sa game?",
+      "playercfg": "Crosshair, mouse, mga key, sound at video: <link>Crosshair at config</link> sa Library.",
+      "play": "Mga bot, patakaran ng round at effects para sa mga game na sinisimulan mo: <bots>Mga bot</bots>, <rules>Patakaran</rules> at <fun>Effects</fun> sa Maglaro.",
+      "server": "Ang sa dedicated server: nasa sarili nitong page sa Mag-host.",
+      "jump": "O i-type ang pangalan ng setting sa “Pumunta sa” ({{key}}): nahahanap din nito ang bawat setting."
+    }
   },
   "serversDir": {
     "title": "Folder ng mga server",
@@ -194,6 +260,7 @@
     "removeFailed": "Hindi maalis ang Loner-Strike sa {{game}}. Walang ibang na-delete.",
     "deleting": "Dine-delete ang mga server at ang data ng app…",
     "done": "Naalis na ang lahat. Magsasara na ang Loner-Strike.",
+    "doneKept": "Naalis na ang lahat ng sa Loner-Strike.",
     "removing": "Inaalis ang lahat…",
     "quitting": "Nagsasara…",
     "left": "Naalis na ang lahat ng iba, pero hindi ma-delete ang mga ito. I-delete sila nang mano-mano:",
@@ -210,5 +277,122 @@
     "away": "Hindi gagalawin at tuloy ang takbo ng mga server sa ibang machine: {{servers}}. Para tanggalin din ang isa, i-delete muna ito sa “Mga server”.",
     "sure": "Naiintindihan ko na hindi na ito maa-undo",
     "cancel": "Kanselahin"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Mga pangyayari sa Career sa desktop ng computer na ito: gabi ng match, mga mensahe, mga alok. I-click ang isa para buksan ang page nito.",
+    "saving": "Sine-save…",
+    "loading": "Nilo-load ang mga notification…",
+    "master": "Mga notification ng Career",
+    "masterNote": "Ang switch para sa lahat. Kapag naka-off, hindi kailanman magpo-pop up ang Career.",
+    "what": "Ano ang nagno-notify",
+    "whatNote": "Sinusunod ng mga default ang “Buhay na mundo” ng Career mo ({{preset}}). Ikaw ang bahalang mag-switch ng alinman.",
+    "presets": {
+      "focused": "Tutok",
+      "standard": "Masigla",
+      "full": "Buo"
+    },
+    "reset": "Ibalik sa default",
+    "changed": "binago",
+    "kinds": {
+      "night": {
+        "name": "Mga gabi ng match",
+        "note": "Real time: 30 minuto bago ang gabi ng match, at pagsimula nito."
+      },
+      "sim": {
+        "name": "Tapos na ang mga simulated na gabi",
+        "note": "Kapag natapos ng mga bot mo ang gabing nilaktawan mo, kasama ang score."
+      },
+      "message": {
+        "name": "Mga mensahe sa Locker room",
+        "note": "May kakampi o channel ng clan na naghihintay ng sagot."
+      },
+      "scrim": {
+        "name": "Mga request ng scrim",
+        "note": "May clan na humihingi ng scrim ngayong linggo."
+      },
+      "transfer": {
+        "name": "Agawan ng player at alok ng transfer",
+        "note": "May ibang clan na gusto ang isa sa mga player mo."
+      },
+      "results": {
+        "name": "Mga resulta ng liga",
+        "note": "Ang ibang match ng liga, nilaro habang wala ka."
+      },
+      "taunt": {
+        "name": "Trash talk ng kalaban",
+        "note": "May kalabang nagta-trash talk sa #find-a-scrim."
+      },
+      "cup": {
+        "name": "Mga imbitasyon sa cup",
+        "note": "Weekend cup na pwedeng salihan o palampasin."
+      },
+      "worlds": {
+        "name": "Qualification sa {{worldLan}}",
+        "note": "Nakapasok ang clan mo sa LAN ng {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Mga trophy at award",
+        "note": "Trophy, titulo, engraved na baril o clutch decal."
+      }
+    },
+    "idle": "Sariling oras: paalala kapag naghihintay ang susunod mong gabi",
+    "idleNote": "Isang mahinahong “handa na ang susunod mong gabi” pagkalipas ng tatlong araw na hindi naglalaro. Hindi hihigit sa isang beses bawat gabi.",
+    "how": "Paano sila dumarating",
+    "background": "Kapag nasa background lang ang Loner-Strike",
+    "backgroundNote": "Hindi magpo-pop up ang tinitingnan mo na sa app.",
+    "batch": "Pagsamahin sila",
+    "batchNote": "Dumarating bilang isa ang sabay-sabay: “3 bagong mensahe sa #ascension”.",
+    "quiet": "Tahimik na oras",
+    "quietNote": "Walang magpo-pop up sa mga oras na ito. Sabay-sabay na darating pagkatapos ang mga pumasok.",
+    "from": "Mula",
+    "to": "Hanggang",
+    "inGame": "Hindi kailanman habang nasa game ka: maghihintay sila hanggang lumabas ka.",
+    "keep": {
+      "tray": {
+        "title": "Panatilihing tumatakbo ang Loner-Strike sa tray habang may aktibong Real time na Career",
+        "note": "Naka-off maliban kung i-on mo. Kapag isinara ang window, itatago ito sa halip na mag-quit, kaya darating pa rin ang mga paalala ng Real time. Hindi ito kailanman nagsisimula kasabay ng computer mo at hindi tumatakbo pagka-quit mo: ipinapakita ng tray icon ang susunod mong gabi at may Quit ito."
+      },
+      "menuBar": {
+        "title": "Panatilihing tumatakbo ang Loner-Strike sa menu bar habang may aktibong Real time na Career",
+        "note": "Naka-off maliban kung i-on mo. Kapag isinara ang window, itatago ito sa halip na mag-quit, kaya darating pa rin ang mga paalala ng Real time. Hindi ito kailanman nagsisimula kasabay ng Mac mo at hindi tumatakbo pagka-quit mo: ipinapakita ng menu bar icon ang susunod mong gabi at may Quit ito."
+      },
+      "unavailable": "Hindi kayang magpakita ng tray icon ng computer na ito (kailangan nito ang AppIndicator library, libayatana-appindicator3), kaya nagku-quit pa rin kapag isinara ang window."
+    },
+    "permission": {
+      "askTitle": "Magtatanong muna ang macOS",
+      "ask": "Isang beses magtatanong ang macOS kung pwedeng magpakita ng notification ang Loner-Strike.",
+      "allow": "Payagan ang mga notification",
+      "asking": "Tinatanong ang macOS…",
+      "deniedTitle": "Hinaharangan ng macOS ang mga notification ng Loner-Strike",
+      "denied": "I-on ang mga ito sa System Settings › Notifications › Loner-Strike.",
+      "openSettings": "Buksan ang System Settings",
+      "opening": "Binubuksan…"
+    },
+    "test": {
+      "title": "Subukan ang isa",
+      "send": "Magpadala ng test notification",
+      "sending": "Ipinapadala…",
+      "sent": "Naipadala. Tingnan ang sulok ng screen mo."
+    },
+    "click": {
+      "windows": "I-click ang notification para buksan ang page nito, sa screen o mamaya sa notification center.",
+      "mac": "I-click ang notification, sa banner o sa Notification Center, para buksan ang page nito.",
+      "linux": "I-click ang notification para buksan ang page nito, pati mula sa listahan ng notification habang tumatakbo ang Loner-Strike (sa mga desktop na tumatanggap ng click sa notification: GNOME, KDE at karamihan ng iba)."
+    },
+    "summary": "Mga notification: {{on}} sa {{all}} uri ang naka-on.",
+    "summaryOff": "Naka-off ang mga notification.",
+    "open": "Settings ng notification"
+  },
+  "reminders": {
+    "title": "Mga paalala",
+    "upNext": "Susunod",
+    "next": "{{kind}} vs {{vs}} sa {{map}}",
+    "nextAt": "{{when}}: {{kind}} vs {{vs}} sa {{map}}",
+    "kinds": {
+      "match": "Gabi ng match",
+      "scrim": "Scrim",
+      "cup": "Round ng cup"
+    }
   }
 }

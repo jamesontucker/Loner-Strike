@@ -1,0 +1,430 @@
+{
+  "pickMap": "Pumili ng map na gagawan ng plano",
+  "pickMapNote": "Mga map na kabisado ng mga bot.",
+  "makePlans": "Gumawa ng plano",
+  "noNavMaps": "Wala pang map mo na kabisado ng mga bot. Kaya silang turuan ng Map doctor.",
+  "otherMap": "Ibang map",
+  "couldntOpen": "Hindi mabuksan ang {{map}}",
+  "couldntLoad": "Hindi ma-load ang mga plano ng map.",
+  "reading": "Binabasa ang {{map}}…",
+  "noNav": "Hindi pa kabisado ng mga bot ang map na ito",
+  "noNavOne": "Kailangan ng mga bot ng nav para malibot ang isang map bago nila masundan ang mga plano rito. Kayang gumawa ng isa ang Map doctor.",
+  "openDoctor": "Buksan ang Map doctor",
+  "somewhere": "Lugar na walang pangalan",
+  "near": {
+    "site": "Malapit sa site {{site}}",
+    "t": "Malapit sa T spawn",
+    "ct": "Malapit sa CT spawn"
+  },
+  "noPlaces": "Walang pangalan ng lugar ang nav ng map na ito, kaya pinapangalanan ang mga stop ayon sa malapit sa kanila.",
+  "addPlaces": "Pangalanan ang mga lugar sa Callouts",
+  "groupN": "Grupo {{n}}",
+  "unnamed": "Planong walang pangalan",
+  "newPlan": "Bagong plano",
+  "newPlanButton": "Bagong plano…",
+  "plansFull": "Hanggang {{count}} plano lang ang pwede sa isang map.",
+  "modePlans_one": "+{{count}} plano para sa ibang game mode",
+  "modePlans_other": "+{{count}} plano para sa ibang game mode",
+  "modePlansInfo": "Hindi ginagalaw ang mga plano para sa sariling side ng isang mode (gaya ng mga taya sa Taguan).",
+  "everyone": "Lahat",
+  "parts": "Bahagi",
+  "tabs": {
+    "plans": "Mga plano",
+    "book": "Playbook",
+    "throws": "Mga naka-save na throw"
+  },
+  "team": "Team",
+  "undo": "I-undo",
+  "redo": "I-redo",
+  "skipped_one": "{{count}} linya ng mga plano ng map na ito ang hindi mabasa. Hindi isasama ang mga ito sa pag-save.",
+  "skipped_other": "{{count}} linya ng mga plano ng map na ito ang hindi mabasa. Hindi isasama ang mga ito sa pag-save.",
+  "newer": "Ginawa ang mga planong ito sa mas bagong Loner-Strike. Hindi ginagalaw ang mga setting na hindi kilala ng bersyong ito.",
+  "bots_one": "{{count}} bot",
+  "bots_other": "{{count}} bot",
+  "whenShort": {
+    "any": "Kahit anong round",
+    "pistol": "Pistol",
+    "broke": "Kapag walang pera"
+  },
+  "start": {
+    "t": "Wala pang plano ang T",
+    "ct": "Wala pang plano ang CT",
+    "text": "Magsimula sa handa nang plano, gaya ng split o rush, tapos i-drag ang mga stop nito kung saan mo gusto."
+  },
+  "newTitle": {
+    "t": "Bagong plano ng T",
+    "ct": "Bagong plano ng CT"
+  },
+  "whichSite": "Aling site?",
+  "placing": "I-click kung saan susunod pupunta ang {{group}}. Esc para kanselahin.",
+  "mapHint": "I-drag ang stop para ilipat ito. I-drag ang map para tumingin-tingin, mag-scroll para mag-zoom.",
+  "madeToo": "Ginawa rin: {{plans}}. Nagtatapos ito sa isa sa mga iyon.",
+  "removeAsk": "Alisin ang “{{plan}}”?",
+  "saving": "Sine-save…",
+  "saved": "Na-save. Gagamitin ito ng mga bot simula sa susunod na round.",
+  "couldntSave": "Hindi ma-save ang mga plano.",
+  "savedWhere": "Naka-save kasama ng map",
+  "saveInfo": "Nakatabi ang mga plano kasama ng map, kaya kasama sila sa mga backup at sumasama kapag kinopya mo ang map sa server.",
+  "test": "I-test…",
+  "testNote": "Lalaruin ng mga bot ang mga plano mo sa Map simulator, at makikita mo kung gaano sila kadalas manalo",
+  "testSaves": "Sine-save, tapos lalaruin ng mga bot ang mga plano mo sa Map simulator",
+  "setting": "Gaano kadalas gumamit ng plano ang mga bot…",
+  "settingNote": "“Gumagamit ng tactics ang bot” sa page na Mga bot",
+  "toServers": "Kopyahin sa mga server mo…",
+  "toServersNote": "Sa page na Mga map: piliin ang map, tapos “Kopyahin sa isang server”",
+  "record_one": "Nanalo ng {{won}} sa {{count}} round sa ngayon.",
+  "record_other": "Nanalo ng {{won}} sa {{count}} round sa ngayon.",
+  "shared": {
+    "found_one": "May kasamang {{count}} plano ang map na ito: {{names}}. Gagamitin lang ang mga ito ng mga bot kung idadagdag mo.",
+    "found_other": "May kasamang {{count}} plano ang map na ito: {{names}}. Gagamitin lang ang mga ito ng mga bot kung idadagdag mo.",
+    "add": "Idagdag sa mga plano ko",
+    "addMenu_one": "Idagdag ang {{count}} planong kasama ng map",
+    "addMenu_other": "Idagdag ang {{count}} planong kasama ng map",
+    "adding": "Idinadagdag…",
+    "added_one": "Naidagdag. Gagamitin ang mga ito ng mga bot simula sa susunod na round.",
+    "added_other": "Naidagdag. Gagamitin ang mga ito ng mga bot simula sa susunod na round.",
+    "full_one": "{{count}} plano ang hindi naidagdag: hanggang {{max}} lang ang pwede sa isang map.",
+    "full_other": "{{count}} plano ang hindi naidagdag: hanggang {{max}} lang ang pwede sa isang map."
+  },
+  "planSettings": "Settings ng plano",
+  "planName": "Pangalan ng plano",
+  "sayIt": "Sabihin ang pangalan sa game at gagawin ito ng team mo.",
+  "useIt": "Gamitin",
+  "when": {
+    "any": "Kahit anong round",
+    "pistol": "Mga pistol round",
+    "broke": "Kapag walang pera"
+  },
+  "howOften": "Gaano kadalas",
+  "often": {
+    "rarely": "Bihira",
+    "normal": "Normal",
+    "often": "Madalas",
+    "never": "Kapag hiningi lang"
+  },
+  "more": "Iba pa",
+  "moreSet": "May naka-set dito",
+  "duplicate": "I-duplicate",
+  "removePlan": "Alisin ang plano",
+  "remove": "Alisin",
+  "buy": "Pagbili",
+  "buys": {
+    "any": "Gaya ng dati",
+    "save": "Save",
+    "force": "Force buy"
+  },
+  "extras": "Sobrang bot",
+  "extrasInfo": "Kung saan pupunta ang mga bot kapag mas malaki ang team kaysa sa plano.",
+  "extrasBy": {
+    "auto": "Bahala sila",
+    "big": "Sa pinakamalaking grupo",
+    "even": "Kalat",
+    "free": "Sariling diskarte"
+  },
+  "min": "Pinakamaliit na team",
+  "minInfo": "Hindi gagamitin ang plano kapag mas kaunti rito ang player sa team.",
+  "limit": "Ilang beses bawat half",
+  "limitInfo": "Pinakamaraming beses itong gagamitin bago magpalit ng side.",
+  "noLimit": "Walang limit",
+  "deadline": "Sumuko pagkalipas ng",
+  "deadlineInfo": "Kapag hindi pa papasok ang team pagdating ng oras na ito, lalaruin nito ang susunod na plano, o sariling diskarte.",
+  "none": "Hindi kailanman",
+  "secs": "seg",
+  "otherwise": "Tapos laruin",
+  "otherwiseNone": "Sariling diskarte",
+  "finish": "Nagtatapos sa",
+  "finishInfo": "Simula lang ng round ang plano. Pagdating sa dulo nito, pipili ang mga bot ng isa sa mga ito ayon sa nakita nila.",
+  "modes": "Mga game mode",
+  "modesInfo": "Walang napili: kahit anong normal na mode. Sa mode na may sariling paraan ng paglalaro, side nito ang T at CT: sa Taguan, nagtatago (T) at taya (CT); sa Jailbreak, preso (T) at guard (CT); sa Base Builder, builder (CT, ang huling stop ang pinagtatayuan nila); sa Huling laban, defender (CT); sa Zombie Plague, tao (CT). Battle Royale: kahit anong side; bawat grupo ay drop ng isang squad, tapos ang ruta nito sa loot.",
+  "addGroup": "Magdagdag ng grupo",
+  "groupsFull": "Hanggang {{count}} grupo lang",
+  "groupName": "Pangalan ng grupo",
+  "howMany": "Ilan sa {{group}}",
+  "fewer": "Bawasan ang {{group}}",
+  "moreIn": "Dagdagan ang {{group}}",
+  "removeGroup": "Alisin ang grupo",
+  "addStop": "Magdagdag ng stop",
+  "stopsFull": "Hanggang {{count}} lang",
+  "clickMap": "I-click ang map…",
+  "removeStop": "Alisin ang stop {{n}}",
+  "doAt": "Sa {{place}}",
+  "throwAt": "Ihagis sa {{place}}",
+  "acts": {
+    "go": "Tuloy lang",
+    "wait": "Hintayin lahat",
+    "hold": "Hold dito",
+    "end": "Pasok na"
+  },
+  "noThrow": "Walang throw",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE grenade"
+  },
+  "goneThrow": "Inalis na throw",
+  "savedThrows": "Mga naka-save na throw",
+  "who": "Bagay sa",
+  "whoInfo": "Ang bot na pinakamagaling dito ang kukuha ng trabaho.",
+  "kinds": {
+    "any": "Kahit sino",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bomb carrier",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Trabaho",
+  "jobs": {
+    "any": "Wala",
+    "entry": "Unang pumasok",
+    "trade": "Trade kill",
+    "flank": "Flank",
+    "bait": "Pain",
+    "alive": "Manatiling buhay"
+  },
+  "gun": "Baril",
+  "gunInfo": "Ang susubukan nilang bilhin, kung kaya ng pera nila.",
+  "guns": {
+    "any": "Bahala sila",
+    "awp": "AWP",
+    "rifle": "Rifle",
+    "smg": "SMG",
+    "cheap": "Murang baril",
+    "save": "Mag-ipon ng pera"
+  },
+  "bot": "Pangalan ng bot",
+  "botInfo": "Ang bot na may ganitong pangalan ang kukuha ng trabahong ito kapag nasa team siya.",
+  "anyone": "Kahit sino",
+  "pri": "Kapag kulang",
+  "priInfo": "Kung aling mga grupo ang unang pupunuin kapag mas maliit ang team kaysa sa plano.",
+  "pris": {
+    "1": "Unang punuin",
+    "5": "Normal",
+    "9": "Huling punuin"
+  },
+  "need": "Hindi kailanman bakante",
+  "needInfo": "Kapag namatay ang bot nito, may ibang papalit",
+  "quiet": "Maglakad nang tahimik",
+  "knife": "Tumakbo nang hawak ang kutsilyo",
+  "knifeInfo": "Hanggang may makasalubong sila",
+  "stay": "Hindi kailanman mag-rotate",
+  "stayInfo": "Mananatili sila kapag sa ibang lugar na-plant ang bomba",
+  "post": "Pagka-plant",
+  "postInfoT": "Mga pwestong hawak nila kapag na-plant na ang bomba.",
+  "postInfoCt": "Kung saan sila magkikita kapag na-plant na ang bomba, bago sila sabay-sabay na pumasok.",
+  "addSpot": "Magdagdag ng pwesto",
+  "removeSpot": "Alisin ang pwesto {{n}}",
+  "postSpotOf": "Pagka-plant, pwesto {{n}} ng {{group}}",
+  "stopOf": "Stop {{n}} ng {{group}}",
+  "startOf": "Kung saan nagsisimula ang {{group}}",
+  "onContact": "Ihagis kapag may lumabas na kalaban",
+  "waitFor": "Maghintay",
+  "waits": {
+    "all": "Sa lahat",
+    "group": "Sa isang grupo",
+    "for": "Nang ilang oras",
+    "until": "Hanggang sa isang oras"
+  },
+  "theGroup": "Grupo",
+  "howLong": "Gaano katagal",
+  "leaveBy": "Umalis bago mag",
+  "leaveByInfo": "Oras sa round kung kailan sila aalis, kahit kaya pa nilang mag-hold nang mas matagal.",
+  "intoRound": "Oras sa round",
+  "goEarly": "Umalis nang maaga kapag",
+  "ends": {
+    "contact": "May nakitang kalaban",
+    "kill": "May kill",
+    "smoke": "Bumagsak ang smoke"
+  },
+  "facing": "Tingin",
+  "faces": {
+    "auto": "Kung saan galing ang kalaban",
+    "0": "Kanan (silangan)",
+    "45": "Taas-kanan",
+    "90": "Taas (hilaga)",
+    "135": "Taas-kaliwa",
+    "180": "Kaliwa (kanluran)",
+    "225": "Baba-kaliwa",
+    "270": "Baba (timog)",
+    "315": "Baba-kanan"
+  },
+  "floor": "Palapag",
+  "floors": {
+    "low": "Ibaba",
+    "mid": "Gitna",
+    "top": "Itaas"
+  },
+  "problem": {
+    "noName": "Kailangan ng plano ng pangalan na may letra o numero.",
+    "sameName": "May ibang plano ang team na ito na may ganyang pangalan.",
+    "noWay": "Hindi makakarating dito ang mga bot mula sa naunang stop. Gagamitin nila ang pinakamalapit na pwestong kaya nilang abutin, o lalaktawan ito."
+  },
+  "playPlan": "I-play ang plano",
+  "playAgain": "I-play ulit",
+  "keepPlaying": "Ituloy",
+  "pause": "I-pause",
+  "timeline": "Oras sa round",
+  "log": {
+    "running": "Ginagawa ang {{plan}}.",
+    "ready": "Ready na lahat. Pasok na.",
+    "flash": "{{group}}: flash out",
+    "smoke": "{{group}}: smoke out",
+    "he": "{{group}}: nade out",
+    "hold": "{{group}}: hold dito"
+  },
+  "templates": {
+    "blank": {
+      "name": "Blangkong plano",
+      "text": "Isang grupo at isang stop"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Pasok lahat nang sabay, sa likod ng flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, tapos pasok na may trade sa likod"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Dalawang grupo ang tatama sa site mula sa dalawang daan"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Kumalat, tapos pumili ng paraan para tapusin"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Ingay sa isang site, ang totoong atake sa kabila"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Dahan-dahang lumapit, sugod kapag nakita"
+    },
+    "pick": {
+      "name": "Pick tapos go",
+      "text": "Kukuha ng kill ang AWP, tapos go lahat"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Murang rush para kapag walang pera"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Mga pares na nagta-trade, laban sa team na walang pera"
+    },
+    "postplant": {
+      "name": "Plant at hold",
+      "text": "Kunin ang site, tapos i-hold ito mula sa malayo"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Dalawa sa bawat site, isa sa mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Tatlo sa isang site, dalawa sa kabila"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Halos lahat sa isang site"
+    },
+    "push": {
+      "name": "Push tapos atras",
+      "text": "Salubungin sila nang maaga, tapos i-hold ang site"
+    },
+    "retake": {
+      "name": "Hold at retake",
+      "text": "Mag-hold, tapos magtipon at sabay-sabay na mag-retake"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Lahat sa isang site kapag walang pera"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "Playbook ng T",
+      "ct": "Playbook ng CT"
+    },
+    "intro": "Kung aling plano ang gagawin sa aling round. Iwanang bakante ang isang bahagi at ang mga bot ang pipili.",
+    "none": "Gumawa muna ng ilang plano, tapos sabihin dito kung para sa aling mga round sila.",
+    "slot": {
+      "pistol": "Pistol round",
+      "won": "Pagkapanalo sa pistol",
+      "lost": "Pagkatalo sa pistol",
+      "gun": "Mga gun round",
+      "slump": "Pagkatapos ng ilang talo",
+      "last": "Huling round ng half"
+    },
+    "info": {
+      "pistol": "Ang unang round ng bawat half.",
+      "won": "Ang round pagkatapos ng pistol round na napanalunan mo.",
+      "lost": "Ang round pagkatapos ng pistol round na natalo ka.",
+      "gun": "Bawat ibang round na may pera pambili.",
+      "slump": "Kapag sunod-sunod ang talo ng team.",
+      "last": "Ang huling round bago magpalit ng side."
+    },
+    "auto": "Ang mga bot ang pipili.",
+    "normal": "Normal na round, walang plano",
+    "gone": "{{plan}} (inalis)",
+    "add": "Pumili ng plano",
+    "another": "Magdagdag pa",
+    "how": "Paano ang mga gun round",
+    "order": "Sunod-sunod",
+    "mix": "Halo-halo",
+    "planN": "Plano {{n}}",
+    "up": "Itaas ang plano {{n}}",
+    "down": "Ibaba ang plano {{n}}",
+    "remove": "Alisin ang plano {{n}}",
+    "full": "Hanggang {{count}} linya lang"
+  },
+  "throws": {
+    "none": "Wala pang naka-save na throw sa map na ito.",
+    "fromTo": "{{from}} papuntang {{to}}",
+    "how": {
+      "duck": "naka-crouch",
+      "jump": "tumatalon",
+      "run": "tumatakbo"
+    },
+    "used_one": "sa {{count}} plano",
+    "used_other": "sa {{count}} plano",
+    "removeOne": "Alisin ang {{name}}",
+    "rename": "Palitan ang pangalan",
+    "renameOne": "Palitan ang pangalan ng {{name}}",
+    "newName": "Bagong pangalan",
+    "badName": "Bigyan ito ng pangalan na may letra o numero.",
+    "sameName": "May ibang naka-save na throw na may ganyang pangalan.",
+    "removeAsk_one": "Ginagamit ng {{count}} plano ang “{{name}}”. Alisin din ito roon?",
+    "removeAsk_other": "Ginagamit ng {{count}} plano ang “{{name}}”. Alisin din ito roon?",
+    "howTo": "Paano mag-save ng throw",
+    "step1": "Laruin ang {{map}} at maghagis ng granada kung saan mo gusto.",
+    "step2": "Pagkatapos agad, i-type ang /savethrow at isang pangalan, gaya ng /savethrow smoke mid.",
+    "step3": "Lalabas ito rito at sa listahan ng throw ng bawat plano."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Unang daan",
+    "Second way": "Pangalawang daan",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Hit",
+    "Everyone": "Lahat",
+    "AWP": "AWP",
+    "Others": "Iba pa",
+    "First": "Una",
+    "Behind": "Likod",
+    "First site": "Unang site",
+    "Other site": "Kabilang site",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

@@ -116,6 +116,8 @@
   "moved": "Nailipat",
   "nameOn": "{{name}} on",
   "nameOff": "{{name}} off",
+  "turningOn": "Ino-on ang {{name}}…",
+  "turningOff": "Ino-off ang {{name}}…",
   "byAuthor": "ni {{author}}",
   "nextMapNote": "Magsisimula ang pagbabago sa sound sa susunod na map.",
   "turning": {

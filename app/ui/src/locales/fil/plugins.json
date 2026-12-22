@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Hindi ma-load ang dokumentong ito.",
   "fileReadSaveCopy": "Read only ang file na ito: i-save muna ang kopya sa “Mga plugin ko”, tapos subukan iyon",
   "tryGameSeeRun": "Subukan ang {{name}} sa game mo para makita itong tumakbo dito. Lalabas din ang mga mas lumang linya tungkol dito.",
-  "tryMyGame": "Subukan sa game ko",
   "typeName": "Mag-type ng pangalan.",
   "useLettersNumbers": "Gumamit ng letra, numero, - at _.",
   "useLettersNumbersName": "Letra, numero, - at _ lang sa pangalan (walang space).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Menu na binubuksan ng mga player gamit ang /guns at pinipilian.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "May gagawin bawat minuto, at isang beses 5 segundo pagkasali ng player.",
+  "weaponTemplate": "Custom weapon",
+  "weaponTemplateBlurb": "Tumutugon sa mga custom weapon mula sa Weapon Studio: isang tama, isang kill, at isang item na napulot o nagamit.",
   "nameWord": "pangalan",
   "fromIncludeFilesCount_one": "Mula sa {{count}} include file sa game mo, loner.inc at ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "Mula sa {{count}} include file sa game mo, loner.inc at ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Mga plugin ng game",
     "include": "Mga include file"
   },
-  "barInfo": "Kapag nag-save, itinatabi ang naunang bersyon (History). Chine-check ito ng “I-compile”; inilalagay ito ng “Subukan sa game ko” sa game mo at nire-restart ang map. Nagse-save ang {{save}}, nagko-compile ang {{compile}}.",
+  "barInfo": "Kapag nag-save, itinatabi ang naunang bersyon (History). Chine-check ito ng “I-compile”; inilalagay ito ng “Playtest” sa game mo at nire-restart ang map. Nagse-save ang {{save}}, nagko-compile ang {{compile}}.",
   "noHistory": "Wala pang naunang bersyon: itinatabi sila simula sa unang pag-save ng file dito.",
-  "communityShareNote": "Hindi tumatanggap ng plugin ang Komunidad. Para mag-share ng isa, ikaw mismo ang mag-post ng .sma nito sa GameBanana o AlliedModders ({{show}} sa “Iba pa”). Para mag-share ng mode dito, gawin ito sa <studio>Game Mode Studio</studio>.",
   "wholePlugin": "buong plugin",
   "fromTemplate": "mula sa template",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Naka-define sa linya {{line}} ng file na ito."
   },
   "draftFiles_one": "{{count}} plugin file",
-  "draftFiles_other": "{{count}} plugin file"
+  "draftFiles_other": "{{count}} plugin file",
+  "publishNo": "Hindi tumatanggap ng plugin ang Komunidad: walang ishe-share doon na nagpapatakbo ng code. Ikaw mismo ang mag-post ng .sma sa GameBanana o AlliedModders (“Ipakita sa…” sa ilalim ng “Iba pa”), o gawin ang mode sa Game Mode Studio para ma-publish ito.",
+  "sendNo": "Hindi napupunta sa mga server ang plugin mula dito: gumagawa ang “I-export…” ng file na ikaw mismo ang maglalagay sa server.",
+  "exportMenuNote": "File na may plugin, para ipadala sa iba o ilagay sa server"
 }
