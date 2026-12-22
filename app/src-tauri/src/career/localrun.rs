@@ -499,9 +499,11 @@ impl Driver {
         if live["phase"] != "live" {
             // (winfix r65's Watch night: the overlay's Suggest before the match was live got no answer and did
             // nothing; it's kept for the first live round now, and the person told so at once)
-            if !self.pre && self.calls != Calls::You && live["phase"] == "warmup" {
+            // (the feed is written as the night begins, before the warmup's phase is set: "none", then
+            // "live" from LIVE ON 3 on, so anything before "live" here is before the match was live)
+            if !self.pre && self.calls != Calls::You && live["phase"].as_str().is_some_and(|p| p != "over") {
                 self.pre = true;
-                tokio::time::sleep(Duration::from_secs(5)).await;
+                println!("before live: phase {}", live["phase"]);
                 let (_, names) = side_plans(g, map);
                 let plan = names.first().cloned().unwrap_or_else(|| "rush b".into());
                 let mut headers = HeaderMap::new();
@@ -744,6 +746,8 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
         assert!(said.iter().any(|s| !s.part.is_empty()), "{label}: the feed never had the person's part");
     }
     // a suggestion before the night was live: the person told at once, and it made in the first live round
+    // (the Coach's and the bot caller's nights make one: winfix r65's Watch night)
+    assert!(calls == Calls::You || said.iter().any(|s| s.round < 0), "{label}: no suggestion was made before the night was live");
     if said.iter().any(|s| s.round < 0) {
         let amx = logs(out, "amx_");
         assert!(heard.iter().any(|h| h.contains("isn't live yet")), "{label}: the suggestion before live got no answer: {heard:?}");
