@@ -799,6 +799,21 @@ whole files 10x with logging + the play set with traces running.
   - Spec fix 8629dba92: asks() moves into app-fakes, and career-hint waits for quiet before both reloads. t10: career-hint large+small 10/0, WebKit ×20 100/0.
 - Track A nights: NIGHT-lock from 03:54, person24 built 03:59. r24's person24 took 2 h 43 min, so nights end about 06:45, then held + co-op coach (about 20 min). careerfix's botcaller on dd83422dc waits for the lock after mine. Then r25vg (quietpc waits for their hlds).
 
+### r65b 04:40: winfix's bench recheck GREEN; NERV switched to Ubuntu
+- winfix on the r65b NSIS (5b141ebd4):
+  - Firewall: the ask names "Loner-Strike game server"; UAC No gives the "rule wasn't added" note; Yes adds 2 Allow rules. Uninstall + No shows Retry/Cancel with the rule names; Retry + Yes logs "Removed 4 firewall rules"; netsh shows 0 Loner/hlds/hltv rules, 501 in total (= the baseline).
+  - Watch night: round 1 Suggest "(Mara) nah not this round"; Overrule ran with the Plan line and list updated. Sunday warmup Suggest got "isn't live yet", then "(Mara) ok CSS pistol 2-2-1" after LIVE. amx_plugins 43 / 40 running.
+  - No welcome window on the first join (a friend's join: gm_pubserver_selftest 6/0 only). Pack 179 MB. Locker room topic Hiisi / Rampage Gaming.
+  - Steam verify after uninstall: identical, 2,963 files. Evidence: S:\ls-agents\careerfix\winfix\r65b-bench-evidence.zip; ~/loner-strike-bench/WINBENCH-2.0-winfix.md "r65b round".
+- Minor findings for the morning list, none blocking:
+  - the Servers folder (4.4 GB) stays after uninstall even with "Delete the application data", and nothing on screen says so;
+  - the "isn't live yet" line lowercases the plan name and drops its hyphens;
+  - the result page says "1 suggestion, 0 taken" when there were 2, and lists "you left" twice;
+  - Mara's "1v1, my chair is gone" line comes twice;
+  - "Round 1 of 24" shows 6 times around the knife round and LIVE;
+  - in Watch, the team menu still lets the watcher join a team.
+- NERV: Windows Test Bench shut off, Ubuntu Test Bench running (04:40). The coordinator restarts linuxfix2 there.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
