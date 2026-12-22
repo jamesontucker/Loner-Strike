@@ -914,6 +914,7 @@
     "wontHappen": "What doesn't happen",
     "noNewServers": "No new servers are made, and Valve's server isn't downloaded again.",
     "noMachineChanges": "Nothing on the machine changes now: not the servers, their files, its firewall or its other programs.",
+    "noMachineChangesOlder": "No server is restarted, and their game files and the machine's firewall stay as they are. Within a minute Loner-Strike brings what it runs them with there up to this version, as on every machine it looks after: their service files, its helper programs, and their settings in this version's files. The rest waits for the update.",
     "websiteStays": "The website status page on the machine keeps running as it is. Loner-Strike here doesn't change it.",
     "aiStays": "AI Conversation and bot voices on the machine are left as they are. Turn them on again from the server's page to manage them from here.",
     "otherComputer": "If another computer still has these servers in its list, remove them there with Remove from this computer only (on the server's Health tab), not Delete: Delete deletes them on the machine too. Two computers would each send their own copy.",

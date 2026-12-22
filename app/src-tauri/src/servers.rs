@@ -3548,7 +3548,20 @@ fn left_alive(e: &Entry) -> bool {
 /// Waits until a server's program has really ended and nothing holds its files (a stop, or the
 /// server's answers ending, comes before that). An Err: what's still in the way, after `limit`.
 pub(crate) fn wait_files_free(e: &Entry, changes: &[crate::updateswap::Change], limit: Duration) -> Result<(), String> {
-    if e.remote.is_some() {
+    if let Some(r) = &e.remote {
+        // a service the app doesn't see running can still be starting again and again: one whose
+        // game crashes as it starts (a 1.1 server on a Linux older than its plugins, 2.0 bench
+        // proof). Stopped too, and waited for, or the update finds it up for a moment and gives up
+        if crate::remote::service_busy(r, &e.id).unwrap_or(false) {
+            let _ = crate::remote::systemctl(r, &e.id, "stop");
+        }
+        let until = Instant::now() + limit;
+        while running(&e.id) {
+            if Instant::now() >= until {
+                return Err(crate::i18n::Msg::new("servers.updateStillRunning", "The server's program didn't end, so the update didn't go in and nothing was changed. Stop the server, then press Update now.").en());
+            }
+            std::thread::sleep(Duration::from_secs(1));
+        }
         return Ok(());
     }
     let until = Instant::now() + limit;

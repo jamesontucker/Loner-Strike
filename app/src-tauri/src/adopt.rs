@@ -778,11 +778,13 @@ fn adopt_one(job: &setup::Job, r: &crate::remote::RemoteInfo, f: &Found, root: &
     done
 }
 
+/// A size as the page writes it (Backup's bytes(): 1 GB = 10^9 bytes), so the copy's progress and
+/// the "found" list say the same number
 fn gb(bytes: u64) -> String {
-    if bytes >= 1 << 30 {
-        format!("{:.1} GB", bytes as f64 / (1u64 << 30) as f64)
+    if bytes >= 1_000_000_000 {
+        format!("{:.1} GB", bytes as f64 / 1e9)
     } else {
-        format!("{} MB", (bytes >> 20).max(1))
+        format!("{} MB", (bytes as f64 / 1e6).round().max(1.0) as u64)
     }
 }
 
@@ -804,6 +806,14 @@ fn answer(r: Result<Value, String>) -> (StatusCode, Json<Value>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_copy_says_its_size_as_the_found_list_does() {
+        // (bench proof: the list said 552 MB, the copy 526 MB, for the same server)
+        assert_eq!(gb(552_400_000), "552 MB");
+        assert_eq!(gb(2_130_000_000), "2.1 GB");
+        assert_eq!(gb(10), "1 MB");
+    }
 
     fn found(args: &[&str]) -> Found {
         Found {

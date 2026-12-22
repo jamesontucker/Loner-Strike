@@ -2499,7 +2499,7 @@ function AdoptServers({ report, onClose, onDone }: { report: (filled: boolean, b
               <h4>{tr("servers:adoptServers.wontHappen")}</h4>
               <ul className="bring">
                 <li>{tr("servers:adoptServers.noNewServers")}</li>
-                <li>{tr("servers:adoptServers.noMachineChanges")}</li>
+                <li>{tr(chosen.some((f) => f.outdated) ? "servers:adoptServers.noMachineChangesOlder" : "servers:adoptServers.noMachineChanges")}</li>
                 {chosen.some((f) => f.website) && <li>{tr("servers:adoptServers.websiteStays")}</li>}
                 {chosen.some((f) => f.ai) && <li>{tr("servers:adoptServers.aiStays")}</li>}
               </ul>

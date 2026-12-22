@@ -79,6 +79,9 @@ test("servers already on a machine are found and added as they are", async ({ pa
   await expect(what).toContainText("No new servers are made");
   await expect(what).toContainText("website status page on the machine keeps running as it is");
   await expect(what).toContainText("the update to this version");
+  // (bench proof: the app writes the servers' service files and its helpers there within a minute)
+  await expect(what).toContainText("No server is restarted");
+  await expect(what).not.toContainText("Nothing on the machine changes");
   await expect(sheet.getByRole("button", { name: "Add 2 servers" })).toBeEnabled();
   const dir = process.env.LS_SHOT_DIR;
   if (dir) {

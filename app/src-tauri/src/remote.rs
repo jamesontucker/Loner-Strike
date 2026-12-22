@@ -2807,6 +2807,18 @@ pub fn service_current(r: &RemoteInfo, id: &str) -> Result<bool, String> {
     Ok(code == 0)
 }
 
+/// Whether the server's service is up, or on its way up or down: a game that crashes as it starts
+/// keeps its service "activating" (restarted every few seconds) while it never counts as running.
+pub fn service_busy(r: &RemoteInfo, id: &str) -> Result<bool, String> {
+    let (_, out) = exec_quick(r, &format!("systemctl is-active {}", unit(id)))?;
+    Ok(busy_word(&out))
+}
+
+/// systemctl is-active's word for a service that isn't at rest (not inactive, failed or unknown)
+fn busy_word(out: &str) -> bool {
+    matches!(out.lines().next().unwrap_or("").trim(), "active" | "activating" | "deactivating" | "reloading" | "refreshing")
+}
+
 /// Is the server's service running, and for how many seconds?
 pub fn active(r: &RemoteInfo, id: &str) -> Result<(bool, u64), String> {
     unit_state(r, &unit(id))
@@ -3628,6 +3640,18 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
     use super::*;
+
+    #[test]
+    fn a_service_that_keeps_restarting_counts_as_busy() {
+        // (2.0 bench proof: a 1.1 server crashing as it starts was "activating" between tries, the
+        // app saw it stopped, and its update gave up on "Stop the server first")
+        for w in ["active", "activating\n", "deactivating", "reloading"] {
+            assert!(busy_word(w), "{w}");
+        }
+        for w in ["inactive", "failed\n", "unknown", ""] {
+            assert!(!busy_word(w), "{w}");
+        }
+    }
 
     #[test]
     fn quoting() {

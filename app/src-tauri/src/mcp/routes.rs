@@ -1630,7 +1630,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         if ids.is_empty() || ids.iter().any(|i| i.is_empty() || i.len() > 64 || !i.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')) {
             return Policy::UserOnly("ids is a list of the servers' ids, as the scan names them.".into());
         }
-        return Policy::Ask(format!("add the servers {} that already run on another machine to your servers (their files are copied to this computer; nothing on the machine changes, and their updates are offered after)", ids.join(", ")));
+        return Policy::Ask(format!("add the servers {} that already run on another machine to your servers (their files are copied to this computer; nothing is restarted; for servers from an older Loner-Strike, their service files and its helpers on the machine are brought up to this version and their updates are offered after)", ids.join(", ")));
     }
     if route == "/api/servers/remote" && given("host_key") {
         return user_only("Confirming a machine's fingerprint is off limits to agents (leave host_key out: a machine the person already confirmed is used as it is).");

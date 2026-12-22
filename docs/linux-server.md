@@ -249,7 +249,7 @@ The servers keep running on the machine whatever happens to your computer. To ma
 4. Click **Check the machine**, compare the fingerprint, then **Look for servers**. It only reads; nothing on the machine changes.
 5. It lists every Loner-Strike server there, says which can be added (and why not, for the others) and what will and won't happen. Pick the ones you want and click **Add**.
 
-Each server is copied to the new computer with its id, port, name, settings, admins, passwords, map rotation and plugins, while it keeps running. Nothing is made again and Valve's server isn't downloaded again. A server made by an older Loner-Strike then gets the update to this version: it goes in by itself when nobody's playing (Auto update), or press Update now.
+Each server is copied to the new computer with its id, port, name, settings, admins, passwords, map rotation and plugins, while it keeps running. Nothing is made again and Valve's server isn't downloaded again. For a server from an older Loner-Strike, within a minute of adding it Loner-Strike writes its service files, its helper programs and its settings in this version's files on the machine, as it does on every machine it looks after. Nothing is restarted for that: the new service files are used from the server's next start. A server made by an older Loner-Strike then gets the update to this version: it goes in by itself when nobody's playing (Auto update), or press Update now.
 
 Left as they are: the website status page on the machine (Website, downloads & Discord shows it as off here, and the app doesn't change it), and AI Conversation or bot voices running there until you turn them on again from the server's page.
 
