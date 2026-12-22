@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Uygulamaya ulaşılamadı. Tekrar dene.",
     "addFailed": "Bu dosya eklenemedi.",
     "added": "Eklendi",
-    "stillAdding": "Hâlâ ekleniyor. İlerlemeyi \"Daha fazlası\" sayfasında gör.",
+    "stillAdding": "Hâlâ ekleniyor. İlerlemeyi \"Haritalar ve daha fazlası\" sayfasında gör.",
     "lostComputer": "Loner-Strike ile bağlantı koptu. Tekrarlanırsa uygulamayı yeniden başlat.",
     "lostPhone": "Bilgisayarına ulaşılamıyor. Açık olduğundan ve bu telefonla aynı Wi-Fi'da olduğundan emin ol.",
     "leaveAsk": "Değişiklikleri kaydetmeden çıkılsın mı?",
     "leave": "Çık",
-    "sending": "Gönderiliyor…"
+    "sending": "Gönderiliyor…",
+    "saveLeave": "Kaydet ve çık",
+    "saveLeaveFailed": "Her şey kaydedilemedi. Değişikliklerin hâlâ burada."
   },
   "showAllMaps": "Tüm haritaları göster",
   "size": "Boyut",
@@ -206,7 +208,55 @@
       "studio": "Oyun Modu Stüdyosu",
       "plugins": "Plugin Stüdyosu",
       "creatures": "Yaratık Stüdyosu",
+      "weapons": "Silah Stüdyosu",
+      "classes": "Sınıf Stüdyosu",
       "other": "başka bir sayfa"
     }
+  },
+  "noGameHelp": {
+    "title": "Oyun bulunamadı",
+    "needs": "Loner-Strike senin kendi Counter-Strike 1.6 ya da Condition Zero kopyanla çalışır ve bu bilgisayarda ikisini de bulamadı.",
+    "store": "Steam'den al: <cs>Counter-Strike 1.6</cs> ya da <cz>Condition Zero</cz>. Kurulunca \"Tekrar bak\"a tıkla.",
+    "mac": "Mac'te Windows sürümü CrossOver içinde çalışır (<how>nasıl</how>).",
+    "lookAgain": "Tekrar bak",
+    "looking": "Bakılıyor…",
+    "choose": "Oyun klasörünü seç",
+    "choosing": "Seçiliyor…",
+    "pickerFailed": "Klasör seçici açılamadı.",
+    "unreachable": "Uygulamaya ulaşılamadı.",
+    "found": "Bulundu. Tekrar bakılıyor…",
+    "hint": "Başka bir Steam kütüphanesi ya da sürücü gibi alışılmadık bir yere mi kurulu? Half-Life klasörünü seç: içinde cstrike ya da czero olanı.",
+    "onComputer": "Oyunu, Loner-Strike'ın çalıştığı bilgisayarda kur.",
+    "getIt": "Oyunu al",
+    "stillNone": "Hâlâ Counter-Strike 1.6 ya da Condition Zero bulunamadı. Başka bir Steam kütüphanesinde ya da başka bir sürücüdeyse, Half-Life klasörünü seç."
+  },
+  "sexPick": {
+    "label": "Kadın mı erkek mi",
+    "auto": "Otomatik",
+    "man": "Erkek",
+    "woman": "Kadın",
+    "helpBots": "\"Otomatik\", isme ve Botlar sayfasındaki \"Kadın ve erkek\" kaydırıcısına bakar. Ses, sohbet ve AI sohbeti buna uyar.",
+    "helpFriend": "\"Otomatik\", isme ve \"Kadın ve erkek\" kaydırıcısına, Career'de ise Career'in kadın-erkek karışımına bakar. Ses, sohbet ve AI sohbeti buna uyar.",
+    "helpCareer": "\"Otomatik\", Career'in kadın-erkek karışımına bakar. Ses, sohbet, AI sohbeti ve metinler buna uyar."
+  },
+  "modeGroups": {
+    "classic": "Klasik",
+    "dm": "Deathmatch",
+    "weapon": "Tek silah",
+    "zombies": "Zombiler",
+    "survival": "Hayatta kalma",
+    "movement": "Hareket",
+    "party": "Parti",
+    "rpg": "RPG",
+    "more": "Diğer modlar",
+    "moveTo": "Şuraya taşı",
+    "moveLabel": "{{mode}} modunu taşı…",
+    "putBack": "Geldiği yere geri koy",
+    "onlyHere": "Sadece bu bilgisayarda",
+    "movedTo": "{{mode}} bu bilgisayarda şu grupta listeleniyor: {{group}}.",
+    "putBackDone": "{{mode}} kendi grubuna geri döndü.",
+    "yours": "Seninkiler",
+    "community": "Topluluk",
+    "added": "Eklenenler"
   }
 }

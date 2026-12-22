@@ -388,7 +388,64 @@
     },
     "on": "Açık",
     "playersTo": "en çok",
-    "detailsKind": "Detaylar · {{kind}}"
+    "detailsKind": "Detaylar · {{kind}}",
+    "weapons": {
+      "title": "Özel silahlar",
+      "help": "Bu modun Silah Stüdyosu'ndan neler sunduğu: satın alınır (/weapons ile, çünkü oyunun satın alma menüsü yeni silahları listeleyemez), her spawn'da verilir ya da kapalıdır; boş bırakılan fiyat ya da taraf, silahın kendi değerini kullanır.",
+      "how": "Mod bunu nasıl sunar: {{name}}",
+      "buy": "Satın alınır",
+      "spawn": "Her spawn'da",
+      "off": "Kapalı",
+      "ownPrice": "kendi fiyatı",
+      "price": "Fiyat: {{name}}",
+      "side": "Kimler alabilir: {{name}}",
+      "ownSide": "Kendi tarafı",
+      "both": "İkisi de",
+      "t": "Teröristler",
+      "ct": "Anti-Teröristler",
+      "add": "Silah ekle…",
+      "makeFirst": "Önce Silah Stüdyosu'nda silah yap.",
+      "noneOn": "Bu modda özel silah yok. Silah Stüdyosu'nda yapılanları ekle."
+    },
+    "classes": {
+      "title": "Sınıflar",
+      "none": "Bu modun sunması için Sınıf Stüdyosu'nda yapılan sınıfları ekle. Burada hiç yoksa modda sınıf olmaz.",
+      "pick": "Oyuncular nasıl alır",
+      "when": "Ne zaman",
+      "change": "Yeni seçim ne zaman geçerli",
+      "pickWord": {
+        "menu": "Menüden seçilir",
+        "team": "Takıma göre",
+        "random": "Rastgele",
+        "forced": "Mod belirler"
+      },
+      "pickNote": {
+        "menu": "Her oyuncu bir menüden seçer (/class yazınca yeniden açılır).",
+        "team": "Her oyuncu kendi takımı için listedeki ilk sınıfı alır.",
+        "random": "Her oyuncu bunlardan birini rastgele alır.",
+        "forced": "Kimse seçmez: modun \"Sınıf ayarla\" node'ları dağıtır."
+      },
+      "whenWord": {
+        "spawn": "Her spawn'da",
+        "round": "Rauntta bir kez"
+      },
+      "changeWord": {
+        "next": "Sonraki spawn'da",
+        "now": "Hemen"
+      },
+      "whoMay": "Kimler seçebilir: {{name}}",
+      "whoGets": "Kimler alır: {{name}}",
+      "missing": "(bu oyunda yok)",
+      "add": "Sınıf ekle…",
+      "makeFirst": "Önce Sınıf Stüdyosu'nda sınıf yap."
+    },
+    "detailsWeapon": "Detaylar · Silah",
+    "thisWeapon": "Bu silahın mantığı",
+    "weaponLogicTitle": "Silah mantığı",
+    "weaponLogicNote": "{{weapon}} silahının mantığı (Silah Stüdyosu). Bu bir mod değil: derlenince her modda yüklenir ve sadece {{weapon}} silahının event'lerine tepki verir, bu yüzden sadece silah event'leriyle başlar (\"Silah ateşlendi\", \"Silah isabet etti\", \"Mermi yere düştü\"...). Silahı paylaştığında ya da bir sunucuya gönderdiğinde onunla birlikte gider.",
+    "category": "Kategori",
+    "categoryNone": "Yok (\"Diğer modlar\" altında listelenir)",
+    "categoryNote": "Modun mod listelerinde ve Mod Menüsü'nde nerede listeleneceği. Modla birlikte kaydedilir, yani paylaşılınca onunla gider."
   },
   "modelPointPicker": {
     "bone": "Kemik",
@@ -690,7 +747,10 @@
       "starterLibrary": "Başlangıç kütüphanesi",
       "myLibrary": "Kütüphanem",
       "values": "Değerler",
-      "actions": "İşlemler"
+      "actions": "İşlemler",
+      "jailbreak": "Jailbreak",
+      "racing": "Yarış",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "{{name}} alanları.",
     "favorites": "Favoriler"
@@ -921,7 +981,14 @@
     "runTheRealCompiler": "Bu modda gerçek derleyiciyi çalıştır, kurmadan ya da oyunu başlatmadan ({{mod}}B ya da F7)",
     "graphHasChanges": "Bu grafikte kaydedilmemiş değişiklikler var. Yine de yenisi başlatılsın mı?",
     "thisGraphHasChangesThatArent": "Bu grafikte kaydedilmemiş değişiklikler var. Yine de örnek açılsın mı?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Silah mantığı: \"Derle\" onu kurar; silahı oyunda dene",
+    "myWeaponLogic": "Silah mantığı",
+    "backToWeapon": "Silah Stüdyosu'na dön",
+    "logicFor": "Mantık: {{name}}",
+    "publishWeaponLogic": "Bir silahın mantığı silahıyla birlikte yayınlanır: Silah Stüdyosu'nda \"Yayınla…\" ile yayınla.",
+    "publishFixFirst": "Önce sorunları düzelt: \"Yayınla\" modu kontrol eder, sonra paylaşır.",
+    "sendNo": "Oyun Modu Stüdyosu henüz sunuculara mod göndermiyor. \"Kur\" onu kendi oyununa koyar."
   },
   "tabBar": {
     "graphs": "Grafikler",
@@ -1152,7 +1219,11 @@
     "moreForName": "Diğer işlemler: {{name}}",
     "nodes_other": "{{count}} node",
     "countAll_other": "{{count}} mod",
-    "countShown": "{{shown}} / {{count}}"
+    "countShown": "{{shown}} / {{count}}",
+    "weaponLogic": "Silah mantığı",
+    "weaponLogicNote": "Bunlar Silah Stüdyosu'nda yapılan silahlara ait. Oyun modu değiller: her biri silahı her kullanıldığında çalışır.",
+    "forWeapon": "Silah: {{name}}",
+    "openWeapon": "Silah Stüdyosu'nda aç"
   },
   "count": {
     "warnings_other": "{{count}} uyarı",
@@ -1296,7 +1367,7 @@
     },
     "quest": {
       "name": "Görev Veren",
-      "blurb": "Bir NPC kayıp notunu bulmanı ister; geri getirirsen sana ödeme yapar. Oyuncu başına bayraklar, bir konuşma ve etkileşimli bir nesne."
+      "blurb": "Bir NPC kayıp bir notu bulmanı ister; geri getirirsen ödemeyi yapar. Oyuncu başına bayraklar, bir konuşma ve etkileşimli bir nesne."
     },
     "exampleName": "{{name}} (örnek)",
     "tourName": "{{name}} (tur)"
@@ -1403,5 +1474,27 @@
       "color": "Renk {{number}}",
       "event": "Olay {{number}}"
     }
+  },
+  "translations": {
+    "title": "Çeviriler",
+    "noTexts": "Henüz mesaj, menü ya da HUD yazısı yok.",
+    "none_other": "Oyuncuların okuduğu {{count}} metin var. Her oyuncu onları kendi oyununun dilinde okusun diye dil ekle.",
+    "help": "Oyuncular modu kendi oyunlarının dilinde okur. Çevrilmemiş her şey İngilizce görünür.",
+    "count": "{{count}} metinden {{done}}",
+    "open": "Çevir…",
+    "intro": "Modun mesajlarını, HUD yazılarını ve menülerini başka dillerde yaz. Her oyuncu onları kendi oyununun dilinde okur; boş bırakılan her şey İngilizce görünür. Değerlerden oluşturulan metinler (\"Metni biçimle\", değişkenler) olduğu gibi kalır.",
+    "language": "Dil",
+    "add": "Dil ekle…",
+    "remove": "Kaldır: {{lang}}",
+    "pickFirst": "Başlamak için bir dil ekle.",
+    "english": "İngilizce",
+    "in": "{{text}} · {{lang}}",
+    "unused_other": "{{count}} çeviri, modda artık olmayan metinler için.",
+    "dropUnused": "Bunları kaldır",
+    "tooLong": "Oyunun gösteremeyeceği kadar uzun: {{max}} bayttan {{bytes}} bayt (bazı dillerin harfleri 2 ya da 3 bayt tutar). Kısalt.",
+    "note": "Modu kurmak bunları modun oyun içi sözlüğüne yazar. \"Her sunucu için dışa aktar\" onu da yanında götürür.",
+    "done": "Bitti",
+    "exportSaveFirst": "Önce modu kaydet.",
+    "exportButton": "Dışa aktar…"
   }
 }

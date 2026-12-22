@@ -1,0 +1,420 @@
+{
+  "pickMap": "Plan yapılacak haritayı seç",
+  "pickMapNote": "Botların yolunu bildiği haritalar.",
+  "makePlans": "Plan yap",
+  "noNavMaps": "Botlar henüz haritalarının hiçbirinde yolunu bilmiyor. Harita doktoru onlara birini öğretebilir.",
+  "otherMap": "Başka harita",
+  "couldntOpen": "Açılamadı: {{map}}",
+  "couldntLoad": "Haritanın planları yüklenemedi.",
+  "reading": "Okunuyor: {{map}}…",
+  "noNav": "Botlar bu haritayı henüz bilmiyor",
+  "noNavOne": "Botların bir haritada plan uygulayabilmesi için önce yollarını bulacakları bir nav gerekir. Harita doktoru bir tane yapabilir.",
+  "openDoctor": "Harita doktorunu aç",
+  "somewhere": "Adsız yer",
+  "near": {
+    "site": "{{site}} bölgesi yakını",
+    "t": "T spawn yakını",
+    "ct": "CT spawn yakını"
+  },
+  "noPlaces": "Bu haritanın nav'ında bölge adı yok, bu yüzden duraklar yakınlarındaki şeye göre adlandırılır.",
+  "addPlaces": "Callout'lar aracında bölgelere ad ver",
+  "groupN": "Grup {{n}}",
+  "unnamed": "Adsız plan",
+  "newPlan": "Yeni plan",
+  "newPlanButton": "Yeni plan…",
+  "plansFull": "Bir haritada en fazla {{count}} plan olabilir.",
+  "modePlans_other": "Diğer oyun modları için +{{count}} plan",
+  "modePlansInfo": "Bir modun kendi tarafları için yapılan planlar (Saklambaç'taki arayanlar gibi) olduğu gibi kalır.",
+  "everyone": "Herkes",
+  "parts": "Kısım",
+  "tabs": {
+    "plans": "Planlar",
+    "book": "Taktik defteri",
+    "throws": "Kayıtlı atışlar"
+  },
+  "team": "Takım",
+  "undo": "Geri al",
+  "redo": "Yinele",
+  "skipped_other": "Bu haritanın planlarından {{count}} satır okunamadı. Kaydedince dışarıda kalırlar.",
+  "newer": "Bu planlar daha yeni bir Loner-Strike ile yapılmış. Bu sürümün bilmediği ayarlar olduğu gibi korunur.",
+  "bots_other": "{{count}} bot",
+  "whenShort": {
+    "any": "Her raunt",
+    "pistol": "Tabanca",
+    "broke": "Para yokken"
+  },
+  "start": {
+    "t": "Henüz T planı yok",
+    "ct": "Henüz CT planı yok",
+    "text": "Split ya da rush gibi hazır bir planla başla, sonra duraklarını istediğin yere sürükle."
+  },
+  "newTitle": {
+    "t": "Yeni T planı",
+    "ct": "Yeni CT planı"
+  },
+  "whichSite": "Hangi bölge?",
+  "placing": "{{group}} grubunun sonra gideceği yere tıkla. Esc iptal eder.",
+  "mapHint": "Taşımak için bir durağı sürükle. Etrafa bakmak için haritayı sürükle, yakınlaştırmak için tekerleği çevir.",
+  "madeToo": "Bunlar da yapıldı: {{plans}}. Plan bunlardan biriyle biter.",
+  "removeAsk": "\"{{plan}}\" kaldırılsın mı?",
+  "saving": "Kaydediliyor…",
+  "saved": "Kaydedildi. Botlar sonraki rauntta kullanmaya başlar.",
+  "couldntSave": "Planlar kaydedilemedi.",
+  "savedWhere": "Haritayla birlikte kaydedildi",
+  "saveInfo": "Planlar haritayla birlikte tutulur; böylece yedeklere girerler ve haritayı bir sunucuya kopyaladığında onunla giderler.",
+  "test": "Test et…",
+  "testNote": "Botlar planlarını Harita simülatöründe oynar, sen de ne sıklıkla kazandıklarını görürsün",
+  "testSaves": "Kaydeder, sonra botlar planlarını Harita simülatöründe oynar",
+  "setting": "Botlar planları ne sıklıkla kullansın…",
+  "settingNote": "Botlar sayfasındaki \"Botlar taktik kullanır\" ayarı",
+  "toServers": "Sunucularına kopyala…",
+  "toServersNote": "Haritalar sayfasında: haritayı seç, sonra \"Bir sunucuya kopyala\"",
+  "record_other": "Şimdiye kadar {{count}} rauntun {{won}} tanesi kazanıldı.",
+  "shared": {
+    "found_other": "Bu harita {{count}} planla geldi: {{names}}. Botlar onları sadece sen eklersen kullanır.",
+    "add": "Planlarıma ekle",
+    "addMenu_other": "Haritayla gelen {{count}} planı ekle",
+    "adding": "Ekleniyor…",
+    "added_other": "Eklendi. Botlar sonraki rauntta kullanmaya başlar.",
+    "full_other": "{{count}} plan eklenmedi: bir haritada en fazla {{max}} plan olabilir."
+  },
+  "planSettings": "Plan ayarları",
+  "planName": "Plan adı",
+  "sayIt": "Oyunda adını söyle, takımın onu oynasın.",
+  "useIt": "Kullan",
+  "when": {
+    "any": "Her raunt",
+    "pistol": "Tabanca rauntları",
+    "broke": "Para yokken"
+  },
+  "howOften": "Ne sıklıkla",
+  "often": {
+    "rarely": "Nadiren",
+    "normal": "Normal",
+    "often": "Sık",
+    "never": "Sadece istenince"
+  },
+  "more": "Daha fazla",
+  "moreSet": "Burada ayarlı bir şey var",
+  "duplicate": "Çoğalt",
+  "removePlan": "Planı kaldır",
+  "remove": "Kaldır",
+  "buy": "Satın alma",
+  "buys": {
+    "any": "Her zamanki gibi",
+    "save": "Eko",
+    "force": "Force buy"
+  },
+  "extras": "Fazla botlar",
+  "extrasInfo": "Takım plandan kalabalıksa fazla botların nereye gideceği.",
+  "extrasBy": {
+    "auto": "Kendileri seçer",
+    "big": "En büyük gruba",
+    "even": "Dağılırlar",
+    "free": "Kendi başlarına oynar"
+  },
+  "min": "En küçük takım",
+  "minInfo": "Takımda bundan az oyuncu varsa plan kullanılmaz.",
+  "limit": "Devrede kaç kez",
+  "limitInfo": "Taraflar değişmeden önce en fazla kaç kez kullanılacağı.",
+  "noLimit": "Sınırsız",
+  "deadline": "Şu süreden sonra vazgeç",
+  "deadlineInfo": "Takım bu zamana kadar girişe geçmediyse sonraki planı ya da kendi bildiğini oynar.",
+  "none": "Asla",
+  "secs": "sn",
+  "otherwise": "Sonra oyna",
+  "otherwiseNone": "Kendi başlarına",
+  "finish": "Şununla biter",
+  "finishInfo": "Plan raundun sadece başlangıcı. Sonunda botlar gördüklerine göre bunlardan birini seçer.",
+  "modes": "Oyun modları",
+  "modesInfo": "Hiçbiri seçilmezse: her normal mod. Kendi tarzında oynanan bir modda T ve CT o modun taraflarıdır: Saklambaç'ta saklananlar (T) ve arayanlar (CT), Jailbreak'te mahkumlar (T) ve gardiyanlar (CT), Base Builder'da inşa edenler (CT, son durak inşa ettikleri yer), Son Direniş'te savunanlar (CT), Zombie Plague'de insanlar (CT). Battle Royale: iki taraftan biri; her grup bir takımın iniş noktası, ardından loot rotasıdır.",
+  "addGroup": "Grup ekle",
+  "groupsFull": "En fazla {{count}} grup",
+  "groupName": "Grup adı",
+  "howMany": "Kaç kişi: {{group}}",
+  "fewer": "Daha az kişi: {{group}}",
+  "moreIn": "Daha çok kişi: {{group}}",
+  "removeGroup": "Grubu kaldır",
+  "addStop": "Durak ekle",
+  "stopsFull": "En fazla {{count}}",
+  "clickMap": "Haritaya tıkla…",
+  "removeStop": "{{n}}. durağı kaldır",
+  "doAt": "Burada: {{place}}",
+  "throwAt": "Şuraya at: {{place}}",
+  "acts": {
+    "go": "Devam et",
+    "wait": "Herkesi bekle",
+    "hold": "Burayı tut",
+    "end": "Gir"
+  },
+  "noThrow": "Atış yok",
+  "nades": {
+    "flash": "Flaş",
+    "smoke": "Sis",
+    "he": "HE bombası"
+  },
+  "goneThrow": "Kaldırılmış bir atış",
+  "savedThrows": "Kayıtlı atışlar",
+  "who": "En uygun kişi",
+  "whoInfo": "Bu işte en iyi olan bot görevi alır.",
+  "kinds": {
+    "any": "Herkes",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bombacı",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Görev",
+  "jobs": {
+    "any": "Yok",
+    "entry": "İlk gir",
+    "trade": "Trade et",
+    "flank": "Arkadan dolan",
+    "bait": "Dikkat çek",
+    "alive": "Hayatta kal"
+  },
+  "gun": "Silah",
+  "gunInfo": "Paraları yeterse almaya çalıştıkları silah.",
+  "guns": {
+    "any": "Kendileri seçer",
+    "awp": "AWP",
+    "rifle": "Tüfek",
+    "smg": "SMG",
+    "cheap": "Ucuz silah",
+    "save": "Para biriktir"
+  },
+  "bot": "Botun adı",
+  "botInfo": "Adı yazılan bot takımdaysa bu görevi o alır.",
+  "anyone": "Herkes",
+  "pri": "Kişi eksikse",
+  "priInfo": "Takım plandan küçükse önce hangi grupların dolacağı.",
+  "pris": {
+    "1": "Önce dolsun",
+    "5": "Normal",
+    "9": "En son dolsun"
+  },
+  "need": "Asla boş kalmasın",
+  "needInfo": "Botu ölürse yerine başkası geçer",
+  "quiet": "Sessiz yürü",
+  "knife": "Bıçakla koş",
+  "knifeInfo": "Biriyle karşılaşana kadar",
+  "stay": "Asla rotate etme",
+  "stayInfo": "Bomba başka yere kurulunca yerlerinde kalırlar",
+  "post": "Bomba kurulduktan sonra",
+  "postInfoT": "Bomba kurulunca tuttukları noktalar.",
+  "postInfoCt": "Bomba kurulunca, birlikte girmeden önce buluştukları yer.",
+  "addSpot": "Nokta ekle",
+  "removeSpot": "{{n}}. noktayı kaldır",
+  "postSpotOf": "Bomba kurulduktan sonra, {{n}}. nokta · {{group}}",
+  "stopOf": "{{n}}. durak · {{group}}",
+  "startOf": "Başlangıç yeri · {{group}}",
+  "onContact": "Düşman görününce at",
+  "waitFor": "Bekle",
+  "waits": {
+    "all": "Herkesi",
+    "group": "Bir grubu",
+    "for": "Bir süre",
+    "until": "Bir zamana kadar"
+  },
+  "theGroup": "Grup",
+  "howLong": "Ne kadar",
+  "leaveBy": "En geç çıkış",
+  "leaveByInfo": "Daha uzun tutacak olsalar bile, raundun hangi anında harekete geçecekleri.",
+  "intoRound": "Raunt zamanı",
+  "goEarly": "Erken çıkış sebebi",
+  "ends": {
+    "contact": "Düşman görmek",
+    "kill": "Bir kill",
+    "smoke": "Bir sisin düşmesi"
+  },
+  "facing": "Bakış",
+  "faces": {
+    "auto": "Düşmanların geldiği yön",
+    "0": "Sağ (doğu)",
+    "45": "Sağ üst",
+    "90": "Yukarı (kuzey)",
+    "135": "Sol üst",
+    "180": "Sol (batı)",
+    "225": "Sol alt",
+    "270": "Aşağı (güney)",
+    "315": "Sağ alt"
+  },
+  "floor": "Kat",
+  "floors": {
+    "low": "Alt",
+    "mid": "Orta",
+    "top": "Üst"
+  },
+  "problem": {
+    "noName": "Planın harf ya da rakam içeren bir adı olmalı.",
+    "sameName": "Bu takımın başka bir planı bu adı kullanıyor.",
+    "noWay": "Botlar önceki duraktan buraya gelemez. Ulaşabilecekleri en yakın noktayı kullanırlar ya da burayı atlarlar."
+  },
+  "playPlan": "Planı oynat",
+  "playAgain": "Tekrar oynat",
+  "keepPlaying": "Oynatmaya devam et",
+  "pause": "Duraklat",
+  "timeline": "Raunt zamanı",
+  "log": {
+    "running": "{{plan}} oynanıyor.",
+    "ready": "Herkes hazır. Giriyoruz.",
+    "flash": "{{group}}: flaş geliyor",
+    "smoke": "{{group}}: sis geliyor",
+    "he": "{{group}}: HE geliyor",
+    "hold": "{{group}}: burayı tutuyoruz"
+  },
+  "templates": {
+    "blank": {
+      "name": "Boş plan",
+      "text": "Bir grup ve bir durak"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Bir flaşın arkasından herkes aynı anda içeri"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Sis, flaş, sonra arkada trade için biriyle içeri"
+    },
+    "split": {
+      "name": "Split",
+      "text": "İki grup bölgeye iki yönden girer"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Dağıl, sonra bitirmek için bir yol seç"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Bir bölgede gürültü, asıl giriş diğerinde"
+    },
+    "contact": {
+      "name": "Sessiz giriş",
+      "text": "Sessizce yaklaş, görülünce gir"
+    },
+    "pick": {
+      "name": "Pick sonra gir",
+      "text": "AWP bir kill alır, sonra herkes girer"
+    },
+    "eco": {
+      "name": "Eko rush",
+      "text": "Para yokken ucuz bir rush"
+    },
+    "antieco": {
+      "name": "Anti-eko",
+      "text": "Parası olmayan takıma karşı trade eden ikililer"
+    },
+    "postplant": {
+      "name": "Kur ve tut",
+      "text": "Bölgeyi al, sonra uzaktan tut"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Her bölgede iki, ortada bir"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Bir bölgede üç, diğerinde iki"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Neredeyse herkes tek bölgede"
+    },
+    "push": {
+      "name": "Bas ve geri çekil",
+      "text": "Onları erken karşıla, sonra bölgeyi tut"
+    },
+    "retake": {
+      "name": "Tut ve retake",
+      "text": "Tut, sonra toplanıp birlikte retake at"
+    },
+    "ecostack": {
+      "name": "Eko stack",
+      "text": "Para yokken herkes tek bölgede"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T taktik defteri",
+      "ct": "CT taktik defteri"
+    },
+    "intro": "Hangi rauntta hangi planın oynanacağı. Bir kısmı boş bırakırsan botlar seçer.",
+    "none": "Önce birkaç plan yap, sonra burada hangi rauntlar için olduklarını belirt.",
+    "slot": {
+      "pistol": "Tabanca raundu",
+      "won": "Tabanca raundunu kazanınca",
+      "lost": "Tabanca raundunu kaybedince",
+      "gun": "Silah rauntları",
+      "slump": "Birkaç yenilgiden sonra",
+      "last": "Devrenin son raundu"
+    },
+    "info": {
+      "pistol": "Her devrenin ilk raundu.",
+      "won": "Kazandığın tabanca raundundan sonraki raunt.",
+      "lost": "Kaybettiğin tabanca raundundan sonraki raunt.",
+      "gun": "Alım parası olan diğer tüm rauntlar.",
+      "slump": "Takım üst üste kaybederken.",
+      "last": "Taraflar değişmeden önceki son raunt."
+    },
+    "auto": "Botlar seçer.",
+    "normal": "Normal raunt, plansız",
+    "gone": "{{plan}} (kaldırıldı)",
+    "add": "Plan seç",
+    "another": "Bir tane daha ekle",
+    "how": "Silah rauntları nasıl gider",
+    "order": "Sırayla",
+    "mix": "Karışık",
+    "planN": "Plan {{n}}",
+    "up": "{{n}}. planı yukarı taşı",
+    "down": "{{n}}. planı aşağı taşı",
+    "remove": "{{n}}. planı çıkar",
+    "full": "En fazla {{count}} satır"
+  },
+  "throws": {
+    "none": "Bu haritada henüz kayıtlı atış yok.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "eğilerek",
+      "jump": "zıplayarak",
+      "run": "koşarak"
+    },
+    "used_other": "{{count}} planda",
+    "removeOne": "Kaldır: {{name}}",
+    "rename": "Yeniden adlandır",
+    "renameOne": "Yeniden adlandır: {{name}}",
+    "newName": "Yeni ad",
+    "badName": "Harf ya da rakam içeren bir ad ver.",
+    "sameName": "Başka bir kayıtlı atış bu adı kullanıyor.",
+    "removeAsk_other": "{{count}} plan \"{{name}}\" atışını kullanıyor. Onlardan da kaldırılsın mı?",
+    "howTo": "Atış nasıl kaydedilir",
+    "step1": "{{map}} haritasında oyna ve bir el bombasını istediğin yere at.",
+    "step2": "Hemen ardından /savethrow ve bir ad yaz, örneğin /savethrow orta sis.",
+    "step3": "Burada ve her planın atış listesinde görünür."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Birinci yol",
+    "Second way": "İkinci yol",
+    "Mid": "Orta",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Giriş",
+    "Everyone": "Herkes",
+    "AWP": "AWP",
+    "Others": "Diğerleri",
+    "First": "Önden",
+    "Behind": "Arkadan",
+    "First site": "İlk bölge",
+    "Other site": "Diğer bölge",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Bas"
+  }
+}

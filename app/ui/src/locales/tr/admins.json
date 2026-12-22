@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "Banlar yüklenemedi."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Süreli ban, sunucu yeniden başlarsa da biter.",
+    "timedBanKept": " Yeniden başlatmalarda ve güncellemelerde de sürer: Loner-Strike açık olduğu sürece banı geri koyar.",
     "ban": "Banla",
     "banned": "Banlandı",
     "banForMinutes_other": "{{player}} {{count}} dakika banlansın mı? Oynuyorsa kicklenir.",
@@ -119,13 +119,19 @@
     "unban": "Banı kaldır",
     "unbanning": "Ban kaldırılıyor…",
     "unban2": "{{player}} adlı oyuncunun banı kaldırılsın mı?",
-    "nobodyIsBannedForGood": "Kalıcı banlı kimse yok.",
-    "bansForASetTime": "Süreli banlar süresi dolana ya da sunucu yeniden başlayana kadar sürer, bu yüzden burada listelenmez. Birini erken kaldırmak için oyunu ya da sunucuyu yeniden başlat.",
+    "nobodyIsBanned": "Kimse banlı değil.",
+    "timedBansListed": "Süreli banlarda kalan süre görünür. Yeniden başlatma, güncelleme ya da çökme onları bitirmez: Loner-Strike açık olduğu sürece geri koyar.",
+    "leftMinutes_other": "{{count}} dk kaldı",
+    "leftHours_other": "{{count}} sa kaldı",
+    "leftDays_other": "{{count}} gün kaldı",
+    "byName": " · banlayan: {{name}}",
     "moderatorsBanForUpTo": " Moderatörler en fazla bir hafta banlar; kalıcı banları bir Admin ya da sunucu sahibi kaldırır.",
     "unbanned": "Ban kaldırıldı"
   },
   "playerHistory": {
     "playerHistory": "Oyuncu geçmişi",
+    "bannedLeft": "Banlı · {{left}}",
+    "unbanFirst": "Rol vermek için önce banını kaldır.",
     "everyoneWhosJoinedNewestFirst": "Giren herkes, en yenisi üstte.",
     "everyoneWhosJoinedNewestFirst2": "Giren herkes, en yenisi üstte. Tek tıkla birine rol ver ya da banla.",
     "makeAnOwnerOwnersCan": "{{name}} sahip yapılsın mı? Sahipler sunucu ayarlarını değiştirebilir ve konsol komutları çalıştırabilir.",

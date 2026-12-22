@@ -16,7 +16,19 @@
     "restartAndJoin": "Yeniden başlat ve katıl"
   },
   "stateTag": {
-    "cantReach": "Ulaşılamıyor"
+    "cantReach": "Ulaşılamıyor",
+    "notAnswering": "Çalışıyor · cevap vermiyor",
+    "notAnsweringWhy": "İşlemi çalışıyor ama konsolu bir süredir cevap vermiyor."
+  },
+  "serverUpdates": {
+    "waiting": "Bu sunucu için bekleyen güncellemeler var ({{what}}).",
+    "whatsInThem": "İçlerinde ne var",
+    "hide": "Yeni güncellemelere kadar gizle",
+    "title": "Bekleyen güncellemeler: {{name}}",
+    "madeHere": "Burada, bilgisayarında hazırlanır; sunucu başka bir makinedeyse oraya yüklenir. Ayarları, adminleri ve haritaları kalır.",
+    "settingsOnHealth": "Bunun ayarı \"Sağlık\" sekmesinde.",
+    "openHealth": "Sağlık sekmesini aç",
+    "close": "Kapat"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Güncellemeler sırasını bekliyor: şu an başka bir sunucununkiler kuruluyor.",
@@ -99,7 +111,14 @@
     "settingUpALinuxServer": "Linux sunucu kurulumu",
     "stepByStepFromRenting": "Adım adım, makine kiralamaktan ilk oyuna kadar",
     "settingUpALinuxServer2": "Linux sunucu kurmak",
-    "joiningBusy": "Bağlanılıyor…"
+    "joiningBusy": "Bağlanılıyor…",
+    "noGameTitle": "Sunucu açmak için oyun lazım",
+    "needsGame": "Sunucular senin Counter-Strike 1.6 ya da Condition Zero kopyandan yapılır: önce oyunu edin.",
+    "needsGameLong": "Sunucu senin Counter-Strike 1.6 ya da Condition Zero kopyandan yapılır ve ona o oyunla katılırsın; bu yüzden Loner-Strike'ın önce oyunu bu bilgisayarda bulması gerekiyor. Burada ikisini de bulamadı.",
+    "needsSetup": "Önce Loner-Strike'ı oyununa kur: sunucular ondan yapılır.",
+    "notSetUpTitle": "Önce Loner-Strike'ı kur",
+    "notSetUpText": "Loner-Strike {{game}} oyununu buldu ama orada henüz kurulu değil. Sunucu, içinde Loner-Strike olan oyunundan (modları, pluginleri ve haritalarıyla) yapılır; önce kur, sonra burada sunucu oluştur.",
+    "setItUp": "Kur"
   },
   "lockedFor": {
     "adminsOnly": "Sadece adminler",
@@ -161,6 +180,10 @@
     "thisNeedsTheServerRunning": "Bunun için sunucunun çalışıyor olması gerek, ama {{host}} cevap vermiyor.",
     "thisNeedsTheServerRunning2": "Bunun için sunucunun çalışıyor olması gerek. Sahibi ya da bir Admin başlatır.",
     "thisNeedsTheServerRunning3": "Bunun için sunucunun çalışıyor olması gerek.",
+    "stoppedModes": "Başlayacağı modu burada ya da yukarıdaki \"Başlangıç modu\" alanında seç, sonra sunucuyu başlat. Sunucu çalışırken bu sayfa modu anında değiştirir.",
+    "stoppedSettings": "Bu ayarlar çalışan sunucudan okunur. Görmek ve değiştirmek için sunucuyu başlat.",
+    "stoppedBots": "Bu ayarlar çalışan sunucudan okunur. Görmek ve değiştirmek için sunucuyu başlat. Geçen seferki botlarıyla başlar (yeni bir sunucu 9 botla başlar).",
+    "startsInMode": "Başlayacağı mod",
     "connectingToTheServer": "Sunucuya bağlanılıyor…",
     "theServerIsntAnsweringYet": "Sunucu henüz cevap vermiyor.",
     "openTheConsole": "Konsolu aç",
@@ -171,7 +194,7 @@
     "getMaps": "Harita al",
     "backToMaps": "Haritalara dön",
     "rules": "Kurallar",
-    "funEffects": "Eğlence ve efektler",
+    "funEffects": "Efektler",
     "modsCopiedTo": "Modlar kopyalandı: {{name}}",
     "startingIn": "{{name}} başlatılıyor, mod: {{mode}}…",
     "itsOwnersLonerStrike": "sahibinin Loner-Strike'ı",
@@ -234,7 +257,16 @@
     "unsavedChanges": "Kaydedilmemiş değişiklikler",
     "giveTheServerAName": "Sunucuya bir ad ver.",
     "visibilityChange": "{{visibility}}. Bunu, şifreyi ve adresi <TabLink>Kimler girebilir</TabLink> altından değiştir.",
-    "visibilityPasswordChange": "{{visibility}}, giriş şifresiyle. Bunu, şifreyi ve adresi <TabLink>Kimler girebilir</TabLink> altından değiştir."
+    "visibilityPasswordChange": "{{visibility}}, giriş şifresiyle. Bunu, şifreyi ve adresi <TabLink>Kimler girebilir</TabLink> altından değiştir.",
+    "otherFolders": "Oyununun okuyabileceği diğer klasörler",
+    "otherFoldersInfo": "Sunucunun makinesinde, oyununun kendi klasörü dışında okuyabileceği klasörler, her satıra bir tane: başka bir yerde tuttuğun haritalar ya da içerikler, örneğin /mnt/maps. Oyun bunları değiştiremez. Sunucunun klasöründe başka bir yere giden bir link artık yetmiyor: oyun kendi klasörüne ve bunlara kapatılmış durumda.",
+    "foundLinked": "Bu klasörlere sunucunun klasöründen link verilmiş. Bu linkleri oyunun kendisi oluşturmuş da olabilir.",
+    "allowFolder": "İzin ver",
+    "foundLinkedHow": "Sadece bu sunucu için kendin oluşturduğun klasörlere izin ver, örneğin başka bir diskte tuttuğun haritalar. İzin verdiklerin yukarıdaki listeye eklenir; kullanmak için kaydet.",
+    "notThese": "Bunlar değil",
+    "blockedLinks": "Sunucunun oyunu, sunucu klasöründeki bu linkleri artık takip edemez: home klasörüne, bir sistem klasörüne ya da başka bir sunucunun klasörüne gidiyorlar ve oyun kendi klasörüne kapatıldığı için oralara giremez. Gösterdikleri haritalar ya da modeller açılmaz.",
+    "blockedLinksHow": "Gösterdikleri şeyleri sunucunun klasörüne ya da home klasörü dışındaki kendi klasörüne (örneğin /mnt/maps) kopyala veya taşı, sonra o klasöre yukarıdan izin ver.",
+    "gotIt": "Anladım"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Kaydedildi, ama {{server}} henüz sunucu listesinde değil: {{error}}",
@@ -385,7 +417,7 @@
     "closeWithoutMakingIt": "Oluşturmadan kapat",
     "couldntCheckTheServer": "Sunucu kontrol edilemedi.",
     "connectingTo": "Bağlanılıyor: {{host}}…",
-    "sameModesSettingsAdminsAnd": "Kendi oyununla aynı modlar, ayarlar, adminler ve haritalar",
+    "sameModesSettingsAdminsAnd": "Kendi oyununla aynı modlar, ayarlar, adminler, pluginler ve haritalar",
     "copyThisServersSetup": "Bu sunucunun kurulumunu kopyala",
     "theBasicsClassicDeathmatchKnife": "Temeller: classic, deathmatch, bıçak, surf ve diğer yerleşik modlar",
     "settingUpOnItTakes": "{{host}} üzerinde kuruluyor. 5 ila 15 dakika sürer. Bitene kadar Loner-Strike'ı açık tut.",
@@ -448,7 +480,8 @@
     "myGame": "Kendi oyunum",
     "startFresh": "Sıfırdan başla",
     "portUsedBy": "{{port}}: \"{{server}}\"",
-    "portUsedByHltv": "{{port}}: \"{{server}}\" sunucusunun HLTV'si"
+    "portUsedByHltv": "{{port}}: \"{{server}}\" sunucusunun HLTV'si",
+    "makingTheServer": "Sunucu oluşturuluyor…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Sunucuyu eklemeden kapatılsın mı?",
@@ -479,7 +512,7 @@
     "letTheRightPeopleIn": "Doğru kişileri içeri al",
     "thisNetworkOnlyYourWi": "Bu ağ: sadece senin Wi-Fi'n ya da LAN'ın. Adresi olan herkes: adresi gönderdiğin arkadaşlar. Steam'de listelenir: herkes; sunucunun adresi de herkese açık görünür (bilgisayarındaki bir sunucu için bu, evinin IP adresidir).",
     "friendsOutsideYourNetworkNeed": "Ağının dışındaki arkadaşların için bir giriş yolu gerekir: sunucunun UDP portunu modeminde yönlendir ya da hep birlikte sanal LAN üzerinden oynayın (ZeroTier, Radmin VPN, Tailscale). Sunucunun Kimler girebilir sekmesine bak.",
-    "onWindowsAllowLonerStrike": "Windows'ta, sorduğunda Loner-Strike'a ve sunucuya güvenlik duvarından izin ver, yoksa kimse bağlanamaz. \"İptal\"e mi bastın? Windows Güvenliği › Güvenlik duvarından uygulamaya izin ver › hlds.exe: \"Özel\" ve \"Ortak\" kutularını işaretle.",
+    "onWindowsAllowLonerStrike": "Windows'ta, sorduğunda Loner-Strike'a ve sunucuya güvenlik duvarından izin ver, yoksa kimse bağlanamaz. \"İptal\"e mi bastın? Windows Güvenliği › Güvenlik duvarından uygulamaya izin ver › Loner-Strike game server: \"Özel\" ve \"Ortak\" kutularını işaretle.",
     "shareTheWorkSharedControl": "İşi paylaş (Ortak kontrol)",
     "inviteOnlyPeopleYouTrust": "Sadece güvendiğin kişileri davet et ve onları Moderatör olarak başlat: kickleme, susturma, kısa banlar ve harita değiştirme çoğu geceye yeter.",
     "makeSomeoneAnAdminWhen": "Ayarları, modları, haritaları değiştirmesi ve yeniden başlatması gerektiğinde birini Admin yap. Kimler girebilir, şifreler, makine ve silme sende kalır.",
@@ -641,7 +674,7 @@
     "mods": "Modlar",
     "skinsModels": "Skinler ve modeller",
     "sounds": "Sesler",
-    "getMore": "Daha fazlası",
+    "getMore": "Haritalar ve daha fazlası",
     "communityContent": "Topluluk içeriği",
     "server": "Sunucu",
     "game": "Oyun",
@@ -706,6 +739,10 @@
       "label": "Oyun kendi sandbox'ında",
       "why": "Oyunun servisi eski bir Loner-Strike sürümünden kalma. Sunucunun bir sonraki açılışında güncellenir."
     },
+    "applimits": {
+      "label": "Loner-Strike'ın kendi değişiklikleri de sandbox içinde",
+      "why": "Bu makine, Loner-Strike'ın sunucu klasöründe yaptıklarını (yüklemeler, ayarlar, düzenlemeler) oyunun sınırlarıyla çalıştıramıyor, bu yüzden bunlar sınırsız çalışır. Bunun için systemd 245 veya daha yenisi (Ubuntu 20.04, Debian 11 ve sonrası) ve Loner-Strike'ın giriş yaptığı kullanıcı için şifresiz sudo gerekir."
+    },
     "memory": {
       "why": "Bellek neredeyse dolu, bu yüzden makine yavaşlayabilir ya da sunucuyu durdurabilir. Bu makinede daha az bot ya da sunucu işe yarar, ya da daha fazla belleği olan bir paket."
     },
@@ -716,5 +753,111 @@
       "label": "Loglar kontrol altında",
       "why": "Sunucunun loglarını hiçbir şey kırpmıyor, bu yüzden disk dolana kadar büyürler. Loner-Strike onları günde bir kez kırpabilir."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Kendi oyun kopyasıyla gelen oyunculara izin ver<span>Her biri, kimseninkiyle çakışamayan kendine ait bir ID alır. Bir sonraki başlatmadan itibaren</span>",
+    "allowPlayersWithTheirOwn2": "Kendi oyun kopyasıyla gelen oyunculara izin ver",
+    "onFromTheNextStart": "Kendi oyun kopyasıyla gelen oyuncular bir sonraki başlatmadan itibaren katılabilir",
+    "offFromTheNextStart": "Kendi oyun kopyasıyla gelen oyuncular bir sonraki başlatmadan itibaren katılamaz",
+    "ownReunionSafe": "Bu sunucu senin kendin kurduğun bir Reunion'ı yüklüyor ve reunion.cfg dosyası güvenli. Kendi oyun kopyasıyla gelen oyuncular katılabilir",
+    "ownReunionUnsafe": "Bu sunucu senin kendin kurduğun bir Reunion'ı yüklüyor ve reunion.cfg dosyası güvenli değil: bir oyuncu başkasının ID'sini alabilir. Loner-Strike onu olduğu gibi bırakıyor ve sunucu yine de başlıyor. Güvenli hale getirmek için bunları reunion.cfg içinde ayarla, sonra sunucuyu yeniden başlat:",
+    "ownReunionSalt": "(32 harf ve rakam, 0 ile başlamayan)",
+    "ownReunionUnknown": "Bu sunucu senin kendin kurduğun bir Reunion'ı yüklüyor ama reunion.cfg dosyası kontrol edilemedi",
+    "claimWaiting": "Oyununun katılıp bu sunucuyu sahiplenmesi bekleniyor ({{secs}} sn kaldı)",
+    "claimDone": "Oyunun bu sunucuyu sahiplendi: bu bilgisayardan katıldığında Sahibi sensin",
+    "claimRefused": "Sunucu oyununun sahiplenme isteğini reddetti. Tekrar \"Katıl\" düğmesine bas",
+    "claimOtherId": "Bu sunucuyu daha önce oyunun başka bir kopyası sahiplenmiş. Bu kopyayla sahiplenmek için Adminler sayfasından eski Sahibi kaldır, sonra tekrar \"Katıl\" düğmesine bas",
+    "claimExpired": "Oyunun sunucuyu zamanında sahiplenemedi. Tekrar \"Katıl\" düğmesine bas"
+  },
+  "sections": {
+    "overview": "Genel bakış",
+    "game": "Oyun",
+    "players": "Oyuncular",
+    "library": "Kütüphane",
+    "advanced": "Gelişmiş",
+    "why": {
+      "overview": "Açık mı, insanlar girebiliyor mu",
+      "game": "Ne oynanıyor ve nasıl",
+      "players": "Kim oyunda, kim yönetiyor, kim ne yaptı",
+      "library": "Sunucuda ne var ve oyunculara ne gönderiyor",
+      "advanced": "Bir kez ayarlanır, nadiren değişir"
+    },
+    "attn": {
+      "reports_other": "{{count}} şikâyet bekliyor",
+      "updates_other": "{{count}} Loner-Strike güncellemesi bekliyor"
+    },
+    "needsLook": "Bakılması gerek"
+  },
+  "nextSteps": {
+    "title": "Yeni sunucu için sonraki adımlar",
+    "left_other": "{{total}} adımın {{count}} tanesi kaldı",
+    "doneWord": "bitti",
+    "mode": "Modunu seç",
+    "modeNote": "Oyun › Modlar ya da \"Sunucuyu başlat\" düğmesinin yanındaki mod.",
+    "maps": "Harita döngüsünü ayarla",
+    "mapsNote": "Oyun › Döngü ve ekstralar: oynayacağı haritalar, sırasıyla.",
+    "join": "Kimlerin girebileceğine karar ver",
+    "joinNote": "Bir şifre ve sunucu listelerinde görünüp görünmeyeceği.",
+    "admin": "Admin ekle",
+    "adminNote": "Oyuncular › Adminler: sunucuda komut çalıştırabilecek kişiler, önce sen."
+  },
+  "sendBack": {
+    "what": "Bu sunucunun bir güncellemesi makinesine kurulamadı ve önceki sürümü henüz oraya geri konmadı. Loner-Strike birkaç dakikada bir kendisi tekrar deniyor. Sunucu, hiçbir zaman yarım güncellenmiş halde çalışmasın diye, geri konana kadar durdurulmuş kalır.",
+    "putBack": "Bu sunucuyu son sağlam sürümüne geri döndür",
+    "puttingBack": "Geri konuluyor…",
+    "reinstall": "Bu sunucunun dosyalarını yeniden kur",
+    "reinstalling": "Yeniden kuruluyor…",
+    "how": "Geri döndürmek, güncellemeden önceki dosyaları makinesine yeniden gönderir. Bu başarısız olmaya devam ederse (nedeni yukarıda), \"Yeniden kur\" her şeyi Loner-Strike'ın bu sürümündeki haliyle baştan gönderir: önce Valve'ın sunucusu kontrol edilir, sonra bot beyni ve tüm dosyalar. Ayarları, istatistikleri ve banları kalır. İkisinden sonra da güncelleme yeniden önerilir.",
+    "putBackDone": "Son sağlam sürümüne geri döndü.",
+    "reinstallGoing": "Dosyaları yeniden kuruluyor. Bitince sunucuyu başlat.",
+    "short": "Bir güncelleme makinesine kurulamadı ve son sağlam sürümü henüz geri konmadı, bu yüzden durdurulmuş kalıyor. Geri döndürmek için sunucuyu aç."
+  },
+  "status": {
+    "headUp": "Açık · {{map}} · {{who}}/{{max}}",
+    "headConnecting": "Çalışıyor · bağlanılıyor…",
+    "headQuiet": "Çalışıyor ama cevap vermiyor",
+    "headStopped": "Durdu",
+    "headCrashed": "Çöktükten sonra durdu",
+    "noteUp": "Arkadaşların artık katılabilir.",
+    "noteConnecting": "Başlıyor. Bu birkaç saniye sürer.",
+    "noteQuiet": "İşlemi çalışıyor ama konsolu cevap vermiyor, bu yüzden burada ne oynadığı anlaşılamıyor. Yeniden başlat; tekrar olursa şuraya bak:",
+    "noteCrashed": "Kendi kendine durdu. Ne olduğu ve ne deneyebileceğin şurada:",
+    "noteStopped": "Başlat, sonra adresi arkadaşlarına gönder.",
+    "toHealth": "Sağlık ›",
+    "friendsJoin": "Arkadaşların şu adresten katılır:",
+    "reachMachine": "İnternetten, makinesinin adresinden.",
+    "reachDirect": "İnternetten (\"Doğrudan\" açık). Wi-Fi'nda: {{lan}}.",
+    "reachPlayit": "Loner-Strike açıkken playit.gg üzerinden internetten. Wi-Fi'nda: {{lan}}.",
+    "reachLan": "\"Bu ağ\" olarak ayarlı: sadece senin Wi-Fi'ndaki ya da LAN'ındaki kişiler katılabilir.",
+    "reachLanOnly": "Şimdilik sadece senin Wi-Fi'nda ya da LAN'ında çalışır.",
+    "lanUnknown": "Bu bilgisayarın ağdaki adresi anlaşılamadı (bir ağda değil ya da sadece bir VPN'de veya sanal adaptörde). IPv4 adresini ağ ayarlarında bul; arkadaşların o adresin sonuna :{{port}} ekleyerek katılır.",
+    "lanUnknownShort": "adres bilinmiyor (ağ ayarlarına bak)",
+    "letThemIn": "Başka yerdeki arkadaşları içeri al ›",
+    "copyInvite": "Daveti kopyala",
+    "copyAddress": "Adresi kopyala",
+    "copiedInvite": "Davet kopyalandı. Arkadaşlarına yapıştır.",
+    "copiedAddress": "Adres kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "whoFinds": "Kim bulabilir",
+    "withPassword": " · şifre {{pw}}",
+    "noPassword": " · şifresiz",
+    "listedNote": "Oyunun Internet sekmesinde herkes bulabilir.",
+    "unlistedNote": "Yabancılar bulamaz; arkadaşların adrese ihtiyaç duyar.",
+    "lanNote": "Sadece ağındaki kişiler görür.",
+    "lsListed": "Loner-Strike sunucu listesinde de var.",
+    "change": "Değiştir ›"
+  },
+  "startsWith": {
+    "note": "{{name}} durdurulmuş: burada ayarladığın şeylerle başlar."
+  },
+  "scope": {
+    "own": "{{name}} sunucusuna özel. Oyunununkiler \"{{where}}\" bölümünde."
+  },
+  "firewall": {
+    "ask": "Diğer bilgisayarlar {{name}} sunucusuna katılabilsin mi? Windows'un güvenlik duvarı, izin verilene kadar yeni bir sunucuyu engeller. Loner-Strike bunun için \"{{rule}}\" adlı tek bir kural ekleyebilir: Windows onaylamanı ister (Windows PowerShell'den gelen bir yönetici istemi). Bu olmadan Windows kendisi sorabilir; sunucunun programının adı orada \"Loner-Strike game server\" olarak geçer.",
+    "allow": "İzin ver ve başlat",
+    "waiting": "Windows bekleniyor…",
+    "without": "Kuralsız başlat",
+    "failed": "Windows güvenlik duvarı kuralını eklemedi. Sunucu yine de başlıyor."
   }
 }

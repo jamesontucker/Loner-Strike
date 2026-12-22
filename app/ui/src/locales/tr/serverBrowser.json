@@ -38,7 +38,9 @@
     "map": "Harita",
     "latency": "Ping",
     "peopleOfSlots_other": "{{slots}} slotta {{count}} kişi",
-    "joiningBusy": "Bağlanılıyor: {{server}}…"
+    "joiningBusy": "Bağlanılıyor: {{server}}…",
+    "restartToJoin": "Counter-Strike açık ama Steam'den başlatılmadığı için sunucu değiştiremiyor. Kapatıp {{server}} sunucusunda yeniden başlatılsın mı? Oyunda kaydedilmemiş her şey kaybolur ve senin açtığın bir oyundaki herkes düşer.",
+    "restartAndJoin": "Yeniden başlat ve katıl"
   },
   "filterBar": {
     "game": "Oyun",
@@ -91,7 +93,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Şu an listede hiç sunucu yok. \"Sunucular\" sayfasından bir sunucu aç ve \"Kimler girebilir\" sekmesinde \"Loner-Strike sunucu listesinde\" ayarını aç.",
+    "noServersAreOnThe": "Şu an listede hiç sunucu yok. \"Sunucu aç › Yeni sunucu\" ile bir sunucu oluştur ve \"Kimler girebilir\" sekmesinde \"Loner-Strike sunucu listesinde\" ayarını aç.",
     "noFavoritesYetAddA": "Henüz favori yok. Adresiyle bir sunucu ekle ya da başka bir sekmede birini seçip \"Favorilere ekle\" düğmesine bas.",
     "serversYouJoinFromHere": "Buradan katıldığın sunucular burada görünür.",
     "noGamesFoundOnYour": "Ağında oyun bulunamadı. Oyunun diğer bilgisayarda açık olduğundan ve ikinizin de aynı Wi-Fi'da olduğundan emin ol, sonra \"Hepsini yenile\" düğmesine tıkla."

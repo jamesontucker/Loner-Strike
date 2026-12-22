@@ -5,8 +5,19 @@
     "bans": "Banlı oyuncular ve IP'ler, susturmalar",
     "rotation": "Harita döngüsü, her modun döngüsü ve favori haritalar",
     "plugins": "Modlar sayfasında kendin eklediğin pluginler",
+    "creations": "Stüdyolardaki silahlar, sınıflar, yaratıklar ve dalgalar (kullandıkları model ve seslerle), Oyun Modu Stüdyosu'nun grafikleri ve mod ayarları, Plugin Stüdyosu'nun kaynak kodu ve Skin Stüdyosu'nun skinleri",
     "content": "Eklediğin haritalar, modeller ve sesler, raunt müziği ve skinler, GameBanana indirmeleri. Senin oyunun için, kendi kopyaladığın haritalar ancak burada Valve'ın dosyalarına sahip bir sunucu varsa Valve'ınkilerden ayırt edilebilir",
     "mods": "Kurulu modlar ve eklentiler"
+  },
+  "toBuild": {
+    "title": "Yeniden derlenecek modlar",
+    "build": "Derle",
+    "building": "Derleniyor…",
+    "built": "Derlendi: {{name}}. Artık oynayabilirsin.",
+    "done": "Derlendi",
+    "failed": "{{name}} modunda önce düzeltilmesi gereken sorunlar var. Oyun Modu Stüdyosu'nda aç.",
+    "studio": "Oyun Modu Stüdyosu'nda aç",
+    "community": "Topluluğu aç"
   },
   "prefsNote": "Uygulama açılınca güncelleme kontrolü, uygulama kapanınca sunucuların çalışmaya devam etmesi, giriş ve yardımcı bildirimleri. Telefon erişimi, seçili oyun ya da klasörler değil: onlar bu bilgisayara ait.",
   "passwordsNote": "Konsol (RCON) şifresi, giriş şifresi, HLTV izleyici şifresi, Discord webhook'ları, web sitesi durum tüneli token'ı ve ayar dosyalarındaki şifreler (server.cfg'deki rcon_password ve sv_password, users.ini'deki admin şifreleri). Burada seçtiğin şifreyle kilitlenirler ve geri yüklerken sorulurlar.",

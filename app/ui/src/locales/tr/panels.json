@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Ara, ör. \"spawn\" ya da \"door\"",
   "follow": "Takip et",
   "following": "Takipte",
+  "you": "Sen ({{name}})",
   "go": "Git: {{classname}}",
   "gravityZones": "Yerçekimi bölgeleri",
   "greenAreasShelteredRed": "Yeşil alanlar korunaklı, kırmızılar açık. Bir alan seç, 16 yönde ne kadar açık olduğunu gör (sarı eğilmiş, mavi ayakta).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: korunaklı alanlar; {{bad}}: açık alanlar. 16 yönde ne kadar açık olduğunu görmek için bir alan seç (sarı: eğilmiş, mavi: ayakta).",
   "group": "Grup",
   "heatMap": "Isı haritası",
   "height": "Yükseklik",
@@ -53,7 +55,7 @@
   "now": "Az önce",
   "keepCameraPlayerOrbit": "Kamerayı bu oyuncuda tut (Yörünge görünümü)",
   "killed": "{{killer}} öldürdü: {{victim}}",
-  "knowledgeBuiltDifferentNav": "Harita bilgisi başka bir nav için oluşturulmuş. Yeniden oluşturmak için haritayı botlarla tekrar oyna.",
+  "knowledgeBuiltDifferentNav": "Harita bilgisi başka bir nav için oluşturulmuş. Harita botlarla her çalıştığında yeniden hesaplanır.",
   "layers": "Katmanlar",
   "leads": "Hedefi",
   "locksAll": "Kilitler (hepsi)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Botların öğrendikleri okunuyor…",
   "recentNotes": "Son notlar",
   "redMarksKillsPink": "Kırmızı işaretler leşler, pembeler düşüşler. Space oynatır ve duraklatır.",
+  "redMarksKillsPink_cvd": "{{Kill}}: leşler (çarpı); {{fall}}: düşüşler (oyuncunun durduğu yerden çizgi çekilmiş çarpı). Boşluk tuşu oynatır ve duraklatır.",
   "replay": "Tekrar izleme",
   "rotatingButtons": "Dönen butonlar",
   "rotatingDoors": "Dönen kapılar",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Kaygan alanlar",
   "solidWallsEntities": "Katı duvarlar (entity)",
   "spawnPointsTOrange": "Spawn noktaları (T turuncu, CT mavi), ışıklar, eşyalar, sesler ve diğer işaretler.",
+  "spawnPointsTOrange_cvd": "Spawn noktaları (T: {{t}}, CT: {{ct}}), ışıklar, eşyalar, sesler ve diğer işaretler.",
   "spawnsItems": "Spawn'lar ve eşyalar",
   "speed": "Hız",
   "spinningParts": "Dönen parçalar",
@@ -179,6 +183,7 @@
   "corners": "Köşeler",
   "pickAreaAnglesBots": "Botların bir alandan izlediği açıları görmek için alanı seç; daha parlak = daha önemli.",
   "mapWalkableAreasBots": "Botların dolaşmak için kullandığı yürünebilir alanların haritası. Başka hiçbir alanın çıkmadığı alanlar (adalar) kırmızı, tek yönlü bağlantılar turuncu görünür.",
+  "mapWalkableAreasBots_cvd": "Botların dolaşmak için kullandığı yürünebilir alanlar haritası. Hiçbir alandan gidilemeyen alanlar (adalar): {{bad}}; tek yönlü bağlantılar: {{trap}}.",
   "yellowLineHeadingYellow": "Sarı çizgi gittiği yer; sarı direk duyduğu bir ses.",
   "world": "harita",
   "cutOffRest_other": ", {{count}} kopuk alan",
@@ -206,5 +211,7 @@
     "east": "Doğu",
     "south": "Güney",
     "west": "Batı"
-  }
+  },
+  "playAll": "Hepsini oynat",
+  "knowledgeHow": "Botlar harita bilgisini (görüş hatları, siper, açılar) harita botlarla her çalıştığında nav'dan çıkarır: senin oyununda, bir sunucuda ya da Harita simülatöründe. Birkaç dakika sürer ve ilerledikçe kaydedilir."
 }

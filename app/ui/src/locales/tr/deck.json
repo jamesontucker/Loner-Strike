@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck kontrolleri",
+    "summary": "Arka tuşları Loner-Strike menüleri, sesli konuşma ve alım için ayarla.",
+    "where": "Oyun Modu'nda kütüphanende Counter-Strike'ı aç, kumanda simgesini seç, sonra \"Düzeni Düzenle\"ye gir. Düzeninde henüz klavye tuşu yoksa Steam'in \"Klavye (WASD) ve Fare\" şablonundan başla. Sonra şu tuşları ayarla, gerisini olduğu gibi bırak:",
+    "button": "Tuş",
+    "key": "Klavye tuşu",
+    "does": "Ne yapar",
+    "rows": {
+      "l4": {
+        "button": "L4 (arka, sol üst)",
+        "key": "F3",
+        "does": "Mod Menüsü: modlar, haritalar, botlar, maç"
+      },
+      "r4": {
+        "button": "R4 (arka, sağ üst)",
+        "key": "F4",
+        "does": "Hızlı menü"
+      },
+      "l5": {
+        "button": "L5 (arka, sol alt)",
+        "key": "K",
+        "does": "Sesli konuşmak için basılı tut"
+      },
+      "r5": {
+        "button": "R5 (arka, sağ alt)",
+        "key": "B",
+        "does": "Satın alma menüsü"
+      },
+      "dpad": {
+        "button": "D-pad yukarı, sağ, aşağı, sol",
+        "key": "1 2 3 4",
+        "does": "Silahlar ve ilk menü seçenekleri"
+      },
+      "lpad": {
+        "button": "Dairesel Menü olarak sol trackpad",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Diğer menü seçenekleri (8 geri, 9 daha fazla, 0 kapat) ve sohbet"
+      },
+      "view": {
+        "button": "Görünüm düğmesi (ekranın solunda)",
+        "key": "Tab",
+        "does": "Skorlar"
+      }
+    },
+    "chat": "Sohbet ve /komutlar: sohbet için Y'ye, sonra klavye için Steam + X'e bas. Yaz, sonra klavyede Enter'a bas.",
+    "rest": "Satın alma menüsü trackpad tıklamasıyla da çalışır. Fazlası dokümanlarda."
+  },
+  "keyboard": {
+    "title": "Bir metin kutusuna dokununca Steam klavyesini aç",
+    "note": "Dokunmatik ekranda. Steam + X onu her zaman açar.",
+    "noteGameMode": "Oyun Modu'nda, trackpad ile birine tıklayınca da. Steam + X onu her zaman açar."
+  }
+}

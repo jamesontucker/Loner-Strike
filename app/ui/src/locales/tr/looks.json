@@ -1,0 +1,71 @@
+{
+  "button": "Görünüm",
+  "title": "{{name}}: görünüm",
+  "you": "Sen",
+  "close": "Kapat",
+  "opening": "Açılıyor…",
+  "saving": "Kaydediliyor…",
+  "unreachable": "Loner-Strike'a ulaşılamadı. Birazdan tekrar dene.",
+  "photo": {
+    "title": "Fotoğraf",
+    "note": "Career'in her yerinde bu kişi için gösterilen resim. Şu an modelinin resmi kullanılıyor.",
+    "noteOwn": "Career'in her yerinde bu kişi için gösterilen, senin eklediğin fotoğraf.",
+    "change": "Fotoğrafı değiştir",
+    "default": "Varsayılanı kullan",
+    "save": "Fotoğrafı kaydet",
+    "cancel": "İptal",
+    "saved": "Fotoğraf kaydedildi.",
+    "cleared": "Varsayılan resme dönüldü.",
+    "cropNote": "Resmi kareye yerleştirmek için sürükle, istersen yakınlaştır. 256 x 256 olarak saklanır.",
+    "cropLabel": "Saklanacak kare",
+    "zoom": "Yakınlaştır",
+    "tooBig": "Bu resim çok büyük. 20 MB'tan küçük bir tane seç.",
+    "notPicture": "Bu dosya PNG, JPG ya da WebP resmi değil.",
+    "tooManyPixels": "Bu resmin bir kenarı 8192 pikselden büyük. Daha küçük bir tane seç.",
+    "tooSmall": "Bu resim çok küçük. Kenarı en az 16 piksel olan bir tane seç.",
+    "unreadable": "Bu resim okunamadı. Bozuk olabilir."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Career gecelerinde her taraf için giydiği oyuncu modeli. Geceye katılan herkes görür.",
+    "noteYou": "Career gecelerinde her taraf için giydiğin oyuncu modeli. Spawn olduğunda oyun onu sana giydirir (co-op gecesinde bunu host'un oyunu yapar). Katılan herkes görür.",
+    "ct": "CT tarafı",
+    "t": "T tarafı",
+    "ctLabel": "CT tarafındaki model",
+    "tLabel": "T tarafındaki model",
+    "auto": "Otomatik",
+    "autoNote": "Otomatik: klanın bu taraftaki modeli, varsa klanın logosuyla.",
+    "stock": "Oyun modelleri",
+    "skins": "Skin Stüdyosu",
+    "custom": "Özel modeller",
+    "skinNote": "{{base}} modelinin Skin Stüdyosu'nda yapılmış bir skini. Kendi adıyla giyilir, böylece oyunun kendi {{base}} modeli olduğu gibi kalır.",
+    "customNote": "Oyununun models klasöründen özel bir model. Co-op gecesinin sunucusuna bir kopyası gider.",
+    "missing": "{{pick}} modeli artık kurulu değil, bu yüzden şimdilik \"Otomatik\". Başka bir tane seç ya da onu geri koy.",
+    "preview": "Model önizlemesi",
+    "previewAuto": "\"Otomatik\" seçeneğinin önizlemesi yok: klan o gece ne giyiyorsa o.",
+    "opening": "Model açılıyor…"
+  },
+  "voice": {
+    "title": "Ses",
+    "you": "Senin sesin sana ait: mikrofonun.",
+    "noPack": "Bot konuşma paketi bu bilgisayarda yok. Ses seçmek için Botlar sayfasından indir.",
+    "noteM": "Sohbet dili {{lang}} olan bir erkek için sesler. Otomatik: oyun isme uyan bir ses seçer.",
+    "noteF": "Sohbet dili {{lang}} olan bir kadın için sesler. Otomatik: oyun isme uyan bir ses seçer."
+  },
+  "named": {
+    "voiceNeedsSex": "Ses seçmek için önce \"Erkek\" ya da \"Kadın\" seç.",
+    "voiceReset": "Ses \"Otomatik\" seçeneğine döndü: seçilen cinsiyete artık uymuyordu.",
+    "voiceNote": "Botlar sayfasının şu anki ayarlarına göre sohbet dili {{lang}} olan biri için sesler.",
+    "voiceResetKind_other": "{{count}} isimli botun sesi \"Otomatik\" seçeneğine döndü: insan tipinin yaşına artık uymuyordu.",
+    "voiceResetAge": "Ses \"Otomatik\" seçeneğine döndü: yeni yaşa uymuyordu."
+  },
+  "micspam": {
+    "title": "Mikrofon spamı",
+    "note": "Mikrofon spamcıları açıkken (Botlar › Mikrofon spamcıları) mikrofondan müzik çalar mı, ses klibi spamlar mı. Maçın canlı rauntlarında çok daha nadir olur.",
+    "auto": "Kişiliğe göre",
+    "never": "Asla",
+    "music": "Müzik",
+    "sound": "Ses klipleri",
+    "saving": "Kaydediliyor…"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "title": "Botların hatırladıkları",
+  "note": "Botlar \"Oyna\"da seninle yaşadıkları anları, sana taktıkları lakabı ve sana karşı ne hissettiklerini hatırlar, arada bir de bunları açar. Hepsi bu bilgisayarda kalır.",
+  "loading": "Botların hatırladıkları yükleniyor…",
+  "unreachable": "Loner-Strike'a ulaşılamadı. Birazdan tekrar dene.",
+  "saving": "Kaydediliyor…",
+  "clearing": "Temizleniyor…",
+  "noGame": "Önce oyununu kur: botların anıları oyunun içinde durur.",
+  "switch": {
+    "title": "Botlar seni hatırlar",
+    "note": "Açık: botlar clutch'ları, trade'leri, bıçak leşlerini, teamkill'leri, kaba sözleri ve verilen sözleri hatırlar ve arada bir açar. Kapalı: yeni bir şey hatırlanmaz ya da açılmaz, kaydedilenler sen temizleyene kadar kalır. Varsayılan olarak açık.",
+    "turnedOn": "Botlar seni yine hatırlıyor.",
+    "turnedOff": "Botlar yeni bir şey hatırlamayacak ve hiçbir şeyi açmayacak."
+  },
+  "botsTitle": "Seni hatırlayan botlar",
+  "botsNote_other": "Hakkında bir şey hatırlayan bot sayısı: {{count}}. Kötü anılar iyilerden daha hızlı silinir.",
+  "find": "Bot bul",
+  "noMatch": "\"{{q}}\" adlı hiçbir bot seni hatırlamıyor.",
+  "empty": "Henüz hiçbir bot seninle ilgili bir şey hatırlamıyor.",
+  "emptyHow": "\"Oyna\"da birkaç oyun oyna: botlar birlikte bir clutch'ı, bir trade'i, bıçak leşini, teamkill'i, kaba bir sözü, söz verdiğin bir drop'u ve birlikte oynadığınız günleri hatırlar.",
+  "nick": "sana \"{{nick}}\" diyor",
+  "nickInfo": "Bu botun arada bir sana taktığı lakap. Anılarını unutturduğunda botun diğer anılarıyla birlikte gider.",
+  "noMoments": "Anlatacak an yok, sadece birlikte oynadığınız süre.",
+  "feeling": {
+    "loves": "{{bot}} seni çok seviyor",
+    "likes": "{{bot}} seni seviyor",
+    "neutral": "{{bot}} sana karşı nötr",
+    "dislikes": "{{bot}} seni pek sevmiyor",
+    "hates": "{{bot}} sana tahammül edemiyor"
+  },
+  "numbers": {
+    "days_other": "birlikte {{count}} gün",
+    "noDays": "henüz birlikte tam bir gün yok",
+    "killedYou_other": "seni {{count}} kez öldürdü",
+    "youKilled_other": "sen onu {{count}} kez öldürdün",
+    "lastSeen": "son ortak oyun: {{date}}"
+  },
+  "group": {
+    "clutch": "Clutch'lar",
+    "trade": "Trade'ler",
+    "promise": "Sözler",
+    "knife": "Bıçak leşleri",
+    "tk": "Teamkill'ler",
+    "rude": "Kaba sözler"
+  },
+  "moment": {
+    "clutch": "{{map}} haritasında {{bot}} senin tarafındayken 1v{{n}} clutch aldın",
+    "trade": "{{map}} haritasında {{bot}} ölünce trade ettin",
+    "knife": "{{map}} haritasında {{bot}} seni bıçakladı",
+    "knifed": "{{map}} haritasında {{bot}} adlı botu bıçakladın",
+    "tk": "{{map}} haritasında {{bot}} adlı botu teamkill'ledin",
+    "rude": "{{map}} haritasında {{bot}} adlı bota kaba davrandın",
+    "kept": "{{map}} haritasında {{bot}} adlı bota drop sözü verdin ve tuttun",
+    "broke": "{{map}} haritasında {{bot}} adlı bota drop sözü verdin ama hiç vermedin",
+    "when": "{{date}}",
+    "again": "birden fazla kez",
+    "fadesGood_other": "{{count}} gün içinde silinir",
+    "fadesBad_other": "kötü bir anı: {{count}} gün içinde silinir"
+  },
+  "forget": {
+    "button": "Unut",
+    "title": "Bu bot sadece bu anı tamamen unutur.",
+    "busy": "Unutuluyor…",
+    "ask": "{{bot}} bunu tamamen unutur: \"{{what}}\". Botun diğer anıları kalır.",
+    "ok": "Unut",
+    "done": "{{bot}} bunu unuttu."
+  },
+  "forgetMe": {
+    "button": "Beni unut",
+    "busy": "Unutuluyor…",
+    "note": "{{bot}} seninle ilgili her şeyi unutur: anları, lakabı ve sana karşı hislerini.",
+    "ask": "{{bot}} seninle ilgili her şeyi tamamen unutur: her anı, lakabı, birlikte geçen günleri ve sana karşı hislerini.",
+    "ok": "Beni unut",
+    "done": "{{bot}} seni unuttu."
+  },
+  "clearAll": {
+    "title": "Hepsini temizle",
+    "note": "Oyunundaki her bot seninle ilgili her şeyi tamamen unutur. Sunucuların kendi anılarını tutar: onları her sunucunun \"AI ve ses\" sekmesinden temizle.",
+    "button": "Hepsini temizle",
+    "ask": "Oyunundaki her bot seninle ilgili her şeyi tamamen unutur: anlar, lakaplar, birlikte geçen günler ve hisler.",
+    "ok": "Hepsini temizle",
+    "done": "Bütün botlar seni unuttu."
+  },
+  "servers": {
+    "title": "Botlar oyuncuları hatırlar",
+    "note": "Bu sunucudaki botlar oyuncularını Steam ID'leriyle hatırlar: birlikte yaşanan anlar, bir lakap ve onlara karşı hisleri; arada bir de bunları açarlar. Varsayılan olarak açık, public sunucularda da.",
+    "switchLabel": "Botlar oyuncuları hatırlar: {{name}}",
+    "changedLive": "Değiştirildi: {{name}}.",
+    "changedNext": "Kaydedildi: {{name}} bir sonraki açılışta bununla başlar.",
+    "clear": "Temizle",
+    "clearAsk": "{{name}} sunucusundaki botlar oradaki her oyuncuyla ilgili her şeyi tamamen unutur.",
+    "clearOk": "Temizle",
+    "cleared": "{{name}} sunucusundaki botlar herkesi unuttu.",
+    "switchTitle": "Botlar bu sunucunun oyuncularını hatırlar",
+    "clearTitle": "Bu sunucunun anılarını temizle",
+    "clearNote": "Bu sunucudaki botlar oradaki her oyuncuyla ilgili her şeyi tamamen unutur."
+  },
+  "careerNote": "Career kendi anılarını her Career'in kaydında tutar (Career ayarları › Soyunma odası hafızası).",
+  "link": "Botların hatırladıkları",
+  "linkNote": "Botların senin hakkında hatırladıklarını gör ve temizle (Botlar › Hafıza) ya da bunu kapat.",
+  "friendsLink": "Arkadaşlarının hatırladıkları",
+  "privacy": {
+    "title": "Gizlilik",
+    "memory": "Botların hatırladıkları",
+    "memoryNote": "Her botun seninle ilgili anıları tek tek: birini unuttur, bir botun seni unutmasını sağla ya da hepsini temizle. Sunucularının kendi anahtarları da orada. Hepsi bu bilgisayarda kalır.",
+    "open": "Botların hatırladıklarını gör"
+  },
+  "tab": "Hafıza",
+  "serversLine": "Sunucularındaki botlar da oyuncuları hatırlar: bunu her sunucuda ayarla (\"AI ve ses\" sekmesi).",
+  "filters": "Göster",
+  "filter": {
+    "all": "Hepsi",
+    "likes": "Seni seviyor",
+    "dislikes": "Seni sevmiyor",
+    "bad": "Kötü anısı var"
+  },
+  "feelShort": {
+    "loves": "Seni çok seviyor",
+    "likes": "Seni seviyor",
+    "neutral": "Nötr",
+    "dislikes": "Seni pek sevmiyor",
+    "hates": "Sana tahammül edemiyor",
+    "none": "Yeni tanıştınız"
+  },
+  "count_other": "{{count}} anı",
+  "countNone": "Henüz an yok",
+  "countBad_other": "{{count}} kötü",
+  "last": "son oyun: {{date}}",
+  "showing": "{{count}} içinden {{shown}} gösteriliyor",
+  "showMore_other": "{{count}} tane daha göster",
+  "noFilterMatch": "Bu filtreye uyan bot yok.",
+  "remembersYou_other": "Seni hatırlıyor: {{count}} anı",
+  "remembersYouNone": "Seni hatırlıyor",
+  "remembersHide": "{{bot}} botunun hatırladıklarını gizle"
+}

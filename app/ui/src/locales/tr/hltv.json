@@ -71,7 +71,7 @@
     "restartingHltv": "HLTV yeniden başlatılıyor: {{name}}…",
     "startingHltvOn": "HLTV başlatılıyor: {{name}}…",
     "startingBusy": "Başlatılıyor…",
-    "followingNoDelay": "Maçı gecikmesiz takip ediyor"
+    "followingNoDelay": "Maçı canlı, gecikmesiz takip ediyor"
   },
   "addresses": {
     "copied": "Kopyalandı",

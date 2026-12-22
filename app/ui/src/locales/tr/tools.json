@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · yön {{degrees}}°",
   "getMap": "Haritayı al",
   "groups": {
-    "create": {
-      "label": "Oluştur",
-      "blurb": "Kendi haritalarını, oyun modlarını, yaratıklarını ve pluginlerini yap."
+    "studios": {
+      "label": "Stüdyolar",
+      "blurb": "Kendi haritalarını, oyun modlarını, silahlarını, sınıflarını, yaratıklarını ve pluginlerini yap."
     },
-    "mapTools": {
-      "label": "Harita araçları",
-      "blurb": "Her haritayı botlara ve oyunculara hazırla: eksikleri düzelt, botlara öğret, bölgelere isim ver, radarını yap."
+    "testFix": {
+      "label": "Test ve düzeltme",
+      "blurb": "Bir haritayı ya da modu botlara test ettir; eksikleri ve takıldıkları yerleri düzelt."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Harita ekstraları",
+      "blurb": "Haritanın bölgelerine ad ver, botları için plan yap, radarını yap, içinde gez, texture ve modellere göz at."
+    },
+    "watching": {
+      "label": "İzle",
+      "blurb": "Kaydedilmiş bot maçlarını ve demolarını izle."
+    },
+    "customize": {
       "label": "Kişiselleştir",
       "blurb": "Oyunu kendine göre yap: nişangâhın ve tuşların, botların kim olduğu, sprayin."
-    },
-    "watch": {
-      "label": "İzle ve incele",
-      "blurb": "Haritalarda gez, bot maçlarını ve demoları izle, texture ve modellere göz at."
     },
     "share": {
       "label": "Paylaş",
@@ -66,6 +70,18 @@
       "label": "Oyun Modu Stüdyosu",
       "blurb": "Node'lar ve kablolarla bir oyun modu yap, sonra botlarla test et ve çalışmasını izle."
     },
+    "weapons": {
+      "label": "Silah Stüdyosu",
+      "blurb": "Silah, eşya ve power-up yap; onları 3D bir atış poligonunda dene."
+    },
+    "skins": {
+      "label": "Skin Stüdyosu",
+      "blurb": "Silahlar, oyuncu modelleri ve eller için kendi görünümün: resimler, renkler ve çıkartmalar, canlı 3D önizlemeyle."
+    },
+    "classes": {
+      "label": "Sınıf Stüdyosu",
+      "blurb": "Her oyun modu için Scout ya da Tank gibi kendi oyuncu türlerini yap."
+    },
     "creatures": {
       "label": "Yaratık Stüdyosu",
       "blurb": "Modların senin üstüne saldığı yaratıkları yap: zombiler, uzaylılar, taretler ve bosslar, dalgalarıyla birlikte."
@@ -80,7 +96,7 @@
     },
     "health": {
       "label": "Harita simülatörü",
-      "blurb": "Botlar bir haritada birkaç dakika maç oynar; rapor nerede çatıştıklarını, düştüklerini, takıldıklarını ya da hiç gitmediklerini gösterir."
+      "blurb": "Botlar görünmeden tam bir maç oynar; rapor nerede çatıştıklarını, düştüklerini, takıldıklarını ya da hiç gitmediklerini gösterir. \"Test et\" ise senin oynaman."
     },
     "navfix": {
       "label": "Nav düzeltici",
@@ -90,9 +106,13 @@
       "label": "Callout'lar",
       "blurb": "Haritadaki yerlere isim ver; botlar nerede olduklarını söylesin, senin nereyi kastettiğini anlasın."
     },
+    "tactics": {
+      "label": "Taktikler",
+      "blurb": "Bir harita için plan yap: kim nereye gider, ne zaman bekler, ne atar. Botlar uygular."
+    },
     "radar": {
       "label": "Radar yapıcı",
-      "blurb": "Haritanın overview'unu yap: izleyicilerin ve HLTV seyircilerinin gördüğü, haritadan çizilen kuşbakışı resim."
+      "blurb": "Haritanın radarını (overview'unu) yap: izleyicilerin ve HLTV seyircilerinin gördüğü, haritadan çizilen kuşbakışı resim."
     },
     "playercfg": {
       "label": "Nişangâh ve config",
@@ -129,6 +149,10 @@
     "balance": {
       "label": "Mod dengesi",
       "blurb": "Botlar bir modu her zorlukta birkaç kez oynar; hangi tarafın daha çok ve ne kadar kazandığını gör."
+    },
+    "botchat": {
+      "label": "Bot sohbeti",
+      "blurb": "Botların ne dediği: tüm replikleri gez, istemediklerini kapat ve kimin ne zaman söyleyeceğiyle birlikte kendi repliklerini yaz."
     }
   },
   "replaysComeMapSimulator": "Tekrar izleme kayıtları Harita simülatöründen gelir: botlar bir haritayı oynar, sen de nereye gittiklerini izlersin.",

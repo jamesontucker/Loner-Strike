@@ -1,0 +1,143 @@
+{
+  "title": "Bot arkadaşlar",
+  "row": {
+    "label": "Bot arkadaşlar",
+    "change": "Değiştir",
+    "hide": "Gizle",
+    "info": "Sevdiğin ya da yaptığın botlar (gerçek insanlar \"Arkadaşlarla oyna\"da). Bu oyuna kimin geleceğini işaretle.",
+    "none": "Henüz bot arkadaşın yok. Bir oyundan sonra ekle ya da Bot insanları sayfasında bir tane yap.",
+    "count": "Gelen: {{count}} (en fazla {{max}})",
+    "countNote": "Bot arkadaşlar bot sayısına dahil: {{bots}} bot = {{friends}} arkadaş + {{rest}} diğer bot.",
+    "countOver": "Bu oyunda sadece {{bots}} bot var: ilk {{bots}} arkadaş gelir (önce \"Hep getir\" işaretliler).",
+    "max": "Aynı anda 8 arkadaş gelebilir. Başkasını getirmek için birinin işaretini kaldır.",
+    "invite": "Getir: {{name}}",
+    "always": "Hep getir",
+    "alwaysInfo": "Bot sayısı yetmediğinde önce bu gelir.",
+    "team": "Takım: {{name}}",
+    "teams": {
+      "with": "Seninle",
+      "against": "Sana karşı",
+      "random": "Rastgele"
+    },
+    "manage": "Arkadaşları yönet",
+    "saving": "Kaydediliyor…"
+  },
+  "kinds": {
+    "bot": "Oyunda tanıştınız",
+    "made": "Senin yaptığın",
+    "real": "Gerçek bir oyuncudan"
+  },
+  "last": {
+    "title": "Son oyununda kimler vardı",
+    "note": "{{map}}, {{when}}. Arkadaş olarak tutmak için bir bot ekle.",
+    "kd": "{{kills}} öldürme, {{deaths}} ölüm",
+    "add": "Arkadaş ekle",
+    "adding": "Ekleniyor…",
+    "isFriend": "Arkadaş",
+    "full": "Listen dolu (32). Başkasını eklemek için bir arkadaşı kaldır.",
+    "added": "{{name}} artık arkadaşın.",
+    "likes": {
+      "high": "Seni seviyor",
+      "mid": "Nötr",
+      "low": "Pek hayranın değil"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}}, fazla teamkill yüzünden seni arkadaşlıktan çıkardı.",
+    "insult": "{{name}}, fazla hakaret yüzünden seni arkadaşlıktan çıkardı.",
+    "dismiss": "Tamam"
+  },
+  "people": {
+    "tab": "Bot arkadaşlar",
+    "loading": "Bot arkadaşların okunuyor…",
+    "title": "Bot arkadaşların",
+    "note": "{{count}}/{{max}} arkadaş. Arkadaşlar kendi seviyelerinde oynar: aynı sayılara sahip herhangi bir bottan daha iyi oynamazlar.",
+    "empty": "Henüz bot arkadaşın yok. \"Oyna\"da bir oyundan sonra bot ekle, oyunda /friend <isim> yaz ya da burada bir tane yap.",
+    "remove": "Kaldır",
+    "removing": "Kaldırılıyor…",
+    "removeAsk": "{{name}} bot arkadaşlarından kaldırılsın mı? Birlikte geçmişiniz de gider. Bot yine müdavim olarak karşına çıkabilir.",
+    "removed": "{{name}} artık arkadaşın değil.",
+    "export": "Dışa aktar",
+    "import": "Arkadaş içe aktar",
+    "importing": "İçe aktarılıyor…",
+    "imported": "{{name}} artık arkadaşın.",
+    "history": "Birlikte {{games}} oyun, sonuncusu {{when}}",
+    "historyNone": "Henüz birlikte oyun yok",
+    "make": "Arkadaş yap",
+    "full": "Listen dolu (32 arkadaş).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "konuşmaya bayılır",
+      "sometimes": "bazen",
+      "rarely": "nadiren",
+      "never": "asla (yazar)"
+    },
+    "micAuto": "Otomatik ({{habit}})",
+    "micAutoPlain": "Otomatik",
+    "micInfo": "Bu arkadaşın senin oyunlarında yazmak yerine sesli sohbette ne kadar konuştuğu. Genel seviyeyi Botlar sayfasındaki \"Konuşma mı yazı mı\" ayarlar; mikrofona bayılan bir arkadaş bunun epey üstünde konuşur, utangaç biri çoğunlukla yazar. \"Otomatik\" kim olduğuna bakar: ne kadar geveze, kaç yaşında, ne kadar gösterişçi."
+  },
+  "make": {
+    "title": "Arkadaş yap",
+    "note": "Career'deki gibi bir oyuncu kartı: aim, refleks, soğukkanlılık, takım oyunu ve utility'ye dağıtılacak {{budget}} puan. Saldırganlık bedava.",
+    "name": "İsim",
+    "kind": "Tür",
+    "kindMade": "Uydurma",
+    "kindReal": "Gerçek bir oyuncudan",
+    "realRule": "Gerçek bir oyuncuya dayanıyor: sohbet sadece kişilikten gelir ve gerçek kişi hakkında asla bir şey iddia etmez. Paylaştığında sorumluluk sende.",
+    "arch": "İnsan tipi",
+    "archNone": "İsimden rastgele",
+    "traits": "Özellikler",
+    "traitAny": "Herhangi",
+    "pos": "Pozisyon",
+    "gun": "Silah",
+    "left": "Kalan puan: {{count}}",
+    "over": "Bütçe aşımı: {{count}} puan",
+    "add": "Arkadaş ekle",
+    "adding": "Kaydediliyor…",
+    "cancel": "İptal",
+    "added": "{{name}} artık arkadaşın."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Refleks",
+    "nerve": "Soğukkanlılık",
+    "teamwork": "Takım oyunu",
+    "utility": "Utility",
+    "aggression": "Saldırganlık"
+  },
+  "career": {
+    "recruitTitle": "Seçmelerde bot arkadaşlar",
+    "recruitNote": "Arkadaşların da seçmelere girebilir. Onları tanıyorsun, o yüzden sayıları görünür.",
+    "recruit": "Seçmelere getir",
+    "recruiting": "Kaydediliyor…",
+    "recruited": "{{name}} seçmelerde.",
+    "there": "Bu Career'de",
+    "mark": "Arkadaş",
+    "none": "Henüz bot arkadaşın yok. Bot insanları sayfasında birkaç tane yap.",
+    "ringerTitle": "Takviye oyuncu",
+    "ringerNote": "Bir bot arkadaş sadece bir sonraki gece için takviye olur, sonra evine döner.",
+    "ringerShort": "As oyuncun eksik: bir takviye boşluğu doldurur.",
+    "friend": "Arkadaş",
+    "sitout": "Kenarda kalır",
+    "pickFriend": "Bir arkadaş seç",
+    "pickSitout": "Kenarda kalacak kişiyi seç",
+    "bring": "Takviye getir",
+    "bringing": "Kaydediliyor…",
+    "brought": "{{name}} bir sonraki gece takviye olarak oynar.",
+    "playing": "{{name}} bir sonraki gece takviye oyuncun.",
+    "satOut": "{{name}} kenarda kalıyor.",
+    "sendHome": "Eve gönder",
+    "sending": "Kaydediliyor…",
+    "notNow": "Takviye, başlamadan önce bir sonraki scrim ya da maç içindir."
+  },
+  "errors": {
+    "unreachable": "Uygulamaya ulaşılamadı."
+  }
+}

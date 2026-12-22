@@ -689,3 +689,218 @@ English (wallhack, aimbot, no recoil...).
 | *.what.theFunction... | Fonksiyon / Makro / Özel olay / Struct | sentence form '{{what}} "{{name}}": ...' |
 | gen.what.* | "bir model dosyası (…)", plural-ish counts "model ve sprite", "ses" | fit "{{label}}: {{what}} olmalı", "Bu mod {{count}} {{what}} yüklüyor" |
 | {{node}} / {{label}} | never suffixed: "{{node}} node'unda", "{{label}} pin'ine", "{{label}}: ..." | |
+
+## 2.0 terms
+
+Settled for the 2.0 pass (terms-2.0.md). Use only these words everywhere: sidebar, tabs, page
+titles, sentences, server.json, loner_tr.txt, bot chat.
+
+- **Career** stays "Career" (product name). Turks read it like "kariyer", so suffixes go with
+  front vowels after an apostrophe: Career'de, Career'i, Career'e, Career'in, Career'ler. Prefer a
+  helper noun where it reads better: "Career modu" (Career modunda). Careers (list) = Career'ler;
+  New career = Yeni Career; "your career" = Career'in; "a new career" = yeni bir Career.
+- **AI Conversation** = AI sohbeti (shipped; never "Geveze botlar", "Akıllı sohbet").
+- **Parody names** (CXL, World Cyber Gathering, clans, handles, cups, sponsors, sites, #channels)
+  stay as written; suffix after an apostrophe or rephrase with a helper noun.
+
+| English | Turkish | Notes |
+|---|---|---|
+| Home (career tab) | Ana sayfa | |
+| The week / Week | Bu hafta / Hafta | tab "Hafta" |
+| Locker room | Soyunma odası | the clan's IRC chat; a name, keep it the same everywhere |
+| Team | Takım | |
+| League | Lig | |
+| Web | Web | the in-app browser |
+| Career settings | Career ayarları | |
+| Living world | Yaşayan dünya | presets Odaklı / Hareketli / Tam |
+| Custom world | Özel dünya | sandbox career, out of the Şöhretler Müzesi |
+| clan | klan | era word; never kulüp/lonca |
+| clan tag | klan tagı | shipped |
+| clan fund | klan kasası | "kasaya para koy" (chip in) |
+| night | gece | one evening's game; "oyun gecesi" when alone it could read as nighttime |
+| match night | maç gecesi | |
+| scrim | scrim | shipped (scrim'i, scrim'de) |
+| rest night / free day | boş gece / boş gün | |
+| Play it / Watch / Let bots play | Oyna / İzle / Botlar oynasın | |
+| hidden server | gizli sunucu | shipped |
+| Match simulation | Maç simülasyonu | Hızlı / Hafif / Dengeli / Tam |
+| Tryouts | Seçmeler | page; candidates from #findclan |
+| Transfers | Transferler | |
+| roster lock | kadro kilidi | |
+| ringer | takviye oyuncu (short: takviye) | one-night stand-in; "yedek" is the bench |
+| bench | yedek (yedek oyuncu) | the sixth player |
+| Captain / Coach | Kaptan / Koç | your role |
+| caller / In-game leader (IGL) | caller / IGL (oyun içi lider) | Turkish scene says caller and IGL |
+| Entry, AWPer, Lurker, Support, Anchor | Entry, AWPer, Lurker, Support, Anchor | kept: what Turkish players say (entry'ci colloquial in chat only) |
+| morale / form / nerve | moral / form / soğukkanlılık | streaks: alev alev / istikrarlı / biraz soğuk |
+| Played together (chemistry) | Birlikte oynadıkları (uyum) | label "Birlikte oynadıkları"; chemistry = uyum |
+| Scrim reputation | Scrim itibarı | |
+| rival / Rival skill | rakip / Rakip gücü | Gentle / Normal / Steep = Yumuşak / Normal / Sert |
+| Consequences | Bedel | what a loss costs: Rahat / Standart / Hardcore |
+| Pace | Tempo | Kendi temponda / Gerçek zamanlı |
+| Open, Main, Premier, Invite | same | division names, kept |
+| playoffs / semifinal / final / table | playoff / yarı final / final / puan tablosu | |
+| Weekend cup / Regional cups | Hafta sonu kupası / Bölge kupaları | |
+| World Cyber Gathering | same | kept |
+| Hall of Fame / Legacy / finale | Şöhretler Müzesi / Miras / final sezonu | |
+| Trophy cabinet / Scoreboards | Kupa dolabı / Skor tabloları | |
+| Gear | Donanım | era hardware (CRT, mouse, kulaklık); spawn gear stays "ekipman" |
+| Away | Gelemeyenler (state: yok, "bu gece yok") | people missing nights |
+| Make a player | Oyuncu yap | |
+| Co-op / officer | Co-op / yetkili | |
+| Practice | Antrenman | section name; "Rahat antrenman" preset already ships |
+| Drills | Alıştırmalar | El bombaları, Prefire, Retake, Aim ve DM ısınması, Execute |
+| Dry run | Kuru prova | |
+| Practice match / sparring clan | Antrenman maçı / sparring klanı | |
+| Lineup library / Jump throw key | Lineup kütüphanesi / Jump throw tuşu | Turkish players say lineup, jump throw |
+| Tactics | Taktikler | the tool |
+| plan / Playbook / Saved throws | plan / Taktik defteri / Kayıtlı atışlar | |
+| Plan trail | Plan izi | |
+| Quick play | Hızlı oyun | |
+| Match reviews / the coach | Maç analizleri / koç | |
+| Quick bot test | Hızlı bot testi | |
+| test range | atış poligonu | |
+| Weapon Studio / Class Studio / Skin Studio | Silah Stüdyosu / Sınıf Stüdyosu / Skin Stüdyosu | pattern of Yaratık Stüdyosu; suffix after apostrophe (Silah Stüdyosu'nda) |
+| Weapons & items | Silahlar ve eşyalar | |
+| base weapon | temel silah | |
+| class | sınıf | |
+| power / ability | güç / yetenek | |
+| sticker / recolor | çıkartma / yeniden renklendirme (verb: renklendir) | |
+| Mode balance / Bot people / Bot chat | Mod dengesi / Bot insanları / Bot sohbeti | last two shipped |
+| Bot voices | Bot sesleri | |
+| voice pack / pack lines / live lines | konuşma paketi / paket replikleri / canlı replikler | "ses paketi" is the sound pack |
+| Talk vs type | Konuşma mı yazı mı | how much bots speak instead of typing |
+| Mic spammers | Mikrofon spamcıları | |
+| Men and women | Kadın ve erkek | share of women = kadın oranı |
+| Memory / Bots remember you | Hafıza / Botlar seni hatırlar | |
+| Bot friends | Bot arkadaşlar | |
+| looks (Photo, Model, Voice) | görünüm (Fotoğraf, Model, Ses) | |
+| AI & voice (server tab) | AI ve ses | shipped |
+| Overlay / overlay key | overlay / overlay tuşu | kept: Turkish players say overlay (Discord, Steam overlay); overlay'i, overlay'de |
+| In-game menu | Oyun içi menü | |
+| Phone page / Use on your phone | Telefon sayfası / Telefonda kullan | |
+| borderless window | çerçevesiz pencere | |
+| Share / share card | Paylaş / paylaşım kartı | |
+| Steam Deck controls | Steam Deck kontrolleri | |
+| Lineup (Career step, tonight's five) / the five | İlk beş / beşli | roster stays "kadro"; "Bu geceki ilk beş" |
+| Get ready (Career step/button) / ready check (co-op) | Hazırlan / hazır kontrolü | |
+| Scout them (Career step) | Rakibi incele | |
+| off-night (co-op: aim practice or pickup that counts) | bireysel antrenman | keeps it apart from rest night "boş gece" |
+| Get maps & more (page) | Haritalar ve daha fazlası | was "Daha fazlası" |
+| Host / Create (sidebar hubs) | Sunucu aç / Oluştur | "Sunucu aç › Yeni sunucu", "Oluştur › Oyun Modu Stüdyosu" |
+| drill / Build a drill | alıştırma / Alıştırma kur | "Oyna › Antrenman › Alıştırma kur" |
+| speech model / order model / phrase matcher / written line | konuşma tanıma modeli / emir modeli / ifade eşleştirici / hazır satır | Talk to the bots = "Botlarla konuş" (shipped); threads = iş parçacığı |
+| flag (bot chat condition) | işaret | "işaretini koyar" |
+| a person (bot chat sections, human) vs someone | bir insan vs biri | keeps the host's filter split |
+
+Settled in app-04 (editor, insights, Locker room):
+
+- invalid solid / Triangulate = geçersiz solid (solid'ler) / Üçgenlere böl (busy "Üçgenlere bölünüyor…")
+- Terrain (editor tool) = Arazi; Create / Sculpt / Paint = Oluştur / Şekillendir / Boya; Raise, Lower, Flatten, Smooth, Noise, Walkable = Yükselt, Alçalt, Düzleştir, Yumuşat, Pürüz, Yürünebilir; heightmap kept
+- Surf ramp / Ramp tool = Surf rampası / Rampa aracı
+- compile switch / compile profile = parametre / derleme profili; texture lights = texture ışıkları; sky box, decal, path corner kept
+- Timings (editor panel) = Süreler; stuck spot = takılma noktası; hot spot = sıcak nokta
+- Weapon test (simulator) = Silah testi; time to kill = öldürme süresi; win share = kazanma oranı; stock weapon = orijinal silah
+- Locker room IRC client lines: "* konu değiştirildi: …", "* X artık Y olarak biliniyor", "* X çıktı (…)", "* X #kanal kanalından ayrıldı (…)", "* X away'e geçti (…)"; league bot lines formal ("veriniz"); fx.someone = "Bu oyuncu" ({{who}}: morali yükselir)
+- forfeit = hükmen yenilgi ("hükmen yenilgi sayılır"); no-show = maça çıkmamak ("{{count}} kez maça çıkılmadı")
+- overrule (the caller) = kararını geçersiz kılmak (button "Geçersiz kıl: bunu oyna"); suggest = öner; call (a plan) = taktik vermek, "Taktiği kim verir"
+- trade (a kill) = trade etmek; timeout (match) = mola; Graveyard / memorial = Mezarlık / anıt; crest = arma; Away message = away mesajı
+- transfer file (.lscareer, Hardcore move) = taşıma dosyası; world code = dünya kodu; tier (league editor) = kademe; IRC topic = (kanal) konusu
+- editor 2.0 (app-04): Background pictures = Arka plan resimleri; Strength (picture opacity) = Belirginlik; falloff (sculpt brush) = Geçiş; Path corners (group) = Path corner'lar; Ramp tool labels: Yol, Yumuşak / Yaylar, Düz tepe, Uç kapakları, Clip katmanı, Yatış° (bank); terrain/ramp "Pieces" = parça; joints = birleşim
+- Quick bot test steps / views: Isı haritası, Kullanılan rotalar, Çatışmalar, Takılma noktaları; mode balance tester = Mod dengesi (tool name); Test plans (Map simulator) = Planları test et, playbook = Taktik defteri
+- Locker room chips: "{{who}}: seni daha çok sever / morali yükselir / sonraki maça as başlar / kenarda kalır" (label form, no suffix on {{who}}); IRC +m = "* X kanala +m modunu verdi"; +o = "* X kendine +o verdi"; pcw / ladder kept
+
+Settled in app-01 (bot friends, memory, bot voices, Career site/league/coach):
+
+- player card stats = Aim, Refleks, Soğukkanlılık, Takım oyunu, Utility, Saldırganlık (Aim and Utility kept, as players say them); tab Scouting = Gözlem (scouting report = gözlem raporu)
+- sign (a player) = kadroya kat (button "Kadroya kat", both sexes); starter = as (as oyuncu, "as başlamak"); sits out = kenarda kalır; Rest (button) = Dinlen
+- moment/memory (bots) = an / anı; forget / Forget me / Clear all = Unut / Beni unut / Hepsini temizle; nickname = lakap
+- Soundboard (mic spammers) = ses panosu; clip = klip; Live lines voice model = canlı replik ses modeli
+- cheating claim = hile iddiası; reputation = itibar (Şaibeli, Tanınmıyor, Saygın, Ünlü); verdicts Temize çıktı / Kanıtlanamadı / Suçlu; DERBY / GRUDGE = DERBİ / HESAPLAŞMA
+- clan site: Shoutbox kept, hit counter = ziyaretçi sayacı, Clan radio = klan radyosu, Crest & tag = Arma ve tag
+- Set Class (Studio node) = Sınıf ayarla (Class Studio text already uses it)
+- Spray pool (bot sprays) = Spray havuzu; order files "Understanding what you ask" = Ne istediğini anlama (Küçük / Büyük)
+- opening duel = açılış düellosu; full buy / save / force buy (round buys) = full alım / eko / force buy
+- rivalry scale = Dostane / Rakip / Kızışmış / Kan davası; quiet rival = Sakin; head to head = Karşılıklı
+- map veto: strike (a map) = (haritayı) çizmek ("Çiz: {{map}}", "{{map}} çizildi"); wild card kept
+- weekend cup rounds = Çeyrek finaller / Yarı finaller / Final; third-place game = üçüncülük maçı; entry fee = giriş (ücreti)
+
+Settled in game-01 (in-game dictionary: mode settings quoted by the Rules notes, Practice, classes, custom weapons):
+
+- mode groups (F3 > Oyun modu) = Klasik, Deathmatch, Tek silah, Zombiler, Hayatta kalma, Hareket, Parti, RPG, Diğer modlar; Death Race kept (mode name); Practice mode = Antrenman
+- in-game Loner-Strike menu (overlay fallback): Emirler (orders, said in team chat in English), Oylama, Mola (timeout), Botlar: ekle, çıkar; parsed calls marked "(İngilizce)"
+- setting options, 2.0 bot/voice: Kadın ve erkek = Hepsi erkek / Çoğu erkek / Birkaç kadın / Yarı yarıya / Hepsi kadın; Konuşma mı yazı mı = Hep yazar / Çoğunlukla yazar / Biraz konuşur / Pub gibi / Çoğunlukla konuşur / Hep konuşur; Mikrofon spamcıları: Kaç bot = Nadir / Birkaç / Çok, Ne sıklıkla çalarlar = Arada bir / Sık / Sürekli, Mikrofondan müzik, Ses spamı; Duyulanı sohbette göster; Botlar taktik kullanır = Asla / Bazen / Her zaman; Botlar araç sürer = Asla / Bazen / Fırsat buldukça
+- recurring option words: Serbest (Allowed), Yasak (Blocked; not Engelli, which reads as disabled person), Kaldırılır / Kalır (Removed / Kept), Kalsın (Keep), Sınırsız (No limit), Otomatik (Auto), Yarı fiyat / İki kat / Üç kat, "1 (oyununki)" (the game's own default), "(klasik ZE)" (classic ZE), "N rauntta bir", "N dalgada bir", "N sn sonra", "Bir insanı bekle / Botlar yine oynar" (bots-only games)
+- HNS: Saklananlara HE / sis bombası, Sessiz adımlar = Kimse / Saklananlar / Arayanlar / Herkes, Boost (sırta çıkma) = Serbest / Takım arkadaşına yasak / Herkese yasak, Arayanlara bıçak darbesi, Takım değişimi = Arayanlar kazanınca / ..., Harita ışığı = Normal / Loş / Karanlık
+- Last Stand / BR: Uçan yaratıklar = Kapalı / Raunt tablosuna göre / Daha erken; Hazırlık süresi; Dalgalar arası mola; Destek paketleri; Aynı anda düşman; Taşınan HE / flaş / sis bombası; İlk bölge daralması; Başlama şekli = Gökyüzünden atla / Yerde başla; Mermi = Kıt / Normal; Ölüm sandıkları; Takım lobisi; Kan kaybı süresi = Yere düşme yok / ...; Takım içi dost ateşi; 5. slotta iyileştirme eşyaları = Açık / Kapalı (sadece F ve menü)
+- KZ / Deathrun / BB / SJ / SH: Checkpoint'ler = Serbest / Kapalı (sadece pro run); Hook hızı = Yavaş (klasik) / Normal / Hızlı; Süre göstergesi = Raunt sayacı / HUD / Kapalı; Kill komutu = Yasak / Serbest; X'in içinden geçme (semiclip); Botlar ikiye ayrılır = 4 botta / ...; Silah ve sınıf kilitleri = Klasik / Daha hızlı / Hepsi açık; Şut gücü = Yumuşak / Normal / Sert / Çok sert; Kale koruma alanı; XP kaydı = Kaydedilir / Sadece bu harita; Yetişme XP'si; Görev XP'si
+- ZE / ZP / GG / MP: knockback = Geri itme (shipped); Zombi sıçraması = Tüm zombiler / İlk zombi / Son zombi; Enfeksiyon başlar = N sn sonra; ammo pack kept; İnsanlara sınırsız mermi = Kapalı / Yedek mermi / Şarjör değiştirmeden; Dondurucu bomba (frost nade); TK cezası; AFK ve TK'cıları kickle; Ölüler kimi izler = Herkesi / Kendi takımını / Kendi takımını, birinci şahıs; Alltalk kept; Galibiyet sınırı; Rehine yapay zekâsı = Condition Zero / Klasik 1.6; Geç katılanların seviyesi = 1. seviye / Ortalama seviye / En düşük seviye
+- Practice in game: drill = alıştırma ("Hedef alıştırmaları", "Burada alıştırma kur"); lineup / jump throw / prefire / retake / execute / tap / burst / peek / spread kept; landed (lineup) = tuttu; kill challenge = Leş hedefi; part (in an execute) = görev ("Görevin: %s"); trail = iz; units = birim ("birim/sn"); Path preview / Real path = Yol önizlemesi / Gerçek yol; Flash check = Flaş kontrolü
+- Classes / custom weapons in game: class = sınıf ("%s sınıfı dolu"), ability = yetenek, Abilities menu = Yetenekler; custom weapons = özel silahlar; buy zone = satın alma bölgesi; Saved throws = Kayıtlı atışlar
+- Career feel lines: LIVE ON %d, LIVE! LIVE! LIVE!, MATCH POINT kept (lo3 era flavor); gl hf, iyi oyunlar; Scrapbook = Skor tabloları ("Career > Klan > Skor tabloları"); CHAMPIONS = ŞAMPİYONLAR
+
+Settled in rust-01 (server.json 2.0 messages):
+
+- co-op host (the friend whose app runs the career) = host ("host'un Loner-Strike'ı", "Host'tan yeni bir davet iste"); officer = yetkili
+- Career settings › Storage = "Career ayarları › Depolama"; game feel (Career setting) = oyun hissi; Quiet hours (notifications) = Sessiz saatler
+- custom league tiers: Division 1 (default first tier name) = 1. Lig; Tier {{n}} = Kademe {{n}}; My League = Ligim; take over (a clan) = devralmak
+- move (a Real time night) = (geceyi) taşımak; vacation = tatil; claim (cheating) = hile iddiası; approach (transfer offer) = teklif
+- weapon/class logic (Studio graph behind a custom weapon) = (silahın) mantığı ("{{weapon}} silahının mantığı"); sequence (model animation) kept: sequence, sequence tablosu
+- compile stats labels: Brush'lar, Yüzeyler, Plane'ler, Leaf'ler (görünürlük), Marksurface'ler, Clipnode'lar (çarpışma)
+- voice model (bot voices) = ses modeli; AI Conversation's model = AI sohbetinin modeli
+
+Settled in app-06 (Weapon Studio, Skin Studio, Tactics, settings, servers, share, tools):
+
+- hubs/pages: Library = Kütüphane (shipped server tab); Effects (was Fun & effects) = Efektler; Jump to (command palette) = Hızlı git; Back to game = Oyuna dön; Downloads & features = İndirmeler ve özellikler; More modes = Diğer modlar; Duplicate = Çoğalt (shipped)
+- Tools groups: Stüdyolar, Test ve düzeltme, Harita ekstraları, İzle, Kişiselleştir; Export for any server = Her sunucu için dışa aktar
+- Weapon Studio: item = eşya, power-up kept (power-up'lar); clip / spare ammo = şarjör / yedek mermi; reload kept (Reload, reload süresi); recoil kept (Recoil); spread = saçılma; pellets = saçma; fire modes Tekli / Otomatik / Burst / Pompalı / Sürgülü; spread kinds Lazer / Koni / Desen; Alt fire = Alternatif ateş; Part only = Sadece parça; split / children = bölünme / parça; fuse = fitil; homing = hedef takibi; Range (tab) = Menzil
+- weapon powers (bh.*, nouns): Işınlanma, Geri itme, Kendini fırlatma, Çekme, Kanca, Bırakma, Dondurma, Yavaşlatma, Yakma, Zehirleme, İyileştirme, Can çalma, Mayına dönüşme, Patlatma, Hedef takibi, Kalkan, Yaratık oluşturma, Şarj etme, Mermi çalma, İşaretleme, Atılma, Jetpack, Görünmezlik, Çift zıplama, Duvara tırmanma, Aura, Çığlık
+- weapon events named in help (nodes should match): On Weapon Fire = "Silah ateşlendi", On Weapon Hit = "Silah isabet etti", On Projectile Land = "Mermi yere düştü"
+- Skin Studio: skin suffixes without apostrophe like spray (skini, skinin, skinler); recolor modes Tint / Hue / Color = Renk kat / Ton / Boya; sticker = çıkartma, Mirror = Aynala; slots Birinci şahıs / Elde / Yerde / Oyuncu modeli
+- Tactics: Rush / Execute / Split / Default / Fake / Stack kept as plan names; Eko rush, Anti-eko, Kur ve tut, Tut ve retake; stop = durak, spot = nokta, group = grup; acts Devam et / Herkesi bekle / Burayı tut / Gir; buys Her zamanki gibi / Eko / Force buy
+- share: card = kart, caption = açıklama, Story = Hikâye; own copy of the game (non-Steam) = kendi oyun kopyası
+
+Settled in app-02 (Career: consequences, pace, team, overlay, Living world, cabinet, league editor):
+
+- Consequences screens: Hardcore badge = Hardcore rozeti; "Was Hardcore / Was Real time" = Eskiden Hardcore / Eskiden Gerçek zamanlı; Fell (badge) = Düştü; Make it {{level}} = "{{level}} yap"; Replay this night = Bu geceyi yeniden oyna; Stops (history) = Duraklamalar; counted as leaving = çıkmak sayıldı; benefit of the doubt = şüpheden yararlanmak
+- Real time: reminders = hatırlatmalar; vacation = tatil ("Tatile çık"); fell through (scrim) = suya düştü
+- take over (a clan) = devral; expectations = beklenti; poaching = oyuncu kapma; loyalty / pull = sadakat / çekim; signing fee = imza ücreti; transfer fee (they leave, you get) = bonservis
+- weekend cup / LAN entry = giriş ücreti; map pool = harita havuzu; Practice partner (league editor) = antrenman partneri
+- Scrim reputation levels = Yeni / Maça çıkmıyor / Sallantılı / Güvenilir / Herkes seni istiyor
+- Trophy cabinet looks: jersey patch = forma arması; engraved gun = isim kazınmış silah; MVP gold trim = MVP altın şeridi; clutch decal = clutch çıkartması; milestone = kilometre taşı; Highlights = Öne çıkanlar; Game feel = oyun hissi; Announcer = Spiker
+- Living world pages: Gear shop = Donanım dükkânı; Away = Gelemeyenler; #pickup / PUG kept ("pickup oyunları"); How often = Az / Normal / Çok
+- overlay: Window on top = Üstte pencere; orders = Emirler (Beni takip et, Burada bekle, B'ye git, Save'e geç, Bana AWP at); in-game menu bots line = "Botlar: ekle, çıkar"
+- UI names with suffixes in quotes: "Seçmeler"den, "Odaklı"da, "Hızlı"da, "Mezarlık"ta, "Ana sayfa"dan
+- home folder (Linux ~) → home klasörü (2.0 servers page; lead decision; shipped servers:newServer.thePrivateKeyYouLog still says ana klasör)
+- Bot chat (botchat-01): Jailbreak KOS/rebels in bot chat = "isyancı" / "vurulacak" ("{site} kişi vurulacak"); hobby=church lines stay faith-neutral (ibadet, koro, vaaz); Locker room slots that arrive in English go after a label: "sen dedin: {said}", "dediğin olsun: {ask}", "{ask} falan yok"; {spot}/{place} take a helper noun, never a suffix ("{spot} tarafında", "{place} tarafına"); {moment_map} = "{moment_map} mapinde/mapindeki"; {moment_when} left out
+
+Settled in app-03 (Bot chat editor, Class Studio, coach, co-op, downloads, Steam Deck):
+
+- Bot chat page: section = bölüm, line = satır, condition = koşul, Loner-Strike's lines / Your lines = Loner-Strike'ın satırları / Senin satırların, turn off / on = Kapat / Aç, placeholder = yer tutucu, regulars = müdavim; group "Threads" = Konuşmalar ("Konuşmada: …"); flag = işaret; ops = eşittir / eşit değildir / en az / en fazla / büyüktür / küçüktür (numbers: tam / eşit değil / en az / en fazla / büyüktür / küçüktür)
+- Class Studio: tabs Görünüm / Değerler / Silahlar / Yetenekler / Kimler seçebilir; stock player = normal oyuncu; effective health = efektif can; cooldown "Ready again after" = Tekrar hazır olma süresi; uses each life = Can başına kullanım; ability menu = yetenek menüsü; trigger = tetikleyici; Remix… = Remix'le… (Remix'lendi); presets Atılma, Çift zıplama, Jetpack, Duvara tırmanma, Depar, Görünmezlik, Kendini iyileştir, Takımı iyileştir, Kalkan, Çığlık, Dondurma, Patlatma
+- coach: review = analiz ("Maç analizleri", "Analizi aç"); buys in tables = full alım / eko / force buy / tabanca; first death = ilk ölüm; "{{of}}, {{by}} tarafından öldürüldü" (no suffix on names); half-time tags İşe yarıyor / Kaybettiriyor / Sonraki devre / Yine {{side}} olunca
+- co-op: "{{host}}'s career" = "Career sahibi: {{host}}"; Clans you play in = Oynadığın klanlar; Join a friend's clan = Arkadaşının klanına katıl; My player = Oyuncum; off-night = bireysel antrenman; league table heads O / G / M / AV, form badges G / M / B
+- Downloads & hardware: threads = iş parçacığı, cores = çekirdek, memory (RAM) = bellek, graphics card = ekran kartı, processor = işlemci, disk = disk alanı; Light / Full / Base / Small / Big = Hafif / Tam / Temel / Küçük / Büyük; voice pack = konuşma paketi; seconds "sn", decimal comma (0,4 GB)
+- Steam Deck (Steam's Turkish UI): Oyun Modu, "Düzeni Düzenle", "Klavye (WASD) ve Fare" template, Dairesel Menü, Görünüm düğmesi; key column values untouched
+
+Settled in nodes-01 (Studio nodes: custom weapons, classes, powers, hints, Jailbreak, race, ZE):
+
+- weapon events: Silah ateşlendi, Alternatif ateş kullanıldı, Silah isabet etti, Mermi yere düştü, Mermi oyuncuya değdi, Mermi sekti, Reload başladı, Özel silah çekildi, Özel silahla öldürüldü, Eşya kullanıldı, Özel silah satın alındı; nodes Eldeki özel silah, Özel silah elinde mi?, Özel silahı var mı?, Özel silahı al, Silah menüsünü aç; pins Namlu, Nişan yönü, Nişan noktası, Nişan alınan, Vurulan, Yüzey normali, Cepten kullanıldı
+- class nodes: Sınıf seçildi, Yetenek kullanıldı, Sınıf ayarla, Oyuncunun sınıfı, Sınıfı bu mu?, Yetenek kullan (choices Yetenek 1..16), Yetenek bekleme süresini sıfırla, Sınıf menüsünü aç
+- power nodes: Güç uygula ("Şiddet", "Uygulayan", "Uygulandı"), Güçleri temizle, Gücü var mı?; power names follow app-06's list: Yavaşlatma, Dondurma, Yakma, Zehirleme, İşaretleme (kırmızı parıltı), Geri itme, İyileştirme, Hız, Kalkan, Hasar artışı, Görünmezlik, Yerçekimi, Çift zıplama, Duvara tırmanma, Jetpack
+- hint nodes: En yakın / Rastgele ipucu noktası, Tüm ipucu noktaları; kinds as toolsCommon ships: Kamp noktası, Sniper noktası, Tutma noktası, Buton, Üs noktası, Zıplama, Eğilme, Kaçınma bölgesi
+- Jailbreak nodes: Komutan oldu, Emir verildi, İsyancı oldu, Freekill yapıldı, Son istek başladı / bitti, Hücreler açıldı, Şu anki komutan, İsyancı mı?, Emir ver (Yerinde kal, Komutanı takip et, Şuraya git, Emri iptal et); kill on sight in help = "görüldüğü yerde vurulacak"
+- race / ZE nodes: Yarış başladı, Checkpoint geçildi, Tur bitti, Yarışçı bitirdi, Yarış bitti, Yarıştaki sırası; İlk zombi seçildi, Enfekte oldu, İnsan butona bastı, Kaçış açıldı, İnsan kaçtı, Kaçış raundu bitti, Zombi mi?; Bot Say = "Bota yazdır" (pin "Yazdı")
+- in-game Loner-Strike menu orders follow app-02's overlay labels: Beni takip et, Burada bekle, B'ye git, Save'e geç, Bana AWP at
+- Career Hardcore 'Fell' badge → Öldü / Bir kez öldü (lead: 'düştü' reads as relegated)
+
+Settled in app-05 (Locker room events/chat, Looks, People named bots/hobbies, Practice, test range, nav):
+
+- Looks (button/dialog) = Görünüm ("{{name}}: görünüm"); Mic spam (a person's setting) = Mikrofon spamı (Kişiliğe göre / Asla / Müzik / Ses klipleri); Automatic (model/voice) = Otomatik
+- Named bots (People tab) = İsimli botlar; Hobbies = Hobiler; a hobby's "In {{lang}}" box = "{{lang}} karşılığı"; How common = Ne kadar yaygın
+- Locker room: pistol round = pistol raundu; division (in sentences) = lig ("{{division}} ligi", "bir alt lige düşmek"), relegation = küme düşmek; flame / flaming kept (flame atmak); carry = sırtlamak; IRC "sets away" = away'e geçti, "sets topic" = konuyu değiştirdi
+- overlay pin / unpin = Sabitle / Sabitlemeyi kaldır ("Sabitlendi"); radar (was overview) = radar, "(overview)" once in explanations; Playtest cross-link = Test et
+- off-night (Practice review) = bireysel antrenman ("Bireysel antrenman say"); landed % = Tutan %; Throw kinds = Durarak / Eğilerek / Koşarak atış, Jump throw kept
+- bot orders (misc.botCommands.lines, Turkish phrasings): ben deyince gir, sessiz ol, dağılın, önce sen gir, yolumdan çekil; 2 dakika b'yi tut, bomba kurulana kadar, raunt bitene kadar, dur diyene kadar; beni boostla, kurarken beni koru, peek atma beni bekle, şu kapıyı kolla, ateş etme, adamın canı az, clutch'ı bana bırak; yelek al, şu silahı al, tabancana geç, silahını sakla; bölgeye flaş atar mısınız, flaş alın, tünele gelince b'ye flaş; daha kurma, bombayı koru; strat ruleti, simon diyor ki zıpla, benle bıçak kapışması, b'ye yarışalım, sonraki raunt sadece tabanca; beni taklit et, çılgın bi şey yap, conga dansı, korumam olun, havaya sık, silahını at, disko, dans et, bana laf sok
+- editor entity form field names (Collision, Custom, Box…) come from the game's entity definitions and show in English: quote them in English
+- Creature Studio: Movement (fly.movement) = Hareket şekli; Moves toggle = Hareket (shipped); Fly = Uç; hover range = Havada durma mesafesi
