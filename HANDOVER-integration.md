@@ -717,6 +717,19 @@ whole files 10x with logging + the play set with traces running.
   - The Locker room #ascension topic still names the old clans (h-84): assigned to careerroles.
   - The Windows bench stays up for the r65b pass.
 
+## r65b: winfix firewall uninstall fix merged (501d7368a, 2026-12-21 ~23:20)
+- Merged winfix-120 8e1aab190 (7271947ee + 8e1aab190).
+- Cause: an unanswered UAC prompt cancels itself after about 123 s, and the cleanup then logged "prompt was closed" and exited 0, so the Block rules stayed.
+- The fix:
+  - The firewall removal is its own step (--uninstall-cleanup --firewall), and the uninstaller says before Windows' prompt to click Yes.
+  - If rules are left, it offers Retry/Cancel with the rule names.
+  - elevated_script reads Win32 1223 for No and tells No from unanswered by the elapsed time.
+  - The changes are in hooks.nsh and the app, so the r65b installer needs both.
+  - The uninstaller texts are literal English in hooks.nsh, like every existing uninstaller text (no LangStrings).
+- My mistake, fixed by this merge: my 33bcde19d changed the firewall texts in locales/en/server.json only. i18n-rust --check was red on feat14 from then until now (the Rust Msg::new source still said "The Half-Life Dedicated Server"). 8e1aab190 updates the Rust source to match.
+- Checks after the merge: i18n-check, i18n-rust, i18n-keys-check, i18n-game-to-app, i18n-studio-nodes, botlang-choices and us-english-check all 0; check-nsis-template 0.
+- Still to come: winfix's cargo tests (winfirewall + uninstall), queued behind the voice gate's WAITING-integration marker. Then the bench proof on the r65b installer.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
