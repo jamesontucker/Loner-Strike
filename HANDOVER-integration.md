@@ -650,6 +650,11 @@ gm_tactics selftest 19/0, plugins 37/37. Running cargo career::, tsc/i18n, caree
 caller never answered; hl_L1221002.log has NO line from Tester at all (says swallowed before the log), amx log clean. Passed on r64. Suspects: tactics_offer in gm_botchat
 (careerroles), voice remake routing (54037a5c5), a HANDLED return for spectator say. -> careerroles a21fca542ae40a616 in careerfix-120 (gate local_bench_real +
 local_bench_night_real). Player-facing ("Coach only"). Coordinator told; r65b waits on it.
+## local_bench_real red = HARNESS (careerroles): the stand-in connected the same second the night's profile map reload began (L1221001 vs L1221002 at 21:06:20); standin.py
+only followed the server's "reconnect" stufftext in fragmented (signon) packets, so after spawning it stayed on the dead old-map session - every command (jointeam 6, the
+5 says) went nowhere (no Tester line in the log, gm_career_calls ""). 1-second race, nothing in r65's code; a real HL client follows reconnect. Fix f17554966 on
+careerfix-120 (standin.py only: reconnect followed in any packet, the script's post-spawn commands re-sent after the new spawn; test_standin.py passes). Gate: rerun
+local_bench_real + local_bench_night_real with it (careerroles' window + r65b's person gate).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
