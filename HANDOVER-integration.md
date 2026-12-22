@@ -518,6 +518,9 @@ r13..r15 -> r64's empty was the harness (first map, poll window vs nav load + bo
 result for a map that has sites and wait longer on the first map. Final pin selftests: gm_botchat 1489/0, people 37/0, lssites all 5 maps named.
 winfix's pass slimmed by the coordinator to the changes since r64 (2.0.0 + pins + pack 2e download, no MOTD, firewall name, ls31/2e markers, clean quit
 + uninstall + Remove everything, Career night 1 smoke).
+## FINAL PIN installer (rel24n, 19:06): S:\ls-agents\wintest\Loner-Strike_2.0.0_x64-setup-r65-7fa44fa5a.exe, 112,765,245 B, sha256
+AD45CA4A3D54E646B24AD7B87AADEEDAA1F5FF47152D8BBA0540D287FD5285B1 (certutil on the copy). For winfix once NERV is on Windows (after linuxesc + VPS on Ubuntu).
+Track B pw24: deck 12/12, walk 75/75, site 26/26.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
