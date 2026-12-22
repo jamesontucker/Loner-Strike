@@ -120,6 +120,8 @@
   "moved": "Presunuté",
   "nameOn": "{{name}} zap.",
   "nameOff": "{{name}} vyp.",
+  "turningOn": "Zapínanie: {{name}}…",
+  "turningOff": "Vypínanie: {{name}}…",
   "byAuthor": "autor: {{author}}",
   "nextMapNote": "Zmeny zvukov začnú na ďalšej mape.",
   "turning": {

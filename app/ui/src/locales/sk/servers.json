@@ -16,7 +16,19 @@
     "restartAndJoin": "Reštartovať a pripojiť sa"
   },
   "stateTag": {
-    "cantReach": "Nedostupný"
+    "cantReach": "Nedostupný",
+    "notAnswering": "Beží · neodpovedá",
+    "notAnsweringWhy": "Proces beží, ale jeho konzola už chvíľu neodpovedá."
+  },
+  "serverUpdates": {
+    "waiting": "Na tento server čakajú aktualizácie ({{what}}).",
+    "whatsInThem": "Čo obsahujú",
+    "hide": "Skryť do nových aktualizácií",
+    "title": "Aktualizácie pre server {{name}}",
+    "madeHere": "Pripravia sa tu na tvojom počítači a ak je server na inom stroji, nahrajú sa naň. Jeho nastavenia, admini a mapy ostanú.",
+    "settingsOnHealth": "Nastavenie na to je na karte Stav.",
+    "openHealth": "Otvoriť Stav",
+    "close": "Zavrieť"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Aktualizácie čakajú, kým na ne príde rad: teraz sa inštalujú na inom serveri.",
@@ -103,7 +115,14 @@
     "settingUpALinuxServer": "Nastavenie linuxového servera",
     "stepByStepFromRenting": "Krok za krokom, od prenájmu stroja po prvú hru",
     "settingUpALinuxServer2": "nastavenie linuxového servera",
-    "joiningBusy": "Pripájanie…"
+    "joiningBusy": "Pripájanie…",
+    "noGameTitle": "Na hostovanie treba hru",
+    "needsGame": "Servery sa vytvárajú z tvojej vlastnej kópie Counter-Strike 1.6 alebo Condition Zero: najprv si zaobstaraj hru.",
+    "needsGameLong": "Server sa vytvára z tvojej vlastnej kópie Counter-Strike 1.6 alebo Condition Zero a pripájaš sa naň tou hrou, takže Loner-Strike ju najprv potrebuje na tomto počítači. Nenašiel tu ani jednu.",
+    "needsSetup": "Najprv nastav Loner-Strike vo svojej hre: servery sa vytvárajú z nej.",
+    "notSetUpTitle": "Najprv nastav Loner-Strike",
+    "notSetUpText": "Loner-Strike našiel hru {{game}}, ale ešte v nej nie je nastavený. Server sa vytvára z tvojej hry s Loner-Strike (jej režimy, pluginy a mapy), takže ho najprv nastav a potom tu vytvor server.",
+    "setItUp": "Nastaviť"
   },
   "lockedFor": {
     "adminsOnly": "Len admini",
@@ -165,6 +184,10 @@
     "thisNeedsTheServerRunning": "Na toto musí server bežať, no {{host}} neodpovedá.",
     "thisNeedsTheServerRunning2": "Na toto musí server bežať. Spustiť ho môže vlastník alebo admin.",
     "thisNeedsTheServerRunning3": "Na toto musí server bežať.",
+    "stoppedModes": "Režim, v ktorom sa spustí, vyber tu alebo vyššie v „Spustiť v“ a potom spusti server. Keď beží, táto stránka prepína režimy naživo.",
+    "stoppedSettings": "Tieto nastavenia sa čítajú z bežiaceho servera. Spusti ho a budeš ich vidieť a meniť.",
+    "stoppedBots": "Tieto nastavenia sa čítajú z bežiaceho servera. Spusti ho a budeš ich vidieť a meniť. Spustí sa s botmi, ktorých mal naposledy (nový server začína s 9).",
+    "startsInMode": "Režim pri spustení",
     "connectingToTheServer": "Pripájanie k serveru…",
     "theServerIsntAnsweringYet": "Server zatiaľ neodpovedá.",
     "openTheConsole": "Otvoriť konzolu",
@@ -175,7 +198,7 @@
     "getMaps": "Získať mapy",
     "backToMaps": "Späť na mapy",
     "rules": "Pravidlá",
-    "funEffects": "Zábava a efekty",
+    "funEffects": "Efekty",
     "modsCopiedTo": "Módy skopírované na server {{name}}",
     "startingIn": "Spúšťanie servera {{name}} v režime {{mode}}…",
     "itsOwnersLonerStrike": "Loner-Strike jeho vlastníka",
@@ -242,7 +265,16 @@
     "unsavedChanges": "Neuložené zmeny",
     "giveTheServerAName": "Daj serveru názov.",
     "visibilityChange": "{{visibility}}. Zmeníš to, heslo aj adresu na karte <TabLink>Kto sa môže pripojiť</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, s heslom na pripojenie. Zmeníš to, heslo aj adresu na karte <TabLink>Kto sa môže pripojiť</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, s heslom na pripojenie. Zmeníš to, heslo aj adresu na karte <TabLink>Kto sa môže pripojiť</TabLink>.",
+    "otherFolders": "Ďalšie priečinky, ktoré môže hra čítať",
+    "otherFoldersInfo": "Priečinky na stroji servera, jeden na riadok, ktoré môže jeho hra čítať okrem svojho vlastného: mapy alebo iný obsah, ktorý máš inde, napríklad /mnt/maps. Hra ich nemôže meniť. Odkaz v priečinku servera na iné miesto už nestačí: hra je ohradená vo vlastnom priečinku a v týchto.",
+    "foundLinked": "Na tieto priečinky vedú odkazy z priečinka tohto servera. Tie odkazy mohla vytvoriť aj samotná hra.",
+    "allowFolder": "Povoliť",
+    "foundLinkedHow": "Povoľ len priečinky, ktoré si pre tento server vytváraš ty, napríklad mapy na inom disku. Povolené idú do zoznamu vyššie; ulož, aby sa použili.",
+    "notThese": "Tieto nie",
+    "blockedLinks": "Jeho hra už nemôže ísť po týchto odkazoch v priečinku servera: vedú do domovského priečinka, systémového priečinka alebo priečinka iného servera a ohrada ju odtiaľ nepustí. Mapy či modely, na ktoré vedú, sa neotvoria.",
+    "blockedLinksHow": "To, na čo vedú, skopíruj alebo presuň do priečinka servera alebo do vlastného priečinka mimo domovského (napríklad /mnt/maps) a ten priečinok vyššie povoľ.",
+    "gotIt": "Rozumiem"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Uložené, ale server {{server}} ešte nie je v zozname serverov: {{error}}",
@@ -401,7 +433,7 @@
     "closeWithoutMakingIt": "Zavrieť bez vytvorenia",
     "couldntCheckTheServer": "Server sa nepodarilo skontrolovať.",
     "connectingTo": "Pripájanie k {{host}}…",
-    "sameModesSettingsAdminsAnd": "Rovnaké režimy, nastavenia, admini a mapy ako tvoja vlastná hra",
+    "sameModesSettingsAdminsAnd": "Rovnaké režimy, nastavenia, admini, pluginy a mapy ako tvoja vlastná hra",
     "copyThisServersSetup": "Skopírovať nastavenie tohto servera",
     "theBasicsClassicDeathmatchKnife": "Základ: klasický, deathmatch, nože, surf a ďalšie vstavané režimy",
     "settingUpOnItTakes": "Nastavovanie na {{host}}. Trvá 5 až 15 minút. Nechaj Loner-Strike otvorený, kým to neskončí.",
@@ -464,7 +496,8 @@
     "myGame": "Moja hra",
     "startFresh": "Začať načisto",
     "portUsedBy": "{{port}} – „{{server}}“",
-    "portUsedByHltv": "{{port}} – HLTV na „{{server}}“"
+    "portUsedByHltv": "{{port}} – HLTV na „{{server}}“",
+    "makingTheServer": "Vytváranie servera…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Zavrieť bez pridania servera?",
@@ -495,9 +528,9 @@
     "useAJoinPasswordFor": "Na súkromné hry použi heslo servera. Zmeň ho, keď by sa niekto už nemal dostať dnu.",
     "onlyInstallModsMapsAnd": "Inštaluj módy, mapy a pluginy len z miest, ktorým veríš: plugin beží na tvojom počítači alebo stroji.",
     "letTheRightPeopleIn": "Púšťaj dnu správnych ľudí",
-    "thisNetworkOnlyYourWi": "Táto sieť: len tvoja Wi-Fi alebo LAN. Ktokoľvek s adresou: kamoši, ktorým ju pošleš. V zozname Steamu: ktokoľvek a adresa servera je verejne viditeľná (pre server na tvojom PC je to tvoja domáca adresa).",
+    "thisNetworkOnlyYourWi": "Táto sieť: len tvoja Wi-Fi alebo LAN. Ktokoľvek s adresou: kamoši, ktorým ju pošleš. V zozname Steamu: ktokoľvek a adresa servera je verejne viditeľná (pre server na tvojom počítači je to tvoja domáca adresa).",
     "friendsOutsideYourNetworkNeed": "Kamoši mimo tvojej siete potrebujú cestu dnu: presmeruj UDP port servera na routeri alebo hrajte všetci cez virtuálnu LAN (ZeroTier, Radmin VPN, Tailscale). Pozri kartu servera Kto sa môže pripojiť.",
-    "onWindowsAllowLonerStrike": "Na Windows povoľ Loner-Strike a server vo firewalle, keď sa Windows opýta, inak sa ľudia nepripoja. Stlačené „Zrušiť“? Zabezpečenie Windows › Povoliť aplikáciu cez bránu firewall › hlds.exe: zaškrtni Súkromné aj Verejné.",
+    "onWindowsAllowLonerStrike": "Na Windows povoľ Loner-Strike a server vo firewalle, keď sa Windows opýta, inak sa ľudia nepripoja. Stlačené „Zrušiť“? Zabezpečenie Windows › Povoliť aplikáciu cez bránu firewall › Loner-Strike game server: zaškrtni Súkromné aj Verejné.",
     "shareTheWorkSharedControl": "Rozdeľ si prácu (Spoločná správa)",
     "inviteOnlyPeopleYouTrust": "Pozývaj len ľudí, ktorým veríš, a začni s nimi ako s moderátormi: kick, umlčanie, krátke bany a zmena mapy pokryjú väčšinu večerov.",
     "makeSomeoneAnAdminWhen": "Spraviť niekoho adminom sa oplatí, keď potrebuje meniť nastavenia, režimy, mapy a reštarty. Kto sa môže pripojiť, heslá, stroj a odstránenie zostávajú na tebe.",
@@ -677,7 +710,7 @@
     "mods": "Módy",
     "skinsModels": "Skiny a modely",
     "sounds": "Zvuky",
-    "getMore": "Získať ďalšie",
+    "getMore": "Mapy a ďalšie",
     "communityContent": "Obsah komunity",
     "server": "Server",
     "game": "Hra",
@@ -742,6 +775,10 @@
       "label": "Hra vo svojom sandboxe",
       "why": "Služba hry je zo staršieho Loner-Strike. Aktualizuje sa pri ďalšom štarte servera."
     },
+    "applimits": {
+      "label": "Aj vlastné zmeny Loner-Strike v sandboxe",
+      "why": "Tento stroj nevie spúšťať to, čo Loner-Strike robí v priečinku servera (nahrávanie, nastavenia, úpravy), s obmedzeniami hry, takže to beží bez nich. Treba systemd 245 alebo novší (Ubuntu 20.04, Debian 11 a novšie) a sudo bez hesla pre používateľa, pod ktorým sa Loner-Strike prihlasuje."
+    },
     "memory": {
       "why": "Pamäť je takmer minutá, takže stroj sa môže spomaliť alebo zastaviť server. Pomôže menej botov alebo serverov na tomto stroji, prípadne tarif s viac pamäťou."
     },
@@ -752,5 +789,117 @@
       "label": "Logy pod kontrolou",
       "why": "Logy servera nič neorezáva, takže rastú, kým sa disk nezaplní. Loner-Strike ich môže orezať raz denne."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Povoliť hráčov s vlastnou kópiou hry<span>Každý dostane vlastné ID, ktoré sa nemôže zhodovať s nikým iným. Od ďalšieho spustenia</span>",
+    "allowPlayersWithTheirOwn2": "Povoliť hráčov s vlastnou kópiou hry",
+    "onFromTheNextStart": "Hráči s vlastnou kópiou hry sa budú môcť pripojiť od ďalšieho spustenia",
+    "offFromTheNextStart": "Hráči s vlastnou kópiou hry sa od ďalšieho spustenia nebudú môcť pripojiť",
+    "ownReunionSafe": "Tento server načítava Reunion nastavený tebou a jeho reunion.cfg je bezpečný. Hráči s vlastnou kópiou hry sa môžu pripojiť",
+    "ownReunionUnsafe": "Tento server načítava Reunion nastavený tebou a jeho reunion.cfg nie je bezpečný: hráč by mohol prevziať cudzie ID. Loner-Strike ho nechá tak, ako je, a server sa aj tak spustí. Aby bol bezpečný, nastav v reunion.cfg toto a potom server reštartuj:",
+    "ownReunionSalt": "(32 písmen a číslic, nesmie začínať nulou)",
+    "ownReunionUnknown": "Tento server načítava Reunion nastavený tebou, ale jeho reunion.cfg sa nepodarilo skontrolovať",
+    "claimWaiting": "Čaká sa, kým sa tvoja hra pripojí a prevezme tento server ako tvoj (zostáva {{secs}} s)",
+    "claimDone": "Tvoja hra prevzala tento server: keď sa pripojíš z tohto počítača, si jeho Vlastník",
+    "claimRefused": "Server odmietol prevzatie tvojou hrou. Stlač znova „Pripojiť sa“",
+    "claimOtherId": "Tento server už predtým prevzala iná kópia hry. Ak ho chceš prevziať touto, odstráň starého Vlastníka na stránke Admini a potom znova stlač „Pripojiť sa“",
+    "claimExpired": "Tvoja hra neprevzala server včas. Stlač znova „Pripojiť sa“"
+  },
+  "sections": {
+    "overview": "Prehľad",
+    "game": "Hra",
+    "players": "Hráči",
+    "library": "Knižnica",
+    "advanced": "Pokročilé",
+    "why": {
+      "overview": "Beží, dostanú sa ľudia dnu",
+      "game": "Čo sa hrá a ako",
+      "players": "Kto je online, kto ho spravuje, čo robili",
+      "library": "Čo je na serveri a čo posiela hráčom",
+      "advanced": "Nastaví sa raz, mení sa zriedka"
+    },
+    "attn": {
+      "reports_one": "Čaká {{count}} nahlásenie",
+      "reports_few": "Čakajú {{count}} nahlásenia",
+      "reports_other": "Čaká {{count}} nahlásení",
+      "updates_one": "Čaká {{count}} aktualizácia Loner-Strike",
+      "updates_few": "Čakajú {{count}} aktualizácie Loner-Strike",
+      "updates_other": "Čaká {{count}} aktualizácií Loner-Strike"
+    },
+    "needsLook": "Treba skontrolovať"
+  },
+  "nextSteps": {
+    "title": "Ďalšie kroky pre nový server",
+    "left_one": "Zostáva {{count}} z {{total}}",
+    "left_few": "Zostávajú {{count}} z {{total}}",
+    "left_other": "Zostáva {{count}} z {{total}}",
+    "doneWord": "hotovo",
+    "mode": "Vyber jeho režim",
+    "modeNote": "„Hra › Režimy“ alebo režim vedľa „Spustiť server“.",
+    "maps": "Nastav rotáciu máp",
+    "mapsNote": "„Hra › Rotácia a extra“: mapy, ktoré hrá, v poradí.",
+    "join": "Rozhodni, kto sa môže pripojiť",
+    "joinNote": "Heslo a či je v zoznamoch serverov.",
+    "admin": "Pridaj admina",
+    "adminNote": "„Hráči › Admini“: kto naň môže zadávať príkazy, ty prvý."
+  },
+  "sendBack": {
+    "what": "Aktualizácia tohto servera sa na jeho stroji nedokončila a verzia, ktorú mal predtým, tam ešte nie je späť. Loner-Strike to sám skúša znova každých pár minút. Server ostane zastavený, kým nebude späť, aby nikdy nebežal napoly aktualizovaný.",
+    "putBack": "Vrátiť tento server na poslednú dobrú verziu",
+    "puttingBack": "Vracanie…",
+    "reinstall": "Preinštalovať súbory tohto servera",
+    "reinstalling": "Preinštalovanie…",
+    "how": "Vrátenie pošle na jeho stroj znova súbory, ktoré mal pred aktualizáciou. Ak to stále zlyháva (dôvod je vyššie), preinštalovanie pošle všetko znova tak, ako to má táto verzia Loner-Strike: skontroluje sa server od Valve, potom mozog botov a každý súbor. Jeho nastavenia, štatistiky a bany ostanú. Po oboch sa aktualizácia ponúkne znova.",
+    "putBackDone": "Je späť na poslednej dobrej verzii.",
+    "reinstallGoing": "Preinštalovanie súborov. Keď sa dokončí, spusti server.",
+    "short": "Aktualizácia sa na jeho stroji nedokončila a posledná dobrá verzia ešte nie je späť, takže ostáva zastavený. Otvor server a vráť ho."
+  },
+  "status": {
+    "headUp": "Beží na mape {{map}} · {{who}} z {{max}}",
+    "headConnecting": "Beží · pripájanie…",
+    "headQuiet": "Beží, ale neodpovedá",
+    "headStopped": "Zastavený",
+    "headCrashed": "Zastavený po páde",
+    "noteUp": "Kamoši sa už môžu pripojiť.",
+    "noteConnecting": "Spúšťa sa. Trvá to pár sekúnd.",
+    "noteQuiet": "Jeho proces beží, ale konzola neodpovedá, takže tu nič nezistí, čo sa na ňom hrá. Reštartuj ho; ak sa to opakuje, pozri",
+    "noteCrashed": "Zastavil sa sám od seba. Čo sa stalo a čo skúsiť, nájdeš na karte",
+    "noteStopped": "Spusti ho a potom pošli kamošom adresu.",
+    "toHealth": "Stav ›",
+    "friendsJoin": "Kamoši sa pripoja na",
+    "reachMachine": "Na internete na adrese jeho stroja.",
+    "reachDirect": "Z internetu (je zapnuté Priamo). Na tvojej Wi-Fi: {{lan}}.",
+    "reachPlayit": "Z internetu cez playit.gg, kým je Loner-Strike otvorený. Na tvojej Wi-Fi: {{lan}}.",
+    "reachLan": "Je nastavený na „Táto sieť“: pripojiť sa môžu len ľudia na tvojej Wi-Fi alebo LAN.",
+    "reachLanOnly": "Zatiaľ funguje len na tvojej Wi-Fi alebo LAN.",
+    "lanUnknown": "Nepodarilo sa zistiť adresu tohto počítača v tvojej sieti (nie je v žiadnej alebo len vo VPN či na virtuálnom adaptéri). Nájdi jeho IPv4 adresu v nastaveniach siete; kamoši sa pripoja na túto adresu s :{{port}} na konci.",
+    "lanUnknownShort": "adresa neznáma (pozri nastavenia siete)",
+    "letThemIn": "Pustiť kamošov odinakiaľ ›",
+    "copyInvite": "Kopírovať pozvánku",
+    "copyAddress": "Kopírovať adresu",
+    "copiedInvite": "Pozvánka skopírovaná. Vlož ju kamošom.",
+    "copiedAddress": "Adresa skopírovaná",
+    "copyFailed": "Nepodarilo sa skopírovať",
+    "whoFinds": "Kto ho nájde",
+    "withPassword": " · heslo {{pw}}",
+    "noPassword": " · bez hesla",
+    "listedNote": "Ktokoľvek ho nájde na karte Internet v hre.",
+    "unlistedNote": "Cudzí ho nenájdu; kamoši potrebujú adresu.",
+    "lanNote": "Vidia ho len ľudia v tvojej sieti.",
+    "lsListed": "Je aj v zozname serverov Loner-Strike.",
+    "change": "Zmeniť ›"
+  },
+  "startsWith": {
+    "note": "Server {{name}} je zastavený: s tým, čo tu nastavíš, sa spustí."
+  },
+  "scope": {
+    "own": "Vlastné pre server {{name}}. Tie z tvojej hry sú v sekcii {{where}}."
+  },
+  "firewall": {
+    "ask": "Pustiť iné počítače na server {{name}}? Firewall Windows blokuje nový server, kým ho nepovolíš. Loner-Strike preň môže pridať jedno pravidlo s názvom „{{rule}}“: Windows ťa požiada o potvrdenie (výzva správcu z Windows PowerShell). Bez neho sa Windows môže opýtať sám a program servera nazve „Loner-Strike game server“.",
+    "allow": "Povoliť a spustiť",
+    "waiting": "Čaká sa na Windows…",
+    "without": "Spustiť bez neho",
+    "failed": "Windows nepridal pravidlo do firewallu. Server sa aj tak spustí."
   }
 }

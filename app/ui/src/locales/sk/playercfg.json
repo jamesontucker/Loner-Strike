@@ -194,5 +194,10 @@
     "saving": "Ukladanie…"
   },
   "saved": "Uložené.",
+  "onDisk": {
+    "text": "Nastavenia pre {{label}} sa zmenili, odkedy ich táto stránka načítala (hra si pri zatváraní ukladá config). Začať odznova z nových nastavení, alebo ponechať tvoje voľby? Uloženie tvojich volieb prepíše, čo sa zmenilo.",
+    "reload": "Použiť nové nastavenia",
+    "keep": "Ponechať moje voľby"
+  },
   "seeThrough": "Priehľadný"
 }

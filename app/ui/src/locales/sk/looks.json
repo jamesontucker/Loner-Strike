@@ -1,0 +1,73 @@
+{
+  "button": "Vzhľad",
+  "title": "{{name}}: vzhľad",
+  "you": "Ty",
+  "close": "Zavrieť",
+  "opening": "Otváranie…",
+  "saving": "Ukladanie…",
+  "unreachable": "Nepodarilo sa spojiť s Loner-Strike. Skús to o chvíľu znova.",
+  "photo": {
+    "title": "Fotka",
+    "note": "Obrázok, ktorý sa pri tejto osobe zobrazuje všade v režime Career. Teraz je to obrázok jej modelu.",
+    "noteOwn": "Tvoja vlastná fotka, zobrazená pri tejto osobe všade v režime Career.",
+    "change": "Zmeniť fotku",
+    "default": "Použiť predvolenú",
+    "save": "Uložiť fotku",
+    "cancel": "Zrušiť",
+    "saved": "Fotka uložená.",
+    "cleared": "Späť na predvolený obrázok.",
+    "cropNote": "Potiahni obrázok, aby sedel v štvorci, a ak chceš, priblíž ho. Uloží sa v rozmere 256 × 256.",
+    "cropLabel": "Štvorec, ktorý sa uloží",
+    "zoom": "Priblíženie",
+    "tooBig": "Obrázok je príliš veľký. Vyber taký, čo má menej než 20 MB.",
+    "notPicture": "Tento súbor nie je obrázok PNG, JPG ani WebP.",
+    "tooManyPixels": "Obrázok má viac než 8192 pixelov na stranu. Vyber menší.",
+    "tooSmall": "Obrázok je príliš malý. Vyber taký, čo má aspoň 16 pixelov na stranu.",
+    "unreadable": "Obrázok sa nepodarilo načítať. Možno je poškodený."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Model hráča, ktorý nosí na večeroch Career, pre každú stranu. Vidí ho každý, kto sa na večer pripojí.",
+    "noteYou": "Model hráča, ktorý nosíš na večeroch Career, pre každú stranu. Hra ti ho nasadí pri spawne (na co-op večeri na serveri hostiteľa). Vidí ho každý, kto sa pripojí.",
+    "ct": "Strana CT",
+    "t": "Strana T",
+    "ctLabel": "Model na strane CT",
+    "tLabel": "Model na strane T",
+    "auto": "Automaticky",
+    "autoNote": "Automaticky: model klanu pre túto stranu, s logom klanu, ak nejaké má.",
+    "stock": "Modely hry",
+    "skins": "Štúdio skinov",
+    "custom": "Vlastné modely",
+    "skinNote": "Skin zo Štúdia skinov pre model {{base}}. Nosí sa pod vlastným názvom, takže pôvodný model {{base}} v hre zostane nezmenený.",
+    "customNote": "Vlastný model z priečinka models tvojej hry. Server co-op večera dostane jeho kópiu.",
+    "missing": "Model {{pick}} už nie je nainštalovaný, preto je zatiaľ nastavené „Automaticky“. Vyber iný alebo ho vráť späť.",
+    "preview": "Náhľad modelu",
+    "previewAuto": "„Automaticky“ nemá náhľad: je to to, čo bude klan v ten večer nosiť.",
+    "opening": "Otváranie modelu…"
+  },
+  "voice": {
+    "title": "Hlas",
+    "you": "Tvoj hlas je tvoj vlastný: tvoj mikrofón.",
+    "noPack": "Hlasový balík botov nie je v tomto počítači. Získaj ho na stránke Boti, potom môžeš vybrať hlas.",
+    "noteM": "Hlasy pre muža, ktorý píše v jazyku {{lang}}. Automaticky: hra vyberie taký, ktorý sedí k menu.",
+    "noteF": "Hlasy pre ženu, ktorá píše v jazyku {{lang}}. Automaticky: hra vyberie taký, ktorý sedí k menu."
+  },
+  "named": {
+    "voiceNeedsSex": "Ak chceš vybrať hlas, najprv vyber „Muž“ alebo „Žena“.",
+    "voiceReset": "Hlas sa vrátil na „Automaticky“: už nesedel k voľbe „Muž“ alebo „Žena“.",
+    "voiceNote": "Hlasy pre niekoho, kto podľa aktuálnych nastavení na stránke Boti píše v jazyku {{lang}}.",
+    "voiceResetKind_one": "Hlas pomenovaného bota sa vrátil na „Automaticky“: už nesedel k veku jeho druhu.",
+    "voiceResetKind_few": "Hlasy pomenovaných botov ({{count}}) sa vrátili na „Automaticky“: už nesedeli k veku ich druhu.",
+    "voiceResetKind_other": "Hlasy pomenovaných botov ({{count}}) sa vrátili na „Automaticky“: už nesedeli k veku ich druhu.",
+    "voiceResetAge": "Hlas sa vrátil na „Automaticky“: nesedel k novému veku."
+  },
+  "micspam": {
+    "title": "Spam na mikrofóne",
+    "note": "Či púšťa hudbu alebo spamuje zvuky na mikrofóne, keď sú zapnutí spammeri na mikrofóne (Boti › Spammeri na mikrofóne). V ostrých kolách zápasu je to oveľa zriedkavejšie.",
+    "auto": "Podľa povahy",
+    "never": "Nikdy",
+    "music": "Hudba",
+    "sound": "Zvuky",
+    "saving": "Ukladanie…"
+  }
+}

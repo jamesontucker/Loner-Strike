@@ -496,3 +496,142 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - bad or repeated id = zlé alebo opakované id; orphaned = osirelý; plain punctuation = bežná interpunkcia; Run-time error = Chyba za behu; crashed = spadol; Pure Function = Pure Funkcia
 - Problems list: `{{node}}` mid-sentence in „…“ or after „nodu“, at the start „{{node}}: …“; `{{label}}` in colon form („{{label}}: chýba číslo.“); `studio.check.what.*` nominative (Funkcia, Makro, Štruktúra, Vlastná udalosť) used as „{{what}} „X“: …“
 - Pawn diagnostics: array = pole; declaration = deklarácia; expression = výraz; statement = príkaz; tag/const/forward/native kept; deprecated = zastarané; indentation = odsadenie; nesting = vnorenie; public function = public funkcia
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar, tabs,
+page titles, sentences, server.json, Studio nodes, loner_sk.txt. Inflect like any noun.
+
+- Career → **Career** (product name, Latin letters, never „kariéra“; indeclinable, agrees as feminine like „kariéra“: „Nová Career“, „tvoja Career“); where a case would show or a noun is needed: „režim Career“, „v režime Career“, „nastavenia Career“
+- Careers (list) → **Všetky Career** (list title); in sentences „tvoje Career“, „zoznam Career“
+- New career → **Nová Career**
+- Home (career tab) → **Domov**
+- The week / Week → **Týždeň** („Tento týždeň“)
+- Locker room → **Šatňa** (the clan's IRC chat; „v šatni“)
+- Team (career tab) → **Tím** (päťka, lavička, karty hráčov); "your team" in sentences = „tvoj klan“
+- League → **Liga**
+- Web (in-app browser) → **Web** (stránka klanu, fórum, novinky)
+- Career settings → **Nastavenia Career**
+- Living world → **Živý svet**; presets Focused / Lively / Full → Sústredený / Rušný / Plný
+- Custom world → **Vlastný svet** (sandbox: bez limitu bodov, mimo Siene slávy)
+- clan → **klan** (never „klub“, „cech“)
+- clan tag → **tag klanu**
+- clan fund → **kasa klanu** (header short „Kasa“); chip in → zložiť sa (zbierka)
+- night → **večer** (one evening's game, never „noc“): zápasový večer, večer scrimu, pohárový večer
+- match night → **zápasový večer** (ligový zápas, ráta sa do tabuľky)
+- scrim → **scrim** (scrimy, scrimu, na scrime); in 2.0 text never „tréningový zápas“ (that clashes with Practice match)
+- rest night / free day → **voľný večer / voľný deň**
+- Play it / Watch / Let bots play → **Hrať / Sledovať / Nech hrajú boti** („Hrať“ = start the match)
+- hidden server → **skrytý server** (glossary)
+- Match simulation → **Simulácia zápasov**; Quick / Light / Balanced / Every match (was Full) → Rýchla / Ľahká / Vyvážená / Každý zápas
+- Tryouts → **Testy** (football word: „hráč na testoch“, „večer testov“)
+- Recruit (career page) → **Nábor**
+- Transfers → **Prestupy** (prestup, prestúpiť)
+- roster lock → **uzávierka súpisiek**
+- ringer → **záskok** („hráč na záskok“, „zobrať niekoho na záskok“)
+- bench → **lavička** („na lavičke“); the player: **náhradník**; tab label „Lavička“
+- Captain / Coach (role) → **Kapitán / Tréner**
+- caller / in-game leader (IGL) → **caller / herný líder (IGL)**; short „caller“, „IGL“
+- Entry, AWPer, Lurker, Support, Anchor → **kept** (Slovak players use the English role words; „na pozícii Entry“, awpera, lurkera, supporta, anchora)
+- morale / form / nerve → **morálka / forma / nervy**; on fire / steady / a bit cold → v ráži / stabilne / bez rytmu (no gendered adjectives)
+- Played together (chemistry) → **Zohratosť**
+- Scrim reputation → **Reputácia na scrimoch**
+- rival / Rival skill → **rival** / **Sila rivalov**; Gentle / Normal / Steep → Mierna / Normálna / Vysoká
+- Consequences → **Následky**; Relaxed / Standard / Hardcore → Mierne / Štandardné / Hardcore
+- Pace → **Tempo**; Your own pace / Real time → Vlastné tempo / Reálny čas
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **play-off / semifinále / finále / tabuľka**
+- Weekend cup / Regional cups → **Víkendový pohár / Regionálne poháre**
+- World Cyber Gathering → **kept**; all parody names per career-names.md kept
+- Hall of Fame / Legacy / finale → **Sieň slávy / Odkaz / posledná sezóna** („finále“ is the final match)
+- Trophy cabinet / Scoreboards → **Vitrína trofejí / Tabuľky skóre**
+- Gear (era hardware from the fund) → **Vybavenie** (CRT, optická myš, headset)
+- Away → **Absencie** (tab); a person: „chýba: skúšky, práca, sťahovanie“ (no gendered „neprítomný/-á“)
+- Make a player → **Vytvoriť hráča**
+- Co-op / officer → **Co-op / zástupca** (a friend with admin rights in the clan)
+- ready check (co-op) → **kontrola pripravenosti**
+- forfeit / no-show → **kontumácia / neúčasť** („prehra kontumačne“)
+- wild card → **voľná karta**
+- Scouting / scouting report → **Skauting / skautská správa**
+- trade (avenge a teammate's death) → **trade** / tradnúť
+- shoutbox (clan site) → **shoutbox**; Soundboard → **Soundboard**
+- off-night (co-op practice that counts) → **večer bez zápasu**
+- Practice → **Tréning** (section and Career practice)
+- Drills → **Cvičenia**
+- Dry run → **Nanečisto** („skúška nanečisto“)
+- Practice match / sparring clan → **Sparingový zápas / sparingový klan**
+- Lineup library / Jump throw key → **Knižnica lineupov / kláves na jumpthrow** (lineup, jumpthrow: what players say)
+- Tactics (tool) → **Taktiky**
+- plan / Playbook / Saved throws → **plán / Rozpis** (which plan in which round) **/ Uložené hody**
+- Plan trail → **Stopa plánu**
+- Quick play → **Rýchla hra**
+- Match reviews / the coach → **Rozbory zápasov / tréner**; a review → „rozbor“
+- Quick bot test → **Rýchly test s botmi**
+- test range → **strelnica**
+- Weapon Studio / Class Studio / Skin Studio → **Štúdio zbraní / Štúdio tried / Štúdio skinov** (like Štúdio tvorov; v Štúdiu zbraní)
+- Weapons & items → **Zbrane a predmety**
+- base weapon → **základná zbraň**
+- class → **trieda**
+- power / ability → **sila / schopnosť** (schopnosť spustí až 4 sily)
+- sticker / recolor → **nálepka / prefarbenie** (prefarbiť)
+- Mode balance / Bot people / Bot chat → **Vyváženosť režimu / Ľudia botov / Chat botov**
+- AI Conversation → **AI konverzácia** (glossary; never Chatty bots / Smarter chat)
+- Bot voices → **Hlasy botov**
+- voice pack / pack lines / live lines → **hlasový balík / hlášky z balíka / živé hlášky**
+- Talk vs type → **Mikrofón alebo chat**
+- Mic spammers → **Spammeri na mikrofóne** (hudba a zvuky na mikrofóne)
+- Men and women → **Chalani a dievčatá**
+- Memory / Bots remember you → **Pamäť / Boti si ťa pamätajú**
+- Bot friends → **Kamoši-boti** (like Ľudia botov)
+- looks (Photo, Model, Voice) → **Vzhľad (Fotka, Model, Hlas)**
+- AI & voice (server tab) → **AI a hlas** (glossary)
+- Overlay / overlay key → **Overlay / kláves overlayu** (players say overlay)
+- In-game menu → **Menu v hre**
+- Phone page / Use on your phone → **Na telefóne / Používanie v telefóne**
+- borderless window → **okno bez okrajov**
+- Share / share card → **Zdieľať / obrázok s výsledkom** („karta“ is the UI tab word, avoid it)
+- Steam Deck controls → **Ovládanie pre Steam Deck**
+- Create / Host / Library (hub sections) → **Tvoriť / Hostovať / Knižnica** („Moja knižnica“)
+- Get maps & more (sidebar, was Get more) → **Mapy a ďalšie** (in sentences quoted: v „Mapy a ďalšie > Spreje“)
+- Downloads & features (Settings page) → **Sťahovanie a funkcie**; Downloads (title-bar button) → **Sťahovanie**
+- Bot chat inserts that stay English ({said}, {ask} in botchat-locker.ini; {moment_when} in botchat-memory.ini): frame them („{other} na irc: {said}“, „{ask}, dnes hrám tak“); Slovak lines leave {moment_when} out (it would type English "yesterday")
+- Career chat voice (irc.*, events.*/more.* say/label/reply, shoutbox, Locker room lines; not guide.steps.*, which is help text) → **lowercase, no diacritics, like shipped sk bot chat** („sorry, mam meskanie“, „gg, dobra hra“); slang: kamo, brácho→bracho, vole, more, xD, lol, gg, nt, sry, pls; help/UI text keeps full spelling
+- chat lines by unknown players avoid gendered past in 1st/2nd person singular („vypadlo mi to“, not „zabudol som“); plural past (-li) is fine for any mix
+- roster (Career) → **súpiska** (súpisky); transfer file (.lscareer move) → **súbor na presun**
+- Graveyard / memorial / In memory of → **Cintorín / pamätník / Na pamiatku**
+- Go on as Standard (after a Hardcore death) → **Pokračovať na úrovni Štandardné**; lost badges „Was Hardcore / Was Real time“ → **Predtým Hardcore / Predtým Reálny čas**
+- call / caller verbs → **callovať, calluje, callnúť**; overrule a call → **prebiť (call)**; suggest → **navrhnúť**; a dead caller → „nežije“ (no gendered „mŕtvy“)
+- Scrim reputation levels → **Nový klan / Nechodí / Nespoľahlivý / Spoľahlivý / Každý vás chce**
+- tier (league editor) → **úroveň** (úrovne); Practice partner → **sparingový partner**
+- LAN café (sponsor) → **herňa**; away message (IRC) → **away správa**
+- earned looks: engraved gun / clutch decal / MVP gold trim → **gravírovaná zbraň / clutch nálepka / zlatý lem MVP**; jersey patch → **nášivka na dres**
+- Career chat lines (irc.*, events say/label/reply, coop.irc, kick.irc, locker away messages) → lowercase colloquial Slovak **without diacritics** (lead ruling); UI/help keep diacritics
+- Drill (one) → **cvičenie**; Build a drill → **Zostaviť cvičenie**; Weapon skin → **Skin zbrane**
+- Locker room memory → **Pamäť Šatne** (lead ruling); Order model → **model rozkazov**; Speech model → **model reči**; Downloads & features → **Sťahovanie a funkcie**
+- Flier (creature) → **lietajúci tvor** (letec = airman); roost → **visí zo stropu** / toggle **Visí zo stropu**; flock → **kŕdeľ**; volley → **dávka**; drops → **drop**
+- Map editor Terrain tool (also server:editor.terrain.*) → **Terén**; modes Vytvoriť / Modelovať / Maľovať; Sculpt brush **Štetec na modelovanie**; Raise/Lower/Flatten/Smooth/Noise/Walkable → **Zvýšiť / Znížiť / Zarovnať / Vyhladiť / Šum / Schodné**; Brush/Erase/By slope (paint) → **Štetec / Guma / Podľa sklonu**; cell → **bunka**; piece → **kus**; hole → **diera**; Fill holes → **Vyplniť diery**; Resample → **Prevzorkovať**; heightmap → **výšková mapa**; Walkable slopes → **Schodné svahy**; Paint by slope → **Maľovať podľa sklonu**
+- invalid solid → **neplatné teleso** (telesá, telies); Triangulate → **Triangulovať**; Surf ramp tool → **Rampa / Surf rampa**; texture lights → **svetelné textúry**; decal → **decal** (decaly); path corners → **body trasy**; compile profile → **profil kompilácie**, switch → **prepínač**, stage → **fáza**
+- Quick bot test → **Rýchly test s botmi**; Timings (editor panel) → **Časy**; Weapon test (Map simulator) → **Test zbrane**; stock weapons → **pôvodné zbrane**
+- Locker room IRC client lines keep diacritics in the client wording only: „* téma zmenená: "…"“, „* {{name}} odchádza (…)“, „* {{name}} si mení nick na …“, „* {{name}} nastavuje režim +m“; [{{league}}] admin lines with diacritics; everything typed by people (incl. /me actions and topic text) without
+- Jump to (command palette) / Back to game (overlay) → **Prejsť na / Späť do hry**
+- Tools groups (2.0) → **Štúdiá · Test a oprava · Extra k mapám · Sledovanie · Prispôsobenie** (Share stays **Zdieľanie**)
+- Bots use tactics (GMS_BOT_LS_PLANS, quoted in tactics) → **Boti používajú taktiky**; Shop prices (GMS_LST_SHOP_SCALE) → **Ceny v obchode**
+- Chat commands (server Rotation & extras) → **Príkazy v chate**; Export for any server → menu **Exportovať pre akýkoľvek server**, dialog title **Export pre akýkoľvek server**
+- Weapon Studio node titles (kept clear of shipped Výstrel) → On Weapon Fire **Pri výstrele zbrane** · On Weapon Hit **Pri zásahu zbraňou** · On Projectile Land **Pri dopade projektilu**; Set Class → **Nastaviť triedu**
+- Weapon stats → clip **zásobník**, spare ammo **náhradné náboje**, spread **rozptyl**, pellets **broky**, recoil **spätný ráz**, reach **dostrel**; fire modes **Semi / Auto / Dávka / Pumpa / Záver**; spread kinds **Laser / Kužeľ / Vzor**; projectile **projektil**, split child **potomok**, Part only **Len časť**, fuse **roznetka**; power (bh) **sila**, trigger „When“ **Kedy**
+- Tactics → group **skupina**, stop **zastávka**, post-plant spot **pozícia**, site **plant** („Pri plante A“); Force buy / rush / execute / split / fake / stack kept; template names stay typeable (Rush, Execute, Eco rush, Plant a hold…)
+- Skin Studio → recolor modes **Tónovanie / Odtieň / Farba** (Tinted / Recolored = Tónované / Prefarbené); slots **Prvá osoba / V rukách / Na zemi / Model hráča**; sticker **nálepka**, Mirror **Zrkadliť**; share card (share:*) → **obrázok**
+- Base spot (hint) → **Miesto základne**; Career notifications → **upozornenia**; Quiet hours → **Tiché hodiny**; Color vision → **Farebné videnie**
+- Class Studio powers (nodes, game HUD) → **Spomalenie, Zmrazenie, Horenie, Jed, Označenie (červená žiara), Odhodenie, Liečenie, Rýchlosť, Štít, Bonus k poškodeniu, Neviditeľnosť, Gravitácia, Dvojitý skok, Lezenie po stenách, Jetpack**; power pin Strength → **Intenzita** (sila = power); By → **Pôvodca**
+- custom weapon / weapons menu / class menu → **vlastná zbraň / menu zbraní / menu tried**; ability slot → „Schopnosť 1…16“
+- Studio "On …" event nodes (weapons, classes, jail, race, ZE) → **„Pri …“** titles („Pri výstrele zbrane“, distinct from shipped „Výstrel“; „Pri prebíjaní zbrane“ vs „Prebíjanie“)
+- Practice drills → prefire, retake (retaky), **execy** (executes), lineup (lineupy), jumpthrow kept; Target drills → **Cvičenia s terčmi**; Range and room → **Strelnica a miestnosť**
+- in-game LIVE / LIVE ON %d / gl hf kept; MATCH POINT → **MEČBAL**; Scrapbook path in game → „Career > Klan > Tabuľky skóre“
+- Play > Friends (game hints) → „Hrať > Kamoši-boti“; Manage friends → „Spravovať kamošov“
+- rust (server.json) quotes: Steam "Verify integrity of game files" → **„Overiť integritu herných súborov“**; Windows firewall prompt Allow → **„Povoliť prístup“**; "Play voice" toggle → **„Hovoriť s botmi“** (misc:playVoice.use); "Update server files" → **„Aktualizovať serverové súbory Valve“**; info_compile_parameters fields "Map (BSP)", "Brushes (CSG)", "Normal" stay English (entity form)
+- cheating claim (Career league) → **obvinenie** (as shipped career:moreLeague.claim); fence (gamelimits) → **ohrada** (as shipped servers)
+- Named bots / Hobbies (Bot people) → **Pomenovaní boti / Koníčky** (koníček); kind of person → **druh človeka**; regulars → **štamgasti**
+- Practice Review tab → **Prehľad**; Era demos / Your book (drill source) → **Dobové demá / Rozpis**; sparring side → **sparingový klan**
+- Locker room memories (mem.*) → noun/colon forms, no gendered past: „Tvoje slová: …“, „Od teba: …“, „Tvoj sľub: …“
+- Range (test range) status tags → nouns, not gendered adjectives: **Zmrazenie, Spomalenie na 40 %, Otrava, Označenie, Odhodenie**; units → **j.** („240 j.“)
+- ZP ammo packs / Extra items → **ammo packy / Extra predmety**; Base Builder builders → **stavitelia** (bot builder **staviteľ-bot**); HNS hiders / seekers → **skrývajúci / hľadajúci**; Deathrun runners / trap terrorist → **bežci / terorista s pascami**

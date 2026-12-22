@@ -1,0 +1,143 @@
+{
+  "title": "Kamoši-boti",
+  "row": {
+    "label": "Kamoši-boti",
+    "change": "Zmeniť",
+    "hide": "Skryť",
+    "info": "Boti, ktorí ti sadli, alebo tvoji vlastní (skutoční ľudia sú v „Hrať s kamošmi“). Zaškrtni, kto príde do tejto hry.",
+    "none": "Zatiaľ žiadni kamoši-boti. Pridaj si niekoho po hre alebo si ho vytvor na stránke Ľudia.",
+    "count": "Prídu: {{count}} (najviac {{max}})",
+    "countNote": "Kamoši-boti sa rátajú do počtu botov. Boti: {{bots}} = kamoši: {{friends}} + ostatní: {{rest}}.",
+    "countOver": "Botov v tejto hre: len {{bots}}. Prídu len kamoši z vrchu zoznamu, najviac {{bots}} (najprv tí s voľbou „Vždy brať“).",
+    "max": "Naraz môže prísť 8 kamošov. Ak chceš zobrať ďalšieho, jedného odškrtni.",
+    "invite": "Zobrať: {{name}}",
+    "always": "Vždy brať",
+    "alwaysInfo": "Má prednosť, keď počet botov nestačí na všetkých.",
+    "team": "Tím pre: {{name}}",
+    "teams": {
+      "with": "S tebou",
+      "against": "Proti tebe",
+      "random": "Náhodne"
+    },
+    "manage": "Spravovať kamošov",
+    "saving": "Ukladanie…"
+  },
+  "kinds": {
+    "bot": "Z hry",
+    "made": "Vlastný",
+    "real": "Podľa skutočného hráča"
+  },
+  "last": {
+    "title": "Kto bol v tvojej poslednej hre",
+    "note": "Mapa {{map}}, {{when}}. Pridaj si bota a zostane ti ako kamoš.",
+    "kd": "Fragy: {{kills}}, smrti: {{deaths}}",
+    "add": "Pridať kamoša",
+    "adding": "Pridávanie…",
+    "isFriend": "Kamoš",
+    "full": "Tvoj zoznam je plný (32). Ak chceš pridať ďalšieho kamoša, niekoho odober.",
+    "added": "{{name}} je odteraz medzi tvojimi kamošmi.",
+    "likes": {
+      "high": "Obľubuje ťa",
+      "mid": "Neutrálne",
+      "low": "Nič moc"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} ruší kamarátstvo: priveľa teamkillov.",
+    "insult": "{{name}} ruší kamarátstvo: priveľa urážok.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Kamoši-boti",
+    "loading": "Načítavanie tvojich kamošov-botov…",
+    "title": "Tvoji kamoši-boti",
+    "note": "Kamoši: {{count}} z {{max}}. Kamoši hrajú na svojej úrovni: nie sú o nič lepší než ktokoľvek iný s rovnakými číslami.",
+    "empty": "Zatiaľ žiadni kamoši-boti. Pridaj si botov po hre na stránke Hrať, v hre napíš /friend <meno> alebo si tu niekoho vytvor.",
+    "remove": "Odobrať",
+    "removing": "Odoberanie…",
+    "removeAsk": "Odobrať z kamošov-botov: {{name}}? Zmizne aj vaša spoločná história. Bot sa môže ďalej objavovať ako štamgast.",
+    "removed": "{{name}} už nie je medzi tvojimi kamošmi.",
+    "export": "Exportovať",
+    "import": "Importovať kamoša",
+    "importing": "Importovanie…",
+    "imported": "{{name}} je odteraz medzi tvojimi kamošmi.",
+    "history": "Spoločné hry: {{games}}, naposledy {{when}}",
+    "historyNone": "Zatiaľ žiadna spoločná hra",
+    "make": "Vytvoriť kamoša",
+    "full": "Tvoj zoznam je plný (32 kamošov).",
+    "mic": "Mikrofón:",
+    "mics": {
+      "loves": "rozpráva ostošesť",
+      "sometimes": "občas",
+      "rarely": "zriedka",
+      "never": "nikdy (píše)"
+    },
+    "micAuto": "Automaticky ({{habit}})",
+    "micAutoPlain": "Automaticky",
+    "micInfo": "Koľko tento kamoš v tvojich hrách hovorí do hlasového chatu namiesto písania. Celkovú mieru nastavuje „Mikrofón alebo chat“ na stránke Boti; kamoš, čo miluje mikrofón, hovorí oveľa viac, hanblivý väčšinou píše. „Automaticky“ sa riadi povahou: ukecanosť, vek a koľko je v ňom frajera."
+  },
+  "make": {
+    "title": "Vytvoriť kamoša",
+    "note": "Karta hráča ako v Career: body (spolu {{budget}}) rozdelíš medzi mierenie, reflexy, nervy, tímovosť a granáty. Agresivita je zadarmo.",
+    "name": "Meno",
+    "kind": "Druh",
+    "kindMade": "Vymyslená postava",
+    "kindReal": "Podľa skutočného hráča",
+    "realRule": "Podľa skutočného hráča: chat vychádza len z povahy a nikdy o skutočnom človeku nič netvrdí. Keď ho zdieľaš, zodpovednosť je tvoja.",
+    "arch": "Typ človeka",
+    "archNone": "Podľa mena (náhodne)",
+    "traits": "Rysy",
+    "traitAny": "Akékoľvek",
+    "pos": "Pozícia",
+    "gun": "Zbraň",
+    "left": "Zostáva bodov: {{count}}",
+    "over": "Bodov nad rozpočet: {{count}}",
+    "add": "Pridať kamoša",
+    "adding": "Ukladanie…",
+    "cancel": "Zrušiť",
+    "added": "{{name}} je odteraz medzi tvojimi kamošmi."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Mierenie",
+    "reflexes": "Reflexy",
+    "nerve": "Nervy",
+    "teamwork": "Tímovosť",
+    "utility": "Granáty",
+    "aggression": "Agresivita"
+  },
+  "career": {
+    "recruitTitle": "Kamoši-boti na testoch",
+    "recruitNote": "Na testy môžu prísť aj tvoji kamoši. Poznáš ich, takže ich čísla vidíš.",
+    "recruit": "Zobrať na testy",
+    "recruiting": "Ukladanie…",
+    "recruited": "{{name}} je na testoch.",
+    "there": "V tejto Career",
+    "mark": "Kamoš",
+    "none": "Zatiaľ žiadni kamoši-boti. Vytvor si ich na stránke Ľudia.",
+    "ringerTitle": "Záskok",
+    "ringerNote": "Kamoš-bot zaskočí len na najbližší večer, potom ide domov.",
+    "ringerShort": "Nemáš dosť hráčov do päťky: dieru zaplní záskok.",
+    "friend": "Kamoš",
+    "sitout": "Vynechá",
+    "pickFriend": "Vyber kamoša",
+    "pickSitout": "Vyber, kto vynechá",
+    "bring": "Zobrať záskok",
+    "bringing": "Ukladanie…",
+    "brought": "{{name}} hrá najbližší večer ako záskok.",
+    "playing": "{{name}} je tvoj záskok na najbližší večer.",
+    "satOut": "{{name}} tento večer vynechá.",
+    "sendHome": "Poslať domov",
+    "sending": "Ukladanie…",
+    "notNow": "Záskok sa dá zobrať na najbližší scrim alebo zápas, kým sa nezačne."
+  },
+  "errors": {
+    "unreachable": "Nepodarilo sa spojiť s aplikáciou."
+  }
+}

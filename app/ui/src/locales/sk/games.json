@@ -24,13 +24,13 @@
     "4": "Noví hráči: pomaly reagujú, sprejujú a veľa minú",
     "1": "Typický verejný server: pár ostrých hráčov, väčšina priemerných, niektorí slabí",
     "8": "Každý iný, od nováčika po veľmi dobrého. Štamgast si drží svoju úroveň",
-    "9": "Kamoši na LAN-ke: každá úroveň, veľa doberania a hrajú spolu",
-    "2": "Solídni hráči, ktorí hrajú ako tím",
+    "9": "Kamoši na LAN-ke: každá úroveň, veľa doberania a hrajú spolu, na mapách bez tvojich vlastných Taktík jednoduchšie plány z tej doby",
+    "2": "Solídni hráči, ktorí hrajú ako tím. Na mapách bez tvojich vlastných Taktík hrajú jednoduchšie plány z tej doby",
     "3": "Skúsení: rýchli, presní, krátke dávky",
     "10": "Dobré mierenie, pomalí a metodickí. Veľa kempia a málokedy hovoria",
-    "5": "Veľmi dobrí a sústredení. Medzi súbojmi bunnyhopujú",
+    "5": "Veľmi dobrí a sústredení. Medzi súbojmi bunnyhopujú a na mapách bez tvojich vlastných Taktík hrajú profi plány z tej doby",
     "6": "Hackerský server: všetci cheatujú (wallhacky, aimboty, spinboty, triggerboty), každý po svojom",
-    "7": "Všetko na maxime. Skoro každá guľka pri tebe je headshot"
+    "7": "Všetko na maxime. Skoro každá guľka pri tebe je headshot a na mapách bez tvojich vlastných Taktík hrajú profi plány z tej doby"
   },
   "botsNote": {
     "waiting": "Boti sa pripoja, keď sa pripojí nejaký hráč",
