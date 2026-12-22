@@ -455,3 +455,145 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 | {{what}} in studio.check (The Function…) | bare noun «Функц», «Макро», «Бүтэц», «Өөрийн үйл явдал»; sentence «{{what}} «{{name}}»: …» | |
 | {{label}} needs X | «{{label}}: тоо хэрэгтэй.» | colon instead of a dative ending on the placeholder |
 | Name «quoted» + ending | ending on a helper noun: «Саатал» зангилаа, «Хэмжээ» тохиргоог, «Мап симулятор» хэрэгслээр | |
+
+## 2.0 terms
+
+| English | Mongolian | Note |
+|---|---|---|
+| Career | Career | never inflected: helper noun after it («Career горим», «Career тохиргоо», «энэ Career дотор»); New career «Шинэ Career»; Careers list «Career жагсаалт» |
+| clan / clan tag / clan fund | клан / таг (клан таг) / кланы сан | «{{clan}} клан» before endings |
+| night (Career unit) / match night / rest night / off-night | орой / тоглолтын орой / амралтын орой / дасгалын орой | off-night counts for the clan, never «амралт» |
+| Play it / Watch / Let bots play | Тоглох / Үзэх / Ботуудаар тоглуулах | one exact label for Let bots play everywhere |
+| scrim | скрим | «скримийн», «скримд» |
+| Home / Week / Locker room / Team / League / Web (Career tabs) | Нүүр / Долоо хоног / Хувцас солих өрөө / Баг / Лиг / Вэб | Locker room is a name: «Хувцас солих өрөө» хэсэгт |
+| Locker room memory | Хувцас солих өрөөний дурсамж | one fixed label |
+| memory / moment (what bots remember) / Memory tab | дурсамж / мөч / Дурсамж | «санах ой» is RAM only |
+| Bot friends / ringer / bench | Бот найзууд / орлогч / сэлгээ | |
+| Tryouts / Transfers / roster / roster lock | Сорилго / Шилжүүлэг / бүрэлдэхүүн / бүрэлдэхүүний түгжээ | |
+| Captain / Coach / caller (IGL) | Ахлагч / Дасгалжуулагч / удирдагч (IGL) | |
+| positions Entry, AWPer, Lurker, Support, Anchor | Энтри, AWPer, Люркер, Саппорт, Анкор | |
+| stats Aim, Reflexes, Nerve, Teamwork, Utility, Aggression | Онилгоо, Рефлекс, Хатуужил, Багийн ажил, Гранат, Түрэмгий байдал | |
+| morale / form | сэтгэл санаа / форм | |
+| Tonight's five / the five | Өнөө оройн таван тоглогч / таван тоглогч | the team's five, never a grenade lineup |
+| table / playoffs / semifinal / final | хүснэгт / плей-офф / хагас шигшээ / шигшээ | |
+| rival / Rival skill (Gentle, Normal, Steep) | гол өрсөлдөгч / Өрсөлдөгчдийн чадвар (Зөөлөн, Энгийн, Хатуу) | opponent of a night = «эсрэг клан» |
+| Consequences (Relaxed, Standard, Hardcore) / Pace (Your own pace, Real time) | Үр дагавар (Тайван, Стандарт, Хардкор) / Хэмнэл (Өөрийн хэмнэл, Бодит цаг) | |
+| Living world (Focused, Lively, Full) / Custom world | Амьд ертөнц (Төвлөрсөн, Амьд, Бүрэн) / Өөрийн ертөнц | |
+| Weekend cup / Regional cups / Hall of Fame / Legacy / Trophy cabinet / Scoreboards / Gear / Away | Амралтын өдрийн цом / Бүсийн цомууд / Алдрын танхим / Өв / Цомын шүүгээ / Онооны самбарууд / Тоног төхөөрөмж / Эзгүй | |
+| Make a player | Тоглогч бүтээх | |
+| Grudge / derby | Өшөө / Дерби | Grudge one word for tag, label and HLTV reason |
+| Match simulation | Тоглолтын симуляц | |
+| Practice / Dry run / Practice match | Дасгал / Сургуулилалт / Дасгалын тоглолт | |
+| Plan trail / plan / Tactics / Quick play | Төлөвлөгөөний ул мөр / төлөвлөгөө / Тактик / Хурдан тоглох | |
+| Weapon Studio / Class Studio / Skin Studio / class | Зэвсгийн студи / Классын студи / Скины студи / класс | |
+| Bot voices / voice pack / pack lines / live lines | Ботын дуу хоолой / дуу хоолойн багц / багцын мөрүүд / шууд мөрүүд | |
+| Talk vs type / Mic spammers / Soundboard | Ярих ба бичих / Мик спаммерууд / Дууны самбар | |
+| Men and women | Эрэгтэй ба эмэгтэй | |
+| Bots remember you | Ботууд чамайг санана | |
+| IRC topic lines | «Сэдэв: «…»» (topic is) / «Сэдэв өөрчлөгдлөө: «…»» (topic changed to) | system lines, full spelling |
+| IRC nick change | «* {{old}} одоо {{new}} нэртэй боллоо» | one fixed format |
+| IRC away / quit / part | «{{name}} эзгүй байна» / «* {{name}} гарлаа (Quit: …)» / «* {{name}} сувгаас гарлаа» | |
+| [league] admin lines | formal written Mongolian, full spelling, «[league]» tag kept | |
+| IRC join / now talking in | «{{name}} сувагт орлоо» / «Одоо #{{chan}} сувагт ярьж байна» | system lines, no "* " unless English has it |
+| recoil / knockback / spread / accuracy | ухралт / түлхэлт / тархалт / онолт | as shipped nodes and modeSettings; recoil (kick) and knockback (push) never the same word |
+| clip / spare ammo / pellets / projectile | магазин / нөөц сум / бөөрөнцөг / снаряд | Weapon Studio; «сум» stays bullet |
+| Fire modes Semi, Auto, Burst, Pump, Bolt / Alt fire / fuse | Ганц, Авто, Цуврал, Помп, Замок / Хоёрдогч буудлага / гал хамаарагч | weapons.json |
+| power (weapon behavior) / power-up | чадвар / бонус | «Чадвар нэмэх» |
+| Logic graph / Edit in Game Mode Studio (weapons logic.open) | Логик граф / «Горимын студид засах» | every quote of "Open logic graph" uses «Горимын студид засах» |
+| Skin Studio slots First person, In hands, On the ground, Player model | Нүднээс харах / Гарт / Газар дээр / Тоглогчийн модель | |
+| sticker / Tint, Hue, Color (recolor modes) | стикер / Туяа, Өнгө аяс, Өнгө | three modes kept apart |
+| Send to my server (skins) | «Сервер рүүгээ илгээх» | |
+| Tactics: Playbook / Saved throws / throw / stop / group / spot | Төлөвлөгөөний ном / Хадгалсан шидэлт / шидэлт / зогсоол / бүлэг / байрлал | a grenade lineup = шидэлт |
+| Bots use tactics (GMS_BOT_LS_PLANS) / Shop prices (GMS_LST_SHOP_SCALE) | «Ботууд тактик ашиглана» / «Дэлгүүрийн үнэ» | quoted in app-06 (tactics, rules); game-01 please match |
+| Tools groups Studios, Test & fix, Map extras, Watch, Customize / Bot chat | Студиуд, Турших ба засах, Мапын нэмэлтүүд, Үзэх, Өөрчлөн тохируулах / Ботын чат | tools.json |
+| Base spot | Баазын цэг | toolsCommon:baseSpot, every quote |
+| Export for any server | Дурын серверт экспортлох | |
+| Overlay / Overlay key | Оверлей / Оверлейн товч | |
+| Choose what you want (setup step) / Skip for now | Хүссэнээ сонгох / Одоохондоо алгасах | |
+| weapon event nodes quoted in studio (On Weapon Fire, On Weapon Hit, On Projectile Land) / Set Class | «Зэвсгээр буудахад», «Зэвсэг онох үед», «Сум газардахад» / «Класс тохируулах» | app-06 quotes; kept apart from shipped «Зэвсэг буудлаа»; nodes-01 please match or tell the lead |
+| Create (nav) / Get maps & more (nav) / Downloads & features / Order model / Back to game | app-06 used «Бүтээх» / «Мап ба бусад» / «Татлага ба боломжууд» / «Тушаалын модель» / «Тоглоом руу буцах» | guesses before app-05/app-03 settle them: lead aligns app-06 to theirs |
+| forfeit (Career) | техникийн ялагдал | Hardcore / Real time; never «хожигдол» |
+| Graveyard / memorial / Hall of Fame and graveyard | Оршуулгын газар / дурсгалын хуудас / Алдрын танхим ба оршуулгын газар | app-02 fate, rooms.careers |
+| transfer file (move a career) | шилжүүлгийн файл | «Өөр компьютер руу зөөх…» |
+| vacation (Real time) / Free day | Чөлөө («Чөлөө авах») / Чөлөөт өдөр | kept apart from rest night «амралтын орой» |
+| Crest & tag / crest | Сүлд ба таг / сүлд | menu.crest; path «Клан» › «Сүлд ба таг» |
+| suggest / overrule (calls) / Who calls | санал болгох / үгийг нь давах / Хэн удирдах («Чи удирдана», «{{name}} удирдана») | trade a kill = хариу алах |
+| sparring clan / Practice partner (league editor) | спарринг клан / Дасгалын хамтрагч | |
+| looks / Earned looks | төрх / Олж авсан төрх | money.looks «Төрх: {{item}}» |
+| Scrim reputation / poaching / PUG | Скримийн нэр хүнд / тоглогч булаалт / PUG (chat «паг»), пикап тоглолт | |
+| More (Career menu) / Gear shop / tier (league editor) | Бусад / Тоног төхөөрөмжийн дэлгүүр / түвшин | |
+| Co-op (correction of the row above) | Хамтын тоглолт | as coop.json (app-03) ships it; menu.coop, panels and sentences use «Хамтын тоглолт», not «Хамтран тоглох» |
+| invalid solid / Triangulate (editor) | алдаатай солид / «Гурвалжлах»; command «Алдаатай солидуудыг гурвалжлах» (path «Засах › Алдаатай солидуудыг гурвалжлах») | app-04 editor, vertexActions |
+| Terrain tool / sculpt / cell / heightmap / falloff | «Рельеф» / хэлбэржүүлэх / нүд / өндрийн зураг / сулрал; modes Үүсгэх, Хэлбэржүүлэх, Будах; brushes Өргөх, Буулгах, Тэгшлэх, Зөөллөх, Барзгар, Явахуйц; paint Бийр, Арилгах, Налуугаар | app-04 editor.terrain |
+| Surf ramp tool / bank / end caps / flat top | «Рамп», «Surf рамп» / хазайлт / үзүүрийн таг / хавтгай орой | app-04 editor.rampTool |
+| Sky box / Texture lights / Decal (tool) / path corner / compile profile / switch | Тэнгэрийн хайрцаг / Текстурын гэрэл / «Декал» / замын булан / хөрвүүлэлтийн профайл / switch | app-04 editorParity |
+| Quick bot test / Timings (editor insights) | Ботын хурдан тест / Хугацаа | app-04 insights |
+| Weapon test / Time to kill / Win share / stock weapon | Зэвсгийн тест / Алах хугацаа / Хожлын хувь / анхны зэвсэг | app-04 health |
+| IRC mode line | «* {{name}} горим тохирууллаа: +m» | system line, same pattern for +o |
+| [league] lines addressing a clan | «танай» (your clan's), formal «-на уу» allowed in admin lines only; never «Та/таны» | app-04 lockerroom |
+| ability (Class Studio) / Abilities tab / ability menu | скилл / Скиллүүд / скиллийн цэс | what Mongolian gamers call a key ability; a power inside it stays «чадвар» (Weapon Studio row) |
+| look (player model) / stock player / effective health (Class Studio) | дүр төрх / энгийн тоглогч / бодит амь | classes.json |
+| drill (Practice) / Practice drill / Drills / Build a drill | дрилл / Дасгалын дрилл / Дриллүүд / «Дрилл бүтээх» | app-03 community guess: practice.json owner please match or tell the lead; «дасгал» stays Practice |
+| Match reviews / the coach | Тоглолтын дүгнэлт / дасгалжуулагч | coach.json; «Хурдан тоглох» хэсгээс |
+| Bot chat: line / section / condition / flag / your lines vs Loner-Strike's lines | мөр / хэсэг / нөхцөл / туг / «Чиний мөрүүд» vs «Loner-Strike-ийн мөрүүд» | chatlines.json |
+| Career Home steps Lineup / Scout them | «Таван тоглогч» / «Тагнах» | tabs.scouting stays «Тагнуул» |
+| {{host}}'s career (co-op) | «{{host}} тоглогчийн Career» | no ending on {{host}} |
+| table letters W / L / D / P | Х / Я / Т / Тог | ялалт-ялагдал texts use «хожил», «ялагдал» |
+| Jailbreak rebel / goes rebel | босогч / бослого гаргах (lead 13:40: босогч as in shipped loner_mn.txt) | chatlines sections |
+| Live lines voice model / Bot voice pack | Шууд мөрүүдийн дуу хоолойн модель / Ботын дуу хоолойн багц | downloads.json |
+| Host (nav hub, «Хост» › «Шинэ сервер») | Хост | app-03 guess before app-05 settles nav:hub.host |
+| cheating claim / accuse / Cleared, Not proven, Guilty | читийн гомдол / буруутгах / Цагаатгасан, Нотлогдоогүй, Гэм буруутай | app-01 moreLeague.claim; shipped spells «чит», app-02 menu.claim has «Чийтийн гомдол»: owner please match one spelling |
+| Reputation Shady, Unknown, Respected, Famous | Нэр хүнд: Сэжигтэй, Үл мэдэгдэх, Хүндлэгдсэн, Алдартай | app-01 moreLeague.rep |
+| Rivalry scale Friendly, Rivals, Heated, Bad blood | Найрсаг, Өрсөлдөгчид, Ширүүн, Өс хонзон | app-01 moreLeague.rivals |
+| worn out / tired / fresh | туйлдсан / ядарсан / сэргэг | Career tiredness |
+| quarterfinal / runner-up / wildcard / group (Worlds) | шөвгийн найм / хоёрдугаар байр / уайлд кард / хэсэг | map veto «вето», strike a map «хасах» |
+| divisions Open, Main, Premier, Invite | Open, Main, Premier, Invite (kept English) + «дивизион» | «{{division}} дивизионд» |
+| tryouts IRC "{{name}} has joined the clan" | «{{name}} кланд нэгдлээ» | clan join, not channel join |
+| Host nav hub (correction of the «Хост» row) | Хостинг | app-05 nav:hub.host ships «Хостинг»; paths «Хостинг» › «Шинэ сервер» (validator app-03) |
+| division / clans (word forms) | дивизион (дивизионд, дивизионоос) / кланууд, кланаас, кланы | as app-01/02 write them; never «дивиз», «клангууд» (validator app-03) |
+| IRC quit (correction of the away/quit/part row) | «* {{name}} гарлаа ({{reason}})» | reason in parentheses as English writes it, no added «Quit:» (server reasons like «Ping timeout» never carry it); app-04 v1 |
+| IRC sets away / bare away / topic changed / sets topic / netsplit | «* {{name}} эзгүй байна: …» / «* эзгүй байна: …» / «* Сэдэв өөрчлөгдлөө: «…»» / «* {{name}} сэдвийг өөрчиллөө: «…»» / «* netsplit: сувгийн тал нь гарлаа» | app-05 lockerroom system lines, one format each |
+| IRC /me action line | «* {{name}} ширээгээ гурав тогшиж байна» (third person, present «-ж байна») | app-05 lockerroom |
+| nav labels (app-05 source) Create / Get maps & more / hub Host / hub My library / Jump to / Your game / In a game / Content | «Бүтээх» / «Мап ба бусад» / «Хостинг» / «Миний сан» / «Очих» / «Чиний тоглоом» / «Тоглоомын үеэр» / «Контент» | every quote and path uses these |
+| Overlay pin / unpin / borderless / Start the game borderless | бэхлэх / бэхэлгээг авах / хүрээгүй / «Тоглоомыг хүрээгүй эхлүүлэх» | app-05 nav.overlay |
+| Looks (button) / Mic spam choices By personality, Never, Music, Sound clips | «Төрх» / «Зан чанараар», «Хэзээ ч үгүй», «Хөгжим», «Дууны клип» | looks.json, people named.micspam |
+| Named bot numbers Aim, Reflexes, Aggression, Teamwork / levels Newbie, Average, Good, Pro | Онилгоо, Рефлекс, Түрэмгий байдал, Багийн ажил / Нуб, Дундаж, Сайн, Про | people.json named |
+| Practice drills Grenades, Prefire, Retakes, Aim & DM warmup, Executes, Review / Lineup library / Dry run / Era demos / Book / jump throw / sparring side | Гранат, Префайр, Ритейк, «Онилгоо ба DM халаалт», Экзекьют, Дүгнэлт / «Шидэлтийн сан» / «Сургуулилалт» / «Тэр үеийн демо» / «Төлөвлөгөөний ном» / үсэрч шидэх / спарринг тал | practice.json (app-05); drill = дрилл, lineup = шидэлт |
+| Test range (Weapon/Class Studio) / stock player / projectile / Alt fire | Туршилтын талбай / энгийн тоглогч / снаряд / «Хоёрдогч буудлага» | range.json; recoil «ухралт», knockback «түлхэлт» |
+| rules option labels quoted in rules notes (app-05 guess, game-01 GMS_*_V please match): bot_ls_plans Never/Sometimes/Always; gm_micspam_bots Rare/Some/Lots; gm_micspam_rate Now and then/Often/Constantly; bb_unlocks Classic/Faster/Everything open; sh_savexp Saved/This map only; hns_removedoors Removed/Kept; ls_ammo_scarce Scarce; deathrun_lifesystem Kills and T wins; gm_botvoice_talk Like a pub; zp_knockback name | «Хэзээ ч үгүй»/«Заримдаа»/«Үргэлж»; «Ховор»/«Зарим»/«Олон»; «Хааяа»/«Байнга»/«Тасралтгүй»; «Сонгодог»/«Хурдан»/«Бүгд нээлттэй»; «Хадгалагдана»/«Зөвхөн энэ мап»; «Хасагдсан»/«Үлдээсэн»; «Хомс»; «Алалт ба T-ийн хожил»; «Паблик шиг»; «Түлхэлт» | app-05 rules.notes |
+| mode words: ammo pack (ZP) / Extra items (table) / hero / ultimate / hider, seeker / runner, trap terrorist / builder | сумны багц / Нэмэлт зүйлс / баатар / ультимат / нуугдагч, хайгч / гүйгч, хавхны террорист / барилгачин | ZP menu item itself stays «Buy Extra Items» |
+| Host (nav hub, correction of the «Хост» row) | Хостинг | app-05 nav:hub.host; every path quotes «Хостинг» › «Шинэ сервер» (app-03 v2 fixed) |
+| IRC quit (correction of the IRC away / quit / part row) | «* {{name}} гарлаа (…)» | the reason in brackets as English gives it, no added «Quit:» (Ping timeout is a server reason); app-04 v2 |
+| On Projectile Land (correction of the weapon event row) | «Снаряд газардахад» | projectile = снаряд as shipped proj nodes («Снаряд онолоо»); not «Сум газардахад». nodes-01 please match (validator 2 app-06) |
+| weapon event nodes (correction of the guess row above, validator app-06) | On Weapon Fire «Зэвсгээр буудахад», On Weapon Hit «Зэвсгээр онохад», On Projectile Land «Снаряд газардахад», Touch «Снаряд хүрэхэд», Bounce «Снаряд ойход» | projectile = снаряд, one -хад pattern; kept apart from shipped «Зэвсэг буудлаа»; nodes-01 please match |
+| fuse (Weapon Studio, correction of «гал хамаарагч») | тэслэгч | «Тэслэгчтэй бол…» (validator app-06) |
+| the one hit (victim) | оногдсон хүн / оногдсон тоглогч | «онсон» is the shooter who hit (validator app-06) |
+| nav guesses in app-06 (row above) | confirmed: Create «Бүтээх», Get maps & more «Мап ба бусад», Host «Хостинг», Back to game «Тоглоом руу буцах», Downloads & features «Татлага ба боломжууд», Order model «Тушаалын модель» | equal app-05 / app-03 (validator app-06) |
+| units / seconds in Test range, Practice, named bots (validator app-05 v1) | юнит / сек; «{{n}} секундын дараа», «{{n}} секундэд» | as weapons/classes ship; never «нэгж» or a bare «с»; UI flash = «флаш» (orders/mn.ini phrases keep «флэш» because the parser maps them) |
+| Jailbreak bot-chat orders (simon says, red light green light) | kept English in chat lines (phrases players type; orders/mn.ini doesn't map them); cells «камер», the ring «цагираг», line up «жагс» | botchat-01 |
+| unfriend / add back (bot friends chat) | найзаас хасах / буцааж нэмэх | botchat-01 friends |
+| carry (chat) / trade (chat) | кэрри хийх / трейд хийх (as the shipped botchat/mn voice types it; «хариу алах» only in UI text) | botchat-01 (validator 2) |
+| default league names Division 1 / Tier {{n}} / My League | «Дивизион 1» / «Түвшин {{n}}» / «Миний лиг» | rust career.league |
+| fence (gamelimits, Linux sandbox) | хашаа («тоглоомын хашаа») | rust gamelimits, remote |
+| live lines program / AI Conversation runtime | «Шууд мөрүүдийн програм» / «AI ярианы ажилладаг програм (llama.cpp)» | rust botvoice, smartchat |
+| Creature checks: flier / volley / melee / hover range | нисэгч / цуврал буудлага / ойрын зайн довтолгоо / дүүжлэгдэх зай; creature Projectile toggle «Харвах сум» (creatures:fly.projectile) | rust creatures.check |
+| hitbox / model sequence | хитбокс / sequence (kept) | rust tools.classes, tools.weapons.file |
+| portal file (.prt) / opacity | портал файл / тунгалаг бус байдал; path «Харагдац» › «Арын зургууд» | rust tools.editor.extras |
+| info_compile_parameters field names Map (BSP), Brushes (CSG), Normal | kept English in «» (FGD names, like Collision/Custom/Box) | rust tools.compileProfiles |
+| Windows / Steam labels quoted (firewall «Allow», hl.exe Properties (Compatibility) «Run this program as an administrator», Steam «Verify integrity of game files») | kept English | Steam has no Mongolian UI; Windows mn LIP uncommon (not verified) |
+| game-01 GMS value lists (rules notes please match) A | gm_women: Бүгд эрэгтэй / Ихэнх нь эрэгтэй / Зарим нь эмэгтэй / Тал тал / Бүгд эмэгтэй; gm_botvoice_talk: Үргэлж бичнэ / Ихэвчлэн бичнэ / Хааяа ярина / Паблик шиг / Ихэвчлэн ярина / Үргэлж ярина; bot_ls_drive: Хэзээ ч үгүй / Заримдаа / Боломж гарвал; mp_forcecamera: Хэнийг ч / Өөрийн баг / Өөрийн баг, нүднээс харах | seconds «5 сек», Off/On «Унтраалттай/Асаалттай», Yes/No «Тийм/Үгүй», None «Байхгүй», No limit «Хязгааргүй», Auto «Автомат» (game-01) |
+| game-01 GMS value lists B | hns_footsteps: Хэн ч үгүй / Нуугдагчид / Хайгчид / Бүгд; hns_noboosting «Буст (толгой дээр зогсох)»: Зөвшөөрнө / Багийнхан дээр үгүй / Хэн дээр ч үгүй; hns_teamchange «Тал солих»: Хайгчид хожвол / N раунд тутамд; hns_lights: Энгийн / Бүдэг / Харанхуй; kz_checkpoints: Зөвшөөрнө / Унтраалттай (зөвхөн про гүйлт); br_dropin: Тэнгэрээс буух / Газар дээр; br_bleed: Унагаалтгүй / N сек; lst_/br_wait_human: Хүн хүлээх / Ботууд ямар ч байсан тоглоно; lst_fliers: Унтраалттай / Долгионы хүснэгтээр / Эрт | game-01 |
+| game-01 GMS value lists C | ZE: «(сонгодог ZE)», «250 (хутганых)», «Зомбинуудынхаас хоёр дахин», crouch knockback «Сууж байхад түлхэлт» Бүтэн / 0.5x / 0.25x; zp_remove_doors: Үлдээх / Эргэдэг хаалгууд / Бүгд; zp_human_unlimited_ammo: Унтраалттай / Нөөц сум / Цэнэглэхгүй; frost grenade «Хөлдөөх гранат»; lst_*_carry «1 (тоглоомынх)» | game-01 |
+| mode groups in the game menu (GM_GROUP_*) | as common:modeGroups: Сонгодог, Deathmatch, Нэг зэвсгээр, Зомби, Амьд үлдэх, Хөдөлгөөн, Үдэшлэг, RPG, Бусад горимууд | game-01 |
+| Loner-Strike in-game menu (GM_LS_*) | as career:overlay2.menuLines: «Тоглоомын горим», «Мап солих», «Ботууд: нэмэх, кик», «Ботын хүндрэл», «Ботын хэв маяг», «Тушаал», «Санал хураалт», «Таймаут», «(түгжээтэй)»; orders as overlay2.panel.orders | game-01 |
+| custom weapon (in game, Studio nodes) / ability slot N / bot say node | өөрийн зэвсэг (as studio:inspector.weapons, plugins:weaponTemplate) / «N-р скилл» / «Ботоор чатад бичүүлэх» | game-01, nodes-01 |
+| new node titles nodes-01 (class, power, jail, race, ZE, hints) | cls: «Класс сонгогдоход», «Скилл ашигласны дараа», «Класс тохируулах», «Тоглогчийн класс», «Энэ класс мөн үү?», «Скилл хэрэглэх», «Скиллийн кулдаун дуусгах», «Классын цэс нээх»; power: «Чадвар өгөх», «Чадвар арилгах», «Чадвартай юу?» (power names as weapons:bh); wpn rest: «Хоёрдогч буудлага хийхэд», «Зэвсэг цэнэглэхэд», «Зэвсэг гартаа авахад», «Зэвсгээр алахад», «Зүйл хэрэглэхэд», «Өөрийн зэвсэг худалдан авахад», «Гарт буй өөрийн зэвсэг», «Өөрийн зэвсгийг булааж авах», «Зэвсгийн цэс нээх» | jail/race/ze are past statements («Дарга томилогдлоо», «Уралдааны чекпойнт давлаа» apart from shipped «Чекпойнтод хүрлээ», «Хүн мапын товч дарлаа» apart from «Тоглогч товч дарлаа», «ZE раунд дууслаа»); hint nodes «Хамгийн ойрын тэмдэг» / «Санамсаргүй тэмдэг» / «Бүх тэмдэг» |
+| Jailbreak rebel in nodes / Jailbreak orders a player types (JB_SAY_ORDERS) | бослогочин (2.0 row; shipped game JB keeps «босогч») / «намайг дага», «жагс» (mn.ini maps them); open the cells, freeze, Simon says stay English «(англиар)»; warden's go «яв» | game-01, nodes-01 |
+| Practice in game: lineup / jump throw / Range / units / trail | шидэлт (a throw, never «таван тоглогч») / үсэрч шидэх / «Буудлагын талбай» / «юнит», «юнит/сек» / ул мөр («Шалан дээрх ул мөрийг дага») | game-01 PRAC_* |
+| Scrapbook path in game (CF_SCRAPBOOK_WHERE) / Play > Friends | «Career > Клан > Онооны самбарууд» / «Тоглох > Бот найзууд», «Тоглох > Найзуудаа удирдах» | game text uses ">" (no arrow characters) |
+| hover range (correction of the Creature checks row) | эргэлдэх зай | UI label creatures:fly.hoverRange «Эргэлдэх зай»; rust creatures.check uses it too, not «дүүжлэгдэх зай» (validator 1 rust-01) |
+| hover range (creature checks, correction of the Creature checks row) | «Эргэлдэх зай» | as app-03 creatures:fly.hoverRange ships it; ranged = «холын» (creatures:ranged); validator 2 rust |
+| Jailbreak rebel in nodes / JB_SAY_ORDERS (correction of the row above, validator 1 game-01/nodes-01) | nodes «Босогч гарлаа», «Босогч мөн үү?», pin «Босогч» (lead 13:40, as shipped loner_mn.txt); typed orders: only «намайг дага», «яв» are mapped by orders/mn.ini; line up, open the cells, freeze, Simon says stay English | mn.ini has no «жагс»; JB_ORDER_LINEUP display label «Жагс» is fine (not typed) |
+| Jailbreak rebel in nodes (correction of the «бослогочин» rows, validator 2 nodes-01) | босогч: jail~on_rebel «Босогч боллоо» (not «гарлаа», which reads like shipped «Тоглогч гарлаа»), jail~is_rebel «Босогч уу?» | as shipped loner_mn.txt JB_WM_MARK |
+| ZE On Human Pressed Button (correction of the nodes-01 row) | «ZE: хүн товч дарлаа» | «Хүн мапын товч дарлаа» was one word from shipped event~player_used «Тоглогч мапын товч дарлаа» (validator 2 nodes-01) |
+- (lead 14:00) Jailbreak line up = «эгнэ» (orders/mn.ini maps эгнэ, not жагс). Career Save order = «Буугаа авч үлд» (keep your gun), not «Мөнгөө хэмнэ».

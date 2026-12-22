@@ -116,6 +116,8 @@
   "moved": "Шилжүүллээ",
   "nameOn": "{{name}} асаалттай",
   "nameOff": "{{name}} унтраалттай",
+  "turningOn": "Асааж байна: {{name}}…",
+  "turningOff": "Унтрааж байна: {{name}}…",
   "byAuthor": "зохиогч: {{author}}",
   "nextMapNote": "Дууны өөрчлөлт дараагийн мапаас эхэлнэ.",
   "turning": {

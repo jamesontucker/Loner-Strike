@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Хуулж байна: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "Энэ ээлжийн {{count}} мап энэ серверт алга.",
+    "notOnServer_other": "Энэ ээлжийн {{count}} мап энэ серверт алга.",
+    "yourGameHas": "Тоглоомд чинь байгаа: {{maps}}.",
+    "copyThem": "Хуулах",
+    "notInYourGame_one": "Тоглоомд чинь ч алга:",
+    "notInYourGame_other": "Тоглоомд чинь ч алга:",
+    "gameBananaPage": "GameBanana хуудас",
+    "getMaps": "Мап авах",
+    "getMapsNote": "энэ серверт зориулж хайж олно.",
+    "added": "Энэ ээлжид тоглоомоос чинь нэмсэн:",
+    "remove": "Хасах",
+    "removing": "Хасаж байна…",
+    "removed": "Хаслаа: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} горим тоглогдож байна, түүний {{count}} мап энэ серверт алга.",
+    "notOnServer_other": "{{mode}} горим тоглогдож байна, түүний {{count}} мап энэ серверт алга.",
+    "notOnServerBefore_one": "{{mode}} горимын {{count}} мап энэ серверт алга.",
+    "notOnServerBefore_other": "{{mode}} горимын {{count}} мап энэ серверт алга.",
+    "copiedWhenSwitching": "Шилжих үед тэд сервер рүү хуулагдана.",
+    "copyAfter": "Шилжсэний дараа «Горимууд» хуудаснаас хуул.",
+    "rotation": "Ээлж нь «Ээлж ба нэмэлт» хэсэгт байна ›"
   }
 }
