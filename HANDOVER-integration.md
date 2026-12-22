@@ -524,6 +524,10 @@ Track B pw24: deck 12/12, walk 75/75, site 26/26.
 ## FINAL PIN cargo (gn13, 19:07): 2607 passed / 1 FAILED / 130 ign; MCPCOV 0, MCPQ 0, NIGHT 0. The failure: aispecs::the_ui_fixtures_are_what_the_app_answers -
 the pack 2e pin moved PACK.bytes, UI fixtures tests/fixtures/specs/{pc,laptop}.json still had 2d's 104,183,895 (the test's own diff = that one number).
 Fixed on feat14 102704720 (lands before install; targeted gate: cargo aispecs + extras.spec in both engines).
+## r65b PLAN (coordinator OK): one small pin on top of install-r65 = Esc fix (linuxesc-120) + appfix3-120 + fixture fix 102704720, each with its targeted
+gates (overlay specs both engines + Linux F9/Esc 20/20 + cargo overlay; Studio specs both engines + gen/w1_checks cargo + st_hot_potato/st_health_pack/
+st_weapon_pick compile-and-run; i18n + tsc; cargo aispecs + extras.spec both engines), then ONE installer rebuild (rel24n on r65b). winfix's bench pass runs on
+the r65b installer (what the owner installs); if r65b lags and the bench frees up, winfix starts on r65 and reruns only what r65b touches.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
