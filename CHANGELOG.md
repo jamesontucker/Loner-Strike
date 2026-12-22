@@ -6,7 +6,7 @@ What changed in each version. The downloads are on the [Releases](https://github
 
 Career, bots you can talk to out loud, a smarter bot brain, Practice, five studios, eight new modes and 45 languages. How-tos for all of it: lonerstrike.com/docs
 - Career: run a clan through the 2000s scene, with leagues, cups, the World Cyber Gathering and a Locker room. Play your nights, call them or coach them, alone or with friends
-- Talk to your bots: say orders on your mic in Play, let them write their own replies with AI Conversation, and hear them in 446 voices of their own
+- Talk to your bots: say orders on your mic in Play, let them write their own replies with AI Conversation, and hear them in voices of their own, from kids to grandpas
 - A smarter bot brain: snipers wait for the shot, bots learn where the enemy AWP is, callers read the round, and teams run era playbooks on 18 classic maps
 - Practice: grenade lineups, prefires, retakes, aim and executes, and Match reviews from a coach
 - The overlay: press F9 in the game for modes, maps, bots and orders
@@ -67,8 +67,8 @@ The full list:
 - In small talk, bots remember what you told them a while ago in the same conversation.
 
 ### Bot voices
-- Bots say some of their chat on the voice chat, each in a voice of its own: 446 invented voices in the voice pack, with native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. The pack (104 MB) comes by itself the first time you host.
-- Every voice is invented from a written description, never copied from a real person. Each bot keeps its voice, picked by its name, man or woman, age and where it's from.
+- Bots say some of their chat on the voice chat, each in a voice of its own: hundreds of invented voices of every age, kids, teens, adults and the odd grandpa or grandma gamer, with native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. The pack comes by itself the first time you host.
+- Every voice is invented from a written description, never copied from a real person. Each bot keeps its voice, picked by its name, man or woman, the age it says in chat, and where it's from.
 - Live lines: with a graphics card, the rest of a bot's lines are made on your computer while you play, in its own voice (Qwen3-TTS 1.7B, a 2.3 GB download). The app tests the speed first and keeps them off where they'd be too slow.
 - Talk vs type: how much bots say instead of typing (60% is like a 1.6 pub), and Men and women.
 - Mic spammers (off unless you turn them on): now and then a bot plays music or spams a sound clip on the voice chat, like HLDJ and HLSS users on old pubs. They stop when told ("stop the music", a votekick), other bots react, and the scoreboard mute works on them. Bots > Mic spammers: how many bots and how often they play, music or sounds, and the soundboard: add your own MP3, WAV, Ogg or FLAC files or a whole sound pack (zip, rar, 7z or a folder), or the Sounds page's packs in one click. Bot people: set a named bot to Never, Music or Sound clips.

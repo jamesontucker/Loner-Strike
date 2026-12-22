@@ -369,7 +369,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <ul>
     <li><a href="#voice-play">Say it out loud</a> in your own game (Windows and Mac) or on a <a href="#voice">server</a>: orders with a time on them, teamwork, and games like hide and seek, races and knife fights (<a href="#talking-to-bots">what you can say</a>).</li>
     <li><a href="#ai-conversation">AI Conversation</a>: bots write their own replies, on your computer. Light (English) or Full (eight languages).</li>
-    <li><a href="#bot-voices">Bot voices</a>: 446 invented voices, native casts in nine languages, and live lines so a bot can say anything.</li>
+    <li><a href="#bot-voices">Bot voices</a>: invented voices of every age, from kids to grandpas, native casts in nine languages, and live lines so a bot can say anything.</li>
     <li><a href="#bot-memory">Bot friends</a>, and a page of what bots remember about you.</li>
   </ul>
   <h2 id="new-20-brain">A smarter bot brain</h2>
@@ -951,13 +951,12 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="bot-voices-on">Turn them on</h2>
   <ol>
     <li>Open the <b>Bots</b> page's <b>AI &amp; voice</b> tab and turn on <b>Bots talk on the mic</b> under <b>Bot voices</b>.</li>
-    <li>The voice pack (104 MB) comes by itself the first time you host a game. Until then bots type their chat.</li>
+    <li>The voice pack (about 0.3 MB a voice) comes by itself the first time you host a game. Until then bots type their chat.</li>
   </ol>
   <h2 id="bot-voices-how" data-short="How it sounds">How it sounds</h2>
   <ul>
-    <li><b>The voice pack</b>: 446 voices, including native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. A bot that chats in one of those languages gets a voice from its cast.</li>
+    <li><b>The voice pack</b>: hundreds of voices, including native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. A bot that chats in one of those languages gets a voice from its cast.</li>
     <li><b>One voice for good</b>: each bot keeps its voice, picked by its name, whether it's a man or a woman, its age and where it's from. No two bots on a server share one. <b>Men and women</b> sets how many of the bots are women; it never swaps who is who.</li>
-    <!-- KIDS AND VERY OLD: these voices are in voice pack 2e (branch voices-age-120). Keep this line only once 2e is merged and pinned. -->
     <li><b>Every age</b>: kids, teens, adults and the odd grandpa or grandma gamer, each with a voice to match the age they mention in chat.</li>
     <li><b>Talk vs type</b>: how much of their chat bots say instead of typing. 60% is like a 1.6 pub, and each bot has its own mic habit.</li>
     <li>Every voice is invented, made from a written description and never copied from a real person.</li>
@@ -3237,7 +3236,7 @@ lsctl logs        the last 100 console lines</code></pre>
       <tr><td>Order understanding, big</td><td>AVX2, 4 threads, 8 GB <span class="est">estimate</span></td><td>A graphics card with 2 GB free, or an Apple chip with 16 GB</td><td>Only picked where it answers in about a second; otherwise the small one</td><td>1.3 GB</td></tr>
       <tr><td><a href="#ai-conversation">AI Conversation</a>, Light</td><td>4 threads, 8 GB (it uses about 1.2 to 1.6 GB)</td><td>8 threads, or a graphics card with about 1 GB to spare (0.2 s a reply)</td><td>A reply that isn't ready in time is a written line</td><td>0.55 GB</td></tr>
       <tr><td>AI Conversation, Full</td><td>6 cores / 12 threads, 16 GB (it uses about 2.7 GB) <span class="est">estimate</span></td><td>A graphics card with about 2 GB to spare (0.25 s a reply), or 8 cores / 16 threads and 16 GB</td><td>Slower replies and more written lines: pick Light</td><td>1.3 GB</td></tr>
-      <tr><td><a href="#bot-voices">Bot voices</a> (voice pack)</td><td>Any computer</td><td>Any computer</td><td>Nothing to run</td><td>104 MB</td></tr>
+      <tr><td><a href="#bot-voices">Bot voices</a> (voice pack)</td><td>Any computer</td><td>Any computer</td><td>Nothing to run</td><td>About 0.3 MB a voice</td></tr>
       <tr><td><a href="#bot-voices">Live voice lines</a></td><td>A graphics card with 4 GB (Vulkan), or an Apple chip with 16 GB <span class="est">estimate</span></td><td>A graphics card with 6 GB or more, or an Apple chip with 16 GB or more</td><td>About 5 s a line on a processor, too slow to use: voice pack lines and typed chat instead. It turns itself off if a line takes over 3 s</td><td>2.3 GB</td></tr>
       <tr><td><a href="#voice">Talk to the bots</a>, Base</td><td>AVX2, 4 threads <span class="est">estimate</span></td><td>8 threads, or any graphics card (Vulkan)</td><td>Slower to show what you said. Without AVX2: type instead</td><td>0.15 GB</td></tr>
       <tr><td>Talk to the bots, Small</td><td>16 threads with AVX2, or a graphics card (Vulkan, about 0.5 GB)</td><td>A graphics card (0.1 s a line), or 24 threads</td><td>Below 16 threads on the processor, about 2 s a line: pick Base</td><td>0.2 GB</td></tr>
