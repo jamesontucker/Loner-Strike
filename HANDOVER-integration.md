@@ -675,6 +675,13 @@ whole files 10x with logging + the play set with traces running.
 - t3old, the proof the new tests catch the crash: with 7fa44fa5a's Downloads.tsx and Setup.tsx put back in wt-r65b, the two new tests (winbench-r62:191, failed and empty answers) failed 4/4 in Chromium and 2/2 in WebKit. The tree is restored to d65b09572, and both files' blobs match git.
 - Other r24 shards: full2of3 1232 passed / 2 failed (r62-7, studio-3d:81 large) / 42 skipped; wkall2of2 814 passed / 1 failed (studio-3d:147 weapons) / 48 skipped.
 
+## r65b triage round 2 + Coach-spectator finding (2026-12-21 ~23:00)
+- Merged r65b-wk 218e676bf as 327d33863: career-feel:74/:155 and career-notify:242 (WebKit) wait for networkidle before the reload or goto; studio-3d:81 reads a drag's angle once the glide stops. Each passed 20/20 under load (studio-3d:81 10/10 large).
+- Not reproduced, verdicts accepted, no change: studio-3d:147 webkit (10/10; the trace shows WebKit stopped painting after the third context loss on a loaded PC), nav-hubs:150 (~65 passes), career-r5:96 (31 passes).
+- To do for the r65b gates: add --trace retain-on-failure to the WebKit config runs.
+- Triage is chasing play-hub:57 (WebKit: a Library click during the full-page Loading after a reload was lost, and the page came back on Bot chat; a possible real app bug, the same pattern as nav-hubs:150) and career.spec:195 (one red).
+- winfix r65 Career: night 1 played to its result page; Watch night F9, Suggest and Overrule from Spectator are green. Finding: a spectating Coach never sees the caller's answer in chat. gm_tactics caller_says has a spectator branch (c84eda4b2), so the call probably never reaches it for a Watch host (watch_side, the id, or career_caller). Sent to careerroles on careerfix-120 for r65b with a Watch-night real proof. winfix reruns it on the r65b installer.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
