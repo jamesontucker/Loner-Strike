@@ -692,6 +692,12 @@ whole files 10x with logging + the play set with traces running.
   Fixtures: 20 passed. editor-coverage-commands:36 is new: a 90 s timeout on the File > New map click, stuck at "stable", the same signature as studio-3d:147. Sent to triage.
 - Triage is chasing play-hub:57 (WebKit: a Library click during the full-page Loading after a reload was lost, and the page came back on Bot chat; a possible real app bug, the same pattern as nav-hubs:150) and career.spec:195 (one red).
 - winfix r65 Career: night 1 played to its result page; Watch night F9, Suggest and Overrule from Spectator are green. Finding: a spectating Coach never sees the caller's answer in chat. gm_tactics caller_says has a spectator branch (c84eda4b2), so the call probably never reaches it for a Watch host (watch_side, the id, or career_caller). Sent to careerroles on careerfix-120 for r65b with a Watch-night real proof. winfix reruns it on the r65b installer.
+- The Coach-spectator follow-up:
+  - careerroles' real Watch night on a dedicated server passed every way of calling (overlay Suggest and Overrule, typed, voice): the Coach saw "(Mara) ok <plan>", the calls were counted, and both overrules ran. So the gap is the listen server only (host in slot 1).
+  - The bench evidence was mostly lost to Remove everything. Only qconsole survived, now at S:\ls-agents\careerfix\winfix\qconsole-r65-bench.log; the Watch night starts at line ~27,703 and has no Mara lines after the Suggest or Overrules.
+  - On r65b, before uninstalling, winfix captures the AMXX and game logs, career_match.ini, amx_plugins and gm_tactics_resolve.
+- winfix r65 Remove everything is GREEN: the Verify note names 7 CZ files; the game has 0 missing files and 1 extra (voice_ban.dt, the client's own); nothing is listed as "may be yours"; the benchtest server is deleted.
+- Track B finished: FULLSUITE done 22:38, GENREF 0, R24BEND 22:38:43. Track A: PL11 0.
 
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
