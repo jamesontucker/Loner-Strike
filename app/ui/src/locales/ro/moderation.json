@@ -11,7 +11,7 @@
     "ban": "Ban",
     "isBanned": "{{player}} a primit ban",
     "banning": "Se dă ban lui {{player}}…",
-    "aTimedBanAlsoEnds": "Un ban temporar se termină și dacă serverul repornește.",
+    "timedBanKept": "Rămâne valabil și după reporniri și actualizări: Loner-Strike îl pune la loc cât e deschis.",
     "banWeek": "Îi dai ban lui {{player}} pentru o săptămână? Primește kick dacă joacă. {{note}}",
     "banGood": "Îi dai ban permanent lui {{player}}? Primește kick dacă joacă. {{note}}"
   },

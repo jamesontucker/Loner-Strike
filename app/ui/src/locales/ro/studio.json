@@ -408,7 +408,64 @@
     },
     "on": "Activat",
     "playersTo": "la",
-    "detailsKind": "Detalii · {{kind}}"
+    "detailsKind": "Detalii · {{kind}}",
+    "weapons": {
+      "title": "Arme custom",
+      "help": "Ce oferă modul ăsta din Studioul de arme: de cumpărat (cu /weapons: meniul de cumpărare al jocului nu poate afișa arme noi), primite la fiecare spawn sau dezactivate; un preț sau o parte lăsate goale păstrează valorile armei.",
+      "how": "Cum oferă modul arma {{name}}",
+      "buy": "De cumpărat",
+      "spawn": "La fiecare spawn",
+      "off": "Dezactivat",
+      "ownPrice": "prețul ei",
+      "price": "Prețul pentru {{name}}",
+      "side": "Cine poate avea {{name}}",
+      "ownSide": "Partea ei",
+      "both": "Ambele",
+      "t": "Teroriști",
+      "ct": "Antiteroriști",
+      "add": "Adaugă o armă…",
+      "makeFirst": "Fă întâi arme în Studioul de arme.",
+      "noneOn": "Nicio armă custom în modul ăsta. Adaugă unele făcute în Studioul de arme."
+    },
+    "classes": {
+      "title": "Clase",
+      "none": "Adaugă clase făcute în Studioul de clase, ca modul să le ofere. Fără niciuna aici, modul nu are clase.",
+      "pick": "Cum primesc jucătorii o clasă",
+      "when": "Când",
+      "change": "O alegere nouă se aplică",
+      "pickWord": {
+        "menu": "Din meniu",
+        "team": "După echipă",
+        "random": "La întâmplare",
+        "forced": "O setează modul"
+      },
+      "pickNote": {
+        "menu": "Fiecare jucător alege dintr-un meniu (/class îl redeschide).",
+        "team": "Fiecare jucător primește prima clasă din listă pentru echipa lui.",
+        "random": "Fiecare jucător primește una dintre astea la întâmplare.",
+        "forced": "Nu alege nimeni: nodurile „Setează clasa” ale modului le împart."
+      },
+      "whenWord": {
+        "spawn": "La fiecare spawn",
+        "round": "O dată pe rundă"
+      },
+      "changeWord": {
+        "next": "La următorul spawn",
+        "now": "Imediat"
+      },
+      "whoMay": "Cine poate alege {{name}}",
+      "whoGets": "Cine primește {{name}}",
+      "missing": "(nu e în jocul ăsta)",
+      "add": "Adaugă o clasă…",
+      "makeFirst": "Fă întâi clase în Studioul de clase."
+    },
+    "detailsWeapon": "Detalii · Armă",
+    "thisWeapon": "Logica armei",
+    "weaponLogicTitle": "Logica armei",
+    "weaponLogicNote": "Logica armei {{weapon}} (Studio de arme). Nu e un mod: compilată, se încarcă în toate modurile și reacționează doar la evenimentele armei {{weapon}}, așa că pornește doar din evenimente de armă („Arma trage”, „Arma lovește”, „Proiectilul aterizează”...). Merge cu arma când o partajezi sau o trimiți pe un server.",
+    "category": "Categorie",
+    "categoryNone": "Niciuna (apare la Alte moduri)",
+    "categoryNote": "Unde apare modul în listele de moduri și în Meniul de moduri. Se salvează cu modul, așa că merge cu el când e partajat."
   },
   "modelPointPicker": {
     "bone": "Os",
@@ -716,7 +773,10 @@
       "starterLibrary": "Biblioteca de start",
       "myLibrary": "Biblioteca mea",
       "values": "Valori",
-      "actions": "Acțiuni"
+      "actions": "Acțiuni",
+      "jailbreak": "Jailbreak",
+      "racing": "Curse",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Câmpurile unui {{name}}.",
     "favorites": "Favorite"
@@ -953,7 +1013,14 @@
     "runTheRealCompiler": "Rulează compilatorul real pe modul ăsta, fără să-l instalezi sau să pornești jocul ({{mod}}B sau F7)",
     "graphHasChanges": "Graful ăsta are modificări nesalvate. Începi totuși unul nou?",
     "thisGraphHasChangesThatArent": "Graful ăsta are modificări nesalvate. Deschizi totuși exemplul?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logica armei: „Compilează” o instalează; încearcă arma în joc",
+    "myWeaponLogic": "Logica armei",
+    "backToWeapon": "Înapoi la Studioul de arme",
+    "logicFor": "Logica pentru {{name}}",
+    "publishWeaponLogic": "Logica unei arme se publică împreună cu arma: folosește „Publică…” în Studioul de arme.",
+    "publishFixFirst": "Repară întâi problemele: „Publică” verifică modul, apoi îl partajează.",
+    "sendNo": "Studioul de moduri nu trimite încă moduri pe servere. „Instalează” îl pune în jocul tău."
   },
   "tabBar": {
     "graphs": "Grafuri",
@@ -1212,7 +1279,11 @@
     "countAll_one": "{{count}} mod",
     "countAll_few": "{{count}} moduri",
     "countAll_other": "{{count}} de moduri",
-    "countShown": "{{shown}} din {{count}}"
+    "countShown": "{{shown}} din {{count}}",
+    "weaponLogic": "Logica armelor",
+    "weaponLogicNote": "Astea țin de armele făcute în Studioul de arme. Nu sunt moduri de joc: fiecare rulează oricând e folosită arma ei.",
+    "forWeapon": "Arma: {{name}}",
+    "openWeapon": "Deschide în Studioul de arme"
   },
   "count": {
     "warnings_one": "{{count}} avertisment",
@@ -1366,7 +1437,7 @@
     },
     "quest": {
       "name": "Misiunea",
-      "blurb": "Un NPC îți cere să-i găsești biletul; adu-l înapoi și te plătește. Flaguri pe jucător, o conversație și un obiect interactiv."
+      "blurb": "Un NPC îți cere să găsești un bilet pierdut; adu-l înapoi și te plătește. Flaguri pe jucător, o conversație și un obiect interactiv."
     },
     "exampleName": "{{name}} (exemplu)",
     "tourName": "{{name}} (tur)"
@@ -1485,5 +1556,31 @@
       "color": "Culoare {{number}}",
       "event": "Eveniment {{number}}"
     }
+  },
+  "translations": {
+    "title": "Traduceri",
+    "noTexts": "Încă nu sunt mesaje, meniuri sau text de HUD.",
+    "none_one": "{{count}} text citit de jucători. Adaugă limbi ca fiecare jucător să-l citească în limba jocului lui.",
+    "none_few": "{{count}} texte citite de jucători. Adaugă limbi ca fiecare jucător să le citească în limba jocului lui.",
+    "none_other": "{{count}} de texte citite de jucători. Adaugă limbi ca fiecare jucător să le citească în limba jocului lui.",
+    "help": "Jucătorii citesc modul în limba jocului lor. Ce nu e tradus apare în engleză.",
+    "count": "{{done}} din {{count}}",
+    "open": "Tradu…",
+    "intro": "Scrie mesajele, textul de HUD și meniurile modului în alte limbi. Fiecare jucător le citește în limba jocului lui; ce rămâne gol apare în engleză. Textul construit din valori („Formatează textul”, variabile) rămâne cum e.",
+    "language": "Limbă",
+    "add": "Adaugă o limbă…",
+    "remove": "Elimină {{lang}}",
+    "pickFirst": "Adaugă o limbă ca să începi.",
+    "english": "Engleză",
+    "in": "{{text}} în {{lang}}",
+    "unused_one": "{{count}} traducere e pentru un text pe care modul nu-l mai are.",
+    "unused_few": "{{count}} traduceri sunt pentru texte pe care modul nu le mai are.",
+    "unused_other": "{{count}} de traduceri sunt pentru texte pe care modul nu le mai are.",
+    "dropUnused": "Elimină-le",
+    "tooLong": "Prea lung ca să-l poată afișa jocul (octeți: {{bytes}} din {{max}}; literele unor limbi ocupă 2 sau 3). Scurtează-l.",
+    "note": "La instalare, modul le scrie în dicționarul lui din joc. „Exportă pentru orice server” îl ia cu el.",
+    "done": "Gata",
+    "exportSaveFirst": "Salvează întâi modul.",
+    "exportButton": "Exportă…"
   }
 }

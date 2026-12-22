@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Se copiază harta {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} hartă din rotația asta nu e pe server.",
+    "notOnServer_few": "{{count}} hărți din rotația asta nu sunt pe server.",
+    "notOnServer_other": "{{count}} de hărți din rotația asta nu sunt pe server.",
+    "yourGameHas": "Jocul tău are: {{maps}}.",
+    "copyThem": "Copiază-le",
+    "notInYourGame_one": "Nu e nici în jocul tău:",
+    "notInYourGame_few": "Nu sunt nici în jocul tău:",
+    "notInYourGame_other": "Nu sunt nici în jocul tău:",
+    "gameBananaPage": "Pagina de pe GameBanana",
+    "getMaps": "Ia hărți",
+    "getMapsNote": "le găsește pentru serverul ăsta.",
+    "added": "Adăugate din jocul tău pentru rotația asta:",
+    "remove": "Elimină",
+    "removing": "Se elimină…",
+    "removed": "Eliminate: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Se joacă modul {{mode}}, iar {{count}} dintre hărțile lui nu e pe server.",
+    "notOnServer_few": "Se joacă modul {{mode}}, iar {{count}} dintre hărțile lui nu sunt pe server.",
+    "notOnServer_other": "Se joacă modul {{mode}}, iar {{count}} dintre hărțile lui nu sunt pe server.",
+    "notOnServerBefore_one": "{{count}} dintre hărțile modului {{mode}} nu e pe server.",
+    "notOnServerBefore_few": "{{count}} dintre hărțile modului {{mode}} nu sunt pe server.",
+    "notOnServerBefore_other": "{{count}} dintre hărțile modului {{mode}} nu sunt pe server.",
+    "copiedWhenSwitching": "Sunt copiate pe server când se schimbă modul.",
+    "copyAfter": "Copiază-le de pe pagina Moduri după ce s-a schimbat.",
+    "rotation": "Rotația lui e în Rotație și extra ›"
   }
 }

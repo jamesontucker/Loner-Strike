@@ -16,7 +16,19 @@
     "restartAndJoin": "Repornește și intră"
   },
   "stateTag": {
-    "cantReach": "Nu răspunde"
+    "cantReach": "Nu răspunde",
+    "notAnswering": "Pornit · nu răspunde",
+    "notAnsweringWhy": "Procesul lui rulează, dar consola nu a mai răspuns de ceva vreme."
+  },
+  "serverUpdates": {
+    "waiting": "Actualizări în așteptare pentru serverul ăsta ({{what}}).",
+    "whatsInThem": "Ce conțin",
+    "hide": "Ascunde până la actualizări noi",
+    "title": "Actualizări în așteptare pentru {{name}}",
+    "madeHere": "Se pregătesc aici, pe calculatorul tău, apoi se încarcă pe server dacă e pe altă mașină. Setările, adminii și hărțile lui rămân.",
+    "settingsOnHealth": "Setarea pentru asta e în fila „Stare”.",
+    "openHealth": "Deschide „Stare”",
+    "close": "Închide"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Actualizările își așteaptă rândul: acum se instalează cele ale altui server.",
@@ -103,7 +115,14 @@
     "settingUpALinuxServer": "Instalarea unui server Linux",
     "stepByStepFromRenting": "Pas cu pas, de la închirierea unei mașini până la primul joc",
     "settingUpALinuxServer2": "instalarea unui server Linux",
-    "joiningBusy": "Se intră…"
+    "joiningBusy": "Se intră…",
+    "noGameTitle": "Pentru hosting ai nevoie de joc",
+    "needsGame": "Serverele se fac din copia ta de Counter-Strike 1.6 sau Condition Zero: ia mai întâi jocul.",
+    "needsGameLong": "Un server se face din copia ta de Counter-Strike 1.6 sau Condition Zero și intri pe el cu jocul ăla, așa că Loner-Strike are nevoie mai întâi de joc pe calculatorul ăsta. Nu l-a găsit aici pe niciunul dintre ele.",
+    "needsSetup": "Instalează mai întâi Loner-Strike în joc: serverele se fac din el.",
+    "notSetUpTitle": "Instalează mai întâi Loner-Strike",
+    "notSetUpText": "Loner-Strike a găsit jocul {{game}}, dar încă nu e instalat acolo. Un server se face din jocul tău cu Loner-Strike în el (modurile, pluginurile și hărțile lui), așa că instalează-l mai întâi, apoi fă un server aici.",
+    "setItUp": "Instalează"
   },
   "lockedFor": {
     "adminsOnly": "Doar pentru admini",
@@ -165,6 +184,10 @@
     "thisNeedsTheServerRunning": "Pentru asta serverul trebuie să fie pornit, iar {{host}} nu răspunde.",
     "thisNeedsTheServerRunning2": "Pentru asta serverul trebuie să fie pornit. Îl pornește proprietarul sau un admin.",
     "thisNeedsTheServerRunning3": "Pentru asta serverul trebuie să fie pornit.",
+    "stoppedModes": "Alege aici modul în care pornește sau din „Pornește în” de mai sus, apoi pornește serverul. După ce rulează, pagina asta schimbă modurile pe loc.",
+    "stoppedSettings": "Setările astea se citesc de pe serverul pornit. Pornește-l ca să le vezi și să le schimbi.",
+    "stoppedBots": "Setările astea se citesc de pe serverul pornit. Pornește-l ca să le vezi și să le schimbi. Pornește cu boții pe care i-a avut data trecută (un server nou pornește cu 9).",
+    "startsInMode": "Modul în care pornește",
     "connectingToTheServer": "Se conectează la server…",
     "theServerIsntAnsweringYet": "Serverul nu răspunde încă.",
     "openTheConsole": "Deschide consola",
@@ -175,7 +198,7 @@
     "getMaps": "Ia hărți",
     "backToMaps": "Înapoi la hărți",
     "rules": "Reguli",
-    "funEffects": "Distracție și efecte",
+    "funEffects": "Efecte",
     "modsCopiedTo": "Modurile au fost copiate pe {{name}}",
     "startingIn": "Se pornește {{name}} în {{mode}}…",
     "itsOwnersLonerStrike": "Loner-Strike-ul proprietarului",
@@ -242,7 +265,16 @@
     "unsavedChanges": "Modificări nesalvate",
     "giveTheServerAName": "Dă-i un nume serverului.",
     "visibilityChange": "{{visibility}}. Schimbă asta, parola și adresa din <TabLink>Cine poate intra</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, cu parolă de intrare. Schimbă asta, parola și adresa din <TabLink>Cine poate intra</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, cu parolă de intrare. Schimbă asta, parola și adresa din <TabLink>Cine poate intra</TabLink>.",
+    "otherFolders": "Alte foldere pe care le poate citi jocul lui",
+    "otherFoldersInfo": "Foldere de pe mașina serverului, câte unul pe linie, pe care jocul lui le poate citi pe lângă al lui: hărți sau alt conținut pe care îl ții în altă parte, ca /mnt/maps. Jocul nu le poate modifica. Un link din folderul serverului spre altă parte nu mai ajunge: jocul e îngrădit în folderul lui și în astea.",
+    "foundLinked": "Folderele astea au linkuri în folderul serverului. Se poate ca jocul însuși să fi făcut linkurile.",
+    "allowFolder": "Permite",
+    "foundLinkedHow": "Permite doar foldere pe care le-ai făcut chiar tu pentru serverul ăsta, ca hărțile pe care le ții pe alt disc. Cele permise intră în lista de mai sus; salvează ca să fie folosite.",
+    "notThese": "Nu pe astea",
+    "blockedLinks": "Jocul lui nu mai poate urma linkurile astea din folderul serverului: duc în folderul home, într-un folder de sistem sau în folderul altui server, unde îngrădirea nu-l lasă. Hărțile sau modelele la care duc nu se vor deschide.",
+    "blockedLinksHow": "Copiază sau mută ce e acolo în folderul serverului ori într-un folder al tău din afara folderului home (ca /mnt/maps) și permite folderul ăla mai sus.",
+    "gotIt": "Am înțeles"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Salvat, dar {{server}} nu e încă în lista de servere: {{error}}",
@@ -401,7 +433,7 @@
     "closeWithoutMakingIt": "Închide fără să-l creezi",
     "couldntCheckTheServer": "Nu s-a putut verifica serverul.",
     "connectingTo": "Se conectează la {{host}}…",
-    "sameModesSettingsAdminsAnd": "Aceleași moduri, setări, admini și hărți ca jocul tău",
+    "sameModesSettingsAdminsAnd": "Aceleași moduri, setări, admini, pluginuri și hărți ca jocul tău",
     "copyThisServersSetup": "Copiază configurația serverului ăstuia",
     "theBasicsClassicDeathmatchKnife": "De bază: clasic, deathmatch, cuțit, surf și celelalte moduri incluse",
     "settingUpOnItTakes": "Se instalează pe {{host}}. Durează între 5 și 15 minute. Ține Loner-Strike deschis până termină.",
@@ -464,7 +496,8 @@
     "myGame": "Jocul meu",
     "startFresh": "De la zero",
     "portUsedBy": "{{port}} (folosit de „{{server}}”)",
-    "portUsedByHltv": "{{port}} (folosit de HLTV-ul de pe „{{server}}”)"
+    "portUsedByHltv": "{{port}} (folosit de HLTV-ul de pe „{{server}}”)",
+    "makingTheServer": "Se creează serverul…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Închizi fără să adaugi serverul?",
@@ -495,9 +528,9 @@
     "useAJoinPasswordFor": "Pune parolă de intrare la jocurile private. Schimb-o când cineva nu mai trebuie să intre.",
     "onlyInstallModsMapsAnd": "Instalează moduri, hărți și pluginuri doar din locuri de încredere: un plugin rulează pe calculatorul sau mașina ta.",
     "letTheRightPeopleIn": "Lasă să intre cine trebuie",
-    "thisNetworkOnlyYourWi": "Rețeaua asta: doar Wi-Fi-ul sau LAN-ul tău. Oricine are adresa: prietenii cărora le-o trimiți. Listat pe Steam: oricine, iar adresa serverului apare public (pentru un server pe PC-ul tău, asta e adresa de acasă).",
+    "thisNetworkOnlyYourWi": "Rețeaua asta: doar Wi-Fi-ul sau LAN-ul tău. Oricine are adresa: prietenii cărora le-o trimiți. Listat pe Steam: oricine, iar adresa serverului apare public (pentru un server de pe calculatorul tău, asta e adresa de acasă).",
     "friendsOutsideYourNetworkNeed": "Prietenii din afara rețelei tale au nevoie de o cale de intrare: fă forward la portul UDP al serverului în router sau jucați toți pe un LAN virtual (ZeroTier, Radmin VPN, Tailscale). Vezi fila Cine poate intra a serverului.",
-    "onWindowsAllowLonerStrike": "Pe Windows, permite-le lui Loner-Strike și serverului accesul prin firewall când ți se cere, altfel nu se poate conecta nimeni. Ai apăsat Anulare? Securitate Windows › Permiteți o aplicație prin paravanul de protecție › hlds.exe: bifează Privat și Public.",
+    "onWindowsAllowLonerStrike": "Pe Windows, permite-le lui Loner-Strike și serverului accesul prin firewall când ți se cere, altfel nu se poate conecta nimeni. Ai apăsat Anulare? Securitate Windows › Permiteți o aplicație prin paravanul de protecție › Loner-Strike game server: bifează Privat și Public.",
     "shareTheWorkSharedControl": "Împarte munca (Control comun)",
     "inviteOnlyPeopleYouTrust": "Invită doar oameni de încredere și începe-i ca moderatori: kick, mute, banuri scurte și schimbarea hărții acoperă majoritatea serilor.",
     "makeSomeoneAnAdminWhen": "Fă pe cineva admin când are nevoie să schimbe setări, moduri, hărți și restarturi. Cine poate intra, parolele, mașina și ștergerea rămân la tine.",
@@ -677,7 +710,7 @@
     "mods": "Moduri",
     "skinsModels": "Skinuri și modele",
     "sounds": "Sunete",
-    "getMore": "Descarcă mai mult",
+    "getMore": "Descarcă hărți și altele",
     "communityContent": "Conținut din comunitate",
     "server": "Server",
     "game": "Joc",
@@ -742,6 +775,10 @@
       "label": "Jocul în sandboxul lui",
       "why": "Serviciul jocului e de la un Loner-Strike mai vechi. Se actualizează la următoarea pornire a serverului."
     },
+    "applimits": {
+      "label": "Și modificările Loner-Strike, tot în sandbox",
+      "why": "Mașina asta nu poate rula cu limitele jocului ce face Loner-Strike în folderul serverului (încărcări, setări, editări), așa că acelea rulează fără ele. E nevoie de systemd 245 sau mai nou (Ubuntu 20.04, Debian 11 și mai noi) și de sudo fără parolă pentru utilizatorul cu care se conectează Loner-Strike."
+    },
     "memory": {
       "why": "Memoria e aproape plină, deci mașina poate încetini sau poate opri serverul. Ajută mai puțini boți sau servere pe mașina asta, sau un plan cu mai multă memorie."
     },
@@ -752,5 +789,117 @@
       "label": "Logurile ținute sub control",
       "why": "Nimic nu taie logurile serverului, așa că cresc până se umple discul. Loner-Strike le poate tăia o dată pe zi."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Permite jucătorilor cu propria copie a jocului<span>Fiecare primește un ID doar al lui, care nu poate coincide cu al altcuiva. De la următoarea pornire</span>",
+    "allowPlayersWithTheirOwn2": "Permite jucătorilor cu propria copie a jocului",
+    "onFromTheNextStart": "Jucătorii cu propria copie a jocului pot intra de la următoarea pornire",
+    "offFromTheNextStart": "Jucătorii cu propria copie a jocului nu mai pot intra de la următoarea pornire",
+    "ownReunionSafe": "Serverul ăsta încarcă un Reunion pus de tine, iar reunion.cfg-ul lui e sigur. Jucătorii cu propria copie a jocului pot intra",
+    "ownReunionUnsafe": "Serverul ăsta încarcă un Reunion pus de tine, iar reunion.cfg-ul lui nu e sigur: un jucător ar putea lua ID-ul altcuiva. Loner-Strike îl lasă așa cum e și serverul pornește oricum. Ca să-l faci sigur, setează astea în reunion.cfg, apoi repornește serverul:",
+    "ownReunionSalt": "(32 de litere și cifre, fără să înceapă cu 0)",
+    "ownReunionUnknown": "Serverul ăsta încarcă un Reunion pus de tine, dar reunion.cfg-ul lui nu a putut fi verificat",
+    "claimWaiting": "Se așteaptă ca jocul tău să intre și să revendice serverul ca al tău (mai sunt {{secs}} s)",
+    "claimDone": "Jocul tău a revendicat serverul: ești Proprietarul lui când intri de pe calculatorul ăsta",
+    "claimRefused": "Serverul a respins revendicarea jocului tău. Apasă din nou pe Intră",
+    "claimOtherId": "Altă copie a jocului a revendicat serverul înainte. Ca să-l revendici cu asta, elimină vechiul Proprietar din pagina Admini a serverului, apoi apasă din nou pe Intră",
+    "claimExpired": "Jocul tău nu a revendicat serverul la timp. Apasă din nou pe Intră"
+  },
+  "sections": {
+    "overview": "Prezentare",
+    "game": "Joc",
+    "players": "Jucători",
+    "library": "Bibliotecă",
+    "advanced": "Avansat",
+    "why": {
+      "overview": "Merge, poate intra lumea",
+      "game": "Ce se joacă și cum",
+      "players": "Cine e pe el, cine îl administrează, ce au făcut",
+      "library": "Ce e pe server și ce le trimite jucătorilor",
+      "advanced": "Se setează o dată, rar se schimbă"
+    },
+    "attn": {
+      "reports_one": "{{count}} reclamație în așteptare",
+      "reports_few": "{{count}} reclamații în așteptare",
+      "reports_other": "{{count}} de reclamații în așteptare",
+      "updates_one": "{{count}} actualizare Loner-Strike în așteptare",
+      "updates_few": "{{count}} actualizări Loner-Strike în așteptare",
+      "updates_other": "{{count}} de actualizări Loner-Strike în așteptare"
+    },
+    "needsLook": "De verificat"
+  },
+  "nextSteps": {
+    "title": "Pașii următori pentru un server nou",
+    "left_one": "Mai e {{count}} din {{total}}",
+    "left_few": "Mai sunt {{count}} din {{total}}",
+    "left_other": "Mai sunt {{count}} din {{total}}",
+    "doneWord": "gata",
+    "mode": "Alege-i modul",
+    "modeNote": "Joc › Moduri de joc, sau modul de lângă „Pornește serverul”.",
+    "maps": "Setează-i rotația de hărți",
+    "mapsNote": "Joc › Rotație și extra: hărțile pe care le joacă, în ordine.",
+    "join": "Hotărăște cine poate intra",
+    "joinNote": "O parolă și dacă apare în listele de servere.",
+    "admin": "Adaugă un admin",
+    "adminNote": "Jucători › Admini: cine poate da comenzi pe el, tu primul."
+  },
+  "sendBack": {
+    "what": "O actualizare a serverului ăstuia nu s-a instalat pe mașina lui, iar versiunea de dinainte încă nu e pusă la loc. Loner-Strike încearcă singur din nou la câteva minute. Serverul rămâne oprit până e pus la loc, ca să nu ruleze niciodată pe jumătate actualizat.",
+    "putBack": "Pune serverul înapoi la ultima versiune bună",
+    "puttingBack": "Se pune la loc…",
+    "reinstall": "Reinstalează fișierele serverului",
+    "reinstalling": "Se reinstalează…",
+    "how": "Punerea înapoi trimite din nou pe mașina lui fișierele pe care le avea înainte de actualizare. Dacă asta tot nu merge (motivul e mai sus), reinstalarea trimite totul din nou, așa cum îl are versiunea asta de Loner-Strike: se verifică serverul de la Valve, apoi creierul boților și fiecare fișier. Setările, statisticile și banurile lui rămân. După oricare dintre ele, actualizarea e oferită din nou.",
+    "putBackDone": "A revenit la ultima versiune bună.",
+    "reinstallGoing": "Se reinstalează fișierele. Pornește serverul după ce se termină.",
+    "short": "O actualizare nu s-a instalat pe mașina lui, iar ultima versiune bună încă nu e la loc, așa că rămâne oprit. Deschide serverul ca să-l pui înapoi."
+  },
+  "status": {
+    "headUp": "Rulează pe {{map}} · {{who}} din {{max}}",
+    "headConnecting": "Pornit · se conectează…",
+    "headQuiet": "Pornit, dar nu răspunde",
+    "headStopped": "Oprit",
+    "headCrashed": "Oprit după un crash",
+    "noteUp": "Prietenii pot intra acum.",
+    "noteConnecting": "Pornește. Durează câteva secunde.",
+    "noteQuiet": "Procesul lui rulează, dar consola nu răspunde, așa că de aici nu se poate vedea ce joacă. Repornește-l; dacă tot se întâmplă, vezi",
+    "noteCrashed": "S-a oprit singur. Ce s-a întâmplat și ce poți încerca găsești în",
+    "noteStopped": "Pornește-l, apoi trimite-le prietenilor adresa.",
+    "toHealth": "Stare ›",
+    "friendsJoin": "Prietenii intră la",
+    "reachMachine": "Pe internet, la adresa mașinii lui.",
+    "reachDirect": "De pe internet (Direct e pornit). Pe Wi-Fi-ul tău: {{lan}}.",
+    "reachPlayit": "De pe internet prin playit.gg, cât timp Loner-Strike e deschis. Pe Wi-Fi-ul tău: {{lan}}.",
+    "reachLan": "E setat pe „Rețeaua asta”: pot intra doar cei de pe Wi-Fi-ul sau LAN-ul tău.",
+    "reachLanOnly": "Deocamdată merge doar pe Wi-Fi-ul sau LAN-ul tău.",
+    "lanUnknown": "Nu s-a putut afla adresa calculatorului ăstuia în rețeaua ta (nu e într-o rețea sau e doar pe un VPN ori un adaptor virtual). Caută-i adresa IPv4 în setările de rețea; prietenii intră la adresa aia urmată de :{{port}}.",
+    "lanUnknownShort": "adresă necunoscută (vezi setările de rețea)",
+    "letThemIn": "Lasă să intre și prietenii din altă parte ›",
+    "copyInvite": "Copiază invitația",
+    "copyAddress": "Copiază adresa",
+    "copiedInvite": "Invitație copiată. Trimite-le-o prietenilor.",
+    "copiedAddress": "Adresă copiată",
+    "copyFailed": "Nu s-a putut copia",
+    "whoFinds": "Cine îl găsește",
+    "withPassword": " · parola {{pw}}",
+    "noPassword": " · fără parolă",
+    "listedNote": "Oricine îl poate găsi în fila Internet din joc.",
+    "unlistedNote": "Străinii nu-l pot găsi; prietenii au nevoie de adresă.",
+    "lanNote": "Îl văd doar cei din rețeaua ta.",
+    "lsListed": "E și în lista de servere Loner-Strike.",
+    "change": "Schimbă ›"
+  },
+  "startsWith": {
+    "note": "Serverul {{name}} e oprit: ce setezi aici e ce are când pornește."
+  },
+  "scope": {
+    "own": "Doar ale serverului {{name}}. Ale jocului tău sunt în {{where}}."
+  },
+  "firewall": {
+    "ask": "Lași alte calculatoare să intre pe {{name}}? Firewallul Windows blochează un server nou până când e permis. Loner-Strike poate adăuga o regulă pentru el, numită „{{rule}}”: Windows îți cere să confirmi (o fereastră de administrator de la Windows PowerShell). Fără ea, Windows te poate întreba singur, cu numele programului serverului „Loner-Strike game server”.",
+    "allow": "Permite și pornește",
+    "waiting": "Se așteaptă Windows…",
+    "without": "Pornește fără ea",
+    "failed": "Windows nu a adăugat regula de firewall. Serverul pornește oricum."
   }
 }

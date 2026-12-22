@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Nu s-a putut contacta aplicația. Încearcă din nou.",
     "addFailed": "Nu s-a putut adăuga fișierul.",
     "added": "Adăugat",
-    "stillAdding": "Încă se adaugă. Vezi progresul în „Descarcă mai mult”.",
+    "stillAdding": "Încă se adaugă. Vezi progresul în „Descarcă hărți și altele”.",
     "lostComputer": "S-a pierdut legătura cu Loner-Strike. Dacă se tot întâmplă, repornește aplicația.",
     "lostPhone": "Nu pot contacta calculatorul. Verifică dacă e pornit și pe același Wi-Fi ca telefonul.",
     "leaveAsk": "Pleci fără să salvezi modificările?",
     "leave": "Pleacă",
-    "sending": "Se trimite…"
+    "sending": "Se trimite…",
+    "saveLeave": "Salvează și ieși",
+    "saveLeaveFailed": "Nu s-a putut salva tot. Modificările tale sunt încă aici."
   },
   "showAllMaps": "Arată toate hărțile",
   "size": "Mărime",
@@ -208,7 +210,55 @@
       "studio": "Studioul de moduri",
       "plugins": "Studioul de pluginuri",
       "creatures": "Studioul de creaturi",
+      "weapons": "Studioul de arme",
+      "classes": "Studioul de clase",
       "other": "altă pagină"
     }
+  },
+  "noGameHelp": {
+    "title": "Niciun joc găsit",
+    "needs": "Loner-Strike merge cu copia ta de Counter-Strike 1.6 sau Condition Zero și n-a găsit niciunul pe calculatorul ăsta.",
+    "store": "Ia-l de pe Steam: <cs>Counter-Strike 1.6</cs> sau <cz>Condition Zero</cz>. După ce e instalat, apasă „Caută din nou”.",
+    "mac": "Pe Mac e versiunea de Windows, în CrossOver (<how>cum</how>).",
+    "lookAgain": "Caută din nou",
+    "looking": "Se caută…",
+    "choose": "Alege folderul jocului",
+    "choosing": "Se alege…",
+    "pickerFailed": "Nu s-a putut deschide selectorul de foldere.",
+    "unreachable": "Nu s-a putut contacta aplicația.",
+    "found": "Găsit. Se caută din nou…",
+    "hint": "E instalat într-un loc neobișnuit, cum ar fi altă bibliotecă Steam sau alt disc? Alege folderul Half-Life: cel în care sunt cstrike sau czero.",
+    "onComputer": "Instalează jocul pe calculatorul pe care rulează Loner-Strike.",
+    "getIt": "Ia jocul",
+    "stillNone": "Tot nu s-a găsit Counter-Strike 1.6 sau Condition Zero. Dacă e în altă bibliotecă Steam sau pe alt disc, alege-i folderul Half-Life."
+  },
+  "sexPick": {
+    "label": "Bărbat sau femeie",
+    "auto": "Automat",
+    "man": "Bărbat",
+    "woman": "Femeie",
+    "helpBots": "Automat se ia după nume și după glisorul Bărbați și femei de pe pagina Boți. Vocea, chatul și Conversația AI țin cont de asta.",
+    "helpFriend": "Automat se ia după nume și după glisorul Bărbați și femei sau, în Career, după proporția din Career. Vocea, chatul și Conversația AI țin cont de asta.",
+    "helpCareer": "Automat se ia după proporția de bărbați și femei din Career. Vocea, chatul, Conversația AI și textele (el sau ea) țin cont de asta."
+  },
+  "modeGroups": {
+    "classic": "Clasic",
+    "dm": "Deathmatch",
+    "weapon": "O singură armă",
+    "zombies": "Zombi",
+    "survival": "Supraviețuire",
+    "movement": "Mișcare",
+    "party": "Party",
+    "rpg": "RPG",
+    "more": "Alte moduri",
+    "moveTo": "Mută în",
+    "moveLabel": "Mută {{mode}} în…",
+    "putBack": "Pune-l la loc",
+    "onlyHere": "Doar pe calculatorul ăsta",
+    "movedTo": "{{mode}} apare la {{group}} pe calculatorul ăsta.",
+    "putBackDone": "{{mode}} e înapoi în grupul lui.",
+    "yours": "Ale tale",
+    "community": "Comunitate",
+    "added": "Adăugate"
   }
 }

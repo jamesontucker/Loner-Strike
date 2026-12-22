@@ -33,15 +33,47 @@
     "autoNote": "Întreabă înainte să instaleze ceva.",
     "autoLabel": "Caută actualizări la pornirea Loner-Strike"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike peste joc: Career, boți, ordine și hărți fără să ieși din el.",
+    "onComputer": "Setările overlay-ului sunt pe calculatorul pe care rulează Loner-Strike.",
+    "phoneNote": "Deschide overlay-ul pe telefon: pornește accesul de pe telefon în „Folosește-l pe telefon”, apoi scanează codul QR de acolo. Accesul de pe telefon e {{state}}.",
+    "on": "pornit",
+    "off": "oprit",
+    "phoneLink": "Folosește-l pe telefon →",
+    "looks": "Cum arată",
+    "looksNote": "O previzualizare a overlay-ului într-un joc și ce merge unde (Windows, Mac, Linux).",
+    "looksLink": "Cum arată →",
+    "moved": "„Cum arată” le afișează peste o imagine din joc; pagina „Seară de meci” din Career are aceeași previzualizare.",
+    "key": "Tasta de overlay",
+    "keyPick": "Tasta de overlay",
+    "keyNote": "Apasă {{key}} într-un joc pornit sau în care ai intrat din Loner-Strike: overlay-ul se deschide cu mouse-ul liber. Apasă din nou, Esc sau „Înapoi la joc” ori dă click în joc și joci din nou. Loner-Strike îți leagă tasta în userconfig.cfg-ul jocului; celelalte binduri rămân cum sunt.",
+    "keyOff": "Oprit: nicio tastă nu e legată de overlay. Scrie /overlay în joc sau leagă singur o tastă de ls_overlay.",
+    "keyMenu": "Meniul din joc e pornit, așa că tasta asta deschide meniul.",
+    "keyTaken": "{{key}} face deja „{{cmd}}” în jocul tău, așa că nu se folosește pentru overlay. Alege altă tastă."
+  },
+  "jump": {
+    "label": "Secțiunile setărilor",
+    "new": "nou",
+    "withNew": "{{part}} (nou)",
+    "updateWaiting": "O actualizare așteaptă",
+    "groups": {
+      "general": "General",
+      "game": "Joc",
+      "online": "Online",
+      "data": "Date și ajutor"
+    }
+  },
   "phone": {
     "title": "Folosește-l pe telefon",
     "note": "Controlează jocul de pe telefon, pe același Wi-Fi.",
     "access": "Acces de pe telefon",
     "accessNote": "Se pot conecta doar telefoanele care scanează codul. Oprește-l când nu-ți trebuie.",
+    "ownNetwork": "Doar pentru rețeaua ta, ca Wi-Fi-ul de acasă. Legătura cu telefonul nu e criptată, așa că nu o porni la un LAN party, la net, la școală sau pe alt Wi-Fi comun: cineva de acolo ar putea prinde codul de conectare al telefonului.",
     "qrAlt": "Cod QR pentru a deschide Loner-Strike pe telefon",
     "scan": "Scanează cu camera telefonului.",
     "orOpen": "Sau deschide adresa asta pe telefon și adaug-o pe ecranul principal:",
-    "firstVisit": "Prima vizită are nevoie de cod (e în QR). După aceea telefonul rămâne conectat.",
+    "firstVisit": "Prima vizită are nevoie de cod (e în QR). După aceea telefonul rămâne conectat cât timp îl folosești și e deconectat după 30 de zile fără folosire.",
     "windowsPrivate": "Dacă telefonul nu o poate deschide, poate Windows crede că Wi-Fi-ul ăsta e public: în Setări, Rețea și internet, deschide Wi-Fi-ul tău și alege Rețea privată.",
     "macFirewall": "Dacă Mac-ul te-a întrebat dacă Loner-Strike poate accepta conexiuni de intrare, alege Permite. Ca să schimbi mai târziu: Configurări sistem, Rețea, Firewall.",
     "loadFailed": "Nu s-a putut încărca accesul de pe telefon.",
@@ -57,6 +89,28 @@
     "changeFailed": "Nu s-a putut schimba accesul de pe telefon.",
     "turningOn": "Se pornește accesul de pe telefon…",
     "turningOff": "Se oprește accesul de pe telefon…"
+  },
+  "access": {
+    "title": "Accesibilitate",
+    "colorVision": "Vederea culorilor",
+    "colorVisionNote": "Culori care rămân distincte pentru ochii tăi, plus forme și cuvinte oriunde doar culoarea îți spunea ceva: runde câștigate și pierdute, bine și rău, punctele de stare, culorile echipelor și graficele. Pe calculatorul ăsta și pe telefon.",
+    "cvOff": "Culorile obișnuite",
+    "cvOffNote": "Culorile Loner-Strike, oliv și auriu.",
+    "cvDeut": "Roșu-verde (deuteranopie)",
+    "cvDeutNote": "Verdele și roșul arată la fel. Cel mai des întâlnit tip. Albastru înseamnă bine, portocaliu înseamnă rău.",
+    "cvProt": "Roșu-verde (protanopie)",
+    "cvProtNote": "Roșul pare închis la culoare și apropiat de verde. Albastru înseamnă bine, portocaliu înseamnă rău.",
+    "cvTrit": "Albastru-galben (tritanopie)",
+    "cvTritNote": "Albastrul și verdele arată la fel, la fel și galbenul cu rozul. Turcoaz înseamnă bine, roșu înseamnă rău.",
+    "preview": "Cum arată:",
+    "wonLost": "victorie, înfrângere",
+    "running": "pornit",
+    "trouble": "de verificat",
+    "good": "bine",
+    "bad": "rău",
+    "terrorists": "Teroriști",
+    "cts": "Antiteroriști",
+    "saving": "Se salvează vederea culorilor…"
   },
   "app": {
     "title": "Aplicație",
@@ -92,7 +146,19 @@
     "choosing": "Se alege…",
     "choosingFolder": "Se alege un folder…",
     "pickInfo": "Pentru un joc pe care Loner-Strike nu l-a găsit singur, de exemplu pe alt disc. Folderele adăugate apar mai sus; „Uită” doar îl scoate din listă și nu șterge nimic.",
-    "added": "Adăugat. Rulează instalarea completă ca să instalezi jocul din el."
+    "added": "Adăugat. Rulează instalarea completă ca să instalezi jocul din el.",
+    "folders": "Folderele Half-Life în care caută Loner-Strike:",
+    "mapsTitle": "Hărți",
+    "autoRadar": "Fă radare pentru hărțile care nu au",
+    "autoRadarNote": "O hartă fără overview (harta văzută de sus, pe care o văd spectatorii) primește unul desenat din hartă în fundal, iar jucătorii care intră pe serverele tale îl descarcă odată cu harta. Unul care există deja nu e înlocuit niciodată.",
+    "autoRadarMaking": "Se creează un radar pentru harta {{map}}…",
+    "elsewhere": {
+      "title": "Cauți o setare din joc?",
+      "playercfg": "Crosshair, mouse, taste, sunet și video: <link>Crosshair și config</link> în „Bibliotecă”.",
+      "play": "Boți, reguli de rundă și efecte pentru jocurile pe care le pornești: <bots>Boți</bots>, <rules>Reguli</rules> și <fun>Efecte</fun> în „Joacă”.",
+      "server": "Pentru un server dedicat: pe pagina lui, din „Hostează”.",
+      "jump": "Sau scrie numele setării în „Sari la” ({{key}}): găsește și setări individuale."
+    }
   },
   "serversDir": {
     "title": "Folderul serverelor",
@@ -196,6 +262,7 @@
     "removeFailed": "Nu s-a putut elimina Loner-Strike din {{game}}. Nu s-a mai șters nimic altceva.",
     "deleting": "Se șterg serverele și datele aplicației…",
     "done": "Totul a fost eliminat. Loner-Strike se închide.",
+    "doneKept": "Tot ce ține de Loner-Strike a fost șters.",
     "removing": "Se elimină tot…",
     "quitting": "Se închide…",
     "left": "Restul a fost eliminat, dar astea nu au putut fi șterse. Șterge-le manual:",
@@ -212,5 +279,122 @@
     "away": "Serverele de pe alte mașini nu sunt atinse și rămân pornite: {{servers}}. Ca să oprești și unul dintre ele, șterge-l întâi din Servere.",
     "sure": "Înțeleg că asta nu poate fi anulată",
     "cancel": "Anulează"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Momente din Career pe desktopul calculatorului ăstuia: seri de meci, mesaje, oferte. Dă click pe una ca să-i deschizi pagina.",
+    "saving": "Se salvează…",
+    "loading": "Se încarcă notificările…",
+    "master": "Notificări Career",
+    "masterNote": "Comutatorul pentru toate. Când e oprit, Career nu mai apare niciodată.",
+    "what": "Ce trimite notificări",
+    "whatNote": "Implicit urmează „Lume vie” din Career-ul tău ({{preset}}). Schimbă oricare dintre ele cum vrei.",
+    "presets": {
+      "focused": "Concentrată",
+      "standard": "Animată",
+      "full": "Completă"
+    },
+    "reset": "Înapoi la implicite",
+    "changed": "modificat",
+    "kinds": {
+      "night": {
+        "name": "Seri de meci",
+        "note": "Timp real: cu 30 de minute înainte de o seară de meci și când începe."
+      },
+      "sim": {
+        "name": "Seri simulate terminate",
+        "note": "Când boții tăi termină o seară pe care ai sărit-o, cu scorul."
+      },
+      "message": {
+        "name": "Mesaje din vestiar",
+        "note": "Un coechipier sau canalul clanului așteaptă un răspuns."
+      },
+      "scrim": {
+        "name": "Cereri de scrim",
+        "note": "Un clan cere scrimul săptămânii ăsteia."
+      },
+      "transfer": {
+        "name": "Furat de jucători și oferte de transfer",
+        "note": "Alt clan vrea unul dintre jucătorii tăi."
+      },
+      "results": {
+        "name": "Rezultatele ligii",
+        "note": "Celelalte meciuri din ligă, jucate cât ai lipsit."
+      },
+      "taunt": {
+        "name": "Trash talk de la rivali",
+        "note": "Un rival face trash talk pe #find-a-scrim."
+      },
+      "cup": {
+        "name": "Invitații la cupe",
+        "note": "O cupă de weekend la care să intri sau pe care s-o lași."
+      },
+      "worlds": {
+        "name": "Calificarea la {{worldLan}}",
+        "note": "Clanul tău a ajuns la LAN-ul {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofee și premii",
+        "note": "Un trofeu, un titlu, o armă gravată sau un decal de clutch."
+      }
+    },
+    "idle": "Ritmul tău: un ghiont când te așteaptă seara următoare",
+    "idleNote": "Un singur „seara următoare e gata” după trei zile fără joc. Niciodată mai mult de o dată pe seară.",
+    "how": "Cum ajung la tine",
+    "background": "Doar când Loner-Strike e în fundal",
+    "backgroundNote": "Ce ai deja în fața ochilor în aplicație nu apare niciodată ca notificare.",
+    "batch": "Grupează-le",
+    "batchNote": "Mai multe deodată vin ca una singură: „3 mesaje noi în #ascension”.",
+    "quiet": "Ore de liniște",
+    "quietNote": "Nimic nu apare în orele astea. Ce a venit între timp ajunge tot odată, după aceea.",
+    "from": "De la",
+    "to": "Până la",
+    "inGame": "Niciodată cât ești în joc: așteaptă până ieși din el.",
+    "keep": {
+      "tray": {
+        "title": "Ține Loner-Strike pornit în tray cât e activ un Career în timp real",
+        "note": "Oprit, dacă nu îl pornești tu. Atunci, închiderea ferestrei o ascunde în loc să închidă aplicația, ca mementourile din Timp real să vină în continuare. Nu pornește niciodată odată cu calculatorul și nu rulează după ce ieși: iconița din tray îți arată seara următoare și are „Ieși”."
+      },
+      "menuBar": {
+        "title": "Ține Loner-Strike pornit în bara de meniu cât e activ un Career în timp real",
+        "note": "Oprit, dacă nu îl pornești tu. Atunci, închiderea ferestrei o ascunde în loc să închidă aplicația, ca mementourile din Timp real să vină în continuare. Nu pornește niciodată odată cu Mac-ul și nu rulează după ce ieși: iconița din bara de meniu îți arată seara următoare și are „Ieși”."
+      },
+      "unavailable": "Calculatorul ăsta nu poate afișa o iconiță în tray (are nevoie de biblioteca AppIndicator, libayatana-appindicator3), așa că închiderea ferestrei tot închide aplicația."
+    },
+    "permission": {
+      "askTitle": "macOS te va întreba întâi",
+      "ask": "macOS te întreabă o dată dacă Loner-Strike poate afișa notificări.",
+      "allow": "Permite notificările",
+      "asking": "Se întreabă macOS…",
+      "deniedTitle": "macOS blochează notificările Loner-Strike",
+      "denied": "Pornește-le din Configurări sistem › Notificări › Loner-Strike.",
+      "openSettings": "Deschide Configurări sistem",
+      "opening": "Se deschide…"
+    },
+    "test": {
+      "title": "Încearcă una",
+      "send": "Trimite o notificare de test",
+      "sending": "Se trimite…",
+      "sent": "Trimisă. Uită-te în colțul ecranului."
+    },
+    "click": {
+      "windows": "Dă click pe o notificare ca să-i deschizi pagina, pe ecran sau mai târziu în centrul de notificări.",
+      "mac": "Dă click pe o notificare, în banner sau în Centrul de notificări, ca să-i deschizi pagina.",
+      "linux": "Dă click pe o notificare ca să-i deschizi pagina, și din lista de notificări cât rulează Loner-Strike (pe desktopurile ale căror notificări acceptă click-uri: GNOME, KDE și majoritatea celorlalte)."
+    },
+    "summary": "Notificări: {{on}} din {{all}} tipuri pornite.",
+    "summaryOff": "Notificările sunt oprite.",
+    "open": "Setările notificărilor"
+  },
+  "reminders": {
+    "title": "Mementouri",
+    "upNext": "Urmează",
+    "next": "{{kind}} vs {{vs}} pe {{map}}",
+    "nextAt": "{{when}}: {{kind}} vs {{vs}} pe {{map}}",
+    "kinds": {
+      "match": "Seară de meci",
+      "scrim": "Scrim",
+      "cup": "Meci de cupă"
+    }
   }
 }

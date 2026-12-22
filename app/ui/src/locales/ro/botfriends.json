@@ -1,0 +1,143 @@
+{
+  "title": "Boți prieteni",
+  "row": {
+    "label": "Boți prieteni",
+    "change": "Schimbă",
+    "hide": "Ascunde",
+    "info": "Boți care îți plac sau pe care i-ai creat (oamenii reali sunt în „Joacă cu prietenii”). Bifează cine vine la jocul ăsta.",
+    "none": "Încă nu ai boți prieteni. Adaugă unul după un joc sau creează unul pe pagina Oameni.",
+    "count": "Vin: {{count}} (maximum {{max}})",
+    "countNote": "Boții prieteni intră în numărul de boți: din {{bots}}, {{friends}} sunt prieteni și {{rest}} sunt alții.",
+    "countOver": "Boți în jocul ăsta: doar {{bots}}, așa că vin primii {{bots}} dintre prieteni (întâi cei cu „Adu mereu”).",
+    "max": "Pot veni 8 prieteni deodată. Debifează unul ca să aduci altul.",
+    "invite": "Invitație pentru {{name}}",
+    "always": "Adu mereu",
+    "alwaysInfo": "Are prioritate când nu sunt destui boți.",
+    "team": "Echipa pentru {{name}}",
+    "teams": {
+      "with": "Cu tine",
+      "against": "Împotriva ta",
+      "random": "Aleatoriu"
+    },
+    "manage": "Gestionează prietenii",
+    "saving": "Se salvează…"
+  },
+  "kinds": {
+    "bot": "Din joc",
+    "made": "Creat de tine",
+    "real": "După un jucător real"
+  },
+  "last": {
+    "title": "Cine a fost în ultimul tău joc",
+    "note": "{{map}}, {{when}}. Adaugă un bot ca să-l păstrezi ca prieten.",
+    "kd": "kill-uri: {{kills}}, morți: {{deaths}}",
+    "add": "Adaugă prieten",
+    "adding": "Se adaugă…",
+    "isFriend": "Prieten",
+    "full": "Lista ta e plină (32). Elimină un prieten ca să adaugi altul.",
+    "added": "{{name}} e acum pe lista ta de prieteni.",
+    "likes": {
+      "high": "Te place",
+      "mid": "Neutru",
+      "low": "Nu-i fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} te-a scos din prieteni după prea multe teamkill-uri.",
+    "insult": "{{name}} te-a scos din prieteni după prea multe insulte.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Boți prieteni",
+    "loading": "Se citesc boții prieteni…",
+    "title": "Boții tăi prieteni",
+    "note": "Prieteni: {{count}} din {{max}}. Prietenii joacă la nivelul lor: nu mai bine decât oricine altcineva cu aceleași cifre.",
+    "empty": "Încă nu ai boți prieteni. Adaugă boți după un joc în Joacă, scrie /friend <nume> în joc sau creează unul aici.",
+    "remove": "Elimină",
+    "removing": "Se elimină…",
+    "removeAsk": "Scoți botul {{name}} din boții prieteni? Se duce și istoricul vostru. Botul poate apărea în continuare printre obișnuiți.",
+    "removed": "{{name}} nu mai e pe lista ta de prieteni.",
+    "export": "Exportă",
+    "import": "Importă un prieten",
+    "importing": "Se importă…",
+    "imported": "{{name}} e acum pe lista ta de prieteni.",
+    "history": "Jocuri împreună: {{games}} · ultimul: {{when}}",
+    "historyNone": "Încă niciun joc împreună",
+    "make": "Creează un prieten",
+    "full": "Lista ta e plină (32 de prieteni).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "îi place să vorbească",
+      "sometimes": "uneori",
+      "rarely": "rar",
+      "never": "niciodată (scrie)"
+    },
+    "micAuto": "Automat ({{habit}})",
+    "micAutoPlain": "Automat",
+    "micInfo": "Cât vorbește prietenul ăsta pe voice chat în jocurile tale, în loc să scrie. „Vorbit sau scris” de pe pagina Boți setează nivelul general; un prieten căruia îi place micul vorbește mult peste el, unul timid mai mult scrie. Automat se ia după cum e: cât vorbește, ce vârstă are, cât îi place să se dea mare."
+  },
+  "make": {
+    "title": "Creează un prieten",
+    "note": "Un card de jucător ca în Career: împarți punctele ({{budget}}) pe aim, reflexe, sânge rece, joc de echipă și utility. Agresivitatea e gratuită.",
+    "name": "Nume",
+    "kind": "Tip",
+    "kindMade": "Inventat",
+    "kindReal": "După un jucător real",
+    "realRule": "Bazat pe un jucător real: chatul ține doar de personalitate și nu afirmă niciodată nimic despre persoana reală. Tu răspunzi pentru el când îl partajezi.",
+    "arch": "Tip de om",
+    "archNone": "Ales după nume",
+    "traits": "Trăsături",
+    "traitAny": "Oricare",
+    "pos": "Poziție",
+    "gun": "Armă",
+    "left": "Puncte rămase: {{count}}",
+    "over": "Puncte peste buget: {{count}}",
+    "add": "Adaugă prieten",
+    "adding": "Se salvează…",
+    "cancel": "Anulează",
+    "added": "{{name}} e acum pe lista ta de prieteni."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Reflexe",
+    "nerve": "Sânge rece",
+    "teamwork": "Joc de echipă",
+    "utility": "Utility",
+    "aggression": "Agresivitate"
+  },
+  "career": {
+    "recruitTitle": "Boți prieteni la probe",
+    "recruitNote": "Și prietenii tăi pot da probe. Îi cunoști, așa că li se văd cifrele.",
+    "recruit": "Adu la probe",
+    "recruiting": "Se salvează…",
+    "recruited": "{{name}} dă probe.",
+    "there": "În acest Career",
+    "mark": "Prieten",
+    "none": "Încă nu ai boți prieteni. Creează câțiva pe pagina Oameni.",
+    "ringerTitle": "Înlocuitor",
+    "ringerNote": "Un bot prieten ține locul cuiva doar în seara următoare, apoi pleacă acasă.",
+    "ringerShort": "Nu ai destui titulari: un înlocuitor umple golul.",
+    "friend": "Prieten",
+    "sitout": "Stă pe bancă",
+    "pickFriend": "Alege un prieten",
+    "pickSitout": "Alege cine stă pe bancă",
+    "bring": "Adu un înlocuitor",
+    "bringing": "Se salvează…",
+    "brought": "{{name}} joacă seara următoare ca înlocuitor.",
+    "playing": "{{name}} e înlocuitorul tău în seara următoare.",
+    "satOut": "{{name}} stă pe bancă.",
+    "sendHome": "Trimite acasă",
+    "sending": "Se salvează…",
+    "notNow": "Un înlocuitor e pentru următorul scrim sau meci, înainte să înceapă."
+  },
+  "errors": {
+    "unreachable": "Nu s-a putut contacta aplicația."
+  }
+}

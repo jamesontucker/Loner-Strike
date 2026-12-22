@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "Ce le poți spune boților",
-    "note": "Merge orice formulare apropiată de astea, pe chatul echipei, cu „Boții îți răspund” activat. Începe cu numele unui bot ca să-l întrebi doar pe el. Fiecare bot decide după personalitate: un lurker poate ignora un call, unul cu bani îți poate lua AWP-ul ăla și de cele mai multe ori cineva răspunde.",
+    "note": "Merge orice formulare apropiată de astea, pe chatul echipei, cu „Boții îți răspund” activat. Începe cu numele unui bot ca să-l întrebi doar pe el. Când sunteți mai mulți oameni, un bot strigat pe nume îl ascultă pe ultimul care l-a întrebat, iar ceilalți sunt împărțiți egal. Fiecare bot decide după personalitate: un lurker poate ignora un call, unul cu bani îți poate lua AWP-ul ăla și de cele mai multe ori cineva răspunde.",
     "group": {
       "moving": "Mișcare",
+      "time": "Cât timp",
+      "teamwork": "Joc de echipă",
       "buying": "Cumpărare",
       "grenades": "Grenade",
       "callouts": "Callout-uri",
       "bomb": "Bomba",
       "questions": "Întrebări",
+      "games": "Jocuri",
       "fun": "Doar de distracție"
     },
     "lines": {
-      "moving": "hai b, rush a, split a, toti mid, b incet, fake b, inapoi, atentie la flanc, dupa mine, fa-mi trade, vino aici, stai aici, nvm",
-      "buying": "eco, force, full buy, ia-mi cineva un awp, da-mi un ak, da-mi bomba",
-      "grenades": "da-mi un flash, flash long, smoke mid, baga o grenada",
+      "moving": "dupa mine, hai b, rush pe a, rotate, b incet, fake pe b, inapoi, atentie la flanc, vino aici, asteapta aici, wait for my go, be quiet, spread out, you go first, get out of my way, lasa",
+      "time": "hold b for 2 minutes, pana la plant, tot restul rundei, pana zic stop",
+      "teamwork": "fa-mi trade, fa-mi boost, acopera-ma cat plantez, nu da peek asteapta-ma, watch that door, nu mai trageti, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, ia-mi cineva un awp, da-mi un ak, cumpara vesta, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "da-mi un flash, can you guys flash the bomb site, smoke mid, cumparati flash-uri, flash b when we get to the tunnel",
       "callouts": "doi long, awp mid, sunt toti pe b, bomba pe b, unu short e low",
-      "bomb": "planteaza pe b, planteaza aici, da defuse, unde e bomba",
+      "bomb": "planteaza pe b, don't plant yet, da-mi bomba, guard the bomb, da defuse, unde e bomba",
       "questions": "bani?, ce arma?, hp?, cate kill-uri?, ai vesta?, cati au ramas?, unde sunt?, unde esti?, cine are awp?, sunt eco?",
-      "fun": "sari, spam crouch, sprayaza peretele ala"
+      "games": "strat roulette, red light green light, simon says jump, hai la cutite, intrecere pana la b, de-a v-ati ascunselea, pistols only next round",
+      "fun": "copy me, fa ceva nebunesc, hai conga, be my bodyguards, shoot at the sky, throw your gun, disco, danseaza, roast me, sprayaza peretele ala"
     }
   },
   "docs": {
@@ -234,7 +240,7 @@
     "heard": "Ce a auzit (logul lui)",
     "removeOnComputer": "Ca să-l elimini, folosește calculatorul pe care rulează Loner-Strike.",
     "models": "Modele de vorbire și înțelegere",
-    "limits": "Deocamdată doar în engleză. Doar vocea coechipierilor ajunge la boți.",
+    "limits": "Doar vocea coechipierilor ajunge la boți.",
     "installSize": "Instalează ({{size}})",
     "installingPct": "Se instalează… {{pct}}% din {{size}}",
     "installedShort": "Comenzile vocale pentru boți sunt instalate.",
@@ -270,6 +276,7 @@
     "notWorking": "Nu merge: {{reason}}",
     "silentMac": "Niciun sunet de la microfon. Permite Loner-Strike în Configurări sistem, Confidențialitate și securitate, Microfon, apoi oprește și pornește asta din nou.",
     "silentWindows": "Niciun sunet de la microfon. Verifică să nu fie pe mute și că Windows le permite aplicațiilor să-l folosească (Setări, Confidențialitate, Microfon).",
+    "noMic": "N-a fost găsit niciun microfon pe calculatorul ăsta. Conectează unul (sau niște căști cu microfon), apoi oprește și pornește asta din nou. Până atunci, scrie-le boților ordinele.",
     "unsupported": "Comenzile vocale de la microfon merg în aplicațiile de Windows și Mac.",
     "noProgram": "Copia asta de Loner-Strike nu include programul de voce. Reinstalarea aplicației ar trebui să rezolve.",
     "key": "Tasta push-to-talk",
@@ -291,7 +298,8 @@
     "askFirst": "Pornești comenzile vocale pentru boți? Cât hostezi un joc de pe pagina Joacă, Loner-Strike ascultă microfonul și transformă ce spui în text pe calculatorul ăsta. Nu se păstrează și nu se trimite niciun sunet nicăieri și se înțelege doar vocea ta.",
     "askFirstPtt": "Push-to-talk pune un bind de tastă în userconfig.cfg.",
     "askInstall": "Are nevoie întâi de modelele de vorbire ({{size}}), instalate o singură dată pe calculatorul ăsta și comune cu vocea serverelor tale.",
-    "turnOn": "Pornește"
+    "turnOn": "Pornește",
+    "languageAndModel": "Limba și modelul de vorbire"
   },
   "voiceChoice": {
     "language": "Limba în care vorbești",
@@ -304,9 +312,11 @@
     "baseInfo": "Rapid: aude o replică scurtă în mult sub o secundă pe majoritatea calculatoarelor, iar descărcarea e mai mică. Alegerea potrivită pentru majoritatea jucătorilor.",
     "smallInfo": "Mai precis, mai ales cu zgomotul jocului pe fundal și în limbile pe care Base le greșește des, dar cam de trei ori mai lent și cu o descărcare mai mare. Pentru calculatoare puternice.",
     "smallSlow": "Pe calculatorul ăsta, Small poate avea nevoie de câteva secunde ca să audă fiecare replică. Base e mai rapid.",
-    "recommended": "Recomandat pentru PC-ul ăsta",
+    "recommended": "Recomandat pentru calculatorul ăsta",
     "downloaded": "Descărcat",
-    "notDownloaded": "Se descarcă dacă îl alegi"
+    "notDownloaded": "Se descarcă dacă îl alegi",
+    "baseShort": "Rapid, potrivit pentru majoritatea jucătorilor",
+    "smallShort": "Mai precis, cam de trei ori mai lent"
   },
   "files": {
     "parts_one": "{{count}} parte",
@@ -407,6 +417,7 @@
     "stopRecPlain": "Oprește înregistrarea",
     "record": "Înregistrează demo",
     "more2": "Mai mult",
+    "controls": "Controalele jocului",
     "chooseMap": "Alege o hartă",
     "changeMapBtn": "Schimbă harta",
     "cancel": "Anulează",
@@ -438,6 +449,8 @@
       "8": "Muzică din jocuri video, în eter din 2003",
       "9": "Hituri din anii 2000",
       "10": "Nu metal, de la Korn la Linkin Park",
+      "11": "Rap și R&B din anii 2000, de la Generations, postul hip-hop din Paris",
+      "12": "R&B de colecție din anii '90 și 2000",
       "13": "Ambient și downtempo",
       "14": "Texturi ambient fără beat",
       "15": "Hip-hop instrumental și future soul",

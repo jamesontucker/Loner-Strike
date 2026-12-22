@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Caută, de exemplu „spawn” sau „door”",
   "follow": "Urmărește",
   "following": "Se urmărește",
+  "you": "Tu ({{name}})",
   "go": "Mergi la {{classname}}",
   "gravityZones": "Zone de gravitație",
   "greenAreasShelteredRed": "Zonele verzi sunt adăpostite, cele roșii deschise. Alege o zonă ca să vezi cât e de deschisă în 16 direcții (galben ghemuit, albastru în picioare).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: zone adăpostite; {{bad}}: zone deschise. Alege o zonă ca să vezi cât e de deschisă în 16 direcții (galben ghemuit, albastru în picioare).",
   "group": "Grup",
   "heatMap": "Heat map",
   "height": "Înălțime",
@@ -53,7 +55,7 @@
   "now": "Chiar acum",
   "keepCameraPlayerOrbit": "Ține camera pe jucătorul ăsta (vedere Orbită)",
   "killed": "{{killer}} l-a omorât pe {{victim}}",
-  "knowledgeBuiltDifferentNav": "Cunoștințele au fost făcute pentru alt nav. Joacă din nou harta cu boți ca să le refaci.",
+  "knowledgeBuiltDifferentNav": "Cunoștințele au fost făcute pentru alt nav. Se refac oricând harta rulează cu boți.",
   "layers": "Straturi",
   "leads": "Duce la",
   "locksAll": "Încuietori (toate)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Se citește ce au învățat boții…",
   "recentNotes": "Note recente",
   "redMarksKillsPink": "Semnele roșii sunt kill-uri, cele roz sunt căderi. Spațiu redă și pune pauză.",
+  "redMarksKillsPink_cvd": "{{Kill}} (cruci): kill-uri; {{fall}} (cruci cu o linie de unde stătea jucătorul): căderi. Spațiu redă și pune pauză.",
   "replay": "Replay",
   "rotatingButtons": "Butoane care se rotesc",
   "rotatingDoors": "Uși care se rotesc",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Zone alunecoase",
   "solidWallsEntities": "Pereți solizi (entități)",
   "spawnPointsTOrange": "Puncte de spawn (T portocaliu, CT albastru), lumini, iteme, sunete și alte marcaje.",
+  "spawnPointsTOrange_cvd": "Puncte de spawn (T {{t}}, CT {{ct}}), lumini, iteme, sunete și alte marcaje.",
   "spawnsItems": "Spawnuri și iteme",
   "speed": "Viteză",
   "spinningParts": "Părți care se învârt",
@@ -179,6 +183,7 @@
   "corners": "Colțuri",
   "pickAreaAnglesBots": "Alege o zonă ca să vezi unghiurile pe care le urmăresc boții din ea; mai luminos = mai important.",
   "mapWalkableAreasBots": "Harta zonelor pe care pot merge boții ca să se deplaseze. Zonele la care nu duce nicio altă zonă (insule) apar cu roșu; legăturile într-un singur sens cu portocaliu.",
+  "mapWalkableAreasBots_cvd": "Harta zonelor pe care pot merge boții ca să se deplaseze. Zonele la care nu duce nicio altă zonă (insule) au culoarea: {{bad}}; legăturile într-un singur sens: {{trap}}.",
   "yellowLineHeadingYellow": "Linia galbenă arată încotro se duce; un stâlp galben e un zgomot pe care l-a auzit.",
   "world": "worldul",
   "cutOffRest_one": ", {{count}} izolată de rest",
@@ -214,5 +219,7 @@
     "east": "Est",
     "south": "Sud",
     "west": "Vest"
-  }
+  },
+  "playAll": "Redă tot",
+  "knowledgeHow": "Boții își formează cunoștințele despre hartă (linii de vedere, adăposturi, unghiuri) din nav oricând harta rulează cu boți: în jocul tău, pe un server sau în Simulatorul de hărți. Durează câteva minute și se salvează pe parcurs."
 }

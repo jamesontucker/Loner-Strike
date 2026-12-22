@@ -1,0 +1,193 @@
+{
+  "title": "Descărcări",
+  "button": "Descărcări",
+  "buttonLabel_one": "Descărcări: {{count}} în curs, {{pct}}%",
+  "buttonLabel_few": "Descărcări: {{count}} în curs, {{pct}}%",
+  "buttonLabel_other": "Descărcări: {{count}} în curs, {{pct}}%",
+  "buttonWaiting": "Descărcări: se așteaptă o nouă încercare",
+  "close": "Închide",
+  "pause": "Pauză",
+  "resume": "Continuă",
+  "pausing": "Se pune pe pauză…",
+  "resuming": "Se reia…",
+  "pauseAll": "Pauză la toate",
+  "resumeAll": "Continuă toate",
+  "cancel": "Anulează descărcarea",
+  "cancelling": "Se anulează…",
+  "cancelAsk": "{{name}}: anulezi descărcarea? Ce s-a descărcat până acum ({{got}} din {{size}}) se șterge, iar funcția se oprește. Pornește-o din nou ca s-o descarci de la început.",
+  "pausedAt": "Pe pauză la {{pct}}%",
+  "of": "{{pct}}% din {{size}}",
+  "starting": "Se pornește…",
+  "paused": "Pe pauză",
+  "retrying": "Conexiunea a căzut. Se încearcă din nou…",
+  "lowSpace": "Pe pauză: spațiu insuficient. E nevoie de {{need}} liberi pe {{place}}, sunt {{free}}. Eliberează spațiu și descărcarea continuă singură.",
+  "lowSpaceShort": "Pe pauză: spațiu insuficient",
+  "waitingRetry": "Se așteaptă o nouă încercare: {{list}}",
+  "note": "Descărcările continuă singure cât e deschis Loner-Strike și reiau de unde au rămas data viitoare când îl deschizi.",
+  "manage": "Descărcări și funcții",
+  "nothing": "Nimic nu se descarcă.",
+  "failed": "Nu s-au putut schimba descărcările.",
+  "what": {
+    "ai": "Conversația AI",
+    "speech": "modelul de vorbire",
+    "orders": "modelul de ordine",
+    "live": "modelul de voce pentru replici live"
+  },
+  "page": {
+    "title": "Descărcări și funcții",
+    "note": "Tot ce descarcă Loner-Strike pentru calculatorul ăsta, într-un singur loc. Jocul tău și serverele tale de aici îl folosesc în comun.",
+    "machine": "Calculatorul ăsta: fire de execuție {{cores}} · memorie {{ram}}",
+    "machineGpu": "Calculatorul ăsta: fire de execuție {{cores}} · memorie {{ram}} · {{gpu}}",
+    "noCard": "nicio placă video pe care s-o poată folosi",
+    "loadFailed": "Nu s-au putut încărca descărcările. Încearcă din nou peste puțin timp.",
+    "runFull": "Rulează instalarea completă",
+    "autoOn": "Pornește funcțiile când li se termină descărcarea",
+    "autoOnNote": "Când e oprit, se descarcă și așteaptă să le pornești tu din Joacă › Boți › AI și voce.",
+    "switchesIn": "Pornește-le, oprește-le și schimbă-le setările în <bots>Joacă › Boți › AI și voce</bots>.",
+    "downloaded": "Descărcat",
+    "notDownloaded": "Nedescărcat",
+    "downloading": "Se descarcă… {{pct}}%",
+    "unpacking": "Se dezarhivează…",
+    "download": "Descarcă",
+    "downloadSize": "Descarcă {{size}}",
+    "remove": "Elimină",
+    "removing": "Se elimină…",
+    "starting": "Se pornește…",
+    "switching": "Se schimbă…",
+    "saving": "Se salvează…",
+    "ai": "Conversația AI",
+    "aiNote": "Conversații cu AI: boții răspund ca jucătorii reali și înțeleg ce le ceri.",
+    "aiRemoveAsk": "Elimini {{name}} ({{size}}) de pe calculatorul ăsta? Conversația AI se oprește până o descarci din nou.",
+    "speech": "Model de vorbire",
+    "speechNote": "Pentru „Vorbește cu boții” și comenzile vocale de pe serverele tale de aici.",
+    "speechRemoveAsk": "Elimini modelul de vorbire? Comenzile vocale se opresc pe toate serverele de aici, la fel și „Vorbește cu boții”.",
+    "orders": "Model de ordine",
+    "ordersNote": "Vine cu Conversația AI sau cu modelul de vorbire: boții înțeleg ordinele oricum ar fi formulate.",
+    "ordersRemoveAsk": "Elimini modelul de ordine ({{size}})? Boții tot ascultă ordinele pe care le știu.",
+    "pack": "Pachetul de voci al boților",
+    "packNote": "Vocile boților. Vine și singur prima dată când hostezi un joc.",
+    "packNotYet": "Încă indisponibil",
+    "live": "Model de voce pentru replici live",
+    "liveNote": "Face replicile pe care pachetul de voci nu le are, cu vocea botului. Rulează doar cât e hostat un joc aici.",
+    "liveRemoveAsk": "Elimini modelul de voce ({{size}})? Replicile live se opresc. Pachetul de voci rămâne.",
+    "kept": "Moduri și hărți păstrate pentru reinstalare",
+    "keptNote": "Ca reinstalarea să nu le descarce din nou.",
+    "light": "Ușor",
+    "full": "Complet",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Recomandat pentru PC-ul ăsta",
+    "ok": "Merge pe PC-ul ăsta",
+    "slow": "Lent pe PC-ul ăsta"
+  },
+  "fitWhy": {
+    "card": "Merge cel mai bine cu o placă video",
+    "apple": "Rulează pe grafica cipului",
+    "measured": "Așa cum s-a măsurat pe calculatorul ăsta",
+    "memory": "Are nevoie de 16 GB de memorie pe Mac",
+    "small-card": "Placa video e prea mică pentru el",
+    "no-card": "Are nevoie de o placă video pe care s-o poată folosi"
+  },
+  "linkGetMore": "Funcții AI și alte descărcări: Descărcări și funcții",
+  "linkBots": "Descărcări, dimensiuni și eliminare: Setări › Descărcări și funcții",
+  "specs": {
+    "needs": "De ce are nevoie:",
+    "here": {
+      "rec": "Merge bine pe calculatorul ăsta:",
+      "ok": "Merge pe calculatorul ăsta:",
+      "slow": "Lent pe calculatorul ăsta:",
+      "no": "Nu poate rula pe calculatorul ăsta:"
+    },
+    "why": {
+      "measured": "un ordin a durat {{ms}} ms aici.",
+      "card": "rulează pe placa video ({{gpu}}).",
+      "cpu": "rulează pe procesor (fire de execuție: {{cores}}).",
+      "few-threads": "fire de execuție: {{cores}}, deci puțin mai lent.",
+      "apple": "un cip Apple cu 16 GB îl rulează repede.",
+      "not-measured": "e ales după ce cel mic a rulat aici și a arătat că e destul de rapid.",
+      "fits": "fire de execuție: {{cores}}, memorie: {{ram}}.",
+      "full-fits": "merge și Complet, care vorbește mai bine.",
+      "below-min": "fire de execuție: {{cores}}, memorie: {{ram}}: sub ce îi trebuie.",
+      "near-min": "fire de execuție: {{cores}}, memorie: {{ram}}: ajunge, dar e puțin sub recomandat.",
+      "any": "nu rulează nimic, replicile sunt făcute dinainte.",
+      "no-avx2": "procesorul nu are AVX2 (Intel dinainte de 2013, AMD dinainte de 2015).",
+      "live": {
+        "measured": "o replică făcută aici a venit la timp.",
+        "apple": "un cip Apple cu 16 GB face o replică în cam o jumătate de secundă.",
+        "memory": "un Mac are nevoie de 16 GB de memorie pentru el.",
+        "card": "{{gpu}} are loc pentru el.",
+        "small-card": "{{gpu}} are prea puțină memorie proprie pentru el; pe procesor, o replică durează cam 5 s.",
+        "no-card": "nu există nicio placă video pe care s-o poată folosi; pe procesor, o replică durează cam 5 s.",
+        "measuredSlow": "o replică făcută aici a durat peste 3 s, așa că boții spun replicile din pachet și scriu restul."
+      }
+    },
+    "more": "Minim, recomandat și calculatoare mai lente",
+    "min": "Minim:",
+    "rec": "Recomandat:",
+    "weaker": "Pe un calculator mai lent:",
+    "measured": "Măsurat pe:",
+    "estimated": "(estimat din măsurători)",
+    "feature": {
+      "orders_small": {
+        "name": "Înțelegerea ordinelor (mic)",
+        "short": "Merge pe majoritatea PC-urilor. O placă video îl face mai rapid, dar nu e necesară.",
+        "min": "Un procesor cu AVX2 (Intel din 2013, AMD din 2015), 2 fire de execuție libere și 4 GB de memorie; 0,4 GB pe disc. Nu e nevoie de placă video.",
+        "rec": "4 fire de execuție și 8 GB sau orice placă video cu 1 GB liber: ordinele sunt înțelese în mult sub o jumătate de secundă.",
+        "weaker": "Un ordin care nu e înțeles în 1,5 s ajunge la recunoașterea de fraze a jocului, deci ordinele simple ca „hold B” sau „rush A” tot merg. Fără AVX2, recunoașterea de fraze citește toate ordinele."
+      },
+      "orders_big": {
+        "name": "Înțelegerea ordinelor (mare)",
+        "short": "Înțelege mai mult. Merge cel mai bine cu o placă video cu 2 GB liberi sau cu un cip Apple cu 16 GB.",
+        "minDisk": "Un procesor cu AVX2, 4 fire de execuție și 8 GB de memorie; {{disk}} pe disc.",
+        "rec": "O placă video cu 2 GB liberi (cam 40 ms pe ordin) sau un cip Apple cu 16 GB. Doar pe procesor durează între 0,6 și 1,3 s.",
+        "weaker": "E ales doar unde răspunde în cam o secundă; în rest se folosește cel mic, iar un ordin neînțeles în 1,5 s ajunge la recunoașterea de fraze."
+      },
+      "ai_light": {
+        "name": "Conversația AI (Ușor)",
+        "short": "Merge pe majoritatea PC-urilor din ultimii zece ani: 4 fire de execuție și 8 GB de memorie.",
+        "min": "4 fire de execuție și 8 GB de memorie (folosește între 1,2 și 1,6 GB cât rulează); 0,55 GB pe disc. Nu e nevoie de placă video: rulează pe orice procesor pe 64 de biți și alege cea mai rapidă variantă pentru el.",
+        "rec": "8 fire de execuție: un răspuns în cam 1–2,5 s. Pe o placă video cu loc pentru el (Vulkan: NVIDIA, AMD sau Intel; cam 1 GB pe lângă replicile live și modelul de ordine), cam 0,2 s. Un cip Apple răspunde în cam o zecime de secundă.",
+        "weaker": "Un răspuns care nu e gata la timp devine o replică scrisă, deci boții răspund mereu; pe un calculator mai lent, mai multe dintre ele sunt replici scrise."
+      },
+      "ai_full": {
+        "name": "Conversația AI (Complet)",
+        "short": "Are nevoie de un procesor puternic (12 fire de execuție și 16 GB de memorie, recomandat 16 fire) sau de o placă video cu cam 2 GB liberi.",
+        "min": "6 nuclee / 12 fire de execuție și 16 GB de memorie (folosește cam 2,7 GB cât rulează); 1,3 GB pe disc. Nu e nevoie de placă video.",
+        "rec": "O placă video cu cam 2 GB liberi pe lângă replicile live și modelul de ordine: un răspuns în cam 0,25 s. Pe procesor, 8 nuclee / 16 fire de execuție și 16 GB sau mai mult: cam 1,5–3 s. Un cip Apple răspunde în cam 0,2 s.",
+        "weaker": "Sub 12 fire de execuție sau 16 GB tot merge, dar răspunsurile vin mai încet și mai multe devin replici scrise: acolo Ușor e alegerea mai bună."
+      },
+      "voices_pack": {
+        "name": "Vocile boților (pachetul de voci)",
+        "short": "Merge pe orice calculator: replicile sunt făcute dinainte.",
+        "minDisk": "Orice calculator; {{disk}} pe disc.",
+        "rec": "Orice calculator.",
+        "weaker": "Nu rulează nimic: replicile sunt redate așa cum sunt."
+      },
+      "voices_live": {
+        "name": "Replici live",
+        "short": "Are nevoie de o placă video cu 4 GB (recomandat 6 GB) sau de un cip Apple cu 16 GB.",
+        "min": "O placă video cu 4 GB de memorie proprie (NVIDIA, AMD sau Intel, prin Vulkan) sau un cip Apple M cu 16 GB; 2,3 GB pe disc.",
+        "rec": "O placă video cu 6 GB sau mai mult: o replică în cam o jumătate de secundă (0,7 s într-un meci pe un RTX 2080 Ti). Un cip Apple M cu 16 GB sau mai mult: cam 0,5 s.",
+        "weaker": "Pe procesor, o replică durează cam 5 s, prea încet ca să fie spusă live: boții spun ce are pachetul de voci și scriu restul. Dacă o replică durează aici peste 3 s, replicile live se opresc singure."
+      },
+      "speech_base": {
+        "name": "Vorbește cu boții (Base)",
+        "short": "Merge pe majoritatea PC-urilor: un procesor din 2015 încoace (cu AVX2).",
+        "min": "Un procesor cu AVX2 (Intel din 2013, AMD din 2015) și 4 fire de execuție; 0,15 GB pe disc. Nu e nevoie de placă video.",
+        "rec": "8 fire de execuție sau mai multe: o replică scurtă e auzită în cam 0,25–0,4 s. Cu o placă video (Vulkan: NVIDIA, AMD sau Intel), în cam o zecime de secundă.",
+        "weaker": "Cu mai puține fire de execuție, ce ai spus apare mai greu (cam 0,7 s pe 2). Fără AVX2 nu poate rula: scrie-ți ordinele în chat."
+      },
+      "speech_small": {
+        "name": "Vorbește cu boții (Small)",
+        "short": "Aude corect mai multe cuvinte. Are nevoie de 16 fire de execuție (recomandat 24) sau de o placă video.",
+        "min": "16 fire de execuție cu AVX2; 0,2 GB pe disc.",
+        "rec": "O placă video (Vulkan: NVIDIA, AMD sau Intel): o replică scurtă în cam 0,1 s (0,3 s într-un meci, cu tot cu finalul replicii). Pe procesor, 24 de fire de execuție sau mai multe: cam 0,7 s.",
+        "weaker": "Sub 16 fire de execuție, o replică e auzită abia după cam 2 s: acolo Base e alegerea mai bună."
+      }
+    }
+  }
+}

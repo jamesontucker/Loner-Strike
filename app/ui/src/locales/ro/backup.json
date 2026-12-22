@@ -5,8 +5,19 @@
     "bans": "Jucători și IP-uri banate, plus mute-uri",
     "rotation": "Map cycle-ul, rotația fiecărui mod și hărțile favorite",
     "plugins": "Pluginurile adăugate de tine pe pagina Moduri",
+    "creations": "Armele, clasele, creaturile și valurile din studiouri, cu modelele și sunetele pe care le folosesc, grafurile și setările modurilor din Studioul de moduri, sursa din Studioul de pluginuri și skinurile din Studioul de skinuri",
     "content": "Hărți, modele și sunete adăugate de tine, muzica de rundă și skinurile, plus descărcările de pe GameBanana. Pentru jocul tău, hărțile copiate de mână se deosebesc de cele Valve doar când un server de aici are fișierele Valve pentru comparație",
     "mods": "Modurile și addon-urile instalate"
+  },
+  "toBuild": {
+    "title": "Moduri de compilat din nou",
+    "build": "Compilează",
+    "building": "Se compilează…",
+    "built": "Modul {{name}} s-a compilat. Poți să-l joci acum.",
+    "done": "Compilat",
+    "failed": "Modul {{name}} are mai întâi probleme de reparat. Deschide-l în Studioul de moduri.",
+    "studio": "Deschide în Studioul de moduri",
+    "community": "Deschide Comunitatea"
   },
   "prefsNote": "Verificarea actualizărilor la pornirea aplicației, menținerea serverelor pornite când se închide aplicația și notificările de intrare și de ajutoare. Nu și accesul de pe telefon, jocul ales sau folderele: acestea țin de acest calculator.",
   "passwordsNote": "Parola de consolă (RCON), parola de intrare, parola de spectator HLTV, webhookurile Discord, tokenul tunelului pentru statusul site-ului și parolele din fișierele de setări (rcon_password și sv_password în server.cfg, parolele adminilor în users.ini). Sunt blocate cu parola pe care o alegi aici și cerute la restaurare.",

@@ -36,7 +36,7 @@
   "banNote": {
     "lift": "Un admin sau proprietarul îl poate scoate din Moderare, Banuri.",
     "liftYou": "Îl poți scoate din Moderare, Banuri.",
-    "timed": "Un ban pe timp limitat se termină și dacă jocul sau serverul repornește."
+    "timedKept": "Rămâne valabil și după reporniri și actualizări: Loner-Strike îl pune la loc cât e deschis."
   },
   "banning": "Se dă ban…",
   "bringing": "Se aduce…",

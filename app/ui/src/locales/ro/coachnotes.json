@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Unde s-a întâmplat",
+    "yourDeaths": "Morțile voastre",
+    "theirDeaths": "Morțile lor",
+    "noMap": "Harta coach-ului are nevoie de {{map}} în jocul tău.",
+    "loading": "Se încarcă harta coach-ului…",
+    "death": "Runda {{round}}, {{t}} s: {{by}} i-a dat kill lui {{of}}",
+    "pin": "Nota {{n}}",
+    "label": "Harta coach-ului pentru {{map}}: morțile voastre, ale lor și unde arată notițele coach-ului",
+    "drawing": "Se desenează harta…",
+    "noPicture": "Imaginea hărții n-a putut fi desenată; morțile și notițele se văd totuși."
+  },
+  "words": {
+    "writing": "Coach-ul scrie…",
+    "written": "Notiță scrisă"
+  },
+  "half": {
+    "title": "Pauză: coach-ul",
+    "score": "{{us}} : {{them}} după {{round}} runde",
+    "kind": {
+      "keep": "Merge",
+      "cost": "Vă costă",
+      "try": "Repriza următoare",
+      "later": "Când sunteți iar {{side}}"
+    },
+    "none": "Nimic n-a ieșit în evidență în prima repriză.",
+    "what": "Din ce s-a întâmplat în prima repriză: banii, morțile, trade-urile, bombsite-urile lor și planurile voastre."
+  }
+}

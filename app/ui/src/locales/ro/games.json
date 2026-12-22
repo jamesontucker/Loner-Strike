@@ -24,13 +24,13 @@
     "4": "Jucători noi: reacționează greu, sprayază și ratează mult",
     "1": "Un server public tipic: câțiva jucători buni, cei mai mulți medii, unii slabi",
     "8": "Fiecare altfel, de la începători la foarte buni. Un obișnuit își păstrează nivelul",
-    "9": "Prieteni la net: toate nivelurile, multă hăhăială și joc împreună",
-    "2": "Jucători solizi care joacă în echipă",
+    "9": "Prieteni la net: toate nivelurile, multă hăhăială și joc împreună, cu tactici de epocă mai simple pe hărțile fără Tacticile tale",
+    "2": "Jucători solizi care joacă în echipă. Pe hărțile fără Tacticile tale joacă tactici de epocă mai simple",
     "3": "Experimentați: rapizi, preciși, rafale scurte",
     "10": "Aim bun, lenți și metodici. Campează mult și vorbesc rar",
-    "5": "Foarte buni și concentrați. Dau bhop între lupte",
+    "5": "Foarte buni și concentrați. Dau bhop între lupte și joacă tacticile pro ale epocii pe hărțile fără Tacticile tale",
     "6": "Un server de hackeri: toți au cheaturi (wallhack, aimbot, spinbot, triggerbot), fiecare în felul lui",
-    "7": "Totul la maximum. Aproape fiecare glonț de lângă tine e headshot"
+    "7": "Totul la maximum. Aproape fiecare glonț de lângă tine e headshot, iar pe hărțile fără Tacticile tale joacă tacticile pro ale epocii"
   },
   "botsNote": {
     "waiting": "Boții intră când intră cineva",

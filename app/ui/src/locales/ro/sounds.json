@@ -120,6 +120,8 @@
   "moved": "Mutat",
   "nameOn": "{{name}}: activat",
   "nameOff": "{{name}}: dezactivat",
+  "turningOn": "Se pornește: {{name}}…",
+  "turningOff": "Se oprește: {{name}}…",
   "byAuthor": "de {{author}}",
   "nextMapNote": "Schimbările de sunet încep de la harta următoare.",
   "turning": {

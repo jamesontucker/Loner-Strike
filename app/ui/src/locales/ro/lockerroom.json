@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} a așteptat răspunsul tău. N-ai răspuns înainte de seara următoare, așa că clanul a luat-o ca:",
+  "noAnswerAll": "Nimeni n-a răspuns înainte de seara următoare, așa că clanul a luat-o ca:",
+  "ui": {
+    "why": "Ce se întâmplă",
+    "does": "Ce face",
+    "nothing": "Doar vorbe: nu se schimbă nimic",
+    "defaultNote": "Dacă nu răspunzi până începe seara următoare, se alege pentru tine răspunsul {{n}}.",
+    "mustAnswer": "Răspunde la asta înainte să înceapă seara următoare.",
+    "showEffects": "Arată ce face fiecare răspuns",
+    "hideEffects": "Ascunde ce face fiecare răspuns",
+    "waiting": "Se așteaptă răspunsul tău",
+    "cantAfford": "Fondul clanului are ${{fund}}: nu ajunge pentru asta."
+  },
+  "fx": {
+    "feelUp": "{{who}} te place mai mult",
+    "feelUpBig": "{{who}} te place mult mai mult",
+    "feelDown": "{{who}} te place mai puțin",
+    "feelDownBig": "{{who}} te place mult mai puțin",
+    "moraleUp": "{{who}} are moralul mai sus",
+    "moraleDown": "{{who}} are moralul mai jos",
+    "otherUp": "{{who}} te place mai mult",
+    "otherDown": "{{who}} te place mai puțin",
+    "teamUp": "Crește moralul întregului clan",
+    "teamDown": "Scade moralul întregului clan",
+    "fundOut": "${{n}} ies din fondul clanului",
+    "fundIn": "${{n}} intră în fondul clanului",
+    "start": "{{who}} joacă de la început meciul următor (iese titularul cu forma cea mai slabă)",
+    "sitOut": "{{who}} stă pe bancă la meciul următor (joacă rezerva)",
+    "sitOutNoBench": "Nu e nimeni pe bancă, deci {{who}} joacă totuși meciul următor",
+    "heatUp": "Rivalitatea se încinge",
+    "heatDown": "Rivalitatea se răcește",
+    "repUp": "Crește reputația clanului tău",
+    "repDown": "Scade reputația clanului tău",
+    "remembersGood": "{{who}} ține minte (o amintire bună)",
+    "remembersBad": "{{who}} ține minte (o amintire neplăcută)",
+    "someone": "Cineva",
+    "morale": "Moralul schimbă felul în care joacă boții: un moral scăzut înseamnă mai mult tilt și clutch-uri neglijente, unul ridicat, clutch-uri mai sigure."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} a jucat cel mai bine din clan în scrimul cu {{vs}} (kill-uri: {{k}}, morți: {{d}}). O vorbă de la tine după o seară bună îi crește părerea despre tine.",
+    "scrimWorst": "{{asker}} a avut cel mai greu scrim din clan (kill-uri: {{k}}, morți: {{d}}), în timp ce {{star}} a carat. Cum reacționezi îi influențează moralul înainte de meci.",
+    "move": "{{asker}} nu poate juca la ora obișnuită în seara de meci. Dacă muți meciul, rămâne în echipă, dar enervezi pe cineva din clan care se culcă devreme; cu o rezervă, joacă cine e pe bancă.",
+    "poach": "{{asker}} are o ofertă de la clanul {{vs}}. Dacă iei tricouri din fondul clanului, arăți că-ți pasă; dacă îi dai drumul, doare.",
+    "afterWin": "Ați bătut clanul {{vs}} cu {{us}}-{{them}}. {{asker}} e în toane bune: e un moment bun să întărești spiritul clanului, fără niciun cost.",
+    "afterLoss": "Ați pierdut cu {{us}}-{{them}}, iar {{asker}} dă vina pe {{blamed}} (de câte ori a fost prima victimă din rundă: {{od}}). Cine primește sprijinul tău te place mai mult; cealaltă parte, mai puțin.",
+    "rivalTaunt": "Un jucător din clanul cu care tocmai ați jucat vorbește pe #find-a-scrim. Un răspuns politicos ține lucrurile calme; trash talk-ul încinge rivalitatea.",
+    "rivalSalty": "Un jucător din clanul pe care tocmai l-ați bătut își caută scuze pe #find-a-scrim. Un răspuns elegant ține lucrurile calme; dacă le mai dai una peste nas, rivalitatea se încinge.",
+    "bench": "{{asker}} stă pe bancă și vrea să joace de la început. Dacă îi promiți asta, intră în locul titularului cu forma cea mai slabă la meciul următor.",
+    "late": "{{asker}} are moralul la pământ și întârzie. Dacă aștepți, păstrezi bună dispoziția; cu un înlocuitor, stă pe bară la meciul următor.",
+    "cheat": "După o seară mare, cineva a zis că {{asker}} trișează. Dacă îi iei apărarea, crește încrederea; dacă te îndoiești, scade.",
+    "dues": "A venit factura serverului de joc. O poate plăti fondul, poate contribui clanul sau poți trage de timp (lumea ține minte cine a tras de timp).",
+    "kid": "Copilul lui {{asker}} s-a uitat la meci. Un moment mic, dar înseamnă mult.",
+    "music": "{{asker}} a făcut un CD de warmup pentru Vent. E o prostie, dar așa încearcă să motiveze clanul.",
+    "strat": "{{asker}} crede că a găsit un spot secret. Dacă stai să asculți, îi arăți că părerea contează.",
+    "tired": "{{asker}} e în formă proastă și moare de oboseală. Dacă îi spui să se odihnească, arăți că ai încredere în clan; dacă insiști, rămâne în echipă, fără alt cost.",
+    "pcBroke": "Lui {{asker}} i-a murit PC-ul cu o seară înainte de meci. Dacă plătești reparația, joacă la capacitate maximă; cu un laptop, seara va fi mai slabă; sau joacă rezerva.",
+    "lifeAway": "{{asker}} are ceva important de rezolvat în viața reală. Dacă îi dai timp liber, păstrezi bună dispoziția; dacă insiști să rămână, scade moralul.",
+    "claimDemo": "Clanul {{vs}} zice că {{name}} trișează, iar adminii ligii vor să verifice un demo. Dacă îl trimiți, de obicei numele iese curat și reputația ta crește; dacă ignori, zvonul crește.",
+    "sponsorOffer": "Un magazin din zonă vrea să-și pună logo-ul pe clanul tău. Plătește puțin în fiecare săptămână.",
+    "poachOffer": "Alt clan vrea să semneze cu {{asker}}. Fie rămâne în clan, fie îi dai drumul, fie faci transferul pe bani: fiecare variantă îți schimbă rosterul și fondul.",
+    "pickupFind": "{{asker}} a jucat un mix cu {{name}}, care a jucat bine. Dacă îi trimiți o invitație la probe, îi vezi numerele reale înainte să semnezi cu cineva."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} poate lipsi de la meciul cu {{nextVs}} și n-ai pe nimeni pe bancă. Pe vremuri, un înlocuitor de pe #findringer umplea locul; aici un bot prieten poate intra pentru o seară („Echipa > Adu un înlocuitor”).",
+      "say": {
+        "0": "e nunta lu var-miu duminica. eu sunt dj-ul",
+        "1": "pot sa fiu acasa pe la 9:30 poate",
+        "2": "daca nu, pe #findringer stau vreo 40 de insi idle"
+      },
+      "choices": {
+        "0": {
+          "label": "fii acasa la 9. ne trebuie cinci",
+          "reply": "ok. bag tema de la cs la primul dans"
+        },
+        "1": {
+          "label": "du-te. gasesc eu un inlocuitor",
+          "reply": "legenda. adu pe cineva care verifica colturile",
+          "hint": "Adu un bot prieten ca înlocuitor din fila Echipa înainte de meci. Fără el, {{name}} joacă totuși."
+        },
+        "2": {
+          "label": "fa-te dj de pe vent. o sa auzim",
+          "reply": "atunci bag macarena in runda 1"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "Clanul {{vs}} a pierdut cu {{us}}-{{them}} și a depus o contestație la adminii ligii {{league}}. O contestație la care răspunzi cu demo-uri de obicei moare; un scandal public nu ajută numele nimănui.",
+      "say": {
+        "0": "[{{league}}] {{vs}} a depus o contestație pentru meciul vostru ({{us}}-{{them}}). motiv: \"jucător neînregistrat, rates\"",
+        "1": "[{{league}}] vă rugăm să răspundeți în 48 de ore cu demo-uri și screenshoturi. nu discutați acest subiect pe canalele publice"
+      },
+      "choices": {
+        "0": {
+          "label": "trimitem demo-urile si screenshoturile",
+          "reply": "[{{league}}] primit. contestație închisă, rezultatul rămâne. gg"
+        },
+        "1": {
+          "label": "punem contestatia lor pe forum si radem de ea",
+          "reply": "[{{league}}] postarea publică a contestațiilor încalcă regulamentul. avertisment acordat"
+        },
+        "2": {
+          "label": "o ignoram",
+          "reply": "[{{league}}] niciun răspuns. rezultatul rămâne, dar adminii au luat notă"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "Clanul {{vs}} zice că {{name}} a aruncat flash-uri prin bug (un flash aruncat printr-un loc unde orbește, dar nu se vede). Ligile l-au interzis; la WCG a costat trei runde. E loial să-ți aperi jucătorul; e corect să verifici.",
+      "say": {
+        "0": "{{vs}} au facut thread. \"FLASHBUG ABUSE\" cu caps",
+        "1": "zic ca l-am aruncat prin perete intentionat",
+        "2": "l-am aruncat in perete. a trecut prin el. e vina peretelui"
+      },
+      "choices": {
+        "0": {
+          "label": "noi nu folosim buguri. punct",
+          "reply": "pun un gif cu fata mea de ingeras"
+        },
+        "1": {
+          "label": "trimite demo-ul. daca e loc de bug, nu-l mai folosim",
+          "reply": "bine. dar daca nu e bug vreau scuze cu caps"
+        },
+        "2": {
+          "label": "nu-l mai arunca acolo. nu merita sa pierdem la masa verde",
+          "reply": "ok. dar era un spot tare bun"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Liga {{league}} blochează rosterele în curând: după aceea nu mai poate intra sau pleca nimeni până la finalul sezonului (regula epocii împotriva întăririlor de dinainte de playoff). E ultimul moment să semnezi cu cineva sau să dai pe cineva afară la Probe.",
+      "say": {
+        "0": "roster lock in {{lock}} sapt.",
+        "1": "dupa aia, cine e, e",
+        "2": "luam pe cineva de pe #findclan pana se inchide?"
+      },
+      "choices": {
+        "0": {
+          "label": "suntem ok. astia cinci terminam ce am inceput",
+          "reply": "* topic schimbat: \"roster BLOCAT (sufletește). mergem înainte\""
+        },
+        "1": {
+          "label": "ma uit diseara la Probe",
+          "reply": "adu pe cineva care are mic de data asta",
+          "hint": "La Probe semnezi cu jucători sau îi dai afară; se închide la blocarea rosterului."
+        },
+        "2": {
+          "label": "nimeni nu-si are locul sigur pana la lock",
+          "reply": "...misto. ce atmosfera relaxata e aici acum"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "Clanul {{vs}} zice că serverul vostru a avut lag. Pe vremuri, un server prost te costa respect și parteneri de scrim. Un server mai bun costă bani din fond.",
+      "say": {
+        "0": "<{{vs}}> gg dar serverul vostru e cartof. 140 ping de peste drum",
+        "1": "<{{vs}}> data viitoare pe serverul nostru sau nu jucam"
+      },
+      "choices": {
+        "0": {
+          "label": "trecem pe hostul mai bun (${{cost}})",
+          "reply": "<{{vs}}> respect. 30 ping. ok puteti ramane"
+        },
+        "1": {
+          "label": "corect. data viitoare pe serverul vostru",
+          "reply": "<{{vs}}> s-a facut. parola e aceeasi ca de obicei (parola)"
+        },
+        "2": {
+          "label": "lagul e scuza noobilor",
+          "reply": "<{{vs}}> lol ok. spor la scrimuri cu voi insiva"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Liga {{league}} a scos un config nou de ligă, cu reguli pentru rates și scripturi interzise. Configul lui {{name}} încalcă câteva dintre ele. Pentru setări ilegale, ligile dădeau avertismente sau meciul pierdut la masa verde.",
+      "say": {
+        "0": "liga a pus cfg nou. cl_updaterate 101 si gata cu smecheriile cu ex_interp",
+        "1": "si se pare ca bindul meu de jumpthrow e ilegal acum",
+        "2": "am bindul ala din 1.3. e de-al familiei"
+      },
+      "choices": {
+        "0": {
+          "label": "sterge bindul. nu pierdem din cauza unui config",
+          "reply": "adio, prietene. * {{name}} a ieșit (Bind șters)"
+        },
+        "1": {
+          "label": "oricum nu verifica nimeni configurile",
+          "reply": "asta am zis si eu. oglinzii"
+        },
+        "2": {
+          "label": "scriu eu un cfg curat pentru toti cinci",
+          "reply": "cfg_de_la_sefu.cfg. il pun in rama"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} joacă la net, iar netul se închide la miezul nopții. Un meci târziu s-ar putea întrerupe. Fondul clanului poate plăti sesiunea de noapte.",
+      "say": {
+        "0": "atentie. netul se inchide la 12",
+        "1": "patronul a zis ca daca intram in prelungiri trage el cablul din priza",
+        "2": "chiar ar face-o. i-a facut-o odata unui clan intreg de quake"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul plateste noaptea la net (${{cost}})",
+          "reply": "patronul zice mersi si sa plecam pana la 3 va rog"
+        },
+        "1": {
+          "label": "atunci nu intram in prelungiri",
+          "reply": "deci fara presiune. deloc"
+        },
+        "2": {
+          "label": "bagati-l pe patron pe vent, il facem fan",
+          "reply": "zice ca acasa are dial-up. zice ca e o gluma. nu e"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Vine un LAN, iar clanul e aproape de vârf. Pe vremuri, echipele își plăteau singure drumul la LAN-uri: puneau mână de la mână, vindeau lucruri, se rugau de părinți. Fondul clanului poate plăti intrarea sau fiecare își plătește partea.",
+      "say": {
+        "0": "e un lan peste doua weekenduri. $60 intrarea pentru echipa",
+        "1": "mama zice ca ne duce cu masina daca nu mai zicem 'pwned' de fata cu ea",
+        "2": "cine plateste"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul plateste intrarea (${{cost}})",
+          "reply": "* topic schimbat: \"LAN. MERGEM. aduceți prelungitor\""
+        },
+        "1": {
+          "label": "punem toti mana de la mana, ca pe vremuri",
+          "reply": "imi vand colectia de mousepaduri. pe toate trei"
+        },
+        "2": {
+          "label": "nu de data asta. jucam online",
+          "reply": "ok. ii zic mamei ca poate sa-l zica in continuare"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve îi mută pe toți de pe WON pe Steam. CD key-uri vechi, servere lente și loginuri care pică în seara de meci: oricine a prins 2003-2004 își amintește. {{name}} nu mai poate intra.",
+      "say": {
+        "0": "steam zice ca cd key-ul meu e folosit",
+        "1": "e folosit. de mine. de patru ani",
+        "2": "daca ma deconecteaza asta duminica arunc monitorul pe window(s)"
+      },
+      "choices": {
+        "0": {
+          "label": "logheaza-te diseara si nu te mai deloga pana in 2005",
+          "reply": "nu mai inchid pc-ul asta niciodata. acum traieste"
+        },
+        "1": {
+          "label": "suferim toti. party pe vent, il reparam impreuna",
+          "reply": "patru insi citind coduri de eroare cu voce tare. cea mai tare seara din luna asta"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Tocmai a apărut Counter-Strike: Source. Jumătate din scenă zice că 1.6 a murit, cealaltă jumătate zice că Source se joacă de parcă ar fi din săpun. {{name}} vrea să-l încerce.",
+      "say": {
+        "0": "a iesit cs source",
+        "1": "butoaiele CAD",
+        "2": "trecem pe el sau ce facem"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 forever. noi jucam jocul adevarat",
+          "reply": "ok bunicule. * {{name}} se numește acum {{name}}|1.6"
+        },
+        "1": {
+          "label": "joaca-l de distractie, 1.6 pe bune",
+          "reply": "s-a facut. revin cu raport despre butoaie"
+        },
+        "2": {
+          "label": "cine trece pe source zboara din clan",
+          "reply": "wow. ok. era UN butoi"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} a omorât un coechipier în seara asta. Teamkill-urile strică relațiile din clan; cum gestionezi asta decide dacă devine o ceartă.",
+      "say": {
+        "0": "scuze pt tk",
+        "1": "{{withName}} a intrat in sprayul meu. adica IN el"
+      },
+      "choices": {
+        "0": {
+          "label": "se intampla. dai un suc la toata lumea pe vent",
+          "reply": "* {{name}} le dă tuturor un suc virtual"
+        },
+        "1": {
+          "label": "ai grija la spray. ne-a costat runda",
+          "reply": "ok. ok. stiu"
+        },
+        "2": {
+          "label": "{{withName}}, nu mai intra in oameni",
+          "reply": "MERSI"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Ați întors meciul de la cinci runde în urmă și ați bătut clanul {{vs}} cu {{us}}-{{them}}. Serile astea rămân: clanul o să țină minte ce spui.",
+      "say": {
+        "0": "CEEE",
+        "1": "eram morti. eram literalmente morti",
+        "2": "{{us}}-{{them}}. pun tabela de scor in rama"
+      },
+      "choices": {
+        "0": {
+          "label": "nimeni nu renunta in clanul asta. niciodata",
+          "reply": "* topic schimbat: \"NOI NU RENUNȚĂM\""
+        },
+        "1": {
+          "label": "frumos. data viitoare sa nu mai fim cu cinci in urma",
+          "reply": "corect. dar totusi CEEE"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Înfrângeri la rând: {{streak}}. Moralul scade într-o pasă proastă, iar boții cu moral scăzut intră mai ușor în tilt. Acum contează ce spune căpitanul.",
+      "say": {
+        "0": "{{streak}} la rand",
+        "1": "am verificat. suntem inca un clan. legal",
+        "2": "ce schimbam"
+      },
+      "choices": {
+        "0": {
+          "label": "nimic. suntem aproape. acelasi plan, aim mai bun",
+          "reply": "ok. avem incredere in plan. iar"
+        },
+        "1": {
+          "label": "planuri noi. trec prin Tactici saptamana asta",
+          "reply": "in sfarsit. voiam sa propun 'castigam'"
+        },
+        "2": {
+          "label": "locul fiecaruia e pe masa",
+          "reply": "* {{name}} setează modul +m. nimeni nu zice nimic un minut"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Sunteți pe primul loc în liga {{league}}. Acum se uită toată lumea la voi: și modestia, și sărbătoreala își au fanii în clan.",
+      "say": {
+        "0": "suntem PRIMII",
+        "1": "am dat refresh la clasament de 40 de ori. tot primii"
+      },
+      "choices": {
+        "0": {
+          "label": "pune asta pe site. sa vada toti",
+          "reply": "stire pusa. 'PLECATI CAPUL' in titlu. prea mult?"
+        },
+        "1": {
+          "label": "primul loc in saptamana {{week}} nu inseamna nimic. munciti in continuare",
+          "reply": "ok tata"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} a plecat din clanul tău cu ranchiună și acum joacă la {{newClan}}. Vă știe planurile. Dacă răspunzi, se încinge rivalitatea; dacă ignori, se răcește.",
+      "say": {
+        "0": "<{{name}}> am auzit ca jucati tot acelasi split pe B",
+        "1": "<{{name}}> ne vedem curand. aduc notitele"
+      },
+      "choices": {
+        "0": {
+          "label": "am schimbat tot in ziua in care ai plecat",
+          "reply": "<{{name}}> lol. sigur ca da"
+        },
+        "1": {
+          "label": "nu zic nimic",
+          "reply": "* {{name}} a ieșit (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} de la {{vs}} i-a carat în seara asta (kill-uri: {{k}}) și îți scrie în privat. O vorbă bună ține scena prietenoasă; o înțepătură pornește o rivalitate.",
+      "say": {
+        "0": "gg. clanul vostru e mai bun decat rankul lui",
+        "1": "dar awperul vostru imi datoreaza un deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. ai jucat demential diseara",
+          "reply": "mersi. poate ne vedem in playoff"
+        },
+        "1": {
+          "label": "bucura-te. nu se mai intampla a doua oara",
+          "reply": "am facut screenshot. ne vedem in runda 2"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} a carat victoria cu {{vs}} (kill-uri: {{k}}), dar dă meritul clanului. Cum răspunzi dă tonul: o vorbă în public îi ridică pe toți, una personală clădește încredere.",
+      "say": {
+        "0": "{{k}} kills dar sincer voi ati pregatit tot",
+        "1": "fiecare flash a fost perfect",
+        "2": "ok poate runda cu deagle a fost toata a mea"
+      },
+      "choices": {
+        "0": {
+          "label": "victoria e a clanului. toata lumea a rupt diseara",
+          "reply": "* topic schimbat: \"TOATĂ LUMEA A RUPT\""
+        },
+        "1": {
+          "label": "lasa, ai jucat cel mai bine de pe server diseara",
+          "reply": "taci. nu, mai zi"
+        },
+        "2": {
+          "label": "runda cu deagle a fost 100% noroc",
+          "reply": "a fost 80% noroc. 20% incheietura"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} a făcut {{k}}-{{d}} în meciul pierdut și își face reproșuri într-un mesaj privat. Un moral scăzut îl face pe un bot să intre în tilt și să rateze clutch-urile; răspunsul tău îl mișcă.",
+      "say": {
+        "0": "{{k}} si {{d}}",
+        "1": "am fost kill gratis toata seara",
+        "2": "poti sa zici. nu plang. prea tare"
+      },
+      "choices": {
+        "0": {
+          "label": "o seara proasta. tot pe tine ma bazez",
+          "reply": "ok. ok. mersi. ma duc la culcare"
+        },
+        "1": {
+          "label": "uita-te la demo si zi-mi ce vezi",
+          "reply": "...vad un om care intra intr-un awp. de multe ori"
+        },
+        "2": {
+          "label": "da, nasol. culca-te si-ti trece",
+          "reply": "mersi. foarte calduros. ca un frigider"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} a câștigat runde de clutch în seara asta ({{clutch}}) și vrea să afle toată lumea. O poreclă de la căpitan rămâne luni întregi; o glumă îi mai taie din avânt.",
+      "say": {
+        "0": "a vazut toata lumea aia sau trebuie sa trimit demo-ul",
+        "1": "ca trimit demo-ul"
+      },
+      "choices": {
+        "0": {
+          "label": "traiasca regele clutch-urilor",
+          "reply": "* {{name}} se numește acum {{name}}|king"
+        },
+        "1": {
+          "label": "trimite demo-ul. vreau sa-l vad iar",
+          "reply": "il urc. 4 ore pe modemul meu. merita"
+        },
+        "2": {
+          "label": "se uitau toti in alta parte",
+          "reply": "se uitau LA mine. asta e ideea"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} a câștigat dueluri de deschidere în seara asta ({{ok}}): primul kill dintr-o rundă e de multe ori runda. Laudele îi țin încrederea sus; dacă îi ceri să încetinească, echipa poate face trade mai ușor, dar entry-ii urăsc să fie ținuți în frâu.",
+      "say": {
+        "0": "{{ok}} kills de deschidere",
+        "1": "eu sunt usa. restul sunteti holul"
+      },
+      "choices": {
+        "0": {
+          "label": "nimeni nu deschide ca tine. da in continuare usa aia de perete",
+          "reply": "o scot din balamale duminica",
+          "reply_off": "o scot din balamale sezonul viitor"
+        },
+        "1": {
+          "label": "super. acum asteapta o secunda ca sa-ti putem face trade",
+          "reply": "o secunda. UNA. bine"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} a fost prima victimă din rundă în seara asta ({{od}}) și a observat. Prima victimă lasă echipa 4 la 5. Unii jucători au nevoie de încredere, alții de alt rol.",
+      "say": {
+        "0": "{{od}}x prima victima",
+        "1": "am numarat. pe hartie. cu pixul",
+        "2": "eu sunt problema?"
+      },
+      "choices": {
+        "0": {
+          "label": "cineva trebuie sa intre primul. tu ai curaj",
+          "reply": "curaj. da. am din ala. notat"
+        },
+        "1": {
+          "label": "intra dupa altcineva o vreme. lasa pe altcineva sa dea peek",
+          "reply": "ok. locul doi. viata de medalie de argint"
+        },
+        "2": {
+          "label": "cam da",
+          "reply": "misto misto misto. ma deloghez"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} e într-o formă de foc: ultimele seri au mers super. Forma schimbă cât de bine țintește un bot în seara asta. Dacă alimentezi forma bună, crește încrederea; o doză de realitate ține clanul echilibrat.",
+      "say": {
+        "0": "nu mai ratez nimic in ultima vreme",
+        "1": "ieri am tras intr-un perete si a murit cineva in spatele lui"
+      },
+      "choices": {
+        "0": {
+          "label": "profita. ne cari duminica",
+          "label_off": "profita. ne cari sezonul viitor",
+          "reply": "va car. aduceti snacksuri pentru pasageri"
+        },
+        "1": {
+          "label": "super, acum fa-ne si pe noi sa aratam bine",
+          "reply": "bine. dau flashuri pentru plebe"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} e în formă proastă și își pierde încrederea. O seară pe bancă poate reseta pe oricine (rezerva joacă meciul următor), dar scoaterea din echipă doare. Forma schimbă cât de bine țintește un bot.",
+      "say": {
+        "0": "cred ca am uitat sa tintesc",
+        "1": "am intrat pe aim_map si am pierdut cu harta",
+        "2": "pune-ma pe banca daca vrei. inteleg"
+      },
+      "choices": {
+        "0": {
+          "label": "ia o seara libera. reseteaza, intoarce-te in forma",
+          "reply": "ok. stau spec si iau notite. notite nervoase"
+        },
+        "1": {
+          "label": "joci de la inceput. am nevoie de tine acolo",
+          "reply": "...ok. ok! intru iar pe aim_map"
+        },
+        "2": {
+          "label": "hai pe aim_map impreuna diseara",
+          "reply": "s-a facut. cine pierde scrie gg in all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} a stat pe bancă și s-a uitat la fiecare rundă toată seara. O rezervă care se simte utilă rămâne mulțumită; una care se simte uitată devine agitată (cei de pe bancă pierd moral în timp).",
+      "say": {
+        "0": "m-am uitat la fiecare runda din spec",
+        "1": "awperul lor da repeek mereu in acelasi loc",
+        "2": "am notat. e o lista"
+      },
+      "choices": {
+        "0": {
+          "label": "de acum te ocupi de scouting pe demo-uri. titlu oficial",
+          "reply": "* {{name}} se numește acum {{name}}|scout"
+        },
+        "1": {
+          "label": "tine-o tot asa. iti vine randul",
+          "reply": "notez si asta. pe lista"
+        },
+        "2": {
+          "label": "misto. in fine",
+          "reply": "...in fine"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} vrea o tură pe AWP, care e arma lui {{withName}}. Rolurile sunt o chestiune personală: dacă susții una dintre părți, cealaltă se simte dată la o parte.",
+      "say": {
+        "0": "pot sa incerc si eu awp-ul candva",
+        "1": "{{withName}} il pazeste ca pe un catel",
+        "2": "am facut 3 kills cu el pe un pub odata. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "ia-l la scrimul urmator",
+          "reply": "DA. imi cumpar capac de luneta"
+        },
+        "1": {
+          "label": "awp-ul e la {{withName}}. tu esti entry-ul nostru",
+          "reply": "bine. entry. usa. holul. eu"
+        },
+        "2": {
+          "label": "rezolvati pe awp_map. castigatorul il pastreaza",
+          "reply": "{{withName}} a acceptat. hai ca incepe"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} ține un bombsite fără ajutor în fiecare rundă de CT: muncă răbdătoare, solitară, care rar ajunge în highlights. Un anchor care se simte observat rămâne mulțumit.",
+      "say": {
+        "0": "tin b fara nimeni de trei sezoane",
+        "1": "le-am pus nume la cutii",
+        "2": "aia din stanga e gigel"
+      },
+      "choices": {
+        "0": {
+          "label": "nimeni din liga nu tine un site ca tine. de-aia esti acolo",
+          "reply": "si gigel zice mersi"
+        },
+        "1": {
+          "label": "vrei sa incerci alt loc o vreme?",
+          "reply": "...da. dar cine are grija de gigel",
+          "hint": "Pozițiile se setează în fila Echipa; aici doar vorbiți, mutarea o faci tu acolo."
+        },
+        "2": {
+          "label": "ia-ti o carte",
+          "reply": "mi-am luat. e despre cum tii b"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} e lurker: se strecoară în spatele inamicilor cât echipa atacă în altă parte. În seara asta zice că echipa a murit înainte ca lurkul să-și facă efectul. Timingul cui a fost greșit decide cine o ia personal.",
+      "say": {
+        "0": "eram in spatele tuturor cinci",
+        "1": "si apoi ati murit toti",
+        "2": "am ramas in spawnul lor ca la excursie"
+      },
+      "choices": {
+        "0": {
+          "label": "corect. am intrat prea devreme",
+          "reply": "mersi. excursia s-a terminat"
+        },
+        "1": {
+          "label": "fa lurk mai aproape. un lurk pe care nu-l trade-uieste nimeni e donatie",
+          "reply": "donatie. wow. ok. mai aproape"
+        },
+        "2": {
+          "label": "tu dai 'go' cand esti in spatele lor",
+          "reply": "eu dau call-ul? cea mai tare zi"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} joacă support: flash-urile și smoke-urile care câștigă runde fără să apară pe tabela de scor. Un mulțumesc nu costă nimic și contează mult.",
+      "say": {
+        "0": "cine a aruncat toate flashurile diseara",
+        "1": "a da. eu",
+        "2": "oricum nu a zis nimeni mersi. doar observ"
+      },
+      "choices": {
+        "0": {
+          "label": "ziceti toti mersi lui {{name}}. acum",
+          "reply": "* tot canalul zice mersi. {{name}} se face că nu-i pasă"
+        },
+        "1": {
+          "label": "flashurile sunt treaba ta",
+          "reply": "si mersi e salariul. neplatit"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} și {{withName}} vor amândoi același spot pe hartă și iese ceartă. Dacă ții cu o parte, cealaltă se simte mai puțin apreciată; dacă împarți spotul, păstrezi pacea, dar nu mulțumești pe nimeni de tot.",
+      "say": {
+        "0": "{{withName}} mi-a luat iar spotul",
+        "1": "eu am fost acolo inainte. din 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "spotul e al lui {{name}}. {{withName}}, cauta-ti altul",
+          "reply": "mersi. dreptatea a invins"
+        },
+        "1": {
+          "label": "{{withName}} il joaca mai bine",
+          "reply": "* {{name}} și-a pus away (joacă mai prost un spot)"
+        },
+        "2": {
+          "label": "jumatate fiecare. gata",
+          "reply": "bine. dar jumatatea mea e aia buna"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} vrea să joace în pereche cu {{withName}}. Duo-urile care au încredere unul în altul fac trade mai bine; dacă zici da, devine un plan pe care boții îl țin minte în joc.",
+      "say": {
+        "0": "eu si {{withName}} vrem sa facem duo pe b",
+        "1": "suntem ca un caine cu doua capete. ambele capete tintesc"
+      },
+      "choices": {
+        "0": {
+          "label": "faceti. caine cu doua capete pe b",
+          "reply": "HAM"
+        },
+        "1": {
+          "label": "nu. in plan sunteti separati",
+          "reply": "cainele e trist. un cap plange"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "După înfrângere, {{withName}} i-a zis noob lui {{name}} pe Vent, iar {{name}} se plânge într-un mesaj privat. Certurile dintre colegi strică toată seara dacă nu intervine nimeni.",
+      "say": {
+        "0": "{{withName}} m-a facut noob pe vent",
+        "1": "de fata cu toata lumea",
+        "2": "eu joc din beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "ii zic eu lui {{withName}} sa se potoleasca",
+          "reply": "mersi. beta 5. tine minte"
+        },
+        "1": {
+          "label": "e vent. toata lumea zice prostii dupa o infrangere",
+          "reply": "ok. notat. de un noob, se pare"
+        },
+        "2": {
+          "label": "amandoi, cereti-va scuze si mergem mai departe",
+          "reply": "...bine. {{withName}} si-a cerut scuze. cam asa. era un lol in ele"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Microfonul de la căștile lui {{name}} a murit, așa că poate doar să scrie în chatul echipei până își ia altele. Fondul clanului poate plăti niște căști noi.",
+      "say": {
+        "0": "mi-a murit micul",
+        "1": "de acum imi auziti gandurile doar pe team chat",
+        "2": "si scriu incet cand am murit"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul iti ia casti (${{cost}})",
+          "reply": "au si luminita. acum sunt pro"
+        },
+        "1": {
+          "label": "scrie repede. supravietuiesti",
+          "reply": "k"
+        },
+        "2": {
+          "label": "ia-le pe ale mele vechi. miros a doritos",
+          "reply": "chiar miros. pe bune. mersi"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Mouse-ul vechi cu bilă al lui {{name}} a murit în sfârșit, așa că și-a luat unul optic. Cu echipamentul nou te obișnuiești în câteva seri, iar toată lumea din clan are o părere.",
+      "say": {
+        "0": "mi-a murit mouse-ul cu bila",
+        "1": "mi-am luat unul optic. are o lumina rosie dedesubt",
+        "2": "parca as avea cheaturi"
+      },
+      "choices": {
+        "0": {
+          "label": "bine ai venit in viitor",
+          "reply": "viitorul e foarte fin"
+        },
+        "1": {
+          "label": "testeaza-l pe un pub inainte de duminica",
+          "label_off": "testeaza-l pe un pub inainte de sezonul viitor",
+          "reply": "testez pe puburi toata saptamana. sa se fereasca puburile"
+        },
+        "2": {
+          "label": "gasca mouse-ului cu bila nu moare niciodata",
+          "reply": "* jumătate din canal scrie 'curăță bila'"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} vrea să-și schimbe CRT-ul pe un LCD subțire. Pe vremuri, jucătorii s-au certat ani de zile pe lagul LCD-urilor; {{withName}} ține morțiș cu CRT-ul.",
+      "say": {
+        "0": "ma gandesc sa-mi iau un lcd",
+        "1": "8ms timp de raspuns. plat. incape pe birou",
+        "2": "{{withName}} scrie ceva nervos"
+      },
+      "choices": {
+        "0": {
+          "label": "ia-l. crt-urile sunt calorifere",
+          "reply": "comand. biroul meu iti multumeste"
+        },
+        "1": {
+          "label": "crt pana ajungi pro. 100hz sau nimic",
+          "reply": "ok bunicule. imi pastrez caloriferul"
+        },
+        "2": {
+          "label": "cumpara-l, il testam la un scrim si judecam",
+          "reply": "un clan stiintific. imi place"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} are examene săptămâna viitoare, iar părinții vor PC-ul oprit. Dacă îi dai liber să învețe, joacă rezerva meciul următor; dacă insiști, păstrezi formula, dar pierzi din bunăvoință.",
+      "say": {
+        "0": "am examene saptamana viitoare",
+        "1": "mama zice ca daca joc duminica ia cablul de alimentare",
+        "2": "acum stie unde se baga"
+      },
+      "choices": {
+        "0": {
+          "label": "invata. se descurca rezerva",
+          "reply": "mersi. zi-mi scorul. pe sms. discret"
+        },
+        "1": {
+          "label": "un meci. zi-i ca e pentru scoala",
+          "reply": "n-o sa creada asa ceva. ma cunoaste"
+        },
+        "2": {
+          "label": "joaca, apoi invatam impreuna pe vent",
+          "reply": "stii algebra? ...nu stii algebra"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} lucrează acum în ture de noapte, așa că antrenamentele de seară sunt grele. Dacă arăți că înțelegi, păstrezi bună dispoziția; dacă ceri mai mult, crește tensiunea.",
+      "say": {
+        "0": "m-au pus pe ture de noapte la munca",
+        "1": "duminica inca pot",
+        "2": "la antrenamentul de miercuri o sa stivuiesc cutii"
+      },
+      "choices": {
+        "0": {
+          "label": "duminica conteaza. te aducem noi la zi",
+          "reply": "apreciez. stivuiesc cutii cu zambetul pe buze"
+        },
+        "1": {
+          "label": "incearca sa vii totusi la antrenament",
+          "reply": "incerc. nu promit. cutiile nu se mai termina"
+        },
+        "2": {
+          "label": "uita-te la demo-uri in pauza",
+          "reply": "pe un pc de la munca. ce-ar putea sa mearga prost"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} și-a găsit un job adevărat. Majoritatea jucătorilor de atunci aveau job sau școală: clanul era un hobby pe care și-l plăteau singuri. Cum primești vestea spune multe.",
+      "say": {
+        "0": "am luat jobul",
+        "1": "job adevarat. birou. ecuson cu fata mea",
+        "2": "pe ecuson am fata de om care tocmai a pierdut pistol roundul"
+      },
+      "choices": {
+        "0": {
+          "label": "felicitari. bem pe vent diseara",
+          "reply": "* {{name}} deschide o sticlă virtuală"
+        },
+        "1": {
+          "label": "atata timp cat duminica e libera",
+          "reply": "duminica e libera. duminica e sfanta"
+        },
+        "2": {
+          "label": "super, acum esti sponsorul nostru",
+          "reply": "castig $9 pe ora. voua va dau $2"
+        }
+      }
+    },
+    "birthday": {
+      "context": "E ziua lui {{name}}. Un gest mic contează mult într-un clan care se vede doar online.",
+      "say": {
+        "0": "deci e ziua mea",
+        "1": "nu ca ar fi intrebat cineva. doar o pun in topic"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul iti ia un joc (${{cost}}). la multi ani",
+          "reply": "ma. voi sunteti cel mai tare clan. nu plang"
+        },
+        "1": {
+          "label": "la multi ani! toata lumea spam",
+          "reply": "* canalul se umple de LA MULȚI ANI"
+        },
+        "2": {
+          "label": "lma. antrenament la 8",
+          "reply": "wow. ce caldura. ce iubire"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Prelungirile s-au terminat târziu, iar {{name}} are școală peste câteva ore. Pentru puștii de atunci, un singur meci terminat prea târziu putea însemna interdicție la PC.",
+      "say": {
+        "0": "e 1 noaptea",
+        "1": "am test la 8",
+        "2": "dar a meritat. aproape"
+      },
+      "choices": {
+        "0": {
+          "label": "du-te la somn. ai meritat",
+          "reply": "dorm pe scaun. noapte buna"
+        },
+        "1": {
+          "label": "intai analizam un demo. glumesc. du-te",
+          "reply": "pentru o secunda mi s-a oprit inima"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} se mută și n-o să aibă internet la meciul următor. Poate juca rezerva sau poate încerca să joace din altă parte (nu prea distractiv, și ține minte cine a insistat).",
+      "say": {
+        "0": "ma mut weekendul asta",
+        "1": "omul de la internet vine 'intre luni si vineri'",
+        "2": "deci poate vineri. poate in 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "stai pe bara de data asta. spor cu cutiile",
+          "reply": "mersi. ascult ventul de pe telefon. cumva"
+        },
+        "1": {
+          "label": "gaseste un net si joaca de acolo",
+          "reply": "un net. cu mouse-ul intr-o cutie. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Jumătatea lui {{name}} s-a săturat de CS în fiecare seară. Drama clasică a epocii: clanul sau relația. Orice ai zice, o să țină minte.",
+      "say": {
+        "0": "jumatatea mea zice: ori cs, ori eu",
+        "1": "am zis 'pot sa raspund dupa meci?'",
+        "2": "n-a fost raspunsul bun"
+      },
+      "choices": {
+        "0": {
+          "label": "du-te si rezolva. clanul o sa fie tot aici",
+          "reply": "ai dreptate. revin intr-o ora. sau intr-un an"
+        },
+        "1": {
+          "label": "adu-ti jumatatea pe vent, o sa fim draguti",
+          "reply": "a zis 'ce e vent'. merge super"
+        },
+        "2": {
+          "label": "clanul inainte de orice",
+          "reply": "...o sa ma fac ca n-ai zis asta"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}} are cei mai mulți ani din clan și se întreabă dacă ăsta e ultimul sezon. Reflexele jucătorilor mai în vârstă încetinesc, iar viața reală trage mai tare. O promisiune că mai urmăriți ceva împreună îi poate da putere să continue.",
+      "say": {
+        "0": "m-am gandit",
+        "1": "reflexele mele nu mai sunt ca in 1.3",
+        "2": "poate asta e ultimul meu sezon"
+      },
+      "choices": {
+        "0": {
+          "label": "atunci hai sa castigam ceva intai",
+          "reply": "ok. inca o tura. pentru batrani"
+        },
+        "1": {
+          "label": "tu citesti jocul mai bine decat oricare dintre noi",
+          "reply": "asa e. doar ca il citesc incet"
+        },
+        "2": {
+          "label": "decizia ta. o respectam",
+          "reply": "apreciez. ma mai gandesc"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}} are cei mai puțini ani din clan, a avut o seară bună (kill-uri: {{k}}) și umblă după un compliment. Jucătorii tineri cresc cel mai repede când simt că au sprijin.",
+      "say": {
+        "0": "{{k}} kills",
+        "1": "acum joc bine? zi sincer. nu, zi frumos"
+      },
+      "choices": {
+        "0": {
+          "label": "joci tot mai bine",
+          "reply": "AM FACUT SCREENSHOT. il pun pe perete"
+        },
+        "1": {
+          "label": "fa asta trei seri la rand si mai vorbim",
+          "reply": "provocare acceptata. trei. numar"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Clanul vrea să-i dea o poreclă lui {{name}} după seara asta. Poreclele rămân într-un clan; una bună e o medalie, una răutăcioasă e o cicatrice.",
+      "say": {
+        "0": "ne trebuie o porecla pentru {{name}}",
+        "1": "ceva mai bun decat 'nu moare niciodata'"
+      },
+      "choices": {
+        "0": {
+          "label": "zidul. nu trece nimic",
+          "reply": "* {{name}} se numește acum {{name}}|wall"
+        },
+        "1": {
+          "label": "'lucky'",
+          "reply": "tot canalul e de acord. {{name}} nu"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} a avut cea mai bună seară și a zis în gura mare că lui {{withName}} i s-a făcut carry. Adevărat sau nu, ustură, iar clanul se uită cum gestionezi un orgoliu.",
+      "say": {
+        "0": "super efort de echipa",
+        "1": "unii mai mult decat altii {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "cifrele nu mint",
+          "reply": "mersi. cifrele au vorbit"
+        },
+        "1": {
+          "label": "castigam toti cinci. las-o balta",
+          "reply": "ok ok. era o gluma. aproape"
+        },
+        "2": {
+          "label": "{{withName}} a luat primul glont ca sa poti tu sa farmezi",
+          "reply": "...asta chiar e corect. respect"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} nu vorbește aproape niciodată, iar acum are o idee de tactică. Dacă stai să asculți, se simte parte din clan; dacă treci peste, tace iar.",
+      "say": {
+        "0": "salut",
+        "1": "scuze. am avut o idee",
+        "2": "daca facem fake pe a si de fapt mergem a"
+      },
+      "choices": {
+        "0": {
+          "label": "dublu fake. imi place. il incercam duminica",
+          "label_off": "dublu fake. imi place. il incercam sezonul viitor",
+          "reply": "serios? ok. ok! il desenez in paint"
+        },
+        "1": {
+          "label": "poate mai tarziu",
+          "reply": "ok. scuze"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} vrea un 1v1 cu {{withName}} pe aim_map. Duelurile prietenești scot aburul; dacă alegi o parte, devine personal.",
+      "say": {
+        "0": "{{withName}}. aim_map. acum",
+        "1": "cine pierde isi schimba numele in 'am pierdut' o saptamana"
+      },
+      "choices": {
+        "0": {
+          "label": "hostez eu. toata lumea pe spec",
+          "reply": "* 6 inși intră pe server să vadă doi oameni ratând"
+        },
+        "1": {
+          "label": "{{withName}} castiga asta usor",
+          "reply": "a, acum e pe bune"
+        },
+        "2": {
+          "label": "pastrati-o pentru duminica",
+          "label_off": "pastrati-o pentru sezonul viitor",
+          "reply": "huooo. bine. duminica atunci",
+          "reply_off": "huooo. bine. sezonul viitor atunci"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} s-a uitat trei ore la demo-ul meciului pierdut pe {{map}} și vrea să schimbe cum joacă clanul harta. Dacă ești de acord, devine un plan pe care boții îl țin minte în joc.",
+      "say": {
+        "0": "m-am uitat la demo-ul nostru. trei ore",
+        "1": "am pierdut fiecare runda in care am mers mid",
+        "2": "fiecare. una."
+      },
+      "choices": {
+        "0": {
+          "label": "atunci gata cu mid. plan nou",
+          "reply": "* topic schimbat: \"MIDUL E LAVĂ\""
+        },
+        "1": {
+          "label": "am pierdut din aim, nu din mid",
+          "reply": "trei ore. trei. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} dă call-urile și zice că în seara asta nu le-a urmat nimeni. Un caller care se simte ignorat nu se mai străduiește. Poți schimba cine dă call-urile în „Echipa” („Rolul tău”).",
+      "say": {
+        "0": "am zis b. trei dintre voi ati mers a",
+        "1": "am zis save. doi v-ati luat awp",
+        "2": "de ce mai vorbesc"
+      },
+      "choices": {
+        "0": {
+          "label": "toata lumea asculta call-urile lui {{name}}. fara discutii",
+          "reply": "mersi. b inseamna b"
+        },
+        "1": {
+          "label": "poate call-urile au fost problema",
+          "reply": "...ok. da tu call-urile atunci"
+        },
+        "2": {
+          "label": "hai sa vorbim de call-uri inainte de meciul urmator",
+          "reply": "sedinta. miercuri. aduceti pix"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} a găsit un soundboard și l-a pus pe Vent toată seara. Clanul e împărțit între cei care râd și cei care ar da kick de pe canal.",
+      "say": {
+        "0": "v-a placut soundboardul",
+        "1": "mai am 40 de sunete",
+        "2": "unul e o capra"
+      },
+      "choices": {
+        "0": {
+          "label": "capra ramane. restul pleaca",
+          "reply": "capra iti multumeste"
+        },
+        "1": {
+          "label": "fara soundboard in meciuri. niciodata",
+          "reply": "capra plange"
+        },
+        "2": {
+          "label": "doar dupa meci. ca rasplata",
+          "reply": "s-a facut. capra la fluierul final"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "{{name}} are moralul la pământ și întreabă dacă mai are loc în clan. Un moral scăzut bagă un bot în tilt; dacă rămâne scăzut, jucătorii încep să vrea să plece.",
+      "say": {
+        "0": "intrebare sincera",
+        "1": "ma mai vreti in clanul asta",
+        "2": "poti sa zici nu. am un clan de rezerva. e al lui frate-miu"
+      },
+      "choices": {
+        "0": {
+          "label": "sigur. faci parte din asta",
+          "reply": "ok. ok bine. anulez planul cu frate-miu"
+        },
+        "1": {
+          "label": "vino, joaca tare si o sa simti",
+          "reply": "asta nu e un da. dar ok"
+        },
+        "2": {
+          "label": "daca vrei sa pleci, zi",
+          "reply": "...wow. ok. notat"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} e în toane foarte bune și zice că ăsta e cel mai tare clan în care a jucat. Buna dispoziție se ia: un clan fericit joacă clutch-uri mai sigure.",
+      "say": {
+        "0": "pe bune acum",
+        "1": "cel mai tare clan in care am fost. si am fost in noua"
+      },
+      "choices": {
+        "0": {
+          "label": "noua?? ma bucur ca te-ai oprit aici",
+          "reply": "zece e numarul magic"
+        },
+        "1": {
+          "label": "in mare parte datorita tie",
+          "reply": "taci. ok, inca una"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} simte că n-are niciun cuvânt de spus: tu decizi tot. Ce simte un jucător pentru tine îi afectează moralul și dacă rămâne.",
+      "say": {
+        "0": "nu ma intrebi niciodata ce cred",
+        "1": "de planuri, de formula, de orice",
+        "2": "am si eu idei. unele sunt bune"
+      },
+      "choices": {
+        "0": {
+          "label": "corect. de acum ai si tu un cuvant de spus",
+          "reply": "ok. prima idee: rush b"
+        },
+        "1": {
+          "label": "cineva trebuie sa decida",
+          "reply": "da. dar mereu tu"
+        },
+        "2": {
+          "label": "zi-mi una acum",
+          "reply": "smoke-uri. nu folosim niciodata smoke-uri. atat"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Ați câștigat ambele runde de pistoale în seara asta, iar {{name}} a deschis drumul. O rundă de pistoale decide banii pentru următoarele câteva runde, deci merită observat cine le câștigă.",
+      "say": {
+        "0": "ambele pistol rounduri",
+        "1": "gasca glock si usp"
+      },
+      "choices": {
+        "0": {
+          "label": "de acum pistoalele sunt treaba ta",
+          "reply": "imi fac carti de vizita"
+        },
+        "1": {
+          "label": "pistoalele castiga reprizele. bravo tuturor",
+          "reply": "* toată lumea se preface că a făcut un kill"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} a dat o grămadă de headshoturi în seara asta și crede că i-a intrat în sfârșit crosshair placementul. Laudele hrănesc încrederea; tachinatul păstrează distracția.",
+      "say": {
+        "0": "crosshairul la inaltimea capului. toata seara",
+        "1": "nu l-am miscat. am uitat cum. acum a ramas blocat acolo"
+      },
+      "choices": {
+        "0": {
+          "label": "invata-ne si pe noi",
+          "reply": "lectia unu: fii eu"
+        },
+        "1": {
+          "label": "crosshair blocat. lasa-l asa",
+          "reply": "nu mai ating mouse-ul niciodata"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} crede că clanul începe meciurile la rece și vrea un warmup înainte de fiecare seară de meci. Dacă ești de acord, devine un plan pe care boții îl țin minte.",
+      "say": {
+        "0": "pierdem primele cinci runde in fiecare saptamana",
+        "1": "server de dm, 20 de minute inainte de fiecare meci",
+        "2": "fara scuze. aduceti-va aimul"
+      },
+      "choices": {
+        "0": {
+          "label": "warmup obligatoriu. de duminica",
+          "label_off": "warmup obligatoriu. din sezonul viitor",
+          "reply": "* topic schimbat: \"DM la 8:40. FIȚI ACOLO\""
+        },
+        "1": {
+          "label": "ne incalzim in prima repriza",
+          "reply": "da. asta e problema"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} vrea să sară peste antrenament săptămâna asta. N-are chef. O seară liberă poate ajuta moralul, dar clanul observă cine vine.",
+      "say": {
+        "0": "sar peste miercuri",
+        "1": "n-am chef saptamana asta"
+      },
+      "choices": {
+        "0": {
+          "label": "ia-o. vino cu bateriile incarcate",
+          "reply": "mersi. revin duminica, promit",
+          "reply_off": "mersi. revin sezonul viitor, promit"
+        },
+        "1": {
+          "label": "vino totusi. ajuta mai mult decat crezi",
+          "reply": "bine. vin si bombanesc"
+        },
+        "2": {
+          "label": "lipsesti si joaca altcineva de la inceput",
+          "reply": "wow. ok. vin"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} a tras pe hărți de aim în fiecare seară și se vede. Munca grea merită observată, altfel se oprește în liniște.",
+      "say": {
+        "0": "aim_map in fiecare seara saptamana asta",
+        "1": "doua ore pe seara",
+        "2": "incheietura mea are personalitate acum"
+      },
+      "choices": {
+        "0": {
+          "label": "se vede. respect maxim",
+          "reply": "ok, asta a facut sa merite"
+        },
+        "1": {
+          "label": "toata lumea, aim_map cu {{name}} diseara",
+          "reply": "* 4 inși intră pe aim_map. 3 ies după 5 minute"
+        },
+        "2": {
+          "label": "odihneste incheietura inainte de duminica",
+          "label_off": "odihneste incheietura pana sezonul viitor",
+          "reply": "incheietura e de acord cu tine"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} stă pe bancă și atrage atenția că cineva din formulă e în formă proastă. Dacă îi dai locul, iese titularul cu forma cea mai slabă la meciul următor.",
+      "say": {
+        "0": "fara suparare",
+        "1": "dar cineva din formula e rece ca gheata",
+        "2": "si eu sunt fierbinte. foarte fierbinte. sunt paine prajita"
+      },
+      "choices": {
+        "0": {
+          "label": "intri la meciul urmator",
+          "reply": "PAINEA PRAJITA INTRA"
+        },
+        "1": {
+          "label": "formula ramane. fii gata",
+          "reply": "gata. mereu gata. ca painea prajita"
+        },
+        "2": {
+          "label": "castiga scrimul urmator si locul e al tau",
+          "reply": "s-a facut. mod scrim pornit"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} a vărsat suc pe tastatură și W se blochează. Să faci strafe cu o tastă blocată nu e distractiv; fondul clanului poate plăti o tastatură nouă.",
+      "say": {
+        "0": "am varsat suc pe tastatura",
+        "1": "acum se blocheaza w",
+        "2": "merg inainte la infinit. ca un erou. sau ca un bot"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul iti ia o tastatura (${{cost}})",
+          "reply": "n-are suc in ea. lux"
+        },
+        "1": {
+          "label": "scoate tasta si curat-o",
+          "reply": "tasta e acum pe undeva prin covor"
+        },
+        "2": {
+          "label": "rush b. w a fost facut pentru asta",
+          "reply": "o singura directie. fara regrete"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} joacă peste nivelul clanului și știe asta. Clanurile mai mari observă astfel de jucători; cât simte că valorează aici decide dacă le dă atenție.",
+      "say": {
+        "0": "ma tot adauga lumea pe mess",
+        "1": "clanuri din divizia de deasupra",
+        "2": "n-am raspuns. inca"
+      },
+      "choices": {
+        "0": {
+          "label": "urcam impreuna. ramai",
+          "reply": "ok. un sezon. hai sus"
+        },
+        "1": {
+          "label": "decizia ta. mi-ar parea rau sa te pierd",
+          "reply": "chiar conteaza asta, sincer"
+        },
+        "2": {
+          "label": "du-te daca crezi ca ei sunt mai buni",
+          "reply": "...nu ma asteptam la asta"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} n-are sânge rece și a intrat în tilt după înfrângere: a dat rage quit de pe un pub, iar cineva a postat logul de chat. Tiltul există și la boți și se vede în clutch-uri.",
+      "say": {
+        "0": "cineva mi-a pus chatul de pe pub pe forum",
+        "1": "n-am zis nimic urat",
+        "2": "am zis 47 de chestii urate. cu caps"
+      },
+      "choices": {
+        "0": {
+          "label": "respira dupa infrangeri. plimba-te putin",
+          "reply": "ma plimb. in jurul scaunului. e un inceput"
+        },
+        "1": {
+          "label": "47? de amatori. am vazut 60",
+          "reply": "data viitoare recordul e al meu"
+        },
+        "2": {
+          "label": "reprezinti clanul. repara ce-ai stricat",
+          "reply": "ok. imi cer scuze cu caps"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} a încercat un bunny hop și un jumpshot într-o rundă serioasă și a murit dându-se mare. Stilul e distractiv; căpitanul decide cât din el își permite clanul.",
+      "say": {
+        "0": "ok jumpshotul ala TREBUIA sa intre",
+        "1": "hitboxul imi datoreaza scuze"
+      },
+      "choices": {
+        "0": {
+          "label": "mai fa-o. intr-o zi intra",
+          "reply": "asa da. hitboxul se teme de mine"
+        },
+        "1": {
+          "label": "jumpshoturi pe pub, nu in meciuri",
+          "reply": "plictisitor. bine. raman cu picioarele pe pamant"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Tocmai a apărut Condition Zero. Are boții lui și o grafică nouă, dar meciurile de ligă rămân pe 1.6. {{name}} vrea să știe dacă îi pasă clanului.",
+      "say": {
+        "0": "a iesit condition zero",
+        "1": "botii au NUME. unul m-a facut camper",
+        "2": "il jucam sau suntem casa de 1.6"
+      },
+      "choices": {
+        "0": {
+          "label": "casa de 1.6. cz e pentru boti",
+          "reply": "* topic schimbat: \"DOAR 1.6. cine joacă cz ia bot_kick\""
+        },
+        "1": {
+          "label": "jucati-l in serile libere, de ce nu",
+          "reply": "s-a facut. ii zic botului Ringo ca l-ai salutat"
+        },
+        "2": {
+          "label": "dezinstaleaza-l pana nu-ti strica aimul",
+          "reply": "e alta ramura de engine, aimul meu e ok. probabil"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Un patch nou de 1.6 a schimbat cum se înregistrează gloanțele, iar {{name}} zice că AWP-ul se simte ciudat. Jucătorii dădeau vina pe patchuri pentru orice; încrederea e jumătate din aim, deci răspunsul tău contează pentru moral.",
+      "say": {
+        "0": "valve a scos un patch",
+        "1": "gloantele de awp intra cu un frame mai tarziu. SIMT asta",
+        "2": "l-am nimerit in fata si s-a dus linistit la bomba"
+      },
+      "choices": {
+        "0": {
+          "label": "e de la patch. la toata lumea e stricat awp-ul",
+          "reply": "mersi. in sfarsit un om normal"
+        },
+        "1": {
+          "label": "o ora de aim_map. dupa aia zi-mi ca e de la patch",
+          "reply": "bine. dar daca e de la patch vreau in scris"
+        },
+        "2": {
+          "label": "pune-l pe forum cu demo, il repara ei",
+          "reply": "postat. deja 3 raspunsuri. doua zic 'invata sa tintesti'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} a citit pe un forum despre setări de rates „secrete” care fac hitboxurile mai mari. Fiecare clan avea o teorie din asta după o înfrângere. E inofensiv, dar dacă îi dai apă la moară sau râzi de asta, se schimbă ce simte pentru tine.",
+      "say": {
+        "0": "ok fiti atenti. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "SI ex_interp 0.01. hitboxurile sunt literalmente mai mari",
+        "2": "de-aia am pierdut. ei aveau rates mai bune"
+      },
+      "choices": {
+        "0": {
+          "label": "toata lumea seteaza asa. ce poate sa strice",
+          "reply": "* topic schimbat: \"rate 25000 sau cară-te\""
+        },
+        "1": {
+          "label": "am pierdut pentru ca am intrat de 9 ori intr-un awp",
+          "reply": "...si asta e o teorie"
+        },
+        "2": {
+          "label": "testati intai la un scrim. apoi o sa cred",
+          "reply": "stiinta. respect"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Liga cerea demo-uri la persoana întâi de la fiecare jucător, păstrate în caz de contestație. În seara asta n-a înregistrat nimeni, iar victoria cu {{vs}} a fost destul de strânsă cât să se plângă.",
+      "say": {
+        "0": "a inregistrat cineva demo",
+        "1": "cineva",
+        "2": "inteleg. suntem un clan bazat pe incredere"
+      },
+      "choices": {
+        "0": {
+          "label": "toata lumea pune record pe o tasta. de acum",
+          "reply": "bind f10 \"record meci\". gata. macar o data"
+        },
+        "1": {
+          "label": "n-o sa conteste. relaxati-va",
+          "reply": "ultimele cuvinte celebre, salvate pentru istorie"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Liga {{league}} vrea să pună un relay HLTV pe meciul următor cu {{nextVs}}, ca lumea să se poată uita (cu întârziere, ca nimeni să nu poată face ghosting). Spectatorii îi fac nume clanului; asta înseamnă și că lumea vede fiecare greșeală.",
+      "say": {
+        "0": "[{{league}}] meciul vostru cu {{nextVs}} a fost ales pentru un relay hltv",
+        "1": "[{{league}}] ambele echipe trebuie să fie de acord. întârziere de 90 de secunde. răspundeți aici"
+      },
+      "choices": {
+        "0": {
+          "label": "suntem in. lasa-i sa se uite",
+          "reply": "[{{league}}] confirmat. 64 de sloturi. nu faceți ghosting de pe el"
+        },
+        "1": {
+          "label": "nu mersi, vrem sa jucam in liniste",
+          "reply": "[{{league}}] notat. relay-ul merge la alt meci"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Serverul de voce al clanului trebuie reînnoit. Majoritatea clanurilor închiriau Ventrilo; TeamSpeak putea rula gratis pe PC-ul cuiva, dacă PC-ul ăla rămânea pornit. Comunicarea pe voce decide runde, deci nu e un fleac.",
+      "say": {
+        "0": "a expirat chiria la vent. $10",
+        "1": "sau pornesc teamspeak pe pc-ul meu gratis",
+        "2": "pe pc-ul meu e si mailul mamei. alegeti cu grija"
+      },
+      "choices": {
+        "0": {
+          "label": "reinnoim ventul (${{cost}}). fara surprize in seara de meci",
+          "reply": "reinnoit. aceeasi parola. tot 'parola' e"
+        },
+        "1": {
+          "label": "teamspeak pe pc-ul tau. economisim banii",
+          "reply": "ok. nimeni nu-mi restarteaza pc-ul. nimeni. MAMAAA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} a scris un script de mIRC pentru canalul clanului. Canalele trăiau din scripturi din astea: salut automat, boți de kick, anunțuri de scrim. E genul de lucru care face un clan să se simtă clan.",
+      "say": {
+        "0": "am scris un script",
+        "1": "!scrim pune cererea noastra de scrim pe 4 canale deodata",
+        "2": "!rushb da kick oricui zice rush b. mi-a dat deja de doua ori"
+      },
+      "choices": {
+        "0": {
+          "label": "pune-l pe bot. e superb",
+          "reply": "* LonerBot setează modul +o LonerBot. a început"
+        },
+        "1": {
+          "label": "pastreaza-l. scoate kickul la rush b",
+          "reply": "kickul la rush b e toata ideea, dar ok"
+        },
+        "2": {
+          "label": "ultima data un script ne-a adus ban de pe retea",
+          "reply": "ala era alt script. un script mai prost"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Un clan pe care nu-l știi vrea un pcw (practice clan war: un scrim) cu condiții ciudate. Scrimurile cu oricine îți fac nume în scenă și țin clanul în formă; dacă refuzi, nu pierzi decât bunăvoință.",
+      "say": {
+        "0": "pcw? 5on5 inferno, serverul nostru, mr12",
+        "1": "avem 2 baieti noi, au 13 ani dar sunt foarte buni. fara cheaturi promitem"
+      },
+      "choices": {
+        "0": {
+          "label": "sigur. da ip-ul",
+          "reply": "<xX_Pande_Xx> mersi!! parola e 'pande'. nu zice la nimeni"
+        },
+        "1": {
+          "label": "nu mersi, suntem ocupati",
+          "reply": "<xX_Pande_Xx> ok :( bafta"
+        },
+        "2": {
+          "label": "doar daca astia de 13 ani o lasa mai moale cu noi",
+          "reply": "<xX_Pande_Xx> zic ca nu promit nimic"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Cineva a dat de {{name}} stând idle pe #findclan, canalul unde jucătorii își caută echipă nouă. Poate nu e nimic, sau poate {{name}} se uită după alte oferte. Cum aduci vorba schimbă ce simte pentru tine.",
+      "say": {
+        "0": "inainte sa intrebi. da, sunt pe #findclan",
+        "1": "sunt pe 30 de canale. sunt si pe #knitting",
+        "2": "nu plec. probabil"
+      },
+      "choices": {
+        "0": {
+          "label": "daca e ceva in neregula, zi-mi mie inainte",
+          "reply": "...ok. nu e nimic. aproape. mersi"
+        },
+        "1": {
+          "label": "iesi de pe #findclan sau iesi de pe asta",
+          "reply": "* {{name}} a ieșit de pe #findclan (ok, doamne)"
+        },
+        "2": {
+          "label": "lol, ma rog",
+          "reply": "misto. misto misto"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Cineva de la {{rival}} v-a umplut guestbookul de pe site-ul clanului. Războaiele de guestbook erau sport național în scenă. Dacă răspunzi la fel, se încinge rivalitatea; dacă faci curat în liniște, arăți mai cu clasă.",
+      "say": {
+        "0": "guestbookul nostru are 41 de mesaje noi",
+        "1": "toate de la {{rival}}",
+        "2": "unul e doar cuvantul 'noobilor' cu un midi atasat"
+      },
+      "choices": {
+        "0": {
+          "label": "du-te si semneaza-le guestbookul. de 42 de ori",
+          "reply": "ma ocup. atasez un midi mai lung"
+        },
+        "1": {
+          "label": "sterge tot si pune captcha",
+          "reply": "sters. captcha e o poza cu o pisica. bafta"
+        },
+        "2": {
+          "label": "lasa-l. e trafic gratis",
+          "reply": "counterul a crescut cu 41. practic suntem celebri"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} a refăcut site-ul clanului și vrea hosting mai bun, ca să nu mai cadă. Site-ul clanului era fața voastră în scenă. Plata iese din fond.",
+      "say": {
+        "0": "site-ul nou e sus",
+        "1": "are splash page, intro flash si rosterul cu varstele noastre",
+        "2": "doar ca hostul gratis pica in fiecare seara la 8. $20 pentru hosting adevarat"
+      },
+      "choices": {
+        "0": {
+          "label": "platim hostul (${{cost}}). arata super",
+          "reply": "platit. acum are si counter. avem 3 vizite. toate de la mine"
+        },
+        "1": {
+          "label": "scoate intro-ul flash si merge si hostul gratis",
+          "reply": "intro-ul e 40 de secunde de arta, dar ok"
+        },
+        "2": {
+          "label": "nimeni nu citeste site-uri de clan",
+          "reply": "urat din partea ta. il citesc 3 oameni"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Un site de știri din scenă a publicat pronosticuri și v-a dat aproape nicio șansă cu {{nextVs}}. Când nimeni nu dă doi bani pe un clan, asta îl poate motiva sau îi poate intra în cap.",
+      "say": {
+        "0": "au aparut pronosticurile pe fragwire",
+        "1": "{{nextVs}} 80%, noi 20%",
+        "2": "comentariul zice 'cine?'"
+      },
+      "choices": {
+        "0": {
+          "label": "printeaza-l. lipeste-l pe monitor",
+          "reply": "printat. imprimanta a plans, dar e gata"
+        },
+        "1": {
+          "label": "pronosticurile le scriu niste insi de pe 3 canale",
+          "reply": "adevarat. unul e si pe al nostru"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} a intrat într-un flame war pe forumul ligii după seara asta. Certurile publice atrag atenția, iar adminii dau avertismente. Numele clanului tău e lipit de fiecare post.",
+      "say": {
+        "0": "ok deci e un thread",
+        "1": "s-ar putea sa-i fi scris 'vino la mine acasa' unui tip din alt judet",
+        "2": "a ajuns la pagina 6. lumea posteaza gifuri cu popcorn"
+      },
+      "choices": {
+        "0": {
+          "label": "ai dreptate. castiga threadul",
+          "reply": "pagina 9, venim"
+        },
+        "1": {
+          "label": "delogheaza-te. lasa tabela de scor sa vorbeasca",
+          "reply": "ma deloghez. dupa inca un reply"
+        },
+        "2": {
+          "label": "editeaza postul sa zica doar 'gg' si pleaca legenda",
+          "reply": "editat. lumea e confuza. merge"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} montează un frag movie al clanului pentru YouTube: slow motion, o melodie rock, clutch-ul din seara asta. Frag movie-urile făceau clanurile cunoscute; pentru unul e nevoie de demo-urile tuturor.",
+      "say": {
+        "0": "fac un frag movie",
+        "1": "am nevoie de demo-urile tuturor si de o melodie care sa nu fie linkin park",
+        "2": "bine. e linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "toata lumea trimite demo-urile diseara",
+          "reply": "slow motion-ul o sa fie ILEGAL"
+        },
+        "1": {
+          "label": "fa-l dupa sezon",
+          "reply": "ok dar clutch-ul o sa fie vechi pana atunci"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Profilul Xfire al lui {{name}} arată 61 de ore jucate săptămâna asta. Cu puburi pe bandă rulantă lumea devenea mai bună, și tot așa se ardea. Moralul schimbă cum joacă boții.",
+      "say": {
+        "0": "xfire zice 61 de ore saptamana asta",
+        "1": "e mult?",
+        "2": "nu-mi amintesc miercurea"
+      },
+      "choices": {
+        "0": {
+          "label": "ia o zi libera. iesi afara. exista",
+          "reply": "afara are grafica oribila, dar ok"
+        },
+        "1": {
+          "label": "62 saptamana viitoare. urcam",
+          "reply": "scaunul meu are o adancitura acum. permanenta"
+        },
+        "2": {
+          "label": "orele nu conteaza decat daca e antrenament cu noi",
+          "reply": "corect. 58 dintre ele au fost deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} a aflat că nu e în Top 8-ul de pe MySpace al lui {{withName}}. E o prostie, dar exact așa au început certuri reale în clanuri. Partea pe care o iei schimbă ce simt amândoi pentru tine.",
+      "say": {
+        "0": "{{withName}} are o pisica in top 8",
+        "1": "o PISICA. eu nu sunt. pisica nici macar nu joaca cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, repara-ti top 8-ul",
+          "reply": "dreptate"
+        },
+        "1": {
+          "label": "pisica a meritat",
+          "reply": "incredibil"
+        },
+        "2": {
+          "label": "faceti o pagina de clan. toti cinci in top 8 la toata lumea",
+          "reply": "* topic schimbat: \"top 8 e DOAR PENTRU CLAN. pisicile primesc top 9\""
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} vrea să facă un LAN party acasă: toată lumea își cară PC-ul acolo pentru un weekend. Clanurile care au jucat în aceeași cameră s-au legat mai tare; costă banii de pizza din fond.",
+      "say": {
+        "0": "lan party la mine sambata",
+        "1": "aduceti-va pc, monitor si prelungitor",
+        "2": "am un switch si douasprezece porturi. e ok"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul ia pizza (${{cost}})",
+          "reply": "* topic schimbat: \"LAN SÂMBĂTĂ. NU MAI UITAȚI CABLUL DE ALIMENTARE\""
+        },
+        "1": {
+          "label": "vin. fiecare isi aduce mancarea",
+          "reply": "cineva o sa aduca doar mountain dew. stim cine"
+        },
+        "2": {
+          "label": "nu pot saptamana asta",
+          "reply": "ok. switch-ului o sa-i fie dor de tine"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Patronul unui net din zonă v-a văzut rezultatul și vrea ca o vreme clanul să poarte numele localului în tag. În mare parte din lume, netul era scena; înțelegeri mici ca asta țineau clanurile în viață.",
+      "say": {
+        "0": "salut. sunt Ivan, am netul din colt",
+        "1": "voi puneti [cafe] in nume pe server, eu va dau $20 credit pentru clan",
+        "2": "si ceai gratis. ceaiul e foarte prost dar e gratis"
+      },
+      "choices": {
+        "0": {
+          "label": "s-a facut. $20 si ceai prost",
+          "reply": "bun. ceaiul asteapta. mereu asteapta"
+        },
+        "1": {
+          "label": "mersi, dar ne pastram tagul curat",
+          "reply": "ok. oferta ramane. si ceaiul ramane"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Sunt calificări online pentru un LAN mare de iarnă. Taxa de intrare iese din fond. Sunteți pe val; dacă intrați, clanul prinde aripi, dacă săriți peste, banii sunt în siguranță.",
+      "say": {
+        "0": "calificari online pentru lanul de iarna weekendul asta",
+        "1": "$25 intrarea. castigatorii primesc bilete de avion",
+        "2": "suntem in forma acum. zic si eu"
+      },
+      "choices": {
+        "0": {
+          "label": "intram (${{cost}})",
+          "reply": "* topic schimbat: \"CALIFICĂRI SÂMBĂTĂ LA 14. vineri dormiți. DORMIȚI\""
+        },
+        "1": {
+          "label": "nu anul asta. intai liga",
+          "reply": "corect. la anul suntem problema tuturor"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Pe la sfârșitul lui 2004, meciurile au trecut de la MR12 (24 de runde) la MR15 (30 de runde). Meciurile mai lungi favorizează clanul mai constant și îi obosesc pe toți.",
+      "say": {
+        "0": "acum e mr15. treizeci de runde",
+        "1": "incheietura mea a depus plangere la liga",
+        "2": "o sa am nevoie de inca un energizant. minim"
+      },
+      "choices": {
+        "0": {
+          "label": "mai multe runde, mai mult timp sa revenim",
+          "reply": "pozitiv. incerc. incheietura nu"
+        },
+        "1": {
+          "label": "doseaza-te. fara faze de erou inainte de runda 10",
+          "reply": "fara faze de erou inainte de 10. imi scriu pe mana"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Liga și-a schimbat pool-ul de hărți: o hartă veche favorită iese și intră una nouă. Jucătorii au hărțile lor și ustură când pierd una.",
+      "say": {
+        "0": "au scos mill din pool",
+        "1": "a intrat tuscan. tuscan e mill cu apus",
+        "2": "aveam un spot pe mill. un spot superb"
+      },
+      "choices": {
+        "0": {
+          "label": "gaseste spotul pe tuscan. e acolo",
+          "reply": "...CHIAR e acolo. e un pic portocaliu dar e acolo"
+        },
+        "1": {
+          "label": "harta noua, nimeni n-are planuri inca. sansa noastra",
+          "reply": "adevarat. toata lumea e la fel de pierduta"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "Clanul {{vs}} a avut un jucător de care n-auzise nimeni și care a făcut prăpăd. În diviziile de jos lumea bănuia smurfi (jucători buni pe nume noi). Dacă raportezi fără dovezi, poate părea că nu știți să pierdeți.",
+      "say": {
+        "0": "cine era lurkerul lor",
+        "1": "cont facut marti. 31 de kills",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "raporteaza la admini",
+          "reply": "* [liga] raport primit. dovezi, vă rog"
+        },
+        "1": {
+          "label": "sau pur si simplu e bun. il prindem data viitoare",
+          "reply": "bine. dar ii notez numele"
+        },
+        "2": {
+          "label": "zi-o pe #find-a-scrim",
+          "reply": "raspund. o sa mearga super"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} a avut o seară grea și crede că unul de la {{vs}} avea wall (vedea prin pereți). Pe vremuri, acuzațiile publice aduceau suspendare celui care acuza; mișcarea corectă era o analiză discretă a demo-ului.",
+      "say": {
+        "0": "tipul lor mi-a dat prefire prin cutie",
+        "1": "in fiecare runda. aceeasi cutie",
+        "2": "wall. sigur"
+      },
+      "choices": {
+        "0": {
+          "label": "trimite-mi demo-ul, il depun eu",
+          "reply": "trimit. tick 4400, uita-te la crosshairul lui"
+        },
+        "1": {
+          "label": "sau nu mai da peek la aceeasi cutie in fiecare runda",
+          "reply": "...cutia era spotul meu"
+        },
+        "2": {
+          "label": "seara grea. dormi. e un singur meci",
+          "reply": "ok. tot cred ca avea wall. ma culc"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Regulamentul ligii cerea o rundă de screenshoturi: ambele echipe la mijlocul hărții înainte de fiecare repriză, cu tabela de scor deschisă, ca dovadă a cine a jucat. Clanul tău a uitat să le încarce după victoria cu {{vs}}.",
+      "say": {
+        "0": "[{{league}}] lipsesc screenshoturile pentru meciul vostru cu {{vs}}",
+        "1": "[{{league}}] încărcați-le în 24 de ore, altfel rezultatul poate fi anulat"
+      },
+      "choices": {
+        "0": {
+          "label": "le urc acum. scuze",
+          "reply": "[{{league}}] primit. rezultat confirmat"
+        },
+        "1": {
+          "label": "am castigat corect. screenshoturile nu conteaza",
+          "reply": "[{{league}}] regulamentul e regulament. avertisment acordat clanului vostru"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} vrea să folosească un skin custom de AWP în meciurile de ligă. Majoritatea ligilor permiteau doar modelele default (un skin strălucitor poate ascunde un model de jucător). Dacă spui nu, e sigur; dacă treci cu vederea, riști un avertisment.",
+      "say": {
+        "0": "am un skin nou de awp",
+        "1": "e auriu. cu flacari",
+        "2": "joc cu 20% mai bine. e stiinta"
+      },
+      "choices": {
+        "0": {
+          "label": "doar pe pub. default in liga",
+          "reply": "ok. flacarile ma asteapta"
+        },
+        "1": {
+          "label": "nimeni nu verifica skinurile. da-i drumul",
+          "reply": "flacarile iti multumesc"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} a făcut un spray cu logoul clanului. Cu sprayul îți semnai serverul. Un lucru mic care face clanul să se simtă clan.",
+      "say": {
+        "0": "am facut un spray pentru noi",
+        "1": "e logoul dar poarta ochelari de soare"
+      },
+      "choices": {
+        "0": {
+          "label": "toata lumea il foloseste. spray pe fiecare site",
+          "reply": "* topic schimbat: \"dă spray sau nu ești în clan\""
+        },
+        "1": {
+          "label": "frumos. scoate ochelarii",
+          "reply": "ochelarii sunt clanul acum. scuze"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "La început, regulamentul ligii interzicea pauzele: o pauză te putea costa o rundă. {{name}} a dat pauză când i-a sunat telefonul și crede că asta v-a costat meciul. Corect sau nu, ce răspunzi îi rămâne în minte.",
+      "say": {
+        "0": "legat de pauza aia",
+        "1": "m-a sunat mama. pe fix. NU poti sa nu raspunzi la fix",
+        "2": "adminii au zis ca ne-a costat o runda"
+      },
+      "choices": {
+        "0": {
+          "label": "scoate telefonul din priza in seara de meci",
+          "reply": "il scot. o sa creada ca am murit"
+        },
+        "1": {
+          "label": "nu o runda a pierdut meciul ala. noi l-am pierdut",
+          "reply": "...mersi. tot il scot din priza"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Părinții lui {{name}} au oprit abonamentul de broadband. Pe dial-up, pingul sare de la 40 la 250 și nimeni nu mai nimerește nimic. Fondul poate plăti o lună de DSL.",
+      "say": {
+        "0": "vesti proaste",
+        "1": "ai mei au oprit dsl-ul. a venit carnetul de note",
+        "2": "sunt pe 56k. aud internetul"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul plateste o luna de dsl (${{cost}})",
+          "reply": "esti o legenda. o sa si invat. putin"
+        },
+        "1": {
+          "label": "repara notele si iei dsl-ul inapoi",
+          "reply": "ok. algebra vs dust2. runda asta o castiga algebra"
+        },
+        "2": {
+          "label": "ping 250 e doar o dificultate mai mare",
+          "reply": "o sa impusc oameni din trecut. premiera mondiala"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} e în formă proastă și dă vina pe mouse. Mouse-ul cu bilă contra noilor mouse-uri optice era o ceartă reală. Un mouse nou din fond ajută mai mult moralul decât aimul.",
+      "say": {
+        "0": "e de la mouse",
+        "1": "bila are par in ea. am curatat-o, a venit alt par",
+        "2": "astia optici noi nu sar. zic si eu"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul ia unul optic (${{cost}})",
+          "reply": "gata cu parul. o era noua"
+        },
+        "1": {
+          "label": "nu e de la mouse",
+          "reply": "e un pic si de la mouse"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} vrea să-și schimbe CRT-ul mare pe un LCD subțire. Jucătorii jurau pe CRT-uri la 100 Hz; primele LCD-uri lăsau dâre. E mai mult o dezbatere, dar lumea ține la ea.",
+      "say": {
+        "0": "ma gandesc sa-mi iau un lcd",
+        "1": "e plat. as avea LOC pe birou",
+        "2": "crt-ul meu cantareste mai mult decat mine"
+      },
+      "choices": {
+        "0": {
+          "label": "crt la 100hz pana moare",
+          "reply": "bine. o sa ne supravietuiasca tuturor"
+        },
+        "1": {
+          "label": "ia-l. locul pe birou e un buff",
+          "reply": "ghostingul e... artistic. imi place"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Microfonul de la căștile lui {{name}} s-a stricat, așa că în seara asta call-urile s-au dat în scris. Call-urile scrise ajung târziu. Niște căști ieftine din fond rezolvă problema.",
+      "say": {
+        "0": "mi-a murit micul in runda 3",
+        "1": "am scris 'b' de paisprezece ori",
+        "2": "nu l-a citit nimeni. v-am vazut pe toti mergand a"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul iti ia casti (${{cost}})",
+          "reply": "comandate. au luminita. e o luminita frumoasa"
+        },
+        "1": {
+          "label": "pune banda adeziva deocamdata",
+          "reply": "pun banda. se aude de parca as fi intr-un tunel. un tunel spre b"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Un comentator amator vrea să comenteze meciul vostru cu {{nextVs}} pe un radio pe internet. Pe vremuri, comentariile aduceau ascultători și reputație, plus un pic de presiune.",
+      "say": {
+        "0": "salut! fac shoutcast pe radioul meu online",
+        "1": "asculta vreo 200 de oameni. uneori 210",
+        "2": "pot sa comentez meciul vostru urmator? va zic numele corect, promit"
+      },
+      "choices": {
+        "0": {
+          "label": "sigur. zi-ne numele corect",
+          "reply": "exersez. cu voce tare. colegul de apartament e incantat"
+        },
+        "1": {
+          "label": "nu mersi, jucam mai bine cand nu ne vede nimeni",
+          "reply": "inteleg. poate in playoff"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Un clan de pe un site de ladder online v-a provocat la un meci de ladder: o hartă pe serverul lor, imediat după seara asta. Ladderele erau jocul de pe margine al scenei: cu clasament, publice și pline de trash talk. Dacă acceptați (și câștigați), vă faceți nume; dacă ignorați, e în regulă.",
+      "say": {
+        "0": "v-am provocat clanul pe site-ul de ladder",
+        "1": "acc sau v e frica. astea s regulile"
+      },
+      "choices": {
+        "0": {
+          "label": "bine. o harta, acum",
+          "reply": "gg. pe ladder sunteti acum inaintea noastra. revansa curand"
+        },
+        "1": {
+          "label": "suntem ocupati cu liga",
+          "reply": "FRICOSII. notat pe ladder"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Firma mică de la care închiriați serverul de Vent a dispărut cu luna pe care ați plătit-o. Hosturile ieftine făceau asta. Un server nou costă din fond; fără el, comunicarea are de suferit.",
+      "say": {
+        "0": "ventul a picat",
+        "1": "site-ul hostului e acum o poza cu un caine",
+        "2": "cred ca au disparut. cu banii nostri. si cu cainele"
+      },
+      "choices": {
+        "0": {
+          "label": "inchiriem de la un host serios (${{cost}})",
+          "reply": "inchiriat. asta are numar de telefon. si suna"
+        },
+        "1": {
+          "label": "teamspeak gratis pe pc-ul cuiva deocamdata",
+          "reply": "ofer pc-ul meu. e mai mult ventilatoare acum"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} s-a uitat la demo-ul înfrângerii la limită cu {{vs}} și vrea o seară de analiză. Clanurile care își analizau demo-urile deveneau mai bune; asta înseamnă și să auzi despre greșelile tale.",
+      "say": {
+        "0": "m-am uitat la demo",
+        "1": "am pierdut {{map}} la patru runde. patru",
+        "2": "seara de analiza maine? aduceti snacksuri si nervi tari"
+      },
+      "choices": {
+        "0": {
+          "label": "maine. toata lumea pe vent",
+          "reply": "aduc un laser. pentru ecran"
+        },
+        "1": {
+          "label": "stim ce n-a mers. meciul urmator",
+          "reply": "ok. pun doar timestampurile in topic"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Un thread de pe forum zice că clanul tău e pe cale să se despartă. Zvonuri ca ăsta au terminat clanuri adevărate când lumea a început să le creadă. Răspunsul tău dă atmosfera de pe canal.",
+      "say": {
+        "0": "e un thread care zice ca ne despartim",
+        "1": "cineva zice ca doi dintre noi au intrat deja in alt clan",
+        "2": "am verificat. suntem toti aici. cred"
+      },
+      "choices": {
+        "0": {
+          "label": "pune rosterul. nu plecam nicaieri",
+          "reply": "postat. thread inchis. gata drama"
+        },
+        "1": {
+          "label": "lasa-i sa vorbeasca. raspundem duminica",
+          "label_off": "lasa-i sa vorbeasca. raspundem sezonul viitor",
+          "reply": "* topic schimbat: \"NU NE DESPĂRȚIM (pierdem, e altceva)\""
+        },
+        "2": {
+          "label": "se gandeste cineva serios la asta?",
+          "reply": "...nimeni nu zice nimic o vreme"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Un clan din altă țară vrea un scrim. Pingul o să fie groaznic pentru una dintre echipe, dar scrimurile cu alte regiuni vă făceau cunoscuți.",
+      "say": {
+        "0": "salut de peste ocean. scrim? 5on5 dust2",
+        "1": "avem 120 ping la voi. suntem obisnuiti. suferim frumos"
+      },
+      "choices": {
+        "0": {
+          "label": "serverul vostru sau al nostru, alegeti voi",
+          "reply": "sunteti draguti. serverul nostru. de data asta suferiti voi"
+        },
+        "1": {
+          "label": "prea mult ping, scuze",
+          "reply": "ok. poate la lanul cel mare candva"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} a pariat banii de prânz că clanul bate {{nextVs}} săptămâna viitoare. Un mic pariu face ca meciul să conteze mai mult.",
+      "say": {
+        "0": "am pariat cu unul de la scoala banii de pranz ca batem {{nextVs}}",
+        "1": "pe o saptamana",
+        "2": "deci trebuie sa castigam sau mor de foame"
+      },
+      "choices": {
+        "0": {
+          "label": "te hranim noi. promit",
+          "reply": "te tin de cuvant. si stomacul meu te tine"
+        },
+        "1": {
+          "label": "nu paria pe noi. niciodata",
+          "reply": "wow. ce incredere. notat"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} vrea un bootcamp înainte de playoff: un weekend în aceeași cameră, antrenament toată ziua. Așa se pregăteau cele mai bune clanuri. Mâncarea și benzina se plătesc din fond.",
+      "say": {
+        "0": "playoff-ul e aproape",
+        "1": "bootcamp la mine. de vineri pana duminica",
+        "2": "ne trebuie $30 de mancare sau mancam cerealele mele. pe toate"
+      },
+      "choices": {
+        "0": {
+          "label": "facem. plateste fondul (${{cost}})",
+          "reply": "* topic schimbat: \"BOOTCAMP VINERI. aduceți perne. și cfg-uri\""
+        },
+        "1": {
+          "label": "ajunge antrenamentul online",
+          "reply": "ok. cerealele sunt in siguranta"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} spune iar povești din beta: vremurile de demult ale modului. Cei mai tineri dau ochii peste cap, dar să asculți nu costă nimic.",
+      "say": {
+        "0": "pe vremea beta 5 iti luai deagle si omorai dintr-un glont",
+        "1": "si hartile n-aveau texturi. foloseam imaginatia",
+        "2": "copiii din ziua de azi cu netcode-ul lor care merge"
+      },
+      "choices": {
+        "0": {
+          "label": "mai zi o data povestea cu cs_siege",
+          "reply": "ok deci e 1999. imagineaza-ti"
+        },
+        "1": {
+          "label": "ok bunicule",
+          "reply": "...am 24 de ani. asa incepe"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} a scris un ghid de grenade pentru {{map}} și vrea să-l posteze pe forumul scenei. Ghidurile îi făceau cunoscuți pe jucători; în același timp, celelalte clanuri vă văd smoke-urile.",
+      "say": {
+        "0": "am scris un ghid de smoke-uri pentru {{map}}",
+        "1": "17 screenshoturi. unde stai, unde tintesti, cand sari"
+      },
+      "choices": {
+        "0": {
+          "label": "posteaza-l. pune numele clanului pe el",
+          "reply": "postat. deja a zis cineva 'mersi frate'"
+        },
+        "1": {
+          "label": "pastreaza-l pentru noi. e avantajul nostru",
+          "reply": "ok. ghid secret. e pe forumul privat"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} vrea un tag de clan mai tare decât {{tag}}. Discuțiile despre taguri nu se terminau niciodată. E inofensiv; răspunsul tău arată doar cât de serios îi iei ideile.",
+      "say": {
+        "0": "tagul nostru e plictisitor",
+        "1": "ce ziceti de xXx{{tag}}xXx",
+        "2": "sau ~*{{tag}}*~. sclipeste"
+      },
+      "choices": {
+        "0": {
+          "label": "sclipici doar pentru o seara",
+          "reply": "serverul nu va uita niciodata"
+        },
+        "1": {
+          "label": "tagul ramane",
+          "reply": "ok. sclipiciul ramane doar in inima mea"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} vrea ca meciul de săptămâna viitoare să-l jucați toți de la net, cinci calculatoare la rând. Când jucați în aceeași cameră, comunicarea merge mai bine; orele la net costă din fond.",
+      "say": {
+        "0": "idee",
+        "1": "meciul urmator jucam toti de la net. cinci pc-uri unul langa altul",
+        "2": "patronul ne face pret. $20 pe noapte"
+      },
+      "choices": {
+        "0": {
+          "label": "rezerva (${{cost}})",
+          "reply": "rezervat. locurile 7-11. la 9 se blocheaza o tasta. ala e al meu"
+        },
+        "1": {
+          "label": "fiecare joaca de acasa",
+          "reply": "ok. trist dar ieftin"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} a luat ban pe canalul IRC al ligii pentru flood. Acolo se stabilesc orele meciurilor și contestațiile, așa că deocamdată trebuie să stea altcineva cu ochii pe el.",
+      "say": {
+        "0": "deci am ban pe #league",
+        "1": "am dat paste la un dragon ascii de 300 de linii",
+        "2": "era un dragon bun"
+      },
+      "choices": {
+        "0": {
+          "label": "le cer eu opilor sa-ti scoata banul. gata cu dragonii",
+          "reply": "gata cu dragonii. poate o soparla mica"
+        },
+        "1": {
+          "label": "stai cu banul. l-ai meritat",
+          "reply": "corect. dragonul traieste in inima mea"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Ați zdrobit clanul {{vs}} cu {{us}}-{{them}}, iar {{name}} a deschis drumul (kill-uri: {{k}}). O victorie la scor arată super; cum vorbești despre ea decide dacă clanul rămâne flămând sau se relaxează.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} pareau ca joaca cu monitorul stins",
+        "2": "{{k}} kills. vreau asta pe piatra funerara"
+      },
+      "choices": {
+        "0": {
+          "label": "a fost lectie. faceti screenshot",
+          "reply": "deja e wallpaper pe desktop"
+        },
+        "1": {
+          "label": "aceleasi puncte ca un 16-14. nu va relaxati",
+          "reply": "da, coach. imi scriu pe mana"
+        },
+        "2": {
+          "label": "puneti scorul pe canalul lor",
+          "reply": "postat. ne-au dat ban de pe canalul lor. a meritat"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "Clanul {{vs}} v-a zdrobit cu {{us}}-{{them}}. După o seară ca asta moralul se prăbușește, iar boții cu moral scăzut intră în tilt și pierd clutch-uri. Ce spui acum dă tonul săptămânii.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "am avut meciuri mai stranse cu boti pe easy",
+        "2": "ok ce s-a intamplat. sincer"
+      },
+      "choices": {
+        "0": {
+          "label": "seara proasta. stergem demo-ul si mergem mai departe",
+          "reply": "demo sters. si emotional"
+        },
+        "1": {
+          "label": "inapoi la baza. planuri default, trade la fiecare kill",
+          "reply": "baza. baza stiu s-o fac. cred"
+        },
+        "2": {
+          "label": "a fost penibil. toti, nu doar unul",
+          "reply": "* {{name}} și-a pus away: își regândește viața"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Ai pierdut {{us}}-{{them}}, la o rundă-două de victorie. {{name}} a pierdut duelul de deschidere de prea multe ori în seara asta ({{od}}) și o ia foarte greu. Înfrângerile la limită dor cel mai tare; răspunsul tău le poate transforma în motivație sau în vină.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "first death x{{od}}. am numarat",
+        "2": "daca supravietuiam macar o data castigam. stiu asta"
+      },
+      "choices": {
+        "0": {
+          "label": "meciurile stranse sunt treaba echipei. am pierdut impreuna",
+          "reply": "ok. tot le numar totusi"
+        },
+        "1": {
+          "label": "mai incet. asteapta un flash inainte sa dai peek",
+          "reply": "intai flash. il scriu cu markerul pe monitor"
+        },
+        "2": {
+          "label": "da. din cauza ta am pierdut",
+          "reply": "...super. mersi"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Ai câștigat {{us}}-{{them}} în prelungiri (reprize de câte trei runde cu $10,000 fiecare, așa că toată lumea cumpără tot). Victoriile în prelungiri sudează un clan; e un moment bun să ridici moralul tuturor.",
+      "say": {
+        "0": "OVERTIME. AM CASTIGAT UN OVERTIME",
+        "1": "vecinii au auzit tot"
+      },
+      "choices": {
+        "0": {
+          "label": "cea mai tare seara din sezon. toti v-ati facut treaba",
+          "reply": "* topic schimbat: \"specialiștii în overtime\""
+        },
+        "1": {
+          "label": "super. data viitoare castigam in timpul regulamentar",
+          "reply": "si unde-i distractia"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "Clanul {{vs}} a câștigat în prelungiri, {{us}}-{{them}}. Să pierzi după peste 30 de runde e cel mai rău fel de înfrângere; moralul scade dacă nu ridică nimeni clanul.",
+      "say": {
+        "0": "{{us}}-{{them}} in overtime",
+        "1": "ma pun putin pe podea",
+        "2": "treziti-ma la antrenament"
+      },
+      "choices": {
+        "0": {
+          "label": "i-am dus in overtime. asta e progres",
+          "reply": "progres. ok. de pe podea"
+        },
+        "1": {
+          "label": "fondul da pizza la urmatorul antrenament ($15)",
+          "reply": "pizza vindeca. e stiinta"
+        },
+        "2": {
+          "label": "am clacat. asumati-va",
+          "reply": "mi-o asum. tot de pe podea"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Ai câștigat ambele runde de pistoale în seara asta. Rundele de pistoale fac banii pentru următoarele două-trei runde, așa că decid mai mult decât pare. {{name}} vrea meritele.",
+      "say": {
+        "0": "ambele pistoale. AMBELE",
+        "1": "regele glockului. zi-o"
+      },
+      "choices": {
+        "0": {
+          "label": "regele glockului. e oficial",
+          "reply": "* {{name}} se numește acum {{name}}|glocklord"
+        },
+        "1": {
+          "label": "usp-ul a facut treaba. tu doar ai tintit",
+          "reply": "era usp-ul MEU"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Ai pierdut ambele runde de pistoale în seara asta, iar fiecare costă de obicei și următoarea rundă sau două. {{name}} vrea o seară de antrenament la pistoale.",
+      "say": {
+        "0": "0 din 2 la pistoale",
+        "1": "le-am dat vreo sase runde pe gratis",
+        "2": "antrenament la pistoale miercuri?"
+      },
+      "choices": {
+        "0": {
+          "label": "da. miercuri doar pistoale",
+          "reply": "scoatem deagle-urile. aduc eu mapele de aim"
+        },
+        "1": {
+          "label": "pistoalele sunt cap sau pajura. sarim peste",
+          "reply": "o moneda pe care o tot pierdem"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Cineva din clanul tău a făcut ace în seara asta: un singur jucător i-a omorât pe toți cei cinci adversari într-o rundă. De ace-uri se vorbește săptămâni întregi, iar dacă faci caz de ele, crește moralul tuturor.",
+      "say": {
+        "0": "UN ACE",
+        "1": "cinci. CINCI. am numarat pe degete",
+        "2": "taie cineva faza aia pt un frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "tai-o. o punem pe site",
+          "reply": "urc cu 4 kb/s. ne vedem joi"
+        },
+        "1": {
+          "label": "platim hosting video ca lumea ($10)",
+          "reply": "urcat. 3 vizualizari. doua sunt ale mele"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Un jucător de la {{vs}} v-a făcut ace în seara asta: v-a omorât pe toți cinci într-o singură rundă. Doare, și o să apară în highlight-urile lor ani de zile.",
+      "say": {
+        "0": "ne-a facut ace",
+        "1": "eu am fost kill-ul nr 5. o sa fiu in frag movie-ul lor pe veci"
+      },
+      "choices": {
+        "0": {
+          "label": "toata lumea ia ace. acum le stim pozitiile",
+          "reply": "...ok. asta ajuta putin"
+        },
+        "1": {
+          "label": "niciodata. data viitoare facem stack pe site-ul ala",
+          "reply": "stack. eu stau in spatele tuturor"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "Clutch-uri câștigate de {{name}} în seara asta: {{clutch}} (runde câștigate ca ultim jucător rămas în viață). Clutch-urile întorc meciuri, iar laudele cresc încrederea.",
+      "say": {
+        "0": "clutch x{{clutch}} btw",
+        "1": "nu ca le-ar numara cineva. eu le numar"
+      },
+      "choices": {
+        "0": {
+          "label": "gheata in vene. ireal",
+          "reply": "gheata. rece. ca in camera mea"
+        },
+        "1": {
+          "label": "clutch-uri tari. acum nu mai ajunge in 1vX de fiecare data",
+          "reply": "dur. corect. dur"
+        },
+        "2": {
+          "label": "clutch-urile sunt misto. trade-urile sunt mai bune",
+          "reply": "trade-urile nu intra in frag movie-uri"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "Clanul {{vs}} a câștigat mai multe runde cu un singur jucător rămas în viață. Un 4v1 sau un 3v1 pierdut înseamnă de obicei că nu a dat nimeni trade și fiecare a intrat de unul singur.",
+      "say": {
+        "0": "am pierdut runde in care eram PE PLUS",
+        "1": "4v1. PATRU contra UNU",
+        "2": "cine intra singur intr-un 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "regula noua: cand suntem cu unul in plus, intram impreuna",
+          "reply": "impreuna. ca o familie. o familie inceata"
+        },
+        "1": {
+          "label": "toti vanau kill-uri. s-a vazut",
+          "reply": "...da"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Seria de victorii la rând a ajuns la {{streak}}. Seriile ridică moralul, dar clanurile aflate pe val se cam lasă la antrenamente.",
+      "say": {
+        "0": "{{streak}} la rand",
+        "1": "acum suntem buni? adica buni pe bune?",
+        "2": "intreb pentru ego-ul meu"
+      },
+      "choices": {
+        "0": {
+          "label": "suntem buni. tinem ritmul",
+          "reply": "ego hranit. mersi"
+        },
+        "1": {
+          "label": "suntem buni pana ne lasam",
+          "reply": "profund. il scriu pe perete langa lista de fraguri"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Seria de victorii la rând a ajuns la {{streak}}. Lumea din {{league}} vorbește acum despre clanul tău. Cum apari pe forumuri îți modelează reputația.",
+      "say": {
+        "0": "{{streak}} una dupa alta",
+        "1": "cineva a facut un thread despre noi. unul dragut de data asta",
+        "2": "prima data cand se intampla"
+      },
+      "choices": {
+        "0": {
+          "label": "raspunde in thread. cu clasa",
+          "reply": "am scris 'gg tuturor cu care am jucat'. 40 de reply-uri"
+        },
+        "1": {
+          "label": "raspunde 'abia am inceput'",
+          "reply": "postat. acum trei clanuri vor scrim cu noi. ca sa ne omoare"
+        },
+        "2": {
+          "label": "nu posta nimic. lasa rezultatele sa vorbeasca",
+          "reply": "misterios. imi place"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Clanul tău e pe ultimul loc în {{league}}. Ultimul loc poate însemna retrogradarea într-o divizie mai jos, iar un clan de la coada clasamentului are nevoie de un motiv să creadă în continuare.",
+      "say": {
+        "0": "suntem ultimii",
+        "1": "am dat scroll in jos pe clasament. si iar in jos. si acolo eram",
+        "2": "idei?"
+      },
+      "choices": {
+        "0": {
+          "label": "planuri noi saptamana asta. refac caietul de tactici",
+          "reply": "o luam de la capat. imi place"
+        },
+        "1": {
+          "label": "suntem la o victorie de mijlocul clasamentului. una",
+          "reply": "o victorie. pana la unu stiu sa numar"
+        },
+        "2": {
+          "label": "sincer, ne-am meritat ultimul loc",
+          "reply": "* {{name}} a ieșit de pe #clan... și a revenit. a durut"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Clanul tău e pe locul {{place}} din {{clans}}: prea departe de vârf ca să câștige liga, la adăpost de coada clasamentului. În săptămânile de la mijlocul clasamentului se pierde motivația.",
+      "say": {
+        "0": "locul {{place}}",
+        "1": "nici bine, nici rau. doar acolo",
+        "2": "ca o dacie bej"
+      },
+      "choices": {
+        "0": {
+          "label": "folosim saptamanile. testam planuri pt sezonul viitor",
+          "reply": "sezon de laborator. aduc ochelarii de protectie"
+        },
+        "1": {
+          "label": "tu decizi: alegi tu ce exersam",
+          "reply": "inferno. mereu e inferno"
+        },
+        "2": {
+          "label": "poate suntem doar un clan mediocru",
+          "reply": "bej confirmat"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Clanul tău e în primele două locuri spre finalul sezonului. Un loc fruntaș și playoff-ul vă pot urca din {{division}}. Presiunea îi ajută pe unii jucători și îi rupe pe alții.",
+      "say": {
+        "0": "top doi. final de sezon",
+        "1": "daca le castigam pe toate, promovam",
+        "2": "n-am promovat niciodata nimic. nici macar clasa"
+      },
+      "choices": {
+        "0": {
+          "label": "le castigam pe toate. un meci pe rand",
+          "reply": "pe rand. ca pe scari"
+        },
+        "1": {
+          "label": "pizza de sarbatoare in avans, din fond ($20)",
+          "reply": "pizza de pre-sarbatoare. curajos"
+        },
+        "2": {
+          "label": "nu vorbiti despre asta. aduce ghinion",
+          "reply": "* {{name}} bate de trei ori în lemn"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Clanul tău e aproape de coada clasamentului în {{division}}, iar ultimele clanuri pot retrograda o divizie. {{name}} își face griji și te întreabă direct.",
+      "say": {
+        "0": "retrogradam?",
+        "1": "n-am iesit din open ca sa ma intorc acolo",
+        "2": "zi sincer"
+      },
+      "choices": {
+        "0": {
+          "label": "nu daca castigam doua din ultimele trei",
+          "reply": "doua din trei. ok. matematica asta o stiu"
+        },
+        "1": {
+          "label": "daca retrogradam, promovam inapoi. impreuna",
+          "reply": "impreuna. ok"
+        },
+        "2": {
+          "label": "poate. jucati mai bine si nu se intampla",
+          "reply": "...notat"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Clanul tău e în {{division}}, divizia de top. Fiecare clan de aici are un sponsor, un site cu forum și un motiv să vă bată. Presiunea face parte din joc.",
+      "say": {
+        "0": "divizia invite. am ajuns",
+        "1": "celelalte clanuri au mousepaduri cu logo-ul lor pe ele",
+        "2": "noi avem un post-it"
+      },
+      "choices": {
+        "0": {
+          "label": "fondul plateste mousepaduri cu logo pe bune ($40)",
+          "reply": "mousepaduri cu logo. o sa plang"
+        },
+        "1": {
+          "label": "ii batem cu post-it-uri. asta e stilul nostru",
+          "reply": "clanul post-it. underdogi pe veci"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "Clanul {{vs}} v-a zdrobit în Open, cea mai de jos divizie. Jucătorii mai buni își fac uneori clanuri noi ca să adune victorii ușoare aici (smurfing). Dacă te plângi în public, pierzi reputație; dacă treci peste, numele clanului rămâne curat.",
+      "say": {
+        "0": "{{vs}} sunt smurfi. 100%",
+        "1": "trei dintre ei au acelasi config de crosshair",
+        "2": "niciun incepator nu e asa bun"
+      },
+      "choices": {
+        "0": {
+          "label": "posteaza pe forumul ligii",
+          "reply": "thread postat. 'SMURFI??' in titlu"
+        },
+        "1": {
+          "label": "lasa. ne intalnim cu ei in Main",
+          "reply": "main. sigur. imediat dupa ce castig la loto"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Sezonul e aproape gata și clanul tău e pe loc de playoff. Următorul meci, cu {{nextVs}}, poate decide totul. Clanurile în situația asta pun des o seară de antrenament în plus.",
+      "say": {
+        "0": "playoff-ul e chiar acolo",
+        "1": "urmeaza {{nextVs}}",
+        "2": "antrenament in plus saptamana asta?"
+      },
+      "choices": {
+        "0": {
+          "label": "o seara in plus. toata lumea pe vent la 8",
+          "reply": "vent la 8. alarma pusa"
+        },
+        "1": {
+          "label": "odihniti-va. ne-am facut treaba",
+          "reply": "ma odihnesc. agresiv"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Ai eliminat clanul {{vs}} din cupă. Cupele sunt scurte și nebune, iar un parcurs bun aduce reputație și spectatori.",
+      "say": {
+        "0": "mergem in cupa baby",
+        "1": "cate runde mai avem pana castigam ceva stralucitor"
+      },
+      "choices": {
+        "0": {
+          "label": "pune tabloul cupei pe site",
+          "reply": "tablou postat. numele nostru e cu BOLD"
+        },
+        "1": {
+          "label": "un meci pe rand",
+          "reply": "plictisitor. corect. plictisitor"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "Clanul {{vs}} v-a eliminat din cupă. Nu costă nimic în clasamentul ligii, dar {{name}} a luat-o personal.",
+      "say": {
+        "0": "afara din cupa",
+        "1": "chiar voiam gif-ul ala cu trofeul pt site"
+      },
+      "choices": {
+        "0": {
+          "label": "luna viitoare mai e o cupa",
+          "reply": "ok. fac gif-ul oricum. just in case"
+        },
+        "1": {
+          "label": "cupele sunt antrenament cu tablou",
+          "reply": "...antrenament. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Ai bătut clanul {{vs}} la LAN. Victoriile pe viu par mai mari: public adevărat, strângeri de mână adevărate, fără scuze cu lagul.",
+      "say": {
+        "0": "am castigat la un LAN",
+        "1": "unul de la alta echipa m-a intrebat ce sensi am",
+        "2": "i-am zis. dup-aia am uitat ce sensi am"
+      },
+      "choices": {
+        "0": {
+          "label": "cina cu echipa, plateste fondul ($20)",
+          "reply": "burgeri. cei mai profesionisti burgeri"
+        },
+        "1": {
+          "label": "duceti-va si dati mana cu ei. lumea observa",
+          "reply": "strangeri de mana livrate. ferme. profesioniste"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "Clanul {{vs}} v-a bătut la LAN. O înfrângere pe viu, după drum și bani cheltuiți, doare mai tare; în camera de hotel o să fie liniște în seara asta.",
+      "say": {
+        "0": "am batut atata drum ca sa pierdem",
+        "1": "ma rog. am condus. cu masina mea",
+        "2": "oricum hotelul are piscina"
+      },
+      "choices": {
+        "0": {
+          "label": "piscina. acum. nu irosim drumul",
+          "reply": "concurs de sarituri bomba. record de clan"
+        },
+        "1": {
+          "label": "analiza de demo in camera. zece minute, apoi piscina",
+          "reply": "zece minute. cronometrez"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Ai bătut clanul {{vs}}, rivalii voștri. Victoriile cu rivalii contează mai mult pentru clan; cât de zgomotos sărbătorești decide dacă rivalitatea se aprinde sau se răcește.",
+      "say": {
+        "0": "i-am batut pe {{vs}}",
+        "1": "vreau asta pe un tricou"
+      },
+      "choices": {
+        "0": {
+          "label": "pune screenshot cu tabela pe #find-a-scrim",
+          "reply": "postat. scriu. scriu mult"
+        },
+        "1": {
+          "label": "zi gg si sa fie din suflet",
+          "reply": "am zis gg. cu clasa. am urat fiecare secunda"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Ai pierdut cu clanul {{vs}}, rivalii voștri. {{name}} nu-i suportă, iar asta e personal.",
+      "say": {
+        "0": "dintre toate clanurile. tocmai {{vs}}",
+        "1": "au scris 'ez' inainte sa se incarce macar tabela",
+        "2": "urasc tot"
+      },
+      "choices": {
+        "0": {
+          "label": "data viitoare ii batem. promit",
+          "reply": "te tin de cuvant"
+        },
+        "1": {
+          "label": "e doar un joc. ignora 'ez'-ul",
+          "reply": "ez de zis pt tine. la propriu"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} de la {{newClan}}, un clan rival, îți scrie în privat. Orice spui ajunge pe screenshot și circulă peste tot: poate aprinde rivalitatea sau o poate calma.",
+      "say": {
+        "0": "am auzit ca v-ati antrenat",
+        "1": "dragut"
+      },
+      "choices": {
+        "0": {
+          "label": "ne vedem pe server",
+          "reply": "adu un stand-in. o sa-ti trebuiasca doi"
+        },
+        "1": {
+          "label": "bafta in sezonul asta. sincer",
+          "reply": "...mersi? ciudat. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "Clanul {{vs}} v-a bătut de fiecare dată când v-ați întâlnit. Un asemenea palmares intră în capul jucătorilor, iar să-l rupi ar fi mare lucru.",
+      "say": {
+        "0": "0 din toate contra {{vs}}",
+        "1": "cred ca mi-au intrat in cap",
+        "2": "sigur mi-au intrat in cap. si stau pe gratis"
+      },
+      "choices": {
+        "0": {
+          "label": "facem un plan doar pt ei",
+          "reply": "un plan intreg. pt ei. personal"
+        },
+        "1": {
+          "label": "sunt doar un clan. nu le mai da atata putere",
+          "reply": "...ok. imi iau capul inapoi"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} de la {{newClan}}, un clan rival, vă cere un scrim în public. Pe vremea aia, un scrim cu un rival însemna să-i arăți planurile; un refuz putea părea frică.",
+      "say": {
+        "0": "scrim diseara? 5v5 pe serverul vostru",
+        "1": "doar daca nu va e frica lol"
+      },
+      "choices": {
+        "0": {
+          "label": "nu facem scrim cu rivalii. ne vedem in liga",
+          "reply": "frica. notat. screenshot facut"
+        },
+        "1": {
+          "label": "dupa sezon, de distractie",
+          "reply": "de distractie? ciudat. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, care a plecat din clanul tău cu ranchiună și acum joacă la {{newClan}}, a văzut înfrângerea voastră cu {{us}}-{{them}}. Un răspuns ține cearta vie; tăcerea o lasă să se răcească.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "pacat. aveati un entry bun odata"
+      },
+      "choices": {
+        "0": {
+          "label": "suntem ok. cum e pe banca?",
+          "reply": "lol. ne vedem in liga"
+        },
+        "1": {
+          "label": "lasa pe seen",
+          "reply": "* {{name}} și-a pus away: are dreptate, nu deranjați"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, cel mai bun jucător de la {{vs}} în seara asta (kill-uri: {{k}}), îți scrie după înfrângere. Felul în care răspunzi decide cum vă privește clanul lor.",
+      "say": {
+        "0": "gg. voi ati dat trade mai bine ca noi",
+        "1": "{{k}} frags si degeaba lol"
+      },
+      "choices": {
+        "0": {
+          "label": "ai jucat cel mai bine de pe server",
+          "reply": "ms. zi-i awperului vostru sa se pazeasca. vin"
+        },
+        "1": {
+          "label": "{{k}} frags si tot ati pierdut. nasol",
+          "reply": "wow. ok. ne vedem sezonul viitor"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "Clanul {{vs}} dă vina pe lag pentru înfrângerea cu {{us}}-{{them}}, în public, pe #find-a-scrim. Un răspuns poate arăta clasă sau poate porni o ceartă.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} pe un server cu 200 ping. sigur. mare victorie baieti",
+        "1": "<{{vs}}> revansa pe un server ca lumea sau nu se pune"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. jucam pe al vostru oricand",
+          "reply": "<{{vs}}> ...ok. poate. vedem"
+        },
+        "1": {
+          "label": "tabela de scor n-are coloana de ping",
+          "reply": "<{{vs}}> de fapt are dar ma rog"
+        },
+        "2": {
+          "label": "ignora",
+          "reply": "<{{vs}}> alo?? e cineva??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "Clanul {{vs}} își sărbătorește victoria cu {{them}}-{{us}} pe #find-a-scrim cu un „ez”. Un răspuns le dă atenție; tăcerea e mișcarea cu clasă.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> win gratis sincer"
+      },
+      "choices": {
+        "0": {
+          "label": "ez pana la revansa",
+          "reply": "<{{vs}}> lol vedem"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Adminii din {{league}} spun că meciul vostru cu {{vs}} a început cu 20 de minute întârziere. Pe vremea aia, întârzierile aduceau avertismente, iar avertismentele intrau în istoricul clanului. Să-ți asumi e ușor; dacă te cerți, pierzi reputație.",
+      "say": {
+        "0": "[{{league}}] meciul vostru vs {{vs}} a început la 20 de minute după ora programată",
+        "1": "[{{league}}] acesta este un avertisment. avertismentele repetate intră în istoricul clanului"
+      },
+      "choices": {
+        "0": {
+          "label": "vina noastra. nu se mai repeta",
+          "reply": "[{{league}}] notat. mulțumim pentru răspunsul rapid"
+        },
+        "1": {
+          "label": "{{vs}} au intarziat, nu noi",
+          "reply": "[{{league}}] demo-ul arată altceva. avertismentul rămâne"
+        },
+        "2": {
+          "label": "fondul ii ia un router nou celui mai lent dintre noi ($10)",
+          "reply": "[{{league}}] nu era nevoie să știm asta. avertisment notat"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "{{league}} a anunțat harta de săptămâna viitoare: {{nextMap}}. Clanurile care se entuziasmează pentru hartă vin pregătite; celelalte improvizează.",
+      "say": {
+        "0": "[{{league}}] harta de săptămâna viitoare: {{nextMap}}",
+        "1": "[{{league}}] serverele trebuie să ruleze configul ligii. succes tuturor clanurilor"
+      },
+      "choices": {
+        "0": {
+          "label": "mapa noastra. suntem gata",
+          "reply": "[{{league}}] confirmări primite"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] confirmări primite"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Adminilor din {{league}} le lipsesc voluntarii și au rugat clanul tău să ajute la dispute. Nu e plătit, mănâncă seri în care clanul ar prefera să se antreneze și aduce respect în scenă.",
+      "say": {
+        "0": "[{{league}}] căutăm admini voluntari pentru restul sezonului",
+        "1": "[{{league}}] s-a pomenit numele clanului vostru. sunteți interesați?"
+      },
+      "choices": {
+        "0": {
+          "label": "sigur, renunt la cateva seri",
+          "reply": "[{{league}}] bine ați venit. primiți @ pe #league"
+        },
+        "1": {
+          "label": "acum nu pot, scuze",
+          "reply": "[{{league}}] nicio problemă. poate sezonul viitor"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Fondul clanului a scăzut la ${{fund}}. Din fond se plătesc serverul de joc și cel de Vent, iar un clan care nu poate plăti își pierde serverul. Ori contribuie cineva, ori problema mai așteaptă.",
+      "say": {
+        "0": "fondul e la ${{fund}}",
+        "1": "factura la server vine inainte de salariu",
+        "2": "idei care nu implica sa-mi vand masina"
+      },
+      "choices": {
+        "0": {
+          "label": "fiecare da $5, $20 in total",
+          "reply": "trimis. de pe cardul lu mama. stie. aproape"
+        },
+        "1": {
+          "label": "pun eu $10",
+          "reply": "miscare de boss"
+        },
+        "2": {
+          "label": "vedem saptamana viitoare",
+          "reply": "factura la server te saluta"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "În fondul clanului sunt ${{fund}}. Banii care stau acolo nu fac nimic, dar sunt și plasa ta de siguranță pentru facturile de server și drumurile la LAN-uri.",
+      "say": {
+        "0": "avem ${{fund}}",
+        "1": "suntem bogati",
+        "2": "putem sa luam un jacuzzi"
+      },
+      "choices": {
+        "0": {
+          "label": "tricouri de clan pt toti ($40)",
+          "reply": "marimea xl. toate. o marime pt toti"
+        },
+        "1": {
+          "label": "un server de joc mai bun pt sezonul asta ($50)",
+          "reply": "server nou. 8 ms. simt electronii"
+        },
+        "2": {
+          "label": "ii strangem. LAN-urile nu-s gratis",
+          "reply": "responsabil. plictisitor. corect"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Clanurile cu nume aveau merch propriu: mousepaduri, stickere, tricouri cu logo. Costă bani din start și face clanul să pară serios.",
+      "say": {
+        "0": "ce-ar fi. mousepaduri de clan",
+        "1": "logo-ul in colt. discret",
+        "2": "sau urias. si urias e bine"
+      },
+      "choices": {
+        "0": {
+          "label": "comanda zece ($35)",
+          "reply": "comandate. sase saptamani livrarea. cu vaporul se pare"
+        },
+        "1": {
+          "label": "cand castigam ceva",
+          "reply": "motivatie deblocata"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Patronul unui mic magazin de calculatoare a văzut clanul {{clan}} pe pagina ligii și oferă $15 dacă mulțumiți magazinului pe site-ul clanului. Bani puțini, dar bani; unii jucători cred că pare ieftin.",
+      "say": {
+        "0": "salut. eu tin megabyte mike's, magazinul de pc-uri de langa mall",
+        "1": "$15 daca puneti 'multumim megabyte mike's' pe pagina clanului. o singura data"
+      },
+      "choices": {
+        "0": {
+          "label": "s-a facut ($15)",
+          "reply": "super. nepotu-meu zice ca sunteti 'ok'. mare lauda"
+        },
+        "1": {
+          "label": "nu, mersi, site-ul ramane curat",
+          "reply": "corect. oferta ramane daca te razgandesti"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Serverul vostru de Ventrilo are doar 8 sloturi, iar prietenii care vin să urmărească tot sunt dați afară. Pe voice chat clanurile își dau strategiile; un server mai mare înseamnă un upgrade plătit o singură dată din fond.",
+      "say": {
+        "0": "ventul e iar plin",
+        "1": "8 sloturi. suntem 6 si 2 sunt fratii mai mici ai cuiva",
+        "2": "upgrade la 20 de sloturi e $12"
+      },
+      "choices": {
+        "0": {
+          "label": "fa upgrade ($12)",
+          "reply": "20 de sloturi. loc pt toti fratii mai mici din oras"
+        },
+        "1": {
+          "label": "da-le kick la fratii mai mici",
+          "reply": "gata. unul m-a facut camper. m-a durut"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Netul care găzduiește evenimentul a dat clanului tău $40 pentru că ați umplut sala cu prieteni. Puși în fond, plătesc facturi și drumuri viitoare; împărțiți, îi fac pe jucători fericiți acum.",
+      "say": {
+        "0": "tipul de la net tocmai ne-a dat $40",
+        "1": "zice ca am adus mai multa lume decat pizza",
+        "2": "in fond sau impartim?"
+      },
+      "choices": {
+        "0": {
+          "label": "in fond ($40)",
+          "reply": "fond sa fie. responsabil"
+        },
+        "1": {
+          "label": "impartiti-i. luati-va ceva",
+          "reply": "$8 de fiecare. imi iau un mousepad. unul bun"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Reputația clanului tău e dubioasă acum. Pe vremea aia, asta însemna mai puțini parteneri de scrim și thread-uri despre voi pe forumuri. O cureți doar cu purtare bună, pe care s-o vadă lumea.",
+      "say": {
+        "0": "trei clanuri au zis nu la scrim azi",
+        "1": "unul a zis 'lol nu' si dup-aia iar 'nu'",
+        "2": "avem o problema de reputatie"
+      },
+      "choices": {
+        "0": {
+          "label": "thread public cu scuze. fara justificari",
+          "reply": "postat. doi oameni au zis 'respect'. e un inceput"
+        },
+        "1": {
+          "label": "cui ii pasa ce cred ei",
+          "reply": "* {{name}} a schimbat topicul: \"cui îi pasă (nouă puțin)\""
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Ai bătut în sfârșit clanul {{vs}}, care v-a avut la mână până acum, iar {{name}} a dus greul (kill-uri: {{k}}). Victoriile de felul ăsta schimbă felul în care clanul se vede pe sine.",
+      "say": {
+        "0": "i-am batut pe {{vs}}",
+        "1": "NOI i-am batut pe {{vs}}",
+        "2": "sa verifice cineva ca serverul n-a dat crash si a ales un castigator la intamplare"
+      },
+      "choices": {
+        "0": {
+          "label": "ne-ai carat. totul a fost meritul tau",
+          "reply": "a fost mai mult meritul meu. mersi ca ai observat"
+        },
+        "1": {
+          "label": "asta suntem acum. tineti minte",
+          "reply": "* topic schimbat: \"i-am bătut pe {{vs}}. căutați pe google\""
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Sute de oameni v-au urmărit meciul pe HLTV în seara asta. Publicul aduce reputație și atenția sponsorilor, iar unii jucători îngheață când știu că se uită lumea.",
+      "say": {
+        "0": "pe hltv a fost public diseara",
+        "1": "cineva din chat m-a numit 'monstrul'",
+        "2": "o trec in CV"
+      },
+      "choices": {
+        "0": {
+          "label": "multumeste spectatorilor in stirea de pe site",
+          "reply": "postat. cineva a raspuns 'cine'. clasic"
+        },
+        "1": {
+          "label": "jucati ca si cum nu se uita nimeni",
+          "reply": "nu se uita nimeni. doar 400 de oameni"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "I-ai cerut să plece de la o nuntă pentru un meci",
+      "1": "I-ai zis să se bucure de nuntă",
+      "2": "I-ai dat voie să fie DJ la nuntă de pe Vent"
+    },
+    "flashBug": {
+      "0": "I-ai luat apărarea în threadul despre bugul cu flash",
+      "1": "Ai cerut demo-ul din cauza unui bug cu flash",
+      "2": "I-ai zis să renunțe la poziția cu bugul de flash"
+    },
+    "newConfig": {
+      "2": "Ai scris pentru toți un config curat"
+    },
+    "cafeClosing": {
+      "0": "I-ai plătit seara la net",
+      "2": "Ai încercat să-l recrutezi pe patronul netului"
+    },
+    "steamSwitch": {
+      "0": "I-ai fost alături la trecerea pe Steam",
+      "1": "Ai ținut pe Vent o seară de ajutor cu Steam"
+    },
+    "sourceOut": {
+      "1": "I-ai dat voie să încerce Source, de distracție",
+      "2": "Ai amenințat pe oricine încerca Source"
+    },
+    "tkApology": {
+      "other0": "Ai luat în râs un teamkill, de dragul clanului",
+      "1": "I-ai zis să aibă grijă cu spray-ul",
+      "other2": "I-ai dat vina că a intrat în spray"
+    },
+    "comebackHype": {
+      "0": "Ai zis că nimeni nu abandonează clanul ăsta",
+      "1": "Ai cerut un început mai bun data viitoare"
+    },
+    "slumpTalk": {
+      "1": "Ai promis planuri noi într-o perioadă proastă"
+    },
+    "starHumble": {
+      "1": "Ai zis că joacă cel mai bine de pe server"
+    },
+    "worstNight": {
+      "0": "I-ai ținut partea după o seară proastă",
+      "1": "I-ai zis să-și vadă propriul demo"
+    },
+    "clutchBrag": {
+      "0": "I-ai dat porecla de rege al clutch-urilor",
+      "2": "Ai zis că clutch-ul a fost noroc"
+    },
+    "openerHero": {
+      "0": "I-ai lăudat kill-urile de deschidere",
+      "1": "I-ai cerut să aștepte trade-ul"
+    },
+    "firstDeadAgain": {
+      "0": "Ai zis că are curaj să deschidă atacul",
+      "1": "I-ai cerut să nu mai intre în față o vreme",
+      "2": "I-ai spus că e problema"
+    },
+    "hotHand": {
+      "0": "I-ai zis să care echipa cât e în formă"
+    },
+    "lostAim": {
+      "0": "I-ai dat o seară liberă să-și revină",
+      "1": "I-ai păstrat locul de titular când avea îndoieli",
+      "2": "Ați jucat aim_map împreună"
+    },
+    "benchAnalyst": {
+      "0": "I-ai dat rolul de analist de demo-uri al clanului",
+      "1": "I-ai zis că îi vine rândul"
+    },
+    "awpEnvy": {
+      "0": "I-ai dat voie să încerce AWP-ul",
+      "other0": "I-ai luat AWP-ul pentru un scrim și l-ai dat altcuiva",
+      "1": "Nu i-ai dat AWP-ul",
+      "other1": "I-ai lăsat AWP-ul"
+    },
+    "anchorBored": {
+      "0": "Ai zis că nimeni din ligă nu joacă anchor mai bine",
+      "1": "I-ai oferit o poziție nouă"
+    },
+    "lurkerAlone": {
+      "1": "I-ai cerut să facă lurk mai aproape de echipă",
+      "2": "I-ai dat voie să aleagă momentul lurkului"
+    },
+    "flashThanks": {
+      "0": "Ai pus clanul să-i mulțumească pentru flash-uri",
+      "1": "Ai zis că flash-urile sunt pur și simplu parte din rol"
+    },
+    "spotFeud": {
+      "0": "I-ai dat poziția pe care o voia",
+      "other0": "I-ai luat poziția și ai dat-o altcuiva",
+      "1": "I-ai zis că altcineva îi joacă poziția mai bine",
+      "other1": "Ai zis că joacă poziția aia mai bine"
+    },
+    "duoRequest": {
+      "0": "Ai format duo-ul cerut pe B",
+      "other0": "Ai format o pereche pe B"
+    },
+    "ventInsult": {
+      "0": "I-ai luat apărarea pe Vent",
+      "other0": "I-ai zis să nu mai flameze",
+      "1": "Ai ridicat din umeri la un flame primit pe Vent"
+    },
+    "headsetDead": {
+      "0": "I-ai cumpărat căști din fond",
+      "2": "I-ai împrumutat căștile tale vechi"
+    },
+    "opticalMouse": {
+      "1": "I-ai zis să testeze întâi mouse-ul nou"
+    },
+    "lcdDebate": {
+      "other0": "Ai fost împotriva CRT-ului",
+      "other1": "Ai ținut cu CRT-ul"
+    },
+    "examWeek": {
+      "0": "I-ai dat voie să învețe în loc de meci",
+      "1": "I-ai cerut să joace și în sesiune",
+      "2": "Te-ai oferit să învățați împreună pe Vent"
+    },
+    "nightShift": {
+      "0": "Ai ținut cont de turele de noapte",
+      "1": "I-ai cerut să vină totuși la antrenament"
+    },
+    "newJob": {
+      "0": "I-ai sărbătorit jobul nou",
+      "2": "Ai glumit că ar putea sponsoriza clanul"
+    },
+    "birthday": {
+      "0": "I-ai luat un cadou de ziua de naștere",
+      "2": "Abia ai băgat de seamă ziua de naștere"
+    },
+    "schoolNight": {
+      "0": "I-ai zis să meargă la culcare după prelungiri"
+    },
+    "movingHouse": {
+      "0": "I-ai dat voie să stea pe tușă cât s-a mutat",
+      "1": "I-ai cerut să joace de la net cât s-a mutat"
+    },
+    "partnerUltimatum": {
+      "0": "I-ai pus relația pe primul loc",
+      "1": "I-ai invitat jumătatea pe Vent",
+      "2": "Ai zis că clanul e mai presus de orice"
+    },
+    "lastSeasonTalk": {
+      "0": "Ai promis un trofeu înainte să se retragă",
+      "1": "Ai zis că citește jocul cel mai bine"
+    },
+    "teenProud": {
+      "0": "I-ai zis că joacă tot mai bine",
+      "1": "I-ai dat provocarea s-o facă de trei ori"
+    },
+    "nicknameGiven": {
+      "0": "I-ai pus porecla „Zidul”",
+      "1": "I-ai pus porecla „Noroc”"
+    },
+    "carriedClaim": {
+      "other0": "Ai tăcut când i s-a zis „pasager”",
+      "1": "I-ai tras o săpuneală pentru că a flamat un coechipier",
+      "other1": "I-ai luat apărarea în fața unui flame"
+    },
+    "quietIdea": {
+      "0": "I-ai încercat ideea",
+      "1": "I-ai ignorat ideea"
+    },
+    "demoHomework": {
+      "0": "I-ai luat în serios notițele de demo",
+      "1": "I-ai ignorat notițele de demo"
+    },
+    "callsIgnored": {
+      "0": "I-ai susținut call-urile în fața tuturor",
+      "1": "Ai dat vina pe call-urile sale"
+    },
+    "soundboard": {
+      "1": "I-ai interzis soundboardul",
+      "2": "I-ai lăsat soundboardul pentru victorii"
+    },
+    "wantMeHere": {
+      "0": "I-ai zis că își are locul aici",
+      "1": "I-ai zis să-și câștige locul",
+      "2": "I-ai zis să spună dacă vrea să plece"
+    },
+    "bestClan": {
+      "1": "Ai zis că e motivul pentru care clanul e bun"
+    },
+    "neverAsked": {
+      "0": "I-ai promis că va avea un cuvânt de spus",
+      "1": "Ai zis că tu decizi"
+    },
+    "pistolHero": {
+      "0": "I-ai dat rolul de specialist la pistoale"
+    },
+    "headshotHabit": {
+      "0": "I-ai cerut să-i învețe pe ceilalți crosshair placement"
+    },
+    "warmupRoutine": {
+      "0": "Ai făcut warmup-ul obligatoriu"
+    },
+    "skipPractice": {
+      "1": "Ai insistat până a venit la antrenament",
+      "2": "I-ai pus locul în joc din cauza antrenamentelor"
+    },
+    "aimMapGrind": {
+      "0": "Ai observat cât a tras pe hărțile de aim",
+      "2": "I-ai zis să-și odihnească încheietura"
+    },
+    "benchVsCold": {
+      "0": "I-ai dat locul de titular în locul cuiva fără formă",
+      "1": "Nu i-ai dat loc de titular",
+      "2": "I-ai promis un loc de titular pentru un scrim bun"
+    },
+    "stickyKeys": {
+      "0": "I-ai cumpărat o tastatură nouă"
+    },
+    "starTooGood": {
+      "0": "Ai promis că urcați împreună",
+      "1": "Ai zis că ți-ar părea foarte rău de o despărțire",
+      "2": "I-ai zis să plece dacă vrea"
+    },
+    "rageQuitPub": {
+      "0": "I-ai zis să respire după înfrângeri",
+      "2": "I-ai zis să-și curețe chatul de pe pub"
+    },
+    "showoffBhop": {
+      "1": "Ai interzis jumpshot-urile în meciuri"
+    },
+    "czRelease": {
+      "1": "I-ai dat voie să joace Condition Zero de distracție",
+      "2": "I-ai zis să dezinstaleze Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Ai dat vina pe patch, nu pe aim",
+      "1": "I-ai zis să tragă pe aim_map din cauza unui patch"
+    },
+    "magicRates": {
+      "2": "Ai acceptat să-i testezi teoria despre rate-uri"
+    },
+    "noDemo": {
+      "0": "Ai pus pe toată lumea să-și facă bind de demo"
+    },
+    "ventVsTeamspeak": {
+      "1": "Ai pus serverul de voce al clanului pe PC-ul său"
+    },
+    "mircScript": {
+      "0": "Ai pus scriptul său de mIRC pe botul clanului",
+      "2": "I-ai respins scriptul de mIRC"
+    },
+    "findClanLurker": {
+      "0": "Ai întrebat ce nu e în regulă în loc să țipi",
+      "1": "I-ai cerut să iasă de pe #findclan"
+    },
+    "siteRedesign": {
+      "0": "I-ai plătit hostingul pentru site",
+      "2": "Ai zis că nimeni nu citește site-ul clanului"
+    },
+    "predictionLow": {
+      "0": "Ai transformat pronosticul într-o țintă"
+    },
+    "forumFlamewar": {
+      "1": "I-ai zis să lase cearta de pe forum",
+      "2": "Ai ajutat la încheierea cu stil a unui flame war"
+    },
+    "fragMovie": {
+      "0": "I-ai susținut frag movie-ul",
+      "1": "I-ai pus frag movie-ul în așteptare"
+    },
+    "xfireHours": {
+      "2": "I-ai zis să se antreneze cu clanul"
+    },
+    "myspaceTopEight": {
+      "other0": "I-ai cerut să-și schimbe Top 8-ul de pe MySpace",
+      "other1": "I-ai apărat pisica"
+    },
+    "mrFifteen": {
+      "1": "I-ai zis să-și dozeze efortul în MR15"
+    },
+    "mapPoolOut": {
+      "0": "I-ai dat o mână de ajutor să-și găsească poziția pe harta nouă"
+    },
+    "wallhackHunch": {
+      "1": "Ai dat vina pe peek-ul său, nu pe vreun cheat"
+    },
+    "customSkin": {
+      "1": "I-ai lăsat skinul de AWP în flăcări"
+    },
+    "pausedRound": {
+      "0": "I-ai zis să scoată telefonul din priză",
+      "1": "Nu i-ai dat vina pentru pauză"
+    },
+    "dialUp": {
+      "0": "I-ai plătit internetul"
+    },
+    "crtOrLcd": {
+      "1": "I-ai susținut cumpărarea LCD-ului"
+    },
+    "demoReview": {
+      "0": "Ai ținut o seară de analiză a demo-urilor"
+    },
+    "lunchBet": {
+      "0": "Ai promis că-i câștigați pariul pe prânz",
+      "1": "I-ai zis să nu mai parieze pe clan"
+    },
+    "betaStories": {
+      "0": "Ai cerut poveștile din vremea beta-urilor"
+    },
+    "ircBanned": {
+      "0": "I-ai scos banul de pe #league",
+      "1": "I-ai zis să-și ispășească banul de pe canal"
+    },
+    "blowoutWin": {
+      "0": "Ai zis că a dat o lecție în seara aia",
+      "1": "Ai zis că o zdrobire contează la fel ca un 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Ai readus clanul la elementele de bază"
+    },
+    "oneRoundAway": {
+      "0": "Ai zis că înfrângerea la limită e a tuturor",
+      "1": "I-ai zis să nu mai piardă duelurile de deschidere",
+      "2": "I-ai dat vina pentru o înfrângere la limită"
+    },
+    "overtimeWin": {
+      "0": "Ai zis că a fost cea mai tare seară din sezon",
+      "1": "Ai cerut ca data viitoare victoria să vină în timpul regulamentar"
+    },
+    "pistolKing": {
+      "0": "I-ai dat titlul de „regele glockului”"
+    },
+    "pistolsLost": {
+      "0": "Ai acceptat o seară de antrenament la pistoale"
+    },
+    "gotAced": {
+      "0": "I-ai ridicat moralul după ace-ul încasat",
+      "1": "Ai promis că faceți stack pe site-ul ăla"
+    },
+    "clutchMachine": {
+      "0": "I-ai lăudat clutch-urile",
+      "1": "I-ai zis să nu mai ajungă mereu în 1vX"
+    },
+    "theirClutches": {
+      "0": "Ai stabilit regula: în avantaj, intrați grupați"
+    },
+    "winStreak": {
+      "1": "I-ai zis să nu se umfle în pene"
+    },
+    "lastPlace": {
+      "0": "Ai promis o abordare nouă de pe ultimul loc"
+    },
+    "midTable": {
+      "1": "I-ai dat voie să aleagă ce exersați"
+    },
+    "relegationFear": {
+      "0": "Ai venit cu un plan ca să evitați retrogradarea",
+      "1": "Ai promis că rămâneți uniți dacă retrogradați"
+    },
+    "playoffPush": {
+      "0": "Ai cerut un antrenament în plus pentru playoff"
+    },
+    "cupExit": {
+      "0": "Ai promis altă cupă luna viitoare"
+    },
+    "lanLoss": {
+      "1": "Ați analizat împreună înfrângerea de la LAN"
+    },
+    "derbyLoss": {
+      "0": "Ai promis că data viitoare bateți clanul {{vs}}"
+    },
+    "rivalCurse": {
+      "0": "Ai promis un plan doar pentru clanul {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Ai zis că surpriza a venit datorită jocului său"
+    },
+    "hltvCrowd": {
+      "1": "I-ai zis să ignore publicul"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} deja plang pe forumul lor",
+      "1": "screenshot sau nu s-a intamplat",
+      "2": "deja e in album. inramat. wallpaper"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "da. mai dormim pe ea. antrenament miercuri"
+    },
+    "steamDown": {
+      "0": "steam-ul a picat iar",
+      "1": "e un feature. iti formeaza caracterul",
+      "2": "caracterul meu e format complet, mersi"
+    },
+    "ventPassword": {
+      "0": "cine a schimbat parola la vent",
+      "1": "e in topic. a fost mereu in topic"
+    },
+    "hltvWatchers": {
+      "0": "lumea s-a uitat la noi pe hltv diseara",
+      "1": "salut mama"
+    },
+    "mapPoolMoan": {
+      "0": "urasc {{map}}",
+      "1": "zici asta la fiecare mapa"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke pe serverul nostru, ne trebuie 1 stand-in, fara smurfi",
+      "1": "oricine, orice mapa, oricand. pls"
+    },
+    "overtimeNerves": {
+      "0": "inca imi tremura mainile de la overtime",
+      "1": "ale mele s-au oprit. acum sunt amortite. e mai bine?"
+    },
+    "starRelax": {
+      "0": "{{k}} frags si mama tot m-a intrebat daca mi-am facut temele",
+      "1": "si ti le-ai facut?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. monitorul mi-a fost stins tot meciul",
+      "1": "chiar a fost?",
+      "2": "acum e"
+    },
+    "clutchReplay": {
+      "0": "inca tremur de la clutch-ul ala",
+      "1": "ai fredonat pe vent toata runda",
+      "2": "e melodia mea de clutch. nu intreba"
+    },
+    "benchSnacks": {
+      "0": "a fost intens la spec. am mancat o punga intreaga de chipsuri",
+      "1": "data viitoare adu pt toata echipa"
+    },
+    "vetBack": {
+      "0": "pe vremea lui 1.3 n-aveam smoke-uri",
+      "1": "aveai smoke-uri in 1.3",
+      "2": "nu FOLOSEAM smoke-uri. e o diferenta"
+    },
+    "jokerHomework": {
+      "0": "stie cineva ce e un cosinus",
+      "1": "un sinus care si-a gasit job la o firma"
+    },
+    "awperSpot": {
+      "0": "vreau o pozitie noua de awp",
+      "1": "ai 6 pozitii de awp",
+      "2": "vreau 7"
+    },
+    "entryCount": {
+      "0": "de cate ori am fost first death diseara. nu raspunde",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "cat e ceasul",
+      "1": "ora de culcare",
+      "2": "ora de inca un pub"
+    },
+    "hotFormMood": {
+      "0": "ce vibe e acum in clanul asta",
+      "1": "impecabil. nu-l deochea"
+    },
+    "lowMoodChat": {
+      "0": "mi se pare mie sau toata lumea s-a cam saturat",
+      "1": "nu ne-am saturat. suntem obositi. e o diferenta. antrenamentul ramane"
+    },
+    "mousepadTalk": {
+      "0": "mousepad nou. e cat biroul meu",
+      "1": "cat de mare e biroul tau",
+      "2": "acum biroul e mousepadul"
+    },
+    "nameChange": {
+      "0": "ma gandesc sa-mi schimb numele",
+      "1": "in ce",
+      "2": "acelasi dar cu xX in ambele parti"
+    },
+    "headsetEcho": {
+      "0": "cuiva ii face ecou micul pe vent",
+      "1": "mie. sunt in baie. e mai liniste aici"
+    },
+    "parentsCall": {
+      "0": "brb masa",
+      "1": "ai zis asta in runda 3. suntem in runda 22"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. a fost macar meci",
+      "1": "fii modest",
+      "2": "modestie timp de {{them}} runde. ajunge"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. putem sa ne facem ca nu s-a intamplat",
+      "1": "nu. analiza de demo miercuri"
+    },
+    "aceCall": {
+      "0": "am facut ace?",
+      "1": "ai facut ace",
+      "2": "il pun pe site. in header. pe veci"
+    },
+    "tkJoke": {
+      "0": "doua teamkill-uri diseara. jucam ffa acum?",
+      "1": "doar miercurea"
+    },
+    "pistolsLost": {
+      "0": "iar am pierdut ambele pistoale",
+      "1": "rundele de pistoale sunt cap sau pajura. moneda noastra e blestemata"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. inima mea nu mai duce din astea",
+      "1": "ai vreo 30 de ani",
+      "2": "exact. am inima batrana"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "vorbeste! fantoma vorbeste!"
+    },
+    "fanMoment": {
+      "0": "clanul asta e partea mea preferata din saptamana",
+      "1": "bleah. la fel"
+    },
+    "practiceNote": {
+      "0": "antrenament miercuri. la 8 seara. toata lumea",
+      "1": "poate fi la 8 jumate",
+      "2": "poate fi la 8"
+    },
+    "crosshairTalk": {
+      "0": "ce culoare de crosshair folositi",
+      "1": "verde. cum a lasat natura",
+      "2": "cyan gang. vedem mai bine"
+    },
+    "vetBackPain": {
+      "0": "am stat 3 ore pe scaunul asta si acum spatele meu scoate zgomote",
+      "1": "si scaunul scoate zgomote"
+    },
+    "streakWin": {
+      "0": "{{streak}} la rand. acum suntem un clan adevarat",
+      "1": "mereu am fost un clan adevarat. doar ca pierdeam"
+    },
+    "teenCurfew": {
+      "0": "tata zice ca pc-ul se inchide la 11 cand am scoala a doua zi",
+      "1": "atunci castigam pana la 10:59"
+    },
+    "hsCount": {
+      "0": "cate headshoturi am dat",
+      "1": "mai putine decat crezi, mai multe decat meriti"
+    },
+    "awperDrop": {
+      "0": "imi da cineva drop la o arma la urmatorul eco",
+      "1": "sa-ti dau o arma? runda trecuta ti-am dat un FLASH"
+    },
+    "supportFlashed": {
+      "0": "cine m-a flashuit in runda 9",
+      "1": "era pop flash. pt inamici. tu te-ai uitat"
+    },
+    "coldNight": {
+      "0": "aimul meu e in concediu",
+      "1": "o sa-ti trimita o vedere"
+    },
+    "nervesBefore": {
+      "0": "deja am emotii pt {{nextVs}}",
+      "1": "e peste sase zile",
+      "2": "eu am emotii din timp"
+    },
+    "lurkJoke": {
+      "0": "unde era lurkerul nostru in runda 14",
+      "1": "inca face lurk. trimiteti ajutoare"
+    },
+    "czBotsJoke": {
+      "0": "am jucat cz o ora. un bot pe nume Ringo mi-a dat cu cutitul",
+      "1": "Ringo e mai bun decat jumate din divizia open"
+    },
+    "patchNotes": {
+      "0": "in patch notes scrie 'am reparat niste exploituri'",
+      "1": "care",
+      "2": "n-au zis. asta e exploitul"
+    },
+    "ratesArgument": {
+      "0": "am avut rate-urile gresite tot meciul. updaterate era 20",
+      "1": "deci ai jucat un slideshow. asta explica runda 8"
+    },
+    "hltvLurkers": {
+      "0": "cineva pe chatul de hltv a zis ca awperul nostru e 'decent'",
+      "1": "il inramez"
+    },
+    "ventEcho": {
+      "0": "cine are boxele pornite pe vent. ma aud de doua ori",
+      "1": "nu-s eu",
+      "2": "mereu esti tu"
+    },
+    "mircAway": {
+      "0": "* e away: mănâncă (de acum 3 zile)",
+      "1": "mesajul de away e mai vechi decat clanul nostru"
+    },
+    "findRingerChan": {
+      "0": "joc stand-in pt oricine diseara. awp sau rifle. 60 ping",
+      "1": "poti juca la noi la 9",
+      "2": "pot la 9 jumate. la 9 e masa"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train srv nostru, doar skill mare, fara noobi, fara lag, fara plansete",
+      "1": "deci nimeni"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} ne-au semnat in guestbook. scrie doar 'noroc'",
+      "1": "noroc de 16 ori. il luam"
+    },
+    "siteDown": {
+      "0": "site-ul clanului e picat",
+      "1": "limita de trafic. cineva ne-a pus logo-ul pe un forum prin hotlink. suntem celebri"
+    },
+    "newsBlurb": {
+      "0": "fragwire a scris un rand despre cum i-am batut pe {{vs}}",
+      "1": "un rand?",
+      "2": "e un rand lung"
+    },
+    "fragMovieSong": {
+      "0": "sondaj melodie pt frag movie: rock sau techno",
+      "1": "techno. cu bass drop la fiecare headshot",
+      "2": "te-am angajat"
+    },
+    "xfireNudge": {
+      "0": "xfire zice ca joci cs la 4 dimineata",
+      "1": "xfire e turnator"
+    },
+    "myspaceSong": {
+      "0": "pe myspace-ul meu canta acum imnul clanului",
+      "1": "avem imn?"
+    },
+    "lanCableHunt": {
+      "0": "cine are cablul meu lung de lan",
+      "1": "ala albastru?",
+      "2": "eu am ala albastru. tine geamul deschis"
+    },
+    "cafeTea": {
+      "0": "la net au pus monitoare de 85hz",
+      "1": "ceaiul e tot prost totusi"
+    },
+    "mr12Nostalgia": {
+      "0": "pe mr12 asta se termina de acum o ora",
+      "1": "pe mr12 pierdeam de acum o ora"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] reminder: map pool-ul sezonului e publicat pe site. fără hărți custom"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] reminder: fără pauze, fără plant silențios, demo-urile se păstrează 48 de ore, disputele merg doar la admini"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] programul săptămânilor e publicat. meciurile sunt duminică la 21:00, dacă echipele nu convin altceva",
+      "1": "si da, 21:00 in fusul VOSTRU orar. nu mai intrebati"
+    },
+    "smurfTalk": {
+      "0": "open e plin de smurfi sezonul asta",
+      "1": "sau suntem noi prosti. prefer smurfii"
+    },
+    "wallTalk": {
+      "0": "stia unde sunt. in fiecare runda",
+      "1": "stateai in acelasi loc in fiecare runda"
+    },
+    "sprayWar": {
+      "0": "cineva a dat spray peste sprayul nostru la spawn la tero",
+      "1": "cu CE",
+      "2": "o poza cu un bebelus care plange. cu tagul nostru pe el"
+    },
+    "skinBan": {
+      "0": "[{{league}}] modelele de jucător și skinurile custom nu sunt permise în meciurile ligii. doar cele default"
+    },
+    "dialupLag": {
+      "0": "sora-mea a ridicat telefonul in mijlocul rundei. mi-a picat netul",
+      "1": "in unele tari asta e pierdut la masa verde"
+    },
+    "demoCorrupt": {
+      "0": "demo-ul meu are 0 kb",
+      "1": "iar ai inregistrat meniul principal"
+    },
+    "lanFoodPlan": {
+      "0": "planul de mancare la lan: pizza, inca pizza, o banana pt sanatate",
+      "1": "mananc eu banana. pt echipa"
+    },
+    "lanNerves": {
+      "0": "e asa galagie in sala de lan",
+      "1": "nu e galagie, e inima ta"
+    },
+    "qualifierBrackets": {
+      "0": "au aparut grupele",
+      "1": "suntem in grupa mortii. mereu e grupa mortii"
+    },
+    "tsVsVent": {
+      "0": "teamspeak e mai bun ca ventul",
+      "1": "mai zi o data si te pun pe banca",
+      "2": "ventul e mai bun ca teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: jumătate din canal a ieșit",
+      "1": "am ramas doi. cei doi buni"
+    },
+    "predictionsUp": {
+      "0": "fragwire ne da 55% contra {{nextVs}}",
+      "1": "55. suntem favoriti. asta nu e niciodata bine"
+    },
+    "cfgBackup": {
+      "0": "am reinstalat windowsul. mi-am pierdut cfg-ul",
+      "1": "regula unu: backup la cfg. regula doi: backup la cfg"
+    },
+    "pugAfter": {
+      "0": "un pub dupa asta?",
+      "1": "pub. dust2 cu 32 de jucatori si ff pornit pe server. ca animalele"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. a fost macar meci",
+      "1": "a fost un warmup cu tabela de scor"
+    },
+    "closeLossReplay": {
+      "0": "o runda. UNA",
+      "1": "tot imi derulez ultima runda in cap",
+      "2": "ultima runda a fost ok. force buy-ul de dinainte a fost problema"
+    },
+    "pistolsWonChat": {
+      "0": "rundele de pistoale sunt bani gratis",
+      "1": "one-tap-uri cu deagle. suntem legende. legende mici"
+    },
+    "pistolsLostChat": {
+      "0": "iar am pierdut ambele pistoale",
+      "1": "usp-ul ma uraste personal"
+    },
+    "acedChat": {
+      "0": "ne-a facut ace?",
+      "1": "ne-a facut ace",
+      "2": "super super super"
+    },
+    "streakChat": {
+      "0": "{{streak}} la rand. sa-i zica cineva lu mama",
+      "1": "mama ta e pe vent. stie"
+    },
+    "losingRunChat": {
+      "0": "poate ne trebuie alt nume de clan",
+      "1": "nu numele e problema. retake-ul pe b e"
+    },
+    "lastPlaceChat": {
+      "0": "pe fundul clasamentului din {{league}}. avem o priveliste super spre toti",
+      "1": "de aici doar in sus se poate. sau afara. in sus va rog"
+    },
+    "tableCheck": {
+      "0": "verificare clasament: suntem in top trei",
+      "1": "nu mai da refresh. se actualizeaza duminica"
+    },
+    "goingUpChat": {
+      "0": "daca terminam in primii doi iesim din {{division}}",
+      "1": "si unde mergem",
+      "2": "sus. mergem sus"
+    },
+    "cupRunChat": {
+      "0": "drumul in cupa continua",
+      "1": "nimeni sa nu zica cuvantul finala. nimeni"
+    },
+    "cupOutChat": {
+      "0": "afara din cupa",
+      "1": "mai mult timp pt liga, zic"
+    },
+    "lanSoda": {
+      "0": "la lan e suc gratis",
+      "1": "nu e gratis. e inclus in taxa de intrare",
+      "2": "atunci l-am platit. a treia doza"
+    },
+    "lanHotel": {
+      "0": "wifi-ul de la hotel are o liniuta",
+      "1": "bine. culcarea. jucam maine"
+    },
+    "rivalForumFire": {
+      "0": "forumul celor de la {{vs}} arde",
+      "1": "nu posta. lasa-l sa arda"
+    },
+    "rivalLossChat": {
+      "0": "sa pierzi cu {{vs}} e cel mai nasol",
+      "1": "/ignore pe tot clanul lor. pe toti"
+    },
+    "headToHead": {
+      "0": "nu i-am batut niciodata pe {{vs}}",
+      "1": "nu i-am batut INCA"
+    },
+    "grudgeLaugh": {
+      "0": "pun pariu ca rade acum cine a luat kick de la noi",
+      "1": "lasa sa rada. rade ca un modem dial-up"
+    },
+    "theirAwper": {
+      "0": "awperul lor a fost ireal diseara",
+      "1": "notati unde a stat. scoutingul e gratis"
+    },
+    "demoReminder": {
+      "0": "reminder: pastrati demo-urile 48 de ore dupa fiecare meci din {{league}}"
+    },
+    "resultsPosted": {
+      "0": "rezultatele saptamanii sunt pe site",
+      "1": "al nostru nu e. noi am castigat. va rog"
+    },
+    "accuseRule": {
+      "0": "reminder: fara acuzatii publice. disputele merg la admini, cu demo",
+      "1": "si daca acuz in privat, dar in public",
+      "2": "avertisment dat"
+    },
+    "scrimDefine": {
+      "0": "caut scrim, dust2, suntem buni",
+      "1": "defineste buni"
+    },
+    "scrimBeg": {
+      "0": "trebuie scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "trebuie un stand-in pt diseara, 1 jucator, orice skill",
+      "1": "obligatoriu cu mic. obligatoriu sa nu respire in mic"
+    },
+    "fundLowChat": {
+      "0": "fondul e la ${{fund}}",
+      "1": "adica vreo patru pizza. sau un server"
+    },
+    "fundHighChat": {
+      "0": "avem bani",
+      "1": "avem bani de server. e altceva"
+    },
+    "realClan": {
+      "0": "unul de pe #find-a-scrim a zis ca suntem 'un clan adevarat'",
+      "1": "inrameaza-l"
+    },
+    "noScrims": {
+      "0": "nimeni nu vrea scrim cu noi",
+      "1": "reputatia noastra e ca retake-ul nostru pe b. nu prea grozava"
+    },
+    "overtimeAgain": {
+      "0": "iar overtime",
+      "1": "pierdem atatea overtime-uri ca ar trebui sa vindem bilete"
+    },
+    "heartRate": {
+      "0": "cea mai stransa victorie din tot sezonul",
+      "1": "aveam pulsul la 190",
+      "2": "bine. inseamna ca ti-a pasat"
+    },
+    "inviteFridge": {
+      "0": "am ajuns in {{division}}. pe bune de data asta",
+      "1": "ei au sponsori. noi avem un frigider"
+    },
+    "openSmurfChat": {
+      "0": "divizia open e plina de smurfi",
+      "1": "sau suntem noi prosti. pot fi adevarate amandoua"
+    },
+    "clanAce": {
+      "0": "ace diseara",
+      "1": "al cui",
+      "2": "nu conteaza. ace de clan. toti am facut ace"
+    }
+  }
+}
