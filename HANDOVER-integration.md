@@ -601,6 +601,9 @@ SE clustered over runs + halves check). Approved 4 servers on my ping after the 
 ## pwshard.ps1: every run writes to its own output folder (sh\<shard>\out-<yyyyMMdd-HHmmss>, fixtures out-fx-<stamp>) with --trace retain-on-failure, so a rerun never
 overwrites a failure's trace (coordinator). appfix3 diagnostic commit 107f8f62c on ed7dbe507 (studio-help.spec + dev-only window.__studioPeek) being checked; merge
 for r65b when it confirms.
+## ZE SETTLE CANCELLED / CLOSED (owner via coordinator): fine with ~50% ZE escapes ("we made the zombies better"). No 60-round A/B, no ls32. PC time after the
+final gates goes to the Linux Esc work and the adopt-flow proof. (Sniper agent told by the coordinator; its srv3/srv4 copies under S:\ls-agents\snipe14 can join
+the post-pin cleanup if the coordinator agrees.)
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
