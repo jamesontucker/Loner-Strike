@@ -26590,8 +26590,12 @@ public cmd_selftest()
 		}
 		ok ? pass++ : fail++
 		server_print("[selftest] %s an answer's reply tag and team mark are read before the names are filled in", ok ? "PASS" : "FAIL")
-		// (a whole team's answers within about 5 s)
-		ok = ans_gap(0) == 0.0 && ans_gap(1) >= 0.6 && ans_gap(7) <= 5.6 && ans_gap(20) <= 10.0
+		// (a whole team's answers within about 5 s; ans_gap draws its spacing at random, so the bounds are checked over
+		// many draws against what it can give at most: 4 x 1.1 s, then 0.4 s each. The old one-draw "ans_gap(20) <= 10.0"
+		// could be 10.8 s, a 1-in-12-or-so FAIL with nothing wrong; 15 is a full side's bots, the most that answer one order)
+		ok = ans_gap(0) == 0.0
+		for (new k = 0; k < 200 && ok; k++)
+			ok = ans_gap(1) >= 0.599 && ans_gap(1) <= 1.11 && ans_gap(7) <= 5.61 && ans_gap(15) <= 8.81
 		ok ? pass++ : fail++
 		server_print("[selftest] %s the answers to one order come close together", ok ? "PASS" : "FAIL")
 		ok = crowd_words("two of you go mid and hold it") && crowd_words("some of you watch b") && crowd_words("one of you go long") && !crowd_words("you go mid")
