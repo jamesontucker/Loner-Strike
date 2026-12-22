@@ -531,6 +531,8 @@ the r65b installer (what the owner installs); if r65b lags and the bench frees u
 ## BENCH REORDER (~19:30): Esc fix slipped (web view GTK focus didn't help: first key still lost 7/20 on X11; debug build with GTK key/focus hooks needs
 ~2 h). New order: 1) VPS move now (a8e4d0322eda36210) with linuxfix2's final-pin .deb without the Esc change; 2) Windows for winfix (Esc is Linux-only, a
 stub elsewhere); 3) Ubuntu back to linuxfix2 for Esc debugging + fix + 20/20. Esc still lands before install. Coordinator told (can swap back).
+## COORDINATOR: the Linux Esc fix does NOT block the owner's Windows review install. If it isn't ready when r65b's other two fixes (appfix3 + fixture
+102704720) are gated and winfix is green, build r65b without it; the Esc fix lands before RELEASE (20/20 gate) in a release build.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
