@@ -573,6 +573,9 @@ fix on r65b .deb, adopt-flow proof, live move) -> jurassic. Adopt flow lands aft
 ## VPS agent released testbench_ubuntu (nothing running; files only ~/vpsmove + an unused ~/.ssh/loner-strike key); Hetzner: bench key removed, cs authorized_keys
 cmp-identical to the pre-add copy, key login now "Permission denied"; backup /home/cs/backup-pre-2.0-20261221 kept. Builds the adopt flow on vpslinux-120.
 Waiting for linuxfix2 to confirm its .deb build stopped before the Windows switch.
+## NERV SWITCHED (~20:0x): Ubuntu Test Bench shut down cleanly (virsh shutdown, shut off), Windows Test Bench started. winfix GO on the r65 installer (AD45CA4A...);
+r65b items to rerun later: app firewall hint text, voice pack size in Downloads. Loose end: linuxfix2 says the wrong .deb is still installed on Ubuntu (VPS agent said
+purged) -> check/clean first when Ubuntu returns.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
