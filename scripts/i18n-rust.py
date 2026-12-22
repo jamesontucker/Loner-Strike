@@ -23,6 +23,7 @@ PLURAL = re.compile(r'Msg::plural\(\s*"([A-Za-z0-9_.]+)"\s*,\s*"((?:[^"\\]|\\.)*
 
 
 def unescape(s):
+    s = re.sub(r"\\u\{([0-9a-fA-F]{1,6})\}", lambda m: chr(int(m.group(1), 16)), s)
     return s.replace('\\"', '"').replace("\\\\", "\\").replace("\\n", "\n")
 
 

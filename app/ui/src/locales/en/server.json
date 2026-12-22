@@ -3252,11 +3252,11 @@
       "underTestGameMode": "Under test the Game Mode Studio doesn't install into your real game. Point LS_TEST_GAME at a copy (a sim server) for that.",
       "variableIsntMode": "That variable isn't in the mode.",
       "versionIsntKeptAny": "That version isn't kept any more.",
-      "weaponLogicClash": "A game mode already uses the id \\u{201c}{{id}}\\u{201d}: give this weapon's logic another.",
+      "weaponLogicClash": "A game mode already uses the id “{{id}}”: give this weapon's logic another.",
       "weaponLogicDidntBuild": "it couldn't be built on this computer.",
       "weaponLogicName": "A weapon's logic needs the weapon's name (small letters, digits and _).",
       "weaponLogicNotYours": "That weapon logic came with a shared weapon: remove the weapon in Community instead.",
-      "weaponLogicTaken": "Another weapon's logic already uses the id \\u{201c}{{id}}\\u{201d}."
+      "weaponLogicTaken": "Another weapon's logic already uses the id “{{id}}”."
     },
     "tactics": {
       "badBody": "Those plans couldn't be read.",
