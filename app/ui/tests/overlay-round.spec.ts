@@ -64,3 +64,33 @@ test("the key line says what the key does when it's the in-game menu, taken or o
   await page.reload();
   await expect(line).toContainText("The overlay key is off");
 });
+
+// linuxfix2-120: joined your own dedicated server from the game, the overlay said "No game running"
+// (it only knew the game's own listen server). The app reads where the game is from its console
+// (overlay.rs GET /api/app/overlay/game) and the Game tab shows and changes that server.
+test("in your own server, the Game tab is that server's; in someone else's it says so", async ({ page }) => {
+  const where: { server: string | null; name?: string; elsewhere?: boolean; game_open?: boolean } = { server: "s1", name: "Dust2 only" };
+  const cmdTargets: (string | null)[] = [];
+  const idle = { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: true };
+  const { posts, errors } = await app(page, "play", {
+    query: "overlay=1",
+    own: {
+      "/api/app/overlay/game": () => where,
+      "/api/cmd": (_post: boolean, _body: Record<string, unknown> | null, target: string | null) => void cmdTargets.push(target),
+      // your game isn't hosting: only the server answers
+      "/api/state": (post: boolean, body: Record<string, unknown> | null, target: string | null) => (target ? answer("/api/state", post, body, target) : idle),
+    },
+  });
+  await expect(page.getByTestId("overlay-server")).toHaveText("On your server Dust2 only");
+  await expect(page.getByTestId("overlay-no-game")).toHaveCount(0);
+  await expect(page.locator("[data-ov-round]")).toBeVisible();
+  await page.locator("[data-ov-round]").getByRole("button", { name: "Restart round" }).click();
+  await expect.poll(() => commands(posts)).toEqual(["gm_match restart"]);
+  expect(cmdTargets).toEqual(["s1"]);
+  // left for a friend's server: back to your own game, and said plainly
+  where.server = null;
+  where.elsewhere = true;
+  where.game_open = true;
+  await expect(page.getByTestId("overlay-no-game")).toHaveText("You're in a game on someone else's server, so it can't be changed from here.", { timeout: 9000 });
+  expect(errors).toEqual([]);
+});

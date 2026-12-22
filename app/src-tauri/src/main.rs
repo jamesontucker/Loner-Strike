@@ -45,6 +45,7 @@ mod gamebin; // the game's binaries by system: .dll (Windows game, CrossOver too
 mod gamebanana;
 mod hltv;
 mod i18n; // messages the panel can translate (docs/TRANSLATING.md)
+mod lanaddr; // this computer's LAN address, for friends joining a server here (every OS)
 mod lists;
 mod maps;
 mod zm_escape;

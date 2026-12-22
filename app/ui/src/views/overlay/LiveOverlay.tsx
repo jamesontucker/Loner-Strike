@@ -2,7 +2,8 @@
 // to the game, with the same commands the Play, Bots and Maps pages and the quick bar send. During a
 // Career night (gm_scrim's lsc) it adds the Career tab from the career being played.
 import { useEffect, useRef, useState } from "react";
-import { getJson, postJson, targetKey, useActions } from "../../api";
+import { getJson, getJsonAt, postJson, targetKey, useActions } from "../../api";
+import { useNav } from "../../store";
 import { useGameState, useMaps } from "../../queries";
 import { botTarget, type Online } from "../../types";
 import { BOT_STYLES } from "../../games";
@@ -63,6 +64,46 @@ function useCareerNight(on: boolean) {
     };
   }, [on]);
   return view;
+}
+
+/** Where the game is (overlay.rs GET /api/app/overlay/game): one of your servers it joined, from
+ *  the game's own server list, its console, Steam or Join; or its own game (server null) */
+type Where = { server: string | null; name?: string | null; steamid?: string | null; player?: string | null; game_open?: boolean; elsewhere?: boolean };
+
+/** The overlay's Game tab follows the game into your own server (linuxfix2-120): it used to know
+ *  only the game's own (listen) server, so in your dedicated server it said no game ran. Asked
+ *  every few seconds while the overlay shows; the server it switched to is switched back from
+ *  once the game leaves it, and a server picked in the full app is left alone. */
+function useGameWhere() {
+  const [where, setWhere] = useState<Where | null>(null);
+  const auto = useRef<string | null>(null);
+  useEffect(() => {
+    let stop = false;
+    const look = async () => {
+      if (document.hidden) return;
+      const w = await getJsonAt<Where>("/api/app/overlay/game", null).catch(() => null);
+      if (stop || !w) return;
+      setWhere(w);
+      const nav = useNav.getState();
+      if (w.server && nav.server !== w.server && (nav.server === null || nav.server === auto.current)) {
+        auto.current = w.server;
+        nav.restore(nav.section, w.server);
+      } else if (!w.server && auto.current && nav.server === auto.current) {
+        auto.current = null;
+        nav.restore(nav.section, null);
+      }
+    };
+    void look();
+    const timer = setInterval(look, 3000);
+    const shown = () => !document.hidden && void look();
+    document.addEventListener("visibilitychange", shown);
+    return () => {
+      stop = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", shown);
+    };
+  }, []);
+  return where;
 }
 
 /** Tonight's game feel for the Career tab: viewers (when HLTV viewers are on tonight) and the
@@ -135,6 +176,7 @@ function useViewerSamples(view: View | null): number[] {
 export default function LiveOverlay() {
   const { t } = useT("career");
   const toast = useToast();
+  const where = useGameWhere();
   const { state, refresh } = useGameState();
   const online = state?.online ? (state as Online) : null;
   const maps = useMaps().data ?? [];
@@ -159,7 +201,13 @@ export default function LiveOverlay() {
   const diff = live("bot_difficulty");
   const style = live("gm_botstyle");
   const key = (k: string) => (k === "map" ? `maps:${tk}:change` : `overlay:${tk}:${k}`);
-  const me = online?.players.find((p) => p.host) ?? online?.players.find((p) => p.uid === online.me?.uid);
+  // (in your dedicated server nobody is the host: you're found by your SteamID, or on a LAN
+  // server, where everyone's is STEAM_ID_LAN, by your name when only one person has it)
+  const humans = (online?.players ?? []).filter((p) => !p.bot);
+  const byName = where?.player ? humans.filter((p) => p.name === where.player) : [];
+  const me = online?.players.find((p) => p.host) ?? online?.players.find((p) => p.uid === online.me?.uid)
+    ?? (where?.steamid ? humans.find((p) => p.steamid?.toUpperCase() === where.steamid?.toUpperCase()) : undefined)
+    ?? (byName.length === 1 ? byName[0] : undefined);
 
   const m: OvModel = {
     online: !!online,
@@ -184,7 +232,8 @@ export default function LiveOverlay() {
 
   return (
     <div className="ovwin">
-      {!online && !coopNight && <p className="ovwin-off">{t("overlay2.panel.noGame")}</p>}
+      {!online && !coopNight && <p className="ovwin-off" data-testid="overlay-no-game">{t(where?.elsewhere ? "overlay2.panel.notYours" : "overlay2.panel.noGame")}</p>}
+      {online && where?.server && where.name && <p className="ovwin-on muted small-note" data-testid="overlay-server">{t("overlay2.panel.onServer", { name: where.name })}</p>}
       <CoopOverlay />
       <OverlayPanel
         m={m}

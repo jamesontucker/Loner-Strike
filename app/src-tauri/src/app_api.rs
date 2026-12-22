@@ -8,7 +8,6 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::net::UdpSocket;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use tauri_plugin_updater::UpdaterExt;
@@ -129,6 +128,11 @@ pub struct Settings {
     /// window can sit on top of it (on for a new install on Windows: first_settings)
     #[serde(default)]
     pub overlay_borderless: bool,
+    /// the person set overlay_borderless themselves (Settings › Overlay): kept as they set it; until
+    /// then a platform whose default moved after their settings were saved gets the default
+    /// (platform_defaults: Linux, linuxfix2-120)
+    #[serde(default)]
+    pub overlay_borderless_chosen: bool,
     /// and /overlay or the ls_overlay key in the game opens the Loner-Strike menu in the game
     /// (for true fullscreen) instead of the window
     #[serde(default)]
@@ -179,6 +183,7 @@ pub fn load_settings() -> Settings {
         // never an empty one), and never save them over it
         Err(_) => return Settings { token: new_token(), ..Settings::default() },
     };
+    platform_defaults(&mut s);
     if s.token.len() < 16 {
         let _g = SETTINGS.lock().unwrap_or_else(|e| e.into_inner());
         s.token = new_token();
@@ -187,11 +192,28 @@ pub fn load_settings() -> Settings {
     s
 }
 
-/// A new install's settings: the defaults, and on Windows the game started borderless (Settings ›
-/// Overlay), so the overlay can show over it: a game in true fullscreen minimizes when the overlay
-/// takes the focus. (Existing players' settings files keep theirs: a missing field there is off.)
+/// Whether Play starts the game borderless by default (Settings › Overlay), so the overlay can show
+/// over it: on Windows a game in true fullscreen minimizes when the overlay takes the focus, and on
+/// Linux (the owner's call, linuxfix2-120) the overlay takes the focus over the borderless window on
+/// GNOME X11 and Wayland alike. Not on a Mac: under CrossOver a window the size of the screen is a
+/// full-screen window to Wine, lifted over everything (the overlay too), so the borderless window
+/// there leaves out the menu bar and the Dock (overlay::screen_size): smaller than the game in
+/// fullscreen, so it stays the player's pick.
+pub(crate) const BORDERLESS_DEFAULT: bool = cfg!(any(windows, target_os = "linux"));
+
+/// A new install's settings: the defaults, with the game started borderless where that's the default.
+/// (Existing Windows players' settings files keep theirs: a missing field there is off.)
 fn first_settings() -> Settings {
-    Settings { overlay_borderless: cfg!(windows), ..Settings::default() }
+    Settings { overlay_borderless: BORDERLESS_DEFAULT, ..Settings::default() }
+}
+
+/// Defaults that moved for players who never set them: on Linux the game starts borderless unless
+/// the person set it themselves (overlay_borderless_chosen), whatever their saved file says, since
+/// a file from before saved the old default. Windows keeps install 4's rule (new installs only).
+fn platform_defaults(s: &mut Settings) {
+    if cfg!(target_os = "linux") && !s.overlay_borderless_chosen {
+        s.overlay_borderless = BORDERLESS_DEFAULT;
+    }
 }
 
 /// Changes settings in one step, so two changes at once can't undo each other.
@@ -206,6 +228,7 @@ pub fn edit_settings(f: impl FnOnce(&mut Settings)) -> Settings {
                 if from_before_2_0(&t) {
                     from_1_x(&mut fresh);
                 }
+                platform_defaults(&mut fresh);
                 s = fresh;
             }
         }
@@ -272,21 +295,13 @@ pub struct Phone {
     error: Option<crate::i18n::Msg>,
 }
 
-/// This computer's address on the local network.
-fn lan_ip() -> Option<String> {
-    let s = UdpSocket::bind("0.0.0.0:0").ok()?;
-    s.connect("10.255.255.255:1").ok()?;
-    let ip = s.local_addr().ok()?.ip();
-    (!ip.is_loopback() && !ip.is_unspecified()).then(|| ip.to_string())
-}
-
 pub fn start_phone(st: &Shared) {
     let mut phone = st.phone.lock().unwrap();
     if phone.stop.is_some() {
         return;
     }
     phone.error = None;
-    let Some(ip) = lan_ip() else {
+    let Some(ip) = crate::lanaddr::lan_ip() else {
         phone.error = Some(crate::i18n::Msg::new("phone.noNetwork", "This computer isn't on a network right now."));
         return;
     };
@@ -576,7 +591,7 @@ async fn api_update_install(State(st): State<Shared>, headers: HeaderMap) -> (St
 // ---- LAN parties -------------------------------------------------------------------
 /// This computer's address on the local network, for friends in the same room.
 async fn api_lan(State(st): State<Shared>) -> Json<Value> {
-    Json(json!({"ip": lan_ip(), "port": game_port(&st)}))
+    Json(json!({"ip": crate::lanaddr::lan_ip(), "port": game_port(&st)}))
 }
 
 fn game_port(st: &Shared) -> u16 {
@@ -1307,22 +1322,28 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
         }
         let (servers, server_errors) = crate::servers::remove_local_all();
         failed.extend(server_errors);
+        let mut maybe_yours = Vec::new();
         for install in crate::steam::find_installs() {
             for game in &install.games {
-                failed.extend(clear_game_leftovers(&install.hl.join(game)));
+                let (f, left) = clear_game_leftovers(&install.hl.join(game));
+                failed.extend(f);
+                maybe_yours.extend(left.into_iter().map(|rel| format!("{game}/{rel}")));
             }
         }
         // loner-strike:// as the AppImage registered it (Linux: its entry, icon, mimeapps line; U4)
         #[cfg(target_os = "linux")]
         crate::linuxdesktop::unregister();
+        // (said before the app's own folder goes: it holds what each game's removal found, AMXX_AT_REMOVAL)
+        let note = crate::setup::left_in_place_note(&maybe_yours);
         failed.extend(remove_own_dirs());
-        json!({"ok": true, "servers": servers, "failed": failed})
+        json!({"ok": true, "servers": servers, "failed": failed, "left_in_place": note})
     })
     .await
     .unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("appApi.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error part way. Some things may be left.").en()}));
     // with nothing left over the app quits by itself; otherwise the page lists what's left
     // and quits when the player has seen it (api_quit_after_remove)
-    let clean = r.get("failed").and_then(|f| f.as_array()).is_some_and(|f| f.is_empty());
+    // (with things left in place as maybe the player's, it waits too, so the list can be read)
+    let clean = r.get("failed").and_then(|f| f.as_array()).is_some_and(|f| f.is_empty()) && r.get("left_in_place").is_none_or(Value::is_null);
     if r.get("ok").is_some() && clean {
         quit_soon();
     }
@@ -1369,29 +1390,53 @@ async fn api_quit_after_remove(headers: HeaderMap) -> (StatusCode, Json<Value>) 
     (StatusCode::OK, Json(json!({"ok": true})))
 }
 
-/// What a removal leaves in a game folder on purpose (so setting up again keeps it):
-/// Loner-Strike's own data, and AMX Mod X's leftovers when AMX Mod X itself was ours and
-/// is gone. Never anything the player had before: their own AMX Mod X keeps its plugins
-/// and modules, so then only Loner-Strike's data folder goes.
-fn clear_game_leftovers(game_dir: &Path) -> Vec<String> {
+/// What a game's removal leaves in its folder on purpose (so setting up again keeps it): Loner-Strike's
+/// own data, and what AMX Mod X and the plugins wrote as they ran (stats, vaults, logs). Taken only
+/// as far as it's Loner-Strike's (the owner's rule, linuxfix2-120): its data folder always, and
+/// AMX Mod X's run-time files when the game's removal found AMX Mod X was put in fresh
+/// (record::amxx_at_removal, record::remove_runtime). Never anything the player had before, nor a
+/// plugin they added: what can't be told stays and is named (the second list, record::maybe_yours).
+/// Returns (what couldn't be deleted, what was left in place as maybe the player's).
+pub(crate) fn clear_game_leftovers(game_dir: &Path) -> (Vec<String>, Vec<String>) {
     let mut failed = Vec::new();
     let amxx = game_dir.join("addons/amxmodx");
     let ours = amxx.join("data/gamemodes");
-    let theirs = ["plugins", "modules", "dlls", "scripting"].iter().any(|d| amxx.join(d).is_dir());
-    let target = if theirs { ours } else { amxx.clone() };
-    if target.is_dir() {
-        if let Err(err) = std::fs::remove_dir_all(&target) {
-            failed.push(format!("{} ({err})", target.display()));
+    if ours.is_dir() {
+        if let Err(err) = std::fs::remove_dir_all(&ours) {
+            failed.push(format!("{} ({err})", ours.display()));
         }
     }
-    // an addons folder left empty goes too
+    // (a game Loner-Strike was never in, or whose removal didn't finish: nothing more to take)
+    let set_up = crate::setup::record::amxx_at_removal(game_dir);
+    let amxx_ours = set_up == Some(true);
+    if amxx_ours {
+        failed.extend(crate::setup::record::remove_runtime(game_dir, true));
+    }
+    let maybe = if set_up.is_some() || amxx.is_dir() { crate::setup::record::maybe_yours(game_dir, amxx_ours) } else { Vec::new() };
+    // folders left empty go (the player's own files keep theirs)
+    prune_empty_dirs(&amxx);
     let _ = std::fs::remove_dir(game_dir.join("addons"));
     // the one-shot file the app starts a game from (api_launch)
     match std::fs::remove_file(game_dir.join(START_CFG)) {
         Err(e) if e.kind() != std::io::ErrorKind::NotFound => failed.push(format!("{} ({e})", game_dir.join(START_CFG).display())),
         _ => {}
     }
-    failed
+    (failed, maybe)
+}
+
+/// Removes the empty folders under (and including) `dir`, never a file
+fn prune_empty_dirs(dir: &Path) -> bool {
+    let Ok(rd) = std::fs::read_dir(dir) else { return false };
+    let mut empty = true;
+    for e in rd.flatten() {
+        let p = e.path();
+        if p.is_dir() && !p.is_symlink() {
+            empty &= prune_empty_dirs(&p);
+        } else {
+            empty = false;
+        }
+    }
+    empty && std::fs::remove_dir(dir).is_ok()
 }
 
 /// The app window only: updating or restarting the app and switching its game.
@@ -1439,11 +1484,36 @@ mod first_settings_tests {
     /// file without the field (an existing player's, from before) keeps it off
     #[test]
     fn a_new_install_on_windows_plays_borderless() {
-        assert_eq!(super::first_settings().overlay_borderless, cfg!(windows));
+        assert_eq!(super::first_settings().overlay_borderless, cfg!(any(windows, target_os = "linux")));
         let mut v = serde_json::to_value(super::Settings::default()).unwrap();
         v.as_object_mut().unwrap().remove("overlay_borderless");
         let old: super::Settings = serde_json::from_value(v).unwrap();
         assert!(!old.overlay_borderless);
+    }
+
+    /// linuxfix2-120: Linux starts the game borderless by default, like Windows (the Mac doesn't:
+    /// BORDERLESS_DEFAULT). A Linux player who never set it gets the new default, even with the old
+    /// default (off) saved in their file; one who set it keeps their choice, on or off. Windows and
+    /// the Mac keep what the file says.
+    #[test]
+    fn linux_plays_borderless_unless_the_player_set_it() {
+        assert_eq!(super::BORDERLESS_DEFAULT, cfg!(any(windows, target_os = "linux")));
+        assert!(!cfg!(target_os = "macos") || !super::BORDERLESS_DEFAULT, "the Mac: off by default");
+        let saved = |on: bool, chosen: bool| {
+            let mut s = super::Settings { overlay_borderless: on, overlay_borderless_chosen: chosen, ..super::Settings::default() };
+            super::platform_defaults(&mut s);
+            s.overlay_borderless
+        };
+        let linux = cfg!(target_os = "linux");
+        assert_eq!(saved(false, false), linux, "never set: the default (Linux on; elsewhere what was saved)");
+        assert!(saved(true, false));
+        assert!(!saved(false, true), "set off by the player: stays off");
+        assert!(saved(true, true));
+        // a file from before the field: never set
+        let mut v = serde_json::to_value(super::Settings::default()).unwrap();
+        v.as_object_mut().unwrap().remove("overlay_borderless_chosen");
+        let old: super::Settings = serde_json::from_value(v).unwrap();
+        assert!(!old.overlay_borderless_chosen);
     }
 }
 
@@ -1601,18 +1671,40 @@ mod start_tests {
     #[test]
     fn leftovers_only_go_when_amxx_was_ours() {
         let t = std::env::temp_dir().join(format!("ls-left-{}", std::process::id()));
-        // ours: AMX Mod X's binaries were removed, only runtime data is left
+        let put = |p: &Path| {
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, b"x").unwrap();
+        };
+        // ours (the game's removal found AMX Mod X put in fresh): its run-time files go, the empty folders too
         let a = t.join("a");
-        std::fs::create_dir_all(a.join("addons/amxmodx/data/gamemodes")).unwrap();
-        std::fs::create_dir_all(a.join("addons/amxmodx/logs")).unwrap();
-        assert!(clear_game_leftovers(&a).is_empty());
+        for f in ["addons/amxmodx/data/gamemodes/status.json", "addons/amxmodx/logs/L1.log", "addons/amxmodx/data/csstats.dat", "addons/amxmodx/data/vault/gm_people.vault"] {
+            put(&a.join(f));
+        }
+        crate::setup::record::note_amxx_at_removal(&a, true);
+        let (failed, left) = clear_game_leftovers(&a);
+        assert!(failed.is_empty() && left.is_empty(), "{failed:?} {left:?}");
         assert!(!a.join("addons").exists());
-        // theirs: their own AMX Mod X stays, only our data goes
+        // theirs: their own AMX Mod X and its data stay, only our data folder goes; our vaults are named
         let b = t.join("b");
-        std::fs::create_dir_all(b.join("addons/amxmodx/data/gamemodes")).unwrap();
-        std::fs::create_dir_all(b.join("addons/amxmodx/plugins")).unwrap();
-        assert!(clear_game_leftovers(&b).is_empty());
-        assert!(b.join("addons/amxmodx/plugins").is_dir() && !b.join("addons/amxmodx/data/gamemodes").exists());
+        for f in ["addons/amxmodx/data/gamemodes/status.json", "addons/amxmodx/plugins/theirs.amxx", "addons/amxmodx/data/csstats.dat", "addons/amxmodx/data/vault/gm_people.vault", "addons/amxmodx/data/vault/theirs.vault"] {
+            put(&b.join(f));
+        }
+        crate::setup::record::note_amxx_at_removal(&b, false);
+        let (failed, left) = clear_game_leftovers(&b);
+        assert!(failed.is_empty());
+        assert!(!b.join("addons/amxmodx/data/gamemodes").exists());
+        for f in ["addons/amxmodx/plugins/theirs.amxx", "addons/amxmodx/data/csstats.dat", "addons/amxmodx/data/vault/gm_people.vault", "addons/amxmodx/data/vault/theirs.vault"] {
+            assert!(b.join(f).is_file(), "{f} stays");
+        }
+        assert!(left.iter().any(|l| l == "addons/amxmodx/data/vault/gm_people.vault") && !left.iter().any(|l| l.contains("theirs")), "{left:?}");
+        // never noted (removed by an older app): can't be told, so it all stays and is named
+        let c = t.join("c");
+        for f in ["addons/amxmodx/logs/L1.log", "addons/amxmodx/data/csstats.dat"] {
+            put(&c.join(f));
+        }
+        let (_, left) = clear_game_leftovers(&c);
+        assert!(c.join("addons/amxmodx/data/csstats.dat").is_file() && c.join("addons/amxmodx/logs/L1.log").is_file());
+        assert_eq!(left, ["addons/amxmodx/data/csstats.dat"]);
         let _ = std::fs::remove_dir_all(&t);
     }
 }

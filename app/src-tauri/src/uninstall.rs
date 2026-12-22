@@ -104,8 +104,14 @@ fn put_games_back(log: &mut Log) -> i32 {
     let mut verify = vec![];
     for (install, g) in games {
         let where_ = install.hl.join(&g);
+        let amxx_ours = amxx_was_ours(&crate::setup::record::Record::open(&where_));
         match put_back(&install, &g, &res) {
-            Ok(()) => log.say(&format!("Put back the way Steam had it: {}", where_.display())),
+            Ok(()) => {
+                log.say(&format!("Put back the way Steam had it: {}", where_.display()));
+                if let Some(text) = left_in_place(&install, &g, amxx_ours) {
+                    log.say(&text);
+                }
+            }
             Err(e) => {
                 code = 1;
                 log.say(&format!("Couldn't put {} back completely: {e}", where_.display()));
@@ -135,10 +141,16 @@ fn put_back(install: &crate::steam::Install, game: &str, res: &Path) -> Result<(
     Ok(())
 }
 
+/// put_back's line for the log: what was left in place because it may be the player's
+fn left_in_place(install: &crate::steam::Install, game: &str, amxx_ours: bool) -> Option<String> {
+    crate::setup::left_in_place_note(&crate::setup::record::maybe_yours(&install.hl.join(game), amxx_ours))
+}
+
 /// Whether AMX Mod X was Loner-Strike's own (its module in the record with no original kept: the
 /// game had none before setup), so what it wrote while it ran is Loner-Strike's to take away too.
 fn amxx_was_ours(rec: &crate::setup::record::Record) -> bool {
-    rec.data.files.get("addons/amxmodx/dlls/amxmodx_mm.dll").is_some_and(|f| f.backup.is_none())
+    // (the Linux game's module too: amxmodx_mm_i386.so)
+    rec.amxx_ours()
 }
 
 /// What's left in a game folder after the record's files are gone, written by Loner-Strike and its
@@ -177,6 +189,8 @@ pub(crate) fn leftovers(game_dir: &Path, amxx_ours: bool) -> usize {
         for d in ["logs", "data/vault", "data/lang", "data/csstats.dat", "configs/cmdaccess.ini", "configs/zp50"] {
             rm(amxx.join(d));
         }
+        // (and the rest of what it and its plugins wrote as they ran: the whole data folder, Ham copies)
+        let _ = crate::setup::record::remove_runtime(game_dir, true);
     }
     prune_empty(&game_dir.join("addons"));
     gone
@@ -454,12 +468,69 @@ mod tests {
             ("the nav pack (its ledger), and the files 1.1.0 laid unnoted", include_str!("setup/record.rs"), &["navpack::undo(&self.game)", "navpack::remove_unnoted(&self.game)", "self.put_back_originals()", "self.remove_owned()", "clean_userconfig(&self.game)"]),
             ("the Game Mode Menu's plugin lists and the admins block", include_str!("setup/mod.rs"), &["[\"plugins-gamemode.ini\", \"plugins-gmaddons.ini\"]", "admins::strip_users("]),
             ("the health check's liblist.gam copies and the brain's logs", include_str!("setup/mod.rs"), &["liblist.gam.steam-", "ls_crash.log"]),
+            // linuxfix2-120 (the Ubuntu bench's Remove everything left these):
+            ("the auto radar's lines in a map's own .res", include_str!("tools/autoradar.rs"), &["note_original(game_dir, &format!(\"maps/{}\", name.to_string_lossy()))"]),
+            // (not recorded, so left in place and named in the summary: the owner's rule)
+            ("the auto radar's lines in a map's own .res from before the record kept it", include_str!("setup/record.rs"), &["out.extend(maybe_yours_res(game));", "crate::tools::autoradar::res_with_its_lines(game)"]),
+            (
+                "what AMX Mod X and every plugin write as they run (data: csstats.dat, vaults, each plugin's data; logs; cmdaccess.ini), and Ham copies kept aside: gone with an AMX Mod X put in fresh, else named",
+                include_str!("setup/record.rs"),
+                &[
+                    "\"addons/amxmodx/data\", \"addons/amxmodx/logs\", \"addons/amxmodx/configs/cmdaccess.ini\"",
+                    "self.data.extra.insert(AMXX_BEFORE.into(), Value::from(existed));",
+                    "out.extend(ham_copies(game));",
+                ],
+            ),
+            // (a game's Remove keeps them on purpose; Remove everything and the uninstaller take them)
+            ("...decided at each game's removal, from the record", include_str!("setup/mod.rs"), &["record::note_amxx_at_removal(&plan.install.hl.join(g), rec.amxx_ours());"]),
+            ("...taken by Remove everything", include_str!("app_api.rs"), &["failed.extend(crate::setup::record::remove_runtime(game_dir, true));", "crate::setup::record::maybe_yours(game_dir, amxx_ours)"]),
+            ("...taken by the Windows uninstaller", include_str!("uninstall.rs"), &["crate::setup::record::remove_runtime(game_dir, true)"]),
+            ("the removals' summaries of what was left in place", include_str!("setup/mod.rs"), &["record::maybe_yours_res(&plan.install.hl.join(g))", "if let Some(text) = left_in_place_note(&left) {"]),
+            ("...and Remove everything's", include_str!("app_api.rs"), &["\"left_in_place\": note"]),
         ];
         for (what, src, needles) in writers {
+            // (a Windows checkout's line ends)
+            let src = src.replace("\r\n", "\n");
             for n in *needles {
                 assert!(src.contains(n), "{what}: no {n:?}");
             }
         }
+        // AMX Mod X's module on every platform's game (the Linux one's too: the Ubuntu bench)
+        for module in [crate::gamebin::WINDOWS_FLAVOR.amxx_mm, crate::gamebin::LINUX_FLAVOR.amxx_mm] {
+            assert!(crate::setup::record::AMXX_MODULES.contains(&module), "{module}");
+        }
+        // every vault Loner-Strike's plugins and mods keep, so one goes from an AMX Mod X the player
+        // had too (record.rs OUR_VAULTS): each nvault_open("name") in their sources
+        let repo = crate::setup::repo_root();
+        let mut opened = std::collections::BTreeSet::new();
+        let re = regex::Regex::new(r#"nvault_open\s*\(\s*"([^"]+)""#).unwrap();
+        fn walk(d: &Path, out: &mut Vec<PathBuf>) {
+            for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
+                let p = e.path();
+                if p.is_dir() {
+                    walk(&p, out);
+                } else if p.extension().is_some_and(|x| x == "sma" || x == "inc") {
+                    out.push(p);
+                }
+            }
+        }
+        let mut files = vec![];
+        for d in ["plugins", "mods"] {
+            walk(&repo.join(d), &mut files);
+        }
+        assert!(files.len() > 50, "the plugins' sources: {}", repo.display());
+        for f in files {
+            let t = String::from_utf8_lossy(&std::fs::read(&f).unwrap()).to_string();
+            for c in re.captures_iter(&t) {
+                opened.insert(c[1].to_string());
+            }
+        }
+        assert!(opened.contains("gm_people"), "{opened:?}");
+        for v in &opened {
+            assert!(crate::setup::record::OUR_VAULTS.contains(&v.as_str()), "{v}'s vault isn't in record.rs OUR_VAULTS");
+        }
+        // and the in-app Remove everything runs the same full removal before its own pass
+        assert!(include_str!("setup/mod.rs").replace("\r\n", "\n").contains("rec.uninstall(None)?;\n                remove_leftovers(&plan.install.hl.join(g));"));
     }
 
     #[test]

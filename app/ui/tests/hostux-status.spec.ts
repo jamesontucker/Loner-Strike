@@ -37,6 +37,29 @@ test("Direct open for another port (your game) isn't this server's way in", asyn
   expect(errors).toEqual([]);
 });
 
+test("This network, and this computer's LAN address can't be told: said plainly, never 127.0.0.1 (linuxfix2-120)", async ({ page }) => {
+  const list = fakeServers().map((s) => (s.id === "s1" ? { ...s, visibility: "lan", address: "127.0.0.1:27016", connect: "127.0.0.1:27016", lan_unknown: true } : s));
+  const { errors } = await hostApp(page, { servers: () => list });
+  await openServer(page, "Dust2 only");
+  await openTab(page, "overview");
+  await expect(card(page).getByTestId("server-status-address-unknown")).toContainText("Couldn't tell this computer's address on your network");
+  await expect(card(page).getByTestId("server-status-address-unknown")).toContainText(":27016");
+  await expect(card(page)).not.toContainText("127.0.0.1");
+  await expect(card(page).getByRole("button", { name: "Copy invite" })).toHaveCount(0);
+  await expect(card(page)).toContainText("It's set to This network");
+  expect(errors).toEqual([]);
+});
+
+test("This network with a known LAN address: that address to send", async ({ page }) => {
+  const list = fakeServers().map((s) => (s.id === "s1" ? { ...s, visibility: "lan", address: "127.0.0.1:27016", connect: "192.168.1.20:27016", lan_unknown: false } : s));
+  const { errors } = await hostApp(page, { servers: () => list });
+  await openServer(page, "Dust2 only");
+  await openTab(page, "overview");
+  await expect(card(page).getByTestId("server-status-address")).toHaveText("192.168.1.20:27016");
+  await expect(card(page).getByRole("button", { name: "Copy invite" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("Copy invite: the steam:// link and console line with its password", async ({ page, context, browserName }) => {
   // (Playwright's WebKit has no clipboard permissions to grant: there the copied text is checked through the toast only)
   const canRead = browserName === "chromium";

@@ -13,7 +13,7 @@ import { OverlaySettingsSection } from "./overlay/OverlaySettings";
 import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
-import { serverListOf, serverText, tr, Trans, useT, VERIFY_NOTE, fmtFixed, gameDraws, isPseudo, LANGUAGES, useLang } from "../i18n";
+import { serverListOf, serverText, tr, Trans, useT, VERIFY_NOTE, LEFT_IN_PLACE_NOTE, fmtFixed, gameDraws, isPseudo, LANGUAGES, useLang } from "../i18n";
 import { DocsLink } from "./DocsLink";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { askBeforeQuit } from "../QuitGuard"; // 1.2
@@ -248,7 +248,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
       if (j.state === "error") toast(serverText(j) || t("setup.removeFailed"), true);
       else {
         // (the game's own files 1.1.0's nav pack wrote over: Steam's Verify puts them back. Said before the restart)
-        const verify = serverListOf(j, VERIFY_NOTE);
+        const verify = [...serverListOf(j, VERIFY_NOTE), ...serverListOf(j, LEFT_IN_PLACE_NOTE)];
         if (verify.length) await ask(verify.join(" "), { info: true });
         // that was the last game with Loner-Strike: the intro shows again next time, like a first run
         if (!other) {
@@ -741,6 +741,8 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
   const [step, setStep] = useState("");
   // what couldn't be deleted: listed to delete by hand, and the app stays open until Quit
   const [left, setLeft] = useState<string[] | null>(null);
+  // everything of Loner-Strike's is gone, and what may be the player's was left in place (named)
+  const [keptNote, setKeptNote] = useState<string | null>(null);
   const games = scan.installs.flatMap((i) => i.games.filter((g) => g.installed).map((g) => ({ hl: i.hl, id: g.id })));
   const servers = serversQ.data?.servers ?? [];
   // (servers friends share with you are theirs: nothing of them is here)
@@ -762,10 +764,10 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
       const j = await waitForSetupJob();
       if (!j || j.state === "error") setStep("");
       if (!j || j.state === "error") return toast(serverText(j) || t("nuke.removeFailed", { game: gameTitle(g.id) }), true);
-      verify.push(...serverListOf(j, VERIFY_NOTE));
+      verify.push(...serverListOf(j, VERIFY_NOTE), ...serverListOf(j, LEFT_IN_PLACE_NOTE));
     }
     setStep(t("nuke.deleting"));
-    type Done = { ok?: boolean; error?: string; failed?: string[] };
+    type Done = { ok?: boolean; error?: string; failed?: string[]; left_in_place?: string | null };
     const r: Done = await postJson<Done>("/api/app/remove-everything").catch((): Done => ({ error: t("unreachable") }));
     if (r.error) {
       setStep("");
@@ -773,9 +775,14 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
     }
     try { localStorage.clear(); sessionStorage.clear(); } catch { /* private window */ }
     const failed = r.failed ?? [];
+    // (what may be the player's stays in the game, named: the app waits for Quit so it can be read)
+    const kept = r.left_in_place ? serverText(r, "left_in_place") : "";
     if (failed.length) {
-      setStep("");
+      setStep(kept);
       setLeft(failed);
+    } else if (kept) {
+      setStep("");
+      setKeptNote([...new Set([t("nuke.doneKept"), ...verify, kept])].join(" "));
     } else setStep([t("nuke.done"), ...verify].join(" "));
   }, t("nuke.removing"));
   const quit = () => run("app:quit", async () => {
@@ -787,8 +794,17 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
     <Sheet label={t("nuke.title")} onClose={() => !working && !left && onClose()}>
       <div className="sheet-body">
         <h2>{t("nuke.title")}</h2>
-        {left ? (
+        {keptNote && !left ? (
           <>
+            <p role="status" data-testid="nuke-kept">{keptNote}</p>
+            <p className="muted">{mac ? t("nuke.thenTrash") : navigator.platform.startsWith("Win") ? t("nuke.thenWindows") : t("nuke.thenLinux")}</p>
+            <div className="row">
+              <BusyButton className="btn primary" busy={busy("app:quit")} label={t("nuke.quit")} busyLabel={t("nuke.quitting")} onClick={quit} />
+            </div>
+          </>
+        ) : left ? (
+          <>
+              {step && <p className="muted">{step}</p>}
               <p>{t("nuke.left")}</p>
               <ul className="plain-list mono small">
                 {left.map((f) => <li key={f}>{f}</li>)}

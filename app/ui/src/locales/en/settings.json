@@ -260,6 +260,7 @@
     "removeFailed": "Couldn't remove Loner-Strike from {{game}}. Nothing else was deleted.",
     "deleting": "Deleting the servers and the app's data…",
     "done": "Everything is removed. Loner-Strike is quitting.",
+    "doneKept": "Everything of Loner-Strike's is removed.",
     "removing": "Removing everything…",
     "quitting": "Quitting…",
     "left": "Everything else is removed, but these couldn't be deleted. Delete them by hand:",
