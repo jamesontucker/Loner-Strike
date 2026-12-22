@@ -142,10 +142,10 @@ For a server on this computer or on a Linux machine, the app installs Valve's [S
 ## Advanced Bot Interaction
 | Part | Notes |
 |---|---|
-| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Speech to text in ls-voice, by Georgi Gerganov and contributors (MIT), built in through [whisper-rs](https://github.com/tazz4843/whisper-rs) (Unlicense). The model is OpenAI's Whisper base.en (MIT), whisper.cpp's own copy, downloaded when the add-on is installed |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Speech to text in ls-voice, by Georgi Gerganov and contributors (MIT), built in through [whisper-rs](https://github.com/tazz4843/whisper-rs) (Unlicense). The models are OpenAI's Whisper (MIT): base.en, base and small (q5_1), [whisper.cpp's own copies](https://huggingface.co/ggerganov/whisper.cpp) (MIT), downloaded with voice commands for the language and size you pick |
 | [Opus](https://opus-codec.org) | Decoding players' voice in ls-voice: libopus (BSD-3-Clause) through the [opus](https://github.com/SpaceManiac/opus-rs) crate (MIT/Apache-2.0) |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Runs the order model in ls-intent (MIT), through [llama-cpp-2](https://github.com/utilityai/llama-cpp-rs) (MIT/Apache-2.0) |
-| [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B) | The order model is Loner-Strike's fine-tune of Qwen3 0.6B by Alibaba Cloud (Apache 2.0), downloaded with bot voice commands or AI Conversation |
+| [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B) | The order models are Loner-Strike's fine-tunes of [Qwen3 0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) (small) and [Qwen3 1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) (big) by Alibaba Cloud (Apache 2.0), downloaded with bot voice commands or AI Conversation |
 
 ## Website
 | Image | Author | License |
@@ -170,11 +170,12 @@ The radio, in the app and on the website, plays the stations' own streams; nothi
 ## Fonts
 | Font | Author | License |
 |---|---|---|
-| [Counter-Strike](https://www.dafont.com/counter-strike.font) (titles in the app and on the website) | SoJa | 100% free (dafont) |
+| [Counter-Strike](https://www.dafont.com/counter-strike.font) (titles in the app and on the website, and a one-glyph hyphen made from it) | SoJa | 100% free (dafont) |
 | [Barlow Semi Condensed](https://github.com/jpt/barlow) | Jeremy Tribby | SIL Open Font License 1.1 |
 | [Big Shoulders Stencil Display](https://github.com/xotypeco/big_shoulders) (fallback for titles in the app) | Patric King (XO Type) | SIL Open Font License 1.1 |
 | [Play](https://github.com/google/fonts/tree/main/ofl/play) (titles in the app in languages other than English) | Jonas Hecksher (Playtypes) | SIL Open Font License 1.1 |
 | [Roboto Condensed](https://github.com/googlefonts/RobotoCondensed) (Cyrillic and Greek text in the app) | Christian Robertson (Google) | SIL Open Font License 1.1 |
+| [Noto Sans](https://github.com/notofonts) Georgian, Armenian, Thai and Devanagari (the app's last fallback for those scripts, from @fontsource-variable 5.3.0) | The Noto Project Authors | SIL Open Font License 1.1 |
 
 The website and the app each carry their own copies of the fonts (the app's are in `app/ui/public/fonts`, with the OFL text beside them), so neither contacts Google Fonts and the app looks the same offline. Share cards are drawn with the same fonts (TTF copies of Barlow and Big Shoulders, the Counter-Strike font and Play, in `app/src-tauri/src/share/fonts` with the OFL texts).
 
@@ -197,6 +198,17 @@ The app is built with these, among many smaller ones. Every Rust crate and npm p
 | [zustand](https://github.com/pmndrs/zustand) | MIT |
 | [Vite](https://vite.dev), [TypeScript](https://www.typescriptlang.org) (build only) | MIT; Apache-2.0 |
 
+## Bot voices
+The voice pack's 545 voices are invented: each was designed from a written description with Qwen3-TTS, never copied from a real person. Live lines (opt in) download the voice model and run it on your computer, or on your server if you turn them on there.
+
+| Project | Authors | License |
+|---|---|---|
+| [Qwen3-TTS 1.7B VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) and [1.7B Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) (used to make the voice pack, not shipped) | Qwen team, Alibaba Cloud | Apache-2.0 |
+| [Qwen3-TTS 1.7B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) (live lines), as [Serveurperso/Qwen3-TTS-GGUF](https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF)'s Q8_0 conversion, pinned to one revision | Qwen team, Alibaba Cloud; GGUF conversion by Serveurperso | Apache-2.0 |
+| [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) (built into ls-tts at a pinned commit, with one small change: a voice may be given as a speaker fingerprint) | The omnivoice.cpp authors | MIT |
+| [ggml](https://github.com/ServeurpersoCom/ggml) (qwentts.cpp's fork, with the codec's two extra ops) | The ggml authors | MIT |
+| [Opus](https://opus-codec.org) (ls-tts's voice chat audio) | Xiph.Org and contributors; the [opus](https://github.com/SpaceManiac/opus-rs) crate | BSD-3-Clause; MIT/Apache-2.0 |
+
 ## AI Conversation
 AI Conversation (a local model writing bots' replies) downloads these only when you turn it on. It runs on the graphics card when there's one it can use, otherwise on the processor, which is slower.
 
@@ -204,4 +216,5 @@ AI Conversation (a local model writing bots' replies) downloads these only when 
 |---|---|---|
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (llama-server, release b12858) | Georgi Gerganov and contributors | MIT |
 | [Microsoft Visual C++ runtime](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) 14.44 (msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll; Windows only) | Microsoft | Visual Studio 2022 "Redistributable Code" (its license terms and redist.txt allow shipping these files with an app). Unchanged, carried in the Windows app and put next to llama-server, which needs 14.40 or later; see app/src-tauri/resources/windows/vcrt/README.md |
-| Loner-Strike Conversation (run 8), Loner-Strike's fine-tune of [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Loner-Strike, on Qwen3.5 (Alibaba Cloud) | Apache-2.0 |
+| AI Conversation Light (v5), Loner-Strike's fine-tune of [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Loner-Strike, on Qwen3.5 (Alibaba Cloud) | Apache-2.0 |
+| AI Conversation Full (v6), Loner-Strike's fine-tune of [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) | Loner-Strike, on Qwen3.5 (Alibaba Cloud) | Apache-2.0 |
