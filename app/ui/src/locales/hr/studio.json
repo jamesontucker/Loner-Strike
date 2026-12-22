@@ -408,7 +408,64 @@
     },
     "on": "Uključeno",
     "playersTo": "do",
-    "detailsKind": "Detalji · {{kind}}"
+    "detailsKind": "Detalji · {{kind}}",
+    "weapons": {
+      "title": "Vlastita oružja",
+      "help": "Što ovaj način nudi iz Studija oružja: za kupnju (preko /weapons: izbornik kupnje u igri ne može prikazati nova oružja), pri svakom spawnu ili isključeno; prazna cijena ili strana zadržava vrijednost samog oružja.",
+      "how": "Kako način nudi oružje {{name}}",
+      "buy": "Za kupnju",
+      "spawn": "Pri svakom spawnu",
+      "off": "Isključeno",
+      "ownPrice": "izvorna cijena",
+      "price": "Cijena oružja {{name}}",
+      "side": "Tko može imati oružje {{name}}",
+      "ownSide": "Izvorna strana",
+      "both": "Obje",
+      "t": "Teroristi",
+      "ct": "Protuteroristi",
+      "add": "Dodaj oružje…",
+      "makeFirst": "Prvo napravi oružja u Studiju oružja.",
+      "noneOn": "U ovom načinu nema vlastitih oružja. Dodaj ona napravljena u Studiju oružja."
+    },
+    "classes": {
+      "title": "Klase",
+      "none": "Dodaj klase napravljene u Studiju klasa koje će ovaj način nuditi. Bez ijedne ovdje način nema klasa.",
+      "pick": "Kako igrači dobivaju klasu",
+      "when": "Kada",
+      "change": "Novi odabir vrijedi",
+      "pickWord": {
+        "menu": "Odabir iz izbornika",
+        "team": "Po timu",
+        "random": "Nasumično",
+        "forced": "Određuje način"
+      },
+      "pickNote": {
+        "menu": "Svaki igrač bira iz izbornika (napiši /class da ga ponovno otvoriš).",
+        "team": "Svaki igrač dobiva prvu klasu navedenu za svoj tim.",
+        "random": "Svaki igrač nasumično dobiva jednu od ovih.",
+        "forced": "Nitko ne bira: klase dijele čvorovi „Postavi klasu“ u načinu."
+      },
+      "whenWord": {
+        "spawn": "Pri svakom spawnu",
+        "round": "Jednom po rundi"
+      },
+      "changeWord": {
+        "next": "Od sljedećeg spawna",
+        "now": "Odmah"
+      },
+      "whoMay": "Tko smije odabrati klasu {{name}}",
+      "whoGets": "Tko dobiva klasu {{name}}",
+      "missing": "(nije u ovoj igri)",
+      "add": "Dodaj klasu…",
+      "makeFirst": "Prvo napravi klase u Studiju klasa."
+    },
+    "detailsWeapon": "Detalji · Oružje",
+    "thisWeapon": "Logika ovog oružja",
+    "weaponLogicTitle": "Logika oružja",
+    "weaponLogicNote": "Logika oružja {{weapon}} (Studio oružja). To nije način: kad se kompajlira, učitava se u svakom načinu i reagira samo na događaje oružja {{weapon}}, pa počinje samo od događaja oružja („Vlastito oružje: pucanj“, „Vlastito oružje: pogodak“, „Vlastito oružje: projektil pao“...). Ide s oružjem kad ga dijeliš ili šalješ na server.",
+    "category": "Kategorija",
+    "categoryNone": "Bez (navedeno pod „Još načina“)",
+    "categoryNote": "Gdje se način prikazuje u popisima načina i u Izborniku načina. Sprema se s načinom, pa ide s njim kad se podijeli."
   },
   "modelPointPicker": {
     "bone": "Kost",
@@ -716,7 +773,10 @@
       "starterLibrary": "Početna zbirka",
       "myLibrary": "Moja zbirka",
       "values": "Vrijednosti",
-      "actions": "Radnje"
+      "actions": "Radnje",
+      "jailbreak": "Jailbreak",
+      "racing": "Utrke",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Polja strukture {{name}}.",
     "favorites": "Omiljeni"
@@ -953,7 +1013,14 @@
     "runTheRealCompiler": "Pokreni pravi kompajler na ovom načinu, bez instaliranja ili pokretanja igre ({{mod}}B ili F7)",
     "graphHasChanges": "Ovaj graf ima nespremljene promjene. Ipak započeti novi?",
     "thisGraphHasChangesThatArent": "Ovaj graf ima nespremljene promjene. Ipak otvoriti primjer?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logika oružja: „Kompajliraj“ je instalira; isprobaj oružje u igri",
+    "myWeaponLogic": "Logika oružja",
+    "backToWeapon": "Natrag u Studio oružja",
+    "logicFor": "Logika oružja {{name}}",
+    "publishWeaponLogic": "Logika oružja objavljuje se zajedno s oružjem: objavi ga gumbom „Objavi…“ u Studiju oružja.",
+    "publishFixFirst": "Prvo popravi probleme: „Objavi“ provjerava način, a zatim ga dijeli.",
+    "sendNo": "Studio načina igre još ne šalje načine na servere. „Instaliraj“ ga stavlja u tvoju igru."
   },
   "tabBar": {
     "graphs": "Grafovi",
@@ -1212,7 +1279,11 @@
     "countAll_one": "{{count}} način",
     "countAll_few": "{{count}} načina",
     "countAll_other": "{{count}} načina",
-    "countShown": "{{shown}} od {{count}}"
+    "countShown": "{{shown}} od {{count}}",
+    "weaponLogic": "Logika oružja",
+    "weaponLogicNote": "Ovo pripada oružjima napravljenima u Studiju oružja. To nisu načini igre: svaka se logika pokreće kad god se koristi njezino oružje.",
+    "forWeapon": "Oružje: {{name}}",
+    "openWeapon": "Otvori u Studiju oružja"
   },
   "count": {
     "warnings_one": "{{count}} upozorenje",
@@ -1366,7 +1437,7 @@
     },
     "quest": {
       "name": "The Quest Giver",
-      "blurb": "NPC te moli da pronađeš njegovu bilješku; vrati mu je i on ti plati. Zastavice po igraču, razgovor i interaktivni objekt."
+      "blurb": "NPC te moli da pronađeš izgubljenu bilješku; vrati je i dobivaš nagradu. Zastavice po igraču, razgovor i interaktivni objekt."
     },
     "exampleName": "{{name}} (primjer)",
     "tourName": "{{name}} (obilazak)"
@@ -1485,5 +1556,31 @@
       "color": "Boja {{number}}",
       "event": "Događaj {{number}}"
     }
+  },
+  "translations": {
+    "title": "Prijevodi",
+    "noTexts": "Još nema poruka, izbornika ni teksta na HUD-u.",
+    "none_one": "{{count}} tekst koji igrači čitaju. Dodaj jezike da ga svaki igrač čita na jeziku svoje igre.",
+    "none_few": "{{count}} teksta koja igrači čitaju. Dodaj jezike da ih svaki igrač čita na jeziku svoje igre.",
+    "none_other": "{{count}} tekstova koje igrači čitaju. Dodaj jezike da ih svaki igrač čita na jeziku svoje igre.",
+    "help": "Igrači čitaju način na jeziku svoje igre. Sve što nije prevedeno prikazuje se na engleskom.",
+    "count": "{{done}} od {{count}}",
+    "open": "Prevedi…",
+    "intro": "Napiši poruke, tekst na HUD-u i izbornike načina na drugim jezicima. Svaki igrač ih čita na jeziku svoje igre; sve što ostane prazno prikazuje se na engleskom. Tekst složen od vrijednosti („Formatiraj tekst“, varijable) ostaje kakav jest.",
+    "language": "Jezik",
+    "add": "Dodaj jezik…",
+    "remove": "Ukloni jezik: {{lang}}",
+    "pickFirst": "Dodaj jezik za početak.",
+    "english": "Engleski",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} prijevod odnosi se na tekst koji način više nema.",
+    "unused_few": "{{count}} prijevoda odnose se na tekst koji način više nema.",
+    "unused_other": "{{count}} prijevoda odnosi se na tekst koji način više nema.",
+    "dropUnused": "Ukloni ih",
+    "tooLong": "Predugo da bi ga igra prikazala (bajtovi: {{bytes}} od {{max}}; slova nekih jezika zauzimaju 2 ili 3). Skrati ga.",
+    "note": "Instalacija načina upisuje ovo u njegov rječnik u igri. „Izvezi za bilo koji server“ ih nosi sa sobom.",
+    "done": "Gotovo",
+    "exportSaveFirst": "Prvo spremi način.",
+    "exportButton": "Izvezi…"
   }
 }

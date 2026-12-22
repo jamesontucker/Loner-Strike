@@ -407,3 +407,157 @@ wave val · Shared control Zajedničko upravljanje · Health (tab) Stanje · Ove
 - `studio.check.what.the*` nominative, capitalized (start the sentence): Funkcija, Makro, Struktura,
   Vlastiti događaj. `studio.gen.what.*` nominative, used in parentheses („Previše različitih datoteka
   ({{what}}): {{count}}.“) or after „mora biti“ / „Ovdje ide“.
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar, tabs,
+page titles, sentences, server.json, Studio nodes, loner_hr.txt, bot chat. Inflect like any noun.
+
+- Career → **Career** (product name, Latin letters, never „karijera“; masculine, not declined: „Career je…“); where a case is needed put a noun in front: „način Career“, „u načinu Career“
+- one career (a playthrough) in sentences → **Career igra** („igra“ takes the case: „izbriši ovu Career igru“, „u tvojoj Career igri“)
+- Careers (list) → **Career igre**
+- New career → **Novi Career** (button/title); in sentences „nova Career igra“
+- Home (career tab) → **Početna**
+- The week / Week → **Tjedan** („Ovaj tjedan“)
+- Locker room → **Svlačionica** (the clan's IRC chat; „u svlačionici“)
+- Team (career tab) → **Tim** (petorka, klupa, kartice igrača); "your team" in sentences „tvoj klan“ / „tvoj tim“
+- League → **Liga**
+- Web (in-app browser) → **Internet** (stranica klana, forum, vijesti)
+- Career settings → **Postavke Career igre**
+- Living world → **Živi svijet**; presets Focused / Lively / Full → Usredotočen / Živahan / Pun
+- Custom world → **Vlastiti svijet** (sandbox: bez limita bodova, izvan Kuće slavnih)
+- clan → **klan** (never „klub“, „ceh“)
+- clan tag → **tag klana**
+- clan fund → **kasa klana** (header short „Kasa“); chip in → ubaciti lovu (uplata)
+- night → **večer** (one evening's game, never „noć“; f., pl. „večeri“): večer meča, večer scrima, večer kupa
+- match night → **večer meča** (ligaški meč, računa se za tablicu)
+- scrim → **scrim** (glossary; scrimovi, scrima, na scrimu)
+- rest night / free day → **slobodna večer / slobodan dan**
+- Play it / Watch / Let bots play → **Igraj / Gledaj / Neka botovi odigraju** („Igraj“ = start the match)
+- hidden server → **skriveni server** (glossary)
+- Match simulation → **Simulacija mečeva**; Quick / Light / Balanced / Full → Brza / Lagana / Uravnotežena / Potpuna
+- Tryouts → **Probe** (football word: „igrač na probi“, „večer proba“)
+- Recruit (career page) → **Regrutiranje**
+- Transfers → **Transferi** (transfer)
+- roster lock → **zaključavanje sastava** („sastavi su zaključani“)
+- ringer → **zamjena** (stand-in for one night: „uzmi zamjenu za večeras“, „igrač na zamjeni“)
+- bench → **klupa** („na klupi“); the player: **rezerva**
+- Captain / Coach (role) → **Kapetan / Trener**
+- caller / in-game leader (IGL) → **caller / IGL** (scene words; verb „callati“ only in chat lines; UI colon form „Calla: {{name}}“)
+- Entry, AWPer, Lurker, Support, Anchor → **kept** (Croatian players use the English role words, with endings: entryja, AWPera, lurkera, supporta, anchora)
+- morale / form / nerve → **moral / forma / živci**; on fire / steady / a bit cold → u naletu / stabilno / bez ritma (no gendered adjectives)
+- Played together (chemistry) → **Uigranost**
+- Scrim reputation → **Ugled na scrimovima**
+- rival / Rival skill → **rival** / **Jačina rivala**; Gentle / Normal / Steep → Blaga / Normalna / Visoka
+- Consequences → **Posljedice**; Relaxed / Standard / Hardcore → Blage / Standardne / Hardcore
+- Pace → **Tempo**; Your own pace / Real time → Tvoj tempo / Stvarno vrijeme
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **doigravanje / polufinale / finale / tablica** (never Serbian „tabela“, „plej-of“)
+- Weekend cup / Regional cups → **Vikend kup / Regionalni kupovi**
+- World Cyber Gathering → **kept**; all parody names per career-names.md kept
+- Hall of Fame / Legacy / finale → **Kuća slavnih / Nasljeđe / posljednja sezona** („finale“ is the final match)
+- Trophy cabinet / Scoreboards → **Vitrina trofeja / Tablice rezultata** (screenshots of the final scoreboard: „tablice s kraja večeri“)
+- Gear (era hardware from the fund) → **Oprema** (CRT, optički miš, slušalice)
+- Away → **Odsutnosti** (tab); a person: „odsutnost: ispiti, posao, selidba“ (no gendered „odsutan/odsutna“)
+- Make a player → **Napravi igrača**
+- Co-op / officer → **Co-op / zamjenik** (a friend with admin rights in the clan)
+- ready check (co-op) → **provjera spremnosti**
+- forfeit / no-show → **predaja / nedolazak** („pobjeda predajom“)
+- wild card → **wild card**
+- Scouting / scouting report → **Skauting / izvještaj o protivniku**
+- trade (avenge a teammate's death) → **trade** / tradeati (bot order „tradeaj me“)
+- shoutbox (clan site) → **shoutbox**; Soundboard → **Soundboard**
+- off-night (co-op practice that counts) → **večer bez meča** (trening aima, mix)
+- Practice → **Trening** (section and Career practice)
+- Drills → **Vježbe** (Granate, Prefire, Retakeovi, Aim i DM zagrijavanje, Executeovi)
+- Dry run → **Proba na suho**
+- Practice match / sparring clan → **Trening meč / sparing klan**
+- Lineup library / Jump throw key → **Zbirka lineupova / tipka za jumpthrow** (glossary: library = zbirka)
+- Tactics (tool) → **Taktike**
+- plan / Playbook / Saved throws → **plan / Plan po rundama** (which plan in which round) **/ Spremljena bacanja**
+- Plan trail → **Trag plana**
+- Quick play → **Brza igra**
+- Match reviews / the coach → **Analize mečeva / trener**; a review → „analiza“
+- Quick bot test → **Brzi test s botovima**
+- test range → **strelište**
+- Weapon Studio / Class Studio / Skin Studio → **Studio oružja / Studio klasa / Studio skinova** (like Studio stvorenja; u Studiju oružja)
+- Weapons & items → **Oružje i predmeti**
+- base weapon → **osnovno oružje**
+- class → **klasa**
+- power / ability → **moć / sposobnost** (sposobnost pokreće do 4 moći)
+- sticker / recolor → **naljepnica / prebojavanje** (prebojaj)
+- Mode balance / Bot people / Bot chat → **Ravnoteža načina igre / Ljudi botova / Chat botova** (first two shipped; chat = „chat“ as in zapisnik chata)
+- AI Conversation → **AI razgovor** (glossary; declined „AI razgovora“, „u AI razgovoru“; never Chatty bots / Smarter chat)
+- Bot voices → **Glasovi botova**
+- voice pack / pack lines / live lines → **paket glasova / snimljene replike / replike uživo**
+- Talk vs type → **Mikrofon ili chat**
+- Mic spammers → **Spameri na mikrofonu** (glazba i zvukovi na micu)
+- Men and women → **Muškarci i žene**
+- Memory / Bots remember you → **Pamćenje / Botovi te pamte**
+- Bot friends → **Botovi prijatelji**
+- looks (Photo, Model, Voice) → **Izgled (Slika, Model, Glas)**
+- AI & voice (server tab) → **AI i glas** (shipped)
+- Overlay / overlay key → **overlay / tipka za overlay** (kept: Croatian players say Steam overlay; „overlaya“, „u overlayu“)
+- In-game menu → **Izbornik u igri**
+- Phone page / Use on your phone → **Na mobitelu / Koristi na mobitelu** (glossary)
+- borderless window → **prozor bez okvira**
+- Share / share card → **Podijeli / slika rezultata** („kartica“ is a UI tab)
+- Steam Deck controls → **Kontrole za Steam Deck**
+- Create / Host / Library (hub sections) → **Napravi / Hostaj / Zbirka** („Moja zbirka“ shipped)
+- Get maps & more (sidebar, was Get more) → **Nabavi mape i još** (quoted in sentences: u „Nabavi mape i još > Sprayevi“)
+- Downloads & features (Settings page) → **Preuzimanja i značajke**; Downloads (title-bar button) → **Preuzimanja**
+- Bot chat inserts that stay English ({said}, {ask} in botchat-locker.ini; {moment_when} in botchat-memory.ini): frame them („{other} na ircu: {said}“); Croatian lines may leave {moment_when} out (it types English)
+- Graveyard / memorial (dead Hardcore clan) → **Groblje / spomenik** („In memory of“ = „U spomen“)
+- off-season → **stanka između sezona**
+- overrule (a call) / suggest → **pregaziti call / predložiti**
+- tier (league editor) → **razina** („Razina {{n}}“)
+- carry-overs (new career) → **preneseno** („Novi Career s prenesenim stvarima“)
+- timeout (match) → **timeout**; PUG / #pickup game → **mix** (mixevi)
+- memories and "you said/did" lines: noun or „tvoje riječi: …“ forms, never gendered past tense for the user
+- player stats → **Aim / Refleksi / Živci / Timski rad / Granate / Agresivnost** (Utility = Granate; Aggression is a style)
+- bot mood scale (−5…5) → **Gotovo je s tobom / Kipi od bijesa / Ogorčeno / Iznervirano / Hladno / Neutralno / U redu / Zadovoljno / Odano / Ide u vatru za tebe / Obitelj** (neuter, no gender)
+- rivalry scale / tags → **Prijateljski / Rivali / Napeto / Zla krv**; Grudge → **osveta** (tag OSVETA); Derby → **derbi** (tag DERBI)
+- reputation words → **Sumnjiv / Nepoznat / Poštovan / Slavan** (ugled); cheating claim → **optužba za varanje**; verdicts **Čisto / Nije dokazano / Krivnja dokazana**
+- Locker room memory (settings label) → **Pamćenje svlačionice**; Clan › Crest & tag → **Klan › Grb i tag**; Storage (Career settings) → **Prostor za snimke**
+- cup entry fee / prize money → **kotizacija / nagradni novac**; worn out / tired → **na izmaku snaga / umor** (never umoran/umorna for one bot)
+- IRC system lines keep diacritics: join „Sad razgovaraš na kanalu #…“, nick change „* {{name}} mijenja nadimak u …“
+- buy rounds → **full buy / save / force buy** kept; teamkill → **teamkill** (teamkillovi)
+- Bot chat page: line → **rečenica** (Loner-Strike's lines / your lines = **rečenice Loner-Strikea / tvoje rečenice**, as shipped „napisana rečenica“); section → **odjeljak**; condition → **uvjet**; flag → **zastavica**; placeholder → **zamjenska oznaka**; regulars → **stalni igrači**
+- Bot chat section names, gender-free: "Asked X" → **„Pitanje: …“** / **„Traže …“**; "Told to X" → **„Naredba da …: …“**; "Called a noob" → **„Prozivka: noob“**; "It"(the bot) → present tense or „bot“, "a person" → **osoba**
+- Jailbreak in app text = game file: warden **upravitelj**, guard **čuvar**, prisoner **zatvorenik**, rebel **pobunjenik**, last request **zadnja želja**, cells **ćelije**, freeday/KOS/freekill kept
+- Class Studio: trigger → **okidač**; cooldown "Ready again after" → **Opet spremno nakon**; stock/normal player → **običan igrač**; ability menu → **izbornik sposobnosti**; effective health → **efektivni HP**
+- Match reviews: a review → **analiza**; coach's map (Career) → **trenerov prikaz (mape)**; half-time tags Working / Hurting you → **Radi / Košta vas**
+- transfer window → **prijelazni rok**; league table heads P/W/D/L → **U / P / N / I**
+- hardware: threads → **dretve** (colon form „broj dretvi {{cores}}“ / „dretve: {{cores}}“), cores → **jezgre**; phrase matcher → **prepoznavanje fraza**; Talk to the bots → **Pričaj s botovima** (shipped)
+- Steam Deck: Steam has no Croatian UI, so Game Mode, Edit Layout, Keyboard (WASD) and Mouse, Radial Menu, View stay English; F4 Quick menu → **Brze radnje** (game file)
+- Practice › Build a drill → **Složi vježbu** (until the practice catalog settles it)
+- Career recordings / transfer file (move to another computer) → **snimke / datoteka za prijenos**; vacation (Real time) → **godišnji odmor** (label „Godišnji odmor“; Rest button stays „Odmor“); reminders → **podsjetnici**
+- World code / World seed → **Kod svijeta / Seed svijeta**; Practice partner (league editor) → **sparing partner**; tier size/clans → colon forms („Klanova u razini: 4–8“)
+- Scrim reputation levels → **Novi klan / Ne pojavljuju se / Nepouzdani / Pouzdani / Svi vas žele**
+- Earned looks → **zarađeni izgledi**; engraved gun → **gravirano oružje**; clutch decal → **clutch naljepnica**; MVP gold trim → **zlatni MVP rub**; jersey patch → **zakrpa na dresu**; Custom badge → **VLASTITI**
+- poaching → **otimanje igrača**; milestone (kills, rivalry) → **prekretnica**; Living world frequency Few / Normal / Lots → **Rijetko / Normalno / Često**
+- night stops → **Prekidi** („računa se kao napuštanje“ / „ne računa se (korist od sumnje)“); Game feel in matches → **Osjećaj igre u mečevima**; Coach contracts → **Trenerovi zadaci**
+- suggest / overrule / call a plan (buttons) → **Predloži calleru / Pregazi: igraj ovo / Odredi plan**; parsed phrases („how about…“, „lets do…“) stay English, marked „na engleskom“
+- Bot chat memory lines: {moment_map} after a carrier noun („na mapi {moment_map}“, „s mape {moment_map}“, never inflected); {moment_detail} can be empty, so it sits next to „clutch“ / „legenda“ („onaj clutch {moment_detail}“)
+- Jailbreak bot chat: the game file's words, typed without diacritics: upravitelj, celije, freeday, freekill, kos, zadnja zelja (LR), ring, simon kaze, crveno svjetlo zeleno svjetlo, skrivaca, boks
+- Mic spam bot chat: „muzika“ and „mutati“ („mutajte {other}“) in chat lines only; UI keeps glazba / utišaj
+- Locker room IRC system lines (keep diacritics): topic „* Topic je promijenjen: „…““; away „* {{name}} je away: …“; quit „* {{name}} izlazi (…)“, leaving a channel „* {{name}} izlazi s #kanal (…)“; nick change as above („mijenja nadimak u“); [league] admin lines formal („Molimo odgovorite…“, „Izdana je opomena.“)
+- Map editor: invalid solid → **neispravan solid** (neispravni solidi); Triangulate → **Trianguliraj** / triangulacija (Triangulating… Trianguliranje…)
+- Map editor Terrain tool → **Teren**: Create / Sculpt / Paint **Stvori / Oblikuj / Boji**; Raise, Lower, Flatten, Smooth, Noise, Walkable **Podigni, Spusti, Izravnaj, Zagladi, Šum, Prohodno**; Falloff **Opadanje**; Resample **Preuzorkuj**; heightmap kept
+- Map editor Ramp tool → **Rampa** (surf rampa); decal → **decal** (decali, alat Decal); sky box → **skybox**; texture lights → **svjetleće teksture**; path corners → **točke puta**; compile profile / switches → **profil kompajliranja / parametri**; Background pictures → **Pozadinske slike**; portals → **portali**
+- Quick bot test panel Timings → **Vremena**; Map simulator Weapon test → **Test oružja**, Time to kill **Vrijeme do killa**, Win share **Udio pobjeda**
+- (app-06) Studio node titles for custom-weapon events, clearly apart from shipped „Oružje opalilo“ / „Projektil pogodio“ / „Metak pogodio“: On Weapon Fire → **„Vlastito oružje: pucanj“**, On Weapon Hit → **„Vlastito oružje: pogodak“**, On Projectile Land → **„Vlastito oružje: projektil pao“** (nodes-01: other wpn~ events same „Vlastito oružje: …“ pattern); Set Class → **„Postavi klasu“**; custom weapon → **vlastito oružje** (vlastita oružja); weapon logic → **logika oružja**; logic graph → **graf logike**
+- (app-06) game option labels quoted in the app (loner_hr.txt please match): GMS_LST_SHOP_SCALE Shop prices → **Cijene u oružarnici** (Last Stand armory = **oružarnica**, as shipped LST lines); GMS_BOT_LS_PLANS Bots use tactics → **Botovi koriste taktike**; Gun menu stays shipped **Izbornik oružja**
+- (app-06) weapons:bh power names: Teleport **Teleport**, Knockback **Knockback**, Self boost **Potisak**, Pull **Privlačenje**, Grapple **Kuka**, Let go **Otpusti**, Freeze **Zamrzavanje**, Slow **Usporavanje**, Burn **Paljenje**, Poison **Otrov**, Heal **Liječenje**, Lifesteal **Lifesteal**, Become a mine **Postani mina**, Detonate **Detoniraj**, Homing **Navođenje**, Gravity **Gravitacija**, Shield **Štit**, Spawn a creature **Spawnaj stvorenje**, Zoom **Zoom**, Charge up **Nabijanje**, Switch mode **Zamjena postavki**, Steal ammo **Krađa municije**, Mark **Označavanje**, Damage **Šteta**, Explode **Eksplozija**, Launch projectiles **Ispali projektile**, Dash **Dash**, Jetpack **Jetpack**, Speed **Brzina**, Invisible **Nevidljivost**, Damage power-up **Pojačanje štete**, Armor **Pancir**, Ammo **Municija**, Double jump **Dvostruki skok**, Wall climb **Penjanje po zidu**, Aura **Aura**, Scream **Krik**; power = **moć**, triggers **Pucanje / Alt pucanje / Tipka za punjenje**
+- (app-06) Weapon Studio words: clip **okvir**, spare ammo **rezervna municija**, reload **punjenje**, recoil **trzaj**, spread **rasipanje** (cone **konus**, pattern **uzorak**), pellets **sačme**, shot **hitac** (hici), projectile **projektil**, split / child **raspadanje / dijete** (Part only **Samo dio**), fuse **upaljač**, goes off **aktivira se**, bounce **odbijanje**, power-up **power-up** (power-upovi), game units **jed.**, Export for any server **Izvezi za bilo koji server**
+- (app-06) Skin Studio: recolor modes Tint / Hue / Color → **Preljev / Ton / Boja**; sticker **naljepnica** (Mirror **Zrcali**); slots First person / In hands / On the ground **Prvo lice / U rukama / Na tlu**; Send to my server… **Pošalji na moj server…**; Earned **Zarađeno**
+- (app-06) Tactics: group **grupa**, stop **točka**, spot (after plant) **pozicija**, site **site** (siteu), pistol round **pistol runda**, broke **bez love**; Jump to (nav search) → **Skoči na**; overlay's Back to game → **Natrag u igru**; BR loot → **plijen**, supply drop **paket opskrbe** (as shipped node)
+- (nodes-01) Studio node titles: all custom-weapon events „Vlastito oružje: …“ (pucanj, alt pucanje, pogodak, projektil pao, dodir projektila, odbijanje projektila, punjenje, izvađeno, ubojstvo, kupljeno), On Item Used **„Predmet upotrijebljen“**; Bot Say **„Bot: reci“** (apart from shipped NPC „Reci“); hint nodes **Najbliži hint / Nasumični hint / Svi hintovi**; Race and ZE events prefixed **„Utrka: …“ / „ZE: …“** where a shipped title is close („Utrka: checkpoint prođen“ vs „Checkpoint dosegnut“, „ZE: čovjek pritisnuo gumb“ vs „Igrač pritisnuo gumb“, „ZE: runda gotova“); Jailbreak **Novi upravitelj / Novi pobunjenik / Daj naredbu**; class events **Klasa odabrana / Sposobnost upotrijebljena**; cooldown kept (**Resetiraj cooldown sposobnosti**); Damage boost (power) → **Pojačanje štete**
+- (game-01) in-game: Practice drills **vježbe**, lineup **lineup** (lineupovi), jump throw **jumpthrow**, "You died" → **„Smrt.“** (no gendered past), flash results noun form („Pun flash: X“), exec lines' side → **„strana %s“**; ammo in game text = **municija** (as shipped loner_hr); Voice (speech orders) → **glasovne naredbe**
+- (app-05) Named bots (Bot people tab) → **Botovi s imenom** (bot s imenom); Hobbies → **Hobiji** (hobi); per-bot mic spam → **Spam na mikrofonu**, Auto → **Prema osobnosti**, options **Nikad / Glazba / Zvučni isječci**; Import BotProfile.db… → **Uvezi BotProfile.db…**
+- (app-05) Locker room IRC extras: sets topic → „* {{name}} mijenja topic: „…““; netsplit → „* netsplit: …“; bare away „* je away: …“
+- (app-05) map overview (Maps/overview tool) → **radar** („Ima radar“, „Napravi radar“), the game key stays **tipka za overview**
+- (app-05) Practice: Pro demos **Pro demo snimke**, Built in **Ugrađeno**, Review (drill) **Analiza**, Count as an off-night **Računaj kao večer bez meča**, sparring side **sparing strana**, Dry run **Proba na suho**; F3 item **„Složi vježbu ovdje“**
+- (app-05) test range buttons follow the power triggers: **Pucanje / Alt pucanje / Tipka za punjenje**; Target Auto **Auto**; stock player **običan igrač**
+- (app-05) AMXX add-on pack → **paket** (Paket, „Dodaj: {{name}}“); Zombie Plague ammo packs → **ammo packovi**, extra items → **Dodatni predmeti**; Base Builder Bring my saved bases → **Donesi moje spremljene baze**
+- (rust-01) server terms: gamelimits fence → **sandbox igre**; Linux home folder → **početni folder** (as shipped servers:newServer / serverDetails; validator fix); compile stage → **faza** (csg/bsp/vis/rad); flier (creature) → **letač**; weapon behaviors → **moći** („Najviše 4 moći po okidaču“); Career approach (offer to another clan's player) → **ponuda**; budget rows **Brushevi / Planeovi / Clipnodeovi (kolizija) / Plohe / Listovi (vidljivost) / Marksurfaceovi**; info_compile_parameters field names (Map (BSP), Brushes (CSG), Normal) stay English like entity-form fields; Steam's „Verify integrity of game files“ stays English (Steam has no Croatian UI); tray Quit **„Zatvori Loner-Strike“** (same as shipped settings:nuke.quit; validator fix), tray next line keeps „vs“

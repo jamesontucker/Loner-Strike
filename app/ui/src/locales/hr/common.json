@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Aplikacija nije dostupna. Pokušaj ponovno.",
     "addFailed": "Ta se datoteka nije mogla dodati.",
     "added": "Dodano",
-    "stillAdding": "Dodavanje još traje. Napredak prati na stranici Nabavi još.",
+    "stillAdding": "Još se dodaje. Napredak prati u „Nabavi mape i još“.",
     "lostComputer": "Veza s aplikacijom Loner-Strike je izgubljena. Ako se to ponavlja, ponovno pokreni aplikaciju.",
     "lostPhone": "Računalo nije dostupno. Provjeri je li uključeno i na istom Wi-Fiju kao ovaj mobitel.",
     "leaveAsk": "Izaći bez spremanja promjena?",
     "leave": "Izađi",
-    "sending": "Slanje…"
+    "sending": "Slanje…",
+    "saveLeave": "Spremi i izađi",
+    "saveLeaveFailed": "Nije se sve moglo spremiti. Tvoje promjene su i dalje ovdje."
   },
   "showAllMaps": "Prikaži sve mape",
   "size": "Veličina",
@@ -208,7 +210,55 @@
       "studio": "Studiju načina igre",
       "plugins": "Studiju plugina",
       "creatures": "Studiju stvorenja",
+      "weapons": "Studiju oružja",
+      "classes": "Studiju klasa",
       "other": "drugoj stranici"
     }
+  },
+  "noGameHelp": {
+    "title": "Igra nije pronađena",
+    "needs": "Loner-Strike radi s tvojom kopijom Counter-Strikea 1.6 ili Condition Zero, a na ovom računalu nije pronađena nijedna.",
+    "store": "Nabavi je na Steamu: <cs>Counter-Strike 1.6</cs> ili <cz>Condition Zero</cz>. Kad se instalira, klikni „Traži ponovno“.",
+    "mac": "Na Macu je to verzija za Windows, u CrossOveru (<how>kako</how>).",
+    "lookAgain": "Traži ponovno",
+    "looking": "Traženje…",
+    "choose": "Odaberi folder igre",
+    "choosing": "Odabir…",
+    "pickerFailed": "Otvaranje odabira foldera nije uspjelo.",
+    "unreachable": "Aplikacija nije dostupna.",
+    "found": "Pronađeno. Ponovno traženje…",
+    "hint": "Instalirano na neobičnom mjestu, npr. u drugoj Steam biblioteci ili na drugom disku? Odaberi folder Half-Life: onaj u kojem je cstrike ili czero.",
+    "onComputer": "Postavi igru na računalu na kojem radi Loner-Strike.",
+    "getIt": "Nabavi igru",
+    "stillNone": "I dalje nije pronađen ni Counter-Strike 1.6 ni Condition Zero. Ako je u drugoj Steam biblioteci ili na drugom disku, odaberi njegov folder Half-Life."
+  },
+  "sexPick": {
+    "label": "Muškarac ili žena",
+    "auto": "Automatski",
+    "man": "Muškarac",
+    "woman": "Žena",
+    "helpBots": "Automatski se ravna po imenu i klizaču „Muškarci i žene“ na stranici Botovi. Glas, chat i AI razgovor prate to.",
+    "helpFriend": "Automatski se ravna po imenu i klizaču „Muškarci i žene“ ili, u načinu Career, po omjeru u Career igri. Glas, chat i AI razgovor prate to.",
+    "helpCareer": "Automatski se ravna po omjeru muškaraca i žena u Career igri. Glas, chat, AI razgovor i tekstovi (on ili ona) prate to."
+  },
+  "modeGroups": {
+    "classic": "Klasični",
+    "dm": "Deathmatch",
+    "weapon": "Samo jedno oružje",
+    "zombies": "Zombiji",
+    "survival": "Preživljavanje",
+    "movement": "Kretanje",
+    "party": "Zabava",
+    "rpg": "RPG",
+    "more": "Još načina",
+    "moveTo": "Premjesti u",
+    "moveLabel": "Premjesti način {{mode}} u…",
+    "putBack": "Vrati gdje je bio",
+    "onlyHere": "Samo na ovom računalu",
+    "movedTo": "Način {{mode}} na ovom je računalu u grupi {{group}}.",
+    "putBackDone": "Način {{mode}} vraćen je u svoju grupu.",
+    "yours": "Tvoje",
+    "community": "Zajednica",
+    "added": "Dodano"
   }
 }

@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Traži, npr. „spawn“ ili „door“",
   "follow": "Prati",
   "following": "Praćenje",
+  "you": "Ti ({{name}})",
   "go": "Idi na {{classname}}",
   "gravityZones": "Zone gravitacije",
   "greenAreasShelteredRed": "Zelena područja su zaklonjena, crvena otvorena. Odaberi područje za to koliko je otvoreno u 16 smjerova (žuto čučeći, plavo stojeći).",
+  "greenAreasShelteredRed_cvd": "Zaklonjena područja: {{Good}}, otvorena: {{bad}}. Odaberi područje da vidiš koliko je otvoreno u 16 smjerova (žuto čučeći, plavo stojeći).",
   "group": "Grupa",
   "heatMap": "Toplinska mapa",
   "height": "Visina",
@@ -53,7 +55,7 @@
   "now": "Upravo sada",
   "keepCameraPlayerOrbit": "Drži kameru na ovom igraču (prikaz Orbita)",
   "killed": "{{killer}} ubija {{victim}}",
-  "knowledgeBuiltDifferentNav": "Znanje je izgrađeno za drugi nav. Ponovno odigraj mapu s botovima da se ponovno izgradi.",
+  "knowledgeBuiltDifferentNav": "Znanje je izgrađeno za drugi nav. Izračunava se iznova svaki put kad se mapa vrti s botovima.",
   "layers": "Slojevi",
   "leads": "Vodi do",
   "locksAll": "Brave (sve od)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Čitanje onoga što su botovi naučili…",
   "recentNotes": "Nedavne bilješke",
   "redMarksKillsPink": "Crvene oznake su killovi, ružičaste padovi. Razmaknica pušta i pauzira.",
+  "redMarksKillsPink_cvd": "Križići ({{Kill}}) su killovi; križići ({{fall}}) s linijom od mjesta gdje je igrač stajao su padovi. Razmaknica pokreće i pauzira.",
   "replay": "Replay",
   "rotatingButtons": "Rotirajući gumbi",
   "rotatingDoors": "Rotirajuća vrata",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Skliska područja",
   "solidWallsEntities": "Čvrsti zidovi (entiteti)",
   "spawnPointsTOrange": "Točke spawna (T narančasto, CT plavo), svjetla, predmeti, zvukovi i ostale oznake.",
+  "spawnPointsTOrange_cvd": "Spawn točke (T {{t}}, CT {{ct}}), svjetla, predmeti, zvukovi i druge oznake.",
   "spawnsItems": "Spawnovi i predmeti",
   "speed": "Brzina",
   "spinningParts": "Rotirajući dijelovi",
@@ -179,6 +183,7 @@
   "corners": "Kutovi",
   "pickAreaAnglesBots": "Odaberi područje za kutove koje botovi iz njega drže; svjetlije = važnije.",
   "mapWalkableAreasBots": "Mapa prohodnih područja kojima se botovi kreću. Područja do kojih ne vodi nijedno drugo (otoci) prikazana su crveno; jednosmjerne veze narančasto.",
+  "mapWalkableAreasBots_cvd": "Mapa prohodnih područja po kojima se botovi kreću. Područja do kojih ne vodi nijedno drugo područje (otoci), boja: {{bad}}; jednosmjerne veze, boja: {{trap}}.",
   "yellowLineHeadingYellow": "Žuta linija je kamo ide; žuti stup je zvuk koji je čuo.",
   "world": "world (geometrija mape)",
   "cutOffRest_one": ", {{count}} odsječeno od ostatka",
@@ -214,5 +219,7 @@
     "east": "Istok",
     "south": "Jug",
     "west": "Zapad"
-  }
+  },
+  "playAll": "Pusti sve",
+  "knowledgeHow": "Botovi znanje o mapi (linije pogleda, zaklone, kutove) izračunavaju iz nava svaki put kad se mapa vrti s botovima: u tvojoj igri, na serveru ili u Simulatoru mapa. Traje nekoliko minuta i sprema se usput."
 }

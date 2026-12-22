@@ -1,0 +1,143 @@
+{
+  "title": "Botovi prijatelji",
+  "row": {
+    "label": "Botovi prijatelji",
+    "change": "Promijeni",
+    "hide": "Sakrij",
+    "info": "Botovi koji ti se sviđaju ili tvoji vlastiti (pravi ljudi su pod „Igraj s prijateljima“). Označi tko dolazi u ovu igru.",
+    "none": "Još nema botova prijatelja. Dodaj jednog nakon igre ili ga napravi na stranici Ljudi.",
+    "count": "Dolaze: {{count}} (najviše {{max}})",
+    "countNote": "Botovi prijatelji računaju se u broj botova. Botova: {{bots}} (prijatelji: {{friends}}, ostali: {{rest}}).",
+    "countOver": "Broj botova u ovoj igri je samo {{bots}}: dolaze prvi prijatelji, njih {{bots}} (prvo oni s „Uvijek dovedi“).",
+    "max": "Odjednom može doći 8 prijatelja. Odznači jednog da dovedeš drugog.",
+    "invite": "Dovedi: {{name}}",
+    "always": "Uvijek dovedi",
+    "alwaysInfo": "Dolazi među prvima kad nema dovoljno mjesta za botove.",
+    "team": "Tim bota {{name}}",
+    "teams": {
+      "with": "S tobom",
+      "against": "Protiv tebe",
+      "random": "Nasumično"
+    },
+    "manage": "Upravljaj prijateljima",
+    "saving": "Spremanje…"
+  },
+  "kinds": {
+    "bot": "Iz igre",
+    "made": "Tvoja kreacija",
+    "real": "Po pravom igraču"
+  },
+  "last": {
+    "title": "Tko je bio u tvojoj zadnjoj igri",
+    "note": "{{map}}, {{when}}. Dodaj bota da ga zadržiš kao prijatelja.",
+    "kd": "ubojstva: {{kills}}, smrti: {{deaths}}",
+    "add": "Dodaj prijatelja",
+    "adding": "Dodavanje…",
+    "isFriend": "Prijatelj",
+    "full": "Popis je pun (32). Ukloni nekog prijatelja da dodaš drugog.",
+    "added": "{{name}} je sad na popisu prijatelja.",
+    "likes": {
+      "high": "Voli te",
+      "mid": "Neutralno",
+      "low": "Nije fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} te briše s prijatelja nakon previše teamkillova.",
+    "insult": "{{name}} te briše s prijatelja nakon previše uvreda.",
+    "dismiss": "U redu"
+  },
+  "people": {
+    "tab": "Botovi prijatelji",
+    "loading": "Čitanje tvojih botova prijatelja…",
+    "title": "Tvoji botovi prijatelji",
+    "note": "Prijatelja: {{count}} od {{max}}. Prijatelji igraju na svojoj razini: nimalo bolje od bilo koga drugog s istim brojkama.",
+    "empty": "Još nema botova prijatelja. Dodaj botove nakon igre na stranici Igraj, upiši /friend <ime> u igri ili napravi jednog ovdje.",
+    "remove": "Ukloni",
+    "removing": "Uklanjanje…",
+    "removeAsk": "Ukloniti {{name}} iz botova prijatelja? Briše se i vaša zajednička povijest. Bot se i dalje može pojaviti kao stalni igrač.",
+    "removed": "{{name}} više nije na popisu prijatelja.",
+    "export": "Izvezi",
+    "import": "Uvezi prijatelja",
+    "importing": "Uvoz…",
+    "imported": "{{name}} je sad na popisu prijatelja.",
+    "history": "Zajedničke igre: {{games}}, zadnja {{when}}",
+    "historyNone": "Još nema zajedničkih igara",
+    "make": "Napravi prijatelja",
+    "full": "Popis je pun (32 prijatelja).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "obožava pričati",
+      "sometimes": "ponekad",
+      "rarely": "rijetko",
+      "never": "nikad (tipka)"
+    },
+    "micAuto": "Automatski ({{habit}})",
+    "micAutoPlain": "Automatski",
+    "micInfo": "Koliko ovaj prijatelj u tvojim igrama priča na voice chatu umjesto da tipka. „Mikrofon ili chat“ na stranici Botovi određuje ukupnu razinu; prijatelj koji obožava mikrofon priča puno više od toga, a sramežljivi uglavnom tipka. Automatski ide po osobi: pričljivost, dob i koliko se voli pokazivati."
+  },
+  "make": {
+    "title": "Napravi prijatelja",
+    "note": "Kartica igrača kao u načinu Career: bodovi ({{budget}}) se raspoređuju na aim, reflekse, živce, timski rad i granate. Agresivnost je besplatna.",
+    "name": "Ime",
+    "kind": "Vrsta",
+    "kindMade": "Izmišljena osoba",
+    "kindReal": "Po pravom igraču",
+    "realRule": "Po pravom igraču: chat ostaje samo na osobnosti i nikad ništa ne tvrdi o stvarnoj osobi. Kad ga dijeliš, za to odgovaraš ti.",
+    "arch": "Vrsta osobe",
+    "archNone": "Prema imenu (nasumično)",
+    "traits": "Osobine",
+    "traitAny": "Bilo koja",
+    "pos": "Pozicija",
+    "gun": "Oružje",
+    "left": "Preostalo bodova: {{count}}",
+    "over": "Bodova preko budžeta: {{count}}",
+    "add": "Dodaj prijatelja",
+    "adding": "Spremanje…",
+    "cancel": "Odustani",
+    "added": "{{name}} je sad na popisu prijatelja."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Refleksi",
+    "nerve": "Živci",
+    "teamwork": "Timski rad",
+    "utility": "Granate",
+    "aggression": "Agresivnost"
+  },
+  "career": {
+    "recruitTitle": "Botovi prijatelji na probama",
+    "recruitNote": "I tvoji prijatelji mogu doći na probe. Poznaješ ih, pa im se brojke vide.",
+    "recruit": "Dovedi na probe",
+    "recruiting": "Spremanje…",
+    "recruited": "{{name}} je na probama.",
+    "there": "U ovoj Career igri",
+    "mark": "Prijatelj",
+    "none": "Još nema botova prijatelja. Napravi ih na stranici Ljudi.",
+    "ringerTitle": "Zamjena",
+    "ringerNote": "Bot prijatelj uskače samo za sljedeću večer, a onda ide kući.",
+    "ringerShort": "Nemaš dovoljno igrača za petorku: zamjena popunjava rupu.",
+    "friend": "Prijatelj",
+    "sitout": "Ne igra",
+    "pickFriend": "Odaberi prijatelja",
+    "pickSitout": "Odaberi tko ne igra",
+    "bring": "Dovedi zamjenu",
+    "bringing": "Spremanje…",
+    "brought": "{{name}} igra sljedeću večer kao zamjena.",
+    "playing": "{{name}} je tvoja zamjena za sljedeću večer.",
+    "satOut": "{{name}} ovaj put ne igra.",
+    "sendHome": "Pošalji kući",
+    "sending": "Spremanje…",
+    "notNow": "Zamjena je za sljedeći scrim ili meč, prije nego što počne."
+  },
+  "errors": {
+    "unreachable": "Aplikacija nije dostupna."
+  }
+}

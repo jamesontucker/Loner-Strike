@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} čeka tvoj odgovor. Odgovor nije stigao prije sljedeće večeri, pa je klan to shvatio kao:",
+  "noAnswerAll": "Nitko nije odgovorio prije sljedeće večeri, pa je klan to shvatio kao:",
+  "ui": {
+    "why": "Što se događa",
+    "does": "Što to mijenja",
+    "nothing": "Samo riječi: ništa se ne mijenja",
+    "defaultNote": "Ako ne odgovoriš prije početka sljedeće večeri, za tebe se bira odgovor {{n}}.",
+    "mustAnswer": "Odgovori na ovo prije početka sljedeće večeri.",
+    "showEffects": "Prikaži što radi svaki odgovor",
+    "hideEffects": "Sakrij što radi svaki odgovor",
+    "waiting": "Čeka tvoj odgovor",
+    "cantAfford": "U kasi klana je ${{fund}}: nije dovoljno za ovo."
+  },
+  "fx": {
+    "feelUp": "{{who}}: više te cijeni",
+    "feelUpBig": "{{who}}: puno više te cijeni",
+    "feelDown": "{{who}}: manje te cijeni",
+    "feelDownBig": "{{who}}: puno manje te cijeni",
+    "moraleUp": "{{who}}: moral raste",
+    "moraleDown": "{{who}}: moral pada",
+    "otherUp": "{{who}}: više te cijeni",
+    "otherDown": "{{who}}: manje te cijeni",
+    "teamUp": "Moral cijelog klana raste",
+    "teamDown": "Moral cijelog klana pada",
+    "fundOut": "${{n}} iz kase klana",
+    "fundIn": "${{n}} u kasu klana",
+    "start": "{{who}}: igra sljedeći meč (na klupu ide igrač iz petorke u najgoroj formi)",
+    "sitOut": "{{who}}: preskače sljedeći meč (igra rezerva)",
+    "sitOutNoBench": "Nitko nije na klupi, pa {{who}} ipak igra sljedeći meč",
+    "heatUp": "Rivalstvo se zahuktava",
+    "heatDown": "Rivalstvo se smiruje",
+    "repUp": "Ugled tvog klana raste",
+    "repDown": "Ugled tvog klana pada",
+    "remembersGood": "{{who}}: to pamti (lijepa uspomena)",
+    "remembersBad": "{{who}}: to pamti (gorka uspomena)",
+    "someone": "Netko",
+    "morale": "Moral mijenja kako botovi igraju: nizak moral znači više tilta i šlampavih clutcheva, visok moral smirenije."
+  },
+  "ctx": {
+    "scrimStar": "Najbolji rezultat na scrimu protiv klana {{vs}}: {{asker}} (fragovi: {{k}}, smrti: {{d}}). Tvoja riječ nakon dobre večeri popravlja odnos prema tebi.",
+    "scrimWorst": "Najteži scrim u klanu: {{asker}} (fragovi: {{k}}, smrti: {{d}}), dok je klan nosila zvijezda večeri: {{star}}. Kako to primiš, oblikuje moral prije meča.",
+    "move": "{{asker}} ne može igrati u uobičajeno vrijeme na večer meča. Pomicanje meča zadržava petorku, ali ljuti one u klanu koji rano liježu; zamjena znači da igra klupa.",
+    "poach": "Klan {{vs}} pokušava vrbovati tvog igrača ({{asker}}). Kupnja dresova iz kase klana pokazuje da ti je stalo; puštanje boli.",
+    "afterWin": "Pobjeda protiv klana {{vs}}, {{us}}-{{them}}. {{asker}} je dobre volje: ovo je slobodan trenutak za jačanje duha klana.",
+    "afterLoss": "Poraz {{us}}-{{them}}, a {{asker}} za njega proziva: {{blamed}} (prve smrti u rundi: {{od}}). Koga god podržiš, više te cijeni; onaj drugi manje.",
+    "rivalTaunt": "Igrač iz klana s kojim je upravo odigran meč piše u #find-a-scrim. Pristojan odgovor drži stvar mirnom; trash talk zahuktava rivalstvo.",
+    "rivalSalty": "Igrač iz upravo pobijeđenog klana traži izgovore u #find-a-scrim. Fer odgovor drži stvar mirnom; trljanje nosa zahuktava rivalstvo.",
+    "bench": "{{asker}} sjedi na klupi i želi igrati od početka. Obećanje znači da na sljedećem meču ulazi umjesto igrača iz petorke u najgoroj formi.",
+    "late": "{{asker}} ima moral na dnu i kasni. Čekanje čuva dobro raspoloženje; zamjena znači preskakanje sljedećeg meča.",
+    "cheat": "Nakon velike večeri netko tvrdi da {{asker}} vara. Podrška gradi povjerenje; sumnja ga ruši.",
+    "dues": "Stigao je račun za game server. Može ga platiti kasa, članovi klana mogu ubaciti lovu ili možeš odugovlačiti (ljudi pamte tko je odugovlačio).",
+    "kid": "{{asker}} ima dijete koje je gledalo meč. Mala stvar, ali puno znači.",
+    "music": "{{asker}} ima warmup CD za Vent. Glupo, ali to je način da se klan napali.",
+    "strat": "{{asker}} misli da ima tajni spot. Ako saslušaš, osjeća se uvaženo.",
+    "tired": "{{asker}} je u lošoj formi i treba odmor. Slanje na odmor pokazuje da vjeruješ klanu; tjeranje zadržava petorku, ali ništa drugo ne košta.",
+    "pcBroke": "{{asker}} nema PC: crknuo je noć prije meča. Plaćeni popravak znači punu snagu; laptop slabiju večer; ili igra klupa.",
+    "lifeAway": "{{asker}} ima nešto u stvarnom životu. Dati vremena čuva dobro raspoloženje; tjeranje da ostane košta moral.",
+    "claimDemo": "Klan {{vs}} tvrdi da {{name}} vara, a admini lige žele pregledati demo. Slanje obično čisti ime i pomaže tvom ugledu; ignoriranje pušta glasinu da raste.",
+    "sponsorOffer": "Lokalni dućan želi svoj logo na tvom klanu. Plaća malo svaki tjedan.",
+    "poachOffer": "Drugi klan želi potpisati: {{asker}}. Zadržati, pustiti ili prodati mijenja tvoj sastav i kasu.",
+    "pickupFind": "{{asker}} preporučuje nekoga iz mixa: {{name}} ima dobru igru. Poziv na probu pokazuje prave brojke prije nego što ikoga potpišeš."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} možda propusti meč protiv klana {{nextVs}}, a na klupi nemaš nikoga. U to doba mjesto je popunjavala zamjena iz #findringer; ovdje bot prijatelj može uskočiti na jednu večer („Tim > Dovedi zamjenu“).",
+      "say": {
+        "0": "rodici je svadba u nedjelju. ja sam dj",
+        "1": "mozda budem doma do pol 10",
+        "2": "ako ne, na #findringer idla ih jedno 40"
+      },
+      "choices": {
+        "0": {
+          "label": "budi doma do 9. treba nam petorka",
+          "reply": "ok. za prvi ples pustam cs temu"
+        },
+        "1": {
+          "label": "idi. naci cu zamjenu",
+          "reply": "legenda. dovedi nekog tko cekira kuteve",
+          "hint": "Prije meča dovedi bot prijatelja kao zamjenu na stranici Tim. Bez nje {{name}} ipak igra."
+        },
+        "2": {
+          "label": "dj-aj s venta. cut cemo",
+          "reply": "onda u prvoj rundi pustam macarenu"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "Klan {{vs}} izgubio je {{us}}-{{them}} i podnio žalbu adminima lige {{league}}. Žalba na koju se odgovori demo snimkama obično umre; javna svađa ne pomaže ničijem imenu.",
+      "say": {
+        "0": "[{{league}}] Klan {{vs}} podnio je žalbu na vaš meč ({{us}}-{{them}}). Navedeni razlog: „neprijavljeni igrač, rateovi“.",
+        "1": "[{{league}}] Molimo odgovorite u roku od 48 sati uz demo snimke i snimke zaslona. Ne raspravljajte o ovome na javnim kanalima."
+      },
+      "choices": {
+        "0": {
+          "label": "posalji demoe i screenshotove",
+          "reply": "[{{league}}] Zaprimljeno. Žalba je zatvorena, rezultat ostaje. gg"
+        },
+        "1": {
+          "label": "objavi njihovu zalbu na forumu i smij joj se",
+          "reply": "[{{league}}] Javno objavljivanje žalbi protivno je pravilima. Izdana je opomena."
+        },
+        "2": {
+          "label": "ignoriraj",
+          "reply": "[{{league}}] Odgovor nije zaprimljen. Rezultat ostaje, ali admini su to zabilježili."
+        }
+      }
+    },
+    "flashBug": {
+      "context": "Klan {{vs}} tvrdi da {{name}} baca flash bugove (flash kroz mjesto gdje zasljepljuje, a ne vidi se). Lige su to zabranile; na WCG-u je to koštalo tri runde. Stati uz svog igrača je lojalno; provjeriti je fer.",
+      "say": {
+        "0": "{{vs}} otvorili temu. \"FLASHBUG ABUSE\" capsom",
+        "1": "kazu da ga namjerno bacam kroz zid",
+        "2": "bacim ga u zid. prode kroz zid. to je kriv zid"
+      },
+      "choices": {
+        "0": {
+          "label": "mi ne radimo bugove. kraj teme",
+          "reply": "postam gif di izgledam nevino"
+        },
+        "1": {
+          "label": "posalji demo. ako je bug spot, prestajemo ga koristit",
+          "reply": "dobro. ali ako nije bug hocu isprike capsom"
+        },
+        "2": {
+          "label": "prestani ga bacat tamo. ne isplati se predaja",
+          "reply": "ok. a bio je bas dobar spot"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Liga {{league}} uskoro zaključava sastave: nakon toga nitko ne može ući ni izaći do kraja sezone (pravilo iz tog doba protiv pojačavanja za doigravanje). Ovo je zadnji trenutak da na Probama potpišeš ili otpustiš nekoga.",
+      "say": {
+        "0": "zakljucavanje sastava za {{lock}} tj.",
+        "1": "nakon toga koga imamo, imamo",
+        "2": "jel trebamo pokupit nekog s #findclan dok ne zatvore?"
+      },
+      "choices": {
+        "0": {
+          "label": "sve stima. ova petorka zavrsava sto je pocela",
+          "reply": "* Topic je promijenjen: „sastav ZAKLJUCAN (u dusi). idemo“"
+        },
+        "1": {
+          "label": "veceras gledam na probama",
+          "reply": "ovaj put dovedi nekog s mikrofonom",
+          "hint": "Na Probama potpisuješ ili otpuštaš igrače; zatvaraju se kad se zaključaju sastavi."
+        },
+        "2": {
+          "label": "svacije mjesto je otvoreno do zakljucavanja",
+          "reply": "...super. bas opustena atmosfera sad"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "Klan {{vs}} kaže da vam je game server štekao. U to doba loš server koštao je poštovanja i partnera za scrim. Bolji server košta novac iz kase.",
+      "say": {
+        "0": "<{{vs}}> gg ali server vam je krumpir. 140 pinga a sjedim preko puta",
+        "1": "<{{vs}}> iduci put nas server ili ne igramo"
+      },
+      "choices": {
+        "0": {
+          "label": "prelazimo na boljeg hostera (${{cost}})",
+          "reply": "<{{vs}}> respect. 30 pinga. ok mozete ostat"
+        },
+        "1": {
+          "label": "fer. iduci put vas server",
+          "reply": "<{{vs}}> dogovoreno. pass isti ko uvijek (password)"
+        },
+        "2": {
+          "label": "lag je skill issue",
+          "reply": "<{{vs}}> lol ok. uzivajte scrimat sami sa sobom"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Liga {{league}} objavila je novi ligaški config s pravilima za rateove i zabranjenim skriptama. Config igrača {{name}} krši neka od njih. Lige su timovima zbog nedopuštenih postavki davale opomene ili dosuđivale poraz predajom.",
+      "say": {
+        "0": "liga objavila novi cfg. cl_updaterate 101 i nema vise ex_interp fora",
+        "1": "i moj jumpthrow bind je sad ilegalan izgleda",
+        "2": "taj bind imam od 1.3. to je obitelj"
+      },
+      "choices": {
+        "0": {
+          "label": "brisi bind. necemo izgubit zbog configa",
+          "reply": "zbogom stari prijatelju. * {{name}} izlazi (Bind obrisan)"
+        },
+        "1": {
+          "label": "ionako nitko ne provjerava configove",
+          "reply": "to i ja kazem. svom ogledalu"
+        },
+        "2": {
+          "label": "napisat cu cist cfg za svih nas pet",
+          "reply": "cfg_od_sefa.cfg. stavljam ga u okvir"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} igra iz igraonice, a ona zatvara u ponoć. Kasni meč mogao bi biti prekinut. Kasa klana mogla bi platiti noćni termin.",
+      "say": {
+        "0": "samo da znate. igraonica zatvara u 12",
+        "1": "gazda rekao ako idemo u produzetke da sam cupa kabel",
+        "2": "i bi. jednom je to napravio cijelom quake klanu"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa placa nocni termin (${{cost}})",
+          "reply": "gazda kaze hvala i molim vas idite do 3"
+        },
+        "1": {
+          "label": "onda ne idemo u produzetke",
+          "reply": "znaci bez pritiska. nimalo"
+        },
+        "2": {
+          "label": "dovedi gazdu na vent, napravit cemo od njega fana",
+          "reply": "kaze da doma ima dial-up. kaze da je to fora. nije"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Bliži se LAN, a klan je pri vrhu. U to doba timovi su sami plaćali put na LAN: skupljali lovu, prodavali stvari, molili roditelje. Kasa klana može pokriti kotizaciju ili svatko plaća za sebe.",
+      "say": {
+        "0": "za dva vikenda je lan. kotizacija $60 za tim",
+        "1": "mama kaze da ce nas vozit ako prestanemo govorit 'pwned' pred njom",
+        "2": "tko placa"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa placa kotizaciju (${{cost}})",
+          "reply": "* Topic je promijenjen: „LAN. IDEMO. ponesite produzni kabel“"
+        },
+        "1": {
+          "label": "svi ubacuju lovu, ko u stara vremena",
+          "reply": "prodajem svoju kolekciju podloga za mis. sve tri"
+        },
+        "2": {
+          "label": "ne ovaj put. igramo online",
+          "reply": "ok. reci cu mami da moze nastavit to govorit"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve prebacuje sve s WON-a na Steam. Stari CD ključevi, spori serveri i prijave koje padnu baš na večer meča: svi iz 2003-2004 to pamte. {{name}} ne može ući.",
+      "say": {
+        "0": "steam kaze da mi je cd key u upotrebi",
+        "1": "je u upotrebi. kod mene. vec cetiri godine",
+        "2": "ako me ovo smece izlogira u nedjelju bacam monitor kroz prozor"
+      },
+      "choices": {
+        "0": {
+          "label": "ulogiraj se veceras i ne odlogiravaj se do 2005",
+          "reply": "ovaj pc vise nikad ne gasim. sad je ziv"
+        },
+        "1": {
+          "label": "svi patimo. vent party, skupa cemo popravit",
+          "reply": "cetvorica citaju error kodove na glas. najbolja vecer ovaj mjesec"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Counter-Strike: Source je upravo izašao. Pola scene kaže da je 1.6 mrtav, druga polovica da se Source igra kao sapun. {{name}} ga želi probati.",
+      "say": {
+        "0": "izasao cs source",
+        "1": "bacve se PREVRCU",
+        "2": "prelazimo il sto"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 zauvijek. mi igramo pravu igru",
+          "reply": "ok dido. * {{name}} mijenja nadimak u {{name}}|1.6"
+        },
+        "1": {
+          "label": "taj igraj iz zezancije, 1.6 ozbiljno",
+          "reply": "dogovoreno. javim za bacve"
+        },
+        "2": {
+          "label": "tko prijede, leti van",
+          "reply": "wow. ok. bila je JEDNA bacva"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} večeras ima teamkill. Teamkillovi kvare odnose u klanu; o tome kako to riješiš ovisi hoće li postati svađa.",
+      "say": {
+        "0": "sori za tk",
+        "1": "{{withName}} ulazi u moj sprej. doslovno U NJEGA"
+      },
+      "choices": {
+        "0": {
+          "label": "dogodi se. castis sve pice na ventu",
+          "reply": "* {{name}} svima šalje virtualni sok"
+        },
+        "1": {
+          "label": "pazi na sprej. to nas je kostalo runde",
+          "reply": "ok. ok. znam"
+        },
+        "2": {
+          "label": "{{withName}}, prestani ulazit ljudima u metke",
+          "reply": "HVALA ti"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Povratak s pet rundi zaostatka i pobjeda protiv klana {{vs}}, {{us}}-{{them}}. Takve večeri ostaju: klan će pamtiti što kažeš.",
+      "say": {
+        "0": "STO",
+        "1": "bili smo mrtvi. doslovno mrtvi",
+        "2": "{{us}}-{{them}}. tablicu stavljam u okvir"
+      },
+      "choices": {
+        "0": {
+          "label": "ovaj klan nikad ne odustaje. nikad",
+          "reply": "* Topic je promijenjen: „MI NE ODUSTAJEMO“"
+        },
+        "1": {
+          "label": "super. a sad iduci put da ne gubimo 5 rundi",
+          "reply": "fer. ali isto STO"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Porazi zaredom: {{streak}}. U krizi moral pada, a botovi s niskim moralom više tiltaju. Sad je važna riječ kapetana.",
+      "say": {
+        "0": "{{streak}} zaredom",
+        "1": "provjerih. jos smo klan. sluzbeno",
+        "2": "sto mijenjamo"
+      },
+      "choices": {
+        "0": {
+          "label": "nista. blizu smo. isti plan, bolji aim",
+          "reply": "ok. vjerujem planu. opet"
+        },
+        "1": {
+          "label": "novi planovi. ovaj tjedan prolazim taktike",
+          "reply": "konacno. moj prijedlog je bio 'pobijedit'"
+        },
+        "2": {
+          "label": "svacije mjesto je u pitanju",
+          "reply": "* {{name}} postavlja mode +m. nitko ne priča minutu"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Tvoj klan je prvi u ligi {{league}}. Sad svi gledaju: i skromnost i slavlje imaju svoje pristaše u klanu.",
+      "say": {
+        "0": "PRVI smo",
+        "1": "40 puta refresham tablicu. jos prvi"
+      },
+      "choices": {
+        "0": {
+          "label": "objavi na stranici. neka vide",
+          "reply": "vijest gore. u naslovu 'KLEKNITE'. previse?"
+        },
+        "1": {
+          "label": "prvi u {{week}}. tjednu ne znaci nista. radimo dalje",
+          "reply": "ok tata"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} više nije u tvom klanu, ljutnja je ostala, a sad igra za klan {{newClan}}. Zna vaše planove. Odgovor zahuktava rivalstvo; ignoriranje ga smiruje.",
+      "say": {
+        "0": "<{{name}}> cujem da jos vrtite isti split na B",
+        "1": "<{{name}}> vidimo se uskoro. donosim biljeske"
+      },
+      "choices": {
+        "0": {
+          "label": "cim te nije bilo, sve je promijenjeno",
+          "reply": "<{{name}}> lol. ma da"
+        },
+        "1": {
+          "label": "nista ne reci",
+          "reply": "* {{name}} izlazi (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "Večerašnji nositelj klana {{vs}}: {{name}} (fragovi: {{k}}). Sad ti piše. Lijepa riječ drži scenu prijateljskom; bockanje pokreće rivalstvo.",
+      "say": {
+        "0": "gg. klan vam je bolji od ranka",
+        "1": "ali awper ti mi duguje deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. veceras ludilo od tebe",
+          "reply": "thx. vidimo se mozda u doigravanju"
+        },
+        "1": {
+          "label": "uzivaj. nece se ponovit",
+          "reply": "screenshotano. vidimo se u 2. kolu"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "Pobjedu protiv klana {{vs}} nosi {{name}} (fragovi: {{k}}), ali zasluge daje klanu. Tvoj odgovor određuje ton: javna riječ podiže sve, osobna gradi povjerenje.",
+      "say": {
+        "0": "skor {{k}} al iskreno sve je to vasa zasluga",
+        "1": "svaki flash savrsen",
+        "2": "ok mozda je deagle runda bila samo moja"
+      },
+      "choices": {
+        "0": {
+          "label": "to je pobjeda klana. veceras su svi jeli",
+          "reply": "* Topic je promijenjen: „SVI SU JELI“"
+        },
+        "1": {
+          "label": "ma ne, veceras si broj 1 na serveru",
+          "reply": "stani. ne, nastavi"
+        },
+        "2": {
+          "label": "deagle runda je bila 100% sreca",
+          "reply": "bila je 80% sreca. 20% zapesce"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "U porazu {{name}} ima {{k}}-{{d}} i u privatnoj poruci se razapinje. Nizak moral tjera bota na tilt i gušenje u clutchevima; tvoj odgovor to pomiče.",
+      "say": {
+        "0": "{{k}} i {{d}}",
+        "1": "cijelu vecer free kill",
+        "2": "mozes reci. necu plakat. puno"
+      },
+      "choices": {
+        "0": {
+          "label": "jedna losa vecer. i dalje te podrzavam",
+          "reply": "ok. ok. hvala. idem spavat"
+        },
+        "1": {
+          "label": "pogledaj svoj demo i reci mi sto vidis",
+          "reply": "...vidim nekog tko ulazi u awp. puno puta"
+        },
+        "2": {
+          "label": "da, gadno. prespavaj",
+          "reply": "hvala. bas toplo. ko frizider"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "Dobivene clutch runde večeras: {{clutch}}. {{name}} želi da svi znaju. Nadimak od kapetana ostaje mjesecima; šala drži noge na zemlji.",
+      "say": {
+        "0": "jeste svi vidjeli to il moram poslat demo",
+        "1": "jer poslat cu demo"
+      },
+      "choices": {
+        "0": {
+          "label": "slava kralju clutcha",
+          "reply": "* {{name}} mijenja nadimak u {{name}}|kralj"
+        },
+        "1": {
+          "label": "posalji demo. hocu ga opet gledat",
+          "reply": "uploadam. 4 sata na modemu. isplati se"
+        },
+        "2": {
+          "label": "svi su gledali na drugu stranu",
+          "reply": "gledali su U MENE. u tome je stvar"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} večeras dobiva prve duele: {{ok}}. Prvi kill runde često je cijela runda. Pohvala čuva samopouzdanje; molba da uspori pomaže timu da tradea, ali entry igrači mrze kad ih se koči.",
+      "say": {
+        "0": "opening killovi: {{ok}}",
+        "1": "ja sam vrata. svi ostali su hodnik"
+      },
+      "choices": {
+        "0": {
+          "label": "nitko ne otvara ko ti. samo nastavi razvaljivat vrata",
+          "reply": "u nedjelju ih skidam sa sarki",
+          "reply_off": "iduce sezone ih skidam sa sarki"
+        },
+        "1": {
+          "label": "super. sad pricekaj sekundu da te mozemo tradeat",
+          "reply": "sekundu. JEDNU. dobro"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} je večeras prva žrtva runde {{od}}x i to primjećuje. Prva smrt ostavlja tim 4 na 5. Nekim igračima treba samopouzdanje, nekima drugi posao.",
+      "say": {
+        "0": "{{od}}x prva zrtva runde",
+        "1": "brojim. na papiru. kemijskom",
+        "2": "jesam li ja problem"
+      },
+      "choices": {
+        "0": {
+          "label": "netko mora ici prvi. ti imas petlje",
+          "reply": "petlje. da. imam ih. zabiljezeno"
+        },
+        "1": {
+          "label": "neko vrijeme pusti drugog da prvi peeka",
+          "reply": "ok. srebro. zivot srebrne medalje"
+        },
+        "2": {
+          "label": "pa, malo da",
+          "reply": "cool cool cool. odlogiravam se"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} je u naletu: zadnje večeri išle su odlično. Forma mijenja koliko dobro bot večeras aima. Hraniti igrača u naletu diže ga; spuštanje na zemlju drži klan u ravnoteži.",
+      "say": {
+        "0": "zadnje vrijeme ne mogu promasit",
+        "1": "jucer pucam u zid i netko iza umre"
+      },
+      "choices": {
+        "0": {
+          "label": "jasi na tome. u nedjelju nas nosis",
+          "label_off": "jasi na tome. iduce sezone nas nosis",
+          "reply": "nosim. putnici nek donesu grickalice"
+        },
+        "1": {
+          "label": "super, sad nek i mi ostali izgledamo dobro",
+          "reply": "dobro. flashevi za plebs"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} je bez ritma i gubi samopouzdanje. Večer na klupi može nekoga resetirati (sljedeći meč igra klupa), ali izbacivanje iz petorke peče. Forma mijenja koliko dobro bot aima.",
+      "say": {
+        "0": "mislim da vise ne znam aimat",
+        "1": "udem na aim_map i izgubim od mape",
+        "2": "stavi me na klupu ak hoces. kuzim"
+      },
+      "choices": {
+        "0": {
+          "label": "uzmi jednu vecer pauze. resetiraj se i vrati u formi",
+          "reply": "ok. gledam iz speca i pisem biljeske. ljute biljeske"
+        },
+        "1": {
+          "label": "igras od pocetka. trebam te tamo",
+          "reply": "...ok. ok! opet palim aim_map"
+        },
+        "2": {
+          "label": "ajmo veceras skupa na aim_map",
+          "reply": "moze. tko izgubi pise gg u all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} sjedi na klupi i cijelu večer gleda svaku rundu. Rezerva koja se osjeća korisno ostaje zadovoljna; ona koja se osjeća zaboravljeno postaje nemirna (grijanje klupe s vremenom ruši moral).",
+      "say": {
+        "0": "svaka runda iz speca, sve pogledano",
+        "1": "njihov awper uvijek repeeka isti spot",
+        "2": "sve zapisano. ima popis"
+      },
+      "choices": {
+        "0": {
+          "label": "sad si nas demo skaut. sluzbena titula",
+          "reply": "* {{name}} mijenja nadimak u {{name}}|skaut"
+        },
+        "1": {
+          "label": "samo tako. dolazi i tvoj red",
+          "reply": "i to zapisujem. na popis"
+        },
+        "2": {
+          "label": "cool. nego",
+          "reply": "...nego"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} želi priliku na AWP-u, a to je oružje igrača {{withName}}. Uloge su osobna stvar: podrška jednoj strani drugu ostavlja zapostavljenom.",
+      "say": {
+        "0": "mogu jednom probat awp",
+        "1": "{{withName}} ga cuva ko kucnog ljubimca",
+        "2": "jednom na pubu s njim 3 killa. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "uzmi ga na iducem scrimu",
+          "reply": "DA. kupujem poklopac za scope"
+        },
+        "1": {
+          "label": "awp drzi {{withName}}. ti si nas entry",
+          "reply": "dobro. entry. vrata. hodnik. ja"
+        },
+        "2": {
+          "label": "rijesite to na awp_map. pobjednik ga zadrzava",
+          "reply": "{{withName}} kaze moze. idemo"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} u svakoj CT rundi solo drži bombsite: strpljiv, samotan posao koji rijetko završi u highlightima. Malo pažnje anchoru puno znači.",
+      "say": {
+        "0": "tri sezone drzim b solo",
+        "1": "kutije sad imaju imena",
+        "2": "lijeva je gerald"
+      },
+      "choices": {
+        "0": {
+          "label": "nitko u ligi ne anchora ko ti. zato ti",
+          "reply": "i gerald kaze hvala"
+        },
+        "1": {
+          "label": "hoces neko vrijeme probat drugi spot?",
+          "reply": "...da. ali tko ce pazit na geralda",
+          "hint": "Pozicije se postavljaju na stranici Tim; ovo je samo razgovor, potez je tvoj ondje."
+        },
+        "2": {
+          "label": "ponesi knjigu",
+          "reply": "nosim. o drzanju b-a"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurka: šulja se iza neprijatelja dok tim napada drugdje. Večeras kaže da je tim pomro prije nego što je lurk sjeo. Čiji je timing kasnio odlučuje tko će to shvatiti osobno.",
+      "say": {
+        "0": "iza sve petorice sam",
+        "1": "a onda ste svi pomrli",
+        "2": "solo u njihovom spawnu ko turist"
+      },
+      "choices": {
+        "0": {
+          "label": "fer. prerano ulazimo",
+          "reply": "hvala. turist odjavljen"
+        },
+        "1": {
+          "label": "lurkaj blize. lurk koji nitko ne tradea je donacija",
+          "reply": "donacija. wow. ok. blize"
+        },
+        "2": {
+          "label": "ti zoves 'go' kad si iza njih",
+          "reply": "ja smijem callat? najbolji dan"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} igra support: flashevi i smokeovi koji dobivaju runde, a ne vide se na tablici. Hvala ne košta ništa, a puno znači.",
+      "say": {
+        "0": "tko je veceras bacio svaki flash",
+        "1": "aha. ja",
+        "2": "uglavnom nitko nije rekao hvala. samo da se zna"
+      },
+      "choices": {
+        "0": {
+          "label": "ekipa, svi hvala za flasheve. {{name}}, ovo je za tebe",
+          "reply": "* cijeli kanal kaže hvala. {{name}} glumi ravnodušnost"
+        },
+        "1": {
+          "label": "flashevi su posao",
+          "reply": "a hvala je placa. neisplacena"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} i {{withName}} žele isti spot na mapi i to prelazi u svađu. Podrška jednoj strani znači da se druga osjeća zapostavljeno; podjela čuva mir, ali nikoga potpuno ne zadovoljava.",
+      "say": {
+        "0": "{{withName}} mi opet krade spot",
+        "1": "to je moje. od 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "spot je od {{name}}. {{withName}}, trazi drugi",
+          "reply": "hvala. pravda je zadovoljena"
+        },
+        "1": {
+          "label": "{{withName}} ga bolje igra",
+          "reply": "* {{name}} je away: netko drugi bolje igra spot"
+        },
+        "2": {
+          "label": "svakom pola. gotovo",
+          "reply": "dobro. ali moja polovica je bolja"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} želi igrati u paru s igračem {{withName}}. Parovi koji si vjeruju bolje tradeaju; pristanak to pretvara u plan koji botovi pamte u igri.",
+      "say": {
+        "0": "ja i {{withName}} hocemo duo na b",
+        "1": "ko pas s dvije glave smo. obje glave aimaju"
+      },
+      "choices": {
+        "0": {
+          "label": "moze. pas s dvije glave na b",
+          "reply": "VAU"
+        },
+        "1": {
+          "label": "ne. plan vas razdvaja",
+          "reply": "pas je tuzan. jedna glava place"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Nakon poraza {{withName}} na Ventu proziva igrača {{name}} da je noob, a {{name}} se žali u privatnoj poruci. Svađe među suigračima kvare cijelu večer ako nitko ne uskoči.",
+      "say": {
+        "0": "{{withName}} me na ventu zove noobom",
+        "1": "pred svima",
+        "2": "igram od bete 5"
+      },
+      "choices": {
+        "0": {
+          "label": "sredit cu ja to. {{withName}} ce prestat",
+          "reply": "hvala. beta 5. zapamti"
+        },
+        "1": {
+          "label": "to je vent. nakon poraza svi svasta kazu",
+          "reply": "ok. zapisano. noobovom rukom ocito"
+        },
+        "2": {
+          "label": "oboje se ispricajte i idemo dalje",
+          "reply": "...dobro. {{withName}} se ispricava. ono kao. s lol na kraju"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "{{name}} ima crknut mikrofon na slušalicama, pa do novih može samo tipkati u timski chat. Kasa klana mogla bi platiti nove.",
+      "say": {
+        "0": "crko mi mic",
+        "1": "moje misli od sad samo u team chatu",
+        "2": "a sporo tipkam kad me ubiju"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa ti kupuje slusalice (${{cost}})",
+          "reply": "imaju lampicu. sad sam pro"
+        },
+        "1": {
+          "label": "tipkaj brzo. prezivjet ces",
+          "reply": "k"
+        },
+        "2": {
+          "label": "posudi moje stare. smrde na smoki",
+          "reply": "smrde. bas smrde. hvala"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "{{name}} ima novi optički miš: stari s kuglicom napokon je crknuo. Na novu opremu treba se navikavati nekoliko večeri, a svatko u klanu ima mišljenje.",
+      "say": {
+        "0": "crko mi mis s kuglicom",
+        "1": "uzeh opticki. ima crveno svjetlo ispod",
+        "2": "osjecam se ko da citam"
+      },
+      "choices": {
+        "0": {
+          "label": "dobrodoslica u buducnost",
+          "reply": "buducnost je jako glatka"
+        },
+        "1": {
+          "label": "testiraj ga na pubu prije nedjelje",
+          "label_off": "testiraj ga na pubu prije iduce sezone",
+          "reply": "cijeli tjedan testiram na pubovima. pubovi, cuvajte se"
+        },
+        "2": {
+          "label": "kuglica gang nikad ne umire",
+          "reply": "* pola kanala tipka 'ocisti kuglicu'"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} želi zamijeniti CRT tankim LCD-om. U to doba igrači su se godinama svađali oko LCD laga; {{withName}} je čvrsto na strani CRT-a.",
+      "say": {
+        "0": "razmisljam o lcd-u",
+        "1": "8ms odziv. ravan. stane na stol",
+        "2": "{{withName}} tipka nesto ljutito"
+      },
+      "choices": {
+        "0": {
+          "label": "uzmi ga. crt-ovi su grijalice",
+          "reply": "narucujem. stol ti zahvaljuje"
+        },
+        "1": {
+          "label": "crt dok ne postanes pro. 100hz ili nista",
+          "reply": "ok dido. zadrzavam svoju grijalicu"
+        },
+        "2": {
+          "label": "kupi, testirat cemo na scrimu i presudit",
+          "reply": "znanstveni klan. obozavam"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} sljedeći tjedan ima ispite, a roditelji žele ugašeno računalo. Ako pustiš učenje, sljedeći meč igra klupa; tjeranje čuva postavu, ali košta dobru volju.",
+      "say": {
+        "0": "iduci tjedan ispiti",
+        "1": "mama kaze ak igram u nedjelju uzima kabel od struje",
+        "2": "sad zna i gdje se ukljucuje"
+      },
+      "choices": {
+        "0": {
+          "label": "uci. klupa ce to odradit",
+          "reply": "hvala. javi rezultat. porukom. tiho"
+        },
+        "1": {
+          "label": "jedan mec. reci joj da je za skolu",
+          "reply": "nece povjerovat. poznaje me"
+        },
+        "2": {
+          "label": "igraj, pa onda uci sa mnom na ventu",
+          "reply": "znas algebru? ...ne znas algebru"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} sad na poslu radi noćne smjene, pa je večernji trening težak. Razumijevanje čuva dobro raspoloženje; traženje većeg truda stvara napetost.",
+      "say": {
+        "0": "na poslu me stavili na nocne",
+        "1": "nedjelje jos mogu",
+        "2": "na treningu u srijedu slazem kutije"
+      },
+      "choices": {
+        "0": {
+          "label": "nedjelja je bitna. sve cemo ti prepricat",
+          "reply": "cijenim. slazem kutije sa smjeskom"
+        },
+        "1": {
+          "label": "probaj ipak doc na trening",
+          "reply": "probat cu. nista ne obecajem. kutije ne staju"
+        },
+        "2": {
+          "label": "gledaj demoe na pauzi",
+          "reply": "na poslovnom pc-u. sto bi moglo poc po zlu"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} ima pravi posao. Većina igrača tog doba imala je posao ili školu: klan je bio hobi koji su sami plaćali. Kako primiš vijest govori puno.",
+      "say": {
+        "0": "imam posao!",
+        "1": "pravi posao. stol. iskaznica s mojom facom",
+        "2": "faca na iskaznici ko nakon izgubljene pistol runde"
+      },
+      "choices": {
+        "0": {
+          "label": "cestitam. veceras pice na ventu",
+          "reply": "* {{name}} otvara virtualnu bocu"
+        },
+        "1": {
+          "label": "dok god je nedjelja slobodna",
+          "reply": "nedjelja je slobodna. nedjelja je sveta"
+        },
+        "2": {
+          "label": "super, sad si nas sponzor",
+          "reply": "imam $9 na sat. tebi ide $2"
+        }
+      }
+    },
+    "birthday": {
+      "context": "{{name}} ima rođendan. Mala gesta puno znači u klanu koji se sreće samo online.",
+      "say": {
+        "0": "elem, rodendan mi je",
+        "1": "nije da je itko pitao. samo stavljam u topic"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa ti kupuje igru (${{cost}}). sretan rodendan",
+          "reply": "ljudi. ovo je najbolji klan. ne placem"
+        },
+        "1": {
+          "label": "sretan rodendan! svi spamajte",
+          "reply": "* kanal se puni porukama SRETAN RODENDAN"
+        },
+        "2": {
+          "label": "sretan. trening u 8",
+          "reply": "wow. ta toplina. ta ljubav"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Produžeci su se otegli, a {{name}} za par sati ima školu. Mlađi igrači tog doba uvijek su bili jedan kasni meč daleko od zabrane računala.",
+      "say": {
+        "0": "1 je ujutro",
+        "1": "u 8 imam test",
+        "2": "al isplatilo se. uglavnom"
+      },
+      "choices": {
+        "0": {
+          "label": "idi spavat. zasluzeno",
+          "reply": "spavam u stolici. laku noc"
+        },
+        "1": {
+          "label": "prvo jedan pregled dema. salim se. idi",
+          "reply": "na sekundu mi je stalo srce"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} se seli i za sljedeći meč neće imati internet. Može igrati klupa ili se može pokušati igrati odnekud drugdje (nije zabavno, a tjeranje se pamti).",
+      "say": {
+        "0": "selim se ovaj vikend",
+        "1": "tip za internet dolazi 'izmedu ponedjeljka i petka'",
+        "2": "znaci mozda petak. mozda 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "preskoci ovaj. sretno s kutijama",
+          "reply": "hvala. slusat cu vent na mobitelu. nekako"
+        },
+        "1": {
+          "label": "nadi igraonicu i igraj odande",
+          "reply": "igraonica. s misem u kutiji. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "{{name}} ima problem kod kuće: boljoj polovici dosta je CS-a svake večeri. Klasična drama tog doba: klan ili veza. Što god kažeš, ostat će zapamćeno.",
+      "say": {
+        "0": "moja bolja polovica kaze: ili cs ili ja",
+        "1": "pitam 'mogu odgovorit nakon meca'",
+        "2": "to je bio krivi odgovor"
+      },
+      "choices": {
+        "0": {
+          "label": "idi to popravi. klan ce bit tu",
+          "reply": "imas pravo. vracam se za sat. ili godinu"
+        },
+        "1": {
+          "label": "dovedi bolju polovicu na vent, bit cemo fini",
+          "reply": "pita 'sto je vent'. ide super"
+        },
+        "2": {
+          "label": "klan je iznad svega",
+          "reply": "...pravit cu se da to nije receno"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}} ima najviše godina u klanu i pita se je li ovo zadnja sezona. Starijim igračima refleksi slabe, a stvarni život jače vuče. Obećanje da ćete zajedno juriti nešto može održati volju.",
+      "say": {
+        "0": "razmisljam",
+        "1": "refleksi mi nisu ko u 1.3",
+        "2": "mozda mi je ovo zadnja sezona"
+      },
+      "choices": {
+        "0": {
+          "label": "onda prvo nesto osvojimo",
+          "reply": "ok. jos jedan pohod. za stare"
+        },
+        "1": {
+          "label": "ti citas igru bolje od svih nas",
+          "reply": "istina. samo citam polako"
+        },
+        "2": {
+          "label": "tvoja odluka. postivat cemo je",
+          "reply": "cijenim. razmislit cu"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}} ima najmanje godina u klanu, iza sebe ima odličnu večer (fragovi: {{k}}) i lovi kompliment. Mladi igrači najbrže rastu kad osjećaju podršku.",
+      "say": {
+        "0": "skor {{k}}",
+        "1": "jel sad igram dobro. reci iskreno. ne, reci lijepo"
+      },
+      "choices": {
+        "0": {
+          "label": "bas napredujes",
+          "reply": "SCREENSHOTANO. ide na zid"
+        },
+        "1": {
+          "label": "ponovi to tri veceri zaredom pa cemo pricat",
+          "reply": "izazov prihvacen. tri. brojim"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Klan nakon večeras želi nadimak za: {{name}}. Nadimci u klanu ostaju; dobar je značka, zločest je ožiljak.",
+      "say": {
+        "0": "treba nam nadimak za {{name}}",
+        "1": "nesto bolje od 'nikad ne umire'"
+      },
+      "choices": {
+        "0": {
+          "label": "zid. nista ne prolazi",
+          "reply": "* {{name}} mijenja nadimak u {{name}}|zid"
+        },
+        "1": {
+          "label": "'sretko'",
+          "reply": "cijeli kanal se slaze. {{name}} ne"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} ima najbolju večer i naglas govori da su igrača {{withName}} nosili drugi. Istina ili ne, to peče, a klan gleda kako ćeš izaći na kraj s egom.",
+      "say": {
+        "0": "odlican timski trud",
+        "1": "neki vise od drugih {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "brojke ne lazu",
+          "reply": "hvala. brojke su progovorile"
+        },
+        "1": {
+          "label": "pobjedujemo kao petorka. pusti to",
+          "reply": "ok ok. bila je fora. uglavnom"
+        },
+        "2": {
+          "label": "{{withName}} uzima prvu smrt da ti mozes farmat",
+          "reply": "...to je zapravo fer. respect"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} gotovo nikad ne priča, a sad ima ideju za akciju. Ako saslušaš, osjeća se dijelom klana; ako odmahneš, opet utihne.",
+      "say": {
+        "0": "hej",
+        "1": "sori. imam ideju",
+        "2": "sto ako fakeamo a i zapravo idemo a"
+      },
+      "choices": {
+        "0": {
+          "label": "dupli fake. obozavam. probamo u nedjelju",
+          "label_off": "dupli fake. obozavam. probamo iduce sezone",
+          "reply": "stvarno? ok. ok! nacrtat cu u paintu"
+        },
+        "1": {
+          "label": "mozda kasnije",
+          "reply": "ok. sori"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} izaziva igrača {{withName}} na 1v1 na aim_map. Prijateljski dvoboji ispuštaju paru; biranje strane čini to osobnim.",
+      "say": {
+        "0": "{{withName}}. aim_map. odmah",
+        "1": "tko izgubi tjedan dana nosi nick 'luzer'"
+      },
+      "choices": {
+        "0": {
+          "label": "ja hostam. svi u spec",
+          "reply": "* 6 ljudi ulazi na server gledati dvoje kako promašuju"
+        },
+        "1": {
+          "label": "{{withName}} ovo dobiva lagano",
+          "reply": "e sad je RAT"
+        },
+        "2": {
+          "label": "sacuvaj to za nedjelju",
+          "label_off": "sacuvaj to za iducu sezonu",
+          "reply": "buuu. dobro. onda nedjelja",
+          "reply_off": "buuu. dobro. onda iduca sezona"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} tri sata gleda demo poraza na mapi {{map}} i želi promijeniti kako je klan igra. Pristanak to pretvara u plan koji botovi pamte u igri.",
+      "say": {
+        "0": "pogledano nas demo. tri sata",
+        "1": "svaku rundu kad idemo mid gubimo",
+        "2": "svaku. jednu."
+      },
+      "choices": {
+        "0": {
+          "label": "onda nema vise mida. novi plan",
+          "reply": "* Topic je promijenjen: „MID JE LAVA“"
+        },
+        "1": {
+          "label": "gubimo na aimu, ne na midu",
+          "reply": "tri sata. tri. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} calla planove i kaže da večeras nitko nije slušao callove. Caller koji se osjeća ignorirano prestaje se truditi. Tko calla mijenjaš na stranici Tim („Tvoja uloga“).",
+      "say": {
+        "0": "callam b. troje vas ode na a",
+        "1": "callam save. dvoje kupi awp",
+        "2": "zasto ja uopce pricam"
+      },
+      "choices": {
+        "0": {
+          "label": "svi slusaju sto {{name}} calla. bez rasprave",
+          "reply": "hvala. b znaci b"
+        },
+        "1": {
+          "label": "mozda su callovi bili problem",
+          "reply": "...ok. onda ti callaj"
+        },
+        "2": {
+          "label": "ajmo popricat o callovima prije iduceg meca",
+          "reply": "sastanak. srijeda. ponesite kemijsku"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} ima soundboard i cijelu ga večer vrti na Ventu. Klan je podijeljen: jedni se smiju, drugi bi najradije dali kick s kanala.",
+      "say": {
+        "0": "jel vam se svidio soundboard",
+        "1": "imam jos 40 zvukova",
+        "2": "jedan je koza"
+      },
+      "choices": {
+        "0": {
+          "label": "koza ostaje. ostalo leti",
+          "reply": "koza ti zahvaljuje"
+        },
+        "1": {
+          "label": "bez soundboarda za vrijeme meca. nikad",
+          "reply": "koza place"
+        },
+        "2": {
+          "label": "samo nakon meca. zasluzeno",
+          "reply": "dogovoreno. koza na zadnji zvizduk"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "{{name}} ima nizak moral i pita ima li u klanu uopće mjesta za sebe. Nizak moral tjera bota na tilt; ako ostane nizak, igrači počnu htjeti van.",
+      "say": {
+        "0": "iskreno pitanje",
+        "1": "hoces li ti uopce mene u ovom klanu",
+        "2": "mozes reci ne. imam rezervni klan. od brata"
+      },
+      "choices": {
+        "0": {
+          "label": "naravno. dio si ovoga",
+          "reply": "ok. ok dobro. otkazujem plan s bratom"
+        },
+        "1": {
+          "label": "dolazi, igraj na sve i osjetit ces",
+          "reply": "to nije da. ali ok"
+        },
+        "2": {
+          "label": "ako hoces van, reci",
+          "reply": "...wow. ok. zabiljezeno"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} je odlične volje i kaže da je ovo najbolji klan dosad. Dobro raspoloženje se širi: sretan klan mirnije igra clutcheve.",
+      "say": {
+        "0": "ozbiljno sad",
+        "1": "najbolji klan ikad. a ovo mi je deseti"
+      },
+      "choices": {
+        "0": {
+          "label": "deseti?? dobro da je ovdje kraj potrage",
+          "reply": "deset je magican broj"
+        },
+        "1": {
+          "label": "ti si velik dio razloga",
+          "reply": "stani. ok jos jednom"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} se ne osjeća saslušano: ti sve odlučuješ, a pravo glasa nikad ne dolazi. Kako igrač gleda na tebe utječe na moral i na to hoće li ostati.",
+      "say": {
+        "0": "nikad me ne pitas sto mislim",
+        "1": "o planovima, postavama, bilo cemu",
+        "2": "imam misljenja. neka su dobra"
+      },
+      "choices": {
+        "0": {
+          "label": "fer. od sad imas pravo glasa",
+          "reply": "ok. prva misao: rush b"
+        },
+        "1": {
+          "label": "netko mora odlucivat",
+          "reply": "da. samo uvijek ti"
+        },
+        "2": {
+          "label": "reci mi jedno sad",
+          "reply": "smokeovi. nikad ne koristimo smokeove. to je to"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Obje večerašnje pistol runde su vaše, s igračem {{name}} na čelu. Pistol runda odlučuje o novcu za sljedećih nekoliko rundi, pa vrijedi primijetiti tko ih dobiva.",
+      "say": {
+        "0": "obje pistolke",
+        "1": "glock i usp gang"
+      },
+      "choices": {
+        "0": {
+          "label": "pistol runde su od sad tvoje",
+          "reply": "printam vizitke"
+        },
+        "1": {
+          "label": "pistolke dobivaju poluvremena. svi odlicni",
+          "reply": "* svi se prave da imaju kill"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} večeras ima puno headshotova i misli da je postavljanje nišana napokon sjelo. Pohvala hrani samopouzdanje; zezancija drži sve zabavnim.",
+      "say": {
+        "0": "nisan u visini glave. cijelu vecer",
+        "1": "ne micem ga. zaboravih kako. sad je zapeo tamo"
+      },
+      "choices": {
+        "0": {
+          "label": "nauci i nas ostale",
+          "reply": "lekcija jedan: budi ja"
+        },
+        "1": {
+          "label": "zapeo nisan. nek tako i ostane",
+          "reply": "vise nikad ne diram mis"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} misli da klan ulazi u mečeve hladan i želi zagrijavanje prije svake večeri meča. Pristanak to pretvara u plan koji botovi pamte.",
+      "say": {
+        "0": "svaki tjedan gubimo prvih pet rundi",
+        "1": "dm server, 20 minuta prije svakog meca",
+        "2": "bez isprika. ponesite aim"
+      },
+      "choices": {
+        "0": {
+          "label": "zagrijavanje je obavezno. od nedjelje",
+          "label_off": "zagrijavanje je obavezno. od iduce sezone",
+          "reply": "* Topic je promijenjen: „DM u 20:40. BUDITE TU“"
+        },
+        "1": {
+          "label": "zagrijavamo se u prvom poluvremenu",
+          "reply": "da. to i je problem"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} želi ovaj tjedan preskočiti trening. Nema volje. Slobodna večer može pomoći moralu, ali klan primjećuje tko dolazi.",
+      "say": {
+        "0": "preskacem srijedu",
+        "1": "jednostavno nemam volje ovaj tjedan"
+      },
+      "choices": {
+        "0": {
+          "label": "uzmi. vrati se s novom energijom",
+          "reply": "hvala. u nedjelju sam tu, obecajem",
+          "reply_off": "hvala. iduce sezone sam tu, obecajem"
+        },
+        "1": {
+          "label": "dodi svejedno. pomaze vise nego sto mislis",
+          "reply": "dobro. dolazim. mrzovoljno"
+        },
+        "2": {
+          "label": "preskoci i netko drugi igra od pocetka",
+          "reply": "wow. ok. bit cu tu"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} svaku večer melje aim mape i to se vidi. Trud zaslužuje da ga se primijeti, inače tiho prestane.",
+      "say": {
+        "0": "aim_map svaku vecer ovaj tjedan",
+        "1": "dva sata na vecer",
+        "2": "zapesce mi sad ima osobnost"
+      },
+      "choices": {
+        "0": {
+          "label": "vidi se. svaka cast",
+          "reply": "ok, sad se isplatilo"
+        },
+        "1": {
+          "label": "svi veceras na aim_map s {{name}}",
+          "reply": "* četvero ulazi na aim_map. troje izlazi nakon 5 minuta"
+        },
+        "2": {
+          "label": "odmori zapesce prije nedjelje",
+          "label_off": "odmori zapesce do iduce sezone",
+          "reply": "zapesce se slaze s tobom"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} sjedi na klupi i upozorava da je netko u petorci bez ritma. Mjesto od početka šalje na klupu igrača iz petorke u najgoroj formi za sljedeći meč.",
+      "say": {
+        "0": "nemojte me krivo shvatit",
+        "1": "ali netko u petorci je led",
+        "2": "a meni je vruce. jako vruce. tost sam"
+      },
+      "choices": {
+        "0": {
+          "label": "ulazis u iducem mecu",
+          "reply": "TOST JE UNUTRA"
+        },
+        "1": {
+          "label": "postava ostaje. budi u pripremi",
+          "reply": "u pripremi. uvijek. ko tost"
+        },
+        "2": {
+          "label": "dobij iduci scrim i mjesto je tvoje",
+          "reply": "dogovoreno. scrim mode on"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} ima sok po tipkovnici i tipka W zapinje. Strafeanje sa zaglavljenom tipkom nije zabavno; kasa klana mogla bi pokriti novu tipkovnicu.",
+      "say": {
+        "0": "sok mi se prolio po tipkovnici",
+        "1": "w sad zapinje",
+        "2": "hodam naprijed zauvijek. ko heroj. il bot"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa ti kupuje tipkovnicu (${{cost}})",
+          "reply": "nema soka u njoj. luksuz"
+        },
+        "1": {
+          "label": "skini tipku i ocisti je",
+          "reply": "tipka je sad negdje u tepihu"
+        },
+        "2": {
+          "label": "rush b. w je stvoren za to",
+          "reply": "jedan smjer. bez zaljenja"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} igra iznad razine klana i to zna. Veći klanovi primjećuju takve igrače; koliko se ovdje osjeća cijenjeno odlučuje hoće li slušati.",
+      "say": {
+        "0": "ljudi me stalno dodaju na msn",
+        "1": "klanovi iz divizije iznad",
+        "2": "jos bez odgovora. zasad"
+      },
+      "choices": {
+        "0": {
+          "label": "idemo gore zajedno. ostani",
+          "reply": "ok. jedna sezona. idemo gore"
+        },
+        "1": {
+          "label": "tvoja odluka. bilo bi mi zao da odes",
+          "reply": "to mi zapravo puno znaci"
+        },
+        "2": {
+          "label": "idi ako mislis da su bolji",
+          "reply": "...to nije bilo ocekivano"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} ima slabe živce i nakon poraza tilta: rage quit s pub igre, a netko je objavio zapisnik chata. Tilt je stvaran i za botove i vidi se u clutchevima.",
+      "say": {
+        "0": "netko objavio moj pub chat na forumu",
+        "1": "nista lose tamo nema",
+        "2": "ima 47 losih stvari. capsom"
+      },
+      "choices": {
+        "0": {
+          "label": "nakon poraza duboko udahni. prosetaj",
+          "reply": "setam. oko stolice. pocetak je"
+        },
+        "1": {
+          "label": "47? slabo. rekord je 60",
+          "reply": "iduci put rekord je moj"
+        },
+        "2": {
+          "label": "predstavljas klan. pocisti to",
+          "reply": "ok. ispricavam se capsom"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} u ozbiljnoj rundi pokušava bunny hop i jump shot i gine dok se razmeće. Stil je zabava; kapetan odlučuje koliko si ga klan može priuštiti.",
+      "say": {
+        "0": "ok taj jumpshot JE TREBAO pogodit",
+        "1": "hitbox mi duguje ispriku"
+      },
+      "choices": {
+        "0": {
+          "label": "ponovi. jednom ce pogodit",
+          "reply": "tako se to radi. hitbox me se boji"
+        },
+        "1": {
+          "label": "jumpshotovi na pubu, ne na mecu",
+          "reply": "dosadno. dobro. prizemljeno"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Condition Zero je upravo izašao. Ima svoje botove i novi izgled, ali ligaška igra ostaje na 1.6. {{name}} pita je li klanu stalo.",
+      "say": {
+        "0": "izasao condition zero",
+        "1": "botovi imaju IMENA. jedan me zove kamperom",
+        "2": "igramo to il smo 1.6 kuca"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 kuca. cz je za botove",
+          "reply": "* Topic je promijenjen: „SAMO 1.6. cz igraci dobivaju bot_kick“"
+        },
+        "1": {
+          "label": "igraj ga vecerima bez meca, zasto ne",
+          "reply": "dogovoreno. bot Ringo dobiva pozdrav od tebe"
+        },
+        "2": {
+          "label": "deinstaliraj prije nego ti unisti aim",
+          "reply": "drugi je branch enginea, aim mi je ok. vjerojatno"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Novi patch za 1.6 promijenio je kako se pogoci registriraju, a {{name}} kaže da je AWP nekako čudan. Igrači su za sve krivili patcheve; samopouzdanje je pola aima, pa tvoj odgovor utječe na moral.",
+      "say": {
+        "0": "valve izbacio patch",
+        "1": "awp pogoci mi kasne frame. OSJECAM to",
+        "2": "pogodim ga u facu a on odseta do bombe"
+      },
+      "choices": {
+        "0": {
+          "label": "patch je. svima je awp pokvaren",
+          "reply": "hvala. konacno normalna osoba"
+        },
+        "1": {
+          "label": "sat aim_mapa. onda mi reci da je patch",
+          "reply": "dobro. ali ako je patch hocu to napismeno"
+        },
+        "2": {
+          "label": "objavi na forumu s demom, popravit ce",
+          "reply": "objavljeno. vec 3 odgovora. dva kazu 'nauci aimat'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} na forumu nalazi post o „tajnim“ rate postavkama koje povećavaju hitboxove. Svaki klan nakon poraza imao je jedan takav. Bezazleno je, ali podržavanje ili ismijavanje mijenja odnos prema tebi.",
+      "say": {
+        "0": "ok slusajte. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "I ex_interp 0.01. hitboxovi su doslovno veci",
+        "2": "zato smo izgubili. imali su bolje rateove"
+      },
+      "choices": {
+        "0": {
+          "label": "svi to postavite. sto moze skodit",
+          "reply": "* Topic je promijenjen: „rate 25000 ili rate GTFO“"
+        },
+        "1": {
+          "label": "ne, nego zato sto 9 puta uletimo u awp",
+          "reply": "...i to je teorija"
+        },
+        "2": {
+          "label": "prvo testiraj na scrimu. onda cu vjerovat",
+          "reply": "znanost. postujem"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Liga je tražila demo iz prvog lica od svakog igrača, za slučaj žalbe. Večeras ga nitko nije snimio, a pobjeda protiv klana {{vs}} bila je dovoljno tijesna da bi se mogli žaliti.",
+      "say": {
+        "0": "jel itko snimio demo",
+        "1": "itko",
+        "2": "aha. mi smo klan povjerenja"
+      },
+      "choices": {
+        "0": {
+          "label": "svi bindaju record na tipku. od sad",
+          "reply": "bind f10 \"record match\". gotovo. za promjenu"
+        },
+        "1": {
+          "label": "nece se zalit. opusti se",
+          "reply": "slavne zadnje rijeci, zapisane za povijest"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Liga {{league}} želi HLTV relej na tvom sljedećem meču protiv klana {{nextVs}}, da ljudi mogu gledati (s odgodom, da nitko ne može ghostati). Gledatelji grade ime klana, ali vide i svaku grešku.",
+      "say": {
+        "0": "[{{league}}] Vaš meč protiv klana {{nextVs}} odabran je za HLTV relej.",
+        "1": "[{{league}}] Oba tima moraju pristati. Odgoda iznosi 90 sekundi. Odgovorite ovdje."
+      },
+      "choices": {
+        "0": {
+          "label": "mi smo za. neka gledaju",
+          "reply": "[{{league}}] Potvrđeno. 64 slota. Ghostanje s releja je zabranjeno."
+        },
+        "1": {
+          "label": "ne hvala, radije igramo na miru",
+          "reply": "[{{league}}] Zabilježeno. Relej se dodjeljuje drugom meču."
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Najam glasovnog servera klana ističe. Većina klanova unajmljivala je Ventrilo; TeamSpeak se mogao besplatno vrtjeti na nečijem PC-u, ako taj PC ostane upaljen. Glasovna komunikacija odlučuje runde, pa to nije sitnica.",
+      "say": {
+        "0": "istekao najam venta. $10",
+        "1": "ili ja vrtim teamspeak na svom pc-u besplatno",
+        "2": "na mom pc-u je i mamin email. birajte pametno"
+      },
+      "choices": {
+        "0": {
+          "label": "produzi vent (${{cost}}). bez iznenadenja na vecer meca",
+          "reply": "produzeno. isti pass. jos uvijek je 'password'"
+        },
+        "1": {
+          "label": "teamspeak na tvom pc-u. stedimo lovu",
+          "reply": "ok. nitko ne restarta moj pc. nitko. MAMA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} ima novu mIRC skriptu za kanal klana. Kanali su živjeli od takvih skripti: auto-pozdravi, kick botovi, najave scrimova. To je ono zbog čega se klan osjeća kao klan.",
+      "say": {
+        "0": "nova skripta, moje djelo",
+        "1": "!scrim objavi nas zahtjev za scrim u 4 kanala odjednom",
+        "2": "!rushb kicka svakog tko kaze rush b. mene je vec dvaput kickala"
+      },
+      "choices": {
+        "0": {
+          "label": "stavi je na bota. predivna je",
+          "reply": "* LonerBot postavlja mode +o LonerBot. počinje"
+        },
+        "1": {
+          "label": "ostavi je. makni rush b kick",
+          "reply": "rush b kick je cijela poanta ali ok"
+        },
+        "2": {
+          "label": "zadnji put nam je skripta donijela ban s mreze",
+          "reply": "to je bila druga skripta. gora skripta"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Klan koji ne poznaješ želi pcw (practice clan war: scrim) s čudnim uvjetima. Prihvaćanje nasumičnih scrimova gradi ime na sceni i drži klan oštrim; odbijanje ne košta ništa osim dobre volje.",
+      "say": {
+        "0": "pcw? 5on5 inferno, nas server, mr12",
+        "1": "imamo 2 nova, imaju 13 ali jako su dobri. bez cita obecajemo"
+      },
+      "choices": {
+        "0": {
+          "label": "moze. posalji ip",
+          "reply": "<xX_Pande_Xx> hvala!! pw je 'pande'. nemoj nikom rec"
+        },
+        "1": {
+          "label": "ne hvala, raspored je pun",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "samo ako trinaestogodisnjaci budu blagi s nama",
+          "reply": "<xX_Pande_Xx> kazu nista ne obecavaju"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Netko je primijetio da {{name}} idla u #findclan, kanalu gdje igrači traže novi tim. Možda nije ništa, a možda {{name}} razgledava ponude. Kako to spomeneš mijenja odnos prema tebi.",
+      "say": {
+        "0": "prije nego pitas. da, u #findclan sam",
+        "1": "u 30 kanala sam. u #pletenje sam",
+        "2": "ne odlazim. vjerojatno"
+      },
+      "choices": {
+        "0": {
+          "label": "ako nesto ne stima, prvo meni reci",
+          "reply": "...ok. sve stima. uglavnom. hvala"
+        },
+        "1": {
+          "label": "partaj #findclan ili ovaj ovdje",
+          "reply": "* {{name}} izlazi s #findclan (ok, smirite se)"
+        },
+        "2": {
+          "label": "lol kako god",
+          "reply": "cool. cool cool"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Netko iz klana {{rival}} zatrpao je guestbook stranice tvog klana. Ratovi u guestbookovima bili su sport scene. Uzvraćanje zahuktava rivalstvo; tiho čišćenje izgleda otmjenije.",
+      "say": {
+        "0": "nas guestbook ima 41 novi post",
+        "1": "svi od ekipe {{rival}}",
+        "2": "jedan je samo rijec 'noobi' s midijem u prilogu"
+      },
+      "choices": {
+        "0": {
+          "label": "idi upisi se u njihov. 42 puta",
+          "reply": "krecem. prilazem dulji midi"
+        },
+        "1": {
+          "label": "obrisi to i ukljuci captchu",
+          "reply": "obrisano. captcha je slika macke. sretno"
+        },
+        "2": {
+          "label": "ostavi. besplatan promet",
+          "reply": "brojac posjeta +41. prakticki smo slavni"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} ima novu verziju web stranice klana i želi bolji hosting da prestane padati. Stranica klana bila je vaše lice na sceni. Plaćanje ide iz kase.",
+      "say": {
+        "0": "nova stranica je gore",
+        "1": "ima splash stranicu, flash intro i sastav s nasim godinama",
+        "2": "samo besplatni host pada svaku vecer u 8. $20 za pravi hosting"
+      },
+      "choices": {
+        "0": {
+          "label": "plati host (${{cost}}). izgleda super",
+          "reply": "placeno. sad ima brojac posjeta. imamo 3. sve ja"
+        },
+        "1": {
+          "label": "makni flash intro i besplatni host je ok",
+          "reply": "intro je 40 sekundi umjetnosti al ok"
+        },
+        "2": {
+          "label": "nitko ne cita stranice klanova",
+          "reply": "bezobrazno. 3 osobe je citaju"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Portal s vijestima scene objavio je prognoze i tvom klanu dao gotovo nikakve šanse protiv klana {{nextVs}}. Kad vas otpišu, to klan može nabrijati ili mu ući u glavu.",
+      "say": {
+        "0": "fragwire objavio prognoze",
+        "1": "{{nextVs}} 80%, mi 20%",
+        "2": "komentar kaze 'tko'"
+      },
+      "choices": {
+        "0": {
+          "label": "isprintaj. zalijepi na monitor",
+          "reply": "isprintano. printer je plakao al gotovo"
+        },
+        "1": {
+          "label": "prognoze pisu likovi iz 3 kanala",
+          "reply": "istina. jedan je u nasem"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} je nakon večeras usred flame wara na forumu lige. Javne svađe privlače pažnju, a admini dijele opomene. Ime tvog klana stoji uz svaki post.",
+      "say": {
+        "0": "ok znaci ima tema",
+        "1": "mozda je od mene islo 'dodi do mene doma' liku iz druge zupanije",
+        "2": "sad je 6. stranica. ljudi postaju gifove s kokicama"
+      },
+      "choices": {
+        "0": {
+          "label": "imas pravo. dobij temu",
+          "reply": "9. stranice, stizemo"
+        },
+        "1": {
+          "label": "odlogiraj se. neka tablica prica",
+          "reply": "odlogiravam se. nakon jos jednog odgovora"
+        },
+        "2": {
+          "label": "editiraj post u 'gg' i odi kao legenda",
+          "reply": "editirano. ljudi su zbunjeni. upalilo je"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} montira frag movie klana za YouTube: usporeni snimci, rock pjesma, clutch od večeras. Frag movieji su klanove činili poznatima; za jedan trebaju svačiji demoi.",
+      "say": {
+        "0": "radim frag movie",
+        "1": "trebam svacije demoe i pjesmu koja nije linkin park",
+        "2": "dobro. linkin park je"
+      },
+      "choices": {
+        "0": {
+          "label": "svi veceras saljite demoe",
+          "reply": "slow motion ce bit ILEGALAN"
+        },
+        "1": {
+          "label": "napravi ga nakon sezone",
+          "reply": "ok al clutch ce dotad bit star"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Xfire profil igrača {{name}} kaže: 61 sat igre ovaj tjedan. Mljevenje pubova je način na koji su ljudi postajali bolji i na koji su izgarali. Moral mijenja kako botovi igraju.",
+      "say": {
+        "0": "xfire kaze 61 sat ovaj tjedan",
+        "1": "jel to puno",
+        "2": "ne sjecam se srijede"
+      },
+      "choices": {
+        "0": {
+          "label": "uzmi slobodan dan. izadi van. stvarno postoji",
+          "reply": "vani je grafika uzasna al ok"
+        },
+        "1": {
+          "label": "iduci tjedan 62. idemo gore",
+          "reply": "stolica ima udubinu. trajnu"
+        },
+        "2": {
+          "label": "sati se ne racunaju ako nije trening s nama",
+          "reply": "fer. 58 ih je bilo deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} saznaje da nije u MySpace Top 8 igrača {{withName}}. Glupost, ali upravo su tako počinjale prave svađe u klanovima. Čiju stranu uzmeš mijenja kako te oboje doživljavaju.",
+      "say": {
+        "0": "{{withName}} ima macku u top 8",
+        "1": "MACKU. mene nema. macka ni ne igra cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, popravi svoj top 8",
+          "reply": "pravda"
+        },
+        "1": {
+          "label": "macka je to zasluzila",
+          "reply": "nevjerojatno"
+        },
+        "2": {
+          "label": "napravi stranicu klana. svih pet u svacijem top 8",
+          "reply": "* Topic je promijenjen: „top 8 je SAMO ZA KLAN. macke dobivaju top 9“"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} želi organizirati LAN party kod kuće: svi za vikend dovuku svoj PC. Klanovi koji su igrali u jednoj sobi postajali su bliskiji; košta lovu za pizzu iz kase.",
+      "say": {
+        "0": "lan party kod mene u subotu",
+        "1": "ponesite svoj pc, monitor i produzni kabel",
+        "2": "imam jedan switch i dvanaest portova. bit ce ok"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa placa pizzu (${{cost}})",
+          "reply": "* Topic je promijenjen: „LAN U SUBOTU. NEMOJTE OPET ZABORAVIT KABEL ZA STRUJU“"
+        },
+        "1": {
+          "label": "ja sam za. svatko nosi svoju hranu",
+          "reply": "netko ce donijet samo mountain dew. znamo tko"
+        },
+        "2": {
+          "label": "ne mogu ovaj tjedan",
+          "reply": "ok. switch ce te falit"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Vlasnik obližnje igraonice vidio je vaš rezultat i želi da klan neko vrijeme nosi ime igraonice u tagu. U velikom dijelu svijeta igraonica je bila scena; ovakvi mali dogovori održavali su klanove na životu.",
+      "say": {
+        "0": "bok. ja sam Ivan, imam igraonicu na uglu",
+        "1": "stavite [cafe] u nickove na serveru, vasem klanu dam $20 kredita",
+        "2": "i caj gratis. caj je jako los ali gratis"
+      },
+      "choices": {
+        "0": {
+          "label": "dogovoreno. $20 i los caj",
+          "reply": "dobro. caj ceka. caj uvijek ceka"
+        },
+        "1": {
+          "label": "hvala, ali tag nam ostaje cist",
+          "reply": "ok. ponuda stoji. caj isto stoji"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Postoje online kvalifikacije za veliki zimski LAN. Kotizacija ide iz kase. U nizu ste pobjeda; prijava diže klan, a preskakanje čuva novac.",
+      "say": {
+        "0": "online kvalifikacije za zimski lan ovaj vikend",
+        "1": "kotizacija $25. pobjednik dobiva avionske karte",
+        "2": "trenutno smo u naletu. samo kazem"
+      },
+      "choices": {
+        "0": {
+          "label": "ulazimo (${{cost}})",
+          "reply": "* Topic je promijenjen: „KVALIFIKACIJE SUB 14H. u petak spavajte. SPAVAJTE“"
+        },
+        "1": {
+          "label": "ne ove godine. prvo liga",
+          "reply": "fer. iduce godine smo svima problem"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Krajem 2004. mečevi su s MR12 (24 runde) prešli na MR15 (30 rundi). Dulji mečevi idu na ruku stabilnijem klanu i sve iscrpljuju.",
+      "say": {
+        "0": "sad mr15. trideset rundi",
+        "1": "zapesce mi je podnijelo zalbu ligi",
+        "2": "trebat ce mi drugi energetski. barem"
+      },
+      "choices": {
+        "0": {
+          "label": "vise rundi, vise vremena za povratak",
+          "reply": "pozitivno. probat cu. zapesce nece"
+        },
+        "1": {
+          "label": "rasporedi snagu. bez herojstva prije 10. runde",
+          "reply": "bez herojstva prije 10. pisem si na ruku"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Liga je promijenila popis mapa: stara omiljena mapa ispada, nova ulazi. Igrači imaju svoje mape i gubitak jedne peče.",
+      "say": {
+        "0": "izbacili mill iz poola",
+        "1": "tuscan je unutra. tuscan je mill sa zalaskom sunca",
+        "2": "na millu je bio moj spot. predivan spot"
+      },
+      "choices": {
+        "0": {
+          "label": "nadi taj spot na tuscanu. tamo je",
+          "reply": "...STVARNO je tamo. malo narancast al tamo je"
+        },
+        "1": {
+          "label": "nova mapa, nitko jos nema planove. nasa prilika",
+          "reply": "istina. svi su jednako izgubljeni"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "U klanu {{vs}} igra netko za koga nitko nije čuo, i to nestvarno dobro. U nižim divizijama ljudi su sumnjali na smurfove (dobre igrače pod novim imenima). Prijava bez dokaza može vas prikazati kao loše gubitnike.",
+      "say": {
+        "0": "tko im je bio lurker",
+        "1": "racun napravljen u utorak. 31 kill",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "prijavi to adminima",
+          "reply": "* [liga] Prijava je zaprimljena. Molimo dostavite dokaze."
+        },
+        "1": {
+          "label": "ili je samo dobar. sredit cemo ga iduci put",
+          "reply": "dobro. ali zapisujem mu ime"
+        },
+        "2": {
+          "label": "reci to u #find-a-scrim",
+          "reply": "odgovaraju. ovo ce ic odlicno"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} ima tešku večer i misli da netko iz klana {{vs}} walla (vidi kroz zidove). U to doba javne optužbe donosile su suspenziju onome tko optužuje; pravi potez bio je tihi pregled dema.",
+      "say": {
+        "0": "njihov lik me prefirea kroz kutiju",
+        "1": "svaku rundu. istu kutiju",
+        "2": "wallovi. mora bit"
+      },
+      "choices": {
+        "0": {
+          "label": "posalji mi demo, ja cu ga prijavit",
+          "reply": "saljem. tick 4400, gledaj mu nisan"
+        },
+        "1": {
+          "label": "ili prestani peekat istu kutiju svaku rundu",
+          "reply": "...kutija je bila moj spot"
+        },
+        "2": {
+          "label": "teska vecer. spavaj. to je jedan mec",
+          "reply": "ok. i dalje mislim da walla. idem spavat"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Pravila lige tražila su screenshot rundu: oba tima nasred mape prije svakog poluvremena, s otvorenom tablicom, kao dokaz tko je igrao. Tvoj klan ih je nakon pobjede protiv klana {{vs}} zaboravio učitati.",
+      "say": {
+        "0": "[{{league}}] Nedostaju snimke zaslona za vaš meč protiv klana {{vs}}.",
+        "1": "[{{league}}] Učitajte ih u roku od 24 sata ili rezultat može biti poništen."
+      },
+      "choices": {
+        "0": {
+          "label": "ucitavam sad. sori",
+          "reply": "[{{league}}] Zaprimljeno. Rezultat je potvrđen."
+        },
+        "1": {
+          "label": "pobjeda je postena. screenshotovi nisu bitni",
+          "reply": "[{{league}}] Pravila su pravila. Vašem klanu izdana je opomena."
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} želi koristiti prilagođeni AWP skin u ligaškim mečevima. Većina liga dopuštala je samo standardne modele (jarki skin može sakriti model igrača). Zabrana je sigurna; progledavanje kroz prste riskira opomenu.",
+      "say": {
+        "0": "imam novi awp skin",
+        "1": "zlatni. s plamenovima",
+        "2": "daje +20% skilla. to je znanost"
+      },
+      "choices": {
+        "0": {
+          "label": "samo na pubu. za ligu default",
+          "reply": "ok. plamenovi ce me cekat"
+        },
+        "1": {
+          "label": "nitko ne provjerava skinove. samo naprijed",
+          "reply": "plamenovi ti zahvaljuju"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} ima spray s logom klana. Sprayem se potpisivao server. Sitnica zbog koje se klan osjeća kao klan.",
+      "say": {
+        "0": "napravih nam spray",
+        "1": "logo je ali nosi suncane naocale"
+      },
+      "choices": {
+        "0": {
+          "label": "svi ga koriste. sprayajte svaki site",
+          "reply": "* Topic je promijenjen: „sprayaj ili nisi u klanu“"
+        },
+        "1": {
+          "label": "lijepo. makni naocale",
+          "reply": "naocale su sad klan. sori"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Rana pravila liga zabranjivala su pauze: pauza je mogla koštati rundu. {{name}} pauzira kad zazvoni telefon i misli da je to koštalo meč. Fer ili ne, tvoj odgovor ostaje zapamćen.",
+      "say": {
+        "0": "u vezi te pauze",
+        "1": "mama zvala. na kucni. NE MOZES se ne javit na kucni",
+        "2": "admini kazu da nas je to kostalo runde"
+      },
+      "choices": {
+        "0": {
+          "label": "iskljuci telefon na vecer meca",
+          "reply": "iskljucujem. mislit ce da me nema vise"
+        },
+        "1": {
+          "label": "jedna runda nije izgubila taj mec. mi jesmo",
+          "reply": "...hvala. ipak cu ga iskljucit"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Roditelji igrača {{name}} otkazali su širokopojasni internet. Na dial-upu ping skače s 40 na 250 i nitko ništa ne pogađa. Kasa bi mogla platiti mjesec DSL-a.",
+      "say": {
+        "0": "losa vijest",
+        "1": "starci otkazali dsl. stigla svjedodzba",
+        "2": "na 56k sam. cujem internet"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa placa mjesec dsl-a (${{cost}})",
+          "reply": "legenda si. a i ucit cu. malo"
+        },
+        "1": {
+          "label": "popravi ocjene, vrati dsl",
+          "reply": "ok. algebra vs dust2. algebra dobiva ovu rundu"
+        },
+        "2": {
+          "label": "ping 250 je samo tezi level",
+          "reply": "pucam u ljude iz proslosti. prvi put u povijesti"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} je bez forme i krivi miša. Miš s kuglicom protiv novih optičkih bila je prava rasprava. Novi miš iz kase više diže moral nego aim.",
+      "say": {
+        "0": "mis je kriv",
+        "1": "u kuglici je kosa. ocistim, dode jos kose",
+        "2": "novi opticki ne preskacu. samo kazem"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa kupuje opticki (${{cost}})",
+          "reply": "nema vise kose. nova era"
+        },
+        "1": {
+          "label": "nije mis",
+          "reply": "malo je i mis"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} želi zamijeniti veliki CRT tankim LCD-om. Igrači su se kleli u CRT-ove na 100 Hz; rani LCD-i su razmazivali sliku. Uglavnom je to rasprava, ali ljudima je stalo.",
+      "say": {
+        "0": "razmisljam o lcd-u",
+        "1": "ravan je. na stolu bi bilo MJESTA",
+        "2": "moj crt je tezi od mene"
+      },
+      "choices": {
+        "0": {
+          "label": "crt na 100hz dok ne crkne",
+          "reply": "dobro. nadzivjet ce sve nas"
+        },
+        "1": {
+          "label": "uzmi ga. mjesto na stolu je buff",
+          "reply": "ghosting je... umjetnicki. obozavam"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "{{name}} ima pokvaren mikrofon na slušalicama, pa su se callovi večeras tipkali. Tipkani callovi stižu kasno. Jeftine slušalice iz kase to rješavaju.",
+      "say": {
+        "0": "mic mi je crko u 3. rundi",
+        "1": "tipkam 'b' cetrnaest puta",
+        "2": "nitko nije procitao. vidim kako svi idete na a"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa kupuje slusalice (${{cost}})",
+          "reply": "naruceno. imaju lampicu. lijepu lampicu"
+        },
+        "1": {
+          "label": "zasad ga zalijepi selotejpom",
+          "reply": "lijepim. zvucim ko da sam u tunelu. b tunelu"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Hobi komentator želi komentirati tvoj meč protiv klana {{nextVs}} na streamu internetskog radija. Prijenosi su u to doba donosili slušatelje i ugled, a i malo pritiska.",
+      "say": {
+        "0": "bok! radim shoutcast na svom radio streamu",
+        "1": "slusa oko 200 ljudi. nekad 210",
+        "2": "mogu castat vas iduci mec? imena cu izgovarat tocno, obecajem"
+      },
+      "choices": {
+        "0": {
+          "label": "moze. izgovaraj nam imena tocno",
+          "reply": "vjezbat cu. naglas. cimer je odusevljen"
+        },
+        "1": {
+          "label": "ne hvala, bolje igramo kad nas nitko ne gleda",
+          "reply": "razumijem. mozda u doigravanju"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Klan s online ladder stranice izaziva vas na ladder meč: jedna mapa na njihovom serveru, odmah nakon večeras. Ladderi su bili sporedna igra scene: rangirani, javni i puni trash talka. Prihvaćanje (i pobjeda) gradi ime; ignoriranje je u redu.",
+      "say": {
+        "0": "izazvali smo vas klan na ladder stranici",
+        "1": "prihvati il ste kukavice. takva su pravila"
+      },
+      "choices": {
+        "0": {
+          "label": "dobro. jedna mapa, odmah",
+          "reply": "gg. ladder kaze da ste sad ispred nas. revans uskoro"
+        },
+        "1": {
+          "label": "imamo ligu, nema vremena",
+          "reply": "KUKAVICE. zabiljezeno na ladderu"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Mala firma koja vam je iznajmljivala Vent server nestala je s plaćenim mjesecom. Jeftini hostovi su to radili. Novi server košta kasu; bez njega pati komunikacija.",
+      "say": {
+        "0": "vent je pao",
+        "1": "web stranica hosta je sad slika psa",
+        "2": "mislim da su nestali. s nasom lovom. i psom"
+      },
+      "choices": {
+        "0": {
+          "label": "unajmi od pravog hosta (${{cost}})",
+          "reply": "unajmljeno. ovaj ima broj telefona. zvoni"
+        },
+        "1": {
+          "label": "zasad besplatni teamspeak na necijem pc-u",
+          "reply": "nudim svoj pc. sad je to vecinom ventilator"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} nakon gledanja dema tijesnog poraza protiv klana {{vs}} želi večer analize. Klanovi koji su gledali svoje demoe postajali su bolji; to znači i slušati o svojim greškama.",
+      "say": {
+        "0": "demo pogledan",
+        "1": "izgubili smo {{map}} za cetiri runde. cetiri",
+        "2": "sutra vecer analize? ponesite grickalice i debelu kozu"
+      },
+      "choices": {
+        "0": {
+          "label": "sutra. svi na vent",
+          "reply": "nosim laserski pokazivac. za ekran"
+        },
+        "1": {
+          "label": "znamo sto je poslo po zlu. iduci mec",
+          "reply": "ok. samo cu stavit timestampove u topic"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Tema na forumu tvrdi da se vaš klan uskoro raspada. Ovakve glasine završavale su prave klanove kad bi im ljudi počeli vjerovati. Tvoj odgovor određuje atmosferu na kanalu.",
+      "say": {
+        "0": "ima tema da se raspadamo",
+        "1": "netko kaze da je dvoje od nas vec u drugom klanu",
+        "2": "provjerih. svi smo tu. mislim"
+      },
+      "choices": {
+        "0": {
+          "label": "objavi sastav. nigdje ne idemo",
+          "reply": "objavljeno. tema zakljucana. kraj drame"
+        },
+        "1": {
+          "label": "neka pricaju. odgovaramo u nedjelju",
+          "label_off": "neka pricaju. odgovaramo iduce sezone",
+          "reply": "* Topic je promijenjen: „NE RASPADAMO SE (gubimo, to je drugo)“"
+        },
+        "2": {
+          "label": "razmislja li itko stvarno o tome?",
+          "reply": "...neko vrijeme nitko nista ne kaze"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Klan iz druge zemlje želi scrim. Ping će jednoj strani biti užasan, ali scrimovi s drugim regijama širili su vaše ime.",
+      "say": {
+        "0": "hallo iz njemacke. scrim? 5on5 dust2",
+        "1": "imamo 120 pinga do vas. navikli smo. dobro patimo"
+      },
+      "choices": {
+        "0": {
+          "label": "vas server ili nas, vi birate",
+          "reply": "to je ljubazno. nas server. ovaj put vi patite"
+        },
+        "1": {
+          "label": "previse pinga, sori",
+          "reply": "ok. mozda jednom na velikom lanu"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} ima okladu: lova za užinu na to da klan sljedeći tjedan pobijedi klan {{nextVs}}. Mala oklada čini meč važnijim.",
+      "say": {
+        "0": "kladim se s likom iz skole u lovu za uzinu da dobijemo {{nextVs}}",
+        "1": "na tjedan dana",
+        "2": "znaci moramo pobijedit il gladujem"
+      },
+      "choices": {
+        "0": {
+          "label": "nahranit cemo te. obecavam",
+          "reply": "drzim te za rijec. i moj zeludac"
+        },
+        "1": {
+          "label": "nikad se ne kladi na nas",
+          "reply": "wow. samopouzdanje. zabiljezeno"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} želi bootcamp prije doigravanja: vikend u jednoj sobi i trening cijeli dan. Tako su se pripremali najbolji klanovi. Hrana i gorivo idu iz kase.",
+      "say": {
+        "0": "doigravanje je blizu",
+        "1": "bootcamp kod mene. od petka do nedjelje",
+        "2": "treba nam $30 za hranu il jedemo moje pahuljice. sve"
+      },
+      "choices": {
+        "0": {
+          "label": "moze. kasa placa (${{cost}})",
+          "reply": "* Topic je promijenjen: „BOOTCAMP U PETAK. ponesite jastuke. i cfgove“"
+        },
+        "1": {
+          "label": "online trening je dovoljan",
+          "reply": "ok. pahuljice su sigurne"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} opet priča priče iz bete: stara vremena moda. Mlađi igrači kolutaju očima, ali slušanje ne košta ništa.",
+      "say": {
+        "0": "u beti 5 deagle je ubijao iz jednog metka",
+        "1": "a mape nisu imale teksture. koristili smo mastu",
+        "2": "danasnja djeca s tim njihovim netcodeom koji radi"
+      },
+      "choices": {
+        "0": {
+          "label": "ispricaj opet pricu o cs_siege",
+          "reply": "ok znaci 1999. je. zamisli"
+        },
+        "1": {
+          "label": "ok dido",
+          "reply": "...imam 24. tako to pocinje"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} ima gotov vodič za granate za mapu {{map}} i želi ga objaviti na forumu scene. Vodiči su igrače činili poznatima; ali drugim klanovima pokazuju i vaše smokeove.",
+      "say": {
+        "0": "gotov smoke guide za {{map}}",
+        "1": "17 screenshotova. gdje stat, kamo ciljat, kad skocit"
+      },
+      "choices": {
+        "0": {
+          "label": "objavi. stavi ime klana na njega",
+          "reply": "objavljeno. netko vec napisao 'hvala brate'"
+        },
+        "1": {
+          "label": "zadrzi ga za nas. to je nasa prednost",
+          "reply": "ok. tajni vodic. u privatnom forumu je"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} želi tag klana bolji od trenutnog ({{tag}}). Rasprave o tagovima nikad nisu prestajale. Bezazleno je; tvoj odgovor samo pokazuje koliko ozbiljno shvaćaš tuđe ideje.",
+      "say": {
+        "0": "tag nam je dosadan",
+        "1": "sto kazes na xXx{{tag}}xXx",
+        "2": "ili ~*{{tag}}*~. svjetluca"
+      },
+      "choices": {
+        "0": {
+          "label": "svjetlucanje samo jednu vecer",
+          "reply": "server to nikad nece zaboravit"
+        },
+        "1": {
+          "label": "tag ostaje",
+          "reply": "ok. svjetlucanje je sad samo u mom srcu"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} želi da klan meč sljedećeg tjedna igra zajedno iz igraonice, pet računala u nizu. Igra u jednoj sobi pomaže komunikaciji; sati u igraonici idu iz kase.",
+      "say": {
+        "0": "ideja",
+        "1": "iduci mec svi igramo iz igraonice. pet u nizu",
+        "2": "gazda nam da popust. $20 za vecer"
+      },
+      "choices": {
+        "0": {
+          "label": "rezerviraj (${{cost}})",
+          "reply": "rezervirano. mjesta 7 do 11. na 9 zapinje tipka. to je moje"
+        },
+        "1": {
+          "label": "svi igraju od doma",
+          "reply": "ok. usamljeno al jeftino"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} ima ban na IRC kanalu lige zbog floodanja. Tamo se dogovaraju termini mečeva i rješavaju žalbe, pa ga zasad netko drugi mora pratiti.",
+      "say": {
+        "0": "znaci ban na #league",
+        "1": "zalijepih ascii zmaja od 300 linija",
+        "2": "bio je dobar zmaj"
+      },
+      "choices": {
+        "0": {
+          "label": "pitat cu opove da ti skinu ban. nema vise zmajeva",
+          "reply": "nema vise zmajeva. mozda mali gustir"
+        },
+        "1": {
+          "label": "odsluzi ban. zasluzeno",
+          "reply": "fer. zmaj zivi u mom srcu"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Klan {{vs}} pregažen je {{us}}-{{them}}, s igračem {{name}} na čelu (fragovi: {{k}}). Uvjerljiva pobjeda je super osjećaj; kako o njoj pričaš odlučuje ostaje li klan gladan ili se uljulja.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} su izgledali ko da igraju s ugasenim monitorom",
+        "2": "skor {{k}}. hocu to na nadgrobnom spomeniku"
+      },
+      "choices": {
+        "0": {
+          "label": "to je bila lekcija. screenshotaj",
+          "reply": "vec mi je pozadina na desktopu"
+        },
+        "1": {
+          "label": "isti bodovi ko 16-14. nemoj se uljuljat",
+          "reply": "da treneru. pisem na ruku"
+        },
+        "2": {
+          "label": "objavi rezultat u njihovom kanalu",
+          "reply": "objavljeno. banali su nas s kanala. isplatilo se"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "Klan {{vs}} vas je razbio, {{us}}-{{them}}. Nakon takve večeri moral tone, a botovi s niskim moralom tiltaju i gube clutcheve. Što sad kažeš određuje raspoloženje za cijeli tjedan.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "i protiv botova na easy bude tjesnije od ovoga",
+        "2": "ok sta se dogodilo. iskreno"
+      },
+      "choices": {
+        "0": {
+          "label": "losa vecer. brisi demo i idemo dalje",
+          "reply": "demo obrisan. i emocionalno"
+        },
+        "1": {
+          "label": "nazad na osnove. default planovi, tradeamo svaki kill",
+          "reply": "osnove. osnove mogu. mislim"
+        },
+        "2": {
+          "label": "ovo je bila sramota. svi skupa",
+          "reply": "* {{name}} je away: preispitujem zivot"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Poraz {{us}}-{{them}}, runda-dvije od pobjede. {{name}} to teško podnosi (prve smrti večeras: {{od}}). Tijesni porazi najviše peku; tvoj odgovor može ih pretvoriti u gorivo ili u okrivljavanje.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{od}}x first death. sve izbrojeno",
+        "2": "da prezivim samo jednu od tih, dobijemo. znam"
+      },
+      "choices": {
+        "0": {
+          "label": "tijesni mecevi su stvar ekipe. zajedno smo izgubili",
+          "reply": "ok. al i dalje brojim"
+        },
+        "1": {
+          "label": "uspori. cekaj flash prije nego peekas",
+          "reply": "prvo flash. pisem to markerom po monitoru"
+        },
+        "2": {
+          "label": "da. ovaj poraz ide na tvoju dusu",
+          "reply": "...super. hvala"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Pobjeda {{us}}-{{them}} u produžecima (poluvremena od tri runde, svatko s $10,000, pa svi kupuju sve). Pobjede u produžecima zbližavaju klan; dobar je trenutak da podigneš sve.",
+      "say": {
+        "0": "PRODUZECI. DOBILI SMO PRODUZETKE",
+        "1": "susjedi su sve culi"
+      },
+      "choices": {
+        "0": {
+          "label": "najbolja vecer sezone. svi su odradili svoje",
+          "reply": "* Topic je promijenjen: „majstori produzetaka“"
+        },
+        "1": {
+          "label": "super. iduci put dobijmo u regularnom dijelu",
+          "reply": "pa gdje je tu zabava"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "Klan {{vs}} pobjeđuje u produžecima, {{us}}-{{them}}. Poraz nakon 30 i više rundi najgora je vrsta poraza; moral pada ako netko ne podigne klan.",
+      "say": {
+        "0": "{{us}}-{{them}} u produzecima",
+        "1": "idem malo lezat na pod",
+        "2": "probudite me za trening"
+      },
+      "choices": {
+        "0": {
+          "label": "odveli smo ih u produzetke. to je napredak",
+          "reply": "napredak. ok. javljam s poda"
+        },
+        "1": {
+          "label": "kasa casti pizzu za iduci trening ($15)",
+          "reply": "pizza lijeci. to je znanost"
+        },
+        "2": {
+          "label": "pukli smo. priznajmo to",
+          "reply": "priznajem. jos sam na podu"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Večeras ste dobili obje pištoljske runde. One određuju novac za iduće dvije-tri runde, pa odlučuju više nego što se čini. {{name}} želi zasluge za to.",
+      "say": {
+        "0": "dvije pistol runde. DVIJE",
+        "1": "glock lord. reci to"
+      },
+      "choices": {
+        "0": {
+          "label": "glock lord. sluzbeno",
+          "reply": "* {{name}} mijenja nadimak u {{name}}|glocklord"
+        },
+        "1": {
+          "label": "usp je odradio posao. ti samo nisanis",
+          "reply": "bio je to MOJ usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Večeras ste izgubili obje pištoljske runde, a svaka obično povuče i iduću rundu-dvije. {{name}} želi večer treninga s pištoljima.",
+      "say": {
+        "0": "0 od 2 na pistolima",
+        "1": "poklonili smo im ko sest rundi",
+        "2": "trening pistola u srijedu?"
+      },
+      "choices": {
+        "0": {
+          "label": "da. u srijedu samo pistolji",
+          "reply": "vadite deaglove. ja donosim aim mape"
+        },
+        "1": {
+          "label": "pistol runde su bacanje novcica. preskacemo",
+          "reply": "novcic koji stalno gubimo"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Večeras je pao ace u tvom klanu: jedna osoba skine svih pet protivnika u rundi. O aceovima se priča tjednima, a kad se oko njih digne buka, podigne to sve.",
+      "say": {
+        "0": "ACE",
+        "1": "pet. PET. brojim na prste",
+        "2": "nek netko izreze to za frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "izrezi. ide na stranicu",
+          "reply": "uploadam na 4 kb/s. vidimo se u cetvrtak"
+        },
+        "1": {
+          "label": "platimo pravi video hosting ($10)",
+          "reply": "gore je. 3 pregleda. dva su moja"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Klan {{vs}} vam je večeras napravio ace: jedna osoba skine svih pet vas u jednoj rundi. Peče, a to će godinama biti u njihovim highlightima.",
+      "say": {
+        "0": "pojeli smo ace",
+        "1": "ja zadnja zrtva. zauvijek u njihovom frag movieju"
+      },
+      "choices": {
+        "0": {
+          "label": "svi pojedu ace. sad znamo njihove pozicije",
+          "reply": "...ok. to malo pomaze"
+        },
+        "1": {
+          "label": "nikad vise. iduci put stackamo taj site",
+          "reply": "stackamo. ja stojim iza svih"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "Clutchevi večeras (zadnja osoba živa u timu, a runda ipak dobivena): {{name}} ih ima {{clutch}}. Clutchevi okreću mečeve, a pohvala gradi samopouzdanje.",
+      "say": {
+        "0": "btw clutchevi veceras: {{clutch}}",
+        "1": "nije da netko broji. ja brojim"
+      },
+      "choices": {
+        "0": {
+          "label": "led u venama. nestvarno",
+          "reply": "led. hladno. ko moja soba"
+        },
+        "1": {
+          "label": "super clutchevi. al dosta vise tih 1vX situacija",
+          "reply": "bezobrazno. fer. bezobrazno"
+        },
+        "2": {
+          "label": "clutchevi su zabavni. tradeovi su bolji",
+          "reply": "tradeovi ne idu u frag movieje"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "Klan {{vs}} dobio je nekoliko rundi s jednim živim igračem. Izgubljen 4v1 ili 3v1 obično znači da nitko nije tradeao i da je svatko ulazio sam.",
+      "say": {
+        "0": "izgubili smo runde u kojima smo bili U PREDNOSTI",
+        "1": "4v1. CETIRI protiv JEDNOG",
+        "2": "tko ulazi sam u 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "novo pravilo: kad smo igrac vise, ulazimo skupa",
+          "reply": "skupa. ko obitelj. spora obitelj"
+        },
+        "1": {
+          "label": "svi su lovili killove. vidjelo se",
+          "reply": "...da"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Pobjede zaredom: {{streak}}. Niz diže moral, ali klanovi u nizu postanu i aljkavi na treninzima.",
+      "say": {
+        "0": "{{streak}} zaredom",
+        "1": "jesmo sad dobri? onako stvarno dobri?",
+        "2": "pitam za svoj ego"
+      },
+      "choices": {
+        "0": {
+          "label": "dobri smo. samo tako nastavite",
+          "reply": "ego nahranjen. hvala"
+        },
+        "1": {
+          "label": "dobri smo dok se trudimo",
+          "reply": "duboko. pisem to na zid pored frag liste"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Pobjede zaredom: {{streak}}. U ligi {{league}} sad se priča o tvom klanu. Kako se pokazuješ na forumima, oblikuje vaš ugled.",
+      "say": {
+        "0": "{{streak}} u nizu",
+        "1": "netko je otvorio temu o nama. ovaj put lijepu",
+        "2": "prvi put ikad"
+      },
+      "choices": {
+        "0": {
+          "label": "odgovori u temi. s klasom",
+          "reply": "postano 'gg svima protiv kojih smo igrali'. 40 odgovora"
+        },
+        "1": {
+          "label": "odgovori 'tek smo se zagrijali'",
+          "reply": "postano. sad nas tri klana zele na scrim. da nas ubiju"
+        },
+        "2": {
+          "label": "ne pisi nista. neka rezultati pricaju",
+          "reply": "misteriozno. svida mi se"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Zadnji ste u ligi {{league}}. Zadnje mjesto može značiti pad u nižu diviziju, a klanu na dnu treba razlog da i dalje vjeruje.",
+      "say": {
+        "0": "zadnji smo",
+        "1": "skrolam tablicu dolje. i dolje. i eto nas",
+        "2": "ideje?"
+      },
+      "choices": {
+        "0": {
+          "label": "novi planovi ovaj tjedan. prepravljam plan po rundama",
+          "reply": "novi pocetak. obozavam"
+        },
+        "1": {
+          "label": "jedna pobjeda nas dijeli od sredine. jedna",
+          "reply": "jedna pobjeda. do jedan znam brojat"
+        },
+        "2": {
+          "label": "iskreno, zasluzili smo zadnje mjesto",
+          "reply": "* {{name}} izlazi s #clan... i vraća se. auč"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Vi ste {{place}}. od {{clans}}: predaleko od vrha za naslov, na sigurnom od dna. U tjednima na sredini tablice motivacija lako popusti.",
+      "say": {
+        "0": "{{place}}.",
+        "1": "ni dobro ni lose. samo tu smo",
+        "2": "ko sivi golf dvica"
+      },
+      "choices": {
+        "0": {
+          "label": "iskoristimo tjedne. testiramo planove za iducu sezonu",
+          "reply": "sezona laboratorija. donosim zastitne naocale"
+        },
+        "1": {
+          "label": "ti odlucujes: biras sto vjezbamo",
+          "reply": "inferno. uvijek je inferno"
+        },
+        "2": {
+          "label": "mozda smo samo prosjecan klan",
+          "reply": "sivilo. sluzbeno"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Pri kraju sezone ste u prva dva. Vrh tablice i doigravanje mogu vas izvući iz divizije {{division}} prema gore. Pritisak nekima pomaže, a druge slomi.",
+      "say": {
+        "0": "top dva. kraj sezone",
+        "1": "ako dobijemo sve do kraja, idemo gore",
+        "2": "nikad mi nista nije islo gore. ni ljestve"
+      },
+      "choices": {
+        "0": {
+          "label": "dobijemo sve. mec po mec",
+          "reply": "jedan po jedan. ko stepenice"
+        },
+        "1": {
+          "label": "pizza za rano slavlje, iz kase ($20)",
+          "reply": "pizza prije slavlja. hrabro"
+        },
+        "2": {
+          "label": "ne pricaj o tome. donosi nesrecu",
+          "reply": "* {{name}} kucka triput u stol"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Blizu ste dna divizije {{division}}, a zadnji klanovi mogu pasti diviziju niže. {{name}} se brine i pita te izravno.",
+      "say": {
+        "0": "ispadamo?",
+        "1": "izvukli smo se iz opena da se ne vracamo",
+        "2": "iskreno molim"
+      },
+      "choices": {
+        "0": {
+          "label": "ne ako dobijemo dva od zadnja tri",
+          "reply": "dva od tri. ok. to znam izracunat"
+        },
+        "1": {
+          "label": "ako ispadnemo, vratit cemo se. skupa",
+          "reply": "skupa. ok"
+        },
+        "2": {
+          "label": "mozda. igraj bolje pa nece",
+          "reply": "...zapisano"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "U diviziji ste {{division}}, najvišoj diviziji. Svaki klan ovdje ima sponzora, web stranicu s forumom i razlog da vas pobijedi. Pritisak je dio priče.",
+      "say": {
+        "0": "invite divizija. uspjeli smo",
+        "1": "ostali klanovi imaju podloge za mis sa svojim logom",
+        "2": "mi imamo post-it papiric"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa placa prave podloge s logom ($40)",
+          "reply": "podloge s logom. past ce suze"
+        },
+        "1": {
+          "label": "mi njih rasturamo s post-it papiricima. to je nas fazon",
+          "reply": "post-it klan. autsajderi zauvijek"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "Klan {{vs}} razbio vas je u Openu, najnižoj diviziji. Bolji igrači ponekad naprave nove klanove da ovdje dolje skupljaju lake pobjede (smurfanje). Javno žaljenje košta ugleda; ako pustiš, ime vam ostaje čisto.",
+      "say": {
+        "0": "{{vs}} su smurfovi. 100%",
+        "1": "troje ih ima isti config nisana",
+        "2": "nitko nov nije toliko dobar"
+      },
+      "choices": {
+        "0": {
+          "label": "postaj to na forumu lige",
+          "reply": "tema otvorena. 'SMURFOVI??' u naslovu"
+        },
+        "1": {
+          "label": "pusti. vidimo se s njima u Mainu",
+          "reply": "main. ma da. odmah nakon lota"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Sezona je pri kraju, a vi ste na mjestima za doigravanje. Idući meč, protiv klana {{nextVs}}, mogao bi to odlučiti. Klanovi u ovoj situaciji često dodaju još jednu večer treninga.",
+      "say": {
+        "0": "doigravanje je na dohvat ruke",
+        "1": "sljedeci {{nextVs}}",
+        "2": "dodatni trening ovaj tjedan?"
+      },
+      "choices": {
+        "0": {
+          "label": "dodatna vecer. svi na ventu u 8",
+          "reply": "vent u 8. alarm namjesten"
+        },
+        "1": {
+          "label": "odmorite se. napravili smo svoje",
+          "reply": "odmaram. agresivno"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Izbacili ste klan {{vs}} iz kupa. Kupovi su kratki i ludi, a dobar niz donosi ugled i gledatelje.",
+      "say": {
+        "0": "kup pohod, ajmeee",
+        "1": "jos koliko kola do necega sjajnog"
+      },
+      "choices": {
+        "0": {
+          "label": "stavi bracket na stranicu",
+          "reply": "bracket je gore. nase ime je BOLDANO"
+        },
+        "1": {
+          "label": "mec po mec",
+          "reply": "dosadno. tocno. dosadno"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "Klan {{vs}} izbacio vas je iz kupa. U ligaškoj tablici to ništa ne košta, ali {{name}} to shvaća osobno.",
+      "say": {
+        "0": "ispali iz kupa",
+        "1": "a taj gif s peharom za stranicu mi je bio zivotni cilj"
+      },
+      "choices": {
+        "0": {
+          "label": "iduci mjesec je novi kup",
+          "reply": "ok. svejedno radim gif. za svaki slucaj"
+        },
+        "1": {
+          "label": "kupovi su trening s bracketom",
+          "reply": "...trening. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Pobijedili ste klan {{vs}} na LAN-u. Pobjede uživo se osjete jače: prava publika, pravi stisci ruke, nema isprika za lag.",
+      "say": {
+        "0": "dobili smo na lanu",
+        "1": "lik iz drugog tima me pitao za senzu",
+        "2": "dobio ju je. a meni je onda ispala iz glave"
+      },
+      "choices": {
+        "0": {
+          "label": "vecera za ekipu, kasa placa ($20)",
+          "reply": "burgeri. najprofesionalniji burgeri"
+        },
+        "1": {
+          "label": "idite im stisnut ruke. ljudi to primijete",
+          "reply": "ruke stisnute. cvrsto. profesionalno"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "Klan {{vs}} pobijedio vas je na LAN-u. Poraz uživo, nakon puta i potrošenog novca, jače boli; hotelska soba večeras će biti tiha.",
+      "say": {
+        "0": "putovali smo ovamo da izgubimo",
+        "1": "dobro. dovezli. mojim autom",
+        "2": "uglavnom hotel ima bazen"
+      },
+      "choices": {
+        "0": {
+          "label": "bazen. odmah. necemo bacit ovaj put",
+          "reply": "natjecanje u bombama. klanski rekord"
+        },
+        "1": {
+          "label": "analiza dema u sobi. deset minuta, pa bazen",
+          "reply": "deset minuta. mjerim"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Pobijedili ste klan {{vs}}, svoje rivale. Pobjede nad rivalima klanu znače više; koliko glasno slavite odlučuje hoće li se rivalstvo zahuktati ili ohladiti.",
+      "say": {
+        "0": "dobili smo {{vs}}",
+        "1": "hocu ovo na majici"
+      },
+      "choices": {
+        "0": {
+          "label": "postaj scoreboard u #find-a-scrim",
+          "reply": "postano. tipkaju. tipkaju puno"
+        },
+        "1": {
+          "label": "reci gg i misli to",
+          "reply": "gg receno. s klasom. svaka sekunda je bila muka"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Izgubili ste od klana {{vs}}, svojih rivala. {{name}} ih ne podnosi i ovo je osobno.",
+      "say": {
+        "0": "od svih klanova. bas {{vs}}",
+        "1": "napisali su 'ez' prije nego se scoreboard uopce ucitao",
+        "2": "mrzim sve ovo"
+      },
+      "choices": {
+        "0": {
+          "label": "iduci put ih dobijemo. obecajem",
+          "reply": "drzim te za rijec"
+        },
+        "1": {
+          "label": "samo je igra. ignoriraj taj 'ez'",
+          "reply": "ez za tebe. doslovno"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} iz klana {{newClan}}, jednog od vaših rivala, piše ti. Što god kažeš, završit će na screenshotu i kružiti okolo: može zahuktati rivalstvo ili ga smiriti.",
+      "say": {
+        "0": "cujem da trenirate",
+        "1": "slatko"
+      },
+      "choices": {
+        "0": {
+          "label": "vidimo se na serveru",
+          "reply": "dovedi zamjenu. trebat ce vam dvije"
+        },
+        "1": {
+          "label": "sretno ove sezone. iskreno",
+          "reply": "...hvala? cudno. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "Klan {{vs}} pobijedio vas je u svakom dosadašnjem susretu. Takav niz uđe igračima u glavu, a prekinuti ga bila bi velika stvar.",
+      "say": {
+        "0": "0 pobjeda ikad protiv {{vs}}",
+        "1": "mislim da su mi usli u glavu",
+        "2": "100% su mi u glavi. i ne placaju stanarinu"
+      },
+      "choices": {
+        "0": {
+          "label": "radimo plan samo za njih",
+          "reply": "cijeli plan. za njih. osobno"
+        },
+        "1": {
+          "label": "samo su klan. prestani im davat moc",
+          "reply": "...ok. vracam si glavu"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} iz rivalskog klana {{newClan}} javno traži scrim. U ono doba scrim s rivalom značio je pokazati mu svoje planove; odbijanje je moglo izgledati kao strah.",
+      "say": {
+        "0": "scrim veceras? 5v5 vas server",
+        "1": "osim ako se bojite lol"
+      },
+      "choices": {
+        "0": {
+          "label": "ne igramo scrim s rivalima. vidimo se u ligi",
+          "reply": "boje se. zapisano. screenshotano"
+        },
+        "1": {
+          "label": "nakon sezone, iz zabave",
+          "reply": "iz zabave? cudno. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "Nakon odlaska iz tvog klana u svađi, {{name}} sad igra za klan {{newClan}} i vidi vaš poraz {{us}}-{{them}}. Odgovor drži svađu živom; šutnja je hladi.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "steta. nekad ste imali dobar entry"
+      },
+      "choices": {
+        "0": {
+          "label": "mi smo ok. kako ti je na klupi",
+          "reply": "lol. vidimo se u ligi"
+        },
+        "1": {
+          "label": "ostavi na seen",
+          "reply": "* {{name}} je away: imam pravo, nemam vremena"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, večerašnja zvijezda klana {{vs}} (killovi: {{k}}), piše ti nakon njihova poraza. Tvoj odgovor odlučuje kako će njihov klan gledati na tvoj.",
+      "say": {
+        "0": "gg. bolje ste tradeali od nas",
+        "1": "{{k}} na scoreu i nista od toga lol"
+      },
+      "choices": {
+        "0": {
+          "label": "nitko na serveru nije igrao bolje od tebe",
+          "reply": "thx. javi vasem awperu da idem po tu glavu"
+        },
+        "1": {
+          "label": "score {{k}} i opet poraz. gadno",
+          "reply": "wow. ok. vidimo se iduce sezone"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "Klan {{vs}} javno, u #find-a-scrim, za poraz {{us}}-{{them}} krivi lag. Odgovorom možeš pokazati klasu ili započeti svađu.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} na serveru s 200 pinga. ma da. super pobjeda ekipa",
+        "1": "<{{vs}}> revans na pravom serveru ili se ne racuna"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. igramo na vasem kad god hocete",
+          "reply": "<{{vs}}> ...ok. mozda. vidjet cemo"
+        },
+        "1": {
+          "label": "na scoreboardu nema stupca za ping",
+          "reply": "<{{vs}}> zapravo ima al dobro"
+        },
+        "2": {
+          "label": "ignoriraj",
+          "reply": "<{{vs}}> halo?? ima koga??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "Klan {{vs}} slavi pobjedu {{them}}-{{us}} u #find-a-scrim s jednim „ez“. Odgovor im daje pažnju; šutnja je potez s klasom.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> iskreno besplatna pobjeda"
+      },
+      "choices": {
+        "0": {
+          "label": "ez do revansa",
+          "reply": "<{{vs}}> lol vidjet cemo"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Admini lige {{league}} javljaju da je vaš meč protiv klana {{vs}} počeo s 20 minuta zakašnjenja. U ono doba kašnjenje je donosilo opomene, a opomene su išle u dosje klana. Priznati je lako; svađa košta ugleda.",
+      "say": {
+        "0": "[{{league}}] Vaš meč protiv klana {{vs}} započeo je 20 minuta nakon zakazanog vremena.",
+        "1": "[{{league}}] Ovo je opomena. Ponovljene opomene upisuju se u dosje klana."
+      },
+      "choices": {
+        "0": {
+          "label": "nasa greska. nece se ponovit",
+          "reply": "[{{league}}] Primljeno na znanje. Zahvaljujemo na brzom odgovoru."
+        },
+        "1": {
+          "label": "{{vs}} su kasnili, ne mi",
+          "reply": "[{{league}}] Demo pokazuje drukčije. Opomena ostaje na snazi."
+        },
+        "2": {
+          "label": "kasa kupuje novi ruter najsporijem od nas ($10)",
+          "reply": "[{{league}}] Ta informacija nam nije potrebna. Opomena je zabilježena."
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "Liga {{league}} objavila je mapu idućeg tjedna: {{nextMap}}. Klanovi koji se zagriju za mapu dođu spremni; ostali improviziraju.",
+      "say": {
+        "0": "[{{league}}] Mapa idućeg tjedna: {{nextMap}}.",
+        "1": "[{{league}}] Serveri moraju koristiti ligaški config. Svim klanovima želimo sreću."
+      },
+      "choices": {
+        "0": {
+          "label": "nasa mapa. spremni smo",
+          "reply": "[{{league}}] Potvrde su zaprimljene."
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Potvrde su zaprimljene."
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Adminima lige {{league}} nedostaje volontera pa traže pomoć tvog klana oko sporova. Neplaćeno je, pojede večeri koje bi klan radije potrošio na trening, a na sceni donosi poštovanje.",
+      "say": {
+        "0": "[{{league}}] Tražimo admine volontere za ostatak sezone.",
+        "1": "[{{league}}] Spomenuto je ime vašeg klana. Postoji li interes?"
+      },
+      "choices": {
+        "0": {
+          "label": "moze, dat cu par veceri",
+          "reply": "[{{league}}] Dobrodošli. Dodijeljen vam je @ na kanalu #league."
+        },
+        "1": {
+          "label": "sad ne mogu, sori",
+          "reply": "[{{league}}] Nema problema. Možda iduće sezone."
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "U kasi klana ostalo je ${{fund}}. Kasa plaća server za igru i Vent, a klan koji ne može platiti ostaje bez servera. Ili netko ubaci lovu ili problem čeka.",
+      "say": {
+        "0": "u kasi je ${{fund}}",
+        "1": "racun za server stize prije place",
+        "2": "ideje koje nisu prodaja mog auta"
+      },
+      "choices": {
+        "0": {
+          "label": "svatko ubaci $5, ukupno $20",
+          "reply": "poslano. s maminom karticom. zna. uglavnom"
+        },
+        "1": {
+          "label": "ja pokrivam $10",
+          "reply": "sefovski potez"
+        },
+        "2": {
+          "label": "smislit cemo nesto iduci tjedan",
+          "reply": "racun za server te pozdravlja"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "U kasi klana je ${{fund}}. Novac koji stoji ne radi ništa, ali je i sigurnosna mreža za račune servera i putovanja na LAN.",
+      "say": {
+        "0": "imamo ${{fund}}",
+        "1": "bogati smo",
+        "2": "mozemo kupit jacuzzi?"
+      },
+      "choices": {
+        "0": {
+          "label": "klanske majice za sve ($40)",
+          "reply": "velicina xl. sve. jedna velicina za sve"
+        },
+        "1": {
+          "label": "bolji server za igru ove sezone ($50)",
+          "reply": "novi server. 8 ms. osjecam elektrone"
+        },
+        "2": {
+          "label": "stedimo. lanovi nisu besplatni",
+          "reply": "odgovorno. dosadno. tocno"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Klanovi s imenom imali su svoj merch: podloge za miš, naljepnice, majice s logom. Košta unaprijed, a klan izgleda ozbiljno.",
+      "say": {
+        "0": "sto ako. klanske podloge za mis",
+        "1": "logo u kutu. suptilno",
+        "2": "ili ogroman. i ogroman je dobar"
+      },
+      "choices": {
+        "0": {
+          "label": "naruci deset komada ($35)",
+          "reply": "naruceno. dostava sest tjedana. brodom ocito"
+        },
+        "1": {
+          "label": "kad nesto osvojimo",
+          "reply": "motivacija otkljucana"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Vlasnik male trgovine računalima vidio je klan {{clan}} na stranici lige i nudi $15 ako mu zahvališ na stranici klana. Mala lova, ali lova; nekim igračima to izgleda jeftino.",
+      "say": {
+        "0": "bok. ja drzim megabyte mike's, ducan s kompjuterima kod shopping centra",
+        "1": "$15 ako stavite 'hvala megabyte mike's' na stranicu klana. jednokratno"
+      },
+      "choices": {
+        "0": {
+          "label": "dogovoreno ($15)",
+          "reply": "super. necak kaze da ste 'solidni'. velika pohvala"
+        },
+        "1": {
+          "label": "ne hvala, stranica ostaje cista",
+          "reply": "fer. ponuda vrijedi ako se predomislis"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Tvoj Ventrilo server ima samo 8 slotova, a prijatelje koji dođu gledati stalno izbacuje. Na voice chatu klanovi callaju strategije; veći server traži jednokratnu nadogradnju iz kase.",
+      "say": {
+        "0": "vent je opet pun",
+        "1": "8 slotova. nas je 6, a 2 slota drze necija mala braca",
+        "2": "upgrade na 20 slotova je $12"
+      },
+      "choices": {
+        "0": {
+          "label": "upgradeaj ($12)",
+          "reply": "20 slotova. ima mjesta za svu malu bracu u gradu"
+        },
+        "1": {
+          "label": "kickaj malu bracu",
+          "reply": "gotovo. jedan mi je rekao da kampam. boli"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Igraonica u kojoj je bio turnir dala je tvom klanu $40 jer ste je napunili prijateljima. U kasi to plaća buduće račune i putovanja; podjela igrače usreći odmah.",
+      "say": {
+        "0": "lik iz igraonice nam je upravo dao $40",
+        "1": "kaze da smo doveli vise ljudi nego pizza",
+        "2": "u kasu ili dijelimo?"
+      },
+      "choices": {
+        "0": {
+          "label": "u kasu ($40)",
+          "reply": "onda kasa. odgovorno"
+        },
+        "1": {
+          "label": "podijelite. kupite si nesto",
+          "reply": "$8 po glavi. kupujem podlogu za mis. dobru"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Ugled tvog klana trenutno je sumnjiv. U ono doba to je značilo manje klanova za scrim i teme o vama na forumima. Za čišćenje treba dobro ponašanje koje ljudi vide.",
+      "say": {
+        "0": "tri klana su nas danas odbila za scrim",
+        "1": "jedan je napisao 'lol ne' i onda opet 'ne'",
+        "2": "imamo problem s ugledom"
+      },
+      "choices": {
+        "0": {
+          "label": "javna tema s isprikom. bez izgovora",
+          "reply": "postano. dvoje je napisalo 'respect'. pocetak je"
+        },
+        "1": {
+          "label": "koga briga sta oni misle",
+          "reply": "* {{name}} mijenja topic: „koga briga (malo nas je briga)“"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Napokon ste pobijedili klan {{vs}}, koji vas je dosad uvijek imao u šaci, a {{name}} predvodi pobjedu (killovi: {{k}}). Ovakve pobjede mijenjaju kako klan vidi sam sebe.",
+      "say": {
+        "0": "dobili smo {{vs}}",
+        "1": "MI smo dobili {{vs}}",
+        "2": "nek netko provjeri da se server nije srusio i nasumicno izabrao pobjednika"
+      },
+      "choices": {
+        "0": {
+          "label": "nosis nas. sve je to tvoje",
+          "reply": "uglavnom ja, da. lijepo da se primijeti"
+        },
+        "1": {
+          "label": "sad smo ovo. zapamtite",
+          "reply": "* Topic je promijenjen: „dobili smo {{vs}}. provjerite“"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Večeras su stotine ljudi gledale vaš meč na HLTV-u. Publika donosi ugled i pažnju sponzora, a neki se igrači ukoče kad znaju da ih ljudi gledaju.",
+      "say": {
+        "0": "na hltv-u je veceras bila guzva",
+        "1": "netko u chatu je napisao da sam 'cracked'",
+        "2": "stavljam to u zivotopis"
+      },
+      "choices": {
+        "0": {
+          "label": "zahvali gledateljima u vijestima",
+          "reply": "postano. netko je odgovorio 'tko'. klasika"
+        },
+        "1": {
+          "label": "igraj ko da nitko ne gleda",
+          "reply": "nitko ne gleda. osim 400 ljudi"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Tvoja odluka: meč ispred vjenčanja",
+      "1": "Tvoj savjet: uživaj na vjenčanju",
+      "2": "Tvoje dopuštenje: glazba za vjenčanje preko Venta"
+    },
+    "flashBug": {
+      "0": "Tvoja podrška u temi o flash bugu",
+      "1": "Tvoj zahtjev: demo zbog flash buga",
+      "2": "Tvoja zabrana: nema više pozicije s flash bugom"
+    },
+    "newConfig": {
+      "2": "Tvoj čisti config za sve"
+    },
+    "cafeClosing": {
+      "0": "Večer u igraonici na tvoj račun",
+      "2": "Tvoj pokušaj regrutiranja vlasnika igraonice"
+    },
+    "steamSwitch": {
+      "0": "Tvoja pomoć oko prelaska na Steam",
+      "1": "Tvoja večer pomoći oko Steama na Ventu"
+    },
+    "sourceOut": {
+      "1": "Tvoje dopuštenje: Source iz zabave",
+      "2": "Tvoja prijetnja svakome tko proba Source"
+    },
+    "tkApology": {
+      "other0": "Tvoj smijeh na teamkill, za dobro klana",
+      "1": "Tvoj savjet: pazi na sprej",
+      "other2": "Tvoje riječi: tko uleti u sprej, sam je kriv"
+    },
+    "comebackHype": {
+      "0": "Tvoje riječi: u ovom klanu nitko ne odustaje",
+      "1": "Tvoja želja: bolji početak idući put"
+    },
+    "slumpTalk": {
+      "1": "Tvoje obećanje usred krize: novi planovi"
+    },
+    "starHumble": {
+      "1": "Tvoje riječi: nitko na serveru ne igra bolje od tebe"
+    },
+    "worstNight": {
+      "0": "Tvoja podrška nakon loše večeri",
+      "1": "Tvoj nalog: pogledati vlastiti demo"
+    },
+    "clutchBrag": {
+      "0": "Tvoja titula: clutch legenda",
+      "2": "Tvoje riječi: taj clutch je bio sreća"
+    },
+    "openerHero": {
+      "0": "Tvoja pohvala za opening killove",
+      "1": "Tvoja molba: čekaj trade"
+    },
+    "firstDeadAgain": {
+      "0": "Tvoje riječi: za prvi ulaz treba hrabrosti",
+      "1": "Tvoja molba: neko vrijeme pusti druge da ulaze prvi",
+      "2": "Tvoje riječi: ti si problem"
+    },
+    "hotHand": {
+      "0": "Tvoj savjet: nosi ekipu dok je ruka vruća"
+    },
+    "lostAim": {
+      "0": "Tvoja odluka: slobodna večer za reset",
+      "1": "Tvoje povjerenje: mjesto u petorci i usred sumnje",
+      "2": "Zajednički aim_map s tobom"
+    },
+    "benchAnalyst": {
+      "0": "Tvoja odluka: klanski skaut za deme",
+      "1": "Tvoje riječi: doći će i taj red"
+    },
+    "awpEnvy": {
+      "0": "Tvoje dopuštenje: probati AWP",
+      "other0": "Tvoja odluka: AWP ide nekom drugom za scrim",
+      "1": "Tvoja odluka: bez AWP-a",
+      "other1": "Tvoja odluka: AWP ostaje u istim rukama"
+    },
+    "anchorBored": {
+      "0": "Tvoje riječi: anchor broj jedan u ligi",
+      "1": "Tvoja ponuda: nova pozicija"
+    },
+    "lurkerAlone": {
+      "1": "Tvoja molba: lurkaj bliže ekipi",
+      "2": "Tvoje dopuštenje: tajming lurka po vlastitom callu"
+    },
+    "flashThanks": {
+      "0": "Zahvala klana za flashove, na tvoj poticaj",
+      "1": "Tvoje riječi: flashovi su samo dio posla"
+    },
+    "spotFeud": {
+      "0": "Tvoja odluka: željena pozicija",
+      "other0": "Tvoja odluka: ta pozicija ide nekom drugom",
+      "1": "Tvoje riječi: netko drugi bolje igra tu poziciju",
+      "other1": "Tvoje riječi: ti bolje igraš tu poziciju"
+    },
+    "duoRequest": {
+      "0": "Tvoja odluka: duo na B",
+      "other0": "Tvoja odluka: par na B"
+    },
+    "ventInsult": {
+      "0": "Tvoja obrana na Ventu",
+      "other0": "Tvoje riječi: dosta flameanja",
+      "1": "Tvoje sliježanje ramenima na flame"
+    },
+    "headsetDead": {
+      "0": "Tvoja odluka: slušalice iz kase",
+      "2": "Tvoje stare slušalice na posudbu"
+    },
+    "opticalMouse": {
+      "1": "Tvoj savjet: prvo isprobaj novi miš"
+    },
+    "lcdDebate": {
+      "other0": "Tvoj glas protiv CRT-a",
+      "other1": "Tvoja podrška CRT-u"
+    },
+    "examWeek": {
+      "0": "Tvoje dopuštenje: učenje umjesto meča",
+      "1": "Tvoj pritisak: igranje usred ispita",
+      "2": "Tvoja ponuda: zajedničko učenje na Ventu"
+    },
+    "nightShift": {
+      "0": "Tvoja odluka: raspored oko noćnih smjena",
+      "1": "Tvoja molba: trening ipak ne propuštaj"
+    },
+    "newJob": {
+      "0": "Tvoje slavlje zbog novog posla",
+      "2": "Tvoja šala: sad možeš sponzorirati klan"
+    },
+    "birthday": {
+      "0": "Tvoj rođendanski poklon",
+      "2": "Rođendan jedva primijećen s tvoje strane"
+    },
+    "schoolNight": {
+      "0": "Tvoj nalog nakon produžetaka: u krevet"
+    },
+    "movingHouse": {
+      "0": "Tvoje dopuštenje: pauza za selidbu",
+      "1": "Tvoja odluka: igranje iz igraonice usred selidbe"
+    },
+    "partnerUltimatum": {
+      "0": "Tvoje riječi: veza je na prvom mjestu",
+      "1": "Tvoja pozivnica: i druga polovica na Vent",
+      "2": "Tvoje riječi: klan je ispred svega"
+    },
+    "lastSeasonTalk": {
+      "0": "Tvoje obećanje: trofej prije mirovine",
+      "1": "Tvoje riječi: ti najbolje čitaš igru"
+    },
+    "teenProud": {
+      "0": "Tvoje riječi: sve bolje i bolje",
+      "1": "Tvoj izazov: to isto još tri puta"
+    },
+    "nicknameGiven": {
+      "0": "Tvoj nadimak: zid",
+      "1": "Tvoj nadimak: lucky"
+    },
+    "carriedClaim": {
+      "other0": "Tvoja šutnja na prozivku da te ekipa nosi",
+      "1": "Tvoja opomena zbog flameanja suigrača",
+      "other1": "Tvoja obrana od flamea"
+    },
+    "quietIdea": {
+      "0": "Tvoja odluka: ideja isprobana",
+      "1": "Tvoja odluka: ideja odbačena"
+    },
+    "demoHomework": {
+      "0": "Tvoja ozbiljna reakcija na bilješke s dema",
+      "1": "Tvoje ignoriranje bilješki s dema"
+    },
+    "callsIgnored": {
+      "0": "Tvoja podrška callovima, pred svima",
+      "1": "Tvoje riječi: krivi su callovi"
+    },
+    "soundboard": {
+      "1": "Tvoja zabrana soundboarda",
+      "2": "Tvoje dopuštenje: soundboard samo za pobjede"
+    },
+    "wantMeHere": {
+      "0": "Tvoje riječi: ovdje je tvoje mjesto",
+      "1": "Tvoje riječi: mjesto se mora zaslužiti",
+      "2": "Tvoje riječi: ako hoćeš van, reci"
+    },
+    "bestClan": {
+      "1": "Tvoje riječi: klan je dobar zbog tebe"
+    },
+    "neverAsked": {
+      "0": "Tvoje obećanje: i ti ćeš imati pravo glasa",
+      "1": "Tvoje riječi: odlučuje kapetan"
+    },
+    "pistolHero": {
+      "0": "Tvoja odluka: glavna uloga u pištoljskim rundama"
+    },
+    "headshotHabit": {
+      "0": "Tvoja molba: nauči ekipu crosshair placement"
+    },
+    "warmupRoutine": {
+      "0": "Tvoja odluka: obavezno zagrijavanje"
+    },
+    "skipPractice": {
+      "1": "Tvoje nagovaranje na trening",
+      "2": "Tvoja prijetnja: bez treninga nema mjesta"
+    },
+    "aimMapGrind": {
+      "0": "Tvoja pažnja: grind na aim mapama je primijećen",
+      "2": "Tvoj savjet: odmori zapešće"
+    },
+    "benchVsCold": {
+      "0": "Tvoja odluka: mjesto u petorci umjesto nekoga bez ritma",
+      "1": "Tvoja odluka: i dalje na klupi",
+      "2": "Tvoje obećanje: dobar scrim donosi petorku"
+    },
+    "stickyKeys": {
+      "0": "Nova tipkovnica, tvoj poklon"
+    },
+    "starTooGood": {
+      "0": "Tvoje obećanje: skupa idemo gore",
+      "1": "Tvoje riječi: bilo bi šteta izgubiti te",
+      "2": "Tvoje riječi: ako želiš otići, slobodno"
+    },
+    "rageQuitPub": {
+      "0": "Tvoj savjet: nakon poraza duboko udahni",
+      "2": "Tvoj savjet: pristojniji chat na pubovima"
+    },
+    "showoffBhop": {
+      "1": "Tvoja zabrana jumpshotova na mečevima"
+    },
+    "czRelease": {
+      "1": "Tvoje dopuštenje: Condition Zero iz zabave",
+      "2": "Tvoj nalog: deinstaliraj Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Tvoje riječi: kriv je patch, ne aim",
+      "1": "Tvoj nalog: aim_map umjesto kukanja na patch"
+    },
+    "magicRates": {
+      "2": "Tvoj pristanak: testiramo teoriju o rateovima"
+    },
+    "noDemo": {
+      "0": "Tvoja odluka: svi bindaju tipku za demo"
+    },
+    "ventVsTeamspeak": {
+      "1": "Tvoje povjerenje: klanski voice server na tom računalu"
+    },
+    "mircScript": {
+      "0": "Tvoja odluka: mIRC skripta ide na klanskog bota",
+      "2": "Tvoje odbijanje mIRC skripte"
+    },
+    "findClanLurker": {
+      "0": "Tvoje pitanje što ne valja, umjesto vike",
+      "1": "Tvoj nalog: van iz #findclan"
+    },
+    "siteRedesign": {
+      "0": "Hosting stranice na tvoj račun",
+      "2": "Tvoje riječi: klansku stranicu nitko ne čita"
+    },
+    "predictionLow": {
+      "0": "Tvoja odluka: prognoza postaje cilj"
+    },
+    "forumFlamewar": {
+      "1": "Tvoj savjet: prekini svađu na forumu",
+      "2": "Tvoja pomoć da flame war završi sa stilom"
+    },
+    "fragMovie": {
+      "0": "Tvoja podrška frag movieju",
+      "1": "Tvoja odluka: frag movie na čekanju"
+    },
+    "xfireHours": {
+      "2": "Tvoj savjet: treniraj s klanom"
+    },
+    "myspaceTopEight": {
+      "other0": "Tvoj nalog: promijeni MySpace Top 8",
+      "other1": "Tvoja obrana mačke"
+    },
+    "mrFifteen": {
+      "1": "Tvoj savjet: u MR15 rasporedi snagu"
+    },
+    "mapPoolOut": {
+      "0": "Tvoja pomoć oko pozicije na novoj mapi"
+    },
+    "wallhackHunch": {
+      "1": "Tvoje riječi: kriv je peek, ne čit"
+    },
+    "customSkin": {
+      "1": "Tvoje dopuštenje: AWP skin s plamenom ostaje"
+    },
+    "pausedRound": {
+      "0": "Tvoj savjet: iskopčaj telefon",
+      "1": "Tvoje riječi: pauza nije ničija krivnja"
+    },
+    "dialUp": {
+      "0": "Internet na tvoj račun"
+    },
+    "crtOrLcd": {
+      "1": "Tvoja podrška kupnji LCD-a"
+    },
+    "demoReview": {
+      "0": "Tvoja večer analize dema"
+    },
+    "lunchBet": {
+      "0": "Tvoje obećanje: pobjeda za okladu oko ručka",
+      "1": "Tvoj savjet: ne kladi se na klan"
+    },
+    "betaStories": {
+      "0": "Tvoja molba: priče iz bete"
+    },
+    "ircBanned": {
+      "0": "Tvoja pomoć: skinut ban na #league",
+      "1": "Tvoja odluka: ban na kanalu se odslužuje"
+    },
+    "blowoutWin": {
+      "0": "Tvoje riječi: ta večer je bila škola",
+      "1": "Tvoje riječi: pregaženi meč vrijedi isto kao 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Tvoja odluka: klan se vraća osnovama"
+    },
+    "oneRoundAway": {
+      "0": "Tvoje riječi: tijesni poraz je na svima",
+      "1": "Tvoj savjet: dosta prvih smrti",
+      "2": "Tvoje riječi: „ovaj poraz ide na tvoju dušu“"
+    },
+    "overtimeWin": {
+      "0": "Tvoje riječi: najbolja večer sezone",
+      "1": "Tvoja želja: idući put pobjeda u regularnom dijelu"
+    },
+    "pistolKing": {
+      "0": "Tvoj nadimak: glock lord"
+    },
+    "pistolsLost": {
+      "0": "Tvoj pristanak: večer treninga s pištoljima"
+    },
+    "gotAced": {
+      "0": "Tvoja utjeha nakon pojedenog acea",
+      "1": "Tvoje obećanje: stackamo taj site"
+    },
+    "clutchMachine": {
+      "0": "Tvoja pohvala za clutcheve",
+      "1": "Tvoje riječi: dosta tih 1vX situacija"
+    },
+    "theirClutches": {
+      "0": "Tvoje pravilo: u prednosti ulazimo skupa"
+    },
+    "winStreak": {
+      "1": "Tvoje upozorenje: bez bahatosti"
+    },
+    "lastPlace": {
+      "0": "Tvoje obećanje sa zadnjeg mjesta: novi pristup"
+    },
+    "midTable": {
+      "1": "Tvoje dopuštenje: izbor što se vježba"
+    },
+    "relegationFear": {
+      "0": "Tvoj plan za ostanak u diviziji",
+      "1": "Tvoje obećanje: skupa i ako ispadnemo"
+    },
+    "playoffPush": {
+      "0": "Tvoj dodatni trening za doigravanje"
+    },
+    "cupExit": {
+      "0": "Tvoje obećanje: novi kup idući mjesec"
+    },
+    "lanLoss": {
+      "1": "Zajednička analiza poraza na LAN-u"
+    },
+    "derbyLoss": {
+      "0": "Tvoje obećanje: idući put pobjeda nad klanom {{vs}}"
+    },
+    "rivalCurse": {
+      "0": "Tvoje obećanje: plan samo za klan {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Tvoje riječi: „nosiš nas, sve je to tvoje“"
+    },
+    "hltvCrowd": {
+      "1": "Tvoj savjet: ignoriraj publiku"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} vec placu na svom forumu",
+      "1": "screenshot ili se nije dogodilo",
+      "2": "vec spremljeno u tablice rezultata. uokvireno. pozadina na desktopu"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "da. prespavajte. trening u srijedu"
+    },
+    "steamDown": {
+      "0": "steam opet ne radi",
+      "1": "to je feature. gradi karakter",
+      "2": "moj karakter je izgraden do kraja hvala"
+    },
+    "ventPassword": {
+      "0": "tko je promijenio pass od venta",
+      "1": "u topicu je. oduvijek je bio u topicu"
+    },
+    "hltvWatchers": {
+      "0": "ljudi su nas veceras gledali na hltv-u",
+      "1": "bok mama"
+    },
+    "mapPoolMoan": {
+      "0": "mrzim {{map}}",
+      "1": "to kazes za svaku mapu"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke nas server, treba 1 zamjena, bez smurfova",
+      "1": "bilo tko, bilo koja mapa, bilo kad. pls"
+    },
+    "overtimeNerves": {
+      "0": "jos mi se tresu ruke od produzetaka",
+      "1": "meni su prestale. sad su utrnule. je to bolje"
+    },
+    "starRelax": {
+      "0": "score {{k}} a mama opet pita za zadacu",
+      "1": "a zadaca gotova?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. monitor mi je cijelo vrijeme bio ugasen",
+      "1": "stvarno?",
+      "2": "sad je"
+    },
+    "clutchReplay": {
+      "0": "jos se tresem od tog clutcha",
+      "1": "cijelu rundu na ventu samo tvoje pjevusenje",
+      "2": "to je moja clutch pjesma. ne pitaj"
+    },
+    "benchSnacks": {
+      "0": "spectanje je bilo napeto. pala je cijela vrecica cipsa",
+      "1": "iduci put donesi za cijelu ekipu"
+    },
+    "vetBack": {
+      "0": "u 1.3 nismo imali smokeove",
+      "1": "u 1.3 je bilo smokeova",
+      "2": "nismo KORISTILI smokeove. to je razlika"
+    },
+    "jokerHomework": {
+      "0": "zna netko sta je kosinus",
+      "1": "sinus, samo malo nakoso"
+    },
+    "awperSpot": {
+      "0": "hocu novu awp poziciju",
+      "1": "imas 6 awp pozicija",
+      "2": "hocu 7"
+    },
+    "entryCount": {
+      "0": "kolko puta je veceras first death bio moj. nemoj odgovarat",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "kolko je sati",
+      "1": "vrijeme za krevet",
+      "2": "vrijeme za jedan pub"
+    },
+    "hotFormMood": {
+      "0": "atmosfera u klanu trenutno",
+      "1": "savrsena. nemoj urec"
+    },
+    "lowMoodChat": {
+      "0": "jesam samo ja ili su svi nekako gotovi",
+      "1": "nismo gotovi. umorni. to je razlika. trening i dalje stoji"
+    },
+    "mousepadTalk": {
+      "0": "nova podloga. velika ko moj stol",
+      "1": "kolki ti je stol",
+      "2": "sad je to podloga"
+    },
+    "nameChange": {
+      "0": "razmisljam o promjeni nicka",
+      "1": "u koji",
+      "2": "isti, samo s xX sa svake strane"
+    },
+    "headsetEcho": {
+      "0": "necij mic odjekuje na ventu",
+      "1": "moj. u kupaoni sam. ovdje je tise"
+    },
+    "parentsCall": {
+      "0": "brb vecera",
+      "1": "to pise od 3. runde. sad je 22."
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. je to uopce bio mec",
+      "1": "malo skromnosti",
+      "2": "bilo je skromnosti. za njihovih {{them}}"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. mozemo se pravit da se ovo nije dogodilo",
+      "1": "ne. analiza dema u srijedu"
+    },
+    "aceCall": {
+      "0": "jel ovo bio moj ace",
+      "1": "upravo je pao tvoj ace",
+      "2": "ide na stranicu. u header. zauvijek"
+    },
+    "tkJoke": {
+      "0": "dva teamkilla veceras. igramo sad ffa",
+      "1": "samo srijedom"
+    },
+    "pistolsLost": {
+      "0": "opet smo izgubili obje pistol runde",
+      "1": "pistol runde su bacanje novcica. nas novcic je uklet"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. srce mi ovo ne moze podnijet",
+      "1": "imas ko 30 godina",
+      "2": "pa da. srce mi je staro"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "progovara! nasa tisina progovara!"
+    },
+    "fanMoment": {
+      "0": "ovaj klan mi je najdrazi dio tjedna",
+      "1": "bljak. isto"
+    },
+    "practiceNote": {
+      "0": "trening u srijedu. 20h. svi",
+      "1": "moze u pol 9",
+      "2": "moze u 20h"
+    },
+    "crosshairTalk": {
+      "0": "koju boju nisana koristite",
+      "1": "zelenu. kako je priroda zamislila",
+      "2": "cyan ekipa. mi bolje vidimo"
+    },
+    "vetBackPain": {
+      "0": "3 sata u ovoj stolici i sad mi kicma skripi",
+      "1": "i stolica skripi"
+    },
+    "streakWin": {
+      "0": "{{streak}} zaredom. sad smo pravi klan",
+      "1": "oduvijek smo bili pravi klan. samo smo gubili"
+    },
+    "teenCurfew": {
+      "0": "stari kaze da se pc gasi u 11 kad je sutra skola",
+      "1": "onda moramo dobit do 22:59"
+    },
+    "hsCount": {
+      "0": "kolko headshotova imam",
+      "1": "manje nego mislis, vise nego zasluzujes"
+    },
+    "awperDrop": {
+      "0": "moze mi netko dropat pusku iduci eco",
+      "1": "pusku? prosle runde ti je od mene stigao FLASH"
+    },
+    "supportFlashed": {
+      "0": "tko me flashao u 9. rundi",
+      "1": "to je bio pop flash. za protivnike. a ti gledas ravno u njega"
+    },
+    "coldNight": {
+      "0": "aim mi je na godisnjem",
+      "1": "poslat ce razglednicu"
+    },
+    "nervesBefore": {
+      "0": "vec me drma zbog {{nextVs}}",
+      "1": "to je za sest dana",
+      "2": "kod mene nervoza krene rano"
+    },
+    "lurkJoke": {
+      "0": "gdje nam je bio lurker u 14. rundi",
+      "1": "jos lurkam. saljite pomoc"
+    },
+    "czBotsJoke": {
+      "0": "sat vremena cz-a. nozem me skinuo bot Ringo",
+      "1": "Ringo je bolji od pola open divizije"
+    },
+    "patchNotes": {
+      "0": "u patch notesima pise 'popravljeni neki exploiti'",
+      "1": "koji",
+      "2": "ne pise. to je exploit"
+    },
+    "ratesArgument": {
+      "0": "cijeli mec su mi rateovi bili krivi. updaterate 20",
+      "1": "znaci igras dijaprojekciju. to objasnjava 8. rundu"
+    },
+    "hltvLurkers": {
+      "0": "netko u hltv chatu kaze da nam awp igra 'solidno'",
+      "1": "uokvirujem"
+    },
+    "ventEcho": {
+      "0": "tko god ima upaljene zvucnike na ventu. cujem se duplo",
+      "1": "nisam ja",
+      "2": "uvijek si ti"
+    },
+    "mircAway": {
+      "0": "* je away: jedem (od prije 3 dana)",
+      "1": "away poruka je starija od naseg klana"
+    },
+    "findRingerChan": {
+      "0": "veceras igram kao zamjena za bilo koga. awp ili puska. 60 ping",
+      "1": "mozes nam bit zamjena u 9",
+      "2": "mogu u pol 10. u 9 je vecera"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train nas srv, samo high skill, bez noobova, bez laga, bez plakanja",
+      "1": "znaci nitko"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} su se upisali u nasu knjigu gostiju. pise samo 'sreca'",
+      "1": "sreca 16 puta. uzimamo"
+    },
+    "siteDown": {
+      "0": "klanska stranica je pala",
+      "1": "limit prometa. netko je hotlinkao nas logo na forumu. slavni smo"
+    },
+    "newsBlurb": {
+      "0": "fragwire je napisao jednu recenicu o nasoj pobjedi nad {{vs}}",
+      "1": "jednu recenicu?",
+      "2": "dugu recenicu"
+    },
+    "fragMovieSong": {
+      "0": "anketa za pjesmu u frag movieju: rock ili techno",
+      "1": "techno. s bass dropom na svaki headshot",
+      "2": "posao je tvoj"
+    },
+    "xfireNudge": {
+      "0": "xfire kaze da igras cs u 4 ujutro",
+      "1": "xfire je cinkos"
+    },
+    "myspaceSong": {
+      "0": "na mom myspaceu sad svira nasa klanska himna",
+      "1": "imamo himnu?"
+    },
+    "lanCableHunt": {
+      "0": "tko ima moj dugi lan kabel",
+      "1": "plavi?",
+      "2": "plavi je kod mene. drzi mi prozor otvoren"
+    },
+    "cafeTea": {
+      "0": "igraonica ima nove monitore na 85hz",
+      "1": "al kava je i dalje grozna"
+    },
+    "mr12Nostalgia": {
+      "0": "u mr12 ovo bi bilo gotovo prije sat vremena",
+      "1": "u mr12 bi izgubili prije sat vremena"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Podsjetnik: popis mapa za ovu sezonu objavljen je na stranici lige. Custom mape nisu dopuštene."
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Podsjetnik: pauziranje i tihi plant nisu dopušteni, demo se čuva 48 sati, a sporovi se upućuju isključivo adminima."
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Rasporedi po tjednima su objavljeni. Mečevi se igraju u nedjelju u 21 h, osim ako se oba tima drukčije dogovore.",
+      "1": "i da, 21h po VASOJ vremenskoj zoni. prestanite pitat"
+    },
+    "smurfTalk": {
+      "0": "open je ove sezone pun smurfova",
+      "1": "ili smo samo losi. vise volim smurfove"
+    },
+    "wallTalk": {
+      "0": "znao je gdje sam. svaku rundu",
+      "1": "pa svaku rundu stojis na istom mjestu"
+    },
+    "sprayWar": {
+      "0": "netko je sprejao preko naseg spreja na t spawnu",
+      "1": "S CIME",
+      "2": "slikom bebe koja place. s nasim tagom"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Prilagođeni modeli igrača i skinovi nisu dopušteni na ligaškim mečevima. Dopušteni su isključivo zadani."
+    },
+    "dialupLag": {
+      "0": "sestra je digla slusalicu usred runde. izbacilo me",
+      "1": "to je u nekim drzavama predaja"
+    },
+    "demoCorrupt": {
+      "0": "demo mi je 0 kb",
+      "1": "opet snimka glavnog izbornika"
+    },
+    "lanFoodPlan": {
+      "0": "plan hrane za lan: pizza, jos pizze, banana za zdravlje",
+      "1": "ja cu pojest bananu. za ekipu"
+    },
+    "lanNerves": {
+      "0": "u lan dvorani je bas glasno",
+      "1": "nije glasno, to ti je srce"
+    },
+    "qualifierBrackets": {
+      "0": "bracketi su gore",
+      "1": "u skupini smrti smo. uvijek je skupina smrti"
+    },
+    "tsVsVent": {
+      "0": "teamspeak je bolji od venta",
+      "1": "reci to jos jednom i ides na klupu",
+      "2": "vent je bolji od teamspeaka"
+    },
+    "netsplit": {
+      "0": "* netsplit: pola kanala je izašlo",
+      "1": "ostalo nas je dvoje. dobro dvoje"
+    },
+    "predictionsUp": {
+      "0": "fragwire nam daje 55% protiv {{nextVs}}",
+      "1": "55. favoriti smo. to nikad nije dobro"
+    },
+    "cfgBackup": {
+      "0": "reinstal windowsa. cfg je nestao",
+      "1": "pravilo jedan: backup cfg-a. pravilo dva: backup cfg-a"
+    },
+    "pugAfter": {
+      "0": "pub poslije?",
+      "1": "pub. dust2 s 32 igraca i upaljenim ff. ko zivotinje"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. je to bio mec ili sta",
+      "1": "bilo je to zagrijavanje sa scoreboardom"
+    },
+    "closeLossReplay": {
+      "0": "jedna runda. JEDNA",
+      "1": "stalno vrtim zadnju rundu u glavi",
+      "2": "zadnja runda je bila ok. problem je bio force buy prije nje"
+    },
+    "pistolsWonChat": {
+      "0": "pistol runde su besplatna lova",
+      "1": "deagle one-tapovi. legende smo. male legende"
+    },
+    "pistolsLostChat": {
+      "0": "opet smo prosuli obje pistol runde",
+      "1": "usp me osobno mrzi"
+    },
+    "acedChat": {
+      "0": "jesmo pojeli ace",
+      "1": "pojeli smo ace",
+      "2": "super super super"
+    },
+    "streakChat": {
+      "0": "{{streak}} zaredom. nek netko javi mojoj mami",
+      "1": "mama ti je na ventu. zna"
+    },
+    "losingRunChat": {
+      "0": "mozda nam treba novo ime klana",
+      "1": "ime nije problem. retake na b je problem"
+    },
+    "lastPlaceChat": {
+      "0": "dno lige {{league}}. odlican pogled na sve",
+      "1": "sad mozemo samo gore. ili van. gore molim"
+    },
+    "tableCheck": {
+      "0": "provjera tablice: top tri smo",
+      "1": "prestani refreshat. azurira se nedjeljom"
+    },
+    "goingUpChat": {
+      "0": "ako zavrsimo u top dva, izlazimo iz divizije {{division}}",
+      "1": "i kamo idemo",
+      "2": "gore. idemo gore"
+    },
+    "cupRunChat": {
+      "0": "kup pohod se nastavlja",
+      "1": "nitko ne spominje rijec finale. nitko"
+    },
+    "cupOutChat": {
+      "0": "ispali smo iz kupa",
+      "1": "vise vremena za ligu valjda"
+    },
+    "lanSoda": {
+      "0": "na lanu su sokovi besplatni",
+      "1": "nisu besplatni. u kotizaciji su",
+      "2": "onda su placeni. treca limenka"
+    },
+    "lanHotel": {
+      "0": "wifi u hotelu ima jednu crticu",
+      "1": "dobro. spavaj. sutra igramo"
+    },
+    "rivalForumFire": {
+      "0": "forum od {{vs}} gori",
+      "1": "ne pisi nista. nek gori"
+    },
+    "rivalLossChat": {
+      "0": "poraz od {{vs}} je najgori",
+      "1": "/ignore na cijeli njihov klan. na sve"
+    },
+    "headToHead": {
+      "0": "nikad nismo dobili {{vs}}",
+      "1": "JOS ih nismo dobili"
+    },
+    "grudgeLaugh": {
+      "0": "kladim se da nam se bivsi clan sad smije",
+      "1": "nek se smije. smije se ko dial-up modem"
+    },
+    "theirAwper": {
+      "0": "njihov awper je veceras bio nestvaran",
+      "1": "zapisite gdje su stajali. skauting je besplatan"
+    },
+    "demoReminder": {
+      "0": "podsjetnik: cuvajte deme 48 sati nakon svakog meca lige {{league}}"
+    },
+    "resultsPosted": {
+      "0": "rezultati ovog tjedna su na stranici",
+      "1": "nas nije. dobili smo. molim vas"
+    },
+    "accuseRule": {
+      "0": "podsjetnik: bez javnih optuzbi. sporovi idu adminima, s demom",
+      "1": "a ako optuzim privatno u javnosti",
+      "2": "opomena izdana"
+    },
+    "scrimDefine": {
+      "0": "trazimo scrim, dust2, dobri smo",
+      "1": "definiraj dobri"
+    },
+    "scrimBeg": {
+      "0": "treba scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "treba zamjena za veceras, 1 igrac, bilo koji skill",
+      "1": "mora imat mic. ne smije disat u mic"
+    },
+    "fundLowChat": {
+      "0": "kasa je na ${{fund}}",
+      "1": "to su ko cetiri pizze. ili jedan server"
+    },
+    "fundHighChat": {
+      "0": "imamo love",
+      "1": "imamo lovu za server. to je drugo"
+    },
+    "realClan": {
+      "0": "lik u #find-a-scrim je rekao da smo 'pravi klan'",
+      "1": "uokviri to"
+    },
+    "noScrims": {
+      "0": "nitko nece scrim s nama",
+      "1": "ugled nam je ko retake na b. nije sjajan"
+    },
+    "overtimeAgain": {
+      "0": "opet produzeci",
+      "1": "toliko gubimo produzetke da bi trebali prodavat karte"
+    },
+    "heartRate": {
+      "0": "najtjesnija pobjeda cijele sezone",
+      "1": "puls mi je bio 190",
+      "2": "dobro. znaci da ti je stalo"
+    },
+    "inviteFridge": {
+      "0": "ugurali smo se u diviziju {{division}}. ozbiljna stvar",
+      "1": "oni imaju sponzore. mi imamo frizider"
+    },
+    "openSmurfChat": {
+      "0": "open divizija je puna smurfova",
+      "1": "ili smo losi. moze bit oboje"
+    },
+    "clanAce": {
+      "0": "ace veceras",
+      "1": "ciji",
+      "2": "nije bitno. klanski ace. svi smo acali"
+    }
+  }
+}

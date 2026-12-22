@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Kopiranje: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} mapa iz ove rotacije nije na ovom serveru.",
+    "notOnServer_few": "{{count}} mape iz ove rotacije nisu na ovom serveru.",
+    "notOnServer_other": "{{count}} mapa iz ove rotacije nije na ovom serveru.",
+    "yourGameHas": "Tvoja igra ima: {{maps}}.",
+    "copyThem": "Kopiraj ih",
+    "notInYourGame_one": "Ni u tvojoj igri nema:",
+    "notInYourGame_few": "Nema ih ni u tvojoj igri:",
+    "notInYourGame_other": "Nema ih ni u tvojoj igri:",
+    "gameBananaPage": "Stranica na GameBanani",
+    "getMaps": "Nabavi mape",
+    "getMapsNote": "pronalazi ih za ovaj server.",
+    "added": "Dodano iz tvoje igre za ovu rotaciju:",
+    "remove": "Ukloni",
+    "removing": "Uklanjanje…",
+    "removed": "Uklonjeno: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Igra se način {{mode}}, a {{count}} njegova mapa nije na ovom serveru.",
+    "notOnServer_few": "Igra se način {{mode}}, a {{count}} njegove mape nisu na ovom serveru.",
+    "notOnServer_other": "Igra se način {{mode}}, a {{count}} njegovih mapa nije na ovom serveru.",
+    "notOnServerBefore_one": "{{count}} mapa načina {{mode}} nije na ovom serveru.",
+    "notOnServerBefore_few": "{{count}} mape načina {{mode}} nisu na ovom serveru.",
+    "notOnServerBefore_other": "{{count}} mapa načina {{mode}} nije na ovom serveru.",
+    "copiedWhenSwitching": "Kopiraju se na server pri promjeni načina.",
+    "copyAfter": "Kopiraj ih sa stranice Načini kad se način promijeni.",
+    "rotation": "Njegova rotacija je u odjeljku „Rotacija i dodaci“ ›"
   }
 }

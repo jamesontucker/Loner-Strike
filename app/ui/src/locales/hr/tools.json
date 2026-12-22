@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · smjer {{degrees}}°",
   "getMap": "Nabavi mapu",
   "groups": {
-    "create": {
-      "label": "Izrada",
-      "blurb": "Gradi vlastite mape, načine igre, stvorenja i plugine."
+    "studios": {
+      "label": "Studiji",
+      "blurb": "Napravi vlastite mape, načine igre, oružja, klase, stvorenja i plugine."
     },
-    "mapTools": {
-      "label": "Alati za mape",
-      "blurb": "Pripremi bilo koju mapu za botove i igrače: popravi što nedostaje, nauči botove, imenuj mjesta, napravi radar."
+    "testFix": {
+      "label": "Testiraj i popravi",
+      "blurb": "Neka botovi isprobaju mapu ili način, a ti popravi ono što fali ili gdje zapinju."
     },
-    "personalize": {
-      "label": "Personalizacija",
-      "blurb": "Prilagodi igru sebi: nišan i tipke, tko su botovi, tvoj spray."
+    "mapExtras": {
+      "label": "Dodaci za mape",
+      "blurb": "Imenuj mjesta na mapi, napravi planove za njezine botove, napravi joj radar, razgledaj je i pregledaj teksture i modele."
     },
-    "watch": {
-      "label": "Gledanje i istraživanje",
-      "blurb": "Razgledaj mape, gledaj mečeve botova i demo snimke, pregledaj teksture i modele."
+    "watching": {
+      "label": "Gledaj",
+      "blurb": "Gledaj snimljene mečeve botova i svoje demo snimke."
+    },
+    "customize": {
+      "label": "Prilagodi",
+      "blurb": "Učini igru svojom: tvoj nišan i tipke, tko su botovi, tvoj spray."
     },
     "share": {
       "label": "Dijeljenje",
@@ -74,6 +78,18 @@
       "label": "Studio načina igre",
       "blurb": "Napravi način igre od čvorova i žica, zatim ga isprobaj s botovima i gledaj kako radi."
     },
+    "weapons": {
+      "label": "Studio oružja",
+      "blurb": "Napravi oružja, predmete i power-upove i isprobaj ih na 3D strelištu."
+    },
+    "skins": {
+      "label": "Studio skinova",
+      "blurb": "Vlastiti izgled za oružja, modele igrača i ruke: slike, boje i naljepnice, uživo u 3D-u."
+    },
+    "classes": {
+      "label": "Studio klasa",
+      "blurb": "Napravi vlastite vrste igrača, npr. Scouta ili Tenka, za bilo koji način igre."
+    },
     "creatures": {
       "label": "Studio stvorenja",
       "blurb": "Napravi stvorenja koja načini šalju na tebe: zombije, izvanzemaljce, turrete i bossove, s njihovim valovima."
@@ -88,7 +104,7 @@
     },
     "health": {
       "label": "Simulator mapa",
-      "blurb": "Botovi nekoliko minuta igraju meč na mapi; izvještaj pokazuje gdje se bore, padaju, zapinju ili nikad ne idu."
+      "blurb": "Botovi igraju cijeli meč izvan pogleda, a izvještaj pokazuje gdje se bore, padaju, zapinju ili nikad ne idu. Playtest je kad igraš ti."
     },
     "navfix": {
       "label": "Popravak nava",
@@ -98,9 +114,13 @@
       "label": "Callouti",
       "blurb": "Imenuj mjesta na mapi, da botovi govore gdje su i razumiju na što misliš."
     },
+    "tactics": {
+      "label": "Taktike",
+      "blurb": "Napravi planove za mapu: tko kamo ide, kad čekaju, što bacaju. Botovi ih izvode."
+    },
     "radar": {
       "label": "Izrada radara",
-      "blurb": "Napravi overview mape: sliku odozgo koju vide gledatelji i HLTV gledatelji, nacrtanu iz mape."
+      "blurb": "Napravi radar mape (njezin overview): sliku odozgo koju vide gledatelji i HLTV gledatelji, nacrtanu iz mape."
     },
     "playercfg": {
       "label": "Nišan i config",
@@ -137,6 +157,10 @@
     "balance": {
       "label": "Ravnoteža načina igre",
       "blurb": "Botovi igraju način igre nekoliko puta na svakoj razini; vidi koja strana češće pobjeđuje i za koliko."
+    },
+    "botchat": {
+      "label": "Chat botova",
+      "blurb": "Što botovi govore: pregledaj svaku repliku, isključi replike i napiši vlastite, s tim tko ih govori i kada."
     }
   },
   "replaysComeMapSimulator": "Replayi dolaze iz Simulatora mapa: botovi igraju mapu, a ti gledaš kamo su išli.",

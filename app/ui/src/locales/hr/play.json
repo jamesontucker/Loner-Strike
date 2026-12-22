@@ -5,7 +5,11 @@
     "note": "Svaki način pamti svoje postavke. Na svakoj kartici piše koliko ga dobro botovi <nowrap>igraju.</nowrap>",
     "getMore": "Nabavi još načina",
     "pick": "Odaberi način",
-    "community": "Još načina iz Zajednice →"
+    "community": "Još načina iz Zajednice →",
+    "search": "Traži načine",
+    "recent": "Nedavno igrano",
+    "all": "Svi načini",
+    "noMatch": "Nijedan način ne odgovara upitu „{{q}}“."
   },
   "launch": {
     "opening": "Otvaranje igre {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Ponovno pokretanje igre {{game}}…",
     "restartingOn": "Ponovno pokretanje igre {{game}} na mapi {{map}}…",
     "startAgain": "Još se nije otvorila? Pokreni ponovno",
-    "restartPlayMode": "Restartaj igru {{game}} i igraj način {{mode}} na mapi {{map}}",
-    "restartPlay": "Restartaj igru {{game}} i igraj mapu {{map}}",
+    "restartAndPlay": "Restartaj i igraj",
     "playMode": "Igraj način {{mode}} na mapi {{map}}",
     "play": "Igraj {{map}}",
     "restartingShort": "Ponovno pokretanje…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Pokreni igru",
     "openOnComputer": "Igra {{game}} je otvorena na računalu. Pokreni igru tamo iz njezina izbornika New Game ili je zatvori i pokreni ovdje.",
-    "openNotHosting": "Igra {{game}} je otvorena, ali ne hosta igru. Odaberi sve ovdje i Loner-Strike će je ponovno pokrenuti u tvoju igru, ili je pokreni iz njezina izbornika New Game.",
-    "intro": "Odaberi način, mapu i botove. Loner-Strike sam pokreće igru i spaja se.",
     "openMods": "Otvori Modove",
     "stuck": "Još se ne spaja? Popravi to na stranici Modovi.",
-    "fineTune": "Doradi to na stranicama <bots>Botovi</bots>, <rules>Pravila</rules> ili <addons>Dodaci</addons> i promijeni bilo što kasnije, ovdje ili tipkom F3 u igri.",
-    "or": "Ili",
-    "openingLower": "otvaranje igre {{game}}…",
-    "openMenu": "otvori {{game}} u glavnom izborniku"
+    "more": "Više: <bots>Botovi</bots>, <rules>Pravila</rules>, <addons>Dodaci</addons>",
+    "openMainMenu": "Otvori glavni izbornik"
   },
   "field": {
     "mode": "Način",
@@ -58,21 +57,16 @@
     "modesFailed": "Učitavanje načina nije uspjelo",
     "retry": "Ponovi",
     "loadingModes": "Učitavanje načina…",
-    "modeInfo": "Način u kojem se igra pokreće. Svaki način pamti svoje postavke, a možeš ga promijeniti kad uđeš.",
     "map": "Mapa",
-    "mapInfo": "Prvo dolaze nedavno igrane i omiljene mape, zatim mape napravljene za ovaj način. Otvori popis i tipkaj za pretragu.",
     "timeLimit": "Vremensko ograničenje",
-    "timeLimitInfo": "Koliko mapa traje prije sljedeće. „Bez“ igra dok je ne promijeniš.",
     "asMode": "Kako je zadano u načinu",
     "none": "Bez",
     "noBots": "Bez",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Uključeno: meci i granate ozljeđuju i tvoj tim.",
     "off": "Isključeno",
     "on": "Uključeno",
     "bots": "Botovi",
-    "botsInfo": "Koliko botova igra. Svaki zauzima slot igrača, pa ostavi mjesta za prijatelje.",
     "difficulty": "Težina botova",
     "difficultyInfo": "Koliko su botovi pametni: koliko su svjesni situacije, njihova taktika, kako se kreću kao tim. Nišanjenje i reakcije dolaze iz stila botova. „Teško“ odgovara većini stilova.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Stručnjak"
     },
     "style": "Stil botova",
-    "styleInfo": "Kako botovi nišane, reagiraju i ponašaju se: od novih igrača do sumnjivo dobrih. „Miješani lobby“ svakom botu daje vlastitu razinu, kao na pravom serveru."
+    "styleGroup": {
+      "1": "Opušteno",
+      "2": "Kao pravi server",
+      "3": "Dobri igrači",
+      "4": "Jako teško"
+    },
+    "botsSame": "Isto kao na stranici <bots>Botovi</bots> · promjene vrijede kad pokreneš igru"
+  },
+  "rules": {
+    "line": "Pravila: {{time}}, {{fire}}",
+    "asMode": "vremensko ograničenje načina",
+    "noLimit": "bez vremenskog ograničenja",
+    "fireOn": "friendly fire uključen",
+    "fireOff": "friendly fire isključen"
   },
   "jump": {
     "title": "Uskoči odmah",
-    "note": "Pokreće odmah s postavkama iznad."
+    "note": "Pokreće odmah s postavkama iznad.",
+    "noneForMode": "Za način {{mode}} još nema mapa. <link>Nabavi mape</link> napravljene za njega."
   },
   "live": {
     "changingMap": "Promjena mape: {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Igraj",
     "loadingPreset": "Učitavanje preseta „{{name}}“…",
     "gameMode": "Način igre",
+    "switchMode": "Promijeni način…",
     "reloads": "Promjena ponovno učitava mapu.",
     "changeMapAsk": "Prijeći na mapu {{map}}? Svi koji igraju prelaze na nju.",
-    "changeMap": "Promijeni mapu"
+    "changeMap": "Promijeni mapu",
+    "keyOverlay": "U igri {{key}} otvara overlay: botovi, naredbe, runda i mape bez izlaska iz igre. <link>Postavke › Overlay</link>",
+    "keyMenu": "U igri {{key}} otvara Loner-Strikeov izbornik u igri. <link>Postavke › Overlay</link>",
+    "keyTaken": "{{key}} u tvojoj igri već radi „{{cmd}}“ pa overlay još nema tipku: <link>odaberi drugu u „Postavke › Overlay“</link>.",
+    "keyOff": "Tipka za overlay je isključena: napiši /overlay u igri ili <link>uključi tipku u „Postavke › Overlay“</link>."
   },
   "maps": {
     "recent": "Nedavno igrano",
@@ -110,14 +123,20 @@
     "forThisMode": "Mape za ovaj način",
     "search": "Traži mape",
     "label": "Mape",
-    "noMatchGetMore": "Nijedna mapa ne odgovara. Nađi još na stranici <link>Nabavi još</link>.",
+    "noMatchGetMore": "Nijedna mapa ne odgovara. Nađi još preko <link>Nabavi mape</link>.",
     "favorite": "omiljena",
-    "recentShort": "Nedavno"
+    "recentShort": "Nedavno",
+    "otherMaps": "Ostale mape",
+    "showAll": "Prikaži sve mape",
+    "includeZm": "Uključi stare zm_ escape mape",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Mapa {{map}} nije napravljena za način {{mode}} pa se možda neće dobro igrati. Probaj <pick>{{other}}</pick>.",
+    "notForModeGet": "Mapa {{map}} nije napravljena za način {{mode}} pa se možda neće dobro igrati. <link>Nabavi mape</link> napravljene za njega."
   },
   "switch": {
     "noFavorites": "Još nema omiljenih mapa. Označi mape zvjezdicom na <link>stranici Mape</link>.",
     "noRecent": "Još nije igrana nijedna mapa.",
-    "noMaps": "Još nema mapa. Nabavi ih na stranici <link>Nabavi još</link>.",
+    "noMaps": "Još nema mapa. Nabavi ih preko <link>Nabavi mape</link>.",
     "label": "Igraj {{mode}}",
     "same": "Već igraš ovaj način. Odaberi mapu na koju želiš prijeći.",
     "pick": "Odaberi mapu na kojoj ćeš ga igrati. Način pamti svoje postavke.",

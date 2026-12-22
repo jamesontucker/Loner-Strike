@@ -33,15 +33,47 @@
     "autoNote": "Pita prije nego što išta instalira.",
     "autoLabel": "Provjeri ažuriranja pri pokretanju Loner-Strikea"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike preko tvoje igre: Career, botovi, naredbe i mape bez izlaska iz nje.",
+    "onComputer": "Postavke overlaya su na računalu na kojem radi Loner-Strike.",
+    "phoneNote": "Otvori overlay na mobitelu: uključi pristup s mobitela u „Koristi na mobitelu“, a zatim skeniraj QR kod. Pristup s mobitela: {{state}}.",
+    "on": "uključen",
+    "off": "isključen",
+    "phoneLink": "Koristi na mobitelu →",
+    "looks": "Kako izgleda",
+    "looksNote": "Pregled overlaya u igri i što gdje radi (Windows, Mac, Linux).",
+    "looksLink": "Kako izgleda →",
+    "moved": "„Kako izgleda“ prikazuje ovo preko slike igre; stranica Večer meča u načinu Career ima isti pregled.",
+    "key": "Tipka za overlay",
+    "keyPick": "Tipka za overlay",
+    "keyNote": "Pritisni {{key}} u igri koju pokrećeš ili u koju ulaziš iz Loner-Strikea: overlay se otvara sa slobodnim mišem. Pritisni je ponovno, Esc ili „Natrag u igru“, ili klikni u igru, i ponovno igraš. Loner-Strike sam veže tipku u datoteci userconfig.cfg igre; tvoje ostale tipke ostaju kakve jesu.",
+    "keyOff": "Isključeno: za overlay nije vezana nijedna tipka. Napiši /overlay u igri ili veži tipku na ls_overlay.",
+    "keyMenu": "Izbornik u igri je uključen, pa ova tipka otvara izbornik.",
+    "keyTaken": "{{key}} u tvojoj igri već radi „{{cmd}}“, pa se ne koristi za overlay. Odaberi drugu tipku."
+  },
+  "jump": {
+    "label": "Odjeljci postavki",
+    "new": "novo",
+    "withNew": "{{part}} (novo)",
+    "updateWaiting": "Čeka ažuriranje",
+    "groups": {
+      "general": "Općenito",
+      "game": "Igra",
+      "online": "Online",
+      "data": "Podaci i pomoć"
+    }
+  },
   "phone": {
     "title": "Koristi na mobitelu",
     "note": "Upravljaj igrom s mobitela na istom Wi-Fiju.",
     "access": "Pristup s mobitela",
     "accessNote": "Spojiti se mogu samo mobiteli koji skeniraju kod. Isključi ga kad ti ne treba.",
+    "ownNetwork": "Samo za tvoju mrežu, npr. kućni Wi-Fi. Veza s mobitelom nije šifrirana, pa je ne uključuj na LAN partyju, u kafiću, školi ni na bilo kojem drugom zajedničkom Wi-Fiju: netko drugi ondje mogao bi uhvatiti kod za prijavu mobitela.",
     "qrAlt": "QR kod za otvaranje Loner-Strikea na mobitelu",
     "scan": "Skeniraj kamerom mobitela.",
     "orOpen": "Ili otvori ovu adresu na mobitelu i dodaj je na početni zaslon:",
-    "firstVisit": "Prvi posjet treba kod (nalazi se u QR-u). Nakon toga mobitel ostaje prijavljen.",
+    "firstVisit": "Prvi posjet treba kod (nalazi se u QR-u). Nakon toga mobitel ostaje prijavljen dok ga koristiš, a odjavljuje se nakon 30 dana bez korištenja.",
     "windowsPrivate": "Ako ga mobitel ne može otvoriti, Windows možda misli da je ovaj Wi-Fi javan: u Postavkama, Mreža i internet, otvori svoj Wi-Fi i odaberi Privatna mreža.",
     "macFirewall": "Ako je tvoj Mac pitao smije li Loner-Strike primati dolazne veze, odaberi Dopusti. Za kasniju promjenu: Postavke sustava, Mreža, Vatrozid.",
     "loadFailed": "Pristup s mobitela nije se učitao.",
@@ -57,6 +89,28 @@
     "changeFailed": "Promjena pristupa s mobitela nije uspjela.",
     "turningOn": "Uključivanje pristupa s mobitela…",
     "turningOff": "Isključivanje pristupa s mobitela…"
+  },
+  "access": {
+    "title": "Pristupačnost",
+    "colorVision": "Raspoznavanje boja",
+    "colorVisionNote": "Boje koje tvoje oči jasno razlikuju, plus oblici i riječi svugdje gdje je nešto govorila samo boja: dobivene i izgubljene runde, dobro i loše, statusne točkice, boje timova i grafikoni. Na ovom računalu i na tvom mobitelu.",
+    "cvOff": "Uobičajene boje",
+    "cvOffNote": "Maslinaste i zlatne boje Loner-Strikea.",
+    "cvDeut": "Crveno-zeleno (deuteranopija)",
+    "cvDeutNote": "Zelena i crvena izgledaju slično. Najčešća vrsta. Plava znači dobro, narančasta loše.",
+    "cvProt": "Crveno-zeleno (protanopija)",
+    "cvProtNote": "Crvena izgleda tamno i slično zelenoj. Plava znači dobro, narančasta loše.",
+    "cvTrit": "Plavo-žuto (tritanopija)",
+    "cvTritNote": "Plava i zelena izgledaju slično, kao i žuta i ružičasta. Tirkizna znači dobro, crvena loše.",
+    "preview": "Kako izgleda:",
+    "wonLost": "dobivena, izgubljena",
+    "running": "radi",
+    "trouble": "treba pogledati",
+    "good": "dobro",
+    "bad": "loše",
+    "terrorists": "Teroristi",
+    "cts": "Protuteroristi",
+    "saving": "Spremanje raspoznavanja boja…"
   },
   "app": {
     "title": "Aplikacija",
@@ -92,7 +146,19 @@
     "choosing": "Odabir…",
     "choosingFolder": "Odabir foldera…",
     "pickInfo": "Za igru koju Loner-Strike nije sam pronašao, npr. na drugom disku. Dodani folderi navedeni su iznad; „Zaboravi“ samo miče jedan s popisa i ništa ne briše.",
-    "added": "Dodano. Pokreni potpuno postavljanje da postaviš igru u njemu."
+    "added": "Dodano. Pokreni potpuno postavljanje da postaviš igru u njemu.",
+    "folders": "Half-Life folderi u kojima Loner-Strike traži:",
+    "mapsTitle": "Mape",
+    "autoRadar": "Napravi radare za mape koje ih nemaju",
+    "autoRadarNote": "Mapa bez overviewa (pogleda na mapu odozgo koji vide gledatelji) dobiva ga u pozadini, nacrtanog iz same mape, a igrači koji ulaze na tvoje servere preuzimaju ga s mapom. Postojeći se nikad ne zamjenjuje.",
+    "autoRadarMaking": "Izrada radara za mapu {{map}}…",
+    "elsewhere": {
+      "title": "Tražiš postavku iz igre?",
+      "playercfg": "Nišan, miš, tipke, zvuk i video: <link>Nišan i config</link> u odjeljku Zbirka.",
+      "play": "Botovi, pravila rundi i efekti za igre koje pokrećeš: <bots>Botovi</bots>, <rules>Pravila</rules> i <fun>Efekti</fun> na stranici Igraj.",
+      "server": "Postavke dediciranog servera: njegova stranica u odjeljku Hostaj.",
+      "jump": "Ili upiši naziv postavke u „Skoči na“ ({{key}}): nalazi i pojedinačne postavke."
+    }
   },
   "serversDir": {
     "title": "Folder servera",
@@ -196,6 +262,7 @@
     "removeFailed": "Uklanjanje Loner-Strikea iz igre {{game}} nije uspjelo. Ništa drugo nije izbrisano.",
     "deleting": "Brisanje servera i podataka aplikacije…",
     "done": "Sve je uklonjeno. Loner-Strike se zatvara.",
+    "doneKept": "Sve što pripada Loner-Strikeu je uklonjeno.",
     "removing": "Uklanjanje svega…",
     "quitting": "Zatvaranje…",
     "left": "Sve ostalo je uklonjeno, ali ovo se nije moglo izbrisati. Izbriši ručno:",
@@ -212,5 +279,122 @@
     "away": "Serveri na drugim strojevima ostaju netaknuti i nastavljaju raditi: {{servers}}. Da ugasiš i neki od njih, prvo ga izbriši na stranici Serveri.",
     "sure": "Razumijem da se ovo ne može poništiti",
     "cancel": "Odustani"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career trenuci na radnoj površini ovog računala: večeri mečeva, poruke, ponude. Klikni jedan da otvoriš njegovu stranicu.",
+    "saving": "Spremanje…",
+    "loading": "Učitavanje obavijesti…",
+    "master": "Career obavijesti",
+    "masterNote": "Prekidač za sve njih. Kad je isključen, Career nikad ne iskače.",
+    "what": "Što šalje obavijest",
+    "whatNote": "Zadane postavke prate Živi svijet tvoje Career igre ({{preset}}). Svaku od njih možeš promijeniti.",
+    "presets": {
+      "focused": "Usredotočen",
+      "standard": "Živahan",
+      "full": "Pun"
+    },
+    "reset": "Vrati zadano",
+    "changed": "promijenjeno",
+    "kinds": {
+      "night": {
+        "name": "Večeri mečeva",
+        "note": "Stvarno vrijeme: 30 minuta prije večeri meča i kad počne."
+      },
+      "sim": {
+        "name": "Gotove simulirane večeri",
+        "note": "Kad tvoji botovi odigraju preskočenu večer, s rezultatom."
+      },
+      "message": {
+        "name": "Poruke iz svlačionice",
+        "note": "Suigrač ili kanal klana traži odgovor."
+      },
+      "scrim": {
+        "name": "Zahtjevi za scrim",
+        "note": "Klan traži scrim za ovaj tjedan."
+      },
+      "transfer": {
+        "name": "Otimanje igrača i ponude za transfer",
+        "note": "Drugi klan želi jednog od tvojih igrača."
+      },
+      "results": {
+        "name": "Rezultati lige",
+        "note": "Ostali mečevi lige, odigrani dok te nije bilo."
+      },
+      "taunt": {
+        "name": "Provokacije rivala",
+        "note": "Rival provocira u #find-a-scrim."
+      },
+      "cup": {
+        "name": "Pozivnice za kup",
+        "note": "Vikend kup na koji se možeš prijaviti ili ga pustiti."
+      },
+      "worlds": {
+        "name": "Kvalifikacije: {{worldLan}}",
+        "note": "Tvoj klan ide na LAN {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofeji i nagrade",
+        "note": "Trofej, titula, gravirano oružje ili clutch naljepnica."
+      }
+    },
+    "idle": "Tvoj tempo: podsjetnik kad te čeka sljedeća večer",
+    "idleNote": "Jedan blagi podsjetnik „sljedeća večer je spremna“ nakon tri dana bez igranja. Nikad više od jednom po večeri.",
+    "how": "Kako stižu",
+    "background": "Samo kad je Loner-Strike u pozadini",
+    "backgroundNote": "Ono što već gledaš u aplikaciji nikad ne iskače.",
+    "batch": "Grupiraj ih",
+    "batchNote": "Više njih odjednom stiže kao jedna: „3 nove poruke u #ascension“.",
+    "quiet": "Tihi sati",
+    "quietNote": "U tim satima ništa ne iskače. Ono što stigne dolazi zajedno poslije.",
+    "from": "Od",
+    "to": "Do",
+    "inGame": "Nikad dok si u igri: čekaju da izađeš iz nje.",
+    "keep": {
+      "tray": {
+        "title": "Drži Loner-Strike pokrenutim u traci sustava dok je aktivna Career igra u stvarnom vremenu",
+        "note": "Isključeno dok to ne uključiš. Zatvaranje prozora tada ga skriva umjesto gašenja, pa podsjetnici u stvarnom vremenu i dalje stižu. Nikad se ne pokreće s računalom i nikad ne radi nakon izlaska: ikona u traci sustava pokazuje sljedeću večer i ima „Izađi“."
+      },
+      "menuBar": {
+        "title": "Drži Loner-Strike pokrenutim u traci s izbornicima dok je aktivna Career igra u stvarnom vremenu",
+        "note": "Isključeno dok to ne uključiš. Zatvaranje prozora tada ga skriva umjesto gašenja, pa podsjetnici u stvarnom vremenu i dalje stižu. Nikad se ne pokreće s tvojim Macom i nikad ne radi nakon izlaska: ikona u traci s izbornicima pokazuje sljedeću večer i ima „Izađi“."
+      },
+      "unavailable": "Ovo računalo ne može prikazati ikonu u traci sustava (treba biblioteku AppIndicator, libayatana-appindicator3), pa zatvaranje prozora i dalje gasi aplikaciju."
+    },
+    "permission": {
+      "askTitle": "macOS će prvo pitati",
+      "ask": "macOS jednom pita smije li Loner-Strike prikazivati obavijesti.",
+      "allow": "Dopusti obavijesti",
+      "asking": "Slanje upita macOS-u…",
+      "deniedTitle": "macOS blokira obavijesti Loner-Strikea",
+      "denied": "Uključi ih u „Postavke sustava › Obavijesti › Loner-Strike“.",
+      "openSettings": "Otvori Postavke sustava",
+      "opening": "Otvaranje…"
+    },
+    "test": {
+      "title": "Isprobaj",
+      "send": "Pošalji probnu obavijest",
+      "sending": "Slanje…",
+      "sent": "Poslano. Pogledaj u kut zaslona."
+    },
+    "click": {
+      "windows": "Klikni obavijest da otvoriš njezinu stranicu, na zaslonu ili kasnije u centru obavijesti.",
+      "mac": "Klikni obavijest, u banneru ili u Centru obavijesti, da otvoriš njezinu stranicu.",
+      "linux": "Klikni obavijest da otvoriš njezinu stranicu, i s popisa obavijesti dok Loner-Strike radi (na radnim okruženjima čije obavijesti primaju klikove: GNOME, KDE i većina drugih)."
+    },
+    "summary": "Obavijesti: uključeno {{on}} od {{all}} vrsta.",
+    "summaryOff": "Obavijesti su isključene.",
+    "open": "Postavke obavijesti"
+  },
+  "reminders": {
+    "title": "Podsjetnici",
+    "upNext": "Sljedeće",
+    "next": "{{kind}} protiv klana {{vs}} na mapi {{map}}",
+    "nextAt": "{{when}}: {{kind}} protiv klana {{vs}} na mapi {{map}}",
+    "kinds": {
+      "match": "Večer meča",
+      "scrim": "Scrim",
+      "cup": "Kolo kupa"
+    }
   }
 }
