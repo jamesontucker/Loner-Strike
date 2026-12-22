@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} gaidīja tavu atbildi. Tu neatbildēji līdz nākamajam vakaram, tāpēc klans to saprata šādi:",
+  "noAnswerAll": "Neviens neatbildēja līdz nākamajam vakaram, tāpēc klans to saprata šādi:",
+  "ui": {
+    "why": "Kas notiek",
+    "does": "Ko tas dara",
+    "nothing": "Tikai vārdi: nekas nemainās",
+    "defaultNote": "Ja neatbildēsi, pirms sākas nākamais vakars, tavā vietā tiks izvēlēta {{n}}. atbilde.",
+    "mustAnswer": "Atbildi uz šo, pirms sākas nākamais vakars.",
+    "showEffects": "Rādīt, ko dara katra atbilde",
+    "hideEffects": "Paslēpt, ko dara katra atbilde",
+    "waiting": "Gaida tavu atbildi",
+    "cantAfford": "Klana kasē ir ${{fund}}: šim nepietiek."
+  },
+  "fx": {
+    "feelUp": "{{who}}: attieksme pret tevi uzlabojas",
+    "feelUpBig": "{{who}}: attieksme pret tevi krietni uzlabojas",
+    "feelDown": "{{who}}: attieksme pret tevi pasliktinās",
+    "feelDownBig": "{{who}}: attieksme pret tevi krietni pasliktinās",
+    "moraleUp": "{{who}}: morāle aug",
+    "moraleDown": "{{who}}: morāle krīt",
+    "otherUp": "{{who}}: attieksme pret tevi uzlabojas",
+    "otherDown": "{{who}}: attieksme pret tevi pasliktinās",
+    "teamUp": "Visa klana morāle aug",
+    "teamDown": "Visa klana morāle krīt",
+    "fundOut": "${{n}} no klana kases",
+    "fundIn": "${{n}} klana kasē",
+    "start": "{{who}} spēlē nākamajā mačā (pamatsastāva spēlētājs ar vājāko formu sēž rezervē)",
+    "sitOut": "{{who}} izlaiž nākamo maču (spēlē rezervists)",
+    "sitOutNoBench": "Rezervē neviena nav, tāpēc {{who}} tomēr spēlē nākamo maču",
+    "heatUp": "Sāncensība saasinās",
+    "heatDown": "Sāncensība atslābst",
+    "repUp": "Tava klana reputācija aug",
+    "repDown": "Tava klana reputācija krīt",
+    "remembersGood": "{{who}} to atcerēsies (laba atmiņa)",
+    "remembersBad": "{{who}} to atcerēsies (sāpīga atmiņa)",
+    "someone": "Klana biedrs",
+    "morale": "Morāle maina to, kā boti spēlē: ar zemu morāli viņi biežāk tiltojas un pavirši spēlē klačus, ar augstu – stabilāk."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} skrimā pret klanu {{vs}} spēlēja vislabāk no visiem (kili: {{k}}, nāves: {{d}}). Tavs vārds pēc laba vakara uzlabo attieksmi pret tevi.",
+    "scrimWorst": "Skrimā visgrūtākais vakars klanā bija spēlētājam {{asker}} (kili: {{k}}, nāves: {{d}}), kamēr {{star}} vilka komandu. Tas, kā tu to uztversi, ietekmēs morāli pirms mača.",
+    "move": "{{asker}} mača vakarā nevar spēlēt parastajā laikā. Mača pārcelšana patur spēlētāju sastāvā, bet kaitina klana agro gulētāju; aizvietotājs nozīmē, ka spēlē rezervists.",
+    "poach": "Klans {{vs}} mēģina savervēt spēlētāju {{asker}}. Krekli par klana kases naudu parāda, ka tev rūp; ja ļausi aiziet, tas sāpēs.",
+    "afterWin": "Jūs uzvarējāt klanu {{vs}} ar {{us}}-{{them}}. {{asker}} ir labā noskaņojumā: šis ir brīvs brīdis klana gara stiprināšanai.",
+    "afterLoss": "Jūs zaudējāt ar {{us}}-{{them}}, un {{asker}} vaino spēlētāju {{blamed}} (pirmās nāves raundā: {{od}}). Atbalstītā spēlētāja attieksme pret tevi uzlabosies, otra – pasliktināsies.",
+    "rivalTaunt": "Spēlētājs no klana, ar kuru tikko spēlējāt, runā kanālā #find-a-scrim. Pieklājīga atbilde notur mieru; trash talk saasina sāncensību.",
+    "rivalSalty": "Spēlētājs no klana, kuru tikko uzvarējāt, attaisnojas kanālā #find-a-scrim. Cēla atbilde notur mieru; ņirgāšanās saasina sāncensību.",
+    "bench": "{{asker}} sēž rezervē un grib spēlēt. Ja to apsoli, nākamajā mačā spēlētājs ieņems vietu tam pamatsastāva biedram, kam vājākā forma.",
+    "late": "{{asker}}: morāle pašā zemākajā punktā, turklāt kavē. Ja pagaidīsi, noskaņojums uzlabosies; aizstājējs nozīmē nākamā mača izlaišanu.",
+    "cheat": "Pēc laba vakara kāds nosauca spēlētāju {{asker}} par čīteri. Nostāties spēlētāja pusē vairo uzticību; šaubas to grauj.",
+    "dues": "Jāmaksā spēļu servera rēķins. To var samaksāt no kases, klans var samesties, vai tu vari vilcināties (cilvēki atceras, kurš vilcinājās).",
+    "kid": "Spēlētāja {{asker}} bērns skatījās maču. Mazs brīdis, bet spēlētājam tas nozīmē ļoti daudz.",
+    "music": "{{asker}} sagatavoja iesildīšanās CD, ko atskaņot Ventā. Muļķīgi, bet tā spēlētājs uzmundrina klanu.",
+    "strat": "{{asker}} domā, ka atrada slepenu vietu. Ja uzklausīsi, parādīsi, ka spēlētāja viedoklis tev ir svarīgs.",
+    "tired": "{{asker}} ir vājā formā un ar nogurumu. Ja liksi atpūsties, parādīsi, ka uzticies klanam; ja spiedīsi spēlēt, spēlētājs paliek sastāvā, un tas neko citu nemaksā.",
+    "pcBroke": "Spēlētāja {{asker}} dators nomira vakarā pirms mača. Remonta apmaksa saglabā pilnu spēku; klēpjdators nozīmē vājāku vakaru; vai arī spēlē rezervists.",
+    "lifeAway": "Spēlētājam {{asker}} reālajā dzīvē tuvojas kaut kas svarīgs. Ja dosi laiku, būs apmierinātība; ja spiedīsi palikt, kritīs morāle.",
+    "claimDemo": "Klans {{vs}} saka, ka {{name}} čīto, un līgas admini grib pārskatīt demo. Ja to nosūti, vārds parasti tiek attīrīts un reputācija aug; ja ignorē, baumas aug.",
+    "sponsorOffer": "Vietējs veikals grib savu logo uz tava klana. Tas katru nedēļu nedaudz maksā.",
+    "poachOffer": "Cits klans grib pieņemt spēlētāju {{asker}}. Paturēt, ļaut aiziet vai pārdot: tas maina tavu sastāvu un kasi.",
+    "pickupFind": "{{asker}} spēlēja pickup spēli kopā ar spēlētāju {{name}}, kam gāja labi. Uzaicinājums uz atlasi ļauj redzēt īstos skaitļus, pirms kādu pieņem klanā."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} var izlaist maču pret klanu {{nextVs}}, un rezervē tev neviena nav. Tajos laikos vietu aizpildīja aizstājējs no #findringer; šeit vienu vakaru var aizstāt bota draugs (sadaļā „Komanda” › „Ņemt aizstājēju”).",
+      "say": {
+        "0": "svētdien brālēna kāzas. es esmu dj",
+        "1": "mājās varbūt būšu ap 9:30",
+        "2": "ja ne, #findringer kādi 40 cilvēki idlo"
+      },
+      "choices": {
+        "0": {
+          "label": "9os esi mājās. mums vajag piecus",
+          "reply": "ok. pirmajai dejai uzlikšu cs tēmu"
+        },
+        "1": {
+          "label": "ej. atradīšu aizstājēju",
+          "reply": "leģenda. atved kādu, kas čeko stūrus",
+          "hint": "Pirms mača sadaļā „Komanda” ar pogu „Ņemt aizstājēju” paņem bota draugu. Bez tā {{name}} tomēr spēlē."
+        },
+        "2": {
+          "label": "dj no venta. mēs dzirdēsim",
+          "reply": "tad 1. raundā lieku makarēnu"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "Klans {{vs}} zaudēja ar {{us}}-{{them}} un iesniedza protestu līgas {{league}} adminiem. Protests, uz kuru atbild ar demo, parasti noplok; publisks strīds nevienam vārdu neuzlabo.",
+      "say": {
+        "0": "[{{league}}] Klans {{vs}} ir iesniedzis protestu par jūsu maču ({{us}}-{{them}}). Norādītais iemesls: „nereģistrēts spēlētājs, rates”",
+        "1": "[{{league}}] Lūdzam 48 stundu laikā atbildēt, iesniedzot demo un ekrānuzņēmumus. Neapspriediet to publiskos kanālos."
+      },
+      "choices": {
+        "0": {
+          "label": "aizsūti demo un skrīnus",
+          "reply": "[{{league}}] Saņemts. Protests slēgts, rezultāts paliek spēkā. gg"
+        },
+        "1": {
+          "label": "ieliec viņu protestu forumā un pasmejies",
+          "reply": "[{{league}}] Protestu publicēšana ir pret noteikumiem. Izteikts brīdinājums."
+        },
+        "2": {
+          "label": "ignorē",
+          "reply": "[{{league}}] Atbilde nav saņemta. Rezultāts paliek spēkā, bet admini to ir atzīmējuši."
+        }
+      }
+    },
+    "flashBug": {
+      "context": "Klans {{vs}} saka, ka {{name}} meta flešbagus (flešu caur vietu, kur tas apžilbina, bet nav redzams). Līgas to aizliedza; WCG tas maksāja trīs raundus. Atbalstīt savu spēlētāju ir lojāli; pārbaudīt – godīgi.",
+      "say": {
+        "0": "{{vs}} uztaisīja topiku. \"FLASHBUG ABUSE\" ar caps",
+        "1": "saka ka es speciāli metu caur sienu",
+        "2": "es metu sienā. tas izgāja cauri. sienas vaina"
+      },
+      "choices": {
+        "0": {
+          "label": "mēs bugus nelietojam. topika beigas",
+          "reply": "postoju gifu ar savu nevainīgo seju"
+        },
+        "1": {
+          "label": "aizsūti demo. ja tas ir buga spots, vairs to nelietojam",
+          "reply": "labi. bet ja tas nav bugs, gribu atvainošanos ar caps"
+        },
+        "2": {
+          "label": "beidz tur mest. forfeits nav tā vērts",
+          "reply": "ok. bet spots bija ļoti labs"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Līga {{league}} drīz slēdz sastāvus: pēc tam neviens nevar pievienoties vai aiziet līdz sezonas beigām (tā laika noteikums pret sastāva piepumpēšanu pirms izslēgšanas spēlēm). Šis ir pēdējais brīdis kādu pieņemt vai atlaist sadaļā „Atlase”.",
+      "say": {
+        "0": "sastāvu slēgšana pēc {{lock}} ned.",
+        "1": "pēc tam kas ir, tas ir",
+        "2": "kādu no #findclan paķeram pirms aizver?"
+      },
+      "choices": {
+        "0": {
+          "label": "mums viss kārtībā. šie pieci pabeigs ko sākām",
+          "reply": "* tēma nomainīta: „sastāvs SLĒGTS (garā). braucam”"
+        },
+        "1": {
+          "label": "šovakar paskatīšos atlasē",
+          "reply": "šoreiz atved kādu ar mikrofonu",
+          "hint": "Sadaļā „Atlase” spēlētājus pieņem vai atlaiž; tā aizveras līdz ar sastāvu slēgšanu."
+        },
+        "2": {
+          "label": "katra vieta ir vaļā līdz slēgšanai",
+          "reply": "...forši. ļoti mierīga atmosfēra tagad"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "Klans {{vs}} saka, ka jūsu spēļu serveris lagoja. Tajos laikos slikts serveris maksāja cieņu un skrimu partnerus. Labāks serveris maksā naudu no kases.",
+      "say": {
+        "0": "<{{vs}}> gg bet jūsu serveris ir kartupelis. 140 pings no otras ielas puses",
+        "1": "<{{vs}}> nākamreiz mūsu serveris vai nespēlējam"
+      },
+      "choices": {
+        "0": {
+          "label": "pārejam uz labāku hostu (${{cost}})",
+          "reply": "<{{vs}}> respekts. 30 pings. ok varat palikt"
+        },
+        "1": {
+          "label": "taisnība. nākamreiz jūsu serveris",
+          "reply": "<{{vs}}> norunāts. parole tā pati kā vienmēr (parole)"
+        },
+        "2": {
+          "label": "lags ir skill issue",
+          "reply": "<{{vs}}> lol ok. skrimojiet paši ar sevi"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Līga {{league}} izlaida jaunu līgas konfigu ar rate noteikumiem un aizliegtiem skriptiem. Spēlētāja {{name}} konfigs dažus no tiem pārkāpj. Līgas par neatļautiem iestatījumiem brīdināja komandas vai piešķīra tām tehnisko zaudējumu.",
+      "say": {
+        "0": "līga ielika jaunu cfg. cl_updaterate 101 un vairs nekādi ex_interp triki",
+        "1": "un mans jumpthrow binds tagad ir nelegāls izrādās",
+        "2": "šo bindu lietoju kopš 1.3. tas ir ģimene"
+      },
+      "choices": {
+        "0": {
+          "label": "dzēs bindu. nezaudēsim konfiga dēļ",
+          "reply": "ardievu vecais draugs. * {{name}} izgāja (Binds izdzēsts)"
+        },
+        "1": {
+          "label": "konfigus tāpat neviens nečeko",
+          "reply": "to pašu es teicu. savam spogulim"
+        },
+        "2": {
+          "label": "uzrakstīšu tīru cfg mums visiem pieciem",
+          "reply": "cfg_no_bosa.cfg. ielikšu rāmītī"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} spēlē no LAN kafejnīcas, un tā slēdzas pusnaktī. Vēls mačs var tikt pārtraukts. Klana kase varētu apmaksāt nakts sesiju.",
+      "say": {
+        "0": "uzmanību. kafejnīca slēdz 12os",
+        "1": "īpašnieks teica ja aiziesim papildlaikā viņš pats izraus vadu",
+        "2": "viņš to izdarīs. reiz tā izdarīja veselam quake klanam"
+      },
+      "choices": {
+        "0": {
+          "label": "kase maksā nakts sesiju (${{cost}})",
+          "reply": "īpašnieks saka paldies un lūdzu aizejiet līdz 3"
+        },
+        "1": {
+          "label": "tad papildlaikā neejam",
+          "reply": "nu tad nekāda spiediena. nemaz"
+        },
+        "2": {
+          "label": "dabū īpašnieku ventā, uztaisīsim viņu par fanu",
+          "reply": "saka ka mājās viņam dial-up. saka ka tas ir joks. nav joks"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Tuvojas LAN, un klans ir tabulas augšgalā. Tajos laikos komandas uz LAN brauca par savu naudu: metās kopā, pārdeva mantas, lūdzās vecākiem. Klana kase var segt dalības maksu, vai katrs maksā pats.",
+      "say": {
+        "0": "pēc divām nedēļas nogalēm ir lans. $60 dalība komandai",
+        "1": "mamma saka aizvedīs ja beigsim viņas klātbūtnē teikt 'pwned'",
+        "2": "kas maksā"
+      },
+      "choices": {
+        "0": {
+          "label": "kase maksā dalību (${{cost}})",
+          "reply": "* tēma nomainīta: „LAN. MĒS BRAUCAM. paņemiet pagarinātāju”"
+        },
+        "1": {
+          "label": "visi sametamies, kā vecajos laikos",
+          "reply": "pārdodu savu peles paliktņu kolekciju. visus trīs"
+        },
+        "2": {
+          "label": "šoreiz nē. spēlējam onlainā",
+          "reply": "ok. pateikšu mammai ka var turpināt to teikt"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve pārceļ visus no WON uz Steam. Veci CD key, lēni serveri un logini, kas nestrādā tieši mača vakarā: to atceras visi no 2003.–2004. gada. {{name}} netiek iekšā.",
+      "say": {
+        "0": "steam saka ka mans cd key jau tiek lietots",
+        "1": "tiek gan. es to lietoju. četrus gadus",
+        "2": "ja šitas mani svētdien izlogos es savu monitoru izmetīšu pa logu"
+      },
+      "choices": {
+        "0": {
+          "label": "ielogojies šovakar un neizlogojies līdz 2005",
+          "reply": "šo kompi vairs nekad neizslēgšu. tagad tas dzīvo"
+        },
+        "1": {
+          "label": "mēs visi ciešam. vent ballīte, salabosim kopā",
+          "reply": "četri čaļi skaļi lasa error kodus. labākais vakars šomēnes"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Tikko iznāca Counter-Strike: Source. Puse scēnas saka, ka 1.6 ir miris, otra puse – ka Source spēlējas kā ziepes. {{name}} grib to izmēģināt.",
+      "say": {
+        "0": "cs source ir ārā",
+        "1": "mucas APGĀŽAS",
+        "2": "pārejam vai kā"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 uz mūžu. mēs spēlējam īsto spēli",
+          "reply": "ok vectēv. * {{name}} nomainīja niku uz {{name}}|1.6"
+        },
+        "1": {
+          "label": "to spēlē prieka pēc, 1.6 pa īstam",
+          "reply": "norunāts. ziņošu par mucām"
+        },
+        "2": {
+          "label": "kas pāriet, tas ārā",
+          "reply": "vau. ok. tā bija VIENA muca"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} šovakar nogalināja komandas biedru. Savējo nogalināšana bojā attiecības klanā; no tā, kā tu to risināsi, atkarīgs, vai sāksies naids.",
+      "say": {
+        "0": "sorry par tk",
+        "1": "{{withName}} ielīda manā sprejā. tipa IEKŠĀ"
+      },
+      "choices": {
+        "0": {
+          "label": "gadās. uzsauc visiem dzērienu ventā",
+          "reply": "* {{name}} uzsauc visiem virtuālu limonādi"
+        },
+        "1": {
+          "label": "skaties kur sprejo. tas mums maksāja raundu",
+          "reply": "ok. ok. zinu"
+        },
+        "2": {
+          "label": "{{withName}}, beidz līst cilvēkiem virsū",
+          "reply": "PALDIES gan"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Jūs atspēlējāties no piecu raundu deficīta un uzvarējāt klanu {{vs}} ar {{us}}-{{them}}. Tādi vakari paliek atmiņā: klans atcerēsies, ko tu teiksi.",
+      "say": {
+        "0": "KAS",
+        "1": "mums bija beigas. burtiski beigas",
+        "2": "{{us}}-{{them}}. lieku skorbordu rāmītī"
+      },
+      "choices": {
+        "0": {
+          "label": "šajā klanā neviens nepadodas. nekad",
+          "reply": "* tēma nomainīta: „MĒS NEPADODAMIES”"
+        },
+        "1": {
+          "label": "super. tagad nākamreiz nebūsim piecus raundus mīnusā",
+          "reply": "taisnība. bet tomēr KAS"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Zaudējumi pēc kārtas: {{streak}}. Krīzē morāle sašļūk, un boti ar zemu morāli vairāk tiltojas. Kapteiņa vārds tagad ir svarīgs.",
+      "say": {
+        "0": "pēc kārtas jau: {{streak}}",
+        "1": "pārbaudīju. mēs joprojām esam klans. juridiski",
+        "2": "ko mainām"
+      },
+      "choices": {
+        "0": {
+          "label": "neko. esam tuvu. tas pats plāns, labāks aims",
+          "reply": "ok. uzticamies plānam. atkal"
+        },
+        "1": {
+          "label": "jauni plāni. šonedēļ izskatīšu taktiku",
+          "reply": "beidzot. es jau gribēju ieteikt 'uzvarēt'"
+        },
+        "2": {
+          "label": "katra vieta ir uz spēles",
+          "reply": "* {{name}} uzstāda režīmu +m. minūti neviens nerunā"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Jūs esat pirmajā vietā līgā {{league}}. Tagad visi skatās: gan pieticībai, gan svinēšanai klanā ir savi fani.",
+      "say": {
+        "0": "mēs esam PIRMAJĀ VIETĀ",
+        "1": "40 reizes refrešoju tabulu. joprojām pirmā vieta"
+      },
+      "choices": {
+        "0": {
+          "label": "ieliec to lapā. lai redz",
+          "reply": "ziņa ielikta. virsrakstā 'PAKLANIETIES'. par traku?"
+        },
+        "1": {
+          "label": "pirmā vieta {{week}}. nedēļā neko nenozīmē. strādājam tālāk",
+          "reply": "ok tēti"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} pameta tavu klanu ar aizvainojumu un tagad spēlē klanā {{newClan}}. Jūsu plāni ir zināmi. Atbilde saasina sāncensību; ignorēšana ļauj tai atdzist.",
+      "say": {
+        "0": "<{{name}}> dzirdēju jūs joprojām spēlējat to pašu b splitu",
+        "1": "<{{name}}> drīz tiksimies. paņemšu piezīmes"
+      },
+      "choices": {
+        "0": {
+          "label": "mēs visu nomainījām tajā dienā, kad tu aizgāji",
+          "reply": "<{{name}}> lol. nu protams"
+        },
+        "1": {
+          "label": "neko neteikt",
+          "reply": "* {{name}} izgāja (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} no klana {{vs}} šovakar vilka savu komandu (kili: {{k}}) un raksta tev. Labs vārds uztur scēnu draudzīgu; dzēliens sāk sāncensību.",
+      "say": {
+        "0": "gg. jūsu klans ir labāks par savu rangu",
+        "1": "bet jūsu avperis man paliek parādā vienu deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. šovakar tas bija kaut kas nereāls",
+          "reply": "thx. varbūt tiksimies pleijofos"
+        },
+        "1": {
+          "label": "baudi. otrreiz tas nenotiks",
+          "reply": "noskrīnots. tiekamies 2. raundā"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} izvilka uzvaru pār klanu {{vs}} (kili: {{k}}), bet nopelnus atdod klanam. Tava atbilde nosaka toni: publisks vārds paceļ visus, personīgs vairo uzticību.",
+      "say": {
+        "0": "kili: {{k}}, bet godīgi jūs visu sagatavojāt",
+        "1": "katrs flešs bija ideāls",
+        "2": "ok varbūt deagle raunds bija tikai mans"
+      },
+      "choices": {
+        "0": {
+          "label": "tā ir klana uzvara. šovakar visi rāva",
+          "reply": "* tēma nomainīta: „VISI RĀVA”"
+        },
+        "1": {
+          "label": "nē, šovakar serverī tev nebija līdzīgu",
+          "reply": "beidz. nē, turpini"
+        },
+        "2": {
+          "label": "deagle raunds bija 100% veiksme",
+          "reply": "80% veiksme. 20% roka"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} zaudējumā nospēlēja {{k}}-{{d}} un privātā ziņā graužas. Zema morāle liek botam tiltot un salūzt klačos; tava atbilde to maina.",
+      "say": {
+        "0": "{{k}} un {{d}}",
+        "1": "visu vakaru biju bezmaksas kils",
+        "2": "vari teikt. neraudāšu. daudz"
+      },
+      "choices": {
+        "0": {
+          "label": "viens slikts vakars. tu joprojām esi mans cilvēks",
+          "reply": "ok. ok. paldies. eju gulēt"
+        },
+        "1": {
+          "label": "noskaties savu demo un pasaki, ko redzi",
+          "reply": "...redzu cilvēku, kas skrien taisni avp virsū. daudzas reizes"
+        },
+        "2": {
+          "label": "jā, smagi. izguli to",
+          "reply": "paldies. ļoti silti. kā ledusskapī"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} šovakar uzvarēja klačus ({{clutch}}) un grib, lai to zina visi. Kapteiņa dota iesauka pielīp uz mēnešiem; joks notur kājas uz zemes.",
+      "say": {
+        "0": "visi to redzēja vai man sūtīt demo",
+        "1": "jo es aizsūtīšu demo"
+      },
+      "choices": {
+        "0": {
+          "label": "slava klača karalim",
+          "reply": "* {{name}} nomainīja niku uz {{name}}|king"
+        },
+        "1": {
+          "label": "sūti demo. gribu to noskatīties vēlreiz",
+          "reply": "augšupielādēju. 4 stundas ar manu modemu. tā vērts"
+        },
+        "2": {
+          "label": "viņi visi skatījās uz otru pusi",
+          "reply": "viņi skatījās UZ MANI. tieši tā doma"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} šovakar uzvarēja atklāšanas duelus: {{ok}}. Raunda pirmais kils bieži vien ir viss raunds. Uzslava uztur pašpārliecību; lūgums nedaudz pagaidīt palīdz komandai treidot, bet entry spēlētāji ienīst, ja viņus bremzē.",
+      "say": {
+        "0": "atklāšanas kili: {{ok}}",
+        "1": "es esmu durvis. pārējie ir gaitenis"
+      },
+      "choices": {
+        "0": {
+          "label": "neviens neatver kā tu. sper tās durvis tālāk",
+          "reply": "svētdien izspēršu tās no eņģēm",
+          "reply_off": "nākamsezon izspēršu tās no eņģēm"
+        },
+        "1": {
+          "label": "super. tagad pagaidi vienu sekundi, lai varam tevi treidot",
+          "reply": "vienu sekundi. VIENU. labi"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} šovakar bieži mira pirmajā duelī (reizes: {{od}}) un to pamanīja. Pirmā nāve atstāj komandu 4 pret 5. Dažiem spēlētājiem vajag pašpārliecību, dažiem – citu darbu.",
+      "say": {
+        "0": "pirmā nāve bija mana. {{od}}x",
+        "1": "saskaitīju. uz papīra. ar pildspalvu",
+        "2": "vai problēma esmu es"
+      },
+      "choices": {
+        "0": {
+          "label": "kādam jāiet pirmajam. tev ir dūša",
+          "reply": "dūša. jā. tāda man ir. pierakstīts"
+        },
+        "1": {
+          "label": "kādu laiku ej aiz kāda. lai pīko cits",
+          "reply": "ok. aiz kāda. sudraba medaļas dzīve"
+        },
+        "2": {
+          "label": "nu, sanāk, ka jā",
+          "reply": "forši forši forši. izlogojos"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} ir karstā formā: pēdējie vakari izdevās lieliski. Forma maina to, cik labi bots šovakar tēmē. Barot karstu spēlētāju ceļ to vēl augstāk; atgriešana uz zemes notur klanu līdzsvarā.",
+      "say": {
+        "0": "pēdējā laikā nevaru netrāpīt",
+        "1": "vakar iešāvu sienā un kāds aiz tās nomira"
+      },
+      "choices": {
+        "0": {
+          "label": "izmanto to. svētdien tu mūs nes",
+          "label_off": "izmanto to. nākamsezon tu mūs nes",
+          "reply": "nesu. pasažieriem paņemiet uzkodas"
+        },
+        "1": {
+          "label": "super, tagad liec arī mums pārējiem izskatīties labi",
+          "reply": "labi. flešoju zemniekiem"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} ir vājā formā un zaudē pašpārliecību. Vakars rezervē var palīdzēt atgūties (nākamo maču spēlē rezervists), bet izņemšana no sastāva sāp. Forma maina to, cik labi bots tēmē.",
+      "say": {
+        "0": "liekas, aizmirsu kā tēmēt",
+        "1": "aizgāju uz aim_map un zaudēju kartei",
+        "2": "liec mani rezervē, ja gribi. saprotu"
+      },
+      "choices": {
+        "0": {
+          "label": "paņem vienu vakaru brīvu. restartējies, atgriezies karstā formā",
+          "reply": "ok. spektēju un pierakstu. dusmīgas piezīmes"
+        },
+        "1": {
+          "label": "tu spēlē. man tevi tur vajag",
+          "reply": "...ok. ok! lādēju aim_map vēlreiz"
+        },
+        "2": {
+          "label": "šovakar aim_map kopā",
+          "reply": "norunāts. zaudētājs raksta gg all čatā"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} sēž rezervē un visu vakaru skatījās katru raundu. Rezervistam, kuram ir uzdevums, morāle turas; ja šķiet, ka par viņu aizmirsuši, rodas nemiers (rezervistu morāle laika gaitā krīt).",
+      "say": {
+        "0": "noskatījos katru raundu no spekta",
+        "1": "viņu avperis vienmēr repīko to pašu vietu",
+        "2": "pierakstīju. ir saraksts"
+      },
+      "choices": {
+        "0": {
+          "label": "tagad tu esi mūsu demo skauts. oficiāls tituls",
+          "reply": "* {{name}} nomainīja niku uz {{name}}|scout"
+        },
+        "1": {
+          "label": "turpini tā. tava kārta nāks",
+          "reply": "arī to pierakstu. sarakstā"
+        },
+        "2": {
+          "label": "forši. nu labi",
+          "reply": "...nu labi"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} grib pamēģināt AWP, kas ir spēlētāja {{withName}} ierocis. Lomas ir personiska lieta: atbalstot vienu, otram šķitīs, ka viņu apiet.",
+      "say": {
+        "0": "vai es kādreiz varu pamēģināt avp",
+        "1": "{{withName}} to sargā kā mājdzīvnieku",
+        "2": "reiz pabā ar to uztaisīju 3 kilus. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "nākamajā skrimā ņem to",
+          "reply": "JĀ. pērku tēmēkļa vāciņu"
+        },
+        "1": {
+          "label": "avp turēs {{withName}}. tu esi mūsu entry",
+          "reply": "labi. entry. durvis. gaitenis. es"
+        },
+        "2": {
+          "label": "izšķiriet to uz awp_map. uzvarētājs patur",
+          "reply": "{{withName}} piekrita. sākam"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} katrā CT raundā vienatnē tur bumbas punktu: pacietīgs, vientuļš darbs, kas reti nonāk highlightos. Kad ankera darbu pamana, ankers ir apmierināts.",
+      "say": {
+        "0": "trīs sezonas turu b vienatnē",
+        "1": "iedevu kastēm vārdus",
+        "2": "kreisā ir džeralds"
+      },
+      "choices": {
+        "0": {
+          "label": "neviens līgā netur b labāk. tāpēc tieši tu",
+          "reply": "džeralds arī saka paldies"
+        },
+        "1": {
+          "label": "gribi kādu laiku pamēģināt citu vietu?",
+          "reply": "...jā. bet kas pieskatīs džeraldu",
+          "hint": "Pozīcijas iestata sadaļā „Komanda”; šī ir tikai saruna, pati maiņa jāveic tur."
+        },
+        "2": {
+          "label": "paņem grāmatu",
+          "reply": "paņēmu. tā ir par b turēšanu"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurko: ložņā ienaidniekam aizmugurē, kamēr komanda uzbrūk citur. Šovakar spēlētājs saka, ka komanda nomira, pirms lurks paspēja nostrādāt. Tas, kura taimings bija nepareizs, nosaka, kurš to ņems personīgi.",
+      "say": {
+        "0": "es biju aiz visiem pieciem",
+        "1": "un tad jūs visi nomirāt",
+        "2": "stāvēju vienatnē viņu spawnā kā tūrists"
+      },
+      "choices": {
+        "0": {
+          "label": "taisnība. iegājām par agru",
+          "reply": "paldies. tūrists atslēdzas"
+        },
+        "1": {
+          "label": "lurko tuvāk. lurks, ko neviens netreido, ir ziedojums",
+          "reply": "ziedojums. vau. ok. tuvāk"
+        },
+        "2": {
+          "label": "tu sauc 'go', kad esi viņiem aizmugurē",
+          "reply": "es drīkstu kolot? labākā diena"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} spēlē saportu: fleši un smoki, kas uzvar raundus, neparādoties skorbordā. Paldies neko nemaksā, bet spēlētājam tas ir svarīgi.",
+      "say": {
+        "0": "kas šovakar meta katru flešu",
+        "1": "ā, pareizi. es",
+        "2": "jebkurā gadījumā neviens nepateica paldies. tikai piefiksēju"
+      },
+      "choices": {
+        "0": {
+          "label": "visi pasakiet paldies. {{name}}, tas tev. tagad",
+          "reply": "* viss kanāls saka paldies. {{name}} izliekas, ka vienalga"
+        },
+        "1": {
+          "label": "fleši ir tavs darbs",
+          "reply": "un paldies ir alga. neizmaksāta"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} un {{withName}} abi grib vienu un to pašu vietu kartē, un tas pārvēršas strīdā. Nostājoties viena pusē, otram šķitīs, ka viņu ciena mazāk; sadalīšana saglabā mieru, bet nevienu pilnībā neapmierina.",
+      "say": {
+        "0": "{{withName}} atkal paņēma manu vietu",
+        "1": "es tur stāvēju jau sen. kopš 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "tur stāv {{name}}. {{withName}}, atrodi citu",
+          "reply": "paldies. taisnīgums uzvarējis"
+        },
+        "1": {
+          "label": "{{withName}} to spēlē labāk",
+          "reply": "* {{name}} ir prom (spēlē vietu sliktāk)"
+        },
+        "2": {
+          "label": "katram puse. viss",
+          "reply": "labi. bet mana puse ir labā puse"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} grib spēlēt pārī ar spēlētāju {{withName}}. Pāri, kas uzticas viens otram, labāk treido; ja piekrīti, tas kļūst par plānu, ko boti spēlē atceras.",
+      "say": {
+        "0": "es un {{withName}} gribam duo b",
+        "1": "mēs esam kā divgalvains suns. abas galvas tēmē"
+      },
+      "choices": {
+        "0": {
+          "label": "dariet. divgalvains suns uz b",
+          "reply": "VAU VAU"
+        },
+        "1": {
+          "label": "nē. plānā jūs esat atsevišķi",
+          "reply": "suns ir bēdīgs. viena galva raud"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Pēc zaudējuma {{withName}} ventā nosauca spēlētāju {{name}} par nūbu, un {{name}} privātā ziņā to pārdzīvo. Ja neviens neiejaucas, naids starp klana biedriem sabojā visu vakaru.",
+      "say": {
+        "0": "{{withName}} ventā mani nosauca par nūbu",
+        "1": "visu priekšā",
+        "2": "es spēlēju kopš beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "pateikšu, lai {{withName}} beidz",
+          "reply": "paldies. beta 5. atceries to"
+        },
+        "1": {
+          "label": "tas ir vents. pēc zaudējuma visi kaut ko pasaka",
+          "reply": "ok. pierakstīts. acīmredzot nūba"
+        },
+        "2": {
+          "label": "abi atvainojaties, un ejam tālāk",
+          "reply": "...labi. {{withName}} atvainojās. apmēram. tur bija lol iekšā"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Spēlētāja {{name}} austiņām nomira mikrofons, tāpēc līdz jaunām var rakstīt tikai komandas čatā. Klana kase varētu tās nopirkt.",
+      "say": {
+        "0": "mans mikrofons nomira",
+        "1": "manas domas tagad dzirdēsiet tikai team čatā",
+        "2": "un pēc nāves es rakstu lēni"
+      },
+      "choices": {
+        "0": {
+          "label": "kase tev nopērk austiņas (${{cost}})",
+          "reply": "tām ir lampiņa. tagad esmu pro"
+        },
+        "1": {
+          "label": "raksti ātri. izdzīvosi",
+          "reply": "k"
+        },
+        "2": {
+          "label": "paņem manas vecās. smaržo pēc doritos",
+          "reply": "smaržo gan. tiešām smaržo. paldies"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Spēlētāja {{name}} vecā lodīšu pele beidzot nomira, un nopirkta optiskā. Pie jauna aprīkojuma jāpierod dažus vakarus, un katram klanā ir savs viedoklis.",
+      "say": {
+        "0": "mana lodīšu pele nomira",
+        "1": "nopirku optisko. apakšā sarkana gaisma",
+        "2": "liekas, ka čīteroju"
+      },
+      "choices": {
+        "0": {
+          "label": "laipni lūdzam nākotnē",
+          "reply": "nākotne ir ļoti gluda"
+        },
+        "1": {
+          "label": "notestē to pabā pirms svētdienas",
+          "label_off": "notestē to pabā pirms nākamās sezonas",
+          "reply": "visu nedēļu testēju pabos. pabi, uzmanieties"
+        },
+        "2": {
+          "label": "lodīšu peles banda nekad nemirst",
+          "reply": "* puse kanāla raksta 'iztīri lodīti'"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} grib nomainīt CRT pret plānu LCD. Tajos laikos spēlētāji gadiem strīdējās par LCD lagu; {{withName}} stingri turas CRT pusē.",
+      "say": {
+        "0": "domāju nopirkt lcd",
+        "1": "8ms reakcijas laiks. plakans. ietilpst uz galda",
+        "2": "{{withName}} raksta kaut ko dusmīgu"
+      },
+      "choices": {
+        "0": {
+          "label": "pērc. crt ir sildītāji",
+          "reply": "pasūtu. mans galds tev pateicas"
+        },
+        "1": {
+          "label": "crt līdz kļūsti pro. 100hz vai nekas",
+          "reply": "ok vectēv. paturu savu sildītāju"
+        },
+        "2": {
+          "label": "pērc, notestēsim skrimā un spriedīsim",
+          "reply": "zinātnisks klans. man patīk"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "Spēlētājam {{name}} nākamnedēļ eksāmeni, un vecāki grib datoru izslēgtu. Ja ļausi mācīties, nākamo maču spēlē rezervists; ja spiedīsi, sastāvs paliek, bet zūd labā griba.",
+      "say": {
+        "0": "nākamnedēļ eksāmeni",
+        "1": "mamma saka ja svētdien spēlēšu viņa paņems strāvas vadu",
+        "2": "viņa tagad zina kur to sprauž"
+      },
+      "choices": {
+        "0": {
+          "label": "mācies. rezerve tiks galā",
+          "reply": "paldies. atsūti rezultātu. īsziņā. klusām"
+        },
+        "1": {
+          "label": "viens mačs. saki, ka tas ir skolai",
+          "reply": "viņa tam neticēs. viņa mani pazīst"
+        },
+        "2": {
+          "label": "spēlē, pēc tam mācies ar mani ventā",
+          "reply": "tu zini algebru? ...tu nezini algebru"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} darbā tagad strādā nakts maiņās, tāpēc vakara treniņi kļuvuši grūti. Sapratne uztur apmierinātību; prasīt vairāk nozīmē turēt uz nerviem.",
+      "say": {
+        "0": "darbā mani ielika nakts maiņās",
+        "1": "svētdienas vēl varu",
+        "2": "trešdienas treniņa laikā kārtošu kastes"
+      },
+      "choices": {
+        "0": {
+          "label": "svarīgas ir svētdienas. pārējo pastāstīsim",
+          "reply": "novērtēju. kārtoju kastes ar smaidu"
+        },
+        "1": {
+          "label": "tomēr mēģini tikt uz treniņu",
+          "reply": "mēģināšu. nesolu. kastes ir nežēlīgas"
+        },
+        "2": {
+          "label": "pārtraukumā skaties demo",
+          "reply": "uz darba kompja. kas gan var noiet greizi"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} dabūja īstu darbu. Lielākajai daļai tā laika spēlētāju bija dienas darbs vai skola: klans bija hobijs, par ko maksāja paši. Tas, kā tu uztversi ziņu, daudz ko pasaka.",
+      "say": {
+        "0": "dabūju darbu",
+        "1": "īstu darbu. galds. caurlaide ar manu seju",
+        "2": "seja uz caurlaides izskatās, it kā tikko būtu zaudēts pistoļu raunds"
+      },
+      "choices": {
+        "0": {
+          "label": "apsveicu. šovakar dzērieni ventā",
+          "reply": "* {{name}} atver virtuālu pudeli"
+        },
+        "1": {
+          "label": "galvenais, lai svētdiena brīva",
+          "reply": "svētdiena brīva. svētdiena ir svēta"
+        },
+        "2": {
+          "label": "super, tagad tu esi mūsu sponsors",
+          "reply": "pelnu $9 stundā. jums tiek $2"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Spēlētājam {{name}} šodien dzimšanas diena. Klanā, kas tiekas tikai onlainā, mazs žests nozīmē daudz.",
+      "say": {
+        "0": "nu man šodien dzimšanas diena",
+        "1": "ne jau ka kāds prasīja. vienkārši ieliku topikā"
+      },
+      "choices": {
+        "0": {
+          "label": "kase tev nopērk spēli (${{cost}}). daudz laimes",
+          "reply": "jūs. šis ir labākais klans. es neraudu"
+        },
+        "1": {
+          "label": "daudz laimes! visi spamojam",
+          "reply": "* kanālu appludina DAUDZ LAIMES"
+        },
+        "2": {
+          "label": "dl. treniņš 8os",
+          "reply": "vau. kāds siltums. kāda mīlestība"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Papildlaiks ievilkās, un spēlētājam {{name}} pēc dažām stundām jābūt skolā. Tā laika pusaudžu spēlētāji vienmēr bija viena vēla mača attālumā no datora aizlieguma.",
+      "say": {
+        "0": "ir 1 naktī",
+        "1": "8os man kontroldarbs",
+        "2": "bet bija tā vērts. lielākoties"
+      },
+      "choices": {
+        "0": {
+          "label": "ej gulēt. tas ir pelnīts",
+          "reply": "guļu turpat krēslā. ar labu nakti"
+        },
+        "1": {
+          "label": "vispirms viens demo apskats. joks. ej",
+          "reply": "uz sekundi man apstājās sirds"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} pārvācas, un nākamajā mačā nebūs interneta. Maču var spēlēt rezervists, vai var mēģināt spēlēt no citas vietas (ne pārāk jautri, un tiks pamanīts, kurš spieda).",
+      "say": {
+        "0": "šajās brīvdienās pārvācos",
+        "1": "interneta vecis atnāks 'no pirmdienas līdz piektdienai'",
+        "2": "tātad varbūt piektdien. varbūt 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "šo izlaid. veiksmi ar kastēm",
+          "reply": "paldies. klausīšos ventu pa telefonu. kaut kā"
+        },
+        "1": {
+          "label": "atrodi kafejnīcu un spēlē no turienes",
+          "reply": "kafejnīca. ar manu peli kastē. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Spēlētāja {{name}} otrajai pusītei apnicis CS katru vakaru. Klasiska tā laika drāma: klans vai attiecības. Lai ko tu teiktu, tas paliks atmiņā.",
+      "say": {
+        "0": "otrā pusīte saka vai nu cs, vai attiecības",
+        "1": "es teicu 'vai varu atbildēt pēc mača'",
+        "2": "tā bija nepareizā atbilde"
+      },
+      "choices": {
+        "0": {
+          "label": "ej salabo to. klans būs turpat",
+          "reply": "taisnība. atpakaļ pēc stundas. vai gada"
+        },
+        "1": {
+          "label": "dabū otro pusīti ventā, būsim jauki",
+          "reply": "pajautāja 'kas ir vents'. iet lieliski"
+        },
+        "2": {
+          "label": "klans pāri visam",
+          "reply": "...izlikšos, ka tu to neteici"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "Klana vecākais biedrs, {{name}}, prāto, vai šī nav pēdējā sezona. Gados vecākiem spēlētājiem refleksi palēninās, un reālā dzīve velk arvien stiprāk. Apsolījums kopā tiekties pēc kaut kā var palīdzēt turpināt.",
+      "say": {
+        "0": "pēdējā laikā domāju",
+        "1": "mani refleksi nav tādi kā 1.3 laikos",
+        "2": "varbūt šī ir mana pēdējā sezona"
+      },
+      "choices": {
+        "0": {
+          "label": "tad vispirms kaut ko uzvarēsim",
+          "reply": "ok. vēl viens piegājiens. veco vilku dēļ"
+        },
+        "1": {
+          "label": "tu lasi spēli labāk nekā jebkurš no mums",
+          "reply": "tiesa. gan lēnām lasu"
+        },
+        "2": {
+          "label": "tavs lēmums. respektēsim to",
+          "reply": "novērtēju. padomāšu"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "Klana jaunākais biedrs, {{name}}, šovakar spēlēja spēcīgi (kili: {{k}}) un zvejo komplimentu. Jauni spēlētāji aug visātrāk, kad jūt atbalstu.",
+      "say": {
+        "0": "kili: {{k}}",
+        "1": "vai tagad es spēlēju labi. saki godīgi. nē, saki jauki"
+      },
+      "choices": {
+        "0": {
+          "label": "tu spēlē arvien labāk",
+          "reply": "NOSKRĪNOTS. tas ies pie sienas"
+        },
+        "1": {
+          "label": "izdari to trīs vakarus pēc kārtas, tad runāsim",
+          "reply": "izaicinājums pieņemts. trīs. skaitu"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Klans pēc šī vakara grib spēlētājam {{name}} iedot iesauku. Iesaukas klanā pielīp; laba ir goda zīme, ļauna – rēta.",
+      "say": {
+        "0": "vajag izdomāt iesauku. kandidāts: {{name}}",
+        "1": "kaut ko labāku par 'tas, kurš nemirst'"
+      },
+      "choices": {
+        "0": {
+          "label": "siena. garām netiek nekas",
+          "reply": "* {{name}} nomainīja niku uz {{name}}|wall"
+        },
+        "1": {
+          "label": "'lucky'",
+          "reply": "viss kanāls piekrīt. {{name}} nepiekrīt"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} nospēlēja labāko vakaru un skaļi pateica, ka {{withName}} vilka citi. Patiesi vai ne, tas dzeļ, un klans skatās, kā tu tiec galā ar ego.",
+      "say": {
+        "0": "lielisks komandas darbs",
+        "1": "dažiem vairāk nekā citiem, {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "skaitļi nemelo",
+          "reply": "paldies. skaitļi ir runājuši"
+        },
+        "1": {
+          "label": "uzvaram kā pieci. beidz",
+          "reply": "ok ok. tas bija joks. lielākoties"
+        },
+        "2": {
+          "label": "{{withName}} paņēma pirmo nāvi, lai tu varētu farmot",
+          "reply": "...tas patiesībā ir godīgi. respekts"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} gandrīz nekad nerunā, bet tagad ir ideja gājienam. Ja uzklausīsi, būs sajūta, ka tas ir savs klans; ja atmetīsi ar roku, atkal iestāsies klusums.",
+      "say": {
+        "0": "čau",
+        "1": "sorry. man bija ideja",
+        "2": "un ja mēs feikojam a un tiešām ejam a"
+      },
+      "choices": {
+        "0": {
+          "label": "dubultais feiks. man patīk. svētdien pamēģinām",
+          "label_off": "dubultais feiks. man patīk. nākamsezon pamēģinām",
+          "reply": "tiešām? ok. ok! uzzīmēšu paintā"
+        },
+        "1": {
+          "label": "varbūt vēlāk",
+          "reply": "ok. sorry"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} izaicināja spēlētāju {{withName}} uz 1v1 kartē aim_map. Draudzīgas cīņas izlaiž tvaiku; nostāšanās kāda pusē padara to personisku.",
+      "say": {
+        "0": "{{withName}}. aim_map. tagad",
+        "1": "zaudētājs uz nedēļu nomaina niku uz 'es zaudēju'"
+      },
+      "choices": {
+        "0": {
+          "label": "es hostēju. visi spektē",
+          "reply": "* 6 cilvēki pievienojas serverim skatīties, kā divi netrāpa"
+        },
+        "1": {
+          "label": "{{withName}} šo uzvarēs viegli",
+          "reply": "nu tagad gan SĀKAS"
+        },
+        "2": {
+          "label": "pietaupiet to svētdienai",
+          "label_off": "pietaupiet to nākamajai sezonai",
+          "reply": "buuu. labi. tad svētdien",
+          "reply_off": "buuu. labi. tad nākamsezon"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} trīs stundas skatījās zaudētā mača demo kartē {{map}} un grib mainīt to, kā klans to spēlē. Ja piekrīti, tas kļūst par plānu, ko boti spēlē atceras.",
+      "say": {
+        "0": "noskatījos mūsu demo. trīs stundas",
+        "1": "zaudējām katru raundu, kad gājām mid",
+        "2": "katru. vienu."
+      },
+      "choices": {
+        "0": {
+          "label": "tad vairs nekāda mid. jauns plāns",
+          "reply": "* tēma nomainīta: „MID IR LAVA”"
+        },
+        "1": {
+          "label": "zaudējām aima dēļ, ne mid dēļ",
+          "reply": "trīs stundas. trīs. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} kolo plānus un saka, ka šovakar neviens nesekoja koliem. Kolers, kam šķiet, ka viņu ignorē, pārstāj censties. To, kurš kolo, vari mainīt sadaļā „Komanda” („Tava loma”).",
+      "say": {
+        "0": "es kolēju b. trīs no jums aizgāja uz a",
+        "1": "es kolēju save. divi no jums nopirka avp",
+        "2": "kāpēc es vispār runāju"
+      },
+      "choices": {
+        "0": {
+          "label": "visi klausa, ko kolo {{name}}. bez diskusijām",
+          "reply": "paldies. b nozīmē b"
+        },
+        "1": {
+          "label": "varbūt problēma bija koli",
+          "reply": "...ok. tad kolo tu"
+        },
+        "2": {
+          "label": "parunāsim par koliem pirms nākamā mača",
+          "reply": "sapulce. trešdien. paņemiet pildspalvu"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} atrada soundboard un visu vakaru to spēlēja ventā. Klans ir sadalījies: vieni smejas, citi grib šo spēlētāju izmest no kanāla.",
+      "say": {
+        "0": "patika soundboards?",
+        "1": "man ir vēl 40 skaņas",
+        "2": "viena no tām ir kaza"
+      },
+      "choices": {
+        "0": {
+          "label": "kaza paliek. pārējais iet ārā",
+          "reply": "kaza tev pateicas"
+        },
+        "1": {
+          "label": "mačos nekāda soundboard. nekad",
+          "reply": "kaza raud"
+        },
+        "2": {
+          "label": "tikai pēc mača. tas ir jānopelna",
+          "reply": "norunāts. kaza pie finālsvilpes"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "{{name}}: morāle zema, un tagad jautājums, vai klanam šis spēlētājs vispār ir vajadzīgs. Zema morāle liek botam tiltot; ja tā paliek zema, spēlētāji sāk gribēt prom.",
+      "say": {
+        "0": "godīgs jautājums",
+        "1": "vai tu vispār gribi mani šajā klanā",
+        "2": "vari teikt nē. man ir rezerves klans. brāļa"
+      },
+      "choices": {
+        "0": {
+          "label": "protams. tu esi daļa no šī",
+          "reply": "ok. ok labi. atceļu brāļa plānu"
+        },
+        "1": {
+          "label": "nāc, spēlē no sirds, un sajutīsi to",
+          "reply": "tas nav jā. bet ok"
+        },
+        "2": {
+          "label": "ja gribi prom, saki",
+          "reply": "...vau. ok. pierakstīts"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} ir lieliskā noskaņojumā un saka, ka šis ir labākais klans, kurā jebkad spēlēts. Labs garastāvoklis ir lipīgs: laimīgs klans spēlē stabilākus klačus.",
+      "say": {
+        "0": "nopietni",
+        "1": "labākais klans, kurā jebkad spēlēju. un tādi bijuši deviņi"
+      },
+      "choices": {
+        "0": {
+          "label": "deviņi?? labi, ka tagad esi šeit",
+          "reply": "desmit ir maģiskais skaitlis"
+        },
+        "1": {
+          "label": "lielā mērā tavis dēļ",
+          "reply": "beidz. ok vēl vienu"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "Spēlētājam {{name}} šķiet, ka viedoklis nevienu neinteresē: visu izlem tu, bet līdzi runāt nav iespējas. Attieksme pret tevi ietekmē morāli un to, vai spēlētājs paliek.",
+      "say": {
+        "0": "tu nekad neprasi, ko es domāju",
+        "1": "par plāniem, sastāvu, jebko",
+        "2": "man ir domas. dažas pat labas"
+      },
+      "choices": {
+        "0": {
+          "label": "taisnība. no šī brīža tev ir teikšana",
+          "reply": "ok. pirmā doma: rush b"
+        },
+        "1": {
+          "label": "kādam jāizlemj",
+          "reply": "jā. bet vienmēr tu"
+        },
+        "2": {
+          "label": "pasaki vienu tagad",
+          "reply": "smoki. mēs nekad neliekam smokus. viss"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Šovakar uzvarējāt abus pistoļu raundus, un {{name}} gāja pa priekšu. Pistoļu raunds nosaka naudu dažiem nākamajiem raundiem, tāpēc vērts pamanīt, kas tos uzvar.",
+      "say": {
+        "0": "abi pistoļu raundi",
+        "1": "glock un usp banda"
+      },
+      "choices": {
+        "0": {
+          "label": "tagad tu esi mūsu pistoļu speciālists",
+          "reply": "drukāju vizītkartes"
+        },
+        "1": {
+          "label": "pistoles uzvar puslaikus. visi labi nostrādāja",
+          "reply": "* visi izliekas, ka dabūja kilu"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} šovakar trāpīja daudz hedšotu un domā, ka tēmēkļa novietojums beidzot ir iegājies. Uzslava baro pašpārliecību; ķircināšana uztur jautrību.",
+      "say": {
+        "0": "tēmēklis galvas augstumā. visu vakaru",
+        "1": "es to nekustināju. aizmirsu kā. tagad tas tur iesprūdis"
+      },
+      "choices": {
+        "0": {
+          "label": "iemāci arī mums pārējiem",
+          "reply": "pirmā nodarbība: esi es"
+        },
+        "1": {
+          "label": "iesprūdis tēmēklis. lai tā arī paliek",
+          "reply": "nekad vairs neaiztikšu peli"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} domā, ka klans mačus sāk auksts, un grib iesildīšanos pirms katra mača vakara. Ja piekrīti, tas kļūst par plānu, ko boti atceras.",
+      "say": {
+        "0": "katru nedēļu zaudējam pirmos piecus raundus",
+        "1": "dm serveris, 20 minūtes pirms katra mača",
+        "2": "bez attaisnojumiem. ņemiet līdzi aimu"
+      },
+      "choices": {
+        "0": {
+          "label": "iesildīšanās obligāta. sākot ar svētdienu",
+          "label_off": "iesildīšanās obligāta. sākot ar nākamo sezonu",
+          "reply": "* tēma nomainīta: „DM 8:40. ESIET TUR”"
+        },
+        "1": {
+          "label": "mēs iesildāmies pirmajā puslaikā",
+          "reply": "jā. tā jau ir problēma"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} šonedēļ grib izlaist treniņu. Nav noskaņojuma. Brīvs vakars var palīdzēt morālei, bet klans pamana, kurš ierodas.",
+      "say": {
+        "0": "trešdien izlaidīšu",
+        "1": "vienkārši šonedēļ nav noskaņojuma"
+      },
+      "choices": {
+        "0": {
+          "label": "ņem. atgriezies ar svaigu galvu",
+          "reply": "paldies. svētdien atpakaļ, apsolu",
+          "reply_off": "paldies. nākamsezon atpakaļ, apsolu"
+        },
+        "1": {
+          "label": "nāc tāpat. tas palīdz vairāk, nekā domā",
+          "reply": "labi. atnākšu un purpināšu"
+        },
+        "2": {
+          "label": "izlaid, un spēlēs kāds cits",
+          "reply": "vau. ok. būšu"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} katru vakaru grindo aim kartes, un tas ir redzams. Smags darbs ir pelnījis, lai to pamana, citādi tas klusām apstājas.",
+      "say": {
+        "0": "šonedēļ katru vakaru aim_map",
+        "1": "divas stundas vakarā",
+        "2": "manai plaukstai tagad ir savs raksturs"
+      },
+      "choices": {
+        "0": {
+          "label": "tas ir redzams. lepojos ar tevi",
+          "reply": "ok, ar to pietika, lai būtu tā vērts"
+        },
+        "1": {
+          "label": "visi šovakar aim_map kopā ar {{name}}",
+          "reply": "* 4 cilvēki pievienojas aim_map. 3 aiziet pēc 5 minūtēm"
+        },
+        "2": {
+          "label": "pirms svētdienas atpūtini plaukstu",
+          "label_off": "līdz nākamajai sezonai atpūtini plaukstu",
+          "reply": "plauksta tev piekrīt"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} sēž rezervē un norāda, ka kāds sastāvā ir vājā formā. Ja dosi vietu sastāvā, nākamajā mačā rezervē sēdēs pamatsastāva spēlētājs ar vājāko formu.",
+      "say": {
+        "0": "negribu būt tas tips",
+        "1": "bet kāds sastāvā ir ledusauksts",
+        "2": "un man forma karsta. ļoti karsta. esmu grauzdiņš"
+      },
+      "choices": {
+        "0": {
+          "label": "nākamajā mačā tu spēlē",
+          "reply": "GRAUZDIŅŠ IR IEKŠĀ"
+        },
+        "1": {
+          "label": "sastāvs paliek. turies gatavībā",
+          "reply": "gatavībā. vienmēr gatavībā. kā grauzdiņš"
+        },
+        "2": {
+          "label": "uzvari nākamo skrimu, un vieta ir tava",
+          "reply": "norunāts. skrima režīms ieslēgts"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} uzlēja limonādi uz klaviatūras, un W taustiņš lip. Streifot ar lipīgu taustiņu nav jautri; klana kase varētu nopirkt jaunu klaviatūru.",
+      "say": {
+        "0": "uzlēju limonādi uz klaviatūras",
+        "1": "tagad w lip",
+        "2": "eju uz priekšu mūžīgi. kā varonis. vai bots"
+      },
+      "choices": {
+        "0": {
+          "label": "kase tev nopērk klaviatūru (${{cost}})",
+          "reply": "tajā nav limonādes. greznība"
+        },
+        "1": {
+          "label": "noņem taustiņu un iztīri",
+          "reply": "taustiņš tagad ir kaut kur paklājā"
+        },
+        "2": {
+          "label": "rush b. w tam ir radīts",
+          "reply": "viens virziens. bez nožēlas"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} spēlē virs klana līmeņa un to zina. Lielāki klani tādus spēlētājus pamana; tas, cik ļoti šeit novērtē, nosaka, vai tādi aicinājumi tiks uzklausīti.",
+      "say": {
+        "0": "cilvēki mani visu laiku pievieno msn",
+        "1": "klani no augstākas divīzijas",
+        "2": "vēl neatbildēju. pagaidām"
+      },
+      "choices": {
+        "0": {
+          "label": "mēs kāpjam augšup kopā. paliec",
+          "reply": "ok. viena sezona. kāpjam augšā"
+        },
+        "1": {
+          "label": "tavs lēmums. man ļoti negribētos tevi zaudēt",
+          "reply": "tas patiesībā daudz nozīmē"
+        },
+        "2": {
+          "label": "ej, ja domā, ka viņi ir labāki",
+          "reply": "...to gan negaidīju"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "Spēlētājam {{name}} ir vāji nervi, un pēc zaudējuma sākās tilts: dusmās izgāja no pab spēles, un kāds ielika čata logu forumā. Tilts ir īsts arī botiem, un tas redzams klačos.",
+      "say": {
+        "0": "kāds ielika forumā manu pab čatu",
+        "1": "es neko sliktu neteicu",
+        "2": "es teicu 47 sliktas lietas. ar caps"
+      },
+      "choices": {
+        "0": {
+          "label": "pēc zaudējumiem ievelc elpu. pastaigā",
+          "reply": "staigāju. ap savu krēslu. sākums ir"
+        },
+        "1": {
+          "label": "47? amatieris. redzēts ir arī 60",
+          "reply": "nākamreiz rekords būs mans"
+        },
+        "2": {
+          "label": "tu pārstāvi klanu. sakārto to",
+          "reply": "ok. atvainojos ar caps"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} nopietnā raundā mēģināja bunnyhop un lēciena šāvienu un nomira, izrādoties. Stils ir jautrs; kapteinis izlemj, cik daudz tā klans var atļauties.",
+      "say": {
+        "0": "ok tam džampšotam VAJADZĒJA trāpīt",
+        "1": "hitbokss man ir parādā atvainošanos"
+      },
+      "choices": {
+        "0": {
+          "label": "dari vēlreiz. kādu dienu trāpīs",
+          "reply": "tāds ir gars. hitbokss no manis baidās"
+        },
+        "1": {
+          "label": "džampšoti pabos, ne mačos",
+          "reply": "garlaicīgi. labi. mājas arests"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Tikko iznāca Condition Zero. Tai ir savi boti un jauns izskats, bet līgas spēles paliek uz 1.6. {{name}} grib zināt, vai klanu tas interesē.",
+      "say": {
+        "0": "condition zero ir ārā",
+        "1": "botiem ir VĀRDI. viens nosauca mani par kemperi",
+        "2": "spēlējam to vai mēs esam 1.6 māja"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 māja. cz ir botiem",
+          "reply": "* tēma nomainīta: „TIKAI 1.6. cz spēlētājus bot_kick'osim”"
+        },
+        "1": {
+          "label": "spēlē vakaros, kad nav mača, kāpēc ne",
+          "reply": "norunāts. pateikšu botam vārdā Ringo, ka tu sveicini"
+        },
+        "2": {
+          "label": "atinstalē, pirms tas sabojā tavu aimu",
+          "reply": "tas ir cits dzinēja zars, mans aims ir ok. droši vien"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Jauns 1.6 patch mainīja to, kā tiek reģistrēti šāvieni, un {{name}} saka, ka ar AWP kaut kas nav kārtībā. Spēlētāji visā vainoja patchus; pašpārliecība ir puse aima, tāpēc tava atbilde ir svarīga morālei.",
+      "say": {
+        "0": "valve izlaida patchu",
+        "1": "mani avp šāvieni nāk vienu kadru vēlāk. es to JŪTU",
+        "2": "trāpīju viņam sejā un viņš aizgāja līdz bumbai"
+      },
+      "choices": {
+        "0": {
+          "label": "tas ir patch. visiem avp ir salūzis",
+          "reply": "paldies. beidzot kāds normāls cilvēks"
+        },
+        "1": {
+          "label": "stundu aim_map. tad saki, ka tas ir patch",
+          "reply": "labi. bet ja tas ir patch, gribu to rakstiski"
+        },
+        "2": {
+          "label": "ieliec forumā ar demo, viņi salabos",
+          "reply": "ielikts. jau 3 atbildes. divās rakstīts 'iemācies tēmēt'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} izlasīja foruma ierakstu par „slepeniem” rate iestatījumiem, kas padara hitboksus lielākus. Katram klanam pēc zaudējuma bija kas tāds. Tas ir nekaitīgi, bet to atbalstot vai izsmejot mainās attieksme pret tevi.",
+      "say": {
+        "0": "ok klausieties. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "UN ex_interp 0.01. hitboksi ir burtiski lielāki",
+        "2": "tāpēc mēs zaudējām. viņiem bija labāki reiti"
+      },
+      "choices": {
+        "0": {
+          "label": "visi uzstādiet. ko tas var sabojāt",
+          "reply": "* tēma nomainīta: „rate 25000 vai vācies nafig”"
+        },
+        "1": {
+          "label": "mēs zaudējām, jo 9 reizes ieskrējām tieši avp tēmēklī",
+          "reply": "...tā arī ir teorija"
+        },
+        "2": {
+          "label": "vispirms notestē skrimā. tad ticēšu",
+          "reply": "zinātne. respektēju"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Līga prasīja pirmās personas demo no katra spēlētāja, glabājot tos strīdu gadījumam. Šovakar neviens neierakstīja, un uzvara pār klanu {{vs}} bija tik cieša, ka tie var sūdzēties.",
+      "say": {
+        "0": "kāds ierakstīja demo",
+        "1": "kāds vispār",
+        "2": "skaidrs. mēs esam uzticības klans"
+      },
+      "choices": {
+        "0": {
+          "label": "visi piesaista record taustiņam. no šī brīža",
+          "reply": "bind f10 \"record match\". izdarīts. vismaz reizi"
+        },
+        "1": {
+          "label": "neprotestēs. atslābsti",
+          "reply": "slavenie pēdējie vārdi, saglabāti vēsturei"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Līga {{league}} grib tavam nākamajam mačam pret klanu {{nextVs}} pieslēgt HLTV releju, lai cilvēki varētu skatīties (ar aizturi, lai neviens nevarētu ghostot). Skatītāji ceļ klana vārdu; tas arī nozīmē, ka visi redz katru kļūdu.",
+      "say": {
+        "0": "[{{league}}] Jūsu mačs pret klanu {{nextVs}} ir izvēlēts HLTV translācijai.",
+        "1": "[{{league}}] Abām komandām jāpiekrīt. Aizture 90 sekundes. Atbildiet šeit."
+      },
+      "choices": {
+        "0": {
+          "label": "piekrītam. lai skatās",
+          "reply": "[{{league}}] Apstiprināts. 64 vietas. Aizliegts to izmantot ghostošanai."
+        },
+        "1": {
+          "label": "nē, paldies, labāk spēlēsim mierā",
+          "reply": "[{{league}}] Pieņemts zināšanai. Translācija tiks piešķirta citam mačam."
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Klana balss serverim beidzas īre. Lielākā daļa klanu īrēja Ventrilo; TeamSpeak varēja darbināt bez maksas kāda datorā, ja vien tas dators palika ieslēgts. Balss saziņa izšķir raundus, tāpēc tas nav nieks.",
+      "say": {
+        "0": "venta īre beidzas. $10",
+        "1": "vai arī es par brīvu palaižu teamspeak uz sava kompja",
+        "2": "uz mana kompja iet arī mammas e-pasts. izvēlieties gudri"
+      },
+      "choices": {
+        "0": {
+          "label": "pagarinām ventu (${{cost}}). mača vakarā bez pārsteigumiem",
+          "reply": "pagarināts. parole tā pati. joprojām 'parole'"
+        },
+        "1": {
+          "label": "teamspeak uz tava kompja. ietaupām naudu",
+          "reply": "ok. neviens nerestartē manu kompi. neviens. MAMMA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} uzrakstīja mIRC skriptu klana kanālam. Kanāli dzīvoja no šiem skriptiem: auto-sveicieni, kika boti, skrimu paziņotāji. Tieši tādas lietas liek klanam justies kā klanam.",
+      "say": {
+        "0": "uzrakstīju skriptu",
+        "1": "!scrim ieposto mūsu skrima pieprasījumu 4 kanālos uzreiz",
+        "2": "!rushb kiko katru, kas saka rush b. mani jau izkikoja divreiz"
+      },
+      "choices": {
+        "0": {
+          "label": "liec to uz bota. tas ir skaisti",
+          "reply": "* LonerBot uzstāda režīmu +o LonerBot. sākas"
+        },
+        "1": {
+          "label": "patur to. izņem rush b kiku",
+          "reply": "rush b kiks ir visa jēga, bet ok"
+        },
+        "2": {
+          "label": "pagājušoreiz skripta dēļ mūs nobanoja no tīkla",
+          "reply": "tas bija cits skripts. sliktāks skripts"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Nepazīstams klans grib pcw (practice clan war: skrimu) ar dīvainiem nosacījumiem. Nejauši skrimi ceļ tavu vārdu scēnā un uztur klanu formā; atteikums nemaksā neko, izņemot labo gribu.",
+      "say": {
+        "0": "pcw? 5on5 inferno, mūsu serveris, mr12",
+        "1": "mums 2 jauni čaļi, viņiem 13 bet ļoti labi. bez čītiem, solam"
+      },
+      "choices": {
+        "0": {
+          "label": "der. sūti ip",
+          "reply": "<xX_Pande_Xx> ty!! pw ir 'pande'. nevienam nesaki"
+        },
+        "1": {
+          "label": "nē paldies, esam aizņemti",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "tikai ja 13-gadnieki būs saudzīgi",
+          "reply": "<xX_Pande_Xx> viņi saka neko nesola"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Kāds redzēja spēlētāju {{name}} idlojam kanālā #findclan, kur spēlētāji meklē jaunu komandu. Varbūt tas neko nenozīmē, varbūt {{name}} skatās apkārt. Tas, kā tu to pieminēsi, maina attieksmi pret tevi.",
+      "say": {
+        "0": "pirms tu jautā. jā es esmu #findclan",
+        "1": "esmu 30 kanālos. esmu #knitting",
+        "2": "es neeju prom. droši vien"
+      },
+      "choices": {
+        "0": {
+          "label": "ja kaut kas nav kārtībā, vispirms pasaki man",
+          "reply": "...ok. viss kārtībā. lielākoties. paldies"
+        },
+        "1": {
+          "label": "pamet #findclan vai pamet šo",
+          "reply": "* {{name}} pameta #findclan (nu labi, labi)"
+        },
+        "2": {
+          "label": "lol vienalga",
+          "reply": "forši. forši forši"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Kāds no klana {{rival}} appludināja tava klana mājaslapas viesu grāmatu. Viesu grāmatu kari bija scēnas sporta veids. Atbildēt ar to pašu saasina sāncensību; klusa satīrīšana izskatās stilīgāk.",
+      "say": {
+        "0": "mūsu viesu grāmatā 41 jauns ieraksts",
+        "1": "visi no {{rival}}",
+        "2": "viens ir tikai vārds 'nūbi' ar pievienotu midi"
+      },
+      "choices": {
+        "0": {
+          "label": "ejiet ierakstieties viņējā. 42 reizes",
+          "reply": "jau daru. pievienoju garāku midi"
+        },
+        "1": {
+          "label": "izdzēs un ieslēdz captcha",
+          "reply": "izdzēsts. captcha ir kaķa bilde. veiksmi"
+        },
+        "2": {
+          "label": "atstāj. tas ir bezmaksas trafiks",
+          "reply": "skaitītājs uzkāpa par 41. praktiski esam slaveni"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} pārtaisīja klana mājaslapu un grib labāku hostingu, lai tā vairs nekristu. Klana lapa bija tava seja scēnā. Maksa nāk no kases.",
+      "say": {
+        "0": "jaunā lapa ir augšā",
+        "1": "tai ir splash lapa, flash intro un sastāvs ar mūsu vecumiem",
+        "2": "bet bezmaksas hosts katru vakaru 8os nokrīt. $20 par īstu hostingu"
+      },
+      "choices": {
+        "0": {
+          "label": "maksājam par hostu (${{cost}}). izskatās lieliski",
+          "reply": "samaksāts. tagad ir apmeklējumu skaitītājs. 3 apmeklējumi. visi mani"
+        },
+        "1": {
+          "label": "izmet flash intro, un bezmaksas hosts būs ok",
+          "reply": "intro ir 40 sekundes mākslas bet ok"
+        },
+        "2": {
+          "label": "klanu lapas neviens nelasa",
+          "reply": "rupji. 3 cilvēki lasa"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Scēnas ziņu vietne publicēja prognozes un tavam klanam pret klanu {{nextVs}} deva gandrīz nekādas izredzes. Norakstīšana var klanu iekvēlināt vai ielīst galvā.",
+      "say": {
+        "0": "fragwire prognozes ir ārā",
+        "1": "{{nextVs}} 80%, mēs 20%",
+        "2": "komentārā rakstīts 'kas tādi'"
+      },
+      "choices": {
+        "0": {
+          "label": "izdrukā. pielīmē pie monitora",
+          "reply": "izdrukāts. printeris raudāja, bet izdarīts"
+        },
+        "1": {
+          "label": "prognozes raksta čaļi, kas sēž 3 kanālos",
+          "reply": "taisnība. viens no viņiem sēž mūsējā"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} pēc šī vakara iekūlās flame karā līgas forumā. Publiski strīdi piesaista uzmanību, un admini dala brīdinājumus. Tava klana vārds ir pie katra ieraksta.",
+      "say": {
+        "0": "ok tātad ir topiks",
+        "1": "varbūt uzrakstīju 'nāc pie manis uz mājām' čalim no citas valsts",
+        "2": "jau 6. lapa. cilvēki postē popkorna gifus"
+      },
+      "choices": {
+        "0": {
+          "label": "tev taisnība. uzvari topiku",
+          "reply": "9. lapa, nāku"
+        },
+        "1": {
+          "label": "izlogojies. lai runā skorbords",
+          "reply": "izlogojos. pēc vēl vienas atbildes"
+        },
+        "2": {
+          "label": "rediģē ierakstu uz 'gg' un aizej kā leģenda",
+          "reply": "rediģēts. cilvēki apjukuši. strādā"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} montē klana frag movie YouTube kanālam: palēninājums, rokdziesma, šīvakara klačs. Ar frag movie klanus pamanīja; lai to uztaisītu, vajag visu spēlētāju demo.",
+      "say": {
+        "0": "taisu frag movie",
+        "1": "man vajag visu demo un dziesmu, kas nav linkin park",
+        "2": "labi. būs linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "visi šovakar sūtiet demo",
+          "reply": "palēninājums būs NELEGĀLS"
+        },
+        "1": {
+          "label": "uztaisi to pēc sezonas",
+          "reply": "ok bet tad klačs jau būs vecs"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Spēlētāja {{name}} Xfire profils rāda 61 nospēlētu stundu šonedēļ. Ar pabu grindošanu cilvēki kļuva labāki un ar to pašu izdega. Morāle maina to, kā boti spēlē.",
+      "say": {
+        "0": "xfire rāda 61 stundu šonedēļ",
+        "1": "tas ir daudz?",
+        "2": "trešdienu neatceros"
+      },
+      "choices": {
+        "0": {
+          "label": "paņem brīvu dienu. ej ārā. tas eksistē",
+          "reply": "ārā ir briesmīga grafika, bet ok"
+        },
+        "1": {
+          "label": "nākamnedēļ 62. kāpjam",
+          "reply": "krēslā tagad ir iespiedums. paliekošs"
+        },
+        "2": {
+          "label": "stundas neskaitās, ja tas nav treniņš ar mums",
+          "reply": "taisnība. 58 no tām bija deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} nav spēlētāja {{withName}} MySpace Top 8 un tagad to zina. Tas ir muļķīgi, un tieši tā sākās īsti klanu naidi. Tas, kura pusē nostāsies, maina abu attieksmi pret tevi.",
+      "say": {
+        "0": "{{withName}} savā top 8 ielika kaķi",
+        "1": "KAĶI. manis tur nav. kaķis pat nespēlē cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, salabo savu top 8",
+          "reply": "taisnīgums"
+        },
+        "1": {
+          "label": "kaķis to nopelnīja",
+          "reply": "neticami"
+        },
+        "2": {
+          "label": "uztaisiet klana lapu. visi pieci katra top 8",
+          "reply": "* tēma nomainīta: „top 8 TIKAI KLANAM. kaķiem top 9”"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} grib rīkot LAN ballīti mājās: visi uz nedēļas nogali atstiepj savus datorus. Klani, kas spēlēja vienā istabā, kļuva ciešāki; tas maksā picas naudu no kases.",
+      "say": {
+        "0": "sestdien lan ballīte pie manis",
+        "1": "ņemiet līdzi savu kompi, monitoru un pagarinātāju",
+        "2": "man ir viens svičs un divpadsmit porti. būs ok"
+      },
+      "choices": {
+        "0": {
+          "label": "kase pērk picu (${{cost}})",
+          "reply": "* tēma nomainīta: „LAN SESTDIEN. ŠOREIZ NEAIZMIRSTIET STRĀVAS VADU”"
+        },
+        "1": {
+          "label": "esmu iekšā. katrs ņem savu ēdienu",
+          "reply": "kāds atnesīs tikai mountain dew. mēs zinām kurš"
+        },
+        "2": {
+          "label": "šonedēļ nevaru",
+          "reply": "ok. svičs pēc tevis skums"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Vietējās LAN kafejnīcas īpašnieks redzēja jūsu rezultātu un grib, lai klans kādu laiku nēsā kafejnīcas nosaukumu savā tagā. Daudzviet pasaulē kafejnīca bija pati scēna; tādi mazi darījumi uzturēja klanus dzīvus.",
+      "say": {
+        "0": "sveiki. es esmu Ivan, man pieder kafejnīca uz stūra",
+        "1": "jūs liekat [cafe] savos nikos uz servera, es dodu jūsu klanam $20 kredītu",
+        "2": "arī bezmaksas tēja. tēja ir ļoti slikta, bet bezmaksas"
+      },
+      "choices": {
+        "0": {
+          "label": "norunāts. $20 un slikta tēja",
+          "reply": "labi. tēja gaida. tā vienmēr gaida"
+        },
+        "1": {
+          "label": "paldies, bet mūsu tags paliek tīrs",
+          "reply": "ok. piedāvājums atvērts. tēja arī atvērta"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Ir onlaina kvalifikācija uz lielu ziemas LAN. Dalības maksa nāk no kases. Jums ir uzvaru sērija; piedalīšanās paceļ klanu, izlaišana ir droša naudai.",
+      "say": {
+        "0": "šajās brīvdienās onlaina kvalifikācija uz ziemas lanu",
+        "1": "$25 dalība. uzvarētājam lidmašīnas biļetes",
+        "2": "mēs tagad esam karstā formā. tikai saku"
+      },
+      "choices": {
+        "0": {
+          "label": "piedalāmies (${{cost}})",
+          "reply": "* tēma nomainīta: „KVALIFIKĀCIJA SESTDIEN 14:00. piektdien gulēt. GULĒT”"
+        },
+        "1": {
+          "label": "šogad nē. vispirms līga",
+          "reply": "taisnība. nākamgad mēs būsim visu problēma"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Ap 2004. gada beigām mači no MR12 (24 raundi) pārgāja uz MR15 (30 raundi). Garāki mači dod priekšroku stabilākajam klanam un nogurdina visus.",
+      "say": {
+        "0": "tagad mr15. trīsdesmit raundi",
+        "1": "mana plauksta iesniedza sūdzību līgai",
+        "2": "man vajadzēs otru enerģijas dzērienu. minimums"
+      },
+      "choices": {
+        "0": {
+          "label": "vairāk raundu, vairāk laika atspēlēties",
+          "reply": "pozitīvi. es pamēģināšu. plauksta ne"
+        },
+        "1": {
+          "label": "sadali spēkus. nekādu varoņdarbu pirms 10. raunda",
+          "reply": "nekādu varoņdarbu pirms 10. uzrakstu uz rokas"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Līga nomainīja karšu pūlu: veca mīlule ir ārā, jauna karte iekšā. Spēlētājiem ir savas kartes, un vienas zaudēšana sāp.",
+      "say": {
+        "0": "izņēma mill no pūla",
+        "1": "tuscan ir iekšā. tuscan ir mill ar saulrietu",
+        "2": "man uz mill bija vieta. skaista vieta"
+      },
+      "choices": {
+        "0": {
+          "label": "atrodi to vietu uz tuscan. tā tur ir",
+          "reply": "...tā tiešām TUR IR. nedaudz oranža, bet ir"
+        },
+        "1": {
+          "label": "jauna karte, plānu vēl nav nevienam. mūsu iespēja",
+          "reply": "taisnība. visi vienlīdz apmaldījušies"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "Klanam {{vs}} bija neviena nedzirdēts spēlētājs, kas nospēlēja bez žēlastības. Zemākajās divīzijās cilvēki aizdomājās par smurfiem (labiem spēlētājiem ar jauniem nikiem). Sūdzība bez pierādījumiem var likt jums izskatīties pēc tādiem, kas neprot zaudēt.",
+      "say": {
+        "0": "kas bija viņu lurkers",
+        "1": "konts izveidots otrdien. 31 kils",
+        "2": "smurfs. 100% smurfs"
+      },
+      "choices": {
+        "0": {
+          "label": "ziņo adminiem",
+          "reply": "* [līga] Sūdzība saņemta. Lūdzam pierādījumus."
+        },
+        "1": {
+          "label": "vai arī viņš vienkārši ir labs. nākamreiz dabūsim",
+          "reply": "labi. bet viņa niku es pierakstu"
+        },
+        "2": {
+          "label": "pasaki to #find-a-scrim",
+          "reply": "viņi atbild. būs lieliski"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "Spēlētājam {{name}} bija smags vakars, un šķiet, ka kāds no klana {{vs}} lietoja wallhack (redzēja caur sienām). Tajos laikos par publiskām apsūdzībām diskvalificēja pašu apsūdzētāju; pareizais gājiens bija klusa demo pārbaude.",
+      "say": {
+        "0": "viņu čalis prefaieroja mani caur kasti",
+        "1": "katru raundu. to pašu kasti",
+        "2": "volhaks. citādi nevar būt"
+      },
+      "choices": {
+        "0": {
+          "label": "atsūti man demo, iesniegšu",
+          "reply": "sūtu. tick 4400, skaties uz viņa tēmēkli"
+        },
+        "1": {
+          "label": "vai arī beidz katru raundu pīkot to pašu kasti",
+          "reply": "...kaste bija mana vieta"
+        },
+        "2": {
+          "label": "smags vakars. izguli. tas ir viens mačs",
+          "reply": "ok. tāpat domāju, ka viņam bija volhaks. eju gulēt"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Līgas noteikumi prasīja ekrānuzņēmumu raundu: abas komandas kartes vidū pirms katra puslaika, ar atvērtu rezultātu tabulu, lai pierādītu, kas spēlēja. Pēc uzvaras pār klanu {{vs}} tavs klans aizmirsa tos augšupielādēt.",
+      "say": {
+        "0": "[{{league}}] Trūkst ekrānuzņēmumu par jūsu maču pret klanu {{vs}}.",
+        "1": "[{{league}}] Augšupielādējiet tos 24 stundu laikā, citādi rezultātu var anulēt."
+      },
+      "choices": {
+        "0": {
+          "label": "augšupielādēju tagad. sorry",
+          "reply": "[{{league}}] Saņemts. Rezultāts apstiprināts."
+        },
+        "1": {
+          "label": "uzvarējām godīgi. skrīni nav svarīgi",
+          "reply": "[{{league}}] Noteikumi ir noteikumi. Jūsu klanam izteikts brīdinājums."
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} grib līgas mačos lietot pielāgotu AWP skinu. Lielākā daļa līgu atļāva tikai standarta modeļus (spilgts skins var paslēpt spēlētāja modeli). Atteikt ir droši; ja pievērsi acis, draud brīdinājums.",
+      "say": {
+        "0": "dabūju jaunu avp skinu",
+        "1": "zelta. ar liesmām",
+        "2": "ar to es spēlēju par 20% labāk. tā ir zinātne"
+      },
+      "choices": {
+        "0": {
+          "label": "tikai pabos. līgā standarta",
+          "reply": "ok. liesmas mani pagaidīs"
+        },
+        "1": {
+          "label": "skinus neviens nečeko. aiziet",
+          "reply": "liesmas tev pateicas"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} uztaisīja spreju ar klana logo. Ar spreju parakstīja serveri. Sīkums, kas liek klanam justies kā klanam.",
+      "say": {
+        "0": "uztaisīju mums spreju",
+        "1": "tas ir logo, bet ar saulesbrillēm"
+      },
+      "choices": {
+        "0": {
+          "label": "visi to lieto. sprejojiet katru punktu",
+          "reply": "* tēma nomainīta: „sprejo vai neesi klanā”"
+        },
+        "1": {
+          "label": "forši. novāc saulesbrilles",
+          "reply": "saulesbrilles tagad ir klans. sorry"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Agrīnie līgu noteikumi aizliedza pauzes: pauze varēja maksāt raundu. {{name}} nopauzēja, kad iezvanījās telefons, un domā, ka tas maksāja maču. Godīgi vai ne, tava atbilde paliks atmiņā.",
+      "say": {
+        "0": "par to pauzi",
+        "1": "mamma zvanīja. uz mājas telefonu. mājas telefonu NEVAR neatbildēt",
+        "2": "admini teica, ka tas mums maksāja raundu"
+      },
+      "choices": {
+        "0": {
+          "label": "mača vakarā izrauj telefonu no sienas",
+          "reply": "izraušu. viņa domās, ka mani vairs nav"
+        },
+        "1": {
+          "label": "viens raunds to maču nezaudēja. mēs zaudējām",
+          "reply": "...paldies. tāpat izraušu"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Spēlētāja {{name}} vecāki atslēdza platjoslu. Ar dial-up pings no 40 kļūst par 250, un neviens nekam netrāpa. Kase varētu samaksāt mēnesi DSL.",
+      "say": {
+        "0": "sliktas ziņas",
+        "1": "vecāki atslēdza dsl. atnāca liecība",
+        "2": "esmu uz 56k. es dzirdu internetu"
+      },
+      "choices": {
+        "0": {
+          "label": "kase maksā mēnesi dsl (${{cost}})",
+          "reply": "tu esi leģenda. un es arī pamācīšos. mazliet"
+        },
+        "1": {
+          "label": "salabo atzīmes, dabū dsl atpakaļ",
+          "reply": "ok. algebra pret dust2. šo raundu uzvar algebra"
+        },
+        "2": {
+          "label": "pings 250 ir vienkārši grūtāka grūtība",
+          "reply": "šaušu cilvēkus no pagātnes. pirmo reizi vēsturē"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} ir ārpus formas un vaino peli. Lodīšu pele pret jaunajām optiskajām bija īsts strīds. Jauna pele no kases vairāk ceļ morāli nekā aimu.",
+      "say": {
+        "0": "tā ir pele",
+        "1": "lodītē ir mati. iztīrīju, atnāca vēl mati",
+        "2": "jaunās optiskās nelec. tikai saku"
+      },
+      "choices": {
+        "0": {
+          "label": "kase nopērk optisko (${{cost}})",
+          "reply": "vairs nekādu matu. jauna ēra"
+        },
+        "1": {
+          "label": "tā nav pele",
+          "reply": "mazliet tā tomēr ir pele"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} grib nomainīt lielo CRT pret plānu LCD. Spēlētāji zvērēja pie 100 Hz CRT; agrīnie LCD smērējās. Tas lielākoties ir strīds, bet cilvēkiem tas rūp.",
+      "say": {
+        "0": "domāju nopirkt lcd",
+        "1": "tas ir plakans. uz galda būtu VIETA",
+        "2": "mans crt sver vairāk nekā es"
+      },
+      "choices": {
+        "0": {
+          "label": "crt uz 100hz, līdz nomirst",
+          "reply": "labi. tas pārdzīvos mūs visus"
+        },
+        "1": {
+          "label": "pērc. vieta uz galda ir bafs",
+          "reply": "ghostings ir... māksliniecisks. man patīk"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Spēlētāja {{name}} austiņu mikrofons salūza, tāpēc šovakar koli tika rakstīti. Rakstīti koli pienāk novēloti. Lētas austiņas no kases to atrisina.",
+      "say": {
+        "0": "mans mikrofons nomira 3. raundā",
+        "1": "četrpadsmit reizes uzrakstīju 'b'",
+        "2": "neviens neizlasīja. redzēju, kā jūs visi aizgājāt uz a"
+      },
+      "choices": {
+        "0": {
+          "label": "kase nopērk austiņas (${{cost}})",
+          "reply": "pasūtīts. tām ir lampiņa. jauka lampiņa"
+        },
+        "1": {
+          "label": "pagaidām aplīmē ar līmlenti",
+          "reply": "līmēju. skan, it kā es būtu tunelī. b tunelī"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Hobija komentētājs grib komentēt jūsu maču pret klanu {{nextVs}} interneta radio straumē. Tajos laikos komentāri atnesa klausītājus un reputāciju, un arī nedaudz spiediena.",
+      "say": {
+        "0": "čau! es vadu shoutcastu savā radio straumē",
+        "1": "klausās kādi 200 cilvēki. dažreiz 210",
+        "2": "var es komentēt jūsu nākamo maču? jūsu nikus izrunāšu pareizi, solu"
+      },
+      "choices": {
+        "0": {
+          "label": "der. izrunā mūsu nikus pareizi",
+          "reply": "trenēšos. skaļi. istabas biedrs ir sajūsmā"
+        },
+        "1": {
+          "label": "nē paldies, bez skatītājiem spēlējam labāk",
+          "reply": "sapratu. varbūt pleijofos"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Klans no onlaina ladder vietnes izaicināja jūs uz ladder maču: viena karte viņu serverī, uzreiz pēc šī vakara. Ladderi bija scēnas blakusspēle: ar reitingu, publiski un pilni ar trash talk. Pieņemt (un uzvarēt) ceļ tavu vārdu; ignorēt arī ir ok.",
+      "say": {
+        "0": "izaicinaju jusu klanu ladder lapa",
+        "1": "pienemiet vai jums bail. tadi ir noteikumi"
+      },
+      "choices": {
+        "0": {
+          "label": "labi. viena karte, tūlīt",
+          "reply": "gg. ladderī tagad esat priekšā mums. drīz revanšs"
+        },
+        "1": {
+          "label": "esam aizņemti ar līgu",
+          "reply": "BAILĪGI. atzīmēts ladderī"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Mazā firma, kas jums īrēja Vent serveri, pazuda kopā ar samaksāto mēnesi. Lēti hosti tā darīja. Jauns serveris maksā naudu no kases; bez tā cieš saziņa.",
+      "say": {
+        "0": "vents ir nost",
+        "1": "hosta mājaslapā tagad ir suņa bilde",
+        "2": "liekas, viņi ir prom. ar mūsu naudu. un suni"
+      },
+      "choices": {
+        "0": {
+          "label": "īrējam no normāla hosta (${{cost}})",
+          "reply": "noīrēts. šim ir telefona numurs. tas zvana"
+        },
+        "1": {
+          "label": "pagaidām bezmaksas teamspeak uz kāda kompja",
+          "reply": "piedāvāju savu kompi. tas lielākoties ir ventilatori"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} noskatījās cieši zaudētā mača pret klanu {{vs}} demo un grib analīzes vakaru. Klani, kas skatījās savus demo, kļuva labāki; tas arī nozīmē dzirdēt par savām kļūdām.",
+      "say": {
+        "0": "noskatījos demo",
+        "1": "{{map}} zaudējām par četriem raundiem. četriem",
+        "2": "rīt analīzes vakars? ņemiet uzkodas un biezu ādu"
+      },
+      "choices": {
+        "0": {
+          "label": "rīt. visi ventā",
+          "reply": "ņemu lāzera rādītāju. ekrānam"
+        },
+        "1": {
+          "label": "mēs zinām, kas nogāja greizi. nākamais mačs",
+          "reply": "ok. vienkārši ielikšu laikus topikā"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Foruma topikā rakstīts, ka tavs klans drīz izjuks. Tādas baumas izbeidza īstus klanus, kad cilvēki sāka tām ticēt. Tava atbilde nosaka noskaņojumu kanālā.",
+      "say": {
+        "0": "ir topiks, ka mēs izjūkam",
+        "1": "kāds raksta, ka divi no mums jau pievienojās citam klanam",
+        "2": "pārbaudīju. visi esam te. liekas"
+      },
+      "choices": {
+        "0": {
+          "label": "ieliec sastāvu. mēs nekur neejam",
+          "reply": "ielikts. topiks slēgts. drāma beigusies"
+        },
+        "1": {
+          "label": "lai runā. atbildēsim svētdien",
+          "label_off": "lai runā. atbildēsim nākamsezon",
+          "reply": "* tēma nomainīta: „MĒS NEIZJŪKAM (mēs zaudējam, tas ir kas cits)”"
+        },
+        "2": {
+          "label": "kāds par to tiešām domā?",
+          "reply": "...kādu brīdi neviens neko nesaka"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Klans no citas valsts grib skrimu. Vienai pusei pings būs briesmīgs, bet starpreģionu skrimi iznesa tavu vārdu tālāk.",
+      "say": {
+        "0": "sveiki no vācijas. skrims? 5on5 dust2",
+        "1": "mums uz jums 120 pings. esam pieraduši. mēs labi ciešam"
+      },
+      "choices": {
+        "0": {
+          "label": "jūsu serveris vai mūsu, izvēlieties",
+          "reply": "jūs esat laipni. mūsu serveris. šoreiz ciešat jūs"
+        },
+        "1": {
+          "label": "pings par lielu, sorry",
+          "reply": "ok. varbūt kādreiz uz lielā lana"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} saderēja uz savu pusdienu naudu, ka klans nākamnedēļ uzvarēs klanu {{nextVs}}. Neliela derība padara maču svarīgāku.",
+      "say": {
+        "0": "saderēju ar vienu čali skolā uz pusdienu naudu, ka uzvarēsim {{nextVs}}",
+        "1": "uz nedēļu",
+        "2": "tā ka mums jāuzvar, vai es badošos"
+      },
+      "choices": {
+        "0": {
+          "label": "mēs tevi pabarosim. solu",
+          "reply": "turu tevi pie vārda. mans vēders arī"
+        },
+        "1": {
+          "label": "nekad nederi uz mums",
+          "reply": "vau. kāda pārliecība. pierakstīts"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} grib butkempu pirms izslēgšanas spēlēm: nedēļas nogale vienā istabā, treniņi visu dienu. Ar butkempiem gatavojās labākie klani. Ēdiens un benzīns nāk no kases.",
+      "say": {
+        "0": "izslēgšanas spēles tuvu",
+        "1": "butkemps pie manis. no piektdienas līdz svētdienai",
+        "2": "vajag $30 ēdienam, vai ēdam manas pārslas. visas"
+      },
+      "choices": {
+        "0": {
+          "label": "darām. kase maksā (${{cost}})",
+          "reply": "* tēma nomainīta: „BUTKEMPS PIEKTDIEN. ņemiet spilvenus. un cfg”"
+        },
+        "1": {
+          "label": "pietiek ar treniņiem onlainā",
+          "reply": "ok. pārslas ir drošībā"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} atkal stāsta beta stāstus: par moda senajiem laikiem. Jaunākie spēlētāji vārtās acis, bet klausīšanās neko nemaksā.",
+      "say": {
+        "0": "beta 5 laikos varēja nopirkt deagle un nolikt visus ar vienu šāvienu",
+        "1": "un kartēm nebija tekstūru. lietojām iztēli",
+        "2": "mūsdienu bērni ar savu strādājošo netcode"
+      },
+      "choices": {
+        "0": {
+          "label": "izstāsti vēlreiz cs_siege stāstu",
+          "reply": "ok tātad ir 1999. iedomājieties"
+        },
+        "1": {
+          "label": "ok vectēv",
+          "reply": "...man ir 24. tā tas sākas"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} uzrakstīja granātu ceļvedi kartei {{map}} un grib to ielikt scēnas forumā. Ceļveži padarīja spēlētājus zināmus; tas arī parāda citiem klaniem jūsu smokus.",
+      "say": {
+        "0": "uzrakstīju smoku ceļvedi kartei {{map}}",
+        "1": "17 skrīni. kur stāvēt, kur tēmēt, kad lēkt"
+      },
+      "choices": {
+        "0": {
+          "label": "ieliec. uzliec klana nosaukumu",
+          "reply": "ielikts. kāds jau uzrakstīja 'thx m8'"
+        },
+        "1": {
+          "label": "patur to mums. tā ir mūsu priekšrocība",
+          "reply": "ok. slepens ceļvedis. tas ir privātajā forumā"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} grib foršāku klana tagu nekā {{tag}}. Strīdi par tagiem bija bezgalīgi. Tas ir nekaitīgi; tava atbilde vienkārši parāda, cik nopietni tu uztver idejas.",
+      "say": {
+        "0": "mūsu tags ir garlaicīgs",
+        "1": "kā būtu ar xXx{{tag}}xXx",
+        "2": "vai ~*{{tag}}*~. tas mirdz"
+      },
+      "choices": {
+        "0": {
+          "label": "mirdzums tikai uz vienu vakaru",
+          "reply": "serveris to nekad neaizmirsīs"
+        },
+        "1": {
+          "label": "tags paliek",
+          "reply": "ok. mirdzums tagad tikai manā sirdī"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} grib, lai klans nākamās nedēļas maču spēlē kopā no LAN kafejnīcas, pieci datori rindā. Spēlēšana vienā telpā palīdz saziņai; kafejnīcas stundas maksā no kases.",
+      "say": {
+        "0": "ideja",
+        "1": "nākamo maču visi spēlējam no kafejnīcas. pieci rindā",
+        "2": "īpašnieks dod atlaidi. $20 par vakaru"
+      },
+      "choices": {
+        "0": {
+          "label": "rezervē (${{cost}})",
+          "reply": "rezervēts. vietas no 7 līdz 11. 9. vietai lipīgs taustiņš. tā ir mana"
+        },
+        "1": {
+          "label": "visi spēlē no mājām",
+          "reply": "ok. vientuļi, bet lēti"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} dabūja banu līgas IRC kanālā par flūdošanu. Tur runā par maču laikiem un strīdiem, tāpēc pagaidām tam jāseko kādam citam.",
+      "say": {
+        "0": "nu tā, man ir bans #league",
+        "1": "es iepeistoju 300 rindu ascii pūķi",
+        "2": "tas bija labs pūķis"
+      },
+      "choices": {
+        "0": {
+          "label": "palūgšu opiem tevi atbanot. vairs nekādu pūķu",
+          "reply": "nekādu pūķu. varbūt maza ķirzaciņa"
+        },
+        "1": {
+          "label": "izsēdi banu. pelnīti",
+          "reply": "taisnīgi. pūķis dzīvo tālāk manā sirdī"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Jūs sagrāvāt klanu {{vs}} ar {{us}}-{{them}}, un priekšgalā bija {{name}} (kili: {{k}}). Graujoša uzvara ir lieliska sajūta; tas, kā par to runāsi, nosaka, vai klans paliks izsalcis vai atslābs.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} izskatījās, ka spēlē ar izslēgtu monitoru",
+        "2": "kili: {{k}}. gribu to uz sava kapakmens"
+      },
+      "choices": {
+        "0": {
+          "label": "tā bija meistarklase. taisi skrīnu",
+          "reply": "jau ir man uz darbvirsmas"
+        },
+        "1": {
+          "label": "tikpat punktu kā par 16-14. neatslābstam",
+          "reply": "jā, treneri. rakstu uz rokas"
+        },
+        "2": {
+          "label": "ieliec rezultātu viņu kanālā",
+          "reply": "ielikts. viņi mūs nobanoja no sava kanāla. bija tā vērts"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "Klans {{vs}} jūs sagrāva ar {{us}}-{{them}}. Pēc tāda vakara morāle krītas, un boti ar zemu morāli tiltojas un zaudē klačus. Tas, ko tagad pateiksi, nosaka visas nedēļas noskaņu.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "pret botiem uz easy man ir bijušas ciešākas spēles",
+        "2": "ok, kas notika. godīgi"
+      },
+      "choices": {
+        "0": {
+          "label": "slikts vakars. izdzēšam demo un ejam tālāk",
+          "reply": "demo izdzēsts. emocionāli arī"
+        },
+        "1": {
+          "label": "atpakaļ pie pamatiem. standarta plāni, treidojam katru kilu",
+          "reply": "pamati. pamatus es māku. laikam"
+        },
+        "2": {
+          "label": "tas bija kauns. mums visiem",
+          "reply": "* {{name}} ir prom (pārdomā dzīvi)"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Jūs zaudējāt ar {{us}}-{{them}}, raundu vai divus no uzvaras. {{name}} šovakar zaudēja atklāšanas dueli (reizes: {{od}}) un to ļoti pārdzīvo. Cieši zaudējumi sāp visvairāk; tava atbilde var to pārvērst degvielā vai vainošanā.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{od}}x biju pirmā nāve raundā. saskaitīju",
+        "2": "ja kaut vienā no tiem izdzīvoju, mēs uzvaram. es zinu"
+      },
+      "choices": {
+        "0": {
+          "label": "ciešas spēles ir komandas lieta. zaudējām kopā",
+          "reply": "ok. bet tāpat skaitu"
+        },
+        "1": {
+          "label": "lēnāk. pagaidi flešu, pirms pīko",
+          "reply": "vispirms flešs. rakstu to uz monitora ar marķieri"
+        },
+        "2": {
+          "label": "jā. šo tu mums nozaudēji",
+          "reply": "...forši. paldies"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Jūs uzvarējāt ar {{us}}-{{them}} papildlaikā (puslaiki pa trim raundiem, katram $10 000, tāpēc visi pērk visu). Uzvaras papildlaikā saliedē klanu; labs brīdis visus uzmundrināt.",
+      "say": {
+        "0": "PAPILDLAIKS. MĒS UZVARĒJĀM PAPILDLAIKĀ",
+        "1": "kaimiņi dzirdēja visu"
+      },
+      "choices": {
+        "0": {
+          "label": "sezonas labākais vakars. katrs izdarīja savu darbu",
+          "reply": "* tēma nomainīta: „papildlaika tirgoņi”"
+        },
+        "1": {
+          "label": "super. nākamreiz uzvaram pamatlaikā",
+          "reply": "un kur tur prieks"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "Klans {{vs}} uzvarēja papildlaikā, {{us}}-{{them}}. Zaudēt pēc vairāk nekā 30 raundiem ir pats ļaunākais; morāle krīt, ja vien kāds klanu nepaceļ.",
+      "say": {
+        "0": "{{us}}-{{them}} papildlaikā",
+        "1": "es kādu brīdi pagulēšu uz grīdas",
+        "2": "pamodiniet mani uz treniņu"
+      },
+      "choices": {
+        "0": {
+          "label": "mēs viņus aizvedām līdz papildlaikam. tā ir izaugsme",
+          "reply": "izaugsme. ok. no grīdas"
+        },
+        "1": {
+          "label": "kase pērk picu nākamajam treniņam ($15)",
+          "reply": "pica dziedē. tā ir zinātne"
+        },
+        "2": {
+          "label": "mēs salūzām. atzīstam to",
+          "reply": "atzīstu. joprojām uz grīdas"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Šovakar jūs uzvarējāt abus pistoļu raundus. Pistoļu raundi nosaka naudu nākamajiem diviem trim raundiem, tāpēc tie izšķir vairāk, nekā šķiet. {{name}} grib, lai nopelnu atzīst.",
+      "say": {
+        "0": "divi pistoļraundi. DIVI",
+        "1": "glock lords. saki to"
+      },
+      "choices": {
+        "0": {
+          "label": "glock lords. oficiāli",
+          "reply": "* {{name}} nomainīja niku uz {{name}}|glocklord"
+        },
+        "1": {
+          "label": "darbu izdarīja usp. tu tikai notēmēji",
+          "reply": "tas bija MANS usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Šovakar jūs zaudējāt abus pistoļu raundus, un katrs parasti maksā arī nākamo raundu vai divus. {{name}} grib pistoļu treniņa vakaru.",
+      "say": {
+        "0": "pistoļraundi 0 no 2",
+        "1": "mēs viņiem uzdāvinājām kādus sešus raundus",
+        "2": "pistoļu treniņš trešdien?"
+      },
+      "choices": {
+        "0": {
+          "label": "jā. trešdien tikai pistoles",
+          "reply": "deagli ārā. atnesīšu aim kartes"
+        },
+        "1": {
+          "label": "pistoles ir monētas mešana. izlaižam",
+          "reply": "monēta, kuru mēs visu laiku zaudējam"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Kāds no tava klana šovakar uztaisīja eisu: viens spēlētājs nogalināja visus piecus pretiniekus. Par eisiem runā nedēļām, un, ja no tā uztaisa lielu lietu, tas ceļ visus.",
+      "say": {
+        "0": "EISS",
+        "1": "pieci. PIECI. skaitīju uz pirkstiem",
+        "2": "kāds lai izgriež to frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "izgriez. liekam mājaslapā",
+          "reply": "augšupielādēju ar 4 kb/s. tiekamies ceturtdien"
+        },
+        "1": {
+          "label": "maksājam par normālu video hostingu ($10)",
+          "reply": "ir augšā. 3 skatījumi. divi ir mani"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Kāds no klana {{vs}} šovakar jums uztaisīja eisu: viens spēlētājs vienā raundā nogalināja jūs visus piecus. Tas dzeļ, un tas gadiem būs viņu labāko momentu video.",
+      "say": {
+        "0": "mums uztaisīja eisu",
+        "1": "es biju numur pieci. tagad uz mūžiem esmu viņu frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "eisu dabū visi. tagad zinām viņu pozīcijas",
+          "reply": "...ok. tas mazliet palīdz"
+        },
+        "1": {
+          "label": "nekad vairs. nākamreiz stakojam to punktu",
+          "reply": "stakojam. es stāvēšu aiz visiem"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} šovakar izvilka klačus: {{clutch}} (raunds uzvarēts, kad no komandas dzīvs vairs nebija neviens cits). Klači izšķir mačus, un uzslavas vairo pašpārliecību.",
+      "say": {
+        "0": "klači: {{clutch}} btw",
+        "1": "ne jau ka kāds skaitītu. es skaitu"
+      },
+      "choices": {
+        "0": {
+          "label": "ledus vēnās. nereāli",
+          "reply": "ledus. auksts. kā mana istaba"
+        },
+        "1": {
+          "label": "labi klači. tagad beidz nonākt klačos",
+          "reply": "rupji. taisnīgi. rupji"
+        },
+        "2": {
+          "label": "klači ir jautri. treidi ir labāki",
+          "reply": "treidi frag movie neiekļūst"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "Klans {{vs}} uzvarēja vairākus raundus, kad tiem bija palicis viens dzīvs spēlētājs. Zaudēt 4v1 vai 3v1 parasti nozīmē, ka neviens netreidoja un katrs gāja iekšā viens.",
+      "say": {
+        "0": "mēs zaudējām raundus, kuros bijām PĀRSVARĀ",
+        "1": "4v1. ČETRI pret VIENU",
+        "2": "kurš 4v1 iet iekšā viens"
+      },
+      "choices": {
+        "0": {
+          "label": "jauns noteikums: ja mūsu ir vairāk, ejam kopā",
+          "reply": "kopā. kā ģimene. lēna ģimene"
+        },
+        "1": {
+          "label": "visi medīja kilus. tas bija redzams",
+          "reply": "...jā"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Uzvaras pēc kārtas: {{streak}}. Sērijas ceļ morāli, bet klani, kam iet labi, treniņos mēdz kļūt pavirši.",
+      "say": {
+        "0": "{{streak}} pēc kārtas",
+        "1": "vai mēs tagad esam labi? tipa tiešām labi?",
+        "2": "jautāju sava ego vārdā"
+      },
+      "choices": {
+        "0": {
+          "label": "esam labi. turpinām",
+          "reply": "ego pabarots. paldies"
+        },
+        "1": {
+          "label": "esam labi, līdz pārstājam censties",
+          "reply": "dziļi. rakstu uz sienas blakus fragu sarakstam"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Uzvaras pēc kārtas: {{streak}}. Līgā {{league}} tagad runā par tavu klanu. Tas, kā uzvedies forumos, veido tavu reputāciju.",
+      "say": {
+        "0": "{{streak}} pēc kārtas",
+        "1": "kāds uztaisīja topiku par mums. šoreiz jauku",
+        "2": "pirmo reizi tā"
+      },
+      "choices": {
+        "0": {
+          "label": "atbildi topikā. pieklājīgi",
+          "reply": "ierakstīju 'gg visiem, pret ko spēlējām'. 40 atbildes"
+        },
+        "1": {
+          "label": "atbildi 'mēs tikai sākam'",
+          "reply": "ierakstīts. tagad trīs klani grib ar mums skrimu. lai mūs nogalinātu"
+        },
+        "2": {
+          "label": "neraksti. lai runā rezultāti",
+          "reply": "noslēpumaini. man patīk"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Jūs esat pēdējie līgā {{league}}. Pēdējā vieta var nozīmēt izkrišanu divīziju zemāk, un klanam tabulas lejā vajag iemeslu turpināt ticēt.",
+      "say": {
+        "0": "esam pēdējie",
+        "1": "ritināju tabulu uz leju. un vēl uz leju. un tur mēs bijām",
+        "2": "idejas?"
+      },
+      "choices": {
+        "0": {
+          "label": "šonedēļ jauni plāni. pārtaisīšu plānu grāmatu",
+          "reply": "jauns sākums. patīk"
+        },
+        "1": {
+          "label": "līdz vidum mums trūkst vienas uzvaras. VIENAS",
+          "reply": "viena uzvara. līdz vienam es protu saskaitīt"
+        },
+        "2": {
+          "label": "godīgi, pēdējo vietu mēs nopelnījām",
+          "reply": "* {{name}} pameta #clan... un atgriezās. tas sāpēja"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Jūs esat {{place}}. vietā no {{clans}}: pārāk tālu no augšas, lai uzvarētu līgā, bet drošībā no lejas. Tabulas vidus nedēļās motivācija mēdz noslīdēt.",
+      "say": {
+        "0": "{{place}}. vieta",
+        "1": "ne labi, ne slikti. vienkārši esam",
+        "2": "kā bēša mašīna"
+      },
+      "choices": {
+        "0": {
+          "label": "izmantojam šīs nedēļas. testējam plānus nākamajai sezonai",
+          "reply": "laboratorijas sezona. atnesīšu aizsargbrilles"
+        },
+        "1": {
+          "label": "tavs lēmums: tu izvēlies, ko trenējam",
+          "reply": "inferno. vienmēr inferno"
+        },
+        "2": {
+          "label": "varbūt mēs vienkārši esam vidējs klans",
+          "reply": "bēšs apstiprināts"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Sezonas izskaņā jūs esat labāko divniekā. Augsta vieta un izslēgšanas spēles var jūs pacelt ārā no divīzijas {{division}}. Spiediens dažiem spēlētājiem palīdz, citus salauž.",
+      "say": {
+        "0": "top divi. sezonas beigas",
+        "1": "ja uzvaram visu atlikušo, ejam augšā",
+        "2": "augšup man nekad nav gājis. pat pa kāpnēm ne"
+      },
+      "choices": {
+        "0": {
+          "label": "uzvaram visu. pa vienam mačam",
+          "reply": "pa vienam. kā pa kāpnēm"
+        },
+        "1": {
+          "label": "pica priekšlaicīgām svinībām, maksā kase ($20)",
+          "reply": "pirmssvinību pica. drosmīgi"
+        },
+        "2": {
+          "label": "nerunājam par to. vēl piesauksim",
+          "reply": "* {{name}} trīs reizes pieklauvē pie galda"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Jūs esat tuvu divīzijas {{division}} lejai, un pēdējie klani var izkrist divīziju zemāk. {{name}} uztraucas un jautā tev tieši.",
+      "say": {
+        "0": "mēs izkrītam?",
+        "1": "es no open neizrāpos, lai tur atgrieztos",
+        "2": "saki godīgi"
+      },
+      "choices": {
+        "0": {
+          "label": "ne, ja uzvarēsim divus no pēdējiem trim",
+          "reply": "divi no trim. ok. tādu matemātiku es protu"
+        },
+        "1": {
+          "label": "ja izkritīsim, tiksim atpakaļ augšā. kopā",
+          "reply": "kopā. ok"
+        },
+        "2": {
+          "label": "varbūt. spēlē labāk, un tas nenotiks",
+          "reply": "...pierakstīts"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Jūs esat augstākajā divīzijā: {{division}}. Katram klanam šeit ir sponsors, mājaslapa ar forumu un iemesls jūs uzvarēt. Spiediens ir daļa no tā.",
+      "say": {
+        "0": "invite divīzija. mēs tikām",
+        "1": "citiem klaniem ir peļu paliktņi ar savu logo",
+        "2": "mums ir līmlapiņa"
+      },
+      "choices": {
+        "0": {
+          "label": "kase maksā par īstiem paliktņiem ar logo ($40)",
+          "reply": "paliktņi ar logo. es tūlīt raudāšu"
+        },
+        "1": {
+          "label": "mēs viņus uzvaram ar līmlapiņām. tas ir mūsu stils",
+          "reply": "līmlapiņu klans. autsaideri uz mūžu"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "Klans {{vs}} jūs sagrāva divīzijā Open, pašā zemākajā. Labāki spēlētāji dažreiz taisa jaunus klanus, lai šeit lejā farmotu vieglas uzvaras (smurfošana). Publiskas sūdzības maksā reputāciju; ja to atlaidīsi, tavs vārds paliks tīrs.",
+      "say": {
+        "0": "{{vs}} ir smurfi. 100%",
+        "1": "trim no viņiem ir viens un tas pats tēmēkļa konfigs",
+        "2": "neviens jauniņais nav tik labs"
+      },
+      "choices": {
+        "0": {
+          "label": "ieliec to līgas forumā",
+          "reply": "topiks ielikts. virsrakstā 'SMURFI??'"
+        },
+        "1": {
+          "label": "atlaižam. satiksim viņus Main divīzijā",
+          "reply": "main. nu protams. uzreiz pēc loterijas"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Sezona gandrīz beigusies, un jūs esat izslēgšanas spēļu vietās. Nākamais mačs, pret klanu {{nextVs}}, var to izšķirt. Klani šādā situācijā bieži pieliek papildu treniņa vakaru.",
+      "say": {
+        "0": "pleiofi ir tepat",
+        "1": "nākamie ir {{nextVs}}",
+        "2": "šonedēļ papildu treniņš?"
+      },
+      "choices": {
+        "0": {
+          "label": "papildu vakars. visi ventā astoņos",
+          "reply": "ventā astoņos. modinātājs uzlikts"
+        },
+        "1": {
+          "label": "atpūtieties. darbs ir izdarīts",
+          "reply": "atpūšos. agresīvi"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Jūs izsitāt klanu {{vs}} no kausa. Kausi ir īsi un traki, un labs gājiens atnes reputāciju un skatītājus.",
+      "say": {
+        "0": "kausa gājiens, beibī",
+        "1": "cik kārtas vēl līdz kaut kam spīdīgam"
+      },
+      "choices": {
+        "0": {
+          "label": "ieliec turnīra tabulu mājaslapā",
+          "reply": "tabula ielikta. mūsu vārds ir TREKNRAKSTĀ"
+        },
+        "1": {
+          "label": "pa vienai spēlei",
+          "reply": "garlaicīgi. pareizi. garlaicīgi"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "Klans {{vs}} jūs izsita no kausa. Līgas tabulā tas neko nemaksā, bet {{name}} to uztvēra personīgi.",
+      "say": {
+        "0": "ārā no kausa",
+        "1": "es tik ļoti gribēju to trofejas gifu mājaslapai"
+      },
+      "choices": {
+        "0": {
+          "label": "nākammēnes būs vēl viens kauss",
+          "reply": "ok. gifu taisu tāpat. katram gadījumam"
+        },
+        "1": {
+          "label": "kausi ir treniņš ar turnīra tabulu",
+          "reply": "...treniņš. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Jūs uzvarējāt klanu {{vs}} LAN turnīrā. Klātienes uzvaras šķiet lielākas: īsti skatītāji, īsti rokasspiedieni, nekādu lagu attaisnojumu.",
+      "say": {
+        "0": "mēs uzvarējām lanā",
+        "1": "kāds čalis no citas komandas prasīja manu sensu",
+        "2": "pateicu. pēc tam aizmirsu, kāds tas ir"
+      },
+      "choices": {
+        "0": {
+          "label": "komandas vakariņas, maksā kase ($20)",
+          "reply": "burgeri. paši profesionālākie burgeri"
+        },
+        "1": {
+          "label": "ejiet paspiest viņiem roku. cilvēki to pamana",
+          "reply": "rokas paspiestas. stingri. profesionāli"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "Klans {{vs}} jūs uzvarēja LAN turnīrā. Zaudēt klātienē pēc ceļa un iztērētās naudas sāp vairāk; viesnīcas istabā šovakar būs klusi.",
+      "say": {
+        "0": "mēs ceļojām šurp, lai zaudētu",
+        "1": "nu. ceļojām. manā mašīnā",
+        "2": "vispār viesnīcā ir baseins"
+      },
+      "choices": {
+        "0": {
+          "label": "baseins. tagad. braucienu vējā nelaižam",
+          "reply": "bumbas lēcienu sacensības. klana rekords"
+        },
+        "1": {
+          "label": "demo apskats istabā. desmit minūtes, tad baseins",
+          "reply": "desmit minūtes. es mēru laiku"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Jūs uzvarējāt savus sāncenšus – klanu {{vs}}. Uzvaras pār sāncenšiem klanam nozīmē vairāk; tas, cik skaļi svinēsi, nosaka, vai sāncensība sakarsīs vai atdzisīs.",
+      "say": {
+        "0": "mēs uzvarējām {{vs}}",
+        "1": "gribu to uz krekla"
+      },
+      "choices": {
+        "0": {
+          "label": "ieliec rezultātu tabulu #find-a-scrim",
+          "reply": "ielikts. viņi raksta. viņi raksta DAUDZ"
+        },
+        "1": {
+          "label": "saki gg un domā to nopietni",
+          "reply": "gg pateikts. stilīgi. ienīdu katru sekundi"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Jūs zaudējāt saviem sāncenšiem – klanam {{vs}}. {{name}} viņus necieš, un šis ir personīgi.",
+      "say": {
+        "0": "no visiem klaniem tieši {{vs}}",
+        "1": "viņi uzrakstīja 'ez', pirms vēl tabula ielādējās",
+        "2": "man te riebjas"
+      },
+      "choices": {
+        "0": {
+          "label": "nākamreiz mēs viņus uzvarēsim. apsolu",
+          "reply": "turēšu tevi pie vārda"
+        },
+        "1": {
+          "label": "tā ir tikai spēle. ignorē to 'ez'",
+          "reply": "tev jau ez teikt. burtiski"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} no sāncenšu klana {{newClan}} tev raksta privāti. Lai ko tu teiktu, tas tiks noskrīnots un izplatīts: tas var sāncensību saasināt vai nomierināt.",
+      "say": {
+        "0": "dzirdēju, ka jūs trenējaties",
+        "1": "mīlīgi"
+      },
+      "choices": {
+        "0": {
+          "label": "tiekamies serverī",
+          "reply": "paņemiet aizstājēju. jums vajadzēs divus"
+        },
+        "1": {
+          "label": "veiksmi šosezon. godīgi",
+          "reply": "...paldies? dīvaini. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "Klans {{vs}} jūs ir uzvarējis katru reizi, kad esat tikušies. Tāda statistika iesēžas spēlētāju galvās, un to pārtraukt būtu liela lieta.",
+      "say": {
+        "0": "pret {{vs}} mums 0 un viss pārējais",
+        "1": "man šķiet, viņi ir manā galvā",
+        "2": "viņi noteikti ir manā galvā. dzīvo par brīvu"
+      },
+      "choices": {
+        "0": {
+          "label": "uztaisām plānu tieši pret viņiem",
+          "reply": "vesels plāns. pret viņiem. personīgi"
+        },
+        "1": {
+          "label": "tas ir tikai klans. beidz dot viņiem varu",
+          "reply": "...ok. atgūstu savu galvu"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} no sāncenšu klana {{newClan}} publiski prasa skrimu. Tajos laikos skrims ar sāncensi nozīmēja parādīt savus plānus; atteikums varēja izskatīties pēc bailēm.",
+      "say": {
+        "0": "skrims šovakar? 5v5 jūsu serverī",
+        "1": "ja vien jums nav bail lol"
+      },
+      "choices": {
+        "0": {
+          "label": "ar sāncenšiem neskrimojam. tiekamies līgā",
+          "reply": "bail. pierakstīts. noskrīnots"
+        },
+        "1": {
+          "label": "pēc sezonas, prieka pēc",
+          "reply": "prieka pēc? dīvaini. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}} pameta tavu klanu ar ļaunu prātu, tagad spēlē klanā {{newClan}} un redzēja jūsu zaudējumu ar {{us}}-{{them}}. Atbilde uztur naidu dzīvu; klusums ļauj tam atdzist.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "žēl. jums kādreiz bija labs entry"
+      },
+      "choices": {
+        "0": {
+          "label": "mums viss ok. kā tev tur rezervē klājas",
+          "reply": "lol. tiekamies līgā"
+        },
+        "1": {
+          "label": "atstājam izlasītu bez atbildes",
+          "reply": "* {{name}} ir prom (man taisnība, nav laika)"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "Pēc viņu zaudējuma tev raksta {{name}}, šovakar labākais spēlētājs klanā {{vs}} (kili: {{k}}). Tava atbilde nosaka, kā viņu klans skatīsies uz jūsējo.",
+      "say": {
+        "0": "gg. jūs treidojāt labāk par mums",
+        "1": "kili: {{k}}, un nekādas jēgas lol"
+      },
+      "choices": {
+        "0": {
+          "label": "serverī labāk par tevi nespēlēja neviens",
+          "reply": "thx. pasaki savam avperim, ka es nāku pakaļ"
+        },
+        "1": {
+          "label": "kili: {{k}}, un tomēr zaudējums. skarbi",
+          "reply": "wow. ok. tiekamies nākamsezon"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "Klans {{vs}} publiski, kanālā #find-a-scrim, vaino lagu zaudējumā ar {{us}}-{{them}}. Ar atbildi vari parādīt stilu vai sākt kautiņu.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} serverī ar 200 pingu. nu jā. super uzvara, puiši",
+        "1": "<{{vs}}> revanšs normālā serverī, citādi neskaitās"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. spēlēsim jūsējā jebkurā laikā",
+          "reply": "<{{vs}}> ...ok. varbūt. redzēs"
+        },
+        "1": {
+          "label": "rezultātu tabulā nav pinga kolonnas",
+          "reply": "<{{vs}}> patiesībā ir, bet labi"
+        },
+        "2": {
+          "label": "ignorējam",
+          "reply": "<{{vs}}> halo?? kāds te ir??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "Klans {{vs}} kanālā #find-a-scrim svin savu {{them}}-{{us}} uzvaru ar „ez”. Atbilde dod viņiem uzmanību; klusēt ir cēlāks gājiens.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> godīgi, bezmaksas uzvara"
+      },
+      "choices": {
+        "0": {
+          "label": "ez līdz revanšam",
+          "reply": "<{{vs}}> lol redzēs"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Līgas {{league}} admini saka, ka jūsu mačs pret klanu {{vs}} sākās 20 minūtes par vēlu. Tajos laikos par vēlu sākumu deva brīdinājumus, un brīdinājumi palika klana vēsturē. Atzīt ir viegli; strīdēšanās maksā reputāciju.",
+      "say": {
+        "0": "[{{league}}] Jūsu mačs pret klanu {{vs}} sākās 20 minūtes pēc paredzētā laika.",
+        "1": "[{{league}}] Šis ir brīdinājums. Atkārtoti brīdinājumi tiek ierakstīti klana vēsturē."
+      },
+      "choices": {
+        "0": {
+          "label": "mūsu vaina. vairs neatkārtosies",
+          "reply": "[{{league}}] Pieņemts zināšanai. Paldies par ātro atbildi."
+        },
+        "1": {
+          "label": "kavēja {{vs}}, nevis mēs",
+          "reply": "[{{league}}] Demo liecina par pretējo. Brīdinājums paliek spēkā."
+        },
+        "2": {
+          "label": "kase nopērk mūsu lēnākajam jaunu rūteri ($10)",
+          "reply": "[{{league}}] Tas mums nav jāzina. Brīdinājums reģistrēts."
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "Līga {{league}} paziņoja nākamās nedēļas karti: {{nextMap}}. Klani, kurus karte aizrauj, ierodas sagatavojušies; citi vienkārši improvizē.",
+      "say": {
+        "0": "[{{league}}] Nākamās nedēļas karte: {{nextMap}}.",
+        "1": "[{{league}}] Serveriem jādarbojas ar līgas konfigurāciju. Veiksmi visiem klaniem."
+      },
+      "choices": {
+        "0": {
+          "label": "mūsu karte. lai nāk",
+          "reply": "[{{league}}] Apstiprinājumi saņemti."
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Apstiprinājumi saņemti."
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Līgas {{league}} adminiem trūkst brīvprātīgo, un viņi lūdza tavam klanam palīdzēt ar strīdiem. Tas nav apmaksāts, apēd vakarus, kuros klans labprātāk trenētos, un nopelna cieņu scēnā.",
+      "say": {
+        "0": "[{{league}}] Meklējam brīvprātīgus adminus līdz sezonas beigām.",
+        "1": "[{{league}}] Tika minēts jūsu klana nosaukums. Vai jūs tas interesē?"
+      },
+      "choices": {
+        "0": {
+          "label": "protams, ziedošu dažus vakarus",
+          "reply": "[{{league}}] Laipni lūdzam komandā. Kanālā #league saņemsiet @."
+        },
+        "1": {
+          "label": "šobrīd nevaru, sorry",
+          "reply": "[{{league}}] Nekas. Varbūt nākamajā sezonā."
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Klana kase sarukusi līdz ${{fund}}. No kases maksā par spēļu serveri un Vent, un klans, kas nevar samaksāt, zaudē serveri. Vai nu kāds iemet naudu, vai problēma gaida.",
+      "say": {
+        "0": "kasē ir ${{fund}}",
+        "1": "servera rēķins pienāks pirms algas",
+        "2": "idejas, kas nav manas mašīnas pārdošana"
+      },
+      "choices": {
+        "0": {
+          "label": "katrs iemet $5, kopā $20",
+          "reply": "nosūtīts. ar mammas karti. viņa zina. pārsvarā"
+        },
+        "1": {
+          "label": "$10 iedošu no savas kabatas",
+          "reply": "bosa gājiens"
+        },
+        "2": {
+          "label": "nākamnedēļ kaut ko izdomāsim",
+          "reply": "servera rēķins sūta sveicienus"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Klana kasē ir ${{fund}}. Nauda, kas tur stāv, neko nedara, bet tā arī ir tavs drošības spilvens servera rēķiniem un LAN braucieniem.",
+      "say": {
+        "0": "mums ir ${{fund}}",
+        "1": "mēs peldam naudā",
+        "2": "varam nopirkt burbuļvannu?"
+      },
+      "choices": {
+        "0": {
+          "label": "klana krekli visiem ($40)",
+          "reply": "izmērs xl. visiem. viens izmērs der visiem"
+        },
+        "1": {
+          "label": "labāks spēļu serveris uz sezonu ($50)",
+          "reply": "jauns serveris. 8 ms. es jūtu elektronus"
+        },
+        "2": {
+          "label": "krājam. LANi nav par brīvu",
+          "reply": "atbildīgi. garlaicīgi. pareizi"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Klaniem ar vārdu bija savs merčs: peļu paliktņi, uzlīmes, krekli ar logo. Tas prasa naudu uzreiz, bet klans izskatās nopietns.",
+      "say": {
+        "0": "ko, ja. klana peļu paliktņi",
+        "1": "logo stūrī. smalki",
+        "2": "vai milzīgs. milzīgs arī ir labi"
+      },
+      "choices": {
+        "0": {
+          "label": "pasūti desmit ($35)",
+          "reply": "pasūtīts. piegāde sešas nedēļas. laikam ar kuģi"
+        },
+        "1": {
+          "label": "kad kaut ko uzvarēsim",
+          "reply": "motivācija atbloķēta"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Maza datoru veikala īpašnieks līgas lapā ieraudzīja klanu {{clan}} un piedāvā $15, ja klana mājaslapā pateiksiet veikalam paldies. Maza nauda, bet nauda; daži spēlētāji domā, ka tas izskatās lēti.",
+      "say": {
+        "0": "čau. man pieder megabyte mike's, datoru veikals pie lielveikala",
+        "1": "$15, ja ieliksiet savā klana lapā 'paldies megabyte mike's'. vienreizējs piedāvājums"
+      },
+      "choices": {
+        "0": {
+          "label": "norunāts ($15)",
+          "reply": "super. mans brāļadēls saka, ka jūs esat 'normāli'. augsta uzslava"
+        },
+        "1": {
+          "label": "nē, paldies, mājaslapa paliek tīra",
+          "reply": "saprotu. piedāvājums paliek spēkā, ja pārdomāsiet"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Jūsu Ventrilo serverim ir tikai 8 sloti, un draugus, kas atnāk paskatīties, visu laiku izmet. Balss čatā klani sauc stratus; lielāks serveris prasa vienreizēju uzlabojumu no kases.",
+      "say": {
+        "0": "vents atkal pilns",
+        "1": "8 sloti. mēs esam 6 cilvēki, un 2 no tiem ir kāda mazais brālis",
+        "2": "uzlabojums uz 20 slotiem maksā $12"
+      },
+      "choices": {
+        "0": {
+          "label": "uzlabo ($12)",
+          "reply": "20 sloti. vieta katram pilsētas mazajam brālim"
+        },
+        "1": {
+          "label": "izmet mazos brāļus",
+          "reply": "izdarīts. viens pateica, ka es kempoju. sāpīgi"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Kafejnīca, kurā notika pasākums, iedeva tavam klanam $40 par to, ka piepildījāt telpu ar draugiem. Kasē šī nauda noderēs nākamajiem rēķiniem un braucieniem; ja to sadalīsi, spēlētāji priecāsies jau tagad.",
+      "say": {
+        "0": "kafejnīcas čalis tikko mums iedeva $40",
+        "1": "saka, ka mēs atvedām vairāk cilvēku nekā pica",
+        "2": "kasē vai dalām?"
+      },
+      "choices": {
+        "0": {
+          "label": "kasē ($40)",
+          "reply": "tātad kasē. atbildīgi"
+        },
+        "1": {
+          "label": "dalām. nopērciet sev kaut ko",
+          "reply": "pa $8 katram. pirkšu peles paliktni. labu"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Tava klana reputācija šobrīd ir apšaubāma. Tajos laikos tas nozīmēja mazāk skrimu partneru un topikus par jums forumos. Lai to attīrītu, vajag labu uzvedību, ko cilvēki redz.",
+      "say": {
+        "0": "šodien trīs klani atteica skrimu",
+        "1": "viens uzrakstīja 'lol nē' un tad vēlreiz 'nē'",
+        "2": "mums ir reputācijas problēma"
+      },
+      "choices": {
+        "0": {
+          "label": "publisks atvainošanās topiks. bez attaisnojumiem",
+          "reply": "ielikts. divi uzrakstīja 'respekts'. sākums ir"
+        },
+        "1": {
+          "label": "kam interesē, ko viņi domā",
+          "reply": "* {{name}} nomainīja tēmu: „kam interesē (mums mazliet interesē)”"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Jūs beidzot uzvarējāt klanu {{vs}}, kas jums iepriekš vienmēr bija par stipru, un priekšgalā bija {{name}} (kili: {{k}}). Tādas uzvaras maina to, kā klans redz pats sevi.",
+      "say": {
+        "0": "mēs uzvarējām {{vs}}",
+        "1": "MĒS uzvarējām {{vs}}",
+        "2": "lai kāds pārbauda, vai serveris nenogāzās un neizvēlējās nejaušu uzvarētāju"
+      },
+      "choices": {
+        "0": {
+          "label": "tu mūs iznesi. tas viss bija tavs nopelns",
+          "reply": "pārsvarā tas biju es. paldies, ka pamanīji"
+        },
+        "1": {
+          "label": "tādi mēs tagad esam. atcerieties to",
+          "reply": "* tēma nomainīta: „mēs uzvarējām {{vs}}. pameklējiet”"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Šovakar jūsu maču HLTV skatījās simtiem cilvēku. Skatītāji atnes reputāciju un sponsoru uzmanību, bet daži spēlētāji sastingst, kad zina, ka uz viņiem skatās.",
+      "say": {
+        "0": "šovakar hltv bija pūlis",
+        "1": "kāds čatā mani nosauca par 'mašīnu'",
+        "2": "ierakstīšu to savā CV"
+      },
+      "choices": {
+        "0": {
+          "label": "pasaki skatītājiem paldies ziņu ierakstā",
+          "reply": "ielikts. kāds atbildēja 'kas?'. klasika"
+        },
+        "1": {
+          "label": "spēlē tā, it kā neviens neskatītos",
+          "reply": "neviens neskatās. izņemot 400 cilvēkus"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Tu viņu izsauci no kāzām uz maču",
+      "1": "Tu teici, lai izbauda kāzas",
+      "2": "Tu ļāvi kāzās dīdžejot caur Vent"
+    },
+    "flashBug": {
+      "0": "Tu viņu aizstāvēji flešbaga topikā",
+      "1": "Tu flešbaga dēļ pieprasīji demo",
+      "2": "Tu liki vairs nemest flešbagu no tās vietas"
+    },
+    "newConfig": {
+      "2": "Tu visiem uzrakstīji tīru konfigu"
+    },
+    "cafeClosing": {
+      "0": "Tu samaksāji par vakaru kafejnīcā",
+      "2": "Tu mēģināji savervēt kafejnīcas īpašnieku"
+    },
+    "steamSwitch": {
+      "0": "Tu palīdzēji pārdzīvot pāreju uz Steam",
+      "1": "Tu sarīkoji Steam palīdzības ballīti ventā"
+    },
+    "sourceOut": {
+      "1": "Tu ļāvi izmēģināt Source, prieka pēc",
+      "2": "Tu draudēji ikvienam, kurš izmēģinās Source"
+    },
+    "tkApology": {
+      "other0": "Tu klana labā tīmkilu pārvērti jokā",
+      "1": "Tu teici, lai uzmana savu spreju",
+      "other2": "Tu viņu vainoji, ka iegāja ložu sprejā"
+    },
+    "comebackHype": {
+      "0": "Tu teici, ka šo klanu neviens nepamet",
+      "1": "Tu gribēji nākamreiz labāku sākumu"
+    },
+    "slumpTalk": {
+      "1": "Tu krīzes brīdī apsolīji jaunus plānus"
+    },
+    "starHumble": {
+      "1": "Tu teici, ka serverī labāk par viņu nespēlēja neviens"
+    },
+    "worstNight": {
+      "0": "Tu viņu atbalstīji pēc slikta vakara",
+      "1": "Tu viņu aizsūtīji skatīties savu demo"
+    },
+    "clutchBrag": {
+      "0": "Tu viņu nosauci par klaču karali",
+      "2": "Tu teici, ka klačs bija veiksme"
+    },
+    "openerHero": {
+      "0": "Tu uzslavēji atklāšanas kilus",
+      "1": "Tu lūdzi gaidīt treidu"
+    },
+    "firstDeadAgain": {
+      "0": "Tu uzslavēji dūšu iet iekšā pa priekšu",
+      "1": "Tu lūdzi kādu laiku spēlēt otrajā numurā",
+      "2": "Tu teici, ka problēma ir viņā"
+    },
+    "hotHand": {
+      "0": "Tu teici nest komandu, kamēr forma ir karsta"
+    },
+    "lostAim": {
+      "0": "Tu iedevi brīvu vakaru, lai atgūtos",
+      "1": "Tu atstāji viņu pamatsastāvā, kad bija šaubas",
+      "2": "Tu ar viņu spēlēji aim_map"
+    },
+    "benchAnalyst": {
+      "0": "Tu uzticēji klana demo izlūkošanu",
+      "1": "Tu teici, ka drīz pienāks kārta spēlēt"
+    },
+    "awpEnvy": {
+      "0": "Tu ļāvi izmēģināt AWP",
+      "other0": "Tu uz skrimu atdevi AWP citam",
+      "1": "Tu nedevi AWP",
+      "other1": "Tu AWP neatņēmi"
+    },
+    "anchorBored": {
+      "0": "Tu viņu nosauci par līgas labāko anchor",
+      "1": "Tu piedāvāji jaunu pozīciju"
+    },
+    "lurkerAlone": {
+      "1": "Tu lūdzi lurkot tuvāk komandai",
+      "2": "Tu ļāvi lemt par lurka taimingu"
+    },
+    "flashThanks": {
+      "0": "Tu liki klanam pateikties par flešiem",
+      "1": "Tu teici, ka fleši ir vienkārši darbs"
+    },
+    "spotFeud": {
+      "0": "Tu iedevi vēlamo pozīciju",
+      "other0": "Tu atņēmi pozīciju un atdevi citam",
+      "1": "Tu teici, ka cits šo pozīciju spēlē labāk",
+      "other1": "Tu atzini viņu par labāku tajā pozīcijā"
+    },
+    "duoRequest": {
+      "0": "Tu ieliki viņu duetā uz B",
+      "other0": "Tu ieliki viņu pārī uz B"
+    },
+    "ventInsult": {
+      "0": "Tu viņu aizstāvēji ventā",
+      "other0": "Tu liki beigt flemot",
+      "1": "Tu noraustīji plecus, kad viņu flemoja"
+    },
+    "headsetDead": {
+      "0": "Tu no kases nopirki austiņas",
+      "2": "Tu aizdevi savas vecās austiņas"
+    },
+    "opticalMouse": {
+      "1": "Tu teici vispirms notestēt jauno peli"
+    },
+    "lcdDebate": {
+      "other0": "Tu nostājies pret CRT",
+      "other1": "Tu nostājies CRT pusē"
+    },
+    "examWeek": {
+      "0": "Tu ļāvi mača vietā mācīties",
+      "1": "Tu spiedi spēlēt eksāmenu laikā",
+      "2": "Tu piedāvāji mācīties kopā ventā"
+    },
+    "nightShift": {
+      "0": "Tu pielāgojies nakts maiņām",
+      "1": "Tu lūdzi tomēr atnākt uz treniņu"
+    },
+    "newJob": {
+      "0": "Tu nosvinēji jauno darbu",
+      "2": "Tu jokoji, ka nu varēs sponsorēt klanu"
+    },
+    "birthday": {
+      "0": "Tu uzdāvināji dzimšanas dienas dāvanu",
+      "2": "Tu gandrīz nepamanīji dzimšanas dienu"
+    },
+    "schoolNight": {
+      "0": "Tu pēc papildlaika aizsūtīji viņu gulēt"
+    },
+    "movingHouse": {
+      "0": "Tu ļāvi pārvākšanās laikā izlaist mačus",
+      "1": "Tu liki pārvākšanās laikā spēlēt no kafejnīcas"
+    },
+    "partnerUltimatum": {
+      "0": "Tu liki attiecības pirmajā vietā",
+      "1": "Tu uzaicināji otro pusīti uz ventu",
+      "2": "Tu teici, ka klans ir pāri visam"
+    },
+    "lastSeasonTalk": {
+      "0": "Tu apsolīji trofeju pirms karjeras beigām",
+      "1": "Tu teici, ka spēli neviens nelasa labāk"
+    },
+    "teenProud": {
+      "0": "Tu teici, ka sāk sanākt labi",
+      "1": "Tu izaicināji to atkārtot trīs reizes"
+    },
+    "nicknameGiven": {
+      "0": "Tu iesauci viņu par sienu",
+      "1": "Tu iedevi iesauku „lucky”"
+    },
+    "carriedClaim": {
+      "other0": "Tu ļāvi citiem teikt, ka viņu iznes komanda",
+      "1": "Tu norāji par komandas biedra flemošanu",
+      "other1": "Tu viņu aizstāvēji pret flemu"
+    },
+    "quietIdea": {
+      "0": "Tu izmēģināji piedāvāto ideju",
+      "1": "Tu atmeti piedāvāto ideju"
+    },
+    "demoHomework": {
+      "0": "Tu nopietni uztvēri demo piezīmes",
+      "1": "Tu ignorēji demo piezīmes"
+    },
+    "callsIgnored": {
+      "0": "Tu visu priekšā atbalstīji kolus",
+      "1": "Tu vainoji kolus"
+    },
+    "soundboard": {
+      "1": "Tu aizliedzi saundbordu",
+      "2": "Tu atļāvi saundbordu uzvarām"
+    },
+    "wantMeHere": {
+      "0": "Tu teici, ka vieta ir tieši šeit",
+      "1": "Tu teici, ka vieta jānopelna",
+      "2": "Tu teici pateikt, ja gribas prom"
+    },
+    "bestClan": {
+      "1": "Tu nosauci viņu par iemeslu, kāpēc klans ir labs"
+    },
+    "neverAsked": {
+      "0": "Tu apsolīji vārda tiesības",
+      "1": "Tu teici, ka lem tu"
+    },
+    "pistolHero": {
+      "0": "Tu uzticēji pistoļraundu lomu"
+    },
+    "headshotHabit": {
+      "0": "Tu lūdzi iemācīt citiem tēmēkļa novietojumu"
+    },
+    "warmupRoutine": {
+      "0": "Tu padarīji iesildīšanos obligātu"
+    },
+    "skipPractice": {
+      "1": "Tu pierunāji atnākt uz treniņu",
+      "2": "Tu treniņa dēļ draudēji atņemt vietu"
+    },
+    "aimMapGrind": {
+      "0": "Tu pamanīji cītīgo aim treniņu",
+      "2": "Tu teici ļaut plaukstai atpūsties"
+    },
+    "benchVsCold": {
+      "0": "Tu ieliki viņu sastāvā pamatspēlētāja bez formas vietā",
+      "1": "Tu atstāji viņu rezervē",
+      "2": "Tu apsolīji vietu sastāvā par labu skrimu"
+    },
+    "stickyKeys": {
+      "0": "Tu nopirki jaunu klaviatūru"
+    },
+    "starTooGood": {
+      "0": "Tu apsolīji kāpt augšā kopā",
+      "1": "Tu teici, ka negribētu viņu zaudēt",
+      "2": "Tu teici iet, ja gribas"
+    },
+    "rageQuitPub": {
+      "0": "Tu teici pēc zaudējumiem dziļi ieelpot",
+      "2": "Tu teici pabu čatā rakstīt pieklājīgāk"
+    },
+    "showoffBhop": {
+      "1": "Tu aizliedzi džampšotus mačos"
+    },
+    "czRelease": {
+      "1": "Tu ļāvi prieka pēc spēlēt Condition Zero",
+      "2": "Tu liki atinstalēt Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Tu vainoji patču, nevis tēmēšanu",
+      "1": "Tu patča dēļ aizsūtīji viņu uz aim_map"
+    },
+    "magicRates": {
+      "2": "Tu piekriti notestēt rate teoriju"
+    },
+    "noDemo": {
+      "0": "Tu liki visiem piesaistīt demo taustiņu"
+    },
+    "ventVsTeamspeak": {
+      "1": "Tu uzticēji klana balss serveri piedāvātajam datoram"
+    },
+    "mircScript": {
+      "0": "Tu ieliki uzrakstīto mIRC skriptu klana botā",
+      "2": "Tu noraidīji mIRC skriptu"
+    },
+    "findClanLurker": {
+      "0": "Tu pajautāji, kas noticis, nevis kliedzi",
+      "1": "Tu liki pamest #findclan"
+    },
+    "siteRedesign": {
+      "0": "Tu samaksāji par lapas hostingu",
+      "2": "Tu teici, ka klana lapu neviens nelasa"
+    },
+    "predictionLow": {
+      "0": "Tu pārvērti prognozi par mērķi"
+    },
+    "forumFlamewar": {
+      "1": "Tu liki izbeigt strīdu forumā",
+      "2": "Tu palīdzēji stilīgi izbeigt flemu karu"
+    },
+    "fragMovie": {
+      "0": "Tu atbalstīji frag movie",
+      "1": "Tu atliki frag movie"
+    },
+    "xfireHours": {
+      "2": "Tu teici trenēties kopā ar klanu"
+    },
+    "myspaceTopEight": {
+      "other0": "Tu liki pārkārtot MySpace Top 8",
+      "other1": "Tu aizstāvēji kaķi"
+    },
+    "mrFifteen": {
+      "1": "Tu teici MR15 mačos taupīt spēkus"
+    },
+    "mapPoolOut": {
+      "0": "Tu palīdzēji atrast savu vietu jaunajā kartē"
+    },
+    "wallhackHunch": {
+      "1": "Tu vainoji pīku, nevis čītu"
+    },
+    "customSkin": {
+      "1": "Tu atļāvi paturēt liesmojošo AWP skinu"
+    },
+    "pausedRound": {
+      "0": "Tu teici izraut telefona vadu",
+      "1": "Tu pauzē viņu nevainoji"
+    },
+    "dialUp": {
+      "0": "Tu samaksāji par internetu"
+    },
+    "crtOrLcd": {
+      "1": "Tu atbalstīji LCD pirkumu"
+    },
+    "demoReview": {
+      "0": "Tu sarīkoji demo apskata vakaru"
+    },
+    "lunchBet": {
+      "0": "Tu apsolīji uzvarēt pusdienu derību",
+      "1": "Tu teici nederēt uz klanu"
+    },
+    "betaStories": {
+      "0": "Tu lūdzi vecos beta stāstus"
+    },
+    "ircBanned": {
+      "0": "Tu panāci atbanu #league kanālā",
+      "1": "Tu liki izsēdēt kanāla banu"
+    },
+    "blowoutWin": {
+      "0": "Tu nosauci vakaru par meistarklasi",
+      "1": "Tu teici, ka graujoša uzvara skaitās tāpat kā 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Tu atgriezi klanu pie pamatiem"
+    },
+    "oneRoundAway": {
+      "0": "Tu teici, ka ciešais zaudējums ir visu vaina",
+      "1": "Tu teici vairs nemirt raunda sākumā",
+      "2": "Tu viņu vainoji ciešajā zaudējumā"
+    },
+    "overtimeWin": {
+      "0": "Tu to nosauci par sezonas labāko vakaru",
+      "1": "Tu gribēji nākamreiz uzvaru pamatlaikā"
+    },
+    "pistolKing": {
+      "0": "Tu viņu nosauci par glock lordu"
+    },
+    "pistolsLost": {
+      "0": "Tu piekriti pistoļu treniņa vakaram"
+    },
+    "gotAced": {
+      "0": "Tu uzmundrināji pēc saņemtā eisa",
+      "1": "Tu apsolīji stakot to punktu"
+    },
+    "clutchMachine": {
+      "0": "Tu uzslavēji klačus",
+      "1": "Tu teici beigt nonākt klačos"
+    },
+    "theirClutches": {
+      "0": "Tu ieviesi noteikumu: ja mūsu ir vairāk, ejam kopā"
+    },
+    "winStreak": {
+      "1": "Tu brīdināji par iedomību"
+    },
+    "lastPlace": {
+      "0": "Tu pēdējā vietā apsolīji jaunu pieeju"
+    },
+    "midTable": {
+      "1": "Tu ļāvi izvēlēties, ko trenēt"
+    },
+    "relegationFear": {
+      "0": "Tu iedevi plānu, kā neizkrist",
+      "1": "Tu apsolīji turēties kopā arī izkrišanas gadījumā"
+    },
+    "playoffPush": {
+      "0": "Tu sasauci papildu treniņu pirms izslēgšanas spēlēm"
+    },
+    "cupExit": {
+      "0": "Tu apsolīji citu kausu nākammēnes"
+    },
+    "lanLoss": {
+      "1": "Jūs kopā izanalizējāt LAN zaudējumu"
+    },
+    "derbyLoss": {
+      "0": "Tu apsolīji nākamreiz uzvarēt klanu {{vs}}"
+    },
+    "rivalCurse": {
+      "0": "Tu apsolīji plānu tieši pret klanu {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Tu nosauci viņu par sensacionālās uzvaras varoni"
+    },
+    "hltvCrowd": {
+      "1": "Tu teici ignorēt skatītājus"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} jau raud savā forumā",
+      "1": "skrīns vai nebija",
+      "2": "jau saglabāts. ierāmēts. uz darbvirsmas"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "jā. izguliet to. treniņš trešdien"
+    },
+    "steamDown": {
+      "0": "steam atkal lejā",
+      "1": "tā ir fīča. tas audzina raksturu",
+      "2": "mans raksturs ir pilnībā izaudzināts, paldies"
+    },
+    "ventPassword": {
+      "0": "kurš nomainīja venta paroli",
+      "1": "tā ir tēmā. tā vienmēr ir bijusi tēmā"
+    },
+    "hltvWatchers": {
+      "0": "šovakar cilvēki mūs skatījās hltv",
+      "1": "čau, mamm"
+    },
+    "mapPoolMoan": {
+      "0": "ienīstu {{map}}",
+      "1": "tu to saki par katru karti"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke mūsu serverī, vajag 1 aizstājēju, bez smurfiem",
+      "1": "jebkurš, jebkura karte, jebkurā laikā. pls"
+    },
+    "overtimeNerves": {
+      "0": "man joprojām trīc rokas no papildlaika",
+      "1": "manējās beidza. tagad ir notirpušas. tas ir labāk?"
+    },
+    "starRelax": {
+      "0": "kili: {{k}}, un mamma tāpat prasīja, vai izpildīju mājasdarbus",
+      "1": "un izpildīji?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. mans monitors visu laiku bija izslēgts",
+      "1": "bija?",
+      "2": "tagad ir"
+    },
+    "clutchReplay": {
+      "0": "es joprojām trīcu no tā klača",
+      "1": "tu visu raundu ventā dungoji",
+      "2": "tā ir mana klača dziesma. neprasi"
+    },
+    "benchSnacks": {
+      "0": "skatīties bija intensīvi. apēdu veselu čipsu paku",
+      "1": "nākamreiz atnes visai komandai"
+    },
+    "vetBack": {
+      "0": "1.3 laikos mums nebija smoku",
+      "1": "1.3 jums bija smoki",
+      "2": "mēs smokus NELIETOJĀM. tā ir starpība"
+    },
+    "jokerHomework": {
+      "0": "kāds zina, kas ir kosinuss",
+      "1": "sinuss, kas strādā kooperatīvā"
+    },
+    "awperSpot": {
+      "0": "gribu jaunu awp vietu",
+      "1": "tev ir 6 awp vietas",
+      "2": "gribu 7"
+    },
+    "entryCount": {
+      "0": "cik reizes šovakar biju pirmā nāve. neatbildiet",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "cik pulkstenis",
+      "1": "laiks gulēt",
+      "2": "laiks vienam pabam"
+    },
+    "hotFormMood": {
+      "0": "kādi vaibi šobrīd šajā klanā",
+      "1": "ideāli. tikai nepiesauc"
+    },
+    "lowMoodChat": {
+      "0": "tikai man tā šķiet, vai visiem jau apnicis",
+      "1": "nav apnicis. nogurums. tā ir starpība. treniņš paliek spēkā"
+    },
+    "mousepadTalk": {
+      "0": "jauns paliktnis. galda izmērā",
+      "1": "cik liels ir tavs galds",
+      "2": "tagad tas ir paliktnis"
+    },
+    "nameChange": {
+      "0": "domāju nomainīt niku",
+      "1": "uz kādu",
+      "2": "to pašu, tikai ar xX abās pusēs"
+    },
+    "headsetEcho": {
+      "0": "kādam ventā mikrofons atbalsojas",
+      "1": "tas esmu es. sēžu vannasistabā. te ir klusāk"
+    },
+    "parentsCall": {
+      "0": "brb vakariņas",
+      "1": "tu to teici 3. raundā. tagad ir 22."
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. tā vispār bija spēle?",
+      "1": "pieticību, lūdzu",
+      "2": "es pieticīgi atdevu viņiem {{them}}"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. varam izlikties, ka tā nebija?",
+      "1": "nē. demo apskats trešdien"
+    },
+    "aceCall": {
+      "0": "es tikko uztaisīju eisu?",
+      "1": "tu tikko uztaisīji eisu",
+      "2": "liekam mājaslapā. galvenē. uz mūžiem"
+    },
+    "tkJoke": {
+      "0": "šovakar divi tīmkili. mēs tagad spēlējam ffa?",
+      "1": "tikai trešdienās"
+    },
+    "pistolsLost": {
+      "0": "atkal zaudējām abus pistoļraundus",
+      "1": "pistoļraundi ir monētas mešana. mūsu monēta ir nolādēta"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. mana sirds tādus neiztur",
+      "1": "tev ir kādi 30",
+      "2": "tieši tā. mana sirds ir veca"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "nu re, runā! klusums ir salauzts!"
+    },
+    "fanMoment": {
+      "0": "šis klans ir mana mīļākā nedēļas daļa",
+      "1": "fui. man arī"
+    },
+    "practiceNote": {
+      "0": "treniņš trešdien. 20:00. visi",
+      "1": "var 20:30?",
+      "2": "var 20:00"
+    },
+    "crosshairTalk": {
+      "0": "kādu tēmēkļa krāsu jūs lietojat",
+      "1": "zaļu. kā daba paredzējusi",
+      "2": "ciāna banda. mēs redzam labāk"
+    },
+    "vetBackPain": {
+      "0": "nosēdēju šajā krēslā 3 stundas, un tagad mugura taisa skaņas",
+      "1": "krēsls arī taisa skaņas"
+    },
+    "streakWin": {
+      "0": "{{streak}} pēc kārtas. tagad esam īsts klans",
+      "1": "mēs vienmēr bijām īsts klans. vienkārši zaudējām"
+    },
+    "teenCurfew": {
+      "0": "tētis saka, ka skolas vakaros dators jāizslēdz 23:00",
+      "1": "tad uzvaram līdz 22:59"
+    },
+    "hsCount": {
+      "0": "cik man bija hedšotu",
+      "1": "mazāk, nekā domā, vairāk, nekā pelnīji"
+    },
+    "awperDrop": {
+      "0": "kāds nākamajā eko var nomest man ieroci",
+      "1": "nomest ieroci? es tev pagājušajā raundā nometu FLEŠU"
+    },
+    "supportFlashed": {
+      "0": "kurš mani noflešoja 9. raundā",
+      "1": "tas bija pop flešs. pretiniekiem. tu paskatījies"
+    },
+    "coldNight": {
+      "0": "mans aims ir atvaļinājumā",
+      "1": "atsūtīs pastkarti"
+    },
+    "nervesBefore": {
+      "0": "jau nervozēju par {{nextVs}}",
+      "1": "līdz tam ir sešas dienas",
+      "2": "es nervozēju laicīgi"
+    },
+    "lurkJoke": {
+      "0": "kur bija mūsu lurkers 14. raundā",
+      "1": "joprojām lurko. sūtiet palīdzību"
+    },
+    "czBotsJoke": {
+      "0": "stundu paspēlēju cz. bots vārdā Ringo mani nodūra ar nazi",
+      "1": "Ringo ir labāks par pusi open divīzijas"
+    },
+    "patchNotes": {
+      "0": "patča piezīmēs rakstīts 'izlaboti daži eksploiti'",
+      "1": "kuri",
+      "2": "neuzrakstīja. tas arī ir eksploits"
+    },
+    "ratesArgument": {
+      "0": "man visu maču bija nepareizi rates. updaterate bija 20",
+      "1": "tātad tu spēlēji slaidšovu. tas izskaidro 8. raundu"
+    },
+    "hltvLurkers": {
+      "0": "kāds hltv čatā uzrakstīja, ka mūsu avpers ir 'normāls'",
+      "1": "ierāmēju"
+    },
+    "ventEcho": {
+      "0": "kuram ventā ieslēgtas skandas. es sevi dzirdu divreiz",
+      "1": "tas neesmu es",
+      "2": "vienmēr tas esi tu"
+    },
+    "mircAway": {
+      "0": "* ir prom (ēd, jau 3 dienas)",
+      "1": "šī away ziņa ir vecāka par mūsu klanu"
+    },
+    "findRingerChan": {
+      "0": "šovakar varu būt aizstājējs jebkuram klanam. awp vai rifle. 60 pings",
+      "1": "vari deviņos būt mūsu aizstājējs?",
+      "2": "varu pusdesmitos. deviņos vakariņas"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train mūsu srv, tikai high skill, bez nūbiem, bez laga, bez čīkstēšanas",
+      "1": "tātad neviens"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} ierakstījās mūsu viesu grāmatā. tur rakstīts tikai 'veiksme'",
+      "1": "16 reizes veiksme. ņemam"
+    },
+    "siteDown": {
+      "0": "klana lapa nestrādā",
+      "1": "trafika limits. kāds forumā hotlinkoja mūsu logo. esam slaveni"
+    },
+    "newsBlurb": {
+      "0": "fragwire uzrakstīja rindiņu par to, kā mēs uzvarējām {{vs}}",
+      "1": "vienu rindiņu?",
+      "2": "tā ir gara rindiņa"
+    },
+    "fragMovieSong": {
+      "0": "frag movie dziesmas balsojums: roks vai tehno",
+      "1": "tehno. ar basa dropu uz katru hedšotu",
+      "2": "darbs ir tavs"
+    },
+    "xfireNudge": {
+      "0": "xfire saka, ka tu spēlē cs četros no rīta",
+      "1": "xfire ir stukačs"
+    },
+    "myspaceSong": {
+      "0": "mans myspace tagad atskaņo mūsu klana himnu",
+      "1": "mums ir himna?"
+    },
+    "lanCableHunt": {
+      "0": "kuram ir mans garais lan kabelis",
+      "1": "zilais?",
+      "2": "zilais ir pie manis. ar to es turu logu vaļā"
+    },
+    "cafeTea": {
+      "0": "kafejnīca uzlika 85hz monitorus",
+      "1": "bet tēja joprojām ir slikta"
+    },
+    "mr12Nostalgia": {
+      "0": "mr12 laikos tas būtu beidzies pirms stundas",
+      "1": "mr12 laikos mēs būtu zaudējuši pirms stundas"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Atgādinājums: šīs sezonas karšu pūls ir publicēts vietnē. Pielāgotās kartes nav atļautas."
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Atgādinājums: pauzes un klusā bumbas nolikšana ir aizliegtas, demo jāglabā 48 stundas, strīdus risina tikai admini."
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Nedēļas grafiki ir publicēti. Mači svētdien 21:00, ja vien abas komandas nevienojas citādi.",
+      "1": "un jā, 21:00 pēc TAVAS laika joslas. beidziet jautāt"
+    },
+    "smurfTalk": {
+      "0": "šosezon open ir pilns ar smurfiem",
+      "1": "vai arī mēs vienkārši esam slikti. man labāk patīk smurfi"
+    },
+    "wallTalk": {
+      "0": "viņš zināja, kur es esmu. katru raundu",
+      "1": "tu katru raundu biji vienā un tajā pašā vietā"
+    },
+    "sprayWar": {
+      "0": "kāds uzsprejoja virsū mūsu sprejam pie t spawna",
+      "1": "ar KO",
+      "2": "ar raudoša mazuļa bildi. ar mūsu tagu"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Līgas mačos pielāgoti spēlētāju modeļi un skini nav atļauti. Tikai standarta."
+    },
+    "dialupLag": {
+      "0": "māsa raunda vidū pacēla telefonu. mani izmeta",
+      "1": "dažās valstīs par to dod tehnisko zaudējumu"
+    },
+    "demoCorrupt": {
+      "0": "mans demo ir 0 kb",
+      "1": "tu atkal ierakstīji galveno izvēlni"
+    },
+    "lanFoodPlan": {
+      "0": "lan ēdienkarte: pica, vēl pica, banāns veselībai",
+      "1": "banānu apēdīšu es. komandas labā"
+    },
+    "lanNerves": {
+      "0": "lan zālē ir tik skaļi",
+      "1": "nav skaļi, tā ir tava sirds"
+    },
+    "qualifierBrackets": {
+      "0": "turnīra tabulas publicētas",
+      "1": "esam nāves grupā. vienmēr nāves grupā"
+    },
+    "tsVsVent": {
+      "0": "teamspeak ir labāks par ventu",
+      "1": "pasaki vēlreiz, un sēdēsi rezervē",
+      "2": "vents ir labāks par teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: puse kanāla izgāja",
+      "1": "palikām divi. labie divi"
+    },
+    "predictionsUp": {
+      "0": "fragwire mums dod 55% pret {{nextVs}}",
+      "1": "55. mēs esam favorīti. tas nekad nav labi"
+    },
+    "cfgBackup": {
+      "0": "pārinstalēju windows. pazaudēju cfg",
+      "1": "pirmais noteikums: taisi cfg rezerves kopiju. otrais noteikums: taisi cfg rezerves kopiju"
+    },
+    "pugAfter": {
+      "0": "pēc šī uz pabu?",
+      "1": "pabs. 32 spēlētāju dust2 ar ieslēgtu ff. kā dzīvnieki"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. tas vispār bija mačs?",
+      "1": "tā bija iesildīšanās ar rezultātu tabulu"
+    },
+    "closeLossReplay": {
+      "0": "viens raunds. VIENS",
+      "1": "es galvā visu laiku pārspēlēju pēdējo raundu",
+      "2": "pēdējais raunds bija ok. vainīgs bija forss pirms tā"
+    },
+    "pistolsWonChat": {
+      "0": "pistoļraundi ir bezmaksas nauda",
+      "1": "deagle vientapi. mēs esam leģendas. mazas leģendas"
+    },
+    "pistolsLostChat": {
+      "0": "atkal zaudējām abus pistoļraundus",
+      "1": "usp mani ienīst personīgi"
+    },
+    "acedChat": {
+      "0": "mums uztaisīja eisu?",
+      "1": "mums uztaisīja eisu",
+      "2": "forši forši forši"
+    },
+    "streakChat": {
+      "0": "{{streak}} pēc kārtas. kāds pasakiet manai mammai",
+      "1": "tava mamma ir ventā. viņa zina"
+    },
+    "losingRunChat": {
+      "0": "varbūt mums vajag jaunu klana nosaukumu",
+      "1": "problēma nav nosaukumā. problēma ir b retake"
+    },
+    "lastPlaceChat": {
+      "0": "līgas {{league}} pašā apakšā. lielisks skats uz visiem",
+      "1": "ceļš ir tikai uz augšu. vai ārā. uz augšu, lūdzu"
+    },
+    "tableCheck": {
+      "0": "tabulas pārbaude: esam top trijniekā",
+      "1": "beidz to atsvaidzināt. tā atjaunojas svētdienās"
+    },
+    "goingUpChat": {
+      "0": "ja beigsim top divniekā, pametīsim {{division}}",
+      "1": "un kur iesim",
+      "2": "augšā. ejam augšā"
+    },
+    "cupRunChat": {
+      "0": "kausa gājiens turpinās",
+      "1": "neviens nesaka vārdu fināls. NEVIENS"
+    },
+    "cupOutChat": {
+      "0": "ārā no kausa",
+      "1": "vairāk laika līgai, laikam"
+    },
+    "lanSoda": {
+      "0": "lanā ir bezmaksas limonāde",
+      "1": "tā nav bezmaksas. tā ir iekļauta dalības maksā",
+      "2": "tad tā ir samaksāta. trešā bundža"
+    },
+    "lanHotel": {
+      "0": "viesnīcas wifi ir viena svītriņa",
+      "1": "labi. gulēt. rīt spēlējam"
+    },
+    "rivalForumFire": {
+      "0": "{{vs}} forums deg",
+      "1": "neraksti. lai deg"
+    },
+    "rivalLossChat": {
+      "0": "zaudēt pret {{vs}} ir pats ļaunākais",
+      "1": "/ignore visam viņu klanam. visiem"
+    },
+    "headToHead": {
+      "0": "mēs nekad neuzvaram {{vs}}",
+      "1": "mēs viņus neesam uzvarējuši. VĒL"
+    },
+    "grudgeLaugh": {
+      "0": "derēsim, ka tas, ko izmetām, tagad smejas",
+      "1": "lai smejas. smejas kā dial-up modēms"
+    },
+    "theirAwper": {
+      "0": "viņu avpers šovakar spēlēja nereāli",
+      "1": "pierakstiet, kur stāvēja. izlūkošana ir par brīvu"
+    },
+    "demoReminder": {
+      "0": "atgādinājums: glabājiet demo 48 stundas pēc katra līgas {{league}} mača"
+    },
+    "resultsPosted": {
+      "0": "šīs nedēļas rezultāti ir lapā",
+      "1": "mūsējā nav. mēs to uzvarējām. lūdzu"
+    },
+    "accuseRule": {
+      "0": "atgādinājums: nekādu publisku apsūdzību. strīdi – pie adminiem ar demo",
+      "1": "un ja es apsūdzu privāti publiski",
+      "2": "brīdinājums izteikts"
+    },
+    "scrimDefine": {
+      "0": "lf skrims, dust2, esam labi",
+      "1": "definē labi"
+    },
+    "scrimBeg": {
+      "0": "vajag skrimu pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "šovakar vajag aizstājēju, 1 spēlētājs, jebkurš līmenis",
+      "1": "obligāti mikrofons. obligāti neelpot mikrofonā"
+    },
+    "fundLowChat": {
+      "0": "kasē ir ${{fund}}",
+      "1": "tās ir kādas četras picas. vai viens serveris"
+    },
+    "fundHighChat": {
+      "0": "mums ir nauda",
+      "1": "mums ir nauda serverim. tas ir kas cits"
+    },
+    "realClan": {
+      "0": "kāds čalis #find-a-scrim uzrakstīja, ka esam 'īsts klans'",
+      "1": "ierāmē"
+    },
+    "noScrims": {
+      "0": "neviens negrib ar mums skrimot",
+      "1": "mūsu reputācija ir kā mūsu b retake. tā neko"
+    },
+    "overtimeAgain": {
+      "0": "atkal papildlaiks",
+      "1": "mēs zaudējam tik daudz papildlaiku, ka vajadzētu tirgot biļetes"
+    },
+    "heartRate": {
+      "0": "visas sezonas ciešākā uzvara",
+      "1": "mans pulss bija 190",
+      "2": "labi. nozīmē, ka tev nebija vienalga"
+    },
+    "inviteFridge": {
+      "0": "tikām līdz {{division}}. īstā lieta",
+      "1": "viņiem ir sponsori. mums ir ledusskapis"
+    },
+    "openSmurfChat": {
+      "0": "open divīzija ir pilna ar smurfiem",
+      "1": "vai arī mēs esam slikti. var būt abi"
+    },
+    "clanAce": {
+      "0": "šovakar eiss",
+      "1": "kuram",
+      "2": "nav svarīgi. klana eiss. mēs visi uztaisījām eisu"
+    }
+  }
+}

@@ -71,7 +71,7 @@
     "restartingHltv": "Restartē HLTV serverī {{name}}…",
     "startingHltvOn": "Palaiž HLTV serverī {{name}}…",
     "startingBusy": "Palaiž…",
-    "followingNoDelay": "Seko mačam bez aiztures"
+    "followingNoDelay": "Seko mačam tiešraidē, bez aiztures"
   },
   "addresses": {
     "copied": "Nokopēts",

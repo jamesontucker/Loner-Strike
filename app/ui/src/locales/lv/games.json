@@ -24,13 +24,13 @@
     "4": "Jauni spēlētāji: lēni reaģē, sprejo un bieži netrāpa",
     "1": "Tipisks publiskais serveris: daži asi spēlētāji, vairums vidēji, daži vāji",
     "8": "Visi atšķirīgi, no iesācējiem līdz ļoti labiem. Pastāvīgais spēlētājs saglabā savu līmeni",
-    "9": "Draugi LAN ballītē: visi līmeņi, daudz jokošanās, un viņi spēlē kopā",
-    "2": "Stabili spēlētāji, kas spēlē kā komanda",
+    "9": "Draugi LAN ballītē: visi līmeņi, daudz jokošanās, un viņi spēlē kopā; kartēs bez tavas taktikas – vienkāršāki tā laika plāni",
+    "2": "Stabili spēlētāji, kas spēlē kā komanda. Kartēs bez tavas taktikas viņi spēlē vienkāršākus tā laika plānus",
     "3": "Pieredzējuši: ātri, precīzi, īsas kārtas",
     "10": "Laba tēmēšana, lēni un metodiski. Daudz kempo un reti runā",
-    "5": "Ļoti labi un fokusēti. Starp cīņām bunnyhopo",
+    "5": "Ļoti labi un fokusēti. Starp cīņām bunnyhopo, un kartēs bez tavas taktikas spēlē tā laika pro plānus",
     "6": "Hakeru serveris: visi čīto (wallhack, aimbot, spinbot, triggerbot), katrs savā veidā",
-    "7": "Viss uz maksimumu. Gandrīz katra lode tavā tuvumā ir hedšots"
+    "7": "Viss uz maksimumu. Gandrīz katra lode tavā tuvumā ir hedšots, un kartēs bez tavas taktikas viņi spēlē tā laika pro plānus"
   },
   "botsNote": {
     "waiting": "Boti pievienojas, kad pievienojas kāds spēlētājs",

@@ -1,0 +1,440 @@
+{
+  "pickMap": "Izvēlies karti, kurai veidot plānus",
+  "pickMapNote": "Kartes, kurās boti zina ceļu.",
+  "makePlans": "Veidot plānus",
+  "noNavMaps": "Boti vēl nezina ceļu nevienā no tavām kartēm. Karšu ārsts var iemācīt viņiem kādu.",
+  "otherMap": "Cita karte",
+  "couldntOpen": "Neizdevās atvērt karti {{map}}",
+  "couldntLoad": "Neizdevās ielādēt kartes plānus.",
+  "reading": "Nolasa karti {{map}}…",
+  "noNav": "Boti šo karti vēl nezina",
+  "noNavOne": "Lai boti varētu sekot plāniem kartē, viņiem vajag nav failu, ar kuru tajā orientēties. Karšu ārsts var to izveidot.",
+  "openDoctor": "Atvērt Karšu ārstu",
+  "somewhere": "Vieta bez nosaukuma",
+  "near": {
+    "site": "Pie {{site}} punkta",
+    "t": "Pie T spawna",
+    "ct": "Pie CT spawna"
+  },
+  "noPlaces": "Šīs kartes nav failā nav vietu nosaukumu, tāpēc pieturas tiek nosauktas pēc tā, kas ir tuvumā.",
+  "addPlaces": "Nosaukt vietas rīkā „Kolauti”",
+  "groupN": "{{n}}. grupa",
+  "unnamed": "Plāns bez nosaukuma",
+  "newPlan": "Jauns plāns",
+  "newPlanButton": "Jauns plāns…",
+  "plansFull": "Plānu limits kartei: {{count}}.",
+  "modePlans_zero": "+{{count}} plāni citiem spēles režīmiem",
+  "modePlans_one": "+{{count}} plāns citam spēles režīmam",
+  "modePlans_other": "+{{count}} plāni citiem spēles režīmiem",
+  "modePlansInfo": "Plāni režīma pašu pusēm (piemēram, Paslēpju meklētājiem) tiek paturēti, kā ir.",
+  "everyone": "Visi",
+  "parts": "Daļa",
+  "tabs": {
+    "plans": "Plāni",
+    "book": "Plānu grāmata",
+    "throws": "Saglabātie metieni"
+  },
+  "team": "Komanda",
+  "undo": "Atsaukt",
+  "redo": "Atcelt atsaukšanu",
+  "skipped_zero": "{{count}} šīs kartes plānu rindas neizdevās nolasīt. Saglabājot tās tiks izlaistas.",
+  "skipped_one": "{{count}} šīs kartes plānu rindu neizdevās nolasīt. Saglabājot tā tiks izlaista.",
+  "skipped_other": "{{count}} šīs kartes plānu rindas neizdevās nolasīt. Saglabājot tās tiks izlaistas.",
+  "newer": "Šie plāni izveidoti ar jaunāku Loner-Strike. Iestatījumi, ko šī versija nezina, tiek paturēti, kā ir.",
+  "bots_zero": "{{count}} boti",
+  "bots_one": "{{count}} bots",
+  "bots_other": "{{count}} boti",
+  "whenShort": {
+    "any": "Jebkurš raunds",
+    "pistol": "Pistoles",
+    "broke": "Bez naudas"
+  },
+  "start": {
+    "t": "Vēl nav T plānu",
+    "ct": "Vēl nav CT plānu",
+    "text": "Sāc no gatava plāna, piemēram, splita vai raša, tad velc tā pieturas, kur gribi."
+  },
+  "newTitle": {
+    "t": "Jauns T plāns",
+    "ct": "Jauns CT plāns"
+  },
+  "whichSite": "Kurš punkts?",
+  "placing": "Noklikšķini, kur tālāk jāiet: {{group}}. Esc atceļ.",
+  "mapHint": "Velc pieturu, lai to pārvietotu. Velc karti, lai skatītos apkārt, ritini, lai tuvinātu.",
+  "madeToo": "Izveidoti arī: {{plans}}. Tas beidzas ar vienu no tiem.",
+  "removeAsk": "Noņemt „{{plan}}”?",
+  "saving": "Saglabā…",
+  "saved": "Saglabāts. Boti to izmanto no nākamā raunda.",
+  "couldntSave": "Neizdevās saglabāt plānus.",
+  "savedWhere": "Saglabāts kopā ar karti",
+  "saveInfo": "Plāni glabājas kopā ar karti, tāpēc tie ir rezerves kopijās un ceļo līdzi, kad karti kopē uz serveri.",
+  "test": "Testēt…",
+  "testNote": "Boti spēlē tavus plānus Karšu simulatorā, un tu redzi, cik bieži viņi uzvar",
+  "testSaves": "Saglabā, tad boti spēlē tavus plānus Karšu simulatorā",
+  "setting": "Cik bieži boti izmanto plānus…",
+  "settingNote": "„Boti lieto taktiku” lapā „Boti”",
+  "toServers": "Kopēt uz taviem serveriem…",
+  "toServersNote": "Lapā „Kartes”: izvēlies karti, tad spied pogu „Kopēt uz serveri”",
+  "record_zero": "Līdz šim uzvarēti raundi: {{won}} no {{count}}.",
+  "record_one": "Līdz šim uzvarēti raundi: {{won}} no {{count}}.",
+  "record_other": "Līdz šim uzvarēti raundi: {{won}} no {{count}}.",
+  "shared": {
+    "found_zero": "Šai kartei līdzi nāca {{count}} plāni: {{names}}. Boti tos izmanto tikai tad, ja tos pievieno.",
+    "found_one": "Šai kartei līdzi nāca {{count}} plāns: {{names}}. Boti to izmanto tikai tad, ja to pievieno.",
+    "found_other": "Šai kartei līdzi nāca {{count}} plāni: {{names}}. Boti tos izmanto tikai tad, ja tos pievieno.",
+    "add": "Pievienot maniem plāniem",
+    "addMenu_zero": "Pievienot {{count}} plānus, kas nāca līdzi kartei",
+    "addMenu_one": "Pievienot {{count}} plānu, kas nāca līdzi kartei",
+    "addMenu_other": "Pievienot {{count}} plānus, kas nāca līdzi kartei",
+    "adding": "Pievieno…",
+    "added_zero": "Pievienoti. Boti tos izmanto no nākamā raunda.",
+    "added_one": "Pievienots. Boti to izmanto no nākamā raunda.",
+    "added_other": "Pievienoti. Boti tos izmanto no nākamā raunda.",
+    "full_zero": "{{count}} plāni netika pievienoti: kartei var būt ne vairāk kā {{max}}.",
+    "full_one": "{{count}} plāns netika pievienots: kartei var būt ne vairāk kā {{max}}.",
+    "full_other": "{{count}} plāni netika pievienoti: kartei var būt ne vairāk kā {{max}}."
+  },
+  "planSettings": "Plāna iestatījumi",
+  "planName": "Plāna nosaukums",
+  "sayIt": "Pasaki nosaukumu spēlē, un tava komanda to izpilda.",
+  "useIt": "Izmantot",
+  "when": {
+    "any": "Jebkurš raunds",
+    "pistol": "Pistoļu raundi",
+    "broke": "Kad nav naudas"
+  },
+  "howOften": "Cik bieži",
+  "often": {
+    "rarely": "Reti",
+    "normal": "Normāli",
+    "often": "Bieži",
+    "never": "Tikai pēc pieprasījuma"
+  },
+  "more": "Vēl",
+  "moreSet": "Šeit kaut kas ir iestatīts",
+  "duplicate": "Dublēt",
+  "removePlan": "Noņemt plānu",
+  "remove": "Noņemt",
+  "buy": "Pirkšana",
+  "buys": {
+    "any": "Kā parasti",
+    "save": "Taupīt",
+    "force": "Forss"
+  },
+  "extras": "Papildu boti",
+  "extrasInfo": "Kur iet boti, ja komanda ir lielāka par plānu.",
+  "extrasBy": {
+    "auto": "Pēc savas izvēles",
+    "big": "Uz lielāko grupu",
+    "even": "Vienmērīgi pa grupām",
+    "free": "Spēlē pa savam"
+  },
+  "min": "Mazākā komanda",
+  "minInfo": "Plāns netiek izmantots, ja komandā ir mazāk spēlētāju.",
+  "limit": "Reizes puslaikā",
+  "limitInfo": "Cik reižu to var izmantot, pirms puses mainās.",
+  "noLimit": "Bez ierobežojuma",
+  "deadline": "Atteikties pēc",
+  "deadlineInfo": "Ja līdz šim laikam komanda vēl neiet iekšā, tā spēlē nākamo plānu vai pa savam.",
+  "none": "Nekad",
+  "secs": "s",
+  "otherwise": "Tad spēlēt",
+  "otherwiseNone": "Pa savam",
+  "finish": "Beidzas ar",
+  "finishInfo": "Plāns ir tikai raunda sākums. Tā beigās boti izvēlas vienu no šiem pēc tā, ko ir redzējuši.",
+  "modes": "Spēles režīmi",
+  "modesInfo": "Ja nav izvēlēts neviens: jebkurš parasts režīms. Režīmā, kas spēlējas savādāk, T un CT ir tā puses: Paslēpēs slēpēji (T) un meklētāji (CT), Jailbreak ieslodzītie (T) un sargi (CT), Base Builder būvētāji (CT, pēdējā pietura ir vieta, kur viņi būvē), Pēdējā aizstāvībā aizstāvji (CT), Zombie Plague cilvēki (CT). Battle Royale: jebkura puse; katra grupa ir vienas vienības izkrišana, tad tās lūtošanas maršruts.",
+  "addGroup": "Pievienot grupu",
+  "groupsFull": "Grupas: ne vairāk kā {{count}}",
+  "groupName": "Grupas nosaukums",
+  "howMany": "Cik grupā „{{group}}”",
+  "fewer": "Mazāk grupā „{{group}}”",
+  "moreIn": "Vairāk grupā „{{group}}”",
+  "removeGroup": "Noņemt grupu",
+  "addStop": "Pievienot pieturu",
+  "stopsFull": "Ne vairāk kā {{count}}",
+  "clickMap": "Noklikšķini kartē…",
+  "removeStop": "Noņemt {{n}}. pieturu",
+  "doAt": "Vietā: {{place}}",
+  "throwAt": "Mest uz: {{place}}",
+  "acts": {
+    "go": "Iet tālāk",
+    "wait": "Gaidīt visus",
+    "hold": "Turēt te",
+    "end": "Iet iekšā"
+  },
+  "noThrow": "Bez metiena",
+  "nades": {
+    "flash": "Flešs",
+    "smoke": "Smoks",
+    "he": "HE granāta"
+  },
+  "goneThrow": "Noņemts metiens",
+  "savedThrows": "Saglabātie metieni",
+  "who": "Piemērotākais",
+  "whoInfo": "Darbu dabū bots, kas to dara vislabāk.",
+  "kinds": {
+    "any": "Jebkurš",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bumbas nesējs",
+    "caller": "Kolers",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Uzdevums",
+  "jobs": {
+    "any": "Nav",
+    "entry": "Iet iekšā pa priekšu",
+    "trade": "Treidot",
+    "flank": "Iet flangā",
+    "bait": "Novērst uzmanību",
+    "alive": "Izdzīvot"
+  },
+  "gun": "Ierocis",
+  "gunInfo": "Ko viņi mēģina nopirkt, ja pietiek naudas.",
+  "guns": {
+    "any": "Pēc savas izvēles",
+    "awp": "AWP",
+    "rifle": "Šautene",
+    "smg": "SMG",
+    "cheap": "Lēts ierocis",
+    "save": "Krāt naudu"
+  },
+  "bot": "Bota vārds",
+  "botInfo": "Konkrēts bots dabū šo darbu, kad ir komandā.",
+  "anyone": "Jebkurš",
+  "pri": "Kad trūkst",
+  "priInfo": "Kuras grupas aizpilda pirmās, ja komanda ir mazāka par plānu.",
+  "pris": {
+    "1": "Aizpildīt vispirms",
+    "5": "Normāli",
+    "9": "Aizpildīt pēdējā kārtā"
+  },
+  "need": "Nekad netiek atstāta tukša",
+  "needInfo": "Ja tās bots nomirst, tā vietā stājas cits",
+  "quiet": "Iet klusi",
+  "knife": "Skriet ar nazi rokās",
+  "knifeInfo": "Līdz kādu satiek",
+  "stay": "Nekad nerotēt",
+  "stayInfo": "Paliek uz vietas, kad bumbu noliek citur",
+  "post": "Pēc plantēšanas",
+  "postInfoT": "Vietas, ko viņi tur, kad bumba ir nolikta.",
+  "postInfoCt": "Kur viņi satiekas, kad bumba ir nolikta, pirms iet iekšā kopā.",
+  "addSpot": "Pievienot vietu",
+  "removeSpot": "Noņemt {{n}}. vietu",
+  "postSpotOf": "Pēc plantēšanas: grupas „{{group}}” {{n}}. vieta",
+  "stopOf": "Grupas „{{group}}” {{n}}. pietura",
+  "startOf": "Kur sāk grupa „{{group}}”",
+  "onContact": "Mest, kad parādās pretinieki",
+  "waitFor": "Gaidīt",
+  "waits": {
+    "all": "Visus",
+    "group": "Vienu grupu",
+    "for": "Kādu laiku",
+    "until": "Līdz noteiktam laikam"
+  },
+  "theGroup": "Grupa",
+  "howLong": "Cik ilgi",
+  "leaveBy": "Doties prom līdz",
+  "leaveByInfo": "Laiks raundā, kad viņi iet tālāk, pat ja turētu ilgāk.",
+  "intoRound": "Laiks raundā",
+  "goEarly": "Iet agrāk, ja",
+  "ends": {
+    "contact": "Redz pretinieku",
+    "kill": "Ir kils",
+    "smoke": "Nokrīt smoks"
+  },
+  "facing": "Skatīties",
+  "faces": {
+    "auto": "No kurienes nāk pretinieki",
+    "0": "Pa labi (austrumi)",
+    "45": "Augšup un pa labi",
+    "90": "Augšup (ziemeļi)",
+    "135": "Augšup un pa kreisi",
+    "180": "Pa kreisi (rietumi)",
+    "225": "Lejup un pa kreisi",
+    "270": "Lejup (dienvidi)",
+    "315": "Lejup un pa labi"
+  },
+  "floor": "Stāvs",
+  "floors": {
+    "low": "Apakšējais",
+    "mid": "Vidējais",
+    "top": "Augšējais"
+  },
+  "problem": {
+    "noName": "Plānam vajag nosaukumu ar burtiem vai cipariem.",
+    "sameName": "Citam šīs komandas plānam jau ir tāds nosaukums.",
+    "noWay": "Boti netiek šeit no iepriekšējās pieturas. Viņi izmantos tuvāko vietu, kur var tikt, vai to izlaidīs."
+  },
+  "playPlan": "Atskaņot plānu",
+  "playAgain": "Atskaņot vēlreiz",
+  "keepPlaying": "Turpināt",
+  "pause": "Pauze",
+  "timeline": "Laiks raundā",
+  "log": {
+    "running": "Izpilda: {{plan}}.",
+    "ready": "Visi gatavībā. Ejam iekšā.",
+    "flash": "{{group}}: flešs iet!",
+    "smoke": "{{group}}: smoks iet!",
+    "he": "{{group}}: granāta iet!",
+    "hold": "{{group}}: turam te"
+  },
+  "templates": {
+    "blank": {
+      "name": "Tukšs plāns",
+      "text": "Viena grupa un viena pietura"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Visi iekšā uzreiz, aiz fleša"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoks, flešs, tad iekšā ar treidu aiz muguras"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Divas grupas uzbrūk punktam no diviem virzieniem"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Izklīst pa karti, tad izvēlas, kā pabeigt"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Troksnis vienā punktā, uzbrukums otrā"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Klusām pielīst, iet, kad pamanīti"
+    },
+    "pick": {
+      "name": "Piks un aiziet",
+      "text": "AWP dabū kilu, tad visi iet"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Lēts rašs, kad nav naudas"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Pāri, kas treido, pret komandu bez naudas"
+    },
+    "postplant": {
+      "name": "Postplant",
+      "text": "Ieņemt punktu, tad turēt to no attāluma"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Divi katrā punktā, viens midā"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Trīs vienā punktā, divi otrā"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Gandrīz visi vienā punktā"
+    },
+    "push": {
+      "name": "Push un atkapties",
+      "text": "Sagaidīt viņus agri, tad turēt punktu"
+    },
+    "retake": {
+      "name": "Retake",
+      "text": "Turēt, tad sapulcēties un kopā ņemt punktu atpakaļ"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Visi vienā punktā, kad nav naudas"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T plānu grāmata",
+      "ct": "CT plānu grāmata"
+    },
+    "intro": "Kuru plānu kurā raundā spēlēt. Atstāj daļu tukšu, un izvēlas boti.",
+    "none": "Vispirms izveido dažus plānus, tad šeit norādi, kuriem raundiem tie ir.",
+    "slot": {
+      "pistol": "Pistoļu raunds",
+      "won": "Pēc uzvarēta pistoļu raunda",
+      "lost": "Pēc zaudēta pistoļu raunda",
+      "gun": "Ieroču raundi",
+      "slump": "Pēc dažiem zaudējumiem",
+      "last": "Puslaika pēdējais raunds"
+    },
+    "info": {
+      "pistol": "Katra puslaika pirmais raunds.",
+      "won": "Raunds pēc uzvarēta pistoļu raunda.",
+      "lost": "Raunds pēc zaudēta pistoļu raunda.",
+      "gun": "Katrs cits raunds, kad ir nauda pirkšanai.",
+      "slump": "Kad komanda zaudē vienu raundu pēc otra.",
+      "last": "Pēdējais raunds pirms pušu maiņas."
+    },
+    "auto": "Izvēlas boti.",
+    "normal": "Parasts raunds bez plāna",
+    "gone": "{{plan}} (noņemts)",
+    "add": "Izvēlēties plānu",
+    "another": "Pievienot vēl vienu",
+    "how": "Kā notiek ieroču raundi",
+    "order": "Pēc kārtas",
+    "mix": "Jaukti",
+    "planN": "{{n}}. plāns",
+    "up": "Pārvietot {{n}}. plānu augšup",
+    "down": "Pārvietot {{n}}. plānu lejup",
+    "remove": "Izņemt {{n}}. plānu",
+    "full": "Rindas: ne vairāk kā {{count}}"
+  },
+  "throws": {
+    "none": "Šajā kartē vēl nav saglabātu metienu.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "pietupienā",
+      "jump": "lēcienā",
+      "run": "skrienot"
+    },
+    "used_zero": "{{count}} plānos",
+    "used_one": "{{count}} plānā",
+    "used_other": "{{count}} plānos",
+    "removeOne": "Noņemt: {{name}}",
+    "rename": "Pārdēvēt",
+    "renameOne": "Pārdēvēt: {{name}}",
+    "newName": "Jaunais nosaukums",
+    "badName": "Dod tam nosaukumu ar burtiem vai cipariem.",
+    "sameName": "Citam saglabātam metienam jau ir tāds nosaukums.",
+    "removeAsk_zero": "„{{name}}” izmanto {{count}} plāni. Noņemt to arī no tiem?",
+    "removeAsk_one": "„{{name}}” izmanto {{count}} plāns. Noņemt to arī no tā?",
+    "removeAsk_other": "„{{name}}” izmanto {{count}} plāni. Noņemt to arī no tiem?",
+    "howTo": "Kā saglabāt metienu",
+    "step1": "Spēlē karti {{map}} un met granātu tur, kur to gribi.",
+    "step2": "Uzreiz pēc tam raksti /savethrow un nosaukumu, piemēram, /savethrow mid smoks.",
+    "step3": "Tas parādās šeit un katra plāna metienu sarakstā."
+  },
+  "groups": {
+    "Rush": "Rašs",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bumba",
+    "First way": "Pirmais ceļš",
+    "Second way": "Otrais ceļš",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Feiks",
+    "Hit": "Uzbrukums",
+    "Everyone": "Visi",
+    "AWP": "AWP",
+    "Others": "Pārējie",
+    "First": "Pirmie",
+    "Behind": "Aizmugure",
+    "First site": "Pirmais punkts",
+    "Other site": "Otrs punkts",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Pušs"
+  }
+}

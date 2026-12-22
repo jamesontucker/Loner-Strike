@@ -33,15 +33,47 @@
     "autoNote": "Pirms kaut ko instalēt, tas pajautā.",
     "autoLabel": "Meklēt atjauninājumus, kad Loner-Strike palaižas"
   },
+  "overlay": {
+    "title": "Pārklājs",
+    "note": "Loner-Strike pāri tavai spēlei: Career, boti, pavēles un kartes, neizejot no tās.",
+    "onComputer": "Pārklāja iestatījumi ir datorā, kurā darbojas Loner-Strike.",
+    "phoneNote": "Atver pārklāju telefonā: ieslēdz piekļuvi no telefona sadaļā „Telefonā”, tad noskenē tās QR kodu. Piekļuve no telefona: {{state}}.",
+    "on": "ieslēgta",
+    "off": "izslēgta",
+    "phoneLink": "Telefonā →",
+    "looks": "Kā tas izskatās",
+    "looksNote": "Pārklāja priekšskatījums spēlē un kas kur darbojas (Windows, Mac, Linux).",
+    "looksLink": "Kā tas izskatās →",
+    "moved": "Sadaļa „Kā tas izskatās” rāda šos pāri spēles attēlam; Career lapā „Mača vakars” ir tāds pats priekšskatījums.",
+    "key": "Pārklāja taustiņš",
+    "keyPick": "Pārklāja taustiņš",
+    "keyNote": "Nospied {{key}} spēlē, ko palaidi vai kurai pievienojies no Loner-Strike: pārklājs atveras, un pele ir brīva. Nospied to vēlreiz, Esc vai „Atpakaļ uz spēli” vai noklikšķini spēlē, un tu atkal spēlē. Loner-Strike piesaista taustiņu tavā vietā spēles userconfig.cfg; pārējie tavi bindi paliek, kā ir.",
+    "keyOff": "Izslēgts: pārklājam nav piesaistīts neviens taustiņš. Spēlē raksti /overlay vai piesaisti taustiņu komandai ls_overlay manuāli.",
+    "keyMenu": "Ieslēgta spēles izvēlne, tāpēc šis taustiņš atver izvēlni.",
+    "keyTaken": "{{key}} tavā spēlē jau izpilda „{{cmd}}”, tāpēc pārklājam to neizmanto. Izvēlies citu taustiņu."
+  },
+  "jump": {
+    "label": "Iestatījumu sadaļas",
+    "new": "jauns",
+    "withNew": "{{part}} (jauns)",
+    "updateWaiting": "Gaida atjauninājums",
+    "groups": {
+      "general": "Vispārīgi",
+      "game": "Spēle",
+      "online": "Tiešsaistē",
+      "data": "Dati un palīdzība"
+    }
+  },
   "phone": {
     "title": "Telefonā",
     "note": "Vadi spēli no telefona tajā pašā Wi-Fi tīklā.",
     "access": "Piekļuve no telefona",
     "accessNote": "Pieslēgties var tikai telefoni, kas noskenē kodu. Izslēdz, kad nevajag.",
+    "ownNetwork": "Tikai tavam tīklam, piemēram, mājas Wi-Fi. Telefona savienojums nav šifrēts, tāpēc neieslēdz to LAN ballītē, kafejnīcā, skolā vai citā koplietotā Wi-Fi: kāds cits tur varētu pārtvert telefona pieteikšanās kodu.",
     "qrAlt": "QR kods, lai atvērtu Loner-Strike telefonā",
     "scan": "Noskenē ar telefona kameru.",
     "orOpen": "Vai atver šo adresi telefonā un pievieno to sākuma ekrānam:",
-    "firstVisit": "Pirmajā reizē vajag kodu (tas ir QR kodā). Pēc tam telefons paliek pierakstījies.",
+    "firstVisit": "Pirmajā reizē vajag kodu (tas ir QR kodā). Pēc tam telefons paliek pieslēgts, kamēr to lieto, un tiek atvienots pēc 30 dienām bez lietošanas.",
     "windowsPrivate": "Ja telefons to nevar atvērt, Windows varbūt uzskata šo Wi-Fi par publisku: atver „Iestatījumi” › „Tīkls un internets”, atver savu Wi-Fi un izvēlies „Privāts tīkls”.",
     "macFirewall": "Ja Mac jautāja, vai Loner-Strike drīkst pieņemt ienākošos savienojumus, izvēlies Atļaut. Lai to vēlāk mainītu: Sistēmas iestatījumi, Tīkls, Ugunsmūris.",
     "loadFailed": "Neizdevās ielādēt piekļuvi no telefona.",
@@ -57,6 +89,28 @@
     "changeFailed": "Neizdevās mainīt piekļuvi no telefona.",
     "turningOn": "Ieslēdz piekļuvi no telefona…",
     "turningOff": "Izslēdz piekļuvi no telefona…"
+  },
+  "access": {
+    "title": "Pieejamība",
+    "colorVision": "Krāsu redze",
+    "colorVisionNote": "Krāsas, ko tavas acis var atšķirt, un formas un vārdi visur, kur kaut ko pateica tikai krāsa: uzvarētie un zaudētie raundi, labs un slikts, statusa punkti, komandu krāsas un diagrammas. Šajā datorā un tavā telefonā.",
+    "cvOff": "Parastās krāsas",
+    "cvOffNote": "Loner-Strike olīvu un zelta krāsas.",
+    "cvDeut": "Sarkanā-zaļā (deiteranopija)",
+    "cvDeutNote": "Zaļā un sarkanā izskatās vienādi. Visbiežākais veids. Zils nozīmē labi, oranžs – slikti.",
+    "cvProt": "Sarkanā-zaļā (protanopija)",
+    "cvProtNote": "Sarkanā izskatās tumša un līdzīga zaļajai. Zils nozīmē labi, oranžs – slikti.",
+    "cvTrit": "Zilā-dzeltenā (tritanopija)",
+    "cvTritNote": "Zilā un zaļā izskatās vienādi, tāpat dzeltenā un rozā. Zilganzaļš nozīmē labi, sarkans – slikti.",
+    "preview": "Kā tas izskatās:",
+    "wonLost": "uzvarēts, zaudēts",
+    "running": "darbojas",
+    "trouble": "jāapskata",
+    "good": "labi",
+    "bad": "slikti",
+    "terrorists": "Teroristi",
+    "cts": "Pretteroristi",
+    "saving": "Saglabā krāsu redzi…"
   },
   "app": {
     "title": "Lietotne",
@@ -92,7 +146,19 @@
     "choosing": "Izvēlas…",
     "choosingFolder": "Izvēlas mapi…",
     "pickInfo": "Spēlei, ko Loner-Strike pats neatrada, piemēram, citā diskā. Pievienotās mapes ir sarakstā augstāk; „Aizmirst” tikai noņem mapi no saraksta un neko nedzēš.",
-    "added": "Pievienots. Palaid pilno uzstādīšanu, lai uzstādītu tajā spēli."
+    "added": "Pievienots. Palaid pilno uzstādīšanu, lai uzstādītu tajā spēli.",
+    "folders": "Half-Life mapes, kurās Loner-Strike meklē:",
+    "mapsTitle": "Kartes",
+    "autoRadar": "Veidot radarus kartēm, kurām tā nav",
+    "autoRadarNote": "Kartei bez pārskata kartes (karte no augšas, ko redz skatītāji) tā tiek uzzīmēta fonā no pašas kartes, un spēlētāji, kas pievienojas taviem serveriem, to lejupielādē kopā ar karti. Jau esošu nekad neaizstāj.",
+    "autoRadarMaking": "Veido radaru kartei {{map}}…",
+    "elsewhere": {
+      "title": "Meklē spēles iestatījumu?",
+      "playercfg": "Tēmēklis, pele, taustiņi, skaņa un video: rīks „<link>Tēmēklis un konfigs</link>” sadaļā „Bibliotēka”.",
+      "play": "Boti, raunda noteikumi un efekti spēlēm, ko palaid: lapas „<bots>Boti</bots>”, „<rules>Noteikumi</rules>” un „<fun>Efekti</fun>” sadaļā „Spēlēt”.",
+      "server": "Dedikētā servera iestatījumi: tā lapā sadaļā „Hostēt”.",
+      "jump": "Vai ieraksti iestatījuma nosaukumu laukā „Pāriet uz” ({{key}}): tas atrod arī atsevišķus iestatījumus."
+    }
   },
   "serversDir": {
     "title": "Serveru mape",
@@ -196,6 +262,7 @@
     "removeFailed": "Neizdevās noņemt Loner-Strike no {{game}}. Nekas cits netika izdzēsts.",
     "deleting": "Dzēš serverus un lietotnes datus…",
     "done": "Viss ir noņemts. Loner-Strike aizveras.",
+    "doneKept": "Viss Loner-Strike ir noņemts.",
     "removing": "Noņem visu…",
     "quitting": "Aizveras…",
     "left": "Viss pārējais ir noņemts, bet šos neizdevās izdzēst. Izdzēs tos manuāli:",
@@ -212,5 +279,122 @@
     "away": "Serveri uz citām mašīnām netiek aiztikti un turpina darboties: {{servers}}. Lai noņemtu arī kādu no tiem, vispirms izdzēs to sadaļā „Serveri”.",
     "sure": "Es saprotu, ka to nevar atsaukt",
     "cancel": "Atcelt"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career brīži šī datora darbvirsmā: mača vakari, ziņas, piedāvājumi. Noklikšķini uz kāda, lai atvērtu tā lapu.",
+    "saving": "Saglabā…",
+    "loading": "Ielādē paziņojumus…",
+    "master": "Career paziņojumi",
+    "masterNote": "Slēdzis visiem. Kad izslēgts, Career nekad neuzlec.",
+    "what": "Par ko paziņo",
+    "whatNote": "Noklusējumi seko tava Career iestatījumam „Dzīvā pasaule” ({{preset}}). Jebkuru vari pārslēgt arī manuāli.",
+    "presets": {
+      "focused": "Mierīga",
+      "standard": "Rosīga",
+      "full": "Pilna"
+    },
+    "reset": "Atpakaļ uz noklusējumu",
+    "changed": "mainīts",
+    "kinds": {
+      "night": {
+        "name": "Mača vakari",
+        "note": "Reāllaikā: 30 minūtes pirms mača vakara un kad tas sākas."
+      },
+      "sim": {
+        "name": "Simulētie vakari beigušies",
+        "note": "Kad tavi boti pabeidz vakaru, ko izlaidi, ar rezultātu."
+      },
+      "message": {
+        "name": "Ziņas ģērbtuvē",
+        "note": "Komandas biedrs vai klana kanāls gaida atbildi."
+      },
+      "scrim": {
+        "name": "Skrimu pieprasījumi",
+        "note": "Kāds klans prasa šīs nedēļas skrimu."
+      },
+      "transfer": {
+        "name": "Pārvilināšana un pārejas piedāvājumi",
+        "note": "Cits klans grib kādu no taviem spēlētājiem."
+      },
+      "results": {
+        "name": "Līgas rezultāti",
+        "note": "Pārējie līgas mači, kas notika tavas prombūtnes laikā."
+      },
+      "taunt": {
+        "name": "Sāncenšu trash talk",
+        "note": "Sāncensis tracina kanālā #find-a-scrim."
+      },
+      "cup": {
+        "name": "Kausu ielūgumi",
+        "note": "Nedēļas nogales kauss, kurā piedalīties vai kuru palaist garām."
+      },
+      "worlds": {
+        "name": "Kvalifikācija: {{worldLan}}",
+        "note": "Tavs klans tika uz LAN turnīru {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofejas un apbalvojumi",
+        "note": "Trofeja, tituls, gravēts ierocis vai klača uzlīme."
+      }
+    },
+    "idle": "Savā tempā: atgādinājums, kad gaida nākamais vakars",
+    "idleNote": "Viens saudzīgs „tavs nākamais vakars ir gatavs” pēc trim dienām bez spēlēšanas. Ne biežāk kā reizi uz vakaru.",
+    "how": "Kā tie pienāk",
+    "background": "Tikai tad, kad Loner-Strike ir fonā",
+    "backgroundNote": "Tas, ko jau skaties lietotnē, nekad neuzlec.",
+    "batch": "Grupēt",
+    "batchNote": "Vairāki reizē pienāk kā viens: „3 jaunas ziņas kanālā #ascension”.",
+    "quiet": "Klusās stundas",
+    "quietNote": "Šajās stundās nekas neuzlec. Tas, kas pienāca, parādās kopā pēc tam.",
+    "from": "No",
+    "to": "Līdz",
+    "inGame": "Nekad, kamēr esi spēlē: tie gaida, līdz no tās iziesi.",
+    "keep": {
+      "tray": {
+        "title": "Turēt Loner-Strike darbībā paziņojumu joslā, kamēr ir aktīvs reāllaika Career",
+        "note": "Izslēgts, ja vien to neieslēdz. Tad loga aizvēršana to paslēpj, nevis aizver lietotni, tāpēc reāllaika atgādinājumi joprojām pienāk. Tas nekad nepalaižas kopā ar datoru un nekad nedarbojas pēc aizvēršanas: ikona paziņojumu joslā rāda tavu nākamo vakaru, un tajā ir „Iziet”."
+      },
+      "menuBar": {
+        "title": "Turēt Loner-Strike darbībā izvēlņu joslā, kamēr ir aktīvs reāllaika Career",
+        "note": "Izslēgts, ja vien to neieslēdz. Tad loga aizvēršana to paslēpj, nevis aizver lietotni, tāpēc reāllaika atgādinājumi joprojām pienāk. Tas nekad nepalaižas kopā ar tavu Mac un nekad nedarbojas pēc aizvēršanas: ikona izvēlņu joslā rāda tavu nākamo vakaru, un tajā ir „Iziet”."
+      },
+      "unavailable": "Šis dators nevar rādīt ikonu paziņojumu joslā (vajag AppIndicator bibliotēku, libayatana-appindicator3), tāpēc loga aizvēršana joprojām aizver lietotni."
+    },
+    "permission": {
+      "askTitle": "macOS vispirms pajautās",
+      "ask": "macOS vienreiz pajautā, vai Loner-Strike drīkst rādīt paziņojumus.",
+      "allow": "Atļaut paziņojumus",
+      "asking": "Jautā macOS…",
+      "deniedTitle": "macOS bloķē Loner-Strike paziņojumus",
+      "denied": "Ieslēdz tos: System Settings › Notifications › Loner-Strike.",
+      "openSettings": "Atvērt System Settings",
+      "opening": "Atver…"
+    },
+    "test": {
+      "title": "Izmēģini",
+      "send": "Sūtīt testa paziņojumu",
+      "sending": "Sūta…",
+      "sent": "Nosūtīts. Paskaties ekrāna stūrī."
+    },
+    "click": {
+      "windows": "Noklikšķini uz paziņojuma, lai atvērtu tā lapu – uz ekrāna vai vēlāk paziņojumu centrā.",
+      "mac": "Noklikšķini uz paziņojuma – banerī vai Notification Center –, lai atvērtu tā lapu.",
+      "linux": "Noklikšķini uz paziņojuma, lai atvērtu tā lapu, arī paziņojumu sarakstā, kamēr Loner-Strike darbojas (darbvirsmās, kuru paziņojumi pieņem klikšķus: GNOME, KDE un vairumā citu)."
+    },
+    "summary": "Ieslēgtie paziņojumu veidi: {{on}} no {{all}}.",
+    "summaryOff": "Paziņojumi ir izslēgti.",
+    "open": "Paziņojumu iestatījumi"
+  },
+  "reminders": {
+    "title": "Atgādinājumi",
+    "upNext": "Nākamais",
+    "next": "{{kind}} pret {{vs}}, karte {{map}}",
+    "nextAt": "{{when}}: {{kind}} pret {{vs}}, karte {{map}}",
+    "kinds": {
+      "match": "Mača vakars",
+      "scrim": "Skrims",
+      "cup": "Kausa raunds"
+    }
   }
 }

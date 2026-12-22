@@ -5,8 +5,19 @@
     "bans": "Nobanotie spēlētāji un IP, un apklusināšanas",
     "rotation": "Karšu cikls, katra režīma rotācija un izlases kartes",
     "plugins": "Spraudņi, ko tu pievienoji lapā „Modi”",
+    "creations": "Ieroči, klases, radības un viļņi no studijām kopā ar to modeļiem un skaņām, Spēles režīmu studijas grafi un režīmu iestatījumi, Spraudņu studijas pirmkods un Skinu studijas skini",
     "content": "Kartes, modeļi un skaņas, ko pievienoji, raunda mūzika un skini, un GameBanana lejupielādes. Tavai spēlei kartes, ko iekopēji manuāli, tiek atšķirtas no Valve kartēm tikai tad, ja kādam šeit esošam serverim ir Valve faili salīdzināšanai",
     "mods": "Instalētie režīmi un papildinājumi"
+  },
+  "toBuild": {
+    "title": "Režīmi, kas jāuzbūvē no jauna",
+    "build": "Uzbūvēt",
+    "building": "Būvē…",
+    "built": "Uzbūvēts: {{name}}. Vari to spēlēt tūlīt.",
+    "done": "Uzbūvēts",
+    "failed": "Režīmā {{name}} vispirms jāizlabo problēmas. Atver to Spēles režīmu studijā.",
+    "studio": "Atvērt Spēles režīmu studijā",
+    "community": "Atvērt Kopienu"
   },
   "prefsNote": "Atjauninājumu pārbaude, kad lietotne palaižas, serveru darbības turpināšana, kad lietotne aizveras, un pievienošanās un palīgu paziņojumi. Ne piekļuve no telefona, izvēlētā spēle vai mapes: tās pieder šim datoram.",
   "passwordsNote": "Konsoles (RCON) parole, pievienošanās parole, HLTV skatītāju parole, Discord webhooki, mājaslapas statusa tuneļa žetons un paroles iestatījumu failos (rcon_password un sv_password failā server.cfg, adminu paroles failā users.ini). Tās tiek aizslēgtas ar paroli, ko izvēlies šeit, un tiek prasītas, atjaunojot.",

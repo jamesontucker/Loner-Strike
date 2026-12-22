@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "Ko vari teikt botiem",
-    "note": "Der jebkurš līdzīgs formulējums komandas čatā, ja ieslēgts „Boti atbild tavā čatā”. Sāc ar bota vārdu, lai jautātu tikai tam. Katrs bots izlemj pēc sava rakstura: lurkers var ignorēt saucienu, bagāts var tev nopirkt to AWP, un lielākoties kāds atbild. Boti saprot pavēles latviski (un angliski).",
+    "note": "Der jebkurš līdzīgs formulējums komandas čatā, ja ieslēgts „Boti atbild tavā čatā”. Sāc ar bota vārdu, lai jautātu tikai tam. Ja cilvēku ir vairāki, vārdā uzrunāts bots klausa to, no kura bija pēdējais lūgums, bet pārējie boti tiek sadalīti vienmērīgi. Katrs bots izlemj pēc sava rakstura: lurkers var ignorēt saucienu, bagāts var tev nopirkt to AWP, un lielākoties kāds atbild. Boti saprot pavēles latviski (un angliski).",
     "group": {
       "moving": "Kustība",
+      "time": "Cik ilgi",
+      "teamwork": "Komandas darbs",
       "buying": "Pirkšana",
       "grenades": "Granātas",
       "callouts": "Kolauti",
       "bomb": "Bumba",
       "questions": "Jautājumi",
+      "games": "Spēles",
       "fun": "Prieka pēc"
     },
     "lines": {
-      "moving": "go b, rašs a, splits a, visi mid, lēnām uz b, feiks b, atkāpjamies, skaties flangu, nāc līdzi, treido mani, nāc šurp, gaidi te, nvm",
-      "buying": "eko, forss, full buy, kāds nopērc man awp, nomet man ak, iedod bumbu",
-      "grenades": "flešo man, flešs long, smoks mid, met granātu",
+      "moving": "seko man, ej uz b, rašs a, rotate, lēnām uz b, feiks b, atkāpjamies, skaties flangu, nāc šurp, gaidi te, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "turi b uz 2 minūtēm, līdz plantam, visu raundu, līdz es saku stop",
+      "teamwork": "treido mani, boostē mani, sedz mani kamēr plantēju, nepīko pagaidi mani, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eko, forss, fulbajs, kāds nopērc man awp, nomet man ak, pērc bruņas, pick up that gun, switch to your pistol, sejvo",
+      "grenades": "flešo man, can you guys flash the bomb site, smoko mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "divi long, awp mid, visi uz b, bumba b, viens short low hp",
-      "bomb": "plantē b, plantē te, ej defjūzot, kur ir bumba",
+      "bomb": "plantē b, don't plant yet, iedod man bumbu, guard the bomb, ej defjūzot, kur ir bumba",
       "questions": "nauda?, kāds ierocis?, hp?, cik kili?, bruņas ir?, cik palika?, kur viņi?, kur tu esi?, kam ir awp?, viņiem eko?",
-      "fun": "lec, tupies-celies, uzsprejo to sienu"
+      "games": "strat roulette, red light green light, simon says jump, nažu cīņa, skrienam līdz b, paslēpes, tikai pistoles nākamajā raundā",
+      "fun": "copy me, izdari kaut ko traku, konga līnija, esi mans bodigards, shoot at the sky, metiet ieročus zemē, disco, dejo, roast me, uzsprejo to sienu"
     }
   },
   "docs": {
@@ -270,6 +276,7 @@
     "notWorking": "Nedarbojas: {{reason}}",
     "silentMac": "No mikrofona nenāk skaņa. Atļauj Loner-Strike sadaļā System Settings > Privacy & Security > Microphone un tad izslēdz un ieslēdz šo vēlreiz.",
     "silentWindows": "No mikrofona nenāk skaņa. Pārbaudi, vai tas nav izslēgts un vai Windows ļauj lietotnēm to izmantot (Iestatījumi > Konfidencialitāte > Mikrofons).",
+    "noMic": "Šajā datorā nav atrasts mikrofons. Pievieno mikrofonu (vai austiņas), tad izslēdz un atkal ieslēdz šo. Līdz tam raksti pavēles botiem čatā.",
     "unsupported": "Balss komandas ar mikrofonu darbojas Windows un Mac lietotnēs.",
     "noProgram": "Šajā Loner-Strike kopijā nav balss programmas. Lietotnes pārinstalēšanai vajadzētu to salabot.",
     "key": "Runāšanas taustiņš",
@@ -291,7 +298,8 @@
     "askFirst": "Ieslēgt botu balss komandas? Kamēr tu hosto spēli no sadaļas „Spēlēt”, Loner-Strike klausās tavā mikrofonā un šajā datorā pārvērš teikto tekstā. Skaņa netiek glabāta vai kaut kur sūtīta, un saprot tikai tavu balsi.",
     "askFirstPtt": "\"Nospied, lai runātu\" ieraksta taustiņa piesaisti tavā userconfig.cfg.",
     "askInstall": "Vispirms vajag runas modeļus ({{size}}), ko instalē vienreiz šim datoram un kas kopīgi ar tavu serveru balss funkciju.",
-    "turnOn": "Ieslēgt"
+    "turnOn": "Ieslēgt",
+    "languageAndModel": "Valoda un runas modelis"
   },
   "voiceChoice": {
     "language": "Valoda, kurā runā",
@@ -306,7 +314,9 @@
     "smallSlow": "Šajā datorā Small katras frāzes saprašanai var vajadzēt dažas sekundes. Base ir ātrāks.",
     "recommended": "Ieteicams šim datoram",
     "downloaded": "Lejupielādēts",
-    "notDownloaded": "Lejupielādē, kad izvēlas"
+    "notDownloaded": "Lejupielādē, kad izvēlas",
+    "baseShort": "Ātrs, piemērots lielākajai daļai spēlētāju",
+    "smallShort": "Precīzāks, apmēram trīs reizes lēnāks"
   },
   "files": {
     "parts_zero": "{{count}} daļas",
@@ -407,6 +417,7 @@
     "stopRecPlain": "Apturēt ierakstu",
     "record": "Ierakstīt demo",
     "more2": "Vēl",
+    "controls": "Spēles vadība",
     "chooseMap": "Izvēlies karti",
     "changeMapBtn": "Mainīt karti",
     "cancel": "Atcelt",
@@ -438,6 +449,8 @@
       "8": "Videospēļu mūzika, ēterā kopš 2003. gada",
       "9": "2000. gadu hiti",
       "10": "Nu metal no Korn līdz Linkin Park",
+      "11": "2000. gadu reps un R&B no Parīzes hiphopa stacijas Generations",
+      "12": "Nostalģisks R&B no 90. un 2000. gadiem",
       "13": "Ambient un downtempo",
       "14": "Ambient tekstūras bez ritma",
       "15": "Instrumentālais hiphops un future soul",

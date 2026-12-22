@@ -11,7 +11,7 @@
     "ban": "Nobanot",
     "isBanned": "{{player}} ir nobanots",
     "banning": "Nobano {{player}}…",
-    "aTimedBanAlsoEnds": "Termiņa bans beidzas arī tad, ja serveris restartējas.",
+    "timedBanKept": "Tas saglabājas arī pēc restartiem un atjauninājumiem: kamēr Loner-Strike ir atvērts, tas banu atjauno.",
     "banWeek": "Nobanot uz nedēļu: {{player}}? Ja spēlētājs ir spēlē, viņu uzreiz izmetīs. {{note}}",
     "banGood": "Nobanot uz visiem laikiem: {{player}}? Ja spēlētājs ir spēlē, viņu uzreiz izmetīs. {{note}}"
   },

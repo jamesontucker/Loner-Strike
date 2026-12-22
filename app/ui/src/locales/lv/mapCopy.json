@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Kopē {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_zero": "{{count}} šīs rotācijas kartes nav šajā serverī.",
+    "notOnServer_one": "{{count}} šīs rotācijas karte nav šajā serverī.",
+    "notOnServer_other": "{{count}} šīs rotācijas kartes nav šajā serverī.",
+    "yourGameHas": "Tavā spēlē ir: {{maps}}.",
+    "copyThem": "Kopēt tās",
+    "notInYourGame_zero": "Arī tavā spēlē nav:",
+    "notInYourGame_one": "Arī tavā spēlē nav:",
+    "notInYourGame_other": "Arī tavā spēlē nav:",
+    "gameBananaPage": "GameBanana lapa",
+    "getMaps": "Iegūt kartes",
+    "getMapsNote": "tās atradīs šim serverim.",
+    "added": "Šai rotācijai pievienotas no tavas spēles:",
+    "remove": "Noņemt",
+    "removing": "Noņem…",
+    "removed": "Noņemtas: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_zero": "Notiek režīms {{mode}}, un {{count}} no tā kartēm nav šajā serverī.",
+    "notOnServer_one": "Notiek režīms {{mode}}, un {{count}} no tā kartēm nav šajā serverī.",
+    "notOnServer_other": "Notiek režīms {{mode}}, un {{count}} no tā kartēm nav šajā serverī.",
+    "notOnServerBefore_zero": "{{count}} no režīma {{mode}} kartēm nav šajā serverī.",
+    "notOnServerBefore_one": "{{count}} no režīma {{mode}} kartēm nav šajā serverī.",
+    "notOnServerBefore_other": "{{count}} no režīma {{mode}} kartēm nav šajā serverī.",
+    "copiedWhenSwitching": "Pārslēgšanās laikā tās tiek nokopētas uz serveri.",
+    "copyAfter": "Kad pārslēgšanās beigusies, nokopē tās lapā „Režīmi”.",
+    "rotation": "Tā rotācija ir lapā „Rotācija un citi” ›"
   }
 }

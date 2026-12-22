@@ -36,7 +36,7 @@
   "banNote": {
     "lift": "Admins vai īpašnieks to var noņemt sadaļā „Moderācija” → „Bani”.",
     "liftYou": "Tu vari to noņemt sadaļā „Moderācija” → „Bani”.",
-    "timed": "Terminēts bans beidzas arī tad, ja spēle vai serveris restartējas."
+    "timedKept": "Tas paliek spēkā arī pēc restartiem un atjauninājumiem: Loner-Strike to atjauno, kamēr ir atvērts."
   },
   "banning": "Nobano…",
   "bringing": "Atved…",

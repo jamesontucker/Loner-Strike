@@ -408,7 +408,64 @@
     },
     "on": "Iesl.",
     "playersTo": "līdz",
-    "detailsKind": "Īpašības · {{kind}}"
+    "detailsKind": "Īpašības · {{kind}}",
+    "weapons": {
+      "title": "Pielāgotie ieroči",
+      "help": "Ko šis režīms piedāvā no Ieroču studijas: pirkšanai (ar /weapons: spēles pirkšanas izvēlne nevar parādīt jaunus ieročus), katrā spawnā vai izslēgts; tukša cena vai puse atstāj paša ieroča iestatījumu.",
+      "how": "Kā režīms piedāvā: {{name}}",
+      "buy": "Pirkšanai",
+      "spawn": "Katrā spawnā",
+      "off": "Izsl.",
+      "ownPrice": "sava cena",
+      "price": "Cena: {{name}}",
+      "side": "Kam var būt: {{name}}",
+      "ownSide": "Sava puse",
+      "both": "Abas",
+      "t": "Teroristi",
+      "ct": "Pretteroristi",
+      "add": "Pievienot ieroci…",
+      "makeFirst": "Vispirms izveido ieročus Ieroču studijā.",
+      "noneOn": "Šajā režīmā nav pielāgotu ieroču. Pievieno Ieroču studijā izveidotos."
+    },
+    "classes": {
+      "title": "Klases",
+      "none": "Pievieno Klašu studijā izveidotas klases, ko šis režīms piedāvās. Ja šeit nav nevienas, režīmam nav klašu.",
+      "pick": "Kā spēlētāji to dabū",
+      "when": "Kad",
+      "change": "Jauna izvēle stājas spēkā",
+      "pickWord": {
+        "menu": "Izvēle izvēlnē",
+        "team": "Pēc komandas",
+        "random": "Nejauši",
+        "forced": "Nosaka režīms"
+      },
+      "pickNote": {
+        "menu": "Katrs spēlētājs izvēlas izvēlnē (/class to atver vēlreiz).",
+        "team": "Katrs spēlētājs saņem pirmo savai komandai norādīto klasi.",
+        "random": "Katrs spēlētājs saņem nejaušu no šīm.",
+        "forced": "Neviens neizvēlas: klases piešķir režīma mezgli „Iestatīt klasi”."
+      },
+      "whenWord": {
+        "spawn": "Katrā spawnā",
+        "round": "Reizi raundā"
+      },
+      "changeWord": {
+        "next": "Nākamajā spawnā",
+        "now": "Uzreiz"
+      },
+      "whoMay": "Kas var izvēlēties: {{name}}",
+      "whoGets": "Kas saņem: {{name}}",
+      "missing": "(nav šajā spēlē)",
+      "add": "Pievienot klasi…",
+      "makeFirst": "Vispirms izveido klases Klašu studijā."
+    },
+    "detailsWeapon": "Īpašības · Ierocis",
+    "thisWeapon": "Šī ieroča loģika",
+    "weaponLogicTitle": "Ieroča loģika",
+    "weaponLogicNote": "Ieroča {{weapon}} loģika (Ieroču studija). Tā nav režīms: nokompilēta tā ielādējas katrā režīmā un reaģē tikai uz ieroča {{weapon}} notikumiem, tāpēc tā sākas tikai no ieroču notikumiem („Pielāgotā ieroča šāviens”, „Pielāgotā ieroča trāpījums”, „Ieroča šāviņš nostrādāja”...). Tā ceļo kopā ar ieroci, kad to kopīgo vai sūti uz serveri.",
+    "category": "Kategorija",
+    "categoryNone": "Nav (sarakstā zem „Citi režīmi”)",
+    "categoryNote": "Kur režīms parādās režīmu sarakstos un Režīmu izvēlnē. Saglabājas kopā ar režīmu, tāpēc ceļo līdzi, kad to kopīgo."
   },
   "modelPointPicker": {
     "bone": "Kauls",
@@ -716,7 +773,10 @@
       "starterLibrary": "Sākuma bibliotēka",
       "myLibrary": "Mana bibliotēka",
       "values": "Vērtības",
-      "actions": "Darbības"
+      "actions": "Darbības",
+      "jailbreak": "Jailbreak",
+      "racing": "Sacīkstes",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "{{name}} lauki.",
     "favorites": "Izlase"
@@ -953,7 +1013,14 @@
     "runTheRealCompiler": "Palaist īsto kompilatoru šim režīmam, neinstalējot to un nepalaižot spēli ({{mod}}B vai F7)",
     "graphHasChanges": "Šim grafam ir nesaglabātas izmaiņas. Tik un tā sākt jaunu?",
     "thisGraphHasChangesThatArent": "Šim grafam ir nesaglabātas izmaiņas. Tik un tā atvērt piemēru?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Ieroča loģika: „Kompilēt” to instalē; izmēģini ieroci spēlē",
+    "myWeaponLogic": "Ieroča loģika",
+    "backToWeapon": "Atpakaļ uz Ieroču studiju",
+    "logicFor": "Loģika: {{name}}",
+    "publishWeaponLogic": "Ieroča loģika tiek publicēta kopā ar ieroci: publicē to Ieroču studijā ar „Publicēt…”.",
+    "publishFixFirst": "Vispirms izlabo problēmas: „Publicēt” pārbauda režīmu un tad to kopīgo.",
+    "sendNo": "Spēles režīmu studija pagaidām nesūta režīmus uz serveriem. „Instalēt” ieliek to tavā spēlē."
   },
   "tabBar": {
     "graphs": "Grafi",
@@ -1212,7 +1279,11 @@
     "countAll_zero": "{{count}} režīmi",
     "countAll_one": "{{count}} režīms",
     "countAll_other": "{{count}} režīmi",
-    "countShown": "{{shown}} no {{count}}"
+    "countShown": "{{shown}} no {{count}}",
+    "weaponLogic": "Ieroču loģika",
+    "weaponLogicNote": "Šīs loģikas pieder Ieroču studijā izveidotiem ieročiem. Tās nav spēles režīmi: katra darbojas, kad tiek izmantots tās ierocis.",
+    "forWeapon": "Ierocis: {{name}}",
+    "openWeapon": "Atvērt Ieroču studijā"
   },
   "count": {
     "warnings_zero": "{{count}} brīdinājumi",
@@ -1366,7 +1437,7 @@
     },
     "quest": {
       "name": "Uzdevumu devējs",
-      "blurb": "NPC lūdz tev atrast viņa zīmīti; atnes to atpakaļ, un viņš samaksās. Karodziņi katram spēlētājam, saruna un interaktīvs objekts."
+      "blurb": "NPC lūdz tev atrast pazaudētu zīmīti; atnes to atpakaļ, un NPC samaksā. Karodziņi katram spēlētājam, saruna un interaktīvs objekts."
     },
     "exampleName": "{{name}} (piemērs)",
     "tourName": "{{name}} (ceļvedis)"
@@ -1485,5 +1556,31 @@
       "color": "Krāsa {{number}}",
       "event": "Notikums {{number}}"
     }
+  },
+  "translations": {
+    "title": "Tulkojumi",
+    "noTexts": "Vēl nav ziņu, izvēlņu vai HUD teksta.",
+    "none_zero": "Teksti, ko lasa spēlētāji: {{count}}. Pievieno valodas, lai katrs spēlētājs tos lasītu savas spēles valodā.",
+    "none_one": "Teksti, ko lasa spēlētāji: {{count}}. Pievieno valodas, lai katrs spēlētājs to lasītu savas spēles valodā.",
+    "none_other": "Teksti, ko lasa spēlētāji: {{count}}. Pievieno valodas, lai katrs spēlētājs tos lasītu savas spēles valodā.",
+    "help": "Spēlētāji lasa režīmu savas spēles valodā. Viss netulkotais tiek rādīts angliski.",
+    "count": "{{done}} no {{count}}",
+    "open": "Tulkot…",
+    "intro": "Uzraksti režīma ziņas, HUD tekstu un izvēlnes citās valodās. Katrs spēlētājs tos lasa savas spēles valodā; viss, kas atstāts tukšs, tiek rādīts angliski. Teksts, kas veidots no vērtībām („Formatēt tekstu”, mainīgie), paliek, kā ir.",
+    "language": "Valoda",
+    "add": "Pievienot valodu…",
+    "remove": "Noņemt: {{lang}}",
+    "pickFirst": "Pievieno valodu, lai sāktu.",
+    "english": "Angļu",
+    "in": "{{text}} ({{lang}})",
+    "unused_zero": "{{count}} tulkojumi ir tekstam, kura režīmā vairs nav.",
+    "unused_one": "{{count}} tulkojums ir tekstam, kura režīmā vairs nav.",
+    "unused_other": "{{count}} tulkojumi ir tekstam, kura režīmā vairs nav.",
+    "dropUnused": "Noņemt tos",
+    "tooLong": "Par garu, lai spēle to parādītu: {{bytes}} baiti no {{max}} (dažu valodu burti aizņem 2 vai 3; latviešu garumzīmes un mīkstinājumi – 2). Saīsini to.",
+    "note": "Instalējot režīmu, tie tiek ierakstīti tā spēles vārdnīcā. „Eksportēt jebkuram serverim” tos paņem līdzi.",
+    "done": "Gatavs",
+    "exportSaveFirst": "Vispirms saglabā režīmu.",
+    "exportButton": "Eksportēt…"
   }
 }

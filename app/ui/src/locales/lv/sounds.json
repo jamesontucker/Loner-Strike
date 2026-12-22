@@ -120,6 +120,8 @@
   "moved": "Pārvietots",
   "nameOn": "{{name}} ieslēgts",
   "nameOff": "{{name}} izslēgts",
+  "turningOn": "Ieslēdz: {{name}}…",
+  "turningOff": "Izslēdz: {{name}}…",
   "byAuthor": "autors: {{author}}",
   "nextMapNote": "Skaņu izmaiņas sāksies nākamajā kartē.",
   "turning": {

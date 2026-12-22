@@ -194,5 +194,10 @@
     "saving": "Saglabā…"
   },
   "saved": "Saglabāts.",
+  "onDisk": {
+    "text": "{{label}} iestatījumi ir mainījušies, kopš šī lapa tos nolasīja (spēle saglabā savu konfigu, kad aizveras). Sākt no jauna ar jaunajiem iestatījumiem vai paturēt tavas izvēles? Saglabājot tavas izvēles, mainītais tiks aizstāts.",
+    "reload": "Izmantot jaunos iestatījumus",
+    "keep": "Paturēt manas izvēles"
+  },
   "seeThrough": "Caurspīdīgs"
 }

@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Neizdevās sasniegt lietotni. Mēģini vēlreiz.",
     "addFailed": "Neizdevās pievienot šo failu.",
     "added": "Pievienots",
-    "stillAdding": "Vēl pievieno. Progresu skaties sadaļā „Iegūt vairāk”.",
+    "stillAdding": "Vēl pievieno. Progresu skaties sadaļā „Iegūt kartes un vairāk”.",
     "lostComputer": "Zaudēts savienojums ar Loner-Strike. Ja tas atkārtojas, restartē lietotni.",
     "lostPhone": "Neizdodas sasniegt tavu datoru. Pārbaudi, vai tas ir ieslēgts un tajā pašā Wi-Fi tīklā, kur šis telefons.",
     "leaveAsk": "Iziet, nesaglabājot izmaiņas?",
     "leave": "Iziet",
-    "sending": "Sūta…"
+    "sending": "Sūta…",
+    "saveLeave": "Saglabāt un iziet",
+    "saveLeaveFailed": "Ne visu izdevās saglabāt. Tavas izmaiņas joprojām ir šeit."
   },
   "showAllMaps": "Rādīt visas kartes",
   "size": "Izmērs",
@@ -208,7 +210,55 @@
       "studio": "Spēles režīmu studija",
       "plugins": "Spraudņu studija",
       "creatures": "Radību studija",
+      "weapons": "Ieroču studija",
+      "classes": "Klašu studija",
       "other": "cita lapa"
     }
+  },
+  "noGameHelp": {
+    "title": "Spēle nav atrasta",
+    "needs": "Loner-Strike darbojas ar tavu Counter-Strike 1.6 vai Condition Zero kopiju, bet šajā datorā neizdevās atrast ne vienu, ne otru.",
+    "store": "Iegūsti to Steam: <cs>Counter-Strike 1.6</cs> vai <cz>Condition Zero</cz>. Kad tā ir instalēta, spied „Meklēt vēlreiz”.",
+    "mac": "Mac datorā tā ir Windows versija, CrossOver vidē (<how>kā</how>).",
+    "lookAgain": "Meklēt vēlreiz",
+    "looking": "Meklē…",
+    "choose": "Izvēlēties spēles mapi",
+    "choosing": "Izvēlas…",
+    "pickerFailed": "Neizdevās atvērt mapes izvēli.",
+    "unreachable": "Neizdevās sasniegt lietotni.",
+    "found": "Atrasta. Meklē vēlreiz…",
+    "hint": "Instalēta neparastā vietā, piemēram, citā Steam bibliotēkā vai diskā? Izvēlies Half-Life mapi: to, kurā ir cstrike vai czero.",
+    "onComputer": "Uzstādi spēli datorā, kurā darbojas Loner-Strike.",
+    "getIt": "Iegūt spēli",
+    "stillNone": "Counter-Strike 1.6 vai Condition Zero joprojām nav atrasta. Ja tā ir citā Steam bibliotēkā vai citā diskā, izvēlies tās Half-Life mapi."
+  },
+  "sexPick": {
+    "label": "Vīrietis vai sieviete",
+    "auto": "Automātiski",
+    "man": "Vīrietis",
+    "woman": "Sieviete",
+    "helpBots": "„Automātiski” vadās pēc vārda un slīdņa „Vīrieši un sievietes” lapā „Boti”. Balss, čats un MI sarunas tam seko.",
+    "helpFriend": "„Automātiski” vadās pēc vārda un slīdņa „Vīrieši un sievietes” vai režīmā Career pēc Career sastāva. Balss, čats un MI sarunas tam seko.",
+    "helpCareer": "„Automātiski” vadās pēc vīriešu un sieviešu attiecības šajā Career. Balss, čats, MI sarunas un teksti (viņš vai viņa) tam seko."
+  },
+  "modeGroups": {
+    "classic": "Klasiskie",
+    "dm": "Deathmatch",
+    "weapon": "Viens ierocis",
+    "zombies": "Zombiji",
+    "survival": "Izdzīvošana",
+    "movement": "Kustība",
+    "party": "Ballīte",
+    "rpg": "RPG",
+    "more": "Citi režīmi",
+    "moveTo": "Pārvietot uz",
+    "moveLabel": "Pārvietot režīmu {{mode}} uz…",
+    "putBack": "Atlikt atpakaļ vietā",
+    "onlyHere": "Tikai šajā datorā",
+    "movedTo": "Šajā datorā režīms {{mode}} ir grupā „{{group}}”.",
+    "putBackDone": "Režīms {{mode}} ir atpakaļ savā grupā.",
+    "yours": "Tavi",
+    "community": "Kopiena",
+    "added": "Pievienotie"
   }
 }

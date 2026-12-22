@@ -124,7 +124,6 @@
   "documentCouldntLoaded": "Šo dokumentu neizdevās ielādēt.",
   "fileReadSaveCopy": "Šis fails ir tikai lasāms: vispirms saglabā kopiju mapē „Mani spraudņi”, tad mēģini vēlreiz",
   "tryGameSeeRun": "Izmēģini {{name}} savā spēlē, lai redzētu to darbībā šeit. Parādās arī vecākas rindas par to.",
-  "tryMyGame": "Izmēģināt manā spēlē",
   "typeName": "Ieraksti nosaukumu.",
   "useLettersNumbers": "Lieto burtus, ciparus, - un _.",
   "useLettersNumbersName": "Nosaukumā lieto tikai burtus, ciparus, - un _ (bez atstarpēm).",
@@ -162,6 +161,8 @@
   "menuPlayersOpenGuns": "Izvēlne, ko spēlētāji atver ar /guns un izvēlas no tās.",
   "timer": "Taimeris",
   "somethingEveryMinuteOnce": "Kaut kas katru minūti un vienreiz 5 sekundes pēc spēlētāja pievienošanās.",
+  "weaponTemplate": "Pielāgots ierocis",
+  "weaponTemplateBlurb": "Reaģē uz pielāgotajiem ieročiem no Ieroču studijas: trāpījums, kils un pacelts vai izmantots priekšmets.",
   "nameWord": "nosaukums",
   "fromIncludeFilesCount_zero": "No {{count}} include failiem tavā spēlē, loner.inc un ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_one": "No {{count}} include faila tavā spēlē, loner.inc un ls_components.inc. {{nothing}}",
@@ -180,9 +181,8 @@
     "game": "Spēles spraudņi",
     "include": "Include faili"
   },
-  "barInfo": "Saglabājot iepriekšējā versija tiek paturēta (vēsturē). „Kompilēt” to pārbauda; „Izmēģināt manā spēlē” ieliek to spēlē un restartē karti. {{save}} saglabā, {{compile}} kompilē.",
+  "barInfo": "Saglabājot iepriekšējā versija tiek paturēta (vēsturē). „Kompilēt” to pārbauda; „Testēt” ieliek to tavā spēlē un restartē karti. {{save}} saglabā, {{compile}} kompilē.",
   "noHistory": "Agrāku versiju vēl nav: tās tiek glabātas no pirmās reizes, kad fails šeit tiek saglabāts.",
-  "communityShareNote": "Sadaļa „Kopiena” spraudņus nepieņem. Lai kopīgotu spraudni, publicē tā .sma failu GameBanana vai AlliedModders ({{show}} izvēlnē „Vēl”). Lai kopīgotu režīmu šeit, izveido to <studio>Spēles režīmu studijā</studio>.",
   "wholePlugin": "viss spraudnis",
   "fromTemplate": "no veidnes",
   "guideWhat": {
@@ -260,5 +260,8 @@
   },
   "draftFiles_zero": "{{count}} spraudņa failu",
   "draftFiles_one": "{{count}} spraudņa fails",
-  "draftFiles_other": "{{count}} spraudņa faili"
+  "draftFiles_other": "{{count}} spraudņa faili",
+  "publishNo": "Kopiena spraudņus nepieņem: tur netiek kopīgots nekas, kas palaiž kodu. Publicē .sma failu GameBanana vai AlliedModders saviem spēkiem (izvēlnē „Vēl” – „Rādīt…”) vai izveido režīmu Spēles režīmu studijā, lai to publicētu.",
+  "sendNo": "Spraudņi no šejienes uz serveriem netiek sūtīti: „Eksportēt…” izveido failu, ko vari ielikt serverī.",
+  "exportMenuNote": "Fails ar spraudni, ko kādam nosūtīt vai ielikt serverī"
 }

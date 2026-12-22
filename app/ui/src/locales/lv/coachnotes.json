@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Kur tas notika",
+    "yourDeaths": "Tavas komandas nāves",
+    "theirDeaths": "Viņu nāves",
+    "noMap": "Trenera kartei tavā spēlē vajag karti {{map}}.",
+    "loading": "Ielādē trenera karti…",
+    "death": "{{round}}. raunds, {{t}} s: {{by}} nogalināja spēlētāju {{of}}",
+    "pin": "{{n}}. piezīme",
+    "label": "Trenera karte {{map}}: tavas komandas nāves, viņu nāves un vietas, uz kurām norāda trenera piezīmes",
+    "drawing": "Zīmē karti…",
+    "noPicture": "Kartes attēlu neizdevās uzzīmēt; nāves un piezīmes tāpat ir redzamas."
+  },
+  "words": {
+    "writing": "Treneris raksta…",
+    "written": "Uzrakstīta piezīme"
+  },
+  "half": {
+    "title": "Puslaiks: treneris",
+    "score": "{{us}} : {{them}}, aizvadīti raundi: {{round}}",
+    "kind": {
+      "keep": "Strādā",
+      "cost": "Kaitē",
+      "try": "Nākamajā puslaikā",
+      "later": "Kad atkal spēlēsi par {{side}}"
+    },
+    "none": "Pirmajā puslaikā nekas īpašs neizcēlās.",
+    "what": "Pēc tā, kas notika pirmajā puslaikā: nauda, nāves, treidi, viņu punkti un tavi plāni."
+  }
+}

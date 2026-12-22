@@ -40,7 +40,9 @@
     "peopleOfSlots_zero": "{{count}} cilvēki no {{slots}} vietām",
     "peopleOfSlots_one": "{{count}} cilvēks no {{slots}} vietām",
     "peopleOfSlots_other": "{{count}} cilvēki no {{slots}} vietām",
-    "joiningBusy": "Pievienojas serverim {{server}}…"
+    "joiningBusy": "Pievienojas serverim {{server}}…",
+    "restartToJoin": "Counter-Strike ir atvērts, bet to nepalaida Steam, tāpēc tas nevar pārslēgt serverus. Aizvērt to un palaist vēlreiz serverī {{server}}? Viss spēlē nesaglabātais tiks zaudēts, un visi, kas spēlē tevis hostētā spēlē, tiks atvienoti.",
+    "restartAndJoin": "Restartēt un pievienoties"
   },
   "filterBar": {
     "game": "Spēle",
@@ -97,7 +99,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Pašlaik sarakstā nav neviena servera. Hostē savu sadaļā „Serveri” un ieslēdz „Loner-Strike serveru sarakstā” tā cilnē „Kas var pievienoties”.",
+    "noServersAreOnThe": "Pašlaik sarakstā nav neviena servera. Izveido savu sadaļā „Hostēt” › „Jauns serveris” un tā cilnē „Kas var pievienoties” ieslēdz opciju „Loner-Strike serveru sarakstā”.",
     "noFavoritesYetAddA": "Izlasē vēl nekā nav. Pievieno serveri pēc adreses vai izvēlies kādu citā cilnē un spied „Pievienot izlasei”.",
     "serversYouJoinFromHere": "Šeit parādās serveri, kuriem pievienojies no šejienes.",
     "noGamesFoundOnYour": "Tavā tīklā nav atrastu spēļu. Pārbaudi, vai spēle darbojas otrā datorā un vai esat vienā Wi-Fi, tad spied „Atsvaidzināt visu”."
