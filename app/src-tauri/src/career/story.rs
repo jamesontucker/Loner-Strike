@@ -264,16 +264,25 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         let who = bots.first().map(|l| l.id.clone()).unwrap_or_else(|| voice(c, "leek", "joker"));
         say(c, "#clan", &who, k, json!({"k": y.k, "d": y.d}), &nid);
     }
-    // a clutch someone saw: the clutcher remembers it
-    for l in o.teams[0].iter().filter(|l| l.clutch > 0) {
-        let r = o.log.iter().filter(|r| r.w == 0 && r.clutch == l.name).map(|r| r.vs).max().unwrap_or(1);
+    // a clutch someone saw: the clutcher remembers it. The channel cheers one of your clanmates' clutches a night
+    // (the biggest), said by someone else: winfix r65b had Mara say the same line twice, once about herself
+    let mut cheered = false;
+    let mut clutches: Vec<(Line, u32)> = o.teams[0].iter().filter(|l| l.clutch > 0).map(|l| (l.clone(), o.log.iter().filter(|r| r.w == 0 && r.clutch == l.name).map(|r| r.vs).max().unwrap_or(1))).collect();
+    clutches.sort_by(|a, b| b.1.cmp(&a.1));
+    for (l, r) in clutches {
         if l.id == "you" {
             let w = bots.last().map(|b| b.id.clone()).unwrap_or_else(|| voice(c, "squishy", "joker"));
             say(c, "#clan", &w, "irc.youClutched", json!({"vs": r}), &nid);
             remember(c, &w, "memories.sawYouClutch", json!({"vs": r, "vsName": vs}), 2, &nid);
         } else {
-            let lead = voice(c, "celery", "lead");
-            say(c, "#clan", &lead, "irc.clutched", json!({"name": l.name, "vs": r}), &nid);
+            if !cheered {
+                let lead = voice(c, "celery", "lead");
+                let by = if lead == l.id { bots.iter().map(|b| b.id.clone()).find(|b| *b != l.id).unwrap_or_else(|| voice(c, "leek", "joker")) } else { lead };
+                if by != l.id {
+                    say(c, "#clan", &by, "irc.clutched", json!({"name": l.name, "vs": r}), &nid);
+                    cheered = true;
+                }
+            }
             let id = l.id.clone();
             remember(c, &id, "memories.clutched", json!({"vs": r, "vsName": vs}), 2, &nid);
             nudge(c, &id, 0, 1);
@@ -837,6 +846,28 @@ mod tests {
             for i in 0..n {
                 assert!(words["more"]["memories"][id][i.to_string()].is_string(), "{id} memory {i}");
             }
+        }
+    }
+
+    /// winfix r65b: Mara said "Sable 1v1. i stood up. my chair is gone" and then the same line about herself. One
+    /// cheer a night for the biggest clutch, never by the one who made it; every clutcher still remembers theirs
+    #[test]
+    fn one_clutch_cheer_a_night_never_about_the_speaker() {
+        let mut c = new_career("c-clutch", "cstrike", 1);
+        let n = c.nights[0].clone();
+        let mut o = outcome(7, 5);
+        o.teams[0] = vec![line("you", "Player", 9, 7, 1, 1, 0), line("leek", "Vex", 12, 6, 4, 1, 0), line("nap", "Sable", 8, 8, 1, 2, 1), line("celery", "Mara", 5, 9, 0, 1, 1), line("squishy", "Jace", 3, 10, 0, 4, 0)];
+        o.log = vec![
+            super::super::save::Round { w: 0, side: "CT".into(), why: "elim".into(), clutch: "Sable".into(), vs: 1, ..Default::default() },
+            super::super::save::Round { w: 0, side: "CT".into(), why: "elim".into(), clutch: "Mara".into(), vs: 2, ..Default::default() },
+        ];
+        after_night(&mut c, &n, &o);
+        let cheers: Vec<&Message> = c.messages.iter().filter(|m| m.key == "irc.clutched").collect();
+        assert_eq!(cheers.len(), 1, "{cheers:?}");
+        assert_eq!(cheers[0].args["name"], "Mara", "the biggest clutch: her 1v2");
+        assert_ne!(cheers[0].who, "celery", "not said by Mara about herself");
+        for id in ["nap", "celery"] {
+            assert!(c.player(id).unwrap().memories.iter().any(|m| m.key == "memories.clutched"), "{id} remembers");
         }
     }
 

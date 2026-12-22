@@ -281,7 +281,9 @@ async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, l
     install_launcher(out.clone());
     let coach = calls == Calls::Coach;
     // on T a second in, before the night's players are added (6 s), /ready once they're in; the Coach on Spectator
-    *PSCRIPT.lock().unwrap() = if coach { "1:jointeam 6".into() } else { "1:jointeam 1;1.3:joinclass 5;40:say /ready;50:say /ready".into() };
+    // (the Coach also presses the team menu's auto-assign once, as winfix r65b's mistyped key did: it must not
+    // put a watcher on a team)
+    *PSCRIPT.lock().unwrap() = if coach { "1:jointeam 6;20:jointeam 5;21:joinclass 5".into() } else { "1:jointeam 1;1.3:joinclass 5;40:say /ready;50:say /ready".into() };
     let mut headers = HeaderMap::new();
     headers.insert("x-panel", "1".parse().unwrap());
     let req = PlayReq { night: night_id.into(), how: coach.then(|| "watch".to_string()), resume: false, lang: None };
@@ -791,6 +793,17 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
     if calls != Calls::Coach {
         assert!(said.iter().any(|s| !s.part.is_empty()), "{label}: the feed never had the person's part");
     }
+    // "Round N of M" said once a round: never in live-on-three's restarts nor again on a restart (winfix r65b: six
+    // times for round 1)
+    {
+        let amx = logs(out, "amx_");
+        // (tonight's: the game's log of the day has the nights before it too; each goes live with its lineup)
+        let amx = amx.rfind("lineup at the start").map(|i| &amx[i..]).unwrap_or(&amx);
+        let said_rounds: Vec<&str> = amx.lines().filter_map(|l| l.split("[Match] round said: ").nth(1)).map(str::trim).collect();
+        assert!(!said_rounds.is_empty(), "{label}: no round was said");
+        let mut seen = std::collections::HashSet::new();
+        assert!(said_rounds.iter().all(|r| seen.insert(*r)), "{label}: a round said more than once: {said_rounds:?}");
+    }
     // a suggestion before the night was live: the person told at once, and it made in the first live round
     // (the Coach's and the bot caller's nights make one: winfix r65's Watch night)
     assert!(calls == Calls::You || said.iter().any(|s| s.round < 0), "{label}: no suggestion was made before the night was live");
@@ -800,6 +813,8 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
         assert!(amx.contains("calls: the one kept from before the match was live, now"), "{label}: the suggestion kept from before live was never made");
         // (and it takes: the caller runs it in the first live round, the person shown his answer)
         for s in said.iter().filter(|s| s.round < 0) {
+            // (said back by the play's own name, never lowercased words: winfix r65b "css pistol 2 2 1")
+            assert!(heard.iter().any(|h| h.contains("isn't live yet") && h.contains(&format!("({})", s.plan))), "{label}: the answer before live didn't name {:?} as it is: {heard:?}", s.plan);
             let first = plan_picks_why(&logs(out, "hl_")).into_iter().find(|p| p.1 == s.plan);
             assert!(first.as_ref().is_some_and(|p| p.2 == "called"), "{label}: the suggestion from before live ({:?}) wasn't run as called: {first:?}", s.plan);
             let by = chat_as(out, &caller);
@@ -826,6 +841,8 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
             assert!(!caller.is_empty(), "{label}: the night file has no bot caller: {ini}");
             let joined: Vec<&str> = hl.lines().filter(|l| l.contains(&format!("\"{PERSON}<")) && (l.contains("joined team \"TERRORIST\"") || l.contains("joined team \"CT\""))).collect();
             assert!(joined.is_empty(), "{label}: the Coach joined a team: {joined:?}");
+            let mid = std::fs::read_to_string(out.join(night::MATCH_FILE)).unwrap_or_default().lines().find_map(|l| l.strip_prefix("id=").map(str::trim).map(String::from)).unwrap_or_default();
+            assert!(!mid.is_empty() && logs(out, "amx_").contains(&format!("Career night {mid}: a team pick while watching kept back")), "{label}: the Coach's auto-assign wasn't kept back ({mid})");
             assert!(o.teams.iter().flatten().all(|l| l.bot != 0), "{label}: the Coach played: a person's line in the result");
             assert!(suggestions >= 3, "{label}: only {suggestions} suggestions made in the night");
             // (from Spectator: typed, spoken - the voice helper's words - and the overlay's "Suggest it to <caller>")

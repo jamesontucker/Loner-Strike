@@ -313,7 +313,11 @@ public tactics_said(id, const said[])
 				g_PreId = id
 				g_PreUser = get_user_userid(id)
 				copy(g_PreMsg, charsmax(g_PreMsg), msg)
-				client_print(id, print_chat, "%L", id, pass ? "TAC_PRELIVE_CALL" : "TAC_PRELIVE_SUGGEST", msg[len])
+				// (said back by the play's own name when tonight's plans have it: "CSS pistol 2-2-1", not
+				// the words as matched, "css pistol 2 2 1"; winfix r65b)
+				new shown[64]
+				prelive_name(team, msg[len], shown, charsmax(shown))
+				client_print(id, print_chat, "%L", id, pass ? "TAC_PRELIVE_CALL" : "TAC_PRELIVE_SUGGEST", shown)
 				log_amx("calls: before the match is live, kept for its first round: %s", msg)
 				return 1
 			}
@@ -517,6 +521,19 @@ bool:resolve_plan(team, const said[], out[], olen)
 	if (!side_plans(team))
 		return false
 	return resolve_in(said, out, olen)
+}
+
+// Before a Career night is live the brain has no plan file yet: the play's name from tonight's file for the
+// clan on this side (career_a: the clan on T, career_b: on CT, as gm_scrim points the brain at them), else the
+// words as said
+prelive_name(team, const said[], out[], olen)
+{
+	copy(out, olen, said)
+	new map[64], path[128]
+	get_mapname(map, charsmax(map))
+	formatex(path, charsmax(path), "maps/%s.%s.lsp", map, team == 1 ? "career_a" : "career_b")
+	if (read_side_plans(path, team))
+		resolve_in(said, out, olen)
 }
 
 // resolve_plan over the plans in g_SidePlans

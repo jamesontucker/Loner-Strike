@@ -4925,6 +4925,8 @@
     "history": "Stops",
     "after": "After round {{round}}",
     "before": "Before the first round",
+    "tryAfter": "Try {{try}}, after round {{round}}",
+    "tryBefore": "Try {{try}}, before the first round",
     "short": {
       "crash": "the game crashed",
       "hang": "the game froze",
