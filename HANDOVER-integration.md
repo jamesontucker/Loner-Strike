@@ -536,6 +536,11 @@ stub elsewhere); 3) Ubuntu back to linuxfix2 for Esc debugging + fix + 20/20. Es
 ## FINAL PIN ZE/ZP (regzez 19:22, 1 round/map, error logs none): zombie 2 ends/7 kills/stuck 0, zp5 2/4/stuck 1 (as r64); ze_dustwood zombies won, T suicide 0,
 infected 14 (r64 r13c: humans escaped, suicide 14); ze_glacial zombies won, suicide 0, infected 15 (r64: escaped, suicide 16). No ZE plugin changed r64..r65
 -> brain. Asked the sniper agent for same-session r13c vs ls31 (dustwood + glacial, 3+ rounds, suicides + how zombies die). Coordinator told (verdict pending).
+## ZE follow-up (coordinator): "T suicide 14-16" is probably the map's end-of-escape kill (suicides follow escapes) -> confirm from logs. MAIN SUSPECT:
+ls31's nav-load hardening (IDs > 1,000,000 rejected, unresolved links/approaches/encounters pruned, link to 0/missing = corrupt) dropping valid ZE nav data
+(hand-made links/elevators/ladders) -> sniper agent compares loaded navs r13c vs ls31 on dustwood + glacial (loaded/corrupt, areas, connections, ladders,
+encounters, hiding spots, pruned count) + load-only on the other ZE pack navs + same-session escape A/B (3+ rounds). If valid data is dropped: loader
+fix + clean rebuild + crafted navs + ZE gates = RELEASE BLOCKER (brain release ls32).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
