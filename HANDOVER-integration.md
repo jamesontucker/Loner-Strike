@@ -570,6 +570,9 @@ workaround: give the Linux app the records + files, let the 2.0 update move them
 ## OWNER DECISION: build a real "adopt an existing VPS server" flow for 2.0 (VPS agent a8e4d0322eda36210), live move later with it; the VPS agent removes its key from
 the box now. linuxfix2 stops its .deb rebuild. NEW BENCH ORDER: Windows now (winfix on the r65b installer, else r65 + rerun r65b's changes) -> Ubuntu (Esc
 fix on r65b .deb, adopt-flow proof, live move) -> jurassic. Adopt flow lands after r65b with its own gates; the owner's Windows review install doesn't wait for it.
+## VPS agent released testbench_ubuntu (nothing running; files only ~/vpsmove + an unused ~/.ssh/loner-strike key); Hetzner: bench key removed, cs authorized_keys
+cmp-identical to the pre-add copy, key login now "Permission denied"; backup /home/cs/backup-pre-2.0-20261221 kept. Builds the adopt flow on vpslinux-120.
+Waiting for linuxfix2 to confirm its .deb build stopped before the Windows switch.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
