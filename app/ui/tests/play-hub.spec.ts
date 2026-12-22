@@ -13,6 +13,19 @@ const side = (page: Page) => page.locator("aside");
 const hub = (page: Page, name: string) => side(page).locator(".hub-head", { hasText: name });
 const rows = (page: Page) => side(page).locator(".hub-pages").first();
 const current = (page: Page) => side(page).locator(".hub-page[aria-current=page] .hub-page-name");
+/** Waits until the page has had no ask on its way for a while. (waitForLoadState("networkidle") is done
+ * once a load has been quiet one time, so after clicks it doesn't wait: Bot people asks its checks
+ * 300 ms after its list is in, and a reload cutting that ask off is a page error in WebKit,
+ * "... people/check due to access control checks"; t6, 3 of 20.) */
+function asks(page: Page) {
+  let on = 0;
+  let last = Date.now();
+  const done = () => ((on = Math.max(0, on - 1)), (last = Date.now()));
+  page.on("request", () => ((on += 1), (last = Date.now())));
+  page.on("requestfinished", done);
+  page.on("requestfailed", done);
+  return { quiet: () => expect.poll(() => on === 0 && Date.now() - last > 800, { timeout: 15_000, intervals: [100] }).toBe(true) };
+}
 
 test("the Play hub's groups and rows, and Library › Yours without the bot pages", async ({ page }) => {
   const { errors } = await app(page, "play", { idle: true });
@@ -55,6 +68,7 @@ test("every way in still lands: links by page key, Jump to", async ({ page }) =>
 // (someone coming from before the move: Library remembered Bot people, or Bot chat, as its page)
 for (const [key, name] of [["tools:people", "Bot people"], ["tools:botchat", "Bot chat"]] as const) {
   test(`a Library that remembered ${name} opens it in its new place, once`, async ({ page }) => {
+    const net = asks(page);
     const { errors } = await app(page, "play", { idle: true, saved: { "ls.hubLast": JSON.stringify({ library: key, play: "play" }) } });
     await expect(current(page)).toHaveText("Quick play");
     // (the folded Library says where a click goes)
@@ -73,7 +87,7 @@ for (const [key, name] of [["tools:people", "Bot people"], ["tools:botchat", "Bo
     // and after a restart too (once the page's own files are in: a reload that cuts off a page file
     // still on its way makes WebKit report "Importing a module script failed." for the page it left;
     // the app itself loads its pages from inside it, and lazyPage reloads once if one is ever missing)
-    await page.waitForLoadState("networkidle");
+    await net.quiet();
     await page.reload();
     await hub(page, "Library").click();
     await expect(current(page)).toHaveText("Maps");
@@ -85,10 +99,11 @@ for (const [key, name] of [["tools:people", "Bot people"], ["tools:botchat", "Bo
 // keeps Play open from the start (it marked Overview until the Tools page was up, then jumped to Play
 // under a click already on its way: a Library click there landed on nothing, play-hub/nav-hubs in WebKit)
 test("after a reload, the sidebar is on Bot chat before Create's code is in, and a click then lands", async ({ page }) => {
+  const net = asks(page);
   const { errors } = await app(page, "play", { idle: true });
   await openPage(page, "tools:botchat");
   await expect(current(page)).toHaveText("Bot chat");
-  await page.waitForLoadState("networkidle");
+  await net.quiet();
   // (Create's page held back after the reload until the checks are done: what the sidebar says
   // then is what it says while the page's code is on its way)
   let held = 0;
