@@ -4,6 +4,8 @@ against the ids docs.html and the reference pages really have.
 
   python3 scripts/site-docs-links.py            # a table of app links, then problems; exit 1 on any
   python3 scripts/site-docs-links.py --md FILE  # also write the table as Markdown
+  python3 scripts/site-docs-links.py --app DIR  # the app's links from another checkout (a branch's
+                                                # worktree), against this one's site/
 
 The docs page shows the topic that holds any element id (its script walks up to .topic), so a
 link stays good as long as the id exists somewhere in docs.html, even after the topic moved.
@@ -16,6 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
+# where the app's code is read from (--app DIR: another worktree; the site stays this one's)
+APP = Path(sys.argv[sys.argv.index("--app") + 1]).expanduser().resolve() if "--app" in sys.argv else ROOT
 
 
 def ids_in(path: Path) -> set:
@@ -23,7 +27,9 @@ def ids_in(path: Path) -> set:
 
 
 def git_grep(pattern: str, paths: list) -> list:
-    out = subprocess.run(["git", "grep", "-n", "-I", "-E", pattern, "--", *paths], cwd=ROOT,
+    # (git grep -E has no \b on every platform - macOS's matched nothing, so every docs="..." was
+    # missed; the lines are filtered with Python's re afterwards, which has it)
+    out = subprocess.run(["git", "grep", "-n", "-I", "-E", pattern.replace(r"\b", ""), "--", *paths], cwd=APP,
                          capture_output=True, text=True).stdout
     return [l for l in out.splitlines() if l]
 
@@ -31,7 +37,7 @@ def git_grep(pattern: str, paths: list) -> list:
 APP_PATHS = ["app/ui/src", "app/src-tauri/src", "plugins", "catalog", "mods",
              ":!*.spec.ts", ":!app/ui/tests", ":!app/ui/e2e"]
 # (other languages' locale files carry the same links as English; checked once, from en)
-APP_PATHS += [f":!app/ui/src/locales/{d.name}" for d in (ROOT / "app/ui/src/locales").iterdir()
+APP_PATHS += [f":!app/ui/src/locales/{d.name}" for d in (APP / "app/ui/src/locales").iterdir()
               if d.is_dir() and d.name != "en"]
 
 
@@ -51,14 +57,24 @@ def app_links():
             lineno, _, text = text.partition(":")
             for m in re.finditer(pat, text):
                 found.append((kind, m.group(1), f"{where}:{lineno}"))
+    # a docs id picked by an expression: docs={tab === "bots" ? "bot-settings" : "talking-to-bots"},
+    # <DocsLink to={x ? "a" : "b"}>, Tools.tsx's const docs = ... ? "publishing" : TOOL_DOCS[...]
+    for pat in [r'\bdocs=\{[^}]*"', r'<DocsLink to=\{[^}]*"', r'const docs = [^;]*"']:
+        for line in git_grep(pat, APP_PATHS):
+            where, _, text = line.partition(":")
+            lineno, _, text = text.partition(":")
+            for m in re.finditer(pat.rstrip('"') + r'[^}]*\}?', text):
+                # (an id is a result, after ? or :, not a value it's compared with)
+                for q in re.finditer(r'[?:]\s*"([a-z0-9-]+)"', m.group(0)):
+                    found.append(("docs", q.group(1), f"{where}:{lineno}"))
     # TOOL_DOCS (tool id -> docs id), Settings' TROUBLE rows and the reference pages map
-    src = (ROOT / "app/ui/src/views/DocsLink.tsx").read_text()
+    src = (APP / "app/ui/src/views/DocsLink.tsx").read_text()
     block = src.split("export const TOOL_DOCS", 1)[1].split("};", 1)[0]
     for m in re.finditer(r'^\s+(\w+): "([a-z0-9-]+)",', block, re.M):
         found.append(("docs", m.group(2), f"app/ui/src/views/DocsLink.tsx TOOL_DOCS.{m.group(1)}"))
     for m in re.finditer(r'page: "([a-z0-9.-]+)"', src):
         found.append(("ref", "reference/" + m.group(1), "app/ui/src/views/DocsLink.tsx TOOL_REFERENCE"))
-    trouble = (ROOT / "app/ui/src/views/AppSettings.tsx").read_text()
+    trouble = (APP / "app/ui/src/views/AppSettings.tsx").read_text()
     t = trouble.split("const TROUBLE", 1)[1].split("];", 1)[0]
     for m in re.finditer(r'"([a-z0-9-]+)"\],', t):
         found.append(("docs", m.group(1), "app/ui/src/views/AppSettings.tsx TROUBLE"))
