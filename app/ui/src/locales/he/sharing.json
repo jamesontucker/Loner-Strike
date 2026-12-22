@@ -34,6 +34,7 @@
     "acceptedAnInvite": "קבלת הזמנה",
     "madeAnInviteForA": "יצירת הזמנה למודרטור",
     "typedInTheConsole": "הקלדה בקונסולה: {{command}}",
+    "changedTheChatCommands": "שינוי פקודות הצ'אט",
     "changedTheModesInThe": "שינוי המצבים בהצבעה על מצב",
     "changedA5v5Match": "שינוי במאץ' 5v5",
     "sent": "שליחת {{cmd}}",
@@ -50,7 +51,8 @@
     "mutedAPlayer": "השתקת שחקן",
     "setFor": "הגדרת {{cvar}} ל־{{value}} עבור {{mode}}",
     "setTo": "הגדרת {{cvar}} ל־{{value}}",
-    "changedAModeSetting": "שינוי הגדרת מצב"
+    "changedAModeSetting": "שינוי הגדרת מצב",
+    "madeAChange": "ביצוע שינוי"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

@@ -120,6 +120,8 @@
   "moved": "הועבר",
   "nameOn": "פועל: {{name}}",
   "nameOff": "כבוי: {{name}}",
+  "turningOn": "הפעלת {{name}}…",
+  "turningOff": "כיבוי {{name}}…",
   "byAuthor": "מאת {{author}}",
   "nextMapNote": "שינויי סאונד מתחילים במפה הבאה.",
   "turning": {
