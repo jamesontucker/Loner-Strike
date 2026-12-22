@@ -295,8 +295,15 @@ async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, l
     let start = Instant::now();
     let result = g.data.join(night::RESULT_FILE);
     let mut halves = 0;
+    // (the night's plan files as the game has them while it's on: they go when the result comes in, mod.rs)
+    let mut night_files: [String; 2] = Default::default();
     while start.elapsed() < Duration::from_secs(45 * 60) && server_alive() && !result.exists() {
         tokio::time::sleep(Duration::from_secs(5)).await;
+        for (i, file) in [super::playbook::FILE_A, super::playbook::FILE_B].iter().enumerate() {
+            if night_files[i].is_empty() {
+                night_files[i] = std::fs::read_to_string(g.dir.join(format!("maps/{map}.{file}.lsp"))).unwrap_or_default();
+            }
+        }
         if let Some(rg) = &rg {
             let live = std::fs::read_to_string(g.data.join(night::LIVE_FILE)).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).unwrap_or(Value::Null);
             driver.tick(rg, &map, &live).await;
@@ -380,10 +387,10 @@ async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, l
     // the call box's list (api_trail, the overlay's and the Match night page's): tonight's plays for each side, the
     // very plans of the night's files in the game - a new clan's too (winfix r65: empty, its players had run none)
     let list = super::trail_tonight(Some(&*g), &c, n);
-    for (file, side) in [(super::playbook::FILE_A, "t"), (super::playbook::FILE_B, "ct")] {
-        let text = std::fs::read_to_string(g.dir.join(format!("maps/{}.{file}.lsp", n.map))).unwrap_or_default();
+    for (text, side) in [(&night_files[0], "t"), (&night_files[1], "ct")] {
+        assert!(!text.is_empty(), "{label}: the night's {side} plan file was in the game while it was on");
         let mut want: Vec<String> = vec![];
-        for p in crate::tools::tactics::format::parse(&text).map(|(t, _)| t.plans).unwrap_or_default() {
+        for p in crate::tools::tactics::format::parse(text).map(|(t, _)| t.plans).unwrap_or_default() {
             if p.side == side && !want.contains(&p.name) {
                 want.push(p.name);
             }

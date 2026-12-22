@@ -850,7 +850,8 @@ mod tests {
         for (k, a) in &m.args {
             s = s.replace(&format!("{{{{{k}}}}}"), a.as_str().unwrap_or_default());
         }
-        s
+        // (the page puts in the channel's own name, LockerTab.tsx)
+        s.replace("{{chan}}", "ascension")
     }
 
     /// winfix r65: the topic said "scrim this week vs sauna rush. match sunday vs night shift"
