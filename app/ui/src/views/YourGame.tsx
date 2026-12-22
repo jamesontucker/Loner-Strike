@@ -14,6 +14,7 @@ import { SectionBar, type BarSection } from "../SectionBar";
 import type { Online } from "../types";
 import { PageBoundary, useConfirm } from "../ui";
 import { LeftOutNotice } from "./LeftOut";
+import { DocsLink } from "./DocsLink";
 
 /** The pages that open as your game's page: its own, and the four people pages in its Players section. */
 export const YOUR_GAME_PAGES = ["yourgame", "moderation", "admins", "stats", "welcome"] as const;
@@ -145,6 +146,7 @@ export function YourGame({ section, online, gameName, reports, modsOutdated, pla
             ) : (
               <button type="button" className="btn primary" onClick={link("play")}>{t("yourGamePage.startGame")}</button>
             )}
+            <DocsLink to="your-game-page" what={t("where.yourGame")} small={false} />
           </div>
         </div>
         <SectionBar label={t("yourGamePage.sections")} sections={bar} section={sec} tab={tab} onSection={onSection} onTab={(id) => go(id as YgTab)} />

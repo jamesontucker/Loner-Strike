@@ -526,7 +526,7 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
  *  and a way to get more of that kind (Get more, opened on it): a chip per kind when there's
  *  more than one. */
 const KIND_NAMES = (): Record<string, string> => ({ skins: tr("getMore:weaponSkins"), players: tr("getMore:playerModels"), sprays: tr("getMore:section.sprays.name"), sprites: tr("getMore:effects"), gui: tr("getMore:hudMenus"), sounds: tr("getMore:sounds"), textures: tr("getMore:section.textures.name") });
-export function MyContent({ kinds, title, note, empty, extra }: { kinds: string[]; title: string; note: string; empty: string; /** shown under the heading (Skins & models: Skin Studio) */ extra?: ReactNode }) {
+export function MyContent({ kinds, title, note, empty, extra, docs }: { kinds: string[]; title: string; note: string; empty: string; /** shown under the heading (Skins & models: Skin Studio) */ extra?: ReactNode; /** its docs section (SectionHead) */ docs?: string }) {
   const { t } = useT("getMore");
   const [kind, setKind] = useState<string>(kinds.length > 1 ? "all" : kinds[0]);
   const these = kind === "all" ? kinds : [kind];
@@ -537,7 +537,7 @@ export function MyContent({ kinds, title, note, empty, extra }: { kinds: string[
     <div className="stack">
       {/* the heading, its filter and note together (as Get more and Maps have them), then the list */}
       <div>
-        <SectionHead title={title} note={note}>
+        <SectionHead docs={docs} title={title} note={note}>
           <button className="btn" onClick={shop}>{tr("getMore:getName", { name })}</button>
         </SectionHead>
         {kinds.length > 1 && (
@@ -565,6 +565,7 @@ export function MySkins() {
   return (
     <MyContent
       kinds={["skins", "players", "sprays", "sprites", "gui"]}
+      docs="skins"
       title={t("skinsModels")}
       note={t("skins.note")}
       empty={t("skins.none")}
@@ -597,7 +598,7 @@ export function ServerSkins() {
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="skins" title={t("skinsModels")} note={t("skins.noteServer")}>
+        <SectionHead docs="server-skins" title={t("skinsModels")} note={t("skins.noteServer")}>
           <span className="row">
             <button className="btn" onClick={() => setShop("skins")}>{t("getWeaponSkins")}</button>
             <button className="btn" onClick={() => setShop("players")}>{t("getPlayerModels")}</button>

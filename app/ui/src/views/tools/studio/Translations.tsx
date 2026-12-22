@@ -10,6 +10,7 @@ import { useStudio } from "./store";
 import { GAME_LANGS, cleanTranslation, langName, textsIn, utf8Bytes, type Translations } from "./translatable";
 import { nodeTitle } from "./pins";
 import { ExportSheet } from "../common/ExportSheet";
+import { DocsLink } from "../../DocsLink";
 const tx = (k: string, v?: Vars) => tr(`studio:translations.${k}`, v);
 
 const listOf = (g: { translations?: Translations }): Translations => g.translations ?? {};
@@ -161,7 +162,7 @@ export function TranslationsSheet({ onClose }: { onClose: () => void }) {
             </button>
           </p>
         )}
-        <p className="muted small">{tx("note")}</p>
+        <p className="muted small">{tx("note")} <DocsLink to="mode-translations" what={tx("title")} /></p>
         <div className="row">
           <button type="button" className="btn primary" onClick={onClose}>
             {tx("done")}

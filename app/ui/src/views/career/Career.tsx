@@ -41,6 +41,7 @@ import { useNav as useAppNav } from "../../store";
 import { pick, picked } from "./weekKit";
 import "./career.css";
 import { divName } from "./league/names";
+import { DocsLink } from "../DocsLink";
 
 /** the career's menu (careerux): one list in the app's sidebar, Home first (the old Week) */
 export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan", "settings"];
@@ -418,7 +419,7 @@ export default function Career() {
       {/* (friends, invites and how co-op nights run: one page; CAREER-IA P-07) */}
       {shown === "coop" && (
         <div className="wk-page coop-page">
-          <section className="wk-hdr"><div><h2>{t("menu.friendsCoop")}</h2><p className="wk-dim">{t("menu.friendsCoopSub")}</p></div></section>
+          <section className="wk-hdr"><div><h2>{t("menu.friendsCoop")}</h2><p className="wk-dim">{t("menu.friendsCoopSub")}</p></div><DocsLink to="career-coop" what={t("menu.friendsCoop")} small={false} /></section>
           <CoopHost view={view} setView={setOpenView} openTab={setTab} />
         </div>
       )}

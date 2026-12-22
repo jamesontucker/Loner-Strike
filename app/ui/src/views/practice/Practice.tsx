@@ -64,7 +64,7 @@ export default function Practice() {
   if (appQ.data && !appQ.data.game) {
     return (
       <div className="prac">
-        <SectionHead title={t("title")} note={t("lead")} />
+        <SectionHead docs="practice" title={t("title")} note={t("lead")} />
         <NoGameHelp />
       </div>
     );
@@ -75,7 +75,7 @@ export default function Practice() {
   const count = (m: Mode) => d.drills.filter((x) => MODE_KINDS[m].includes(x.kind)).length;
   return (
     <div className="prac">
-      <SectionHead title={t("title")} note={t("lead")} />
+      <SectionHead docs="practice" title={t("title")} note={t("lead")} />
       {d.last && (
         <p className="prac-last">
           {t("last", { kind: kindLabel(d.last.kind), map: d.last.map, when: when(d.last.started), minutes: d.last.minutes })}{" "}

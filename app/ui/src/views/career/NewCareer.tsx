@@ -20,6 +20,7 @@ import { KeepRunning, useNotify } from "../notify/NotifySettings";
 import { ON_THIS_COMPUTER } from "../../api";
 import { useAppInfo } from "../../queries";
 import { NoGameHelp } from "../NoGameHelp";
+import { DocsLink } from "../DocsLink";
 
 /** a division's level range for new clans (ladder.rs level) */
 const BASE: Record<string, [number, number]> = { open: [50, 66], main: [58, 70], premier: [64, 76], invite: [70, 82] };
@@ -576,6 +577,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
           <h1>{t("rooms.newc.title")}</h1>
           <p className="rooms-dim">{door === "quick" ? t("rooms.newc.quick.lead") : t("rooms.newc.sub")}</p>
         </div>
+        <DocsLink to="career-start" what={t("rooms.newc.title")} small={false} />
       </header>
       {noGame && <NoGameHelp title={t("rooms.noGame.title")} need={t("rooms.noGame.need")} compact />}
       {door === "quick" ? quick : (

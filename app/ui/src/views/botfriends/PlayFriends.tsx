@@ -7,6 +7,7 @@ import { useNav } from "../../store";
 import { BusyButton, Info, useToast } from "../../ui";
 import { failed, useBotFriends, useFriendsPost, when, type BotFriend, type Team } from "./api";
 import "./botfriends.css";
+import { DocsLink } from "../DocsLink";
 
 const TEAMS: Team[] = ["with", "against", "random"];
 
@@ -148,6 +149,7 @@ export function LastGamePanel() {
       <div className="section-title">
         <h2>{t("last.title")}</h2>
         <span className="muted small-note">{t("last.note", { map: g.map, when: when(g.when) })}</span>
+        <DocsLink to="bot-friends" what={t("last.title")} />
       </div>
       <ul className="bf-last-list">
         {bots.map((p) => {

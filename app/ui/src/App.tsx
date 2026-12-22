@@ -695,11 +695,11 @@ function Shell() {
               {section === "bots" && (online || !lost) && <Bots data={online} refresh={refresh} />}
               {section === "match" && !online && !lost && <SavedSettingsPage cat={2} />}
               {section === "match" && online && (
-                <SettingsPage docs="pages" title={t("section.match")} note={RULES_NOTE(online)} data={online} cat={2} refresh={refresh} pickMode>
+                <SettingsPage docs="live-pages" title={t("section.match")} note={RULES_NOTE(online)} data={online} cat={2} refresh={refresh} pickMode>
                   <MatchButtons refresh={refresh} data={online} />
                 </SettingsPage>
               )}
-              {section === "fun" && (online ? <SettingsPage docs="pages" title={t("funTitle")} note={FUN_NOTE(online)} data={online} cat={3} refresh={refresh} pickMode /> : !lost && <SavedSettingsPage cat={3} />)}
+              {section === "fun" && (online ? <SettingsPage docs="live-pages" title={t("funTitle")} note={FUN_NOTE(online)} data={online} cat={3} refresh={refresh} pickMode /> : !lost && <SavedSettingsPage cat={3} />)}
               {section === "players" && online && <Players data={online} refresh={refresh} />}
               {section === "addons" && (online || !lost) && <Addons data={online} refresh={refresh} />}
               {section === "friends" && <Friends data={online} refresh={refresh} />}

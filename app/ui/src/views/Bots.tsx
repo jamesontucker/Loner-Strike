@@ -155,7 +155,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
   }, [asked]);
   return (
     <div>
-      <SectionHead docs={tab === "bots" || tab === "micspam" ? "bot-settings" : "talking-to-bots"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
+      <SectionHead docs={tab === "bots" ? "bot-settings" : tab === "micspam" ? "mic-spammers" : tab === "memory" ? "bot-memory" : "talking-to-bots"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
       <SideNav
         className="bots-nav"
         viewClassName="bots-view"
