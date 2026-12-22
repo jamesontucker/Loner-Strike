@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "რისი თქმა შეგიძლია ბოტებისთვის",
-    "note": "ამათი მსგავსი ნებისმიერი ფორმულირება მუშაობს გუნდის ჩატში, თუ „ბოტები შენს ჩატს პასუხობენ“ ჩართულია. დაიწყე ბოტის სახელით, რომ მხოლოდ მას სთხოვო. თითოეული ბოტი ხასიათით წყვეტს: ლარკერმა შეიძლება ქოლი უგულებელყოს, მდიდარმა შეიძლება AWP გიყიდოს, და უმეტესად ვინმე გიპასუხებს.",
+    "note": "ამათი მსგავსი ნებისმიერი ფორმულირება მუშაობს გუნდის ჩატში, თუ „ბოტები შენს ჩატს პასუხობენ“ ჩართულია. დაიწყე ბოტის სახელით, რომ მხოლოდ მას სთხოვო. როცა რამდენიმე ადამიანია, სახელით მოხსენიებული ბოტი იმას უსმენს, ვინც ბოლოს სთხოვა, დანარჩენები კი თანაბრად ნაწილდებიან. თითოეული ბოტი ხასიათით წყვეტს: ლარკერმა შეიძლება ქოლი უგულებელყოს, მდიდარმა შეიძლება AWP გიყიდოს, და უმეტესად ვინმე გიპასუხებს. ბრძანებები ინგლისურად იწერება.",
     "group": {
       "moving": "მოძრაობა",
+      "time": "რამდენ ხანს",
+      "teamwork": "გუნდური თამაში",
       "buying": "ყიდვა",
       "grenades": "ყუმბარები",
       "callouts": "ქოლაუთები",
       "bomb": "ბომბი",
       "questions": "კითხვები",
+      "games": "თამაშები",
       "fun": "უბრალოდ გასართობად"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "არ მუშაობს: {{reason}}",
     "silentMac": "მიკროფონიდან ხმა არ მოდის. დაუშვი Loner-Strike „System Settings > Privacy & Security > Microphone“-ში, შემდეგ ეს გამორთე და ისევ ჩართე.",
     "silentWindows": "მიკროფონიდან ხმა არ მოდის. შეამოწმე, რომ დადუმებული არ არის და Windows აპებს მისი გამოყენების უფლებას აძლევს („Settings > Privacy > Microphone“).",
+    "noMic": "ამ კომპიუტერზე მიკროფონი ვერ მოიძებნა. შეაერთე მიკროფონი (ან ყურსასმენი), მერე ეს გამორთე და ისევ ჩართე. მანამდე ბოტებს ბრძანებები ჩატში მისწერე.",
     "unsupported": "ხმოვანი ბრძანებები მიკროფონიდან Windows-ისა და Mac-ის აპებში მუშაობს.",
     "noProgram": "Loner-Strike-ის ამ ასლს ხმის პროგრამა არ აქვს. აპის ხელახლა დაყენებამ უნდა გაასწოროს.",
     "key": "„დააჭირე და ილაპარაკე“ კლავიში",
@@ -289,7 +296,8 @@
     "askFirst": "ჩავრთოთ ბოტების ხმოვანი ბრძანებები? სანამ „თამაშის“ გვერდიდან თამაშს ჰოსტავ, Loner-Strike შენს მიკროფონს უსმენს და ნათქვამს ამ კომპიუტერზე ტექსტად აქცევს. ხმა არ ინახება და არსად იგზავნება, და მხოლოდ შენი ხმა ესმით.",
     "askFirstPtt": "„დააჭირე და ილაპარაკე“ შენს userconfig.cfg-ში კლავიშის ბაინდს ამატებს.",
     "askInstall": "ჯერ მეტყველების მოდელები სჭირდება ({{size}}), რომლებიც ერთხელ ყენდება ამ კომპიუტერისთვის და საერთოა შენი სერვერების ხმასთან.",
-    "turnOn": "ჩართვა"
+    "turnOn": "ჩართვა",
+    "languageAndModel": "ენა და მეტყველების მოდელი"
   },
   "voiceChoice": {
     "language": "ენა, რომელზეც ლაპარაკობ",
@@ -302,9 +310,11 @@
     "baseInfo": "სწრაფია: მოკლე ფრაზას უმეტეს კომპიუტერზე წამზე გაცილებით ნაკლებში იგებს, და ჩამოსატვირთადაც პატარაა. სწორი არჩევანი მოთამაშეების უმეტესობისთვის.",
     "smallInfo": "უფრო ზუსტია, განსაკუთრებით თამაშის ხმაურის ფონზე და ენებში, რომლებშიც Base ხშირად ცდება, მაგრამ დაახლოებით სამჯერ ნელია და დიდი ჩამოსატვირთი აქვს. ძლიერი კომპიუტერებისთვის.",
     "smallSlow": "ამ კომპიუტერზე Small-ს ყოველი ფრაზის გაგებას რამდენიმე წამი შეიძლება დასჭირდეს. Base უფრო სწრაფია.",
-    "recommended": "რეკომენდებულია ამ PC-სთვის",
+    "recommended": "რეკომენდებულია ამ კომპიუტერისთვის",
     "downloaded": "ჩამოტვირთულია",
-    "notDownloaded": "არჩევისას ჩამოიტვირთება"
+    "notDownloaded": "არჩევისას ჩამოიტვირთება",
+    "baseShort": "სწრაფია, მოთამაშეების უმეტესობისთვის შესაფერისი",
+    "smallShort": "უფრო ზუსტია, დაახლოებით სამჯერ ნელი"
   },
   "files": {
     "parts_one": "{{count}} ნაწილი",
@@ -402,6 +412,7 @@
     "stopRecPlain": "ჩაწერის გაჩერება",
     "record": "დემოს ჩაწერა",
     "more2": "მეტი",
+    "controls": "თამაშის მართვა",
     "chooseMap": "აირჩიე რუკა",
     "changeMapBtn": "რუკის შეცვლა",
     "cancel": "გაუქმება",
@@ -429,6 +440,8 @@
       "8": "ვიდეოთამაშების მუსიკა, ეთერშია 2003 წლიდან",
       "9": "2000-იანების ჰიტები",
       "10": "ნიუ მეტალი, Korn-იდან Linkin Park-მდე",
+      "11": "2000-იანების რეპი და R&B, პარიზის ჰიპ-ჰოპ რადიოსადგურისგან Generations",
+      "12": "90-იანებისა და 2000-იანების ნოსტალგიური R&B",
       "13": "ემბიენტი და დაუნტემპო",
       "14": "ემბიენტ ტექსტურები ბითის გარეშე",
       "15": "ინსტრუმენტული ჰიპ-ჰოპი და ფიუჩერ სოული",

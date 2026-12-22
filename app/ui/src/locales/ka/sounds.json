@@ -116,6 +116,8 @@
   "moved": "გადატანილია",
   "nameOn": "{{name}}: ჩართული",
   "nameOff": "{{name}}: გამორთული",
+  "turningOn": "ირთვება: {{name}}…",
+  "turningOff": "ითიშება: {{name}}…",
   "byAuthor": "ავტორი: {{author}}",
   "nextMapNote": "ხმის ცვლილებები შემდეგ რუკაზე იწყება.",
   "turning": {
