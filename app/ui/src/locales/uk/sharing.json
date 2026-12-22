@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Прийнято запрошення",
     "madeAnInviteForA": "Створено запрошення для модератора",
     "typedInTheConsole": "Введено в консолі: {{command}}",
+    "changedTheChatCommands": "Змінено команди чату",
     "changedTheModesInThe": "Змінено режими в голосуванні за режим",
     "changedA5v5Match": "Змінено матч 5v5",
     "sent": "Надіслано {{cmd}}",
@@ -52,7 +53,8 @@
     "mutedAPlayer": "Гравцю дано мут",
     "setFor": "{{cvar}} = {{value}} для {{mode}}",
     "setTo": "{{cvar}} = {{value}}",
-    "changedAModeSetting": "Змінено налаштування режиму"
+    "changedAModeSetting": "Змінено налаштування режиму",
+    "madeAChange": "Внесено зміну"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -191,12 +193,12 @@
     "messages": "Повідомлення в чаті"
   },
   "shareListFor": {
-    "useTheSharedByThis": "Використовувати спільний список «{{label}}» з {{servers}}? Список цього сервера буде замінено їхнім.",
+    "useTheSharedByThis": "Використовувати список «{{label}}», яким ділиться {{servers}}? Список цього сервера буде замінено їхнім.",
     "useTheSharedList": "Використовувати спільний список",
     "sAreReplacedWithThis": "Список «{{label}}» на {{server}} буде замінено списком цього сервера. Продовжити?",
     "shareThe": "Ділитися списком «{{label}}»",
     "shareAcrossServers": "Спільний для кількох серверів",
-    "changesToTheHereAre": "Зміни в списку «{{label}}» тут копіюються на позначені сервери, а їхні — сюди. Моди, плагіни й інші налаштування залишаються окремими.",
+    "changesToTheHereAre": "Зміни в списку «{{label}}» тут копіюються на позначені сервери, а їхні — сюди. Моди, плагіни й інші налаштування лишаються окремими.",
     "tickTheServersToShare": "Познач сервери, з якими ділитися.",
     "sharedBy": "Спільний для: {{servers}}."
   },
@@ -214,7 +216,7 @@
     "nowShares": "{{name}} тепер ділиться списком «{{label}}»",
     "sharingWith": "Надання спільного списку «{{label}}» для {{name}}…",
     "keepsOwn": "{{name}} тепер має власний список «{{label}}»",
-    "stopping": "Припинення спільного списку «{{list}}»…",
+    "stopping": "Припинення спільного доступу до списку «{{list}}»…",
     "stoppingWith": "Припинення спільного списку «{{label}}» з {{name}}…",
     "stopped": "Список «{{list}}» більше не спільний",
     "nowSharingWith": "Список «{{list}}» тепер спільний з {{servers}}",

@@ -78,5 +78,37 @@
   },
   "busy": {
     "copyingMap": "Копіювання {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} мапа з цієї ротації відсутня на цьому сервері.",
+    "notOnServer_few": "{{count}} мапи з цієї ротації відсутні на цьому сервері.",
+    "notOnServer_many": "{{count}} мап із цієї ротації відсутні на цьому сервері.",
+    "notOnServer_other": "{{count}} мапи з цієї ротації відсутні на цьому сервері.",
+    "yourGameHas": "У твоїй грі є {{maps}}.",
+    "copyThem": "Скопіювати їх",
+    "notInYourGame_one": "Немає й у твоїй грі:",
+    "notInYourGame_few": "Немає й у твоїй грі:",
+    "notInYourGame_many": "Немає й у твоїй грі:",
+    "notInYourGame_other": "Немає й у твоїй грі:",
+    "gameBananaPage": "Сторінка на GameBanana",
+    "getMaps": "Отримати мапи",
+    "getMapsNote": "знайде їх для цього сервера.",
+    "added": "Додано з твоєї гри для цієї ротації:",
+    "remove": "Вилучити",
+    "removing": "Вилучення…",
+    "removed": "Вилучено {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Зараз режим {{mode}}, і {{count}} з його мап немає на цьому сервері.",
+    "notOnServer_few": "Зараз режим {{mode}}, і {{count}} з його мап немає на цьому сервері.",
+    "notOnServer_many": "Зараз режим {{mode}}, і {{count}} з його мап немає на цьому сервері.",
+    "notOnServer_other": "Зараз режим {{mode}}, і {{count}} з його мап немає на цьому сервері.",
+    "notOnServerBefore_one": "{{count}} з мап режиму {{mode}} немає на цьому сервері.",
+    "notOnServerBefore_few": "{{count}} з мап режиму {{mode}} немає на цьому сервері.",
+    "notOnServerBefore_many": "{{count}} з мап режиму {{mode}} немає на цьому сервері.",
+    "notOnServerBefore_other": "{{count}} з мап режиму {{mode}} немає на цьому сервері.",
+    "copiedWhenSwitching": "Їх буде скопійовано на сервер під час перемикання.",
+    "copyAfter": "Скопіюй їх зі сторінки «Режими», щойно режим перемкнеться.",
+    "rotation": "Ротація режиму — на вкладці «Ротація та інше» ›"
   }
 }
