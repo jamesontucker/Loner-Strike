@@ -124,6 +124,8 @@
   "moved": "Перамешчана",
   "nameOn": "{{name}}: укл.",
   "nameOff": "{{name}}: выкл.",
+  "turningOn": "Уключэнне: {{name}}…",
+  "turningOff": "Выключэнне: {{name}}…",
   "byAuthor": "аўтар — {{author}}",
   "nextMapNote": "Змены гукаў пачынаюць дзейнічаць з наступнай мапы.",
   "turning": {

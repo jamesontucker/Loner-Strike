@@ -78,5 +78,37 @@
   },
   "busy": {
     "copyingMap": "Капіяванне мапы {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} мапы з гэтай ратацыі няма на гэтым серверы.",
+    "notOnServer_few": "{{count}} мап з гэтай ратацыі няма на гэтым серверы.",
+    "notOnServer_many": "{{count}} мап з гэтай ратацыі няма на гэтым серверы.",
+    "notOnServer_other": "{{count}} мапы з гэтай ратацыі няма на гэтым серверы.",
+    "yourGameHas": "У тваёй гульні ёсць: {{maps}}.",
+    "copyThem": "Скапіяваць іх",
+    "notInYourGame_one": "У тваёй гульні таксама няма:",
+    "notInYourGame_few": "У тваёй гульні таксама няма:",
+    "notInYourGame_many": "У тваёй гульні таксама няма:",
+    "notInYourGame_other": "У тваёй гульні таксама няма:",
+    "gameBananaPage": "Старонка на GameBanana",
+    "getMaps": "Дадаць мапы",
+    "getMapsNote": "знойдзе іх для гэтага сервера.",
+    "added": "Дададзена з тваёй гульні для гэтай ратацыі:",
+    "remove": "Прыбраць",
+    "removing": "Выдаленне…",
+    "removed": "Прыбрана: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Ідзе рэжым {{mode}}, і {{count}} яго мапы няма на гэтым серверы.",
+    "notOnServer_few": "Ідзе рэжым {{mode}}, і {{count}} яго мап няма на гэтым серверы.",
+    "notOnServer_many": "Ідзе рэжым {{mode}}, і {{count}} яго мап няма на гэтым серверы.",
+    "notOnServer_other": "Ідзе рэжым {{mode}}, і {{count}} яго мапы няма на гэтым серверы.",
+    "notOnServerBefore_one": "{{count}} мапы рэжыму {{mode}} няма на гэтым серверы.",
+    "notOnServerBefore_few": "{{count}} мап рэжыму {{mode}} няма на гэтым серверы.",
+    "notOnServerBefore_many": "{{count}} мап рэжыму {{mode}} няма на гэтым серверы.",
+    "notOnServerBefore_other": "{{count}} мапы рэжыму {{mode}} няма на гэтым серверы.",
+    "copiedWhenSwitching": "Яны скапіююцца на сервер падчас пераключэння.",
+    "copyAfter": "Скапіюй іх на старонцы «Рэжымы», калі рэжым пераключыцца.",
+    "rotation": "Яго ратацыя — у раздзеле «Ратацыя і іншае» ›"
   }
 }
