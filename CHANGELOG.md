@@ -73,7 +73,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Spoken answers in about 2 seconds (was about 10)
 - AI Conversation: bots write their own replies, on your computer (Light or Full)
 - A busier pub: several bots answer, and they banter with each other
-- Bot voices: voices of every age, kids to grandpas, in 10 languages
+- Bot voices: 545 voices of every age, kids to grandpas, in 10 languages
 - Callers say their calls out loud, and the core callouts are voiced in every voice
 - Live lines: with a graphics card, a bot can say anything in its own voice
 - Pick a voice for named bots, bot friends and Career players
@@ -248,7 +248,7 @@ The full list:
 - Bots never ask for pictures, where you live, contact details, or to meet.
 
 ### Bot voices
-- Bots say some of their chat on the voice chat, each in a voice of its own: hundreds of invented voices of every age, kids, teens, adults and the odd grandpa or grandma gamer, with native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. The pack comes by itself the first time you host.
+- Bots say some of their chat on the voice chat, each in a voice of its own: 545 invented voices of every age (99 of them kids and very old people), kids, teens, adults and the odd grandpa or grandma gamer, with native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. The pack comes by itself the first time you host.
 - Every voice is invented from a written description, never copied from a real person. Each bot keeps its voice, picked by its name, man or woman, the age it says in chat, and where it's from.
 - Live lines: with a graphics card, the rest of a bot's lines are made on your computer while you play, in its own voice (Qwen3-TTS 1.7B, a 2.3 GB download). The app tests the speed first and keeps them off where they'd be too slow.
 - Talk vs type: how much bots say instead of typing (60% is like a 1.6 pub), and Men and women.
