@@ -498,6 +498,10 @@ simulated 0 of 20000 runs fail; amxxpc clean on the PC with the head's includes.
 Shift first 0/16). Cause: tauri set_focus focuses the window, not the web view (GTK). Fix in progress: focus_now_linux also grab_focus() on the web view
 after present() and after _NET_ACTIVE_WINDOW. .deb build ~50 min, then 20+ cycles X11 + Wayland; hash after. Lands per the cut rule (targeted gates).
 Bench stays with it.
+## tactics5 FINAL: mirage CT site holds FAIL confirmation (M4 8+8 lanes: plain 55.2 vs book 64.5% T, 9.4 worse SE 3.1; pooled C3+M4 6.8 worse SE 2.5) ->
+dd890285b dropped, branch back at a6e86d0db (= merged 09f28f4e8). Final on f5b: train T PROVEN (+6.9 SE 5.0), contra CT PROVEN (pooled +7.1 SE 3.0), mirage CT
+fallback (7 variants over r13c/brain-r/f5b, none held). Docs agent told. S:\ls-agents\tactics5 (~35 GB, 16 lanes) kept -> add to the post-pin cleanup
+(coordinator decides).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
