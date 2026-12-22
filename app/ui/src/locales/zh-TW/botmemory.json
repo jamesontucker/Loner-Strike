@@ -1,0 +1,135 @@
+{
+  "title": "機器人記得什麼",
+  "note": "機器人會記得在「開始遊戲」裡和你一起經歷的時刻、幫你取的綽號，以及對你的感覺，偶爾還會提起。所有資料都只存在這台電腦上。",
+  "loading": "正在載入機器人的記憶…",
+  "unreachable": "無法連線到 Loner-Strike，請稍後再試。",
+  "saving": "儲存中…",
+  "clearing": "清除中…",
+  "noGame": "請先安裝你的遊戲：機器人的記憶存在遊戲裡。",
+  "switch": {
+    "title": "機器人記得你",
+    "note": "開：機器人會記得殘局、補槍、刀殺、誤殺、髒話和承諾，偶爾會提起。關：不會記住或提起任何新的事，已存的記憶會保留到你清除為止。預設為開。",
+    "turnedOn": "機器人又會記得你了。",
+    "turnedOff": "機器人不會再記住或提起任何事。"
+  },
+  "botsTitle": "記得你的機器人",
+  "botsNote_other": "有 {{count}} 個機器人記得關於你的事。不好的記憶比好的忘得快。",
+  "find": "尋找機器人",
+  "noMatch": "沒有叫「{{q}}」的機器人記得你。",
+  "empty": "還沒有機器人記得關於你的任何事。",
+  "emptyHow": "在「開始遊戲」裡多玩幾場吧：機器人會記得一起打贏的殘局、補槍、刀殺、誤殺、髒話、你答應丟給它的槍，還有一起玩的日子。",
+  "nick": "叫你「{{nick}}」",
+  "nickInfo": "這個機器人偶爾會這樣叫你。清除它的記憶時，綽號也會一起忘掉。",
+  "noMoments": "沒什麼值得一提的時刻，只有一起玩過的時間。",
+  "feeling": {
+    "loves": "{{bot}} 非常喜歡你",
+    "likes": "{{bot}} 喜歡你",
+    "neutral": "{{bot}} 對你沒什麼特別感覺",
+    "dislikes": "{{bot}} 不太喜歡你",
+    "hates": "{{bot}} 受不了你"
+  },
+  "numbers": {
+    "days_other": "一起玩了 {{count}} 天",
+    "noDays": "一起玩還不到一整天",
+    "killedYou_other": "殺了你 {{count}} 次",
+    "youKilled_other": "你殺了它 {{count}} 次",
+    "lastSeen": "最近一起玩：{{date}}"
+  },
+  "group": {
+    "clutch": "殘局",
+    "trade": "補槍",
+    "promise": "承諾",
+    "knife": "刀殺",
+    "tk": "誤殺隊友",
+    "rude": "髒話"
+  },
+  "moment": {
+    "clutch": "你在 {{map}} 打贏了 1v{{n}} 殘局，{{bot}} 跟你同隊",
+    "trade": "你在 {{map}} 幫 {{bot}} 補槍報仇",
+    "knife": "{{bot}} 在 {{map}} 用刀殺了你",
+    "knifed": "你在 {{map}} 用刀殺了 {{bot}}",
+    "tk": "你在 {{map}} 誤殺了 {{bot}}",
+    "rude": "你在 {{map}} 對 {{bot}} 說了難聽的話",
+    "kept": "你在 {{map}} 答應丟槍給 {{bot}}，也真的丟了",
+    "broke": "你在 {{map}} 答應丟槍給 {{bot}}，結果一直沒丟",
+    "when": "{{date}}",
+    "again": "不只一次",
+    "fadesGood_other": "{{count}} 天後淡忘",
+    "fadesBad_other": "不好的記憶：{{count}} 天後淡忘"
+  },
+  "forget": {
+    "button": "忘記",
+    "title": "這個機器人會永久忘記這一個時刻。",
+    "busy": "忘記中…",
+    "ask": "{{bot}} 會永久忘記這件事：「{{what}}」。它的其他記憶會保留。",
+    "ok": "忘掉它",
+    "done": "{{bot}} 忘掉了。"
+  },
+  "forgetMe": {
+    "button": "忘了我",
+    "busy": "忘記中…",
+    "note": "{{bot}} 會忘記關於你的一切：時刻、綽號和對你的感覺。",
+    "ask": "{{bot}} 會永久忘記關於你的一切：每個時刻、綽號、一起玩的日子，以及對你的感覺。",
+    "ok": "忘了我",
+    "done": "{{bot}} 忘了你。"
+  },
+  "clearAll": {
+    "title": "全部清除",
+    "note": "你遊戲裡的每個機器人都會永久忘記關於你的一切。你的伺服器有自己的記憶：請到各伺服器的「AI 與語音」分頁清除。",
+    "button": "全部清除",
+    "ask": "你遊戲裡的每個機器人都會永久忘記關於你的一切：時刻、綽號、一起玩的日子和感覺。",
+    "ok": "全部清除",
+    "done": "每個機器人都忘了你。"
+  },
+  "servers": {
+    "title": "機器人記得玩家",
+    "note": "這台伺服器上的機器人會依 Steam ID 記得伺服器的玩家：一起經歷的時刻、綽號和對他們的感覺，偶爾還會提起。預設為開，公開伺服器也一樣。",
+    "switchLabel": "{{name}} 上的機器人記得玩家",
+    "changedLive": "已在 {{name}} 上變更。",
+    "changedNext": "已儲存：{{name}} 下次啟動時套用。",
+    "clear": "清除",
+    "clearAsk": "{{name}} 上的機器人會永久忘記那裡每個玩家的一切。",
+    "clearOk": "清除",
+    "cleared": "{{name}} 上的機器人忘了所有人。",
+    "switchTitle": "機器人記得這台伺服器的玩家",
+    "clearTitle": "清除這台伺服器的記憶",
+    "clearNote": "這台伺服器上的機器人會永久忘記那裡每個玩家的一切。"
+  },
+  "careerNote": "Career 的記憶另外存在每個 Career 的存檔裡（「Career 設定 › 休息室記憶」）。",
+  "link": "機器人記得什麼",
+  "linkNote": "查看並清除機器人記得的關於你的事（「機器人 › 記憶」），或把它關掉。",
+  "friendsLink": "你的好友記得什麼",
+  "privacy": {
+    "title": "隱私",
+    "memory": "機器人記得什麼",
+    "memoryNote": "每個機器人對你的記憶，一條一條列出：忘掉其中一條、讓某個機器人忘了你，或全部清除。你的伺服器各自的開關也在那裡。所有資料都只存在這台電腦上。",
+    "open": "查看機器人的記憶"
+  },
+  "tab": "記憶",
+  "serversLine": "你的伺服器上的機器人也會記得玩家：在各伺服器的「AI 與語音」分頁設定。",
+  "filters": "顯示",
+  "filter": {
+    "all": "全部",
+    "likes": "喜歡你",
+    "dislikes": "不喜歡你",
+    "bad": "有不好的記憶"
+  },
+  "feelShort": {
+    "loves": "非常喜歡你",
+    "likes": "喜歡你",
+    "neutral": "普通",
+    "dislikes": "不太喜歡你",
+    "hates": "受不了你",
+    "none": "剛認識"
+  },
+  "count_other": "{{count}} 條記憶",
+  "countNone": "還沒有時刻",
+  "countBad_other": "{{count}} 條不好的",
+  "last": "最近一起玩：{{date}}",
+  "showing": "顯示 {{shown}}／{{count}}",
+  "showMore_other": "再顯示 {{count}} 個",
+  "noFilterMatch": "沒有符合篩選條件的機器人。",
+  "remembersYou_other": "記得你：{{count}} 條記憶",
+  "remembersYouNone": "記得你",
+  "remembersHide": "隱藏 {{bot}} 記得的事"
+}

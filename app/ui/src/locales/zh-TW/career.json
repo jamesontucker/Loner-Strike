@@ -1,0 +1,5794 @@
+{
+  "terms": {
+    "worldLan": "World Cyber Gathering",
+    "worldLanOld": "World Finals",
+    "parody": "World Cyber Gathering 上的戰隊和選手，都是對 2000 年代電競圈充滿愛的惡搞。"
+  },
+  "title": "Career",
+  "moreSite": {
+    "title": "你的戰隊網站",
+    "lead": "大場面的晚上過後，網站會自己更新。對手會來留言板留言，而且不一定客氣。它就是給你看著好玩的；上面沒有任何事需要你處理。",
+    "customize": "自訂網站",
+    "ieTab": "{{name}} [{{tag}}] :: {{page}}",
+    "ieForum": "{{division}} 聯賽論壇",
+    "navLabel": "網站頁面",
+    "nav": {
+      "home": "首頁",
+      "forums": "論壇",
+      "roster": "陣容",
+      "matches": "比賽",
+      "demos": "錄影",
+      "sponsors": "贊助商",
+      "join": "加入我們"
+    },
+    "guest": "歡迎，訪客。請登入或註冊。",
+    "online": "{{date}} · 線上會員 {{count}} 位",
+    "slogan": "[{{tag}}] · 成立於 {{year}} · {{division}} 級別",
+    "block": {
+      "nextMatch": "下一場比賽",
+      "shoutbox": "留言板",
+      "server": "伺服器狀態",
+      "poll": "投票",
+      "sponsors": "贊助商",
+      "online": "線上成員",
+      "music": "戰隊電台",
+      "forum": "論壇最新文章"
+    },
+    "next": {
+      "vs": "vs",
+      "when": "{{date}}，{{time}}",
+      "none": "行事曆上沒有比賽。",
+      "hltv": "HLTV 資訊",
+      "label": {
+        "derby": "德比戰",
+        "grudge": "宿怨之戰"
+      }
+    },
+    "server": {
+      "online": "線上",
+      "offline": "離線",
+      "name": "{{tag}} | 公開伺服器 #1",
+      "line": "{{map}} · {{n}}/12 · 100 tick",
+      "unpaid": "戰隊基金現在沒有付伺服器的錢。"
+    },
+    "poll": {
+      "q": "{{day}} 打哪張圖最好？",
+      "nextTime": "下次再說",
+      "whatever": "「隨便啦，{{name}} 選」",
+      "vote": "投票",
+      "voted": "感謝投票！"
+    },
+    "who": {
+      "members": "會員：",
+      "guests": "訪客：{{n}}",
+      "most": "最高線上人數：{{n}}"
+    },
+    "post": {
+      "postedBy": "發文者",
+      "on": "發表於 {{date}} · {{cat}}",
+      "onPlain": "發表於 {{date}}",
+      "catMatches": "比賽",
+      "catNews": "戰隊消息",
+      "welcomeTitle": "歡迎來到 [{{tag}}]",
+      "title": {
+        "won": "{{tag}} {{us}} : {{them}} {{vs}}。超爽的一晚！",
+        "wonQuiet": "{{tag}} {{us}} : {{them}} {{vs}}。超爽的一晚！",
+        "lost": "{{tag}} {{us}} : {{them}} {{vs}}",
+        "tied": "{{tag}} {{us}} : {{them}} {{vs}}。平手。"
+      },
+      "result": "結果",
+      "demo": "錄影",
+      "none": "這裡還什麼都沒有。每個聯賽之夜過後，網站會自己更新。"
+    },
+    "shout": {
+      "clear": "清除洗版",
+      "clearing": "清除中…",
+      "none": "還沒有人在留言板留言。"
+    },
+    "forum": {
+      "none": "還沒有文章。",
+      "all": "所有文章 »"
+    },
+    "spons": {
+      "none": "還沒有贊助商。觀眾多了自然會來。",
+      "link": "友站連結",
+      "irc": "LONERNET IRC",
+      "pays": "每週贊助 ${{pays}}，要看成績。",
+      "localPays": "在地贊助商：每週贊助 ${{pays}}。",
+      "fund": "戰隊基金",
+      "fundLine": "戰隊現在有的錢。上週："
+    },
+    "b88": {
+      "lanCafe": "網咖",
+      "headsets": "耳機專賣",
+      "hardware": "電腦賣場",
+      "pixelCorner": "PIXEL CORNER LAN CAFE",
+      "byteBarn": "BYTE BARN HARDWARE",
+      "cornerCafe": "CORNER CAFE"
+    },
+    "sponsor": {
+      "pixelCorner": "Pixel Corner LAN Cafe",
+      "byteBarn": "Byte Barn Hardware",
+      "cornerCafe": "The Corner Cafe"
+    },
+    "foot": {
+      "youAre": "你是第",
+      "since": "位訪客，自 {{year}} 年起",
+      "best": "建議以 1024x768 解析度瀏覽",
+      "powered": "Powered by",
+      "visitors": "訪客"
+    },
+    "roster": {
+      "leader": "隊長",
+      "bench": "替補"
+    },
+    "matches": {
+      "date": "日期",
+      "vs": "對手",
+      "map": "地圖",
+      "score": "比分",
+      "replay": "重播",
+      "result": "結果",
+      "scrim": "（約戰）",
+      "none": "還沒打過任何一晚。"
+    },
+    "demos": {
+      "demo": "錄影",
+      "size": "大小",
+      "watch": "觀看",
+      "note": "來自 Career 錄影：「觀看」會開啟重播。",
+      "none": "還沒有 Career 錄影。你在這台電腦上打的每一晚都會錄下來。"
+    },
+    "amp": {
+      "lofiTag": "LO-FI 網路電台",
+      "cleanTag": "HI-FI",
+      "empty": "*** 沒有 MP3 ***",
+      "noFile": "戰隊電台停播中。",
+      "muted": "電台已靜音。",
+      "gameOn": "比賽中暫停播放。",
+      "blocked": "按下播放。",
+      "cantPlay": "無法播放這個檔案。",
+      "note": "[{{tag}}] 電台正在播放",
+      "restart": "回到開頭",
+      "play": "播放",
+      "pause": "暫停",
+      "stop": "停止",
+      "volume": "音量"
+    },
+    "themes": {
+      "camo": "毒綠迷彩",
+      "chrome": "藍色金屬",
+      "inferno": "煉獄",
+      "plasma": "電漿",
+      "desert": "沙漠行動",
+      "carbon": "碳纖維"
+    },
+    "counters": {
+      "lcd": "綠色液晶",
+      "odometer": "里程表",
+      "flames": "火焰",
+      "hidden": "隱藏"
+    },
+    "custom": {
+      "title": "自訂你的網站",
+      "lead": "花幾分鐘玩一玩，不是架站工具。跟這個 Career 一起儲存；對手戰隊用的是自己生成的網站。",
+      "back": "回到網站",
+      "undo": "復原變更",
+      "save": "儲存",
+      "saving": "儲存中…",
+      "saved": "你的網站已更新。",
+      "theme": "主題",
+      "colors": "顏色",
+      "fromLogo": "取自戰隊隊徽",
+      "customColors": "自訂",
+      "fromLogoHint": "在主題之上，把隊徽的顏色用在連結和標題上。",
+      "colorsHint": "最多選三種：1 光暈、2 連結、3 背景。",
+      "art": "橫幅圖",
+      "artSub": "誰站在橫幅上擺姿勢（用你先發五人的模型算圖），或用你自己的圖片。",
+      "upload": "上傳圖片",
+      "yourImage": "你的橫幅圖片",
+      "removeImage": "移除圖片",
+      "uploading": "上傳中…",
+      "removing": "移除中…",
+      "imageTooBig": "圖片最大 2 MB（PNG、JPEG 或 GIF）。",
+      "mp3TooBig": "MP3 最大 {{mb}} MB。",
+      "readFailed": "無法讀取這個檔案。",
+      "siteTitle": "網站標題",
+      "slogan": "標語",
+      "blocks": "側邊欄區塊",
+      "up": "把 {{name}} 上移",
+      "down": "把 {{name}} 下移",
+      "welcome": "你的歡迎文",
+      "welcomePh": "歡迎來到 [{{tag}}] 的家。我們幾乎每晚都約戰，人很好，也不蹲點。大概啦。",
+      "radio": "戰隊電台",
+      "radioSub": "網站上一個 Winamp 風格的播放器，播你選的 MP3（App 不附任何歌曲）。",
+      "pick": "選擇 MP3…",
+      "noFile": "還沒有 MP3（最大 {{mb}} MB）",
+      "tryIt": "試聽",
+      "cantPlay": "這個 MP3 在這裡無法播放，換個檔案試試。",
+      "stopTry": "停止",
+      "remove": "移除",
+      "autoplay": "開啟網站時自動播放",
+      "autoplaySub": "小聲開始、短暫淡入，離開網站就停止。比賽中或遊戲執行時絕不播放。",
+      "lofi": "Lo-fi（網路電台）",
+      "lofiSub": "把你的 MP3 播得像老式網路串流：高音柔一點，帶點雜訊。你的檔案不會被改動。",
+      "mono": "單聲道",
+      "monoSub": "只有一個聲道，像 56k 的串流。只在開啟 Lo-fi 時有效。",
+      "volume": "音量",
+      "mutedNote": "網站所有音樂都已在「Career 設定」裡靜音。",
+      "avatars": "用戰隊隊徽當會員頭像",
+      "avatarsSub": "在論壇和留言裡。",
+      "counter": "瀏覽計數器",
+      "preview": "即時預覽",
+      "logoNote": "網站一律使用你在「戰隊資料 › 隊徽與標籤」裡的戰隊隊徽：橫幅、分頁圖示、88x31 按鈕、贊助商和獎盃。換了隊徽，網站也會跟著換。"
+    },
+    "rival": {
+      "title": "{{name}} 的網站",
+      "lead": "每個戰隊都有自己生成的網站，用自己的配色。對手會在他們的網站上談論你。",
+      "none": "沒有其他戰隊的網站可以顯示。",
+      "ieTab": "{{name}} :: {{motto}}",
+      "motto": {
+        "0": "我們從不睡覺",
+        "1": "先殺再說",
+        "2": "撥接時代就成立",
+        "3": "不蹲點（大部分時候）",
+        "4": "永遠的路人王",
+        "5": "不是 lan 不打"
+      },
+      "slogan": "{{motto}} · {{division}} 第 {{place}} 名",
+      "record": "本季 {{w}} 勝 {{l}} 敗",
+      "h2h": "交手記錄",
+      "vs": "vs {{name}}",
+      "score": "{{them}} {{a}} – {{b}} {{tag}}",
+      "last": "上一場：{{a}} : {{b}}（{{map}}）",
+      "heat": "宿怨程度：{{word}}",
+      "heatWord": {
+        "hot": "火爆",
+        "warm": "升溫",
+        "cold": "冷淡",
+        "friendly": "友好"
+      },
+      "noSponsor": "徵求贊助商，歡迎來信！",
+      "membersOnly": "會員限定",
+      "design": "網站設計：{{who}}（禁止盜用）",
+      "post": {
+        "next": {
+          "title": "{{day}}：下一個是 {{tag}}",
+          "body": "{{map}} 對 {{tag}}。我們這邊沒人怕 {{star}}。伺服器上見，記得帶你們的錄影。"
+        },
+        "nextLead": {
+          "title": "{{day}}：把沒做完的事做完",
+          "body": "{{tag}} 贏了兩場就以為自己能爭冠了。我們對他們是 {{a}} – {{b}}，在 {{map}} 上會再來一次。錄影帶好，{{tag}}。"
+        },
+        "beat": {
+          "title": "GG {{tag}}。才怪。",
+          "body": "{{map}} 上 {{us}} : {{them}}。{{who}} 熱身時就說中了。下一季老時間見？"
+        },
+        "lostTo": {
+          "title": "關於上一場",
+          "body": "在 {{map}} 以 {{them}} : {{us}} 輸給 {{tag}}。就這一次。下次我們派真正的陣容。"
+        },
+        "record": {
+          "title": "{{w}} – {{l}}！",
+          "body": "{{star}} 又 carry 全隊了。週五路人場，歡迎大家來。",
+          "bodySponsor": "{{star}} 又 carry 全隊了。感謝 {{sponsor}} 送的新周邊。"
+        },
+        "hello": {
+          "title": "新網站上線了",
+          "body": "歡迎來到 {{name}} 的家。論壇即將開放。應該吧。"
+        }
+      },
+      "shout": {
+        "ours": {
+          "0": "{{day}} 見 衛生紙自己帶",
+          "1": "{{day}} 我們的伺服 別找藉口",
+          "2": "網站不錯 可惜槍法很爛"
+        },
+        "oursQuiet": "網站不錯 交換連結嗎？",
+        "theirs": "{{name}} 笑死",
+        "neutral": "兩邊都加油"
+      }
+    },
+    "titles": {
+      "title": "聯賽冠軍",
+      "line": "{{year}} 年{{season}}：以 {{ws}}-{{ls}} 擊敗 {{l}}"
+    }
+  },
+  "subtitle": "經營一支 Counter-Strike 戰隊",
+  "first": {
+    "title": "Career",
+    "text": "你來經營一支戰隊。每一晚都是真正的 CS：你和四個有名有姓的機器人，在真正的地圖上對上另一支戰隊的五個人。兩晚之間，戰隊會在休息室聊天，大家會記得你說過的話和發生過的事。",
+    "clan": "你從 Ascension 開始：四個固定隊員、一個替補，還有你。",
+    "nights": "先跟 Hiisi 打一場約戰，然後在聯賽之夜對上聯賽不敗的 Rampage Gaming。",
+    "start": "開始 Career",
+    "starting": "正在開始你的 Career…",
+    "started": "Career 已開始。",
+    "premadeTitle": "Ascension",
+    "ownTitle": "你自己的戰隊",
+    "ownText": "取個名字、選個標籤，然後辦試訓。一開始只有你自己、$60，還有一個沒人記得的伺服器密碼。",
+    "name": "戰隊名稱",
+    "namePlaceholder": "Midnight Mice",
+    "tag": "標籤",
+    "style": "標籤樣式",
+    "region": "所在國家",
+    "regionLine": "你從 {{league}} 起步，也就是 {{region}} 的聯賽。那裡最強的戰隊會爭奪 {{worldLan}} 的資格。",
+    "colors": "隊徽顏色",
+    "color": {
+      "0": "背景",
+      "1": "邊框",
+      "2": "字母"
+    },
+    "ownStart": "建立戰隊",
+    "cancel": "取消",
+    "orRoster": "或帶上別人做的戰隊：用一個 .lsroster 檔案當你的起始戰隊。",
+    "roster": "用陣容檔開始",
+    "orImport": "或接續另一台電腦上的 Career：一個 .lscareer 檔案。",
+    "import": "匯入 Career 檔案",
+    "imported": "Career 已匯入。"
+  },
+  "header": {
+    "when": "{{year}} 年{{season}}，第 {{week}} 週",
+    "fund": "戰隊基金",
+    "fundInfo": "戰隊能花的錢。隊員會出錢；像隊服這種承諾是要花錢的。",
+    "switch": "Career 列表",
+    "newCareer": "再開一個 Career",
+    "delete": "刪除這個 Career",
+    "deleteAsk": "要刪除 {{name}} 和裡面儲存的所有內容嗎？這個動作無法復原。",
+    "deleteOk": "刪除",
+    "deleteTransferAsk": "這個 Career 的轉移檔只存在這裡。刪除 Career 也會一併刪除它，這個 Career 就再也不能搬到別的地方了。仍要刪除 {{name}} 嗎？",
+    "deleteTransferOk": "連同檔案一起刪除",
+    "saveTransferFirst": "先儲存轉移檔",
+    "saveTransferFailed": "轉移檔沒有儲存成功，所以什麼都沒刪除。",
+    "deleted": "Career 已刪除。",
+    "deleting": "刪除中…",
+    "exportRoster": "只儲存陣容（.lsroster）",
+    "exported": "已把你的戰隊儲存成陣容檔。",
+    "exportCareer": "匯出整個 Career（.lscareer）",
+    "exportedCareer": "已把 Career 儲存成 {{file}}（{{size}}），包含錄影、計分板截圖和戰隊網站。",
+    "exportedCareerPhone": "Career 檔案正在下載到這台裝置（{{size}}），包含錄影、計分板截圖和戰隊網站。",
+    "exportAsk": "要把這個 Career 儲存成一個檔案嗎？會一起帶走的：Career 和過去的賽季、人物照片、錄影、計分板截圖，以及戰隊網站的橫幅和音樂。會留在這裡的：在「外觀」裡選的造型工作室造型（那些人會換回基礎模型），以及合作好友的連結（請從新電腦重新邀請他們）。另一台電腦需要有自己的遊戲、地圖和 AI 下載。",
+    "exportSize_other": "總共約 {{total}}：{{count}} 個錄影（{{recordings}}）、圖片 {{pictures}}、網站 {{site}}。",
+    "exportOk": "儲存 Career",
+    "exporting": "正在製作 Career 檔案…",
+    "exportTooBig": "這個 Career 連同錄影共 {{total}}，超過單一 Career 檔案的上限（24 GB）。請先到「Career 設定 › 儲存空間」少保留一些錄影。",
+    "switchCareer": "切換 Career",
+    "close": "關閉",
+    "ord_ordinal_other": "第 {{n}} 名",
+    "ofIn_other": "（{{division}} 共 {{count}} 隊）",
+    "clansIn_other": "{{division}} 共 {{count}} 支戰隊",
+    "deleteDownloadedAsk": "你下載過這個 Career 的轉移檔，但 App 無法確定下載是否完成。如果沒完成，刪除 {{name}} 就會刪掉唯一的副本，這個 Career 就再也不能搬到別的地方了。要先檢查下載，還是仍要刪除 {{name}}？",
+    "deleteDownloadedElsewhereAsk": "這個 Career 的轉移檔下載到了手機或平板上，但 App 無法確定那次下載是否完成，而且其他地方都沒有儲存。如果沒完成，刪除 {{name}} 就會刪掉唯一的副本，這個 Career 就再也不能搬到別的地方了。仍要刪除 {{name}} 嗎？",
+    "downloadTransferFirst": "先下載轉移檔",
+    "downloadedCheckNow": "轉移檔正在下載，所以什麼都沒刪除。下載完成後請檢查一下，確認檔案完整。",
+    "nothingDeleted": "什麼都沒刪除。"
+  },
+  "tabs": {
+    "label": "Career",
+    "week": "本週",
+    "locker": "休息室",
+    "result": "結果",
+    "league": "聯賽",
+    "tryouts": "試訓",
+    "team": "戰隊",
+    "practice": "練習",
+    "scouting": "偵察",
+    "clan": "戰隊資料",
+    "overlay": "覆蓋介面",
+    "settings": "設定",
+    "backWeek": "本週",
+    "home": "首頁",
+    "browser": "網頁"
+  },
+  "night": {
+    "needFour_other": "一支戰隊要五個人：你加上四個。這一晚開打前，先到試訓再簽下 {{count}} 名選手。",
+    "needFourCoach_other": "你在場邊當教練，所以戰隊需要五名選手。這一晚開打前，先到試訓再簽下 {{count}} 名。",
+    "openTryouts": "開啟試訓",
+    "scrim": "約戰",
+    "match": "聯賽之夜",
+    "cup": "盃賽",
+    "rest": "休息夜",
+    "vs": "vs {{clan}}",
+    "rulesScrim": "{{rounds}} 回合全部打完，半場換邊。",
+    "rulesMatch": "{{rounds}} 回合制，先贏 {{win}} 回合獲勝。刀局選邊，平手打延長賽。",
+    "map": "地圖：{{map}}",
+    "next": "下一場",
+    "later": "本週稍後",
+    "done": "已打完",
+    "play": "上場",
+    "playIt": "親自上場",
+    "starting": "正在啟動遊戲…",
+    "started": "遊戲正在啟動。你會被分到自己的隊伍；準備好後在聊天輸入 /ready。",
+    "playNote": "你是五人之一。遊戲會以比賽模式啟動，兩邊都用戰隊名稱；進去後輸入 /ready。",
+    "playNoteCoach": "你是教練：「觀戰」讓你在場邊看比賽並指揮；「交給機器人」會在隱藏伺服器上打完。",
+    "waitingAnswers_other": "休息室裡有 {{count}} 個人在等你先回答。",
+    "toLocker": "開啟休息室",
+    "playing": "正在進行",
+    "liveScore": "第 {{round}}／{{max}} 回合：{{us}} - {{them}}",
+    "liveWarmup": "熱身中。在遊戲裡輸入 /ready。",
+    "playInGame": "到遊戲裡打完，結果會自動傳到這裡。",
+    "noResult": "沒有收到結果。比賽結束前遊戲就關掉了。",
+    "withoutFriends": "或者不帶好友，當成你自己的一晚：",
+    "declineCost": "拒絕約戰會讓你在其他戰隊之間的約戰口碑降一點。",
+    "playAgainNote": "比賽還沒正式開打，所以什麼都不算：會從熱身重新開始。",
+    "playAgain": "重打一次",
+    "won": "勝 {{us}} - {{them}}",
+    "lost": "敗 {{us}} - {{them}}",
+    "tied": "平 {{us}} - {{them}}",
+    "seeResult": "查看結果",
+    "allDone": "本季結束了。到「聯賽」看看最後結果。",
+    "gameOther": "在 App 頂端切換到 {{game}}，才能玩這個 Career。",
+    "watch": "觀戰",
+    "skip": "交給機器人",
+    "waysNote": "觀戰：你在遊戲裡觀戰，{{bench}} 替你上場。交給機器人：你的先發五人在隱藏伺服器上打，速度約為即時的 {{speed}} 倍，結果會傳到這裡。",
+    "watchStarted": "遊戲正在啟動。你負責觀戰；比賽會自己開始。",
+    "skipStarted": "你的先發五人正在隱藏伺服器上打這場。",
+    "skipStarting": "正在啟動機器人…",
+    "watching": "正在觀戰",
+    "watchInGame": "到遊戲裡觀戰，結果會自動傳到這裡。",
+    "simulating": "機器人正在打（{{speed}}x）",
+    "simPreparing": "正在準備隱藏伺服器",
+    "simNote": "如果你啟動遊戲或你的某台伺服器，它會暫停，之後從最後一個回合接著打。",
+    "stop": "停止",
+    "stopping": "停止中…",
+    "stopAsked": "正在停止。已經打完的回合會保留。",
+    "stoppedAt": "在第 {{round}} 回合後停止，比分 {{us}} - {{them}}。",
+    "goOnNote": "從那裡接著打，就像當年聯賽遇到當機時那樣：比分和陣營保留，回來後第一個回合每個人都是 $4,500。",
+    "goOnPlay": "繼續：上場",
+    "goOnWatch": "繼續：觀戰",
+    "startOver": "從頭來過",
+    "startOverAsk": "這一晚要從 0 - 0 重新開始嗎？已經打完的回合會作廢。",
+    "how": {
+      "watch": "你觀戰了這場。",
+      "skip": "你不在時，你的機器人打完了這場。",
+      "quick": "來自聯賽報告（比賽模擬：快速）。",
+      "forfeit": "判負。",
+      "noshow": "缺賽：沒人準時開打。"
+    },
+    "waysNoteNoBench": "觀戰：你在遊戲裡觀戰。交給機器人：你的機器人在隱藏伺服器上打，速度約為即時的 {{speed}} 倍，結果會傳到這裡。",
+    "gameStarting": "遊戲正在啟動。可能要一分鐘，第一次會更久。",
+    "missed": "遊戲啟動了，但不是以今晚的 Career 比賽啟動：設定沒有傳到遊戲裡。請退出遊戲，再回到這裡按一次「上場」。",
+    "decline": "拒絕",
+    "declined": "已拒絕約戰。",
+    "declinedNote": "你拒絕了這場約戰。",
+    "saving": "儲存中…",
+    "quickDone": "完成。結果出爐了，來自聯賽報告。",
+    "tryout": "試訓之夜",
+    "lan": "{{worldLan}}",
+    "dryrun": "走位演練",
+    "mapGetting": "正在取得 {{map}}…",
+    "mapGettingPct": "正在取得 {{map}}… {{pct}}%",
+    "mapGettingShort": "下載中…",
+    "mapGettingShortPct": "下載中 {{pct}}%",
+    "mapGot": "{{map}} 已就緒。正在開始這一晚…",
+    "mapGetFailed": "無法下載 {{map}}（{{reason}}）。",
+    "mapGetSlow": "{{map}} 下載太久了。",
+    "mapInsteadAsk": "這台電腦上沒有 {{map}}，現在也下載不了（離線，或 GameBanana 和我們的備用來源都失敗了）。今晚改在 {{instead}} 上打嗎？這一晚之後會註明這件事。",
+    "mapNoSourceAsk": "這台電腦上沒有 {{map}}，Loner-Strike 也下載不了：它不在 Loner-Strike 知道下載來源的地圖裡。把它放進遊戲的 maps 資料夾再按「上場」，或今晚改在 {{instead}} 上打？這一晚之後會註明這件事。",
+    "mapInsteadOk": "在 {{map}} 上打",
+    "mapWas": "代替無法下載的 {{was}}",
+    "firstSkipAsk": "第一場機器人比賽會下載 Valve 的專用伺服器（約 {{mb}} MB）並設定隱藏伺服器：通常要 {{min}} 到 {{max}} 分鐘，進度會顯示在這一晚的卡片上。之後機器人比賽大約一分鐘就能開始。",
+    "firstSkipOk": "下載並開始",
+    "baseGetting": "Valve 的伺服器還在下載。下載好後就能交給機器人。",
+    "baseOffer": "「交給機器人」需要 Valve 的專用伺服器，約 {{mb}} MB。第一次會自動下載，要花 {{min}} 到 {{max}} 分鐘；現在先下載的話，你的第一場機器人比賽就能馬上開始。",
+    "baseGet": "現在下載",
+    "baseStarting": "正在開始下載…",
+    "baseProgress": "正在為「交給機器人」下載 Valve 的伺服器：{{pct}}%"
+  },
+  "lineup": {
+    "title": "今晚先發",
+    "theirs": "對方先發",
+    "you": "你",
+    "youMid": "你",
+    "youNote": "你親自上場。你的數值來自你的實際表現。",
+    "bench": "替補",
+    "pos": {
+      "entry": "突破手",
+      "awp": "狙擊手",
+      "lurk": "自由人",
+      "support": "輔助",
+      "anchor": "主防"
+    },
+    "posInfo": {
+      "entry": "T 方第一個衝進去，負責開局的第一波對槍。",
+      "awp": "架遠距離的角度。每隊一個，每回合都是同一個人。",
+      "lurk": "一個人在地圖另一邊活動，抓對面的轉點。",
+      "support": "幫突破手丟閃光和煙霧，突破手倒了負責補槍。",
+      "anchor": "CT 方一個人守一個包點；T 方是跟在突破手後面的第二把步槍。"
+    },
+    "stats": "數值",
+    "aim": "瞄準",
+    "reflexes": "反應",
+    "nerve": "心態",
+    "teamwork": "團隊合作",
+    "aggression": "侵略性",
+    "statInfo": {
+      "aim": "槍法準不準：在機器人風格最好和最差的瞄準之間落在哪裡，再加上本身的實力。",
+      "reflexes": "敵人出現在視野時反應有多快。",
+      "nerve": "局勢不妙時撐不撐得住。心態差的死幾次就上頭；心態好的始終很穩。",
+      "teamwork": "會補槍、照方案走、會等隊友。",
+      "aggression": "愛探頭、愛往前壓，而不是架著等。",
+      "utility": "道具丟得好不好：閃光閃得到人、煙霧封得住、手榴彈炸得中。"
+    },
+    "morale": "士氣",
+    "feel": "對你的態度",
+    "moods": {
+      "-5": "受夠你了",
+      "-4": "氣炸了",
+      "-3": "心裡有疙瘩",
+      "-2": "不爽",
+      "-1": "冷淡",
+      "0": "普通",
+      "1": "還行",
+      "2": "開心",
+      "3": "死忠",
+      "4": "願意為你拚命",
+      "5": "像一家人"
+    },
+    "age": "{{age}} 歲，{{region}}",
+    "form": "狀態",
+    "forms": {
+      "hot": "手感火燙",
+      "steady": "穩定",
+      "cold": "手有點冷"
+    },
+    "formInfo": "最近三晚打得如何（擊殺、死亡、開局對槍、殘局）。手感火燙的話今晚瞄準會好一點，手冷會差一點。",
+    "utility": "道具運用"
+  },
+  "regions": {
+    "us": "美國",
+    "uk": "英國",
+    "fi": "芬蘭",
+    "se": "瑞典",
+    "de": "德國",
+    "pl": "波蘭",
+    "fr": "法國",
+    "nl": "荷蘭",
+    "dk": "丹麥",
+    "br": "巴西",
+    "ru": "俄羅斯",
+    "au": "澳洲",
+    "ca": "加拿大",
+    "es": "西班牙",
+    "ar": "阿根廷",
+    "cl": "智利",
+    "ua": "烏克蘭",
+    "kr": "南韓",
+    "cn": "中國",
+    "jp": "日本",
+    "za": "南非",
+    "tr": "土耳其",
+    "eg": "埃及",
+    "nz": "紐西蘭"
+  },
+  "locker": {
+    "network": "irc.lonernet",
+    "messages": "訊息",
+    "waiting": "{{name}} 在等你",
+    "sending": "傳送中…",
+    "empty": "這裡還什麼都沒有。",
+    "remembers": "{{name}} 記得什麼",
+    "noMemories": "還沒有。對方會記得你說的話和發生的事。",
+    "times": "{{text}}（{{count}} 次）",
+    "week": "第 {{week}} 週",
+    "pick": "選一個人，看看對方是誰。",
+    "you": "你",
+    "joined": "現在在 {{chan}} 聊天",
+    "earlier": "顯示 {{season}}",
+    "andBefore": "{{season}} 及更早",
+    "loading": "載入中…"
+  },
+  "result": {
+    "none": "還沒有結果。到「首頁」開始下一晚。",
+    "victory": "勝利",
+    "defeat": "落敗",
+    "draw": "平手",
+    "line": "{{kind}}，對上 {{clan}}，地圖 {{map}}，{{rounds}} 回合。",
+    "potm": "全場最佳",
+    "potmLine": "{{k}} 擊殺，{{d}} 死亡",
+    "potmClutch_other": "{{count}} 次殘局",
+    "board": "計分板",
+    "cols": {
+      "name": "選手",
+      "k": "擊殺",
+      "d": "死亡",
+      "hs": "爆頭率",
+      "adr": "ADR",
+      "open": "首殺",
+      "clutch": "殘局",
+      "multi": "3 殺+"
+    },
+    "colInfo": {
+      "hs": "擊殺中爆頭的比例。",
+      "adr": "每回合造成的平均傷害。",
+      "open": "回合首殺的勝負次數。",
+      "multi": "拿下三殺以上的回合數。"
+    },
+    "rounds": "逐回合",
+    "roundTitle": "第 {{n}} 回合：{{who}}（{{side}}），{{why}}",
+    "roundClutch": "{{name}} 拿下 1v{{vs}} 殘局",
+    "why": {
+      "elim": "對方全滅",
+      "bomb": "C4 爆炸",
+      "defuse": "拆包成功",
+      "time": "時間到",
+      "rescue": "人質獲救",
+      "draw": "平手",
+      "": "贏下回合"
+    },
+    "half": "半場",
+    "changed": "帶來的變化",
+    "remembersLine": "{{name}} 記得：{{text}}",
+    "rememberTogether": "{{names}} 記得：{{text}}",
+    "rememberNight": "{{names}} 記得這一晚：{{text}}",
+    "night": {
+      "ScrimWon": "約戰以 {{us}}-{{them}} 贏了 {{vsName}}",
+      "ScrimLost": "約戰以 {{us}}-{{them}} 輸給 {{vsName}}",
+      "ScrimTied": "約戰和 {{vsName}} 打成 {{us}}-{{them}} 平手",
+      "MatchWon": "以 {{us}}-{{them}} 擊敗 {{vsName}}",
+      "MatchLost": "以 {{us}}-{{them}} 輸給 {{vsName}}",
+      "MatchTied": "和 {{vsName}} 打成 {{us}}-{{them}} 平手"
+    },
+    "nothingChanged": "沒有人放在心上。至少現在還沒有。",
+    "replayCareer": "你 Career 裡的一場比賽：每個人去了哪裡，又倒在哪裡。",
+    "replayYours": "{{title}}：每個人去了哪裡，又倒在哪裡。",
+    "replayNight": "你在 {{map}} 對上 {{vs}} 的那一晚（{{us}}-{{them}}）：每個人去了哪裡，又倒在哪裡。",
+    "toLocker": "開啟休息室",
+    "back": "回到首頁",
+    "you": "你",
+    "coach": "教練筆記",
+    "coachKind": {
+      "keep": "繼續保持",
+      "cost": "這讓你吃虧了",
+      "try": "下次試試看"
+    },
+    "coachRounds": "第 {{rounds}} 回合",
+    "coachNone": "這次沒有什麼特別值得記下的。",
+    "watchReplay": "在重播中觀看",
+    "opening": "開啟中…",
+    "noRecordingNow": "錄影已經不在錄影資料夾裡了。",
+    "notRecorded": "這一晚沒有可以重播的錄影。",
+    "how": {
+      "skip": "交給機器人：你戰隊的機器人在隱藏伺服器上打的。",
+      "watch": "觀戰：你在旁邊看，你戰隊的機器人上場。",
+      "quick": "交給機器人，比賽模擬設為「快速」：結果來自聯賽報告，沒有跑伺服器。",
+      "forfeit": "判負：這一晚第二次中途離開。",
+      "noshow": "缺賽：預定時間後 15 分鐘內沒人開打，聯賽判對方獲勝。"
+    },
+    "standIn": "{{name}} 替你上場，所以是五打五。",
+    "noStandIn": "沒有替補，所以你的戰隊是四打五。",
+    "roundOpened": "{{by}} 在 {{t}} 秒首殺 {{of}}",
+    "roundBuys": "購買：T {{t}}，CT {{ct}}",
+    "buy": {
+      "0": "全起",
+      "1": "ECO",
+      "2": "強起"
+    },
+    "legend": {
+      "title": "格子代表什麼",
+      "won": "你們贏",
+      "lost": "對方贏",
+      "bomb": "C4 爆炸",
+      "defuse": "拆包成功",
+      "time": "時間到",
+      "clutch": "殘局（有外框）",
+      "hover": "指向某個回合，看它的經過：誰首殺、殘局、經濟。"
+    },
+    "forfeitRounds_other": "打了 {{count}} 回合後判負：你們贏下的回合保留，對方直接拿到獲勝所需的回合數。",
+    "lineUnplayed": "{{kind}}，對上 {{clan}}，地圖 {{map}}，沒有打。",
+    "shareMvp": "{{k}} 擊殺，{{d}} 死亡",
+    "shareLan": "分享 LAN",
+    "recordingsWhere": "保留多少個錄影："
+  },
+  "continue": {
+    "line": "繼續你的 Career：{{clan}}，{{year}} 年春季第 {{week}} 週",
+    "lineSeason": "繼續你的 Career：{{clan}}，{{year}} 年{{season}}第 {{week}} 週",
+    "go": "開啟 Career"
+  },
+  "hint": {
+    "new": "2.0 新功能：",
+    "line": "Career，經營你自己的 Counter-Strike 戰隊。",
+    "open": "開啟 Career",
+    "hide": "隱藏"
+  },
+  "bios": {
+    "leek": "19 歲，俄亥俄。每場比賽都要燒一張熱身 CD。打到第四回合就上頭。",
+    "nap": "22 歲，曼徹斯特。在加油站上大夜班，沒客人時就練槍。",
+    "celery": "31 歲，密西根。等小孩睡了才上線的家長。Vent 裡唯一冷靜的聲音。",
+    "squishy": "18 歲，多倫多。跟四個室友共用一條電話線。",
+    "ethan": "43 歲，休士頓。會計師。用一份沒人要求的試算表管戰隊預算。",
+    "lawnchair": "20 歲。聯賽最強的 AWP，而且一定會讓你知道。",
+    "clamp": "21 歲。先拉出去再動腦。通常只有拉出去。",
+    "kevin": "26 歲。每支戰隊都有一個 Kevin。他們那個是安靜的那種。",
+    "radiator": "24 歲。守 B 點守得像對方欠錢一樣。",
+    "soggy": "17 歲。沒人知道是怎麼摸到那裡的。反正一直都在那裡。",
+    "kiuas": "23 歲。第一個衝進去，事後再說抱歉。",
+    "loyly": "25 歲。一場比賽只講一個字，通常是「nice」。",
+    "sisu": "29 歲。從來沒慌過。真的有人問過。",
+    "vihta": "22 歲。幫每個人丟閃，從不跟誰道謝。",
+    "tonttu": "19 歲。繞得太遠，人都快到另一張地圖了。"
+  },
+  "irc": {
+    "start": {
+      "0": "現在在 #{{chan}} 聊天",
+      "1": "頻道主題：「本週約戰 sauna rush。週日比賽 night shift。給我準時（說你啦 nap）」",
+      "2": "誰一直改伺服器密碼",
+      "3": "我啦 忘了所以重設一個",
+      "4": "新的是啥",
+      "5": "忘了",
+      "6": "論壇置頂文有",
+      "7": "beta 的時候哪需要密碼",
+      "8": "Sable 加入了頻道",
+      "9": "抱歉遲到",
+      "10": "練習是明天",
+      "11": "那我是早到",
+      "12": "打 night shift 有戰術嗎",
+      "13": "有 打死他們"
+    },
+    "scrimChan": {
+      "0": "5v5 dust2 你們伺服 要高手 開外掛的勿擾",
+      "1": "有人要約戰嗎 我們人很好",
+      "2": "hello"
+    },
+    "scrimWon": "{{us}}-{{them}} vs {{vs}} 約戰贏了就算數",
+    "scrimLost": "{{us}}-{{them}} vs {{vs}} 約戰而已 不算 好啦算一點點",
+    "scrimTied": "{{us}}-{{them}} 平手 沒人喜歡平手",
+    "matchWon": "{{us}}-{{them}} 我們贏 {{vs}} 了！！ 誰快記下來",
+    "matchLost": "{{us}}-{{them}} 差一點 最痛",
+    "matchLostBig": "{{us}}-{{them}} vs {{vs}} 今晚不是我們的 再來",
+    "matchTied": "{{us}}-{{them}} 平手 跟他們打平 我接受",
+    "youCarried": "老大打 {{k}}-{{d}} 誰教你的啦",
+    "youRough": "老大 {{k}}-{{d}} 沒差啦 誰都有這種晚上",
+    "youFine": "老大 {{k}}-{{d}} 穩",
+    "youClutched": "老大 1v{{vs}} 贏了 我有看到 我真的有看到！！",
+    "clutched": "{{name}} 1v{{vs}} 我直接站起來 椅子都飛了",
+    "benchIn": "我上？？ 好 等我找一下滑鼠",
+    "satOut": "好喔 所以我現在只是出伺服器錢的那個",
+    "grew": {
+      "aim": "{{name}} 現在打得中一個月前打不中的槍了。（瞄準 +1）",
+      "reflexes": "{{name}} 反應變快了。（反應 +1）",
+      "nerve": "{{name}} 現在在膠著的回合裡更沉得住氣。（心態 +1）",
+      "teamwork": "{{name}} 報點變多了，補槍也更好。（團隊合作 +1）",
+      "utility": "{{name}} 的道具丟得更準了。（道具運用 +1）",
+      "slower": "{{name}} 說 beta 比較好。看反應確實是這樣。（反應 -1）",
+      "aim_f": "{{name}} 現在打得中一個月前打不中的槍了。（瞄準 +1）",
+      "utility_f": "{{name}} 的道具丟得更準了。（道具運用 +1）",
+      "slower_f": "{{name}} 說 beta 比較好。看反應確實是這樣。（反應 -1）"
+    },
+    "scrimDeclined": "不跟 {{vs}} 約戰了？？ 我整晚都空出來了欸",
+    "noServer": "他們伺服又 200 ping 我發誓我先開槍的",
+    "noVent": "人咧 人咧！！ 死掉在這邊打字",
+    "replayMatch": "管理員同意跟 {{vs}} 重賽 同一張圖 從 0-0 開始 第一場誰都不准提",
+    "replayScrim": "{{vs}} 說好啊 再來一次",
+    "leaving": "gg 各位 找到別隊了 很好玩啦 大部分時候",
+    "wentOn": {
+      "relegated": "聯賽讓戰隊從最底層重新加入 沒有下次了",
+      "broke": "一個老隊員把債還了 「不要讓我後悔」",
+      "walkout": "戰隊剩下的人都還在 試訓開著"
+    },
+    "noShow": "{{vs}} 在伺服器上等了 15 分鐘 判我們負 管理員已經貼在聯賽討論串了",
+    "forfeited": "跟 {{vs}} 那場我們中途跑了兩次 聯賽判他們 {{them}}-{{us}} 贏 這裡誰都不准提",
+    "smallKnock": "隊伍受了點小打擊：大家心情都有點差，戰隊在聯賽的名聲也掉了一點",
+    "scrimFellThrough": "跟 {{vs}} 的約戰沒打成 也說不清是誰的鍋",
+    "moveYes": "沒問題 我們可以",
+    "moveNo": "那個時間不行 我們一半人要上班 照原本時間打",
+    "vacationBye": "我出去 {{days}} 天 我不在的時候不要解散喔",
+    "vacationReply": "玩得開心 我們會在 應該啦"
+  },
+  "events": {
+    "scrimStar": {
+      "say": {
+        "0": "約戰 {{k}} 殺 誰截個圖",
+        "1": "週日穩了"
+      },
+      "choices": {
+        "0": {
+          "label": "太噁了吧 週日再來一次",
+          "label_off": "太噁了吧 下一季再來一次",
+          "reply": "我已經在練到時候要擺的表情了"
+        },
+        "1": {
+          "label": "約戰而已 週日才算數",
+          "label_off": "約戰而已 下一季才算數",
+          "reply": "好喔 哇 好喔"
+        }
+      }
+    },
+    "scrimWorst": {
+      "say": {
+        "0": "今晚抱歉 死了 {{d}} 次",
+        "1": "我滑鼠放錯墊子了 說來話長"
+      },
+      "choices": {
+        "0": {
+          "label": "難免啦 約戰就是幹這個的",
+          "reply": "謝啦 我去買新墊子 或是找到對的那個"
+        },
+        "1": {
+          "label": "週日前給我搞定",
+          "label_off": "下一季前給我搞定",
+          "reply": "嗯 好"
+        },
+        "2": {
+          "label": "{{star}} 把你 carry 了 說聲謝謝",
+          "reply": "謝啦 {{star}} 大概吧"
+        }
+      }
+    },
+    "move": {
+      "say": {
+        "0": "週日我室友要講電話講到 10 點",
+        "1": "比賽可以改到 10 點半嗎",
+        "2": "是她阿嬤 我不能再接起來大吼了"
+      },
+      "choices": {
+        "0": {
+          "label": "改了 幫我跟阿嬤問好",
+          "reply": "阿嬤說 rush b"
+        },
+        "1": {
+          "label": "那就要替補了 ethan 上",
+          "reply": "好吧 那我聽轉播好了"
+        }
+      }
+    },
+    "poach": {
+      "say": {
+        "0": "{{vs}} 找我過去",
+        "1": "他們有隊服"
+      },
+      "choices": {
+        "0": {
+          "label": "我們也做隊服 基金出 $20",
+          "reply": "好 但我要 69 號"
+        },
+        "1": {
+          "label": "祝好運啦兄弟",
+          "reply": "喔 我以為你會說不要"
+        }
+      }
+    },
+    "afterWin": {
+      "say": {
+        "0": "今晚打得好",
+        "1": "我家小孩看了最後一回合",
+        "2": "現在冰箱上貼著戰隊標籤了"
+      },
+      "choices": {
+        "0": {
+          "label": "正式隊員 就這麼定了",
+          "reply": "有人哭了 是我"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
+      }
+    },
+    "afterLoss": {
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{blamed}} 第一個死 {{od}} 次 第一個欸",
+        "2": "每回合只要這樣我們就是 4v5",
+        "2_f": "每回合只要這樣我們就是 4v5"
+      },
+      "choices": {
+        "0": {
+          "label": "{{blamed}} 週日打慢一點",
+          "label_off": "{{blamed}} 下一季打慢一點",
+          "reply": "謝謝 終於有人說公道話"
+        },
+        "1": {
+          "label": "那你去補槍啊 那是你的工作",
+          "reply": "哇 好 哇",
+          "label_f": "那你去補槍啊 那是你的工作"
+        },
+        "2": {
+          "label": "你們兩個 先去吃點東西",
+          "reply": "……我是真的沒吃晚餐"
+        }
+      }
+    },
+    "rivalTaunt": {
+      "say": {
+        "0": "{{them}}-{{us}} 下次帶枕頭來",
+        "1": "{{clan}} lol 叫托兒所還差不多"
+      },
+      "choices": {
+        "0": {
+          "label": "gg 下個月再打一場？",
+          "reply": "再說 也許吧 大概不會"
+        },
+        "1": {
+          "label": "你們整隊都是機器人",
+          "reply": "你們也是啊 只是比較爛"
+        }
+      },
+      "v1": {
+        "say": {
+          "0": "{{them}}-{{us}} ez",
+          "1": "叫 {{clan}} 回去打機器人啦 機器人比較會放水"
+        },
+        "choices": {
+          "0": {
+            "label": "gg wp 下週再來？",
+            "reply": "好啊 帶強一點的隊來"
+          },
+          "1": {
+            "label": "輸給一隊機器人 真厲害",
+            "reply": "打贏你們的機器人 自己想想"
+          }
+        }
+      },
+      "v2": {
+        "say": {
+          "0": "gg {{them}}-{{us}} 那是你們主力五人？",
+          "1": "{{clan}} 在場上像迷路一樣 是真的迷路"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 同一張圖再來？",
+            "reply": "同一張圖 同一個比分"
+          },
+          "1": {
+            "label": "你們打得跟簡單難度的機器人一樣",
+            "reply": "簡單機器人你們還輸"
+          }
+        }
+      },
+      "v3": {
+        "say": {
+          "0": "{{them}}-{{us}} 我們還 80 ping 欸",
+          "1": "{{clan}} 還是回去打路人吧"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 來我們伺服再打一場？",
+            "reply": "你們的伺服 我們的規矩 好啊"
+          },
+          "1": {
+            "label": "你們五個就是掛戰隊標籤的機器人",
+            "reply": "結果你們還輸 好好反省吧"
+          }
+        }
+      }
+    },
+    "rivalSalty": {
+      "say": {
+        "0": "{{them}}-{{us}} 好運而已 再來？",
+        "1": "我們狙擊手在 lag 隨便啦"
+      },
+      "choices": {
+        "0": {
+          "label": "gg 隨時奉陪",
+          "reply": "下週 不 lag 等著瞧"
+        },
+        "1": {
+          "label": "lag 是喔 看計分板啦",
+          "reply": "好好享受 不會有第二次"
+        }
+      },
+      "v1": {
+        "say": {
+          "0": "{{them}}-{{us}} 隨便 伺服器卡爆",
+          "1": "我們一半人 200 ping {{clan}} 不要太習慣"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 那換台好一點的伺服再打",
+            "reply": "成交 到時候再說"
+          },
+          "1": {
+            "label": "我們這邊伺服器很順啊",
+            "reply": "你們就運氣好 自己心裡有數"
+          }
+        }
+      },
+      "v2": {
+        "say": {
+          "0": "{{them}}-{{us}} 我們突破手整場都在瞬移",
+          "1": "{{clan}} 打贏了一次網路延遲 恭喜"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 隨時再來",
+            "reply": "下週 全員到齊 不要找藉口"
+          },
+          "1": {
+            "label": "網路延遲 是喔 看錄影啊",
+            "reply": "我們會看你們的錄影 抓外掛"
+          }
+        }
+      }
+    },
+    "bench": {
+      "say": {
+        "0": "所以我到底會不會上場",
+        "1": "還是我只是來加油的"
+      },
+      "choices": {
+        "0": {
+          "label": "下場比賽你先發 我保證",
+          "reply": "記下了 我寫進試算表了"
+        },
+        "1": {
+          "label": "自己爭取",
+          "reply": "我都爭取到可以退休了 好啦"
+        },
+        "2": {
+          "label": "……",
+          "reply": "* {{name}} 已改名為 {{name}}|bench"
+        }
+      }
+    },
+    "late": {
+      "say": {
+        "0": "剛睡醒",
+        "1": "在重灌 steam 15 分",
+        "2": "它說要 4 小時 但它在騙"
+      },
+      "choices": {
+        "0": {
+          "label": "我們等你",
+          "reply": "你是神 我帶蠻牛過去"
+        },
+        "1": {
+          "label": "我們找了外援 這場你先休息",
+          "reply": "是 ethan 嗎 是 ethan 嗎"
+        }
+      }
+    },
+    "cheat": {
+      "say": {
+        "0": "{{vs}} 檢舉我 lol",
+        "1": "管理員要我的錄影 全部",
+        "2": "連我吃飯那段都要"
+      },
+      "choices": {
+        "0": {
+          "label": "傳過去 我們挺你",
+          "reply": "你看了？？ 全部？？"
+        },
+        "1": {
+          "label": "你有開嗎",
+          "reply": "開什麼"
+        }
+      }
+    },
+    "dues": {
+      "say": {
+        "0": "伺服器該繳錢了 $40",
+        "1": "我做了一張誰繳過錢的圓餅圖",
+        "2": "是一個圓"
+      },
+      "choices": {
+        "0": {
+          "label": "我來出 基金拿 $40",
+          "reply": "這個圓現在滿了"
+        },
+        "1": {
+          "label": "每人出 $5 基金出 $10",
+          "reply": "收錢中 leek 寄了一張 cd 來"
+        },
+        "2": {
+          "label": "如果我們乾脆不繳呢",
+          "reply": "他們寄信來了 上面寫我的名字"
+        }
+      }
+    },
+    "kid": {
+      "say": {
+        "0": "今晚打得好",
+        "1": "我家小孩看了最後一回合",
+        "2": "現在冰箱上貼著戰隊標籤了"
+      },
+      "choices": {
+        "0": {
+          "label": "正式隊員 就這麼定了",
+          "reply": "有人哭了 是我"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
+      }
+    },
+    "strat": {
+      "say": {
+        "0": "我找到一個點",
+        "1": "從來沒有人看過那裡！！",
+        "2": "其實它現在就在你後面"
+      },
+      "choices": {
+        "0": {
+          "label": "給我看",
+          "reply": "好 站著別動 不對 再更不動一點"
+        },
+        "1": {
+          "label": "是通風管嗎",
+          "reply": "……不是"
+        }
+      }
+    },
+    "music": {
+      "say": {
+        "0": "燒了一張新的熱身 cd",
+        "1": "14 軌全是同一首歌",
+        "2": "第 9 軌稍微大聲一點"
+      },
+      "choices": {
+        "0": {
+          "label": "在 vent 上放",
+          "reply": "開到最大聲！！"
+        },
+        "1": {
+          "label": "戴耳機啦",
+          "reply": "你對 celery 就不會這樣說"
+        }
+      }
+    },
+    "tired": {
+      "say": {
+        "0": "下場比賽我可能沒辦法",
+        "1": "有個小傢伙耳朵發炎",
+        "2": "是我 我就是那個小傢伙"
+      },
+      "choices": {
+        "0": {
+          "label": "好好休息 我們可以的",
+          "reply": "謝啦老大"
+        },
+        "1": {
+          "label": "我們需要你",
+          "reply": "知道 我會到"
+        }
+      }
+    }
+  },
+  "memories": {
+    "clutched": "對 {{vsName}} 拿下 1v{{vs}}。你親眼看到了",
+    "sawYouClutch": "看著你對 {{vsName}} 拿下 1v{{vs}}",
+    "beat": "以 {{them}}-{{us}} 贏了你",
+    "lostTo": "以 {{them}}-{{us}} 輸給你。說是 lag",
+    "scrimStar": {
+      "0": "你說那場約戰太噁了，稱讚的那種",
+      "1": "你說約戰不算數"
+    },
+    "scrimWorst": {
+      "0": "你說約戰打爛很正常",
+      "1": "你說週日前要搞定",
+      "2": "你叫我去謝謝 {{star}}",
+      "other2": "你說那場約戰是 {{star}} carry 的"
+    },
+    "move": {
+      "0": "你為了一通電話改了整場比賽的時間",
+      "other0": "比賽改到 10 點半。都過了睡覺時間",
+      "1": "你為了一通電話找了替補"
+    },
+    "poach": {
+      "0": "你答應要做隊服",
+      "1": "你連留都沒留"
+    },
+    "afterWin": {
+      "0": "你讓小孩當了榮譽隊員",
+      "1": "你說了句 gg 就下線了"
+    },
+    "afterLoss": {
+      "0": "輸了之後你站在我這邊",
+      "other0": "你把輸球怪到我頭上",
+      "1": "你說補槍是我的工作",
+      "other1": "輸了之後你替我說話",
+      "2": "你叫我去吃晚餐。有用",
+      "other2": "你也叫我去吃晚餐"
+    },
+    "rivalTaunt": {
+      "0": "你要求再打一場",
+      "1": "你說我們整隊都是機器人"
+    },
+    "rivalSalty": {
+      "0": "贏了之後你還說要再打一場",
+      "1": "你笑我們拿 lag 當藉口"
+    },
+    "bench": {
+      "0": "你答應讓我先發",
+      "1": "你叫我自己爭取",
+      "2": "你已讀不回"
+    },
+    "late": {
+      "0": "你讓聯賽之夜等我",
+      "1": "你找了外援代替我"
+    },
+    "cheat": {
+      "0": "{{vs}} 喊我開外掛時你挺我",
+      "1": "你問我是不是開外掛"
+    },
+    "dues": {
+      "0": "你出了伺服器的錢",
+      "1": "你叫全戰隊一起出錢",
+      "2": "你叫大家自己處理帳單"
+    },
+    "kid": {
+      "0": "你讓小孩當了榮譽隊員",
+      "1": "你說了句 gg 就下線了"
+    },
+    "strat": {
+      "0": "你學會了那個點",
+      "1": "你猜中了那個點"
+    },
+    "music": {
+      "0": "你在 vent 上放了那張 CD",
+      "1": "你禁了那張 CD"
+    },
+    "tired": {
+      "0": "你叫我好好休息",
+      "1": "你需要我到場"
+    },
+    "nightScrimWon": "約戰以 {{us}}-{{them}} 贏了 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightScrimLost": "約戰以 {{us}}-{{them}} 輸給 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightScrimTied": "約戰和 {{vsName}} 打成 {{us}}-{{them}} 平手。打出 {{k}}-{{d}}",
+    "nightMatchWon": "以 {{us}}-{{them}} 擊敗 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightMatchLost": "以 {{us}}-{{them}} 輸給 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightMatchTied": "和 {{vsName}} 打成 {{us}}-{{them}} 平手。打出 {{k}}-{{d}}",
+    "youCarried": "你在 {{vsName}} 身上拿了 {{k}} 殺。老大是真的會打",
+    "kickedMate": "你踢了 {{name}}，我的雙排搭檔",
+    "kickedTold": "你把我踢了。至少有先跟我說",
+    "kickedUntold": "你改個頻道主題就把我踢了",
+    "goalMet": "這一季達到了戰隊的期望",
+    "goalMissed": "這一季沒達到戰隊的期望",
+    "ignoredCalls": "一個晚上你無視我的指揮 {{ignored}} 次",
+    "followedCalls": "我指揮的地方你有去，{{judged}} 個回合裡有 {{went}} 個",
+    "overruled": "你否決了我的指揮 {{overruled}} 次",
+    "oldRival": "以前就記得 {{clan}}"
+  },
+  "errors": {
+    "unreachable": "Loner-Strike 沒有回應。App 還在執行嗎？",
+    "fileTooBig": "這個 Career 檔案太大，無法匯入。"
+  },
+  "coach": {
+    "keepOpenings": "{{name}} 開局對槍贏了 {{won}} 次、輸了 {{lost}} 次。讓這個人先上。",
+    "keepSide": "你們在 {{side}} 方 {{of}} 個回合贏了 {{won}} 個。不管你們在那邊怎麼打，都有效。",
+    "keepBest": "{{name}} 打出 {{k}}-{{d}}。以這個人為核心來打。",
+    "costPlace": "你們 {{deaths}} 次死亡裡有 {{count}} 次在 {{place}}。對方知道你們會在那裡。",
+    "costOpenings": "你們 {{of}} 次開局對槍輸了 {{lost}} 次，其中 {{count}} 次是 {{name}}。大部分回合你們都少一個人在打。",
+    "tryTiming": "對方打 T 時，{{of}} 個回合裡有 {{count}} 個的首殺發生在 {{place}}，時間在 {{from}} 到 {{to}} 之間。在那之前派兩個人到位。",
+    "tryForce": "你們強起了 {{count}} 次，全輸了。先 ECO，下一回合再一起起槍。",
+    "costPlaceAlone": "你們 {{deaths}} 次死亡裡有 {{count}} 次在 {{place}}，其中 {{alone}} 次附近沒人能補槍。要去就兩個人一起，不然就別去。",
+    "costAhead": "你們有 {{count}} 個回合多了兩人以上還輸掉（第 {{rounds}} 回合）。領先時守住手上的，讓對方來找你們。",
+    "costEcoLoss": "你們有 {{count}} 個全起回合輸給對方的 ECO 或強起（第 {{rounds}} 回合）。不要衝去吃手槍：讓對方來撞你們的步槍。",
+    "costPistol": "你們輸了手槍局（第 {{round}} 回合）和接下來兩回合。手槍局決定之後幾回合的經濟：抱團，買防彈衣。",
+    "costClutches": "對方在你們剩兩人以上時贏了 {{count}} 次殘局（第 {{rounds}} 回合）。對方只剩一人時，一起補槍，不要單獨探頭。",
+    "costCalls": "有 {{count}} 次你們沒去指揮叫你們去的地方，其中 {{lost}} 個回合輸了。叫你去哪就去哪，不然就在隊伍聊天說明原因。",
+    "tryTrades": "你們 {{deaths}} 次死亡裡有 {{count}} 次沒人補槍：附近沒有人。兩人一組，一個跟在另一個後面幾步。",
+    "trySite": "對方打 T 時，{{of}} 個回合裡有 {{count}} 個打 {{site}}，你們守住了 {{held}} 次。在 {{site}} 多放一個人。",
+    "tryPlanSwap": "{{plan}} 在 {{of}} 個回合中贏了 {{won}} 個；{{other}} 在 {{otherOf}} 個回合中贏了 {{otherWon}} 個。多叫 {{other}}。",
+    "tryPlanDrop": "{{plan}} 在 {{of}} 個回合中只贏了 {{won}} 個。到練習裡用走位演練跑一遍，或在「戰術」裡修改。",
+    "tryMeetups": "你們方案裡有 {{count}} 次會合沒趕上：時間點還沒練熟。到練習裡跑一次走位演練會有幫助。",
+    "tryNades": "你們計畫中的道具有 {{count}} 個丟失誤。到練習裡用走位演練把投擲走一遍。",
+    "keepTrades": "你們 {{deaths}} 次死亡裡補回了 {{count}} 次。靠得夠近能補槍才贏得了回合：繼續保持。",
+    "keepEco": "你們在第 {{round}} 回合用 ECO 或強起贏了對方的全起。這樣偷到一回合足以扭轉半場。",
+    "keepPistol": "你們贏了手槍局（第 {{round}} 回合）和接下來兩回合。半場就是這樣贏的。",
+    "keepPlan": "{{plan}} 在 {{of}} 個回合中贏了 {{won}} 個。繼續叫這個方案。",
+    "keepClutch": "{{name}} 在第 {{round}} 回合拿下 1v{{vs}}。這種心態能贏下膠著的比賽。",
+    "play": {
+      "costPlace": "你的隊伍 {{deaths}} 次死亡裡有 {{count}} 次在 {{place}}。{{them}} 知道你們會去那裡。",
+      "costOpenings": "你的隊伍 {{of}} 次開局對槍輸了 {{lost}} 次，其中 {{count}} 次是 {{name}}，大部分回合都少一個人在打。",
+      "tryTiming": "{{them}} 打 T 時，{{of}} 個回合裡有 {{count}} 個的首殺發生在 {{place}}，時間在 {{from}} 到 {{to}} 之間。在那之前和一個隊友一起到位。",
+      "tryForce": "你的隊伍強起了 {{count}} 次，全輸了。隊伍 ECO 時跟著一起 ECO，下一回合再一起起槍。",
+      "keepTrades": "你幫隊友補槍 {{count}} 次。路人局就是這樣贏的：繼續跟緊，隨時補槍。",
+      "keepOpenings": "你打的 {{of}} 次開局對槍贏了 {{won}} 次。繼續打，讓一個隊友緊跟在後。",
+      "keepClutch": "你在第 {{round}} 回合拿下 1v{{vs}}。隊友都倒了你還穩得住。",
+      "keepPlants": "你下了 {{count}} 次包。沒人去撿包時，繼續由你來撿。",
+      "keepKd": "你打出 {{k}}-{{d}}，每回合 {{adr}} 傷害，全隊最好。",
+      "costPlaceAlone": "你的隊伍 {{deaths}} 次死亡裡有 {{count}} 次在 {{place}}，其中 {{alone}} 次附近沒人能補槍。要去就帶個隊友，不然就別去。",
+      "costAhead": "你的隊伍有 {{count}} 個回合多了兩人以上還輸掉（第 {{rounds}} 回合）。領先時就架好，讓 {{them}} 來找你們。",
+      "costEcoLoss": "你的隊伍有 {{count}} 個全起回合輸給 {{them}} 的 ECO 或強起（第 {{rounds}} 回合）。讓對方來撞你們的步槍。",
+      "costPistol": "你的隊伍輸了手槍局（第 {{round}} 回合）和接下來兩回合。手槍局要買防彈衣，跟著隊友走。",
+      "costClutches": "{{them}} 在你們剩兩人以上時贏了 {{count}} 次殘局（第 {{rounds}} 回合）。對方只剩一人時，跟隊友一起補槍，不要單獨探頭。",
+      "costCalls": "有 {{count}} 次你沒去隊伍指揮叫你去的地方，其中 {{lost}} 個回合輸了。",
+      "tryTrades": "你的隊伍 {{deaths}} 次死亡裡有 {{count}} 次沒人補槍。跟隊友靠近一點，才補得到槍。",
+      "trySite": "{{them}} 打 T 時，{{of}} 個回合裡有 {{count}} 個打 {{site}}。早點到 {{site}}。",
+      "tryPlanSwap": "{{plan}} 在 {{of}} 個回合中贏了 {{won}} 個；{{other}} 在 {{otherOf}} 個回合中贏了 {{otherWon}} 個。多跟 {{other}}。",
+      "tryPlanDrop": "{{plan}} 在 {{of}} 個回合中只贏了 {{won}} 個。換個打法試試。",
+      "tryMeetups": "方案裡有 {{count}} 次會合沒趕上。準時到方案的會合點。",
+      "tryNades": "方案中的道具有 {{count}} 個丟失誤。到練習裡把投擲學起來。"
+    }
+  },
+  "quickLocked": "Career 之夜：地圖、機器人和回合數都由這一晚決定。請在 Career 裡管理。",
+  "league": {
+    "none": "這個 Career 沒有聯賽賽季。",
+    "note": "八支戰隊單循環，每隊互打一次，第 8 週依積分榜排定，然後打季後賽。",
+    "cols": {
+      "clan": "戰隊",
+      "played": "場數",
+      "won": "勝",
+      "lost": "敗",
+      "rounds": "回合",
+      "roundsInfo": "贏的回合減輸的回合：勝場相同時，第一個用來排名的依據。"
+    },
+    "rival": "宿敵",
+    "rivalInfo": "跟你們有過節的戰隊：這種晚上觀眾比較多，兩邊都打得特別火。",
+    "cutNote": "前四名進季後賽：第 1 對第 4、第 2 對第 3，然後是決賽。",
+    "week": "第 {{week}} 週",
+    "stage": {
+      "semi": "準決賽",
+      "final": "決賽"
+    },
+    "vs": "vs",
+    "how": {
+      "play": "你親自上場",
+      "watch": "你觀戰",
+      "skip": "機器人代打",
+      "quick": "聯賽報告",
+      "coop": "和好友一起打（合作）",
+      "noshow": "缺賽：判對方獲勝",
+      "forfeit": "判負：第二次中途離開"
+    },
+    "queued": "追進度中：接下來由機器人打",
+    "playingNow": "機器人正在打",
+    "waiting": "等待聯賽",
+    "admins": "這場比賽在機器人的伺服器上中斷了（{{why}}）。會再試一次，如果一直失敗，聯賽會根據報告判定結果。",
+    "settled": "機器人的伺服器沒能打完這場比賽，所以聯賽根據報告判定了結果。",
+    "yours": "你的聯賽之夜",
+    "toPlay": "在你的聯賽之夜之後",
+    "levelTitle": "比賽模擬",
+    "levelNote": "聯賽裡其他比賽要怎麼打。隨時可以改；已經打完的比賽會保留結果。",
+    "levels": {
+      "quick": {
+        "name": "快速",
+        "text": "從不跑伺服器。其他所有比賽都直接來自聯賽報告，馬上出結果。"
+      },
+      "light": {
+        "name": "輕度",
+        "text": "只有你自己跳過的晚上由機器人打。其餘都來自聯賽報告。"
+      },
+      "balanced": {
+        "name": "均衡",
+        "text": "你的宿敵和你下一個對手的比賽，由機器人在隱藏伺服器上一場一場打。其餘都來自聯賽報告。"
+      },
+      "full": {
+        "name": "完整",
+        "text": "每場比賽都由機器人打。適合效能強的電腦：每晚大約有半小時機器人在背景打比賽。"
+      }
+    },
+    "levelAlways": "你在遊戲裡時機器人絕不會打比賽，你也可以在「首頁」暫停它們。",
+    "levelSaved": "比賽模擬：{{level}}。",
+    "saving": "儲存中…",
+    "news": "聯賽新聞",
+    "noNews": "還沒有新聞。第一週結果出來就會有了。",
+    "fromReport": "（來自聯賽報告）",
+    "ended": {
+      "champions": "{{league}} 冠軍。誰去把積分榜印出來裱框。",
+      "final": "{{league}} 亞軍。差那麼一點，還有人為此在論壇發了一篇文。",
+      "semi": "在 {{league}} 準決賽出局。",
+      "missed": "沒進季後賽。第五名，那種感覺你懂的。",
+      "missedPlace": "沒進季後賽：{{league}} {{place}}。"
+    },
+    "goesOn": "在第 {{round}} 回合中斷：從那裡接著打",
+    "pausedQueued": "等待中（已暫停）",
+    "pause": "暫停聯賽比賽",
+    "resume": "繼續聯賽比賽",
+    "paused": "已暫停。在你繼續之前，不會開始任何聯賽比賽。",
+    "resumed": "聯賽比賽繼續進行。",
+    "pauseNote": "它們在背景執行，你在玩的時候絕不會跑。暫停會停下正在打的那場；之後從最後一個回合接著打。",
+    "pausedNote": "已暫停：積分榜在等它們。"
+  },
+  "scout2": {
+    "matchHabits": "下面是 {{clan}} 的習慣，也就是你聯賽之夜的對手：約戰沒有偵察報告。",
+    "lead": "數值都是機器人真正的設定。你親眼看過的是準確的；其餘是偵察得到的範圍。",
+    "people": "可偵察的人",
+    "looking": "在找戰隊",
+    "nobody": "現在沒有人在找戰隊。試訓期間，人選會出現在 #findclan。",
+    "theirFive": "{{clan}} 的先發五人",
+    "tryoutsOn": "試訓：已簽 {{count}} 人，第一晚前需要 {{need}} 人。",
+    "none": "還沒有可偵察的人。",
+    "posAim": "{{pos}}，瞄準 {{aim}}",
+    "status": {
+      "seen": "試訓時看過",
+      "report": "已偵察",
+      "unknown": "還沒偵察",
+      "theirs": "效力於 {{clan}}"
+    },
+    "src": {
+      "seen": "試訓時看過，準確。",
+      "report": "來自偵察報告。試訓之夜範圍會縮小。",
+      "unknown": "只有 #findclan 的貼文，範圍很大。",
+      "theirs": "效力於 {{clan}}，準確。",
+      "yours": "你的選手，準確。"
+    },
+    "yourPos": "你的{{pos}}",
+    "compare": "{{a}} 與 {{b}} 比較",
+    "legend": {
+      "known": "已知",
+      "range": "偵察範圍",
+      "needs": "位置需求"
+    },
+    "needs": "這個位置需要 {{n}}",
+    "posNeeds": "{{pos}}需要 {{n}}+",
+    "what": {
+      "aim": "瞄準誤差、甩槍、點射",
+      "reflexes": "反應時間",
+      "nerve": "上頭、慌張、殘局",
+      "teamwork": "補槍、照方案走",
+      "aggression": "探頭和前壓",
+      "utility": "道具丟得準不準"
+    },
+    "words": {
+      "aim": {
+        "0": "常常打空",
+        "1": "打得到身體",
+        "2": "會點射爆頭",
+        "3": "甩槍很準"
+      },
+      "reflexes": {
+        "0": "開槍很慢",
+        "1": "有點慢",
+        "2": "反應快",
+        "3": "第一槍超快"
+      },
+      "nerve": {
+        "0": "很快就上頭",
+        "1": "第四回合就上頭",
+        "2": "很穩",
+        "3": "1v1 很冷靜"
+      },
+      "teamwork": {
+        "0": "獨行俠",
+        "1": "偶爾補槍",
+        "2": "叫了才補",
+        "3": "每次都補"
+      },
+      "aggression": {
+        "0": "很會躲",
+        "1": "有耐心",
+        "2": "會挑時機",
+        "3": "永遠第一個衝"
+      },
+      "utility": {
+        "0": "買了閃光忘記丟",
+        "1": "有一顆好閃",
+        "2": "煙丟在該丟的地方",
+        "3": "每顆道具都有用"
+      }
+    },
+    "form": "狀態",
+    "formNote": "最近 3 晚，依結果計算",
+    "noForm": "還沒打過",
+    "rising": "上升中",
+    "cooling": "降溫中",
+    "deciding": "關鍵差距",
+    "aimClose": "瞄準差不多。",
+    "decidingLine": "{{stat}} {{a}}，{{name}} 是 {{b}}。",
+    "invite": "邀請參加試訓之夜",
+    "report": "取得偵察報告",
+    "habits": "{{clan}} 的習慣"
+  },
+  "practice2": {
+    "thursday": "週四",
+    "headA": "{{day}}是",
+    "scrim": "約戰",
+    "scrimTerm": "跟另一支戰隊練習。不計入積分榜；能練你的方案，也會影響狀態、士氣和你的約戰口碑。",
+    "headB": "之夜。",
+    "step1": "在下方約一個對手，或選一支陪練戰隊；",
+    "step2": "走位演練或陪練戰隊的話，勾選要練的方案；",
+    "step3": "親自上場或觀戰。",
+    "headC": "練過的方案在正式比賽中會打得更好。",
+    "topic": "貼文格式：人數、地區、伺服器、地圖、程度。不准開外掛 不准蹲點 不准 kevin",
+    "postIn": "在 {{chan}} 貼文",
+    "post1": "[{{tag}}] 徵約戰 {{day}} 晚上 9 點 5v5 {{map}} {{division}} 程度 我們伺服 打 {{foe}} 前熱身一下",
+    "post2": "{{clan}} 還要打嗎 {{map}} 你們伺服",
+    "posted": "已貼到 #find-a-scrim。",
+    "offers": "{{day}}的邀約",
+    "offerLine": "{{region}}。{{map}}，{{rounds}} 回合。",
+    "dryOn": "你的先發五人在 {{map}} 上把方案走一遍。",
+    "sameClan": "第 {{week}} 週你們會跟對方比賽。雙方都會摸清彼此。",
+    "booked": "已約好",
+    "noOffers": "本週沒有約好的約戰。",
+    "setup": "練習設定",
+    "kinds": {
+      "dryrun": {
+        "name": "走位演練",
+        "text": "你的先發五人把方案走一遍，沒有敵人。熟悉路線、時間點和投擲。"
+      },
+      "scrim": {
+        "name": "約戰",
+        "booked": "{{clan}}，{{day}}，{{rounds}} 回合。",
+        "none": "對上 #find-a-scrim 裡的一支戰隊。",
+        "noneWhy": "沒有約好的約戰：在上面的 #find-a-scrim 貼文約一場。"
+      },
+      "spar": {
+        "name": "陪練戰隊",
+        "text": "一支機器人戰隊，打法風格由你選。"
+      }
+    },
+    "like": "模仿 {{clan}}",
+    "fromScouting": "來自偵察",
+    "map": "地圖",
+    "mapNote": "練習使用下一場比賽的地圖。",
+    "drill": "要練的方案",
+    "drillNone": "還沒有人跑過方案：打完第一晚就會熟悉戰術本。",
+    "drillNote": "一個都沒勾：會把整本戰術本都跑一遍。",
+    "start": {
+      "dryrun": "設定好並進入這一晚",
+      "scrim": "設定好並進入這一晚",
+      "spar": "設定好並進入這一晚"
+    },
+    "knows": "熟練度",
+    "knowsNote": "每個選手對每個方案有多熟，0 到 100。越高越能準時到點、準時會合、道具丟得準。走位演練和約戰會提高它，方案太久沒用就會下降。",
+    "knowsLegend": "綠色數字：你選的方案本週預計能提升多少。紅色：太久沒用而下降。",
+    "bench_other": "{{name}} 在替補席上，不會提升。",
+    "coachTitle": {
+      "scrim": "教練：上一場約戰",
+      "match": "教練：上一場比賽",
+      "practice": "教練：上一次練習",
+      "none": "教練"
+    },
+    "coachWon": "vs {{clan}}，{{map}}，以 {{us}} : {{them}} 獲勝",
+    "coachLost": "vs {{clan}}，{{map}}，以 {{us}} : {{them}} 落敗",
+    "coachDrew": "vs {{clan}}，{{map}}，{{us}} : {{them}}",
+    "coachNone": "打完第一晚後就會有教練筆記。",
+    "scrimPlans": "約戰打的是你平常的方案。想練你挑的方案，就選走位演練或陪練戰隊。",
+    "howItWorks": "運作方式",
+    "bookedLine": "已約好：{{clan}}，{{day}}。",
+    "openFind": "#find-a-scrim 和其他邀約 ›"
+  },
+  "league2": {
+    "nextMatch": "你的下一場比賽",
+    "getReady": "做好準備",
+    "whereWeek": "第 {{week}}／{{weeks}} 週，地圖 {{map}}。",
+    "where": {
+      "semi": "準決賽，地圖 {{map}}。",
+      "final": "決賽，地圖 {{map}}。"
+    },
+    "whereLan": "{{worldLan}}，地圖 {{map}}。",
+    "stakes": {
+      "unbeaten": "{{clan}} 整季一場都沒輸。",
+      "winless": "{{clan}} 還沒贏過任何一場。",
+      "top": "{{clan}} 積分榜第一。",
+      "rival": "{{clan}} 是你們的宿敵。"
+    },
+    "endedTitle": {
+      "champions": "冠軍",
+      "final": "亞軍",
+      "semi": "準決賽出局",
+      "missed": "沒進季後賽"
+    },
+    "topFour": "{{n}} 隊中前四名晉級",
+    "weekByTable": "第 {{week}} 週：依積分榜",
+    "wonIt": "{{stage}}：{{clan}}",
+    "withoutYou": "沒有你參與。",
+    "withoutYouWon": "沒有你參與。{{clan}} 奪冠。",
+    "playoffs": "季後賽",
+    "flyOut": "冠軍飛往會場",
+    "titleDecided": "前四名打季後賽",
+    "worldFinals": "{{worldLan}}",
+    "ballroom": "鹿特丹的一間宴會廳",
+    "semi": "準決賽",
+    "final": "決賽",
+    "groups": "分組賽",
+    "grandFinal": "總決賽",
+    "cutNote": "虛線以上進季後賽。",
+    "mapLabel": "各地區的世界地圖，標出通往 {{worldLan}} 的路",
+    "regionsLabel": "地區",
+    "home": "你的地區",
+    "fromThere": "來自這裡：{{clans}}。",
+    "regions": {
+      "na": {
+        "name": "北美",
+        "note": "每支戰隊都有一個 Kevin。有的還有兩個。"
+      },
+      "sa": {
+        "name": "南美",
+        "note": "網咖按小時計費，所以每回合都在 rush。"
+      },
+      "eu": {
+        "name": "西歐",
+        "note": "一台 vent 伺服器裡九種語言，全都在罵髒話。"
+      },
+      "ee": {
+        "name": "東歐",
+        "note": "冰冷的房間，燙手的槍管，全隊共用一份遊戲。"
+      },
+      "as": {
+        "name": "亞洲",
+        "note": "聯賽開打以來就沒人睡過覺。"
+      },
+      "me": {
+        "name": "非洲與中東",
+        "note": "電來了比賽才開始。"
+      },
+      "oc": {
+        "name": "大洋洲",
+        "note": "他們的 ping 長得像電話號碼。照樣贏。"
+      }
+    },
+    "simNow": "比賽模擬：{{level}}。",
+    "toSettings": "Career 設定",
+    "past": {
+      "title": "聯賽歷史",
+      "line": "{{year}} 年{{season}}：{{w}} 在決賽以 {{ws}}-{{ls}} 擊敗 {{l}}",
+      "lineLeague": "{{year}} 年{{season}}，{{league}}：{{w}} 在決賽以 {{ws}}-{{ls}} 擊敗 {{l}}",
+      "before": "你來之前",
+      "founded": "{{league}} 始於 {{year}} 年春季。",
+      "rivalry": "{{a}} 和 {{b}} 已經在 {{finals}} 次決賽中交手。",
+      "older_other": "還有 {{count}} 個賽季"
+    }
+  },
+  "worldView": {
+    "title": "地區盃",
+    "info": "每個地區會在賽季後段讓最強的四支戰隊打一場盃賽：先打準決賽，再打決賽和季軍戰。冠軍會和你所在地區的前兩名一起飛往 {{worldLan}}。",
+    "path": {
+      "top": "你的地區有兩隊飛往 {{worldLan}}：{{top}} 冠軍和 {{cup}} 冠軍。兩個都拿下的話，亞軍也能去。",
+      "wildcard": "第 {{week}} 週後在 {{division}} 排第一，你就能拿到 {{cup}} 的外卡，對上地區三支最強戰隊。打進決賽就能飛往 {{worldLan}}。",
+      "watch": "你所在地區的強隊參加 {{cup}}：照紙面實力是 {{top}} 的前四名。兩支決賽隊伍飛往 {{worldLan}}。頂級之下一個級別的第一名能拿到外卡。"
+    },
+    "drawnAfter": "盃賽在第 {{week}} 週後抽籤。第 {{semi}} 週打準決賽，之後打決賽。",
+    "youreIn": "你入選了",
+    "how": {
+      "table": "前四名",
+      "wildcard": "外卡",
+      "paper": "紙面最強",
+      "top": "地區最強"
+    },
+    "semi": "準決賽 {{n}}",
+    "final": "決賽",
+    "third": "季軍戰",
+    "yourNight": "你的比賽",
+    "star": "王牌：{{name}}",
+    "strengthTip": "紙面實力有多強（先發五人的實力，0-100）",
+    "toBeat": "頭號勁敵：{{clan}}。",
+    "unknown": "第 {{week}} 週後 {{cup}} 抽籤時，才會知道參賽的強隊。",
+    "bestOf": "{{region}} 最強",
+    "othersLabel": "其他地區的盃賽",
+    "cupDrawn": "已抽籤",
+    "cupSemisOn": "準決賽",
+    "cupFinalOn": "即將決賽",
+    "cupWon": "{{clan}} 奪冠",
+    "cupWonLine": "{{clan}} 贏得 {{cup}}。{{second}} 拿下亞軍。",
+    "onServer": "由機器人在隱藏伺服器上打",
+    "fieldTitle": "誰會飛往 {{worldLan}}",
+    "fieldSoon": "所有地區盃結束後確定（頂級聯賽還要等決賽打完）。",
+    "field": {
+      "champion": "{{top}} 冠軍",
+      "runnerUp": "{{top}} 亞軍",
+      "cup": "{{cup}} 冠軍",
+      "cupRunnerUp": "{{cup}} 亞軍",
+      "instead": "頂替你"
+    },
+    "waitingField_other": "你確定會去，但抽籤要等 {{count}} 場還在進行的地區盃比賽。",
+    "waitingFieldMaybe": "如果 {{champion}} 也拿下 {{cup}}，你也能去。比賽還在進行。",
+    "waitingFieldMaybeInCup": "如果你贏下 {{cup}}，或 {{champion}} 贏下它，你也能去。比賽還在進行。",
+    "settle_other": "不等了：根據報告判定 {{count}} 場比賽",
+    "settling": "判定中…",
+    "settled": "已根據報告判定。",
+    "lanAway": "沒有你參與，每個聯賽週打一個分組賽日。機器人會像打聯賽比賽那樣打。",
+    "lanStayed": "你留在家裡。比賽會在沒有你的情況下進行。",
+    "lanChampion": "{{clan}} 是世界冠軍。",
+    "historyTitle": "{{worldLan}}",
+    "historyLine": "{{year}} 年{{season}}：{{clan}} 世界冠軍，{{second}} 亞軍。",
+    "historyCups": "盃賽：{{cups}}。",
+    "youThere": {
+      "champions": "你們奪冠了。",
+      "final": "你們拿下亞軍。",
+      "semi": "你們打進了準決賽。",
+      "group": "你們在分組賽出局。"
+    },
+    "irc": {
+      "cupIn": "我們進 {{cup}} 了！！ 四隊 冠軍飛去世界總決賽",
+      "flyOut": "世界總決賽！！ 我們要去了 誰去找一下護照",
+      "cupDone": {
+        "won": "我們拿下 {{cup}} 了！！！ ${{prize}} 加獎盃 還有機票",
+        "final": "{{cup}} 決賽輸了 不過有 ${{prize}} gg",
+        "third": "{{cup}} 第三 ${{prize}} 還不算太糟",
+        "fourth": "{{cup}} 第四 我們會再回來"
+      }
+    },
+    "money": {
+      "cupPrize": "{{name}} 獎金"
+    },
+    "site": {
+      "cup": "{{winner}} 贏得 {{cup}}"
+    }
+  },
+  "news": {
+    "cupDrawn": "{{cup}} 抽籤結果：{{clans}}。兩支決賽隊伍將飛往 {{worldLan}}。",
+    "cupDrawnIn": "你入選了 {{cup}}：{{clans}}。奪冠就能飛往 {{worldLan}}。",
+    "cupWon": "{{clan}} 贏得 {{cup}}，決賽以 {{ws}}-{{ls}} 擊敗 {{l}}。",
+    "cupWonForfeit": "{{l}} 決賽被判負，{{clan}} 以 {{ws}}-{{ls}} 贏得 {{cup}}。",
+    "cupWonNoShow": "{{clan}} 贏得 {{cup}}：{{l}} 決賽根本沒出現。",
+    "cupAbroad": "{{clan}} 贏得 {{cup}}，飛往 {{worldLan}}。",
+    "worldsField": "{{worldLan}} 參賽隊伍：{{clans}}。",
+    "worldChampion": "{{clan}} 是世界冠軍。",
+    "win": "{{w}} 在 {{map}} 以 {{ws}}-{{ls}} 擊敗 {{l}}。",
+    "rout": "{{w}} 以 {{ws}}-{{ls}} 輾壓 {{l}}。誰去看看 {{l}} 還好嗎。",
+    "close": "{{w}} 以 {{ws}}-{{ls}} 險勝 {{l}}。沒人睡得著。",
+    "upset": "爆冷：{{w}} 以 {{ws}}-{{ls}} 擊敗 {{l}}。論壇炸鍋了。",
+    "draw": "{{w}} 和 {{l}} 打成 {{ws}}-{{ls}} 平手。",
+    "forfeit": "{{l}} 被判負，{{w}} 在 {{map}} 以 {{ws}}-{{ls}} 擊敗 {{l}}。",
+    "forfeitFinal": "{{l}} 決賽被判負，{{w}} 以 {{ws}}-{{ls}} 奪冠。",
+    "noShow": "{{l}} 對上 {{w}} 時根本沒出現。判 {{w}} 以 {{ws}}-{{ls}} 獲勝。",
+    "noShowFinal": "{{l}} 決賽根本沒出現。{{w}} 以 {{ws}}-{{ls}} 奪冠。",
+    "top": "{{clan}} 以 {{won}}-{{lost}} 領跑積分榜。",
+    "unbeaten": "{{clan}} 打了 {{played}} 場依然不敗。",
+    "champions": "{{clan}} 是冠軍。",
+    "week": "第 {{week}} 週",
+    "rivalLoss": "{{clan}} 以 {{them}}-{{us}} 贏了你們。這場他們會掛在嘴邊好幾週。宿敵就此誕生。",
+    "rivalWin": "你們以 {{us}}-{{them}} 險勝 {{clan}}。對方很不服氣。宿敵就此誕生。",
+    "promoted": "{{clan}} 升上 {{league}}，拿到 ${{prize}} 獎金。",
+    "relegated": "{{clan}} 降到 {{league}}。沒人在討論這件事。所有人都在討論這件事。",
+    "stayed": "{{clan}} 下一季繼續留在 {{league}}。",
+    "mapsChanged": "{{year}}：聯賽地圖池調整。加入：{{came}}。移除：{{went}}。",
+    "lastYear": "{{year}}：大家都說這是最後一個輝煌的年頭。好好把握。",
+    "past": {
+      "lastFinal": "上一季決賽：{{w}} 以 {{ws}}-{{ls}} 擊敗 {{l}}。",
+      "dynasty": "聯賽 {{seasons}} 個賽季裡，{{clan}} 拿了 {{titles}} 座冠軍。人人都想當終結他們的那支戰隊。",
+      "rivalry": "又是 {{a}} 對 {{b}}？他們已經在 {{finals}} 次決賽中交手。",
+      "retired": "{{name}}（{{clan}}）在 {{year}} 年退休。論壇到現在還在吵有沒有人槍法比這位更好。",
+      "rules": "{{year}}：聯賽比賽採用 MR{{rounds}}，地圖池是 {{maps}}。"
+    }
+  },
+  "pastSeasons": {
+    "title": "過去的賽季",
+    "sub": "本季之前的每個賽季：最後的結果、精彩的夜晚和當時的休息室。戰隊的其他往事連結在下方。",
+    "yours": "你的賽季",
+    "none": "你的第一個賽季還沒結束。結束後會出現在這裡：你的名次、能在重播中觀看的精彩夜晚，還有當時的休息室。",
+    "locker": "當時的休息室（{{season}}）›",
+    "more": "更多往事",
+    "last": "上一季：{{line}}",
+    "lineNone": "你打完的每個賽季、你來之前的歷屆聯賽冠軍，以及 {{worldLan}}。",
+    "open": "所有過去的賽季 ›",
+    "links": {
+      "scoreboards": {
+        "name": "計分板截圖",
+        "what": "每一晚最終計分板的截圖。"
+      },
+      "trophies": {
+        "name": "獎盃",
+        "what": "戰隊贏得的東西，以及因此解鎖的外觀。"
+      },
+      "rivals": {
+        "name": "宿敵",
+        "what": "和你們老是碰到的戰隊的交手記錄。"
+      },
+      "stats": {
+        "name": "你的統計檔",
+        "what": "每個賽季的選手、比賽和積分榜，可以匯入試算表。"
+      },
+      "hall": {
+        "name": "名人堂",
+        "what": "每個 Career 的精彩時刻、墓園和終章，都在 Career 列表頁面裡。"
+      }
+    }
+  },
+  "recruit": {
+    "title": "招募",
+    "sub": "新選手怎麼加入 {{clan}}，以及現在開放了哪些管道。",
+    "tryouts": "試訓",
+    "tryoutsWhat": "來自 #findclan 的人選。在試訓之夜看對方打，或讀一份報告，然後簽下。",
+    "tryoutsOpen_other": "開放中：{{count}} 個人選在等。",
+    "tryoutsClosed": "現在關閉中。你找人進來（建立選手）時會開放，或在換季時有人退休讓戰隊缺人時開放。",
+    "openTryouts": "開啟試訓 ›",
+    "transfers": "轉會",
+    "transfersWhat": "去挖別隊的選手。忠誠度、錢和對方記得的事決定成不成。",
+    "transfersOpen_other": "開放中：距離陣容鎖定還有 {{count}} 週。",
+    "transfersLocked": "陣容已鎖定，休賽季才會開放。",
+    "transfersOff": "這個 Career 裡已關閉：轉會屬於「完整」生動世界的一部分。",
+    "livingWorld": "生動世界 ›",
+    "openTransfers": "開啟轉會 ›",
+    "make": "建立選手",
+    "makeWhat": "在預算內照你的設計打造。會以人選身分加入試訓，你再到那裡簽下。",
+    "makeHere": "見下方。",
+    "openMake": "建立選手 ›"
+  },
+  "tryouts": {
+    "title": "試訓",
+    "note": "{{tag}} 的陣容。一支戰隊要五個人：你加上四個。第五個坐替補席。",
+    "noteCoach": "{{tag}} 的陣容。你在場邊當教練，所以戰隊需要五名選手。第六個坐替補席。",
+    "needLeft_other": "你已經簽了 {{signed}}／{{need}} 人。第一晚前再簽 {{count}} 人。",
+    "ready": "已簽 {{count}} 人。你可以打比賽了；除了你最多 {{max}} 人。",
+    "candidates": "#findclan",
+    "candidatesNote": "在找戰隊的人。你還不知道他們的數值：讀一份報告，或辦一場試訓之夜親眼看看。",
+    "none": "現在沒有人在找戰隊。",
+    "report": "讀報告",
+    "night": "試訓之夜",
+    "sign": "簽下他",
+    "settingUp": "安排中…",
+    "signed": "{{name}} 加入了戰隊。",
+    "nightOn": "和 {{name}} 的試訓之夜在「首頁」：親自上場、觀戰或交給機器人。",
+    "oneOn": "「首頁」上已經有一場試訓之夜，先打完再辦下一場。",
+    "reportLine": "報告說：最強的是{{best}}，最弱的是{{worst}}。",
+    "tryoutLine": "試訓之夜：{{k}} 擊殺，{{d}} 死亡（{{us}} - {{them}}）。",
+    "known": {
+      "unknown": "大家對他的評價：粗略的猜測。",
+      "report": "來自報告：更接近了，但還不準確。",
+      "seen": "你親眼看過他打：這些是他真正的數值。",
+      "unknown_f": "大家對她的評價：粗略的猜測。",
+      "seen_f": "你親眼看過她打：這些是她真正的數值。"
+    },
+    "cond": {
+      "starter": "要先發才肯加入。",
+      "awp": "只當狙擊手才肯加入。",
+      "fee": "要 ${{fee}} 繳網路費。",
+      "starter_f": "要先發才肯加入。",
+      "fee_f": "要 ${{fee}} 繳網路費。"
+    },
+    "lines": {
+      "0": "找戰隊 有麥 有自己的伺服（我哥的）",
+      "1": "找認真的戰隊 我一天練 6 小時 我媽說是 4 小時",
+      "2": "前 cal 選手 哪個 cal？重要嗎",
+      "3": "槍法好 脾氣差 槍法還在練",
+      "4": "什麼位置都可以 只要是狙",
+      "5": "要找 10 點以後打的戰隊 我要上學",
+      "6": "我們網咖的殺人王 總共才 3 個人",
+      "7": "話少 可靠 耳機是好的"
+    },
+    "irc": {
+      "open": {
+        "0": "現在在 #{{chan}} 聊天",
+        "1": "頻道主題：「本週試訓 缺 4 個 滑鼠自備」"
+      },
+      "topicFull": "頻道主題改為：「陣容已滿 徵約戰 密隊長」",
+      "joined": "{{name}} 加入了戰隊",
+      "great": "{{name}} 試訓打了 {{k}}-{{d}}。快簽，不然要被別人搶走了。",
+      "fine": "{{name}} 試訓打了 {{k}}-{{d}}。穩。不嚇人，也不差。",
+      "rough": "{{name}} 試訓打了 {{k}}-{{d}}。他怪滑鼠。那支滑鼠明明很好。",
+      "reopen": "試訓又開了 缺 {{need}} 個 #findclan 很熱鬧",
+      "reopenBench": "試訓又開了 替補還能再收 {{room}} 個 #findclan 很熱鬧",
+      "great_f": "{{name}} 試訓打了 {{k}}-{{d}}。快簽，不然要被別人搶走了。",
+      "rough_f": "{{name}} 試訓打了 {{k}}-{{d}}。她怪滑鼠。那支滑鼠明明很好。"
+    },
+    "sign_f": "簽下她"
+  },
+  "scout": {
+    "title": "偵察：{{clan}}",
+    "note": "對方每回合打什麼，來自你們對上他們的 {{nights}} 晚，以及他們的 {{matches}} 場聯賽比賽。",
+    "onT": "T 方",
+    "onCT": "CT 方",
+    "runs": "{{of}} 個回合中用了 {{runs}} 次，贏 {{won}} 次",
+    "read": "教練：{{clan}} 打 T 時最常去 {{site}}。你們打 CT 時在 {{site}} 的入口放三個人。"
+  },
+  "seasons": {
+    "spring": "春季",
+    "summer": "夏季",
+    "fall": "秋季",
+    "winter": "冬季"
+  },
+  "moreLeague": {
+    "when": {
+      "thisWeek": "本週",
+      "lastWeek": "上週",
+      "week": "第 {{week}} 週",
+      "long": "{{year}} 年{{season}}，第 {{week}} 週"
+    },
+    "forum": {
+      "title": "聯賽論壇與新聞",
+      "sub": "聯賽論壇和圈內新聞網站，內容都依真實發生的事撰寫。看著好玩就好；你永遠不用發文。",
+      "forums": "開啟聯賽論壇",
+      "division": "{{division}} 級別",
+      "general": "綜合討論",
+      "state": "新文章",
+      "thread": "主題／發文者",
+      "replies": "回覆",
+      "views": "瀏覽",
+      "lastPost": "最後發表",
+      "by": "發文者",
+      "admin": "admin_Grumpf",
+      "anon": "小道消息",
+      "none": "還沒有文章。聯賽裡發生事情時就會出現：開外掛檢舉、轉會傳聞。",
+      "foot": "Powered by vBoard 3.0.1 · 線上使用者：{{online}}（{{members}} 位會員、{{guests}} 位訪客）",
+      "titles": {
+        "claim": "[{{tag}}] 開外掛",
+        "rumor": "傳聞：{{name}} 要去 {{them}}？",
+        "yours": "{{them}} 開外掛？",
+        "other": "綜合討論"
+      }
+    },
+    "news": {
+      "none": "還沒有頭條。你的戰績、爆冷、轉會、盃賽和檢舉都會出現在這裡。",
+      "comments": "留言",
+      "sub": {
+        "derby": "宿敵之夜。論壇接下來一週只會聊這個。",
+        "result": "{{map}} 上的聯賽之夜。",
+        "claim": "管理員會在一週內審查。",
+        "verdict_cleared": "管理員看過錄影了。結案。",
+        "verdict_notProven": "什麼都沒查到。討論串已鎖。",
+        "verdict_guilty": "本季剩下的比賽全部禁賽。",
+        "cup": "八支戰隊，一天打完，只有一個冠軍。",
+        "transfer": "圈內的轉會傳聞，證實了。"
+      }
+    },
+    "thread": {
+      "title": "主題：「{{title}}」",
+      "sub": {
+        "claim": "你們贏了之後被檢舉所引發的論壇風波。誰都不用發文：最後由管理員說了算。",
+        "rumor": "轉會傳聞。半個論壇的人都認識某個認識某人的人。",
+        "yours": "你們對他們的檢舉，以及管理員的說法。",
+        "other": "來自聯賽論壇。"
+      },
+      "admin": "聯賽管理員",
+      "guest": "訪客",
+      "joined": "註冊時間：{{when}}",
+      "posts": "文章：{{n}}",
+      "goneTitle": "討論串已不存在",
+      "gone": "論壇只保留最近十個討論串。這個已經沉下去了。",
+      "back": "回到論壇"
+    },
+    "rivals": {
+      "title": "宿敵",
+      "sub": "宿怨來自發生過的事：惜敗、爆冷、淘汰賽、跳槽到對面的選手、論壇筆戰。不再碰面就會慢慢淡掉。",
+      "noneTitle": "還沒有宿敵",
+      "none": "宿怨會自己產生：一場惜敗、一次爆冷、一場淘汰賽、一個跳槽到對面的選手、一次開外掛檢舉。打完你的賽季，它們就會出現在這裡。",
+      "meter": "宿怨程度",
+      "scale": {
+        "friendly": "友好",
+        "rivals": "對手",
+        "heated": "火藥味",
+        "badBlood": "積怨已深"
+      },
+      "tag": {
+        "derby": "德比戰",
+        "grudge": "宿怨之戰",
+        "next": "下一場"
+      },
+      "how": "樑子怎麼結下的",
+      "met_other": "交手 {{count}} 次：贏 {{w}}、輸 {{l}}",
+      "cools": "每週沒碰面就會淡一點",
+      "moments": "難忘時刻",
+      "noMoments": "還沒有難忘的事。膠著的比賽和宿敵之夜都會變成難忘時刻。",
+      "derbyTitle": "德比之夜",
+      "derby": {
+        "0": "兩邊都打得特別火：心態和侵略性都會小幅提升，對方也一樣。",
+        "1": "更多 HLTV 觀眾、fragwire 頭條和論壇熱議。",
+        "2": "前一晚在 #find-a-scrim 互嗆。",
+        "3": "里程碑會變成記憶和獎盃：第一次贏他們、5 連勝。"
+      },
+      "listTitle": "你們的宿敵",
+      "clan": "戰隊",
+      "h2h": "交手記錄",
+      "now": "現在",
+      "word": {
+        "grudge": "宿怨",
+        "derby": "德比",
+        "rivals": "對手",
+        "friendly": "友好：約戰夥伴",
+        "quiet": "平靜"
+      },
+      "listNote": "同時最多 {{max}} 個。等一段宿怨完全淡掉，可能會變成友好：對方會第一個回應你的約戰貼文。",
+      "looks": {
+        "champion": "冠軍",
+        "jersey": "穿隊服",
+        "sponsor": "有贊助"
+      }
+    },
+    "claim": {
+      "title": "開外掛檢舉：{{name}}",
+      "sub": "{{by}} 說你們以 {{us}} : {{them}} 贏他們那場，{{name}} 開外掛。聯賽管理員會在一週內審查。",
+      "subNoScore": "{{by}} 說你們贏他們那場，{{name}} 開外掛。聯賽管理員會在一週內審查。",
+      "underReview": "審查中",
+      "verdict": {
+        "cleared": "清白",
+        "notProven": "證據不足",
+        "guilty": "罪名成立"
+      },
+      "steps": "案件經過",
+      "step": {
+        "claim": "檢舉",
+        "claimText": "{{when}}。{{who}} 先在論壇發文，然後正式提出申請。",
+        "answer": "你的回應",
+        "answerText": "交錄影，或不交。在下一晚之前回應；沒回應的話，錄影會自動送出。",
+        "answerNoDemo": "那一晚沒有錄影，所以沒有東西可以交。",
+        "sent": "你交了錄影。",
+        "notSent": "沒有交錄影。",
+        "review": "管理員審查",
+        "reviewText": "兩位管理員會看。他們會在下一個比賽週做出決定。",
+        "verdict": "裁決",
+        "verdictText": "清白、證據不足或罪名成立。會貼在論壇和 fragwire 上。"
+      },
+      "verdictText": {
+        "cleared": "{{name}} 是清白的。檢舉方收到了警告。",
+        "notProven": "沒查到 {{name}} 有任何問題。大家都站在你這邊。",
+        "guilty": "{{name}} 本季剩下的比賽全部禁賽。"
+      },
+      "demoTitle": "交錄影給管理員",
+      "demoText": "Career 錄下了那一晚。管理員會從 {{name}} 的視角觀看。",
+      "noDemo": "Career 沒有錄下那一晚，所以沒有錄影可交。沒有錄影的話，裁決會是「證據不足」，大家還是會站在你這邊。",
+      "demoName": "{{us}} vs {{them}}，{{map}}，完整比賽",
+      "demoInfo": "{{rounds}} 回合，在你的伺服器上錄製",
+      "bestProof": "最佳證據",
+      "sentTag": "已交",
+      "send": "交出錄影",
+      "sending": "送出中…",
+      "dontSend": "什麼都不交",
+      "waitSent": "錄影已經交給管理員了，沒有別的事要做。",
+      "waitNotSent": "沒有交錄影。管理員會在沒有錄影的情況下決定。",
+      "nobodyCheats": "{{name}} 跟你戰隊裡每個人一樣是機器人：Career 裡沒有人開外掛。管理員怎麼判，取決於你提供的證據和你的口碑。",
+      "pm": "私訊",
+      "locker": "休息室",
+      "toThread": "看論壇討論串",
+      "canTitle": "可能的結果",
+      "can": {
+        "cleared": "有交錄影。檢舉反噬：{{by}} 收到警告，你的口碑上升。",
+        "notProven": "沒交錄影。被誣告照樣對你有利：大家會站在你這邊。",
+        "guilty": "只有自訂選手遠超聯賽水準、又沒交任何證據時才會發生。該選手會被禁賽。"
+      },
+      "delta": {
+        "cleared": "如果判清白：口碑 +8。贊助商和約戰夥伴都會注意到。",
+        "notProven": "如果證據不足：+1。大家會站在你這邊。",
+        "yours": "檢舉別隊開外掛：管理員查不到問題時 −6。"
+      },
+      "earlier": "過去的案件",
+      "when": "時間",
+      "who": "對象",
+      "result": "結果",
+      "pastWho": "{{name}}，檢舉方：{{by}}",
+      "pastRes": {
+        "cleared": "清白（錄影）",
+        "notProven": "證據不足",
+        "guilty": "罪名成立"
+      },
+      "youAccused": "你檢舉了 {{them}}",
+      "backfired": "反噬，−6",
+      "noEarlier": "沒有過去的案件。",
+      "noneTitle": "開外掛檢舉",
+      "noneSub": "沒有人指控你的戰隊。",
+      "none": "沒有針對 {{clan}} 的檢舉。這種事很少見：大勝一晚之後，被你們打敗的戰隊可能會說你們的王牌開外掛。真的發生時會出現在這裡和休息室，點一下就能回應。",
+      "them": {
+        "title": "檢舉對方開外掛",
+        "text": "只能檢舉贏過你們的戰隊，每季一次。Career 裡沒有人開外掛，所以管理員永遠查不到問題：結果只會反噬。",
+        "button": "檢舉開外掛",
+        "busy": "發文中…",
+        "ask": "要檢舉 {{name}} 開外掛嗎？Career 裡沒有人開外掛，所以管理員什麼都查不到：你會掉 6 點口碑，宿怨升溫，整個論壇都會看到。",
+        "ok": "送出檢舉",
+        "used": "你本季的檢舉次數已經用掉了。",
+        "nobody": "本季還沒有戰隊贏過你們。"
+      },
+      "shareBoard": "聯賽管理處",
+      "shareCharge": "賽後開外掛檢舉",
+      "shareDemo": "比賽錄影"
+    },
+    "rep": {
+      "title": "口碑",
+      "word": {
+        "shady": "可疑",
+        "unknown": "沒沒無聞",
+        "respected": "受人尊敬",
+        "famous": "大名鼎鼎"
+      }
+    },
+    "hltv": {
+      "title": "{{day}}：{{clan}}",
+      "titleNone": "HLTV 觀眾",
+      "sub": "預計聯賽 HLTV 上約有 {{n}} 人觀看。",
+      "subNone": "比賽、盃賽和 LAN 之夜會在聯賽 HLTV 上吸引觀眾。現在沒有即將到來的比賽。",
+      "versus": "vs",
+      "noNext": "沒有即將到來的比賽、盃賽或 LAN 之夜。",
+      "expected": "HLTV 預計觀眾",
+      "lastCrowd": "看了你們上一晚",
+      "lastTime": "上次 {{n}}",
+      "record": "{{division}} 紀錄：{{n}}",
+      "note": "有恩怨、積分榜名次懸而未決、你們口碑好、比分膠著時，觀眾都會變多。",
+      "whyTitle": "為什麼這麼多人",
+      "whyNone": "有比賽之夜快到時，這裡會逐項列出觀眾從哪裡來。",
+      "why": {
+        "base": "{{division}} 的固定觀眾",
+        "derby": "和 {{clan}} 的德比戰",
+        "grudge": "宿怨之戰：和 {{clan}} 積怨已深",
+        "topTwo": "{{division}} 前兩名碰頭",
+        "claim": "開外掛檢舉的討論串",
+        "rep": "你們的口碑：{{word}}",
+        "final": "決賽",
+        "close": "膠著的比賽"
+      },
+      "after": "賽後",
+      "bigTitle": "觀眾多能累積口碑",
+      "big": "超過 {{n}} 名觀眾：不論輸贏口碑 +3，贏了 +5。",
+      "sponsorTitle": "贊助商的興趣",
+      "avg": "你們本季的觀眾：",
+      "avgN": "平均 {{n}}",
+      "avgNone": "本季還沒有觀眾平均數。",
+      "sponsorText": "贊助商通常從 Main 開始找人；觀眾能吸引到這麼多的話，在 {{division}} 也會有贊助商找上門。",
+      "realSponsor": "你們的贊助商每個比賽週都會付錢（「戰隊資料」分頁）。",
+      "localName": "一家在地贊助商",
+      "localWants": "每週 ${{pays}}，隊服上印他們的標誌。條件：平均 {{n}}+ 名觀眾。",
+      "localHas": "每週付 ${{pays}}；隊服上印著他們的標誌。",
+      "sponsors": {
+        "pixelCorner": "Pixel Corner LAN cafe",
+        "byteBarn": "Byte Barn 電腦",
+        "cornerCafe": "Corner Cafe"
+      },
+      "dayTitle": "當天的比賽卡片",
+      "expectedLine": "HLTV 觀眾：預計約 {{n}} 人",
+      "crowdsTitle": "目前的觀眾",
+      "match": "比賽",
+      "viewers": "觀眾",
+      "vs": "vs {{clan}}",
+      "next": "（下一場）",
+      "about": "約 {{n}}",
+      "crowdsNone": "本季還沒有觀眾。",
+      "sparkLabel": "{{count}} 晚的觀眾數，從 {{from}} 到 {{to}}"
+    },
+    "cup": {
+      "title": "週末盃",
+      "sub": "一天、八支戰隊、單淘汰、先贏 13 回合。聯賽之外的比賽：有獎金和口碑，不計入積分榜。",
+      "subNone": "聯賽之外的一日盃賽：獎金、口碑和獎盃。不計入積分榜。",
+      "entry": "報名費 ${{n}}",
+      "entryPaid": "已付報名費 ${{n}}",
+      "prizeTag": "獎金 ${{n}} + 獎盃",
+      "prizeBig": "${{n}} + 獎盃",
+      "prizeNote": "冠軍：口碑 +6，獎盃櫃多一座獎盃。亞軍：${{runner}}。",
+      "offerText": "八支戰隊、三輪、一天打完。從戰隊基金出 ${{entry}} 報名（你們有 ${{fund}}）；你們的每一輪都是「本週」裡的一晚。冠軍拿 ${{prize}}，亞軍拿 ${{runner}}。也可以不參加：什麼都不會發生。",
+      "join": "報名，${{n}}",
+      "joining": "報名中…",
+      "skip": "不參加",
+      "noFund": "戰隊基金付不起 ${{n}} 的報名費（只有 ${{fund}}）。",
+      "none": "現在沒有盃賽。大約每 {{every}} 週會有一場：會出現在「首頁」和休息室裡。",
+      "off": "這個 Career 關閉了週末盃（「設定」的「生動世界與事件」）。",
+      "round": {
+        "1": "八強賽",
+        "2": "準決賽",
+        "3": "決賽"
+      },
+      "third": "盃賽季軍戰",
+      "roundShort": {
+        "1": "盃賽八強",
+        "2": "盃賽準決賽",
+        "3": "盃賽決賽"
+      },
+      "roundAt": "{{round}}，{{time}}",
+      "winnerOf": {
+        "2": "八強賽 {{n}} 勝方",
+        "3": "準決賽 {{n}} 勝方"
+      },
+      "bots": "機器人代打",
+      "live": "進行中",
+      "yourNight": "你們的比賽：在「首頁」",
+      "place": {
+        "won": "你們贏得了 {{name}}！",
+        "final": "你們輸了決賽。{{winner}} 奪冠。",
+        "semi": "準決賽出局。{{winner}} 奪冠。",
+        "quarter": "首輪出局。{{winner}} 奪冠。"
+      },
+      "placeShort": {
+        "won": "冠軍",
+        "final": "亞軍",
+        "semi": "準決賽",
+        "quarter": "八強"
+      },
+      "yoursTitle": "你們的盃賽",
+      "noHistory": "還沒打過盃賽。",
+      "every": "大約每 {{every}} 週會有一場新盃賽。已贏得盃賽：{{wins}}。",
+      "toWeek": "你們的盃賽之夜在「首頁」",
+      "howTitle": "盃賽日怎麼進行",
+      "how": {
+        "0": "你們的每一輪都是一晚：親自上場、觀戰或交給機器人，跟平常一樣。",
+        "1": "你在打的時候，其他比賽由機器人來打。",
+        "2": "盃賽日很操：每多打一輪就更累。本週的比賽在那之後。",
+        "3": "自己的節奏：這一天會等你。即時：比賽前一天的下午 2 點、5 點和晚上 8 點開打。"
+      }
+    },
+    "week": {
+      "restNight": "休息夜",
+      "rest": "休息",
+      "resting": "休息中…",
+      "restNow": "所有人休息，不花時間。",
+      "restLater": "你開始{{day}}的比賽時就會過去。",
+      "restLaterNone": "你開始下一晚時，休息夜就會過去。",
+      "restClock": "一個真正的空閒晚上：照時鐘過去。",
+      "rested": "所有人都休息好了。",
+      "restedInstead": "一場約戰改成了休息夜。",
+      "restOn": "休息，然後進入{{day}}",
+      "restInstead": "改成休息",
+      "wornOut_other": "{{names}} 累壞了",
+      "realtimeNote": "即時：這一週照時鐘走，所以休息夜就是一個真正的空閒晚上。"
+    },
+    "tired": {
+      "title": "疲勞程度",
+      "meter": "{{name}} 有多累",
+      "you": "精神飽滿。在 Career 裡你不會累；你的隊友會。",
+      "worn": "累壞了。會打得差一點，直到休息夜恢復大部分疲勞。",
+      "wornDay": "累壞了。會打得差一點，直到{{day}}的休息夜恢復大部分疲勞。",
+      "tired": "有點累，幾乎看不出來。",
+      "fine": "還好。",
+      "fresh": "精神飽滿。",
+      "makesTitle": "什麼會讓人累",
+      "makes": {
+        "0": "約戰：很累。聯賽之夜：有點累。練習之夜或 #pickup 路人局：一點點。",
+        "1": "週末盃那天，每打一輪都算一場比賽。",
+        "2": "周邊（一台好螢幕）能讓人累得慢一點。"
+      },
+      "restTitle": "休息夜有什麼用",
+      "rest": {
+        "0": "每個人的疲勞會減少大約三分之一。",
+        "1": "自己的節奏：不用等。點「休息」，或直接開始下一晚，它就會自己過去。",
+        "1rt": "即時：照時鐘走，前一晚過後一天就會過去。",
+        "2": "有人累壞時，推掉約戰去休息沒問題：沒人會有怨言。"
+      },
+      "chatTitle": "在 {{chan}}",
+      "chatNone": "頻道裡很安靜。",
+      "chatNote": "只是閒聊：不用回。"
+    }
+  },
+  "ladder": {
+    "divisions": {
+      "open": "Open",
+      "main": "Main",
+      "premier": "Premier",
+      "invite": "Invite"
+    },
+    "next": {
+      "up": "升級：下一季你們在 {{division}} 打。",
+      "down": "降級：下一季你們在 {{division}} 打。",
+      "same": "下一季你們留在 {{division}}。"
+    },
+    "start": "開始下一季",
+    "starting": "正在開始新賽季…",
+    "started": "新賽季開始了。同一支戰隊，新的賽程。",
+    "history": "打過的賽季",
+    "line": "{{year}} 年{{season}}，{{league}}：8 隊中排第 {{place}} 名，{{won}} 勝 {{lost}} 敗，{{ended}}。",
+    "replayNight": "重播：{{what}} vs {{vs}}",
+    "replayTitle": "{{what}} vs {{vs}}，來自之前的賽季",
+    "ended": {
+      "champions": "奪冠",
+      "final": "決賽落敗",
+      "semi": "準決賽出局",
+      "missed": "沒進季後賽"
+    }
+  },
+  "money": {
+    "title": "戰隊基金",
+    "note": "每個比賽週：隊員每人出 ${{chip}}（在鬧脾氣的不算），基金用來付這些。",
+    "items": {
+      "server": {
+        "name": "你們的伺服器（每週 ${{cost}}）",
+        "text": "沒有的話就去對方的伺服器打，整週都會有人抱怨 ping。"
+      },
+      "vent": {
+        "name": "Vent（每週 ${{cost}}）",
+        "text": "沒有的話戰隊只能打字報點。每個人都會更煩躁一點。"
+      }
+    },
+    "sponsors": {
+      "lanCafe": "贊助商：街口那家網咖",
+      "headsets": "贊助商：一個耳機品牌",
+      "hardware": "贊助商：一個硬體品牌"
+    },
+    "sponsorText": "每週付 ${{pays}}，要看成績。",
+    "lastWeek": "上週",
+    "chipIn": "{{count}} 名隊員出了錢",
+    "drift": "零錢和小額捐款",
+    "sponsor": "{{who}}",
+    "server": "伺服器",
+    "vent": "Vent",
+    "no_server": "本週沒有伺服器",
+    "no_vent": "本週沒有 Vent",
+    "broke": "（基金付不出來）",
+    "seasonPrize": "{{name}} 的獎金",
+    "leagueEntry": "{{name}} 的報名費",
+    "worldsTrip": "{{worldLan}}：旅費和報名費",
+    "worldsPrize": "{{worldLan}} 獎金",
+    "kept": {
+      "server": "伺服器保住了。",
+      "vent": "Vent 保住了。"
+    },
+    "dropped": {
+      "server": "伺服器沒了。去別人的地盤，忍別人的 ping。",
+      "vent": "Vent 沒了。只能打字了。"
+    }
+  },
+  "worlds": {
+    "title": "{{worldLan}}",
+    "invited": "你們打進了 Invite 決賽：受邀參加 {{worldLan}} LAN。機票和報名費要從基金出 ${{cost}}。",
+    "invitedChampion": "你們贏得了 {{top}}：成為你們地區參加 {{worldLan}} LAN 的兩支戰隊之一。",
+    "invitedCup": "你們贏得了 {{cup}}：成為你們地區參加 {{worldLan}} LAN 的兩支戰隊之一。",
+    "invitedCupRunnerUp": "你們打進了 {{cup}} 決賽：成為你們地區參加 {{worldLan}} LAN 的兩支戰隊之一。",
+    "invitedRunnerUp": "你們是 {{top}} 亞軍，而冠軍又拿下了 {{cup}}，所以第二張門票歸你們：你們要去 {{worldLan}} LAN 了。",
+    "invitedField": "你們入圍了 {{worldLan}}：受邀參加 LAN。",
+    "invitedCost": "機票和報名費要從基金出 ${{cost}}。",
+    "go": "去 LAN（${{cost}}）",
+    "stay": "留在家裡",
+    "stayNote": "留在家裡的話，你們的名額會讓給同地區的下一支戰隊。這無法復原。",
+    "stayNoteInstead": "留在家裡的話，{{clan}} 會頂替你們參加。這無法復原。",
+    "stayAsk": "要留在家裡嗎？你們的名額會讓給同地區的下一支戰隊，LAN 會在沒有你們的情況下開始。之後不能再改。",
+    "stayAskInstead": "要留在家裡嗎？你們的名額會讓給 {{clan}}，LAN 會在沒有你們的情況下開始。之後不能再改。",
+    "stayOk": "確定留在家裡",
+    "short": "基金只有 ${{fund}}，旅費要 ${{cost}}。先贏點錢，或留在家裡。",
+    "note": "八支戰隊，分成兩個四隊小組（組內單循環），每組前兩名進準決賽，然後是決賽。準決賽和決賽打 BO3，地圖由 BP 決定。",
+    "vetoTitle": "對上 {{clan}} 的地圖 BP",
+    "vetoNote": "雙方各禁一張圖，你們先禁。剩下的三張依抽籤順序打。",
+    "struck": "{{clan}} 禁了 {{map}}",
+    "strike": "禁 {{map}}",
+    "group": "{{g}} 組",
+    "stage": {
+      "semi": "準決賽",
+      "final": "決賽"
+    },
+    "done": {
+      "go": "行李打包好了。宴會廳見。",
+      "stay": "你們留在家裡。LAN 照常進行。",
+      "strike": "已禁 {{map}}。"
+    },
+    "ended": {
+      "champions": "世界冠軍。${{prize}} 獎金，這件事大家會講一輩子。",
+      "final": "世界亞軍。${{prize}}，外加一篇感嘆差那麼一點的論壇文。{{champion}} 抱走了獎盃。",
+      "semi": "準決賽出局。${{prize}}。{{champion}} 奪冠。",
+      "group": "分組賽出局。自助餐很好吃。{{champion}} 奪冠。"
+    },
+    "titleLast": "{{worldLan}}：最後一屆大型 LAN"
+  },
+  "talk": {
+    "raw": "{{text}}",
+    "orType": "或自己打字回答",
+    "sayTo": "對 {{name}} 說點什麼",
+    "send": "傳送",
+    "counted": "視為：{{choice}}",
+    "away": "{{name}} 不在",
+    "typing": "{{name}} 正在輸入…",
+    "aiHint": "對方會用預先寫好的台詞回答。開啟 AI 對話，就能回應你實際打的字。",
+    "aiHintLink": "AI 對話",
+    "w": {
+      "warm": [
+        "哈哈 謝啦兄弟",
+        "感恩",
+        "穩啦 我們可以",
+        "<3",
+        "有你在真好",
+        "我也是 今晚衝一波"
+      ],
+      "cold": [
+        "喔",
+        "你說是就是",
+        "隨便",
+        "好。",
+        "再看看",
+        "嗯哼"
+      ],
+      "hurt": [
+        "哇 好喔",
+        "冷靜點啦",
+        "有必要這樣嗎",
+        "好 記住了",
+        "靠 好吧",
+        "又不是我的錯"
+      ],
+      "ask": [
+        "不知道 也許？",
+        "應該吧",
+        "好問題 lol",
+        "約戰完再問我",
+        "老實說不確定",
+        "看其他人吧"
+      ],
+      "plain": [
+        "嗯",
+        "lol",
+        "真的",
+        "對啊",
+        "+1",
+        "ok",
+        "brb 去吃個飯",
+        "今晚會上嗎？"
+      ],
+      "fedup": [
+        "現在不要",
+        "先別跟我講話",
+        "……",
+        "走開",
+        "懶得理你",
+        "我一定要回嗎"
+      ]
+    }
+  },
+  "make": {
+    "title": "建立選手",
+    "note": "{{budget}} 點分配到五項實力數值，所以別人分享的選手不會是超人。侵略性是風格，不是實力：不用點數。",
+    "name": "名字",
+    "age": "年齡",
+    "pos": "位置",
+    "gun": "槍",
+    "bio": "簡介",
+    "bioPlaceholder": "拿沙鷹的那個瑞典人",
+    "save": "儲存成 .lsplayer 檔案",
+    "add": "帶他來試訓",
+    "bringTitle": "帶自己的人來",
+    "bringNote": "別人做好的選手或陣容（.lsplayer、.lsroster）會以人選身分加入 #findclan，跟其他人一樣，要看過對方打才知道實力。",
+    "import": "匯入選手或陣容檔",
+    "brought": "#findclan 新來了 {{count}} 人。",
+    "rivalTitle": "用陣容建立戰隊",
+    "rivalNote": "別人做好的 .lsroster 會在下季加入你的聯賽，取代最弱戰隊的位置。",
+    "importRival": "把陣容匯入成對手戰隊",
+    "rivalAdded": "加進來了。下季他們就在你的聯賽裡。",
+    "left_other": "還剩 {{count}} 點。",
+    "over_other": "超出預算 {{count}} 點。",
+    "add_f": "帶她來試訓"
+  },
+  "recordings": {
+    "title": "錄影",
+    "now": "已錄下 {{count}} 晚，共 {{mb}} MB。",
+    "keep": "保留最近幾晚",
+    "cap": "最多（MB）",
+    "note": "決賽、準決賽和 {{worldLan}} 的比賽一律保留。超過上限時，最舊的先刪；它們的結果、計分板和教練的筆記會留著。",
+    "save": "儲存",
+    "saved": "錄影設定已儲存。"
+  },
+  "fate": {
+    "title": "落敗代價",
+    "note": "輸一場要付出多少代價。現在選好：之後可以調得更輕鬆，但永遠不能調得更嚴格。",
+    "levels": {
+      "relaxed": {
+        "name": "輕鬆",
+        "text": "輸了一晚？重打就好。打到一半中斷的晚上可以從頭來過。"
+      },
+      "standard": {
+        "name": "標準",
+        "text": "結果算數。打到一半中斷的晚上會從中斷的地方繼續，就像當年聯賽處理當機那樣。"
+      },
+      "hardcore": {
+        "name": "硬核",
+        "text": "只有一個 Career，每一步都會存檔，沒有副本。同一晚中途離開兩次就判負。賽季結束時戰隊可能會解散：連續兩季在 Open 墊底、同一季有 5 個比賽週付不出帳單且季末仍然沒錢，或是跟你一起上場的四人中有三人在同一個休賽期離隊。"
+      }
+    },
+    "hardcoreWarn": "硬核之後無法再開啟。如果戰隊解散，會留下一座紀念碑，由你選擇：就此結束，或以標準難度繼續，但沒有徽章。",
+    "easeTo": "改成{{level}}",
+    "easeAsk": "要把這個 Career 改成{{level}}嗎？",
+    "easeHardcoreAsk": "要把這個 Career 改成{{level}}嗎？硬核徽章會永久消失：硬核無法再開回來。",
+    "easeOk": "改成{{level}}",
+    "eased": "這個 Career 現在是{{level}}。",
+    "badgeLost": "曾是硬核",
+    "badgeFell": "曾解散過",
+    "badgeLostInfo": "硬核直到 {{year}} 年{{season}}。",
+    "transfer": "移到另一台電腦…",
+    "transferAsk": "要建立這個 Career 的轉移檔嗎？硬核 Career 沒有副本：這個檔案是繼續玩的唯一方式，一建立好，這台電腦上的 Career 就會停止。請在另一台電腦上匯入這個檔案。會一起帶走的：Career 和它過去的賽季、人物照片、錄影、計分板截圖，以及你戰隊網站的橫幅和音樂。會留在這裡的：在「外觀」裡選的造型工作室造型（那些人會換回基礎模型），以及合作好友的連結（請從新電腦重新邀請）。另一台電腦需要自己的遊戲、地圖和 AI 下載。",
+    "transferOk": "建立轉移檔",
+    "transferring": "正在建立檔案…",
+    "transferred": "轉移檔已儲存。在另一台電腦上匯入，就能在那裡繼續。",
+    "transferredTo": "轉移檔已儲存為 {{file}}。在另一台電腦上匯入，就能在那裡繼續。",
+    "transferKept": "轉移檔會保留在這個 Career 的資料夾裡。可以從 Career 的頁面或它的「更多」選單再存一次。",
+    "saveAgain": "再存一次轉移檔",
+    "savingFile": "正在儲存檔案…",
+    "movedTitle": "這個 Career 已經搬走了",
+    "movedText": "它的轉移檔已經建立，所以現在要在另一台電腦上玩。如果檔案不見了，可以在這裡再存一次。刪除這個 Career 也會刪除保留在這裡的轉移檔，所以在另一台電腦匯入之前，請留著一份已儲存的副本。",
+    "movedOnlyHere": "轉移檔還沒有存在其他地方。刪除這個 Career 之前請先儲存。",
+    "lastStop": "硬核：離開這一晚已經算過一次。再離開一次就判負。當機永遠不算。",
+    "noStartOver": "這個難度下結果算數：會從中斷的地方繼續。",
+    "forfeited": "判負：這一晚第二次被中途離開，聯賽把勝利判給了對方戰隊。",
+    "replay": "重打這一晚",
+    "replayAsk": "要重打這一晚嗎？它改變的一切都會還原：比分、積分榜、休息室、金錢。本週其他戰隊的比賽結果也會重新進行。",
+    "replayed": "這一晚又排回下一場了。",
+    "graveyard": "墓園",
+    "graveyardNote": "沒能撐下去的硬核戰隊。打開一個就能讀它的紀念碑。",
+    "memorial": "紀念",
+    "finished": "結束於 {{year}} 年{{season}}",
+    "ended": "解散於 {{year}} 年{{season}}",
+    "how": {
+      "relegated": {
+        "short": "被聯賽除名",
+        "text": "連續兩季在 Open 墊底。管理員把 {{clan}} 從聯賽除名，頻道從此安靜了。"
+      },
+      "broke": {
+        "short": "錢燒光了",
+        "text": "一週又一週，基金都付不出帳單，賽季結束時還是付不出來。先是伺服器沒了，然後是 Vent，最後是 {{clan}}。"
+      },
+      "walkout": {
+        "short": "陣容集體離隊",
+        "text": "跟你一起上場的四人中，有三人在同一個休賽期離開了。{{clan}} 只剩一個沒人撐著的戰隊標籤。"
+      }
+    },
+    "why": {
+      "walkout": "離開的人：{{names}}。",
+      "broke": "上一季有 {{count}} 個比賽週沒付帳，最後一週也是。基金最後剩 {{fund}}。",
+      "relegated": "上一季在 Open 排第 {{before}} 名（共 {{clans}} 隊），接著是第 {{place}} 名（共 {{clans}} 隊）。"
+    },
+    "seasons": "賽季",
+    "record": "比賽勝 - 負",
+    "titles": "冠軍",
+    "best": "最佳成績",
+    "bestLine": "{{division}}，第 {{place}} 名",
+    "players": "最後的陣容",
+    "moments": {
+      "title": "精彩時刻",
+      "none": "沒有什麼大到值得記住的事。這也是故事的一部分。",
+      "bigWin": "在 {{map}} 上以 {{us}} - {{them}} 擊敗 {{vs}}",
+      "closeWin": "在 {{map}} 上以 {{us}} - {{them}} 贏 {{vs}}，一路拚到最後幾回合",
+      "ace": "{{who}} 在 {{map}} 上對 {{vs}} 一人殺光五個",
+      "clutches": "{{who}} 在 {{map}} 上對 {{vs}} 贏下 {{count}} 次殘局"
+    },
+    "whatNow": "接下來呢？",
+    "whatNowText": "在硬核難度下，這就是結局。或者以標準難度繼續，就像當年論壇貼出訃聞後有些人做的那樣：紀念碑會留著，硬核徽章則永久消失。",
+    "goOn": "以標準難度繼續",
+    "goOnAsk": "要以標準難度繼續嗎？硬核徽章會永久消失。紀念碑會留在 Career 裡。",
+    "wentOn": "戰隊繼續走下去。下一季開始了。",
+    "restInPeace": "或者就停在這裡：紀念碑會留在 Career 頁面的「墓園」裡。",
+    "downloadedUnchecked": "轉移檔正在下載到這台裝置。瀏覽器不會告訴 App 下載何時完成，所以要確定檔案完整，請使用「檢查下載」並選擇那個檔案。",
+    "checkDownload": "檢查下載",
+    "checking": "正在檢查檔案…",
+    "checkedOk": "下載的轉移檔是完整的。現在它算是一份已儲存的副本，刪除這個 Career 時不會再警告。",
+    "checkNone": "沒有選擇檔案。",
+    "checkIncomplete": "這個檔案不完整（可能還沒下載完）。請再存一次轉移檔。",
+    "checkNotTransfer": "這不是轉移檔。請選擇你為這個 Career 下載的 .lscareer 檔案。",
+    "movedDownloaded": "你已經下載了轉移檔，但瀏覽器不會告訴 App 下載是否完成。請檢查下載，讓 App 知道它已儲存，或者再存一次。",
+    "movedDownloadedComputer": "轉移檔已下載到手機或平板，但 App 無法得知下載是否完成，而且它沒有存在其他地方。請在那台裝置上檢查下載，或在這裡儲存檔案。"
+  },
+  "warnings": {
+    "relegation": {
+      "title": "再墊底一季，聯賽就會把你除名。",
+      "text_other": "上一季在 Open 排在最後 {{count}} 名，現在是第 {{place}} 名（共 {{clans}} 隊）。再一次排在那裡，管理員就會把戰隊除名。",
+      "irc": "admin：提醒一下，連續兩季在 Open 墊底的戰隊會失去席位。你們在名單上"
+    },
+    "broke": {
+      "title": "基金付不出帳單了。",
+      "text_other": "本季已經有 {{count}} 個比賽週沒付伺服器或 Vent 的錢（基金剩 {{fund}}）。同一季有 {{limit}} 週沒付帳、季末還是沒錢，戰隊就完了。",
+      "irc": "伺服器的帳單跳票了 還沒人敢講出來"
+    },
+    "walkout": {
+      "title": "陣容快要集體離隊了。",
+      "text": "{{names}} 正在看其他戰隊。休賽期有三人離開，戰隊就會解散。",
+      "irc": "有人看到你們之中兩個掛在別隊的頻道裡"
+    },
+    "leaving": {
+      "title": "有人想走了。",
+      "text": "除非情況好轉，否則 {{names}} 會在休賽期離開：一場勝利、上場時間、一句好話都行。",
+      "irc": "{{names}} 把離開訊息改成「找隊伍中」"
+    },
+    "billsDue": {
+      "title": "基金付不起下週的帳單。",
+      "text": "基金有 {{fund}}，而你留著的伺服器和 Vent 每個比賽週要 ${{bills}}。在硬核難度下，帳單會先付，然後才有人出錢：少花一點，或砍掉某些東西。",
+      "irc": "這個月伺服器誰要付？幫朋友問的"
+    },
+    "slipping": {
+      "title": "士氣快崩了。",
+      "text_other": "{{names}} 再爛一週就想走人了。在硬核難度下，一直輸的戰隊會留不住人。一場勝利、上場時間或一句好話就能扭轉局面。",
+      "irc": "上一場打完沒人打 gg"
+    },
+    "noShows": {
+      "title": "缺賽會記在你頭上。",
+      "text": "這個 Career 已缺賽 {{count}} 次。聯賽記得，#clan 裡每個人也都記得。",
+      "irc": "聯賽討論串有人在問你們戰隊還在不在"
+    }
+  },
+  "clock": {
+    "title": "節奏",
+    "note": "想打就打，或照真實時間：比賽之夜在固定時間，就像真正的聯賽。",
+    "paces": {
+      "own": {
+        "name": "自己的節奏",
+        "text": "你打了，那一晚才會發生。停一個月再回來，什麼都沒變。"
+      },
+      "realtime": {
+        "name": "即時",
+        "text": "比賽之夜在你選的日子、你選的時間。錯過一場就判負，當年聯賽就是這樣。之後可以改成自己的節奏，但改不回來。"
+      }
+    },
+    "nights": "比賽之夜",
+    "time": "時間",
+    "pickNights": "每週選一到三晚。",
+    "badgeLost": "曾是即時",
+    "toOwn": "改成自己的節奏",
+    "toOwnAsk": "要把這個 Career 改成自己的節奏嗎？晚上不再有固定時間。即時徽章會永久消失：無法再改回來。",
+    "toOwnDone": "這個 Career 現在是自己的節奏了。",
+    "onNow": "進行中",
+    "inDays": "{{d}} 天 {{h}} 小時後",
+    "inHours": "{{h}} 小時 {{m}} 分後",
+    "inMinutes": "{{m}} 分後",
+    "moved": "（已改期）",
+    "scrimAnyTime": "在 IRC 上約好的：在比賽之夜前隨時都能打。比賽之夜開放時還沒打，就會告吹。",
+    "fellThrough": "告吹了：比賽之夜先到了。",
+    "opensAt": "{{time}} 開放，也就是提前 15 分鐘。請在預定時間的 15 分鐘內開始，否則判負。",
+    "auto": "沒辦法到？讓機器人準時替你打（由你的替補頂上）。",
+    "autoOn": "機器人會準時上場。",
+    "autoOff": "你會親自上場。",
+    "askMove": "請求改期（本季還剩 {{left}} 次）",
+    "moveTo": "新時間",
+    "ask": "問問看",
+    "asking": "詢問中…",
+    "moveYes": "對方答應了。這一晚已改期。",
+    "moveNo": "對方拒絕了。維持原時間（這次詢問仍會計入次數）。",
+    "moveTooLate": "太晚了，不能請求改期：至少要提前三天提出。",
+    "moveRules": "至少提前三天提出，每季三次，只能改到一週內的時間。對方戰隊可以拒絕。",
+    "yourNights": "你的比賽之夜：{{days}} {{time}}。",
+    "vacation": "休假",
+    "vacationNote": "至少提前兩天宣布。期間內的比賽之夜會順延到休假之後。本季還剩 {{left}} 天。",
+    "vacationLine": "休假 {{from}} 到 {{to}}",
+    "from": "從",
+    "to": "到",
+    "takeVacation": "休假",
+    "vacationSet": "休假已設定。戰隊在 #clan 跟你說了掰掰。",
+    "reminders": "提醒",
+    "remindersNote": "每個比賽之夜開始前 30 分鐘和開始時會發出桌面通知。加上 Discord Webhook，手機上也能收到。連結只存在這台電腦：匯出的 Career 不會帶著它。",
+    "discordLink": "Discord Webhook 連結",
+    "discordSave": "儲存",
+    "discordSaved": "提醒也會傳到 Discord。",
+    "discordOn": "提醒也會傳到一個 Discord 頻道。",
+    "discordOff": "停止",
+    "discordRemoved": "不會再傳 Discord 提醒了。",
+    "noShows_other": "這個 Career 缺賽 {{count}} 次。"
+  },
+  "kick": {
+    "open": "把 {{name}} 踢出戰隊…",
+    "how": "要怎麼讓 {{name}} 知道？",
+    "tell": "先跟他說",
+    "topic": "直接改頻道主題",
+    "note": "先跟他說比較厚道：他的朋友比較能接受，他也比較不會記恨。有些被踢的人從此再也沒出現。有些會加入你聯賽裡的另一支戰隊，而且什麼都記得，包括你的戰術。",
+    "kicking": "踢出中…",
+    "wentGone": "{{name}} 走了。",
+    "wentRevenge": "{{name}} 走了。而且已經在 #find-a-scrim 講話了。",
+    "left": "已經不在戰隊了。",
+    "nowIn": "現在在 {{clan}} 打。",
+    "irc": {
+      "tellYou": "嘿 這很難開口 但我們要換個方向了 你出局了 抱歉啦兄弟",
+      "tellHim": "哇 好喔 都這樣了 隨便啦",
+      "tellClan": "{{name}} 已從戰隊名單中移除",
+      "topic": "主題已變更：陣容：除了 {{name}} 以外的所有人。週日試訓",
+      "findsOut": "呃 我是被 TOPIC 踢掉的？？認真？",
+      "mateSad": "好扯 他是我的 duo 欸",
+      "mateAngry": "你連講都沒跟他講？有夠冷血",
+      "relieved": "老實說 早該這樣了",
+      "joined": "剛加入 {{clan}} 伺服器上見 我知道你們怎麼打",
+      "traitor": "{{name}} 加入 {{clan}} 了 叛徒",
+      "gone": "{{name}} 設為離開狀態：「退休了 gg」",
+      "released": "lol {{clan}} 為了讓 {{name}} 進來把我砍了 找戰隊 私我",
+      "taunt": {
+        "0": "等不及打 {{map}} 了 你們要喊什麼戰術我全都知道",
+        "1": "還在跑同一套？我們會準備好的",
+        "2": "幫我跟你們突破手問好 還在探同一個角？"
+      },
+      "mateSad_f": "好扯 她是我的 duo 欸",
+      "mateAngry_f": "你連講都沒跟她講？有夠冷血"
+    },
+    "tell_f": "先跟她說",
+    "note_f": "先跟她說比較厚道：她的朋友比較能接受，她也比較不會記恨。有些被踢的人從此再也沒出現。有些會加入你聯賽裡的另一支戰隊，而且什麼都記得，包括你的戰術。"
+  },
+  "takeover": {
+    "title": "或接手一支戰隊",
+    "note": "成為聯賽裡現有戰隊的隊長。每支戰隊都有隊員對你的期待。",
+    "rank": "帳面排名第 {{rank}}（實力 {{strength}}）",
+    "styles": {
+      "rush": "衝鋒型",
+      "awp": "重狙型",
+      "slow": "慢打型",
+      "fakes": "愛打假動作",
+      "plain": "照本宣科"
+    },
+    "goals": {
+      "win": {
+        "label": "頂尖戰隊。",
+        "text": "期待：拿下聯賽冠軍。"
+      },
+      "playoffs": {
+        "label": "積分榜中段。",
+        "text": "期待：打進季後賽。"
+      },
+      "surprise": {
+        "label": "地區黑馬。",
+        "text": "期待：爆冷贏一支不該贏的隊伍。"
+      },
+      "notLast": {
+        "label": "苦苦掙扎。",
+        "text": "期待：別墊底。"
+      }
+    },
+    "stars": "最強選手：{{stars}}",
+    "take": "接手 {{name}}",
+    "expects": "本季戰隊的期待：",
+    "judgedMet": "{{year}} 年{{season}}：{{goal}} 達成了。",
+    "judgedMissed": "{{year}} 年{{season}}：{{goal}} 沒達成。",
+    "irc": {
+      "joined": "你現在是 {{clan}} 的隊長",
+      "wary": "所以你就是新來管事的 走著瞧",
+      "hello": {
+        "0": "歡迎 戰術別改太多拜託",
+        "1": "嘿隊長 什麼時候練"
+      },
+      "goal": {
+        "win": "主題：新隊長 目標不變：拿下聯賽冠軍",
+        "playoffs": "主題：新隊長 前四不然就掰",
+        "surprise": "主題：新隊長 來毀掉某隊的賽季吧",
+        "notLast": "主題：新隊長 別墊底就好 ok"
+      },
+      "met": {
+        "win": "我們做到了 就說會拿冠軍吧",
+        "playoffs": "季後賽 跟我們說的一樣",
+        "surprise": "沒人想得到 除了我們",
+        "notLast": "沒墊底！小確幸"
+      },
+      "missed": {
+        "win": "我們應該要拿冠軍的 到底怎麼了",
+        "playoffs": "沒進季後賽 這樣不夠好",
+        "surprise": "又沒贏到任何強隊",
+        "notLast": "墊底 讚喔 真是讚"
+      }
+    }
+  },
+  "people": {
+    "title": "選手",
+    "note": "世界產生的選手中有多少是女性：人選、其他戰隊，以及所有不在劇情裡的人。戰隊聊天、AI 對話、文字和遊戲裡的語音都會跟著這個設定。",
+    "written": "之後可以在「Career 設定」裡更改。劇情裡寫好的人物不會變：Hiisi 和 Rampage Gaming 都是男性，Ascension 的選手除了 Mara 之外也都是男性。",
+    "fromNow": "只會改變從現在起產生的選手：人選、其他戰隊和任何新人。你目前的隊友和你已經認識的人都不會變。",
+    "saving": "正在儲存男女比例…",
+    "slider": "男女比例",
+    "men": "男性",
+    "women": "女性",
+    "value": "{{women}}% 女性，{{men}}% 男性"
+  },
+  "rivals": {
+    "title": "對手強度",
+    "note": "其他戰隊有多強，呈一條曲線：底層比較好打、頂層比較難打，而且大家都會隨著賽季和年份變強。",
+    "later": "從現在起調整曲線：你接下來遇到的戰隊、它們進步的速度，以及在「溫和」下頂尖隊伍有多強。已經發生的不會變。",
+    "gentle": {
+      "name": "溫和",
+      "text": "底層戰隊比較弱，實力爬升比較慢，最頂層也會放軟，{{worldLan}} 也包括在內，讓最強的隊伍仍然打得到。"
+    },
+    "normal": {
+      "name": "普通",
+      "text": "照原本設計的聯賽：戰隊每週進步一點，每年再強一級。"
+    },
+    "steep": {
+      "name": "強勁",
+      "text": "一開始就比較強，越往上越難打，對手還會一直變強。"
+    },
+    "changed": "從現在起，對手強度是「{{name}}」。"
+  },
+  "role": {
+    "title": "你的角色",
+    "note": "誰管理戰隊、你從哪個位置開始，以及誰來指揮。",
+    "awpSwapAsk": "{{name}} 是你的狙擊手，一支隊伍只有一個。要你拿 AWP，讓 {{name}} 改打{{pos}}嗎？",
+    "awpSwapOk": "拿 AWP",
+    "coachNoBench": "替補席上沒人。你當教練不上場，所以戰隊需要五名選手：下一晚之前請在「試訓」再簽一個人。",
+    "kindLabel": "你的角色",
+    "kinds": {
+      "player": {
+        "name": "隊長",
+        "text": "你管理戰隊，也是上場五人之一。"
+      },
+      "coach": {
+        "name": "教練",
+        "text": "你在場邊管理戰隊：你的五人上場，你觀戰或交給機器人打。"
+      }
+    },
+    "pos": "起始位置",
+    "posInfo": "每套方案裡你的起始位置：方案裡那一類的組別歸你，其餘由機器人負責。可以在兩晚之間更換。",
+    "caller": "誰來指揮",
+    "callerInfo": "由你指揮，或由你的一名選手指揮。指揮決定方案怎麼收尾、每回合告訴你站哪裡，並喊轉點。",
+    "youCall": "你來指揮",
+    "howToCall": "{{name}} 指揮。在遊戲裡（用英文）：「how about rush b」是建議方案（對方可能拒絕），「lets do rush b」是推翻對方的指揮（一定照做，而且對方會記得）。",
+    "saved": "已儲存，下一晚生效。",
+    "went": "在 {{judged}} 個回合中，你有 {{went}} 回合去了指揮叫你去的地方。",
+    "suggested_other": "建議 {{count}} 次，採納 {{taken}} 次。",
+    "overruledLine_other": "你推翻了對方的指揮 {{count}} 次。",
+    "irc": {
+      "ignored": "我叫你去哪你都跑去別的地方 {{ignored}} 次了 那我指揮幹嘛",
+      "followed": "今晚打得好 你都在我要你在的位置",
+      "overruled": "你推翻我的指揮 {{overruled}} 次 不然你來指揮啊",
+      "callerBenched": "{{name}} 現在坐板凳 所以我來指揮 想換人跟我說",
+      "callerLeft": "{{name}} 走了 所以現在我指揮 想換人跟我說",
+      "callerFriend": "{{name}} 現在是真人上場 不是機器人了 所以我來指揮 想換人跟我說",
+      "callerBenchedYou": "我在板凳上 沒辦法指揮 現在你來 或去戰隊頁面挑一個人"
+    },
+    "howToCall_f": "{{name}} 指揮。在遊戲裡（用英文）：「how about rush b」是建議方案（對方可能拒絕），「lets do rush b」是推翻對方的指揮（一定照做，而且對方會記得）。",
+    "overruledLine_f_other": "你推翻了對方的指揮 {{count}} 次。",
+    "easiest": "第一次玩 Career 最容易的位置。",
+    "recommendedBot": "第一次玩 Career 建議選這個。",
+    "trailWhy": "路線指引：凍結時間時，方案裡你的路線會顯示在地上。學方案時很方便；熟了之後就可以關掉。",
+    "change": "更改…",
+    "done": "完成",
+    "lineCaller": "{{name}} 指揮",
+    "readsGame": "讀局能力",
+    "reads": {
+      "sharp": "敏銳",
+      "average": "普通",
+      "raw": "生澀"
+    },
+    "callStyle": "風格",
+    "styles": {
+      "aggressive": "積極",
+      "careful": "謹慎",
+      "creative": "有創意"
+    },
+    "readInfo": "來自技術、指揮經驗和團隊合作。每指揮一回合，指揮經驗就會增加。風格取決於這名選手喜歡的打法。"
+  },
+  "practice": {
+    "title": "練習",
+    "note": "練習是機器人學會方案的方式。熟練的方案：準時到位、在會合點互相等待、投擲物丟到該丟的地方。",
+    "dryRun": "走位演練",
+    "dryRunText": "你的五人在下一場比賽的地圖上走一遍你的方案，沒人會開槍還擊。學方案最有效。",
+    "addDryRun": "安排走位演練",
+    "spar": "練習賽",
+    "sparText": "在下一場比賽的地圖上，跟你的陪練戰隊打 12 回合，對方用你選的風格。",
+    "styleLabel": "對方的打法",
+    "styles": {
+      "rush": "衝鋒型",
+      "awp": "重狙型",
+      "slow": "慢打型",
+      "fakes": "愛打假動作",
+      "plain": "照本宣科",
+      "rival": "你的宿敵"
+    },
+    "addSpar": "安排練習賽",
+    "added": "排在下一晚了。",
+    "onNow": "已經排了一場練習：親自上場、觀戰、交給機器人，或先取消。",
+    "callOff": "取消",
+    "dryRunRules": "走 {{rounds}} 回合的方案，對面站著不動。",
+    "sparRules": "{{rounds}} 回合全部打完：{{line}}。",
+    "sparClan": "陪練戰隊",
+    "sparLine": {
+      "rush": "{{clan}} 每回合都衝",
+      "awp": "{{clan}} 拿 AWP",
+      "slow": "{{clan}} 打慢節奏",
+      "fakes": "{{clan}} 每隔一回合打假動作",
+      "plain": "{{clan}} 照本宣科地打",
+      "rival": "{{clan}} 模仿你的宿敵 {{rival}} 的打法",
+      "rivalNone": "{{clan}} 模仿你宿敵的打法"
+    },
+    "knowsTitle": "他們對各方案的熟練度",
+    "knowsNone": "還沒人跑過方案。每套方案在練習之前都是 {{start}}/100。",
+    "recordTitle": "今晚的方案",
+    "recordNote": "依方案列出你的回合：結果如何、成功會合幾次、投擲物有幾顆丟中。",
+    "recordRounds": "{{rounds}} 回合中贏了 {{won}} 回合",
+    "recordMeets": "{{meets}} 次會合成功 {{met}} 次",
+    "recordThrows": "計畫中的 {{thrown}} 顆投擲物丟出 {{good}} 顆",
+    "irc": {
+      "dryRun": "走位演練完成 走了 {{plans}} 套方案 會合 {{met}}/{{meets}} 次 道具丟中 {{throws}}/{{thrown}}"
+    }
+  },
+  "era": {
+    "irc": {
+      "farewell": "我就到這啦 新工作 現實生活 你懂的 很好玩 gg"
+    },
+    "finaleKicker": "{{year}} 年冬季",
+    "finaleTitle": "終章",
+    "finaleText": "這是故事的最後一季。{{clan}} 的傳承會進入名人堂。之後歲月可以繼續，或者你可以開一個新 Career，帶走這次的一部分。",
+    "continue": "繼續",
+    "continueAsk": "要在終章之後繼續嗎？傳承已經寫下，歲月繼續流轉。",
+    "continued": "歲月繼續流轉。",
+    "new": "帶著傳承開新 Career",
+    "newAsk": "要開一個帶有傳承的新 Career 嗎？這個 Career 的傳承已經寫下。新的會在同一個世界開始，你最強的選手會成為老將，加上 $40，還有記得你的宿敵。",
+    "newStarted": "新的 Career，同一個世界。",
+    "newNote": "新 Career 會沿用這個世界的代碼，所以會出現同樣的人和戰隊。",
+    "legacy": "傳承",
+    "legacyLine": "{{seasons}} 個賽季，比賽 {{won}} 勝 {{lost}} 負，{{titles}} 座冠軍。最佳成績：{{best}}。",
+    "hall": "名人堂",
+    "hallNote": "這台電腦上每一個打到終章的 Career，以及每一支沒撐到終章的硬核戰隊。",
+    "hallLegacy": "{{year}} 年打到終章",
+    "code": "世界代碼（選填）",
+    "codeInfo": "另一個 Career 的世界代碼：產生同樣的人和戰隊。在「Career 列表」裡，每個 Career 的選單中都有它的代碼。",
+    "codePlaceholder": "來自另一個 Career",
+    "copyCode": "複製世界代碼（{{code}}）",
+    "copied": "已複製世界代碼。"
+  },
+  "calls": {
+    "label": "方案",
+    "suggest": "建議給 {{name}}",
+    "suggestNext": "建議下回合用",
+    "down": "{{name}} 陣亡了。你的建議會在下一回合開始時得到回覆。",
+    "overrule": "推翻：照這個打",
+    "call": "下指令",
+    "sending": "傳送中…",
+    "suggested": "已向 {{name}} 建議 {{plan}}。回覆會出現在遊戲聊天裡。",
+    "suggestedDown": "已建議 {{plan}}。{{name}} 陣亡了：回覆會在下一回合開始時出現在遊戲聊天裡。",
+    "called": "已下指令：{{plan}}。"
+  },
+  "why": {
+    "label": "問教練",
+    "roundWon": "第 {{n}} 回合（贏）",
+    "roundLost": "第 {{n}} 回合（輸）",
+    "ask": "為什麼？",
+    "asking": "思考中…",
+    "titleWon": "我們為什麼贏了第 {{n}} 回合",
+    "titleLost": "我們為什麼輸了第 {{n}} 回合",
+    "openedWon": "首殺：{{by}} 擊殺 {{of}}（第 {{t}} 秒），對方沒有補槍。",
+    "openedTraded": "首殺：{{by}} 擊殺 {{of}}（第 {{t}} 秒），但馬上被補掉了。",
+    "openedLostTraded": "首殺：{{by}} 擊殺 {{of}}（第 {{t}} 秒）；我們補回來了。",
+    "openedLost": "首殺：{{by}} 擊殺 {{of}}（第 {{t}} 秒），沒人補槍。",
+    "downEarly": "開局 30 秒時，我們已經掛了 {{us}} 個，對方掛了 {{them}} 個。",
+    "buys": "購買：我們是 {{ours}} buy，對方是 {{theirs}} buy。",
+    "plans": "我們打 {{plan}}，對方打 {{theirs}}。沒會合到：{{missed}}。失誤的投擲物：{{bad}}。",
+    "plansPicked": "我們打 {{plan}}，對方打 {{theirs}}。",
+    "planOurs": "我們打 {{plan}}。",
+    "clutchTheirs": "{{who}} 替對方贏下 1v{{vs}} 殘局。",
+    "clutchOurs": "{{who}} 替我們贏下 1v{{vs}} 殘局。",
+    "ended": "結束方式：{{why}}。",
+    "notThere": "你不在指揮叫你去的地方（{{place}}）。"
+  },
+  "careers": {
+    "continue": "繼續",
+    "open": "開啟"
+  },
+  "clan2": {
+    "title": "你的戰隊",
+    "name": "戰隊名稱",
+    "tag": "戰隊標籤",
+    "wear": "標籤怎麼掛",
+    "sym": "圖案",
+    "sh": "形狀",
+    "pat": "花紋",
+    "shape": "形狀 {{n}}",
+    "pattern": "花紋 {{n}}",
+    "c1": "主色",
+    "c2": "副色",
+    "c3": "圖案顏色",
+    "onPlayers": "選手身上的隊徽",
+    "onPlayersOn": "Career 之夜時，你的五人胸前會有隊徽。",
+    "onPlayersOff": "你的五人使用遊戲原本的模型。",
+    "surprise": "給我驚喜",
+    "saved": "已儲存",
+    "you": "你",
+    "board": "反恐小組",
+    "score": "比分",
+    "crestNote": "你的隊徽：會出現在牆上、橫幅、你的噴漆和每一個頁面上。",
+    "needsJerseys": "需要先有隊服：在「獎盃櫃」用戰隊基金買。",
+    "openCabinet": "獎盃櫃",
+    "skinStudio": "造型工作室",
+    "skinStudioText": "戰隊贏得的外觀會以造型的形式出現在那裡。也可以為武器和人物模型做你自己的造型。",
+    "openSkinStudio": "開啟造型工作室"
+  },
+  "week2": {
+    "title": "本週",
+    "paceOwn": "自己的節奏：晚上依序進行，你開始下一晚之前什麼都不會發生。",
+    "paceRealtime": "即時：比賽之夜照時間進行，約戰在那之前隨時都能打。",
+    "upNext": "下一場：{{day}} {{kind}}",
+    "getReadyFor": "準備 {{day}} 的比賽",
+    "getReady": "準備",
+    "daysLabel": "本週，星期一到星期日",
+    "tonight": "今晚",
+    "rest": "空閒日",
+    "restText": "今晚沒有安排。",
+    "freeDays_other": "{{count}} 個空閒日",
+    "dayRange": "{{from}} - {{to}}",
+    "freeText": "沒有安排：休息一下，或想的話去打場路人局。",
+    "practiceMatch": "練習賽",
+    "mapAt": "{{map}}，{{time}}",
+    "won": "贏 {{us}} : {{them}}",
+    "lost": "輸 {{us}} : {{them}}",
+    "tied": "平手 {{us}} : {{them}}",
+    "leagueRound": "聯賽第 {{n}} 輪",
+    "stage": {
+      "semi": "準決賽",
+      "final": "決賽"
+    },
+    "how": {
+      "play": "你親自上場",
+      "watch": "你觀戰，由機器人上場",
+      "skip": "交給機器人打",
+      "quick": "交給機器人打，依數據結算（聯賽報告）",
+      "forfeit": "判負：第二次中途離開",
+      "noshow": "缺賽：沒人準時開打。"
+    },
+    "whyLost": "為什麼輸了",
+    "replay": "重打",
+    "play": "上場",
+    "skip": "交給機器人",
+    "rulesScrim": "{{rounds}} 回合",
+    "rulesMatch": "{{rounds}} 回合先贏 {{win}} 回合",
+    "realtimeLine": "即時：你的比賽之夜、休假和提醒都在「Career 設定」裡。",
+    "realtimeSettings": "更改",
+    "waysNote": "上場：你是五人之一。觀戰：你在旁邊看，由 {{bench}} 替你上場。交給機器人：你的機器人會在隱藏伺服器上真的打一場，速度約 {{speed}}x。",
+    "waysNoteNoBench": "上場：你是五人之一。觀戰：你在旁邊看。交給機器人：你的機器人會在隱藏伺服器上真的打一場，速度約 {{speed}}x。",
+    "waysNoteQuick": "上場：你是五人之一。觀戰：你在旁邊看，由 {{bench}} 替你上場。交給機器人：比賽模擬設為「快速」，所以結果會直接從聯賽報告產生，不用伺服器。",
+    "waysNoteQuickNoBench": "上場：你是五人之一。觀戰：你在旁邊看。交給機器人：比賽模擬設為「快速」，所以結果會直接從聯賽報告產生，不用伺服器。",
+    "waysNoteCoach": "觀戰：你以教練身分在遊戲裡觀戰，從場邊下指令。交給機器人：你的五人會在隱藏伺服器上真的打一場，速度約 {{speed}}x。",
+    "waysNoteCoachQuick": "觀戰：你以教練身分在遊戲裡觀戰，從場邊下指令。交給機器人：比賽模擬設為「快速」，所以結果會直接從聯賽報告產生，不用伺服器。",
+    "openMatch": "開啟比賽",
+    "watchLive": "觀看直播",
+    "and": "{{list}}和{{last}}",
+    "scrimsOn": "約戰在{{days}}",
+    "matchesOn": "比賽在{{days}}",
+    "suggested": "建議節奏",
+    "yourNights": "你的比賽之夜：{{days}}，{{time}}。",
+    "ownNights": "自己的節奏：比賽之夜會等你。",
+    "movedDefault": "（從預設的 {{time}} 改過）",
+    "feedTitle": "陸續出爐的結果",
+    "feedWeek": "第 {{week}} 週",
+    "feedNews": "聯賽新聞",
+    "feedYouPlayed": "這場是你打的",
+    "feedNone": "本季還沒有結果。",
+    "botsTitle": "機器人正在打的比賽",
+    "botsNote": "每一場比賽都是真的。沒人觀看的比賽由機器人在隱藏伺服器上打，速度約 {{speed}}x。",
+    "live": "直播中",
+    "roundLeft_other": "第 {{round}} 回合，大約還剩 {{count}} 分鐘",
+    "fixtureVs": "{{a}} vs {{b}}",
+    "waiting": "等待中",
+    "waitingMore_other": "{{list}}，還有 {{count}} 場",
+    "botsNone": "目前沒有正在進行的比賽。",
+    "botsFoot": "這台電腦一次只打一場。你在玩或執行你的伺服器時會暫停，之後再從最後一回合繼續。",
+    "repTitle": "約戰口碑",
+    "rep": {
+      "levels": {
+        "new": "新面孔",
+        "noshow": "常缺賽",
+        "flaky": "不太可靠",
+        "reliable": "可靠",
+        "wanted": "大家都想約你"
+      },
+      "showed": "{{of}} 場約戰出席 {{n}} 場",
+      "toLast": "每場約戰都打到最後一回合",
+      "stopped_other": "有 {{count}} 場約戰沒打到最後一回合就停了",
+      "noQuit": "本季沒人氣到退出",
+      "forfeits_other": "有 {{count}} 場約戰中途離開沒回來（判負）",
+      "declined_other": "拒絕了 {{clan}} {{count}} 次",
+      "noShows_other": "缺賽 {{count}} 次",
+      "fellThrough_other": "有 {{count}} 場約戰告吹：沒在比賽之夜前打",
+      "none": "本季還沒打過約戰。出席之後就開始計算。",
+      "foot": "拒絕約戰、缺賽或沒打完都會讓口碑下降。"
+    },
+    "back": "返回",
+    "night": {
+      "title": "比賽之夜",
+      "titleOther": "{{kind}}",
+      "line": "{{kind}}，對手 {{clan}}，{{map}}。",
+      "steps": {
+        "locker": "休息室",
+        "lockerOk": "沒有人在等你回覆",
+        "game": "遊戲已開始",
+        "gameSub": "上場、觀戰或交給機器人",
+        "everyone": "全員到齊",
+        "everyoneSub": "熱身：輸入 /ready",
+        "knife": "刀局",
+        "knifeSub": "贏家選邊",
+        "live": "開打",
+        "half": "半場",
+        "halfSub": "攻守交換"
+      },
+      "server": "伺服器",
+      "conChan": "同一時間在 {{chan}}（休息室）：",
+      "conVs": "{{us}} vs {{them}}，{{map}}",
+      "conRecorded": "每一回合都會錄下來給教練看",
+      "caller": "你的指揮",
+      "callsTonight": "今晚指揮。",
+      "youCall": "今晚由你指揮。",
+      "yourSpot": "你的位置",
+      "benchPlays": "{{name}} 替你上場",
+      "fourOfYou": "替補席沒人：四打五",
+      "coachSpot": "以教練身分在場邊",
+      "book": "你的戰術本",
+      "theirHabit": "對方的習慣",
+      "habit": "T 方打 {{site}}；最常用 {{plan}}（{{runs}} 次）",
+      "callsYours": "比賽開打後：在隊伍聊天輸入指令（用英文，例如「lets do split A」）或從這裡送出，你的機器人就會照做。",
+      "recordedNotQuick": "你上場或觀戰時，每一回合都會錄下來給教練看。「快速」模式下交給機器人只會產生聯賽報告：不會錄影。",
+      "callsOpen": "比賽開打後：建議一個方案（指揮可能拒絕），或推翻指揮（一定照做，而且指揮會記得）。",
+      "tonight": "今晚",
+      "fivePlay": "今晚先發：{{names}}。",
+      "recorded": "每一回合都會錄下來給教練看。",
+      "notRecorded": "今晚不會錄下來重播。",
+      "trailOn": "今晚的方案：T 方 {{t}}，CT 方 {{ct}}。跟著地上的路線指引走到你的位置。",
+      "trailOnCaller": "今晚的方案：每回合由指揮決定。跟著地上的路線指引走到你的位置。",
+      "trailNone": "這張地圖沒有戰術路線指引：機器人還不熟這張圖。",
+      "trailWhy": {
+        "nav": "{{map}} 還沒有機器人導航。機器人第一次在這張圖上打時會產生一份，下次在這裡比賽就會有路線指引。",
+        "sites": "機器人找不到 {{map}} 的兩個包點，所以沒有這張圖的方案。",
+        "map": "你的遊戲裡還沒有 {{map}}。",
+        "brain": "你遊戲裡的機器人大腦比路線指引舊：機器人會照方案打，但沒辦法顯示路線給你看。下一次 Loner-Strike 更新就會帶來。"
+      },
+      "theirForm_other": "{{clan}} 最近 {{count}} 場贏了 {{won}} 場。",
+      "theyStack": "對方 T 方會打 {{site}}。",
+      "overlay": "在遊戲上顯示的樣子",
+      "lineAt": "{{kind}}，對手 {{clan}}，{{when}}，{{map}}。"
+    },
+    "match": {
+      "first": "上半場",
+      "second": "下半場",
+      "round": "第 {{n}} 回合",
+      "left_other": "大約還剩 {{count}} 分鐘",
+      "leadLabel": "每回合的領先方",
+      "roundTo": "第 {{n}} 回合由 {{clan}} 拿下",
+      "noRounds": "回合結果會陸續顯示在這裡。",
+      "firstTo": "先贏 {{win}} 回合",
+      "before_other": "你開啟這個頁面之前已經打了 {{count}} 回合"
+    },
+    "result": {
+      "line": "{{kind}}，對手 {{clan}}，地圖 {{map}}。",
+      "next": "前往下一場",
+      "coachTitle": "教練筆記，{{map}}",
+      "everyRound": "所有回合",
+      "place": "{{league}}：{{place}}。",
+      "h2h": "本季對 {{clan}} {{won}} 勝 {{lost}} 負。",
+      "fund": "付完本週帳單後的戰隊基金：{{fund}}。",
+      "nextUp": "下一場：{{clan}}，地圖 {{map}}。",
+      "others": "其他晚",
+      "flavor": {
+        "rout": "對方問你們是不是開外掛。這是這週聽過最好聽的一句話。",
+        "overtime": "延長賽。有人的爸媽下樓來看了兩次。",
+        "close": "最後四回合大家連氣都不敢喘。",
+        "honest": "一場踏實、有點幸運的勝利。",
+        "routLoss": "這場不用再提了。但我們還是會講好幾個小時。",
+        "closeLoss": "差一點點，每個人都有理由，而每個理由都是 {{name}}。",
+        "better": "對方就是比較強。#clan 裡沒人會這樣說。"
+      },
+      "toWeek": "回首頁"
+    },
+    "why": {
+      "titleLost": "為什麼輸了：{{us}} : {{them}}，對 {{clan}}",
+      "titleWon": "怎麼贏的：{{us}} : {{them}}，對 {{clan}}",
+      "titleTied": "比賽經過：{{us}} : {{them}}，對 {{clan}}",
+      "fromLog": "根據實際回合，不是用猜的。",
+      "noteN": "筆記 {{n}} · ",
+      "noteRef": "筆記 {{n}}：{{kind}}",
+      "kind": {
+        "cost": "這讓你吃虧",
+        "try": "下次試試看",
+        "keep": "繼續保持"
+      },
+      "watchRounds_other": "觀看第 {{rounds}} 回合",
+      "all": "所有回合",
+      "cost": "讓你吃虧的回合",
+      "calls": "你沒聽的指揮",
+      "stripWon": "第 {{n}} 回合，贏",
+      "stripLost": "第 {{n}} 回合，輸",
+      "stripDraw": "第 {{n}} 回合，平手",
+      "stripNote": "，教練有筆記",
+      "legendWon": "贏",
+      "legendLost": "輸",
+      "legendUnder": "有底線",
+      "legendNote": "：教練有筆記",
+      "cols": {
+        "round": "回合",
+        "side": "陣營",
+        "score": "比分",
+        "how": "結束方式",
+        "first": "首位陣亡",
+        "coach": "教練"
+      },
+      "won": "贏",
+      "lost": "輸",
+      "draw": "平手",
+      "ended": {
+        "elim": "全滅",
+        "bomb": "炸彈爆炸",
+        "defuse": "炸彈已拆除",
+        "time": "時間到",
+        "rescue": "人質已救出",
+        "draw": "平手"
+      },
+      "firstDeath": "{{of}} 被 {{by}} 擊殺，{{t}}",
+      "ask": "為什麼？",
+      "callsLine": "{{name}} 指揮了 {{judged}} 回合；你照做了 {{followed}} 回合。",
+      "callsLine_f": "{{name}} 指揮了 {{judged}} 回合；你照做了 {{followed}} 回合。",
+      "callsIgnored_other": "你沒照做的是第 {{rounds}} 回合。"
+    },
+    "noGame": "請先設定好遊戲。上場、觀戰和交給機器人都需要這台電腦上有 Counter-Strike，並裝好 Loner-Strike。",
+    "setUp": "設定遊戲",
+    "answerFirst": "先回覆休息室",
+    "toSeasonEnd": "查看賽季結尾",
+    "restPass": "開始下一晚時，休息夜就會過去。",
+    "simProblem": {
+      "title": "有一場聯賽無法開始",
+      "text": "{{match}} 無法在隱藏伺服器上開始：{{why}}",
+      "aMatch": "一場聯賽",
+      "tries": "已嘗試 {{tries}}/{{max}} 次。之後會由聯賽報告結算，所以你的一週不用等它。",
+      "settle": "立即結算",
+      "settling": "結算中…",
+      "quick": "聯賽改用「快速」",
+      "saving": "儲存中…"
+    }
+  },
+  "overlay2": {
+    "title": "覆蓋介面",
+    "intro": "在任何模式下邊玩邊調整 Loner-Strike：模式、地圖、機器人、難度、指令。聯賽比賽時還會多一個 Career 分頁。",
+    "playing": "你正在玩",
+    "normal": "一般遊戲",
+    "normalSub": "{{mode}}，{{map}}，{{count}} 個機器人",
+    "career": "Career 比賽",
+    "careerSub": "vs {{clan}}",
+    "shows": "顯示方式",
+    "win": "置頂視窗",
+    "winSub": "無邊框遊戲",
+    "menu": "遊戲內選單",
+    "menuSub": "全螢幕",
+    "phone": "手機",
+    "phoneSub": "第二螢幕",
+    "winText": "一個停在遊戲上方的 Loner-Strike 小視窗。遊戲會以桌面大小的無邊框視窗執行，讓小視窗可以疊在上面。在遊戲裡輸入 /overlay，或按綁定 ls_overlay 的按鍵，就能顯示或隱藏它。",
+    "menuText": "給真正的全螢幕用。我們的伺服器插件會在遊戲裡畫出編號選單，就像任何社群伺服器的選單。按鍵 1 到 0。文字簡短，沒有圖片。",
+    "phoneText": "你已經有的手機面板，控制項都一樣。Career 比賽時會多出比分、指揮和休息室。",
+    "does": "它能做什麼",
+    "doesEvery": "<b>每場遊戲：</b>切換模式、換圖或投票換圖、加入或踢出機器人、機器人難度和風格、指令（「守這裡」、「跟我來」）。",
+    "doesCareer": "<b>Career 比賽：</b>比分、指揮的方案、建議或推翻、暫停、其他比分、休息室。模式、地圖和機器人數量由聯賽鎖定。",
+    "where": "支援平台",
+    "windows": "Windows",
+    "windowsOk": "無邊框",
+    "windowsText": "視窗置頂；全螢幕時使用選單",
+    "mac": "Mac",
+    "macOk": "無邊框",
+    "macText": "視窗置於 CrossOver 上方；全螢幕時使用選單",
+    "linux": "Linux",
+    "linuxBorderless": "無邊框",
+    "linuxWindow": "在 X11 和 Wayland 上視窗置頂（GNOME：按 F9 取得滑鼠和鍵盤，按 Esc 交還）；全螢幕時使用選單",
+    "deck": "Steam Deck",
+    "deckOk": "選單、手機",
+    "deckText": "在遊戲模式中（那裡一次只能有一個視窗）；桌面模式跟 Linux 一樣",
+    "everywhere": "所有平台",
+    "everywhereOk": "選單、手機",
+    "vac": "不注入、不掛鉤、不碰遊戲記憶體。VAC 什麼都看不到。",
+    "settings": "覆蓋介面設定",
+    "settingsFor": "套用到整個 App",
+    "borderless": "以無邊框視窗啟動遊戲",
+    "borderlessSub": "讓覆蓋介面視窗可以疊在上面",
+    "borderlessOffWin": "關閉：在真正的全螢幕下，覆蓋介面會把遊戲縮到最小；無邊框能讓它留在遊戲上方。",
+    "menuKey": "開啟遊戲內選單，而不是覆蓋介面",
+    "menuKeyNote": "給真正的全螢幕用，那時覆蓋介面視窗無法顯示。開啟後，覆蓋介面按鍵（{{key}}）和 /overlay 會在遊戲裡開啟 Loner-Strike 的編號選單，而不是覆蓋介面視窗。",
+    "phonePage": "手機面板",
+    "phonePageSub": "在「App 設定」掃描 QR 碼",
+    "saving": "儲存中…",
+    "open": "開啟覆蓋介面",
+    "opening": "開啟中…",
+    "preview": "預覽：在遊戲裡這會執行「{{what}}」。",
+    "art": "一張遊戲畫面的示意圖，上面疊著覆蓋介面",
+    "panel": {
+      "hides": "/overlay 隱藏",
+      "tabs": {
+        "career": "Career",
+        "game": "遊戲",
+        "bots": "機器人",
+        "orders": "指令",
+        "maps": "地圖"
+      },
+      "mode": "模式",
+      "map": "地圖",
+      "switch": "切換…",
+      "change": "更換…",
+      "difficulty": "機器人難度",
+      "bots": "機器人",
+      "style": "風格",
+      "fewer": "少一個機器人",
+      "more": "多一個機器人",
+      "locked": "這場比賽由聯賽鎖定。",
+      "lockedWhy": "這場比賽由聯賽設定",
+      "leagueMode": "比賽（聯賽規則）",
+      "kills": "{{name}}，{{count}} 殺",
+      "kick": "踢出",
+      "addBot": "加入機器人",
+      "botStyle": "機器人風格",
+      "noBots": "遊戲裡沒有機器人。",
+      "noKick": "聯賽比賽：不能加入或踢出。",
+      "now": "目前：{{map}}",
+      "next": "下一張：{{map}}",
+      "nextNone": "下一張：無，每場比賽一張地圖",
+      "nextSame": "下一張：還是 {{map}}",
+      "vote": "投票",
+      "changeMap": "換地圖",
+      "round": "第 {{round}} 回合，{{half}}，你是 {{side}}",
+      "roundNoSide": "第 {{round}} 回合，{{half}}",
+      "first": "上半場",
+      "second": "下半場",
+      "overtime": "延長賽",
+      "call": "指揮",
+      "plan": "方案",
+      "you": "你",
+      "youCall": "你",
+      "noPlan": "還沒下指令",
+      "timeout": "暫停（剩 {{count}} 次）",
+      "timeoutPlain": "暫停",
+      "timeoutNone": "沒有暫停次數了",
+      "suggest": "建議方案",
+      "callPlan": "指定方案",
+      "callerDown": "陣亡：建議會等到下一回合",
+      "elsewhere": "其他場：",
+      "bots_": "（機器人）",
+      "locker": "休息室：",
+      "new": "新",
+      "orders": {
+        "follow": "跟我來",
+        "hold": "守這裡",
+        "gob": "去 B",
+        "save": "保槍",
+        "awp": "丟把 AWP 給我"
+      },
+      "orderSent": "已送出指令：{{order}}",
+      "timeoutCalled": "已喊暫停。會在下一次凍結時間開始。",
+      "voteStarted": "地圖投票已在遊戲裡開始。",
+      "noGame": "沒有執行中的遊戲。從「開始遊戲」開一場。",
+      "notYours": "你在別人的伺服器上玩，所以不能從這裡更改。",
+      "onServer": "在你的伺服器 {{name}} 上",
+      "fullApp": "完整 App",
+      "panelView": "覆蓋介面",
+      "kicked": "已把 {{name}} 踢出這場遊戲。",
+      "nothingNew": "沒有新訊息",
+      "sameAsBots": "和「開始遊戲 › 機器人」的機器人數量相同。",
+      "changesNow": "立即在這場遊戲中生效。",
+      "roundRow": "回合",
+      "restartRound": "重開回合",
+      "friendlyFire": "友軍傷害",
+      "ffOff": "關",
+      "ffOn": "開",
+      "timeLimit": "時間限制",
+      "noLimit": "無限制",
+      "minutes": "{{n}} 分鐘"
+    },
+    "menuLines": {
+      "title": "Loner-Strike",
+      "careerTitle": "Loner-Strike：Career",
+      "mode": "遊戲模式",
+      "map": "換地圖",
+      "bots": "機器人：加入、踢出",
+      "difficulty": "機器人難度",
+      "style": "機器人風格",
+      "orders": "指令",
+      "vote": "投票",
+      "exit": "離開",
+      "timeout": "暫停",
+      "botsLocked": "機器人",
+      "mapLocked": "地圖",
+      "locked": "（已鎖定）",
+      "callsHint": "在隊伍聊天中建議或推翻",
+      "left": "（剩 {{count}} 次）"
+    },
+    "phoneView": {
+      "on": "<b>{{mode}}</b>，地圖 {{map}}",
+      "bots": "機器人",
+      "difficulty": "難度",
+      "orders": "指令",
+      "map": "地圖",
+      "less": "− 機器人",
+      "more": "+ 機器人",
+      "change": "更換",
+      "vote": "投票",
+      "round": "第 {{round}} 回合。{{caller}}：{{plan}}",
+      "week": "本週",
+      "match": "比賽",
+      "scrim": "約戰",
+      "now": "現在",
+      "timeout": "暫停",
+      "suggest": "建議",
+      "locker": "休息室"
+    },
+    "chatPlay": "[bot] Fudge：我去 B 跟我來",
+    "chatCareer": "{{name}}：你守中門",
+    "on": "開",
+    "off": "關",
+    "values": "無邊框視窗 {{borderless}} · 遊戲內選單 {{menu}} · 手機面板 {{phone}}",
+    "change": "到「設定 › 覆蓋介面」更改 →",
+    "noCareer": "開始一個 Career，就能在覆蓋介面看到你的下一晚。"
+  },
+  "glossary": {
+    "scrim": {
+      "word": "約戰",
+      "text": "約戰：跟另一支戰隊練習。不計入積分榜；能練你的方案，也會影響狀態、士氣和你的約戰口碑。"
+    },
+    "lo3": {
+      "word": "lo3",
+      "text": "lo3，「live on three」：伺服器重開三次，然後比賽正式開始。"
+    },
+    "ringer": {
+      "word": "外援",
+      "text": "外援：少一個人時借來頂一晚的替身。"
+    },
+    "vent": {
+      "word": "Vent",
+      "text": "Vent：Ventrilo，當年戰隊用的語音聊天軟體。"
+    },
+    "mr15": {
+      "word": "MR15",
+      "text": "MR15：一場比賽最多 30 回合，每邊 15 回合。先贏 16 回合的獲勝。"
+    },
+    "open": {
+      "word": "Open",
+      "text": "Open 是最低級的聯賽。贏下你的級別就能升級：Open、Main、Premier、Invite。"
+    },
+    "roster": {
+      "word": "陣容鎖定",
+      "text": "陣容鎖定：賽季的最後兩個聯賽週（第 6 週之後，短賽季則是第 4 週之後），賽季結束前不能有新人加入。"
+    },
+    "igl": {
+      "word": "指揮",
+      "text": "指揮（IGL）：每回合決定方案，並在回合中途改變方案。任何位置都可以當指揮。"
+    },
+    "awp": {
+      "word": "AWP",
+      "text": "AWP：大狙。一槍一個，$4,750。"
+    }
+  },
+  "rooms": {
+    "careers": {
+      "title": "Career",
+      "sub": "經營一支 Counter-Strike 戰隊。從上次停下的地方繼續，或開始一個新 Career。",
+      "newCareer": "新 Career",
+      "import": "匯入 Career 檔案",
+      "lastPlayed": "上次遊玩：{{when}}",
+      "leagueLine": "{{game}}，{{league}}（{{region}}），<0>{{division}}</0> 聯賽。{{when}}。",
+      "leagueLineShort": "{{game}}，{{league}}（{{region}}），{{division}}",
+      "noLeague": "{{game}}。{{when}}。",
+      "tookOver": "接手了現有的戰隊",
+      "upNext": "下一場",
+      "nightLine": {
+        "scrim": "{{day}} <0>約戰</0> vs {{vs}}{{at}}",
+        "match": "{{day}} 聯賽 vs {{vs}}{{at}}",
+        "tryout": "{{day}} 試訓之夜{{at}}",
+        "lan": "{{day}} LAN vs {{vs}}{{at}}",
+        "dryrun": "{{day}} 走位演練{{at}}",
+        "cup": "{{day}} 盃賽 vs {{vs}}{{at}}",
+        "rest": "{{day}} 休息夜{{at}}"
+      },
+      "nextNight": "下一場",
+      "thenNight": "接著",
+      "lockerRoom": "休息室",
+      "waiting": "等你回覆",
+      "waitingTip": "等你回覆",
+      "nobodyWaiting": "沒人在等",
+      "continue": "繼續",
+      "open": "開啟",
+      "record": "戰績",
+      "recordLine": "{{won}} 勝 {{lost}} 負",
+      "recordSeason": "本季",
+      "placeLine": "{{won}} 勝 {{lost}} 負，{{place}}",
+      "you": "你",
+      "season": "賽季",
+      "since": "從 {{year}} 年{{season}}起",
+      "lastPlayedShort": "上次遊玩",
+      "onDisk": "磁碟用量",
+      "share": "佔你錄影的 {{pct}}%",
+      "other": "你的其他 Career",
+      "more": "更多",
+      "role": {
+        "player": "隊長",
+        "coach": "教練"
+      },
+      "callsYou": "由你指揮。",
+      "callsBot": "{{name}} 指揮。",
+      "badges": {
+        "relaxed": "輕鬆",
+        "standard": "標準",
+        "hardcore": "硬核",
+        "own": "自己的節奏",
+        "realtime": "即時",
+        "ultimate": "終極挑戰",
+        "wasHardcore": "曾是硬核",
+        "wasRealtime": "曾是即時",
+        "dead": "已解散"
+      },
+      "today": "今晚，{{time}}",
+      "yesterday": "昨天，{{time}}",
+      "daysAgo": "{{day}}，{{time}}",
+      "weeksAgo_other": "{{count}} 週前",
+      "graveTitle": "名人堂與墓園",
+      "graveNote": "永久解散的硬核戰隊，以及打到終章的 Career。它們的紀念碑會留在這裡，附上真實錄影中的精彩時刻。",
+      "hofTitle": "名人堂，所有 Career",
+      "inMemory": "紀念",
+      "legacyOf": "傳承：",
+      "memLine": "{{league}}，{{from}} 到 {{to}}。{{won}} 勝 {{lost}} 負。{{level}}。",
+      "memLineShort": "{{year}} 年{{season}}。{{won}} 勝 {{lost}} 負。",
+      "howEnded": "結局。",
+      "theFive": "先發五人",
+      "bestMoments": "精彩時刻",
+      "noMoments": "沒有儲存任何時刻。",
+      "sawEra": "打到終章",
+      "firstKicker": "Loner-Strike 2.0 新功能",
+      "firstTitle": "經營一支 Counter-Strike 戰隊",
+      "why1b": "真正的比賽。",
+      "why1": "每週你和四個機器人在真正的伺服器上對上另一支戰隊。也可以觀戰，或交給機器人打。",
+      "why2b": "比賽之間。",
+      "why2": "<0>約戰</0>、偵察對手、試訓，還有一位看過錄影的教練。",
+      "why3b": "八卦恩怨。",
+      "why3": "你的戰隊在休息室聊天，而且會記得你說過的話。",
+      "startFirst": "開始你的第一個 Career",
+      "quick": "快速開始",
+      "quickSub": "建議設定，Ascension",
+      "newWords": "不懂這些術語？有虛線底線的字會自己解釋：點一下<0>約戰</0>或 <1>Open</1>。",
+      "noneTitle": "還沒有 Career",
+      "noneText": "每個 Career 都是獨立的世界：有自己的戰隊、選手和宿敵關係。你可以同時經營好幾個。有從另一台電腦帶來的 Career 檔案？<0>匯入</0>。",
+      "menu": {
+        "rename": "重新命名"
+      },
+      "games": {
+        "cstrike": "CS 1.6",
+        "czero": "Condition Zero"
+      },
+      "todayDay": "今天，{{time}}",
+      "moreOf": "{{name}} 的更多選項",
+      "openMemorial": "開啟頁面",
+      "settings": "設定…",
+      "fromYear": "從 {{year}} 年開始",
+      "setupLine": "{{year}} 年春季開始 · {{length}}"
+    },
+    "newc": {
+      "back": "Career 列表",
+      "title": "新 Career",
+      "sub": "四個簡短步驟。旁邊的摘要會顯示你會得到什麼，而且在任何一步都能按「開始」。",
+      "world": "世界",
+      "worldText": "一個全新的世界：CXL、它的戰隊、虛構的選手和他們之間的恩怨，以及帶著愛惡搞的 2000 年代職業選手。歲月會一路走到 2007 年之後。會在 App 目前設定的遊戲中進行。",
+      "worldTextYear": "一個從 {{year}} 年開始的世界：{{league}}、它的戰隊、虛構的選手和他們之間的恩怨。歲月會一路走到 {{finale}} 年之後。會在 App 目前設定的遊戲中進行。",
+      "premadeLeague": "CXL – Cyberstrike Amateur League",
+      "startYear": "開始於",
+      "springYear": "{{year}} 年春季",
+      "yearSub": {
+        "2003": "MR12，第一年",
+        "2004": "MR12 直到冬季",
+        "2005": "MR15，新地圖",
+        "2006": "MR15",
+        "2007": "最後一年"
+      },
+      "pastText_other": "聯賽已經走過 {{count}} 個賽季：有過去的冠軍、更資深的老將和宿敵關係，從第一晚起就套用 {{year}} 年的規則和地圖。",
+      "pastNone": "{{league}} 的第一個賽季：還沒有過去，大家站在同一起跑線。",
+      "seasonLength": "賽季長度",
+      "lengths": {
+        "normal": {
+          "name": "普通",
+          "sub": "{{clans}} 支戰隊，{{weeks}} 個聯賽週",
+          "season": "普通賽季",
+          "text": "{{clans}} 支戰隊：每隊彼此交手一次（{{rr}} 週），第 {{weeks}} 週依積分榜對戰，然後是季後賽。"
+        },
+        "short": {
+          "name": "短",
+          "sub": "{{clans}} 支戰隊，{{weeks}} 個聯賽週",
+          "season": "短賽季",
+          "text": "{{clans}} 支戰隊：每隊彼此交手一次（{{rr}} 週），第 {{weeks}} 週依積分榜對戰，然後是季後賽。每週的金錢、事件和對手的成長都會提高，讓一個賽季的總量不變；第 {{lock}} 週之後陣容鎖定。"
+        }
+      },
+      "estimate_other": "距離 {{finale}} 年的終章約 {{count}} 個賽季 · 一般玩法約 {{hours}} 小時",
+      "estimateWeeks_other": "即時：約 {{count}} 週",
+      "estimateMonths_other": "即時：約 {{count}} 個月",
+      "estimateYears_other": "即時：約 {{count}} 年",
+      "estimateInfo": "一般玩法：大約一半的比賽親自上場，其餘觀戰或略過，偶爾打場約戰：每個比賽之夜約 {{minutes}} 分鐘。一個賽季包括它的聯賽週和季後賽；在「即時」下，你的每一晚就是一個比賽之夜。終章之後歲月可以繼續。",
+      "seed": "世界種子",
+      "seedNote": "（用來分享或重玩一個世界）",
+      "fate": "落敗代價",
+      "fateNote": "之後可以調得更輕鬆，但不能更嚴格。",
+      "recommended": "建議",
+      "fateShort": {
+        "relaxed": "輸了或打平的晚上，在下一晚之前可以重打。中斷的晚上可以從頭來過。",
+        "standard": "每個結果都算數。你的戰隊可能會沉淪，但永遠不會解散。",
+        "hardcore": "只有一條命。你的戰隊可能永久解散。"
+      },
+      "pace": "節奏",
+      "paceShort": {
+        "own": "你開始，那一晚才會來。",
+        "realtime": "比賽之夜照你的真實行事曆。"
+      },
+      "matchNights": "比賽之夜",
+      "at": "時間",
+      "nightsOwn": "自己的節奏：你開始那一晚之前，什麼都不會發生。",
+      "nightsReal": "{{nights}} {{time}}，你的當地時間。聯賽會配合你排賽程。<0>約戰</0>會填滿中間的晚上。",
+      "noNights": "還沒選晚上",
+      "and": "和",
+      "rivals": "對手強度",
+      "rivalsSub": {
+        "gentle": "底層比較弱",
+        "normal": "照原本設計的聯賽",
+        "steep": "對手會練習"
+      },
+      "rivalsText": "你往上爬、年份過去，對手都會變強。這會移動整個範圍。",
+      "chartAxis": "對手機器人的實力，從你聯賽中最弱到最強的戰隊，假設你每年升一級",
+      "chartAxisPhone": "對手實力，最弱到最強，每年升一級",
+      "chartLabel": "對手強度從 2004 年 Open 的 {{lo}} 到 {{hi}}，上升到 2007 年 Invite 的 {{lo2}} 到 {{hi2}}",
+      "chartLabelFrom": "對手強度從 {{y1}} 年 Open 的 {{lo}} 到 {{hi}}，上升到 {{y2}} 年 Invite 的 {{lo2}} 到 {{hi2}}",
+      "rivalsLine": "2004 年 <1>Open</1> 的 <0>{{lo}}–{{hi}}</0>，一路到 2007 年 Invite 的 <2>{{lo2}}–{{hi2}}</2>（原版機器人在「困難」約為 50）。每支戰隊也有各自的狀態和成長。",
+      "rivalsLineFrom": "{{y1}} 年 <1>Open</1> 的 <0>{{lo}}–{{hi}}</0>，一路到 {{y2}} 年 Invite 的 <2>{{lo2}}–{{hi2}}</2>（原版機器人在「困難」約為 50）。每支戰隊也有各自的狀態和成長。",
+      "rivalsTypical": "這是依設定呈現的典型聯賽。可以接手的戰隊會顯示真正的實力，選好之後摘要也會顯示。",
+      "lengthLeague": "賽季長度由 {{league}} 決定：{{name}}。",
+      "players": "選手",
+      "you": "你在戰隊中",
+      "howPart": "你如何參與",
+      "kinds": {
+        "player": {
+          "name": "隊長",
+          "sub": "你上場，也管理戰隊"
+        },
+        "coach": {
+          "name": "教練",
+          "sub": "你從場邊管理戰隊"
+        }
+      },
+      "pos": "起始位置",
+      "posNote": "你在回合中負責什麼。比賽之間可以更換。",
+      "posFill": "其他四個位置由你的機器人補上。",
+      "posText": {
+        "entry": {
+          "text": "第一個衝進去。打開局對槍，讓其他人可以補槍。",
+          "sides": "T：第一個進包點。CT：打前期對槍。"
+        },
+        "awp": {
+          "text": "用 <0>AWP</0> 架長角度。每隊一個，每回合都是同一人。",
+          "sides": "T：先抓掉一個，再跟上。CT：架長角度。"
+        },
+        "lurk": {
+          "text": "獨自在地圖另一側遊走。抓那些轉點的人。",
+          "sides": "T：在遠端安靜摸。CT：守在對方不會看的地方。"
+        },
+        "support": {
+          "text": "幫突破手丟閃光彈和煙霧彈，然後替突破手補槍。",
+          "sides": "T：負責方案裡的投擲物。CT：回防時丟閃光。"
+        },
+        "anchor": {
+          "text": "獨守一個包點，拖時間等支援。",
+          "sides": "T：跟在突破手後面的第二把步槍。CT：獨守一個包點。"
+        }
+      },
+      "igl": "指揮",
+      "iglNote": "誰來決定方案。任何位置都可以當指揮。",
+      "callers": {
+        "you": {
+          "name": "你",
+          "sub": "你選方案，他們照做"
+        },
+        "youCoach": {
+          "name": "你，從場邊",
+          "sub": "你選方案，他們照做"
+        },
+        "bot": {
+          "name": "一名機器人隊友",
+          "sub": "你五人中最會指揮的"
+        }
+      },
+      "callerText": {
+        "bot": "機器人會決定方案，並在回合中途更改，也會指揮你：「你守中門。」你可以建議或推翻；指揮會記得。",
+        "botCoach": "機器人會決定方案，並在回合中途更改。你可以從場邊建議方案或推翻對方；指揮會記得。",
+        "youCoach": "你從場邊指揮：在凍結時間或暫停時選方案（用 App、手機或遊戲聊天），你的五人就會照打。",
+        "you": "打字或說出指令（用英文，例如「lets do split A」）；你的機器人就會照做。",
+        "coach": "你在凍結時間和暫停時指揮，就像真正的教練。",
+        "botOwn": "你的戰隊還沒有人：在你從簽下的選手中選出指揮之前，由你指揮。"
+      },
+      "clan": "你的戰隊",
+      "starts": {
+        "take": {
+          "name": "接手戰隊",
+          "sub": "從聯賽中挑一支"
+        },
+        "build": {
+          "name": "自己組隊",
+          "sub": "名稱、標籤、隊徽、試訓"
+        },
+        "file": {
+          "name": "帶陣容來",
+          "sub": "別人做好的 .lsroster 檔案"
+        }
+      },
+      "takeNote": "CXL，北美。ping 很爛，人很好，還有一個沒人記得的伺服器密碼。挑一支戰隊吧。",
+      "takeNoteRegion": "{{league}}，{{region}}。{{note}}挑一支戰隊吧。",
+      "takeRegion": "要接手戰隊的地區",
+      "premadeTag": "劇情戰隊",
+      "premadeGoal": "劇情戰隊。期待：打進季後賽，並贏 Rampage Gaming 一次。",
+      "premadeText": "四名主力、一名替補，加上你。先跟 Hiisi 打場約戰，然後是對上 Rampage Gaming 的比賽之夜。",
+      "rival": "宿敵：",
+      "rivalLine": "{{name}}，聯賽裡的不敗之師。",
+      "aim": "{{pos}}，瞄準 {{aim}}",
+      "clanName": "戰隊名稱",
+      "tag": "戰隊標籤",
+      "tagStyle": "標籤樣式",
+      "region": "所在地區",
+      "logo": "隊徽",
+      "logoToday": "目前：顏色<br/>（底色、邊框、文字）",
+      "logoNext": "隊徽編輯器",
+      "logoNextText": "形狀、花紋、圖案和顏色：Career 開始後，在「戰隊資料 › 隊徽與標籤」裡設定。",
+      "buildNote": "你從 <0>Open</0> 開始，戰隊基金有 $60，陣容是空的。試訓的人來自 #findclan。",
+      "rosterNote": "用別人的戰隊當你的起始戰隊：它的選手一開始就簽下了。",
+      "fileCareerAside": "延續另一台電腦上的 Career 不算新 Career：請在「Career 列表」頁面匯入它的 .lscareer 檔案。",
+      "fileCareerBack": "‹ 回到 Career 列表",
+      "makeFold": "為朋友的戰隊或陣容建立選手檔（.lsplayer）",
+      "makeTitle": "建立選手",
+      "summary": "你的新 Career",
+      "yourClan": "你的戰隊",
+      "springOf": "2004 年春季",
+      "sumNights": "比賽之夜",
+      "sumOwn": "由你決定何時開始",
+      "sumLength": "長度",
+      "sumLengthLine_other": "{{name}}，{{count}} 個賽季 · 約 {{hours}} 小時",
+      "sumRivals": "對手",
+      "sumRivalsLine": "{{name}}，{{lo}}–{{hi}} 逐步上升",
+      "sumYou": "你",
+      "sumCalls": "指揮",
+      "sumWorld": "生動世界",
+      "sumSim": "比賽模擬",
+      "sumSimCpu": "（會用到一些 CPU）",
+      "sumFund": "戰隊基金",
+      "sumFundLine": "起始 $60",
+      "fundWhat": "戰隊基金是什麼？",
+      "startCareer": "開始 Career",
+      "realNote": "即時之後可以改成自己的節奏；它的徽章會永久消失。",
+      "needName": "請先替戰隊取名並設定標籤。",
+      "pickNights": "即時模式請選一到三晚。",
+      "rosterPicked": "陣容檔已就緒",
+      "matchTime": "比賽時間",
+      "more": "更多選項",
+      "simLevel": "比賽模擬：聯賽中的其他比賽",
+      "quick": {
+        "title": "快速開始",
+        "first": "第一次玩 Career 最適合",
+        "sub": "下面全都幫你選好了。想改就改，或直接開始。",
+        "clan": "戰隊",
+        "clanStory": "劇情戰隊：四名選手、一間地下室、遠大的計畫",
+        "you": "你",
+        "results": "落敗代價",
+        "pace": "節奏",
+        "world": "生動世界",
+        "rivals": "對手強度",
+        "more": "賽季",
+        "change": "更改",
+        "yourself": "自己設定",
+        "steps": "新 Career 步驟",
+        "step": {
+          "clan": "你的戰隊",
+          "you": "你",
+          "plays": "玩法",
+          "more": "更多選項"
+        },
+        "back": "返回",
+        "next": "下一步",
+        "seasonLine": "{{year}} 年春季，{{length}}賽季，比賽模擬：{{sim}}",
+        "callsBot": "由一名機器人隊友指揮",
+        "callsYou": "由你指揮",
+        "simReal": "比賽模擬：其他戰隊的比賽由機器人在背景打，一次幾場（會用到一些 CPU）。",
+        "simQuick": "比賽模擬：其他戰隊的比賽結果直接從聯賽報告產生（不用 CPU）。",
+        "lead": "用建議的選擇開始，或先改改看。"
+      }
+    },
+    "fund": {
+      "title": "戰隊基金：{{fund}}",
+      "intro": "戰隊共用的錢，就像一個 PayPal 小金庫。成員每週出錢；用來付伺服器、Vent 和其他開銷。",
+      "thisWeek": "上一個比賽週",
+      "noWeek": "還沒有比賽週。每個比賽之夜之後成員會出錢。",
+      "in": "收入",
+      "out": "支出",
+      "owes": "欠款",
+      "left": "本週之後剩餘",
+      "lasts_other": "照這個速度，大約還能撐 {{count}} 週。",
+      "grows": "照這個速度，每週都會增加。",
+      "paysFor": "用來付什麼",
+      "server": "<0>你的伺服器</0>（每週 ${{cost}}）：主場比賽和<1>約戰</1>在你自己的伺服器上打，ping 低。沒有的話就在對方的伺服器上打。",
+      "vent": "<0>Vent</0>（每週 ${{cost}}）：沒有的話，指揮只能打字，團隊合作會差一點。",
+      "entry": "Premier 以上的<0>聯賽報名費</0>（每季一次）。",
+      "lan": "<0>LAN 旅費</0>：{{worldLan}} 的機票和報名費（約 ${{cost}}）。付不出來就去不了。",
+      "keep": "保留",
+      "moreFrom": "更多錢從哪來",
+      "moreText": "季後賽和 LAN 的獎金，以及往上爬之後的贊助商（先是一間網咖，然後是耳機品牌）。贊助商要的是成績。",
+      "brokeFix": "解決辦法：贏球（大家開心時會有更多人出錢）、少花一點，或是砍掉下面的 Vent 或伺服器，但會打擊士氣。",
+      "zero": "基金付不出你留著的伺服器或 Vent 時，那一週就沒得用。在硬核難度下，帳單會先從基金裡付，然後才有人出錢；同一季有太多週沒付帳，戰隊就會解散：警告會幫你算週數。",
+      "close": "關閉"
+    },
+    "locker": {
+      "waitingTip": "等你回覆",
+      "awayLabel": "離開訊息",
+      "away": {
+        "leek": "在網咖 找戴帽子的那個",
+        "nap": "zzz 比賽再叫我",
+        "celery": "在煮湯 10 分鐘回來（從來不會是 10 分鐘）",
+        "squishy": "室友要用電話 brb 到永遠",
+        "ethan": "beta 版比較好玩 離開",
+        "sulk": "不想講話"
+      },
+      "nothing": "還沒有。去創造回憶吧",
+      "op": "Op：決定方案",
+      "voice": "Voice：在替補席",
+      "forms": {
+        "hot": "手感火燙",
+        "steady": "穩定",
+        "cold": "手有點冷"
+      },
+      "pickupGo": "路人局 ›"
+    },
+    "settings": {
+      "title": "Career 設定",
+      "sub": "這個 Career 的錄影和它自己的設定。覆蓋介面的設定是整個 App 共用的，在<0>覆蓋介面頁面</0>。",
+      "storage": "錄影儲存空間",
+      "storageText": "每場比賽的結果、擊殺、下包和方案選擇都會永久保留：只要幾百 KB。完整錄影（每個人每秒十次的位置，給重播和教練用）才是佔空間的大頭。",
+      "keepFor": "保留完整錄影：",
+      "lastN": "最近 {{n}} 場比賽",
+      "lastNSub": "你的和聯賽的",
+      "all": "全部",
+      "allSub": "注意磁碟空間",
+      "howMany": "數量",
+      "fewer": "較少",
+      "more": "較多",
+      "finals": "決賽和重要比賽一律保留",
+      "finalsSub": "準決賽、決賽、{{worldLan}} 的比賽",
+      "cap": "容量上限：<0>{{size}}</0>。最舊的先刪；它的結果、計分板和教練筆記會留著。",
+      "capLabel": "容量上限",
+      "now": "這個 Career：已錄下 {{count}} 場比賽，{{size}}。",
+      "nowLeague": "隱藏伺服器錄下的聯賽比賽：{{count}} 場，{{size}}。上限兩者合計：總共 {{total}}。",
+      "trimAsk_other": "這些設定現在會刪除 {{count}} 段錄影。它們的結果、數據表和教練筆記會留著；但無法再重播。",
+      "trimOk_other": "刪除 {{count}} 段錄影",
+      "save": "儲存",
+      "saved": "錄影設定已儲存。",
+      "perCareer": "每個 Career 的大小",
+      "used": "你所有 Career 共佔用磁碟 {{used}}。",
+      "career": "Career",
+      "onDisk": "磁碟用量",
+      "keeps": "保留",
+      "keepsLine": "最近 {{n}} 場，最多 {{size}}",
+      "thisCareer": "這個 Career",
+      "levelTitle": "落敗代價",
+      "levelNote": "可以調得更輕鬆，但不能更嚴格。",
+      "easeTo": "改成{{level}}",
+      "paceTitle": "節奏",
+      "toOwn": "改成自己的節奏",
+      "toOwnNote": "永久生效：即時徽章會消失，而且不會回來。",
+      "ownNote": "自己的節奏：你打了，那一晚才會發生。",
+      "rivalsTitle": "對手強度",
+      "worldCode": "世界代碼",
+      "copy": "複製",
+      "leagueTitle": "聯賽",
+      "pauseTitle": "暫停聯賽",
+      "ended": "已結束",
+      "lengthTitle": "長度",
+      "startedIn": "{{year}} 年春季開始",
+      "toNormal": "下季起改為普通賽季",
+      "toNormalAsk": "從下季開始：八支戰隊、八個聯賽週。之後無法改回短賽季。要切換嗎？",
+      "toNormalDone": "下季是普通賽季。",
+      "lengthNoteShort": "在開始時選定。短賽季可以在兩季之間改成普通賽季，但改不回來。",
+      "lengthNoteWait": "在開始時選定。本季結束後，短賽季可以改成普通賽季（改不回來）。",
+      "lengthNote": "在開始時選定，整個 Career 都不會變。",
+      "wasShort": "短賽季直到 {{year}} 年{{season}}",
+      "notifyTitle": "通知",
+      "subUx": "先是這個 Career 的玩法，然後是它的錄影。每個選項都會說明它的作用。遊戲內覆蓋介面在 App 的「設定 › 覆蓋介面」裡設定。"
+    },
+    "noGame": {
+      "title": "Career 需要遊戲",
+      "need": "你戰隊的比賽要在這台電腦上你自己的 Counter-Strike 1.6 或 Condition Zero 裡打，但 Loner-Strike 在這裡兩個都找不到。請先取得遊戲，再開始你的 Career。"
+    }
+  },
+  "team2": {
+    "stage": "先發五人",
+    "yourClan": "你的戰隊",
+    "bench": "替補",
+    "benchEmpty": "空的。沒人在熱身。",
+    "benchLine": "{{pos}}，{{form}}",
+    "form": {
+      "hot": "手感火燙",
+      "steady": "穩定",
+      "cold": "手有點冷"
+    },
+    "lfc": "正在找戰隊",
+    "lfcEmpty": "目前沒人在找戰隊。試訓開放時，他們會在這裡貼文。",
+    "candLine": "{{pos}}，瞄準 {{aim}}",
+    "wantsIn": "想加入",
+    "cond": {
+      "starter": "想當先發",
+      "awp": "想拿 AWP",
+      "fee": "要 ${{fee}}",
+      "starter_f": "想當先發"
+    },
+    "noStrength": "在「試訓」簽下選手後，這裡就會顯示你戰隊的實力。",
+    "teamplay": "團隊合作",
+    "hint": "點一下某人就能查看。要更換先發五人，用卡片上的「交換…」，或把一人拖到另一人身上。方向鍵可以在人之間移動。",
+    "swapping": "交換中…",
+    "swapped": "{{a}} 和 {{b}} 交換了位置。",
+    "swappedIn": "{{in}} 替換 {{out}} 上場。",
+    "youBio": "你。{{pos}}，也是讓這支戰隊撐下去的人。",
+    "aboutYou": "關於你",
+    "remembers": "記得：",
+    "close": "關閉",
+    "youLines": {
+      "anchor": "出錢最多。獨守 B 點。",
+      "entry": "出錢最多。第一個衝進去。",
+      "awp": "出錢最多。AWP 是你的。",
+      "support": "出錢最多。負責丟閃光。",
+      "lurk": "出錢最多。在地圖上的某個地方。"
+    },
+    "lines": {
+      "leek": "第一個衝進去。之後再解釋。",
+      "nap": "永遠遲到。從不失手。",
+      "celery": "先丟閃光，再說抱歉。",
+      "squishy": "在你背後。房租也在拖。",
+      "ethan": "堅稱 beta 版比較好玩。",
+      "lawnchair": "一直跟你講自己的 AWP 多神。",
+      "clamp": "先拉槍。再動腦。",
+      "kevin": "安靜的那個。",
+      "radiator": "守 B 點守得像 B 點欠錢沒還。",
+      "soggy": "永遠都在。沒人知道怎麼辦到的。"
+    },
+    "posLines": {
+      "entry": "第一個衝進去。",
+      "awp": "架長角度。",
+      "support": "幫突破手丟閃光。",
+      "lurk": "獨自在另一側遊走。",
+      "anchor": "獨守一個包點。"
+    },
+    "tie": {
+      "you": {
+        "likes": "欣賞你的帶隊方式",
+        "doubts": "對你有疑慮",
+        "followedCalls": "信任你的指揮",
+        "ignoredCalls": "說你不聽指揮",
+        "overruled": "受夠了一直被推翻",
+        "youCarried": "看過你 carry",
+        "sawYouClutch": "看過你打殘局",
+        "clutched": "你看過那場殘局",
+        "scrimStar_0": "你超愛那場約戰",
+        "scrimStar_1": "你說那場不算",
+        "scrimWorst_0": "你保持冷靜",
+        "scrimWorst_1": "你叫對方改進",
+        "scrimWorst_2": "你要對方去謝王牌",
+        "poach_0": "你答應給隊服",
+        "poach_1": "你沒有挺對方",
+        "move_0": "你為對方改了比賽時間",
+        "move_other0": "比賽打到超過睡覺時間",
+        "move_1": "你為了一通電話找了替補",
+        "afterWin_0": "榮譽隊員那件事",
+        "afterLoss_0": "你站在對方那邊",
+        "afterLoss_other0": "你怪罪對方",
+        "afterLoss_1": "你說補槍是對方的工作",
+        "afterLoss_other1": "你替對方說話",
+        "afterLoss_2": "你叫對方去吃飯",
+        "rivalTaunt_0": "你要求再戰一場",
+        "rivalTaunt_1": "你說他們是 BOT",
+        "rivalSalty_0": "你提議再戰一場",
+        "rivalSalty_1": "你笑他們 lag",
+        "bench_0": "你答應讓對方先發",
+        "bench_1": "你說要自己爭取",
+        "bench_2": "你已讀不回",
+        "late_0": "你為了等人拖延了比賽之夜",
+        "late_1": "你改找外援上場",
+        "cheat_0": "你挺對方到底",
+        "cheat_1": "你問對方是不是開外掛",
+        "dues_0": "你付了伺服器的錢",
+        "dues_1": "你叫大家都要出錢",
+        "dues_2": "你把帳單丟給對方",
+        "kid_0": "榮譽隊員那件事",
+        "music_0": "你在 Vent 上放了那張 CD",
+        "music_1": "你禁止放那張 CD",
+        "tired_0": "你叫對方去休息",
+        "tired_1": "你需要對方在場",
+        "kickedMate": "你踢了對方的 duo",
+        "goalMet": "賽季照計畫進行",
+        "goalMissed": "賽季沒達到目標",
+        "strat_0": "你學會了那個點位"
+      },
+      "tk": "{{map}} 上的那次誤殺隊友",
+      "duo": "duo 搭檔",
+      "hobby": {
+        "music": "交換混音 CD 的好友",
+        "work": "都有正職工作",
+        "sleep": "都靠不睡覺撐著"
+      },
+      "region": "都來自 {{region}}",
+      "samePos": "都想打{{pos}}",
+      "oneAwp": "一把 AWP，兩個人搶"
+    },
+    "kick": {
+      "title": "要把 {{name}} 踢出 {{clan}} 嗎？",
+      "sub_other": "{{pos}}，跟你一起打了 {{count}} 晚。這無法復原。",
+      "how": "你要怎麼告訴他",
+      "how_f": "你要怎麼告訴她",
+      "dm": "私訊",
+      "dmNote": "「抱歉兄弟，這樣行不通」",
+      "dmNote_f": "「抱歉，這樣行不通」",
+      "topic": "改頻道主題",
+      "topicNote": "讓他自己發現",
+      "topicNote_f": "讓她自己發現",
+      "what": "會發生什麼",
+      "working": "計算中…",
+      "clan": "戰隊：",
+      "mate": "{{name}} {{d}}（他的 duo 搭檔）",
+      "mate_f": "{{name}} {{d}}（她的 duo 搭檔）",
+      "relieved": "{{names}} 鬆了一口氣（士氣 +1）",
+      "nobody": "沒什麼人在意",
+      "five": "你的五人：",
+      "sub2": "{{name}} 會從替補席上來，下一晚先發。",
+      "short_other": "除了你只剩 {{count}} 人：試訓重新開放。",
+      "noChange": "先發五人不變。",
+      "noBench_other": "除了你還剩 {{count}} 人，沒有替補。",
+      "after": "他之後：",
+      "after_f": "她之後：",
+      "revenge": "很可能會回來報仇。",
+      "gone": "很可能就此消失。",
+      "because": "原因：{{why}}。",
+      "why": {
+        "temper": "脾氣暴躁",
+        "ego": "自尊心很強",
+        "topic": "被用頻道主題踢掉",
+        "time_other": "已經待了 {{count}} 晚",
+        "sulking": "已經在對你鬧脾氣",
+        "sulking_f": "已經在對你鬧脾氣"
+      },
+      "wouldJoin": "{{clan}} 會收他。",
+      "wouldJoin_f": "{{clan}} 會收她。",
+      "ifBack": "如果他回來：",
+      "ifBack_f": "如果她回來：",
+      "backText": "他會加入對手、在 #find-a-scrim 嘴砲、對上你時打得特別拚，而且他的新戰隊會學會怎麼破你的方案。",
+      "backText_f": "她會加入對手、在 #find-a-scrim 嘴砲、對上你時打得特別拚，而且她的新戰隊會學會怎麼破你的方案。",
+      "plans": "他們知道你的 T 方會打 {{site}}（{{plans}}）。換掉你的戰術本，這份了解就會淡去。",
+      "noPlans": "你跑過的方案還不夠多，他們學不到什麼。",
+      "ifGone": "如果他就此消失：",
+      "ifGone_f": "如果她就此消失：",
+      "goneText": "最後一則離開訊息，名字在頻道裡變灰。有些人幾年後會回來。大多數不會。",
+      "odds": "會不會回來，取決於脾氣、自尊心、你踢人的方式，以及待了多久。",
+      "do": "踢出 {{name}}",
+      "keep": "留下他",
+      "keep_f": "留下她"
+    },
+    "swap": "交換…",
+    "swapLabel": "把 {{name}} 跟某人交換",
+    "benchIt": "下放替補…",
+    "benchLabel": "讓 {{name}} 坐板凳：選擇誰上場",
+    "benchOne": "坐板凳，{{name}} 上場",
+    "putIn": "放進先發…",
+    "putInLabel": "把 {{name}} 放進先發：選擇誰下放替補",
+    "pickSwap": "選擇要跟 {{name}} 交換的人",
+    "pickBench": "選擇替換 {{name}} 上場的人",
+    "pickIn": "選擇 {{name}} 要替換的人",
+    "pickKeys": "按 Esc 取消",
+    "cancel": "取消",
+    "cancelSwap": "取消交換",
+    "toSwap": "跟 {{name}} 交換",
+    "toBench": "讓 {{name}} 坐板凳",
+    "toIn": "讓 {{name}} 上場",
+    "cantPick": "無法交換",
+    "swappedBack": "已換回來。",
+    "dragHint": "放到某人身上即可交換",
+    "mic": "麥克風",
+    "mics": {
+      "loves": "超愛講話",
+      "sometimes": "偶爾",
+      "rarely": "很少",
+      "never": "從不（打字）"
+    },
+    "micAuto": "自動（{{habit}}）",
+    "micInfo": "這名選手在 Career 之夜用語音講話而不是打字的頻率。「機器人」頁面的「說話與打字」設定整體程度；愛開麥的人講得遠比這多，害羞的人大多打字。「自動」依個性決定：多愛聊、幾歲、多愛現。",
+    "together": "共同出賽",
+    "togetherSeasons_other": "{{count}} 個賽季",
+    "togetherFirst": "第一個賽季",
+    "togetherInfo": "一起打得越久的隊友，補槍和掩護會好一點，聽指揮時也比較不會猶豫。默契會隨著你們一起打的晚上慢慢累積，所以明顯更強的選手還是值得找進來。",
+    "noChem": "新選手跟你的隊伍一開始沒有默契。默契會隨著你們一起打的晚上累積。"
+  },
+  "more": {
+    "events": {
+      "pcBroke": {
+        "say": {
+          "0": "靠 我電腦剛掛了 黑畫面 還有塑膠燒焦的味道",
+          "1": "明天就比賽了 怎麼辦？"
+        },
+        "choices": {
+          "0": {
+            "label": "戰隊基金出錢，買新的電源供應器（${{repair}}）",
+            "reply": "神 我趕在店關門前衝過去"
+          },
+          "1": {
+            "label": "用筆電打，盡力就好",
+            "reply": "好 但用觸控板別指望奇蹟 lol"
+          },
+          "2": {
+            "label": "這場先休息，替補上",
+            "reply": "也是 我在旁邊觀戰哭"
+          }
+        }
+      },
+      "lifeAway": {
+        "say": {
+          "0": "只有一兩個禮拜而已",
+          "1": "可以幫我排開嗎？"
+        },
+        "choices": {
+          "0": {
+            "label": "去忙吧，我們撐得住",
+            "reply": "謝啦兄弟 欠你一次"
+          },
+          "1": {
+            "label": "比賽還能來嗎？",
+            "reply": "唉 好啦 比賽會到 約戰不行"
+          }
+        }
+      },
+      "claimDemo": {
+        "say": {
+          "0": "{{vs}} 在說 {{name}} 開外掛 聯賽論壇已經有一串了",
+          "1": "管理員想要審 要把 demo 傳給他們嗎？"
+        },
+        "choices": {
+          "0": {
+            "label": "傳 demo，我們沒什麼好隱瞞的",
+            "reply": "傳了 讓他們看看那準度整晚爆頭"
+          },
+          "1": {
+            "label": "不理它，不值得浪費時間",
+            "reply": "好吧 酸民就是酸"
+          }
+        }
+      },
+      "sponsorOffer": {
+        "say": {
+          "0": "猜猜誰寄信給我們 一間本地店家看到我們的 hltv 人數",
+          "1": "他們願意每個比賽週付 ${{pays}} 把 logo 放在我們網站上 要接嗎？"
+        },
+        "choices": {
+          "0": {
+            "label": "接",
+            "reply": "讚 現在就回信 我們有贊助了 lol"
+          },
+          "1": {
+            "label": "不用了，還不是時候",
+            "reply": "你決定 反正他們的橫幅很醜"
+          }
+        }
+      },
+      "poachOffer": {
+        "say": {
+          "0": "那個… {{them}} 找我加入他們",
+          "1": "他們是大戰隊 我不知道該怎麼辦"
+        },
+        "choices": {
+          "0": {
+            "label": "我們談談。怎樣你才會留下？",
+            "reply": "好 讓我想想"
+          },
+          "1": {
+            "label": "基金付錢讓你留下（${{pay}}）",
+            "reply": "真的假的？好 我留下"
+          },
+          "2": {
+            "label": "想走就走吧",
+            "reply": "謝謝一切 gg"
+          }
+        }
+      },
+      "pickupFind": {
+        "say": {
+          "0": "昨晚打了一場 pug 有個叫 {{name}} 的小鬼把大家都打爆",
+          "1": "打{{pos}}的 要我邀來試訓嗎？"
+        },
+        "choices": {
+          "0": {
+            "label": "邀來試訓",
+            "reply": "把我們的 irc 頻道丟給對方了"
+          },
+          "1": {
+            "label": "先不用",
+            "reply": "k 對方的損失"
+          }
+        }
+      }
+    },
+    "memories": {
+      "pcBroke": {
+        "0": "基金幫忙買了新的電源供應器。",
+        "1": "為了你用筆電打了一場比賽。",
+        "2": "電腦掛掉時先休息了一場。"
+      },
+      "lifeAway": {
+        "0": "你讓對方請假去處理現實生活。",
+        "1": "你還是要對方來打比賽。"
+      },
+      "claimDemo": {
+        "0": "被檢舉開外掛時，你把 demo 傳了出去。",
+        "1": "你無視了對方被檢舉開外掛的事。"
+      },
+      "sponsorOffer": {
+        "0": "你接了本地的贊助。",
+        "1": "你拒絕了本地的贊助。"
+      },
+      "poachOffer": {
+        "0": "大戰隊來挖角時，你找對方談了。",
+        "1": "基金付錢把對方留下。",
+        "2": "你放對方走了。"
+      },
+      "pickupFind": {
+        "0": "你邀了對方在 #pickup 找到的那個小鬼。",
+        "1": "你沒要對方在 #pickup 找到的那個小鬼。"
+      },
+      "cleared": "被檢舉開外掛之後，管理員證明了清白。",
+      "gotGear": "戰隊幫忙買了新周邊（{{item}}）。",
+      "rival": {
+        "firstWin": "第一次贏 {{vsName}}。",
+        "streak5": "連續五次贏 {{vsName}}。"
+      }
+    },
+    "irc": {
+      "derby": {
+        "0": "德比之夜 {{clan}} 等著被電吧",
+        "1": "希望 {{clan}} 有帶衛生紙",
+        "2": "ez 德比來了 {{clan}} = 送頭仔",
+        "3": "伺服器上見啊 {{clan}} 把你媽也帶來"
+      },
+      "grudge": {
+        "0": "上次的事我們沒忘 {{clan}}",
+        "1": "{{clan}} 運氣好一次 不會有第二次",
+        "2": "這場是私人恩怨 {{clan}}",
+        "3": "{{clan}} 打完最好別在論壇哭"
+      },
+      "bought": {
+        "jerseys": "隊服到了！！胸口有 logo 我們現在看起來像真的戰隊了",
+        "serverPack": "伺服器有我們的造型了 每個進來的人都會看到我們的隊色"
+      },
+      "gear": {
+        "crt": "19 吋 CRT！！！桌子快被壓彎了但 omg",
+        "mouse": "光學滑鼠 再也不用清滾球了 謝啦各位",
+        "headset": "新耳機 我現在隔牆都聽得到腳步聲"
+      },
+      "pcBrokeDefault": {
+        "0": "電腦掛了但基金幫我買了新電源 比賽沒問題",
+        "1": "電腦掛了 今晚用筆電打 幫我祈禱",
+        "2": "電腦掛了 這場我先休息"
+      },
+      "pcFixedSpares": "電腦掛了但備用零件箱救了我 換了電源 沒事了",
+      "life": {
+        "exams": "先說一下：要考試了 再被當我爸媽會殺了我",
+        "job": "找到工作了！！但是晚班 會錯過一些約戰",
+        "girlfriend": "那個 我現在有女朋友了 她希望有些晚上我陪她",
+        "parents": "我爸媽把我電腦沒收了 成績 別問",
+        "moving": "我們下週搬家 會有一陣子沒網路"
+      },
+      "benchRestless": "我還有機會上場嗎 還是要永遠坐板凳",
+      "restInsteadGrumble": "休息夜？我們需要練習欸…",
+      "restInsteadThanks": "好決定 大家都累爆了",
+      "cupOffer": "這週末有 {{name}}：8 支戰隊，一天打完。報名費 ${{entry}}，冠軍拿 ${{prize}}。想參加的話可以從首頁報名。",
+      "cupJoined": "我們報上 {{name}} 了！帶零食來",
+      "cupDone": {
+        "won": "我們贏了 {{name}}！！！${{prize}} 加一座獎盃",
+        "final": "{{name}} 決賽輸了 但 ${{prize}} 還是 ${{prize}} gg",
+        "semi": "{{name}} 準決賽出局 還不錯",
+        "quarter": "{{name}} 第一輪就出局 下次再來"
+      },
+      "engraved": "我的 {{gun}} 破 500 殺了 他們把我的名字刻上去 lol",
+      "clutchDecal": "1v{{vs}} 這個我要做成貼花",
+      "poachRumor": "聽說 {{them}} 一直私訊 {{name}} 可能沒什麼啦",
+      "starStays": "我留下 一起拿冠軍吧",
+      "starLeft": "{{name}} 跑去 {{them}} 了 gg 吧",
+      "pug": {
+        "0": "有人要打 pug 嗎？還差 4 個",
+        "1": "又跟路人打 pug 一個人 carry 全場",
+        "2": "pug 亂成一團 有人整晚閃自己人",
+        "3": "打太強被踢出 pug lol",
+        "4": "pug 有個 200 ping 的拿鳥狙穿牆 佩服",
+        "5": "pug 輸 3-13 分隊的人欠我一個交代",
+        "6": "pug 伺服器打到一半重開 gg 吧",
+        "7": "又在 dust2 打 pug 永遠都是 dust2",
+        "8": "pug 隊長選他表弟不選我 好喔",
+        "9": "pug 贏 13-2 沒人打 gg"
+      }
+    },
+    "forum": {
+      "claim": {
+        "0": "[{{tag}}] 的 {{name}} 明顯開透視 去看 demo 每個角落都預瞄",
+        "1": "lol 才沒有 人家就強"
+      },
+      "rumor": {
+        "0": "傳聞：{{name}} 在跟 {{them}} 接觸？"
+      },
+      "verdict": {
+        "cleared": "管理員：我們看過 demo 了。{{name}} 是清白的。本串關閉，檢舉方被警告一次。",
+        "notProven": "管理員：沒有找到 {{name}} 的任何證據。本串關閉。",
+        "guilty": "管理員：{{name}} 本季剩下的比賽全部禁賽。",
+        "backfired": "管理員：我們什麼都沒找到。[{{tag}}]，下次發文前先想想。"
+      },
+      "yourClaim": {
+        "0": "[{{tag}}] 這裡：我們認為 {{them}} 開外掛。請管理員查一下。"
+      }
+    },
+    "news": {
+      "claim": "{{by}} 檢舉 [{{tag}}] 的 {{name}} 開外掛",
+      "verdict": {
+        "cleared": "聯賽還 [{{tag}}] 的 {{name}} 清白",
+        "notProven": "[{{tag}}] 的 {{name}} 罪證不足",
+        "guilty": "[{{tag}}] 的 {{name}} 遭禁賽"
+      },
+      "cup": "{{winner}} 拿下 {{name}}",
+      "derby": "德比戰：{{a}} {{us}} : {{them}} {{b}}，地圖 {{map}}",
+      "result": "{{a}} {{us}} : {{them}} {{b}}，地圖 {{map}}",
+      "transfer": "{{name}} 離開 {{us}} 轉投 {{them}}",
+      "pastChampion": "{{w}} 在上季決賽擊敗 {{l}}"
+    },
+    "site": {
+      "post": {
+        "won": "在 {{map}} 上以 {{us}} : {{them}} 擊敗 {{vs}}。{{star}} 手感火燙。感謝 {{viewers}} 位觀眾收看！",
+        "wonQuiet": "在 {{map}} 上以 {{us}} : {{them}} 擊敗 {{vs}}。{{star}} 手感火燙。GG！",
+        "lost": "在 {{map}} 上以 {{us}} : {{them}} 輸給 {{vs}}。我們會回來的。",
+        "tied": "在 {{map}} 上以 {{us}} : {{them}} 對上 {{vs}}。平手，但打得不錯。",
+        "noShow": "對上 {{vs}} 時沒人進伺服器。聯賽判對方以 {{them}} : {{us}} 獲勝。",
+        "forfeit": "在 {{map}} 對上 {{vs}} 判負：我們中途離開兩次，聯賽判對方以 {{them}} : {{us}} 獲勝。"
+      },
+      "vandal": {
+        "0": "[{{tag}}] = 運氣好的菜鳥",
+        "1": "網站不錯 可惜槍法很爛",
+        "2": "開掛仔 下季見 [{{tag}}]"
+      }
+    },
+    "money": {
+      "approach": "向其他戰隊的選手開價",
+      "cupEntry": "{{name}} 報名費",
+      "cupPrize": "{{name}} 獎金",
+      "gear": "周邊：{{item}}",
+      "keepStar": "付錢留住 {{who}}",
+      "signFee": "{{who}} 的簽約金",
+      "locker": "休息室：「{{what}}」",
+      "looks": "外觀：{{item}}",
+      "repair": "電腦維修",
+      "transferFee": "{{who}} 的轉會費"
+    },
+    "rivalry": {
+      "moment": {
+        "won": "在 {{map}} 上以 {{us}} : {{them}} 獲勝（{{best}} 表現最佳）",
+        "lost": "在 {{map}} 上以 {{us}} : {{them}} 落敗"
+      },
+      "why": {
+        "approach": "你去挖了他們的選手",
+        "assigned": "本季的宿敵",
+        "claim": "他們檢舉你的選手開外掛",
+        "closeLoss": "惜敗",
+        "poached": "他們挖走了你的選手",
+        "poachedTheirs": "你挖走了他們的一名選手",
+        "yourClaim": "你檢舉他們開外掛",
+        "past": "你來之前的賽季留下的"
+      }
+    }
+  },
+  "moreLinks": {
+    "label": "更多",
+    "m-site": "你的網站",
+    "m-cabinet": "獎盃櫃",
+    "m-gear": "周邊商店",
+    "m-forum": "論壇與新聞",
+    "m-rivals": "宿敵",
+    "m-claim": "開外掛檢舉",
+    "m-cup": "週末盃",
+    "m-hltv": "HLTV 觀眾",
+    "m-life": "缺席",
+    "m-transfers": "轉會",
+    "m-make": "建立選手",
+    "m-pickup": "#pickup",
+    "m-world": "生動世界與事件",
+    "back": "返回",
+    "m-scrapbook": "計分板截圖"
+  },
+  "morePeople": {
+    "notHere": "這個 Career 還沒有生動世界的資料。打一晚再回來看看。",
+    "saving": "儲存中…",
+    "buying": "購買中…",
+    "fund": "戰隊基金",
+    "fundShort": "戰隊基金沒有那麼多錢。",
+    "pm": "私訊",
+    "lockerRoom": "休息室",
+    "questionNote": "跟休息室裡的問題一樣。沒回答的話，下一晚開始時會套用預設選項。",
+    "world": {
+      "title": "生動世界與事件",
+      "sub": "你的戰隊周圍會發生多少事。大部分是看的：每週最多一個生動世界事件需要你做決定，而且大多數週都沒有。每一晚之後，休息室會有自己的問題。",
+      "living": "生動世界",
+      "core": "核心內容一直都在：每週行程、比賽、你的人和休息室、聯賽、基金、角色、練習、輕度宿敵關係、踢人、落敗代價、節奏、贏得的外觀。下面的一切都是可以關掉的額外內容。",
+      "presets": {
+        "focused": {
+          "name": "精簡",
+          "text": "只有核心。只有你、你的戰隊和聯賽。"
+        },
+        "standard": {
+          "name": "熱鬧",
+          "text": "少量額外內容：網站、觀眾、盃賽和倦怠。建議選這個。"
+        },
+        "full": {
+          "name": "完整",
+          "text": "全部：論壇風波、開外掛檢舉、現實生活、周邊、挖角、路人局。"
+        }
+      },
+      "features": {
+        "site": "戰隊網站與論壇",
+        "hltv": "HLTV 觀眾",
+        "cups": "週末盃",
+        "burnout": "倦怠與休息",
+        "claims": "開外掛檢舉",
+        "life": "現實生活",
+        "gear": "周邊與電腦故障",
+        "transfers": "挖角與轉會",
+        "pickup": "#pickup 路人局",
+        "news": "fragwire.net 與論壇風波"
+      },
+      "fullTag": "完整",
+      "often": "頻率",
+      "freqs": {
+        "few": "少",
+        "normal": "普通",
+        "lots": "多"
+      },
+      "freqCards": {
+        "few": {
+          "n": "約 1/4",
+          "text": "有問題的週（「少」）"
+        },
+        "normal": {
+          "n": "約 1/2",
+          "text": "有問題的週（「普通」）"
+        },
+        "lots": {
+          "n": "約 1",
+          "text": "每週最多一個問題（「多」）"
+        }
+      },
+      "oftenNote": "輕鬆難度的 Career 會減半。倒楣事（電腦壞掉、現實生活、開外掛檢舉）不會連續發生：發生一次後，至少會平靜 {{n}} 週。",
+      "music": "網站音樂",
+      "mute": "所有網站音樂靜音",
+      "muteText": "套用到每個 Career 和每個戰隊網站，蓋過任何網站的自動播放。",
+      "drama": "風波",
+      "dramaLine": "論壇討論串、留言板塗鴉、宿敵嘲諷",
+      "dramaText": "只供閱讀。跟著 fragwire.net 與論壇風波一起出現。",
+      "dramaNeedsSite": "跟著 fragwire.net 與論壇風波一起出現：請先在上面開啟它。",
+      "dramaNote": "開外掛檢舉、現實生活、周邊故障和轉會邀約依照上面的開關（「熱鬧」下為關閉）。開啟時，每一種都很少見，能提前告知時會先說，而且不會同時發生。",
+      "normal": "普通的一週",
+      "normalSub": "{{year}} 年{{season}}，第 {{week}} 週，「{{preset}}」、頻率「{{freq}}」。戰隊周圍發生的事，不用點任何東西：",
+      "asked_other": "本週休息室的問題：{{count}} 個。只有在有人等你回覆時才會亮起。",
+      "askedNone": "本週休息室的問題：沒有。只有在有人等你回覆時才會亮起。",
+      "week": {
+        "short": {
+          "scrim": "約戰",
+          "match": "比賽",
+          "rest": "休息",
+          "cup": "盃賽",
+          "lan": "LAN"
+        },
+        "kinds": {
+          "scrim": "約戰",
+          "match": "聯賽",
+          "cup": "週末盃",
+          "lan": "LAN"
+        },
+        "scrim": {
+          "won": "約戰贏了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "約戰輸給 {{vs}}，{{us}} : {{them}}。",
+          "tied": "約戰跟 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "match": {
+          "won": "比賽贏了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "比賽輸給 {{vs}}，{{us}} : {{them}}。",
+          "tied": "比賽跟 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "cup": {
+          "won": "盃賽贏了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "盃賽輸給 {{vs}}，{{us}} : {{them}}。",
+          "tied": "盃賽跟 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "lan": {
+          "won": "LAN 比賽贏了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "LAN 比賽輸給 {{vs}}，{{us}} : {{them}}。",
+          "tied": "LAN 比賽跟 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "hltv": "{{n}} 人在 HLTV 上觀看。",
+        "rest": "休息夜。不花時間。",
+        "restHow": "大家都恢復精神",
+        "noResult": "對上 {{vs}}。"
+      },
+      "what": {
+        "focused": {
+          "0": "只有你的戰隊和聯賽",
+          "1": "「網頁」保留你的戰隊網站和聯賽論壇",
+          "2": "沒有新聞網站、HLTV 觀眾、盃賽或疲勞",
+          "3": "比賽中：基本內容（lo3、賽點、簡短報告）"
+        },
+        "standard": {
+          "0": "「精簡」的全部內容，加上不太需要你操心的額外內容",
+          "1": "「網頁」加上 fragwire.net 新聞",
+          "2": "重要比賽有 HLTV 觀眾",
+          "3": "大約每 3 週一場週末盃（可不參加）",
+          "4": "約戰太多會疲勞；休息一晚就好",
+          "5": "比賽中：截圖、gg 和獎盃時刻"
+        },
+        "full": {
+          "0": "「熱鬧」的全部內容，加上各種風波",
+          "1": "大勝之後的開外掛檢舉",
+          "2": "現實生活：選手會缺席一晚，會先告知",
+          "3": "周邊故障和周邊商店",
+          "4": "挖角與轉會",
+          "5": "#pickup 路人局"
+        }
+      },
+      "time": {
+        "focused": "時間：最少",
+        "standard": "時間：差不多，偶爾多一場盃賽",
+        "full": "時間：每週多幾分鐘；每週最多一個決定"
+      },
+      "recommended": "建議",
+      "featureText": {
+        "site": "你戰隊的網站和聯賽論壇，在「網頁」裡。每個等級都會開啟。",
+        "hltv": "重要比賽會有觀看人數。觀眾能累積名氣、帶來贊助。",
+        "cups": "大約每 3 週一場一天打完的盃賽，有獎金。不強制參加。",
+        "burnout": "約戰太多會讓選手疲勞，打得差一點。休息一晚就好。",
+        "claims": "大賽之後，對手可能會檢舉你的王牌開外掛。管理員會審查；誣告會反噬。",
+        "life": "考試、工作、搬家：選手會缺席一晚，通常會提前告知。",
+        "gear": "用基金買周邊，小幅提升士氣。比賽前電腦可能會壞掉。",
+        "transfers": "大戰隊會試圖挖走你的王牌，但只會在警告之後，而且只在王牌不開心時。你也可以去挖角。",
+        "pickup": "你的選手會在兩晚之間參加 #pickup 路人局。是找新人才的管道。",
+        "news": "聯賽新聞網站和論壇的風波討論串，在「網頁」裡。「精簡」下關閉。"
+      },
+      "customizeExtras": "自訂比賽額外內容：你在遊戲裡看到的東西"
+    },
+    "gear": {
+      "title": "周邊",
+      "sub": "用戰隊基金購買。周邊讓晚上打起來更舒服：一點士氣、少一點疲勞。它永遠不會增加槍法或技術。",
+      "items": {
+        "crt": {
+          "name": "19 吋 CRT 螢幕",
+          "text": "二手，85 Hz。長時間打比較不會頭痛：疲勞累積慢 15%。",
+          "a": "一台 19 吋 CRT 螢幕"
+        },
+        "mouse": {
+          "name": "光學滑鼠",
+          "text": "400 dpi，不用清滾球。拿到的人士氣 +1。",
+          "a": "一隻光學滑鼠"
+        },
+        "headset": {
+          "name": "封閉式耳機",
+          "text": "洗衣機在轉也聽得到腳步聲。士氣 +1。Ventrilo 更清楚。",
+          "a": "一副封閉式耳機"
+        },
+        "spares": {
+          "name": "備用零件箱",
+          "text": "架上有電源供應器、記憶體和網路卡。電腦壞了當晚就能免費修好。",
+          "a": "一箱備用零件"
+        }
+      },
+      "buy": "購買…",
+      "buyAnother": "再買一個，${{cost}}",
+      "buyFor": "買給…",
+      "buyForPrice": "買給…",
+      "forWho": "要給誰？",
+      "everyone": "每個人都有了。",
+      "have_other": "{{names}} 已經有了",
+      "onShelf_other": "架上有 {{count}} 箱",
+      "confirm": "要替戰隊買{{item}}嗎？從戰隊基金扣 ${{cost}}。",
+      "confirmFor": "要替 {{name}} 買{{item}}嗎？從戰隊基金扣 ${{cost}}。",
+      "buyOk": "購買，${{cost}}",
+      "who": "誰有什麼",
+      "oldPc": "舊電腦",
+      "newPc": "較新的電腦",
+      "chips": {
+        "crt": "CRT 19 吋",
+        "headset": "耳機",
+        "speakers": "喇叭",
+        "optical": "光學滑鼠",
+        "ball": "滾球滑鼠",
+        "oldPsu": "舊電源"
+      },
+      "whoNote": "舊零件比較容易壞，而且大多在重要比賽前（永遠都是在重要比賽前）。備用零件箱或基金可以修好。",
+      "beforeNight": "比賽之前",
+      "hints": {
+        "0": "−${{cost}}，{{name}} 上場",
+        "1": "{{name}} 今晚會打得很差",
+        "2": "{{name}} 士氣 −1"
+      },
+      "broken": "壞掉的電腦",
+      "nothingBroken": "目前沒有人的電腦壞掉。壞掉時，主人會在比賽前傳訊息給你，你可以在這裡或休息室決定。",
+      "sparesLine_other": "架上有 {{count}} 箱備用零件：接下來壞掉的電腦都能免費修好。",
+      "noSpares": "架上沒有備用零件。",
+      "repairLine": "用戰隊基金修一次要 ${{cost}}。",
+      "oldLine_other": "你有 {{count}} 名選手用的是舊電腦。"
+    },
+    "tx": {
+      "title": "轉會",
+      "sub": "大戰隊想要你最強的人；你也可以去挖他們的。忠誠度、錢和他們記得的事會決定結果。",
+      "roster": "陣容 {{n}} / {{max}}：五人上場，其餘替補",
+      "lockTag_other": "第 {{week}} 週後陣容鎖定：還剩 {{count}} 週",
+      "lockedTag": "第 {{week}} 週後陣容已鎖定",
+      "want": "他們想要 {{name}}",
+      "star": "你的王牌：{{name}}",
+      "noStar": "你的王牌",
+      "who": "{{pos}}，{{age}} 歲。",
+      "happy": "對你很滿意。",
+      "unhappy": "不開心。",
+      "offered": "提供了先發位置。",
+      "loyalty": "對你的忠誠度",
+      "loyaltyTip": "對你的感覺、士氣、記得的事，以及跟你一起打了幾季。談過之後，只要這些勝過對方戰隊的吸引力，就會留下。",
+      "memories": "記憶",
+      "pull": "對方的吸引力",
+      "pullTip": "對方戰隊比你的強多少。",
+      "money": "錢",
+      "moneyTip": "基金可以付 ${{cost}} 把人留下（基金有 ${{fund}}）。",
+      "weekN": "第 {{week}} 週",
+      "warned": "警告：#clan 裡有傳聞說 {{name}} 待不住了。",
+      "maybeOffer": "一週後還是不開心：可能會有邀約。",
+      "offerCame": "還是不開心：邀約來了。",
+      "neverHappy": "開心的選手永遠不會被挖走。",
+      "remembers": "記得：{{what}}。",
+      "hints": {
+        "0": "忠誠度考驗",
+        "1": "−${{cost}}，留下",
+        "2": "離開，+${{fee}} 轉會費"
+      },
+      "theirs": "去挖對方的選手",
+      "clan": "戰隊",
+      "player": "選手",
+      "theirWho": "{{pos}}，{{age}} 歲。{{clan}}。",
+      "theirUnhappy": "在現在的戰隊不開心。",
+      "theirHappy": "在現在的戰隊看起來很開心。",
+      "cold": "{{clan}} 發現你上次去挖角：他們暫時拒絕跟你約戰。",
+      "happyThere": "在現在的戰隊很開心",
+      "rep": "你的名聲",
+      "approach": "接觸對方，${{cost}}",
+      "quiet": "先私下問問（免費）",
+      "asking": "詢問中…",
+      "confirm": "要向 {{name}} 開價嗎？從戰隊基金扣 ${{cost}}。",
+      "confirmOk": "開價，${{cost}}",
+      "off": "這個 Career 的生動世界設定中，挖角與轉會已關閉。",
+      "locked": "第 {{week}} 週後陣容已鎖定。",
+      "once": "每週只能接觸一次：下週再試。",
+      "full": "你的陣容滿了：{{n}} 名成員（五人上場，其餘替補）。先踢掉一個人。",
+      "answers": {
+        "yes": "{{name}} 有興趣：現在以人選身分在「試訓」裡。",
+        "no": "{{name}} 拒絕了。",
+        "foundOut": "{{name}} 拒絕了，而且 {{clan}} 發現了：兩週內不跟你約戰。"
+      },
+      "note": "私下問問可以知道對方願不願意聽。如果 {{clan}} 發現你去接觸，{{clan}} 會有 {{weeks}} 週拒絕跟你約戰。",
+      "moves": "本季轉會動態",
+      "cols": {
+        "player": "選手",
+        "from": "從",
+        "to": "到",
+        "share": "分享"
+      },
+      "moveAnswers": {
+        "yes": "你的試訓",
+        "no": "（拒絕了）",
+        "foundOut": "（拒絕了，被發現）"
+      },
+      "stayed": "留下了（{{clan}} 開過價）",
+      "noMoves": "本季還沒有轉會動態。"
+    },
+    "pug": {
+      "title": "#pickup",
+      "sub": "比賽之間，你的隊友會在 Lonernet 上打路人局（PUG）。是找新人才的管道，也是大戰隊發現你的人的管道。",
+      "off": "這個 Career 的生動世界設定中，#pickup 路人局已關閉（設定、生動世界與事件）。",
+      "back": "回到休息室",
+      "topic": "!add 加入 · 比賽週之間打 PUG",
+      "empty": "你的戰隊還沒有人打過 PUG。",
+      "thisWeek": "本週的 PUG",
+      "lastPug": "上一場 PUG",
+      "weekN": "第 {{week}} 週 · 來自你的戰隊",
+      "ours": "來自你的戰隊",
+      "nobody": "你的戰隊還沒有人打過。",
+      "found": "在 #pickup 發現的",
+      "findText": "{{pos}}，沒有戰隊。在 PUG 中表現亮眼。偵察報告已經出來了。",
+      "invite": "邀來試訓",
+      "inviting": "邀請中…",
+      "noticed": "被注意到",
+      "seen": "其他戰隊注意到 {{names}}",
+      "seenText": "每場 PUG 都會讓他們被看見。大戰隊會記住，而且會增加邀約的吸引力。",
+      "whoPlays": "誰在打 PUG",
+      "count_other": "{{name}}：{{count}} 場 PUG",
+      "tired": "打 PUG 會讓人有點疲勞，但能保持手感。"
+    },
+    "life": {
+      "title": "缺席",
+      "sub": "考試、工作、女朋友、爸媽和搬家：大家會缺席。你會提前聽到消息，可以事先安排。",
+      "coming": "即將發生",
+      "cols": {
+        "who": "誰",
+        "what": "原因",
+        "when": "時間",
+        "misses": "缺席"
+      },
+      "whys": {
+        "exams": "期末考",
+        "job": "新工作，晚班",
+        "girlfriend": "交了新女朋友",
+        "parents": "爸媽沒收電腦（成績）",
+        "moving": "搬家，沒網路"
+      },
+      "thisWeek": "本週",
+      "nowUntil": "現在起，直到第 {{week}} 週",
+      "week": "第 {{week}} 週",
+      "weeks": "第 {{from}} 到 {{to}} 週",
+      "missAll": "全部，包括比賽之夜",
+      "missScrims": "約戰；比賽之夜會到",
+      "nobody": "沒有人缺席。有人要缺席時，你會提前一週知道。",
+      "off": "這個 Career 的生動世界設定中，現實生活已關閉。",
+      "note": "缺席的人不上場：不滿五人時由替補上；替補席也沒人的話，就四打五。",
+      "hints": {
+        "0": "{{name}} 對你更有好感",
+        "1": "比賽會到，士氣 −1"
+      },
+      "how": "運作方式",
+      "how1": "很少見而且很短：最多一兩週，而且不會緊接在其他倒楣事之後。",
+      "how2": "會提前一週在休息室告知，讓你安排陣容。",
+      "how3": "你可以要求對方還是要來打比賽之夜；這樣只會錯過約戰，但會有點不開心。"
+    },
+    "cab": {
+      "title": "獎盃櫃",
+      "sub": "獎盃要靠比賽贏得，有些外觀可以用戰隊基金購買。只有外觀，永遠不影響數值。",
+      "subSkins": "獎盃要靠比賽贏得，有些外觀可以用戰隊基金購買。只有外觀，永遠不影響數值。贏得的外觀也會出現在造型工作室和一般遊戲中。",
+      "lan": "LAN",
+      "cups": "盃賽與聯賽",
+      "looks": "贏得的外觀",
+      "former": "前隊員",
+      "lanPlate": "LAN 冠軍",
+      "lanPlate2": "LAN 決賽隊伍",
+      "lanName": "LAN",
+      "champions": "冠軍",
+      "finalists": "決賽隊伍",
+      "runnerUp": "亞軍",
+      "lanGoal": "LAN 冠軍",
+      "lanGoalSub": "贏下一場 LAN 就能放在這裡",
+      "cupGoal": "週末盃",
+      "cupGoalSub": "贏一座就能放在這裡",
+      "inCup": "正在參加盃賽",
+      "milestone": "宿敵里程碑",
+      "plaques": {
+        "firstWin": "首次擊敗",
+        "streak5": "連續 5 次擊敗"
+      },
+      "weekN": "第 {{week}} 週",
+      "engraved": "{{name}} 的 {{gun}}，已刻名",
+      "engravedSub": "用它擊殺 {{n}} 次",
+      "jersey": "隊服布章",
+      "jerseyBought": "已購買隊服，${{cost}}",
+      "jerseyFree": "在自訂世界中免費",
+      "sponsorPatch": "{{who}} 布章",
+      "sizes": {
+        "small": "小，在 Open",
+        "medium": "中，在 Main 和 Premier",
+        "large": "大，在 Invite"
+      },
+      "clutch": "殘局貼花：{{name}}",
+      "clutchSub": "在 {{gun}} 的側面",
+      "mvp": "賽季 MVP 金邊：{{name}}",
+      "mvpGoal": "賽季 MVP 金邊",
+      "mvpGoalSub": "一個賽季中評分最高",
+      "pack": "戰隊造型包",
+      "packSub": "在你的伺服器上",
+      "formerItem": {
+        "gun_engrave": "刻名 {{gun}}：{{name}}",
+        "mvp_trim": "MVP 金邊：{{name}}",
+        "clutch_decal": "殘局貼花：{{name}}"
+      },
+      "tookIt": "帶去了 {{clan}}，{{when}}",
+      "leftCareer": "連同獎項一起離開了這個圈子",
+      "noFormer": "還沒有人帶著獎項離開。",
+      "unlocks": "解鎖項目",
+      "worn": "使用中",
+      "gone": "已失去",
+      "earned": "已贏得",
+      "onServer": "在你的伺服器上",
+      "buyFor": "購買，${{cost}}",
+      "confirm": {
+        "jerseys": "要替每個人買印有戰隊隊徽的隊服嗎？從戰隊基金扣 ${{cost}}。",
+        "serverPack": "要用戰隊造型包升級你的伺服器嗎？從戰隊基金扣 ${{cost}}。"
+      },
+      "sponsors": {
+        "lanCafe": "網咖",
+        "headsets": "耳機品牌",
+        "hardware": "硬體品牌",
+        "pixelCorner": "Pixel Corner",
+        "byteBarn": "Byte Barn",
+        "cornerCafe": "Corner Cafe"
+      },
+      "u": {
+        "jerseys": "你五人身上的戰隊隊徽布章",
+        "jerseysText": "用基金買的隊服。戰隊每個人都會穿。",
+        "jerseysFree": "在自訂世界中免費：戰隊每個人都會穿。",
+        "sponsorText": "在 Open 是小的，Main 以上會變大。贊助商離開就會消失。",
+        "engraved": "刻名 {{gun}}：{{name}}",
+        "engravedText": "用主武器擊殺 {{n}} 次。",
+        "clutchText": "在聯賽中贏下 1v{{vs}}。在 {{gun}} 的側面。",
+        "personal": "個人獎項跟著選手走",
+        "personalText": "刻名、MVP 金邊和殘局貼花屬於選手：選手離開的話，會帶到新戰隊使用，而「前隊員」架上會留下一塊小名牌。盃賽、LAN 和宿敵紀念牌則留在戰隊。",
+        "pack": "你伺服器上的戰隊造型包",
+        "packText": "伺服器升級，${{cost}}。每個加入你伺服器的人都會看到你戰隊的模型。",
+        "skins": "在造型工作室和一般遊戲中使用贏得的外觀",
+        "skinsText": "尚未開放。",
+        "skinsToMake": "有 {{n}} 個贏得的外觀可以做成造型（或拿走）。",
+        "skinsMade": "你贏得的外觀在造型工作室裡，標示為「已贏得」。在那裡套用，就能在一般遊戲中使用。",
+        "earnedCount": "已贏得"
+      },
+      "rivals": "宿敵的獎盃",
+      "noRivals": "還沒有宿敵。先打幾晚。",
+      "rival": {
+        "champion": "Open 冠軍之星",
+        "sponsor": "贊助商布章（{{who}}）",
+        "jersey": "隊服布章",
+        "personal": {
+          "gun_engrave": "{{name}} 的刻名 {{gun}}",
+          "mvp_trim": "{{name}} 的 MVP 金邊",
+          "clutch_decal": "{{name}} 的殘局貼花"
+        },
+        "empty": "架上還沒有東西。"
+      },
+      "makeSkins": "製作造型",
+      "making": "正在製作造型…",
+      "openSkins": "開啟造型工作室",
+      "skinsFailed": "無法繪製贏得的外觀。",
+      "skinsDone": "已製作 {{n}} 個贏得的造型。在造型工作室裡找標示為「已贏得」的項目。",
+      "skinsSome": "有 {{n}} 個贏得的造型無法製作：{{why}}"
+    },
+    "make": {
+      "title": "建立選手",
+      "sub": "預算會隨你的 Career 成長。你決定選手最多能變多強；選手一開始比較弱，會隨著打過的晚上和練習成長。",
+      "subCustom": "自訂世界：沒有點數上限。每項技術最高 95，選手一開始就是這些數值。",
+      "import": "匯入 .lsplayer",
+      "save": "儲存 .lsplayer",
+      "add": "加入試訓",
+      "addF": "加入試訓",
+      "country": "國家",
+      "style": "風格",
+      "styles": {
+        "calm": "沉穩",
+        "balanced": "均衡",
+        "aggressive": "積極"
+      },
+      "guns": {
+        "ak47": "AK-47",
+        "m4a1": "M4A1",
+        "awp": "AWP",
+        "mp5": "MP5",
+        "galil": "Galil",
+        "famas": "FAMAS",
+        "deagle": "沙鷹"
+      },
+      "used": "/ {{cap}} 點已使用（上限）",
+      "usedCustom": "點（自訂世界無上限）",
+      "capTag": "{{div}} 級別上限：{{cap}}",
+      "capCustom": "自訂世界：無上限",
+      "full": "滿級 {{n}}",
+      "maxCustom": "最高 {{n}}",
+      "note": "上限會隨著升級、盃賽冠軍和 LAN 成績提高，最高到 {{full}}。匯入的選手超過上限時會被調降到上限。",
+      "noteCustom": "每項技術最高 {{max}}。匯入的 .lsplayer 和 .lsroster 檔案保留原本的數值。",
+      "ceilingOf": "{{skill}}：上限",
+      "now": "目前",
+      "ceiling": "你設定的上限",
+      "grow": "大約一個半賽季能達到。",
+      "legendCustom": "你的選手一開始就是這些數值：在自訂世界裡沒有成長空間。",
+      "over_other": "超出上限 {{cap}} 共 {{count}} 點：降低一項技術才能加入這名選手。",
+      "needName": "替你的選手取個名字（至少兩個字）才能儲存或加入。",
+      "fair": "公平競賽",
+      "fair1": "一個把大家都打爆的無名小卒會引人注意：對手可能會檢舉這名選手開外掛，管理員會要 demo。",
+      "fair2": "不想要任何限制？開一個自訂世界 Career（標示為「自訂」，不列入名人堂）。",
+      "fair1Custom": "這是自訂世界 Career：沒有限制，標示為「自訂」，不列入名人堂。",
+      "fair2Custom": "這裡的對手照常使用一樣的數值；你建立的選手則不受限。",
+      "voice": "聲音",
+      "voiceNote": "這名選手在遊戲語音聊天中使用的聲音，選定後不會變。自動：遊戲會挑一個符合名字的聲音。",
+      "voiceAuto": "自動",
+      "voiceOption": "{{sex}}，{{age}}，{{language}} · {{id}}",
+      "voiceWoman": "女性",
+      "voiceMan": "男性",
+      "voicePlay": "播放試聽",
+      "voiceStop": "停止"
+    },
+    "nc": {
+      "living": "生動世界",
+      "presets": {
+        "focused": "只有核心。",
+        "standard": "少量額外內容。預設。",
+        "full": "全部。"
+      },
+      "livingNote": "隨時可以在「設定」裡逐項更改。",
+      "custom": "自訂世界",
+      "badge": "自訂",
+      "customText": "沙盒模式：建立選手沒有點數上限，任何陣容都能原樣匯入。這個 Career 會標示為「自訂」，不列入名人堂和評分排行，也不能選硬核。",
+      "noHardcore": "自訂世界不能選。",
+      "withCustom": "開啟自訂世界後",
+      "c1": "建立選手：每項技術最高 95，無上限。",
+      "c2": "匯入的 .lsplayer 和 .lsroster 檔案保留原本的數值。",
+      "c3": "陣容可以超過八人，而且不用買隊服，選手身上就有隊徽。",
+      "c4": "不列入名人堂、沒有評分排行、沒有硬核。",
+      "c5": "其他玩起來都一樣：聯賽、人物、劇情。"
+    }
+  },
+  "careerShare": {
+    "roundDiff": "回合差",
+    "topFragger": "擊殺王",
+    "story": "分享故事",
+    "storySeason": "本季",
+    "storyBest": "最佳的一晚",
+    "storyBestText": "在 {{map}} 上擊敗 {{vs}}。",
+    "storyTop": "擊殺王",
+    "storyTopText": "{{name}} 是戰隊擊殺最多的人。",
+    "kills": "{{n}} 殺"
+  },
+  "stop": {
+    "what": {
+      "crash": "遊戲當掉了。",
+      "hang": "遊戲沒有回應，已被關閉。",
+      "power": "電腦斷電或意外重新啟動。",
+      "quit": "你離開了這一晚。",
+      "restart": "電腦在比賽中重新啟動了。",
+      "engineError": "遊戲回報引擎錯誤並關閉了。",
+      "killed": "遊戲被外部關閉（例如工作管理員），沒有當機跡象。",
+      "appCrashed": "Loner-Strike 在比賽中意外關閉，所以無法得知遊戲是怎麼結束的。",
+      "unknown": "遊戲關閉了，沒有說明原因。",
+      "serverStopped": "機器人在隱藏伺服器上的比賽被停止了。",
+      "serverCrash": "隱藏伺服器當掉了。",
+      "serverUnknown": "隱藏伺服器關閉了，沒有說明原因。",
+      "serverBusyGame": "已暫停：你開啟了 Counter-Strike，遊戲開著時機器人不會在隱藏伺服器上打。",
+      "serverBusyServer": "已暫停：你的一台伺服器啟動了，它執行時機器人不會在隱藏伺服器上打。"
+    },
+    "count": {
+      "crash": "這不算中途離開。",
+      "forfeit": "在硬核難度下，同一晚第二次離開就判負：這一晚算輸。",
+      "lenient": "今晚這次先給你個機會：不算中途離開。",
+      "unknownCounts": "這是今晚第二次，而且沒有當機跡象，所以算中途離開。",
+      "quitHardcore": "這算中途離開：再離開這一晚一次就判負。"
+    },
+    "next": {
+      "round": "這一晚會從第 {{round}} 回合繼續。",
+      "start": "這一晚會從頭開始。",
+      "roundBusyGame": "關閉遊戲並按「交給機器人」：機器人會從第 {{round}} 回合繼續。或按「繼續：上場」，自己打完。",
+      "roundBusyServer": "停止那台伺服器並按「交給機器人」：機器人會從第 {{round}} 回合繼續。",
+      "startBusyGame": "關閉遊戲並按「交給機器人」，重新開始。",
+      "startBusyServer": "停止那台伺服器並按「交給機器人」，重新開始。"
+    },
+    "history": "中斷記錄",
+    "after": "第 {{round}} 回合之後",
+    "before": "第一回合之前",
+    "short": {
+      "crash": "遊戲當掉",
+      "hang": "遊戲卡死",
+      "power": "斷電或意外重新啟動",
+      "quit": "你離開了",
+      "unknown": "無故關閉",
+      "serverStopped": "已停止",
+      "serverCrash": "隱藏伺服器當掉",
+      "serverUnknown": "隱藏伺服器已關閉",
+      "serverBusyGame": "已暫停：你開啟了遊戲",
+      "serverBusyServer": "已暫停：你的一台伺服器啟動了"
+    },
+    "counted": "算中途離開",
+    "notCounted": "不算",
+    "doubt": "不算（先給個機會）",
+    "forfeitShort": "判負",
+    "evidence": "原因：{{why}}"
+  },
+  "gameFeel": {
+    "settings": {
+      "title": "比賽臨場感",
+      "custom": "自訂",
+      "feature": "功能",
+      "yours": "你的設定",
+      "saving": "儲存中…",
+      "levels": {
+        "off": "關",
+        "light": "輕量",
+        "on": "開"
+      },
+      "rows": {
+        "matchinfo": {
+          "name": "賽點、延長賽、lo3",
+          "note": "比賽資訊，一律開啟"
+        },
+        "report": {
+          "name": "比賽報告（MOTD）",
+          "note": "「精簡」下為簡短版"
+        },
+        "highlights": {
+          "name": "精彩片段存入重播"
+        },
+        "milestones": {
+          "name": "里程碑提示",
+          "note": "「精簡」下只有重大里程碑"
+        },
+        "trophy": {
+          "name": "捧盃時刻",
+          "note": "「精簡」下沒有觀眾"
+        },
+        "ritual": {
+          "name": "計分板截圖，存在「計分板截圖」裡",
+          "note": "「熱鬧」下為聯賽和決賽，「完整」下每場比賽"
+        },
+        "leave": {
+          "name": "機器人離開：gg 和斷線"
+        },
+        "clutch": {
+          "name": "殘局播報 + 陣亡聊天"
+        },
+        "contracts": {
+          "name": "教練目標",
+          "note": "1 個目標 / 2 個目標"
+        },
+        "hltv": {
+          "name": "HUD 上的 HLTV 觀眾數",
+          "note": "重要比賽 / 每場比賽"
+        },
+        "share": {
+          "name": "分享卡片"
+        },
+        "lan": {
+          "name": "LAN 氣氛：橫幅、噴漆、觀眾"
+        },
+        "quake": {
+          "name": "路人局的 Quake 音效",
+          "note": "只在擴充功能安裝好時"
+        },
+        "salty": {
+          "name": "機器人的酸言酸語"
+        }
+      },
+      "quakeLeague": "聯賽中的 Quake 音效",
+      "quakeLeagueNote": "預設關閉；約戰跟著這個設定",
+      "quakeMissing": "這個遊戲還沒安裝 Quake 音效擴充功能（「音效 > Quake 音效」）。",
+      "announcer": "播報員：{{name}}，在「音效 > Quake 音效」選的音效包",
+      "always": "比賽資訊一律開啟",
+      "pick": "你對「{{name}}」的設定",
+      "presetMark": "（預設集）",
+      "foot": "改動任何開關後，預設集會顯示「自訂」。輕鬆難度的落敗代價不會改變這些設定。",
+      "mute": "所有額外內容的比賽音效靜音",
+      "when": "每一晚開始時會讀取這些設定：比賽進行中不會改變。",
+      "lightMeans": "輕量 = 簡短版：較短的比賽報告、只有重大里程碑、捧盃時沒有觀眾、一個教練目標。"
+    },
+    "announcers": {
+      "classic": "經典",
+      "alt": "Unreal 風格"
+    },
+    "after": {
+      "highlights": "精彩片段",
+      "playlist": "精彩片段：{{vs}}",
+      "hl": {
+        "ace": "{{who}} ACE",
+        "multi": "{{who}} {{n}}k",
+        "clutch": "{{who}} 1v{{n}}",
+        "entry": "{{who}} 突破",
+        "defuse": "拆包"
+      },
+      "watchAll_other": "在重播中觀看全部 {{count}} 段",
+      "noRecording": "這一晚沒有錄影，所以重播無法顯示。",
+      "noHighlights": "今晚沒有多殺、殘局或拆包。",
+      "round": "第 {{round}} 回合",
+      "hofText": "這樣的回合值得進入名人堂。",
+      "hofAdd": "加入第 {{round}} 回合（{{what}}）",
+      "hofAsk": "要把第 {{round}} 回合放進名人堂嗎？這台電腦上的每個 Career 都會顯示。",
+      "hofOk": "加入",
+      "hofDone": "已進入名人堂。",
+      "saving": "儲存中…",
+      "report": "比賽報告",
+      "showReport": "顯示比賽報告",
+      "hideReport": "隱藏比賽報告",
+      "milestones": "里程碑與外觀",
+      "crossed": "{{who}}：{{kind}} {{marks}}",
+      "toCabinet": "到獎盃櫃查看",
+      "goals": "教練目標",
+      "goalDone": "達成：{{text}}",
+      "goalMissed": "未達成：{{text}}（{{got}}/{{target}}）",
+      "goalSetAfter": "在對 {{vs}} 的{{night}}之後設定。{{why}}",
+      "scrapbook": "計分板截圖",
+      "toScrapbook": "開啟計分板截圖",
+      "scrapAlt": "{{map}} 的最終計分板",
+      "scrapSaved": "已根據真實的最終比分和數據存到「計分板截圖」。",
+      "scrapShots_other": "另外還有你按 F5 拍的 {{count}} 張截圖。",
+      "reportText": "遊戲在計分板之後於 MOTD 視窗顯示的數據頁面。"
+    },
+    "looks": {
+      "gun_engrave": "刻名武器",
+      "clutch_decal": "殘局貼花",
+      "mvp_trim": "MVP 金邊",
+      "lan_gold": "LAN 冠軍之星",
+      "lan_silver": "LAN 決賽隊伍之星",
+      "trophy": "獎盃",
+      "jerseys": "戰隊隊服",
+      "serverPack": "伺服器造型包",
+      "other": "新外觀"
+    },
+    "milestoneKinds": {
+      "kills": "Career 擊殺",
+      "w": "{{gun}} 擊殺",
+      "hs": "爆頭",
+      "ace": "ACE",
+      "clutch": "殘局",
+      "knife": "刀殺"
+    },
+    "scrap": {
+      "title": "計分板截圖",
+      "sub": "每一晚的最終計分板，就像當年戰隊截圖給聯賽管理員那樣。",
+      "empty": "還沒有。開啟計分板截圖後，每一晚的最終計分板會存到這裡。",
+      "alt": "{{us}} vs {{them}}，{{map}}：最終計分板",
+      "caption": "{{us}} {{a}} - {{b}} {{them}} · {{map}}",
+      "fromStats": "根據真實的最終比分和數據儲存",
+      "shots_other": "另外還有你自己按 F5 拍的 {{count}} 張",
+      "pictures": "這一晚的圖片",
+      "thumb": "圖片 {{n}}",
+      "save": "儲存圖片",
+      "delete": "刪除",
+      "deleting": "刪除中…",
+      "deleteAsk": "要刪除這一晚的計分板圖片嗎？這無法復原。",
+      "all": "每一晚",
+      "from": "來自 {{year}} 年{{season}}"
+    },
+    "overlay": {
+      "hltv": "HLTV",
+      "rising": "上升中",
+      "goal": "教練：{{text}} · {{got}}/{{target}}",
+      "sampleGoal": "守住 B 點 3 次",
+      "sampleWhy": "對方的首殺在 0:40 到 0:55 之間發生在 B 包點。"
+    },
+    "hall": {
+      "title": "經典回合",
+      "line": "第 {{round}} 回合：{{what}}（{{clan}} {{a}} - {{b}} {{vs}}，{{map}}）"
+    }
+  },
+  "coop": {
+    "irc": {
+      "invited": "* {{name}} 透過合作邀請加入了。歡迎加入戰隊。",
+      "joined": "* {{name}} 現在是戰隊成員了（真人，不是機器人）。",
+      "left": "* {{name}} 永久離開了戰隊。",
+      "stays": "* {{name}} 的選手以機器人身分留在陣容裡。",
+      "cant": "今晚沒辦法 抱歉",
+      "crashed": "我遊戲當了 馬上回來",
+      "startedUp": "* 我們從高一級開始：{{league}}。",
+      "voteOpen": "* 投票：{{about}}。到「合作」面板選擇。",
+      "votePicked": "* {{about}}：我們選 {{pick}}。",
+      "suggestionTaken": "* 隊長採納了 {{who}} 的點子：{{text}}",
+      "suggestionNot": "* 隊長沒採納 {{who}} 的點子（{{text}}）：{{why}}",
+      "aim": "今晚練了 {{minutes}} 分鐘瞄準",
+      "utility": "今晚練了 {{minutes}} 分鐘道具",
+      "pickup": "在 #pickup 打了一場 {{minutes}} 分鐘的路人局",
+      "rageQuit": "{{name}} 又打到一半跑了 這季兩次了 說說而已"
+    },
+    "memories": {
+      "overruled": "隊長在 {{about}} 上選了另一邊。",
+      "followed": "{{name}} 照我的指揮走了（{{went}}/{{judged}}）。",
+      "ignored": "{{name}} 不管我的指揮自己亂打（{{went}}/{{judged}}）。",
+      "rageQuit": "{{name}} 一季內氣到退出兩次。"
+    }
+  },
+  "leagueEditor": {
+    "pickTitle": "聯賽",
+    "premade": "The CXL",
+    "premadeSub": "預先做好的世界和它的級別階梯",
+    "premadeCustom": "預先做好的世界。可以在兩季之間把它改成你自己的聯賽。",
+    "own": "你自己的聯賽",
+    "ownSub": "你的級別、戰隊、選手和地圖",
+    "summary": "{{tiers}} 個級別、{{clans}} 支戰隊、{{players}} 名選手，地圖：{{maps}}。",
+    "eraShort": "照當年",
+    "startsIn": "你的戰隊從 {{tier}} 開始。",
+    "edit": "編輯聯賽",
+    "small": "從小型聯賽開始",
+    "import": "匯入 .lsleague",
+    "export": "匯出",
+    "exportLeague": "匯出聯賽",
+    "working": "處理中…",
+    "checking": "檢查中…",
+    "saving": "儲存中…",
+    "back": "新 Career",
+    "backLeague": "聯賽",
+    "title": "你的聯賽",
+    "titleCareer": "更改聯賽",
+    "sub": "級別、戰隊、選手和地圖。先用虛構的名字，想打什麼都可以。自訂世界：不列入名人堂和評分。",
+    "subCareer": "從下季開始。保留的戰隊和選手會記得一切。你自己的戰隊要在「戰隊」和「戰隊資料」頁面更改。",
+    "cancel": "取消",
+    "use": "使用這個聯賽",
+    "save": "儲存聯賽",
+    "saved": "聯賽已儲存。",
+    "league": "聯賽",
+    "name": "名稱",
+    "length": "賽季長度",
+    "weeksMost": "最多 {{weeks}} 個聯賽週",
+    "lengthNote": "戰隊數比賽季週數多的級別，只會打循環賽的前幾週：每支戰隊比賽場數相同。只有三隊的級別沒有準決賽：前兩名直接打決賽。",
+    "maps": "地圖池",
+    "mapsCount": "你 {{of}} 張地圖中的 {{n}} 張",
+    "mapsEra": "當年的地圖，逐年變化",
+    "mapsInfo": "從這台電腦上的炸彈和人質地圖中選。沒選的話：就用當年的地圖，跟任何 Career 一樣。沒有機器人導航的地圖會在第一次比賽時產生。",
+    "eraMaps": "當年的地圖",
+    "mapMissing": "不在這台電腦上。當年的地圖會在比賽開始時下載；其他地圖必須放進遊戲的 maps 資料夾，否則會改在原版地圖上比賽。",
+    "noNav": "還沒有機器人導航",
+    "mapsFull": "地圖池最多 {{n}} 張地圖。",
+    "mapsLoading": "正在尋找你的地圖…",
+    "mapsNone": "找不到炸彈或人質地圖。",
+    "tiers": "級別",
+    "tiersNote": "最高級別放最前面。贏下級別的季後賽就升級，墊底就降級。你的戰隊在最高級別時，冠軍和你地區盃賽的冠軍會飛去 {{worldLan}}；你的戰隊在較低級別時，則由盃賽的兩支決賽隊伍參加。",
+    "tierName": "級別名稱",
+    "clansCount_other": "{{count}} 支戰隊",
+    "removeTier": "移除",
+    "tierSize": "每個級別列出 {{min}} 到 {{max}} 支戰隊（加上你的戰隊再多一支）。",
+    "addClan": "新增戰隊",
+    "addTier": "新增級別（最多 {{max}} 個）",
+    "newTier": "級別 {{n}}",
+    "newClan": "新戰隊 {{n}}",
+    "newPlayer": "選手{{n}}",
+    "noTier": "不在任何級別",
+    "noTierNote": "在世界裡，但不在聯賽中",
+    "sparring": "陪練戰隊",
+    "sparringInfo": "你約戰、試訓選手和練習的對象。沒有的話：Hiisi。",
+    "sparringAdd": "建立你自己的陪練戰隊",
+    "sparringName": "陪練夥伴",
+    "start": "你的戰隊開始於",
+    "you": "（你）",
+    "yours": "你的",
+    "yoursNote": "你自己的戰隊：在「戰隊」和「戰隊資料」頁面更改。",
+    "clanName": "戰隊名稱",
+    "plays": "打法",
+    "tier": "級別",
+    "strength": "實力",
+    "strengthInfo": "戰隊有多強，30 到 92。為它產生的選手會在這附近。「選手套用此實力」會把每個人的技術調到這個數值，同時保留各自的強項和弱點。",
+    "setStrength": "選手套用此實力",
+    "removeClan": "移除這支戰隊",
+    "players": "選手",
+    "playersCount": "{{n}}/{{max}}。五人上場，其餘坐板凳。",
+    "nick": "暱稱",
+    "real": "本名",
+    "realPlaceholder": "選填",
+    "role": "位置",
+    "age": "年齡",
+    "from": "來自",
+    "skill": "技術",
+    "bench": "替補",
+    "removePlayer": "移除 {{name}}",
+    "addPlayer": "新增選手",
+    "fill": "補滿五名選手",
+    "fillNote": "一支戰隊上場五人。使用聯賽時，缺少的選手會依戰隊實力產生。",
+    "benchNote": "第五人之後的選手從替補開始。",
+    "gun": "武器",
+    "kind": "類型",
+    "kindAny": "不限",
+    "trait": {
+      "talk": "健談",
+      "humor": "幽默",
+      "warmth": "親切",
+      "ego": "自尊心",
+      "style": "打法"
+    },
+    "stat": {
+      "aim": "瞄準",
+      "reflexes": "反應",
+      "nerve": "心態",
+      "teamwork": "團隊合作",
+      "utility": "道具運用",
+      "aggression": "侵略性"
+    },
+    "skillsNote": "自訂世界沒有點數上限：每項技術最高 95。",
+    "pickClan": "在左邊選一支戰隊。",
+    "fewer_other": "有 {{count}} 支戰隊的選手少於 {{n}} 人。",
+    "imported": "聯賽已匯入。",
+    "checked": "聯賽檢查沒問題。",
+    "check": "檢查",
+    "takeNote": "你聯賽中任何級別的任何戰隊：你會從它的級別開始，接手它的位置。",
+    "buildNote": "你的戰隊加入 {{tier}}，#findclan 裡有四個人選可以簽。",
+    "tierLine": "{{tiers}}",
+    "canChange": "為下季更改級別、戰隊、選手和地圖，或把聯賽分享成檔案。",
+    "between": "聯賽可以在兩季之間更改。隨時都能分享成檔案。",
+    "change": "更改聯賽",
+    "makeOwn": "改成你自己的聯賽"
+  },
+  "menu": {
+    "label": "Career",
+    "yourCareers": "你的 Career",
+    "allCareers": "所有 Career",
+    "careers": "Career 列表",
+    "settings": "Career 設定",
+    "roster": "陣容",
+    "recruit": "招募",
+    "friends": "好友",
+    "overview": "本季",
+    "pastSeasons": "過去的賽季",
+    "thisCareer": "這個 Career",
+    "livingWorld": "生動世界",
+    "ourSite": "我們的網站",
+    "forums": "論壇",
+    "hltv": "HLTV",
+    "claim": "開外掛檢舉",
+    "crest": "隊徽與標籤",
+    "fund": "基金",
+    "trophies": "獎盃",
+    "scrapbook": "計分板截圖",
+    "gear": "周邊",
+    "rivals": "宿敵",
+    "cups": "盃賽",
+    "transfers": "轉會",
+    "make": "建立選手",
+    "life": "缺席",
+    "pickup": "#pickup",
+    "watching": "觀戰中",
+    "getReady": "準備",
+    "result": "結果",
+    "why": "為什麼輸了",
+    "whyWon": "怎麼贏的",
+    "whyTied": "比賽經過",
+    "tryouts": "試訓",
+    "week": "第 {{week}} 週",
+    "inDiv": "在 {{division}}",
+    "role": "你的角色",
+    "notify": "通知",
+    "storage": "儲存空間",
+    "memory": "休息室記憶",
+    "coop": "合作",
+    "advanced": "進階",
+    "help": "說明",
+    "friendsSub": "好友會用他們自己的 Loner-Strike，以本人身分在你的戰隊裡上場。邀請好友，看看誰加入了。合作之夜的規則在「Career 設定 › 合作」。",
+    "coopTitle": "合作",
+    "coopSub": "合作之夜如何進行。好友和邀請在「戰隊 › 好友」。",
+    "open": "Career 選單",
+    "where": "你的位置",
+    "scrapOn": "開啟計分板截圖 ›",
+    "fundSub": "每個比賽週有多少收入、用來付什麼，以及還能從哪裡賺更多錢。",
+    "friendsCoop": "好友與合作",
+    "friendsCoopSub": "邀請好友、看看誰加入了，並設定合作之夜如何進行，全都在這個頁面。"
+  },
+  "browser": {
+    "lead": "你戰隊周圍的網路世界：你的網站、聯賽論壇、fragwire.net 和 HLTV。連結都會留在這個視窗裡。",
+    "titleSite": "{{name}} [{{tag}}] :: {{page}}",
+    "titleNews": "fragwire.net :: 新聞",
+    "titleRival": "{{name}} :: 首頁",
+    "titleHltv": "fragwire.net :: HLTV",
+    "titleClaim": "聯賽管理員 :: 開外掛檢舉",
+    "linkHome": "{{tag}} 首頁",
+    "back": "上一頁",
+    "forward": "下一頁",
+    "refresh": "重新整理",
+    "home": "首頁",
+    "address": "網址",
+    "links": "連結",
+    "done": "完成",
+    "internet": "網際網路",
+    "backToBrowser": "回到頁面",
+    "rivalSites": "宿敵網站",
+    "claimApp": "回應檢舉或提出檢舉…",
+    "claimThread": "一則開外掛檢舉。聯賽管理員會在一週內審查。",
+    "sendDemo": "傳 demo 給管理員",
+    "fwTag": "新聞 · 比賽 · HLTV",
+    "fwAd": "PINGKING HOSTING · 12 人公開伺服器每月 $9.95 起 · 100 tick · 達拉斯、芝加哥、法蘭克福",
+    "adminTitle": "聯賽管理員",
+    "adminTag": "開外掛檢舉 · demo 審查 · 裁決",
+    "pages": {
+      "site": {
+        "title": "我們的網站",
+        "lead": "你戰隊的首頁，就是其他戰隊看到的樣子。大比賽之後會自己更新內容。"
+      },
+      "forum": {
+        "title": "論壇",
+        "lead": "聯賽論壇：轉會傳聞、開外掛檢舉和嘴砲。有事發生時就會開新討論串。"
+      },
+      "news": {
+        "title": "fragwire.net",
+        "lead": "圈內的新聞網站：每一場聯賽結果，以及重大新聞。"
+      },
+      "hltv": {
+        "title": "HLTV",
+        "lead": "誰在看你的重要比賽。觀眾能累積名氣、帶來贊助。"
+      },
+      "rivalsite": {
+        "title": "宿敵網站",
+        "lead": "你宿敵的首頁，以及他們怎麼說你。"
+      },
+      "claim": {
+        "title": "聯賽管理員",
+        "lead": "一則針對你戰隊的開外掛檢舉：傳 demo，或放著不管。"
+      }
+    }
+  },
+  "home": {
+    "nextUp": "下一場 · {{day}}",
+    "restNight": "休息夜",
+    "matchLine": "聯賽：計入積分榜",
+    "scrimLine": "約戰：不計入積分榜，用來練方案",
+    "playoffLine": "季後賽：贏了晉級，輸了賽季就結束",
+    "worldsGo": "你打進 {{worldLan}} 了：去 LAN（從基金扣 ${{cost}} 當旅費和報名費）或留在家。這無法復原。",
+    "worldsVeto": "{{worldLan}} 準決賽的地圖 BP 在等你。",
+    "decide": "決定",
+    "veto": "地圖 BP",
+    "replayOffer": "輕鬆：在下一晚打之前，你可以重打對 {{vs}} 的那一晚。",
+    "cupLine": "盃賽：贏了就晉級下一輪",
+    "lanLine": "{{worldLan}} 的比賽，在 LAN 現場",
+    "tryoutLine": "試訓：簽約前先看人選打",
+    "practiceLine": "練習：什麼都不計，用來學方案",
+    "playNow": "前往今晚 ›",
+    "toTonight": "開啟今晚",
+    "needs": "需要你處理",
+    "new": "新",
+    "hardTag": "硬核",
+    "fate": {
+      "title": "賽季結束時戰隊可能怎麼解散",
+      "money": "金錢",
+      "roster": "陣容",
+      "table": "積分榜",
+      "moneyLine": "本季 {{limit}} 個比賽週中有 {{unpaid}} 週沒付帳",
+      "moneySafe": "本季每筆帳單都付清了",
+      "moneyBills": "下週的 ${{bills}} 無法從 {{fund}} 支付：少花一點，或砍掉某些東西。",
+      "moneyNow": "{{limit}} 週沒付帳，賽季結束時還是沒錢，戰隊就完了。付清最後一週就不算。",
+      "moneyPaid": "上週已付清。{{limit}} 週沒付帳、賽季結束時還是沒錢，戰隊就會解散。",
+      "rosterLine_other": "{{limit}} 名先發中有 {{out}} 人想走（{{names}}）",
+      "rosterSafe": "五人中沒人想走",
+      "rosterSlipping": "{{names}}：再爛一週就想走了。",
+      "rosterRule": "同一個休賽期有 {{limit}} 人離開，戰隊就會解散。一場勝利、上場時間或一句好話就能扭轉局面。",
+      "tableBefore": "上季在 Open 墊底；現在是第 {{place}} 名（共 {{clans}} 隊）",
+      "tableBeforeNoPlace": "上季在 Open 墊底",
+      "tableBeforeMore": "再墊底一次，聯賽就會把戰隊除名。",
+      "tableNow": "在 Open 是第 {{place}} 名（共 {{clans}} 隊）",
+      "tableRule": "連續兩季在 Open 墊底，聯賽就會把戰隊除名。",
+      "tableUp": "在 Open 之上：聯賽不能把你除名"
+    },
+    "hardGo": {
+      "fund": "開啟基金",
+      "league": "查看積分榜",
+      "team": "查看戰隊"
+    },
+    "cupOffer": "週末盃：{{name}}。一天打完的淘汰賽，有獎金：報名費 ${{entry}}，冠軍拿 ${{prize}}。不強制參加。",
+    "look": "查看",
+    "tired_other": "{{names}} 累了，在休息之前會打得差一點。",
+    "howTired": "疲勞怎麼運作",
+    "steps": {
+      "team": {
+        "name": "陣容",
+        "sub": "你的五人和你的位置"
+      },
+      "scouting": {
+        "name": "偵察對手",
+        "sub": "對方五人對上你們"
+      },
+      "practiceScrim": {
+        "name": "練習",
+        "sub": "約戰會打你們平常的方案"
+      },
+      "practice": {
+        "name": "方案與練習",
+        "sub": "方案、走位演練、陪練"
+      },
+      "night": {
+        "name": "上場",
+        "sub": "親自上場、觀戰或交給機器人"
+      },
+      "lineup": {
+        "name": "陣容",
+        "sub": "今晚先發和你的位置"
+      }
+    },
+    "guideStep": "第一週引導，第 {{n}} 步",
+    "answer": "回覆 {{name}}",
+    "allResults": "所有結果 ›",
+    "lockerFirst": "先處理休息室。",
+    "signFirst_other": "先簽下 {{count}} 名選手",
+    "signFirstNote": "一支戰隊要五個人：你加上四個。在{{day}}之前到「試訓」把人簽下來。",
+    "signFirstNoteCoach": "你在場邊當教練，所以戰隊需要五名選手。在{{day}}之前到「試訓」把人簽下來。",
+    "needsNone": "目前沒有需要你處理的事。",
+    "needsLocker_other": "休息室有 {{count}} 人在等你回覆",
+    "needsLockerWhy": "{{names}}。等他們收到回覆，下一晚才會開始。",
+    "answerGo": "回覆",
+    "needsTryouts_other": "到試訓再簽 {{count}} 名選手",
+    "needsTryoutsWhy": "戰隊湊滿五人之前，不會開始任何一晚。",
+    "tryoutsGo": "試訓",
+    "needsOffer": "{{clan}} 想挖 {{star}}",
+    "needsOfferWhy": "說服 {{star}} 留下，或讓對方走。陣容鎖定前會有結果。",
+    "needsWindow_other": "轉會窗口：還剩 {{count}} 週",
+    "needsWindowWhy": "第 {{week}} 週之後陣容就會鎖定。到休賽期之前都不能再異動。",
+    "transfersGo": "轉會",
+    "needsScrim": "比賽前還沒約好約戰",
+    "needsScrimWhy": "非必要。約戰能讓先發五人熱身，也能累積約戰口碑。",
+    "scrimGo": "找約戰",
+    "needsFund": "戰隊基金付不出一個比賽週的開銷",
+    "needsFundWhy": "目前有 {{fund}}；伺服器和 Vent 每個比賽週要 ${{out}}。基金付不出來，這兩樣就沒了。",
+    "fundGo": "基金",
+    "needsAway_other": "{{names}} 本週無法出賽",
+    "needsAwayWhy": "現實生活。由替補上場；替補沒人的話，就是四打五。",
+    "awayGo": "誰缺席",
+    "needsCoop_other": "今晚合作：{{names}} 在先發五人裡",
+    "needsCoopWhy": "先到今晚的頁面開始準備確認。在那裡按「親自上場」、「觀戰」或「交給機器人」，這晚就會在沒有好友的情況下進行。",
+    "coopGo": "開啟今晚",
+    "lockerThenReady": "先處理休息室，再準備",
+    "getReadyFirst": "先做好準備",
+    "glance": {
+      "label": "戰隊近況",
+      "tableBig": "第 {{place}} 名（共 {{count}} 隊）",
+      "tableNone": "還沒有比賽",
+      "tableSub": "{{won}} 勝 {{lost}} 敗 · 前 {{cut}} 名進季後賽",
+      "tableSubEnded": "{{won}} 勝 {{lost}} 敗 · 賽季已結束",
+      "form": "狀態",
+      "formBig": "最近 {{count}} 場贏 {{won}} 場",
+      "formNone": "還沒有聯賽比賽",
+      "formSub_other": "聯賽 · 已打 {{count}} 場約戰",
+      "won": "勝",
+      "lost": "敗",
+      "drawn": "和",
+      "wonTitle": "以 {{us}} : {{them}} 贏了 {{clan}}",
+      "lostTitle": "以 {{us}} : {{them}} 輸給 {{clan}}",
+      "drawnTitle": "以 {{us}} : {{them}} 和 {{clan}} 打平",
+      "fund": "戰隊基金",
+      "fundSub": "每個比賽週收入 +${{in}}，支出 -${{out}}",
+      "roster": "陣容",
+      "rosterBig_other": "{{count}} 名選手",
+      "fresh": "全員精神飽滿",
+      "tired_other": "{{count}} 人疲勞",
+      "nobodyAway": "沒人缺席",
+      "away_other": "{{count}} 人缺席"
+    },
+    "seasonOver": "{{year}} 年{{season}} · 賽季結束",
+    "seasonOverLine": "賽季結束了。到「聯賽」看看結局，然後開始下一季。",
+    "newSeason": {
+      "title": "新賽季：{{year}} 年{{season}}",
+      "up": "從 {{from}} 升上 {{to}}。",
+      "down": "從 {{from}} 降到 {{to}}。",
+      "same": "級別不變：{{to}}。",
+      "last": "上季：第 {{place}} 名（共 {{clans}} 隊），{{won}} 勝 {{lost}} 敗。",
+      "prize": "${{prize}} 獎金已存進基金，現在共有 ${{fund}}。",
+      "fund": "基金目前有 ${{fund}}。",
+      "clans": "本季你的聯賽裡有：{{names}}。",
+      "clansMore": "本季你的聯賽裡有：{{names}}，還有另外 {{count}} 隊。",
+      "offseason": "休賽期間",
+      "ok": "知道了",
+      "table": "查看聯賽"
+    },
+    "newNote": {
+      "tag": "新",
+      "ok": "知道了",
+      "more": "怎麼運作",
+      "fund": "戰隊基金每個比賽週都會變動：隊員會出錢，伺服器和 Vent 要花錢。基金付不出來，這兩樣就沒了。",
+      "report": "有些結果來自聯賽報告：機器人照數值算出結果，沒有開伺服器。",
+      "rival": "{{clan}} 現在是你的宿敵（積分榜上的「宿敵」標籤）。德比之夜打得更火爆，論壇也會注意到。",
+      "hltv": "HLTV 有觀眾了：你們下一晚預計大約有 {{count}} 人在看。觀眾能累積口碑，也會帶來贊助商。",
+      "reputation": "約戰口碑：拒絕約戰、沒出現或中途落跑都會讓它下降。其他戰隊答應之前會先看這個。",
+      "away": "現實生活：偶爾會有選手錯過一晚（考試、工作、搬家）。你會提前一週知道。",
+      "form": "狀態：每個選手最近三晚打得怎樣。手感火燙的人會打得好一點，手冷的會差一點。"
+    }
+  },
+  "guide": {
+    "title": "第一週",
+    "of": "第 {{n}} 步，共 {{count}} 步",
+    "skip": "略過引導",
+    "handoff": "基本的就這些。其他東西第一次出現時會自己說明：注意首頁上的「新」提示。想再看一次引導的話，在「說明」裡",
+    "handoffOk": "知道了",
+    "steps": {
+      "team": {
+        "title": "認識你的戰隊",
+        "text": "這些就是你的隊友。去跟他們打個招呼，你做的每件事他們都會記得",
+        "go": "開啟戰隊",
+        "here": "這就是我們。點一下卡片看看誰是誰、他們怎麼看你。看完按「下一步」"
+      },
+      "tryouts": {
+        "title": "簽下你的隊員",
+        "text": "沒五個人就不算戰隊。試訓開放中，去簽 {{need}} 名選手",
+        "go": "開啟試訓",
+        "here": "這些人在 #findclan 回應了。看看他們的數值，簽 {{need}} 個，我們就是一支戰隊了"
+      },
+      "locker": {
+        "title": "回覆休息室",
+        "text": "休息室有人在等你。去說點什麼吧",
+        "go": "開啟休息室",
+        "here": "{{name}} 在等你。從聊天下面的編號回覆挑一個。沒有錯誤答案"
+      },
+      "lockerQuiet": {
+        "title": "逛逛休息室",
+        "text": "休息室是我們聊天的地方。去打聲招呼，沒人會咬你",
+        "go": "開啟休息室",
+        "here": "這是我們的 IRC。每晚結束後大家會在這裡聊，也會問你事情。點一下名字看看對方怎麼想。看完按「下一步」"
+      },
+      "ready": {
+        "title": "準備你的第一場約戰",
+        "text": "今晚有約戰，已經約好了。準備好就開打",
+        "textOpen": "約戰已經約好，聯賽之夜前隨時都能打。準備好就開打",
+        "go": "準備",
+        "here": "步驟是這樣：陣容、偵察對手、方案，然後上場。想跳過哪個都行"
+      },
+      "play": {
+        "title": "親自上場、觀戰或交給機器人",
+        "text": "好，該上場了。或者觀戰，或者交給機器人。你決定",
+        "go": "開啟今晚",
+        "here": "親自上場 = 你進遊戲打。觀戰 = 你在旁邊看。交給機器人 = 很快就跑完，你只會拿到結果",
+        "hereSim": "親自上場 = 你進遊戲打。觀戰 = 你在旁邊看。交給機器人 = 他們會在隱藏伺服器上真的打一場，大約 {{speed}} 倍速：大概 {{minutes}} 分鐘，你可以看直播，也可以先去逛別的",
+        "hereQuick": "親自上場 = 你進遊戲打。觀戰 = 你在旁邊看。交給機器人 = 比賽模擬設為「快速」，所以結果馬上就出來"
+      },
+      "result": {
+        "title": "看結果",
+        "text": "打完了。去看看教練怎麼說",
+        "go": "開啟結果",
+        "here": "教練看過錄影了。一件害我們輸的事、一件可以試的、一件要保持的。看完按「下一步」"
+      },
+      "match": {
+        "title": "你的第一個聯賽之夜",
+        "text": "星期天的比賽計入積分榜。準備迎接聯賽之夜",
+        "textDay": "{{day}}的比賽計入積分榜。準備迎接聯賽之夜",
+        "go": "準備",
+        "here": "這場算分。偵察對方五人、選好方案，然後上場"
+      }
+    },
+    "next": "下一步 ›",
+    "skipAsk": "要略過第一週引導嗎？之後可以從「說明」再叫出來。",
+    "after": "第 {{n}} 步之後"
+  },
+  "help": {
+    "sub": "第一週引導、每個東西的意思，還有東西在哪裡。",
+    "guideText": "六個你本來就會做的簡短步驟：認識戰隊、回覆休息室、做好準備、上場、看結果，以及你的第一個聯賽之夜。",
+    "guideAgain": "再次顯示第一週引導",
+    "guideBack": "引導回來了，在你的第一個聯賽之夜之前，每個 Career 頁面都會顯示。",
+    "whereTitle": "東西在哪裡",
+    "where": {
+      "week": "下一晚、等你處理的事、本週。",
+      "locker": "你們戰隊的 IRC、#find-a-scrim 和 #pickup。",
+      "team": "先發五人、你的角色、招募、轉會、誰缺席、好友和合作。",
+      "league": "積分榜、賽季、宿敵和盃賽。",
+      "browser": "你們戰隊周遭的網路：你們的網站、聯賽論壇、fragwire.net、HLTV。",
+      "clan": "基金、周邊、隊徽、獎盃、最後的計分板截圖。",
+      "settings": "這個 Career 怎麼玩、生動世界、通知、儲存空間、進階。"
+    },
+    "whatTitle": "名詞解釋",
+    "whatSub": "Career 頁面上的詞是什麼意思，以及各自在哪裡有說明。",
+    "whatGo": "開啟",
+    "what": {
+      "fund": "戰隊基金：戰隊共用的錢。隊員每個比賽週會出錢；伺服器和 Vent 要花錢，基金付不出來，這兩樣就沒了。",
+      "table": "積分榜：勝、敗和回合數。虛線以上的進季後賽。",
+      "form": "狀態：一個選手最近三晚打得怎樣（手感火燙、穩定、手冷）。",
+      "mood": "心情：選手對戰隊和你的感覺（死忠、開心、還行…）。會隨著戰績和你的回答變動。",
+      "report": "聯賽報告：機器人照數值算出的結果，沒有開伺服器。",
+      "rival": "宿敵：一支你一直碰到的戰隊。德比之夜打得更火爆。",
+      "hltv": "HLTV 觀眾：大場比賽的觀看人數。觀眾能累積口碑，也會帶來贊助商。",
+      "reputation": "約戰口碑：其他戰隊能不能相信你會出現並打完。",
+      "knows": "熟練度：每個選手對一個方案有多熟，0 到 100。練習會提高它。",
+      "cups": "週末盃：一天打完的淘汰賽，爭獎金。不是必要的。",
+      "worlds": "{{worldLan}}：賽季結束時的 LAN，給各地區的頂尖戰隊參加。",
+      "away": "缺席：選手因為現實生活錯過一晚，會提前一週通知。",
+      "transfers": "轉會：大戰隊會想挖走你的王牌；你也可以去挖他們的。"
+    }
+  },
+  "choose": {
+    "keepLastTime": "最多 {{size}}；結果、計分板截圖和教練筆記都會一直保留",
+    "keepAllTime": "每一份完整重播都永久保留：注意磁碟空間",
+    "paceOwn": "在 Career 開始時選定：自己的節奏不能改成即時。",
+    "paceRealtime": "即時可以改成自己的節奏，只能改一次；它的徽章會永久消失。",
+    "rivals": {
+      "gentle": "對手比較弱：要爬到頂端不難",
+      "normal": "照原設定，越往上越強",
+      "steep": "對手更強，進步也更快"
+    },
+    "rivalsScale": "參考：遊戲原版的困難機器人大約是 50。",
+    "rivalsNow": "{{league}} 目前的其他戰隊：實力 {{lo}} 到 {{hi}}，跟接手戰隊清單上的數字一樣。",
+    "sim": {
+      "quick": "不吃 CPU：立即出結果。適合筆電",
+      "light": "只有你略過的那幾晚會用到 CPU",
+      "balanced": "每晚用幾分鐘的 CPU",
+      "full": "每晚大約 30 分鐘的 CPU：需要強一點的電腦"
+    }
+  },
+  "lineupStep": {
+    "title": "今晚的陣容",
+    "sub": "先點一個選手，再點另一個，就能互換。你的位置和由誰指揮在下面。",
+    "picking": "現在點一下要和 {{name}} 互換的人。再點一次 {{name}} 就取消。",
+    "five": "今晚出賽",
+    "more": "3D 檢視、合約和每個人的詳細資料都在："
+  },
+  "lockermem": {
+    "title": "來自休息室",
+    "kind": {
+      "promise": "承諾",
+      "plan": "方案",
+      "argument": "爭執",
+      "praise": "稱讚",
+      "joke": "玩笑",
+      "nickname": "綽號",
+      "ask": "請求"
+    },
+    "onMap": "{{text}}（在 {{map}}）",
+    "typed": {
+      "promise": {
+        "hold": "你答應要守住 {{what}}",
+        "drop": "你答應要丟你的 {{gun}} 給對方",
+        "start": "你答應下一場讓對方先發",
+        "win": "你說這場戰隊會贏",
+        "carry": "你答應要 carry",
+        "entry": "你答應要當突破手",
+        "jerseys": "你答應要做隊服",
+        "other": "你承諾過：「{{note}}」"
+      },
+      "plan": {
+        "plan": "你們說好了一個方案：{{what}}",
+        "other": "你們說好了一個方案：{{what}}"
+      },
+      "ask": {
+        "calm": "你要對方打慢一點",
+        "push": "你要對方打積極一點",
+        "team": "你要對方配合隊友",
+        "better": "你要對方把狀態調好",
+        "other": "你要求：「{{note}}」"
+      },
+      "argument": {
+        "other": "你們吵過：「{{note}}」"
+      },
+      "praise": {
+        "other": "你稱讚過對方：「{{note}}」"
+      },
+      "joke": {
+        "other": "你開過玩笑：「{{note}}」"
+      },
+      "nickname": {
+        "him": "你叫對方「{{what}}」",
+        "you": "對方叫你「{{what}}」",
+        "other": "綽號：「{{what}}」"
+      }
+    },
+    "choice": {
+      "bench": {
+        "0": "你答應下一場讓對方先發",
+        "1": "你叫對方自己去爭取"
+      },
+      "poach": {
+        "0": "你答應要做隊服"
+      },
+      "afterLoss": {
+        "0": "你叫對方打慢一點",
+        "1": "你叫對方幫 {{blamed}} 補槍"
+      },
+      "scrimWorst": {
+        "1": "你叫對方星期天前搞定"
+      },
+      "scrimStar": {
+        "0": "你說對方那場約戰打得噁心到爆（褒義的那種）"
+      },
+      "rivalTaunt": {
+        "1": "你說對方整隊都是 BOT"
+      },
+      "rivalSalty": {
+        "1": "贏了之後你笑對方拿 lag 當藉口"
+      },
+      "cheat": {
+        "0": "{{vs}} 喊外掛的時候你挺對方",
+        "1": "你問對方是不是開外掛"
+      },
+      "strat": {
+        "0": "你同意用對方的秘密點位"
+      },
+      "music": {
+        "0": "你在 Vent 上放了對方的熱身 CD"
+      },
+      "afterWin": {
+        "0": "你讓那個小鬼當了榮譽隊員"
+      },
+      "kid": {
+        "0": "你讓那個小鬼當了榮譽隊員"
+      },
+      "tired": {
+        "0": "你說沒有對方戰隊也能贏"
+      }
+    },
+    "state": {
+      "kept": "做到了",
+      "broken": "沒做到",
+      "worked": "成功了",
+      "flopped": "失敗了",
+      "agreed": "答應了",
+      "refused": "拒絕了",
+      "listened": "聽進去了",
+      "ignored": "沒聽",
+      "done": "完成"
+    },
+    "held": "{{state}}：{{of}} 回合中守住 {{held}} 回合",
+    "irc": {
+      "kept": {
+        "hold": "你真的守住 {{what}} 了。{{of}} 回合守住 {{held}} 回合。佩服",
+        "drop": "感謝那把 {{what}} <3",
+        "start": "就說會讓我先發。爽",
+        "win": "你說這場會贏。真的贏了",
+        "carry": "好啦你 carry 了。行。行啦",
+        "entry": "今晚突破打得不錯喔"
+      },
+      "broken": {
+        "hold": "「我守 {{what}}」笑死。{{of}} 回合守住 {{held}} 回合",
+        "drop": "話說那把 {{what}} 我還在等欸",
+        "start": "說好的讓我先發咧",
+        "win": "「這場會贏」是喔",
+        "carry": "carry 在哪",
+        "entry": "不是說你要第一個衝？"
+      },
+      "worked": {
+        "plan": "{{what}} 跟說好的一樣成功了"
+      },
+      "flopped": {
+        "plan": "在 {{map}} 打 {{what}}… 再也不要了"
+      },
+      "listened": {
+        "ask": "照你說的做了。爽了吧"
+      },
+      "ignored": {
+        "ask": "好啦我沒聽。不然咧"
+      }
+    },
+    "remembered": "{{name}} 會記住這件事。",
+    "forgetOne": "忘掉這件事",
+    "forgetBot": "忘掉 {{name}} 從這裡記住的事",
+    "forgetting": "正在忘掉…",
+    "forgot": "已忘掉。",
+    "settingsTitle": "休息室記憶",
+    "settingsText": "機器人會記住休息室裡的承諾、方案、要求和爭執，在比賽中提起，並說出結果如何。不好的會比較快淡掉。全部都只存在這台電腦上。",
+    "count_other": "記住了 {{count}} 件事",
+    "none": "還沒有記住任何事。",
+    "clearAll": "全部清除",
+    "clearAsk": "要清除機器人從休息室記住的所有事嗎？這無法復原。",
+    "clearOk": "全部清除"
+  },
+  "stats": {
+    "title": "你的數據",
+    "info": "這個 Career 記錄的每個數字：每個選手的總計、每場比賽的計分板、每個回合（誰贏、怎麼贏、購買和方案）、每季的名次和聯賽積分榜。試算表檔案每個檔案一張表，可用 Excel、LibreOffice Calc、Google Sheets 或 Numbers 開啟，另附一個說明每一欄是什麼的檔案。JSON 是包含全部內容的單一檔案，給你自己的工具用。",
+    "nothingYet": "還沒打過比賽：檔案裡會有你的戰隊、賽季和聯賽積分榜。",
+    "summary_other": "目前打了 {{count}} 場 · 你：{{k}} 擊殺、{{d}} 死亡。",
+    "summaryNoYou_other": "目前打了 {{count}} 場。",
+    "what": "存成可用試算表開啟的檔案：選手、比賽、計分板、回合、賽季和聯賽積分榜。",
+    "csv": "存成試算表（CSV）…",
+    "json": "存成 JSON…",
+    "saving": "儲存中…",
+    "savedFolder": "已存到資料夾「{{folder}}」：先開啟 players.csv 或 matches.csv。",
+    "savedFile": "已存成 {{file}}。",
+    "menu": "把數據存成試算表…"
+  },
+  "live": {
+    "mapLabel": "{{map}} 的俯視圖，標出所有人的位置",
+    "noPicture": "這台電腦上沒有 {{map}} 的俯視圖，所以今晚沒有地圖。誰還活著：",
+    "drawing": "正在繪製地圖…",
+    "died": "陣亡",
+    "kd": "{{k}} 擊殺、{{d}} 死亡",
+    "watchingAt": "機器人正在打，你觀看時為 {{speed}} 倍速",
+    "noRecorder": "今晚沒有即時地圖：App 沒辦法把比賽記錄器加進你的遊戲。每回合結束後比分還是會傳過來。下一晚開始時 App 會再試一次；如果地圖還是出不來，先到「模組」頁面，在「修復 Loner-Strike」下點「修復」。",
+    "speed": "速度",
+    "speedNote": "沒人觀看時，機器人會回到 {{speed}} 倍速。",
+    "replayLater": "之後重播",
+    "replayLaterTitle": "保留這場比賽的錄影，之後在「重播」裡看，不管之後有多少新錄影",
+    "kept": "已保留供重播",
+    "keptTitle": "這場比賽的錄影已保留。點一下讓它跟舊錄影一起被清掉。",
+    "keeping": "儲存中…",
+    "keptToast": "已保留。之後可以在「重播」用任何速度觀看。",
+    "unkeptToast": "它現在會跟舊錄影一起被清掉。",
+    "over": "比賽結束",
+    "overLine": "比賽結束：{{a}} {{sa}} : {{sb}} {{b}}。",
+    "noReplay": "這場沒有錄影：它沒用機器人打就決定了結果，或是錄影已被清掉（Career 設定，儲存空間）。",
+    "notOn": "目前沒在打",
+    "botsWarmup": "機器人正在熱身，馬上開始。",
+    "notOnLine": "這場比賽目前沒在進行。等隱藏伺服器輪到它就會開打。",
+    "waiting": "等待機器人出生…",
+    "botsPlay": "機器人正在打",
+    "lanGames": "其他戰隊在 {{worldLan}} 的比賽"
+  }
+}

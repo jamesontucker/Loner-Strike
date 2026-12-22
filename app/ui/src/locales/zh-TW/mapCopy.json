@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "正在複製地圖 {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_other": "這個地圖輪替裡有 {{count}} 張地圖不在這台伺服器上。",
+    "yourGameHas": "你的遊戲裡有 {{maps}}。",
+    "copyThem": "複製過去",
+    "notInYourGame_other": "你的遊戲裡也沒有：",
+    "gameBananaPage": "GameBanana 頁面",
+    "getMaps": "取得地圖",
+    "getMapsNote": "會幫這台伺服器找到它們。",
+    "added": "已從你的遊戲加入這個地圖輪替：",
+    "remove": "移除",
+    "removing": "移除中…",
+    "removed": "已移除 {{maps}}。"
+  },
+  "modeMaps": {
+    "notOnServer_other": "正在玩 {{mode}}，它有 {{count}} 張地圖不在這台伺服器上。",
+    "notOnServerBefore_other": "{{mode}} 有 {{count}} 張地圖不在這台伺服器上。",
+    "copiedWhenSwitching": "切換時會把它們複製到伺服器上。",
+    "copyAfter": "切換完成後，到「模式」頁面把它們複製過去。",
+    "rotation": "它的地圖輪替在「地圖輪替與其他」›"
   }
 }

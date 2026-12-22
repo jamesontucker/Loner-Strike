@@ -1,0 +1,420 @@
+{
+  "pickMap": "選一張地圖來擬定方案",
+  "pickMapNote": "機器人熟悉路線的地圖。",
+  "makePlans": "擬定方案",
+  "noNavMaps": "機器人還不熟悉你任何一張地圖。地圖診斷可以教會它們一張。",
+  "otherMap": "其他地圖",
+  "couldntOpen": "無法開啟 {{map}}",
+  "couldntLoad": "無法載入這張地圖的方案。",
+  "reading": "正在讀取 {{map}}…",
+  "noNav": "機器人還不熟悉這張地圖",
+  "noNavOne": "機器人需要導航檔才能在地圖上找路，之後才能照方案走。地圖診斷可以做一個。",
+  "openDoctor": "開啟地圖診斷",
+  "somewhere": "未命名地點",
+  "near": {
+    "site": "{{site}} 點附近",
+    "t": "T 出生點附近",
+    "ct": "CT 出生點附近"
+  },
+  "noPlaces": "這張地圖的導航檔沒有地點名稱，所以停留點會依附近的東西命名。",
+  "addPlaces": "在「報點」為地點命名",
+  "groupN": "第 {{n}} 組",
+  "unnamed": "未命名方案",
+  "newPlan": "新方案",
+  "newPlanButton": "新方案…",
+  "plansFull": "一張地圖最多 {{count}} 個方案。",
+  "modePlans_other": "另有 {{count}} 個其他遊戲模式的方案",
+  "modePlansInfo": "針對模式自己陣營的方案（像躲貓貓的鬼）會保持原樣。",
+  "everyone": "所有人",
+  "parts": "部分",
+  "tabs": {
+    "plans": "方案",
+    "book": "戰術本",
+    "throws": "已存投擲"
+  },
+  "team": "隊伍",
+  "undo": "復原",
+  "redo": "重做",
+  "skipped_other": "這張地圖的方案有 {{count}} 行無法讀取。儲存時會略過它們。",
+  "newer": "這些方案是用較新版的 Loner-Strike 做的。這個版本不認得的設定會保持原樣。",
+  "bots_other": "{{count}} 個機器人",
+  "whenShort": {
+    "any": "任何回合",
+    "pistol": "手槍局",
+    "broke": "沒錢時"
+  },
+  "start": {
+    "t": "還沒有 T 方案",
+    "ct": "還沒有 CT 方案",
+    "text": "從現成的方案開始，像是分攻或 rush，再把停留點拖到你要的位置。"
+  },
+  "newTitle": {
+    "t": "新 T 方案",
+    "ct": "新 CT 方案"
+  },
+  "whichSite": "哪個包點？",
+  "placing": "點一下 {{group}} 接下來要去的地方。按 Esc 取消。",
+  "mapHint": "拖曳停留點可以移動它。拖曳地圖可以四處看，捲動滾輪可以縮放。",
+  "madeToo": "也一起建立了：{{plans}}。它最後會接其中一個。",
+  "removeAsk": "要移除「{{plan}}」嗎？",
+  "saving": "儲存中…",
+  "saved": "已儲存。機器人從下一回合開始使用。",
+  "couldntSave": "無法儲存方案。",
+  "savedWhere": "和地圖存在一起",
+  "saveInfo": "方案和地圖存在一起，所以會包含在備份裡，把地圖複製到伺服器時也會跟著過去。",
+  "test": "測試…",
+  "testNote": "機器人在地圖模擬器裡跑你的方案，讓你看看贏的機率多高",
+  "testSaves": "先儲存，然後機器人在地圖模擬器裡跑你的方案",
+  "setting": "機器人多常使用方案…",
+  "settingNote": "「機器人」頁面上的「機器人使用戰術」",
+  "toServers": "複製到你的伺服器…",
+  "toServersNote": "在「地圖」頁面：選地圖，然後「複製到伺服器」",
+  "record_other": "目前 {{count}} 回合贏了 {{won}} 回合。",
+  "shared": {
+    "found_other": "這張地圖附帶 {{count}} 個方案：{{names}}。要你加入後機器人才會使用。",
+    "add": "加入我的方案",
+    "addMenu_other": "加入地圖附帶的 {{count}} 個方案",
+    "adding": "加入中…",
+    "added_other": "已加入。機器人從下一回合開始使用。",
+    "full_other": "有 {{count}} 個方案沒有加入：一張地圖最多 {{max}} 個。"
+  },
+  "planSettings": "方案設定",
+  "planName": "方案名稱",
+  "sayIt": "在遊戲中說出名稱，你的隊伍就會執行。",
+  "useIt": "使用時機",
+  "when": {
+    "any": "任何回合",
+    "pistol": "手槍局",
+    "broke": "沒錢時"
+  },
+  "howOften": "頻率",
+  "often": {
+    "rarely": "很少",
+    "normal": "普通",
+    "often": "經常",
+    "never": "只在有人喊時"
+  },
+  "more": "更多",
+  "moreSet": "這裡有設定項目",
+  "duplicate": "再製一份",
+  "removePlan": "移除方案",
+  "remove": "移除",
+  "buy": "購買",
+  "buys": {
+    "any": "照常",
+    "save": "ECO",
+    "force": "強起"
+  },
+  "extras": "多出的機器人",
+  "extrasInfo": "隊伍人數比方案多時，多出的機器人要去哪裡。",
+  "extrasBy": {
+    "auto": "自己決定",
+    "big": "去人最多的組",
+    "even": "平均分散",
+    "free": "自由發揮"
+  },
+  "min": "最少人數",
+  "minInfo": "隊伍人數少於這個數字時不會使用這個方案。",
+  "limit": "每半場次數",
+  "limitInfo": "換邊前最多使用幾次。",
+  "noLimit": "不限",
+  "deadline": "多久後放棄",
+  "deadlineInfo": "如果到這個時間隊伍還沒開始進攻，就改跑下一個方案，或自由發揮。",
+  "none": "永不",
+  "secs": "秒",
+  "otherwise": "接著跑",
+  "otherwiseNone": "自由發揮",
+  "finish": "收尾方式",
+  "finishInfo": "方案只是回合的開頭。跑完之後，機器人會依看到的狀況從這些裡挑一個。",
+  "modes": "遊戲模式",
+  "modesInfo": "都沒選：任何一般模式。在玩法特殊的模式裡，T 和 CT 就是它的陣營：躲貓貓的躲藏者（T）和鬼（CT）、越獄的囚犯（T）和獄警（CT）、Base Builder 的建造者（CT，最後一個停留點就是他們蓋東西的地方）、堅守到底的防守者（CT）、Zombie Plague 的人類（CT）。大逃殺：哪一方都行；每一組就是一支小隊的跳傘點，接著是它的搜刮路線。",
+  "addGroup": "新增小組",
+  "groupsFull": "最多 {{count}} 組",
+  "groupName": "小組名稱",
+  "howMany": "{{group}} 的人數",
+  "fewer": "{{group}} 減一人",
+  "moreIn": "{{group}} 加一人",
+  "removeGroup": "移除小組",
+  "addStop": "新增停留點",
+  "stopsFull": "最多 {{count}} 個",
+  "clickMap": "點一下地圖…",
+  "removeStop": "移除停留點 {{n}}",
+  "doAt": "在 {{place}}",
+  "throwAt": "在 {{place}} 投擲",
+  "acts": {
+    "go": "繼續前進",
+    "wait": "等所有人",
+    "hold": "在這裡架",
+    "end": "進攻"
+  },
+  "noThrow": "不投擲",
+  "nades": {
+    "flash": "閃光彈",
+    "smoke": "煙霧彈",
+    "he": "手榴彈"
+  },
+  "goneThrow": "已移除的投擲",
+  "savedThrows": "已存投擲",
+  "who": "最適合",
+  "whoInfo": "最擅長的機器人會接下這個工作。",
+  "kinds": {
+    "any": "任何人",
+    "awp": "狙擊手",
+    "entry": "突破手",
+    "support": "輔助",
+    "lurk": "自由人",
+    "bomb": "揹包手",
+    "caller": "指揮",
+    "anchor": "主防",
+    "rotator": "轉點手"
+  },
+  "job": "任務",
+  "jobs": {
+    "any": "無",
+    "entry": "第一個進點",
+    "trade": "補槍",
+    "flank": "繞後",
+    "bait": "吸引火力",
+    "alive": "保命"
+  },
+  "gun": "槍",
+  "gunInfo": "買得起的話會想買什麼。",
+  "guns": {
+    "any": "自己決定",
+    "awp": "AWP",
+    "rifle": "步槍",
+    "smg": "衝鋒槍",
+    "cheap": "便宜的槍",
+    "save": "存錢"
+  },
+  "bot": "機器人名稱",
+  "botInfo": "指定名稱的機器人在隊上時，會接下這個工作。",
+  "anyone": "任何人",
+  "pri": "人不夠時",
+  "priInfo": "隊伍人數比方案少時，先補滿哪些小組。",
+  "pris": {
+    "1": "最先補",
+    "5": "普通",
+    "9": "最後補"
+  },
+  "need": "絕不留空",
+  "needInfo": "它的機器人陣亡時，會由另一個接手",
+  "quiet": "靜步走",
+  "knife": "拿刀跑",
+  "knifeInfo": "直到遇到人為止",
+  "stay": "絕不轉點",
+  "stayInfo": "炸彈下在別的地方時，它們也會留在原地",
+  "post": "下包之後",
+  "postInfoT": "炸彈下好後要架的位置。",
+  "postInfoCt": "炸彈下好後的集合地點，之後再一起回防。",
+  "addSpot": "新增位置",
+  "removeSpot": "移除位置 {{n}}",
+  "postSpotOf": "下包後，{{group}} 的位置 {{n}}",
+  "stopOf": "{{group}} 的停留點 {{n}}",
+  "startOf": "{{group}} 的起點",
+  "onContact": "敵人出現時投擲",
+  "waitFor": "等待",
+  "waits": {
+    "all": "等所有人",
+    "group": "等某一組",
+    "for": "等一段時間",
+    "until": "等到某個時間"
+  },
+  "theGroup": "小組",
+  "howLong": "多久",
+  "leaveBy": "最晚離開",
+  "leaveByInfo": "回合進行到這個時間就移動，就算本來還會架更久也一樣。",
+  "intoRound": "回合時間",
+  "goEarly": "提早行動的時機",
+  "ends": {
+    "contact": "看到敵人",
+    "kill": "有擊殺",
+    "smoke": "煙霧彈落地"
+  },
+  "facing": "看向",
+  "faces": {
+    "auto": "敵人來的方向",
+    "0": "右（東）",
+    "45": "右上",
+    "90": "上（北）",
+    "135": "左上",
+    "180": "左（西）",
+    "225": "左下",
+    "270": "下（南）",
+    "315": "右下"
+  },
+  "floor": "樓層",
+  "floors": {
+    "low": "底層",
+    "mid": "中層",
+    "top": "頂層"
+  },
+  "problem": {
+    "noName": "方案需要名稱，至少要有文字或數字。",
+    "sameName": "這個隊伍已經有另一個同名的方案。",
+    "noWay": "機器人無法從上一個停留點走到這裡。它們會改去能到達的最近位置，或直接跳過。"
+  },
+  "playPlan": "播放方案",
+  "playAgain": "再播一次",
+  "keepPlaying": "繼續播放",
+  "pause": "暫停",
+  "timeline": "回合時間",
+  "log": {
+    "running": "執行 {{plan}}。",
+    "ready": "全員就位，進攻。",
+    "flash": "{{group}}：丟閃",
+    "smoke": "{{group}}：丟煙",
+    "he": "{{group}}：丟雷",
+    "hold": "{{group}}：在這裡架"
+  },
+  "templates": {
+    "blank": {
+      "name": "空白方案",
+      "text": "一個小組、一個停留點"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "全員一起衝，跟在閃光後面"
+    },
+    "execute": {
+      "name": "戰術執行",
+      "text": "丟煙、丟閃，再進點，後面有人補槍"
+    },
+    "split": {
+      "name": "分攻",
+      "text": "兩組人從兩個方向打同一個包點"
+    },
+    "default": {
+      "name": "常規",
+      "text": "先散開控圖，再決定怎麼收尾"
+    },
+    "fake": {
+      "name": "假打",
+      "text": "在一個包點製造聲音，真正打另一個"
+    },
+    "contact": {
+      "name": "摸點",
+      "text": "靜步摸過去，被發現就上"
+    },
+    "pick": {
+      "name": "先抓人再上",
+      "text": "AWP 先拿一殺，然後全員上"
+    },
+    "eco": {
+      "name": "ECO rush",
+      "text": "沒錢時的便宜 rush"
+    },
+    "antieco": {
+      "name": "反 ECO",
+      "text": "兩兩一組互相補槍，對付沒錢的隊伍"
+    },
+    "postplant": {
+      "name": "下包守點",
+      "text": "拿下包點，再從遠處守住"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "每個包點兩人，中路一人"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "一個包點三人，另一個兩人"
+    },
+    "stack": {
+      "name": "堆點",
+      "text": "幾乎所有人都守同一個包點"
+    },
+    "push": {
+      "name": "前壓再撤",
+      "text": "提早前壓接敵，再退回守包點"
+    },
+    "retake": {
+      "name": "守住再回防",
+      "text": "先守，再集合一起回防"
+    },
+    "ecostack": {
+      "name": "ECO 堆點",
+      "text": "沒錢時全部守同一個包點"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T 戰術本",
+      "ct": "CT 戰術本"
+    },
+    "intro": "哪個回合跑哪個方案。某一欄留空，就由機器人自己選。",
+    "none": "先做一些方案，再到這裡指定它們用在哪些回合。",
+    "slot": {
+      "pistol": "手槍局",
+      "won": "贏下手槍局後",
+      "lost": "輸掉手槍局後",
+      "gun": "長槍局",
+      "slump": "連輸幾局後",
+      "last": "半場最後一局"
+    },
+    "info": {
+      "pistol": "每個半場的第一回合。",
+      "won": "贏下手槍局後的那一回合。",
+      "lost": "輸掉手槍局後的那一回合。",
+      "gun": "其他有錢買槍的回合。",
+      "slump": "隊伍一直輸的時候。",
+      "last": "換邊前的最後一回合。"
+    },
+    "auto": "由機器人自己選。",
+    "normal": "一般回合，不跑方案",
+    "gone": "{{plan}}（已移除）",
+    "add": "選擇方案",
+    "another": "再加一個",
+    "how": "長槍局怎麼跑",
+    "order": "依序",
+    "mix": "混著跑",
+    "planN": "方案 {{n}}",
+    "up": "把方案 {{n}} 上移",
+    "down": "把方案 {{n}} 下移",
+    "remove": "拿掉方案 {{n}}",
+    "full": "最多 {{count}} 行"
+  },
+  "throws": {
+    "none": "這張地圖還沒有已存的投擲。",
+    "fromTo": "{{from}} 到 {{to}}",
+    "how": {
+      "duck": "蹲投",
+      "jump": "跳投",
+      "run": "跑投"
+    },
+    "used_other": "用在 {{count}} 個方案中",
+    "removeOne": "移除 {{name}}",
+    "rename": "重新命名",
+    "renameOne": "重新命名 {{name}}",
+    "newName": "新名稱",
+    "badName": "取個名字，至少要有文字或數字。",
+    "sameName": "已經有另一個同名的已存投擲。",
+    "removeAsk_other": "有 {{count}} 個方案用到「{{name}}」。也要從那些方案中移除嗎？",
+    "howTo": "如何儲存投擲",
+    "step1": "玩 {{map}}，把手榴彈丟到你想要的位置。",
+    "step2": "丟完馬上輸入 /savethrow 和一個名稱，例如 /savethrow 中路煙。",
+    "step3": "它會出現在這裡，以及每個方案的投擲清單中。"
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "突破",
+    "Support": "輔助",
+    "Bomb": "揹包",
+    "First way": "第一路",
+    "Second way": "第二路",
+    "Mid": "中路",
+    "Lurker": "自由人",
+    "Fake": "假打",
+    "Hit": "主攻",
+    "Everyone": "所有人",
+    "AWP": "AWP",
+    "Others": "其他人",
+    "First": "前排",
+    "Behind": "後排",
+    "First site": "第一個點",
+    "Other site": "另一個點",
+    "Stack": "堆點",
+    "Anchor": "主防",
+    "Push": "前壓"
+  }
+}

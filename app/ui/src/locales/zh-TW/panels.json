@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "搜尋，例如「spawn」或「door」",
   "follow": "跟隨",
   "following": "跟隨中",
+  "you": "你（{{name}}）",
   "go": "前往 {{classname}}",
   "gravityZones": "重力區",
   "greenAreasShelteredRed": "綠色區域有掩護，紅色區域很空曠。選一個區域，可以看它在 16 個方向上空曠多遠（黃色蹲著，藍色站著）。",
+  "greenAreasShelteredRed_cvd": "有掩護的區域：{{Good}}；空曠的區域：{{bad}}。選一個區域，可以看它在 16 個方向上空曠多遠（黃色蹲著，藍色站著）。",
   "group": "分組",
   "heatMap": "熱度圖",
   "height": "高度",
@@ -53,7 +55,7 @@
   "now": "剛剛",
   "keepCameraPlayerOrbit": "讓鏡頭停在這個玩家身上（環繞視角）",
   "killed": "{{killer}} 擊殺了 {{victim}}",
-  "knowledgeBuiltDifferentNav": "知識是根據不同的導航建立的。請再和機器人玩一次這張地圖來重建。",
+  "knowledgeBuiltDifferentNav": "知識是根據不同的導航檔建立的。只要地圖和機器人一起執行，就會重新計算一次。",
   "layers": "圖層",
   "leads": "指向",
   "locksAll": "需全部觸發",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "正在讀取機器人學到的東西…",
   "recentNotes": "最近的記錄",
   "redMarksKillsPink": "紅色標記是擊殺，粉紅色是摔落。按空白鍵播放和暫停。",
+  "redMarksKillsPink_cvd": "擊殺的叉叉：{{Kill}}；摔落的叉叉：{{fall}}，並畫一條線連到玩家原本站的位置。按空白鍵播放和暫停。",
   "replay": "重播",
   "rotatingButtons": "旋轉按鈕",
   "rotatingDoors": "旋轉門",
@@ -112,6 +115,7 @@
   "slipperyAreas": "滑溜區域",
   "solidWallsEntities": "實心牆（實體）",
   "spawnPointsTOrange": "出生點（T 橘色，CT 藍色）、燈光、物品、聲音和其他標記。",
+  "spawnPointsTOrange_cvd": "出生點（T：{{t}}，CT：{{ct}}）、燈光、物品、聲音和其他標記。",
   "spawnsItems": "出生點與物品",
   "speed": "速度",
   "spinningParts": "旋轉部件",
@@ -179,6 +183,7 @@
   "corners": "轉角",
   "pickAreaAnglesBots": "選一個區域，看機器人從那裡盯守的角度；越亮越重要。",
   "mapWalkableAreasBots": "機器人移動用的可行走區域地圖。沒有其他區域通往的區域（孤島）顯示為紅色；單向連接顯示為橘色。",
+  "mapWalkableAreasBots_cvd": "機器人移動用的可行走區域地圖。沒有其他區域通往的區域（孤島）顯示為：{{bad}}；單向連接顯示為：{{trap}}。",
   "yellowLineHeadingYellow": "黃線是它要去的方向；黃色柱子是它聽到的聲音。",
   "world": "世界",
   "cutOffRest_other": "，{{count}} 個區域和其他地方不相連",
@@ -206,5 +211,7 @@
     "east": "東",
     "south": "南",
     "west": "西"
-  }
+  },
+  "playAll": "全部播放",
+  "knowledgeHow": "只要地圖和機器人一起執行（在你的遊戲、伺服器上或地圖模擬器裡），機器人就會從導航檔算出地圖知識（視線、掩護、角度）。這要花幾分鐘，會邊算邊儲存。"
 }

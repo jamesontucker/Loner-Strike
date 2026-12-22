@@ -33,15 +33,47 @@
     "autoNote": "安裝任何東西之前都會先問你。",
     "autoLabel": "Loner-Strike 啟動時檢查更新"
   },
+  "overlay": {
+    "title": "覆蓋介面",
+    "note": "疊在遊戲上的 Loner-Strike：不用離開遊戲就能看 Career、機器人、指令和地圖。",
+    "onComputer": "覆蓋介面的設定在執行 Loner-Strike 的電腦上。",
+    "phoneNote": "在手機上開啟覆蓋介面：在「在手機上使用」開啟手機存取，然後掃描它的 QR 碼。手機存取目前{{state}}。",
+    "on": "已開啟",
+    "off": "已關閉",
+    "phoneLink": "在手機上使用 →",
+    "looks": "看起來的樣子",
+    "looksNote": "覆蓋介面在遊戲中的預覽，以及各平台（Windows、Mac、Linux）能用哪些功能。",
+    "looksLink": "看起來的樣子 →",
+    "moved": "「看起來的樣子」會把這些疊在遊戲畫面上顯示；Career 的「聯賽之夜」頁面也有同樣的預覽。",
+    "key": "覆蓋介面按鍵",
+    "keyPick": "覆蓋介面按鍵",
+    "keyNote": "在從 Loner-Strike 啟動或加入的遊戲中按 {{key}}：覆蓋介面會打開，滑鼠也能自由移動。再按一次、按 Esc 或「回到遊戲」，或點一下遊戲畫面，就能繼續玩。Loner-Strike 會幫你把按鍵綁在遊戲的 userconfig.cfg 裡；你其他的綁定都不會變。",
+    "keyOff": "關：覆蓋介面沒有綁定按鍵。在遊戲中輸入 /overlay，或自己把按鍵綁到 ls_overlay。",
+    "keyMenu": "遊戲內選單已開啟，所以這個按鍵會開啟選單。",
+    "keyTaken": "{{key}} 在你的遊戲中已經用來執行「{{cmd}}」，所以不會用於覆蓋介面。請選別的按鍵。"
+  },
+  "jump": {
+    "label": "設定區塊",
+    "new": "新",
+    "withNew": "{{part}}（新）",
+    "updateWaiting": "有更新可安裝",
+    "groups": {
+      "general": "一般",
+      "game": "遊戲",
+      "online": "線上",
+      "data": "資料與說明"
+    }
+  },
   "phone": {
     "title": "在手機上使用",
     "note": "在同一個 Wi-Fi 下用手機控制遊戲。",
     "access": "手機存取",
     "accessNote": "只有掃描過 QR 碼的手機才能連線。不需要時請關閉。",
+    "ownNetwork": "只能用在你自己的網路，例如家裡的 Wi-Fi。手機連線沒有加密，所以不要在網咖揪團、咖啡廳、學校或任何共用的 Wi-Fi 上開啟：那裡的其他人可能會截到手機的登入碼。",
     "qrAlt": "在手機上開啟 Loner-Strike 的 QR 碼",
     "scan": "用手機相機掃描。",
     "orOpen": "或在手機上開啟這個網址，並加入主畫面：",
-    "firstVisit": "第一次連線需要驗證碼（已包含在 QR 碼裡），之後手機就會保持登入。",
+    "firstVisit": "第一次連線需要驗證碼（已包含在 QR 碼裡）。之後只要你有在用，手機就會保持登入；30 天沒用就會自動登出。",
     "windowsPrivate": "如果手機打不開，可能是 Windows 把這個 Wi-Fi 當成公用網路：到「設定 > 網路和網際網路」，開啟你的 Wi-Fi，選「私人網路」。",
     "macFirewall": "如果 Mac 問你是否允許 Loner-Strike 接受傳入連線，請選「允許」。之後要修改：「系統設定 > 網路 > 防火牆」。",
     "loadFailed": "無法載入手機存取設定。",
@@ -57,6 +89,28 @@
     "changeFailed": "無法變更手機存取設定。",
     "turningOn": "正在開啟手機存取…",
     "turningOff": "正在關閉手機存取…"
+  },
+  "access": {
+    "title": "協助工具",
+    "colorVision": "色覺",
+    "colorVisionNote": "讓你的眼睛分得清的顏色，而且凡是只靠顏色傳達的資訊都會加上形狀和文字：贏和輸的回合、好和壞、狀態點、隊伍顏色和圖表。適用於這台電腦和你的手機。",
+    "cvOff": "一般顏色",
+    "cvOffNote": "Loner-Strike 原本的橄欖綠和金色。",
+    "cvDeut": "紅綠色弱（綠色盲）",
+    "cvDeutNote": "綠色和紅色看起來很像。最常見的一種。藍色代表好，橘色代表壞。",
+    "cvProt": "紅綠色弱（紅色盲）",
+    "cvProtNote": "紅色看起來偏暗，接近綠色。藍色代表好，橘色代表壞。",
+    "cvTrit": "藍黃色弱（藍色盲）",
+    "cvTritNote": "藍色和綠色看起來很像，黃色和粉紅色也是。青綠色代表好，紅色代表壞。",
+    "preview": "預覽：",
+    "wonLost": "贏、輸",
+    "running": "執行中",
+    "trouble": "需要看一下",
+    "good": "好",
+    "bad": "壞",
+    "terrorists": "恐怖分子",
+    "cts": "反恐小組",
+    "saving": "正在儲存色覺設定…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "選擇中…",
     "choosingFolder": "正在選擇資料夾…",
     "pickInfo": "用於 Loner-Strike 自己找不到的遊戲，例如裝在其他磁碟上的。你加入的資料夾會列在上方；「移除」只會把它從清單移除，不會刪除任何東西。",
-    "added": "已加入。執行完整安裝來安裝裡面的遊戲。"
+    "added": "已加入。執行完整安裝來安裝裡面的遊戲。",
+    "folders": "Loner-Strike 會搜尋的 Half-Life 資料夾：",
+    "mapsTitle": "地圖",
+    "autoRadar": "幫沒有雷達圖的地圖製作雷達圖",
+    "autoRadarNote": "沒有俯視圖（觀戰者看到的地圖鳥瞰）的地圖，會在背景從地圖畫出一張，加入你伺服器的玩家會連同地圖一起下載。已經有的絕不會被取代。",
+    "autoRadarMaking": "正在為 {{map}} 製作雷達圖…",
+    "elsewhere": {
+      "title": "在找遊戲裡的設定嗎？",
+      "playercfg": "準星、滑鼠、按鍵、聲音和影像：在「資源庫」的<link>準星與設定檔</link>。",
+      "play": "你開的遊戲的機器人、回合規則和特效：在「開始遊戲」的<bots>機器人</bots>、<rules>規則</rules>和<fun>特效</fun>。",
+      "server": "專用伺服器的設定：在「架設」底下它自己的頁面。",
+      "jump": "也可以在「跳至」（{{key}}）輸入設定的名稱：連單一設定也找得到。"
+    }
   },
   "serversDir": {
     "title": "伺服器資料夾",
@@ -192,6 +258,7 @@
     "removeFailed": "無法從 {{game}} 移除 Loner-Strike。沒有刪除其他東西。",
     "deleting": "正在刪除伺服器和 App 的資料…",
     "done": "已全部移除，Loner-Strike 即將結束。",
+    "doneKept": "Loner-Strike 的所有東西都已移除。",
     "removing": "正在移除全部…",
     "quitting": "結束中…",
     "left": "其他東西都已移除，但下面這些無法刪除，請手動刪除：",
@@ -208,5 +275,122 @@
     "away": "其他主機上的伺服器不受影響，會繼續執行：{{servers}}。如果也要關掉其中一台，請先在「伺服器」刪除它。",
     "sure": "我了解這個操作無法復原",
     "cancel": "取消"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "在這台電腦的桌面上通知 Career 的重要時刻：聯賽之夜、訊息、邀約。點一下就會開啟對應的頁面。",
+    "saving": "儲存中…",
+    "loading": "正在載入通知…",
+    "master": "Career 通知",
+    "masterNote": "所有通知的總開關。關閉時 Career 絕不會跳出通知。",
+    "what": "通知項目",
+    "whatNote": "預設值依照你 Career 的生動世界（{{preset}}）。每一項都能自己切換。",
+    "presets": {
+      "focused": "精簡",
+      "standard": "熱鬧",
+      "full": "完整"
+    },
+    "reset": "恢復預設",
+    "changed": "已修改",
+    "kinds": {
+      "night": {
+        "name": "聯賽之夜",
+        "note": "即時：聯賽之夜開始前 30 分鐘，以及開始時。"
+      },
+      "sim": {
+        "name": "模擬比賽已打完",
+        "note": "你跳過的晚上由機器人打完時，附上比分。"
+      },
+      "message": {
+        "name": "休息室訊息",
+        "note": "隊友或戰隊頻道在等你回覆。"
+      },
+      "scrim": {
+        "name": "約戰邀請",
+        "note": "有戰隊想約這週的約戰。"
+      },
+      "transfer": {
+        "name": "挖角和轉會邀約",
+        "note": "別的戰隊想要你的一名選手。"
+      },
+      "results": {
+        "name": "聯賽戰果",
+        "note": "你不在時聯賽裡打完的其他比賽。"
+      },
+      "taunt": {
+        "name": "宿敵嘴砲",
+        "note": "宿敵在 #find-a-scrim 嗆聲。"
+      },
+      "cup": {
+        "name": "盃賽邀請",
+        "note": "一場可以參加或放棄的週末盃。"
+      },
+      "worlds": {
+        "name": "晉級 {{worldLan}}",
+        "note": "你的戰隊要飛往 {{worldLan}} 了。"
+      },
+      "milestone": {
+        "name": "獎盃和獎項",
+        "note": "獎盃、頭銜、刻名武器或殘局貼花。"
+      }
+    },
+    "idle": "自己的節奏：下一晚在等你時提醒一下",
+    "idleNote": "三天沒玩時，溫和地提醒一次「你的下一晚準備好了」。每一晚最多一次。",
+    "how": "通知方式",
+    "background": "只在 Loner-Strike 位於背景時",
+    "backgroundNote": "你在 App 裡正在看的東西絕不會跳出通知。",
+    "batch": "合併通知",
+    "batchNote": "同時來的好幾則會合成一則：「#ascension 有 3 則新訊息」。",
+    "quiet": "勿擾時段",
+    "quietNote": "這段時間內不會跳出任何通知。期間收到的會在之後一起送達。",
+    "from": "從",
+    "to": "到",
+    "inGame": "你在遊戲中時絕不通知：等你離開遊戲再說。",
+    "keep": {
+      "tray": {
+        "title": "即時 Career 進行中時，讓 Loner-Strike 在系統匣中繼續執行",
+        "note": "除非你開啟，否則是關閉的。開啟後關閉視窗只會隱藏它而不是結束，所以即時提醒照樣會來。它絕不會隨電腦開機啟動，你結束後也絕不會繼續執行：系統匣圖示會顯示你的下一晚，並有「結束」選項。"
+      },
+      "menuBar": {
+        "title": "即時 Career 進行中時，讓 Loner-Strike 在選單列中繼續執行",
+        "note": "除非你開啟，否則是關閉的。開啟後關閉視窗只會隱藏它而不是結束，所以即時提醒照樣會來。它絕不會隨 Mac 開機啟動，你結束後也絕不會繼續執行：選單列圖示會顯示你的下一晚，並有「結束」選項。"
+      },
+      "unavailable": "這台電腦無法顯示系統匣圖示（需要 AppIndicator 函式庫 libayatana-appindicator3），所以關閉視窗仍會結束程式。"
+    },
+    "permission": {
+      "askTitle": "macOS 會先詢問",
+      "ask": "macOS 會詢問一次是否允許 Loner-Strike 顯示通知。",
+      "allow": "允許通知",
+      "asking": "正在詢問 macOS…",
+      "deniedTitle": "macOS 封鎖了 Loner-Strike 的通知",
+      "denied": "到「系統設定 › 通知 › Loner-Strike」開啟。",
+      "openSettings": "開啟系統設定",
+      "opening": "開啟中…"
+    },
+    "test": {
+      "title": "試試看",
+      "send": "傳送測試通知",
+      "sending": "傳送中…",
+      "sent": "已傳送。看看螢幕的角落。"
+    },
+    "click": {
+      "windows": "點一下通知就會開啟對應的頁面，不管是在螢幕上，還是之後在通知中心裡。",
+      "mac": "在橫幅或通知中心點一下通知，就會開啟對應的頁面。",
+      "linux": "點一下通知就會開啟對應的頁面；Loner-Strike 執行時，從通知清單點也可以（通知能接受點擊的桌面環境：GNOME、KDE 和大多數其他桌面）。"
+    },
+    "summary": "通知：已開啟 {{on}}/{{all}} 種。",
+    "summaryOff": "通知已關閉。",
+    "open": "通知設定"
+  },
+  "reminders": {
+    "title": "提醒",
+    "upNext": "接下來",
+    "next": "{{kind}} vs {{vs}}，地圖 {{map}}",
+    "nextAt": "{{when}}：{{kind}} vs {{vs}}，地圖 {{map}}",
+    "kinds": {
+      "match": "聯賽之夜",
+      "scrim": "約戰",
+      "cup": "盃賽"
+    }
   }
 }
