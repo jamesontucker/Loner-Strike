@@ -604,6 +604,9 @@ for r65b when it confirms.
 ## ZE SETTLE CANCELLED / CLOSED (owner via coordinator): fine with ~50% ZE escapes ("we made the zombies better"). No 60-round A/B, no ls32. PC time after the
 final gates goes to the Linux Esc work and the adopt-flow proof. (Sniper agent told by the coordinator; its srv3/srv4 copies under S:\ls-agents\snipe14 can join
 the post-pin cleanup if the coordinator agrees.)
+## appfix3 107f8f62c MERGED (r65b): studio-help waits for the "variable made" message via an observer and, on failure, reports graph variables, nodes, tab, selection,
+undo depth, unsaved, My mode items, messages, menus and page errors; StudioPage's window.__studioPeek is behind import.meta.env.DEV (checked). Chromium + WebKit pass,
+forced-failure dry run shows the report.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
