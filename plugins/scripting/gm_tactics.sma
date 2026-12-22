@@ -34,6 +34,9 @@
 // gm_people (optional): your bot friends (docs/notes/BotFriends.md) and who "you" are
 native people_is_friend(id)
 native people_you()
+// gm_botvoice (optional): the caller's line also said on the mic when it can be (call 1: whenever there's a clip or a
+// live line, 2.0's prebaked calls); it's typed either way
+native botvoice_say(id, const text[], team, const lang[] = "", call = 0)
 
 new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
 // A Career night with a bot caller (the brain's bot_ls_caller): a person's call is a suggestion he
@@ -68,7 +71,7 @@ public plugin_natives()
 
 public native_filter(const name[], index, trap)
 {
-	return (!trap && equal(name, "people_", 7)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+	return (!trap && (equal(name, "people_", 7) || equal(name, "botvoice_", 9))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 public plugin_cfg()
@@ -498,6 +501,9 @@ caller_says(caller, id, team, const text[])
 // if it wasn't
 caller_type(caller, const line[])
 {
+	// (typed always, for everyone and the nights' checks; also said on the mic when gm_botvoice can)
+	if (LibraryExists("gm_botvoice", LibType_Library))
+		botvoice_say(caller, line, 1, "en", 1)
 	ls_bot_say(caller, true, line)
 }
 
@@ -571,7 +577,11 @@ public task_now()
 		new line[48]
 		copy(line, charsmax(line), now)
 		strtolower(line)
-		ls_bot_say(bots[random(nb)], true, line)
+		// (typed as ever, put off till it can be; also said on the mic when it can be: the pack has the common plans' names)
+		new who = bots[random(nb)]
+		if (LibraryExists("gm_botvoice", LibType_Library))
+			botvoice_say(who, line, 1, "en", 1)
+		ls_bot_say(who, true, line)
 	}
 }
 

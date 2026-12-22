@@ -66,7 +66,7 @@ Bots type and understand every language above. Three things per language, all in
   100 characters and 180 bytes a line (the game's chat takes about 104 bytes of a bot's line, so a
   longer one is typed in two parts, split at a space). Check with `python3 scripts/botchat-lint.py --lang <lang>`.
 - **How bots of that language type:** `botchat/<lang>/style.ini`: `[_laugh]` (their "lol"),
-  `[_word]` ("bro"), `[_short]` text-speak (`спасибо=спс`), `[_city]` and `[_job_kid|teen|young|mid|old]`
+  `[_word]` ("bro"), `[_short]` text-speak (`спасибо=спс`), `[_city]` and `[_job_kid|teen|young|mid|old|elder]` (elder: the rare grandpa or grandma gamer, 72-88)
   (the made-up life a bot answers "where u from" with), `[_hobby]` (`wc3=варик`: Loner-Strike's 16 hobbies;
   a host's own hobbies are named in their `botchat-user.ini`, which Bot people › Hobbies writes, and theirs
   win) and `[_fmt]`

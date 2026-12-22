@@ -1121,6 +1121,7 @@ public plugin_natives()
 {
 	register_library("gm_botchat")
 	register_native("botchat_persona", "n_persona")
+	register_native("botchat_age", "n_age")
 	register_native("botchat_say", "n_say")
 	register_native("botchat_say_now", "n_say_now")
 	register_native("botchat_say_about", "n_say_about")
@@ -1180,6 +1181,18 @@ public n_persona(plugin, params)
 {
 	new id = get_param(1)
 	return (id >= 1 && id <= MaxClients && is_user_bot(id)) ? PERSONAS[g_Persona[id]] : 0
+}
+
+// botchat_age(id): the age a bot says it is ({age}, "im 13"; persona()), 0 for one that isn't a bot. gm_botvoice gives
+// it a voice of that age
+public n_age(plugin, params)
+{
+	new id = get_param(1)
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || !is_user_bot(id))
+		return 0
+	new tr[12]
+	model_trait(id, "age", tr, charsmax(tr))
+	return persona_age(tr, model_hash(id))
 }
 
 // botchat_say(id, const section[], other, Float:chance): a line from `section`, maybe
@@ -6910,24 +6923,38 @@ new const PERSONA_CITY[][] = {
 		"sydney,melbourne,brisbane,perth,adelaide",
 		"helsinki,tampere,oulu,turku",
 		"copenhagen,aarhus,odense,aalborg" }
-// From its name and traits, so a regular is always the same person: an age (mostly teens to
-// 30s; gm_people's age trait: kid 13-15, teen 15-19, adult 19-34, old 35-48), a city in its
+// The age a bot says it is, from gm_people's age trait ("" without gm_people) and its name's number: kid 13-15,
+// teen 15-19, adult 19-34, old 35-48, and about one old bot in ten (ELDER_PCT) a grandpa or grandma gamer of 72-88.
+// gm_botvoice gives each one a voice of that age (botchat_age: its kid band is 12-16, its very old voices are for 70+)
+#define ELDER_PCT 10
+persona_age(const tr[], h)
+{
+	new r1 = h % 1000
+	if (equal(tr, "kid"))
+		return 13 + r1 % 3
+	if (equal(tr, "teen"))
+		return 15 + r1 % 5
+	if (equal(tr, "old"))
+		return persona_elder(h) ? 72 + r1 % 17 : 35 + r1 % 14
+	if (equal(tr, "adult"))
+		return r1 < 450 ? 19 + r1 % 6 : r1 < 850 ? 25 + r1 % 6 : 31 + r1 % 4
+	return r1 < 250 ? 16 + r1 % 3 : 19 + r1 % 13
+}
+
+// (from bits of the name's number its age, city and job don't use alone)
+bool:persona_elder(h)
+{
+	return (((h >> 4) ^ (h >> 13)) & 0x7FFFFFFF) % 100 < ELDER_PCT
+}
+
+// From its name and traits, so a regular is always the same person: an age (persona_age), a city in its
 // region (gm_people's region, as its lang shows), a job or school for that age
 persona(bot, &age, city[], clen, job[], jlen)
 {
 	new h = model_hash(bot), tr[12]
 	model_trait(bot, "age", tr, charsmax(tr))
-	new r1 = h % 1000, r2 = (h / 1000) % 1000, r3 = (h / 7) % 997
-	if (equal(tr, "kid"))
-		age = 13 + r1 % 3
-	else if (equal(tr, "teen"))
-		age = 15 + r1 % 5
-	else if (equal(tr, "old"))
-		age = 35 + r1 % 14
-	else if (equal(tr, "adult"))
-		age = r1 < 450 ? 19 + r1 % 6 : r1 < 850 ? 25 + r1 % 6 : 31 + r1 % 4
-	else
-		age = r1 < 250 ? 16 + r1 % 3 : 19 + r1 % 13
+	new r2 = (h / 1000) % 1000, r3 = (h / 7) % 997
+	age = persona_age(tr, h)
 	model_trait(bot, "region", tr, charsmax(tr))
 	new reg, bool:known
 	for (new i = 0; i < sizeof PERSONA_REG; i++)
@@ -6955,8 +6982,11 @@ persona(bot, &age, city[], clen, job[], jlen)
 		"sysadmin", "retail, kill me", "carpenter", "bartender", "night-shift nurse", "security guard", "new dad" }
 	static const OLD[][] = { "accountant", "truck driver", "teacher", "sysadmin", "plumber", "dad of 2", "nurse", "engineer", "dad of 3, kids asleep",
 		"night-shift nurse" }
+	// (a grandpa or grandma gamer, 72-88: [_job_elder] in a style file, else these)
+	static const ELDER[][] = { "retired", "retired teacher", "retired trucker", "retired engineer", "grandpa of 5", "retired, finally",
+		"retired machinist", "grandpa, the grandkids got me into this", "retired electrician", "retired nurse" }
 	// (a style file's "m|" jobs are a man's - "papa von 2", "батя двоих": a woman gets one of the others)
-	if (lang > 0 && lang == g_Lang[bot] && lang_style_sex(lang, age < 15 ? "_job_kid" : age < 19 ? "_job_teen" : age < 24 ? "_job_young" : age < 35 ? "_job_mid" : "_job_old", r3, bot_is_woman(bot), job, jlen))
+	if (lang > 0 && lang == g_Lang[bot] && lang_style_sex(lang, age < 15 ? "_job_kid" : age < 19 ? "_job_teen" : age < 24 ? "_job_young" : age < 35 ? "_job_mid" : age < 60 ? "_job_old" : "_job_elder", r3, bot_is_woman(bot), job, jlen))
 		return
 	if (age < 15)
 		copy(job, jlen, KID[r3 % sizeof KID])
@@ -6968,11 +6998,16 @@ persona(bot, &age, city[], clen, job[], jlen)
 		copy(job, jlen, YOUNG[r3 % sizeof YOUNG])
 	else if (age < 35)
 		copy(job, jlen, MID[r3 % sizeof MID])
-	else
+	else if (age < 60)
 		copy(job, jlen, OLD[r3 % sizeof OLD])
-	// a woman: "new mom", "mom of 2" (the training data's womanize() does the same swap)
+	else
+		copy(job, jlen, ELDER[r3 % sizeof ELDER])
+	// a woman: "new mom", "mom of 2", "grandma of 5" (the training data's womanize() does the same swap)
 	if (bot_is_woman(bot))
+	{
 		replace_word(job, jlen, "dad", "mom")
+		replace_word(job, jlen, "grandpa", "grandma")
+	}
 }
 
 // (fmt 9) A habit that shows when it talks, from its archetype (else from its name), as persona9.py has it
@@ -25118,6 +25153,46 @@ public cmd_parse()
 	return PLUGIN_HANDLED
 }
 
+// The ages bots say against gm_botvoice's voices (its AGE_LO/AGE_HI and VERY_OLD, kept in step by hand): every kid says
+// 13-15 (its kid voices 12-16), every teen 15-19 (15-21), an old bot 35-48 or, about one in ten, 72-88 (its very old
+// voices are for 70 and up), never in between; over 4000 names' numbers
+selftest_ages(&pass, &fail)
+{
+	new bad[4], elders, olds
+	for (new n = 0; n < 4000; n++)
+	{
+		new h = (n * 40961 + 7) & 0xFFFFFF
+		new k = persona_age("kid", h), t = persona_age("teen", h), o = persona_age("old", h), a = persona_age("adult", h)
+		if (k < 12 || k > 16)
+			bad[0]++
+		if (t < 15 || t > 21)
+			bad[1]++
+		if (a < 19 || a > 34)
+			bad[2]++
+		if (o >= 70)
+			elders++
+		if (o > 88 || o < 35 || (o > 48 && o < 72) || (o >= 70) != persona_elder(h))
+			bad[3]++
+		olds++
+	}
+	static const WHO[][] = { "kid 13-15 in the kid voices 12-16", "teen 15-19 in the teen voices 15-21", "adult 19-34", "old 35-48 or a grandpa gamer 72-88" }
+	for (new i; i < 4; i++)
+	{
+		if (bad[i])
+			fail++
+		else
+			pass++
+		server_print("[selftest] %s stated age: %s (%d off)", bad[i] ? "FAIL" : "PASS", WHO[i], bad[i])
+	}
+	new pct = elders * 100 / max(olds, 1)
+	new bool:ok = pct >= 6 && pct <= 14
+	if (ok)
+		pass++
+	else
+		fail++
+	server_print("[selftest] %s stated age: %d%% of old bots are grandpa gamers (want about %d%%)", ok ? "PASS" : "FAIL", pct, ELDER_PCT)
+}
+
 public cmd_selftest()
 {
 	new pass, fail, cat[12]
@@ -26701,6 +26776,7 @@ public cmd_selftest()
 	selftest_route(pass, fail)
 	selftest_offer(pass, fail)
 	selftest_locker(pass, fail)
+	selftest_ages(pass, fail)
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
 }

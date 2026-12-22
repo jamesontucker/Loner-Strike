@@ -1,0 +1,13 @@
+# name|script args|env|done regex (see vrchain.ps1)
+design_ages|design.py|CAST=cast_ages.json;STATE=design_ages.json;VR_FRAC=0.48;VR_CHUNK=3|DESIGN DONE
+ages_voices|ages_voices.py||AGES VOICES DONE
+callset|callset.py||CALLSET DONE
+natlines2|natlines2.py||natlines2.ini jobs_nat.json
+agelines|agelines.py||English lines x
+say_nat|par.py S:/ls-agents/voiceremake/jobs_nat.json S:/ls-agents/voiceremake/res_nat.json||PAR DONE
+say_ages_en|par.py S:/ls-agents/voiceremake/jobs_pack_ages_en.json S:/ls-agents/voiceremake/res_ages_en.json||PAR DONE
+say_calls_en|par.py S:/ls-agents/voiceremake/jobs_calls_en.json S:/ls-agents/voiceremake/res_calls_en.json||PAR DONE
+say_natcore|par.py S:/ls-agents/voiceremake/jobs_natcore.json S:/ls-agents/voiceremake/res_natcore.json||PAR DONE
+agecheck|agecheck.py||AGECHECK DONE
+pack2e|pack2e.py S:/ls-agents/voiceremake/pack/gm_botvoice-2e.zip||PACK DONE
+qc|qc_remake.py||QC DONE

@@ -141,6 +141,15 @@ pub fn age_bands() -> &'static [(u8, u8)] {
     })
 }
 
+/// gm_botvoice's VERY_OLD (its #define): a voice this old only for someone who's that old, and someone that old
+/// gets one of those first (the 2.0 very old voices, 75-90; read from the plugin's source like the age table)
+pub fn very_old() -> u8 {
+    static V: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
+    *V.get_or_init(|| {
+        PLUGIN.lines().find_map(|l| l.trim_start().strip_prefix("#define VERY_OLD")).and_then(|r| r.split_whitespace().next()).and_then(|n| n.parse().ok()).unwrap_or(u8::MAX)
+    })
+}
+
 /// gm_people's ages, as age_bands has them
 pub const AGES: [&str; 4] = ["kid", "teen", "adult", "old"];
 
@@ -161,13 +170,20 @@ pub fn age_band(traits: &str, years: Option<u8>) -> Option<usize> {
 
 /// The voices that fit someone (gm_botvoice pick's rule): of their sex ("m" or "f"), of the native cast of the
 /// language they chat in when the pack has one, else of the main cast (which speaks English), and of their
-/// age (age_bands; none in it: the plugin's next reach, 8 years either side)
-pub fn fitting<'a>(cast: &'a [Voice], natives: &std::collections::HashSet<String>, sex: &str, lang: &str, age: Option<usize>) -> Vec<&'a Voice> {
+/// age (age_bands; none in it: the plugin's next reach, 8 years either side). With an age, a very old voice
+/// (very_old()) fits only someone `years` that old, and someone that old gets one of those when the pack has any
+/// (gm_botvoice age_fits: a 45-year-old isn't offered an 84-year-old's voice)
+pub fn fitting<'a>(cast: &'a [Voice], natives: &std::collections::HashSet<String>, sex: &str, lang: &str, age: Option<usize>, years: Option<u8>) -> Vec<&'a Voice> {
     let spoken = spoken_name(lang).filter(|l| *l != "English");
     let native_of = |v: &Voice| natives.contains(&v.id) && Some(v.language.as_str()) == spoken;
     let has_native = cast.iter().any(|v| native_of(v));
-    let all: Vec<&Voice> = cast.iter().filter(|v| v.sex == sex).filter(|v| if has_native { native_of(v) } else { !natives.contains(&v.id) }).collect();
+    let mut all: Vec<&Voice> = cast.iter().filter(|v| v.sex == sex).filter(|v| if has_native { native_of(v) } else { !natives.contains(&v.id) }).collect();
     let Some(&(lo, hi)) = age.and_then(|a| age_bands().get(a)) else { return all };
+    let vo = very_old(); let old_one = years.is_some_and(|y| y >= vo);
+    let same: Vec<&Voice> = all.iter().copied().filter(|v| (v.age >= vo) == old_one).collect();
+    if !same.is_empty() {
+        all = same;
+    }
     for slack in [0u8, 8] {
         let near: Vec<&Voice> = all.iter().copied().filter(|v| v.age >= lo.saturating_sub(slack) && v.age <= hi.saturating_add(slack)).collect();
         if !near.is_empty() {
@@ -383,11 +399,20 @@ mod tests {
         let cast = vec![v("a", "m", 19, "English"), v("b", "m", 30, "English"), v("c", "f", 30, "English"), v("d", "m", 30, "German")];
         let natives: std::collections::HashSet<String> = ["d".to_string()].into();
         let ids = |l: Vec<&super::Voice>| l.iter().map(|v| v.id.clone()).collect::<Vec<_>>();
-        assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", None)), ["a", "b"]);
-        assert_eq!(ids(super::fitting(&cast, &natives, "m", "de", None)), ["d"], "a German chatter gets the German cast");
-        assert_eq!(ids(super::fitting(&cast, &natives, "m", "pl", None)), ["a", "b"], "no Polish cast: the main one");
-        assert_eq!(ids(super::fitting(&cast, &natives, "f", "en", None)), ["c"]);
-        assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", Some(2))), ["b"], "an adult: not the teen's voice");
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", None, None)), ["a", "b"]);
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "de", None, None)), ["d"], "a German chatter gets the German cast");
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "pl", None, None)), ["a", "b"], "no Polish cast: the main one");
+        assert_eq!(ids(super::fitting(&cast, &natives, "f", "en", None, None)), ["c"]);
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", Some(2), Some(30))), ["b"], "an adult: not the teen's voice");
+        // (the 2.0 age groups: a kid voice for a kid, a very old voice only for someone very old)
+        let mut cast2 = cast.clone();
+        cast2.push(v("k", "m", 13, "English"));
+        cast2.push(v("o", "m", 84, "English"));
+        cast2.push(v("e", "m", 55, "English"));
+        assert_eq!(ids(super::fitting(&cast2, &natives, "m", "en", Some(0), Some(13))), ["k"], "a kid: the kid band (12-16)");
+        assert_eq!(ids(super::fitting(&cast2, &natives, "m", "en", Some(3), Some(45))), ["e"], "45: old band, but not the 84-year-old's voice");
+        assert_eq!(ids(super::fitting(&cast2, &natives, "m", "en", Some(3), Some(84))), ["o"], "a grandpa gamer: the very old voice");
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", Some(3), Some(84))), ["a", "b"], "a pack without very old voices: none in the band, every voice of the cast (as before)");
         assert_eq!(super::chat_lang("Vex", "auto", 0, "en", "de"), "de", "auto: the host's language");
         assert_eq!(super::chat_lang("Vex", "en", 0, "en", "de"), "en");
     }

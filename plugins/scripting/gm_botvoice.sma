@@ -55,6 +55,13 @@
 //   gm_botvoice_say <bot> <line>   a bot says a line from the pack now (tests)
 //   gm_botvoice_reload      re-reads voices.ini, lines.ini, assigned.ini, retired.ini, mic.ini
 //   gm_botvoice_stats [reset]      lines said and typed so far, and why
+//   gm_botvoice_selftest    the age match on made-up packs (before and after the kid and very old voices), PASS or
+//                           FAIL each; the real pack is read again after it
+//
+// Ages: a bot's voice fits the age it says in chat (gm_botchat's botchat_age: "im 13", a grandpa gamer's 84): first a
+// voice of its age band (AGE_LO/AGE_HI) near it (NEAR_AGE), then any of its band, then the nearest age there
+// is (a pack without kid or very old voices). A bot that got a stand-in before the kid or very old voices came gets
+// one of them once they're there (only those two: every other stored voice stays).
 //
 // Mic spammers (gm_micspam 0 off, the default; gm_micspam_bots how many: rare, some, lots; gm_micspam_rate how often
 // they play: now and then, often, constantly; a named bot's own micspam= in Bot people: never, music or sound
@@ -82,6 +89,7 @@
 #include <sockets>
 #include <ls_botlang>
 #include <ls_lang>
+#include <ls_botsay>
 
 native people_get(id, const key[])
 native people_voice(const name[], out[], len)
@@ -89,6 +97,7 @@ native people_micspam(const name[])
 native people_hobby(id, which, out[], len)
 // gm_botchat (optional): a line from a section now; one about a thing
 native botchat_say_now(id, const section[], other, bool:team)
+native botchat_age(id)
 
 #define SVC_VOICEDATA 53
 #define MAX_PACKET 400    // (the engine's message buffer is 512 bytes; overflowing it ends the server)
@@ -99,8 +108,8 @@ native botchat_say_now(id, const section[], other, bool:team)
 #define LEAD 0.12         // sent this early, so a slow frame doesn't make a gap
 #define PER_FRAME 3       // at most this many packets a frame, when catching up
 #define MAX_VOICES 1024
-#define MAX_LINES 320       // (pack 2d: 78 lines and the native casts' own, ~180)
-#define MAX_PHRASES 2048
+#define MAX_LINES 1024      // (pack 2e: 2d's ~255, the callers' calls and core lines, every native cast's core lines: ~600)
+#define MAX_PHRASES 4096
 // a live line's answer, "OK<tab>" and the clip in base64: decoded into the clip's file as it comes, so a line is
 // never cut by a buffer here (a 16000-byte one cut every live line past ~2.9 s mid-word). "ERR<tab>why" is kept
 // up to LIVE_HEAD; a clip past LIVE_CLIP bytes (lsv-encode's 1000 packets of 400 at most) is typed after all.
@@ -116,15 +125,25 @@ enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH }
 new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian", "Japanese", "Korean", "Chinese" }
 // gm_people's regions (people.ini order) -> the language a bot from there speaks with friends
 new const REGIONS[][] = { "us","uk","de","se","pl","ru","br","fr","nl","es","au","fi","dk","lv","tr","ua","cn","ro","bg","rs","hr","cz","sk","hu","lt","it","pt","kz","az","uz","vn","id","mn","gr","ee","by","ph","my","tw","jp","kr" }
-// gm_people's ages: kid teen adult old -> the voices' ages that fit
-new const AGE_LO[] = { 16, 17, 22, 40 }
-new const AGE_HI[] = { 21, 24, 41, 66 }
+// gm_people's ages: kid teen adult old -> the voices' ages that fit (2.0: the kid voices are 12-15 and the very old
+// ones 75-90; a pack from before them has none, and a bot then gets the nearest age there is)
+new const AGE_LO[] = { 12, 15, 22, 40 }
+new const AGE_HI[] = { 16, 21, 45, 90 }
+// a bot's age as it says it in chat when gm_botchat isn't there to ask (botchat_age): its band's middle
+new const AGE_SAY[] = { 14, 17, 28, 44 }
+// a very old voice (75-90) is for a bot that says it's that old (gm_botchat's rare grandpa gamers, 72-88), and
+// a bot that old gets one first; a 45-year-old "old" bot never gets one while a voice of its own age is free
+#define VERY_OLD 70
+// a bot's first pick: a voice of its band within this many years of the age it says (kid teen adult old: a
+// 13-year-old gets a 12-15 voice first, not a 16)
+new const NEAR_AGE[] = { 2, 3, 10, 12 }
 
 new g_Dir[128]
 new g_VName[MAX_VOICES][24], g_VSex[MAX_VOICES], g_VAge[MAX_VOICES], g_VLang[MAX_VOICES], bool:g_VNative[MAX_VOICES], g_VCount
 new g_LName[MAX_LINES][16], g_LCount
 new g_PText[MAX_PHRASES][40], g_PLine[MAX_PHRASES], g_PCount, g_PackPhrases
 new g_Voice[33] = { -1, ... }, g_Habit[33]
+new bool:g_TestPick     // (the selftest: its made-up pack, no bot's voice taken, nothing used yet)
 new Trie:g_Store, Trie:g_Retired, Trie:g_Index, Trie:g_MicStore, Trie:g_Pinned, g_Used[MAX_VOICES]
 
 new g_pOn, g_pTalk, g_pLive, g_pLiveWait, g_pLog, g_pDebug, g_pVoice, g_pAllTalk, g_pDeadChat
@@ -732,6 +751,19 @@ assign(id)
 			new age = clamp(trait(id, "age", 2), 0, 3)
 			if (pinned || (g_VSex[i] == trait(id, "woman", 0) && g_VAge[i] >= AGE_LO[age] - 8 && g_VAge[i] <= AGE_HI[age] + 8))
 			{
+				// (a kid or a very old bot on a stand-in from before the pack had its ages: one of them now, when the
+				// pick finds one; else the stand-in stays)
+				new band = age_band(id), said = stated_age(id, band)
+				if (!pinned && stand_in(g_VAge[i], band, said))
+				{
+					new n = pick(id, name)
+					if (n >= 0 && age_fits(g_VAge[n], band, said) && !stand_in(g_VAge[n], band, said))
+					{
+						g_Voice[id] = n
+						store(name, n)
+						return
+					}
+				}
 				g_Voice[id] = i
 				if (!equal(had, g_VName[i]) || pinned)
 					store(name, i)
@@ -780,13 +812,13 @@ store(const name[], v)
 	}
 }
 
-// a new bot's voice: its sex, its language (where it's from), its age band; a voice nobody has yet when there's
-// one (then the least used), never one a bot on the server has now
+// a new bot's voice: its sex, its language (where it's from), its age (its band and the age it says); a voice nobody
+// has yet when there's one (then the least used), never one a bot on the server has now
 pick(id, const name[])
 {
 	new region[4]
 	new cast = native_cast(name)
-	new sex = trait(id, "woman", 0), age = clamp(trait(id, "age", 2), 0, 3), r = trait(id, "region", 0)
+	new sex = trait(id, "woman", 0), band = age_band(id), r = trait(id, "region", 0)
 	copy(region, charsmax(region), REGIONS[clamp(r, 0, sizeof REGIONS - 1)])
 	new lang = L_EN
 	if (equal(region, "de"))
@@ -801,54 +833,105 @@ pick(id, const name[])
 		lang = L_ES
 	else if (equal(region, "it"))
 		lang = L_IT
-	// a bot that chats in a language with a native cast: from it (its age band, then near it, then any age)
-	if (cast >= 0)
+	return voice_for(id, name, sex, band, stated_age(id, band), lang, cast)
+}
+
+// gm_people's age band (kid teen adult old: 0-3; an adult without gm_people)
+age_band(id)
+{
+	return clamp(trait(id, "age", 2), 0, 3)
+}
+
+// the age the bot says it is in chat (gm_botchat's made-up life), else its band's middle
+stated_age(id, band)
+{
+	if (id >= 1 && LibraryExists("gm_botchat", LibType_Library))
 	{
-		static const NSLACK[] = { 0, 8, 40 }
-		for (new pass; pass < sizeof NSLACK; pass++)
-		{
-			new best = -1, bu, bh
-			for (new v; v < g_VCount; v++)
-			{
-				if (!g_VNative[v] || g_VLang[v] != cast || g_VSex[v] != sex || g_VAge[v] < AGE_LO[age] - NSLACK[pass] || g_VAge[v] > AGE_HI[age] + NSLACK[pass] || taken(v, id))
-					continue
-				new h = hash(name, g_VName[v])
-				if (best < 0 || g_Used[v] < bu || (g_Used[v] == bu && h < bh))
-				{
-					best = v
-					bu = g_Used[v]
-					bh = h
-				}
-			}
-			if (best >= 0)
-				return best
-		}
+		new a = botchat_age(id)
+		if (a > 0)
+			return a
 	}
-	// (the native casts are kept for the bots that chat in their language)
-	static const SLACK[] = { 0, 8, 0, 10, 40 }
-	for (new pass; pass < sizeof SLACK; pass++)
+	return AGE_SAY[clamp(band, 0, 3)]
+}
+
+// a voice this old fits a bot of this band that says it's this old: in the band, a very old voice only for a bot that
+// old (and a bot that old only a very old one)
+bool:age_fits(vage, band, said)
+{
+	return AGE_LO[band] <= vage <= AGE_HI[band] && (vage >= VERY_OLD) == (said >= VERY_OLD)
+}
+
+// a voice that stood in for a kid's (past the kid band, or a 16 not near the age it says: the kid voices are 12-15) or
+// a very old bot's (younger than VERY_OLD)
+bool:stand_in(vage, band, said)
+{
+	return (band == 0 && (vage > AGE_HI[0] || (vage == AGE_HI[0] && years(vage, said) > NEAR_AGE[0]))) || (said >= VERY_OLD && vage < VERY_OLD)
+}
+
+years(a, b)
+{
+	return a > b ? a - b : b - a
+}
+
+// The voice for a bot of this sex, band, stated age, region's language and chat language's native cast (-1: none):
+// a bot that chats in a language with a native cast gets one of it (its age, then its band, then the nearest age);
+// else one of its age band from its region's voices, then from the English ones (an age that fits counts for more than
+// where a voice is from: a fingerprint carries no accent), then the nearest age: its region's within 8 years of its
+// band, then any English one. The native casts are kept for the bots that chat in their language.
+voice_for(id, const name[], sex, band, said, lang, cast)
+{
+	new v
+	if (cast >= 0)
+		for (new pass; pass < 3; pass++)
+			if ((v = voice_in(id, name, sex, band, said, cast, true, pass, -1)) >= 0)
+				return v
+	static const ORDER[][2] = { { 0, 0 }, { 0, 1 }, { 1, 0 }, { 1, 1 }, { 0, 2 }, { 1, 2 } }   // (region 0 / English 1, pass)
+	for (new k; k < sizeof ORDER; k++)
 	{
-		new want = pass < 2 ? lang : L_EN, best = -1, bu, bh
-		for (new v; v < g_VCount; v++)
-		{
-			if (g_VNative[v] || g_VSex[v] != sex || g_VLang[v] != want || g_VAge[v] < AGE_LO[age] - SLACK[pass] || g_VAge[v] > AGE_HI[age] + SLACK[pass] || taken(v, id))
-				continue
-			new h = hash(name, g_VName[v])
-			if (best < 0 || g_Used[v] < bu || (g_Used[v] == bu && h < bh))
-			{
-				best = v
-				bu = g_Used[v]
-				bh = h
-			}
-		}
-		if (best >= 0)
-			return best
+		new en = ORDER[k][0]
+		if (en == 0 && lang == L_EN)
+			continue
+		if ((v = voice_in(id, name, sex, band, said, en ? L_EN : lang, false, ORDER[k][1], en ? -1 : 8)) >= 0)
+			return v
 	}
 	return -1
 }
 
+// One pass over one group of voices (a native cast, or a language's other voices): pass 0 a voice that fits its age
+// (age_fits) near the age it says (NEAR_AGE), 1 any that fits, 2 the nearest age to it (at most `far` years
+// from its band; -1 any). The least used first (pass 2: the nearest, then the least used), then the name's own pick.
+voice_in(id, const name[], sex, band, said, lang, bool:nat, pass, far)
+{
+	new best = -1, bu, bh, bd
+	for (new v; v < g_VCount; v++)
+	{
+		if (g_VNative[v] != nat || g_VLang[v] != lang || g_VSex[v] != sex || taken(v, id))
+			continue
+		new a = g_VAge[v], d = years(a, said)
+		if (pass < 2 && !age_fits(a, band, said))
+			continue
+		if (pass == 0 && d > NEAR_AGE[band])
+			continue
+		if (pass == 2 && far >= 0 && (a < AGE_LO[band] - far || a > AGE_HI[band] + far))
+			continue
+		new u = g_TestPick ? 0 : g_Used[v], h = hash(name, g_VName[v])
+		if (pass < 2)
+			d = 0
+		if (best < 0 || d < bd || (d == bd && (u < bu || (u == bu && h < bh))))
+		{
+			best = v
+			bd = d
+			bu = u
+			bh = h
+		}
+	}
+	return best
+}
+
 bool:taken(v, self)
 {
+	if (g_TestPick)
+		return false
 	for (new i = 1; i <= MaxClients; i++)
 		if (i != self && g_Voice[i] == v && is_user_connected(i))
 			return true
@@ -869,8 +952,11 @@ public cmd_who()
 		{
 			new code[8]
 			chat_code(name, code, charsmax(code))
-			server_print("[botvoice] %s: %s (%s, %d, %s%s), mic %s, chats in %s", name, g_VName[g_Voice[i]], g_VSex[g_Voice[i]] ? "woman" : "man",
-				g_VAge[g_Voice[i]], LANG_NAME[g_VLang[g_Voice[i]]], g_VNative[g_Voice[i]] ? " native" : "", g_Habit[i] < 0 ? "never" : HABIT_NAME[g_Habit[i]], code)
+			static const BAND[][] = { "kid", "teen", "adult", "old" }
+			new band = age_band(i)
+			server_print("[botvoice] %s: %s (%s, %d, %s%s), mic %s, chats in %s, %s who says %d", name, g_VName[g_Voice[i]], g_VSex[g_Voice[i]] ? "woman" : "man",
+				g_VAge[g_Voice[i]], LANG_NAME[g_VLang[g_Voice[i]]], g_VNative[g_Voice[i]] ? " native" : "", g_Habit[i] < 0 ? "never" : HABIT_NAME[g_Habit[i]], code,
+				BAND[band], stated_age(i, band))
 		}
 	}
 	return PLUGIN_HANDLED
@@ -979,7 +1065,10 @@ bool:all_hear(bot, bool:team)
 	return n > 0
 }
 
-// ---- bot chat asks: botvoice_say(id, text[], team, lang[]) -> 1 when the bot says it (don't type it) ----
+// ---- bot chat asks: botvoice_say(id, text[], team, lang[], call) -> 1 when the bot says it (don't type it) ----
+// call 1: a caller's call (gm_tactics' plan, gm_scrim's buy / rotate / spot calls): said whenever it can be, its pack
+// clip or else a live line, never left to the talk-vs-type dice. Its plugin types it too (ls_bot_say: the chat keeps
+// every call), so it's never typed back here
 // lang: the line's language (LS_LANG_DIR: "en", "de", "pt-BR"...; "" from an older bot chat: the language the
 // bot chats in)
 
@@ -1000,7 +1089,7 @@ public n_say(plugin, params)
 	// (a longer line is cut by get_string byte by byte: never end on half a letter)
 	ls_utf8_trim(text)
 	line_lang(id, params >= 4 ? 4 : 0, code, charsmax(code))
-	return say(id, text, get_param(3) != 0, code)
+	return say(id, text, get_param(3) != 0, code, params >= 5 && get_param(5) != 0)
 }
 
 // The line's language from a native's parameter, else the bot's chat language
@@ -1057,10 +1146,16 @@ planned(id, const text[], &ack)
 	return g_PlanSay[id] ? 1 : 0
 }
 
-say(id, const text[], bool:team, const code[])
+// a caller's call its plugin types itself as well (gm_scrim, gm_tactics: the chat keeps every call): when its voice
+// can't be said after all, it isn't typed a second time (typed_back)
+new g_CallTyped[33][LANG_LINE]
+
+say(id, const text[], bool:team, const code[], bool:call = false)
 {
+	if (1 <= id <= MaxClients)
+		copy(g_CallTyped[id], charsmax(g_CallTyped[]), call ? text : "")
 	new line, st, ack, plan = planned(id, text, ack)
-	new c = choose(id, text, team, line, st, plan, ack, code)
+	new c = choose(id, text, team, line, st, plan, ack, code, call)
 	if (c < 0)
 	{
 		if (st >= 0)
@@ -1075,10 +1170,16 @@ say(id, const text[], bool:team, const code[])
 	return 1
 }
 
+// a caller's call is said whenever there's something to say it with: the voice's pack clip, else a live line
+bool:call_said(bool:call, line, bool:live)
+{
+	return call && (line >= 0 || live)
+}
+
 // Talk or type: 1 said (line: its pack line, or -1 to say it live), 0 typed by choice, -1 it can't be
 // said (st: why, -1 when it isn't for the stats). `plan` (a choice made ahead, planned()): 1 or 0 skips
 // the dice, the rest is checked as ever. `code`: the line's language; live lines only in the model's own.
-choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[] = "")
+choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[] = "", bool:call = false)
 {
 	st = -1
 	line = -1
@@ -1120,6 +1221,8 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[]
 		st = spoken ? ST_NOVOICE : ST_NOLANG
 		return -1
 	}
+	if (call_said(call, line, live))
+		return 1
 	if (plan >= 0)
 		return plan
 	new Float:talk = get_pcvar_float(g_pTalk) / 100.0, Float:w = habit_weight(g_Habit[id])
@@ -1504,6 +1607,12 @@ typed_back(id, const text[], bool:team)
 {
 	if (!is_user_connected(id))
 		return
+	// (a call its plugin typed already)
+	if (g_CallTyped[id][0] && equal(g_CallTyped[id], text))
+	{
+		g_CallTyped[id][0] = 0
+		return
+	}
 	new t[LANG_LINE]
 	copy(t, charsmax(t), text)
 	if (callfunc_begin("botvoice_typed", "gm_botchat.amxx") == 1)
@@ -1514,7 +1623,9 @@ typed_back(id, const text[], bool:team)
 		callfunc_end()
 		return
 	}
-	engclient_cmd(id, team ? "say_team" : "say", t)
+	// (without bot chat: through ls_botsay.inc, put off while too soon after the bot's last line, tried again if the
+	// game didn't take it - a caller's call that couldn't be said is still typed)
+	ls_bot_say(id, team, t)
 }
 
 // The host talks to the bots (gm_extras: Play voice's push-to-talk key, or ls-voice hearing him): bots
@@ -3050,9 +3161,90 @@ st_live_pause()
 	g_LiveSlowUntil = slow
 }
 
+// ---- selftest ----------------------------------------------------------------------------------------------------
+// gm_botvoice_selftest: the age match on two made-up packs, today's (youngest 16, oldest 66) and the 2.0 remake's (kid
+// voices 12-15, very old ones 75-90), PASS or FAIL each. The real pack is read again after it (load_pack).
+st_voice(const name[], sex, age, lang, bool:nat)
+{
+	if (g_VCount >= MAX_VOICES)
+		return
+	copy(g_VName[g_VCount], charsmax(g_VName[]), name)
+	g_VSex[g_VCount] = sex
+	g_VAge[g_VCount] = age
+	g_VLang[g_VCount] = lang
+	g_VNative[g_VCount++] = nat
+}
+
+st_pack(bool:after)
+{
+	g_VCount = 0
+	static const EN_M[] = { 16, 17, 19, 23, 30, 41, 55, 66 }
+	static const EN_F[] = { 18, 24, 50 }
+	static const DE_M[] = { 17, 24, 41, 56 }
+	static const DE_F[] = { 18, 30 }
+	for (new i; i < sizeof EN_M; i++) st_voice(fmt("en_m%d", EN_M[i]), 0, EN_M[i], L_EN, false)
+	for (new i; i < sizeof EN_F; i++) st_voice(fmt("en_f%d", EN_F[i]), 1, EN_F[i], L_EN, false)
+	for (new i; i < sizeof DE_M; i++) st_voice(fmt("de_m%d", DE_M[i]), 0, DE_M[i], L_DE, true)
+	for (new i; i < sizeof DE_F; i++) st_voice(fmt("de_f%d", DE_F[i]), 1, DE_F[i], L_DE, true)
+	if (!after)
+		return
+	static const KID_M[] = { 12, 13, 14, 15 }
+	static const KID_F[] = { 13, 14 }
+	static const OLD_M[] = { 76, 84, 89 }
+	static const OLD_F[] = { 79, 86 }
+	for (new i; i < sizeof KID_M; i++) st_voice(fmt("en_k_m%d", KID_M[i]), 0, KID_M[i], L_EN, false)
+	for (new i; i < sizeof KID_F; i++) st_voice(fmt("en_k_f%d", KID_F[i]), 1, KID_F[i], L_EN, false)
+	for (new i; i < sizeof OLD_M; i++) st_voice(fmt("en_o_m%d", OLD_M[i]), 0, OLD_M[i], L_EN, false)
+	for (new i; i < sizeof OLD_F; i++) st_voice(fmt("en_o_f%d", OLD_F[i]), 1, OLD_F[i], L_EN, false)
+	st_voice("de_k_m13", 0, 13, L_DE, true)
+	st_voice("de_k_m14", 0, 14, L_DE, true)
+	st_voice("de_k_f12", 1, 12, L_DE, true)
+	st_voice("de_o_m80", 0, 80, L_DE, true)
+	st_voice("de_o_f82", 1, 82, L_DE, true)
+}
+
+// one bot (sex, band, the age it says, its region's language, its cast) on every name of a few: each pick's age in lo..hi,
+// a native one when `native`
+st_case(&pass, &fail, const what[], sex, band, said, lang, cast, lo, hi, bool:nat)
+{
+	static const NAMES[][] = { "Rocco", "Pip", "xXKillerXx", "Leek", "Oma", "Sven", "kid123", "Opa Heinz" }
+	new bad[24]
+	for (new n; n < sizeof NAMES; n++)
+	{
+		new v = voice_for(0, NAMES[n], sex, band, said, lang, cast)
+		if (v < 0 || g_VAge[v] < lo || g_VAge[v] > hi || g_VNative[v] != nat)
+		{
+			if (v < 0)
+				copy(bad, charsmax(bad), "none")
+			else
+				copy(bad, charsmax(bad), g_VName[v])
+			break
+		}
+	}
+	if (bad[0])
+	{
+		fail++
+		server_print("[selftest] FAIL %s: %s (want %d-%d%s)", what, bad, lo, hi, nat ? " native" : "")
+	}
+	else
+	{
+		pass++
+		server_print("[selftest] PASS %s", what)
+	}
+}
+
 public cmd_selftest()
 {
 	g_StPass = g_StFail = 0
+	// (pack 2e: a caller's call is said when it can be; a plan's name as gm_tactics types it reaches the pack's phrase)
+	st_check(call_said(true, 3, false) && call_said(true, -1, true) && !call_said(true, -1, false) && !call_said(false, 3, true), "a caller's call: its clip or a live line, never the dice")
+	new nt[64]
+	copy(nt, charsmax(nt), "era-style: Fake B, take A")
+	norm(nt)
+	st_check(equal(nt, "era style fake b take a") != 0, fmt("a plan's name as typed: ^"%s^"", nt))
+	copy(nt, charsmax(nt), "rotate bombsite a")
+	norm(nt)
+	st_check(equal(nt, "rotate bombsite a") != 0, "a caller's rotate as typed")
 	st_stop("stop the music", 1)
 	st_stop("TURN THAT CRAP OFF!!", 1)
 	st_stop("lol turn it off pls", 1)
@@ -3122,5 +3314,73 @@ public cmd_selftest()
 		&& !clip_line("u1^tsound^t3", id, charsmax(id), kind, secs, name, charsmax(name)) && !clip_line("; a comment", id, charsmax(id), kind, secs, name, charsmax(name)), "bad clips.ini lines are left out")
 	st_live_pause()
 	server_print("[selftest] gm_botvoice: %d passed, %d failed", g_StPass, g_StFail)
+	selftest_ages()
 	return PLUGIN_HANDLED
+}
+
+// the 2.0 age groups' part of gm_botvoice_selftest
+selftest_ages()
+{
+	new pass, fail
+	g_TestPick = true
+	// a pack from before the remake: the nearest age there is
+	st_pack(false)
+	st_case(pass, fail, "before: kid boy says 13 -> the youngest (16)", 0, 0, 13, L_EN, -1, 16, 16, false)
+	st_case(pass, fail, "before: kid girl says 14 -> nearest (18)", 1, 0, 14, L_EN, -1, 18, 18, false)
+	st_case(pass, fail, "before: grandpa says 84 -> the oldest (66)", 0, 3, 84, L_EN, -1, 66, 66, false)
+	st_case(pass, fail, "before: grandma says 80 -> the oldest (50)", 1, 3, 80, L_EN, -1, 50, 50, false)
+	st_case(pass, fail, "before: old man says 44 -> 40-56", 0, 3, 44, L_EN, -1, 40, 56, false)
+	st_case(pass, fail, "before: teen says 17 -> 15-21", 0, 1, 17, L_EN, -1, 15, 21, false)
+	st_case(pass, fail, "before: German kid -> German cast's youngest (17)", 0, 0, 14, L_DE, L_DE, 17, 17, true)
+	st_case(pass, fail, "before: German grandpa -> German cast's oldest (56)", 0, 3, 81, L_DE, L_DE, 56, 56, true)
+	st_voice("dereg_m19", 0, 19, L_DE, false)
+	st_case(pass, fail, "before: German kid in English -> the English 16 (in the kid band) before his region's 19", 0, 0, 14, L_DE, -1, 16, 16, false)
+	// the remake's pack: kids and the very old get their own
+	st_pack(true)
+	st_case(pass, fail, "after: kid boy says 13 -> 12-15", 0, 0, 13, L_EN, -1, 12, 15, false)
+	st_case(pass, fail, "after: kid boy says 15 -> 13-16", 0, 0, 15, L_EN, -1, 13, 16, false)
+	st_case(pass, fail, "after: kid girl says 14 -> 13-14", 1, 0, 14, L_EN, -1, 13, 14, false)
+	st_case(pass, fail, "after: grandpa says 84 -> 75-90", 0, 3, 84, L_EN, -1, 75, 90, false)
+	st_case(pass, fail, "after: grandma says 78 -> 75-90", 1, 3, 78, L_EN, -1, 75, 90, false)
+	st_case(pass, fail, "after: old man says 44 -> 40-56, never very old", 0, 3, 44, L_EN, -1, 40, 56, false)
+	st_case(pass, fail, "after: old woman says 47 -> 50, never very old", 1, 3, 47, L_EN, -1, 50, 50, false)
+	st_case(pass, fail, "after: adult says 28 -> 22-41", 0, 2, 28, L_EN, -1, 22, 41, false)
+	st_case(pass, fail, "after: teen says 16 -> 15-19", 0, 1, 16, L_EN, -1, 15, 19, false)
+	st_case(pass, fail, "after: German kid boy -> German cast 13-14", 0, 0, 13, L_DE, L_DE, 13, 14, true)
+	st_case(pass, fail, "after: German kid girl -> German cast 12", 1, 0, 14, L_DE, L_DE, 12, 12, true)
+	st_case(pass, fail, "after: German grandpa -> German cast 80", 0, 3, 85, L_DE, L_DE, 80, 80, true)
+	st_case(pass, fail, "after: German old man says 40 -> German cast 41", 0, 3, 40, L_DE, L_DE, 41, 41, true)
+	// (a German bot that chats in English: a kid's or a grandpa's English voice before a German one of another age)
+	st_voice("dereg_m17", 0, 17, L_DE, false)
+	st_voice("dereg_m30", 0, 30, L_DE, false)
+	st_voice("dereg_m60", 0, 60, L_DE, false)
+	st_case(pass, fail, "after: German kid in English -> an English kid voice", 0, 0, 13, L_DE, -1, 12, 15, false)
+	st_case(pass, fail, "after: German grandpa in English -> an English very old voice", 0, 3, 80, L_DE, -1, 75, 90, false)
+	st_case(pass, fail, "after: German adult in English -> his region's own (30)", 0, 2, 31, L_DE, -1, 30, 30, false)
+	// a stand-in is swapped for a fitting voice only for kids and the very old
+	new const SI[][] = { { 17, 0, 13, 1 }, { 16, 0, 13, 1 }, { 16, 0, 15, 0 }, { 17, 0, 15, 1 }, { 13, 0, 15, 0 }, { 66, 3, 84, 1 }, { 66, 3, 44, 0 }, { 19, 2, 20, 0 },
+		{ 24, 1, 17, 0 } }
+	for (new i; i < sizeof SI; i++)
+	{
+		new bool:ok = stand_in(SI[i][0], SI[i][1], SI[i][2]) == (SI[i][3] != 0)
+		if (ok)
+			pass++
+		else
+			fail++
+		server_print("[selftest] %s stand-in voice %d, band %d, says %d -> %s", ok ? "PASS" : "FAIL", SI[i][0], SI[i][1], SI[i][2], SI[i][3] ? "re-picked" : "kept")
+	}
+	// the table: every kid's stated age (gm_botchat: 13-15) is in the kid band; a very old voice never fits a bot under 70
+	new bool:ok = true
+	for (new a = 13; a <= 15; a++)
+		ok = ok && AGE_LO[0] <= a <= AGE_HI[0]
+	for (new a = 35; a < VERY_OLD; a++)
+		ok = ok && !age_fits(80, 3, a)
+	if (ok)
+		pass++
+	else
+		fail++
+	server_print("[selftest] %s table: kids 13-15 in %d-%d, no very old voice under %d", ok ? "PASS" : "FAIL", AGE_LO[0], AGE_HI[0], VERY_OLD)
+	g_TestPick = false
+	load_pack()
+	server_print("[selftest] botvoice ages: %d passed, %d failed", pass, fail)
 }

@@ -12,11 +12,13 @@ def feats(a,sr):
     if ok.sum()<4: return dict(hz=0,sd=0,slew=0,cen=cen,len=len(a)/sr)
     st=12*np.log2(f0[ok]/np.median(f0[ok])); d=np.abs(np.diff(12*np.log2(f0)))/(h/sr); d=d[ok[1:]&ok[:-1]]
     return dict(hz=float(np.median(f0[ok])),sd=float(np.std(np.clip(st,-12,12))),slew=float(np.percentile(d,90)) if len(d) else 0,cen=cen,len=len(a)/sr)
-def goof(f,ref,sex):
+def goof(f,ref,sex,ceil=None):
+    # ceil: the pitch past which a take counts as goofy (men 165, women 250; a kid's or a very old voice brings its own:
+    # design.py, castspec_ages.py LIMITS)
     if f is None: return 9
     g=0
     if f['hz'] and ref['hz']: g+=max(0,12*np.log2(f['hz']/ref['hz'])-1.5)*.5
-    g+=max(0,f['hz']-(165 if sex=='m' else 250))*.03
+    g+=max(0,f['hz']-(ceil if ceil else 165 if sex=='m' else 250))*.03
     if f['len']>0.9:
         g+=max(0,f['sd']-(ref['sd']+1.0))*.8+max(0,f['slew']/max(ref['slew'],30)-1.3)*2
     g+=max(0,f['cen']/ref['cen']-1.2)*3

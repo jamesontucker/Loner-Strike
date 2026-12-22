@@ -58,6 +58,11 @@
 #include <ls_hudplan>
 #include <ls_botsay>
 
+// gm_botvoice (optional): a bot's chat line also said on the mic when it can be (the voice pack's clip, else a live
+// line); call 1: a caller's call (buys, rotate, spots), said whenever it can be (2.0: prebaked calls, pack 2e). Typed
+// either way (bot_line)
+native botvoice_say(id, const text[], team, const lang[] = "", call = 0)
+
 #define PLUGIN  "Match mode"
 #define VERSION "1.0"
 #define AUTHOR  "gamemodes"
@@ -209,6 +214,7 @@ new g_LscLineupOk = -1, g_LscLineupSide[2][420]
 #define TASK_LSC_NAME  8350
 #define TASK_LSC_KEEP  8460
 #define TASK_LSC_SAY   8400
+#define TASK_LSC_GLHF  8500   // + the bot's id: its gl hf as a Career match begins
 enum { PS_ABSENT, PS_HERE, PS_DROPPED, PS_STANDIN }
 new bool:g_LscCoop, bool:g_LscSpecs, g_LscHostAuth[44]
 // hostwatch=1: the host coaches from the side (his role in the career is Coach): he's tonight's person 0
@@ -315,6 +321,26 @@ lsc_plans_hold(bool:hold)
 		set_pcvar_num(p, g_LscPlansHeld)
 		g_LscPlansHeld = -1
 	}
+}
+
+public plugin_natives()
+{
+	set_native_filter("scrim_native_filter")
+}
+
+public scrim_native_filter(const name[], index, trap)
+{
+	return (!trap && equal(name, "botvoice_", 9)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+}
+
+// A bot's line: always typed through ls_botsay.inc (put off while too soon after his last line, tried again if the
+// game didn't take it: the chat keeps the caller's answers and calls for everyone, the nights check them there), and
+// also said on the mic when gm_botvoice can (call: its pack clip or a live line)
+bot_line(id, bool:team, const text[], bool:call)
+{
+	if (LibraryExists("gm_botvoice", LibType_Library))
+		botvoice_say(id, text, team ? 1 : 0, "en", call ? 1 : 0)
+	ls_bot_say(id, team, text)
 }
 
 public plugin_init()
@@ -1094,6 +1120,11 @@ go_live(bool:swap)
 
 	set_phase(PH_LIVE)
 	// (the round that's on is the warmup's: nothing counts until the restart's first round)
+	// (a Career match: about half the bots wish gl hf in all chat, a couple of seconds to six apart, as the night begins)
+	if (g_Lsc)
+		for (new p = 1; p <= MaxClients; p++)
+			if (is_user_connected(p) && is_user_bot(p) && lsc_hash(p) % 10 < 5)
+				set_task(2.0 + float(lsc_hash(p) % 40) / 10.0, "task_lsc_glhf", TASK_LSC_GLHF + p)
 	g_LscInRound = false
 	g_Side0 = CS_TEAM_CT
 	g_Score[0] = g_Score[1] = 0
@@ -1393,9 +1424,9 @@ public task_call_buy(task)
 	static const FULL[][] = { "buy up", "full buy", "buy", "nades too" }
 	switch (g_SideBuy[t])
 	{
-		case BUY_ECO: engclient_cmd(p, "say_team", ECO[random_num(0, sizeof ECO - 1)])
-		case BUY_FORCE: engclient_cmd(p, "say_team", FORCE[random_num(0, sizeof FORCE - 1)])
-		default: if (random_num(1, 100) <= 30) engclient_cmd(p, "say_team", FULL[random_num(0, sizeof FULL - 1)])
+		case BUY_ECO: bot_line(p, true, ECO[random_num(0, sizeof ECO - 1)], true)
+		case BUY_FORCE: bot_line(p, true, FORCE[random_num(0, sizeof FORCE - 1)], true)
+		default: if (random_num(1, 100) <= 30) bot_line(p, true, FULL[random_num(0, sizeof FULL - 1)], true)
 	}
 }
 
@@ -3236,7 +3267,7 @@ public lsc_calls_tick()
 			new you[32]
 			get_user_name(person, you, charsmax(you))
 			lsc_place(at, place, charsmax(place))
-			ls_bot_say(bot, true, fmt(ct ? "%s you hold %s" : "%s you take %s", you, place))
+			bot_line(bot, true, fmt(ct ? "%s you hold %s" : "%s you take %s", you, place), true)
 		}
 	}
 	// a call mid-round: "<serial> <caller>|<call>|<place>"
@@ -3252,7 +3283,7 @@ public lsc_calls_tick()
 		if (bot && equali(who, g_LscCaller) && equal(call, "rotate"))
 		{
 			lsc_place(at, place, charsmax(place))
-			ls_bot_say(bot, true, fmt("rotate %s", place))
+			bot_line(bot, true, fmt("rotate %s", place), true)
 		}
 	}
 }
@@ -3917,7 +3948,7 @@ public task_lsc_say(const data[])
 		if (is_user_connected(p) && is_user_bot(p) && get_user_userid(p) == data[0])
 		{
 			if (is_user_alive(p))
-				ls_bot_say(p, true, data[1])
+				bot_line(p, true, data[1], true)
 			return
 		}
 }
@@ -3989,7 +4020,7 @@ lsc_calls_tick_coop()
 		if (bot && equali(who, g_LscCaller) && equal(call, "rotate"))
 		{
 			lsc_place(at, place, charsmax(place))
-			ls_bot_say(bot, true, fmt("rotate %s", place))
+			bot_line(bot, true, fmt("rotate %s", place), true)
 		}
 	}
 }
@@ -4529,6 +4560,15 @@ lsc_hash(p)
 	return h
 }
 
+public task_lsc_glhf(taskid)
+{
+	new p = taskid - TASK_LSC_GLHF
+	if (!is_user_connected(p) || !is_user_bot(p))
+		return
+	static const GLHF[][] = { "gl hf", "glhf", "gl hf all", "gl", "glhf all", "gl hf" }
+	bot_line(p, false, GLHF[(lsc_hash(p) / 11) % sizeof GLHF], false)
+}
+
 public task_lsc_gg(taskid)
 {
 	new p = taskid - TASK_LSC_GG
@@ -4540,11 +4580,11 @@ public task_lsc_gg(taskid)
 	new CsTeams:t = cs_get_user_team(p)
 	new h = lsc_hash(p) / 7
 	if (g_LscWon == CS_TEAM_UNASSIGNED)
-		engclient_cmd(p, "say", DRAW[h % sizeof DRAW])
+		bot_line(p, false, DRAW[h % sizeof DRAW], false)
 	else if (t == g_LscWon)
-		engclient_cmd(p, "say", WIN[h % sizeof WIN])
+		bot_line(p, false, WIN[h % sizeof WIN], false)
 	else
-		engclient_cmd(p, "say", LOSE[h % sizeof LOSE])
+		bot_line(p, false, LOSE[h % sizeof LOSE], false)
 }
 
 public task_lsc_leave(taskid)
@@ -4555,7 +4595,7 @@ public task_lsc_leave(taskid)
 	static const BYE[][] = { "gtg", "cya sunday", "cya", "gotta go, gn", "bed. gn all", "cya next week" }
 	new h = lsc_hash(p) / 13
 	if (h % 3 == 0)
-		engclient_cmd(p, "say", BYE[h % sizeof BYE])
+		bot_line(p, false, BYE[h % sizeof BYE], false)
 	// (the quota follows, so nobody's added back in their place)
 	new left = 0
 	for (new i = 1; i <= MaxClients; i++)

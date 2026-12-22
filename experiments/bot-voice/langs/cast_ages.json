@@ -1,0 +1,4266 @@
+{
+ "calm_en": " Calm, relaxed, normal volume, close to a headset microphone, talking to friends.",
+ "batch": "2.0 age groups",
+ "langs": {
+  "en": {
+   "model": "English",
+   "whisper": "en",
+   "calm": " Calm, relaxed, normal volume, close to a headset microphone, talking to friends.",
+   "ref": "yeah, I don't know. I think they're going long again, like last time. we can wait a bit and see. who has the bomb, by the way?",
+   "bake": "yeah, so, I think we play this round slow. they've got no money, so, uh, they're probably just gonna rush us.",
+   "native_cast": false,
+   "voices": [
+    {
+     "place": "American",
+     "native": "Boy, about 12 years old, American. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Slightly fast pace.",
+     "en": "Boy, about 12 years old, American. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "en_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4001,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "British",
+     "native": "Boy, about 13 years old, British. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Medium pace.",
+     "en": "Boy, about 13 years old, British. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Medium pace.",
+     "kind": "pre",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "en_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4002,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Australian",
+     "native": "Boy, about 13 years old, Australian. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Medium pace.",
+     "en": "Boy, about 13 years old, Australian. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Medium pace.",
+     "kind": "crack",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "en_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4003,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "American from the South",
+     "native": "Boy, about 14 years old, American from the South. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Slightly fast pace.",
+     "en": "Boy, about 14 years old, American from the South. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "en_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4004,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Canadian",
+     "native": "Boy, about 14 years old, Canadian. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Flat, a little bored-sounding. Relaxed pace.",
+     "en": "Boy, about 14 years old, Canadian. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Flat, a little bored-sounding. Relaxed pace.",
+     "kind": "crack",
+     "delivery": "flat",
+     "pace": "prelaxed",
+     "name": "en_km14b",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4005,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Scottish",
+     "native": "Girl, about 12 years old, Scottish. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Slightly fast pace.",
+     "en": "Girl, about 12 years old, Scottish. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "en_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4006,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "American",
+     "native": "Girl, about 13 years old, American. A young teen girl's voice: light, medium-high pitch, a little unsteady, now and then it wavers on a word. Quiet, a little shy. Medium pace.",
+     "en": "Girl, about 13 years old, American. A young teen girl's voice: light, medium-high pitch, a little unsteady, now and then it wavers on a word. Quiet, a little shy. Medium pace.",
+     "kind": "gunsteady",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "en_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4007,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 5.0,
+      "slew": 76,
+      "even": false
+     }
+    },
+    {
+     "place": "British",
+     "native": "Girl, about 14 years old, British. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Medium pace.",
+     "en": "Girl, about 14 years old, British. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Medium pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "en_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4008,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Australian",
+     "native": "Girl, about 15 years old, Australian. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Slightly fast pace.",
+     "en": "Girl, about 15 years old, Australian. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "en_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4009,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "American from the South",
+     "native": "Very old man, about 76 years old, American from the South. Medium-low pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "en": "Very old man, about 76 years old, American from the South. Medium-low pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "en_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4010,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Canadian",
+     "native": "Very old man, about 80 years old, Canadian. Low pitch, rough and gravelly. Gruff, dry. Relaxed pace.",
+     "en": "Very old man, about 80 years old, Canadian. Low pitch, rough and gravelly. Gruff, dry. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "en_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4011,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Scottish",
+     "native": "Very old man, about 84 years old, Scottish. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "en": "Very old man, about 84 years old, Scottish. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "kind": "oldm",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "en_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4012,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "American",
+     "native": "Very old man, about 88 years old, American. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "en": "Very old man, about 88 years old, American. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "en_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4013,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "British",
+     "native": "Very old woman, about 77 years old, British. Medium pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "en": "Very old woman, about 77 years old, British. Medium pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "en_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4014,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Australian",
+     "native": "Very old woman, about 82 years old, Australian. Medium-low pitch, still clear and firm for her age. Calm and measured. Medium pace.",
+     "en": "Very old woman, about 82 years old, Australian. Medium-low pitch, still clear and firm for her age. Calm and measured. Medium pace.",
+     "kind": "oldf",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "en_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4015,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "American from the South",
+     "native": "Very old woman, about 87 years old, American from the South. Medium-low pitch, creaky and dry. Gruff, dry. Relaxed pace.",
+     "en": "Very old woman, about 87 years old, American from the South. Medium-low pitch, creaky and dry. Gruff, dry. Relaxed pace.",
+     "kind": "oldf",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "en_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4016,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "de": {
+   "model": "German",
+   "whisper": "de",
+   "calm": " Ruhig, entspannt, normale Lautstärke, nah am Headset-Mikrofon, redet mit Freunden.",
+   "ref": "ja, keine Ahnung. ich glaub, die gehen wieder lang, so wie letztes Mal. wir können ja kurz warten und schauen. wer hat eigentlich die Bombe?",
+   "bake": "ja, also, ich glaub, wir spielen die Runde langsam. die haben kein Geld, also, äh, die rushen uns bestimmt einfach.",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "German",
+     "native": "Junge, etwa 12 Jahre alt, Deutscher. Stimme eines jungen Teenagers, noch nicht im Stimmbruch: hell, mittelhoch, klar. Leise, ein bisschen schüchtern. Normales Tempo.",
+     "en": "Boy, about 12 years old, German. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Medium pace.",
+     "kind": "pre",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "de_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4017,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Austrian",
+     "native": "Junge, etwa 13 Jahre alt, Österreicher. Stimme eines jungen Teenagers, noch nicht im Stimmbruch: hell, mittelhoch, klar. Ruhig und selbstsicher. Etwas schnelles Tempo.",
+     "en": "Boy, about 13 years old, Austrian. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Steady and sure of itself. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "steady",
+     "pace": "pfast",
+     "name": "de_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4018,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "German from Bavaria",
+     "native": "Junge, etwa 13 Jahre alt, aus Bayern. Er ist mitten im Stimmbruch: meist hell, mittlere Tonlage, ab und zu rutscht die Stimme tiefer oder kippt mitten im Wort nach oben. Fröhlich und gesprächig. Gemütliches Tempo.",
+     "en": "Boy, about 13 years old, German from Bavaria. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Relaxed pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "prelaxed",
+     "name": "de_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4019,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "German",
+     "native": "Junge, etwa 14 Jahre alt, Deutscher. Er ist mitten im Stimmbruch: meist hell, mittlere Tonlage, ab und zu rutscht die Stimme tiefer oder kippt mitten im Wort nach oben. Monoton, klingt etwas gelangweilt. Etwas schnelles Tempo.",
+     "en": "Boy, about 14 years old, German. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "de_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4020,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Swiss",
+     "native": "Junge, etwa 15 Jahre alt, Schweizer. Stimmbruch fast vorbei: tiefer als bei einem Kind, aber noch etwas hell und dünn. Eifrig, voller Elan. Normales Tempo.",
+     "en": "Boy, about 15 years old, Swiss. His voice has nearly broken: lower than a child's but still a little light and thin. Eager, keen. Medium pace.",
+     "kind": "settling",
+     "delivery": "eager",
+     "pace": "pmed",
+     "name": "de_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "id": 4021,
+     "limits": {
+      "hz": [
+       105,
+       215
+      ],
+      "bake_hz": [
+       100,
+       225
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "German from Hamburg",
+     "native": "Mädchen, etwa 12 Jahre alt, aus Hamburg. Stimme eines jungen Teenager-Mädchens: hell und klar, mittelhoch. Leise, ein bisschen schüchtern. Normales Tempo.",
+     "en": "Girl, about 12 years old, German from Hamburg. A young teen girl's voice: light and clear, medium-high pitch. Quiet, a little shy. Medium pace.",
+     "kind": "girl",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "de_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4022,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "German",
+     "native": "Mädchen, etwa 13 Jahre alt, Deutsche. Stimme eines jungen Teenager-Mädchens: hell und klar, mittelhoch. Ruhig und selbstsicher. Etwas schnelles Tempo.",
+     "en": "Girl, about 13 years old, German. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "pfast",
+     "name": "de_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4023,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Austrian",
+     "native": "Mädchen, etwa 14 Jahre alt, Österreicherin. Stimme eines jungen Teenager-Mädchens: hell und klar, mittelhoch. Fröhlich und gesprächig. Gemütliches Tempo.",
+     "en": "Girl, about 14 years old, Austrian. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "prelaxed",
+     "name": "de_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4024,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "German from Bavaria",
+     "native": "Mädchen, etwa 15 Jahre alt, aus Bayern. Stimme eines jungen Teenager-Mädchens: hell und klar, mittelhoch. Monoton, klingt etwas gelangweilt. Etwas schnelles Tempo.",
+     "en": "Girl, about 15 years old, German from Bavaria. A young teen girl's voice: light and clear, medium-high pitch. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "de_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4025,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "German",
+     "native": "Sehr alter Mann, etwa 76 Jahre alt, Deutscher. Tiefe Stimme, rau und kratzig. Brummig, trocken. Gemütliches Tempo.",
+     "en": "Very old man, about 76 years old, German. Low pitch, rough and gravelly. Gruff, dry. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "de_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4026,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Swiss",
+     "native": "Sehr alter Mann, etwa 80 Jahre alt, Schweizer. Mittlere bis tiefe Stimmlage, für sein Alter noch klar und fest. Ruhig und bedächtig. Normales Tempo.",
+     "en": "Very old man, about 80 years old, Swiss. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "kind": "oldm",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "de_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4027,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "German from Hamburg",
+     "native": "Sehr alter Mann, etwa 84 Jahre alt, aus Hamburg. Tiefe Stimme, hauchig, etwas keuchend. Langsam und überlegt. Langsames Tempo.",
+     "en": "Very old man, about 84 years old, German from Hamburg. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "de_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4028,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "German",
+     "native": "Sehr alter Mann, etwa 88 Jahre alt, Deutscher. Mittlere bis tiefe Stimmlage, knarzig und trocken. Brummig, trocken. Langsames Tempo.",
+     "en": "Very old man, about 88 years old, German. Medium-low pitch, creaky and dry. Gruff, dry. Slow pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "pslow",
+     "name": "de_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4029,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Austrian",
+     "native": "Sehr alte Frau, etwa 77 Jahre alt, Österreicherin. Mittlere bis tiefe Stimmlage, für ihr Alter noch klar und fest. Ruhig und bedächtig. Normales Tempo.",
+     "en": "Very old woman, about 77 years old, Austrian. Medium-low pitch, still clear and firm for her age. Calm and measured. Medium pace.",
+     "kind": "oldf",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "de_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4030,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "German from Bavaria",
+     "native": "Sehr alte Frau, etwa 82 Jahre alt, aus Bayern. Mittlere bis tiefe Stimmlage, knarzig und trocken. Brummig, trocken. Gemütliches Tempo.",
+     "en": "Very old woman, about 82 years old, German from Bavaria. Medium-low pitch, creaky and dry. Gruff, dry. Relaxed pace.",
+     "kind": "oldf",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "de_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4031,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "German",
+     "native": "Sehr alte Frau, etwa 87 Jahre alt, Deutsche. Mittlere Stimmlage, warm und weich. Langsam und überlegt. Langsames Tempo.",
+     "en": "Very old woman, about 87 years old, German. Medium pitch, warm and soft. Slow and deliberate. Slow pace.",
+     "kind": "oldf",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "de_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4032,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "es": {
+   "model": "Spanish",
+   "whisper": "es",
+   "calm": " Tranquilo, relajado, volumen normal, cerca del micrófono del headset, hablando con amigos.",
+   "ref": "sí, no sé. creo que van a ir por largo otra vez, como la última vez. podemos esperar un poco y ver. ¿quién tiene la bomba, por cierto?",
+   "bake": "sí, bueno, creo que jugamos esta ronda con calma. no tienen dinero, así que, eh, van a hacer rush y ya.",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "Spanish",
+     "native": "Niño, de unos 12 años, español. Voz de un adolescente joven que aún no ha cambiado: ligera, de tono medio-agudo, clara. Tranquilo y seguro. Ritmo tranquilo.",
+     "en": "Boy, about 12 years old, Spanish. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Steady and sure of itself. Relaxed pace.",
+     "kind": "pre",
+     "delivery": "steady",
+     "pace": "prelaxed",
+     "name": "es_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4033,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Mexican",
+     "native": "Niño, de unos 13 años, mexicano. Voz de un adolescente joven que aún no ha cambiado: ligera, de tono medio-agudo, clara. Alegre y conversador. Ritmo algo rápido.",
+     "en": "Boy, about 13 years old, Mexican. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Bright and chatty. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "es_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4034,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Argentine",
+     "native": "Niño, de unos 13 años, argentino. Le está cambiando la voz: casi siempre ligera, de tono medio, de vez en cuando baja o se le quiebra hacia arriba en medio de una palabra. Monótono, suena algo aburrido. Ritmo normal.",
+     "en": "Boy, about 13 years old, Argentine. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Flat, a little bored-sounding. Medium pace.",
+     "kind": "crack",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "es_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4035,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Colombian",
+     "native": "Niño, de unos 14 años, colombiano. Le está cambiando la voz: casi siempre ligera, de tono medio, de vez en cuando baja o se le quiebra hacia arriba en medio de una palabra. Entusiasta, con ganas. Ritmo normal.",
+     "en": "Boy, about 14 years old, Colombian. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Eager, keen. Medium pace.",
+     "kind": "crack",
+     "delivery": "eager",
+     "pace": "pmed",
+     "name": "es_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4036,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Chilean",
+     "native": "Niño, de unos 14 años, chileno. Le está cambiando la voz: casi siempre ligera, de tono medio, de vez en cuando baja o se le quiebra hacia arriba en medio de una palabra. Alegre y conversador. Ritmo algo rápido.",
+     "en": "Boy, about 14 years old, Chilean. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "es_km14b",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4037,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Spanish from Andalusia",
+     "native": "Niña, de unos 12 años, andaluza. Voz de una adolescente joven: ligera y clara, de tono medio-agudo. Tranquilo y seguro. Ritmo tranquilo.",
+     "en": "Girl, about 12 years old, Spanish from Andalusia. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "prelaxed",
+     "name": "es_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4038,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Peruvian",
+     "native": "Niña, de unos 13 años, peruana. Voz de una adolescente joven: ligera y clara, de tono medio-agudo. Alegre y conversador. Ritmo algo rápido.",
+     "en": "Girl, about 13 years old, Peruvian. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "es_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4039,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Spanish",
+     "native": "Niña, de unos 14 años, española. Voz de una adolescente joven: ligera, de tono medio-agudo, algo insegura, de vez en cuando le tiembla en una palabra. Monótono, suena algo aburrido. Ritmo normal.",
+     "en": "Girl, about 14 years old, Spanish. A young teen girl's voice: light, medium-high pitch, a little unsteady, now and then it wavers on a word. Flat, a little bored-sounding. Medium pace.",
+     "kind": "gunsteady",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "es_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4040,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 5.0,
+      "slew": 76,
+      "even": false
+     }
+    },
+    {
+     "place": "Mexican",
+     "native": "Niña, de unos 15 años, mexicana. Voz de una adolescente joven: ligera y clara, de tono medio-agudo. Entusiasta, con ganas. Ritmo normal.",
+     "en": "Girl, about 15 years old, Mexican. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Medium pace.",
+     "kind": "girl",
+     "delivery": "eager",
+     "pace": "pmed",
+     "name": "es_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4041,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Argentine",
+     "native": "Hombre muy mayor, de unos 76 años, argentino. Voz medio-grave, todavía clara y firme para su edad. Tranquilo y pausado. Ritmo normal.",
+     "en": "Very old man, about 76 years old, Argentine. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "kind": "oldm",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "es_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4042,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Colombian",
+     "native": "Hombre muy mayor, de unos 80 años, colombiano. Voz grave, aireada, un poco jadeante. Lento y pensativo. Ritmo lento.",
+     "en": "Very old man, about 80 years old, Colombian. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "es_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4043,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Chilean",
+     "native": "Hombre muy mayor, de unos 84 años, chileno. Voz medio-grave, cascada y seca. Gruñón, seco. Ritmo lento.",
+     "en": "Very old man, about 84 years old, Chilean. Medium-low pitch, creaky and dry. Gruff, dry. Slow pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "pslow",
+     "name": "es_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4044,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Spanish from Andalusia",
+     "native": "Hombre muy mayor, de unos 88 años, andaluz. Voz grave, ronca. Alegre. Ritmo tranquilo.",
+     "en": "Very old man, about 88 years old, Spanish from Andalusia. Low pitch, hoarse. Cheerful. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "prelaxed",
+     "name": "es_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4045,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Peruvian",
+     "native": "Mujer muy mayor, de unos 77 años, peruana. Voz medio-grave, cascada y seca. Gruñón, seco. Ritmo tranquilo.",
+     "en": "Very old woman, about 77 years old, Peruvian. Medium-low pitch, creaky and dry. Gruff, dry. Relaxed pace.",
+     "kind": "oldf",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "es_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4046,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Spanish",
+     "native": "Mujer muy mayor, de unos 82 años, española. Voz media, cálida y suave. Lento y pensativo. Ritmo lento.",
+     "en": "Very old woman, about 82 years old, Spanish. Medium pitch, warm and soft. Slow and deliberate. Slow pace.",
+     "kind": "oldf",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "es_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4047,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Mexican",
+     "native": "Mujer muy mayor, de unos 87 años, mexicana. Voz medio-grave, aireada, un poco jadeante. Alegre. Ritmo lento.",
+     "en": "Very old woman, about 87 years old, Mexican. Medium-low pitch, breathy, a little wheezy. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "es_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4048,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "fr": {
+   "model": "French",
+   "whisper": "fr",
+   "calm": " Calme, détendu, volume normal, près du micro du casque, parle avec des amis.",
+   "ref": "ouais, je sais pas trop. je pense qu'ils vont repartir en long, comme la dernière fois. on peut attendre un peu et voir. au fait, qui a la bombe ?",
+   "bake": "ouais, bon, je pense qu'on joue ce round tranquille. ils ont plus d'argent, donc, euh, ils vont sûrement juste foncer sur nous.",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "French",
+     "native": "Garçon, environ 12 ans, français. Voix de jeune ado qui n'a pas encore mué : légère, médium-aiguë, claire. Vif et bavard. Débit normal.",
+     "en": "Boy, about 12 years old, French. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Bright and chatty. Medium pace.",
+     "kind": "pre",
+     "delivery": "bright",
+     "pace": "pmed",
+     "name": "fr_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4049,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Belgian",
+     "native": "Garçon, environ 13 ans, belge. Voix de jeune ado qui n'a pas encore mué : légère, médium-aiguë, claire. Monotone, a l'air un peu blasé. Débit normal.",
+     "en": "Boy, about 13 years old, Belgian. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Flat, a little bored-sounding. Medium pace.",
+     "kind": "pre",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "fr_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4050,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "French Canadian",
+     "native": "Garçon, environ 13 ans, québécois. Il est en pleine mue : voix surtout légère, dans le médium, de temps en temps elle descend ou part dans les aigus au milieu d'un mot. Enthousiaste, plein d'entrain. Débit un peu rapide.",
+     "en": "Boy, about 13 years old, French Canadian. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Eager, keen. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "fr_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4051,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "French from the south of France",
+     "native": "Garçon, environ 14 ans, du sud de la France. Il est en pleine mue : voix surtout légère, dans le médium, de temps en temps elle descend ou part dans les aigus au milieu d'un mot. Vif et bavard. Débit posé.",
+     "en": "Boy, about 14 years old, French from the south of France. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Relaxed pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "prelaxed",
+     "name": "fr_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4052,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Swiss",
+     "native": "Garçon, environ 15 ans, suisse. La mue est presque finie : plus grave qu'un enfant, mais encore un peu légère et fine. Posé et sûr de lui. Débit un peu rapide.",
+     "en": "Boy, about 15 years old, Swiss. His voice has nearly broken: lower than a child's but still a little light and thin. Steady and sure of itself. Slightly fast pace.",
+     "kind": "settling",
+     "delivery": "steady",
+     "pace": "pfast",
+     "name": "fr_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "id": 4053,
+     "limits": {
+      "hz": [
+       105,
+       215
+      ],
+      "bake_hz": [
+       100,
+       225
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "French",
+     "native": "Fille, environ 12 ans, française. Voix de jeune ado fille : légère et claire, médium-aiguë. Vif et bavard. Débit normal.",
+     "en": "Girl, about 12 years old, French. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Medium pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "pmed",
+     "name": "fr_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4054,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "French",
+     "native": "Fille, environ 13 ans, française. Voix de jeune ado fille : légère et claire, médium-aiguë. Monotone, a l'air un peu blasé. Débit normal.",
+     "en": "Girl, about 13 years old, French. A young teen girl's voice: light and clear, medium-high pitch. Flat, a little bored-sounding. Medium pace.",
+     "kind": "girl",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "fr_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4055,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Belgian",
+     "native": "Fille, environ 14 ans, belge. Voix de jeune ado fille : légère et claire, médium-aiguë. Enthousiaste, plein d'entrain. Débit un peu rapide.",
+     "en": "Girl, about 14 years old, Belgian. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "fr_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4056,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "French Canadian",
+     "native": "Fille, environ 15 ans, québécoise. Voix de jeune ado fille : légère et claire, médium-aiguë. Discret, un peu timide. Débit posé.",
+     "en": "Girl, about 15 years old, French Canadian. A young teen girl's voice: light and clear, medium-high pitch. Quiet, a little shy. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "shy",
+     "pace": "prelaxed",
+     "name": "fr_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4057,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "French from the south of France",
+     "native": "Homme très âgé, environ 76 ans, du sud de la France. Voix grave, soufflée, un peu essoufflée. Lent et réfléchi. Débit lent.",
+     "en": "Very old man, about 76 years old, French from the south of France. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "fr_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4058,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Swiss",
+     "native": "Homme très âgé, environ 80 ans, suisse. Voix plutôt grave, éraillée et sèche. Bourru, sec. Débit lent.",
+     "en": "Very old man, about 80 years old, Swiss. Medium-low pitch, creaky and dry. Gruff, dry. Slow pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "pslow",
+     "name": "fr_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4059,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "French",
+     "native": "Homme très âgé, environ 84 ans, français. Voix grave, enrouée. Jovial. Débit posé.",
+     "en": "Very old man, about 84 years old, French. Low pitch, hoarse. Cheerful. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "prelaxed",
+     "name": "fr_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4060,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "French",
+     "native": "Homme très âgé, environ 88 ans, français. Voix plutôt grave, fine et un peu tremblante. Jovial. Débit lent.",
+     "en": "Very old man, about 88 years old, French. Medium-low pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "fr_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4061,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Belgian",
+     "native": "Femme très âgée, environ 77 ans, belge. Voix moyenne, chaude et douce. Lent et réfléchi. Débit lent.",
+     "en": "Very old woman, about 77 years old, Belgian. Medium pitch, warm and soft. Slow and deliberate. Slow pace.",
+     "kind": "oldf",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "fr_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4062,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "French Canadian",
+     "native": "Femme très âgée, environ 82 ans, québécoise. Voix plutôt grave, soufflée, un peu essoufflée. Jovial. Débit lent.",
+     "en": "Very old woman, about 82 years old, French Canadian. Medium-low pitch, breathy, a little wheezy. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "fr_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4063,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "French from the south of France",
+     "native": "Femme très âgée, environ 87 ans, du sud de la France. Voix moyenne, fine et un peu tremblante. Jovial. Débit lent.",
+     "en": "Very old woman, about 87 years old, French from the south of France. Medium pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "fr_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4064,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "it": {
+   "model": "Italian",
+   "whisper": "it",
+   "calm": " Calmo, rilassato, volume normale, vicino al microfono delle cuffie, parla con gli amici.",
+   "ref": "sì, boh, non lo so. secondo me vanno di nuovo lunghi, come l'altra volta. possiamo aspettare un attimo e vedere. ma chi ha la bomba, comunque?",
+   "bake": "sì, allora, secondo me questo round lo giochiamo con calma. non hanno soldi, quindi, ehm, ci corrono addosso e basta.",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "Italian",
+     "native": "Ragazzino, circa 12 anni, italiano. Voce di un ragazzino adolescente che non ha ancora cambiato: leggera, medio-acuta, chiara. Piatto, sembra un po' annoiato. Ritmo un po' veloce.",
+     "en": "Boy, about 12 years old, Italian. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "it_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4065,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Rome",
+     "native": "Ragazzino, circa 13 anni, romano. Voce di un ragazzino adolescente che non ha ancora cambiato: leggera, medio-acuta, chiara. Entusiasta, pieno di voglia. Ritmo tranquillo.",
+     "en": "Boy, about 13 years old, Italian from Rome. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Relaxed pace.",
+     "kind": "pre",
+     "delivery": "eager",
+     "pace": "prelaxed",
+     "name": "it_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4066,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Naples",
+     "native": "Ragazzino, circa 13 anni, napoletano. Sta cambiando voce: quasi sempre leggera, su un tono medio, ogni tanto scende o gli si rompe verso l'alto a metà parola. Vivace e chiacchierone. Ritmo un po' veloce.",
+     "en": "Boy, about 13 years old, Italian from Naples. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "it_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4067,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Italian from Milan",
+     "native": "Ragazzino, circa 14 anni, milanese. Sta cambiando voce: quasi sempre leggera, su un tono medio, ogni tanto scende o gli si rompe verso l'alto a metà parola. Calmo e sicuro di sé. Ritmo normale.",
+     "en": "Boy, about 14 years old, Italian from Milan. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Medium pace.",
+     "kind": "crack",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "it_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4068,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Sicilian",
+     "native": "Ragazzino, circa 14 anni, siciliano. Sta cambiando voce: quasi sempre leggera, su un tono medio, ogni tanto scende o gli si rompe verso l'alto a metà parola. Vivace e chiacchierone. Ritmo normale.",
+     "en": "Boy, about 14 years old, Sicilian. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Medium pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "pmed",
+     "name": "it_km14b",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4069,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Italian from Venice",
+     "native": "Ragazzina, circa 12 anni, veneziana. Voce di una ragazzina adolescente: leggera e chiara, medio-acuta. Piatto, sembra un po' annoiato. Ritmo un po' veloce.",
+     "en": "Girl, about 12 years old, Italian from Venice. A young teen girl's voice: light and clear, medium-high pitch. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "it_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4070,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian",
+     "native": "Ragazzina, circa 13 anni, italiana. Voce di una ragazzina adolescente: leggera e chiara, medio-acuta. Entusiasta, pieno di voglia. Ritmo tranquillo.",
+     "en": "Girl, about 13 years old, Italian. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "eager",
+     "pace": "prelaxed",
+     "name": "it_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4071,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Rome",
+     "native": "Ragazzina, circa 14 anni, romana. Voce di una ragazzina adolescente: leggera e chiara, medio-acuta. Tranquillo, un po' timido. Ritmo un po' veloce.",
+     "en": "Girl, about 14 years old, Italian from Rome. A young teen girl's voice: light and clear, medium-high pitch. Quiet, a little shy. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "shy",
+     "pace": "pfast",
+     "name": "it_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4072,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Naples",
+     "native": "Ragazzina, circa 15 anni, napoletana. Voce di una ragazzina adolescente: leggera e chiara, medio-acuta. Calmo e sicuro di sé. Ritmo normale.",
+     "en": "Girl, about 15 years old, Italian from Naples. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Medium pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "it_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4073,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Milan",
+     "native": "Uomo molto anziano, circa 76 anni, milanese. Voce medio-grave, gracchiante e secca. Burbero, secco. Ritmo lento.",
+     "en": "Very old man, about 76 years old, Italian from Milan. Medium-low pitch, creaky and dry. Gruff, dry. Slow pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "pslow",
+     "name": "it_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4074,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Sicilian",
+     "native": "Uomo molto anziano, circa 80 anni, siciliano. Voce grave, rauca. Allegro. Ritmo tranquillo.",
+     "en": "Very old man, about 80 years old, Sicilian. Low pitch, hoarse. Cheerful. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "prelaxed",
+     "name": "it_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4075,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Venice",
+     "native": "Uomo molto anziano, circa 84 anni, veneziano. Voce medio-grave, sottile e un po' tremante. Allegro. Ritmo lento.",
+     "en": "Very old man, about 84 years old, Italian from Venice. Medium-low pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "it_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4076,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian",
+     "native": "Uomo molto anziano, circa 88 anni, italiano. Voce grave, roca e graffiante. Burbero, secco. Ritmo tranquillo.",
+     "en": "Very old man, about 88 years old, Italian. Low pitch, rough and gravelly. Gruff, dry. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "it_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4077,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Rome",
+     "native": "Donna molto anziana, circa 77 anni, romana. Voce medio-grave, soffiata, un po' affannata. Allegro. Ritmo lento.",
+     "en": "Very old woman, about 77 years old, Italian from Rome. Medium-low pitch, breathy, a little wheezy. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "it_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4078,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Naples",
+     "native": "Donna molto anziana, circa 82 anni, napoletana. Voce media, sottile e un po' tremante. Allegro. Ritmo lento.",
+     "en": "Very old woman, about 82 years old, Italian from Naples. Medium pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "it_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4079,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Italian from Milan",
+     "native": "Donna molto anziana, circa 87 anni, milanese. Voce medio-grave, ancora chiara e decisa per la sua età. Calmo e misurato. Ritmo normale.",
+     "en": "Very old woman, about 87 years old, Italian from Milan. Medium-low pitch, still clear and firm for her age. Calm and measured. Medium pace.",
+     "kind": "oldf",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "it_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4080,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "ja": {
+   "model": "Japanese",
+   "whisper": "ja",
+   "calm": "落ち着いていて、リラックスしている。普通の音量で、ヘッドセットのマイクの近くで友達と話している。",
+   "ref": "うーん、わかんないな。たぶんまたロングから来ると思う、前と同じで。ちょっと待って様子を見ようか。ていうか、爆弾って誰が持ってる？",
+   "bake": "うん、じゃあ、このラウンドはゆっくりやろう。相手はお金ないから、えっと、たぶんそのまま突っ込んでくるよ。",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "Japanese",
+     "native": "男の子、12歳くらい、日本人。まだ声変わりしていない中学生くらいの男の子の声。軽くて中くらいからやや高め、澄んでいる。張り切っていて元気。少し早口。",
+     "en": "Boy, about 12 years old, Japanese. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "ja_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4081,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Osaka",
+     "native": "男の子、13歳くらい、大阪出身。まだ声変わりしていない中学生くらいの男の子の声。軽くて中くらいからやや高め、澄んでいる。静かで少し人見知り。普通の速さで話す。",
+     "en": "Boy, about 13 years old, Japanese from Osaka. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Medium pace.",
+     "kind": "pre",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "ja_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4082,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Tokyo",
+     "native": "男の子、13歳くらい、東京出身。声変わりの途中。だいたい軽い声で高さは中くらいだが、時々急に低くなったり、言葉の途中で裏返ったりする。落ち着いていて自信がある。普通の速さで話す。",
+     "en": "Boy, about 13 years old, Japanese from Tokyo. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Medium pace.",
+     "kind": "crack",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "ja_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4083,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Japanese from Kyushu",
+     "native": "男の子、14歳くらい、九州出身。声変わりの途中。だいたい軽い声で高さは中くらいだが、時々急に低くなったり、言葉の途中で裏返ったりする。明るくておしゃべり。少し早口。",
+     "en": "Boy, about 14 years old, Japanese from Kyushu. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "ja_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4084,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Japanese from Tohoku",
+     "native": "男の子、15歳くらい、東北出身。声変わりはほぼ終わり。子どもより低いが、まだ少し軽くて細い。平坦で少し退屈そう。ゆったりした話し方。",
+     "en": "Boy, about 15 years old, Japanese from Tohoku. His voice has nearly broken: lower than a child's but still a little light and thin. Flat, a little bored-sounding. Relaxed pace.",
+     "kind": "settling",
+     "delivery": "flat",
+     "pace": "prelaxed",
+     "name": "ja_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "id": 4085,
+     "limits": {
+      "hz": [
+       105,
+       215
+      ],
+      "bake_hz": [
+       100,
+       225
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese",
+     "native": "女の子、12歳くらい、日本人。中学生くらいの女の子の声。軽くて澄んでいて、中くらいからやや高め。張り切っていて元気。少し早口。",
+     "en": "Girl, about 12 years old, Japanese. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "ja_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4086,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Osaka",
+     "native": "女の子、13歳くらい、大阪出身。中学生くらいの女の子の声。軽くて、中くらいからやや高め、少し不安定で、時々言葉の途中で声が揺れる。静かで少し人見知り。普通の速さで話す。",
+     "en": "Girl, about 13 years old, Japanese from Osaka. A young teen girl's voice: light, medium-high pitch, a little unsteady, now and then it wavers on a word. Quiet, a little shy. Medium pace.",
+     "kind": "gunsteady",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "ja_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4087,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 5.0,
+      "slew": 76,
+      "even": false
+     }
+    },
+    {
+     "place": "Japanese from Tokyo",
+     "native": "女の子、14歳くらい、東京出身。中学生くらいの女の子の声。軽くて澄んでいて、中くらいからやや高め。落ち着いていて自信がある。普通の速さで話す。",
+     "en": "Girl, about 14 years old, Japanese from Tokyo. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Medium pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "ja_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4088,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Kyushu",
+     "native": "女の子、15歳くらい、九州出身。中学生くらいの女の子の声。軽くて澄んでいて、中くらいからやや高め。明るくておしゃべり。少し早口。",
+     "en": "Girl, about 15 years old, Japanese from Kyushu. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "ja_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4089,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Tohoku",
+     "native": "かなり高齢の男性、76歳くらい、東北出身。低い声、しゃがれている。陽気。ゆったりした話し方。",
+     "en": "Very old man, about 76 years old, Japanese from Tohoku. Low pitch, hoarse. Cheerful. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "prelaxed",
+     "name": "ja_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4090,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese",
+     "native": "かなり高齢の男性、80歳くらい、日本人。やや低めの声、細くて少し震えている。陽気。ゆっくり話す。",
+     "en": "Very old man, about 80 years old, Japanese. Medium-low pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "ja_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4091,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Osaka",
+     "native": "かなり高齢の男性、84歳くらい、大阪出身。低い声、しわがれていてざらついている。ぶっきらぼうで素っ気ない。ゆったりした話し方。",
+     "en": "Very old man, about 84 years old, Japanese from Osaka. Low pitch, rough and gravelly. Gruff, dry. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "ja_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4092,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Tokyo",
+     "native": "かなり高齢の男性、88歳くらい、東京出身。やや低めの声、年の割にまだはっきりしていて力強い。穏やかで落ち着いている。普通の速さで話す。",
+     "en": "Very old man, about 88 years old, Japanese from Tokyo. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "kind": "oldm",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "ja_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4093,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Kyushu",
+     "native": "かなり高齢の女性、77歳くらい、九州出身。普通の高さの声、細くて少し震えている。陽気。ゆっくり話す。",
+     "en": "Very old woman, about 77 years old, Japanese from Kyushu. Medium pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "ja_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4094,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese from Tohoku",
+     "native": "かなり高齢の女性、82歳くらい、東北出身。やや低めの声、年の割にまだはっきりしていて力強い。穏やかで落ち着いている。普通の速さで話す。",
+     "en": "Very old woman, about 82 years old, Japanese from Tohoku. Medium-low pitch, still clear and firm for her age. Calm and measured. Medium pace.",
+     "kind": "oldf",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "ja_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4095,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Japanese",
+     "native": "かなり高齢の女性、87歳くらい、日本人。やや低めの声、かすれて乾いている。ぶっきらぼうで素っ気ない。ゆったりした話し方。",
+     "en": "Very old woman, about 87 years old, Japanese. Medium-low pitch, creaky and dry. Gruff, dry. Relaxed pace.",
+     "kind": "oldf",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "ja_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4096,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "ko": {
+   "model": "Korean",
+   "whisper": "ko",
+   "calm": " 차분하고 편안한 말투, 보통 음량, 헤드셋 마이크 가까이에서 친구들과 이야기하는 중.",
+   "ref": "음, 잘 모르겠어. 아마 또 롱으로 올 것 같아, 지난번처럼. 잠깐 기다리면서 보자. 근데 폭탄은 누가 갖고 있어?",
+   "bake": "응, 그러니까, 이번 라운드는 천천히 하자. 쟤네 돈 없으니까, 음, 아마 그냥 우리 쪽으로 달려올 거야.",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "Korean",
+     "native": "남자아이, 12세 정도, 한국인. 아직 변성기가 오지 않은 중학생 남자아이 목소리. 가볍고 중간보다 약간 높으며 맑음. 조용하고 조금 수줍음. 보통 속도.",
+     "en": "Boy, about 12 years old, Korean. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Medium pace.",
+     "kind": "pre",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "ko_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4097,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Seoul",
+     "native": "남자아이, 13세 정도, 서울 출신. 아직 변성기가 오지 않은 중학생 남자아이 목소리. 가볍고 중간보다 약간 높으며 맑음. 차분하고 자신감 있음. 약간 빠른 속도.",
+     "en": "Boy, about 13 years old, Korean from Seoul. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Steady and sure of itself. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "steady",
+     "pace": "pfast",
+     "name": "ko_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4098,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Busan",
+     "native": "남자아이, 13세 정도, 부산 출신. 변성기 중. 대체로 가볍고 중간 높이의 목소리인데, 가끔 갑자기 낮아지거나 말하다가 중간에 삑사리가 남. 밝고 수다스러움. 여유 있는 속도.",
+     "en": "Boy, about 13 years old, Korean from Busan. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Relaxed pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "prelaxed",
+     "name": "ko_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4099,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Korean from Daegu",
+     "native": "남자아이, 14세 정도, 대구 출신. 변성기 중. 대체로 가볍고 중간 높이의 목소리인데, 가끔 갑자기 낮아지거나 말하다가 중간에 삑사리가 남. 밋밋하고 조금 지루한 느낌. 약간 빠른 속도.",
+     "en": "Boy, about 14 years old, Korean from Daegu. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "ko_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4100,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Korean from Jeolla",
+     "native": "남자아이, 14세 정도, 전라도 출신. 변성기 중. 대체로 가볍고 중간 높이의 목소리인데, 가끔 갑자기 낮아지거나 말하다가 중간에 삑사리가 남. 의욕적이고 열정적임. 보통 속도.",
+     "en": "Boy, about 14 years old, Korean from Jeolla. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Eager, keen. Medium pace.",
+     "kind": "crack",
+     "delivery": "eager",
+     "pace": "pmed",
+     "name": "ko_km14b",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4101,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Korean",
+     "native": "여자아이, 12세 정도, 한국인. 중학생 여자아이 목소리. 가볍고 맑으며 중간보다 약간 높음. 조용하고 조금 수줍음. 보통 속도.",
+     "en": "Girl, about 12 years old, Korean. A young teen girl's voice: light and clear, medium-high pitch. Quiet, a little shy. Medium pace.",
+     "kind": "girl",
+     "delivery": "shy",
+     "pace": "pmed",
+     "name": "ko_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4102,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Seoul",
+     "native": "여자아이, 13세 정도, 서울 출신. 중학생 여자아이 목소리. 가볍고 맑으며 중간보다 약간 높음. 차분하고 자신감 있음. 약간 빠른 속도.",
+     "en": "Girl, about 13 years old, Korean from Seoul. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "pfast",
+     "name": "ko_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4103,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Busan",
+     "native": "여자아이, 14세 정도, 부산 출신. 중학생 여자아이 목소리. 가볍고 맑으며 중간보다 약간 높음. 밝고 수다스러움. 여유 있는 속도.",
+     "en": "Girl, about 14 years old, Korean from Busan. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "prelaxed",
+     "name": "ko_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4104,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Daegu",
+     "native": "여자아이, 15세 정도, 대구 출신. 중학생 여자아이 목소리. 가볍고 맑으며 중간보다 약간 높음. 밋밋하고 조금 지루한 느낌. 약간 빠른 속도.",
+     "en": "Girl, about 15 years old, Korean from Daegu. A young teen girl's voice: light and clear, medium-high pitch. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "ko_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4105,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Jeolla",
+     "native": "아주 연로한 할아버지, 76세 정도, 전라도 출신. 약간 낮은 목소리, 가늘고 약간 떨림. 유쾌함. 느린 속도.",
+     "en": "Very old man, about 76 years old, Korean from Jeolla. Medium-low pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "ko_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4106,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean",
+     "native": "아주 연로한 할아버지, 80세 정도, 한국인. 낮은 목소리, 걸걸하고 거침. 무뚝뚝하고 건조함. 여유 있는 속도.",
+     "en": "Very old man, about 80 years old, Korean. Low pitch, rough and gravelly. Gruff, dry. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "ko_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4107,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Seoul",
+     "native": "아주 연로한 할아버지, 84세 정도, 서울 출신. 약간 낮은 목소리, 나이에 비해 아직 또렷하고 힘 있음. 차분하고 신중함. 보통 속도.",
+     "en": "Very old man, about 84 years old, Korean from Seoul. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "kind": "oldm",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "ko_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4108,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Busan",
+     "native": "아주 연로한 할아버지, 88세 정도, 부산 출신. 낮은 목소리, 숨소리가 많고 약간 숨참. 느리고 곰곰이 생각하며 말함. 느린 속도.",
+     "en": "Very old man, about 88 years old, Korean from Busan. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "ko_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4109,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Daegu",
+     "native": "아주 연로한 할머니, 77세 정도, 대구 출신. 약간 낮은 목소리, 나이에 비해 아직 또렷하고 힘 있음. 차분하고 신중함. 보통 속도.",
+     "en": "Very old woman, about 77 years old, Korean from Daegu. Medium-low pitch, still clear and firm for her age. Calm and measured. Medium pace.",
+     "kind": "oldf",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "ko_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4110,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean from Jeolla",
+     "native": "아주 연로한 할머니, 82세 정도, 전라도 출신. 약간 낮은 목소리, 갈라지고 건조함. 무뚝뚝하고 건조함. 여유 있는 속도.",
+     "en": "Very old woman, about 82 years old, Korean from Jeolla. Medium-low pitch, creaky and dry. Gruff, dry. Relaxed pace.",
+     "kind": "oldf",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "ko_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4111,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Korean",
+     "native": "아주 연로한 할머니, 87세 정도, 한국인. 보통 높이의 목소리, 따뜻하고 부드러움. 느리고 곰곰이 생각하며 말함. 느린 속도.",
+     "en": "Very old woman, about 87 years old, Korean. Medium pitch, warm and soft. Slow and deliberate. Slow pace.",
+     "kind": "oldf",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "ko_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4112,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "pt": {
+   "model": "Portuguese",
+   "whisper": "pt",
+   "calm": " Calmo, relaxado, volume normal, perto do microfone do headset, conversando com amigos.",
+   "ref": "ah, sei lá. acho que eles vão pro longo de novo, que nem da última vez. dá pra esperar um pouco e ver, né? quem tá com a bomba, aliás?",
+   "bake": "é, então, acho que a gente joga devagar esse round. eles tão sem grana, então, é, eles vão vir correndo pra cima da gente.",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "Brazilian",
+     "native": "Menino, uns 12 anos, brasileiro. Voz de um adolescente novinho que ainda não mudou: leve, médio-aguda, clara. Tranquilo e seguro. Ritmo tranquilo.",
+     "en": "Boy, about 12 years old, Brazilian. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Steady and sure of itself. Relaxed pace.",
+     "kind": "pre",
+     "delivery": "steady",
+     "pace": "prelaxed",
+     "name": "pt_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4113,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Portuguese",
+     "native": "Menino, uns 13 anos, português. Voz de um adolescente novinho que ainda não mudou: leve, médio-aguda, clara. Alegre e falante. Ritmo um pouco rápido.",
+     "en": "Boy, about 13 years old, Portuguese. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Bright and chatty. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "pt_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4114,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian from São Paulo",
+     "native": "Menino, uns 13 anos, paulista. A voz está mudando: quase sempre leve, num tom médio, de vez em quando desce ou falha para cima no meio de uma palavra. Monótono, parece meio entediado. Ritmo normal.",
+     "en": "Boy, about 13 years old, Brazilian from São Paulo. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Flat, a little bored-sounding. Medium pace.",
+     "kind": "crack",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "pt_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4115,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Brazilian from Rio",
+     "native": "Menino, uns 14 anos, carioca. A voz está mudando: quase sempre leve, num tom médio, de vez em quando desce ou falha para cima no meio de uma palavra. Animado, empolgado. Ritmo normal.",
+     "en": "Boy, about 14 years old, Brazilian from Rio. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Eager, keen. Medium pace.",
+     "kind": "crack",
+     "delivery": "eager",
+     "pace": "pmed",
+     "name": "pt_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4116,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Portuguese from Porto",
+     "native": "Menino, uns 15 anos, do Porto. A voz quase já mudou: mais grave que a de uma criança, mas ainda um pouco leve e fina. Quieto, meio tímido. Ritmo um pouco rápido.",
+     "en": "Boy, about 15 years old, Portuguese from Porto. His voice has nearly broken: lower than a child's but still a little light and thin. Quiet, a little shy. Slightly fast pace.",
+     "kind": "settling",
+     "delivery": "shy",
+     "pace": "pfast",
+     "name": "pt_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "id": 4117,
+     "limits": {
+      "hz": [
+       105,
+       215
+      ],
+      "bake_hz": [
+       100,
+       225
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian from the Northeast",
+     "native": "Menina, uns 12 anos, nordestina. Voz de uma adolescente novinha: leve e clara, médio-aguda. Tranquilo e seguro. Ritmo tranquilo.",
+     "en": "Girl, about 12 years old, Brazilian from the Northeast. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "prelaxed",
+     "name": "pt_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4118,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian",
+     "native": "Menina, uns 13 anos, brasileira. Voz de uma adolescente novinha: leve e clara, médio-aguda. Alegre e falante. Ritmo um pouco rápido.",
+     "en": "Girl, about 13 years old, Brazilian. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "pt_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4119,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Portuguese",
+     "native": "Menina, uns 14 anos, portuguesa. Voz de uma adolescente novinha: leve e clara, médio-aguda. Monótono, parece meio entediado. Ritmo normal.",
+     "en": "Girl, about 14 years old, Portuguese. A young teen girl's voice: light and clear, medium-high pitch. Flat, a little bored-sounding. Medium pace.",
+     "kind": "girl",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "pt_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4120,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian from São Paulo",
+     "native": "Menina, uns 15 anos, paulista. Voz de uma adolescente novinha: leve e clara, médio-aguda. Animado, empolgado. Ritmo normal.",
+     "en": "Girl, about 15 years old, Brazilian from São Paulo. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Medium pace.",
+     "kind": "girl",
+     "delivery": "eager",
+     "pace": "pmed",
+     "name": "pt_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4121,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian from Rio",
+     "native": "Homem muito idoso, uns 76 anos, carioca. Voz grave, áspera e arranhada. Ranzinza, seco. Ritmo tranquilo.",
+     "en": "Very old man, about 76 years old, Brazilian from Rio. Low pitch, rough and gravelly. Gruff, dry. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "pt_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4122,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Portuguese from Porto",
+     "native": "Homem muito idoso, uns 80 anos, do Porto. Voz médio-grave, ainda clara e firme para a idade. Calmo e pausado. Ritmo normal.",
+     "en": "Very old man, about 80 years old, Portuguese from Porto. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "kind": "oldm",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "pt_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4123,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian from the Northeast",
+     "native": "Homem muito idoso, uns 84 anos, nordestino. Voz grave, soprosa, um pouco ofegante. Lento e pensativo. Ritmo lento.",
+     "en": "Very old man, about 84 years old, Brazilian from the Northeast. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "pt_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4124,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian",
+     "native": "Homem muito idoso, uns 88 anos, brasileiro. Voz médio-grave, rouca e seca. Ranzinza, seco. Ritmo lento.",
+     "en": "Very old man, about 88 years old, Brazilian. Medium-low pitch, creaky and dry. Gruff, dry. Slow pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "pslow",
+     "name": "pt_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4125,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Portuguese",
+     "native": "Mulher muito idosa, uns 77 anos, portuguesa. Voz médio-grave, rouca e seca. Ranzinza, seco. Ritmo tranquilo.",
+     "en": "Very old woman, about 77 years old, Portuguese. Medium-low pitch, creaky and dry. Gruff, dry. Relaxed pace.",
+     "kind": "oldf",
+     "delivery": "gruff",
+     "pace": "prelaxed",
+     "name": "pt_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4126,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian from São Paulo",
+     "native": "Mulher muito idosa, uns 82 anos, paulista. Voz média, quente e suave. Lento e pensativo. Ritmo lento.",
+     "en": "Very old woman, about 82 years old, Brazilian from São Paulo. Medium pitch, warm and soft. Slow and deliberate. Slow pace.",
+     "kind": "oldf",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "pt_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4127,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Brazilian from Rio",
+     "native": "Mulher muito idosa, uns 87 anos, carioca. Voz médio-grave, soprosa, um pouco ofegante. Bem-humorado. Ritmo lento.",
+     "en": "Very old woman, about 87 years old, Brazilian from Rio. Medium-low pitch, breathy, a little wheezy. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "pt_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4128,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "ru": {
+   "model": "Russian",
+   "whisper": "ru",
+   "calm": " Спокойно, расслабленно, обычная громкость, близко к микрофону гарнитуры, разговаривает с друзьями.",
+   "ref": "да не знаю. по-моему, они опять на длину пойдут, как в прошлый раз. давай подождём немного, посмотрим. у кого бомба, кстати?",
+   "bake": "да, короче, я думаю, этот раунд играем медленно. у них денег нет, так что, э-э, они просто побегут прямо на нас.",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "Russian",
+     "native": "Мальчик, около 12 лет, русский. Голос младшего подростка, ещё не ломался: лёгкий, средне-высокий, чистый. Бойко и разговорчиво. Обычный темп.",
+     "en": "Boy, about 12 years old, Russian. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Bright and chatty. Medium pace.",
+     "kind": "pre",
+     "delivery": "bright",
+     "pace": "pmed",
+     "name": "ru_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4129,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from Moscow",
+     "native": "Мальчик, около 13 лет, москвич. Голос младшего подростка, ещё не ломался: лёгкий, средне-высокий, чистый. Монотонно, немного скучающе. Обычный темп.",
+     "en": "Boy, about 13 years old, Russian from Moscow. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Flat, a little bored-sounding. Medium pace.",
+     "kind": "pre",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "ru_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4130,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from St. Petersburg",
+     "native": "Мальчик, около 13 лет, из Петербурга. У него ломается голос: в основном лёгкий, средней высоты, иногда срывается вниз или даёт петуха посреди слова. Увлечённо, с азартом. Немного быстрый темп.",
+     "en": "Boy, about 13 years old, Russian from St. Petersburg. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Eager, keen. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "ru_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4131,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Russian from Siberia",
+     "native": "Мальчик, около 14 лет, из Сибири. У него ломается голос: в основном лёгкий, средней высоты, иногда срывается вниз или даёт петуха посреди слова. Бойко и разговорчиво. Неторопливый темп.",
+     "en": "Boy, about 14 years old, Russian from Siberia. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Relaxed pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "prelaxed",
+     "name": "ru_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4132,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Russian from the south of Russia",
+     "native": "Мальчик, около 14 лет, с юга России. У него ломается голос: в основном лёгкий, средней высоты, иногда срывается вниз или даёт петуха посреди слова. Спокойно и уверенно. Немного быстрый темп.",
+     "en": "Boy, about 14 years old, Russian from the south of Russia. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "steady",
+     "pace": "pfast",
+     "name": "ru_km14b",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4133,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Russian",
+     "native": "Девочка, около 12 лет, русская. Голос девочки-подростка: лёгкий и чистый, средне-высокий. Бойко и разговорчиво. Обычный темп.",
+     "en": "Girl, about 12 years old, Russian. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Medium pace.",
+     "kind": "girl",
+     "delivery": "bright",
+     "pace": "pmed",
+     "name": "ru_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4134,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from Moscow",
+     "native": "Девочка, около 13 лет, москвичка. Голос девочки-подростка: лёгкий и чистый, средне-высокий. Монотонно, немного скучающе. Обычный темп.",
+     "en": "Girl, about 13 years old, Russian from Moscow. A young teen girl's voice: light and clear, medium-high pitch. Flat, a little bored-sounding. Medium pace.",
+     "kind": "girl",
+     "delivery": "flat",
+     "pace": "pmed",
+     "name": "ru_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4135,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from St. Petersburg",
+     "native": "Девочка, около 14 лет, из Петербурга. Голос девочки-подростка: лёгкий, средне-высокий, немного неуверенный, иногда дрожит на слове. Увлечённо, с азартом. Немного быстрый темп.",
+     "en": "Girl, about 14 years old, Russian from St. Petersburg. A young teen girl's voice: light, medium-high pitch, a little unsteady, now and then it wavers on a word. Eager, keen. Slightly fast pace.",
+     "kind": "gunsteady",
+     "delivery": "eager",
+     "pace": "pfast",
+     "name": "ru_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4136,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 5.0,
+      "slew": 76,
+      "even": false
+     }
+    },
+    {
+     "place": "Russian from Siberia",
+     "native": "Девочка, около 15 лет, из Сибири. Голос девочки-подростка: лёгкий и чистый, средне-высокий. Тихо, немного застенчиво. Неторопливый темп.",
+     "en": "Girl, about 15 years old, Russian from Siberia. A young teen girl's voice: light and clear, medium-high pitch. Quiet, a little shy. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "shy",
+     "pace": "prelaxed",
+     "name": "ru_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4137,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from the south of Russia",
+     "native": "Очень пожилой мужчина, около 76 лет, с юга России. Средне-низкий голос, для своих лет ещё ясный и твёрдый. Спокойно и размеренно. Обычный темп.",
+     "en": "Very old man, about 76 years old, Russian from the south of Russia. Medium-low pitch, still clear and firm for his age. Calm and measured. Medium pace.",
+     "kind": "oldm",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "ru_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4138,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian",
+     "native": "Очень пожилой мужчина, около 80 лет, русский. Низкий голос, с придыханием, немного одышливый. Медленно и обстоятельно. Медленный темп.",
+     "en": "Very old man, about 80 years old, Russian. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "ru_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4139,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from Moscow",
+     "native": "Очень пожилой мужчина, около 84 лет, москвич. Средне-низкий голос, скрипучий и сухой. Ворчливо, сухо. Медленный темп.",
+     "en": "Very old man, about 84 years old, Russian from Moscow. Medium-low pitch, creaky and dry. Gruff, dry. Slow pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "pslow",
+     "name": "ru_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4140,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from St. Petersburg",
+     "native": "Очень пожилой мужчина, около 88 лет, из Петербурга. Низкий голос, сиплый. Бодро. Неторопливый темп.",
+     "en": "Very old man, about 88 years old, Russian from St. Petersburg. Low pitch, hoarse. Cheerful. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "prelaxed",
+     "name": "ru_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4141,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from Siberia",
+     "native": "Очень пожилая женщина, около 77 лет, из Сибири. Средний голос, тёплый и мягкий. Медленно и обстоятельно. Медленный темп.",
+     "en": "Very old woman, about 77 years old, Russian from Siberia. Medium pitch, warm and soft. Slow and deliberate. Slow pace.",
+     "kind": "oldf",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "ru_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4142,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian from the south of Russia",
+     "native": "Очень пожилая женщина, около 82 лет, с юга России. Средне-низкий голос, с придыханием, немного одышливый. Бодро. Медленный темп.",
+     "en": "Very old woman, about 82 years old, Russian from the south of Russia. Medium-low pitch, breathy, a little wheezy. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "ru_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4143,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Russian",
+     "native": "Очень пожилая женщина, около 87 лет, русская. Средний голос, тонкий и чуть дрожащий. Бодро. Медленный темп.",
+     "en": "Very old woman, about 87 years old, Russian. Medium pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "ru_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4144,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  },
+  "zh": {
+   "model": "Chinese",
+   "whisper": "zh",
+   "calm": "平静，放松，正常音量，离耳机麦克风很近，在和朋友聊天。",
+   "ref": "嗯，我也不知道。我觉得他们可能又要走长廊了，跟上次一样。我们先等一下，看看情况吧。对了，炸弹在谁身上？",
+   "bake": "嗯，那个，我觉得这局我们慢慢打吧。他们没钱了，所以，呃，他们应该会直接冲过来。",
+   "native_cast": true,
+   "voices": [
+    {
+     "place": "Chinese",
+     "native": "男孩，大约12岁，中国人。刚上初中、还没变声的少年声音，轻快、中等偏高、清亮。平淡，听起来有点无聊。语速稍快。",
+     "en": "Boy, about 12 years old, Chinese. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "pre",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "zh_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "id": 4145,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Taiwanese",
+     "native": "男孩，大约13岁，台湾人。刚上初中、还没变声的少年声音，轻快、中等偏高、清亮。很积极，很有劲头。语速从容。",
+     "en": "Boy, about 13 years old, Taiwanese. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Relaxed pace.",
+     "kind": "pre",
+     "delivery": "eager",
+     "pace": "prelaxed",
+     "name": "zh_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4146,
+     "limits": {
+      "hz": [
+       185,
+       320
+      ],
+      "bake_hz": [
+       180,
+       330
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Beijing",
+     "native": "男孩，大约13岁，北京人。正在变声期：声音大多偏轻、音调中等，偶尔会突然变低，或者说到一半破音往上跳。活泼爱说话。语速稍快。",
+     "en": "Boy, about 13 years old, Chinese from Beijing. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Slightly fast pace.",
+     "kind": "crack",
+     "delivery": "bright",
+     "pace": "pfast",
+     "name": "zh_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "id": 4147,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Chinese from Sichuan",
+     "native": "男孩，大约14岁，四川人。正在变声期：声音大多偏轻、音调中等，偶尔会突然变低，或者说到一半破音往上跳。沉稳自信。语速正常。",
+     "en": "Boy, about 14 years old, Chinese from Sichuan. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Medium pace.",
+     "kind": "crack",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "zh_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "id": 4148,
+     "limits": {
+      "hz": [
+       115,
+       290
+      ],
+      "bake_hz": [
+       110,
+       300
+      ],
+      "sd": 5.4,
+      "slew": 84,
+      "even": false
+     }
+    },
+    {
+     "place": "Chinese from Guangdong",
+     "native": "男孩，大约15岁，广东人。变声快结束了：比小孩低，但还有点轻、有点细。活泼爱说话。语速正常。",
+     "en": "Boy, about 15 years old, Chinese from Guangdong. His voice has nearly broken: lower than a child's but still a little light and thin. Bright and chatty. Medium pace.",
+     "kind": "settling",
+     "delivery": "bright",
+     "pace": "pmed",
+     "name": "zh_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "id": 4149,
+     "limits": {
+      "hz": [
+       105,
+       215
+      ],
+      "bake_hz": [
+       100,
+       225
+      ],
+      "sd": 4.2,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Shanghai",
+     "native": "女孩，大约12岁，上海人。初中女生的声音，轻快清亮，音调中等偏高。平淡，听起来有点无聊。语速稍快。",
+     "en": "Girl, about 12 years old, Chinese from Shanghai. A young teen girl's voice: light and clear, medium-high pitch. Flat, a little bored-sounding. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "flat",
+     "pace": "pfast",
+     "name": "zh_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "id": 4150,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese",
+     "native": "女孩，大约13岁，中国人。初中女生的声音，轻快清亮，音调中等偏高。很积极，很有劲头。语速从容。",
+     "en": "Girl, about 13 years old, Chinese. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Relaxed pace.",
+     "kind": "girl",
+     "delivery": "eager",
+     "pace": "prelaxed",
+     "name": "zh_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "id": 4151,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Taiwanese",
+     "native": "女孩，大约14岁，台湾人。初中女生的声音，轻快清亮，音调中等偏高。安静，有点害羞。语速稍快。",
+     "en": "Girl, about 14 years old, Taiwanese. A young teen girl's voice: light and clear, medium-high pitch. Quiet, a little shy. Slightly fast pace.",
+     "kind": "girl",
+     "delivery": "shy",
+     "pace": "pfast",
+     "name": "zh_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "id": 4152,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Beijing",
+     "native": "女孩，大约15岁，北京人。初中女生的声音，轻快清亮，音调中等偏高。沉稳自信。语速正常。",
+     "en": "Girl, about 15 years old, Chinese from Beijing. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Medium pace.",
+     "kind": "girl",
+     "delivery": "steady",
+     "pace": "pmed",
+     "name": "zh_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "id": 4153,
+     "limits": {
+      "hz": [
+       195,
+       320
+      ],
+      "bake_hz": [
+       190,
+       330
+      ],
+      "sd": 4.4,
+      "slew": 64,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Sichuan",
+     "native": "高龄老爷爷，大约76岁，四川人。低沉的声音，气声重，有点喘。慢条斯理。语速慢。",
+     "en": "Very old man, about 76 years old, Chinese from Sichuan. Low pitch, breathy, a little wheezy. Slow and deliberate. Slow pace.",
+     "kind": "oldm",
+     "delivery": "slowd",
+     "pace": "pslow",
+     "name": "zh_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "id": 4154,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Guangdong",
+     "native": "高龄老爷爷，大约80岁，广东人。中低音，干涩发哑。有点倔，说话干脆。语速慢。",
+     "en": "Very old man, about 80 years old, Chinese from Guangdong. Medium-low pitch, creaky and dry. Gruff, dry. Slow pace.",
+     "kind": "oldm",
+     "delivery": "gruff",
+     "pace": "pslow",
+     "name": "zh_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "id": 4155,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Shanghai",
+     "native": "高龄老爷爷，大约84岁，上海人。低沉的声音，嘶哑。乐呵呵的。语速从容。",
+     "en": "Very old man, about 84 years old, Chinese from Shanghai. Low pitch, hoarse. Cheerful. Relaxed pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "prelaxed",
+     "name": "zh_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "id": 4156,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese",
+     "native": "高龄老爷爷，大约88岁，中国人。中低音，细而微微发抖。乐呵呵的。语速慢。",
+     "en": "Very old man, about 88 years old, Chinese. Medium-low pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldm",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "zh_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "id": 4157,
+     "limits": {
+      "hz": [
+       85,
+       175
+      ],
+      "bake_hz": [
+       80,
+       185
+      ],
+      "sd": 4.4,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Taiwanese",
+     "native": "高龄老奶奶，大约77岁，台湾人。中低音，气声重，有点喘。乐呵呵的。语速慢。",
+     "en": "Very old woman, about 77 years old, Taiwanese. Medium-low pitch, breathy, a little wheezy. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "zh_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "id": 4158,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Beijing",
+     "native": "高龄老奶奶，大约82岁，北京人。中音，细而微微发抖。乐呵呵的。语速慢。",
+     "en": "Very old woman, about 82 years old, Chinese from Beijing. Medium pitch, thin and slightly shaky. Cheerful. Slow pace.",
+     "kind": "oldf",
+     "delivery": "cheerful",
+     "pace": "pslow",
+     "name": "zh_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "id": 4159,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    },
+    {
+     "place": "Chinese from Sichuan",
+     "native": "高龄老奶奶，大约87岁，四川人。中低音，以这个年纪来说还很清楚有力。平静稳重。语速正常。",
+     "en": "Very old woman, about 87 years old, Chinese from Sichuan. Medium-low pitch, still clear and firm for her age. Calm and measured. Medium pace.",
+     "kind": "oldf",
+     "delivery": "measured",
+     "pace": "pmed",
+     "name": "zh_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "id": 4160,
+     "limits": {
+      "hz": [
+       140,
+       250
+      ],
+      "bake_hz": [
+       135,
+       260
+      ],
+      "sd": 4.6,
+      "slew": 68,
+      "even": true
+     }
+    }
+   ]
+  }
+ }
+}
