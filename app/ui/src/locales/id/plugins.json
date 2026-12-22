@@ -118,7 +118,6 @@
   "documentCouldntLoaded": "Dokumen ini gagal dimuat.",
   "fileReadSaveCopy": "File ini hanya baca: “Simpan salinan” ke “Plugin-ku” dulu, lalu coba lagi",
   "tryGameSeeRun": "Coba {{name}} di game kamu untuk melihatnya jalan di sini. Baris lama tentangnya juga muncul.",
-  "tryMyGame": "Coba di game-ku",
   "typeName": "Ketik nama.",
   "useLettersNumbers": "Pakai huruf, angka, - dan _.",
   "useLettersNumbersName": "Pakai cuma huruf, angka, - dan _ di nama (tanpa spasi).",
@@ -156,6 +155,8 @@
   "menuPlayersOpenGuns": "Menu yang dibuka pemain dengan /guns lalu memilih.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Sesuatu tiap menit, dan sekali 5 detik setelah pemain masuk.",
+  "weaponTemplate": "Senjata kustom",
+  "weaponTemplateBlurb": "Bereaksi terhadap senjata kustom dari Studio senjata: kena tembak, kill, dan item yang diambil atau dipakai.",
   "nameWord": "nama",
   "fromIncludeFilesCount_other": "Dari {{count}} file include di game kamu, loner.inc dan ls_components.inc. {{nothing}}",
   "fromYourIncludeFiles": "Dari file include di game kamu, loner.inc dan ls_components.inc. {{nothing}}",
@@ -172,9 +173,8 @@
     "game": "Plugin game",
     "include": "File include"
   },
-  "barInfo": "Saat disimpan, versi sebelumnya tetap ada di Riwayat. “Compile” mengeceknya; “Coba di game-ku” memasangnya di game kamu dan me-restart map. {{save}} menyimpan, {{compile}} meng-compile.",
+  "barInfo": "Saat disimpan, versi sebelumnya tetap ada di Riwayat. “Compile” mengeceknya; “Tes main” memasangnya di game kamu dan me-restart map. {{save}} menyimpan, {{compile}} meng-compile.",
   "noHistory": "Belum ada versi lama: disimpan mulai pertama kali file disimpan di sini.",
-  "communityShareNote": "Komunitas tidak menerima plugin. Untuk membagikannya, posting .sma-nya sendiri di GameBanana atau AlliedModders ({{show}} di “Lainnya”). Untuk membagikan mode di sini, buat di <studio>Studio mode game</studio>.",
   "wholePlugin": "plugin utuh",
   "fromTemplate": "dari template",
   "guideWhat": {
@@ -250,5 +250,8 @@
     "searchEveryFunction": "cari semua fungsi",
     "definedOnLine": "Didefinisikan di baris {{line}} file ini."
   },
-  "draftFiles_other": "{{count}} file plugin"
+  "draftFiles_other": "{{count}} file plugin",
+  "publishNo": "Komunitas tidak menerima plugin: tidak ada yang menjalankan kode yang dibagikan di sana. Posting .sma-nya sendiri di GameBanana atau AlliedModders (“Tampilkan di…” di bawah “Lainnya”), atau buat mode-nya di Studio mode game untuk dipublikasikan.",
+  "sendNo": "Plugin tidak dikirim ke server dari sini: “Ekspor…” membuat file-nya untuk kamu pasang sendiri di server.",
+  "exportMenuNote": "File berisi plugin, untuk dikirim ke orang lain atau dipasang di server"
 }

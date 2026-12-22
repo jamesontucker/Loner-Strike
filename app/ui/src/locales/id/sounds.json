@@ -112,6 +112,8 @@
   "moved": "Dipindahkan",
   "nameOn": "{{name}} aktif",
   "nameOff": "{{name}} nonaktif",
+  "turningOn": "Mengaktifkan {{name}}…",
+  "turningOff": "Mematikan {{name}}…",
   "byAuthor": "oleh {{author}}",
   "nextMapNote": "Perubahan suara mulai di map berikutnya.",
   "turning": {

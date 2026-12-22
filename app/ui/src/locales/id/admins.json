@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "Gagal memuat daftar ban."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Ban berwaktu juga berakhir kalau server di-restart.",
+    "timedBanKept": " Ban ini tetap berlaku setelah restart dan update: Loner-Strike memasangnya lagi selama app terbuka.",
     "ban": "Ban",
     "banned": "Di-ban",
     "banForMinutes_other": "Ban {{player}} selama {{count}} menit? Dia di-kick kalau sedang main.",
@@ -119,13 +119,19 @@
     "unban": "Unban",
     "unbanning": "Meng-unban…",
     "unban2": "Unban {{player}}?",
-    "nobodyIsBannedForGood": "Tidak ada yang di-ban permanen.",
-    "bansForASetTime": "Ban berwaktu berlaku sampai habis atau server di-restart, jadi tidak ditampilkan di sini. Untuk mencabutnya lebih awal, restart game atau server.",
+    "nobodyIsBanned": "Tidak ada yang di-ban.",
+    "timedBansListed": "Ban dengan waktu tertentu menampilkan sisa waktunya. Restart, update atau crash tidak mengakhirinya: Loner-Strike memasangnya lagi selama app terbuka.",
+    "leftMinutes_other": "sisa {{count}} mnt",
+    "leftHours_other": "sisa {{count}} jam",
+    "leftDays_other": "sisa {{count}} hari",
+    "byName": " · oleh {{name}}",
     "moderatorsBanForUpTo": " Moderator bisa ban paling lama seminggu; Admin atau pemilik yang bisa mencabut ban permanen.",
     "unbanned": "Di-unban"
   },
   "playerHistory": {
     "playerHistory": "Riwayat pemain",
+    "bannedLeft": "Di-ban · {{left}}",
+    "unbanFirst": "Unban dulu pemain ini sebelum memberi peran.",
     "everyoneWhosJoinedNewestFirst": "Semua yang pernah masuk, yang terbaru di atas.",
     "everyoneWhosJoinedNewestFirst2": "Semua yang pernah masuk, yang terbaru di atas. Beri peran atau ban seseorang dalam sekali klik.",
     "makeAnOwnerOwnersCan": "Jadikan {{name}} pemilik? Pemilik bisa mengubah setting server dan menjalankan perintah konsol.",

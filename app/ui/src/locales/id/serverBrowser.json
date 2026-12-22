@@ -38,7 +38,9 @@
     "map": "Map",
     "latency": "Ping",
     "peopleOfSlots_other": "{{count}} orang dari {{slots}} slot",
-    "joiningBusy": "Masuk ke {{server}}…"
+    "joiningBusy": "Masuk ke {{server}}…",
+    "restartToJoin": "Counter-Strike sedang terbuka, dan tidak dijalankan lewat Steam, jadi tidak bisa pindah server. Tutup lalu jalankan lagi di {{server}}? Semua yang belum disimpan di game hilang, dan siapa pun di game yang kamu host akan terputus.",
+    "restartAndJoin": "Restart dan gabung"
   },
   "filterBar": {
     "game": "Game",
@@ -91,7 +93,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Belum ada server di daftar. Host satu di “Server” dan aktifkan “Di daftar server Loner-Strike” di tab “Siapa yang bisa masuk”.",
+    "noServersAreOnThe": "Belum ada server di daftar. Buat satu di “Host › Server baru” dan aktifkan “Di daftar server Loner-Strike” di tab “Siapa yang bisa masuk”.",
     "noFavoritesYetAddA": "Belum ada favorit. Tambahkan server lewat alamatnya, atau pilih satu di tab lain dan tekan “Tambah ke favorit”.",
     "serversYouJoinFromHere": "Server yang kamu masuki dari sini muncul di sini.",
     "noGamesFoundOnYour": "Tidak ada game di jaringanmu. Pastikan game sedang jalan di komputer lain dan kalian di Wi-Fi yang sama, lalu klik “Muat ulang semua”."

@@ -1,0 +1,143 @@
+{
+  "title": "Teman bot",
+  "row": {
+    "label": "Teman bot",
+    "change": "Ubah",
+    "hide": "Sembunyikan",
+    "info": "Bot yang kamu suka atau kamu buat (orang sungguhan ada di “Main bareng teman”). Centang siapa yang ikut ke game ini.",
+    "none": "Belum ada teman bot. Tambahkan setelah game, atau buat di halaman “Orang bot”.",
+    "count": "Yang ikut: {{count}} (maks. {{max}})",
+    "countNote": "Teman bot dihitung dalam jumlah bot: {{bots}} bot berarti {{friends}} teman dan {{rest}} bot lain.",
+    "countOver": "Cuma ada {{bots}} bot di game ini: yang ikut {{bots}} teman pertama (yang dicentang “Selalu ajak” duluan).",
+    "max": "Maksimal 8 teman bisa ikut sekaligus. Hapus centang satu untuk mengajak yang lain.",
+    "invite": "Ajak {{name}}",
+    "always": "Selalu ajak",
+    "alwaysInfo": "Ikut duluan kalau jumlah bot kurang.",
+    "team": "Tim untuk {{name}}",
+    "teams": {
+      "with": "Bareng kamu",
+      "against": "Lawan kamu",
+      "random": "Acak"
+    },
+    "manage": "Kelola teman",
+    "saving": "Menyimpan…"
+  },
+  "kinds": {
+    "bot": "Ketemu di game",
+    "made": "Buatan sendiri",
+    "real": "Meniru pemain asli"
+  },
+  "last": {
+    "title": "Siapa saja di game terakhirmu",
+    "note": "Map {{map}}, {{when}}. Tambahkan bot untuk menjadikannya teman.",
+    "kd": "{{kills}} kill, {{deaths}} mati",
+    "add": "Tambah teman",
+    "adding": "Menambahkan…",
+    "isFriend": "Teman",
+    "full": "Daftarmu sudah penuh (32). Hapus satu teman untuk menambah yang lain.",
+    "added": "{{name}} sekarang temanmu.",
+    "likes": {
+      "high": "Suka kamu",
+      "mid": "Biasa saja",
+      "low": "Kurang suka"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} berhenti berteman denganmu karena kebanyakan teamkill.",
+    "insult": "{{name}} berhenti berteman denganmu karena kebanyakan dihina.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Teman bot",
+    "loading": "Membaca teman bot kamu…",
+    "title": "Teman bot kamu",
+    "note": "{{count}} dari {{max}} teman. Teman main sesuai levelnya sendiri: tidak lebih jago dari bot lain dengan angka yang sama.",
+    "empty": "Belum ada teman bot. Tambahkan bot setelah game di “Main”, ketik /friend <nama> di game, atau buat di sini.",
+    "remove": "Hapus",
+    "removing": "Menghapus…",
+    "removeAsk": "Hapus {{name}} dari teman bot kamu? Riwayat main bareng kalian ikut terhapus. Bot ini mungkin masih muncul sebagai pemain tetap.",
+    "removed": "{{name}} bukan temanmu lagi.",
+    "export": "Ekspor",
+    "import": "Impor teman",
+    "importing": "Mengimpor…",
+    "imported": "{{name}} sekarang temanmu.",
+    "history": "{{games}} game bareng, terakhir {{when}}",
+    "historyNone": "Belum pernah main bareng",
+    "make": "Buat teman",
+    "full": "Daftarmu sudah penuh (32 teman).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "suka banget ngomong",
+      "sometimes": "kadang",
+      "rarely": "jarang",
+      "never": "tidak pernah (cuma mengetik)"
+    },
+    "micAuto": "Otomatis ({{habit}})",
+    "micAutoPlain": "Otomatis",
+    "micInfo": "Seberapa sering teman ini bicara lewat voice chat di game kamu, bukan mengetik. “Bicara vs ketik” di halaman “Bot” mengatur level umumnya; teman yang suka pakai mic bicara jauh lebih sering dari itu, yang pemalu kebanyakan mengetik. Otomatis mengikuti orangnya: seberapa cerewet, seberapa tua, seberapa suka pamer."
+  },
+  "make": {
+    "title": "Buat teman",
+    "note": "Kartu pemain seperti di Career: {{budget}} poin untuk aim, refleks, mental, kerja sama dan utility. Agresi gratis.",
+    "name": "Nama",
+    "kind": "Jenis",
+    "kindMade": "Karangan sendiri",
+    "kindReal": "Meniru pemain asli",
+    "realRule": "Berdasarkan pemain asli: chat-nya cuma soal kepribadian dan tidak pernah mengklaim apa pun tentang orang aslinya. Kalau kamu membagikannya, kamu yang bertanggung jawab.",
+    "arch": "Tipe orang",
+    "archNone": "Diacak dari nama",
+    "traits": "Sifat",
+    "traitAny": "Bebas",
+    "pos": "Posisi",
+    "gun": "Senjata",
+    "left": "Sisa poin: {{count}}",
+    "over": "Lewat budget: {{count}} poin",
+    "add": "Tambah teman",
+    "adding": "Menyimpan…",
+    "cancel": "Batal",
+    "added": "{{name}} sekarang temanmu."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Refleks",
+    "nerve": "Mental",
+    "teamwork": "Kerja sama",
+    "utility": "Utility",
+    "aggression": "Agresi"
+  },
+  "career": {
+    "recruitTitle": "Teman bot di tryout",
+    "recruitNote": "Teman kamu juga bisa ikut tryout. Kamu sudah kenal mereka, jadi angkanya kelihatan.",
+    "recruit": "Bawa ke tryout",
+    "recruiting": "Menyimpan…",
+    "recruited": "{{name}} ikut tryout.",
+    "there": "Di Career ini",
+    "mark": "Teman",
+    "none": "Belum ada teman bot. Buat di halaman “Orang bot”.",
+    "ringerTitle": "Pemain cabutan",
+    "ringerNote": "Teman bot menggantikan cuma untuk malam berikutnya, lalu pulang.",
+    "ringerShort": "Pemain inti kamu kurang: pemain cabutan bisa mengisinya.",
+    "friend": "Teman",
+    "sitout": "Duduk dulu",
+    "pickFriend": "Pilih teman",
+    "pickSitout": "Pilih siapa yang duduk dulu",
+    "bring": "Bawa pemain cabutan",
+    "bringing": "Menyimpan…",
+    "brought": "{{name}} main malam berikutnya sebagai pemain cabutan.",
+    "playing": "{{name}} jadi pemain cabutan kamu untuk malam berikutnya.",
+    "satOut": "{{name}} duduk dulu.",
+    "sendHome": "Suruh pulang",
+    "sending": "Menyimpan…",
+    "notNow": "Pemain cabutan cuma untuk scrim atau match berikutnya, sebelum dimulai."
+  },
+  "errors": {
+    "unreachable": "Tidak bisa terhubung ke app."
+  }
+}

@@ -388,7 +388,64 @@
     },
     "on": "Aktif",
     "playersTo": "sampai",
-    "detailsKind": "Detail · {{kind}}"
+    "detailsKind": "Detail · {{kind}}",
+    "weapons": {
+      "title": "Senjata kustom",
+      "help": "Apa yang ditawarkan mode ini dari Studio senjata: untuk dibeli (lewat /weapons: menu beli game tidak bisa menampilkan senjata baru), diberikan tiap spawn, atau nonaktif; harga atau sisi yang dikosongkan memakai milik senjata itu sendiri.",
+      "how": "Cara mode menawarkan {{name}}",
+      "buy": "Dibeli",
+      "spawn": "Tiap spawn",
+      "off": "Nonaktif",
+      "ownPrice": "harga sendiri",
+      "price": "Harga {{name}}",
+      "side": "Siapa yang bisa punya {{name}}",
+      "ownSide": "Sisi sendiri",
+      "both": "Keduanya",
+      "t": "Teroris",
+      "ct": "Counter-Teroris",
+      "add": "Tambah senjata…",
+      "makeFirst": "Buat senjata di Studio senjata dulu.",
+      "noneOn": "Belum ada senjata kustom di mode ini. Tambahkan yang dibuat di Studio senjata."
+    },
+    "classes": {
+      "title": "Kelas",
+      "none": "Tambahkan kelas buatan Studio kelas untuk ditawarkan mode ini. Kalau kosong, mode ini tidak punya kelas.",
+      "pick": "Cara pemain dapat kelas",
+      "when": "Kapan",
+      "change": "Pilihan baru berlaku",
+      "pickWord": {
+        "menu": "Pilih dari menu",
+        "team": "Per tim",
+        "random": "Acak",
+        "forced": "Diatur mode"
+      },
+      "pickNote": {
+        "menu": "Tiap pemain memilih dari menu (ketik /class untuk membukanya lagi).",
+        "team": "Tiap pemain dapat kelas pertama yang terdaftar untuk timnya.",
+        "random": "Tiap pemain dapat salah satunya secara acak.",
+        "forced": "Tidak ada yang memilih: node “Atur kelas” di mode ini yang membagikannya."
+      },
+      "whenWord": {
+        "spawn": "Tiap spawn",
+        "round": "Sekali per round"
+      },
+      "changeWord": {
+        "next": "Spawn berikutnya",
+        "now": "Langsung"
+      },
+      "whoMay": "Siapa yang boleh memilih {{name}}",
+      "whoGets": "Siapa yang dapat {{name}}",
+      "missing": "(tidak ada di game ini)",
+      "add": "Tambah kelas…",
+      "makeFirst": "Buat kelas di Studio kelas dulu."
+    },
+    "detailsWeapon": "Detail · Senjata",
+    "thisWeapon": "Logika senjata ini",
+    "weaponLogicTitle": "Logika senjata",
+    "weaponLogicNote": "Logika {{weapon}} (Studio senjata). Ini bukan mode: setelah di-compile, logika ini dimuat di semua mode dan hanya bereaksi pada event {{weapon}}, jadi hanya dimulai dari event senjata (“Saat senjata ini menembak”, “Saat senjata ini kena”, “Saat proyektil mendarat”…). Logika ini ikut bersama senjatanya saat kamu membagikannya atau mengirimnya ke server.",
+    "category": "Kategori",
+    "categoryNone": "Tidak ada (masuk ke “Mode lain”)",
+    "categoryNote": "Tempat mode ini tercantum di daftar mode dan di Menu mode. Disimpan bersama mode, jadi ikut terbawa saat dibagikan."
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -690,7 +747,10 @@
       "starterLibrary": "Pustaka awal",
       "myLibrary": "Pustakaku",
       "values": "Nilai",
-      "actions": "Aksi"
+      "actions": "Aksi",
+      "jailbreak": "Jailbreak",
+      "racing": "Balapan",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Field dari {{name}}.",
     "favorites": "Favorit"
@@ -921,7 +981,14 @@
     "runTheRealCompiler": "Jalankan compiler asli pada mode ini, tanpa menginstal atau memulai game ({{mod}}B atau F7)",
     "graphHasChanges": "Graph ini punya perubahan yang belum disimpan. Tetap mulai yang baru?",
     "thisGraphHasChangesThatArent": "Graph ini punya perubahan yang belum disimpan. Tetap buka contohnya?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logika senjata: “Compile” memasangnya; coba senjatanya di game",
+    "myWeaponLogic": "Logika senjata",
+    "backToWeapon": "Kembali ke Studio senjata",
+    "logicFor": "Logika untuk {{name}}",
+    "publishWeaponLogic": "Logika senjata dipublikasikan bersama senjatanya: pakai “Publikasikan…” di Studio senjata.",
+    "publishFixFirst": "Perbaiki masalahnya dulu: “Publikasikan” mengecek mode, lalu membagikannya.",
+    "sendNo": "Studio mode game belum bisa mengirim mode ke server. “Instal” memasangnya di game kamu sendiri."
   },
   "tabBar": {
     "graphs": "Graph",
@@ -1152,7 +1219,11 @@
     "moreForName": "Opsi lain untuk {{name}}",
     "nodes_other": "{{count}} node",
     "countAll_other": "{{count}} mode",
-    "countShown": "{{shown}} dari {{count}}"
+    "countShown": "{{shown}} dari {{count}}",
+    "weaponLogic": "Logika senjata",
+    "weaponLogicNote": "Ini milik senjata buatan Studio senjata. Ini bukan mode game: masing-masing jalan tiap kali senjatanya dipakai.",
+    "forWeapon": "Senjata: {{name}}",
+    "openWeapon": "Buka di Studio senjata"
   },
   "count": {
     "warnings_other": "{{count}} peringatan",
@@ -1296,7 +1367,7 @@
     },
     "quest": {
       "name": "Pemberi misi",
-      "blurb": "NPC memintamu mencari catatannya; bawa kembali dan kamu dibayar. Flag Ya/Tidak per pemain, percakapan dan benda interaktif."
+      "blurb": "NPC memintamu mencari catatan yang hilang; bawa kembali dan kamu dibayar. Flag per pemain, percakapan dan benda interaktif."
     },
     "exampleName": "{{name}} (contoh)",
     "tourName": "{{name}} (tur)"
@@ -1403,5 +1474,27 @@
       "color": "Warna {{number}}",
       "event": "Event {{number}}"
     }
+  },
+  "translations": {
+    "title": "Terjemahan",
+    "noTexts": "Belum ada pesan, menu atau teks HUD.",
+    "none_other": "{{count}} teks yang dibaca pemain. Tambahkan bahasa supaya tiap pemain membacanya dalam bahasa game mereka.",
+    "help": "Pemain membaca mode ini dalam bahasa game mereka. Yang tidak diterjemahkan tampil dalam bahasa Inggris.",
+    "count": "{{done}} dari {{count}}",
+    "open": "Terjemahkan…",
+    "intro": "Tulis pesan, teks HUD dan menu mode ini dalam bahasa lain. Tiap pemain membacanya dalam bahasa game mereka; yang dikosongkan tampil dalam bahasa Inggris. Teks yang dibangun dari nilai (Format teks, variabel) tetap apa adanya.",
+    "language": "Bahasa",
+    "add": "Tambah bahasa…",
+    "remove": "Hapus {{lang}}",
+    "pickFirst": "Tambahkan bahasa untuk mulai.",
+    "english": "Inggris",
+    "in": "{{text}} dalam {{lang}}",
+    "unused_other": "{{count}} terjemahan untuk teks yang sudah tidak ada di mode ini.",
+    "dropUnused": "Hapus semuanya",
+    "tooLong": "Terlalu panjang untuk ditampilkan game: {{bytes}} byte dari {{max}} (huruf beberapa bahasa butuh 2 atau 3). Persingkat.",
+    "note": "Menginstal mode menulis ini ke kamus dalam game-nya. “Ekspor untuk server mana pun” ikut membawanya.",
+    "done": "Selesai",
+    "exportSaveFirst": "Simpan mode dulu.",
+    "exportButton": "Ekspor…"
   }
 }

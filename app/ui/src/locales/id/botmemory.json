@@ -1,0 +1,135 @@
+{
+  "title": "Yang diingat bot",
+  "note": "Bot mengingat momen bareng kamu di “Main”, julukan yang mereka kasih ke kamu dan perasaan mereka ke kamu, dan sesekali mereka mengungkitnya. Semuanya tetap di komputer ini.",
+  "loading": "Memuat yang diingat bot…",
+  "unreachable": "Tidak bisa terhubung ke Loner-Strike. Coba lagi sebentar lagi.",
+  "saving": "Menyimpan…",
+  "clearing": "Membersihkan…",
+  "noGame": "Siapkan game kamu dulu: ingatan bot disimpan di sana.",
+  "switch": {
+    "title": "Bot mengingatmu",
+    "note": "Aktif: bot mengingat clutch, trade, kill pisau, teamkill, kata kasar dan janji, lalu sesekali mengungkitnya. Nonaktif: tidak ada yang baru diingat atau diungkit, dan yang sudah tersimpan tetap ada sampai kamu bersihkan. Aktif secara bawaan.",
+    "turnedOn": "Bot mengingatmu lagi.",
+    "turnedOff": "Bot tidak akan mengingat hal baru atau mengungkit apa pun."
+  },
+  "botsTitle": "Bot yang mengingatmu",
+  "botsNote_other": "{{count}} bot mengingat sesuatu tentang kamu. Ingatan buruk memudar lebih cepat dari yang baik.",
+  "find": "Cari bot",
+  "noMatch": "Tidak ada bot bernama “{{q}}” yang mengingatmu.",
+  "empty": "Belum ada bot yang mengingat apa pun tentang kamu.",
+  "emptyHow": "Mainkan beberapa game di “Main”: bot mengingat clutch bareng, trade, kill pisau, teamkill, kata kasar, drop yang kamu janjikan, dan hari-hari kalian main bareng.",
+  "nick": "memanggilmu “{{nick}}”",
+  "nickInfo": "Julukan yang sesekali dipakai bot ini untukmu. Ikut terhapus bersama ingatan bot lainnya saat kamu menghapusnya.",
+  "noMoments": "Belum ada momen untuk diceritakan, cuma waktu main bareng.",
+  "feeling": {
+    "loves": "{{bot}} suka banget sama kamu",
+    "likes": "{{bot}} suka sama kamu",
+    "neutral": "{{bot}} biasa saja sama kamu",
+    "dislikes": "{{bot}} kurang suka sama kamu",
+    "hates": "{{bot}} muak sama kamu"
+  },
+  "numbers": {
+    "days_other": "{{count}} hari bareng",
+    "noDays": "belum sehari penuh bareng",
+    "killedYou_other": "membunuhmu {{count}} kali",
+    "youKilled_other": "kamu membunuhnya {{count}} kali",
+    "lastSeen": "terakhir main bareng {{date}}"
+  },
+  "group": {
+    "clutch": "Clutch",
+    "trade": "Trade",
+    "promise": "Janji",
+    "knife": "Kill pisau",
+    "tk": "Teamkill",
+    "rude": "Kata kasar"
+  },
+  "moment": {
+    "clutch": "Kamu clutch 1v{{n}} bareng {{bot}} di map {{map}}",
+    "trade": "Kamu membalas kematian {{bot}} di map {{map}}",
+    "knife": "{{bot}} menusukmu pakai pisau di map {{map}}",
+    "knifed": "Kamu menusuk {{bot}} pakai pisau di map {{map}}",
+    "tk": "Kamu teamkill {{bot}} di map {{map}}",
+    "rude": "Kamu kasar ke {{bot}} di map {{map}}",
+    "kept": "Kamu janji drop senjata ke {{bot}} di map {{map}} dan menepatinya",
+    "broke": "Kamu janji drop senjata ke {{bot}} di map {{map}} tapi tidak pernah memberinya",
+    "when": "{{date}}",
+    "again": "lebih dari sekali",
+    "fadesGood_other": "memudar dalam {{count}} hari",
+    "fadesBad_other": "ingatan buruk: memudar dalam {{count}} hari"
+  },
+  "forget": {
+    "button": "Lupakan",
+    "title": "Bot ini melupakan momen ini saja, permanen.",
+    "busy": "Melupakan…",
+    "ask": "{{bot}} melupakan ini secara permanen: “{{what}}”. Ingatan bot ini yang lain tetap ada.",
+    "ok": "Lupakan",
+    "done": "{{bot}} sudah melupakannya."
+  },
+  "forgetMe": {
+    "button": "Lupakan aku",
+    "busy": "Melupakan…",
+    "note": "{{bot}} melupakan semua tentang kamu: momen, julukan dan perasaannya ke kamu.",
+    "ask": "{{bot}} melupakan semua tentang kamu secara permanen: setiap momen, julukan, hari-hari main bareng dan perasaannya ke kamu.",
+    "ok": "Lupakan aku",
+    "done": "{{bot}} sudah melupakanmu."
+  },
+  "clearAll": {
+    "title": "Bersihkan semua",
+    "note": "Semua bot di game kamu melupakan semua tentang kamu, permanen. Server kamu menyimpan ingatannya sendiri: bersihkan di tab “AI & suara” tiap server.",
+    "button": "Bersihkan semua",
+    "ask": "Semua bot di game kamu melupakan semua tentang kamu secara permanen: momen, julukan, hari-hari main bareng dan perasaan.",
+    "ok": "Bersihkan semua",
+    "done": "Semua bot sudah melupakanmu."
+  },
+  "servers": {
+    "title": "Bot mengingat pemain",
+    "note": "Bot di server ini mengingat pemainnya lewat Steam ID: momen bareng, julukan dan perasaan mereka ke pemain itu, dan sesekali mereka mengungkitnya. Aktif secara bawaan, server publik juga.",
+    "switchLabel": "Bot mengingat pemain di {{name}}",
+    "changedLive": "Diubah di {{name}}.",
+    "changedNext": "Disimpan: {{name}} memakainya saat start berikutnya.",
+    "clear": "Bersihkan",
+    "clearAsk": "Bot di {{name}} melupakan semua tentang setiap pemain di sana, permanen.",
+    "clearOk": "Bersihkan",
+    "cleared": "Bot di {{name}} sudah melupakan semua orang.",
+    "switchTitle": "Bot mengingat pemain server ini",
+    "clearTitle": "Bersihkan ingatan server ini",
+    "clearNote": "Bot di server ini melupakan semua tentang setiap pemain di sana, permanen."
+  },
+  "careerNote": "Career menyimpan ingatannya sendiri di save tiap Career (Pengaturan Career › Ingatan Ruang ganti).",
+  "link": "Yang diingat bot",
+  "linkNote": "Lihat dan bersihkan apa yang diingat bot tentang kamu (Bot › Ingatan), atau matikan.",
+  "friendsLink": "Yang diingat teman kamu",
+  "privacy": {
+    "title": "Privasi",
+    "memory": "Yang diingat bot",
+    "memoryNote": "Ingatan setiap bot tentang kamu, satu per satu: lupakan satu, suruh bot melupakanmu, atau bersihkan semua. Tombol milik server kamu juga ada di sana. Semuanya tetap di komputer ini.",
+    "open": "Lihat yang diingat bot"
+  },
+  "tab": "Ingatan",
+  "serversLine": "Bot di server kamu juga mengingat pemain: atur di tiap server (di tab “AI & suara” server itu).",
+  "filters": "Tampilkan",
+  "filter": {
+    "all": "Semua",
+    "likes": "Suka kamu",
+    "dislikes": "Tidak suka kamu",
+    "bad": "Punya ingatan buruk"
+  },
+  "feelShort": {
+    "loves": "Suka banget",
+    "likes": "Suka kamu",
+    "neutral": "Biasa saja",
+    "dislikes": "Kurang suka",
+    "hates": "Muak sama kamu",
+    "none": "Baru kenal"
+  },
+  "count_other": "{{count}} ingatan",
+  "countNone": "Belum ada momen",
+  "countBad_other": "{{count}} buruk",
+  "last": "terakhir main {{date}}",
+  "showing": "Menampilkan {{shown}} dari {{count}}",
+  "showMore_other": "Tampilkan {{count}} lagi",
+  "noFilterMatch": "Tidak ada bot yang cocok dengan filter itu.",
+  "remembersYou_other": "Mengingatmu: {{count}} ingatan",
+  "remembersYouNone": "Mengingatmu",
+  "remembersHide": "Sembunyikan yang diingat {{bot}}"
+}

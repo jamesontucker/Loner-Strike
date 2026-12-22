@@ -194,5 +194,10 @@
     "saving": "Menyimpan…"
   },
   "saved": "Tersimpan.",
+  "onDisk": {
+    "text": "Setting {{label}} berubah sejak halaman ini membacanya (game menyimpan config-nya saat ditutup). Mulai ulang dari setting yang baru, atau pertahankan pilihanmu? Menyimpan pilihanmu akan mengganti yang berubah.",
+    "reload": "Pakai setting yang baru",
+    "keep": "Pertahankan pilihanku"
+  },
   "seeThrough": "Transparan"
 }

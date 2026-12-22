@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Tidak bisa terhubung ke app. Coba lagi.",
     "addFailed": "Gagal menambahkan file itu.",
     "added": "Ditambahkan",
-    "stillAdding": "Masih menambahkan. Cek progresnya di “Tambah konten”.",
+    "stillAdding": "Masih menambahkan. Cek progresnya di “Ambil map & lainnya”.",
     "lostComputer": "Koneksi ke Loner-Strike terputus. Kalau terus terjadi, restart app-nya.",
     "lostPhone": "Tidak bisa terhubung ke komputermu. Pastikan komputernya menyala dan ada di Wi-Fi yang sama dengan HP ini.",
     "leaveAsk": "Keluar tanpa menyimpan perubahanmu?",
     "leave": "Keluar",
-    "sending": "Mengirim…"
+    "sending": "Mengirim…",
+    "saveLeave": "Simpan lalu keluar",
+    "saveLeaveFailed": "Tidak semuanya bisa disimpan. Perubahanmu masih ada di sini."
   },
   "showAllMaps": "Tampilkan semua map",
   "size": "Ukuran",
@@ -206,7 +208,55 @@
       "studio": "Studio mode game",
       "plugins": "Studio plugin",
       "creatures": "Studio makhluk",
+      "weapons": "Studio senjata",
+      "classes": "Studio kelas",
       "other": "halaman lain"
     }
+  },
+  "noGameHelp": {
+    "title": "Game tidak ditemukan",
+    "needs": "Loner-Strike bekerja dengan Counter-Strike 1.6 atau Condition Zero milikmu sendiri, dan tidak menemukan keduanya di komputer ini.",
+    "store": "Dapatkan di Steam: <cs>Counter-Strike 1.6</cs> atau <cz>Condition Zero</cz>. Setelah terinstal, klik “Cari lagi”.",
+    "mac": "Di Mac, pakai versi Windows-nya di CrossOver (<how>caranya</how>).",
+    "lookAgain": "Cari lagi",
+    "looking": "Mencari…",
+    "choose": "Pilih folder game",
+    "choosing": "Memilih…",
+    "pickerFailed": "Gagal membuka pemilih folder.",
+    "unreachable": "Tidak bisa terhubung ke app.",
+    "found": "Ketemu. Mencari lagi…",
+    "hint": "Terinstal di tempat yang tidak biasa, seperti library Steam lain atau drive lain? Pilih folder Half-Life: yang di dalamnya ada cstrike atau czero.",
+    "onComputer": "Siapkan game di komputer yang menjalankan Loner-Strike.",
+    "getIt": "Dapatkan game-nya",
+    "stillNone": "Counter-Strike 1.6 atau Condition Zero masih belum ditemukan. Kalau ada di library Steam lain atau di drive lain, pilih folder Half-Life-nya."
+  },
+  "sexPick": {
+    "label": "Laki-laki atau perempuan",
+    "auto": "Otomatis",
+    "man": "Laki-laki",
+    "woman": "Perempuan",
+    "helpBots": "“Otomatis” mengikuti nama dan slider “Laki-laki dan perempuan” di halaman “Bot”. Suara, chat dan Obrolan AI mengikutinya.",
+    "helpFriend": "“Otomatis” mengikuti nama dan slider “Laki-laki dan perempuan”, atau campuran laki-laki dan perempuan milik Career itu saat di Career. Suara, chat dan Obrolan AI mengikutinya.",
+    "helpCareer": "“Otomatis” mengikuti campuran laki-laki dan perempuan di Career ini. Suara, chat, Obrolan AI dan teks Career yang menyebut orang ini mengikutinya."
+  },
+  "modeGroups": {
+    "classic": "Klasik",
+    "dm": "Deathmatch",
+    "weapon": "Satu senjata",
+    "zombies": "Zombie",
+    "survival": "Bertahan hidup",
+    "movement": "Gerakan",
+    "party": "Party",
+    "rpg": "RPG",
+    "more": "Mode lain",
+    "moveTo": "Pindahkan ke",
+    "moveLabel": "Pindahkan {{mode}} ke…",
+    "putBack": "Kembalikan ke tempat asalnya",
+    "onlyHere": "Hanya di komputer ini",
+    "movedTo": "{{mode}} ditampilkan di grup {{group}} di komputer ini.",
+    "putBackDone": "{{mode}} sudah kembali ke grupnya sendiri.",
+    "yours": "Punyamu",
+    "community": "Komunitas",
+    "added": "Ditambahkan"
   }
 }

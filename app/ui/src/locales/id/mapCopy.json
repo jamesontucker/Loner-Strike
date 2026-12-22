@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "Menyalin {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_other": "{{count}} map di rotasi ini tidak ada di server ini.",
+    "yourGameHas": "Game kamu punya {{maps}}.",
+    "copyThem": "Salin map-nya",
+    "notInYourGame_other": "Juga tidak ada di game kamu:",
+    "gameBananaPage": "Halaman GameBanana",
+    "getMaps": "Ambil map",
+    "getMapsNote": "mencarikannya untuk server ini.",
+    "added": "Ditambahkan dari game kamu untuk rotasi ini:",
+    "remove": "Lepas",
+    "removing": "Melepas…",
+    "removed": "{{maps}} dilepas."
+  },
+  "modeMaps": {
+    "notOnServer_other": "{{mode}} sedang dimainkan, dan {{count}} map-nya tidak ada di server ini.",
+    "notOnServerBefore_other": "{{count}} map milik {{mode}} tidak ada di server ini.",
+    "copiedWhenSwitching": "Map itu disalin ke server saat mode berganti.",
+    "copyAfter": "Salin dari halaman “Mode” setelah mode berganti.",
+    "rotation": "Rotasinya ada di “Rotasi & ekstra” ›"
   }
 }

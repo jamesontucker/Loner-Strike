@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Tempat kejadiannya",
+    "yourDeaths": "Kematian tim kamu",
+    "theirDeaths": "Kematian lawan",
+    "noMap": "Map catatan coach butuh map {{map}} ada di game kamu.",
+    "loading": "Memuat map catatan coach…",
+    "death": "Round {{round}}, {{t}} dtk: {{of}} dibunuh {{by}}",
+    "pin": "Catatan {{n}}",
+    "label": "Map {{map}} dari coach: kematian tim kamu, kematian lawan, dan titik yang ditunjuk catatan coach",
+    "drawing": "Menggambar map…",
+    "noPicture": "Gambar map tidak bisa dibuat; kematian dan catatan tetap ditampilkan."
+  },
+  "words": {
+    "writing": "Coach sedang menulis…",
+    "written": "Catatan tertulis"
+  },
+  "half": {
+    "title": "Half-time: kata coach",
+    "score": "{{us}} : {{them}} setelah {{round}} round",
+    "kind": {
+      "keep": "Berhasil",
+      "cost": "Merugikan",
+      "try": "Half berikutnya",
+      "later": "Saat jadi {{side}} lagi"
+    },
+    "none": "Tidak ada yang menonjol di half pertama.",
+    "what": "Dari yang terjadi di half pertama: uang, kematian, trade, site mereka dan rencana kamu."
+  }
+}

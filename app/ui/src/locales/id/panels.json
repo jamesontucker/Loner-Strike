@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Cari, misalnya “spawn” atau “door”",
   "follow": "Ikuti",
   "following": "Mengikuti",
+  "you": "Kamu ({{name}})",
   "go": "Pergi ke {{classname}}",
   "gravityZones": "Zona gravitasi",
   "greenAreasShelteredRed": "Area hijau terlindung, yang merah terbuka. Pilih area untuk melihat seberapa jauh terbukanya ke 16 arah (kuning jongkok, biru berdiri).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: area terlindung; {{bad}}: area terbuka. Pilih area untuk melihat seberapa jauh terbukanya ke 16 arah (kuning jongkok, biru berdiri).",
   "group": "Grup",
   "heatMap": "Heat map",
   "height": "Ketinggian",
@@ -53,7 +55,7 @@
   "now": "Barusan",
   "keepCameraPlayerOrbit": "Kunci kamera ke pemain ini (tampilan Orbit)",
   "killed": "{{killer}} membunuh {{victim}}",
-  "knowledgeBuiltDifferentNav": "Pengetahuan ini dibuat untuk nav yang berbeda. Mainkan map lagi dengan bot untuk membangunnya ulang.",
+  "knowledgeBuiltDifferentNav": "Pengetahuan ini dibuat untuk nav yang berbeda. Nanti dihitung ulang setiap kali map dijalankan dengan bot.",
   "layers": "Layer",
   "leads": "Mengarah ke",
   "locksAll": "Kunci (semua)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Membaca yang dipelajari bot…",
   "recentNotes": "Catatan terbaru",
   "redMarksKillsPink": "Tanda merah adalah kill, yang pink adalah jatuh. Spasi untuk putar dan jeda.",
+  "redMarksKillsPink_cvd": "{{Kill}}: tanda silang kill; {{fall}}: tanda silang jatuh, dengan garis dari tempat pemain berdiri. Spasi untuk putar dan jeda.",
   "replay": "Replay",
   "rotatingButtons": "Tombol berputar",
   "rotatingDoors": "Pintu berputar",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Area licin",
   "solidWallsEntities": "Tembok padat (entity)",
   "spawnPointsTOrange": "Titik spawn (T oranye, CT biru), lampu, item, suara dan penanda lainnya.",
+  "spawnPointsTOrange_cvd": "Titik spawn (T: {{t}}, CT: {{ct}}), lampu, item, suara, dan penanda lainnya.",
   "spawnsItems": "Spawn & item",
   "speed": "Kecepatan",
   "spinningParts": "Bagian berputar",
@@ -179,6 +183,7 @@
   "corners": "Sudut",
   "pickAreaAnglesBots": "Pilih area untuk melihat angle yang dijaga bot dari sana; lebih terang = lebih penting.",
   "mapWalkableAreasBots": "Denah area yang bisa dilewati bot untuk berkeliling. Area yang tidak dituju area lain mana pun (pulau) tampil merah; koneksi satu arah oranye.",
+  "mapWalkableAreasBots_cvd": "Denah area yang bisa dilewati bot untuk berkeliling. Area yang tidak dituju area lain mana pun (pulau) tampil dalam warna {{bad}}; koneksi satu arah dalam warna {{trap}}.",
   "yellowLineHeadingYellow": "Garis kuning adalah arah tujuannya; tiang kuning adalah suara yang dia dengar.",
   "world": "world",
   "cutOffRest_other": ", {{count}} terputus dari yang lain",
@@ -206,5 +211,7 @@
     "east": "Timur",
     "south": "Selatan",
     "west": "Barat"
-  }
+  },
+  "playAll": "Putar semua",
+  "knowledgeHow": "Bot menyusun pengetahuan map (garis pandang, perlindungan, sudut) dari nav setiap kali map dijalankan dengan bot: di game kamu, di server, atau di Simulator map. Butuh beberapa menit dan disimpan sambil jalan."
 }

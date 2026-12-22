@@ -24,13 +24,13 @@
     "4": "Pemain baru: lambat bereaksi, asal spray dan banyak meleset",
     "1": "Server publik biasa: beberapa pemain jago, kebanyakan rata-rata, sebagian payah",
     "8": "Semua beda, dari pemula sampai sangat jago. Pemain tetap mempertahankan levelnya",
-    "9": "Teman-teman di warnet: semua level, banyak ledekan, dan main bareng",
-    "2": "Pemain solid yang kerja sama sebagai tim",
+    "9": "Teman-teman di warnet: semua level, banyak ledekan, dan main bareng, dengan pola main zaman itu yang lebih sederhana di map yang belum punya Taktik buatanmu",
+    "2": "Pemain solid yang kerja sama sebagai tim. Di map yang belum punya Taktik buatanmu, mereka main pola zaman itu yang lebih sederhana",
     "3": "Berpengalaman: cepat, akurat, burst pendek",
     "10": "Aim bagus, pelan dan metodis. Banyak camping dan jarang ngomong",
-    "5": "Sangat jago dan fokus. Bhop di antara pertarungan",
+    "5": "Sangat jago dan fokus. Bhop di antara pertarungan dan main pola pro zaman itu di map yang belum punya Taktik buatanmu",
     "6": "Server cheater: semua pakai cheat (wallhack, aimbot, spinbot, triggerbot), masing-masing dengan gayanya",
-    "7": "Semuanya maksimal. Hampir tiap peluru di dekatmu headshot"
+    "7": "Semuanya maksimal. Hampir tiap peluru di dekatmu headshot, dan mereka main pola pro zaman itu di map yang belum punya Taktik buatanmu"
   },
   "botsNote": {
     "waiting": "Bot masuk saat ada orang yang masuk",
