@@ -37,19 +37,31 @@ the site has a code (`data-shot="C1"` in site/docs.html, a `SCREENSHOT` comment 
 
 ## Homepage Career carousel (index.html, `SETS.career`)
 
-The carousel stays hidden until at least one of these is in `site/img/2.0/` (PNG, 1440 x 900, the names exactly as
-below). Each shows by itself once its file is there, in this order; `?drafts` on the URL shows every slot. Same Quick
-start career (Ascension) as C1-C2, a few weeks into its first season, unless a row says otherwise.
+**Now: stand-ins.** The carousel shows six pictures from the Career naming review (real app pages with example data,
+~/loner-strike-bench/careernames-shots), cropped to 16:10 and saved as WebP in `site/img/2.0/` (thumbs 240 x 150 in
+`site/img/2.0/thumb/`):
+
+| Slot | Stand-in file | Made from | Caption |
+|---|---|---|---|
+| K1 (as New career) | `career-new.webp` | names-new-takeover-1440.png | New career: take over a clan, or build your own |
+| K2 | `career-league.webp` | names-league-1440.png | The league table and the road through the season |
+| K3 | `career-scout.webp` | names-packer-five-1440.png | Scouting the other clan's five |
+| K4 (as Cups) | `career-cups.webp` | career-more-cup-offer-1440.png (sidebar cropped off) | A weekend cup: one day, eight clans, prize money |
+| K6 | `career-wcg.webp` | names-worlds-1440.png | The World Cyber Gathering |
+| K5 (as Crest) | `career-crest.webp` | names-crest-editor-1440.png | Your clan's crest, banner and tag |
+
+**Later: the review build's shots** replace them. Same Quick start career (Ascension) as C1-C2, a few weeks into its
+first season, unless a row says otherwise. Save each as WebP (`cwebp -q 84`, 1440 x 900) plus a 240 x 150 thumb, and
+change its line in `SETS.career` (name and caption) and the carousel's first `<img>` if K1 changes.
 
 | Code | File | What to show |
 |---|---|---|
-| K1 | `career-home.png` | Career › **Home**: this week's night card, the league table and the Locker room's latest lines. The Career menu open in the sidebar. (Can be the same picture as C1.) |
-| K2 | `career-league.png` | **League › This season**: the division's table with your clan highlighted, a rival marked, and the regional cup's place on the calendar. |
-| K3 | `career-scout.png` | Before a league night, **Get ready › Scout them** for the next opponent: what they ran on T and on CT, and the coach's line. |
-| K4 | `career-night.png` | A league match in progress, the **live match page**: the map from above with everyone on it, the kill feed and the score. Mid-round, not freeze time. |
-| K5 | `career-locker.png` | The **Locker room** with a player's question open and its answers (can be the same picture as C2). |
-| K6 | `career-wcg.png` | The **World Cyber Gathering**: its groups or bracket with the 8 clans. Needs a career that has reached it (a later season, or a save from the review build). |
-
+| K1 | `career-home.webp` | Career › **Home**: this week's night card, the league table and the Locker room's latest lines. The Career menu open in the sidebar. (Can be the same picture as C1.) |
+| K2 | `career-league.webp` | **League › This season**: the division's table with your clan highlighted, a rival marked, and the regional cup's place on the calendar. |
+| K3 | `career-scout.webp` | Before a league night, **Get ready › Scout them** for the next opponent: what they ran on T and on CT, and the coach's line. |
+| K4 | `career-night.webp` | A league match in progress, the **live match page**: the map from above with everyone on it, the kill feed and the score. Mid-round, not freeze time. |
+| K5 | `career-locker.webp` | The **Locker room** with a player's question open and its answers (can be the same picture as C2). |
+| K6 | `career-wcg.webp` | The **World Cyber Gathering**: its groups or bracket with the 8 clans. Needs a career that has reached it (a later season, or a save from the review build). |
 
 ## Homepage (optional, nice to have)
 

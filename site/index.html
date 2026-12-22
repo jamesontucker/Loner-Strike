@@ -965,14 +965,13 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
         <li><b>150+</b>Locker room moments</li>
         <li><b>4</b>friends can join your clan</li>
       </ul>
-      <!-- Career's pages. The carousel stays hidden until at least one picture is in site/img/2.0/
-           (docs/notes/SITE-SHOTLIST.md, K1-K6): drop the PNGs in with those names and they show by themselves.
-           ?drafts on the URL shows every slot, taken or not. -->
-      <div class="window shots career-shots" data-set="career" style="--shot-ratio: 16 / 10" hidden>
+      <!-- Career's pages (SETS.career in the script below; pictures in site/img/2.0). Stand-ins from the naming
+           review for now: docs/notes/SITE-SHOTLIST.md K1-K6 say what the review-build shots should show. -->
+      <div class="window shots career-shots" data-set="career" style="--shot-ratio: 16 / 10">
         <div class="window-bar"><span></span><span></span><span></span>Loner-Strike: Career</div>
         <figure class="shots-view">
-          <button type="button" class="tour-stage" aria-label="Open this screenshot larger"></button>
-          <figcaption class="tour-caption" aria-live="polite"><span class="tour-cap"></span> <span class="tour-count"></span></figcaption>
+          <button type="button" class="tour-stage" aria-label="Open this screenshot larger"><img src="img/2.0/career-new.webp" alt="New career: take over a clan, or build your own" width="1440" height="900" loading="lazy"></button>
+          <figcaption class="tour-caption" aria-live="polite"><span class="tour-cap">New career: take over a clan, or build your own</span> <span class="tour-count"></span></figcaption>
         </figure>
       </div>
       <div class="unique">
@@ -1944,16 +1943,17 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   }, more);
   const app = (name, cap, more) => shot(`app-${name}`, cap, Object.assign({ src: `img/gallery/${name}.jpg` }, more));
   const draft = (name, cap) => ({ draft: name, have: INGAME.has(name), src: `img/1.0/ingame/${name}.jpg`, thumb: `img/1.0/ingame/${name}.jpg`, cap });
-  // 2.0 shots (site/img/2.0): each shows once its file loads; until then it's left out (?drafts shows the slot)
-  const later = (name, cap) => ({ draft: name, have: false, probe: true, src: `img/2.0/${name}.png`, thumb: `img/2.0/${name}.png`, cap });
+  // 2.0 shots (site/img/2.0, WebP, 1440 x 900 or 16:10; thumbs 240 x 150 in img/2.0/thumb)
+  const v2 = (name, cap) => ({ src: `img/2.0/${name}.webp`, thumb: `img/2.0/thumb/${name}.webp`, cap });
   const SETS = {
+    // stand-ins from the naming review (example data); docs/notes/SITE-SHOTLIST.md K1-K6 replace them
     career: [
-      later("career-home", "Home: this week's night, the league table and the Locker room"),
-      later("career-league", "The league table, with rivals and the cups"),
-      later("career-scout", "Scout them: what the other clan runs on each side"),
-      later("career-night", "Match night: the live page, with the map, the kill feed and the score"),
-      later("career-locker", "The Locker room: your players talk to you"),
-      later("career-wcg", "The World Cyber Gathering: the 8-clan LAN at the top"),
+      v2("career-new", "New career: take over a clan, or build your own"),
+      v2("career-league", "The league table and the road through the season"),
+      v2("career-scout", "Scouting the other clan's five"),
+      v2("career-cups", "A weekend cup: one day, eight clans, prize money"),
+      v2("career-wcg", "The World Cyber Gathering"),
+      v2("career-crest", "Your clan's crest, banner and tag"),
     ],
     make: [
       shot("editor", "Brushes, entities and textures in one 3D view"),
