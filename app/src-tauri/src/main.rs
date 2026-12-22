@@ -107,9 +107,9 @@ use tauri::{WebviewUrl, WebviewWindowBuilder};
 const PORT: u16 = 8027;
 
 fn main() {
-    // `loner-strike --uninstall-cleanup [--keep-game]`: the Windows uninstaller's, no window (uninstall.rs)
-    if let Some(keep_game) = uninstall::wanted() {
-        std::process::exit(uninstall::run(keep_game));
+    // `loner-strike --uninstall-cleanup [--keep-game | --firewall]`: the Windows uninstaller's, no window (uninstall.rs)
+    if let Some(what) = uninstall::wanted() {
+        std::process::exit(uninstall::run(what));
     }
     // `loner-strike --mcp-stdio`: the AI agents bridge only (mcp/stdio.rs), no window
     if mcp::stdio::wanted() {

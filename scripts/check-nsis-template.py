@@ -67,6 +67,22 @@ need("hooks.nsh shows that file at the uninstall's end (POSTUNINSTALL, LS_VERIFY
      and re.search(r"!macro LS_VERIFY_NOTE\n\s*\$\{If\} \$UpdateMode <> 1", hooks)
      and hooks.count("$TEMP\\" + verify_file.group(1)) >= 3
      and "/SD IDOK" in hooks)
+# (r65 Windows bench: the firewall rules are their own step, ticked box or not, said before Windows'
+# prompt comes, and still there: named, Retry or Cancel; the file and codes are uninstall.rs's)
+fw_file = re.search(r'pub const FIREWALL_FILE: &str = "([^"]+)";', UNINSTALL_RS)
+fw_codes = [re.search(rf"pub const {c}: i32 = (\d+);", UNINSTALL_RS) for c in ("FIREWALL_DECLINED", "FIREWALL_FAILED")]
+cleanup = re.search(r"!macro LS_UNINSTALL_CLEANUP\n(.*?)!macroend", hooks, re.S)
+cleanup = cleanup.group(1) if cleanup else ""
+box_block = re.search(r"\$\{If\} \$RestoreGameCheckboxState = 1\n(.*?)\n    \$\{EndIf\}\n", cleanup, re.S)
+need("hooks.nsh removes the firewall rules in their own step (--uninstall-cleanup --firewall), outside the Put my game back box's block",
+     '--uninstall-cleanup --firewall\' $R8' in cleanup and box_block and "--firewall" not in box_block.group(1))
+need("...says what Windows' prompt is for before it comes", re.search(r'DetailPrint "[^"]*Windows PowerShell[^"]*"\n\s*ls_firewall_again:', cleanup))
+need("...and when they're still there names them (the file uninstall.rs writes) with Retry/Cancel, silent: Cancel",
+     fw_file and all(fw_codes)
+     and cleanup.count("$TEMP\\" + fw_file.group(1)) >= 2
+     and f"$R8 >= {fw_codes[0].group(1)}" in cleanup and f"$R8 = {fw_codes[0].group(1)}" in cleanup
+     and int(fw_codes[1].group(1)) > int(fw_codes[0].group(1))
+     and re.search(r'MessageBox MB_RETRYCANCEL\|MB_ICONEXCLAMATION "Loner-Strike\'s firewall rules are still[^"]*Inbound Rules[^"]*\$R6" /SD IDCANCEL IDRETRY ls_firewall_again', cleanup))
 
 if "--tauri" in sys.argv:
     theirs = open(sys.argv[sys.argv.index("--tauri") + 1], encoding="utf-8").read().splitlines()

@@ -82,15 +82,13 @@ pub fn has_rule(_exe: &Path) -> Option<bool> {
 #[cfg(windows)]
 pub fn add_rules(programs: &[(&Path, &str)]) -> Result<(), String> {
     // (the elevated PowerShell, hidden and waited for; the outer one says how it went)
-    let inner = encoded(&add_script(programs));
-    let outer = format!(
-        "try {{ $p = Start-Process -FilePath 'powershell.exe' -Verb RunAs -WindowStyle Hidden -Wait -PassThru -ArgumentList '-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand','{inner}'; if ($p.ExitCode -eq 0) {{ 'added' }} else {{ 'failed' }} }} catch {{ if ($_.Exception.Message -match 'cancel') {{ 'cancelled' }} else {{ 'failed' }} }}\n"
-    );
+    let outer = elevated_script(&encoded(&add_script(programs)), "added");
     let said = crate::sys::run_output(powershell(&outer), std::time::Duration::from_secs(300)).map(|(_, out, _)| out.trim().to_string()).unwrap_or_default();
     match said.as_str() {
         "added" => Ok(()),
-        "cancelled" => Err(crate::i18n::Msg::new("firewall.cancelled", "The firewall rule wasn't added: Windows' prompt was closed. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server.").en()),
-        _ => Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.").en()),
+        // (No, or not answered: Windows closes its prompt itself after two minutes)
+        "cancelled" | "unanswered" => Err(crate::i18n::Msg::new("firewall.cancelled", "The firewall rule wasn't added: Windows' prompt was closed. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server.").en()),
+        _ => Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server: click Allow.").en()),
     }
 }
 
@@ -101,7 +99,7 @@ pub fn add_rules(_programs: &[(&Path, &str)]) -> Result<(), String> {
 
 /// The PowerShell lines that find the app's rules: Loner-Strike's group, and every rule for a
 /// program in one of `folders` (what Windows made when Allow was clicked for loner-strike.exe or a
-/// server's hlds.exe), into $names.
+/// server's hlds.exe), into $names (and their names as wf.msc shows them, $shown).
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(crate) fn find_script(folders: &[std::path::PathBuf]) -> String {
     let dirs: Vec<String> = folders.iter().map(|d| ps_text(&d.to_string_lossy())).collect();
@@ -109,36 +107,82 @@ pub(crate) fn find_script(folders: &[std::path::PathBuf]) -> String {
         "$dirs = @({})\n\
          $r = @(Get-NetFirewallRule -Group {} -ErrorAction SilentlyContinue)\n\
          $r += @(Get-NetFirewallApplicationFilter -ErrorAction SilentlyContinue | Where-Object {{ $p = $_.Program; $dirs | Where-Object {{ $_ -and $p -like ([WildcardPattern]::Escape($_.TrimEnd('\\')) + '\\*') }} }} | Get-NetFirewallRule -ErrorAction SilentlyContinue)\n\
-         $names = @($r | ForEach-Object {{ $_.Name }} | Sort-Object -Unique)\n",
+         $names = @($r | ForEach-Object {{ $_.Name }} | Sort-Object -Unique)\n\
+         $shown = @($r | ForEach-Object {{ $_.DisplayName }} | Sort-Object -Unique)\n",
         if dirs.is_empty() { "''".to_string() } else { dirs.join(",") },
         ps_text(RULE_GROUP)
     )
 }
 
-/// Removes the app's firewall rules (find_script): counted first without asking, then removed
-/// through Windows' administrator prompt only when there are any. Ok: how many.
+/// Firewall rules of the app's that are still there, and why (remove_rules)
+#[derive(Debug)]
+pub struct NotRemoved {
+    pub why: String,
+    /// as Windows Defender Firewall (wf.msc) names them, for the player to find
+    pub names: Vec<String>,
+    /// Windows' prompt was answered No or not answered (else it didn't work)
+    pub declined: bool,
+}
+
+/// Removes the app's firewall rules (find_script): found first without asking, then removed
+/// through Windows' administrator prompt only when there are any (with none when this already
+/// runs as an administrator). Ok: how many.
 #[cfg(windows)]
-pub fn remove_rules(folders: &[std::path::PathBuf]) -> Result<usize, String> {
+pub fn remove_rules(folders: &[std::path::PathBuf]) -> Result<usize, NotRemoved> {
     let find = find_script(folders);
-    let count = crate::sys::run_output(powershell(&format!("{find}$names.Count\n")), std::time::Duration::from_secs(120))
-        .and_then(|(ok, out, _)| if ok { out.trim().parse::<usize>().ok() } else { None })
-        .ok_or("Windows' firewall couldn't be read")?;
+    let not = |why: &str, names: &[String], declined: bool| NotRemoved { why: why.into(), names: names.to_vec(), declined };
+    let found = crate::sys::run_output(powershell(&format!("{find}$names.Count\n$shown\n")), std::time::Duration::from_secs(120))
+        .and_then(|(ok, out, _)| if ok { found_rules(&out) } else { None })
+        .ok_or_else(|| not("Windows' firewall couldn't be read", &[], false))?;
+    let (count, names) = found;
     if count == 0 {
         return Ok(0);
     }
     let inner = encoded(&format!("$ErrorActionPreference = 'Stop'\n{find}if ($names.Count) {{ Remove-NetFirewallRule -Name $names }}\nexit 0\n"));
-    let outer = format!(
-        "try {{ $p = Start-Process -FilePath 'powershell.exe' -Verb RunAs -WindowStyle Hidden -Wait -PassThru -ArgumentList '-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-EncodedCommand','{inner}'; if ($p.ExitCode -eq 0) {{ 'removed' }} else {{ 'failed' }} }} catch {{ if ($_.Exception.Message -match 'cancel') {{ 'cancelled' }} else {{ 'failed' }} }}\n"
-    );
-    match crate::sys::run_output(powershell(&outer), std::time::Duration::from_secs(300)).map(|(_, out, _)| out.trim().to_string()).as_deref() {
+    match crate::sys::run_output(powershell(&elevated_script(&inner, "removed")), std::time::Duration::from_secs(300)).map(|(_, out, _)| out.trim().to_string()).as_deref() {
         Some("removed") => Ok(count),
-        Some("cancelled") => Err("Windows' prompt was closed".into()),
-        _ => Err("Windows didn't remove them".into()),
+        Some("cancelled") => Err(not("Windows' administrator prompt was answered No", &names, true)),
+        Some("unanswered") => Err(not("Windows' administrator prompt wasn't answered (Windows closes it after two minutes)", &names, true)),
+        _ => Err(not("Windows didn't remove them", &names, false)),
     }
 }
 
+/// The finding script's answer: how many rules, then their names one a line
+#[cfg_attr(not(windows), allow(dead_code))]
+fn found_rules(out: &str) -> Option<(usize, Vec<String>)> {
+    let mut lines = out.lines().map(str::trim).filter(|l| !l.is_empty());
+    let count = lines.next()?.parse().ok()?;
+    Some((count, lines.map(String::from).collect()))
+}
+
+/// The PowerShell that runs `inner` (an -EncodedCommand) as an administrator and says `ok`, or
+/// cancelled (Windows' prompt answered No), unanswered (Windows closed it: it does after two
+/// minutes), failed. Already an administrator (an elevated uninstaller, the app run as one): no
+/// prompt. Not one: Windows' prompt, for Windows PowerShell. Process.Start rather than Start-Process,
+/// for the Win32 error's code (1223, ERROR_CANCELLED) rather than its message, which is in
+/// Windows' language. (r65 Windows bench: an uninstall's prompt left unanswered cancelled itself
+/// after two minutes, said as "Windows' prompt was closed", and the rules stayed with no word on
+/// screen.)
+#[cfg_attr(not(windows), allow(dead_code))]
+pub(crate) fn elevated_script(inner: &str, ok: &str) -> String {
+    format!(
+        "$t = [Diagnostics.Stopwatch]::StartNew()\n\
+         $si = New-Object Diagnostics.ProcessStartInfo 'powershell.exe'\n\
+         $si.Arguments = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand {inner}'\n\
+         $si.UseShellExecute = $true\n\
+         $si.WindowStyle = 'Hidden'\n\
+         $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\n\
+         if (-not $admin) {{ $si.Verb = 'runas' }}\n\
+         try {{ $p = [Diagnostics.Process]::Start($si); $p.WaitForExit(); if ($p.ExitCode -eq 0) {{ '{ok}' }} else {{ 'failed' }} }}\n\
+         catch {{\n\
+           $e = $_.Exception; while ($e -and -not ($e -is [ComponentModel.Win32Exception])) {{ $e = $e.InnerException }}\n\
+           if ($e -and $e.NativeErrorCode -eq 1223) {{ if ($t.Elapsed.TotalSeconds -ge 100) {{ 'unanswered' }} else {{ 'cancelled' }} }} else {{ 'failed' }}\n\
+         }}\n"
+    )
+}
+
 #[cfg(not(windows))]
-pub fn remove_rules(_folders: &[std::path::PathBuf]) -> Result<usize, String> {
+pub fn remove_rules(_folders: &[std::path::PathBuf]) -> Result<usize, NotRemoved> {
     Ok(0)
 }
 
@@ -178,6 +222,28 @@ mod tests {
         // the old rule for the same program goes first, only Loner-Strike's own
         assert!(s.find("Remove-NetFirewallRule").unwrap() < s.find("New-NetFirewallRule").unwrap());
         assert!(s.trim_end().ends_with("exit 0"));
+    }
+
+    /// r65 Windows bench: the uninstall's prompt, left unanswered, cancelled itself after two
+    /// minutes and the rules stayed. The elevation: no prompt when already an administrator, the
+    /// prompt's No and Windows closing it told apart by time, by the Win32 code (1223), never by
+    /// the message (it's in Windows' language).
+    #[test]
+    fn the_elevated_step_asks_only_when_needed_and_tells_no_from_unanswered() {
+        let s = elevated_script("QUJD", "removed");
+        let runas = s.lines().filter(|l| l.contains("runas")).collect::<Vec<_>>();
+        assert_eq!(runas, ["if (-not $admin) { $si.Verb = 'runas' }"], "{s}");
+        assert!(s.contains("IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)"));
+        assert!(s.contains("-EncodedCommand QUJD'") && s.contains("$si.WindowStyle = 'Hidden'"));
+        assert!(s.contains("NativeErrorCode -eq 1223") && !s.contains("-match 'cancel'"), "{s}");
+        assert!(s.contains("{ 'removed' } else { 'failed' }"));
+        assert!(s.contains("if ($t.Elapsed.TotalSeconds -ge 100) { 'unanswered' } else { 'cancelled' }"));
+        // (braces balance: the format! escapes)
+        assert_eq!(s.matches('{').count(), s.matches('}').count());
+        assert_eq!(found_rules("2\r\nhlds-windowless.exe\r\nLoner-Strike game server\r\n"), Some((2, vec!["hlds-windowless.exe".to_string(), "Loner-Strike game server".to_string()])));
+        assert_eq!(found_rules("0\n"), Some((0, vec![])));
+        assert_eq!(found_rules("oops"), None);
+        assert!(find_script(&[]).contains("$shown = @($r | ForEach-Object { $_.DisplayName } | Sort-Object -Unique)"));
     }
 
     #[test]
