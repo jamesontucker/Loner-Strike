@@ -1,5 +1,19 @@
 # Screenshots for the 2.0 site
 
+**Taken 2026-12-22 from the 2.0 review build (r65b, feat14 5b141ebd4)**, headless on the PC (Edge, no window): the r65b
+UI (F:\ls-dev\wt-r65b) over the r65b test build's whole-app server (`serve_updates_dev`) with its own app folder and its
+own game copy (updated to r65b by the app's own Update), and a Quick start career (Ascension) played on Match
+simulation Quick (no server) to week 6, then to the season's end for the WCG. Tools shots: site-shots.mjs (Windows
+copy) with the same test build. Contact sheet: ~/loner-strike-bench/SITE-SHOTS-2.0-contact.png.
+- Done: C1, C2, P1, M1, S1, D1, D2, D3; K0-K3, K5, K6, K7 (plus Cups, Crest, New career retaken); H3 og.jpg (v=2.0.0);
+  retakes maps.jpg, friends.jpg (+ app-friends), app-phone-server, tools (Create › Overview) and the Tools/editor/Studio
+  shots site-shots takes.
+- Still to take (need the game running or a server, so a person): C3/P2/K8 overlay, K4 live match page,
+  play.jpg (Players in a live game), servers.jpg, app-servers, app-server-maps, app-website-status, crashes, roles-*,
+  health and replay (map simulator: a hidden server), demos. Kept from 1.0: radar (the new take drew a green
+  background), editor-compile (its log showed agent paths), editor-facesheet and editor-io (site-shots' steps no
+  longer match the editor).
+
 Every picture the site still needs for 2.0, taken from the owner's final review build. Each placeholder on
 the site has a code (`data-shot="C1"` in site/docs.html, a `SCREENSHOT` comment next to it).
 
