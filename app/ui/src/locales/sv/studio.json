@@ -398,7 +398,64 @@
     },
     "on": "På",
     "playersTo": "till",
-    "detailsKind": "Detaljer · {{kind}}"
+    "detailsKind": "Detaljer · {{kind}}",
+    "weapons": {
+      "title": "Egna vapen",
+      "help": "Vad läget erbjuder från Vapenstudio: att köpa (med /weapons: spelets köpmeny kan inte visa nya vapen), att få vid varje spawn, eller av; ett tomt pris eller en tom sida behåller vapnets eget.",
+      "how": "Hur läget erbjuder {{name}}",
+      "buy": "Att köpa",
+      "spawn": "Varje spawn",
+      "off": "Av",
+      "ownPrice": "eget pris",
+      "price": "Pris för {{name}}",
+      "side": "Vem som får ha {{name}}",
+      "ownSide": "Egen sida",
+      "both": "Båda",
+      "t": "Terrorister",
+      "ct": "Antiterrorister",
+      "add": "Lägg till ett vapen…",
+      "makeFirst": "Skapa vapen i Vapenstudio först.",
+      "noneOn": "Inga egna vapen i det här läget. Lägg till sådana som du har gjort i Vapenstudio."
+    },
+    "classes": {
+      "title": "Klasser",
+      "none": "Lägg till klasser som du har gjort i Klasstudio för att läget ska erbjuda dem. Utan några här har läget inga klasser.",
+      "pick": "Hur spelarna får en",
+      "when": "När",
+      "change": "Ett nytt val gäller",
+      "pickWord": {
+        "menu": "Välj i en meny",
+        "team": "Efter lag",
+        "random": "Slumpvis",
+        "forced": "Läget bestämmer"
+      },
+      "pickNote": {
+        "menu": "Varje spelare väljer i en meny (skriv /class för att öppna den igen).",
+        "team": "Varje spelare får den första klassen som står listad för sitt lag.",
+        "random": "Varje spelare får en av de här slumpvis.",
+        "forced": "Ingen väljer: lägets noder ”Sätt klass” delar ut dem."
+      },
+      "whenWord": {
+        "spawn": "Varje spawn",
+        "round": "En gång per rond"
+      },
+      "changeWord": {
+        "next": "Nästa spawn",
+        "now": "Direkt"
+      },
+      "whoMay": "Vem som får välja {{name}}",
+      "whoGets": "Vem som får {{name}}",
+      "missing": "(finns inte i det här spelet)",
+      "add": "Lägg till en klass…",
+      "makeFirst": "Skapa klasser i Klasstudio först."
+    },
+    "detailsWeapon": "Detaljer · Vapen",
+    "thisWeapon": "Vapnets logik",
+    "weaponLogicTitle": "Vapenlogik",
+    "weaponLogicNote": "Logiken för {{weapon}} (Vapenstudio). Den är inget läge: kompilerad laddas den i alla lägen och reagerar bara på händelser från {{weapon}}, så den börjar bara från vapenhändelser (”När vapnet skjuter”, ”När vapnet träffar”, ”När projektilen landar”…). Den följer med vapnet när du delar det eller skickar det till en server.",
+    "category": "Kategori",
+    "categoryNone": "Ingen (listas under ”Fler lägen”)",
+    "categoryNote": "Var läget listas i lägeslistorna och i lägesmenyn. Sparas med läget, så den följer med när det delas."
   },
   "modelPointPicker": {
     "bone": "Ben",
@@ -703,7 +760,10 @@
       "starterLibrary": "Startbibliotek",
       "myLibrary": "Mitt bibliotek",
       "values": "Värden",
-      "actions": "Åtgärder"
+      "actions": "Åtgärder",
+      "jailbreak": "Jailbreak",
+      "racing": "Racing",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Fälten i {{name}}.",
     "favorites": "Favoriter"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Kör den riktiga kompilatorn på läget, utan att installera det eller starta spelet ({{mod}}B eller F7)",
     "graphHasChanges": "Grafen har osparade ändringar. Starta en ny ändå?",
     "thisGraphHasChangesThatArent": "Grafen har osparade ändringar. Öppna exemplet ändå?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Vapenlogik: ”Kompilera” installerar den; testa vapnet i spelet",
+    "myWeaponLogic": "Vapenlogik",
+    "backToWeapon": "Tillbaka till Vapenstudio",
+    "logicFor": "Logik för {{name}}",
+    "publishWeaponLogic": "Ett vapens logik publiceras med vapnet: använd ”Publicera…” i Vapenstudio.",
+    "publishFixFirst": "Åtgärda problemen först: ”Publicera” kontrollerar läget och delar det sedan.",
+    "sendNo": "Spellägesstudion skickar inte lägen till servrar än. ”Installera” lägger in det i ditt eget spel."
   },
   "tabBar": {
     "graphs": "Grafer",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} noder",
     "countAll_one": "{{count}} läge",
     "countAll_other": "{{count}} lägen",
-    "countShown": "{{shown}} av {{count}}"
+    "countShown": "{{shown}} av {{count}}",
+    "weaponLogic": "Vapenlogik",
+    "weaponLogicNote": "De här hör till vapen som är gjorda i Vapenstudio. De är inga spellägen: var och en körs när dess vapen används.",
+    "forWeapon": "Vapen: {{name}}",
+    "openWeapon": "Öppna i Vapenstudio"
   },
   "count": {
     "warnings_one": "{{count}} varning",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Uppdragsgivaren",
-      "blurb": "En NPC ber dig hitta hans lapp; lämna tillbaka den så betalar han. Flaggor per spelare, ett samtal och en interaktiv sak."
+      "blurb": "En NPC ber dig hitta en borttappad lapp; lämna tillbaka den så får du betalt. Flaggor per spelare, ett samtal och en interaktiv sak."
     },
     "exampleName": "{{name}} (exempel)",
     "tourName": "{{name}} (rundtur)"
@@ -1444,5 +1515,29 @@
       "color": "Färg {{number}}",
       "event": "Händelse {{number}}"
     }
+  },
+  "translations": {
+    "title": "Översättningar",
+    "noTexts": "Inga meddelanden, menyer eller HUD-texter än.",
+    "none_one": "{{count}} text som spelarna läser. Lägg till språk så att varje spelare läser den på sitt spels språk.",
+    "none_other": "{{count}} texter som spelarna läser. Lägg till språk så att varje spelare läser dem på sitt spels språk.",
+    "help": "Spelarna läser läget på sitt spels språk. Allt som inte är översatt visas på engelska.",
+    "count": "{{done}} av {{count}}",
+    "open": "Översätt…",
+    "intro": "Skriv lägets meddelanden, HUD-texter och menyer på andra språk. Varje spelare läser dem på sitt spels språk; det som lämnas tomt visas på engelska. Text som byggs av värden (”Formatera text”, variabler) förblir som den är.",
+    "language": "Språk",
+    "add": "Lägg till ett språk…",
+    "remove": "Ta bort {{lang}}",
+    "pickFirst": "Lägg till ett språk för att börja.",
+    "english": "Engelska",
+    "in": "{{text}} på {{lang}}",
+    "unused_one": "{{count}} översättning gäller text som läget inte har längre.",
+    "unused_other": "{{count}} översättningar gäller text som läget inte har längre.",
+    "dropUnused": "Ta bort dem",
+    "tooLong": "För långt för spelet att visa: {{bytes}} byte av {{max}} (bokstäver i vissa språk tar 2 eller 3). Korta ner det.",
+    "note": "När läget installeras skrivs de här in i dess ordlista i spelet. ”Exportera för valfri server” tar med den.",
+    "done": "Klar",
+    "exportSaveFirst": "Spara läget först.",
+    "exportButton": "Exportera…"
   }
 }

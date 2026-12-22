@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Ge vapen",
-      "help": "Ger en levande spelare ett vapen och reservkulor. Gör inget för en död spelare, eller en som redan har vapnet (felsökaren markerar det). Ett vapennamn kan kopplas in (från en datatabell till exempel): ak47, deagle, knife…",
-      "more": "Ger vapnet med reservammo. En spelare som redan har ett vapen på den platsen får det också; kör ”Avväpna” först för en ren utrustning.",
+      "help": "Ger en levande spelare ett vapen och reservkulor: ett av spelets vapen, eller ett eget från Vapenstudion (lsw:namn). Gör inget för en död spelare, eller för en som redan har det vapnet från spelet (felsökaren markerar båda). Ett vapennamn kan kopplas in (från en datatabell till exempel): ak47, deagle, knife, lsw:plasma_rifle…",
+      "more": "Ett av spelets vapen kommer med ”Reservkulor” i reserv. Ett vapen spelaren redan har ges inte igen: spelet lägger bara ett magasin till reservkulorna, om det finns plats, precis som när spelaren plockar upp ett likadant. Ett annat vapen för samma plats ges också, så spelaren bär båda: kör ”Avväpna” först för en ren utrustning. En bot får inget vapen som dess botinställningar inte tillåter. Ett eget vapen (lsw:namn, som kräver Vapenstudions plugin på servern) tar sin plats: det som låg där släpps, och det kommer med eget magasin och egna reservkulor från Vapenstudion (”Reservkulor” används inte); ett som spelaren redan har byts mot ett nytt.",
       "example": "När en spelare spawnar körs ”Ge vapen”.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bottar: Mål",
-      "help": "Ger bottar något att göra vid en entitet: försvara eller erövra den, använda den (hålla USE), loota den, eller gå dit och hålla platsen, med en prioritet (0–100), i några sekunder, inom en radie. ”Personlighetens inverkan”: 0 lyder de exakt; 50 som vanligt; 100 bestämmer varje bots personlighet och skicklighet (en försiktig kan tacka nej till ett riskabelt jobb, en långsam börjar senare).",
+      "help": "Ger bottar något att göra vid en entitet: försvara eller erövra den, använda den (hålla USE), loota den, eller gå dit och hålla platsen, med en prioritet (0–100), i några sekunder, inom en radie. Eller jaga en spelare: koppla spelaren till ”Vid”, så går de efter spelaren vart den än tar vägen (den jagade jagar inte sig själv om den är en bot). ”Personlighetens inverkan”: 0 lyder de exakt; 50 som vanligt; 100 bestämmer varje bots personlighet och skicklighet (en försiktig kan tacka nej till ett riskabelt jobb, en långsam börjar senare).",
       "example": "När en rond startar körs ”Bottar: Mål”.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Mål",
-          "help": "Välj en: försvara den, erövra den, använd den, loota den, gå dit och håll platsen, jaga den (en spelare eller varelse, vart den än går).",
+          "help": "Välj en: försvara den, erövra den, använd den, loota den, gå dit och håll platsen, jaga spelaren (vart den än går).",
           "choices": {
             "defend": "Försvara den",
             "capture": "Erövra den",
             "use": "Använd den",
             "loot": "Loota den",
             "go_hold": "Gå dit och håll platsen",
-            "hunt": "Jaga den (en spelare eller varelse, vart den än går)"
+            "hunt": "Jaga spelaren (vart den än går)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Mål",
-          "help": "Välj en: alla, försvara, erövra, använd, loota, gå och håll.",
+          "help": "Välj en: alla, försvara, erövra, använd, loota, gå och håll, jaga.",
           "choices": {
             "0": "Alla",
             "defend": "Försvara",
             "capture": "Erövra",
             "use": "Använd",
             "loot": "Loota",
-            "go_hold": "Gå och håll"
+            "go_hold": "Gå och håll",
+            "hunt": "Jaga"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Bottar: Erbjudande",
-      "help": "Säger till bottar att något här kan köpas eller användas för ett pris (en perk, en uppgraderingsbänk, en mystery box, en fälla, en turretplats); de tar det som en människa skulle, när de har råd och det är lugnt. ”Personlighetens inverkan”: 0 lyder de exakt; 50 som vanligt; 100 bestämmer varje bots personlighet och skicklighet (en försiktig kan tacka nej till ett riskabelt jobb, en långsam börjar senare).",
+      "help": "Säger till bottar att något här kan köpas eller användas för ett pris (en perk, en uppgraderingsbänk, en mystery box, en fälla, en turretplats); de tar det som en människa skulle, när de har råd och det är lugnt. Eller något att trycka E på, eller en pickup de går över (inget pris: hälsa när de är skadade, ett vapen när de saknar huvudvapen, allt annat efter dess vikt). ”Personlighetens inverkan”: 0 lyder de exakt; 50 som vanligt; 100 bestämmer varje bots personlighet och skicklighet (en försiktig kan tacka nej till ett riskabelt jobb, en långsam börjar senare).",
       "example": "När en rond startar körs ”Bottar: Erbjudande”.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Girig",
             "skilled": "Skicklig",
             "novice": "Nybörjare"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: Säg",
+      "help": "Får en bot att skriva en rad i chatten, till alla eller bara till sitt lag. Koppla ”Text” från ”Formatera text” eller en variabel för att bygga den; ett inkopplat ”Värde” hamnar efter texten. Gör inget för en människa. ”Sagt” är nej när det inte blev av (botchatten är av, eller för många rader på en gång).",
+      "more": "Raden går ut tillsammans med botens övriga chatt, så den sägs en stund senare, och en död bot pratar som de döda gör. Upp till 120 tecken; chattkommandon och färgkoder kommer aldrig igenom. Värdens inställning för botchatt gäller: är den av säger bottarna ingenting.",
+      "cost": "En bot säger högst en rad var 1,5 sekund, och alla bottar tillsammans 5 på en gång och sedan en per sekund. Mer än så sägs inte. Efter ”Spelare skrev”: kontrollera att spelaren inte är en bot, annars svarar bottarna varandra.",
+      "example": "När en spelare spawnar körs ”Bot: Säg” och dess resultat skrivs ut.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: en spelare. Behöver en koppling."
+        },
+        "text": {
+          "label": "Text",
+          "help": "Raden som ska sägas. Lämna tomt för att använda inställningen."
+        },
+        "value": {
+          "label": "Värde",
+          "help": "Värdet. Valfritt."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "said": {
+          "label": "Sagt",
+          "help": "Ja när raden är på väg."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Text",
+          "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
+        },
+        "chat": {
+          "label": "Chatt",
+          "help": "Välj en: alla, sitt lag.",
+          "choices": {
+            "all": "Alla",
+            "team": "Sitt lag"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Startindex",
-          "help": "Ett tal från 0 till 7."
+          "help": "Ett tal från 0 till 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Krossat glas",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "När vapnet skjuter",
+      "help": "Körs när ett eget vapen (Vapenstudio) avlossar ett skott: skytten, vapnets namn, och var skottet lämnar vapnet och vart det går. Lämna vapennamnet tomt för vilket som helst.",
+      "example": "”När vapnet skjuter” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Skytt",
+          "help": "Skytt: en spelare."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        },
+        "pos": {
+          "label": "Mynning",
+          "help": "Mynning: en position eller riktning (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Sikte",
+          "help": "Sikte: en position eller riktning (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "När sekundärattacken används",
+      "help": "Körs när ett eget vapens sekundärattack (höger musknapp) används: var den som håller det siktar och vem som är där.",
+      "example": "”När sekundärattacken används” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        },
+        "pos": {
+          "label": "Siktpunkt",
+          "help": "Siktpunkt: en position eller riktning (X, Y, Z)."
+        },
+        "target": {
+          "label": "Siktar på",
+          "help": "Siktar på: en entitet (en sak på banan)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "När vapnet träffar",
+      "help": "Körs när ett eget vapens kula, projektil eller kedja träffar en spelare eller något som tar skada.",
+      "example": "”När vapnet träffar” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Skytt",
+          "help": "Skytt: en spelare."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        },
+        "victim": {
+          "label": "Träff",
+          "help": "Träff: en entitet (en sak på banan)."
+        },
+        "pos": {
+          "label": "Träffposition",
+          "help": "Träffposition: en position eller riktning (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Skada",
+          "help": "Skada: ett tal."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "När projektilen landar",
+      "help": "Körs när ett eget vapens projektil detonerar (nedslag, tändrör, fjärrutlöst): var, ytans normal och vad den träffade.",
+      "example": "”När projektilen landar” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Ägare",
+          "help": "Ägare: en spelare."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: en entitet (en sak på banan)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "Positionen."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: en position eller riktning (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Träff",
+          "help": "Träff: en entitet (en sak på banan)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "När projektilen nuddar",
+      "help": "Körs när ett eget vapens projektil nuddar en spelare (innan den detonerar, fastnar eller går igenom).",
+      "example": "”När projektilen nuddar” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Ägare",
+          "help": "Ägare: en spelare."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: en entitet (en sak på banan)."
+        },
+        "victim": {
+          "label": "Nuddad",
+          "help": "Nuddad: en entitet (en sak på banan)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "Positionen."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "När projektilen studsar",
+      "help": "Körs varje gång ett eget vapens projektil studsar (eller en kula rikoschetterar).",
+      "example": "”När projektilen studsar” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Ägare",
+          "help": "Ägare: en spelare."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: en entitet (en sak på banan)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "Positionen."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: en position eller riktning (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "När vapnet laddas om",
+      "help": "Körs när ett eget vapen börjar laddas om, eller när dess omladdningstangent trycks (med krafter på omladdningen).",
+      "example": "”När vapnet laddas om” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "När vapnet tas fram",
+      "help": "Körs när en spelare tar fram ett eget vapen.",
+      "example": "”När vapnet tas fram” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "När vapnet dödar",
+      "help": "Körs när ett eget vapen dödar: den som dödade, offret och var offret föll.",
+      "example": "”När vapnet dödar” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Dödad av",
+          "help": "Dödad av: en spelare."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text."
+        },
+        "victim": {
+          "label": "Offer",
+          "help": "Offer: en spelare."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "Positionen."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "När föremålet används",
+      "help": "Körs när ett föremål från Vapenstudion plockas upp (föremål som tas vid beröring) eller används från fickan (burna föremål).",
+      "example": "”När föremålet används” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "weapon": {
+          "label": "Föremål",
+          "help": "Föremål: text."
+        },
+        "used": {
+          "label": "Använt från fickan",
+          "help": "Använt från fickan: ja eller nej."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "När ett eget vapen köps",
+      "help": "Körs när en spelare eller bot köper ett eget vapen eller föremål (Vapenstudio): från vapenmenyn, konsolen eller botens egna köp. Inte dess ammo, och inte ett som spelaren får eller hittar. Lämna vapennamnet tomt för vilket som helst.",
+      "example": "”När ett eget vapen köps” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Dess namn i Vapenstudion, till exempel plasma_rifle."
+        },
+        "price": {
+          "label": "Pris",
+          "help": "Vad spelaren betalade (0 i ett läge där vapnen är gratis)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vapennamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Hämta eget vapen i handen",
+      "help": "Det egna vapnet (Vapenstudio) i en spelares händer: dess namn, till exempel plasma_rifle. Tom text för ett av spelets egna vapen eller en död spelare.",
+      "example": "När en spelare spawnar läses ”Hämta eget vapen i handen” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vapen",
+          "help": "Dess namn i Vapenstudion; tomt om inget."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Håller eget vapen",
+      "help": "Håller spelaren det här egna vapnet (Vapenstudio) i händerna? Lämna vapnet tomt för vilket eget vapen som helst.",
+      "example": "När en spelare spawnar läses ”Håller eget vapen” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Håller",
+          "help": "Håller: ja eller nej."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Vapen",
+          "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Har eget vapen",
+      "help": "Bär spelaren det här egna vapnet (i händerna eller inte), eller har det här föremålet i fickan? Nej för en död spelare.",
+      "example": "När en spelare spawnar läses ”Har eget vapen” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Har det",
+          "help": "Har det: ja eller nej."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Vapen",
+          "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Ta bort eget vapen",
+      "help": "Tar ett eget vapen från en spelare (eller allt spelaren har av ett föremål); de andra vapnen blir kvar. ”Borttaget” är nej när spelaren inte hade det, är död, eller när egna vapen inte körs.",
+      "more": "Koppla ”Hämta eget vapen i handen” till ”Vapen” för att ta det spelaren har i händerna. Använd ”Ge vapen” för att ge ett.",
+      "example": "När en spelare spawnar körs ”Ta bort eget vapen” och dess resultat skrivs ut.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        },
+        "weapon": {
+          "label": "Vapen",
+          "help": "Vapen: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "done": {
+          "label": "Borttaget",
+          "help": "Ja när spelaren hade det och det är borta."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Vapen",
+          "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Öppna vapenmeny",
+      "help": "Öppnar menyn med egna vapen för en spelare, som när spelaren skriver /weapons: de som läget erbjuder spelarens lag. Köpen följer ändå lägets regler (köpzon, köptid, pengar). ”Öppnad” är nej för bottar, eller där läget inte erbjuder några.",
+      "more": "Vilka vapen som finns i den bestäms av lägets lista ”Egna vapen” (i lägets panel, eller fliken ”Lägen” i Vapenstudion).",
+      "example": "Att skriva /guns eller !guns öppnar menyn med egna vapen: lägets eget ord för det, i inställningen för ”Chattkommando”.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "opened": {
+          "label": "Öppnad",
+          "help": "Ja när menyn öppnades."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "När klassen väljs",
+      "help": "Körs när en spelares klass (Klasstudio) sätts: vid varje spawn med en klass (vald i menyn eller utdelad av läget), ett val eller en klassbytare som gäller direkt, och ”Sätt klass” (direkt för en levande spelare, vid nästa spawn för en död). En ”Sätt klass” i det här flödet kör den igen. Lämna klassnamnet tomt för vilken som helst.",
+      "example": "”När klassen väljs” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klassnamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "När en förmåga används",
+      "help": "Körs efter att en spelare har använt en av sina klassförmågor (plats 1 till 16), med dess tangent, av en bot, eller med ”Använd förmåga”. Lämna klassnamnet tomt för vilken som helst.",
+      "example": "”När en förmåga används” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: text."
+        },
+        "slot": {
+          "label": "Plats",
+          "help": "Plats: ett tal."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klassnamn",
+          "help": "Ett namn som banan eller spelet känner det (bokstäver, siffror, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Sätt klass",
+      "help": "Gör en spelare till den klassen nu (namnet i Klasstudion, till exempel medic): dess hälsa, fart, modell, vapen och förmågor. En tom klass tar bort spelarens klass. ”Klart” är nej när gm_classes inte körs eller när klassen inte finns.",
+      "example": "När en spelare spawnar körs ”Sätt klass” och dess resultat skrivs ut.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "done": {
+          "label": "Klart",
+          "help": "Klart: ja eller nej."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klass",
+          "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Hämta klass",
+      "help": "Klassen en spelare har nu (dess namn, till exempel medic), eller tom text om ingen.",
+      "example": "När en spelare spawnar läses ”Hämta klass” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klass",
+          "help": "Klass: text."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Klass är",
+      "help": "Är spelarens klass den här? Flera namn med mellanslag emellan: vilken som helst av dem.",
+      "example": "När en spelare spawnar läses ”Klass är” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: text. Lämna tomt för att använda inställningen."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Är det",
+          "help": "Är det: ja eller nej."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klass",
+          "help": "Text: bokstäver, siffror, mellanslag och vanliga skiljetecken. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Använd förmåga",
+      "help": "Använder en av spelarens klassförmågor som om spelaren tryckte på dess tangent (cooldown och användningar räknas). ”Kördes” är nej när den har cooldown, när användningarna är slut eller när spelaren inte har en sådan förmåga.",
+      "example": "När en spelare spawnar körs ”Använd förmåga” och dess resultat skrivs ut.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "ran": {
+          "label": "Kördes",
+          "help": "Kördes: ja eller nej."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Förmåga",
+          "help": "Välj en: förmåga 1, förmåga 2, förmåga 3, förmåga 4, förmåga 5, förmåga 6, förmåga 7, förmåga 8, förmåga 9, förmåga 10, förmåga 11, förmåga 12 och 4 till.",
+          "choices": {
+            "1": "Förmåga 1",
+            "2": "Förmåga 2",
+            "3": "Förmåga 3",
+            "4": "Förmåga 4",
+            "5": "Förmåga 5",
+            "6": "Förmåga 6",
+            "7": "Förmåga 7",
+            "8": "Förmåga 8",
+            "9": "Förmåga 9",
+            "10": "Förmåga 10",
+            "11": "Förmåga 11",
+            "12": "Förmåga 12",
+            "13": "Förmåga 13",
+            "14": "Förmåga 14",
+            "15": "Förmåga 15",
+            "16": "Förmåga 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Återställ förmågans cooldown",
+      "help": "Avslutar cooldown för en av spelarens klassförmågor nu (eller för alla): den är redo igen.",
+      "example": "När en spelare spawnar körs ”Återställ förmågans cooldown”.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Förmåga",
+          "help": "Välj en: alla, förmåga 1, förmåga 2, förmåga 3, förmåga 4, förmåga 5, förmåga 6, förmåga 7, förmåga 8, förmåga 9, förmåga 10, förmåga 11 och 5 till.",
+          "choices": {
+            "0": "Alla",
+            "1": "Förmåga 1",
+            "2": "Förmåga 2",
+            "3": "Förmåga 3",
+            "4": "Förmåga 4",
+            "5": "Förmåga 5",
+            "6": "Förmåga 6",
+            "7": "Förmåga 7",
+            "8": "Förmåga 8",
+            "9": "Förmåga 9",
+            "10": "Förmåga 10",
+            "11": "Förmåga 11",
+            "12": "Förmåga 12",
+            "13": "Förmåga 13",
+            "14": "Förmåga 14",
+            "15": "Förmåga 15",
+            "16": "Förmåga 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Öppna klassmeny",
+      "help": "Öppnar klassmenyn för en spelare, som när spelaren skriver /class: lägets klasser, valda enligt dess regler. ”Öppnad” är nej för bottar, eller där spelarna inte väljer (inga klasser, eller läget delar ut dem).",
+      "more": "Vilka klasser som finns i den, och om ett val gäller direkt eller vid nästa spawn, bestäms av lägets lista ”Klasser”. Dess ”Hur spelarna får en” måste vara menyn.",
+      "example": "Att skriva /hero eller !hero öppnar klassmenyn: lägets eget ord för det, i inställningen för ”Chattkommando”.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "opened": {
+          "label": "Öppnad",
+          "help": "Ja när menyn öppnades."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Ge kraft",
+      "help": "Lägger en av Klasstudions krafter på en levande spelare i några sekunder: nedsaktning, frysning, eld, sköld, fart, osynlighet med mera. ”Styrka” 0 ger standardvärdet. ”Av” får kills från eld och gift, och är den som en knockback trycker bort från. Kraften upphör vid döden och vid nästa spawn.",
+      "more": "Vad ”Styrka” betyder: ”Nedsaktning”, ”Fart” och ”Gravitation” är gånger det normala (0,5 är hälften); ”Eld”, ”Gift” och ”Läkning” är hälsa per sekund; ”Sköld” är den del av en träff framifrån som den stoppar (0 till 1); ”Skadeboost” är gånger skadan; ”Osynlighet” är 1 (osynlig) till 255 (synlig); ”Dubbelhopp” är extra hopp; ”Knockback”, ”Väggklättring” och ”Jetpack” är hur kraftigt. Knockback sker direkt, oavsett vad ”Sekunder” säger. I ett läge med klasser kommer spelarens klass 0,2 sekunder efter spawnen och rensar krafterna: utgå där från ”När klassen väljs”, inte ”Spelare spawnad”.",
+      "example": "När en spelare spawnar körs ”Ge kraft” och dess resultat skrivs ut.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        },
+        "secs": {
+          "label": "Sekunder",
+          "help": "Sekunder: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "strength": {
+          "label": "Styrka",
+          "help": "Styrka: ett tal. Lämna tomt för att använda inställningen."
+        },
+        "by": {
+          "label": "Av",
+          "help": "Av: en spelare. Valfritt."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "done": {
+          "label": "Lagd på",
+          "help": "Lagd på: ja eller nej."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kraft",
+          "help": "Välj en: nedsaktning, frysning, eld, gift, märkning (rött sken), knockback, läkning, fart, sköld, skadeboost, osynlighet, gravitation och 3 till.",
+          "choices": {
+            "slow": "Nedsaktning",
+            "freeze": "Frysning",
+            "burn": "Eld",
+            "poison": "Gift",
+            "mark": "Märkning (rött sken)",
+            "knockback": "Knockback",
+            "heal": "Läkning",
+            "speed": "Fart",
+            "shield": "Sköld",
+            "power": "Skadeboost",
+            "invisible": "Osynlighet",
+            "gravity": "Gravitation",
+            "double_jump": "Dubbelhopp",
+            "wall_climb": "Väggklättring",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Sekunder",
+          "help": "Ett tal från 0,1 till 600. En koppling till stiftet med samma namn används i stället."
+        },
+        "strength": {
+          "label": "Styrka",
+          "help": "Ett tal från 0 till 3000. En koppling till stiftet med samma namn används i stället."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Ta bort krafter",
+      "help": "Avslutar en kraft på en spelare, eller alla: från ”Ge kraft”, en klassförmåga eller ett eget vapen. En klasskraft som varar till döden blir kvar.",
+      "example": "När en spelare spawnar körs ”Ta bort krafter”.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kraft",
+          "help": "Välj en: alla, nedsaktning, frysning, eld, gift, märkning (rött sken), läkning, fart, sköld, skadeboost, osynlighet, gravitation och 3 till.",
+          "choices": {
+            "all": "Alla",
+            "slow": "Nedsaktning",
+            "freeze": "Frysning",
+            "burn": "Eld",
+            "poison": "Gift",
+            "mark": "Märkning (rött sken)",
+            "heal": "Läkning",
+            "speed": "Fart",
+            "shield": "Sköld",
+            "power": "Skadeboost",
+            "invisible": "Osynlighet",
+            "gravity": "Gravitation",
+            "double_jump": "Dubbelhopp",
+            "wall_climb": "Väggklättring",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Har kraft",
+      "help": "Har spelaren den här kraften på sig nu? Från ”Ge kraft”, en klassförmåga eller ett eget vapen.",
+      "example": "När en spelare spawnar läses ”Har kraft” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Har den",
+          "help": "Har den: ja eller nej."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kraft",
+          "help": "Välj en: nedsaktning, frysning, eld, gift, märkning (rött sken), läkning, fart, sköld, skadeboost, osynlighet, gravitation, dubbelhopp och 2 till.",
+          "choices": {
+            "slow": "Nedsaktning",
+            "freeze": "Frysning",
+            "burn": "Eld",
+            "poison": "Gift",
+            "mark": "Märkning (rött sken)",
+            "heal": "Läkning",
+            "speed": "Fart",
+            "shield": "Sköld",
+            "power": "Skadeboost",
+            "invisible": "Osynlighet",
+            "gravity": "Gravitation",
+            "double_jump": "Dubbelhopp",
+            "wall_climb": "Väggklättring",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Närmaste markering",
+      "help": "Banans markering av den här typen som ligger närmast en position, och åt vilket håll den är vänd. Platserna är banans markeringar (”Baneditor” eller ”Navfixare”, ”Markeringar”); på en bana utan markeringar hittas inget.",
+      "more": "En plats ligger i golvhöjd: lägg till 36 på Z för att placera en spelare där. En markering för bara ett lag gäller bara för det laget; en utan lag gäller för båda.",
+      "example": "När en rond startar läses ”Närmaste markering” och skrivs ut till serverkonsolen.",
+      "in": {
+        "pos": {
+          "label": "Position",
+          "help": "Positionen. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Plats",
+          "help": "Plats: en position eller riktning (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Riktning",
+          "help": "Åt vilket håll den är vänd, i grader (0 när markeringen inte anger det)."
+        },
+        "found": {
+          "label": "Hittad",
+          "help": "Hittad: ja eller nej."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Typ",
+          "help": "Välj en: campplats, sniperplats, försvarsplats, knapp, basplats, hopp, duckning, zon att undvika.",
+          "choices": {
+            "camp": "Campplats",
+            "sniper": "Sniperplats",
+            "hold": "Försvarsplats",
+            "use": "Knapp",
+            "base": "Basplats",
+            "jump": "Hopp",
+            "duck": "Duckning",
+            "avoid": "Zon att undvika"
+          }
+        },
+        "team": {
+          "label": "Lag",
+          "help": "Välj en: valfritt lag, terrorister, antiterrorister.",
+          "choices": {
+            "any": "Valfritt lag",
+            "t": "Terrorister",
+            "ct": "Antiterrorister"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Slumpad markering",
+      "help": "En av banans markeringar av den här typen, en annan varje gång den läses. Platserna är banans markeringar (”Baneditor” eller ”Navfixare”, ”Markeringar”); på en bana utan markeringar hittas inget.",
+      "more": "Spara platsen i en variabel när du behöver samma plats två gånger. En plats ligger i golvhöjd: lägg till 36 på Z för att placera en spelare där.",
+      "example": "När en rond startar läses ”Slumpad markering” och skrivs ut till serverkonsolen.",
+      "out": {
+        "out": {
+          "label": "Plats",
+          "help": "Plats: en position eller riktning (X, Y, Z)."
+        },
+        "found": {
+          "label": "Hittad",
+          "help": "Hittad: ja eller nej."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Typ",
+          "help": "Välj en: campplats, sniperplats, försvarsplats, knapp, basplats, hopp, duckning, zon att undvika.",
+          "choices": {
+            "camp": "Campplats",
+            "sniper": "Sniperplats",
+            "hold": "Försvarsplats",
+            "use": "Knapp",
+            "base": "Basplats",
+            "jump": "Hopp",
+            "duck": "Duckning",
+            "avoid": "Zon att undvika"
+          }
+        },
+        "team": {
+          "label": "Lag",
+          "help": "Välj en: valfritt lag, terrorister, antiterrorister.",
+          "choices": {
+            "any": "Valfritt lag",
+            "t": "Terrorister",
+            "ct": "Antiterrorister"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Alla markeringar",
+      "help": "Alla banans markeringar av den här typen, som en array med positioner (tom när det inte finns några). Platserna är banans markeringar (”Baneditor” eller ”Navfixare”, ”Markeringar”); på en bana utan markeringar hittas inget.",
+      "out": {
+        "out": {
+          "label": "Platser",
+          "help": "Platser: en lista med positioner eller riktningar (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Typ",
+          "help": "Välj en: campplats, sniperplats, försvarsplats, knapp, basplats, hopp, duckning, zon att undvika.",
+          "choices": {
+            "camp": "Campplats",
+            "sniper": "Sniperplats",
+            "hold": "Försvarsplats",
+            "use": "Knapp",
+            "base": "Basplats",
+            "jump": "Hopp",
+            "duck": "Duckning",
+            "avoid": "Zon att undvika"
+          }
+        },
+        "team": {
+          "label": "Lag",
+          "help": "Välj en: valfritt lag, terrorister, antiterrorister.",
+          "choices": {
+            "any": "Valfritt lag",
+            "t": "Terrorister",
+            "ct": "Antiterrorister"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "När någon blir warden",
+      "help": "Körs när en vakt blir warden: vald, tog platsen eller tog över.",
+      "example": "”När någon blir warden” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: en spelare."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "När en order ges",
+      "help": "Körs när fångarna får en order. ”Warden” är ingen när fängelset gav den.",
+      "example": "”När en order ges” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: en spelare."
+        },
+        "order": {
+          "label": "Order",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide eller none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "När en fånge blir rebell",
+      "help": "Körs när en fånge blir kill on sight: för uppror, eller utslagen i en av wardens lekar.",
+      "example": "”När en fånge blir rebell” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Fånge",
+          "help": "Fånge: en spelare."
+        },
+        "why": {
+          "label": "Orsak",
+          "help": "Orsak: text."
+        },
+        "game": {
+          "label": "Förlorade en lek",
+          "help": "Förlorade en lek: ja eller nej."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "När en freekill sker",
+      "help": "Körs när en vakt dödar en fånge som inte var kill on sight.",
+      "example": "”När en freekill sker” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "guard": {
+          "label": "Vakt",
+          "help": "Vakt: en spelare."
+        },
+        "victim": {
+          "label": "Fånge",
+          "help": "Fånge: en spelare."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "När last request börjar",
+      "help": "Körs när den sista fångens duell börjar.",
+      "example": "”När last request börjar” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "prisoner": {
+          "label": "Fånge",
+          "help": "Fånge: en spelare."
+        },
+        "guard": {
+          "label": "Vakt",
+          "help": "Vakt: en spelare."
+        },
+        "kind": {
+          "label": "Duell",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette eller race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "När last request är över",
+      "help": "Körs när duellen i en last request är över. ”Vinnare” är ingen när ingen vann.",
+      "example": "”När last request är över” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "winner": {
+          "label": "Vinnare",
+          "help": "Vinnare: en spelare."
+        },
+        "loser": {
+          "label": "Förlorare",
+          "help": "Förlorare: en spelare."
+        },
+        "kind": {
+          "label": "Duell",
+          "help": "Duell: text."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "När cellerna öppnas",
+      "help": "Körs när cellerna öppnas. ”Spelare” är den som öppnade dem, eller ingen.",
+      "example": "”När cellerna öppnas” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "how": {
+          "label": "Hur",
+          "help": "bot_press, human_press, menu, auto eller freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Hämta warden",
+      "help": "Den levande warden, eller ingen.",
+      "example": "När en rond startar läses ”Hämta warden” och skrivs ut till serverkonsolen.",
+      "out": {
+        "out": {
+          "label": "Warden",
+          "help": "Warden: en spelare."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Är rebell",
+      "help": "Är den här fången kill on sight? Nej för vakter och döda.",
+      "example": "När en spelare spawnar läses ”Är rebell” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rebell",
+          "help": "Rebell: ja eller nej."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Ge order",
+      "help": "Ger fångarna en order som om den kom från warden, och öppnar cellerna först när ordern kräver det. ”Position” är var för ”Gå till”, ”Kapplöpning” och ”Rött ljus, grönt ljus” (okopplad: dit warden tittar). ”Given” är nej när ingen rond pågår, under en last request, eller utan warden (”Öppna cellerna” och ”Freeday” fungerar utan).",
+      "cost": "Högst en order per sekund.",
+      "example": "När en rond startar körs ”Ge order” och dess resultat skrivs ut.",
+      "in": {
+        "exec": {
+          "help": "Kör den här noden."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "Positionen. Valfritt."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "done": {
+          "label": "Given",
+          "help": "Given: ja eller nej."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Order",
+          "help": "Välj en: öppna cellerna, freeday, stå kvar, följ warden, gå till, kapplöpning, boxning, Simon säger, rött ljus, grönt ljus, den som reagerar sist, kurragömma, avbryt ordern.",
+          "choices": {
+            "open": "Öppna cellerna",
+            "freeday": "Freeday",
+            "stay": "Stå kvar",
+            "follow": "Följ warden",
+            "goto": "Gå till",
+            "race": "Kapplöpning",
+            "box": "Boxning",
+            "simon": "Simon säger",
+            "redlight": "Rött ljus, grönt ljus",
+            "react": "Den som reagerar sist",
+            "hide": "Kurragömma",
+            "none": "Avbryt ordern"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "När racet startar",
+      "help": "Körs när racet startar.",
+      "example": "”När racet startar” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "laps": {
+          "label": "Varv",
+          "help": "Varv: ett tal."
+        },
+        "checkpoints": {
+          "label": "Checkpoints",
+          "help": "Checkpoints: ett tal."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "När en checkpoint passeras",
+      "help": "Körs när en förare passerar sin nästa checkpoint.",
+      "example": "”När en checkpoint passeras” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: ett tal."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "När ett varv är klart",
+      "help": "Körs när en förare kör klart ett varv (det sista också).",
+      "example": "”När ett varv är klart” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "lap": {
+          "label": "Varv",
+          "help": "Varv: ett tal."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "När en förare går i mål",
+      "help": "Körs när en förare passerar mållinjen.",
+      "example": "”När en förare går i mål” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "place": {
+          "label": "Placering",
+          "help": "Placering: ett tal."
+        },
+        "secs": {
+          "label": "Sekunder",
+          "help": "Sekunder: ett tal."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "När racet är slut",
+      "help": "Körs när racet är slut. ”Vinnare” är ingen när ingen gick i mål.",
+      "example": "”När racet är slut” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Vinnare",
+          "help": "Vinnare: en spelare."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Hämta placering i racet",
+      "help": "En förares placering, varvet föraren är på och hur många checkpoints som passerats på det. 0 när spelaren inte kör race.",
+      "example": "När en spelare spawnar läses ”Hämta placering i racet” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Placering",
+          "help": "Placering: ett tal."
+        },
+        "lap": {
+          "label": "Varv",
+          "help": "Varv: ett tal."
+        },
+        "checkpoint": {
+          "label": "Checkpoints",
+          "help": "Checkpoints: ett tal."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "När en första zombie väljs",
+      "help": "Körs för varje första zombie när smittan börjar.",
+      "example": "”När en första zombie väljs” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: en spelare."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "När någon smittas",
+      "help": "Körs när en zombie smittar en människa. Inte för de första zombierna eller zombier som kommer tillbaka.",
+      "example": "”När någon smittas” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "attacker": {
+          "label": "Smittad av",
+          "help": "Smittad av: en spelare."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "När en människa trycker på en knapp",
+      "help": "Körs när en människa trycker på en av banans knappar: kallar på skjutsen, öppnar en dörr.",
+      "example": "”När en människa trycker på en knapp” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        },
+        "button": {
+          "label": "Knapp",
+          "help": "Knapp: en entitet (en sak på banan)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "När flyktvägen öppnas",
+      "help": "Körs när banans slutsekvens utlöses och ingen kommer tillbaka längre. ”Spelare” är den som utlöste den, eller ingen.",
+      "example": "”När flyktvägen öppnas” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "När en människa har flytt",
+      "help": "Körs för varje människa som kom undan när ronden vinns genom flykten.",
+      "example": "”När en människa har flytt” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "När ZE-ronden är slut",
+      "help": "Körs när en Zombie Escape-rond slutar: vem som vann, och varför.",
+      "example": "”När ZE-ronden är slut” skriver ut det den ger till serverkonsolen.",
+      "out": {
+        "then": {
+          "help": "Fortsätter när den är klar."
+        },
+        "humans": {
+          "label": "Människorna vann",
+          "help": "Människorna vann: ja eller nej."
+        },
+        "why": {
+          "label": "Orsak",
+          "help": "Orsak: text."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Är zombie",
+      "help": "Är den här spelaren en levande zombie?",
+      "example": "När en spelare spawnar läses ”Är zombie” och skrivs ut till serverkonsolen.",
+      "in": {
+        "player": {
+          "label": "Spelare",
+          "help": "Spelaren. Behöver en koppling."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: ja eller nej."
         }
       }
     }

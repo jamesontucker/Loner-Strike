@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck-kontroller",
+    "summary": "Ställ in bakknapparna för Loner-Strikes menyer, röst och köp.",
+    "where": "I Spelläge öppnar du Counter-Strike i biblioteket, väljer handkontrollsikonen och sedan ”Redigera layout”. Har din layout inga tangentbordstangenter än utgår du från Steams mall ”Tangentbord (WASD) och mus”. Ställ sedan in de här knapparna och behåll resten:",
+    "button": "Knapp",
+    "key": "Tangent",
+    "does": "Vad den gör",
+    "rows": {
+      "l4": {
+        "button": "L4 (bak, uppe till vänster)",
+        "key": "F3",
+        "does": "Loner-Strike-menyn: lägen, banor, bottar, match"
+      },
+      "r4": {
+        "button": "R4 (bak, uppe till höger)",
+        "key": "F4",
+        "does": "Snabbmenyn"
+      },
+      "l5": {
+        "button": "L5 (bak, nere till vänster)",
+        "key": "K",
+        "does": "Håll in för att prata i röstchatten"
+      },
+      "r5": {
+        "button": "R5 (bak, nere till höger)",
+        "key": "B",
+        "does": "Köpmeny"
+      },
+      "dpad": {
+        "button": "Styrkorset upp, höger, ner, vänster",
+        "key": "1 2 3 4",
+        "does": "Vapen, och de första menyvalen"
+      },
+      "lpad": {
+        "button": "Vänster styrplatta som radialmeny",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "De andra menyvalen (8 tillbaka, 9 mer, 0 stäng) och chatt"
+      },
+      "view": {
+        "button": "Visaknappen (till vänster om skärmen)",
+        "key": "Tab",
+        "does": "Ställning"
+      }
+    },
+    "chat": "Chatt och /kommandon: tryck på Y för chatten, sedan Steam + X för tangentbordet. Skriv, och tryck sedan på Enter på det.",
+    "rest": "Köpmenyn tar också emot ett klick på styrplattan. Mer i dokumentationen."
+  },
+  "keyboard": {
+    "title": "Öppna Steams tangentbord när du trycker på en textruta",
+    "note": "På pekskärmen. Steam + X öppnar det när som helst.",
+    "noteGameMode": "I Spelläge även när du klickar på en med styrplattan. Steam + X öppnar det när som helst."
+  }
+}

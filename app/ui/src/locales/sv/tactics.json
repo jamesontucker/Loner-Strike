@@ -1,0 +1,430 @@
+{
+  "pickMap": "Välj en bana att göra planer för",
+  "pickMapNote": "Banor där bottarna hittar.",
+  "makePlans": "Gör planer",
+  "noNavMaps": "Bottarna hittar inte på någon av dina banor än. Bandoktorn kan lära dem en.",
+  "otherMap": "Annan bana",
+  "couldntOpen": "Kunde inte öppna {{map}}",
+  "couldntLoad": "Kunde inte ladda banans planer.",
+  "reading": "Läser {{map}}…",
+  "noNav": "Bottarna kan inte den här banan än",
+  "noNavOne": "Bottarna behöver ett nav för att hitta på en bana innan de kan följa planer på den. Bandoktorn kan skapa ett.",
+  "openDoctor": "Öppna bandoktorn",
+  "somewhere": "Namnlös plats",
+  "near": {
+    "site": "Nära bombplats {{site}}",
+    "t": "Nära T-spawn",
+    "ct": "Nära CT-spawn"
+  },
+  "noPlaces": "Banans nav har inga platsnamn, så stoppen namnges efter vad de ligger nära.",
+  "addPlaces": "Namnge platser i Callouts",
+  "groupN": "Grupp {{n}}",
+  "unnamed": "Namnlös plan",
+  "newPlan": "Ny plan",
+  "newPlanButton": "Ny plan…",
+  "plansFull": "En bana kan ha högst {{count}} planer.",
+  "modePlans_one": "+{{count}} plan för ett annat spelläge",
+  "modePlans_other": "+{{count}} planer för andra spellägen",
+  "modePlansInfo": "Planer för ett läges egna sidor (som sökarna i Kurragömma) behålls som de är.",
+  "everyone": "Alla",
+  "parts": "Del",
+  "tabs": {
+    "plans": "Planer",
+    "book": "Spelbok",
+    "throws": "Sparade kast"
+  },
+  "team": "Lag",
+  "undo": "Ångra",
+  "redo": "Gör om",
+  "skipped_one": "{{count}} rad i banans planer gick inte att läsa. När du sparar utelämnas den.",
+  "skipped_other": "{{count}} rader i banans planer gick inte att läsa. När du sparar utelämnas de.",
+  "newer": "De här planerna gjordes med en nyare Loner-Strike. Inställningar som den här versionen inte känner till behålls som de är.",
+  "bots_one": "{{count}} bot",
+  "bots_other": "{{count}} bottar",
+  "whenShort": {
+    "any": "Alla ronder",
+    "pistol": "Pistol",
+    "broke": "Pank"
+  },
+  "start": {
+    "t": "Inga T-planer än",
+    "ct": "Inga CT-planer än",
+    "text": "Börja från en färdig, som en split eller en rush, och dra sedan dess stopp dit du vill ha dem."
+  },
+  "newTitle": {
+    "t": "Ny T-plan",
+    "ct": "Ny CT-plan"
+  },
+  "whichSite": "Vilken bombplats?",
+  "placing": "Klicka där {{group}} ska gå härnäst. Esc avbryter.",
+  "mapHint": "Dra ett stopp för att flytta det. Dra i banan för att se dig omkring, scrolla för att zooma.",
+  "madeToo": "Skapade också: {{plans}}. Den slutar med en av dem.",
+  "removeAsk": "Ta bort ”{{plan}}”?",
+  "saving": "Sparar…",
+  "saved": "Sparat. Bottarna använder den från nästa rond.",
+  "couldntSave": "Kunde inte spara planerna.",
+  "savedWhere": "Sparas med banan",
+  "saveInfo": "Planerna sparas med banan, så de finns i säkerhetskopior och följer med när du kopierar banan till en server.",
+  "test": "Testa…",
+  "testNote": "Bottarna spelar dina planer i Bansimulatorn, och du ser hur ofta de vinner",
+  "testSaves": "Sparar, och sedan spelar bottarna dina planer i Bansimulatorn",
+  "setting": "Hur ofta bottarna använder planer…",
+  "settingNote": "”Bottar använder taktik” på sidan ”Bottar”",
+  "toServers": "Kopiera till dina servrar…",
+  "toServersNote": "På sidan ”Banor”: välj banan och sedan ”Kopiera till en server”",
+  "record_one": "Vann {{won}} av {{count}} rond hittills.",
+  "record_other": "Vann {{won}} av {{count}} ronder hittills.",
+  "shared": {
+    "found_one": "Banan kom med {{count}} plan: {{names}}. Bottarna använder den bara om du lägger till den.",
+    "found_other": "Banan kom med {{count}} planer: {{names}}. Bottarna använder dem bara om du lägger till dem.",
+    "add": "Lägg till i mina planer",
+    "addMenu_one": "Lägg till planen som kom med banan",
+    "addMenu_other": "Lägg till de {{count}} planerna som kom med banan",
+    "adding": "Lägger till…",
+    "added_one": "Tillagd. Bottarna använder den från nästa rond.",
+    "added_other": "Tillagda. Bottarna använder dem från nästa rond.",
+    "full_one": "{{count}} plan lades inte till: en bana kan ha högst {{max}}.",
+    "full_other": "{{count}} planer lades inte till: en bana kan ha högst {{max}}."
+  },
+  "planSettings": "Planinställningar",
+  "planName": "Plannamn",
+  "sayIt": "Säg namnet i ett spel så kör ditt lag den.",
+  "useIt": "Använd den",
+  "when": {
+    "any": "Alla ronder",
+    "pistol": "Pistolronder",
+    "broke": "När laget är pankt"
+  },
+  "howOften": "Hur ofta",
+  "often": {
+    "rarely": "Sällan",
+    "normal": "Normalt",
+    "often": "Ofta",
+    "never": "Bara när någon ber"
+  },
+  "more": "Mer",
+  "moreSet": "Något är inställt här",
+  "duplicate": "Duplicera",
+  "removePlan": "Ta bort plan",
+  "remove": "Ta bort",
+  "buy": "Köp",
+  "buys": {
+    "any": "Som vanligt",
+    "save": "Spara",
+    "force": "Köp ändå"
+  },
+  "extras": "Extra bottar",
+  "extrasInfo": "Vart bottarna går när laget är större än planen.",
+  "extrasBy": {
+    "auto": "Eget val",
+    "big": "Till största gruppen",
+    "even": "Sprid ut",
+    "free": "Spela på egen hand"
+  },
+  "min": "Minsta lag",
+  "minInfo": "Planen används inte med färre spelare än så här i laget.",
+  "limit": "Gånger per halvlek",
+  "limitInfo": "Hur många gånger den högst används innan sidorna byts.",
+  "noLimit": "Ingen gräns",
+  "deadline": "Ge upp efter",
+  "deadlineInfo": "Om laget inte är på väg in vid den här tiden spelar det nästa plan, eller på egen hand.",
+  "none": "Aldrig",
+  "secs": "s",
+  "otherwise": "Spela sedan",
+  "otherwiseNone": "På egen hand",
+  "finish": "Slutar med",
+  "finishInfo": "Planen är bara början på ronden. När den är slut väljer bottarna en av de här utifrån vad de har sett.",
+  "modes": "Spellägen",
+  "modesInfo": "Inget valt: alla vanliga lägen. I ett läge som spelas på sitt eget sätt är T och CT dess sidor: i Kurragömma gömmare (T) och sökare (CT), i Jailbreak fångar (T) och vakter (CT), i Base Builder byggare (CT, sista stoppet är där de bygger), i Sista striden försvarare (CT), i Zombie Plague människor (CT). Battle Royale: båda sidor; varje grupp är en squads landning och sedan dess lootrutt.",
+  "addGroup": "Lägg till en grupp",
+  "groupsFull": "Högst {{count}} grupper",
+  "groupName": "Gruppnamn",
+  "howMany": "Hur många i {{group}}",
+  "fewer": "Färre i {{group}}",
+  "moreIn": "Fler i {{group}}",
+  "removeGroup": "Ta bort grupp",
+  "addStop": "Lägg till ett stopp",
+  "stopsFull": "Högst {{count}}",
+  "clickMap": "Klicka på banan…",
+  "removeStop": "Ta bort stopp {{n}}",
+  "doAt": "Vid {{place}}",
+  "throwAt": "Kasta vid {{place}}",
+  "acts": {
+    "go": "Fortsätt",
+    "wait": "Vänta på alla",
+    "hold": "Håll här",
+    "end": "Gå in"
+  },
+  "noThrow": "Inget kast",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE-granat"
+  },
+  "goneThrow": "Ett borttaget kast",
+  "savedThrows": "Sparade kast",
+  "who": "Bäst för",
+  "whoInfo": "Boten som är bäst på det får uppgiften.",
+  "kinds": {
+    "any": "Vem som helst",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bombbärare",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Uppgift",
+  "jobs": {
+    "any": "Ingen",
+    "entry": "Gå in först",
+    "trade": "Tradea kills",
+    "flank": "Flanka",
+    "bait": "Dra till sig uppmärksamhet",
+    "alive": "Överleva"
+  },
+  "gun": "Vapen",
+  "gunInfo": "Vad de försöker köpa, om de har råd.",
+  "guns": {
+    "any": "Eget val",
+    "awp": "AWP",
+    "rifle": "Rifle",
+    "smg": "SMG",
+    "cheap": "Billigt vapen",
+    "save": "Spara pengar"
+  },
+  "bot": "Botens namn",
+  "botInfo": "En bot med det namnet får den här uppgiften när den är med i laget.",
+  "anyone": "Vem som helst",
+  "pri": "Vid för få",
+  "priInfo": "Vilka grupper som fylls först när laget är mindre än planen.",
+  "pris": {
+    "1": "Fylls först",
+    "5": "Normalt",
+    "9": "Fylls sist"
+  },
+  "need": "Lämnas aldrig tom",
+  "needInfo": "Om dess bot dör tar en annan över",
+  "quiet": "Smyg",
+  "knife": "Spring med kniven framme",
+  "knifeInfo": "Tills de möter någon",
+  "stay": "Rotera aldrig",
+  "stayInfo": "De stannar när bomben plantas någon annanstans",
+  "post": "Efter planten",
+  "postInfoT": "Platser de håller när bomben ligger.",
+  "postInfoCt": "Var de möts när bomben ligger, innan de går in tillsammans.",
+  "addSpot": "Lägg till en plats",
+  "removeSpot": "Ta bort plats {{n}}",
+  "postSpotOf": "Efter planten, plats {{n}} för {{group}}",
+  "stopOf": "Stopp {{n}} för {{group}}",
+  "startOf": "Där {{group}} startar",
+  "onContact": "Kasta när fiender dyker upp",
+  "waitFor": "Vänta",
+  "waits": {
+    "all": "På alla",
+    "group": "På en grupp",
+    "for": "En stund",
+    "until": "Till en viss tid"
+  },
+  "theGroup": "Grupp",
+  "howLong": "Hur länge",
+  "leaveBy": "Gå senast",
+  "leaveByInfo": "Tid i ronden när de går vidare, även om de skulle hålla längre.",
+  "intoRound": "Tid i ronden",
+  "goEarly": "Gå tidigt vid",
+  "ends": {
+    "contact": "Fiendekontakt",
+    "kill": "En kill",
+    "smoke": "En smoke som landar"
+  },
+  "facing": "Titta",
+  "faces": {
+    "auto": "Varifrån fienden kommer",
+    "0": "Höger (öster)",
+    "45": "Upp och höger",
+    "90": "Upp (norr)",
+    "135": "Upp och vänster",
+    "180": "Vänster (väster)",
+    "225": "Ner och vänster",
+    "270": "Ner (söder)",
+    "315": "Ner och höger"
+  },
+  "floor": "Våning",
+  "floors": {
+    "low": "Nedersta",
+    "mid": "Mitten",
+    "top": "Översta"
+  },
+  "problem": {
+    "noName": "Planen behöver ett namn med bokstäver eller siffror.",
+    "sameName": "En annan plan för det här laget har det namnet.",
+    "noWay": "Bottarna kan inte ta sig hit från stoppet innan. De använder närmaste plats som de kan nå, eller hoppar över det."
+  },
+  "playPlan": "Spela upp planen",
+  "playAgain": "Spela upp igen",
+  "keepPlaying": "Fortsätt spela upp",
+  "pause": "Pausa",
+  "timeline": "Tid i ronden",
+  "log": {
+    "running": "Kör {{plan}}.",
+    "ready": "Alla är redo. Vi går in.",
+    "flash": "{{group}}: flash ut",
+    "smoke": "{{group}}: smoke ut",
+    "he": "{{group}}: nade ut",
+    "hold": "{{group}}: håller här"
+  },
+  "templates": {
+    "blank": {
+      "name": "Tom plan",
+      "text": "En grupp och ett stopp"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Alla in på en gång, bakom en flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, sedan in med en trade bakom"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Två grupper tar bombplatsen från två håll"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Alla sprider ut sig och väljer sedan en väg att avsluta"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Ljud på ena bombplatsen, anfallet på den andra"
+    },
+    "contact": {
+      "name": "Kontakt",
+      "text": "Smyger fram tyst och kör när de blir sedda"
+    },
+    "pick": {
+      "name": "Pick sen kör",
+      "text": "AWP:n tar en kill, sedan kör alla"
+    },
+    "eco": {
+      "name": "Ecorush",
+      "text": "En billig rush när laget är pankt"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Par som tradear, mot ett pankt lag"
+    },
+    "postplant": {
+      "name": "Planta och håll",
+      "text": "Ta bombplatsen och håll den sedan på avstånd"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Två på varje bombplats, en i mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Tre på ena bombplatsen, två på den andra"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Nästan alla på en bombplats"
+    },
+    "push": {
+      "name": "Pusha och backa",
+      "text": "Möt dem tidigt och håll sedan bombplatsen"
+    },
+    "retake": {
+      "name": "Håll och retake",
+      "text": "Håll, samlas sedan och ta tillbaka den tillsammans"
+    },
+    "ecostack": {
+      "name": "Ecostack",
+      "text": "Alla på en bombplats när laget är pankt"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T-spelbok",
+      "ct": "CT-spelbok"
+    },
+    "intro": "Vilken plan som körs i vilken rond. Lämna en del tom så väljer bottarna.",
+    "none": "Gör några planer först och ange sedan här vilka ronder de är till för.",
+    "slot": {
+      "pistol": "Pistolrond",
+      "won": "Efter vunnen pistolrond",
+      "lost": "Efter förlorad pistolrond",
+      "gun": "Köpronder",
+      "slump": "Efter några förluster",
+      "last": "Sista ronden i halvleken"
+    },
+    "info": {
+      "pistol": "Första ronden i varje halvlek.",
+      "won": "Ronden efter en vunnen pistolrond.",
+      "lost": "Ronden efter en förlorad pistolrond.",
+      "gun": "Alla andra ronder med pengar att köpa för.",
+      "slump": "När laget fortsätter att förlora.",
+      "last": "Sista ronden innan sidorna byts."
+    },
+    "auto": "Bottarna väljer.",
+    "normal": "En vanlig rond, ingen plan",
+    "gone": "{{plan}} (borttagen)",
+    "add": "Välj en plan",
+    "another": "Lägg till en till",
+    "how": "Hur köpronderna går",
+    "order": "I tur och ordning",
+    "mix": "Blandat",
+    "planN": "Plan {{n}}",
+    "up": "Flytta plan {{n}} uppåt",
+    "down": "Flytta plan {{n}} nedåt",
+    "remove": "Ta bort plan {{n}}",
+    "full": "Högst {{count}} rader"
+  },
+  "throws": {
+    "none": "Inga sparade kast på den här banan än.",
+    "fromTo": "{{from}} till {{to}}",
+    "how": {
+      "duck": "hukande",
+      "jump": "hoppande",
+      "run": "springande"
+    },
+    "used_one": "i {{count}} plan",
+    "used_other": "i {{count}} planer",
+    "removeOne": "Ta bort {{name}}",
+    "rename": "Byt namn",
+    "renameOne": "Byt namn på {{name}}",
+    "newName": "Nytt namn",
+    "badName": "Ge det ett namn med bokstäver eller siffror.",
+    "sameName": "Ett annat sparat kast har det namnet.",
+    "removeAsk_one": "{{count}} plan använder ”{{name}}”. Ta bort det därifrån också?",
+    "removeAsk_other": "{{count}} planer använder ”{{name}}”. Ta bort det från dem också?",
+    "howTo": "Så sparar du ett kast",
+    "step1": "Spela {{map}} och kasta en granat dit du vill ha den.",
+    "step2": "Direkt efter skriver du /savethrow och ett namn, som /savethrow mid smoke.",
+    "step3": "Det dyker upp här och i varje plans kastlista."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomb",
+    "First way": "Första vägen",
+    "Second way": "Andra vägen",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Anfall",
+    "Everyone": "Alla",
+    "AWP": "AWP",
+    "Others": "Övriga",
+    "First": "Först",
+    "Behind": "Bakom",
+    "First site": "Första bombplatsen",
+    "Other site": "Andra bombplatsen",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

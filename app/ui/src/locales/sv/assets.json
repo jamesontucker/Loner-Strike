@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} textur som matchar ”{{query}}” i banor",
   "textureCountMatchingMaps_other": "{{count}} texturer som matchar ”{{query}}” i banor",
   "mapsScopeSuffix": " · texturer som finns inbakade i banor",
-  "andMore": "och {{count}} till"
+  "andMore": "och {{count}} till",
+  "no3d": "Den här datorn kan inte rita 3D här.",
+  "view3dStopped": "3D-vyn stannar hela tiden på den här datorn. Ditt arbete är säkert.",
+  "tryAgain": "Försök igen",
+  "resetView": "Återställ vyn"
 }

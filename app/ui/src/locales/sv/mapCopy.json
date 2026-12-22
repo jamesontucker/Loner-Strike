@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Kopierar {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} bana i den här rotationen finns inte på servern.",
+    "notOnServer_other": "{{count}} banor i den här rotationen finns inte på servern.",
+    "yourGameHas": "Ditt spel har {{maps}}.",
+    "copyThem": "Kopiera dem",
+    "notInYourGame_one": "Finns inte i ditt spel heller:",
+    "notInYourGame_other": "Finns inte i ditt spel heller:",
+    "gameBananaPage": "Sida på GameBanana",
+    "getMaps": "Skaffa banor",
+    "getMapsNote": "hittar dem åt den här servern.",
+    "added": "Tillagda från ditt spel för den här rotationen:",
+    "remove": "Ta bort",
+    "removing": "Tar bort…",
+    "removed": "Borttaget: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Läget {{mode}} spelas, och {{count}} av dess banor finns inte på servern.",
+    "notOnServer_other": "Läget {{mode}} spelas, och {{count}} av dess banor finns inte på servern.",
+    "notOnServerBefore_one": "{{count}} av banorna för läget {{mode}} finns inte på servern.",
+    "notOnServerBefore_other": "{{count}} av banorna för läget {{mode}} finns inte på servern.",
+    "copiedWhenSwitching": "De kopieras till servern när den byter.",
+    "copyAfter": "Kopiera dem från fliken ”Lägen” när bytet är klart.",
+    "rotation": "Dess rotation finns under ”Rotation & extra” ›"
   }
 }

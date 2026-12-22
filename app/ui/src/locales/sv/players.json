@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "En admin eller ägaren kan häva den under ”Moderering > Bans”.",
     "liftYou": "Du kan häva den under ”Moderering > Bans”.",
-    "timed": "En tidsbegränsad ban upphör också om spelet eller servern startar om."
+    "timedKept": "Den gäller även efter omstarter och uppdateringar: Loner-Strike lägger tillbaka den så länge appen är öppen."
   },
   "banning": "Bannar…",
   "bringing": "Hämtar…",

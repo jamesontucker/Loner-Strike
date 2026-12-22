@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · vänd mot {{degrees}}°",
   "getMap": "Skaffa banan",
   "groups": {
-    "create": {
-      "label": "Skapa",
-      "blurb": "Bygg egna banor, spellägen, varelser och plugins."
+    "studios": {
+      "label": "Studior",
+      "blurb": "Gör egna banor, spellägen, vapen, klasser, varelser och plugins."
     },
-    "mapTools": {
-      "label": "Banverktyg",
-      "blurb": "Gör vilken bana som helst redo för bottar och spelare: fixa det som saknas, lär bottarna, namnge platser, gör dess radar."
+    "testFix": {
+      "label": "Testa & fixa",
+      "blurb": "Låt bottar prova en bana eller ett läge, och fixa det som saknas eller där de fastnar."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Banextra",
+      "blurb": "Namnge en banas platser, gör planer för dess bottar, gör dess radar, se dig omkring på den och bläddra bland texturer och modeller."
+    },
+    "watching": {
+      "label": "Titta",
+      "blurb": "Titta på inspelade botmatcher och dina demos."
+    },
+    "customize": {
       "label": "Anpassa",
       "blurb": "Gör spelet till ditt: din crosshair och dina tangenter, vilka bottarna är, din spray."
-    },
-    "watch": {
-      "label": "Titta & granska",
-      "blurb": "Titta runt på banor, se botmatcher och demos, bläddra bland texturer och modeller."
     },
     "share": {
       "label": "Dela",
@@ -70,6 +74,18 @@
       "label": "Spellägesstudio",
       "blurb": "Gör ett spelläge av noder och kopplingar, speltesta det med bottar och se det köras."
     },
+    "weapons": {
+      "label": "Vapenstudio",
+      "blurb": "Gör vapen, föremål och power-ups, och prova dem på en skjutbana i 3D."
+    },
+    "skins": {
+      "label": "Skinstudio",
+      "blurb": "Din egen look för vapen, spelarmodeller och händer: bilder, färger och klistermärken, live i 3D."
+    },
+    "classes": {
+      "label": "Klasstudio",
+      "blurb": "Gör egna spelartyper, som en Scout eller en Tank, för vilket spelläge som helst."
+    },
     "creatures": {
       "label": "Varelsestudio",
       "blurb": "Gör varelserna som lägen kastar mot dig: zombier, aliens, turrets och bossar, med sina vågor."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Bansimulator",
-      "blurb": "Bottar spelar en match på en bana i några minuter; en rapport visar var de slåss, faller, fastnar eller aldrig går."
+      "blurb": "Bottar spelar en hel match i bakgrunden, och en rapport visar var de slåss, faller, fastnar eller aldrig går. Speltest är när du spelar den själv."
     },
     "navfix": {
       "label": "Navfixare",
@@ -94,9 +110,13 @@
       "label": "Callouts",
       "blurb": "Namnge platser på en bana, så att bottar säger var de är och förstår var du menar."
     },
+    "tactics": {
+      "label": "Taktik",
+      "blurb": "Gör planer för en bana: vem som går vart, när de väntar, vad de kastar. Bottarna utför dem."
+    },
     "radar": {
       "label": "Radarskapare",
-      "blurb": "Gör en banas översikt: bilden ovanifrån som åskådare och HLTV-tittare ser, ritad från banan."
+      "blurb": "Gör en banas radar (dess översikt): bilden ovanifrån som åskådare och HLTV-tittare ser, ritad från banan."
     },
     "playercfg": {
       "label": "Crosshair & config",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Lägesbalans",
       "blurb": "Bottar spelar ett läge några gånger på varje nivå; se vilken sida som vinner oftare, och med hur mycket."
+    },
+    "botchat": {
+      "label": "Botchatt",
+      "blurb": "Vad bottarna säger: bläddra bland alla repliker, stäng av repliker och skriv egna, med vem som säger dem och när."
     }
   },
   "replaysComeMapSimulator": "Repriser kommer från bansimulatorn: bottar spelar en bana och du ser vart de gick.",

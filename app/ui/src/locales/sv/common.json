@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Kunde inte nå appen. Försök igen.",
     "addFailed": "Kunde inte lägga till filen.",
     "added": "Tillagd",
-    "stillAdding": "Lägger fortfarande till. Se förloppet under ”Skaffa mer”.",
+    "stillAdding": "Lägger fortfarande till. Se förloppet under ”Skaffa banor & mer”.",
     "lostComputer": "Tappade kontakten med Loner-Strike. Starta om appen om det fortsätter hända.",
     "lostPhone": "Kan inte nå din dator. Kontrollera att den är på och på samma wifi som mobilen.",
     "leaveAsk": "Lämna utan att spara ändringarna?",
     "leave": "Lämna",
-    "sending": "Skickar…"
+    "sending": "Skickar…",
+    "saveLeave": "Spara och lämna",
+    "saveLeaveFailed": "Allt gick inte att spara. Dina ändringar finns kvar."
   },
   "showAllMaps": "Visa alla banor",
   "size": "Storlek",
@@ -207,7 +209,55 @@
       "studio": "Spellägesstudion",
       "plugins": "Pluginstudion",
       "creatures": "Varelsestudion",
+      "weapons": "Vapenstudion",
+      "classes": "Klasstudion",
       "other": "en annan sida"
     }
+  },
+  "noGameHelp": {
+    "title": "Inget spel hittades",
+    "needs": "Loner-Strike fungerar med ditt eget exemplar av Counter-Strike 1.6 eller Condition Zero, och hittade inget av dem på den här datorn.",
+    "store": "Skaffa det på Steam: <cs>Counter-Strike 1.6</cs> eller <cz>Condition Zero</cz>. När det är installerat klickar du på ”Sök igen”.",
+    "mac": "På en Mac är det Windows-versionen, i CrossOver (<how>så här</how>).",
+    "lookAgain": "Sök igen",
+    "looking": "Söker…",
+    "choose": "Välj spelmappen",
+    "choosing": "Väljer…",
+    "pickerFailed": "Kunde inte öppna mappväljaren.",
+    "unreachable": "Kunde inte nå appen.",
+    "found": "Hittade det. Söker igen…",
+    "hint": "Installerat på någon ovanlig plats, som ett annat Steam-bibliotek eller en annan enhet? Välj mappen Half-Life: den med cstrike eller czero i.",
+    "onComputer": "Installera spelet på datorn där Loner-Strike körs.",
+    "getIt": "Skaffa spelet",
+    "stillNone": "Hittar fortfarande inget Counter-Strike 1.6 eller Condition Zero. Ligger det i ett annat Steam-bibliotek eller på en annan enhet, välj dess Half-Life-mapp."
+  },
+  "sexPick": {
+    "label": "Man eller kvinna",
+    "auto": "Automatiskt",
+    "man": "Man",
+    "woman": "Kvinna",
+    "helpBots": "Automatiskt utgår från namnet och reglaget ”Män och kvinnor” på sidan ”Bottar”. Röst, chatt och AI-samtal följer det.",
+    "helpFriend": "Automatiskt utgår från namnet och reglaget ”Män och kvinnor”, eller från fördelningen i din Career. Röst, chatt och AI-samtal följer det.",
+    "helpCareer": "Automatiskt utgår från fördelningen mellan män och kvinnor i din Career. Röst, chatt, AI-samtal och texterna (han eller hon) följer det."
+  },
+  "modeGroups": {
+    "classic": "Klassiskt",
+    "dm": "Deathmatch",
+    "weapon": "Bara ett vapen",
+    "zombies": "Zombier",
+    "survival": "Överlevnad",
+    "movement": "Rörelse",
+    "party": "Party",
+    "rpg": "RPG",
+    "more": "Fler lägen",
+    "moveTo": "Flytta till",
+    "moveLabel": "Flytta {{mode}} till…",
+    "putBack": "Lägg tillbaka där det kom ifrån",
+    "onlyHere": "Bara på den här datorn",
+    "movedTo": "{{mode}} listas under {{group}} på den här datorn.",
+    "putBackDone": "{{mode}} är tillbaka i sin egen grupp.",
+    "yours": "Dina",
+    "community": "Community",
+    "added": "Tillagda"
   }
 }

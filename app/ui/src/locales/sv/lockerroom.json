@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} väntade på ditt svar. Du svarade inte före nästa kväll, så klanen tolkade det som:",
+  "noAnswerAll": "Ingen svarade före nästa kväll, så klanen tolkade det som:",
+  "ui": {
+    "why": "Vad som händer",
+    "does": "Vad det gör",
+    "nothing": "Bara ord: inget ändras",
+    "defaultNote": "Svarar du inte innan nästa kväll börjar väljs svar {{n}} åt dig.",
+    "mustAnswer": "Svara på det här innan nästa kväll börjar.",
+    "showEffects": "Visa vad varje svar gör",
+    "hideEffects": "Dölj vad varje svar gör",
+    "waiting": "Väntar på ditt svar",
+    "cantAfford": "Klankassan har ${{fund}}: inte tillräckligt för det här."
+  },
+  "fx": {
+    "feelUp": "{{who}} gillar dig mer",
+    "feelUpBig": "{{who}} gillar dig mycket mer",
+    "feelDown": "{{who}} gillar dig mindre",
+    "feelDownBig": "{{who}} gillar dig mycket mindre",
+    "moraleUp": "{{who}}: moralen stiger",
+    "moraleDown": "{{who}}: moralen sjunker",
+    "otherUp": "{{who}} gillar dig mer",
+    "otherDown": "{{who}} gillar dig mindre",
+    "teamUp": "Hela klanens moral stiger",
+    "teamDown": "Hela klanens moral sjunker",
+    "fundOut": "${{n}} ur klankassan",
+    "fundIn": "${{n}} in i klankassan",
+    "start": "{{who}} startar nästa match (startspelaren med kallast form sitter över)",
+    "sitOut": "{{who}} sitter över nästa match (bänken spelar)",
+    "sitOutNoBench": "{{who}} spelar ändå nästa match: ingen sitter på bänken",
+    "heatUp": "Rivaliteten hettas upp",
+    "heatDown": "Rivaliteten svalnar",
+    "repUp": "Klanens rykte stiger",
+    "repDown": "Klanens rykte sjunker",
+    "remembersGood": "{{who}} minns det (ett bra minne)",
+    "remembersBad": "{{who}} minns det (ett surt minne)",
+    "someone": "Spelaren",
+    "morale": "Moralen påverkar hur bottarna spelar: låg moral betyder mer tilt och slarviga clutchar, hög moral stabilare."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} var din bästa spelare i scrimmen mot {{vs}} (kills: {{k}}, deaths: {{d}}). Ett ord från dig efter en bra kväll gör att spelaren tycker bättre om dig.",
+    "scrimWorst": "{{asker}} hade klanens tuffaste scrim (kills: {{k}}, deaths: {{d}}) medan {{star}} bar laget. Hur du tar det påverkar spelarens moral inför matchen.",
+    "move": "{{asker}} kan inte spela på den vanliga tiden på matchkvällen. Flyttar du matchen är spelaren med, men den i klanen som lägger sig tidigt blir irriterad; en ersättare betyder att bänken spelar.",
+    "poach": "{{vs}} försöker värva {{asker}}. Att köpa tröjor ur klankassan visar att du bryr dig; att låta spelaren gå gör ont.",
+    "afterWin": "Ni slog {{vs}} med {{us}}-{{them}}. {{asker}} är på bra humör: ett gratis tillfälle att bygga klanandan.",
+    "afterLoss": "Ni förlorade med {{us}}-{{them}} och {{asker}} skyller på {{blamed}} (dog först: {{od}}). Den du backar upp gillar dig mer; den andra gillar dig mindre.",
+    "rivalTaunt": "En spelare från klanen ni just mötte snackar i #find-a-scrim. Ett artigt svar håller det lugnt; trashtalk hettar upp rivaliteten.",
+    "rivalSalty": "En spelare från klanen ni just slog kommer med bortförklaringar i #find-a-scrim. Ett schysst svar håller det lugnt; att gnugga in det hettar upp rivaliteten.",
+    "bench": "{{asker}} sitter på bänken och vill starta. Lovar du det byts spelaren in mot startspelaren med kallast form i nästa match.",
+    "late": "{{asker}} har moralen i botten och är sen. Att vänta håller spelaren glad; en inhoppare betyder att spelaren sitter över nästa match.",
+    "cheat": "Någon kallade {{asker}} för fuskare efter en stark kväll. Att stå på spelarens sida bygger förtroende; att tvivla skadar det.",
+    "dues": "Räkningen för spelservern ska betalas. Kassan kan betala, klanen kan lägga ihop, eller så skjuter du upp det (folk minns vem som drog ut på det).",
+    "kid": "Barnet till {{asker}} tittade på matchen. En liten sak, men det betyder mycket för spelaren.",
+    "music": "{{asker}} har bränt en warmup-cd för Vent. Fånigt, men det är spelarens sätt att peppa klanen.",
+    "strat": "{{asker}} tror sig ha hittat en hemlig plats. Lyssnar du får spelaren känna sig hörd.",
+    "tired": "{{asker}} har kall form och är trött. Säger du åt spelaren att vila visar du att du litar på klanen; pressar du på spelar spelaren ändå, och det kostar inget mer.",
+    "pcBroke": "Datorn till {{asker}} dog kvällen före en match. Betalar du reparationen spelar spelaren med full styrka; en laptop betyder en svagare kväll; annars spelar bänken.",
+    "lifeAway": "{{asker}} har något på gång i livet utanför spelet. Ger du spelaren tid håller humöret i sig; pressar du spelaren att stanna kostar det moral.",
+    "claimDemo": "{{vs}} påstår att {{name}} fuskar, och ligans admins vill granska en demo. Skickar du den rentvås namnet oftast och klanens rykte stärks; struntar du i det får ryktet växa.",
+    "sponsorOffer": "En lokal butik vill ha sin logga på din klan. Den betalar lite varje vecka.",
+    "poachOffer": "En annan klan vill värva {{asker}}. Att behålla spelaren, låta spelaren gå eller sälja påverkar truppen och kassan.",
+    "pickupFind": "{{asker}} spelade en mix med {{name}}, som var bra. Bjuder du in till provspel ser du de riktiga siffrorna innan du värvar någon."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} kan missa matchen mot {{nextVs}} och du har ingen på bänken. På den tiden fyllde en inhoppare från #findringer platsen; här kan en botvän hoppa in för en kväll (”Laget > Ta in en inhoppare”).",
+      "say": {
+        "0": "min kusin gifter sig på söndag. ja e dj",
+        "1": "kan va hemma vid halv tio kanske",
+        "2": "annars sitter typ 40 pers och idlar i #findringer"
+      },
+      "choices": {
+        "0": {
+          "label": "var hemma vid nio. vi behöver fem",
+          "reply": "ok. ja kör cs-temat till brudvalsen"
+        },
+        "1": {
+          "label": "åk. jag fixar en inhoppare",
+          "reply": "legend. ta nån som checkar hörnen",
+          "hint": "Ta in en botvän som inhoppare under ”Laget” före matchen. Utan inhoppare spelar {{name}} ändå."
+        },
+        "2": {
+          "label": "dj:a från vent. vi hör det",
+          "reply": "då kör ja macarena i runda 1"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "{{vs}} förlorade med {{us}}-{{them}} och har lämnat in en protest till admins i ligan {{league}}. En protest som besvaras med demos dör oftast ut; ett offentligt bråk hjälper ingens rykte.",
+      "say": {
+        "0": "[{{league}}] {{vs}} har lämnat in en protest mot er match ({{us}}-{{them}}). angiven anledning: ”oanmäld spelare, rates”",
+        "1": "[{{league}}] svara inom 48 timmar med demos och skärmdumpar. diskutera inte detta i offentliga kanaler"
+      },
+      "choices": {
+        "0": {
+          "label": "skicka demosen och skärmdumparna",
+          "reply": "[{{league}}] mottaget. protesten avslutad, resultatet står fast. gg"
+        },
+        "1": {
+          "label": "posta deras protest på forumet och skratta åt den",
+          "reply": "[{{league}}] att publicera protester offentligt strider mot reglerna. varning utdelad"
+        },
+        "2": {
+          "label": "skit i det",
+          "reply": "[{{league}}] inget svar. resultatet står fast, men admins har noterat det"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "{{vs}} påstår att {{name}} kastade flashbuggar (en flash genom ett ställe där den bländar men inte syns). Ligorna förbjöd det; på WCG kostade det tre ronder. Att backa din spelare är lojalt; att kolla upp det är rättvist.",
+      "say": {
+        "0": "{{vs}} har startat en tråd. ”FLASHBUGGFUSK” i caps",
+        "1": "de säger att ja kastade den genom väggen med flit",
+        "2": "ja kastade den PÅ en vägg. den gick igenom. de e väggens fel"
+      },
+      "choices": {
+        "0": {
+          "label": "vi kör inte med buggar. punkt slut",
+          "reply": "postar en gif där ja ser oskyldig ut"
+        },
+        "1": {
+          "label": "skicka demon. är det en buggplats slutar vi använda den",
+          "reply": "ok. men e de ingen bugg vill ja ha en ursäkt i caps"
+        },
+        "2": {
+          "label": "sluta kasta den där. det är inte värt en walkover",
+          "reply": "ok. de va en riktigt bra plats dock"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Ligan {{league}} låser trupperna snart: efter det kan ingen gå med eller lämna förrän säsongen är slut (epokens regel mot att lasta på inför slutspelet). Det är sista chansen att värva eller släppa någon under Provspel.",
+      "say": {
+        "0": "trupplåsningen kommer om {{lock}} v.",
+        "1": "efter det har vi dom vi har",
+        "2": "nån vi borde plocka från #findclan innan det stänger?"
+      },
+      "choices": {
+        "0": {
+          "label": "vi är klara. de här fem gör klart det vi började",
+          "reply": "* Ämnet ändrades till ”trupp LÅST (i andanom). vi kör”"
+        },
+        "1": {
+          "label": "jag kollar Provspel ikväll",
+          "reply": "ta nån som har mic den här gången",
+          "hint": "Under Provspel värvar eller släpper du spelare; det stänger vid trupplåsningen."
+        },
+        "2": {
+          "label": "allas platser är öppna fram till låsningen",
+          "reply": "...najs. väldigt lugn stämning här inne nu"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "{{vs}} säger att klanens spelserver laggade. På den tiden kostade en dålig server respekt och scrimpartners. En bättre server kostar pengar ur kassan.",
+      "say": {
+        "0": "<{{vs}}> gg men er server e en potatis. 140 ping fast vi bor tvärs över gatan",
+        "1": "<{{vs}}> nästa gång vår server annars spelar vi inte"
+      },
+      "choices": {
+        "0": {
+          "label": "uppgradera till bättre hosting (${{cost}})",
+          "reply": "<{{vs}}> respekt. 30 ping. ok ni får stanna"
+        },
+        "1": {
+          "label": "fair. er server nästa gång",
+          "reply": "<{{vs}}> deal. lösen e samma som vanligt (password)"
+        },
+        "2": {
+          "label": "lagg är ett skill issue",
+          "reply": "<{{vs}}> lol ok. lycka till med att scrimma mot er själva"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Ligan {{league}} har släppt en ny ligaconfig med regler för rates och förbjudna scripts. {{name}} har en egen config som bryter mot några av dem. Ligorna delade ut varningar och walkovers för otillåtna inställningar.",
+      "say": {
+        "0": "ligan har lagt upp en ny cfg. cl_updaterate 101 och inga mer ex_interp-tricks",
+        "1": "och tydligen e min jumpthrow-bind olaglig nu",
+        "2": "ja har haft den binden sen 1.3. den e familj"
+      },
+      "choices": {
+        "0": {
+          "label": "ta bort binden. vi förlorar inte på en config",
+          "reply": "farväl gamle vän. * {{name}} har lämnat IRC (Binden raderad)"
+        },
+        "1": {
+          "label": "ingen kollar configs ändå",
+          "reply": "de e vad ja sa. till min spegel"
+        },
+        "2": {
+          "label": "jag skriver en ren cfg åt alla fem",
+          "reply": "chefens_cfg.cfg. ramar in den"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} spelar från ett LAN-café, och det stänger vid midnatt. En sen match kan bli avbruten. Klankassan kan betala för ett nattpass.",
+      "say": {
+        "0": "obs. cafét stänger vid tolv",
+        "1": "ägaren sa att går vi till övertid drar han ur sladden själv",
+        "2": "de gör han. han gjorde det mot en hel quake-klan en gång"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan betalar nattpasset (${{cost}})",
+          "reply": "ägaren säger tack och snälla gå härifrån senast 3"
+        },
+        "1": {
+          "label": "då går vi inte till övertid",
+          "reply": "ingen press då. ingen alls"
+        },
+        "2": {
+          "label": "ta in ägaren på vent, han kommer älska oss",
+          "reply": "han säger att han har modem hemma. han säger att de e ett skämt. de e det inte"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Ett LAN närmar sig och klanen ligger nära toppen. På den tiden betalade lagen sina LAN-resor själva: man lade ihop, sålde grejer, tiggde av föräldrarna. Klankassan kan betala anmälan, eller så betalar alla för sig.",
+      "say": {
+        "0": "de e ett lan om två helger. $60 i anmälan för laget",
+        "1": "morsan säger att hon kör om vi slutar säga ”pwnd” framför henne",
+        "2": "vem betalar"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan betalar anmälan (${{cost}})",
+          "reply": "* Ämnet ändrades till ”LAN. VI ÅKER. ta med grenuttag”"
+        },
+        "1": {
+          "label": "alla lägger ihop, som förr",
+          "reply": "säljer min musmattesamling. alla tre"
+        },
+        "2": {
+          "label": "inte den här gången. vi kör online",
+          "reply": "ok. ja säger till morsan att hon kan fortsätta säga det"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve flyttar alla från WON till Steam. Gamla cd-nycklar, sega servrar och inloggningar som strular på matchkvällen: alla som var med 2003–2004 minns det. {{name}} sitter fast.",
+      "say": {
+        "0": "steam säger att min cd-key redan används",
+        "1": "den används. av mig. i fyra år",
+        "2": "om skiten loggar ut mig på söndag åker skärmen ut genom fönstret"
+      },
+      "choices": {
+        "0": {
+          "label": "logga in ikväll och var inloggad till 2005",
+          "reply": "stänger aldrig av den här datorn igen. den lever nu"
+        },
+        "1": {
+          "label": "vi lider allihop. ventfest, vi fixar det tillsammans",
+          "reply": "fyra snubbar som läser felkoder högt. bästa kvällen den här månaden"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Counter-Strike: Source har precis kommit. Halva scenen säger att 1.6 är dött, andra halvan att Source spelar som tvål. {{name}} vill testa.",
+      "say": {
+        "0": "cs source e ute",
+        "1": "tunnorna VÄLTER",
+        "2": "byter vi eller"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 för alltid. vi spelar det riktiga spelet",
+          "reply": "ok farfar. * {{name}} heter nu {{name}}|1.6"
+        },
+        "1": {
+          "label": "kör det för skojs skull, kör 1.6 på riktigt",
+          "reply": "deal. ja rapporterar om tunnorna"
+        },
+        "2": {
+          "label": "den som byter åker ut",
+          "reply": "wow. ok. de va EN tunna"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} dödade en lagkamrat ikväll. Teamkills skadar stämningen i klanen; hur du hanterar det avgör om det blir en fejd.",
+      "say": {
+        "0": "sorry för tk:n",
+        "1": "{{withName}} gick in i min spray. typ IN i den"
+      },
+      "choices": {
+        "0": {
+          "label": "händer. bjud alla på en drink i vent",
+          "reply": "* {{name}} bjuder alla på en virtuell läsk"
+        },
+        "1": {
+          "label": "kolla sprayen. det kostade oss rundan",
+          "reply": "ok. ok. ja vet"
+        },
+        "2": {
+          "label": "{{withName}}, sluta gå in i folk",
+          "reply": "TACK"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Ni kom tillbaka från fem ronder under och slog {{vs}} med {{us}}-{{them}}. Sådana kvällar fastnar: klanen kommer att minnas vad du säger.",
+      "say": {
+        "0": "VAAA",
+        "1": "vi va döda. bokstavligen döda",
+        "2": "{{us}}-{{them}}. ja ramar in scoreboarden"
+      },
+      "choices": {
+        "0": {
+          "label": "ingen ger upp i den här klanen. aldrig",
+          "reply": "* Ämnet ändrades till ”VI GER ALDRIG UPP”"
+        },
+        "1": {
+          "label": "grymt. nu ligger vi inte fem under nästa gång",
+          "reply": "fair. men alltså VAAA"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Klanen har förlorat {{streak}} i rad. Moralen sjunker i en svacka och bottar med låg moral tiltar mer. Ett ord från kaptenen betyder något nu.",
+      "say": {
+        "0": "{{streak}} raka nu",
+        "1": "ja kollade. vi e fortfarande en klan. juridiskt",
+        "2": "vad ändrar vi"
+      },
+      "choices": {
+        "0": {
+          "label": "inget. vi är nära. samma plan, bättre aim",
+          "reply": "ok. litar på planen. igen"
+        },
+        "1": {
+          "label": "nya planer. jag går igenom Taktik den här veckan",
+          "reply": "äntligen. ja tänkte föreslå ”vinn”"
+        },
+        "2": {
+          "label": "allas platser står på spel",
+          "reply": "* {{name}} sätter mode +m. ingen säger nåt på en minut"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Ni ligger etta i ligan {{league}}. Alla tittar nu: att hålla sig ödmjuk och att fira har båda sina anhängare i klanen.",
+      "say": {
+        "0": "vi e ETTA",
+        "1": "ja har laddat om tabellen 40 gånger. fortfarande etta"
+      },
+      "choices": {
+        "0": {
+          "label": "lägg upp det på sajten. låt dem se",
+          "reply": "nyhet uppe. ”BUGA ER” i rubriken. för mycket?"
+        },
+        "1": {
+          "label": "etta vecka {{week}} betyder ingenting. fortsätt jobba",
+          "reply": "ok pappa"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} lämnade klanen med agg och spelar nu för {{newClan}}. Spelaren kan era planer. Att svara hettar upp rivaliteten; att ignorera låter den svalna.",
+      "say": {
+        "0": "<{{name}}> hörde att ni fortfarande kör samma b-split",
+        "1": "<{{name}}> ses snart. ja tar med anteckningarna"
+      },
+      "choices": {
+        "0": {
+          "label": "vi ändrade allt samma dag du stack",
+          "reply": "<{{name}}> lol. visst gjorde ni"
+        },
+        "1": {
+          "label": "säg ingenting",
+          "reply": "* {{name}} har lämnat IRC (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} från {{vs}} bar sitt lag ikväll ({{k}} kills) och skriver till dig. Ett vänligt ord håller scenen trevlig; en pik startar en rivalitet.",
+      "say": {
+        "0": "gg. er klan e bättre än er ranking",
+        "1": "men er awpare e skyldig mig en deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. du var sjuk ikväll",
+          "reply": "tack. ses i slutspelet kanske"
+        },
+        "1": {
+          "label": "njut. det händer inte två gånger",
+          "reply": "screenshotad. ses i omgång 2"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} bar segern över {{vs}} med {{k}} kills men ger klanen äran. Hur du svarar sätter tonen: ett ord inför alla lyfter hela klanen, ett personligt bygger förtroende.",
+      "say": {
+        "0": "{{k}} kills men ärligt talat satte ni upp allt",
+        "1": "varenda flash va perfekt",
+        "2": "ok deagle-rundan kanske va bara jag"
+      },
+      "choices": {
+        "0": {
+          "label": "det är en klanseger. alla levererade ikväll",
+          "reply": "* Ämnet ändrades till ”ALLA LEVERERADE”"
+        },
+        "1": {
+          "label": "nä, du var bäst på servern ikväll",
+          "reply": "sluta. nej fortsätt"
+        },
+        "2": {
+          "label": "deagle-rundan var 100% tur",
+          "reply": "den va 80% tur. 20% handled"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} gick {{k}}-{{d}} i förlusten och klankar ner på sig själv i ett privat meddelande. Låg moral får en bot att tilta och choka clutchar; ditt svar påverkar moralen.",
+      "say": {
+        "0": "{{k}} och {{d}}",
+        "1": "ja va en gratis kill hela kvällen",
+        "2": "du kan säga det. ja gråter inte. mycket"
+      },
+      "choices": {
+        "0": {
+          "label": "en dålig kväll. jag litar fortfarande på dig",
+          "reply": "ok. ok. tack. går och lägger mig"
+        },
+        "1": {
+          "label": "kolla din demo och säg vad du ser",
+          "reply": "...ja ser nån som springer in i en awp. många gånger"
+        },
+        "2": {
+          "label": "ja, tufft. sov på saken",
+          "reply": "tack. väldigt varmt. som ett kylskåp"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} vann clutchar ikväll (antal: {{clutch}}) och vill att alla ska veta det. Ett smeknamn från kaptenen sitter kvar i månader; ett skämt håller fötterna på jorden.",
+      "say": {
+        "0": "såg alla det där eller måste ja skicka demon",
+        "1": "för ja skickar demon"
+      },
+      "choices": {
+        "0": {
+          "label": "hyllning till clutchkungen",
+          "reply": "* {{name}} heter nu {{name}}|kung"
+        },
+        "1": {
+          "label": "skicka demon. jag vill se den igen",
+          "reply": "laddar upp. 4 timmar på mitt modem. värt det"
+        },
+        "2": {
+          "label": "de tittade ju åt andra hållet allihop",
+          "reply": "de tittade PÅ mig. de e ju poängen"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} vann öppningsdueller ikväll (antal: {{ok}}): rondens första kill avgör ofta ronden. Beröm håller självförtroendet uppe; att be spelaren ta det lugnare hjälper laget att trada, men entryspelare hatar att bli återhållna.",
+      "say": {
+        "0": "{{ok}} öppningskills",
+        "1": "ja e dörren. alla andra e hallen"
+      },
+      "choices": {
+        "0": {
+          "label": "ingen öppnar som du. fortsätt sparka in dörren",
+          "reply": "sparkar den av gångjärnen på söndag",
+          "reply_off": "sparkar den av gångjärnen nästa säsong"
+        },
+        "1": {
+          "label": "grymt. vänta nu en sekund så vi kan trada dig",
+          "reply": "en sekund. EN. ok då"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} dog först i ronden flera gånger ikväll (antal: {{od}}) och har märkt det. Den som dör först lämnar laget i 4v5. Vissa spelare behöver självförtroende, andra en annan uppgift.",
+      "say": {
+        "0": "död först {{od}} ggr",
+        "1": "ja räknade. på papper. med penna",
+        "2": "e de jag som e problemet"
+      },
+      "choices": {
+        "0": {
+          "label": "någon måste gå först. du har stake",
+          "reply": "stake. ja. de har ja. noterat"
+        },
+        "1": {
+          "label": "gå in som tvåa ett tag. låt nån annan peeka",
+          "reply": "ok. tvåa. silvermedaljlivet"
+        },
+        "2": {
+          "label": "typ, ja",
+          "reply": "najs najs najs. loggar ut"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} har het form: de senaste kvällarna har gått jättebra. Formen påverkar hur bra en bot siktar ikväll. Att mata en het spelare bygger upp spelaren; en verklighetscheck håller klanen på jorden.",
+      "say": {
+        "0": "ja kan inte missa just nu",
+        "1": "ja sköt på en vägg igår och nån dog bakom den"
+      },
+      "choices": {
+        "0": {
+          "label": "kör på. du bär oss på söndag",
+          "label_off": "kör på. du bär oss nästa säsong",
+          "reply": "bär. ta med snacks till passagerarna"
+        },
+        "1": {
+          "label": "grymt, se nu till att vi andra också ser bra ut",
+          "reply": "ok. flashar för bönderna"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} har kall form och tappar självförtroendet. En kväll på bänken kan nollställa en spelare (bänken spelar nästa match), men att bli petad svider. Formen påverkar hur bra en bot siktar.",
+      "say": {
+        "0": "ja tror ja har glömt hur man siktar",
+        "1": "ja körde aim_map och förlorade mot banan",
+        "2": "bänka mig om du vill. ja fattar"
+      },
+      "choices": {
+        "0": {
+          "label": "ta en kväll ledigt. nollställ, kom tillbaka het",
+          "reply": "ok. speccar och antecknar. arga anteckningar"
+        },
+        "1": {
+          "label": "du startar. jag behöver dig där ute",
+          "reply": "...ok. ok! laddar aim_map igen"
+        },
+        "2": {
+          "label": "vi kör aim_map ihop ikväll",
+          "reply": "kör. förloraren skriver gg i allchat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} har suttit på bänken och tittat på varenda rond hela kvällen. En avbytare som känner sig behövd håller humöret uppe; en som känner sig bortglömd blir rastlös (bänkade spelare tappar moral med tiden).",
+      "say": {
+        "0": "ja kollade varenda runda från spec",
+        "1": "deras awpare repeekar alltid samma ställe",
+        "2": "ja skrev ner det. de finns en lista"
+      },
+      "choices": {
+        "0": {
+          "label": "du är vår demoscout nu. officiell titel",
+          "reply": "* {{name}} heter nu {{name}}|scout"
+        },
+        "1": {
+          "label": "fortsätt så. din tur kommer",
+          "reply": "skriver ner det också. på listan"
+        },
+        "2": {
+          "label": "coolt. hur som helst",
+          "reply": "...hur som helst"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} vill få testa AWP:n, som är vapnet för {{withName}}. Roller är personliga: backar du den ena känner sig den andra förbigången.",
+      "say": {
+        "0": "kan ja testa awpen nån gång",
+        "1": "{{withName}} vaktar den som ett husdjur",
+        "2": "ja fick 3 kills med den på en pub en gång. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "ta den i nästa scrim",
+          "reply": "JA. köper ett kikarskydd"
+        },
+        "1": {
+          "label": "awpen tillhör {{withName}}. du är vår entry",
+          "reply": "ok. entry. dörr. hall. jag"
+        },
+        "2": {
+          "label": "gör upp på awp_map. vinnaren behåller den",
+          "reply": "{{withName}} har tackat ja. nu kör vi"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} håller en bombplats ensam varje CT-rond: tålmodigt, ensamt jobb som sällan hamnar i höjdpunkterna. Att bli sedd håller en anchor nöjd.",
+      "say": {
+        "0": "ja har hållit b ensam i tre säsonger",
+        "1": "ja har döpt lådorna",
+        "2": "den vänstra heter bengt"
+      },
+      "choices": {
+        "0": {
+          "label": "bästa anchorn i ligan. det är därför det är du",
+          "reply": "bengt säger tack också"
+        },
+        "1": {
+          "label": "vill du testa en annan plats ett tag?",
+          "reply": "...ja. men vem tar hand om bengt",
+          "hint": "Positioner ställs in under ”Laget”; det här är snacket, flytten gör du där."
+        },
+        "2": {
+          "label": "ta med en bok",
+          "reply": "de gjorde ja. den handlar om att hålla b"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurkar: smyger bakom fienden medan laget anfaller någon annanstans. Ikväll säger spelaren att laget dog innan lurken hann slå till. Vems timing som var fel avgör vem som tar det personligt.",
+      "say": {
+        "0": "ja va bakom alla fem",
+        "1": "och sen dog ni allihop",
+        "2": "ja stod ensam i deras spawn som en turist"
+      },
+      "choices": {
+        "0": {
+          "label": "fair. vi gick in för tidigt",
+          "reply": "tack. turisten loggar ut"
+        },
+        "1": {
+          "label": "lurka närmare. en lurk som ingen tradar är en gåva",
+          "reply": "en gåva. wow. ok. närmare"
+        },
+        "2": {
+          "label": "du säger ”go” när du är bakom dem",
+          "reply": "får ja calla? bästa dagen"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} spelar support: flashar och smokes som vinner ronder utan att synas på scoreboarden. Ett tack kostar inget och betyder mycket för spelaren.",
+      "say": {
+        "0": "vem kastade varenda flash ikväll",
+        "1": "jaha just de. jag",
+        "2": "hur som helst sa ingen tack. bara så ni vet"
+      },
+      "choices": {
+        "0": {
+          "label": "alla tackar {{name}}. nu",
+          "reply": "* hela kanalen säger tack. {{name}} låtsas inte bry sig"
+        },
+        "1": {
+          "label": "flashar är jobbet",
+          "reply": "och tack e lönen. obetald"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} och {{withName}} vill båda ha samma plats på banan och det håller på att bli bråk. Tar du den enas parti känner sig den andra mindre omtyckt; delar du på platsen blir det fred men ingen blir helt nöjd.",
+      "say": {
+        "0": "{{withName}} tog min plats igen",
+        "1": "ja va där först. sen 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "platsen tillhör {{name}}. {{withName}}, hitta en annan",
+          "reply": "tack. rättvisa har skipats"
+        },
+        "1": {
+          "label": "{{withName}} spelar den bättre",
+          "reply": "* {{name}} är borta: sämre på en plats"
+        },
+        "2": {
+          "label": "varsin halva. klart",
+          "reply": "ok. men min halva e den bra halvan"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} vill spela bredvid {{withName}} som ett par. Duos som litar på varandra tradar bättre; säger du ja blir det en plan som bottarna minns i spelet.",
+      "say": {
+        "0": "ja och {{withName}} vill köra duo på b",
+        "1": "vi e som en tvåhövdad hund. båda huvudena siktar"
+      },
+      "choices": {
+        "0": {
+          "label": "kör. tvåhövdad hund på b",
+          "reply": "VOFF"
+        },
+        "1": {
+          "label": "nej. planen har er på olika håll",
+          "reply": "hunden e ledsen. ena huvudet gråter"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Efter förlusten kallade {{withName}} spelaren {{name}} för noob på Vent, och {{name}} är upprörd i ett privat meddelande. Fejder mellan klankompisar gör hela kvällen sämre om ingen kliver in.",
+      "say": {
+        "0": "{{withName}} kallade mig noob på vent",
+        "1": "inför alla",
+        "2": "ja har spelat sen beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "jag säger åt {{withName}} att lägga av",
+          "reply": "tack. beta 5. kom ihåg det"
+        },
+        "1": {
+          "label": "det är vent. alla säger grejer efter en förlust",
+          "reply": "ok. noterat. av en noob tydligen"
+        },
+        "2": {
+          "label": "båda två, be om ursäkt så går vi vidare",
+          "reply": "...ok. {{withName}} sa förlåt. typ. de va ett lol i den"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Mikrofonen i headsetet för {{name}} har dött, så spelaren kan bara skriva i teamchatten tills ett nytt kommer. Klankassan kan betala ett nytt.",
+      "say": {
+        "0": "min mic dog",
+        "1": "ni får bara höra mina tankar via teamchatten nu",
+        "2": "och ja skriver sakta när ja e död"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan köper ett headset åt dig (${{cost}})",
+          "reply": "de har en lampa på sig. ja e proffs nu"
+        },
+        "1": {
+          "label": "skriv snabbt. du överlever",
+          "reply": "k"
+        },
+        "2": {
+          "label": "låna mitt gamla. det luktar ostbågar",
+          "reply": "de gör det. de gör det verkligen. tack"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Den gamla kulmusen för {{name}} har äntligen dött och spelaren har köpt en optisk. Ny utrustning tar några kvällar att vänja sig vid, och alla i klanen har en åsikt.",
+      "say": {
+        "0": "min kulmus dog",
+        "1": "köpte en optisk. den har en röd lampa under",
+        "2": "känns som att ja fuskar"
+      },
+      "choices": {
+        "0": {
+          "label": "välkommen till framtiden",
+          "reply": "framtiden e väldigt smooth"
+        },
+        "1": {
+          "label": "testa den på en pub före söndag",
+          "label_off": "testa den på en pub före nästa säsong",
+          "reply": "testar på pubbar hela veckan. pubbar akta er"
+        },
+        "2": {
+          "label": "kulmusgänget dör aldrig",
+          "reply": "* halva kanalen skriver ”rengör kulan”"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} vill byta sin CRT mot en tunn LCD. På den tiden bråkade spelare om LCD-lagg i flera år; {{withName}} står stenhårt på CRT-sidan.",
+      "say": {
+        "0": "funderar på att skaffa en lcd",
+        "1": "8 ms svarstid. platt. får plats på skrivbordet",
+        "2": "{{withName}} skriver nåt argt"
+      },
+      "choices": {
+        "0": {
+          "label": "köp den. crt:er är element",
+          "reply": "beställer. mitt skrivbord tackar dig"
+        },
+        "1": {
+          "label": "crt tills du är proffs. 100hz eller inget",
+          "reply": "ok farfar. behåller mitt element"
+        },
+        "2": {
+          "label": "köp den, vi testar den i en scrim och dömer",
+          "reply": "en vetenskaplig klan. älskar de"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} har prov nästa vecka och föräldrarna vill att datorn ska vara avstängd. Låter du spelaren plugga spelar bänken nästa match; pressar du spelaren behåller du laguppställningen men förlorar goodwill.",
+      "say": {
+        "0": "slutprov nästa vecka",
+        "1": "morsan säger att om ja spelar på söndag tar hon strömsladden",
+        "2": "hon vet var den sitter nu"
+      },
+      "choices": {
+        "0": {
+          "label": "plugga. bänken fixar det",
+          "reply": "tack. sms:a resultatet. tyst"
+        },
+        "1": {
+          "label": "en match. säg att det är för skolan",
+          "reply": "de kommer hon inte tro på. hon har träffat mig"
+        },
+        "2": {
+          "label": "spela, och plugga med mig på vent efteråt",
+          "reply": "kan du algebra? ...du kan inte algebra"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} har fått nattskift på jobbet, så det är svårt att hinna med kvällsträningarna nu. Visar du förståelse blir spelaren glad; begär du mer blir spelaren stressad.",
+      "say": {
+        "0": "de har satt mig på natt på jobbet",
+        "1": "söndagar kan ja fortfarande",
+        "2": "onsdagsträningen står ja och staplar lådor"
+      },
+      "choices": {
+        "0": {
+          "label": "söndagarna är det som räknas. vi uppdaterar dig",
+          "reply": "uppskattar det. staplar lådor med ett leende"
+        },
+        "1": {
+          "label": "försök komma på träningen ändå",
+          "reply": "ja försöker. inga löften. lådorna ger sig aldrig"
+        },
+        "2": {
+          "label": "kolla demos på rasten",
+          "reply": "på en jobbdator. vad kan gå fel"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} har fått ett riktigt jobb. De flesta spelare på den tiden hade jobb eller skola: klanen var en hobby de betalade själva. Hur du tar emot nyheten säger mycket.",
+      "say": {
+        "0": "fick jobbet",
+        "1": "riktigt jobb. ett skrivbord. en passerbricka med mitt ansikte",
+        "2": "på brickan ser ja ut som ja precis förlorat en pistolrunda"
+      },
+      "choices": {
+        "0": {
+          "label": "grattis. drinkar på vent ikväll",
+          "reply": "* {{name}} öppnar en virtuell flaska"
+        },
+        "1": {
+          "label": "så länge söndagen är ledig",
+          "reply": "söndagen e ledig. söndagen e helig"
+        },
+        "2": {
+          "label": "grymt, du är vår sponsor nu",
+          "reply": "ja tjänar $9 i timmen. ni får $2 av dem"
+        }
+      }
+    },
+    "birthday": {
+      "context": "{{name}} fyller år idag. En liten gest betyder mycket i en klan som bara ses online.",
+      "say": {
+        "0": "så ja fyller år idag",
+        "1": "inte för att nån frågade. lägger bara in det i topicen"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan bjuder dig på ett spel (${{cost}}). grattis",
+          "reply": "ni alltså. de här e bästa klanen. ja gråter inte"
+        },
+        "1": {
+          "label": "grattis på födelsedagen! alla spammar",
+          "reply": "* kanalen svämmar över av GRATTIS PÅ FÖDELSEDAGEN"
+        },
+        "2": {
+          "label": "grattis. träning kl 8",
+          "reply": "wow. värmen. kärleken"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Övertiden drog ut och {{name}} har skola om några timmar. Tonåringar på den tiden var alltid en sen match från att bli av med datorn.",
+      "say": {
+        "0": "klockan e 1",
+        "1": "ja har prov kl 8",
+        "2": "värt det dock. typ"
+      },
+      "choices": {
+        "0": {
+          "label": "gå och sov. du har förtjänat det",
+          "reply": "sover i stolen. god natt"
+        },
+        "1": {
+          "label": "en demogenomgång först. skojar. gå",
+          "reply": "en sekund stannade hjärtat"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} flyttar och har inget internet till nästa match. Bänken kan spela den, eller så försöker spelaren spela från något annat ställe (inte särskilt kul, och spelaren märker vem som pressade).",
+      "say": {
+        "0": "flyttar i helgen",
+        "1": "bredbandskillen kommer ”mellan måndag och fredag”",
+        "2": "så kanske fredag. kanske 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "stå över den här. lycka till med flyttkartongerna",
+          "reply": "tack. ja lyssnar på vent på mobilen. på nåt sätt"
+        },
+        "1": {
+          "label": "hitta ett café och spela därifrån",
+          "reply": "ett café. med musen i en kartong. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Partnern till {{name}} har tröttnat på CS varje kväll. Det klassiska dramat från den tiden: klanen eller förhållandet. Vad du än säger kommer spelaren att minnas det.",
+      "say": {
+        "0": "min partner säger att de e cs eller hen",
+        "1": "ja sa ”kan ja svara efter matchen”",
+        "2": "de va fel svar"
+      },
+      "choices": {
+        "0": {
+          "label": "gå och fixa det. klanen finns kvar här",
+          "reply": "du har rätt. tillbaka om en timme. eller ett år"
+        },
+        "1": {
+          "label": "ta med partnern på vent, vi är snälla",
+          "reply": "fick frågan ”vad e vent”. de går jättebra"
+        },
+        "2": {
+          "label": "klanen före allt",
+          "reply": "...ja låtsas att du inte sa det där"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}}, den äldsta i klanen, undrar om det här är sista säsongen. Äldre spelares reflexer blir långsammare och livet utanför drar hårdare. Ett löfte om att jaga något tillsammans kan hålla spelaren kvar.",
+      "say": {
+        "0": "har funderat",
+        "1": "mina reflexer e inte vad de va i 1.3",
+        "2": "kanske e de här min sista säsong"
+      },
+      "choices": {
+        "0": {
+          "label": "då vinner vi något först",
+          "reply": "ok. en vända till. för gubbarna"
+        },
+        "1": {
+          "label": "du läser spelet bättre än någon av oss",
+          "reply": "de e sant. ja läser långsamt dock"
+        },
+        "2": {
+          "label": "ditt beslut. vi respekterar det",
+          "reply": "uppskattar det. ja ska fundera"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}}, den yngsta i klanen, hade en stark kväll ({{k}} kills) och fiskar efter en komplimang. Unga spelare växer snabbast när de känner sig backade.",
+      "say": {
+        "0": "{{k}} kills",
+        "1": "e ja bra nu. var ärlig. nej var snäll"
+      },
+      "choices": {
+        "0": {
+          "label": "du börjar bli riktigt bra",
+          "reply": "SCREENSHOTAD. den ska upp på väggen"
+        },
+        "1": {
+          "label": "gör det tre kvällar i rad så pratar vi",
+          "reply": "utmaning antagen. tre. räknar"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Klanen vill ge {{name}} ett smeknamn efter ikväll. Smeknamn sitter kvar i en klan; ett bra är en utmärkelse, ett elakt är ett ärr.",
+      "say": {
+        "0": "vi behöver ett smeknamn till {{name}}",
+        "1": "nåt bättre än ”den som inte dör”"
+      },
+      "choices": {
+        "0": {
+          "label": "väggen. inget kommer förbi",
+          "reply": "* {{name}} heter nu {{name}}|vaggen"
+        },
+        "1": {
+          "label": "”turis”",
+          "reply": "hela kanalen håller med. {{name}} gör det inte"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} hade kvällens bästa match och sa högt att {{withName}} blev buren. Sant eller inte, det svider, och klanen ser hur du hanterar ett ego.",
+      "say": {
+        "0": "grym laginsats",
+        "1": "vissa av oss mer än andra {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "siffrorna ljuger inte",
+          "reply": "tack. siffrorna har talat"
+        },
+        "1": {
+          "label": "vi vinner som fem. släpp det",
+          "reply": "ok ok. de va ett skämt. typ"
+        },
+        "2": {
+          "label": "{{withName}} tog första döden så att du kunde farma",
+          "reply": "...de e faktiskt fair. respekt"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} säger nästan aldrig något, och har nu en idé till en taktik. Lyssnar du känner sig spelaren som en del av klanen; viftar du bort den blir spelaren tyst igen.",
+      "say": {
+        "0": "hej",
+        "1": "förlåt. ja hade en idé",
+        "2": "tänk om vi fejkar a och sen faktiskt går a"
+      },
+      "choices": {
+        "0": {
+          "label": "en dubbelfejk. älskar det. vi testar på söndag",
+          "label_off": "en dubbelfejk. älskar det. vi testar nästa säsong",
+          "reply": "på riktigt? ok. ok! ja ritar den i paint"
+        },
+        "1": {
+          "label": "kanske senare",
+          "reply": "ok. förlåt"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} har utmanat {{withName}} på en 1v1 på aim_map. Vänskapliga fajter släpper ut ånga; att välja sida gör det personligt.",
+      "say": {
+        "0": "{{withName}}. aim_map. nu",
+        "1": "förloraren byter namn till ”ja förlorade” i en vecka"
+      },
+      "choices": {
+        "0": {
+          "label": "jag hostar. alla speccar",
+          "reply": "* 6 pers joinar servern för att se två personer missa"
+        },
+        "1": {
+          "label": "{{withName}} vinner det här lätt",
+          "reply": "åh nu jävlar e de PÅ"
+        },
+        "2": {
+          "label": "spara det till söndag",
+          "label_off": "spara det till nästa säsong",
+          "reply": "buuu. ok. söndag då",
+          "reply_off": "buuu. ok. nästa säsong då"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} har kollat demon från förlusten på {{map}} i tre timmar och vill ändra hur klanen spelar banan. Håller du med blir det en plan som bottarna minns i spelet.",
+      "say": {
+        "0": "ja kollade vår demo. tre timmar",
+        "1": "vi förlorade varenda runda vi gick mid",
+        "2": "varenda. en."
+      },
+      "choices": {
+        "0": {
+          "label": "då blir det ingen mer mid. ny plan",
+          "reply": "* Ämnet ändrades till ”MID ÄR LAVA”"
+        },
+        "1": {
+          "label": "vi förlorade på aim, inte på mid",
+          "reply": "tre timmar. tre. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} callar planerna och säger att ingen följde callsen ikväll. En caller som känner sig ignorerad slutar försöka. Du kan ändra vem som callar under ”Laget” (”Din roll”).",
+      "say": {
+        "0": "ja callade b. tre av er gick a",
+        "1": "ja callade spara. två av er köpte awp",
+        "2": "varför pratar ja ens"
+      },
+      "choices": {
+        "0": {
+          "label": "alla följer callsen från {{name}}. ingen diskussion",
+          "reply": "tack. b betyder b"
+        },
+        "1": {
+          "label": "kanske var det callsen som var problemet",
+          "reply": "...ok. calla du då"
+        },
+        "2": {
+          "label": "vi snackar calls före nästa match",
+          "reply": "möte. onsdag. ta med penna"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} har hittat en soundboard och körde den på Vent hela kvällen. Klanen är splittrad mellan att skratta och att vilja kicka spelaren från kanalen.",
+      "say": {
+        "0": "gillade ni soundboarden",
+        "1": "ja har 40 ljud till",
+        "2": "ett av dem e en get"
+      },
+      "choices": {
+        "0": {
+          "label": "geten stannar. resten åker",
+          "reply": "geten tackar dig"
+        },
+        "1": {
+          "label": "ingen soundboard under matcher. någonsin",
+          "reply": "geten gråter"
+        },
+        "2": {
+          "label": "bara efter matchen. då har vi förtjänat den",
+          "reply": "deal. geten vid slutsignalen"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "{{name}} har låg moral och undrar om spelaren ens är önskad. Låg moral får en bot att tilta; håller den sig låg börjar spelare vilja lämna.",
+      "say": {
+        "0": "ärlig fråga",
+        "1": "vill du ens ha mig i den här klanen",
+        "2": "du kan säga nej. ja har en reservklan. min brorsas"
+      },
+      "choices": {
+        "0": {
+          "label": "såklart. du är en del av det här",
+          "reply": "ok. ok bra. ställer in brorsaplanen"
+        },
+        "1": {
+          "label": "kom, kör stenhårt, så kommer du att känna det",
+          "reply": "de där e inget ja. men ok"
+        },
+        "2": {
+          "label": "vill du lämna, säg det",
+          "reply": "...wow. ok. noterat"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} är på strålande humör och säger att det här är den bästa klan spelaren har varit med i. Bra humör smittar: en glad klan spelar stabilare clutchar.",
+      "say": {
+        "0": "allvarligt talat",
+        "1": "bästa klanen ja varit med i. och ja har varit med i nio"
+      },
+      "choices": {
+        "0": {
+          "label": "nio?? skönt att du stannade här",
+          "reply": "tio e det magiska numret"
+        },
+        "1": {
+          "label": "du är en stor del av varför",
+          "reply": "sluta. ok en gång till"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} känner sig inte hörd: du bestämmer allt och spelaren får aldrig säga sitt. Vad en spelare tycker om dig påverkar moralen och om spelaren stannar.",
+      "say": {
+        "0": "du frågar aldrig vad ja tycker",
+        "1": "om planer, laguppställning, nånting",
+        "2": "ja har tankar. vissa e bra"
+      },
+      "choices": {
+        "0": {
+          "label": "fair. du får säga ditt från och med nu",
+          "reply": "ok. första tanken: rusha b"
+        },
+        "1": {
+          "label": "någon måste bestämma",
+          "reply": "ja. alltid du dock"
+        },
+        "2": {
+          "label": "säg en nu",
+          "reply": "smokes. vi kör aldrig smokes. de va allt"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Ni vann båda pistolronderna ikväll, och {{name}} gick i bräschen. En pistolrond avgör pengarna för de närmaste ronderna, så det är värt att lägga märke till vem som vinner dem.",
+      "say": {
+        "0": "båda pistolerna",
+        "1": "glock och usp-gänget"
+      },
+      "choices": {
+        "0": {
+          "label": "du är vår pistolspecialist nu",
+          "reply": "trycker visitkort"
+        },
+        "1": {
+          "label": "pistoler vinner halvlekar. bra jobbat alla",
+          "reply": "* alla låtsas att de fick en kill"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} satte massor av headshots ikväll och tror att crosshairplaceringen äntligen har satt sig. Beröm ger självförtroende; att retas håller det kul.",
+      "say": {
+        "0": "crosshair i huvudhöjd. hela kvällen",
+        "1": "ja flyttade den inte. ja glömde hur man gör. den sitter fast där nu"
+      },
+      "choices": {
+        "0": {
+          "label": "lär oss andra",
+          "reply": "lektion ett: va jag"
+        },
+        "1": {
+          "label": "fastfrusen crosshair. håll den så",
+          "reply": "rör aldrig musen igen"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} tycker att klanen börjar matcherna kalla och vill ha uppvärmning före varje matchkväll. Håller du med blir det en plan som bottarna minns.",
+      "say": {
+        "0": "vi förlorar de fem första rundorna varje vecka",
+        "1": "dm-server, 20 minuter före varje match",
+        "2": "inga ursäkter. ta med er aim"
+      },
+      "choices": {
+        "0": {
+          "label": "warmup är obligatorisk. från och med söndag",
+          "label_off": "warmup är obligatorisk. från och med nästa säsong",
+          "reply": "* Ämnet ändrades till ”DM 20:40. VAR DÄR”"
+        },
+        "1": {
+          "label": "vi värmer upp i första halvlek",
+          "reply": "ja. de e ju problemet"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} vill hoppa över träningen den här veckan. Orkar inte. En ledig kväll kan hjälpa moralen, men klanen märker vem som dyker upp.",
+      "say": {
+        "0": "skippar onsdag",
+        "1": "orkar bara inte den här veckan"
+      },
+      "choices": {
+        "0": {
+          "label": "ta den. kom tillbaka pigg",
+          "reply": "tack. tillbaka på söndag, lovar",
+          "reply_off": "tack. tillbaka nästa säsong, lovar"
+        },
+        "1": {
+          "label": "kom ändå. det hjälper mer än du tror",
+          "reply": "ok. ja kommer och e sur"
+        },
+        "2": {
+          "label": "skippa, så startar någon annan",
+          "reply": "wow. ok. ja kommer"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} har nött aimbanor varje kväll och det syns. Hårt jobb förtjänar att bli sett, annars slutar det i tysthet.",
+      "say": {
+        "0": "aim_map varje kväll den här veckan",
+        "1": "två timmar per kväll",
+        "2": "min handled har fått en personlighet"
+      },
+      "choices": {
+        "0": {
+          "label": "det syns. stolt över dig",
+          "reply": "ok de gjorde det värt det"
+        },
+        "1": {
+          "label": "alla kör aim_map med {{name}} ikväll",
+          "reply": "* 4 pers joinar aim_map. 3 drar efter 5 minuter"
+        },
+        "2": {
+          "label": "vila handleden före söndag",
+          "label_off": "vila handleden till nästa säsong",
+          "reply": "handleden håller med dig"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} sitter på bänken och påpekar att någon i laguppställningen har kall form. Ger du spelaren en start får startspelaren med kallast form sitta över nästa match.",
+      "say": {
+        "0": "inte för att va den där typen",
+        "1": "men nån i uppställningen e iskall",
+        "2": "och ja e varm. väldigt varm. ja e en rostmacka"
+      },
+      "choices": {
+        "0": {
+          "label": "du är med nästa match",
+          "reply": "MACKAN E INNE"
+        },
+        "1": {
+          "label": "uppställningen står. var redo",
+          "reply": "redo. alltid redo. som en rostmacka"
+        },
+        "2": {
+          "label": "vinn nästa scrim så är platsen din",
+          "reply": "deal. scrimläge på"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} har spillt läsk på tangentbordet och W-tangenten fastnar. Att strafea med en tangent som fastnar är inget kul; klankassan kan betala ett nytt tangentbord.",
+      "say": {
+        "0": "spillde läsk på tangentbordet",
+        "1": "w fastnar nu",
+        "2": "ja går framåt för evigt. som en hjälte. eller en bot"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan köper ett tangentbord åt dig (${{cost}})",
+          "reply": "de finns ingen läsk i det. lyx"
+        },
+        "1": {
+          "label": "bänd loss tangenten och rengör den",
+          "reply": "tangenten ligger nu nånstans i min matta"
+        },
+        "2": {
+          "label": "rusha b. w gjordes för det här",
+          "reply": "en riktning. ingen ånger"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} spelar över klanens nivå och vet om det. Större klaner lägger märke till sådana spelare; hur mycket spelaren känner sig uppskattad här avgör om spelaren lyssnar.",
+      "say": {
+        "0": "folk lägger till mig på msn hela tiden",
+        "1": "klaner från divisionen ovanför",
+        "2": "ja har inte svarat. än"
+      },
+      "choices": {
+        "0": {
+          "label": "vi går upp tillsammans. stanna",
+          "reply": "ok. en säsong. vi går upp"
+        },
+        "1": {
+          "label": "det är ditt beslut. jag vill inte förlora dig",
+          "reply": "de betyder mycket faktiskt"
+        },
+        "2": {
+          "label": "gå om du tycker att de är bättre",
+          "reply": "...de hade ja inte väntat mig"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} har svaga nerver och tiltade efter förlusten: spelaren ragequittade ett pubspel och någon postade chattloggen. Tilt finns för bottar också, och det syns i clutcharna.",
+      "say": {
+        "0": "nån postade min pubchatt på forumet",
+        "1": "ja sa inget dumt",
+        "2": "ja sa 47 dumma grejer. i caps"
+      },
+      "choices": {
+        "0": {
+          "label": "andas efter förluster. gå en sväng",
+          "reply": "går. runt stolen. de e en början"
+        },
+        "1": {
+          "label": "47? amatör. jag har sett 60",
+          "reply": "rekordet e mitt nästa gång"
+        },
+        "2": {
+          "label": "du representerar klanen. städa upp efter dig",
+          "reply": "ok. ber om ursäkt i caps"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} försökte sig på en bunnyhop och ett hoppskott i en viktig rond och dog när spelaren skulle visa upp sig. Stil är kul; en kapten bestämmer hur mycket av det klanen har råd med.",
+      "say": {
+        "0": "ok det där hoppskottet BORDE ha träffat",
+        "1": "hitboxen e skyldig mig en ursäkt"
+      },
+      "choices": {
+        "0": {
+          "label": "gör det igen. en dag träffar det",
+          "reply": "så ska de låta. hitboxen fruktar mig"
+        },
+        "1": {
+          "label": "hoppskott på pubbar, inte i matcher",
+          "reply": "tråkigt. ok. på marken"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Condition Zero har precis kommit. Det har egna bottar och ett nytt utseende, men ligaspelet stannar på 1.6. {{name}} vill veta om klanen bryr sig.",
+      "say": {
+        "0": "condition zero e ute",
+        "1": "bottarna har NAMN. en av dem kallade mig campare",
+        "2": "kör vi det eller e vi ett 1.6-hus"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6-hus. cz är för bottarna",
+          "reply": "* Ämnet ändrades till ”BARA 1.6. cz-spelare blir bot_kick:ade”"
+        },
+        "1": {
+          "label": "kör det på träningskvällarna, varför inte",
+          "reply": "deal. ja hälsar till boten som heter Ringo från dig"
+        },
+        "2": {
+          "label": "avinstallera det innan det förstör din aim",
+          "reply": "de e en annan motorgren, min aim e lugn. typ"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "En ny patch till 1.6 ändrade hur skott registreras och {{name}} säger att AWP:n känns fel. Spelare skyllde allt på patchar; självförtroende är halva aimen, så ditt svar påverkar moralen.",
+      "say": {
+        "0": "valve har släppt en patch",
+        "1": "mina awp-skott landar en frame för sent. ja KÄNNER det",
+        "2": "ja träffade honom i ansiktet och han gick till bomben"
+      },
+      "choices": {
+        "0": {
+          "label": "det är patchen. allas awp är trasig",
+          "reply": "tack. äntligen en vettig människa"
+        },
+        "1": {
+          "label": "aim_map i en timme. säg sen att det är patchen",
+          "reply": "ok. men e de patchen vill ja ha det skriftligt"
+        },
+        "2": {
+          "label": "posta det på forumet med en demo, så fixar de det",
+          "reply": "postat. 3 svar redan. två säger ”lär dig sikta”"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} har läst ett foruminlägg om ”hemliga” rate-inställningar som gör hitboxarna större. Varje klan hade en sån efter en förlust. Det är ofarligt, men att mata det eller håna det påverkar vad spelaren tycker om dig.",
+      "say": {
+        "0": "ok lyssna. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "OCH ex_interp 0.01. hitboxarna blir bokstavligen större",
+        "2": "de e därför vi förlorade. deras rates va bättre"
+      },
+      "choices": {
+        "0": {
+          "label": "alla ställer in det. vad kan det skada",
+          "reply": "* Ämnet ändrades till ”rate 25000 eller dra åt helvete”"
+        },
+        "1": {
+          "label": "vi förlorade för att vi sprang in i en awp 9 gånger",
+          "reply": "...de e också en teori"
+        },
+        "2": {
+          "label": "testa det i en scrim först. sen tror jag på det",
+          "reply": "vetenskap. respekterar det"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Ligan krävde förstapersonsdemos från varje spelare, sparade ifall det blev en protest. Ingen spelade in någon ikväll, och segern över {{vs}} var så jämn att de kan klaga.",
+      "say": {
+        "0": "spelade nån in en demo",
+        "1": "nån",
+        "2": "jag förstår. vi e en klan som bygger på tillit"
+      },
+      "choices": {
+        "0": {
+          "label": "alla bindar record till en tangent. från och med nu",
+          "reply": "bind f10 \"record match\". klart. för en gångs skull"
+        },
+        "1": {
+          "label": "de kommer inte protestera. chilla",
+          "reply": "kända sista ord, loggade för eftervärlden"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Ligan {{league}} vill sätta ett HLTV-relä på klanens nästa match mot {{nextVs}} så att folk kan titta (med fördröjning, så att ingen kan ghosta). Åskådare bygger klanens namn; det betyder också att folk ser varje misstag.",
+      "say": {
+        "0": "[{{league}}] er match mot {{nextVs}} har valts ut för en hltv-relay",
+        "1": "[{{league}}] båda lagen måste godkänna. 90 sekunders fördröjning. svara här"
+      },
+      "choices": {
+        "0": {
+          "label": "vi är med. låt dem titta",
+          "reply": "[{{league}}] bekräftat. 64 platser. ghosta inte via den"
+        },
+        "1": {
+          "label": "nej tack, vi spelar hellre i lugn och ro",
+          "reply": "[{{league}}] noterat. relayen går till en annan match"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Klanens röstserver ska förnyas. Ventrilo var vad de flesta klaner hyrde; TeamSpeak kunde köras gratis på någons dator, om den datorn stod på. Röstkommunikation avgör ronder, så det är inte oviktigt.",
+      "say": {
+        "0": "venthyran går ut. $10",
+        "1": "eller så kör ja teamspeak på min dator gratis",
+        "2": "min dator kör också morsans mejl. välj klokt"
+      },
+      "choices": {
+        "0": {
+          "label": "förnya vent (${{cost}}). inga överraskningar på matchkvällen",
+          "reply": "förnyat. samma lösen. de e fortfarande ”password”"
+        },
+        "1": {
+          "label": "teamspeak på din dator. spara pengarna",
+          "reply": "ok. ingen startar om min dator. ingen. MAMMA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} har skrivit ett mIRC-script till klanens kanal. Kanalerna levde på såna script: autohälsningar, kickbottar, scrimannonsörer. Det är sånt som får en klan att kännas som en klan.",
+      "say": {
+        "0": "skrev ett script",
+        "1": "!scrim postar vår scrimförfrågan i 4 kanaler samtidigt",
+        "2": "!rushb kickar den som säger rush b. den har kickat mig två gånger redan"
+      },
+      "choices": {
+        "0": {
+          "label": "lägg det på boten. det är vackert",
+          "reply": "* LonerBot sätter mode +o LonerBot. det börjar"
+        },
+        "1": {
+          "label": "behåll det. ta bort rush b-kicken",
+          "reply": "rush b-kicken e hela poängen men ok"
+        },
+        "2": {
+          "label": "förra gången blev vi bannade från nätverket för ett script",
+          "reply": "de va ett annat script. ett sämre script"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "En klan du inte känner vill köra en pcw (practice clan war: en scrim) på udda villkor. Att ta slumpmässiga scrims bygger ert namn i scenen och håller klanen skarp; att tacka nej kostar inget utom goodwill.",
+      "say": {
+        "0": "pcw? 5on5 inferno, vår server, mr12",
+        "1": "vi har 2 nya, dom e 13 men jättebra. inga fusk vi lovar"
+      },
+      "choices": {
+        "0": {
+          "label": "visst. skicka ip:t",
+          "reply": "<xX_Pande_Xx> tack!! pw e ”pande”. säg inte till nån"
+        },
+        "1": {
+          "label": "nej tack, vi är bokade",
+          "reply": "<xX_Pande_Xx> ok :( lycka till"
+        },
+        "2": {
+          "label": "bara om 13-åringarna tar det lugnt med oss",
+          "reply": "<xX_Pande_Xx> dom säger inga löften"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Någon såg {{name}} idla i #findclan, kanalen där spelare letar efter ett nytt lag. Det kan vara inget, eller så shoppar {{name}} runt. Hur du tar upp det påverkar vad spelaren tycker om dig.",
+      "say": {
+        "0": "innan du frågar. ja, ja e i #findclan",
+        "1": "ja e i 30 kanaler. ja e i #stickning",
+        "2": "ja lämnar inte. förmodligen"
+      },
+      "choices": {
+        "0": {
+          "label": "om något är fel, säg det till mig först",
+          "reply": "...ok. inget e fel. typ. tack"
+        },
+        "1": {
+          "label": "lämna #findclan eller lämna den här",
+          "reply": "* {{name}} har lämnat #findclan (ok då, lugna dig)"
+        },
+        "2": {
+          "label": "lol whatever",
+          "reply": "najs. najs najs"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Någon från {{rival}} har spammat er klansajts gästbok. Gästbokskrig var en sport i scenen. Att slå tillbaka hettar upp rivaliteten; att städa i tysthet ser stiligare ut.",
+      "say": {
+        "0": "vår gästbok har 41 nya inlägg",
+        "1": "alla från {{rival}}",
+        "2": "ett e bara ordet ”noobs” med en midi bifogad"
+      },
+      "choices": {
+        "0": {
+          "label": "skriv i deras. 42 gånger",
+          "reply": "fixar. bifogar en längre midi"
+        },
+        "1": {
+          "label": "radera det och slå på captchan",
+          "reply": "raderat. captchan e en bild på en katt. lycka till"
+        },
+        "2": {
+          "label": "låt det vara. det är gratis trafik",
+          "reply": "besöksräknaren gick upp 41. vi e typ kändisar"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} har gjort om klansajten och vill ha bättre webbhotell så att den slutar gå ner. En klansajt var ert ansikte utåt i scenen. Betalningen tas ur kassan.",
+      "say": {
+        "0": "nya sajten e uppe",
+        "1": "den har en splashsida, ett flashintro och en trupplista med våra åldrar",
+        "2": "gratishostet går ner kl 20 varje kväll dock. $20 för riktigt webbhotell"
+      },
+      "choices": {
+        "0": {
+          "label": "betala hostet (${{cost}}). den ser grym ut",
+          "reply": "betalt. den har en besöksräknare nu. vi har 3 besök. alla e jag"
+        },
+        "1": {
+          "label": "slopa flashintrot så funkar gratishostet",
+          "reply": "introt e 40 sekunder konst men ok"
+        },
+        "2": {
+          "label": "ingen läser klansajter",
+          "reply": "otrevligt. 3 personer läser den"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "En nyhetssajt i scenen har lagt upp tips och gav er klan nästan ingen chans mot {{nextVs}}. Att bli avskriven kan tända en klan, eller sätta sig i huvudet.",
+      "say": {
+        "0": "fragwire har lagt upp sina tips",
+        "1": "{{nextVs}} 80%, vi 20%",
+        "2": "kommentaren säger ”vilka”"
+      },
+      "choices": {
+        "0": {
+          "label": "skriv ut det. tejpa upp det på skärmen",
+          "reply": "utskrivet. skrivaren grät men det e klart"
+        },
+        "1": {
+          "label": "tipsen skrivs av snubbar som sitter i 3 kanaler",
+          "reply": "sant. en av dem sitter i vår"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} har hamnat i ett flamewar på ligaforumet efter ikväll. Offentliga bråk syns, och admins delar ut varningar. Er klans namn hänger med i varje inlägg.",
+      "say": {
+        "0": "ok så de finns en tråd",
+        "1": "ja kan ha skrivit ”kom hem till mig då” till en snubbe i ett annat land",
+        "2": "sida 6 nu. folk postar popcorn-gifar"
+      },
+      "choices": {
+        "0": {
+          "label": "du har rätt. vinn tråden",
+          "reply": "sida 9 here we come"
+        },
+        "1": {
+          "label": "logga ut. låt scoreboarden tala",
+          "reply": "loggar ut. efter ett svar till"
+        },
+        "2": {
+          "label": "ändra inlägget till ”gg” och gå därifrån som en legend",
+          "reply": "ändrat. folk e förvirrade. de funkar"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} klipper en fragmovie för klanen till YouTube: slow motion, en rocklåt, clutchen från ikväll. Fragmovies fick klaner att synas; att göra en kräver allas demos.",
+      "say": {
+        "0": "gör en fragmovie",
+        "1": "ja behöver allas demos och en låt som inte e linkin park",
+        "2": "ok. de blir linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "alla skickar demos ikväll",
+          "reply": "slow motionen kommer va OLAGLIG"
+        },
+        "1": {
+          "label": "gör den efter säsongen",
+          "reply": "ok men clutchen e gammal då"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Xfire-profilen för {{name}} säger att spelaren har spelat 61 timmar den här veckan. Folk blev bättre genom att nöta pubbar, och brände ut sig på samma sätt. Moralen påverkar hur bottarna spelar.",
+      "say": {
+        "0": "xfire säger 61 timmar den här veckan",
+        "1": "e det mycket",
+        "2": "ja minns inte onsdagen"
+      },
+      "choices": {
+        "0": {
+          "label": "ta en ledig dag. gå ut. det finns på riktigt",
+          "reply": "utomhus har skitdålig grafik men ok"
+        },
+        "1": {
+          "label": "62 nästa vecka. vi klättrar",
+          "reply": "min stol har en grop nu. en permanent"
+        },
+        "2": {
+          "label": "timmar räknas inte om det inte är träning med oss",
+          "reply": "fair. 58 av dem va deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} har upptäckt att spelaren inte finns med på MySpace-topp 8 hos {{withName}}. Det är fånigt, och det är också precis så riktiga klanfejder började. Vems sida du tar påverkar vad båda tycker om dig.",
+      "say": {
+        "0": "{{withName}} har en katt på sin topp 8",
+        "1": "en KATT. ja e inte med. katten spelar inte ens cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, fixa din topp 8",
+          "reply": "rättvisa"
+        },
+        "1": {
+          "label": "katten har förtjänat det",
+          "reply": "otroligt"
+        },
+        "2": {
+          "label": "gör en klansida. alla fem på allas topp 8",
+          "reply": "* Ämnet ändrades till ”topp 8 är BARA KLANEN. katter får topp 9”"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} vill ha ett LAN hemma: alla släpar dit sina datorer en helg. Klaner som spelade i samma rum blev tightare; det kostar pizzapengar ur kassan.",
+      "say": {
+        "0": "lan hos mig på lördag",
+        "1": "ta med egen dator, skärm och förlängningssladd",
+        "2": "ja har en switch och tolv portar. de e lugnt"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan köper pizzan (${{cost}})",
+          "reply": "* Ämnet ändrades till ”LAN LÖR. GLÖM INTE STRÖMSLADDEN IGEN”"
+        },
+        "1": {
+          "label": "jag är med. alla tar med egen mat",
+          "reply": "nån kommer bara ta med jolt. vi vet vem"
+        },
+        "2": {
+          "label": "kan inte den här veckan",
+          "reply": "ok. switchen kommer sakna dig"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Ägaren till ett lokalt LAN-café såg ert resultat och vill att klanen bär caféets namn i taggen ett tag. I stora delar av världen var caféet scenen; små avtal som det här höll klaner vid liv.",
+      "say": {
+        "0": "hej. jag e Ivan, jag äger cafét på hörnet",
+        "1": "ni sätter [cafe] i era namn på servern, jag ger er klan $20 i kredit",
+        "2": "också gratis te. teet e mycket dåligt men gratis"
+      },
+      "choices": {
+        "0": {
+          "label": "deal. $20 och dåligt te",
+          "reply": "bra. teet väntar. det väntar alltid"
+        },
+        "1": {
+          "label": "tack, men vi håller taggen ren",
+          "reply": "ok. erbjudandet står kvar. teet också"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Det finns ett onlinekval till ett stort vinter-LAN. Anmälan tas ur kassan. Ni är inne i en vinstsvit; att satsa lyfter klanen, att avstå är säkert för pengarna.",
+      "say": {
+        "0": "onlinekval till vinterlanet i helgen",
+        "1": "$25 i anmälan. vinnaren får flygresor",
+        "2": "vi e heta just nu. säger bara det"
+      },
+      "choices": {
+        "0": {
+          "label": "vi är med (${{cost}})",
+          "reply": "* Ämnet ändrades till ”KVAL LÖR 14:00. sov på fredag. SOV”"
+        },
+        "1": {
+          "label": "inte i år. ligan först",
+          "reply": "fair. nästa år e vi allas problem"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Matcherna gick från MR12 (24 ronder) till MR15 (30 ronder) runt slutet av 2004. Längre matcher gynnar den stabilare klanen och tröttar ut alla.",
+      "say": {
+        "0": "mr15 nu. trettio rundor",
+        "1": "min handled har lämnat in ett klagomål till ligan",
+        "2": "ja kommer behöva en energidryck till. minst"
+      },
+      "choices": {
+        "0": {
+          "label": "fler rundor, mer tid att komma tillbaka",
+          "reply": "positivt. ja testar. handleden gör det inte"
+        },
+        "1": {
+          "label": "hushålla med krafterna. inga hjältegrejer före runda 10",
+          "reply": "inga hjältegrejer före 10. skriver det på handen"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Ligan har ändrat sin banpool: en gammal favorit åker ut och en ny bana kommer in. Spelare har sina banor, och att förlora en svider.",
+      "say": {
+        "0": "de har tagit bort mill ur poolen",
+        "1": "tuscan e inne. tuscan e mill med solnedgång",
+        "2": "ja hade en plats på mill. en vacker plats"
+      },
+      "choices": {
+        "0": {
+          "label": "hitta platsen på tuscan. den finns där",
+          "reply": "...den FINNS där. den e lite orange men den finns där"
+        },
+        "1": {
+          "label": "ny bana, ingen har planer än. vår chans",
+          "reply": "sant. alla e lika vilsna"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "{{vs}} hade en spelare som ingen hört talas om och som gick bärsärk. I de lägre divisionerna misstänkte folk smurfar (bra spelare med nya namn). Att anmäla utan bevis kan få er att se ut som dåliga förlorare.",
+      "say": {
+        "0": "vem va deras lurker",
+        "1": "kontot skapat i tisdags. 31 kills",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "anmäl det till admins",
+          "reply": "* [league] anmälan mottagen. bevis tack"
+        },
+        "1": {
+          "label": "eller så är han bara bra. vi tar honom nästa gång",
+          "reply": "ok. men ja skriver upp hans namn"
+        },
+        "2": {
+          "label": "säg det i #find-a-scrim",
+          "reply": "de svarar. de här kommer gå jättebra"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} hade en tung kväll och tror att någon i {{vs}} körde wallhack (såg genom väggar). På den tiden blev den som anklagade offentligt avstängd; det rätta var en tyst demogranskning.",
+      "say": {
+        "0": "deras snubbe prefirade mig genom lådan",
+        "1": "varje runda. samma låda",
+        "2": "wallhack. måste va det"
+      },
+      "choices": {
+        "0": {
+          "label": "skicka demon till mig, jag anmäler det",
+          "reply": "skickar. tick 4400, kolla hans crosshair"
+        },
+        "1": {
+          "label": "eller sluta peeka samma låda varje runda",
+          "reply": "...lådan va min plats"
+        },
+        "2": {
+          "label": "tung kväll. sov. det är en match",
+          "reply": "ok. tror fortfarande han körde wall. sover"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Ligans regler krävde en screenshotrond: båda lagen mitt på banan före varje halvlek, med scoreboarden uppe, för att visa vilka som spelade. Er klan glömde ladda upp dem efter segern över {{vs}}.",
+      "say": {
+        "0": "[{{league}}] skärmdumpar saknas för er match mot {{vs}}",
+        "1": "[{{league}}] ladda upp inom 24 timmar, annars kan resultatet ändras"
+      },
+      "choices": {
+        "0": {
+          "label": "laddar upp nu. sorry",
+          "reply": "[{{league}}] mottaget. resultatet bekräftat"
+        },
+        "1": {
+          "label": "vi vann ärligt. skärmdumparna spelar ingen roll",
+          "reply": "[{{league}}] regler är regler. varning utdelad till er klan"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} vill använda ett eget AWP-skin i ligamatcher. De flesta ligor tillät bara standardmodeller (ett ljust skin kan dölja en spelarmodell). Att säga nej är säkert; att låta det passera riskerar en varning.",
+      "say": {
+        "0": "har fått ett nytt awp-skin",
+        "1": "det e guld. med flammor",
+        "2": "det gör mig 20% bättre. de e vetenskap"
+      },
+      "choices": {
+        "0": {
+          "label": "bara på pubbar. standard i ligan",
+          "reply": "ok. flammorna väntar på mig"
+        },
+        "1": {
+          "label": "ingen kollar skins. kör",
+          "reply": "flammorna tackar dig"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} har gjort en spray av klanloggan. Med sprayen signerade man en server. En liten sak som får klanen att kännas som en klan.",
+      "say": {
+        "0": "har gjort en spray åt oss",
+        "1": "de e loggan men den har solglasögon"
+      },
+      "choices": {
+        "0": {
+          "label": "alla använder den. spraya varje bombplats",
+          "reply": "* Ämnet ändrades till ”spraya den annars är du inte med i klanen”"
+        },
+        "1": {
+          "label": "snyggt. ta bort solglasögonen",
+          "reply": "solglasögonen e klanen nu. sorry"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Tidiga ligaregler förbjöd pauser: en paus kunde kosta en rond. {{name}} pausade när telefonen ringde och tror att det kostade matchen. Rättvist eller inte, ditt svar sitter kvar hos spelaren.",
+      "say": {
+        "0": "angående den där pausen",
+        "1": "morsan ringde. på hemtelefonen. man KAN inte låta bli att svara på hemtelefonen",
+        "2": "admins sa att det kostade oss en runda"
+      },
+      "choices": {
+        "0": {
+          "label": "dra ur telefonjacket på matchkvällen",
+          "reply": "drar ur den. hon kommer tro att ja dött"
+        },
+        "1": {
+          "label": "en runda förlorade inte matchen. det gjorde vi",
+          "reply": "...tack. ja drar ur den ändå"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Föräldrarna till {{name}} har sagt upp bredbandet. Med modem går pingen från 40 till 250 och ingen träffar något. Kassan kan betala en månad ADSL.",
+      "say": {
+        "0": "dåliga nyheter",
+        "1": "föräldrarna sa upp adsl:en. betyget kom",
+        "2": "ja e på 56k. ja kan höra internet"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan betalar en månad adsl (${{cost}})",
+          "reply": "du e en hjälte. ja ska plugga också. lite"
+        },
+        "1": {
+          "label": "fixa betygen, så får du tillbaka adsl:en",
+          "reply": "ok. algebra mot dust2. algebra vinner den här rundan"
+        },
+        "2": {
+          "label": "250 i ping är bara en svårare nivå",
+          "reply": "ja blir först med att skjuta folk från det förflutna"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} är ur form och skyller på musen. Kulmusen mot de nya optiska var ett riktigt bråk på den tiden. En ny mus från kassan höjer moralen mer än aimen.",
+      "say": {
+        "0": "de e musen",
+        "1": "kulan har hår i sig. ja rengjorde den, mer hår kom",
+        "2": "de nya optiska hoppar inte. säger bara det"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan köper en optisk (${{cost}})",
+          "reply": "inget mer hår. en ny era"
+        },
+        "1": {
+          "label": "det är inte musen",
+          "reply": "de e lite musen"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} vill byta sin stora CRT mot en tunn LCD. Spelare svor vid 100 Hz-CRT:er; tidiga LCD:er smetade. Det är mest en debatt, men folk bryr sig.",
+      "say": {
+        "0": "funderar på att skaffa en lcd",
+        "1": "den e platt. mitt skrivbord skulle få PLATS",
+        "2": "min crt väger mer än jag"
+      },
+      "choices": {
+        "0": {
+          "label": "crt på 100hz tills den dör",
+          "reply": "ok. den kommer överleva oss alla"
+        },
+        "1": {
+          "label": "köp den. skrivbordsplats är en buff",
+          "reply": "ghostingen e... konstnärlig. älskar den"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Mikrofonen i headsetet för {{name}} gick sönder, så callsen fick skrivas ikväll. Skrivna calls kommer fram för sent. Ett billigt headset från kassan löser det.",
+      "say": {
+        "0": "min mic dog i runda 3",
+        "1": "ja skrev ”b” fjorton gånger",
+        "2": "ingen läste det. ja såg er alla gå a"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan köper ett headset (${{cost}})",
+          "reply": "beställt. de har en lampa. de e en fin lampa"
+        },
+        "1": {
+          "label": "tejpa den så länge",
+          "reply": "tejpar. låter som ja e i en tunnel. en b-tunnel"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "En hobbykommentator vill kommentera er match mot {{nextVs}} i en internetradiostream. Casts gav lyssnare och rykte på den tiden, och lite press.",
+      "say": {
+        "0": "tja! ja kör en shoutcast på min radiostream",
+        "1": "typ 200 pers lyssnar. ibland 210",
+        "2": "får ja casta er nästa match? ja uttalar era namn rätt, lovar"
+      },
+      "choices": {
+        "0": {
+          "label": "visst. uttala våra namn rätt",
+          "reply": "ja övar. högt. min rumskompis e överlycklig"
+        },
+        "1": {
+          "label": "nej tack, vi spelar bättre utan publik",
+          "reply": "förstått. kanske i slutspelet"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "En klan på en onlineladder har utmanat er till en laddermatch: en bana på deras server, direkt efter ikväll. Laddrar var scenens sidospel: rankade, offentliga och fulla av trashtalk. Att anta (och vinna) bygger ert namn; att strunta i det är okej.",
+      "say": {
+        "0": "utmanade eran klan på laddersajten",
+        "1": "anta eller så e ni rädda. de e reglerna"
+      },
+      "choices": {
+        "0": {
+          "label": "ok. en bana, nu direkt",
+          "reply": "gg. laddern säger att ni e före oss nu. returmatch snart"
+        },
+        "1": {
+          "label": "vi är upptagna med ligan",
+          "reply": "RÄDDA. noterat på laddern"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Det lilla företaget som hyrde ut Vent-servern till er har försvunnit med månaden ni betalat. Billiga hostingfirmor gjorde så. En ny server kostar pengar ur kassan; att klara sig utan försämrar kommunikationen.",
+      "say": {
+        "0": "vent e nere",
+        "1": "hostens hemsida e en bild på en hund nu",
+        "2": "ja tror de e borta. med våra pengar. och hunden"
+      },
+      "choices": {
+        "0": {
+          "label": "hyr av en riktig host (${{cost}})",
+          "reply": "hyrt. de här har ett telefonnummer. de ringer"
+        },
+        "1": {
+          "label": "gratis teamspeak på någons dator så länge",
+          "reply": "ställer upp med min dator. den e mest fläktar nu"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} har kollat demon från den jämna förlusten mot {{vs}} och vill ha en genomgångskväll. Klaner som kollade sina egna demos blev bättre; det betyder också att få höra om sina misstag.",
+      "say": {
+        "0": "kollade demon",
+        "1": "vi förlorade {{map}} med fyra rundor. fyra",
+        "2": "genomgång imorgon kväll? ta med snacks och tjockt skinn"
+      },
+      "choices": {
+        "0": {
+          "label": "imorgon. alla på vent",
+          "reply": "tar med en laserpekare. för skärmen"
+        },
+        "1": {
+          "label": "vi vet vad som gick fel. nästa match",
+          "reply": "ok. ja lägger bara tidsstämplarna i topicen"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "En forumtråd säger att er klan håller på att splittras. Sådana rykten har knäckt riktiga klaner när folk började tro på dem. Ditt svar sätter stämningen i kanalen.",
+      "say": {
+        "0": "de finns en tråd som säger att vi splittras",
+        "1": "nån säger att två av oss redan gått med i en annan klan",
+        "2": "ja kollade. vi e alla här. tror ja"
+      },
+      "choices": {
+        "0": {
+          "label": "posta truppen. vi går ingenstans",
+          "reply": "postat. tråden låst. dramat över"
+        },
+        "1": {
+          "label": "låt dem snacka. vi svarar på söndag",
+          "label_off": "låt dem snacka. vi svarar nästa säsong",
+          "reply": "* Ämnet ändrades till ”VI SPLITTRAS INTE (vi förlorar, det är skillnad)”"
+        },
+        "2": {
+          "label": "funderar någon faktiskt på det?",
+          "reply": "...ingen säger nåt på ett tag"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "En klan från ett annat land vill köra en scrim. Pingen blir hemsk för ena sidan, men scrims över gränserna gjorde ert namn känt.",
+      "say": {
+        "0": "hallo aus deutschland. scrim? 5on5 dust2",
+        "1": "vi har 120 ping till er. vi är vana. vi lider bra"
+      },
+      "choices": {
+        "0": {
+          "label": "er server eller vår, ni väljer",
+          "reply": "ni är snälla. vår server. ni lider den här gången"
+        },
+        "1": {
+          "label": "för mycket ping, sorry",
+          "reply": "ok. kanske på det stora lanet nån dag"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} har satsat sina lunchpengar på att klanen slår {{nextVs}} nästa vecka. Ett litet vad gör att matchen betyder mer för spelaren.",
+      "say": {
+        "0": "slog vad med en snubbe i skolan om mina lunchpengar att vi slår {{nextVs}}",
+        "1": "för en vecka",
+        "2": "så vi måste vinna annars svälter ja"
+      },
+      "choices": {
+        "0": {
+          "label": "vi ser till att du får mat. lovar",
+          "reply": "ja håller er till det. min mage gör det"
+        },
+        "1": {
+          "label": "slå aldrig vad om oss. aldrig",
+          "reply": "wow. självförtroende. noterat"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} vill ha ett bootcamp före slutspelet: en helg i samma rum och träning hela dagarna. Det var med bootcamps som de bästa klanerna laddade. Mat och bensin tas ur kassan.",
+      "say": {
+        "0": "slutspelet närmar sig",
+        "1": "bootcamp hos mig. fredag till söndag",
+        "2": "vi behöver $30 till mat annars äter vi mina flingor. allihop"
+      },
+      "choices": {
+        "0": {
+          "label": "kör. kassan betalar (${{cost}})",
+          "reply": "* Ämnet ändrades till ”BOOTCAMP FRE. ta med kuddar. och cfgs”"
+        },
+        "1": {
+          "label": "träning online räcker",
+          "reply": "ok. flingorna e räddade"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} berättar betahistorier igen: modens gamla tider. De yngre spelarna himlar med ögonen, men att lyssna kostar inget.",
+      "say": {
+        "0": "i beta 5 kunde man köpa en deagle och onetappa folk",
+        "1": "banorna hade inga texturer heller. vi använde fantasin",
+        "2": "ungar nuförtiden med sin fungerande netcode"
+      },
+      "choices": {
+        "0": {
+          "label": "berätta cs_siege-historien igen",
+          "reply": "ok så de e 1999. föreställ er"
+        },
+        "1": {
+          "label": "ok farfar",
+          "reply": "...ja e 24. de e så här det börjar"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} har skrivit en granatguide för {{map}} och vill posta den på scenens forum. Guider gjorde spelare kända; den visar också era smokes för andra klaner.",
+      "say": {
+        "0": "skrev en smokeguide för {{map}}",
+        "1": "17 skärmdumpar. var man står, var man siktar, när man hoppar"
+      },
+      "choices": {
+        "0": {
+          "label": "posta den. sätt klannamnet på den",
+          "reply": "postat. nån har redan skrivit ”thx m8”"
+        },
+        "1": {
+          "label": "behåll den för oss. det är vår fördel",
+          "reply": "ok. hemlig guide. den ligger i det privata forumet"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} vill ha en coolare klantagg än {{tag}}. Taggdebatter tog aldrig slut. Det är ofarligt; ditt svar visar bara hur allvarligt du tar spelarens idéer.",
+      "say": {
+        "0": "vår tagg e tråkig",
+        "1": "vad sägs om xXx{{tag}}xXx",
+        "2": "eller ~*{{tag}}*~. den glittrar"
+      },
+      "choices": {
+        "0": {
+          "label": "glitter för en enda kväll",
+          "reply": "servern kommer aldrig glömma"
+        },
+        "1": {
+          "label": "taggen stannar",
+          "reply": "ok. glittret finns bara i mitt hjärta nu"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} vill att klanen spelar nästa veckas match tillsammans från ett LAN-café, fem datorer i rad. Att spela i samma rum hjälper kommunikationen; caféets timmar kostar pengar ur kassan.",
+      "say": {
+        "0": "idé",
+        "1": "nästa match spelar vi alla från cafét. fem i rad",
+        "2": "ägaren ger oss ett bra pris. $20 för kvällen"
+      },
+      "choices": {
+        "0": {
+          "label": "boka det (${{cost}})",
+          "reply": "bokat. plats 7 till 11. 9 har en tangent som fastnar. den e min"
+        },
+        "1": {
+          "label": "alla spelar hemifrån",
+          "reply": "ok. ensamt men billigt"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} har blivit bannad från ligans IRC-kanal för flood. Det är där matchtider och protester hanteras, så någon annan måste hålla koll på den så länge.",
+      "say": {
+        "0": "så ja e bannad från #league",
+        "1": "ja klistrade in en asciidrake på 300 rader",
+        "2": "de va en bra drake"
+      },
+      "choices": {
+        "0": {
+          "label": "jag ber oparna unbanna dig. inga fler drakar",
+          "reply": "inga fler drakar. kanske en liten ödla"
+        },
+        "1": {
+          "label": "sitt av din ban. du har förtjänat den",
+          "reply": "fair. draken lever vidare i mitt hjärta"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Ni krossade {{vs}} med {{us}}-{{them}} och {{name}} gick i bräschen med {{k}} kills. En storseger känns grym; hur du pratar om den avgör om klanen förblir hungrig eller blir bekväm.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} såg ut som de spelade med skärmen avstängd",
+        "2": "{{k}} kills. de ska stå på min gravsten"
+      },
+      "choices": {
+        "0": {
+          "label": "det där var en uppvisning. screenshota det",
+          "reply": "redan min skrivbordsbakgrund"
+        },
+        "1": {
+          "label": "samma poäng som en 16-14. bli inte bekväma",
+          "reply": "ja coach. skriver det på handen"
+        },
+        "2": {
+          "label": "posta resultatet i deras kanal",
+          "reply": "postat. de bannade oss från sin kanal. värt det"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "{{vs}} körde över er med {{us}}-{{them}}. Efter en sådan kväll sjunker moralen, och bottar med låg moral tiltar och förlorar clutchar. Det du säger nu sätter stämningen för veckan.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "ja har haft jämnare matcher mot bottar på easy",
+        "2": "ok vad hände. ärligt"
+      },
+      "choices": {
+        "0": {
+          "label": "dålig kväll. radera demon och gå vidare",
+          "reply": "demon raderad. känslomässigt också"
+        },
+        "1": {
+          "label": "tillbaka till grunderna. standardplaner, tradea varje kill",
+          "reply": "grunderna. grunderna klarar ja. tror ja"
+        },
+        "2": {
+          "label": "det där var pinsamt. för oss allihop",
+          "reply": "* {{name}} är borta: omvärderar livet"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Ni förlorade med {{us}}-{{them}}, en rond eller två från vinst. {{name}} var den som dog först oftast ikväll (dog först: {{od}}) och tar det hårt. Jämna förluster svider mest; ditt svar kan göra det till bränsle eller till skuld.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "dog först {{od}} ggr. ja räknade",
+        "2": "om ja överlever en av dem vinner vi. ja vet de"
+      },
+      "choices": {
+        "0": {
+          "label": "jämna matcher är en lagsak. vi förlorade tillsammans",
+          "reply": "ok. räknar ändå"
+        },
+        "1": {
+          "label": "ta det lugnt. vänta på en flash innan du peekar",
+          "reply": "flash först. skriver de på skärmen med tusch"
+        },
+        "2": {
+          "label": "japp. den där förlorade du åt oss",
+          "reply": "...najs. tack"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Ni vann med {{us}}-{{them}} på övertid (halvlekar på tre ronder med $10,000 var, så alla köper allt). Vinster på övertid svetsar ihop en klan; det här är ett bra tillfälle att lyfta alla.",
+      "say": {
+        "0": "ÖVERTID. VI VANN EN ÖVERTID",
+        "1": "grannarna hörde allt"
+      },
+      "choices": {
+        "0": {
+          "label": "säsongens bästa kväll. alla gjorde sitt jobb",
+          "reply": "* Ämnet ändrades till ”övertidsspecialister”"
+        },
+        "1": {
+          "label": "grymt. nästa gång vinner vi i ordinarie tid",
+          "reply": "va e de roliga med de"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} vann på övertid, {{us}}-{{them}}. Att förlora efter över 30 ronder är den värsta sortens förlust; moralen sjunker om ingen lyfter klanen.",
+      "say": {
+        "0": "{{us}}-{{them}} på övertid",
+        "1": "ja ska ligga på golvet en stund",
+        "2": "väck mig till träningen"
+      },
+      "choices": {
+        "0": {
+          "label": "vi tog dem till övertid. det är utveckling",
+          "reply": "utveckling. ok. från golvet"
+        },
+        "1": {
+          "label": "kassan bjuder på pizza till nästa träning ($15)",
+          "reply": "pizza läker. de e vetenskap"
+        },
+        "2": {
+          "label": "vi chokade. stå för det",
+          "reply": "står för de. ligger fortfarande på golvet"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Ni vann båda pistolronderna ikväll. Pistolronderna avgör ekonomin för de två–tre följande ronderna, så de betyder mer än det ser ut. {{name}} vill ha äran.",
+      "say": {
+        "0": "två pistolrundor. TVÅ",
+        "1": "glockguden. säg de"
+      },
+      "choices": {
+        "0": {
+          "label": "glockguden. det är officiellt",
+          "reply": "* {{name}} heter nu {{name}}|glockgud"
+        },
+        "1": {
+          "label": "usp:n gjorde jobbet. du siktade bara",
+          "reply": "de va MIN usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Ni förlorade båda pistolronderna ikväll, och var och en kostar oftast en eller två ronder till. {{name}} vill ha en träningskväll med bara pistoler.",
+      "say": {
+        "0": "0 av 2 på pistolerna",
+        "1": "vi gav bort typ sex rundor gratis",
+        "2": "pistolträning på onsdag?"
+      },
+      "choices": {
+        "0": {
+          "label": "ja. bara pistoler på onsdag",
+          "reply": "fram med deaglarna. ja tar med aimbanorna"
+        },
+        "1": {
+          "label": "pistolrundor är slantsingling. skippa det",
+          "reply": "en slant vi förlorar hela tiden"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Någon i din klan gjorde en ace ikväll: en spelare dödade alla fem motståndare. Det pratas om aces i veckor, och att göra en grej av dem lyfter alla.",
+      "say": {
+        "0": "EN ACE",
+        "1": "fem. FEM. ja räknade på fingrarna",
+        "2": "nån måste klippa in de i en fragmovie"
+      },
+      "choices": {
+        "0": {
+          "label": "klipp den. den ska upp på sajten",
+          "reply": "laddar upp i 4 kb/s. ses på torsdag"
+        },
+        "1": {
+          "label": "betala för riktig videohosting ($10)",
+          "reply": "uppe. 3 visningar. två e jag"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "En spelare i {{vs}} gjorde en ace mot er ikväll: en och samma spelare dödade er alla fem under en rond. Det svider, och den hamnar i deras highlights i flera år.",
+      "say": {
+        "0": "vi åkte på en ace",
+        "1": "ja va den femte. ja e med i deras fragmovie för alltid"
+      },
+      "choices": {
+        "0": {
+          "label": "alla åker på en ace nån gång. nu vet vi var de står",
+          "reply": "...ok. de hjälper lite"
+        },
+        "1": {
+          "label": "aldrig igen. vi stackar den siten nästa gång",
+          "reply": "stacka den. ja ställer mig bakom alla"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} vann clutchar ikväll (antal: {{clutch}}): ronder där bara en var kvar i livet och ändå vann. Clutchar vänder matcher, och beröm bygger självförtroende.",
+      "say": {
+        "0": "clutchar: {{clutch}} btw",
+        "1": "inte för att nån räknar. de gör ja"
+      },
+      "choices": {
+        "0": {
+          "label": "is i ådrorna. sjukt",
+          "reply": "is. kallt. som mitt rum"
+        },
+        "1": {
+          "label": "grymma clutchar. sluta nu vara sist vid liv",
+          "reply": "elakt. rättvist. elakt"
+        },
+        "2": {
+          "label": "clutchar är kul. trades är bättre",
+          "reply": "trades hamnar inte i fragmovies"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} vann flera ronder med en enda spelare kvar i livet. Att förlora en 4v1 eller en 3v1 betyder oftast att ingen tradade och att alla gick in ensamma.",
+      "say": {
+        "0": "vi förlorade rundor vi LEDDE i",
+        "1": "4v1. FYRA mot EN",
+        "2": "vem går in ensam i en 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "ny regel: är vi en man upp går vi in tillsammans",
+          "reply": "tillsammans. som en familj. en långsam familj"
+        },
+        "1": {
+          "label": "alla jagade kills. det syntes",
+          "reply": "...ja"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Ni har vunnit {{streak}} i rad. Segersviter lyfter moralen, men klaner i form blir också slarviga på träningen.",
+      "say": {
+        "0": "{{streak}} i rad",
+        "1": "e vi bra nu? typ på riktigt bra?",
+        "2": "frågar åt mitt ego"
+      },
+      "choices": {
+        "0": {
+          "label": "vi är bra. fortsätt så",
+          "reply": "egot matat. tack"
+        },
+        "1": {
+          "label": "vi är bra tills vi slutar försöka",
+          "reply": "djupt. skriver upp de på väggen bredvid fraglistan"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Ni har vunnit {{streak}} i rad. Folk i {{league}} pratar om er klan nu. Hur ni syns på forumen formar ert rykte.",
+      "say": {
+        "0": "{{streak}} raka",
+        "1": "nån har gjort en tråd om oss. en snäll den här gången",
+        "2": "första gången de händer"
+      },
+      "choices": {
+        "0": {
+          "label": "svara i tråden. håll det snyggt",
+          "reply": "postade 'gg till alla vi mött'. 40 svar"
+        },
+        "1": {
+          "label": "svara 'vi har bara börjat'",
+          "reply": "postat. tre klaner vill scrimma oss nu. för att döda oss"
+        },
+        "2": {
+          "label": "posta inget. låt resultaten tala",
+          "reply": "mystiskt. gillar de"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Ni ligger sist i {{league}}. Att sluta sist kan betyda att ni åker ner en division, och en klan på botten behöver ett skäl att fortsätta tro.",
+      "say": {
+        "0": "vi e sist",
+        "1": "ja scrollade ner i tabellen. och ner. och där va vi",
+        "2": "idéer?"
+      },
+      "choices": {
+        "0": {
+          "label": "nya planer den här veckan. jag gör om spelboken",
+          "reply": "nystart. älskar de"
+        },
+        "1": {
+          "label": "vi är en vinst från mitten. en",
+          "reply": "en vinst. till ett kan ja räkna"
+        },
+        "2": {
+          "label": "ärligt talat, vi förtjänade sistaplatsen",
+          "reply": "* {{name}} har lämnat #clan... och anslöt igen. de sved"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Ni ligger på plats {{place}} av {{clans}}: för långt från toppen för att vinna ligan, men säkra från botten. Veckorna mitt i tabellen är när motivationen börjar glida.",
+      "say": {
+        "0": "plats {{place}}",
+        "1": "inte bra, inte dåligt. bara där",
+        "2": "som en beige volvo"
+      },
+      "choices": {
+        "0": {
+          "label": "använd veckorna. testa planer inför nästa säsong",
+          "reply": "labbsäsong. ja tar med skyddsglasögon"
+        },
+        "1": {
+          "label": "du får välja: du bestämmer vad vi nöter",
+          "reply": "inferno. de e alltid inferno"
+        },
+        "2": {
+          "label": "vi kanske bara är en medelmåttig klan",
+          "reply": "beige bekräftat"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Ni ligger topp två sent på säsongen. En plats i toppen och slutspelet kan ta er upp ur {{division}}. Pressen hjälper vissa spelare och knäcker andra.",
+      "say": {
+        "0": "topp två. sent på säsongen",
+        "1": "vinner vi resten går vi upp",
+        "2": "ja har aldrig gått upp i nåt. inte ens en stege"
+      },
+      "choices": {
+        "0": {
+          "label": "vinn resten. en match i taget",
+          "reply": "en i taget. som trappsteg"
+        },
+        "1": {
+          "label": "vi firar i förväg med pizza, kassan betalar ($20)",
+          "reply": "förfirningspizza. modigt"
+        },
+        "2": {
+          "label": "prata inte om det. det bringar otur",
+          "reply": "* {{name}} knackar i trä tre gånger"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Ni ligger nära botten i {{division}}, och de sista klanerna kan åka ner en division. {{name}} är orolig och frågar dig rakt ut.",
+      "say": {
+        "0": "åker vi ur?",
+        "1": "ja klättrade inte upp ur open för att åka tillbaka",
+        "2": "va ärlig"
+      },
+      "choices": {
+        "0": {
+          "label": "inte om vi vinner två av de tre sista",
+          "reply": "två av tre. ok. den matten klarar ja"
+        },
+        "1": {
+          "label": "åker vi ur så kommer vi tillbaka. tillsammans",
+          "reply": "tillsammans. ok"
+        },
+        "2": {
+          "label": "kanske. spela bättre så händer det inte",
+          "reply": "...noterat"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Ni är i {{division}}, den högsta divisionen. Varje klan här har en sponsor, en hemsida med forum och ett skäl att slå er. Pressen hör till.",
+      "say": {
+        "0": "invitedivisionen. vi klarade de",
+        "1": "de andra klanerna har musmattor med sin egen logga på",
+        "2": "vi har en post-it-lapp"
+      },
+      "choices": {
+        "0": {
+          "label": "kassan betalar riktiga musmattor med logga ($40)",
+          "reply": "musmattor med logga. ja kommer gråta"
+        },
+        "1": {
+          "label": "vi slår dem med post-it-lappar. det är vår grej",
+          "reply": "post-it-klanen. underdogs för alltid"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} krossade er i Open, den lägsta divisionen. Bättre spelare startar ibland nya klaner för att farma lätta vinster här nere (smurfing). Att klaga offentligt kostar rykte; att släppa det håller ert namn rent.",
+      "say": {
+        "0": "{{vs}} e smurfar. 100%",
+        "1": "tre av dem har samma crosshairconfig",
+        "2": "ingen ny e så bra"
+      },
+      "choices": {
+        "0": {
+          "label": "posta det på ligans forum",
+          "reply": "tråd postad. 'SMURFAR??' i rubriken"
+        },
+        "1": {
+          "label": "släpp det. vi möter dem i Main",
+          "reply": "main. visst. direkt efter att ja vunnit på lotto"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Säsongen är nästan slut och ni ligger på slutspelsplats. Nästa match, mot {{nextVs}}, kan avgöra det. Klaner i det läget lägger ofta in en extra träningskväll.",
+      "say": {
+        "0": "slutspelet e precis där",
+        "1": "{{nextVs}} härnäst",
+        "2": "extraträning den här veckan?"
+      },
+      "choices": {
+        "0": {
+          "label": "extrakväll. alla på vent kl 20",
+          "reply": "vent kl 20. larmet ställt"
+        },
+        "1": {
+          "label": "vila. vi har gjort jobbet",
+          "reply": "vilar. aggressivt"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Ni slog ut {{vs}} ur cupen. Cuper är korta och vilda, och en bra cupresa ger rykte och tittare.",
+      "say": {
+        "0": "vidare i cupen baby",
+        "1": "hur många omgångar till innan vi vinner nåt som glänser"
+      },
+      "choices": {
+        "0": {
+          "label": "lägg upp bracketen på sajten",
+          "reply": "bracketen e uppe. vårt namn står i FETSTIL"
+        },
+        "1": {
+          "label": "en match i taget",
+          "reply": "tråkigt. korrekt. tråkigt"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} slog ut er ur cupen. Det kostar inget i ligatabellen, men {{name}} tog det personligt.",
+      "say": {
+        "0": "ute ur cupen",
+        "1": "ja ville verkligen ha den där pokal-gifen till sajten"
+      },
+      "choices": {
+        "0": {
+          "label": "det kommer en ny cup nästa månad",
+          "reply": "ok. gör gifen ändå. för säkerhets skull"
+        },
+        "1": {
+          "label": "cuper är träning med en bracket",
+          "reply": "...träning. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Ni slog {{vs}} på LAN:et. Vinster på plats känns större: riktig publik, riktiga handslag, inga laggursäkter.",
+      "say": {
+        "0": "vi vann på ett lan",
+        "1": "en kille från ett annat lag frågade om min sens",
+        "2": "ja sa den. sen glömde ja vad den e"
+      },
+      "choices": {
+        "0": {
+          "label": "lagmiddag, kassan betalar ($20)",
+          "reply": "burgare. världens mest professionella burgare"
+        },
+        "1": {
+          "label": "gå och ta dem i hand. folk märker sånt",
+          "reply": "handslag levererade. fasta. professionella"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "{{vs}} slog er på LAN:et. Att förlora på plats, efter resan och pengarna, tar hårdare; det blir tyst på hotellrummet ikväll.",
+      "say": {
+        "0": "vi åkte hit för att förlora",
+        "1": "alltså. körde. i min bil",
+        "2": "hur som helst har hotellet en pool"
+      },
+      "choices": {
+        "0": {
+          "label": "pool. nu. vi slösar inte bort resan",
+          "reply": "bombtävling i poolen. klanrekord"
+        },
+        "1": {
+          "label": "demogenomgång på rummet. tio minuter, sen pool",
+          "reply": "tio minuter. ja tar tid"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Ni slog {{vs}}, era rivaler. Vinster mot rivaler betyder mer för klanen; hur högljutt ni firar avgör om rivaliteten hettas upp eller svalnar.",
+      "say": {
+        "0": "vi slog {{vs}}",
+        "1": "ja vill ha de här på en t-shirt"
+      },
+      "choices": {
+        "0": {
+          "label": "posta scoreboarden i #find-a-scrim",
+          "reply": "postat. de skriver. de skriver väldigt mycket"
+        },
+        "1": {
+          "label": "säg gg och mena det",
+          "reply": "gg:at. snyggt. hatade varje sekund"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Ni förlorade mot {{vs}}, era rivaler. {{name}} står inte ut med dem, och den här är personlig.",
+      "say": {
+        "0": "av alla klaner. {{vs}}",
+        "1": "de skrev 'ez' innan scoreboarden ens hade laddat",
+        "2": "ja hatar allt"
+      },
+      "choices": {
+        "0": {
+          "label": "nästa gång slår vi dem. lovar",
+          "reply": "ja tar dig på orden"
+        },
+        "1": {
+          "label": "det är bara ett spel. strunta i 'ez'",
+          "reply": "ez för dig att säga. bokstavligen"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} från {{newClan}}, en av era rivaler, skriver till dig privat. Vad du än säger skärmdumpas och sprids: det kan hetta upp rivaliteten eller lugna den.",
+      "say": {
+        "0": "hörde att ni har tränat",
+        "1": "gulligt"
+      },
+      "choices": {
+        "0": {
+          "label": "vi ses på servern",
+          "reply": "ta med en inhoppare. ni kommer behöva två"
+        },
+        "1": {
+          "label": "lycka till den här säsongen. ärligt",
+          "reply": "...tack? konstigt. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} har slagit er varje gång ni mötts. Ett facit som det sätter sig i huvudet på spelarna, och att bryta det vore stort.",
+      "say": {
+        "0": "noll vinster mot {{vs}}. nånsin",
+        "1": "ja tror de sitter i mitt huvud",
+        "2": "de sitter definitivt i mitt huvud. hyresfritt"
+      },
+      "choices": {
+        "0": {
+          "label": "vi gör en plan bara för dem",
+          "reply": "en hel plan. för dem. personligt"
+        },
+        "1": {
+          "label": "de är bara en klan. sluta ge dem makt",
+          "reply": "...ok. tar tillbaka mitt huvud"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} från {{newClan}}, en rivalklan, ber om en scrim offentligt. På den tiden betydde en scrim mot en rival att man visade sina planer; att tacka nej kunde se fegt ut.",
+      "say": {
+        "0": "scrim ikväll? 5v5 er server",
+        "1": "om ni inte e rädda lol"
+      },
+      "choices": {
+        "0": {
+          "label": "vi scrimmar inte mot rivaler. vi ses i ligan",
+          "reply": "rädda. noterat. skärmdumpat"
+        },
+        "1": {
+          "label": "efter säsongen, för skojs skull",
+          "reply": "för skojs skull? konstigt. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, som lämnade er klan med agg och nu spelar för {{newClan}}, såg er förlust med {{us}}-{{them}}. Svarar du lever fejden vidare; tystnad låter den svalna.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "synd. ni hade en bra entry förr"
+      },
+      "choices": {
+        "0": {
+          "label": "vi klarar oss. hur trivs du på bänken",
+          "reply": "lol. vi ses i ligan"
+        },
+        "1": {
+          "label": "lämna den på läst",
+          "reply": "* {{name}} är borta: upptagen med att ha rätt"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, bästa spelaren i {{vs}} ikväll ({{k}} kills), skriver till dig efter förlusten. Hur du svarar avgör hur deras klan ser på er.",
+      "say": {
+        "0": "gg. ni tradade bättre än oss",
+        "1": "mina {{k}} kills gjorde ingenting lol"
+      },
+      "choices": {
+        "0": {
+          "label": "du var bäst på servern",
+          "reply": "tack. hälsa er awper att ja kommer"
+        },
+        "1": {
+          "label": "{{k}} kills och förlust ändå. tufft",
+          "reply": "wow. ok. vi ses nästa säsong"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} skyller förlusten med {{us}}-{{them}} på lagg, offentligt, i #find-a-scrim. Ett svar kan få er att se schyssta ut eller starta bråk.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} på en server med 200 ping. visst. snyggt vunnet",
+        "1": "<{{vs}}> revansch på en riktig server annars räknas de inte"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. vi spelar på er när som helst",
+          "reply": "<{{vs}}> ...ok. kanske. vi får se"
+        },
+        "1": {
+          "label": "scoreboarden har ingen pingkolumn",
+          "reply": "<{{vs}}> de har den faktiskt men ok"
+        },
+        "2": {
+          "label": "strunta i det",
+          "reply": "<{{vs}}> hallå?? nån??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} firar sin vinst med {{them}}-{{us}} i #find-a-scrim med ett ”ez”. Att svara ger dem uppmärksamhet; att hålla tyst är det snygga draget.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> gratisvinst ärligt talat"
+      },
+      "choices": {
+        "0": {
+          "label": "ez tills revanschen",
+          "reply": "<{{vs}}> lol vi får se"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Admins i {{league}} säger att er match mot {{vs}} började 20 minuter för sent. På den tiden gav sena starter varningar, och varningar hamnade i klanens register. Att ta på sig det är lätt; att bråka kostar rykte.",
+      "say": {
+        "0": "[{{league}}] er match mot {{vs}} startade 20 minuter efter utsatt tid",
+        "1": "[{{league}}] detta är en varning. upprepade varningar förs in i klanens register"
+      },
+      "choices": {
+        "0": {
+          "label": "vårt fel. det händer inte igen",
+          "reply": "[{{league}}] noterat. tack för det snabba svaret"
+        },
+        "1": {
+          "label": "{{vs}} var sena, inte vi",
+          "reply": "[{{league}}] demon visar något annat. varningen står fast"
+        },
+        "2": {
+          "label": "kassan köper en ny router åt vår segaste ($10)",
+          "reply": "[{{league}}] det behöver vi inte veta. varningen noterad"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "{{league}} har lagt upp nästa veckas bana: {{nextMap}}. Klaner som blir taggade på banan kommer förberedda; andra kör på känn.",
+      "say": {
+        "0": "[{{league}}] nästa veckas bana: {{nextMap}}",
+        "1": "[{{league}}] servrar måste köra ligans config. lycka till alla klaner"
+      },
+      "choices": {
+        "0": {
+          "label": "vår bana. vi är redo",
+          "reply": "[{{league}}] bekräftelser mottagna"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] bekräftelser mottagna"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Admins i {{league}} har för få frivilliga och har bett din klan hjälpa till med protester. Det är obetalt, äter kvällar som klanen hellre lägger på träning, och ger respekt i scenen.",
+      "say": {
+        "0": "[{{league}}] vi söker frivilliga admins för resten av säsongen",
+        "1": "[{{league}}] er klans namn kom upp. intresserade?"
+      },
+      "choices": {
+        "0": {
+          "label": "visst, jag offrar några kvällar",
+          "reply": "[{{league}}] välkommen ombord. du får @ i #league"
+        },
+        "1": {
+          "label": "kan inte just nu, sorry",
+          "reply": "[{{league}}] inga problem. kanske nästa säsong"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Klankassan är nere på ${{fund}}. Kassan betalar spelservern och Vent, och en klan som inte kan betala blir av med servern. Antingen lägger någon till pengar eller så får problemet vänta.",
+      "say": {
+        "0": "kassan e på ${{fund}}",
+        "1": "serverräkningen kommer före lönen",
+        "2": "idéer som inte går ut på att ja säljer bilen"
+      },
+      "choices": {
+        "0": {
+          "label": "alla lägger $5, $20 totalt",
+          "reply": "skickat. på morsans kort. hon vet. typ"
+        },
+        "1": {
+          "label": "jag betalar $10 själv",
+          "reply": "boss move. respekt"
+        },
+        "2": {
+          "label": "vi löser det nästa vecka",
+          "reply": "serverräkningen hälsar"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Klankassan har ${{fund}}. Pengar som bara ligger gör ingenting, men de är också er buffert för serverräkningar och LAN-resor.",
+      "say": {
+        "0": "vi har ${{fund}}",
+        "1": "vi e rika",
+        "2": "kan vi köpa en bubbelpool"
+      },
+      "choices": {
+        "0": {
+          "label": "klantröjor åt alla ($40)",
+          "reply": "storlek xl. allihop. en storlek passar alla"
+        },
+        "1": {
+          "label": "en bättre spelserver för säsongen ($50)",
+          "reply": "ny server. 8 ms. ja känner elektronerna"
+        },
+        "2": {
+          "label": "vi sparar dem. LAN är inte gratis",
+          "reply": "ansvarsfullt. tråkigt. rätt"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Klaner med ett namn hade egen merch: musmattor, klistermärken, tröjor med loggan. Det kostar pengar i förväg och får klanen att se etablerad ut.",
+      "say": {
+        "0": "tänk om. klanmusmattor",
+        "1": "loggan i hörnet. diskret",
+        "2": "eller jättestor. jättestor e också bra"
+      },
+      "choices": {
+        "0": {
+          "label": "beställ tio stycken ($35)",
+          "reply": "beställt. sex veckors leverans. med båt tydligen"
+        },
+        "1": {
+          "label": "när vi vinner nåt",
+          "reply": "motivation upplåst"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Ägaren till en liten databutik såg klanen {{clan}} på ligans sida och erbjuder $15 om ni tackar butiken på er klansajt. Små pengar, men pengar; vissa spelare tycker att det ser billigt ut.",
+      "say": {
+        "0": "tja. ja driver megabyte mike's, datorbutiken vid köpcentret",
+        "1": "$15 om ni skriver 'tack till megabyte mike's' på er klansida. en engångsgrej"
+      },
+      "choices": {
+        "0": {
+          "label": "kör ($15)",
+          "reply": "toppen. min brorson säger att ni e 'helt ok'. högt beröm"
+        },
+        "1": {
+          "label": "nej tack, sajten hålls ren",
+          "reply": "rimligt. erbjudandet står kvar om du ändrar dig"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Er Ventrilo-server har bara 8 platser, och kompisar som kommer för att titta blir hela tiden utkastade. Det är i röstchatten klaner callar strats; en större server kostar en engångsuppgradering ur kassan.",
+      "say": {
+        "0": "venten e full igen",
+        "1": "8 platser. vi e 6 pers och 2 av dem e nåns lillebrorsa",
+        "2": "uppgradering till 20 platser kostar $12"
+      },
+      "choices": {
+        "0": {
+          "label": "uppgradera ($12)",
+          "reply": "20 platser. plats för varenda lillebrorsa i stan"
+        },
+        "1": {
+          "label": "kicka lillebröderna",
+          "reply": "klart. en av dem kallade mig campare. sårande"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Caféet som höll i eventet gav er klan $40 för att ni fyllde stället med kompisar. Läggs pengarna i kassan betalar de framtida räkningar och resor; delar ni på dem blir spelarna glada nu.",
+      "say": {
+        "0": "café-snubben gav oss precis $40",
+        "1": "säger att vi drog mer folk än pizzan",
+        "2": "kassan eller dela?"
+      },
+      "choices": {
+        "0": {
+          "label": "in i kassan ($40)",
+          "reply": "kassan då. ansvarsfullt"
+        },
+        "1": {
+          "label": "dela. köp nåt åt er själva",
+          "reply": "$8 var. ja köper en musmatta. en fin en"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Er klan har ett skumt rykte just nu. På den tiden betydde det färre scrimpartners och trådar om er på forumen. Att städa upp det kräver gott uppförande som folk ser.",
+      "say": {
+        "0": "tre klaner sa nej till scrim idag",
+        "1": "en sa 'lol nej' och sen 'nej' igen",
+        "2": "vi har ett ryktesproblem"
+      },
+      "choices": {
+        "0": {
+          "label": "offentlig ursäktstråd. inga bortförklaringar",
+          "reply": "postat. två pers skrev 'respekt'. de e en början"
+        },
+        "1": {
+          "label": "vem bryr sig om vad de tycker",
+          "reply": "* {{name}} ändrade ämnet till ”vem bryr sig (vi bryr oss lite)”"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Ni slog äntligen {{vs}}, en klan som alltid brukade slå er, och {{name}} gick i bräschen med {{k}} kills. Sådana vinster ändrar hur klanen ser på sig själv.",
+      "say": {
+        "0": "vi slog {{vs}}",
+        "1": "VI slog {{vs}}",
+        "2": "nån kolla att servern inte kraschade och valde en slumpad vinnare"
+      },
+      "choices": {
+        "0": {
+          "label": "du bar oss. det var bara du",
+          "reply": "de va mest ja. tack för att du märkte de"
+        },
+        "1": {
+          "label": "det här är vilka vi är nu. kom ihåg det",
+          "reply": "* Ämnet ändrades till ”vi slog {{vs}}. kolla själva”"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Hundratals personer såg er match på HLTV ikväll. Publik ger rykte och sponsorers uppmärksamhet, och vissa spelare fryser när de vet att folk tittar.",
+      "say": {
+        "0": "hltv hade publik ikväll",
+        "1": "nån i chatten kallade mig 'maskinen'",
+        "2": "ja sätter de i mitt cv"
+      },
+      "choices": {
+        "0": {
+          "label": "tacka tittarna i nyhetsinlägget",
+          "reply": "postat. nån svarade 'vem'. klassiker"
+        },
+        "1": {
+          "label": "spela som om ingen tittar",
+          "reply": "ingen tittar. förutom 400 pers"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Du fick mig att lämna ett bröllop för en match",
+      "1": "Du sa åt mig att njuta av bröllopet",
+      "2": "Du lät mig vara dj på bröllopet via Vent"
+    },
+    "flashBug": {
+      "0": "Du backade upp mig i tråden om flashbuggen",
+      "1": "Du ville se demon om flashbuggen",
+      "2": "Du sa åt mig att sluta kasta flashbuggen"
+    },
+    "newConfig": {
+      "2": "Du skrev en ren config åt alla"
+    },
+    "cafeClosing": {
+      "0": "Du betalade min kväll på caféet",
+      "2": "Du försökte värva caféägaren"
+    },
+    "steamSwitch": {
+      "0": "Du hjälpte mig att överleva bytet till Steam",
+      "1": "Du höll en Steam-hjälpkväll på Vent"
+    },
+    "sourceOut": {
+      "1": "Du lät mig testa Source, för skojs skull",
+      "2": "Du hotade alla som testade Source"
+    },
+    "tkApology": {
+      "other0": "Du skrattade bort en teamkill för klanens skull",
+      "1": "Du sa åt mig att se upp med sprayen",
+      "other2": "Du skyllde på mig för att jag gick in i sprayen"
+    },
+    "comebackHype": {
+      "0": "Du sa att ingen ger upp i den här klanen",
+      "1": "Du ville ha en bättre start nästa gång"
+    },
+    "slumpTalk": {
+      "1": "Du lovade nya planer mitt i svackan"
+    },
+    "starHumble": {
+      "1": "Du kallade mig bäst på servern"
+    },
+    "worstNight": {
+      "0": "Du stöttade mig efter en dålig kväll",
+      "1": "Du sa åt mig att kolla min egen demo"
+    },
+    "clutchBrag": {
+      "0": "Du utsåg mig till clutchkungen",
+      "2": "Du sa att min clutch var tur"
+    },
+    "openerHero": {
+      "0": "Du berömde mina öppningsfrags",
+      "1": "Du bad mig vänta på traden"
+    },
+    "firstDeadAgain": {
+      "0": "Du sa att jag har mod att gå in först",
+      "1": "Du bad mig gå in som tvåa ett tag",
+      "2": "Du sa att jag var problemet"
+    },
+    "hotHand": {
+      "0": "Du sa åt mig att bära laget medan jag är het"
+    },
+    "lostAim": {
+      "0": "Du gav mig en ledig kväll för att ladda om",
+      "1": "Du lät mig starta fast jag tvivlade",
+      "2": "Du körde aim_map med mig"
+    },
+    "benchAnalyst": {
+      "0": "Du gjorde mig till klanens demoscout",
+      "1": "Du sa att min tur kommer"
+    },
+    "awpEnvy": {
+      "0": "Du lät mig testa AWP:n",
+      "other0": "Du gav bort min AWP för en scrim",
+      "1": "Du höll mig borta från AWP:n",
+      "other1": "Du lät mig behålla AWP:n"
+    },
+    "anchorBored": {
+      "0": "Du kallade mig ligans bästa anchor",
+      "1": "Du erbjöd mig en ny plats"
+    },
+    "lurkerAlone": {
+      "1": "Du bad mig lurka närmare laget",
+      "2": "Du lät mig bestämma timingen för lurken"
+    },
+    "flashThanks": {
+      "0": "Du fick klanen att tacka mig för flasharna",
+      "1": "Du sa att flashar bara är jobbet"
+    },
+    "spotFeud": {
+      "0": "Du gav mig platsen jag ville ha",
+      "other0": "Du tog min plats och gav bort den",
+      "1": "Du sa att någon annan spelar min plats bättre",
+      "other1": "Du sa att jag spelar platsen bättre"
+    },
+    "duoRequest": {
+      "0": "Du satte ihop mig i en duo på B",
+      "other0": "Du parade ihop mig med någon på B"
+    },
+    "ventInsult": {
+      "0": "Du tog mitt parti på Vent",
+      "other0": "Du sa åt mig att sluta flamea",
+      "1": "Du ryckte på axlarna när jag blev flamead"
+    },
+    "headsetDead": {
+      "0": "Du köpte ett headset åt mig ur kassan",
+      "2": "Du lånade ut ditt gamla headset till mig"
+    },
+    "opticalMouse": {
+      "1": "Du sa åt mig att testa nya musen först"
+    },
+    "lcdDebate": {
+      "other0": "Du tog ställning mot CRT",
+      "other1": "Du backade upp CRT"
+    },
+    "examWeek": {
+      "0": "Du lät mig plugga i stället för att spela en match",
+      "1": "Du pressade mig att spela mitt i proven",
+      "2": "Du erbjöd dig att plugga med mig på Vent"
+    },
+    "nightShift": {
+      "0": "Du anpassade dig efter mina nattskift",
+      "1": "Du bad mig ändå komma på träningen"
+    },
+    "newJob": {
+      "0": "Du firade mitt nya jobb",
+      "2": "Du skämtade om att jag kunde sponsra klanen"
+    },
+    "birthday": {
+      "0": "Du gav mig en födelsedagspresent",
+      "2": "Du märkte knappt min födelsedag"
+    },
+    "schoolNight": {
+      "0": "Du skickade mig i säng efter övertiden"
+    },
+    "movingHouse": {
+      "0": "Du lät mig sitta över medan jag flyttade",
+      "1": "Du fick mig att spela från ett café mitt i flytten"
+    },
+    "partnerUltimatum": {
+      "0": "Du satte mitt förhållande först",
+      "1": "Du bjöd in min partner på Vent",
+      "2": "Du sa att klanen går före allt"
+    },
+    "lastSeasonTalk": {
+      "0": "Du lovade en pokal innan jag slutar",
+      "1": "Du sa att jag läser spelet bäst"
+    },
+    "teenProud": {
+      "0": "Du sa att jag börjar bli bra",
+      "1": "Du utmanade mig att göra det tre gånger"
+    },
+    "nicknameGiven": {
+      "0": "Du gav mig smeknamnet väggen",
+      "1": "Du gav mig smeknamnet turis"
+    },
+    "carriedClaim": {
+      "other0": "Du lät någon säga att jag blev buren",
+      "1": "Du läxade upp mig för att jag flameade en lagkamrat",
+      "other1": "Du tog mitt parti när jag blev flamead"
+    },
+    "quietIdea": {
+      "0": "Du testade min idé",
+      "1": "Du viftade bort min idé"
+    },
+    "demoHomework": {
+      "0": "Du tog mina demoanteckningar på allvar",
+      "1": "Du struntade i mina demoanteckningar"
+    },
+    "callsIgnored": {
+      "0": "Du backade upp mina calls inför alla",
+      "1": "Du skyllde på mina calls"
+    },
+    "soundboard": {
+      "1": "Du förbjöd min soundboard",
+      "2": "Du lät mig behålla soundboarden till vinsterna"
+    },
+    "wantMeHere": {
+      "0": "Du sa att jag hör hemma här",
+      "1": "Du sa att jag måste förtjäna min plats",
+      "2": "Du sa åt mig att säga till om jag vill lämna"
+    },
+    "bestClan": {
+      "1": "Du sa att klanen är bra tack vare mig"
+    },
+    "neverAsked": {
+      "0": "Du lovade att jag skulle få säga mitt",
+      "1": "Du sa att det är du som bestämmer"
+    },
+    "pistolHero": {
+      "0": "Du gjorde mig till pistolspecialist"
+    },
+    "headshotHabit": {
+      "0": "Du bad mig lära ut crosshairplacering"
+    },
+    "warmupRoutine": {
+      "0": "Du gjorde warmupen obligatorisk"
+    },
+    "skipPractice": {
+      "1": "Du övertalade mig att komma på träningen",
+      "2": "Du hotade min plats på grund av träningen"
+    },
+    "aimMapGrind": {
+      "0": "Du märkte att jag nötte aim",
+      "2": "Du sa åt mig att vila handleden"
+    },
+    "benchVsCold": {
+      "0": "Du lät mig starta i stället för en startspelare i kall form",
+      "1": "Du lät mig sitta kvar på bänken",
+      "2": "Du lovade mig en start efter en bra scrim"
+    },
+    "stickyKeys": {
+      "0": "Du köpte ett nytt tangentbord åt mig"
+    },
+    "starTooGood": {
+      "0": "Du lovade att vi skulle gå uppåt tillsammans",
+      "1": "Du sa att du skulle hata att förlora mig",
+      "2": "Du sa åt mig att gå om jag ville"
+    },
+    "rageQuitPub": {
+      "0": "Du sa åt mig att andas efter förluster",
+      "2": "Du sa åt mig att skärpa till min pubchatt"
+    },
+    "showoffBhop": {
+      "1": "Du förbjöd hoppskott i matcher"
+    },
+    "czRelease": {
+      "1": "Du lät mig spela Condition Zero för skojs skull",
+      "2": "Du sa åt mig att avinstallera Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Du skyllde på patchen, inte på min aim",
+      "1": "Du skickade mig till aim_map på grund av en patch"
+    },
+    "magicRates": {
+      "2": "Du gick med på att testa min rate-teori"
+    },
+    "noDemo": {
+      "0": "Du fick alla att binda en demotangent"
+    },
+    "ventVsTeamspeak": {
+      "1": "Du lät klanens röstchatt köras på min dator"
+    },
+    "mircScript": {
+      "0": "Du lade in mitt mIRC-skript i klanboten",
+      "2": "Du sköt ner mitt mIRC-skript"
+    },
+    "findClanLurker": {
+      "0": "Du frågade vad som var fel i stället för att skälla",
+      "1": "Du fick mig att lämna #findclan"
+    },
+    "siteRedesign": {
+      "0": "Du betalade hostingen för min sajt",
+      "2": "Du sa att ingen läser klansajten"
+    },
+    "predictionLow": {
+      "0": "Du gjorde tipsen till ett mål att slå"
+    },
+    "forumFlamewar": {
+      "1": "Du sa åt mig att sluta bråka på forumet",
+      "2": "Du hjälpte mig att avsluta ett flamewar med stil"
+    },
+    "fragMovie": {
+      "0": "Du backade upp min fragmovie",
+      "1": "Du lade min fragmovie på is"
+    },
+    "xfireHours": {
+      "2": "Du sa åt mig att träna med klanen"
+    },
+    "myspaceTopEight": {
+      "other0": "Du fick mig att ändra min MySpace Top 8",
+      "other1": "Du försvarade min katt"
+    },
+    "mrFifteen": {
+      "1": "Du sa åt mig att hushålla med krafterna i MR15"
+    },
+    "mapPoolOut": {
+      "0": "Du hjälpte mig hitta min plats på den nya banan"
+    },
+    "wallhackHunch": {
+      "1": "Du skyllde på min peek, inte på fusk"
+    },
+    "customSkin": {
+      "1": "Du lät mig behålla AWP-skinnet med flammor"
+    },
+    "pausedRound": {
+      "0": "Du sa åt mig att dra ur telefonjacket",
+      "1": "Du skyllde inte pausen på mig"
+    },
+    "dialUp": {
+      "0": "Du betalade mitt internet"
+    },
+    "crtOrLcd": {
+      "1": "Du backade upp mitt LCD-köp"
+    },
+    "demoReview": {
+      "0": "Du höll en kväll med demogenomgång"
+    },
+    "lunchBet": {
+      "0": "Du lovade att vinna mitt lunchvad åt mig",
+      "1": "Du sa åt mig att inte slå vad om klanen"
+    },
+    "betaStories": {
+      "0": "Du bad om de gamla betahistorierna"
+    },
+    "ircBanned": {
+      "0": "Du fick mig unbannad från #league",
+      "1": "Du fick mig att sitta av min ban i kanalen"
+    },
+    "blowoutWin": {
+      "0": "Du kallade min kväll en uppvisning",
+      "1": "Du sa att en storseger räknas lika mycket som 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Du skickade tillbaka klanen till grunderna"
+    },
+    "oneRoundAway": {
+      "0": "Du sa att den jämna förlusten låg på alla",
+      "1": "Du sa åt mig att sluta dö först",
+      "2": "Du skyllde den jämna förlusten på mig"
+    },
+    "overtimeWin": {
+      "0": "Du kallade det säsongens bästa kväll",
+      "1": "Du ville vinna i ordinarie tid nästa gång"
+    },
+    "pistolKing": {
+      "0": "Du utnämnde mig till glockguden"
+    },
+    "pistolsLost": {
+      "0": "Du gick med på en träningskväll med pistoler"
+    },
+    "gotAced": {
+      "0": "Du peppade mig efter att vi åkt på en ace",
+      "1": "Du lovade att vi skulle stacka den siten"
+    },
+    "clutchMachine": {
+      "0": "Du berömde mina clutchar",
+      "1": "Du sa åt mig att sluta vara sist vid liv"
+    },
+    "theirClutches": {
+      "0": "Du satte en regel: håll ihop när vi leder"
+    },
+    "winStreak": {
+      "1": "Du varnade mig för att bli kaxig"
+    },
+    "lastPlace": {
+      "0": "Du lovade ett nytt grepp när vi låg sist"
+    },
+    "midTable": {
+      "1": "Du lät mig välja vad vi skulle träna på"
+    },
+    "relegationFear": {
+      "0": "Du gav mig en plan för att hänga kvar",
+      "1": "Du lovade att vi håller ihop om vi åker ur"
+    },
+    "playoffPush": {
+      "0": "Du kallade till extraträning inför slutspelet"
+    },
+    "cupExit": {
+      "0": "Du lovade en ny cup nästa månad"
+    },
+    "lanLoss": {
+      "1": "Du gick igenom LAN-förlusten tillsammans med oss"
+    },
+    "derbyLoss": {
+      "0": "Du lovade att vi skulle slå {{vs}} nästa gång"
+    },
+    "rivalCurse": {
+      "0": "Du lovade en plan bara för {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Du sa att jag bar oss till skrällen"
+    },
+    "hltvCrowd": {
+      "1": "Du sa åt mig att strunta i publiken"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} gråter redan på sitt forum",
+      "1": "bild eller så hände de inte",
+      "2": "redan sparad i scoreboards. inramad. bakgrundsbild"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "ja. sov på saken. träning på onsdag"
+    },
+    "steamDown": {
+      "0": "steam e nere igen",
+      "1": "de e en feature. de bygger karaktär",
+      "2": "min karaktär e färdigbyggd tack"
+    },
+    "ventPassword": {
+      "0": "vem bytte ventlösenet",
+      "1": "de står i topicen. de har alltid stått i topicen"
+    },
+    "hltvWatchers": {
+      "0": "folk kollade på oss på hltv ikväll",
+      "1": "hej mamma"
+    },
+    "mapPoolMoan": {
+      "0": "ja hatar {{map}}",
+      "1": "de säger du om varenda bana"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke vår srv, söker 1 inhoppare, inga smurfar",
+      "1": "vem som helst, vilken bana som helst, när som helst. pls"
+    },
+    "overtimeNerves": {
+      "0": "händerna skakar fortfarande efter övertiden",
+      "1": "mina har slutat. de e domnade nu. e de bättre"
+    },
+    "starRelax": {
+      "0": "{{k}} kills och morsan frågade ändå om ja gjort läxan",
+      "1": "har du?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. skärmen va avstängd hela tiden",
+      "1": "va den?",
+      "2": "de e den nu"
+    },
+    "clutchReplay": {
+      "0": "ja skakar fortfarande efter den clutchen",
+      "1": "du nynnade på vent hela rundan",
+      "2": "de e min clutchlåt. fråga inte"
+    },
+    "benchSnacks": {
+      "0": "att spectata va intensivt. åt en hel påse chips",
+      "1": "nästa gång tar du med så de räcker till hela laget"
+    },
+    "vetBack": {
+      "0": "på 1.3 hade vi inga smokes",
+      "1": "de fanns smokes i 1.3",
+      "2": "vi ANVÄNDE inga smokes. de e skillnad"
+    },
+    "jokerHomework": {
+      "0": "nån som vet vad en cosinus e",
+      "1": "en sinus som cosplayar"
+    },
+    "awperSpot": {
+      "0": "ja vill ha en ny awp-plats",
+      "1": "du har 6 awp-platser",
+      "2": "ja vill ha 7"
+    },
+    "entryCount": {
+      "0": "hur många gånger dog ja först ikväll. svara inte",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "vad e klockan",
+      "1": "dags att sova",
+      "2": "dags för en pubmatch"
+    },
+    "hotFormMood": {
+      "0": "stämningen i klanen just nu",
+      "1": "felfri. jinxa inte de"
+    },
+    "lowMoodChat": {
+      "0": "e de bara ja eller e alla typ slut",
+      "1": "inte slut. trötta. de e skillnad. träningen blir av ändå"
+    },
+    "mousepadTalk": {
+      "0": "ny musmatta. den e lika stor som skrivbordet",
+      "1": "hur stort e ditt skrivbord",
+      "2": "de e musmattan nu"
+    },
+    "nameChange": {
+      "0": "funderar på att byta namn",
+      "1": "till vad",
+      "2": "samma fast med xX på båda sidor"
+    },
+    "headsetEcho": {
+      "0": "nåns mic ekar på vent",
+      "1": "de e ja. ja sitter på toa. de e tystare här"
+    },
+    "parentsCall": {
+      "0": "brb middag",
+      "1": "de sa du i runda 3. de e runda 22"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. va de ens en match",
+      "1": "va ödmjuk",
+      "2": "ja va ödmjuk i {{them}} av rundorna"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. kan vi låtsas att de här aldrig hände",
+      "1": "nej. demogenomgång på onsdag"
+    },
+    "aceCall": {
+      "0": "gjorde ja precis en ace",
+      "1": "du gjorde precis en ace",
+      "2": "lägger upp de på sajten. i headern. för alltid"
+    },
+    "tkJoke": {
+      "0": "två teamkills ikväll. kör vi ffa nu",
+      "1": "bara på onsdagar"
+    },
+    "pistolsLost": {
+      "0": "vi förlorade båda pistolrundorna igen",
+      "1": "pistolrundor e slantsingling. vår slant e förhäxad"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. mitt hjärta klarar inte såna här",
+      "1": "du e typ 30",
+      "2": "exakt. mitt hjärta e gammalt"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "den talar! den tysta talar!"
+    },
+    "fanMoment": {
+      "0": "den här klanen e veckans bästa del",
+      "1": "usch. samma här"
+    },
+    "practiceNote": {
+      "0": "träning onsdag. 20.00. alla",
+      "1": "kan de bli 20.30",
+      "2": "de kan bli 20.00"
+    },
+    "crosshairTalk": {
+      "0": "vilken färg kör ni på crosshairen",
+      "1": "grön. som naturen menade de",
+      "2": "cyan-gänget. vi ser bättre"
+    },
+    "vetBackPain": {
+      "0": "satt i den här stolen i 3 timmar och nu låter ryggen",
+      "1": "stolen låter också"
+    },
+    "streakWin": {
+      "0": "{{streak}} i rad. vi e en riktig klan nu",
+      "1": "vi va alltid en riktig klan. vi förlorade bara"
+    },
+    "teenCurfew": {
+      "0": "farsan säger att datorn stängs av kl 23 på skolkvällar",
+      "1": "då vinner vi före 22.59"
+    },
+    "hsCount": {
+      "0": "hur många headshots fick ja",
+      "1": "färre än du tror, fler än du förtjänar"
+    },
+    "awperDrop": {
+      "0": "kan nån droppa ett vapen till mig nästa eco",
+      "1": "droppa ett vapen? ja bjöd dig på en FLASH förra rundan"
+    },
+    "supportFlashed": {
+      "0": "vem flashade mig i runda 9",
+      "1": "de va en popflash. för fienden. du tittade"
+    },
+    "coldNight": {
+      "0": "min aim e på semester",
+      "1": "den skickar ett vykort"
+    },
+    "nervesBefore": {
+      "0": "redan nervös inför {{nextVs}}",
+      "1": "de e sex dagar kvar",
+      "2": "ja e nervös i god tid"
+    },
+    "lurkJoke": {
+      "0": "var va vår lurker i runda 14",
+      "1": "lurkar fortfarande. skicka hjälp"
+    },
+    "czBotsJoke": {
+      "0": "körde cz en timme. en bot som heter Ringo knivade mig",
+      "1": "Ringo e bättre än halva open"
+    },
+    "patchNotes": {
+      "0": "patchnotes säger 'fixat några exploits'",
+      "1": "vilka",
+      "2": "de sa de inte. de e exploiten"
+    },
+    "ratesArgument": {
+      "0": "mina rates va fel hela matchen. updaterate va 20",
+      "1": "så du spelade ett bildspel. förklarar runda 8"
+    },
+    "hltvLurkers": {
+      "0": "nån i hltv-chatten sa att vår awper e 'helt ok'",
+      "1": "ramar in de"
+    },
+    "ventEcho": {
+      "0": "den som har högtalarna på i vent. ja hör mig själv två gånger",
+      "1": "de e inte ja",
+      "2": "de e alltid du"
+    },
+    "mircAway": {
+      "0": "* är borta: äter (sedan 3 dagar)",
+      "1": "away-meddelandet e äldre än klanen"
+    },
+    "findRingerChan": {
+      "0": "hoppar in för vem som helst ikväll. awp eller rifle. 60 ping",
+      "1": "kan du hoppa in för oss kl 21",
+      "2": "ja kan 21.30. 21 e middag"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train vår srv, bara high skill, inga noobs, ingen lagg, inget gnäll",
+      "1": "alltså ingen då"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} skrev i vår gästbok. de står bara 'tur'",
+      "1": "tur 16 gånger. vi tar de"
+    },
+    "siteDown": {
+      "0": "klansajten e nere",
+      "1": "bandbreddsgränsen. nån hotlinkade vår logga på ett forum. vi e kändisar"
+    },
+    "newsBlurb": {
+      "0": "fragwire skrev en rad om att vi slog {{vs}}",
+      "1": "en rad?",
+      "2": "de e en lång rad"
+    },
+    "fragMovieSong": {
+      "0": "omröstning om fragmovielåten: rock eller techno",
+      "1": "techno. med en bassdrop på varje headshot",
+      "2": "du e anställd"
+    },
+    "xfireNudge": {
+      "0": "xfire säger att du kör cs kl 4 på natten",
+      "1": "xfire e en golare"
+    },
+    "myspaceSong": {
+      "0": "min myspace spelar vår klanhymn nu",
+      "1": "har vi en hymn?"
+    },
+    "lanCableHunt": {
+      "0": "vem har min långa lan-kabel",
+      "1": "den blå?",
+      "2": "ja har den blå. den håller fönstret öppet"
+    },
+    "cafeTea": {
+      "0": "caféet har uppgraderat till 85hz-skärmar",
+      "1": "teet e fortfarande äckligt dock"
+    },
+    "mr12Nostalgia": {
+      "0": "i mr12 hade de här varit över för en timme sen",
+      "1": "i mr12 hade vi förlorat för en timme sen"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] påminnelse: säsongens banpool finns på sajten. inga custombanor"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] påminnelse: ingen pausning, inga tysta plantningar, demos sparas i 48 timmar, protester går endast till admins"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] veckoschemat är uppe. matcher söndag 21.00 om inte båda lagen kommer överens om annat",
+      "1": "och ja, 21.00 i DIN tidszon. sluta fråga"
+    },
+    "smurfTalk": {
+      "0": "open e fullt av smurfar den här säsongen",
+      "1": "eller så e vi bara dåliga. ja föredrar smurfar"
+    },
+    "wallTalk": {
+      "0": "den jäveln visste var ja va. varenda runda",
+      "1": "du stod på samma ställe varenda runda"
+    },
+    "sprayWar": {
+      "0": "nån sprayade över vår spray vid t-spawn",
+      "1": "med VAD",
+      "2": "en bild på en gråtande bebis. med vår tagg på"
+    },
+    "skinBan": {
+      "0": "[{{league}}] egna spelarmodeller och skins är inte tillåtna i ligamatcher. endast standard"
+    },
+    "dialupLag": {
+      "0": "syrran lyfte telefonen mitt i rundan. ja åkte ut",
+      "1": "de e walkover i vissa länder"
+    },
+    "demoCorrupt": {
+      "0": "min demo e 0 kb",
+      "1": "du spelade in huvudmenyn igen"
+    },
+    "lanFoodPlan": {
+      "0": "matplan för lanet: pizza, mer pizza, en banan för hälsan",
+      "1": "ja äter bananen. för laget"
+    },
+    "lanNerves": {
+      "0": "lan-salen e så högljudd",
+      "1": "de e inte högljutt, de e ditt hjärta"
+    },
+    "qualifierBrackets": {
+      "0": "brackets e uppe",
+      "1": "vi e i dödens grupp. de e alltid dödens grupp"
+    },
+    "tsVsVent": {
+      "0": "teamspeak e bättre än vent",
+      "1": "säg de igen så hamnar du på bänken",
+      "2": "vent e bättre än teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: halva kanalen har lämnat",
+      "1": "vi e nere på två. de två bra"
+    },
+    "predictionsUp": {
+      "0": "fragwire ger oss 55% mot {{nextVs}}",
+      "1": "55. vi e favoriter. de e aldrig bra"
+    },
+    "cfgBackup": {
+      "0": "installerade om windows. tappade min cfg",
+      "1": "regel ett: backa upp cfg:n. regel två: backa upp cfg:n"
+    },
+    "pugAfter": {
+      "0": "pub efter de här?",
+      "1": "pub. dust2 med 32 spelare och serverns ff på. som djur"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. va de ens en match",
+      "1": "de va en warmup med scoreboard"
+    },
+    "closeLossReplay": {
+      "0": "en runda. EN",
+      "1": "ja spelar upp sista rundan i huvudet hela tiden",
+      "2": "sista rundan va bra. de va force buyen innan"
+    },
+    "pistolsWonChat": {
+      "0": "pistolrundor e gratis pengar",
+      "1": "deagle-onetaps. vi e legender. små legender"
+    },
+    "pistolsLostChat": {
+      "0": "vi förlorade båda pistolrundorna igen",
+      "1": "usp:n hatar mig personligen"
+    },
+    "acedChat": {
+      "0": "åkte vi på en ace",
+      "1": "vi åkte på en ace",
+      "2": "lugnt lugnt lugnt"
+    },
+    "streakChat": {
+      "0": "{{streak}} raka. nån berätta för morsan",
+      "1": "din morsa e på vent. hon vet"
+    },
+    "losingRunChat": {
+      "0": "vi kanske behöver ett nytt klannamn",
+      "1": "namnet e inte problemet. b-retaken e de"
+    },
+    "lastPlaceChat": {
+      "0": "botten i {{league}}. grym utsikt över alla",
+      "1": "enda vägen e uppåt. eller ut. uppåt tack"
+    },
+    "tableCheck": {
+      "0": "tabellkoll: vi e topp tre",
+      "1": "sluta uppdatera. den uppdateras på söndagar"
+    },
+    "goingUpChat": {
+      "0": "slutar vi topp två lämnar vi {{division}}",
+      "1": "vart åker vi",
+      "2": "upp. vi åker upp"
+    },
+    "cupRunChat": {
+      "0": "cupresan fortsätter",
+      "1": "ingen säger ordet final. ingen"
+    },
+    "cupOutChat": {
+      "0": "ute ur cupen",
+      "1": "mer tid för ligan antar ja"
+    },
+    "lanSoda": {
+      "0": "lanet har gratis läsk",
+      "1": "de e inte gratis. de ingår i anmälningsavgiften",
+      "2": "då har ja betalat för den. tredje burken"
+    },
+    "lanHotel": {
+      "0": "hotellets wifi har ett streck",
+      "1": "bra. sov. vi spelar imorn"
+    },
+    "rivalForumFire": {
+      "0": "forumet hos {{vs}} brinner",
+      "1": "posta inget. låt de brinna"
+    },
+    "rivalLossChat": {
+      "0": "att förlora mot {{vs}} e de värsta",
+      "1": "/ignore på hela deras klan. allihop"
+    },
+    "headToHead": {
+      "0": "vi har aldrig slagit {{vs}}",
+      "1": "vi har inte slagit dem ÄN"
+    },
+    "grudgeLaugh": {
+      "0": "slår vad om att den vi kickade skrattar just nu",
+      "1": "skratta på bara. de låter som ett 56k-modem"
+    },
+    "theirAwper": {
+      "0": "deras awper va sjuk ikväll",
+      "1": "skriv upp var den stod. scouting e gratis"
+    },
+    "demoReminder": {
+      "0": "påminnelse: spara era demos i 48 timmar efter varje match i {{league}}"
+    },
+    "resultsPosted": {
+      "0": "veckans resultat e uppe på sajten",
+      "1": "inte vårt. vi vann ju. snälla"
+    },
+    "accuseRule": {
+      "0": "påminnelse: inga offentliga anklagelser. protester går till admins med demos",
+      "1": "tänk om ja anklagar privat offentligt",
+      "2": "varning utdelad"
+    },
+    "scrimDefine": {
+      "0": "söker scrim, dust2, vi e bra",
+      "1": "definiera bra"
+    },
+    "scrimBeg": {
+      "0": "behöver scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "behöver en inhoppare ikväll, 1 spelare, vilken nivå som helst",
+      "1": "måste ha mic. får inte andas i micen"
+    },
+    "fundLowChat": {
+      "0": "kassan e på ${{fund}}",
+      "1": "de e typ fyra pizzor. eller en server"
+    },
+    "fundHighChat": {
+      "0": "vi har pengar",
+      "1": "vi har pengar till servern. de e skillnad"
+    },
+    "realClan": {
+      "0": "en snubbe i #find-a-scrim sa att vi e 'en riktig klan'",
+      "1": "rama in de"
+    },
+    "noScrims": {
+      "0": "ingen vill scrimma oss",
+      "1": "vårt rykte e som vår b-retake. inte så bra"
+    },
+    "overtimeAgain": {
+      "0": "övertid igen",
+      "1": "vi förlorar så många övertider att vi borde sälja biljetter"
+    },
+    "heartRate": {
+      "0": "säsongens jämnaste vinst",
+      "1": "min puls va 190",
+      "2": "bra. då brydde du dig"
+    },
+    "inviteFridge": {
+      "0": "vi tog oss till {{division}}. på riktigt nu",
+      "1": "de har sponsorer. vi har ett kylskåp"
+    },
+    "openSmurfChat": {
+      "0": "open-divisionen e full av smurfar",
+      "1": "eller så e vi dåliga. båda kan va sant"
+    },
+    "clanAce": {
+      "0": "ace ikväll",
+      "1": "vems",
+      "2": "spelar ingen roll. klanace. vi acade allihop"
+    }
+  }
+}

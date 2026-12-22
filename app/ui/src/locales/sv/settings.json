@@ -33,15 +33,47 @@
     "autoNote": "Den frågar innan något installeras.",
     "autoLabel": "Sök efter uppdateringar när Loner-Strike startar"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike ovanpå ditt spel: Career, bottar, order och banor utan att lämna det.",
+    "onComputer": "Overlayens inställningar finns på datorn där Loner-Strike körs.",
+    "phoneNote": "Öppna overlayen på mobilen: slå på mobilåtkomst under ”Använd på mobilen” och skanna sedan QR-koden. Mobilåtkomst är {{state}}.",
+    "on": "på",
+    "off": "av",
+    "phoneLink": "Använd på mobilen →",
+    "looks": "Så ser den ut",
+    "looksNote": "En förhandsvisning av overlayen i ett spel, och vad som fungerar var (Windows, Mac, Linux).",
+    "looksLink": "Så ser den ut →",
+    "moved": "”Så ser den ut” visar de här ovanpå en bild av spelet; sidan ”Matchkväll” i Career har samma förhandsvisning.",
+    "key": "Overlaytangent",
+    "keyPick": "Overlaytangenten",
+    "keyNote": "Tryck på {{key}} i ett spel som du har startat eller anslutit till från Loner-Strike: overlayen öppnas med musen fri. Tryck på den igen, på Esc eller ”Tillbaka till spelet”, eller klicka i spelet, så spelar du igen. Loner-Strike binder tangenten åt dig i spelets userconfig.cfg; dina andra binds förblir som de är.",
+    "keyOff": "Av: ingen tangent är bunden till overlayen. Skriv /overlay i spelet, eller bind själv en tangent till ls_overlay.",
+    "keyMenu": "Menyn i spelet är på, så den här tangenten öppnar menyn.",
+    "keyTaken": "{{key}} gör redan ”{{cmd}}” i ditt spel, så den används inte för overlayen. Välj en annan tangent."
+  },
+  "jump": {
+    "label": "Inställningssektioner",
+    "new": "ny",
+    "withNew": "{{part}} (ny)",
+    "updateWaiting": "En uppdatering väntar",
+    "groups": {
+      "general": "Allmänt",
+      "game": "Spel",
+      "online": "Online",
+      "data": "Data & hjälp"
+    }
+  },
   "phone": {
     "title": "Använd på mobilen",
     "note": "Styr spelet från mobilen på samma wifi.",
     "access": "Mobilåtkomst",
     "accessNote": "Bara mobiler som skannar koden kan ansluta. Stäng av det när du inte behöver det.",
+    "ownNetwork": "Bara för ditt eget nätverk, som ditt wifi hemma. Mobillänken är inte krypterad, så slå inte på den på ett LAN-party, ett kafé, i skolan eller på något annat delat wifi: någon annan där kan snappa upp mobilens inloggningskod.",
     "qrAlt": "QR-kod för att öppna Loner-Strike på mobilen",
     "scan": "Skanna med mobilens kamera.",
     "orOpen": "Eller öppna den här adressen på mobilen och lägg till den på hemskärmen:",
-    "firstVisit": "Första besöket kräver koden (den finns i QR-koden). Sedan förblir mobilen inloggad.",
+    "firstVisit": "Första besöket kräver koden (den finns i QR-koden). Sedan förblir mobilen inloggad medan du använder den, och den loggas ut efter 30 dagar utan användning.",
     "windowsPrivate": "Om mobilen inte kan öppna den kan Windows tro att det här wifi-nätverket är offentligt: öppna ditt wifi under ”Inställningar > Nätverk och Internet” och välj ”Privat nätverk”.",
     "macFirewall": "Om din Mac frågade om Loner-Strike får ta emot inkommande anslutningar, välj ”Tillåt”. För att ändra det senare: ”Systeminställningar > Nätverk > Brandvägg”.",
     "loadFailed": "Kunde inte ladda mobilåtkomsten.",
@@ -57,6 +89,28 @@
     "changeFailed": "Kunde inte ändra mobilåtkomsten.",
     "turningOn": "Slår på mobilåtkomst…",
     "turningOff": "Stänger av mobilåtkomst…"
+  },
+  "access": {
+    "title": "Tillgänglighet",
+    "colorVision": "Färgseende",
+    "colorVisionNote": "Färger som går att skilja åt för dina ögon, plus former och ord överallt där bara färgen sa något: vunna och förlorade ronder, bra och dåligt, statusprickar, lagfärger och diagram. På den här datorn och på mobilen.",
+    "cvOff": "Vanliga färger",
+    "cvOffNote": "Loner-Strikes egna oliv- och guldfärger.",
+    "cvDeut": "Röd-grön (deuteranopi)",
+    "cvDeutNote": "Grönt och rött ser likadana ut. Den vanligaste formen. Blått betyder bra, orange betyder dåligt.",
+    "cvProt": "Röd-grön (protanopi)",
+    "cvProtNote": "Rött ser mörkt ut och nästan grönt. Blått betyder bra, orange betyder dåligt.",
+    "cvTrit": "Blå-gul (tritanopi)",
+    "cvTritNote": "Blått och grönt ser likadana ut, och likaså gult och rosa. Blågrönt betyder bra, rött betyder dåligt.",
+    "preview": "Så ser det ut:",
+    "wonLost": "vunnen, förlorad",
+    "running": "körs",
+    "trouble": "behöver ses över",
+    "good": "bra",
+    "bad": "dåligt",
+    "terrorists": "Terrorister",
+    "cts": "Antiterrorister",
+    "saving": "Sparar färgseende…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "Väljer…",
     "choosingFolder": "Väljer en mapp…",
     "pickInfo": "För ett spel som Loner-Strike inte hittade själv, till exempel ett på en annan enhet. Mappar du lägger till listas ovan; ”Glöm” tar bara bort en från listan och raderar inget.",
-    "added": "Tillagd. Kör den fullständiga installationen för att installera spelet i den."
+    "added": "Tillagd. Kör den fullständiga installationen för att installera spelet i den.",
+    "folders": "Half-Life-mappar som Loner-Strike letar i:",
+    "mapsTitle": "Banor",
+    "autoRadar": "Skapa radar för banor som saknar en",
+    "autoRadarNote": "En bana utan översikt (banan ovanifrån, som åskådare ser den) får en ritad från banan i bakgrunden, och spelare som ansluter till dina servrar laddar ner den med banan. En som redan finns ersätts aldrig.",
+    "autoRadarMaking": "Skapar radar för banan {{map}}…",
+    "elsewhere": {
+      "title": "Letar du efter en inställning i spelet?",
+      "playercfg": "Crosshair, mus, tangenter, ljud och video: <link>Crosshair & config</link> under ”Bibliotek”.",
+      "play": "Bottar, rondregler och effekter för spelen du startar: <bots>Bottar</bots>, <rules>Regler</rules> och <fun>Effekter</fun> under ”Spela”.",
+      "server": "En dedikerad servers inställningar: på dess egen sida under ”Hosta”.",
+      "jump": "Eller skriv inställningens namn i ”Gå till” ({{key}}): den hittar enskilda inställningar också."
+    }
   },
   "serversDir": {
     "title": "Servermapp",
@@ -194,6 +260,7 @@
     "removeFailed": "Kunde inte ta bort Loner-Strike från {{game}}. Inget annat raderades.",
     "deleting": "Raderar servrarna och appens data…",
     "done": "Allt är borttaget. Loner-Strike avslutas.",
+    "doneKept": "Allt från Loner-Strike är borttaget.",
     "removing": "Tar bort allt…",
     "quitting": "Avslutar…",
     "left": "Allt annat är borttaget, men de här gick inte att radera. Radera dem manuellt:",
@@ -210,5 +277,122 @@
     "away": "Servrar på andra maskiner påverkas inte och fortsätter köra: {{servers}}. Vill du ta ner en av dem också raderar du den under ”Servrar” först.",
     "sure": "Jag förstår att det här inte kan ångras",
     "cancel": "Avbryt"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career-händelser på den här datorns skrivbord: matchkvällar, meddelanden, erbjudanden. Klicka på en för att öppna dess sida.",
+    "saving": "Sparar…",
+    "loading": "Laddar aviseringar…",
+    "master": "Career-aviseringar",
+    "masterNote": "Brytaren för alla. Av: Career dyker aldrig upp.",
+    "what": "Vad som aviseras",
+    "whatNote": "Standardvalen följer ”Levande värld” i din Career ({{preset}}). Slå på eller av vilka du vill.",
+    "presets": {
+      "focused": "Fokuserad",
+      "standard": "Livlig",
+      "full": "Full"
+    },
+    "reset": "Tillbaka till standard",
+    "changed": "ändrad",
+    "kinds": {
+      "night": {
+        "name": "Matchkvällar",
+        "note": "Realtid: 30 minuter före en matchkväll, och när den börjar."
+      },
+      "sim": {
+        "name": "Simulerade kvällar klara",
+        "note": "När dina bottar har spelat klart en kväll som du hoppade över, med resultatet."
+      },
+      "message": {
+        "name": "Meddelanden i Omklädningsrummet",
+        "note": "En lagkamrat eller klankanalen vill ha svar."
+      },
+      "scrim": {
+        "name": "Scrimförfrågningar",
+        "note": "En klan vill spela veckans scrim."
+      },
+      "transfer": {
+        "name": "Värvningsförsök och övergångsbud",
+        "note": "En annan klan vill ha en av dina spelare."
+      },
+      "results": {
+        "name": "Ligaresultat",
+        "note": "Ligans andra matcher, spelade medan du var borta."
+      },
+      "taunt": {
+        "name": "Trashtalk från rivaler",
+        "note": "En rival som snackar skit i #find-a-scrim."
+      },
+      "cup": {
+        "name": "Cupinbjudningar",
+        "note": "En helgcup att gå med i eller strunta i."
+      },
+      "worlds": {
+        "name": "Kvalificering till {{worldLan}}",
+        "note": "Din klan har kvalat in till LAN:et {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Troféer och utmärkelser",
+        "note": "En trofé, en titel, ett graverat vapen eller en clutch-decal."
+      }
+    },
+    "idle": "Eget tempo: en påminnelse när nästa kväll väntar",
+    "idleNote": "En enda vänlig påminnelse, ”din nästa kväll är redo”, efter tre dagar utan spel. Aldrig mer än en gång per kväll.",
+    "how": "Hur de kommer",
+    "background": "Bara när Loner-Strike ligger i bakgrunden",
+    "backgroundNote": "Det du redan tittar på i appen dyker aldrig upp.",
+    "batch": "Gruppera dem",
+    "batchNote": "Flera på en gång kommer som en: ”3 nya meddelanden i #ascension”.",
+    "quiet": "Tysta timmar",
+    "quietNote": "Inget dyker upp under de här timmarna. Det som kom in kommer samlat efteråt.",
+    "from": "Från",
+    "to": "Till",
+    "inGame": "Aldrig medan du är i spelet: de väntar tills du har gått ur det.",
+    "keep": {
+      "tray": {
+        "title": "Låt Loner-Strike köra i meddelandefältet medan en Career i realtid är aktiv",
+        "note": "Av om du inte slår på det. Att stänga fönstret döljer det då i stället för att avsluta, så påminnelser i realtid kommer ändå. Det startar aldrig med datorn och körs aldrig efter att du har avslutat: ikonen i meddelandefältet visar din nästa kväll och har ”Avsluta”."
+      },
+      "menuBar": {
+        "title": "Låt Loner-Strike köra i menyraden medan en Career i realtid är aktiv",
+        "note": "Av om du inte slår på det. Att stänga fönstret döljer det då i stället för att avsluta, så påminnelser i realtid kommer ändå. Det startar aldrig med din Mac och körs aldrig efter att du har avslutat: ikonen i menyraden visar din nästa kväll och har ”Avsluta”."
+      },
+      "unavailable": "Den här datorn kan inte visa en ikon i meddelandefältet (det kräver biblioteket AppIndicator, libayatana-appindicator3), så att stänga fönstret avslutar ändå."
+    },
+    "permission": {
+      "askTitle": "macOS frågar först",
+      "ask": "macOS frågar en gång om Loner-Strike får visa aviseringar.",
+      "allow": "Tillåt aviseringar",
+      "asking": "Frågar macOS…",
+      "deniedTitle": "macOS blockerar Loner-Strikes aviseringar",
+      "denied": "Slå på dem i ”Systeminställningar › Notiser › Loner-Strike”.",
+      "openSettings": "Öppna Systeminställningar",
+      "opening": "Öppnar…"
+    },
+    "test": {
+      "title": "Testa en",
+      "send": "Skicka en testavisering",
+      "sending": "Skickar…",
+      "sent": "Skickad. Titta i hörnet av skärmen."
+    },
+    "click": {
+      "windows": "Klicka på en avisering för att öppna dess sida, på skärmen eller senare i meddelandecentret.",
+      "mac": "Klicka på en avisering, i bannern eller i Notiscenter, för att öppna dess sida.",
+      "linux": "Klicka på en avisering för att öppna dess sida, även från aviseringslistan medan Loner-Strike körs (på skrivbord vars aviseringar tar emot klick: GNOME, KDE och de flesta andra)."
+    },
+    "summary": "Aviseringar: {{on}} av {{all}} typer på.",
+    "summaryOff": "Aviseringarna är av.",
+    "open": "Aviseringsinställningar"
+  },
+  "reminders": {
+    "title": "Påminnelser",
+    "upNext": "Härnäst",
+    "next": "{{kind}} mot {{vs}} på {{map}}",
+    "nextAt": "{{when}}: {{kind}} mot {{vs}} på {{map}}",
+    "kinds": {
+      "match": "Matchkväll",
+      "scrim": "Scrim",
+      "cup": "Cupomgång"
+    }
   }
 }

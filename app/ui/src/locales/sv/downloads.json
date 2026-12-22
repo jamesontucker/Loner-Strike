@@ -1,0 +1,192 @@
+{
+  "title": "Nedladdningar",
+  "button": "Nedladdningar",
+  "buttonLabel_one": "Nedladdningar: {{count}} pågår, {{pct}} %",
+  "buttonLabel_other": "Nedladdningar: {{count}} pågår, {{pct}} %",
+  "buttonWaiting": "Nedladdningar: väntar på att försöka igen",
+  "close": "Stäng",
+  "pause": "Pausa",
+  "resume": "Återuppta",
+  "pausing": "Pausar…",
+  "resuming": "Återupptar…",
+  "pauseAll": "Pausa alla",
+  "resumeAll": "Återuppta alla",
+  "cancel": "Avbryt nedladdningen",
+  "cancelling": "Avbryter…",
+  "cancelAsk": "{{name}}: avbryta nedladdningen? Det som har hämtats hittills ({{got}} av {{size}}) raderas, och funktionen stängs av. Slå på den igen för att ladda ner från början.",
+  "pausedAt": "Pausad vid {{pct}} %",
+  "of": "{{pct}} % av {{size}}",
+  "starting": "Startar…",
+  "paused": "Pausad",
+  "retrying": "Anslutningen bröts. Försöker igen…",
+  "lowSpace": "Pausad: ont om utrymme. Det här behöver {{need}} ledigt på {{place}}, och det finns {{free}}. Frigör lite utrymme så fortsätter den av sig själv.",
+  "lowSpaceShort": "Pausad: ont om utrymme",
+  "waitingRetry": "Väntar på att försöka igen: {{list}}",
+  "note": "Nedladdningar fortsätter av sig själva medan Loner-Strike är öppet, och fortsätter där de slutade nästa gång du öppnar det.",
+  "manage": "Nedladdningar & funktioner",
+  "nothing": "Inget laddas ner.",
+  "failed": "Kunde inte ändra nedladdningarna.",
+  "what": {
+    "ai": "AI-samtal",
+    "speech": "talmodellen",
+    "orders": "ordermodellen",
+    "live": "röstmodellen för liverepliker"
+  },
+  "page": {
+    "title": "Nedladdningar & funktioner",
+    "note": "Allt som Loner-Strike laddar ner till den här datorn, på ett ställe. Ditt spel och dina servrar här delar på det.",
+    "machine": "Den här datorn: {{cores}} trådar · {{ram}} minne",
+    "machineGpu": "Den här datorn: {{cores}} trådar · {{ram}} minne · {{gpu}}",
+    "noCard": "inget grafikkort som går att använda",
+    "loadFailed": "Kunde inte läsa in nedladdningarna. Försök igen om en stund.",
+    "runFull": "Kör fullständig installation",
+    "autoOn": "Slå på funktioner när deras nedladdning är klar",
+    "autoOnNote": "När det här är av laddas de ner och väntar på att du slår på dem under ”Spela › Bottar › AI & röst”.",
+    "switchesIn": "Slå på eller av dem och ändra deras inställningar under <bots>Spela › Bottar › AI & röst</bots>.",
+    "downloaded": "Nedladdad",
+    "notDownloaded": "Inte nedladdad",
+    "downloading": "Laddar ner… {{pct}} %",
+    "unpacking": "Packar upp…",
+    "download": "Ladda ner",
+    "downloadSize": "Ladda ner {{size}}",
+    "remove": "Ta bort",
+    "removing": "Tar bort…",
+    "starting": "Startar…",
+    "switching": "Byter…",
+    "saving": "Sparar…",
+    "ai": "AI-samtal",
+    "aiNote": "AI-drivna samtal: bottar svarar som riktiga spelare och förstår vad du ber dem om.",
+    "aiRemoveAsk": "Ta bort {{name}} ({{size}}) från den här datorn? AI-samtal stängs av tills du laddar ner den igen.",
+    "speech": "Talmodell",
+    "speechNote": "För ”Prata med bottarna” och röstkommandon på dina servrar här.",
+    "speechRemoveAsk": "Ta bort talmodellen? Röstkommandon stängs av på alla servrar här, och ”Prata med bottarna” också.",
+    "orders": "Ordermodell",
+    "ordersNote": "Följer med AI-samtal eller talmodellen: bottar förstår order hur de än formuleras.",
+    "ordersRemoveAsk": "Ta bort ordermodellen ({{size}})? Bottarna följer fortfarande de order de känner till.",
+    "pack": "Bottarnas röstpaket",
+    "packNote": "Bottarnas röster. Det kommer också av sig självt första gången du hostar ett spel.",
+    "packNotYet": "Inte tillgängligt än",
+    "live": "Röstmodell för liverepliker",
+    "liveNote": "Gör de repliker som röstpaketet saknar, med botens egen röst. Körs bara medan ett spel hostas här.",
+    "liveRemoveAsk": "Ta bort röstmodellen ({{size}})? Liverepliker stängs av. Röstpaketet finns kvar.",
+    "kept": "Moddar och banor som sparas för ominstallation",
+    "keptNote": "Så att en ominstallation inte laddar ner dem igen.",
+    "light": "Lätt",
+    "full": "Full",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Rekommenderas för den här datorn",
+    "ok": "Fungerar på den här datorn",
+    "slow": "Långsam på den här datorn"
+  },
+  "fitWhy": {
+    "card": "Bäst med ett grafikkort",
+    "apple": "Körs på chippets grafik",
+    "measured": "Enligt mätning på den här datorn",
+    "memory": "Kräver 16 GB minne på en Mac",
+    "small-card": "Grafikkortet är för litet för den",
+    "no-card": "Kräver ett grafikkort som går att använda"
+  },
+  "linkGetMore": "AI-funktioner och andra nedladdningar: Nedladdningar & funktioner",
+  "linkBots": "Nedladdningar, storlekar och Ta bort: Inställningar › Nedladdningar & funktioner",
+  "specs": {
+    "needs": "Vad den kräver:",
+    "here": {
+      "rec": "Går bra på den här datorn:",
+      "ok": "Fungerar på den här datorn:",
+      "slow": "Långsam på den här datorn:",
+      "no": "Kan inte köras på den här datorn:"
+    },
+    "why": {
+      "measured": "en order tog {{ms}} ms här.",
+      "card": "den körs på grafikkortet ({{gpu}}).",
+      "cpu": "den körs på processorn ({{cores}} trådar).",
+      "few-threads": "{{cores}} trådar, så lite långsammare.",
+      "apple": "ett Apple-chip med 16 GB kör den snabbt.",
+      "not-measured": "den väljs när den lilla har körts här och visat att den är snabb nog.",
+      "fits": "{{cores}} trådar och {{ram}} minne.",
+      "full-fits": "den klarar också Full, som pratar bättre.",
+      "below-min": "{{cores}} trådar och {{ram}} minne är under vad den kräver.",
+      "near-min": "{{cores}} trådar och {{ram}}: tillräckligt, lite under det rekommenderade.",
+      "any": "inget körs, replikerna är gjorda i förväg.",
+      "no-avx2": "processorn saknar AVX2 (Intel före 2013, AMD före 2015).",
+      "live": {
+        "measured": "en replik som gjordes här kom i tid.",
+        "apple": "ett Apple-chip med 16 GB gör en replik på ungefär en halv sekund.",
+        "memory": "en Mac behöver 16 GB minne för den.",
+        "card": "{{gpu}} har plats för den.",
+        "small-card": "{{gpu}} har för lite eget minne för den; på processorn tar en replik runt 5 s.",
+        "no-card": "det finns inget grafikkort som går att använda; på processorn tar en replik runt 5 s.",
+        "measuredSlow": "en replik som gjordes här tog över 3 s, så bottarna säger paketets repliker och skriver resten."
+      }
+    },
+    "more": "Minimum, rekommenderat och långsammare datorer",
+    "min": "Minimum:",
+    "rec": "Rekommenderat:",
+    "weaker": "På en långsammare dator:",
+    "measured": "Uppmätt på:",
+    "estimated": "(uppskattat utifrån mätningarna)",
+    "feature": {
+      "orders_small": {
+        "name": "Orderförståelse (liten)",
+        "short": "Fungerar på de flesta datorer. Ett grafikkort gör den snabbare men behövs inte.",
+        "min": "En processor med AVX2 (Intel från 2013, AMD från 2015), 2 lediga trådar och 4 GB minne; 0,4 GB disk. Inget grafikkort behövs.",
+        "rec": "4 trådar och 8 GB, eller valfritt grafikkort med 1 GB ledigt: order förstås på klart under en halv sekund.",
+        "weaker": "En order som inte förstås inom 1,5 s går till spelets egen frasmatchare, så enkla order som ”hold B” eller ”rush A” fungerar ändå. Utan AVX2 läser frasmatcharen alla order."
+      },
+      "orders_big": {
+        "name": "Orderförståelse (stor)",
+        "short": "Förstår mer. Bäst med ett grafikkort med 2 GB ledigt, eller ett Apple-chip med 16 GB.",
+        "minDisk": "En processor med AVX2, 4 trådar och 8 GB minne; {{disk}} disk.",
+        "rec": "Ett grafikkort med 2 GB ledigt (runt 40 ms per order), eller ett Apple-chip med 16 GB. Bara på processorn tar det 0,6 till 1,3 s.",
+        "weaker": "Den väljs bara där den svarar på ungefär en sekund; annars används den lilla, och en order som inte förstås inom 1,5 s går till frasmatcharen."
+      },
+      "ai_light": {
+        "name": "AI-samtal (Lätt)",
+        "short": "Fungerar på de flesta datorer från de senaste tio åren: 4 trådar och 8 GB minne.",
+        "min": "4 processortrådar och 8 GB minne (den använder runt 1,2 till 1,6 GB medan den körs); 0,55 GB disk. Inget grafikkort behövs: den körs på alla 64-bitarsprocessorer och väljer det snabbaste bygget för den.",
+        "rec": "8 trådar: ett svar på runt 1 till 2,5 s. På ett grafikkort med plats för den (Vulkan: NVIDIA, AMD eller Intel; runt 1 GB utöver liverepliker och ordermodellen) runt 0,2 s. Ett Apple-chip svarar på ungefär en tiondels sekund.",
+        "weaker": "Ett svar som inte är klart i tid blir en skriven replik, så bottarna svarar alltid; på en långsammare dator blir fler av dem skrivna repliker."
+      },
+      "ai_full": {
+        "name": "AI-samtal (Full)",
+        "short": "Kräver en stark processor (12 trådar och 16 GB minne, 16 trådar rekommenderas), eller ett grafikkort med runt 2 GB över.",
+        "min": "6 kärnor / 12 trådar och 16 GB minne (den använder runt 2,7 GB medan den körs); 1,3 GB disk. Inget grafikkort behövs.",
+        "rec": "Ett grafikkort med runt 2 GB över utöver liverepliker och ordermodellen: ett svar på runt 0,25 s. På processorn, 8 kärnor / 16 trådar och 16 GB eller mer: runt 1,5 till 3 s. Ett Apple-chip svarar på runt 0,2 s.",
+        "weaker": "Under 12 trådar eller 16 GB fungerar den ändå, men svaren kommer långsammare och fler av dem blir skrivna repliker: Lätt är ett bättre val där."
+      },
+      "voices_pack": {
+        "name": "Botröster (röstpaketet)",
+        "short": "Fungerar på alla datorer: replikerna är gjorda i förväg.",
+        "minDisk": "Vilken dator som helst; {{disk}} disk.",
+        "rec": "Vilken dator som helst.",
+        "weaker": "Inget att köra: replikerna spelas som de är."
+      },
+      "voices_live": {
+        "name": "Liverepliker",
+        "short": "Kräver ett grafikkort med 4 GB (6 GB rekommenderas), eller ett Apple-chip med 16 GB.",
+        "min": "Ett grafikkort med 4 GB eget minne (NVIDIA, AMD eller Intel, via Vulkan), eller ett Apple M-chip med 16 GB; 2,3 GB disk.",
+        "rec": "Ett grafikkort med 6 GB eller mer: en replik på ungefär en halv sekund (0,7 s i en match på ett RTX 2080 Ti). Ett Apple M-chip med 16 GB eller mer: runt 0,5 s.",
+        "weaker": "På processorn tar en replik runt 5 s, för långsamt för att sägas live: bottarna säger det som röstpaketet har och skriver resten. Om en replik här tar över 3 s stängs liverepliker av av sig själva."
+      },
+      "speech_base": {
+        "name": "Prata med bottarna (Base)",
+        "short": "Fungerar på de flesta datorer: en processor från 2015 och framåt (med AVX2).",
+        "min": "En processor med AVX2 (Intel från 2013, AMD från 2015) och 4 trådar; 0,15 GB disk. Inget grafikkort behövs.",
+        "rec": "8 trådar eller fler: en kort replik uppfattas på runt 0,25 till 0,4 s. Med ett grafikkort (Vulkan: NVIDIA, AMD eller Intel) runt en tiondels sekund.",
+        "weaker": "Med färre trådar tar det längre innan det du sa dyker upp (runt 0,7 s på 2). Utan AVX2 kan den inte köras: skriv dina order i stället."
+      },
+      "speech_small": {
+        "name": "Prata med bottarna (Small)",
+        "short": "Uppfattar fler ord rätt. Kräver 16 trådar (24 rekommenderas), eller ett grafikkort.",
+        "min": "16 processortrådar med AVX2; 0,2 GB disk.",
+        "rec": "Ett grafikkort (Vulkan: NVIDIA, AMD eller Intel): en kort replik på runt 0,1 s (0,3 s i en match, inklusive slutet av repliken). På processorn, 24 trådar eller fler: runt 0,7 s.",
+        "weaker": "Under 16 trådar tar det runt 2 s innan en replik uppfattas: Base är ett bättre val där."
+      }
+    }
+  }
+}

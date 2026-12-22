@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Dokumentet kunde inte laddas.",
   "fileReadSaveCopy": "Filen är skrivskyddad: spara en kopia i ”Mina plugins” först och försök sedan igen",
   "tryGameSeeRun": "Prova {{name}} i ditt spel för att se det köras här. Äldre rader om det visas också.",
-  "tryMyGame": "Prova i mitt spel",
   "typeName": "Skriv ett namn.",
   "useLettersNumbers": "Använd bokstäver, siffror, - och _.",
   "useLettersNumbersName": "Använd bara bokstäver, siffror, - och _ i namnet (inga mellanslag).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "En meny som spelarna öppnar med /guns och väljer från.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Något varje minut, och en gång 5 sekunder efter att en spelare anslutit.",
+  "weaponTemplate": "Eget vapen",
+  "weaponTemplateBlurb": "Reagerar på egna vapen från Vapenstudion: en träff, en kill och ett föremål som plockas upp eller används.",
   "nameWord": "namn",
   "fromIncludeFilesCount_one": "Från {{count}} include-fil i ditt spel, loner.inc och ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "Från {{count}} include-filer i ditt spel, loner.inc och ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Spelets plugins",
     "include": "Include-filer"
   },
-  "barInfo": "När du sparar behålls versionen innan (”Historik”). ”Kompilera” kontrollerar det; ”Prova i mitt spel” lägger in det i ditt spel och startar om banan. {{save}} sparar, {{compile}} kompilerar.",
+  "barInfo": "När du sparar behålls versionen innan (”Historik”). ”Kompilera” kontrollerar det; ”Speltesta” lägger in det i ditt spel och startar om banan. {{save}} sparar, {{compile}} kompilerar.",
   "noHistory": "Inga tidigare versioner än: de sparas från första gången filen sparas här.",
-  "communityShareNote": "Community tar inte emot plugins. Vill du dela ett lägger du upp dess .sma på GameBanana eller AlliedModders själv ({{show}} under ”Mer”). Vill du dela ett läge här gör du det i <studio>Spellägesstudion</studio>.",
   "wholePlugin": "helt plugin",
   "fromTemplate": "från en mall",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Definierad på rad {{line}} i den här filen."
   },
   "draftFiles_one": "{{count}} pluginfil",
-  "draftFiles_other": "{{count}} pluginfiler"
+  "draftFiles_other": "{{count}} pluginfiler",
+  "publishNo": "Community tar inte emot plugins: inget som kör kod delas där. Lägg upp .sma-filen på GameBanana eller AlliedModders själv (”Visa i…” under ”Mer”), eller gör läget i Spellägesstudion för att publicera det.",
+  "sendNo": "Plugins skickas inte till servrar härifrån: ”Exportera…” gör filen som du själv lägger på en.",
+  "exportMenuNote": "En fil med pluginet, att skicka till någon eller lägga på en server"
 }

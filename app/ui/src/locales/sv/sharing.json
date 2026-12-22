@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Tackade ja till en inbjudan",
     "madeAnInviteForA": "Skapade en inbjudan för en moderator",
     "typedInTheConsole": "Skrev i konsolen: {{command}}",
+    "changedTheChatCommands": "Ändrade chattkommandona",
     "changedTheModesInThe": "Ändrade lägena i lägesomröstningen",
     "changedA5v5Match": "Ändrade en 5v5-match",
     "sent": "Skickade {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Mutade en spelare",
     "setFor": "Satte {{cvar}} till {{value}} för {{mode}}",
     "setTo": "Satte {{cvar}} till {{value}}",
-    "changedAModeSetting": "Ändrade en lägesinställning"
+    "changedAModeSetting": "Ändrade en lägesinställning",
+    "madeAChange": "Gjorde en ändring"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

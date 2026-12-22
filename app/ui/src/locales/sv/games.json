@@ -24,13 +24,13 @@
     "4": "Nya spelare: reagerar långsamt, sprayar och missar mycket",
     "1": "En typisk publik server: några vassa spelare, de flesta medel, några dåliga",
     "8": "Alla olika, från nybörjare till riktigt bra. En stammis behåller sin nivå",
-    "9": "Kompisar på ett LAN: alla nivåer, mycket snack, och de spelar tillsammans",
-    "2": "Stabila spelare som jobbar som ett lag",
+    "9": "Kompisar på ett LAN: alla nivåer, mycket snack, och de spelar tillsammans, med enklare spelböcker från epoken på banor utan egna planer från Taktik",
+    "2": "Stabila spelare som jobbar som ett lag. På banor utan egna planer från Taktik kör de enklare spelböcker från epoken",
     "3": "Erfarna: snabba, träffsäkra, korta skurar",
     "10": "Bra sikte, långsamma och metodiska. De campar mycket och pratar sällan",
-    "5": "Väldigt bra och fokuserade. De bunnyhoppar mellan striderna",
+    "5": "Väldigt bra och fokuserade. De bunnyhoppar mellan striderna och kör proffsens spelböcker från epoken på banor utan egna planer från Taktik",
     "6": "En hackserver: alla fuskar (wallhack, aimbot, spinbot, triggerbot), var och en på sitt sätt",
-    "7": "Allt på max. Nästan varje kula nära dig är en headshot"
+    "7": "Allt på max. Nästan varje kula nära dig är en headshot, och de kör proffsens spelböcker från epoken på banor utan egna planer från Taktik"
   },
   "botsNote": {
     "waiting": "Bottarna ansluter när en spelare gör det",
