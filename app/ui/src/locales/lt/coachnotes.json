@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Kur tai nutiko",
+    "yourDeaths": "Tavo komandos mirtys",
+    "theirDeaths": "Jų mirtys",
+    "noMap": "Trenerio žemėlapiui tavo žaidime reikia žemėlapio {{map}}.",
+    "loading": "Gaunamas trenerio žemėlapis…",
+    "death": "Raundas {{round}}, {{t}} s: {{by}} nužudė {{of}}",
+    "pin": "Pastaba {{n}}",
+    "label": "Trenerio žemėlapis {{map}}: tavo komandos mirtys, jų mirtys ir kur rodo trenerio pastabos",
+    "drawing": "Piešiamas žemėlapis…",
+    "noPicture": "Žemėlapio vaizdo nupiešti nepavyko; mirtys ir pastabos vis tiek rodomos."
+  },
+  "words": {
+    "writing": "Treneris rašo…",
+    "written": "Parašyta pastaba"
+  },
+  "half": {
+    "title": "Kėlinio pertrauka: treneris",
+    "score": "{{us}} : {{them}}, sužaista raundų: {{round}}",
+    "kind": {
+      "keep": "Veikia",
+      "cost": "Kenkia",
+      "try": "Kitam kėliniui",
+      "later": "Kai vėl žaisi {{side}} pusėje"
+    },
+    "none": "Pirmame kėlinyje niekas neišsiskyrė.",
+    "what": "Pagal tai, kas vyko pirmame kėlinyje: pinigus, mirtis, tradus, jų bombos vietas ir tavo planus."
+  }
+}

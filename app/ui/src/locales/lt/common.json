@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Nepavyko pasiekti programos. Bandyk dar kartą.",
     "addFailed": "Nepavyko pridėti šio failo.",
     "added": "Pridėta",
-    "stillAdding": "Vis dar pridedama. Eigą matysi skiltyje „Gauti daugiau“.",
+    "stillAdding": "Dar pridedama. Eigą matysi skiltyje „Gauti žemėlapių ir daugiau“.",
     "lostComputer": "Nutrūko ryšys su Loner-Strike. Jei tai kartojasi, paleisk programą iš naujo.",
     "lostPhone": "Nepavyksta pasiekti tavo kompiuterio. Patikrink, ar jis įjungtas ir prisijungęs prie to paties Wi-Fi kaip šis telefonas.",
     "leaveAsk": "Išeiti neišsaugojus pakeitimų?",
     "leave": "Išeiti",
-    "sending": "Siunčiama…"
+    "sending": "Siunčiama…",
+    "saveLeave": "Išsaugoti ir išeiti",
+    "saveLeaveFailed": "Ne viską pavyko išsaugoti. Tavo pakeitimai vis dar čia."
   },
   "showAllMaps": "Rodyti visus žemėlapius",
   "size": "Dydis",
@@ -208,7 +210,55 @@
       "studio": "Žaidimo režimų studija",
       "plugins": "Pluginų studija",
       "creatures": "Būtybių studija",
+      "weapons": "Ginklų studija",
+      "classes": "Klasių studija",
       "other": "kitas puslapis"
     }
+  },
+  "noGameHelp": {
+    "title": "Žaidimas nerastas",
+    "needs": "Loner-Strike veikia su tavo turima Counter-Strike 1.6 ar Condition Zero kopija, bet šiame kompiuteryje nerado nė vieno iš jų.",
+    "store": "Įsigyk per Steam: <cs>Counter-Strike 1.6</cs> arba <cz>Condition Zero</cz>. Kai įdiegsi, spausk „Ieškoti dar kartą“.",
+    "mac": "Mac kompiuteryje tai Windows versija per CrossOver (<how>kaip</how>).",
+    "lookAgain": "Ieškoti dar kartą",
+    "looking": "Ieškoma…",
+    "choose": "Pasirinkti žaidimo aplanką",
+    "choosing": "Renkamasi…",
+    "pickerFailed": "Nepavyko atidaryti aplanko pasirinkimo.",
+    "unreachable": "Nepavyko pasiekti programos.",
+    "found": "Rasta. Ieškoma dar kartą…",
+    "hint": "Įdiegta neįprastoje vietoje, pavyzdžiui, kitoje Steam bibliotekoje ar diske? Pasirink Half-Life aplanką: tą, kuriame yra cstrike arba czero.",
+    "onComputer": "Paruošk žaidimą kompiuteryje, kuriame veikia Loner-Strike.",
+    "getIt": "Gauti žaidimą",
+    "stillNone": "Counter-Strike 1.6 ar Condition Zero vis dar nerasta. Jei žaidimas kitoje Steam bibliotekoje ar kitame diske, pasirink jo Half-Life aplanką."
+  },
+  "sexPick": {
+    "label": "Vyras ar moteris",
+    "auto": "Automatiškai",
+    "man": "Vyras",
+    "woman": "Moteris",
+    "helpBots": "Automatiškai nustatoma pagal vardą ir slankiklį „Vyrai ir moterys“ puslapyje „Botai“. Pagal tai parenkamas balsas, čatas ir DI pokalbiai.",
+    "helpFriend": "Automatiškai nustatoma pagal vardą ir slankiklį „Vyrai ir moterys“, o režime Career – pagal tos Career vyrų ir moterų santykį. Pagal tai parenkamas balsas, čatas ir DI pokalbiai.",
+    "helpCareer": "Automatiškai nustatoma pagal Career vyrų ir moterų santykį. Pagal tai parenkamas balsas, čatas, DI pokalbiai ir tekstai (jis ar ji)."
+  },
+  "modeGroups": {
+    "classic": "Klasikiniai",
+    "dm": "Deathmatch",
+    "weapon": "Vienas ginklas",
+    "zombies": "Zombiai",
+    "survival": "Išgyvenimas",
+    "movement": "Judėjimas",
+    "party": "Vakarėlis",
+    "rpg": "RPG",
+    "more": "Daugiau režimų",
+    "moveTo": "Perkelti į",
+    "moveLabel": "Perkelti režimą {{mode}} į…",
+    "putBack": "Grąžinti į vietą",
+    "onlyHere": "Tik šiame kompiuteryje",
+    "movedTo": "Šiame kompiuteryje režimas {{mode}} rodomas grupėje „{{group}}“.",
+    "putBackDone": "Režimas {{mode}} grąžintas į savo grupę.",
+    "yours": "Tavo",
+    "community": "Bendruomenė",
+    "added": "Pridėta"
   }
 }

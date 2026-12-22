@@ -40,7 +40,9 @@
     "peopleOfSlots_one": "{{count}} žmogus iš {{slots}} vietų",
     "peopleOfSlots_few": "{{count}} žmonės iš {{slots}} vietų",
     "peopleOfSlots_other": "{{count}} žmonių iš {{slots}} vietų",
-    "joiningBusy": "Jungiamasi: {{server}}…"
+    "joiningBusy": "Jungiamasi: {{server}}…",
+    "restartToJoin": "Counter-Strike atidarytas, bet paleistas ne per Steam, todėl negali perjungti serverių. Uždaryti jį ir paleisti iš naujo serveryje {{server}}? Kas žaidime neišsaugota, dings, o visi tavo hostinamo žaidimo žaidėjai bus atjungti.",
+    "restartAndJoin": "Paleisti iš naujo ir prisijungti"
   },
   "filterBar": {
     "game": "Žaidimas",
@@ -97,7 +99,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Šiuo metu sąraše serverių nėra. Hostink serverį skiltyje „Serveriai“ ir jo skirtuke „Kas gali prisijungti“ įjunk „Loner-Strike serverių sąraše“.",
+    "noServersAreOnThe": "Šiuo metu sąraše serverių nėra. Sukurk serverį skiltyje „Hostinti › Naujas serveris“ ir jo skirtuke „Kas gali prisijungti“ įjunk „Loner-Strike serverių sąraše“.",
     "noFavoritesYetAddA": "Mėgstamiausių dar nėra. Pridėk serverį pagal adresą arba pasirink jį kitame skirtuke ir spausk „Pridėti prie mėgstamiausių“.",
     "serversYouJoinFromHere": "Čia rodomi serveriai, prie kurių prisijungi iš čia.",
     "noGamesFoundOnYour": "Tavo tinkle žaidimų nerasta. Patikrink, ar žaidimas veikia kitame kompiuteryje ir ar esate tame pačiame Wi-Fi, tada spausk „Atnaujinti visus“."

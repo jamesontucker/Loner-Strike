@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Kopijuojamas žemėlapis {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} šios rotacijos žemėlapis nėra šiame serveryje.",
+    "notOnServer_few": "{{count}} šios rotacijos žemėlapiai nėra šiame serveryje.",
+    "notOnServer_other": "{{count}} šios rotacijos žemėlapių nėra šiame serveryje.",
+    "yourGameHas": "Tavo žaidime yra: {{maps}}.",
+    "copyThem": "Nukopijuoti juos",
+    "notInYourGame_one": "Tavo žaidime jo irgi nėra:",
+    "notInYourGame_few": "Tavo žaidime jų irgi nėra:",
+    "notInYourGame_other": "Tavo žaidime jų irgi nėra:",
+    "gameBananaPage": "GameBanana puslapis",
+    "getMaps": "Gauti žemėlapių",
+    "getMapsNote": "suras juos šiam serveriui.",
+    "added": "Šiai rotacijai pridėta iš tavo žaidimo:",
+    "remove": "Pašalinti",
+    "removing": "Šalinama…",
+    "removed": "Pašalinta: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Žaidžiamas režimas {{mode}}, o {{count}} jo žemėlapis nėra šiame serveryje.",
+    "notOnServer_few": "Žaidžiamas režimas {{mode}}, o {{count}} jo žemėlapiai nėra šiame serveryje.",
+    "notOnServer_other": "Žaidžiamas režimas {{mode}}, o {{count}} jo žemėlapių nėra šiame serveryje.",
+    "notOnServerBefore_one": "{{count}} režimo {{mode}} žemėlapis nėra šiame serveryje.",
+    "notOnServerBefore_few": "{{count}} režimo {{mode}} žemėlapiai nėra šiame serveryje.",
+    "notOnServerBefore_other": "{{count}} režimo {{mode}} žemėlapių nėra šiame serveryje.",
+    "copiedWhenSwitching": "Jie nukopijuojami į serverį, kai jis persijungia.",
+    "copyAfter": "Kai persijungs, nukopijuok juos puslapyje „Režimai“.",
+    "rotation": "Jo rotacija – skiltyje „Rotacija ir kita“ ›"
   }
 }

@@ -120,6 +120,8 @@
   "moved": "Perkelta",
   "nameOn": "Įjungta: {{name}}",
   "nameOff": "Išjungta: {{name}}",
+  "turningOn": "Įjungiama: {{name}}…",
+  "turningOff": "Išjungiama: {{name}}…",
   "byAuthor": "autorius {{author}}",
   "nextMapNote": "Garsų pakeitimai prasideda nuo kito žemėlapio.",
   "turning": {

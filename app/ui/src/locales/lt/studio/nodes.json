@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Duoti ginklą",
-      "help": "Duoda gyvam žaidėjui ginklą ir atsargines kulkas. Nieko nedaro mirusiam žaidėjui ar tam, kuris tą ginklą jau turi (derintuvas tai pažymi). Ginklo pavadinimą galima prijungti laidu (pavyzdžiui, iš duomenų lentelės): ak47, deagle, knife…",
-      "more": "Duoda ginklą su atsarginiais šoviniais. Žaidėjas, kuris toje vietoje jau turi ginklą, gauna jį taip pat; švariam rinkiniui pirma naudok „Atimti ginklus“.",
+      "help": "Duoda gyvam žaidėjui ginklą ir atsargines kulkas: standartinį arba savą ginklą iš Ginklų studijos (lsw:pavadinimas). Nieko nedaro mirusiam žaidėjui ar tam, kuris tą standartinį ginklą jau turi (derintuvas pažymi abu atvejus). Ginklo pavadinimą galima prijungti laidu (pavyzdžiui, iš duomenų lentelės): ak47, deagle, knife, lsw:plasma_rifle…",
+      "more": "Standartinis ginklas duodamas su atsarginėmis kulkomis pagal nustatymą „Atsarginės kulkos“. Jau turimas ginklas antrą kartą neduodamas: žaidimas tik prideda apkabą prie atsarginių kulkų, jei yra vietos, kaip paėmus kopiją. Kitas tos pačios vietos ginklas duodamas papildomai, todėl žaidėjas nešiojasi abu: švariam rinkiniui pirma naudok „Atimti ginklus“. Botui neduodamas ginklas, kurio neleidžia jo botų nustatymai. Savas ginklas (lsw:pavadinimas; serveryje reikia Ginklų studijos plugino) užima savo vietą: ten buvęs ginklas išmetamas, o savas ateina su savo apkaba ir atsarginėmis kulkomis iš Ginklų studijos („Atsarginės kulkos“ nenaudojamos); jau turimas pakeičiamas nauju.",
       "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Duoti ginklą“.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botai: tikslas",
-      "help": "Duoda botams užduotį prie esybės: ją ginti ar užimti, naudoti (laikyti USE), surinkti grobį arba nueiti ir ten laikytis, su prioritetu (0–100), kelias sekundes, tam tikru spinduliu. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
+      "help": "Duoda botams užduotį prie esybės: ją ginti ar užimti, naudoti (laikyti USE), surinkti grobį arba nueiti ir ten laikytis, su prioritetu (0–100), kelias sekundes, tam tikru spinduliu. Arba medžioti žaidėją: prijunk jį prie jungties „Prie“, ir botai seks jį, kad ir kur eitų (medžiojamas botas pats savęs nemedžioja). „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Botai: tikslas“.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Tikslas",
-          "help": "Pasirink: Ginti, Užimti, Naudoti, Surinkti grobį, Nueiti ir laikytis ten, Medžioti (žaidėją ar būtybę, kad ir kur eitų).",
+          "help": "Pasirink: Ginti, Užimti, Naudoti, Surinkti grobį, Nueiti ir laikytis ten, Medžioti (žaidėją, kad ir kur eitų).",
           "choices": {
             "defend": "Ginti",
             "capture": "Užimti",
             "use": "Naudoti",
             "loot": "Surinkti grobį",
             "go_hold": "Nueiti ir laikytis ten",
-            "hunt": "Medžioti (žaidėją ar būtybę, kad ir kur eitų)"
+            "hunt": "Medžioti (žaidėją, kad ir kur eitų)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Tikslai",
-          "help": "Pasirink: Visi, Ginti, Užimti, Naudoti, Surinkti grobį, Nueiti ir laikytis.",
+          "help": "Pasirink: Visi, Ginti, Užimti, Naudoti, Surinkti grobį, Nueiti ir laikytis, Medžioti.",
           "choices": {
             "0": "Visi",
             "defend": "Ginti",
             "capture": "Užimti",
             "use": "Naudoti",
             "loot": "Surinkti grobį",
-            "go_hold": "Nueiti ir laikytis"
+            "go_hold": "Nueiti ir laikytis",
+            "hunt": "Medžioti"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Botai: pasiūlymas",
-      "help": "Praneša botams, kad čia kažką galima nusipirkti ar panaudoti už kainą (perką, tobulinimo stalą, paslaptingą dėžę, spąstus, bokštelio vietą); jie tai paima kaip žmogus, kai gali sau leisti ir aplink ramu. „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
+      "help": "Praneša botams, kad čia kažką galima nusipirkti ar panaudoti už kainą (perką, tobulinimo stalą, paslaptingą dėžę, spąstus, bokštelio vietą); jie tai paima kaip žmogus, kai gali sau leisti ir aplink ramu. Arba kažką, ką reikia paspausti E, ar radinį, per kurį tereikia pereiti (be kainos: gyvybes, kai botas sužeistas, ginklą, kai neturi pagrindinio, visa kita – pagal svorį). „Charakterio įtaka“: 0 – botai paklūsta tiksliai; 50 – kaip įprasta; 100 – sprendžia kiekvieno boto charakteris ir įgūdžiai (atsargus gali atsisakyti rizikingos užduoties, lėtas pradeda vėliau).",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Botai: pasiūlymas“.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Godus",
             "skilled": "Įgudęs",
             "novice": "Naujokas"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Rašyti boto vardu",
+      "help": "Botas parašo eilutę čate – visiems arba tik savo komandai. Tekstą sudėk mazgu „Formatuoti tekstą“ ar kintamuoju ir prijunk prie jungties „Tekstas“; prijungta „Reikšmė“ pridedama po teksto. Žmogui neveikia. „Pasakyta“ – ne, jei eilutė neišsiųsta (botų čatas išjungtas arba per daug eilučių vienu metu).",
+      "more": "Eilutė išeina kartu su kitu boto čatu, todėl pasirodo po akimirkos, o miręs botas rašo kaip mirusieji. Iki 120 simbolių; čato komandos ir spalvų kodai niekada nepraeina. Galioja hosto botų čato nustatymas: jį išjungus botai nieko nerašo.",
+      "cost": "Botas rašo ne dažniau nei kas 1,5 sekundės, o visi botai kartu – 5 eilutes iš karto, tada po vieną per sekundę. Kas viršija, neišsiunčiama. Po mazgo „Žaidėjas parašė“ patikrink, ar žaidėjas ne botas, kitaip botai atsakinės vienas kitam.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Rašyti boto vardu“ ir išvedamas jo rezultatas.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "bot": {
+          "label": "Botas",
+          "help": "Botas: žaidėjas. Reikia laido."
+        },
+        "text": {
+          "label": "Tekstas",
+          "help": "Eilutė, kurią parašyti. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
+        "value": {
+          "label": "Reikšmė",
+          "help": "Reikšmė. Nebūtina."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "said": {
+          "label": "Pasakyta",
+          "help": "Taip, jei eilutė jau siunčiama."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Tekstas",
+          "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "chat": {
+          "label": "Čatas",
+          "help": "Pasirink: Visiems, Savo komandai.",
+          "choices": {
+            "all": "Visiems",
+            "team": "Savo komandai"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Pradžios indeksas",
-          "help": "Skaičius nuo 0 iki 7."
+          "help": "Skaičius nuo 0 iki 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Sudužęs stiklas",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Šis ginklas iššovė",
+      "help": "Suveikia, kai savas ginklas (Ginklų studija) iššauna: šaulys, ginklo pavadinimas ir iš kur bei kur skrenda šūvis. Palik ginklo pavadinimą tuščią, kad tiktų bet kuris.",
+      "example": "Mazgas „Šis ginklas iššovė“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Šaulys",
+          "help": "Šaulys: žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        },
+        "pos": {
+          "label": "Vamzdis",
+          "help": "Vamzdis: pozicija arba kryptis (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Taikymo kryptis",
+          "help": "Taikymo kryptis: pozicija arba kryptis (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Šis ginklas iššovė alternatyviai",
+      "help": "Suveikia, kai panaudojamas Ginklų studijos ginklo alternatyvus šūvis (dešinysis pelės mygtukas): kur taiko jį laikantis žaidėjas ir kas ten yra.",
+      "example": "Mazgas „Šis ginklas iššovė alternatyviai“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        },
+        "pos": {
+          "label": "Taikymo pozicija",
+          "help": "Taikymo pozicija: pozicija arba kryptis (X, Y, Z)."
+        },
+        "target": {
+          "label": "Į ką taikoma",
+          "help": "Į ką taikoma: esybė (objektas žemėlapyje)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Šis ginklas pataikė",
+      "help": "Suveikia, kai Ginklų studijos ginklo kulka, sviedinys ar grandinė pataiko į žaidėją ar bet ką, kas gali gauti žalos.",
+      "example": "Mazgas „Šis ginklas pataikė“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Šaulys",
+          "help": "Šaulys: žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        },
+        "victim": {
+          "label": "Pataikyta",
+          "help": "Pataikyta: esybė (objektas žemėlapyje)."
+        },
+        "pos": {
+          "label": "Pataikymo pozicija",
+          "help": "Pataikymo pozicija: pozicija arba kryptis (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Žala",
+          "help": "Žala: skaičius."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Sviedinys nusileido",
+      "help": "Suveikia, kai Ginklų studijos ginklo sviedinys suveikia (smūgis, degiklis, nuotolinis): kur, paviršiaus normalė ir į ką pataikė.",
+      "example": "Mazgas „Sviedinys nusileido“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Savininkas",
+          "help": "Savininkas: žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        },
+        "proj": {
+          "label": "Sviedinys",
+          "help": "Sviedinys: esybė (objektas žemėlapyje)."
+        },
+        "pos": {
+          "label": "Pozicija",
+          "help": "Pozicija."
+        },
+        "normal": {
+          "label": "Normalė",
+          "help": "Normalė: pozicija arba kryptis (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Pataikyta",
+          "help": "Pataikyta: esybė (objektas žemėlapyje)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Sviedinys palietė žaidėją",
+      "help": "Suveikia, kai Ginklų studijos ginklo sviedinys paliečia žaidėją (prieš sprogdamas, prilipdamas ar praeidamas kiaurai).",
+      "example": "Mazgas „Sviedinys palietė žaidėją“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Savininkas",
+          "help": "Savininkas: žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        },
+        "proj": {
+          "label": "Sviedinys",
+          "help": "Sviedinys: esybė (objektas žemėlapyje)."
+        },
+        "victim": {
+          "label": "Paliesta",
+          "help": "Paliesta: esybė (objektas žemėlapyje)."
+        },
+        "pos": {
+          "label": "Pozicija",
+          "help": "Pozicija."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Sviedinys atšoko",
+      "help": "Suveikia kaskart, kai Ginklų studijos ginklo sviedinys atšoka (arba kulka rikošetu).",
+      "example": "Mazgas „Sviedinys atšoko“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Savininkas",
+          "help": "Savininkas: žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        },
+        "proj": {
+          "label": "Sviedinys",
+          "help": "Sviedinys: esybė (objektas žemėlapyje)."
+        },
+        "pos": {
+          "label": "Pozicija",
+          "help": "Pozicija."
+        },
+        "normal": {
+          "label": "Normalė",
+          "help": "Normalė: pozicija arba kryptis (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Šis ginklas užtaisomas",
+      "help": "Suveikia, kai savas ginklas pradeda užtaisymą arba paspaudžiamas jo užtaisymo klavišas (su užtaisymo galiomis).",
+      "example": "Mazgas „Šis ginklas užtaisomas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Šis ginklas ištrauktas",
+      "help": "Suveikia, kai žaidėjas išsitraukia savą ginklą.",
+      "example": "Mazgas „Šis ginklas ištrauktas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Šis ginklas nužudė",
+      "help": "Suveikia, kai savas ginklas nužudo: žudikas, auka ir kur ji krito.",
+      "example": "Mazgas „Šis ginklas nužudė“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žudikas",
+          "help": "Žudikas: žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas."
+        },
+        "victim": {
+          "label": "Auka",
+          "help": "Auka: žaidėjas."
+        },
+        "pos": {
+          "label": "Pozicija",
+          "help": "Pozicija."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Šis daiktas panaudotas",
+      "help": "Suveikia, kai Ginklų studijos daiktas paimamas (liečiami daiktai) arba panaudojamas iš kišenės (nešiojami daiktai).",
+      "example": "Mazgas „Šis daiktas panaudotas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "weapon": {
+          "label": "Daiktas",
+          "help": "Daiktas: tekstas."
+        },
+        "used": {
+          "label": "Panaudota iš kišenės",
+          "help": "Panaudota iš kišenės: taip arba ne."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Šis ginklas nupirktas",
+      "help": "Suveikia, kai žaidėjas ar botas nusiperka savą ginklą ar daiktą (Ginklų studija): iš ginklų meniu, per konsolę ar boto paties pirkimu. Ne jo šovinius ir ne tai, kas duota ar rasta. Palik ginklo pavadinimą tuščią, kad tiktų bet kuris.",
+      "example": "Mazgas „Šis ginklas nupirktas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Jo pavadinimas Ginklų studijoje, pvz., plasma_rifle."
+        },
+        "price": {
+          "label": "Kaina",
+          "help": "Kiek sumokėta (0 režime, kur ginklai nemokami)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ginklo pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Laikomas savas ginklas",
+      "help": "Savas ginklas (Ginklų studija) žaidėjo rankose: jo pavadinimas, pvz., plasma_rifle. Tuščias tekstas, jei rankose standartinis žaidimo ginklas arba žaidėjas miręs.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Laikomas savas ginklas“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ginklas",
+          "help": "Pavadinimas Ginklų studijoje; tuščias, jei nėra."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Ar laiko savą ginklą",
+      "help": "Ar šis savas ginklas (Ginklų studija) yra žaidėjo rankose? Palik ginklą tuščią, kad tiktų bet kuris savas ginklas.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar laiko savą ginklą“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Laiko",
+          "help": "Laiko: taip arba ne."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Ar turi savą ginklą",
+      "help": "Ar žaidėjas nešiojasi šį savą ginklą (rankose ar ne) arba turi šį daiktą kišenėje? Ne, jei žaidėjas miręs.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar turi savą ginklą“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Turi",
+          "help": "Turi: taip arba ne."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Atimti savą ginklą",
+      "help": "Atima iš žaidėjo savą ginklą (arba visus turimus to daikto vienetus); kiti ginklai lieka. „Atimta“ – ne, jei žaidėjas jo neturėjo, yra miręs arba savi ginklai neveikia.",
+      "more": "Prijunk mazgą „Laikomas savas ginklas“ prie jungties „Ginklas“, kad atimtum tai, kas rankose. Norint duoti ginklą, naudok mazgą „Duoti ginklą“.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Atimti savą ginklą“ ir išvedamas jo rezultatas.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        },
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Ginklas: tekstas. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "done": {
+          "label": "Atimta",
+          "help": "Taip, jei žaidėjas jį turėjo ir jo nebeliko."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ginklas",
+          "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Atidaryti ginklų meniu",
+      "help": "Atidaro žaidėjui savų ginklų meniu, kaip parašius /weapons: ginklus, kuriuos šis režimas siūlo jo komandai. Pirkimas vis tiek vyksta pagal režimo taisykles (pirkimo zona, pirkimo laikas, pinigai). „Atidaryta“ – ne botams arba ten, kur režimas nieko nesiūlo.",
+      "more": "Kurie ginklai jame yra, nustato režimo ginklų sąrašas (režimo skydelyje „Savi ginklai“ arba Ginklų studijos skirtuke „Režimai“).",
+      "example": "Parašius /guns ar !guns atsidaro savų ginklų meniu: tavo režimo žodis tam, nurodytas mazgo „Čato komanda“ nustatyme.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "opened": {
+          "label": "Atidaryta",
+          "help": "Taip, jei meniu atsidarė."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Klasė pasirinkta",
+      "help": "Suveikia, kai pritaikoma žaidėjo klasė (Klasių studija): po kiekvieno spawno su klase (pasirinkta meniu ar išdalyta režimo), kai pasirinkimas ar klasės keitiklis galioja iš karto, ir po mazgo „Nustatyti klasę“ (gyvam žaidėjui – iš karto, mirusiam – nuo kito spawno). Mazgas „Nustatyti klasę“ šiame sraute paleidžia jį dar kartą. Palik klasės pavadinimą tuščią, kad tiktų bet kuri.",
+      "example": "Mazgas „Klasė pasirinkta“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "class": {
+          "label": "Klasė",
+          "help": "Klasė: tekstas."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klasės pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Gebėjimas panaudotas",
+      "help": "Suveikia po to, kai žaidėjas panaudoja vieną iš savo klasės gebėjimų (vietos nuo 1 iki 16) – klavišu, boto sprendimu arba mazgu „Naudoti gebėjimą“. Palik klasės pavadinimą tuščią, kad tiktų bet kuri.",
+      "example": "Mazgas „Gebėjimas panaudotas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "class": {
+          "label": "Klasė",
+          "help": "Klasė: tekstas."
+        },
+        "slot": {
+          "label": "Vieta",
+          "help": "Vieta: skaičius."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klasės pavadinimas",
+          "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Nustatyti klasę",
+      "help": "Iš karto suteikia žaidėjui klasę (Klasių studijos pavadinimas, pvz., medic): jos gyvybes, greitį, modelį, ginklus ir gebėjimus. Tuščia klasė atima žaidėjo klasę. „Atlikta“ – ne, jei gm_classes neveikia arba tokios klasės nėra.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Nustatyti klasę“ ir išvedamas jo rezultatas.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        },
+        "class": {
+          "label": "Klasė",
+          "help": "Klasė: tekstas. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "done": {
+          "label": "Atlikta",
+          "help": "Atlikta: taip arba ne."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasė",
+          "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Gauti klasę",
+      "help": "Dabartinė žaidėjo klasė (jos pavadinimas, pvz., medic) arba tuščias tekstas, jei klasės nėra.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Gauti klasę“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klasė",
+          "help": "Klasė: tekstas."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Ar tokia klasė",
+      "help": "Ar žaidėjo klasė yra ši? Keli pavadinimai, atskirti tarpais: tinka bet kuris iš jų.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar tokia klasė“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        },
+        "class": {
+          "label": "Klasė",
+          "help": "Klasė: tekstas. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ar tokia",
+          "help": "Ar tokia: taip arba ne."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasė",
+          "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Naudoti gebėjimą",
+      "help": "Panaudoja vieną iš žaidėjo klasės gebėjimų, tarsi būtų paspaustas jo klavišas (galioja atvėsimas ir panaudojimų skaičius). „Įvykdyta“ – ne, jei gebėjimas dar vėsta, baigėsi panaudojimai arba tokio gebėjimo nėra.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Naudoti gebėjimą“ ir išvedamas jo rezultatas.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "ran": {
+          "label": "Įvykdyta",
+          "help": "Įvykdyta: taip arba ne."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Gebėjimas",
+          "help": "Pasirink: Gebėjimas 1, Gebėjimas 2, Gebėjimas 3, Gebėjimas 4, Gebėjimas 5, Gebėjimas 6, Gebėjimas 7, Gebėjimas 8, Gebėjimas 9, Gebėjimas 10, Gebėjimas 11, Gebėjimas 12 ir dar 4.",
+          "choices": {
+            "1": "Gebėjimas 1",
+            "2": "Gebėjimas 2",
+            "3": "Gebėjimas 3",
+            "4": "Gebėjimas 4",
+            "5": "Gebėjimas 5",
+            "6": "Gebėjimas 6",
+            "7": "Gebėjimas 7",
+            "8": "Gebėjimas 8",
+            "9": "Gebėjimas 9",
+            "10": "Gebėjimas 10",
+            "11": "Gebėjimas 11",
+            "12": "Gebėjimas 12",
+            "13": "Gebėjimas 13",
+            "14": "Gebėjimas 14",
+            "15": "Gebėjimas 15",
+            "16": "Gebėjimas 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Atstatyti gebėjimo atvėsimą",
+      "help": "Iš karto baigia žaidėjo klasės gebėjimo (arba visų) atvėsimą: jis vėl paruoštas.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Atstatyti gebėjimo atvėsimą“.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Gebėjimas",
+          "help": "Pasirink: Visi, Gebėjimas 1, Gebėjimas 2, Gebėjimas 3, Gebėjimas 4, Gebėjimas 5, Gebėjimas 6, Gebėjimas 7, Gebėjimas 8, Gebėjimas 9, Gebėjimas 10, Gebėjimas 11 ir dar 5.",
+          "choices": {
+            "0": "Visi",
+            "1": "Gebėjimas 1",
+            "2": "Gebėjimas 2",
+            "3": "Gebėjimas 3",
+            "4": "Gebėjimas 4",
+            "5": "Gebėjimas 5",
+            "6": "Gebėjimas 6",
+            "7": "Gebėjimas 7",
+            "8": "Gebėjimas 8",
+            "9": "Gebėjimas 9",
+            "10": "Gebėjimas 10",
+            "11": "Gebėjimas 11",
+            "12": "Gebėjimas 12",
+            "13": "Gebėjimas 13",
+            "14": "Gebėjimas 14",
+            "15": "Gebėjimas 15",
+            "16": "Gebėjimas 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Atidaryti klasių meniu",
+      "help": "Atidaro žaidėjui klasių meniu, kaip parašius /class: režimo klasės, renkamos pagal jo taisykles. „Atidaryta“ – ne botams arba ten, kur žaidėjai nesirenka (klasių nėra arba jas išdalija režimas).",
+      "more": "Kurios klasės jame yra ir ar pasirinkimas galioja iš karto, ar nuo kito spawno, nustato režimo sąrašas „Klasės“. Jo nustatymas „Kaip žaidėjai ją gauna“ turi būti „Iš meniu“.",
+      "example": "Parašius /hero ar !hero atsidaro klasių meniu: tavo režimo žodis tam, nurodytas mazgo „Čato komanda“ nustatyme.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "opened": {
+          "label": "Atidaryta",
+          "help": "Taip, jei meniu atsidarė."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Suteikti galią",
+      "help": "Kelioms sekundėms suteikia gyvam žaidėjui vieną iš Klasių studijos galių: sulėtinimą, užšaldymą, padegimą, skydą, greitį, nematomumą ir kitas. „Stiprumas“ 0 – įprastas. „Kas“ gauna nužudymą už padegimą ir nuodus, ir nuo jo atstumia atstūmimas. Galia baigiasi mirus ir po kito spawno.",
+      "more": "Ką reiškia „Stiprumas“: sulėtinimui, greičiui ir gravitacijai – kiek kartų daugiau nei įprastai (0,5 – perpus); padegimui, nuodams ir gydymui – gyvybės per sekundę; skydui – kokią smūgio iš priekio dalį jis sulaiko (nuo 0 iki 1); žalos power-upui – kiek kartų didesnė žala; nematomumui – nuo 1 (nematoma) iki 255 (matoma); dvigubam šuoliui – papildomi šuoliai; atstūmimui, laipiojimui sienomis ir reaktyvinei kuprinei – kaip stipriai. Atstūmimas įvyksta iš karto, kad ir kokia būtų reikšmė „Sekundės“. Režime su klasėmis žaidėjo klasė pritaikoma praėjus 0,2 sekundės po spawno ir panaikina galias: ten pradėk nuo mazgo „Klasė pasirinkta“, ne „Žaidėjas atsispawnino“.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Suteikti galią“ ir išvedamas jo rezultatas.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        },
+        "secs": {
+          "label": "Sekundės",
+          "help": "Sekundės: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
+        "strength": {
+          "label": "Stiprumas",
+          "help": "Stiprumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
+        "by": {
+          "label": "Kas",
+          "help": "Kas: žaidėjas. Nebūtina."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "done": {
+          "label": "Pritaikyta",
+          "help": "Pritaikyta: taip arba ne."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Galia",
+          "help": "Pasirink: Sulėtinimas, Užšaldymas, Padegimas, Nuodai, Pažymėjimas (raudonas švytėjimas), Atstūmimas, Gydymas, Greitis, Skydas, Žalos power-upas, Nematomumas, Gravitacija ir dar 3.",
+          "choices": {
+            "slow": "Sulėtinimas",
+            "freeze": "Užšaldymas",
+            "burn": "Padegimas",
+            "poison": "Nuodai",
+            "mark": "Pažymėjimas (raudonas švytėjimas)",
+            "knockback": "Atstūmimas",
+            "heal": "Gydymas",
+            "speed": "Greitis",
+            "shield": "Skydas",
+            "power": "Žalos power-upas",
+            "invisible": "Nematomumas",
+            "gravity": "Gravitacija",
+            "double_jump": "Dvigubas šuolis",
+            "wall_climb": "Laipiojimas sienomis",
+            "jetpack": "Reaktyvinė kuprinė"
+          }
+        },
+        "secs": {
+          "label": "Sekundės",
+          "help": "Skaičius nuo 0,1 iki 600. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "strength": {
+          "label": "Stiprumas",
+          "help": "Skaičius nuo 0 iki 3000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Panaikinti galias",
+      "help": "Panaikina žaidėjo vieną galią arba visas: iš mazgo „Suteikti galią“, klasės gebėjimo ar Ginklų studijos ginklo. Klasės galia, kuri galioja iki mirties, lieka.",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Panaikinti galias“.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Galia",
+          "help": "Pasirink: Visos, Sulėtinimas, Užšaldymas, Padegimas, Nuodai, Pažymėjimas (raudonas švytėjimas), Gydymas, Greitis, Skydas, Žalos power-upas, Nematomumas, Gravitacija ir dar 3.",
+          "choices": {
+            "all": "Visos",
+            "slow": "Sulėtinimas",
+            "freeze": "Užšaldymas",
+            "burn": "Padegimas",
+            "poison": "Nuodai",
+            "mark": "Pažymėjimas (raudonas švytėjimas)",
+            "heal": "Gydymas",
+            "speed": "Greitis",
+            "shield": "Skydas",
+            "power": "Žalos power-upas",
+            "invisible": "Nematomumas",
+            "gravity": "Gravitacija",
+            "double_jump": "Dvigubas šuolis",
+            "wall_climb": "Laipiojimas sienomis",
+            "jetpack": "Reaktyvinė kuprinė"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Ar turi galią",
+      "help": "Ar ši galia dabar veikia žaidėją? Iš mazgo „Suteikti galią“, klasės gebėjimo ar Ginklų studijos ginklo.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar turi galią“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Turi",
+          "help": "Turi: taip arba ne."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Galia",
+          "help": "Pasirink: Sulėtinimas, Užšaldymas, Padegimas, Nuodai, Pažymėjimas (raudonas švytėjimas), Gydymas, Greitis, Skydas, Žalos power-upas, Nematomumas, Gravitacija, Dvigubas šuolis ir dar 2.",
+          "choices": {
+            "slow": "Sulėtinimas",
+            "freeze": "Užšaldymas",
+            "burn": "Padegimas",
+            "poison": "Nuodai",
+            "mark": "Pažymėjimas (raudonas švytėjimas)",
+            "heal": "Gydymas",
+            "speed": "Greitis",
+            "shield": "Skydas",
+            "power": "Žalos power-upas",
+            "invisible": "Nematomumas",
+            "gravity": "Gravitacija",
+            "double_jump": "Dvigubas šuolis",
+            "wall_climb": "Laipiojimas sienomis",
+            "jetpack": "Reaktyvinė kuprinė"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Artimiausia užuominos vieta",
+      "help": "Šios rūšies žemėlapio užuomina, artimiausia pozicijai, ir kryptis, į kurią ji atsukta. Vietos – tai žemėlapio užuominos (Žemėlapių redaktorius arba Nav failų taisymas, „Užuominos“); žemėlapyje be jų nieko nerandama.",
+      "more": "Vieta yra grindų aukštyje: kad pastatytum ten žaidėją, pridėk 36 prie Z. Vienai komandai skirta užuomina galioja tik tai komandai; be komandos – abiem.",
+      "example": "Kai prasideda raundas, mazgas „Artimiausia užuominos vieta“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "pos": {
+          "label": "Pozicija",
+          "help": "Pozicija. Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vieta",
+          "help": "Vieta: pozicija arba kryptis (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Posūkis",
+          "help": "Kryptis, į kurią ji atsukta, laipsniais (0, jei užuomina to nenurodo)."
+        },
+        "found": {
+          "label": "Rasta",
+          "help": "Rasta: taip arba ne."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Rūšis",
+          "help": "Pasirink: Kempinimo vieta, Snaiperio vieta, Laikymo taškas, Mygtukas, Bazės vieta, Šuolis, Pritūpimas, Vengtina zona.",
+          "choices": {
+            "camp": "Kempinimo vieta",
+            "sniper": "Snaiperio vieta",
+            "hold": "Laikymo taškas",
+            "use": "Mygtukas",
+            "base": "Bazės vieta",
+            "jump": "Šuolis",
+            "duck": "Pritūpimas",
+            "avoid": "Vengtina zona"
+          }
+        },
+        "team": {
+          "label": "Komanda",
+          "help": "Pasirink: Bet kuri komanda, Teroristai, Antiteroristai.",
+          "choices": {
+            "any": "Bet kuri komanda",
+            "t": "Teroristai",
+            "ct": "Antiteroristai"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Atsitiktinė užuominos vieta",
+      "help": "Viena iš šios rūšies žemėlapio užuominų, kaskart nuskaičius – kita. Vietos – tai žemėlapio užuominos (Žemėlapių redaktorius arba Nav failų taisymas, „Užuominos“); žemėlapyje be jų nieko nerandama.",
+      "more": "Jei tą pačią vietą reikia naudoti du kartus, laikyk ją kintamajame. Vieta yra grindų aukštyje: kad pastatytum ten žaidėją, pridėk 36 prie Z.",
+      "example": "Kai prasideda raundas, mazgas „Atsitiktinė užuominos vieta“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "out": {
+        "out": {
+          "label": "Vieta",
+          "help": "Vieta: pozicija arba kryptis (X, Y, Z)."
+        },
+        "found": {
+          "label": "Rasta",
+          "help": "Rasta: taip arba ne."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Rūšis",
+          "help": "Pasirink: Kempinimo vieta, Snaiperio vieta, Laikymo taškas, Mygtukas, Bazės vieta, Šuolis, Pritūpimas, Vengtina zona.",
+          "choices": {
+            "camp": "Kempinimo vieta",
+            "sniper": "Snaiperio vieta",
+            "hold": "Laikymo taškas",
+            "use": "Mygtukas",
+            "base": "Bazės vieta",
+            "jump": "Šuolis",
+            "duck": "Pritūpimas",
+            "avoid": "Vengtina zona"
+          }
+        },
+        "team": {
+          "label": "Komanda",
+          "help": "Pasirink: Bet kuri komanda, Teroristai, Antiteroristai.",
+          "choices": {
+            "any": "Bet kuri komanda",
+            "t": "Teroristai",
+            "ct": "Antiteroristai"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Visos užuominų vietos",
+      "help": "Visos šios rūšies žemėlapio užuominos kaip pozicijų masyvas (tuščias, jei jų nėra). Vietos – tai žemėlapio užuominos (Žemėlapių redaktorius arba Nav failų taisymas, „Užuominos“); žemėlapyje be jų nieko nerandama.",
+      "out": {
+        "out": {
+          "label": "Vietos",
+          "help": "Vietos: pozicijų ar krypčių (X, Y, Z) sąrašas."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Rūšis",
+          "help": "Pasirink: Kempinimo vieta, Snaiperio vieta, Laikymo taškas, Mygtukas, Bazės vieta, Šuolis, Pritūpimas, Vengtina zona.",
+          "choices": {
+            "camp": "Kempinimo vieta",
+            "sniper": "Snaiperio vieta",
+            "hold": "Laikymo taškas",
+            "use": "Mygtukas",
+            "base": "Bazės vieta",
+            "jump": "Šuolis",
+            "duck": "Pritūpimas",
+            "avoid": "Vengtina zona"
+          }
+        },
+        "team": {
+          "label": "Komanda",
+          "help": "Pasirink: Bet kuri komanda, Teroristai, Antiteroristai.",
+          "choices": {
+            "any": "Bet kuri komanda",
+            "t": "Teroristai",
+            "ct": "Antiteroristai"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Paskirtas prižiūrėtojas",
+      "help": "Suveikia, kai sargybinis tampa prižiūrėtoju: parinkus, užėmus pareigas ar perėmus.",
+      "example": "Mazgas „Paskirtas prižiūrėtojas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Prižiūrėtojas",
+          "help": "Prižiūrėtojas: žaidėjas."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Duotas įsakymas",
+      "help": "Suveikia, kai kaliniai gauna įsakymą. „Prižiūrėtojas“ – niekas, jei įsakymą davė kalėjimas.",
+      "example": "Mazgas „Duotas įsakymas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Prižiūrėtojas",
+          "help": "Prižiūrėtojas: žaidėjas."
+        },
+        "order": {
+          "label": "Įsakymas",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide arba none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Kalinys tapo maištininku",
+      "help": "Suveikia, kai kalinį tampa galima šaudyti matant: už maištą arba iškritus iš vieno iš prižiūrėtojo žaidimų.",
+      "example": "Mazgas „Kalinys tapo maištininku“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Kalinys",
+          "help": "Kalinys: žaidėjas."
+        },
+        "why": {
+          "label": "Priežastis",
+          "help": "Priežastis: tekstas."
+        },
+        "game": {
+          "label": "Pralaimėjo žaidimą",
+          "help": "Pralaimėjo žaidimą: taip arba ne."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Įvykdytas freekillas",
+      "help": "Suveikia, kai sargybinis nužudo kalinį, kurio nebuvo galima šaudyti matant.",
+      "example": "Mazgas „Įvykdytas freekillas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "guard": {
+          "label": "Sargybinis",
+          "help": "Sargybinis: žaidėjas."
+        },
+        "victim": {
+          "label": "Kalinys",
+          "help": "Kalinys: žaidėjas."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Paskutinis noras prasidėjo",
+      "help": "Suveikia, kai prasideda paskutinio kalinio dvikova.",
+      "example": "Mazgas „Paskutinis noras prasidėjo“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "prisoner": {
+          "label": "Kalinys",
+          "help": "Kalinys: žaidėjas."
+        },
+        "guard": {
+          "label": "Sargybinis",
+          "help": "Sargybinis: žaidėjas."
+        },
+        "kind": {
+          "label": "Dvikova",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette arba race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Paskutinis noras baigėsi",
+      "help": "Suveikia, kai baigiasi paskutinio noro dvikova. „Laimėtojas“ – niekas, jei nelaimėjo nė vienas.",
+      "example": "Mazgas „Paskutinis noras baigėsi“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "winner": {
+          "label": "Laimėtojas",
+          "help": "Laimėtojas: žaidėjas."
+        },
+        "loser": {
+          "label": "Pralaimėtojas",
+          "help": "Pralaimėtojas: žaidėjas."
+        },
+        "kind": {
+          "label": "Dvikova",
+          "help": "Dvikova: tekstas."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Kameros atidarytos",
+      "help": "Suveikia, kai atsidaro kameros. „Žaidėjas“ – tas, kas jas atidarė, arba niekas.",
+      "example": "Mazgas „Kameros atidarytos“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "how": {
+          "label": "Kaip",
+          "help": "bot_press, human_press, menu, auto arba freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Gauti prižiūrėtoją",
+      "help": "Gyvas prižiūrėtojas arba niekas.",
+      "example": "Kai prasideda raundas, mazgas „Gauti prižiūrėtoją“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "out": {
+        "out": {
+          "label": "Prižiūrėtojas",
+          "help": "Prižiūrėtojas: žaidėjas."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Ar maištininkas",
+      "help": "Ar šį kalinį galima šaudyti matant? Ne sargybiniams ir mirusiems.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar maištininkas“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Maištininkas",
+          "help": "Maištininkas: taip arba ne."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Duoti įsakymą",
+      "help": "Duoda kaliniams įsakymą prižiūrėtojo vardu, prieš tai atidarydamas kameras, jei įsakymui jų reikia atidarytų. „Pozicija“ – kur eiti įsakymams „Eiti į vietą“, „Lenktynės“ ir „Raudona šviesa, žalia šviesa“ (neprijungus – kur žiūri prižiūrėtojas). „Duota“ – ne, kai nevyksta raundas, vyksta paskutinis noras arba nėra prižiūrėtojo („Atidaryti kameras“ ir „Freeday“ veikia ir be jo).",
+      "cost": "Daugiausia vienas įsakymas per sekundę.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Duoti įsakymą“ ir išvedamas jo rezultatas.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "pos": {
+          "label": "Pozicija",
+          "help": "Pozicija. Nebūtina."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "done": {
+          "label": "Duota",
+          "help": "Duota: taip arba ne."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Įsakymas",
+          "help": "Pasirink: Atidaryti kameras, Freeday, Likti vietoje, Sekti prižiūrėtoją, Eiti į vietą, Lenktynės, Boksas, Simonas sako, Raudona šviesa, žalia šviesa, Kas paskutinis sureaguoja, Slėpynės, Atšaukti įsakymą.",
+          "choices": {
+            "open": "Atidaryti kameras",
+            "freeday": "Freeday",
+            "stay": "Likti vietoje",
+            "follow": "Sekti prižiūrėtoją",
+            "goto": "Eiti į vietą",
+            "race": "Lenktynės",
+            "box": "Boksas",
+            "simon": "Simonas sako",
+            "redlight": "Raudona šviesa, žalia šviesa",
+            "react": "Kas paskutinis sureaguoja",
+            "hide": "Slėpynės",
+            "none": "Atšaukti įsakymą"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Lenktynės prasidėjo",
+      "help": "Suveikia, kai prasideda lenktynės.",
+      "example": "Mazgas „Lenktynės prasidėjo“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "laps": {
+          "label": "Ratai",
+          "help": "Ratai: skaičius."
+        },
+        "checkpoints": {
+          "label": "Checkpointai",
+          "help": "Checkpointai: skaičius."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Checkpointas įveiktas",
+      "help": "Suveikia, kai lenktynininkas įveikia savo kitą checkpointą.",
+      "example": "Mazgas „Checkpointas įveiktas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "number": {
+          "label": "Checkpointas",
+          "help": "Checkpointas: skaičius."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Ratas baigtas",
+      "help": "Suveikia, kai lenktynininkas baigia ratą (ir paskutinį).",
+      "example": "Mazgas „Ratas baigtas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "lap": {
+          "label": "Ratas",
+          "help": "Ratas: skaičius."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Pasiektas finišas",
+      "help": "Suveikia, kai lenktynininkas kerta finišo liniją.",
+      "example": "Mazgas „Pasiektas finišas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "place": {
+          "label": "Vieta",
+          "help": "Vieta: skaičius."
+        },
+        "secs": {
+          "label": "Sekundės",
+          "help": "Sekundės: skaičius."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Lenktynės baigėsi",
+      "help": "Suveikia, kai lenktynės baigiasi. „Laimėtojas“ – niekas, jei niekas nefinišavo.",
+      "example": "Mazgas „Lenktynės baigėsi“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Laimėtojas",
+          "help": "Laimėtojas: žaidėjas."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Vieta lenktynėse",
+      "help": "Lenktynininko vieta, ratas, kuriame jis yra, ir tame rate įveikti checkpointai. 0, jei nedalyvauja lenktynėse.",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Vieta lenktynėse“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vieta",
+          "help": "Vieta: skaičius."
+        },
+        "lap": {
+          "label": "Ratas",
+          "help": "Ratas: skaičius."
+        },
+        "checkpoint": {
+          "label": "Checkpointai",
+          "help": "Checkpointai: skaičius."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Pirmasis zombis parinktas",
+      "help": "Suveikia kiekvienam pirmajam zombiui, kai prasideda infekcija.",
+      "example": "Mazgas „Pirmasis zombis parinktas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Zombis",
+          "help": "Zombis: žaidėjas."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Žmogus užkrėstas",
+      "help": "Suveikia, kai zombis užkrečia žmogų. Ne pirmiesiems zombiams ir ne grįžtantiems.",
+      "example": "Mazgas „Žmogus užkrėstas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "attacker": {
+          "label": "Užkrėtė",
+          "help": "Užkrėtė: žaidėjas."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Žmogus paspaudė mygtuką",
+      "help": "Suveikia, kai žmogus paspaudžia vieną iš žemėlapio mygtukų: iškviečia transportą, atidaro duris.",
+      "example": "Mazgas „Žmogus paspaudė mygtuką“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        },
+        "button": {
+          "label": "Mygtukas",
+          "help": "Mygtukas: esybė (objektas žemėlapyje)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Pabėgimas atvertas",
+      "help": "Suveikia, kai aktyvuojama žemėlapio pabaiga ir niekas nebegrįžta. „Žaidėjas“ – tas, kas ją aktyvavo, arba niekas.",
+      "example": "Mazgas „Pabėgimas atvertas“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Žmogus pabėgo",
+      "help": "Suveikia kiekvienam pabėgusiam žmogui, kai raundas laimimas pabėgimu.",
+      "example": "Mazgas „Žmogus pabėgo“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Pabėgimo raundas baigėsi",
+      "help": "Suveikia, kai baigiasi Zombie Escape raundas: kas laimėjo ir kodėl.",
+      "example": "Mazgas „Pabėgimo raundas baigėsi“ išveda savo duomenis į serverio konsolę.",
+      "out": {
+        "then": {
+          "help": "Tęsia, kai baigta."
+        },
+        "humans": {
+          "label": "Laimėjo žmonės",
+          "help": "Laimėjo žmonės: taip arba ne."
+        },
+        "why": {
+          "label": "Priežastis",
+          "help": "Priežastis: tekstas."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Ar zombis",
+      "help": "Ar šis žaidėjas yra gyvas zombis?",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Ar zombis“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "player": {
+          "label": "Žaidėjas",
+          "help": "Žaidėjas. Reikia laido."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombis",
+          "help": "Zombis: taip arba ne."
         }
       }
     }

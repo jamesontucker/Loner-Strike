@@ -16,7 +16,19 @@
     "restartAndJoin": "Paleisti iš naujo ir prisijungti"
   },
   "stateTag": {
-    "cantReach": "Nepasiekiamas"
+    "cantReach": "Nepasiekiamas",
+    "notAnswering": "Veikia · neatsako",
+    "notAnsweringWhy": "Jo procesas veikia, bet konsolė jau kurį laiką neatsako."
+  },
+  "serverUpdates": {
+    "waiting": "Šiam serveriui laukia atnaujinimai ({{what}}).",
+    "whatsInThem": "Kas juose",
+    "hide": "Slėpti iki naujų atnaujinimų",
+    "title": "Laukiantys atnaujinimai: {{name}}",
+    "madeHere": "Paruošiami čia, tavo kompiuteryje, ir įkeliami į serverį, jei jis kitoje mašinoje. Jo nustatymai, adminai ir žemėlapiai lieka.",
+    "settingsOnHealth": "Tam skirtas nustatymas yra skirtuke „Būsena“.",
+    "openHealth": "Atidaryti skirtuką „Būsena“",
+    "close": "Uždaryti"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Atnaujinimai laukia eilės: dabar diegiami kito serverio atnaujinimai.",
@@ -103,7 +115,14 @@
     "settingUpALinuxServer": "Linux serverio paruošimas",
     "stepByStepFromRenting": "Žingsnis po žingsnio: nuo mašinos nuomos iki pirmo žaidimo",
     "settingUpALinuxServer2": "Linux serverio paruošimas",
-    "joiningBusy": "Jungiamasi…"
+    "joiningBusy": "Jungiamasi…",
+    "noGameTitle": "Hostingui reikia žaidimo",
+    "needsGame": "Serveriai kuriami iš tavo Counter-Strike 1.6 ar Condition Zero kopijos: pirmiausia įsigyk žaidimą.",
+    "needsGameLong": "Serveris kuriamas iš tavo Counter-Strike 1.6 ar Condition Zero kopijos, ir prie jo jungiesi su tuo žaidimu, todėl Loner-Strike reikia, kad žaidimas būtų šiame kompiuteryje. Čia nepavyko rasti nė vieno iš jų.",
+    "needsSetup": "Pirmiausia nustatyk Loner-Strike savo žaidime: serveriai kuriami iš jo.",
+    "notSetUpTitle": "Pirmiausia nustatyk Loner-Strike",
+    "notSetUpText": "Loner-Strike rado žaidimą {{game}}, bet ten dar nenustatyta. Serveris kuriamas iš tavo žaidimo su Loner-Strike (jo režimais, pluginais ir žemėlapiais), todėl pirma nustatyk, tada kurk serverį čia.",
+    "setItUp": "Nustatyti"
   },
   "lockedFor": {
     "adminsOnly": "Tik adminams",
@@ -165,6 +184,10 @@
     "thisNeedsTheServerRunning": "Tam reikia veikiančio serverio, o mašina {{host}} neatsako.",
     "thisNeedsTheServerRunning2": "Tam reikia veikiančio serverio. Jį paleidžia savininkas arba adminas.",
     "thisNeedsTheServerRunning3": "Tam reikia veikiančio serverio.",
+    "stoppedModes": "Pasirink režimą, kuriuo jis pasileis, čia arba aukščiau esančiame lauke „Paleisti režimu“, tada paleisk serverį. Kai jis veiks, šiame puslapyje režimai keičiami gyvai.",
+    "stoppedSettings": "Šie nustatymai skaitomi iš veikiančio serverio. Paleisk jį, kad juos matytum ir keistum.",
+    "stoppedBots": "Šie nustatymai skaitomi iš veikiančio serverio. Paleisk jį, kad juos matytum ir keistum. Jis pasileidžia su tais botais, kuriuos turėjo paskutinį kartą (naujas serveris – su 9).",
+    "startsInMode": "Režimas, kuriuo pasileidžia",
     "connectingToTheServer": "Jungiamasi prie serverio…",
     "theServerIsntAnsweringYet": "Serveris dar neatsako.",
     "openTheConsole": "Atidaryti konsolę",
@@ -175,7 +198,7 @@
     "getMaps": "Gauti žemėlapių",
     "backToMaps": "Atgal į žemėlapius",
     "rules": "Taisyklės",
-    "funEffects": "Pramogos ir efektai",
+    "funEffects": "Efektai",
     "modsCopiedTo": "Modai nukopijuoti į serverį {{name}}",
     "startingIn": "Paleidžiamas serveris {{name}}, režimas {{mode}}…",
     "itsOwnersLonerStrike": "jo savininko Loner-Strike",
@@ -242,7 +265,16 @@
     "unsavedChanges": "Neišsaugoti pakeitimai",
     "giveTheServerAName": "Suteik serveriui pavadinimą.",
     "visibilityChange": "{{visibility}}. Tai, slaptažodį ir adresą keisk skirtuke „<TabLink>Kas gali prisijungti</TabLink>“.",
-    "visibilityPasswordChange": "{{visibility}}, su prisijungimo slaptažodžiu. Tai, slaptažodį ir adresą keisk skirtuke „<TabLink>Kas gali prisijungti</TabLink>“."
+    "visibilityPasswordChange": "{{visibility}}, su prisijungimo slaptažodžiu. Tai, slaptažodį ir adresą keisk skirtuke „<TabLink>Kas gali prisijungti</TabLink>“.",
+    "otherFolders": "Kiti aplankai, kuriuos gali skaityti jo žaidimas",
+    "otherFoldersInfo": "Aplankai serverio mašinoje, po vieną eilutėje, kuriuos jo žaidimas gali skaityti be savojo: žemėlapiai ar kitas turinys, kurį laikai kitur, pvz., /mnt/maps. Žaidimas jų keisti negali. Nuorodos serverio aplanke į kitą vietą nebeužtenka: žaidimas aptvertas savo aplanku ir šiais aplankais.",
+    "foundLinked": "Į šiuos aplankus veda nuorodos iš šio serverio aplanko. Tas nuorodas galėjo sukurti ir pats žaidimas.",
+    "allowFolder": "Leisti",
+    "foundLinkedHow": "Leisk tik tuos aplankus, kuriuos sukūrei šiam serveriui, pvz., žemėlapius, kuriuos laikai kitame diske. Leisti aplankai patenka į sąrašą aukščiau; išsaugok, kad jie būtų naudojami.",
+    "notThese": "Ne šiuos",
+    "blockedLinks": "Jo žaidimas nebegali sekti šių nuorodų serverio aplanke: jos veda į namų aplanką, sistemos aplanką ar kito serverio aplanką, į kuriuos jo tvora neįleidžia. Žemėlapiai ar modeliai, į kuriuos jos veda, neatsidarys.",
+    "blockedLinksHow": "Nukopijuok ar perkelk tai, į ką jos veda, į serverio aplanką arba į savo aplanką už namų aplanko ribų (pvz., /mnt/maps) ir leisk tą aplanką aukščiau.",
+    "gotIt": "Supratau"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Išsaugota, bet serverio {{server}} dar nėra serverių sąraše: {{error}}",
@@ -401,7 +433,7 @@
     "closeWithoutMakingIt": "Uždaryti nesukūrus",
     "couldntCheckTheServer": "Nepavyko patikrinti serverio.",
     "connectingTo": "Jungiamasi prie mašinos {{host}}…",
-    "sameModesSettingsAdminsAnd": "Tie patys režimai, nustatymai, adminai ir žemėlapiai kaip tavo žaidime",
+    "sameModesSettingsAdminsAnd": "Tie patys režimai, nustatymai, adminai, pluginai ir žemėlapiai kaip tavo žaidime",
     "copyThisServersSetup": "Kopijuoti šio serverio sąranką",
     "theBasicsClassicDeathmatchKnife": "Pagrindai: klasikinis, deathmatch, peiliai, surf ir kiti integruoti režimai",
     "settingUpOnItTakes": "Ruošiama mašinoje {{host}}. Užtrunka 5–15 minučių. Laikyk Loner-Strike atidarytą, kol baigsis.",
@@ -464,7 +496,8 @@
     "myGame": "Mano žaidimas",
     "startFresh": "Pradėti nuo nulio",
     "portUsedBy": "{{port}} – „{{server}}“",
-    "portUsedByHltv": "{{port}} – HLTV serveryje „{{server}}“"
+    "portUsedByHltv": "{{port}} – HLTV serveryje „{{server}}“",
+    "makingTheServer": "Kuriamas serveris…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Uždaryti nepridėjus serverio?",
@@ -495,9 +528,9 @@
     "useAJoinPasswordFor": "Privatiems žaidimams naudok prisijungimo slaptažodį. Pakeisk jį, kai kas nors nebeturėtų patekti.",
     "onlyInstallModsMapsAnd": "Diek modus, žemėlapius ir pluginus tik iš patikimų vietų: pluginas veikia tavo kompiuteryje ar mašinoje.",
     "letTheRightPeopleIn": "Įleisk tinkamus žmones",
-    "thisNetworkOnlyYourWi": "Šis tinklas: tik tavo Wi-Fi ar LAN. Visi, turintys adresą: draugai, kuriems jį nusiųsi. Steam sąraše: bet kas, ir serverio adresas rodomas viešai (serverio tavo PC atveju – tai tavo namų adresas).",
+    "thisNetworkOnlyYourWi": "Šis tinklas: tik tavo Wi-Fi ar LAN. Visi, turintys adresą: draugai, kuriems jį nusiųsi. Steam sąraše: bet kas, ir serverio adresas rodomas viešai (jei serveris tavo kompiuteryje, tai tavo namų adresas).",
     "friendsOutsideYourNetworkNeed": "Draugams už tavo tinklo reikia kelio vidun: maršrutizatoriuje peradresuok serverio UDP prievadą arba visi žaiskite per virtualų LAN (ZeroTier, Radmin VPN, Tailscale). Žr. serverio skirtuką „Kas gali prisijungti“.",
-    "onWindowsAllowLonerStrike": "Windows sistemoje, kai paprašoma, leisk Loner-Strike ir serverį per užkardą, kitaip žmonės negalės prisijungti. Paspaudei „Cancel“? „Windows Security › Allow an app through firewall › hlds.exe“: pažymėk „Private“ ir „Public“.",
+    "onWindowsAllowLonerStrike": "Windows sistemoje, kai paprašoma, leisk Loner-Strike ir serverį per užkardą, kitaip žmonės negalės prisijungti. Paspaudei „Atšaukti“? „Windows sauga › Leisti programėlę per užkardą › Loner-Strike game server“: pažymėk „Privatusis“ ir „Viešasis“.",
     "shareTheWorkSharedControl": "Pasidalyk darbu (bendras valdymas)",
     "inviteOnlyPeopleYouTrust": "Kviesk tik žmones, kuriais pasitiki, ir pradžiai skirk juos moderatoriais: išmesti, nutildyti, trumpam užbaninti ir keisti žemėlapį – to daugumai vakarų pakanka.",
     "makeSomeoneAnAdminWhen": "Skirk ką nors adminu, kai jam reikia keisti nustatymus, režimus, žemėlapius ir paleisti iš naujo. „Kas gali prisijungti“, slaptažodžiai, mašina ir ištrynimas lieka tau.",
@@ -677,7 +710,7 @@
     "mods": "Modai",
     "skinsModels": "Skinai ir modeliai",
     "sounds": "Garsai",
-    "getMore": "Gauti daugiau",
+    "getMore": "Gauti žemėlapių ir daugiau",
     "communityContent": "Bendruomenės turinys",
     "server": "Serveris",
     "game": "Žaidimas",
@@ -742,6 +775,10 @@
       "label": "Žaidimas savo smėlio dėžėje",
       "why": "Žaidimo servisas iš senesnės Loner-Strike versijos. Jis bus atnaujintas kitą kartą paleidus serverį."
     },
+    "applimits": {
+      "label": "Ir Loner-Strike pakeitimai smėlio dėžėje",
+      "why": "Ši mašina negali vykdyti to, ką Loner-Strike daro serverio aplanke (įkėlimų, nustatymų, pakeitimų), su žaidimo apribojimais, todėl tai vykdoma be jų. Reikia systemd 245 ar naujesnės versijos (Ubuntu 20.04, Debian 11 ir vėlesnių) ir sudo be slaptažodžio naudotojui, kuriuo jungiasi Loner-Strike."
+    },
     "memory": {
       "why": "Atmintis beveik išnaudota, todėl mašina gali sulėtėti arba sustabdyti serverį. Padeda mažiau botų ar serverių šioje mašinoje arba planas su daugiau atminties."
     },
@@ -752,5 +789,117 @@
       "label": "Žurnalai kontroliuojami",
       "why": "Niekas netrumpina serverio žurnalų, todėl jie auga, kol diskas prisipildo. Loner-Strike gali juos trumpinti kartą per dieną."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Įleisti žaidėjus su nuosava žaidimo kopija<span>Kiekvienas gauna savo ID, kuris negali sutapti su niekieno kitu. Nuo kito paleidimo</span>",
+    "allowPlayersWithTheirOwn2": "Įleisti žaidėjus su nuosava žaidimo kopija",
+    "onFromTheNextStart": "Žaidėjai su savo žaidimo kopija galės prisijungti nuo kito paleidimo",
+    "offFromTheNextStart": "Žaidėjai su savo žaidimo kopija negalės prisijungti nuo kito paleidimo",
+    "ownReunionSafe": "Šis serveris įkelia Reunion, kurį nustatei savarankiškai, ir jo reunion.cfg saugus. Žaidėjai su savo žaidimo kopija gali prisijungti",
+    "ownReunionUnsafe": "Šis serveris įkelia Reunion, kurį nustatei savarankiškai, bet jo reunion.cfg nesaugus: žaidėjas galėtų perimti kito ID. Loner-Strike jo neliečia, ir serveris vis tiek pasileidžia. Kad būtų saugu, reunion.cfg nustatyk šias reikšmes ir paleisk serverį iš naujo:",
+    "ownReunionSalt": "(32 raidės ir skaitmenys, pirmas – ne 0)",
+    "ownReunionUnknown": "Šis serveris įkelia Reunion, kurį nustatei savarankiškai, bet jo reunion.cfg nepavyko patikrinti",
+    "claimWaiting": "Laukiama, kol tavo žaidimas prisijungs ir užregistruos šį serverį kaip tavo (liko {{secs}} s)",
+    "claimDone": "Tavo žaidimas užregistravo šį serverį: jungiantis iš šio kompiuterio, esi jo savininkas",
+    "claimRefused": "Serveris atmetė tavo žaidimo registraciją. Spausk „Prisijungti“ dar kartą",
+    "claimOtherId": "Šį serverį anksčiau užregistravo kita žaidimo kopija. Kad užregistruotum jį šia, jo puslapyje „Adminai“ pašalink senąjį savininką, tada vėl spausk „Prisijungti“",
+    "claimExpired": "Tavo žaidimas laiku neužregistravo serverio. Spausk „Prisijungti“ dar kartą"
+  },
+  "sections": {
+    "overview": "Apžvalga",
+    "game": "Žaidimas",
+    "players": "Žaidėjai",
+    "library": "Biblioteka",
+    "advanced": "Išplėstiniai",
+    "why": {
+      "overview": "Ar veikia, ar žmonės gali prisijungti",
+      "game": "Kas žaidžiama ir kaip",
+      "players": "Kas žaidžia, kas valdo, ką jie darė",
+      "library": "Kas yra serveryje ir ką jis siunčia žaidėjams",
+      "advanced": "Nustatoma kartą, keičiama retai"
+    },
+    "attn": {
+      "reports_one": "Laukia {{count}} skundas",
+      "reports_few": "Laukia {{count}} skundai",
+      "reports_other": "Laukia {{count}} skundų",
+      "updates_one": "Laukia {{count}} Loner-Strike atnaujinimas",
+      "updates_few": "Laukia {{count}} Loner-Strike atnaujinimai",
+      "updates_other": "Laukia {{count}} Loner-Strike atnaujinimų"
+    },
+    "needsLook": "Reikia pažiūrėti"
+  },
+  "nextSteps": {
+    "title": "Kiti žingsniai naujam serveriui",
+    "left_one": "Liko {{count}} iš {{total}}",
+    "left_few": "Liko {{count}} iš {{total}}",
+    "left_other": "Liko {{count}} iš {{total}}",
+    "doneWord": "atlikta",
+    "mode": "Pasirink jo režimą",
+    "modeNote": "„Žaidimas › Režimai“ arba režimas šalia mygtuko „Paleisti serverį“.",
+    "maps": "Nustatyk žemėlapių rotaciją",
+    "mapsNote": "„Žaidimas › Rotacija ir kita“: žemėlapiai, kuriuos jis žaidžia, iš eilės.",
+    "join": "Nuspręsk, kas gali prisijungti",
+    "joinNote": "Slaptažodis ir ar serveris rodomas serverių sąrašuose.",
+    "admin": "Pridėk adminą",
+    "adminNote": "„Žaidėjai › Adminai“: kas gali vykdyti jame komandas, pirmiausia tu."
+  },
+  "sendBack": {
+    "what": "Šio serverio atnaujinimas jo mašinoje nepavyko, o ankstesnė versija ten dar negrąžinta. Loner-Strike kas kelias minutes bando savaime. Kol versija negrąžinta, serveris lieka sustabdytas, kad niekada neveiktų pusiau atnaujintas.",
+    "putBack": "Grąžinti šį serverį į paskutinę veikiančią versiją",
+    "puttingBack": "Grąžinama…",
+    "reinstall": "Įdiegti šio serverio failus iš naujo",
+    "reinstalling": "Diegiama iš naujo…",
+    "how": "„Grąžinti“ dar kartą nusiunčia į jo mašiną failus, kuriuos jis turėjo prieš atnaujinimą. Jei tai vis nepavyksta (priežastis aukščiau), „Įdiegti iš naujo“ nusiunčia viską taip, kaip yra šioje Loner-Strike versijoje: patikrinamas Valve serveris, tada botų smegenys ir kiekvienas failas. Jo nustatymai, statistika ir banai lieka. Po bet kurio iš jų atnaujinimas pasiūlomas dar kartą.",
+    "putBackDone": "Grąžinta paskutinė veikianti versija.",
+    "reinstallGoing": "Jo failai diegiami iš naujo. Kai baigsis, paleisk serverį.",
+    "short": "Atnaujinimas jo mašinoje nepavyko, o paskutinė veikianti versija dar negrąžinta, todėl jis lieka sustabdytas. Atidaryk serverį, kad jį grąžintum."
+  },
+  "status": {
+    "headUp": "Veikia žemėlapyje {{map}} · {{who}} iš {{max}}",
+    "headConnecting": "Veikia · jungiamasi…",
+    "headQuiet": "Veikia, bet neatsako",
+    "headStopped": "Sustabdytas",
+    "headCrashed": "Sustojo po lūžio",
+    "noteUp": "Draugai jau gali prisijungti.",
+    "noteConnecting": "Jis paleidžiamas. Tai užtrunka kelias sekundes.",
+    "noteQuiet": "Jo procesas veikia, bet konsolė neatsako, todėl čia neįmanoma pasakyti, ką jis žaidžia. Paleisk jį iš naujo; jei tai kartojasi, žiūrėk",
+    "noteCrashed": "Jis sustojo savaime. Kas nutiko ir ką bandyti, rasi skirtuke",
+    "noteStopped": "Paleisk jį, tada nusiųsk draugams adresą.",
+    "toHealth": "Būsena ›",
+    "friendsJoin": "Draugai jungiasi adresu",
+    "reachMachine": "Internete – jo mašinos adresu.",
+    "reachDirect": "Iš interneto (įjungta „Tiesiogiai“). Tavo Wi-Fi tinkle: {{lan}}.",
+    "reachPlayit": "Iš interneto per playit.gg, kol Loner-Strike atidaryta. Tavo Wi-Fi tinkle: {{lan}}.",
+    "reachLan": "Nustatyta „Šis tinklas“: prisijungti gali tik žmonės tavo Wi-Fi ar LAN tinkle.",
+    "reachLanOnly": "Kol kas veikia tik tavo Wi-Fi ar LAN tinkle.",
+    "lanUnknown": "Nepavyko nustatyti šio kompiuterio adreso tavo tinkle (jis neprijungtas prie tinklo arba prijungtas tik per VPN ar virtualų adapterį). Rask jo IPv4 adresą tinklo nustatymuose; draugai jungiasi tuo adresu su :{{port}} gale.",
+    "lanUnknownShort": "adresas nežinomas (žr. tinklo nustatymus)",
+    "letThemIn": "Įleisti draugus iš kitur ›",
+    "copyInvite": "Kopijuoti kvietimą",
+    "copyAddress": "Kopijuoti adresą",
+    "copiedInvite": "Kvietimas nukopijuotas. Įklijuok jį draugams.",
+    "copiedAddress": "Adresas nukopijuotas",
+    "copyFailed": "Nepavyko nukopijuoti",
+    "whoFinds": "Kas jį randa",
+    "withPassword": " · slaptažodis {{pw}}",
+    "noPassword": " · be slaptažodžio",
+    "listedNote": "Bet kas gali jį rasti žaidimo skirtuke „Internet“.",
+    "unlistedNote": "Nepažįstami jo neras; draugams reikia adreso.",
+    "lanNote": "Jį mato tik žmonės tavo tinkle.",
+    "lsListed": "Jis yra ir Loner-Strike serverių sąraše.",
+    "change": "Keisti ›"
+  },
+  "startsWith": {
+    "note": "Serveris {{name}} sustabdytas: jis pasileis su tuo, ką čia nustatai."
+  },
+  "scope": {
+    "own": "Tik serverio {{name}}. Tavo žaidimo nustatymai: {{where}}."
+  },
+  "firewall": {
+    "ask": "Leisti kitiems kompiuteriams prisijungti prie serverio {{name}}? Windows užkarda blokuoja naują serverį, kol jis neleidžiamas. Loner-Strike gali pridėti jam vieną taisyklę, pavadintą „{{rule}}“: Windows paprašys patvirtinti (administratoriaus užklausa iš Windows PowerShell). Be jos Windows gali paklausti pati, serverio programą vadindama „Loner-Strike game server“.",
+    "allow": "Leisti ir paleisti",
+    "waiting": "Laukiama Windows…",
+    "without": "Paleisti be jos",
+    "failed": "Windows nepridėjo užkardos taisyklės. Serveris vis tiek pasileidžia."
   }
 }

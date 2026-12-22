@@ -11,7 +11,7 @@
     "ban": "Užbaninti",
     "isBanned": "Užbaninta: {{player}}",
     "banning": "Baninama: {{player}}…",
-    "aTimedBanAlsoEnds": "Laikinas banas taip pat baigiasi, jei serveris paleidžiamas iš naujo.",
+    "timedBanKept": "Banas išlieka po paleidimų iš naujo ir atnaujinimų: kol programa Loner-Strike atidaryta, ji baną vėl uždeda.",
     "banWeek": "Užbaninti savaitei: {{player}}? Jei žaidžia, bus išmesta iš serverio. {{note}}",
     "banGood": "Užbaninti visam laikui: {{player}}? Jei žaidžia, bus išmesta iš serverio. {{note}}"
   },

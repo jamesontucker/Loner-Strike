@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck valdymas",
+    "summary": "Nustatyk galinius mygtukus Loner-Strike meniu, balsui ir pirkimui.",
+    "where": "Režime „Game Mode“ atidaryk Counter-Strike savo bibliotekoje, pasirink valdiklio piktogramą, tada „Edit Layout“. Jei tavo išdėstyme dar nėra klaviatūros klavišų, pradėk nuo Steam ruošinio „Keyboard (WASD) and Mouse“. Tada nustatyk šiuos mygtukus, o kitus palik:",
+    "button": "Mygtukas",
+    "key": "Klavišas",
+    "does": "Ką daro",
+    "rows": {
+      "l4": {
+        "button": "L4 (galinis, viršuje kairėje)",
+        "key": "F3",
+        "does": "Loner-Strike meniu: režimai, žemėlapiai, botai, mačas"
+      },
+      "r4": {
+        "button": "R4 (galinis, viršuje dešinėje)",
+        "key": "F4",
+        "does": "Greitasis meniu"
+      },
+      "l5": {
+        "button": "L5 (galinis, apačioje kairėje)",
+        "key": "K",
+        "does": "Laikyk ir kalbėk balsu"
+      },
+      "r5": {
+        "button": "R5 (galinis, apačioje dešinėje)",
+        "key": "B",
+        "does": "Pirkimo meniu"
+      },
+      "dpad": {
+        "button": "D-pad aukštyn, dešinėn, žemyn, kairėn",
+        "key": "1 2 3 4",
+        "does": "Ginklai ir pirmieji meniu pasirinkimai"
+      },
+      "lpad": {
+        "button": "Kairysis jutiklinis kilimėlis kaip „Radial Menu“",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Kiti meniu pasirinkimai (8 atgal, 9 daugiau, 0 uždaryti) ir čatas"
+      },
+      "view": {
+        "button": "Mygtukas „View“ (kairėje nuo ekrano)",
+        "key": "Tab",
+        "does": "Rezultatai"
+      }
+    },
+    "chat": "Čatas ir /komandos: spausk Y čatui, tada Steam + X klaviatūrai. Įrašyk ir joje spausk Enter.",
+    "rest": "Pirkimo meniu taip pat veikia paspaudus jutiklinį kilimėlį. Daugiau – dokumentacijoje."
+  },
+  "keyboard": {
+    "title": "Atidaryti Steam klaviatūrą paliečiant teksto laukelį",
+    "note": "Jutikliniame ekrane. Steam + X ją atidaro bet kada.",
+    "noteGameMode": "Režime „Game Mode“ – ir kai spusteli laukelį jutikliniu kilimėliu. Steam + X ją atidaro bet kada."
+  }
+}

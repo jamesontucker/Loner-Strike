@@ -408,7 +408,64 @@
     },
     "on": "Įjungta",
     "playersTo": "iki",
-    "detailsKind": "Išsamiau · {{kind}}"
+    "detailsKind": "Išsamiau · {{kind}}",
+    "weapons": {
+      "title": "Savi ginklai",
+      "help": "Ką šis režimas siūlo iš Ginklų studijos: pirkti (per /weapons: žaidimo pirkimo meniu naujų ginklų parodyti negali), duoti kiekvieno spawno metu arba nieko; tuščia kaina ar pusė palieka paties ginklo nustatymą.",
+      "how": "Kaip režimas siūlo ginklą {{name}}",
+      "buy": "Pirkti",
+      "spawn": "Kiekvieno spawno metu",
+      "off": "Išjungta",
+      "ownPrice": "sava kaina",
+      "price": "Ginklo {{name}} kaina",
+      "side": "Kas gali turėti ginklą {{name}}",
+      "ownSide": "Sava pusė",
+      "both": "Abi",
+      "t": "Teroristai",
+      "ct": "Antiteroristai",
+      "add": "Pridėti ginklą…",
+      "makeFirst": "Pirma sukurk ginklus Ginklų studijoje.",
+      "noneOn": "Šiame režime savų ginklų nėra. Pridėk sukurtų Ginklų studijoje."
+    },
+    "classes": {
+      "title": "Klasės",
+      "none": "Pridėk Klasių studijoje sukurtų klasių, kurias šis režimas siūlys. Jei čia nėra nė vienos, režimas klasių neturi.",
+      "pick": "Kaip žaidėjai ją gauna",
+      "when": "Kada",
+      "change": "Naujas pasirinkimas galioja",
+      "pickWord": {
+        "menu": "Iš meniu",
+        "team": "Pagal komandą",
+        "random": "Atsitiktinai",
+        "forced": "Sprendžia režimas"
+      },
+      "pickNote": {
+        "menu": "Kiekvienas žaidėjas renkasi meniu (/class jį vėl atidaro).",
+        "team": "Kiekvienas žaidėjas gauna pirmą savo komandai išvardytą klasę.",
+        "random": "Kiekvienas žaidėjas atsitiktinai gauna vieną iš šių.",
+        "forced": "Niekas nesirenka: klases išdalija režimo mazgai „Nustatyti klasę“."
+      },
+      "whenWord": {
+        "spawn": "Kiekvieno spawno metu",
+        "round": "Kartą per raundą"
+      },
+      "changeWord": {
+        "next": "Nuo kito spawno",
+        "now": "Iš karto"
+      },
+      "whoMay": "Kas gali rinktis klasę {{name}}",
+      "whoGets": "Kas gauna klasę {{name}}",
+      "missing": "(šiame žaidime nėra)",
+      "add": "Pridėti klasę…",
+      "makeFirst": "Pirma sukurk klases Klasių studijoje."
+    },
+    "detailsWeapon": "Išsamiau · Ginklas",
+    "thisWeapon": "Šio ginklo logika",
+    "weaponLogicTitle": "Ginklo logika",
+    "weaponLogicNote": "Ginklo {{weapon}} logika (Ginklų studija). Tai ne režimas: sukompiliuota ji įkeliama kiekviename režime ir reaguoja tik į ginklo {{weapon}} įvykius, todėl prasideda tik nuo ginklo įvykių („Šis ginklas iššovė“, „Šis ginklas pataikė“, „Sviedinys nusileido“...). Ji keliauja kartu su ginklu, kai juo dalijiesi ar siunti jį į serverį.",
+    "category": "Kategorija",
+    "categoryNone": "Nėra (rodoma tarp „Daugiau režimų“)",
+    "categoryNote": "Kur režimas rodomas režimų sąrašuose ir Režimų meniu. Išsaugoma su režimu, todėl keliauja kartu, kai juo dalijamasi."
   },
   "modelPointPicker": {
     "bone": "Kaulas",
@@ -716,7 +773,10 @@
       "starterLibrary": "Pradinė biblioteka",
       "myLibrary": "Mano biblioteka",
       "values": "Reikšmės",
-      "actions": "Veiksmai"
+      "actions": "Veiksmai",
+      "jailbreak": "Jailbreak",
+      "racing": "Lenktynės",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Struktūros „{{name}}“ laukai.",
     "favorites": "Mėgstamiausi"
@@ -953,7 +1013,14 @@
     "runTheRealCompiler": "Paleisti tikrą kompiliatorių šiam režimui, neįdiegiant jo ir nepaleidžiant žaidimo ({{mod}}B arba F7)",
     "graphHasChanges": "Šiame grafe yra neišsaugotų pakeitimų. Vis tiek pradėti naują?",
     "thisGraphHasChangesThatArent": "Šiame grafe yra neišsaugotų pakeitimų. Vis tiek atidaryti pavyzdį?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Ginklo logika: „Kompiliuoti“ ją įdiegia; išbandyk ginklą žaidime",
+    "myWeaponLogic": "Ginklo logika",
+    "backToWeapon": "Atgal į Ginklų studiją",
+    "logicFor": "Logika: {{name}}",
+    "publishWeaponLogic": "Ginklo logika skelbiama kartu su ginklu: paskelbk jį Ginklų studijoje mygtuku „Paskelbti…“.",
+    "publishFixFirst": "Pirma ištaisyk problemas: „Paskelbti“ patikrina režimą ir tik tada juo pasidalija.",
+    "sendNo": "Žaidimo režimų studija dar nesiunčia režimų į serverius. „Įdiegti“ įdeda jį į tavo žaidimą."
   },
   "tabBar": {
     "graphs": "Grafai",
@@ -1212,7 +1279,11 @@
     "countAll_one": "{{count}} režimas",
     "countAll_few": "{{count}} režimai",
     "countAll_other": "{{count}} režimų",
-    "countShown": "{{shown}} iš {{count}}"
+    "countShown": "{{shown}} iš {{count}}",
+    "weaponLogic": "Ginklų logika",
+    "weaponLogicNote": "Jos priklauso Ginklų studijoje sukurtiems ginklams. Tai ne žaidimo režimai: kiekviena veikia, kai naudojamas jos ginklas.",
+    "forWeapon": "Ginklas: {{name}}",
+    "openWeapon": "Atidaryti Ginklų studijoje"
   },
   "count": {
     "warnings_one": "{{count}} įspėjimas",
@@ -1366,7 +1437,7 @@
     },
     "quest": {
       "name": "Užduočių davėjas",
-      "blurb": "NPC paprašo surasti jo raštelį; atnešk jį ir jis sumokės. Žaidėjų žymos, pokalbis ir interaktyvus objektas."
+      "blurb": "NPC paprašo surasti pamestą raštelį; atnešk jį ir gausi atlygį. Žaidėjų žymos, pokalbis ir interaktyvus objektas."
     },
     "exampleName": "{{name}} (pavyzdys)",
     "tourName": "{{name}} (gidas)"
@@ -1485,5 +1556,31 @@
       "color": "Spalva {{number}}",
       "event": "Įvykis {{number}}"
     }
+  },
+  "translations": {
+    "title": "Vertimai",
+    "noTexts": "Žinučių, meniu ar HUD teksto dar nėra.",
+    "none_one": "{{count}} tekstas, kurį skaito žaidėjai. Pridėk kalbų, kad kiekvienas žaidėjas jį skaitytų savo žaidimo kalba.",
+    "none_few": "{{count}} tekstai, kuriuos skaito žaidėjai. Pridėk kalbų, kad kiekvienas žaidėjas juos skaitytų savo žaidimo kalba.",
+    "none_other": "{{count}} tekstų, kuriuos skaito žaidėjai. Pridėk kalbų, kad kiekvienas žaidėjas juos skaitytų savo žaidimo kalba.",
+    "help": "Žaidėjai skaito režimą savo žaidimo kalba. Kas neišversta, rodoma angliškai.",
+    "count": "{{done}} iš {{count}}",
+    "open": "Versti…",
+    "intro": "Parašyk režimo žinutes, HUD tekstą ir meniu kitomis kalbomis. Kiekvienas žaidėjas juos skaito savo žaidimo kalba; kas palikta tuščia, rodoma angliškai. Tekstas, sudarytas iš reikšmių („Formatuoti tekstą“, kintamieji), lieka toks, koks yra.",
+    "language": "Kalba",
+    "add": "Pridėti kalbą…",
+    "remove": "Pašalinti: {{lang}}",
+    "pickFirst": "Pridėk kalbą, kad pradėtum.",
+    "english": "Anglų",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} vertimas skirtas tekstui, kurio režime nebėra.",
+    "unused_few": "{{count}} vertimai skirti tekstui, kurio režime nebėra.",
+    "unused_other": "{{count}} vertimų skirta tekstui, kurio režime nebėra.",
+    "dropUnused": "Pašalinti juos",
+    "tooLong": "Per ilgas, kad žaidimas parodytų: baitų {{bytes}} iš {{max}} (kai kurių kalbų raidės užima 2 ar 3). Sutrumpink.",
+    "note": "Įdiegiant režimą jie įrašomi į jo žaidimo žodyną. „Eksportuoti bet kuriam serveriui“ juos paima kartu.",
+    "done": "Atlikta",
+    "exportSaveFirst": "Pirma išsaugok režimą.",
+    "exportButton": "Eksportuoti…"
   }
 }

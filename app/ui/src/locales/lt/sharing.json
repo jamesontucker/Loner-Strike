@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Priėmė kvietimą",
     "madeAnInviteForA": "Sukūrė kvietimą moderatoriui",
     "typedInTheConsole": "Įrašė konsolėje: {{command}}",
+    "changedTheChatCommands": "Pakeitė čato komandas",
     "changedTheModesInThe": "Pakeitė režimų balsavimo režimus",
     "changedA5v5Match": "Pakeitė 5v5 mačą",
     "sent": "Išsiuntė {{cmd}}",
@@ -50,7 +51,8 @@
     "mutedAPlayer": "Nutildė žaidėją",
     "setFor": "Nustatė {{cvar}} = {{value}} režimui {{mode}}",
     "setTo": "Nustatė {{cvar}} = {{value}}",
-    "changedAModeSetting": "Pakeitė režimo nustatymą"
+    "changedAModeSetting": "Pakeitė režimo nustatymą",
+    "madeAChange": "Atliko pakeitimą"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

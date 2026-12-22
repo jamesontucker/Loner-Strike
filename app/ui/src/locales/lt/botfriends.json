@@ -1,0 +1,143 @@
+{
+  "title": "Botai draugai",
+  "row": {
+    "label": "Botai draugai",
+    "change": "Keisti",
+    "hide": "Slėpti",
+    "info": "Botai, kurie tau patinka arba kuriuos sukūrei (tikri žmonės – skiltyje „Žaisti su draugais“). Pažymėk, kas ateina į šį žaidimą.",
+    "none": "Botų draugų dar nėra. Pridėk po žaidimo arba sukurk puslapyje „Botų asmenybės“.",
+    "count": "Ateina: {{count}} (daugiausia {{max}})",
+    "countNote": "Botai draugai įskaičiuojami į botų skaičių: botų – {{bots}}, iš jų draugų – {{friends}}, kitų – {{rest}}.",
+    "countOver": "Šiame žaidime botų tik {{bots}}: ateina pirmieji draugai, iki {{bots}} (pirmiausia – pažymėti „Visada kviesti“).",
+    "max": "Vienu metu gali ateiti 8 draugai. Atžymėk vieną, kad pakviestum kitą.",
+    "invite": "Pakviesti: {{name}}",
+    "always": "Visada kviesti",
+    "alwaysInfo": "Ateina pirmiausia, kai botų vietų trūksta.",
+    "team": "Komanda: {{name}}",
+    "teams": {
+      "with": "Su tavimi",
+      "against": "Prieš tave",
+      "random": "Atsitiktinai"
+    },
+    "manage": "Tvarkyti draugus",
+    "saving": "Saugoma…"
+  },
+  "kinds": {
+    "bot": "Iš žaidimo",
+    "made": "Sukurta",
+    "real": "Pagal tikrą žaidėją"
+  },
+  "last": {
+    "title": "Kas buvo tavo paskutiniame žaidime",
+    "note": "{{map}}, {{when}}. Pridėk botą, kad liktų tavo draugu.",
+    "kd": "Nužudymai: {{kills}}, mirtys: {{deaths}}",
+    "add": "Pridėti draugą",
+    "adding": "Pridedama…",
+    "isFriend": "Jau tarp draugų",
+    "full": "Tavo sąrašas pilnas (32). Pašalink draugą, kad pridėtum kitą.",
+    "added": "Pridėta prie draugų: {{name}}.",
+    "likes": {
+      "high": "Tave mėgsta",
+      "mid": "Neutralu",
+      "low": "Nelabai mėgsta"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} išbraukė tave iš draugų: per daug teamkillų.",
+    "insult": "{{name}} išbraukė tave iš draugų: per daug įžeidimų.",
+    "dismiss": "Gerai"
+  },
+  "people": {
+    "tab": "Botai draugai",
+    "loading": "Skaitomi tavo botai draugai…",
+    "title": "Tavo botai draugai",
+    "note": "Draugų: {{count}} iš {{max}}. Draugai žaidžia savo lygiu: ne geriau už bet kurį kitą su tokiais pat skaičiais.",
+    "empty": "Botų draugų dar nėra. Pridėk botų po žaidimo skiltyje „Žaisti“, žaidime parašyk /friend <vardas> arba sukurk čia.",
+    "remove": "Pašalinti",
+    "removing": "Šalinama…",
+    "removeAsk": "Pašalinti iš botų draugų: {{name}}? Dingsta ir jūsų bendra istorija. Botas vis tiek gali pasirodyti kaip nuolatinis.",
+    "removed": "Pašalinta iš draugų: {{name}}.",
+    "export": "Eksportuoti",
+    "import": "Importuoti draugą",
+    "importing": "Importuojama…",
+    "imported": "Pridėta prie draugų: {{name}}.",
+    "history": "Žaidimų kartu: {{games}}, paskutinis {{when}}",
+    "historyNone": "Kartu dar nežaista",
+    "make": "Sukurti draugą",
+    "full": "Tavo sąrašas pilnas (32 draugai).",
+    "mic": "Mikrofonas:",
+    "mics": {
+      "loves": "mėgsta kalbėti",
+      "sometimes": "kartais",
+      "rarely": "retai",
+      "never": "niekada (rašo)"
+    },
+    "micAuto": "Automatiškai ({{habit}})",
+    "micAutoPlain": "Automatiškai",
+    "micInfo": "Kiek šis draugas tavo žaidimuose kalba per balso čatą, o ne rašo. Bendrą lygį nustato „Kalba ar rašo“ puslapyje „Botai“; mikrofoną mėgstantis draugas kalba gerokai daugiau, drovus dažniausiai rašo. „Automatiškai“ – pagal tai, koks tai žmogus: kiek plepus, kiek metų, kiek mėgsta pasirodyti."
+  },
+  "make": {
+    "title": "Sukurti draugą",
+    "note": "Žaidėjo kortelė kaip režime Career: {{budget}} tšk. paskirstyti taiklumui, refleksams, nervams, komandiniam žaidimui ir granatoms. Agresyvumas nemokamas.",
+    "name": "Vardas",
+    "kind": "Tipas",
+    "kindMade": "Sugalvota",
+    "kindReal": "Pagal tikrą žaidėją",
+    "realRule": "Pagal tikrą žaidėją: čate rodomas tik charakteris ir niekada nieko neteigiama apie tikrą žmogų. Kai juo dalijiesi, atsakai už jį tu.",
+    "arch": "Žmogaus tipas",
+    "archNone": "Pagal vardą (atsitiktinai)",
+    "traits": "Savybės",
+    "traitAny": "Bet kokios",
+    "pos": "Pozicija",
+    "gun": "Ginklas",
+    "left": "Liko taškų: {{count}}",
+    "over": "Viršyta taškų: {{count}}",
+    "add": "Pridėti draugą",
+    "adding": "Saugoma…",
+    "cancel": "Atšaukti",
+    "added": "Pridėta prie draugų: {{name}}."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Taiklumas",
+    "reflexes": "Refleksai",
+    "nerve": "Nervai",
+    "teamwork": "Komandiškumas",
+    "utility": "Granatos",
+    "aggression": "Agresyvumas"
+  },
+  "career": {
+    "recruitTitle": "Botai draugai atrankoje",
+    "recruitNote": "Tavo draugai irgi gali dalyvauti atrankoje. Tu juos pažįsti, todėl jų skaičiai matomi.",
+    "recruit": "Kviesti į atranką",
+    "recruiting": "Saugoma…",
+    "recruited": "Atrankoje: {{name}}.",
+    "there": "Šioje Career",
+    "mark": "Iš draugų",
+    "none": "Botų draugų dar nėra. Sukurk puslapyje „Botų asmenybės“.",
+    "ringerTitle": "Samdinys",
+    "ringerNote": "Botas draugas pakeičia tik kitą vakarą, paskui grįžta namo.",
+    "ringerShort": "Trūksta pagrindinių žaidėjų: spragą užpildys samdinys.",
+    "friend": "Iš draugų",
+    "sitout": "Nežaidžia",
+    "pickFriend": "Pasirink draugą",
+    "pickSitout": "Pasirink, kas nežaidžia",
+    "bring": "Pasikviesti samdinį",
+    "bringing": "Saugoma…",
+    "brought": "Kitą vakarą kaip samdinys žaidžia {{name}}.",
+    "playing": "Tavo samdinys kitam vakarui: {{name}}.",
+    "satOut": "Nežaidžia: {{name}}.",
+    "sendHome": "Išsiųsti namo",
+    "sending": "Saugoma…",
+    "notNow": "Samdinį galima pasikviesti kitam scrimui ar mačui, kol jis neprasidėjo."
+  },
+  "errors": {
+    "unreachable": "Nepavyko pasiekti programos."
+  }
+}

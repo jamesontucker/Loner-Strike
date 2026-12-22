@@ -142,5 +142,9 @@
   "textureCountMatchingMaps_few": "{{count}} tekstūros, atitinkančios „{{query}}“, žemėlapiuose",
   "textureCountMatchingMaps_other": "{{count}} tekstūrų, atitinkančių „{{query}}“, žemėlapiuose",
   "mapsScopeSuffix": " · tekstūros, kurias žemėlapiai turi savyje",
-  "andMore": "ir dar {{count}}"
+  "andMore": "ir dar {{count}}",
+  "no3d": "Šis kompiuteris čia negali rodyti 3D.",
+  "view3dStopped": "3D vaizdas šiame kompiuteryje vis sustoja. Tavo darbas saugus.",
+  "tryAgain": "Bandyti dar kartą",
+  "resetView": "Atstatyti vaizdą"
 }

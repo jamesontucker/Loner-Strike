@@ -124,7 +124,6 @@
   "documentCouldntLoaded": "Šio dokumento nepavyko įkelti.",
   "fileReadSaveCopy": "Šis failas tik skaitymui: pirmiausia išsaugok kopiją aplanke „Mano pluginai“, tada bandyk",
   "tryGameSeeRun": "Išbandyk {{name}} savo žaidime, kad pamatytum, kaip jis veikia čia. Rodomos ir senesnės eilutės apie jį.",
-  "tryMyGame": "Išbandyti mano žaidime",
   "typeName": "Įrašyk pavadinimą.",
   "useLettersNumbers": "Naudok raides, skaičius, - ir _.",
   "useLettersNumbersName": "Pavadinime naudok tik raides, skaičius, - ir _ (be tarpų).",
@@ -162,6 +161,8 @@
   "menuPlayersOpenGuns": "Meniu, kurį žaidėjai atidaro su /guns ir iš jo renkasi.",
   "timer": "Laikmatis",
   "somethingEveryMinuteOnce": "Kažkas kas minutę ir vieną kartą praėjus 5 sekundėms po žaidėjo prisijungimo.",
+  "weaponTemplate": "Savas ginklas",
+  "weaponTemplateBlurb": "Reaguoja į savus ginklus iš Ginklų studijos: pataikymą, nužudymą ir paimtą ar panaudotą daiktą.",
   "nameWord": "pavadinimas",
   "fromIncludeFilesCount_one": "Iš {{count}} include failo tavo žaidime, loner.inc ir ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_few": "Iš {{count}} include failų tavo žaidime, loner.inc ir ls_components.inc. {{nothing}}",
@@ -180,9 +181,8 @@
     "game": "Žaidimo pluginai",
     "include": "Include failai"
   },
-  "barInfo": "Išsaugant pasiliekama ankstesnė versija (istorija). „Kompiliuoti“ patikrina; „Išbandyti mano žaidime“ įdeda į tavo žaidimą ir paleidžia žemėlapį iš naujo. {{save}} išsaugo, {{compile}} kompiliuoja.",
+  "barInfo": "Išsaugant pasiliekama ankstesnė versija (istorija). „Kompiliuoti“ patikrina; „Išbandyti“ įdeda į tavo žaidimą ir paleidžia žemėlapį iš naujo. {{save}} išsaugo, {{compile}} kompiliuoja.",
   "noHistory": "Ankstesnių versijų dar nėra: jos saugomos nuo pirmo karto, kai failas čia išsaugomas.",
-  "communityShareNote": "„Bendruomenė“ pluginų nepriima. Norint pasidalinti, paskelbk jo .sma GameBanana arba AlliedModders ({{show}} meniu „Daugiau“). Norint pasidalinti režimu čia, sukurk jį <studio>Žaidimo režimų studijoje</studio>.",
   "wholePlugin": "visas pluginas",
   "fromTemplate": "iš ruošinio",
   "guideWhat": {
@@ -260,5 +260,8 @@
   },
   "draftFiles_one": "{{count}} plugino failas",
   "draftFiles_few": "{{count}} plugino failai",
-  "draftFiles_other": "{{count}} plugino failų"
+  "draftFiles_other": "{{count}} plugino failų",
+  "publishNo": "Bendruomenė nepriima pluginų: ten nesidalijama niekuo, kas vykdo kodą. Paskelbk .sma GameBanana ar AlliedModders svetainėje savarankiškai (failą rasi per meniu „Daugiau“) arba sukurk režimą Žaidimo režimų studijoje, kad galėtum jį paskelbti.",
+  "sendNo": "Pluginai iš čia į serverius nesiunčiami: „Eksportuoti…“ sukuria failą, kurį į serverį įkelsi savarankiškai.",
+  "exportMenuNote": "Failas su pluginu, kurį gali kam nors nusiųsti arba įkelti į serverį"
 }
