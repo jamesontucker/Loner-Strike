@@ -781,6 +781,15 @@ whole files 10x with logging + the play set with traces running.
 - After it: sync wt-120lf to r65b, then r25a 5b141ebd4 (track A: plugins + i18n/tsc, selftests, r25g cargo/MCP/sugdead in parallel, person24 with INFERNO second run, held + co-op coach), then r25vg.
 - Not open any more (coordinator): the ZE escape A/B, which the owner cancelled ("we made the zombies better so 50% is fine").
 
+### r65b 03:15
+- INFERNO rerun a (r65 tree, ls31, NIGHT-lock 02:16-03:08): PASS. QPBOOK style 5 era picks=2 bookPicks=2 ("3D pistol mid fake to B", "Pistol 2 banana 3 A"); scrim 37 book picks, match 47; TEAMCHECK PASS; HLREG same. The r24 0-pick red did not reproduce. Second run = person24's inferno night on r65b (r25a).
+- careerfix b31181234 (test-only: the before-live suggestion uses the starting side's pistol plan, the stand-in parses team chat so the caller's answers are seen). Its 2 nights run 03:08 under the NIGHT-lock; I merge it after they pass. r65b stays on 33818c408.
+- Builds:
+  - inst24: UIEND 0, CARGO 0, INST24END 0; pkg24 exe sha256 5d909ba170a1...
+  - rel25n NSIS: 02:17-02:46, S:\ls-agents\wintest\Loner-Strike_2.0.0_x64-setup-r65b-5b141ebd4.exe, 112,631,547 B, sha256 5ddf4c0c22cd18eb5fe24bb495d60cbb645a718e25b09585cdc24c21c8120e42. Sent to winfix (resumed) for its r65b recheck.
+- b25w: winbench-r62 24/0, WebKit 12/0. b25 (bots config) running.
+- wt-120lf synced to install-r65b (blob check 0 differ). r25a 5b141ebd4 started 03:08.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
