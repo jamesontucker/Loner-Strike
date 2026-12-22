@@ -561,6 +561,10 @@ studio-help "Promote to Variable" WebKit flake (1 fail, rerun 5/5) -> root cause
 ## WRONG .deb (linuxfix2): 6d1c39ee... was an old test build (its branch + the failed Esc experiment, 1.1.0-named), not the final pin; build6's correct output was
 deleted. Rebuild ~50 min with a provenance check (exact name, dpkg Version 2.0.0, build stamp). VPS agent installed the wrong build but held everything
 else -> asked whether anything touched the live Hetzner servers; it uninstalls before the right one. Coordinator told; Windows switch ~1 h later.
+## VPS agent status: no change to the live servers; verified backup /home/cs/backup-pre-2.0-20261221 (18,277 files, sha lists); both servers 1.1.0, listed,
+empty; bench app key authorized for cs. PRODUCT GAP: 2.0 has no flow to take over an existing VPS server from a new computer ("Add one you already run"
+Windows/CrossOver-only -> New server; Restore makes new); the owner's Mac app no longer lists them (removed for the Dec 8 Career test, UNDO gone). Its
+workaround: give the Linux app the records + files, let the 2.0 update move them. HELD until the coordinator decides (workaround now vs build adopt flow).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
