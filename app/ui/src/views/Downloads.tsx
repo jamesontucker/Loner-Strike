@@ -218,11 +218,24 @@ export type Features = {
 };
 
 export const FEATURES_KEY = ["features"];
+/** An answer with every part the pages read. An error's answer ({error}, a 400 comes through as
+ *  JSON) or an empty one hasn't: that counts as a failed load, so Setup, Settings › Downloads and
+ *  the specs lines see "no answer" (and keep the last good one) instead of reading a part that
+ *  isn't there and taking the whole page down */
+export function featuresOk(x: unknown): x is Features {
+  const f = x as Partial<Features> | null | undefined;
+  return !!f && !!f.machine && !!f.space?.models && !!f.ai && !!f.orders?.sizes && !!f.speech?.choice?.sizes && !!f.voices?.pack && !!f.voices?.live;
+}
 export function useFeatures(hl?: string) {
   return useQuery({
     queryKey: [...FEATURES_KEY, hl ?? ""],
     enabled: ON_THIS_COMPUTER,
-    queryFn: ({ signal }) => getJsonAt<Features>(`/api/features${hl ? `?hl=${encodeURIComponent(hl)}` : ""}`, null, signal),
+    queryFn: async ({ signal }) => {
+      const path = `/api/features${hl ? `?hl=${encodeURIComponent(hl)}` : ""}`;
+      const f = await getJsonAt<unknown>(path, null, signal);
+      if (!featuresOk(f)) throw new Error(`${path}: an answer without its parts`);
+      return f;
+    },
     refetchInterval: (q) => ((q.state.data?.downloads?.items?.length ?? 0) > 0 ? 1500 : 8000),
   });
 }

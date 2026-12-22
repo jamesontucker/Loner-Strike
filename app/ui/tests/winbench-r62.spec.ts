@@ -167,7 +167,14 @@ test("r62-7: the next start says setup didn't finish, and Finish setup runs the 
     section: "play",
     posts,
     handle: (path, post) => (path === "/api/setup/install" && post ? { ok: true, job: "j2" } : undefined),
-    answers: { "/api/setup/unfinished": { unfinished: UNFINISHED }, "/api/setup/job": { state: "idle", steps: [], progress: 0 } },
+    answers: {
+      "/api/setup/unfinished": { unfinished: UNFINISHED },
+      "/api/setup/job": { state: "idle", steps: [], progress: 0 },
+      // (Finish setup opens Setup, which asks for the AI features as the app answers them)
+      "/api/features": features("laptop"),
+      "/api/features/get": { ok: true },
+      "/api/downloads": { items: [], percent: null, all_paused: false, wanted: [] },
+    },
   });
   const banner = page.locator("[data-unfinished-setup]");
   await expect(banner).toContainText("Setup didn't finish last time.");
@@ -179,6 +186,27 @@ test("r62-7: the next start says setup didn't finish, and Finish setup runs the 
   await expect(banner).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+for (const [name, answer] of [["failed", { error: "The app couldn't read this computer's parts." }], ["empty", {}]] as const) {
+  test(`r62-7: with the AI features' answer ${name}, Finish setup still opens Setup and runs it`, async ({ page }) => {
+    const posts: [string, Record<string, unknown>][] = [];
+    const { errors } = await open(page, {
+      section: "play",
+      posts,
+      handle: (path, post) => (path === "/api/setup/install" && post ? { ok: true, job: "j2" } : undefined),
+      answers: { "/api/setup/unfinished": { unfinished: UNFINISHED }, "/api/setup/job": { state: "idle", steps: [], progress: 0 }, "/api/features": answer },
+    });
+    // (Setup asks for the features as it opens; the page used to fall over reading their parts)
+    const asked = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/features");
+    await page.locator("[data-unfinished-setup]").getByRole("button", { name: "Finish setup" }).click();
+    await expect.poll(() => posts.find(([p]) => p === "/api/setup/install")?.[1]).toEqual({ hl: UNFINISHED.hl, games: ["cstrike"], components: ["mode-zombie", "addon-parachute"] });
+    await expect(page.locator("[data-unfinished-setup]")).toHaveCount(0);
+    await asked;
+    await expect(page.locator(".setup")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "This page didn't load" })).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}
 
 test("r62-7: Not now forgets it; with nothing unfinished nothing shows", async ({ page }) => {
   const posts: [string, Record<string, unknown>][] = [];
