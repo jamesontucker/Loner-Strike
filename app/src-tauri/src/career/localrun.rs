@@ -519,6 +519,12 @@ impl Driver {
         if round == self.last_round {
             return;
         }
+        // (who's in which slot, once live: a teammate's chat line reaches the person with the sender's slot, the
+        // name filled in by the game from the scoreboard; the stand-in shows a slot it has no userinfo for as #n)
+        let slots = self.cmds.with_file_name("status.txt");
+        if !slots.exists() {
+            let _ = std::fs::write(&slots, g.rcon.send("status").unwrap_or_default());
+        }
         self.last_round = round;
         let half = live["maxrounds"].as_i64().unwrap_or(12) / 2;
         if round == 0 || round == half {
@@ -659,6 +665,34 @@ fn first_round_plan(g: &crate::game::Game, map: &str) -> Option<String> {
     text.lines().filter_map(|l| l.strip_prefix(&format!("book {side} pistol "))).filter_map(|r| r.split("name=").nth(1).map(|n| n.trim().to_string())).find(|n| plain(n))
 }
 
+/// How a player's chat lines show to the person: "(name) " and, for a slot the stand-in had no userinfo for,
+/// "(#n) " with the slot the night's status gave the name (status.txt the driver kept)
+fn chat_as(out: &Path, name: &str) -> Vec<String> {
+    let status = std::fs::read_to_string(out.join("status.txt")).unwrap_or_default();
+    let mut v = vec![format!("({name}) ")];
+    for l in status.lines() {
+        let Some(r) = l.trim_start().strip_prefix('#') else { continue };
+        let mut it = r.trim_start().splitn(2, ' ');
+        let (Some(n), Some(rest)) = (it.next().and_then(|n| n.parse::<u32>().ok()), it.next()) else { continue };
+        if rest.trim_start().starts_with(&format!("\"{name}\"")) {
+            v.push(format!("(#{n}) "));
+        }
+    }
+    v
+}
+
+#[test]
+fn a_chat_line_by_slot_is_the_named_player() {
+    let out = std::env::temp_dir().join(format!("ls-chat-as-{}", std::process::id()));
+    std::fs::create_dir_all(&out).unwrap();
+    let status = "hostname:  aSc vs hii - scrim\n#      name userid uniqueid frag time ping loss adr\n# 1 \"Tester\"   2 STEAM_0:0:1   0 05:01   12    0 127.0.0.1:27005\n# 4 \"[aSc]Mara\"   5 BOT   3 05:00    0    0\n#10 \"hii.sisu\" 11 BOT 1 05:00 0 0\n10 users\n";
+    std::fs::write(out.join("status.txt"), status).unwrap();
+    assert_eq!(chat_as(&out, "[aSc]Mara"), ["([aSc]Mara) ", "(#4) "]);
+    assert_eq!(chat_as(&out, "hii.sisu"), ["(hii.sisu) ", "(#10) "]);
+    assert_eq!(chat_as(&out, "Mara"), ["(Mara) "]);
+    let _ = std::fs::remove_dir_all(&out);
+}
+
 /// The brain's plan picks with why (`LS_PLAN pick team=T plan="..." why=called`), as (team, plan, why)
 fn plan_picks_why(hl: &str) -> Vec<(String, String, String)> {
     let mut v = vec![];
@@ -768,7 +802,8 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
         for s in said.iter().filter(|s| s.round < 0) {
             let first = plan_picks_why(&logs(out, "hl_")).into_iter().find(|p| p.1 == s.plan);
             assert!(first.as_ref().is_some_and(|p| p.2 == "called"), "{label}: the suggestion from before live ({:?}) wasn't run as called: {first:?}", s.plan);
-            assert!(heard.iter().any(|h| h.contains(&format!(") ok {}", s.plan))), "{label}: the caller's answer to the suggestion from before live wasn't shown: {heard:?}");
+            let by = chat_as(out, &caller);
+            assert!(heard.iter().any(|h| by.iter().any(|b| h.contains(&format!("{b}ok {}", s.plan)))), "{label}: the caller's answer to the suggestion from before live wasn't shown ({by:?}): {heard:?}");
         }
     }
     let suggestions = said.iter().filter(|s| s.kind == "suggest").count();
@@ -815,7 +850,8 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
             assert!(suggested >= now_said("suggest").max(1), "{label}: {} suggestions said, {suggested} reached the caller (gm_career_calls {:?})", now_said("suggest"), o.calls);
             assert!(answers as u32 >= suggested, "{label}: the caller answered {answers} in team chat, {suggested} counted");
             // (his team chat on the person's screen, as a teammate's line: "(name) ok ...")
-            assert!(heard.iter().any(|h| h.contains(&format!("({caller}) "))), "{label}: the caller's answers never showed in the person's chat: {heard:?}");
+            let by = chat_as(out, &caller);
+            assert!(heard.iter().any(|h| by.iter().any(|b| h.contains(b.as_str()))), "{label}: the caller's answers never showed in the person's chat ({by:?}): {heard:?}");
             let over: Vec<&Said> = said.iter().filter(|s| s.kind == "overrule").collect();
             assert_eq!(over.len(), 1, "{label}: one overrule said");
             assert!(overruled >= 1 && fine >= 1, "{label}: the overrule wasn't taken (counted {overruled}, \"fine. your call\" {fine})");
