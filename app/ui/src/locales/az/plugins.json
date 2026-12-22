@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Bu sənədi yükləmək alınmadı.",
   "fileReadSaveCopy": "Bu fayl yalnız oxumaq üçündür: əvvəlcə «Plaginlərim» bölməsində nüsxəsini saxlayın, sonra yoxlayın",
   "tryGameSeeRun": "Burada işləməsini görmək üçün {{name}} plaginini oyununuzda sınayın. Onunla bağlı köhnə sətirlər də göstərilir.",
-  "tryMyGame": "Oyunumda sına",
   "typeName": "Ad yazın.",
   "useLettersNumbers": "Hərf, rəqəm, - və _ işlədin.",
   "useLettersNumbersName": "Adda yalnız hərf, rəqəm, - və _ işlədin (boşluqsuz).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Oyunçuların /guns ilə açıb seçdiyi menyu.",
   "timer": "Taymer",
   "somethingEveryMinuteOnce": "Hər dəqiqə bir şey və oyunçu qoşulandan 5 saniyə sonra bir dəfə.",
+  "weaponTemplate": "Xüsusi silah",
+  "weaponTemplateBlurb": "Silah studiyasının xüsusi silahlarına reaksiya verir: dəymə, öldürmə və götürülən və ya işlədilən əşya.",
   "nameWord": "ad",
   "fromIncludeFilesCount_one": "Oyununuzdakı {{count}} include faylından, loner.inc və ls_components.inc-dən. {{nothing}}",
   "fromIncludeFilesCount_other": "Oyununuzdakı {{count}} include faylından, loner.inc və ls_components.inc-dən. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Oyunun plaginləri",
     "include": "Include faylları"
   },
-  "barInfo": "Yadda saxlama əvvəlki versiyanı saxlayır («Tarixçə»). «Kompilyasiya et» onu yoxlayır; «Oyunumda sına» onu oyununuza qoyur və xəritəni yenidən başladır. {{save}} yadda saxlayır, {{compile}} kompilyasiya edir.",
+  "barInfo": "Yadda saxlama əvvəlki versiyanı saxlayır («Tarixçə»). «Kompilyasiya et» onu yoxlayır; «Test oyunu» onu oyununuza qoyur və xəritəni yenidən başladır. {{save}} yadda saxlayır, {{compile}} kompilyasiya edir.",
   "noHistory": "Hələ əvvəlki versiya yoxdur: fayl burada ilk dəfə yadda saxlanandan saxlanılmağa başlayır.",
-  "communityShareNote": "İcma plagin qəbul etmir. Birini paylaşmaq üçün onun .sma faylını GameBanana və ya AlliedModders-də özünüz yerləşdirin («Daha çox» altında {{show}}). Burada rejim paylaşmaq üçün onu <studio>Oyun rejimləri studiyasında</studio> hazırlayın.",
   "wholePlugin": "bütöv plagin",
   "fromTemplate": "şablondan",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Bu faylın {{line}} sətrində təyin olunub."
   },
   "draftFiles_one": "{{count}} plagin faylı",
-  "draftFiles_other": "{{count}} plagin faylı"
+  "draftFiles_other": "{{count}} plagin faylı",
+  "publishNo": "İcma plagin qəbul etmir: orada kod işlədən heç nə paylaşılmır. .sma faylını GameBanana və ya AlliedModders saytında özünüz dərc edin (faylın yerini «Daha çox» menyusundan açın) və ya dərc etmək üçün rejimi Oyun rejimləri studiyasında hazırlayın.",
+  "sendNo": "Plaginlər buradan serverlərə göndərilmir: «İxrac et…» onu serverə özünüz qoymaq üçün fayl hazırlayır.",
+  "exportMenuNote": "Plaginli fayl: kiməsə göndərmək və ya serverə qoymaq üçün"
 }

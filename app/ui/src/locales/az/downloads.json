@@ -1,0 +1,192 @@
+{
+  "title": "Endirmələr",
+  "button": "Endirmələr",
+  "buttonLabel_one": "Endirmələr: {{count}} gedir, {{pct}}%",
+  "buttonLabel_other": "Endirmələr: {{count}} gedir, {{pct}}%",
+  "buttonWaiting": "Endirmələr: yenidən cəhd gözlənilir",
+  "close": "Bağla",
+  "pause": "Fasilə ver",
+  "resume": "Davam et",
+  "pausing": "Fasilə verilir…",
+  "resuming": "Davam etdirilir…",
+  "pauseAll": "Hamısına fasilə ver",
+  "resumeAll": "Hamısını davam etdir",
+  "cancel": "Endirməni ləğv et",
+  "cancelling": "Ləğv edilir…",
+  "cancelAsk": "{{name}}: endirmə ləğv edilsin? İndiyə qədər endirilən ({{size}} həcmdən {{got}}) silinir və funksiya söndürülür. Əvvəldən endirmək üçün onu yenidən yandırın.",
+  "pausedAt": "Fasilə verilib: {{pct}}%",
+  "of": "{{size}} həcmdən {{pct}}%",
+  "starting": "Başladılır…",
+  "paused": "Fasilə verilib",
+  "retrying": "Bağlantı kəsildi. Yenidən cəhd edilir…",
+  "lowSpace": "Fasilə verilib: yer azdır. Bunun üçün {{need}} boş yer lazımdır ({{place}}), {{free}} var. Bir az yer boşaldın, özü davam edəcək.",
+  "lowSpaceShort": "Fasilə verilib: yer azdır",
+  "waitingRetry": "Yenidən cəhd gözlənilir: {{list}}",
+  "note": "Loner-Strike açıq olduqca endirmələr özü davam edir, növbəti dəfə açanda da qaldığı yerdən davam edir.",
+  "manage": "Endirmələr və funksiyalar",
+  "nothing": "Heç nə endirilmir.",
+  "failed": "Endirmələri dəyişmək alınmadı.",
+  "what": {
+    "ai": "«AI ilə söhbət»",
+    "speech": "nitq modeli",
+    "orders": "əmr modeli",
+    "live": "canlı cümlələrin səs modeli"
+  },
+  "page": {
+    "title": "Endirmələr və funksiyalar",
+    "note": "Loner-Strike-ın bu kompüter üçün endirdiyi hər şey bir yerdə. Oyununuz və buradakı serverləriniz bunu ortaq işlədir.",
+    "machine": "Bu kompüter: {{cores}} axın · {{ram}} yaddaş",
+    "machineGpu": "Bu kompüter: {{cores}} axın · {{ram}} yaddaş · {{gpu}}",
+    "noCard": "işlədə biləcəyi videokart yoxdur",
+    "loadFailed": "Endirmələri yükləmək alınmadı. Bir azdan yenidən cəhd edin.",
+    "runFull": "Tam quraşdırma",
+    "autoOn": "Endirmə bitəndə funksiyaları yandır",
+    "autoOnNote": "Bu bağlı olanda funksiyalar endirilir və sizin onları «Oyna › Botlar › AI və səs» bölməsində yandırmağınızı gözləyir.",
+    "switchesIn": "Onları <bots>Oyna › Botlar › AI və səs</bots> bölməsində yandırıb-söndürün və ayarlarını dəyişin.",
+    "downloaded": "Endirilib",
+    "notDownloaded": "Endirilməyib",
+    "downloading": "Endirilir… {{pct}}%",
+    "unpacking": "Açılır…",
+    "download": "Endir",
+    "downloadSize": "Endir: {{size}}",
+    "remove": "Sil",
+    "removing": "Silinir…",
+    "starting": "Başladılır…",
+    "switching": "Keçid edilir…",
+    "saving": "Yadda saxlanılır…",
+    "ai": "AI ilə söhbət",
+    "aiNote": "AI əsaslı söhbət: botlar real oyunçular kimi cavab verir və onlardan nə istədiyinizi başa düşür.",
+    "aiRemoveAsk": "{{name}} ({{size}}) bu kompüterdən silinsin? «AI ilə söhbət» siz onu yenidən endirənə qədər söndürülür.",
+    "speech": "Nitq modeli",
+    "speechNote": "«Botlarla danış» və buradakı serverlərinizdə səsli əmrlər üçün.",
+    "speechRemoveAsk": "Nitq modeli silinsin? Səsli əmrlər buradakı bütün serverlərdə söndürülür, «Botlarla danış» da.",
+    "orders": "Əmr modeli",
+    "ordersNote": "«AI ilə söhbət» və ya nitq modeli ilə gəlir: botlar əmrləri necə deyilməsindən asılı olmayaraq başa düşür.",
+    "ordersRemoveAsk": "Əmr modeli ({{size}}) silinsin? Botlar bildikləri əmrlərə yenə əməl edir.",
+    "pack": "Bot danışıq paketi",
+    "packNote": "Botların səsləri. Siz ilk dəfə oyun açanda o özü də gəlir.",
+    "packNotYet": "Hələ mövcud deyil",
+    "live": "Canlı cümlələrin səs modeli",
+    "liveNote": "Danışıq paketində olmayan cümlələri botun öz səsi ilə hazırlayır. Yalnız burada oyun açıq olanda işləyir.",
+    "liveRemoveAsk": "Səs modeli ({{size}}) silinsin? Canlı cümlələr söndürülür. Danışıq paketi qalır.",
+    "kept": "Yenidən quraşdırma üçün saxlanılan modlar və xəritələr",
+    "keptNote": "Yenidən quraşdıranda onlar təkrar endirilməsin deyə.",
+    "light": "Yüngül",
+    "full": "Tam",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Bu kompüter üçün tövsiyə olunur",
+    "ok": "Bu kompüterdə işləyir",
+    "slow": "Bu kompüterdə yavaşdır"
+  },
+  "fitWhy": {
+    "card": "Videokartla daha yaxşıdır",
+    "apple": "Çipin qrafikasında işləyir",
+    "measured": "Bu kompüterdə ölçüldüyü kimi",
+    "memory": "Mac-da 16 GB yaddaş lazımdır",
+    "small-card": "Videokart onun üçün kiçikdir",
+    "no-card": "İşlədə biləcəyi videokart lazımdır"
+  },
+  "linkGetMore": "AI funksiyaları və digər endirmələr: «Endirmələr və funksiyalar»",
+  "linkBots": "Endirmələr, ölçülər və silmə: «Ayarlar › Endirmələr və funksiyalar»",
+  "specs": {
+    "needs": "Nə lazımdır:",
+    "here": {
+      "rec": "Bu kompüterdə yaxşı işləyir:",
+      "ok": "Bu kompüterdə işləyir:",
+      "slow": "Bu kompüterdə yavaşdır:",
+      "no": "Bu kompüterdə işləyə bilməz:"
+    },
+    "why": {
+      "measured": "burada bir əmr {{ms}} ms çəkdi.",
+      "card": "videokartda işləyir ({{gpu}}).",
+      "cpu": "prosessorda işləyir ({{cores}} axın).",
+      "few-threads": "{{cores}} axın, ona görə bir az yavaş.",
+      "apple": "16 GB-lıq Apple çipi onu tez işlədir.",
+      "not-measured": "kiçik model burada işləyib kifayət qədər sürətli olduğunu göstərəndən sonra seçilir.",
+      "fits": "{{cores}} axın və {{ram}} yaddaş.",
+      "full-fits": "«Tam» da işləyir, o daha yaxşı danışır.",
+      "below-min": "{{cores}} axın və {{ram}} yaddaş lazım olandan azdır.",
+      "near-min": "{{cores}} axın və {{ram}}: kifayətdir, tövsiyə olunandan bir az azdır.",
+      "any": "heç nə işləmir, cümlələr əvvəlcədən hazırlanıb.",
+      "no-avx2": "prosessorda AVX2 yoxdur (2013-dən əvvəlki Intel, 2015-dən əvvəlki AMD).",
+      "live": {
+        "measured": "burada hazırlanan cümlə vaxtında gəldi.",
+        "apple": "16 GB-lıq Apple çipi cümləni təxminən yarım saniyəyə hazırlayır.",
+        "memory": "Mac-a bunun üçün 16 GB yaddaş lazımdır.",
+        "card": "{{gpu}} videokartında onun üçün yer var.",
+        "small-card": "{{gpu}} videokartının öz yaddaşı onun üçün azdır; prosessorda bir cümlə təxminən 5 s çəkir.",
+        "no-card": "işlədə biləcəyi videokart yoxdur; prosessorda bir cümlə təxminən 5 s çəkir.",
+        "measuredSlow": "burada hazırlanan cümlə 3 s-dən çox çəkdi, ona görə botlar paketdəki cümlələri deyir, qalanını yazır."
+      }
+    },
+    "more": "Minimum, tövsiyə olunan və daha zəif kompüterlər",
+    "min": "Minimum:",
+    "rec": "Tövsiyə olunan:",
+    "weaker": "Daha zəif kompüterdə:",
+    "measured": "Ölçüldüyü yer:",
+    "estimated": "(ölçmələrdən hesablanıb)",
+    "feature": {
+      "orders_small": {
+        "name": "Əmrləri başa düşmə (kiçik)",
+        "short": "Əksər kompüterlərdə işləyir. Videokart onu sürətləndirir, amma lazım deyil.",
+        "min": "AVX2 olan prosessor (2013-dən Intel, 2015-dən AMD), 2 boş axın və 4 GB yaddaş; diskdə 0,4 GB. Videokart lazım deyil.",
+        "rec": "4 axın və 8 GB, ya da 1 GB boş yaddaşı olan istənilən videokart: əmrlər yarım saniyədən xeyli tez başa düşülür.",
+        "weaker": "1,5 s ərzində başa düşülməyən əmr oyunun öz ifadə tanıyıcısına gedir, ona görə «hold B» və ya «rush A» kimi sadə əmrlər yenə işləyir. AVX2 olmadan hər əmri ifadə tanıyıcısı oxuyur."
+      },
+      "orders_big": {
+        "name": "Əmrləri başa düşmə (böyük)",
+        "short": "Daha çox başa düşür. 2 GB boş yaddaşı olan videokartla və ya 16 GB-lıq Apple çipi ilə ən yaxşısıdır.",
+        "minDisk": "AVX2 olan prosessor, 4 axın və 8 GB yaddaş; diskdə {{disk}}.",
+        "rec": "2 GB boş yaddaşı olan videokart (bir əmrə təxminən 40 ms) və ya 16 GB-lıq Apple çipi. Yalnız prosessorda 0,6-1,3 s çəkir.",
+        "weaker": "Yalnız təxminən bir saniyəyə cavab verdiyi yerdə seçilir; başqa yerlərdə kiçiyi işlədilir, 1,5 s ərzində başa düşülməyən əmr isə ifadə tanıyıcısına gedir."
+      },
+      "ai_light": {
+        "name": "AI ilə söhbət (Yüngül)",
+        "short": "Son on ilin əksər kompüterlərində işləyir: 4 axın və 8 GB yaddaş.",
+        "min": "4 prosessor axını və 8 GB yaddaş (işləyərkən təxminən 1,2-1,6 GB tutur); diskdə 0,55 GB. Videokart lazım deyil: istənilən 64-bit prosessorda işləyir və onun üçün ən sürətli versiyanı seçir.",
+        "rec": "8 axın: cavab təxminən 1-2,5 s. Onun üçün yeri olan videokartda (Vulkan: NVIDIA, AMD və ya Intel; canlı cümlələr və əmr modeli ilə yanaşı təxminən 1 GB) təxminən 0,2 s. Apple çipi təxminən saniyənin onda birində cavab verir.",
+        "weaker": "Vaxtında hazır olmayan cavab yazılı cavaba çevrilir, ona görə botlar həmişə cavab verir; daha zəif kompüterdə onların çoxu yazılı cavab olur."
+      },
+      "ai_full": {
+        "name": "AI ilə söhbət (Tam)",
+        "short": "Güclü prosessor (12 axın və 16 GB yaddaş, 16 axın tövsiyə olunur) və ya təxminən 2 GB boş yeri olan videokart lazımdır.",
+        "min": "6 nüvə / 12 axın və 16 GB yaddaş (işləyərkən təxminən 2,7 GB tutur); diskdə 1,3 GB. Videokart lazım deyil.",
+        "rec": "Canlı cümlələr və əmr modeli ilə yanaşı təxminən 2 GB boş yeri olan videokart: cavab təxminən 0,25 s. Prosessorda 8 nüvə / 16 axın və 16 GB və ya çox: təxminən 1,5-3 s. Apple çipi təxminən 0,2 s-də cavab verir.",
+        "weaker": "12 axından və ya 16 GB-dan az olanda da işləyir, amma cavablar gec gəlir və çoxu yazılı cavaba çevrilir: orada «Yüngül» daha yaxşı seçimdir."
+      },
+      "voices_pack": {
+        "name": "Bot səsləri (danışıq paketi)",
+        "short": "İstənilən kompüterdə işləyir: cümlələr əvvəlcədən hazırlanıb.",
+        "minDisk": "İstənilən kompüter; diskdə {{disk}}.",
+        "rec": "İstənilən kompüter.",
+        "weaker": "İşlədiləcək heç nə yoxdur: cümlələr olduğu kimi oxudulur."
+      },
+      "voices_live": {
+        "name": "Canlı cümlələr",
+        "short": "4 GB-lıq videokart (6 GB tövsiyə olunur) və ya 16 GB-lıq Apple çipi lazımdır.",
+        "min": "4 GB öz yaddaşı olan videokart (NVIDIA, AMD və ya Intel, Vulkan ilə) və ya 16 GB-lıq Apple M çipi; diskdə 2,3 GB.",
+        "rec": "6 GB və ya daha çox yaddaşı olan videokart: cümlə təxminən yarım saniyəyə (RTX 2080 Ti-də matç zamanı 0,7 s). 16 GB və ya daha çox yaddaşlı Apple M çipi: təxminən 0,5 s.",
+        "weaker": "Prosessorda bir cümlə təxminən 5 s çəkir, canlı demək üçün çox yavaşdır: botlar danışıq paketində olanı deyir, qalanını yazır. Burada cümlə 3 s-dən çox çəkərsə, canlı cümlələr özü söndürülür."
+      },
+      "speech_base": {
+        "name": "Botlarla danış (Base)",
+        "short": "Əksər kompüterlərdə işləyir: 2015-dən sonrakı prosessor (AVX2 ilə).",
+        "min": "AVX2 olan prosessor (2013-dən Intel, 2015-dən AMD) və 4 axın; diskdə 0,15 GB. Videokart lazım deyil.",
+        "rec": "8 və ya daha çox axın: qısa söz təxminən 0,25-0,4 s-də eşidilir. Videokartla (Vulkan: NVIDIA, AMD və ya Intel) təxminən saniyənin onda biri.",
+        "weaker": "Axın az olanda dediyiniz gec görünür (2 axında təxminən 0,7 s). AVX2 olmadan işləyə bilməz: əmrlərinizi yazın."
+      },
+      "speech_small": {
+        "name": "Botlarla danış (Small)",
+        "short": "Daha çox sözü düzgün eşidir. 16 axın (24 tövsiyə olunur) və ya videokart lazımdır.",
+        "min": "AVX2 olan 16 prosessor axını; diskdə 0,2 GB.",
+        "rec": "Videokart (Vulkan: NVIDIA, AMD və ya Intel): qısa söz təxminən 0,1 s-də (matç zamanı sözün sonu da daxil 0,3 s). Prosessorda 24 və ya daha çox axın: təxminən 0,7 s.",
+        "weaker": "16 axından az olanda sözün eşidilməsi təxminən 2 s çəkir: orada Base daha yaxşı seçimdir."
+      }
+    }
+  }
+}

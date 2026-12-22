@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Harada baş verdi",
+    "yourDeaths": "Sizin ölümləriniz",
+    "theirDeaths": "Onların ölümləri",
+    "noMap": "Məşqçinin xəritəsi üçün oyununuzda bu xəritə olmalıdır: {{map}}.",
+    "loading": "Məşqçinin xəritəsi gətirilir…",
+    "death": "Raund {{round}}, {{t}} s: {{of}} öldü, öldürən: {{by}}",
+    "pin": "Qeyd {{n}}",
+    "label": "Məşqçinin {{map}} xəritəsi: sizin ölümləriniz, onlarınkı və məşqçi qeydlərinin göstərdiyi yerlər",
+    "drawing": "Xəritə çəkilir…",
+    "noPicture": "Xəritənin şəklini çəkmək alınmadı; ölümlər və qeydlər yenə göstərilir."
+  },
+  "words": {
+    "writing": "Məşqçi yazır…",
+    "written": "Yazılı qeyd"
+  },
+  "half": {
+    "title": "Fasilə: məşqçi",
+    "score": "{{round}} raunddan sonra {{us}} : {{them}}",
+    "kind": {
+      "keep": "İşləyir",
+      "cost": "Zərər verir",
+      "try": "Növbəti hissə",
+      "later": "Yenə {{side}} olanda"
+    },
+    "none": "Birinci hissədə diqqəti çəkən heç nə olmadı.",
+    "what": "Birinci hissədə baş verənlərdən: pul, ölümlər, trade-lər, onların nöqtələri və sizin planlarınız."
+  }
+}

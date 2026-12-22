@@ -1,0 +1,72 @@
+{
+  "button": "Görünüş",
+  "title": "{{name}}: görünüş",
+  "you": "Siz",
+  "close": "Bağla",
+  "opening": "Açılır…",
+  "saving": "Yadda saxlanılır…",
+  "unreachable": "Loner-Strike ilə əlaqə alınmadı. Bir azdan yenidən cəhd edin.",
+  "photo": {
+    "title": "Foto",
+    "note": "Career rejimində hər yerdə bu adam üçün göstərilən şəkil. Hazırda onun modelinin şəklidir.",
+    "noteOwn": "Sizin öz fotonuz, Career rejimində hər yerdə bu adam üçün göstərilir.",
+    "change": "Fotonu dəyiş",
+    "default": "Standartı işlət",
+    "save": "Fotonu yadda saxla",
+    "cancel": "Ləğv et",
+    "saved": "Foto yadda saxlanıldı.",
+    "cleared": "Standart şəklə qayıdıldı.",
+    "cropNote": "Şəkli kvadratın içinə yerləşdirmək üçün sürükləyin, istəsəniz böyüdün. 256 x 256 ölçüsündə saxlanılır.",
+    "cropLabel": "Saxlanılacaq kvadrat",
+    "zoom": "Böyütmə",
+    "tooBig": "Şəkil çox böyükdür. 20 MB-dan kiçik birini seçin.",
+    "notPicture": "Bu fayl PNG, JPG və ya WebP şəkli deyil.",
+    "tooManyPixels": "Şəklin tərəfi 8192 pikseldən böyükdür. Daha kiçik birini seçin.",
+    "tooSmall": "Şəkil çox kiçikdir. Tərəfi ən azı 16 piksel olan birini seçin.",
+    "unreadable": "Şəkli oxumaq alınmadı. Zədələnmiş ola bilər."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Career gecələrində hər tərəf üçün geyindiyi oyunçu modeli. Gecəyə qoşulan hər kəs onu görür.",
+    "noteYou": "Career gecələrində hər tərəf üçün geyindiyiniz oyunçu modeli. Spawn olanda oyun onu sizə geyindirir (co-op gecəsində oyunu açanın kompüterində). Qoşulan hər kəs onu görür.",
+    "ct": "CT tərəfi",
+    "t": "T tərəfi",
+    "ctLabel": "CT tərəfində model",
+    "tLabel": "T tərəfində model",
+    "auto": "Avtomatik",
+    "autoNote": "Avtomatik: klanın bu tərəf üçün modeli, klanın loqosu varsa, loqo ilə.",
+    "stock": "Oyunun modelləri",
+    "skins": "Skin studiyası",
+    "custom": "Xüsusi modellər",
+    "skinNote": "{{base}} modelinin Skin studiyasında hazırlanmış skini. Öz adı ilə geyinilir, ona görə oyunun öz {{base}} modeli olduğu kimi qalır.",
+    "customNote": "Oyununuzun models qovluğundan xüsusi model. Co-op gecəsinin serverinə onun nüsxəsi göndərilir.",
+    "missing": "{{pick}} artıq quraşdırılmayıb, ona görə hələlik Avtomatik seçilib. Başqasını seçin və ya onu geri qoyun.",
+    "preview": "Modelin önizləməsi",
+    "previewAuto": "Avtomatik variantın önizləməsi yoxdur: o gecə klan nə geyinirsə, odur.",
+    "opening": "Model açılır…"
+  },
+  "voice": {
+    "title": "Səs",
+    "you": "Sizin səsiniz öz səsinizdir: mikrofonunuz.",
+    "noPack": "Botların danışıq paketi bu kompüterdə yoxdur. Səs seçmək üçün onu «Botlar» səhifəsindən endirin.",
+    "noteM": "Kişi səsləri (çat dili: {{lang}}). Avtomatik: oyun ada uyğun birini seçir.",
+    "noteF": "Qadın səsləri (çat dili: {{lang}}). Avtomatik: oyun ada uyğun birini seçir."
+  },
+  "named": {
+    "voiceNeedsSex": "Səs seçmək üçün əvvəlcə «Kişi» və ya «Qadın» seçin.",
+    "voiceReset": "Səs Avtomatik variantına qayıtdı: artıq «Kişi» və ya «Qadın» seçiminə uyğun deyildi.",
+    "voiceNote": "«Botlar» səhifəsinin indiki ayarlarına görə səslər (çat dili: {{lang}}).",
+    "voiceResetKind_one": "Bir adlı botun səsi Avtomatik variantına qayıtdı: artıq tipin yaşına uyğun deyildi.",
+    "voiceResetKind_other": "{{count}} adlı botun səsi Avtomatik variantına qayıtdı: artıq tipin yaşına uyğun deyildi.",
+    "voiceResetAge": "Səs Avtomatik variantına qayıtdı: yeni yaşa uyğun deyildi."
+  },
+  "micspam": {
+    "title": "Mikrofon spamı",
+    "note": "Mikrofon spamçıları açıq olanda («Botlar › Mikrofon spamçıları») mikrofonda musiqi oxudub-oxutmadığı və ya səs klipləri ilə spam edib-etmədiyi. Matçın canlı raundlarında bu, xeyli nadir olur.",
+    "auto": "Xarakterə görə",
+    "never": "Heç vaxt",
+    "music": "Musiqi",
+    "sound": "Səs klipləri",
+    "saving": "Yadda saxlanılır…"
+  }
+}

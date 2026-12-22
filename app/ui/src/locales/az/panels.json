@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Axtar, məsələn, «spawn» və ya «door»",
   "follow": "İzlə",
   "following": "İzlənilir",
+  "you": "Siz ({{name}})",
   "go": "Keç: {{classname}}",
   "gravityZones": "Qravitasiya zonaları",
   "greenAreasShelteredRed": "Yaşıl zonalar qapalıdır, qırmızılar açıqdır. 16 istiqamətdə nə qədər açıq olduğunu görmək üçün zona seçin (sarı çömbəlmiş, mavi ayaqda).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: qapalı zonalar, {{bad}}: açıq zonalar. 16 istiqamətdə nə qədər açıq olduğunu görmək üçün zona seçin (sarı çömbəlmiş, mavi ayaqda).",
   "group": "Qrup",
   "heatMap": "İstilik xəritəsi",
   "height": "Hündürlük",
@@ -53,7 +55,7 @@
   "now": "İndicə",
   "keepCameraPlayerOrbit": "Kameranı bu oyunçuda saxla (orbit görünüşü)",
   "killed": "{{killer}} → {{victim}}",
-  "knowledgeBuiltDifferentNav": "Bilik başqa nav üçün qurulub. Yenidən qurmaq üçün xəritəni yenə botlarla oynayın.",
+  "knowledgeBuiltDifferentNav": "Bilik başqa nav üçün qurulub. Xəritə botlarla hər işləyəndə yenidən hesablanır.",
   "layers": "Qatlar",
   "leads": "Aparır:",
   "locksAll": "Kilidlər (hamısı)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Botların öyrəndikləri oxunur…",
   "recentNotes": "Son qeydlər",
   "redMarksKillsPink": "Qırmızı işarələr öldürmələr, çəhrayılar düşmələrdir. Boşluq oxudur və dayandırır.",
+  "redMarksKillsPink_cvd": "Xaçların rəngi: {{Kill}} — öldürmələr, {{fall}} (oyunçunun durduğu yerdən xətlə) — düşmələr. Boşluq oxudur və dayandırır.",
   "replay": "Təkrar baxış",
   "rotatingButtons": "Fırlanan düymələr",
   "rotatingDoors": "Fırlanan qapılar",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Sürüşkən zonalar",
   "solidWallsEntities": "Bərk divarlar (entity-lər)",
   "spawnPointsTOrange": "Spawn nöqtələri (T narıncı, CT mavi), işıqlar, əşyalar, səslər və digər markerlər.",
+  "spawnPointsTOrange_cvd": "Spawn nöqtələri (T: {{t}}, CT: {{ct}}), işıqlar, əşyalar, səslər və digər markerlər.",
   "spawnsItems": "Spawnlar və əşyalar",
   "speed": "Sürət",
   "spinningParts": "Fırlanan hissələr",
@@ -179,6 +183,7 @@
   "corners": "Künclər",
   "pickAreaAnglesBots": "Botların oradan izlədiyi bucaqlar üçün zona seçin; daha parlaq = daha vacib.",
   "mapWalkableAreasBots": "Botların hərəkət üçün işlətdiyi gəzilə bilən zonalar xəritəsi. Heç bir zonanın aparmadığı zonalar (adalar) qırmızı, birtərəfli bağlantılar narıncı göstərilir.",
+  "mapWalkableAreasBots_cvd": "Botların hərəkət üçün işlətdiyi gəzilə bilən zonalar xəritəsi. Heç bir zonanın aparmadığı zonalar (adalar) bu rəngdə göstərilir: {{bad}}; birtərəfli bağlantılar: {{trap}}.",
   "yellowLineHeadingYellow": "Sarı xətt getdiyi yerdir; sarı dirək eşitdiyi səsdir.",
   "world": "dünya",
   "cutOffRest_one": ", {{count}} qalanından ayrılıb",
@@ -210,5 +215,7 @@
     "east": "Şərq",
     "south": "Cənub",
     "west": "Qərb"
-  }
+  },
+  "playAll": "Hamısını oxut",
+  "knowledgeHow": "Botlar xəritə biliyini (görüş xətləri, sipərlər, bucaqlar) xəritə botlarla hər işləyəndə nav-dan hesablayır: oyununuzda, serverdə və ya Xəritə simulyatorunda. Bir neçə dəqiqə çəkir və getdikcə yadda saxlanılır."
 }

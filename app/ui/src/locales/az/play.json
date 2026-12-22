@@ -5,7 +5,11 @@
     "note": "Hər rejim öz ayarlarını yadda saxlayır. Hər kart botların onu nə qədər yaxşı <nowrap>oynadığını göstərir.</nowrap>",
     "getMore": "Daha çox rejim",
     "pick": "Rejim seçin",
-    "community": "İcmadan daha çox rejim →"
+    "community": "İcmadan daha çox rejim →",
+    "search": "Rejim axtar",
+    "recent": "Son oynananlar",
+    "all": "Bütün rejimlər",
+    "noMatch": "«{{q}}» üzrə rejim tapılmadı."
   },
   "launch": {
     "opening": "Açılır: {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Yenidən başladılır: {{game}}…",
     "restartingOn": "Yenidən başladılır: {{game}}, xəritə {{map}}…",
     "startAgain": "Hələ açılmayıb? Yenidən başlat",
-    "restartPlayMode": "{{game}} oyununu yenidən başlat və {{map}} xəritəsində {{mode}} oyna",
-    "restartPlay": "{{game}} oyununu yenidən başlat və {{map}} oyna",
+    "restartAndPlay": "Yenidən başlat və oyna",
     "playMode": "{{map}} xəritəsində {{mode}} oyna",
     "play": "{{map}} oyna",
     "restartingShort": "Yenidən başladılır…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Oyun başlat",
     "openOnComputer": "{{game}} kompüterdə açıqdır. Oradakı «New Game» menyusundan oyun başladın və ya onu bağlayıb burada başladın.",
-    "openNotHosting": "{{game}} açıqdır, amma oyun açılmayıb. Hər şeyi burada seçin, Loner-Strike onu sizin oyununuzla yenidən başladacaq, ya da «New Game» menyusundan oyun başladın.",
-    "intro": "Rejim, xəritə və botları seçin. Loner-Strike oyunu başladıb özü qoşulacaq.",
     "openMods": "Modları aç",
     "stuck": "Yenə qoşulmur? «Modlar» səhifəsində təmir edin.",
-    "fineTune": "<bots>Botlar</bots>, <rules>Qaydalar</rules> və ya <addons>Əlavələr</addons> bölməsində dəqiq tənzimləyin; sonra istənilən şeyi burada və ya oyunda F3 ilə dəyişə bilərsiniz.",
-    "or": "Ya da",
-    "openingLower": "açılır: {{game}}…",
-    "openMenu": "{{game}} oyununu əsas menyuda aç"
+    "more": "Daha çox: <bots>Botlar</bots>, <rules>Qaydalar</rules>, <addons>Əlavələr</addons>",
+    "openMainMenu": "Əsas menyunu aç"
   },
   "field": {
     "mode": "Rejim",
@@ -58,21 +57,16 @@
     "modesFailed": "Rejimləri yükləmək alınmadı",
     "retry": "Yenidən cəhd et",
     "loadingModes": "Rejimlər yüklənir…",
-    "modeInfo": "Oyunun başladığı rejim. Hər rejim öz ayarlarını yadda saxlayır, oyuna girəndən sonra dəyişə bilərsiniz.",
     "map": "Xəritə",
-    "mapInfo": "Əvvəlcə son oynanılan və seçilmiş xəritələr, sonra bu rejim üçün hazırlanmış xəritələr gəlir. Siyahını açıb axtarmaq üçün yazın.",
     "timeLimit": "Vaxt limiti",
-    "timeLimitInfo": "Növbəti xəritəyə keçənə qədər bir xəritənin nə qədər oynanacağı. «Yoxdur» seçilsə, siz dəyişənə qədər eyni xəritə oynanılır.",
     "asMode": "Rejimdə olduğu kimi",
     "none": "Yoxdur",
     "noBots": "Yoxdur",
     "minutes": "{{n}} dəq",
     "friendlyFire": "Öz komandasına atəş",
-    "friendlyFireInfo": "Açıq: güllələr və qumbaralar öz komandanıza da zərər verir.",
     "off": "Bağlı",
     "on": "Açıq",
     "bots": "Botlar",
-    "botsInfo": "Neçə bot oynayır. Hər bot bir oyunçu slotu tutur, dostlar üçün yer saxlayın.",
     "difficulty": "Bot çətinliyi",
     "difficultyInfo": "Botlar nə qədər ağıllıdır: diqqətləri, taktikaları, komanda kimi hərəkətləri. Nişan alma və reaksiyaları bot stilindən gəlir. «Çətin» əksər bot stillərinə uyğundur.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Ekspert"
     },
     "style": "Bot stili",
-    "styleInfo": "Botlar necə nişan alır, reaksiya verir və davranır: yeni oyunçulardan şübhəli dərəcədə yaxşılara qədər. «Qarışıq lobbi» hər bota öz səviyyəsini verir, real serverdəki kimi."
+    "styleGroup": {
+      "1": "Rahat",
+      "2": "Real server kimi",
+      "3": "Yaxşı oyunçular",
+      "4": "Çox çətin"
+    },
+    "botsSame": "<bots>Botlar</bots> bölməsindəki kimi · dəyişikliklər oyun başlayanda tətbiq olunur"
+  },
+  "rules": {
+    "line": "Qaydalar: {{time}}, {{fire}}",
+    "asMode": "rejimin vaxt limiti",
+    "noLimit": "vaxt limiti yoxdur",
+    "fireOn": "öz komandasına atəş açıq",
+    "fireOff": "öz komandasına atəş bağlı"
   },
   "jump": {
     "title": "Birbaşa oyuna gir",
-    "note": "Yuxarıdakı ayarlarla dərhal başlayır."
+    "note": "Yuxarıdakı ayarlarla dərhal başlayır.",
+    "noneForMode": "{{mode}} üçün hələ xəritə yoxdur. Onun üçün hazırlanmış xəritələri <link>«Xəritə endir»</link> ilə tapın."
   },
   "live": {
     "changingMap": "Xəritə dəyişdirilir: {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Oyna",
     "loadingPreset": "Hazır ayar yüklənir: «{{name}}»…",
     "gameMode": "Oyun rejimi",
+    "switchMode": "Rejimi dəyiş…",
     "reloads": "Keçid xəritəni yenidən yükləyir.",
     "changeMapAsk": "Xəritə dəyişdirilsin: {{map}}? Oynayan hər kəs ora keçəcək.",
-    "changeMap": "Xəritəni dəyiş"
+    "changeMap": "Xəritəni dəyiş",
+    "keyOverlay": "Oyunda {{key}} overlay-i açır: botlar, əmrlər, raund və xəritələr, oyundan çıxmadan. <link>«Ayarlar › Overlay»</link>",
+    "keyMenu": "Oyunda {{key}} Loner-Strike-ın oyundaxili menyusunu açır. <link>«Ayarlar › Overlay»</link>",
+    "keyTaken": "{{key}} oyununuzda artıq «{{cmd}}» əmrini icra edir, ona görə overlay-in hələ düyməsi yoxdur: <link>«Ayarlar › Overlay» bölməsində başqasını seçin</link>.",
+    "keyOff": "Overlay düyməsi bağlıdır: oyunda /overlay yazın və ya <link>düyməni «Ayarlar › Overlay» bölməsində açın</link>."
   },
   "maps": {
     "recent": "Son oynanılanlar",
@@ -110,14 +123,20 @@
     "forThisMode": "Bu rejim üçün xəritələr",
     "search": "Xəritə axtar",
     "label": "Xəritələr",
-    "noMatchGetMore": "Uyğun xəritə yoxdur. Daha çoxunu <link>Daha çox</link> səhifəsində tapın.",
+    "noMatchGetMore": "Uyğun xəritə yoxdur. Daha çoxunu <link>«Xəritə endir»</link> ilə tapın.",
     "favorite": "seçilmiş",
-    "recentShort": "Son"
+    "recentShort": "Son",
+    "otherMaps": "Digər xəritələr",
+    "showAll": "Bütün xəritələri göstər",
+    "includeZm": "Köhnə zm_ escape xəritələrini də daxil et",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "{{map}} xəritəsi {{mode}} üçün hazırlanmayıb, ona görə yaxşı oynanmaya bilər. Bunu sınayın: <pick>{{other}}</pick>.",
+    "notForModeGet": "{{map}} xəritəsi {{mode}} üçün hazırlanmayıb, ona görə yaxşı oynanmaya bilər. Onun üçün hazırlanmış xəritələri <link>«Xəritə endir»</link> ilə tapın."
   },
   "switch": {
     "noFavorites": "Hələ seçilmiş xəritə yoxdur. <link>Xəritələr səhifəsində</link> xəritələri ulduzla işarələyin.",
     "noRecent": "Hələ heç bir xəritə oynanılmayıb.",
-    "noMaps": "Hələ xəritə yoxdur. <link>Daha çox</link> səhifəsindən endirin.",
+    "noMaps": "Hələ xəritə yoxdur. <link>«Xəritə endir»</link> ilə endirin.",
     "label": "{{mode}} oyna",
     "same": "Bu rejimi oynayırsınız. Keçmək üçün xəritə seçin.",
     "pick": "Oynamaq üçün xəritə seçin. Rejim öz ayarlarını yadda saxlayır.",

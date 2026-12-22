@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck idarəsi",
+    "summary": "Arxa düymələri Loner-Strike menyuları, səsli çat və alış üçün qurun.",
+    "where": "Game Mode-da kitabxananızda Counter-Strike-ı açın, kontroller ikonunu seçin, sonra «Edit Layout». Layout-unuzda hələ klaviatura düymələri yoxdursa, Steam-in «Keyboard (WASD) and Mouse» şablonundan başlayın. Sonra bu düymələri qurun, qalanını saxlayın:",
+    "button": "Düymə",
+    "key": "Klaviş",
+    "does": "Nə edir",
+    "rows": {
+      "l4": {
+        "button": "L4 (arxa, yuxarı sol)",
+        "key": "F3",
+        "does": "Loner-Strike menyusu: rejimlər, xəritələr, botlar, matç"
+      },
+      "r4": {
+        "button": "R4 (arxa, yuxarı sağ)",
+        "key": "F4",
+        "does": "Sürətli menyu"
+      },
+      "l5": {
+        "button": "L5 (arxa, aşağı sol)",
+        "key": "K",
+        "does": "Səsli çatda danışmaq üçün basılı saxlayın"
+      },
+      "r5": {
+        "button": "R5 (arxa, aşağı sağ)",
+        "key": "B",
+        "does": "Alış menyusu"
+      },
+      "dpad": {
+        "button": "D-pad yuxarı, sağa, aşağı, sola",
+        "key": "1 2 3 4",
+        "does": "Silahlar və menyunun ilk variantları"
+      },
+      "lpad": {
+        "button": "Sol trekpad «Radial Menu» kimi",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Menyunun digər variantları (8 geri, 9 daha çox, 0 bağla) və çat"
+      },
+      "view": {
+        "button": "View düyməsi (ekranın solunda)",
+        "key": "Tab",
+        "does": "Hesab cədvəli"
+      }
+    },
+    "chat": "Çat və /əmrlər: çat üçün Y basın, sonra klaviatura üçün Steam + X. Yazın, sonra onda Enter basın.",
+    "rest": "Alış menyusu trekpad klikini də qəbul edir. Ətraflısı sənədlərdə."
+  },
+  "keyboard": {
+    "title": "Mətn sahəsinə toxunanda Steam klaviaturasını aç",
+    "note": "Sensor ekranda. Steam + X onu istənilən vaxt açır.",
+    "noteGameMode": "Game Mode-da trekpadla klik edəndə də. Steam + X onu istənilən vaxt açır."
+  }
+}

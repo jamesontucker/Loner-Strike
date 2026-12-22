@@ -24,13 +24,13 @@
     "4": "Yeni oyunçular: gec reaksiya verir, sprey edir və çox vura bilmirlər",
     "1": "Tipik pablik server: bir neçə güclü oyunçu, çoxu orta, bəziləri zəif",
     "8": "Hamı fərqlidir, yenidən çox yaxşıya qədər. Daimi oyunçu öz səviyyəsini saxlayır",
-    "9": "LAN-da dostlar: hər səviyyə, çoxlu zarafat və birlikdə oynayırlar",
-    "2": "Komanda kimi oynayan güclü oyunçular",
+    "9": "LAN-da dostlar: hər səviyyə, çoxlu zarafat, birlikdə oynayırlar, öz «Taktika» planlarınız olmayan xəritələrdə isə o dövrün sadə oyun planlarını işlədirlər",
+    "2": "Komanda kimi oynayan güclü oyunçular. Öz «Taktika» planlarınız olmayan xəritələrdə o dövrün sadə oyun planlarını işlədirlər",
     "3": "Təcrübəli: cəld, dəqiq, qısa seriyalar",
     "10": "Yaxşı nişan, yavaş və metodik. Çox kemp edirlər və nadir danışırlar",
-    "5": "Çox yaxşı və fokuslu. Döyüşlər arasında bunnyhop edirlər",
+    "5": "Çox yaxşı və fokuslu. Döyüşlər arasında bunnyhop edirlər, öz «Taktika» planlarınız olmayan xəritələrdə isə o dövrün pro oyun planlarını işlədirlər",
     "6": "Çit serveri: hamı çit işlədir (wallhack, aimbot, spinbot, triggerbot), hər kəs öz tərzində",
-    "7": "Hər şey maksimumda. Yanınızdan keçən demək olar hər güllə headshot-dur"
+    "7": "Hər şey maksimumda. Yanınızdan keçən demək olar hər güllə headshot-dur, öz «Taktika» planlarınız olmayan xəritələrdə isə o dövrün pro oyun planlarını işlədirlər"
   },
   "botsNote": {
     "waiting": "Kimsə qoşulanda botlar da qoşulur",

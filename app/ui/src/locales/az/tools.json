@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · istiqamət {{degrees}}°",
   "getMap": "Xəritəni endir",
   "groups": {
-    "create": {
-      "label": "Yarat",
-      "blurb": "Öz xəritələrinizi, oyun rejimlərinizi, məxluqlarınızı və plaginlərinizi qurun."
+    "studios": {
+      "label": "Studiyalar",
+      "blurb": "Öz xəritələrinizi, oyun rejimlərinizi, silahlarınızı, siniflərinizi, məxluqlarınızı və plaginlərinizi yaradın."
     },
-    "mapTools": {
-      "label": "Xəritə alətləri",
-      "blurb": "İstənilən xəritəni botlar və oyunçular üçün hazırlayın: çatışmayanı düzəldin, botlara öyrədin, yerlərə ad verin, radarını yaradın."
+    "testFix": {
+      "label": "Sına və düzəlt",
+      "blurb": "Botlara xəritəni və ya rejimi sınatdırın, çatışmayanları və ilişdikləri yerləri düzəldin."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Xəritə əlavələri",
+      "blurb": "Xəritənin yerlərinə ad verin, botları üçün plan qurun, radarını yaradın, ətrafa baxın, teksturlara və modellərə göz gəzdirin."
+    },
+    "watching": {
+      "label": "İzlə",
+      "blurb": "Qeyd olunmuş bot matçlarına və demolarınıza baxın."
+    },
+    "customize": {
       "label": "Fərdiləşdir",
       "blurb": "Oyunu özünüzə uyğunlaşdırın: nişangahınız və düymələriniz, botların kim olduğu, spreyiniz."
-    },
-    "watch": {
-      "label": "Bax və araşdır",
-      "blurb": "Xəritələrə baxın, bot matçlarını və demoları izləyin, teksturları və modelləri nəzərdən keçirin."
     },
     "share": {
       "label": "Paylaş",
@@ -70,6 +74,18 @@
       "label": "Oyun rejimləri studiyası",
       "blurb": "Düyünlərdən və kabellərdən oyun rejimi yaradın, sonra botlarla test edib işləməsinə baxın."
     },
+    "weapons": {
+      "label": "Silah studiyası",
+      "blurb": "Silahlar, əşyalar və power-up-lar yaradın və onları 3D sınaq poliqonunda sınayın."
+    },
+    "skins": {
+      "label": "Skin studiyası",
+      "blurb": "Silahlar, oyunçu modelləri və əllər üçün öz görünüşünüz: şəkillər, rənglər və stikerlər, 3D-də canlı."
+    },
+    "classes": {
+      "label": "Sinif studiyası",
+      "blurb": "Scout və ya Tank kimi öz oyunçu növlərinizi yaradın, istənilən oyun rejimi üçün."
+    },
     "creatures": {
       "label": "Məxluq studiyası",
       "blurb": "Rejimlərin üstünüzə göndərdiyi məxluqları yaradın: zombilər, yadplanetlilər, turellər və bosslar, dalğaları ilə."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Xəritə simulyatoru",
-      "blurb": "Botlar xəritədə bir neçə dəqiqəlik matç oynayır; hesabat harada döyüşdüklərini, aşağı düşdüklərini, ilişib qaldıqlarını və heç getmədikləri yerləri göstərir."
+      "blurb": "Botlar gözdən uzaqda tam matç oynayır, hesabat isə harada döyüşdüklərini, düşdüklərini, ilişdiklərini və heç getmədikləri yerləri göstərir. Test oyunu isə sizin özünüzün oynamağınızdır."
     },
     "navfix": {
       "label": "Nav düzəldici",
@@ -94,9 +110,13 @@
       "label": "Callout-lar",
       "blurb": "Xəritədəki yerlərə ad verin ki, botlar harada olduqlarını desin və sizin nəyi nəzərdə tutduğunuzu başa düşsün."
     },
+    "tactics": {
+      "label": "Taktika",
+      "blurb": "Xəritə üçün plan qurun: kim hara gedir, nə vaxt gözləyir, nə atır. Botlar onları icra edir."
+    },
     "radar": {
       "label": "Radar yaradıcı",
-      "blurb": "Xəritənin radarını yaradın: tamaşaçıların və HLTV izləyicilərinin gördüyü, xəritədən çəkilən yuxarıdan görünüş."
+      "blurb": "Xəritənin radarını (radar şəklini) yaradın: tamaşaçıların və HLTV izləyicilərinin gördüyü, xəritədən çəkilən yuxarıdan görünüş."
     },
     "playercfg": {
       "label": "Nişangah və konfiq",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Rejim balansı",
       "blurb": "Botlar rejimi hər çətinlikdə bir neçə dəfə oynayır; hansı tərəfin daha çox və nə qədər qalib gəldiyinə baxın."
+    },
+    "botchat": {
+      "label": "Bot çatı",
+      "blurb": "Botlar nə deyir: bütün sətirlərə baxın, sətirləri söndürün və öz sətirlərinizi yazın, kimin və nə vaxt dediyi ilə birlikdə."
     }
   },
   "replaysComeMapSimulator": "Təkrar baxışlar Xəritə simulyatorundan gəlir: botlar xəritədə oynayır, siz isə hara getdiklərinə baxırsınız.",

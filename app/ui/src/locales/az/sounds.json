@@ -116,6 +116,8 @@
   "moved": "Köçürüldü",
   "nameOn": "{{name}}: açıq",
   "nameOff": "{{name}}: bağlı",
+  "turningOn": "Açılır: {{name}}…",
+  "turningOff": "Bağlanır: {{name}}…",
   "byAuthor": "müəllif: {{author}}",
   "nextMapNote": "Səs dəyişiklikləri növbəti xəritədə başlayır.",
   "turning": {

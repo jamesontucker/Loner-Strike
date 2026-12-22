@@ -194,5 +194,10 @@
     "saving": "Yadda saxlanılır…"
   },
   "saved": "Yadda saxlanıldı.",
+  "onDisk": {
+    "text": "Bu səhifə oxuyandan sonra {{label}} ayarları dəyişib (oyun bağlananda konfiqini yadda saxlayır). Yeni ayarlardan başlansın, yoxsa seçimləriniz saxlansın? Seçimlərinizi yadda saxlasanız, dəyişənlərin üzərinə yazılacaq.",
+    "reload": "Yeni ayarları işlət",
+    "keep": "Seçimlərimi saxla"
+  },
   "seeThrough": "Şəffaf"
 }
