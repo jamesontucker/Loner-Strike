@@ -771,6 +771,16 @@ whole files 10x with logging + the play set with traces running.
   - Verdict: the r24 wk1 red (portals, File > New map stuck at "stable") did not reproduce. Same family as studio-3d:147.
 - careerfix's head is 9276b176a: Locker room names in 2dea5df75; 9276b176a fixes the test reading plan files after the app deleted them. local_bench_real PASSED. botcaller played fully (6/6 calls picked as called), but red on that test bug. Reruns on 9276b176a pending.
 
+## **install-r65b = feat14 5b141ebd4** (cut 02:20, 2026-12-22; local tag install-r65b) = install-r65 7fa44fa5a + every r65b merge above + careerfix 33818c408
+- careerfix's nights on 33818c408, from its chain.log: local_bench_night_real PASS 01:52 (7 called, 8 said, the before-live suggestion made); local_botcaller_real PASS 02:11 (6 said, 4 picked as called, the own-words overrule ran); local_bench_real PASS 23:58.
+  - Asked careerfix: is the before-live "Eco rush B" (picked-as-called false) expected, and is the r3 overlay miss allowed?
+- Text checks on the merged head (Mac): i18n-check, i18n-rust, game-to-app, studio-nodes, botlang-choices, keys, us-english all 0.
+- Trees: inst-c13\src + rel21\src (CRLF) and wt-r65b synced. A blob check of the 130 files changed since 7fa44fa5a: 0 differ (wt-r65b: only the ledger).
+- Started 02:2x: inst24 (pkg24), rel25n (NSIS -Pin install-r65b), b25 (track B: winbench-r62 both engines, the bots config large+small, WebKit Career/Play/nav).
+- INFERNO rerun a (personinf, r65 tree wt-120lf, brain ls31) holds the NIGHT-lock from 02:16.
+- After it: sync wt-120lf to r65b, then r25a 5b141ebd4 (track A: plugins + i18n/tsc, selftests, r25g cargo/MCP/sugdead in parallel, person24 with INFERNO second run, held + co-op coach), then r25vg.
+- Not open any more (coordinator): the ZE escape A/B, which the owner cancelled ("we made the zombies better so 50% is fine").
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
