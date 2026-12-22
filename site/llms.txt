@@ -1,6 +1,6 @@
 # Loner-Strike: Human-like bots, map & mode tools, and servers for CS 1.6 + CZ
 
-> Loner-Strike is a free, open-source (GPL-3.0) desktop app for Counter-Strike 1.6 and Counter-Strike: Condition Zero on Steam. It makes bots play like people, installs classic community mods patched so bots can play them, adds its own modes (Last Stand and Battle Royale), and gives you one control panel for your own game or a dedicated server, including from your phone. Version 1.0 adds Tools for making things (a map editor that compiles and playtests with bots, Game Mode Studio, Plugin Studio and more), a Community browser for sharing maps and modes, and an MCP connector for AI coding agents. Version 1.1 added Linux and the Steam Deck and smarter bots. Version 1.2 adds Weapon Studio and Class Studio, six game modes, AI Conversation and voice for the bots, and 45 languages. Windows, Mac through CrossOver, and Linux and the Steam Deck. Made by nanoshrine.
+> Loner-Strike is a free, open-source (GPL-3.0) desktop app for Counter-Strike 1.6 and Counter-Strike: Condition Zero on Steam. It makes bots play like people, installs classic community mods patched so bots can play them, adds its own modes (Last Stand and Battle Royale), and gives you one control panel for your own game or a dedicated server, including from your phone. Version 1.0 adds Tools for making things (a map editor that compiles and playtests with bots, Game Mode Studio, Plugin Studio and more), a Community browser for sharing maps and modes, and an MCP connector for AI coding agents. Version 1.1 added Linux and the Steam Deck and smarter bots. Version 2.0 adds Career (a clan through the 2000s scene), bots you can talk to out loud with AI Conversation and voices of their own, a smarter bot brain, Practice, an in-game overlay, Weapon, Class and Skin Studio, eight new modes and 45 languages. Windows, Mac through CrossOver, and Linux and the Steam Deck. Made by nanoshrine.
 
 Key facts:
 
@@ -15,13 +15,17 @@ Key facts:
 
 - [Website](https://lonerstrike.com/): what it does, screenshots, download and FAQ
 - [Full details for AI assistants](https://lonerstrike.com/llms-full.txt): features, setup, servers and FAQ in plain text
-- [Docs](https://lonerstrike.com/docs): setup, the app, the bots, game modes, every tool, servers, Community, AI agents, in-game commands and troubleshooting
-- [What's new in 1.2](https://lonerstrike.com/docs#whats-new): weapons, classes, new modes, talking with the bots and 45 languages
+- [Docs](https://lonerstrike.com/docs): setup, playing, the bots and talking to them, Career, the modes, Practice, every tool and studio, hosting, Community, specs, AI agents, in-game commands and troubleshooting
+- [What's new in 2.0](https://lonerstrike.com/docs#whats-new): Career, talking to the bots, the 2.0 bot brain, Practice, the overlay, the studios, new modes and 45 languages
+- [Career](https://lonerstrike.com/docs#career): leagues, match nights, the three ways to play, the Locker room and co-op
+- [Practice](https://lonerstrike.com/docs#practice) and [the overlay](https://lonerstrike.com/docs#overlay)
+- [What your computer needs](https://lonerstrike.com/docs#specs): minimum and recommended specs for the AI features, measured and estimated
 - [Weapon Studio](https://lonerstrike.com/docs#weapon-studio): your first custom weapon in 5 minutes, then [every section](https://lonerstrike.com/docs#weapon-sections)
 - [Class Studio](https://lonerstrike.com/docs#class-studio): your first player class, abilities and their keys
-- [Talking to the bots](https://lonerstrike.com/docs#talking-to-bots), [AI Conversation](https://lonerstrike.com/docs#ai-conversation) and [voice](https://lonerstrike.com/docs#voice)
+- [Talking to the bots](https://lonerstrike.com/docs#talking-to-bots), [AI Conversation](https://lonerstrike.com/docs#ai-conversation), [voice](https://lonerstrike.com/docs#voice) and [bot voices](https://lonerstrike.com/docs#bot-voices)
 - [Map hints and callouts](https://lonerstrike.com/docs#map-hints): showing bots where to camp or build, and importing waypoints
-- [Jailbreak, Racing and more](https://lonerstrike.com/docs#new-modes) and [Base Builder](https://lonerstrike.com/docs#base-builder)
+- [All the modes and mode groups](https://lonerstrike.com/docs#game-modes), [Jailbreak, Racing, Death Race and more](https://lonerstrike.com/docs#new-modes) and [Base Builder](https://lonerstrike.com/docs#base-builder)
+- [Skin Studio](https://lonerstrike.com/docs#skin-studio) and [Export for any server](https://lonerstrike.com/docs#studio-export)
 - [Map editor](https://lonerstrike.com/docs#map-editor) and [Game Mode Studio](https://lonerstrike.com/docs#game-mode-studio): making maps and modes
 - [Connect an AI agent](https://lonerstrike.com/docs#mcp): MCP setup for Claude Code, Codex, OpenCode, Cursor and others
 - [Community](https://lonerstrike.com/docs#community): sharing and trying creations
