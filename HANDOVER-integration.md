@@ -549,6 +549,9 @@ r14 time-out, zelong2 r13 1 escape vs r14 0 -> the r14 lineage escapes less ofte
 all 14 ZE navs v5, no ID > 1,000,000, no link to 0/missing, no missing approach/encounter/spot -> the hardening is a NO-OP on every ZE nav (dustwood 287 areas /
 664 links, never analyzed; glacial 880 / 3451, 13714 encounters). Ladder code + .lsv I/O unchanged r13..f5b; the rest of r13->f5b is Mode()-gated, r13-order
 hold-fire in ZE, plan/Career-only or trace tags. Nav suspect RULED OUT. Same-session escape A/B (dustwood + glacial, 4 x 600 s alternating) ends ~20:05.
+## Bench -> VPS agent (~20:00): linuxfix2 handed testbench_ubuntu over with the plain final-pin .deb /home/nerv/linuxfix2/ls-r65-7fa44fa5a.deb sha256
+6d1c39ee9dd68d0507215ecdb50e5920bb4dcbc5c00876d3b59520b68a3cfd81. Esc work paused, uncommitted (~/loner-strike-linuxesc linuxesc-120 at 7fa44fa5a + debug copy):
+resumes when NERV is back on Ubuntu after winfix.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
