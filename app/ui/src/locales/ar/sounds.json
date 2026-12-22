@@ -132,6 +132,8 @@
   "moved": "تم النقل",
   "nameOn": "{{name}}: مفعّل",
   "nameOff": "{{name}}: معطّل",
+  "turningOn": "جارٍ تفعيل {{name}}…",
+  "turningOff": "جارٍ تعطيل {{name}}…",
   "byAuthor": "بواسطة {{author}}",
   "nextMapNote": "تغييرات الصوت تبدأ من الخريطة التالية.",
   "turning": {

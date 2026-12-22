@@ -104,5 +104,8 @@
   "clipStopping": "جارٍ الإيقاف…",
   "clipSaved": "تم الحفظ: {{file}} ({{size}} MB)",
   "clipTooBig": "أكبر من حد Discord البالغ 10 MB: اختر جزءًا أقصر.",
-  "clipNoFfmpeg": "المقاطع تحتاج ffmpeg، وهو غير موجود. أعد تثبيت التطبيق."
+  "clipDownloading": "جارٍ تنزيل ffmpeg… {{got}} من {{total}} MB",
+  "clipFirstTime": "إن لم يكن ffmpeg مثبّتًا، يُنزّله أول مقطع (نحو 30 MB).",
+  "clipRetry": "إعادة المحاولة",
+  "clipUsingInstalled": "يُستخدم ffmpeg المثبّت لديك."
 }

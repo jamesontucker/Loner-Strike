@@ -133,7 +133,6 @@
   "documentCouldntLoaded": "تعذّر تحميل هذا المستند.",
   "fileReadSaveCopy": "هذا الملف للقراءة فقط: احفظ نسخة في «بلجناتي» أولًا، ثم جرّب ذلك",
   "tryGameSeeRun": "جرّب {{name}} في لعبتك لتراه يعمل هنا. تظهر أيضًا السطور الأقدم عنه.",
-  "tryMyGame": "تجربة في لعبتي",
   "typeName": "اكتب اسمًا.",
   "useLettersNumbers": "استخدم حروفًا وأرقامًا و- و_.",
   "useLettersNumbersName": "استخدم حروفًا وأرقامًا و- و_ فقط في الاسم (بلا مسافات).",
@@ -171,6 +170,8 @@
   "menuPlayersOpenGuns": "قائمة يفتحها اللاعبون بـ /guns ويختارون منها.",
   "timer": "مؤقت",
   "somethingEveryMinuteOnce": "شيء كل دقيقة، ومرة بعد 5 ثوانٍ من انضمام لاعب.",
+  "weaponTemplate": "سلاح مخصص",
+  "weaponTemplateBlurb": "يتفاعل مع الأسلحة المخصصة من استوديو الأسلحة: إصابة، وقتل، وغرض التُقط أو استُخدم.",
   "nameWord": "الاسم",
   "fromIncludeFilesCount_zero": "من loner.inc وls_components.inc، دون ملفات include في لعبتك. {{nothing}}",
   "fromIncludeFilesCount_one": "من ملف include واحد في لعبتك، وloner.inc وls_components.inc. {{nothing}}",
@@ -192,9 +193,8 @@
     "game": "بلجنات اللعبة",
     "include": "ملفات include"
   },
-  "barInfo": "الحفظ يحتفظ بالنسخة السابقة («السجل»). «تجميع» يفحصه؛ و«تجربة في لعبتي» تضعه في لعبتك وتعيد تشغيل الخريطة. {{save}} للحفظ، {{compile}} للتجميع.",
+  "barInfo": "الحفظ يحتفظ بالنسخة السابقة («السجل»). «تجميع» يفحصه؛ و«تجربة اللعب» تضعه في لعبتك وتعيد تشغيل الخريطة. {{save}} للحفظ، {{compile}} للتجميع.",
   "noHistory": "لا توجد نسخ سابقة بعد: تُحفظ بدءًا من أول مرة يُحفظ فيها الملف هنا.",
-  "communityShareNote": "«المجتمع» لا يقبل البلجنات. لمشاركة بلجن، انشر ملف .sma الخاص به على GameBanana أو AlliedModders بنفسك ({{show}} في «المزيد»). لمشاركة وضع هنا، اصنعه في <studio>استوديو أوضاع اللعب</studio>.",
   "wholePlugin": "بلجن كامل",
   "fromTemplate": "من قالب",
   "guideWhat": {
@@ -275,5 +275,8 @@
   "draftFiles_two": "ملفّا بلجن",
   "draftFiles_few": "{{count}} ملفات بلجن",
   "draftFiles_many": "{{count}} ملفًا للبلجن",
-  "draftFiles_other": "{{count}} ملف بلجن"
+  "draftFiles_other": "{{count}} ملف بلجن",
+  "publishNo": "«المجتمع» لا يقبل البلجنات: لا يُشارك هناك أي شيء يشغّل كودًا. يمكنك نشر ملف .sma على GameBanana أو AlliedModders بنفسك («إظهار في…» ضمن «المزيد»)، أو صنع الوضع في استوديو أوضاع اللعب لنشره.",
+  "sendNo": "البلجنات لا تُرسل إلى الخوادم من هنا: «تصدير…» يصنع الملف لتضعه على خادم بنفسك.",
+  "exportMenuNote": "ملف فيه البلجن، لإرساله إلى أحدهم أو وضعه على خادم"
 }
