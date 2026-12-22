@@ -662,6 +662,16 @@ whole files 10x with logging + the play set with traces running.
 - careerfix-120 f17554966 is merged into feat14 as dc25f9477. It holds the Career overlay plan list and plan line, gm_tactics plan words, and the standin.py reconnect fix. Its interim gates are green: cargo career:: 446/0/34 ignored, tsc and i18n 0, career-overlay Chromium 18/18 and WebKit 9/9, gm_tactics selftest 19/0. I merged it before its three real nights (local_botcaller_real, local_bench_real, local_bench_night_real, queued under NIGHT-lock after COOPCOACH). The r65b pin waits until they pass.
 - readme-200 (e29a68edf README, e9aaa84c4 CREDITS.md) merges after the review install. CREDITS.md is not packaged: it is not in the Tauri resources or the PC packaging scripts, and the app and site link to it on GitHub main.
 
+## r65b: Setup guard for the features answer (d65b09572, 2026-12-21 22:30)
+- The r24 full suite has winbench-r62:164 (r62-7) red in large and small. After Finish setup, Setup crashed with "Cannot read properties of undefined (reading 'models')" at `feat?.space.models.free`: the spec didn't answer /api/features, so app-fakes returned {}. The coordinator asked for both fixes, a guard in the product and the spec answer, plus a check of every other unguarded nested read.
+- d65b09572:
+  - useFeatures (Downloads.tsx) takes only an answer with every part the pages read (featuresOk). An error's answer (a 400 comes through as JSON) or an empty one becomes a failed load, so the last good answer stays.
+  - Setup reads `feat?.space?.models` and shows no space line without it.
+  - r62-7 answers /api/features like the real app does, and two new tests cover a failed and an empty features answer.
+- The other readers of the features answer: Setup (all of it), Settings › Downloads (machineText(d.machine) was unguarded; its own check only covered ai, speech, orders and voices) and AiSpecs (machineParts(f.machine) was unguarded). All are now covered by featuresOk. Nothing else fetches /api/features.
+- Targeted run t1 on the PC: F:\ls-dev\wt-r65b (git archive of d65b09572, node_modules junction to wt-120lf), stub API on 8597, Vite on 5597 with its own cache. It runs tsc plus 12 specs that reach Setup or the features pages (large+small) and 4 of them in WebKit. Log: F:\ls-dev\c13\tg65b\t1.log.
+- full3of3r24 finished: 979 passed, 1 failed (r62-7), 67 skipped.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
