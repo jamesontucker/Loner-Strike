@@ -11,7 +11,7 @@
     "ban": "Banear",
     "isBanned": "{{player}} está baneado",
     "banning": "Baneando a {{player}}…",
-    "aTimedBanAlsoEnds": "Un ban temporal también termina si el servidor se reinicia.",
+    "timedBanKept": "Se mantiene tras reinicios y actualizaciones: Loner-Strike lo vuelve a aplicar mientras está abierto.",
     "banWeek": "¿Banear a {{player}} por una semana? Si está jugando, se lo kickea. {{note}}",
     "banGood": "¿Banear a {{player}} para siempre? Si está jugando, se lo kickea. {{note}}"
   },
@@ -55,11 +55,11 @@
     "startOverClearsEveryPlayers": "Empezar de cero<span>Borra las estadísticas y el rango de todos los jugadores, aquí y en /rank y /top15 del juego.</span>",
     "resetting": "Restableciendo…",
     "botsLeftOut_one": ", {{count}} entrada de bot fuera",
-    "botsLeftOut_other": ", {{count}} entradas de bots fuera",
     "botsLeftOut_many": ", {{count}} entradas de bots fuera",
+    "botsLeftOut_other": ", {{count}} entradas de bots fuera",
     "players_one": "{{count}} jugador",
-    "players_other": "{{count}} jugadores",
     "players_many": "{{count}} jugadores",
+    "players_other": "{{count}} jugadores",
     "matches": "Partidas 5v5"
   },
   "statDetail": {
@@ -113,8 +113,8 @@
     "removing": "Quitando…",
     "remove": "Quitar",
     "removeHandled_one": "¿Quitar el reporte resuelto?",
-    "removeHandled_other": "¿Quitar los {{count}} reportes resueltos?",
-    "removeHandled_many": "¿Quitar los {{count}} reportes resueltos?"
+    "removeHandled_many": "¿Quitar los {{count}} reportes resueltos?",
+    "removeHandled_other": "¿Quitar los {{count}} reportes resueltos?"
   },
   "modTab": {
     "unmute": "¿Quitarle el silencio a {{player}}?",
@@ -156,8 +156,8 @@
     "clickAWordToRemove": "Haz clic en una palabra para sacarla de la lista. Los cambios cuentan en cuanto guardas, sin cambiar de mapa.",
     "tapAWordToRemove": "Toca una palabra para sacarla de la lista. Los cambios cuentan en cuanto guardas, sin cambiar de mapa.",
     "onList_one": "{{count}} palabra en la lista.",
-    "onList_other": "{{count}} palabras en la lista.",
     "onList_many": "{{count}} palabras en la lista.",
+    "onList_other": "{{count}} palabras en la lista.",
     "nothing": "Nada",
     "unmutingBusy": "Quitando el silencio…"
   },
@@ -327,11 +327,11 @@
   },
   "time": {
     "inMinutes_one": "en {{count}} minuto",
-    "inMinutes_other": "en {{count}} minutos",
     "inMinutes_many": "en {{count}} minutos",
+    "inMinutes_other": "en {{count}} minutos",
     "inHours_one": "en {{count}} hora",
-    "inHours_other": "en {{count}} horas",
-    "inHours_many": "en {{count}} horas"
+    "inHours_many": "en {{count}} horas",
+    "inHours_other": "en {{count}} horas"
   },
   "labels": {
     "banPlayer": "Banear a {{player}}",

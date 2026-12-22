@@ -697,3 +697,176 @@ Leetspeak. Cheat names stay English (wallhack, aimbot, no recoil...).
 | stock maps | mapas originales | |
 | AMXX compiler diag: array / tag / deprecated / indentation | array / tag / obsoleto / sangría | |
 | hosts (people) | quienes hostean / el host | |
+
+## 2.0 terms
+
+Settled 2026-12-21 from terms-2.0.md. Use only these words everywhere (sidebar, tabs, titles,
+sentences, server.json, in game). Career parody names (leagues, World Cyber Gathering, clans,
+handles, cups, sponsors, sites, IRC channels) stay untranslated (career-names.md).
+
+- Career → **Career** (name, never "carrera"). Feminine like "carrera": "tu Career", "una Career
+  nueva", "la Career"; the mode is "el modo Career".
+- Careers (list) → Careers ("tus Careers", "las Careers"; plural with -s like "kills")
+- New career → Nueva Career (button/title); "empezar una Career nueva" in sentences
+- Home (tab) → Inicio
+- The week / Week → La semana / Semana
+- Locker room → Vestuario (the clan's IRC chat; neutral sports word in both regions)
+- Team (tab) → Equipo
+- League → Liga
+- Web (tab) → Web
+- Career settings → Configuración de la Career
+- Living world → Mundo vivo; presets Focused / Lively / Full → Enfocado / Animado / Completo
+- Custom world → Mundo personalizado
+- clan → clan (el clan, los clanes); never "club" or "gremio"
+- clan tag → clan tag (shipped row)
+- clan fund → fondo del clan ("el fondo"; members "aportan")
+- night → noche (one evening's game: "noche de liga", "noche de scrim", "noche de copa")
+- match night → noche de liga (counts for the table)
+- scrim → scrim (glossary)
+- rest night / free day → noche libre / día libre
+- Play it / Watch / Let bots play → Jugarla / Mirar / Que jueguen los bots
+- hidden server → servidor oculto
+- Match simulation → Simulación de partidas: Rápida / Ligera / Equilibrada / Completa
+- Tryouts (page) → Pruebas ("hacer pruebas", "probar candidatos")
+- Transfers → Transferencias (neutral; "fichajes" reads Spain-only, "pases" LatAm-only)
+- roster lock → cierre de roster ("roster" is what Spanish-speaking esports says)
+- ringer → stand-in (el/un stand-in; esports word in both regions; not "suplente", that is bench)
+- bench → suplente (the player) / "en el banco" (position); label "Suplente"
+- Captain / Coach → Capitán / Coach (players and casters say "coach")
+- caller / In-game leader (IGL) → caller / IGL (líder in-game) ("el que da las calls")
+- Entry, AWPer, Lurker, Support, Anchor → kept English: Entry, AWPer, Lurker, Support, Anchor
+- morale / form / nerve → moral / forma (en racha / estable / algo frío) / temple
+- Played together (chemistry) → Jugaron juntos (química)
+- Scrim reputation → Reputación en scrims
+- rival / Rival skill → rival / Nivel de los rivales: Suave / Normal / Duro
+- Consequences → Consecuencias: Relajadas / Estándar / Hardcore
+- Pace → Ritmo: Tu propio ritmo / Tiempo real
+- Open, Main, Premier, Invite → kept (division names)
+- playoffs / semifinal / final / table → playoffs / semifinal / final / tabla de posiciones
+  (short "Posiciones"; plain "la tabla" stays the TAB scoreboard)
+- Weekend cup / Regional cups → Copa de fin de semana / Copas regionales
+- World Cyber Gathering → kept
+- Hall of Fame / Legacy / finale → Salón de la Fama / Legado / temporada final ("el final de la historia")
+- Trophy cabinet / Scoreboards → Vitrina de trofeos / Tablas finales (screenshots of the final TAB)
+- Gear → Equipamiento (never "Equipo": that is the team)
+- Away → Ausencias / ausente
+- Make a player → Crear jugador
+- Co-op / officer → Co-op ("jugar en co-op") / oficial (friend with admin rights in the clan)
+- Practice → Práctica (sidebar); verb "practicar" / in Career "entrenar los planes"
+- Drills → Ejercicios: Granadas, Prefire, Retakes, Calentamiento de aim y DM, Ejecuciones
+- Dry run → Ensayo
+- Practice match / sparring clan → Partida de práctica / clan sparring
+- Lineup library / Jump throw key → Biblioteca de lineups / Tecla de jumpthrow
+- Tactics (tool) → Tácticas
+- plan / Playbook / Saved throws → plan / Jugadas ("libro de jugadas" in sentences) / Granadas guardadas
+- Plan trail → Rastro del plan
+- Quick play → Partida rápida
+- Match reviews / the coach → Análisis de partidas / el coach
+- Quick bot test → Prueba rápida con bots
+- test range → campo de tiro
+- Weapon Studio / Class Studio / Skin Studio → Estudio de armas / Estudio de clases / Estudio de skins
+- Weapons & items → Armas y objetos
+- base weapon → arma base
+- class → clase
+- power / ability → poder / habilidad (an ability fires up to 4 powers)
+- sticker / recolor → sticker / recolorear (noun "cambio de color")
+- Mode balance / Bot people / Bot chat → Equilibrio de modos / Personas de los bots / Chat de los bots (shipped)
+- AI Conversation → Conversación con IA (shipped name, always)
+- Bot voices → Voces de los bots
+- voice pack / pack lines / live lines → pack de voces / frases del pack / frases en vivo
+- Talk vs type → Hablar o escribir
+- Mic spammers → Spammers de micro
+- Men and women → Hombres y mujeres
+- Memory / Bots remember you → Memoria / Los bots te recuerdan
+- Bot friends → Bots amigos
+- looks (Photo, Model, Voice) → apariencia (Foto, Modelo, Voz)
+- AI & voice (server tab) → IA y voz (shipped)
+- Overlay / overlay key → overlay (el overlay) / tecla del overlay (what gamers say)
+- In-game menu → Menú en el juego
+- Phone page / Use on your phone → Página del teléfono / Usar en tu teléfono (shipped settings:phone.title)
+- borderless window → ventana sin bordes
+- Share / share card → Compartir / tarjeta para compartir
+- Steam Deck controls → Controles de Steam Deck
+- Get maps & more (page) → Descargar mapas y más; Library (hub group) → Biblioteca ("tu Biblioteca")
+- invalid solid / Triangulate (map editor) → sólido inválido / Triangular
+- Terrain tool / heightmap / surf ramp (map editor) → Terreno / heightmap (mapa de alturas) / rampa de surf
+- sky box / texture lights / compile profile / switches → skybox / luces de textura / perfil de compilación / parámetros
+- Timings (map editor panel) → Tiempos; Weapon test (Map simulator) → Prueba de arma; Time to kill → Tiempo para matar
+- sign (a player, Career) → reclutar ("Reclutarlo" / "Reclutarla"; never "fichar", Spain-leaning)
+- derby / grudge (rivalry tags) → clásico / revancha (CLÁSICO / REVANCHA in caps tags)
+- forfeit / no-show → abandono ("por abandono") / no se presentó
+- cheating claim; Cleared / Not proven / Guilty → acusación de trampa; Absuelto / No probado / Culpable
+- entry fee / runner-up / prize money → inscripción / subcampeón / premio en dinero
+- World Cyber Gathering ({{worldLan}}) takes "el" (el evento): "viajar al {{worldLan}}", "la LAN del {{worldLan}}"
+- Spray pool (bots) → Sprays de los bots; soundboard, shoutbox kept
+- Create / Host (sidebar groups) → Crear / Hostear ("Crear > Estudio de modos", "Hostear › Nuevo servidor")
+- ready check (co-op) → confirmación ("Iniciar la confirmación"; answers Listo / Hoy no puedo)
+- Build a drill (Practice) → Crear un ejercicio; drill spots → puntos
+- speech model / order model / phrase matcher → modelo de voz a texto / modelo de órdenes / reconocedor de frases
+- Mode groups → Clásico, Deathmatch, Una sola arma, Zombies, Supervivencia, Movimiento, Fiesta, RPG, Más modos
+- Derby night (rival) → clásico ("los clásicos se juegan más calientes"); off-season → receso (de temporada)
+- forfeit → derrota por abandono ("se da por perdida"); not "forfeit", "W.O." or "incomparecencia" (app-02)
+- no-show → no presentarse ("{{count}} veces sin presentarse", rep level "No se presenta") (app-02)
+- sign (a player) / take over (a clan) → reclutar / tomar el mando de; never "fichar" (app-02)
+- overrule (the caller) → pasar por encima (de él/ella) (app-02)
+- poaching → robo de jugadores; "Poaching and transfers" = Robos de jugadores y transferencias (app-02)
+- transfer file (.lscareer, move to another computer) → archivo de traspaso (app-02)
+- tier (league editor) → división ("Tier {{n}}" = División {{n}}) (app-02)
+- carry-overs (new career after the finale) → herencia ("Nueva Career con herencia") (app-02)
+- crest / jersey / decal / MVP trim → escudo / camiseta / calcomanía / detalles dorados de MVP (app-02)
+- PUG / pickup game (Career, #pickup) → mix (glossary row), channel name #pickup kept (app-02)
+- custom weapon (Weapon Studio) / alt fire / take out (a weapon) → arma personalizada / disparo secundario / sacar; node titles "Arma personalizada disparada / comprada / en mano" (nodes-01)
+- Class Studio powers (node choices) → nouns: Lentitud, Congelamiento, Quemadura, Veneno, Marca (brillo rojo), Empuje, Curación, Velocidad, Escudo, Daño extra, Invisibilidad, Gravedad, Doble salto, Trepar paredes, Jetpack; Strength → Intensidad (nodes-01)
+- hint kind Base spot → Punto de base; Hint nodes "Hint más cercano / aleatorio / Todos los hints" (nodes-01)
+- Jailbreak/Race/ZE nodes: warden "Simon" (Nuevo Simon, Simon actual), rebel "rebelde", order "orden" (choices infinitive: Quedarse donde están, Seguir al Simon), lap "vuelta", place "puesto", finish "meta"; zombie spelled "zombie" (nodes-01)
+- fence (gamelimits, sandbox on a Linux machine) → encierro ("el encierro del juego"; matches servers:serverDetails) (rust-01)
+- weapon behavior / trigger (event) / item / Kind → poder / disparador / objeto / Tipo ("Hasta 4 poderes por disparador", "pon Tipo en objeto"); matches classes "Disparadores pasivos" (rust-01)
+- English `{{s}}` verb suffix (tools.classes.removeUsed*, share.stillUsed: "s" for one user) → impersonal "se usa en {{users}}" plus "Quizá{{s}} convenga…" (quizá/quizás both correct) (rust-01)
+- Jump to (quick search, nav:jump) → Ir a ("escribe el nombre de la opción en Ir a") (app-06)
+- weapon node titles On Weapon Fire / On Weapon Hit / On Projectile Land / Set Class → Arma disparada / Arma impactó / Proyectil aterrizó / Fijar clase (app-06)
+- Weapon Studio stats: recoil / spread / pellets / clip / spare ammo / fuse / homing / alt fire → retroceso / dispersión / perdigones / cargador / munición de reserva / mecha / teledirigido / disparo secundario (app-06)
+- weapon vs item (Weapon Studio) → arma / objeto; ZP "extra items" → ítems extra; behavior/power → poder (as classes); knockback → empuje (ZP table column "Knockback") (app-06)
+- Skin Studio recolor modes Tint / Hue / Color → Tinte / Matiz / Color; sticker Mirror → Espejar; model slots → Primera persona / En las manos / En el suelo / Modelo de jugador (app-06)
+- Export for any server → Exportar para cualquier servidor (app-06)
+- Tactics: stop / spot / hold → parada / punto / aguantar; plan templates keep the CS names (Rush, Execute, Split, Default, Fake, Stack, Eco rush, Anti-eco) (app-06)
+- Share card: caption / Story / squad → texto / Historia / grupo (app-06)
+- named bot / Named bots (People) → bot con nombre / Bots con nombre; Mic spam (per bot) → Spam de micro (app-05)
+- off-night (practice counted for Career) → noche libre (same as coop) (app-05)
+- Rethrow / Flash check / Path preview (Practice) → Volver a tirar / Prueba de flash / Vista de trayectoria; era demos → demos de la época (app-05)
+- Pin / Unpin (overlay) → Fijar / Soltar; Jump to… (page search) → Ir a… (app-05)
+- Mode option labels quoted in rules notes (match them in loner_es.txt GMS_*_V): micspam Pocos / Algunos / Muchos; De vez en cuando / A menudo / Sin parar; bb_unlocks Clásico / Más rápido / Todo abierto; sh_savexp Guardado / Solo este mapa; hns_removedoors Quitadas / Se mantienen; br_dropin Caer desde el cielo / En el suelo; ls_ammo_scarce Escasa / Normal; gm_botvoice_talk "Como en un pub" (app-05; short option label; bare "público" reads as audience). In sentences, pub server stays "servidor público" as shipped (line 97)
+- avoid "corrida" for a run (vulgar/bullfight in Spain): KZ run = recorrido (app-05)
+- Get ready (Career button) / Open tonight → Prepárate / Abrir la noche (app-03; lead: the buttons say «Prepárate»)
+- scrim gender → masculine: "el scrim", "un scrim", "scrims jugados" (app-03)
+- Lineup (step) / Scout them → Alineación / Estudiar al rival; the five / Tonight's five → los cinco / Los cinco de esta noche (app-03)
+- match week (fund costs) → semana de liga; "it's settled" chips: Promesa, Plan, Discusión, Elogio, Broma, Apodo, Pedido (app-03)
+- Weapon Studio event nodes: On Alt Fire / Projectile Touch / Bounce / Weapon Reload / Equip / Kill / Item Used → Disparo secundario / Proyectil tocó / Proyectil rebotó / Recarga de arma / Arma sacada / Arma mató / Objeto usado; pocket (carried items) → bolsillo (nodes-01)
+- Class nodes: On Class Chosen / On Ability Used / Get Class / Class Is / Use Ability / Reset Ability Cooldown → Clase elegida / Habilidad usada / Clase del jugador / ¿Es de la clase? / Usar habilidad / Reiniciar cooldown de habilidad; Apply Power / Clear Powers / Has Power → Aplicar poder / Quitar poderes / ¿Tiene el poder?; classes "How players get one" → Cómo la consiguen los jugadores (nodes-01)
+- Jailbreak nodes as in loner_es.txt: prisoner / guard → preso / guardia; last request → último deseo; kill on sight → se le mata a la vista (rebelde); Hide and seek → Escondidas; Bot Say → Bot: decir (nodes-01)
+- "How players get one" (classes setting, quoted in Studio nodes) → **Cómo la consiguen los jugadores** (lead)
+- Career match ritual (in game): LIVE ON %d, "LIVE! LIVE! LIVE!", "Good luck, have fun", MATCH POINT kept in English; OVERTIME → TIEMPO EXTRA; CHAMPIONS → CAMPEONES (game-01)
+- bombsite → sitio everywhere, app and Practice text ("Ve al sitio %s", "Aguanta el sitio %s"; lead: shipped es uses sitio); saved throw (Tactics, /savethrow) → granada guardada ("Granada "%s" guardada") (game-01)
+- frost grenade (ZP / Fun) → granada de hielo; Death Race mode name kept; slipstream → rebufo (game-01)
+- cheating claim (verb, Career) → acusar ("Solo puedes acusar a un clan que te ganó"; "Una acusación por temporada") (rust-01)
+- memorial / Graveyard (dead clan) → homenaje / Cementerio (rust-01)
+- scrapbook card (co-op) → tarjeta en Tablas finales (rust-01)
+- Bot chat (botchat-01): Jailbreak warden lines say "ultimo deseo" (lr kept as the short form), kos / freeday / freekill kept as pub slang, "simon dice", "luz roja luz verde"; Locker room {said}/{ask}/{plan} arrive in English, so lines frame them as "en el irc: {said}", "hoy toca: {ask}", "{plan}, como quedamos"; {job} sits at the end after a comma ("a mi me pasa igual, {job}") so every style.ini form reads
+- Talk to the bots (voice feature) → Hablarles a los bots (shipped label); Downloads & features (Settings page) → Descargas y funciones (app-06)
+- Weapon Studio: crossbow bolt (projectile) → virote; fire modes Semi / Auto / Ráfaga / Bombeo / Cerrojo; spread kinds Láser / Cono / Patrón; Part only → Solo parte; fuse → mecha (app-06)
+- ZP "ammo packs" → ammo packs (as ZP servers say); Shop prices (LST) → Precios de la tienda (app-06)
+- Graveyard / memorial (Hardcore) → Cementerio / homenaje; badges Was Hardcore / Fell → Fue Hardcore / Cayó; ease to {{level}} → "Pasar a {{level}}" (app-02)
+- match week → semana de liga; league round {{n}} → Jornada {{n}} de la liga (not "Ronda": that is the CS round) (app-02)
+- PSU / spare parts box → fuente / caja de repuestos; Earned looks → Apariencias ganadas; Former members → Ex miembros (app-02)
+- approach (a rival's player) / ask quietly / loyalty / pull → acercamiento, "Hacerle una oferta" / preguntar con discreción / lealtad / atracción (app-02)
+- happy / unhappy (player chips) → "a gusto" / "no está a gusto" (gender-neutral, never contento/a) (app-02)
+- Practice partner (league editor) → clan sparring; Map pool → Mapas de la liga; Custom badge → PERSONALIZADA (app-02)
+- Locker room IRC client lines (one format): Now talking in → Ahora hablando en; Topic is / Topic changed to → El tema es / El tema cambió a; X has joined → X entró; `* X is now known as Y` → `* X ahora se llama Y`; has quit (…) / has left #x → salió (…) / salió de #x; sets mode → pone modo; is away → está ausente (app-01)
+- Scouting (Career tab) → Scouting; scouted / not scouted → con scouting / sin scouting; scouting report → informe de scouting (app-01)
+- bots and Career players are men or women: neutral wording where English is neutral (Le caes bien, No te soporta, "{{names}} no da(n) más" for worn out, Con energía / Sin energía, tag "Bot amigo"); save (buy type) → eco, full buy / force buy kept (app-01)
+- Career {{day}} arrives as a lowercase weekday ("el {{day}}", "nos vemos el {{day}}"); counts with no plural keys go after a colon ("Miembros que aportaron: {{count}}") (app-01)
+- Terrain tool (map editor): Create / Sculpt / Paint → Crear / Esculpir / Pintar; Raise, Lower, Flatten, Smooth, Noise, Walkable → Subir, Bajar, Aplanar, Suavizar, Ruido, Caminable; dab → pincelada; Resample → Remuestrear; Paint by slope → Pintar por pendiente (app-04)
+- Surf ramp tool: Ramp / Bank / End caps / Flat top (lip) / Path → Rampa / Peralte / Remates / Parte superior plana / Camino; path_corner chain "corner" → esquina (app-04)
+- Quick bot test layers: Stuck spots → "Dónde se traban" (tag Trabados), hot spot → punto caliente, Win share (weapon test) → % de victorias (app-04)
+- Locker room fx chips: {{who}} never sentence-initial ("A {{who}} le caes mejor", "Sube la moral de {{who}}"); fx.someone → "esa persona" (app-04)
+- overview renamed radar (overview tool, 2.0) → radar ("Tiene radar", "Crear radar", "radar (overview)" once in a sentence); the overview key stays "la tecla del overview" (app-05)
+- Named bots stats Aim / Reflexes / Aggression / Teamwork → Puntería / Reflejos / Agresividad / Trabajo en equipo; BotProfile.db field names (Skill, ReactionTime, Aggression, Teamwork, Default) kept (app-05)

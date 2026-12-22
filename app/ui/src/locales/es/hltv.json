@@ -71,7 +71,7 @@
     "restartingHltv": "Reiniciando HLTV en {{name}}…",
     "startingHltvOn": "Iniciando HLTV en {{name}}…",
     "startingBusy": "Iniciando…",
-    "followingNoDelay": "Sigue la partida sin retraso"
+    "followingNoDelay": "Sigue la partida en vivo, sin retraso"
   },
   "addresses": {
     "copied": "Copiado",

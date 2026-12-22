@@ -90,19 +90,19 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "days_one": "{{count}} día",
-    "days_other": "{{count}} días",
-    "days_many": "{{count}} días"
+    "days_many": "{{count}} días",
+    "days_other": "{{count}} días"
   },
   "useModList": {
     "couldntLoadTheBans": "No se pudieron cargar los bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Un ban temporal también termina si el servidor se reinicia.",
+    "timedBanKept": " Sigue vigente tras reinicios y actualizaciones: Loner-Strike lo vuelve a aplicar mientras está abierto.",
     "ban": "Banear",
     "banned": "Baneado",
     "banForMinutes_one": "¿Banear a {{player}} por {{count}} minuto? Si está jugando, se lo kickea.",
-    "banForMinutes_other": "¿Banear a {{player}} por {{count}} minutos? Si está jugando, se lo kickea.",
     "banForMinutes_many": "¿Banear a {{player}} por {{count}} minutos? Si está jugando, se lo kickea.",
+    "banForMinutes_other": "¿Banear a {{player}} por {{count}} minutos? Si está jugando, se lo kickea.",
     "banForHours_one": "¿Banear a {{player}} por {{count}} hora? Si está jugando, se lo kickea.",
     "banForHours_many": "¿Banear a {{player}} por {{count}} horas? Si está jugando, se lo kickea.",
     "banForHours_other": "¿Banear a {{player}} por {{count}} horas? Si está jugando, se lo kickea.",
@@ -129,13 +129,25 @@
     "unban": "Desbanear",
     "unbanning": "Desbaneando…",
     "unban2": "¿Desbanear a {{player}}?",
-    "nobodyIsBannedForGood": "No hay nadie baneado para siempre.",
-    "bansForASetTime": "Los bans temporales duran hasta que vencen o se reinicia el servidor, así que no se listan aquí. Para levantar uno antes, reinicia el juego o el servidor.",
+    "nobodyIsBanned": "No hay nadie baneado.",
+    "timedBansListed": "Los bans por un tiempo fijo muestran el tiempo que les queda. Un reinicio, una actualización o un crash no los terminan: Loner-Strike los vuelve a aplicar mientras está abierto.",
+    "leftMinutes_one": "Queda {{count}} min",
+    "leftMinutes_many": "Quedan {{count}} min",
+    "leftMinutes_other": "Quedan {{count}} min",
+    "leftHours_one": "Queda {{count}} h",
+    "leftHours_many": "Quedan {{count}} h",
+    "leftHours_other": "Quedan {{count}} h",
+    "leftDays_one": "Queda {{count}} día",
+    "leftDays_many": "Quedan {{count}} días",
+    "leftDays_other": "Quedan {{count}} días",
+    "byName": " · por {{name}}",
     "moderatorsBanForUpTo": " Los Moderadores banean hasta una semana; un Admin o el dueño levanta los bans permanentes.",
     "unbanned": "Desbaneado"
   },
   "playerHistory": {
     "playerHistory": "Historial de jugadores",
+    "bannedLeft": "Baneado · {{left}}",
+    "unbanFirst": "Desbanéalo primero para darle un rol.",
     "everyoneWhosJoinedNewestFirst": "Todos los que entraron, los más recientes primero.",
     "everyoneWhosJoinedNewestFirst2": "Todos los que entraron, los más recientes primero. Dale un rol a alguien, o banéalo, con un clic.",
     "makeAnOwnerOwnersCan": "¿Hacer dueño a {{name}}? Los dueños pueden cambiar la configuración del servidor y ejecutar comandos de consola.",
@@ -155,11 +167,11 @@
     "nobodyHasJoinedYetPeople": "Todavía no entró nadie. La gente aparece aquí la primera vez que se conecta.",
     "onlyPeopleJoiningThroughSteam": "Solo quienes entran por Steam tienen SteamID. En una partida LAN u offline aparecen como STEAM_ID_LAN y desde aquí no se pueden listar, ni darles roles, ni banearlos.",
     "joined_one": " · entró {{ago}} · {{count}} visita",
-    "joined_other": " · entró {{ago}} · {{count}} visitas",
     "joined_many": " · entró {{ago}} · {{count}} visitas",
+    "joined_other": " · entró {{ago}} · {{count}} visitas",
     "lastSeen_one": " · visto por última vez {{ago}} · {{count}} visita",
-    "lastSeen_other": " · visto por última vez {{ago}} · {{count}} visitas",
-    "lastSeen_many": " · visto por última vez {{ago}} · {{count}} visitas"
+    "lastSeen_many": " · visto por última vez {{ago}} · {{count}} visitas",
+    "lastSeen_other": " · visto por última vez {{ago}} · {{count}} visitas"
   },
   "vip": {
     "forDays_one": "{{name}} es VIP por {{count}} día",

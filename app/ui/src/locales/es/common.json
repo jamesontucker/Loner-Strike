@@ -100,12 +100,14 @@
     "appUnreachableRetry": "No se pudo conectar con la app. Intenta de nuevo.",
     "addFailed": "No se pudo agregar ese archivo.",
     "added": "Agregado",
-    "stillAdding": "Todavía se está agregando. Mira el progreso en Descargar más.",
+    "stillAdding": "Todavía se está agregando. Mira el progreso en Descargar mapas y más.",
     "lostComputer": "Se perdió la conexión con Loner-Strike. Si sigue pasando, reinicia la app.",
     "lostPhone": "No se puede conectar con tu computadora. Revisa que esté encendida y en la misma red Wi-Fi que este teléfono.",
     "leaveAsk": "¿Salir sin guardar los cambios?",
     "leave": "Salir",
-    "sending": "Enviando…"
+    "sending": "Enviando…",
+    "saveLeave": "Guardar y salir",
+    "saveLeaveFailed": "No se pudo guardar todo. Tus cambios siguen aquí."
   },
   "showAllMaps": "Mostrar todos los mapas",
   "size": "Tamaño",
@@ -177,8 +179,8 @@
   "quoted": "\"{{text}}\"",
   "sentenceSep": ". ",
   "charsLeft_one": "Queda {{count}} byte",
-  "charsLeft_other": "Quedan {{count}} bytes",
   "charsLeft_many": "Quedan {{count}} bytes",
+  "charsLeft_other": "Quedan {{count}} bytes",
   "optionsInfo": {
     "label": "{{name}}: qué significa cada opción",
     "current": "Seleccionado"
@@ -208,7 +210,55 @@
       "studio": "en el Estudio de modos",
       "plugins": "en el Estudio de plugins",
       "creatures": "en el Estudio de criaturas",
+      "weapons": "en el Estudio de armas",
+      "classes": "en el Estudio de clases",
       "other": "en otra página"
     }
+  },
+  "noGameHelp": {
+    "title": "No se encontró el juego",
+    "needs": "Loner-Strike funciona con tu propia copia de Counter-Strike 1.6 o Condition Zero, y no encontró ninguno de los dos en esta computadora.",
+    "store": "Consíguelo en Steam: <cs>Counter-Strike 1.6</cs> o <cz>Condition Zero</cz>. Cuando esté instalado, haz clic en \"Buscar de nuevo\".",
+    "mac": "En Mac es la versión de Windows, en CrossOver (<how>cómo</how>).",
+    "lookAgain": "Buscar de nuevo",
+    "looking": "Buscando…",
+    "choose": "Elegir la carpeta del juego",
+    "choosing": "Eligiendo…",
+    "pickerFailed": "No se pudo abrir el selector de carpetas.",
+    "unreachable": "No se pudo conectar con la app.",
+    "found": "Encontrado. Buscando de nuevo…",
+    "hint": "¿Está instalado en un lugar poco común, como otra biblioteca de Steam u otro disco? Elige la carpeta de Half-Life: la que tiene cstrike o czero dentro.",
+    "onComputer": "Instala el juego en la computadora donde corre Loner-Strike.",
+    "getIt": "Conseguir el juego",
+    "stillNone": "Todavía no se encontró Counter-Strike 1.6 ni Condition Zero. Si está en otra biblioteca de Steam o en otro disco, elige su carpeta de Half-Life."
+  },
+  "sexPick": {
+    "label": "Hombre o mujer",
+    "auto": "Automático",
+    "man": "Hombre",
+    "woman": "Mujer",
+    "helpBots": "Automático se guía por el nombre y por el control \"Hombres y mujeres\" de la página Bots. La voz, el chat y Conversación con IA lo siguen.",
+    "helpFriend": "Automático se guía por el nombre y por el control \"Hombres y mujeres\" o, en Career, por la mezcla de hombres y mujeres de la Career. La voz, el chat y Conversación con IA lo siguen.",
+    "helpCareer": "Automático se guía por la mezcla de hombres y mujeres de la Career. La voz, el chat, Conversación con IA y los textos (él o ella) lo siguen."
+  },
+  "modeGroups": {
+    "classic": "Clásico",
+    "dm": "Deathmatch",
+    "weapon": "Una sola arma",
+    "zombies": "Zombies",
+    "survival": "Supervivencia",
+    "movement": "Movimiento",
+    "party": "Fiesta",
+    "rpg": "RPG",
+    "more": "Más modos",
+    "moveTo": "Mover a",
+    "moveLabel": "Mover {{mode}} a…",
+    "putBack": "Devolver a su grupo",
+    "onlyHere": "Solo en esta computadora",
+    "movedTo": "{{mode}} aparece en {{group}} en esta computadora.",
+    "putBackDone": "{{mode}} volvió a su propio grupo.",
+    "yours": "Tuyos",
+    "community": "Comunidad",
+    "added": "Agregados"
   }
 }

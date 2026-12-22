@@ -1,0 +1,440 @@
+{
+  "pickMap": "Elige un mapa para crear planes",
+  "pickMapNote": "Mapas que los bots saben recorrer.",
+  "makePlans": "Crear planes",
+  "noNavMaps": "Los bots todavía no saben recorrer ninguno de tus mapas. El Doctor de mapas puede enseñarles uno.",
+  "otherMap": "Otro mapa",
+  "couldntOpen": "No se pudo abrir {{map}}",
+  "couldntLoad": "No se pudieron cargar los planes del mapa.",
+  "reading": "Leyendo {{map}}…",
+  "noNav": "Los bots todavía no conocen este mapa",
+  "noNavOne": "Los bots necesitan un nav para moverse por un mapa antes de poder seguir planes en él. El Doctor de mapas puede crear uno.",
+  "openDoctor": "Abrir el Doctor de mapas",
+  "somewhere": "Lugar sin nombre",
+  "near": {
+    "site": "Cerca del sitio {{site}}",
+    "t": "Cerca del spawn T",
+    "ct": "Cerca del spawn CT"
+  },
+  "noPlaces": "El nav de este mapa no tiene nombres de lugar, así que las paradas se nombran por lo que tienen cerca.",
+  "addPlaces": "Nombrar lugares en Calls",
+  "groupN": "Grupo {{n}}",
+  "unnamed": "Plan sin nombre",
+  "newPlan": "Nuevo plan",
+  "newPlanButton": "Nuevo plan…",
+  "plansFull": "Un mapa puede tener hasta {{count}} planes.",
+  "modePlans_one": "+{{count}} plan para otro modo de juego",
+  "modePlans_many": "+{{count}} planes para otros modos de juego",
+  "modePlans_other": "+{{count}} planes para otros modos de juego",
+  "modePlansInfo": "Los planes para los bandos propios de un modo (como los buscadores de Escondidas) se mantienen como están.",
+  "everyone": "Todos",
+  "parts": "Parte",
+  "tabs": {
+    "plans": "Planes",
+    "book": "Jugadas",
+    "throws": "Granadas guardadas"
+  },
+  "team": "Equipo",
+  "undo": "Deshacer",
+  "redo": "Rehacer",
+  "skipped_one": "No se pudo leer {{count}} línea de los planes de este mapa. Al guardar se deja fuera.",
+  "skipped_many": "No se pudieron leer {{count}} líneas de los planes de este mapa. Al guardar se dejan fuera.",
+  "skipped_other": "No se pudieron leer {{count}} líneas de los planes de este mapa. Al guardar se dejan fuera.",
+  "newer": "Estos planes se crearon con un Loner-Strike más nuevo. Las opciones que esta versión no conoce se mantienen como están.",
+  "bots_one": "{{count}} bot",
+  "bots_many": "{{count}} bots",
+  "bots_other": "{{count}} bots",
+  "whenShort": {
+    "any": "Cualquier ronda",
+    "pistol": "Pistolas",
+    "broke": "Sin dinero"
+  },
+  "start": {
+    "t": "Todavía no hay planes T",
+    "ct": "Todavía no hay planes CT",
+    "text": "Empieza con uno ya hecho, como un split o un rush, y luego arrastra sus paradas adonde las quieras."
+  },
+  "newTitle": {
+    "t": "Nuevo plan T",
+    "ct": "Nuevo plan CT"
+  },
+  "whichSite": "¿Qué sitio?",
+  "placing": "Haz clic donde va {{group}} después. Esc cancela.",
+  "mapHint": "Arrastra una parada para moverla. Arrastra el mapa para mirar alrededor, rueda para hacer zoom.",
+  "madeToo": "También se crearon: {{plans}}. Termina con uno de ellos.",
+  "removeAsk": "¿Quitar \"{{plan}}\"?",
+  "saving": "Guardando…",
+  "saved": "Guardado. Los bots lo usan desde la próxima ronda.",
+  "couldntSave": "No se pudieron guardar los planes.",
+  "savedWhere": "Guardado con el mapa",
+  "saveInfo": "Los planes se guardan con el mapa, así que están en las copias de seguridad y van con él cuando copias el mapa a un servidor.",
+  "test": "Probar…",
+  "testNote": "Los bots juegan tus planes en el Simulador de mapas, y ves cuántas veces ganan",
+  "testSaves": "Guarda y luego los bots juegan tus planes en el Simulador de mapas",
+  "setting": "Cada cuánto usan planes los bots…",
+  "settingNote": "\"Los bots usan tácticas\" en la página Bots",
+  "toServers": "Copiar a tus servidores…",
+  "toServersNote": "En la página Mapas: elige el mapa y luego Copiar a un servidor",
+  "record_one": "Ganó {{won}} de {{count}} ronda hasta ahora.",
+  "record_many": "Ganó {{won}} de {{count}} rondas hasta ahora.",
+  "record_other": "Ganó {{won}} de {{count}} rondas hasta ahora.",
+  "shared": {
+    "found_one": "Este mapa vino con {{count}} plan: {{names}}. Los bots solo lo usan si lo agregas.",
+    "found_many": "Este mapa vino con {{count}} planes: {{names}}. Los bots solo los usan si los agregas.",
+    "found_other": "Este mapa vino con {{count}} planes: {{names}}. Los bots solo los usan si los agregas.",
+    "add": "Agregar a mis planes",
+    "addMenu_one": "Agregar el plan que vino con el mapa",
+    "addMenu_many": "Agregar los {{count}} planes que vinieron con el mapa",
+    "addMenu_other": "Agregar los {{count}} planes que vinieron con el mapa",
+    "adding": "Agregando…",
+    "added_one": "Agregado. Los bots lo usan desde la próxima ronda.",
+    "added_many": "Agregados. Los bots los usan desde la próxima ronda.",
+    "added_other": "Agregados. Los bots los usan desde la próxima ronda.",
+    "full_one": "{{count}} plan no se agregó: un mapa puede tener hasta {{max}}.",
+    "full_many": "{{count}} planes no se agregaron: un mapa puede tener hasta {{max}}.",
+    "full_other": "{{count}} planes no se agregaron: un mapa puede tener hasta {{max}}."
+  },
+  "planSettings": "Opciones del plan",
+  "planName": "Nombre del plan",
+  "sayIt": "Di el nombre en una partida y tu equipo lo ejecuta.",
+  "useIt": "Usarlo",
+  "when": {
+    "any": "Cualquier ronda",
+    "pistol": "Rondas de pistolas",
+    "broke": "Sin dinero"
+  },
+  "howOften": "Cada cuánto",
+  "often": {
+    "rarely": "Rara vez",
+    "normal": "Normal",
+    "often": "A menudo",
+    "never": "Solo si se pide"
+  },
+  "more": "Más",
+  "moreSet": "Hay algo configurado aquí",
+  "duplicate": "Duplicar",
+  "removePlan": "Quitar plan",
+  "remove": "Quitar",
+  "buy": "Compra",
+  "buys": {
+    "any": "Como siempre",
+    "save": "Ahorrar",
+    "force": "Force buy"
+  },
+  "extras": "Bots extra",
+  "extrasInfo": "Adónde van los bots cuando el equipo es más grande que el plan.",
+  "extrasBy": {
+    "auto": "Ellos eligen",
+    "big": "Al grupo más grande",
+    "even": "Repartidos",
+    "free": "Juegan por su cuenta"
+  },
+  "min": "Equipo mínimo",
+  "minInfo": "El plan no se usa si el equipo tiene menos jugadores que esto.",
+  "limit": "Veces por mitad",
+  "limitInfo": "Cuántas veces como máximo se usa antes del cambio de lado.",
+  "noLimit": "Sin límite",
+  "deadline": "Abandonar tras",
+  "deadlineInfo": "Si para entonces el equipo todavía no va de camino a entrar, juega el siguiente plan, o por su cuenta.",
+  "none": "Nunca",
+  "secs": "s",
+  "otherwise": "Después jugar",
+  "otherwiseNone": "Por su cuenta",
+  "finish": "Termina con",
+  "finishInfo": "El plan es solo el inicio de la ronda. Al terminarlo, los bots eligen uno de estos según lo que vieron.",
+  "modes": "Modos de juego",
+  "modesInfo": "Ninguno elegido: cualquier modo normal. En un modo que se juega a su manera, T y CT son sus bandos: en Escondidas, los que se esconden (T) y los buscadores (CT); en Jailbreak, los presos (T) y los guardias (CT); en Base Builder, los constructores (CT, la última parada es donde construyen); en Última resistencia, los defensores (CT); en Zombie Plague, los humanos (CT). Battle Royale: cualquier bando; cada grupo es la caída de un escuadrón y luego su ruta de loot.",
+  "addGroup": "Agregar un grupo",
+  "groupsFull": "{{count}} grupos como máximo",
+  "groupName": "Nombre del grupo",
+  "howMany": "Cuántos en {{group}}",
+  "fewer": "Menos en {{group}}",
+  "moreIn": "Más en {{group}}",
+  "removeGroup": "Quitar grupo",
+  "addStop": "Agregar una parada",
+  "stopsFull": "{{count}} como máximo",
+  "clickMap": "Haz clic en el mapa…",
+  "removeStop": "Quitar la parada {{n}}",
+  "doAt": "En {{place}}",
+  "throwAt": "Tirar en {{place}}",
+  "acts": {
+    "go": "Seguir",
+    "wait": "Esperar a todos",
+    "hold": "Aguantar aquí",
+    "end": "Entrar"
+  },
+  "noThrow": "Sin granada",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Humo",
+    "he": "Granada HE"
+  },
+  "goneThrow": "Una granada quitada",
+  "savedThrows": "Granadas guardadas",
+  "who": "Ideal para",
+  "whoInfo": "El trabajo es para el bot que mejor lo hace.",
+  "kinds": {
+    "any": "Cualquiera",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "El de la bomba",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotador"
+  },
+  "job": "Trabajo",
+  "jobs": {
+    "any": "Ninguno",
+    "entry": "Entrar primero",
+    "trade": "Tradear kills",
+    "flank": "Flanquear",
+    "bait": "Llamar la atención",
+    "alive": "Seguir vivo"
+  },
+  "gun": "Arma",
+  "gunInfo": "Lo que intentan comprar, si les alcanza.",
+  "guns": {
+    "any": "Ellos eligen",
+    "awp": "AWP",
+    "rifle": "Rifle",
+    "smg": "SMG",
+    "cheap": "Arma barata",
+    "save": "Ahorrar dinero"
+  },
+  "bot": "Nombre del bot",
+  "botInfo": "Un bot con nombre recibe este trabajo cuando está en el equipo.",
+  "anyone": "Cualquiera",
+  "pri": "Si faltan bots",
+  "priInfo": "Qué grupos se llenan primero cuando el equipo es más pequeño que el plan.",
+  "pris": {
+    "1": "Llenar primero",
+    "5": "Normal",
+    "9": "Llenar al final"
+  },
+  "need": "Nunca queda vacío",
+  "needInfo": "Si su bot muere, otro toma su lugar",
+  "quiet": "Caminar en silencio",
+  "knife": "Correr con el cuchillo",
+  "knifeInfo": "Hasta que se cruzan con alguien",
+  "stay": "Nunca rotar",
+  "stayInfo": "Se quedan cuando la bomba se planta en otro lado",
+  "post": "Después del plante",
+  "postInfoT": "Puntos que aguantan una vez plantada la bomba.",
+  "postInfoCt": "Dónde se juntan una vez plantada la bomba, antes de entrar juntos.",
+  "addSpot": "Agregar un punto",
+  "removeSpot": "Quitar el punto {{n}}",
+  "postSpotOf": "Después del plante, punto {{n}} de {{group}}",
+  "stopOf": "Parada {{n}} de {{group}}",
+  "startOf": "Dónde empieza {{group}}",
+  "onContact": "Tirar cuando aparezcan enemigos",
+  "waitFor": "Esperar",
+  "waits": {
+    "all": "A todos",
+    "group": "A un grupo",
+    "for": "Un rato",
+    "until": "Hasta un momento"
+  },
+  "theGroup": "Grupo",
+  "howLong": "Cuánto",
+  "leaveBy": "Salir a más tardar",
+  "leaveByInfo": "Momento de la ronda en que siguen avanzando, aunque aguantarían más.",
+  "intoRound": "Momento de la ronda",
+  "goEarly": "Adelantarse al",
+  "ends": {
+    "contact": "Ver a un enemigo",
+    "kill": "Conseguir una kill",
+    "smoke": "Caer un humo"
+  },
+  "facing": "Mirar",
+  "faces": {
+    "auto": "Hacia donde vienen los enemigos",
+    "0": "Derecha (este)",
+    "45": "Arriba a la derecha",
+    "90": "Arriba (norte)",
+    "135": "Arriba a la izquierda",
+    "180": "Izquierda (oeste)",
+    "225": "Abajo a la izquierda",
+    "270": "Abajo (sur)",
+    "315": "Abajo a la derecha"
+  },
+  "floor": "Piso",
+  "floors": {
+    "low": "Abajo",
+    "mid": "Medio",
+    "top": "Arriba"
+  },
+  "problem": {
+    "noName": "El plan necesita un nombre con letras o números.",
+    "sameName": "Otro plan de este equipo tiene ese nombre.",
+    "noWay": "Los bots no pueden llegar aquí desde la parada anterior. Usarán el punto más cercano al que puedan llegar, o la saltarán."
+  },
+  "playPlan": "Reproducir plan",
+  "playAgain": "Reproducir de nuevo",
+  "keepPlaying": "Seguir reproduciendo",
+  "pause": "Pausar",
+  "timeline": "Momento de la ronda",
+  "log": {
+    "running": "Ejecutando {{plan}}.",
+    "ready": "Todos listos. Entramos.",
+    "flash": "{{group}}: ¡flash va!",
+    "smoke": "{{group}}: ¡humo va!",
+    "he": "{{group}}: ¡granada va!",
+    "hold": "{{group}}: aguantando aquí"
+  },
+  "templates": {
+    "blank": {
+      "name": "Plan en blanco",
+      "text": "Un grupo y una parada"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Todos entran a la vez, detrás de una flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Humo, flash y a entrar con un trade detrás"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Dos grupos atacan el sitio por dos caminos"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Repartirse y luego elegir por dónde terminar"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Ruido en un sitio, el ataque en el otro"
+    },
+    "contact": {
+      "name": "Contacto",
+      "text": "Acercarse en silencio, ir cuando los vean"
+    },
+    "pick": {
+      "name": "Pick y entrar",
+      "text": "El AWP saca una kill y luego van todos"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Un rush barato para cuando no hay dinero"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Parejas que tradean, contra un equipo sin dinero"
+    },
+    "postplant": {
+      "name": "Plantar y aguantar",
+      "text": "Tomar el sitio y luego aguantarlo de lejos"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Dos en cada sitio, uno en mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Tres en un sitio, dos en el otro"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Casi todos en un sitio"
+    },
+    "push": {
+      "name": "Push y repliegue",
+      "text": "Salir a cruzarlos temprano y luego aguantar el sitio"
+    },
+    "retake": {
+      "name": "Aguantar y retake",
+      "text": "Aguantar, luego juntarse y hacer el retake juntos"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Todos en un sitio cuando no hay dinero"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "Jugadas T",
+      "ct": "Jugadas CT"
+    },
+    "intro": "Qué plan ejecutar en cada ronda. Deja una parte vacía y eligen los bots.",
+    "none": "Primero crea algunos planes y luego indica aquí para qué rondas son.",
+    "slot": {
+      "pistol": "Ronda de pistolas",
+      "won": "Tras ganar la de pistolas",
+      "lost": "Tras perder la de pistolas",
+      "gun": "Rondas con armas",
+      "slump": "Tras varias derrotas",
+      "last": "Última ronda de la mitad"
+    },
+    "info": {
+      "pistol": "La primera ronda de cada mitad.",
+      "won": "La ronda después de una ronda de pistolas que ganaste.",
+      "lost": "La ronda después de una ronda de pistolas que perdiste.",
+      "gun": "Cualquier otra ronda con dinero para comprar.",
+      "slump": "Cuando el equipo no para de perder.",
+      "last": "La última ronda antes del cambio de lado."
+    },
+    "auto": "Eligen los bots.",
+    "normal": "Una ronda normal, sin plan",
+    "gone": "{{plan}} (quitado)",
+    "add": "Elegir un plan",
+    "another": "Agregar otro",
+    "how": "Cómo van las rondas con armas",
+    "order": "En orden",
+    "mix": "Mezclados",
+    "planN": "Plan {{n}}",
+    "up": "Subir el plan {{n}}",
+    "down": "Bajar el plan {{n}}",
+    "remove": "Sacar el plan {{n}}",
+    "full": "{{count}} líneas como máximo"
+  },
+  "throws": {
+    "none": "Todavía no hay granadas guardadas en este mapa.",
+    "fromTo": "De {{from}} a {{to}}",
+    "how": {
+      "duck": "agachado",
+      "jump": "saltando",
+      "run": "corriendo"
+    },
+    "used_one": "en {{count}} plan",
+    "used_many": "en {{count}} planes",
+    "used_other": "en {{count}} planes",
+    "removeOne": "Quitar {{name}}",
+    "rename": "Renombrar",
+    "renameOne": "Renombrar {{name}}",
+    "newName": "Nombre nuevo",
+    "badName": "Ponle un nombre con letras o números.",
+    "sameName": "Otra granada guardada tiene ese nombre.",
+    "removeAsk_one": "{{count}} plan usa \"{{name}}\". ¿Quitarla también de ahí?",
+    "removeAsk_many": "{{count}} planes usan \"{{name}}\". ¿Quitarla también de ellos?",
+    "removeAsk_other": "{{count}} planes usan \"{{name}}\". ¿Quitarla también de ellos?",
+    "howTo": "Cómo guardar una granada",
+    "step1": "Juega {{map}} y tira una granada adonde la quieras.",
+    "step2": "Justo después, escribe /savethrow y un nombre, como /savethrow humo mid.",
+    "step3": "Aparece aquí y en la lista de granadas de cada plan."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Camino 1",
+    "Second way": "Camino 2",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Ataque",
+    "Everyone": "Todos",
+    "AWP": "AWP",
+    "Others": "Otros",
+    "First": "Primeros",
+    "Behind": "Detrás",
+    "First site": "Sitio 1",
+    "Other site": "Otro sitio",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "title": "Descargas",
+  "button": "Descargas",
+  "buttonLabel_one": "Descargas: {{count}} en curso, {{pct}}%",
+  "buttonLabel_many": "Descargas: {{count}} en curso, {{pct}}%",
+  "buttonLabel_other": "Descargas: {{count}} en curso, {{pct}}%",
+  "buttonWaiting": "Descargas: esperando para reintentar",
+  "close": "Cerrar",
+  "pause": "Pausar",
+  "resume": "Reanudar",
+  "pausing": "Pausando…",
+  "resuming": "Reanudando…",
+  "pauseAll": "Pausar todo",
+  "resumeAll": "Reanudar todo",
+  "cancel": "Cancelar descarga",
+  "cancelling": "Cancelando…",
+  "cancelAsk": "{{name}}: ¿cancelar la descarga? Lo que lleva hasta ahora ({{got}} de {{size}}) se borra y se desactiva. Actívalo de nuevo para descargarlo desde el principio.",
+  "pausedAt": "Pausado en {{pct}}%",
+  "of": "{{pct}}% de {{size}}",
+  "starting": "Iniciando…",
+  "paused": "Pausado",
+  "retrying": "Se cortó la conexión. Reintentando…",
+  "lowSpace": "Pausado: poco espacio. Necesita {{need}} libres en {{place}}, y hay {{free}}. Libera espacio y la descarga sigue sola.",
+  "lowSpaceShort": "Pausado: poco espacio",
+  "waitingRetry": "Esperando para reintentar: {{list}}",
+  "note": "Las descargas siguen solas mientras Loner-Strike está abierto, y continúan donde quedaron la próxima vez que lo abras.",
+  "manage": "Descargas y funciones",
+  "nothing": "No se está descargando nada.",
+  "failed": "No se pudieron cambiar las descargas.",
+  "what": {
+    "ai": "Conversación con IA",
+    "speech": "el modelo de voz a texto",
+    "orders": "el modelo de órdenes",
+    "live": "el modelo de voz de las frases en vivo"
+  },
+  "page": {
+    "title": "Descargas y funciones",
+    "note": "Todo lo que Loner-Strike descarga para esta computadora, en un solo lugar. Tu juego y tus servidores de aquí lo comparten.",
+    "machine": "Esta computadora: {{cores}} hilos · {{ram}} de memoria",
+    "machineGpu": "Esta computadora: {{cores}} hilos · {{ram}} de memoria · {{gpu}}",
+    "noCard": "ninguna tarjeta gráfica que pueda usar",
+    "loadFailed": "No se pudieron cargar las descargas. Intenta de nuevo en un momento.",
+    "runFull": "Ejecutar instalación completa",
+    "autoOn": "Activar las funciones cuando termine su descarga",
+    "autoOnNote": "Si esto está desactivado, se descargan y esperan a que las actives en Jugar › Bots › IA y voz.",
+    "switchesIn": "Actívalas o desactívalas y cambia su configuración en <bots>Jugar › Bots › IA y voz</bots>.",
+    "downloaded": "Descargado",
+    "notDownloaded": "Sin descargar",
+    "downloading": "Descargando… {{pct}}%",
+    "unpacking": "Descomprimiendo…",
+    "download": "Descargar",
+    "downloadSize": "Descargar {{size}}",
+    "remove": "Quitar",
+    "removing": "Quitando…",
+    "starting": "Iniciando…",
+    "switching": "Cambiando…",
+    "saving": "Guardando…",
+    "ai": "Conversación con IA",
+    "aiNote": "Conversación impulsada por IA: los bots responden como jugadores de verdad y entienden lo que les pides.",
+    "aiRemoveAsk": "¿Quitar {{name}} ({{size}}) de esta computadora? Conversación con IA se desactiva hasta que lo vuelvas a descargar.",
+    "speech": "Modelo de voz a texto",
+    "speechNote": "Para \"Hablarles a los bots\" y para los comandos de voz en tus servidores de aquí.",
+    "speechRemoveAsk": "¿Quitar el modelo de voz a texto? Los comandos de voz se desactivan en todos los servidores de aquí, y también \"Hablarles a los bots\".",
+    "orders": "Modelo de órdenes",
+    "ordersNote": "Viene con Conversación con IA o con el modelo de voz a texto: los bots entienden las órdenes, se digan como se digan.",
+    "ordersRemoveAsk": "¿Quitar el modelo de órdenes ({{size}})? Los bots siguen obedeciendo las órdenes que conocen.",
+    "pack": "Pack de voces de los bots",
+    "packNote": "Las voces de los bots. También se descarga solo la primera vez que hosteas una partida.",
+    "packNotYet": "Todavía no está disponible",
+    "live": "Modelo de voz de las frases en vivo",
+    "liveNote": "Crea las frases que el pack de voces no tiene, con la voz del propio bot. Solo corre mientras se hostea una partida aquí.",
+    "liveRemoveAsk": "¿Quitar el modelo de voz ({{size}})? Las frases en vivo se desactivan. El pack de voces se queda.",
+    "kept": "Mods y mapas guardados para reinstalar",
+    "keptNote": "Para que al reinstalar no se vuelvan a descargar.",
+    "light": "Ligero",
+    "full": "Completo",
+    "base": "Base",
+    "small": "Pequeño",
+    "big": "Grande",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Recomendado para esta computadora",
+    "ok": "Funciona en esta computadora",
+    "slow": "Lento en esta computadora"
+  },
+  "fitWhy": {
+    "card": "Mejor con tarjeta gráfica",
+    "apple": "Corre en los gráficos del chip",
+    "measured": "Según lo medido en esta computadora",
+    "memory": "En Mac necesita 16 GB de memoria",
+    "small-card": "La tarjeta gráfica se queda corta para esto",
+    "no-card": "Necesita una tarjeta gráfica que pueda usar"
+  },
+  "linkGetMore": "Funciones de IA y otras descargas: Descargas y funciones",
+  "linkBots": "Descargas, tamaños y Quitar: Configuración › Descargas y funciones",
+  "specs": {
+    "needs": "Lo que necesita:",
+    "here": {
+      "rec": "Corre bien en esta computadora:",
+      "ok": "Funciona en esta computadora:",
+      "slow": "Lento en esta computadora:",
+      "no": "No puede correr en esta computadora:"
+    },
+    "why": {
+      "measured": "una orden tardó {{ms}} ms aquí.",
+      "card": "corre en la tarjeta gráfica ({{gpu}}).",
+      "cpu": "corre en el procesador ({{cores}} hilos).",
+      "few-threads": "{{cores}} hilos, así que un poco más lento.",
+      "apple": "un chip de Apple con 16 GB lo corre rápido.",
+      "not-measured": "se elige cuando el pequeño haya corrido aquí y demostrado que es lo bastante rápido.",
+      "fits": "{{cores}} hilos y {{ram}} de memoria.",
+      "full-fits": "también corre el Completo, que conversa mejor.",
+      "below-min": "{{cores}} hilos y {{ram}} de memoria: por debajo de lo que necesita.",
+      "near-min": "{{cores}} hilos y {{ram}}: alcanza, un poco por debajo de lo recomendado.",
+      "any": "no corre nada, las frases vienen hechas.",
+      "no-avx2": "el procesador no tiene AVX2 (Intel anterior a 2013, AMD anterior a 2015).",
+      "live": {
+        "measured": "una frase creada aquí llegó a tiempo.",
+        "apple": "un chip de Apple con 16 GB crea una frase en medio segundo, más o menos.",
+        "memory": "en Mac necesita 16 GB de memoria para esto.",
+        "card": "{{gpu}} tiene espacio para esto.",
+        "small-card": "{{gpu}} tiene muy poca memoria propia para esto; en el procesador una frase tarda unos 5 s.",
+        "no-card": "no hay ninguna tarjeta gráfica que pueda usar; en el procesador una frase tarda unos 5 s.",
+        "measuredSlow": "una frase creada aquí tardó más de 3 s, así que los bots dicen las frases del pack y escriben el resto."
+      }
+    },
+    "more": "Mínimo, recomendado y computadoras más lentas",
+    "min": "Mínimo:",
+    "rec": "Recomendado:",
+    "weaker": "En una computadora más lenta:",
+    "measured": "Medido en:",
+    "estimated": "(estimado a partir de las mediciones)",
+    "feature": {
+      "orders_small": {
+        "name": "Comprensión de órdenes (pequeño)",
+        "short": "Funciona en la mayoría de las computadoras. Una tarjeta gráfica lo hace más rápido, pero no hace falta.",
+        "min": "Un procesador con AVX2 (Intel desde 2013, AMD desde 2015), 2 hilos libres y 4 GB de memoria; 0.4 GB de disco. No necesita tarjeta gráfica.",
+        "rec": "4 hilos y 8 GB, o cualquier tarjeta gráfica con 1 GB libre: las órdenes se entienden en bastante menos de medio segundo.",
+        "weaker": "Una orden que no se entiende en 1.5 s pasa al reconocedor de frases del propio juego, así que las órdenes simples como \"aguanta B\" o \"rush A\" siguen funcionando. Sin AVX2, el reconocedor de frases lee todas las órdenes."
+      },
+      "orders_big": {
+        "name": "Comprensión de órdenes (grande)",
+        "short": "Entiende más. Mejor con una tarjeta gráfica con 2 GB libres, o un chip de Apple con 16 GB.",
+        "minDisk": "Un procesador con AVX2, 4 hilos y 8 GB de memoria; {{disk}} de disco.",
+        "rec": "Una tarjeta gráfica con 2 GB libres (unos 40 ms por orden), o un chip de Apple con 16 GB. Solo con el procesador tarda de 0.6 a 1.3 s.",
+        "weaker": "Solo se elige donde responde en un segundo, más o menos; en otros casos se usa el pequeño, y una orden que no se entiende en 1.5 s pasa al reconocedor de frases."
+      },
+      "ai_light": {
+        "name": "Conversación con IA (Ligero)",
+        "short": "Funciona en la mayoría de las computadoras de los últimos diez años: 4 hilos y 8 GB de memoria.",
+        "min": "4 hilos de procesador y 8 GB de memoria (usa entre 1.2 y 1.6 GB mientras corre); 0.55 GB de disco. No necesita tarjeta gráfica: corre en cualquier procesador de 64 bits y elige la versión más rápida para él.",
+        "rec": "8 hilos: una respuesta en 1 a 2.5 s, más o menos. En una tarjeta gráfica con espacio para él (Vulkan: NVIDIA, AMD o Intel; alrededor de 1 GB además de las frases de voz en vivo y el modelo de órdenes), unos 0.2 s. Un chip de Apple responde en una décima de segundo, más o menos.",
+        "weaker": "Una respuesta que no está lista a tiempo se vuelve una frase escrita, así que los bots siempre responden; en una computadora más lenta, más respuestas son frases escritas."
+      },
+      "ai_full": {
+        "name": "Conversación con IA (Completo)",
+        "short": "Necesita un procesador potente (12 hilos y 16 GB de memoria, 16 hilos recomendados), o una tarjeta gráfica con unos 2 GB de sobra.",
+        "min": "6 núcleos / 12 hilos y 16 GB de memoria (usa unos 2.7 GB mientras corre); 1.3 GB de disco. No necesita tarjeta gráfica.",
+        "rec": "Una tarjeta gráfica con unos 2 GB de sobra además de las frases de voz en vivo y el modelo de órdenes: una respuesta en unos 0.25 s. En el procesador, 8 núcleos / 16 hilos y 16 GB o más: entre 1.5 y 3 s, más o menos. Un chip de Apple responde en unos 0.2 s.",
+        "weaker": "Con menos de 12 hilos o 16 GB sigue funcionando, pero las respuestas tardan más y más de ellas se vuelven frases escritas: ahí conviene más el Ligero."
+      },
+      "voices_pack": {
+        "name": "Voces de los bots (el pack de voces)",
+        "short": "Funciona en cualquier computadora: las frases vienen hechas.",
+        "minDisk": "Cualquier computadora; {{disk}} de disco.",
+        "rec": "Cualquier computadora.",
+        "weaker": "No hay nada que correr: las frases se reproducen tal cual."
+      },
+      "voices_live": {
+        "name": "Frases de voz en vivo",
+        "short": "Necesita una tarjeta gráfica con 4 GB (6 GB recomendados), o un chip de Apple con 16 GB.",
+        "min": "Una tarjeta gráfica con 4 GB de memoria propia (NVIDIA, AMD o Intel, con Vulkan), o un chip Apple M con 16 GB; 2.3 GB de disco.",
+        "rec": "Una tarjeta gráfica con 6 GB o más: una frase en medio segundo, más o menos (0.7 s en una partida con una RTX 2080 Ti). Un chip Apple M con 16 GB o más: unos 0.5 s.",
+        "weaker": "En el procesador una frase tarda unos 5 s, demasiado lento para decirla en vivo: los bots dicen lo que tiene el pack de voces y escriben el resto. Si una frase tarda aquí más de 3 s, las frases en vivo se desactivan solas."
+      },
+      "speech_base": {
+        "name": "Hablarles a los bots (Base)",
+        "short": "Funciona en la mayoría de las computadoras: un procesador de 2015 en adelante (con AVX2).",
+        "min": "Un procesador con AVX2 (Intel desde 2013, AMD desde 2015) y 4 hilos; 0.15 GB de disco. No necesita tarjeta gráfica.",
+        "rec": "8 hilos o más: una frase corta se entiende en unos 0.25 a 0.4 s. Con una tarjeta gráfica (Vulkan: NVIDIA, AMD o Intel), una décima de segundo, más o menos.",
+        "weaker": "Con menos hilos lo que dijiste tarda más en aparecer (unos 0.7 s con 2). Sin AVX2 no puede correr: escribe tus órdenes."
+      },
+      "speech_small": {
+        "name": "Hablarles a los bots (Pequeño)",
+        "short": "Entiende bien más palabras. Necesita 16 hilos (24 recomendados), o una tarjeta gráfica.",
+        "min": "16 hilos de procesador con AVX2; 0.2 GB de disco.",
+        "rec": "Una tarjeta gráfica (Vulkan: NVIDIA, AMD o Intel): una frase corta en unos 0.1 s (0.3 s en una partida, incluido el final de la frase). En el procesador, 24 hilos o más: unos 0.7 s.",
+        "weaker": "Con menos de 16 hilos una frase tarda unos 2 s en entenderse: ahí conviene más el Base."
+      }
+    }
+  }
+}

@@ -34,13 +34,14 @@
     "acceptedAnInvite": "Aceptó una invitación",
     "madeAnInviteForA": "Creó una invitación para un Moderador",
     "typedInTheConsole": "Escribió en la consola: {{command}}",
+    "changedTheChatCommands": "Cambió los comandos de chat",
     "changedTheModesInThe": "Cambió los modos de la votación de modo",
     "changedA5v5Match": "Cambió una partida 5v5",
     "sent": "Envió {{cmd}}",
     "nothing": "nada",
     "bannedFor_one": "Baneó a {{who}} por {{count}} minuto",
-    "bannedFor_other": "Baneó a {{who}} por {{count}} minutos",
     "bannedFor_many": "Baneó a {{who}} por {{count}} minutos",
+    "bannedFor_other": "Baneó a {{who}} por {{count}} minutos",
     "bannedAPlayerFor_one": "Baneó a un jugador por {{count}} minuto",
     "bannedAPlayerFor_many": "Baneó a un jugador por {{count}} minutos",
     "bannedAPlayerFor_other": "Baneó a un jugador por {{count}} minutos",
@@ -50,7 +51,8 @@
     "mutedAPlayer": "Silenció a un jugador",
     "setFor": "Puso {{cvar}} en {{value}} para {{mode}}",
     "setTo": "Puso {{cvar}} en {{value}}",
-    "changedAModeSetting": "Cambió una opción de un modo"
+    "changedAModeSetting": "Cambió una opción de un modo",
+    "madeAChange": "Hizo un cambio"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -200,11 +202,11 @@
   },
   "timeAgo": {
     "minutes_one": "hace {{count}} minuto",
-    "minutes_other": "hace {{count}} minutos",
     "minutes_many": "hace {{count}} minutos",
+    "minutes_other": "hace {{count}} minutos",
     "hours_one": "hace {{count}} hora",
-    "hours_other": "hace {{count}} horas",
-    "hours_many": "hace {{count}} horas"
+    "hours_many": "hace {{count}} horas",
+    "hours_other": "hace {{count}} horas"
   },
   "shareList": {
     "nowShares": "{{name}} ahora comparte \"{{label}}\"",
@@ -264,11 +266,11 @@
     "moderator": "Moderador"
   },
   "inMinutes_one": "en {{count}} minuto",
-  "inMinutes_other": "en {{count}} minutos",
   "inMinutes_many": "en {{count}} minutos",
+  "inMinutes_other": "en {{count}} minutos",
   "inHours_one": "en {{count}} hora",
-  "inHours_other": "en {{count}} horas",
   "inHours_many": "en {{count}} horas",
+  "inHours_other": "en {{count}} horas",
   "untilNow": "ahora",
   "memberRole": "Rol de {{name}}"
 }

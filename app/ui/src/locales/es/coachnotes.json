@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Dónde pasó",
+    "yourDeaths": "Muertes de tu equipo",
+    "theirDeaths": "Muertes del rival",
+    "noMap": "El mapa del coach necesita {{map}} en tu juego.",
+    "loading": "Cargando el mapa del coach…",
+    "death": "Ronda {{round}}, {{t}} s: {{by}} mató a {{of}}",
+    "pin": "Nota {{n}}",
+    "label": "El mapa del coach de {{map}}: las muertes de tu equipo, las del rival y a dónde apuntan las notas del coach",
+    "drawing": "Dibujando el mapa…",
+    "noPicture": "No se pudo dibujar la imagen del mapa; las muertes y las notas se siguen mostrando."
+  },
+  "words": {
+    "writing": "El coach lo está escribiendo…",
+    "written": "Nota escrita"
+  },
+  "half": {
+    "title": "Medio tiempo: el coach",
+    "score": "{{us}} : {{them}} después de {{round}} rondas",
+    "kind": {
+      "keep": "Funciona",
+      "cost": "Te cuesta",
+      "try": "Próxima mitad",
+      "later": "Cuando vuelvas a ser {{side}}"
+    },
+    "none": "Nada destacó en la primera mitad.",
+    "what": "Según lo que pasó en la primera mitad: el dinero, las muertes, los trades, sus sitios y tus planes."
+  }
+}

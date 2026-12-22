@@ -1,0 +1,73 @@
+{
+  "button": "Apariencia",
+  "title": "{{name}}: apariencia",
+  "you": "Tú",
+  "close": "Cerrar",
+  "opening": "Abriendo…",
+  "saving": "Guardando…",
+  "unreachable": "No se pudo conectar con Loner-Strike. Intenta de nuevo en un momento.",
+  "photo": {
+    "title": "Foto",
+    "note": "La imagen que se muestra para esta persona en toda la Career. Ahora mismo es la imagen de su modelo.",
+    "noteOwn": "Tu propia foto, que se muestra para esta persona en toda la Career.",
+    "change": "Cambiar foto",
+    "default": "Usar la predeterminada",
+    "save": "Guardar foto",
+    "cancel": "Cancelar",
+    "saved": "Foto guardada.",
+    "cleared": "Se volvió a la imagen predeterminada.",
+    "cropNote": "Arrastra la imagen para ubicarla en el cuadrado y acércala si quieres. Se guarda en 256 x 256.",
+    "cropLabel": "El cuadrado que se guarda",
+    "zoom": "Zoom",
+    "tooBig": "Esa imagen es demasiado grande. Elige una de menos de 20 MB.",
+    "notPicture": "Ese archivo no es una imagen PNG, JPG ni WebP.",
+    "tooManyPixels": "Esa imagen mide más de 8192 píxeles por lado. Elige una más pequeña.",
+    "tooSmall": "Esa imagen es demasiado pequeña. Elige una de al menos 16 píxeles por lado.",
+    "unreadable": "No se pudo leer esa imagen. Puede estar dañada."
+  },
+  "model": {
+    "title": "Modelo",
+    "note": "El modelo de jugador que usa en las noches de Career, para cada lado. Todos los que entran a la noche lo ven.",
+    "noteYou": "El modelo de jugador que usas en las noches de Career, para cada lado. El juego te lo pone al spawnear (en una noche co-op, en la computadora del host). Todos los que entran lo ven.",
+    "ct": "Lado CT",
+    "t": "Lado T",
+    "ctLabel": "Modelo en el lado CT",
+    "tLabel": "Modelo en el lado T",
+    "auto": "Automático",
+    "autoNote": "Automático: el modelo del clan para este lado, con el logo del clan si tiene uno.",
+    "stock": "Modelos del juego",
+    "skins": "Estudio de skins",
+    "custom": "Modelos personalizados",
+    "skinNote": "Una skin de {{base}} hecha en el Estudio de skins. Se usa con su propio nombre, así que el {{base}} original del juego queda como está.",
+    "customNote": "Un modelo personalizado de la carpeta de modelos de tu juego. El servidor de una noche co-op recibe una copia.",
+    "missing": "{{pick}} ya no está instalado, así que por ahora queda en Automático. Elige otro o vuelve a instalarlo.",
+    "preview": "Vista previa del modelo",
+    "previewAuto": "Automático no tiene vista previa: es lo que el clan use esa noche.",
+    "opening": "Abriendo el modelo…"
+  },
+  "voice": {
+    "title": "Voz",
+    "you": "Tu voz es la tuya: tu micrófono.",
+    "noPack": "El pack de voces de los bots no está en esta computadora. Descárgalo en la página Bots para elegir una voz.",
+    "noteM": "Voces para un hombre que chatea en {{lang}}. Automático: el juego elige una que encaje con el nombre.",
+    "noteF": "Voces para una mujer que chatea en {{lang}}. Automático: el juego elige una que encaje con el nombre."
+  },
+  "named": {
+    "voiceNeedsSex": "Elige Hombre o Mujer primero para elegir una voz.",
+    "voiceReset": "La voz volvió a Automático: ya no encajaba con Hombre o Mujer.",
+    "voiceNote": "Voces para alguien que chatea en {{lang}} con la configuración actual de la página Bots.",
+    "voiceResetKind_one": "La voz de un bot con nombre volvió a Automático: ya no encajaba con la edad de su tipo.",
+    "voiceResetKind_many": "Las voces de {{count}} bots con nombre volvieron a Automático: ya no encajaban con la edad de su tipo.",
+    "voiceResetKind_other": "Las voces de {{count}} bots con nombre volvieron a Automático: ya no encajaban con la edad de su tipo.",
+    "voiceResetAge": "La voz volvió a Automático: ya no encajaba con la nueva edad."
+  },
+  "micspam": {
+    "title": "Spam de micro",
+    "note": "Si pone música o spamea clips de sonido por el micro cuando los spammers de micro están activados (Bots › Spammers de micro). En las rondas en vivo de una partida es mucho menos frecuente.",
+    "auto": "Según la personalidad",
+    "never": "Nunca",
+    "music": "Música",
+    "sound": "Clips de sonido",
+    "saving": "Guardando…"
+  }
+}

@@ -38,9 +38,11 @@
     "map": "Mapa",
     "latency": "Latencia",
     "peopleOfSlots_one": "{{count}} persona de {{slots}} slots",
-    "peopleOfSlots_other": "{{count}} personas de {{slots}} slots",
     "peopleOfSlots_many": "{{count}} personas de {{slots}} slots",
-    "joiningBusy": "Entrando a {{server}}…"
+    "peopleOfSlots_other": "{{count}} personas de {{slots}} slots",
+    "joiningBusy": "Entrando a {{server}}…",
+    "restartToJoin": "Counter-Strike está abierto y no lo inició Steam, así que no puede cambiar de servidor. ¿Cerrarlo y volver a iniciarlo en {{server}}? Se pierde lo que no esté guardado en el juego, y se desconecta a cualquiera que esté en una partida que hosteas.",
+    "restartAndJoin": "Reiniciar y entrar"
   },
   "filterBar": {
     "game": "Juego",
@@ -88,8 +90,8 @@
     "cancel": "Cancelar"
   },
   "count_one": "{{count}} servidor",
-  "count_other": "{{count}} servidores",
   "count_many": "{{count}} servidores",
+  "count_other": "{{count}} servidores",
   "hidden_one": ", {{count}} oculto por los filtros",
   "hidden_many": ", {{count}} ocultos por los filtros",
   "hidden_other": ", {{count}} ocultos por los filtros",
@@ -97,7 +99,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "No hay servidores en la lista ahora mismo. Hostea uno en Servidores y activa \"En la lista de servidores de Loner-Strike\" en su pestaña Quién puede entrar.",
+    "noServersAreOnThe": "No hay servidores en la lista ahora mismo. Crea uno en Hostear › Nuevo servidor y activa \"En la lista de servidores de Loner-Strike\" en su pestaña Quién puede entrar.",
     "noFavoritesYetAddA": "Todavía no hay favoritos. Agrega un servidor por su dirección, o elige uno en otra pestaña y presiona Agregar a favoritos.",
     "serversYouJoinFromHere": "Los servidores a los que entres desde aquí aparecen aquí.",
     "noGamesFoundOnYour": "No se encontraron partidas en tu red. Comprueba que el juego esté corriendo en la otra computadora y que estén los dos en el mismo Wi-Fi, y haz clic en Actualizar todo."

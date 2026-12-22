@@ -194,5 +194,10 @@
     "saving": "Guardando…"
   },
   "saved": "Guardado.",
+  "onDisk": {
+    "text": "La configuración de {{label}} cambió desde que esta página la leyó (el juego guarda su config al cerrarse). ¿Empezar de nuevo con la configuración nueva o mantener tus elecciones? Si guardas tus elecciones, reemplazan lo que cambió.",
+    "reload": "Usar la configuración nueva",
+    "keep": "Mantener mis elecciones"
+  },
   "seeThrough": "Transparente"
 }
