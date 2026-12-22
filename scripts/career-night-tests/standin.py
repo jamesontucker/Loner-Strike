@@ -281,8 +281,12 @@ class Client:
         chats = []
         for idx, n, w in re.findall(rb'([\x01-\x20])#Cstrike_Chat_\w*\x00([^\x00]*)\x00([^\x00]*)\x00', body):
             n = n or names.get(idx[0], b'')
-            if n and w:
-                chats.append(b'(' + n + b') ' + w.strip(b'\r\n'))
+            if not n and w and not getattr(self, 'unnamed', False):
+                # (said once: a chat line from a slot no userinfo named, and the names known)
+                self.unnamed = True
+                say('chat from an unnamed slot', idx[0], {k: v.decode('latin-1') for k, v in names.items()})
+            if w:
+                chats.append(b'(' + (n or b'#%d' % idx[0]) + b') ' + w.strip(b'\r\n'))
         # (a chat line's color codes, 1-4, are taken out first: "^4Heard:^1 ..." is one text)
         for run in chats + re.findall(rb'[\x20-\x7e]{4,}', re.sub(rb'[\x01-\x04]', b'', body)):
             t = re.sub(rb'[\x01-\x04]', b'', run).decode('latin-1').strip()
