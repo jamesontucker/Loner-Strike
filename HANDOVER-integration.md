@@ -513,6 +513,11 @@ Started 18:38 (mk20, 20 h): rel24n (NSIS -Pin install-r65), f14r24a, f14r24b. pk
 2) VPS move on Ubuntu (a8e4d0322eda36210: owner's live Hetzner servers to 2.0 via the Linux app's VPS setup; uses linuxfix2's .deb; NOT the list service /
 status bot); 3) I switch NERV to Windows -> winfix final-pin pass (installer from rel24n; checks incl. MOTD, report title, firewall name, ls31, pack 2e,
 Remove everything); 4) jurassic (coordinator). All three agents told.
+## lssites: r64 (r23) printed dust2 "" but r63d (r22) with the SAME brain r13c had "b -1536 2688 a 1152 2464" and LsPublishSites/navs are unchanged
+r13..r15 -> r64's empty was the harness (first map, poll window vs nav load + bots in), not a product bug. TODO: lssites.py should FAIL on an empty
+result for a map that has sites and wait longer on the first map. Final pin selftests: gm_botchat 1489/0, people 37/0, lssites all 5 maps named.
+winfix's pass slimmed by the coordinator to the changes since r64 (2.0.0 + pins + pack 2e download, no MOTD, firewall name, ls31/2e markers, clean quit
++ uninstall + Remove everything, Career night 1 smoke).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
