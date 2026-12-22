@@ -2475,7 +2475,7 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             let ammo = if v.data_source(id, "ammo").is_some() { format!("clamp(floatround({}), 0, 250)", inp("ammo", "number")) } else { (gen.num(n, def, "ammo").round() as i64).to_string() };
             let give = if wired { format!("lsg_give_named({p}, {w}, {ammo})") } else { format!("ls_give_weapon({p}, {w}, {ammo})") };
             if debug {
-                b.line(format!("\tif ({give})\n\t{}\n\telse\n\t\t{}", exit("given"), err(if wired { "Not given: that player is dead, already has one, or that isn't a weapon's name." } else { "Not given: that player is dead or already has one." })));
+                b.line(format!("\tif ({give})\n\t{}\n\telse\n\t\t{}", exit("given"), err(if wired { "Not given: that player is dead, already has one, or that isn't a weapon's name." } else if custom.is_some() { "Not given: that player is dead, or this server has no such custom weapon (Weapon Studio's plugin isn't running, or the weapon isn't in this game)." } else { "Not given: that player is dead or already has one." })));
             } else {
                 b.line(format!("\t{give}"));
             }

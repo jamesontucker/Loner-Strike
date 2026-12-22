@@ -1844,7 +1844,7 @@
    "type": "player.give_weapon",
    "title": "Give Weapon",
    "category": "Players",
-   "help": "Gives a living player a weapon and spare bullets. Does nothing for a dead player, or one who already has that weapon (the debugger marks that). A weapon's name can be wired in (from a data table, say): ak47, deagle, knife...",
+   "help": "Gives a living player a weapon and spare bullets: a stock one, or a custom one from Weapon Studio (lsw:name). Nothing for a dead player, or for one who already has that stock weapon (the debugger marks both). A weapon's name can be wired in (from a data table, say): ak47, deagle, knife, lsw:plasma_rifle...",
    "inputs": [
     {
      "id": "exec",
@@ -32591,7 +32591,7 @@
    "type": "cls.on_chosen",
    "title": "On Class Chosen",
    "category": "Classes",
-   "help": "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.",
+   "help": "Runs as a player's class (Class Studio) is applied: at each spawn with one (picked from the menu or handed out by the mode), a pick or class changer that counts at once, and Set Class (at once for a living player, at the next spawn for a dead one). A Set Class in this flow runs it again. Leave the class name empty for any.",
    "inputs": [],
    "outputs": [
     {

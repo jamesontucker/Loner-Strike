@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Give Weapon",
-      "help": "Gives a living player a weapon and spare bullets. Does nothing for a dead player, or one who already has that weapon (the debugger marks that). A weapon's name can be wired in (from a data table, say): ak47, deagle, knife...",
-      "more": "Gives the weapon with reserve ammo. A player who already has one in that slot gets it as well; Strip first for a clean loadout.",
+      "help": "Gives a living player a weapon and spare bullets: a stock one, or a custom one from Weapon Studio (lsw:name). Nothing for a dead player, or for one who already has that stock weapon (the debugger marks both). A weapon's name can be wired in (from a data table, say): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "A stock weapon comes with Spare bullets in reserve. One they already have isn't given again: the game only adds a magazine to their spare bullets, if there's room, as picking up a copy does. Another weapon for the same slot is given as well, so they carry both: Strip first for a clean loadout. A bot isn't given a weapon its bot settings don't allow. A custom weapon (lsw:name, which needs Weapon Studio's plugin on the server) takes its slot: what was there is dropped, and it comes with its own magazine and spare bullets from Weapon Studio (Spare bullets isn't used); one they already have is swapped for a fresh one.",
       "example": "When a player spawns, Give Weapon runs.",
       "in": {
         "exec": {
@@ -20429,7 +20429,7 @@
     },
     "cls~on_chosen": {
       "title": "On Class Chosen",
-      "help": "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.",
+      "help": "Runs as a player's class (Class Studio) is applied: at each spawn with one (picked from the menu or handed out by the mode), a pick or class changer that counts at once, and Set Class (at once for a living player, at the next spawn for a dead one). A Set Class in this flow runs it again. Leave the class name empty for any.",
       "example": "On Class Chosen prints what it gives to the server console.",
       "out": {
         "then": {
