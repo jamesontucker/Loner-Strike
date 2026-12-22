@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} текстура за „{{query}}“ в карти",
   "textureCountMatchingMaps_other": "{{count}} текстури за „{{query}}“ в карти",
   "mapsScopeSuffix": " · текстури, които картите носят в себе си",
-  "andMore": "и още {{count}}"
+  "andMore": "и още {{count}}",
+  "no3d": "Този компютър не може да показва 3D тук.",
+  "view3dStopped": "3D изгледът постоянно спира на този компютър. Работата ти не е загубена.",
+  "tryAgain": "Опитай пак",
+  "resetView": "Нулирай изгледа"
 }

@@ -460,3 +460,164 @@ b." „Избери: a, b.“ · "On or off." „Вкл. или изкл.“ · 
 | stock maps | стандартни карти | |
 | gibs | парчета (gibs) | |
 | `{{what}}` in `studio.check.what.the*` | Функцията / Макросът / Структурата / Собственото събитие | definite, capitalized: starts the sentence |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_bg.txt. Inflect like any noun.
+
+- Career → **Career** (name, Latin letters, never „кариера“; no article on it, treat as feminine like „кариера“: „Нова Career“, „твоята Career“, „в Career“); where grammar needs a noun: „режим Career“, „настройките на Career“
+- Careers (list) → **Твоите Career** (list title); in sentences „списъкът с Career“, „всички Career“
+- New career → **Нова Career**
+- Home (career tab) → **Начало**
+- The week / Week → **Седмица** („Тази седмица“)
+- Locker room → **Съблекалня** (the clan's IRC chat; the team's own room in sport)
+- Team (tab) → **Отбор**
+- League → **Лига**
+- Web (in-app browser) → **Интернет** (clan sites, forum, news)
+- Career settings → **Настройки на Career**
+- Living world → **Жив свят**; presets Focused / Lively / Full → Сдържан / Оживен / Пълен
+- Custom world → **Собствен свят** (пясъчник: без лимит на точките, извън Залата на славата)
+- clan → **клан** (кланът / клана, „3 клана“, кланове; never „клуб“, „гилдия“)
+- clan tag → **клан таг** (glossary)
+- clan fund → **касата на клана** (header short: „Каса“); chip in → „дават пари в касата“
+- night → **вечер** (feminine: вечерта; one evening's game, never „нощ“): вечер с мач, вечер със скрим, вечер с купа
+- match night → **вечер с мач** (league match, counts for the table)
+- scrim → **скрим** (glossary; скримове, „3 скрима“)
+- rest night / free day → **свободна вечер / почивен ден**
+- Play it / Watch / Let bots play → **Играй / Гледай / Остави на ботовете** (three ways a night goes; „Играй“ = start the match)
+- hidden server → **скрит сървър** (glossary)
+- Match simulation → **Симулация на мачовете**; Quick / Light / Balanced / Full → Бърза / Лека / Балансирана / Пълна
+- Tryouts → **Проби** (page; „на пробите“, „пробна вечер“; sports word for trying out players)
+- Transfers → **Трансфери** (трансфер)
+- roster lock → **заключен състав** („съставът е заключен“)
+- ringer → **гост-играч** (short „гост“; one night only, when you're a player short)
+- bench → **резерва** (the player: „резервата“; „на пейката“); tab label „Резерва“
+- Captain / Coach (role) → **Капитан / Треньор**
+- caller / in-game leader (IGL) → **колър / лидер в играта (IGL)**; short „колър“, „IGL“
+- Entry, AWPer, Lurker, Support, Anchor → **Ентри, AWP-ър, Лъркър, Съпорт, Анкър** (BG CS role words in Cyrillic, AWP stays Latin)
+- morale / form / nerve → **морал / форма / нерви**; on fire / steady / a bit cold → в огън / стабилно / в спад (gender-free: a player can be a woman)
+- Played together (chemistry) → **Сработеност** (sports word for players who know each other's game)
+- Scrim reputation → **Репутация в скримовете**
+- rival / Rival skill → **съперник** („вечен съперник“) / **Сила на съперниците**; Gentle / Normal / Steep → Мека / Нормална / Висока
+- Consequences → **Последици**; Relaxed / Standard / Hardcore → Леки / Стандартни / Хардкор
+- Pace → **Темпо**; Your own pace / Real time → Твое темпо / Реално време
+- Open, Main, Premier, Invite → **kept** (division names, Latin letters)
+- playoffs / semifinal / final / table → **плейофи / полуфинал / финал / класиране** („в класирането“)
+- Weekend cup / Regional cups → **Купа за уикенда / Регионални купи**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Зала на славата / Наследство / последен сезон** („финал“ is the final match)
+- Trophy cabinet / Scoreboards → **Витрина с трофеи / Таблици с резултати** (glossary scoreboard)
+- Gear (era hardware from the fund) → **Хардуер** (CRT, мишка, слушалки; „екипировка“ is in-game gear)
+- Away → **Отсъстващи** (person: „отсъства“: изпити, работа, местене)
+- Make a player → **Създай играч**
+- Co-op / officer → **Кооп / заместник** (friend with admin rights in the clan: „заместник на капитана“, short „зам.“)
+- ready check (co-op) → **проверка за готовност**
+- Practice → **Тренировка** (section and Career practice)
+- Drills → **Упражнения**
+- Dry run → **Проба на сухо** (your five walk the plans, nobody shoots back)
+- Practice match / sparring clan → **Тренировъчен мач / спаринг клан**
+- Lineup library / Jump throw key → **Библиотека с лайнъпи / клавиш за хвърляне в скок** (лайнъп = точно място и мерене за граната)
+- Tactics (tool) → **Тактики**
+- plan / Playbook / Saved throws → **план / План за мача / Запазени хвърляния**
+- Plan trail → **Следа на плана**
+- Quick play → **Бърза игра**
+- Match reviews / the coach → **Анализи на мачовете / треньорът**; a review → „анализ“
+- Quick bot test → **Бърз тест с ботове**
+- test range → **стрелбище**
+- Weapon Studio / Class Studio / Skin Studio → **Студио за оръжия / Студио за класове / Студио за скинове** (like Студио за същества; „в Студиото за оръжия“)
+- Weapons & items → **Оръжия и предмети**
+- base weapon → **базово оръжие**
+- class → **клас** (класът / класа, „3 класа“)
+- power / ability → **сила / способност** (a способност fires up to 4 сили)
+- sticker / recolor → **стикер / пребоядисване** (пребоядисай)
+- Mode balance / Bot people / Bot chat → **Баланс на режим (shipped label) / Хората на ботовете (glossary) / Чат на ботовете**
+- AI Conversation → **„Разговор с ИИ“** (glossary; in quotes in sentences; never Chatty bots / Smarter chat)
+- Bot voices → **Гласове на ботовете**
+- voice pack / pack lines / live lines → **гласов пакет / реплики от пакета / живи реплики**
+- Talk vs type → **Глас или чат**
+- Mic spammers → **Спамъри на микрофона** (music and sound clips on the mic)
+- Men and women → **Мъже и жени**
+- Memory / Bots remember you → **Памет / Ботовете те помнят**
+- Bot friends → **Приятели ботове**
+- looks (Photo, Model, Voice) → **Визия (Снимка, Модел, Глас)**
+- AI & voice (server tab) → **ИИ и глас** (shipped)
+- Overlay / overlay key → **Овърлей / клавиш за овърлея**
+- In-game menu → **Меню в играта**
+- Phone page / Use on your phone → **От телефона / Използвай от телефона** (shipped settings title)
+- borderless window → **прозорец без рамка**
+- Share / share card → **Сподели / картичка** („картичка с резултата“; „карта“ is a game map)
+- Steam Deck controls → **Управление на Steam Deck**
+- Get maps & more (sidebar, was Get more „Още съдържание“) → **Карти и още**
+- Create / Host / Library (hub sections) → **Създаване / Хостване / Библиотека** („Моята библиотека“)
+- Your game (nav section) → **Твоята игра**
+- Scouting (career tab) / scouting report → **Разузнаване** / **доклад от разузнаването**
+- Recruit (career page) → **Набиране**
+- forfeit / no-show → **служебна загуба / неявяване** (football words)
+- wild card (regional cup) → **уайлд кард**
+- trade (avenge a teammate's death) → **трейд**, трейдни (BG CS word)
+- Soundboard / shoutbox → **саундборд / шаутбокс**
+- off-night (co-op practice that counts) → **вечер без мач** (аим тренировка, микс)
+- went live (match after warmup / lo3) → **мачът е на живо** („лайв“ in chat lines)
+- crest (clan) → **емблема**
+- transfer file (Hardcore career move) → **файл за пренос** (not „трансфер“, which is a player transfer)
+- execute (Practice drill, Tactics) → **влизане** (на сайт), tab „Влизания“; Tactics Execute / Default / Fake → Влизане / Дефолт / Фейк
+- Tactics: stop / site → **точка** (on the route) / **сайт** („сайт A“, glossary bombsite)
+- IRC system lines (Locker room, career irc; keep the `* `): nick change „* {{name}} сменя ника на {{name}}|x“; topic „* Топикът е сменен: „…““; set topic „* {{name}} сменя топика: „…““; away „* {{name}} е away: …“; leave/quit „* {{name}} напуска #clan“ / „* {{name}} излиза (Ping timeout)“; „* netsplit: …“; mode „* {{name}} слага mode +m“
+- [{{league}}] admin lines → normal sentence text, „вие“ for the clan („вашият мач“), stiff and formal
+- smurf / smurfing → **смърф / смърфене**
+- frag movie → **фраг муви**
+- ace (all five) → **ейс** („направи ейс“, „ни направиха ейс“)
+- Locker room mem.* (what a bot remembers of your answer) → 2nd person aorist + „ме/ми“ for the bot, gender-free: „Застана зад мен в темата за флаш бъга“, „Накара ме да зарежа сватба заради мач“
+- sign (a player, tryouts/transfers) → **привлечи** (in chat lines also „вземи“); the five (tonight's) → **петорката** („в петорката“), your five → „петимата“
+- off-season → **междусезоние** („до междусезонието“); Get ready (night steps) → **Подготви се**
+- Locker room inside sentences → capitalized and inflected: „в Съблекалнята“, „Отвори Съблекалнята“
+- co-op ready check answers: Ready → „Да, играя“ (status „Ще играе“, count „Потвърдили: N от M“), Can't tonight → „Не мога довечера“ (gender-free)
+- Bot chat page: line → **реплика**, section → **секция**, turn off/on → изключи / включи; section names „Питат го…“ / „Казват му…“ / „Искат му…“ only with a noun („Искат му бомбата“), with a да-clause „Молят го да…“ (impersonal, gender-free aorist for the bot: „Уби някого“, „Умря“)
+- Downloads & features → **Изтегляния и функции**; speech model / order model → **модел за реч / модел за заповеди**; live lines voice model → **гласов модел за живи реплики**; phrase matcher → „вграденото разпознаване на фрази“
+- Steam Deck (Valve's bg Steam strings): View button „Бутон „Преглед““, D-pad „Д-пад“, trackpad „пад“ („левият пад“), L4/R4/L5/R5 „Бутон L4“…; unconfirmed Steam UI names in bg + English: „режим за игри (Gaming Mode)“, „Редактиране на подредбата“ (Edit Layout), „радиално меню (Radial Menu)“, шаблон „Клавиатура (WASD) и мишка“
+- practice drill → **упражнение** (Build a drill „Създай упражнение“); creature drops → **плячка**; flier/flock/roost → летец / ято / виси по таваните
+- coach review → **анализ**; buys full / save / force / pistol → фул бай / еко / форс / пистолетен; traded / not traded → с трейд / без трейд
+- Consequence levels inside sentences → in quotes „Леки“ / „Стандартни“ / „Хардкор“ („Смени на „{{level}}““); Go on as Standard → **Продължи със стандартни последици**; Hardcore badge → „значката Хардкор“
+- Graveyard / memorial (dead Hardcore clans) → **Гробище / паметник**
+- caller's call (noun) / overrule → **кол** (колове) / **отмени решението му** (button „Отмени: играйте го“)
+- Gear shop / Cheating claim / HLTV viewers (More menu) → **Магазин за хардуер / Обвинение в читване / Зрители в HLTV**; Living world and events → **Жив свят и събития**
+- earned looks: engraved gun / clutch decal / MVP gold trim / jersey patch → **оръжие с гравюра / стикер за клъч / златен кант за MVP / нашивка**
+- Game feel in matches / highlights / milestones → **Атмосфера в мачовете / акценти / постижения**; game-feel preset Custom → **Ръчно**
+- Custom world badge CUSTOM → **СОБСТВЕН** („отбелязана „Собствен““)
+- A league of your own / practice partner → **Своя лига / спаринг партньор**; world code / world seed → **код на света / сийд на света**
+- poaching (transfers) → **примамване** („Примамване и трансфери“); PUG → **PUG** (PUG-ове; „pug“ lowercase in chat)
+- away message (IRC) → **away съобщение**; Locker room memory (menu) → **Памет на Съблекалнята**
+- Grudge / Derby (rival tag, word, HLTV reason) → **ВЕНДЕТА / ДЕРБИ** (tag caps), word „Вендета“ / „Дерби“, HLTV „Вендета: лоша кръв с {{clan}}“
+- Career place ordinal `header.ord` → **„№ {{n}}“**; sentences that get it write „място {{place}}“ („място № 3“); bare-number {{place}} (ladder.line) also „място {{place}}“
+- player stats (Career, Bot friends) → **Аим / Рефлекси / Нерви / Отборна игра / Гранати / Агресия** (Utility = „Гранати“)
+- Bot friends: bring / Always bring → **покани / „Винаги кани“**; Talk vs type slider ends → **Чат / Глас**; clan radio → **Радиото на клана**
+- Jump to (nav search) → **Отиди до** (button „Отиди до…“), as the editor's „Отиди до“
+- custom weapons (Weapon Studio's, /weapons menu) → **собствени оръжия**; stock weapons → **стандартни оръжия**; power-up → **пауър-ъп**; projectile → **снаряд**; clip / spare ammo / pellets → **пълнител / резервни патрони / сачми**; recoil / spread → **откат / разсейване**; fire modes → Полуавтомат / Автомат / Откос / Помпа / Болтов
+- custom-weapon node titles quoted in studio:inspector.weaponLogicNote → On Weapon Fire **„При изстрел с оръжието“**, On Weapon Hit **„При попадение с оръжието“**, On Projectile Land **„При приземяване на снаряд“** (shipped Weapon Fired stays „Изстрел“); Set Class → **„Задай клас“**
+- Skin Studio: recolor modes Tint / Hue / Color → **Оттенък / Нюанс / Цвят**, recolor → **пребоядисване**; slots → От първо лице / В ръцете / На земята / Модел на играча; Mirror (sticker) → „Огледално“
+- Export for any server → **Експорт за всеки сървър**; Base spot (Base Builder hint) → **Място за база**; Chat commands (server tab) → **Команди в чата**; More modes (category) → **Още режими**
+- game option names quoted in app-06: Shop prices (GMS_LST_SHOP_SCALE) → **„Цени в магазина“**; Bots use tactics (GMS_BOT_LS_PLANS) → **„Ботовете ползват тактики“**
+- Tactics template/plan names → Ръш, Влизане, Сплит, Дефолт, Фейк, Контакт, Пик и влизане, Еко ръш, Анти-еко, Плант и задържане, Стак, Пуш и отстъпване, Задържане и ретейк, Еко стак; buy options → Както обикновено / Еко / Форс
+- symlink (server folders) → **символна връзка**; the game's sandbox → **изолирана среда** (shipped)
+- invalid solid / Triangulate (map editor) → **невалиден бръш** („2 невалидни бръша“) / **Триангулирай** (busy „Триангулиране…“; menu „Триангулирай невалидните бръшове“)
+- Terrain tool (editor + rust) → **Терен**; modes Create / Sculpt / Paint → Създай / Скулптирай / Боядисай; tools Raise / Lower / Flatten / Smooth / Noise / Walkable → Повдигни / Снижи / Изравни / Заглади / Неравности / Проходимо; Radius / Strength / Falloff → Радиус / Сила / Затихване; sculpt brush „четка“ (not бръш); Resample „Преизчисли“; heightmap „карта на височините“
+- Ramp tool / surf ramp → **Рампа** / **сърф рампа**; End caps „Завършеци“, Flat top „Плосък връх“, Bank „Наклон°“
+- decal / sky box / texture lights → **декал** / **небе (sky box)** / **светещи текстури**; path corners „точки на пътя“; compile profile / switches „профил за компилиране“ / „параметри“
+- Background pictures (editor) → **Фонови картинки**; Strength (opacity) „Плътност“
+- Weapon test (Map simulator) → **Тест на оръжие**; Time to kill „Време за убийство“, Win share „Дял победи“
+- Quick bot test panel Timings → **Времена**; mode balance tester „Баланс на режим“ (shipped)
+- Locker room fx.someone (stand-in for a name) → **Играчът**; fx lines put {{who}} first („{{who}}: моралът се вдига“)
+- ladder (online ladder site) → **ладър**; starter (lineup) → **титуляр**
+- Named bots (People tab, Looks) → **Ботове с имена** (бот с име); hobbies → **хобита** (хоби); BotProfile.db import → „Внеси“
+- radar (overview tool, 2.0 English says radar) → **радар** („Създай радар“, „Има радар“; „(обзорна карта)“ where English adds „(overview)“)
+- overlay pin / unpin → **Закачи / Откачи** („Закачен“); Get maps (button) → shipped **„Вземи карти“**
+- ZP ammo packs → **ammo packs** (Latin, as shipped loner_bg.txt)
+- bot chat (teamkill / drop a gun) → **тимкил, тимкилвам** / **дропвам, дропни** (pub slang in chat lines; Jailbreak lines use the game's „за отстрел“, „фридей“, „началник“)
+- 2.0 Studio event nodes named "On X" → **„При …“** (noun phrase): „При избран клас“, „При използвана способност“, „При нов началник“, „При дадена заповед“, „При фрикил“, „При отворени килии“, „При старт на състезанието“, „При финиш“, „При заразяване“, „При край на рунд в Zombie Escape“; custom-weapon getters „Собствено оръжие в ръцете“, „Държи ли собствено оръжие?“, „Отнеми собствено оръжие“, „Отвори менюто с оръжия“ / „…с класове“; Bot Say → **„Бот: кажи“**
+- Class Studio powers (node choices, HUD) → Забавяне, Замразяване, Горене, Отрова, Маркиране (червено светене), Отблъскване, Лечение, Скорост, Щит, Пауър-ъп за щети, Невидимост, Гравитация, Двоен скок, Катерене по стени, Джетпак; Apply Power → **„Приложи сила“**; Strength (power pin) → **Интензитет** („сила“ is the power itself); ability → способност („Способност 3“), cooldown → кулдаун
+- map hint nodes → „Най-близка подсказка“ / „Случайна подсказка“ / „Всички подсказки“; hint kinds as toolsCommon (Място за кемпене, Снайперска позиция, Точка за удържане, Бутон, Място за база, Скок, Клякане, Зона за избягване)
+- in-game Practice words: retake → **ретейк** (ретейкове), prefire → **префайър**, lineup → **лайнъп**, Flash check → **Проверка на флашката** (as the app's practice:live.flashcheck), aim range → **стрелбище**; the side in PRAC_*_EXEC → „%s, страна %s“; Game Mode Menu mode groups → Класика, Deathmatch, Едно оръжие, Зомбита, Оцеляване, Движение, Купон, RPG, Още режими; Career timeout (in-game menu) → **Тайм-аут**
+- rust (server.json) settled: league tier (league editor) → **ниво** („Ниво {{n}}“), default first tier „Дивизия 1“; the World LAN in sentences → **LAN турнир**; Cheating claim in sentences → **обвинение** („Едно обвинение на сезон“); the game's fence (gamelimits, remote) → **изолираната среда на играта** (as the servers app's blockedLinks; not „оградата“)
+- model sequence (weapons/classes) → **поредица** („таблица с поредици“); portal file → **файл с портали (.prt)** (as the editor's „Зареди файл с портали (.prt)…“); compile switch → **параметър**; engine limit names stay Latin with a gloss: Clipnodes (колизия), Leaves (видимост), Planes (равнини), Marksurfaces; info_compile_parameters fields stay English (Map (BSP), Brushes (CSG), Normal)
+- Steam's Verify integrity of game files → **„Проверка на целостта на файловете на играта“**; the Play voice setting quoted as its label **„Говори с ботовете“**

@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Приета е покана",
     "madeAnInviteForA": "Създадена е покана за модератор",
     "typedInTheConsole": "Написано в конзолата: {{command}}",
+    "changedTheChatCommands": "Командите в чата са променени",
     "changedTheModesInThe": "Променени са режимите в гласуването за режим",
     "changedA5v5Match": "Променен е 5v5 мач",
     "sent": "Пратено: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Мют за играч",
     "setFor": "{{cvar}} е зададен на {{value}} за {{mode}}",
     "setTo": "{{cvar}} е зададен на {{value}}",
-    "changedAModeSetting": "Променена е настройка на режим"
+    "changedAModeSetting": "Променена е настройка на режим",
+    "madeAChange": "Направена е промяна"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
