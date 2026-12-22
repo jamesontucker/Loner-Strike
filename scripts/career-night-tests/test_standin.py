@@ -62,6 +62,19 @@ class Hear(unittest.TestCase):
             standin.say = old
         self.assertEqual(got, ['heard: Heard: "suggest long a"'])
 
+    def test_a_players_team_chat_shows_with_the_name(self):
+        # (SayText from a bot's say_team: the sender, "#Cstrike_Chat_CT", the name and the words as their own strings)
+        c = standin.Client.__new__(standin.Client)
+        c.hear_words, c.heard = [') ok ', ') nah not this round'], {}
+        got = []
+        old, standin.say = standin.say, lambda *a: got.append(' '.join(str(x) for x in a))
+        try:
+            c.hear(b'\x4b\x2c\x03\x02#Cstrike_Chat_CT\x00[aSc]Mara\x00ok Rival pistol cat stack\x00')
+            c.hear(b'\x4b\x2c\x03\x02#Cstrike_Chat_CT_Dead\x00[aSc]Mara\x00nah not this round\x00')
+        finally:
+            standin.say = old
+        self.assertEqual(got, ['heard: ([aSc]Mara) ok Rival pistol cat stack', 'heard: ([aSc]Mara) nah not this round'])
+
 
 if __name__ == '__main__':
     unittest.main()

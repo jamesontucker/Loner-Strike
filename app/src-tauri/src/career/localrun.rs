@@ -504,8 +504,9 @@ impl Driver {
             if !self.pre && self.calls != Calls::You && live["phase"].as_str().is_some_and(|p| p != "over") {
                 self.pre = true;
                 println!("before live: phase {}", live["phase"]);
-                let (_, names) = side_plans(g, map);
-                let plan = names.first().cloned().unwrap_or_else(|| "rush b".into());
+                // (the clan's side in the first live round, a pistol round: its pistol plan, what the caller can
+                // take there; the plan files' sides before the brain is pointed at one)
+                let plan = first_round_plan(g, map).unwrap_or_else(|| "rush b".into());
                 let mut headers = HeaderMap::new();
                 headers.insert("x-panel", "1".parse().unwrap());
                 let (code, Json(v)) = api_call(State(self.st.clone()), UrlPath(self.cid.clone()), headers, Json(CallReq { how: "suggest".into(), plan: plan.clone() })).await;
@@ -647,6 +648,17 @@ fn side_plans(g: &crate::game::Game, map: &str) -> (String, Vec<String>) {
     (if ct { "CT" } else { "T" }.to_string(), guns)
 }
 
+/// The plan a person would suggest before the match is live: a pistol plan of the side the clan starts on
+/// (the night file's side0), from that side's plan file
+fn first_round_plan(g: &crate::game::Game, map: &str) -> Option<String> {
+    let ini = std::fs::read_to_string(g.data.join(night::MATCH_FILE)).unwrap_or_default();
+    let ct = ini.lines().any(|l| l.trim() == "side0=CT");
+    let (file, side) = if ct { (super::playbook::FILE_B, "ct") } else { (super::playbook::FILE_A, "t") };
+    let text = std::fs::read_to_string(g.dir.join(format!("maps/{map}.{file}.lsp"))).unwrap_or_default();
+    let plain = |n: &str| !n.is_empty() && n.chars().all(|ch| ch.is_ascii_alphanumeric() || ch == ' ');
+    text.lines().filter_map(|l| l.strip_prefix(&format!("book {side} pistol "))).filter_map(|r| r.split("name=").nth(1).map(|n| n.trim().to_string())).find(|n| plain(n))
+}
+
 /// The brain's plan picks with why (`LS_PLAN pick team=T plan="..." why=called`), as (team, plan, why)
 fn plan_picks_why(hl: &str) -> Vec<(String, String, String)> {
     let mut v = vec![];
@@ -752,6 +764,12 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
         let amx = logs(out, "amx_");
         assert!(heard.iter().any(|h| h.contains("isn't live yet")), "{label}: the suggestion before live got no answer: {heard:?}");
         assert!(amx.contains("calls: the one kept from before the match was live, now"), "{label}: the suggestion kept from before live was never made");
+        // (and it takes: the caller runs it in the first live round, the person shown his answer)
+        for s in said.iter().filter(|s| s.round < 0) {
+            let first = plan_picks_why(&logs(out, "hl_")).into_iter().find(|p| p.1 == s.plan);
+            assert!(first.as_ref().is_some_and(|p| p.2 == "called"), "{label}: the suggestion from before live ({:?}) wasn't run as called: {first:?}", s.plan);
+            assert!(heard.iter().any(|h| h.contains(&format!(") ok {}", s.plan))), "{label}: the caller's answer to the suggestion from before live wasn't shown: {heard:?}");
+        }
     }
     let suggestions = said.iter().filter(|s| s.kind == "suggest").count();
     // (a bot's line the game wouldn't take at once - too soon after his last - is put off, never lost: ls_botsay.inc)
@@ -796,6 +814,8 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
             assert!(suggestions >= 2, "{label}: only {suggestions} suggestions made in the night");
             assert!(suggested >= now_said("suggest").max(1), "{label}: {} suggestions said, {suggested} reached the caller (gm_career_calls {:?})", now_said("suggest"), o.calls);
             assert!(answers as u32 >= suggested, "{label}: the caller answered {answers} in team chat, {suggested} counted");
+            // (his team chat on the person's screen, as a teammate's line: "(name) ok ...")
+            assert!(heard.iter().any(|h| h.contains(&format!("({caller}) "))), "{label}: the caller's answers never showed in the person's chat: {heard:?}");
             let over: Vec<&Said> = said.iter().filter(|s| s.kind == "overrule").collect();
             assert_eq!(over.len(), 1, "{label}: one overrule said");
             assert!(overruled >= 1 && fine >= 1, "{label}: the overrule wasn't taken (counted {overruled}, \"fine. your call\" {fine})");

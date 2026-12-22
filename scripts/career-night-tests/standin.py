@@ -268,9 +268,12 @@ class Client:
         # a text message in what came (TextMsg / SayText carry their text as plain bytes, ended by a 0): each
         # printable run with one of the words, once (a reliable message sent again isn't heard twice)
         now = time.time()
+        # (a player's chat line, SayText "#Cstrike_Chat_CT" with the name and the words as their own strings, is
+        # shown as the game shows it: "(name) words"; a bot caller's team chat answers come this way)
+        chats = [b'(' + n + b') ' + w.strip(b'\r\n') for n, w in re.findall(rb'#Cstrike_Chat_\w*\x00([^\x00]*)\x00([^\x00]*)\x00', body) if n and w]
         # (a chat line's color codes, 1-4, are taken out first: "^4Heard:^1 ..." is one text)
-        for run in re.findall(rb'[\x20-\x7e]{4,}', re.sub(rb'[\x01-\x04]', b'', body)):
-            t = run.decode('latin-1').strip()
+        for run in chats + re.findall(rb'[\x20-\x7e]{4,}', re.sub(rb'[\x01-\x04]', b'', body)):
+            t = re.sub(rb'[\x01-\x04]', b'', run).decode('latin-1').strip()
             if any(w in t for w in self.hear_words) and now - self.heard.get(t, 0.0) > 3.0:
                 self.heard[t] = now
                 say('heard:', t)
