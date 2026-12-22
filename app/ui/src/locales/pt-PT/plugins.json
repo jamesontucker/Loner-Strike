@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Não foi possível carregar este documento.",
   "fileReadSaveCopy": "Este ficheiro é só de leitura: guarda primeiro uma cópia em «Os meus plugins» e depois tenta isso",
   "tryGameSeeRun": "Experimenta {{name}} no teu jogo para o ver a correr aqui. Também aparecem as linhas antigas sobre ele.",
-  "tryMyGame": "Experimentar no meu jogo",
   "typeName": "Escreve um nome.",
   "useLettersNumbers": "Usa letras, números, - e _.",
   "useLettersNumbersName": "Usa só letras, números, - e _ no nome (sem espaços).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Um menu que os jogadores abrem com /guns para escolher.",
   "timer": "Temporizador",
   "somethingEveryMinuteOnce": "Algo a cada minuto, e uma vez 5 segundos depois de um jogador entrar.",
+  "weaponTemplate": "Arma personalizada",
+  "weaponTemplateBlurb": "Reage às armas personalizadas do Estúdio de armas: um acerto, uma kill, e um item apanhado ou usado.",
   "nameWord": "nome",
   "fromIncludeFilesCount_one": "De {{count}} ficheiro include no teu jogo, loner.inc e ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "De {{count}} ficheiros include no teu jogo, loner.inc e ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Plugins do jogo",
     "include": "Ficheiros include"
   },
-  "barInfo": "Guardar mantém a versão anterior («Histórico»). «Compilar» verifica-o; «Experimentar no meu jogo» põe-no no teu jogo e reinicia o mapa. {{save}} guarda, {{compile}} compila.",
+  "barInfo": "Guardar mantém a versão anterior («Histórico»). «Compilar» verifica-o; «Playtest» põe-no no teu jogo e reinicia o mapa. {{save}} guarda, {{compile}} compila.",
   "noHistory": "Ainda não há versões anteriores: são guardadas a partir da primeira vez que o ficheiro é guardado aqui.",
-  "communityShareNote": "A Comunidade não aceita plugins. Para partilhar um, publica tu o .sma no GameBanana ou no AlliedModders ({{show}} em «Mais»). Para partilhar um modo aqui, cria-o no <studio>Estúdio de modos</studio>.",
   "wholePlugin": "plugin inteiro",
   "fromTemplate": "a partir de um modelo",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Definido na linha {{line}} deste ficheiro."
   },
   "draftFiles_one": "{{count}} ficheiro de plugin",
-  "draftFiles_other": "{{count}} ficheiros de plugin"
+  "draftFiles_other": "{{count}} ficheiros de plugin",
+  "publishNo": "A Comunidade não aceita plugins: nada que execute código é partilhado lá. Publica tu o .sma no GameBanana ou no AlliedModders («Mostrar em…», em «Mais»), ou faz o modo no Estúdio de modos para o publicares.",
+  "sendNo": "Os plugins não vão para servidores a partir daqui: «Exportar…» cria o ficheiro para o pores tu num servidor.",
+  "exportMenuNote": "Um ficheiro com o plugin, para enviar a alguém ou pôr num servidor"
 }

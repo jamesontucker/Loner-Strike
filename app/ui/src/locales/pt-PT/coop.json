@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · amigos neste clã",
+  "sub": "Os amigos jogam no teu clã como eles próprios, a partir do Loner-Strike deles. A tua app guarda o Career e faz a gestão; as apps deles ligam-se diretamente à tua, nunca através do servidor de ninguém.",
+  "friendsCount_one": "{{count}} amigo, lugares livres: {{seats}}",
+  "friendsCount_other": "{{count}} amigos, lugares livres: {{seats}}",
+  "loading": "A carregar…",
+  "saving": "A guardar…",
+  "unreachable": "O Loner-Strike não respondeu. Tenta novamente.",
+  "tryAgain": "Tentar novamente",
+  "trying": "A tentar…",
+  "turnOn": "Ligar o co-op",
+  "turnOff": "Desligar o co-op",
+  "offAsk_one": "Desligar o co-op? O teu amigo perde o acesso logo. O jogador dele fica no plantel como bot.",
+  "offAsk_other": "Desligar o co-op? Os {{count}} amigos perdem o acesso logo. Os jogadores deles ficam no plantel como bots.",
+  "th": {
+    "friend": "Amigo",
+    "playsAs": "Joga como",
+    "role": "Papel",
+    "status": "Estado"
+  },
+  "joinedWhen": "entrou {{when}}",
+  "makingPlayer": "(cria um jogador ao entrar)",
+  "bench": "banco",
+  "officer": {
+    "kicker": "Oficial",
+    "sub": "Enquanto {{host}} estiver fora, podes começar a verificação de prontos e escolher os cinco. A app de {{host}} tem de estar ligada na mesma.",
+    "in5": "Um dos cinco",
+    "other": "Trocar com",
+    "swap": "Trocar",
+    "hostSub": "Um oficial pode começar a verificação de prontos e trocar os cinco enquanto estás fora. A tua app tem de estar ligada na mesma."
+  },
+  "online": "Online",
+  "seen": "última vez: {{when}}",
+  "app": "app {{version}}",
+  "noSteam": "sem SteamID: joga como bot",
+  "never": "nunca",
+  "justNow": "agora mesmo",
+  "minutesAgo_one": "há {{count}} minuto",
+  "minutesAgo_other": "há {{count}} minutos",
+  "hoursAgo_one": "há {{count}} hora",
+  "hoursAgo_other": "há {{count}} horas",
+  "noFriends": "Ainda ninguém. Cria um convite para cada amigo.",
+  "removeNote": "«Remover» tira-lhe logo a chave: a app dessa pessoa deixa de ver este Career. Tu escolhes se o jogador fica como bot ou se vai embora.",
+  "remove": {
+    "btn": "Remover…",
+    "ask": "Remover {{name}} do clã? O acesso acaba logo. Manter o jogador no plantel como bot?",
+    "keepBot": "Remover, manter como bot",
+    "goneAsk": "Remover {{name}} e deixar o jogador ir embora também?",
+    "gone": "Remover, o jogador sai"
+  },
+  "invite": {
+    "title": "Convidar um amigo",
+    "sub": "Um código por amigo: funciona uma vez, durante um dia. Leva onde está a tua app, a impressão digital do certificado dela e um segredo de uso único.",
+    "make": "Criar convite",
+    "making": "A criar o convite…",
+    "copyMessage": "Copiar mensagem",
+    "copyCode": "Copiar código",
+    "copied": "Copiado.",
+    "copyFailed": "Não foi possível copiar. Seleciona o código e copia-o tu.",
+    "done": "Concluído",
+    "howTheyUse": "Colam-no no Loner-Strike deles: «Career», «Clãs onde jogas», «Entrar no clã de um amigo». Só veem este Career: nunca os teus ficheiros, definições, outros Careers ou servidores.",
+    "pending": "Convite por usar",
+    "expires_one": "expira daqui a {{count}} hora",
+    "expires_other": "expira daqui a {{count}} horas",
+    "notUsed": "À espera que o teu amigo o cole.",
+    "cancel": "Cancelar convite",
+    "full": "Um clã em co-op tem no máximo cinco pessoas: tu e quatro amigos."
+  },
+  "inviteMessage": "Entra no clã {{clan}} no meu Career do Loner-Strike! No Loner-Strike: «Career», «Clãs onde jogas», «Entrar no clã de um amigo», e depois cola este código (funciona uma vez, durante um dia):\n{{code}}",
+  "reach": {
+    "title": "Como os amigos chegam a ti",
+    "sub": "As mesmas formas que em «Jogar com amigos»: esta rede, Direto (o teu router abre as portas), um túnel playit.gg ou uma LAN virtual (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Endereços onde os amigos chegam a este computador (separados por vírgulas)",
+    "save": "Guardar endereços",
+    "openPorts": "Abrir portas no meu router",
+    "opening": "A pedir ao router…",
+    "opened": "O teu router abriu as portas. Os amigos chegam a ti em {{address}}.",
+    "check": "Verificar se dá para chegar",
+    "checking": "A verificar…",
+    "reachable": "Acessível",
+    "notReachable": "não acessível daqui (um router pode não fazer loopback: pede a um amigo para tentar)",
+    "none": "Adiciona primeiro um endereço.",
+    "ports": "Portas: ligação co-op TCP {{link}}, jogo da noite UDP {{game}}.",
+    "allGood": "Os amigos conseguem chegar a ti em {{address}}.",
+    "details": "Detalhes da rede",
+    "help": "Ainda não conseguem chegar a ti: como resolver"
+  },
+  "set": {
+    "title": "Noites co-op",
+    "botTag": "Mostrar «BOT» na tabela para os bots (desligado: pings credíveis)",
+    "balance": "A curva dos rivais conta as pessoas",
+    "binding": "As votações de planos são vinculativas (nunca dinheiro, plantel ou kicks)",
+    "spectators": "Outros podem ver as noites co-op",
+    "wait": "A verificação de prontos espera (minutos)",
+    "port": "Porta do servidor da noite (UDP)",
+    "gameAddress": "Endereço do jogo para os amigos (quando não é o teu endereço com essa porta)",
+    "gameAddressHint": "por ex. um túnel UDP do playit: 147.185.221.10:41234",
+    "cap": "Limite do plantel com co-op: {{count}} (até cinco pessoas e mais cinco bots, um cinco completo)."
+  },
+  "bal": {
+    "title": "Equilíbrio",
+    "why": "Porque é que esta liga é mais dura: há pessoas no teu plantel ({{people}}), por isso os clãs novos entram {{shift}} pontos mais fortes. Só muda entre temporadas, nunca a meio.",
+    "none": "Pessoas no teu plantel: {{people}}. A curva dos rivais tem-nas em conta a partir da próxima temporada (nunca a meio).",
+    "measured": "Medido: {{level}} (intervalo {{lo}}-{{hi}}).",
+    "startUp": "Começar uma divisão acima",
+    "startUpAsk": "Começar em Main em vez de Open? As noites da temporada Open ainda por jogar são substituídas pelas da Main. Só antes do primeiro jogo da liga.",
+    "startedUp": "Este clã começou uma divisão acima."
+  },
+  "s2": {
+    "title": "Votações e sugestões",
+    "about": "Votar em",
+    "aboutHint": "abertura dos T na de_dust2",
+    "options": "Opções (separadas por vírgulas)",
+    "optionsHint": "Long, Split pelo meio, Rush B",
+    "open": "Abrir a votação",
+    "pick": "Escolher {{option}}",
+    "picked": "Escolhido: {{option}}",
+    "suggestions": "Sugestões",
+    "take": "Aceitar",
+    "not": "Agora não",
+    "why": "Porquê (eles veem)",
+    "taken": "aceite",
+    "notTaken": "não aceite",
+    "offnights": "Noites de treino dos amigos",
+    "offAim": "{{name}}: {{minutes}} minutos de treino de aim (semana {{week}})",
+    "offPickup": "{{name}}: um pickup de {{minutes}} minutos (semana {{week}})",
+    "kind": {
+      "sign": "contratar alguém",
+      "rest": "uma noite de folga",
+      "scrim": "mudar um scrim",
+      "other": "outra coisa"
+    }
+  },
+  "tonight": {
+    "title": "Co-op esta noite",
+    "noneInFive": "Co-op: nenhum dos teus amigos está nos cinco desta noite. Se lá estiverem, os jogadores deles jogam como bots.",
+    "startSub_one": "{{count}} amigo está nos cinco esta noite. Começa a verificação de prontos: as apps deles avisam-nos.",
+    "startSub_other": "{{count}} amigos estão nos cinco esta noite. Começa a verificação de prontos: as apps deles avisam-nos.",
+    "startReady": "Começar a verificação de prontos",
+    "host": "tu, o anfitrião",
+    "ready": "Presença confirmada",
+    "cant": "Hoje não dá",
+    "noAnswer": "Ainda sem resposta",
+    "offline": "app offline desde {{when}}",
+    "missing_one": "{{name}} não está cá. Trocar por outra pessoa?",
+    "missing_other": "{{name}} e outros não estão cá. Trocar por outras pessoas?",
+    "missingSub": "Abre a troca normal da página Equipa. Ou espera por eles.",
+    "swap": "Trocar…",
+    "wait": "Esperar mais 5 minutos",
+    "cancel": "Cancelar a noite",
+    "start": "Começar a noite co-op (presenças: {{ready}} de {{count}})",
+    "starting": "A iniciar o servidor da noite…",
+    "startNote": "A noite corre no servidor oculto; o teu jogo entra nele, e também os amigos que responderam «Contem comigo». Quem não confirmou joga como bot.",
+    "running": "A noite co-op está a decorrer. O teu jogo entra no servidor da noite; os amigos entram pelas apps deles.",
+    "rejoin": "Entrar na noite",
+    "rejoinNote": "O teu jogo crashou ou não entrou? Entra outra vez na noite. Um bot joga no teu lugar até voltares.",
+    "said": "{{name}} disse: {{answer}}"
+  },
+  "you": "Tu",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Clãs onde jogas",
+    "none": "Ainda nenhum. Quando um amigo te mandar um convite de co-op, cola-o em baixo.",
+    "hosted": "Career de {{host}}",
+    "next": "próximo: vs {{vs}}",
+    "open": "Abrir"
+  },
+  "join": {
+    "paste": "Entrar no clã de um amigo: cola o convite",
+    "peek": "{{clan}}, Career de {{host}} ({{game}}).",
+    "name": "O teu nome no clã",
+    "nameHint": "a partir do teu nome na Steam",
+    "btn": "Entrar no clã",
+    "joining": "A entrar…",
+    "done": "Já estás no clã {{clan}}. Agora cria o teu jogador.",
+    "note": "O teu nome e o teu SteamID vão para a app do teu amigo (para que o servidor da noite te reconheça), mais nada."
+  },
+  "back": "‹ Careers",
+  "head": {
+    "when": "Career de {{host}} · {{season}} {{year}}, semana {{week}}",
+    "hosted": "Career de {{host}}",
+    "connected": "Com ligação à app de {{host}}",
+    "offline": "Anfitrião offline"
+  },
+  "offline": {
+    "title": "Anfitrião offline: não dá para chegar ao Loner-Strike de {{host}}",
+    "refused": "A app do anfitrião recusou",
+    "asOf": "Última ligação: {{when}}. Nada funciona sem o anfitrião; entretanto fica aqui guardada a hora da próxima noite (para os lembretes) e o teu próprio cartão.",
+    "next": "Próximo: vs {{vs}} no mapa {{map}}"
+  },
+  "tabs": {
+    "team": "Equipa",
+    "league": "Liga",
+    "locker": "Balneário",
+    "me": "O meu jogador",
+    "scrapbook": "Tabelas finais"
+  },
+  "person": "Pessoa",
+  "bot": "Bot",
+  "captain": "Capitão",
+  "coachHost": "Coach, a ver de fora",
+  "thatsYou": "És tu",
+  "benchTitle": "Banco",
+  "teamNote": "Vês a equipa, a liga e o Balneário. O alinhamento, as captações, o dinheiro e as definições são de {{host}}.",
+  "league": {
+    "clan": "Clã",
+    "played": "J",
+    "won": "V",
+    "lost": "D",
+    "diff": "+/-",
+    "none": "Ainda não há temporada da liga.",
+    "next": "Próximo: vs {{vs}} no mapa {{map}}",
+    "results": "Últimas noites",
+    "result": "vs {{vs}} no mapa {{map}}: {{us}}-{{them}}",
+    "mine": "tu {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Diz alguma coisa em {{chan}}…",
+    "send": "Enviar",
+    "makeFirst": "Cria primeiro o teu jogador para falares no #clan.",
+    "note": "As escolhas do clã continuam a ser de {{host}}, o capitão."
+  },
+  "me": {
+    "kicker": "O meu jogador",
+    "nights_one": "{{count}} noite jogada como pessoa: {{k}} kills, {{d}} mortes.",
+    "nights_other": "{{count}} noites jogadas como pessoa: {{k}} kills, {{d}} mortes.",
+    "whenBots": "Quando os bots jogam uma noite sem ti",
+    "drift": "Do orçamento de criação, a aproximar-se um pouco do que fazes de verdade nas noites (▲ o teu jogo fê-lo subir). Nas noites que jogas, os teus números vêm do que fazes."
+  },
+  "make": {
+    "kicker": "O teu jogador",
+    "title": "Cria o teu jogador",
+    "editKicker": "O aspeto do teu jogador",
+    "editTitle": "Nome, posição e aspeto",
+    "name": "Nome",
+    "country": "País",
+    "age": "Idade",
+    "pos": "Posição",
+    "gun": "Arma",
+    "bio": "Bio",
+    "points": "Pontos restantes: {{left}} (máximo {{cap}})",
+    "note": "Estes pontos só contam quando os bots jogam uma noite sem ti. Nas noites que jogas, os números são teus.",
+    "btn": "Criar o meu jogador",
+    "save": "Guardar",
+    "full": "O plantel do clã está cheio. Pede ao anfitrião para arranjar lugar."
+  },
+  "ready": {
+    "title": "Verificação de prontos: vs {{vs}} no mapa {{map}}",
+    "inFive": "Jogas como {{pos}}",
+    "bench": "Esta noite ficas no banco",
+    "count": "{{ready}} de {{count}} confirmaram presença",
+    "ready": "Contem comigo",
+    "cant": "Hoje não dá",
+    "serverUp": "A noite começou: vs {{vs}}. Entra agora.",
+    "join": "Entrar na noite"
+  },
+  "avail": {
+    "ask": "vs {{vs}}, {{when}}: podes jogar?",
+    "yes": "Sim",
+    "maybe": "Talvez",
+    "no": "Não"
+  },
+  "steam": {
+    "note": "A app do anfitrião não sabe o teu SteamID, por isso o teu jogador é um bot nas noites co-op. Envia-o a partir da Steam deste computador (a Steam tem de estar a correr). Conta a partir da próxima noite.",
+    "send": "Enviar o meu SteamID",
+    "sent": "Enviado. O teu jogador é teu a partir da próxima noite."
+  },
+  "play": {
+    "joining": "A iniciar o jogo e a entrar…",
+    "restartAsk": "O teu jogo está aberto e não dá para o mandar entrar neste servidor. Fechá-lo e entrar?",
+    "restart": "Fechar e entrar"
+  },
+  "leave": {
+    "btn": "Sair do clã…",
+    "ask": "Sair do clã {{clan}}? O teu jogador fica com eles como bot; tu guardas uma cópia do teu jogador e a entrada no Hall of Fame.",
+    "done": "Saíste do clã."
+  },
+  "s2f": {
+    "kicker": "Votações, sugestões, noites de treino",
+    "binding": "vinculativa",
+    "suggest": "Sugere algo ao capitão",
+    "suggestHint": "por ex. contratar o AWPer do #pickup",
+    "send": "Enviar",
+    "waiting": "à espera de resposta",
+    "offnight": "Noite de treino (restam {{left}} esta semana)",
+    "aim": "Treino de aim",
+    "pickup": "Pickup",
+    "minutes": "Minutos",
+    "hits": "Acertos %",
+    "kills": "Kills",
+    "deaths": "Mortes",
+    "sendOff": "Enviar"
+  },
+  "hall": {
+    "title": "Hall of Fame: clãs co-op",
+    "people_one": "{{count}} pessoa",
+    "people_other": "{{count}} pessoas",
+    "record": "{{w}}-{{l}} em jogos da liga",
+    "playedIn": "jogou em (Career de {{host}})"
+  },
+  "ov": {
+    "vs": "vs {{vs}}",
+    "score": "Ronda {{round}} de {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Ainda não há noites co-op com tabela final.",
+    "alt": "A tabela final vs {{vs}} no mapa {{map}}",
+    "mine": "tu {{k}}-{{d}}, {{adr}} de dano por ronda, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Ligado: os bots aparecem como BOT. Desligado (recomendado): os bots têm pings credíveis, como numa tabela a sério.",
+    "balance": "Recomendado. Mais pessoas nos cinco fazem um clã mais forte, por isso os clãs novos na liga entram um pouco mais fortes. Só muda entre temporadas.",
+    "binding": "Desligado (recomendado): as votações de planos são conselhos e és tu que escolhes. Ligado: a votação decide. Nunca para dinheiro, plantel ou kicks.",
+    "spectators": "Deixa quem não está a jogar ver uma noite co-op no servidor dela."
+  },
+  "joinLink": "Entrar no clã de um amigo ›",
+  "talked": {
+    "kicker": "O que os bots recordam do que disseste",
+    "text": "Promessas, planos, pedidos e discussões do #clan. Os bots falam disso nos jogos. São só teus e ficam no computador do anfitrião.",
+    "forgetOne": "Esquecer",
+    "forgetAll": "Esquecer tudo",
+    "forgetting": "A esquecer…"
+  }
+}

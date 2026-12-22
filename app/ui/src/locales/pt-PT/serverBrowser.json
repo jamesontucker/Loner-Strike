@@ -39,7 +39,9 @@
     "latency": "Latência",
     "peopleOfSlots_one": "{{count}} pessoa de {{slots}} slots",
     "peopleOfSlots_other": "{{count}} pessoas de {{slots}} slots",
-    "joiningBusy": "A entrar em {{server}}…"
+    "joiningBusy": "A entrar em {{server}}…",
+    "restartToJoin": "O Counter-Strike está aberto, mas não foi iniciado pela Steam, por isso não consegue mudar de servidor. Fechá-lo e voltar a abri-lo em {{server}}? Tudo o que não estiver guardado no jogo perde-se, e quem estiver num jogo alojado por ti sai.",
+    "restartAndJoin": "Reiniciar e entrar"
   },
   "filterBar": {
     "game": "Jogo",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Não há servidores na lista agora. Aloja um em «Servidores» e liga «Na lista de servidores do Loner-Strike» no separador «Quem pode entrar» dele.",
+    "noServersAreOnThe": "Não há servidores na lista agora. Cria um em «Alojar › Novo servidor» e liga «Na lista de servidores do Loner-Strike» no separador «Quem pode entrar» dele.",
     "noFavoritesYetAddA": "Ainda não há favoritos. Adiciona um servidor pelo endereço, ou escolhe um noutro separador e carrega em «Adicionar aos favoritos».",
     "serversYouJoinFromHere": "Os servidores onde entrares a partir daqui aparecem aqui.",
     "noGamesFoundOnYour": "Não foram encontrados jogos na tua rede. Confirma que o jogo está a correr no outro computador e que estão os dois na mesma rede Wi-Fi, e depois clica em «Atualizar tudo»."

@@ -116,6 +116,8 @@
   "moved": "Movido",
   "nameOn": "Ligado: {{name}}",
   "nameOff": "Desligado: {{name}}",
+  "turningOn": "A ligar {{name}}…",
+  "turningOff": "A desligar {{name}}…",
   "byAuthor": "de {{author}}",
   "nextMapNote": "As alterações de som começam no próximo mapa.",
   "turning": {

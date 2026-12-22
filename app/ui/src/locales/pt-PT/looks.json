@@ -1,0 +1,72 @@
+{
+  "button": "Aspeto",
+  "title": "{{name}}: aspeto",
+  "you": "Tu",
+  "close": "Fechar",
+  "opening": "A abrir…",
+  "saving": "A guardar…",
+  "unreachable": "Não foi possível ligar ao Loner-Strike. Tenta novamente daqui a pouco.",
+  "photo": {
+    "title": "Foto",
+    "note": "A imagem que aparece para esta pessoa em todo o Career. Neste momento é a imagem do seu modelo.",
+    "noteOwn": "A tua própria foto, que aparece para esta pessoa em todo o Career.",
+    "change": "Mudar a foto",
+    "default": "Usar a predefinida",
+    "save": "Guardar a foto",
+    "cancel": "Cancelar",
+    "saved": "Foto guardada.",
+    "cleared": "De volta à imagem predefinida.",
+    "cropNote": "Arrasta a imagem para a pôr no quadrado e aumenta o zoom, se quiseres. Fica com 256 x 256.",
+    "cropLabel": "O quadrado que fica",
+    "zoom": "Zoom",
+    "tooBig": "Essa imagem é demasiado grande. Escolhe uma com menos de 20 MB.",
+    "notPicture": "Esse ficheiro não é uma imagem PNG, JPG ou WebP.",
+    "tooManyPixels": "Essa imagem tem mais de 8192 píxeis de lado. Escolhe uma mais pequena.",
+    "tooSmall": "Essa imagem é demasiado pequena. Escolhe uma com pelo menos 16 píxeis de lado.",
+    "unreadable": "Não foi possível ler essa imagem. Pode estar danificada."
+  },
+  "model": {
+    "title": "Modelo",
+    "note": "O modelo de jogador que esta pessoa usa nas noites do Career, em cada lado. Toda a gente que entra na noite o vê.",
+    "noteYou": "O modelo de jogador que usas nas noites do Career, em cada lado. O jogo põe-to quando fazes spawn (numa noite co-op, no computador do anfitrião). Toda a gente que entra o vê.",
+    "ct": "Lado CT",
+    "t": "Lado T",
+    "ctLabel": "Modelo no lado CT",
+    "tLabel": "Modelo no lado T",
+    "auto": "Automático",
+    "autoNote": "Automático: o modelo do clã para este lado, com o logo do clã quando o tem.",
+    "stock": "Modelos do jogo",
+    "skins": "Estúdio de skins",
+    "custom": "Modelos personalizados",
+    "skinNote": "Uma skin de {{base}} feita no Estúdio de skins. Usa-se com o seu próprio nome, por isso o {{base}} original do jogo fica como está.",
+    "customNote": "Um modelo personalizado da pasta de modelos do teu jogo. O servidor de uma noite co-op recebe uma cópia.",
+    "missing": "O modelo {{pick}} já não está instalado, por isso, por agora, fica em Automático. Escolhe outro ou volta a pô-lo.",
+    "preview": "Pré-visualização do modelo",
+    "previewAuto": "O Automático não tem pré-visualização: é o que o clã usar nessa noite.",
+    "opening": "A abrir o modelo…"
+  },
+  "voice": {
+    "title": "Voz",
+    "you": "A tua voz é a tua: o teu microfone.",
+    "noPack": "O pacote de vozes dos bots não está neste computador. Transfere-o na página «Bots» para escolheres uma voz.",
+    "noteM": "Vozes para um homem que escreve no chat em {{lang}}. Automático: o jogo escolhe uma que combine com o nome.",
+    "noteF": "Vozes para uma mulher que escreve no chat em {{lang}}. Automático: o jogo escolhe uma que combine com o nome."
+  },
+  "named": {
+    "voiceNeedsSex": "Escolhe primeiro «Homem» ou «Mulher» para escolheres uma voz.",
+    "voiceReset": "A voz voltou a Automático: deixou de combinar com «Homem» ou «Mulher».",
+    "voiceNote": "Vozes para alguém que escreve no chat em {{lang}} com as definições atuais da página «Bots».",
+    "voiceResetKind_one": "A voz de um bot com nome voltou a Automático: deixou de combinar com a idade do tipo de pessoa.",
+    "voiceResetKind_other": "As vozes de {{count}} bots com nome voltaram a Automático: deixaram de combinar com a idade do tipo de pessoa.",
+    "voiceResetAge": "A voz voltou a Automático: deixou de combinar com a nova idade."
+  },
+  "micspam": {
+    "title": "Spam no micro",
+    "note": "Se esta pessoa toca música ou faz spam de clips de som no micro quando os spammers de micro estão ligados («Bots › Spammers de micro»). Nas rondas a valer de um jogo é muito mais raro.",
+    "auto": "Conforme a personalidade",
+    "never": "Nunca",
+    "music": "Música",
+    "sound": "Clips de som",
+    "saving": "A guardar…"
+  }
+}
