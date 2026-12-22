@@ -218,6 +218,7 @@ fn open(app: &tauri::AppHandle) -> Result<bool, String> {
     let w = b.build().map_err(|e| e.to_string())?;
     shown_now();
     on_events(app, &w);
+    release_keys_on_leave(&w);
     // (where it was last time, when that's still on a screen)
     if let Some([x, y, pw, ph]) = saved_place(app) {
         let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
@@ -281,6 +282,57 @@ fn activate_x11(xid: std::os::raw::c_ulong) {
 }
 #[cfg(not(target_os = "linux"))]
 fn focus_now_linux(_: &tauri::WebviewWindow) {}
+
+/// Linux: the release of each key that went down in the overlay and hadn't come up when it lost
+/// the focus. WebKitGTK tells a key held down from one pressed again by remembering the last key
+/// that went down until its release comes, not by the system's own repeat flag. The overlay hides
+/// as Esc (or its own key) goes down, so that release went to the game and the page never had it:
+/// the next time the overlay opened, the first press of that same key reached the page as a key
+/// held down (KeyboardEvent.repeat), which the overlay's bar leaves alone, and only a second press
+/// closed it (linuxesc-120: each miss on the Ubuntu bench came the round after a release that went
+/// to the game). So the web view is given those releases itself as the focus leaves: the page hears
+/// a keyup, and the next press is a press.
+#[cfg(target_os = "linux")]
+fn release_keys_on_leave(w: &tauri::WebviewWindow) {
+    let _ = w.with_webview(|wv| {
+        use gtk::glib::Propagation;
+        use gtk::prelude::*;
+        use std::{cell::RefCell, rc::Rc};
+        let v = wv.inner();
+        // (the key events as they came, by hardware key: a release is made from its own press)
+        let down: Rc<RefCell<Vec<gtk::gdk::EventKey>>> = Rc::default();
+        let d = down.clone();
+        v.connect_key_press_event(move |_, e| {
+            let mut d = d.borrow_mut();
+            if !d.iter().any(|k| k.hardware_keycode() == e.hardware_keycode()) {
+                d.push(e.clone());
+            }
+            Propagation::Proceed
+        });
+        let d = down.clone();
+        v.connect_key_release_event(move |_, e| {
+            d.borrow_mut().retain(|k| k.hardware_keycode() != e.hardware_keycode());
+            Propagation::Proceed
+        });
+        v.connect_focus_out_event(move |v, _| {
+            let keys = std::mem::take(&mut *down.borrow_mut());
+            for k in keys {
+                let mut ev: gtk::gdk::Event = (*k).clone();
+                // SAFETY: ev is our own copy of the press (gdk_event_copy); only its type changes,
+                // to a release (GdkEventKey is the same struct for both)
+                unsafe {
+                    use gtk::glib::translate::ToGlibPtrMut;
+                    let p: *mut gtk::gdk::ffi::GdkEvent = ev.to_glib_none_mut().0;
+                    (*p).type_ = gtk::gdk::ffi::GDK_KEY_RELEASE;
+                }
+                let _ = v.event(&ev);
+            }
+            Propagation::Proceed
+        });
+    });
+}
+#[cfg(not(target_os = "linux"))]
+fn release_keys_on_leave(_: &tauri::WebviewWindow) {}
 
 fn shown_now() {
     *SHOWN_AT.lock().unwrap_or_else(|e| e.into_inner()) = Some(std::time::Instant::now());
