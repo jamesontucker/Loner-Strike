@@ -437,7 +437,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="new-20-host">Hosting and servers</h2>
   <ul>
     <li>Linux servers: fixes for servers that wouldn't start or kept restarting (<a href="#linux-hosting-fixes">details</a>)</li>
-    <li>Server updates go in whole, and a failed Linux update is <a href="#server-updates">put back</a></li>
+    <li>Server updates go in whole, and a failed Linux update is <a href="#server-updates">put back</a> (<a href="#upgrade-20">updating a 1.1 server</a>)</li>
     <li>Bot voices and AI Conversation on your servers, when you turn them on</li>
     <li>Backups take your weapons, classes, creatures, modes and map hints</li>
   </ul>
@@ -467,6 +467,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 
   <h2 id="new-20-important">Important if you host</h2>
   <ul>
+    <li><b>Updating a 1.1 server?</b> Back up first, then see <a href="#upgrade-20">Updating servers to 2.0</a>: what changes, what's kept, and what a Linux machine needs.</li>
     <li><b>Base Builder</b> kept account and admin passwords in plain text, and in its logs, before 2.0. If you ran it:
       <ol>
         <li>Delete the server's <code>addons/amxmodx/bbLogs</code> folder.</li>
@@ -3395,6 +3396,58 @@ lsctl logs        the last 100 console lines</code></pre>
 </section>
 
 <!-- ============ Community and sharing ============ -->
+
+<section class="topic" id="upgrade-20" data-group="Host" data-keywords="update upgrade 1.1 2.0 server host vps linux migrate backup">
+  <p class="crumb">Host</p>
+  <h1>Updating servers to 2.0</h1>
+  <p class="lead">Servers made with 1.1 update themselves to 2.0 and keep their settings. Back up first, and check that a Linux machine is new enough.</p>
+  <h2 id="upgrade-20-backup">1. Back up first</h2>
+  <ul>
+    <li>Settings › <b>Back up to a file</b> › <b>Back up everything</b>, or <b>Back up this server</b> on a server's Health tab.</li>
+    <li>Passwords are only in the backup if you lock it with your own password.</li>
+    <li>Ran Base Builder? Read <a href="#new-20-important">Important if you host</a> too.</li>
+  </ul>
+  <h2 id="upgrade-20-when">2. Let it update</h2>
+  <ul>
+    <li>After you update the app, each server updates once nobody's playing (bots don't count), or right away with <b>Update now</b> (<a href="#server-updates">how updates work</a>).</li>
+    <li>Your servers and their settings stay. The update changes Loner-Strike's own files: the bot brain, the engine and the plugins.</li>
+  </ul>
+  <h2 id="upgrade-20-changes">What changes</h2>
+  <div class="table"><table>
+    <thead><tr><th>What</th><th>In 2.0</th></tr></thead>
+    <tbody>
+      <tr><td>Bot brain</td><td>The 2.0 brain, ReGameDLL ls31</td></tr>
+      <tr><td>Engine</td><td>ReHLDS ls12. Windows' firewall prompt now calls it "Loner-Strike game server"</td></tr>
+      <tr><td>Plugins</td><td>All of Loner-Strike's plugins; Base Builder in English, with hashed passwords</td></tr>
+      <tr><td>Secret files</td><td>The RCON password and other private files move from <code>.txt</code> and <code>.json</code> names to <code>.ini</code>, which players can't download. The old files are deleted. Nothing to do</td></tr>
+      <tr><td>Linux service</td><td>Each server's system service is rewritten before its next start, with a tighter sandbox</td></tr>
+      <tr><td>Bot voices and AI Conversation</td><td>On a Linux server: off until you turn them on, per server. The app tests the machine first</td></tr>
+      <tr><td>Windows firewall</td><td>A server's first start offers <b>Allow and start</b>: one rule, "Loner-Strike game server", for your servers</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="upgrade-20-linux">Linux machines</h2>
+  <ul>
+    <li>2.0 needs <b>Ubuntu 22.04 or Debian 12, or newer</b>, on an x86 (AMD or Intel) CPU. On older systems, setup stops and says so.</li>
+    <li>1.0 to 1.1 put a Metamod build on servers that needs a newer system, so servers on Ubuntu 22.04 or Debian 12 didn't start ("Couldn't get DLL API from ... metamod.so"). 2.0's build runs there.</li>
+    <li>Unlisted and LAN servers no longer restart about every 3.5 minutes. More in <a href="#linux-hosting-fixes">Fixed in 2.0</a>.</li>
+  </ul>
+  <!-- VPSLINUX-120 (f6e0486da, not merged yet): "Add one you already run" and "Remove from this computer only". If it doesn't ship in 2.0, delete from here to /VPSLINUX-120. -->
+  <h2 id="upgrade-20-new-computer" data-keywords="adopt add existing server new computer reinstall move">Managing a Linux server from a new computer</h2>
+  <p>Servers keep running on the machine whatever happens to your computer. To take them over from a new computer, or after reinstalling Loner-Strike:</p>
+  <ol>
+    <li>Set up the game in Loner-Strike as usual.</li>
+    <li><b>Servers</b> › <b>Add one you already run</b> › <b>A Linux server (VPS)</b>.</li>
+    <li>Fill in the machine's address, the user Loner-Strike logged in with when it made the servers, and an SSH key that user accepts. A new computer needs its own key: add its <code>.pub</code> line to that user's <code>~/.ssh/authorized_keys</code>.</li>
+    <li><b>Check the machine</b>, compare the fingerprint, then <b>Look for servers</b>. It only reads; nothing on the machine changes.</li>
+    <li>Pick the servers you want and click <b>Add</b>. Each keeps its port, settings, admins, passwords, rotation and plugins, and keeps running. A server from 1.1 then updates to 2.0 as usual.</li>
+  </ol>
+  <ul>
+    <li>Left as they are: the website status page on the machine, and AI Conversation or bot voices until you turn them on again.</li>
+    <li><b>On the old computer</b>: use <b>Remove from this computer only</b> on each server's Health tab. It leaves the server running on the machine. Don't use Delete: that deletes the server on the machine too.</li>
+  </ul>
+  <!-- /VPSLINUX-120 -->
+</section>
+
 
 <section class="topic" id="community" data-group="Community and sharing">
   <p class="crumb">Community and sharing</p>
