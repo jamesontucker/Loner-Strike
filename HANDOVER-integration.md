@@ -494,6 +494,10 @@ one order come close together" failed once in 3 (timing) -> if it shows in the g
 while the max is 10.8 s (4 x 1.1 + 16 x 0.4): simulated 5.0% of runs FAIL with nothing wrong. Players: a full side is <= 15 bots (max 8.8 s for the last
 answer; 7 answers <= 5.6 s) -> no app bug. Fix 06f6a2739 (test only): 200 draws against the function's real maxima (1: 0.6-1.1, 7: 5.61, 15: 8.81);
 simulated 0 of 20000 runs fail; amxxpc clean on the PC with the head's includes. The final pin's selftest gate runs it for real.
+## Linux overlay Esc miss = REAL (linuxfix2 agent): first key into the freshly shown overlay lost on X11 (6/20, 3/20; IBus off 3/16; F9 as first key 2/16;
+Shift first 0/16). Cause: tauri set_focus focuses the window, not the web view (GTK). Fix in progress: focus_now_linux also grab_focus() on the web view
+after present() and after _NET_ACTIVE_WINDOW. .deb build ~50 min, then 20+ cycles X11 + Wayland; hash after. Lands per the cut rule (targeted gates).
+Bench stays with it.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
