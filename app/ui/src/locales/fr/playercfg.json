@@ -194,5 +194,10 @@
     "saving": "Enregistrement…"
   },
   "saved": "Enregistré.",
+  "onDisk": {
+    "text": "Les réglages de {{label}} ont changé depuis que cette page les a lus (le jeu enregistre sa config en se fermant). Repartir des nouveaux réglages, ou garder tes choix ? Enregistrer tes choix remplace ce qui a changé.",
+    "reload": "Utiliser les nouveaux réglages",
+    "keep": "Garder mes choix"
+  },
   "seeThrough": "Transparent"
 }

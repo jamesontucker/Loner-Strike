@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Un admin ou le propriétaire peut le lever dans « Modération > Bans ».",
     "liftYou": "Tu peux le lever dans « Modération > Bans ».",
-    "timed": "Un ban temporaire se termine aussi si le jeu ou le serveur redémarre."
+    "timedKept": "Il tient malgré les redémarrages et les mises à jour : Loner-Strike le remet en place tant que l'app est ouverte."
   },
   "banning": "Ban en cours…",
   "bringing": "Téléportation…",

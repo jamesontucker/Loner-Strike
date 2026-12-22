@@ -551,3 +551,197 @@ ce nœud." · "Goes on when it's done." "Continue une fois terminé." · "Option
 | run-time error / crashed | erreur d'exécution / a crashé | |
 | stock maps | maps de base | |
 | AMXX compiler diag: array / tag / deprecated | tableau / tag / obsolète | |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_fr.txt. Same tu, typography and gender rules as above.
+
+- Career → **Career** (name, never « carrière »; feminine: « ta Career », « une nouvelle Career »); « le mode Career » where a noun is needed
+- Careers (list) → **Careers** (« Tes Careers »)
+- New career → **Nouvelle Career**
+- Home (career tab) → **Accueil**
+- The week / Week → **La semaine / Semaine**
+- Locker room → **Vestiaire** (le vestiaire: the clan's IRC chat, the team's own room)
+- Team (tab) → **Équipe**
+- League → **Ligue**
+- Web (in-app browser) → **Web**
+- Career settings → **Paramètres de la Career**
+- Living world → **Monde vivant**; presets Focused / Lively / Full → Concentré / Animé / Complet
+- Custom world → **Monde personnalisé**
+- clan → **clan** (le clan; never club/guilde)
+- clan tag → **tag de clan** (shipped)
+- clan fund → **caisse du clan**
+- night → **soirée** (one evening's game; never « nuit »): soirée de match, soirée scrim, soirée de cup
+- match night → **soirée de match**
+- scrim → **scrim** (le scrim, les scrims; glossary)
+- rest night / free day → **soirée libre / jour libre**
+- Play it / Watch / Let bots play → **Jouer / Regarder / Laisser jouer les bots**
+- hidden server → **serveur caché** (glossary)
+- Match simulation → **Simulation des matchs**; Quick / Light / Balanced / Full → Rapide / Légère / Équilibrée / Complète
+- Tryouts (page) → **Recrutement** (a candidate is « en test », what French clans said)
+- Transfers → **Transferts**
+- roster lock → **gel du roster** (French esport word)
+- ringer → **merc** (le merc, les mercs; « mercenaire » in long prose; what French clans said)
+- bench → **banc** (« sur le banc »; the player: le remplaçant)
+- Captain / Coach (role) → **Capitaine / Coach**
+- caller / in-game leader (IGL) → **caller / IGL** (« leader in-game » once in long help)
+- Entry, AWPer, Lurker, Support, Anchor → **kept English** (l'entry, l'AWPer, le lurker, le support, l'anchor)
+- morale / form / nerve → **moral / forme / sang-froid**; on fire / steady / a bit cold → en feu / régulier / un peu froid
+- Played together (chemistry) → **Saisons ensemble** (concept: automatismes)
+- Scrim reputation → **Réputation en scrim**
+- rival / Rival skill → **rival / Niveau des rivaux**; Gentle / Normal / Steep → Doux / Normal / Relevé
+- Consequences → **Conséquences**; Relaxed / Standard / Hardcore → Détendu / Standard / Hardcore
+- Pace → **Rythme**; Your own pace / Real time → À ton rythme / Temps réel
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **playoffs / demi-finale / finale / classement**
+- Weekend cup / Regional cups → **Cup du week-end / Cups régionales** (la cup: what the French scene said)
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Hall of Fame / Héritage / Dernier chapitre** (« finale » is the final match)
+- Trophy cabinet / Scoreboards → **Vitrine à trophées / Tableaux des scores**
+- Gear (era hardware from the fund) → **Matos** (« équipement » is in-game gear)
+- Away → **Absents** (a person: absent)
+- Make a player → **Créer un joueur**
+- Co-op / officer → **Coop / co-leader** (French clan word for a friend with admin rights)
+- Practice → **Entraînement**
+- Drills → **Exercices**
+- Dry run → **Répétition à blanc**
+- Practice match / sparring clan → **Match d'entraînement / clan d'entraînement**
+- Lineup library / Jump throw key → **Bibliothèque de lineups / Touche de jumpthrow**
+- Tactics (tool) → **Tactiques**
+- plan / Playbook / Saved throws → **plan / Playbook / Lancers enregistrés**
+- Plan trail → **Tracé du plan**
+- Quick play → **Partie rapide**
+- Match reviews / the coach → **Analyses de match / le coach**; a review → une analyse
+- Quick bot test → **Test rapide des bots**
+- test range → **stand de tir**
+- Weapon Studio / Class Studio / Skin Studio → **Studio d'armes / Studio de classes / Studio de skins** (like Studio de créatures)
+- Weapons & items → **Armes et objets**
+- base weapon → **arme de base**
+- class → **classe**
+- power / ability → **pouvoir / capacité** (a capacité fires up to 4 pouvoirs)
+- sticker / recolor → **sticker / recolorer** (noun: recoloration)
+- Mode balance / Bot people / Bot chat → **Équilibrage des modes / Personnalités des bots / Chat des bots**
+- AI Conversation → **Conversation IA** (glossary; never Chatty bots / Smarter chat)
+- Bot voices → **Bots au micro** (« Voix des bots » is already bot chatter, the radio-style callouts)
+- voice pack / pack lines / live lines → **pack de voix / répliques du pack / répliques en direct**
+- Talk vs type → **Parler ou écrire**
+- Mic spammers → **Spammeurs de micro**
+- Men and women → **Hommes et femmes**
+- Memory / Bots remember you → **Mémoire / Les bots se souviennent de toi**
+- Bot friends → **Bots amis**
+- looks (Photo, Model, Voice) → **Apparence (Photo, Modèle, Voix)**
+- AI & voice (server tab) → **IA et voix** (glossary)
+- Overlay / overlay key → **Overlay / touche de l'overlay** (l'overlay, masculine)
+- In-game menu → **Menu en jeu**
+- Phone page / Use on your phone → **Page téléphone / Utiliser sur ton téléphone**
+- borderless window → **fenêtre sans bordure**
+- Share / share card → **Partager / carte de partage**
+- Steam Deck controls → **Commandes Steam Deck**
+- Get maps & more (sidebar) → **Maps et plus** (« Obtenir plus » kept for the old page name)
+- Create / Host / Library (hub sections) → **Créer / Héberger / Bibliothèque**; My library → Ma bibliothèque
+- Scouting (tab) / scouting report → **Repérage / rapport de repérage**; Recruit → **Recruter** (sign a player = recruter)
+- player card stats Aim / Reflexes / Nerve / Teamwork / Utility / Aggression → **Visée / Réflexes / Sang-froid / Jeu d'équipe / Utilitaires / Agressivité**; Position → **Poste**; Numbers (card) → **Stats**
+- sits out → **sur la touche**; starter → **titulaire**; worn out / tired → **à bout / fatigue**
+- HLTV crowd / viewers → **public / spectateurs**; reputation words Shady / Unknown / Respected / Famous → Louche / Inconnu / Respecté / Célèbre
+- cheating claim → **accusation de cheat**; verdicts Cleared / Not proven / Guilty → **Blanchi / Non prouvé / Coupable**
+- rivalry tags DERBY / GRUDGE, Heated / Bad blood → **DERBY / REVANCHE, Tendue / Haine**
+- Spray pool (bots) → **Sprays des bots**; Soundboard → **soundboard** (kept); voice model → **modèle vocal**
+- Bot friends' Bring / Always bring → **Inviter / Toujours inviter**
+- forfeit / no-show → **forfait / absence** (« Absences dans cette Career : 3 »)
+- match week / off-season → **semaine de match / intersaison**
+- chip in (to the fund) → **cotiser**; prize money → primes; signing fee → prime de signature
+- overrule (a call) → **passer outre** (« Tu l'as contredit » for "you overruled him"); suggest → proposer
+- trade (a kill) → **trader** (« s'est fait trader »)
+- poaching / poach → **débauchage / débaucher**
+- PUG / pickup games → **PUG / mix** (« Mix sur #pickup »)
+- tier (league editor) → **division**
+- Custom world badge CUSTOM / "marked Custom" → **PERSO / marquée « Perso »**
+- jerseys / crest / patch → **maillots / blason / écusson**; Crest & tag → Blason et tag
+- decal / MVP trim / engraved gun → **sticker / liseré MVP / arme gravée**
+- milestone / highlights → **palier / temps forts**
+- Game feel in matches → **Ambiance en match**
+- invalid solid / Triangulate (editor) → **solide invalide / Trianguler** (busy « Triangulation… »)
+- Terrain tool: Raise / Lower / Flatten / Smooth / Noise / Walkable → **Élever / Abaisser / Aplanir / Adoucir / Bruit / Praticable**; heightmap kept; cell → case
+- surf ramp / Ramp tool → **rampe de surf / outil Rampe**; Bank → Inclinaison; end caps → embouts
+- decal, sky box → **kept** (le decal, la sky box); texture lights → **textures lumineuses**; compile profile / switches → **profil de compilation / options**
+- Timings (insights panel) → **Temps de trajet**; stuck spots → endroits bloquants; hot spot → point chaud
+- weapon test / Time to kill / Win share → **Test d'arme / Temps pour tuer / Part de victoires**; stock weapon → arme de base
+- dispute (league, Locker room) → **réclamation**; IRC client lines: « * X a quitté (…) », « * X s'appelle maintenant Y », « * topic changé : "…" »
+- Lineup / Tonight's five (Career) → **Composition / le cinq de ce soir** (chat: la compo; « lineups » stays for grenade lineups)
+- Scout them / scouting → **Repérage / repérer**
+- Get ready (night steps) → **Se préparer**
+- ready check (co-op) → **ready check** (le ready check); statuses Prêt / Pas dispo ce soir
+- off-night (co-op practice logged by a friend) → **soirée perso**
+- rival curve → **courbe des rivaux**
+- transfer window → **mercato**
+- tired (glance count) → **à plat** (invariable, gender-neutral); mood → **humeur**; Knows it (plan) → **Maîtrise**
+- a person (bot chat sections, vs bot) → **un humain**; flag (bot chat condition marker) → **flag**
+- Downloads & features → **Téléchargements et fonctionnalités**; speech model / order model → **modèle vocal / modèle d'ordres**
+- Mode groups Weapon only / Party → **Une seule arme / Délires**
+- Bot chat slots that arrive in English ({said}, {ask} in botchat-locker): frame them apart (« {other} sur irc: {said} », « ok {other}, {ask}, je le fais ce soir »); French lines leave {moment_when} out (it would type "yesterday")
+- Jailbreak bot chat (warden games): Simon says → **jacques a dit**; red light green light → **1 2 3 soleil**; hide and seek → cache cache; kos / freekill / freeday / lr kept as French JB servers type them
+- Game Mode Menu groups (GM_GROUP_*) → Classique / Deathmatch / Une seule arme / Zombies / Survie / Mouvement / Délires / RPG / Autres modes; Death Race kept (mode name); Practice mode → **Entraînement**
+- F3 Loner-Strike menu (GM_LS_*), as the app's overlay2.menuLines: Ordres, Timeout, Bots (verrouillés), Map (verrouillée), orders Suivez-moi / Tenez ici / Allez B / Save / Drop-moi une AWP, Quitter
+- GMS options (2.0): Hommes et femmes = Que des hommes / Surtout des hommes / Quelques femmes / Moitié-moitié / Que des femmes; Parler ou écrire = Écrivent toujours / Écrivent surtout / Parlent un peu / Comme sur un serveur public / Parlent surtout / Parlent toujours
+- GMS options: Spammeurs de micro, Combien de bots = Rares / Quelques-uns / Beaucoup, Fréquence du spam = De temps en temps / Souvent / Sans arrêt, Musique au micro, Spam de sons, Afficher ce qui a été entendu, Bots utilisent des tactiques = Jamais / Parfois / Toujours, Tracé du plan
+- GMS on/off words: Activé / Désactivé (agree with a feminine/plural label: Désactivée, Activés…); "(classic ZE)" = (ZE classique); "(the game's)" = (comme le jeu); "a person" = un humain (Attendre un humain / Les bots jouent quand même)
+- GMS HNS: cacheurs / chercheurs; Boost = Autorisé / Pas sur les coéquipiers / Sur personne; Slash des chercheurs; doors/breakables Retirées / Gardées
+- GMS misc: Largages (supply drops), Caisses des morts (BR death crates; Death Race's are caisses piégées), Temps à terre = Pas de mise à terre / … (bleed-out), Puissance des frappes (SoccerJam kick, never « kick »), Aspiration (slipstream), frost = grenade frost, Alltalk, Bonus triple kill, Bond des zombies (leap)
+- Practice in game: exercice (drill), lineup (la lineup), jumpthrow, Test des flashs, Stand de tir, tracé (trail), « Ton rôle » for "your part" (never « ta partie »), « Tu meurs » for "You died"/"Died" (gender-neutral)
+- custom weapon (in game) → **arme perso**; class ability HUD: capacités, prêt / épuisé; Scrapbook (in game) → Tableaux des scores; lo3 "LIVE ON %d" kept; MATCH POINT → BALLE DE MATCH
+- Graveyard / memorial / In memory of (Hardcore) → **Cimetière / mémorial / À la mémoire de**; badges Was Hardcore / Was Real time / Fell → Ex-Hardcore / Ex-Temps réel / Tombé
+- take over a clan (Career start) → **reprendre un clan**; world seed / world code → graine du monde / code du monde; carry-overs → héritage (« Nouvelle Career avec héritage »)
+- the league report (Quick sim) → **le rapport de la ligue**; stop "counted as leaving" → compté comme abandon
+- gear items: PSU → alim; spare parts box → caisse de pièces détachées; Gear shop → Boutique de matos; engraved gun / MVP trim / clutch decal → Arme gravée / Liseré MVP / Sticker de clutch
+- call (verb, the caller) → **caller** (« {{name}} calle », « Qui calle », « C'est toi qui calles »); scrim rep levels New / No-show / Flaky / Reliable → Nouveau / Absent / Pas fiable / Fiable
+- Locker room memory (Career settings) → **Mémoire du vestiaire**; tryout night → **soirée de recrutement** (the game itself: « au test »)
+- bot friend tag "Friend" → **Bot ami**; "X is your friend now" → « X fait maintenant partie de tes bots amis » (no gendered « ami/amie » on a bot)
+- Rivalry heat HOT / WARM / COLD / FRIENDLY → **BRÛLANTE / TIÈDE / FROIDE / AMICALE**; rivalry scale Friendly / Rivals → **Amicale / Rivaux**
+- Career moods −5…5 → En a fini avec toi / Colère noire / Rancune / Agacement / Froideur / Neutre / Ça va / Bonne humeur / Fidèle / Mourrait pour toi / La famille (nouns, gender-neutral)
+- buy types in round results → **full buy / save / force buy** (kept); "world finals" in clan chat → « les mondiaux »
+- a clan name as subject takes a singular verb (« {{clan}} gagne la {{cup}} »); counts without plural keys use « Label : {{n}} » or « N fois sur M rounds »
+- Understanding what you ask (order model files) → **Comprendre ce que tu demandes**
+- gamelimits "fence" (Linux sandbox for the app's commands) → **bac à sable du jeu**
+- {{worldLan}} in a sentence → **la LAN {{worldLan}}** (noun in front, the name never agrees)
+- approach (try to sign another clan's player, once a week) → **tentative de débauchage**; scrapbook card → tableau des scores
+- tactics "stop" (a point in a group's route) → **étape**; saved throw → lancer enregistré
+- custom weapon (app/server.json) → **arme personnalisée** (in game: arme perso); stock weapon / base → arme de base
+- backend {{s}} (English verb "s") and {{that}} ("that/those"): kept as « usage{{s}} : {{users}} » and « ({{that}}) » (tools.classes.removeUsed*, share.stillUsed)
+- tray "Next: …" → **Prochain match : {{when}} vs {{vs}} ({{map}})**; "No match night on the clock" → Aucune soirée de match programmée
+- Studio node titles (2.0), Weapon Studio events: Tir d'arme perso / Tir secondaire d'arme perso / Impact d'arme perso / Projectile déclenché / Contact de projectile / Rebond de projectile / Rechargement d'arme perso / Arme perso sortie / Kill à l'arme perso / Objet perso utilisé / Arme perso achetée (titles say « arme perso », help says « arme personnalisée (Studio d'armes) »)
+- Studio node titles (2.0), Weapon Studio: Arme perso en main / Tient l'arme perso ? / A l'arme perso ? / Retirer l'arme perso / Ouvrir le menu des armes; Bot Say → **Bot : dire**
+- Studio node titles (2.0), classes and powers: Classe choisie / Capacité utilisée / Définir la classe / Classe du joueur / Est de la classe ? / Utiliser une capacité / Réinitialiser le cooldown de capacité / Ouvrir le menu des classes / Appliquer un pouvoir / Retirer les pouvoirs / A le pouvoir ?
+- Power names (Studio, Class Studio): Ralentissement, Gel, Brûlure, Poison, Marque (lueur rouge), Knockback, Soin, Vitesse, Bouclier, Bonus de dégâts, Invisible, Gravité, Double saut, Escalade des murs, Jetpack; Strength = Force, By = Par
+- Studio node titles (2.0), hints: Spot d'indice le plus proche / Spot d'indice au hasard / Tous les spots d'indice; hint kind Base spot → Spot de base
+- Studio node titles (2.0), Jailbreak: Chef désigné / Ordre donné / Prisonnier à abattre / Freekill commis / Début de dernière volonté / Fin de dernière volonté / Cellules ouvertes / Chef actuel / Est à abattre ? / Donner un ordre (order choices as loner_fr.txt JB_ORDER_*)
+- Studio node titles (2.0), Race and ZE: Course lancée / Checkpoint franchi / Tour terminé / Ligne d'arrivée franchie / Course terminée / Position dans la course; Premier zombie choisi / Joueur infecté / Bouton pressé par un humain / Évasion ouverte / Évasion réussie / Fin du round d'évasion / Est un zombie ?
+- bot chat line (Chat des bots page) → **réplique** (shipped: « répliques de botchat.ini »); section → section; sections where "it" is the bot: present tense, no subject (« Meurt », « Se fait knifer », « On lui demande son arme »), no « il est … » adjectives
+- Jailbreak warden sections (chatlines jbw_*) → « Chef Jailbreak : … »; "Do something crazy" → « Fais un truc de ouf »
+- speech model (Talk to the bots, STT) → **modèle de parole** (shipped bots.json); live lines voice model → **modèle vocal** (des répliques en direct); Talk to the bots → **Parler aux bots** (shipped)
+- AI Conversation tiers Light / Full → **Léger / Complet** (shipped bots.json); model sizes Base / Small / Big → Base / Petit / Grand
+- Set Class (Studio node) → **Définir la classe**; Remix… (button) → Remixer…; stock player (Class Studio) → joueur de base; Pushed by hits → Poussée des impacts; Knockback taken → Knockback subi
+- Build a drill (Practice) → **Créer un exercice**
+- co-op Clans you play in / Join a friend's clan → **Clans où tu joues / Rejoindre le clan d'un ami**
+- coach's map (coachnotes) → **schéma du coach** (never « carte » for a map); league table heads P / W / L → J / V / D; form chips W / L / D → V / D / N
+- terrain / surf ramp piece → **morceau**; Falloff (sculpt brush) → **Atténuation**; Resample → **Rééchantillonner**; Background pictures (editor) → **Images de fond**; portals (VIS, .prt) → **portails**
+- Quick bot test effects: Stuck spots → **Endroits bloquants**; Test plans (Health) → **Tester les plans**; plan given up → abandonné
+- Locker room era words: frag movie → **une frag movie**; broadband/DSL → **ADSL**, dial-up → **56k**; "ok grandpa" (to anyone, gender-neutral) → **ok l'ancêtre**
+- Jump to (search, nav) → **Aller à** (button « Aller à… »)
+- Skin Studio recolor modes Tint / Hue / Color → **Coloration / Teinte / Couleur** (states Colorée / Teinte N° / Recolorée); model slots First person / In hands / On the ground → Première personne / En main / Au sol
+- Shop prices (lst_shop_scale) → **Prix de la boutique**; LST shop → armurerie (glossary)
+- Weapon Studio stats: spread → **dispersion**, pellets → plombs, clip / spare ammo → chargeur / munitions de réserve, rate → coups par minute, fuse → détonateur, split / children / Part only → division / fragments / Fragment uniquement; fire modes Semi-auto / Auto / Rafale / Pompe / Verrou; triggers Tir / Tir secondaire
+- Tactics templates and roles: CS slang kept (Rush, Exec, Split, Default, Fake, Stack, Anti-éco, Rush éco; AWPer, Entry fragger, Lurker, Anchor, Rotator, Caller); Bomb carrier → Porteur de bombe; Playbook kept
+- Share cards: sizes Wide / Square / Story / Whole page → Large / Carré / Story / Page entière; caption → légende; squad → escouade
+- Export for any server → **Exporter pour n'importe quel serveur**; Chat commands (server tab) → **Commandes du chat**
+- Career notifications: quiet hours → heures calmes; tray → zone de notification; menu bar (Mac) → barre des menus
+- Memory bot chat {moment_detail} ("1v3" or empty): write it right after « clutch » (« le clutch {moment_detail} », « mon idole du clutch {moment_detail} ») so an empty value still reads; a remembered person → « la légende », « l'as du cut » (no « le mec »)
+- Mode setting On/Off values: agreeing forms (Activée, Désactivées) are fine; a rules note that quotes one must match the label exactly.
+- World finals LAN: « la LAN {{worldLan}} » (de la LAN…, à la LAN…), never « le/du/au {{worldLan}} ».
+- Named bots (people tab) → **Bots nommés**; hobbies / a hobby → **Passions / passion** (shipped people.json)
+- Get maps (button) → **Obtenir des maps** (sidebar Get maps & more → Maps et plus)
+- overview, where 2.0 English says "radar" → **radar** (« radar (overview) » when English adds it; the in-game key stays « la touche d'overview »)
+- IRC away line (Locker room) → « * {{name}} se met en away : … »; topic → « * {{name}} change le topic : "…" »
+- Practice: Review tab → **Analyse**; Rethrow → **Relancer**; Path preview → **Aperçu de trajectoire**
+- Mic spam (Looks section) → **Spam micro**; sound clips → **extraits sonores**; By personality → **Selon la personnalité**
+- Builders / trap terrorist / runners (BB, Deathrun notes) → **constructeurs / terroriste des pièges / coureurs**

@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Chercher, par ex. « spawn » ou « door »",
   "follow": "Suivre",
   "following": "Suivi",
+  "you": "Toi ({{name}})",
   "go": "Aller à {{classname}}",
   "gravityZones": "Zones de gravité",
   "greenAreasShelteredRed": "Les zones vertes sont abritées, les rouges exposées. Sélectionne une zone pour voir à quel point elle est ouverte dans 16 directions (jaune accroupi, bleu debout).",
+  "greenAreasShelteredRed_cvd": "Zones abritées : {{Good}} ; zones exposées : {{bad}}. Choisis une zone pour voir à quel point elle est exposée dans 16 directions (jaune accroupi, bleu debout).",
   "group": "Groupe",
   "heatMap": "Carte de chaleur",
   "height": "Hauteur",
@@ -53,7 +55,7 @@
   "now": "À l'instant",
   "keepCameraPlayerOrbit": "Garder la caméra sur ce joueur (vue Orbite)",
   "killed": "{{killer}} a tué {{victim}}",
-  "knowledgeBuiltDifferentNav": "La connaissance a été construite pour une autre nav. Rejoue la map avec des bots pour la reconstruire.",
+  "knowledgeBuiltDifferentNav": "La connaissance a été construite pour une autre nav. Elle est recalculée dès que la map tourne avec des bots.",
   "layers": "Calques",
   "leads": "Mène à",
   "locksAll": "Verrous (tous)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Lecture de ce que les bots ont appris…",
   "recentNotes": "Notes récentes",
   "redMarksKillsPink": "Les marques rouges sont des kills, les roses des chutes. Espace lance et met en pause.",
+  "redMarksKillsPink_cvd": "Croix de couleur {{Kill}} : les kills ; croix de couleur {{fall}}, avec une ligne depuis l'endroit où se tenait le joueur : les chutes. Espace lance et met en pause.",
   "replay": "Revoir",
   "rotatingButtons": "Boutons rotatifs",
   "rotatingDoors": "Portes pivotantes",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Zones glissantes",
   "solidWallsEntities": "Murs solides (entités)",
   "spawnPointsTOrange": "Points de spawn (T en orange, CT en bleu), lumières, objets, sons et autres marqueurs.",
+  "spawnPointsTOrange_cvd": "Points de spawn (T : {{t}}, CT : {{ct}}), lumières, objets, sons et autres marqueurs.",
   "spawnsItems": "Spawns et objets",
   "speed": "Vitesse",
   "spinningParts": "Pièces en rotation",
@@ -179,6 +183,7 @@
   "corners": "Coins",
   "pickAreaAnglesBots": "Sélectionne une zone pour voir les angles que les bots surveillent depuis elle ; plus c'est clair, plus c'est important.",
   "mapWalkableAreasBots": "La carte des zones praticables que les bots utilisent pour se déplacer. Les zones auxquelles aucune autre ne mène (îlots) sont en rouge ; les liens à sens unique en orange.",
+  "mapWalkableAreasBots_cvd": "Le plan des zones praticables que les bots utilisent pour se déplacer. Les zones vers lesquelles aucune autre zone ne mène (îlots) apparaissent en couleur {{bad}} ; les liens à sens unique en couleur {{trap}}.",
   "yellowLineHeadingYellow": "La ligne jaune indique où il va ; un poteau jaune est un bruit qu'il a entendu.",
   "world": "la map",
   "cutOffRest_one": ", {{count}} isolée du reste",
@@ -210,5 +215,7 @@
     "east": "Est",
     "south": "Sud",
     "west": "Ouest"
-  }
+  },
+  "playAll": "Tout lire",
+  "knowledgeHow": "Les bots calculent leur connaissance de la map (lignes de vue, couvertures, angles) à partir de la nav dès que la map tourne avec des bots : dans ton jeu, sur un serveur ou dans le Simulateur de maps. Ça prend quelques minutes et c'est enregistré au fur et à mesure."
 }

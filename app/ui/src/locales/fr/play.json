@@ -5,7 +5,11 @@
     "note": "Chaque mode garde ses propres paramètres. Chaque carte indique si les bots savent bien <nowrap>y jouer.</nowrap>",
     "getMore": "Obtenir plus de modes",
     "pick": "Choisis un mode",
-    "community": "Plus de modes dans « Communauté » →"
+    "community": "Plus de modes dans « Communauté » →",
+    "search": "Rechercher des modes",
+    "recent": "Joués récemment",
+    "all": "Tous les modes",
+    "noMatch": "Aucun mode ne correspond à « {{q}} »."
   },
   "launch": {
     "opening": "Ouverture du jeu {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Redémarrage du jeu {{game}}…",
     "restartingOn": "Redémarrage du jeu {{game}} sur la map {{map}}…",
     "startAgain": "Toujours pas ouvert ? Relancer",
-    "restartPlayMode": "Redémarrer {{game}} et jouer au mode {{mode}} sur {{map}}",
-    "restartPlay": "Redémarrer {{game}} et jouer sur {{map}}",
+    "restartAndPlay": "Redémarrer et jouer",
     "playMode": "Jouer au mode {{mode}} sur {{map}}",
     "play": "Jouer sur {{map}}",
     "restartingShort": "Redémarrage…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Lancer une partie",
     "openOnComputer": "Le jeu {{game}} est ouvert sur l'ordinateur. Lance une partie depuis son menu « Nouvelle partie », ou ferme-le et lance-en une ici.",
-    "openNotHosting": "Le jeu {{game}} est ouvert, mais n'héberge pas de partie. Choisis tout ici et Loner-Strike le redémarre dans ta partie, ou lance-en une depuis son menu « Nouvelle partie ».",
-    "intro": "Choisis un mode, une map et les bots. Loner-Strike lance le jeu et se connecte tout seul.",
     "openMods": "Ouvrir « Mods »",
     "stuck": "Toujours pas connecté ? Répare-le dans « Mods ».",
-    "fineTune": "Affine les réglages dans <bots>Bots</bots>, <rules>Règles</rules> ou <addons>Add-ons</addons>, et change ce que tu veux plus tard, ici ou avec F3 en jeu.",
-    "or": "Ou",
-    "openingLower": "ouverture du jeu {{game}}…",
-    "openMenu": "ouvrir {{game}} sur son menu principal"
+    "more": "Plus : <bots>Bots</bots>, <rules>Règles</rules>, <addons>Add-ons</addons>",
+    "openMainMenu": "Ouvrir le menu principal"
   },
   "field": {
     "mode": "Mode",
@@ -58,21 +57,16 @@
     "modesFailed": "Impossible de charger les modes",
     "retry": "Réessayer",
     "loadingModes": "Chargement des modes…",
-    "modeInfo": "Le mode dans lequel le jeu démarre. Chaque mode garde ses propres paramètres, et tu peux en changer une fois en jeu.",
     "map": "Map",
-    "mapInfo": "Les maps jouées récemment et les favorites d'abord, puis les maps faites pour ce mode. Ouvre la liste et tape pour chercher.",
     "timeLimit": "Limite de temps",
-    "timeLimitInfo": "Durée d'une map avant la suivante. « Aucune » : la map tourne jusqu'à ce que tu en changes.",
     "asMode": "Selon le mode",
     "none": "Aucune",
     "noBots": "Aucun",
     "minutes": "{{n}} min",
     "friendlyFire": "Tir allié",
-    "friendlyFireInfo": "Activé : les balles et les grenades blessent ta propre équipe.",
     "off": "Désactivé",
     "on": "Activé",
     "bots": "Bots",
-    "botsInfo": "Nombre de bots qui jouent. Chacun prend un slot joueur, alors garde de la place pour tes amis.",
     "difficulty": "Difficulté des bots",
     "difficultyInfo": "L'intelligence des bots : leur vigilance, leurs tactiques, leur façon de bouger en équipe. Leur visée et leurs réflexes viennent du style de bots. « Difficile » convient à la plupart des styles.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Expert"
     },
     "style": "Style de bots",
-    "styleInfo": "Comment les bots visent, réagissent et se comportent : du débutant au joueur étrangement bon. « Lobby mixte » donne à chaque bot son propre niveau, comme sur un vrai serveur."
+    "styleGroup": {
+      "1": "Tranquille",
+      "2": "Comme un vrai serveur",
+      "3": "Bons joueurs",
+      "4": "Très difficile"
+    },
+    "botsSame": "Comme dans <bots>Bots</bots> · les changements s'appliquent quand tu lances une partie"
+  },
+  "rules": {
+    "line": "Règles : {{time}}, {{fire}}",
+    "asMode": "limite de temps du mode",
+    "noLimit": "pas de limite de temps",
+    "fireOn": "tir allié activé",
+    "fireOff": "tir allié désactivé"
   },
   "jump": {
     "title": "Jouer tout de suite",
-    "note": "Démarre immédiatement avec les réglages ci-dessus."
+    "note": "Démarre immédiatement avec les réglages ci-dessus.",
+    "noneForMode": "Pas encore de maps pour le mode {{mode}}. <link>Obtenir des maps</link> faites pour ce mode."
   },
   "live": {
     "changingMap": "Changement de map pour {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Jouer",
     "loadingPreset": "Chargement du préréglage « {{name}} »…",
     "gameMode": "Mode de jeu",
+    "switchMode": "Changer de mode…",
     "reloads": "Changer de mode recharge la map.",
     "changeMapAsk": "Passer sur la map {{map}} ? Tous les joueurs y seront déplacés.",
-    "changeMap": "Changer de map"
+    "changeMap": "Changer de map",
+    "keyOverlay": "En jeu, {{key}} ouvre l'overlay : bots, ordres, round et maps sans quitter le jeu. <link>Paramètres › Overlay</link>",
+    "keyMenu": "En jeu, {{key}} ouvre le menu en jeu de Loner-Strike. <link>Paramètres › Overlay</link>",
+    "keyTaken": "{{key}} fait déjà « {{cmd}} » dans ton jeu, donc l'overlay n'a pas encore de touche : <link>choisis-en une autre dans Paramètres › Overlay</link>.",
+    "keyOff": "La touche de l'overlay est désactivée : écris /overlay en jeu, ou <link>active la touche dans Paramètres › Overlay</link>."
   },
   "maps": {
     "recent": "Jouées récemment",
@@ -110,14 +123,20 @@
     "forThisMode": "Maps pour ce mode",
     "search": "Rechercher des maps",
     "label": "Maps",
-    "noMatchGetMore": "Aucune map ne correspond. Trouves-en d'autres dans <link>Obtenir plus</link>.",
+    "noMatchGetMore": "Aucune map ne correspond. Trouves-en d'autres avec <link>Obtenir des maps</link>.",
     "favorite": "favorite",
-    "recentShort": "Récentes"
+    "recentShort": "Récentes",
+    "otherMaps": "Autres maps",
+    "showAll": "Afficher toutes les maps",
+    "includeZm": "Inclure les vieilles maps d'escape zm_",
+    "zmEscapeTag": "escape zm_",
+    "notForModeTry": "La map {{map}} n'est pas faite pour le mode {{mode}}, donc elle risque de mal se jouer. Essaie <pick>{{other}}</pick>.",
+    "notForModeGet": "La map {{map}} n'est pas faite pour le mode {{mode}}, donc elle risque de mal se jouer. <link>Obtenir des maps</link> faites pour ce mode."
   },
   "switch": {
     "noFavorites": "Pas encore de maps favorites. Mets-en en favori sur la <link>page Maps</link>.",
     "noRecent": "Aucune map jouée pour l'instant.",
-    "noMaps": "Pas encore de maps. Récupères-en dans <link>Obtenir plus</link>.",
+    "noMaps": "Pas encore de maps. Récupères-en avec <link>Obtenir des maps</link>.",
     "label": "Jouer au mode {{mode}}",
     "same": "Tu joues déjà à ce mode. Choisis la map à lancer.",
     "pick": "Choisis la map sur laquelle jouer. Le mode garde ses propres paramètres.",

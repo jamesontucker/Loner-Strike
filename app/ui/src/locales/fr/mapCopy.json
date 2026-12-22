@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Copie de {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} map de cette rotation n'est pas sur ce serveur.",
+    "notOnServer_other": "{{count}} maps de cette rotation ne sont pas sur ce serveur.",
+    "yourGameHas": "Ton jeu contient {{maps}}.",
+    "copyThem": "Les copier",
+    "notInYourGame_one": "Pas dans ton jeu non plus :",
+    "notInYourGame_other": "Pas dans ton jeu non plus :",
+    "gameBananaPage": "Page GameBanana",
+    "getMaps": "Obtenir des maps",
+    "getMapsNote": "les trouve pour ce serveur.",
+    "added": "Ajoutées depuis ton jeu pour cette rotation :",
+    "remove": "Retirer",
+    "removing": "Retrait…",
+    "removed": "Retiré : {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Le mode {{mode}} est en cours, et {{count}} de ses maps n'est pas sur ce serveur.",
+    "notOnServer_other": "Le mode {{mode}} est en cours, et {{count}} de ses maps ne sont pas sur ce serveur.",
+    "notOnServerBefore_one": "{{count}} map du mode {{mode}} n'est pas sur ce serveur.",
+    "notOnServerBefore_other": "{{count}} maps du mode {{mode}} ne sont pas sur ce serveur.",
+    "copiedWhenSwitching": "Elles sont copiées sur le serveur pendant le changement.",
+    "copyAfter": "Copie-les depuis la page Modes une fois le changement fait.",
+    "rotation": "Sa rotation est dans Rotation et extras ›"
   }
 }

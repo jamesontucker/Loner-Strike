@@ -11,7 +11,7 @@
     "ban": "Bannir",
     "isBanned": "Banni : {{player}}",
     "banning": "Ban de {{player}}…",
-    "aTimedBanAlsoEnds": "Un ban temporaire prend aussi fin si le serveur redémarre.",
+    "timedBanKept": "Il tient malgré les redémarrages et les mises à jour : Loner-Strike le remet en place tant que l'app est ouverte.",
     "banWeek": "Bannir {{player}} pour une semaine ? Le joueur est kické s'il est en jeu. {{note}}",
     "banGood": "Bannir {{player}} définitivement ? Le joueur est kické s'il est en jeu. {{note}}"
   },

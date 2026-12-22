@@ -24,13 +24,13 @@
     "4": "Des nouveaux joueurs : lents à réagir, ils sprayent et ratent beaucoup",
     "1": "Un serveur public typique : quelques joueurs affûtés, la plupart moyens, certains mauvais",
     "8": "Tous différents, du débutant au très bon. Un habitué garde son niveau",
-    "9": "Des potes en LAN : tous les niveaux, beaucoup de chambrage, et ils jouent ensemble",
-    "2": "Des joueurs solides qui jouent en équipe",
+    "9": "Des potes en LAN : tous les niveaux, beaucoup de chambrage, et ils jouent ensemble, avec des playbooks d'époque plus simples sur les maps sans tes propres Tactiques",
+    "2": "Des joueurs solides qui jouent en équipe. Sur les maps sans tes propres Tactiques, ils suivent des playbooks d'époque plus simples",
     "3": "Expérimentés : rapides, précis, courtes rafales",
     "10": "Bonne visée, lents et méthodiques. Ils campent beaucoup et parlent peu",
-    "5": "Très bons et concentrés. Ils bhopent entre les combats",
+    "5": "Très bons et concentrés. Ils bhopent entre les combats et suivent les playbooks pros de l'époque sur les maps sans tes propres Tactiques",
     "6": "Un serveur de cheateurs : tout le monde triche (wallhack, aimbot, spinbot, triggerbot), chacun à sa façon",
-    "7": "Tout au maximum. Presque chaque balle qui t'approche est un headshot"
+    "7": "Tout au maximum. Presque chaque balle qui t'approche est un headshot, et ils suivent les playbooks pros de l'époque sur les maps sans tes propres Tactiques"
   },
   "botsNote": {
     "waiting": "Les bots arrivent quand quelqu'un arrive",

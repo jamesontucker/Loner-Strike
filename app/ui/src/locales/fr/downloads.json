@@ -1,0 +1,192 @@
+{
+  "title": "Téléchargements",
+  "button": "Téléchargements",
+  "buttonLabel_one": "Téléchargements : {{count}} en cours, {{pct}} %",
+  "buttonLabel_other": "Téléchargements : {{count}} en cours, {{pct}} %",
+  "buttonWaiting": "Téléchargements : en attente d'une nouvelle tentative",
+  "close": "Fermer",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "pausing": "Mise en pause…",
+  "resuming": "Reprise…",
+  "pauseAll": "Tout mettre en pause",
+  "resumeAll": "Tout reprendre",
+  "cancel": "Annuler le téléchargement",
+  "cancelling": "Annulation…",
+  "cancelAsk": "{{name}} : annuler le téléchargement ? Ce qui a déjà été récupéré ({{got}} sur {{size}}) est supprimé, et la fonction se désactive. Réactive-la pour tout retélécharger depuis le début.",
+  "pausedAt": "En pause à {{pct}} %",
+  "of": "{{pct}} % de {{size}}",
+  "starting": "Démarrage…",
+  "paused": "En pause",
+  "retrying": "Connexion perdue. Nouvelle tentative…",
+  "lowSpace": "En pause : espace insuffisant. Il faut {{need}} de libre sur {{place}}, il reste {{free}}. Libère de l'espace et ça reprend tout seul.",
+  "lowSpaceShort": "En pause : espace insuffisant",
+  "waitingRetry": "En attente d'une nouvelle tentative : {{list}}",
+  "note": "Les téléchargements continuent tout seuls tant que Loner-Strike est ouvert, et reprennent là où ils s'étaient arrêtés la prochaine fois que tu l'ouvres.",
+  "manage": "Téléchargements et fonctionnalités",
+  "nothing": "Aucun téléchargement en cours.",
+  "failed": "Impossible de modifier les téléchargements.",
+  "what": {
+    "ai": "Conversation IA",
+    "speech": "le modèle de parole",
+    "orders": "le modèle d'ordres",
+    "live": "le modèle vocal des répliques en direct"
+  },
+  "page": {
+    "title": "Téléchargements et fonctionnalités",
+    "note": "Tout ce que Loner-Strike télécharge pour cet ordinateur, au même endroit. Ton jeu et tes serveurs ici les partagent.",
+    "machine": "Cet ordinateur : {{cores}} threads · {{ram}} de mémoire",
+    "machineGpu": "Cet ordinateur : {{cores}} threads · {{ram}} de mémoire · {{gpu}}",
+    "noCard": "aucune carte graphique utilisable",
+    "loadFailed": "Impossible de charger les téléchargements. Réessaie dans un instant.",
+    "runFull": "Lancer l'installation complète",
+    "autoOn": "Activer les fonctionnalités quand leur téléchargement est fini",
+    "autoOnNote": "Quand cette option est désactivée, elles se téléchargent puis attendent que tu les actives dans « Jouer › Bots › IA et voix ».",
+    "switchesIn": "Active-les ou désactive-les et change leurs réglages dans <bots>Jouer › Bots › IA et voix</bots>.",
+    "downloaded": "Téléchargé",
+    "notDownloaded": "Pas téléchargé",
+    "downloading": "Téléchargement… {{pct}} %",
+    "unpacking": "Décompression…",
+    "download": "Télécharger",
+    "downloadSize": "Télécharger ({{size}})",
+    "remove": "Supprimer",
+    "removing": "Suppression…",
+    "starting": "Démarrage…",
+    "switching": "Changement…",
+    "saving": "Enregistrement…",
+    "ai": "Conversation IA",
+    "aiNote": "Des conversations grâce à l'IA : les bots répondent comme de vrais joueurs et comprennent ce que tu leur demandes.",
+    "aiRemoveAsk": "Supprimer {{name}} ({{size}}) de cet ordinateur ? La Conversation IA se désactive jusqu'à ce que tu le retélécharges.",
+    "speech": "Modèle de parole",
+    "speechNote": "Pour « Parler aux bots », et les commandes vocales sur tes serveurs ici.",
+    "speechRemoveAsk": "Supprimer le modèle de parole ? Les commandes vocales se désactivent sur tous les serveurs ici, et « Parler aux bots » aussi.",
+    "orders": "Modèle d'ordres",
+    "ordersNote": "Vient avec la Conversation IA ou le modèle de parole : les bots comprennent les ordres, quelle que soit la formulation.",
+    "ordersRemoveAsk": "Supprimer le modèle d'ordres ({{size}}) ? Les bots suivent toujours les ordres qu'ils connaissent.",
+    "pack": "Pack de voix des bots",
+    "packNote": "Les voix des bots. Il arrive aussi tout seul la première fois que tu héberges une partie.",
+    "packNotYet": "Pas encore disponible",
+    "live": "Modèle vocal des répliques en direct",
+    "liveNote": "Crée les répliques que le pack de voix n'a pas, avec la voix du bot. Ne tourne que pendant qu'une partie est hébergée ici.",
+    "liveRemoveAsk": "Supprimer le modèle vocal ({{size}}) ? Les répliques en direct se désactivent. Le pack de voix reste.",
+    "kept": "Mods et maps gardés pour les réinstallations",
+    "keptNote": "Pour qu'une réinstallation ne les retélécharge pas.",
+    "light": "Léger",
+    "full": "Complet",
+    "base": "Base",
+    "small": "Petit",
+    "big": "Grand",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Recommandé pour cet ordinateur",
+    "ok": "Marche sur cet ordinateur",
+    "slow": "Lent sur cet ordinateur"
+  },
+  "fitWhy": {
+    "card": "Idéal avec une carte graphique",
+    "apple": "Tourne sur la partie graphique de la puce",
+    "measured": "D'après les mesures sur cet ordinateur",
+    "memory": "Nécessite 16 Go de mémoire sur Mac",
+    "small-card": "La carte graphique est trop petite pour ça",
+    "no-card": "Nécessite une carte graphique utilisable"
+  },
+  "linkGetMore": "Fonctions IA et autres téléchargements : Téléchargements et fonctionnalités",
+  "linkBots": "Téléchargements, tailles et suppression : Paramètres › Téléchargements et fonctionnalités",
+  "specs": {
+    "needs": "Ce qu'il faut :",
+    "here": {
+      "rec": "Tourne bien sur cet ordinateur :",
+      "ok": "Marche sur cet ordinateur :",
+      "slow": "Lent sur cet ordinateur :",
+      "no": "Ne peut pas tourner sur cet ordinateur :"
+    },
+    "why": {
+      "measured": "un ordre a pris {{ms}} ms ici.",
+      "card": "ça tourne sur la carte graphique ({{gpu}}).",
+      "cpu": "ça tourne sur le processeur ({{cores}} threads).",
+      "few-threads": "{{cores}} threads, donc un peu plus lent.",
+      "apple": "une puce Apple avec 16 Go le fait tourner rapidement.",
+      "not-measured": "il est choisi une fois que le petit a tourné ici et s'est montré assez rapide.",
+      "fits": "{{cores}} threads et {{ram}} de mémoire.",
+      "full-fits": "il fait aussi tourner le modèle Complet, qui converse mieux.",
+      "below-min": "{{cores}} threads et {{ram}} de mémoire, c'est en dessous de ce qu'il faut.",
+      "near-min": "{{cores}} threads et {{ram}} : suffisant, un peu sous ce qui est recommandé.",
+      "any": "rien ne tourne, les répliques sont créées à l'avance.",
+      "no-avx2": "le processeur n'a pas l'AVX2 (Intel avant 2013, AMD avant 2015).",
+      "live": {
+        "measured": "une réplique créée ici est arrivée à temps.",
+        "apple": "une puce Apple avec 16 Go crée une réplique en une demi-seconde environ.",
+        "memory": "un Mac a besoin de 16 Go de mémoire pour ça.",
+        "card": "{{gpu}} a la place pour ça.",
+        "small-card": "{{gpu}} a trop peu de mémoire dédiée pour ça ; sur le processeur, une réplique prend environ 5 s.",
+        "no-card": "il n'y a pas de carte graphique utilisable ; sur le processeur, une réplique prend environ 5 s.",
+        "measuredSlow": "une réplique créée ici a pris plus de 3 s, donc les bots disent les répliques du pack et écrivent le reste."
+      }
+    },
+    "more": "Minimum, recommandé et ordinateurs plus lents",
+    "min": "Minimum :",
+    "rec": "Recommandé :",
+    "weaker": "Sur un ordinateur plus lent :",
+    "measured": "Mesuré sur :",
+    "estimated": "(estimé d'après les mesures)",
+    "feature": {
+      "orders_small": {
+        "name": "Compréhension des ordres (petit modèle)",
+        "short": "Marche sur la plupart des ordinateurs. Une carte graphique accélère, mais elle n'est pas nécessaire.",
+        "min": "Un processeur avec AVX2 (Intel à partir de 2013, AMD à partir de 2015), 2 threads libres et 4 Go de mémoire ; 0,4 Go de disque. Pas besoin de carte graphique.",
+        "rec": "4 threads et 8 Go, ou n'importe quelle carte graphique avec 1 Go libre : les ordres sont compris en bien moins d'une demi-seconde.",
+        "weaker": "Un ordre pas compris en 1,5 s passe au système de reconnaissance de phrases du jeu, donc les ordres simples comme « hold B » ou « rush A » marchent quand même. Sans AVX2, c'est ce système qui lit tous les ordres."
+      },
+      "orders_big": {
+        "name": "Compréhension des ordres (grand modèle)",
+        "short": "Comprend plus de choses. Idéal avec une carte graphique avec 2 Go libres, ou une puce Apple avec 16 Go.",
+        "minDisk": "Un processeur avec AVX2, 4 threads et 8 Go de mémoire ; {{disk}} de disque.",
+        "rec": "Une carte graphique avec 2 Go libres (environ 40 ms par ordre), ou une puce Apple avec 16 Go. Sur le processeur seul, ça prend de 0,6 à 1,3 s.",
+        "weaker": "Il n'est choisi que là où il répond en une seconde environ ; ailleurs, c'est le petit qui sert, et un ordre pas compris en 1,5 s passe au système de reconnaissance de phrases."
+      },
+      "ai_light": {
+        "name": "Conversation IA (Léger)",
+        "short": "Marche sur la plupart des ordinateurs des dix dernières années : 4 threads et 8 Go de mémoire.",
+        "min": "4 threads processeur et 8 Go de mémoire (elle utilise environ 1,2 à 1,6 Go en marche) ; 0,55 Go de disque. Pas besoin de carte graphique : elle tourne sur n'importe quel processeur 64 bits, et choisit la version la plus rapide pour lui.",
+        "rec": "8 threads : une réponse en 1 à 2,5 s environ. Sur une carte graphique avec assez de place (Vulkan : NVIDIA, AMD ou Intel ; environ 1 Go en plus des répliques vocales en direct et du modèle d'ordres), environ 0,2 s. Une puce Apple répond en un dixième de seconde environ.",
+        "weaker": "Une réponse pas prête à temps devient une réplique écrite, donc les bots répondent toujours ; sur un ordinateur plus lent, il y a plus de répliques écrites."
+      },
+      "ai_full": {
+        "name": "Conversation IA (Complet)",
+        "short": "Nécessite un processeur costaud (12 threads et 16 Go de mémoire, 16 threads recommandés), ou une carte graphique avec environ 2 Go disponibles.",
+        "min": "6 cœurs / 12 threads et 16 Go de mémoire (elle utilise environ 2,7 Go en marche) ; 1,3 Go de disque. Pas besoin de carte graphique.",
+        "rec": "Une carte graphique avec environ 2 Go disponibles en plus des répliques vocales en direct et du modèle d'ordres : une réponse en 0,25 s environ. Sur le processeur, 8 cœurs / 16 threads et 16 Go ou plus : environ 1,5 à 3 s. Une puce Apple répond en 0,2 s environ.",
+        "weaker": "Sous 12 threads ou 16 Go, elle marche quand même, mais les réponses arrivent plus lentement et plus de répliques sont écrites : le modèle Léger est alors le meilleur choix."
+      },
+      "voices_pack": {
+        "name": "Voix des bots (le pack de voix)",
+        "short": "Marche sur n'importe quel ordinateur : les répliques sont créées à l'avance.",
+        "minDisk": "N'importe quel ordinateur ; {{disk}} de disque.",
+        "rec": "N'importe quel ordinateur.",
+        "weaker": "Rien à faire tourner : les répliques sont jouées telles quelles."
+      },
+      "voices_live": {
+        "name": "Répliques vocales en direct",
+        "short": "Nécessite une carte graphique avec 4 Go (6 Go recommandés), ou une puce Apple avec 16 Go.",
+        "min": "Une carte graphique avec 4 Go de mémoire dédiée (NVIDIA, AMD ou Intel, via Vulkan), ou une puce Apple M avec 16 Go ; 2,3 Go de disque.",
+        "rec": "Une carte graphique avec 6 Go ou plus : une réplique en une demi-seconde environ (0,7 s en match sur une RTX 2080 Ti). Une puce Apple M avec 16 Go ou plus : environ 0,5 s.",
+        "weaker": "Sur le processeur, une réplique prend environ 5 s, trop lent pour la dire en direct : les bots disent ce que le pack de voix contient et écrivent le reste. Si une réplique prend plus de 3 s ici, les répliques en direct se désactivent toutes seules."
+      },
+      "speech_base": {
+        "name": "Parler aux bots (Base)",
+        "short": "Marche sur la plupart des ordinateurs : un processeur de 2015 ou plus récent (avec AVX2).",
+        "min": "Un processeur avec AVX2 (Intel à partir de 2013, AMD à partir de 2015) et 4 threads ; 0,15 Go de disque. Pas besoin de carte graphique.",
+        "rec": "8 threads ou plus : une phrase courte est entendue en 0,25 à 0,4 s environ. Avec une carte graphique (Vulkan : NVIDIA, AMD ou Intel), un dixième de seconde environ.",
+        "weaker": "Avec moins de threads, ce que tu as dit met plus de temps à s'afficher (environ 0,7 s avec 2). Sans AVX2, ça ne peut pas tourner : écris tes ordres à la place."
+      },
+      "speech_small": {
+        "name": "Parler aux bots (Petit)",
+        "short": "Comprend plus de mots correctement. Nécessite 16 threads (24 recommandés), ou une carte graphique.",
+        "min": "16 threads processeur avec AVX2 ; 0,2 Go de disque.",
+        "rec": "Une carte graphique (Vulkan : NVIDIA, AMD ou Intel) : une phrase courte en 0,1 s environ (0,3 s en match, fin de phrase comprise). Sur le processeur, 24 threads ou plus : environ 0,7 s.",
+        "weaker": "Sous 16 threads, une phrase met environ 2 s à être entendue : le modèle Base est alors le meilleur choix."
+      }
+    }
+  }
+}

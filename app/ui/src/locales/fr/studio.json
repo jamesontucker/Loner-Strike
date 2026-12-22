@@ -398,7 +398,64 @@
     },
     "on": "Activé",
     "playersTo": "à",
-    "detailsKind": "Détails · {{kind}}"
+    "detailsKind": "Détails · {{kind}}",
+    "weapons": {
+      "title": "Armes personnalisées",
+      "help": "Ce que ce mode propose du Studio d'armes : à acheter (avec /weapons : le menu d'achat du jeu ne peut pas lister de nouvelles armes), donné à chaque spawn, ou désactivé ; un prix ou un camp laissé vide garde ceux de l'arme.",
+      "how": "Comment le mode propose {{name}}",
+      "buy": "À acheter",
+      "spawn": "À chaque spawn",
+      "off": "Désactivé",
+      "ownPrice": "son prix",
+      "price": "Prix de {{name}}",
+      "side": "Qui peut avoir {{name}}",
+      "ownSide": "Son camp",
+      "both": "Les deux",
+      "t": "Terroristes",
+      "ct": "Antiterroristes",
+      "add": "Ajouter une arme…",
+      "makeFirst": "Crée d'abord des armes dans le Studio d'armes.",
+      "noneOn": "Aucune arme personnalisée dans ce mode. Ajoute celles créées dans le Studio d'armes."
+    },
+    "classes": {
+      "title": "Classes",
+      "none": "Ajoute des classes créées dans le Studio de classes pour que ce mode les propose. S'il n'y en a aucune ici, le mode n'a pas de classes.",
+      "pick": "Comment les joueurs en obtiennent une",
+      "when": "Quand",
+      "change": "Un nouveau choix s'applique",
+      "pickWord": {
+        "menu": "Choix dans un menu",
+        "team": "Par équipe",
+        "random": "Au hasard",
+        "forced": "Le mode l'impose"
+      },
+      "pickNote": {
+        "menu": "Chaque joueur choisit dans un menu (écrire /class le rouvre).",
+        "team": "Chaque joueur reçoit la première classe listée pour son équipe.",
+        "random": "Chaque joueur en reçoit une au hasard parmi celles-ci.",
+        "forced": "Personne ne choisit : les nœuds « Définir la classe » du mode les attribuent."
+      },
+      "whenWord": {
+        "spawn": "À chaque spawn",
+        "round": "Une fois par round"
+      },
+      "changeWord": {
+        "next": "Au prochain spawn",
+        "now": "Tout de suite"
+      },
+      "whoMay": "Qui peut choisir {{name}}",
+      "whoGets": "Qui reçoit {{name}}",
+      "missing": "(pas dans ce jeu)",
+      "add": "Ajouter une classe…",
+      "makeFirst": "Crée d'abord des classes dans le Studio de classes."
+    },
+    "detailsWeapon": "Détails · Arme",
+    "thisWeapon": "Logique de cette arme",
+    "weaponLogicTitle": "Logique d'arme",
+    "weaponLogicNote": "La logique de {{weapon}} (Studio d'armes). Ce n'est pas un mode : une fois compilée, elle se charge dans tous les modes et ne réagit qu'aux événements de {{weapon}}, elle ne démarre donc que par des événements d'arme (« Tir d'arme perso », « Impact d'arme perso », « Projectile déclenché »...). Elle accompagne l'arme quand tu la partages ou l'envoies à un serveur.",
+    "category": "Catégorie",
+    "categoryNone": "Aucune (listé dans « Plus de modes »)",
+    "categoryNote": "L'endroit où le mode est listé dans les listes de modes et dans le Menu des modes. Enregistrée avec le mode, elle le suit quand il est partagé."
   },
   "modelPointPicker": {
     "bone": "Os",
@@ -703,7 +760,10 @@
       "starterLibrary": "Bibliothèque de départ",
       "myLibrary": "Ma bibliothèque",
       "values": "Valeurs",
-      "actions": "Actions"
+      "actions": "Actions",
+      "jailbreak": "Jailbreak",
+      "racing": "Course",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Les champs d'une struct {{name}}.",
     "favorites": "Favoris"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Lancer le vrai compilateur sur ce mode, sans l'installer ni lancer le jeu ({{mod}}B ou F7)",
     "graphHasChanges": "Ce graphe a des modifications non enregistrées. En commencer un nouveau quand même ?",
     "thisGraphHasChangesThatArent": "Ce graphe a des modifications non enregistrées. Ouvrir l'exemple quand même ?",
-    "crumb": "{{kind}} : {{name}}"
+    "crumb": "{{kind}} : {{name}}",
+    "weaponLogicRun": "Logique d'arme : « Compiler » l'installe ; essaie l'arme en jeu",
+    "myWeaponLogic": "Logique d'arme",
+    "backToWeapon": "Retour au Studio d'armes",
+    "logicFor": "Logique de {{name}}",
+    "publishWeaponLogic": "La logique d'une arme est publiée avec son arme : utilise « Publier… » dans le Studio d'armes.",
+    "publishFixFirst": "Corrige d'abord les problèmes : « Publier » vérifie le mode, puis le partage.",
+    "sendNo": "Le Studio de modes n'envoie pas encore de modes aux serveurs. « Installer » le met dans ton propre jeu."
   },
   "tabBar": {
     "graphs": "Graphes",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} nœuds",
     "countAll_one": "{{count}} mode",
     "countAll_other": "{{count}} modes",
-    "countShown": "{{shown}} sur {{count}}"
+    "countShown": "{{shown}} sur {{count}}",
+    "weaponLogic": "Logique d'arme",
+    "weaponLogicNote": "Elles appartiennent à des armes créées dans le Studio d'armes. Ce ne sont pas des modes de jeu : chacune tourne dès que son arme est utilisée.",
+    "forWeapon": "Arme : {{name}}",
+    "openWeapon": "Ouvrir dans le Studio d'armes"
   },
   "count": {
     "warnings_one": "{{count}} avertissement",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Le donneur de quête",
-      "blurb": "Un PNJ te demande de retrouver sa note ; rapporte-la et il paie. Des flags par joueur, une conversation et un objet interactif."
+      "blurb": "Un PNJ te demande de retrouver une note perdue ; rapporte-la et le PNJ te paie. Des flags par joueur, une conversation et un objet interactif."
     },
     "exampleName": "{{name}} (exemple)",
     "tourName": "{{name}} (visite)"
@@ -1444,5 +1515,29 @@
       "color": "Couleur {{number}}",
       "event": "Événement {{number}}"
     }
+  },
+  "translations": {
+    "title": "Traductions",
+    "noTexts": "Pas encore de messages, de menus ni de texte HUD.",
+    "none_one": "{{count}} texte lu par les joueurs. Ajoute des langues pour que chaque joueur le lise dans la langue de son jeu.",
+    "none_other": "{{count}} textes lus par les joueurs. Ajoute des langues pour que chaque joueur les lise dans la langue de son jeu.",
+    "help": "Les joueurs lisent le mode dans la langue de leur jeu. Tout ce qui n'est pas traduit s'affiche en anglais.",
+    "count": "{{done}} sur {{count}}",
+    "open": "Traduire…",
+    "intro": "Écris les messages, le texte HUD et les menus du mode dans d'autres langues. Chaque joueur les lit dans la langue de son jeu ; tout ce qui reste vide s'affiche en anglais. Le texte construit à partir de valeurs (« Formater le texte », variables) reste tel quel.",
+    "language": "Langue",
+    "add": "Ajouter une langue…",
+    "remove": "Retirer {{lang}}",
+    "pickFirst": "Ajoute une langue pour commencer.",
+    "english": "Anglais",
+    "in": "{{text}} en {{lang}}",
+    "unused_one": "{{count}} traduction concerne un texte que le mode n'a plus.",
+    "unused_other": "{{count}} traductions concernent des textes que le mode n'a plus.",
+    "dropUnused": "Les retirer",
+    "tooLong": "Trop long pour que le jeu l'affiche : {{bytes}} octets sur {{max}} (les lettres de certaines langues en prennent 2 ou 3). Raccourcis-le.",
+    "note": "Installer le mode écrit ces traductions dans son dictionnaire en jeu. « Exporter pour n'importe quel serveur » l'emporte avec lui.",
+    "done": "Terminé",
+    "exportSaveFirst": "Enregistre d'abord le mode.",
+    "exportButton": "Exporter…"
   }
 }

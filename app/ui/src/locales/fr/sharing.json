@@ -34,6 +34,7 @@
     "acceptedAnInvite": "A accepté une invitation",
     "madeAnInviteForA": "A créé une invitation de modérateur",
     "typedInTheConsole": "A tapé dans la console : {{command}}",
+    "changedTheChatCommands": "A modifié les commandes du chat",
     "changedTheModesInThe": "A modifié les modes du vote de mode",
     "changedA5v5Match": "A modifié un match 5v5",
     "sent": "A envoyé {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "A rendu un joueur muet",
     "setFor": "A réglé {{cvar}} sur {{value}} pour le mode {{mode}}",
     "setTo": "A réglé {{cvar}} sur {{value}}",
-    "changedAModeSetting": "A modifié un paramètre de mode"
+    "changedAModeSetting": "A modifié un paramètre de mode",
+    "madeAChange": "A fait une modification"
   },
   "controlRoute": {
     "serviceUrl": "URL du service",

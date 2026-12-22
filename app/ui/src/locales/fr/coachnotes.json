@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Où ça s'est passé",
+    "yourDeaths": "Morts de ton équipe",
+    "theirDeaths": "Morts adverses",
+    "noMap": "Le schéma du coach a besoin de la map {{map}} dans ton jeu.",
+    "loading": "Chargement du schéma du coach…",
+    "death": "Round {{round}}, {{t}} s : {{of}}, kill de {{by}}",
+    "pin": "Note {{n}}",
+    "label": "Le schéma du coach sur {{map}} : les morts de ton équipe, les leurs, et les endroits que pointent ses notes",
+    "drawing": "Dessin de la map…",
+    "noPicture": "L'image de la map n'a pas pu être dessinée ; les morts et les notes sont quand même affichées."
+  },
+  "words": {
+    "writing": "Le coach rédige ses notes…",
+    "written": "Note écrite"
+  },
+  "half": {
+    "title": "Mi-temps : le coach",
+    "score": "{{us}} : {{them}} après {{round}} rounds",
+    "kind": {
+      "keep": "Ça marche",
+      "cost": "Ça te coûte",
+      "try": "Mi-temps suivante",
+      "later": "Quand tu repasseras {{side}}"
+    },
+    "none": "Rien de marquant en première mi-temps.",
+    "what": "D'après la première mi-temps : l'argent, les morts, les trades, leurs sites et tes plans."
+  }
+}
