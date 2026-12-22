@@ -578,6 +578,8 @@ r65b items to rerun later: app firewall hint text, voice pack size in Downloads.
 purged) -> check/clean first when Ubuntu returns.
 ## BLOCKED: testbench_win booted to the sign-in screen (AutoAdminLogon 0, no session, no Steam) -> owner must sign in to nerv at the VM console and start Steam
 (coordinator asked). winfix does ssh-only prep meanwhile (installer verified, game backup, pristine manifest), polls 2 h. No credentials hunted or logon changed.
+## winfix r65 bench pass STARTED (owner signed in nerv on the console, Steam running): installer verified, game backed up, pristine manifest 2,963 = r64's; 1.1.0
+Everything setup running; then r65 over it + Update all + checklist incl. F9.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
