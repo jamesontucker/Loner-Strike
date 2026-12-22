@@ -228,6 +228,11 @@ function Studio({ maps }: ToolProps) {
   useEffect(() => {
     if (!import.meta.env.DEV) return;
     (window as unknown as { __studioSkin?: (s: "a" | "none") => void }).__studioSkin = setSkin;
+    // (development: what the open graph holds now, for a test's failure report)
+    (window as unknown as { __studioPeek?: () => unknown }).__studioPeek = () => {
+      const s = useStudio.getState();
+      return { mode: s.graph?.mode.id ?? null, variables: s.graph?.variables.map((v) => `${v.id} ${v.name}`) ?? null, nodes: s.graph?.nodes.length ?? null, tab: s.tab, selected: s.selected, selectedVar: s.selectedVar, undo: s.history.past.length, redo: s.history.future.length, unsaved: s.graph !== s.saved };
+    };
   }, []);
   useDirty("studio", dirty);
   // 1.2: Save on the way out (QuitGuard), and a recovery copy while it's unsaved

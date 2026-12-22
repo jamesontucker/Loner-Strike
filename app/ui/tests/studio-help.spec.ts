@@ -154,6 +154,10 @@ test("deleting a variable in use: the choices, Find uses, one undo step", async 
 });
 
 test("polish: drops with Ctrl and Alt, quick add, Promote to Variable, align, versions", async ({ page }) => {
+  // (the page's errors, for the Promote to Variable report below)
+  const problems: string[] = [];
+  page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
+  page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
   await page.addInitScript(() => localStorage.setItem("ls.studio.tour", JSON.stringify({ offered: true, never: false })));
   const g = (await (await page.request.get(`/api/tools/studio/graph/${ID}`)).json()).graph;
   g.variables = [{ id: "v1", name: "Kills Made", type: "number", scope: "mode", default: 0 }];
@@ -213,8 +217,32 @@ test("polish: drops with Ctrl and Alt, quick add, Promote to Variable, align, ve
   // whether it still was depended on how fast the test got here)
   await page.locator(".react-flow__controls-fitview").click();
   await page.locator('.react-flow__node[data-id="give_m4"] .st-pin', { hasText: "Spare bullets" }).dispatchEvent("contextmenu", { bubbles: true, clientX: 600, clientY: 400 });
+  // (every message shown from here on, kept: a toast is gone after 2.6 s, a busy machine can be slower)
+  await page.evaluate(() => {
+    const w = window as unknown as { __toastsSeen?: string[] };
+    w.__toastsSeen = [];
+    const note = () => document.querySelectorAll(".toasts .toast-text").forEach((t) => !w.__toastsSeen!.includes(t.textContent ?? "") && w.__toastsSeen!.push(t.textContent ?? ""));
+    new MutationObserver(note).observe(document.body, { childList: true, subtree: true, characterData: true });
+    note();
+  });
+  const toastsSeen = () => page.evaluate(() => (window as unknown as { __toastsSeen?: string[] }).__toastsSeen ?? []);
   await page.getByRole("menuitem", { name: "Promote to Variable" }).click();
-  await expect(page.locator(".st-mb").getByText("Spare bullets", { exact: true })).toBeVisible();
+  // (WebKit once, under load, didn't show the new variable in My mode and the trace was lost: the
+  // Promote's own message first, and if either isn't there, what the page held then)
+  try {
+    await expect.poll(toastsSeen).toContain("Variable “Spare bullets” made and wired in.");
+    await expect(page.locator(".st-mb").getByText("Spare bullets", { exact: true })).toBeVisible();
+  } catch (e) {
+    const seen = {
+      graph: await page.evaluate(() => (window as unknown as { __studioPeek?: () => unknown }).__studioPeek?.() ?? "no __studioPeek"),
+      myMode: await page.locator(".st-mb .st-mb-item").allInnerTexts(),
+      toasts: await toastsSeen(),
+      menu: await page.locator(".st-ctx").allInnerTexts(),
+      problems,
+    };
+    await test.info().attach("promote-to-variable", { body: JSON.stringify(seen, null, 2), contentType: "application/json" });
+    throw new Error(`Promote to Variable didn't show its variable: ${JSON.stringify(seen)}\n${e}`);
+  }
   // align two nodes' left edges (everything in view first)
   await page.locator(".st-canvas").focus();
   await page.keyboard.press("Home");
