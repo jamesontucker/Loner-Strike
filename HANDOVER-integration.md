@@ -462,6 +462,9 @@ editor-flatperf :64, editor-lost-press :80/:211 (baseline code) -> asked the tri
 better for CT (SE 4.4); plants 52-58% vs plain 57-66% (old book let Ts plant A 43-45%). Last-stops-free 6.6 worse, not kept. Head a6e86d0db (de_contra.lsp:
 21 CT posts out, 12 last-stop holds onto the sites, eco stack gun line out; PROVEN de_train T + de_contra CT). COORDINATOR: don't wait for C3 -> MERGED -> 09f28f4e8. If C3 (up to 3.5 h) contradicts contra, or mirage site holds pass, a one-commit
 revert/add lands before the install.
+## WebKit shard 1 leftovers on head: bots-tabs :40 8/8, coach-reviews :173 8/8, editor-flatperf :64 8/8, class-studio-page Tab 5/5 (pass on head);
+editor-lost-press :80/:211/:126 test-only fix cd33bb973 (openWithBox reload's in-flight fetches reported as access-control pageerrors; ignored only
+while that setup settles; 60/60 under load) -> MERGED.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
