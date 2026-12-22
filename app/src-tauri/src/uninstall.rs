@@ -307,7 +307,9 @@ mod tests {
         // the step's exit codes are what hooks.nsh reads
         let hooks = include_str!("../nsis/hooks.nsh").replace("\r\n", "\n");
         assert!(hooks.contains(&format!("--uninstall-cleanup {FIREWALL}")));
-        assert!(hooks.contains(&format!("$R8 = {FIREWALL_DECLINED}")) && hooks.contains(&format!("$R8 = {FIREWALL_FAILED}")));
+        // (4 and up: still there; 4 the prompt, else it didn't work)
+        assert!(hooks.contains(&format!("$R8 >= {FIREWALL_DECLINED}")) && hooks.contains(&format!("${{If}} $R8 = {FIREWALL_DECLINED}")));
+        assert!(FIREWALL_FAILED > FIREWALL_DECLINED);
         assert!(hooks.contains(&format!("$TEMP\\{FIREWALL_FILE}")));
     }
 
