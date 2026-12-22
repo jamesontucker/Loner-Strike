@@ -790,6 +790,15 @@ whole files 10x with logging + the play set with traces running.
 - b25w: winbench-r62 24/0, WebKit 12/0. b25 (bots config) running.
 - wt-120lf synced to install-r65b (blob check 0 differ). r25a 5b141ebd4 started 03:08.
 
+### r65b 04:15: gate counts so far (pin 5b141ebd4)
+- g13a: plugins 37 built (GHASH OK on all 5 copies, brain D45BEF5ACE6E); install-built 152 entries clean 105, warn 47, fail 0; tsc 0; i18n 5 checks 0 (I18N OK). LAYPACK 2e OK.
+- Selftests: gm_botchat 1489 / 0, people 37 / 0. mltest is the same as r24: only the deliberate NO_SUCH_KEY probe shows ML_NOTFOUND, in de, en and ru. LSSITES OK, all 5 maps named.
+- r25g: cargo 2616 passed / 0 failed / 130 ignored (r24: 2607 / 1); MCPCOV 0, MCPQ 0 (1 + 3), NIGHT 0 (2/0). SUGDEAD PASS (the caller answered both in team chat).
+- Track B b25: winbench-r62 24/0 + WebKit 12/0; bots config large+small 1263 passed / 0 failed / 87 skipped; WebKit Career/Play/nav 379 passed / 1 failed.
+  - The one red is career-hint:34: a page error, "assets/model ... urban.mdl due to access control checks", the same reload pattern.
+  - Spec fix 8629dba92: asks() moves into app-fakes, and career-hint waits for quiet before both reloads. t10: career-hint large+small 10/0, WebKit ×20 100/0.
+- Track A nights: NIGHT-lock from 03:54, person24 built 03:59. r24's person24 took 2 h 43 min, so nights end about 06:45, then held + co-op coach (about 20 min). careerfix's botcaller on dd83422dc waits for the lock after mine. Then r25vg (quietpc waits for their hlds).
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
