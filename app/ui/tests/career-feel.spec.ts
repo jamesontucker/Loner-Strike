@@ -67,6 +67,9 @@ async function openOn(page: Page, c: ReturnType<typeof feelCareer>, tab: string,
   // (the pictures and the report page: what the app drew, after the app's own routes)
   await page.route((u) => u.pathname.includes("/scrapbook/"), (rt) => rt.fulfill({ status: 200, contentType: "image/png", body: file("feel-scrap.png") }));
   await page.route((u) => u.pathname.endsWith("/report"), (rt) => rt.fulfill({ status: 200, contentType: "text/html", body: file("feel-report.html") }));
+  // (the first start's asks answered before the reload: WebKit reports one answered while the page
+  // reloads as a page error, "... due to access control checks", for every one of them)
+  await page.waitForLoadState("networkidle");
   await page.reload();
   return r;
 }
