@@ -6,6 +6,7 @@
 // Every spec under tests/ runs here except the ones that need another server or game state, which
 // their own configs run (so `npx playwright test` with this config is the whole suite's first half):
 //   deck.spec.ts            tests/deck.config.ts       (the fake app: ?deck / ?gamemode)
+//   i18n-200-shots.spec.ts  tests/i18n-shots.config.ts (the fake app: every language's pictures)
 //   site-*.spec.ts          tests/site.config.ts       (the website, a static server over site/)
 //   walk-*.spec.ts          tests/walk.config.ts       (the walkthroughs, Vite only, every request faked)
 //   local-key.spec.ts       tests/local-key.config.ts  (a server started with the window key, by hand)
@@ -17,7 +18,7 @@ import { FIXTURE_SPECS } from "./tests/game-fixtures.mjs";
 const port = Number(process.env.LS_VITE_PORT) || 5173;
 
 /** Specs another config runs (above). */
-export const ELSEWHERE = ["deck.spec.ts", "site-*.spec.ts", "walk-*.spec.ts", "local-key.spec.ts", ...FIXTURE_SPECS];
+export const ELSEWHERE = ["deck.spec.ts", "i18n-200-shots.spec.ts", "site-*.spec.ts", "walk-*.spec.ts", "local-key.spec.ts", ...FIXTURE_SPECS];
 
 export default defineConfig({
   testDir: "tests",
