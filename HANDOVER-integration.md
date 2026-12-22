@@ -814,6 +814,17 @@ whole files 10x with logging + the play set with traces running.
   - in Watch, the team menu still lets the watcher join a team.
 - NERV: Windows Test Bench shut off, Ubuntu Test Bench running (04:40). The coordinator restarts linuxfix2 there.
 
+### r65b 07:15: person nights all GREEN; INFERNO verdict
+- person24 on r65b (NIGHT-lock 03:54-07:13, built 03:59, HLREG same):
+  - NIGHTS 0: dust2 QPBOOK picks=1, scrim 35 book picks.
+  - COOP 0 (16 picks). COACH 0. BENCH 0 (suggestions 1, taken 1; r24's red is fixed).
+  - ROLE-A-COACH 0: Mara, calls [6,4,2], answers 6.
+  - ROLE-B-BOTCALLER 0: calls [5,4,1], 5 answers, 22 spot calls.
+  - PL11 0. INFERNO 0: QPBOOK picks=3 ("Pistol banana", "H2k 2-3 pistol", "compLexity save: mid nade stacks").
+  - Held (person17-held) PASS 1/0 (46 s); co-op coach (person18-coopcoach) PASS, TEAMCHECK PASS.
+- **INFERNO verdict: not reproduced in 2 runs** (run a on r65: 2 era picks; run 2 on r65b: 3). The book and PROVEN row haven't changed, and the pick logic is unchanged since 46929814 (60% per team-round on a pub, the book 70% of those). r24's "0 picks in 6 team-decisions" counts as a rare draw (roughly 0.4-4% by that logic). No brain change.
+- r25vg started 07:13: QUIET after 0 min (no heavy job; careerfix's queue holds while WAITING-integration is up), GHASH OK, GPU TOOK.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
