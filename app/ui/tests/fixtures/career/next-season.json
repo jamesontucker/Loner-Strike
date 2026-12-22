@@ -698,7 +698,12 @@
         "who": "*"
       },
       {
-        "args": {},
+        "args": {
+          "scrim": "hiisi",
+          "match": "velvet comets",
+          "late": "sable",
+          "name": "Sable"
+        },
         "chan": "#clan",
         "key": "irc.start.1",
         "n": 2,
@@ -754,7 +759,12 @@
         "who": "ethan"
       },
       {
-        "args": {},
+        "args": {
+          "scrim": "hiisi",
+          "match": "velvet comets",
+          "late": "sable",
+          "name": "Sable"
+        },
         "chan": "#clan",
         "key": "irc.start.8",
         "n": 9,
@@ -786,7 +796,12 @@
         "who": "nap"
       },
       {
-        "args": {},
+        "args": {
+          "scrim": "hiisi",
+          "match": "velvet comets",
+          "late": "sable",
+          "name": "Sable"
+        },
         "chan": "#clan",
         "key": "irc.start.12",
         "n": 13,

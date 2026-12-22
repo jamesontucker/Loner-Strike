@@ -2542,7 +2542,7 @@ pub fn hobby_uses_answer(f: &Files, id: &str, people: Option<People>) -> Result<
     Ok(v)
 }
 
-/// Who outside people.ini is written into a hobby: Career's people ("Vex (Basement Heroes)": its
+/// Who outside people.ini is written into a hobby: Career's people ("Vex (Ascension)": its
 /// world's clans, and every saved career's players) and bot friends (their names). `careers`: the
 /// careers' folder; `friends`: botfriends.json.
 pub fn hobby_uses_elsewhere(id: &str, careers: &Path, friends: &Path) -> (Vec<String>, Vec<String>) {

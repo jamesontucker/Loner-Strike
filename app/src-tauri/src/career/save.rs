@@ -395,6 +395,8 @@ pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     super::role::mend_caller(&mut c);
     // (seasons on the clan and calling experience, seeded once for a career from before: together.rs)
     super::together::migrate(&mut c);
+    // (#clan's opening topic from before it carried the clans' names: the save's own, story.rs)
+    super::story::mend_opening(&mut c);
     Some((c, copy))
 }
 

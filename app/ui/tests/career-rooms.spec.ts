@@ -375,6 +375,11 @@ test("the Locker room: IRC modes, nick colors, the person with an away message a
   // the topic
   await page.locator(".career-irc-chans").getByRole("button", { name: /^#ascension/ }).click();
   await expect(page.locator(".career-irc-topic span")).toContainText("BE ON TIME");
+  // (this week's clans from the save, never written-in ones: winfix r65 saw "vs sauna rush ... vs night shift")
+  await expect(page.locator(".career-irc-topic span")).toContainText("scrim this week vs hiisi. match sunday vs rampage gaming. BE ON TIME (sable)");
+  await expect(page.locator(".career-irc-log")).toContainText("Sable has joined");
+  await expect(page.locator(".career-irc-log")).toContainText("do we have a plan for rampage gaming");
+  await expect(page.locator(".career-irc-log")).not.toContainText("{{");
   // the person: picture, mood, away message, the memory timeline
   await nicks.filter({ hasText: "Jace" }).click();
   const who = page.locator(".career-person");

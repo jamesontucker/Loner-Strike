@@ -685,7 +685,7 @@ pub fn ini(c: &Career, n: &Night, id: &str, t: &Tonight, sprites: &art::Sprites)
     if ft("trophy") != "off" {
         let them = c.clan_name(&n.vs);
         let what = match n.kind.as_str() {
-            "lan" => "THE WORLD FINALS".to_string(),
+            "lan" => format!("THE {}", super::world::lan_name(c).to_uppercase()),
             "cup" => n.extra.get("cupName").and_then(|v| v.as_str()).unwrap_or("THE CUP").to_uppercase(),
             _ => format!("THE {} FINAL", c.league.as_ref().map(|s| s.name.to_uppercase()).unwrap_or_default()),
         };

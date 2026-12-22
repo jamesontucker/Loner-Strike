@@ -58,7 +58,7 @@ export type HobbyUses = {
   pairs: { index: number; a: Pair; b: Pair }[];
   named: string[];
   chat: { shipped: Record<string, number>; mine: { lang: string; section: string; cond: string; text: string }[]; words: { lang: string; word: string }[] };
-  /** Career's people written into it ("Leek (Basement Heroes)") and bot friends' names */
+  /** Career's people written into it ("Vex (Ascension)") and bot friends' names */
   career?: string[];
   friends?: string[];
   /** one of Loner-Strike's own 16: the game keeps knowing it when it's taken out */
