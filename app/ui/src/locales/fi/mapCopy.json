@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Kopioidaan karttaa {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "Tämän kierron kartoista {{count}} puuttuu tältä palvelimelta.",
+    "notOnServer_other": "Tämän kierron kartoista {{count}} puuttuu tältä palvelimelta.",
+    "yourGameHas": "Pelissäsi on: {{maps}}.",
+    "copyThem": "Kopioi ne",
+    "notInYourGame_one": "Ei myöskään pelissäsi:",
+    "notInYourGame_other": "Ei myöskään pelissäsi:",
+    "gameBananaPage": "GameBanana-sivu",
+    "getMaps": "Hae karttoja",
+    "getMapsNote": "etsii ne tälle palvelimelle.",
+    "added": "Lisätty pelistäsi tätä kiertoa varten:",
+    "remove": "Poista",
+    "removing": "Poistetaan…",
+    "removed": "Poistettu: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Tila {{mode}} on käynnissä, ja sen kartoista {{count}} puuttuu tältä palvelimelta.",
+    "notOnServer_other": "Tila {{mode}} on käynnissä, ja sen kartoista {{count}} puuttuu tältä palvelimelta.",
+    "notOnServerBefore_one": "Tilan {{mode}} kartoista {{count}} puuttuu tältä palvelimelta.",
+    "notOnServerBefore_other": "Tilan {{mode}} kartoista {{count}} puuttuu tältä palvelimelta.",
+    "copiedWhenSwitching": "Ne kopioidaan palvelimelle tilan vaihtuessa.",
+    "copyAfter": "Kopioi ne Tilat-sivulta, kun tila on vaihtunut.",
+    "rotation": "Sen kierto on kohdassa Kierto ja lisät ›"
   }
 }

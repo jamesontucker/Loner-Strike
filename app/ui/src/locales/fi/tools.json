@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · suunta {{degrees}}°",
   "getMap": "Hae kartta",
   "groups": {
-    "create": {
-      "label": "Luo",
-      "blurb": "Rakenna omia karttoja, pelitiloja, olentoja ja plugineja."
+    "studios": {
+      "label": "Studiot",
+      "blurb": "Tee omia karttoja, pelitiloja, aseita, luokkia, olentoja ja plugineja."
     },
-    "mapTools": {
-      "label": "Karttatyökalut",
-      "blurb": "Valmistele mikä tahansa kartta boteille ja pelaajille: korjaa puutteet, opeta botit, nimeä paikat, tee tutkakuva."
+    "testFix": {
+      "label": "Testaa ja korjaa",
+      "blurb": "Anna bottien kokeilla karttaa tai tilaa ja korjaa, mitä puuttuu tai mihin ne jäävät jumiin."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Kartan lisät",
+      "blurb": "Nimeä kartan paikat, tee kuvioita sen boteille, tee sen tutkakuva, katsele sitä ja selaa tekstuureja ja malleja."
+    },
+    "watching": {
+      "label": "Katso",
+      "blurb": "Katso tallennettuja bottiotteluita ja demojasi."
+    },
+    "customize": {
       "label": "Personointi",
-      "blurb": "Tee pelistä omasi: tähtäimesi ja näppäimesi, kuka botit ovat, sprayasi."
-    },
-    "watch": {
-      "label": "Katso ja tutki",
-      "blurb": "Katsele karttoja, katso bottien otteluita ja demoja, selaa tekstuureja ja malleja."
+      "blurb": "Tee pelistä omasi: tähtäimesi ja näppäimesi, keitä botit ovat ja spraysi."
     },
     "share": {
       "label": "Jaa",
@@ -70,6 +74,18 @@
       "label": "Pelitilastudio",
       "blurb": "Tee pelitila solmuista ja johdoista, testipelaa sitä bottien kanssa ja katso sen toimivan."
     },
+    "weapons": {
+      "label": "Asestudio",
+      "blurb": "Tee aseita, esineitä ja power-uppeja ja kokeile niitä 3D-ampumaradalla."
+    },
+    "skins": {
+      "label": "Skinistudio",
+      "blurb": "Oma ulkoasu aseille, pelaajamalleille ja käsille: kuvat, värit ja tarrat, livenä 3D:nä."
+    },
+    "classes": {
+      "label": "Luokkastudio",
+      "blurb": "Tee omia pelaajatyyppejä, kuten Scout tai Tank, mihin tahansa pelitilaan."
+    },
     "creatures": {
       "label": "Olentostudio",
       "blurb": "Tee olennot, joita tilat usuttavat kimppuusi: zombit, alienit, tykkitornit ja bossit aaltoineen."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Karttasimulaattori",
-      "blurb": "Botit pelaavat kartalla ottelun muutaman minuutin; raportti näyttää, missä ne taistelevat, putoavat, jäävät jumiin tai eivät koskaan käy."
+      "blurb": "Botit pelaavat kokonaisen ottelun näkymättömissä, ja raportti näyttää, missä ne taistelevat, putoavat, jäävät jumiin tai eivät koskaan käy. Testipelissä pelaat itse."
     },
     "navfix": {
       "label": "Nav-korjain",
@@ -94,9 +110,13 @@
       "label": "Calloutit",
       "blurb": "Nimeä kartan paikat, jotta botit kertovat, missä ne ovat, ja ymmärtävät, mitä tarkoitat."
     },
+    "tactics": {
+      "label": "Taktiikat",
+      "blurb": "Tee kartalle kuvioita: kuka menee minne, milloin odotetaan, mitä heitetään. Botit toteuttavat ne."
+    },
     "radar": {
       "label": "Tutkakuvaeditori",
-      "blurb": "Tee kartan tutkakuva: ylhäältä otettu kuva, jonka katsojat ja HLTV-katsojat näkevät, piirrettynä kartasta."
+      "blurb": "Tee kartan tutkakuva (sen overview): ylhäältä päin nähty kuva, jonka katsojat ja HLTV-katsojat näkevät, piirrettynä kartasta."
     },
     "playercfg": {
       "label": "Tähtäin ja konffi",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Pelitilan tasapaino",
       "blurb": "Botit pelaavat pelitilaa useita kertoja jokaisella tasolla; katso, kumpi puoli voittaa useammin ja kuinka paljon."
+    },
+    "botchat": {
+      "label": "Bottichat",
+      "blurb": "Mitä botit sanovat: selaa jokaista repliikkiä, kytke repliikkejä pois ja kirjoita omiasi, ja päätä, kuka ne sanoo ja milloin."
     }
   },
   "replaysComeMapSimulator": "Uusinnat tulevat Karttasimulaattorista: botit pelaavat kartan ja sinä katsot, minne ne menivät.",

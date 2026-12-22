@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} tekstuuri vastaa hakua ”{{query}}” kartoissa",
   "textureCountMatchingMaps_other": "{{count}} tekstuuria vastaa hakua ”{{query}}” kartoissa",
   "mapsScopeSuffix": " · karttoihin sisällytetyt tekstuurit",
-  "andMore": "ja {{count}} muuta"
+  "andMore": "ja {{count}} muuta",
+  "no3d": "Tämä tietokone ei pysty piirtämään 3D-näkymää tässä.",
+  "view3dStopped": "3D-näkymä pysähtyy toistuvasti tällä tietokoneella. Työsi on tallessa.",
+  "tryAgain": "Yritä uudelleen",
+  "resetView": "Palauta näkymä"
 }

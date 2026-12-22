@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Admin tai omistaja voi poistaa sen kohdassa ”Moderointi > Bännit”.",
     "liftYou": "Voit poistaa sen kohdassa ”Moderointi > Bännit”.",
-    "timed": "Määräaikainen bänni päättyy myös, jos peli tai palvelin käynnistyy uudelleen."
+    "timedKept": "Se säilyy uudelleenkäynnistysten ja päivitysten yli: Loner-Strike palauttaa sen aina, kun sovellus on auki."
   },
   "banning": "Bännätään…",
   "bringing": "Tuodaan…",

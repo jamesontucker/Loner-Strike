@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Mitä voit sanoa boteille",
-    "note": "Mikä tahansa näitä lähellä oleva sanamuoto toimii tiimichatissa, kun ”Botit vastaavat chattiisi” on päällä. Aloita botin nimellä, jos haluat pyytää vain siltä. Jokainen botti päättää persoonallisuutensa mukaan: lurkkaaja voi jättää callin huomiotta, rikas voi ostaa sinulle sen AWP:n, ja useimmiten joku vastaa. Botit ymmärtävät käskyt suomeksi ja englanniksi.",
+    "note": "Mikä tahansa näitä lähellä oleva sanamuoto toimii tiimichatissa, kun ”Botit vastaavat chattiisi” on päällä. Aloita botin nimellä, jos haluat pyytää vain siltä. Kun pelaajia on useita, nimeltä mainittu botti tottelee sitä, joka pyysi viimeksi, ja muut botit jaetaan tasan. Jokainen botti päättää persoonallisuutensa mukaan: lurkkaaja voi jättää callin huomiotta, rikas voi ostaa sinulle sen AWP:n, ja useimmiten joku vastaa. Botit ymmärtävät käskyt suomeksi ja englanniksi.",
     "group": {
       "moving": "Liikkuminen",
+      "time": "Kuinka kauan",
+      "teamwork": "Tiimipeli",
       "buying": "Ostaminen",
       "grenades": "Kranaatit",
       "callouts": "Calloutit",
       "bomb": "Pommi",
       "questions": "Kysymykset",
+      "games": "Pelit",
       "fun": "Ihan huvin vuoksi"
     },
     "lines": {
-      "moving": "mee b, rushataan a, splitataan a, kaikki mid, mee b hitaasti, feikkaa b, perääntykää, vahdi flankkia, seuraa mua, tradee mut, tuu tänne, oota tässä, antaa olla",
-      "buying": "ekoillaan, forcetaan, full buy, joku osta mulle awp, droppaa mulle ak, anna pommi mulle",
-      "grenades": "flashaa mulle, flashaa long, smokee mid, kranuta niitä",
+      "moving": "seuraa mua, mee b, rushataan a, rotate, mee b hitaasti, feikkaa b, perääntykää, vahdi flankkia, tuu tänne, oota tässä, wait for my go, be quiet, spread out, you go first, get out of my way, antaa olla",
+      "time": "pidä b 2 minuutiks, planttiin asti, loppukierroksen, kunnes mä sanon seis",
+      "teamwork": "tradee mut, boostaa mut, coveraa mua kun mä planttaan, älä peekkaa oota mua, watch that door, tuli seis, se on lowi, protect Nap, let me clutch",
+      "buying": "ekoillaan, forcetaan, täysosto, joku osta mulle awp, droppaa mulle ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flashaa mulle, can you guys flash the bomb site, smokee mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "kaks longilla, awp midissä, ne on kaikki b:llä, pommi b:llä, yks shortissa se on lowi",
-      "bomb": "planttaa b, planttaa tähän, mee defaa, missä pommi",
+      "bomb": "planttaa b, don't plant yet, anna pommi mulle, guard the bomb, mee defaa, missä pommi",
       "questions": "rahaa?, mikä ase?, hipat?, montako tappoa?, onks sulla armoria?, montako jäljellä?, missä ne on?, missä sä oot?, kellä on awp?, onks niillä eco?",
-      "fun": "hyppää, kyykkyspämmi, spreijaa tohon seinään"
+      "games": "strat roulette, red light green light, simon says jump, puukkomatsi, kisataan b:lle, piilosta, vain pistoolit seuraavalla kierroksella",
+      "fun": "copy me, tee jotain hullua, letkajenkka, oo mun henkivartija, shoot at the sky, heitä aseet, disco, tanssi, roastaa mua, spreijaa tohon seinään"
     }
   },
   "docs": {
@@ -232,7 +238,7 @@
     "heard": "Mitä se kuuli (sen loki)",
     "removeOnComputer": "Poista se tietokoneella, jolla Loner-Strike on käynnissä.",
     "models": "Puheen- ja ymmärtämisen mallit",
-    "limits": "Toistaiseksi vain englanti. Vain joukkuetovereiden ääni tavoittaa botit.",
+    "limits": "Vain joukkuetovereiden ääni tavoittaa botit.",
     "installSize": "Asenna ({{size}})",
     "installingPct": "Asennetaan… {{pct}} % / {{size}}",
     "installedShort": "Bottien äänikomennot asennettu.",
@@ -268,6 +274,7 @@
     "notWorking": "Ei toimi: {{reason}}",
     "silentMac": "Mikrofonista ei kuulu ääntä. Salli Loner-Strike kohdassa ”Järjestelmäasetukset > Tietosuoja ja turvallisuus > Mikrofoni” ja kytke tämä sitten pois ja takaisin päälle.",
     "silentWindows": "Mikrofonista ei kuulu ääntä. Tarkista, ettei se ole mykistetty ja että Windows antaa sovellusten käyttää sitä (”Asetukset > Tietosuoja > Mikrofoni”).",
+    "noMic": "Tietokoneelta ei löytynyt mikrofonia. Kytke mikrofoni (tai kuulokemikrofoni) ja kytke tämä sitten pois ja takaisin päälle. Siihen asti kirjoita käskysi boteille.",
     "unsupported": "Äänikomennot mikrofonista toimivat Windows- ja Mac-sovelluksissa.",
     "noProgram": "Tässä Loner-Striken kopiossa ei ole äänitoiminnon ohjelmaa. Sovelluksen uudelleenasennus luultavasti korjaa sen.",
     "key": "Puhenäppäin",
@@ -289,7 +296,8 @@
     "askFirst": "Otetaanko bottien äänikomennot käyttöön? Kun isännöit peliä Pelaa-sivulta, Loner-Strike kuuntelee mikrofoniasi ja muuttaa puheesi tekstiksi tällä tietokoneella. Ääntä ei säilytetä eikä lähetetä minnekään, ja vain oma äänesi ymmärretään.",
     "askFirstPtt": "”Puhu painamalla” lisää näppäinsidonnan userconfig.cfg-tiedostoosi.",
     "askInstall": "Se tarvitsee ensin puhemallit ({{size}}), jotka asennetaan kerran tälle tietokoneelle ja jaetaan palvelimiesi äänitoiminnon kanssa.",
-    "turnOn": "Ota käyttöön"
+    "turnOn": "Ota käyttöön",
+    "languageAndModel": "Kieli ja puhemalli"
   },
   "voiceChoice": {
     "language": "Puhumasi kieli",
@@ -302,9 +310,11 @@
     "baseInfo": "Nopea: kuulee lyhyen rivin reilusti alle sekunnissa useimmilla koneilla, ja lataus on pienempi. Oikea valinta useimmille pelaajille.",
     "smallInfo": "Tarkempi, varsinkin kun taustalla kuuluu pelin ääniä, ja kielillä, jotka Base kuulee usein väärin, mutta noin kolme kertaa hitaampi ja lataus on isompi. Tehokkaille koneille.",
     "smallSlow": "Tällä koneella Small voi tarvita muutaman sekunnin jokaisen rivin kuulemiseen. Base on nopeampi.",
-    "recommended": "Suositeltu tälle koneelle",
+    "recommended": "Suositeltu tälle tietokoneelle",
     "downloaded": "Ladattu",
-    "notDownloaded": "Ladataan, kun valitset sen"
+    "notDownloaded": "Ladataan, kun valitset sen",
+    "baseShort": "Nopea, sopii useimmille pelaajille",
+    "smallShort": "Tarkempi, noin kolme kertaa hitaampi"
   },
   "files": {
     "parts_one": "{{count}} osa",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Lopeta nauhoitus",
     "record": "Nauhoita demo",
     "more2": "Muuta",
+    "controls": "Pelin ohjaus",
     "chooseMap": "Valitse kartta",
     "changeMapBtn": "Vaihda kartta",
     "cancel": "Peruuta",
@@ -429,6 +440,8 @@
       "8": "Pelimusiikkia, lähetyksessä vuodesta 2003",
       "9": "2000-luvun hittejä",
       "10": "Nu metalia Kornista Linkin Parkiin",
+      "11": "2000-luvun rapia ja R&B:tä pariisilaiselta hiphop-asemalta Generations",
+      "12": "Nostalgista R&B:tä 90- ja 2000-luvuilta",
       "13": "Ambientia ja downtempoa",
       "14": "Ambient-tekstuureja ilman biittiä",
       "15": "Instrumentaalista hip hopia ja future soulia",

@@ -1,0 +1,192 @@
+{
+  "title": "Lataukset",
+  "button": "Lataukset",
+  "buttonLabel_one": "Lataukset: {{count}} käynnissä, {{pct}} %",
+  "buttonLabel_other": "Lataukset: {{count}} käynnissä, {{pct}} %",
+  "buttonWaiting": "Lataukset: odotetaan uutta yritystä",
+  "close": "Sulje",
+  "pause": "Keskeytä",
+  "resume": "Jatka",
+  "pausing": "Keskeytetään…",
+  "resuming": "Jatketaan…",
+  "pauseAll": "Keskeytä kaikki",
+  "resumeAll": "Jatka kaikkia",
+  "cancel": "Peru lataus",
+  "cancelling": "Perutaan…",
+  "cancelAsk": "{{name}}: perutaanko lataus? Tähän mennessä ladattu ({{got}}/{{size}}) poistetaan, ja ominaisuus kytketään pois. Ota se uudelleen käyttöön, niin se ladataan alusta.",
+  "pausedAt": "Keskeytetty: {{pct}} %",
+  "of": "{{pct}} % / {{size}}",
+  "starting": "Aloitetaan…",
+  "paused": "Keskeytetty",
+  "retrying": "Yhteys katkesi. Yritetään uudelleen…",
+  "lowSpace": "Keskeytetty: tila vähissä. Tämä tarvitsee {{need}} vapaata tilaa sijainnissa {{place}}, vapaana on {{free}}. Vapauta tilaa, niin lataus jatkuu itsestään.",
+  "lowSpaceShort": "Keskeytetty: tila vähissä",
+  "waitingRetry": "Odotetaan uutta yritystä: {{list}}",
+  "note": "Lataukset jatkuvat itsestään, kun Loner-Strike on auki, ja jatkavat siitä, mihin jäivät, kun avaat sen seuraavan kerran.",
+  "manage": "Lataukset ja ominaisuudet",
+  "nothing": "Mitään ei ladata.",
+  "failed": "Latauksia ei voitu muuttaa.",
+  "what": {
+    "ai": "Tekoälykeskustelu",
+    "speech": "puhemalli",
+    "orders": "käskymalli",
+    "live": "live-repliikkien äänimalli"
+  },
+  "page": {
+    "title": "Lataukset ja ominaisuudet",
+    "note": "Kaikki, mitä Loner-Strike lataa tälle tietokoneelle, yhdessä paikassa. Pelisi ja täällä olevat palvelimesi käyttävät niitä yhdessä.",
+    "machine": "Tämä tietokone: {{cores}} säiettä · {{ram}} muistia",
+    "machineGpu": "Tämä tietokone: {{cores}} säiettä · {{ram}} muistia · {{gpu}}",
+    "noCard": "ei käyttökelpoista näytönohjainta",
+    "loadFailed": "Latauksia ei voitu ladata. Yritä hetken päästä uudelleen.",
+    "runFull": "Täysi käyttöönotto",
+    "autoOn": "Ota ominaisuudet käyttöön, kun niiden lataus valmistuu",
+    "autoOnNote": "Kun tämä on pois päältä, ne latautuvat ja odottavat, että otat ne käyttöön kohdassa Pelaa › Botit › Tekoäly ja ääni.",
+    "switchesIn": "Ota ne käyttöön tai pois käytöstä ja muuta niiden asetuksia kohdassa <bots>Pelaa › Botit › Tekoäly ja ääni</bots>.",
+    "downloaded": "Ladattu",
+    "notDownloaded": "Ei ladattu",
+    "downloading": "Ladataan… {{pct}} %",
+    "unpacking": "Puretaan…",
+    "download": "Lataa",
+    "downloadSize": "Lataa {{size}}",
+    "remove": "Poista",
+    "removing": "Poistetaan…",
+    "starting": "Aloitetaan…",
+    "switching": "Vaihdetaan…",
+    "saving": "Tallennetaan…",
+    "ai": "Tekoälykeskustelu",
+    "aiNote": "Tekoälyllä toimiva keskustelu: botit vastaavat kuin oikeat pelaajat ja ymmärtävät, mitä niiltä pyydät.",
+    "aiRemoveAsk": "Poistetaanko {{name}} ({{size}}) tältä tietokoneelta? Tekoälykeskustelu kytkeytyy pois, kunnes lataat sen uudelleen.",
+    "speech": "Puhemalli",
+    "speechNote": "Puhu boteille -toimintoon ja täällä olevien palvelimiesi äänikomentoihin.",
+    "speechRemoveAsk": "Poistetaanko puhemalli? Äänikomennot kytkeytyvät pois kaikilla täällä olevilla palvelimilla, samoin Puhu boteille.",
+    "orders": "Käskymalli",
+    "ordersNote": "Tulee Tekoälykeskustelun tai puhemallin mukana: botit ymmärtävät käskyt, sanottiin ne miten tahansa.",
+    "ordersRemoveAsk": "Poistetaanko käskymalli ({{size}})? Botit noudattavat yhä tuntemiaan käskyjä.",
+    "pack": "Bottien äänipaketti",
+    "packNote": "Bottien äänet. Se tulee myös itsestään, kun isännöit peliä ensimmäisen kerran.",
+    "packNotYet": "Ei vielä saatavilla",
+    "live": "Live-repliikkien äänimalli",
+    "liveNote": "Tekee botin omalla äänellä ne repliikit, joita äänipaketissa ei ole. Toimii vain, kun täällä isännöidään peliä.",
+    "liveRemoveAsk": "Poistetaanko äänimalli ({{size}})? Live-repliikit kytkeytyvät pois. Äänipaketti säilyy.",
+    "kept": "Uudelleenasennusta varten säilytetyt modit ja kartat",
+    "keptNote": "Jotta uudelleenasennus ei lataa niitä uudestaan.",
+    "light": "Kevyt",
+    "full": "Täysi",
+    "base": "Perus",
+    "small": "Pieni",
+    "big": "Iso",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Suositeltu tälle tietokoneelle",
+    "ok": "Toimii tällä tietokoneella",
+    "slow": "Hidas tällä tietokoneella"
+  },
+  "fitWhy": {
+    "card": "Paras näytönohjaimella",
+    "apple": "Toimii sirun grafiikkasuorittimella",
+    "measured": "Mitattu tällä tietokoneella",
+    "memory": "Tarvitsee Macissa 16 GB muistia",
+    "small-card": "Näytönohjain on liian pieni sille",
+    "no-card": "Tarvitsee käyttökelpoisen näytönohjaimen"
+  },
+  "linkGetMore": "Tekoälyominaisuudet ja muut lataukset: Lataukset ja ominaisuudet",
+  "linkBots": "Lataukset, koot ja poistaminen: Asetukset › Lataukset ja ominaisuudet",
+  "specs": {
+    "needs": "Mitä se tarvitsee:",
+    "here": {
+      "rec": "Toimii hyvin tällä tietokoneella:",
+      "ok": "Toimii tällä tietokoneella:",
+      "slow": "Hidas tällä tietokoneella:",
+      "no": "Ei toimi tällä tietokoneella:"
+    },
+    "why": {
+      "measured": "käsky vei täällä {{ms}} ms.",
+      "card": "se toimii näytönohjaimella ({{gpu}}).",
+      "cpu": "se toimii prosessorilla ({{cores}} säiettä).",
+      "few-threads": "säikeitä {{cores}}, joten vähän hitaampi.",
+      "apple": "Apple-siru ja 16 GB pyörittävät sitä nopeasti.",
+      "not-measured": "se valitaan, kun pieni malli on ajettu täällä ja osoittautunut riittävän nopeaksi.",
+      "fits": "{{cores}} säiettä ja {{ram}} muistia.",
+      "full-fits": "myös Täysi toimii, ja se keskustelee paremmin.",
+      "below-min": "{{cores}} säiettä ja {{ram}} muistia on alle sen, mitä se tarvitsee.",
+      "near-min": "{{cores}} säiettä ja {{ram}}: riittää, hieman alle suositellun.",
+      "any": "mitään ei ajeta, repliikit on tehty valmiiksi.",
+      "no-avx2": "prosessorissa ei ole AVX2:ta (Intel ennen vuotta 2013, AMD ennen vuotta 2015).",
+      "live": {
+        "measured": "täällä tehty repliikki valmistui ajoissa.",
+        "apple": "Apple-siru ja 16 GB tekevät repliikin noin puolessa sekunnissa.",
+        "memory": "Mac tarvitsee sitä varten 16 GB muistia.",
+        "card": "näytönohjaimessa ({{gpu}}) on sille tilaa.",
+        "small-card": "näytönohjaimessa ({{gpu}}) on liian vähän omaa muistia sille; prosessorilla repliikki vie noin 5 s.",
+        "no-card": "käyttökelpoista näytönohjainta ei ole; prosessorilla repliikki vie noin 5 s.",
+        "measuredSlow": "täällä tehty repliikki vei yli 3 s, joten botit sanovat paketin repliikit ja kirjoittavat loput."
+      }
+    },
+    "more": "Vähimmäis- ja suositusvaatimukset sekä hitaammat tietokoneet",
+    "min": "Vähintään:",
+    "rec": "Suositus:",
+    "weaker": "Hitaammalla tietokoneella:",
+    "measured": "Mitattu:",
+    "estimated": "(arvioitu mittausten perusteella)",
+    "feature": {
+      "orders_small": {
+        "name": "Käskyjen ymmärtäminen (pieni)",
+        "short": "Toimii useimmilla PC:illä. Näytönohjain nopeuttaa sitä, mutta sitä ei tarvita.",
+        "min": "Prosessori, jossa on AVX2 (Intel vuodesta 2013, AMD vuodesta 2015), 2 vapaata säiettä ja 4 GB muistia; 0,4 GB levytilaa. Näytönohjainta ei tarvita.",
+        "rec": "4 säiettä ja 8 GB tai mikä tahansa näytönohjain, jossa on 1 GB vapaana: käskyt ymmärretään selvästi alle puolessa sekunnissa.",
+        "weaker": "Käsky, jota ei ymmärretä 1,5 sekunnissa, menee pelin omalle fraasintunnistimelle, joten yksinkertaiset käskyt kuten ”hold B” tai ”rush A” toimivat silti. Ilman AVX2:ta fraasintunnistin lukee kaikki käskyt."
+      },
+      "orders_big": {
+        "name": "Käskyjen ymmärtäminen (iso)",
+        "short": "Ymmärtää enemmän. Paras näytönohjaimella, jossa on 2 GB vapaana, tai Apple-sirulla ja 16 GB:lla.",
+        "minDisk": "Prosessori, jossa on AVX2, 4 säiettä ja 8 GB muistia; {{disk}} levytilaa.",
+        "rec": "Näytönohjain, jossa on 2 GB vapaana (noin 40 ms käskyä kohden), tai Apple-siru ja 16 GB. Pelkällä prosessorilla se vie 0,6–1,3 s.",
+        "weaker": "Se valitaan vain, jos se vastaa noin sekunnissa; muualla käytetään pientä, ja käsky, jota ei ymmärretä 1,5 sekunnissa, menee fraasintunnistimelle."
+      },
+      "ai_light": {
+        "name": "Tekoälykeskustelu (Kevyt)",
+        "short": "Toimii useimmilla viimeisen kymmenen vuoden PC:illä: 4 säiettä ja 8 GB muistia.",
+        "min": "4 prosessorisäiettä ja 8 GB muistia (käyttää ajon aikana noin 1,2–1,6 GB); 0,55 GB levytilaa. Näytönohjainta ei tarvita: toimii millä tahansa 64-bittisellä prosessorilla ja valitsee sille nopeimman version.",
+        "rec": "8 säiettä: vastaus noin 1–2,5 sekunnissa. Näytönohjaimella, jossa on sille tilaa (Vulkan: NVIDIA, AMD tai Intel; noin 1 GB live-repliikkien ja käskymallin lisäksi), noin 0,2 s. Apple-siru vastaa noin kymmenesosasekunnissa.",
+        "weaker": "Vastaus, joka ei ehdi ajoissa, korvataan valmiilla repliikillä, joten botit vastaavat aina; hitaammalla tietokoneella useampi niistä on valmis repliikki."
+      },
+      "ai_full": {
+        "name": "Tekoälykeskustelu (Täysi)",
+        "short": "Tarvitsee tehokkaan prosessorin (12 säiettä ja 16 GB muistia, suositus 16 säiettä) tai näytönohjaimen, jossa on noin 2 GB vapaana.",
+        "min": "6 ydintä / 12 säiettä ja 16 GB muistia (käyttää ajon aikana noin 2,7 GB); 1,3 GB levytilaa. Näytönohjainta ei tarvita.",
+        "rec": "Näytönohjain, jossa on noin 2 GB vapaana live-repliikkien ja käskymallin lisäksi: vastaus noin 0,25 sekunnissa. Prosessorilla 8 ydintä / 16 säiettä ja vähintään 16 GB: noin 1,5–3 s. Apple-siru vastaa noin 0,2 sekunnissa.",
+        "weaker": "Alle 12 säikeellä tai 16 GB:lla se toimii yhä, mutta vastaukset tulevat hitaammin ja useampi niistä korvautuu valmiilla repliikillä: Kevyt on silloin parempi valinta."
+      },
+      "voices_pack": {
+        "name": "Bottien äänet (äänipaketti)",
+        "short": "Toimii millä tahansa tietokoneella: repliikit on tehty valmiiksi.",
+        "minDisk": "Mikä tahansa tietokone; {{disk}} levytilaa.",
+        "rec": "Mikä tahansa tietokone.",
+        "weaker": "Mitään ei ajeta: repliikit soitetaan sellaisenaan."
+      },
+      "voices_live": {
+        "name": "Live-repliikit",
+        "short": "Tarvitsee näytönohjaimen, jossa on 4 GB (suositus 6 GB), tai Apple-sirun ja 16 GB.",
+        "min": "Näytönohjain, jossa on 4 GB omaa muistia (NVIDIA, AMD tai Intel, Vulkanin kautta), tai Apple M -siru ja 16 GB; 2,3 GB levytilaa.",
+        "rec": "Näytönohjain, jossa on vähintään 6 GB: repliikki noin puolessa sekunnissa (0,7 s ottelussa RTX 2080 Ti:llä). Apple M -siru ja vähintään 16 GB: noin 0,5 s.",
+        "weaker": "Prosessorilla repliikki vie noin 5 s, liian hitaasti sanottavaksi livenä: botit sanovat sen, mitä äänipaketissa on, ja kirjoittavat loput. Jos repliikki vie täällä yli 3 s, live-repliikit kytkeytyvät itsestään pois."
+      },
+      "speech_base": {
+        "name": "Puhu boteille (Perus)",
+        "short": "Toimii useimmilla PC:illä: prosessori vuodesta 2015 alkaen (AVX2).",
+        "min": "Prosessori, jossa on AVX2 (Intel vuodesta 2013, AMD vuodesta 2015), ja 4 säiettä; 0,15 GB levytilaa. Näytönohjainta ei tarvita.",
+        "rec": "Vähintään 8 säiettä: lyhyt lause tunnistetaan noin 0,25–0,4 sekunnissa. Näytönohjaimella (Vulkan: NVIDIA, AMD tai Intel) noin kymmenesosasekunnissa.",
+        "weaker": "Vähemmillä säikeillä sanomasi näkyy hitaammin (noin 0,7 s kahdella). Ilman AVX2:ta se ei toimi: kirjoita käskysi sen sijaan."
+      },
+      "speech_small": {
+        "name": "Puhu boteille (Pieni)",
+        "short": "Kuulee useamman sanan oikein. Tarvitsee 16 säiettä (suositus 24) tai näytönohjaimen.",
+        "min": "16 prosessorisäiettä ja AVX2; 0,2 GB levytilaa.",
+        "rec": "Näytönohjain (Vulkan: NVIDIA, AMD tai Intel): lyhyt lause tunnistetaan noin 0,1 sekunnissa (ottelussa 0,3 s lauseen loppu mukaan lukien). Prosessorilla vähintään 24 säiettä: noin 0,7 s.",
+        "weaker": "Alle 16 säikeellä lauseen tunnistaminen vie noin 2 s: Perus on silloin parempi valinta."
+      }
+    }
+  }
+}

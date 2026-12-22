@@ -194,5 +194,10 @@
     "saving": "Tallennetaan…"
   },
   "saved": "Tallennettu.",
+  "onDisk": {
+    "text": "Asetukset ({{label}}) ovat muuttuneet sen jälkeen, kun tämä sivu luki ne (peli tallentaa konffinsa sulkeutuessaan). Aloitetaanko alusta uusilla asetuksilla vai säilytetäänkö valintasi? Valintojesi tallentaminen korvaa muuttuneet kohdat.",
+    "reload": "Käytä uusia asetuksia",
+    "keep": "Säilytä valintani"
+  },
   "seeThrough": "Läpinäkyvä"
 }

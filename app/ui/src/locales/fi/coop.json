@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · kaverit tässä klaanissa",
+  "sub": "Kaverit pelaavat klaanissasi omina itsenään omasta Loner-Strikestaan. Sinun sovelluksesi pitää Career-pelin tallessa ja hoitaa johtamisen; heidän sovelluksensa muodostavat yhteyden suoraan sinun sovellukseesi, ei koskaan kenenkään palvelimen kautta.",
+  "friendsCount_one": "{{count}} kaveri, vapaita paikkoja {{seats}}",
+  "friendsCount_other": "{{count}} kaveria, vapaita paikkoja {{seats}}",
+  "loading": "Ladataan…",
+  "saving": "Tallennetaan…",
+  "unreachable": "Loner-Strike ei vastannut. Yritä uudelleen.",
+  "tryAgain": "Yritä uudelleen",
+  "trying": "Yritetään…",
+  "turnOn": "Ota co-op käyttöön",
+  "turnOff": "Poista co-op käytöstä",
+  "offAsk_one": "Poistetaanko co-op käytöstä? Kaverisi menettää pääsyn heti. Hänen pelaajansa jää kokoonpanoon bottina.",
+  "offAsk_other": "Poistetaanko co-op käytöstä? Kaikki {{count}} kaveria menettävät pääsyn heti. Heidän pelaajansa jäävät kokoonpanoon botteina.",
+  "th": {
+    "friend": "Kaveri",
+    "playsAs": "Pelaa nimellä",
+    "role": "Rooli",
+    "status": "Tila"
+  },
+  "joinedWhen": "liittyi {{when}}",
+  "makingPlayer": "(luo pelaajan liittyessään)",
+  "bench": "penkillä",
+  "officer": {
+    "kicker": "Klaaniadmin",
+    "sub": "Kun isäntä {{host}} on poissa, voit aloittaa valmiustarkistuksen ja asettaa viisikon. Isännän {{host}} sovelluksen täytyy silti olla päällä.",
+    "in5": "Yksi viisikosta",
+    "other": "Vaihda tilalle",
+    "swap": "Vaihda",
+    "hostSub": "Klaaniadmin voi aloittaa valmiustarkistuksen ja vaihtaa viisikkoa, kun olet poissa. Sovelluksesi täytyy silti olla päällä."
+  },
+  "online": "Paikalla",
+  "seen": "nähty {{when}}",
+  "app": "sovellus {{version}}",
+  "noSteam": "ei SteamID:tä: pelaa bottina",
+  "never": "ei koskaan",
+  "justNow": "juuri nyt",
+  "minutesAgo_one": "{{count}} minuutti sitten",
+  "minutesAgo_other": "{{count}} minuuttia sitten",
+  "hoursAgo_one": "{{count}} tunti sitten",
+  "hoursAgo_other": "{{count}} tuntia sitten",
+  "noFriends": "Ei vielä ketään. Tee kutsu jokaiselle kaverille.",
+  "removeNote": "Poisto vie heti hänen avaimensa: hänen sovelluksensa ei enää näe tätä Career-peliä. Sinä päätät, jääkö hänen pelaajansa bottina klaaniin vai lähteekö.",
+  "remove": {
+    "btn": "Poista…",
+    "ask": "Poistetaanko {{name}} klaanista? Pääsy päättyy heti. Pidetäänkö hänen pelaajansa kokoonpanossa bottina?",
+    "keepBot": "Poista, pidä bottina",
+    "goneAsk": "Poistetaanko {{name}} ja annetaanko myös hänen pelaajansa lähteä?",
+    "gone": "Poista, pelaaja lähtee"
+  },
+  "invite": {
+    "title": "Kutsu kaveri",
+    "sub": "Yksi koodi kaveria kohden: se toimii kerran, vuorokauden ajan. Siinä on sovelluksesi osoite, sen varmenteen sormenjälki ja kertakäyttöinen salaisuus.",
+    "make": "Tee kutsu",
+    "making": "Tehdään kutsua…",
+    "copyMessage": "Kopioi viesti",
+    "copyCode": "Kopioi koodi",
+    "copied": "Kopioitu.",
+    "copyFailed": "Kopiointi ei onnistunut. Valitse koodi ja kopioi se itse.",
+    "done": "Valmis",
+    "howTheyUse": "Kaveri liittää sen omaan Loner-Strikeensa kohdassa ”Career › Klaanit, joissa pelaat › Liity kaverin klaaniin”. Hän näkee vain tämän Career-pelin: ei koskaan tiedostojasi, asetuksiasi, muita Career-pelejäsi tai palvelimiasi.",
+    "pending": "Kutsua ei käytetty",
+    "expires_one": "vanhenee {{count}} tunnin päästä",
+    "expires_other": "vanhenee {{count}} tunnin päästä",
+    "notUsed": "Odotetaan, että kaverisi liittää sen.",
+    "cancel": "Peru kutsu",
+    "full": "Co-op-klaanissa on enintään viisi ihmistä: sinä ja neljä kaveria."
+  },
+  "inviteMessage": "Liity klaaniini {{clan}} Loner-Striken Career-tilassa! Valitse Loner-Strikessa ”Career › Klaanit, joissa pelaat › Liity kaverin klaaniin” ja liitä sitten tämä koodi (toimii kerran, vuorokauden ajan):\n{{code}}",
+  "reach": {
+    "title": "Miten kaverit tavoittavat sinut",
+    "sub": "Samat tavat kuin Pelaa kavereiden kanssa -sivulla: tämä verkko, Suora (reitittimesi avaa portit), playit.gg-tunneli tai virtuaalinen LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Osoitteet, joista kaverit tavoittavat tämän tietokoneen (pilkku väliin)",
+    "save": "Tallenna osoitteet",
+    "openPorts": "Avaa portit reitittimessäni",
+    "opening": "Kysytään reitittimeltä…",
+    "opened": "Reitittimesi avasi portit. Kaverit tavoittavat sinut osoitteesta {{address}}.",
+    "check": "Tarkista tavoitettavuus",
+    "checking": "Tarkistetaan…",
+    "reachable": "Tavoitettavissa",
+    "notReachable": "ei tavoitettavissa täältä (reititin ei ehkä ohjaa takaisin itseensä: pyydä kaveria kokeilemaan)",
+    "none": "Lisää ensin osoite.",
+    "ports": "Portit: co-op-yhteys TCP {{link}}, illan peli UDP {{game}}.",
+    "allGood": "Kaverit tavoittavat sinut osoitteesta {{address}}.",
+    "details": "Verkon tiedot",
+    "help": "He eivät vielä tavoita sinua: näin korjaat sen"
+  },
+  "set": {
+    "title": "Co-op-illat",
+    "botTag": "Näytä botteille ”BOT” tulostaulussa (pois: uskottavat pingit)",
+    "balance": "Rivaalikäyrä ottaa ihmiset huomioon",
+    "binding": "Kuvioäänestykset ovat sitovia (ei koskaan rahat, kokoonpano tai potkut)",
+    "spectators": "Muut saavat katsoa co-op-iltoja",
+    "wait": "Valmiustarkistus odottaa (minuuttia)",
+    "port": "Iltapalvelimen portti (UDP)",
+    "gameAddress": "Pelin osoite kavereille (kun se ei ole osoitteesi tuolla portilla)",
+    "gameAddressHint": "esim. playitin UDP-tunneli: 147.185.221.10:41234",
+    "cap": "Kokoonpanon yläraja co-opissa: {{count}} (enintään viisi ihmistä ja täysi viisikko botteja)."
+  },
+  "bal": {
+    "title": "Tasapaino",
+    "why": "Miksi tämä liiga on kovempi: kokoonpanossasi on ihmisiä {{people}}, joten uudet klaanit tulevat {{shift}} pistettä vahvempina. Se muuttuu vain kausien välillä, ei koskaan kesken kauden.",
+    "none": "Kokoonpanossasi on ihmisiä {{people}}. Rivaalikäyrä ottaa heidät huomioon ensi kaudesta alkaen (ei koskaan kesken kauden).",
+    "measured": "Mitattu {{level}} (vaihteluväli {{lo}}-{{hi}}).",
+    "startUp": "Aloita divisioonaa ylempää",
+    "startUpAsk": "Aloitetaanko Main-divisioonassa Open-divisioonan sijaan? Open-kauden pelaamattomat illat korvataan Main-divisioonan illoilla. Vain ennen ensimmäistä liigaottelua.",
+    "startedUp": "Tämä klaani aloitti divisioonaa ylempää."
+  },
+  "s2": {
+    "title": "Äänestykset ja ehdotukset",
+    "about": "Äänestyksen aihe",
+    "aboutHint": "T-avaus de_dust2:lla",
+    "options": "Vaihtoehdot (pilkku väliin)",
+    "optionsHint": "Long, Mid-split, B-rushi",
+    "open": "Avaa äänestys",
+    "pick": "Valitse: {{option}}",
+    "picked": "Valittu: {{option}}",
+    "suggestions": "Ehdotukset",
+    "take": "Ota käyttöön",
+    "not": "Ei nyt",
+    "why": "Miksi (hän näkee sen)",
+    "taken": "otettu käyttöön",
+    "notTaken": "ei otettu",
+    "offnights": "Kavereiden harjoitusillat",
+    "offAim": "{{name}}: aim-harjoittelua {{minutes}} min (viikko {{week}})",
+    "offPickup": "{{name}}: pickup-peli, {{minutes}} min (viikko {{week}})",
+    "kind": {
+      "sign": "värvää joku",
+      "rest": "vapaa ilta",
+      "scrim": "siirrä scrimiä",
+      "other": "muu"
+    }
+  },
+  "tonight": {
+    "title": "Co-op tänään",
+    "noneInFive": "Co-op: yksikään kavereistasi ei ole illan viisikossa. Jos heidän pelaajansa ovat mukana, he pelaavat botteina.",
+    "startSub_one": "{{count}} kaveri on tänään viisikossa. Aloita valmiustarkistus: hänen sovelluksensa ilmoittaa hänelle.",
+    "startSub_other": "{{count}} kaveria on tänään viisikossa. Aloita valmiustarkistus: heidän sovelluksensa ilmoittavat heille.",
+    "startReady": "Aloita valmiustarkistus",
+    "host": "sinä, isäntä",
+    "ready": "Valmis",
+    "cant": "En pääse tänään",
+    "noAnswer": "Ei vielä vastausta",
+    "offline": "sovellus poissa linjoilta: {{when}}",
+    "missing_one": "{{name}} ei ole paikalla. Vaihdetaanko joku tilalle?",
+    "missing_other": "{{name}} ja muita puuttuu. Vaihdetaanko joku tilalle?",
+    "missingSub": "Avaa Joukkue-sivun tavallisen vaihdon. Tai odota heitä.",
+    "swap": "Vaihda…",
+    "wait": "Odota vielä 5 minuuttia",
+    "cancel": "Peru ilta",
+    "start": "Aloita co-op-ilta ({{ready}}/{{count}} valmiina)",
+    "starting": "Käynnistetään iltapalvelinta…",
+    "startNote": "Ilta pyörii piilopalvelimella; pelisi liittyy siihen, ja niin liittyvät myös kaverisi, jotka vastasivat Valmis. Ne, jotka eivät ole valmiina, pelaavat botteina.",
+    "running": "Co-op-ilta on käynnissä. Pelisi liittyy iltapalvelimelle; kaverit liittyvät sovelluksistaan.",
+    "rejoin": "Liity iltaan",
+    "rejoinNote": "Pelisi kaatui tai ei liittynyt? Liity iltaan uudelleen. Botti pelaa paikallasi, kunnes palaat.",
+    "said": "{{name}} sanoi: {{answer}}"
+  },
+  "you": "Sinä",
+  "pos": {
+    "entry": "Entry",
+    "awp": "Awppari",
+    "support": "Support",
+    "lurk": "Lurkkaaja",
+    "anchor": "Ankkuri"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Klaanit, joissa pelaat",
+    "none": "Ei vielä yhtään. Kun kaveri lähettää sinulle co-op-kutsun, liitä se alle.",
+    "hosted": "Isännän {{host}} Career-peli",
+    "next": "seuraavaksi: vs. {{vs}}",
+    "open": "Avaa"
+  },
+  "join": {
+    "paste": "Liity kaverin klaaniin: liitä hänen kutsunsa",
+    "peek": "{{clan}}, isännän {{host}} Career-peli ({{game}}).",
+    "name": "Nimesi hänen klaanissaan",
+    "nameHint": "Steam-nimestäsi",
+    "btn": "Liity klaaniin",
+    "joining": "Liitytään…",
+    "done": "Olet nyt klaanissa {{clan}}. Luo seuraavaksi pelaajasi.",
+    "note": "Nimesi ja SteamID:si menevät kaverisi sovellukseen (jotta hänen iltapalvelimensa tunnistaa sinut), ei mitään muuta."
+  },
+  "back": "‹ Career-pelit",
+  "head": {
+    "when": "Isännän {{host}} Career-peli · {{season}} {{year}}, viikko {{week}}",
+    "hosted": "Isännän {{host}} Career-peli",
+    "connected": "Yhteys isännän {{host}} sovellukseen",
+    "offline": "Isäntä poissa linjoilta"
+  },
+  "offline": {
+    "title": "Isäntä poissa linjoilta: isännän {{host}} Loner-Strike ei ole tavoitettavissa",
+    "refused": "Isännän sovellus kieltäytyi",
+    "asOf": "Viimeksi tavoitettu: {{when}}. Mikään ei toimi ilman isäntää; sillä välin täällä säilytetään seuraavan illan aika (muistutuksia varten) ja oma korttisi.",
+    "next": "Seuraavaksi: vs. {{vs}}, kartta {{map}}"
+  },
+  "tabs": {
+    "team": "Joukkue",
+    "league": "Liiga",
+    "locker": "Pukukoppi",
+    "me": "Pelaajani",
+    "scrapbook": "Tulostaulut"
+  },
+  "person": "Ihminen",
+  "bot": "Botti",
+  "captain": "Kapteeni",
+  "coachHost": "Valmentaja, seuraa sivusta",
+  "thatsYou": "Se olet sinä",
+  "benchTitle": "Vaihtopenkki",
+  "teamNote": "Näet joukkueen, liigan ja pukukopin. Viisikko, tryoutit, rahat ja asetukset kuuluvat isännälle {{host}}.",
+  "league": {
+    "clan": "Klaani",
+    "played": "O",
+    "won": "V",
+    "lost": "H",
+    "diff": "+/-",
+    "none": "Ei vielä liigakautta.",
+    "next": "Seuraavaksi: vs. {{vs}}, kartta {{map}}",
+    "results": "Viime illat",
+    "result": "vs. {{vs}}, kartta {{map}}: {{us}}-{{them}}",
+    "mine": "sinä {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Sano jotain kanavalla {{chan}}…",
+    "send": "Lähetä",
+    "makeFirst": "Luo ensin pelaajasi, niin voit puhua kanavalla #clan.",
+    "note": "Klaanin valinnat tekee yhä kapteeni {{host}}."
+  },
+  "me": {
+    "kicker": "Pelaajani",
+    "nights_one": "{{count}} ilta pelattu ihmisenä: tapot {{k}}, kuolemat {{d}}.",
+    "nights_other": "{{count}} iltaa pelattu ihmisenä: tapot {{k}}, kuolemat {{d}}.",
+    "whenBots": "Kun botit pelaavat illan ilman sinua",
+    "drift": "Luvut tulevat luontibudjetista ja liikkuvat hieman kohti sitä, mitä oikeasti teet illoissa (▲ pelisi nosti lukua). Illoissa, joissa pelaat itse, lukusi tulevat siitä, mitä teet."
+  },
+  "make": {
+    "kicker": "Pelaajasi",
+    "title": "Luo pelaajasi",
+    "editKicker": "Pelaajasi ulkonäkö",
+    "editTitle": "Nimi, pelipaikka ja ulkonäkö",
+    "name": "Nimi",
+    "country": "Maa",
+    "age": "Ikä",
+    "pos": "Pelipaikka",
+    "gun": "Ase",
+    "bio": "Esittely",
+    "points": "Pisteitä jäljellä: {{left}} (yläraja {{cap}})",
+    "note": "Nämä pisteet ovat käytössä vain, kun botit pelaavat illan ilman sinua. Illoissa, joissa pelaat itse, lukusi ovat omiasi.",
+    "btn": "Luo pelaajani",
+    "save": "Tallenna",
+    "full": "Klaanin kokoonpano on täynnä. Pyydä isäntää tekemään tilaa."
+  },
+  "ready": {
+    "title": "Valmiustarkistus: vs. {{vs}}, kartta {{map}}",
+    "inFive": "Pelipaikkasi: {{pos}}",
+    "bench": "Olet tänään vaihtopenkillä",
+    "count": "{{ready}}/{{count}} ilmoitti olevansa valmis",
+    "ready": "Valmis",
+    "cant": "En pääse tänään",
+    "serverUp": "Ilta on käynnissä: vs. {{vs}}. Liity nyt.",
+    "join": "Liity iltaan"
+  },
+  "avail": {
+    "ask": "vs. {{vs}}, {{when}}: pääsetkö?",
+    "yes": "Kyllä",
+    "maybe": "Ehkä",
+    "no": "Ei"
+  },
+  "steam": {
+    "note": "Isännän sovellus ei tiedä SteamID:täsi, joten pelaajasi on co-op-illoissa botti. Lähetä se tämän tietokoneen Steamista (Steamin täytyy olla käynnissä). Se pätee seuraavasta illasta alkaen.",
+    "send": "Lähetä SteamID:ni",
+    "sent": "Lähetetty. Pelaajasi on sinun seuraavasta illasta alkaen."
+  },
+  "play": {
+    "joining": "Käynnistetään peliä ja liitytään…",
+    "restartAsk": "Pelisi on auki, eikä sitä voi käskeä liittymään tälle palvelimelle. Suljetaanko se ja liitytään?",
+    "restart": "Sulje ja liity"
+  },
+  "leave": {
+    "btn": "Lähde klaanista…",
+    "ask": "Lähdetkö klaanista {{clan}}? Pelaajasi jää heille bottina; sinulle jää kopio pelaajastasi ja Kunniagallerian merkintä.",
+    "done": "Lähdit klaanista."
+  },
+  "s2f": {
+    "kicker": "Äänestykset, ehdotukset, harjoitusillat",
+    "binding": "sitova",
+    "suggest": "Ehdota jotain kapteenille",
+    "suggestHint": "esim. värvää se awppari kanavalta #pickup",
+    "send": "Lähetä",
+    "waiting": "odottaa vastausta",
+    "offnight": "Harjoitusilta (jäljellä tällä viikolla: {{left}})",
+    "aim": "Aim-harjoittelu",
+    "pickup": "Pickup-peli",
+    "minutes": "Minuutit",
+    "hits": "Osumat %",
+    "kills": "Tapot",
+    "deaths": "Kuolemat",
+    "sendOff": "Lähetä"
+  },
+  "hall": {
+    "title": "Kunniagalleria: co-op-klaanit",
+    "people_one": "{{count}} ihminen",
+    "people_other": "{{count}} ihmistä",
+    "record": "{{w}}-{{l}} liigaotteluissa",
+    "playedIn": "pelasi (isännän {{host}} Career-peli)"
+  },
+  "ov": {
+    "vs": "vs. {{vs}}",
+    "score": "Kierros {{round}}/{{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Ei vielä co-op-iltoja, joista olisi tulostaulukortti.",
+    "alt": "Lopullinen tulostaulu: vs. {{vs}}, kartta {{map}}",
+    "mine": "sinä {{k}}-{{d}}, {{adr}} vahinkoa kierrosta kohden, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Päällä: botit näkyvät BOT-merkinnällä. Pois (suositus): boteilla on uskottavat pingit kuin oikeassa tulostaulussa.",
+    "balance": "Suositus. Kun viisikossa on enemmän ihmisiä, klaani on vahvempi, joten liigan uudet klaanit tulevat hieman vahvempina. Muuttuu vain kausien välillä.",
+    "binding": "Pois (suositus): kuvioäänestykset ovat neuvoja, ja sinä valitset. Päällä: äänestys päättää. Ei koskaan rahoista, kokoonpanosta tai potkuista.",
+    "spectators": "Antaa niiden, jotka eivät pelaa, katsoa co-op-iltaa sen palvelimella."
+  },
+  "joinLink": "Liity kaverin klaaniin ›",
+  "talked": {
+    "kicker": "Mitä botit muistavat sanomisistasi",
+    "text": "Lupaukset, kuviot, pyynnöt ja riidat kanavalta #clan. Botit ottavat ne puheeksi otteluissa. Ne ovat vain sinun ja pysyvät isännän tietokoneella.",
+    "forgetOne": "Unohda",
+    "forgetAll": "Unohda kaikki",
+    "forgetting": "Unohdetaan…"
+  }
+}

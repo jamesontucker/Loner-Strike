@@ -33,15 +33,47 @@
     "autoNote": "Se kysyy ennen kuin asentaa mitään.",
     "autoLabel": "Tarkista päivitykset, kun Loner-Strike käynnistyy"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike pelisi päällä: Career, botit, käskyt ja kartat poistumatta pelistä.",
+    "onComputer": "Overlayn asetukset ovat tietokoneella, jossa Loner-Strike on käynnissä.",
+    "phoneNote": "Avaa overlay puhelimellasi: kytke puhelinkäyttö päälle kohdassa ”Puhelimella” ja skannaa sen QR-koodi. Puhelinkäyttö: {{state}}.",
+    "on": "päällä",
+    "off": "pois",
+    "phoneLink": "Puhelimella →",
+    "looks": "Miltä se näyttää",
+    "looksNote": "Esikatselu overlaysta pelissä ja mikä toimii missäkin (Windows, Mac, Linux).",
+    "looksLink": "Miltä se näyttää →",
+    "moved": "”Miltä se näyttää” näyttää nämä pelikuvan päällä; Career-tilan Otteluilta-sivulla on sama esikatselu.",
+    "key": "Overlay-näppäin",
+    "keyPick": "Overlay-näppäin",
+    "keyNote": "Paina näppäintä {{key}} pelissä, jonka käynnistit tai johon liityit Loner-Strikesta: overlay aukeaa ja hiiri vapautuu. Paina sitä uudelleen, Esc tai ”Takaisin peliin” tai napsauta peliä, niin pelaat taas. Loner-Strike bindaa näppäimen puolestasi pelin userconfig.cfg-tiedostoon; muut bindisi pysyvät ennallaan.",
+    "keyOff": "Pois: overlaylle ei ole bindattu näppäintä. Sano pelissä /overlay tai bindaa itse näppäin komentoon ls_overlay.",
+    "keyMenu": "Pelinsisäinen valikko on päällä, joten tämä näppäin avaa valikon.",
+    "keyTaken": "Näppäin {{key}} on pelissäsi jo bindattu komentoon ”{{cmd}}”, joten sitä ei käytetä overlaylle. Valitse toinen näppäin."
+  },
+  "jump": {
+    "label": "Asetusten osiot",
+    "new": "uusi",
+    "withNew": "{{part}} (uusi)",
+    "updateWaiting": "Päivitys odottaa",
+    "groups": {
+      "general": "Yleiset",
+      "game": "Peli",
+      "online": "Verkko",
+      "data": "Tiedot ja ohjeet"
+    }
+  },
   "phone": {
     "title": "Puhelimella",
     "note": "Ohjaa peliä puhelimellasi samassa Wi-Fi-verkossa.",
     "access": "Puhelinkäyttö",
     "accessNote": "Vain koodin skannanneet puhelimet voivat yhdistää. Kytke pois, kun et tarvitse sitä.",
+    "ownNetwork": "Vain omaan verkkoosi, kuten kodin Wi-Fiin. Puhelinyhteyttä ei salata, joten älä kytke tätä päälle LAN-bileissä, kahvilassa, koulussa tai muussa jaetussa Wi-Fissä: joku muu siellä voisi napata puhelimen kirjautumiskoodin.",
     "qrAlt": "QR-koodi, jolla Loner-Strike avautuu puhelimessasi",
     "scan": "Skannaa puhelimen kameralla.",
     "orOpen": "Tai avaa tämä osoite puhelimellasi ja lisää se aloitusnäytölle:",
-    "firstVisit": "Ensimmäinen käynti vaatii koodin (se on QR-koodissa). Sen jälkeen puhelin pysyy kirjautuneena.",
+    "firstVisit": "Ensimmäinen käynti vaatii koodin (se on QR-koodissa). Sen jälkeen puhelin pysyy kirjautuneena niin kauan kuin käytät sitä, ja se kirjataan ulos 30 käyttämättömän päivän jälkeen.",
     "windowsPrivate": "Jos puhelin ei saa sitä auki, Windows saattaa pitää tätä Wi-Fi-verkkoa julkisena: avaa ”Asetukset > Verkko ja Internet”, avaa Wi-Fi-verkkosi ja valitse ”Yksityinen verkko”.",
     "macFirewall": "Jos Mac kysyi, saako Loner-Strike vastaanottaa saapuvia yhteyksiä, valitse ”Salli”. Myöhemmin voit muuttaa sitä kohdassa ”Järjestelmäasetukset > Verkko > Palomuuri”.",
     "loadFailed": "Puhelinkäytön lataus epäonnistui.",
@@ -57,6 +89,28 @@
     "changeFailed": "Puhelinkäytön muuttaminen epäonnistui.",
     "turningOn": "Otetaan puhelinkäyttö käyttöön…",
     "turningOff": "Poistetaan puhelinkäyttö käytöstä…"
+  },
+  "access": {
+    "title": "Saavutettavuus",
+    "colorVision": "Värinäkö",
+    "colorVisionNote": "Värit, jotka erottuvat silmillesi, sekä muodot ja sanat kaikkialla, missä pelkkä väri kertoi jotain: voitetut ja hävityt kierrokset, hyvä ja huono, tilapallot, joukkueiden värit ja kaaviot. Tällä tietokoneella ja puhelimessasi.",
+    "cvOff": "Tavalliset värit",
+    "cvOffNote": "Loner-Striken omat oliivin- ja kullanväriset sävyt.",
+    "cvDeut": "Puna-vihreä (deuteranopia)",
+    "cvDeutNote": "Vihreä ja punainen näyttävät samalta. Yleisin tyyppi. Sininen tarkoittaa hyvää, oranssi huonoa.",
+    "cvProt": "Puna-vihreä (protanopia)",
+    "cvProtNote": "Punainen näyttää tummalta ja lähes vihreältä. Sininen tarkoittaa hyvää, oranssi huonoa.",
+    "cvTrit": "Sini-keltainen (tritanopia)",
+    "cvTritNote": "Sininen ja vihreä näyttävät samalta, samoin keltainen ja vaaleanpunainen. Turkoosi tarkoittaa hyvää, punainen huonoa.",
+    "preview": "Miltä se näyttää:",
+    "wonLost": "voitettu, hävitty",
+    "running": "käynnissä",
+    "trouble": "vaatii huomiota",
+    "good": "hyvä",
+    "bad": "huono",
+    "terrorists": "Terroristit",
+    "cts": "Vastaterroristit",
+    "saving": "Tallennetaan värinäköä…"
   },
   "app": {
     "title": "Sovellus",
@@ -92,7 +146,19 @@
     "choosing": "Valitaan…",
     "choosingFolder": "Valitaan kansiota…",
     "pickInfo": "Pelille, jota Loner-Strike ei löytänyt itse, esimerkiksi toisella asemalla olevalle. Lisäämäsi kansiot näkyvät yllä; ”Unohda” vain poistaa kansion listalta eikä poista mitään.",
-    "added": "Lisätty. Ota siinä oleva peli käyttöön valitsemalla ”Täysi käyttöönotto”."
+    "added": "Lisätty. Ota siinä oleva peli käyttöön valitsemalla ”Täysi käyttöönotto”.",
+    "folders": "Half-Life-kansiot, joista Loner-Strike etsii:",
+    "mapsTitle": "Kartat",
+    "autoRadar": "Tee tutkakuva kartoille, joilla sitä ei ole",
+    "autoRadarNote": "Kartalle, jolla ei ole overview-kuvaa (ylhäältä päin nähty kartta, jonka katsojat näkevät), piirretään sellainen taustalla, ja palvelimillesi liittyvät pelaajat lataavat sen kartan mukana. Jo olemassa olevaa ei koskaan korvata.",
+    "autoRadarMaking": "Tehdään tutkakuvaa: {{map}}…",
+    "elsewhere": {
+      "title": "Etsitkö peliasetusta?",
+      "playercfg": "Tähtäin, hiiri, näppäimet, ääni ja kuva: <link>Tähtäin ja konffi</link> kohdassa Kirjasto.",
+      "play": "Botit, kierrossäännöt ja efektit aloittamiisi peleihin: <bots>Botit</bots>, <rules>Säännöt</rules> ja <fun>Efektit</fun> kohdassa Pelaa.",
+      "server": "Dedikoidun palvelimen asetukset: sen oma sivu kohdassa Isännöi.",
+      "jump": "Tai kirjoita asetuksen nimi Siirry-hakuun ({{key}}): se löytää myös yksittäiset asetukset."
+    }
   },
   "serversDir": {
     "title": "Palvelinkansio",
@@ -194,6 +260,7 @@
     "removeFailed": "Loner-Strikea ei voitu poistaa pelistä {{game}}. Mitään muuta ei poistettu.",
     "deleting": "Poistetaan palvelimet ja sovelluksen tiedot…",
     "done": "Kaikki on poistettu. Loner-Strike sulkeutuu.",
+    "doneKept": "Kaikki Loner-Striken osat on poistettu.",
     "removing": "Poistetaan kaikki…",
     "quitting": "Suljetaan…",
     "left": "Kaikki muu on poistettu, mutta näitä ei voitu poistaa. Poista ne käsin:",
@@ -210,5 +277,122 @@
     "away": "Muiden koneiden palvelimiin ei kosketa, ja ne jatkavat toimintaansa: {{servers}}. Jos haluat sammuttaa myös jonkin niistä, poista se ensin Palvelimet-sivulla.",
     "sure": "Ymmärrän, ettei tätä voi perua",
     "cancel": "Peruuta"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career-hetket tämän tietokoneen työpöydällä: otteluillat, viestit, tarjoukset. Napsauta ilmoitusta, niin sen sivu aukeaa.",
+    "saving": "Tallennetaan…",
+    "loading": "Ladataan ilmoituksia…",
+    "master": "Career-ilmoitukset",
+    "masterNote": "Kytkin kaikille. Kun se on pois päältä, Career ei koskaan ponnahda esiin.",
+    "what": "Mistä ilmoitetaan",
+    "whatNote": "Oletukset seuraavat Career-pelisi Elävä maailma -asetusta ({{preset}}). Voit kytkeä minkä tahansa niistä itse.",
+    "presets": {
+      "focused": "Tiivis",
+      "standard": "Vilkas",
+      "full": "Täysi"
+    },
+    "reset": "Takaisin oletuksiin",
+    "changed": "muutettu",
+    "kinds": {
+      "night": {
+        "name": "Otteluillat",
+        "note": "Reaaliaika: 30 minuuttia ennen otteluiltaa ja kun se alkaa."
+      },
+      "sim": {
+        "name": "Simuloidut illat valmiina",
+        "note": "Kun bottisi ovat pelanneet ohittamasi illan loppuun, tuloksen kera."
+      },
+      "message": {
+        "name": "Pukukopin viestit",
+        "note": "Joukkuetoveri tai klaanin kanava haluaa vastauksen."
+      },
+      "scrim": {
+        "name": "Scrimipyynnöt",
+        "note": "Klaani pyytää tämän viikon scrimiä."
+      },
+      "transfer": {
+        "name": "Kalastelu ja siirtotarjoukset",
+        "note": "Toinen klaani haluaa jonkun pelaajistasi."
+      },
+      "results": {
+        "name": "Liigan tulokset",
+        "note": "Liigan muut ottelut, jotka pelattiin poissa ollessasi."
+      },
+      "taunt": {
+        "name": "Rivaalien herjat",
+        "note": "Rivaali heittää herjaa kanavalla #find-a-scrim."
+      },
+      "cup": {
+        "name": "Cup-kutsut",
+        "note": "Viikonloppucup, johon voit lähteä tai jonka voit jättää väliin."
+      },
+      "worlds": {
+        "name": "Karsinta: {{worldLan}}",
+        "note": "Klaanisi selvisi LAN-turnaukseen {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Pokaalit ja palkinnot",
+        "note": "Pokaali, titteli, kaiverrettu ase tai clutch-tarra."
+      }
+    },
+    "idle": "Oma tahti: muistutus, kun seuraava iltasi odottaa",
+    "idleNote": "Yksi lempeä ”seuraava iltasi on valmis” kolmen pelaamattoman päivän jälkeen. Ei koskaan useammin kuin kerran iltaa kohden.",
+    "how": "Miten ne saapuvat",
+    "background": "Vain kun Loner-Strike on taustalla",
+    "backgroundNote": "Se, mitä katsot jo sovelluksessa, ei koskaan ponnahda esiin.",
+    "batch": "Ryhmittele",
+    "batchNote": "Monta kerralla saapuu yhtenä: ”3 uutta viestiä kanavalla #ascension”.",
+    "quiet": "Hiljaiset tunnit",
+    "quietNote": "Näinä tunteina mitään ei ponnahda esiin. Sillä välin tulleet saapuvat yhdessä jälkeenpäin.",
+    "from": "Alkaa",
+    "to": "Päättyy",
+    "inGame": "Ei koskaan, kun olet pelissä: ne odottavat, kunnes poistut pelistä.",
+    "keep": {
+      "tray": {
+        "title": "Pidä Loner-Strike käynnissä ilmaisinalueella, kun reaaliaikainen Career-peli on käynnissä",
+        "note": "Pois, ellet kytke sitä päälle. Ikkunan sulkeminen piilottaa silloin sovelluksen lopettamisen sijaan, joten reaaliaikaiset muistutukset tulevat silti. Se ei koskaan käynnisty tietokoneen mukana eikä pyöri sen jälkeen, kun lopetat: ilmaisinalueen kuvake näyttää seuraavan iltasi, ja siinä on Lopeta."
+      },
+      "menuBar": {
+        "title": "Pidä Loner-Strike käynnissä valikkorivillä, kun reaaliaikainen Career-peli on käynnissä",
+        "note": "Pois, ellet kytke sitä päälle. Ikkunan sulkeminen piilottaa silloin sovelluksen lopettamisen sijaan, joten reaaliaikaiset muistutukset tulevat silti. Se ei koskaan käynnisty Macin mukana eikä pyöri sen jälkeen, kun lopetat: valikkorivin kuvake näyttää seuraavan iltasi, ja siinä on Lopeta."
+      },
+      "unavailable": "Tämä tietokone ei pysty näyttämään ilmaisinalueen kuvaketta (se tarvitsee AppIndicator-kirjaston, libayatana-appindicator3), joten ikkunan sulkeminen lopettaa sovelluksen edelleen."
+    },
+    "permission": {
+      "askTitle": "macOS kysyy ensin",
+      "ask": "macOS kysyy kerran, saako Loner-Strike näyttää ilmoituksia.",
+      "allow": "Salli ilmoitukset",
+      "asking": "Kysytään macOS:ltä…",
+      "deniedTitle": "macOS estää Loner-Striken ilmoitukset",
+      "denied": "Kytke ne päälle kohdassa ”Järjestelmäasetukset › Ilmoitukset › Loner-Strike”.",
+      "openSettings": "Avaa Järjestelmäasetukset",
+      "opening": "Avataan…"
+    },
+    "test": {
+      "title": "Kokeile",
+      "send": "Lähetä testi-ilmoitus",
+      "sending": "Lähetetään…",
+      "sent": "Lähetetty. Katso näytön kulmaa."
+    },
+    "click": {
+      "windows": "Napsauta ilmoitusta, niin sen sivu aukeaa, näytöllä tai myöhemmin ilmoituskeskuksessa.",
+      "mac": "Napsauta ilmoitusta bannerissa tai Ilmoituskeskuksessa, niin sen sivu aukeaa.",
+      "linux": "Napsauta ilmoitusta, niin sen sivu aukeaa, myös ilmoituslistasta Loner-Striken ollessa käynnissä (työpöydillä, joiden ilmoituksia voi napsauttaa: GNOME, KDE ja useimmat muut)."
+    },
+    "summary": "Ilmoitukset: {{on}}/{{all}} tyyppiä päällä.",
+    "summaryOff": "Ilmoitukset ovat pois päältä.",
+    "open": "Ilmoitusasetukset"
+  },
+  "reminders": {
+    "title": "Muistutukset",
+    "upNext": "Seuraavaksi",
+    "next": "{{kind}} vs {{vs}} · kartta {{map}}",
+    "nextAt": "{{when}}: {{kind}} vs {{vs}} · kartta {{map}}",
+    "kinds": {
+      "match": "Otteluilta",
+      "scrim": "Scrimi",
+      "cup": "Cup-kierros"
+    }
   }
 }

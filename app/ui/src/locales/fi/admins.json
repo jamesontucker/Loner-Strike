@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Bännejä ei voitu ladata."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Määräaikainen bänni päättyy myös, jos palvelin käynnistyy uudelleen.",
+    "timedBanKept": " Se säilyy uudelleenkäynnistysten ja päivitysten yli: Loner-Strike palauttaa sen, kun sovellus on auki.",
     "ban": "Bännää",
     "banned": "Bännätty",
     "banForMinutes_one": "Bännätäänkö {{player}} {{count}} minuutiksi? Hänet potkaistaan, jos hän pelaa.",
@@ -124,13 +124,22 @@
     "unban": "Poista bänni",
     "unbanning": "Poistetaan bänniä…",
     "unban2": "Poistetaanko bänni: {{player}}?",
-    "nobodyIsBannedForGood": "Ketään ei ole bännätty pysyvästi.",
-    "bansForASetTime": "Määräaikaiset bännit kestävät, kunnes ne vanhenevat tai palvelin käynnistyy uudelleen, joten niitä ei listata tässä. Jos haluat poistaa sellaisen aiemmin, käynnistä peli tai palvelin uudelleen.",
+    "nobodyIsBanned": "Ketään ei ole bännätty.",
+    "timedBansListed": "Määräaikaisista bänneistä näkyy jäljellä oleva aika. Uudelleenkäynnistys, päivitys tai kaatuminen ei lopeta niitä: Loner-Strike palauttaa ne, kun sovellus on auki.",
+    "leftMinutes_one": "{{count}} min jäljellä",
+    "leftMinutes_other": "{{count}} min jäljellä",
+    "leftHours_one": "{{count}} h jäljellä",
+    "leftHours_other": "{{count}} h jäljellä",
+    "leftDays_one": "{{count}} päivä jäljellä",
+    "leftDays_other": "{{count}} päivää jäljellä",
+    "byName": " · bännääjä: {{name}}",
     "moderatorsBanForUpTo": " Moderaattorit bännäävät enintään viikoksi; admin tai omistaja poistaa bännit pysyvästi.",
     "unbanned": "Bänni poistettu"
   },
   "playerHistory": {
     "playerHistory": "Pelaajahistoria",
+    "bannedLeft": "Bännätty · {{left}}",
+    "unbanFirst": "Poista ensin bänni, niin voit antaa roolin.",
     "everyoneWhosJoinedNewestFirst": "Kaikki liittyneet, uusimmat ensin.",
     "everyoneWhosJoinedNewestFirst2": "Kaikki liittyneet, uusimmat ensin. Anna jollekulle rooli tai bännää hänet yhdellä klikkauksella.",
     "makeAnOwnerOwnersCan": "Tehdäänkö käyttäjästä {{name}} omistaja? Omistajat voivat muuttaa palvelimen asetuksia ja ajaa konsolikomentoja.",

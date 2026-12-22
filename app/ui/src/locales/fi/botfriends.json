@@ -1,0 +1,143 @@
+{
+  "title": "Bottikaverit",
+  "row": {
+    "label": "Bottikaverit",
+    "change": "Muuta",
+    "hide": "Piilota",
+    "info": "Botit, joista pidät tai jotka teit itse (oikeat ihmiset löytyvät kohdasta ”Pelaa kavereiden kanssa”). Rastita, ketkä tulevat tähän peliin.",
+    "none": "Ei vielä bottikavereita. Lisää kaveri pelin jälkeen tai tee sellainen ”Ihmiset”-sivulla.",
+    "count": "Tulossa: {{count}} (enintään {{max}})",
+    "countNote": "Bottikaverit lasketaan mukaan bottien määrään: botteja {{bots}} = kavereita {{friends}} + muita {{rest}}.",
+    "countOver": "Tässä pelissä botteja on vain {{bots}}, joten kavereista pääsee mukaan vain ensimmäiset {{bots}} (”Tuo aina” -kaverit ensin).",
+    "max": "Mukaan mahtuu kerralla 8 kaveria. Poista rasti yhdeltä, niin voit tuoda toisen.",
+    "invite": "Tuo mukaan: {{name}}",
+    "always": "Tuo aina",
+    "alwaysInfo": "Pääsee mukaan ensimmäisenä, kun bottipaikkoja ei riitä kaikille.",
+    "team": "Botin {{name}} joukkue",
+    "teams": {
+      "with": "Kanssasi",
+      "against": "Sinua vastaan",
+      "random": "Satunnainen"
+    },
+    "manage": "Hallitse kavereita",
+    "saving": "Tallennetaan…"
+  },
+  "kinds": {
+    "bot": "Tavattu pelissä",
+    "made": "Tehty itse",
+    "real": "Oikean pelaajan mukaan"
+  },
+  "last": {
+    "title": "Ketkä olivat viime pelissäsi",
+    "note": "{{map}}, {{when}}. Lisää botti, niin se jää kaveriksesi.",
+    "kd": "tapot {{kills}}, kuolemat {{deaths}}",
+    "add": "Lisää kaveri",
+    "adding": "Lisätään…",
+    "isFriend": "Kaveri",
+    "full": "Listasi on täynnä (32). Poista joku kaveri, niin voit lisätä toisen.",
+    "added": "{{name}} on nyt kaverisi.",
+    "likes": {
+      "high": "Tykkää sinusta",
+      "mid": "Neutraali",
+      "low": "Ei mikään fani"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} poisti sinut kavereistaan liian monen teamkillin jälkeen.",
+    "insult": "{{name}} poisti sinut kavereistaan liian monen solvauksen jälkeen.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bottikaverit",
+    "loading": "Luetaan bottikavereitasi…",
+    "title": "Bottikaverisi",
+    "note": "Kavereita {{count}}/{{max}}. Kaverit pelaavat omalla tasollaan: eivät yhtään paremmin kuin kukaan muu samoilla numeroilla.",
+    "empty": "Ei vielä bottikavereita. Lisää botteja pelin jälkeen Pelaa-sivulla, kirjoita pelissä /friend <nimi> tai tee kaveri täällä.",
+    "remove": "Poista",
+    "removing": "Poistetaan…",
+    "removeAsk": "Poistetaanko {{name}} bottikavereistasi? Yhteinen historianne lähtee samalla. Botti voi silti tulla vastaan vakiopelaajana.",
+    "removed": "{{name}} ei ole enää kaverisi.",
+    "export": "Vie",
+    "import": "Tuo kaveri",
+    "importing": "Tuodaan…",
+    "imported": "{{name}} on nyt kaverisi.",
+    "history": "Yhteisiä pelejä: {{games}}, viimeksi {{when}}",
+    "historyNone": "Ei vielä yhteisiä pelejä",
+    "make": "Tee kaveri",
+    "full": "Listasi on täynnä (32 kaveria).",
+    "mic": "Mikki:",
+    "mics": {
+      "loves": "puhuu mielellään",
+      "sometimes": "joskus",
+      "rarely": "harvoin",
+      "never": "ei koskaan (kirjoittaa)"
+    },
+    "micAuto": "Automaattinen ({{habit}})",
+    "micAutoPlain": "Automaattinen",
+    "micInfo": "Kuinka paljon tämä kaveri puhuu peleissäsi äänichatissa kirjoittamisen sijaan. Botit-sivun ”Puhe vai kirjoitus” asettaa yleistason; mikkiä rakastava kaveri puhuu selvästi sitä enemmän, ujo lähinnä kirjoittaa. Automaattinen menee luonteen mukaan: kuinka puhelias, kuinka vanha ja kuinka kova leveilemään."
+  },
+  "make": {
+    "title": "Tee kaveri",
+    "note": "Pelaajakortti kuten Career-tilassa: {{budget}} pistettä jaettavaksi tähtäykseen, reflekseihin, hermoihin, tiimipeliin ja utilityyn. Aggressiivisuus on ilmaista.",
+    "name": "Nimi",
+    "kind": "Tyyppi",
+    "kindMade": "Keksitty",
+    "kindReal": "Oikean pelaajan mukaan",
+    "realRule": "Perustuu oikeaan pelaajaan: chat nojaa pelkkään luonteeseen eikä koskaan väitä mitään oikeasta ihmisestä. Vastaat siitä itse, kun jaat sen.",
+    "arch": "Ihmistyyppi",
+    "archNone": "Arvottu nimen perusteella",
+    "traits": "Ominaisuudet",
+    "traitAny": "Mikä tahansa",
+    "pos": "Pelipaikka",
+    "gun": "Ase",
+    "left": "Pisteitä jäljellä: {{count}}",
+    "over": "Pisteitä yli budjetin: {{count}}",
+    "add": "Lisää kaveri",
+    "adding": "Tallennetaan…",
+    "cancel": "Peruuta",
+    "added": "{{name}} on nyt kaverisi."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "Awppari",
+    "support": "Support",
+    "lurk": "Lurkkaaja",
+    "anchor": "Ankkuri"
+  },
+  "stats": {
+    "aim": "Tähtäys",
+    "reflexes": "Refleksit",
+    "nerve": "Hermot",
+    "teamwork": "Tiimipeli",
+    "utility": "Utility",
+    "aggression": "Aggressiivisuus"
+  },
+  "career": {
+    "recruitTitle": "Bottikaverit tryouteissa",
+    "recruitNote": "Kaverisikin voivat tulla tryouteihin. Tunnet heidät, joten heidän numeronsa näkyvät.",
+    "recruit": "Tuo tryouteihin",
+    "recruiting": "Tallennetaan…",
+    "recruited": "{{name}} on tryouteissa.",
+    "there": "Tässä Career-pelissä",
+    "mark": "Kaveri",
+    "none": "Ei vielä bottikavereita. Tee niitä ”Ihmiset”-sivulla.",
+    "ringerTitle": "Tuuraaja",
+    "ringerNote": "Bottikaveri tuuraa vain seuraavan illan ja lähtee sitten kotiin.",
+    "ringerShort": "Pelaajia ei riitä viisikkoon: tuuraaja paikkaa aukon.",
+    "friend": "Kaveri",
+    "sitout": "Jää sivuun",
+    "pickFriend": "Valitse kaveri",
+    "pickSitout": "Valitse, kuka jää sivuun",
+    "bring": "Tuo tuuraaja",
+    "bringing": "Tallennetaan…",
+    "brought": "{{name}} pelaa seuraavan illan tuuraajana.",
+    "playing": "{{name}} on tuuraajasi seuraavana iltana.",
+    "satOut": "{{name}} jää sivuun.",
+    "sendHome": "Lähetä kotiin",
+    "sending": "Tallennetaan…",
+    "notNow": "Tuuraajan voi ottaa seuraavaan scrimiin tai otteluun ennen sen alkua."
+  },
+  "errors": {
+    "unreachable": "Sovellukseen ei saatu yhteyttä."
+  }
+}
