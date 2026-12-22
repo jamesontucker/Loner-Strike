@@ -8,11 +8,11 @@
 <link rel="icon" href="../../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../reference/base.css?v=bb98195d">
+<link rel="stylesheet" href="../../reference/base.css?v=76c816d4">
 <link rel="stylesheet" href="../../reference/ref.css?v=0adeb583">
 <link rel="stylesheet" href="guides.css?v=9b4fdd2d">
 </head>
-<body data-root="../../" data-iv="3ac83623">
+<body data-root="../../" data-iv="ad30d4c0">
 <a class="sr-only skip" href="#content">Skip to the reference</a>
 <header class="top"><div class="wrap"><div class="brand"><a class="wordmark" href="/">Loner-Strike</a><span class="here">Reference</span></div>
 <nav aria-label="Site"><a href="/">Home</a><a href="../../docs.html#whats-new">What's new</a><a href="../../docs.html#career">Career</a><a href="../../docs.html#tools">Create</a><a href="../../docs.html#servers">Host</a><a href="../../reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
@@ -35,12 +35,15 @@
 <p>Share a mode or map from Community › Publish. The app makes the package and fills in the credits; you upload it to GameBanana yourself, and it shows up in everyone's Community tab. The app never uploads or signs in to GameBanana for you.</p>
 
 <h2 id="what-travels">What travels with a mode</h2>
-<p>Only the <b>graph</b> is shared. Each player's app builds the plugin from it on their own computer, so nothing that runs code travels. With it go:</p>
+<p>Only the <b>graph</b> is shared, never a built plugin: each player's app builds it on their own computer. With it go:</p>
 <ul>
   <li>The models, sounds and sprites it uses that aren't the game's own, wherever it names them: node settings, file variables' start values and data table cells (a custom .spr for <a class="node" data-node="fx.marker" href="../nodes/effects.html#n-fx-marker">Objective Marker</a>, a model for <a class="node" data-node="ent.spawn_prop" href="../nodes/entities.html#n-ent-spawn-prop">Spawn Prop</a>).</li>
   <li>The custom creatures it spawns with <a class="node" data-node="creature.spawn" href="../nodes/creatures.html#n-creature-spawn">Spawn Creature</a>, with their models and sounds.</li>
   <li>The models and sounds of its NPCs (<a class="node" data-node="npc.spawn" href="../nodes/npcs.html#n-npc-spawn">Spawn NPC</a>).</li>
   <li>Its data tables, map markers, Timelines, functions and macros (they're part of the graph).</li>
+  <li>Its own Weapon Studio weapons, with their logic graphs (built on the player's computer after they say yes), and its own Class Studio classes, with the weapons and creatures those name.</li>
+  <li>Its map kit, if it has one.</li>
+  <li>Shared weapons and classes it uses from Community are named, and Try it fetches them.</li>
 </ul>
 <p>Every file has to be on your computer, or linked to the GameBanana item that has it: see My mode › Details › Requirements. Starter library items you added are copied into your mode, so they travel too; your own My library items don't go to Community on their own yet.</p>
 
@@ -54,7 +57,7 @@
 <p>Never shared: the game's own files, plugins and compiled code (.amxx, .sma, .dll, .exe, scripts), settings files (.cfg, liblist.gam, plugin lists), archives inside the package, and the Metamod and dlls folders.</p>
 
 <h2 id="owner-folders">Creatures and NPC models in your own folder</h2>
-<p>Custom creatures and NPC models are carried in your own folder, named for your GameBanana account, so they never clash with anyone else's. Players see them as "crawler by you". Publish lists them ("Includes: crawler (with its model)").</p>
+<p>Custom creatures and NPC models are carried in your own folder, named for your GameBanana account, so they never clash with anyone else's. Your own weapons and classes get your account in their names the same way. Players see them as "crawler by you". Publish lists them ("Includes: crawler (with its model)").</p>
 <p>On a player's computer, shared creatures go into their own marked block in creatures.ini; their own types are never touched. Removing the mode or map removes only that block, and a type two installs share stays until both are gone.</p>
 
 <h2 id="publish">Publish it</h2>

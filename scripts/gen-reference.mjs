@@ -205,6 +205,25 @@ export function editorCommands() {
     const menu = /menu: "([A-Za-z]+)"/.exec(body)?.[1];
     if (label && menu) cmds[m[1]] = { label, menu, hidden: /hidden: true/.test(body.split("run:")[0]) };
   });
+  // 2.0's editor parity and extras commands, written out in their own files (ParityPanels.tsx's
+  // parityCommands() with T("…") = editorParity:…, extrasCommands.ts with tr("editor:extras.…"))
+  for (const [file, ns] of [["ParityPanels.tsx", "editorParity"], ["extrasCommands.ts", "editor"]]) {
+    const t = read(join(dir, file)).replace(/get (label|hint)\(\) \{[^}]*?\b(?:tr|T)\("([^"]+)"[^}]*\}/g, (all, k, key) => {
+      const e = english(key.includes(":") ? key : `${ns}:${key}`);
+      return e ? `${k}: ${JSON.stringify(e)}` : all;
+    });
+    const found = [...t.matchAll(/\bid: "([a-z]+\.[A-Za-z0-9.]+)"/g)];
+    found.forEach((m, i) => {
+      if (cmds[m[1]]) return;
+      const body = t.slice(m.index, found[i + 1]?.index ?? m.index + 600);
+      const label = /label: "([^"]+)"/.exec(body)?.[1];
+      const menu = /menu: "([A-Za-z]+)"/.exec(body)?.[1];
+      if (label && menu) cmds[m[1]] = { label, menu };
+    });
+  }
+  // (its label names the loaded file while one is; the menu's plain words otherwise)
+  if (cmds["map.clearPortals"]) cmds["map.clearPortals"].label = english("editor:extras.cmd.clearPortals") ?? cmds["map.clearPortals"].label;
+  else if (english("editor:extras.cmd.clearPortals")) cmds["map.clearPortals"] = { label: english("editor:extras.cmd.clearPortals"), menu: "Map" };
   const list = (file, name) => {
     const t = source(file);
     const block = t.slice(t.indexOf(name), t.indexOf("];", t.indexOf(name)));
