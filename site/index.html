@@ -760,16 +760,6 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
 ::-webkit-scrollbar-thumb { background: #5a6a50; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-thumb:hover { background-color: #6b7d5e; }
 ::-webkit-scrollbar-corner { background: transparent; }
-/* new in 2.0 */
-.new20 { padding: 40px 0 16px; }
-.new-grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.new-grid a { display: block; height: 100%; background: var(--panel); box-shadow: var(--raised); border-radius: 3px; border-top: 3px solid var(--signal); padding: 14px 16px; text-decoration: none; }
-.new-grid a:hover, .new-grid a:focus-visible { background: var(--panel-2); }
-.new-grid b { display: block; font: 400 21px/1.1 var(--stencil); color: var(--bone); margin-bottom: 6px; }
-.new-grid span { display: block; color: var(--dim); font-size: 16px; line-height: 1.4; }
-.new20 .more { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-@media (max-width: 860px) { .new-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .new-grid { grid-template-columns: 1fr; } }
 /* career */
 .career { padding-top: 40px; }
 .career .scene li { grid-template-columns: minmax(0, 1fr); padding: 6px 0; }
@@ -802,7 +792,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
 </head>
 <body>
 
-<div class="release-banner" id="release-banner" role="note">Loner-Strike 2.0 is out: Career, bots you can talk to, Practice and five studios, in 45 languages. <a href="#new" data-event="What's new (banner)">What's new</a> · <a href="#get" data-event="Get it (banner)">Get it</a></div>
+<div class="release-banner" id="release-banner" role="note">Loner-Strike 2.0 is out. <a href="docs#whats-new" data-event="What's new (banner)">What's new</a> · <a href="#get" data-event="Get it (banner)">Get it</a></div>
 
 <header class="top">
   <div class="wrap">
@@ -837,7 +827,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
         <img class="hero-logo" src="img/logo.svg" alt="" width="112" height="112">
         <h1>Loner-Strike</h1>
         <p class="tagline">Play <span class="nobr">Counter-Strike</span> like it's 2004,<br>alone or with the friends you don't have.</p>
-        <p class="tagline-2">Talk to bots that play like people, run a clan through the old scene, build your own maps, modes and weapons, host your own servers, and share it all.</p>
+        <p class="tagline-2">Everything for playing Counter-Strike 1.6 and Condition Zero today, in one app: bots that play like people, the classic mods, Career, your own maps and modes, and servers for you and your friends.</p>
         <p class="byline">A <a href="https://nanoshrine.com" target="_blank" rel="noopener">nanoshrine</a> side project</p>
         <div class="ctas">
           <a class="btn primary" href="#get" data-event="Get it (hero)">Get Loner-Strike</a>
@@ -913,24 +903,6 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   })();
   </script>
 
-  <section class="new20" id="new" aria-labelledby="new-title">
-    <div class="wrap">
-      <h2 id="new-title">New in 2.0</h2>
-      <p class="lead">The biggest update yet. Everything from 1.1 is still here, plus:</p>
-      <ul class="new-grid">
-        <li><a href="#career"><b>Career</b><span>Run a clan through the 2000s scene: leagues, cups, the World Cyber Gathering and a Locker room full of opinions.</span></a></li>
-        <li><a href="docs#talking-to-bots"><b>Talk to your bots</b><span>Say "rush b" on your mic. AI Conversation writes their replies, and invented voices of every age, from kids to grandpas, say them out loud.</span></a></li>
-        <li><a href="docs#how-bots-work"><b>A smarter bot brain</b><span>Snipers who wait for the shot, bots who learn where your AWP sits, and callers who read the round.</span></a></li>
-        <li><a href="docs#practice"><b>Practice</b><span>Grenade lineups, prefires, retakes, aim and executes, with bots where real teams stood, and a coach who reviews your games.</span></a></li>
-        <li><a href="docs#overlay"><b>The overlay</b><span>Press F9 in the game: modes, maps, bots and orders without leaving it.</span></a></li>
-        <li><a href="#make"><b>Five studios</b><span>Game modes, weapons, classes, creatures and skins, and a map editor with terrain and surf ramps.</span></a></li>
-        <li><a href="#modes"><b>Eight new modes</b><span>Jailbreak, Racing, Death Race, Zombie Escape, Fun, Grenade War, Gun Game (Solo) and Practice, all in tidy groups.</span></a></li>
-        <li><a href="#hosting"><b>Friends and hosting</b><span>Friends join your Career clan. Linux servers that put a failed update back.</span></a></li>
-        <li><a href="docs#language"><b>45 languages</b><span>The app and the game's menus in yours, and bots that chat in 38 of them.</span></a></li>
-      </ul>
-      <p class="more"><a class="btn" href="docs#whats-new">Everything new in 2.0</a> <a class="btn" href="docs#specs">What your computer needs</a></p>
-    </div>
-  </section>
 
   <section class="why" id="why">
     <div class="wrap">
@@ -955,15 +927,13 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     <div class="wrap">
       <div class="text">
         <h3>Bots that play like people</h3>
-        <p>The game's own bots react instantly, never miss and move as one squad. Loner-Strike rebuilds how they think, so a server full of bots feels like a server full of people.</p>
+        <p>The game's own bots react instantly, never miss and move as one squad. Ours see, think and talk like the regulars on an old community server.</p>
         <ul>
-          <li>Each bot has its own personality, skill and habits</li>
-          <li>They chat, banter and rage in 38 languages, and say it out loud in voices of their own</li>
-          <li>Talk to them on your mic or in chat: "rush b", "flash for me", "someone buy me an awp"</li>
-          <li>With AI Conversation they write their own replies, right on your computer</li>
-          <li>Ts take sites together; CTs hold them and retake</li>
-          <li>They learn the rules, whatever the mode: the classics, ours and the ones you make</li>
-          <li>Regulars with clan tags who remember you, and bot friends you bring along</li>
+          <li>Every bot has its own personality, skill and habits</li>
+          <li>They chat, banter and rage, in text and out loud</li>
+          <li>Talk to them: type or say "rush b"</li>
+          <li>They play every mode, even the ones you make</li>
+          <li>Regulars who remember you</li>
         </ul>
       </div>
       <div class="window chatty">
@@ -978,33 +948,31 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   <section class="botplay career" id="career" aria-labelledby="career-title">
     <div class="wrap">
       <h2 id="career-title">Career</h2>
-      <p class="lede">Take over a clan or build one from tryouts, then climb from the Open division to the World Cyber Gathering. Every match is a real game in your own Counter-Strike, with you playing, calling or coaching.</p>
+      <p class="lede">Run a clan through the 2000s scene, from the bottom division to the World Cyber Gathering. Every match is a real game in your own Counter-Strike.</p>
       <!-- SCREENSHOT slot: a Career picture can go here later (docs/notes/SITE-SHOTLIST.md, H2) -->
       <ul class="bot-stats" aria-label="Career in numbers">
-        <li><b>7</b>regional leagues and their cups</li>
-        <li><b>5</b>years of the scene, 2003 to 2007</li>
-        <li><b>150+</b>Locker room moments</li>
+        <li><b>7</b>regional leagues</li>
+        <li><b>5</b>years of the scene</li>
+        <li><b>3</b>ways to play a night</li>
         <li><b>4</b>friends can join your clan</li>
       </ul>
       <div class="unique">
         <h3>Three ways to play a night</h3>
         <ul class="unique-grid">
-          <li><b>Call the shots.</b> Type or say "lets do split A" and your bots run it.</li>
-          <li><b>Play under a bot caller.</b> He calls and changes plans mid-round. Suggest your own, or overrule him; he remembers.</li>
-          <li><b>Coach from the side.</b> Spectate and steer your caller from the overlay, your phone or your mic.</li>
+          <li><b>Play it.</b> You're in the server with your team.</li>
+          <li><b>Call it.</b> You make the calls, and your bots run them.</li>
+          <li><b>Coach it.</b> Watch from the side and steer your caller.</li>
         </ul>
       </div>
       <h3 class="also">Between nights</h3>
       <div class="botplay-grid">
         <div>
         <ul class="steps">
-          <li><b>The Locker room.</b> Your players' questions, promises and grudges, IRC style. Answer them, or just type to them.</li>
-          <li><b>Build the team.</b> Tryouts, transfers and players you make. Callers get sharper with every round they call, and teammates play better the longer they stay together.</li>
-          <li><b>Get ready.</b> Scout the other clan, set the lineup, practice the plan.</li>
-          <li><b>The night.</b> Play it, watch it, or let your five play it. Half-time notes from the coach, a live match page, and why you lost.</li>
-          <li><b>Your own way.</b> Seasons from 2003 to 2007, a Hall of Fame, and leagues of your own making.</li>
+          <li><b>The Locker room.</b> Your players talk to you, and remember what you say.</li>
+          <li><b>Build the team.</b> Tryouts, transfers and rivals.</li>
+          <li><b>Make history.</b> Seasons, cups and a Hall of Fame.</li>
         </ul>
-        <p class="deep">Co-op: up to four friends join your clan from their own Loner-Strike, and play your nights with you.<br><a class="btn" href="docs#career">How Career works</a></p>
+        <p class="deep">Friends can join your clan from their own Loner-Strike.<br><a class="btn" href="docs#career">How Career works</a></p>
         </div>
         <div class="ladder scene">
           <h3>The scene</h3>
@@ -1018,7 +986,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
             <li><div><b>CyberFragger League</b><span>Oceania</span></div></li>
             <li><div><b>World Cyber Gathering</b><span>The 8-clan LAN at the top of it all</span></div></li>
           </ul>
-          <p class="fine">Plus weekend cups like the Go4Frags Cup. A made-up world: the top teams are affectionate parodies of the 2000s scene, not connected to any real league, team or event.</p>
+          <p class="fine">A made-up world: the top teams are affectionate parodies of the 2000s scene, not connected to any real league, team or event.</p>
         </div>
       </div>
     </div>
@@ -1027,7 +995,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   <section class="botplay" id="bots">
     <div class="wrap">
       <h2>How the bots play</h2>
-      <p class="lede">The game's own bots run on rails. Ours have a brain built from the ground up: they study the map, see only what you could, and decide for themselves.</p>
+      <p class="lede">A bot brain of our own: bots study the map, see only what you could, and decide for themselves.</p>
       <ul class="bot-stats" aria-label="The bot brain in numbers">
         <li><b>28,000</b>sightlines worked out on de_dust2 alone</li>
         <li><b>11</b>playstyles</li>
@@ -1037,28 +1005,22 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       <div class="unique">
         <h3>What no other Counter-Strike bot does</h3>
         <ul class="unique-grid">
-          <li><b>They study every map.</b> Sightlines, cover, angles and real wallbang spots.</li>
-          <li><b>They see what you'd see.</b> No wallhacks: they spot a barrel or a foot past cover, and remember where you were.</li>
-          <li><b>They make their own calls.</b> Hold, re-peek, flank or fall back, by skill and personality.</li>
-          <li><b>They remember you.</b> Friends, rivals and grudges, kept by Steam ID across days.</li>
-          <li><b>You can talk to them.</b> Type or say "rush b" or "flash for me" and they answer, in chat or out loud.</li>
-          <li><b>They respect the AWP.</b> Snipers wait for the shot, and bots call out where your AWP sits and peek into it far less.</li>
-          <li><b>They have voices.</b> Each bot keeps a voice of its own, and talks on the mic about as much as a 1.6 pub did.</li>
-          <li><b>They run plans.</b> Callers read the round, and on 18 classic maps teams run era playbooks, or yours from Tactics.</li>
+          <li><b>They study every map.</b> Sightlines, cover and angles, worked out ahead.</li>
+          <li><b>They see what you'd see.</b> No wallhacks.</li>
+          <li><b>They make their own calls.</b> By skill and personality.</li>
+          <li><b>They play as a team.</b> Take a site, hold it, retake it.</li>
         </ul>
       </div>
       <h3 class="also">And in every fight</h3>
       <div class="botplay-grid">
         <div>
         <ul class="steps">
-          <li><b>They aim like a hand on a mouse.</b> A flick that lands a touch off, then a correction.</li>
+          <li><b>They aim like a hand on a mouse.</b></li>
           <li><b>They react like people.</b> Newbies hesitate; veterans don't.</li>
-          <li><b>They move like players.</b> Quiet near enemies, peeking corners, stopping to shoot.</li>
-          <li><b>They play as a team.</b> Ts take sites together; CTs hold and retake.</li>
-          <li><b>They have habits.</b> Spawn hops, tilt after a bad streak, the best bunnyhop.</li>
-          <li><b>They play the mode.</b> Run and gun in Deathmatch, a team in a 5v5.</li>
+          <li><b>They move like players.</b></li>
+          <li><b>They have habits.</b> Every bot its own.</li>
         </ul>
-        <p class="deep">The ideas come from games known for their AI: Killzone's precomputed cover, Quake III's map study, the human-likeness of Unreal Tournament 2004's BotPrize and F.E.A.R.'s squad chatter.<br><a class="btn" href="docs#how-bots-work">See how the bots work</a></p>
+        <p class="deep">Ideas from games known for their AI, like Killzone, Quake III, Unreal Tournament 2004 and F.E.A.R.<br><a class="btn" href="docs#how-bots-work">See how the bots work</a></p>
         </div>
         <div class="ladder">
           <h3>Pick the lobby</h3>
@@ -1083,16 +1045,14 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   <section class="modes" id="modes">
     <div class="wrap">
       <h2>Classic community modes</h2>
-      <p class="lead">The popular mods from the old community servers, installed and set up for you, and patched so bots can play them. 34 modes in tidy groups: pick one and a map, and bots fill the server.</p>
+      <p class="lead">The mods from the old community servers and our own modes, set up for you and played by bots.</p>
       <ul class="chips">
         <li><b>Zombie Plague</b></li><li><b>Warcraft 3</b></li><li><b>SuperHero</b></li><li><b>Gun Game</b></li><li><b>Deathmatch</b></li>
         <li><b>Hide and Seek</b></li><li><b>Deathrun</b></li><li><b>Surf</b></li><li><b>Kreedz</b></li><li><b>Base Builder</b></li><li><b>SoccerJam</b></li>
-        <li><b>Paintball</b></li><li><b>Knife Arena</b></li><li><b>Zombie Escape</b></li><li><b>Death Race</b></li><li><b>Fun maps</b></li><li><b>Grenade War</b></li><li>AWP, Scoutz, Deagle and pistol-only</li><li>Roll the Dice</li><li>Parachute</li><li>Round-end music</li><li>Grappling hook</li>
-        <li class="ours"><a href="docs#new-modes"><b>Jailbreak</b> <span class="tag">made here</span> The warden's orders and games, rebels and last requests, with bots in every role</a></li>
-        <li class="ours"><a href="docs#new-modes"><b>Racing</b> <span class="tag">made here</span> Karts and race maps: to the finish or laps, the order on the HUD</a></li>
-        <li class="ours"><a href="docs#last-stand"><b>Last Stand</b> <span class="tag">made here</span> Hold an outpost against waves of creatures</a></li>
-        <li class="ours"><a href="docs#battle-royale"><b>Battle Royale</b> <span class="tag">made here</span> Glide in, walk over loot, outlast the storm wall</a></li>
+        <li><b>Paintball</b></li><li><b>Knife Arena</b></li><li><b>Zombie Escape</b></li><li><b>Death Race</b></li><li><b>Jailbreak</b></li><li><b>Racing</b></li>
+        <li><b>Last Stand</b></li><li><b>Battle Royale</b></li><li><b>Fun maps</b></li><li><b>Grenade War</b></li><li>AWP, Scoutz, Deagle and pistol-only</li><li>Roll the Dice</li><li>Parachute</li><li>Grappling hook</li>
       </ul>
+      <p class="more"><a class="btn" href="docs#game-modes">All 34 modes</a></p>
     </div>
   </section>
 
@@ -1100,16 +1060,11 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     <div class="wrap">
       <div class="text">
         <h3>Make your own</h3>
-        <p>The tools we wished we had in 2004. Make a map, give it a mode, and playtest it with bots in one click.</p>
+        <p>The tools we wished we had in 2004. Build it, then play it with bots in one click.</p>
         <ul>
-          <li><b>Map editor:</b> Hammer's depth, modern editor feel, with terrain, surf ramps and run timings. Press F5 and you're playing it with bots</li>
-          <li><b>Weapon and Class Studio:</b> your own guns, gadgets, power-ups and kinds of player with abilities, and bots use them too</li>
-          <li><b>Skin Studio:</b> your own look for any weapon, player model or hands, painted in 3D</li>
-          <li><b>Creature Studio:</b> zombies and monsters that walk, fly and shoot, in waves</li>
-          <li><b>Game Mode Studio:</b> game modes from nodes and wires, debugged live in the game, with NPCs and dialog for story and RPG modes</li>
-          <li><b>Map simulator and Replay:</b> bots play a match on your map, and you watch it back in 3D or from above</li>
-          <li><b>Tactics:</b> plans for a map's bots, run when you say their name</li>
-          <li><b>Export for any server:</b> what you make runs on servers without Loner-Strike too</li>
+          <li><b>Map editor:</b> Hammer's depth, with a modern feel</li>
+          <li><b>Studios:</b> game modes, weapons, classes, creatures and skins</li>
+          <li><b>Test it with bots:</b> watch them play it, and fix where they get stuck</li>
         </ul>
         <p class="more"><a class="btn" href="docs#tools">Every tool</a></p>
       </div>
@@ -1127,13 +1082,11 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     <div class="wrap">
       <div class="text">
         <h3>Play with friends</h3>
-        <p>Set a server name and join password, then send friends an invite. There are seven ways for them to connect, from a LAN party in the same room to playit.gg, Tailscale, your router or Hamachi.</p>
+        <p>Friends join your game in a click, at a LAN party or over the internet. They only need Counter-Strike.</p>
         <ul>
-          <li>Friends join your Career clan from their own Loner-Strike</li>
-          <li>Control everything from your phone by scanning a QR code</li>
-          <li>Admins, VIPs and bans</li>
-          <li>Friends who help run it from their own Loner-Strike, as an admin or moderator</li>
-          <li>A custom welcome page for people who join</li>
+          <li>Seven ways to connect</li>
+          <li>Friends in your Career clan</li>
+          <li>Run it all from your phone</li>
         </ul>
       </div>
       <div class="window shots" data-set="friends" style="--shot-ratio: 1280 / 950">
@@ -1150,25 +1103,22 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     <div class="wrap">
       <div class="text">
         <h3>Dedicated servers</h3>
-        <p>A server that runs on its own, apart from your game, so nobody drops when you quit or change maps. Pick where it lives:</p>
+        <p>A server that stays up when you're not playing. Pick where it lives:</p>
         <div class="where">
           <a href="docs#lan-party">
             <b>On your network</b>
-            <span>Your computer, or a spare one at the LAN party. Nothing to open: everyone finds it in the LAN tab.</span>
+            <span>Your computer, or a spare one at the LAN party.</span>
           </a>
           <a href="docs#vps">
             <b>Online, always on</b>
-            <span>A rented Linux machine, set up for you. Runs with your computer off, for anyone to join.</span>
+            <span>A rented Linux machine, set up for you.</span>
           </a>
         </div>
         <h4>Run it like a real community server</h4>
         <ul>
-          <li>Admins, moderators and helpers who run it from their own app, each within their role</li>
-          <li>Bans, mutes, a swear filter and reports, shared across your servers</li>
-          <li>Mode and map votes, or a mode rotation; 5v5 matches, HLTV and demos</li>
-          <li>Fast downloads, so players get your maps in seconds</li>
-          <li>Updates itself once nobody's playing (and puts a failed update back), backs itself up every day, and restarts after a crash</li>
-          <li>Live player count on your website, and a Discord message that keeps up with who's playing</li>
+          <li>Admins, moderators, bans and votes</li>
+          <li>Updates, backups and restarts take care of themselves</li>
+          <li>Fast downloads, HLTV and your server on your website and Discord</li>
         </ul>
         <p class="more"><a class="btn" href="docs#servers">How to set one up</a></p>
       </div>
@@ -1188,11 +1138,10 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
         <h3>Share it</h3>
         <p>Try what others made in a click, and share what you make.</p>
         <ul>
-          <li><b>Try it:</b> maps, modes, prefabs and sprays from Community, played with bots</li>
-          <li><b>Package it</b> in the app and upload it to GameBanana, with the credits filled in for you</li>
-          <li><b>Remix</b> anything, a map down to its editable source, with credit to the original. Creatures travel with maps and modes</li>
+          <li>Maps, modes, skins and more, played with bots</li>
+          <li>Publish to GameBanana from the app, credits filled in</li>
         </ul>
-        <p class="safe"><b>Nothing that runs code is shared.</b> A Studio mode travels as its graph, and each player's app builds it.</p>
+        <p class="safe"><b>Nothing that runs code is shared.</b></p>
         <p class="more"><a class="btn" href="docs#community">How Community works</a></p>
       </div>
       <div class="window shots" data-set="share" style="--shot-ratio: 16 / 10">
@@ -1232,14 +1181,14 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   <section class="everything" id="everything">
     <div class="wrap">
       <h2>Everything in it</h2>
-      <p class="lead">Free, for Counter-Strike 1.6 and Condition Zero, with guided setup on Windows, a Mac or Linux, in 45 languages. Everything it changes is backed up and can be removed, and it updates itself with signed updates. Open source.</p>
+      <p class="lead">Free, for Counter-Strike 1.6 and Condition Zero, on Windows, a Mac or Linux, in 45 languages. Everything it changes is backed up and can be removed.</p>
       <div class="feature-groups">
-        <div class="group"><h3>Bots</h3><p>Our own bot brain: it studies every map, sees only what you could, runs plans, and talks back in chat or out loud.</p></div>
-        <div class="group"><h3>Career</h3><p>Seasons, leagues, cups and a Locker room, played, called or coached, alone or with friends.</p></div>
-        <div class="group"><h3>Practice</h3><p>Drills for lineups, prefires, retakes, aim and executes, match reviews, and an overlay in the game.</p></div>
-        <div class="group"><h3>Modes and maps</h3><p>34 modes, the classic mods and ours, played by bots; maps installed and thousands more from GameBanana.</p></div>
-        <div class="group"><h3>Friends and servers</h3><p>Seven ways to connect, and servers on your computer or a rented Linux machine, with admins, bans, HLTV and daily backups.</p></div>
-        <div class="group"><h3>Make and share</h3><p>A map editor, five studios and a dozen more tools, and Community to share what you make.</p></div>
+        <div class="group"><h3>Bots</h3><p>A brain of our own: bots that see, think and talk like people.</p></div>
+        <div class="group"><h3>Career</h3><p>A clan, a league and a Locker room, alone or with friends.</p></div>
+        <div class="group"><h3>Practice</h3><p>Drills, match reviews and an overlay in the game.</p></div>
+        <div class="group"><h3>Modes and maps</h3><p>The classic mods and ours, and thousands of maps.</p></div>
+        <div class="group"><h3>Friends and servers</h3><p>Play together, or run your own server at home or online.</p></div>
+        <div class="group"><h3>Make and share</h3><p>A map editor, five studios and a community to share with.</p></div>
       </div>
     </div>
   </section>
@@ -1436,7 +1385,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       </details>
       <details>
         <summary>What kind of computer do I need?</summary>
-        <p>Playing with bots runs on most computers that run Counter-Strike. The AI features are optional downloads with their own needs: AI Conversation Light wants a processor with 4 threads and 8 GB of memory, talking to the bots a processor with AVX2, and live voice lines a graphics card with 4 GB or more. Each has a fallback, so a weaker computer gets a simpler version. <a href="docs#specs">The full specs</a> say which numbers are measured and which are estimates.</p>
+        <p>Playing with bots runs on most computers that run Counter-Strike. The AI features (talking to the bots, AI Conversation, live voices) are optional, and each falls back to something simpler on a weaker computer. <a href="docs#specs">The specs</a> list what each one needs.</p>
       </details>
       <details>
         <summary>Do the AI features send anything online?</summary>
