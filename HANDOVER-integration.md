@@ -458,6 +458,10 @@ shut Ubuntu down cleanly, start testbench_win, one VM at a time) as soon as the 
 bench pass; after gates + bench green the coordinator runs the timeboxed ze_jurassicpark4 try on Ubuntu.
 Baseline WebKit shard 1 ended 12:27 (885/29/33 skip/17 dnr): beyond stray/own-config/fixed: bots-tabs :40, class-studio-page :207, coach-reviews :173,
 editor-flatperf :64, editor-lost-press :80/:211 (baseline code) -> asked the triage agent to check them on the current head before the cut.
+## tactics5 wave-C2 on f5b: contra CT site holds (CS) PROVEN: plain 58.0/61.7/64.2/53.3 = 59.5% T, book 55.8/56.7/51.3/50.8 = 53.7% (479 r each) -> book 5.8
+better for CT (SE 4.4); plants 52-58% vs plain 57-66% (old book let Ts plant A 43-45%). Last-stops-free 6.6 worse, not kept. Head a6e86d0db (de_contra.lsp:
+21 CT posts out, 12 last-stop holds onto the sites, eco stack gun line out; PROVEN de_train T + de_contra CT). MERGE HELD until wave-C3's fresh
+confirmation (contra CS 4+4, + mirage CT site holds 4+4) ~75 min; a fail = contra commit reverted.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
