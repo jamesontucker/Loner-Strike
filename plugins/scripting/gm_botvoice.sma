@@ -1067,7 +1067,8 @@ bool:all_hear(bot, bool:team)
 
 // ---- bot chat asks: botvoice_say(id, text[], team, lang[], call) -> 1 when the bot says it (don't type it) ----
 // call 1: a caller's call (gm_tactics' plan, gm_scrim's buy / rotate / spot calls): said whenever it can be, its pack
-// clip or else a live line, never left to the talk-vs-type dice; nothing to say it with: typed, as before
+// clip or else a live line, never left to the talk-vs-type dice. Its plugin types it too (ls_bot_say: the chat keeps
+// every call), so it's never typed back here
 // lang: the line's language (LS_LANG_DIR: "en", "de", "pt-BR"...; "" from an older bot chat: the language the
 // bot chats in)
 
@@ -1145,8 +1146,14 @@ planned(id, const text[], &ack)
 	return g_PlanSay[id] ? 1 : 0
 }
 
+// a caller's call its plugin types itself as well (gm_scrim, gm_tactics: the chat keeps every call): when its voice
+// can't be said after all, it isn't typed a second time (typed_back)
+new g_CallTyped[33][LANG_LINE]
+
 say(id, const text[], bool:team, const code[], bool:call = false)
 {
+	if (1 <= id <= MaxClients)
+		copy(g_CallTyped[id], charsmax(g_CallTyped[]), call ? text : "")
 	new line, st, ack, plan = planned(id, text, ack)
 	new c = choose(id, text, team, line, st, plan, ack, code, call)
 	if (c < 0)
@@ -1600,6 +1607,12 @@ typed_back(id, const text[], bool:team)
 {
 	if (!is_user_connected(id))
 		return
+	// (a call its plugin typed already)
+	if (g_CallTyped[id][0] && equal(g_CallTyped[id], text))
+	{
+		g_CallTyped[id][0] = 0
+		return
+	}
 	new t[LANG_LINE]
 	copy(t, charsmax(t), text)
 	if (callfunc_begin("botvoice_typed", "gm_botchat.amxx") == 1)

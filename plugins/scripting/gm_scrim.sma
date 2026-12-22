@@ -58,8 +58,9 @@
 #include <ls_hudplan>
 #include <ls_botsay>
 
-// gm_botvoice (optional): a bot's chat line said on the mic when it can be (the voice pack's clip, else a live line),
-// else typed; call 1: a caller's call (buys, rotate, spots), said whenever it can be (2.0: prebaked calls, pack 2e)
+// gm_botvoice (optional): a bot's chat line also said on the mic when it can be (the voice pack's clip, else a live
+// line); call 1: a caller's call (buys, rotate, spots), said whenever it can be (2.0: prebaked calls, pack 2e). Typed
+// either way (bot_line)
 native botvoice_say(id, const text[], team, const lang[] = "", call = 0)
 
 #define PLUGIN  "Match mode"
@@ -332,12 +333,13 @@ public scrim_native_filter(const name[], index, trap)
 	return (!trap && equal(name, "botvoice_", 9)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
-// A bot's line: on the mic when gm_botvoice says it (then it isn't typed), else typed through ls_botsay.inc (put
-// off while too soon after his last line, tried again if the game didn't take it)
+// A bot's line: always typed through ls_botsay.inc (put off while too soon after his last line, tried again if the
+// game didn't take it: the chat keeps the caller's answers and calls for everyone, the nights check them there), and
+// also said on the mic when gm_botvoice can (call: its pack clip or a live line)
 bot_line(id, bool:team, const text[], bool:call)
 {
-	if (LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(id, text, team ? 1 : 0, "en", call ? 1 : 0))
-		return
+	if (LibraryExists("gm_botvoice", LibType_Library))
+		botvoice_say(id, text, team ? 1 : 0, "en", call ? 1 : 0)
 	ls_bot_say(id, team, text)
 }
 

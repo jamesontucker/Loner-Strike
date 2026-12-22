@@ -34,8 +34,8 @@
 // gm_people (optional): your bot friends (docs/notes/BotFriends.md) and who "you" are
 native people_is_friend(id)
 native people_you()
-// gm_botvoice (optional): the caller's line said on the mic when it can be (call 1: whenever there's a clip or a live
-// line, 2.0's prebaked calls), else typed
+// gm_botvoice (optional): the caller's line also said on the mic when it can be (call 1: whenever there's a clip or a
+// live line, 2.0's prebaked calls); it's typed either way
 native botvoice_say(id, const text[], team, const lang[] = "", call = 0)
 
 new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
@@ -501,8 +501,9 @@ caller_says(caller, id, team, const text[])
 // if it wasn't
 caller_type(caller, const line[])
 {
-	if (LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(caller, line, 1, "en", 1))
-		return
+	// (typed always, for everyone and the nights' checks; also said on the mic when gm_botvoice can)
+	if (LibraryExists("gm_botvoice", LibType_Library))
+		botvoice_say(caller, line, 1, "en", 1)
 	ls_bot_say(caller, true, line)
 }
 
@@ -576,10 +577,11 @@ public task_now()
 		new line[48]
 		copy(line, charsmax(line), now)
 		strtolower(line)
-		// (said on the mic when it can be: the pack has the common plans' names, 2.0; else typed, put off till it can be)
+		// (typed as ever, put off till it can be; also said on the mic when it can be: the pack has the common plans' names)
 		new who = bots[random(nb)]
-		if (!LibraryExists("gm_botvoice", LibType_Library) || !botvoice_say(who, line, 1, "en", 1))
-			ls_bot_say(who, true, line)
+		if (LibraryExists("gm_botvoice", LibType_Library))
+			botvoice_say(who, line, 1, "en", 1)
+		ls_bot_say(who, true, line)
 	}
 }
 
