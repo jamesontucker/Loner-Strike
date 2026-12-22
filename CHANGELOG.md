@@ -86,7 +86,7 @@ The full list:
 - Snipers play like snipers: spots of their own on long lanes, waiting for the shot, stepping out of sight on the bolt. A long way off with only an edge of someone showing, a sniper waits for the body or head (blind long shots fell by about two-thirds in our tests, with the same AWP accuracy). The CTs' opening hold moves off the Ts' AWP once it's seen or has hit them.
 - Enemy AWPs: one that's seen, or has killed a teammate, is called out with its place, and teammates who listen know its line for the round and peek into it far less.
 - Callers and plans: a caller reads the other side by skill, experience and teamwork. CTs on a plan rotate on information but leave one player on the other site, fall back toward help when a site is hit, and meet up to retake together.
-- Era playbooks: on 18 classic maps, the LAN party, Matchmaking, Locked in and Gods styles run playbooks from real matches when you haven't made your own plans. Each side was tested against plain bots; mirage's and contra's CT sides play without one. Condition Zero's versions of seven of those maps use the same books.
+- Era playbooks: on 18 classic maps, the LAN party, Matchmaking, Locked in and Gods styles run playbooks from real matches when you haven't made your own plans. Each side was tested against plain bots; only mirage's CT side plays without one. Condition Zero's versions of seven of those maps use the same books.
 - In classic games, bots hear the steps players really hear: running jumps, landings, ladders and running right after a shot too. Walking and crouching stay silent.
 - Bots retake and save like 1.6 teams did: real save spots, and retakes from the ways in with grenades first (from real matches on dust2, nuke, train, cbble and tuscan).
 
