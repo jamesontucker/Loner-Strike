@@ -326,6 +326,42 @@ mod tests {
         }
     }
 
+    /// Multi Gate's Start index goes as far as its outputs do (up to 32: Start 0-31), and the
+    /// Problems check measures it against the outputs the node really has - not 8.
+    #[test]
+    fn multi_gate_start_follows_its_outputs() {
+        let start = registry().get("flow.multi_gate").unwrap().param("start").unwrap().clone();
+        let count = registry().get("flow.multi_gate").unwrap().param("count").unwrap().clone();
+        assert_eq!((start.min, start.max), (Some(0.0), Some(count.max.unwrap() - 1.0)), "Start index: 0 to the last of 32 outputs");
+        let gate = |count: u32, start: u32| {
+            graph::from_value(serde_json::json!({"schema": graph::SCHEMA, "version": graph::VERSION, "mode": {"id": "w1_gate", "name": "Gate"},
+                "nodes": [{"id": "rs", "type": "event.round_started"},
+                    {"id": "g", "type": "flow.multi_gate", "params": {"count": count, "start": start}}],
+                "edges": [{"id": "w1", "from": {"node": "rs", "pin": "then"}, "to": {"node": "g", "pin": "exec"}}]}))
+            .unwrap()
+        };
+        let past = |g: &graph::Graph| graph::validate(g).into_iter().filter(|p| p.node.as_deref() == Some("g") && p.message.contains("Start index is past")).collect::<Vec<_>>();
+        // 20 outputs: Start 12 is fine (it was called past the last at 8 or more), its switch starts there
+        let g = gate(20, 12);
+        assert!(!graph::has_errors(&graph::validate(&g)), "{:#?}", graph::validate(&g));
+        assert!(past(&g).is_empty(), "{:#?}", past(&g));
+        let src = generate(&g, false).source;
+        assert!(src.contains("new q = (12 + j) % 20") && src.contains("case 19:"), "{src}");
+        // 32 outputs: Start 31, the last one
+        let g = gate(32, 31);
+        assert!(!graph::has_errors(&graph::validate(&g)) && past(&g).is_empty(), "{:#?}", graph::validate(&g));
+        assert!(generate(&g, false).source.contains("new q = (31 + j) % 32"));
+        // 5 outputs: Start 9 is past Out 4 (a warning naming the real last one; it starts at Out 4)
+        let g = gate(5, 9);
+        let w = past(&g);
+        assert_eq!(w.len(), 1, "{:#?}", graph::validate(&g));
+        assert!(w[0].level == "warning" && w[0].message.contains("(Out 4)"), "{:?}", w[0]);
+        assert!(generate(&g, false).source.contains("new q = (4 + j) % 5"));
+        // Start 5 of 5 is past too; 4 of 5 isn't
+        assert_eq!(past(&gate(5, 5)).len(), 1);
+        assert!(past(&gate(5, 4)).is_empty());
+    }
+
     /// The registry: help, keywords, and what Compare, Math, Flip Flop and Math Function are
     /// found by.
     #[test]

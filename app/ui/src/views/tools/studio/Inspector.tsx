@@ -11,7 +11,7 @@ import { useStudio } from "./store";
 import { ENT_NAME_CHARS, KEYS_CHARS, KVPATH_CHARS, NAME_CHARS, PATH_CHARS, nodeDef, type ParamDef } from "./registry";
 import { addEnum, addFunction, addStruct, freshMember, mapName, removeGraphPart, updateCustomEvent, removeMarker, updateMarker, removeType, setParam, clearParam, toggleBreakpoint, updateEnum, updateFunction, updateMacro, updateStruct, updateVariable } from "./graphOps";
 import { allEnums, allStructs, isAssetType, LABEL_CHARS, type GMarker, type GMarkerKey, type GMember, type GNode, type GVariable, type Graph } from "./schema";
-import { allVariables, itemTypeOk, nodeTitle, orphanValues, typeLabel } from "./pins";
+import { allVariables, itemTypeOk, nodeTitle, orphanValues, pinsOf, typeLabel } from "./pins";
 import { shownVarName } from "./limits";
 import { TypePicker } from "./TypePicker";
 import { Requirements } from "./Requirements";
@@ -220,6 +220,11 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
         ))}
       </select>
     );
+  // (Multi Gate's Start index: up to its last output, as many as it has now)
+  if (p.kind === "number" && node.type === "flow.multi_gate" && p.id === "start") {
+    const last = Math.max(0, pinsOf(graph, node).outputs.filter((x) => x.type === "exec").length - 1);
+    return <NumberField value={Number(value)} min={p.min} max={Math.min(p.max ?? last, last)} whole={(p as { whole?: boolean }).whole} onChange={onChange} />;
+  }
   if (p.kind === "number") return <NumberField value={Number(value)} min={p.min} max={p.max} whole={(p as { whole?: boolean }).whole} onChange={onChange} />;
   if (p.kind === "color") return <ColorField value={value} onChange={onChange} label={p.label} />;
   if (p.kind === "bool")

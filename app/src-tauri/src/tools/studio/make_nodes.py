@@ -1224,7 +1224,7 @@ node("aim.point", "Aim Point", "Players", "What a player is aiming at, up to Max
 # flow
 node("flow.multi_gate", "Multi Gate", "Flow", "Each time flow comes in, goes out the next output (in order, or random); after the last it stops, or starts over with Loop. Reset starts again from Start index.",
      inputs=[X, E("reset","Reset")], outputs=[E("then0","Out 0"), E("then1","Out 1")],
-     params=[prm("count","Outputs","number",3,min=1,max=32), prm("random","Random","bool",False), prm("loop","Loop","bool",False), prm("start","Start index","number",0,min=0,max=7)], keywords="round robin cycle rotate sequence each")
+     params=[prm("count","Outputs","number",3,min=1,max=32), prm("random","Random","bool",False), prm("loop","Loop","bool",False), prm("start","Start index","number",0,min=0,max=31)], keywords="round robin cycle rotate sequence each")
 node("flow.do_once_per_player", "Do Once Per Player", "Flow", "Lets the flow through once for each player, until Reset (everyone) or Reset Player (the player wired in then).",
      inputs=[X, E("reset","Reset"), E("reset_player","Reset Player"), P("player","player","Player",required=True)], outputs=[E("then","Completed")], keywords="once each player first time")
 node("var.toggle", "Toggle Variable", "Variables", "Flips a yes/no variable (yes becomes no, no becomes yes); New Value is what it is now. A per-player one needs a Player, a per-team one a Team.",

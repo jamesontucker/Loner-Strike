@@ -739,6 +739,40 @@ test("Timelines: the editor (tracks, add / drag / delete keys, ease, fit), the n
   expect(tl.tracks[1].keys).toHaveLength(1);
 });
 
+test("Multi Gate: Start index goes up to its last output, as many as it has (up to 32)", async ({ page }) => {
+  const g = await saved(page);
+  g.nodes = [
+    { id: "rs", type: "event.round_started", pos: { x: 0, y: 0 }, params: {} },
+    { id: "mg", type: "flow.multi_gate", pos: { x: 360, y: 0 }, params: { count: 12, start: 0 } },
+  ];
+  g.edges = [{ id: "w1", from: { node: "rs", pin: "then" }, to: { node: "mg", pin: "exec" } }];
+  expect((await (await page.request.post(`/api/tools/studio/graph/${ID}`, { data: { graph: g }, headers: H })).json()).ok).toBeTruthy();
+  await page.goto(`/tools-dev.html?open=studio:${ID}`);
+  await fitAll(page);
+  await node(page, "mg").locator(".st-node-title").click();
+  const details = page.getByRole("complementary", { name: "Details" });
+  const field = (label: string) => details.locator(".st-side-field", { has: page.locator("span", { hasText: new RegExp(`^${label}$`) }) }).locator("input");
+  const start = field("Start index");
+  // 12 outputs: Out 0 to Out 11 (it stopped at 7 before)
+  await expect(start).toHaveAttribute("max", "11");
+  await start.fill("9");
+  await start.press("Enter");
+  await expect(start).toHaveValue("9");
+  await start.fill("20");
+  await start.press("Enter");
+  await expect(start).toHaveValue("11");
+  // more outputs: it follows them, to Out 31
+  const outs = field("Outputs");
+  await outs.fill("32");
+  await outs.press("Enter");
+  await expect(start).toHaveAttribute("max", "31");
+  await start.fill("31");
+  await start.press("Enter");
+  await expect(start).toHaveValue("31");
+  await canvasKey(page, "ControlOrMeta+s");
+  await expect.poll(async () => (await saved(page)).nodes.find((n: { id: string }) => n.id === "mg")?.params.start).toBe(31);
+});
+
 test.describe("leaving with unsaved edits", () => {
   // in the page, as a person gets there: Overview → Game Mode Studio → the mode → its Function
   const dirty = async (page: Page) => {
