@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "Карталарда «{{query}}» сұрауына сәйкес {{count}} текстура",
   "textureCountMatchingMaps_other": "Карталарда «{{query}}» сұрауына сәйкес {{count}} текстура",
   "mapsScopeSuffix": " · карталар ішінде тасымалдайтын текстуралар",
-  "andMore": "және тағы {{count}}"
+  "andMore": "және тағы {{count}}",
+  "no3d": "Бұл компьютер мұнда 3D сала алмайды.",
+  "view3dStopped": "Бұл компьютерде 3D көрініс қайта-қайта тоқтап қалады. Жұмысың сақтаулы.",
+  "tryAgain": "Қайталау",
+  "resetView": "Көріністі ысыру"
 }
