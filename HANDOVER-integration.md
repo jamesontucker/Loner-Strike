@@ -626,6 +626,9 @@ automatic welcome for a listen server's host (!is_dedicated_server() && id == 1)
 ## OWNER DECISION: jurassic's timeboxed try does NOT hold the review install (install = r65b green + owner's go). Jurassic (agent ada60f3a0bfb20f03) gets Ubuntu during the
 review after Esc + adopt proof + live move; the hardlink note is in memory loner-resume-2026-12-21.md (lines 43-47: un-hardlink ~/zechase/srv{,2,3} copies, check
 mapcycle/server.cfg/motd); anything it produces lands before release.
+## r65b: winfix a38e88937 MERGED -> 0a8009280 (gm_pubserver auto_welcome_for(id, dedicated) = dedicated || id != 1; gm_pubserver_selftest 6/6; amxxpc 1.10 clean; live swap on
+the bench: no window on first join; r65's own amxx restored after). Dedicated: every joiner still welcomed; Career nights never show it (ls_career early return, unchanged).
+Not checkable on the bench: a 2nd real client on a listen game. r65 also: later map no window, normal quit leaves no demoheader.dmf.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
