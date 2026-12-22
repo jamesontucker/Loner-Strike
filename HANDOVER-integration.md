@@ -528,6 +528,9 @@ Fixed on feat14 102704720 (lands before install; targeted gate: cargo aispecs + 
 gates (overlay specs both engines + Linux F9/Esc 20/20 + cargo overlay; Studio specs both engines + gen/w1_checks cargo + st_hot_potato/st_health_pack/
 st_weapon_pick compile-and-run; i18n + tsc; cargo aispecs + extras.spec both engines), then ONE installer rebuild (rel24n on r65b). winfix's bench pass runs on
 the r65b installer (what the owner installs); if r65b lags and the bench frees up, winfix starts on r65 and reruns only what r65b touches.
+## BENCH REORDER (~19:30): Esc fix slipped (web view GTK focus didn't help: first key still lost 7/20 on X11; debug build with GTK key/focus hooks needs
+~2 h). New order: 1) VPS move now (a8e4d0322eda36210) with linuxfix2's final-pin .deb without the Esc change; 2) Windows for winfix (Esc is Linux-only, a
+stub elsewhere); 3) Ubuntu back to linuxfix2 for Esc debugging + fix + 20/20. Esc still lands before install. Coordinator told (can swap back).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
