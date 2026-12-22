@@ -4676,7 +4676,10 @@ lsc_you_part(out[], len)
 	new plan[48], part[48], place[48]
 	if (trail_info(person, plan, charsmax(plan), part, charsmax(part), place, charsmax(place)) != 1)
 		return
-	copy(out, len, equali(part, "Best spawns: ", 13) ? part[13] : part)
+	if (equali(part, "Best spawns: ", 13))
+		copy(out, len, part[13])
+	else
+		copy(out, len, part)
 	if (place[0] && !equal(place, "-"))
 	{
 		new at[48]

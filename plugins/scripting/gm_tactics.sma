@@ -581,8 +581,15 @@ public cmd_resolve()
 	trim(words)
 	new at = contain(words, " ")
 	new n = side_plans(equali(side, "ct") ? 2 : 1)
-	new bool:found = at > 0 && resolve_in(words[at + 1], out, charsmax(out))
-	server_print("gm_tactics_resolve: %d plans; ^"%s^" -> %s^"%s^"", n, at > 0 ? words[at + 1] : "", found ? "" : "nothing like it, as said: ", out)
+	if (at <= 0)
+	{
+		server_print("gm_tactics_resolve <t|ct> <words>")
+		return PLUGIN_HANDLED
+	}
+	if (resolve_in(words[at + 1], out, charsmax(out)))
+		server_print("gm_tactics_resolve: %d plans; ^"%s^" -> ^"%s^"", n, words[at + 1], out)
+	else
+		server_print("gm_tactics_resolve: %d plans; ^"%s^" -> nothing like it", n, words[at + 1])
 	return PLUGIN_HANDLED
 }
 
@@ -635,7 +642,7 @@ tell_callable(id, team)
 		for (new k = 0; k < g_SidePlanN && n < 4; k++)
 		{
 			// (the gun-round plans first)
-			if (g_SidePlanPistol[k] != (pass == 1))
+			if ((g_SidePlanPistol[k] != 0) != (pass == 1))
 				continue
 			if (n)
 				add(list, charsmax(list), ", ")
