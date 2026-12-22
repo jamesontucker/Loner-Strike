@@ -509,6 +509,10 @@ Linux overlay Esc fix (linuxfix2 agent), appfix3-120 (Game Mode Studio Hunt/pick
 Text checks 0. Gate tree F:\ls-dev\wt-120lf synced 2649778f1 -> 7fa44fa5a (340 files, blobchk 0 differ), STRAY none, TREE-AT. inst-c13\src + rel21\src
 synced cd3944f8c -> 7fa44fa5a by CRLF archive (372 files; 4 files hash-spot-checked = Mac). helpers unchanged (helpers-install-r65.txt = r64's).
 Started 18:38 (mk20, 20 h): rel24n (NSIS -Pin install-r65), f14r24a, f14r24b. pkg (inst24) + installer v15 for the owner's install only after the go.
+## BENCH ORDER (coordinator, after the cut): 1) linuxfix2 Esc fix on Ubuntu - it builds the .deb from install-r65 7fa44fa5a + Esc commit, 20+ F9/Esc X11+Wayland;
+2) VPS move on Ubuntu (a8e4d0322eda36210: owner's live Hetzner servers to 2.0 via the Linux app's VPS setup; uses linuxfix2's .deb; NOT the list service /
+status bot); 3) I switch NERV to Windows -> winfix final-pin pass (installer from rel24n; checks incl. MOTD, report title, firewall name, ls31, pack 2e,
+Remove everything); 4) jurassic (coordinator). All three agents told.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
