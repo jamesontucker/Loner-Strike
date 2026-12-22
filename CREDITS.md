@@ -174,7 +174,7 @@ The radio, in the app and on the website, plays the stations' own streams; nothi
 | [Barlow Semi Condensed](https://github.com/jpt/barlow) | Jeremy Tribby | SIL Open Font License 1.1 |
 | [Big Shoulders Stencil Display](https://github.com/xotypeco/big_shoulders) (fallback for titles in the app) | Patric King (XO Type) | SIL Open Font License 1.1 |
 | [Play](https://github.com/google/fonts/tree/main/ofl/play) (titles in the app in languages other than English) | Jonas Hecksher (Playtypes) | SIL Open Font License 1.1 |
-| [Roboto Condensed](https://github.com/googlefonts/RobotoCondensed) (Cyrillic and Greek text in the app) | Christian Robertson (Google) | SIL Open Font License 1.1 |
+| [Roboto Condensed](https://fonts.google.com/specimen/Roboto+Condensed) (Cyrillic and Greek text in the app) | Christian Robertson (Google) | SIL Open Font License 1.1 |
 | [Noto Sans](https://github.com/notofonts) Georgian, Armenian, Thai and Devanagari (the app's last fallback for those scripts, from @fontsource-variable 5.3.0) | The Noto Project Authors | SIL Open Font License 1.1 |
 
 The website and the app each carry their own copies of the fonts (the app's are in `app/ui/public/fonts`, with the OFL text beside them), so neither contacts Google Fonts and the app looks the same offline. Share cards are drawn with the same fonts (TTF copies of Barlow and Big Shoulders, the Counter-Strike font and Play, in `app/src-tauri/src/share/fonts` with the OFL texts).
