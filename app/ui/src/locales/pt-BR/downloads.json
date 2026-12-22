@@ -1,0 +1,193 @@
+{
+  "title": "Downloads",
+  "button": "Downloads",
+  "buttonLabel_one": "Downloads: {{count}} em andamento, {{pct}}%",
+  "buttonLabel_many": "Downloads: {{count}} em andamento, {{pct}}%",
+  "buttonLabel_other": "Downloads: {{count}} em andamento, {{pct}}%",
+  "buttonWaiting": "Downloads: esperando para tentar de novo",
+  "close": "Fechar",
+  "pause": "Pausar",
+  "resume": "Continuar",
+  "pausing": "Pausando…",
+  "resuming": "Continuando…",
+  "pauseAll": "Pausar tudo",
+  "resumeAll": "Continuar tudo",
+  "cancel": "Cancelar download",
+  "cancelling": "Cancelando…",
+  "cancelAsk": "{{name}}: cancelar o download? O que já baixou ({{got}} de {{size}}) é apagado, e o recurso é desligado. Ligue de novo para baixar desde o começo.",
+  "pausedAt": "Pausado em {{pct}}%",
+  "of": "{{pct}}% de {{size}}",
+  "starting": "Iniciando…",
+  "paused": "Pausado",
+  "retrying": "A conexão caiu. Tentando de novo…",
+  "lowSpace": "Pausado: pouco espaço. Precisa de {{need}} livres em {{place}}, e tem {{free}}. Libere espaço e ele continua sozinho.",
+  "lowSpaceShort": "Pausado: pouco espaço",
+  "waitingRetry": "Esperando para tentar de novo: {{list}}",
+  "note": "Os downloads continuam sozinhos enquanto o Loner-Strike está aberto, e retomam de onde pararam na próxima vez que você abrir.",
+  "manage": "Downloads e recursos",
+  "nothing": "Nada baixando.",
+  "failed": "Não foi possível alterar os downloads.",
+  "what": {
+    "ai": "Conversa com IA",
+    "speech": "o modelo de fala",
+    "orders": "o modelo de ordens",
+    "live": "o modelo de voz das falas ao vivo"
+  },
+  "page": {
+    "title": "Downloads e recursos",
+    "note": "Tudo o que o Loner-Strike baixa para este computador, num lugar só. O seu jogo e os seus servidores daqui compartilham isso.",
+    "machine": "Este computador: {{cores}} threads · {{ram}} de memória",
+    "machineGpu": "Este computador: {{cores}} threads · {{ram}} de memória · {{gpu}}",
+    "noCard": "nenhuma placa de vídeo que dê para usar",
+    "loadFailed": "Não foi possível carregar os downloads. Tente de novo daqui a pouco.",
+    "runFull": "Rodar instalação completa",
+    "autoOn": "Ligar os recursos quando o download terminar",
+    "autoOnNote": "Desligado, eles baixam e esperam você ligá-los em Jogar › Bots › IA e voz.",
+    "switchesIn": "Ligue, desligue e mude as configurações deles em <bots>Jogar › Bots › IA e voz</bots>.",
+    "downloaded": "Baixado",
+    "notDownloaded": "Não baixado",
+    "downloading": "Baixando… {{pct}}%",
+    "unpacking": "Descompactando…",
+    "download": "Baixar",
+    "downloadSize": "Baixar {{size}}",
+    "remove": "Remover",
+    "removing": "Removendo…",
+    "starting": "Iniciando…",
+    "switching": "Trocando…",
+    "saving": "Salvando…",
+    "ai": "Conversa com IA",
+    "aiNote": "Conversa com inteligência artificial: os bots respondem como jogadores de verdade e entendem o que você pede.",
+    "aiRemoveAsk": "Remover {{name}} ({{size}}) deste computador? A Conversa com IA fica desligada até você baixar de novo.",
+    "speech": "Modelo de fala",
+    "speechNote": "Para Falar com os bots e para os comandos de voz nos seus servidores daqui.",
+    "speechRemoveAsk": "Remover o modelo de fala? Os comandos de voz desligam em todos os servidores daqui, e o Falar com os bots também.",
+    "orders": "Modelo de ordens",
+    "ordersNote": "Vem com a Conversa com IA ou com o modelo de fala: os bots entendem as ordens do jeito que forem ditas.",
+    "ordersRemoveAsk": "Remover o modelo de ordens ({{size}})? Os bots continuam seguindo as ordens que já conhecem.",
+    "pack": "Pacote de vozes dos bots",
+    "packNote": "As vozes dos bots. Ele também chega sozinho na primeira vez que você hospeda um jogo.",
+    "packNotYet": "Ainda não disponível",
+    "live": "Modelo de voz das falas ao vivo",
+    "liveNote": "Cria as falas que o pacote de vozes não tem, na voz do próprio bot. Só roda enquanto um jogo está hospedado aqui.",
+    "liveRemoveAsk": "Remover o modelo de voz ({{size}})? As falas ao vivo desligam. O pacote de vozes fica.",
+    "kept": "Mods e mapas guardados para reinstalar",
+    "keptNote": "Para que reinstalar não baixe tudo de novo.",
+    "light": "Leve",
+    "full": "Completo",
+    "base": "Base",
+    "small": "Pequeno",
+    "big": "Grande",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Recomendado para este computador",
+    "ok": "Funciona neste computador",
+    "slow": "Lento neste computador"
+  },
+  "fitWhy": {
+    "card": "Melhor com placa de vídeo",
+    "apple": "Roda na GPU do chip",
+    "measured": "Conforme medido neste computador",
+    "memory": "Precisa de 16 GB de memória num Mac",
+    "small-card": "A placa de vídeo é pequena demais para ele",
+    "no-card": "Precisa de uma placa de vídeo que dê para usar"
+  },
+  "linkGetMore": "Recursos de IA e outros downloads: Downloads e recursos",
+  "linkBots": "Downloads, tamanhos e Remover: Configurações › Downloads e recursos",
+  "specs": {
+    "needs": "Do que precisa:",
+    "here": {
+      "rec": "Roda bem neste computador:",
+      "ok": "Funciona neste computador:",
+      "slow": "Lento neste computador:",
+      "no": "Não roda neste computador:"
+    },
+    "why": {
+      "measured": "uma ordem levou {{ms}} ms aqui.",
+      "card": "roda na placa de vídeo ({{gpu}}).",
+      "cpu": "roda no processador ({{cores}} threads).",
+      "few-threads": "{{cores}} threads, então um pouco mais lento.",
+      "apple": "um chip da Apple com 16 GB roda rápido.",
+      "not-measured": "é escolhido depois que o pequeno rodar aqui e mostrar que é rápido o bastante.",
+      "fits": "{{cores}} threads e {{ram}} de memória.",
+      "full-fits": "roda até o Completo, que conversa melhor.",
+      "below-min": "{{cores}} threads e {{ram}} de memória ficam abaixo do que ele precisa.",
+      "near-min": "{{cores}} threads e {{ram}}: o bastante, um pouco abaixo do recomendado.",
+      "any": "nada roda, as falas são feitas antes.",
+      "no-avx2": "o processador não tem AVX2 (Intel antes de 2013, AMD antes de 2015).",
+      "live": {
+        "measured": "uma fala feita aqui saiu a tempo.",
+        "apple": "um chip da Apple com 16 GB faz uma fala em cerca de meio segundo.",
+        "memory": "um Mac precisa de 16 GB de memória para ele.",
+        "card": "a {{gpu}} tem espaço para ele.",
+        "small-card": "a {{gpu}} tem pouca memória própria para ele; no processador uma fala leva cerca de 5 s.",
+        "no-card": "não tem placa de vídeo que dê para usar; no processador uma fala leva cerca de 5 s.",
+        "measuredSlow": "uma fala feita aqui levou mais de 3 s, então os bots falam as falas do pacote e digitam o resto."
+      }
+    },
+    "more": "Mínimo, recomendado e computadores mais lentos",
+    "min": "Mínimo:",
+    "rec": "Recomendado:",
+    "weaker": "Num computador mais lento:",
+    "measured": "Medido em:",
+    "estimated": "(estimado a partir das medições)",
+    "feature": {
+      "orders_small": {
+        "name": "Entendimento de ordens (pequeno)",
+        "short": "Funciona na maioria dos PCs. Uma placa de vídeo deixa mais rápido, mas não é necessária.",
+        "min": "Um processador com AVX2 (Intel a partir de 2013, AMD a partir de 2015), 2 threads livres e 4 GB de memória; 0,4 GB de disco. Não precisa de placa de vídeo.",
+        "rec": "4 threads e 8 GB, ou qualquer placa de vídeo com 1 GB livre: as ordens são entendidas em bem menos de meio segundo.",
+        "weaker": "Uma ordem que não é entendida em 1,5 s vai para o reconhecedor de frases do próprio jogo, então ordens simples como \"segura o B\" ou \"rush A\" continuam funcionando. Sem AVX2, o reconhecedor de frases lê todas as ordens."
+      },
+      "orders_big": {
+        "name": "Entendimento de ordens (grande)",
+        "short": "Entende mais. Melhor com uma placa de vídeo com 2 GB livres, ou um chip da Apple com 16 GB.",
+        "minDisk": "Um processador com AVX2, 4 threads e 8 GB de memória; {{disk}} de disco.",
+        "rec": "Uma placa de vídeo com 2 GB livres (cerca de 40 ms por ordem), ou um chip da Apple com 16 GB. Só no processador leva de 0,6 a 1,3 s.",
+        "weaker": "Só é escolhido onde responde em cerca de um segundo; nos outros casos é usado o pequeno, e uma ordem que não é entendida em 1,5 s vai para o reconhecedor de frases."
+      },
+      "ai_light": {
+        "name": "Conversa com IA (Leve)",
+        "short": "Funciona na maioria dos PCs dos últimos dez anos: 4 threads e 8 GB de memória.",
+        "min": "4 threads de processador e 8 GB de memória (usa cerca de 1,2 a 1,6 GB enquanto roda); 0,55 GB de disco. Não precisa de placa de vídeo: roda em qualquer processador de 64 bits e escolhe a versão mais rápida para ele.",
+        "rec": "8 threads: uma resposta em cerca de 1 a 2,5 s. Numa placa de vídeo com espaço para ele (Vulkan: NVIDIA, AMD ou Intel; cerca de 1 GB além das falas ao vivo e do modelo de ordens), cerca de 0,2 s. Um chip da Apple responde em cerca de um décimo de segundo.",
+        "weaker": "Uma resposta que não fica pronta a tempo vira uma fala escrita, então os bots sempre respondem; num computador mais lento, mais delas são falas escritas."
+      },
+      "ai_full": {
+        "name": "Conversa com IA (Completo)",
+        "short": "Precisa de um processador forte (12 threads e 16 GB de memória, 16 threads recomendados), ou de uma placa de vídeo com cerca de 2 GB sobrando.",
+        "min": "6 núcleos / 12 threads e 16 GB de memória (usa cerca de 2,7 GB enquanto roda); 1,3 GB de disco. Não precisa de placa de vídeo.",
+        "rec": "Uma placa de vídeo com cerca de 2 GB sobrando além das falas ao vivo e do modelo de ordens: uma resposta em cerca de 0,25 s. No processador, 8 núcleos / 16 threads e 16 GB ou mais: cerca de 1,5 a 3 s. Um chip da Apple responde em cerca de 0,2 s.",
+        "weaker": "Abaixo de 12 threads ou 16 GB ainda funciona, mas as respostas demoram mais e mais delas viram falas escritas: aí o Leve é a melhor escolha."
+      },
+      "voices_pack": {
+        "name": "Vozes dos bots (o pacote de vozes)",
+        "short": "Funciona em qualquer computador: as falas são feitas antes.",
+        "minDisk": "Qualquer computador; {{disk}} de disco.",
+        "rec": "Qualquer computador.",
+        "weaker": "Nada para rodar: as falas tocam do jeito que estão."
+      },
+      "voices_live": {
+        "name": "Falas ao vivo",
+        "short": "Precisa de uma placa de vídeo com 4 GB (6 GB recomendados), ou de um chip da Apple com 16 GB.",
+        "min": "Uma placa de vídeo com 4 GB de memória própria (NVIDIA, AMD ou Intel, via Vulkan), ou um chip Apple M com 16 GB; 2,3 GB de disco.",
+        "rec": "Uma placa de vídeo com 6 GB ou mais: uma fala em cerca de meio segundo (0,7 s numa partida com uma RTX 2080 Ti). Um chip Apple M com 16 GB ou mais: cerca de 0,5 s.",
+        "weaker": "No processador uma fala leva cerca de 5 s, lento demais para falar ao vivo: os bots falam o que o pacote de vozes tem e digitam o resto. Se uma fala aqui levar mais de 3 s, as falas ao vivo se desligam sozinhas."
+      },
+      "speech_base": {
+        "name": "Falar com os bots (Base)",
+        "short": "Funciona na maioria dos PCs: um processador de 2015 em diante (com AVX2).",
+        "min": "Um processador com AVX2 (Intel a partir de 2013, AMD a partir de 2015) e 4 threads; 0,15 GB de disco. Não precisa de placa de vídeo.",
+        "rec": "8 threads ou mais: uma frase curta é ouvida em cerca de 0,25 a 0,4 s. Com uma placa de vídeo (Vulkan: NVIDIA, AMD ou Intel), cerca de um décimo de segundo.",
+        "weaker": "Com menos threads, o que você falou demora mais para aparecer (cerca de 0,7 s com 2). Sem AVX2 não roda: digite as suas ordens."
+      },
+      "speech_small": {
+        "name": "Falar com os bots (Pequeno)",
+        "short": "Acerta mais palavras. Precisa de 16 threads (24 recomendados), ou de uma placa de vídeo.",
+        "min": "Processador com 16 threads e AVX2; 0,2 GB de disco.",
+        "rec": "Uma placa de vídeo (Vulkan: NVIDIA, AMD ou Intel): uma fala curta em cerca de 0,1 s (0,3 s numa partida, já contando o fim da fala). No processador, com 24 threads ou mais: cerca de 0,7 s.",
+        "weaker": "Com menos de 16 threads, uma fala leva cerca de 2 s para ser entendida: aí o Base é a melhor escolha."
+      }
+    }
+  }
+}

@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "O que você pode dizer aos bots",
-    "note": "Qualquer frase parecida com estas funciona, no chat do time, com Bots respondem seu chat ligado. Comece com o nome de um bot para pedir só a ele. Cada bot decide pela personalidade: um lurker pode ignorar um pedido, um rico pode comprar aquela AWP para você, e quase sempre alguém responde.",
+    "note": "Qualquer frase parecida com estas funciona, no chat do time, com Bots respondem seu chat ligado. Comece com o nome de um bot para pedir só a ele. Com várias pessoas, um bot chamado pelo nome obedece a quem pediu por último, e o resto é dividido por igual. Cada bot decide pela personalidade: um lurker pode ignorar um pedido, um rico pode comprar aquela AWP para você, e quase sempre alguém responde.",
     "group": {
       "moving": "Movimento",
+      "time": "Por quanto tempo",
+      "teamwork": "Trabalho em equipe",
       "buying": "Compras",
       "grenades": "Granadas",
       "callouts": "Callouts",
       "bomb": "A bomba",
       "questions": "Perguntas",
+      "games": "Brincadeiras",
       "fun": "Só zoeira"
     },
     "lines": {
-      "moving": "vamo b, rush a, split a, todo mundo mid, b devagar, fake b, recua, olha o flanco, me segue, me troca, vem cá, espera aqui, deixa",
-      "buying": "eco, force, full buy, alguém me compra uma awp, dropa uma ak, me passa a bomba",
-      "grenades": "flash pra mim, flash no long, smoke no meio, taca HE neles",
+      "moving": "me segue, vamo b, rush a, roda, b devagar, fake b, recua, olha o flanco, vem cá, espera aqui, espera meu sinal, fica quieto, espalha, vai na frente, sai da frente, deixa",
+      "time": "segura o b por 2 minutos, até plantar, até o fim do round, até eu mandar parar",
+      "teamwork": "me troca, me dá boost, me cobre enquanto eu planto, não dá peek me espera, olha aquela porta, segura o tiro, ele tá baixo, protege o Nap, deixa eu clutchar",
+      "buying": "eco, force, full buy, alguém me compra uma awp, dropa uma ak, compra colete, pega aquela arma, saca a pistola, salva a arma",
+      "grenades": "flash pra mim, alguém flasha o bomb, smoke no meio, compra flash, flash no b quando a gente chegar no túnel",
       "callouts": "dois no long, awp no meio, tão todos no b, bomba no b, um no short tá baixo",
-      "bomb": "planta no b, planta aqui, vai desarmar, cadê a bomba",
+      "bomb": "planta no b, não planta ainda, me passa a bomba, protege a bomba, vai desarmar, cadê a bomba",
       "questions": "grana?, qual arma?, hp?, quantas kills?, tem colete?, quantos faltam?, cadê eles?, cadê você?, quem tá de awp?, tão de eco?",
-      "fun": "pula, spam de agachar, spraya aquela parede"
+      "games": "strat roulette, batatinha frita 1 2 3, o mestre mandou pular, x1 de faca comigo, aposta corrida até o b, esconde-esconde, só pistola no próximo round",
+      "fun": "me imita, faz uma loucura, trenzinho, sejam meus seguranças, atira pro céu, joga sua arma, disco, dança, me zoa, spraya aquela parede"
     }
   },
   "docs": {
@@ -270,6 +276,7 @@
     "notWorking": "Não está funcionando: {{reason}}",
     "silentMac": "Nenhum som do microfone. Permita o Loner-Strike em Ajustes do Sistema, Privacidade e Segurança, Microfone, e depois desligue e ligue isto de novo.",
     "silentWindows": "Nenhum som do microfone. Veja se ele não está mudo e se o Windows deixa os apps usarem (Configurações, Privacidade, Microfone).",
+    "noMic": "Nenhum microfone encontrado neste computador. Conecte um (ou um headset), depois desligue e ligue isto de novo. Até lá, digite suas ordens para os bots.",
     "unsupported": "Comandos de voz pelo microfone funcionam nos apps de Windows e Mac.",
     "noProgram": "Esta cópia do Loner-Strike não tem o programa de voz. Reinstalar o app deve resolver.",
     "key": "Tecla de apertar para falar",
@@ -291,7 +298,8 @@
     "askFirst": "Ligar os comandos de voz dos bots? Enquanto você hospeda uma partida em Jogar, o Loner-Strike ouve seu microfone e transforma o que você fala em texto neste computador. Nenhum som é guardado nem enviado para lugar nenhum, e só a sua voz é entendida.",
     "askFirstPtt": "Apertar para falar coloca uma tecla configurada no seu userconfig.cfg.",
     "askInstall": "Ele precisa dos modelos de fala primeiro ({{size}}), instalados uma vez para este computador e compartilhados com a voz dos seus servidores.",
-    "turnOn": "Ligar"
+    "turnOn": "Ligar",
+    "languageAndModel": "Idioma e modelo de fala"
   },
   "voiceChoice": {
     "language": "Idioma que você fala",
@@ -304,9 +312,11 @@
     "baseInfo": "Rápido: entende uma frase curta em bem menos de um segundo na maioria dos computadores, e é o download menor. A escolha certa para a maioria dos jogadores.",
     "smallInfo": "Mais preciso, principalmente com barulho do jogo ao fundo e em idiomas em que o Base erra bastante, mas cerca de três vezes mais lento e um download maior. Para computadores fortes.",
     "smallSlow": "Neste computador o Small pode levar alguns segundos para entender cada frase. O Base é mais rápido.",
-    "recommended": "Recomendado para este PC",
+    "recommended": "Recomendado para este computador",
     "downloaded": "Baixado",
-    "notDownloaded": "Baixa ao escolher"
+    "notDownloaded": "Baixa ao escolher",
+    "baseShort": "Rápido, ideal para a maioria dos jogadores",
+    "smallShort": "Mais preciso, cerca de três vezes mais lento"
   },
   "files": {
     "parts_one": "{{count}} parte",
@@ -407,6 +417,7 @@
     "stopRecPlain": "Parar gravação",
     "record": "Gravar demo",
     "more2": "Mais",
+    "controls": "Controles do jogo",
     "chooseMap": "Escolha um mapa",
     "changeMapBtn": "Trocar mapa",
     "cancel": "Cancelar",
@@ -438,6 +449,8 @@
       "8": "Música de video game, no ar desde 2003",
       "9": "Hits dos anos 2000",
       "10": "Nu metal, de Korn a Linkin Park",
+      "11": "Rap e R&B dos anos 2000, da rádio de hip-hop parisiense Generations",
+      "12": "R&B nostálgico dos anos 90 e 2000",
       "13": "Ambient e downtempo",
       "14": "Texturas ambient sem batida",
       "15": "Hip-hop instrumental e future soul",

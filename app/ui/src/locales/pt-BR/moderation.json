@@ -11,7 +11,7 @@
     "ban": "Banir",
     "isBanned": "{{player}} foi banido",
     "banning": "Banindo {{player}}…",
-    "aTimedBanAlsoEnds": "Um ban temporário também acaba se o servidor reiniciar.",
+    "timedBanKept": "Ele continua valendo depois de reinícios e atualizações: o Loner-Strike o recoloca enquanto está aberto.",
     "banWeek": "Banir {{player}} por uma semana? Se estiver jogando, é kickado. {{note}}",
     "banGood": "Banir {{player}} para sempre? Se estiver jogando, é kickado. {{note}}"
   },
@@ -55,11 +55,11 @@
     "startOverClearsEveryPlayers": "Começar do zero<span>Limpa as estatísticas e o rank de todos os jogadores, aqui e no /rank e /top15 do jogo.</span>",
     "resetting": "Zerando…",
     "botsLeftOut_one": ", {{count}} entrada de bot deixada de fora",
-    "botsLeftOut_other": ", {{count}} entradas de bots deixadas de fora",
     "botsLeftOut_many": ", {{count}} entradas de bots deixadas de fora",
+    "botsLeftOut_other": ", {{count}} entradas de bots deixadas de fora",
     "players_one": "{{count}} jogador",
-    "players_other": "{{count}} jogadores",
     "players_many": "{{count}} jogadores",
+    "players_other": "{{count}} jogadores",
     "matches": "Partidas 5v5"
   },
   "statDetail": {
@@ -114,8 +114,8 @@
     "remove": "Remover",
     "removeHandled_zero": "Remover as {{count}} denúncias resolvidas?",
     "removeHandled_one": "Remover a denúncia resolvida?",
-    "removeHandled_other": "Remover as {{count}} denúncias resolvidas?",
-    "removeHandled_many": "Remover as {{count}} denúncias resolvidas?"
+    "removeHandled_many": "Remover as {{count}} denúncias resolvidas?",
+    "removeHandled_other": "Remover as {{count}} denúncias resolvidas?"
   },
   "modTab": {
     "unmute": "Desmutar {{player}}?",
@@ -157,8 +157,8 @@
     "clickAWordToRemove": "Clique em uma palavra para tirá-la da lista. As mudanças valem assim que você salva, sem precisar trocar o mapa.",
     "tapAWordToRemove": "Toque em uma palavra para tirá-la da lista. As mudanças valem assim que você salva, sem precisar trocar o mapa.",
     "onList_one": "{{count}} palavra na lista.",
-    "onList_other": "{{count}} palavras na lista.",
     "onList_many": "{{count}} palavras na lista.",
+    "onList_other": "{{count}} palavras na lista.",
     "nothing": "Nada",
     "unmutingBusy": "Desmutando…"
   },
@@ -272,8 +272,8 @@
     "min": "faltam {{minutes}} min",
     "hMin": "faltam {{hours}} h {{minutes}} min",
     "days_one": "falta {{count}} dia",
-    "days_other": "faltam {{count}} dias",
-    "days_many": "faltam {{count}} dias"
+    "days_many": "faltam {{count}} dias",
+    "days_other": "faltam {{count}} dias"
   },
   "left": {
     "untilRemoved": "até ser removido"
@@ -328,11 +328,11 @@
   },
   "time": {
     "inMinutes_one": "em {{count}} minuto",
-    "inMinutes_other": "em {{count}} minutos",
     "inMinutes_many": "em {{count}} minutos",
+    "inMinutes_other": "em {{count}} minutos",
     "inHours_one": "em {{count}} hora",
-    "inHours_other": "em {{count}} horas",
-    "inHours_many": "em {{count}} horas"
+    "inHours_many": "em {{count}} horas",
+    "inHours_other": "em {{count}} horas"
   },
   "labels": {
     "banPlayer": "Banir {{player}}",

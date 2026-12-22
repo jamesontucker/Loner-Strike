@@ -34,13 +34,14 @@
     "acceptedAnInvite": "Aceitou um convite",
     "madeAnInviteForA": "Criou um convite para um Moderador",
     "typedInTheConsole": "Digitou no console: {{command}}",
+    "changedTheChatCommands": "Mudou os comandos do chat",
     "changedTheModesInThe": "Mudou os modos da votação de modo",
     "changedA5v5Match": "Mudou uma partida 5v5",
     "sent": "Enviou {{cmd}}",
     "nothing": "nada",
     "bannedFor_one": "Baniu {{who}} por {{count}} minuto",
-    "bannedFor_other": "Baniu {{who}} por {{count}} minutos",
     "bannedFor_many": "Baniu {{who}} por {{count}} minutos",
+    "bannedFor_other": "Baniu {{who}} por {{count}} minutos",
     "bannedAPlayerFor_one": "Baniu um jogador por {{count}} minuto",
     "bannedAPlayerFor_many": "Baniu um jogador por {{count}} minutos",
     "bannedAPlayerFor_other": "Baniu um jogador por {{count}} minutos",
@@ -50,7 +51,8 @@
     "mutedAPlayer": "Mutou um jogador",
     "setFor": "Definiu {{cvar}} como {{value}} em {{mode}}",
     "setTo": "Definiu {{cvar}} como {{value}}",
-    "changedAModeSetting": "Mudou uma configuração de modo"
+    "changedAModeSetting": "Mudou uma configuração de modo",
+    "madeAChange": "Fez uma alteração"
   },
   "controlRoute": {
     "serviceUrl": "URL do serviço",
@@ -192,29 +194,29 @@
     "useTheSharedByThis": "Usar a lista \"{{label}}\" compartilhada por {{servers}}? A deste servidor é substituída pela deles.",
     "useTheSharedList": "Usar a lista compartilhada",
     "sAreReplacedWithThis": "A lista \"{{label}}\" de {{server}} é substituída pela deste servidor. Continuar?",
-    "shareThe": "Compartilhar \"{{label}}\"",
+    "shareThe": "Compartilhar “{{label}}”",
     "shareAcrossServers": "Compartilhar entre servidores",
-    "changesToTheHereAre": "As mudanças em \"{{label}}\" aqui são copiadas para os servidores que você marcar, e as deles vêm para cá. Mods, plugins e outras configurações continuam separados.",
+    "changesToTheHereAre": "As mudanças em “{{label}}” aqui são copiadas para os servidores que você marcar, e as deles vêm para cá. Mods, plugins e outras configurações continuam separados.",
     "tickTheServersToShare": "Marque os servidores com quem compartilhar.",
     "sharedBy": "Compartilhado por {{servers}}."
   },
   "timeAgo": {
     "minutes_one": "há {{count}} minuto",
-    "minutes_other": "há {{count}} minutos",
     "minutes_many": "há {{count}} minutos",
+    "minutes_other": "há {{count}} minutos",
     "hours_one": "há {{count}} hora",
-    "hours_other": "há {{count}} horas",
-    "hours_many": "há {{count}} horas"
+    "hours_many": "há {{count}} horas",
+    "hours_other": "há {{count}} horas"
   },
   "shareList": {
-    "nowShares": "{{name}} agora compartilha \"{{label}}\"",
-    "sharingWith": "Compartilhando \"{{label}}\" com {{name}}…",
+    "nowShares": "{{name}} agora compartilha “{{label}}”",
+    "sharingWith": "Compartilhando “{{label}}” com {{name}}…",
     "keepsOwn": "{{name}} agora tem a própria lista \"{{label}}\"",
-    "stopping": "Parando de compartilhar \"{{list}}\"…",
+    "stopping": "Parando de compartilhar “{{list}}”…",
     "stoppingWith": "Parando de compartilhar \"{{label}}\" com {{name}}…",
-    "stopped": "Parou de compartilhar \"{{list}}\"",
-    "nowSharingWith": "Agora compartilhando \"{{list}}\" com {{servers}}",
-    "sharingBusy": "Compartilhando \"{{list}}\"…"
+    "stopped": "Parou de compartilhar “{{list}}”",
+    "nowSharingWith": "Agora compartilhando “{{list}}” com {{servers}}",
+    "sharingBusy": "Compartilhando “{{list}}”…"
   },
   "ago": {
     "justNow": "agora mesmo",
@@ -264,11 +266,11 @@
     "moderator": "Moderador"
   },
   "inMinutes_one": "em {{count}} minuto",
-  "inMinutes_other": "em {{count}} minutos",
   "inMinutes_many": "em {{count}} minutos",
+  "inMinutes_other": "em {{count}} minutos",
   "inHours_one": "em {{count}} hora",
-  "inHours_other": "em {{count}} horas",
   "inHours_many": "em {{count}} horas",
+  "inHours_other": "em {{count}} horas",
   "untilNow": "agora",
   "memberRole": "Cargo de {{name}}"
 }

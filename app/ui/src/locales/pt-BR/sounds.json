@@ -1,7 +1,7 @@
 {
-  "addedTracks_one": "{{count}} faixa adicionada. Toca a partir do próximo mapa.",
-  "addedTracks_many": "{{count}} faixas adicionadas. Tocam a partir do próximo mapa.",
-  "addedTracks_other": "{{count}} faixas adicionadas. Tocam a partir do próximo mapa.",
+  "addedTracks_one": "{{count}} faixa adicionada. Ela toca a partir do próximo mapa.",
+  "addedTracks_many": "{{count}} faixas adicionadas. Elas tocam a partir do próximo mapa.",
+  "addedTracks_other": "{{count}} faixas adicionadas. Elas tocam a partir do próximo mapa.",
   "adding": "Adicionando…",
   "announcer": "Locutor",
   "appliesNextStart": "As mudanças valem na próxima vez que o jogo iniciar.",
@@ -120,6 +120,8 @@
   "moved": "Movido",
   "nameOn": "{{name}} ligado",
   "nameOff": "{{name}} desligado",
+  "turningOn": "Ligando {{name}}…",
+  "turningOff": "Desligando {{name}}…",
   "byAuthor": "por {{author}}",
   "nextMapNote": "As mudanças de som começam no próximo mapa.",
   "turning": {

@@ -142,5 +142,9 @@
   "textureCountMatchingMaps_many": "{{count}} texturas com \"{{query}}\" nos mapas",
   "textureCountMatchingMaps_other": "{{count}} texturas com \"{{query}}\" nos mapas",
   "mapsScopeSuffix": " · texturas que os mapas carregam dentro deles",
-  "andMore": "e mais {{count}}"
+  "andMore": "e mais {{count}}",
+  "no3d": "Este computador não consegue desenhar 3D aqui.",
+  "view3dStopped": "A vista 3D fica parando neste computador. Seu trabalho está seguro.",
+  "tryAgain": "Tentar de novo",
+  "resetView": "Redefinir vista"
 }

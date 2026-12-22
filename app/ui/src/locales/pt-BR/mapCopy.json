@@ -27,8 +27,8 @@
     "copy": "Copiar",
     "close": "Fechar",
     "copyToServers_one": "Copiar para {{count}} servidor",
-    "copyToServers_other": "Copiar para {{count}} servidores",
-    "copyToServers_many": "Copiar para {{count}} servidores"
+    "copyToServers_many": "Copiar para {{count}} servidores",
+    "copyToServers_other": "Copiar para {{count}} servidores"
   },
   "copyFromGame": {
     "copyingMapsTo": "Copiando mapas para {{name}}…",
@@ -50,11 +50,11 @@
     "copying": "Copiando…",
     "close": "Fechar",
     "pickedSize_one": "{{count}} mapa, {{size}}",
-    "pickedSize_other": "{{count}} mapas, {{size}}",
     "pickedSize_many": "{{count}} mapas, {{size}}",
+    "pickedSize_other": "{{count}} mapas, {{size}}",
     "copyMaps_one": "Copiar {{count}} mapa",
-    "copyMaps_other": "Copiar {{count}} mapas",
-    "copyMaps_many": "Copiar {{count}} mapas"
+    "copyMaps_many": "Copiar {{count}} mapas",
+    "copyMaps_other": "Copiar {{count}} mapas"
   },
   "copyNote": {
     "playersDownloadEachMapThe": "Os jogadores baixam cada mapa na primeira vez que ele roda. Coleções grandes baixam devagar, a não ser que o servidor tenha Downloads rápidos (Rotação e extras, Downloads rápidos)."
@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Copiando {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} mapa desta rotação não está neste servidor.",
+    "notOnServer_many": "{{count}} mapas desta rotação não estão neste servidor.",
+    "notOnServer_other": "{{count}} mapas desta rotação não estão neste servidor.",
+    "yourGameHas": "Seu jogo tem {{maps}}.",
+    "copyThem": "Copiar",
+    "notInYourGame_one": "Também não está no seu jogo:",
+    "notInYourGame_many": "Também não estão no seu jogo:",
+    "notInYourGame_other": "Também não estão no seu jogo:",
+    "gameBananaPage": "Página no GameBanana",
+    "getMaps": "Baixar mapas",
+    "getMapsNote": "encontra os mapas para este servidor.",
+    "added": "Adicionados do seu jogo para esta rotação:",
+    "remove": "Remover",
+    "removing": "Removendo…",
+    "removed": "Removidos: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} está rodando, e {{count}} dos mapas dele não está neste servidor.",
+    "notOnServer_many": "{{mode}} está rodando, e {{count}} dos mapas dele não estão neste servidor.",
+    "notOnServer_other": "{{mode}} está rodando, e {{count}} dos mapas dele não estão neste servidor.",
+    "notOnServerBefore_one": "{{count}} dos mapas de {{mode}} não está neste servidor.",
+    "notOnServerBefore_many": "{{count}} dos mapas de {{mode}} não estão neste servidor.",
+    "notOnServerBefore_other": "{{count}} dos mapas de {{mode}} não estão neste servidor.",
+    "copiedWhenSwitching": "Eles são copiados para o servidor durante a troca.",
+    "copyAfter": "Copie-os pela página Modos depois da troca.",
+    "rotation": "A rotação dele fica em Rotação e extras ›"
   }
 }
