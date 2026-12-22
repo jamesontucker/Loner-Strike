@@ -580,6 +580,11 @@ purged) -> check/clean first when Ubuntu returns.
 (coordinator asked). winfix does ssh-only prep meanwhile (installer verified, game backup, pristine manifest), polls 2 h. No credentials hunted or logon changed.
 ## winfix r65 bench pass STARTED (owner signed in nerv on the console, Steam running): installer verified, game backed up, pristine manifest 2,963 = r64's; 1.1.0
 Everything setup running; then r65 over it + Update all + checklist incl. F9.
+## ZE VERDICT (sniper, same-session, sha-checked): dustwood r13c 3/5 vs ls31 2/4 escapes; glacial r13c 5/6 vs ls31 4/7; pooled with the r14-t runs r13 16/21 vs
+r14/ls31 11/19, Fisher p 0.31 (dustwood 0.42, glacial 0.58) -> noise by the stats, though the lean is consistently the same way. 0 dumps/errors, stuck and frame
+times alike, no nav error lines. Deaths: trigger_hurt = each map's single escape nuke (start-off, dmg 99999) + a few worldspawn falls on glacial on both. Code
+reach: nav loader no-op, InHurt (new) false during play (the only trigger_hurt starts off), AWP behind Mode(), hold-fire r13 order, plans/Career-only, tags.
+No loader fix, no ls32. Run folders ~/loner-strike-bench/snipe14/zeab/Z-*, tools zecmp.py / navcheck.py.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
