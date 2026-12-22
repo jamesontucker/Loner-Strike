@@ -1271,13 +1271,20 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   <section class="creations" id="creations" aria-labelledby="creations-title">
     <div class="wrap">
       <h2 id="creations-title">Made by players</h2>
-      <p class="lead">Maps, game modes and prefabs that players made in Loner-Strike and shared on GameBanana. Install any of them in a click from the app's Community tab, or browse them on GameBanana.</p>
+      <p class="lead">Maps, game modes, skins, weapons, drills and more that players made in Loner-Strike and shared on GameBanana. Install any of them in a click from the app's Community tab, or browse them on GameBanana.</p>
       <div class="cr-bar" hidden>
         <div class="cr-seg" role="group" aria-label="What to show">
           <button type="button" aria-pressed="true" data-kind="">All</button>
           <button type="button" aria-pressed="false" data-kind="map">Maps</button>
           <button type="button" aria-pressed="false" data-kind="mode">Modes</button>
           <button type="button" aria-pressed="false" data-kind="prefab">Prefabs</button>
+          <button type="button" aria-pressed="false" data-kind="spray">Sprays</button>
+          <button type="button" aria-pressed="false" data-kind="texture">Textures</button>
+          <button type="button" aria-pressed="false" data-kind="creature">Creatures</button>
+          <button type="button" aria-pressed="false" data-kind="weapon">Weapons</button>
+          <button type="button" aria-pressed="false" data-kind="class">Classes</button>
+          <button type="button" aria-pressed="false" data-kind="skin">Skins</button>
+          <button type="button" aria-pressed="false" data-kind="drill">Drills</button>
         </div>
         <div class="cr-seg" role="group" aria-label="Order">
           <button type="button" aria-pressed="true" data-sort="picks">Popular</button>
@@ -1651,7 +1658,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   }
 
   // Made by players: Community's index (what the app lists), read-only. Asked once, when the
-  // section comes near the screen. Only listed maps, Studio modes and prefabs; every text goes
+  // section comes near the screen. Every kind the app lists (community.rs Kind), listed ones only; every text goes
   // in as text, pictures only from https, links built from GameBanana's numbers.
   {
     let INDEX_URL = "https://dl.lonerstrike.com/community/index.json";
@@ -1660,7 +1667,12 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       const q = new URLSearchParams(location.search).get("community");
       if (q) INDEX_URL = q;
     }
-    const KINDS = { map: "Map", mode: "Studio mode", prefab: "Prefab" };
+    // the app's kinds, labels and order (community.rs Kind; Community.tsx's filter, community.json kinds)
+    const KINDS = { map: "Map", mode: "Game mode", prefab: "Prefab", spray: "Spray", texture: "Texture", creature: "Creature", weapon: "Weapon", class: "Class", skin: "Skin", drill: "Drill" };
+    const PLURAL = { map: "maps", mode: "game modes", prefab: "prefabs", spray: "sprays", texture: "textures", creature: "creatures", weapon: "weapons", class: "classes", skin: "skins", drill: "drills" };
+    const DRILLS = { grenades: "Grenades", aim: "Aim", targets: "Targets", dm: "Deathmatch", prefire: "Prefire", retake: "Retakes", execute: "Executes", custom: "Custom" }; // (practice.json kind)
+    const GUNS = { ak47: "AK-47", m4a1: "M4A1", awp: "AWP", deagle: "Desert Eagle", usp: "USP", glock18: "Glock", p228: "P228", elite: "Dual Elites", fiveseven: "Five-SeveN", scout: "Scout", famas: "FAMAS", galil: "Galil", aug: "AUG", sg552: "SG 552", sg550: "SG 550", g3sg1: "G3SG1", m3: "M3", xm1014: "XM1014", mac10: "MAC-10", tmp: "TMP", mp5navy: "MP5", ump45: "UMP45", p90: "P90", m249: "M249", knife: "Knife", hegrenade: "HE grenade", flashbang: "Flashbang", smokegrenade: "Smoke grenade", c4: "C4" };
+    const isSpray = (it) => String(it.model || "").toLowerCase() === "spray";
     const GAMES = { cstrike: "CS 1.6", czero: "Condition Zero" };
     const BOTS = { great: "Bots play this well", ok: "Bots are so-so", weak: "Best with a friend", none: "Solo, no bots" }; // (the app's words, games.ts BOT_NOTE)
     const RISK = { server_commands: "Runs server commands", amx_commands: "Runs AMX Mod X commands", plugin_calls: "Calls other plugins", kicks_players: "Can kick players" };
@@ -1732,12 +1744,17 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
         for (const m of (it.mode.maps || []).slice(0, 3)) tag(m);
       }
       if (it.kind === "mode" && BOTS[it.bots]) tag(BOTS[it.bots], it.bots === "great" ? "good" : "");
+      if (it.kind === "skin" && it.skin && typeof it.skin.weapon === "string" && it.skin.weapon) tag(`For ${GUNS[it.skin.weapon.replace(/^weapon_/, "")] || words(it.skin.weapon.replace(/^weapon_/, ""))}`);
+      if (it.kind === "drill" && it.drill) {
+        if (DRILLS[it.drill.kind]) tag(DRILLS[it.drill.kind]);
+        if (typeof it.drill.map === "string" && it.drill.map) tag(it.drill.map === "*" ? "Any map" : it.drill.map);
+      }
       if (tags.childElementCount) body.append(tags);
       const acts = el("div", "cr-acts");
       const gb = Number(it.gb);
       if (Number.isInteger(gb) && gb > 0) {
         const a = el("a", "btn", "View on GameBanana");
-        a.href = `https://gamebanana.com/${it.model === "spray" ? "sprays" : "mods"}/${gb}`;
+        a.href = `https://gamebanana.com/${isSpray(it) ? "sprays" : "mods"}/${gb}`;
         a.target = "_blank";
         a.rel = "noopener";
         a.dataset.event = "Community: GameBanana";
@@ -1749,7 +1766,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       const get = el("a", "btn", "Get Loner-Strike");
       get.href = "#get";
       get.dataset.event = "Community: Get Loner-Strike";
-      const model = it.model === "spray" ? "spray" : "mod";
+      const model = isSpray(it) ? "spray" : "mod";
       if (Number.isInteger(gb) && gb > 0 && !window.matchMedia("(pointer: coarse)").matches) {
         const open = el("a", "btn primary", "Open in Loner-Strike");
         open.href = `loner-strike://community/${model}/${gb}`;
@@ -1788,7 +1805,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       list = list.slice().sort(sort === "new" ? (a, b) => (b.added || 0) - (a.added || 0) : (a, b) => (b.featured - a.featured) || (b.updated || 0) - (a.updated || 0));
       grid.replaceChildren(...list.slice(0, shown).map(card));
       more.hidden = list.length <= shown;
-      if (!list.length) say(items.length ? `No ${KINDS[kind].toLowerCase()}s yet.` : "Nothing shared yet. Make a map or a game mode in Loner-Strike, share it from the Community tab, and it shows up here.", !items.length);
+      if (!list.length) say(kind ? `No ${PLURAL[kind]} shared yet: be the first.` : "Nothing shared yet. Make a map, a game mode, a skin or anything else in Loner-Strike, share it from the Community tab, and it shows up here.", true);
       else msg.hidden = true;
     };
     const load = async () => {
@@ -1804,7 +1821,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       } catch {
         items = [];
       }
-      bar.hidden = !items.length;
+      bar.hidden = false; // (every kind stays: an empty one says so)
       draw();
     };
     for (const b of section.querySelectorAll("[data-kind]")) b.addEventListener("click", () => {
