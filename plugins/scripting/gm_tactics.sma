@@ -61,6 +61,8 @@ public plugin_init()
 	register_cvar("gm_career_trust", "50")
 	register_cvar("gm_career_calls", "")
 	register_clcmd("say_team", "cmd_say")
+	register_srvcmd("gm_tactics_selftest", "cmd_selftest")
+	register_srvcmd("gm_tactics_resolve", "cmd_resolve")
 	set_task(1.0, "task_now", 0, _, _, "b")
 }
 
@@ -323,14 +325,24 @@ public tactics_said(id, const said[])
 		new p = get_cvar_pointer("gm_botchat_obey")
 		new odds = ODDS[p ? clamp(get_pcvar_num(p), 0, 3) : 2]
 		friend_odds(id, team, odds)
-		formatex(cmd, charsmax(cmd), "ls_plan call %s %d %s", side[team], odds, msg[len])
+		// (the words as people say them - "b rush" - to the plan's own name, "Eco rush B": resolve_plan)
+		new name[64]
+		resolve_plan(team, msg[len], name, charsmax(name))
+		formatex(cmd, charsmax(cmd), "ls_plan call %s %d %s", side[team], odds, name)
 		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
 		{
 			// (a Career night where you call: a plan call that matches nothing for this side gets an
 			// answer, not silence; only a clear call, "lets do X" / "plan X", never chat like "do it";
-			// a bot caller says "we dont have that one" in his own words; N-08)
-			if (!caller && equal(res, "none") && (i < 7 || equal(DO[i], "plan ")) && get_cvar_pointer("gm_scrim_career") && get_cvar_num("gm_scrim_career"))
-				client_print(id, print_chat, "%L", id, "TAC_NO_PLAN", msg[len])
+			// a bot caller says "we dont have that one" in his own words; N-08) - and what can be called
+			if (equal(res, "none") && (i < 7 || equal(DO[i], "plan ")) && get_cvar_pointer("gm_scrim_career") && get_cvar_num("gm_scrim_career"))
+			{
+				new boss = caller ? caller : career_caller_down(id, team)
+				if (boss)
+					caller_says(boss, id, team, "we dont have that one")
+				else
+					client_print(id, print_chat, "%L", id, "TAC_NO_PLAN", msg[len])
+				tell_callable(id, team)
+			}
 			return 0
 		}
 		// (a suggestion still waiting for a dead caller is over: this call is the side's now)
@@ -350,6 +362,290 @@ public tactics_said(id, const said[])
 	return 0
 }
 
+// ---- the words people use for a plan, to the plan's own name ----------------------------------------
+// People call plans the way they talk: "b rush" for "Eco rush B", "long" for "Force long A", "cat stack" for
+// "Rival pistol cat stack". The brain only takes a plan's whole name (or one that's in what was said), so a
+// call is put into its name here first: the side's plans tonight (the brain's file: bot_ls_plans_file's, else the
+// map's own, else the fallback book - P::ReadFile), each word said found in the name (in any order, short forms
+// too: "mid" middle, "cat" catwalk), the one with the fewest other words. Nothing like it: the words go as said,
+// and the answer says what can be called (tell_callable).
+
+#define MAX_SIDE_PLANS 64
+new g_SidePlans[MAX_SIDE_PLANS][64], g_SidePlanPistol[MAX_SIDE_PLANS], g_SidePlanN
+
+// The side's plans in the brain's file now (1 T, 2 CT), into g_SidePlans; how many
+side_plans(team)
+{
+	g_SidePlanN = 0
+	new map[64], file[32], v[40], path[128]
+	get_mapname(map, charsmax(map))
+	new p = get_cvar_pointer("bot_ls_plans_file")
+	if (p)
+		get_pcvar_string(p, v, charsmax(v))
+	new n
+	for (new i = 0; v[i] && n < charsmax(file); i++)
+		if (isalnum(v[i]) || v[i] == '_')
+			file[n++] = v[i]
+	file[n] = 0
+	if (file[0])
+	{
+		formatex(path, charsmax(path), "maps/%s.%s.lsp", map, file)
+		return read_side_plans(path, team)
+	}
+	formatex(path, charsmax(path), "maps/%s.lsp", map)
+	if (read_side_plans(path, team))
+		return g_SidePlanN
+	p = get_cvar_pointer("bot_ls_plans_fallback")
+	v[0] = 0
+	if (p)
+		get_pcvar_string(p, v, charsmax(v))
+	if (!v[0] || containi(v, "/") != -1 || containi(v, "\") != -1 || containi(v, ".") != -1)
+		return 0
+	formatex(path, charsmax(path), "maps/%s.%s.lsp", map, v)
+	return read_side_plans(path, team)
+}
+
+read_side_plans(const path[], team)
+{
+	g_SidePlanN = 0
+	new f = fopen(path, "rt")
+	if (!f)
+		return 0
+	new line[512], want[8]
+	copy(want, charsmax(want), team == 1 ? "plan t " : "plan ct ")
+	while (g_SidePlanN < MAX_SIDE_PLANS && fgets(f, line, charsmax(line)))
+	{
+		if (!equal(line, want, strlen(want)))
+			continue
+		new at = contain(line, " name=")
+		if (at == -1)
+			continue
+		new name[64]
+		copy(name, charsmax(name), line[at + 6])
+		trim(name)
+		if (!name[0])
+			continue
+		new bool:dup = false
+		for (new k = 0; k < g_SidePlanN; k++)
+			if (equal(g_SidePlans[k], name))
+				dup = true
+		if (dup)
+			continue
+		copy(g_SidePlans[g_SidePlanN], charsmax(g_SidePlans[]), name)
+		g_SidePlanPistol[g_SidePlanN] = contain(line, " when=pistol") != -1
+		g_SidePlanN++
+	}
+	fclose(f)
+	return g_SidePlanN
+}
+
+// A name or what was said as plain words: lowercase letters and digits, one space between
+plain_words(const from[], out[], len)
+{
+	new n
+	for (new i = 0; from[i] && n < len; i++)
+	{
+		new c = from[i]
+		if (c >= 'A' && c <= 'Z')
+			c += 32
+		if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
+			out[n++] = c
+		else if (n && out[n - 1] != ' ')
+			out[n++] = ' '
+	}
+	while (n && out[n - 1] == ' ')
+		n--
+	out[n] = 0
+}
+
+// Whether a word said is this word of a plan's name: the same, one a short form of the other ("tunnel"
+// "tunnels", "cat" "catwalk", "mid" "middle"), or a word people use for it
+bool:word_is(const said[], const name[])
+{
+	if (equal(said, name))
+		return true
+	new ls = strlen(said), ln = strlen(name)
+	if (ls >= 3 && ln >= 3 && (equal(name, said, ls) || equal(said, name, ln)))
+		return true
+	static const SAME[][][] = { { "middle", "mid" }, { "catwalk", "cat" }, { "tunnel", "tuns" }, { "tunnels", "tuns" }, { "bombsite", "site" }, { "apartments", "apps" }, { "apartments", "apts" }, { "fast", "rush" } }
+	for (new i = 0; i < sizeof SAME; i++)
+		if ((equal(said, SAME[i][0]) && equal(name, SAME[i][1])) || (equal(said, SAME[i][1]) && equal(name, SAME[i][0])))
+			return true
+	return false
+}
+
+// Words that say nothing about which plan: left out of the match
+bool:filler(const w[])
+{
+	static const F[][] = { "the", "an", "plan", "play", "strat", "please", "pls", "plz", "now", "this", "round", "it", "we", "us", "go", "lets", "do", "one", "that", "again", "then" }
+	for (new i = 0; i < sizeof F; i++)
+		if (equal(w, F[i]))
+			return true
+	return false
+}
+
+// What was said, as the side's plan whose name has every word of it (the fewest other words wins); else the
+// words as said. True when a plan was found
+bool:resolve_plan(team, const said[], out[], olen)
+{
+	copy(out, olen, said)
+	if (!side_plans(team))
+		return false
+	return resolve_in(said, out, olen)
+}
+
+// resolve_plan over the plans in g_SidePlans
+bool:resolve_in(const said[], out[], olen)
+{
+	copy(out, olen, said)
+	new s[96]
+	plain_words(said, s, charsmax(s))
+	if (!s[0])
+		return false
+	new words[12][24], nw
+	{
+		new rest[96], w[24]
+		copy(rest, charsmax(rest), s)
+		while (rest[0] && nw < sizeof words)
+		{
+			strtok2(rest, w, charsmax(w), rest, charsmax(rest), ' ', TRIM_FULL)
+			// ("a" is a site, never a filler)
+			if (w[0] && !filler(w))
+				copy(words[nw++], charsmax(words[]), w)
+		}
+	}
+	new best = -1, bestExtra = 999
+	for (new k = 0; k < g_SidePlanN; k++)
+	{
+		new name[96]
+		plain_words(g_SidePlans[k], name, charsmax(name))
+		// (the whole name said, or said in a longer line: the brain's own match, kept)
+		new ps[100], pn[100]
+		formatex(ps, charsmax(ps), " %s ", s)
+		formatex(pn, charsmax(pn), " %s ", name)
+		if (equal(name, s) || (strlen(name) >= 3 && contain(ps, pn) != -1))
+		{
+			copy(out, olen, g_SidePlans[k])
+			return true
+		}
+		if (!nw)
+			continue
+		new nwords[16][24], nn
+		{
+			new rest[96], w[24]
+			copy(rest, charsmax(rest), name)
+			while (rest[0] && nn < sizeof nwords)
+			{
+				strtok2(rest, w, charsmax(w), rest, charsmax(rest), ' ', TRIM_FULL)
+				if (w[0])
+					copy(nwords[nn++], charsmax(nwords[]), w)
+			}
+		}
+		new bool:all = true
+		for (new i = 0; i < nw && all; i++)
+		{
+			new bool:found = false
+			for (new j = 0; j < nn && !found; j++)
+				found = word_is(words[i], nwords[j])
+			all = found
+		}
+		// (fewer other words wins; a pistol-round plan only when nothing else is like it, an eco round's only when
+		// "eco" was said or nothing else is: "long" is the gun round's long take)
+		new bool:eco = false, bool:saidEco = false
+		for (new j = 0; j < nn; j++)
+			if (equal(nwords[j], "eco"))
+				eco = true
+		for (new i = 0; i < nw; i++)
+			if (equal(words[i], "eco"))
+				saidEco = true
+		new extra = nn - nw + (g_SidePlanPistol[k] ? 50 : 0) + (eco && !saidEco ? 10 : 0)
+		if (all && extra < bestExtra)
+		{
+			best = k
+			bestExtra = extra
+		}
+	}
+	if (best < 0)
+		return false
+	copy(out, olen, g_SidePlans[best])
+	return true
+}
+
+// gm_tactics_resolve <t|ct> <words>: the plan a call with those words runs tonight (the side's plans in the brain's file)
+public cmd_resolve()
+{
+	new side[4], words[96], out[64]
+	read_argv(1, side, charsmax(side))
+	read_args(words, charsmax(words))
+	remove_quotes(words)
+	trim(words)
+	new at = contain(words, " ")
+	new n = side_plans(equali(side, "ct") ? 2 : 1)
+	new bool:found = at > 0 && resolve_in(words[at + 1], out, charsmax(out))
+	server_print("gm_tactics_resolve: %d plans; ^"%s^" -> %s^"%s^"", n, at > 0 ? words[at + 1] : "", found ? "" : "nothing like it, as said: ", out)
+	return PLUGIN_HANDLED
+}
+
+// gm_tactics_selftest: the words people use, to dust2's plan names (the era book's own)
+public cmd_selftest()
+{
+	static const NAMES[][] = { "Pistol long A", "compLexity default split", "Eco rush B", "Eco rush long", "Force long A", "Rival pistol cat stack", "Rival B tunnels creep", "SK B all five", "3D fake B split to B", "Cat open", "2-1-2 strong B", "Eco stack B", "Anti-eco: start deep", "Verge: AWPs pick mid" }
+	static const PISTOL[] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0 }
+	// said, the plan it should be ("" none)
+	static const CASES[][][] = {
+		{ "b rush", "Eco rush B" }, { "rush b", "Eco rush B" }, { "fast b", "Eco rush B" }, { "lets do the b rush", "Eco rush B" },
+		{ "long", "Force long A" }, { "long a", "Force long A" }, { "cat stack", "Rival pistol cat stack" }, { "b tunnels", "Rival B tunnels creep" },
+		{ "tuns creep", "Rival B tunnels creep" }, { "split", "compLexity default split" }, { "all five b", "SK B all five" }, { "anti eco", "Anti-eco: start deep" },
+		{ "Eco rush B", "Eco rush B" }, { "awps pick middle", "Verge: AWPs pick mid" }, { "eco stack b please", "Eco stack B" }, { "catwalk open", "Cat open" },
+		{ "pistol long a", "Pistol long A" }, { "c rush", "" }, { "dance party", "" }
+	}
+	g_SidePlanN = 0
+	for (new i = 0; i < sizeof NAMES; i++)
+	{
+		copy(g_SidePlans[i], charsmax(g_SidePlans[]), NAMES[i])
+		g_SidePlanPistol[i] = PISTOL[i]
+		g_SidePlanN++
+	}
+	new pass, fail, out[64]
+	for (new i = 0; i < sizeof CASES; i++)
+	{
+		new bool:found = resolve_in(CASES[i][0], out, charsmax(out))
+		new bool:ok = CASES[i][1][0] ? (found && equal(out, CASES[i][1])) : !found
+		if (ok)
+			pass++
+		else
+		{
+			fail++
+			server_print("gm_tactics selftest FAIL: ^"%s^" -> %s (want %s)", CASES[i][0], found ? out : "nothing", CASES[i][1][0] ? CASES[i][1] : "nothing")
+		}
+	}
+	server_print("gm_tactics selftest: %d passed, %d failed", pass, fail)
+	g_SidePlanN = 0
+	return PLUGIN_HANDLED
+}
+
+// The plans that can be called on this side, a few, in the person's chat (TAC_CAN_CALL): after a call or a
+// suggestion that matched none
+tell_callable(id, team)
+{
+	if (!is_user_connected(id) || !side_plans(team))
+		return
+	new list[160], n
+	for (new pass = 0; pass < 2 && n < 4; pass++)
+		for (new k = 0; k < g_SidePlanN && n < 4; k++)
+		{
+			// (the gun-round plans first)
+			if (g_SidePlanPistol[k] != (pass == 1))
+				continue
+			if (n)
+				add(list, charsmax(list), ", ")
+			add(list, charsmax(list), g_SidePlans[k])
+			n++
+		}
+	if (n)
+		client_print(id, print_chat, "%L", id, "TAC_CAN_CALL", list)
+}
+
 // A suggestion to the caller, alive: he takes it (gm_career_trust's odds) or not, and says so in team chat
 suggest_now(id, team, caller, const plan[])
 {
@@ -364,10 +660,13 @@ suggest_now(id, team, caller, const plan[])
 		career_count()
 		return
 	}
-	formatex(cmd, charsmax(cmd), "ls_plan call %s 100 %s", side[team], plan)
+	new name[64]
+	resolve_plan(team, plan, name, charsmax(name))
+	formatex(cmd, charsmax(cmd), "ls_plan call %s 100 %s", side[team], name)
 	if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
 	{
 		caller_says(caller, id, team, "we dont have that one")
+		tell_callable(id, team)
 		career_count()
 		return
 	}

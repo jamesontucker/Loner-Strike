@@ -4909,6 +4909,38 @@ mod tests {
         crate::game::Game::with_app_dir(&root.join("hl"), "cstrike", &root.join("app"))
     }
 
+    /// winfix r65: a new clan's call box listed no plans (the plans its players had run: knows.rs, none yet). The
+    /// list is tonight's plays for each side (api_trail), the very names the night's plan files give the brain, so a
+    /// call from the list is one it runs
+    #[test]
+    fn a_new_clans_call_list_is_tonights_plays() {
+        let root = std::env::temp_dir().join(format!("ls-career-calllist-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let mut c = new_career("c-calllist", "cstrike", 1);
+        assert_eq!(knows::view(&c)["plans"], json!([]), "a new clan's players have run no plan");
+        let id = c.nights.iter().find(|n| n.kind != "tryout").unwrap().id.clone();
+        c.night_mut(&id).unwrap().map = "de_trailtest".into();
+        let n = c.night(&id).unwrap().clone();
+        let g = trail_game(&root, "de_trailtest", Some(true));
+        night::write_files(None, &g.dir, &g.data, &c, &n).unwrap();
+        assert_eq!(plans_into_game(&g, &c, &n).unwrap(), None);
+        let v = trail_tonight(Some(&g), &c, &n);
+        for (file, side, key) in [(playbook::FILE_A, "t", "t"), (playbook::FILE_B, "ct", "ct")] {
+            let text = std::fs::read_to_string(g.dir.join(format!("maps/de_trailtest.{file}.lsp"))).unwrap();
+            let (t, _) = crate::tools::tactics::format::parse(&text).unwrap();
+            let mut want: Vec<String> = vec![];
+            for p in t.plans.iter().filter(|p| p.side == side) {
+                if !want.contains(&p.name) {
+                    want.push(p.name.clone());
+                }
+            }
+            let got: Vec<String> = v[key].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect();
+            assert!(!got.is_empty(), "{key}: {v}");
+            assert_eq!(got, want, "{key}: the list is the night's {side} plans");
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
     /// The plan trail's data reaches the game on a Career night played here: the two plan files
     /// and plans=1 in the match file (gm_scrim points the brain at them, gm_trail asks it the way);
     /// on a map the bots have no plans for, nothing is written and the Match night page and the

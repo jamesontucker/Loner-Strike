@@ -147,6 +147,7 @@ export function careerModel(v: View, t: T, samples: number[] = [], callerDown = 
     callerDown: !!caller && callerDown,
     plan: live?.plan?.replace(/^!/, ""),
     pos: v.role?.pos ? t(`lineup.pos.${v.role.pos}`) : "",
+    part: live?.you || undefined,
     pauses: typeof live?.pauses === "number" ? live.pauses : null,
     elsewhere,
     waiting: v.waiting,
@@ -271,7 +272,7 @@ export default function LiveOverlay() {
               else toast(t("overlay2.panel.timeoutCalled"));
             }, t("overlay2.saving")),
         }}
-        callBox={view && c ? () => <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} down={callerDown} /> : undefined}
+        callBox={view && c ? () => <CallBox c={c} plans={view.knows?.plans ?? []} night={nightNow?.id} side={view.live?.side} caller={view.role?.caller ?? "you"} down={callerDown} /> : undefined}
       />
     </div>
   );

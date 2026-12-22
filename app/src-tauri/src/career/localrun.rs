@@ -377,6 +377,21 @@ async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, l
     assert_eq!(n.state, "done", "{label}: the result came back into the career");
     assert!(check.status.success(), "{label}: teamcheck failed");
     let evidence = check_calls(calls, &out, n, &driver.said, label);
+    // the call box's list (api_trail, the overlay's and the Match night page's): tonight's plays for each side, the
+    // very plans of the night's files in the game - a new clan's too (winfix r65: empty, its players had run none)
+    let list = super::trail_tonight(Some(&*g), &c, n);
+    for (file, side) in [(super::playbook::FILE_A, "t"), (super::playbook::FILE_B, "ct")] {
+        let text = std::fs::read_to_string(g.dir.join(format!("maps/{}.{file}.lsp", n.map))).unwrap_or_default();
+        let mut want: Vec<String> = vec![];
+        for p in crate::tools::tactics::format::parse(&text).map(|(t, _)| t.plans).unwrap_or_default() {
+            if p.side == side && !want.contains(&p.name) {
+                want.push(p.name);
+            }
+        }
+        let got: Vec<String> = list[side].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
+        println!("{label}: call list {side} {} plans: {:?}", got.len(), got.iter().take(4).collect::<Vec<_>>());
+        assert!(!got.is_empty() && got == want, "{label}: the call list for {side} isn't the night's plans: {got:?} vs {want:?}");
+    }
     json!({"night": n.id, "kind": n.kind, "score": n.result.as_ref().map(|o| o.score), "lines": lines, "calls": evidence})
 }
 
@@ -431,6 +446,13 @@ struct Said {
     how: &'static str,
     /// gm_career_calls (suggested taken overruled) right after it was said
     calls: String,
+    /// the words said for the plan ("own words": as a person says it, "b rush" for "Eco rush B"; else its name)
+    words: String,
+    /// the side's plan in the brain (ls_plan_t/ct) and in the night's live feed (career_live.json: the overlay's
+    /// Plan line), just before it was said and 3 s after; and your part in the feed after (the overlay's You line)
+    brain: [String; 2],
+    shown: [String; 2],
+    part: String,
 }
 
 struct Driver {
@@ -456,8 +478,8 @@ impl Driver {
         let k = self.said.len();
         let plan = match self.calls {
             Calls::Coach => [("suggest", "typed"), ("suggest", "voice"), ("suggest", "overlay"), ("overrule", "voice"), ("suggest", "typed"), ("suggest", "voice"), ("suggest", "overlay"), ("overrule", "overlay")].get(k).copied(),
-            Calls::BotCaller => [("suggest", "typed"), ("suggest", "voice"), ("overrule", "typed"), ("suggest", "overlay"), ("suggest", "typed"), ("suggest", "voice")].get(k).copied(),
-            Calls::You => [("call", "typed"), ("call", "voice"), ("call", "typed, bot chat off"), ("call", "overlay"), ("call", "voice, bot chat off"), ("call", "typed"), ("call", "typed")].get(k).copied(),
+            Calls::BotCaller => [("suggest", "typed"), ("suggest", "voice"), ("overrule", "typed, own words"), ("suggest", "overlay"), ("suggest", "typed"), ("suggest", "voice")].get(k).copied(),
+            Calls::You => [("call", "typed"), ("call", "typed, own words"), ("call", "voice"), ("call", "typed, bot chat off"), ("call", "overlay"), ("call", "voice, bot chat off"), ("call", "typed")].get(k).copied(),
         };
         plan
     }
@@ -488,7 +510,17 @@ impl Driver {
         }
         // (a different plan each time, so each call is its own in the picks)
         let plan = names[self.said.len() % names.len()].clone();
-        let words = if kind == "suggest" { format!("suggest {plan}") } else { format!("lets do {plan}") };
+        // (in a person's own words: the plan's words but its first of three or more, the other way round - "b rush"
+        // for "Eco rush B", "a long" for "Force long A"; gm_tactics finds the plan they mean)
+        let said_plan = if how.ends_with("own words") { own_words(&plan) } else { plan.clone() };
+        let words = if kind == "suggest" { format!("suggest {said_plan}") } else { format!("lets do {said_plan}") };
+        let ours = if side == "CT" { "ls_plan_ct" } else { "ls_plan_t" };
+        let feed = |d: &Path| -> (String, String) {
+            let v = std::fs::read_to_string(d.join(night::LIVE_FILE)).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).unwrap_or(Value::Null);
+            (v["plan"].as_str().unwrap_or("").to_string(), v["you"].as_str().unwrap_or("").to_string())
+        };
+        let brain0 = cvar(g, ours);
+        let (shown0, _) = feed(&self.data);
         let chat = if self.calls == Calls::Coach { "say" } else { "say_team" };
         // (a person with "Bots answer your chat" Off)
         let off = how.ends_with("bot chat off");
@@ -522,8 +554,10 @@ impl Driver {
             let _ = g.rcon.send(&format!("gm_botchat_humans {}", if was.is_empty() { "1" } else { &was }));
         }
         let calls = cvar(g, "gm_career_calls");
-        println!("round {round} ({side}): {kind} {plan:?} ({how}) -> calls {calls:?} ls_plan_ev {:?} now T {:?} CT {:?}", cvar(g, "ls_plan_ev"), cvar(g, "ls_plan_t"), cvar(g, "ls_plan_ct"));
-        self.said.push(Said { round, side, kind, plan, how, calls });
+        let brain1 = cvar(g, ours);
+        let (shown1, part) = feed(&self.data);
+        println!("round {round} ({side}): {kind} {plan:?} as {said_plan:?} ({how}) -> calls {calls:?} ls_plan_ev {:?}; plan in the brain {brain0:?} -> {brain1:?}, in the feed {shown0:?} -> {shown1:?}, you {part:?}", cvar(g, "ls_plan_ev"));
+        self.said.push(Said { round, side, kind, plan, how, calls, words: said_plan, brain: [brain0, brain1], shown: [shown0, shown1], part });
     }
 
     /// One request into the game the way the voice helper writes it (app/voice-agent game.rs: a new .tmp file, renamed
@@ -548,6 +582,14 @@ impl Driver {
         let _ = writeln!(f, "{line}");
         println!("stand-in: {line}");
     }
+}
+
+/// A plan's name as a person says it: its plain words but the first of three or more, the other way round
+/// ("Eco rush B" -> "b rush", "Force long A" -> "a long", "SK B all five" -> "five all b")
+fn own_words(plan: &str) -> String {
+    let w: Vec<String> = plan.split(|ch: char| !ch.is_ascii_alphanumeric()).filter(|x| !x.is_empty()).map(|x| x.to_lowercase()).collect();
+    let keep = if w.len() >= 3 { &w[1..] } else { &w[..] };
+    keep.iter().rev().cloned().collect::<Vec<_>>().join(" ")
 }
 
 /// A player's userid from the console's status (`#  2 "Tester" 3 STEAM_ID_LAN ...`: the number after the name)
@@ -639,6 +681,45 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
     }
     for h in heard.iter().take(12) {
         println!("  heard: {h}");
+    }
+    // (a call in a person's own words runs the plan gm_tactics found for them: the one "Running <plan>." names, whose
+    // name has every word said)
+    let plainw = |x: &str| x.split(|ch: char| !ch.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).map(|w| w.to_lowercase()).collect::<Vec<_>>();
+    let resolved: Vec<Said> = said
+        .iter()
+        .map(|s| {
+            let mut s = s.clone();
+            if s.how.ends_with("own words") {
+                let want = plainw(&s.words);
+                s.plan = heard
+                    .iter()
+                    .filter_map(|h| h.split("Running ").nth(1))
+                    .map(|r| r.trim_end_matches('.').trim_end_matches(" next round").to_string())
+                    .find(|name| { let n = plainw(name); want.iter().all(|w| n.iter().any(|x| x == w || (w.len() >= 3 && x.starts_with(w.as_str())))) })
+                    .unwrap_or_default();
+                println!("  own words {:?} ran {:?}", s.words, s.plan);
+            }
+            s
+        })
+        .collect();
+    let said = &resolved[..];
+    for s in said.iter().filter(|s| s.how.ends_with("own words") && !last(s)) {
+        assert!(!s.plan.is_empty(), "{label}: \"{}\" in a person's words ran no plan (heard {heard:?})", s.words);
+    }
+    // the overlay's Plan line (the night's feed) follows the plan in the brain within the round: the caller's pick
+    // before anything's said, and a call's plan 3 s after it (winfix r65: "none called yet" all round)
+    let bare = |p: &str| p.trim_start_matches('!').to_string();
+    for s in said.iter() {
+        if !s.brain[0].is_empty() {
+            assert_eq!(bare(&s.shown[0]), bare(&s.brain[0]), "{label}: r{} the feed's plan before {} wasn't the brain's", s.round, s.how);
+        }
+        if !s.brain[1].is_empty() {
+            assert_eq!(bare(&s.shown[1]), bare(&s.brain[1]), "{label}: r{} the feed's plan after {} wasn't the brain's", s.round, s.how);
+        }
+    }
+    assert!(said.iter().any(|s| !s.shown[0].is_empty()), "{label}: the feed never showed a plan before a call");
+    if calls != Calls::Coach {
+        assert!(said.iter().any(|s| !s.part.is_empty()), "{label}: the feed never had the person's part");
     }
     let suggestions = said.iter().filter(|s| s.kind == "suggest").count();
     // (a bot's line the game wouldn't take at once - too soon after his last - is put off, never lost: ls_botsay.inc)
