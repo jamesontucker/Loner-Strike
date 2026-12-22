@@ -1093,7 +1093,7 @@
     }
   },
   "gm_ze_knockback": {
-    "name": "Knockback",
+    "name": "Tolakan",
     "options": {
       "0": "1.5x",
       "1": "2.5x",

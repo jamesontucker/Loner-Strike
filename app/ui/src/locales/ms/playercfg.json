@@ -194,5 +194,10 @@
     "saving": "Menyimpan…"
   },
   "saved": "Disimpan.",
+  "onDisk": {
+    "text": "Tetapan {{label}} berubah sejak halaman ini membacanya (game menyimpan config-nya bila ditutup). Mula semula dari tetapan baharu, atau kekalkan pilihan anda? Menyimpan pilihan anda menggantikan apa yang berubah.",
+    "reload": "Guna tetapan baharu",
+    "keep": "Kekalkan pilihan saya"
+  },
   "seeThrough": "Lut sinar"
 }

@@ -24,13 +24,13 @@
     "4": "Pemain baharu: lambat bertindak, spray dan banyak tersasar",
     "1": "Server awam biasa: beberapa pemain hebat, kebanyakannya sederhana, ada yang teruk",
     "8": "Semua berbeza, dari budak baru hingga sangat hebat. Pemain tetap kekal pada levelnya",
-    "9": "Geng lepak CC: semua level, banyak bergurau, dan main bersama",
-    "2": "Pemain mantap yang main sebagai satu pasukan",
+    "9": "Geng lepak CC: semua level, banyak bergurau, dan main bersama, dengan playbook zaman itu yang lebih ringkas di map yang tiada pelan Taktik anda sendiri",
+    "2": "Pemain mantap yang main sebagai satu pasukan. Di map yang tiada pelan Taktik anda sendiri, mereka guna playbook zaman itu yang lebih ringkas",
     "3": "Berpengalaman: pantas, tepat, burst pendek",
     "10": "Aim bagus, perlahan dan teratur. Banyak camp dan jarang bercakap",
-    "5": "Sangat hebat dan fokus. Mereka bhop antara pertempuran",
+    "5": "Sangat hebat dan fokus. Mereka bhop antara pertempuran dan guna playbook pro zaman itu di map yang tiada pelan Taktik anda sendiri",
     "6": "Server hacker: semua orang cheat (wallhack, aimbot, spinbot, triggerbot), masing-masing ikut cara sendiri",
-    "7": "Semua max. Hampir setiap peluru yang lalu dekat anda jadi headshot"
+    "7": "Semua max. Hampir setiap peluru yang lalu dekat anda jadi headshot, dan mereka guna playbook pro zaman itu di map yang tiada pelan Taktik anda sendiri"
   },
   "botsNote": {
     "waiting": "Bot masuk bila ada orang masuk",

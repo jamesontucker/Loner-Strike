@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} tunggu jawapan anda. Anda tidak membalas sebelum malam seterusnya, jadi klan menganggapnya sebagai:",
+  "noAnswerAll": "Tiada siapa menjawab sebelum malam seterusnya, jadi klan menganggapnya sebagai:",
+  "ui": {
+    "why": "Apa yang berlaku",
+    "does": "Kesannya",
+    "nothing": "Cakap je: tiada apa berubah",
+    "defaultNote": "Jika anda tidak menjawab sebelum malam seterusnya bermula, jawapan {{n}} dipilih untuk anda.",
+    "mustAnswer": "Jawab ini sebelum malam seterusnya bermula.",
+    "showEffects": "Tunjuk kesan setiap jawapan",
+    "hideEffects": "Sorok kesan setiap jawapan",
+    "waiting": "Menunggu jawapan anda",
+    "cantAfford": "Tabung klan ada ${{fund}}: tak cukup untuk yang ini."
+  },
+  "fx": {
+    "feelUp": "{{who}} makin suka anda",
+    "feelUpBig": "{{who}} jauh lebih suka anda",
+    "feelDown": "{{who}} kurang suka anda",
+    "feelDownBig": "{{who}} jauh kurang suka anda",
+    "moraleUp": "Semangat {{who}} naik",
+    "moraleDown": "Semangat {{who}} turun",
+    "otherUp": "{{who}} makin suka anda",
+    "otherDown": "{{who}} kurang suka anda",
+    "teamUp": "Semangat seluruh klan naik",
+    "teamDown": "Semangat seluruh klan turun",
+    "fundOut": "${{n}} keluar dari tabung klan",
+    "fundIn": "${{n}} masuk ke tabung klan",
+    "start": "{{who}} main dari awal perlawanan seterusnya (pemain utama dengan prestasi paling sejuk berehat)",
+    "sitOut": "{{who}} berehat pada perlawanan seterusnya (simpanan main)",
+    "sitOutNoBench": "Tiada sesiapa dalam simpanan, jadi {{who}} tetap main perlawanan seterusnya",
+    "heatUp": "Persaingan makin panas",
+    "heatDown": "Persaingan reda",
+    "repUp": "Reputasi klan anda naik",
+    "repDown": "Reputasi klan anda turun",
+    "remembersGood": "{{who}} ingat (memori baik)",
+    "remembersBad": "{{who}} ingat (memori buruk)",
+    "someone": "Mereka",
+    "morale": "Semangat mengubah cara bot main: semangat rendah bermakna lebih banyak tilt dan clutch yang cuai, semangat tinggi lebih tenang."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} pemain terbaik anda dalam scrim lawan {{vs}} ({{k}} kill, {{d}} mati). Sepatah kata daripada anda selepas malam yang bagus menaikkan perasaan dia terhadap anda.",
+    "scrimWorst": "{{asker}} ada scrim paling teruk dalam klan ({{k}} kill, {{d}} mati) sementara {{star}} carry. Cara anda menerimanya membentuk semangatnya sebelum perlawanan.",
+    "move": "{{asker}} tak boleh main pada masa biasa pada malam perlawanan. Mengalih perlawanan membolehkan dia main tetapi menjengkelkan ahli klan yang tidur awal; pengganti bermakna simpanan main.",
+    "poach": "{{vs}} cuba merekrut {{asker}}. Membeli jersi dengan tabung klan menunjukkan anda ambil berat; membiarkan dia pergi menyakitkan.",
+    "afterWin": "Anda kalahkan {{vs}} {{us}}-{{them}}. {{asker}} dalam mood baik: ini peluang percuma untuk membina semangat klan.",
+    "afterLoss": "Anda kalah {{us}}-{{them}} dan {{asker}} menyalahkan {{blamed}}, yang mati dahulu {{od}} kali. Siapa yang anda sokong makin suka anda; yang seorang lagi kurang suka anda.",
+    "rivalTaunt": "Seorang pemain dari klan yang baru anda lawan sedang bercakap di #find-a-scrim. Jawapan sopan mengekalkannya tenang; trash talk memanaskan persaingan.",
+    "rivalSalty": "Seorang pemain dari klan yang baru anda kalahkan sedang memberi alasan di #find-a-scrim. Jawapan bermaruah mengekalkannya tenang; mengejek memanaskan persaingan.",
+    "bench": "{{asker}} duduk dalam simpanan dan mahu main dari awal. Berjanji begitu menukar dia masuk menggantikan pemain utama dengan prestasi paling sejuk pada perlawanan seterusnya.",
+    "late": "Semangat {{asker}} di tahap paling bawah dan dia lambat. Menunggu membuat dia gembira; pemain pinjaman bermakna dia berehat pada perlawanan seterusnya.",
+    "cheat": "Ada orang panggil {{asker}} cheater selepas malam yang hebat. Menyokong dia membina kepercayaan; meragui dia merosakkannya.",
+    "dues": "Bil server game sudah sampai tempoh. Tabung boleh bayar, klan boleh menyumbang, atau anda boleh tangguh (orang ingat siapa yang tangguh).",
+    "kid": "Anak {{asker}} menonton perlawanan. Perkara kecil, tetapi sangat bermakna baginya.",
+    "music": "{{asker}} buat CD warmup untuk Vent. Mengarut, tetapi itu caranya membakar semangat klan.",
+    "strat": "{{asker}} rasa dia jumpa satu spot rahsia. Mendengar ideanya membuat dia rasa didengari.",
+    "tired": "{{asker}} dalam prestasi sejuk dan penat. Menyuruh dia berehat menunjukkan anda percaya pada klan; memaksa dia main mengekalkannya dalam pasukan tetapi tiada kos lain.",
+    "pcBroke": "PC {{asker}} rosak malam sebelum perlawanan. Membayar pembaikan mengekalkan dia pada kekuatan penuh; laptop bermakna malam yang lebih lemah; atau simpanan main.",
+    "lifeAway": "{{asker}} ada urusan hidup sebenar tidak lama lagi. Memberi dia masa membuat dia gembira; memaksa dia kekal menjejaskan semangat.",
+    "claimDemo": "{{vs}} kata {{name}} cheat, dan admin liga mahu menyemak satu demo. Menghantarnya biasanya membersihkan nama dan membantu reputasi anda; mengabaikannya membiarkan khabar angin merebak.",
+    "sponsorOffer": "Sebuah kedai tempatan mahu logonya pada klan anda. Ia membayar sedikit setiap minggu.",
+    "poachOffer": "Klan lain mahu mengambil {{asker}}. Mengekalkan, melepaskan atau menjual dia mengubah roster anda dan tabung.",
+    "pickupFind": "{{asker}} main game pickup dengan {{name}}, yang memang bagus. Menjemputnya ke uji bakat membolehkan anda melihat nombor sebenarnya sebelum mengambil sesiapa."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} mungkin terlepas perlawanan lawan {{nextVs}} dan anda tiada sesiapa dalam simpanan. Pada zaman itu pemain pinjaman dari #findringer mengisi slot; di sini kawan bot boleh menggantikan untuk satu malam (“Pasukan > Bawa pemain pinjaman”).",
+      "say": {
+        "0": "kenduri kahwin sepupu aku hari ahad. aku jadi dj",
+        "1": "mungkin aku sampai rumah pukul 9:30",
+        "2": "kalau tak, #findringer ada dalam 40 orang tengah idle"
+      },
+      "choices": {
+        "0": {
+          "label": "balik sebelum 9. kita perlu lima orang",
+          "reply": "ok. aku pasang lagu cs untuk tarian pertama pengantin"
+        },
+        "1": {
+          "label": "pergi je. aku cari ringer",
+          "reply": "legend. bawa orang yang reti check corner",
+          "hint": "Bawa kawan bot sebagai pemain pinjaman di “Pasukan” sebelum perlawanan. Kalau tiada, {{name}} tetap main."
+        },
+        "2": {
+          "label": "dj dari vent. kitorang dengar sekali",
+          "reply": "kalau camtu aku pasang macarena masa round 1"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "{{vs}} kalah {{us}}-{{them}} dan memfailkan bantahan kepada admin {{league}}. Bantahan yang dijawab dengan demo biasanya terkubur; gaduh secara terbuka tidak membantu nama sesiapa.",
+      "say": {
+        "0": "[{{league}}] {{vs}} telah memfailkan bantahan terhadap perlawanan anda ({{us}}-{{them}}). Sebab yang diberi: “pemain tidak berdaftar, rates”",
+        "1": "[{{league}}] Sila balas dalam tempoh 48 jam bersama demo dan tangkapan skrin. Jangan bincangkan perkara ini di channel awam"
+      },
+      "choices": {
+        "0": {
+          "label": "hantar demo dengan screenshot",
+          "reply": "[{{league}}] Diterima. Bantahan ditutup, keputusan kekal. gg"
+        },
+        "1": {
+          "label": "post bantahan diorang kat forum, gelak ramai2",
+          "reply": "[{{league}}] Menyiarkan bantahan secara terbuka adalah melanggar peraturan. Amaran dikeluarkan"
+        },
+        "2": {
+          "label": "buat bodo je",
+          "reply": "[{{league}}] Tiada maklum balas. Keputusan kekal, tetapi admin telah mencatatnya"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "{{vs}} kata {{name}} baling flash bug (flashbang melalui tempat yang membutakan tetapi tidak kelihatan). Liga mengharamkannya; di WCG ia menyebabkan kehilangan tiga round. Menyokong pemain anda tanda setia; menyemak dulu tanda adil.",
+      "say": {
+        "0": "{{vs}} buka thread. \"FLASHBUG ABUSE\" huruf besar semua",
+        "1": "diorang kata aku sengaja baling tembus dinding",
+        "2": "aku baling kat dinding. dia tembus. salah dinding la tu"
+      },
+      "choices": {
+        "0": {
+          "label": "kita tak main bug. tutup thread",
+          "reply": "post gif muka aku tak bersalah"
+        },
+        "1": {
+          "label": "hantar demo. kalau betul spot bug, kita stop guna",
+          "reply": "fine. tapi kalau bukan bug aku nak diorang mintak maaf huruf besar"
+        },
+        "2": {
+          "label": "stop baling kat situ. tak berbaloi kena forfeit",
+          "reply": "ok. tapi spot tu memang power"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "{{league}} akan mengunci roster tidak lama lagi: selepas itu tiada sesiapa boleh masuk atau keluar sehingga musim tamat (peraturan zaman itu supaya klan tak sumbat pemain untuk playoff). Ini peluang terakhir untuk mengambil atau membuang sesiapa di Uji bakat.",
+      "say": {
+        "0": "roster lock lagi {{lock}} minggu",
+        "1": "lepas tu sape yang ada, tu je la kita",
+        "2": "ada sape nak kita sambar dari #findclan sebelum tutup?"
+      },
+      "choices": {
+        "0": {
+          "label": "dah cukup. lima ni habiskan apa yang kita mula",
+          "reply": "* topik ditukar: “roster DIKUNCI (dalam hati). kita redah”"
+        },
+        "1": {
+          "label": "aku tengok Uji bakat malam ni",
+          "reply": "kali ni bawa orang yang ada mic",
+          "hint": "Uji bakat ialah tempat anda mengambil atau membuang pemain; ia ditutup bila roster dikunci."
+        },
+        "2": {
+          "label": "tempat semua orang terbuka sampai lock",
+          "reply": "...cool. vibe dalam ni tenang gila sekarang"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "{{vs}} kata server game anda lag. Pada zaman itu, server yang teruk menyebabkan hilang hormat dan rakan scrim. Server yang lebih baik perlukan duit dari tabung.",
+      "say": {
+        "0": "<{{vs}}> gg tapi server korang potato. ping 140 padahal duduk seberang jalan",
+        "1": "<{{vs}}> lain kali server kitorang atau tak payah main"
+      },
+      "choices": {
+        "0": {
+          "label": "upgrade ke host yang lagi power (${{cost}})",
+          "reply": "<{{vs}}> respect. ping 30. ok korang boleh stay"
+        },
+        "1": {
+          "label": "fair. lain kali server korang",
+          "reply": "<{{vs}}> deal. password sama macam biasa (password)"
+        },
+        "2": {
+          "label": "lag tu skill issue",
+          "reply": "<{{vs}}> lol ok. selamat scrim sesama sendiri"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "{{league}} mengeluarkan config liga baharu dengan peraturan rates dan script yang diharamkan. Config {{name}} sendiri melanggar beberapa daripadanya. Liga memberi amaran atau forfeit kepada pasukan kerana tetapan haram.",
+      "say": {
+        "0": "liga post cfg baru. cl_updaterate 101 dan takde dah trick ex_interp",
+        "1": "pastu bind jumpthrow aku pun dah haram rupanya",
+        "2": "aku guna bind tu sejak 1.3. dah macam keluarga"
+      },
+      "choices": {
+        "0": {
+          "label": "delete bind tu. kita takkan kalah sebab config",
+          "reply": "selamat tinggal kawan lama. * {{name}} keluar (Bind dipadam)"
+        },
+        "1": {
+          "label": "takde orang check config pun",
+          "reply": "tu la aku cakap. depan cermin"
+        },
+        "2": {
+          "label": "aku tulis cfg bersih untuk kita berlima",
+          "reply": "cfg_by_the_boss.cfg. nak bingkaikan"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} main dari kafe LAN, dan ia tutup tengah malam. Perlawanan lewat boleh terputus. Tabung klan boleh bayar sesi semalaman.",
+      "say": {
+        "0": "heads up. cc tu tutup pukul 12",
+        "1": "tauke cakap kalau masuk overtime dia sendiri cabut plug",
+        "2": "dia memang buat. pernah buat kat satu klan quake"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung bayar sesi semalaman (${{cost}})",
+          "reply": "tauke cakap terima kasih, dan tolong blah sebelum pukul 3"
+        },
+        "1": {
+          "label": "kalau camtu kita jangan masuk overtime",
+          "reply": "takde pressure la kan. langsung takde"
+        },
+        "2": {
+          "label": "ajak tauke masuk vent, kita jadikan dia fan",
+          "reply": "dia kata kat rumah dia pakai dial up. dia kata tu gurau. bukan gurau"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Satu LAN akan datang dan klan hampir di puncak. Pada zaman itu, pasukan menanggung kos sendiri ke LAN: menyumbang, menjual barang, merayu ibu bapa. Tabung klan boleh tanggung yuran masuk, atau setiap orang bayar sendiri.",
+      "say": {
+        "0": "ada lan dua minggu lagi. $60 yuran masuk satu team",
+        "1": "mak aku kata dia hantar kalau kita stop sebut 'pwned' depan dia",
+        "2": "sape bayar"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung bayar yuran (${{cost}})",
+          "reply": "* topik ditukar: “LAN. KITA PERGI. bawa extension plug”"
+        },
+        "1": {
+          "label": "semua orang kongsi duit, macam dulu2",
+          "reply": "aku jual koleksi mousepad aku. tiga-tiga sekali"
+        },
+        "2": {
+          "label": "kali ni tak. kita main online",
+          "reply": "ok. aku bagitau mak aku dia boleh terus sebut"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve sedang memindahkan semua orang dari WON ke Steam. CD key lama, server lambat dan log masuk yang gagal pada malam perlawanan: semua orang pada 2003-2004 ingat. {{name}} tersangkut.",
+      "say": {
+        "0": "steam kata cd key aku tengah digunakan",
+        "1": "memang la digunakan. oleh aku. empat tahun dah",
+        "2": "kalau benda ni log out aku hari ahad, aku baling monitor aku keluar tingkap"
+      },
+      "choices": {
+        "0": {
+          "label": "log in malam ni dan jangan log out sampai 2005",
+          "reply": "takkan tutup pc ni dah. dia hidup selamanya"
+        },
+        "1": {
+          "label": "kita semua sengsara. party vent, kita fix sama2",
+          "reply": "empat orang baca error code kuat2. malam paling best bulan ni"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Counter-Strike: Source baru keluar. Separuh scene kata 1.6 dah mati, separuh lagi kata Source rasa macam main sabun. {{name}} nak cuba.",
+      "say": {
+        "0": "cs source dah keluar",
+        "1": "tong dia BOLEH TUMBANG",
+        "2": "kita tukar ke tak ni"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 selamanya. kita main game yang betul",
+          "reply": "ok atuk. * {{name}} kini dikenali sebagai {{name}}|1.6"
+        },
+        "1": {
+          "label": "main tu suka2, 1.6 untuk serius",
+          "reply": "deal. nanti aku report pasal tong"
+        },
+        "2": {
+          "label": "sape tukar, keluar klan",
+          "reply": "wow. ok. SATU tong je pun"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} tertembak mati rakan sepasukan malam ini. Teamkill menjejaskan hubungan dalam klan; cara anda menanganinya menentukan sama ada ia jadi permusuhan.",
+      "say": {
+        "0": "sori pasal tk tadi",
+        "1": "{{withName}} jalan masuk spray aku. betul2 MASUK"
+      },
+      "choices": {
+        "0": {
+          "label": "biasa la. belanja semua orang air kat vent",
+          "reply": "* {{name}} belanja semua orang air tin virtual"
+        },
+        "1": {
+          "label": "jaga spray tu. kita kalah round sebab tu",
+          "reply": "ok. ok. aku tau"
+        },
+        "2": {
+          "label": "{{withName}}, stop jalan langgar orang",
+          "reply": "TERIMA kasih"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Anda bangkit dari ketinggalan lima round dan kalahkan {{vs}} {{us}}-{{them}}. Malam macam ini melekat: klan akan ingat apa yang anda cakap.",
+      "say": {
+        "0": "APA",
+        "1": "kita dah mati. betul2 dah mati",
+        "2": "{{us}}-{{them}}. aku nak bingkaikan scoreboard tu"
+      },
+      "choices": {
+        "0": {
+          "label": "takde sape give up dalam klan ni. sampai bila2",
+          "reply": "* topik ditukar: “KITA TAK GIVE UP”"
+        },
+        "1": {
+          "label": "bagus. lain kali jangan ketinggalan lima round",
+          "reply": "fair. tapi still APA"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Sudah {{streak}} kekalahan berturut-turut. Semangat merosot bila prestasi jatuh dan bot yang semangatnya rendah lebih kerap tilt. Kata-kata kapten sekarang penting.",
+      "say": {
+        "0": "kalah {{streak}} kali berturut",
+        "1": "aku dah check. kita masih klan. secara sah",
+        "2": "apa kita nak ubah"
+      },
+      "choices": {
+        "0": {
+          "label": "takde. kita dah dekat. pelan sama, aim lagi baik",
+          "reply": "ok. percaya pelan. lagi sekali"
+        },
+        "1": {
+          "label": "pelan baru. minggu ni aku belek Taktik",
+          "reply": "akhirnya. aku baru nak cadang 'menang'"
+        },
+        "2": {
+          "label": "tempat semua orang dalam bahaya",
+          "reply": "* {{name}} set mode +m. takde sape bercakap seminit"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Anda di tempat pertama dalam {{league}}. Semua orang sedang memerhati sekarang: kekal merendah diri atau meraikan, kedua-duanya ada peminat dalam klan.",
+      "say": {
+        "0": "kita NOMBOR SATU",
+        "1": "aku refresh table 40 kali. still nombor satu"
+      },
+      "choices": {
+        "0": {
+          "label": "post kat site. biar diorang tengok",
+          "reply": "news post dah naik. 'TUNDUK' dalam tajuk. melampau ke?"
+        },
+        "1": {
+          "label": "nombor satu minggu {{week}} takde makna. teruskan kerja",
+          "reply": "ok ayah"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} keluar dari klan anda dengan dendam dan kini main untuk {{newClan}}. Mereka tahu pelan anda. Membalas memanaskan persaingan; mengabaikannya membiarkannya reda.",
+      "say": {
+        "0": "<{{name}}> dengar cerita korang masih guna split B yang sama",
+        "1": "<{{name}}> jumpa nanti. aku bawa nota"
+      },
+      "choices": {
+        "0": {
+          "label": "kitorang tukar semua hari kau blah",
+          "reply": "<{{name}}> lol. ye la tu"
+        },
+        "1": {
+          "label": "diam je",
+          "reply": "* {{name}} keluar (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} dari {{vs}} carry pasukannya malam ini ({{k}} kill) dan sedang menghantar mesej kepada anda. Kata-kata baik mengekalkan scene mesra; sindiran memulakan persaingan.",
+      "say": {
+        "0": "gg. klan korang lagi bagus dari rank korang",
+        "1": "tapi awper korang hutang aku satu deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. kau gila power malam ni",
+          "reply": "tq. jumpa kat playoff mungkin"
+        },
+        "1": {
+          "label": "enjoy la. takkan jadi dua kali",
+          "reply": "dah screenshot. jumpa round 2"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} carry kemenangan lawan {{vs}} dengan {{k}} kill tetapi memberi kredit kepada klan. Jawapan anda menentukan suasana: pujian terbuka menaikkan semua orang, kata-kata peribadi membina kepercayaan.",
+      "say": {
+        "0": "{{k}} kill tapi serius korang yang setup semua",
+        "1": "setiap flash perfect",
+        "2": "ok mungkin round deagle tu aku sorang"
+      },
+      "choices": {
+        "0": {
+          "label": "tu menang klan. semua orang makan malam ni",
+          "reply": "* topik ditukar: “SEMUA ORANG MAKAN”"
+        },
+        "1": {
+          "label": "takde, kau paling power dalam server malam ni",
+          "reply": "stop. eh jangan stop, teruskan"
+        },
+        "2": {
+          "label": "round deagle tu 100% nasib",
+          "reply": "80% nasib. 20% pergelangan tangan"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} dapat {{k}}-{{d}} dalam kekalahan itu dan sedang menyalahkan diri sendiri dalam mesej peribadi. Semangat rendah membuat bot tilt dan gagal clutch; jawapan anda mengubahnya.",
+      "say": {
+        "0": "{{k}} dengan {{d}}",
+        "1": "aku free kill sepanjang malam",
+        "2": "cakap je. aku tak nangis. sangat"
+      },
+      "choices": {
+        "0": {
+          "label": "satu malam teruk je. kau tetap geng aku",
+          "reply": "ok. ok. tq. aku nak tidur"
+        },
+        "1": {
+          "label": "tengok demo kau, bagitau aku apa kau nampak",
+          "reply": "...aku nampak orang jalan masuk depan awp. banyak kali"
+        },
+        "2": {
+          "label": "ha, teruk. pergi tidur",
+          "reply": "tq. hangat sangat. macam peti sejuk"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} menang {{clutch}} round clutch malam ini dan mahu semua orang tahu. Gelaran daripada kapten melekat berbulan-bulan; gurauan memastikan dia berpijak di bumi nyata.",
+      "say": {
+        "0": "semua nampak tak tadi atau aku kena hantar demo",
+        "1": "sebab aku memang akan hantar demo"
+      },
+      "choices": {
+        "0": {
+          "label": "tabik raja clutch",
+          "reply": "* {{name}} kini dikenali sebagai {{name}}|king"
+        },
+        "1": {
+          "label": "hantar demo. aku nak tengok lagi",
+          "reply": "tengah upload. 4 jam guna modem aku. berbaloi"
+        },
+        "2": {
+          "label": "diorang semua tengah pandang tempat lain",
+          "reply": "diorang pandang AKU. tu la point dia"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} menang {{ok}} duel pembukaan malam ini: kill pertama dalam round selalunya menentukan round itu. Pujian mengekalkan keyakinannya; menyuruh dia perlahan sedikit membantu pasukan trade, tetapi pemain entry benci ditahan.",
+      "say": {
+        "0": "{{ok}} opening kill",
+        "1": "aku ni pintu. orang lain koridor"
+      },
+      "choices": {
+        "0": {
+          "label": "takde sape buka round macam kau. terus tendang pintu tu",
+          "reply": "ahad ni aku tendang sampai tercabut engsel",
+          "reply_off": "musim depan aku tendang sampai tercabut engsel"
+        },
+        "1": {
+          "label": "bagus. sekarang tunggu sesaat supaya kitorang boleh trade",
+          "reply": "sesaat. SATU. fine"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} mati dahulu {{od}} kali malam ini dan perasan. Mati dahulu meninggalkan pasukan 4v5. Ada pemain perlukan keyakinan, ada yang perlukan tugas lain.",
+      "say": {
+        "0": "{{od}} kali mati dulu",
+        "1": "aku kira. atas kertas. pakai pen",
+        "2": "aku ke masalahnya"
+      },
+      "choices": {
+        "0": {
+          "label": "kena ada orang masuk dulu. kau ada guts",
+          "reply": "guts. ya. aku ada tu. noted"
+        },
+        "1": {
+          "label": "main kedua dulu buat masa ni. biar orang lain peek",
+          "reply": "ok. kedua. hidup pingat perak"
+        },
+        "2": {
+          "label": "lebih kurang la, ya",
+          "reply": "cool cool cool. log off"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} dalam prestasi panas: beberapa malam terakhirnya sangat bagus. Prestasi mengubah ketepatan aim bot malam ini. Memberi peluang kepada pemain yang panas membina keyakinannya; peringatan realiti mengekalkan klan seimbang.",
+      "say": {
+        "0": "aku tak miss langsung sekarang ni",
+        "1": "semalam aku tembak dinding pastu ada orang mati belakang dinding tu"
+      },
+      "choices": {
+        "0": {
+          "label": "teruskan. kau carry kita ahad ni",
+          "label_off": "teruskan. kau carry kita musim depan",
+          "reply": "carry. bawa snek untuk penumpang"
+        },
+        "1": {
+          "label": "bagus, sekarang buat kitorang nampak power sekali",
+          "reply": "fine. flash untuk rakyat jelata"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} dalam prestasi sejuk dan hilang keyakinan. Satu malam dalam simpanan boleh memulihkan seseorang (simpanan main perlawanan seterusnya), tetapi digugurkan memang pedih. Prestasi mengubah ketepatan aim bot.",
+      "say": {
+        "0": "rasanya aku dah lupa macam mana nak aim",
+        "1": "aku masuk aim_map pastu kalah dengan map tu",
+        "2": "letak aku kat bench kalau nak. aku faham"
+      },
+      "choices": {
+        "0": {
+          "label": "rehat satu malam. reset, balik panas",
+          "reply": "ok. spec dan ambil nota. nota marah"
+        },
+        "1": {
+          "label": "kau main. aku perlukan kau kat sana",
+          "reply": "...ok. ok! buka aim_map lagi"
+        },
+        "2": {
+          "label": "jom aim_map sama2 malam ni",
+          "reply": "on. sape kalah taip gg kat all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} duduk dalam simpanan dan menghabiskan malam menonton setiap round. Pengganti yang rasa berguna kekal gembira; yang rasa dilupakan jadi resah (pemain simpanan hilang semangat lama-kelamaan).",
+      "say": {
+        "0": "aku tengok setiap round dari spec",
+        "1": "awper diorang selalu repeek spot yang sama",
+        "2": "aku dah tulis. ada senarai"
+      },
+      "choices": {
+        "0": {
+          "label": "kau scout demo kita sekarang. jawatan rasmi",
+          "reply": "* {{name}} kini dikenali sebagai {{name}}|scout"
+        },
+        "1": {
+          "label": "teruskan. giliran kau akan sampai",
+          "reply": "tu pun aku tulis. dalam senarai"
+        },
+        "2": {
+          "label": "cool. anyway",
+          "reply": "...anyway"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} mahu giliran guna AWP, senjata milik {{withName}}. Peranan itu peribadi: menyokong salah seorang membuat yang seorang lagi rasa dipinggirkan.",
+      "say": {
+        "0": "boleh aku try awp sekali sekala",
+        "1": "{{withName}} pegang macam binatang peliharaan",
+        "2": "aku pernah dapat 3 kill guna awp kat pub. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "ambik dalam scrim seterusnya",
+          "reply": "YES. nak beli penutup scope"
+        },
+        "1": {
+          "label": "awp tu {{withName}} punya. kau entry kita",
+          "reply": "fine. entry. pintu. koridor. aku"
+        },
+        "2": {
+          "label": "settle kat awp_map. sape menang dapat",
+          "reply": "{{withName}} setuju. jom"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} anchor satu bombsite seorang diri setiap round CT: kerja sabar dan sunyi yang jarang masuk highlight. Rasa diperhatikan membuat anchor gembira.",
+      "say": {
+        "0": "aku jaga b sorang dah tiga musim",
+        "1": "aku dah bagi nama kat kotak2 tu",
+        "2": "yang kiri tu nama dia gerald"
+      },
+      "choices": {
+        "0": {
+          "label": "anchor terbaik dalam liga. sebab tu kau",
+          "reply": "gerald pun cakap tq"
+        },
+        "1": {
+          "label": "nak try spot lain kejap?",
+          "reply": "...nak. tapi sape nak jaga gerald",
+          "hint": "Posisi ditetapkan di “Pasukan”; ini cuma perbualan, tukarnya di sana."
+        },
+        "2": {
+          "label": "bawa buku",
+          "reply": "dah bawa. pasal jaga b"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurk: menyelinap di belakang musuh sementara pasukan menyerang di tempat lain. Malam ini katanya pasukan mati sebelum lurk sempat menjadi. Timing siapa yang silap menentukan siapa yang terasa.",
+      "say": {
+        "0": "aku dah kat belakang kelima-lima diorang",
+        "1": "pastu korang semua mati",
+        "2": "aku sorang2 kat spawn diorang macam pelancong"
+      },
+      "choices": {
+        "0": {
+          "label": "fair. kita masuk terlalu awal",
+          "reply": "tq. pelancong balik"
+        },
+        "1": {
+          "label": "lurk dekat sikit. lurk yang takde orang trade tu derma",
+          "reply": "derma. wow. ok. dekat sikit"
+        },
+        "2": {
+          "label": "kau call 'go' bila dah kat belakang diorang",
+          "reply": "aku boleh call? hari paling best"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} main support: flash dan smoke yang memenangi round tanpa muncul di papan skor. Ucapan terima kasih tidak kos apa-apa dan bermakna baginya.",
+      "say": {
+        "0": "sape baling semua flash malam ni",
+        "1": "oh ya. aku",
+        "2": "anyway takde sape cakap tq. saja bagitau"
+      },
+      "choices": {
+        "0": {
+          "label": "semua cakap tq kat {{name}}. sekarang",
+          "reply": "* seluruh channel cakap terima kasih. {{name}} buat-buat tak kisah"
+        },
+        "1": {
+          "label": "flash tu memang kerja kau",
+          "reply": "dan tq tu gaji. tak dibayar"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} dan {{withName}} sama-sama mahu spot yang sama di map dan ia jadi pertengkaran. Menyebelahi seorang membuat yang lain rasa kurang disukai; membahagikannya mengekalkan keamanan tetapi tiada siapa puas sepenuhnya.",
+      "say": {
+        "0": "{{withName}} ambik spot aku lagi",
+        "1": "aku sampai dulu. sejak 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "tu spot {{name}}. {{withName}}, cari lain",
+          "reply": "tq. keadilan ditegakkan"
+        },
+        "1": {
+          "label": "{{withName}} main spot tu lagi bagus",
+          "reply": "* {{name}} kini away: “kalah rebut spot sendiri”"
+        },
+        "2": {
+          "label": "separuh sorang. settle",
+          "reply": "fine. tapi separuh aku separuh yang best"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} mahu main berpasangan dengan {{withName}}. Duo yang saling percaya trade lebih baik; bersetuju menjadikannya pelan yang bot ingat dalam game.",
+      "say": {
+        "0": "aku dengan {{withName}} nak duo b",
+        "1": "kitorang macam anjing dua kepala. dua-dua kepala aim"
+      },
+      "choices": {
+        "0": {
+          "label": "buat. anjing dua kepala kat b",
+          "reply": "WOOF"
+        },
+        "1": {
+          "label": "tak. pelan suruh korang berpecah",
+          "reply": "anjing tu sedih. satu kepala tengah nangis"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Selepas kalah, {{withName}} panggil {{name}} noob di Vent, dan {{name}} kecewa dalam mesej peribadi. Pergaduhan antara ahli klan merosakkan seluruh malam jika tiada siapa campur tangan.",
+      "say": {
+        "0": "{{withName}} panggil aku noob kat vent",
+        "1": "depan semua orang",
+        "2": "aku dah main sejak beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "aku suruh {{withName}} stop",
+          "reply": "tq. beta 5. ingat tu"
+        },
+        "1": {
+          "label": "vent la. semua orang mencarut lepas kalah",
+          "reply": "ok. noted. oleh seorang noob rupanya"
+        },
+        "2": {
+          "label": "dua-dua mintak maaf, lepas tu move on",
+          "reply": "...fine. {{withName}} dah mintak maaf. lebih kurang. ada lol kat hujung"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Mic headset {{name}} rosak, jadi dia hanya boleh menaip dalam team chat sehingga dapat yang baharu. Tabung klan boleh bayar untuk satu.",
+      "say": {
+        "0": "mic aku rosak",
+        "1": "lepas ni korang dengar fikiran aku melalui team chat je",
+        "2": "dan aku taip lambat bila dah mati"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung belikan kau headset (${{cost}})",
+          "reply": "ada lampu kat dia. aku pro sekarang"
+        },
+        "1": {
+          "label": "taip laju. kau takkan mati",
+          "reply": "k"
+        },
+        "2": {
+          "label": "pinjam headset lama aku. bau doritos",
+          "reply": "memang bau. betul2 bau. tq"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Mouse bola lama {{name}} akhirnya rosak dan dia beli mouse optikal. Gear baharu ambil beberapa malam untuk biasa, dan semua orang dalam klan ada pendapat.",
+      "say": {
+        "0": "mouse bola aku dah mati",
+        "1": "beli optical. ada lampu merah kat bawah",
+        "2": "rasa macam aku cheat"
+      },
+      "choices": {
+        "0": {
+          "label": "selamat datang ke masa depan",
+          "reply": "masa depan ni licin gila"
+        },
+        "1": {
+          "label": "test kat pub sebelum ahad",
+          "label_off": "test kat pub sebelum musim depan",
+          "reply": "test kat pub seminggu. pub, berhati-hati"
+        },
+        "2": {
+          "label": "geng mouse bola takkan mati",
+          "reply": "* separuh channel taip 'cuci la bola tu'"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} mahu tukar CRT kepada LCD nipis. Pada zaman itu, pemain bertekak tentang lag LCD bertahun-tahun; {{withName}} kuat menyokong CRT.",
+      "say": {
+        "0": "terfikir nak beli lcd",
+        "1": "response time 8ms. nipis. muat atas meja aku",
+        "2": "{{withName}} tengah taip sesuatu dengan marah"
+      },
+      "choices": {
+        "0": {
+          "label": "beli je. crt tu heater",
+          "reply": "tengah order. meja aku cakap tq"
+        },
+        "1": {
+          "label": "crt sampai kau pro. 100hz atau tak payah",
+          "reply": "ok atuk. aku simpan heater aku"
+        },
+        "2": {
+          "label": "beli, kita test dalam scrim dan nilai",
+          "reply": "klan saintifik. aku suka"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} ada peperiksaan minggu depan dan ibu bapanya mahu PC dimatikan. Membiarkan dia belajar bermakna simpanan main perlawanan seterusnya; memaksa dia main mengekalkan barisan tetapi menjejaskan hubungan baik.",
+      "say": {
+        "0": "final exam minggu depan",
+        "1": "mak aku kata kalau aku main hari ahad dia ambik kabel power",
+        "2": "dia dah tau mana nak cabut sekarang"
+      },
+      "choices": {
+        "0": {
+          "label": "belajar. simpanan boleh handle",
+          "reply": "tq. bagitau aku score. sms. senyap2"
+        },
+        "1": {
+          "label": "satu match je. cakap kat dia untuk sekolah",
+          "reply": "dia takkan percaya. dia kenal aku"
+        },
+        "2": {
+          "label": "main dulu, lepas tu study dengan aku kat vent",
+          "reply": "kau reti algebra? ...kau tak reti algebra"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} ditukar ke syif malam di tempat kerja, jadi latihan waktu petang susah sekarang. Menunjukkan anda faham membuat dia gembira; meminta lebih membuat dia tertekan.",
+      "say": {
+        "0": "diorang letak aku syif malam kat tempat kerja",
+        "1": "hari ahad aku masih boleh",
+        "2": "practice rabu aku tengah susun kotak"
+      },
+      "choices": {
+        "0": {
+          "label": "ahad yang penting. nanti kitorang update kau",
+          "reply": "appreciate. susun kotak sambil senyum"
+        },
+        "1": {
+          "label": "cuba juga datang practice",
+          "reply": "aku try. tak janji. kotak tu tak pernah habis"
+        },
+        "2": {
+          "label": "tengok demo masa rehat",
+          "reply": "guna pc office. apa la sangat yang boleh jadi"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} dapat kerja sebenar. Kebanyakan pemain zaman itu ada kerja atau sekolah: klan ialah hobi yang mereka bayar sendiri. Cara anda menerima berita ini banyak maknanya.",
+      "say": {
+        "0": "dapat kerja tu",
+        "1": "kerja betul. ada meja. ada pas dengan muka aku",
+        "2": "muka aku kat pas tu macam baru kalah round pistol"
+      },
+      "choices": {
+        "0": {
+          "label": "tahniah. minum kat vent malam ni",
+          "reply": "* {{name}} buka sebotol air virtual"
+        },
+        "1": {
+          "label": "asalkan ahad free",
+          "reply": "ahad free. ahad tu suci"
+        },
+        "2": {
+          "label": "bagus, kau sponsor kita sekarang",
+          "reply": "gaji aku $9 sejam. korang dapat $2"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Hari ini hari jadi {{name}}. Isyarat kecil sangat bermakna dalam klan yang hanya berjumpa secara online.",
+      "say": {
+        "0": "so hari ni birthday aku",
+        "1": "bukan ada orang tanya pun. saja letak kat topic"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung belikan kau satu game (${{cost}}). happy birthday",
+          "reply": "korang ni. klan paling best. aku tak nangis"
+        },
+        "1": {
+          "label": "happy birthday! semua spam",
+          "reply": "* channel dibanjiri HAPPY BIRTHDAY"
+        },
+        "2": {
+          "label": "hb. practice pukul 8",
+          "reply": "wow. hangatnya. penuh kasih sayang"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Overtime berlarutan dan {{name}} ada sekolah beberapa jam lagi. Pemain remaja zaman itu sentiasa satu perlawanan lewat daripada hilang hak guna PC.",
+      "say": {
+        "0": "dah pukul 1 pagi",
+        "1": "aku ada test pukul 8",
+        "2": "tapi berbaloi. lebih kurang"
+      },
+      "choices": {
+        "0": {
+          "label": "pergi tidur. kau layak",
+          "reply": "tidur atas kerusi. selamat malam"
+        },
+        "1": {
+          "label": "review satu demo dulu. gurau. pergi",
+          "reply": "sekejap tadi jantung aku berhenti"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} pindah rumah dan tiada internet untuk perlawanan seterusnya. Simpanan boleh main, atau dia boleh cuba main dari tempat lain (tak berapa seronok, dan dia akan perasan siapa yang memaksa).",
+      "say": {
+        "0": "pindah rumah hujung minggu ni",
+        "1": "orang internet datang 'antara isnin dan jumaat'",
+        "2": "so mungkin jumaat. mungkin 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "skip yang ni. good luck dengan kotak2 tu",
+          "reply": "tq. aku dengar vent guna phone. entah macam mana"
+        },
+        "1": {
+          "label": "cari cc dan main dari sana",
+          "reply": "cc. dengan mouse aku dalam kotak. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Pasangan {{name}} sudah muak dengan CS setiap malam. Drama klasik zaman itu: klan atau hubungan. Apa pun yang anda cakap, dia akan ingat.",
+      "say": {
+        "0": "pasangan aku kata pilih cs atau dia",
+        "1": "aku cakap 'boleh aku jawab lepas match'",
+        "2": "tu jawapan yang salah"
+      },
+      "choices": {
+        "0": {
+          "label": "pergi settle. klan tetap ada kat sini",
+          "reply": "betul. balik sejam lagi. atau setahun"
+        },
+        "1": {
+          "label": "ajak dia masuk vent, kitorang baik2",
+          "reply": "dia tanya 'vent tu apa'. semua berjalan lancar"
+        },
+        "2": {
+          "label": "klan nombor satu",
+          "reply": "...aku buat-buat kau tak cakap tu"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}}, yang paling tua dalam klan, tertanya-tanya sama ada ini musim terakhirnya. Refleks pemain yang lebih tua makin perlahan dan kehidupan sebenar makin kuat menarik. Janji untuk mengejar sesuatu bersama boleh membuat dia terus bertahan.",
+      "say": {
+        "0": "aku terfikir",
+        "1": "refleks aku dah tak macam zaman 1.3",
+        "2": "mungkin ni musim terakhir aku"
+      },
+      "choices": {
+        "0": {
+          "label": "kalau camtu jom menang sesuatu dulu",
+          "reply": "ok. satu lagi run. untuk geng veteran"
+        },
+        "1": {
+          "label": "kau baca game lagi bagus dari kitorang semua",
+          "reply": "betul. cuma aku baca lambat"
+        },
+        "2": {
+          "label": "terpulang kat kau. kitorang hormat",
+          "reply": "appreciate. aku fikir dulu"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}}, yang paling muda dalam klan, ada malam yang hebat ({{k}} kill) dan sedang memancing pujian. Pemain muda paling cepat berkembang bila mereka rasa disokong.",
+      "say": {
+        "0": "{{k}} kill",
+        "1": "aku dah power ke. cakap jujur. eh tak, cakap baik2"
+      },
+      "choices": {
+        "0": {
+          "label": "kau makin power gila",
+          "reply": "DAH SCREENSHOT. nak tampal kat dinding"
+        },
+        "1": {
+          "label": "buat tiga malam berturut, baru kita cakap",
+          "reply": "cabaran diterima. tiga. tengah kira"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Klan mahu beri {{name}} gelaran selepas malam ini. Gelaran melekat dalam klan; yang bagus jadi lencana, yang jahat jadi parut.",
+      "say": {
+        "0": "kita perlu gelaran untuk {{name}}",
+        "1": "sesuatu yang lagi best dari 'yang tak pernah mati'"
+      },
+      "choices": {
+        "0": {
+          "label": "the wall. takde benda boleh lepas",
+          "reply": "* {{name}} kini dikenali sebagai {{name}}|wall"
+        },
+        "1": {
+          "label": "'lucky'",
+          "reply": "seluruh channel setuju. {{name}} tak setuju"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} ada malam terbaik dan berkata secara terbuka bahawa {{withName}} di-carry. Betul atau tidak, ia pedih, dan klan sedang melihat cara anda menangani ego.",
+      "say": {
+        "0": "usaha pasukan yang hebat",
+        "1": "ada yang lebih berusaha dari yang lain kan {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "nombor tak menipu",
+          "reply": "tq. nombor dah bercakap"
+        },
+        "1": {
+          "label": "kita menang berlima. sudah la",
+          "reply": "ok ok. gurau je. lebih kurang"
+        },
+        "2": {
+          "label": "{{withName}} mati dulu supaya kau boleh farm",
+          "reply": "...betul jugak tu. respect"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} jarang sekali bercakap, dan sekarang ada idea untuk satu taktik. Mendengar ideanya membuat dia rasa sebahagian daripada klan; mengabaikannya membuat dia senyap semula.",
+      "say": {
+        "0": "hai",
+        "1": "sori. aku ada idea",
+        "2": "macam mana kalau kita fake a pastu betul2 pergi a"
+      },
+      "choices": {
+        "0": {
+          "label": "double fake. aku suka. kita try ahad ni",
+          "label_off": "double fake. aku suka. kita try musim depan",
+          "reply": "betul ke? ok. ok! aku lukis guna paint"
+        },
+        "1": {
+          "label": "nanti la",
+          "reply": "ok. sori"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} cabar {{withName}} 1v1 di aim_map. Lawan mesra melepaskan geram; memilih sebelah menjadikannya peribadi.",
+      "say": {
+        "0": "{{withName}}. aim_map. sekarang",
+        "1": "sape kalah tukar nama jadi 'aku kalah' seminggu"
+      },
+      "choices": {
+        "0": {
+          "label": "aku host. semua spec",
+          "reply": "* 6 orang masuk server untuk tengok dua orang tembak tak kena"
+        },
+        "1": {
+          "label": "{{withName}} menang senang",
+          "reply": "oh sekarang dah ON"
+        },
+        "2": {
+          "label": "simpan untuk ahad",
+          "label_off": "simpan untuk musim depan",
+          "reply": "boooo. fine. ahad la",
+          "reply_off": "boooo. fine. musim depan la"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} menonton demo kekalahan di map {{map}} selama tiga jam dan mahu mengubah cara klan memainkannya. Bersetuju menjadikannya pelan yang bot ingat dalam game.",
+      "say": {
+        "0": "aku tengok demo kita. tiga jam",
+        "1": "kita kalah setiap round yang kita pergi mid",
+        "2": "setiap. satu."
+      },
+      "choices": {
+        "0": {
+          "label": "kalau camtu takde dah mid. pelan baru",
+          "reply": "* topik ditukar: “MID TU LAVA”"
+        },
+        "1": {
+          "label": "kita kalah sebab aim, bukan mid",
+          "reply": "tiga jam. tiga. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} call pelan dan kata tiada siapa ikut call malam ini. Caller yang rasa diabaikan berhenti mencuba. Anda boleh tukar siapa yang call di “Pasukan” (“Peranan anda”).",
+      "say": {
+        "0": "aku call b. tiga orang pergi a",
+        "1": "aku call save. dua orang beli awp",
+        "2": "buat apa aku cakap"
+      },
+      "choices": {
+        "0": {
+          "label": "semua ikut call {{name}}. takde debat",
+          "reply": "tq. b maksudnya b"
+        },
+        "1": {
+          "label": "mungkin call tu yang bermasalah",
+          "reply": "...ok. kau la call"
+        },
+        "2": {
+          "label": "jom bincang call sebelum match seterusnya",
+          "reply": "meeting. rabu. bawa pen"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} jumpa soundboard dan mainkannya di Vent sepanjang malam. Klan berpecah antara ketawa dan mahu kick dia dari channel.",
+      "say": {
+        "0": "korang suka tak soundboard tadi",
+        "1": "aku ada 40 bunyi lagi",
+        "2": "satu tu bunyi kambing"
+      },
+      "choices": {
+        "0": {
+          "label": "kambing tu stay. yang lain buang",
+          "reply": "kambing ucap tq"
+        },
+        "1": {
+          "label": "takde soundboard masa match. sampai bila2",
+          "reply": "kambing tu tengah nangis"
+        },
+        "2": {
+          "label": "lepas match je. dah layak",
+          "reply": "deal. kambing bila wisel penamat"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "Semangat {{name}} rendah dan dia bertanya sama ada dia masih dikehendaki. Semangat rendah membuat bot tilt; jika terus rendah, pemain mula mahu keluar.",
+      "say": {
+        "0": "soalan jujur",
+        "1": "korang ni nak ke aku dalam klan ni",
+        "2": "cakap je tak nak. aku ada klan backup. klan abang aku"
+      },
+      "choices": {
+        "0": {
+          "label": "mestilah. kau sebahagian dari kita",
+          "reply": "ok. ok bagus. cancel plan abang aku"
+        },
+        "1": {
+          "label": "datang, main habis2, nanti kau rasa sendiri",
+          "reply": "tu bukan ya. tapi ok"
+        },
+        "2": {
+          "label": "kalau nak keluar, cakap",
+          "reply": "...wow. ok. noted"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} dalam mood yang sangat baik dan kata ini klan terbaik yang pernah dia main. Mood baik berjangkit: klan yang gembira main clutch dengan lebih tenang.",
+      "say": {
+        "0": "cakap betul ni",
+        "1": "klan paling best aku pernah masuk. dan aku dah masuk sembilan"
+      },
+      "choices": {
+        "0": {
+          "label": "sembilan?? nasib baik kau berhenti kat sini",
+          "reply": "sepuluh tu nombor bertuah"
+        },
+        "1": {
+          "label": "kau sebab besar kenapa jadi camtu",
+          "reply": "stop. ok satu lagi"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} rasa tidak didengari: anda putuskan semuanya dan dia tidak pernah diberi peluang bersuara. Perasaan pemain terhadap anda mempengaruhi semangatnya dan sama ada dia kekal.",
+      "say": {
+        "0": "kau tak pernah tanya apa aku fikir",
+        "1": "pasal pelan, lineup, apa-apa je",
+        "2": "aku ada idea. ada yang bagus"
+      },
+      "choices": {
+        "0": {
+          "label": "fair. lepas ni kau boleh bersuara",
+          "reply": "ok. idea pertama: rush b"
+        },
+        "1": {
+          "label": "kena ada orang yang decide",
+          "reply": "ye la. tapi asyik kau je"
+        },
+        "2": {
+          "label": "bagi satu sekarang",
+          "reply": "smoke. kita tak pernah guna smoke. tu je"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Anda menang kedua-dua round pistol malam ini, dan {{name}} mendahului. Round pistol menentukan duit untuk beberapa round seterusnya, jadi elok perasan siapa yang memenanginya.",
+      "say": {
+        "0": "dua-dua pistol",
+        "1": "geng glock dan usp"
+      },
+      "choices": {
+        "0": {
+          "label": "kau pakar pistol kita sekarang",
+          "reply": "tengah print kad bisnes"
+        },
+        "1": {
+          "label": "pistol menang half. kerja bagus semua",
+          "reply": "* semua orang buat-buat macam dapat kill"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} dapat banyak headshot malam ini dan rasa crosshair placement dia akhirnya menjadi. Pujian menyuburkan keyakinan; usikan mengekalkannya seronok.",
+      "say": {
+        "0": "crosshair paras kepala. sepanjang malam",
+        "1": "aku tak alih pun. aku lupa macam mana. dah tersangkut kat situ"
+      },
+      "choices": {
+        "0": {
+          "label": "ajar kitorang yang lain",
+          "reply": "pelajaran satu: jadi aku"
+        },
+        "1": {
+          "label": "crosshair tersangkut. biar je camtu",
+          "reply": "takkan sentuh mouse aku lagi"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} rasa klan mula perlawanan dalam keadaan sejuk dan mahu warmup sebelum setiap malam perlawanan. Bersetuju menjadikannya pelan yang bot ingat.",
+      "say": {
+        "0": "setiap minggu kita kalah lima round pertama",
+        "1": "server dm, 20 minit sebelum setiap match",
+        "2": "takde alasan. bawa aim korang"
+      },
+      "choices": {
+        "0": {
+          "label": "warmup wajib. mula ahad ni",
+          "label_off": "warmup wajib. mula musim depan",
+          "reply": "* topik ditukar: “DM 8:40. WAJIB DATANG”"
+        },
+        "1": {
+          "label": "kita warmup masa half pertama",
+          "reply": "ya. tu la masalahnya"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} mahu ponteng latihan minggu ini. Tiada mood. Satu malam rehat boleh membantu semangat, tetapi klan perasan siapa yang datang.",
+      "say": {
+        "0": "aku nak skip rabu ni",
+        "1": "takde mood minggu ni"
+      },
+      "choices": {
+        "0": {
+          "label": "ambik. balik fresh",
+          "reply": "tq. balik ahad, janji",
+          "reply_off": "tq. balik musim depan, janji"
+        },
+        "1": {
+          "label": "datang je. lagi membantu dari yang kau sangka",
+          "reply": "fine. aku datang dengan muka masam"
+        },
+        "2": {
+          "label": "skip, orang lain main",
+          "reply": "wow. ok. aku datang"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} grind aim map setiap malam dan hasilnya nampak. Kerja keras patut diperhatikan, kalau tidak ia senyap-senyap berhenti.",
+      "say": {
+        "0": "aim_map setiap malam minggu ni",
+        "1": "dua jam setiap malam",
+        "2": "pergelangan tangan aku dah ada personaliti sendiri"
+      },
+      "choices": {
+        "0": {
+          "label": "nampak. aku bangga dengan kau",
+          "reply": "ok tu yang buat berbaloi"
+        },
+        "1": {
+          "label": "semua, aim_map dengan {{name}} malam ni",
+          "reply": "* 4 orang masuk aim_map. 3 keluar lepas 5 minit"
+        },
+        "2": {
+          "label": "rehatkan tangan sebelum ahad",
+          "label_off": "rehatkan tangan sampai musim depan",
+          "reply": "tangan aku setuju"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} dalam simpanan dan menunjukkan bahawa seseorang dalam barisan dalam prestasi sejuk. Memberi dia tempat menggugurkan pemain utama dengan prestasi paling sejuk untuk perlawanan seterusnya.",
+      "say": {
+        "0": "bukan nak jadi orang tu",
+        "1": "tapi ada sorang dalam lineup tu sejuk beku",
+        "2": "dan aku panas. panas gila. aku dah jadi roti bakar"
+      },
+      "choices": {
+        "0": {
+          "label": "kau main match seterusnya",
+          "reply": "ROTI BAKAR MASUK"
+        },
+        "1": {
+          "label": "lineup kekal. bersedia",
+          "reply": "sedia. sentiasa sedia. macam roti bakar"
+        },
+        "2": {
+          "label": "menang scrim seterusnya, tempat tu kau punya",
+          "reply": "deal. mode scrim on"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} tertumpah air tin atas keyboard dan kekunci W melekat. Strafe dengan kekunci melekat memang tak best; tabung klan boleh tanggung keyboard baharu.",
+      "say": {
+        "0": "tertumpah air tin atas keyboard",
+        "1": "w melekat sekarang",
+        "2": "aku jalan depan selama-lamanya. macam hero. atau bot"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung belikan kau keyboard (${{cost}})",
+          "reply": "takde air tin dalam dia. mewah"
+        },
+        "1": {
+          "label": "cabut keycap tu, cuci",
+          "reply": "keycap tu sekarang hilang kat karpet entah mana"
+        },
+        "2": {
+          "label": "rush b. w memang dicipta untuk ni",
+          "reply": "satu arah. takde penyesalan"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} main melebihi tahap klan dan tahu tentangnya. Klan yang lebih besar perasan pemain macam ini; sejauh mana dia rasa dihargai di sini menentukan sama ada dia mendengar.",
+      "say": {
+        "0": "orang asyik add aku kat msn",
+        "1": "klan dari divisyen atas",
+        "2": "aku belum jawab. lagi"
+      },
+      "choices": {
+        "0": {
+          "label": "kita naik sama2. stay",
+          "reply": "ok. satu musim. jom naik"
+        },
+        "1": {
+          "label": "terpulang kat kau. aku tak nak hilang kau",
+          "reply": "tu sebenarnya bermakna gila"
+        },
+        "2": {
+          "label": "pergi la kalau kau rasa diorang lagi bagus",
+          "reply": "...tak sangka jawapan tu"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} ketenangannya rendah dan tilt selepas kalah: dia rage quit dari game pub dan ada orang post log chatnya. Tilt memang wujud untuk bot juga, dan ia nampak dalam clutch.",
+      "say": {
+        "0": "ada orang post chat pub aku kat forum",
+        "1": "aku takde cakap benda buruk",
+        "2": "aku cakap 47 benda buruk. huruf besar"
+      },
+      "choices": {
+        "0": {
+          "label": "tarik nafas lepas kalah. jalan2 kejap",
+          "reply": "tengah jalan. keliling kerusi aku. permulaan la"
+        },
+        "1": {
+          "label": "47? amatur. aku pernah nampak 60",
+          "reply": "lain kali rekod tu aku punya"
+        },
+        "2": {
+          "label": "kau wakil klan. bersihkan nama tu",
+          "reply": "ok. mintak maaf huruf besar"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} cuba bunny hop dan jump shot dalam round serius dan mati sebab menunjuk-nunjuk. Gaya memang seronok; kapten yang menentukan sejauh mana klan mampu menanggungnya.",
+      "say": {
+        "0": "ok jumpshot tu SEPATUTNYA kena",
+        "1": "hitbox tu hutang aku satu maaf"
+      },
+      "choices": {
+        "0": {
+          "label": "buat lagi. satu hari nanti kena",
+          "reply": "tu semangat. hitbox takut dengan aku"
+        },
+        "1": {
+          "label": "jumpshot kat pub, bukan masa match",
+          "reply": "bosan. fine. kaki atas tanah"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Condition Zero baru keluar. Ia ada bot sendiri dan rupa baharu, tetapi permainan liga kekal pada 1.6. {{name}} mahu tahu sama ada klan peduli.",
+      "say": {
+        "0": "condition zero dah keluar",
+        "1": "bot dia ada NAMA. satu panggil aku camper",
+        "2": "kita main ke atau kita ni rumah 1.6"
+      },
+      "choices": {
+        "0": {
+          "label": "rumah 1.6. cz untuk bot",
+          "reply": "* topik ditukar: “1.6 SAHAJA. pemain cz akan di-bot_kick”"
+        },
+        "1": {
+          "label": "main masa malam takde match, apa salahnya",
+          "reply": "deal. nanti aku bagitau bot nama Ringo kau kirim salam"
+        },
+        "2": {
+          "label": "uninstall sebelum dia rosakkan aim kau",
+          "reply": "tu cabang engine lain, aim aku ok. rasanya"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Patch 1.6 baharu mengubah cara tembakan didaftarkan dan {{name}} kata AWP rasa pelik. Pemain menyalahkan patch untuk segalanya; keyakinan ialah separuh daripada aim, jadi jawapan anda penting untuk semangat.",
+      "say": {
+        "0": "valve keluarkan patch",
+        "1": "tembakan awp aku lambat satu frame. aku boleh RASA",
+        "2": "aku tembak tepat kat muka, dia boleh jalan pergi bom"
+      },
+      "choices": {
+        "0": {
+          "label": "patch tu la. awp semua orang rosak",
+          "reply": "tq. akhirnya ada orang waras"
+        },
+        "1": {
+          "label": "aim_map sejam. lepas tu baru cakap patch",
+          "reply": "fine. tapi kalau memang patch aku nak hitam putih"
+        },
+        "2": {
+          "label": "post kat forum dengan demo, nanti diorang fix",
+          "reply": "dah post. dah 3 reply. dua cakap 'belajar aim dulu'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} baca post forum tentang tetapan rate “rahsia” yang membesarkan hitbox. Setiap klan ada cerita macam ini selepas kalah. Ia tidak berbahaya, tetapi melayan atau mengejeknya mengubah perasaan dia terhadap anda.",
+      "say": {
+        "0": "ok dengar. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "DAN ex_interp 0.01. hitbox betul2 jadi besar",
+        "2": "sebab ni la kita kalah. rate diorang lagi bagus"
+      },
+      "choices": {
+        "0": {
+          "label": "semua set. apa ruginya",
+          "reply": "* topik ditukar: “rate 25000 atau rate BLAH”"
+        },
+        "1": {
+          "label": "kita kalah sebab jalan masuk depan awp 9 kali",
+          "reply": "...tu pun satu teori"
+        },
+        "2": {
+          "label": "test dalam scrim dulu. baru aku percaya",
+          "reply": "sains. aku hormat"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Liga mahu demo first-person daripada setiap pemain, disimpan sekiranya ada bantahan. Tiada siapa merakam malam ini, dan kemenangan lawan {{vs}} cukup tipis sehingga mereka mungkin komplen.",
+      "say": {
+        "0": "ada sape record demo tak",
+        "1": "sape2",
+        "2": "faham. kita ni klan yang penuh kepercayaan"
+      },
+      "choices": {
+        "0": {
+          "label": "semua bind record kat satu key. mula sekarang",
+          "reply": "bind f10 \"record match\". siap. sekali ni"
+        },
+        "1": {
+          "label": "diorang takkan bantah. relaks",
+          "reply": "kata-kata terakhir yang terkenal, dicatat untuk sejarah"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "{{league}} mahu meletakkan relay HLTV pada perlawanan anda seterusnya lawan {{nextVs}} supaya orang boleh menonton (dengan delay, supaya tiada siapa boleh ghost). Penonton membina nama klan anda; ia juga bermakna orang nampak setiap kesilapan.",
+      "say": {
+        "0": "[{{league}}] Perlawanan anda lawan {{nextVs}} telah dipilih untuk relay HLTV",
+        "1": "[{{league}}] Kedua-dua pasukan mesti bersetuju. Delay 90 saat. Sila balas di sini"
+      },
+      "choices": {
+        "0": {
+          "label": "kitorang on. biar diorang tengok",
+          "reply": "[{{league}}] Disahkan. 64 slot. Dilarang ghost"
+        },
+        "1": {
+          "label": "takpe, kitorang nak main dengan aman",
+          "reply": "[{{league}}] Dicatat. Relay diberikan kepada perlawanan lain"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Server suara klan perlu diperbaharui. Ventrilo ialah yang disewa kebanyakan klan; TeamSpeak boleh dijalankan percuma di PC seseorang, asalkan PC itu sentiasa hidup. Komunikasi suara menentukan round, jadi ia bukan perkara kecil.",
+      "say": {
+        "0": "sewa vent dah tamat. $10",
+        "1": "atau aku run teamspeak kat pc aku, free",
+        "2": "pc aku juga run email mak aku. pilih elok2"
+      },
+      "choices": {
+        "0": {
+          "label": "renew vent (${{cost}}). takde kejutan malam match",
+          "reply": "dah renew. password sama. masih 'password'"
+        },
+        "1": {
+          "label": "teamspeak kat pc kau. jimat duit",
+          "reply": "ok. jangan sape restart pc aku. sape pun. MAK"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} menulis script mIRC untuk channel klan. Channel hidup dengan script macam ini: auto-greet, bot kick, pengumum scrim. Inilah benda yang membuat klan rasa macam klan.",
+      "say": {
+        "0": "aku tulis script",
+        "1": "!scrim post request scrim kita kat 4 channel serentak",
+        "2": "!rushb kick sape yang cakap rush b. dah kick aku dua kali"
+      },
+      "choices": {
+        "0": {
+          "label": "letak kat bot. cantik gila",
+          "reply": "* LonerBot set mode +o LonerBot. ia bermula"
+        },
+        "1": {
+          "label": "simpan. buang kick rush b tu",
+          "reply": "kick rush b tu la intipati dia tapi ok"
+        },
+        "2": {
+          "label": "kali lepas satu script buat kita kena ban dari network",
+          "reply": "tu script lain. script yang lagi teruk"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Klan yang anda tak kenal mahu pcw (practice clan war: scrim) dengan syarat pelik. Menerima scrim rawak membina nama anda dalam scene dan mengekalkan klan tajam; menolaknya tidak rugi apa-apa kecuali sedikit hubungan baik.",
+      "say": {
+        "0": "pcw? 5on5 inferno, server kitorang, mr12",
+        "1": "kitorang ada 2 budak baru, umur 13 tapi power gila. takde cheat kitorang janji"
+      },
+      "choices": {
+        "0": {
+          "label": "boleh. hantar ip",
+          "reply": "<xX_Pande_Xx> tq!! pw 'pande'. jgn bgtau sape2"
+        },
+        "1": {
+          "label": "takpe, kitorang dah ada jadual",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "boleh kalau budak 13 tahun tu tak belasah kitorang",
+          "reply": "<xX_Pande_Xx> diorang cakap tak janji"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Ada orang nampak {{name}} idle di #findclan, channel tempat pemain mencari pasukan baharu. Mungkin tiada apa-apa, atau {{name}} mungkin sedang mencari peluang lain. Cara anda membangkitkannya mengubah perasaan dia terhadap anda.",
+      "say": {
+        "0": "sebelum korang tanya. ya aku ada kat #findclan",
+        "1": "aku ada dalam 30 channel. aku ada kat #knitting",
+        "2": "aku tak keluar. rasanya"
+      },
+      "choices": {
+        "0": {
+          "label": "kalau ada apa2 tak kena, bagitau aku dulu",
+          "reply": "...ok. takde apa. lebih kurang. tq"
+        },
+        "1": {
+          "label": "keluar #findclan atau keluar channel ni",
+          "reply": "* {{name}} meninggalkan #findclan (ok la ok la)"
+        },
+        "2": {
+          "label": "lol suka hati la",
+          "reply": "cool. cool cool"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Seseorang dari {{rival}} membanjiri guestbook laman klan anda. Perang guestbook ialah sukan scene. Membalas memanaskan persaingan; membersihkannya senyap-senyap nampak lebih berkelas.",
+      "say": {
+        "0": "guestbook kita ada 41 post baru",
+        "1": "semua dari {{rival}}",
+        "2": "satu tu cuma perkataan 'noobs' dengan midi"
+      },
+      "choices": {
+        "0": {
+          "label": "pergi sign guestbook diorang. 42 kali",
+          "reply": "on. letak midi yang lagi panjang"
+        },
+        "1": {
+          "label": "delete dan on captcha",
+          "reply": "dah delete. captcha tu gambar kucing. good luck"
+        },
+        "2": {
+          "label": "biar je. traffic free",
+          "reply": "hit counter naik 41. kita dah macam famous"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} buat semula laman web klan dan mahu hosting yang lebih baik supaya ia berhenti down. Laman klan ialah muka anda dalam scene. Bayarannya dari tabung.",
+      "say": {
+        "0": "site baru dah up",
+        "1": "ada splash page, intro flash dan roster dengan umur kita",
+        "2": "tapi host free down pukul 8 malam setiap hari. $20 untuk hosting betul"
+      },
+      "choices": {
+        "0": {
+          "label": "bayar host (${{cost}}). nampak cantik",
+          "reply": "dah bayar. ada hit counter sekarang. kita ada 3 hit. semua aku"
+        },
+        "1": {
+          "label": "buang intro flash tu, host free pun ok",
+          "reply": "intro tu 40 saat karya seni tapi ok"
+        },
+        "2": {
+          "label": "takde orang baca site klan",
+          "reply": "kurang ajar. 3 orang baca"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Laman berita scene menyiarkan ramalan dan memberi klan anda hampir tiada peluang lawan {{nextVs}}. Dipandang rendah boleh membakar semangat klan, atau mengganggu fikirannya.",
+      "say": {
+        "0": "ramalan fragwire dah keluar",
+        "1": "{{nextVs}} 80%, kita 20%",
+        "2": "komen dia 'sape'"
+      },
+      "choices": {
+        "0": {
+          "label": "print. tampal kat monitor",
+          "reply": "dah print. printer aku menangis tapi siap"
+        },
+        "1": {
+          "label": "ramalan tu ditulis budak2 yang lepak dalam 3 channel",
+          "reply": "betul. salah sorang ada dalam channel kita"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} terlibat dalam flame war di forum liga selepas malam ini. Pergaduhan terbuka membuat orang diperhatikan, dan admin memberi amaran. Nama klan anda terlekat pada setiap post.",
+      "say": {
+        "0": "ok so ada satu thread",
+        "1": "aku mungkin ada tulis 'mari rumah aku' kat sorang mamat negeri lain",
+        "2": "dah page 6. orang tengah post gif popcorn"
+      },
+      "choices": {
+        "0": {
+          "label": "kau betul. menang thread tu",
+          "reply": "page 9 kami datang"
+        },
+        "1": {
+          "label": "log off. biar scoreboard bercakap",
+          "reply": "log off. lepas satu reply lagi"
+        },
+        "2": {
+          "label": "edit post jadi 'gg' dan blah macam legend",
+          "reply": "dah edit. orang keliru. menjadi"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} sedang edit frag movie klan untuk YouTube: slow motion, lagu rock, clutch malam ini. Frag movie membuat klan dikenali; membuatnya perlukan demo semua orang.",
+      "say": {
+        "0": "tengah buat frag movie",
+        "1": "aku perlu demo semua orang dan lagu yang bukan linkin park",
+        "2": "fine. linkin park la"
+      },
+      "choices": {
+        "0": {
+          "label": "semua hantar demo malam ni",
+          "reply": "slow motion dia akan jadi HARAM"
+        },
+        "1": {
+          "label": "buat lepas musim habis",
+          "reply": "ok tapi clutch tu dah basi masa tu"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Profil Xfire {{name}} menunjukkan dia main 61 jam minggu ini. Grind pub ialah cara orang jadi lebih baik, dan cara mereka burnout. Semangat mengubah cara bot main.",
+      "say": {
+        "0": "xfire cakap 61 jam minggu ni",
+        "1": "tu banyak ke",
+        "2": "aku tak ingat hari rabu"
+      },
+      "choices": {
+        "0": {
+          "label": "cuti sehari. keluar rumah. dunia luar tu wujud",
+          "reply": "dunia luar grafik teruk gila tapi ok"
+        },
+        "1": {
+          "label": "62 minggu depan. kita naik",
+          "reply": "kerusi aku dah lekuk. lekuk kekal"
+        },
+        "2": {
+          "label": "jam tak dikira kecuali practice dengan kita",
+          "reply": "fair. 58 jam tu deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} dapat tahu dia tiada dalam MySpace Top 8 {{withName}}. Mengarut, tetapi beginilah pergaduhan klan sebenar bermula. Siapa yang anda sebelahi mengubah perasaan kedua-duanya terhadap anda.",
+      "say": {
+        "0": "{{withName}} letak kucing dalam top 8",
+        "1": "KUCING. aku takde. kucing tu main cs pun tak"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, betulkan top 8 kau",
+          "reply": "keadilan"
+        },
+        "1": {
+          "label": "kucing tu layak",
+          "reply": "tak percaya aku"
+        },
+        "2": {
+          "label": "buat page klan. kelima-lima dalam top 8 semua orang",
+          "reply": "* topik ditukar: “top 8 KLAN SAHAJA. kucing dapat top 9”"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} mahu buat LAN party di rumah: semua orang angkut PC ke sana untuk hujung minggu. Klan yang main dalam satu bilik jadi lebih rapat; kosnya duit pizza dari tabung.",
+      "say": {
+        "0": "lan party rumah aku sabtu ni",
+        "1": "bawa pc, monitor dan extension sendiri",
+        "2": "aku ada satu switch dua belas port. ok la tu"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung belanja pizza (${{cost}})",
+          "reply": "* topik ditukar: “LAN SABTU. JANGAN LUPA KABEL POWER LAGI”"
+        },
+        "1": {
+          "label": "aku join. semua bawa makanan sendiri",
+          "reply": "mesti ada sorang bawa mountain dew je. kita tau sape"
+        },
+        "2": {
+          "label": "minggu ni tak boleh",
+          "reply": "ok. switch tu akan rindu kau"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Pemilik kafe LAN tempatan nampak keputusan anda dan mahu klan anda meletakkan nama kafenya dalam tag buat sementara. Di banyak tempat di dunia, kafe itulah scene; tawaran kecil macam ini memastikan klan terus hidup.",
+      "say": {
+        "0": "hai. saya Ivan, saya punya cc kat simpang tu",
+        "1": "kamu letak [cafe] dalam nama kat server, saya bagi klan kamu kredit $20",
+        "2": "teh pun free. teh dia tak sedap langsung tapi free"
+      },
+      "choices": {
+        "0": {
+          "label": "deal. $20 dan teh tak sedap",
+          "reply": "bagus. teh sedang tunggu. teh sentiasa tunggu"
+        },
+        "1": {
+          "label": "terima kasih, tapi kami nak tag kami bersih",
+          "reply": "ok. tawaran masih buka. teh pun masih buka"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Ada kelayakan online untuk LAN musim sejuk yang besar. Yuran masuk dari tabung. Anda sedang menang berturut-turut; mencubanya menaikkan semangat klan, melangkaunya selamat untuk duit.",
+      "say": {
+        "0": "qualifier online untuk winter lan hujung minggu ni",
+        "1": "$25 nak masuk. pemenang dapat tiket flight",
+        "2": "kita tengah panas sekarang. saja cakap"
+      },
+      "choices": {
+        "0": {
+          "label": "kita masuk (${{cost}})",
+          "reply": "* topik ditukar: “QUALIFIER SABTU 2PTG. tidur jumaat. TIDUR”"
+        },
+        "1": {
+          "label": "bukan tahun ni. liga dulu",
+          "reply": "fair. tahun depan kita jadi masalah semua orang"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Perlawanan bertukar dari MR12 (24 round) ke MR15 (30 round) sekitar hujung 2004. Perlawanan yang lebih panjang memihak kepada klan yang lebih konsisten dan memenatkan semua orang.",
+      "say": {
+        "0": "mr15 sekarang. tiga puluh round",
+        "1": "tangan aku dah buat aduan kat liga",
+        "2": "aku perlu air tenaga kedua. paling kurang"
+      },
+      "choices": {
+        "0": {
+          "label": "lagi banyak round, lagi banyak masa nak comeback",
+          "reply": "positif. aku cuba. tangan aku tak"
+        },
+        "1": {
+          "label": "jaga stamina. takde hero play sebelum round 10",
+          "reply": "takde hero play sebelum 10. tulis kat tangan"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Liga mengubah map pool: satu map kegemaran lama dikeluarkan dan map baharu dimasukkan. Setiap pemain ada map masing-masing, dan kehilangan satu memang pedih.",
+      "say": {
+        "0": "diorang buang mill dari pool",
+        "1": "tuscan masuk. tuscan tu mill dengan matahari terbenam",
+        "2": "aku ada spot kat mill. spot yang cantik"
+      },
+      "choices": {
+        "0": {
+          "label": "cari spot tu kat tuscan. ada tu",
+          "reply": "...memang ADA. oren sikit tapi ada"
+        },
+        "1": {
+          "label": "map baru, takde orang ada pelan lagi. peluang kita",
+          "reply": "betul. semua orang sama2 sesat"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "{{vs}} ada seorang pemain yang tiada siapa pernah dengar dan dia mengamuk. Di divisyen bawah orang mengesyaki smurf (pemain bagus guna nama baharu). Melapor tanpa bukti boleh membuat anda nampak macam kalah tak boleh terima.",
+      "say": {
+        "0": "sape lurker diorang tu",
+        "1": "akaun buat hari selasa. 31 kill",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "report kat admin",
+          "reply": "* [league] Laporan diterima. Sila sertakan bukti"
+        },
+        "1": {
+          "label": "atau dia memang power. lain kali kita dapat dia",
+          "reply": "fine. tapi aku tulis nama dia"
+        },
+        "2": {
+          "label": "cakap kat #find-a-scrim",
+          "reply": "diorang tengah balas. mesti best ni"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} ada malam yang teruk dan rasa salah seorang {{vs}} guna wall (nampak tembus dinding). Pada zaman itu, tuduhan terbuka menyebabkan penuduh digantung; langkah yang betul ialah semakan demo secara senyap.",
+      "say": {
+        "0": "budak diorang prefire aku tembus kotak",
+        "1": "setiap round. kotak yang sama",
+        "2": "wall. confirm"
+      },
+      "choices": {
+        "0": {
+          "label": "hantar demo kat aku, aku failkan",
+          "reply": "tengah hantar. tick 4400, tengok crosshair dia"
+        },
+        "1": {
+          "label": "atau stop peek kotak yang sama setiap round",
+          "reply": "...kotak tu spot aku"
+        },
+        "2": {
+          "label": "malam teruk. tidur. satu match je",
+          "reply": "ok. masih rasa dia wall. tidur"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Peraturan liga mahukan round tangkapan skrin: kedua-dua pasukan di tengah map sebelum setiap half, papan skor dibuka, untuk membuktikan siapa yang main. Klan anda terlupa memuat naiknya selepas mengalahkan {{vs}}.",
+      "say": {
+        "0": "[{{league}}] Tangkapan skrin untuk perlawanan anda lawan {{vs}} tiada",
+        "1": "[{{league}}] Muat naik dalam tempoh 24 jam atau keputusan boleh dibatalkan"
+      },
+      "choices": {
+        "0": {
+          "label": "tengah upload. sori",
+          "reply": "[{{league}}] Diterima. Keputusan disahkan"
+        },
+        "1": {
+          "label": "kita menang adil. screenshot tak penting",
+          "reply": "[{{league}}] Peraturan tetap peraturan. Amaran dikeluarkan kepada klan anda"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} mahu guna skin AWP tersuai dalam perlawanan liga. Kebanyakan liga hanya membenarkan model asal (skin yang terang boleh menyorokkan model pemain). Melarangnya selamat; membiarkannya berisiko kena amaran.",
+      "say": {
+        "0": "dapat skin awp baru",
+        "1": "warna emas. ada api",
+        "2": "dia buat aku 20% lagi power. tu sains"
+      },
+      "choices": {
+        "0": {
+          "label": "pub je. liga guna default",
+          "reply": "ok. api tu akan tunggu aku"
+        },
+        "1": {
+          "label": "takde orang check skin. guna je",
+          "reply": "api tu ucap tq"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} buat spray logo klan. Spray ialah cara anda menandatangani server. Perkara kecil yang membuat klan rasa satu.",
+      "say": {
+        "0": "aku buat spray untuk kita",
+        "1": "logo tu tapi dia pakai cermin mata hitam"
+      },
+      "choices": {
+        "0": {
+          "label": "semua guna. spray setiap site",
+          "reply": "* topik ditukar: “spray atau kau bukan ahli klan”"
+        },
+        "1": {
+          "label": "lawa. buang cermin mata hitam tu",
+          "reply": "cermin mata hitam tu dah jadi klan. sori"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Peraturan liga awal mengharamkan pause: satu pause boleh menyebabkan kehilangan satu round. {{name}} pause bila telefonnya berdering dan rasa ia menyebabkan kekalahan. Adil atau tidak, jawapan anda akan dia ingat.",
+      "say": {
+        "0": "pasal pause tadi",
+        "1": "mak aku call. telefon rumah. telefon rumah TAK BOLEH tak angkat",
+        "2": "admin kata kita hilang satu round sebab tu"
+      },
+      "choices": {
+        "0": {
+          "label": "cabut telefon malam match",
+          "reply": "tengah cabut. nanti dia ingat aku dah mati"
+        },
+        "1": {
+          "label": "satu round tak buat kita kalah. kita yang buat",
+          "reply": "...tq. tapi aku tetap cabut"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Ibu bapa {{name}} membatalkan broadband. Dengan dial-up, ping naik dari 40 ke 250 dan tiada siapa boleh tembak kena apa-apa. Tabung boleh bayar sebulan DSL.",
+      "say": {
+        "0": "berita buruk",
+        "1": "mak ayah aku cancel dsl. report card aku dah sampai",
+        "2": "aku guna 56k. aku boleh dengar bunyi internet"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung bayar sebulan dsl (${{cost}})",
+          "reply": "kau hero. aku pun akan belajar. sikit"
+        },
+        "1": {
+          "label": "betulkan markah, dapatkan dsl balik",
+          "reply": "ok. algebra lawan dust2. algebra menang round ni"
+        },
+        "2": {
+          "label": "ping 250 tu cuma tahap kesukaran lagi tinggi",
+          "reply": "aku jadi orang pertama tembak orang dari masa lalu"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "Prestasi {{name}} merosot dan dia menyalahkan mouse. Mouse bola lawan mouse optikal baharu ialah pertengkaran sebenar zaman itu. Mouse baharu dari tabung lebih menaikkan semangat daripada aim.",
+      "say": {
+        "0": "mouse ni la",
+        "1": "bola dia ada rambut. aku dah cuci, datang lagi rambut",
+        "2": "yang optical baru tu tak skip. saja cakap"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung beli optical (${{cost}})",
+          "reply": "takde rambut dah. era baru"
+        },
+        "1": {
+          "label": "bukan sebab mouse",
+          "reply": "sikit2 tu sebab mouse jugak"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} mahu tukar CRT besar kepada LCD nipis. Pemain bersumpah dengan CRT 100 Hz; LCD awal kabur bila bergerak. Kebanyakannya cuma perdebatan, tetapi orang ambil kisah.",
+      "say": {
+        "0": "terfikir nak beli lcd",
+        "1": "nipis. meja aku akan ada RUANG",
+        "2": "crt aku lagi berat dari aku"
+      },
+      "choices": {
+        "0": {
+          "label": "crt 100hz sampai dia mati",
+          "reply": "fine. dia akan hidup lagi lama dari kita semua"
+        },
+        "1": {
+          "label": "beli. ruang meja tu buff",
+          "reply": "ghosting dia... artistik. aku suka"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Mic headset {{name}} rosak, jadi call ditaip malam ini. Call yang ditaip sampai lambat. Headset murah dari tabung boleh selesaikannya.",
+      "say": {
+        "0": "mic aku mati masa round 3",
+        "1": "aku taip 'b' empat belas kali",
+        "2": "takde sape baca. aku nampak korang semua pergi a"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung beli headset (${{cost}})",
+          "reply": "dah order. ada lampu. lampu yang cantik"
+        },
+        "1": {
+          "label": "tampal dengan selotep dulu",
+          "reply": "tengah tampal. bunyi macam aku dalam terowong. terowong b"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Seorang caster hobi mahu mengulas perlawanan anda lawan {{nextVs}} di stream radio internet. Cast membawa pendengar dan reputasi pada zaman itu, dan sedikit tekanan.",
+      "say": {
+        "0": "hai! aku buat shoutcast kat stream radio aku",
+        "1": "dalam 200 orang dengar. kadang2 210",
+        "2": "boleh aku cast match korang seterusnya? aku sebut nama korang betul, janji"
+      },
+      "choices": {
+        "0": {
+          "label": "boleh. sebut nama kitorang betul2",
+          "reply": "aku practice. kuat2. housemate aku teruja gila"
+        },
+        "1": {
+          "label": "takpe, kitorang main lagi bagus bila takde orang tengok",
+          "reply": "faham. mungkin masa playoff"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Satu klan di laman ladder online mencabar anda untuk perlawanan ladder: satu map di server mereka, terus selepas malam ini. Ladder ialah permainan sampingan scene: berperingkat, terbuka, dan penuh trash talk. Menerimanya (dan menang) membina nama anda; mengabaikannya pun tak apa.",
+      "say": {
+        "0": "aku dah challenge klan ko kat site ladder",
+        "1": "trima ke ko takut. tu rules dia"
+      },
+      "choices": {
+        "0": {
+          "label": "fine. satu map, sekarang",
+          "reply": "gg. ladder kata ko kat atas kitorang skrg. rematch nanti"
+        },
+        "1": {
+          "label": "kitorang sibuk dengan liga",
+          "reply": "PENAKUT. dah catat kat ladder"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Syarikat kecil yang menyewakan server Vent kepada anda hilang bersama bayaran sebulan. Host murah memang buat begitu. Server baharu perlukan duit tabung; tanpa server, komunikasi terjejas.",
+      "say": {
+        "0": "vent down",
+        "1": "website host tu sekarang gambar anjing je",
+        "2": "rasanya diorang dah lari. dengan duit kita. dan anjing tu"
+      },
+      "choices": {
+        "0": {
+          "label": "sewa dari host betul (${{cost}})",
+          "reply": "dah sewa. yang ni ada nombor telefon. berdering"
+        },
+        "1": {
+          "label": "teamspeak free kat pc sape2 dulu",
+          "reply": "aku volunteer pc aku. sekarang kebanyakannya kipas je"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} menonton demo kekalahan tipis kepada {{vs}} dan mahu malam semakan. Klan yang menonton demo sendiri jadi lebih baik; ia juga bermakna mendengar tentang kesilapan anda.",
+      "say": {
+        "0": "dah tengok demo",
+        "1": "kita kalah {{map}} beza empat round. empat",
+        "2": "review esok malam? bawa snek dan kulit tebal"
+      },
+      "choices": {
+        "0": {
+          "label": "esok. semua masuk vent",
+          "reply": "aku bawa laser pointer. untuk skrin"
+        },
+        "1": {
+          "label": "kita tau apa yang salah. match seterusnya",
+          "reply": "ok. aku letak timestamp kat topic je la"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Satu thread forum mengatakan klan anda akan berpecah. Khabar angin macam ini menamatkan klan sebenar bila orang mula mempercayainya. Jawapan anda menentukan suasana dalam channel.",
+      "say": {
+        "0": "ada thread cakap kita nak pecah",
+        "1": "ada orang cakap dua orang kita dah masuk klan lain",
+        "2": "aku dah check. semua ada kat sini. rasanya"
+      },
+      "choices": {
+        "0": {
+          "label": "post roster. kita tak ke mana",
+          "reply": "dah post. thread kena lock. drama tamat"
+        },
+        "1": {
+          "label": "biar diorang cakap. kita jawab hari ahad",
+          "label_off": "biar diorang cakap. kita jawab musim depan",
+          "reply": "* topik ditukar: “KITA TAK BERPECAH (kita kalah, tu lain)”"
+        },
+        "2": {
+          "label": "ada sape betul2 terfikir ke?",
+          "reply": "...takde sape cakap apa2 untuk sekejap"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Klan dari negara lain mahu scrim. Ping akan teruk untuk satu pihak, tetapi scrim rentas wilayah menyebarkan nama anda.",
+      "say": {
+        "0": "hallo dari jerman. scrim? 5on5 dust2",
+        "1": "kami ada ping 120 ke kamu. kami sudah biasa. kami menderita dengan baik"
+      },
+      "choices": {
+        "0": {
+          "label": "server korang atau kitorang, korang pilih",
+          "reply": "kamu baik hati. server kami. kali ini kamu yang menderita"
+        },
+        "1": {
+          "label": "ping terlalu tinggi, sori",
+          "reply": "ok. mungkin di lan besar suatu hari nanti"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} bertaruh duit makan tengah hari bahawa klan akan kalahkan {{nextVs}} minggu depan. Taruhan kecil membuat perlawanan lebih bermakna baginya.",
+      "say": {
+        "0": "aku bet duit belanja dengan sorang budak sekolah yang kita menang lawan {{nextVs}}",
+        "1": "untuk seminggu",
+        "2": "so kita kena menang atau aku kebulur"
+      },
+      "choices": {
+        "0": {
+          "label": "kitorang bagi kau makan. janji",
+          "reply": "aku pegang janji tu. perut aku pun pegang"
+        },
+        "1": {
+          "label": "jangan bet atas kita. sampai bila2",
+          "reply": "wow. yakin betul. noted"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} mahu bootcamp sebelum playoff: satu hujung minggu dalam satu bilik, latihan sepanjang hari. Bootcamp ialah cara klan terbaik bersedia. Makanan dan minyak kereta dari tabung.",
+      "say": {
+        "0": "playoff dah dekat",
+        "1": "bootcamp kat rumah aku. jumaat sampai ahad",
+        "2": "kita perlu $30 untuk makan atau kita makan cereal aku. semua sekali"
+      },
+      "choices": {
+        "0": {
+          "label": "buat. tabung bayar (${{cost}})",
+          "reply": "* topik ditukar: “BOOTCAMP JUMAAT. bawa bantal. dan cfg”"
+        },
+        "1": {
+          "label": "practice online dah cukup",
+          "reply": "ok. cereal selamat"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} bercerita kisah zaman beta lagi: hari-hari awal mod itu. Pemain yang lebih muda menjulingkan mata, tetapi mendengar tidak kos apa-apa.",
+      "say": {
+        "0": "zaman beta 5 dulu boleh beli deagle pastu one shot orang",
+        "1": "map pun takde texture. kitorang guna imaginasi",
+        "2": "budak2 sekarang dengan netcode yang berfungsi"
+      },
+      "choices": {
+        "0": {
+          "label": "cerita pasal cs_siege tu lagi",
+          "reply": "ok so tahun 1999. bayangkan"
+        },
+        "1": {
+          "label": "ok atuk",
+          "reply": "...aku 24. macam ni la mula dia"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} menulis panduan grenade untuk map {{map}} dan mahu post di forum scene. Panduan membuat pemain dikenali; ia juga menunjukkan smoke anda kepada klan lain.",
+      "say": {
+        "0": "aku tulis panduan smoke untuk {{map}}",
+        "1": "17 screenshot. mana nak berdiri, mana nak aim, bila nak lompat"
+      },
+      "choices": {
+        "0": {
+          "label": "post. letak nama klan",
+          "reply": "dah post. ada orang dah cakap 'thx m8'"
+        },
+        "1": {
+          "label": "simpan untuk kita. tu kelebihan kita",
+          "reply": "ok. panduan rahsia. ada dalam forum private"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} mahu tag klan yang lebih cool daripada {{tag}}. Perdebatan tag tak pernah habis. Ia tidak berbahaya; jawapan anda cuma menunjukkan betapa serius anda menerima ideanya.",
+      "say": {
+        "0": "tag kita bosan",
+        "1": "macam mana dengan xXx{{tag}}xXx",
+        "2": "atau ~*{{tag}}*~. berkilau"
+      },
+      "choices": {
+        "0": {
+          "label": "berkilau untuk satu malam je",
+          "reply": "server takkan lupa"
+        },
+        "1": {
+          "label": "tag kekal",
+          "reply": "ok. kilauan tu dalam hati aku je sekarang"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} mahu klan main perlawanan minggu depan bersama dari kafe LAN, lima mesin sebaris. Main dalam satu bilik membantu komunikasi; jam di kafe ditanggung tabung.",
+      "say": {
+        "0": "idea",
+        "1": "match depan kita semua main dari cc. lima sebaris",
+        "2": "tauke bagi harga special. $20 satu malam"
+      },
+      "choices": {
+        "0": {
+          "label": "booking (${{cost}})",
+          "reply": "dah booking. seat 7 sampai 11. no 9 ada key melekat. aku punya"
+        },
+        "1": {
+          "label": "semua main dari rumah",
+          "reply": "ok. sunyi tapi murah"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} kena ban dari channel IRC liga kerana flood. Di situlah masa perlawanan dan bantahan diuruskan, jadi orang lain perlu memantaunya buat sementara.",
+      "say": {
+        "0": "so aku kena ban dari #league",
+        "1": "aku paste naga ascii 300 baris",
+        "2": "naga tu cantik"
+      },
+      "choices": {
+        "0": {
+          "label": "aku mintak op unban kau. takde naga lagi",
+          "reply": "takde naga lagi. mungkin cicak kecik"
+        },
+        "1": {
+          "label": "terima ban tu. padan muka",
+          "reply": "fair. naga tu hidup dalam hati aku"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Anda belasah {{vs}} {{us}}-{{them}} dan {{name}} mendahului dengan {{k}} kill. Kemenangan besar memang seronok; cara anda bercakap tentangnya menentukan sama ada klan kekal lapar atau jadi selesa.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} main macam monitor tutup",
+        "2": "{{k}} kill. aku nak tulis kat batu nisan aku"
+      },
+      "choices": {
+        "0": {
+          "label": "tu kelas tutorial. screenshot",
+          "reply": "dah jadi wallpaper desktop aku"
+        },
+        "1": {
+          "label": "mata sama macam 16-14. jangan selesa",
+          "reply": "baik coach. tulis kat tangan"
+        },
+        "2": {
+          "label": "post skor kat channel diorang",
+          "reply": "dah post. diorang ban kita dari channel. berbaloi"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "{{vs}} belasah anda {{us}}-{{them}}. Selepas malam macam itu semangat merudum, dan bot yang semangatnya rendah jadi tilt dan kalah clutch. Apa yang anda cakap sekarang menentukan suasana minggu ini.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "lawan bot easy pun lagi rapat dari ni",
+        "2": "ok apa jadi tadi. serius"
+      },
+      "choices": {
+        "0": {
+          "label": "malam teruk. delete demo tu, move on",
+          "reply": "demo dah delete. dari hati sekali"
+        },
+        "1": {
+          "label": "balik asas. pelan default, trade setiap kill",
+          "reply": "asas. aku boleh buat asas. rasanya"
+        },
+        "2": {
+          "label": "memalukan gila. semua sekali",
+          "reply": "* {{name}} kini away: “fikir balik hidup”"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Anda kalah {{us}}-{{them}}, tinggal satu dua round lagi untuk menang. {{name}} mati dahulu {{od}} kali malam ini dan sangat terkesan. Kalah tipis paling pedih; jawapan anda boleh menjadikannya semangat atau saling menyalahkan.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "aku mati dulu {{od}} kali. aku kira",
+        "2": "kalau aku hidup sekali je, kita menang. aku tau"
+      },
+      "choices": {
+        "0": {
+          "label": "game rapat ni kerja pasukan. kita kalah sama-sama",
+          "reply": "ok. tapi aku still kira"
+        },
+        "1": {
+          "label": "slow sikit. tunggu flash dulu baru peek",
+          "reply": "flash dulu. aku tulis kat monitor pakai marker"
+        },
+        "2": {
+          "label": "ya. kau yang buat kita kalah round tu",
+          "reply": "...cool. tq"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Anda menang {{us}}-{{them}} dalam overtime (separuh masa tiga round dengan $10,000 setiap seorang, jadi semua orang beli semua). Menang overtime merapatkan klan; ini masa yang baik untuk menaikkan semangat semua.",
+      "say": {
+        "0": "OVERTIME. KITA MENANG OVERTIME",
+        "1": "jiran aku dengar semua"
+      },
+      "choices": {
+        "0": {
+          "label": "malam terbaik musim ni. semua buat kerja masing-masing",
+          "reply": "* topik ditukar: “raja overtime”"
+        },
+        "1": {
+          "label": "bagus. lain kali menang dalam masa biasa",
+          "reply": "mana best macam tu"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} menang dalam overtime, {{us}}-{{them}}. Kalah selepas lebih 30 round ialah kekalahan paling teruk; semangat jatuh melainkan ada yang mengangkat klan semula.",
+      "say": {
+        "0": "{{us}}-{{them}} overtime",
+        "1": "aku nak baring atas lantai kejap",
+        "2": "kejut aku bila latihan"
+      },
+      "choices": {
+        "0": {
+          "label": "kita heret diorang sampai overtime. tu kemajuan",
+          "reply": "kemajuan. ok. dari atas lantai"
+        },
+        "1": {
+          "label": "tabung belanja pizza latihan depan ($15)",
+          "reply": "pizza menyembuhkan. sains tu"
+        },
+        "2": {
+          "label": "kita choke. mengaku je",
+          "reply": "mengaku. masih atas lantai"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Anda menang kedua-dua round pistol malam ini. Round pistol menentukan duit untuk dua tiga round seterusnya, jadi kesannya lebih besar daripada yang nampak. {{name}} mahu dapat kredit.",
+      "say": {
+        "0": "dua pistol. dua",
+        "1": "raja glock. cakap"
+      },
+      "choices": {
+        "0": {
+          "label": "raja glock. rasmi",
+          "reply": "* {{name}} kini dikenali sebagai {{name}}|glocklord"
+        },
+        "1": {
+          "label": "usp yang buat kerja. kau aim je",
+          "reply": "tu usp AKU"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Anda kalah kedua-dua round pistol malam ini, dan setiap satu biasanya turut melepaskan satu dua round seterusnya. {{name}} mahu satu malam latihan pistol.",
+      "say": {
+        "0": "pistol 0 dari 2",
+        "1": "kita bagi diorang macam enam round free",
+        "2": "latihan pistol rabu?"
+      },
+      "choices": {
+        "0": {
+          "label": "ya. pistol je hari rabu",
+          "reply": "keluar deagle. aku bawa aim map"
+        },
+        "1": {
+          "label": "pistol ni macam lambung syiling. skip",
+          "reply": "syiling yang kita asyik kalah"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Seseorang dalam klan anda ace satu round malam ini: seorang pemain membunuh kelima-lima musuh. Ace jadi bualan berminggu-minggu, dan meraikannya menaikkan semangat semua.",
+      "say": {
+        "0": "ACE WEH",
+        "1": "lima. LIMA. aku kira guna jari",
+        "2": "sape2 clip tu buat frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "clip. letak kat site",
+          "reply": "upload 4 kb/s. jumpa khamis"
+        },
+        "1": {
+          "label": "bayar hosting video betul ($10)",
+          "reply": "dah host. 3 view. dua tu aku"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Seorang pemain {{vs}} ace anda malam ini: seorang pemain membunuh kelima-lima pemain anda dalam satu round. Memang pedih, dan ia akan masuk highlight reel pemain itu bertahun-tahun.",
+      "say": {
+        "0": "kita kena ace",
+        "1": "aku yang kelima. selamanya dalam frag movie diorang"
+      },
+      "choices": {
+        "0": {
+          "label": "semua orang pernah kena ace. sekarang kita tau spot diorang",
+          "reply": "...ok. membantu sikit"
+        },
+        "1": {
+          "label": "takkan lagi. lain kali kita stack site tu",
+          "reply": "stack. aku berdiri belakang semua orang"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} menang {{clutch}} clutch malam ini (tinggal seorang yang hidup, dan masih menang round). Clutch mengubah perlawanan, dan pujian membina keyakinan.",
+      "say": {
+        "0": "{{clutch}} clutch btw",
+        "1": "bukan ada orang kira pun. aku kira"
+      },
+      "choices": {
+        "0": {
+          "label": "darah ais. gila",
+          "reply": "ais. sejuk. macam bilik aku"
+        },
+        "1": {
+          "label": "clutch power. sekarang jangan jadi orang last hidup lagi",
+          "reply": "kurang ajar. betul jugak. kurang ajar"
+        },
+        "2": {
+          "label": "clutch best. trade lagi best",
+          "reply": "trade tak masuk frag movie"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} menang beberapa round dengan seorang pemain sahaja yang tinggal. Kalah 4v1 atau 3v1 biasanya bermaksud tiada siapa trade dan semua orang masuk seorang diri.",
+      "say": {
+        "0": "kita kalah round yang kita tengah LEBIH orang",
+        "1": "4v1. EMPAT lawan SATU",
+        "2": "sape masuk sorang2 masa 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "peraturan baru: lebih orang, kita masuk sama-sama",
+          "reply": "sama-sama. macam keluarga. keluarga yang lembab"
+        },
+        "1": {
+          "label": "semua orang kejar kill. nampak sangat",
+          "reply": "...ya"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Sudah {{streak}} kemenangan berturut-turut. Rentetan menang menaikkan semangat, tetapi klan yang sedang hebat juga mudah leka dalam latihan.",
+      "say": {
+        "0": "{{streak}} kali berturut",
+        "1": "kita dah power ke? betul2 power?",
+        "2": "tanya untuk ego aku"
+      },
+      "choices": {
+        "0": {
+          "label": "kita power. teruskan",
+          "reply": "ego dah makan. tq"
+        },
+        "1": {
+          "label": "kita power selagi kita tak berhenti berusaha",
+          "reply": "deep. tulis kat dinding sebelah senarai frag"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "{{streak}} kemenangan berturut-turut. Orang dalam {{league}} sekarang bercakap tentang klan anda. Cara anda muncul di forum membentuk reputasi anda.",
+      "say": {
+        "0": "{{streak}} kali straight",
+        "1": "ada orang buat thread pasal kita. yang baik kali ni",
+        "2": "first time jadi macam tu"
+      },
+      "choices": {
+        "0": {
+          "label": "reply dalam thread. jaga adab",
+          "reply": "dah post 'gg semua yang kita lawan'. 40 reply"
+        },
+        "1": {
+          "label": "reply 'kitorang baru nak mula'",
+          "reply": "dah post. tiga klan nak scrim kita. nak bunuh kita"
+        },
+        "2": {
+          "label": "jangan post. biar keputusan bercakap",
+          "reply": "misteri. aku suka"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Anda di tempat terakhir dalam {{league}}. Habis di tempat terakhir boleh bermaksud turun divisyen, dan klan di bawah sekali perlukan sebab untuk terus percaya.",
+      "say": {
+        "0": "kita last",
+        "1": "aku scroll jadual ke bawah. bawah lagi. pastu jumpa kita",
+        "2": "ada idea?"
+      },
+      "choices": {
+        "0": {
+          "label": "pelan baru minggu ni. aku buat semula playbook",
+          "reply": "mula baru. suka"
+        },
+        "1": {
+          "label": "kita satu menang je dari tengah. satu",
+          "reply": "satu menang. aku reti kira sampai satu"
+        },
+        "2": {
+          "label": "jujur la, memang layak kita last",
+          "reply": "* {{name}} meninggalkan #clan... dan masuk balik. sakit tu"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Anda di tempat ke-{{place}} daripada {{clans}}: terlalu jauh dari atas untuk menang liga, selamat dari bawah. Minggu-minggu di tengah jadual ialah masa motivasi merosot.",
+      "say": {
+        "0": "ke-{{place}}",
+        "1": "tak bagus, tak teruk. ada je",
+        "2": "macam kereta warna beige"
+      },
+      "choices": {
+        "0": {
+          "label": "guna minggu ni. test pelan untuk musim depan",
+          "reply": "musim makmal. aku bawa goggle"
+        },
+        "1": {
+          "label": "kau decide: kau pilih apa kita latih",
+          "reply": "inferno. mesti inferno"
+        },
+        "2": {
+          "label": "mungkin kita memang klan biasa-biasa je",
+          "reply": "beige confirm"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Anda dalam dua teratas di hujung musim. Kedudukan teratas dan playoff boleh membawa anda naik keluar dari {{division}}. Tekanan membantu sesetengah pemain dan mematahkan yang lain.",
+      "say": {
+        "0": "top dua. hujung musim",
+        "1": "kalau kita menang semua, kita naik",
+        "2": "aku tak pernah naik apa-apa. tangga pun tak"
+      },
+      "choices": {
+        "0": {
+          "label": "menang semua. satu2 match",
+          "reply": "satu2. macam tangga"
+        },
+        "1": {
+          "label": "pizza sambut awal, tabung bayar ($20)",
+          "reply": "pizza sebelum menang. berani"
+        },
+        "2": {
+          "label": "jangan sebut. sial",
+          "reply": "* {{name}} ketuk meja tiga kali"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Anda hampir di bawah sekali dalam {{division}}, dan klan-klan terakhir boleh turun satu divisyen. {{name}} risau dan bertanya anda terus terang.",
+      "say": {
+        "0": "kita turun ke?",
+        "1": "aku tak panjat keluar dari open untuk balik sana",
+        "2": "jujur"
+      },
+      "choices": {
+        "0": {
+          "label": "tak, kalau kita menang dua dari tiga terakhir",
+          "reply": "dua dari tiga. ok. math tu aku reti"
+        },
+        "1": {
+          "label": "kalau turun, kita naik balik. sama-sama",
+          "reply": "sama-sama. ok"
+        },
+        "2": {
+          "label": "mungkin. main lagi bagus, takkan jadi",
+          "reply": "...noted"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Anda dalam {{division}}, divisyen teratas. Setiap klan di sini ada penaja, laman web dengan forum, dan sebab untuk mengalahkan anda. Tekanan itu sebahagian daripadanya.",
+      "say": {
+        "0": "divisyen invite. kita berjaya",
+        "1": "klan lain ada mousepad dengan logo sendiri",
+        "2": "kita ada sticky note"
+      },
+      "choices": {
+        "0": {
+          "label": "tabung bayar mousepad logo betul ($40)",
+          "reply": "mousepad logo. aku nak nangis"
+        },
+        "1": {
+          "label": "kita kalahkan diorang dengan sticky note. tu identiti kita",
+          "reply": "klan sticky note. underdog selamanya"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} membelasah anda dalam Open, divisyen paling bawah. Pemain yang lebih hebat kadang-kadang membuat klan baharu untuk mengutip kemenangan mudah di bawah ini (smurfing). Merungut secara terbuka menjejaskan reputasi; membiarkannya mengekalkan nama anda bersih.",
+      "say": {
+        "0": "{{vs}} tu smurf. 100%",
+        "1": "tiga orang diorang guna config crosshair sama",
+        "2": "takde budak baru yang power macam tu"
+      },
+      "choices": {
+        "0": {
+          "label": "post kat forum liga",
+          "reply": "thread dah post. tajuk 'SMURF??'"
+        },
+        "1": {
+          "label": "biar je. kita jumpa diorang kat Main",
+          "reply": "main. ok. lepas menang loteri"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Musim hampir tamat dan anda di tempat playoff. Perlawanan seterusnya, lawan {{nextVs}}, mungkin menentukannya. Klan dalam kedudukan ini selalunya menambah satu malam latihan.",
+      "say": {
+        "0": "playoff dah depan mata",
+        "1": "lepas ni {{nextVs}}",
+        "2": "latihan tambahan minggu ni?"
+      },
+      "choices": {
+        "0": {
+          "label": "malam tambahan. semua masuk vent pukul 8",
+          "reply": "vent pukul 8. alarm dah set"
+        },
+        "1": {
+          "label": "rehat. kita dah buat kerja",
+          "reply": "rehat. secara agresif"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Anda menyingkirkan {{vs}} dari piala. Piala pendek dan liar, dan larian yang bagus membawa reputasi dan penonton.",
+      "say": {
+        "0": "cup run babeh",
+        "1": "berapa round lagi sampai kita menang benda berkilat"
+      },
+      "choices": {
+        "0": {
+          "label": "post bracket kat site",
+          "reply": "bracket dah post. nama kita BOLD"
+        },
+        "1": {
+          "label": "satu2 game",
+          "reply": "bosan. betul. bosan"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} menyingkirkan anda dari piala. Ia tidak menjejaskan apa-apa dalam jadual liga, tetapi {{name}} ambil hati.",
+      "say": {
+        "0": "tersingkir dari piala",
+        "1": "aku betul2 nak gif trofi tu untuk site"
+      },
+      "choices": {
+        "0": {
+          "label": "bulan depan ada piala lain",
+          "reply": "ok. aku buat gif tu juga. manalah tau"
+        },
+        "1": {
+          "label": "piala ni latihan yang ada bracket",
+          "reply": "...latihan. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Anda mengalahkan {{vs}} di LAN. Menang secara berdepan terasa lebih besar: penonton sebenar, bersalam sebenar, tiada alasan lag.",
+      "say": {
+        "0": "kita menang kat LAN",
+        "1": "ada mamat team lain tanya sensitivity aku",
+        "2": "aku bagitau. pastu aku lupa berapa"
+      },
+      "choices": {
+        "0": {
+          "label": "makan malam team, tabung bayar ($20)",
+          "reply": "burger. burger paling profesional"
+        },
+        "1": {
+          "label": "pergi salam diorang. orang perasan",
+          "reply": "dah salam. kemas. profesional"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "{{vs}} mengalahkan anda di LAN. Kalah secara berdepan, selepas perjalanan dan duit yang dibelanjakan, lebih sakit; bilik hotel akan sunyi malam ini.",
+      "say": {
+        "0": "datang jauh-jauh semata-mata nak kalah",
+        "1": "well. drive. kereta aku",
+        "2": "anyway hotel ni ada kolam"
+      },
+      "choices": {
+        "0": {
+          "label": "kolam. sekarang. jangan bazir trip ni",
+          "reply": "pertandingan terjun bom. rekod klan"
+        },
+        "1": {
+          "label": "review demo dalam bilik. sepuluh minit, lepas tu kolam",
+          "reply": "sepuluh minit. aku kira masa"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Anda mengalahkan {{vs}}, seteru anda. Menang lawan seteru lebih bermakna bagi klan; cara anda meraikannya menentukan sama ada perseteruan makin panas atau reda.",
+      "say": {
+        "0": "kita kalahkan {{vs}}",
+        "1": "aku nak benda ni kat t-shirt"
+      },
+      "choices": {
+        "0": {
+          "label": "post papan skor kat #find-a-scrim",
+          "reply": "dah post. diorang tengah taip. taip banyak gila"
+        },
+        "1": {
+          "label": "cakap gg dengan ikhlas",
+          "reply": "dah gg. berkelas. benci setiap saat"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Anda kalah kepada {{vs}}, seteru anda. {{name}} tak tahan dengan mereka, dan yang ini peribadi.",
+      "say": {
+        "0": "dari semua klan. {{vs}}",
+        "1": "diorang taip 'ez' sebelum papan skor keluar pun",
+        "2": "aku benci tempat ni"
+      },
+      "choices": {
+        "0": {
+          "label": "lain kali kita kalahkan diorang. janji",
+          "reply": "aku pegang janji tu"
+        },
+        "1": {
+          "label": "game je. abaikan 'ez' tu",
+          "reply": "senang la kau cakap. literally ez"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} dari {{newClan}}, salah satu seteru anda, menghantar mesej kepada anda. Apa sahaja yang anda cakap akan di-screenshot dan disebarkan: ia boleh memanaskan perseteruan atau menenangkannya.",
+      "say": {
+        "0": "dengar cerita korang tengah rajin latihan",
+        "1": "comel"
+      },
+      "choices": {
+        "0": {
+          "label": "jumpa kat server",
+          "reply": "bawa pemain pinjaman. korang perlu dua"
+        },
+        "1": {
+          "label": "good luck musim ni. ikhlas",
+          "reply": "...tq? pelik. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} mengalahkan anda setiap kali bertemu. Rekod macam itu masuk ke dalam kepala pemain, dan memecahkannya ialah perkara besar.",
+      "say": {
+        "0": "lawan {{vs}} kita kalah semua. kosong",
+        "1": "rasanya diorang dah masuk kepala aku",
+        "2": "confirm diorang dalam kepala aku. duduk free tak bayar sewa"
+      },
+      "choices": {
+        "0": {
+          "label": "kita buat pelan khas untuk diorang",
+          "reply": "satu pelan penuh. untuk diorang. peribadi"
+        },
+        "1": {
+          "label": "diorang klan biasa je. stop bagi diorang kuasa",
+          "reply": "...ok. ambil balik kepala aku"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} dari {{newClan}}, klan seteru, mengajak scrim secara terbuka. Pada zaman itu, scrim dengan seteru bermaksud menunjukkan pelan anda kepada mereka; menolak boleh nampak takut.",
+      "say": {
+        "0": "scrim malam ni? 5v5 server korang",
+        "1": "kecuali korang takut lol"
+      },
+      "choices": {
+        "0": {
+          "label": "kitorang tak scrim dengan seteru. jumpa dalam liga",
+          "reply": "takut. noted. dah screenshot"
+        },
+        "1": {
+          "label": "lepas musim, suka-suka",
+          "reply": "suka-suka? pelik. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, yang keluar dari klan anda dengan dendam dan kini bermain untuk {{newClan}}, nampak kekalahan {{us}}-{{them}} anda. Membalas memanjangkan pergaduhan; diam membiarkannya reda.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "sayang. dulu korang ada entry yang bagus"
+      },
+      "choices": {
+        "0": {
+          "label": "kitorang ok. best duduk bench kat sana?",
+          "reply": "lol. jumpa dalam liga"
+        },
+        "1": {
+          "label": "seen je, tak payah reply",
+          "reply": "* {{name}} kini away: “sibuk jadi betul”"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, pemain terbaik {{vs}} malam ini ({{k}} kill), menghantar mesej kepada anda selepas kekalahan. Cara anda menjawab menentukan pandangan klannya terhadap klan anda.",
+      "say": {
+        "0": "gg. korang trade lagi bagus dari kitorang",
+        "1": "{{k}} kill aku tak guna apa pun lol"
+      },
+      "choices": {
+        "0": {
+          "label": "kau pemain terbaik dalam server",
+          "reply": "thx. bagitau awper korang aku datang cari dia"
+        },
+        "1": {
+          "label": "{{k}} kill tapi kalah. perit",
+          "reply": "wow. ok. jumpa musim depan"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} menyalahkan lag atas kekalahan {{us}}-{{them}}, secara terbuka, di #find-a-scrim. Menjawab boleh membuat anda nampak berkelas atau mencetuskan gaduh.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} kat server ping 200. ya la. menang hebat la korang",
+        "1": "<{{vs}}> rematch kat server betul, kalau tak tak kira"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. main kat server korang pun boleh, bila-bila",
+          "reply": "<{{vs}}> ...ok. mungkin. tengok la"
+        },
+        "1": {
+          "label": "papan skor takde lajur ping",
+          "reply": "<{{vs}}> ada sebenarnya tapi takpe"
+        },
+        "2": {
+          "label": "abaikan",
+          "reply": "<{{vs}}> helo?? ada orang??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} meraikan kemenangan {{them}}-{{us}} mereka di #find-a-scrim dengan 'ez'. Menjawab memberi mereka perhatian; diam ialah langkah yang berkelas.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> menang free jujurnya"
+      },
+      "choices": {
+        "0": {
+          "label": "ez sampai rematch",
+          "reply": "<{{vs}}> lol tengok la"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Admin {{league}} kata perlawanan anda lawan {{vs}} bermula 20 minit lewat. Pada zaman itu, lewat mula dapat amaran, dan amaran masuk rekod klan. Mengaku itu mudah; berhujah menjejaskan reputasi.",
+      "say": {
+        "0": "[{{league}}] Perlawanan anda menentang {{vs}} bermula 20 minit selepas masa yang dijadualkan",
+        "1": "[{{league}}] Ini adalah amaran. Amaran berulang akan dicatat dalam rekod klan"
+      },
+      "choices": {
+        "0": {
+          "label": "salah kitorang. takkan jadi lagi",
+          "reply": "[{{league}}] Dicatat. Terima kasih atas balasan yang pantas"
+        },
+        "1": {
+          "label": "{{vs}} yang lewat, bukan kitorang",
+          "reply": "[{{league}}] Demo menunjukkan sebaliknya. Amaran kekal"
+        },
+        "2": {
+          "label": "tabung belikan router baru untuk member paling lembab ($10)",
+          "reply": "[{{league}}] Kami tidak perlu tahu tentang itu. Amaran dicatat"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "{{league}} telah menyiarkan map minggu depan: {{nextMap}}. Klan yang bersemangat tentang map itu datang bersedia; yang lain main ikut sedap.",
+      "say": {
+        "0": "[{{league}}] Map minggu depan: {{nextMap}}",
+        "1": "[{{league}}] Server wajib menjalankan config liga. Semoga berjaya kepada semua klan"
+      },
+      "choices": {
+        "0": {
+          "label": "map kita. kitorang dah ready",
+          "reply": "[{{league}}] Pengesahan diterima"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Pengesahan diterima"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Admin {{league}} kekurangan sukarelawan dan meminta klan anda membantu menguruskan pertikaian. Ia tidak dibayar, menghabiskan malam yang klan lebih suka guna untuk latihan, dan mendapat rasa hormat dalam scene.",
+      "say": {
+        "0": "[{{league}}] Kami mencari admin sukarela untuk baki musim ini",
+        "1": "[{{league}}] Nama klan anda telah disebut. Berminat?"
+      },
+      "choices": {
+        "0": {
+          "label": "boleh, aku korbankan beberapa malam",
+          "reply": "[{{league}}] Selamat datang. Anda akan mendapat @ dalam #league"
+        },
+        "1": {
+          "label": "tak boleh sekarang, sori",
+          "reply": "[{{league}}] Tiada masalah. Mungkin musim depan"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Tabung klan tinggal ${{fund}}. Tabung membayar server game dan Vent, dan klan yang tidak mampu bayar akan hilang servernya. Seseorang menyumbang, atau masalah itu menunggu.",
+      "say": {
+        "0": "tabung tinggal ${{fund}}",
+        "1": "bil server sampai sebelum gaji masuk",
+        "2": "idea selain jual kereta aku"
+      },
+      "choices": {
+        "0": {
+          "label": "semua sumbang $5, jumlah $20",
+          "reply": "dah hantar. guna kad mak aku. dia tau. lebih kurang"
+        },
+        "1": {
+          "label": "aku tanggung $10 sendiri",
+          "reply": "gaya bos"
+        },
+        "2": {
+          "label": "minggu depan kita fikir",
+          "reply": "bil server kirim salam"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Tabung klan ada ${{fund}}. Duit yang terbiar tidak buat apa-apa, tetapi ia juga jaring keselamatan anda untuk bil server dan trip LAN.",
+      "say": {
+        "0": "kita ada ${{fund}}",
+        "1": "kita kaya",
+        "2": "boleh beli jakuzi tak"
+      },
+      "choices": {
+        "0": {
+          "label": "baju klan untuk semua ($40)",
+          "reply": "saiz xl. semua. satu saiz muat semua"
+        },
+        "1": {
+          "label": "server game lagi bagus untuk musim ni ($50)",
+          "reply": "server baru. 8 ms. aku boleh rasa elektron dia"
+        },
+        "2": {
+          "label": "simpan. LAN bukan free",
+          "reply": "bertanggungjawab. bosan. betul"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Klan yang ada nama ada merch sendiri: mousepad, pelekat, baju dengan logo. Ia perlukan duit di awal dan membuat klan nampak mantap.",
+      "say": {
+        "0": "macam mana kalau. mousepad klan",
+        "1": "logo kat bucu. halus",
+        "2": "atau besar gila. besar pun ok"
+      },
+      "choices": {
+        "0": {
+          "label": "order sepuluh ($35)",
+          "reply": "dah order. pos enam minggu. naik kapal katanya"
+        },
+        "1": {
+          "label": "bila kita menang sesuatu",
+          "reply": "motivasi unlocked"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Pemilik sebuah kedai komputer kecil nampak {{clan}} di halaman liga dan menawarkan $15 jika anda berterima kasih kepada kedai itu di laman klan. Duit kecil, tetapi tetap duit; sesetengah pemain rasa ia nampak murahan.",
+      "say": {
+        "0": "hai. saya buka megabyte mike's, kedai pc sebelah mall",
+        "1": "$15 kalau letak 'terima kasih kepada megabyte mike's' kat page klan. sekali je"
+      },
+      "choices": {
+        "0": {
+          "label": "deal ($15)",
+          "reply": "bagus. anak saudara saya kata korang 'boleh tahan'. pujian besar tu"
+        },
+        "1": {
+          "label": "tak apa, site kitorang kekal bersih",
+          "reply": "faham. tawaran masih ada kalau tukar fikiran"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Server Ventrilo anda cuma ada 8 slot, dan kawan yang datang menonton asyik kena kick. Voice chat ialah tempat klan call strategi; server lebih besar perlukan naik taraf sekali bayar dari tabung.",
+      "say": {
+        "0": "vent penuh lagi",
+        "1": "8 slot. kita 6 orang dan 2 tu adik sape entah",
+        "2": "upgrade ke 20 slot $12"
+      },
+      "choices": {
+        "0": {
+          "label": "upgrade ($12)",
+          "reply": "20 slot. muat semua adik satu bandar"
+        },
+        "1": {
+          "label": "kick adik-adik tu",
+          "reply": "siap. sorang panggil aku camper. sakit hati"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Kafe siber yang menganjurkan acara itu memberi klan anda $40 kerana memenuhkan tempat dengan kawan-kawan. Memasukkannya ke tabung membayar bil dan trip akan datang; membahagikannya membuat pemain gembira sekarang.",
+      "say": {
+        "0": "abang cc tu baru bagi kita $40",
+        "1": "katanya kita bawa orang lagi ramai dari pizza dia",
+        "2": "masuk tabung ke bahagi?"
+      },
+      "choices": {
+        "0": {
+          "label": "masuk tabung ($40)",
+          "reply": "tabung la. bertanggungjawab"
+        },
+        "1": {
+          "label": "bahagi. belanja diri sendiri",
+          "reply": "$8 sorang. aku nak beli mousepad. yang lawa"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Reputasi klan anda sekarang meragukan. Pada zaman itu, ia bermaksud kurang klan yang mahu scrim dan ada thread tentang anda di forum. Membersihkannya memerlukan kelakuan baik yang orang boleh nampak.",
+      "say": {
+        "0": "tiga klan tolak scrim hari ni",
+        "1": "satu cakap 'lol tak nak' pastu 'tak nak' sekali lagi",
+        "2": "kita ada masalah reputasi"
+      },
+      "choices": {
+        "0": {
+          "label": "thread mintak maaf secara terbuka. takde alasan",
+          "reply": "dah post. dua orang cakap 'respect'. permulaan la tu"
+        },
+        "1": {
+          "label": "peduli apa diorang fikir",
+          "reply": "* {{name}} menukar topik: “peduli apa (kitorang peduli sikit)”"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Anda akhirnya mengalahkan {{vs}}, klan yang selalu menang lawan anda sebelum ini, dan {{name}} mendahului dengan {{k}} kill. Kemenangan begini mengubah cara klan melihat dirinya.",
+      "say": {
+        "0": "kita kalahkan {{vs}}",
+        "1": "KITA kalahkan {{vs}}",
+        "2": "sape2 check server tak crash pastu pilih pemenang rawak"
+      },
+      "choices": {
+        "0": {
+          "label": "kau carry kita. semua tu kau",
+          "reply": "kebanyakannya aku. tq sebab perasan"
+        },
+        "1": {
+          "label": "ni la kita sekarang. ingat",
+          "reply": "* topik ditukar: “kita kalahkan {{vs}}. google la”"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Ratusan orang menonton perlawanan anda di HLTV malam ini. Penonton ramai membawa reputasi dan perhatian penaja, dan sesetengah pemain kaku apabila tahu ada orang menonton.",
+      "say": {
+        "0": "hltv ramai gila malam ni",
+        "1": "ada orang dalam chat panggil aku 'yang cracked tu'",
+        "2": "aku nak letak dalam resume"
+      },
+      "choices": {
+        "0": {
+          "label": "ucap tq kat penonton dalam post berita",
+          "reply": "dah post. ada orang reply 'sape'. klasik"
+        },
+        "1": {
+          "label": "main macam takde orang tengok",
+          "reply": "takde orang tengok. kecuali 400 orang"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Anda menyuruh dia tinggalkan majlis kahwin untuk perlawanan",
+      "1": "Anda menyuruh dia nikmati majlis kahwin itu",
+      "2": "Anda biarkan dia jadi DJ majlis kahwin dari Vent"
+    },
+    "flashBug": {
+      "0": "Anda menyokong dia dalam thread flash bug",
+      "1": "Anda minta demo tentang flash bug itu",
+      "2": "Anda menyuruh dia berhenti guna spot flash bug"
+    },
+    "newConfig": {
+      "2": "Anda menulis config bersih untuk semua"
+    },
+    "cafeClosing": {
+      "0": "Anda membayar malamnya di kafe siber",
+      "2": "Anda cuba merekrut pemilik kafe siber"
+    },
+    "steamSwitch": {
+      "0": "Anda membantu dia bertahan masa pertukaran ke Steam",
+      "1": "Anda mengadakan sesi bantuan Steam di Vent"
+    },
+    "sourceOut": {
+      "1": "Anda biarkan dia cuba Source, suka-suka",
+      "2": "Anda mengugut sesiapa yang cuba Source"
+    },
+    "tkApology": {
+      "other0": "Anda gelakkan sahaja teamkill demi klan",
+      "1": "Anda menyuruh dia jaga spray",
+      "other2": "Anda salahkan dia kerana masuk ke dalam spray"
+    },
+    "comebackHype": {
+      "0": "Anda kata tiada siapa give up dalam klan ini",
+      "1": "Anda mahu permulaan lebih baik lain kali"
+    },
+    "slumpTalk": {
+      "1": "Anda berjanji pelan baharu semasa merosot"
+    },
+    "starHumble": {
+      "1": "Anda panggil dia yang terbaik dalam server"
+    },
+    "worstNight": {
+      "0": "Anda menyokong dia selepas malam yang teruk",
+      "1": "Anda menyuruh dia tonton demo sendiri"
+    },
+    "clutchBrag": {
+      "0": "Anda menggelar dia raja clutch",
+      "2": "Anda kata clutch-nya nasib"
+    },
+    "openerHero": {
+      "0": "Anda memuji opening kill-nya",
+      "1": "Anda minta dia tunggu untuk trade"
+    },
+    "firstDeadAgain": {
+      "0": "Anda kata dia berani masuk dulu",
+      "1": "Anda minta dia main kedua buat sementara",
+      "2": "Anda kata dia masalahnya"
+    },
+    "hotHand": {
+      "0": "Anda menyuruh dia carry selagi panas"
+    },
+    "lostAim": {
+      "0": "Anda beri dia rehat satu malam untuk reset",
+      "1": "Anda kekalkan dia sebagai pemain utama ketika dia ragu-ragu",
+      "2": "Anda main aim_map bersamanya"
+    },
+    "benchAnalyst": {
+      "0": "Anda jadikan dia scout demo klan",
+      "1": "Anda kata gilirannya akan tiba"
+    },
+    "awpEnvy": {
+      "0": "Anda biarkan dia cuba AWP",
+      "other0": "Anda beri AWP-nya kepada orang lain untuk satu scrim",
+      "1": "Anda tidak beri dia AWP",
+      "other1": "Anda kekalkan AWP itu miliknya"
+    },
+    "anchorBored": {
+      "0": "Anda panggil dia anchor terbaik dalam liga",
+      "1": "Anda tawarkan dia spot baharu"
+    },
+    "lurkerAlone": {
+      "1": "Anda minta dia lurk lebih dekat",
+      "2": "Anda biarkan dia call timing lurk"
+    },
+    "flashThanks": {
+      "0": "Anda suruh klan berterima kasih kepadanya atas flash",
+      "1": "Anda kata flash itu memang kerjanya"
+    },
+    "spotFeud": {
+      "0": "Anda beri dia spot yang dia mahu",
+      "other0": "Anda ambil spot-nya dan beri kepada orang lain",
+      "1": "Anda kata ada orang main spot-nya lebih bagus",
+      "other1": "Anda kata dia main spot itu lebih bagus"
+    },
+    "duoRequest": {
+      "0": "Anda jadikan dia duo di B",
+      "other0": "Anda pasangkan dia di B"
+    },
+    "ventInsult": {
+      "0": "Anda membela dia di Vent",
+      "other0": "Anda menyuruh dia berhenti flame",
+      "1": "Anda buat tak kisah bila dia kena flame"
+    },
+    "headsetDead": {
+      "0": "Anda belikan dia headset dari tabung",
+      "2": "Anda pinjamkan headset lama anda"
+    },
+    "opticalMouse": {
+      "1": "Anda menyuruh dia test mouse baharu dulu"
+    },
+    "lcdDebate": {
+      "other0": "Anda menentang CRT",
+      "other1": "Anda menyokong CRT"
+    },
+    "examWeek": {
+      "0": "Anda biarkan dia belajar dan ponteng satu perlawanan",
+      "1": "Anda desak dia main walaupun musim exam",
+      "2": "Anda tawarkan diri belajar bersamanya di Vent"
+    },
+    "nightShift": {
+      "0": "Anda menyesuaikan jadual dengan syif malamnya",
+      "1": "Anda minta dia tetap datang latihan"
+    },
+    "newJob": {
+      "0": "Anda meraikan kerja baharunya",
+      "2": "Anda bergurau dia boleh taja klan"
+    },
+    "birthday": {
+      "0": "Anda belikan dia hadiah hari jadi",
+      "2": "Anda hampir tak perasan hari jadinya"
+    },
+    "schoolNight": {
+      "0": "Anda suruh dia tidur selepas overtime"
+    },
+    "movingHouse": {
+      "0": "Anda biarkan dia berehat semasa pindah rumah",
+      "1": "Anda suruh dia main dari kafe siber semasa pindah"
+    },
+    "partnerUltimatum": {
+      "0": "Anda dahulukan hubungannya",
+      "1": "Anda ajak pasangannya masuk Vent",
+      "2": "Anda kata klan lebih penting daripada segalanya"
+    },
+    "lastSeasonTalk": {
+      "0": "Anda berjanji trofi sebelum dia bersara",
+      "1": "Anda kata dia paling pandai baca game"
+    },
+    "teenProud": {
+      "0": "Anda kata dia makin power",
+      "1": "Anda cabar dia buat tiga kali"
+    },
+    "nicknameGiven": {
+      "0": "Anda menggelar dia si tembok",
+      "1": "Anda menggelar dia si bertuah"
+    },
+    "carriedClaim": {
+      "other0": "Anda biarkan dia dikatakan kena carry",
+      "1": "Anda marah dia kerana flame rakan sepasukan",
+      "other1": "Anda membela dia bila kena flame"
+    },
+    "quietIdea": {
+      "0": "Anda cuba ideanya",
+      "1": "Anda tolak ideanya begitu sahaja"
+    },
+    "demoHomework": {
+      "0": "Anda ambil serius nota demo-nya",
+      "1": "Anda abaikan nota demo-nya"
+    },
+    "callsIgnored": {
+      "0": "Anda sokong call-nya depan semua orang",
+      "1": "Anda salahkan call-nya"
+    },
+    "soundboard": {
+      "1": "Anda haramkan soundboard-nya",
+      "2": "Anda benarkan soundboard-nya bila menang"
+    },
+    "wantMeHere": {
+      "0": "Anda kata tempatnya memang di sini",
+      "1": "Anda suruh dia buktikan diri dulu",
+      "2": "Anda suruh dia cakap kalau nak keluar"
+    },
+    "bestClan": {
+      "1": "Anda kata dia sebab klan ini bagus"
+    },
+    "neverAsked": {
+      "0": "Anda berjanji dia boleh bersuara",
+      "1": "Anda kata anda yang buat keputusan"
+    },
+    "pistolHero": {
+      "0": "Anda jadikan dia pakar pistol"
+    },
+    "headshotHabit": {
+      "0": "Anda minta dia ajar crosshair placement"
+    },
+    "warmupRoutine": {
+      "0": "Anda wajibkan warmup"
+    },
+    "skipPractice": {
+      "1": "Anda pujuk dia datang latihan",
+      "2": "Anda ugut tempatnya sebab latihan"
+    },
+    "aimMapGrind": {
+      "0": "Anda perasan dia grind aim",
+      "2": "Anda suruh dia rehatkan pergelangan tangan"
+    },
+    "benchVsCold": {
+      "0": "Anda beri dia tempat dalam lima, ganti pemain yang sejuk",
+      "1": "Anda kekalkan dia dalam simpanan",
+      "2": "Anda janji tempat dalam lima kalau scrim bagus"
+    },
+    "stickyKeys": {
+      "0": "Anda belikan dia keyboard baharu"
+    },
+    "starTooGood": {
+      "0": "Anda berjanji naik sama-sama",
+      "1": "Anda kata anda tak sanggup kehilangannya",
+      "2": "Anda suruh dia pergi kalau mahu"
+    },
+    "rageQuitPub": {
+      "0": "Anda suruh dia bertenang selepas kalah",
+      "2": "Anda suruh dia jaga mulut dalam chat pub"
+    },
+    "showoffBhop": {
+      "1": "Anda haramkan jumpshot dalam perlawanan"
+    },
+    "czRelease": {
+      "1": "Anda biarkan dia main Condition Zero suka-suka",
+      "2": "Anda suruh dia nyahpasang Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Anda salahkan patch, bukan aimnya",
+      "1": "Anda suruh dia main aim_map sebab patch"
+    },
+    "magicRates": {
+      "2": "Anda setuju menguji teori rate-nya"
+    },
+    "noDemo": {
+      "0": "Anda suruh semua orang bind kekunci demo"
+    },
+    "ventVsTeamspeak": {
+      "1": "Anda percayakan PC-nya untuk voice klan"
+    },
+    "mircScript": {
+      "0": "Anda letak skrip mIRC-nya pada bot klan",
+      "2": "Anda tolak skrip mIRC-nya"
+    },
+    "findClanLurker": {
+      "0": "Anda tanya apa masalahnya, bukan menjerit",
+      "1": "Anda suruh dia keluar dari #findclan"
+    },
+    "siteRedesign": {
+      "0": "Anda bayar hosting site-nya",
+      "2": "Anda kata tiada siapa baca site klan"
+    },
+    "predictionLow": {
+      "0": "Anda jadikan ramalan itu sasaran"
+    },
+    "forumFlamewar": {
+      "1": "Anda suruh dia berhenti gaduh di forum",
+      "2": "Anda bantu dia tamatkan flame war dengan bergaya"
+    },
+    "fragMovie": {
+      "0": "Anda menyokong frag movie-nya",
+      "1": "Anda tangguhkan frag movie-nya"
+    },
+    "xfireHours": {
+      "2": "Anda suruh dia berlatih dengan klan"
+    },
+    "myspaceTopEight": {
+      "other0": "Anda suruh dia tukar Top 8 MySpace-nya",
+      "other1": "Anda membela kucingnya"
+    },
+    "mrFifteen": {
+      "1": "Anda suruh dia jaga tenaga dalam MR15"
+    },
+    "mapPoolOut": {
+      "0": "Anda bantu dia cari spot dalam map baharu"
+    },
+    "wallhackHunch": {
+      "1": "Anda salahkan peek-nya, bukan cheat"
+    },
+    "customSkin": {
+      "1": "Anda biarkan dia simpan skin AWP berapi"
+    },
+    "pausedRound": {
+      "0": "Anda suruh dia cabut talian telefon",
+      "1": "Anda tidak salahkan dia atas jeda itu"
+    },
+    "dialUp": {
+      "0": "Anda bayar internet-nya"
+    },
+    "crtOrLcd": {
+      "1": "Anda menyokong dia beli LCD"
+    },
+    "demoReview": {
+      "0": "Anda adakan malam review demo"
+    },
+    "lunchBet": {
+      "0": "Anda berjanji menang taruhan makan tengah harinya",
+      "1": "Anda suruh dia jangan bertaruh atas klan"
+    },
+    "betaStories": {
+      "0": "Anda minta cerita lama zaman beta"
+    },
+    "ircBanned": {
+      "0": "Anda dapatkan dia di-unban dari #league",
+      "1": "Anda suruh dia habiskan ban channel itu"
+    },
+    "blowoutWin": {
+      "0": "Anda kata malamnya macam kelas master",
+      "1": "Anda kata menang besar sama nilainya dengan 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Anda bawa klan balik ke asas"
+    },
+    "oneRoundAway": {
+      "0": "Anda kata kalah tipis itu salah semua orang",
+      "1": "Anda suruh dia berhenti mati dulu",
+      "2": "Anda salahkan dia atas kalah tipis"
+    },
+    "overtimeWin": {
+      "0": "Anda kata ia malam terbaik musim ini",
+      "1": "Anda mahu menang dalam masa biasa lain kali"
+    },
+    "pistolKing": {
+      "0": "Anda menggelar dia raja glock"
+    },
+    "pistolsLost": {
+      "0": "Anda setuju adakan malam latihan pistol"
+    },
+    "gotAced": {
+      "0": "Anda menceriakan dia selepas kena ace",
+      "1": "Anda berjanji stack site itu"
+    },
+    "clutchMachine": {
+      "0": "Anda memuji clutch-nya",
+      "1": "Anda suruh dia berhenti jadi orang terakhir hidup"
+    },
+    "theirClutches": {
+      "0": "Anda tetapkan peraturan: berkumpul bila lebih orang"
+    },
+    "winStreak": {
+      "1": "Anda beri amaran supaya jangan berlagak"
+    },
+    "lastPlace": {
+      "0": "Anda janji cara baharu semasa di tempat terakhir"
+    },
+    "midTable": {
+      "1": "Anda biarkan dia pilih apa yang dilatih"
+    },
+    "relegationFear": {
+      "0": "Anda beri dia pelan untuk kekal di divisyen",
+      "1": "Anda janji kekal bersama jika turun divisyen"
+    },
+    "playoffPush": {
+      "0": "Anda adakan latihan tambahan untuk playoff"
+    },
+    "cupExit": {
+      "0": "Anda janji ada piala lain bulan depan"
+    },
+    "lanLoss": {
+      "1": "Anda review kekalahan LAN bersama-sama"
+    },
+    "derbyLoss": {
+      "0": "Anda janji kalahkan {{vs}} lain kali"
+    },
+    "rivalCurse": {
+      "0": "Anda janji pelan khas untuk {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Anda kata dia yang carry kemenangan mengejut itu"
+    },
+    "hltvCrowd": {
+      "1": "Anda suruh dia abaikan penonton"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} dah menangis kat forum diorang",
+      "1": "screenshot atau tak jadi",
+      "2": "dah simpan screenshot. bingkai. jadi wallpaper"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "ya. tidur dulu. latihan rabu"
+    },
+    "steamDown": {
+      "0": "steam down lagi",
+      "1": "tu feature. bina karakter",
+      "2": "karakter aku dah siap bina tq"
+    },
+    "ventPassword": {
+      "0": "sape tukar password vent",
+      "1": "ada dalam topic. dari dulu memang dalam topic"
+    },
+    "hltvWatchers": {
+      "0": "ada orang tengok kita kat hltv malam ni",
+      "1": "hai mak"
+    },
+    "mapPoolMoan": {
+      "0": "aku benci {{map}}",
+      "1": "kau cakap macam tu setiap map"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke server kitorang, perlu ringer 1, no smurf",
+      "1": "sape2, map apa2, bila2. pls"
+    },
+    "overtimeNerves": {
+      "0": "tangan aku masih menggeletar sebab overtime",
+      "1": "aku dah berhenti. sekarang kebas. tu lagi bagus ke"
+    },
+    "starRelax": {
+      "0": "{{k}} kill pun mak aku still tanya dah siap homework ke",
+      "1": "dah siap?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. monitor aku tutup dari tadi",
+      "1": "ye ke?",
+      "2": "sekarang ya"
+    },
+    "clutchReplay": {
+      "0": "aku masih menggeletar sebab clutch tadi",
+      "1": "kau menyanyi kat vent sepanjang round",
+      "2": "tu lagu clutch aku. jangan tanya"
+    },
+    "benchSnacks": {
+      "0": "spec tadi tegang gila. habis sebungkus kerepek",
+      "1": "lain kali bawa cukup untuk satu team"
+    },
+    "vetBack": {
+      "0": "zaman 1.3 dulu takde smoke",
+      "1": "1.3 ada smoke la",
+      "2": "kitorang tak PAKAI smoke. lain tu"
+    },
+    "jokerHomework": {
+      "0": "sape tau apa tu kosinus",
+      "1": "sinus yang kerja kat koperasi"
+    },
+    "awperSpot": {
+      "0": "aku nak spot awp baru",
+      "1": "kau dah ada 6 spot awp",
+      "2": "aku nak 7"
+    },
+    "entryCount": {
+      "0": "berapa kali aku mati dulu malam ni. jangan jawab",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "pukul berapa dah",
+      "1": "masa tidur",
+      "2": "masa main satu pub"
+    },
+    "hotFormMood": {
+      "0": "vibe klan ni sekarang",
+      "1": "sempurna. jangan bawa sial"
+    },
+    "lowMoodChat": {
+      "0": "aku je ke atau semua orang dah macam give up",
+      "1": "bukan give up. penat. lain tu. latihan tetap jalan"
+    },
+    "mousepadTalk": {
+      "0": "mousepad baru. besar macam meja aku",
+      "1": "meja kau besar mana",
+      "2": "sekarang meja aku mousepad"
+    },
+    "nameChange": {
+      "0": "terfikir nak tukar nama",
+      "1": "jadi apa",
+      "2": "sama je tapi ada xX kiri kanan"
+    },
+    "headsetEcho": {
+      "0": "mic sape bergema kat vent",
+      "1": "aku. aku dalam toilet. sini lagi senyap"
+    },
+    "parentsCall": {
+      "0": "brb makan",
+      "1": "kau cakap macam tu round 3. sekarang round 22"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. tu game ke",
+      "1": "rendah diri sikit",
+      "2": "aku dah rendah diri {{them}} round"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. boleh buat-buat benda ni tak jadi",
+      "1": "tak boleh. review demo rabu"
+    },
+    "aceCall": {
+      "0": "aku ace ke tadi",
+      "1": "kau ace",
+      "2": "letak kat site. kat header. selamanya"
+    },
+    "tkJoke": {
+      "0": "dua teamkill malam ni. kita main ffa ke sekarang",
+      "1": "rabu je"
+    },
+    "pistolsLost": {
+      "0": "kalah dua-dua pistol lagi",
+      "1": "round pistol ni lambung syiling. syiling kita kena sumpah"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. jantung aku tak tahan macam ni",
+      "1": "kau baru 30 lebih kurang",
+      "2": "tu la. jantung aku dah tua"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "dia bercakap! yang pendiam tu bercakap!"
+    },
+    "fanMoment": {
+      "0": "klan ni bahagian paling best dalam minggu aku",
+      "1": "geli. sama"
+    },
+    "practiceNote": {
+      "0": "latihan rabu. 8 malam. semua",
+      "1": "boleh 8:30",
+      "2": "boleh 8 malam"
+    },
+    "crosshairTalk": {
+      "0": "korang guna crosshair warna apa",
+      "1": "hijau. macam alam semula jadi",
+      "2": "geng cyan. kitorang nampak lagi jelas"
+    },
+    "vetBackPain": {
+      "0": "duduk kerusi ni 3 jam sekarang belakang aku berbunyi",
+      "1": "kerusi tu pun berbunyi"
+    },
+    "streakWin": {
+      "0": "{{streak}} kali berturut. kita dah jadi klan betul",
+      "1": "kita memang klan betul dari dulu. cuma asyik kalah"
+    },
+    "teenCurfew": {
+      "0": "bapak aku kata pc kena tutup pukul 11 malam sekolah",
+      "1": "jadi kita menang sebelum 10:59"
+    },
+    "hsCount": {
+      "0": "berapa headshot aku dapat",
+      "1": "kurang dari kau sangka, lebih dari kau layak"
+    },
+    "awperDrop": {
+      "0": "boleh sape2 drop gun kat aku eco depan",
+      "1": "drop gun? aku drop FLASH kat kau round lepas"
+    },
+    "supportFlashed": {
+      "0": "sape flash aku round 9",
+      "1": "tu pop flash. untuk musuh. kau yang tengok"
+    },
+    "coldNight": {
+      "0": "aim aku tengah cuti",
+      "1": "nanti dia hantar poskad"
+    },
+    "nervesBefore": {
+      "0": "dah nervous pasal {{nextVs}}",
+      "1": "lagi enam hari",
+      "2": "aku jenis nervous awal"
+    },
+    "lurkJoke": {
+      "0": "mana lurker kita round 14",
+      "1": "masih lurk. tolong"
+    },
+    "czBotsJoke": {
+      "0": "main cz sejam. bot nama Ringo pisau aku",
+      "1": "Ringo lagi power dari separuh divisyen open"
+    },
+    "patchNotes": {
+      "0": "patch notes kata 'fixed some exploits'",
+      "1": "exploit mana",
+      "2": "diorang tak cakap. tu la exploit dia"
+    },
+    "ratesArgument": {
+      "0": "rate aku salah sepanjang match. updaterate 20",
+      "1": "jadi kau main slideshow. patut la round 8"
+    },
+    "hltvLurkers": {
+      "0": "ada orang dalam chat hltv kata awper kita 'boleh tahan'",
+      "1": "nak bingkaikan"
+    },
+    "ventEcho": {
+      "0": "sape bukak speaker masa vent. aku dengar suara sendiri dua kali",
+      "1": "bukan aku",
+      "2": "mesti kau"
+    },
+    "mircAway": {
+      "0": "* kini away: “makan” (sejak 3 hari lalu)",
+      "1": "mesej away tu lagi tua dari klan kita"
+    },
+    "findRingerChan": {
+      "0": "boleh jadi ringer untuk sape2 malam ni. awp atau rifle. ping 60",
+      "1": "boleh ring untuk kitorang pukul 9",
+      "2": "boleh pukul 9:30. pukul 9 makan malam"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train srv kitorang, high skill je, no newbie, no lag, no merungut",
+      "1": "maksudnya takde sape la"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} sign guestbook kita. tulis 'nasib' je",
+      "1": "nasib 16 kali. kita terima"
+    },
+    "siteDown": {
+      "0": "site klan down",
+      "1": "had bandwidth. ada orang hotlink logo kita kat forum. kita dah famous"
+    },
+    "newsBlurb": {
+      "0": "fragwire tulis satu ayat pasal kita kalahkan {{vs}}",
+      "1": "satu ayat je?",
+      "2": "ayat panjang"
+    },
+    "fragMovieSong": {
+      "0": "undi lagu frag movie: rock atau techno",
+      "1": "techno. bass drop setiap headshot",
+      "2": "kau diterima kerja"
+    },
+    "xfireNudge": {
+      "0": "xfire kata kau main cs pukul 4 pagi",
+      "1": "xfire tu kaki repot"
+    },
+    "myspaceSong": {
+      "0": "myspace aku sekarang mainkan lagu rasmi klan",
+      "1": "kita ada lagu rasmi?"
+    },
+    "lanCableHunt": {
+      "0": "sape ambik kabel lan panjang aku",
+      "1": "yang biru?",
+      "2": "aku ada yang biru. tengah tahan tingkap aku"
+    },
+    "cafeTea": {
+      "0": "cc tu dah upgrade monitor 85hz",
+      "1": "teh tarik dia still tak sedap"
+    },
+    "mr12Nostalgia": {
+      "0": "kalau mr12 dah habis sejam lepas",
+      "1": "kalau mr12 kita dah kalah sejam lepas"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Peringatan: senarai map musim ini telah disiarkan di laman web. Map custom tidak dibenarkan"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Peringatan: dilarang jeda, dilarang silent plant, simpan demo selama 48 jam, pertikaian hanya kepada admin"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Jadual minggu telah disiarkan. Perlawanan pada hari Ahad pukul 9 malam kecuali kedua-dua pasukan bersetuju",
+      "1": "dan ya, 9 malam ikut zon waktu KORANG. stop tanya"
+    },
+    "smurfTalk": {
+      "0": "open penuh smurf musim ni",
+      "1": "atau kita yang noob. aku pilih smurf"
+    },
+    "wallTalk": {
+      "0": "dia tau aku kat mana. setiap round",
+      "1": "kau duduk spot sama setiap round"
+    },
+    "sprayWar": {
+      "0": "ada orang spray atas spray kita kat t spawn",
+      "1": "spray APA",
+      "2": "gambar baby menangis. ada tag kita"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Model pemain dan skin custom tidak dibenarkan dalam perlawanan liga. Default sahaja"
+    },
+    "dialupLag": {
+      "0": "kakak aku angkat telefon tengah round. aku terus disconnect",
+      "1": "kat sesetengah negara tu kira kalah walkover"
+    },
+    "demoCorrupt": {
+      "0": "demo aku 0 kb",
+      "1": "kau rakam main menu lagi"
+    },
+    "lanFoodPlan": {
+      "0": "pelan makanan lan: pizza, pizza lagi, satu pisang untuk kesihatan",
+      "1": "aku makan pisang tu. demi team"
+    },
+    "lanNerves": {
+      "0": "bilik lan ni bising gila",
+      "1": "bukan bising, tu jantung kau"
+    },
+    "qualifierBrackets": {
+      "0": "bracket dah keluar",
+      "1": "kita dalam kumpulan maut. mesti kumpulan maut"
+    },
+    "tsVsVent": {
+      "0": "teamspeak lagi bagus dari vent",
+      "1": "cakap sekali lagi, kau duduk bench",
+      "2": "vent lagi bagus dari teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: separuh channel keluar",
+      "1": "tinggal dua. dua yang bagus"
+    },
+    "predictionsUp": {
+      "0": "fragwire bagi kita 55% lawan {{nextVs}}",
+      "1": "55. kita favourite. tu tak pernah bagus"
+    },
+    "cfgBackup": {
+      "0": "install semula windows. cfg aku hilang",
+      "1": "peraturan satu: backup cfg. peraturan dua: backup cfg"
+    },
+    "pugAfter": {
+      "0": "pub lepas ni?",
+      "1": "pub. dust2 32 orang dengan ff server on. macam binatang"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. tu match ke",
+      "1": "tu warmup yang ada papan skor"
+    },
+    "closeLossReplay": {
+      "0": "satu round. SATU",
+      "1": "aku asyik ulang round last dalam kepala",
+      "2": "round last ok. force buy sebelum tu yang masalah"
+    },
+    "pistolsWonChat": {
+      "0": "round pistol duit free",
+      "1": "deagle one-tap. kita legenda. legenda kecik"
+    },
+    "pistolsLostChat": {
+      "0": "kalah dua-dua pistol lagi",
+      "1": "usp ni memang benci aku secara peribadi"
+    },
+    "acedChat": {
+      "0": "kita kena ace ke",
+      "1": "kita kena ace",
+      "2": "cool cool cool"
+    },
+    "streakChat": {
+      "0": "{{streak}} kali straight. sape2 bagitau mak aku",
+      "1": "mak kau ada kat vent. dia tau"
+    },
+    "losingRunChat": {
+      "0": "mungkin kita perlu nama klan baru",
+      "1": "nama bukan masalah. retake b tu masalah"
+    },
+    "lastPlaceChat": {
+      "0": "paling bawah dalam {{league}}. pemandangan cantik nampak semua orang",
+      "1": "naik je jalan dia. atau keluar. naik la pls"
+    },
+    "tableCheck": {
+      "0": "check jadual: kita top tiga",
+      "1": "stop refresh. dia update hari ahad"
+    },
+    "goingUpChat": {
+      "0": "kalau kita habis top dua kita keluar dari {{division}}",
+      "1": "pergi mana",
+      "2": "naik. kita naik"
+    },
+    "cupRunChat": {
+      "0": "cup run berterusan",
+      "1": "jangan sape sebut perkataan final. jangan"
+    },
+    "cupOutChat": {
+      "0": "tersingkir dari piala",
+      "1": "lagi banyak masa untuk liga la kot"
+    },
+    "lanSoda": {
+      "0": "lan ni ada air free",
+      "1": "bukan free. dah masuk yuran",
+      "2": "maknanya aku dah bayar. tin ketiga"
+    },
+    "lanHotel": {
+      "0": "wifi hotel satu bar je",
+      "1": "bagus. tidur. esok main"
+    },
+    "rivalForumFire": {
+      "0": "forum {{vs}} tengah terbakar",
+      "1": "jangan post. biar terbakar"
+    },
+    "rivalLossChat": {
+      "0": "kalah dengan {{vs}} paling teruk",
+      "1": "/ignore seluruh klan diorang. semua"
+    },
+    "headToHead": {
+      "0": "kita tak pernah kalahkan {{vs}}",
+      "1": "kita BELUM pernah kalahkan diorang"
+    },
+    "grudgeLaugh": {
+      "0": "confirm budak yang kita kick tu tengah gelak sekarang",
+      "1": "biar dia gelak. gelak dia macam modem dial-up"
+    },
+    "theirAwper": {
+      "0": "awper diorang gila malam ni",
+      "1": "tulis dia berdiri kat mana. scout tu free"
+    },
+    "demoReminder": {
+      "0": "Peringatan: simpan demo anda selama 48 jam selepas setiap perlawanan {{league}}"
+    },
+    "resultsPosted": {
+      "0": "keputusan minggu ni dah keluar kat site",
+      "1": "kita punya takde. kita menang. tolong la"
+    },
+    "accuseRule": {
+      "0": "Peringatan: dilarang menuduh secara terbuka. Pertikaian dihantar kepada admin bersama demo",
+      "1": "kalau aku tuduh secara peribadi kat tempat awam macam mana",
+      "2": "Amaran dikeluarkan"
+    },
+    "scrimDefine": {
+      "0": "lf scrim, dust2, kitorang power",
+      "1": "power tu macam mana"
+    },
+    "scrimBeg": {
+      "0": "nak scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "perlu ringer malam ni, 1 orang, skill apa2",
+      "1": "wajib ada mic. jangan bernafas dalam mic"
+    },
+    "fundLowChat": {
+      "0": "tabung tinggal ${{fund}}",
+      "1": "tu macam empat pizza. atau satu server"
+    },
+    "fundHighChat": {
+      "0": "kita ada duit",
+      "1": "kita ada duit untuk server. lain tu"
+    },
+    "realClan": {
+      "0": "ada mamat kat #find-a-scrim kata kita 'klan betul'",
+      "1": "bingkaikan"
+    },
+    "noScrims": {
+      "0": "takde sape nak scrim dengan kita",
+      "1": "reputasi kita macam retake b kita. tak berapa"
+    },
+    "overtimeAgain": {
+      "0": "overtime lagi",
+      "1": "kita kalah overtime banyak sangat patut jual tiket"
+    },
+    "heartRate": {
+      "0": "menang paling tipis musim ni",
+      "1": "degupan jantung aku 190",
+      "2": "bagus. maknanya kau kisah"
+    },
+    "inviteFridge": {
+      "0": "dah sampai {{division}}. yang betul-betul punya",
+      "1": "diorang ada penaja. kita ada peti ais"
+    },
+    "openSmurfChat": {
+      "0": "divisyen open penuh smurf",
+      "1": "atau kita noob. dua-dua boleh betul"
+    },
+    "clanAce": {
+      "0": "ace malam ni",
+      "1": "sape punya",
+      "2": "tak penting. ace klan. kita semua ace"
+    }
+  }
+}

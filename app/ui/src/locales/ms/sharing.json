@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Menerima jemputan",
     "madeAnInviteForA": "Membuat jemputan untuk Moderator",
     "typedInTheConsole": "Menaip dalam konsol: {{command}}",
+    "changedTheChatCommands": "Mengubah arahan chat",
     "changedTheModesInThe": "Mengubah mode dalam undi mode",
     "changedA5v5Match": "Mengubah perlawanan 5v5",
     "sent": "Menghantar {{cmd}}",
@@ -46,7 +47,8 @@
     "mutedAPlayer": "Me-mute seorang pemain",
     "setFor": "Menetapkan {{cvar}} kepada {{value}} untuk {{mode}}",
     "setTo": "Menetapkan {{cvar}} kepada {{value}}",
-    "changedAModeSetting": "Mengubah tetapan mode"
+    "changedAModeSetting": "Mengubah tetapan mode",
+    "madeAChange": "Membuat perubahan"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

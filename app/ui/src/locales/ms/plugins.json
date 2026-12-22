@@ -118,7 +118,6 @@
   "documentCouldntLoaded": "Dokumen ini gagal dimuatkan.",
   "fileReadSaveCopy": "Fail ini baca sahaja: “Simpan salinan” ke Plugin saya dahulu, kemudian cuba itu",
   "tryGameSeeRun": "Cuba {{name}} dalam game anda untuk melihatnya berjalan di sini. Baris lama tentangnya juga ditunjukkan.",
-  "tryMyGame": "Cuba dalam game saya",
   "typeName": "Taip nama.",
   "useLettersNumbers": "Guna huruf, nombor, - dan _.",
   "useLettersNumbersName": "Guna hanya huruf, nombor, - dan _ dalam nama (tiada ruang).",
@@ -156,6 +155,8 @@
   "menuPlayersOpenGuns": "Menu yang pemain buka dengan /guns dan pilih darinya.",
   "timer": "Pemasa",
   "somethingEveryMinuteOnce": "Sesuatu setiap minit, dan sekali 5 saat selepas pemain masuk.",
+  "weaponTemplate": "Senjata custom",
+  "weaponTemplateBlurb": "Bertindak balas kepada senjata custom dari Studio senjata: kena, kill, dan item yang dikutip atau digunakan.",
   "nameWord": "nama",
   "fromIncludeFilesCount_other": "Dari {{count}} fail include dalam game anda, loner.inc dan ls_components.inc. {{nothing}}",
   "fromYourIncludeFiles": "Dari fail include dalam game anda, loner.inc dan ls_components.inc. {{nothing}}",
@@ -172,9 +173,8 @@
     "game": "Plugin game",
     "include": "Fail include"
   },
-  "barInfo": "Menyimpan mengekalkan versi sebelumnya (Sejarah). “Compile” menyemaknya; “Cuba dalam game saya” meletakkannya dalam game anda dan memulakan semula map. {{save}} menyimpan, {{compile}} meng-compile.",
+  "barInfo": "Menyimpan mengekalkan versi sebelumnya (Sejarah). “Compile” menyemaknya; “Uji main” meletakkannya dalam game anda dan memulakan semula map. {{save}} menyimpan, {{compile}} meng-compile.",
   "noHistory": "Belum ada versi lama: ia disimpan mulai kali pertama fail disimpan di sini.",
-  "communityShareNote": "Komuniti tidak menerima plugin. Untuk berkongsi, muat naik .sma-nya sendiri ke GameBanana atau AlliedModders ({{show}} di bawah “Lagi”). Untuk berkongsi mode di sini, buatnya dalam <studio>Studio mode game</studio>.",
   "wholePlugin": "seluruh plugin",
   "fromTemplate": "dari templat",
   "guideWhat": {
@@ -250,5 +250,8 @@
     "searchEveryFunction": "cari setiap fungsi",
     "definedOnLine": "Ditakrifkan pada baris {{line}} dalam fail ini."
   },
-  "draftFiles_other": "{{count}} fail plugin"
+  "draftFiles_other": "{{count}} fail plugin",
+  "publishNo": "Komuniti tidak menerima plugin: apa sahaja yang menjalankan kod tidak dikongsi di sana. Post fail .sma di GameBanana atau AlliedModders sendiri (“Tunjuk dalam…” di bawah “Lagi”), atau buat mode itu dalam Studio mode game untuk menerbitkannya.",
+  "sendNo": "Plugin tidak dihantar ke server dari sini: “Eksport…” membuat fail untuk anda letak di server sendiri.",
+  "exportMenuNote": "Fail berisi plugin, untuk dihantar kepada seseorang atau diletak di server"
 }

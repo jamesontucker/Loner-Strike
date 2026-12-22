@@ -1,0 +1,71 @@
+{
+  "button": "Rupa",
+  "title": "{{name}}: rupa",
+  "you": "Anda",
+  "close": "Tutup",
+  "opening": "Membuka…",
+  "saving": "Menyimpan…",
+  "unreachable": "Tidak dapat menghubungi Loner-Strike. Cuba semula sekejap lagi.",
+  "photo": {
+    "title": "Foto",
+    "note": "Gambar yang ditunjukkan untuk orang ini di seluruh Career. Sekarang ia gambar modelnya.",
+    "noteOwn": "Foto anda sendiri, ditunjukkan untuk orang ini di seluruh Career.",
+    "change": "Tukar foto",
+    "default": "Guna lalai",
+    "save": "Simpan foto",
+    "cancel": "Batal",
+    "saved": "Foto disimpan.",
+    "cleared": "Kembali ke gambar lalai.",
+    "cropNote": "Seret gambar untuk meletakkannya dalam petak, dan zum masuk jika mahu. Ia disimpan pada 256 x 256.",
+    "cropLabel": "Petak yang disimpan",
+    "zoom": "Zum",
+    "tooBig": "Gambar itu terlalu besar. Pilih yang bawah 20 MB.",
+    "notPicture": "Fail itu bukan gambar PNG, JPG atau WebP.",
+    "tooManyPixels": "Gambar itu lebih besar daripada 8192 piksel setiap sisi. Pilih yang lebih kecil.",
+    "tooSmall": "Gambar itu terlalu kecil. Pilih yang sekurang-kurangnya 16 piksel setiap sisi.",
+    "unreadable": "Gagal membaca gambar itu. Mungkin ia rosak."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Model pemain yang dia pakai pada malam Career, untuk setiap belah. Semua yang masuk malam itu nampak.",
+    "noteYou": "Model pemain yang anda pakai pada malam Career, untuk setiap belah. Game memakaikannya pada anda semasa spawn (pada malam co-op, di komputer host). Semua yang masuk nampak.",
+    "ct": "Belah CT",
+    "t": "Belah T",
+    "ctLabel": "Model di belah CT",
+    "tLabel": "Model di belah T",
+    "auto": "Automatik",
+    "autoNote": "Automatik: model klan untuk belah ini, dengan logo klan jika ada.",
+    "stock": "Model game",
+    "skins": "Studio skin",
+    "custom": "Model tersuai",
+    "skinNote": "Skin dari Studio skin untuk {{base}}. Ia dipakai dengan namanya sendiri, jadi {{base}} asal game kekal seperti biasa.",
+    "customNote": "Model tersuai dari folder models game anda. Server malam co-op mendapat salinannya.",
+    "missing": "{{pick}} tidak dipasang lagi, jadi ia Automatik buat masa ini. Pilih yang lain, atau pasangkannya semula.",
+    "preview": "Pratonton model",
+    "previewAuto": "Automatik tiada pratonton: ia apa sahaja yang klan pakai malam itu.",
+    "opening": "Membuka model…"
+  },
+  "voice": {
+    "title": "Suara",
+    "you": "Suara anda milik anda sendiri: mikrofon anda.",
+    "noPack": "Pek suara bot tiada di komputer ini. Dapatkannya di halaman Bot untuk memilih suara.",
+    "noteM": "Suara untuk lelaki yang chat dalam {{lang}}. Automatik: game memilih satu yang sesuai dengan nama.",
+    "noteF": "Suara untuk perempuan yang chat dalam {{lang}}. Automatik: game memilih satu yang sesuai dengan nama."
+  },
+  "named": {
+    "voiceNeedsSex": "Pilih Lelaki atau Perempuan dahulu untuk memilih suara.",
+    "voiceReset": "Suara kembali ke Automatik: ia tidak sesuai lagi dengan Lelaki atau Perempuan.",
+    "voiceNote": "Suara untuk seseorang yang chat dalam {{lang}} dengan tetapan halaman Bot sekarang.",
+    "voiceResetKind_other": "Suara {{count}} bot bernama kembali ke Automatik: ia tidak sesuai lagi dengan umur jenis itu.",
+    "voiceResetAge": "Suara kembali ke Automatik: ia tidak sesuai dengan umur baharu."
+  },
+  "micspam": {
+    "title": "Mic spam",
+    "note": "Sama ada dia main muzik atau spam klip bunyi di mic apabila spammer mic dihidupkan (Bot › Spammer mic). Dalam round live sesuatu perlawanan, ia jauh lebih jarang.",
+    "auto": "Ikut personaliti",
+    "never": "Tidak pernah",
+    "music": "Muzik",
+    "sound": "Klip bunyi",
+    "saving": "Menyimpan…"
+  }
+}

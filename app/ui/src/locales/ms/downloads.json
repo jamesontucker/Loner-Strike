@@ -1,0 +1,191 @@
+{
+  "title": "Muat turun",
+  "button": "Muat turun",
+  "buttonLabel_other": "Muat turun: {{count}} sedang berjalan, {{pct}}%",
+  "buttonWaiting": "Muat turun: menunggu untuk cuba lagi",
+  "close": "Tutup",
+  "pause": "Jeda",
+  "resume": "Sambung",
+  "pausing": "Menjeda…",
+  "resuming": "Menyambung…",
+  "pauseAll": "Jeda semua",
+  "resumeAll": "Sambung semua",
+  "cancel": "Batalkan muat turun",
+  "cancelling": "Membatalkan…",
+  "cancelAsk": "{{name}}: batalkan muat turun? Apa yang sudah diperoleh ({{got}} daripada {{size}}) dipadam, dan ciri ini dimatikan. Hidupkan semula untuk memuat turunnya dari awal.",
+  "pausedAt": "Dijeda pada {{pct}}%",
+  "of": "{{pct}}% daripada {{size}}",
+  "starting": "Memulakan…",
+  "paused": "Dijeda",
+  "retrying": "Sambungan terputus. Mencuba lagi…",
+  "lowSpace": "Dijeda: ruang tidak cukup. Ini perlukan {{need}} kosong di {{place}}, yang ada {{free}}. Kosongkan sedikit ruang dan ia akan sambung sendiri.",
+  "lowSpaceShort": "Dijeda: ruang tidak cukup",
+  "waitingRetry": "Menunggu untuk cuba lagi: {{list}}",
+  "note": "Muat turun bersambung sendiri selagi Loner-Strike dibuka, dan sambung dari tempat ia berhenti bila anda buka semula.",
+  "manage": "Muat turun & ciri",
+  "nothing": "Tiada apa yang dimuat turun.",
+  "failed": "Gagal mengubah muat turun.",
+  "what": {
+    "ai": "Perbualan AI",
+    "speech": "model percakapan",
+    "orders": "model arahan",
+    "live": "model suara ayat live"
+  },
+  "page": {
+    "title": "Muat turun & ciri",
+    "note": "Semua yang Loner-Strike muat turun untuk komputer ini, di satu tempat. Game anda dan server anda di sini berkongsinya.",
+    "machine": "Komputer ini: {{cores}} thread · memori {{ram}}",
+    "machineGpu": "Komputer ini: {{cores}} thread · memori {{ram}} · {{gpu}}",
+    "noCard": "tiada kad grafik yang boleh digunakan",
+    "loadFailed": "Gagal memuatkan muat turun. Cuba lagi sebentar nanti.",
+    "runFull": "Jalankan persediaan penuh",
+    "autoOn": "Hidupkan ciri bila muat turunnya selesai",
+    "autoOnNote": "Bila ini mati, ciri dimuat turun dan menunggu anda hidupkan di Main › Bot › AI & suara.",
+    "switchesIn": "Hidupkan atau matikan, dan ubah tetapannya di <bots>Main › Bot › AI & suara</bots>.",
+    "downloaded": "Dimuat turun",
+    "notDownloaded": "Belum dimuat turun",
+    "downloading": "Memuat turun… {{pct}}%",
+    "unpacking": "Membuka pakej…",
+    "download": "Muat turun",
+    "downloadSize": "Muat turun {{size}}",
+    "remove": "Buang",
+    "removing": "Membuang…",
+    "starting": "Memulakan…",
+    "switching": "Menukar…",
+    "saving": "Menyimpan…",
+    "ai": "Perbualan AI",
+    "aiNote": "Perbualan dikuasakan AI: bot membalas macam pemain sebenar dan faham apa yang anda minta.",
+    "aiRemoveAsk": "Buang {{name}} ({{size}}) dari komputer ini? Perbualan AI dimatikan sehingga anda memuat turunnya semula.",
+    "speech": "Model percakapan",
+    "speechNote": "Untuk “Bercakap dengan bot”, dan arahan suara di server anda di sini.",
+    "speechRemoveAsk": "Buang model percakapan? Arahan suara dimatikan di setiap server di sini, dan “Bercakap dengan bot” juga.",
+    "orders": "Model arahan",
+    "ordersNote": "Datang bersama Perbualan AI atau model percakapan: bot faham arahan walau macam mana ia disebut.",
+    "ordersRemoveAsk": "Buang model arahan ({{size}})? Bot masih ikut arahan yang mereka tahu.",
+    "pack": "Pek suara bot",
+    "packNote": "Suara bot. Ia juga datang sendiri kali pertama anda host game.",
+    "packNotYet": "Belum tersedia",
+    "live": "Model suara ayat live",
+    "liveNote": "Membuat ayat yang tiada dalam pek suara, dengan suara bot itu sendiri. Berjalan hanya semasa game di-host di sini.",
+    "liveRemoveAsk": "Buang model suara ({{size}})? Ayat live dimatikan. Pek suara kekal.",
+    "kept": "Mod dan map yang disimpan untuk pasang semula",
+    "keptNote": "Supaya pasang semula tidak memuat turunnya lagi.",
+    "light": "Ringan",
+    "full": "Penuh",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Disyorkan untuk komputer ini",
+    "ok": "Berfungsi pada komputer ini",
+    "slow": "Perlahan pada komputer ini"
+  },
+  "fitWhy": {
+    "card": "Terbaik dengan kad grafik",
+    "apple": "Berjalan pada grafik cip",
+    "measured": "Seperti yang diukur pada komputer ini",
+    "memory": "Perlukan memori 16 GB pada Mac",
+    "small-card": "Kad grafik terlalu kecil untuknya",
+    "no-card": "Perlukan kad grafik yang boleh digunakan"
+  },
+  "linkGetMore": "Ciri AI dan muat turun lain: Muat turun & ciri",
+  "linkBots": "Muat turun, saiz dan Buang: Tetapan › Muat turun & ciri",
+  "specs": {
+    "needs": "Apa yang diperlukan:",
+    "here": {
+      "rec": "Berjalan dengan baik pada komputer ini:",
+      "ok": "Berfungsi pada komputer ini:",
+      "slow": "Perlahan pada komputer ini:",
+      "no": "Tidak boleh berjalan pada komputer ini:"
+    },
+    "why": {
+      "measured": "satu arahan mengambil {{ms}} ms di sini.",
+      "card": "ia berjalan pada kad grafik ({{gpu}}).",
+      "cpu": "ia berjalan pada pemproses ({{cores}} thread).",
+      "few-threads": "{{cores}} thread, jadi sedikit lebih perlahan.",
+      "apple": "cip Apple dengan 16 GB menjalankannya dengan pantas.",
+      "not-measured": "ia dipilih sebaik sahaja model Small sudah berjalan di sini dan terbukti cukup pantas.",
+      "fits": "{{cores}} thread dan memori {{ram}}.",
+      "full-fits": "ia boleh jalankan Penuh juga, yang berbual lebih baik.",
+      "below-min": "{{cores}} thread dan memori {{ram}} kurang daripada yang diperlukan.",
+      "near-min": "{{cores}} thread dan {{ram}}: cukup, sedikit kurang daripada yang disyorkan.",
+      "any": "tiada apa yang dijalankan, ayat sudah dibuat lebih awal.",
+      "no-avx2": "pemproses tiada AVX2 (Intel sebelum 2013, AMD sebelum 2015).",
+      "live": {
+        "measured": "satu ayat yang dibuat di sini sampai tepat pada masanya.",
+        "apple": "cip Apple dengan 16 GB membuat satu ayat dalam kira-kira setengah saat.",
+        "memory": "Mac perlukan memori 16 GB untuknya.",
+        "card": "{{gpu}} ada ruang untuknya.",
+        "small-card": "memori {{gpu}} sendiri terlalu kecil untuknya; pada pemproses satu ayat mengambil kira-kira 5 s.",
+        "no-card": "tiada kad grafik yang boleh digunakan; pada pemproses satu ayat mengambil kira-kira 5 s.",
+        "measuredSlow": "satu ayat yang dibuat di sini mengambil lebih 3 s, jadi bot cakap ayat dari pek dan menaip yang selebihnya."
+      }
+    },
+    "more": "Minimum, disyorkan dan komputer yang lebih perlahan",
+    "min": "Minimum:",
+    "rec": "Disyorkan:",
+    "weaker": "Pada komputer yang lebih perlahan:",
+    "measured": "Diukur pada:",
+    "estimated": "(dianggarkan daripada ukuran)",
+    "feature": {
+      "orders_small": {
+        "name": "Memahami arahan (Small)",
+        "short": "Berfungsi pada kebanyakan PC. Kad grafik menjadikannya lebih pantas tetapi tidak wajib.",
+        "min": "Pemproses dengan AVX2 (Intel dari 2013, AMD dari 2015), 2 thread kosong dan memori 4 GB; 0.4 GB cakera. Tidak perlu kad grafik.",
+        "rec": "4 thread dan 8 GB, atau mana-mana kad grafik dengan 1 GB kosong: arahan difahami dalam masa jauh kurang daripada setengah saat.",
+        "weaker": "Arahan yang tidak difahami dalam 1.5 s diserahkan kepada pemadan frasa game itu sendiri, jadi arahan mudah seperti “hold B” atau “rush A” masih berfungsi. Tanpa AVX2 pemadan frasa membaca setiap arahan."
+      },
+      "orders_big": {
+        "name": "Memahami arahan (Big)",
+        "short": "Faham lebih banyak. Terbaik dengan kad grafik yang ada 2 GB kosong, atau cip Apple dengan 16 GB.",
+        "minDisk": "Pemproses dengan AVX2, 4 thread dan memori 8 GB; {{disk}} cakera.",
+        "rec": "Kad grafik dengan 2 GB kosong (kira-kira 40 ms satu arahan), atau cip Apple dengan 16 GB. Pada pemproses sahaja ia mengambil 0.6 hingga 1.3 s.",
+        "weaker": "Ia hanya dipilih di tempat ia menjawab dalam kira-kira sesaat; di tempat lain model Small digunakan, dan arahan yang tidak difahami dalam 1.5 s diserahkan kepada pemadan frasa."
+      },
+      "ai_light": {
+        "name": "Perbualan AI (Ringan)",
+        "short": "Berfungsi pada kebanyakan PC sepuluh tahun kebelakangan ini: 4 thread dan memori 8 GB.",
+        "min": "4 thread pemproses dan memori 8 GB (ia guna kira-kira 1.2 hingga 1.6 GB semasa berjalan); 0.55 GB cakera. Tidak perlu kad grafik: ia berjalan pada mana-mana pemproses 64-bit, dan memilih binaan paling pantas untuknya.",
+        "rec": "8 thread: satu balasan dalam kira-kira 1 hingga 2.5 s. Pada kad grafik yang ada ruang untuknya (Vulkan: NVIDIA, AMD atau Intel; kira-kira 1 GB di samping ayat suara live dan model arahan) kira-kira 0.2 s. Cip Apple menjawab dalam kira-kira sepersepuluh saat.",
+        "weaker": "Balasan yang tidak siap tepat pada masanya menjadi ayat bertulis, jadi bot sentiasa menjawab; pada komputer yang lebih perlahan lebih banyak daripadanya menjadi ayat bertulis."
+      },
+      "ai_full": {
+        "name": "Perbualan AI (Penuh)",
+        "short": "Perlukan pemproses yang kuat (12 thread dan memori 16 GB, 16 thread disyorkan), atau kad grafik dengan kira-kira 2 GB lebihan.",
+        "min": "6 core / 12 thread dan memori 16 GB (ia guna kira-kira 2.7 GB semasa berjalan); 1.3 GB cakera. Tidak perlu kad grafik.",
+        "rec": "Kad grafik dengan kira-kira 2 GB lebihan di samping ayat suara live dan model arahan: satu balasan dalam kira-kira 0.25 s. Pada pemproses, 8 core / 16 thread dan 16 GB atau lebih: kira-kira 1.5 hingga 3 s. Cip Apple menjawab dalam kira-kira 0.2 s.",
+        "weaker": "Di bawah 12 thread atau 16 GB ia masih berfungsi, tetapi balasan lebih lambat dan lebih banyak menjadi ayat bertulis: Ringan pilihan yang lebih baik di situ."
+      },
+      "voices_pack": {
+        "name": "Suara bot (pek suara)",
+        "short": "Berfungsi pada mana-mana komputer: ayat sudah dibuat lebih awal.",
+        "minDisk": "Mana-mana komputer; {{disk}} cakera.",
+        "rec": "Mana-mana komputer.",
+        "weaker": "Tiada apa yang dijalankan: ayat dimainkan seadanya."
+      },
+      "voices_live": {
+        "name": "Ayat suara live",
+        "short": "Perlukan kad grafik dengan 4 GB (6 GB disyorkan), atau cip Apple dengan 16 GB.",
+        "min": "Kad grafik dengan memori sendiri 4 GB (NVIDIA, AMD atau Intel, melalui Vulkan), atau cip Apple M dengan 16 GB; 2.3 GB cakera.",
+        "rec": "Kad grafik dengan 6 GB atau lebih: satu ayat dalam kira-kira setengah saat (0.7 s dalam perlawanan pada RTX 2080 Ti). Cip Apple M dengan 16 GB atau lebih: kira-kira 0.5 s.",
+        "weaker": "Pada pemproses satu ayat mengambil kira-kira 5 s, terlalu lambat untuk dicakap secara live: bot cakap apa yang ada dalam pek suara dan menaip yang selebihnya. Jika satu ayat di sini mengambil lebih 3 s, ayat live dimatikan sendiri."
+      },
+      "speech_base": {
+        "name": "Bercakap dengan bot (Base)",
+        "short": "Berfungsi pada kebanyakan PC: pemproses dari 2015 ke atas (dengan AVX2).",
+        "min": "Pemproses dengan AVX2 (Intel dari 2013, AMD dari 2015) dan 4 thread; 0.15 GB cakera. Tidak perlu kad grafik.",
+        "rec": "8 thread atau lebih: ayat pendek didengar dalam kira-kira 0.25 hingga 0.4 s. Dengan kad grafik (Vulkan: NVIDIA, AMD atau Intel) kira-kira sepersepuluh saat.",
+        "weaker": "Dengan thread yang lebih sedikit, apa yang anda cakap mengambil masa lebih lama untuk muncul (kira-kira 0.7 s pada 2). Tanpa AVX2 ia tidak boleh berjalan: taip arahan anda."
+      },
+      "speech_small": {
+        "name": "Bercakap dengan bot (Small)",
+        "short": "Mendengar lebih banyak perkataan dengan betul. Perlukan 16 thread (24 disyorkan), atau kad grafik.",
+        "min": "16 thread pemproses dengan AVX2; 0.2 GB cakera.",
+        "rec": "Kad grafik (Vulkan: NVIDIA, AMD atau Intel): ayat pendek dalam kira-kira 0.1 s (0.3 s dalam perlawanan, termasuk hujung ayat). Pada pemproses, 24 thread atau lebih: kira-kira 0.7 s.",
+        "weaker": "Di bawah 16 thread satu ayat mengambil kira-kira 2 s untuk didengar: Base pilihan yang lebih baik di situ."
+      }
+    }
+  }
+}

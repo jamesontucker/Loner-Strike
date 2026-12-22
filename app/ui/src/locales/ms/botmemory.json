@@ -1,0 +1,135 @@
+{
+  "title": "Apa yang bot ingat",
+  "note": "Bot ingat detik yang mereka kongsi dengan anda di “Main”, nama panggilan yang mereka beri anda dan perasaan mereka terhadap anda, dan sesekali mereka menyebutnya. Semuanya kekal pada komputer ini.",
+  "loading": "Memuatkan apa yang bot ingat…",
+  "unreachable": "Tidak dapat menghubungi Loner-Strike. Cuba semula sekejap lagi.",
+  "saving": "Menyimpan…",
+  "clearing": "Mengosongkan…",
+  "noGame": "Sediakan game anda dahulu: memori bot disimpan di dalamnya.",
+  "switch": {
+    "title": "Bot ingat anda",
+    "note": "Hidup: bot ingat clutch, trade, kill pisau, teamkill, kata kesat dan janji, dan sesekali menyebutnya. Mati: tiada apa yang baharu diingat atau disebut, dan apa yang sudah disimpan kekal sehingga anda kosongkan. Hidup secara lalai.",
+    "turnedOn": "Bot ingat anda semula.",
+    "turnedOff": "Bot tidak akan ingat apa-apa yang baharu atau menyebut apa-apa."
+  },
+  "botsTitle": "Bot yang ingat anda",
+  "botsNote_other": "{{count}} bot ingat sesuatu tentang anda. Memori buruk pudar lebih cepat daripada yang baik.",
+  "find": "Cari bot",
+  "noMatch": "Tiada bot bernama “{{q}}” yang ingat anda.",
+  "empty": "Belum ada bot yang ingat apa-apa tentang anda.",
+  "emptyHow": "Main beberapa game di “Main”: bot ingat clutch bersama, trade, kill pisau, teamkill, kata kesat, drop yang anda janjikan, dan hari-hari anda main bersama.",
+  "nick": "panggil anda “{{nick}}”",
+  "nickInfo": "Nama panggilan yang bot ini guna untuk anda sesekali. Ia turut dilupakan bersama memori lain bot ini bila anda melupakannya.",
+  "noMoments": "Tiada detik untuk diceritakan, hanya masa anda main bersama.",
+  "feeling": {
+    "loves": "{{bot}} sangat suka anda",
+    "likes": "{{bot}} suka anda",
+    "neutral": "{{bot}} biasa sahaja dengan anda",
+    "dislikes": "{{bot}} kurang suka anda",
+    "hates": "{{bot}} menyampah dengan anda"
+  },
+  "numbers": {
+    "days_other": "{{count}} hari bersama",
+    "noDays": "belum sehari penuh bersama",
+    "killedYou_other": "bunuh anda {{count}} kali",
+    "youKilled_other": "anda bunuh dia {{count}} kali",
+    "lastSeen": "kali terakhir main bersama {{date}}"
+  },
+  "group": {
+    "clutch": "Clutch",
+    "trade": "Trade",
+    "promise": "Janji",
+    "knife": "Kill pisau",
+    "tk": "Teamkill",
+    "rude": "Kata kesat"
+  },
+  "moment": {
+    "clutch": "Anda clutch 1v{{n}} dengan {{bot}} di pihak anda di map {{map}}",
+    "trade": "Anda trade kematian {{bot}} di map {{map}}",
+    "knife": "{{bot}} bunuh anda dengan pisau di map {{map}}",
+    "knifed": "Anda bunuh {{bot}} dengan pisau di map {{map}}",
+    "tk": "Anda teamkill {{bot}} di map {{map}}",
+    "rude": "Anda kurang ajar dengan {{bot}} di map {{map}}",
+    "kept": "Anda janji drop untuk {{bot}} di map {{map}} dan memang bagi",
+    "broke": "Anda janji drop untuk {{bot}} di map {{map}} tapi tak pernah bagi",
+    "when": "{{date}}",
+    "again": "lebih daripada sekali",
+    "fadesGood_other": "pudar dalam {{count}} hari",
+    "fadesBad_other": "memori buruk: pudar dalam {{count}} hari"
+  },
+  "forget": {
+    "button": "Lupakan",
+    "title": "Bot ini melupakan detik ini sahaja, selamanya.",
+    "busy": "Melupakan…",
+    "ask": "{{bot}} melupakan ini selamanya: “{{what}}”. Memori lain bot ini kekal.",
+    "ok": "Lupakan",
+    "done": "{{bot}} sudah lupa."
+  },
+  "forgetMe": {
+    "button": "Lupakan saya",
+    "busy": "Melupakan…",
+    "note": "{{bot}} melupakan segalanya tentang anda: detik, nama panggilan dan perasaannya terhadap anda.",
+    "ask": "{{bot}} melupakan segalanya tentang anda selamanya: setiap detik, nama panggilan, hari bersama dan perasaannya terhadap anda.",
+    "ok": "Lupakan saya",
+    "done": "{{bot}} sudah lupakan anda."
+  },
+  "clearAll": {
+    "title": "Kosongkan semua",
+    "note": "Setiap bot dalam game anda melupakan segalanya tentang anda, selamanya. Server anda simpan memori sendiri: kosongkan memori itu di tab “AI & suara” setiap server.",
+    "button": "Kosongkan semua",
+    "ask": "Setiap bot dalam game anda melupakan segalanya tentang anda, selamanya: detik, nama panggilan, hari bersama dan perasaan.",
+    "ok": "Kosongkan semua",
+    "done": "Semua bot sudah lupakan anda."
+  },
+  "servers": {
+    "title": "Bot ingat pemain",
+    "note": "Bot di server ini ingat pemainnya melalui Steam ID mereka: detik bersama, nama panggilan dan perasaan terhadap mereka, dan sesekali bot menyebutnya. Hidup secara lalai, server awam juga.",
+    "switchLabel": "Bot ingat pemain di server {{name}}",
+    "changedLive": "Diubah di server {{name}}.",
+    "changedNext": "Disimpan: server {{name}} guna tetapan ini bila bermula lagi.",
+    "clear": "Kosongkan",
+    "clearAsk": "Bot di server {{name}} melupakan segalanya tentang setiap pemain di sana, selamanya.",
+    "clearOk": "Kosongkan",
+    "cleared": "Bot di server {{name}} sudah lupakan semua orang.",
+    "switchTitle": "Bot ingat pemain server ini",
+    "clearTitle": "Kosongkan memori server ini",
+    "clearNote": "Bot di server ini melupakan segalanya tentang setiap pemain di sana, selamanya."
+  },
+  "careerNote": "Mode Career menyimpan memorinya sendiri dalam simpanan setiap Career (Tetapan Career › Memori Bilik persalinan).",
+  "link": "Apa yang bot ingat",
+  "linkNote": "Lihat dan kosongkan apa yang bot ingat tentang anda (Bot › Memori), atau matikannya.",
+  "friendsLink": "Apa yang kawan bot anda ingat",
+  "privacy": {
+    "title": "Privasi",
+    "memory": "Apa yang bot ingat",
+    "memoryNote": "Memori setiap bot tentang anda, satu demi satu: lupakan satu, minta bot lupakan anda, atau kosongkan semua. Suis server anda sendiri pun ada di situ. Semuanya kekal pada komputer ini.",
+    "open": "Lihat apa yang bot ingat"
+  },
+  "tab": "Memori",
+  "serversLine": "Bot di server anda ingat pemain juga: tetapkannya di setiap server (tab “AI & suara”).",
+  "filters": "Tunjuk",
+  "filter": {
+    "all": "Semua",
+    "likes": "Suka anda",
+    "dislikes": "Tak suka anda",
+    "bad": "Ada memori buruk"
+  },
+  "feelShort": {
+    "loves": "Sangat suka anda",
+    "likes": "Suka anda",
+    "neutral": "Neutral",
+    "dislikes": "Kurang suka anda",
+    "hates": "Menyampah dengan anda",
+    "none": "Baru kenal"
+  },
+  "count_other": "{{count}} memori",
+  "countNone": "Belum ada detik",
+  "countBad_other": "{{count}} buruk",
+  "last": "kali terakhir main {{date}}",
+  "showing": "Menunjukkan {{shown}} daripada {{count}}",
+  "showMore_other": "Tunjuk {{count}} lagi",
+  "noFilterMatch": "Tiada bot yang sepadan dengan penapis itu.",
+  "remembersYou_other": "Ingat anda: {{count}} memori",
+  "remembersYouNone": "Ingat anda",
+  "remembersHide": "Sorok apa yang {{bot}} ingat"
+}

@@ -1,0 +1,143 @@
+{
+  "title": "Kawan bot",
+  "row": {
+    "label": "Kawan bot",
+    "change": "Tukar",
+    "hide": "Sorok",
+    "info": "Bot yang anda suka atau buat (orang sebenar ada di “Main dengan kawan”). Tandakan siapa yang datang ke game ini.",
+    "none": "Belum ada kawan bot. Tambah selepas game, atau buat satu di halaman “Orang bot”.",
+    "count": "{{count}} datang (maksimum {{max}})",
+    "countNote": "Kawan bot dikira dalam bilangan bot: {{bots}} bot bermaksud {{friends}} kawan dan {{rest}} yang lain.",
+    "countOver": "Hanya {{bots}} bot dalam game ini: {{bots}} kawan pertama yang datang (yang “Sentiasa bawa” dahulu).",
+    "max": "8 kawan boleh datang serentak. Nyahtanda seorang untuk bawa yang lain.",
+    "invite": "Bawa {{name}}",
+    "always": "Sentiasa bawa",
+    "alwaysInfo": "Datang dahulu bila bilangan bot tak cukup.",
+    "team": "Pasukan untuk {{name}}",
+    "teams": {
+      "with": "Dengan anda",
+      "against": "Lawan anda",
+      "random": "Rawak"
+    },
+    "manage": "Urus kawan",
+    "saving": "Menyimpan…"
+  },
+  "kinds": {
+    "bot": "Jumpa dalam game",
+    "made": "Dibuat",
+    "real": "Berdasarkan pemain sebenar"
+  },
+  "last": {
+    "title": "Siapa dalam game terakhir anda",
+    "note": "{{map}}, {{when}}. Tambah bot untuk simpan sebagai kawan.",
+    "kd": "{{kills}} kill, {{deaths}} mati",
+    "add": "Tambah kawan",
+    "adding": "Menambah…",
+    "isFriend": "Kawan",
+    "full": "Senarai anda penuh (32). Buang seorang kawan untuk tambah yang lain.",
+    "added": "{{name}} kini kawan anda.",
+    "likes": {
+      "high": "Suka anda",
+      "mid": "Neutral",
+      "low": "Tak berapa minat"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} buang anda dari senarai kawan selepas terlalu banyak teamkill.",
+    "insult": "{{name}} buang anda dari senarai kawan selepas terlalu kerap dimaki.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Kawan bot",
+    "loading": "Membaca kawan bot anda…",
+    "title": "Kawan bot anda",
+    "note": "{{count}} daripada {{max}} kawan. Kawan main ikut tahap sendiri: tidak lebih hebat daripada sesiapa yang ada nombor yang sama.",
+    "empty": "Belum ada kawan bot. Tambah bot selepas game di “Main”, taip /friend <name> dalam game, atau buat satu di sini.",
+    "remove": "Buang",
+    "removing": "Membuang…",
+    "removeAsk": "Buang {{name}} dari kawan bot anda? Sejarah anda bersama turut hilang. Bot ini mungkin masih muncul sebagai pemain tetap.",
+    "removed": "{{name}} bukan kawan anda lagi.",
+    "export": "Eksport",
+    "import": "Import kawan",
+    "importing": "Mengimport…",
+    "imported": "{{name}} kini kawan anda.",
+    "history": "{{games}} game bersama, terakhir {{when}}",
+    "historyNone": "Belum ada game bersama",
+    "make": "Buat kawan",
+    "full": "Senarai anda penuh (32 kawan).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "suka bercakap",
+      "sometimes": "kadang-kadang",
+      "rarely": "jarang",
+      "never": "tidak pernah (menaip sahaja)"
+    },
+    "micAuto": "Automatik ({{habit}})",
+    "micAutoPlain": "Automatik",
+    "micInfo": "Berapa banyak kawan ini bercakap di chat suara dalam game anda, bukannya menaip. “Cakap atau taip” di halaman Bot menetapkan tahap keseluruhan; kawan yang suka mic bercakap jauh lebih banyak, yang pemalu kebanyakannya menaip. Automatik ikut siapa mereka: berapa suka berbual, berapa umur, berapa suka menunjuk-nunjuk."
+  },
+  "make": {
+    "title": "Buat kawan",
+    "note": "Kad pemain seperti dalam mode Career: {{budget}} mata untuk aim, refleks, ketenangan, kerjasama dan utiliti. Keagresifan percuma.",
+    "name": "Nama",
+    "kind": "Jenis",
+    "kindMade": "Rekaan",
+    "kindReal": "Berdasarkan pemain sebenar",
+    "realRule": "Berdasarkan pemain sebenar: chat hanya ikut personaliti dan tidak akan mendakwa apa-apa tentang orang sebenar itu. Anda bertanggungjawab ke atasnya bila anda berkongsinya.",
+    "arch": "Jenis orang",
+    "archNone": "Rawak ikut nama",
+    "traits": "Sifat",
+    "traitAny": "Apa-apa",
+    "pos": "Posisi",
+    "gun": "Senjata",
+    "left": "Tinggal {{count}} mata",
+    "over": "{{count}} mata melebihi bajet",
+    "add": "Tambah kawan",
+    "adding": "Menyimpan…",
+    "cancel": "Batal",
+    "added": "{{name}} kini kawan anda."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Refleks",
+    "nerve": "Ketenangan",
+    "teamwork": "Kerjasama",
+    "utility": "Utiliti",
+    "aggression": "Keagresifan"
+  },
+  "career": {
+    "recruitTitle": "Kawan bot di uji bakat",
+    "recruitNote": "Kawan anda boleh masuk uji bakat juga. Anda kenal mereka, jadi nombor mereka ditunjukkan.",
+    "recruit": "Bawa ke uji bakat",
+    "recruiting": "Menyimpan…",
+    "recruited": "{{name}} ada di uji bakat.",
+    "there": "Dalam Career ini",
+    "mark": "Kawan",
+    "none": "Belum ada kawan bot. Buat beberapa di halaman “Orang bot”.",
+    "ringerTitle": "Pemain pinjaman",
+    "ringerNote": "Kawan bot menggantikan pemain untuk malam seterusnya sahaja, kemudian balik.",
+    "ringerShort": "Pemain utama tak cukup: pemain pinjaman mengisi tempat kosong.",
+    "friend": "Kawan",
+    "sitout": "Berehat",
+    "pickFriend": "Pilih kawan",
+    "pickSitout": "Pilih siapa berehat",
+    "bring": "Bawa pemain pinjaman",
+    "bringing": "Menyimpan…",
+    "brought": "{{name}} main malam seterusnya sebagai pemain pinjaman.",
+    "playing": "{{name}} pemain pinjaman anda untuk malam seterusnya.",
+    "satOut": "{{name}} berehat malam itu.",
+    "sendHome": "Hantar balik",
+    "sending": "Menyimpan…",
+    "notNow": "Pemain pinjaman hanya untuk scrim atau perlawanan seterusnya, sebelum ia bermula."
+  },
+  "errors": {
+    "unreachable": "Tidak dapat menghubungi aplikasi."
+  }
+}
