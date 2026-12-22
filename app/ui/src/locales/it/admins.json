@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Impossibile caricare i ban."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Un ban a tempo finisce anche se il server si riavvia.",
+    "timedBanKept": " Resta valido anche dopo riavvii e aggiornamenti: Loner-Strike lo rimette finché è aperto.",
     "ban": "Banna",
     "banned": "Ban eseguito",
     "banForMinutes_one": "Bannare {{player}} per {{count}} minuto? Se sta giocando, scatta subito il kick.",
@@ -124,13 +124,22 @@
     "unban": "Sbanna",
     "unbanning": "Revoca del ban…",
     "unban2": "Sbannare {{player}}?",
-    "nobodyIsBannedForGood": "Nessuno ha un ban permanente.",
-    "bansForASetTime": "I ban a tempo durano finché scadono o il server si riavvia, quindi non sono elencati qui. Per revocarne uno prima, riavvia il gioco o il server.",
+    "nobodyIsBanned": "Nessun ban attivo.",
+    "timedBansListed": "I ban a tempo mostrano il tempo che resta. Un riavvio, un aggiornamento o un crash non li fa scadere: Loner-Strike li rimette finché è aperto.",
+    "leftMinutes_one": "ancora {{count}} min",
+    "leftMinutes_other": "ancora {{count}} min",
+    "leftHours_one": "ancora {{count}} h",
+    "leftHours_other": "ancora {{count}} h",
+    "leftDays_one": "ancora {{count}} giorno",
+    "leftDays_other": "ancora {{count}} giorni",
+    "byName": " · da {{name}}",
     "moderatorsBanForUpTo": " I moderatori bannano fino a una settimana; un admin o il proprietario revoca i ban permanenti.",
     "unbanned": "Ban revocato"
   },
   "playerHistory": {
     "playerHistory": "Storico dei giocatori",
+    "bannedLeft": "Ban attivo · {{left}}",
+    "unbanFirst": "Revoca prima il ban per assegnare un ruolo.",
     "everyoneWhosJoinedNewestFirst": "Tutti quelli che sono entrati, dai più recenti.",
     "everyoneWhosJoinedNewestFirst2": "Tutti quelli che sono entrati, dai più recenti. Dai un ruolo a qualcuno, o bannalo, con un clic.",
     "makeAnOwnerOwnersCan": "Rendere {{name}} proprietario? I proprietari possono cambiare le impostazioni del server ed eseguire comandi della console.",

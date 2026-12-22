@@ -24,13 +24,13 @@
     "4": "Giocatori alle prime armi: lenti a reagire, sprayano e mancano un sacco",
     "1": "Un tipico server pubblico: qualche giocatore forte, la maggior parte nella media, alcuni scarsi",
     "8": "Tutti diversi, dai principianti ai bravissimi. Un habitué mantiene il suo livello",
-    "9": "Amici a una LAN: tutti i livelli, tante battute, e giocano insieme",
-    "2": "Giocatori solidi che giocano di squadra",
+    "9": "Amici a una LAN: tutti i livelli, tante battute, e giocano insieme, con playbook d'epoca più semplici sulle mappe senza le tue Tattiche",
+    "2": "Giocatori solidi che giocano di squadra. Sulle mappe senza le tue Tattiche usano playbook d'epoca più semplici",
     "3": "Esperti: veloci, precisi, raffiche brevi",
     "10": "Buona mira, lenti e metodici. Camperano tanto e parlano poco",
-    "5": "Molto bravi e concentrati. Fanno bunny hop tra uno scontro e l'altro",
+    "5": "Molto bravi e concentrati. Fanno bunny hop tra uno scontro e l'altro e usano i playbook pro dell'epoca sulle mappe senza le tue Tattiche",
     "6": "Un server di hacker: tutti cheattano (wallhack, aimbot, spinbot, triggerbot), ognuno a modo suo",
-    "7": "Tutto al massimo. Quasi ogni proiettile vicino a te è un headshot"
+    "7": "Tutto al massimo. Quasi ogni proiettile vicino a te è un headshot, e usano i playbook pro dell'epoca sulle mappe senza le tue Tattiche"
   },
   "botsNote": {
     "waiting": "I bot entrano quando entra qualcuno",

@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Dove è successo",
+    "yourDeaths": "Le vostre morti",
+    "theirDeaths": "Le loro morti",
+    "noMap": "Per la mappa del coach serve la mappa {{map}} nel tuo gioco.",
+    "loading": "Caricamento della mappa del coach…",
+    "death": "Round {{round}}, {{t}} s: {{by}} uccide {{of}}",
+    "pin": "Nota {{n}}",
+    "label": "La mappa del coach su {{map}}: le vostre morti, le loro e dove puntano le note del coach",
+    "drawing": "Disegno della mappa…",
+    "noPicture": "Non è stato possibile disegnare l'immagine della mappa; morti e note sono comunque mostrate."
+  },
+  "words": {
+    "writing": "Il coach sta scrivendo…",
+    "written": "Nota scritta"
+  },
+  "half": {
+    "title": "Cambio lato: il coach",
+    "score": "{{us}} : {{them}} dopo {{round}} round",
+    "kind": {
+      "keep": "Funziona",
+      "cost": "Ci costa",
+      "try": "Prossimo tempo",
+      "later": "Quando sarete di nuovo {{side}}"
+    },
+    "none": "Nel primo tempo non è emerso niente di particolare.",
+    "what": "In base a cosa è successo nel primo tempo: soldi, morti, trade, i loro siti e i tuoi piani."
+  }
+}

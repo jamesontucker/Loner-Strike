@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Un admin o il proprietario può revocarlo in «Moderazione > Ban».",
     "liftYou": "Puoi revocarlo in «Moderazione > Ban».",
-    "timed": "Un ban a tempo finisce anche se il gioco o il server si riavvia."
+    "timedKept": "Resta valido anche dopo riavvii e aggiornamenti: Loner-Strike lo riapplica finché è aperto."
   },
   "banning": "Ban in corso…",
   "bringing": "Teletrasporto…",

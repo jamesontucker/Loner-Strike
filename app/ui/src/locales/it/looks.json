@@ -1,0 +1,72 @@
+{
+  "button": "Aspetto",
+  "title": "{{name}}: aspetto",
+  "you": "Tu",
+  "close": "Chiudi",
+  "opening": "Apertura…",
+  "saving": "Salvataggio…",
+  "unreachable": "Impossibile raggiungere Loner-Strike. Riprova tra un attimo.",
+  "photo": {
+    "title": "Foto",
+    "note": "L'immagine mostrata per questa persona ovunque nella Career. Ora è l'immagine del suo modello.",
+    "noteOwn": "La tua foto, mostrata per questa persona ovunque nella Career.",
+    "change": "Cambia foto",
+    "default": "Usa quella predefinita",
+    "save": "Salva foto",
+    "cancel": "Annulla",
+    "saved": "Foto salvata.",
+    "cleared": "Ripristinata l'immagine predefinita.",
+    "cropNote": "Trascina l'immagine per posizionarla nel quadrato, e ingrandisci se vuoi. Viene salvata a 256 x 256.",
+    "cropLabel": "Il quadrato che viene salvato",
+    "zoom": "Zoom",
+    "tooBig": "L'immagine è troppo grande. Scegline una sotto i 20 MB.",
+    "notPicture": "Il file non è un'immagine PNG, JPG o WebP.",
+    "tooManyPixels": "L'immagine supera gli 8192 pixel per lato. Scegline una più piccola.",
+    "tooSmall": "L'immagine è troppo piccola. Scegline una di almeno 16 pixel per lato.",
+    "unreadable": "Impossibile leggere l'immagine. Potrebbe essere danneggiata."
+  },
+  "model": {
+    "title": "Modello",
+    "note": "Il modello del giocatore che usa nelle serate della Career, per ogni lato. Lo vede chiunque entri nella serata.",
+    "noteYou": "Il modello del giocatore che usi nelle serate della Career, per ogni lato. Il gioco te lo assegna allo spawn (in una serata co-op, sul server di chi hosta). Lo vede chiunque entri.",
+    "ct": "Lato CT",
+    "t": "Lato T",
+    "ctLabel": "Modello per il lato CT",
+    "tLabel": "Modello per il lato T",
+    "auto": "Automatico",
+    "autoNote": "Automatico: il modello del clan per questo lato, con il logo del clan se ne ha uno.",
+    "stock": "Modelli del gioco",
+    "skins": "Studio delle skin",
+    "custom": "Modelli personalizzati",
+    "skinNote": "Una skin dello Studio delle skin basata su {{base}}. Viene usata con un nome tutto suo, quindi il modello {{base}} del gioco resta com'è.",
+    "customNote": "Un modello personalizzato dalla cartella models del tuo gioco. Il server di una serata co-op ne riceve una copia.",
+    "missing": "Il modello {{pick}} non è più installato, quindi per ora è su Automatico. Scegline un altro o rimettilo.",
+    "preview": "Anteprima del modello",
+    "previewAuto": "Automatico non ha un'anteprima: è quello che il clan indossa quella sera.",
+    "opening": "Apertura del modello…"
+  },
+  "voice": {
+    "title": "Voce",
+    "you": "La tua voce è la tua: il tuo microfono.",
+    "noPack": "Il pacchetto voci dei bot non è su questo computer. Scaricalo dalla pagina «Bot» per scegliere una voce.",
+    "noteM": "Voci per un uomo che scrive in chat in {{lang}}. Automatico: il gioco ne sceglie una adatta al nome.",
+    "noteF": "Voci per una donna che scrive in chat in {{lang}}. Automatico: il gioco ne sceglie una adatta al nome."
+  },
+  "named": {
+    "voiceNeedsSex": "Per scegliere una voce, prima scegli Uomo o Donna.",
+    "voiceReset": "La voce è tornata su Automatico: non era più adatta a Uomo o Donna.",
+    "voiceNote": "Voci per chi scrive in chat in {{lang}} con le impostazioni attuali della pagina «Bot».",
+    "voiceResetKind_one": "La voce di un bot con nome è tornata su Automatico: non era più adatta all'età del tipo.",
+    "voiceResetKind_other": "Le voci di {{count}} bot con nome sono tornate su Automatico: non erano più adatte all'età del tipo.",
+    "voiceResetAge": "La voce è tornata su Automatico: non era adatta alla nuova età."
+  },
+  "micspam": {
+    "title": "Spam al microfono",
+    "note": "Se suona musica o spamma clip sonore al microfono quando gli spammer al microfono sono attivi (Bot › Spammer al microfono). Nei round giocati di una partita succede molto più di rado.",
+    "auto": "In base alla personalità",
+    "never": "Mai",
+    "music": "Musica",
+    "sound": "Clip sonore",
+    "saving": "Salvataggio…"
+  }
+}

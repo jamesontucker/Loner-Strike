@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Impossibile caricare questo documento.",
   "fileReadSaveCopy": "Questo file è di sola lettura: prima salva una copia in «I miei plugin», poi riprova",
   "tryGameSeeRun": "Prova {{name}} nel tuo gioco per vederlo all'opera qui. Compaiono anche le righe precedenti che lo riguardano.",
-  "tryMyGame": "Prova nel mio gioco",
   "typeName": "Scrivi un nome.",
   "useLettersNumbers": "Usa lettere, numeri, - e _.",
   "useLettersNumbersName": "Usa solo lettere, numeri, - e _ nel nome (niente spazi).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Un menu che i giocatori aprono con /guns per scegliere.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Qualcosa ogni minuto, e una volta 5 secondi dopo che entra un giocatore.",
+  "weaponTemplate": "Arma personalizzata",
+  "weaponTemplateBlurb": "Reagisce alle armi personalizzate dello Studio delle armi: un colpo a segno, una kill, e un oggetto raccolto o usato.",
   "nameWord": "nome",
   "fromIncludeFilesCount_one": "Da {{count}} file include nel tuo gioco, loner.inc e ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "Da {{count}} file include nel tuo gioco, loner.inc e ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Plugin del gioco",
     "include": "File include"
   },
-  "barInfo": "Salvando si conserva la versione precedente (cronologia). «Compila» lo controlla; «Prova nel mio gioco» lo mette nel tuo gioco e riavvia la mappa. {{save}} salva, {{compile}} compila.",
+  "barInfo": "Salvando si conserva la versione precedente (Cronologia). «Compila» lo controlla; «Prova in gioco» lo mette nel tuo gioco e riavvia la mappa. {{save}} salva, {{compile}} compila.",
   "noHistory": "Ancora nessuna versione precedente: vengono conservate dalla prima volta che il file viene salvato qui.",
-  "communityShareNote": "La Community non accetta plugin. Per condividerne uno, pubblica tu il suo .sma su GameBanana o AlliedModders ({{show}} in «Altro»). Per condividere una modalità qui, creala nello <studio>Studio delle modalità</studio>.",
   "wholePlugin": "plugin intero",
   "fromTemplate": "da un modello",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Definito alla riga {{line}} di questo file."
   },
   "draftFiles_one": "{{count}} file di plugin",
-  "draftFiles_other": "{{count}} file di plugin"
+  "draftFiles_other": "{{count}} file di plugin",
+  "publishNo": "La Community non accetta plugin: lì non si condivide niente che esegua codice. Pubblica tu il .sma su GameBanana o AlliedModders («Mostra in…» sotto «Altro»), oppure crea la modalità nello Studio delle modalità per pubblicarla.",
+  "sendNo": "Da qui i plugin non vanno sui server: «Esporta…» crea il file da mettere tu su un server.",
+  "exportMenuNote": "Un file con il plugin, da mandare a qualcuno o da mettere su un server"
 }

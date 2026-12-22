@@ -194,5 +194,10 @@
     "saving": "Salvataggio…"
   },
   "saved": "Salvato.",
+  "onDisk": {
+    "text": "Le impostazioni di {{label}} sono cambiate da quando questa pagina le ha lette (il gioco salva la sua config quando si chiude). Ripartire dalle nuove impostazioni o tenere le tue scelte? Se salvi le tue scelte, sostituiscono ciò che è cambiato.",
+    "reload": "Usa le nuove impostazioni",
+    "keep": "Tieni le mie scelte"
+  },
   "seeThrough": "Trasparente"
 }

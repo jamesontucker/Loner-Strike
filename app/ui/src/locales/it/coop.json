@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · amici in questo clan",
+  "sub": "Gli amici giocano nel tuo clan come sé stessi, dal loro Loner-Strike. La tua app tiene la Career e prende le decisioni; le loro app si collegano direttamente alla tua, mai tramite il server di qualcuno.",
+  "friendsCount_one": "{{count}} amico, posti liberi: {{seats}}",
+  "friendsCount_other": "{{count}} amici, posti liberi: {{seats}}",
+  "loading": "Caricamento…",
+  "saving": "Salvataggio…",
+  "unreachable": "Loner-Strike non ha risposto. Riprova.",
+  "tryAgain": "Riprova",
+  "trying": "Nuovo tentativo…",
+  "turnOn": "Attiva il co-op",
+  "turnOff": "Disattiva il co-op",
+  "offAsk_one": "Disattivare il co-op? Il tuo amico perde subito l'accesso. Il suo giocatore resta nella rosa come bot.",
+  "offAsk_other": "Disattivare il co-op? Tutti i {{count}} amici perdono subito l'accesso. I loro giocatori restano nella rosa come bot.",
+  "th": {
+    "friend": "Amico",
+    "playsAs": "Gioca come",
+    "role": "Ruolo",
+    "status": "Stato"
+  },
+  "joinedWhen": "ingresso: {{when}}",
+  "makingPlayer": "(crea un giocatore all'ingresso)",
+  "bench": "panchina",
+  "officer": {
+    "kicker": "Co-leader",
+    "sub": "Mentre {{host}} non c'è puoi avviare il ready check e decidere i cinque. L'app di {{host}} deve comunque essere accesa.",
+    "in5": "Uno dei cinque",
+    "other": "Scambia con",
+    "swap": "Scambia",
+    "hostSub": "Un co-leader può avviare il ready check e cambiare i cinque mentre non ci sei. La tua app deve comunque essere accesa."
+  },
+  "online": "Online",
+  "seen": "ultimo accesso {{when}}",
+  "app": "app {{version}}",
+  "noSteam": "nessuno SteamID: gioca come bot",
+  "never": "mai",
+  "justNow": "poco fa",
+  "minutesAgo_one": "{{count}} minuto fa",
+  "minutesAgo_other": "{{count}} minuti fa",
+  "hoursAgo_one": "{{count}} ora fa",
+  "hoursAgo_other": "{{count}} ore fa",
+  "noFriends": "Ancora nessuno. Crea un invito per ogni amico.",
+  "removeNote": "«Rimuovi» toglie subito la sua chiave: la sua app non vede più questa Career. Scegli tu se il suo giocatore resta come bot o se ne va.",
+  "remove": {
+    "btn": "Rimuovi…",
+    "ask": "Rimuovere {{name}} dal clan? L'accesso finisce subito. Tenere il suo giocatore nella rosa come bot?",
+    "keepBot": "Rimuovi, tieni come bot",
+    "goneAsk": "Rimuovere {{name}} e lasciar andare anche il suo giocatore?",
+    "gone": "Rimuovi, il giocatore se ne va"
+  },
+  "invite": {
+    "title": "Invita un amico",
+    "sub": "Un codice per amico: funziona una volta, per un giorno. Contiene dove si trova la tua app, l'impronta del suo certificato e un segreto monouso.",
+    "make": "Crea un invito",
+    "making": "Creazione dell'invito…",
+    "copyMessage": "Copia il messaggio",
+    "copyCode": "Copia il codice",
+    "copied": "Copiato.",
+    "copyFailed": "Impossibile copiare. Seleziona il codice e copialo tu.",
+    "done": "Fatto",
+    "howTheyUse": "Lo incollano nel loro Loner-Strike: Career, «Clan in cui giochi», «Unisciti al clan di un amico». Vedranno solo questa Career: mai i tuoi file, le impostazioni, le altre Career o i server.",
+    "pending": "Invito non usato",
+    "expires_one": "scade tra {{count}} ora",
+    "expires_other": "scade tra {{count}} ore",
+    "notUsed": "In attesa che il tuo amico lo incolli.",
+    "cancel": "Annulla l'invito",
+    "full": "Un clan co-op ha al massimo cinque persone: tu e quattro amici."
+  },
+  "inviteMessage": "Entra nel clan {{clan}} nella mia Career di Loner-Strike! In Loner-Strike: Career, «Clan in cui giochi», «Unisciti al clan di un amico», poi incolla questo codice (funziona una volta, per un giorno):\n{{code}}",
+  "reach": {
+    "title": "Come ti raggiungono gli amici",
+    "sub": "Gli stessi modi di «Gioca con gli amici»: questa rete, Diretta (il router apre le porte), un tunnel playit.gg o una LAN virtuale (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Indirizzi a cui gli amici raggiungono questo computer (separati da virgole)",
+    "save": "Salva gli indirizzi",
+    "openPorts": "Apri le porte sul mio router",
+    "opening": "Richiesta al router…",
+    "opened": "Il router ha aperto le porte. Gli amici ti raggiungono a {{address}}.",
+    "check": "Verifica raggiungibilità",
+    "checking": "Verifica…",
+    "reachable": "Raggiungibile",
+    "notReachable": "non raggiungibile da qui (un router potrebbe non fare il loopback: chiedi a un amico di provare)",
+    "none": "Prima aggiungi un indirizzo.",
+    "ports": "Porte: collegamento co-op TCP {{link}}, partita della serata UDP {{game}}.",
+    "allGood": "Gli amici ti raggiungono a {{address}}.",
+    "details": "Dettagli di rete",
+    "help": "Non riescono ancora a raggiungerti: come risolvere"
+  },
+  "set": {
+    "title": "Serate co-op",
+    "botTag": "Mostra «BOT» nel tabellone per i bot (disattivato: ping credibili)",
+    "balance": "La curva dei rivali conta le persone",
+    "binding": "I voti sulla scelta dei piani sono vincolanti (mai su soldi, rosa o kick)",
+    "spectators": "Altri possono guardare le serate co-op",
+    "wait": "Attesa del ready check (minuti)",
+    "port": "Porta del server della serata (UDP)",
+    "gameAddress": "Indirizzo di gioco per gli amici (quando non è il tuo indirizzo con quella porta)",
+    "gameAddressHint": "es. un tunnel UDP playit: 147.185.221.10:41234",
+    "cap": "Limite della rosa con il co-op: {{count}} (fino a cinque persone e cinque bot al completo)."
+  },
+  "bal": {
+    "title": "Bilanciamento",
+    "why": "Perché questo campionato è più duro: nella tua rosa ci sono {{people}} persone, quindi i nuovi clan arrivano più forti di {{shift}} punti. Cambia solo tra una stagione e l'altra, mai durante.",
+    "none": "Persone nella tua rosa: {{people}}. La curva dei rivali ne tiene conto dalla prossima stagione (mai durante).",
+    "measured": "Misurato: {{level}} (intervallo {{lo}}-{{hi}}).",
+    "startUp": "Parti una divisione più su",
+    "startUpAsk": "Partire in Main invece che in Open? Le serate della stagione Open non ancora giocate vengono sostituite da quelle di Main. Solo prima della prima partita di campionato.",
+    "startedUp": "Questo clan è partito una divisione più su."
+  },
+  "s2": {
+    "title": "Voti e suggerimenti",
+    "about": "Voto su",
+    "aboutHint": "Apertura T su de_dust2",
+    "options": "Opzioni (separate da virgole)",
+    "optionsHint": "Long, split da mid, rush B",
+    "open": "Apri il voto",
+    "pick": "Scegli {{option}}",
+    "picked": "Scelta: {{option}}",
+    "suggestions": "Suggerimenti",
+    "take": "Accetta",
+    "not": "Non ora",
+    "why": "Perché (lo vedono)",
+    "taken": "accettato",
+    "notTaken": "non accettato",
+    "offnights": "Serate extra degli amici",
+    "offAim": "{{name}}: {{minutes}} minuti di allenamento sulla mira (settimana {{week}})",
+    "offPickup": "{{name}}: una partita pickup di {{minutes}} minuti (settimana {{week}})",
+    "kind": {
+      "sign": "ingaggiare qualcuno",
+      "rest": "una serata libera",
+      "scrim": "spostare una scrim",
+      "other": "altro"
+    }
+  },
+  "tonight": {
+    "title": "Co-op stasera",
+    "noneInFive": "Co-op: nessuno dei tuoi amici è tra i cinque di stasera. I loro giocatori, se ci sono, giocano come bot.",
+    "startSub_one": "Stasera {{count}} amico è tra i cinque. Avvia il ready check: la sua app lo avvisa.",
+    "startSub_other": "Stasera {{count}} amici sono tra i cinque. Avvia il ready check: le loro app li avvisano.",
+    "startReady": "Avvia il ready check",
+    "host": "tu, l'host",
+    "ready": "Pronti",
+    "cant": "Stasera no",
+    "noAnswer": "Ancora nessuna risposta",
+    "offline": "app offline da {{when}}",
+    "missing_one": "{{name}} non c'è. Fai entrare qualcun altro?",
+    "missing_other": "{{name}} e altri non ci sono. Fai entrare qualcun altro?",
+    "missingSub": "Apre il normale scambio della pagina Squadra. Oppure aspetta.",
+    "swap": "Scambia…",
+    "wait": "Aspetta altri 5 minuti",
+    "cancel": "Annulla la serata",
+    "start": "Avvia la serata co-op (pronti: {{ready}} su {{count}})",
+    "starting": "Avvio del server della serata…",
+    "startNote": "La serata gira sul server nascosto; il tuo gioco ci entra, e così gli amici che hanno risposto «Pronti». Chi non è pronto gioca come bot.",
+    "running": "La serata co-op è in corso. Il tuo gioco entra nel server della serata; gli amici entrano dalle loro app.",
+    "rejoin": "Entra nella serata",
+    "rejoinNote": "Il gioco è andato in crash o non è entrato? Rientra nella serata. Finché non torni, il tuo slot lo gioca un bot.",
+    "said": "{{name}} ha risposto: {{answer}}"
+  },
+  "you": "Tu",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Clan in cui giochi",
+    "none": "Ancora nessuno. Quando un amico ti manda un invito co-op, incollalo qui sotto.",
+    "hosted": "Career di {{host}}",
+    "next": "prossima: contro {{vs}}",
+    "open": "Apri"
+  },
+  "join": {
+    "paste": "Unisciti al clan di un amico: incolla il suo invito",
+    "peek": "{{clan}}, Career di {{host}} ({{game}}).",
+    "name": "Il tuo nome nel suo clan",
+    "nameHint": "dal tuo nome Steam",
+    "btn": "Unisciti al clan",
+    "joining": "Connessione…",
+    "done": "Ora sei nel clan {{clan}}. Adesso crea il tuo giocatore.",
+    "note": "Il tuo nome e il tuo SteamID vanno all'app del tuo amico (così il suo server della serata ti riconosce), nient'altro."
+  },
+  "back": "‹ Career",
+  "head": {
+    "when": "Career di {{host}} · {{season}} {{year}}, settimana {{week}}",
+    "hosted": "Career di {{host}}",
+    "connected": "Connessione all'app di {{host}} attiva",
+    "offline": "Host offline"
+  },
+  "offline": {
+    "title": "Host offline: il Loner-Strike di {{host}} non è raggiungibile",
+    "refused": "L'app dell'host ha rifiutato",
+    "asOf": "Ultimo contatto: {{when}}. Senza l'host non funziona niente; intanto qui restano l'orario della prossima serata (per i promemoria) e la tua card.",
+    "next": "Prossima: contro {{vs}} su {{map}}"
+  },
+  "tabs": {
+    "team": "Squadra",
+    "league": "Campionato",
+    "locker": "Spogliatoio",
+    "me": "Il mio giocatore",
+    "scrapbook": "Tabelloni"
+  },
+  "person": "Persona",
+  "bot": "Bot",
+  "captain": "Capitano",
+  "coachHost": "Coach, guarda da fuori",
+  "thatsYou": "Sei tu",
+  "benchTitle": "Panchina",
+  "teamNote": "Vedi la squadra, il campionato e lo Spogliatoio. Formazione, provini, soldi e impostazioni sono di {{host}}.",
+  "league": {
+    "clan": "Clan",
+    "played": "G",
+    "won": "V",
+    "lost": "P",
+    "diff": "+/-",
+    "none": "Ancora nessuna stagione di campionato.",
+    "next": "Prossima: contro {{vs}} su {{map}}",
+    "results": "Ultime serate",
+    "result": "contro {{vs}} su {{map}}: {{us}}-{{them}}",
+    "mine": "tu {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Scrivi qualcosa in {{chan}}…",
+    "send": "Invia",
+    "makeFirst": "Prima crea il tuo giocatore per parlare in #clan.",
+    "note": "Le scelte del clan restano a {{host}}, il capitano."
+  },
+  "me": {
+    "kicker": "Il mio giocatore",
+    "nights_one": "{{count}} serata giocata di persona: {{k}} kill, {{d}} morti.",
+    "nights_other": "{{count}} serate giocate di persona: {{k}} kill, {{d}} morti.",
+    "whenBots": "Quando i bot giocano una serata senza di te",
+    "drift": "I numeri partono dal budget di creazione e si spostano un po' verso quello che fai davvero nelle serate (▲ il tuo gioco li ha alzati). Nelle serate che giochi tu, i tuoi numeri vengono da quello che fai."
+  },
+  "make": {
+    "kicker": "Il tuo giocatore",
+    "title": "Crea il tuo giocatore",
+    "editKicker": "L'aspetto del tuo giocatore",
+    "editTitle": "Nome, ruolo e aspetto",
+    "name": "Nome",
+    "country": "Paese",
+    "age": "Età",
+    "pos": "Ruolo",
+    "gun": "Arma",
+    "bio": "Bio",
+    "points": "Punti rimasti: {{left}} (massimo {{cap}})",
+    "note": "Questi punti contano solo quando i bot giocano una serata senza di te. Nelle serate che giochi tu, i numeri sono i tuoi.",
+    "btn": "Crea il mio giocatore",
+    "save": "Salva",
+    "full": "La rosa del clan è piena. Chiedi all'host di fare spazio."
+  },
+  "ready": {
+    "title": "Ready check: contro {{vs}} su {{map}}",
+    "inFive": "Giochi da {{pos}}",
+    "bench": "Stasera sei in panchina",
+    "count": "Pronti: {{ready}} su {{count}}",
+    "ready": "Pronti",
+    "cant": "Stasera no",
+    "serverUp": "La serata è in corso: contro {{vs}}. Entra adesso.",
+    "join": "Entra nella serata"
+  },
+  "avail": {
+    "ask": "contro {{vs}}, {{when}}: ci sei?",
+    "yes": "Sì",
+    "maybe": "Forse",
+    "no": "No"
+  },
+  "steam": {
+    "note": "L'app dell'host non conosce il tuo SteamID, quindi nelle serate co-op il tuo giocatore è un bot. Invialo dallo Steam di questo computer (Steam deve essere aperto). Vale dalla prossima serata.",
+    "send": "Invia il mio SteamID",
+    "sent": "Inviato. Dalla prossima serata il giocatore lo controlli tu."
+  },
+  "play": {
+    "joining": "Avvio del gioco e connessione…",
+    "restartAsk": "Il gioco è aperto e non può ricevere l'ordine di entrare in questo server. Chiuderlo ed entrare?",
+    "restart": "Chiudi ed entra"
+  },
+  "leave": {
+    "btn": "Lascia il clan…",
+    "ask": "Lasciare il clan {{clan}}? Il tuo giocatore resta con loro come bot; tu tieni una copia del tuo giocatore e la voce nella Hall of Fame.",
+    "done": "Hai lasciato il clan."
+  },
+  "s2f": {
+    "kicker": "Voti, suggerimenti, serate extra",
+    "binding": "vincolante",
+    "suggest": "Suggerisci qualcosa al capitano",
+    "suggestHint": "es. prendiamo l'AWPer di #pickup",
+    "send": "Invia",
+    "waiting": "in attesa di risposta",
+    "offnight": "Serata extra (rimaste questa settimana: {{left}})",
+    "aim": "Allenamento sulla mira",
+    "pickup": "Partita pickup",
+    "minutes": "Minuti",
+    "hits": "Colpi a segno %",
+    "kills": "Kill",
+    "deaths": "Morti",
+    "sendOff": "Invia"
+  },
+  "hall": {
+    "title": "Hall of Fame: clan co-op",
+    "people_one": "{{count}} persona",
+    "people_other": "{{count}} persone",
+    "record": "{{w}}-{{l}} nelle partite di campionato",
+    "playedIn": "ha giocato (Career di {{host}})"
+  },
+  "ov": {
+    "vs": "contro {{vs}}",
+    "score": "Round {{round}} di {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Ancora nessuna serata co-op con un tabellone.",
+    "alt": "Il tabellone finale contro {{vs}} su {{map}}",
+    "mine": "tu {{k}}-{{d}}, {{adr}} danni a round, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Attivo: i bot appaiono come BOT. Disattivato (consigliato): i bot hanno ping credibili, come in un vero tabellone.",
+    "balance": "Consigliato. Più persone tra i cinque rendono il clan più forte, quindi i nuovi clan del campionato arrivano un po' più forti. Cambia solo tra una stagione e l'altra.",
+    "binding": "Disattivato (consigliato): i voti sui piani sono consigli e scegli tu. Attivo: decide il voto. Mai per soldi, rosa o kick.",
+    "spectators": "Permette a chi non gioca di guardare una serata co-op sul suo server."
+  },
+  "joinLink": "Unisciti al clan di un amico ›",
+  "talked": {
+    "kicker": "Cosa ricordano i bot di quello che hai detto",
+    "text": "Promesse, piani, richieste e discussioni di #clan. I bot li tirano fuori durante le partite. Sono solo tuoi e restano sul computer dell'host.",
+    "forgetOne": "Dimentica",
+    "forgetAll": "Dimentica tutto",
+    "forgetting": "Rimozione…"
+  }
+}

@@ -653,3 +653,142 @@ Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Fun
 | run-time error / crashed | errore in esecuzione / è andato in crash | |
 | stock maps | mappe di base | |
 | AMXX compiler diag: array / tag / deprecated | array / tag / deprecato | |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use only these words everywhere
+(sidebar, tabs, titles, sentences, server.json, Studio nodes, loner_it.txt). Career parody names
+(leagues, World Cyber Gathering, clans, handles, cups, sponsors, sites, IRC channels) stay
+untranslated (career-names.md).
+
+- Career → **Career** (name, never "carriera"; feminine like "carriera": "la Career", "la tua
+  Career", "una nuova Career"; the mode: "la modalità Career")
+- Careers (list) → **Career** (invariable like every English noun: "le tue Career")
+- New career → **Nuova Career**
+- Home (career tab) → **Home** (as Italian apps and Steam IT say)
+- The week / Week → **La settimana / Settimana**
+- Locker room → **Spogliatoio** (lo spogliatoio; the clan's IRC chat, football word)
+- Team (tab) → **Squadra** (glossary: team = squadra)
+- League → **Campionato** ("partita di campionato", "la classifica del campionato"; division names stay)
+- Web (in-app browser) → **Web**
+- Career settings → **Impostazioni della Career**
+- Living world → **Mondo vivo**; presets Focused / Lively / Full → Essenziale / Vivace / Completo
+- Custom world → **Mondo personalizzato**
+- clan → **clan** (il clan, i clan; never club/gilda)
+- clan tag → **tag del clan** (glossary)
+- clan fund → **cassa del clan** ("la cassa"; members "contribuiscono")
+- night → **serata** (one evening's game; never "notte"): serata di campionato, serata di scrim, serata di coppa
+- match night → **serata di campionato**
+- scrim → **scrim** (f: "la scrim / le scrim", like "la partita")
+- rest night / free day → **serata libera / giorno libero**
+- Play it / Watch / Let bots play → **Gioca tu / Guarda / Fai giocare i bot**
+- hidden server → **server nascosto** (glossary)
+- Match simulation → **Simulazione delle partite**; Quick / Light / Balanced / Full → Rapida / Leggera / Bilanciata / Completa
+- Tryouts → **Provini** (i provini; football word, "fare un provino")
+- Transfers → **Trasferimenti**
+- roster → **rosa** (football word; .lsroster file: "file della rosa"); roster lock → **blocco della rosa**
+- ringer → **merc** (il merc, i merc; what Italian clans called a one-night stand-in; "prendere un merc")
+- bench → **panchina** ("in panchina"); the bench player → **riserva**
+- Captain / Coach (role) → **Capitano / Coach**
+- caller / in-game leader (IGL) → **caller / in-game leader (IGL)**
+- Entry, AWPer, Lurker, Support, Anchor → **kept English** (l'entry, l'AWPer, il lurker, il support, l'anchor)
+- morale / form / nerve → **morale (il) / forma / sangue freddo**; on fire / steady / a bit cold → on fire / costante / un po' freddo
+- Played together (chemistry) → **Stagioni insieme** (concept: intesa)
+- Scrim reputation → **Reputazione nelle scrim**
+- rival / Rival skill → **rivale / Livello dei rivali**; Gentle / Normal / Steep → Morbido / Normale / Duro
+- Consequences → **Conseguenze**; Relaxed / Standard / Hardcore → Rilassate / Standard / Hardcore
+- Pace → **Ritmo**; Your own pace / Real time → Il tuo ritmo / Tempo reale
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **playoff / semifinale / finale / classifica**
+- Weekend cup / Regional cups → **Coppa del weekend / Coppe regionali**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Hall of Fame / Eredità / capitolo finale** ("finale" is the final match)
+- Trophy cabinet / Scoreboards → **Bacheca dei trofei / Tabelloni** (glossary scoreboard = tabellone)
+- Gear (era hardware from the fund) → **Hardware** ("equipaggiamento" is in-game gear)
+- Away → **Assenze** (tab/section); a person "assente" only with a noun, else "non c'è"
+- Make a player → **Crea un giocatore**
+- Co-op / officer → **Co-op / co-leader** (il co-leader: a friend with admin rights in your clan)
+- Practice → **Allenamento**
+- Drills → **Esercizi**
+- Dry run → **Prova a vuoto**
+- Practice match / sparring clan → **Partita d'allenamento / clan sparring**
+- Lineup library / Jump throw key → **Libreria lineup / Tasto jumpthrow** (Italian players say "la lineup", "il jumpthrow")
+- Tactics (tool) → **Tattiche**
+- plan / Playbook / Saved throws → **piano / Playbook / Lanci salvati**
+- Plan trail → **Scia del piano**
+- Quick play → **Partita rapida**
+- Match reviews / the coach → **Analisi delle partite / il coach**; a review → un'analisi
+- Quick bot test → **Test rapido coi bot**
+- test range → **poligono** (poligono di tiro)
+- Weapon Studio / Class Studio / Skin Studio → **Studio delle armi / Studio delle classi / Studio delle skin** (pattern of Studio delle creature)
+- Weapons & items → **Armi e oggetti**
+- base weapon → **arma base**
+- class → **classe**
+- power / ability → **potere / abilità** (an ability fires up to 4 poteri)
+- sticker / recolor → **adesivo / ricolorare** (button Ricolora; glossary spray sticker = adesivo)
+- Mode balance / Bot people / Bot chat → **Bilanciamento modalità / Personalità dei bot / Chat dei bot**
+- AI Conversation → **Conversazione IA** (glossary; never Chatty bots / Smarter chat)
+- Bot voices → **Voci dei bot** (bots on the mic; CZ's built-in radio chatter in app text: "chatter dei bot")
+- voice pack / pack lines / live lines → **pacchetto voci / frasi del pacchetto / frasi dal vivo**; voice model → modello vocale
+- Talk vs type → **Parlare o scrivere**
+- Mic spammers → **Spammer al microfono**
+- Men and women → **Uomini e donne**
+- Memory / Bots remember you → **Memoria / I bot si ricordano di te**
+- Bot friends → **Bot amici**
+- looks (Photo, Model, Voice) → **Aspetto (Foto, Modello, Voce)**
+- AI & voice (server tab) → **IA e voce** (glossary)
+- Overlay / overlay key → **Overlay** (l'overlay, m) / **tasto overlay**
+- In-game menu → **Menu in gioco**
+- Phone page / Use on your phone → **Pagina del telefono / Usalo dal telefono** (shipped)
+- borderless window → **finestra senza bordi**
+- Share / share card → **Condividi / card** (la card; "card da condividere" where it needs context)
+- Steam Deck controls → **Comandi Steam Deck**
+- Sidebar hubs (nav:hub) Play / Host / Create / Library → **Gioca / Hosting / Crea / Libreria** (menu paths: «Hosting › Nuovo server», «nella tua Libreria») (app-04)
+- invalid solid / Triangulate (map editor) → **solido non valido / Triangola** (busy: Triangolazione…) (app-04)
+- Terrain tool / Surf ramp (map editor) → **Terreno / Rampa da surf**; sculpt = scolpire, walkable = percorribile (app-04)
+- Weapon test (Map simulator) / Time to kill / Win share → **Test arma / Tempo per uccidere / Quota di vittorie** (app-04)
+- Bring a ringer (Team button) → **Prendi un merc** (hint paths: «Squadra › Prendi un merc») (app-04)
+- Lineup (tonight's five, Career step/tab) / the five → **Formazione / i cinque** ("tra i cinque di stasera"); Get ready → **Preparati** (app-03)
+- off-night (co-op practice that counts) → **serata extra** (rest night stays serata libera); pickup game → **partita pickup** (app-03)
+- League table heads P / W / L / D → **G / V / P / N**; form chips W / L / D → **V / P / N** (app-03)
+- Downloads & features / speech model / order model → **Download e funzionalità / modello di riconoscimento vocale / modello degli ordini** ("modello vocale" = the live lines voice model only); Talk to the bots → **Parla con i bot** (shipped) (app-03)
+- Get maps & more (sidebar) → **Scarica mappe e altro**; drill / Build a drill → **esercizio / Crea un esercizio** (app-03)
+- Bot chat section names: "it" = the bot, written neutral (present tense, "Chiedono…", "Gli dicono…", "ce l'ha il bot"; no participles/adjectives agreeing with the bot); dead = **KO** (app-03)
+- Class Studio powers/presets: Scatto, Doppio salto, Jetpack, Arrampicata, Sprint, Invisibilità, Cura te stesso, Cura la squadra, Scudo, Urlo, Congela, Esplosione; stock player → **giocatore normale**; Set Class node «Imposta classe» (app-03)
+- Locker room IRC client lines → `* topic cambiato: "…"`, `* X ora si chiama Y`, `* X ha lasciato IRC (…)`, `* X imposta la modalità +m`; fx.someone (no name) → **Questa persona**; clan fund chips «${{n}} escono dalla / entrano nella cassa del clan» (app-04)
+- Scouting (career tab) → **Scouting**; scouting report → report di scouting; scouted range → forbice (app-01)
+- player card (Make a player, Bot friends) → **scheda giocatore** (app-01)
+- cup round (one knockout step) → **turno** (keeps "round" for CS rounds): Quarti di finale, Semifinali, Finale (app-01)
+- form Hot / Steady / Cold (career lineup) → **On fire / Costante / Mano fredda** (neutral for women players) (app-01)
+- no-show / forfeit → **Assenza / Forfait** (app-01)
+- cheating claim → **accusa di cheat**; verdicts Cleared / Not proven / Guilty → **Assoluzione / Prove insufficienti / Colpevole** (app-01)
+- rivalry Grudge / Bad blood → **Rivincita (RIVINCITA) / Cattivo sangue** (app-01)
+- Match simulation level "Every match" → **Tutte le partite** (app-01)
+- Career settings › Storage → **Archiviazione**; Clan › Crest & tag → **Stemma e tag** (app-01)
+- Spray pool (Bots) → **Spray dei bot**; soundboard → **soundboard** (f) (app-01)
+- Understanding what you ask (order files) → **Comprensione delle richieste** (app-01)
+- Players' moods (-5…5) → invariable forms: Ha chiuso con te, Fuori di sé, Ce l'ha con te, Insofferente, Distante, Neutrale, A posto, Felice, Fedele, Darebbe la vita per te, Famiglia (app-01)
+- Hardcore death: Graveyard / memorial → **Cimitero / memoriale**; relegated (dropped by the league) → **escluso dal campionato**; transfer file (.lscareer) → **file di trasferimento** (app-02)
+- off-season → **pausa tra una stagione e l'altra**; New career with carry-overs → **Nuova Career con lascito** (Legacy stays Eredità) (app-02)
+- calls: suggest / overrule / call → **proporre / scavalcare (la call) / chiamare**; caller's pick shown as «Chiama {{name}}» (app-02)
+- League editor tier → **divisione** (Tier {{n}} = Divisione {{n}}); poach / poaching → **soffiare / giocatori soffiati** (app-02)
+- Custom world badge → **CUSTOM** ("segnata come Custom"); Gear shop → **Negozio hardware**; PSU → alimentatore (app-02)
+- bare {{place}} / {{before}} in Career lines → **{{place}}º posto** (º like header.ord, not °) (app-02)
+- Jump to (nav search) → **Vai a** («Vai a…» button; "scrivi … in «Vai a»") (app-06)
+- Shop prices (GMS_LST_SHOP_SCALE) / Gun menu (GMS_GMDM_GUNS) / Bots use tactics (GMS_BOT_LS_PLANS) → **Prezzi del negozio / Menu armi / I bot usano le tattiche** (app-06)
+- Skin Studio recolor modes Tint / Hue / Color → **Tinta / Tonalità / Colore** (as shipped: Creature Studio tint = Tinta, Studio nodes Hue = Tonalità; Strength = Intensità) (app-06)
+- Weapon logic events On Weapon Fire / On Weapon Hit / On Projectile Land → **Sparo dell'arma / Colpo a segno dell'arma / Proiettile atterrato** (app-06; nodes should use these titles)
+- Tactics: stop / spot / group → **tappa / posizione / gruppo**; templates keep CS names (Rush, Execute, Split, Default, Fake, Stack, Eco rush, Anti-eco) plus Piano vuoto, Pick e via, Planta e tieni, Push e ripiega, Tieni e retake; Buy anyway = Force buy (app-06)
+- Weapon Studio stats: clip / spare ammo / recoil / spread / pattern / pellets / fuse / alt fire → **caricatore / munizioni di riserva / rinculo / dispersione / rosata / pallini / spoletta / fuoco secondario**; bh.* power names (shared with Class Studio): Teletrasporto, Knockback, Autospinta, Attira, Rampino, Congela, Cura, Lifesteal, Autoguida, Scatto, Arrampicata, Urlo, Aura (app-06)
+- Option labels new in 2.0 (quoted in rules notes, for loner_it.txt) (app-05): BOT_LS_PLANS_V **Mai|A volte|Sempre**; GM_BOTVOICE_TALK **Parlare o scrivere**, _V **Scrivono sempre|Scrivono quasi sempre|Parlano un po'|Come un server pubblico|Parlano quasi sempre|Parlano sempre**; GM_MICSPAM_BOTS_V **Pochissimi|Alcuni|Tanti**; GM_MICSPAM_RATE_V **Ogni tanto|Spesso|Di continuo**
+- More 2.0 option labels (app-05): BB_UNLOCKS_V **Classico|Più veloce|Tutto sbloccato**; SH_SAVEXP_V **Salvati|Solo questa mappa**; HNS_REMOVEDOORS_V / HNS_REMOVEBREAKABLES_V **Rimosse|Lasciate**; LS_AMMO_SCARCE_V **Scarse|Normali**; BR_DROPIN_V **Lancio dal cielo|A terra**; GM_ZE_BUY_ARMOR_V **Disattivo (ZE classico)|Attivo**; KZ_CHECKPOINTS_V **Consentiti|Disattivati (solo run pro)** (agrees like KZ_PAUSE, KZ_OTHER_WEAPONS); LST_ALIVE_MAX / gm_botbuild_per_base **Auto / Nessun limite**; Knockback (GMS_ZP_KNOCKBACK, as shipped GMS_GM_ZE_KNOCKBACK) → **Contraccolpo** (also the Rules tables column); Respawn stays **Respawn**; plain Off/On **Disattivo/Attivo**
+- Bot command groups (misc:botCommands): Time / Teamwork / Games → **Per quanto tempo / Gioco di squadra / Giochi**; hobby list names sentence case (Scuola, Lavoro, Calcio…); level labels Newbie/Average/Good/Pro → **Principiante / Nella media / Forte / Pro**; overview (map) → **radar** (app-05)
+- fence (gamelimits, Linux sandbox for the app's commands) → **recinto del gioco** (rust-01)
+- co-op suggestion (to the captain) → **suggerimento** (as the Co-op panel: «Suggerimenti», «Suggerisci qualcosa al capitano»; Career calls "suggest a plan" stay proporre/proposta); AI Conversation in sentences takes the article: **la Conversazione IA** (rust-01)
+- info_compile_parameters field names in prose stay English: «Map (BSP)», «Brushes (CSG)» su «Normal» (entity-form names) (rust-01)
+- Weapon/Class Studio node events (nodes-01): Fuoco secondario usato, Proiettile a contatto, Rimbalzo del proiettile, Ricarica dell'arma, Arma estratta, Kill con l'arma, Oggetto usato, Arma personalizzata comprata, Classe scelta, Abilità usata; actions Imposta classe, Usa abilità, Azzera cooldown abilità, Apri menu armi / classi, Applica potere, Rimuovi poteri; Bot Say → **Bot: scrivi in chat**; powers in nodes = weapons:bh.* (Rallenta, Congela, Brucia, Avvelena, Evidenzia, Power-up danni, Invisibilità…)
+- Jailbreak / race / ZE node events (nodes-01): Nuovo capo, Ordine dato, Ribellione, Freekill, Ultimo desiderio iniziato / finito, Celle aperte; Gara iniziata, Checkpoint superato, Giro completato, Traguardo tagliato, Gara finita; Primo zombie, Infezione, Fuga aperta, Fuga riuscita, Round di fuga finito
+- In game Practice (game-01): drill = esercizio, lineup (f), jumpthrow, prefire / retake / execute kept, target drills = Esercizi sui bersagli, test range = poligono; died lines use **KO** (neutral); Scrapbook path in game = «Career > Clan > Tabelloni»; GM_LS_TIMEOUT = Timeout; Career calls / JB orders typed in chat shown "(in inglese)"
+- Bot chat Jailbreak (botchat-01): bot warden says «simon dice», «un due tre stella», «nascondino», «ultimo desiderio» / lr, «ribelli» / kos, freeday, freekill (only read by players: they match the game's JB_ORDER_SIMON / JB_ORDER_REDLIGHT; orders/it.ini doesn't map «simon dice» or «un due tre stella»); a prisoner bot telling a human warden the call is missing writes «nn hai detto simon says» (the phrase the plugin parses, typed in English)
+- Bot chat Locker room/memory (botchat-01): {said} {ask} {plan} {moment_when} arrive in English: colon framing («{other}: {said}»), {moment_when} left out; {item} without article («il drop: {item}») since la deagle / l awp differ
+- League warning (admins' sanction, Career claims and Locker room) → **richiamo** (m.; «richiamo inflitto», «ricevere un richiamo»), never ammonizione (lead, 2.0 pass)
