@@ -65,7 +65,7 @@ change its line in `SETS.career` (name and caption) and the carousel's first `<i
 | K5 | `career-locker.webp` | The **Locker room** with a player's question open and its answers (can be the same picture as C2). |
 | K6 | `career-wcg.webp` | The **World Cyber Gathering**: its groups or bracket with the 8 clans. Needs a career that has reached it (a later season, or a save from the review build). |
 
-## Homepage Practice, overlay and maps (index.html)
+## Homepage Practice and overlay (index.html)
 
 The Practice and overlay windows stay hidden until their picture is in `site/img/2.0/` (`?drafts` shows the slots).
 WebP (`cwebp -q 84`) at 1440 x 900 plus a 240 x 150 thumb in `site/img/2.0/thumb/`, same names.
@@ -74,8 +74,6 @@ WebP (`cwebp -q 84`) at 1440 x 900 plus a 240 x 150 thumb in `site/img/2.0/thumb
 |---|---|---|
 | K7 | `practice.webp` | **Practice**: the drills list, a Grenades drill on de_dust2 picked, with a lineup and its record (can be the same picture as P1). |
 | K8 | `overlay.webp` | In the game, the **overlay** (F9) over a Classic game on de_dust2 with bots, on its Game tab; or over a Career match on its Career tab with the call box (as P2 / C3). Windowed or borderless so the game shows behind it. |
-| K9 | `img/1.0/render-lab.png` + `.webp` (1092 x 682) | **ls_lab from above**, lit, framed like render-outpost.png (the Map viewer's render). Then add its figure next to ls_outpost's in "Maps made here". |
-| K10 | `img/1.0/render-port.png` + `.webp` (1092 x 682) | **br_port from above**, the same way, next to br_valley's. |
 
 ## Homepage (optional, nice to have)
 
