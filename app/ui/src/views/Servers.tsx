@@ -141,7 +141,8 @@ type Firewall = { needed?: boolean; ask?: boolean; rule?: string; error?: string
 /** Windows' firewall, the first time a server of this computer's starts (r62 Windows bench,
  *  finding 3; winfirewall.rs): what's about to happen, and a rule named "Loner-Strike game server"
  *  through Windows' administrator prompt, instead of Windows' own question naming the program by
- *  its build ("The Half-Life Dedicated Server, Commit: …"). Start without it is there too.
+ *  its build (before ReHLDS ls12 "The Half-Life Dedicated Server, Commit: …"; from ls12 "Loner-Strike game server").
+ *  Start without it is there too.
  *  Resolves false when the player cancelled the start. */
 export function useFirewallFirst() {
   const ask = useConfirm();

@@ -1075,8 +1075,8 @@
     "setupNeedsSpace": "Setup needs about {{need}} free on {{place}} for the game's files, and there's {{free}}. Free some space, then try again."
   },
   "firewall": {
-    "addFailed": "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.",
-    "cancelled": "The firewall rule wasn't added: Windows' prompt was closed. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server.",
+    "addFailed": "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server: click Allow.",
+    "cancelled": "The firewall rule wasn't added: Windows' prompt was closed. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server.",
     "notAServer": "That isn't one of your servers' programs."
   },
   "game": {
