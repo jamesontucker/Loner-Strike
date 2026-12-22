@@ -16,7 +16,19 @@
     "restartAndJoin": "Taaskäivita ja liitu"
   },
   "stateTag": {
-    "cantReach": "Ühendus puudub"
+    "cantReach": "Ühendus puudub",
+    "notAnswering": "Töötab · ei vasta",
+    "notAnsweringWhy": "Selle protsess töötab, aga konsool pole tükk aega vastanud."
+  },
+  "serverUpdates": {
+    "waiting": "Selle serveri jaoks ootavad uuendused ({{what}}).",
+    "whatsInThem": "Mis neis on",
+    "hide": "Peida uute uuendusteni",
+    "title": "Ootavad uuendused: {{name}}",
+    "madeHere": "Tehakse siin sinu arvutis ja laaditakse siis serverisse üles, kui see on teises masinas. Selle seaded, adminid ja kaardid jäävad alles.",
+    "settingsOnHealth": "Selle seade on vahekaardil „Seisund“.",
+    "openHealth": "Ava „Seisund“",
+    "close": "Sulge"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Uuendused ootavad järjekorda: praegu paigaldatakse teise serveri omi.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Linuxi serveri seadistamine",
     "stepByStepFromRenting": "Samm-sammult masina rentimisest esimese mänguni",
     "settingUpALinuxServer2": "Linuxi serveri seadistamine",
-    "joiningBusy": "Liitumine…"
+    "joiningBusy": "Liitumine…",
+    "noGameTitle": "Hostimiseks on vaja mängu",
+    "needsGame": "Serverid tehakse sinu enda Counter-Strike 1.6 või Condition Zero koopiast: hangi kõigepealt mäng.",
+    "needsGameLong": "Server tehakse sinu enda Counter-Strike 1.6 või Condition Zero koopiast ja sa liitud sellega selle mänguga, nii et Loner-Strike vajab seda kõigepealt selles arvutis. Siit ei leitud kumbagi.",
+    "needsSetup": "Seadista kõigepealt Loner-Strike oma mängus: serverid tehakse sellest.",
+    "notSetUpTitle": "Seadista kõigepealt Loner-Strike",
+    "notSetUpText": "Loner-Strike leidis mängu {{game}}, aga pole seal veel seadistatud. Server tehakse sinu mängust koos Loner-Strike'iga (selle režiimid, pluginad ja kaardid), nii et seadista see kõigepealt ja tee siis siin server.",
+    "setItUp": "Seadista"
   },
   "lockedFor": {
     "adminsOnly": "Ainult adminid",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Selleks peab server töötama, aga {{host}} ei vasta.",
     "thisNeedsTheServerRunning2": "Selleks peab server töötama. Selle käivitab omanik või admin.",
     "thisNeedsTheServerRunning3": "Selleks peab server töötama.",
+    "stoppedModes": "Vali režiim, milles see käivitub, siin või ülal valikus „Käivitusrežiim“, siis käivita server. Kui see töötab, vahetab see leht režiime reaalajas.",
+    "stoppedSettings": "Need seaded loetakse töötavast serverist. Käivita see, et neid näha ja muuta.",
+    "stoppedBots": "Need seaded loetakse töötavast serverist. Käivita see, et neid näha ja muuta. See käivitub nende bottidega, mis tal eelmisel korral olid (uus server alustab 9 botiga).",
+    "startsInMode": "Režiim, milles see käivitub",
     "connectingToTheServer": "Serveriga ühendamine…",
     "theServerIsntAnsweringYet": "Server ei vasta veel.",
     "openTheConsole": "Ava konsool",
@@ -173,7 +196,7 @@
     "getMaps": "Hangi kaarte",
     "backToMaps": "Tagasi kaartide juurde",
     "rules": "Reeglid",
-    "funEffects": "Lõbu ja efektid",
+    "funEffects": "Efektid",
     "modsCopiedTo": "Modid kopeeritud serverisse {{name}}",
     "startingIn": "Käivitamine: {{name}}, režiim {{mode}}…",
     "itsOwnersLonerStrike": "selle omaniku Loner-Strike",
@@ -238,7 +261,16 @@
     "unsavedChanges": "Salvestamata muudatused",
     "giveTheServerAName": "Anna serverile nimi.",
     "visibilityChange": "{{visibility}}. Seda, parooli ja aadressi saad muuta vahekaardil „<TabLink>Kes saab liituda</TabLink>“.",
-    "visibilityPasswordChange": "{{visibility}}, liitumisparooliga. Seda, parooli ja aadressi saad muuta vahekaardil „<TabLink>Kes saab liituda</TabLink>“."
+    "visibilityPasswordChange": "{{visibility}}, liitumisparooliga. Seda, parooli ja aadressi saad muuta vahekaardil „<TabLink>Kes saab liituda</TabLink>“.",
+    "otherFolders": "Muud kaustad, mida selle mäng võib lugeda",
+    "otherFoldersInfo": "Kaustad serveri masinas, üks rea kohta, mida selle mäng võib lisaks enda omale lugeda: kaardid või muu sisu, mida hoiad mujal, näiteks /mnt/maps. Mäng ei saa neid muuta. Serveri kaustas olevast lingist kuhugi mujale enam ei piisa: mäng on piiratud oma kausta ja nendega.",
+    "foundLinked": "Need kaustad on lingitud selle serveri kaustast. Need lingid võis teha ka mäng ise.",
+    "allowFolder": "Luba",
+    "foundLinkedHow": "Luba ainult kaustu, mille tegid selle serveri jaoks ise, näiteks teisel kettal hoitavad kaardid. Lubatud kaustad lähevad ülal olevasse loendisse; nende kasutamiseks salvesta.",
+    "notThese": "Mitte neid",
+    "blockedLinks": "Selle mäng ei saa enam neid serveri kaustas olevaid linke järgida: need viivad kodukausta, süsteemikausta või teise serveri kausta, kuhu piirang seda ei lase. Kaardid või mudelid, kuhu need viivad, ei avane.",
+    "blockedLinksHow": "Kopeeri või teisalda see, kuhu need viivad, serveri kausta või oma kausta väljaspool kodukausta (näiteks /mnt/maps) ja luba see kaust ülal.",
+    "gotIt": "Selge"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Salvestatud, aga {{server}} pole veel serverinimekirjas: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Sulge loomata",
     "couldntCheckTheServer": "Serveri kontrollimine ebaõnnestus.",
     "connectingTo": "Ühendamine: {{host}}…",
-    "sameModesSettingsAdminsAnd": "Samad režiimid, seaded, adminid ja kaardid nagu sinu enda mängul",
+    "sameModesSettingsAdminsAnd": "Samad režiimid, seaded, adminid, pluginad ja kaardid nagu sinu enda mängul",
     "copyThisServersSetup": "Kopeeri selle serveri seadistus",
     "theBasicsClassicDeathmatchKnife": "Põhikomplekt: klassikaline, deathmatch, noaareen, surf ja teised sisseehitatud režiimid",
     "settingUpOnItTakes": "Seadistamine masinas {{host}}. See võtab 5 kuni 15 minutit. Hoia Loner-Strike avatud, kuni see on valmis.",
@@ -456,7 +488,8 @@
     "myGame": "Minu mäng",
     "startFresh": "Alusta puhtalt",
     "portUsedBy": "{{port}}: „{{server}}“",
-    "portUsedByHltv": "{{port}}: HLTV serveris „{{server}}“"
+    "portUsedByHltv": "{{port}}: HLTV serveris „{{server}}“",
+    "makingTheServer": "Serveri tegemine…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Kas sulgeda serverit lisamata?",
@@ -488,7 +521,7 @@
     "letTheRightPeopleIn": "Lase sisse õiged inimesed",
     "thisNetworkOnlyYourWi": "„See võrk“: ainult sinu Wi-Fi või LAN. „Igaüks, kellel on aadress“: sõbrad, kellele selle saadad. „Steamis nähtav“: kõik, ja see näitab serveri aadressi avalikult (sinu arvutis oleva serveri puhul on see sinu kodu aadress).",
     "friendsOutsideYourNetworkNeed": "Sõbrad väljaspool sinu võrku vajavad sisenemisteed: suuna ruuteris serveri UDP-port edasi või mängige kõik virtuaalses LAN-is (ZeroTier, Radmin VPN, Tailscale). Vaata serveri vahekaarti „Kes saab liituda“.",
-    "onWindowsAllowLonerStrike": "Windowsis luba Loner-Strike ja server tulemüürist läbi, kui see küsib, muidu ei saa inimesed ühendust. Klõpsasid „Cancel“? „Windows Security › Allow an app through firewall › hlds.exe“: märgi „Private“ ja „Public“.",
+    "onWindowsAllowLonerStrike": "Windowsis luba Loner-Strike ja server tulemüürist läbi, kui see küsib, muidu ei saa inimesed ühendust. Klõpsasid „Cancel“? „Windows Security › Allow an app through firewall › Loner-Strike game server“: märgi „Private“ ja „Public“.",
     "shareTheWorkSharedControl": "Jaga tööd („Jagatud juhtimine“)",
     "inviteOnlyPeopleYouTrust": "Kutsu ainult inimesi, keda usaldad, ja tee nad alguses moderaatoriteks: enamikul õhtutel piisab kickimisest, vaigistamisest, lühikestest bännidest ja kaardi vahetamisest.",
     "makeSomeoneAnAdminWhen": "Tee kellestki admin, kui tal on vaja muuta seadeid, režiime, kaarte ja taaskäivitusi. „Kes saab liituda“, paroolid, masin ja kustutamine jäävad sulle.",
@@ -659,7 +692,7 @@
     "mods": "Modid",
     "skinsModels": "Skinid ja mudelid",
     "sounds": "Helid",
-    "getMore": "Hangi juurde",
+    "getMore": "Hangi kaarte ja muud",
     "communityContent": "Kogukonna sisu",
     "server": "Server",
     "game": "Mäng",
@@ -724,6 +757,10 @@
       "label": "Mäng oma liivakastis",
       "why": "Mängu teenus on vanemast Loner-Strike'ist. Seda uuendatakse serveri järgmisel käivitamisel."
     },
+    "applimits": {
+      "label": "Ka Loner-Strike'i enda muudatused liivakastis",
+      "why": "See masin ei suuda Loner-Strike'i tegevust serveri kaustas (üleslaadimised, seaded, muudatused) mängu piirangutega käivitada, nii et see töötab ilma nendeta. Selleks on vaja systemd 245 või uuemat (Ubuntu 20.04, Debian 11 ja uuemad) ning paroolita sudo't kasutajale, kellena Loner-Strike sisse logib."
+    },
     "memory": {
       "why": "Mälu on peaaegu otsas, seega masin võib aeglustuda või serveri peatada. Aitab vähem botte või servereid selles masinas või suurema mäluga pakett."
     },
@@ -734,5 +771,114 @@
       "label": "Logid kontrolli all",
       "why": "Miski ei kärbi serveri logisid, seega kasvavad need, kuni ketas on täis. Loner-Strike saab neid kord päevas kärpida."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Luba oma mängukoopiaga mängijaid<span>Igaüks saab oma ID, mis ei saa kellegi teise omaga kattuda. Alates järgmisest käivitusest</span>",
+    "allowPlayersWithTheirOwn2": "Luba oma mängukoopiaga mängijaid",
+    "onFromTheNextStart": "Oma mängukoopiaga mängijad saavad liituda alates järgmisest käivitusest",
+    "offFromTheNextStart": "Oma mängukoopiaga mängijad ei saa alates järgmisest käivitusest liituda",
+    "ownReunionSafe": "See server laadib Reunioni, mille ise seadistasid, ja selle reunion.cfg on turvaline. Oma mängukoopiaga mängijad saavad liituda",
+    "ownReunionUnsafe": "See server laadib Reunioni, mille ise seadistasid, ja selle reunion.cfg pole turvaline: mängija võiks võtta kellegi teise ID. Loner-Strike jätab selle nii, nagu see on, ja server käivitub ikkagi. Turvaliseks tegemiseks määra reunion.cfg-s need väärtused ja taaskäivita siis server:",
+    "ownReunionSalt": "(32 tähte ja numbrit, ei alga nulliga)",
+    "ownReunionUnknown": "See server laadib Reunioni, mille ise seadistasid, aga selle reunion.cfg-d ei õnnestunud kontrollida",
+    "claimWaiting": "Ootamine, et sinu mäng liituks ja registreeriks selle serveri sinu omaks (jäänud {{secs}} s)",
+    "claimDone": "Sinu mäng registreeris selle serveri: sellest arvutist liitudes oled selle omanik",
+    "claimRefused": "Server lükkas sinu mängu registreerimise tagasi. Vajuta uuesti „Liitu“",
+    "claimOtherId": "Selle serveri registreeris varem mängu teine koopia. Selle koopiaga registreerimiseks eemalda serveri lehel „Adminid“ vana omanik, siis vajuta uuesti „Liitu“",
+    "claimExpired": "Sinu mäng ei registreerinud serverit õigeks ajaks. Vajuta uuesti „Liitu“"
+  },
+  "sections": {
+    "overview": "Ülevaade",
+    "game": "Mäng",
+    "players": "Mängijad",
+    "library": "Kogu",
+    "advanced": "Täpsemalt",
+    "why": {
+      "overview": "Kas see töötab, kas inimesed pääsevad sisse",
+      "game": "Mida mängitakse ja kuidas",
+      "players": "Kes on mängus, kes seda juhib, mida nad tegid",
+      "library": "Mis serveris on ja mida see mängijatele saadab",
+      "advanced": "Määratakse kord, muudetakse harva"
+    },
+    "attn": {
+      "reports_one": "{{count}} kaebus ootab",
+      "reports_other": "{{count}} kaebust ootab",
+      "updates_one": "{{count}} Loner-Strike'i uuendus ootab",
+      "updates_other": "{{count}} Loner-Strike'i uuendust ootab"
+    },
+    "needsLook": "Vajab ülevaatust"
+  },
+  "nextSteps": {
+    "title": "Uue serveri järgmised sammud",
+    "left_one": "Jäänud {{count}} / {{total}}",
+    "left_other": "Jäänud {{count}} / {{total}}",
+    "doneWord": "tehtud",
+    "mode": "Vali selle režiim",
+    "modeNote": "„Mäng › Režiimid“ või režiim nupu „Käivita server“ kõrval.",
+    "maps": "Määra selle kaardiringlus",
+    "mapsNote": "„Mäng › Ringlus ja muu“: kaardid, mida see mängib, järjekorras.",
+    "join": "Otsusta, kes saab liituda",
+    "joinNote": "Parool ja see, kas server on serverinimekirjades.",
+    "admin": "Lisa admin",
+    "adminNote": "„Mängijad › Adminid“: kes saavad selles käske käivitada, sina esimesena."
+  },
+  "sendBack": {
+    "what": "Selle serveri uuendust ei õnnestunud selle masinas paigaldada ja varasem versioon pole sinna veel tagasi jõudnud. Loner-Strike proovib ise iga paari minuti järel uuesti. Server jääb peatatuks, kuni see on tagasi, nii et see ei tööta kunagi pooleldi uuendatuna.",
+    "putBack": "Pane see server tagasi viimasele töötavale versioonile",
+    "puttingBack": "Tagasipanek…",
+    "reinstall": "Installi selle serveri failid uuesti",
+    "reinstalling": "Uuesti installimine…",
+    "how": "Tagasipanek saadab uuenduse-eelsed failid uuesti selle masinasse. Kui see ikka ebaõnnestub (põhjus on ülal), saadab uuesti installimine kõik uuesti nii, nagu see Loner-Strike'i versioon neid hoiab: kontrollitakse Valve'i serverit, siis bottide aju ja iga faili. Seaded, statistika ja bännid jäävad alles. Pärast kumbagi pakutakse uuendust uuesti.",
+    "putBackDone": "See on tagasi viimasel töötaval versioonil.",
+    "reinstallGoing": "Failide uuesti installimine. Käivita server, kui see on valmis.",
+    "short": "Uuendust ei õnnestunud selle masinas paigaldada ja viimane töötav versioon pole veel tagasi, nii et server jääb peatatuks. Ava server, et see tagasi panna."
+  },
+  "status": {
+    "headUp": "Töötab kaardil {{map}} · {{who}}/{{max}}",
+    "headConnecting": "Töötab · ühendamine…",
+    "headQuiet": "Töötab, aga ei vasta",
+    "headStopped": "Peatatud",
+    "headCrashed": "Peatatud pärast krahhi",
+    "noteUp": "Sõbrad saavad nüüd liituda.",
+    "noteConnecting": "See käivitub. Selleks kulub mõni sekund.",
+    "noteQuiet": "Protsess töötab, aga konsool ei vasta, nii et siit ei saa öelda, mida see mängib. Taaskäivita see; kui see kordub, vaata",
+    "noteCrashed": "See peatus iseenesest. Mis juhtus ja mida proovida, on vahekaardil",
+    "noteStopped": "Käivita see, siis saada sõpradele aadress.",
+    "toHealth": "Seisund ›",
+    "friendsJoin": "Sõbrad liituvad aadressil",
+    "reachMachine": "Internetis selle masina aadressil.",
+    "reachDirect": "Internetist („Otse“ on sees). Sinu WiFi-võrgus: {{lan}}.",
+    "reachPlayit": "Internetist playit.gg kaudu, kuni Loner-Strike on avatud. Sinu WiFi-võrgus: {{lan}}.",
+    "reachLan": "Seade on „See võrk“: liituda saavad ainult sinu WiFi- või LAN-võrgus olijad.",
+    "reachLanOnly": "Praegu töötab ainult sinu WiFi- või LAN-võrgus.",
+    "lanUnknown": "Selle arvuti aadressi sinu võrgus ei õnnestunud tuvastada (see pole võrgus või on ainult VPN-is või virtuaalses adapteris). Leia selle IPv4-aadress võrguseadetest; sõbrad liituvad sellel aadressil, millele järgneb :{{port}}.",
+    "lanUnknownShort": "aadress teadmata (vaata võrguseadeid)",
+    "letThemIn": "Lase mujal olevad sõbrad sisse ›",
+    "copyInvite": "Kopeeri kutse",
+    "copyAddress": "Kopeeri aadress",
+    "copiedInvite": "Kutse kopeeritud. Kleebi see sõpradele.",
+    "copiedAddress": "Aadress kopeeritud",
+    "copyFailed": "Kopeerimine ebaõnnestus",
+    "whoFinds": "Kes selle leiab",
+    "withPassword": " · parool {{pw}}",
+    "noPassword": " · paroolita",
+    "listedNote": "Igaüks leiab selle mängu vahekaardilt „Internet“.",
+    "unlistedNote": "Võõrad seda ei leia; sõpradel on vaja aadressi.",
+    "lanNote": "Seda näevad ainult sinu võrgus olijad.",
+    "lsListed": "See on ka Loner-Strike'i serverinimekirjas.",
+    "change": "Muuda ›"
+  },
+  "startsWith": {
+    "note": "Server {{name}} on peatatud: siin määratuga see ka käivitub."
+  },
+  "scope": {
+    "own": "Serveri {{name}} enda omad. Sinu mängu omad on jaotises {{where}}."
+  },
+  "firewall": {
+    "ask": "Kas lubada teistel arvutitel serveriga {{name}} liituda? Windowsi tulemüür blokeerib uue serveri, kuni see on lubatud. Loner-Strike saab selle jaoks lisada ühe reegli nimega „{{rule}}“: Windows palub sul seda kinnitada (administraatori küsimus Windows PowerShellist). Ilma selleta võib Windows ise küsida ja nimetab serveri programmi „Loner-Strike game server“.",
+    "allow": "Luba ja käivita",
+    "waiting": "Windowsi ootamine…",
+    "without": "Käivita ilma selleta",
+    "failed": "Windows ei lisanud tulemüüri reeglit. Server käivitub siiski."
   }
 }

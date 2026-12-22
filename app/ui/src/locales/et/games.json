@@ -24,13 +24,13 @@
     "4": "Uued mängijad: aeglased reageerima, sprayvad ja lasevad palju mööda",
     "1": "Tüüpiline avalik server: mõned teravad mängijad, enamik keskmised, mõned halvad",
     "8": "Kõik erinevad, algajast väga heani. Püsibot hoiab oma taset",
-    "9": "Sõbrad LAN-il: igal tasemel, palju nöökimist ja nad mängivad koos",
-    "2": "Kindlad mängijad, kes mängivad tiimina",
+    "9": "Sõbrad LAN-il: igal tasemel, palju nöökimist ja nad mängivad koos; kaartidel, kus sul pole tööriistas „Taktika“ tehtud plaane, lihtsamate ajastu mänguraamatutega",
+    "2": "Kindlad mängijad, kes mängivad tiimina. Kaartidel, kus sul pole tööriistas „Taktika“ tehtud plaane, kasutavad nad lihtsamaid ajastu mänguraamatuid",
     "3": "Kogenud: kiired, täpsed, lühikesed sarjad",
     "10": "Hea sihtimine, aeglased ja metoodilised. Kämpivad palju ja räägivad harva",
-    "5": "Väga head ja keskendunud. Bunnyhopivad võitluste vahel",
+    "5": "Väga head ja keskendunud. Bunnyhopivad võitluste vahel ja kasutavad kaartidel, kus sul pole tööriistas „Taktika“ tehtud plaane, ajastu proffide mänguraamatuid",
     "6": "Häkkerite server: kõik petavad (wallhackid, aimbotid, spinbotid, triggerbotid), igaüks omamoodi",
-    "7": "Kõik maksimumis. Peaaegu iga kuul sinu lähedal on headshot"
+    "7": "Kõik maksimumis. Peaaegu iga kuul sinu lähedal on headshot ja kaartidel, kus sul pole tööriistas „Taktika“ tehtud plaane, kasutavad nad ajastu proffide mänguraamatuid"
   },
   "botsNote": {
     "waiting": "Botid liituvad, kui keegi liitub",

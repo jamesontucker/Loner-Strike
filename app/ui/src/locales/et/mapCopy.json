@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Kopeerimine: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} selle ringluse kaart pole selles serveris.",
+    "notOnServer_other": "{{count}} selle ringluse kaarti pole selles serveris.",
+    "yourGameHas": "Sinu mängus on olemas: {{maps}}.",
+    "copyThem": "Kopeeri need",
+    "notInYourGame_one": "Ka sinu mängus pole:",
+    "notInYourGame_other": "Ka sinu mängus pole:",
+    "gameBananaPage": "GameBanana leht",
+    "getMaps": "Hangi kaarte",
+    "getMapsNote": "leiab need selle serveri jaoks.",
+    "added": "Sinu mängust selle ringluse jaoks lisatud:",
+    "remove": "Eemalda",
+    "removing": "Eemaldamine…",
+    "removed": "Eemaldatud: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Mängitakse režiimi {{mode}} ja {{count}} selle kaart pole selles serveris.",
+    "notOnServer_other": "Mängitakse režiimi {{mode}} ja {{count}} selle kaarti pole selles serveris.",
+    "notOnServerBefore_one": "{{count}} režiimi {{mode}} kaart pole selles serveris.",
+    "notOnServerBefore_other": "{{count}} režiimi {{mode}} kaarti pole selles serveris.",
+    "copiedWhenSwitching": "Need kopeeritakse serverisse vahetamise ajal.",
+    "copyAfter": "Kopeeri need pärast vahetust lehelt „Režiimid“.",
+    "rotation": "Selle ringlus on jaotises „Ringlus ja muu“ ›"
   }
 }

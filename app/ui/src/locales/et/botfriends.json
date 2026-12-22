@@ -1,0 +1,143 @@
+{
+  "title": "Botisõbrad",
+  "row": {
+    "label": "Botisõbrad",
+    "change": "Muuda",
+    "hide": "Peida",
+    "info": "Botid, kes sulle meeldivad või kelle ise tegid (päris inimesed on jaotises „Mängi sõpradega“). Märgi, kes sellesse mängu tulevad.",
+    "none": "Botisõpru veel pole. Lisa mõni pärast mängu või loo lehel „Inimesed“.",
+    "count": "Tulemas: {{count}} (kuni {{max}})",
+    "countNote": "Botisõbrad loetakse bottide arvu sisse: botte kokku {{bots}}, neist sõpru {{friends}} ja teisi {{rest}}.",
+    "countOver": "Bottide arv selles mängus on ainult {{bots}}: tulevad {{bots}} esimest sõpra (alati kaasa võetavad enne).",
+    "max": "Korraga saab tulla 8 sõpra. Teise kaasavõtmiseks eemalda ühelt märge.",
+    "invite": "Võta kaasa: {{name}}",
+    "always": "Võta alati kaasa",
+    "alwaysInfo": "Tuleb esimesena, kui bottide arv jääb väheks.",
+    "team": "Boti {{name}} tiim",
+    "teams": {
+      "with": "Sinuga",
+      "against": "Sinu vastu",
+      "random": "Juhuslik"
+    },
+    "manage": "Halda sõpru",
+    "saving": "Salvestamine…"
+  },
+  "kinds": {
+    "bot": "Kohatud mängus",
+    "made": "Loodud",
+    "real": "Päris mängija eeskujul"
+  },
+  "last": {
+    "title": "Kes olid su viimases mängus",
+    "note": "{{map}}, {{when}}. Lisa bot sõbraks, et ta alles jääks.",
+    "kd": "Tapud: {{kills}}, surmad: {{deaths}}",
+    "add": "Lisa sõbraks",
+    "adding": "Lisamine…",
+    "isFriend": "Sõber",
+    "full": "Su loend on täis (32). Uue lisamiseks eemalda mõni sõber.",
+    "added": "{{name}} on nüüd sinu sõber.",
+    "likes": {
+      "high": "Sa meeldid talle",
+      "mid": "Neutraalne",
+      "low": "Pole fänn"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} eemaldas sind sõprade seast liiga paljude teamkillide pärast.",
+    "insult": "{{name}} eemaldas sind sõprade seast liiga paljude solvangute pärast.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Botisõbrad",
+    "loading": "Botisõprade lugemine…",
+    "title": "Sinu botisõbrad",
+    "note": "Sõpru {{count}}/{{max}}. Sõbrad mängivad oma tasemel: mitte paremini kui keegi teine samade numbritega.",
+    "empty": "Botisõpru veel pole. Lisa botte pärast mängu lehel „Mängi“, kirjuta mängus /friend <nimi> või loo üks siin.",
+    "remove": "Eemalda",
+    "removing": "Eemaldamine…",
+    "removeAsk": "Kas eemaldada {{name}} botisõprade seast? Ka ühine ajalugu kaob. Bot võib ikka püsimängijana välja ilmuda.",
+    "removed": "{{name}} pole enam sinu sõber.",
+    "export": "Ekspordi",
+    "import": "Impordi sõber",
+    "importing": "Importimine…",
+    "imported": "{{name}} on nüüd sinu sõber.",
+    "history": "Koos mängitud mänge: {{games}}, viimati {{when}}",
+    "historyNone": "Koos pole veel mängitud",
+    "make": "Loo sõber",
+    "full": "Su loend on täis (32 sõpra).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "räägib meeleldi",
+      "sometimes": "vahel",
+      "rarely": "harva",
+      "never": "mitte kunagi (kirjutab)"
+    },
+    "micAuto": "Automaatne ({{habit}})",
+    "micAutoPlain": "Automaatne",
+    "micInfo": "Kui palju see sõber sinu mängudes häälchatis räägib, selle asemel et kirjutada. Üldise taseme määrab lehel „Botid“ seade „Räägib või kirjutab“; mikrofoni armastav sõber räägib tunduvalt rohkem, häbelik enamasti kirjutab. Automaatne lähtub sellest, kes ta on: kui jutukas, kui vana ja kui suur eputaja."
+  },
+  "make": {
+    "title": "Loo sõber",
+    "note": "Mängijakaart nagu Career-režiimis: {{budget}} punkti sihtimise, reflekside, närvi, tiimitöö ja granaatide vahel. Agressiivsus on tasuta.",
+    "name": "Nimi",
+    "kind": "Tüüp",
+    "kindMade": "Väljamõeldud",
+    "kindReal": "Päris mängija eeskujul",
+    "realRule": "Põhineb päris mängijal: chat jääb ainult iseloomu piiresse ega väida päris inimese kohta kunagi midagi. Jagamisel vastutad selle eest sina.",
+    "arch": "Inimese tüüp",
+    "archNone": "Nime järgi loositud",
+    "traits": "Omadused",
+    "traitAny": "Mis tahes",
+    "pos": "Positsioon",
+    "gun": "Relv",
+    "left": "Punkte jäänud: {{count}}",
+    "over": "Punkte üle eelarve: {{count}}",
+    "add": "Lisa sõbraks",
+    "adding": "Salvestamine…",
+    "cancel": "Loobu",
+    "added": "{{name}} on nüüd sinu sõber."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Ankur"
+  },
+  "stats": {
+    "aim": "Sihtimine",
+    "reflexes": "Refleksid",
+    "nerve": "Närv",
+    "teamwork": "Tiimitöö",
+    "utility": "Granaadid",
+    "aggression": "Agressiivsus"
+  },
+  "career": {
+    "recruitTitle": "Botisõbrad proovimängudel",
+    "recruitNote": "Ka sinu sõbrad saavad proovimängudel osaleda. Sa tunned neid, seega on nende numbrid näha.",
+    "recruit": "Too proovimängudele",
+    "recruiting": "Salvestamine…",
+    "recruited": "{{name}} on proovimängudel.",
+    "there": "Selles Career-mängus",
+    "mark": "Sõber",
+    "none": "Botisõpru veel pole. Loo mõni lehel „Inimesed“.",
+    "ringerTitle": "Asendaja",
+    "ringerNote": "Botisõber mängib asendajana ainult järgmisel õhtul ja läheb siis koju.",
+    "ringerShort": "Põhimängijaid jääb puudu: asendaja täidab augu.",
+    "friend": "Sõber",
+    "sitout": "Jääb välja",
+    "pickFriend": "Vali sõber",
+    "pickSitout": "Vali, kes jääb välja",
+    "bring": "Too asendaja",
+    "bringing": "Salvestamine…",
+    "brought": "{{name}} mängib järgmisel õhtul asendajana.",
+    "playing": "{{name}} on järgmisel õhtul sinu asendaja.",
+    "satOut": "{{name}} jääb seekord välja.",
+    "sendHome": "Saada koju",
+    "sending": "Salvestamine…",
+    "notNow": "Asendaja tuleb järgmiseks scrimiks või matšiks, enne selle algust."
+  },
+  "errors": {
+    "unreachable": "Rakendusega ei saanud ühendust."
+  }
+}

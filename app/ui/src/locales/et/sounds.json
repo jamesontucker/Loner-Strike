@@ -116,6 +116,8 @@
   "moved": "Teisaldatud",
   "nameOn": "{{name}} sees",
   "nameOff": "{{name}} väljas",
+  "turningOn": "Sisselülitamine: {{name}}…",
+  "turningOff": "Väljalülitamine: {{name}}…",
   "byAuthor": "autor {{author}}",
   "nextMapNote": "Helimuudatused algavad järgmisel kaardil.",
   "turning": {

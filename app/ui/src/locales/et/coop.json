@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · sõbrad selles klannis",
+  "sub": "Sõbrad mängivad sinu klannis iseendana, oma Loner-Strike'ist. Sinu rakendus hoiab Career-mängu ja teeb juhtimise; nende rakendused ühenduvad otse sinu omaga, mitte kunagi kellegi serveri kaudu.",
+  "friendsCount_one": "{{count}} sõber, vabu kohti: {{seats}}",
+  "friendsCount_other": "{{count}} sõpra, vabu kohti: {{seats}}",
+  "loading": "Laadimine…",
+  "saving": "Salvestamine…",
+  "unreachable": "Loner-Strike ei vastanud. Proovi uuesti.",
+  "tryAgain": "Proovi uuesti",
+  "trying": "Proovimine…",
+  "turnOn": "Lülita co-op sisse",
+  "turnOff": "Lülita co-op välja",
+  "offAsk_one": "Lülitada co-op välja? Sinu sõber kaotab kohe ligipääsu. Tema mängija jääb koosseisu botina.",
+  "offAsk_other": "Lülitada co-op välja? Kõik {{count}} sõpra kaotavad kohe ligipääsu. Nende mängijad jäävad koosseisu bottidena.",
+  "th": {
+    "friend": "Sõber",
+    "playsAs": "Mängib kui",
+    "role": "Roll",
+    "status": "Olek"
+  },
+  "joinedWhen": "liitus {{when}}",
+  "makingPlayer": "(teeb liitudes mängija)",
+  "bench": "pingil",
+  "officer": {
+    "kicker": "Klanniadmin",
+    "sub": "Kui {{host}} on eemal, võid alustada valmisoleku kontrolli ja panna viisiku paika. Mängija {{host}} rakendus peab ikka sees olema.",
+    "in5": "Üks viiest",
+    "other": "Vaheta mängijaga",
+    "swap": "Vaheta",
+    "hostSub": "Klanniadmin saab sinu äraolekul alustada valmisoleku kontrolli ja viisikut vahetada. Sinu rakendus peab ikka sees olema."
+  },
+  "online": "Võrgus",
+  "seen": "nähtud {{when}}",
+  "app": "rakendus {{version}}",
+  "noSteam": "SteamID puudub: mängib botina",
+  "never": "mitte kunagi",
+  "justNow": "äsja",
+  "minutesAgo_one": "{{count}} minut tagasi",
+  "minutesAgo_other": "{{count}} minutit tagasi",
+  "hoursAgo_one": "{{count}} tund tagasi",
+  "hoursAgo_other": "{{count}} tundi tagasi",
+  "noFriends": "Veel pole kedagi. Tee igale sõbrale kutse.",
+  "removeNote": "Eemaldamine võtab kohe ära tema võtme: tema rakendus ei näe seda Career-mängu enam. Sina otsustad, kas tema mängija jääb sulle botina või lahkub.",
+  "remove": {
+    "btn": "Eemalda…",
+    "ask": "Eemaldada {{name}} klannist? Ligipääs lõpeb kohe. Kas jätta tema mängija botina koosseisu?",
+    "keepBot": "Eemalda, jäta botina",
+    "goneAsk": "Eemaldada {{name}} ja lasta ka tema mängijal minna?",
+    "gone": "Eemalda, mängija lahkub"
+  },
+  "invite": {
+    "title": "Kutsu sõber",
+    "sub": "Üks kood sõbra kohta: see töötab ühe korra, ööpäeva jooksul. Selles on sinu rakenduse asukoht, selle sertifikaadi sõrmejälg ja ühekordne saladus.",
+    "make": "Tee kutse",
+    "making": "Kutse tegemine…",
+    "copyMessage": "Kopeeri sõnum",
+    "copyCode": "Kopeeri kood",
+    "copied": "Kopeeritud.",
+    "copyFailed": "Kopeerimine ebaõnnestus. Vali kood ja kopeeri see ise.",
+    "done": "Valmis",
+    "howTheyUse": "Sõber kleebib selle oma Loner-Strike'is: Career, „Klannid, kus mängid“, „Liitu sõbra klanniga“. Ta näeb ainult seda Career-mängu: mitte kunagi sinu faile, seadeid, teisi Career-mänge ega servereid.",
+    "pending": "Kutse kasutamata",
+    "expires_one": "aegub {{count}} tunni pärast",
+    "expires_other": "aegub {{count}} tunni pärast",
+    "notUsed": "Ootab, et sõber selle kleebiks.",
+    "cancel": "Tühista kutse",
+    "full": "Co-op klannis on kõige rohkem viis inimest: sina ja neli sõpra."
+  },
+  "inviteMessage": "Liitu klanniga {{clan}} minu Loner-Strike'i Career-mängus! Loner-Strike'is: Career, „Klannid, kus mängid“, „Liitu sõbra klanniga“, siis kleebi see kood (töötab ühe korra, ööpäeva jooksul):\n{{code}}",
+  "reach": {
+    "title": "Kuidas sõbrad sinuni jõuavad",
+    "sub": "Samad viisid nagu lehel „Mängi sõpradega“: see võrk, Otse (sinu ruuter avab pordid), playit.gg tunnel või virtuaalne LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Aadressid, millel sõbrad selle arvutini jõuavad (komaga eraldatud)",
+    "save": "Salvesta aadressid",
+    "openPorts": "Ava pordid minu ruuteris",
+    "opening": "Ruuterilt küsimine…",
+    "opened": "Sinu ruuter avas pordid. Sõbrad jõuavad sinuni aadressil {{address}}.",
+    "check": "Kontrolli kättesaadavust",
+    "checking": "Kontrollimine…",
+    "reachable": "Kättesaadav",
+    "notReachable": "siit pole kättesaadav (ruuter ei pruugi tagasi suunata: palu sõbral proovida)",
+    "none": "Lisa enne aadress.",
+    "ports": "Pordid: co-op ühendus TCP {{link}}, õhtu mäng UDP {{game}}.",
+    "allGood": "Sõbrad jõuavad sinuni aadressil {{address}}.",
+    "details": "Võrgu üksikasjad",
+    "help": "Sõbrad ei jõua veel sinuni: kuidas seda parandada"
+  },
+  "set": {
+    "title": "Co-op õhtud",
+    "botTag": "Näita bottidel tulemustabelis „BOT“ (väljas: usutavad pingid)",
+    "balance": "Rivaalide kõver arvestab inimesi",
+    "binding": "Hääletused plaanivaliku üle on siduvad (mitte kunagi raha, koosseisu ega kickide üle)",
+    "spectators": "Teised võivad co-op õhtuid vaadata",
+    "wait": "Valmisoleku kontroll ootab (minutit)",
+    "port": "Õhtu serveri port (UDP)",
+    "gameAddress": "Mängu aadress sõpradele (kui see pole sinu aadress selle pordiga)",
+    "gameAddressHint": "nt playit UDP tunnel: 147.185.221.10:41234",
+    "cap": "Koosseisu piir co-opiga: {{count}} (kuni viis inimest ja täis viisik botte)."
+  },
+  "bal": {
+    "title": "Tasakaal",
+    "why": "Miks see liiga on karmim: sinu koosseisus on {{people}} inimest, seega tulevad uued klannid {{shift}} punkti tugevamatena. See muutub ainult hooaegade vahel, mitte kunagi hooaja ajal.",
+    "none": "Sinu koosseisus on {{people}} inimest. Rivaalide kõver võtab neid arvesse alates järgmisest hooajast (mitte kunagi hooaja ajal).",
+    "measured": "Mõõdetud {{level}} (vahemik {{lo}}-{{hi}}).",
+    "startUp": "Alusta ühe divisjoni võrra kõrgemalt",
+    "startUpAsk": "Alustada divisjonis Main, mitte Open? Open-hooaja veel mängimata õhtud asendatakse divisjoni Main õhtutega. Ainult enne esimest liigamatši.",
+    "startedUp": "See klann alustas ühe divisjoni võrra kõrgemalt."
+  },
+  "s2": {
+    "title": "Hääletused ja soovitused",
+    "about": "Hääletus teemal",
+    "aboutHint": "T avamine kaardil de_dust2",
+    "options": "Valikud (komaga eraldatud)",
+    "optionsHint": "Long, mid split, B rush",
+    "open": "Ava hääletus",
+    "pick": "Vali {{option}}",
+    "picked": "Valitud: {{option}}",
+    "suggestions": "Soovitused",
+    "take": "Võta vastu",
+    "not": "Mitte praegu",
+    "why": "Miks (nemad näevad seda)",
+    "taken": "vastu võetud",
+    "notTaken": "vastu võtmata",
+    "offnights": "Sõprade treeningõhtud",
+    "offAim": "{{name}}: sihtimistrenn {{minutes}} min ({{week}}. nädal)",
+    "offPickup": "{{name}}: {{minutes}}-minutiline pickup-mäng ({{week}}. nädal)",
+    "kind": {
+      "sign": "võta keegi klanni",
+      "rest": "vaba õhtu",
+      "scrim": "muuda scrimi aega",
+      "other": "muu"
+    }
+  },
+  "tonight": {
+    "title": "Co-op täna",
+    "noneInFive": "Co-op: ükski sinu sõber pole tänases viisikus. Kui nende mängijad on viisikus, mängivad nad bottidena.",
+    "startSub_one": "Täna on viisikus {{count}} sõber. Alusta valmisoleku kontrolli: nende rakendused teavitavad neid.",
+    "startSub_other": "Täna on viisikus {{count}} sõpra. Alusta valmisoleku kontrolli: nende rakendused teavitavad neid.",
+    "startReady": "Alusta valmisoleku kontrolli",
+    "host": "sina, host",
+    "ready": "Valmis",
+    "cant": "Täna ei saa",
+    "noAnswer": "Veel pole vastanud",
+    "offline": "rakendus võrgust väljas alates {{when}}",
+    "missing_one": "{{name}} pole siin. Vahetad kellegi sisse?",
+    "missing_other": "{{name}} ja teised pole siin. Vahetad kellegi sisse?",
+    "missingSub": "Avab tiimi lehe tavalise vahetuse. Või oota neid.",
+    "swap": "Vaheta…",
+    "wait": "Oota veel 5 minutit",
+    "cancel": "Tühista õhtu",
+    "start": "Alusta co-op õhtut ({{ready}}/{{count}} valmis)",
+    "starting": "Õhtu serveri käivitamine…",
+    "startNote": "Õhtu käib peidetud serveris; sinu mäng liitub sellega, samuti sõbrad, kes vastasid „Valmis“. Kes pole valmis, mängib botina.",
+    "running": "Co-op õhtu käib. Sinu mäng liitub õhtu serveriga; sõbrad liituvad oma rakendustest.",
+    "rejoin": "Liitu õhtuga",
+    "rejoinNote": "Mäng jooksis kokku või ei liitunud? Liitu õhtuga uuesti. Kuni oled tagasi, mängib sinu kohal bot.",
+    "said": "{{name}} ütles: {{answer}}"
+  },
+  "you": "Sina",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Ankur"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Klannid, kus mängid",
+    "none": "Veel pole. Kui sõber saadab sulle co-op kutse, kleebi see allpool.",
+    "hosted": "Mängija {{host}} Career-mäng",
+    "next": "järgmine: vs {{vs}}",
+    "open": "Ava"
+  },
+  "join": {
+    "paste": "Liitu sõbra klanniga: kleebi tema kutse",
+    "peek": "{{clan}}, mängija {{host}} Career-mäng ({{game}}).",
+    "name": "Sinu nimi tema klannis",
+    "nameHint": "sinu Steami nimest",
+    "btn": "Liitu klanniga",
+    "joining": "Liitumine…",
+    "done": "Oled klannis {{clan}}. Järgmiseks tee oma mängija.",
+    "note": "Sinu nimi ja SteamID lähevad sõbra rakendusse (et tema õhtu server sind tunneks), muud mitte midagi."
+  },
+  "back": "‹ Career-mängud",
+  "head": {
+    "when": "Mängija {{host}} Career-mäng · {{season}} {{year}}, {{week}}. nädal",
+    "hosted": "Mängija {{host}} Career-mäng",
+    "connected": "Ühendatud mängija {{host}} rakendusega",
+    "offline": "Host pole võrgus"
+  },
+  "offline": {
+    "title": "Host pole võrgus: mängija {{host}} Loner-Strike pole kättesaadav",
+    "refused": "Hosti rakendus keeldus",
+    "asOf": "Viimati kätte saadud: {{when}}. Ilma hostita ei tööta midagi; seni on siin alles järgmise õhtu aeg (meeldetuletuste jaoks) ja sinu enda kaart.",
+    "next": "Järgmine: vs {{vs}} kaardil {{map}}"
+  },
+  "tabs": {
+    "team": "Tiim",
+    "league": "Liiga",
+    "locker": "Riietusruum",
+    "me": "Minu mängija",
+    "scrapbook": "Tulemustabelid"
+  },
+  "person": "Inimene",
+  "bot": "Bot",
+  "captain": "Kapten",
+  "coachHost": "Treener, vaatab kõrvalt",
+  "thatsYou": "See oled sina",
+  "benchTitle": "Pink",
+  "teamNote": "Näed tiimi, liigat ja riietusruumi. Algkoosseis, proovimängud, raha ja seaded on mängija {{host}} otsustada.",
+  "league": {
+    "clan": "Klann",
+    "played": "M",
+    "won": "V",
+    "lost": "K",
+    "diff": "+/-",
+    "none": "Liigahooaega veel pole.",
+    "next": "Järgmine: vs {{vs}} kaardil {{map}}",
+    "results": "Viimased õhtud",
+    "result": "vs {{vs}} kaardil {{map}}: {{us}}-{{them}}",
+    "mine": "sina {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Ütle midagi kanalis {{chan}}…",
+    "send": "Saada",
+    "makeFirst": "Kanalis #clan rääkimiseks tee enne oma mängija.",
+    "note": "Klanni valikud teeb ikka kapten {{host}}."
+  },
+  "me": {
+    "kicker": "Minu mängija",
+    "nights_one": "{{count}} õhtu mängitud inimesena: tappe {{k}}, surmi {{d}}.",
+    "nights_other": "{{count}} õhtut mängitud inimesena: tappe {{k}}, surmi {{d}}.",
+    "whenBots": "Kui botid mängivad õhtu ilma sinuta",
+    "drift": "Loomise eelarvest, liikudes veidi selle poole, mida sa õhtutel päriselt teed (▲ sinu mäng tõstis seda). Õhtutel, mida mängid ise, tulevad sinu numbrid sellest, mida teed."
+  },
+  "make": {
+    "kicker": "Sinu mängija",
+    "title": "Tee oma mängija",
+    "editKicker": "Sinu mängija välimus",
+    "editTitle": "Nimi, positsioon ja välimus",
+    "name": "Nimi",
+    "country": "Riik",
+    "age": "Vanus",
+    "pos": "Positsioon",
+    "gun": "Relv",
+    "bio": "Bio",
+    "points": "Punkte alles: {{left}} (piir {{cap}})",
+    "note": "Need punktid loevad ainult siis, kui botid mängivad õhtu ilma sinuta. Õhtutel, mida mängid ise, on numbrid sinu omad.",
+    "btn": "Tee minu mängija",
+    "save": "Salvesta",
+    "full": "Klanni koosseis on täis. Palu hostil ruumi teha."
+  },
+  "ready": {
+    "title": "Valmisoleku kontroll: vs {{vs}} kaardil {{map}}",
+    "inFive": "Mängid positsioonil {{pos}}",
+    "bench": "Oled täna pingil",
+    "count": "{{ready}}/{{count}} vastas „Valmis“",
+    "ready": "Valmis",
+    "cant": "Täna ei saa",
+    "serverUp": "Õhtu käib: vs {{vs}}. Liitu kohe.",
+    "join": "Liitu õhtuga"
+  },
+  "avail": {
+    "ask": "vs {{vs}}, {{when}}: kas saad tulla?",
+    "yes": "Jah",
+    "maybe": "Võib-olla",
+    "no": "Ei"
+  },
+  "steam": {
+    "note": "Hosti rakendus ei tea sinu SteamID-d, seega on sinu mängija co-op õhtutel bot. Saada see selle arvuti Steamist (Steam peab töötama). See kehtib alates järgmisest õhtust.",
+    "send": "Saada minu SteamID",
+    "sent": "Saadetud. Alates järgmisest õhtust on mängija sinu oma."
+  },
+  "play": {
+    "joining": "Mängu käivitamine ja liitumine…",
+    "restartAsk": "Sinu mäng on avatud ja seda ei saa selle serveriga liituma panna. Sulgeda ja liituda?",
+    "restart": "Sulge ja liitu"
+  },
+  "leave": {
+    "btn": "Lahku klannist…",
+    "ask": "Lahkuda klannist {{clan}}? Sinu mängija jääb neile botina; sulle jääb koopia oma mängijast ja kirje kuulsuste hallis.",
+    "done": "Lahkusid klannist."
+  },
+  "s2f": {
+    "kicker": "Hääletused, soovitused, treeningõhtud",
+    "binding": "siduv",
+    "suggest": "Soovita kaptenile midagi",
+    "suggestHint": "nt võta #pickupist see AWPer klanni",
+    "send": "Saada",
+    "waiting": "ootab vastust",
+    "offnight": "Treeningõhtu (sel nädalal alles: {{left}})",
+    "aim": "Sihtimistrenn",
+    "pickup": "Pickup-mäng",
+    "minutes": "Minutid",
+    "hits": "Tabamused %",
+    "kills": "Tapud",
+    "deaths": "Surmad",
+    "sendOff": "Saada"
+  },
+  "hall": {
+    "title": "Kuulsuste hall: co-op klannid",
+    "people_one": "{{count}} inimene",
+    "people_other": "{{count}} inimest",
+    "record": "{{w}}-{{l}} liigamatšides",
+    "playedIn": "mängis (mängija {{host}} Career-mängus)"
+  },
+  "ov": {
+    "vs": "vs {{vs}}",
+    "score": "Raund {{round}}/{{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Tulemustabeli kaardiga co-op õhtuid veel pole.",
+    "alt": "Lõplik tulemustabel: vs {{vs}} kaardil {{map}}",
+    "mine": "sina {{k}}-{{d}}, {{adr}} kahju raundis, reiting {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Sees: botid on tähistatud BOT. Väljas (soovitatud): botid saavad usutavad pingid, nagu päris tulemustabelis.",
+    "balance": "Soovitatud. Mida rohkem inimesi viisikus, seda tugevam klann, seega tulevad liigasse veidi tugevamad uued klannid. Muutub ainult hooaegade vahel.",
+    "binding": "Väljas (soovitatud): plaanihääletused on nõuanded ja valid sina. Sees: hääletus otsustab. Mitte kunagi raha, koosseisu ega kickide üle.",
+    "spectators": "Laseb inimestel, kes ei mängi, co-op õhtut selle serveris vaadata."
+  },
+  "joinLink": "Liitu sõbra klanniga ›",
+  "talked": {
+    "kicker": "Mida botid sinu öeldust mäletavad",
+    "text": "Lubadused, plaanid, palved ja vaidlused kanalist #clan. Botid toovad need matšides jutuks. Need on ainult sinu omad ja jäävad hosti arvutisse.",
+    "forgetOne": "Unusta",
+    "forgetAll": "Unusta kõik",
+    "forgetting": "Unustamine…"
+  }
+}

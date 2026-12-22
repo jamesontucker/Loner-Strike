@@ -194,5 +194,10 @@
     "saving": "Salvestamine…"
   },
   "saved": "Salvestatud.",
+  "onDisk": {
+    "text": "Mängu {{label}} seaded on muutunud pärast seda, kui see leht need luges (mäng salvestab oma konfigi sulgemisel). Kas alustada uutest seadetest või jätta sinu valikud alles? Sinu valikute salvestamine asendab muutunu.",
+    "reload": "Kasuta uusi seadeid",
+    "keep": "Jäta minu valikud"
+  },
   "seeThrough": "Läbipaistev"
 }

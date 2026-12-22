@@ -398,7 +398,64 @@
     },
     "on": "Sees",
     "playersTo": "kuni",
-    "detailsKind": "Üksikasjad · {{kind}}"
+    "detailsKind": "Üksikasjad · {{kind}}",
+    "weapons": {
+      "title": "Omatehtud relvad",
+      "help": "Mida see režiim Relvastuudiost pakub: ostmiseks (käsuga /weapons: mängu ostumenüü ei oska uusi relvi näidata), igal spawnil antuna või väljas; tühi hind või pool jätab relva enda oma.",
+      "how": "Kuidas režiim relva {{name}} pakub",
+      "buy": "Ostmiseks",
+      "spawn": "Igal spawnil",
+      "off": "Väljas",
+      "ownPrice": "oma hind",
+      "price": "Relva {{name}} hind",
+      "side": "Kes saab relva {{name}}",
+      "ownSide": "Oma pool",
+      "both": "Mõlemad",
+      "t": "Terroristid",
+      "ct": "Antiterroristid",
+      "add": "Lisa relv…",
+      "makeFirst": "Tee enne relvad Relvastuudios.",
+      "noneOn": "Selles režiimis pole omatehtud relvi. Lisa Relvastuudios tehtud relvi."
+    },
+    "classes": {
+      "title": "Klassid",
+      "none": "Lisa Klassistuudios tehtud klassid, mida see režiim pakub. Kui siin pole ühtegi, pole režiimil klasse.",
+      "pick": "Kuidas mängijad klassi saavad",
+      "when": "Millal",
+      "change": "Uus valik kehtib",
+      "pickWord": {
+        "menu": "Menüüst valides",
+        "team": "Tiimi järgi",
+        "random": "Juhuslikult",
+        "forced": "Režiim määrab"
+      },
+      "pickNote": {
+        "menu": "Iga mängija valib menüüst (/class avab selle uuesti).",
+        "team": "Iga mängija saab oma tiimi jaoks esimesena loetletud klassi.",
+        "random": "Iga mängija saab neist juhusliku.",
+        "forced": "Keegi ei vali: klassid jagab välja režiimi sõlm „Määra klass“."
+      },
+      "whenWord": {
+        "spawn": "Igal spawnil",
+        "round": "Kord raundis"
+      },
+      "changeWord": {
+        "next": "Järgmisel spawnil",
+        "now": "Kohe"
+      },
+      "whoMay": "Kes võib valida klassi {{name}}",
+      "whoGets": "Kes saab klassi {{name}}",
+      "missing": "(pole selles mängus)",
+      "add": "Lisa klass…",
+      "makeFirst": "Tee enne klassid Klassistuudios."
+    },
+    "detailsWeapon": "Üksikasjad · Relv",
+    "thisWeapon": "Selle relva loogika",
+    "weaponLogicTitle": "Relvaloogika",
+    "weaponLogicNote": "Relva {{weapon}} loogika (Relvastuudio). See pole režiim: kompileerituna laaditakse see igas režiimis ja see reageerib ainult relva {{weapon}} sündmustele, nii et see algab ainult relvasündmustest („Relva lask“, „Relva tabamus“, „Mürsk maandus“…). See läheb relvaga kaasa, kui seda jagad või serverisse saadad.",
+    "category": "Kategooria",
+    "categoryNone": "Puudub (loetletud jaotises „Veel režiime“)",
+    "categoryNote": "Kus režiim režiimiloendites ja režiimimenüüs on. Salvestatakse koos režiimiga, nii et see läheb jagamisel kaasa."
   },
   "modelPointPicker": {
     "bone": "Luu",
@@ -703,7 +760,10 @@
       "starterLibrary": "Algteek",
       "myLibrary": "Minu teek",
       "values": "Väärtused",
-      "actions": "Tegevused"
+      "actions": "Tegevused",
+      "jailbreak": "Jailbreak",
+      "racing": "Võidusõit",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Struktuuri {{name}} väljad.",
     "favorites": "Lemmikud"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Käivita sellel režiimil päris kompilaator, ilma installimata või mängu käivitamata ({{mod}}B või F7)",
     "graphHasChanges": "Selles graafis on salvestamata muudatusi. Kas alustada ikkagi uut?",
     "thisGraphHasChangesThatArent": "Selles graafis on salvestamata muudatusi. Kas avada ikkagi näide?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Relvaloogika: „Kompileeri“ installib selle; proovi relva mängus",
+    "myWeaponLogic": "Relvaloogika",
+    "backToWeapon": "Tagasi Relvastuudiosse",
+    "logicFor": "Loogika: {{name}}",
+    "publishWeaponLogic": "Relva loogika avaldatakse koos relvaga: avalda see Relvastuudios nupuga „Avalda…“.",
+    "publishFixFirst": "Paranda enne probleemid: „Avalda“ kontrollib režiimi ja jagab selle siis.",
+    "sendNo": "Mängurežiimide stuudio ei saada veel režiime serveritesse. „Installi“ paneb selle sinu enda mängu."
   },
   "tabBar": {
     "graphs": "Graafid",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} sõlme",
     "countAll_one": "{{count}} režiim",
     "countAll_other": "{{count}} režiimi",
-    "countShown": "{{shown}}/{{count}}"
+    "countShown": "{{shown}}/{{count}}",
+    "weaponLogic": "Relvaloogika",
+    "weaponLogicNote": "Need kuuluvad Relvastuudios tehtud relvadele. Need pole mängurežiimid: igaüks töötab alati, kui selle relva kasutatakse.",
+    "forWeapon": "Relv: {{name}}",
+    "openWeapon": "Ava Relvastuudios"
   },
   "count": {
     "warnings_one": "{{count}} hoiatus",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Ülesandeandja",
-      "blurb": "NPC palub sul leida tema kiri; too see tagasi ja ta maksab. Mängijapõhised lipud, vestlus ja interaktiivne objekt."
+      "blurb": "NPC palub sul leida kadunud kirja; too see tagasi ja saad tasu. Mängijapõhised lipud, vestlus ja interaktiivne objekt."
     },
     "exampleName": "{{name}} (näide)",
     "tourName": "{{name}} (ringkäik)"
@@ -1444,5 +1515,29 @@
       "color": "Värv {{number}}",
       "event": "Sündmus {{number}}"
     }
+  },
+  "translations": {
+    "title": "Tõlked",
+    "noTexts": "Sõnumeid, menüüsid ega HUD-teksti veel pole.",
+    "none_one": "{{count}} tekst, mida mängijad loevad. Lisa keeli, et iga mängija loeks seda oma mängu keeles.",
+    "none_other": "{{count}} teksti, mida mängijad loevad. Lisa keeli, et iga mängija loeks neid oma mängu keeles.",
+    "help": "Mängijad loevad režiimi oma mängu keeles. Kõik tõlkimata näidatakse inglise keeles.",
+    "count": "{{done}} / {{count}}",
+    "open": "Tõlgi…",
+    "intro": "Kirjuta režiimi sõnumid, HUD-tekst ja menüüd teistes keeltes. Iga mängija loeb neid oma mängu keeles; tühjaks jäänu näidatakse inglise keeles. Väärtustest koostatud tekst („Vorminda tekst“, muutujad) jääb, nagu on.",
+    "language": "Keel",
+    "add": "Lisa keel…",
+    "remove": "Eemalda keel: {{lang}}",
+    "pickFirst": "Alustamiseks lisa keel.",
+    "english": "Inglise",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} tõlge on tekstile, mida režiimis enam pole.",
+    "unused_other": "{{count}} tõlget on tekstile, mida režiimis enam pole.",
+    "dropUnused": "Eemalda need",
+    "tooLong": "Liiga pikk, et mäng seda näitaks: {{bytes}}/{{max}} baiti (mõne keele tähed võtavad 2 või 3 baiti). Lühenda seda.",
+    "note": "Režiimi installimine kirjutab need selle mängusisesesse sõnastikku. „Ekspordi mis tahes serverile“ võtab selle kaasa.",
+    "done": "Valmis",
+    "exportSaveFirst": "Salvesta enne režiim.",
+    "exportButton": "Ekspordi…"
   }
 }

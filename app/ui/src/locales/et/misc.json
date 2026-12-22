@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Mida saad bottidele öelda",
-    "note": "Töötab iga sarnane sõnastus tiimichatis, kui „Botid vastavad sulle“ on sees. Ainult ühelt botilt küsimiseks alusta tema nimega. Iga bot otsustab oma iseloomu järgi: lurker võib calli eirata, rikas võib sulle selle AWP osta ja enamasti keegi vastab. Botid saavad aru nii eesti- kui ka ingliskeelsetest käskudest.",
+    "note": "Töötab iga sarnane sõnastus tiimichatis, kui „Botid vastavad sulle“ on sees. Ainult ühelt botilt küsimiseks alusta tema nimega. Kui inimesi on mitu, kuulab nimega bot seda, kes viimasena küsis, ja ülejäänud jagatakse ühtlaselt ära. Iga bot otsustab oma iseloomu järgi: lurker võib calli eirata, rikas võib sulle selle AWP osta ja enamasti keegi vastab. Botid saavad aru nii eesti- kui ka ingliskeelsetest käskudest.",
     "group": {
       "moving": "Liikumine",
+      "time": "Kui kauaks",
+      "teamwork": "Tiimitöö",
       "buying": "Ostmine",
       "grenades": "Granaadid",
       "callouts": "Callid",
       "bomb": "Pomm",
       "questions": "Küsimused",
+      "games": "Mängud",
       "fun": "Lihtsalt lõbuks"
     },
     "lines": {
-      "moving": "mine b, rushi a, splitime a, kõik midi, b aeglaselt, feigi b, tagane, vaata flanki, tule mulle järgi, trade mind, tule siia, oota siin, unusta",
-      "buying": "eco, forci, full buy, keegi osta mulle awp, dropi mulle ak, anna mulle pomm",
-      "grenades": "flashi mulle, flash longi, smoke midi, granaat neile",
+      "moving": "tule mulle järgi, mine b, rushi a, rotate, mine b aeglaselt, feigi b, tagane, vaata flanki, tule siia, oota siin, wait for my go, be quiet, spread out, you go first, get out of my way, unusta",
+      "time": "hoia b 2 minutiks, kuni plandini, ülejäänud raundiks, kuni ma ütlen stopp",
+      "teamwork": "trade mind, boosti mind, kata mind kui ma plandin, ära peeki oota mind, watch that door, ära tulista, ta on low, protect Nap, let me clutch",
+      "buying": "eko, forci, täisost, keegi osta mulle awp, dropi mulle ak, osta soomus, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flashi mulle, can you guys flash the bomb site, smoki midi, osta flashid, flash b when we get to the tunnel",
       "callouts": "kaks longil, awp midis, kõik on b-s, pomm b, üks shortis, vähe hp",
-      "bomb": "plandi b, pane siia, mine defuusi, kus pomm on?",
+      "bomb": "plandi b, don't plant yet, anna mulle pomm, guard the bomb, mine defuusima, kus pomm on",
       "questions": "raha?, mis relv?, hp?, mitu killi?, armor on?, mitu alles?, kus nad on?, kus sa oled?, kellel awp on?, kas neil eco?",
-      "fun": "hüppa, kükki spämm, spreii seinale"
+      "games": "strat roulette, red light green light, simon says jump, noaduell, võidujooks b-sse, mängime peitust, ainult püstolid järgmine raund",
+      "fun": "copy me, tee midagi hullu, konga, be my bodyguards, shoot at the sky, throw your gun, disco, tantsi, roast me, spreii seda seina"
     }
   },
   "docs": {
@@ -232,7 +238,7 @@
     "heard": "Mida see kuulis (selle logi)",
     "removeOnComputer": "Eemaldamiseks kasuta arvutit, kus Loner-Strike töötab.",
     "models": "Kõne- ja mõistmismudelid",
-    "limits": "Praegu ainult inglise keel. Bottideni jõuab ainult tiimikaaslaste hääl.",
+    "limits": "Bottideni jõuab ainult tiimikaaslaste hääl.",
     "installSize": "Installi ({{size}})",
     "installingPct": "Installimine… {{pct}}% / {{size}}",
     "installedShort": "Bottide häälkäsklused installitud.",
@@ -268,6 +274,7 @@
     "notWorking": "Ei tööta: {{reason}}",
     "silentMac": "Mikrofonist ei tule heli. Luba Loner-Strike: „System Settings > Privacy & Security > Microphone“, siis lülita see välja ja uuesti sisse.",
     "silentWindows": "Mikrofonist ei tule heli. Kontrolli, et see poleks vaigistatud ja et Windows lubab rakendustel seda kasutada („Sätted > Privaatsus > Mikrofon“).",
+    "noMic": "Selles arvutis ei leitud mikrofoni. Ühenda mikrofon (või peakomplekt), siis lülita see välja ja uuesti sisse. Seni kirjuta bottidele käsud chatti.",
     "unsupported": "Häälkäsklused mikrofonist töötavad Windowsi ja Maci rakendustes.",
     "noProgram": "Selles Loner-Strike'i koopias pole hääleprogrammi. Rakenduse uuesti installimine peaks selle parandama.",
     "key": "Vajuta-ja-räägi klahv",
@@ -289,7 +296,8 @@
     "askFirst": "Lülitada bottide häälkäsklused sisse? Kui hostid mängu lehelt „Mängi“, kuulab Loner-Strike sinu mikrofoni ja muudab öeldu selles arvutis tekstiks. Heli ei hoita ega saadeta kuhugi ja aru saadakse ainult sinu enda häälest.",
     "askFirstPtt": "„Vajuta ja räägi“ lisab sinu faili userconfig.cfg klahvisidumise.",
     "askInstall": "See vajab esmalt kõnemudeleid ({{size}}), mis installitakse sellesse arvutisse üks kord ja mida kasutab ka sinu serverite hääl.",
-    "turnOn": "Lülita sisse"
+    "turnOn": "Lülita sisse",
+    "languageAndModel": "Keel ja kõnemudel"
   },
   "voiceChoice": {
     "language": "Keel, mida räägid",
@@ -304,7 +312,9 @@
     "smallSlow": "Selles arvutis võib Smallil iga lause kuulmiseks kuluda mõni sekund. Base on kiirem.",
     "recommended": "Soovitatud sellele arvutile",
     "downloaded": "Alla laaditud",
-    "notDownloaded": "Laaditakse alla, kui valid"
+    "notDownloaded": "Laaditakse alla, kui valid",
+    "baseShort": "Kiire, sobib enamikule mängijatele",
+    "smallShort": "Täpsem, umbes kolm korda aeglasem"
   },
   "files": {
     "parts_one": "{{count}} osa",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Peata salvestamine",
     "record": "Salvesta demo",
     "more2": "Veel",
+    "controls": "Mängu juhtimine",
     "chooseMap": "Vali kaart",
     "changeMapBtn": "Vaheta kaart",
     "cancel": "Loobu",
@@ -429,6 +440,8 @@
       "8": "Videomängude muusika, eetris alates 2003",
       "9": "2000ndate hitid",
       "10": "Nu metal, Kornist Linkin Parkini",
+      "11": "2000ndate räpp ja R&B Pariisi hip-hop-jaamast Generations",
+      "12": "R&B nostalgia 90ndatest ja 2000ndatest",
       "13": "Ambient ja downtempo",
       "14": "Ambient-tekstuurid ilma biidita",
       "15": "Instrumentaalne hip-hop ja future soul",

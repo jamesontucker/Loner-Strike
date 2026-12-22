@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Decki juhtimine",
+    "summary": "Seadista tagumised nupud Loner-Strike'i menüüdele, häälele ja ostmisele.",
+    "where": "Ava režiimis „Game Mode“ oma kogus Counter-Strike, vali kontrolleri ikoon, siis „Edit Layout“. Kui sinu paigutuses pole veel klaviatuuriklahve, alusta Steami mallist „Keyboard (WASD) and Mouse“. Seejärel seadista need nupud ja jäta ülejäänud nii, nagu on:",
+    "button": "Nupp",
+    "key": "Klahv",
+    "does": "Mida teeb",
+    "rows": {
+      "l4": {
+        "button": "L4 (taga, üleval vasakul)",
+        "key": "F3",
+        "does": "Režiimimenüü: režiimid, kaardid, botid, matš"
+      },
+      "r4": {
+        "button": "R4 (taga, üleval paremal)",
+        "key": "F4",
+        "does": "Kiirmenüü"
+      },
+      "l5": {
+        "button": "L5 (taga, all vasakul)",
+        "key": "K",
+        "does": "Hoia all, et häälchatis rääkida"
+      },
+      "r5": {
+        "button": "R5 (taga, all paremal)",
+        "key": "B",
+        "does": "Ostumenüü"
+      },
+      "dpad": {
+        "button": "D-pad üles, paremale, alla, vasakule",
+        "key": "1 2 3 4",
+        "does": "Relvad ja menüü esimesed valikud"
+      },
+      "lpad": {
+        "button": "Vasak puuteplaat kui „Radial Menu“",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Ülejäänud menüüvalikud (8 tagasi, 9 veel, 0 sulge) ja chat"
+      },
+      "view": {
+        "button": "„View“ nupp (ekraanist vasakul)",
+        "key": "Tab",
+        "does": "Tulemustabel"
+      }
+    },
+    "chat": "Chat ja /käsud: vajuta chati jaoks Y, siis klaviatuuri jaoks Steam + X. Kirjuta ja vajuta klaviatuuril Enter.",
+    "rest": "Ostumenüü võtab vastu ka puuteplaadi klõpsu. Rohkem juhendis."
+  },
+  "keyboard": {
+    "title": "Ava tekstikasti puudutamisel Steami klaviatuur",
+    "note": "Puuteekraanil. Steam + X avab selle igal ajal.",
+    "noteGameMode": "Režiimis „Game Mode“ ka siis, kui klõpsad tekstikasti puuteplaadiga. Steam + X avab selle igal ajal."
+  }
+}

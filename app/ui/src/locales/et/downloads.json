@@ -1,0 +1,192 @@
+{
+  "title": "Allalaadimised",
+  "button": "Allalaadimised",
+  "buttonLabel_one": "Allalaadimised: {{count}} käib, {{pct}}%",
+  "buttonLabel_other": "Allalaadimised: {{count}} käib, {{pct}}%",
+  "buttonWaiting": "Allalaadimised: ootab uut katset",
+  "close": "Sulge",
+  "pause": "Peata",
+  "resume": "Jätka",
+  "pausing": "Peatamine…",
+  "resuming": "Jätkamine…",
+  "pauseAll": "Peata kõik",
+  "resumeAll": "Jätka kõiki",
+  "cancel": "Tühista allalaadimine",
+  "cancelling": "Tühistamine…",
+  "cancelAsk": "{{name}}: tühistada allalaadimine? Seni saadu ({{got}} / {{size}}) kustutatakse ja see lülitub välja. Lülita see uuesti sisse, et see algusest alla laadida.",
+  "pausedAt": "Peatatud: {{pct}}%",
+  "of": "{{pct}}% / {{size}}",
+  "starting": "Käivitamine…",
+  "paused": "Peatatud",
+  "retrying": "Ühendus katkes. Uus katse…",
+  "lowSpace": "Peatatud: ruumi on vähe. Selleks on vaja {{need}} vaba ruumi asukohas {{place}}, praegu on {{free}}. Vabasta ruumi ja see jätkab ise.",
+  "lowSpaceShort": "Peatatud: ruumi on vähe",
+  "waitingRetry": "Ootab uut katset: {{list}}",
+  "note": "Allalaadimised jätkuvad iseenesest, kuni Loner-Strike on avatud, ja jätkavad järgmisel avamisel sealt, kus pooleli jäid.",
+  "manage": "Allalaadimised ja funktsioonid",
+  "nothing": "Midagi ei laadita alla.",
+  "failed": "Allalaadimisi ei õnnestunud muuta.",
+  "what": {
+    "ai": "TI-vestlus",
+    "speech": "kõnemudel",
+    "orders": "käsumudel",
+    "live": "reaalajas lausete häälemudel"
+  },
+  "page": {
+    "title": "Allalaadimised ja funktsioonid",
+    "note": "Kõik, mida Loner-Strike selle arvuti jaoks alla laadib, ühes kohas. Sinu mäng ja siinsed serverid jagavad seda.",
+    "machine": "See arvuti: {{cores}} lõime · {{ram}} mälu",
+    "machineGpu": "See arvuti: {{cores}} lõime · {{ram}} mälu · {{gpu}}",
+    "noCard": "pole graafikakaarti, mida see kasutada saaks",
+    "loadFailed": "Allalaadimisi ei õnnestunud laadida. Proovi hetke pärast uuesti.",
+    "runFull": "Täielik seadistus",
+    "autoOn": "Lülita funktsioonid sisse, kui nende allalaadimine lõpeb",
+    "autoOnNote": "Kui see on väljas, laaditakse need alla ja oodatakse, kuni lülitad need sisse jaotises „Mängi › Botid › TI ja hääl“.",
+    "switchesIn": "Lülita need sisse või välja ja muuda nende seadeid jaotises <bots>„Mängi › Botid › TI ja hääl“</bots>.",
+    "downloaded": "Alla laaditud",
+    "notDownloaded": "Pole alla laaditud",
+    "downloading": "Allalaadimine… {{pct}}%",
+    "unpacking": "Lahtipakkimine…",
+    "download": "Laadi alla",
+    "downloadSize": "Laadi alla {{size}}",
+    "remove": "Eemalda",
+    "removing": "Eemaldamine…",
+    "starting": "Käivitamine…",
+    "switching": "Lülitamine…",
+    "saving": "Salvestamine…",
+    "ai": "TI-vestlus",
+    "aiNote": "Tehisaruga vestlus: botid vastavad nagu päris mängijad ja saavad aru, mida neilt küsid.",
+    "aiRemoveAsk": "Eemaldada {{name}} ({{size}}) sellest arvutist? TI-vestlus lülitub välja, kuni selle uuesti alla laadid.",
+    "speech": "Kõnemudel",
+    "speechNote": "Funktsioonile „Räägi bottidega“ ja häälkäsklustele siinsetes serverites.",
+    "speechRemoveAsk": "Eemaldada kõnemudel? Häälkäsklused lülituvad välja kõigis siinsetes serverites, samuti „Räägi bottidega“.",
+    "orders": "Käsumudel",
+    "ordersNote": "Tuleb koos TI-vestluse või kõnemudeliga: botid saavad käskudest aru, ükskõik kuidas need on sõnastatud.",
+    "ordersRemoveAsk": "Eemaldada käsumudel ({{size}})? Botid täidavad ikka käske, mida nad tunnevad.",
+    "pack": "Bottide häälepakk",
+    "packNote": "Bottide hääled. See tuleb ka iseenesest, kui esimest korda mängu hostid.",
+    "packNotYet": "Veel pole saadaval",
+    "live": "Reaalajas lausete häälemudel",
+    "liveNote": "Teeb laused, mida häälepakis pole, boti enda häälega. Töötab ainult siis, kui siin hostitakse mängu.",
+    "liveRemoveAsk": "Eemaldada häälemudel ({{size}})? Reaalajas laused lülituvad välja. Häälepakk jääb alles.",
+    "kept": "Uuesti installimiseks hoitud modid ja kaardid",
+    "keptNote": "Et uuesti installimine neid uuesti alla ei laadiks.",
+    "light": "Kerge",
+    "full": "Täielik",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Soovitatud sellele arvutile",
+    "ok": "Töötab selles arvutis",
+    "slow": "Selles arvutis aeglane"
+  },
+  "fitWhy": {
+    "card": "Parim graafikakaardiga",
+    "apple": "Töötab kiibi graafikal",
+    "measured": "Selles arvutis mõõdetud",
+    "memory": "Macis on vaja 16 GB mälu",
+    "small-card": "Graafikakaart on selle jaoks liiga väike",
+    "no-card": "Vajab graafikakaarti, mida see kasutada saaks"
+  },
+  "linkGetMore": "TI-funktsioonid ja muud allalaadimised: „Allalaadimised ja funktsioonid“",
+  "linkBots": "Allalaadimised, suurused ja eemaldamine: „Seaded › Allalaadimised ja funktsioonid“",
+  "specs": {
+    "needs": "Mida see vajab:",
+    "here": {
+      "rec": "Töötab selles arvutis hästi:",
+      "ok": "Töötab selles arvutis:",
+      "slow": "Selles arvutis aeglane:",
+      "no": "Selles arvutis ei tööta:"
+    },
+    "why": {
+      "measured": "käsk võttis siin {{ms}} ms.",
+      "card": "see töötab graafikakaardil ({{gpu}}).",
+      "cpu": "see töötab protsessoril ({{cores}} lõime).",
+      "few-threads": "{{cores}} lõime, seega veidi aeglasem.",
+      "apple": "16 GB-ga Apple'i kiip käitab seda kiiresti.",
+      "not-measured": "see valitakse, kui väike mudel on siin töötanud ja näidanud, et on piisavalt kiire.",
+      "fits": "{{cores}} lõime ja {{ram}} mälu.",
+      "full-fits": "siin töötab ka „Täielik“, mis vestleb paremini.",
+      "below-min": "{{cores}} lõime ja {{ram}} mälu jääb alla selle, mida see vajab.",
+      "near-min": "{{cores}} lõime ja {{ram}}: piisab, veidi alla soovitatu.",
+      "any": "midagi ei käitata, laused on ette tehtud.",
+      "no-avx2": "protsessoril pole AVX2-te (Intel enne 2013, AMD enne 2015).",
+      "live": {
+        "measured": "siin tehtud lause jõudis õigel ajal.",
+        "apple": "16 GB-ga Apple'i kiip teeb lause umbes poole sekundiga.",
+        "memory": "Mac vajab selle jaoks 16 GB mälu.",
+        "card": "{{gpu}} mahutab selle.",
+        "small-card": "{{gpu}} omal mälul pole selle jaoks piisavalt ruumi; protsessoril võtab lause umbes 5 s.",
+        "no-card": "pole graafikakaarti, mida see kasutada saaks; protsessoril võtab lause umbes 5 s.",
+        "measuredSlow": "siin tehtud lause võttis üle 3 s, seega ütlevad botid paki laused ja kirjutavad ülejäänu."
+      }
+    },
+    "more": "Miinimum, soovitatud ja aeglasemad arvutid",
+    "min": "Miinimum:",
+    "rec": "Soovitatud:",
+    "weaker": "Aeglasemas arvutis:",
+    "measured": "Mõõdetud:",
+    "estimated": "(hinnatud mõõtmiste põhjal)",
+    "feature": {
+      "orders_small": {
+        "name": "Käskude mõistmine (Small)",
+        "short": "Töötab enamikus arvutites. Graafikakaart teeb selle kiiremaks, aga pole vajalik.",
+        "min": "AVX2-ga protsessor (Intel alates 2013, AMD alates 2015), 2 vaba lõime ja 4 GB mälu; 0,4 GB kettaruumi. Graafikakaarti pole vaja.",
+        "rec": "4 lõime ja 8 GB või mis tahes graafikakaart, millel on 1 GB vaba: käskudest saadakse aru tublisti alla poole sekundi.",
+        "weaker": "Käsk, millest 1,5 s jooksul aru ei saada, läheb mängu enda fraasituvastajale, seega töötavad lihtsad käsud nagu „hold B“ või „rush A“ ikka. Ilma AVX2-ta loeb fraasituvastaja kõiki käske."
+      },
+      "orders_big": {
+        "name": "Käskude mõistmine (Big)",
+        "short": "Saab rohkemast aru. Parim graafikakaardiga, millel on 2 GB vaba, või 16 GB-ga Apple'i kiibiga.",
+        "minDisk": "AVX2-ga protsessor, 4 lõime ja 8 GB mälu; {{disk}} kettaruumi.",
+        "rec": "Graafikakaart, millel on 2 GB vaba (umbes 40 ms käsu kohta), või 16 GB-ga Apple'i kiip. Ainult protsessoril võtab see 0,6 kuni 1,3 s.",
+        "weaker": "Seda valitakse ainult seal, kus see vastab umbes sekundiga; mujal kasutatakse väikest ja käsk, millest 1,5 s jooksul aru ei saada, läheb fraasituvastajale."
+      },
+      "ai_light": {
+        "name": "TI-vestlus (Kerge)",
+        "short": "Töötab enamikus viimase kümne aasta arvutites: 4 lõime ja 8 GB mälu.",
+        "min": "4 protsessori lõime ja 8 GB mälu (töötades kasutab umbes 1,2 kuni 1,6 GB); 0,55 GB kettaruumi. Graafikakaarti pole vaja: töötab igal 64-bitisel protsessoril ja valib selle jaoks kiireima versiooni.",
+        "rec": "8 lõime: vastus umbes 1 kuni 2,5 s jooksul. Graafikakaardil, kus selle jaoks ruumi on (Vulkan: NVIDIA, AMD või Intel; umbes 1 GB reaalajas häälelausete ja käsumudeli kõrval), umbes 0,2 s. Apple'i kiip vastab umbes kümnendiku sekundiga.",
+        "weaker": "Vastus, mis pole õigeks ajaks valmis, muutub kirjutatud lauseks, seega vastavad botid alati; aeglasemas arvutis on neist rohkem kirjutatud laused."
+      },
+      "ai_full": {
+        "name": "TI-vestlus (Täielik)",
+        "short": "Vajab võimsat protsessorit (12 lõime ja 16 GB mälu, soovitatav 16 lõime) või graafikakaarti, millel on umbes 2 GB üle.",
+        "min": "6 tuuma / 12 lõime ja 16 GB mälu (töötades kasutab umbes 2,7 GB); 1,3 GB kettaruumi. Graafikakaarti pole vaja.",
+        "rec": "Graafikakaart, millel on reaalajas häälelausete ja käsumudeli kõrval umbes 2 GB üle: vastus umbes 0,25 s jooksul. Protsessoril 8 tuuma / 16 lõime ja vähemalt 16 GB: umbes 1,5 kuni 3 s. Apple'i kiip vastab umbes 0,2 s jooksul.",
+        "weaker": "Alla 12 lõime või 16 GB töötab see ikka, aga vastused tulevad aeglasemalt ja rohkem neist muutub kirjutatud lauseteks: seal on „Kerge“ parem valik."
+      },
+      "voices_pack": {
+        "name": "Bottide hääled (häälepakk)",
+        "short": "Töötab igas arvutis: laused on ette tehtud.",
+        "minDisk": "Iga arvuti; {{disk}} kettaruumi.",
+        "rec": "Iga arvuti.",
+        "weaker": "Midagi pole vaja käitada: laused esitatakse nii, nagu need on."
+      },
+      "voices_live": {
+        "name": "Reaalajas häälelaused",
+        "short": "Vajab 4 GB graafikakaarti (soovitatav 6 GB) või 16 GB-ga Apple'i kiipi.",
+        "min": "Graafikakaart, millel on 4 GB oma mälu (NVIDIA, AMD või Intel, Vulkani kaudu), või 16 GB-ga Apple M kiip; 2,3 GB kettaruumi.",
+        "rec": "Graafikakaart, millel on vähemalt 6 GB: lause umbes poole sekundiga (matšis 0,7 s RTX 2080 Ti peal). Apple M kiip vähemalt 16 GB-ga: umbes 0,5 s.",
+        "weaker": "Protsessoril võtab lause umbes 5 s, mis on reaalajas ütlemiseks liiga aeglane: botid ütlevad, mis häälepakis on, ja kirjutavad ülejäänu. Kui lause võtab siin üle 3 s, lülituvad reaalajas laused ise uuesti välja."
+      },
+      "speech_base": {
+        "name": "Räägi bottidega (Base)",
+        "short": "Töötab enamikus arvutites: protsessor alates 2015 (AVX2-ga).",
+        "min": "AVX2-ga protsessor (Intel alates 2013, AMD alates 2015) ja 4 lõime; 0,15 GB kettaruumi. Graafikakaarti pole vaja.",
+        "rec": "Vähemalt 8 lõime: lühike lause kuuldakse ära umbes 0,25 kuni 0,4 s jooksul. Graafikakaardiga (Vulkan: NVIDIA, AMD või Intel) umbes kümnendiku sekundiga.",
+        "weaker": "Vähemate lõimedega võtab öeldu ilmumine kauem (2 lõimega umbes 0,7 s). Ilma AVX2-ta see ei tööta: kirjuta käsud hoopis chatti."
+      },
+      "speech_small": {
+        "name": "Räägi bottidega (Small)",
+        "short": "Kuuleb rohkem sõnu õigesti. Vajab 16 lõime (soovitatav 24) või graafikakaarti.",
+        "min": "16 protsessori lõime AVX2-ga; 0,2 GB kettaruumi.",
+        "rec": "Graafikakaart (Vulkan: NVIDIA, AMD või Intel): lühike lause umbes 0,1 s jooksul (matšis 0,3 s, lause lõpp kaasa arvatud). Protsessoril vähemalt 24 lõime: umbes 0,7 s.",
+        "weaker": "Alla 16 lõime kuuldakse lause ära umbes 2 s jooksul: seal on „Base“ parem valik."
+      }
+    }
+  }
+}

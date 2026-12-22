@@ -11,7 +11,7 @@
     "ban": "Bänni",
     "isBanned": "{{player}} on bännitud",
     "banning": "Bännimine: {{player}}…",
-    "aTimedBanAlsoEnds": "Ajutine bänn lõpeb ka siis, kui server taaskäivitub.",
+    "timedBanKept": "See kehtib ka pärast taaskäivitusi ja uuendusi: Loner-Strike paneb selle tagasi, kui rakendus on avatud.",
     "banWeek": "Bännida mängija {{player}} nädalaks? Kui ta mängib, kickitakse ta. {{note}}",
     "banGood": "Bännida mängija {{player}} igaveseks? Kui ta mängib, kickitakse ta. {{note}}"
   },

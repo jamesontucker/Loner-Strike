@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Anna relv",
-      "help": "Annab elusale mängijale relva ja varupadrunid. Ei tee midagi surnud mängijale ega sellele, kellel see relv juba on (silur märgib selle ära). Relva nime saab juhtmega sisse anda (näiteks andmetabelist): ak47, deagle, knife...",
-      "more": "Annab relva koos varumoonaga. Mängija, kellel selles pesas juba relv on, saab ka selle; puhta varustuse jaoks võta relvad enne ära.",
+      "help": "Annab elusale mängijale relva ja varupadrunid: algse relva või Relvastuudio omatehtud relva (lsw:nimi). Surnud mängijale ei anna midagi, samuti mängijale, kellel see algne relv juba on (silur märgib mõlemad ära). Relva nime saab juhtmega sisse anda (näiteks andmetabelist): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Algne relv tuleb koos varupadrunitega (viik „Varupadrunid“). Relva, mis mängijal juba on, uuesti ei anta: mäng lisab tema varupadrunitele ainult ühe salve, kui ruumi on, nagu koopia ülesvõtmisel. Sama pesa teine relv antakse samuti, nii et tal on mõlemad kaasas: puhta varustuse jaoks kasuta enne sõlme „Võta relvad ära“. Botile ei anta relva, mida tema bottide seaded ei luba. Omatehtud relv (lsw:nimi, vajab serveris Relvastuudio pluginat) võtab oma pesa: seal olnud relv visatakse maha ja omatehtud relv tuleb oma salve ja varupadrunitega Relvastuudiost (viiku „Varupadrunid“ ei kasutata); kui see relv on mängijal juba olemas, vahetatakse see uue vastu.",
       "example": "Kui mängija spawnib, käivitub „Anna relv“.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botid: eesmärk",
-      "help": "Annab bottidele olemi juures midagi teha: kaitsta või vallutada, kasutada (hoida USE-klahvi), rüüstata või minna ja seal positsiooni hoida, prioriteediga (0–100), mõne sekundi jooksul, raadiuse piires. „Isiksuse mõju“: 0 – kuuletuvad täpselt; 50 – nagu tavaliselt; 100 – otsustavad iga boti isiksus ja oskus (ettevaatlik bot võib riskantsest ülesandest keelduda, aeglane alustab hiljem).",
+      "help": "Annab bottidele olemi juures midagi teha: kaitsta või vallutada, kasutada (hoida USE-klahvi), rüüstata või minna ja seal positsiooni hoida, prioriteediga (0–100), mõne sekundi jooksul, raadiuse piires. Või jahtida mängijat: ühenda mängija viiku „Kus“ ja botid lähevad talle järele, kuhu iganes ta läheb (kui jahitav on bot, ei jahi ta iseennast). „Isiksuse mõju“: 0 – kuuletuvad täpselt; 50 – nagu tavaliselt; 100 – otsustavad iga boti isiksus ja oskus (ettevaatlik bot võib riskantsest ülesandest keelduda, aeglane alustab hiljem).",
       "example": "Raundi alguses käivitub „Botid: eesmärk“.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Eesmärk",
-          "help": "Vali üks: Kaitse seda, Valluta see, Kasuta seda, Rüüsta seda, Mine ja hoia seal, Jahi seda (mängija või olend, kuhu iganes see läheb).",
+          "help": "Vali üks: Kaitse seda, Valluta see, Kasuta seda, Rüüsta seda, Mine ja hoia seal, Jahi teda (mängija, kuhu iganes ta läheb).",
           "choices": {
             "defend": "Kaitse seda",
             "capture": "Valluta see",
             "use": "Kasuta seda",
             "loot": "Rüüsta seda",
             "go_hold": "Mine ja hoia seal",
-            "hunt": "Jahi seda (mängija või olend, kuhu iganes see läheb)"
+            "hunt": "Jahi teda (mängija, kuhu iganes ta läheb)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Eesmärgid",
-          "help": "Vali üks: Kõik, Kaitse, Vallutamine, Kasutamine, Rüüstamine, Mine ja hoia.",
+          "help": "Vali üks: Kõik, Kaitse, Vallutamine, Kasutamine, Rüüstamine, Mine ja hoia, Jahtimine.",
           "choices": {
             "0": "Kõik",
             "defend": "Kaitse",
             "capture": "Vallutamine",
             "use": "Kasutamine",
             "loot": "Rüüstamine",
-            "go_hold": "Mine ja hoia"
+            "go_hold": "Mine ja hoia",
+            "hunt": "Jahtimine"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Botid: pakkumine",
-      "help": "Ütleb bottidele, et siin saab midagi hinna eest osta või kasutada (perk, täienduspink, müsteeriumikast, lõks, kahurtorni koht); nad võtavad selle nagu inimene, kui neil on raha ja on rahulik. „Isiksuse mõju“: 0 – kuuletuvad täpselt; 50 – nagu tavaliselt; 100 – otsustavad iga boti isiksus ja oskus (ettevaatlik bot võib riskantsest ülesandest keelduda, aeglane alustab hiljem).",
+      "help": "Ütleb bottidele, et siin saab midagi hinna eest osta või kasutada (perk, täienduspink, müsteeriumikast, lõks, kahurtorni koht); nad võtavad selle nagu inimene, kui neil on raha ja on rahulik. Või midagi, millel E-d vajutada, või korjatav, millest nad üle kõnnivad (ilma hinnata: elud, kui nad on haavatud, relv, kui neil pole põhirelva, kõik muu kaalu järgi). „Isiksuse mõju“: 0 – kuuletuvad täpselt; 50 – nagu tavaliselt; 100 – otsustavad iga boti isiksus ja oskus (ettevaatlik bot võib riskantsest ülesandest keelduda, aeglane alustab hiljem).",
       "example": "Raundi alguses käivitub „Botid: pakkumine“.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Ahne",
             "skilled": "Osav",
             "novice": "Algaja"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: ütle",
+      "help": "Paneb boti chatis lause ütlema, kõigile või ainult oma tiimile. Lause kokkupanekuks ühenda „Tekst“ sõlmest „Vorminda tekst“ või muutujast; juhtmega antud „Väärtus“ läheb teksti järele. Inimmängijale ei tee midagi. „Öeldud“ on ei, kui lauset ei öeldud (bottide chat väljas või liiga palju lauseid korraga).",
+      "more": "Lause läheb välja koos boti muu chatiga, nii et see öeldakse hetk hiljem, ja surnud bot räägib nagu surnud. Kuni 120 tähemärki; chatikäsud ja värvikoodid ei lähe kunagi läbi. Hosti bottide chati seade kehtib: kui see on väljas, ei ütle botid midagi.",
+      "cost": "Bot ütleb lause kõige rohkem iga 1,5 sekundi järel ja kõik botid kokku 5 korraga ning seejärel ühe sekundis. Sellest rohkem jääb ütlemata. Pärast sõlme „Mängija kirjutas“ kontrolli, et mängija pole bot, muidu vastavad botid üksteisele.",
+      "example": "Kui mängija spawnib, käivitub „Bot: ütle“ ja selle tulemus prinditakse.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: mängija. Vajab juhet."
+        },
+        "text": {
+          "label": "Tekst",
+          "help": "Lause, mida öelda. Jäta tühjaks, et kasutada seadet."
+        },
+        "value": {
+          "label": "Väärtus",
+          "help": "Väärtus. Valikuline."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "said": {
+          "label": "Öeldud",
+          "help": "Jah, kui lause on teel."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Vali üks: Kõik, Oma tiim.",
+          "choices": {
+            "all": "Kõik",
+            "team": "Oma tiim"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Algusindeks",
-          "help": "Arv vahemikus 0 kuni 7."
+          "help": "Arv vahemikus 0 kuni 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Purunenud klaas",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Relva lask",
+      "help": "Käivitub, kui omatehtud relv (Relvastuudio) laseb: laskja, relva nimi ning kust lask väljub ja kuhu läheb. Jäta relva nimi tühjaks, et see kehtiks iga relva kohta.",
+      "example": "„Relva lask“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Laskja",
+          "help": "Laskja: mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        },
+        "pos": {
+          "label": "Relvasuu",
+          "help": "Relvasuu: asukoht või suund (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Sihtimissuund",
+          "help": "Sihtimissuund: asukoht või suund (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Relva alt-lask",
+      "help": "Käivitub, kui kasutatakse omatehtud relva alt-lasku (parem nupp): kuhu relva hoidja sihib ja kes seal on.",
+      "example": "„Relva alt-lask“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        },
+        "pos": {
+          "label": "Sihtimiskoht",
+          "help": "Sihtimiskoht: asukoht või suund (X, Y, Z)."
+        },
+        "target": {
+          "label": "Sihitud",
+          "help": "Sihitud: olem (asi kaardil)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Relva tabamus",
+      "help": "Käivitub, kui omatehtud relva kuul, mürsk või kett tabab mängijat või midagi, mis kahju saab.",
+      "example": "„Relva tabamus“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Laskja",
+          "help": "Laskja: mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        },
+        "victim": {
+          "label": "Tabatud",
+          "help": "Tabatud: olem (asi kaardil)."
+        },
+        "pos": {
+          "label": "Tabamuskoht",
+          "help": "Tabamuskoht: asukoht või suund (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Kahju",
+          "help": "Kahju: arv."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Mürsk maandus",
+      "help": "Käivitub, kui omatehtud relva mürsk lõhkeb (kokkupõrkel, süütenööriga, kaugjuhtimisega): kus, pinna normaal ja mida see tabas.",
+      "example": "„Mürsk maandus“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Omanik",
+          "help": "Omanik: mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        },
+        "proj": {
+          "label": "Mürsk",
+          "help": "Mürsk: olem (asi kaardil)."
+        },
+        "pos": {
+          "label": "Asukoht",
+          "help": "Asukoht."
+        },
+        "normal": {
+          "label": "Normaal",
+          "help": "Normaal: asukoht või suund (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Tabatud",
+          "help": "Tabatud: olem (asi kaardil)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Mürsk puudutas",
+      "help": "Käivitub, kui omatehtud relva mürsk puudutab mängijat (enne kui see lõhkeb, kinni jääb või läbi läheb).",
+      "example": "„Mürsk puudutas“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Omanik",
+          "help": "Omanik: mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        },
+        "proj": {
+          "label": "Mürsk",
+          "help": "Mürsk: olem (asi kaardil)."
+        },
+        "victim": {
+          "label": "Puudutatud",
+          "help": "Puudutatud: olem (asi kaardil)."
+        },
+        "pos": {
+          "label": "Asukoht",
+          "help": "Asukoht."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Mürsk põrkas",
+      "help": "Käivitub iga kord, kui omatehtud relva mürsk põrkab (või kuul rikošetib).",
+      "example": "„Mürsk põrkas“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Omanik",
+          "help": "Omanik: mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        },
+        "proj": {
+          "label": "Mürsk",
+          "help": "Mürsk: olem (asi kaardil)."
+        },
+        "pos": {
+          "label": "Asukoht",
+          "help": "Asukoht."
+        },
+        "normal": {
+          "label": "Normaal",
+          "help": "Normaal: asukoht või suund (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Omatehtud relva laadimine",
+      "help": "Käivitub, kui omatehtud relv hakkab laadima või vajutatakse selle laadimisklahvi (laadimisjõududega).",
+      "example": "„Omatehtud relva laadimine“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Relva kättevõtmine",
+      "help": "Käivitub, kui mängija võtab omatehtud relva kätte.",
+      "example": "„Relva kättevõtmine“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Relva tapp",
+      "help": "Käivitub, kui omatehtud relv tapab: tapja, ohver ja koht, kus ohver kukkus.",
+      "example": "„Relva tapp“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Tapja",
+          "help": "Tapja: mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst."
+        },
+        "victim": {
+          "label": "Ohver",
+          "help": "Ohver: mängija."
+        },
+        "pos": {
+          "label": "Asukoht",
+          "help": "Asukoht."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Ese kasutatud",
+      "help": "Käivitub, kui Relvastuudio ese võetakse üles (puutega esemed) või kasutatakse taskust (kaasaskantavad esemed).",
+      "example": "„Ese kasutatud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "weapon": {
+          "label": "Ese",
+          "help": "Ese: tekst."
+        },
+        "used": {
+          "label": "Kasutatud taskust",
+          "help": "Kasutatud taskust: jah või ei."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Omatehtud relv ostetud",
+      "help": "Käivitub, kui mängija või bot ostab omatehtud relva või eseme (Relvastuudio): omatehtud relvade menüüst, konsoolist või boti enda ostuna. Mitte selle moona ega relva, mis antakse või leitakse. Jäta relva nimi tühjaks, et see kehtiks iga relva kohta.",
+      "example": "„Omatehtud relv ostetud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Selle nimi Relvastuudios, näiteks plasma_rifle."
+        },
+        "price": {
+          "label": "Hind",
+          "help": "Kui palju maksti (0 režiimis, kus relvad on tasuta)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Relva nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Käes olev omatehtud relv",
+      "help": "Omatehtud relv (Relvastuudio) mängija käes: selle nimi, näiteks plasma_rifle. Tühi tekst mängu enda relva või surnud mängija puhul.",
+      "example": "Kui mängija spawnib, loetakse „Käes olev omatehtud relv“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Relv",
+          "help": "Selle nimi Relvastuudios; tühi, kui relva pole."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Kas käes on omatehtud relv",
+      "help": "Kas see omatehtud relv (Relvastuudio) on mängija käes? Jäta relv tühjaks, et see kehtiks iga omatehtud relva kohta.",
+      "example": "Kui mängija spawnib, loetakse „Kas käes on omatehtud relv“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Käes",
+          "help": "Käes: jah või ei."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Relv",
+          "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Kas on omatehtud relv",
+      "help": "Kas mängijal on see omatehtud relv kaasas (käes või mitte) või see ese taskus? Surnud mängija puhul ei.",
+      "example": "Kui mängija spawnib, loetakse „Kas on omatehtud relv“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "On olemas",
+          "help": "On olemas: jah või ei."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Relv",
+          "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Võta omatehtud relv ära",
+      "help": "Võtab mängijalt omatehtud relva ära (või eseme kõik eksemplarid); tema teised relvad jäävad alles. „Ära võetud“ on ei, kui seda tal polnud, ta on surnud või omatehtud relvad ei tööta.",
+      "more": "Ühenda „Käes olev omatehtud relv“ viiku „Relv“, et võtta ära see, mis tal parasjagu käes on. Relva andmiseks kasuta sõlme „Anna relv“.",
+      "example": "Kui mängija spawnib, käivitub „Võta omatehtud relv ära“ ja selle tulemus prinditakse.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        },
+        "weapon": {
+          "label": "Relv",
+          "help": "Relv: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "done": {
+          "label": "Ära võetud",
+          "help": "Jah, kui see tal oli ja nüüd on läinud."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Relv",
+          "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Ava omatehtud relvade menüü",
+      "help": "Avab mängijale omatehtud relvade menüü, nagu käsk /weapons: relvad, mida see režiim tema tiimile pakub. Ostmine järgib ikka režiimi reegleid (ostutsoon, ostuaeg, raha). „Avatud“ on ei bottide puhul või kui režiim ühtegi ei paku.",
+      "more": "Millised relvad seal on, määrab režiimi loend „Omatehtud relvad“ (režiimi paneel või Relvastuudio vahekaart „Režiimid“).",
+      "example": "Käsk /guns või !guns avab omatehtud relvade menüü: sinu režiimi enda sõna selleks, sõlme „Chatikäsk“ seades.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "opened": {
+          "label": "Avatud",
+          "help": "Jah, kui menüü avanes."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Klass valitud",
+      "help": "Käivitub, kui mängija klass (Klassistuudio) rakendub: igal spawnil, kui klass on olemas (valitud menüüst või režiimi poolt antud), kohe kehtiva valiku või klassivahetaja korral ning sõlmega „Määra klass“ (elusale mängijale kohe, surnule järgmisel spawnil). „Määra klass“ selles voos käivitab selle uuesti. Jäta klassi nimi tühjaks, et see kehtiks iga klassi kohta.",
+      "example": "„Klass valitud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klassi nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Võime kasutatud",
+      "help": "Käivitub pärast seda, kui mängija kasutab üht oma klassi võimet (pesa 1 kuni 16) selle klahviga, botina või sõlmega „Kasuta võimet“. Jäta klassi nimi tühjaks, et see kehtiks iga klassi kohta.",
+      "example": "„Võime kasutatud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: tekst."
+        },
+        "slot": {
+          "label": "Pesa",
+          "help": "Pesa: arv."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klassi nimi",
+          "help": "Nimi, nagu kaart või mäng seda tunneb (tähed, numbrid, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Määra klass",
+      "help": "Teeb mängijast kohe selle klassi (Klassistuudio nimi, näiteks medic): selle elud, kiiruse, mudeli, relvad ja võimed. Tühi klass võtab tema klassi ära. „Valmis“ on ei, kui gm_classes ei tööta või sellist klassi pole.",
+      "example": "Kui mängija spawnib, käivitub „Määra klass“ ja selle tulemus prinditakse.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "done": {
+          "label": "Valmis",
+          "help": "Valmis: jah või ei."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klass",
+          "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Loe klass",
+      "help": "Mängija praegune klass (selle nimi, näiteks medic) või tühi tekst, kui klassi pole.",
+      "example": "Kui mängija spawnib, loetakse „Loe klass“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klass",
+          "help": "Klass: tekst."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Kas klass",
+      "help": "Kas mängija klass on see? Mitu nime tühikutega eraldatult: ükskõik milline neist.",
+      "example": "Kui mängija spawnib, loetakse „Kas klass“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: tekst. Jäta tühjaks, et kasutada seadet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "On see",
+          "help": "On see: jah või ei."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klass",
+          "help": "Tekst: tähed, numbrid, tühikud ja tavalised kirjavahemärgid. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Kasuta võimet",
+      "help": "Kasutab üht mängija klassi võimet, nagu oleks ta selle klahvi vajutanud (ooteaeg ja kasutuskorrad lähevad arvesse). „Käivitus“ on ei, kui võime on ooteajal, kasutused on otsas või tal sellist võimet pole.",
+      "example": "Kui mängija spawnib, käivitub „Kasuta võimet“ ja selle tulemus prinditakse.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "ran": {
+          "label": "Käivitus",
+          "help": "Käivitus: jah või ei."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Võime",
+          "help": "Vali üks: Võime 1, Võime 2, Võime 3, Võime 4, Võime 5, Võime 6, Võime 7, Võime 8, Võime 9, Võime 10, Võime 11, Võime 12 ja veel 4.",
+          "choices": {
+            "1": "Võime 1",
+            "2": "Võime 2",
+            "3": "Võime 3",
+            "4": "Võime 4",
+            "5": "Võime 5",
+            "6": "Võime 6",
+            "7": "Võime 7",
+            "8": "Võime 8",
+            "9": "Võime 9",
+            "10": "Võime 10",
+            "11": "Võime 11",
+            "12": "Võime 12",
+            "13": "Võime 13",
+            "14": "Võime 14",
+            "15": "Võime 15",
+            "16": "Võime 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Lähtesta võime ooteaeg",
+      "help": "Lõpetab mängija klassivõime (või kõigi võimete) ooteaja kohe: võime on jälle valmis.",
+      "example": "Kui mängija spawnib, käivitub „Lähtesta võime ooteaeg“.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Võime",
+          "help": "Vali üks: Kõik, Võime 1, Võime 2, Võime 3, Võime 4, Võime 5, Võime 6, Võime 7, Võime 8, Võime 9, Võime 10, Võime 11 ja veel 5.",
+          "choices": {
+            "0": "Kõik",
+            "1": "Võime 1",
+            "2": "Võime 2",
+            "3": "Võime 3",
+            "4": "Võime 4",
+            "5": "Võime 5",
+            "6": "Võime 6",
+            "7": "Võime 7",
+            "8": "Võime 8",
+            "9": "Võime 9",
+            "10": "Võime 10",
+            "11": "Võime 11",
+            "12": "Võime 12",
+            "13": "Võime 13",
+            "14": "Võime 14",
+            "15": "Võime 15",
+            "16": "Võime 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Ava klassimenüü",
+      "help": "Avab mängijale klassimenüü, nagu käsk /class: režiimi klassid, valitud režiimi reeglite järgi. „Avatud“ on ei bottide puhul või kui mängijad ei vali (klasse pole või režiim jagab need ise).",
+      "more": "Millised klassid seal on ja kas valik kehtib kohe või järgmisel spawnil, määrab režiimi loend „Klassid“. Selle seade „Kuidas mängijad klassi saavad“ peab olema „Menüüst valides“.",
+      "example": "Käsk /hero või !hero avab klassimenüü: sinu režiimi enda sõna selleks, sõlme „Chatikäsk“ seades.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "opened": {
+          "label": "Avatud",
+          "help": "Jah, kui menüü avanes."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Rakenda jõud",
+      "help": "Paneb elusale mängijale mõneks sekundiks ühe Klassistuudio jõududest: aeglustus, külmutus, põletus, kilp, kiirus, nähtamatus ja muud. „Tugevus“ 0 on tavaline. „Kes“ saab põletuse ja mürgi puhul tapu ning „Tõuge“ lükkab mängija temast eemale. Jõud lõpeb surmaga ja järgmisel spawnil.",
+      "more": "Mida „Tugevus“ tähendab: Aeglustus, Kiirus ja Gravitatsioon on kordaja tavalisest (0,5 on pool); Põletus, Mürk ja Ravi on elud sekundis; Kilp on osa eest tulevast tabamusest, mille see peatab (0 kuni 1); Kahju power-up on kahju kordaja; Nähtamatus on 1 (nähtamatu) kuni 255 (nähtav); Topelthüpe on lisahüpete arv; Tõuge, Seinal ronimine ja Jetpack näitavad, kui tugevalt. Tõuge toimub kohe, ükskõik mida „Sekundid“ ütleb. Klassidega režiimis saab mängija oma klassi 0,2 sekundit pärast spawni ja see tühjendab jõud: alusta seal sõlmest „Klass valitud“, mitte „Mängija spawnis“.",
+      "example": "Kui mängija spawnib, käivitub „Rakenda jõud“ ja selle tulemus prinditakse.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        },
+        "secs": {
+          "label": "Sekundid",
+          "help": "Sekundid: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "strength": {
+          "label": "Tugevus",
+          "help": "Tugevus: arv. Jäta tühjaks, et kasutada seadet."
+        },
+        "by": {
+          "label": "Kes",
+          "help": "Kes: mängija. Valikuline."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "done": {
+          "label": "Rakendatud",
+          "help": "Rakendatud: jah või ei."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Jõud",
+          "help": "Vali üks: Aeglustus, Külmutus, Põletus, Mürk, Märgistus (punane kuma), Tõuge, Ravi, Kiirus, Kilp, Kahju power-up, Nähtamatus, Gravitatsioon ja veel 3.",
+          "choices": {
+            "slow": "Aeglustus",
+            "freeze": "Külmutus",
+            "burn": "Põletus",
+            "poison": "Mürk",
+            "mark": "Märgistus (punane kuma)",
+            "knockback": "Tõuge",
+            "heal": "Ravi",
+            "speed": "Kiirus",
+            "shield": "Kilp",
+            "power": "Kahju power-up",
+            "invisible": "Nähtamatus",
+            "gravity": "Gravitatsioon",
+            "double_jump": "Topelthüpe",
+            "wall_climb": "Seinal ronimine",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Sekundid",
+          "help": "Arv vahemikus 0,1 kuni 600. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        },
+        "strength": {
+          "label": "Tugevus",
+          "help": "Arv vahemikus 0 kuni 3000. Kui samanimelisse viiku tuleb juhe, kasutatakse seda."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Eemalda jõud",
+      "help": "Lõpetab mängijal ühe jõu või kõik: sõlmest „Rakenda jõud“, klassi võimest või omatehtud relvast. Klassi jõud, mis kestab surmani, jääb alles.",
+      "example": "Kui mängija spawnib, käivitub „Eemalda jõud“.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Jõud",
+          "help": "Vali üks: Kõik, Aeglustus, Külmutus, Põletus, Mürk, Märgistus (punane kuma), Ravi, Kiirus, Kilp, Kahju power-up, Nähtamatus, Gravitatsioon ja veel 3.",
+          "choices": {
+            "all": "Kõik",
+            "slow": "Aeglustus",
+            "freeze": "Külmutus",
+            "burn": "Põletus",
+            "poison": "Mürk",
+            "mark": "Märgistus (punane kuma)",
+            "heal": "Ravi",
+            "speed": "Kiirus",
+            "shield": "Kilp",
+            "power": "Kahju power-up",
+            "invisible": "Nähtamatus",
+            "gravity": "Gravitatsioon",
+            "double_jump": "Topelthüpe",
+            "wall_climb": "Seinal ronimine",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Kas on jõud",
+      "help": "Kas see jõud on mängijal praegu peal? Sõlmest „Rakenda jõud“, klassi võimest või omatehtud relvast.",
+      "example": "Kui mängija spawnib, loetakse „Kas on jõud“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "On olemas",
+          "help": "On olemas: jah või ei."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Jõud",
+          "help": "Vali üks: Aeglustus, Külmutus, Põletus, Mürk, Märgistus (punane kuma), Ravi, Kiirus, Kilp, Kahju power-up, Nähtamatus, Gravitatsioon, Topelthüpe ja veel 2.",
+          "choices": {
+            "slow": "Aeglustus",
+            "freeze": "Külmutus",
+            "burn": "Põletus",
+            "poison": "Mürk",
+            "mark": "Märgistus (punane kuma)",
+            "heal": "Ravi",
+            "speed": "Kiirus",
+            "shield": "Kilp",
+            "power": "Kahju power-up",
+            "invisible": "Nähtamatus",
+            "gravity": "Gravitatsioon",
+            "double_jump": "Topelthüpe",
+            "wall_climb": "Seinal ronimine",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Lähim vihjekoht",
+      "help": "Seda tüüpi kaardivihje, mis on asukohale kõige lähemal, ja suund, kuhu see vaatab. Kohad on kaardi vihjed (Kaardiredaktor või Nav-parandaja, „Vihjed“); vihjeteta kaardil ei leita midagi.",
+      "more": "Koht on põranda kõrgusel: mängija sinna panemiseks lisa Z-ile 36. Ühe tiimi vihje kehtib ainult sellele tiimile; tiimita vihje kehtib mõlemale.",
+      "example": "Raundi alguses loetakse „Lähim vihjekoht“ ja prinditakse serveri konsooli.",
+      "in": {
+        "pos": {
+          "label": "Asukoht",
+          "help": "Asukoht. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Koht",
+          "help": "Koht: asukoht või suund (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Suund",
+          "help": "Suund, kuhu see vaatab, kraadides (0, kui vihje seda ei ütle)."
+        },
+        "found": {
+          "label": "Leitud",
+          "help": "Leitud: jah või ei."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tüüp",
+          "help": "Vali üks: Kämpimiskoht, Snaiprikoht, Kaitsepunkt, Nupp, Baasi koht, Hüpe, Kükitamine, Vältimisala.",
+          "choices": {
+            "camp": "Kämpimiskoht",
+            "sniper": "Snaiprikoht",
+            "hold": "Kaitsepunkt",
+            "use": "Nupp",
+            "base": "Baasi koht",
+            "jump": "Hüpe",
+            "duck": "Kükitamine",
+            "avoid": "Vältimisala"
+          }
+        },
+        "team": {
+          "label": "Tiim",
+          "help": "Vali üks: Mis tahes tiim, Terroristid, Antiterroristid.",
+          "choices": {
+            "any": "Mis tahes tiim",
+            "t": "Terroristid",
+            "ct": "Antiterroristid"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Juhuslik vihjekoht",
+      "help": "Üks kaardi seda tüüpi vihjetest, iga lugemisega erinev. Kohad on kaardi vihjed (Kaardiredaktor või Nav-parandaja, „Vihjed“); vihjeteta kaardil ei leita midagi.",
+      "more": "Hoia koht muutujas, kui vajad sama kohta kaks korda. Koht on põranda kõrgusel: mängija sinna panemiseks lisa Z-ile 36.",
+      "example": "Raundi alguses loetakse „Juhuslik vihjekoht“ ja prinditakse serveri konsooli.",
+      "out": {
+        "out": {
+          "label": "Koht",
+          "help": "Koht: asukoht või suund (X, Y, Z)."
+        },
+        "found": {
+          "label": "Leitud",
+          "help": "Leitud: jah või ei."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tüüp",
+          "help": "Vali üks: Kämpimiskoht, Snaiprikoht, Kaitsepunkt, Nupp, Baasi koht, Hüpe, Kükitamine, Vältimisala.",
+          "choices": {
+            "camp": "Kämpimiskoht",
+            "sniper": "Snaiprikoht",
+            "hold": "Kaitsepunkt",
+            "use": "Nupp",
+            "base": "Baasi koht",
+            "jump": "Hüpe",
+            "duck": "Kükitamine",
+            "avoid": "Vältimisala"
+          }
+        },
+        "team": {
+          "label": "Tiim",
+          "help": "Vali üks: Mis tahes tiim, Terroristid, Antiterroristid.",
+          "choices": {
+            "any": "Mis tahes tiim",
+            "t": "Terroristid",
+            "ct": "Antiterroristid"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Kõik vihjekohad",
+      "help": "Kõik seda tüüpi kaardivihjed asukohtade massiivina (tühi, kui neid pole). Kohad on kaardi vihjed (Kaardiredaktor või Nav-parandaja, „Vihjed“); vihjeteta kaardil ei leita midagi.",
+      "out": {
+        "out": {
+          "label": "Kohad",
+          "help": "Kohad: asukohtade või suundade massiiv (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tüüp",
+          "help": "Vali üks: Kämpimiskoht, Snaiprikoht, Kaitsepunkt, Nupp, Baasi koht, Hüpe, Kükitamine, Vältimisala.",
+          "choices": {
+            "camp": "Kämpimiskoht",
+            "sniper": "Snaiprikoht",
+            "hold": "Kaitsepunkt",
+            "use": "Nupp",
+            "base": "Baasi koht",
+            "jump": "Hüpe",
+            "duck": "Kükitamine",
+            "avoid": "Vältimisala"
+          }
+        },
+        "team": {
+          "label": "Tiim",
+          "help": "Vali üks: Mis tahes tiim, Terroristid, Antiterroristid.",
+          "choices": {
+            "any": "Mis tahes tiim",
+            "t": "Terroristid",
+            "ct": "Antiterroristid"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Vanglaülem valitud",
+      "help": "Käivitub, kui valvurist saab vanglaülem: valitud, ise võetud või üle võetud.",
+      "example": "„Vanglaülem valitud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Vanglaülem",
+          "help": "Vanglaülem: mängija."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Käsk antud",
+      "help": "Käivitub, kui vangid saavad käsu. „Vanglaülem“ on mitte keegi, kui käsu andis vangla.",
+      "example": "„Käsk antud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Vanglaülem",
+          "help": "Vanglaülem: mängija."
+        },
+        "order": {
+          "label": "Käsk",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide või none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Vang mässas",
+      "help": "Käivitub, kui vang märgitakse „tapa nähes“: mässamise eest või vanglaülema mängust välja langedes.",
+      "example": "„Vang mässas“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Vang",
+          "help": "Vang: mängija."
+        },
+        "why": {
+          "label": "Põhjus",
+          "help": "Põhjus: tekst."
+        },
+        "game": {
+          "label": "Kaotas mängu",
+          "help": "Kaotas mängu: jah või ei."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill tehtud",
+      "help": "Käivitub, kui valvur tapab vangi, kes polnud märgitud „tapa nähes“.",
+      "example": "„Freekill tehtud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "guard": {
+          "label": "Valvur",
+          "help": "Valvur: mängija."
+        },
+        "victim": {
+          "label": "Vang",
+          "help": "Vang: mängija."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Viimane soov algas",
+      "help": "Käivitub, kui viimase vangi duell algab.",
+      "example": "„Viimane soov algas“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "prisoner": {
+          "label": "Vang",
+          "help": "Vang: mängija."
+        },
+        "guard": {
+          "label": "Valvur",
+          "help": "Valvur: mängija."
+        },
+        "kind": {
+          "label": "Duell",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette või race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Viimane soov lõppes",
+      "help": "Käivitub, kui viimase soovi duell on läbi. „Võitja“ on mitte keegi, kui kumbki ei võitnud.",
+      "example": "„Viimane soov lõppes“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "winner": {
+          "label": "Võitja",
+          "help": "Võitja: mängija."
+        },
+        "loser": {
+          "label": "Kaotaja",
+          "help": "Kaotaja: mängija."
+        },
+        "kind": {
+          "label": "Duell",
+          "help": "Duell: tekst."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Kongid avati",
+      "help": "Käivitub, kui kongid avanevad. „Mängija“ on see, kes need avas, või mitte keegi.",
+      "example": "„Kongid avati“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "how": {
+          "label": "Kuidas",
+          "help": "bot_press, human_press, menu, auto või freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Loe vanglaülem",
+      "help": "Elus vanglaülem või mitte keegi.",
+      "example": "Raundi alguses loetakse „Loe vanglaülem“ ja prinditakse serveri konsooli.",
+      "out": {
+        "out": {
+          "label": "Vanglaülem",
+          "help": "Vanglaülem: mängija."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Kas mässaja",
+      "help": "Kas see vang on märgitud „tapa nähes“? Valvurite ja surnute puhul ei.",
+      "example": "Kui mängija spawnib, loetakse „Kas mässaja“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mässaja",
+          "help": "Mässaja: jah või ei."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Anna käsk",
+      "help": "Annab vangidele käsu vanglaülema nimel ja avab enne kongid, kui käsk seda vajab. „Asukoht“ on sihtkoht käskudele „Mine sinna“, „Võidujooks“ ja „Punane tuli, roheline tuli“ (ühendamata: kuhu vanglaülem vaatab). „Antud“ on ei, kui raund ei käi, käib viimane soov või vanglaülemat pole („Ava kongid“ ja „Freeday“ töötavad ka ilma).",
+      "cost": "Kõige rohkem üks käsk sekundis.",
+      "example": "Raundi alguses käivitub „Anna käsk“ ja selle tulemus prinditakse.",
+      "in": {
+        "exec": {
+          "help": "Käivitab selle sõlme."
+        },
+        "pos": {
+          "label": "Asukoht",
+          "help": "Asukoht. Valikuline."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "done": {
+          "label": "Antud",
+          "help": "Antud: jah või ei."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Käsk",
+          "help": "Vali üks: Ava kongid, Freeday, Jääge paigale, Järgnege vanglaülemale, Mine sinna, Võidujooks, Poks, Simon ütleb, Punane tuli, roheline tuli, Viimane reageerija, Peitus, Tühista käsk.",
+          "choices": {
+            "open": "Ava kongid",
+            "freeday": "Freeday",
+            "stay": "Jääge paigale",
+            "follow": "Järgnege vanglaülemale",
+            "goto": "Mine sinna",
+            "race": "Võidujooks",
+            "box": "Poks",
+            "simon": "Simon ütleb",
+            "redlight": "Punane tuli, roheline tuli",
+            "react": "Viimane reageerija",
+            "hide": "Peitus",
+            "none": "Tühista käsk"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Võidusõit algas",
+      "help": "Käivitub, kui võidusõit algab.",
+      "example": "„Võidusõit algas“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "laps": {
+          "label": "Ringid",
+          "help": "Ringid: arv."
+        },
+        "checkpoints": {
+          "label": "Kontrollpunktid",
+          "help": "Kontrollpunktid: arv."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Sõitja läbis kontrollpunkti",
+      "help": "Käivitub, kui sõitja läbib oma järgmise kontrollpunkti.",
+      "example": "„Sõitja läbis kontrollpunkti“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "number": {
+          "label": "Kontrollpunkt",
+          "help": "Kontrollpunkt: arv."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Ring läbitud",
+      "help": "Käivitub, kui sõitja lõpetab ringi (ka viimase).",
+      "example": "„Ring läbitud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "lap": {
+          "label": "Ring",
+          "help": "Ring: arv."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Sõitja jõudis finišisse",
+      "help": "Käivitub, kui sõitja ületab finišijoone.",
+      "example": "„Sõitja jõudis finišisse“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "place": {
+          "label": "Koht",
+          "help": "Koht: arv."
+        },
+        "secs": {
+          "label": "Sekundid",
+          "help": "Sekundid: arv."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Võidusõit lõppes",
+      "help": "Käivitub, kui võidusõit on läbi. „Võitja“ on mitte keegi, kui keegi finišisse ei jõudnud.",
+      "example": "„Võidusõit lõppes“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Võitja",
+          "help": "Võitja: mängija."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Loe koht võidusõidus",
+      "help": "Sõitja koht, ring, millel ta on, ja sellel ringil läbitud kontrollpunktid. 0, kui ta võidusõidus ei osale.",
+      "example": "Kui mängija spawnib, loetakse „Loe koht võidusõidus“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Koht",
+          "help": "Koht: arv."
+        },
+        "lap": {
+          "label": "Ring",
+          "help": "Ring: arv."
+        },
+        "checkpoint": {
+          "label": "Kontrollpunktid",
+          "help": "Kontrollpunktid: arv."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Esimene zombi valitud",
+      "help": "Käivitub iga esimese zombi kohta, kui nakkus algab.",
+      "example": "„Esimene zombi valitud“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Zombi",
+          "help": "Zombi: mängija."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Mängija nakatati",
+      "help": "Käivitub, kui zombi nakatab inimese. Mitte esimeste zombide ega tagasi tulevate zombide puhul.",
+      "example": "„Mängija nakatati“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "attacker": {
+          "label": "Nakatas",
+          "help": "Nakatas: mängija."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Inimene vajutas nuppu",
+      "help": "Käivitub, kui inimene vajutab mõnda kaardi nuppu: kutsub sõiduki, avab ukse.",
+      "example": "„Inimene vajutas nuppu“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        },
+        "button": {
+          "label": "Nupp",
+          "help": "Nupp: olem (asi kaardil)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Põgenemistee avati",
+      "help": "Käivitub, kui kaardi lõpp käivitub ja keegi enam tagasi ei tule. „Mängija“ on see, kes selle käivitas, või mitte keegi.",
+      "example": "„Põgenemistee avati“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Inimene põgenes",
+      "help": "Käivitub iga pääsenud inimese kohta, kui raund võidetakse põgenemisega.",
+      "example": "„Inimene põgenes“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Põgenemisraund lõppes",
+      "help": "Käivitub, kui režiimi Zombie Escape raund lõpeb: kes võitis ja miks.",
+      "example": "„Põgenemisraund lõppes“ prindib oma väljundid serveri konsooli.",
+      "out": {
+        "then": {
+          "help": "Jätkub, kui see on tehtud."
+        },
+        "humans": {
+          "label": "Inimesed võitsid",
+          "help": "Inimesed võitsid: jah või ei."
+        },
+        "why": {
+          "label": "Põhjus",
+          "help": "Põhjus: tekst."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Kas zombi",
+      "help": "Kas see mängija on elus zombi?",
+      "example": "Kui mängija spawnib, loetakse „Kas zombi“ ja prinditakse serveri konsooli.",
+      "in": {
+        "player": {
+          "label": "Mängija",
+          "help": "Mängija. Vajab juhet."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombi",
+          "help": "Zombi: jah või ei."
         }
       }
     }

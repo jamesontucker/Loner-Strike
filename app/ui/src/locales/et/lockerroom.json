@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} ootas sinu vastust. Sa ei vastanud enne järgmist õhtut, seega võttis klann seda nii:",
+  "noAnswerAll": "Keegi ei vastanud enne järgmist õhtut, seega võttis klann seda nii:",
+  "ui": {
+    "why": "Mis toimub",
+    "does": "Mida see teeb",
+    "nothing": "Ainult sõnad: midagi ei muutu",
+    "defaultNote": "Kui sa ei vasta enne järgmise õhtu algust, valitakse sinu eest vastus {{n}}.",
+    "mustAnswer": "Vasta sellele enne järgmise õhtu algust.",
+    "showEffects": "Näita, mida iga vastus teeb",
+    "hideEffects": "Peida, mida iga vastus teeb",
+    "waiting": "Ootab sinu vastust",
+    "cantAfford": "Klannikassas on ${{fund}}: selle jaoks ei piisa."
+  },
+  "fx": {
+    "feelUp": "{{who}} hindab sind rohkem",
+    "feelUpBig": "{{who}} hindab sind palju rohkem",
+    "feelDown": "{{who}} hindab sind vähem",
+    "feelDownBig": "{{who}} hindab sind palju vähem",
+    "moraleUp": "{{who}} saab moraali juurde",
+    "moraleDown": "{{who}} kaotab moraali",
+    "otherUp": "{{who}} hindab sind rohkem",
+    "otherDown": "{{who}} hindab sind vähem",
+    "teamUp": "Kogu klanni moraal tõuseb",
+    "teamDown": "Kogu klanni moraal langeb",
+    "fundOut": "${{n}} klannikassast välja",
+    "fundIn": "${{n}} klannikassasse",
+    "start": "{{who}} alustab järgmist matši (kõige külmemas vormis põhimängija jääb välja)",
+    "sitOut": "{{who}} jääb järgmisest matšist välja (pink mängib)",
+    "sitOutNoBench": "Pingil pole kedagi, nii et {{who}} mängib järgmise matši ikkagi",
+    "heatUp": "Rivaalitsemine kuumeneb",
+    "heatDown": "Rivaalitsemine jahtub",
+    "repUp": "Sinu klanni maine tõuseb",
+    "repDown": "Sinu klanni maine langeb",
+    "remembersGood": "{{who}} jätab selle meelde (hea mälestus)",
+    "remembersBad": "{{who}} jätab selle meelde (valus mälestus)",
+    "someone": "Tema",
+    "morale": "Moraal muudab bottide mängu: madala moraaliga tuleb rohkem tilti ja lohakaid clutche, kõrgega on need kindlamad."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} oli scrimis klanni {{vs}} vastu sinu parim mängija ({{k}} tappu, {{d}} surma). Paar sõna sinult pärast head õhtut parandab tema suhtumist sinusse.",
+    "scrimWorst": "{{asker}} mängis klannist kõige kehvema scrimi (tapud: {{k}}, surmad: {{d}}), samal ajal kui {{star}} vedas. See, kuidas sa seda võtad, kujundab tema moraali enne matši.",
+    "move": "{{asker}} ei saa matšiõhtul tavalisel ajal mängida. Matši edasilükkamine hoiab ta mängus, aga ärritab klanni varajast magajat; asendaja tähendab, et mängib pink.",
+    "poach": "Klann {{vs}} üritab mängijat {{asker}} üle lüüa. Klannikassast särkide ostmine näitab, et hoolid; tema minna laskmine teeb haiget.",
+    "afterWin": "Võitsite klanni {{vs}} {{us}}-{{them}}. {{asker}} on heas tujus: see on hea hetk klanni vaimu tõsta, ilma et see midagi maksaks.",
+    "afterLoss": "Sinu klann kaotas {{us}}-{{them}} ja {{asker}} süüdistab mängijat {{blamed}}, kes oli {{od}} raundis esimene surnu. Kelle poolele sa asud, sellele meeldid rohkem; teisele vähem.",
+    "rivalTaunt": "Mängija klannist, kellega sinu klann just mängis, räägib kanalis #find-a-scrim. Viisakas vastus hoiab asja rahulikuna; trash talk kütab rivaalitsemist.",
+    "rivalSalty": "Mängija klannist, kelle sinu klann just võitis, otsib kanalis #find-a-scrim vabandusi. Suuremeelne vastus hoiab asja rahulikuna; ninaga sisse hõõrumine kütab rivaalitsemist.",
+    "bench": "{{asker}} istub pingil ja tahab mängida. Lubadus toob ta järgmises matšis kõige külmemas vormis põhimängija asemele.",
+    "late": "Mängija {{asker}} moraal on põhjas ja ta jääb hiljaks. Ootamine hoiab ta rahul; asendaja tähendab, et ta jääb järgmisest matšist välja.",
+    "cheat": "Keegi nimetas mängijat {{asker}} pärast suurt õhtut petturiks. Tema kõrval seismine kasvatab usaldust; kahtlemine kahjustab seda.",
+    "dues": "Mänguserveri arve on maksmisel. Kassa võib selle maksta, klann võib kokku panna või võid venitada (inimesed mäletavad, kes venitas).",
+    "kid": "Mängija {{asker}} laps vaatas matši. Väike hetk, aga tema jaoks tähendab see palju.",
+    "music": "{{asker}} tegi Venti jaoks soojenduse CD. Rumal, aga see on tema viis klanni üles kütta.",
+    "strat": "{{asker}} arvab, et leidis salajase koha. Ärakuulamine annab talle tunde, et teda kuulatakse.",
+    "tired": "{{asker}} on külmas vormis ja väsinud. Puhkama saatmine näitab, et usaldad klanni; peale käimine hoiab ta mängus, aga muud see ei maksa.",
+    "pcBroke": "Mängija {{asker}} arvuti suri matšile eelneval õhtul. Paranduse eest maksmine hoiab ta täies jõus; sülearvuti tähendab nõrgemat õhtut; või mängib pink.",
+    "lifeAway": "Mängijal {{asker}} on päriselus midagi tulemas. Aja andmine hoiab ta rahul; jäämiseks survestamine maksab moraali.",
+    "claimDemo": "Klann {{vs}} väidab, et {{name}} cheatib, ja liiga adminid tahavad demo üle vaadata. Saatmine puhastab tavaliselt nime ja aitab su mainet; eiramine laseb kuulujutul kasvada.",
+    "sponsorOffer": "Kohalik pood tahab oma logo sinu klannile. See maksab iga nädal natuke.",
+    "poachOffer": "Teine klann tahab mängijat {{asker}} endale võtta. Hoidmine, minna laskmine või müümine muudab su koosseisu ja kassat.",
+    "pickupFind": "{{asker}} mängis pickup-mängu mängijaga {{name}}, kes oli hea. Proovimängule kutsumine laseb näha tema tegelikke numbreid enne, kui kellegi klanni võtad."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} võib matši klanni {{nextVs}} vastu vahele jätta ja pingil pole kedagi. Tollal täitis koha asendaja kanalist #findringer; siin saab botisõber üheks õhtuks asendada („Tiim > Too asendaja“).",
+      "say": {
+        "0": "nõbu pulm on pühapäeval. mina olen dj",
+        "1": "äkki jõuan 9:30ks koju",
+        "2": "kui ei, siis #findringer-is idlib mingi 40 inimest"
+      },
+      "choices": {
+        "0": {
+          "label": "ole 9ks kodus. meil on viit vaja",
+          "reply": "ok. panen esimeseks tantsuks cs-i teema"
+        },
+        "1": {
+          "label": "mine. ma leian asendaja",
+          "reply": "legend. too keegi, kes nurki checkib",
+          "hint": "Too enne matši lehel „Tiim“ botisõber asendajaks. Ilma selleta mängib {{name}} ikkagi."
+        },
+        "2": {
+          "label": "ole ventist dj. me kuuleme",
+          "reply": "siis panen 1. raundil macarena käima"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "Klann {{vs}} kaotas {{us}}-{{them}} ja esitas liiga {{league}} adminitele protesti. Demodega vastatud protest tavaliselt hääbub; avalik tüli ei aita kellegi nime.",
+      "say": {
+        "0": "[{{league}}] Klann {{vs}} on teie matši ({{us}}-{{them}}) kohta protesti esitanud. Esitatud põhjus: „registreerimata mängija, rate'id“.",
+        "1": "[{{league}}] Palun vastake 48 tunni jooksul ning lisage demod ja kuvatõmmised. Ärge arutage seda avalikel kanalitel."
+      },
+      "choices": {
+        "0": {
+          "label": "saada demod ja screenid",
+          "reply": "[{{league}}] Kätte saadud. Protest on suletud, tulemus jääb kehtima. gg"
+        },
+        "1": {
+          "label": "postita nende protest foorumisse ja naera selle üle",
+          "reply": "[{{league}}] Protestide avalik postitamine on reeglitega keelatud. Hoiatus on tehtud."
+        },
+        "2": {
+          "label": "ignoreeri",
+          "reply": "[{{league}}] Vastust ei tulnud. Tulemus jääb kehtima, kuid adminid võtsid selle teadmiseks."
+        }
+      }
+    },
+    "flashBug": {
+      "context": "Klann {{vs}} väidab, et {{name}} viskas flashbuge (pimestusgranaat läbi koha, kus see pimestab, aga seda pole näha). Liigad keelasid selle; WCG-l maksis see kolm raundi. Oma mängija toetamine on lojaalne; kontrollimine on aus.",
+      "say": {
+        "0": "{{vs}} tegi threadi. „FLASHBUG ABUSE“ suurte tähtedega",
+        "1": "nende arust viskasin ma selle meelega läbi seina",
+        "2": "ma viskasin seina pihta. see läks läbi. seina süü"
+      },
+      "choices": {
+        "0": {
+          "label": "meie buge ei kasuta. thread kinni",
+          "reply": "postitan gifi, kus ma süütu näen välja"
+        },
+        "1": {
+          "label": "saada demo. kui see on bugikoht, siis enam ei kasuta",
+          "reply": "olgu. aga kui see pole bug, tahan vabandust suurte tähtedega"
+        },
+        "2": {
+          "label": "ära sinna enam viska. see pole loobumiskaotust väärt",
+          "reply": "ok. see oli küll väga hea koht"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Liiga {{league}} lukustab varsti koosseisud: pärast seda ei saa keegi hooaja lõpuni liituda ega lahkuda (ajastu reegel play-off'iks tugevdamise vastu). See on viimane hetk kedagi lehel „Proovimängud“ klanni võtta või välja visata.",
+      "say": {
+        "0": "koosseisu lukustus {{lock}} nädala pärast",
+        "1": "pärast seda kes on, see on",
+        "2": "kas #findclan-ist peaks kellegi enne sulgemist ära napsama?"
+      },
+      "choices": {
+        "0": {
+          "label": "meil on kõik olemas. need viis teevad asja lõpuni",
+          "reply": "* teema muudetud: „koosseis LUKUS (vaimus). sõidame“"
+        },
+        "1": {
+          "label": "vaatan täna proovimängud üle",
+          "reply": "too seekord keegi, kellel on mikker",
+          "hint": "Lehel „Proovimängud“ võtad mängijaid klanni või viskad välja; see sulgub koosseisu lukustusega."
+        },
+        "2": {
+          "label": "kõigi kohad on lukustuseni lahtised",
+          "reply": "...lahe. väga rahulik vaib siin praegu"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "Klann {{vs}} väidab, et sinu klanni mänguserver lagas. Tollal maksis halb server austuse ja scrimipartnerid. Parem server maksab kassast raha.",
+      "say": {
+        "0": "<{{vs}}> gg aga teie server on kartul. 140 pingi üle tänava",
+        "1": "<{{vs}}> järgmine kord meie server või me ei mängi"
+      },
+      "choices": {
+        "0": {
+          "label": "võtame parema hosti (${{cost}})",
+          "reply": "<{{vs}}> respekt. 30 pingi. ok võite jääda"
+        },
+        "1": {
+          "label": "aus. järgmine kord teie server",
+          "reply": "<{{vs}}> diil. parool on sama mis alati (parool)"
+        },
+        "2": {
+          "label": "lag on skill issue",
+          "reply": "<{{vs}}> lol ok. scrimige iseendaga"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Liiga {{league}} avaldas uue liigakonfigi rate-reeglite ja keelatud skriptidega. Mängija {{name}} enda konfig rikub mõnda neist. Liigad hoiatasid tiime keelatud seadete eest või panid neile loobumiskaotuse.",
+      "say": {
+        "0": "liiga pani uue cfg üles. cl_updaterate 101 ja ex_interp trikke enam ei ole",
+        "1": "ja minu jumpthrow bind on nüüd vist ka keelatud",
+        "2": "see bind on mul 1.3-st saati. see on pereliige"
+      },
+      "choices": {
+        "0": {
+          "label": "kustuta bind ära. konfigi pärast me ei kaota",
+          "reply": "head aega vana sõber. * {{name}} lahkus (Bind kustutatud)"
+        },
+        "1": {
+          "label": "keegi ei kontrolli niikuinii konfige",
+          "reply": "täpselt seda ma ütlesin. peeglile"
+        },
+        "2": {
+          "label": "kirjutan meile viiele puhta cfg",
+          "reply": "cfg_by_the_boss.cfg. raamin selle seinale"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} mängib LAN-kohvikust ja see sulgub keskööl. Hiline matš võib pooleli jääda. Klannikassa võiks öise sessiooni kinni maksta.",
+      "say": {
+        "0": "teadmiseks. kohvik paneb 12 kinni",
+        "1": "omanik ütles et kui lisaajale läheb, tõmbab ta ise juhtme seinast",
+        "2": "ta teeks seda ka. tegi kunagi terve quake'i klanniga"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa maksab öise sessiooni (${{cost}})",
+          "reply": "omanik ütleb aitäh ja palun lahkuge kella 3-ks"
+        },
+        "1": {
+          "label": "siis me lisaajale ei lähe",
+          "reply": "no siis pole mingit survet. üldse mitte"
+        },
+        "2": {
+          "label": "võta omanik venti, teeme temast fänni",
+          "reply": "ta ütleb et tal on kodus dial-up. ütleb et see on nali. ei ole"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "LAN on tulemas ja klann on tabeli tipu lähedal. Tollal maksid tiimid LAN-ide sõidu ise: pandi kokku, müüdi asju, anuti vanematelt. Klannikassa võib osalustasu katta või maksab igaüks ise.",
+      "say": {
+        "0": "kahe nädalavahetuse pärast on lan. osavõtt $60 tiimi peale",
+        "1": "ema ütleb et viib meid ära kui me lõpetame tema ees „pwned“ ütlemise",
+        "2": "kes maksab"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa maksab osalustasu (${{cost}})",
+          "reply": "* teema muudetud: „LAN. ME LÄHEME. võtke pikendusjuhe kaasa“"
+        },
+        "1": {
+          "label": "kõik panevad kokku, nagu vanasti",
+          "reply": "müün oma hiirematikollektsiooni maha. kõik kolm"
+        },
+        "2": {
+          "label": "seekord mitte. mängime netis",
+          "reply": "ok. ütlen emale et võib edasi öelda"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve kolib kõik WON-ist Steami. Vanad CD-võtmed, aeglased serverid ja sisselogimised, mis matšiõhtul ebaõnnestuvad: kõik, kes 2003–2004 mängisid, mäletavad. {{name}} ei saa sisse.",
+      "say": {
+        "0": "steam ütleb et mu cd key on kasutusel",
+        "1": "ongi kasutusel. minu poolt. neli aastat",
+        "2": "kui see asi mu pühapäeval välja logib, siis lendab mu monitor aknast välja"
+      },
+      "choices": {
+        "0": {
+          "label": "logi täna sisse ja püsi sees kuni 2005",
+          "reply": "ei lülita seda arvutit enam kunagi välja. see elab nüüd"
+        },
+        "1": {
+          "label": "kõik kannatame. vent-pidu, parandame koos ära",
+          "reply": "neli tüüpi loevad veakoode valjult ette. kuu parim õhtu"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Counter-Strike: Source tuli just välja. Pool scene'i ütleb, et 1.6 on surnud, teine pool, et Source mängib nagu seep. {{name}} tahab seda proovida.",
+      "say": {
+        "0": "cs source on väljas",
+        "1": "TÜNNID KUKUVAD ÜMBER",
+        "2": "kas me vahetame või mis"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 igavesti. me mängime päris mängu",
+          "reply": "ok vanaisa. * {{name}} on nüüd tuntud kui {{name}}|1.6"
+        },
+        "1": {
+          "label": "mängi seda funiks, 1.6 päriselt",
+          "reply": "diil. annan tünnidest raporti"
+        },
+        "2": {
+          "label": "kes vahetab, on väljas",
+          "reply": "vau. ok. see oli ÜKS tünn"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} tappis täna tiimikaaslase. Teamkillid kahjustavad klanni läbisaamist; see, kuidas sa sellega toime tuled, otsustab, kas sellest saab tüli.",
+      "say": {
+        "0": "sori selle tk pärast",
+        "1": "{{withName}} kõndis mu spray sisse. nagu SISSE"
+      },
+      "choices": {
+        "0": {
+          "label": "juhtub. tee ventis kõigile üks välja",
+          "reply": "* {{name}} saadab kõigile virtuaalse limonaadi"
+        },
+        "1": {
+          "label": "vaata oma sprayd. see maksis meile raundi",
+          "reply": "ok. ok. ma tean"
+        },
+        "2": {
+          "label": "{{withName}}, lõpeta inimeste sisse kõndimine",
+          "reply": "AITÄH sulle"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Sinu klann tuli viie raundi kaotusseisust tagasi ja võitis klanni {{vs}} {{us}}-{{them}}. Sellised õhtud jäävad meelde: klann mäletab, mida sa ütled.",
+      "say": {
+        "0": "MIS",
+        "1": "me olime surnud. me olime sõna otseses mõttes surnud",
+        "2": "{{us}}-{{them}}. panen tulemustabeli raami"
+      },
+      "choices": {
+        "0": {
+          "label": "selles klannis keegi alla ei anna. mitte kunagi",
+          "reply": "* teema muudetud: „ME EI ANNA ALLA“"
+        },
+        "1": {
+          "label": "super. järgmine kord ärme ole viiega taga",
+          "reply": "aus. aga ikkagi MIS"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Kaotusi järjest: {{streak}}. Mõõnas moraal vajub ja madala moraaliga botid tiltivad rohkem. Kapteni sõnal on nüüd kaalu.",
+      "say": {
+        "0": "järjest: {{streak}}",
+        "1": "kontrollisin. me oleme ikka klann. juriidiliselt",
+        "2": "mida me muudame"
+      },
+      "choices": {
+        "0": {
+          "label": "mitte midagi. oleme lähedal. sama plaan, parem aim",
+          "reply": "ok. usaldan plaani. jälle"
+        },
+        "1": {
+          "label": "uued plaanid. käin sel nädalal taktika läbi",
+          "reply": "lõpuks ometi. tahtsin juba soovitada „võida“"
+        },
+        "2": {
+          "label": "kõigi kohad on mängus",
+          "reply": "* {{name}} määrab režiimi +m. minut aega ei räägi keegi"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Sinu klann on liigas {{league}} esimene. Nüüd vaatavad kõik: nii tagasihoidlikkusel kui ka tähistamisel on klannis oma fännid.",
+      "say": {
+        "0": "me oleme ESIMESED",
+        "1": "värskendasin tabelit 40 korda. ikka esimesed"
+      },
+      "choices": {
+        "0": {
+          "label": "pane lehele üles. las näevad",
+          "reply": "uudis üleval. pealkirjas „KUMMARDAGE“. liiga palju?"
+        },
+        "1": {
+          "label": "esimene koht {{week}}. nädalal ei tähenda midagi. tööd edasi",
+          "reply": "ok issi"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} lahkus su klannist vimmaga ja mängib nüüd klannis {{newClan}}. Ta teab klanni plaane. Vastamine kütab rivaalitsemist; eiramine laseb sel jahtuda.",
+      "say": {
+        "0": "<{{name}}> kuulsin et teil on ikka sama B split",
+        "1": "<{{name}}> varsti näeme. võtan märkmed kaasa"
+      },
+      "choices": {
+        "0": {
+          "label": "muutsime kõik ära päeval, kui sa lahkusid",
+          "reply": "<{{name}}> lol. muidugi muutsite"
+        },
+        "1": {
+          "label": "ära ütle midagi",
+          "reply": "* {{name}} lahkus (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} klannist {{vs}} vedas neid täna (tapud: {{k}}) ja kirjutab sulle. Hea sõna hoiab scene'i sõbralikuna; torge alustab rivaalitsemist.",
+      "say": {
+        "0": "gg. su klann on parem kui su koht tabelis",
+        "1": "su awper on mulle ühe deagle'i võlgu küll"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. sa olid täna ebareaalne",
+          "reply": "thx. äkki näeme play-off'is"
+        },
+        "1": {
+          "label": "naudi seda. teist korda ei juhtu",
+          "reply": "screenshot tehtud. näeme 2. ringis"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} vedas võidu klanni {{vs}} üle {{k}} tapuga, aga annab au klannile. Sinu vastus seab tooni: avalik sõna tõstab kõiki, isiklik kasvatab usaldust.",
+      "say": {
+        "0": "tappe {{k}} aga ausalt te panite kõik paika",
+        "1": "iga flash oli perfektne",
+        "2": "ok deagle'i raund oli äkki ainult minu teene"
+      },
+      "choices": {
+        "0": {
+          "label": "see on klanni võit. täna said kõik süüa",
+          "reply": "* teema muudetud: „KÕIK SAID SÜÜA“"
+        },
+        "1": {
+          "label": "ei-ei, sa olid täna serveri parim",
+          "reply": "lõpeta. ei, jätka"
+        },
+        "2": {
+          "label": "deagle'i raund oli 100% õnn",
+          "reply": "see oli 80% õnn. 20% randmest"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} tegi kaotusmängus {{k}}-{{d}} ja süüdistab end privaatsõnumis. Madala moraaliga bot tiltib ja kaotab clutche; sinu vastus liigutab seda.",
+      "say": {
+        "0": "{{k}} ja {{d}}",
+        "1": "olin terve õhtu tasuta frag",
+        "2": "võid öelda. ma ei nuta. eriti"
+      },
+      "choices": {
+        "0": {
+          "label": "üks halb õhtu. ma usun ikka sinusse",
+          "reply": "ok. ok. aitäh. lähen magama"
+        },
+        "1": {
+          "label": "vaata oma demo ja ütle, mida näed",
+          "reply": "...näen inimest, kes kõnnib awpi ette. mitu korda"
+        },
+        "2": {
+          "label": "jah, karm. maga välja",
+          "reply": "aitäh. väga soe. nagu külmkapp"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} võitis täna clutch-raunde: {{clutch}}, ja tahab, et kõik teaksid. Kapteni antud hüüdnimi jääb kuudeks külge; nali hoiab jalad maas.",
+      "say": {
+        "0": "kas kõik nägid seda või pean demo saatma",
+        "1": "sest ma saadan demo"
+      },
+      "choices": {
+        "0": {
+          "label": "au clutch-kuningale",
+          "reply": "* {{name}} on nüüd tuntud kui {{name}}|king"
+        },
+        "1": {
+          "label": "saada demo. tahan uuesti vaadata",
+          "reply": "laen üles. 4 tundi mu modemiga. väärt"
+        },
+        "2": {
+          "label": "nad kõik vaatasid teisele poole",
+          "reply": "nad vaatasid MINU poole. see ongi point"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} võitis täna avaduelle: {{ok}}. Raundi esimene tapp on sageli terve raund. Kiitus hoiab enesekindluse; aeglustama palumine aitab tiimil tradeda, aga entry-mängijad vihkavad tagasi hoidmist.",
+      "say": {
+        "0": "avatappe: {{ok}}",
+        "1": "mina olen uks. kõik teised on koridor"
+      },
+      "choices": {
+        "0": {
+          "label": "keegi ei ava nagu sina. löö seda ust edasi",
+          "reply": "pühapäeval löön selle hingedelt maha",
+          "reply_off": "järgmisel hooajal löön selle hingedelt maha"
+        },
+        "1": {
+          "label": "super. nüüd oota üks sekund, et saaksime sind tradeda",
+          "reply": "üks sekund. ÜKS. olgu"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} oli täna {{od}} raundis esimene surnu ja märkas seda. Esimesena surres jääb tiim 4v5. Mõni mängija vajab enesekindlust, mõni teist rolli.",
+      "say": {
+        "0": "esimesena surnud {{od}} raundis",
+        "1": "lugesin kokku. paberil. pliiatsiga",
+        "2": "kas mina olen probleem"
+      },
+      "choices": {
+        "0": {
+          "label": "keegi peab esimesena minema. sul on julgust",
+          "reply": "julgust. jah. seda mul on. märgitud"
+        },
+        "1": {
+          "label": "mängi mõnda aega teisena. las keegi teine peekib",
+          "reply": "ok. teine. hõbemedali elu"
+        },
+        "2": {
+          "label": "natuke küll, jah",
+          "reply": "lahe lahe lahe. logout"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} on tulises hoos: viimased õhtud läksid suurepäraselt. Vorm muudab, kui hästi bot täna sihib. Kuuma mängija toitmine kasvatab teda; reaalsuskontroll hoiab klanni tasakaalus.",
+      "say": {
+        "0": "ma ei suuda viimasel ajal mööda lasta",
+        "1": "eile lasin seina pihta ja keegi suri selle taga"
+      },
+      "choices": {
+        "0": {
+          "label": "kasuta hoogu ära. pühapäeval vead meid",
+          "label_off": "kasuta hoogu ära. järgmisel hooajal vead meid",
+          "reply": "vean. reisijad võtke snäkid kaasa"
+        },
+        "1": {
+          "label": "super, nüüd tee nii, et meie ülejäänud ka head välja näeme",
+          "reply": "olgu. flashin talupoegadele"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} on külmas vormis ja kaotab enesekindlust. Õhtu pingil võib kellegi nullida (järgmise matši mängib pink), aga väljajätmine kõrvetab. Vorm muudab, kui hästi bot sihib.",
+      "say": {
+        "0": "ma vist unustasin, kuidas aimida",
+        "1": "läksin aim_mapile ja kaotasin mapile",
+        "2": "pane mind pingile kui tahad. saan aru"
+      },
+      "choices": {
+        "0": {
+          "label": "võta üks õhtu vabaks. nulli ära, tule kuumana tagasi",
+          "reply": "ok. specin ja teen märkmeid. vihaseid märkmeid"
+        },
+        "1": {
+          "label": "sa alustad. mul on sind seal vaja",
+          "reply": "...ok. ok! laen aim_mapi uuesti"
+        },
+        "2": {
+          "label": "teeme täna koos aim_mapi",
+          "reply": "kokku lepitud. kaotaja kirjutab all chati gg"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} on olnud pingil ja vaatas terve õhtu iga raundi. Varumängija, kes tunneb end kasulikuna, on rahul; see, kes tunneb end unustatuna, muutub rahutuks (pingisoojendajad kaotavad aja jooksul moraali).",
+      "say": {
+        "0": "vaatasin iga raundi specist",
+        "1": "nende awper repeekib alati sama kohta",
+        "2": "panin kirja. on nimekiri"
+      },
+      "choices": {
+        "0": {
+          "label": "sa oled nüüd meie demoskaut. ametlik tiitel",
+          "reply": "* {{name}} on nüüd tuntud kui {{name}}|scout"
+        },
+        "1": {
+          "label": "jätka samas vaimus. sinu kord tuleb",
+          "reply": "panen selle ka kirja. nimekirja"
+        },
+        "2": {
+          "label": "lahe. igatahes",
+          "reply": "...igatahes"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} tahab ka AWP-ga mängida, aga see on mängija {{withName}} relv. Rollid on isiklikud: ühe toetamine paneb teise end kõrvale jäetuna tundma.",
+      "say": {
+        "0": "kas ma võiks kunagi awpi proovida",
+        "1": "{{withName}} hoiab seda nagu lemmiklooma",
+        "2": "tegin sellega pubis kord 3 tappu. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "võta see järgmises scrimis",
+          "reply": "JAA. ostan skoobile korgi"
+        },
+        "1": {
+          "label": "{{withName}} on meie awper. sina oled meie entry",
+          "reply": "olgu. entry. uks. koridor. mina"
+        },
+        "2": {
+          "label": "lahendage awp_mapil. võitja jätab endale",
+          "reply": "{{withName}} võttis vastu. läheb lahti"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} hoiab igas CT-raundis üksi pommiplatsi: kannatlik, üksildane töö, mis jõuab harva highlight'idesse. Tunne, et teda märgatakse, hoiab ankrumängija rahul.",
+      "say": {
+        "0": "olen b-d üksi hoidnud kolm hooaega",
+        "1": "olen kastidele nimed pannud",
+        "2": "vasakpoolne on gerald"
+      },
+      "choices": {
+        "0": {
+          "label": "liiga parim ankur. sellepärast oledki see sina",
+          "reply": "gerald ütleb ka aitäh"
+        },
+        "1": {
+          "label": "tahad mõnda aega teist kohta proovida?",
+          "reply": "...jah. aga kes geraldi eest hoolitseb",
+          "hint": "Positsioonid määrad lehel „Tiim“; see on jutuajamine, vahetuse teed seal ise."
+        },
+        "2": {
+          "label": "võta raamat kaasa",
+          "reply": "võtsin. see räägib b hoidmisest"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurgib: hiilib vastaste selja taha, kui tiim mujal ründab. Täna ütleb ta, et tiim suri enne, kui lurk jõudis toimida. See, kelle ajastus oli vale, otsustab, kes seda isiklikult võtab.",
+      "say": {
+        "0": "ma olin kõigil viiel selja taga",
+        "1": "ja siis te kõik surite",
+        "2": "olin üksi nende spawnis nagu turist"
+      },
+      "choices": {
+        "0": {
+          "label": "aus. läksime liiga vara sisse",
+          "reply": "aitäh. turist lahkub"
+        },
+        "1": {
+          "label": "lurgi lähemalt. lurk, mida keegi ei trade, on annetus",
+          "reply": "annetus. vau. ok. lähemalt"
+        },
+        "2": {
+          "label": "sina hüüad „go“, kui oled neil selja taga",
+          "reply": "mina saan callida? parim päev"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} mängib supporti: flashid ja smoke'id, mis võidavad raunde, aga tulemustabelis ei paista. Aitäh ei maksa midagi ja tähendab talle palju.",
+      "say": {
+        "0": "kes viskas täna iga flashi",
+        "1": "ahjaa. mina",
+        "2": "igatahes keegi ei öelnud aitäh. lihtsalt märgin"
+      },
+      "choices": {
+        "0": {
+          "label": "kõik kirjutage „aitäh {{name}}“. kohe",
+          "reply": "* terve kanal ütleb aitäh. {{name}} teeb näo, nagu ei huvitaks"
+        },
+        "1": {
+          "label": "flashid on su töö",
+          "reply": "ja aitäh on palk. maksmata"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} ja {{withName}} tahavad mõlemad kaardil sama kohta ja sellest on saamas tüli. Ühe poolele asumine paneb teise end vähem hinnatuna tundma; jagamine hoiab rahu, aga ei rahulda kedagi täielikult.",
+      "say": {
+        "0": "{{withName}} võttis jälle mu koha",
+        "1": "ma olin seal esimene. aastast 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "{{name}} saab koha. {{withName}}, otsi uus",
+          "reply": "aitäh. õiglus jalul"
+        },
+        "1": {
+          "label": "{{withName}} mängib seda paremini",
+          "reply": "* {{name}} on eemal: olen ühes kohas kehvem"
+        },
+        "2": {
+          "label": "kumbki saab poole. otsustatud",
+          "reply": "olgu. aga minu pool on hea pool"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} tahab mängida paaris koos mängijaga {{withName}}. Paarid, kes üksteist usaldavad, tradevad paremini; jah ütlemine teeb sellest plaani, mida botid mängus mäletavad.",
+      "say": {
+        "0": "mina ja {{withName}} tahame b-d duona mängida",
+        "1": "oleme nagu kahepealine koer. mõlemad pead aimivad"
+      },
+      "choices": {
+        "0": {
+          "label": "tehke ära. kahepealine koer b-le",
+          "reply": "AUH"
+        },
+        "1": {
+          "label": "ei. plaanis olete lahus",
+          "reply": "koer on kurb. üks pea nutab"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Pärast kaotust nimetas {{withName}} Ventis mängijat {{name}} noobiks ja {{name}} on privaatsõnumis endast väljas. Tülid klannikaaslaste vahel teevad terve õhtu halvemaks, kui keegi vahele ei astu.",
+      "say": {
+        "0": "{{withName}} kutsus mind ventis noobiks",
+        "1": "kõigi ees",
+        "2": "ma olen mänginud beta 5-st saati"
+      },
+      "choices": {
+        "0": {
+          "label": "räägin temaga. {{withName}} jätab selle järele",
+          "reply": "aitäh. beta 5. pea meeles"
+        },
+        "1": {
+          "label": "see on vent. pärast kaotust öeldakse igasugust jama",
+          "reply": "ok. märgitud. noobi poolt ilmselt"
+        },
+        "2": {
+          "label": "mõlemad vabandage ja liigume edasi",
+          "reply": "...olgu. {{withName}} ütles sori. umbes. seal oli lol sees"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Mängija {{name}} kõrvaklappide mikker suri, nii et kuni uueni saab ta ainult tiimichatti kirjutada. Klannikassa võiks uue kinni maksta.",
+      "say": {
+        "0": "mu mikker suri",
+        "1": "nüüdsest kuulete mu mõtteid ainult tiimichatis",
+        "2": "ja surnuna ma kirjutan aeglaselt"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa ostab sulle headseti (${{cost}})",
+          "reply": "sellel on tuluke peal. olen nüüd proff"
+        },
+        "1": {
+          "label": "kirjuta kiiresti. elad üle",
+          "reply": "k"
+        },
+        "2": {
+          "label": "laenan sulle oma vana. lõhnab doritose järele",
+          "reply": "lõhnab jah. päriselt lõhnab. aitäh"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Mängija {{name}} vana kuulhiir suri lõpuks ära ja ta ostis optilise. Uue varustusega harjumine võtab paar õhtut ja kõigil klannis on oma arvamus.",
+      "say": {
+        "0": "mu kuulhiir suri",
+        "1": "sain optilise. all on punane tuli",
+        "2": "tunne nagu ma cheadiks"
+      },
+      "choices": {
+        "0": {
+          "label": "tere tulemast tulevikku",
+          "reply": "tulevik on väga sujuv"
+        },
+        "1": {
+          "label": "testi pubis enne pühapäeva",
+          "label_off": "testi pubis enne järgmist hooaega",
+          "reply": "testin terve nädala pubides. pubid, hoidke alt"
+        },
+        "2": {
+          "label": "kuulhiire gäng ei sure kunagi",
+          "reply": "* pool kanalit kirjutab „puhasta kuuli“"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} tahab oma CRT õhukese LCD vastu vahetada. Tollal vaieldi LCD lagi üle aastaid; {{withName}} on kindlalt CRT poolel.",
+      "say": {
+        "0": "mõtlen lcd ostmise peale",
+        "1": "8ms reaktsiooniaeg. lame. mahub lauale",
+        "2": "{{withName}} kirjutab midagi vihast"
+      },
+      "choices": {
+        "0": {
+          "label": "osta ära. crt-d on puhurid",
+          "reply": "tellin. mu laud tänab sind"
+        },
+        "1": {
+          "label": "crt kuni proffiks saad. 100hz või mitte midagi",
+          "reply": "ok vanaisa. jätan oma puhuri alles"
+        },
+        "2": {
+          "label": "osta, testime scrimis ja otsustame",
+          "reply": "teaduslik klann. armastan"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "Mängijal {{name}} on järgmisel nädalal eksamid ja vanemad tahavad arvuti kinni panna. Õppima lubamine tähendab, et järgmise matši mängib pink; peale käimine hoiab algkoosseisu koos, aga maksab tema heatahtlikkuse.",
+      "say": {
+        "0": "järgmine nädal eksamid",
+        "1": "ema ütleb et kui ma pühapäeval mängin, võtab ta toitejuhtme ära",
+        "2": "ta teab nüüd, kuhu see käib"
+      },
+      "choices": {
+        "0": {
+          "label": "õpi. pink saab hakkama",
+          "reply": "aitäh. saatke skoor sõnumiga. vaikselt"
+        },
+        "1": {
+          "label": "üks matš. ütle talle, et see on kooli jaoks",
+          "reply": "ta ei usu seda. ta on mind näinud"
+        },
+        "2": {
+          "label": "mängi, siis õpime pärast koos ventis",
+          "reply": "sa oskad algebrat? ...sa ei oska algebrat"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} pandi tööl öövahetustesse, nii et õhtused treeningud on nüüd keerulised. Mõistmise näitamine hoiab ta rahul; rohkema nõudmine hoiab ta pinges.",
+      "say": {
+        "0": "mind pandi tööl öödele",
+        "1": "pühapäevad saan ikka",
+        "2": "kolmapäeva trenni ajal laon kaste"
+      },
+      "choices": {
+        "0": {
+          "label": "pühapäevad on need, mis loevad. viime sind kurssi",
+          "reply": "hindan seda. laon kaste naeratusega"
+        },
+        "1": {
+          "label": "proovi trenni ikkagi jõuda",
+          "reply": "proovin. ei luba midagi. kastid on halastamatud"
+        },
+        "2": {
+          "label": "vaata pausi ajal demosid",
+          "reply": "töö arvutis. mis võiks valesti minna"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} sai päris töö. Enamikul tolleaegsetest mängijatest oli päevatöö või kool: klann oli hobi, mille eest maksti ise. See, kuidas sa uudise vastu võtad, ütleb palju.",
+      "say": {
+        "0": "sain töö",
+        "1": "päris töö. laud. kaart mu näoga",
+        "2": "mu nägu kaardil on nagu oleks just pistoliraundi kaotanud"
+      },
+      "choices": {
+        "0": {
+          "label": "palju õnne. täna joogid ventis",
+          "reply": "* {{name}} avab virtuaalse pudeli"
+        },
+        "1": {
+          "label": "peaasi et pühapäev vaba on",
+          "reply": "pühapäev on vaba. pühapäev on püha"
+        },
+        "2": {
+          "label": "super, sa oled nüüd meie sponsor",
+          "reply": "teenin $9 tunnis. sina saad sellest $2"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Mängijal {{name}} on sünnipäev. Väike žest kaalub palju klannis, mis kohtub ainult netis.",
+      "say": {
+        "0": "nii et mul on sünnipäev",
+        "1": "mitte et keegi oleks küsinud. panen lihtsalt topicusse"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa ostab sulle mängu (${{cost}}). palju õnne",
+          "reply": "kutid. see on parim klann. ma ei nuta"
+        },
+        "1": {
+          "label": "palju õnne! kõik spämmige",
+          "reply": "* kanal ujutatakse üle: PALJU ÕNNE"
+        },
+        "2": {
+          "label": "põ. trenn kell 8",
+          "reply": "vau. see soojus. see armastus"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Lisaaeg venis hiliseks ja {{name}} peab mõne tunni pärast kooli minema. Tolleaegsed teismelised mängijad olid alati ühe hilise matši kaugusel arvutikeelust.",
+      "say": {
+        "0": "kell on 1 öösel",
+        "1": "mul on kell 8 kontrolltöö",
+        "2": "aga see oli seda väärt. enamjaolt"
+      },
+      "choices": {
+        "0": {
+          "label": "mine maga. oled selle välja teeninud",
+          "reply": "magan toolis. head ööd"
+        },
+        "1": {
+          "label": "enne üks demoanalüüs. nali. mine",
+          "reply": "hetkeks jäi mu süda seisma"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} kolib ja järgmiseks matšiks tal internetti pole. Pink võib selle mängida või ta võib proovida kuskilt mujalt mängida (pole eriti lõbus ja ta märkab, kes peale käis).",
+      "say": {
+        "0": "kolin sel nädalavahetusel",
+        "1": "interneti mees tuleb „esmaspäevast reedeni“",
+        "2": "nii et äkki reedel. äkki 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "jäta see vahele. edu kastidega",
+          "reply": "aitäh. kuulan venti telefonist. kuidagi"
+        },
+        "1": {
+          "label": "leia mõni kohvik ja mängi sealt",
+          "reply": "kohvik. hiir kastis. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Mängija {{name}} elukaaslasel on igaõhtusest CS-ist kõrini. Ajastu klassikaline draama: klann või suhe. Mida iganes sa ütled, seda ta mäletab.",
+      "say": {
+        "0": "mu kallim ütleb et kas cs või tema",
+        "1": "ütlesin „kas võin pärast matši vastata“",
+        "2": "see oli vale vastus"
+      },
+      "choices": {
+        "0": {
+          "label": "mine aja asi korda. klann on siin edasi",
+          "reply": "sul on õigus. tagasi tunni pärast. või aasta"
+        },
+        "1": {
+          "label": "võta ta venti, oleme viisakad",
+          "reply": "küsis „mis on vent“. läheb suurepäraselt"
+        },
+        "2": {
+          "label": "klann ennekõike",
+          "reply": "...teen näo, et sa seda ei öelnud"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}}, klanni vanim, mõtleb, kas see on tema viimane hooaeg. Vanemate mängijate refleksid aeglustuvad ja päriselu tõmbab tugevamini. Lubadus midagi koos taga ajada võib teda edasi hoida.",
+      "say": {
+        "0": "olen mõelnud",
+        "1": "mu refleksid pole enam need, mis 1.3 ajal",
+        "2": "äkki on see mu viimane hooaeg"
+      },
+      "choices": {
+        "0": {
+          "label": "siis võidame enne midagi",
+          "reply": "ok. üks ring veel. vanade kalade nimel"
+        },
+        "1": {
+          "label": "sa loed mängu paremini kui keegi meist",
+          "reply": "see on tõsi. ma loen küll aeglaselt"
+        },
+        "2": {
+          "label": "sinu otsus. austame seda",
+          "reply": "hindan seda. mõtlen"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}}, klanni noorim, tegi tugeva õhtu (tapud: {{k}}) ja õngitseb komplimenti. Noored mängijad arenevad kõige kiiremini, kui tunnevad toetust.",
+      "say": {
+        "0": "tappe {{k}}",
+        "1": "kas ma olen nüüd hea. ole aus. ei, ole kena"
+      },
+      "choices": {
+        "0": {
+          "label": "sa lähed päriselt heaks",
+          "reply": "SCREENSHOT TEHTUD. see läheb seinale"
+        },
+        "1": {
+          "label": "tee seda kolm õhtut järjest ja siis räägime",
+          "reply": "väljakutse vastu võetud. kolm. loen"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Klann tahab pärast tänast õhtut mängijale {{name}} hüüdnime anda. Hüüdnimed jäävad klannis külge; hea on aumärk, õel on arm.",
+      "say": {
+        "0": "{{name}} vajab hüüdnime",
+        "1": "midagi paremat kui „see, kes ei sure“"
+      },
+      "choices": {
+        "0": {
+          "label": "sein. mitte midagi ei lähe läbi",
+          "reply": "* {{name}} on nüüd tuntud kui {{name}}|wall"
+        },
+        "1": {
+          "label": "„õnneseen“",
+          "reply": "terve kanal on nõus. {{name}} ei ole"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} tegi parima õhtu ja ütles valjult välja, et mängijat {{withName}} veeti. Tõsi või mitte, see kõrvetab ja klann vaatab, kuidas sa egoga toime tuled.",
+      "say": {
+        "0": "suurepärane tiimitöö",
+        "1": "mõned meist rohkem kui teised {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "numbrid ei valeta",
+          "reply": "aitäh. numbrid on rääkinud"
+        },
+        "1": {
+          "label": "võidame viiekesi. jäta see",
+          "reply": "ok ok. see oli nali. enamjaolt"
+        },
+        "2": {
+          "label": "{{withName}} suri esimesena, et sina saaksid farmida",
+          "reply": "...see on tegelikult aus. respekt"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} ei räägi peaaegu kunagi ja nüüd on tal idee ühe käigu jaoks. Ärakuulamine annab tunde, et ta on klanni osa; ükskõikne vastus paneb ta jälle vaikima.",
+      "say": {
+        "0": "hei",
+        "1": "sori. mul tuli idee",
+        "2": "mis siis kui me feigime a-d ja tegelikult läheme a-sse"
+      },
+      "choices": {
+        "0": {
+          "label": "topeltfeik. armastan. proovime pühapäeval",
+          "label_off": "topeltfeik. armastan. proovime järgmisel hooajal",
+          "reply": "päriselt? ok. ok! joonistan paintis valmis"
+        },
+        "1": {
+          "label": "äkki hiljem",
+          "reply": "ok. sori"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} kutsus mängija {{withName}} aim_mapile 1v1. Sõbralikud kaklused lasevad auru välja; poole valimine teeb asja isiklikuks.",
+      "say": {
+        "0": "{{withName}}. aim_map. kohe",
+        "1": "kaotaja paneb nädalaks nimeks „ma kaotasin“"
+      },
+      "choices": {
+        "0": {
+          "label": "mina hostin. kõik specige",
+          "reply": "* 6 inimest liitub serveriga, et vaadata, kuidas kaks inimest mööda lasevad"
+        },
+        "1": {
+          "label": "{{withName}} võidab selle kergelt",
+          "reply": "oo nüüd läheb LAHTI"
+        },
+        "2": {
+          "label": "hoidke see pühapäevaks",
+          "label_off": "hoidke see järgmiseks hooajaks",
+          "reply": "buuuu. olgu. siis pühapäeval",
+          "reply_off": "buuuu. olgu. siis järgmisel hooajal"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} vaatas kaardil {{map}} kaotatud matši demot kolm tundi ja tahab muuta, kuidas klann seda mängib. Nõustumine teeb sellest plaani, mida botid mängus mäletavad.",
+      "say": {
+        "0": "vaatasin meie demot. kolm tundi",
+        "1": "kaotasime iga raundi, kus läksime midi",
+        "2": "iga. ühe."
+      },
+      "choices": {
+        "0": {
+          "label": "siis enam midi ei lähe. uus plaan",
+          "reply": "* teema muudetud: „MID ON LAAVA“"
+        },
+        "1": {
+          "label": "kaotasime aimi pärast, mitte midi",
+          "reply": "kolm tundi. kolm. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} hüüab plaane ja ütleb, et täna ei järginud keegi tema calle. Caller, keda ignoreeritakse, lõpetab proovimise. Seda, kes callib, saad muuta lehel „Tiim“ (jaotis „Sinu roll“).",
+      "say": {
+        "0": "callisin b. kolm teist läksid a-sse",
+        "1": "callisin save. kaks teist ostsid awpi",
+        "2": "miks ma üldse räägin"
+      },
+      "choices": {
+        "0": {
+          "label": "kõik järgivad calle, mis {{name}} teeb. arutelu pole",
+          "reply": "aitäh. b tähendab b-d"
+        },
+        "1": {
+          "label": "äkki olid callid probleem",
+          "reply": "...ok. calli siis ise"
+        },
+        "2": {
+          "label": "räägime callid enne järgmist matši läbi",
+          "reply": "koosolek. kolmapäev. võtke pliiats kaasa"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} leidis soundboardi ja mängis seda terve õhtu Ventis. Klann on lõhenenud: pooled naeravad, pooled tahavad ta kanalist välja kickida.",
+      "say": {
+        "0": "kas soundboard meeldis",
+        "1": "mul on veel 40 heli",
+        "2": "üks neist on kits"
+      },
+      "choices": {
+        "0": {
+          "label": "kits jääb. ülejäänud lähevad",
+          "reply": "kits tänab sind"
+        },
+        "1": {
+          "label": "matšide ajal soundboardi ei ole. mitte kunagi",
+          "reply": "kits nutab"
+        },
+        "2": {
+          "label": "ainult pärast matši. teenitud",
+          "reply": "diil. kits lõpuvilega"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "Mängija {{name}} moraal on madal ja ta küsib, kas teda üldse tahetakse. Madala moraaliga bot tiltib; kui see madalaks jääb, hakkavad mängijad minekut tahtma.",
+      "say": {
+        "0": "aus küsimus",
+        "1": "kas te üldse tahate mind siia klanni",
+        "2": "võite ei öelda. mul on varuklann. venna oma"
+      },
+      "choices": {
+        "0": {
+          "label": "muidugi. sa oled osa sellest",
+          "reply": "ok. ok hea. tühistan venna plaani"
+        },
+        "1": {
+          "label": "tule kohale, mängi täiega ja sa tunned seda",
+          "reply": "see pole jah. aga ok"
+        },
+        "2": {
+          "label": "kui tahad minna, ütle",
+          "reply": "...vau. ok. märgitud"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} on suurepärases tujus ja ütleb, et see on parim klann, kus ta on mänginud. Hea tuju levib: rõõmus klann mängib clutche kindlamalt.",
+      "say": {
+        "0": "räägin päriselt",
+        "1": "parim klann, kus ma kunagi olnud olen. ja ma olen olnud üheksas klannis"
+      },
+      "choices": {
+        "0": {
+          "label": "üheksas klannis?? hea, et sa siia pidama jäid",
+          "reply": "kümme on maagiline number"
+        },
+        "1": {
+          "label": "see on suuresti sinu teene",
+          "reply": "lõpeta. ok, üks veel"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} ei tunne, et teda kuulatakse: sina otsustad kõik ja tema sõna ei loe. See, kuidas mängija sinusse suhtub, mõjutab tema moraali ja seda, kas ta jääb.",
+      "say": {
+        "0": "sa ei küsi kunagi, mida ma arvan",
+        "1": "plaanide, algkoosseisude, mille iganes kohta",
+        "2": "mul on mõtteid. mõni on hea"
+      },
+      "choices": {
+        "0": {
+          "label": "aus. nüüdsest on sul sõnaõigus",
+          "reply": "ok. esimene mõte: rush b"
+        },
+        "1": {
+          "label": "keegi peab otsustama",
+          "reply": "jah. aga alati sina"
+        },
+        "2": {
+          "label": "ütle üks kohe",
+          "reply": "smoke'id. me ei kasuta kunagi smoke'e. kõik"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Sinu klann võitis täna mõlemad pistoliraundid ja {{name}} näitas teed. Pistoliraund otsustab raha järgmisteks raundideks, seega tasub märgata, kes neid võidab.",
+      "say": {
+        "0": "mõlemad pistolid",
+        "1": "glocki ja uspi gäng"
+      },
+      "choices": {
+        "0": {
+          "label": "sa oled nüüd meie pistolispetsialist",
+          "reply": "trükin visiitkaarte"
+        },
+        "1": {
+          "label": "pistolid võidavad poolajad. hea töö kõik",
+          "reply": "* kõik teevad näo, nagu oleks fragi saanud"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} tabas täna palju headshote ja arvab, et sihiku paigutus hakkas lõpuks tööle. Kiitus toidab enesekindlust; narrimine hoiab asja lõbusana.",
+      "say": {
+        "0": "sihik pea kõrgusel. terve õhtu",
+        "1": "ma ei liigutanud seda. unustasin kuidas. nüüd on see seal kinni"
+      },
+      "choices": {
+        "0": {
+          "label": "õpeta meid ka",
+          "reply": "esimene tund: ole mina"
+        },
+        "1": {
+          "label": "kinni jäänud sihik. jäta nii",
+          "reply": "ei puutu enam kunagi hiirt"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} arvab, et klann alustab matše külmalt, ja tahab enne iga matšiõhtut soojendust. Nõustumine teeb sellest plaani, mida botid mäletavad.",
+      "say": {
+        "0": "kaotame igal nädalal esimesed viis raundi",
+        "1": "dm server, 20 minutit enne iga matši",
+        "2": "vabandusi ei ole. võtke aim kaasa"
+      },
+      "choices": {
+        "0": {
+          "label": "soojendus on kohustuslik. alates pühapäevast",
+          "label_off": "soojendus on kohustuslik. alates järgmisest hooajast",
+          "reply": "* teema muudetud: „DM 8:40. OLGE KOHAL“"
+        },
+        "1": {
+          "label": "me soojeneme esimesel poolajal",
+          "reply": "jah. see ongi probleem"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} tahab sel nädalal trenni vahele jätta. Ei ole tuju. Vaba õhtu võib moraali aidata, aga klann märkab, kes kohale tuleb.",
+      "say": {
+        "0": "jätan kolmapäeva vahele",
+        "1": "lihtsalt pole sel nädalal tuju"
+      },
+      "choices": {
+        "0": {
+          "label": "võta. tule värskena tagasi",
+          "reply": "aitäh. pühapäeval tagasi, luban",
+          "reply_off": "aitäh. järgmisel hooajal tagasi, luban"
+        },
+        "1": {
+          "label": "tule ikkagi. see aitab rohkem kui arvad",
+          "reply": "olgu. tulen ja olen pahur"
+        },
+        "2": {
+          "label": "jäta vahele ja keegi teine alustab",
+          "reply": "vau. ok. olen kohal"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} on igal õhtul aim-kaarte grindinud ja see paistab välja. Raske töö väärib märkamist, muidu see vaikselt lõpeb.",
+      "say": {
+        "0": "aim_map igal õhtul sel nädalal",
+        "1": "kaks tundi õhtus",
+        "2": "mu randmel on nüüd iseloom"
+      },
+      "choices": {
+        "0": {
+          "label": "paistab välja. olen uhke sinu üle",
+          "reply": "ok, siis oli see seda väärt"
+        },
+        "1": {
+          "label": "kõik tulge täna aim_mapile. {{name}} ootab",
+          "reply": "* 4 inimest liitub aim_mapiga. 3 lahkuvad 5 minuti pärast"
+        },
+        "2": {
+          "label": "lase randmel enne pühapäeva puhata",
+          "label_off": "lase randmel järgmise hooajani puhata",
+          "reply": "ranne on sinuga nõus"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} on pingil ja juhib tähelepanu, et keegi algkoosseisus on külmas vormis. Talle koha andmine jätab järgmisest matšist välja kõige külmemas vormis põhimängija.",
+      "say": {
+        "0": "ei taha olla see tüüp",
+        "1": "aga keegi algkoosseisus on jääkülm",
+        "2": "ja mina olen soe. väga soe. olen röstsai"
+      },
+      "choices": {
+        "0": {
+          "label": "järgmises matšis oled sees",
+          "reply": "RÖSTSAI ON SEES"
+        },
+        "1": {
+          "label": "algkoosseis jääb. ole valmis",
+          "reply": "valmis. alati valmis. nagu röstsai"
+        },
+        "2": {
+          "label": "võida järgmine scrim ja koht on sinu",
+          "reply": "diil. scrimirežiim sees"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} ajas limonaadi klaviatuurile ja W-klahv jääb kinni. Kinni jääva klahviga strafe'imine pole lõbus; klannikassa võiks uue klaviatuuri kinni maksta.",
+      "say": {
+        "0": "ajasin limonaadi klaviatuurile",
+        "1": "w jääb nüüd kinni",
+        "2": "kõnnin igavesti edasi. nagu kangelane. või bot"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa ostab sulle klaviatuuri (${{cost}})",
+          "reply": "selle sees pole limonaadi. luksus"
+        },
+        "1": {
+          "label": "võta klahv lahti ja puhasta ära",
+          "reply": "klahv on nüüd kuskil mu vaibas"
+        },
+        "2": {
+          "label": "rush b. w on selleks loodud",
+          "reply": "üks suund. ei kahetse midagi"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} mängib klanni tasemest kõrgemalt ja teab seda. Suuremad klannid märkavad selliseid mängijaid; see, kui väga ta end siin hinnatuna tunneb, otsustab, kas ta neid kuulab.",
+      "say": {
+        "0": "inimesed lisavad mind kogu aeg msn-is",
+        "1": "klannid kõrgemast divisjonist",
+        "2": "ma pole vastanud. veel"
+      },
+      "choices": {
+        "0": {
+          "label": "me tõuseme koos. jää",
+          "reply": "ok. üks hooaeg. lähme üles"
+        },
+        "1": {
+          "label": "sinu otsus. mul oleks kahju sind kaotada",
+          "reply": "see tähendab tegelikult palju"
+        },
+        "2": {
+          "label": "mine, kui arvad, et nad on paremad",
+          "reply": "...seda ma ei oodanud"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "Mängijal {{name}} on nõrgad närvid ja ta tiltis pärast kaotust: ragequitis pubimängust ja keegi postitas chatilogi üles. Tilt on ka bottidel päris ja see paistab clutchides.",
+      "say": {
+        "0": "keegi postitas mu pubichati foorumisse",
+        "1": "ma ei öelnud midagi halba",
+        "2": "ütlesin 47 halba asja. suurte tähtedega"
+      },
+      "choices": {
+        "0": {
+          "label": "hinga pärast kaotusi. jaluta natuke",
+          "reply": "jalutan. ümber oma tooli. algus seegi"
+        },
+        "1": {
+          "label": "47? amatöör. olen näinud 60",
+          "reply": "järgmine kord on rekord minu"
+        },
+        "2": {
+          "label": "sa esindad klanni. korista ära",
+          "reply": "ok. vabandan suurte tähtedega"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} proovis tõsises raundis bunnyhoppi ja hüppelasku ning suri eputades. Stiil on lõbus; kapten otsustab, kui palju seda klann endale lubada saab.",
+      "say": {
+        "0": "ok see jumpshot PIDI pihta minema",
+        "1": "hitbox võlgneb mulle vabanduse"
+      },
+      "choices": {
+        "0": {
+          "label": "tee uuesti. ühel päeval läheb pihta",
+          "reply": "see on õige vaim. hitbox kardab mind"
+        },
+        "1": {
+          "label": "jumpshotid pubides, mitte matšides",
+          "reply": "igav. olgu. maandatud"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Condition Zero tuli just välja. Sellel on oma botid ja uus välimus, aga liigamängud jäävad 1.6 peale. {{name}} tahab teada, kas klannile see korda läheb.",
+      "say": {
+        "0": "condition zero on väljas",
+        "1": "bottidel on NIMED. üks kutsus mind kämperiks",
+        "2": "kas mängime seda või oleme 1.6 maja"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 maja. cz on bottide jaoks",
+          "reply": "* teema muudetud: „AINULT 1.6. cz mängijad saavad bot_kicki“"
+        },
+        "1": {
+          "label": "mängi seda treeningõhtutel, miks mitte",
+          "reply": "diil. ütlen botile nimega Ringo, et saatsid tervisi"
+        },
+        "2": {
+          "label": "desinstalli enne, kui see su aimi ära rikub",
+          "reply": "see on teine mootoriharu, mu aim on korras. vist"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Uus 1.6 patch muutis, kuidas lasud registreeruvad, ja {{name}} ütleb, et AWP tundub imelik. Mängijad süüdistasid patche kõiges; enesekindlus on pool aimist, seega mõjutab sinu vastus moraali.",
+      "say": {
+        "0": "valve lükkas patchi välja",
+        "1": "mu awpi lasud lähevad kaader hiljem. ma TUNNEN seda",
+        "2": "lasin talle näkku ja ta kõndis pommi juurde"
+      },
+      "choices": {
+        "0": {
+          "label": "patch on süüdi. kõigi awp on katki",
+          "reply": "aitäh. lõpuks üks normaalne inimene"
+        },
+        "1": {
+          "label": "tund aega aim_mapi. siis ütle, et patch on süüdi",
+          "reply": "olgu. aga kui patch on süüdi, tahan seda kirjalikult"
+        },
+        "2": {
+          "label": "postita foorumisse koos demoga, nad parandavad ära",
+          "reply": "postitatud. juba 3 vastust. kaks ütlevad „õpi aimima“"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} luges foorumist „salajastest“ rate-seadetest, mis teevad hitboxid suuremaks. Igal klannil oli pärast kaotust üks selline. See on ohutu, aga sellega kaasaminek või pilkamine muudab, kuidas ta sinusse suhtub.",
+      "say": {
+        "0": "ok kuulake. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "JA ex_interp 0.01. hitboxid on sõna otseses mõttes suuremad",
+        "2": "sellepärast me kaotasimegi. nende rate'id olid paremad"
+      },
+      "choices": {
+        "0": {
+          "label": "kõik pange see paika. mis see ikka teeb",
+          "reply": "* teema muudetud: „rate 25000 või rate GTFO“"
+        },
+        "1": {
+          "label": "kaotasime, sest kõndisime 9 korda awpi ette",
+          "reply": "...see on ka üks teooria"
+        },
+        "2": {
+          "label": "testi enne scrimis. siis usun",
+          "reply": "teadus. austan"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Liiga tahtis igalt mängijalt esimese isiku demosid, mida hoitakse protesti puhuks. Täna ei salvestanud keegi ja võit klanni {{vs}} üle oli nii napp, et nad võivad protesti esitada.",
+      "say": {
+        "0": "kas keegi salvestas demo",
+        "1": "keegi",
+        "2": "selge. oleme usalduse klann"
+      },
+      "choices": {
+        "0": {
+          "label": "kõik bindivad recordi klahvi peale. alates kohe",
+          "reply": "bind f10 \"record match\". tehtud. ükskord ometi"
+        },
+        "1": {
+          "label": "nad ei protesti. rahu",
+          "reply": "kuulsad viimased sõnad, ajaloo jaoks logitud"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Liiga {{league}} tahab panna järgmisele matšile klanni {{nextVs}} vastu HLTV-relee, et inimesed saaksid vaadata (viivitusega, et keegi ei saaks ghostida). Vaatajad kasvatavad su klanni nime; samas näevad inimesed iga viga.",
+      "say": {
+        "0": "[{{league}}] Teie matš klanni {{nextVs}} vastu on valitud HLTV-relee kaudu näitamiseks.",
+        "1": "[{{league}}] Mõlemad tiimid peavad nõustuma. Viivitus 90 sekundit. Vastake siin."
+      },
+      "choices": {
+        "0": {
+          "label": "oleme nõus. las vaatavad",
+          "reply": "[{{league}}] Kinnitatud. 64 kohta. Ghostimine on keelatud."
+        },
+        "1": {
+          "label": "ei aitäh, mängime parem rahus",
+          "reply": "[{{league}}] Teadmiseks võetud. Relee läheb teisele matšile."
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Klanni häälserveri rent hakkab lõppema. Ventrilot rentis enamik klanne; TeamSpeaki sai tasuta kellegi arvutis käitada, kui see arvuti sees püsis. Hääleside otsustab raunde, seega pole see tühiasi.",
+      "say": {
+        "0": "venti rent saab otsa. $10",
+        "1": "või panen teamspeaki oma arvutisse tasuta käima",
+        "2": "mu arvutis käib ka ema meil. valige targalt"
+      },
+      "choices": {
+        "0": {
+          "label": "pikenda venti (${{cost}}). matšiõhtul üllatusi ei taha",
+          "reply": "pikendatud. sama parool. ikka „parool“"
+        },
+        "1": {
+          "label": "teamspeak sinu arvutis. hoiame raha kokku",
+          "reply": "ok. keegi ei restardi mu arvutit. keegi. EMA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} kirjutas klannikanali jaoks mIRC-i skripti. Kanalid elasid nende skriptide peal: automaatsed tervitused, kickibotid, scrimiteadustajad. Just sellised asjad teevad klannist klanni.",
+      "say": {
+        "0": "kirjutasin skripti",
+        "1": "!scrim postitab meie scrimisoovi korraga 4 kanalisse",
+        "2": "!rushb kickib igaühe, kes ütleb rush b. mind on see juba kaks korda kickinud"
+      },
+      "choices": {
+        "0": {
+          "label": "pane see botti. see on ilus",
+          "reply": "* LonerBot määrab režiimi +o LonerBot. algab"
+        },
+        "1": {
+          "label": "jäta alles. rush b kick eemalda",
+          "reply": "rush b kick on kogu mõte aga ok"
+        },
+        "2": {
+          "label": "eelmine kord sai skripti pärast terve klann võrgust bänni",
+          "reply": "see oli teine skript. halvem skript"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Klann, keda sa ei tunne, tahab imelike tingimustega pcw-d (practice clan war: scrim). Juhuslike scrimide vastuvõtmine kasvatab su nime scene'is ja hoiab klanni teravana; äraütlemine maksab ainult heatahtlikkust.",
+      "say": {
+        "0": "pcw? 5v5 inferno, meie server, mr12",
+        "1": "meil 2 uut kutti, nad on 13 aga väga head. ei cheati lubame"
+      },
+      "choices": {
+        "0": {
+          "label": "sobib. saada ip",
+          "reply": "<xX_Pande_Xx> aitäh!! pw on „pande“. ära kellelegi ütle"
+        },
+        "1": {
+          "label": "ei aitäh, meil on täis",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "ainult kui 13-aastased meile armu annavad",
+          "reply": "<xX_Pande_Xx> nad ütlevad et ei luba midagi"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Keegi nägi mängijat {{name}} idlimas kanalis #findclan, kus mängijad uut tiimi otsivad. See võib olla mitte midagi või vaatab {{name}} ringi. See, kuidas sa selle jutuks võtad, muudab, kuidas ta sinusse suhtub.",
+      "say": {
+        "0": "enne kui küsid. jah ma olen #findclan-is",
+        "1": "olen 30 kanalis. olen #knitting-us",
+        "2": "ma ei lahku. vist"
+      },
+      "choices": {
+        "0": {
+          "label": "kui midagi on valesti, ütle mulle esimesena",
+          "reply": "...ok. midagi pole valesti. enamjaolt. aitäh"
+        },
+        "1": {
+          "label": "lahku #findclan-ist või siit",
+          "reply": "* {{name}} lahkus kanalilt #findclan (ok ok, rahu)"
+        },
+        "2": {
+          "label": "lol vahet pole",
+          "reply": "lahe. lahe lahe"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Keegi klannist {{rival}} ujutas su klanni lehe külalisraamatu üle. Külalisraamatusõjad olid scene'i spordiala. Vastulöök kütab rivaalitsemist; vaikne koristamine näeb stiilsem välja.",
+      "say": {
+        "0": "meie külalisraamatus on 41 uut postitust",
+        "1": "kõik klannilt {{rival}}",
+        "2": "üks on lihtsalt sõna „noobid“ ja midi juures"
+      },
+      "choices": {
+        "0": {
+          "label": "mine kirjuta nende omasse. 42 korda",
+          "reply": "kohe. panen pikema midi juurde"
+        },
+        "1": {
+          "label": "kustuta ära ja pane captcha peale",
+          "reply": "kustutatud. captcha on kassi pilt. edu"
+        },
+        "2": {
+          "label": "jäta. see on tasuta liiklus",
+          "reply": "külastusloendur tõusis 41 võrra. oleme praktiliselt kuulsad"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} tegi klanni kodulehe uueks ja tahab paremat hostingut, et see enam maha ei käiks. Klanni leht oli su nägu scene'is. Maksmine käib kassast.",
+      "say": {
+        "0": "uus leht on üleval",
+        "1": "seal on splash page, flash intro ja koosseis koos meie vanustega",
+        "2": "tasuta host käib küll iga õhtu kell 8 maha. päris hosting $20"
+      },
+      "choices": {
+        "0": {
+          "label": "maksa host ära (${{cost}}). näeb super välja",
+          "reply": "makstud. nüüd on külastusloendur ka. meil on 3 külastust. kõik minu"
+        },
+        "1": {
+          "label": "viska flash intro ära ja tasuta host sobib küll",
+          "reply": "intro on 40 sekundit kunsti aga ok"
+        },
+        "2": {
+          "label": "keegi ei loe klannilehti",
+          "reply": "ebaviisakas. 3 inimest loevad"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Scene'i uudisteleht avaldas ennustused ja ei andnud su klannile klanni {{nextVs}} vastu peaaegu mingit šanssi. Mahakandmine võib klanni üles kütta või pähe ronida.",
+      "say": {
+        "0": "fragwire ennustused on üleval",
+        "1": "{{nextVs}} 80%, meie 20%",
+        "2": "kommentaaris on „kes“"
+      },
+      "choices": {
+        "0": {
+          "label": "prindi välja. teibi monitori külge",
+          "reply": "prinditud. printer nuttis aga tehtud"
+        },
+        "1": {
+          "label": "ennustusi kirjutavad tüübid, kes istuvad 3 kanalis",
+          "reply": "tõsi. üks neist on meie omas"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} sattus pärast tänast õhtut liiga foorumis flame'isõtta. Avalikud tülid toovad tähelepanu ja adminid jagavad hoiatusi. Su klanni nimi on iga postituse küljes.",
+      "say": {
+        "0": "ok nii et seal on üks thread",
+        "1": "võimalik et kirjutasin ühele tüübile teisest linnast „tule mu juurde“",
+        "2": "nüüd lk 6. inimesed postitavad popkorni gife"
+      },
+      "choices": {
+        "0": {
+          "label": "sul on õigus. võida see thread",
+          "reply": "lk 9 me tuleme"
+        },
+        "1": {
+          "label": "logi välja. las tulemustabel räägib",
+          "reply": "login välja. pärast veel üht vastust"
+        },
+        "2": {
+          "label": "muuda postitus „gg“-ks ja lahku legendina",
+          "reply": "muudetud. inimesed on segaduses. töötab"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} monteerib YouTube'i jaoks klanni fragmovie't: aegluubis, rokilaul, tänane clutch. Fragmoviede kaudu märgati klanne; tegemiseks on vaja kõigi demosid.",
+      "say": {
+        "0": "teen fragmovie't",
+        "1": "mul on vaja kõigi demosid ja laulu mis pole linkin park",
+        "2": "olgu. tuleb linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "kõik saatke täna demod",
+          "reply": "aegluubid tulevad ILLEGAALSED"
+        },
+        "1": {
+          "label": "tee see pärast hooaega",
+          "reply": "ok aga clutch on siis juba vana"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Mängija {{name}} Xfire'i profiil ütleb, et ta mängis sel nädalal 61 tundi. Pubide grindimine tegi inimesed paremaks ja põletas nad läbi. Moraal muudab bottide mängu.",
+      "say": {
+        "0": "xfire ütleb sel nädalal 61 tundi",
+        "1": "kas see on palju",
+        "2": "ma ei mäleta kolmapäeva"
+      },
+      "choices": {
+        "0": {
+          "label": "võta päev vabaks. mine õue. see on päris",
+          "reply": "õues on kohutav graafika aga ok"
+        },
+        "1": {
+          "label": "järgmine nädal 62. ronime",
+          "reply": "mu toolil on nüüd lohk. alaline"
+        },
+        "2": {
+          "label": "tunnid ei loe, kui see pole trenn meiega",
+          "reply": "aus. 58 neist oli deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} avastas, et teda pole mängija {{withName}} MySpace'i Top 8-s. See on rumal, aga just nii said alguse päris klannitülid. Kelle poolele sa asud, liigutab mõlema suhtumist sinusse.",
+      "say": {
+        "0": "{{withName}} pani oma top 8-sse kassi",
+        "1": "KASSI. mind seal pole. kass ei mängi isegi cs-i"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, paranda oma top 8 ära",
+          "reply": "õiglus"
+        },
+        "1": {
+          "label": "kass on selle välja teeninud",
+          "reply": "uskumatu"
+        },
+        "2": {
+          "label": "tee klannile leht. kõik viis igaühe top 8-sse",
+          "reply": "* teema muudetud: „top 8 on AINULT KLANNILE. kassid saavad top 9“"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} tahab kodus LAN-pidu teha: kõik veavad nädalavahetuseks oma arvuti kohale. Klannid, kes ühes toas mängisid, said tihedamaks; pitsaraha tuleb kassast.",
+      "say": {
+        "0": "laupäeval lan-pidu minu juures",
+        "1": "võtke oma arvuti, monitor ja pikendusjuhe kaasa",
+        "2": "mul on üks switch ja kaksteist porti. kõik on korras"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa ostab pitsa (${{cost}})",
+          "reply": "* teema muudetud: „LAN LAUPÄEVAL. ÄRGE UNUSTAGE JÄLLE TOITEJUHET“"
+        },
+        "1": {
+          "label": "olen sees. igaüks toob oma söögi",
+          "reply": "keegi toob ainult mountain dew'd. me teame kes"
+        },
+        "2": {
+          "label": "sel nädalal ei saa",
+          "reply": "ok. switch igatseb sind"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Kohaliku LAN-kohviku omanik nägi klanni tulemust ja tahab, et su klann kannaks mõnda aega tagis kohviku nime. Suures osas maailmast oligi kohvik scene; sellised väikesed diilid hoidsid klanne elus.",
+      "say": {
+        "0": "tere. mina olen Ivan, mul on nurgal kohvik",
+        "1": "te panete serveris nimesse [cafe], mina annan teie klannile $20 krediiti",
+        "2": "ja tasuta tee. tee on väga halb aga tasuta"
+      },
+      "choices": {
+        "0": {
+          "label": "diil. $20 ja halb tee",
+          "reply": "hea. tee ootab. tee ootab alati"
+        },
+        "1": {
+          "label": "aitäh, aga hoiame oma tagi puhtana",
+          "reply": "ok. pakkumine on lahti. tee ka lahti"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Suure talvise LAN-i jaoks on online-kvalifikatsioon. Osalustasu tuleb kassast. Klannil on võiduseeria; minek tõstab klanni, vahelejätmine hoiab raha kindlalt alles.",
+      "say": {
+        "0": "talvise lani online-kvalifikatsioon sel nädalavahetusel",
+        "1": "osavõtt $25. võitja saab lennupiletid",
+        "2": "oleme praegu kuumad. ütlen lihtsalt"
+      },
+      "choices": {
+        "0": {
+          "label": "oleme sees (${{cost}})",
+          "reply": "* teema muudetud: „KVALIFIKATSIOON LAUPÄEVAL KELL 14. reedel magage. MAGAGE“"
+        },
+        "1": {
+          "label": "sel aastal mitte. liiga ennekõike",
+          "reply": "aus. järgmisel aastal oleme kõigi probleem"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Matšid läksid 2004. aasta lõpu paiku MR12-lt (24 raundi) üle MR15-le (30 raundi). Pikemad matšid soosivad stabiilsemat klanni ja väsitavad kõiki.",
+      "say": {
+        "0": "nüüd mr15. kolmkümmend raundi",
+        "1": "mu ranne esitas liigale kaebuse",
+        "2": "mul läheb vaja teist energiajooki. vähemalt"
+      },
+      "choices": {
+        "0": {
+          "label": "rohkem raunde, rohkem aega tagasi tulla",
+          "reply": "positiivne. proovin. mu ranne mitte"
+        },
+        "1": {
+          "label": "jaga jõudu. enne 10. raundi kangelastegusid ei tee",
+          "reply": "enne 10. raundi kangelastegusid ei tee. kirjutan käe peale"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Liiga muutis kaardivalikut: vana lemmik on väljas ja uus kaart sees. Mängijatel on oma kaardid ja ühe kaotamine kõrvetab.",
+      "say": {
+        "0": "nad võtsid milli poolist välja",
+        "1": "tuscan on sees. tuscan on mill päikeseloojanguga",
+        "2": "mul oli millil koht. ilus koht"
+      },
+      "choices": {
+        "0": {
+          "label": "leia see koht tuscanil üles. see on seal",
+          "reply": "...see ON seal. natuke oranžim, aga on"
+        },
+        "1": {
+          "label": "uus kaart, kellelgi pole veel plaane. meie võimalus",
+          "reply": "tõsi. kõik on võrdselt eksinud"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "Klannil {{vs}} oli mängija, kellest keegi polnud kuulnud ja kes lõi laineid. Madalamates divisjonides kahtlustati smurfe (head mängijad uute nimede all). Tõenditeta kaebamine võib jätta mulje, et klann ei oska kaotada.",
+      "say": {
+        "0": "kes oli nende lurker",
+        "1": "konto tehtud teisipäeval. 31 tappu",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "kaeba adminitele",
+          "reply": "* [league] Kaebus on vastu võetud. Palun esitage tõendid."
+        },
+        "1": {
+          "label": "või on ta lihtsalt hea. järgmine kord saame ta kätte",
+          "reply": "olgu. aga ma panen ta nime kirja"
+        },
+        "2": {
+          "label": "ütle seda #find-a-scrim-is",
+          "reply": "nad vastavad. see läheb suurepäraselt"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "Mängijal {{name}} oli raske õhtu ja ta arvab, et keegi klannist {{vs}} kasutas walli (nägi läbi seinte). Tollal sai avalik süüdistaja ise mängukeelu; õige käik oli vaikne demo ülevaatus.",
+      "say": {
+        "0": "nende tüüp prefire'is mind läbi kasti",
+        "1": "iga raund. sama kast",
+        "2": "wall. peab olema"
+      },
+      "choices": {
+        "0": {
+          "label": "saada mulle demo, ma esitan selle",
+          "reply": "saadan. tick 4400, vaata ta sihikut"
+        },
+        "1": {
+          "label": "või lõpeta iga raund sama kasti peekimine",
+          "reply": "...see kast oli minu koht"
+        },
+        "2": {
+          "label": "raske õhtu. maga. see on üks matš",
+          "reply": "ok. arvan ikka et ta wallis. lähen magama"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Liigareeglid nõudsid kuvatõmmise raundi: mõlemad tiimid enne kumbagi poolaega kaardi keskel, tulemustabel lahti, et tõestada, kes mängis. Su klann unustas need pärast võitu klanni {{vs}} üle üles laadida.",
+      "say": {
+        "0": "[{{league}}] Teie matši kuvatõmmised klanni {{vs}} vastu puuduvad.",
+        "1": "[{{league}}] Laadige need üles 24 tunni jooksul, vastasel juhul võidakse tulemus tühistada."
+      },
+      "choices": {
+        "0": {
+          "label": "laen kohe üles. sori",
+          "reply": "[{{league}}] Kätte saadud. Tulemus on kinnitatud."
+        },
+        "1": {
+          "label": "võitsime ausalt. screenid ei loe",
+          "reply": "[{{league}}] Reeglid on reeglid. Teie klannile on tehtud hoiatus."
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} tahab liigamatšides kasutada kohandatud AWP skini. Enamik liigasid lubas ainult vaikemudeleid (ere skin võib mängijamudeli peita). Ei ütlemine on ohutu; lubamine võib tuua hoiatuse.",
+      "say": {
+        "0": "sain uue awp skini",
+        "1": "see on kuldne. leekidega",
+        "2": "see teeb mind 20% paremaks. see on teadus"
+      },
+      "choices": {
+        "0": {
+          "label": "ainult pubides. liigas vaikimisi",
+          "reply": "ok. leegid ootavad mind"
+        },
+        "1": {
+          "label": "keegi ei kontrolli skine. lase käia",
+          "reply": "leegid tänavad sind"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} tegi klanni logost spray. Sprayga kirjutati serverile oma nimi alla. Väike asi, mis teeb klannist klanni.",
+      "say": {
+        "0": "tegin meile spray",
+        "1": "see on logo aga tal on päikeseprillid"
+      },
+      "choices": {
+        "0": {
+          "label": "kõik kasutavad seda. sprayge iga plats täis",
+          "reply": "* teema muudetud: „spray või sa pole klannis“"
+        },
+        "1": {
+          "label": "lahe. prillid maha",
+          "reply": "prillid on nüüd klann. sori"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Varased liigareeglid keelasid pausid: paus võis maksta raundi. {{name}} pani pausi, kui telefon helises, ja arvab, et see maksis matši. Aus või mitte, sinu vastus jääb talle meelde.",
+      "say": {
+        "0": "selle pausi kohta",
+        "1": "ema helistas. lauatelefonile. lauatelefonile EI SAA mitte vastata",
+        "2": "adminid ütlesid et see maksis meile raundi"
+      },
+      "choices": {
+        "0": {
+          "label": "tõmba matšiõhtul telefon seinast",
+          "reply": "tõmban. ta arvab et ma surin"
+        },
+        "1": {
+          "label": "üks raund ei kaotanud seda matši. meie kaotasime",
+          "reply": "...aitäh. tõmban ikka seinast"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Mängija {{name}} vanemad lõpetasid püsiühenduse. Sissehelistamisega läheb ping 40-lt 250-le ja keegi ei taba midagi. Kassa võiks kuu aega DSL-i kinni maksta.",
+      "say": {
+        "0": "halvad uudised",
+        "1": "vanemad lõpetasid dsl-i ära. tunnistus tuli",
+        "2": "olen 56k peal. ma kuulen internetti"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa maksab kuu aega dsl-i (${{cost}})",
+          "reply": "sa oled kangelane. ma õpin ka. natuke"
+        },
+        "1": {
+          "label": "paranda hinded, saad dsl-i tagasi",
+          "reply": "ok. algebra vs dust2. selle raundi võidab algebra"
+        },
+        "2": {
+          "label": "ping 250 on lihtsalt raskem raskusaste",
+          "reply": "minust saab esimene, kes laseb inimesi minevikust"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} on vormist väljas ja süüdistab hiirt. Kuulhiir uute optiliste vastu oli päris vaidlus. Uus hiir kassast tõstab rohkem moraali kui aimi.",
+      "say": {
+        "0": "see on hiir",
+        "1": "kuulis on karvu. puhastasin, tuli veel karvu",
+        "2": "uued optilised ei hüple. ütlen lihtsalt"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa ostab optilise (${{cost}})",
+          "reply": "enam karvu pole. uus ajastu"
+        },
+        "1": {
+          "label": "asi pole hiires",
+          "reply": "natuke on ikka hiires"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} tahab oma suure CRT õhukese LCD vastu vahetada. Mängijad vandusid 100 Hz CRT-de nimel; varased LCD-d määrisid pilti. See on peamiselt vaidlus, aga inimestele läheb see korda.",
+      "say": {
+        "0": "mõtlen lcd ostmise peale",
+        "1": "see on lame. mu laual oleks RUUMI",
+        "2": "mu crt kaalub rohkem kui mina"
+      },
+      "choices": {
+        "0": {
+          "label": "crt 100hz peal kuni see sureb",
+          "reply": "olgu. see elab meid kõiki üle"
+        },
+        "1": {
+          "label": "osta ära. lauaruum on buff",
+          "reply": "ghosting on... kunstiline. armastan"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Mängija {{name}} kõrvaklappide mikker läks katki, nii et täna kirjutati callid chatti. Kirjutatud callid jõuavad hilja. Odav headset kassast parandab asja.",
+      "say": {
+        "0": "mu mikker suri 3. raundis",
+        "1": "kirjutasin neliteist korda „b“",
+        "2": "keegi ei lugenud. nägin kuidas te kõik a-sse läksite"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa ostab headseti (${{cost}})",
+          "reply": "tellitud. sellel on tuluke. ilus tuluke"
+        },
+        "1": {
+          "label": "teibi seniks kokku",
+          "reply": "teibin. kõlab nagu oleksin tunnelis. b-tunnelis"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Hobikommentaator tahab su klanni matši klanni {{nextVs}} vastu internetiraadios kommenteerida. Kommentaarid tõid tollal kuulajaid ja mainet ning natuke survet.",
+      "say": {
+        "0": "hei! teen oma raadiostriimis shoutcasti",
+        "1": "kuulab umbes 200 inimest. vahel 210",
+        "2": "kas võin teie järgmist matši castida? hääldan nimed õigesti, luban"
+      },
+      "choices": {
+        "0": {
+          "label": "sobib. hääldage meie nimed õigesti",
+          "reply": "harjutan. valjult. toakaaslane on vaimustuses"
+        },
+        "1": {
+          "label": "ei aitäh, mängime vaatajateta paremini",
+          "reply": "sain aru. äkki play-off'is"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Üks klann online-ladderi lehel kutsus su klanni ladderimatšile: üks kaart nende serveris, kohe pärast tänast õhtut. Ladderid olid scene'i kõrvalmäng: reitinguga, avalikud ja trash talki täis. Vastuvõtmine (ja võit) kasvatab su nime; eiramine on ka okei.",
+      "say": {
+        "0": "kutsusin teie klanni ladderi lehel välja",
+        "1": "võtke vastu või te kardate. sellised on reeglid"
+      },
+      "choices": {
+        "0": {
+          "label": "olgu. üks kaart, kohe",
+          "reply": "gg. ladderi järgi olete nüüd meist eespool. varsti revanš"
+        },
+        "1": {
+          "label": "meil on liigaga tegemist",
+          "reply": "KARDAVAD. ladderil kirjas"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Väike firma, mis klannile Venti serverit rentis, kadus koos makstud kuuga. Odavad hostid tegid nii. Uus server maksab kassast; ilma selleta kannatab suhtlus.",
+      "say": {
+        "0": "vent on maas",
+        "1": "hosti kodulehel on nüüd koera pilt",
+        "2": "ma arvan et nad on läinud. meie rahaga. ja koeraga"
+      },
+      "choices": {
+        "0": {
+          "label": "rendi päris hostilt (${{cost}})",
+          "reply": "renditud. sellel on telefoninumber. see heliseb"
+        },
+        "1": {
+          "label": "seniks tasuta teamspeak kellegi arvutis",
+          "reply": "pakun oma arvutit. see on enamjaolt ventilaatorid"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} vaatas tasavägise kaotuse demot klanni {{vs}} vastu ja tahab analüüsiõhtut. Klannid, kes oma demosid vaatasid, läksid paremaks; samas tähendab see oma vigadest kuulmist.",
+      "say": {
+        "0": "vaatasin demo ära",
+        "1": "kaotasime kaardi {{map}} nelja raundiga. nelja",
+        "2": "homme analüüsiõhtu? võtke snäkid ja paks nahk kaasa"
+      },
+      "choices": {
+        "0": {
+          "label": "homme. kõik venti",
+          "reply": "võtan laserkursori kaasa. ekraani jaoks"
+        },
+        "1": {
+          "label": "me teame, mis valesti läks. järgmine matš",
+          "reply": "ok. panen lihtsalt ajatemplid topicusse"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Foorumithread väidab, et su klann on lagunemas. Sellised kuulujutud lõpetasid päris klanne, kui inimesed neid uskuma hakkasid. Sinu vastus seab kanalis meeleolu.",
+      "say": {
+        "0": "seal on thread, et me läheme laiali",
+        "1": "keegi ütleb et kaks meist on juba teise klanniga liitunud",
+        "2": "kontrollisin. kõik on siin. ma arvan"
+      },
+      "choices": {
+        "0": {
+          "label": "postita koosseis. me ei lähe kuhugi",
+          "reply": "postitatud. thread lukus. draama läbi"
+        },
+        "1": {
+          "label": "las räägivad. vastame pühapäeval",
+          "label_off": "las räägivad. vastame järgmisel hooajal",
+          "reply": "* teema muudetud: „ME EI LÄHE LAIALI (me kaotame, see on teine asi)“"
+        },
+        "2": {
+          "label": "kas keegi päriselt mõtleb selle peale?",
+          "reply": "...keegi ei ütle tükk aega midagi"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Klann teisest riigist tahab scrimi. Ping on ühele poolele kohutav, aga riikidevahelised scrimid viisid su nime kaugemale.",
+      "say": {
+        "0": "hallo saksamaalt. scrim? 5v5 dust2",
+        "1": "meil on teieni 120 pingi. oleme harjunud. me kannatame hästi"
+      },
+      "choices": {
+        "0": {
+          "label": "teie server või meie, valige ise",
+          "reply": "danke, te olete lahked. meie server. seekord kannatate teie"
+        },
+        "1": {
+          "label": "liiga suur ping, sori",
+          "reply": "ok. äkki kunagi suurel lanil"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} vedas oma lõunaraha peale kihla, et klann võidab järgmisel nädalal klanni {{nextVs}}. Väike kihlvedu teeb matši talle olulisemaks.",
+      "say": {
+        "0": "vedasin koolis ühe kutiga lõunaraha peale kihla et võidame klanni {{nextVs}}",
+        "1": "terveks nädalaks",
+        "2": "nii et peame võitma või ma nälgin"
+      },
+      "choices": {
+        "0": {
+          "label": "me toidame sind. luban",
+          "reply": "võtan sind sõnast kinni. mu kõht ka"
+        },
+        "1": {
+          "label": "ära kunagi meie peale kihla vea",
+          "reply": "vau. enesekindlus. märgitud"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} tahab enne play-off'i bootcampi: nädalavahetus ühes toas, terve päev trenni. Bootcampidega valmistusid parimad klannid. Toit ja kütus tulevad kassast.",
+      "say": {
+        "0": "play-off on lähedal",
+        "1": "bootcamp minu juures. reedest pühapäevani",
+        "2": "toiduks on vaja $30 või sööme mu helbeid. kõik ära"
+      },
+      "choices": {
+        "0": {
+          "label": "teeme ära. kassa maksab (${{cost}})",
+          "reply": "* teema muudetud: „BOOTCAMP REEDEL. võtke padjad kaasa. ja cfg-d“"
+        },
+        "1": {
+          "label": "online-trennist piisab",
+          "reply": "ok. helbed on päästetud"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} räägib jälle beetalugusid: modi vanad ajad. Nooremad mängijad pööritavad silmi, aga kuulamine ei maksa midagi.",
+      "say": {
+        "0": "beta 5 ajal sai osta deagle'i ja inimesi ühe lasuga maha võtta",
+        "1": "ja kaartidel polnud tekstuure. kasutasime kujutlusvõimet",
+        "2": "tänapäeva lapsed oma töötava netcode'iga"
+      },
+      "choices": {
+        "0": {
+          "label": "räägi uuesti seda cs_siege lugu",
+          "reply": "ok nii et on 1999. kujutage ette"
+        },
+        "1": {
+          "label": "ok vanaisa",
+          "reply": "...ma olen 24. nii see algab"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} kirjutas kaardi {{map}} granaadijuhendi ja tahab selle scene'i foorumisse postitada. Juhendid tegid mängijad tuntuks; samas näitab see teistele klannidele klanni smoke'e.",
+      "say": {
+        "0": "kirjutasin smokejuhendi kaardile {{map}}",
+        "1": "17 screenshoti. kus seista, kuhu sihtida, millal hüpata"
+      },
+      "choices": {
+        "0": {
+          "label": "postita. pane klanni nimi peale",
+          "reply": "postitatud. keegi juba ütles „thx m8“"
+        },
+        "1": {
+          "label": "hoia see meile. see on meie eelis",
+          "reply": "ok. salajane juhend. see on privaatfoorumis"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} tahab lahedamat klannitagi kui {{tag}}. Tagivaidlused olid lõputud. See on ohutu; sinu vastus näitab lihtsalt, kui tõsiselt sa tema ideid võtad.",
+      "say": {
+        "0": "meie tag on igav",
+        "1": "mis siis kui xXx{{tag}}xXx",
+        "2": "või ~*{{tag}}*~. see sädeleb"
+      },
+      "choices": {
+        "0": {
+          "label": "sädelus ainult üheks õhtuks",
+          "reply": "server ei unusta seda kunagi"
+        },
+        "1": {
+          "label": "tag jääb",
+          "reply": "ok. sädelus on nüüd ainult mu südames"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} tahab, et klann mängiks järgmise nädala matši koos LAN-kohvikust, viis masinat reas. Ühes toas mängimine aitab suhtlust; kohviku tunnid maksab kassa.",
+      "say": {
+        "0": "idee",
+        "1": "järgmise matši mängime kõik kohvikust. viis reas",
+        "2": "omanik teeb meile hea hinna. $20 õhtu eest"
+      },
+      "choices": {
+        "0": {
+          "label": "broneeri (${{cost}})",
+          "reply": "broneeritud. kohad 7 kuni 11. 9-l on kleepuv klahv. see on minu"
+        },
+        "1": {
+          "label": "igaüks mängib kodust",
+          "reply": "ok. üksildane aga odav"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} sai liiga IRC-kanalist floodimise eest bänni. Seal lepitakse kokku matšiajad ja lahendatakse proteste, seega peab keegi teine seda praegu jälgima.",
+      "say": {
+        "0": "nii et mul on #league-ist bänn",
+        "1": "pastesin 300-realise ascii draakoni",
+        "2": "see oli hea draakon"
+      },
+      "choices": {
+        "0": {
+          "label": "palun opidel bänni maha võtta. draakoneid enam ei ole",
+          "reply": "draakoneid enam ei ole. äkki väike sisalik"
+        },
+        "1": {
+          "label": "kanna bänn ära. oled selle ära teeninud",
+          "reply": "aus. draakon elab edasi mu südames"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Sinu klann purustas klanni {{vs}} {{us}}-{{them}} ja {{name}} näitas teed {{k}} tapuga. Suur võit tundub hea; see, kuidas sa sellest räägid, otsustab, kas klann jääb näljaseks või muutub mugavaks.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} mängis nagu monitor oleks kinni",
+        "2": "tappe {{k}}. tahan seda oma hauakivile"
+      },
+      "choices": {
+        "0": {
+          "label": "see oli meistriklass. tee screenshot",
+          "reply": "juba mu töölaua taust"
+        },
+        "1": {
+          "label": "sama palju punkte kui 16-14. ära mugavaks muutu",
+          "reply": "jah treener. kirjutan käe peale"
+        },
+        "2": {
+          "label": "postita skoor nende kanalisse",
+          "reply": "postitatud. nad bännisid meid oma kanalist. väärt"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "Klann {{vs}} purustas su klanni {{us}}-{{them}}. Pärast sellist õhtut moraal vajub ning madala moraaliga botid tiltivad ja kaotavad clutche. See, mida sa praegu ütled, seab nädala meeleolu.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "mul on easy bottide vastu tasavägisemaid mänge olnud",
+        "2": "ok mis juhtus. ausalt"
+      },
+      "choices": {
+        "0": {
+          "label": "halb õhtu. kustutame demo ja edasi",
+          "reply": "demo kustutatud. hingest ka"
+        },
+        "1": {
+          "label": "tagasi põhitõdede juurde. default plaanid, iga kill trade'ime",
+          "reply": "põhitõed. põhitõed ma oskan. vist"
+        },
+        "2": {
+          "label": "see oli piinlik. meil kõigil",
+          "reply": "* {{name}} on eemal: mõtleb elu üle järele"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Kaotasite {{us}}-{{them}}, võiduni jäi raund või kaks. {{name}} suri täna esimesena {{od}} korda ja võtab seda raskelt. Napid kaotused valutavad kõige rohkem; sinu vastus võib teha sellest kas motivatsiooni või süüdistuse.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "surin esimesena {{od}} korda. lugesin üle",
+        "2": "kui ma ühes neist ellu jään, siis me võidame. ma tean"
+      },
+      "choices": {
+        "0": {
+          "label": "napid mängud on tiimi asi. kaotasime koos",
+          "reply": "ok. loen ikka edasi"
+        },
+        "1": {
+          "label": "rahulikumalt. oota flashi ära, enne kui peegid",
+          "reply": "enne flash. kirjutan markeriga monitori peale"
+        },
+        "2": {
+          "label": "jah. selle kaotasid sina",
+          "reply": "...lahe. aitäh"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Võitsite lisaajal {{us}}-{{them}} (kolmeraundised poolajad, igaühel $10 000, nii et kõik ostavad kõike). Lisaaja võidud liidavad klanni; hea hetk kõigi tuju tõsta.",
+      "say": {
+        "0": "LISAAEG. ME VÕITSIME LISAAJA",
+        "1": "naabrid kuulsid kõike"
+      },
+      "choices": {
+        "0": {
+          "label": "hooaja parim õhtu. igaüks tegi oma töö",
+          "reply": "* teema muudetud: „lisaaja meistrid“"
+        },
+        "1": {
+          "label": "super. järgmine kord võidame normaalajaga",
+          "reply": "kus siis lõbu on"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} võitis lisaajal, {{us}}-{{them}}. Kaotus pärast üle 30 raundi on kõige hullem; moraal langeb, kui keegi klanni üles ei upita.",
+      "say": {
+        "0": "{{us}}-{{them}} lisaajal",
+        "1": "lähen natukeseks põrandale lamama",
+        "2": "äratage mind trenniks"
+      },
+      "choices": {
+        "0": {
+          "label": "viisime nad lisaajale. see on areng",
+          "reply": "areng. ok. põrandalt"
+        },
+        "1": {
+          "label": "kassa ostab järgmiseks trenniks pitsa ($15)",
+          "reply": "pitsa ravib. see on teadus"
+        },
+        "2": {
+          "label": "me chokesime. tunnistame",
+          "reply": "tunnistan. põrandal endiselt"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Võitsite täna mõlemad püstoliraundid. Püstoliraund paneb paika järgmise kahe-kolme raundi raha, nii et see otsustab rohkem, kui paistab. {{name}} tahab au endale.",
+      "say": {
+        "0": "kaks püstolit. KAKS",
+        "1": "glocki kuningas. ütle seda"
+      },
+      "choices": {
+        "0": {
+          "label": "glocki kuningas. ametlik",
+          "reply": "* {{name}} on nüüd tuntud kui {{name}}|glocklord"
+        },
+        "1": {
+          "label": "usp tegi töö ära. sina ainult sihtisid",
+          "reply": "see oli MINU usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Kaotasite täna mõlemad püstoliraundid, ja tavaliselt läheb igaühega kaasa ka järgmine raund või kaks. {{name}} tahab püstolitrenni õhtut.",
+      "say": {
+        "0": "püstolites 0 kahest",
+        "1": "kinkisime neile mingi kuus raundi",
+        "2": "kolmapäeval püstolitrenn?"
+      },
+      "choices": {
+        "0": {
+          "label": "jah. kolmapäeval ainult püstolid",
+          "reply": "deagled välja. toon aim mapid"
+        },
+        "1": {
+          "label": "püstolid on mündivise. jätame vahele",
+          "reply": "münt, mida me kogu aeg kaotame"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Keegi sinu klannist tegi täna ace'i: üks mängija tappis raundis kõik viis vastast. Ace'idest räägitakse nädalaid ja nende üle hõiskamine tõstab kõigi tuju.",
+      "say": {
+        "0": "ACE",
+        "1": "viis. VIIS. lugesin sõrmedel",
+        "2": "keegi lõigaku see frag movie jaoks välja"
+      },
+      "choices": {
+        "0": {
+          "label": "lõika välja. läheb lehele üles",
+          "reply": "laen üles 4 kb/s. näeme neljapäeval"
+        },
+        "1": {
+          "label": "maksame päris videohostingu eest ($10)",
+          "reply": "üleval. 3 vaatamist. kaks olen mina"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Üks {{vs}} mängija tegi teile täna ace'i: üks mängija tappis raundis kõik viis teist. See torkab ja jääb aastateks nende highlight'ide sisse.",
+      "say": {
+        "0": "meile tehti ace",
+        "1": "mina olin viies. olen igavesti nende frag movies"
+      },
+      "choices": {
+        "0": {
+          "label": "kõigile tehakse ace. nüüd teame nende kohti",
+          "reply": "...ok. natuke aitab"
+        },
+        "1": {
+          "label": "enam mitte kunagi. järgmine kord stackime selle platsi",
+          "reply": "stackime. ma seisan kõigi taga"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} võitis täna {{clutch}} clutchi (viimasena elus ja võitis ikkagi raundi). Clutchid pööravad matše ja kiitus annab enesekindlust.",
+      "say": {
+        "0": "clutche muide: {{clutch}}",
+        "1": "mitte et keegi loeks. mina loen"
+      },
+      "choices": {
+        "0": {
+          "label": "jää soontes. uskumatu",
+          "reply": "jää. külm. nagu mu tuba"
+        },
+        "1": {
+          "label": "head clutchid. nüüd lõpeta viimasena ellu jäämine",
+          "reply": "ebaviisakas. õiglane. ebaviisakas"
+        },
+        "2": {
+          "label": "clutchid on lõbusad. trade'id on paremad",
+          "reply": "trade'id frag movie'sse ei lähe"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} võitis mitu raundi nii, et elus oli üks mängija. 4v1 või 3v1 kaotamine tähendab tavaliselt, et keegi ei trade'inud ja kõik läksid üksi sisse.",
+      "say": {
+        "0": "kaotasime raunde, kus olime EES",
+        "1": "4v1. NELI ÜHE vastu",
+        "2": "kes läheb 4v1-s üksi sisse"
+      },
+      "choices": {
+        "0": {
+          "label": "uus reegel: kui oleme mehe ees, läheme koos",
+          "reply": "koos. nagu pere. aeglane pere"
+        },
+        "1": {
+          "label": "kõik jahtisid kille. oli näha",
+          "reply": "...jah"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Võite järjest: {{streak}}. Võiduseeria tõstab moraali, aga hoos olevad klannid lähevad trennis ka lohakaks.",
+      "say": {
+        "0": "järjest juba {{streak}}",
+        "1": "kas me oleme nüüd head? nagu päriselt head?",
+        "2": "küsin oma ego jaoks"
+      },
+      "choices": {
+        "0": {
+          "label": "oleme head. jätkame samamoodi",
+          "reply": "ego toidetud. aitäh"
+        },
+        "1": {
+          "label": "oleme head seni, kuni pingutame",
+          "reply": "sügav. kirjutan seinale fräginimekirja kõrvale"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Võite järjest: {{streak}}. Liigas {{league}} räägitakse nüüd sinu klannist. See, kuidas foorumites käitute, kujundab teie mainet.",
+      "say": {
+        "0": "järjest {{streak}}",
+        "1": "keegi tegi meist threadi. seekord ilusa",
+        "2": "esimest korda elus"
+      },
+      "choices": {
+        "0": {
+          "label": "vasta threadis. viisakalt",
+          "reply": "postitasin 'gg kõigile, kellega mängisime'. 40 vastust"
+        },
+        "1": {
+          "label": "vasta 'me alles alustame'",
+          "reply": "postitatud. nüüd tahab kolm klanni meiega scrimi. et meid tappa"
+        },
+        "2": {
+          "label": "ära postita. tulemused räägivad ise",
+          "reply": "salapärane. meeldib"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Olete liigas {{league}} viimased. Viimane koht võib tähendada divisjonist välja kukkumist, ja tabeli põhjas olev klann vajab põhjust edasi uskuda.",
+      "say": {
+        "0": "me oleme viimased",
+        "1": "kerisin tabelis alla. ja alla. ja seal me olimegi",
+        "2": "ideid?"
+      },
+      "choices": {
+        "0": {
+          "label": "sel nädalal uued plaanid. teen mänguraamatu uuesti",
+          "reply": "puhas leht. armastan"
+        },
+        "1": {
+          "label": "oleme keskelt ühe võidu kaugusel. ÜHE",
+          "reply": "üks võit. üheni oskan lugeda"
+        },
+        "2": {
+          "label": "ausalt, me teenisime viimase koha välja",
+          "reply": "* {{name}} lahkus kanalilt #clan... ja tuli tagasi. see valus"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Olete {{place}}. kohal ({{clans}} klanni seast): liiga võitmiseks tipust liiga kaugel, põhja pärast muretsema ei pea. Tabeli keskel kaob motivatsioon kõige kergemini.",
+      "say": {
+        "0": "{{place}}. koht",
+        "1": "mitte hea, mitte halb. lihtsalt on",
+        "2": "nagu beež auto"
+      },
+      "choices": {
+        "0": {
+          "label": "kasutame neid nädalaid. testime järgmise hooaja plaane",
+          "reply": "labori hooaeg. toon kaitseprillid"
+        },
+        "1": {
+          "label": "sinu otsus: vali ise, mida drillime",
+          "reply": "inferno. alati on inferno"
+        },
+        "2": {
+          "label": "äkki oleme lihtsalt keskpärane klann",
+          "reply": "beež kinnitatud"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Hooaja lõpus olete esikahes. Tippkoht ja play-off võivad viia teid divisjonist {{division}} kõrgemale. Surve aitab mõnda mängijat ja murrab teisi.",
+      "say": {
+        "0": "esikahes. hooaja lõpp",
+        "1": "kui kõik ülejäänud võidame, läheme üles",
+        "2": "ma pole kunagi kuskile üles läinud. isegi mitte redelist"
+      },
+      "choices": {
+        "0": {
+          "label": "võidame kõik. üks matš korraga",
+          "reply": "üks korraga. nagu trepp"
+        },
+        "1": {
+          "label": "varajane võidupitsa, kassa kulul ($20)",
+          "reply": "eel-võidupitsa. julge"
+        },
+        "2": {
+          "label": "ära sellest räägi. ära sõnu",
+          "reply": "* {{name}} koputab kolm korda vastu lauda"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Olete divisjoni {{division}} põhja lähedal ja viimased klannid võivad divisjoni võrra alla kukkuda. {{name}} on mures ja küsib sinult otse.",
+      "say": {
+        "0": "kas me kukume alla?",
+        "1": "ma ei roninud openist välja, et tagasi minna",
+        "2": "ole aus"
+      },
+      "choices": {
+        "0": {
+          "label": "mitte, kui võidame viimasest kolmest kaks",
+          "reply": "kaks kolmest. ok. sellist matat oskan"
+        },
+        "1": {
+          "label": "kui kukume, tuleme tagasi üles. koos",
+          "reply": "koos. ok"
+        },
+        "2": {
+          "label": "võib-olla. mängi paremini, siis ei kuku",
+          "reply": "...võtsin teadmiseks"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Olete divisjonis {{division}}, kõige kõrgemas. Igal siinsel klannil on sponsor, foorumiga koduleht ja põhjus su klanni võita. Surve käib asja juurde.",
+      "say": {
+        "0": "invite divisjon. me jõudsime",
+        "1": "teistel klannidel on oma logoga hiirematid",
+        "2": "meil on post-it"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa maksab päris logoga hiirematid kinni ($40)",
+          "reply": "logoga hiirematid. hakkan nutma"
+        },
+        "1": {
+          "label": "me võidame neid post-itidega. see on meie asi",
+          "reply": "post-it klann. igavesti underdogid"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} purustas teid divisjonis Open, kõige madalamas. Paremad mängijad teevad vahel uusi klanne, et siin all lihtsaid võite farmida (smurfimine). Avalik virisemine maksab mainet; lahti laskmine hoiab su klanni nime puhtana.",
+      "say": {
+        "0": "{{vs}} on smurfid. 100%",
+        "1": "kolmel neist on sama sihiku konfig",
+        "2": "keegi uus pole nii hea"
+      },
+      "choices": {
+        "0": {
+          "label": "pane see liiga foorumisse üles",
+          "reply": "thread üleval. pealkirjas 'SMURFID??'"
+        },
+        "1": {
+          "label": "lase olla. kohtume nendega Mainis",
+          "reply": "main. muidugi. kohe pärast lotovõitu"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Hooaeg on peaaegu läbi ja olete play-off'i kohtadel. Järgmine matš, klanni {{nextVs}} vastu, võib asja otsustada. Sellises seisus lisavad klannid sageli ühe treeningõhtu juurde.",
+      "say": {
+        "0": "play-off on käeulatuses",
+        "1": "järgmisena {{nextVs}}",
+        "2": "sel nädalal lisatrenn?"
+      },
+      "choices": {
+        "0": {
+          "label": "lisaõhtu. kõik kell 8 ventis",
+          "reply": "vent kell 8. äratus pandud"
+        },
+        "1": {
+          "label": "puhake. töö on tehtud",
+          "reply": "puhkan. agressiivselt"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Viskasite klanni {{vs}} karikast välja. Karikad on lühikesed ja metsikud, ja hea jooks toob mainet ja vaatajaid.",
+      "say": {
+        "0": "karikajooks beibi",
+        "1": "mitu ringi veel, kuni midagi läikivat võidame"
+      },
+      "choices": {
+        "0": {
+          "label": "pane tabel lehele üles",
+          "reply": "tabel üleval. meie nimi on BOLDIS"
+        },
+        "1": {
+          "label": "üks mäng korraga",
+          "reply": "igav. õige. igav"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} viskas teid karikast välja. Liigatabelis see midagi ei maksa, aga {{name}} võttis seda isiklikult.",
+      "say": {
+        "0": "karikast väljas",
+        "1": "tahtsin nii väga seda karika gif'i lehele"
+      },
+      "choices": {
+        "0": {
+          "label": "järgmisel kuul on uus karikas",
+          "reply": "ok. teen gif'i ikka valmis. igaks juhuks"
+        },
+        "1": {
+          "label": "karikad on lihtsalt tabeliga trenn",
+          "reply": "...trenn. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Võitsite LAN-il klanni {{vs}}. Silmast silma võidud tunduvad suuremad: päris publik, päris käepigistused, laggi pole millegi süüks ajada.",
+      "say": {
+        "0": "me võitsime LAN-il",
+        "1": "üks tüüp teisest tiimist küsis mu sensi",
+        "2": "ütlesin talle. siis unustasin ise ära"
+      },
+      "choices": {
+        "0": {
+          "label": "tiimiõhtusöök, kassa maksab ($20)",
+          "reply": "burksid. kõige professionaalsemad burksid"
+        },
+        "1": {
+          "label": "minge suruge neil kätt. inimesed märkavad",
+          "reply": "käed surutud. kindlalt. professionaalselt"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "{{vs}} võitis teid LAN-il. Silmast silma kaotus pärast sõitu ja kulutusi lööb kõvemini; hotellitoas on täna vaikne.",
+      "say": {
+        "0": "sõitsime siia kaotama",
+        "1": "noh. sõitsin. oma autoga",
+        "2": "igatahes hotellis on bassein"
+      },
+      "choices": {
+        "0": {
+          "label": "bassein. kohe. reisi raisku ei lase",
+          "reply": "pommihüpete võistlus. klanni rekord"
+        },
+        "1": {
+          "label": "toas demo üle. kümme minutit, siis bassein",
+          "reply": "kümme minutit. võtan aega"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Võitsite klanni {{vs}}, oma rivaale. Rivaalivõidud tähendavad klannile rohkem; kui valjult tähistate, otsustab, kas rivaalitsemine kuumeneb või jahtub.",
+      "say": {
+        "0": "{{vs}} sai meilt pähe",
+        "1": "tahan seda t-särgile"
+      },
+      "choices": {
+        "0": {
+          "label": "pane skoor #find-a-scrim kanalisse",
+          "reply": "postitatud. nad kirjutavad. nad kirjutavad PALJU"
+        },
+        "1": {
+          "label": "ütle gg ja mõtle seda",
+          "reply": "gg öeldud. stiilne. vihkasin iga sekundit"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Kaotasite klannile {{vs}}, oma rivaalidele. {{name}} ei kannata neid silmaotsaski ja see on isiklik.",
+      "say": {
+        "0": "kõigist klannidest just {{vs}}",
+        "1": "nad kirjutasid 'ez' enne, kui skoor isegi ära laadis",
+        "2": "vihkan siin olla"
+      },
+      "choices": {
+        "0": {
+          "label": "järgmine kord teeme nad ära. luban",
+          "reply": "võtan sind sõnast"
+        },
+        "1": {
+          "label": "see on ainult mäng. ignoreeri seda 'ez'-i",
+          "reply": "sul kerge öelda. sõna otseses mõttes ez"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} rivaalklannist {{newClan}} kirjutab sulle. Mida iganes ütled, sellest tehakse kuvatõmmis ja see käib käest kätte: see võib rivaalitsemist kütta või rahustada.",
+      "say": {
+        "0": "kuulsin, et te trennite",
+        "1": "nunnu"
+      },
+      "choices": {
+        "0": {
+          "label": "näeme serveris",
+          "reply": "võtke asendaja kaasa. teil läheb kahte vaja"
+        },
+        "1": {
+          "label": "edu sel hooajal. ausalt",
+          "reply": "...aitäh? veider. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} on teid võitnud iga kord, kui olete kohtunud. Selline seis läheb mängijatele pähe ja selle murdmine oleks suur asi.",
+      "say": {
+        "0": "{{vs}} vastu 0 ja kõik",
+        "1": "ma arvan, et nad on mul peas",
+        "2": "nad on mul 100% peas. üürivabalt"
+      },
+      "choices": {
+        "0": {
+          "label": "teeme plaani ainult nende jaoks",
+          "reply": "terve plaan. nende jaoks. isiklik"
+        },
+        "1": {
+          "label": "nad on lihtsalt klann. ära anna neile võimu",
+          "reply": "...ok. võtan oma pea tagasi"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} rivaalklannist {{newClan}} küsib avalikult scrimi. Tol ajal tähendas rivaaliga scrimimine oma plaanide näitamist; keeldumine võis paista hirmuna.",
+      "say": {
+        "0": "täna scrim? 5v5 teie serveris",
+        "1": "kui te just ei pelga lol"
+      },
+      "choices": {
+        "0": {
+          "label": "rivaalidega me ei scrimi. näeme liigas",
+          "reply": "pelgavad. märgitud. kuvatõmmis tehtud"
+        },
+        "1": {
+          "label": "pärast hooaega, lõbu pärast",
+          "reply": "lõbu pärast? veider. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, kes lahkus su klannist pahas meeles ja mängib nüüd klannis {{newClan}}, nägi su klanni kaotust {{us}}-{{them}}. Vastamine hoiab tüli elus; vaikus laseb sel jahtuda.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "kahju. teil oli kunagi hea entry"
+      },
+      "choices": {
+        "0": {
+          "label": "meil on kõik hästi. kuidas pink sind kohtleb",
+          "reply": "lol. näeme liigas"
+        },
+        "1": {
+          "label": "jäta vastamata",
+          "reply": "* {{name}} on eemal: õigus olemisega hõivatud"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, täna klanni {{vs}} parim mängija (tappe: {{k}}), kirjutab sulle pärast kaotust. Sinu vastus otsustab, kuidas nende klann su klanni suhtub.",
+      "say": {
+        "0": "gg. te trade'isite paremini kui meie",
+        "1": "mu {{k}} killi ei teinud midagi lol"
+      },
+      "choices": {
+        "0": {
+          "label": "sa olid serveri parim mängija",
+          "reply": "thx. ütle oma awperile, et ma tulen talle järele"
+        },
+        "1": {
+          "label": "{{k}} killi ja kaotus. karm",
+          "reply": "vau. ok. näeme järgmisel hooajal"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} ajab {{us}}-{{them}} kaotuse avalikult laggi süüks, kanalis #find-a-scrim. Vastus võib teid stiilsena näidata või tüli alustada.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} 200 pingiga serveris. jajah. super võit poisid",
+        "1": "<{{vs}}> rematch päris serveris või see ei loe"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. mängime teie serveris millal iganes",
+          "reply": "<{{vs}}> ...ok. võib-olla. eks näis"
+        },
+        "1": {
+          "label": "tulemustabelis pingi tulpa pole",
+          "reply": "<{{vs}}> tegelikult on, aga olgu"
+        },
+        "2": {
+          "label": "ignoreeri",
+          "reply": "<{{vs}}> halloo?? keegi??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} tähistab oma {{them}}-{{us}} võitu kanalis #find-a-scrim sõnaga „ez“. Vastus annab neile tähelepanu; vaikimine on stiilne käik.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> tasuta võit ausalt"
+      },
+      "choices": {
+        "0": {
+          "label": "ez kuni rematchini",
+          "reply": "<{{vs}}> lol eks näis"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Liiga {{league}} adminid ütlevad, et su klanni matš klanni {{vs}} vastu algas 20 minutit hiljem. Tol ajal said hilinejad hoiatuse ja hoiatused läksid klanni toimikusse. Süü omaks võtta on lihtne; vaidlemine maksab mainet.",
+      "say": {
+        "0": "[{{league}}] Teie matš klanni {{vs}} vastu algas 20 minutit pärast määratud aega.",
+        "1": "[{{league}}] See on hoiatus. Korduvad hoiatused kantakse klanni toimikusse."
+      },
+      "choices": {
+        "0": {
+          "label": "meie süü. rohkem ei juhtu",
+          "reply": "[{{league}}] Teadmiseks võetud. Täname kiire vastuse eest."
+        },
+        "1": {
+          "label": "{{vs}} hilines, mitte meie",
+          "reply": "[{{league}}] Demo näitab muud. Hoiatus jääb jõusse."
+        },
+        "2": {
+          "label": "kassa ostab meie aeglaseimale uue ruuteri ($10)",
+          "reply": "[{{league}}] Seda pole meil vaja teada. Hoiatus on registreeritud."
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "Liiga {{league}} avaldas järgmise nädala kaardi: {{nextMap}}. Klannid, kes kaardist süttivad, tulevad valmis; teised improviseerivad.",
+      "say": {
+        "0": "[{{league}}] Järgmise nädala kaart: {{nextMap}}",
+        "1": "[{{league}}] Serverites peab olema liiga konfig. Edu kõigile klannidele."
+      },
+      "choices": {
+        "0": {
+          "label": "meie kaart. oleme valmis",
+          "reply": "[{{league}}] Kinnitused on kätte saadud."
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Kinnitused on kätte saadud."
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Liiga {{league}} adminidel on vabatahtlikest puudus ja nad palusid su klannil vaidlusi lahendada aidata. See on tasuta, sööb õhtuid, mil klann tahaks trennida, ja toob skeenes austust.",
+      "say": {
+        "0": "[{{league}}] Otsime hooaja lõpuni vabatahtlikke admineid.",
+        "1": "[{{league}}] Teie klanni nimi tuli jutuks. Kas olete huvitatud?"
+      },
+      "choices": {
+        "0": {
+          "label": "olgu, annan paar õhtut",
+          "reply": "[{{league}}] Tere tulemast meeskonda. Saate kanalis #league @-i."
+        },
+        "1": {
+          "label": "praegu ei saa, sorry",
+          "reply": "[{{league}}] Pole probleemi. Ehk järgmisel hooajal."
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Klannikassas on alles ${{fund}}. Kassast makstakse mänguserveri ja Venti eest, ja klann, kes maksta ei suuda, kaotab oma serveri. Keegi paneb raha juurde või probleem ootab.",
+      "say": {
+        "0": "kassas on ${{fund}}",
+        "1": "serveri arve tuleb enne palgapäeva",
+        "2": "ideid, mis ei ole mu auto müümine"
+      },
+      "choices": {
+        "0": {
+          "label": "igaüks paneb $5, kokku $20",
+          "reply": "saadetud. ema kaardiga. ta teab. enam-vähem"
+        },
+        "1": {
+          "label": "maksan ise $10",
+          "reply": "bossi liigutus"
+        },
+        "2": {
+          "label": "mõtleme järgmisel nädalal midagi välja",
+          "reply": "serveri arve ütleb tere"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Klannikassas on ${{fund}}. Seisev raha ei tee midagi, aga see on ka su klanni turvavõrk serveriarvete ja LAN-reiside jaoks.",
+      "say": {
+        "0": "meil on ${{fund}}",
+        "1": "me oleme rikkad",
+        "2": "kas mullivanni saab osta"
+      },
+      "choices": {
+        "0": {
+          "label": "klannisärgid kõigile ($40)",
+          "reply": "suurus xl. kõik. üks suurus sobib kõigile"
+        },
+        "1": {
+          "label": "hooajaks parem mänguserver ($50)",
+          "reply": "uus server. 8 ms. tunnen elektrone"
+        },
+        "2": {
+          "label": "hoiame alles. LAN-id pole tasuta",
+          "reply": "vastutustundlik. igav. õige"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Nimega klannidel oli oma kaup: hiirematid, kleepsud, logoga särgid. See maksab alguses raha ja annab klannile kindla väljanägemise.",
+      "say": {
+        "0": "aga kui. klanni hiirematid",
+        "1": "logo nurgas. tagasihoidlikult",
+        "2": "või hiiglaslik. hiiglaslik on ka hea"
+      },
+      "choices": {
+        "0": {
+          "label": "telli kümme tükki ($35)",
+          "reply": "tellitud. kuus nädalat tarnet. paadiga vist"
+        },
+        "1": {
+          "label": "kui midagi võidame",
+          "reply": "motivatsioon avatud"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Ühe väikese arvutipoe omanik nägi klanni {{clan}} liiga lehel ja pakub $15, kui tänate poodi oma klannilehel. Väike raha, aga raha; mõne mängija meelest näeb see odav välja.",
+      "say": {
+        "0": "tsau. mul on megabyte mike's, see arvutipood kaubanduskeskuse kõrval",
+        "1": "$15, kui panete klannilehele 'tänud megabyte mike'sile'. ühekordne värk"
+      },
+      "choices": {
+        "0": {
+          "label": "diil ($15)",
+          "reply": "super. mu vennapoeg ütleb, et te olete 'täitsa ok'. kõrge kiitus"
+        },
+        "1": {
+          "label": "ei aitäh, leht jääb puhtaks",
+          "reply": "arusaadav. pakkumine kehtib, kui meelt muudate"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Su klanni Ventrilo serveris on ainult 8 kohta ja vaatama tulevad sõbrad visatakse pidevalt välja. Häälchatis callivad klannid strate; suurema serveri jaoks tuleb kassast maksta ühekordne uuendus.",
+      "say": {
+        "0": "vent jälle täis",
+        "1": "8 kohta. meid on 6 ja kaks neist on kellegi väikevennad",
+        "2": "20 kohaga uuendus on $12"
+      },
+      "choices": {
+        "0": {
+          "label": "uuenda ära ($12)",
+          "reply": "20 kohta. ruumi linna kõigile väikevendadele"
+        },
+        "1": {
+          "label": "kicki väikevennad",
+          "reply": "tehtud. üks neist nimetas mind kämperiks. haiget tegi"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Üritust võõrustav kohvik andis su klannile $40, sest tõite sõpradega koha rahvast täis. Kassasse pannes maksab see tulevasi arveid ja reise; ära jagades on mängijad kohe õnnelikud.",
+      "say": {
+        "0": "kohviku tüüp andis meile just $40",
+        "1": "ütleb, et me tõime rohkem rahvast kui pitsa",
+        "2": "kassasse või jagame?"
+      },
+      "choices": {
+        "0": {
+          "label": "kassasse ($40)",
+          "reply": "kassasse siis. vastutustundlik"
+        },
+        "1": {
+          "label": "jagage ära. ostke endale midagi",
+          "reply": "$8 nägu. ostan hiirematti. ilusa"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Su klanni maine on praegu kahtlane. Tol ajal tähendas see vähem scrimipartnereid ja foorumithreade klanni kohta. Selle puhastamiseks on vaja head käitumist, mida inimesed näevad.",
+      "say": {
+        "0": "kolm klanni ütlesid täna scrimile ei",
+        "1": "üks ütles 'lol ei' ja siis veel kord 'ei'",
+        "2": "meil on maineprobleem"
+      },
+      "choices": {
+        "0": {
+          "label": "avalik vabandusthread. ilma õigustusteta",
+          "reply": "postitatud. kaks inimest ütlesid 'respect'. algus seegi"
+        },
+        "1": {
+          "label": "keda huvitab, mida nad arvavad",
+          "reply": "* {{name}} muutis teemat: „keda huvitab (natuke huvitab)“"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Võitsite lõpuks klanni {{vs}}, kes oli teid varem alati võitnud, ja {{name}} viis teid sinna {{k}} tapuga. Sellised võidud muudavad seda, kuidas klann ennast näeb.",
+      "say": {
+        "0": "{{vs}} sai pähe",
+        "1": "{{vs}} sai MEILT pähe",
+        "2": "keegi kontrollgu, et server ei krahhinud ega valinud suvalist võitjat"
+      },
+      "choices": {
+        "0": {
+          "label": "sa kandsid meid. see olid täiesti sina",
+          "reply": "enamasti olin see mina. tore, et märkasid"
+        },
+        "1": {
+          "label": "sellised me nüüd oleme. pidage meeles",
+          "reply": "* teema muudetud: „{{vs}} sai pähe. vaadake järele“"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Su klanni matši vaatas täna HLTV-s sadu inimesi. Publik toob mainet ja sponsorite tähelepanu, ja mõni mängija tardub, kui teab, et teda vaadatakse.",
+      "say": {
+        "0": "hltv-s oli täna rahvast",
+        "1": "keegi chatis kutsus mind 'see crackitud tüüp'",
+        "2": "panen selle CV-sse"
+      },
+      "choices": {
+        "0": {
+          "label": "täna vaatajaid uudisepostituses",
+          "reply": "postitatud. keegi vastas 'kes'. klassika"
+        },
+        "1": {
+          "label": "mängige nagu keegi ei vaataks",
+          "reply": "keegi ei vaata. peale 400 inimese"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Sundisid ta matši pärast pulmast lahkuma",
+      "1": "Ütlesid talle, et nautigu pulmi",
+      "2": "Lasid tal Ventist pulmas DJ-d teha"
+    },
+    "flashBug": {
+      "0": "Toetasid teda flash-bugi threadis",
+      "1": "Küsisid flash-bugi pärast demo",
+      "2": "Käskisid tal flash-bugi kohta enam mitte kasutada"
+    },
+    "newConfig": {
+      "2": "Kirjutasid kõigile puhta konfigi"
+    },
+    "cafeClosing": {
+      "0": "Maksid tema õhtu kohvikus kinni",
+      "2": "Proovisid kohviku omanikku klanni värvata"
+    },
+    "steamSwitch": {
+      "0": "Aitasid tal Steamile ülemineku üle elada",
+      "1": "Korraldasid Ventis Steami abiõhtu"
+    },
+    "sourceOut": {
+      "1": "Lubasid tal lõbu pärast Source'i proovida",
+      "2": "Ähvardasid kõiki, kes Source'i proovivad"
+    },
+    "tkApology": {
+      "other0": "Naersid klanni nimel teamkilli üle",
+      "1": "Käskisid tal oma sprayl silma peal hoida",
+      "other2": "Süüdistasid teda, et ta sprayle ette jooksis"
+    },
+    "comebackHype": {
+      "0": "Ütlesid, et selles klannis keegi alla ei anna",
+      "1": "Tahtsid järgmiseks korraks paremat algust"
+    },
+    "slumpTalk": {
+      "1": "Lubasid madalseisus uusi plaane"
+    },
+    "starHumble": {
+      "1": "Nimetasid teda serveri parimaks"
+    },
+    "worstNight": {
+      "0": "Olid tema poolel pärast halba õhtut",
+      "1": "Saatsid ta oma demot vaatama"
+    },
+    "clutchBrag": {
+      "0": "Kuulutasid ta clutchikuningaks",
+      "2": "Nimetasid tema clutchi vedamiseks"
+    },
+    "openerHero": {
+      "0": "Kiitsid tema avakille",
+      "1": "Palusid tal trade'i ära oodata"
+    },
+    "firstDeadAgain": {
+      "0": "Ütlesid, et tal on julgust esimesena minna",
+      "1": "Palusid tal mõnda aega teisena mängida",
+      "2": "Ütlesid, et probleem on temas"
+    },
+    "hotHand": {
+      "0": "Käskisid tal hoos olles tiimi kanda"
+    },
+    "lostAim": {
+      "0": "Andsid talle reseti jaoks vaba õhtu",
+      "1": "Jätsid ta põhikoosseisu, kui ta endas kahtles",
+      "2": "Mängisid temaga aim_mapi"
+    },
+    "benchAnalyst": {
+      "0": "Tegid temast klanni demoluuraja",
+      "1": "Ütlesid, et tema kord tuleb"
+    },
+    "awpEnvy": {
+      "0": "Lasid tal AWP-d proovida",
+      "other0": "Andsid tema AWP üheks scrimiks kellelegi teisele",
+      "1": "Hoidsid teda AWP-st eemal",
+      "other1": "Jätsid AWP tema kätte"
+    },
+    "anchorBored": {
+      "0": "Nimetasid teda liiga parimaks ankruks",
+      "1": "Pakkusid talle uut positsiooni"
+    },
+    "lurkerAlone": {
+      "1": "Palusid tal lähemal lurkida",
+      "2": "Lasid tal lurgi ajastust ise callida"
+    },
+    "flashThanks": {
+      "0": "Panid klanni teda flashide eest tänama",
+      "1": "Ütlesid, et flashid on lihtsalt töö"
+    },
+    "spotFeud": {
+      "0": "Andsid talle positsiooni, mida ta tahtis",
+      "other0": "Võtsid tema positsiooni ja andsid kellelegi teisele",
+      "1": "Ütlesid, et keegi mängib tema positsiooni paremini",
+      "other1": "Ütlesid, et tema mängib seda positsiooni paremini"
+    },
+    "duoRequest": {
+      "0": "Tegid temast B duo",
+      "other0": "Panid ta B-le paari"
+    },
+    "ventInsult": {
+      "0": "Seisid Ventis tema eest",
+      "other0": "Käskisid tal flame'imise lõpetada",
+      "1": "Kehitasid tema pihta tulnud flame'i peale õlgu"
+    },
+    "headsetDead": {
+      "0": "Ostsid talle kassast peakomplekti",
+      "2": "Laenasid talle oma vana peakomplekti"
+    },
+    "opticalMouse": {
+      "1": "Käskisid tal uut hiirt enne testida"
+    },
+    "lcdDebate": {
+      "other0": "Olid CRT vastu",
+      "other1": "Toetasid CRT-d"
+    },
+    "examWeek": {
+      "0": "Lasid tal matši ajal õppida",
+      "1": "Sundisid teda eksamite kiuste mängima",
+      "2": "Pakkusid, et õpite koos Ventis"
+    },
+    "nightShift": {
+      "0": "Sättisid asjad tema öövahetuste järgi",
+      "1": "Palusid tal ikkagi trenni jõuda"
+    },
+    "newJob": {
+      "0": "Tähistasid tema uut tööd",
+      "2": "Tegid nalja, et ta võiks klanni sponsoreerida"
+    },
+    "birthday": {
+      "0": "Tõid talle sünnipäevakingi",
+      "2": "Märkasid tema sünnipäeva vaevu"
+    },
+    "schoolNight": {
+      "0": "Saatsid ta pärast lisaaega magama"
+    },
+    "movingHouse": {
+      "0": "Lasid tal kolimise ajaks pausi võtta",
+      "1": "Panid ta kolimise ajal kohvikust mängima"
+    },
+    "partnerUltimatum": {
+      "0": "Seadsid tema suhte esikohale",
+      "1": "Kutsusid tema kaaslase Venti",
+      "2": "Ütlesid, et klann on kõigest tähtsam"
+    },
+    "lastSeasonTalk": {
+      "0": "Lubasid trofeed enne, kui ta mängimise lõpetab",
+      "1": "Ütlesid, et tema loeb mängu kõige paremini"
+    },
+    "teenProud": {
+      "0": "Ütlesid talle, et temast on saamas hea mängija",
+      "1": "Kutsusid teda seda kolm korda järjest tegema"
+    },
+    "nicknameGiven": {
+      "0": "Andsid talle hüüdnimeks „sein“",
+      "1": "Andsid talle hüüdnimeks „õnneseen“"
+    },
+    "carriedClaim": {
+      "other0": "Lasid teistel öelda, et teda kanti",
+      "1": "Noomisid teda tiimikaaslase flame'imise eest",
+      "other1": "Seisid tema eest, kui teda flame'iti"
+    },
+    "quietIdea": {
+      "0": "Proovisid tema ideed",
+      "1": "Lükkasid tema idee kõrvale"
+    },
+    "demoHomework": {
+      "0": "Võtsid tema demomärkmeid tõsiselt",
+      "1": "Ignoreerisid tema demomärkmeid"
+    },
+    "callsIgnored": {
+      "0": "Toetasid kõigi ees tema calle",
+      "1": "Süüdistasid tema calle"
+    },
+    "soundboard": {
+      "1": "Keelasid tema soundboardi ära",
+      "2": "Lubasid tal soundboardi võitude jaoks alles jätta"
+    },
+    "wantMeHere": {
+      "0": "Ütlesid, et ta kuulub siia",
+      "1": "Käskisid tal oma koht välja teenida",
+      "2": "Ütlesid, et ta ütleks, kui tahab lahkuda"
+    },
+    "bestClan": {
+      "1": "Ütlesid, et klann on hea tänu temale"
+    },
+    "neverAsked": {
+      "0": "Lubasid talle sõnaõigust",
+      "1": "Ütlesid, et otsustad sina"
+    },
+    "pistolHero": {
+      "0": "Tegid temast püstolispetsialisti"
+    },
+    "headshotHabit": {
+      "0": "Palusid tal teistele sihiku paigutust õpetada"
+    },
+    "warmupRoutine": {
+      "0": "Tegid soojenduse kohustuslikuks"
+    },
+    "skipPractice": {
+      "1": "Rääkisid ta trenni tulema",
+      "2": "Ähvardasid trenni pärast tema kohta võtta"
+    },
+    "aimMapGrind": {
+      "0": "Märkasid tema aimi grindimist",
+      "2": "Käskisid tal randmele puhkust anda"
+    },
+    "benchVsCold": {
+      "0": "Panid ta külma põhimängija asemel mängima",
+      "1": "Jätsid ta pingile",
+      "2": "Lubasid hea scrimi eest koha põhikoosseisus"
+    },
+    "stickyKeys": {
+      "0": "Ostsid talle uue klaviatuuri"
+    },
+    "starTooGood": {
+      "0": "Lubasid, et tõusete koos",
+      "1": "Ütlesid, et sul oleks kahju teda kaotada",
+      "2": "Ütlesid, et ta mingu, kui tahab"
+    },
+    "rageQuitPub": {
+      "0": "Käskisid tal pärast kaotusi hingata",
+      "2": "Käskisid tal oma pubichati korda teha"
+    },
+    "showoffBhop": {
+      "1": "Keelasid matšides hüppelt laskmise"
+    },
+    "czRelease": {
+      "1": "Lasid tal lõbu pärast Condition Zerot mängida",
+      "2": "Käskisid tal Condition Zero maha võtta"
+    },
+    "netcodePatch": {
+      "0": "Süüdistasid patchi, mitte tema aimi",
+      "1": "Saatsid ta patchi pärast aim_mapile"
+    },
+    "magicRates": {
+      "2": "Nõustusid tema rate'ide teooriat testima"
+    },
+    "noDemo": {
+      "0": "Panid kõik demoklahvi bindima"
+    },
+    "ventVsTeamspeak": {
+      "1": "Usaldasid klanni häälchati tema arvuti hooleks"
+    },
+    "mircScript": {
+      "0": "Panid tema mIRC-skripti klanni botile",
+      "2": "Lükkasid tema mIRC-skripti tagasi"
+    },
+    "findClanLurker": {
+      "0": "Küsisid karjumise asemel, mis lahti on",
+      "1": "Panid ta kanalilt #findclan lahkuma"
+    },
+    "siteRedesign": {
+      "0": "Maksid tema lehe hostimise eest",
+      "2": "Ütlesid, et klannilehte ei loe keegi"
+    },
+    "predictionLow": {
+      "0": "Tegid ennustusest eesmärgi"
+    },
+    "forumFlamewar": {
+      "1": "Käskisid tal foorumitüli lõpetada",
+      "2": "Aitasid tal flame-sõja stiilselt lõpetada"
+    },
+    "fragMovie": {
+      "0": "Toetasid tema frag movie't",
+      "1": "Panid tema frag movie ootele"
+    },
+    "xfireHours": {
+      "2": "Käskisid tal klanniga trennida"
+    },
+    "myspaceTopEight": {
+      "other0": "Panid ta oma MySpace'i Top 8 muutma",
+      "other1": "Kaitsesid tema kassi"
+    },
+    "mrFifteen": {
+      "1": "Käskisid tal MR15-s jõudu jaotada"
+    },
+    "mapPoolOut": {
+      "0": "Aitasid tal uuel kaardil oma koha leida"
+    },
+    "wallhackHunch": {
+      "1": "Süüdistasid tema peeki, mitte cheati"
+    },
+    "customSkin": {
+      "1": "Lubasid tal leekiva AWP skini alles jätta"
+    },
+    "pausedRound": {
+      "0": "Käskisid tal telefoni seinast välja tõmmata",
+      "1": "Ei süüdistanud teda pausi pärast"
+    },
+    "dialUp": {
+      "0": "Maksid tema interneti eest"
+    },
+    "crtOrLcd": {
+      "1": "Toetasid tema LCD ostu"
+    },
+    "demoReview": {
+      "0": "Korraldasid demo ülevaatuse õhtu"
+    },
+    "lunchBet": {
+      "0": "Lubasid tema lõunakihlveo ära võita",
+      "1": "Käskisid tal klanni peale mitte kihla vedada"
+    },
+    "betaStories": {
+      "0": "Palusid tal vanu beetalugusid rääkida"
+    },
+    "ircBanned": {
+      "0": "Said ta kanalilt #league bännist vabaks",
+      "1": "Lasid tal oma kanalibänni ära kanda"
+    },
+    "blowoutWin": {
+      "0": "Nimetasid tema õhtut meistriklassiks",
+      "1": "Ütlesid, et purustav võit loeb sama palju kui 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Saatsid klanni tagasi põhitõdede juurde"
+    },
+    "oneRoundAway": {
+      "0": "Ütlesid, et napp kaotus oli kõigi süü",
+      "1": "Käskisid tal lõpetada esimesena suremise",
+      "2": "Süüdistasid teda napis kaotuses"
+    },
+    "overtimeWin": {
+      "0": "Nimetasid seda hooaja parimaks õhtuks",
+      "1": "Tahtsid järgmine kord normaalajaga võita"
+    },
+    "pistolKing": {
+      "0": "Kuulutasid ta glocki kuningaks"
+    },
+    "pistolsLost": {
+      "0": "Nõustusid püstolitrenni õhtuga"
+    },
+    "gotAced": {
+      "0": "Tõstsid tema tuju pärast ace'i saamist",
+      "1": "Lubasid selle platsi stackida"
+    },
+    "clutchMachine": {
+      "0": "Kiitsid tema clutche",
+      "1": "Käskisid tal lõpetada viimasena ellu jäämise"
+    },
+    "theirClutches": {
+      "0": "Panid paika reegli: eduseisus koos"
+    },
+    "winStreak": {
+      "1": "Hoiatasid teda upsakaks muutumast"
+    },
+    "lastPlace": {
+      "0": "Lubasid viimasel kohal olles uut lähenemist"
+    },
+    "midTable": {
+      "1": "Lasid tal valida, mida drillida"
+    },
+    "relegationFear": {
+      "0": "Andsid talle plaani, kuidas divisjoni jääda",
+      "1": "Lubasid langemise korral koos püsida"
+    },
+    "playoffPush": {
+      "0": "Kutsusid play-off'i jaoks kokku lisatrenni"
+    },
+    "cupExit": {
+      "0": "Lubasid järgmisel kuul uut karikat"
+    },
+    "lanLoss": {
+      "1": "Vaatasite LAN-i kaotuse koos üle"
+    },
+    "derbyLoss": {
+      "0": "Lubasid järgmine kord klanni {{vs}} võita"
+    },
+    "rivalCurse": {
+      "0": "Lubasid plaani ainult klanni {{vs}} jaoks"
+    },
+    "upsetWin": {
+      "0": "Ütlesid, et tema kandis üllatusvõidu"
+    },
+    "hltvCrowd": {
+      "1": "Käskisid tal publikut ignoreerida"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} nutab juba oma foorumis",
+      "1": "screenshot või ei juhtunud",
+      "2": "juba tulemustabelites. raamitud. taustapilt"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "jah. magame selle üle. kolmapäeval trenn"
+    },
+    "steamDown": {
+      "0": "steam jälle maas",
+      "1": "see on feature. kasvatab iseloomu",
+      "2": "mu iseloom on täiesti valmis kasvanud aitäh"
+    },
+    "ventPassword": {
+      "0": "kes vendi parooli muutis",
+      "1": "see on teemas. see on ALATI teemas olnud"
+    },
+    "hltvWatchers": {
+      "0": "täna vaadati meid hltv-s",
+      "1": "tšau emme"
+    },
+    "mapPoolMoan": {
+      "0": "ma vihkan mappi {{map}}",
+      "1": "sa ütled seda iga mapi kohta"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke meie server, vaja 1 asendajat, smurfid ei",
+      "1": "ükskõik kes, ükskõik mis mapp, ükskõik millal. pls"
+    },
+    "overtimeNerves": {
+      "0": "mul käed värisevad lisaajast siiani",
+      "1": "minul jäid seisma. nüüd on tuimad. kas see on parem"
+    },
+    "starRelax": {
+      "0": "{{k}} killi ja ema küsis ikka, kas kodutööd on tehtud",
+      "1": "kas on?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. mu monitor oli terve aeg väljas",
+      "1": "oli või?",
+      "2": "nüüd on"
+    },
+    "clutchReplay": {
+      "0": "ma värisen sellest clutchist siiani",
+      "1": "sa ümisesid terve raundi ventis",
+      "2": "see on mu clutchilaul. ära küsi"
+    },
+    "benchSnacks": {
+      "0": "spectimine oli intensiivne. sõin terve paki krõpse ära",
+      "1": "järgmine kord too terve tiimi jagu"
+    },
+    "vetBack": {
+      "0": "1.3 ajal meil smokesid polnud",
+      "1": "1.3-s olid smoked olemas",
+      "2": "me ei KASUTANUD smokesid. on vahe"
+    },
+    "jokerHomework": {
+      "0": "keegi teab, mis on koosinus",
+      "1": "siinus, kes käib firmas tööl"
+    },
+    "awperSpot": {
+      "0": "tahan uut awp kohta",
+      "1": "sul on 6 awp kohta",
+      "2": "tahan 7"
+    },
+    "entryCount": {
+      "0": "mitu korda ma täna esimesena surin. ära vasta",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "mis kell on",
+      "1": "magamise aeg",
+      "2": "ühe pubi aeg"
+    },
+    "hotFormMood": {
+      "0": "see vibe praegu siin klannis",
+      "1": "laitmatu. ära sõnu"
+    },
+    "lowMoodChat": {
+      "0": "kas ainult mulle tundub või on kõigil kõrini",
+      "1": "pole kõrini. väsinud. on vahe. trenn toimub ikka"
+    },
+    "mousepadTalk": {
+      "0": "uus hiirematt. mu laua suurune",
+      "1": "kui suur su laud on",
+      "2": "nüüd on see hiirematt"
+    },
+    "nameChange": {
+      "0": "mõtlen nicki vahetada",
+      "1": "milleks",
+      "2": "sama, aga mõlemal pool xX"
+    },
+    "headsetEcho": {
+      "0": "kellegi mikker kajab ventis",
+      "1": "see olen mina. olen vannitoas. siin on vaiksem"
+    },
+    "parentsCall": {
+      "0": "brb söök",
+      "1": "sa ütlesid seda 3. raundis. praegu on 22."
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. kas see oli üldse mäng",
+      "1": "ole tagasihoidlik",
+      "2": "olin tagasihoidlik {{them}} raundi"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. kas võime teeselda, et seda ei juhtunud",
+      "1": "ei. kolmapäeval demo ülevaatus"
+    },
+    "aceCall": {
+      "0": "kas ma tegin just ace'i",
+      "1": "sa tegid just ace'i",
+      "2": "panen lehele. päisesse. igaveseks"
+    },
+    "tkJoke": {
+      "0": "täna kaks teamkilli. kas me mängime nüüd ffa-d",
+      "1": "ainult kolmapäeviti"
+    },
+    "pistolsLost": {
+      "0": "kaotasime jälle mõlemad püstolid",
+      "1": "püstoliraund on mündivise. meie münt on needuses"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. mu süda ei pea selliseid vastu",
+      "1": "sa oled mingi 30",
+      "2": "täpselt. mu süda on vana"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "ta räägib! vaikne räägib!"
+    },
+    "fanMoment": {
+      "0": "see klann on mu nädala lemmikosa",
+      "1": "jäle. sama"
+    },
+    "practiceNote": {
+      "0": "kolmapäeval trenn. kell 20. kõik",
+      "1": "kas 20.30 võib",
+      "2": "võib kell 20"
+    },
+    "crosshairTalk": {
+      "0": "mis värvi sihikut te kasutate",
+      "1": "roheline. nagu loodus ette nägi",
+      "2": "tsüaani gäng. näeme paremini"
+    },
+    "vetBackPain": {
+      "0": "istusin 3 tundi selles toolis ja nüüd teeb selg hääli",
+      "1": "tool teeb ka hääli"
+    },
+    "streakWin": {
+      "0": "järjest {{streak}}. nüüd oleme päris klann",
+      "1": "me olime alati päris klann. me lihtsalt kaotasime"
+    },
+    "teenCurfew": {
+      "0": "isa ütleb, et koolipäeva õhtul läheb arvuti kell 11 kinni",
+      "1": "siis võidame 10:59-ks"
+    },
+    "hsCount": {
+      "0": "mitu headshotti mul oli",
+      "1": "vähem kui arvad, rohkem kui väärid"
+    },
+    "awperDrop": {
+      "0": "keegi dropiks mulle järgmisel ecol relva",
+      "1": "relva dropiks? ma dropisin sulle eelmine raund FLASHI"
+    },
+    "supportFlashed": {
+      "0": "kes mind 9. raundis flashis",
+      "1": "see oli pop flash. vastastele. sina vaatasid"
+    },
+    "coldNight": {
+      "0": "mu aim on puhkusel",
+      "1": "küll ta postkaardi saadab"
+    },
+    "nervesBefore": {
+      "0": "juba närvis {{nextVs}} pärast",
+      "1": "selleni on kuus päeva",
+      "2": "ma olen varajane närveerija"
+    },
+    "lurkJoke": {
+      "0": "kus meie lurker 14. raundis oli",
+      "1": "lurgib siiani. saatke abi"
+    },
+    "czBotsJoke": {
+      "0": "mängisin tund aega cz-d. bot nimega Ringo nugas mu ära",
+      "1": "Ringo on parem kui pool open divisjoni"
+    },
+    "patchNotes": {
+      "0": "patch notes ütleb 'parandati mõned exploitid'",
+      "1": "millised",
+      "2": "ei öelnud. see ongi exploit"
+    },
+    "ratesArgument": {
+      "0": "mu rate'id olid terve matši valed. updaterate oli 20",
+      "1": "nii et sa mängisid slaidiõhtut. seletab 8. raundi ära"
+    },
+    "hltvLurkers": {
+      "0": "keegi hltv chatis ütles, et meie awper on 'täitsa ok'",
+      "1": "raamin sisse"
+    },
+    "ventEcho": {
+      "0": "kellel iganes kõlarid ventis peal on. kuulen ennast kaks korda",
+      "1": "mitte mina",
+      "2": "alati oled sina"
+    },
+    "mircAway": {
+      "0": "* on eemal: söön (juba 3 päeva)",
+      "1": "see away-teade on vanem kui meie klann"
+    },
+    "findRingerChan": {
+      "0": "olen täna asendajaks ükskõik kellele. awp või rifle. 60 ping",
+      "1": "kas saad meile kell 9 asendajaks tulla",
+      "2": "saan 9.30. kell 9 on õhtusöök"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train meie srv, ainult high skill, nuubid ei, lag ei, vingumine ei",
+      "1": "ehk siis mitte keegi"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} kirjutas meie külalisraamatusse. seal on lihtsalt 'vedas'",
+      "1": "vedas 16 korda. võtame vastu"
+    },
+    "siteDown": {
+      "0": "klannileht on maas",
+      "1": "bandwidthi limiit. keegi hotlinkis meie logo foorumisse. oleme kuulsad"
+    },
+    "newsBlurb": {
+      "0": "fragwire kirjutas meist rea: {{vs}} sai meilt pähe",
+      "1": "ühe rea?",
+      "2": "see on pikk rida"
+    },
+    "fragMovieSong": {
+      "0": "frag movie laulu hääletus: rock või tekno",
+      "1": "tekno. iga headshoti peal bassi drop",
+      "2": "sa oled palgatud"
+    },
+    "xfireNudge": {
+      "0": "xfire ütleb, et sa mängid kell 4 öösel cs-i",
+      "1": "xfire on nuhk"
+    },
+    "myspaceSong": {
+      "0": "mu myspace mängib nüüd meie klanni hümni",
+      "1": "meil on hümn?"
+    },
+    "lanCableHunt": {
+      "0": "kellel mu pikk lan-kaabel on",
+      "1": "see sinine?",
+      "2": "minul on sinine. hoiab mu akent lahti"
+    },
+    "cafeTea": {
+      "0": "kohvik uuendas 85hz monitoride peale",
+      "1": "tee on ikka jube"
+    },
+    "mr12Nostalgia": {
+      "0": "mr12-ga oleks see tund aega tagasi läbi olnud",
+      "1": "mr12-ga oleksime tund aega tagasi kaotanud"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Meeldetuletus: selle hooaja kaardivalik on lehel üleval. Custom-kaarte ei lubata."
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Meeldetuletus: pausimine keelatud, vaiksed plantid keelatud, demosid hoidke 48 tundi, vaidlused ainult adminitele."
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Nädalate ajakavad on üleval. Matšid pühapäeval kell 21, kui tiimid teisiti kokku ei lepi.",
+      "1": "ja jah, kell 21 TEIE ajavööndis. ärge enam küsige"
+    },
+    "smurfTalk": {
+      "0": "open on sel hooajal smurfe täis",
+      "1": "või oleme lihtsalt kehvad. eelistan smurfe"
+    },
+    "wallTalk": {
+      "0": "ta teadis, kus ma olen. iga raund",
+      "1": "sa olid iga raund samas kohas"
+    },
+    "sprayWar": {
+      "0": "keegi spreis t spawnis meie sprayle peale",
+      "1": "MILLEGA",
+      "2": "nutva beebi pildiga. meie tag peal"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Custom-mängijamudelid ja skinid on liigamatšides keelatud. Ainult vaikimisi mudelid."
+    },
+    "dialupLag": {
+      "0": "õde võttis raundi keskel telefoni. mul läks ühendus ära",
+      "1": "mõnes riigis on see loobumiskaotus"
+    },
+    "demoCorrupt": {
+      "0": "mu demo on 0 kb",
+      "1": "sa salvestasid jälle peamenüüd"
+    },
+    "lanFoodPlan": {
+      "0": "lani toiduplaan: pitsa, veel pitsat, banaan tervise jaoks",
+      "1": "mina söön banaani. tiimi heaks"
+    },
+    "lanNerves": {
+      "0": "lani saal on nii lärmakas",
+      "1": "see pole lärm, see on su süda"
+    },
+    "qualifierBrackets": {
+      "0": "tabelid on üleval",
+      "1": "oleme surmagrupis. alati on surmagrupp"
+    },
+    "tsVsVent": {
+      "0": "teamspeak on parem kui vent",
+      "1": "ütle seda veel kord ja oled pingil",
+      "2": "vent on parem kui teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: pool kanalit lahkus",
+      "1": "meid on kaks alles. need head kaks"
+    },
+    "predictionsUp": {
+      "0": "fragwire annab meile {{nextVs}} vastu 55%",
+      "1": "55. oleme favoriidid. see pole kunagi hea"
+    },
+    "cfgBackup": {
+      "0": "installisin windowsi uuesti. cfg läks kaotsi",
+      "1": "reegel üks: tee cfg-st varukoopia. reegel kaks: tee cfg-st varukoopia"
+    },
+    "pugAfter": {
+      "0": "pärast seda pubi?",
+      "1": "pubi. 32 mängijaga dust2, serveri ff sees. nagu loomad"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. kas see oli üldse matš",
+      "1": "see oli tulemustabeliga soojendus"
+    },
+    "closeLossReplay": {
+      "0": "üks raund. ÜKS",
+      "1": "kerin viimast raundi peas kogu aeg uuesti",
+      "2": "viimane raund oli ok. probleem oli sellele eelnenud force buy"
+    },
+    "pistolsWonChat": {
+      "0": "püstoliraundid on tasuta raha",
+      "1": "deagle one-tapid. oleme legendid. väikesed legendid"
+    },
+    "pistolsLostChat": {
+      "0": "kaotasime jälle mõlemad püstolid",
+      "1": "usp vihkab mind isiklikult"
+    },
+    "acedChat": {
+      "0": "kas meile tehti ace",
+      "1": "meile tehti ace",
+      "2": "lahe lahe lahe"
+    },
+    "streakChat": {
+      "0": "järjest {{streak}}. keegi öelge mu emale",
+      "1": "su ema on ventis. ta teab"
+    },
+    "losingRunChat": {
+      "0": "äkki on meil uut klanninime vaja",
+      "1": "nimi pole probleem. b retake on"
+    },
+    "lastPlaceChat": {
+      "0": "liiga {{league}} põhjas. kõigile hea vaade",
+      "1": "ainus tee on üles. või välja. palun üles"
+    },
+    "tableCheck": {
+      "0": "tabeli kontroll: oleme esikolmikus",
+      "1": "lõpeta selle refreshimine. see uueneb pühapäeviti"
+    },
+    "goingUpChat": {
+      "0": "kui lõpetame esikahes, lahkume divisjonist {{division}}",
+      "1": "kuhu me läheme",
+      "2": "üles. me läheme üles"
+    },
+    "cupRunChat": {
+      "0": "karikajooks jätkub",
+      "1": "keegi ei ütle sõna finaal. mitte keegi"
+    },
+    "cupOutChat": {
+      "0": "karikast väljas",
+      "1": "rohkem aega liiga jaoks vist"
+    },
+    "lanSoda": {
+      "0": "lanil on tasuta limps",
+      "1": "see pole tasuta. see on osalustasu sees",
+      "2": "siis olen selle kinni maksnud. kolmas purk"
+    },
+    "lanHotel": {
+      "0": "hotelli wifi on üks pulk",
+      "1": "hea. maga. homme mängime"
+    },
+    "rivalForumFire": {
+      "0": "klanni {{vs}} foorum põleb",
+      "1": "ära postita. las põleb"
+    },
+    "rivalLossChat": {
+      "0": "{{vs}} vastu kaotamine on kõige hullem",
+      "1": "/ignore nende tervele klannile. kõigile"
+    },
+    "headToHead": {
+      "0": "me pole {{vs}} vastu kunagi võitnud",
+      "1": "me pole nende vastu VEEL võitnud"
+    },
+    "grudgeLaugh": {
+      "0": "vean kihla, et see, kelle me kickisime, naerab praegu",
+      "1": "las naerab. naerab nagu sissehelistamismodem"
+    },
+    "theirAwper": {
+      "0": "nende awper oli täna ebareaalne",
+      "1": "kirjuta üles, kus ta seisis. luure on tasuta"
+    },
+    "demoReminder": {
+      "0": "meeldetuletus: hoidke oma demosid pärast iga liiga {{league}} matši 48 tundi alles"
+    },
+    "resultsPosted": {
+      "0": "selle nädala tulemused on lehel üleval",
+      "1": "meie oma pole. me võitsime. palun"
+    },
+    "accuseRule": {
+      "0": "meeldetuletus: avalikke süüdistusi ei tehta. vaidlused lähevad koos demodega adminitele",
+      "1": "aga kui ma süüdistan avalikult privaatselt",
+      "2": "hoiatus antud"
+    },
+    "scrimDefine": {
+      "0": "lf scrim, dust2, oleme head",
+      "1": "defineeri head"
+    },
+    "scrimBeg": {
+      "0": "vaja scrimi pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "täna õhtuks vaja asendajat, 1 mängija, skill ükskõik",
+      "1": "mikker peab olema. mikrisse hingata ei tohi"
+    },
+    "fundLowChat": {
+      "0": "kassas on ${{fund}}",
+      "1": "see on nagu neli pitsat. või üks server"
+    },
+    "fundHighChat": {
+      "0": "meil on raha",
+      "1": "meil on raha serveri jaoks. see on teine asi"
+    },
+    "realClan": {
+      "0": "üks tüüp #find-a-scrim-is ütles, et me oleme 'päris klann'",
+      "1": "raami sisse"
+    },
+    "noScrims": {
+      "0": "keegi ei taha meiega scrimida",
+      "1": "meie maine on nagu meie b retake. mitte eriti"
+    },
+    "overtimeAgain": {
+      "0": "jälle lisaaeg",
+      "1": "kaotame nii palju lisaaegu, et võiks pileteid müüma hakata"
+    },
+    "heartRate": {
+      "0": "terve hooaja napim võit",
+      "1": "mu pulss oli 190",
+      "2": "hea. tähendab, et hoolisid"
+    },
+    "inviteFridge": {
+      "0": "jõudsime divisjoni {{division}}. päris asi",
+      "1": "neil on sponsorid. meil on külmik"
+    },
+    "openSmurfChat": {
+      "0": "open divisjon on smurfe täis",
+      "1": "või oleme kehvad. mõlemad võivad tõsi olla"
+    },
+    "clanAce": {
+      "0": "täna ace",
+      "1": "kelle oma",
+      "2": "pole vahet. klanni ace. me kõik tegime ace'i"
+    }
+  }
+}

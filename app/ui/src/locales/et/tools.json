@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · suund {{degrees}}°",
   "getMap": "Hangi kaart",
   "groups": {
-    "create": {
-      "label": "Loo",
-      "blurb": "Ehita oma kaardid, mängurežiimid, olendid ja pluginad."
+    "studios": {
+      "label": "Stuudiod",
+      "blurb": "Tee oma kaardid, mängurežiimid, relvad, klassid, olendid ja pluginad."
     },
-    "mapTools": {
-      "label": "Kaarditööriistad",
-      "blurb": "Tee iga kaart bottidele ja mängijatele valmis: lisa puuduv, õpeta botte, nimeta kohad, tee kaardile radar."
+    "testFix": {
+      "label": "Testimine ja parandus",
+      "blurb": "Lase bottidel kaarti või režiimi proovida ja paranda, mis on puudu või kus nad kinni jäävad."
     },
-    "personalize": {
-      "label": "Isikupärasta",
+    "mapExtras": {
+      "label": "Kaardi lisad",
+      "blurb": "Nimeta kaardi kohad, tee selle bottidele plaane, tee selle radar, vaata seal ringi ning sirvi tekstuure ja mudeleid."
+    },
+    "watching": {
+      "label": "Vaatamine",
+      "blurb": "Vaata salvestatud bottide matše ja oma demosid."
+    },
+    "customize": {
+      "label": "Kohandamine",
       "blurb": "Tee mäng enda omaks: sinu sihik ja klahvid, kes botid on, sinu spray."
-    },
-    "watch": {
-      "label": "Vaata ja uuri",
-      "blurb": "Vaata kaartidel ringi, jälgi bottide matše ja demosid, sirvi tekstuure ja mudeleid."
     },
     "share": {
       "label": "Jaga",
@@ -70,6 +74,18 @@
       "label": "Režiimistuudio",
       "blurb": "Tee sõlmedest ja juhtmetest mängurežiim, siis testi seda bottidega ja vaata, kuidas see töötab."
     },
+    "weapons": {
+      "label": "Relvastuudio",
+      "blurb": "Tee relvi, esemeid ja power-up'e ning proovi neid 3D-lasketiirus."
+    },
+    "skins": {
+      "label": "Skinistuudio",
+      "blurb": "Oma välimus relvadele, mängijamudelitele ja kätele: pildid, värvid ja kleebised, reaalajas 3D-s näha."
+    },
+    "classes": {
+      "label": "Klassistuudio",
+      "blurb": "Tee oma mängijatüübid, nagu Scout või Tank, ükskõik millisele mängurežiimile."
+    },
     "creatures": {
       "label": "Olendistuudio",
       "blurb": "Tee olendid, mida režiimid sulle kaela saadavad: zombid, tulnukad, kahurtornid ja bossid koos nende lainetega."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Kaardisimulaator",
-      "blurb": "Botid mängivad kaardil mõne minuti matši; aruanne näitab, kus nad võitlevad, kukuvad, kinni jäävad või kuhu nad kunagi ei lähe."
+      "blurb": "Botid mängivad varjatult terve matši ja aruanne näitab, kus nad võitlevad, kukuvad, kinni jäävad või kuhu nad kunagi ei lähe. Nupuga „Testi“ mängid ise."
     },
     "navfix": {
       "label": "Nav-parandaja",
@@ -94,9 +110,13 @@
       "label": "Calloutid",
       "blurb": "Nimeta kaardil kohti, et botid ütleksid, kus nad on, ja saaksid aru, mida sa mõtled."
     },
+    "tactics": {
+      "label": "Taktika",
+      "blurb": "Tee kaardile plaane: kes kuhu läheb, millal oodatakse, mida visatakse. Botid viivad need ellu."
+    },
     "radar": {
       "label": "Radari looja",
-      "blurb": "Tee kaardi ülevaatekaart: ülaltvaate pilt, mida pealtvaatajad ja HLTV vaatajad näevad, joonistatud kaardist."
+      "blurb": "Tee kaardi radar (selle ülevaatekaart): ülaltvaate pilt, mida pealtvaatajad ja HLTV vaatajad näevad, joonistatud kaardist."
     },
     "playercfg": {
       "label": "Sihik ja konfig",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Režiimi tasakaal",
       "blurb": "Botid mängivad režiimi igal tasemel mitu korda; vaata, kumb pool võidab sagedamini ja kui palju."
+    },
+    "botchat": {
+      "label": "Bottide chat",
+      "blurb": "Mida botid ütlevad: sirvi kõiki lauseid, lülita lauseid välja ja kirjuta oma, koos sellega, kes neid ütleb ja millal."
     }
   },
   "replaysComeMapSimulator": "Kordused tulevad kaardisimulaatorist: botid mängivad kaarti ja sina vaatad, kuhu nad läksid.",

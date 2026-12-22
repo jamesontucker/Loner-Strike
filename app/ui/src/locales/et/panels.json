@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Otsi, nt „spawn“ või „door“",
   "follow": "Jälgi",
   "following": "Jälgimine",
+  "you": "Sina ({{name}})",
   "go": "Mine: {{classname}}",
   "gravityZones": "Gravitatsioonitsoonid",
   "greenAreasShelteredRed": "Rohelised alad on varjatud, punased avatud. Vali ala, et näha, kui kaugele see 16 suunas avatud on (kollane kükitades, sinine seistes).",
+  "greenAreasShelteredRed_cvd": "Varjatud alad: {{Good}}; avatud alad: {{bad}}. Vali ala, et näha, kui kaugele see 16 suunas avatud on (kollane kükitades, sinine seistes).",
   "group": "Grupp",
   "heatMap": "Soojuskaart",
   "height": "Kõrgus",
@@ -53,7 +55,7 @@
   "now": "Äsja",
   "keepCameraPlayerOrbit": "Hoia kaamera sellel mängijal (orbiidivaade)",
   "killed": "{{killer}} tappis: {{victim}}",
-  "knowledgeBuiltDifferentNav": "Teadmised ehitati teise nav-faili jaoks. Nende uuendamiseks mängi kaarti uuesti bottidega.",
+  "knowledgeBuiltDifferentNav": "Teadmised ehitati teise nav-faili jaoks. Need arvutatakse uuesti välja, kui kaarti bottidega mängitakse.",
   "layers": "Kihid",
   "leads": "Viib",
   "locksAll": "Lukud (kõik)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Bottide õpitu lugemine…",
   "recentNotes": "Hiljutised märkmed",
   "redMarksKillsPink": "Punased märgid on tapud, roosad kukkumised. Tühik esitab ja peatab.",
+  "redMarksKillsPink_cvd": "Ristid ({{Kill}}) on tapud; ristid ({{fall}}) koos joonega kohast, kus mängija seisis, on kukkumised. Tühik esitab ja peatab.",
   "replay": "Kordus",
   "rotatingButtons": "Pöörlevad nupud",
   "rotatingDoors": "Pöörlevad uksed",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Libedad alad",
   "solidWallsEntities": "Tahked seinad (olemid)",
   "spawnPointsTOrange": "Spawnipunktid (T oranž, CT sinine), tuled, esemed, helid ja muud markerid.",
+  "spawnPointsTOrange_cvd": "Spawnipunktid (T {{t}}, CT {{ct}}), tuled, esemed, helid ja muud markerid.",
   "spawnsItems": "Spawnid ja esemed",
   "speed": "Kiirus",
   "spinningParts": "Pöörlevad osad",
@@ -179,6 +183,7 @@
   "corners": "Nurgad",
   "pickAreaAnglesBots": "Vali ala, et näha nurki, mida botid sealt jälgivad; heledam = olulisem.",
   "mapWalkableAreasBots": "Kõnnitavate alade kaart, mida botid liikumiseks kasutavad. Alad, kuhu ükski teine ala ei vii (saared), on punased; ühesuunalised ühendused oranžid.",
+  "mapWalkableAreasBots_cvd": "Kõnnitavate alade kaart, mida botid liikumiseks kasutavad. Saared (alad, kuhu ükski teine ala ei vii): {{bad}}; ühesuunalised ühendused: {{trap}}.",
   "yellowLineHeadingYellow": "Kollane joon näitab, kuhu ta suundub; kollane post on heli, mida ta kuulis.",
   "world": "maailm",
   "cutOffRest_one": ", {{count}} ülejäänust ära lõigatud",
@@ -210,5 +215,7 @@
     "east": "Ida",
     "south": "Lõuna",
     "west": "Lääs"
-  }
+  },
+  "playAll": "Esita kõik",
+  "knowledgeHow": "Botid arvutavad oma kaarditeadmised (vaatejooned, varje, nurgad) nav-failist välja alati, kui kaarti bottidega mängitakse: sinu mängus, serveris või Kaardisimulaatoris. See võtab mõne minuti ja salvestatakse jooksvalt."
 }

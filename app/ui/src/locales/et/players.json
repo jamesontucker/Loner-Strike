@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Admin või omanik saab selle tühistada: „Modereerimine > Bännid“.",
     "liftYou": "Saad selle tühistada: „Modereerimine > Bännid“.",
-    "timed": "Ajutine bänn lõpeb ka siis, kui mäng või server taaskäivitub."
+    "timedKept": "See kehtib ka pärast taaskäivitusi ja uuendusi: Loner-Strike paneb selle tagasi, kui rakendus on avatud."
   },
   "banning": "Bännimine…",
   "bringing": "Toomine…",
