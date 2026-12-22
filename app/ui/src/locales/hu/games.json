@@ -24,13 +24,13 @@
     "4": "Új játékosok: lassan reagálnak, szórnak, és sokat hibáznak",
     "1": "Egy tipikus publikus szerver: néhány éles játékos, a legtöbb átlagos, néhány gyenge",
     "8": "Mindenki más, a kezdőtől a nagyon jóig. A törzsjátékos megtartja a szintjét",
-    "9": "Haverok egy LAN-on: minden szint, sok ugratás, és együtt játszanak",
-    "2": "Stabil játékosok, akik csapatként működnek",
+    "9": "Haverok egy LAN-on: minden szint, sok ugratás, és együtt játszanak; saját Taktikák nélküli pályákon egyszerűbb, korabeli playbookokkal",
+    "2": "Stabil játékosok, akik csapatként működnek. Saját Taktikák nélküli pályákon egyszerűbb, korabeli playbookokat játszanak",
     "3": "Tapasztaltak: gyorsak, pontosak, rövid sorozatok",
     "10": "Jó célzás, lassú és módszeres. Sokat kempelnek, és ritkán beszélnek",
-    "5": "Nagyon jók és fókuszáltak. Harcok között bhopolnak",
+    "5": "Nagyon jók és fókuszáltak. Harcok között bhopolnak, és saját Taktikák nélküli pályákon a korabeli profik playbookjait játsszák",
     "6": "Hackszerver: mindenki csal (wallhack, aimbot, spinbot, triggerbot), mindenki a maga módján",
-    "7": "Minden maxon. Szinte minden golyó, ami a közeledbe ér, headshot"
+    "7": "Minden maxon. Szinte minden golyó, ami a közeledbe ér, headshot, és saját Taktikák nélküli pályákon a korabeli profik playbookjait játsszák"
   },
   "botsNote": {
     "waiting": "A botok akkor csatlakoznak, amikor valaki más is",

@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Nem sikerült elérni az appot. Próbáld újra.",
     "addFailed": "Nem sikerült hozzáadni a fájlt.",
     "added": "Hozzáadva",
-    "stillAdding": "Még tart a hozzáadás. Az állapotot a „Továbbiak” oldalon látod.",
+    "stillAdding": "Még tart a hozzáadás. Az állapotot a „Pályák és továbbiak” oldalon látod.",
     "lostComputer": "Megszakadt a kapcsolat a Loner-Strike-kal. Ha újra előfordul, indítsd újra az appot.",
     "lostPhone": "Nem érem el a gépedet. Nézd meg, hogy be van-e kapcsolva, és ugyanazon a wifin van-e, mint ez a telefon.",
     "leaveAsk": "Kilépsz a módosítások mentése nélkül?",
     "leave": "Kilépés",
-    "sending": "Küldés…"
+    "sending": "Küldés…",
+    "saveLeave": "Mentés és kilépés",
+    "saveLeaveFailed": "Nem minden mentődött el. A módosításaid még itt vannak."
   },
   "showAllMaps": "Minden pálya",
   "size": "Méret",
@@ -207,7 +209,55 @@
       "studio": "Játékmód-stúdió",
       "plugins": "Pluginstúdió",
       "creatures": "Lénystúdió",
+      "weapons": "Fegyverstúdió",
+      "classes": "Kasztstúdió",
       "other": "egy másik oldal"
     }
+  },
+  "noGameHelp": {
+    "title": "Nem található játék",
+    "needs": "A Loner-Strike a saját Counter-Strike 1.6 vagy Condition Zero példányoddal működik, és egyiket sem találta ezen a gépen.",
+    "store": "Szerezd be a Steamen: <cs>Counter-Strike 1.6</cs> vagy <cz>Condition Zero</cz>. Ha feltelepült, kattints a „Keresés újra” gombra.",
+    "mac": "Macen a Windowsos verzió kell, CrossOverben (<how>hogyan</how>).",
+    "lookAgain": "Keresés újra",
+    "looking": "Keresés…",
+    "choose": "Játékmappa kiválasztása",
+    "choosing": "Kiválasztás…",
+    "pickerFailed": "Nem sikerült megnyitni a mappaválasztót.",
+    "unreachable": "Nem sikerült elérni az appot.",
+    "found": "Megvan. Újrakeresés…",
+    "hint": "Valami szokatlan helyre van telepítve, például másik Steam-könyvtárba vagy meghajtóra? Válaszd ki a Half-Life mappát: azt, amelyikben a cstrike vagy a czero van.",
+    "onComputer": "A játékot azon a gépen állítsd be, amelyiken a Loner-Strike fut.",
+    "getIt": "A játék beszerzése",
+    "stillNone": "Még mindig nem található Counter-Strike 1.6 vagy Condition Zero. Ha másik Steam-könyvtárban vagy meghajtón van, válaszd ki a Half-Life mappáját."
+  },
+  "sexPick": {
+    "label": "Férfi vagy nő",
+    "auto": "Automatikus",
+    "man": "Férfi",
+    "woman": "Nő",
+    "helpBots": "Az Automatikus a név és a Botok oldal „Férfiak és nők” csúszkája alapján dönt. A hang, a chat és az MI-beszélgetés ezt követi.",
+    "helpFriend": "Az Automatikus a név és a „Férfiak és nők” csúszka alapján dönt, Career módban pedig a Career arányai szerint. A hang, a chat és az MI-beszélgetés ezt követi.",
+    "helpCareer": "Az Automatikus a Career férfi–nő aránya szerint dönt. A hang, a chat, az MI-beszélgetés és a szövegek ezt követik."
+  },
+  "modeGroups": {
+    "classic": "Klasszikus",
+    "dm": "Deathmatch",
+    "weapon": "Csak egy fegyver",
+    "zombies": "Zombik",
+    "survival": "Túlélés",
+    "movement": "Mozgás",
+    "party": "Partijátékok",
+    "rpg": "RPG",
+    "more": "További módok",
+    "moveTo": "Áthelyezés",
+    "moveLabel": "{{mode}} áthelyezése ide…",
+    "putBack": "Vissza az eredeti helyére",
+    "onlyHere": "Csak ezen a gépen",
+    "movedTo": "Ezen a gépen ez a mód ({{mode}}) itt szerepel: {{group}}.",
+    "putBackDone": "{{mode}} visszakerült a saját csoportjába.",
+    "yours": "Tieid",
+    "community": "Közösség",
+    "added": "Hozzáadva"
   }
 }

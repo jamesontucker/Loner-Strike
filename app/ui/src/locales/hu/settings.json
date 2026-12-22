@@ -33,15 +33,47 @@
     "autoNote": "Bármi telepítése előtt rákérdez.",
     "autoLabel": "Frissítések keresése a Loner-Strike indításakor"
   },
+  "overlay": {
+    "title": "Átfedés",
+    "note": "A Loner-Strike a játékod fölött: Career, botok, parancsok és pályák anélkül, hogy kilépnél belőle.",
+    "onComputer": "Az átfedés beállításai a Loner-Strike-ot futtató gépen vannak.",
+    "phoneNote": "Nyisd meg az átfedést a telefonodon: kapcsold be a telefonos elérést a „Használat telefonon” részben, aztán olvasd be a QR-kódját. Telefonos elérés: {{state}}.",
+    "on": "be",
+    "off": "ki",
+    "phoneLink": "Használat telefonon →",
+    "looks": "Így néz ki",
+    "looksNote": "Az átfedés előnézete egy játékban, és hogy mi hol működik (Windows, Mac, Linux).",
+    "looksLink": "Így néz ki →",
+    "moved": "Az „Így néz ki” ezeket a játék képe fölött mutatja; a Career „Meccsest” oldalán ugyanez az előnézet van.",
+    "key": "Átfedésbillentyű",
+    "keyPick": "Az átfedés billentyűje",
+    "keyNote": "Egy olyan játékban, amit a Loner-Strike-ból indítottál, vagy ahová onnan csatlakoztál, nyomd meg a(z) {{key}} billentyűt: az átfedés szabad egérrel nyílik meg. Nyomd meg újra, vagy az Esc-et, a „Vissza a játékba” gombot, vagy kattints a játékba, és már játszol is tovább. A Loner-Strike beköti neked a billentyűt a játék userconfig.cfg fájljába; a többi bindod marad, ahogy van.",
+    "keyOff": "Ki: nincs billentyű kötve az átfedéshez. Írd be a játékban: /overlay, vagy köss magad egy billentyűt az ls_overlay parancsra.",
+    "keyMenu": "A játékon belüli menü be van kapcsolva, így ez a billentyű a menüt nyitja meg.",
+    "keyTaken": "A(z) {{key}} billentyű a játékodban már ezt csinálja: „{{cmd}}”, ezért nem lesz az átfedésé. Válassz másik billentyűt."
+  },
+  "jump": {
+    "label": "Beállítások részei",
+    "new": "új",
+    "withNew": "{{part}} (új)",
+    "updateWaiting": "Frissítés vár",
+    "groups": {
+      "general": "Általános",
+      "game": "Játék",
+      "online": "Online",
+      "data": "Adatok és súgó"
+    }
+  },
   "phone": {
     "title": "Használat telefonon",
     "note": "Irányítsd a játékot a telefonodról, ugyanazon a wifin.",
     "access": "Telefonos hozzáférés",
     "accessNote": "Csak a kódot beolvasó telefonok csatlakozhatnak. Kapcsold ki, ha nincs rá szükséged.",
+    "ownNetwork": "Csak a saját hálózatodra, például az otthoni wifidre. A telefonos kapcsolat nincs titkosítva, ezért ne kapcsold be LAN-partin, kávézóban, iskolában vagy más közös wifin: valaki más elkaphatja a telefon belépőkódját.",
     "qrAlt": "QR-kód a Loner-Strike megnyitásához a telefonodon",
     "scan": "Olvasd be a telefonod kamerájával.",
     "orOpen": "Vagy nyisd meg ezt a címet a telefonodon, és tedd ki a kezdőképernyőre:",
-    "firstVisit": "Az első látogatáshoz kell a kód (benne van a QR-ben). Utána a telefon bejelentkezve marad.",
+    "firstVisit": "Az első látogatáshoz kell a kód (benne van a QR-ben). Utána a telefon bejelentkezve marad, amíg használod, és 30 nap használat nélkül kijelentkezik.",
     "windowsPrivate": "Ha a telefon nem tudja megnyitni, lehet, hogy a Windows nyilvánosnak hiszi ezt a wifit: a Gépházban, a „Hálózat és internet” részben nyisd meg a wifidet, és válaszd a „Magánhálózat” lehetőséget.",
     "macFirewall": "Ha a Mac rákérdezett, hogy a Loner-Strike fogadhat-e bejövő kapcsolatokat, válaszd az „Engedélyezés” gombot. Később itt módosíthatod: Rendszerbeállítások, Hálózat, Tűzfal.",
     "loadFailed": "Nem sikerült betölteni a telefonos hozzáférést.",
@@ -57,6 +89,28 @@
     "changeFailed": "Nem sikerült módosítani a telefonos hozzáférést.",
     "turningOn": "Telefonos hozzáférés bekapcsolása…",
     "turningOff": "Telefonos hozzáférés kikapcsolása…"
+  },
+  "access": {
+    "title": "Akadálymentesség",
+    "colorVision": "Színlátás",
+    "colorVisionNote": "Olyan színek, amelyeket a szemed is meg tud különböztetni, plusz formák és szavak mindenhol, ahol eddig csak a szín jelzett valamit: megnyert és elvesztett körök, jó és rossz, állapotpöttyök, csapatszínek és grafikonok. Ezen a gépen és a telefonodon.",
+    "cvOff": "Megszokott színek",
+    "cvOffNote": "A Loner-Strike saját olíva és arany színei.",
+    "cvDeut": "Vörös-zöld (deuteranopia)",
+    "cvDeutNote": "A zöld és a vörös egyformának látszik. Ez a leggyakoribb fajta. A kék jelenti a jót, a narancs a rosszat.",
+    "cvProt": "Vörös-zöld (protanopia)",
+    "cvProtNote": "A vörös sötétnek látszik, és közel áll a zöldhöz. A kék jelenti a jót, a narancs a rosszat.",
+    "cvTrit": "Kék-sárga (tritanopia)",
+    "cvTritNote": "A kék és a zöld egyformának látszik, ahogy a sárga és a rózsaszín is. A türkiz jelenti a jót, a vörös a rosszat.",
+    "preview": "Így néz ki:",
+    "wonLost": "nyert, vesztett",
+    "running": "fut",
+    "trouble": "nézz rá",
+    "good": "jó",
+    "bad": "rossz",
+    "terrorists": "Terroristák",
+    "cts": "Terroristaelhárítók",
+    "saving": "Színlátás mentése…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "Kiválasztás…",
     "choosingFolder": "Mappa kiválasztása…",
     "pickInfo": "Olyan játékhoz, amit a Loner-Strike nem talált meg magától, pl. egy másik meghajtón. A hozzáadott mappák fent látszanak; az „Elfelejtés” csak leveszi a listáról, és semmit nem töröl.",
-    "added": "Hozzáadva. Futtasd a teljes telepítést, hogy beállítsa a benne lévő játékot."
+    "added": "Hozzáadva. Futtasd a teljes telepítést, hogy beállítsa a benne lévő játékot.",
+    "folders": "Half-Life mappák, ahol a Loner-Strike keres:",
+    "mapsTitle": "Pályák",
+    "autoRadar": "Radar készítése a radar nélküli pályákhoz",
+    "autoRadarNote": "Ha egy pályának nincs áttekintője (a pálya felülről, ahogy a nézők látják), a Loner-Strike a háttérben megrajzolja a pályából, és a szervereidre csatlakozó játékosok a pályával együtt letöltik. A már meglévőt sosem cseréli le.",
+    "autoRadarMaking": "Radar készítése: {{map}}…",
+    "elsewhere": {
+      "title": "Egy játékbeállítást keresel?",
+      "playercfg": "Célkereszt, egér, billentyűk, hang és videó: <link>Célkereszt és config</link> a Gyűjteményben.",
+      "play": "Botok, körszabályok és effektek az általad indított játékokhoz: <bots>Botok</bots>, <rules>Szabályok</rules> és <fun>Effektek</fun> a „Játék” részben.",
+      "server": "Egy dedikált szerveré: a saját oldalán, a „Hosting” alatt.",
+      "jump": "Vagy írd be a beállítás nevét az „Ugrás” keresőbe ({{key}}): az egyes beállításokat is megtalálja."
+    }
   },
   "serversDir": {
     "title": "Szerverek mappája",
@@ -194,6 +260,7 @@
     "removeFailed": "Nem sikerült eltávolítani a Loner-Strike-ot innen: {{game}}. Semmi más nem törlődött.",
     "deleting": "A szerverek és az app adatainak törlése…",
     "done": "Minden eltávolítva. A Loner-Strike kilép.",
+    "doneKept": "A Loner-Strike minden része eltávolítva.",
     "removing": "Minden eltávolítása…",
     "quitting": "Kilépés…",
     "left": "Minden más eltávolítva, de ezeket nem sikerült törölni. Töröld őket kézzel:",
@@ -210,5 +277,122 @@
     "away": "A más gépeken lévő szerverekhez nem nyúl, tovább futnak: {{servers}}. Ha valamelyiket le is akarod állítani, előbb töröld a „Szerverek” oldalon.",
     "sure": "Tudom, hogy ez nem vonható vissza",
     "cancel": "Mégse"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career-pillanatok ennek a gépnek az asztalán: meccsestek, üzenetek, ajánlatok. Kattints egyre, hogy megnyisd az oldalát.",
+    "saving": "Mentés…",
+    "loading": "Értesítések betöltése…",
+    "master": "Career-értesítések",
+    "masterNote": "Mindegyik kapcsolója. Kikapcsolva a Career sosem ugrik fel.",
+    "what": "Miről értesít",
+    "whatNote": "Az alapértelmezések a Career módod „Élő világ” beállítását követik ({{preset}}). Bármelyiket átkapcsolhatod.",
+    "presets": {
+      "focused": "Fókuszált",
+      "standard": "Élénk",
+      "full": "Teljes"
+    },
+    "reset": "Vissza az alapértelmezésekhez",
+    "changed": "módosítva",
+    "kinds": {
+      "night": {
+        "name": "Meccsestek",
+        "note": "Valós idő: 30 perccel egy meccsest előtt, és amikor elkezdődik."
+      },
+      "sim": {
+        "name": "Szimulált estek vége",
+        "note": "Amikor a botjaid befejeznek egy általad kihagyott estét, az eredménnyel."
+      },
+      "message": {
+        "name": "Öltözőüzenetek",
+        "note": "Egy csapattárs vagy a klán csatornája választ vár."
+      },
+      "scrim": {
+        "name": "Scrimkérések",
+        "note": "Egy klán scrimet kér erre a hétre."
+      },
+      "transfer": {
+        "name": "Csábítások és átigazolási ajánlatok",
+        "note": "Egy másik klán szeretné az egyik játékosodat."
+      },
+      "results": {
+        "name": "Ligaeredmények",
+        "note": "A liga többi meccse, amíg nem voltál itt."
+      },
+      "taunt": {
+        "name": "Riválisok beszólásai",
+        "note": "Egy rivális oltogat a #find-a-scrim csatornán."
+      },
+      "cup": {
+        "name": "Kupameghívók",
+        "note": "Egy hétvégi kupa, amire beszállhatsz, vagy kihagyhatod."
+      },
+      "worlds": {
+        "name": "Kvalifikáció: {{worldLan}}",
+        "note": "A klánod kijutott a(z) {{worldLan}} LAN-ra."
+      },
+      "milestone": {
+        "name": "Trófeák és díjak",
+        "note": "Egy trófea, egy cím, egy gravírozott fegyver vagy egy clutch-matrica."
+      }
+    },
+    "idle": "Saját tempó: egy kis bökés, ha vár a következő estéd",
+    "idleNote": "Egy kedves „kész a következő estéd” üzenet, ha három napig nem játszottál. Estéként legfeljebb egyszer.",
+    "how": "Hogyan érkeznek",
+    "background": "Csak ha a Loner-Strike a háttérben van",
+    "backgroundNote": "Amit épp nézel az appban, az sosem ugrik fel.",
+    "batch": "Csoportosítás",
+    "batchNote": "Ha egyszerre több jön, egy értesítésben érkeznek: „3 új üzenet a #ascension csatornán”.",
+    "quiet": "Csendes órák",
+    "quietNote": "Ezekben az órákban semmi nem ugrik fel. Ami közben jött, utána együtt érkezik.",
+    "from": "Ettől",
+    "to": "Eddig",
+    "inGame": "Sosem, amíg a játékban vagy: megvárják, amíg kilépsz belőle.",
+    "keep": {
+      "tray": {
+        "title": "A Loner-Strike fusson a tálcán, amíg egy valós idejű Career aktív",
+        "note": "Ki van kapcsolva, amíg be nem kapcsolod. Bekapcsolva az ablak bezárása elrejti az appot, nem lép ki, így a valós idejű emlékeztetők továbbra is jönnek. Sosem indul a géppel, és sosem fut, miután kiléptél: a tálcaikon mutatja a következő estédet, és van rajta „Kilépés”."
+      },
+      "menuBar": {
+        "title": "A Loner-Strike fusson a menüsorban, amíg egy valós idejű Career aktív",
+        "note": "Ki van kapcsolva, amíg be nem kapcsolod. Bekapcsolva az ablak bezárása elrejti az appot, nem lép ki, így a valós idejű emlékeztetők továbbra is jönnek. Sosem indul a Maccel, és sosem fut, miután kiléptél: a menüsor ikonja mutatja a következő estédet, és van rajta „Kilépés”."
+      },
+      "unavailable": "Ez a gép nem tud tálcaikont mutatni (ehhez az AppIndicator könyvtár, a libayatana-appindicator3 kell), így az ablak bezárása továbbra is kilép."
+    },
+    "permission": {
+      "askTitle": "A macOS előbb rákérdez",
+      "ask": "A macOS egyszer megkérdezi, hogy a Loner-Strike mutathat-e értesítéseket.",
+      "allow": "Értesítések engedélyezése",
+      "asking": "Kérdés a macOS-nek…",
+      "deniedTitle": "A macOS blokkolja a Loner-Strike értesítéseit",
+      "denied": "Kapcsold be őket itt: Rendszerbeállítások › Értesítések › Loner-Strike.",
+      "openSettings": "Rendszerbeállítások megnyitása",
+      "opening": "Megnyitás…"
+    },
+    "test": {
+      "title": "Próbáld ki",
+      "send": "Tesztértesítés küldése",
+      "sending": "Küldés…",
+      "sent": "Elküldve. Nézd meg a képernyőd sarkát."
+    },
+    "click": {
+      "windows": "Kattints egy értesítésre, hogy megnyisd az oldalát, a képernyőn vagy később az értesítési központban.",
+      "mac": "Kattints egy értesítésre a bannerben vagy az Értesítési központban, hogy megnyisd az oldalát.",
+      "linux": "Kattints egy értesítésre, hogy megnyisd az oldalát, az értesítési listából is, amíg a Loner-Strike fut (azokon az asztali környezeteken, ahol az értesítésekre lehet kattintani: GNOME, KDE és a legtöbb más)."
+    },
+    "summary": "Értesítések: {{on}}/{{all}} fajta bekapcsolva.",
+    "summaryOff": "Az értesítések ki vannak kapcsolva.",
+    "open": "Értesítési beállítások"
+  },
+  "reminders": {
+    "title": "Emlékeztetők",
+    "upNext": "Következik",
+    "next": "{{kind}} · Ellenfél: {{vs}} · Pálya: {{map}}",
+    "nextAt": "{{when}}: {{kind}} · Ellenfél: {{vs}} · Pálya: {{map}}",
+    "kinds": {
+      "match": "Meccsest",
+      "scrim": "Scrim",
+      "cup": "Kupaforduló"
+    }
   }
 }

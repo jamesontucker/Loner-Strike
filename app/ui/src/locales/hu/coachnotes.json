@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Hol történt",
+    "yourDeaths": "A ti halálaitok",
+    "theirDeaths": "Az ő halálaik",
+    "noMap": "Az edző térképéhez kell a(z) {{map}} pálya a játékodban.",
+    "loading": "Az edző térképének betöltése…",
+    "death": "{{round}}. kör, {{t}} mp: {{of}}, megölte: {{by}}",
+    "pin": "{{n}}. jegyzet",
+    "label": "Az edző térképe ({{map}}): a ti halálaitok, az övéik, és ahová az edző jegyzetei mutatnak",
+    "drawing": "A pálya rajzolása…",
+    "noPicture": "A pálya képét nem sikerült megrajzolni; a halálok és a jegyzetek így is látszanak."
+  },
+  "words": {
+    "writing": "Az edző írja…",
+    "written": "Írott jegyzet"
+  },
+  "half": {
+    "title": "Félidő: az edző",
+    "score": "{{us}} : {{them}} {{round}} kör után",
+    "kind": {
+      "keep": "Működik",
+      "cost": "Ez fáj nektek",
+      "try": "Következő félidő",
+      "later": "Amikor újra {{side}} lesztek"
+    },
+    "none": "Az első félidőben semmi nem lógott ki.",
+    "what": "Az első félidő alapján: a pénz, a halálok, a trade-ek, az ő bombahelyeik és a ti terveitek."
+  }
+}

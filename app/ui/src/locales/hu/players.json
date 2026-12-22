@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Egy admin vagy a tulajdonos feloldhatja a „Moderálás”, „Banok” részben.",
     "liftYou": "Feloldhatod a „Moderálás”, „Banok” részben.",
-    "timed": "Az időszakos ban akkor is véget ér, ha a játék vagy a szerver újraindul."
+    "timedKept": "Újraindítás és frissítés után is megmarad: a Loner-Strike visszateszi, amíg nyitva van."
   },
   "banning": "Bannolás…",
   "bringing": "Idehozás…",

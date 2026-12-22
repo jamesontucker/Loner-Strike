@@ -194,5 +194,10 @@
     "saving": "Mentés…"
   },
   "saved": "Mentve.",
+  "onDisk": {
+    "text": "A(z) {{label}} beállításai megváltoztak, mióta ez az oldal beolvasta őket (a játék bezáráskor menti a configját). Kezded elölről az új beállításokkal, vagy megtartod a választásaidat? Ha a választásaidat mented, azok felülírják a változásokat.",
+    "reload": "Új beállítások használata",
+    "keep": "Választásaim megtartása"
+  },
   "seeThrough": "Átlátszó"
 }

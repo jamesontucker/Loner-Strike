@@ -116,6 +116,8 @@
   "moved": "Áthelyezve",
   "nameOn": "{{name}}: be",
   "nameOff": "{{name}}: ki",
+  "turningOn": "Bekapcsolás: {{name}}…",
+  "turningOff": "Kikapcsolás: {{name}}…",
   "byAuthor": "készítő: {{author}}",
   "nextMapNote": "A hangmódosítások a következő pályán indulnak.",
   "turning": {

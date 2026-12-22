@@ -16,7 +16,19 @@
     "restartAndJoin": "Újraindítás és csatlakozás"
   },
   "stateTag": {
-    "cantReach": "Nem érhető el"
+    "cantReach": "Nem érhető el",
+    "notAnswering": "Fut · nem válaszol",
+    "notAnsweringWhy": "A folyamata fut, de a konzolja egy ideje nem válaszol."
+  },
+  "serverUpdates": {
+    "waiting": "Frissítések várnak erre a szerverre ({{what}}).",
+    "whatsInThem": "Mi van bennük",
+    "hide": "Elrejtés az új frissítésekig",
+    "title": "Frissítések várnak: {{name}}",
+    "madeHere": "Itt, a gépeden készülnek, aztán feltöltődnek a szerverre, ha az egy másik gépen fut. A beállításai, adminjai és pályái megmaradnak.",
+    "settingsOnHealth": "Ennek a beállítása az „Állapot” fülön van.",
+    "openHealth": "Állapot megnyitása",
+    "close": "Bezárás"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "A frissítések a sorukra várnak: most egy másik szerveré megy fel.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Linux szerver beállítása",
     "stepByStepFromRenting": "Lépésről lépésre, a gépbérléstől az első játékig",
     "settingUpALinuxServer2": "Linux szerver beállítása",
-    "joiningBusy": "Csatlakozás…"
+    "joiningBusy": "Csatlakozás…",
+    "noGameTitle": "A hostoláshoz kell a játék",
+    "needsGame": "A szerverek a saját Counter-Strike 1.6 vagy Condition Zero példányodból készülnek: előbb szerezd be a játékot.",
+    "needsGameLong": "A szerver a saját Counter-Strike 1.6 vagy Condition Zero példányodból készül, és azzal a játékkal csatlakozol hozzá, ezért a Loner-Strike-nak előbb meg kell találnia ezen a gépen. Itt egyiket sem találta.",
+    "needsSetup": "Előbb állítsd be a Loner-Strike-ot a játékodban: abból készülnek a szerverek.",
+    "notSetUpTitle": "Előbb állítsd be a Loner-Strike-ot",
+    "notSetUpText": "A Loner-Strike megtalálta ezt: {{game}}, de még nincs ott beállítva. A szerver a Loner-Strike-kal felszerelt játékodból készül (a módjaival, pluginjaival és pályáival), ezért előbb állítsd be, aztán itt készíts szervert.",
+    "setItUp": "Beállítás"
   },
   "lockedFor": {
     "adminsOnly": "Csak adminoknak",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Ehhez futnia kell a szervernek, és a(z) {{host}} nem válaszol.",
     "thisNeedsTheServerRunning2": "Ehhez futnia kell a szervernek. A tulajdonos vagy egy admin indítja el.",
     "thisNeedsTheServerRunning3": "Ehhez futnia kell a szervernek.",
+    "stoppedModes": "Válaszd ki, melyik módban induljon, itt vagy fent az „Indulás ebben” mezőben, aztán indítsd el a szervert. Amíg fut, ez az oldal élőben vált módot.",
+    "stoppedSettings": "Ezeket a beállításokat a futó szerverből olvassuk ki. Indítsd el, hogy lásd és módosítsd őket.",
+    "stoppedBots": "Ezeket a beállításokat a futó szerverből olvassuk ki. Indítsd el, hogy lásd és módosítsd őket. Azokkal a botokkal indul, amelyek legutóbb rajta voltak (egy új szerver 9 bottal indul).",
+    "startsInMode": "Indulási mód",
     "connectingToTheServer": "Csatlakozás a szerverhez…",
     "theServerIsntAnsweringYet": "A szerver még nem válaszol.",
     "openTheConsole": "Konzol megnyitása",
@@ -173,7 +196,7 @@
     "getMaps": "Pályák beszerzése",
     "backToMaps": "Vissza a pályákhoz",
     "rules": "Szabályok",
-    "funEffects": "Fun és effektek",
+    "funEffects": "Effektek",
     "modsCopiedTo": "Modok átmásolva ide: {{name}}",
     "startingIn": "{{name}} indítása, mód: {{mode}}…",
     "itsOwnersLonerStrike": "a tulajdonosa Loner-Strike-ja",
@@ -238,7 +261,16 @@
     "unsavedChanges": "Mentetlen módosítások",
     "giveTheServerAName": "Adj nevet a szervernek.",
     "visibilityChange": "{{visibility}}. Ezt, a jelszót és a címet a <TabLink>Ki csatlakozhat</TabLink> fülön módosíthatod.",
-    "visibilityPasswordChange": "{{visibility}}, csatlakozási jelszóval. Ezt, a jelszót és a címet a <TabLink>Ki csatlakozhat</TabLink> fülön módosíthatod."
+    "visibilityPasswordChange": "{{visibility}}, csatlakozási jelszóval. Ezt, a jelszót és a címet a <TabLink>Ki csatlakozhat</TabLink> fülön módosíthatod.",
+    "otherFolders": "További mappák, amelyeket a játéka olvashat",
+    "otherFoldersInfo": "Mappák a szerver gépén, soronként egy, amelyeket a játéka a saját mappáján kívül olvashat: pályák vagy más tartalom, amit máshol tartasz, például /mnt/maps. A játék nem módosíthatja őket. Egy link a szerver mappájában máshová már nem elég: a játék kerítése csak a saját mappáját és ezeket engedi.",
+    "foundLinked": "Ezekre a mappákra link mutat a szerver mappájából. Ezeket a linkeket maga a játék is készíthette.",
+    "allowFolder": "Engedélyezés",
+    "foundLinkedHow": "Csak olyan mappát engedélyezz, amit te magad készítettél ehhez a szerverhez, például egy másik lemezen tartott pályákat. Az engedélyezettek a fenti listába kerülnek; ments, hogy használatba vedd őket.",
+    "notThese": "Ezeket nem",
+    "blockedLinks": "A játéka már nem követheti ezeket a linkeket a szerver mappájában: a home mappába, egy rendszermappába vagy egy másik szerver mappájába vezetnek, ahonnan a kerítése kizárja. A pályák vagy modellek, amelyekre mutatnak, nem nyílnak meg.",
+    "blockedLinksHow": "Másold vagy helyezd át, amire mutatnak, a szerver mappájába, vagy egy saját mappába a home mappán kívül (például /mnt/maps), és azt a mappát engedélyezd fent.",
+    "gotIt": "Értem"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Mentve, de a(z) {{server}} még nincs a szerverlistán: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Bezárás létrehozás nélkül",
     "couldntCheckTheServer": "Nem sikerült ellenőrizni a szervert.",
     "connectingTo": "Csatlakozás: {{host}}…",
-    "sameModesSettingsAdminsAnd": "Ugyanazok a módok, beállítások, adminok és pályák, mint a saját játékodban",
+    "sameModesSettingsAdminsAnd": "Ugyanazok a módok, beállítások, adminok, pluginok és pályák, mint a saját játékodban",
     "copyThisServersSetup": "Ennek a szervernek a beállításai",
     "theBasicsClassicDeathmatchKnife": "Az alapok: klasszikus, deathmatch, kés, surf és a többi beépített mód",
     "settingUpOnItTakes": "Beállítás itt: {{host}}. 5–15 percig tart. Tartsd nyitva a Loner-Strike-ot, amíg kész nem lesz.",
@@ -456,7 +488,8 @@
     "myGame": "Saját játékom",
     "startFresh": "Tiszta lappal",
     "portUsedBy": "{{port}}: „{{server}}”",
-    "portUsedByHltv": "{{port}}: HLTV, „{{server}}”"
+    "portUsedByHltv": "{{port}}: HLTV, „{{server}}”",
+    "makingTheServer": "Szerver létrehozása…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Bezárod a szerver hozzáadása nélkül?",
@@ -486,9 +519,9 @@
     "useAJoinPasswordFor": "Privát játékokhoz használj csatlakozási jelszót. Módosítsd, ha valaki már nem jöhet be.",
     "onlyInstallModsMapsAnd": "Csak megbízható helyről telepíts modokat, pályákat és pluginokat: egy plugin a gépeden fut.",
     "letTheRightPeopleIn": "A megfelelő emberek beengedése",
-    "thisNetworkOnlyYourWi": "Ez a hálózat: csak a wifid vagy a LAN-od. Bárki a címmel: a haverok, akiknek elküldöd. Listázva a Steamen: bárki, és nyilvánosan mutatja a szerver címét (a gépeden futó szervernél ez az otthoni címed).",
+    "thisNetworkOnlyYourWi": "Ez a hálózat: csak a wifid vagy a LAN-od. Bárki a címmel: a haverok, akiknek elküldöd. Listázva a Steamen: bárki, és nyilvánosan mutatja a szerver címét (a számítógépeden futó szervernél ez az otthoni címed).",
     "friendsOutsideYourNetworkNeed": "A hálózatodon kívüli haveroknak kell egy bejárat: irányítsd át a szerver UDP-portját a routereden, vagy játsszatok virtuális LAN-on (ZeroTier, Radmin VPN, Tailscale). Lásd a szerver „Ki csatlakozhat” fülét.",
-    "onWindowsAllowLonerStrike": "Windowson engedélyezd a Loner-Strike-ot és a szervert a tűzfalon, amikor kéri, különben nem tudnak csatlakozni. A „Mégse” gombra kattintottál? Windows biztonság › Alkalmazás engedélyezése a tűzfalon › hlds.exe: pipáld be a „Magánhálózati” és a „Nyilvános” lehetőséget.",
+    "onWindowsAllowLonerStrike": "Windowson engedélyezd a Loner-Strike-ot és a szervert a tűzfalon, amikor kéri, különben nem tudnak csatlakozni. A „Mégse” gombra kattintottál? Windows biztonság › Alkalmazás engedélyezése a tűzfalon › Loner-Strike game server: pipáld be a „Magánhálózati” és a „Nyilvános” lehetőséget.",
     "shareTheWorkSharedControl": "A munka megosztása (Közös irányítás)",
     "inviteOnlyPeopleYouTrust": "Csak olyanokat hívj meg, akikben megbízol, és moderátorként kezdjenek: a kirúgás, a némítás, a rövid banok és a pályaváltás a legtöbb estére elég.",
     "makeSomeoneAnAdminWhen": "Akkor tegyél valakit adminná, ha beállításokat, módokat, pályákat kell módosítania és újraindítania. A „Ki csatlakozhat”, a jelszavak, a gép és a törlés nálad marad.",
@@ -659,7 +692,7 @@
     "mods": "Modok",
     "skinsModels": "Skinek és modellek",
     "sounds": "Hangok",
-    "getMore": "Továbbiak",
+    "getMore": "Pályák és továbbiak",
     "communityContent": "Közösségi tartalom",
     "server": "Szerver",
     "game": "Játék",
@@ -724,6 +757,10 @@
       "label": "A játék a homokozójában",
       "why": "A játék szolgáltatása egy régebbi Loner-Strike-ból való. A szerver következő indításakor frissül."
     },
+    "applimits": {
+      "label": "A Loner-Strike saját módosításai is a homokozóban",
+      "why": "Ez a gép nem tudja a játék korlátaival futtatni, amit a Loner-Strike a szerver mappájában csinál (feltöltések, beállítások, szerkesztések), ezért az korlátok nélkül fut. Ehhez systemd 245 vagy újabb kell (Ubuntu 20.04, Debian 11 és későbbiek), valamint jelszó nélküli sudo annak a felhasználónak, akiként a Loner-Strike bejelentkezik."
+    },
     "memory": {
       "why": "Majdnem elfogyott a memória, így a gép lelassulhat, vagy leállíthatja a szervert. Kevesebb bot vagy szerver segít ezen a gépen, vagy egy több memóriás csomag."
     },
@@ -734,5 +771,114 @@
       "label": "Naplók kordában tartva",
       "why": "Semmi nem vágja a szerver naplóit, így addig nőnek, amíg megtelik a lemez. A Loner-Strike naponta egyszer meg tudja vágni őket."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Saját játékpéldánnyal érkező játékosok engedélyezése<span>Mindegyik saját azonosítót kap, ami senki máséval nem egyezhet. A következő indítástól</span>",
+    "allowPlayersWithTheirOwn2": "Saját játékpéldánnyal érkező játékosok engedélyezése",
+    "onFromTheNextStart": "A saját játékpéldánnyal érkező játékosok a következő indítástól csatlakozhatnak",
+    "offFromTheNextStart": "A saját játékpéldánnyal érkező játékosok a következő indítástól nem csatlakozhatnak",
+    "ownReunionSafe": "Ez a szerver egy általad beállított Reuniont tölt be, és a reunion.cfg biztonságos. A saját játékpéldánnyal érkező játékosok csatlakozhatnak",
+    "ownReunionUnsafe": "Ez a szerver egy általad beállított Reuniont tölt be, és a reunion.cfg nem biztonságos: egy játékos átveheti valaki más azonosítóját. A Loner-Strike úgy hagyja, ahogy van, és a szerver így is elindul. A biztonsághoz állítsd be ezeket a reunion.cfg-ben, aztán indítsd újra a szervert:",
+    "ownReunionSalt": "(32 betű és számjegy, nem kezdődhet 0-val)",
+    "ownReunionUnknown": "Ez a szerver egy általad beállított Reuniont tölt be, de a reunion.cfg-t nem sikerült ellenőrizni",
+    "claimWaiting": "Várakozás, hogy a játékod csatlakozzon, és a sajátodként igényelje ezt a szervert (még {{secs}} mp)",
+    "claimDone": "A játékod igényelte ezt a szervert: Tulajdonos vagy, amikor erről a gépről csatlakozol",
+    "claimRefused": "A szerver elutasította a játékod igénylését. Nyomd meg újra a „Csatlakozás” gombot",
+    "claimOtherId": "A játék egy másik példánya már igényelte ezt a szervert. Ha ezzel akarod igényelni, távolítsd el a régi tulajdonost az „Adminok” oldalon, aztán nyomd meg újra a „Csatlakozás” gombot",
+    "claimExpired": "A játékod nem igényelte időben a szervert. Nyomd meg újra a „Csatlakozás” gombot"
+  },
+  "sections": {
+    "overview": "Áttekintés",
+    "game": "Játék",
+    "players": "Játékosok",
+    "library": "Gyűjtemény",
+    "advanced": "Haladó",
+    "why": {
+      "overview": "Fut-e, be tudnak-e jönni",
+      "game": "Mit játszanak és hogyan",
+      "players": "Ki van fent, ki kezeli, mit csináltak",
+      "library": "Mi van a szerveren, és mit küld a játékosoknak",
+      "advanced": "Egyszer beállítod, ritkán változik"
+    },
+    "attn": {
+      "reports_one": "{{count}} jelentés vár",
+      "reports_other": "{{count}} jelentés vár",
+      "updates_one": "{{count}} Loner-Strike-frissítés vár",
+      "updates_other": "{{count}} Loner-Strike-frissítés vár"
+    },
+    "needsLook": "Nézz rá"
+  },
+  "nextSteps": {
+    "title": "Következő lépések egy új szervernél",
+    "left_one": "Hátravan: {{count}} / {{total}}",
+    "left_other": "Hátravan: {{count}} / {{total}}",
+    "doneWord": "kész",
+    "mode": "Válaszd ki a módját",
+    "modeNote": "Játék › Módok, vagy a mód a „Szerver indítása” mellett.",
+    "maps": "Állítsd be a pályarotációját",
+    "mapsNote": "Játék › Rotáció és extrák: a pályák, amiket játszik, sorrendben.",
+    "join": "Döntsd el, ki csatlakozhat",
+    "joinNote": "Jelszó, és hogy rajta legyen-e a szerverlistákon.",
+    "admin": "Adj hozzá egy admint",
+    "adminNote": "Játékosok › Adminok: ki futtathat rajta parancsokat, elsőként te."
+  },
+  "sendBack": {
+    "what": "Ennek a szervernek egy frissítése nem ment fel a gépére, és az előző verziója még nincs ott visszaállítva. A Loner-Strike pár percenként magától újrapróbálja. A szerver addig leállítva marad, amíg vissza nem áll, így sosem fut félig frissítve.",
+    "putBack": "A szerver visszaállítása az utolsó jó verziójára",
+    "puttingBack": "Visszaállítás…",
+    "reinstall": "A szerver fájljainak újratelepítése",
+    "reinstalling": "Újratelepítés…",
+    "how": "A visszaállítás újra elküldi a gépére a frissítés előtti fájlokat. Ha ez folyton sikertelen (az okát fent látod), az újratelepítés mindent újra elküld úgy, ahogy a Loner-Strike ezen verziójában van: előbb a Valve szerverét ellenőrzi, aztán jön a botagy és minden fájl. A beállításai, statisztikái és banjai megmaradnak. A frissítést bármelyik után újra felajánlja.",
+    "putBackDone": "Visszaállt az utolsó jó verziójára.",
+    "reinstallGoing": "A fájljai újratelepítése folyamatban. Ha kész, indítsd el a szervert.",
+    "short": "Egy frissítés nem ment fel a gépére, és az utolsó jó verziója még nincs visszaállítva, ezért leállítva marad. Nyisd meg a szervert a visszaállításhoz."
+  },
+  "status": {
+    "headUp": "Fut · Pálya: {{map}} · {{who}}/{{max}}",
+    "headConnecting": "Fut · kapcsolódás…",
+    "headQuiet": "Fut, de nem válaszol",
+    "headStopped": "Leállítva",
+    "headCrashed": "Összeomlás után leállt",
+    "noteUp": "A haverok most csatlakozhatnak.",
+    "noteConnecting": "Indul. Ez pár másodpercig tart.",
+    "noteQuiet": "A folyamata fut, de a konzolja nem válaszol, így innen nem látszik, mit játszik. Indítsd újra; ha ez folyton előfordul, lásd:",
+    "noteCrashed": "Magától leállt. Hogy mi történt, és mit próbálj, itt találod:",
+    "noteStopped": "Indítsd el, aztán küldd el a címet a haveroknak.",
+    "toHealth": "Állapot ›",
+    "friendsJoin": "A haverok ide csatlakoznak:",
+    "reachMachine": "Az interneten a gépe címén.",
+    "reachDirect": "Az internetről („Közvetlen” bekapcsolva). A wifiden: {{lan}}.",
+    "reachPlayit": "Az internetről a playit.gg-n át, amíg a Loner-Strike nyitva van. A wifiden: {{lan}}.",
+    "reachLan": "„Ez a hálózat” van beállítva: csak a wifiden vagy a LAN-odon lévők csatlakozhatnak.",
+    "reachLanOnly": "Egyelőre csak a wifiden vagy a LAN-odon működik.",
+    "lanUnknown": "Nem sikerült megállapítani ennek a gépnek a címét a hálózatodon (nincs hálózaton, vagy csak VPN-en vagy virtuális adapteren van). Keresd meg az IPv4-címét a hálózati beállításaidban; a haverok erre a címre csatlakoznak, mögé írva ezt: :{{port}}.",
+    "lanUnknownShort": "ismeretlen cím (nézd meg a hálózati beállításaidat)",
+    "letThemIn": "Máshol lévő haverok beengedése ›",
+    "copyInvite": "Meghívó másolása",
+    "copyAddress": "Cím másolása",
+    "copiedInvite": "Meghívó másolva. Illeszd be a haverjaidnak.",
+    "copiedAddress": "Cím másolva",
+    "copyFailed": "Nem sikerült másolni",
+    "whoFinds": "Ki találja meg",
+    "withPassword": " · jelszó: {{pw}}",
+    "noPassword": " · nincs jelszó",
+    "listedNote": "Bárki megtalálja a játék „Internet” fülén.",
+    "unlistedNote": "Idegenek nem találják meg; a haveroknak kell a cím.",
+    "lanNote": "Csak a hálózatodon lévők látják.",
+    "lsListed": "A Loner-Strike szerverlistáján is rajta van.",
+    "change": "Módosítás ›"
+  },
+  "startsWith": {
+    "note": "{{name}} le van állítva: amit itt beállítasz, azzal indul."
+  },
+  "scope": {
+    "own": "A(z) {{name}} szerver saját beállításai. A játékodéi itt vannak: {{where}}."
+  },
+  "firewall": {
+    "ask": "Engeded, hogy más gépek csatlakozzanak a(z) {{name}} szerverhez? A Windows tűzfala blokkolja az új szervert, amíg nincs engedélyezve. A Loner-Strike hozzá tud adni egy szabályt „{{rule}}” néven: a Windows megerősítést kér (egy rendszergazdai ablak a Windows PowerShelltől). Enélkül a Windows magától is rákérdezhet, a szerver programját „Loner-Strike game server” néven említve.",
+    "allow": "Engedélyezés és indítás",
+    "waiting": "Várakozás a Windowsra…",
+    "without": "Indítás nélküle",
+    "failed": "A Windows nem adta hozzá a tűzfalszabályt. A szerver így is elindul."
   }
 }

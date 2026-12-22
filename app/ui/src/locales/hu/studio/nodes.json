@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Fegyver adása",
-      "help": "Fegyvert és tartaléklőszert ad egy élő játékosnak. Halott játékosnál, vagy ha már megvan neki az a fegyver, nem csinál semmit (a hibakereső ezt jelzi). A fegyver neve be is köthető (például egy adattáblából): ak47, deagle, knife…",
-      "more": "Tartaléklőszerrel adja a fegyvert. Aki már tart valamit abban a slotban, ezt is megkapja; tiszta felszereléshez előbb jön a „Fegyverek elvétele”.",
+      "help": "Fegyvert és tartaléklőszert ad egy élő játékosnak: beépítettet, vagy egyéni fegyvert a Fegyverstúdióból (lsw:név). Halott játékosnál nem csinál semmit, ahogy akkor sem, ha az a beépített fegyver már megvan neki (a hibakereső mindkettőt jelzi). A fegyver neve be is köthető (például egy adattáblából): ak47, deagle, knife, lsw:plasma_rifle…",
+      "more": "A beépített fegyver a „Tartaléklőszer” szerinti tartalékkal jár. Amit már birtokol, azt nem kapja meg újra: a játék csak egy tárat tesz a tartaléklőszeréhez, ha van hely, ahogy egy másik példány felvételekor. Egy másik fegyver ugyanarra a slotra szintén odakerül, így mindkettő nála lesz: tiszta felszereléshez előbb jön a „Fegyverek elvétele”. Bot nem kap olyan fegyvert, amit a botbeállításai nem engednek. Az egyéni fegyver (lsw:név, a szerveren kell hozzá a Fegyverstúdió pluginja) elfoglalja a slotját: ami ott volt, leesik, és a Fegyverstúdióból kapja a saját tárát és tartaléklőszerét (a „Tartaléklőszer” itt nem számít); ha már van neki, frissre cseréli.",
       "example": "Amikor egy játékos spawnol, lefut a „Fegyver adása”.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botok: Cél",
-      "help": "Feladatot ad a botoknak egy entitásnál: megvédeni vagy elfoglalni, használni (USE nyomva tartása), kilootolni, vagy odamenni és ott tartani a pozíciót, adott prioritással (0-100), néhány másodpercig, egy sugáron belül. Személyiség befolyása: 0 pontosan engedelmeskednek; 50 a szokásos; 100 minden bot személyisége és tudása dönt (egy óvatos visszautasíthat egy kockázatos feladatot, egy lassú később indul).",
+      "help": "Feladatot ad a botoknak egy entitásnál: megvédeni vagy elfoglalni, használni (USE nyomva tartása), kilootolni, vagy odamenni és ott tartani a pozíciót, adott prioritással (0-100), néhány másodpercig, egy sugáron belül. Vagy levadászni egy játékost: kösd a játékost a „Hol” pinbe, és bárhová megy, követik (ha a levadászott maga is bot, önmagát nem vadássza). Személyiség befolyása: 0 pontosan engedelmeskednek; 50 a szokásos; 100 minden bot személyisége és tudása dönt (egy óvatos visszautasíthat egy kockázatos feladatot, egy lassú később indul).",
       "example": "Amikor elindul egy kör, lefut a „Botok: Cél”.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Cél",
-          "help": "Válassz: Megvédeni; Elfoglalni; Használni; Kilootolni; Odamenni és tartani; Levadászni (játékost vagy lényt, bárhová megy).",
+          "help": "Válassz: Megvédeni; Elfoglalni; Használni; Kilootolni; Odamenni és tartani; Levadászni (egy játékost, bárhová megy).",
           "choices": {
             "defend": "Megvédeni",
             "capture": "Elfoglalni",
             "use": "Használni",
             "loot": "Kilootolni",
             "go_hold": "Odamenni és tartani",
-            "hunt": "Levadászni (játékost vagy lényt, bárhová megy)"
+            "hunt": "Levadászni (egy játékost, bárhová megy)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Célok",
-          "help": "Válassz: Mind, Védés, Elfoglalás, Használat, Lootolás, Odamenni és tartani.",
+          "help": "Válassz: Mind, Védés, Elfoglalás, Használat, Lootolás, Odamenni és tartani, Levadászás.",
           "choices": {
             "0": "Mind",
             "defend": "Védés",
             "capture": "Elfoglalás",
             "use": "Használat",
             "loot": "Lootolás",
-            "go_hold": "Odamenni és tartani"
+            "go_hold": "Odamenni és tartani",
+            "hunt": "Levadászás"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Botok: Ajánlat",
-      "help": "Megmondja a botoknak, hogy itt valamit meg lehet venni vagy használni egy árért (perk, fejlesztőpad, rejtélyes doboz, csapda, lövegtoronyhely); úgy élnek vele, ahogy egy ember tenné, amikor megengedhetik maguknak és nyugalom van. Személyiség befolyása: 0 pontosan engedelmeskednek; 50 a szokásos; 100 minden bot személyisége és tudása dönt (egy óvatos visszautasíthat egy kockázatos feladatot, egy lassú később indul).",
+      "help": "Megmondja a botoknak, hogy itt valamit meg lehet venni vagy használni egy árért (perk, fejlesztőpad, mystery box, csapda, lövegtoronyhely); úgy élnek vele, ahogy egy ember tenné, amikor megengedhetik maguknak és nyugalom van. Vagy valamit, amin E-t kell nyomni, vagy egy felvehető tárgyat, amin átsétálnak (ár nélkül: életerőt, ha megsérültek, fegyvert, ha nincs fő fegyverük, minden mást a súlya szerint). Személyiség befolyása: 0 pontosan engedelmeskednek; 50 a szokásos; 100 minden bot személyisége és tudása dönt (egy óvatos visszautasíthat egy kockázatos feladatot, egy lassú később indul).",
       "example": "Amikor elindul egy kör, lefut a „Botok: Ajánlat”.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Kapzsi",
             "skilled": "Ügyes",
             "novice": "Kezdő"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: Chatüzenet",
+      "help": "Egy bot ír egy sort a chatbe, mindenkinek vagy csak a csapatának. A „Szöveg” pinbe köss egy „Szöveg formázása” csomópontot vagy egy változót, hogy összerakd; a bekötött „Érték” a szöveg után kerül. Embernél nem csinál semmit. Az „Elküldve” nem, ha nem ment ki (ki van kapcsolva a botchat, vagy túl sok sor jön egyszerre).",
+      "more": "A sor a bot többi chatjével együtt megy ki, így egy pillanattal később jelenik meg, és a halott bot úgy beszél, ahogy a halottak. Legfeljebb 120 karakter; chatparancsok és színkódok sosem jutnak át. A host botchat-beállítása számít: ha ki van kapcsolva, a botok semmit sem írnak.",
+      "cost": "Egy bot legfeljebb 1,5 másodpercenként ír egy sort, az összes bot együtt egyszerre 5-öt, utána másodpercenként egyet. Ami ezen felül van, nem megy ki. A „Játékos írt” után ellenőrizd, hogy a játékos nem bot, különben a botok egymásnak válaszolgatnak.",
+      "example": "Amikor egy játékos spawnol, lefut a „Bot: Chatüzenet”, és kiíródik az eredménye.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: egy játékos. Vezeték kell bele."
+        },
+        "text": {
+          "label": "Szöveg",
+          "help": "A kiírandó sor. Hagyd üresen a beállítás használatához."
+        },
+        "value": {
+          "label": "Érték",
+          "help": "Az érték. Nem kötelező."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "said": {
+          "label": "Elküldve",
+          "help": "Igen, ha az üzenet úton van."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Szöveg",
+          "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Válassz: Mindenki, Saját csapata.",
+          "choices": {
+            "all": "Mindenki",
+            "team": "Saját csapata"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Kezdőindex",
-          "help": "Szám 0 és 7 között."
+          "help": "Szám 0 és 31 között."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Törött üveg",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Fegyver tüzelt",
+      "help": "Akkor fut, amikor egy egyéni fegyver (Fegyverstúdió) lő: a lövő, a fegyver neve, és honnan indul és merre megy a lövés. Bármelyik fegyverhez hagyd üresen a fegyver nevét.",
+      "example": "A „Fegyver tüzelt” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Lövő",
+          "help": "Lövő: egy játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "pos": {
+          "label": "Csőtorkolat",
+          "help": "Csőtorkolat: pozíció vagy irány (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Célzás",
+          "help": "Célzás: pozíció vagy irány (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Másodlagos tüzelés használva",
+      "help": "Akkor fut, amikor egy egyéni fegyver másodlagos tüzelését (jobb gomb) használják: hová céloz a tartója, és ki van ott.",
+      "example": "A „Másodlagos tüzelés használva” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "pos": {
+          "label": "Célzott pozíció",
+          "help": "Célzott pozíció: pozíció vagy irány (X, Y, Z)."
+        },
+        "target": {
+          "label": "Célpont",
+          "help": "Célpont: egy entitás (egy dolog a pályán)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Fegyver talált",
+      "help": "Akkor fut, amikor egy egyéni fegyver golyója, lövedéke vagy lánca eltalál egy játékost vagy bármit, ami sebződik.",
+      "example": "A „Fegyver talált” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Lövő",
+          "help": "Lövő: egy játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "victim": {
+          "label": "Eltalált",
+          "help": "Eltalált: egy entitás (egy dolog a pályán)."
+        },
+        "pos": {
+          "label": "Találati pozíció",
+          "help": "Találati pozíció: pozíció vagy irány (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Sebzés",
+          "help": "Sebzés: egy szám."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Lövedék becsapódott",
+      "help": "Akkor fut, amikor egy egyéni fegyver lövedéke felrobban vagy működésbe lép (becsapódás, gyújtó, távirányítás): hol, a felület normálisa, és mit talált el.",
+      "example": "A „Lövedék becsapódott” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Tulajdonos",
+          "help": "Tulajdonos: egy játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "proj": {
+          "label": "Lövedék",
+          "help": "Lövedék: egy entitás (egy dolog a pályán)."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "normal": {
+          "label": "Normális",
+          "help": "Normális: pozíció vagy irány (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Eltalált",
+          "help": "Eltalált: egy entitás (egy dolog a pályán)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Lövedék hozzáért",
+      "help": "Akkor fut, amikor egy egyéni fegyver lövedéke hozzáér egy játékoshoz (mielőtt felrobban, beleragad vagy áthalad rajta).",
+      "example": "A „Lövedék hozzáért” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Tulajdonos",
+          "help": "Tulajdonos: egy játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "proj": {
+          "label": "Lövedék",
+          "help": "Lövedék: egy entitás (egy dolog a pályán)."
+        },
+        "victim": {
+          "label": "Érintett",
+          "help": "Érintett: egy entitás (egy dolog a pályán)."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Lövedék pattant",
+      "help": "Minden alkalommal lefut, amikor egy egyéni fegyver lövedéke lepattan (vagy egy golyó gellert kap).",
+      "example": "A „Lövedék pattant” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Tulajdonos",
+          "help": "Tulajdonos: egy játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "proj": {
+          "label": "Lövedék",
+          "help": "Lövedék: egy entitás (egy dolog a pályán)."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        },
+        "normal": {
+          "label": "Normális",
+          "help": "Normális: pozíció vagy irány (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Fegyver újratöltése indult",
+      "help": "Akkor fut, amikor egy egyéni fegyver újratöltése elindul, vagy megnyomják az újratöltés gombját (újratöltési viselkedéseknél).",
+      "example": "A „Fegyver újratöltése indult” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Fegyver elővéve",
+      "help": "Akkor fut, amikor egy játékos elővesz egy egyéni fegyvert.",
+      "example": "A „Fegyver elővéve” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Fegyver ölt",
+      "help": "Akkor fut, amikor egy egyéni fegyver öl: a gyilkos, az áldozat, és hol esett el.",
+      "example": "A „Fegyver ölt” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Gyilkos",
+          "help": "Gyilkos: egy játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg."
+        },
+        "victim": {
+          "label": "Áldozat",
+          "help": "Áldozat: egy játékos."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Tárgy használva",
+      "help": "Akkor fut, amikor egy fegyverstúdiós tárgyat felvesznek (érintéssel felvehető tárgyak) vagy a zsebből használnak (magukkal vitt tárgyak).",
+      "example": "A „Tárgy használva” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "weapon": {
+          "label": "Tárgy",
+          "help": "Tárgy: szöveg."
+        },
+        "used": {
+          "label": "Zsebből használva",
+          "help": "Zsebből használva: igen vagy nem."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Egyéni fegyver megvéve",
+      "help": "Akkor fut, amikor egy játékos vagy bot egyéni fegyvert vagy tárgyat vesz (Fegyverstúdió): a fegyvermenüből, a konzolból vagy a bot saját vásárlásával. A lőszerét nem számítja, és azt sem, amit kapnak vagy találnak. Bármelyik fegyverhez hagyd üresen a fegyver nevét.",
+      "example": "Az „Egyéni fegyver megvéve” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "A neve a Fegyverstúdióban, például plasma_rifle."
+        },
+        "price": {
+          "label": "Ár",
+          "help": "Amennyit fizetett (0 olyan módban, ahol ingyenesek a fegyverek)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Fegyver neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Kézben lévő egyéni fegyver",
+      "help": "Az egyéni fegyver (Fegyverstúdió) egy játékos kezében: a neve, például plasma_rifle. Üres szöveg, ha a játék saját fegyvere van nála, vagy halott.",
+      "example": "Amikor egy játékos spawnol, a „Kézben lévő egyéni fegyver” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Fegyver",
+          "help": "A neve a Fegyverstúdióban; üres, ha nincs."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Egyéni fegyver a kezében?",
+      "help": "Ez az egyéni fegyver (Fegyverstúdió) van a játékos kezében? Hagyd üresen a fegyvert, ha bármelyik egyéni fegyver számít.",
+      "example": "Amikor egy játékos spawnol, az „Egyéni fegyver a kezében?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kézben van",
+          "help": "Kézben van: igen vagy nem."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Van egyéni fegyvere?",
+      "help": "Nála van ez az egyéni fegyver (akár a kezében, akár nem), vagy ez a tárgy a zsebében? Halott játékosnál nem.",
+      "example": "Amikor egy játékos spawnol, a „Van egyéni fegyvere?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Megvan",
+          "help": "Megvan: igen vagy nem."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Egyéni fegyver elvétele",
+      "help": "Elvesz egy egyéni fegyvert egy játékostól (vagy egy tárgyból mindet, ami nála van); a többi fegyvere marad. Az „Elvéve” nem, ha nem volt nála, halott, vagy nem futnak az egyéni fegyverek.",
+      "more": "Köss egy „Kézben lévő egyéni fegyver” csomópontot a „Fegyver” pinbe, és azt veszi el, ami a kezében van. Fegyver adásához a „Fegyver adása” kell.",
+      "example": "Amikor egy játékos spawnol, lefut az „Egyéni fegyver elvétele”, és kiíródik az eredménye.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        },
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Fegyver: szöveg. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "done": {
+          "label": "Elvéve",
+          "help": "Igen, ha nála volt, és már nincs."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Fegyver",
+          "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Fegyvermenü megnyitása",
+      "help": "Megnyitja egy játékosnak az egyéni fegyverek menüjét, ahogy a /weapons beírása: azokat, amiket ez a mód a csapatának kínál. A vásárlás továbbra is a mód szabályait követi (vásárlózóna, vásárlási idő, pénz). A „Megnyílt” nem botoknál, vagy ahol a mód nem kínál egyet sem.",
+      "more": "Hogy mely fegyverek vannak benne, azt a mód „Egyéni fegyverek” listája adja meg (a mód paneljén, vagy a Fegyverstúdió „Módok” fülén).",
+      "example": "A /guns vagy !guns beírása megnyitja az egyéni fegyverek menüjét: a módod saját szava erre, a „Chatparancs” beállításában.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "opened": {
+          "label": "Megnyílt",
+          "help": "Igen, ha a menü megnyílt."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Kaszt kiválasztva",
+      "help": "Akkor fut, amikor egy játékos kasztja (Kasztstúdió) érvénybe lép: minden spawnnál, ha van neki (menüből választotta, vagy a mód adta), egy azonnal számító választásnál vagy kasztváltónál, és a „Kaszt beállítása” után (élő játékosnál azonnal, halottnál a következő spawnnál). Egy „Kaszt beállítása” ebben a folyamatban újra lefuttatja. Bármelyik kaszthoz hagyd üresen a kaszt nevét.",
+      "example": "A „Kaszt kiválasztva” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "class": {
+          "label": "Kaszt",
+          "help": "Kaszt: szöveg."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Kaszt neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Képesség használva",
+      "help": "Akkor fut, miután egy játékos használta a kasztja egyik képességét (1-16. slot), a billentyűjével, botként vagy a „Képesség használata” által. Bármelyik kaszthoz hagyd üresen a kaszt nevét.",
+      "example": "A „Képesség használva” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "class": {
+          "label": "Kaszt",
+          "help": "Kaszt: szöveg."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: egy szám."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Kaszt neve",
+          "help": "Egy név, ahogy a pálya vagy a játék ismeri (betűk, számjegyek, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Kaszt beállítása",
+      "help": "A játékost most ebbe a kasztba teszi (a Kasztstúdióbeli név, például medic): az életereje, sebessége, modellje, fegyverei és képességei. Üres kaszt elveszi a kasztját. A „Sikerült” nem, ha nem fut a gm_classes, vagy nincs ilyen kaszt.",
+      "example": "Amikor egy játékos spawnol, lefut a „Kaszt beállítása”, és kiíródik az eredménye.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        },
+        "class": {
+          "label": "Kaszt",
+          "help": "Kaszt: szöveg. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "done": {
+          "label": "Sikerült",
+          "help": "Sikerült: igen vagy nem."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Kaszt",
+          "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Játékos kasztja",
+      "help": "A játékos jelenlegi kasztja (a neve, például medic), vagy üres szöveg, ha nincs.",
+      "example": "Amikor egy játékos spawnol, a „Játékos kasztja” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kaszt",
+          "help": "Kaszt: szöveg."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Ez a kasztja?",
+      "help": "Ez a játékos kasztja? Több név szóközzel elválasztva: bármelyik közülük.",
+      "example": "Amikor egy játékos spawnol, az „Ez a kasztja?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        },
+        "class": {
+          "label": "Kaszt",
+          "help": "Kaszt: szöveg. Hagyd üresen a beállítás használatához."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Egyezik",
+          "help": "Egyezik: igen vagy nem."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Kaszt",
+          "help": "Szöveg: betűk, számjegyek, szóközök és egyszerű írásjelek. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Képesség használata",
+      "help": "Használja a játékos egyik kasztképességét, mintha megnyomta volna a billentyűjét (a cooldown és a használatok száma számít). A „Lefutott” nem, ha épp cooldownon van, elfogytak a használatai, vagy nincs ilyen képessége.",
+      "example": "Amikor egy játékos spawnol, lefut a „Képesség használata”, és kiíródik az eredménye.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "ran": {
+          "label": "Lefutott",
+          "help": "Lefutott: igen vagy nem."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Képesség",
+          "help": "Válassz: 1. képesség, 2. képesség, 3. képesség, 4. képesség, 5. képesség, 6. képesség, 7. képesség, 8. képesség, 9. képesség, 10. képesség, 11. képesség, 12. képesség és még 4.",
+          "choices": {
+            "1": "1. képesség",
+            "2": "2. képesség",
+            "3": "3. képesség",
+            "4": "4. képesség",
+            "5": "5. képesség",
+            "6": "6. képesség",
+            "7": "7. képesség",
+            "8": "8. képesség",
+            "9": "9. képesség",
+            "10": "10. képesség",
+            "11": "11. képesség",
+            "12": "12. képesség",
+            "13": "13. képesség",
+            "14": "14. képesség",
+            "15": "15. képesség",
+            "16": "16. képesség"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Képesség cooldownjának nullázása",
+      "help": "Most véget vet egy játékos kasztképessége cooldownjának (vagy az összesének): újra kész.",
+      "example": "Amikor egy játékos spawnol, lefut a „Képesség cooldownjának nullázása”.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Képesség",
+          "help": "Válassz: Mind, 1. képesség, 2. képesség, 3. képesség, 4. képesség, 5. képesség, 6. képesség, 7. képesség, 8. képesség, 9. képesség, 10. képesség, 11. képesség és még 5.",
+          "choices": {
+            "0": "Mind",
+            "1": "1. képesség",
+            "2": "2. képesség",
+            "3": "3. képesség",
+            "4": "4. képesség",
+            "5": "5. képesség",
+            "6": "6. képesség",
+            "7": "7. képesség",
+            "8": "8. képesség",
+            "9": "9. képesség",
+            "10": "10. képesség",
+            "11": "11. képesség",
+            "12": "12. képesség",
+            "13": "13. képesség",
+            "14": "14. képesség",
+            "15": "15. képesség",
+            "16": "16. képesség"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Kasztmenü megnyitása",
+      "help": "Megnyitja egy játékosnak a kasztmenüt, ahogy a /class beírása: a mód kasztjait, a szabályai szerint. A „Megnyílt” nem botoknál, vagy ahol a játékosok nem választanak (nincsenek kasztok, vagy a mód osztja ki őket).",
+      "more": "Hogy mely kasztok vannak benne, és hogy a választás azonnal vagy a következő spawnnál számít, azt a mód „Kasztok” listája adja meg. Ott a „Hogyan kapnak egyet a játékosok” értéke „Menüből választják” legyen.",
+      "example": "A /hero vagy !hero beírása megnyitja a kasztmenüt: a módod saját szava erre, a „Chatparancs” beállításában.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "opened": {
+          "label": "Megnyílt",
+          "help": "Igen, ha a menü megnyílt."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Erő alkalmazása",
+      "help": "A Kasztstúdió egyik erejét teszi egy élő játékosra néhány másodpercre: lassítás, fagyasztás, égetés, pajzs, gyorsaság, láthatatlanság és még több. A 0 erősség a szokásos. A „Ki által” kapja a killt égetésnél és mérgezésnél, és tőle löki el a hátralökés. Halálkor és a következő spawnnál véget ér.",
+      "more": "Mit jelent az „Erősség”: Lassításnál, Gyorsaságnál és Gravitációnál a normál szorzója (0,5 a fele); Égetésnél, Mérgezésnél és Gyógyításnál életerő másodpercenként; Pajzsnál az, hogy egy szemből jövő találat mekkora részét fogja meg (0-tól 1-ig); Sebzésnövelésnél a sebzés szorzója; Láthatatlanságnál 1 (nem látszik) és 255 (látszik) között; Dupla ugrásnál az extra ugrások száma; Hátralökésnél, Falmászásnál és Jetpacknél az erő mértéke. A hátralökés azonnal megtörténik, bármit mond a „Másodperc”. Kasztos módban a játékos kasztja 0,2 másodperccel a spawn után érkezik, és törli az erőket: ott a „Kaszt kiválasztva” eseményből indulj, ne a „Játékos spawnolt” eseményből.",
+      "example": "Amikor egy játékos spawnol, lefut az „Erő alkalmazása”, és kiíródik az eredménye.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        },
+        "secs": {
+          "label": "Másodperc",
+          "help": "Másodperc: egy szám. Hagyd üresen a beállítás használatához."
+        },
+        "strength": {
+          "label": "Erősség",
+          "help": "Erősség: egy szám. Hagyd üresen a beállítás használatához."
+        },
+        "by": {
+          "label": "Ki által",
+          "help": "Ki által: egy játékos. Nem kötelező."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "done": {
+          "label": "Alkalmazva",
+          "help": "Alkalmazva: igen vagy nem."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Erő",
+          "help": "Válassz: Lassítás, Fagyasztás, Égetés, Mérgezés, Megjelölés (vörös fény), Hátralökés, Gyógyítás, Gyorsaság, Pajzs, Sebzésnövelés, Láthatatlanság, Gravitáció és még 3.",
+          "choices": {
+            "slow": "Lassítás",
+            "freeze": "Fagyasztás",
+            "burn": "Égetés",
+            "poison": "Mérgezés",
+            "mark": "Megjelölés (vörös fény)",
+            "knockback": "Hátralökés",
+            "heal": "Gyógyítás",
+            "speed": "Gyorsaság",
+            "shield": "Pajzs",
+            "power": "Sebzésnövelés",
+            "invisible": "Láthatatlanság",
+            "gravity": "Gravitáció",
+            "double_jump": "Dupla ugrás",
+            "wall_climb": "Falmászás",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Másodperc",
+          "help": "Szám 0,1 és 600 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        },
+        "strength": {
+          "label": "Erősség",
+          "help": "Szám 0 és 3000 között. Az azonos nevű pinbe kötött vezeték felülírja."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Erők megszüntetése",
+      "help": "Megszüntet egy erőt egy játékoson, vagy az összeset: az „Erő alkalmazása”, egy kaszt képessége vagy egy egyéni fegyver erejét. Egy kaszt halálig tartó ereje marad.",
+      "example": "Amikor egy játékos spawnol, lefut az „Erők megszüntetése”.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Erő",
+          "help": "Válassz: Mind, Lassítás, Fagyasztás, Égetés, Mérgezés, Megjelölés (vörös fény), Gyógyítás, Gyorsaság, Pajzs, Sebzésnövelés, Láthatatlanság, Gravitáció és még 3.",
+          "choices": {
+            "all": "Mind",
+            "slow": "Lassítás",
+            "freeze": "Fagyasztás",
+            "burn": "Égetés",
+            "poison": "Mérgezés",
+            "mark": "Megjelölés (vörös fény)",
+            "heal": "Gyógyítás",
+            "speed": "Gyorsaság",
+            "shield": "Pajzs",
+            "power": "Sebzésnövelés",
+            "invisible": "Láthatatlanság",
+            "gravity": "Gravitáció",
+            "double_jump": "Dupla ugrás",
+            "wall_climb": "Falmászás",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Hat rá az erő?",
+      "help": "Most hat ez az erő a játékosra? Az „Erő alkalmazása”, egy kaszt képessége vagy egy egyéni fegyver erejéből.",
+      "example": "Amikor egy játékos spawnol, a „Hat rá az erő?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Megvan",
+          "help": "Megvan: igen vagy nem."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Erő",
+          "help": "Válassz: Lassítás, Fagyasztás, Égetés, Mérgezés, Megjelölés (vörös fény), Gyógyítás, Gyorsaság, Pajzs, Sebzésnövelés, Láthatatlanság, Gravitáció, Dupla ugrás és még 2.",
+          "choices": {
+            "slow": "Lassítás",
+            "freeze": "Fagyasztás",
+            "burn": "Égetés",
+            "poison": "Mérgezés",
+            "mark": "Megjelölés (vörös fény)",
+            "heal": "Gyógyítás",
+            "speed": "Gyorsaság",
+            "shield": "Pajzs",
+            "power": "Sebzésnövelés",
+            "invisible": "Láthatatlanság",
+            "gravity": "Gravitáció",
+            "double_jump": "Dupla ugrás",
+            "wall_climb": "Falmászás",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Legközelebbi jelölés",
+      "help": "Az ilyen fajtájú pályajelölés, amelyik a legközelebb van egy pozícióhoz, és hogy merre néz. A helyek a pálya jelölései (Pályaszerkesztő vagy Nav-javító, Jelölések); jelölések nélküli pályán nem talál semmit.",
+      "more": "A hely padlómagasságban van: adj 36-ot a Z-hez, ha játékost teszel oda. Az egy csapatnak szóló jelölés csak annak a csapatnak számít; a csapat nélküli mindkettőnek.",
+      "example": "Amikor elindul egy kör, a „Legközelebbi jelölés” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Hely",
+          "help": "Hely: pozíció vagy irány (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Irány",
+          "help": "Merre néz, fokban (0, ha a jelölés nem adja meg)."
+        },
+        "found": {
+          "label": "Találat",
+          "help": "Találat: igen vagy nem."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Fajta",
+          "help": "Válassz: Kempelőhely, Sniperhely, Tartópont, Gomb, Bázishely, Ugrás, Guggolás, Kerülendő zóna.",
+          "choices": {
+            "camp": "Kempelőhely",
+            "sniper": "Sniperhely",
+            "hold": "Tartópont",
+            "use": "Gomb",
+            "base": "Bázishely",
+            "jump": "Ugrás",
+            "duck": "Guggolás",
+            "avoid": "Kerülendő zóna"
+          }
+        },
+        "team": {
+          "label": "Csapat",
+          "help": "Válassz: Bármelyik csapat, Terroristák, Terroristaelhárítók.",
+          "choices": {
+            "any": "Bármelyik csapat",
+            "t": "Terroristák",
+            "ct": "Terroristaelhárítók"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Véletlen jelölés",
+      "help": "A pálya egyik ilyen fajtájú jelölése, minden kiolvasáskor másik. A helyek a pálya jelölései (Pályaszerkesztő vagy Nav-javító, Jelölések); jelölések nélküli pályán nem talál semmit.",
+      "more": "Tedd a helyet egy változóba, ha kétszer kell ugyanaz. A hely padlómagasságban van: adj 36-ot a Z-hez, ha játékost teszel oda.",
+      "example": "Amikor elindul egy kör, a „Véletlen jelölés” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Hely",
+          "help": "Hely: pozíció vagy irány (X, Y, Z)."
+        },
+        "found": {
+          "label": "Találat",
+          "help": "Találat: igen vagy nem."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Fajta",
+          "help": "Válassz: Kempelőhely, Sniperhely, Tartópont, Gomb, Bázishely, Ugrás, Guggolás, Kerülendő zóna.",
+          "choices": {
+            "camp": "Kempelőhely",
+            "sniper": "Sniperhely",
+            "hold": "Tartópont",
+            "use": "Gomb",
+            "base": "Bázishely",
+            "jump": "Ugrás",
+            "duck": "Guggolás",
+            "avoid": "Kerülendő zóna"
+          }
+        },
+        "team": {
+          "label": "Csapat",
+          "help": "Válassz: Bármelyik csapat, Terroristák, Terroristaelhárítók.",
+          "choices": {
+            "any": "Bármelyik csapat",
+            "t": "Terroristák",
+            "ct": "Terroristaelhárítók"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Összes jelölés",
+      "help": "A pálya összes ilyen fajtájú jelölése, pozíciók tömbjeként (üres, ha nincs egy sem). A helyek a pálya jelölései (Pályaszerkesztő vagy Nav-javító, Jelölések); jelölések nélküli pályán nem talál semmit.",
+      "out": {
+        "out": {
+          "label": "Helyek",
+          "help": "Helyek: pozíciók vagy irányok listája (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Fajta",
+          "help": "Válassz: Kempelőhely, Sniperhely, Tartópont, Gomb, Bázishely, Ugrás, Guggolás, Kerülendő zóna.",
+          "choices": {
+            "camp": "Kempelőhely",
+            "sniper": "Sniperhely",
+            "hold": "Tartópont",
+            "use": "Gomb",
+            "base": "Bázishely",
+            "jump": "Ugrás",
+            "duck": "Guggolás",
+            "avoid": "Kerülendő zóna"
+          }
+        },
+        "team": {
+          "label": "Csapat",
+          "help": "Válassz: Bármelyik csapat, Terroristák, Terroristaelhárítók.",
+          "choices": {
+            "any": "Bármelyik csapat",
+            "t": "Terroristák",
+            "ct": "Terroristaelhárítók"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Parancsnok lett",
+      "help": "Akkor fut, amikor egy őr parancsnok lesz: kiválasztották, magának kérte, vagy átvette.",
+      "example": "A „Parancsnok lett” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Parancsnok",
+          "help": "Parancsnok: egy játékos."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Parancs kiadva",
+      "help": "Akkor fut, amikor a rabok parancsot kapnak. A „Parancsnok” senki, ha a börtön adta ki.",
+      "example": "A „Parancs kiadva” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Parancsnok",
+          "help": "Parancsnok: egy játékos."
+        },
+        "order": {
+          "label": "Parancs",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide vagy none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Lázadó lett",
+      "help": "Akkor fut, amikor egy rab KOS lesz (lőhető): lázadásért, vagy mert kiesett a parancsnok egyik játékából.",
+      "example": "A „Lázadó lett” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Rab",
+          "help": "Rab: egy játékos."
+        },
+        "why": {
+          "label": "Miért",
+          "help": "Miért: szöveg."
+        },
+        "game": {
+          "label": "Kiesett egy játékból",
+          "help": "Kiesett egy játékból: igen vagy nem."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill történt",
+      "help": "Akkor fut, amikor egy őr megöl egy rabot, aki nem volt KOS.",
+      "example": "A „Freekill történt” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "guard": {
+          "label": "Őr",
+          "help": "Őr: egy játékos."
+        },
+        "victim": {
+          "label": "Rab",
+          "help": "Rab: egy játékos."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "LR elindult",
+      "help": "Akkor fut, amikor elkezdődik az utolsó rab párbaja.",
+      "example": "Az „LR elindult” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "prisoner": {
+          "label": "Rab",
+          "help": "Rab: egy játékos."
+        },
+        "guard": {
+          "label": "Őr",
+          "help": "Őr: egy játékos."
+        },
+        "kind": {
+          "label": "Párbaj",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette vagy race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "LR véget ért",
+      "help": "Akkor fut, amikor egy LR párbaja véget ér. A „Győztes” senki, ha egyikük sem nyert.",
+      "example": "Az „LR véget ért” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "winner": {
+          "label": "Győztes",
+          "help": "Győztes: egy játékos."
+        },
+        "loser": {
+          "label": "Vesztes",
+          "help": "Vesztes: egy játékos."
+        },
+        "kind": {
+          "label": "Párbaj",
+          "help": "Párbaj: szöveg."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Cellák kinyíltak",
+      "help": "Akkor fut, amikor a cellák kinyílnak. A „Játékos” az, aki kinyitotta őket, vagy senki.",
+      "example": "A „Cellák kinyíltak” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "how": {
+          "label": "Hogyan",
+          "help": "bot_press, human_press, menu, auto vagy freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Parancsnok",
+      "help": "Az élő parancsnok, vagy senki.",
+      "example": "Amikor elindul egy kör, a „Parancsnok” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "out": {
+        "out": {
+          "label": "Parancsnok",
+          "help": "Parancsnok: egy játékos."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Lázadó?",
+      "help": "KOS ez a rab? Őröknél és halottaknál nem.",
+      "example": "Amikor egy játékos spawnol, a „Lázadó?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Lázadó",
+          "help": "Lázadó: igen vagy nem."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Parancs kiadása",
+      "help": "Parancsot ad a raboknak a parancsnok nevében, előbb kinyitva a cellákat, ha a parancshoz nyitva kell lenniük. A „Pozíció” adja meg a helyet az „Odamenni”, a „Verseny” és a „Piros lámpa, zöld lámpa” parancshoz (bekötés nélkül: ahová a parancsnok néz). A „Kiadva” nem, ha nem megy kör, LR közben, vagy ha nincs parancsnok (a „Cellák nyitása” és a „Freeday” nélküle is működik).",
+      "cost": "Legfeljebb egy parancs másodpercenként.",
+      "example": "Amikor elindul egy kör, lefut a „Parancs kiadása”, és kiíródik az eredménye.",
+      "in": {
+        "exec": {
+          "help": "Lefuttatja ezt a csomópontot."
+        },
+        "pos": {
+          "label": "Pozíció",
+          "help": "A pozíció. Nem kötelező."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "done": {
+          "label": "Kiadva",
+          "help": "Kiadva: igen vagy nem."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Parancs",
+          "help": "Válassz: Cellák nyitása, Freeday, Maradjatok, Kövessétek a parancsnokot, Odamenni, Verseny, Box, Simon mondja, Piros lámpa, zöld lámpa, Aki utolsónak reagál, Bújócska, Parancs visszavonása.",
+          "choices": {
+            "open": "Cellák nyitása",
+            "freeday": "Freeday",
+            "stay": "Maradjatok",
+            "follow": "Kövessétek a parancsnokot",
+            "goto": "Odamenni",
+            "race": "Verseny",
+            "box": "Box",
+            "simon": "Simon mondja",
+            "redlight": "Piros lámpa, zöld lámpa",
+            "react": "Aki utolsónak reagál",
+            "hide": "Bújócska",
+            "none": "Parancs visszavonása"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Verseny elindult",
+      "help": "Akkor fut, amikor a verseny elindul.",
+      "example": "A „Verseny elindult” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "laps": {
+          "label": "Körök",
+          "help": "Körök: egy szám."
+        },
+        "checkpoints": {
+          "label": "Checkpointok",
+          "help": "Checkpointok: egy szám."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Checkpoint teljesítve",
+      "help": "Akkor fut, amikor egy versenyző áthalad a következő checkpointján.",
+      "example": "A „Checkpoint teljesítve” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: egy szám."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Versenykör teljesítve",
+      "help": "Akkor fut, amikor egy versenyző teljesít egy kört (az utolsót is).",
+      "example": "A „Versenykör teljesítve” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "lap": {
+          "label": "Kör",
+          "help": "Kör: egy szám."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Célba ért",
+      "help": "Akkor fut, amikor egy versenyző átér a célvonalon.",
+      "example": "A „Célba ért” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "place": {
+          "label": "Helyezés",
+          "help": "Helyezés: egy szám."
+        },
+        "secs": {
+          "label": "Másodperc",
+          "help": "Másodperc: egy szám."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Verseny véget ért",
+      "help": "Akkor fut, amikor a verseny véget ér. A „Győztes” senki, ha senki sem ért célba.",
+      "example": "A „Verseny véget ért” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Győztes",
+          "help": "Győztes: egy játékos."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Versenyhelyezés",
+      "help": "Egy versenyző helyezése, a köre, amelyikben jár, és hogy hány checkpointon haladt át benne. 0, ha nem versenyez.",
+      "example": "Amikor egy játékos spawnol, a „Versenyhelyezés” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Helyezés",
+          "help": "Helyezés: egy szám."
+        },
+        "lap": {
+          "label": "Kör",
+          "help": "Kör: egy szám."
+        },
+        "checkpoint": {
+          "label": "Checkpointok",
+          "help": "Checkpointok: egy szám."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Első zombi kiválasztva",
+      "help": "Minden első zombira lefut, amikor elindul a fertőzés.",
+      "example": "Az „Első zombi kiválasztva” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Zombi",
+          "help": "Zombi: egy játékos."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Játékos megfertőződött",
+      "help": "Akkor fut, amikor egy zombi megfertőz egy embert. Az első zombikra és a visszatérőkre nem.",
+      "example": "A „Játékos megfertőződött” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "attacker": {
+          "label": "Megfertőzte",
+          "help": "Megfertőzte: egy játékos."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Ember megnyomott egy gombot",
+      "help": "Akkor fut, amikor egy ember megnyomja a pálya egyik gombját: hívja a járművet, kinyit egy ajtót.",
+      "example": "Az „Ember megnyomott egy gombot” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        },
+        "button": {
+          "label": "Gomb",
+          "help": "Gomb: egy entitás (egy dolog a pályán)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Menekülőút megnyílt",
+      "help": "Akkor fut, amikor elindul a pálya vége (a végső menekülés), és onnantól már senki sem jön vissza. A „Játékos” az, aki elindította, vagy senki.",
+      "example": "A „Menekülőút megnyílt” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Elmenekült",
+      "help": "Amikor a kör sikeres meneküléssel ér véget, minden megmenekült emberre lefut.",
+      "example": "Az „Elmenekült” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Menekülős kör véget ért",
+      "help": "Akkor fut, amikor egy Zombie Escape kör véget ér: ki nyert, és miért.",
+      "example": "A „Menekülős kör véget ért” kiírja a szerverkonzolra, amit ad.",
+      "out": {
+        "then": {
+          "help": "Továbblép, ha végzett."
+        },
+        "humans": {
+          "label": "Az emberek nyertek",
+          "help": "Az emberek nyertek: igen vagy nem."
+        },
+        "why": {
+          "label": "Miért",
+          "help": "Miért: szöveg."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Zombi?",
+      "help": "Ez a játékos élő zombi?",
+      "example": "Amikor egy játékos spawnol, a „Zombi?” értéke kiolvasódik, és kiíródik a szerverkonzolra.",
+      "in": {
+        "player": {
+          "label": "Játékos",
+          "help": "A játékos. Vezeték kell bele."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombi",
+          "help": "Zombi: igen vagy nem."
         }
       }
     }

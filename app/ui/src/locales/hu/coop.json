@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · haverok ebben a klánban",
+  "sub": "A haverok önmagukként játszanak a klánodban, a saját Loner-Strike-jukból. A te appod tárolja a Careert és végzi a menedzselést; az ő appjaik közvetlenül a tiédhez csatlakoznak, soha senkinek a szerverén keresztül.",
+  "friendsCount_one": "{{count}} haver, {{seats}} hely maradt",
+  "friendsCount_other": "{{count}} haver, {{seats}} hely maradt",
+  "loading": "Betöltés…",
+  "saving": "Mentés…",
+  "unreachable": "A Loner-Strike nem válaszolt. Próbáld újra.",
+  "tryAgain": "Újra",
+  "trying": "Próbálkozás…",
+  "turnOn": "Co-op bekapcsolása",
+  "turnOff": "Co-op kikapcsolása",
+  "offAsk_one": "Kikapcsolod a co-opot? A haverod azonnal elveszíti a hozzáférést. A játékosa botként a keretben marad.",
+  "offAsk_other": "Kikapcsolod a co-opot? Mind a(z) {{count}} haverod azonnal elveszíti a hozzáférést. A játékosaik botként a keretben maradnak.",
+  "th": {
+    "friend": "Haver",
+    "playsAs": "Ki ő a játékban",
+    "role": "Szerep",
+    "status": "Állapot"
+  },
+  "joinedWhen": "csatlakozott: {{when}}",
+  "makingPlayer": "(csatlakozáskor játékost készít)",
+  "bench": "kispad",
+  "officer": {
+    "kicker": "Tiszt",
+    "sub": "Amíg {{host}} nincs itt, te is elindíthatod a készenlét-ellenőrzést és beállíthatod az ötöst. {{host}} appjának ettől még futnia kell.",
+    "in5": "Az ötös egyik tagja",
+    "other": "Csere vele",
+    "swap": "Csere",
+    "hostSub": "Egy tiszt elindíthatja a készenlét-ellenőrzést és cserélhet az ötösben, amíg nem vagy itt. A te appodnak attól még futnia kell."
+  },
+  "online": "Online",
+  "seen": "utoljára: {{when}}",
+  "app": "app {{version}}",
+  "noSteam": "nincs SteamID: botként játszik",
+  "never": "soha",
+  "justNow": "épp most",
+  "minutesAgo_one": "{{count}} perce",
+  "minutesAgo_other": "{{count}} perce",
+  "hoursAgo_one": "{{count}} órája",
+  "hoursAgo_other": "{{count}} órája",
+  "noFriends": "Még senki. Készíts meghívót minden haverodnak.",
+  "removeNote": "Az eltávolítás azonnal elveszi a kulcsát: az appja többé nem látja ezt a Careert. Te döntöd el, hogy a játékosa botként nálad marad, vagy elmegy.",
+  "remove": {
+    "btn": "Eltávolítás…",
+    "ask": "Eltávolítod a klánból: {{name}}? A hozzáférése azonnal megszűnik. A játékosa botként maradjon a keretben?",
+    "keepBot": "Eltávolítás, botként marad",
+    "goneAsk": "Eltávolítod: {{name}}, és a játékosát is elengeded?",
+    "gone": "Eltávolítás, a játékos is megy"
+  },
+  "invite": {
+    "title": "Haver meghívása",
+    "sub": "Haveronként egy kód: egyszer működik, egy napig. Benne van, hol érhető el az appod, a tanúsítványa ujjlenyomata és egy egyszer használható titok.",
+    "make": "Meghívó készítése",
+    "making": "A meghívó készítése…",
+    "copyMessage": "Üzenet másolása",
+    "copyCode": "Kód másolása",
+    "copied": "Másolva.",
+    "copyFailed": "Nem sikerült másolni. Jelöld ki a kódot, és másold ki magad.",
+    "done": "Kész",
+    "howTheyUse": "A saját Loner-Strike-jukban illesztik be: Career > Klánok, amelyekben játszol > Csatlakozás egy haver klánjához. Csak ezt a Careert látják: soha a fájljaidat, beállításaidat, más Careerjeidet vagy szervereidet.",
+    "pending": "Fel nem használt meghívó",
+    "expires_one": "{{count}} óra múlva lejár",
+    "expires_other": "{{count}} óra múlva lejár",
+    "notUsed": "Várakozás, hogy a haverod beillessze.",
+    "cancel": "Meghívó visszavonása",
+    "full": "Egy co-op klánban legfeljebb öt ember lehet: te és négy haver."
+  },
+  "inviteMessage": "Gyere a(z) {{clan}} klánba a Loner-Strike Careeremben! A Loner-Strike-ban: Career > Klánok, amelyekben játszol > Csatlakozás egy haver klánjához, aztán illeszd be ezt a kódot (egyszer működik, egy napig):\n{{code}}",
+  "reach": {
+    "title": "Hogyan érnek el a haverok",
+    "sub": "Ugyanúgy, mint a Haverokkal oldalon: ez a hálózat, Közvetlen (a routered megnyitja a portokat), playit.gg alagút vagy virtuális LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Címek, amiken a haverok elérik ezt a gépet (vesszővel elválasztva)",
+    "save": "Címek mentése",
+    "openPorts": "Portok megnyitása a routeremen",
+    "opening": "Kérés a routertől…",
+    "opened": "A routered megnyitotta a portokat. A haverok itt érnek el: {{address}}.",
+    "check": "Elérhetőség ellenőrzése",
+    "checking": "Ellenőrzés…",
+    "reachable": "Elérhető",
+    "notReachable": "innen nem érhető el (lehet, hogy a router nem tud visszahurkolni: kérj meg egy havert, hogy próbálja ki)",
+    "none": "Előbb adj meg egy címet.",
+    "ports": "Portok: co-op kapcsolat TCP {{link}}, az esti játék UDP {{game}}.",
+    "allGood": "A haverok itt érnek el: {{address}}.",
+    "details": "Hálózati részletek",
+    "help": "Még nem érnek el: így javíthatod"
+  },
+  "set": {
+    "title": "Co-op esték",
+    "botTag": "„BOT” jelzés a botoknál az eredménytáblán (ki: hihető pingek)",
+    "balance": "A riválisgörbe számol az emberekkel",
+    "binding": "A tervválasztásról szóló szavazás kötelező érvényű (pénzről, keretről, kirúgásról soha)",
+    "spectators": "Mások is nézhetik a co-op estéket",
+    "wait": "A készenlét-ellenőrzés várakozása (perc)",
+    "port": "Esti szerver portja (UDP)",
+    "gameAddress": "Játékcím a haveroknak (ha nem a te címed ezzel a porttal)",
+    "gameAddressHint": "pl. egy playit UDP-alagút: 147.185.221.10:41234",
+    "cap": "Keretlimit co-oppal: {{count}} (legfeljebb öt ember és egy teljes ötös bot)."
+  },
+  "bal": {
+    "title": "Egyensúly",
+    "why": "Miért nehezebb ez a liga: {{people}} ember van a keretedben, így az új klánok {{shift}} ponttal erősebben jönnek. Csak szezonok között változik, közben soha.",
+    "none": "{{people}} ember van a keretedben. A riválisgörbe a következő szezontól számol velük (közben soha).",
+    "measured": "Mért érték: {{level}} (tartomány: {{lo}}–{{hi}}).",
+    "startUp": "Kezdés egy osztállyal feljebb",
+    "startUpAsk": "Main osztályban kezdesz Open helyett? Az Open szezon még le nem játszott estéit a Main estéi váltják. Csak az első ligameccs előtt.",
+    "startedUp": "Ez a klán egy osztállyal feljebb kezdett."
+  },
+  "s2": {
+    "title": "Szavazások és javaslatok",
+    "about": "Miről szavaztok",
+    "aboutHint": "T-nyitás a de_dust2 pályán",
+    "options": "Lehetőségek (vesszővel elválasztva)",
+    "optionsHint": "Long, közép split, B rush",
+    "open": "Szavazás indítása",
+    "pick": "Választás: {{option}}",
+    "picked": "Választva: {{option}}",
+    "suggestions": "Javaslatok",
+    "take": "Elfogadás",
+    "not": "Most nem",
+    "why": "Miért (látják)",
+    "taken": "elfogadva",
+    "notTaken": "nem elfogadva",
+    "offnights": "A haverok szabad estéi",
+    "offAim": "{{name}}: {{minutes}} perc aimgyakorlás ({{week}}. hét)",
+    "offPickup": "{{name}}: {{minutes}} perces pickup meccs ({{week}}. hét)",
+    "kind": {
+      "sign": "valaki leigazolása",
+      "rest": "pihenőest",
+      "scrim": "scrim áttétele",
+      "other": "egyéb"
+    }
+  },
+  "tonight": {
+    "title": "Co-op ma este",
+    "noneInFive": "Co-op: egyik haverod sincs a ma esti ötösben. Ha bent vannak, a játékosaik botként játszanak.",
+    "startSub_one": "{{count}} haverod van ma este az ötösben. Indítsd el a készenlét-ellenőrzést: az appjuk értesíti őket.",
+    "startSub_other": "{{count}} haverod van ma este az ötösben. Indítsd el a készenlét-ellenőrzést: az appjuk értesíti őket.",
+    "startReady": "Készenlét-ellenőrzés indítása",
+    "host": "te, a host",
+    "ready": "Ott leszek",
+    "cant": "Ma nem megy",
+    "noAnswer": "Még nincs válasz",
+    "offline": "az app offline, utoljára: {{when}}",
+    "missing_one": "{{name}} nincs itt. Becserélsz valakit?",
+    "missing_other": "{{name}} és mások nincsenek itt. Becserélsz valakit?",
+    "missingSub": "Megnyitja a Csapat oldal szokásos cseréjét. Vagy várj rájuk.",
+    "swap": "Csere…",
+    "wait": "Még 5 perc várakozás",
+    "cancel": "Az este lemondása",
+    "start": "A co-op este indítása ({{ready}}/{{count}} kész)",
+    "starting": "Az esti szerver indítása…",
+    "startNote": "Az este a rejtett szerveren fut; a játékod csatlakozik hozzá, és azok a haverjaid is, akik az „Ott leszek” választ adták. Aki nem áll készen, botként játszik.",
+    "running": "Megy a co-op este. A játékod csatlakozik az esti szerverhez; a haverok az appjukból csatlakoznak.",
+    "rejoin": "Csatlakozás az estéhez",
+    "rejoinNote": "Összeomlott a játékod, vagy nem csatlakozott? Csatlakozz újra az estéhez. Amíg vissza nem érsz, egy bot játszik a helyeden.",
+    "said": "{{name}} válasza: {{answer}}"
+  },
+  "you": "Te",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWP-s",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Klánok, amelyekben játszol",
+    "none": "Még egy sincs. Ha egy haver co-op meghívót küld, illeszd be lent.",
+    "hosted": "{{host}} Careerje",
+    "next": "következő: {{vs}} ellen",
+    "open": "Megnyitás"
+  },
+  "join": {
+    "paste": "Csatlakozás egy haver klánjához: illeszd be a meghívóját",
+    "peek": "{{clan}}, {{host}} Careerje ({{game}}).",
+    "name": "A neved a klánjukban",
+    "nameHint": "a Steam-nevedből",
+    "btn": "Csatlakozás a klánhoz",
+    "joining": "Csatlakozás…",
+    "done": "Bent vagy: {{clan}}. Most készítsd el a játékosodat.",
+    "note": "A neved és a SteamID-d kerül a haverod appjába (hogy az esti szervere felismerjen), semmi más."
+  },
+  "back": "‹ Careerek",
+  "head": {
+    "when": "{{host}} Careerje · {{season}} {{year}}, {{week}}. hét",
+    "hosted": "{{host}} Careerje",
+    "connected": "Kapcsolódva {{host}} appjához",
+    "offline": "A host offline"
+  },
+  "offline": {
+    "title": "A host offline: {{host}} Loner-Strike-ja nem érhető el",
+    "refused": "A host appja elutasította",
+    "asOf": "Utoljára elérve: {{when}}. A host nélkül semmi nem működik; addig itt marad: a következő este időpontja (az emlékeztetőkhöz) és a saját kártyád.",
+    "next": "Következő: {{vs}} ellen, pálya: {{map}}"
+  },
+  "tabs": {
+    "team": "Csapat",
+    "league": "Liga",
+    "locker": "Öltöző",
+    "me": "Játékosom",
+    "scrapbook": "Eredménytáblák"
+  },
+  "person": "Ember",
+  "bot": "Bot",
+  "captain": "Kapitány",
+  "coachHost": "Edző, a partvonal mellől figyel",
+  "thatsYou": "Ez te vagy",
+  "benchTitle": "Kispad",
+  "teamNote": "Látod a csapatot, a ligát és az Öltözőt. A felállás, a próbajáték, a pénz és a beállítások a hosthoz ({{host}}) tartoznak.",
+  "league": {
+    "clan": "Klán",
+    "played": "M",
+    "won": "Gy",
+    "lost": "V",
+    "diff": "+/-",
+    "none": "Még nincs ligaszezon.",
+    "next": "Következő: {{vs}} ellen, pálya: {{map}}",
+    "results": "Legutóbbi esték",
+    "result": "{{vs}} ellen, pálya: {{map}}: {{us}}-{{them}}",
+    "mine": "te: {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Írj valamit ide: {{chan}}…",
+    "send": "Küldés",
+    "makeFirst": "Előbb készítsd el a játékosodat, hogy írhass a #clan csatornán.",
+    "note": "A klán döntései továbbra is a kapitányé ({{host}})."
+  },
+  "me": {
+    "kicker": "Játékosom",
+    "nights_one": "{{count}} este emberként játszva: {{k}} kill, {{d}} halál.",
+    "nights_other": "{{count}} este emberként játszva: {{k}} kill, {{d}} halál.",
+    "whenBots": "Amikor a botok nélküled játszanak le egy estét",
+    "drift": "A készítési keretből, kicsit afelé mozdulva, amit az estéken valóban csinálsz (▲ a játékod felhúzta). Az általad játszott estéken a számaid abból jönnek, amit csinálsz."
+  },
+  "make": {
+    "kicker": "A játékosod",
+    "title": "Készítsd el a játékosodat",
+    "editKicker": "A játékosod kinézete",
+    "editTitle": "Név, poszt és kinézet",
+    "name": "Név",
+    "country": "Ország",
+    "age": "Kor",
+    "pos": "Poszt",
+    "gun": "Fegyver",
+    "bio": "Bemutatkozás",
+    "points": "Maradék pont: {{left}} (felső határ: {{cap}})",
+    "note": "Ezek a pontok csak akkor számítanak, ha a botok nélküled játszanak le egy estét. Az általad játszott estéken a számaid a tieid.",
+    "btn": "Játékosom elkészítése",
+    "save": "Mentés",
+    "full": "A klán kerete tele van. Kérd meg a hostot, hogy csináljon helyet."
+  },
+  "ready": {
+    "title": "Készenlét-ellenőrzés: {{vs}} ellen, pálya: {{map}}",
+    "inFive": "A posztod: {{pos}}",
+    "bench": "Ma este a kispadon vagy",
+    "count": "{{ready}}/{{count}} jelezte, hogy ott lesz",
+    "ready": "Ott leszek",
+    "cant": "Ma nem megy",
+    "serverUp": "Megy az este: {{vs}} ellen. Csatlakozz most.",
+    "join": "Csatlakozás az estéhez"
+  },
+  "avail": {
+    "ask": "{{vs}} ellen, {{when}}: ráérsz?",
+    "yes": "Igen",
+    "maybe": "Talán",
+    "no": "Nem"
+  },
+  "steam": {
+    "note": "A host appja nem ismeri a SteamID-dat, így a co-op estéken a játékosod bot. Küldd el ennek a gépnek a Steamjéből (a Steamnek futnia kell). A következő estétől számít.",
+    "send": "SteamID-m elküldése",
+    "sent": "Elküldve. A következő estétől a játékosod a tiéd."
+  },
+  "play": {
+    "joining": "A játék indítása és csatlakozás…",
+    "restartAsk": "A játékod nyitva van, és nem lehet rávenni, hogy erre a szerverre csatlakozzon. Bezárod és csatlakozol?",
+    "restart": "Bezárás és csatlakozás"
+  },
+  "leave": {
+    "btn": "Kilépés a klánból…",
+    "ask": "Kilépsz innen: {{clan}}? A játékosod botként náluk marad; neked megmarad egy másolat a játékosodról és a Hírességek csarnoka bejegyzés.",
+    "done": "Kiléptél a klánból."
+  },
+  "s2f": {
+    "kicker": "Szavazások, javaslatok, szabad esték",
+    "binding": "kötelező érvényű",
+    "suggest": "Javasolj valamit a kapitánynak",
+    "suggestHint": "pl. igazoljuk le az AWP-st a #pickupról",
+    "send": "Küldés",
+    "waiting": "válaszra vár",
+    "offnight": "Szabad este (ezen a héten még {{left}})",
+    "aim": "Aimgyakorlás",
+    "pickup": "Pickup meccs",
+    "minutes": "Perc",
+    "hits": "Találat %",
+    "kills": "Kill",
+    "deaths": "Halál",
+    "sendOff": "Elküldés"
+  },
+  "hall": {
+    "title": "Hírességek csarnoka: co-op klánok",
+    "people_one": "{{count}} ember",
+    "people_other": "{{count}} ember",
+    "record": "{{w}}-{{l}} a ligameccseken",
+    "playedIn": "játszott itt ({{host}} Careerje)"
+  },
+  "ov": {
+    "vs": "{{vs}} ellen",
+    "score": "{{round}}. kör / {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Még nincs co-op este eredménytábla-kártyával.",
+    "alt": "A végső eredménytábla, {{vs}} ellen, pálya: {{map}}",
+    "mine": "te: {{k}}-{{d}}, körönként {{adr}} sebzés, értékelés: {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Be: a botok BOT jelzéssel látszanak. Ki (ajánlott): a botok hihető pinget kapnak, mint egy igazi eredménytáblán.",
+    "balance": "Ajánlott. Több ember az ötösben erősebb klánt jelent, ezért a liga új klánjai kicsit erősebben jönnek. Csak szezonok között változik.",
+    "binding": "Ki (ajánlott): a tervekről szóló szavazás csak tanács, te választasz. Be: a szavazás dönt. Pénzről, keretről vagy kirúgásról soha.",
+    "spectators": "Akik nem játszanak, nézhetik a co-op estét a szerverén."
+  },
+  "joinLink": "Csatlakozás egy haver klánjához ›",
+  "talked": {
+    "kicker": "Amire a botok emlékeznek abból, amit mondtál",
+    "text": "Ígéretek, tervek, kérések és viták a #clan csatornáról. A botok szóba hozzák őket a meccseken. Csak a tieid, és a host gépén maradnak.",
+    "forgetOne": "Elfelejtés",
+    "forgetAll": "Az összes elfelejtése",
+    "forgetting": "Elfelejtés…"
+  }
+}

@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Elfogadott egy meghívót",
     "madeAnInviteForA": "Meghívót készített egy moderátornak",
     "typedInTheConsole": "Beírta a konzolba: {{command}}",
+    "changedTheChatCommands": "Módosította a chatparancsokat",
     "changedTheModesInThe": "Módosította a módszavazás módjait",
     "changedA5v5Match": "Módosított egy 5v5 meccset",
     "sent": "Elküldte: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Lenémított egy játékost",
     "setFor": "Beállította: {{cvar}} = {{value}} ({{mode}})",
     "setTo": "Beállította: {{cvar}} = {{value}}",
-    "changedAModeSetting": "Módosított egy módbeállítást"
+    "changedAModeSetting": "Módosított egy módbeállítást",
+    "madeAChange": "Módosított valamit"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

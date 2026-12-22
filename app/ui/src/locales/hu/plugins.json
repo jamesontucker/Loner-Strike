@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Ezt a dokumentumot nem sikerült betölteni.",
   "fileReadSaveCopy": "Ez a fájl csak olvasható: előbb ments egy másolatot a „Pluginjaim” közé, aztán próbáld újra",
   "tryGameSeeRun": "Próbáld ki a játékodban ({{name}}), hogy itt lásd futni. A korábbi sorai is megjelennek.",
-  "tryMyGame": "Kipróbálás a játékomban",
   "typeName": "Írj be egy nevet.",
   "useLettersNumbers": "Betűket, számokat, - és _ jelet használj.",
   "useLettersNumbersName": "A névben csak betűk, számok, - és _ legyenek (szóköz nélkül).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Egy menü, amit a játékosok a /guns paranccsal nyitnak meg, és választanak belőle.",
   "timer": "Időzítő",
   "somethingEveryMinuteOnce": "Valami percenként, és egyszer 5 másodperccel azután, hogy egy játékos csatlakozott.",
+  "weaponTemplate": "Egyéni fegyver",
+  "weaponTemplateBlurb": "Reagál a Fegyverstúdió egyéni fegyvereire: egy találatra, egy killre és egy felvett vagy használt tárgyra.",
   "nameWord": "név",
   "fromIncludeFilesCount_one": "{{count}} include fájlból a játékodban, plusz loner.inc és ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "{{count}} include fájlból a játékodban, plusz loner.inc és ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "A játék pluginjai",
     "include": "Include fájlok"
   },
-  "barInfo": "A mentés megtartja az előző verziót (Előzmények). A „Fordítás” ellenőrzi; a „Kipróbálás a játékomban” a játékodba teszi, és újraindítja a pályát. {{save}}: mentés, {{compile}}: fordítás.",
+  "barInfo": "A mentés megtartja az előző verziót (Előzmények). A „Fordítás” ellenőrzi; a „Tesztjáték” a játékodba teszi, és újraindítja a pályát. {{save}}: mentés, {{compile}}: fordítás.",
   "noHistory": "Még nincsenek korábbi verziók: attól kezdve maradnak meg, hogy a fájlt először itt mented.",
-  "communityShareNote": "A Közösség nem fogad pluginokat. Ha megosztanál egyet, tedd fel a .sma fájlját magad a GameBananára vagy az AlliedModdersre ({{show}} a „Továbbiak” alatt). Ha itt osztanál meg módot, készítsd a <studio>Játékmód-stúdióban</studio>.",
   "wholePlugin": "teljes plugin",
   "fromTemplate": "sablonból",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Ennek a fájlnak a(z) {{line}}. sorában van definiálva."
   },
   "draftFiles_one": "{{count}} pluginfájl",
-  "draftFiles_other": "{{count}} pluginfájl"
+  "draftFiles_other": "{{count}} pluginfájl",
+  "publishNo": "A Közösség nem fogad pluginokat: ott semmi nem osztható meg, ami kódot futtat. A .sma fájlt magad tedd fel a GameBananára vagy az AlliedModdersre (Megjelenítés… a „Továbbiak” alatt), vagy készítsd el a módot a Játékmód-stúdióban, hogy közzétehesd.",
+  "sendNo": "Innen a pluginok nem kerülnek szerverekre: az „Exportálás…” elkészíti a fájlt, amit magad tehetsz fel egyre.",
+  "exportMenuNote": "Egy fájl a pluginnal, hogy elküldd valakinek vagy feltedd egy szerverre"
 }

@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Mit mondhatsz a botoknak",
-    "note": "Bármilyen ehhez hasonló megfogalmazás működik a csapatchatben, ha be van kapcsolva „A botok válaszolnak neked” beállítás. Kezdd egy bot nevével, hogy csak őt kérd. Minden bot a személyisége szerint dönt: egy lurker figyelmen kívül hagyhat egy hívást, egy gazdag megveheti neked azt az AWP-t, és legtöbbször valaki válaszol. A botok magyarul és angolul is értenek, úgy írd, ahogy chatben szokás.",
+    "note": "Bármilyen ehhez hasonló megfogalmazás működik a csapatchatben, ha be van kapcsolva „A botok válaszolnak neked” beállítás. Kezdd egy bot nevével, hogy csak őt kérd. Ha többen vagytok, a megnevezett bot arra hallgat, aki utoljára kérte, a többiek pedig egyenlően oszlanak el. Minden bot a személyisége szerint dönt: egy lurker figyelmen kívül hagyhat egy hívást, egy pénzes bot megveheti neked azt az AWP-t, és legtöbbször valaki válaszol. A botok magyarul és angolul is értenek; ami itt angolul szerepel, azt angolul írd.",
     "group": {
       "moving": "Mozgás",
+      "time": "Meddig",
+      "teamwork": "Csapatjáték",
       "buying": "Vásárlás",
       "grenades": "Gránátok",
       "callouts": "Callout-ok",
       "bomb": "A bomba",
       "questions": "Kérdések",
+      "games": "Játékok",
       "fun": "Csak poénból"
     },
     "lines": {
-      "moving": "menjetek b-re, rusholjunk a-ra, splitteljünk a-ra, mindenki midre, lassan b-re, fakeljünk b-re, vonuljatok vissza, figyeld a flanket, gyertek utánam, tradelj, gyere ide, várj itt, mindegy",
-      "buying": "eco, force, full buy, valaki vegyen nekem awpt, dobj egy akt, add ide a bombát",
-      "grenades": "flashelj nekem, flash longra, smoke midre, gránátozd őket",
+      "moving": "kövess, menjetek b-re, rusholjunk a-ra, rotate, lassan b-re, fakeljünk b-re, vonuljatok vissza, figyeld a flanket, gyere ide, várj itt, wait for my go, be quiet, spread out, you go first, get out of my way, mindegy",
+      "time": "tartsd a b-t 2 percig, a plantig, egész körben, amíg nem szólok hogy állj",
+      "teamwork": "tradelj, boostolj, fedezz amíg lerakom, ne peekelj várj meg, watch that door, ne lőj, kevés hp-ja van, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, valaki vegyen nekem awpt, dobj egy akt, vegyetek páncélt, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flashelj nekem, can you guys flash the bomb site, smoke midre, vegyetek flasheket, flash b when we get to the tunnel",
       "callouts": "kettő longon, awp mid, mind b-n vannak, bomba b-n, egy shorton low",
-      "bomb": "rakd le b-n, rakd le ide, menj defuseolni, hol a bomba",
+      "bomb": "rakd le b-n, don't plant yet, add ide a bombát, guard the bomb, menj defuseolni, hol a bomba",
       "questions": "pénz?, milyen fegyód van?, hp?, hány killed van?, van páncélod?, hányan maradtak?, hol vannak?, hol vagy?, kinél van az awp?, ecoznak?",
-      "fun": "ugorj, guggolás spam, lődd a falat"
+      "games": "strat roulette, red light green light, simon says jump, 1v1 késsel, b-hez versenyezz velem, bújócska, csak pisztoly a következő körben",
+      "fun": "copy me, csinálj valami őrültet, konga sor, be my bodyguards, shoot at the sky, dobd el a fegyód, disco, táncolj, oltsd le, spray that wall"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "Nem működik: {{reason}}",
     "silentMac": "Nem jön hang a mikrofonból. Engedélyezd a Loner-Strike-ot a Rendszerbeállítások, Adatvédelem és biztonság, Mikrofon részben, aztán kapcsold ki és be ezt.",
     "silentWindows": "Nem jön hang a mikrofonból. Ellenőrizd, hogy nincs-e némítva, és hogy a Windows engedi-e az appoknak használni (Gépház, Adatvédelem, Mikrofon).",
+    "noMic": "Nem található mikrofon ezen a gépen. Csatlakoztass egyet (vagy egy headsetet), majd kapcsold ki és be ezt a beállítást. Addig írásban add ki a parancsokat a botoknak.",
     "unsupported": "A mikrofonos hangparancsok a windowsos és a maces appban működnek.",
     "noProgram": "A Loner-Strike ezen példányában nincs benne a hangprogram. Az app újratelepítése megoldja.",
     "key": "Push-to-talk billentyű",
@@ -289,7 +296,8 @@
     "askFirst": "Bekapcsolod a botok hangparancsait? Amíg a „Játék” oldalról hostolsz, a Loner-Strike figyeli a mikrofonodat, és ezen a gépen szöveggé alakítja, amit mondasz. Hang nem marad meg, és sehová nem megy, és csak a saját hangod érthető.",
     "askFirstPtt": "A push-to-talk egy billentyűkötést tesz a userconfig.cfg fájlodba.",
     "askInstall": "Előbb a beszédmodellek kellenek hozzá ({{size}}), egyszer telepítve erre a gépre, és a szervereid hangjával közösen használva.",
-    "turnOn": "Bekapcsolás"
+    "turnOn": "Bekapcsolás",
+    "languageAndModel": "Nyelv és beszédmodell"
   },
   "voiceChoice": {
     "language": "A nyelv, amin beszélsz",
@@ -304,7 +312,9 @@
     "smallSlow": "Ezen a gépen a Smallnak soronként pár másodperc is kellhet. A Base gyorsabb.",
     "recommended": "Ajánlott ehhez a géphez",
     "downloaded": "Letöltve",
-    "notDownloaded": "Kiválasztáskor töltődik le"
+    "notDownloaded": "Kiválasztáskor töltődik le",
+    "baseShort": "Gyors, a legtöbb játékosnak megfelel",
+    "smallShort": "Pontosabb, kb. háromszor lassabb"
   },
   "files": {
     "parts_one": "{{count}} rész",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Felvétel leállítása",
     "record": "Demó rögzítése",
     "more2": "Továbbiak",
+    "controls": "Játékvezérlők",
     "chooseMap": "Válassz pályát",
     "changeMapBtn": "Pályaváltás",
     "cancel": "Mégse",
@@ -429,6 +440,8 @@
       "8": "Videojáték-zene, 2003 óta adásban",
       "9": "A 2000-es évek slágerei",
       "10": "Nu metal, a Korntól a Linkin Parkig",
+      "11": "2000-es évekbeli rap és R&B a párizsi Generations hiphoprádiótól",
+      "12": "Retró R&B a 90-es és 2000-es évekből",
       "13": "Ambient és downtempo",
       "14": "Ambient textúrák ütemek nélkül",
       "15": "Instrumentális hiphop és future soul",

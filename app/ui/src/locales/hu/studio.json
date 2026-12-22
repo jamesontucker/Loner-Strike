@@ -398,7 +398,64 @@
     },
     "on": "Be",
     "playersTo": "Játékosok (max.)",
-    "detailsKind": "Részletek · {{kind}}"
+    "detailsKind": "Részletek · {{kind}}",
+    "weapons": {
+      "title": "Egyéni fegyverek",
+      "help": "Amit ez a mód a Fegyverstúdióból kínál: megvehető (a /weapons paranccsal, mert a játék vásárlómenüje nem tud új fegyvereket listázni), minden spawnnál megkapod, vagy ki van kapcsolva; üres ár vagy oldal esetén a fegyver saját értéke marad.",
+      "how": "Hogyan kínálja a mód: {{name}}",
+      "buy": "Megvehető",
+      "spawn": "Minden spawnnál",
+      "off": "Ki",
+      "ownPrice": "saját ár",
+      "price": "Ár: {{name}}",
+      "side": "Kinek lehet: {{name}}",
+      "ownSide": "Saját oldala",
+      "both": "Mindkettő",
+      "t": "Terroristák",
+      "ct": "Terroristaelhárítók",
+      "add": "Fegyver hozzáadása…",
+      "makeFirst": "Előbb készíts fegyvereket a Fegyverstúdióban.",
+      "noneOn": "Ebben a módban nincs egyéni fegyver. Adj hozzá a Fegyverstúdióban készültekből."
+    },
+    "classes": {
+      "title": "Kasztok",
+      "none": "Adj hozzá a Kasztstúdióban készült kasztokat, hogy ez a mód felkínálja őket. Ha itt nincs egy sem, a módban nincsenek kasztok.",
+      "pick": "Hogyan kapnak egyet a játékosok",
+      "when": "Mikor",
+      "change": "Az új választás érvénybe lép",
+      "pickWord": {
+        "menu": "Menüből választják",
+        "team": "Csapat szerint",
+        "random": "Véletlenszerűen",
+        "forced": "A mód adja"
+      },
+      "pickNote": {
+        "menu": "Minden játékos egy menüből választ (a /class újra megnyitja).",
+        "team": "Minden játékos a csapatához elsőként listázott kasztot kapja.",
+        "random": "Minden játékos véletlenszerűen kap egyet ezek közül.",
+        "forced": "Senki nem választ: a mód „Kaszt beállítása” csomópontjai osztják ki őket."
+      },
+      "whenWord": {
+        "spawn": "Minden spawnnál",
+        "round": "Körönként egyszer"
+      },
+      "changeWord": {
+        "next": "A következő spawnnál",
+        "now": "Azonnal"
+      },
+      "whoMay": "Ki választhatja: {{name}}",
+      "whoGets": "Ki kapja: {{name}}",
+      "missing": "(nincs ebben a játékban)",
+      "add": "Kaszt hozzáadása…",
+      "makeFirst": "Előbb készíts kasztokat a Kasztstúdióban."
+    },
+    "detailsWeapon": "Részletek · Fegyver",
+    "thisWeapon": "A fegyver logikája",
+    "weaponLogicTitle": "Fegyverlogika",
+    "weaponLogicNote": "{{weapon}} logikája (Fegyverstúdió). Ez nem mód: lefordítva minden módban betöltődik, és csak a(z) {{weapon}} eseményeire reagál, ezért csak fegyvereseményekből indul („Fegyver tüzelt”, „Fegyver talált”, „Lövedék becsapódott”...). A fegyverrel együtt megy, amikor megosztod vagy szerverre küldöd.",
+    "category": "Kategória",
+    "categoryNone": "Nincs („További módok” alatt listázva)",
+    "categoryNote": "Hol jelenjen meg a mód a módlistákban és a Játékmód-menüben. A móddal együtt mentődik, így megosztáskor vele megy."
   },
   "modelPointPicker": {
     "bone": "Csont",
@@ -703,7 +760,10 @@
       "starterLibrary": "Kezdőkönyvtár",
       "myLibrary": "Saját könyvtár",
       "values": "Értékek",
-      "actions": "Műveletek"
+      "actions": "Műveletek",
+      "jailbreak": "Jailbreak",
+      "racing": "Verseny",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "{{name}} mezői.",
     "favorites": "Kedvencek"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "A valódi fordító futtatása ezen a módon, telepítés és a játék indítása nélkül ({{mod}}B vagy F7)",
     "graphHasChanges": "Ennek a gráfnak mentetlen módosításai vannak. Mégis újat kezdesz?",
     "thisGraphHasChangesThatArent": "Ennek a gráfnak mentetlen módosításai vannak. Mégis megnyitod a példát?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Fegyverlogika: a „Fordítás” telepíti; próbáld ki a fegyvert a játékban",
+    "myWeaponLogic": "Fegyverlogika",
+    "backToWeapon": "Vissza a Fegyverstúdióba",
+    "logicFor": "Logika: {{name}}",
+    "publishWeaponLogic": "A fegyver logikája a fegyverrel együtt jelenik meg: tedd közzé a Fegyverstúdióban („Közzététel…”).",
+    "publishFixFirst": "Előbb javítsd a hibákat: a „Közzététel” ellenőrzi a módot, aztán megosztja.",
+    "sendNo": "A Játékmód-stúdió még nem küld módokat szerverekre. A „Telepítés” a saját játékodba teszi."
   },
   "tabBar": {
     "graphs": "Gráfok",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} csomópont",
     "countAll_one": "{{count}} mód",
     "countAll_other": "{{count}} mód",
-    "countShown": "{{shown}} / {{count}}"
+    "countShown": "{{shown}} / {{count}}",
+    "weaponLogic": "Fegyverlogika",
+    "weaponLogicNote": "Ezek a Fegyverstúdióban készült fegyverekhez tartoznak. Nem játékmódok: mindegyik akkor fut, amikor a fegyverét használják.",
+    "forWeapon": "Fegyver: {{name}}",
+    "openWeapon": "Megnyitás a Fegyverstúdióban"
   },
   "count": {
     "warnings_one": "{{count}} figyelmeztetés",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "A küldetésadó",
-      "blurb": "Egy NPC megkér, hogy keresd meg a cetlijét; vidd vissza, és fizet. Játékosonkénti jelzők, egy beszélgetés és egy interaktív tárgy."
+      "blurb": "Egy NPC megkér, hogy keress meg egy elveszett cetlit; vidd vissza, és fizet. Játékosonkénti jelzők, egy beszélgetés és egy interaktív tárgy."
     },
     "exampleName": "{{name}} (példa)",
     "tourName": "{{name}} (bemutató)"
@@ -1444,5 +1515,29 @@
       "color": "Szín {{number}}",
       "event": "Esemény {{number}}"
     }
+  },
+  "translations": {
+    "title": "Fordítások",
+    "noTexts": "Még nincsenek üzenetek, menük vagy HUD-szövegek.",
+    "none_one": "{{count}} szöveg, amit a játékosok olvasnak. Adj hozzá nyelveket, hogy minden játékos a játéka nyelvén olvassa.",
+    "none_other": "{{count}} szöveg, amit a játékosok olvasnak. Adj hozzá nyelveket, hogy minden játékos a játéka nyelvén olvassa őket.",
+    "help": "A játékosok a játékuk nyelvén olvassák a módot. Ami nincs lefordítva, angolul jelenik meg.",
+    "count": "{{done}}/{{count}}",
+    "open": "Fordítás…",
+    "intro": "Írd meg a mód üzeneteit, HUD-szövegeit és menüit más nyelveken. Minden játékos a játéka nyelvén olvassa őket; ami üresen marad, angolul jelenik meg. Az értékekből összerakott szöveg („Szöveg formázása”, változók) marad, ahogy van.",
+    "language": "Nyelv",
+    "add": "Nyelv hozzáadása…",
+    "remove": "Eltávolítás: {{lang}}",
+    "pickFirst": "Adj hozzá egy nyelvet a kezdéshez.",
+    "english": "Angol",
+    "in": "{{text}} · {{lang}}",
+    "unused_one": "{{count}} fordítás olyan szöveghez tartozik, ami már nincs a módban.",
+    "unused_other": "{{count}} fordítás olyan szöveghez tartozik, ami már nincs a módban.",
+    "dropUnused": "Eltávolítás",
+    "tooLong": "Túl hosszú ahhoz, hogy a játék megjelenítse: {{bytes}} bájt, legfeljebb {{max}} lehet (egyes nyelvek betűi 2 vagy 3 bájtot foglalnak). Rövidítsd le.",
+    "note": "A mód telepítése ezeket a játékbeli szótárába írja. Az „Exportálás bármely szerverre” is magával viszi.",
+    "done": "Kész",
+    "exportSaveFirst": "Előbb mentsd a módot.",
+    "exportButton": "Exportálás…"
   }
 }

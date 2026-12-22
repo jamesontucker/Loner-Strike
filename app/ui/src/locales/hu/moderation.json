@@ -11,7 +11,7 @@
     "ban": "Ban",
     "isBanned": "{{player}} bannolva",
     "banning": "Bannolás: {{player}}…",
-    "aTimedBanAlsoEnds": "Az időszakos ban akkor is véget ér, ha a szerver újraindul.",
+    "timedBanKept": "Újraindítás és frissítés után is megmarad: a Loner-Strike visszateszi, amíg nyitva van.",
     "banWeek": "Bannolod egy hétre: {{player}}? Ha játszik, kirepül. {{note}}",
     "banGood": "Végleg bannolod: {{player}}? Ha játszik, kirepül. {{note}}"
   },

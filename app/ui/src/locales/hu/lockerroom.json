@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} a válaszodra várt. Nem válaszoltál a következő este előtt, ezért a klán így vette:",
+  "noAnswerAll": "Senki sem válaszolt a következő este előtt, ezért a klán így vette:",
+  "ui": {
+    "why": "Mi a helyzet",
+    "does": "Mit okoz",
+    "nothing": "Csak szavak: semmi sem változik",
+    "defaultNote": "Ha a következő este kezdete előtt nem válaszolsz, a(z) {{n}}. válasz lesz kiválasztva helyetted.",
+    "mustAnswer": "Válaszolj erre a következő este kezdete előtt.",
+    "showEffects": "Mutasd, melyik válasz mit okoz",
+    "hideEffects": "Rejtsd el, melyik válasz mit okoz",
+    "waiting": "A válaszodra vár",
+    "cantAfford": "A klánkasszában ${{fund}} van: erre nem elég."
+  },
+  "fx": {
+    "feelUp": "{{who}} jobban kedvel",
+    "feelUpBig": "{{who}} sokkal jobban kedvel",
+    "feelDown": "{{who}} kevésbé kedvel",
+    "feelDownBig": "{{who}} sokkal kevésbé kedvel",
+    "moraleUp": "{{who}} morálja nő",
+    "moraleDown": "{{who}} morálja csökken",
+    "otherUp": "{{who}} jobban kedvel",
+    "otherDown": "{{who}} kevésbé kedvel",
+    "teamUp": "Az egész klán morálja nő",
+    "teamDown": "Az egész klán morálja csökken",
+    "fundOut": "${{n}} ki a klánkasszából",
+    "fundIn": "${{n}} be a klánkasszába",
+    "start": "{{who}} kezd a következő meccsen (a leghidegebb formában lévő kezdő kimarad)",
+    "sitOut": "{{who}} kimarad a következő meccsről (a kispad játszik)",
+    "sitOutNoBench": "Senki sincs a kispadon, így {{who}} mégis játszik a következő meccsen",
+    "heatUp": "Kiéleződik a rivalizálás",
+    "heatDown": "Csillapodik a rivalizálás",
+    "repUp": "Nő a klánod hírneve",
+    "repDown": "Csökken a klánod hírneve",
+    "remembersGood": "{{who}} emlékezni fog rá (jó emlék)",
+    "remembersBad": "{{who}} emlékezni fog rá (fájó emlék)",
+    "someone": "A játékos",
+    "morale": "A morál befolyásolja, hogyan játszanak a botok: alacsony morálnál többet tiltelnek és pontatlanabbak a clutchok, magas morálnál stabilabbak."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} volt a legjobb játékosod a(z) {{vs}} elleni scrimen ({{k}} kill, {{d}} halál). Egy jó este után egy szó tőled javít azon, mit érez irántad.",
+    "scrimWorst": "{{asker}} játszotta a klán legrosszabb scrimjét ({{k}} kill, {{d}} halál), miközben {{star}} vitte a hátán a csapatot. Ahogy erre reagálsz, az alakítja a morálját a meccs előtt.",
+    "move": "{{asker}} nem tud a szokásos időben játszani a meccsestén. Ha áthelyezed a meccset, bent marad, de bosszantja a klán korán fekvőjét; cserejátékos esetén a kispad játszik.",
+    "poach": "A(z) {{vs}} klán el akarja csábítani: {{asker}}. Ha a klánkasszából mezeket veszel, megmutatod, hogy fontos neked; ha elengeded, az fáj.",
+    "afterWin": "Megvertétek a(z) {{vs}} klánt ({{us}}:{{them}}). {{asker}} jó kedvében van: ez egy szabad pillanat a klánszellem építésére.",
+    "afterLoss": "Kikaptatok ({{us}}:{{them}}), és {{asker}} szerint {{blamed}} a hibás, aki {{od}} alkalommal halt meg elsőként. Akit támogatsz, jobban kedvel majd; a másik kevésbé.",
+    "rivalTaunt": "Az imént játszott klán egyik játékosa szövegel a #find-a-scrim csatornán. Egy udvarias válasz lecsillapítja; az oltogatás kiélezi a rivalizálást.",
+    "rivalSalty": "Az imént megvert klán egyik játékosa magyarázkodik a #find-a-scrim csatornán. Egy nagyvonalú válasz lecsillapítja; ha az orra alá dörgölöd, kiéleződik a rivalizálás.",
+    "bench": "{{asker}} a kispadon ül, és kezdeni szeretne. Ha megígéred, a következő meccsen ő lép be a leghidegebb formában lévő kezdő helyett.",
+    "late": "{{asker}} morálja a padlón van, és késik. Ha megvárjátok, boldog marad; egy beugróval viszont kimarad a következő meccsről.",
+    "cheat": "Egy nagy este után {{asker}} megkapta valakitől, hogy csaló. Ha kiállsz mellette, nő a bizalom; ha kételkedsz benne, csorbul.",
+    "dues": "Esedékes a játékszerver számlája. Kifizetheti a kassza, beszállhat a klán, vagy húzhatod az időt (az emberek emlékeznek, ki húzta az időt).",
+    "kid": "{{asker}} gyereke nézte a meccset. Apróság, de sokat jelent neki.",
+    "music": "{{asker}} bemelegítős CD-t rakott össze a Ventre. Hülyeség, de így tüzeli fel a klánt.",
+    "strat": "{{asker}} úgy hiszi, talált egy titkos spotot. Ha meghallgatod, úgy érzi, odafigyelsz rá.",
+    "tired": "{{asker}} hideg formában van, és fáradt. Ha pihenőt adsz neki, megmutatod, hogy bízol a klánban; ha hajtod, bent marad, és ez másba nem kerül.",
+    "pcBroke": "{{asker}} gépe meghalt a meccs előtti estén. Ha kifizeted a javítást, teljes erővel játszik; egy laptoppal gyengébb estéje lesz; vagy a kispad játszik.",
+    "lifeAway": "{{asker}} életében valami fontos jön. Ha időt adsz neki, boldog marad; ha maradásra nyomod, az morálba kerül.",
+    "claimDemo": "A(z) {{vs}} klán szerint {{name}} csal, és a liga adminjai át akarnak nézni egy demót. Ha elküldöd, az általában tisztázza a nevét, és jót tesz a hírnevednek; ha nem foglalkozol vele, terjed a pletyka.",
+    "sponsorOffer": "Egy helyi bolt rá akarja tenni a logóját a klánodra. Minden héten fizet egy keveset.",
+    "poachOffer": "Egy másik klán le akarja igazolni: {{asker}}. Ha megtartod, elengeded vagy eladod, az változtat a kereteden és a kasszán.",
+    "pickupFind": "{{asker}} egy mixen összefutott egy jó játékossal: {{name}}. Ha meghívod próbajátékra, láthatod a valódi számait, mielőtt bárkit leigazolsz."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} lehet, hogy kihagyja a(z) {{nextVs}} elleni meccset, és senki sincs a kispadon. Akkoriban egy #findringer-es beugró töltötte be a helyet; itt egy bothaver ugorhat be egy estére (Csapat > Beugró hívása).",
+      "say": {
+        "0": "vasarnap lesz az unokatesom eskuvoje. en vagyok a dj",
+        "1": "talan fel 10re hazaerek",
+        "2": "ha nem, #findringeren ugyis idlezik vagy 40 ember"
+      },
+      "choices": {
+        "0": {
+          "label": "9re legyel itthon. ot ember kell",
+          "reply": "oke. az elso tancra a cs zenet rakom be"
+        },
+        "1": {
+          "label": "menj nyugodtan. keresek beugrot",
+          "reply": "legenda vagy. olyat hozz aki checkolja a sarkokat",
+          "hint": "A meccs előtt hívj be egy bothavert beugrónak a „Csapat” oldalon. Ha nem teszed, {{name}} mégis játszik."
+        },
+        "2": {
+          "label": "djzz ventrol. halljuk majd",
+          "reply": "akkor az 1. korben macarena megy"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "A(z) {{vs}} klán kikapott ({{us}}:{{them}}), és óvást nyújtott be a(z) {{league}} adminjainál. A demókkal megválaszolt óvás általában elhal; a nyilvános balhé senki nevének nem tesz jót.",
+      "say": {
+        "0": "[{{league}}] Óvás érkezett a meccsetekre ({{us}}:{{them}}). Benyújtotta: {{vs}}. Megadott indok: „nem regisztrált játékos, rate-ek”",
+        "1": "[{{league}}] 48 órán belül válaszoljatok demókkal és képernyőképekkel. Nyilvános csatornán ne tárgyaljátok az ügyet"
+      },
+      "choices": {
+        "0": {
+          "label": "kuldjuk a demokat meg a screeneket",
+          "reply": "[{{league}}] Megérkezett. Az óvást lezártuk, az eredmény marad. gg"
+        },
+        "1": {
+          "label": "rakjuk ki az ovasukat a forumra es rohogjunk rajta",
+          "reply": "[{{league}}] Óvások nyilvános közzététele szabályellenes. Figyelmeztetés kiadva"
+        },
+        "2": {
+          "label": "ignoraljuk",
+          "reply": "[{{league}}] Nem érkezett válasz. Az eredmény marad, de az adminok feljegyezték"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "A(z) {{vs}} klán szerint {{name}} flashbugot dobott (vakítót egy olyan ponton át, ahol vakít, de nem látszik). A ligák tiltották; a WCG-n három körbe került. Ha kiállsz a játékosod mellett, az hűség; ha utánanézel, az fair.",
+      "say": {
+        "0": "{{vs}} nyitott egy topicot. \"FLASHBUG ABUZALAS\" csupa nagybetuvel",
+        "1": "azt mondjak szandekosan dobtam at a falon",
+        "2": "a falra dobtam. atment rajta. az a fal hibaja"
+      },
+      "choices": {
+        "0": {
+          "label": "mi nem bugozunk. topic lezarva",
+          "reply": "berakok egy gifet ahogy artatlanul nezek"
+        },
+        "1": {
+          "label": "kuldd el a demot. ha bugos spot, tobbet nem hasznaljuk",
+          "reply": "jo. de ha nem bug, csupa nagybetus bocsanatkerest akarok"
+        },
+        "2": {
+          "label": "ne dobd oda tobbet. nem eri meg zold asztalnal bukni",
+          "reply": "oke. pedig nagyon jo spot volt"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "A(z) {{league}} hamarosan keretzárat rendel el: utána senki sem jöhet vagy mehet a szezon végéig (a korszak szabálya a rájátszás előtti feltöltés ellen). Ez az utolsó alkalom, hogy a Próbajátékon leigazolj vagy elküldj valakit.",
+      "say": {
+        "0": "keretzar {{lock}} het mulva",
+        "1": "utana az marad aki van",
+        "2": "elkapjunk meg valakit #findclanrol mielott bezar?"
+      },
+      "choices": {
+        "0": {
+          "label": "megvagyunk. ez az ot ember viszi vegig",
+          "reply": "* a téma módosult: \"keret LEZARVA (lelekben). nyomjuk\""
+        },
+        "1": {
+          "label": "ma este korulnezek a probajatekon",
+          "reply": "most olyat hozz akinek van mikrofonja",
+          "hint": "A Próbajátékon igazolsz le vagy küldesz el játékosokat; a keretzárral bezár."
+        },
+        "2": {
+          "label": "keretzarig senki helye nem biztos",
+          "reply": "...oke. nagyon nyugis lett itt a hangulat"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "A(z) {{vs}} klán szerint laggolt a játékszerveretek. Akkoriban egy rossz szerver tiszteletbe és scrimpartnerekbe került. Egy jobb szerver pénzbe kerül a kasszából.",
+      "say": {
+        "0": "<{{vs}}> gg de a szervered egy krumpli. 140 ping a szemkozti hazbol",
+        "1": "<{{vs}}> legkozelebb a mi szerverunk vagy nem jatszunk"
+      },
+      "choices": {
+        "0": {
+          "label": "valtsunk jobb hostra (${{cost}})",
+          "reply": "<{{vs}}> respect. 30 ping. oke maradhattok"
+        },
+        "1": {
+          "label": "jogos. legkozelebb a ti szerveretek",
+          "reply": "<{{vs}}> all. a jelszo a szokasos (jelszo)"
+        },
+        "2": {
+          "label": "a lag skill kerdese",
+          "reply": "<{{vs}}> lol oke. scrimeljetek magatokkal"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "A(z) {{league}} új ligaconfigot adott ki rate-szabályokkal és tiltott scriptekkel. {{name}} saját configja ezek közül többet is megszeg. A ligák figyelmeztették a csapatokat a tiltott beállításokért, vagy játék nélküli vereséggel büntették őket.",
+      "say": {
+        "0": "kijott az uj liga cfg. cl_updaterate 101 es nincs tobb ex_interp trukk",
+        "1": "es allitolag a jumpthrow bindom is tiltott lett",
+        "2": "1.3 ota hasznalom azt a bindot. a csalad resze"
+      },
+      "choices": {
+        "0": {
+          "label": "torold a bindot. nem egy config miatt fogunk kikapni",
+          "reply": "viszlat regi barat. * {{name}} kilépett (Bind törölve)"
+        },
+        "1": {
+          "label": "ugyse nezi senki a configokat",
+          "reply": "en is ezt mondtam. a tukornek"
+        },
+        "2": {
+          "label": "irok egy tiszta cfg-t mind az otunknek",
+          "reply": "cfg_a_fonoktol.cfg. bekeretezem"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} egy netkávézóból játszik, ami éjfélkor zár. Egy késői meccs félbeszakadhat. A klánkassza kifizethetné az éjszakázást.",
+      "say": {
+        "0": "figyi. a netkavezo 12kor zar",
+        "1": "a tulaj azt mondta ha hosszabbitasba megyunk o maga huzza ki a gepeket",
+        "2": "kepes ra. egyszer egy egesz quake klannal megcsinalta"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza fizeti az ejszakazast (${{cost}})",
+          "reply": "a tulaj koszoni, es legyszi 3ra huzzatok el"
+        },
+        "1": {
+          "label": "akkor nem megyunk hosszabbitasba",
+          "reply": "akkor semmi nyomas. de tenyleg semmi"
+        },
+        "2": {
+          "label": "hozd be a tulajt ventre, csinalunk belole fant",
+          "reply": "azt mondja otthon modemes. azt mondja ez vicc. nem az"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Jön egy LAN, és a klán a tabella élmezőnyében van. Akkoriban a csapatok maguk fizették a LAN-okat: összedobták, eladtak ezt-azt, könyörögtek a szülőknek. A klánkassza fedezheti a nevezési díjat, vagy mindenki fizet magáért.",
+      "say": {
+        "0": "ket het mulva lan. $60 a nevezes csapatonkent",
+        "1": "anyam azt mondja elvisz minket ha nem mondjuk elotte tobbet hogy 'ownolva'",
+        "2": "ki fizet"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza fizeti a nevezest (${{cost}})",
+          "reply": "* a téma módosult: \"LAN. MEGYUNK. hozzatok elosztot\""
+        },
+        "1": {
+          "label": "mindenki beszall, mint regen",
+          "reply": "eladom az egerpad gyujtemenyem. mind a harmat"
+        },
+        "2": {
+          "label": "most nem. online jatszunk",
+          "reply": "oke. megmondom anyamnak hogy nyugodtan mondhatja"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "A Valve mindenkit átköltöztet a WON-ról a Steamre. Régi CD-kulcsok, lassú szerverek és meccsestén elhasaló bejelentkezések: aki 2003–2004-ben játszott, emlékszik rá. {{name}} beragadt.",
+      "say": {
+        "0": "a steam szerint a cd keyem mar hasznalatban van",
+        "1": "hasznalatban van. nalam. negy eve",
+        "2": "ha ez a szar vasarnap kileptet, a monitor kirepul az ablakon"
+      },
+      "choices": {
+        "0": {
+          "label": "jelentkezz be ma este es maradj bent 2005ig",
+          "reply": "ezt a gepet soha tobbet nem kapcsolom ki. mostantol el"
+        },
+        "1": {
+          "label": "mindenki szenved. vent parti, egyutt megoldjuk",
+          "reply": "negy arc hangosan olvassa fel a hibakodokat. a honap legjobb estje"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Most jelent meg a Counter-Strike: Source. A szcéna fele szerint az 1.6 halott, a másik fele szerint a Source olyan, mintha szappanon csúszkálnál. {{name}} ki akarja próbálni.",
+      "say": {
+        "0": "kijott a cs source",
+        "1": "a hordok FELDOLNEK",
+        "2": "valtunk vagy mi lesz"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 orokre. mi az igazi jatekot toljuk",
+          "reply": "oke nagyapo. * {{name}} új neve: {{name}}|1.6"
+        },
+        "1": {
+          "label": "funbol tolhatod, de komolyban az 1.6 megy",
+          "reply": "all. majd beszamolok a hordokrol"
+        },
+        "2": {
+          "label": "aki valt, az repul",
+          "reply": "wow. oke. EGY hordo volt"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} ma este lelőtt egy csapattársat. A teamkillek rontják a klán hangulatát; azon, hogy hogyan kezeled, múlik, lesz-e belőle viszály.",
+      "say": {
+        "0": "bocs a tk-ert",
+        "1": "{{withName}} belesetalt a sprayembe. de BELE"
+      },
+      "choices": {
+        "0": {
+          "label": "elofordul. fizess mindenkinek egy kort ventben",
+          "reply": "* {{name}} mindenkinek küld egy virtuális kólát"
+        },
+        "1": {
+          "label": "figyelj a sprayre. az a kor ment ra",
+          "reply": "oke. oke. tudom"
+        },
+        "2": {
+          "label": "{{withName}}, ne setalj bele az emberekbe",
+          "reply": "KOSZONOM"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Öt kör hátrányból fordítottatok, és megvertétek a(z) {{vs}} klánt ({{us}}:{{them}}). Az ilyen esték megmaradnak: a klán emlékezni fog arra, amit mondasz.",
+      "say": {
+        "0": "MI VAN",
+        "1": "halottak voltunk. szo szerint halottak",
+        "2": "{{us}}:{{them}}. bekeretezem az eredmenytablat"
+      },
+      "choices": {
+        "0": {
+          "label": "ebben a klanban senki nem adja fel. soha",
+          "reply": "* a téma módosult: \"MI NEM ADJUK FEL\""
+        },
+        "1": {
+          "label": "szuper. legkozelebb ne legyunk ot korrel hatrebb",
+          "reply": "jogos. de akkor is MI VAN"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Ez már zsinórban {{streak}} vereség. Rossz szériában lankad a morál, és az alacsony morálú botok többet tiltelnek. Most számít a kapitány szava.",
+      "say": {
+        "0": "{{streak}} zsinorban",
+        "1": "megneztem. jogilag meg klan vagyunk",
+        "2": "min valtoztassunk"
+      },
+      "choices": {
+        "0": {
+          "label": "semmin. kozel vagyunk. ugyanaz a terv, jobb aim",
+          "reply": "oke. bizunk a tervben. megint"
+        },
+        "1": {
+          "label": "uj tervek. a heten atnezem a taktikakat",
+          "reply": "vegre. en azt akartam javasolni hogy 'nyerjunk'"
+        },
+        "2": {
+          "label": "mindenki helye veszelyben",
+          "reply": "* {{name}} beállítja: +m. egy percig senki sem szol"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Első vagytok a(z) {{league}} tabelláján. Most mindenki titeket figyel: a szerénységnek és az ünneplésnek is megvannak a hívei a klánban.",
+      "say": {
+        "0": "ELSOK VAGYUNK",
+        "1": "40szer frissitettem a tabellat. meg mindig elsok"
+      },
+      "choices": {
+        "0": {
+          "label": "rakd ki az oldalra. hadd lassak",
+          "reply": "hir kint. 'HAJOLJATOK MEG' a cimben. tul sok?"
+        },
+        "1": {
+          "label": "{{week}}. heten elsonek lenni semmit nem jelent. dolgozunk tovabb",
+          "reply": "oke apu"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} haraggal hagyta ott a klánodat, és most a(z) {{newClan}} klánban játszik. Ismeri a terveiteket. Ha válaszolsz, kiéleződik a rivalizálás; ha nem foglalkozol vele, csillapodik.",
+      "say": {
+        "0": "<{{name}}> hallom meg mindig ugyanazt a B splitet nyomjatok",
+        "1": "<{{name}}> hamarosan talizunk. hozom a jegyzeteket"
+      },
+      "choices": {
+        "0": {
+          "label": "aznap mindent megvaltoztattunk amikor leleptel",
+          "reply": "<{{name}}> lol. persze"
+        },
+        "1": {
+          "label": "nem szolunk semmit",
+          "reply": "* {{name}} kilépett (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} a(z) {{vs}} klánból ma este a hátán vitte a csapatát ({{k}} kill), és most neked ír. Egy jó szó barátságos szcénát tart; egy beszólás rivalizálást indít.",
+      "say": {
+        "0": "gg. a klanotok jobb mint a helyezesetek",
+        "1": "az awpsotok viszont tartozik nekem egy deaglevel"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. allat voltal ma este",
+          "reply": "kosz. talan a rajatszasban talizunk"
+        },
+        "1": {
+          "label": "elvezd. ketszer nem fog osszejonni",
+          "reply": "screenshotoltam. talizunk a 2. forduloban"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} {{k}} killel vitte a győzelmet a(z) {{vs}} ellen, de a klánnak tulajdonítja az érdemet. A válaszod megadja az alaphangot: egy nyilvános szó mindenkit feldob, egy személyes bizalmat épít.",
+      "say": {
+        "0": "{{k}} kill de oszinten ti keszitettetek elo mindent",
+        "1": "minden flash tokeletes volt",
+        "2": "oke talan a deagle kor csak en voltam"
+      },
+      "choices": {
+        "0": {
+          "label": "ez klangyozelem. ma este mindenki odatette",
+          "reply": "* a téma módosult: \"MINDENKI ODATETTE\""
+        },
+        "1": {
+          "label": "ugyan, te voltal a legjobb a szerveren ma este",
+          "reply": "hagyd abba. nem, folytasd"
+        },
+        "2": {
+          "label": "a deagle kor 100% mazli volt",
+          "reply": "80% mazli volt. 20% csuklo"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} {{k}}–{{d}} mutatóval zárta a vereséget, és privátban ostorozza magát. Alacsony morálnál a bot tiltel, és elbukja a clutchokat; a válaszod ezen mozdít.",
+      "say": {
+        "0": "{{k}} es {{d}}",
+        "1": "egesz este ingyen kill voltam",
+        "2": "nyugodtan mondd. nem fogok sirni. nagyon"
+      },
+      "choices": {
+        "0": {
+          "label": "egy rossz este. tovabbra is te vagy az emberem",
+          "reply": "oke. oke. kosz. megyek aludni"
+        },
+        "1": {
+          "label": "nezd meg a demodat es mondd el mit latsz",
+          "reply": "...egy embert latok aki belesetal egy awpbe. sokszor"
+        },
+        "2": {
+          "label": "aha, durva volt. aludj ra egyet",
+          "reply": "kosz. nagyon szivmelengeto. mint egy hutoszekreny"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} ma este {{clutch}} clutch kört nyert, és azt akarja, hogy mindenki tudjon róla. A kapitánytól kapott becenév hónapokig megmarad; egy poén a földön tartja.",
+      "say": {
+        "0": "mindenki latta vagy kuldjem a demot",
+        "1": "mert elkuldom a demot"
+      },
+      "choices": {
+        "0": {
+          "label": "eljen a clutch kiraly",
+          "reply": "* {{name}} új neve: {{name}}|kiraly"
+        },
+        "1": {
+          "label": "kuldd a demot. ujra meg akarom nezni",
+          "reply": "toltom fel. 4 ora a modememen. megeri"
+        },
+        "2": {
+          "label": "mind a masik iranyba neztek",
+          "reply": "RAM neztek. pont ez a lenyeg"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} ma este {{ok}} nyitó párbajt nyert: a kör első killje gyakran maga a kör. A dicséret magabiztosan tartja; ha lassításra kéred, a csapat jobban tud tradelni, de az entry játékosok utálják, ha visszafogják őket.",
+      "say": {
+        "0": "{{ok}} nyito kill",
+        "1": "en vagyok az ajto. mindenki mas a folyoso"
+      },
+      "choices": {
+        "0": {
+          "label": "senki nem nyit ugy mint te. rugd tovabb azt az ajtot",
+          "reply": "vasarnap kirugom a zsanerjaibol",
+          "reply_off": "jovo szezonban kirugom a zsanerjaibol"
+        },
+        "1": {
+          "label": "szuper. most varj egy masodpercet hogy tudjunk tradelni",
+          "reply": "egy masodperc. EGY. jo"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} ma este {{od}} alkalommal halt meg elsőként, és ezt észre is vette. Ha valaki elsőként hal meg, a csapat 4v5-ben marad. Van, akinek önbizalom kell, és van, akinek más feladat.",
+      "say": {
+        "0": "{{od}}x haltam meg elsonek",
+        "1": "megszamoltam. papiron. tollal",
+        "2": "en vagyok a gond?"
+      },
+      "choices": {
+        "0": {
+          "label": "valakinek elsonek kell mennie. neked van hozza vered",
+          "reply": "ver. igen. az van. megjegyeztem"
+        },
+        "1": {
+          "label": "egy darabig menj masodiknak. peekeljen mas",
+          "reply": "oke. masodik. ezustermes elet"
+        },
+        "2": {
+          "label": "hat, kicsit igen",
+          "reply": "oke oke oke. leleptem"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} tűzforró formában van: az utóbbi estéi remekül mentek. A forma befolyásolja, ma este mennyire jól céloz egy bot. Ha egy formában lévő játékosra építesz, még jobban felpörög; egy kis józanítás egyensúlyban tartja a klánt.",
+      "say": {
+        "0": "mostanaban nem tudok melle loni",
+        "1": "tegnap ralottem egy falra es meghalt valaki mogotte"
+      },
+      "choices": {
+        "0": {
+          "label": "hasznald ki. vasarnap te viszel minket",
+          "label_off": "hasznald ki. jovo szezonban te viszel minket",
+          "reply": "viszlek. hozzatok kajat az utasoknak"
+        },
+        "1": {
+          "label": "szuper, most segits, hogy mi is jol mutassunk",
+          "reply": "jo. flashelek a parasztoknak"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} hideg formában van, és fogy az önbizalma. Egy este a kispadon helyrerázhat valakit (a következő meccsen a kispad játszik), de fáj, ha kihagyják. A forma befolyásolja, mennyire jól céloz egy bot.",
+      "say": {
+        "0": "szerintem elfelejtettem celozni",
+        "1": "felmentem aim_mapra es kikaptam a palyatol",
+        "2": "rakj le a kispadra ha akarsz. megertem"
+      },
+      "choices": {
+        "0": {
+          "label": "pihenj egy estet. reset, aztan gyere vissza forman",
+          "reply": "oke. nezem specbol es jegyzetelek. duhos jegyzeteket"
+        },
+        "1": {
+          "label": "te kezdesz. szuksegem van rad",
+          "reply": "...oke. oke! toltom be ujra az aim_mapot"
+        },
+        "2": {
+          "label": "ma este aim_map egyutt",
+          "reply": "all. aki veszit, gg-t ir all chatbe"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} a kispadon volt, és egész este minden kört végignézett. Az a cserejátékos, aki hasznosnak érzi magát, elégedett marad; aki elfelejtettnek, nyugtalan lesz (a kispadosok morálja idővel csökken).",
+      "say": {
+        "0": "minden kort neztem specbol",
+        "1": "az awpsuk mindig ugyanott repeekel",
+        "2": "leirtam. van egy lista"
+      },
+      "choices": {
+        "0": {
+          "label": "mostantol te vagy a demofelderitonk. hivatalos cim",
+          "reply": "* {{name}} új neve: {{name}}|scout"
+        },
+        "1": {
+          "label": "csak igy tovabb. jon a te idod",
+          "reply": "ezt is leirom. a listara"
+        },
+        "2": {
+          "label": "kiraly. na mindegy",
+          "reply": "...mindegy"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} szeretne az AWP-vel is játszani, ami {{withName}} fegyvere. A szerepek személyesek: ha az egyiket támogatod, a másik mellőzve érzi magát.",
+      "say": {
+        "0": "kiprobalhatom egyszer az awpt?",
+        "1": "{{withName}} ugy orzi mintha haziallat lenne",
+        "2": "egyszer pubon 3 killt csinaltam vele. 3at"
+      },
+      "choices": {
+        "0": {
+          "label": "a kovetkezo scrimen tied",
+          "reply": "IGEN. veszek ra scopevedot"
+        },
+        "1": {
+          "label": "az awp {{withName}} cucca. te vagy az entrynk",
+          "reply": "jo. entry. ajto. folyoso. en"
+        },
+        "2": {
+          "label": "dontsetek el awp_mapon. aki nyer, az viszi",
+          "reply": "{{withName}} benne van. mehet"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} minden CT körben egyedül tart egy bombahelyet: türelmes, magányos munka, ami ritkán kerül a highlightokba. Ha észreveszik, egy anchor elégedett marad.",
+      "say": {
+        "0": "harom szezonja egyedul tartom a b-t",
+        "1": "elneveztem a dobozokat",
+        "2": "a bal oldali a gizi"
+      },
+      "choices": {
+        "0": {
+          "label": "a liga legjobb anchorja vagy. ezert te vagy ott",
+          "reply": "gizi is koszoni"
+        },
+        "1": {
+          "label": "kiprobalnal egy darabig egy masik poziciot?",
+          "reply": "...igen. de ki vigyaz gizire",
+          "hint": "A posztokat a „Csapat” oldalon állítod be; ez csak a beszélgetés, a cserét ott neked kell megcsinálnod."
+        },
+        "2": {
+          "label": "vigyel konyvet",
+          "reply": "vittem. a b tartasarol szol"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurker: az ellenfél mögé lopakodik, amíg a csapat máshol támad. Ma este azt mondja, a csapat meghalt, mielőtt a lurk beérhetett volna. Hogy kinek az időzítése csúszott el, azon múlik, ki veszi magára.",
+      "say": {
+        "0": "mind az ot mogott ott voltam",
+        "1": "aztan mind meghaltatok",
+        "2": "egyedul alltam a spawnjukban mint egy turista"
+      },
+      "choices": {
+        "0": {
+          "label": "jogos. tul koran mentunk be",
+          "reply": "koszi. a turista lelep"
+        },
+        "1": {
+          "label": "lurkolj kozelebb. az a lurk amit senki nem tradel, az adomany",
+          "reply": "adomany. wow. oke. kozelebb"
+        },
+        "2": {
+          "label": "te mondod a 'go'-t ha mogottuk vagy",
+          "reply": "en callolhatok? legjobb nap"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} supportot játszik: a flashek és smoke-ok, amik kört nyernek, de nem látszanak az eredménytáblán. Egy köszönöm semmibe sem kerül, és sokat jelent neki.",
+      "say": {
+        "0": "ki dobta ma este az osszes flasht",
+        "1": "ja tenyleg. en",
+        "2": "mindegy senki nem mondta hogy koszi. csak megjegyzem"
+      },
+      "choices": {
+        "0": {
+          "label": "{{name}} kap egy koszit mindenkitol. most",
+          "reply": "* az egész csatorna köszönetet mond. {{name}} úgy tesz, mintha nem érdekelné"
+        },
+        "1": {
+          "label": "a flash a dolgod",
+          "reply": "es a koszi a fizetes. ami nincs"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} és {{withName}} ugyanazt a helyet akarja a pályán, és ebből vita lesz. Ha az egyik mellé állsz, a másik úgy érzi, kevésbé kedveled; ha megosztod, béke lesz, de senki sem lesz teljesen elégedett.",
+      "say": {
+        "0": "{{withName}} megint elvette a helyemet",
+        "1": "en voltam ott eloszor. 2002 ota"
+      },
+      "choices": {
+        "0": {
+          "label": "ez {{name}} helye. {{withName}}, keress masikat",
+          "reply": "koszi. igazsag szolgaltatva"
+        },
+        "1": {
+          "label": "{{withName}} jobban jatssza",
+          "reply": "* {{name}} távol van (rosszabb egy spoton)"
+        },
+        "2": {
+          "label": "fele-fele. kesz",
+          "reply": "jo. de az en felem a jobbik fele"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} párban szeretne játszani {{withName}} mellett. Az egymásban bízó duók jobban tradelnek; ha igent mondasz, az tervvé válik, amire a botok a játékban is emlékeznek.",
+      "say": {
+        "0": "en meg {{withName}} duozni akarunk b-n",
+        "1": "olyanok vagyunk mint egy ketfeju kutya. mindket fej celoz"
+      },
+      "choices": {
+        "0": {
+          "label": "csinaljatok. ketfeju kutya b-n",
+          "reply": "VAU"
+        },
+        "1": {
+          "label": "nem. a terv szerint kulon vagytok",
+          "reply": "a kutya szomoru. az egyik feje sir"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "A vereség után {{withName}} a Venten noobnak hívta a klántársát ({{name}}), és {{name}} most privátban háborog. A klántársak közti viszály az egész estét rontja, ha senki sem lép közbe.",
+      "say": {
+        "0": "{{withName}} lenoobozott venten",
+        "1": "mindenki elott",
+        "2": "beta 5 ota jatszom"
+      },
+      "choices": {
+        "0": {
+          "label": "majd en szolok neki. {{withName}} befogja",
+          "reply": "koszi. beta 5. jegyezd meg"
+        },
+        "1": {
+          "label": "ez vent. vereseg utan mindenki mond hulyesegeket",
+          "reply": "oke. megjegyeztem. egy noob szerint legalabbis"
+        },
+        "2": {
+          "label": "kerjetek bocsanatot mindketten es lepjunk tovabb",
+          "reply": "...jo. {{withName}} bocsanatot kert. nagyjabol. volt benne egy lol"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "{{name}} headsetjének meghalt a mikrofonja, így amíg nem lesz új, csak a csapatchatbe tud írni. A klánkassza fizethetne egyet.",
+      "say": {
+        "0": "meghalt a mikrofonom",
+        "1": "mostantol csak team chatben olvassatok a gondolataimat",
+        "2": "es lassan irok amikor halott vagyok"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza vesz neked headsetet (${{cost}})",
+          "reply": "vilagit is. mostantol pro vagyok"
+        },
+        "1": {
+          "label": "irj gyorsan. tulelod",
+          "reply": "k"
+        },
+        "2": {
+          "label": "kolcsonadom a regit. chips szaga van",
+          "reply": "tenyleg. de tenyleg. koszi"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "{{name}} régi golyós egere végre megadta magát, és vett egy optikait. Az új cuccot pár estébe telik megszokni, és a klánban mindenkinek van róla véleménye.",
+      "say": {
+        "0": "meghalt a golyos egerem",
+        "1": "vettem egy optikait. piros feny van alatta",
+        "2": "olyan mintha csalnek"
+      },
+      "choices": {
+        "0": {
+          "label": "udv a jovoben",
+          "reply": "a jovo nagyon sima"
+        },
+        "1": {
+          "label": "vasarnap elott teszteld pubon",
+          "label_off": "jovo szezon elott teszteld pubon",
+          "reply": "egesz heten pubokon tesztelek. pubok, vigyazzatok"
+        },
+        "2": {
+          "label": "a golyos eger banda orok",
+          "reply": "* a fél csatorna beírja: 'pucold ki a golyot'"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} le akarja cserélni a CRT-jét egy vékony LCD-re. Akkoriban évekig vitatkoztak az LCD lagjáról; {{withName}} keményen a CRT oldalán áll.",
+      "say": {
+        "0": "gondolkodom egy lcd-n",
+        "1": "8ms valaszido. lapos. elfer az asztalomon",
+        "2": "{{withName}} valami duhoset gepel"
+      },
+      "choices": {
+        "0": {
+          "label": "vedd meg. a crt egy hosugarzo",
+          "reply": "rendelem. az asztalom koszoni"
+        },
+        "1": {
+          "label": "crt amig pro nem leszel. 100hz vagy semmi",
+          "reply": "oke nagyapo. megtartom a hosugarzomat"
+        },
+        "2": {
+          "label": "vedd meg, egy scrimen teszteljuk es itelkezunk",
+          "reply": "egy tudomanyos klan. imadom"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} jövő héten vizsgázik, és a szülei azt akarják, hogy a gép ki legyen kapcsolva. Ha hagyod tanulni, a következő meccsen a kispad játszik; ha nyomod, marad a felállás, de rontja a jóindulatát.",
+      "say": {
+        "0": "jovo heten vizsgak",
+        "1": "anyam szerint ha vasarnap jatszom elviszi a tapkabelt",
+        "2": "mar tudja hova kell bedugni"
+      },
+      "choices": {
+        "0": {
+          "label": "tanulj. a kispad megoldja",
+          "reply": "koszi. smsben mondd meg az eredmenyt. halkan"
+        },
+        "1": {
+          "label": "egy meccs. mondd neki hogy suliba kell",
+          "reply": "ezt nem fogja elhinni. ismer engem"
+        },
+        "2": {
+          "label": "jatssz, utana tanulunk egyutt venten",
+          "reply": "te tudsz matekot? ...nem tudsz matekot"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} éjszakás műszakba került a melóhelyén, így most nehéz az esti edzés. Ha megmutatod, hogy megérted, elégedett marad; ha többet kérsz, feszült lesz.",
+      "say": {
+        "0": "ejszakasba raktak a melohelyen",
+        "1": "a vasarnap meg megy",
+        "2": "szerdai edzes alatt dobozokat pakolok"
+      },
+      "choices": {
+        "0": {
+          "label": "a vasarnap szamit. majd felhozunk",
+          "reply": "koszi. mosolyogva pakolom a dobozokat"
+        },
+        "1": {
+          "label": "azert probalj eljonni edzesre",
+          "reply": "megprobalom. nem igerek semmit. a dobozok konyortelenek"
+        },
+        "2": {
+          "label": "szunetben nezd a demokat",
+          "reply": "a ceges gepen. mi baj lehet belole"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} igazi munkát kapott. Akkoriban a legtöbb játékosnak volt nappali munkája vagy iskolája: a klán egy hobbi volt, amit magukból fizettek. Az, ahogy fogadod a hírt, sokat elárul.",
+      "say": {
+        "0": "megkaptam a melot",
+        "1": "igazi melo. asztal. belepokartya a fejemmel",
+        "2": "a kartyan olyan fejem van mintha most buktam volna el egy pisztolykort"
+      },
+      "choices": {
+        "0": {
+          "label": "gratula. ma este venten iszunk",
+          "reply": "* {{name}} kinyit egy virtuális üveget"
+        },
+        "1": {
+          "label": "csak a vasarnap legyen szabad",
+          "reply": "a vasarnap szabad. a vasarnap szent"
+        },
+        "2": {
+          "label": "szuper, mostantol te vagy a szponzorunk",
+          "reply": "orankent $9 a fizum. abbol $2 a tietek"
+        }
+      }
+    },
+    "birthday": {
+      "context": "{{name}} születésnapja van. Egy kis gesztus sokat jelent egy klánban, amely csak online találkozik.",
+      "say": {
+        "0": "szoval szulinapom van",
+        "1": "nem mintha barki kerdezte volna. csak beirom a topicba"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza vesz neked egy jatekot (${{cost}}). boldog szulinapot",
+          "reply": "sracok. ez a legjobb klan. nem sirok"
+        },
+        "1": {
+          "label": "boldog szulinapot! mindenki spammelje",
+          "reply": "* a csatornát elárasztja a BOLDOG SZULINAPOT"
+        },
+        "2": {
+          "label": "boldog szulit. edzes 8kor",
+          "reply": "wow. ez a melegseg. ez a szeretet"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "A hosszabbítás sokáig tartott, és {{name}} pár óra múlva megy suliba. Akkoriban a tini játékosok mindig csak egy késői meccsre voltak attól, hogy elvegyék tőlük a gépet.",
+      "say": {
+        "0": "hajnali 1 van",
+        "1": "8kor dolgozatot irok",
+        "2": "de megerte. nagyjabol"
+      },
+      "choices": {
+        "0": {
+          "label": "menj aludni. megerdemelted",
+          "reply": "a szekben alszom. jo ejt"
+        },
+        "1": {
+          "label": "elotte egy demoelemzes. vicceltem. menj",
+          "reply": "egy pillanatra megallt a szivem"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} költözik, és a következő meccsre nem lesz internete. Lejátszhatja a kispad, vagy megpróbálhat máshonnan játszani (nem túl jó buli, és meg fogja jegyezni, ki erőltette).",
+      "say": {
+        "0": "a hetvegen koltozom",
+        "1": "a netes szerelo 'hetfo es pentek kozott' jon",
+        "2": "szoval talan pentek. talan 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "ezt hagyd ki. sok sikert a dobozokhoz",
+          "reply": "koszi. telefonon hallgatom a ventet. valahogy"
+        },
+        "1": {
+          "label": "keress egy netkavezot es onnan jatssz",
+          "reply": "egy netkavezo. az egerem egy dobozban. oke"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "{{name}} párja belefáradt, hogy minden este CS megy. A korszak klasszikus drámája: a klán vagy a kapcsolat. Bármit mondasz, emlékezni fog rá.",
+      "say": {
+        "0": "a parom szerint vagy a cs vagy o",
+        "1": "mondtam hogy 'valaszolhatok a meccs utan?'",
+        "2": "rossz valasz volt"
+      },
+      "choices": {
+        "0": {
+          "label": "menj hozd rendbe. a klan itt lesz",
+          "reply": "igazad van. egy ora mulva jovok. vagy egy ev mulva"
+        },
+        "1": {
+          "label": "hozd be ventre, kedvesek leszunk",
+          "reply": "azt kerdezte 'mi az a vent'. remekul megy"
+        },
+        "2": {
+          "label": "a klan mindenek elott",
+          "reply": "...ugy teszek mintha ezt nem mondtad volna"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}}, a klán legidősebb tagja azon tűnődik, hogy ez-e az utolsó szezonja. Az idősebb játékosok reflexei lassulnak, és a való élet erősebben húz. Egy ígéret, hogy együtt hajtotok valamire, tovább tarthatja.",
+      "say": {
+        "0": "gondolkodtam",
+        "1": "a reflexeim mar nem olyanok mint 1.3-ban",
+        "2": "lehet ez az utolso szezonom"
+      },
+      "choices": {
+        "0": {
+          "label": "akkor elotte nyerjunk valamit",
+          "reply": "oke. meg egy menet. az oregekert"
+        },
+        "1": {
+          "label": "jobban olvasod a jatekot mint barki kozulunk",
+          "reply": "ez igaz. csak lassan olvasom"
+        },
+        "2": {
+          "label": "a te dontesed. tiszteletben tartjuk",
+          "reply": "koszi. atgondolom"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}}, a klán legfiatalabb tagja erős estét hozott ({{k}} kill), és dicséretre vár. A fiatal játékosok akkor fejlődnek a leggyorsabban, ha érzik, hogy mögöttük állsz.",
+      "say": {
+        "0": "{{k}} kill",
+        "1": "most mar jo vagyok? legyel oszinte. nem, legyel kedves"
+      },
+      "choices": {
+        "0": {
+          "label": "kezdesz nagyon jo lenni",
+          "reply": "SCREENSHOTOLVA. kikerul a falamra"
+        },
+        "1": {
+          "label": "csinald meg harom este egymas utan es beszelunk",
+          "reply": "kihivas elfogadva. harom. szamolom"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "A klán becenevet akar adni neki a mai este után: {{name}}. A becenevek megragadnak egy klánban; egy jó becenév kitüntetés, egy gonosz sebhely.",
+      "say": {
+        "0": "kell egy becenev neki: {{name}}",
+        "1": "valami jobb mint 'aki nem hal meg'"
+      },
+      "choices": {
+        "0": {
+          "label": "a fal. semmi nem jut at rajta",
+          "reply": "* {{name}} új neve: {{name}}|fal"
+        },
+        "1": {
+          "label": "'mazlis'",
+          "reply": "az egesz csatorna egyetert. {{name}} nem"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} hozta az este legjobb játékát, és hangosan kimondta, hogy {{withName}} csak utazott a hátán. Akár igaz, akár nem, fáj, és a klán figyeli, hogyan kezelsz egy nagy egót.",
+      "say": {
+        "0": "szep csapatmunka",
+        "1": "volt aki jobban kivette a reszet mint mas. ugye {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "a szamok nem hazudnak",
+          "reply": "koszi. a szamok beszeltek"
+        },
+        "1": {
+          "label": "otan nyerunk. hagyjuk",
+          "reply": "oke oke. vicc volt. nagyjabol"
+        },
+        "2": {
+          "label": "{{withName}} halt meg elsonek hogy te farmolhass",
+          "reply": "...ez igazabol jogos. respect"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} szinte sosem szól, de most van egy ötlete egy taktikára. Ha meghallgatod, a klán részének érzi magát; ha lerázod, megint elhallgat.",
+      "say": {
+        "0": "hali",
+        "1": "bocs. volt egy otletem",
+        "2": "mi lenne ha a-t fakelnenk, es tenyleg a-ra mennenk"
+      },
+      "choices": {
+        "0": {
+          "label": "dupla fake. imadom. vasarnap kiprobaljuk",
+          "label_off": "dupla fake. imadom. jovo szezonban kiprobaljuk",
+          "reply": "tenyleg? oke. oke! lerajzolom paintben"
+        },
+        "1": {
+          "label": "majd talan kesobb",
+          "reply": "oke. bocs"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} kihívta a klántársát egy 1v1-re az aim_map pályán: {{withName}}. A baráti csaták levezetik a feszültséget; ha oldalt választasz, személyes lesz.",
+      "say": {
+        "0": "{{withName}}. aim_map. most",
+        "1": "aki veszit, egy hetig 'kikaptam' a neve"
+      },
+      "choices": {
+        "0": {
+          "label": "en hostolom. mindenki spec",
+          "reply": "* 6 ember csatlakozik a szerverre, hogy nézze, ahogy ketten mellélőnek"
+        },
+        "1": {
+          "label": "{{withName}} ezt siman viszi",
+          "reply": "na most aztan MEHET"
+        },
+        "2": {
+          "label": "tartogasd vasarnapra",
+          "label_off": "tartogasd jovo szezonra",
+          "reply": "buuuu. jo. akkor vasarnap",
+          "reply_off": "buuuu. jo. akkor jovo szezonban"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} három órán át nézte a vesztes meccs demóját (pálya: {{map}}), és meg akarja változtatni, hogyan játssza a klán. Ha egyetértesz, az tervvé válik, amire a botok a játékban is emlékeznek.",
+      "say": {
+        "0": "megneztem a demonkat. harom ora",
+        "1": "minden kort elbuktunk amikor midre mentunk",
+        "2": "minden. egyes."
+      },
+      "choices": {
+        "0": {
+          "label": "akkor nincs tobb mid. uj terv",
+          "reply": "* a téma módosult: \"A MID LAVA\""
+        },
+        "1": {
+          "label": "az aimen buktuk, nem a miden",
+          "reply": "harom ora. harom. oke"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} callolja a terveket, és azt mondja, ma este senki sem követte a callokat. Egy caller, aki úgy érzi, ignorálják, feladja. A „Csapat” oldal »A szereped« részén módosíthatod, ki callol.",
+      "say": {
+        "0": "b-t calloltam. harman a-ra mentetek",
+        "1": "savet calloltam. ketten awpt vettetek",
+        "2": "minek beszelek egyaltalan"
+      },
+      "choices": {
+        "0": {
+          "label": "mindenki {{name}} callja szerint megy. nincs vita",
+          "reply": "koszi. a b az b"
+        },
+        "1": {
+          "label": "lehet hogy a callokkal volt a gond",
+          "reply": "...oke. akkor callolj te"
+        },
+        "2": {
+          "label": "beszeljuk at a callokat a kovetkezo meccs elott",
+          "reply": "megbeszeles. szerda. hozzatok tollat"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} talált egy soundboardot, és egész este azt nyomta a Venten. A klán megosztott: van, aki röhög, és van, aki kirúgná a csatornáról.",
+      "say": {
+        "0": "tetszett a soundboard?",
+        "1": "van meg 40 hangom",
+        "2": "az egyik egy kecske"
+      },
+      "choices": {
+        "0": {
+          "label": "a kecske marad. a tobbi megy",
+          "reply": "a kecske koszoni"
+        },
+        "1": {
+          "label": "meccs alatt nincs soundboard. soha",
+          "reply": "a kecske sir"
+        },
+        "2": {
+          "label": "csak meccs utan. azt kierdemelte",
+          "reply": "all. kecske a lefujaskor"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "{{name}} morálja alacsony, és azt kérdezi, egyáltalán akarod-e a klánban. Alacsony morálnál a bot tiltel; ha tartósan alacsony marad, a játékosok el akarnak menni.",
+      "say": {
+        "0": "oszinte kerdes",
+        "1": "egyaltalan akarsz engem ebben a klanban",
+        "2": "mondhatsz nemet. van tartalek klanom. a tesome"
+      },
+      "choices": {
+        "0": {
+          "label": "persze. te is resze vagy ennek",
+          "reply": "oke. oke jo. lefujom a teso tervet"
+        },
+        "1": {
+          "label": "gyere el, tolj kemenyen, es erezni fogod",
+          "reply": "ez nem igen. de oke"
+        },
+        "2": {
+          "label": "ha menni akarsz, mondd",
+          "reply": "...wow. oke. megjegyeztem"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} nagyon jó kedvében van, és azt mondja, ez a legjobb klán, amiben valaha játszott. A jó hangulat ragályos: egy boldog klán stabilabban clutchol.",
+      "say": {
+        "0": "komolyan",
+        "1": "a legjobb klan amiben valaha voltam. es voltam kilencben"
+      },
+      "choices": {
+        "0": {
+          "label": "kilenc?? orulok hogy itt megalltal",
+          "reply": "a tiz a buvos szam"
+        },
+        "1": {
+          "label": "ebben neked is nagy reszed van",
+          "reply": "hagyd abba. oke meg egyet"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} úgy érzi, nem hallgatják meg: mindenről te döntesz, és neki sosincs beleszólása. Az, hogy egy játékos mit érez irántad, hat a moráljára, és arra, hogy marad-e.",
+      "say": {
+        "0": "sosem kerdezed meg mit gondolok",
+        "1": "tervekrol, felallasrol, semmirol",
+        "2": "vannak gondolataim. nehany jo is"
+      },
+      "choices": {
+        "0": {
+          "label": "jogos. mostantol van beleszolasod",
+          "reply": "oke. elso gondolat: rush b"
+        },
+        "1": {
+          "label": "valakinek dontenie kell",
+          "reply": "ja. csak mindig te"
+        },
+        "2": {
+          "label": "mondj egyet most",
+          "reply": "smoke. sosem hasznalunk smoke-ot. ennyi"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Ma este mindkét pisztolykört megnyertétek, és {{name}} járt az élen. A pisztolykör dönt a következő néhány kör pénzéről, ezért érdemes észrevenni, ki nyeri meg őket.",
+      "say": {
+        "0": "mindket pisztolyos",
+        "1": "glock es usp banda"
+      },
+      "choices": {
+        "0": {
+          "label": "mostantol te vagy a pisztolyspecialistank",
+          "reply": "nyomtatom a nevjegykartyakat"
+        },
+        "1": {
+          "label": "a pisztolyos nyeri a felidot. jo munka mindenkinek",
+          "reply": "* mindenki úgy tesz, mintha szerzett volna egy killt"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} ma este rengeteg headshotot vitt be, és úgy érzi, végre összeállt a célkereszt-elhelyezése. A dicséret önbizalmat ad; az ugratás szórakoztatóan tartja.",
+      "say": {
+        "0": "celkereszt fejmagassagban. egesz este",
+        "1": "nem mozditottam. elfelejtettem hogyan kell. most ott ragadt"
+      },
+      "choices": {
+        "0": {
+          "label": "tanitsd meg a tobbieknek",
+          "reply": "elso lecke: legyel en"
+        },
+        "1": {
+          "label": "beragadt celkereszt. maradjon is igy",
+          "reply": "soha tobbet nem nyulok az egerhez"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} szerint a klán hidegen kezdi a meccseket, és bemelegítést akar minden meccsest előtt. Ha egyetértesz, az tervvé válik, amire a botok emlékeznek.",
+      "say": {
+        "0": "minden heten elbukjuk az elso ot kort",
+        "1": "dm szerver, 20 perc minden meccs elott",
+        "2": "nincs kifogas. hozzatok az aimeteket"
+      },
+      "choices": {
+        "0": {
+          "label": "a bemelegites kotelezo. vasarnaptol",
+          "label_off": "a bemelegites kotelezo. jovo szezontol",
+          "reply": "* a téma módosult: \"DM 8:40. LEGYETEK OTT\""
+        },
+        "1": {
+          "label": "az elso felidoben melegszunk be",
+          "reply": "ja. pont ez a baj"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} ki akarja hagyni a heti edzést. Nincs kedve. Egy szabad este javíthat a morálon, de a klán észreveszi, ki jön el.",
+      "say": {
+        "0": "a szerdat kihagyom",
+        "1": "csak nincs kedvem a heten"
+      },
+      "choices": {
+        "0": {
+          "label": "hagyd ki. gyere vissza frissen",
+          "reply": "koszi. vasarnap jovok, megigerem",
+          "reply_off": "koszi. jovo szezonban jovok, megigerem"
+        },
+        "1": {
+          "label": "gyere azert. tobbet segit mint hinned",
+          "reply": "jo. jovok es duzzogok"
+        },
+        "2": {
+          "label": "hagyd ki, es mas kezd helyetted",
+          "reply": "wow. oke. ott leszek"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} minden este aim mapokon gyakorol, és ez meg is látszik. A kemény munka megérdemli, hogy észrevegyék, különben csendben abbamarad.",
+      "say": {
+        "0": "a heten minden este aim_map",
+        "1": "estenkent ket ora",
+        "2": "a csuklomnak mar sajat szemelyisege van"
+      },
+      "choices": {
+        "0": {
+          "label": "latszik. buszke vagyok rad",
+          "reply": "oke ezzel megerte"
+        },
+        "1": {
+          "label": "ma este mindenki aim_map vele: {{name}}",
+          "reply": "* 4 ember csatlakozik az aim_mapra. 3 lelép 5 perc után"
+        },
+        "2": {
+          "label": "pihentesd a csuklod vasarnap elott",
+          "label_off": "pihentesd a csuklod jovo szezonig",
+          "reply": "a csuklom egyetert veled"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} a kispadon ül, és szóvá teszi, hogy a felállásban valaki hideg formában van. Ha kezdőként beteszed, a leghidegebb formában lévő kezdő kimarad a következő meccsről.",
+      "say": {
+        "0": "nem akarok az a tipus lenni",
+        "1": "de a felallasban valaki jeghideg",
+        "2": "en meg forro vagyok. nagyon forro. en vagyok a piritos"
+      },
+      "choices": {
+        "0": {
+          "label": "a kovetkezo meccsen jatszol",
+          "reply": "A PIRITOS BENT VAN"
+        },
+        "1": {
+          "label": "a felallas marad. legyel keszen",
+          "reply": "keszen. mindig keszen. mint a piritos"
+        },
+        "2": {
+          "label": "nyerd meg a kovetkezo scrimet es a tied",
+          "reply": "all. scrim mod bekapcsolva"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} kólát öntött a billentyűzetére, és beragad a W. Beragadt gombbal strafelni nem buli; a klánkassza fizethetne egy új billentyűzetet.",
+      "say": {
+        "0": "kolat ontottem a billentyuzetemre",
+        "1": "beragad a w",
+        "2": "orokke elore megyek. mint egy hos. vagy egy bot"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza vesz neked billentyuzetet (${{cost}})",
+          "reply": "nincs benne kola. luxus"
+        },
+        "1": {
+          "label": "pattintsd le a gombot es pucold ki",
+          "reply": "a gomb most valahol a szonyegemben van"
+        },
+        "2": {
+          "label": "rush b. a w erre szuletett",
+          "reply": "egy irany. semmi megbanas"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} a klán szintje fölött játszik, és tudja is. A nagyobb klánok kiszúrják az ilyen játékosokat; az, hogy mennyire érzi magát megbecsülve itt, dönti el, meghallgatja-e őket.",
+      "say": {
+        "0": "folyton bejelolnek msn-en",
+        "1": "klanok a felettunk levo osztalybol",
+        "2": "meg nem valaszoltam. meg"
+      },
+      "choices": {
+        "0": {
+          "label": "egyutt megyunk feljebb. maradj",
+          "reply": "oke. egy szezon. menjunk fel"
+        },
+        "1": {
+          "label": "a te dontesed. nagyon nem szeretnelek elveszteni",
+          "reply": "ez igazabol sokat jelent"
+        },
+        "2": {
+          "label": "menj, ha szerinted jobbak",
+          "reply": "...erre nem szamitottam"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} idegei gyengék, és a vereség után betiltelt: dühében kilépett egy pubról, és valaki kirakta a chatnaplót. A tilt a botoknál is valós, és a clutchokban látszik.",
+      "say": {
+        "0": "valaki kirakta a forumra a pub chatemet",
+        "1": "semmi rosszat nem mondtam",
+        "2": "47 rossz dolgot mondtam. nagybetuvel"
+      },
+      "choices": {
+        "0": {
+          "label": "vereseg utan vegyel egy melyet levegot. setalj egyet",
+          "reply": "setalok. a szekem korul. kezdetnek jo"
+        },
+        "1": {
+          "label": "47? amator. lattam mar 60at",
+          "reply": "legkozelebb enyem a rekord"
+        },
+        "2": {
+          "label": "te a klant kepviseled. hozd rendbe",
+          "reply": "oke. nagybetuvel kerek bocsanatot"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} egy komoly körben bunnyhopot és ugrólövést próbált, és meghalt villogás közben. A stílus jó buli; a kapitány dönti el, mennyit engedhet meg belőle a klán.",
+      "say": {
+        "0": "oke annak a jumpshotnak TALALNIA kellett volna",
+        "1": "a hitbox tartozik nekem egy bocsanatkeressel"
+      },
+      "choices": {
+        "0": {
+          "label": "csinald ujra. egyszer talalni fog",
+          "reply": "ez a beszed. a hitbox fel tolem"
+        },
+        "1": {
+          "label": "jumpshot pubon, nem meccsen",
+          "reply": "unalmas. jo. foldon maradok"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Most jelent meg a Condition Zero. Saját botjai és új külseje van, de a ligajáték az 1.6-on marad. {{name}} tudni akarja, érdekli-e a klánt.",
+      "say": {
+        "0": "kijott a condition zero",
+        "1": "a botoknak NEVUK van. az egyik kempernek hivott",
+        "2": "jatsszuk vagy mi 1.6 haz vagyunk"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 haz. a cz a botoknak valo",
+          "reply": "* a téma módosult: \"CSAK 1.6. a cz-seket bot_kickeljuk\""
+        },
+        "1": {
+          "label": "szabad esteken mehet, miert ne",
+          "reply": "all. megmondom a Ringo nevu botnak hogy udvozlod"
+        },
+        "2": {
+          "label": "torold le mielott tonkreteszi az aimedet",
+          "reply": "mas motorag, az aimem rendben van. valszeg"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Egy új 1.6-os patch megváltoztatta a találatok regisztrálását, és {{name}} szerint az AWP furcsa lett. A játékosok mindenért a patcheket hibáztatták; az önbizalom a célzás fele, ezért a válaszod számít a morálnak.",
+      "say": {
+        "0": "a valve kiadott egy patchet",
+        "1": "az awp loveseim egy frame-mel kesobb talalnak. ERZEM",
+        "2": "fejbe lottem es elsetalt a bombahoz"
+      },
+      "choices": {
+        "0": {
+          "label": "a patch az. mindenkinek szar az awpje",
+          "reply": "koszi. vegre egy normalis ember"
+        },
+        "1": {
+          "label": "egy ora aim_map. utana mondd hogy a patch",
+          "reply": "jo. de ha a patch, irasban akarom"
+        },
+        "2": {
+          "label": "rakd ki a forumra demoval, majd javitjak",
+          "reply": "kirakva. mar 3 valasz. kettoben az all hogy 'tanulj meg celozni'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} olvasott egy fórumposztot „titkos” rate-beállításokról, amelyektől nagyobbak lesznek a hitboxok. Minden klánban akadt ilyen egy vereség után. Ártalmatlan, de ha rájátszol vagy kigúnyolod, az változtat azon, mit érez irántad.",
+      "say": {
+        "0": "oke figyi. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "ES ex_interp 0.01. a hitboxok szo szerint nagyobbak",
+        "2": "ezert kaptunk ki. nekik jobb ratejuk volt"
+      },
+      "choices": {
+        "0": {
+          "label": "mindenki allitsa be. mit arthat",
+          "reply": "* a téma módosult: \"rate 25000 vagy takarodj\""
+        },
+        "1": {
+          "label": "azert kaptunk ki mert 9szer setaltunk bele egy awpbe",
+          "reply": "...ez is egy elmelet"
+        },
+        "2": {
+          "label": "elobb teszteljuk egy scrimen. utana elhiszem",
+          "reply": "tudomany. tisztelem"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "A liga minden játékostól belső nézetes demót kért, amit óvás esetére megőriznek. Ma este senki sem rögzített, és a(z) {{vs}} elleni győzelem elég szoros volt ahhoz, hogy reklamálhassanak.",
+      "say": {
+        "0": "felvett valaki demot",
+        "1": "barki",
+        "2": "ertem. mi a bizalom klanja vagyunk"
+      },
+      "choices": {
+        "0": {
+          "label": "mindenki bindelje a recordot egy gombra. mostantol",
+          "reply": "bind f10 \"record match\". kesz. most az egyszer"
+        },
+        "1": {
+          "label": "nem fognak ovni. nyugi",
+          "reply": "hires utolso szavak, a tortenelem kedveert naplozva"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "A(z) {{league}} HLTV-közvetítést akar a következő, {{nextVs}} elleni meccsetekre, hogy nézhessék az emberek (késleltetéssel, hogy senki se ghostolhasson). A nézők építik a klánod nevét; de így mindenki látja az összes hibát is.",
+      "say": {
+        "0": "[{{league}}] A(z) {{nextVs}} elleni meccseteket kiválasztottuk HLTV-közvetítésre",
+        "1": "[{{league}}] Mindkét csapat beleegyezése szükséges. 90 másodperc késleltetés. Itt válaszoljatok"
+      },
+      "choices": {
+        "0": {
+          "label": "benne vagyunk. hadd nezzek",
+          "reply": "[{{league}}] Megerősítve. 64 hely. Ghostolni tilos"
+        },
+        "1": {
+          "label": "koszi nem, inkabb nyugiban jatszunk",
+          "reply": "[{{league}}] Tudomásul vettük. A közvetítés egy másik meccsre megy"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Lejár a klán hangszerverének bérlése. A legtöbb klán Ventrilót bérelt; a TeamSpeak ingyen futhatott valakinek a gépén, ha az a gép bekapcsolva maradt. A hangkommunikáció köröket dönt el, szóval nem mindegy.",
+      "say": {
+        "0": "lejar a vent berles. $10",
+        "1": "vagy ingyen futtatok teamspeaket a gepemen",
+        "2": "a gepemen fut anyam emailje is. valasszatok bolcsen"
+      },
+      "choices": {
+        "0": {
+          "label": "hosszabbitsuk a ventet (${{cost}}). semmi meglepetes meccsesten",
+          "reply": "meghosszabbitva. ugyanaz a jelszo. meg mindig 'jelszo'"
+        },
+        "1": {
+          "label": "teamspeak a gepeden. sporoljuk meg a penzt",
+          "reply": "oke. senki ne inditsa ujra a gepem. senki. ANYA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} írt egy mIRC scriptet a klán csatornájára. A csatornák ezekből a scriptekből éltek: automatikus köszöntés, kickelő botok, scrimhirdetők. Az ilyesmitől érzi egy klán, hogy igazi klán.",
+      "say": {
+        "0": "irtam egy scriptet",
+        "1": "a !scrim egyszerre 4 csatornara kirakja a scrimkeresonket",
+        "2": "a !rushb kirugja aki azt mondja rush b. engem mar ketszer kirugott"
+      },
+      "choices": {
+        "0": {
+          "label": "rakd fel a botra. gyonyoru",
+          "reply": "* LonerBot beállítja: +o LonerBot. elkezdődött"
+        },
+        "1": {
+          "label": "maradhat. a rush b kicket vedd ki",
+          "reply": "a rush b kick a lenyeg de oke"
+        },
+        "2": {
+          "label": "legutobb egy script miatt bannoltak minket a halozatrol",
+          "reply": "az egy masik script volt. egy rosszabb script"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Egy ismeretlen klán pcw-t (practice clan war, azaz scrimet) kér fura feltételekkel. A random scrimek építik a nevedet a szcénában, és élesen tartják a klánt; ha visszautasítod, az csak jóindulatba kerül.",
+      "say": {
+        "0": "pcw? 5v5 inferno, a mi szerverunk, mr12",
+        "1": "van 2 uj emberunk, 13 evesek de nagyon jok. nem csalunk igerjuk"
+      },
+      "choices": {
+        "0": {
+          "label": "persze. kuldd az ipt",
+          "reply": "<xX_Pande_Xx> kosz!! a pw 'pande'. ne mondd el senkinek"
+        },
+        "1": {
+          "label": "koszi nem, be vagyunk tablazva",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "csak ha a 13 evesek kimelnek minket",
+          "reply": "<xX_Pande_Xx> azt mondjak nem igernek semmit"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Valaki kiszúrta, hogy {{name}} a #findclan csatornán idlezik, ahol a játékosok új csapatot keresnek. Lehet, hogy semmi, de lehet, hogy {{name}} körülnéz. Ahogy felhozod, az alakítja, mit érez irántad.",
+      "say": {
+        "0": "mielott kerdezed. igen fent vagyok #findclanen",
+        "1": "30 csatornan vagyok fent. a #knittingen is fent vagyok",
+        "2": "nem megyek el. valszeg"
+      },
+      "choices": {
+        "0": {
+          "label": "ha valami baj van, elobb nekem szolj",
+          "reply": "...oke. nincs baj. nagyjabol. koszi"
+        },
+        "1": {
+          "label": "vagy a #findclanrol lepsz le, vagy errol",
+          "reply": "* {{name}} elhagyta a #findclan csatornát (jo jo nyugi)"
+        },
+        "2": {
+          "label": "lol mindegy",
+          "reply": "oke. oke oke"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Valaki a(z) {{rival}} klánból teleszemetelte a klánoldalad vendégkönyvét. A vendégkönyv-háborúk a szcéna sportjai voltak. Ha visszavágsz, kiéleződik a rivalizálás; ha csendben feltakarítasz, az elegánsabb.",
+      "say": {
+        "0": "41 uj bejegyzes van a vendegkonyvben",
+        "1": "mind toluk: {{rival}}",
+        "2": "az egyikben csak annyi all hogy 'noobok', egy midi csatolva"
+      },
+      "choices": {
+        "0": {
+          "label": "irjatok bele az ovekbe. 42szer",
+          "reply": "rajta vagyok. hosszabb midit csatolok"
+        },
+        "1": {
+          "label": "torold es kapcsold be a captchat",
+          "reply": "torolve. a captcha egy macskas kep. sok sikert"
+        },
+        "2": {
+          "label": "hagyd. ingyen forgalom",
+          "reply": "a szamlalo 41et ugrott. gyakorlatilag hiresek vagyunk"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} újracsinálta a klán weboldalát, és jobb tárhelyet akar, hogy ne álljon le folyton. A klánoldal volt az arcotok a szcénában. A fizetés a kasszából megy.",
+      "say": {
+        "0": "fent az uj oldal",
+        "1": "van nyitooldala, flash introja es egy tagnevsor az eletkorunkkal",
+        "2": "csak az ingyenes tarhely minden este 8kor leall. $20 egy rendes tarhely"
+      },
+      "choices": {
+        "0": {
+          "label": "fizesd ki a tarhelyet (${{cost}}). jol nez ki",
+          "reply": "kifizetve. mar latogatoszamlaloja is van. 3 latogato. mind en"
+        },
+        "1": {
+          "label": "dobd ki a flash introt es jo lesz az ingyenes tarhely",
+          "reply": "az intro 40 masodpercnyi muveszet de oke"
+        },
+        "2": {
+          "label": "senki nem olvas klanoldalakat",
+          "reply": "bunko. 3 ember olvassa"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Egy szcénás hírportál tippeket közölt, és szinte semmi esélyt nem adott a klánodnak a(z) {{nextVs}} ellen. Ha leírnak, az feltüzelhet egy klánt, vagy a fejébe mászhat.",
+      "say": {
+        "0": "kint vannak a fragwire tippjei",
+        "1": "{{nextVs}} 80%, mi 20%",
+        "2": "a komment: 'kik?'"
+      },
+      "choices": {
+        "0": {
+          "label": "nyomtasd ki. ragaszd a monitorra",
+          "reply": "kinyomtatva. a nyomtatom sirt de kesz"
+        },
+        "1": {
+          "label": "a tippeket 3 csatornan logo arcok irjak",
+          "reply": "igaz. az egyik a mienken is fent van"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} a mai este után flame warba keveredett a liga fórumán. A nyilvános balhék felhívják a figyelmet, és az adminok figyelmeztetéseket osztanak. A klánod neve minden poszton ott van.",
+      "say": {
+        "0": "oke szoval van egy topic",
+        "1": "lehet hogy azt irtam egy masik megyeben lakonak hogy 'gyere at hozzam'",
+        "2": "mar a 6. oldalnal tart. popcornos gifeket posztolnak"
+      },
+      "choices": {
+        "0": {
+          "label": "igazad van. nyerd meg a topicot",
+          "reply": "9. oldal, jovunk"
+        },
+        "1": {
+          "label": "lepj le. beszeljen az eredmenytabla",
+          "reply": "lelepek. meg egy valasz utan"
+        },
+        "2": {
+          "label": "ird at a posztot 'gg'-re es tavozz legendakent",
+          "reply": "atirva. mindenki ossze van zavarodva. mukodik"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} klán fragmovie-t vág a YouTube-ra: lassítás, egy rockszám, a mai este clutchja. A fragmovie-k ismertté tették a klánokat; elkészítéséhez mindenki demója kell.",
+      "say": {
+        "0": "fragmovie-t csinalok",
+        "1": "kell mindenki demoja es egy szam ami nem linkin park",
+        "2": "jo. linkin park lesz"
+      },
+      "choices": {
+        "0": {
+          "label": "ma este mindenki kuldje a demokat",
+          "reply": "a lassitas TILTOTT lesz"
+        },
+        "1": {
+          "label": "a szezon utan csinald",
+          "reply": "oke de addigra a clutch mar regi lesz"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "{{name}} Xfire-profilja szerint a héten 61 órát játszott. A pubok darálásával lettek jobbak az emberek, és így égtek ki. A morál befolyásolja, hogyan játszanak a botok.",
+      "say": {
+        "0": "az xfire szerint 61 ora a heten",
+        "1": "az sok?",
+        "2": "a szerdara nem emlekszem"
+      },
+      "choices": {
+        "0": {
+          "label": "vegyel ki egy napot. menj ki a szabadba. letezik",
+          "reply": "kint borzalmas a grafika de oke"
+        },
+        "1": {
+          "label": "jovo heten 62. emelkedunk",
+          "reply": "a szekemben mar horpadas van. vegleges"
+        },
+        "2": {
+          "label": "az orak nem szamitanak, csak ha velunk edzel",
+          "reply": "jogos. 58 deathmatch volt"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} rájött, hogy nincs benne {{withName}} MySpace Top 8-jában. Butaság, és pontosan így kezdődtek az igazi klánviszályok. Hogy kinek az oldalára állsz, az mindkettőjük érzéseit befolyásolja irántad.",
+      "say": {
+        "0": "{{withName}} top 8-jaban egy macska van",
+        "1": "egy MACSKA. en nem vagyok benne. a macska nem is cs-zik"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, javitsd ki a top 8-adat",
+          "reply": "igazsag"
+        },
+        "1": {
+          "label": "a macska kierdemelte",
+          "reply": "hihetetlen"
+        },
+        "2": {
+          "label": "csinaljunk klanoldalt. mind az ot ember mindenki top 8-jaban",
+          "reply": "* a téma módosult: \"a top 8 CSAK A KLANE. a macskak a top 9-be mennek\""
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} LAN-partit akar tartani otthon: mindenki átcipeli a gépét egy hétvégére. Az egy szobában játszó klánok összeszokottabbak lettek; ez pizzapénzbe kerül a kasszából.",
+      "say": {
+        "0": "szombaton lan parti nalam",
+        "1": "mindenki hozza a sajat gepet, monitorat es hosszabbitojat",
+        "2": "egy switchem van tizenket porttal. jo lesz"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza veszi a pizzat (${{cost}})",
+          "reply": "* a téma módosult: \"LAN SZOMBAT. NE FELEJTSD OTTHON MEGINT A TAPKABELT\""
+        },
+        "1": {
+          "label": "benne vagyok. mindenki hozza a sajat kajajat",
+          "reply": "valaki csak mountain dew-t fog hozni. tudjuk ki"
+        },
+        "2": {
+          "label": "a heten nem megy",
+          "reply": "oke. a switch hianyolni fog"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Egy helyi netkávézó tulaja látta az eredményeteket, és azt szeretné, ha a klánod egy ideig a kávézó nevét viselné a klánjelzésben. A világ nagy részén a netkávézó maga volt a szcéna; az ilyen kis üzletek tartották életben a klánokat.",
+      "say": {
+        "0": "szia. Ivan vagyok, enyem a sarki netkavezo",
+        "1": "ha a szerveren [cafe]-t raktok a nevetekbe, adok a klanotoknak $20 jovairast",
+        "2": "meg ingyen tea. a tea nagyon rossz de ingyen van"
+      },
+      "choices": {
+        "0": {
+          "label": "all. $20 es rossz tea",
+          "reply": "jo. a tea var. a tea mindig var"
+        },
+        "1": {
+          "label": "koszi, de a klanjelzesunk tiszta marad",
+          "reply": "oke. az ajanlat el. a tea is el"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Online selejtező lesz egy nagy téli LAN-ra. A nevezési díj a kasszából megy. Győzelmi szériában vagytok; ha nekimentek, az feldobja a klánt, ha kihagyjátok, a pénz biztonságban marad.",
+      "say": {
+        "0": "a hetvegen online selejtezo a teli lanra",
+        "1": "$25 a nevezes. a gyoztes repjegyet kap",
+        "2": "most forman vagyunk. csak mondom"
+      },
+      "choices": {
+        "0": {
+          "label": "benne vagyunk (${{cost}})",
+          "reply": "* a téma módosult: \"SELEJTEZO SZOMBAT 14:00. pentek este alvas. ALVAS\""
+        },
+        "1": {
+          "label": "iden nem. elobb a liga",
+          "reply": "jogos. jovore mindenkinek fejfajast okozunk"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "A meccsek 2004 vége táján MR12-ről (24 kör) MR15-re (30 kör) váltottak. A hosszabb meccsek a stabilabb klánnak kedveznek, és mindenkit kifárasztanak.",
+      "say": {
+        "0": "mostantol mr15. harminc kor",
+        "1": "a csuklom panaszt tett a liganal",
+        "2": "kelleni fog egy masodik energiaital. minimum"
+      },
+      "choices": {
+        "0": {
+          "label": "tobb kor, tobb ido forditani",
+          "reply": "pozitiv. megprobalom. a csuklom nem"
+        },
+        "1": {
+          "label": "oszd be az erod. 10. kor elott semmi hoskodes",
+          "reply": "10 elott semmi hoskodes. felirom a kezemre"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "A liga módosította a pályapoolt: egy régi kedvenc kikerült, egy új pálya bekerült. A játékosoknak megvannak a pályáik, és fáj, ha elveszítenek egyet.",
+      "say": {
+        "0": "kivettek a millt a poolbol",
+        "1": "bekerult a tuscan. a tuscan az a mill naplementevel",
+        "2": "volt egy helyem millen. egy gyonyoru hely"
+      },
+      "choices": {
+        "0": {
+          "label": "keresd meg a helyet tuscanen. ott van",
+          "reply": "...TENYLEG ott van. kicsit narancssarga de ott van"
+        },
+        "1": {
+          "label": "uj palya, meg senkinek nincs terve. ez a mi eselyunk",
+          "reply": "igaz. mindenki ugyanannyira el van veszve"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "A(z) {{vs}} klánnak volt egy játékosa, akiről senki sem hallott, és mindenkit szétszedett. Az alsóbb osztályokban az emberek smurföket gyanítottak (jó játékosok új néven). Ha bizonyíték nélkül jelented, rossz vesztesnek tűnhettek.",
+      "say": {
+        "0": "ki volt a lurkeruk",
+        "1": "kedden csinalt accountot. 31 kill",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "jelentsuk az adminoknak",
+          "reply": "* [liga] bejelentés megérkezett. bizonyítékot kérünk"
+        },
+        "1": {
+          "label": "vagy csak jo. legkozelebb elkapjuk",
+          "reply": "jo. de felirom a nevet"
+        },
+        "2": {
+          "label": "mondd el #find-a-scrimen",
+          "reply": "valaszolnak. ez remek lesz"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} nehéz estén van túl, és szerinte a(z) {{vs}} egyik játékosa wallhackelt (átlátott a falakon). Akkoriban a nyilvános vádaskodásért a vádlót függesztették fel; a helyes lépés egy csendes demóellenőrzés volt.",
+      "say": {
+        "0": "az emberuk atprefirelt a dobozon",
+        "1": "minden korben. ugyanaz a doboz",
+        "2": "wh. csak az lehet"
+      },
+      "choices": {
+        "0": {
+          "label": "kuldd at a demot, beadom",
+          "reply": "kuldom. tick 4400, figyeld a celkeresztjet"
+        },
+        "1": {
+          "label": "vagy ne peekeld minden korben ugyanazt a dobozt",
+          "reply": "...az a doboz az en helyem volt"
+        },
+        "2": {
+          "label": "durva este. aludj. ez egy meccs",
+          "reply": "oke. szerintem akkor is whzott. alszom"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "A ligaszabályok screenshotkört kértek: mindkét csapat a pálya közepén minden félidő előtt, nyitott eredménytáblával, hogy bizonyítsák, ki játszott. A klánod elfelejtette feltölteni őket a(z) {{vs}} elleni győzelem után.",
+      "say": {
+        "0": "[{{league}}] Hiányoznak a(z) {{vs}} elleni meccsetek screenshotjai",
+        "1": "[{{league}}] Töltsétek fel 24 órán belül, különben az eredmény megsemmisíthető"
+      },
+      "choices": {
+        "0": {
+          "label": "most toltjuk fel. bocs",
+          "reply": "[{{league}}] Megérkezett. Az eredmény megerősítve"
+        },
+        "1": {
+          "label": "tisztan nyertunk. a screenshotok nem szamitanak",
+          "reply": "[{{league}}] A szabály az szabály. Figyelmeztetés a klánotoknak"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} egyéni AWP-skint akar használni a ligameccseken. A legtöbb liga csak az alapmodelleket engedte (egy élénk skin eltakarhat egy játékosmodellt). Ha nemet mondasz, az biztonságos; ha elnézed, figyelmeztetést kockáztatsz.",
+      "say": {
+        "0": "uj awp skinem van",
+        "1": "arany. langokkal",
+        "2": "20%-kal jobb leszek tole. ez tudomany"
+      },
+      "choices": {
+        "0": {
+          "label": "csak pubon. ligaban alap",
+          "reply": "oke. a langok megvarnak"
+        },
+        "1": {
+          "label": "senki nem nezi a skineket. hajra",
+          "reply": "a langok koszonik"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} sprayt csinált a klán logójából. A sprayjel írtad alá a szervert. Apróság, de ettől érzi a klán, hogy egy klán.",
+      "say": {
+        "0": "csinaltam nekunk egy sprayt",
+        "1": "a logo, csak napszemuvegben"
+      },
+      "choices": {
+        "0": {
+          "label": "mindenki ezt hasznalja. minden bombahelyre fujjatok ki",
+          "reply": "* a téma módosult: \"aki nem sprayeli, nincs a klanban\""
+        },
+        "1": {
+          "label": "jo. a napszemuveg menjen",
+          "reply": "a napszemuveg mar a klan resze. bocs"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "A korai ligaszabályok tiltották a megállítást: egy szünet akár egy körbe is kerülhetett. {{name}} megállította a játékot, amikor csörgött a telefonja, és úgy érzi, ez vitte el a meccset. Akár igaz, akár nem, a válaszod vele marad.",
+      "say": {
+        "0": "arrol a szunetrol",
+        "1": "anyam hivott. a vezetekesen. a vezetekest NEM lehet nem felvenni",
+        "2": "az adminok szerint ez egy korbe kerult"
+      },
+      "choices": {
+        "0": {
+          "label": "meccsesten huzd ki a telefont",
+          "reply": "kihuzom. azt fogja hinni hogy meghaltam"
+        },
+        "1": {
+          "label": "egy kor nem bukta el a meccset. mi buktuk el",
+          "reply": "...koszi. azert kihuzom"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "{{name}} szülei lemondták a szélessávot. Modemen a ping 40-ről 250-re megy fel, és senki semmit nem talál el. A kassza kifizethetne egy hónap ADSL-t.",
+      "say": {
+        "0": "rossz hir",
+        "1": "a szuleim lemondtak az adsl-t. megjott a bizonyitvanyom",
+        "2": "56k-n vagyok. hallom az internetet"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza fizet egy honap adsl-t (${{cost}})",
+          "reply": "hos vagy. es tanulni is fogok. egy kicsit"
+        },
+        "1": {
+          "label": "javitsd ki a jegyeidet, es visszakapod az adsl-t",
+          "reply": "oke. matek vs dust2. ezt a kort a matek viszi"
+        },
+        "2": {
+          "label": "a 250 ping csak egy nehezebb fokozat",
+          "reply": "en leszek az elso aki a multbol lovi le az embereket"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} formán kívül van, és az egeret hibáztatja. A golyós egér kontra új optikai egér igazi vita volt. Egy új egér a kasszából inkább a morálnak segít, mint a célzásnak.",
+      "say": {
+        "0": "az eger az",
+        "1": "szor van a golyoban. kipucoltam, jott meg tobb szor",
+        "2": "az uj optikaiak nem ugralnak. csak mondom"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza vesz egy optikait (${{cost}})",
+          "reply": "nincs tobb szor. uj korszak"
+        },
+        "1": {
+          "label": "nem az eger az",
+          "reply": "egy kicsit azert az eger az"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} le akarja cserélni a nagy CRT-jét egy vékony LCD-re. A játékosok esküdtek a 100 Hz-es CRT-kre; a korai LCD-k elkenték a képet. Ez inkább vita, de az embereknek fontos.",
+      "say": {
+        "0": "gondolkodom egy lcd-n",
+        "1": "lapos. lenne HELY az asztalomon",
+        "2": "a crt-m tobbet nyom mint en"
+      },
+      "choices": {
+        "0": {
+          "label": "crt 100hz-en amig meg nem doglik",
+          "reply": "jo. mindannyiunkat tulel"
+        },
+        "1": {
+          "label": "vedd meg. az asztali hely buff",
+          "reply": "a szellemkep... muveszi. imadom"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "{{name}} headsetjének elromlott a mikrofonja, így ma este gépelve mentek a callok. A gépelt call későn ér oda. Egy olcsó headset a kasszából megoldja.",
+      "say": {
+        "0": "a 3. korben meghalt a mikrofonom",
+        "1": "tizennegyszer irtam be hogy 'b'",
+        "2": "senki nem olvasta. lattam ahogy mind a-ra mentek"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza vesz egy headsetet (${{cost}})",
+          "reply": "megrendelve. vilagit. szep feny"
+        },
+        "1": {
+          "label": "addig ragaszd meg",
+          "reply": "ragasztom. olyan mintha alagutbol beszelnek. egy b alagutbol"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Egy hobbikommentátor élőben közvetítené a(z) {{nextVs}} elleni meccseteket egy internetes rádióban. Akkoriban a közvetítések hallgatókat és hírnevet hoztak, meg egy kis nyomást.",
+      "say": {
+        "0": "hali! shoutcastot csinalok a netradiomon",
+        "1": "kb 200 ember hallgatja. neha 210",
+        "2": "kommentalhatom a kovetkezo meccseteket? jol mondom a neveiteket, igerem"
+      },
+      "choices": {
+        "0": {
+          "label": "persze. jol mondd a neveinket",
+          "reply": "gyakorolni fogok. hangosan. a lakotarsam el van ragadtatva"
+        },
+        "1": {
+          "label": "koszi nem, nezok nelkul jobban jatszunk",
+          "reply": "ertem. talan a rajatszasban"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Egy klán kihívott egy online ladderoldalon egy laddermeccsre: egy pálya a szerverükön, rögtön a mai este után. A ladderek a szcéna mellékjátékai voltak: rangsoroltak, nyilvánosak és tele oltogatással. Ha elfogadod (és nyersz), az építi a nevedet; ha nem foglalkozol vele, az is rendben van.",
+      "say": {
+        "0": "kihivtam a klanodat a ladderen",
+        "1": "elfogadod vagy beszartal. ez a szabaly"
+      },
+      "choices": {
+        "0": {
+          "label": "jo. egy palya, most rogton",
+          "reply": "gg. a ladder szerint mar elottunk vagytok. hamarosan visszavago"
+        },
+        "1": {
+          "label": "el vagyunk foglalva a ligaval",
+          "reply": "BESZARTAK. feljegyezve a ladderen"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "A kis cég, amelytől a Vent-szervert béreltétek, eltűnt a kifizetett hónappal együtt. Az olcsó hostok ilyenek voltak. Egy új szerver a kasszába kerül; nélküle a kommunikáció szenved.",
+      "say": {
+        "0": "leallt a vent",
+        "1": "a host weboldala most egy kutyas kep",
+        "2": "szerintem leleptek. a penzunkkel. meg a kutyaval"
+      },
+      "choices": {
+        "0": {
+          "label": "berelunk egy rendes hosttol (${{cost}})",
+          "reply": "kiberelve. ennek van telefonszama. ki is csong"
+        },
+        "1": {
+          "label": "addig ingyen teamspeak valakinek a gepen",
+          "reply": "felajanlom a gepem. mar jobbara csak ventilatorbol all"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} megnézte a(z) {{vs}} elleni szoros vereség demóját, és elemzőestét akar. Azok a klánok, amelyek megnézték a saját demóikat, fejlődtek; de ez azt is jelenti, hogy a hibáidról is hallasz.",
+      "say": {
+        "0": "megneztem a demot",
+        "1": "negy korrel buktuk a palyat ({{map}}). negy",
+        "2": "holnap elemzoest? hozzatok kajat es eros idegeket"
+      },
+      "choices": {
+        "0": {
+          "label": "holnap. mindenki venten",
+          "reply": "hozok lezermutatot. a kepernyohoz"
+        },
+        "1": {
+          "label": "tudjuk mi ment felre. jon a kovetkezo meccs",
+          "reply": "oke. akkor csak beirom az idopontokat a topicba"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Egy fórumtopic szerint a klánod hamarosan szétesik. Az ilyen pletykák igazi klánokat vertek szét, amikor az emberek elkezdtek hinni bennük. A válaszod megadja a csatorna hangulatát.",
+      "say": {
+        "0": "van egy topic hogy szetszakadunk",
+        "1": "valaki szerint ketten mar atigazoltunk egy masik klanba",
+        "2": "megneztem. mind itt vagyunk. azt hiszem"
+      },
+      "choices": {
+        "0": {
+          "label": "rakd ki a keretet. nem megyunk sehova",
+          "reply": "kirakva. topic lezarva. vege a dramanak"
+        },
+        "1": {
+          "label": "hadd beszeljenek. vasarnap valaszolunk",
+          "label_off": "hadd beszeljenek. jovo szezonban valaszolunk",
+          "reply": "* a téma módosult: \"NEM SZAKADUNK SZET (csak vesztunk, az mas)\""
+        },
+        "2": {
+          "label": "tenyleg gondolkodik ezen valaki?",
+          "reply": "...egy darabig senki nem szol semmit"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Egy külföldi klán scrimet szeretne. A ping az egyik oldalnak borzalmas lesz, de a régiók közti scrimek ismertté tették a nevedet.",
+      "say": {
+        "0": "hello europabol. scrim? 5v5 dust2",
+        "1": "120 pingunk van hozzatok. hozzaszoktunk. jol szenvedunk"
+      },
+      "choices": {
+        "0": {
+          "label": "a ti szerveretek vagy a mienk, ti valasztotok",
+          "reply": "kedvesek vagytok. a mi szerverunk. most ti szenvedtek"
+        },
+        "1": {
+          "label": "tul nagy a ping, bocs",
+          "reply": "oke. talan egyszer a nagy lanon"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} az ebédpénzébe fogadott, hogy a klán jövő héten megveri a(z) {{nextVs}} csapatát. A kis fogadástól neki még többet számít a meccs.",
+      "say": {
+        "0": "fogadtam egy srackal a suliban az ebedpenzembe hogy megverjuk oket: {{nextVs}}",
+        "1": "egy hetre",
+        "2": "szoval nyernunk kell vagy ehen halok"
+      },
+      "choices": {
+        "0": {
+          "label": "megetetunk. igerem",
+          "reply": "szavadon foglak. a gyomrom is"
+        },
+        "1": {
+          "label": "ne fogadj rank. soha",
+          "reply": "wow. micsoda onbizalom. megjegyeztem"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} bootcampet akar a rájátszás előtt: egy hétvége egy szobában, egész napos edzéssel. A legjobb klánok bootcamppel készültek. Az ételt és a benzint a kassza fizeti.",
+      "say": {
+        "0": "kozel a rajatszas",
+        "1": "bootcamp nalam. pentektol vasarnapig",
+        "2": "kell $30 kajara, kulonben a muzlimet esszuk. az egeszet"
+      },
+      "choices": {
+        "0": {
+          "label": "csinaljuk. a kassza fizet (${{cost}})",
+          "reply": "* a téma módosult: \"BOOTCAMP PENTEK. hozzatok parnat. es cfg-t\""
+        },
+        "1": {
+          "label": "eleg az online edzes",
+          "reply": "oke. a muzli biztonsagban van"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} megint a béta sztorikat meséli: a mod régi szép idejét. A fiatalabbak a szemüket forgatják, de meghallgatni semmibe sem kerül.",
+      "say": {
+        "0": "a beta 5-ben vehettel deaglet es egy lovessel leszedted az embereket",
+        "1": "es a palyaknak nem volt texturajuk. a fantaziankat hasznaltuk",
+        "2": "a mai kolykok a mukodo netcode-jukkal"
+      },
+      "choices": {
+        "0": {
+          "label": "meseld el megint a cs_siege-es sztorit",
+          "reply": "oke szoval 1999 van. kepzeld el"
+        },
+        "1": {
+          "label": "oke nagyapo",
+          "reply": "...24 eves vagyok. igy kezdodik"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} gránátos útmutatót írt a(z) {{map}} pályához, és ki akarja rakni a szcéna fórumára. Az útmutatók ismertté tették a játékosokat; de így a többi klán is látja a smoke-jaitokat.",
+      "say": {
+        "0": "irtam egy smoke guide-ot ehhez: {{map}}",
+        "1": "17 screenshot. hova allj, hova celozz, mikor ugorj"
+      },
+      "choices": {
+        "0": {
+          "label": "rakd ki. ird ra a klan nevet",
+          "reply": "kirakva. valaki mar irta hogy 'thx haver'"
+        },
+        "1": {
+          "label": "tartsuk meg magunknak. ez az elonyunk",
+          "reply": "oke. titkos guide. a privat forumon van"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} menőbb klánjelzést akar, mint ez: {{tag}}. A klánjelzés-viták végtelenek voltak. Ártalmatlan; a válaszod csak azt mutatja meg, mennyire veszed komolyan az ötleteit.",
+      "say": {
+        "0": "unalmas a klanjelzesunk",
+        "1": "mi lenne ha xXx{{tag}}xXx",
+        "2": "vagy ~*{{tag}}*~. csillog"
+      },
+      "choices": {
+        "0": {
+          "label": "csillogas csak egy estere",
+          "reply": "a szerver sosem felejti el"
+        },
+        "1": {
+          "label": "a klanjelzes marad",
+          "reply": "oke. a csillogas mostantol csak a szivemben el"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} azt szeretné, ha a klán a jövő heti meccset együtt játszaná egy netkávézóból, öt gép egy sorban. Az egy szobában játszás segíti a kommunikációt; a kávézós órák a kasszába kerülnek.",
+      "say": {
+        "0": "otlet",
+        "1": "a kovetkezo meccset mind a netkavezobol toljuk. ot gep egy sorban",
+        "2": "a tulaj ad kedvezmenyt. $20 az egesz este"
+      },
+      "choices": {
+        "0": {
+          "label": "foglald le (${{cost}})",
+          "reply": "lefoglalva. 7-tol 11-ig a gepek. a 9-esnek ragad egy gombja. az az enyem"
+        },
+        "1": {
+          "label": "mindenki otthonrol jatszik",
+          "reply": "oke. maganyos de olcso"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} bant kapott a liga IRC-csatornájáról floodolásért. Ott dőlnek el a meccsidőpontok és az óvások, ezért egyelőre valaki másnak kell figyelnie.",
+      "say": {
+        "0": "szoval bannoltak #league-rol",
+        "1": "bemasoltam egy 300 soros ascii sarkanyt",
+        "2": "jo sarkany volt"
+      },
+      "choices": {
+        "0": {
+          "label": "megkerem az opokat hogy oldjak fel a banod. tobb sarkany nincs",
+          "reply": "tobb sarkany nincs. talan egy kis gyik"
+        },
+        "1": {
+          "label": "toltsd le a bant. megerdemelted",
+          "reply": "jogos. a sarkany tovabb el a szivemben"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Szétszedtétek a(z) {{vs}} klánt ({{us}}:{{them}}), és {{name}} járt az élen {{k}} killel. Egy kiütéses győzelem remek érzés; ahogy beszélsz róla, azon múlik, éhes marad-e a klán, vagy elkényelmesedik.",
+      "say": {
+        "0": "{{us}}:{{them}}",
+        "1": "{{vs}} ugy jatszott mintha ki lett volna kapcsolva a monitoruk",
+        "2": "{{k}} kill. ezt akarom a sirkovemre"
+      },
+      "choices": {
+        "0": {
+          "label": "ez egy bemutato volt. screenshotoljatok",
+          "reply": "mar az asztali hatterkepem"
+        },
+        "1": {
+          "label": "ugyanannyi pont mint egy 16-14. ne kenyelmesedjetek el",
+          "reply": "igenis edzo ur. felirom a kezemre"
+        },
+        "2": {
+          "label": "rakd ki az eredmenyt a csatornajukra",
+          "reply": "kirakva. kibannoltak minket a csatornajukrol. megerte"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "A(z) {{vs}} klán kiütött titeket ({{us}}:{{them}}). Egy ilyen este után zuhan a morál, és az alacsony morálú botok tiltelnek, és elbukják a clutchokat. Amit most mondasz, az megadja a hét hangulatát.",
+      "say": {
+        "0": "{{us}}:{{them}}",
+        "1": "easy botok ellen is volt mar szorosabb meccsem",
+        "2": "ok mi tortent. oszinten"
+      },
+      "choices": {
+        "0": {
+          "label": "szar este. demot torolni es tovabb",
+          "reply": "demo torolve. lelkileg is"
+        },
+        "1": {
+          "label": "vissza az alapokhoz. default tervek, minden halal utan visszaolunk",
+          "reply": "alapok. az alapok mennek. asszem"
+        },
+        "2": {
+          "label": "ez ciki volt. mindannyiunk reszerol",
+          "reply": "* {{name}} távol van: ujragondolja az eletet"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "{{us}}:{{them}} arányban kikaptatok, egy-két körre a győzelemtől. {{name}} ma {{od}} alkalommal halt meg elsőként, és nagyon a szívére vette. A szoros vereség fáj a legjobban; a válaszodon múlik, hogy erőt merít belőle vagy bűnbakot keres.",
+      "say": {
+        "0": "{{us}}:{{them}}",
+        "1": "{{od}} alkalommal haltam meg elsonek. megszamoltam",
+        "2": "ha abbol egyet is tulelek, nyerunk. tudom"
+      },
+      "choices": {
+        "0": {
+          "label": "a szoros meccs az egesz csapate. egyutt buktuk el",
+          "reply": "ok. azert tovabb szamolok"
+        },
+        "1": {
+          "label": "lassits. varj meg egy flasht mielott kinezel",
+          "reply": "elobb flash. filccel felirom a monitorra"
+        },
+        "2": {
+          "label": "aha. azt miattad buktuk el",
+          "reply": "...kiraly. kosz"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "{{us}}:{{them}} arányban nyertetek hosszabbításban (háromkörös félidők, mindenkinek $10,000, így mindenki mindent megvesz). A hosszabbításban aratott győzelem összekovácsolja a klánt; most jó alkalom van mindenkit feldobni.",
+      "say": {
+        "0": "HOSSZABBITAS. NYERTUNK EGY HOSSZABBITAST",
+        "1": "a szomszedok mindent hallottak"
+      },
+      "choices": {
+        "0": {
+          "label": "a szezon legjobb esteje. mindenki hozta a magaet",
+          "reply": "* a téma módosult: „hosszabbitas kiralyai”"
+        },
+        "1": {
+          "label": "szep. legkozelebb nyerjunk rendes jatekidoben",
+          "reply": "abban mi a buli"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} hosszabbításban nyert, {{us}}:{{them}}. Harmincnál több kör után kikapni a legrosszabb fajta vereség; a morál zuhan, hacsak valaki fel nem rázza a klánt.",
+      "say": {
+        "0": "{{us}}:{{them}} hosszabbitasban",
+        "1": "lefekszem egy kicsit a padlora",
+        "2": "edzesre keltsetek fel"
+      },
+      "choices": {
+        "0": {
+          "label": "hosszabbitasig vittuk oket. ez fejlodes",
+          "reply": "fejlodes. ok. a padlorol"
+        },
+        "1": {
+          "label": "a kassza pizzat fizet a kovi edzesre ($15)",
+          "reply": "a pizza gyogyit. ez tudomany"
+        },
+        "2": {
+          "label": "elszoptuk. valljuk be",
+          "reply": "bevallom. meg mindig a padlon"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Ma mindkét pisztolykört megnyertétek. A pisztolykör megalapozza a pénzt a következő két-három körre, ezért többet dönt el, mint amennyinek látszik. {{name}} learatná érte a dicsőséget.",
+      "say": {
+        "0": "ket pisztolykor. KETTO",
+        "1": "glockkiraly. mondd ki"
+      },
+      "choices": {
+        "0": {
+          "label": "glockkiraly. hivatalos",
+          "reply": "* {{name}} új neve: {{name}}|glockkiraly"
+        },
+        "1": {
+          "label": "a usp csinalta. te csak odatartottad",
+          "reply": "az az EN uspm volt"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Ma mindkét pisztolykört elvesztettétek, és egy elbukott pisztolykör általában a következő egy-két kört is viszi. {{name}} pisztolyos edzésestét szeretne.",
+      "say": {
+        "0": "0/2 pisztolyon",
+        "1": "kb hat kort adtunk nekik ingyen",
+        "2": "pisztolyedzes szerdan?"
+      },
+      "choices": {
+        "0": {
+          "label": "igen. szerdan csak pisztoly",
+          "reply": "deaglek elo. hozom az aim palyakat"
+        },
+        "1": {
+          "label": "a pisztolykor penzfeldobas. hagyjuk",
+          "reply": "penzfeldobas amit mindig elbukunk"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Valaki a klánodból ma ace-t csinált: egy játékos egyedül lelőtte mind az öt ellenfelet egy körben. Az ace-ről hetekig beszélnek, és ha nagy ügyet csinálsz belőle, az mindenkit feldob.",
+      "say": {
+        "0": "ACE",
+        "1": "ot. OT. ujjakon szamoltam",
+        "2": "vki vagja ki egy fragmoviehoz"
+      },
+      "choices": {
+        "0": {
+          "label": "vagd ki. felkerul az oldalra",
+          "reply": "feltoltes 4 kb/s-sel. csutortokon talalkozunk"
+        },
+        "1": {
+          "label": "fizessunk rendes videotarhelyet ($10)",
+          "reply": "fent van. 3 megtekintes. kettot en"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Ma a(z) {{vs}} egyik játékosa ace-t csinált ellenetek: egyedül lelőtte mind az ötötöket egy körben. Fáj, és évekig benne lesz a highlight videójukban.",
+      "say": {
+        "0": "kaptunk egy ace-t",
+        "1": "en voltam az otodik. orokre benne vagyok a fragmoviejukban"
+      },
+      "choices": {
+        "0": {
+          "label": "mindenki kapott mar ace-t. most legalabb tudjuk a helyeiket",
+          "reply": "...ok. ez kicsit segit"
+        },
+        "1": {
+          "label": "soha tobbet. legkozelebb stackeljuk azt a bombahelyet",
+          "reply": "stack. en majd mindenki mogott allok"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} ma {{clutch}} clutchot nyert meg (utolsóként maradt életben, és mégis megnyerte a kört). A clutchok megfordítják a meccseket, a dicséret pedig önbizalmat ad.",
+      "say": {
+        "0": "{{clutch}} clutch amugy",
+        "1": "nem mintha vki szamolna. en igen"
+      },
+      "choices": {
+        "0": {
+          "label": "jeg az ereidben. durva",
+          "reply": "jeg. hideg. mint a szobam"
+        },
+        "1": {
+          "label": "szep clutchok. most mar ne te maradj utolsonak",
+          "reply": "bunko. jogos. bunko"
+        },
+        "2": {
+          "label": "a clutch jo buli. a visszaoles jobb",
+          "reply": "a visszaoles nem kerul bele a fragmoviekba"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} több kört is úgy nyert meg, hogy csak egy játékosuk maradt életben. Ha elbuktok egy 4v1-et vagy 3v1-et, az általában azt jelenti, hogy senki nem ölt vissza, és mindenki egyedül ment be.",
+      "say": {
+        "0": "olyan korokot buktunk amikben ELONYBEN voltunk",
+        "1": "4v1. NEGY egy ELLEN",
+        "2": "ki megy be egyedul egy 4v1-ben"
+      },
+      "choices": {
+        "0": {
+          "label": "uj szabaly: emberelonyben egyutt megyunk be",
+          "reply": "egyutt. mint egy csalad. egy lassu csalad"
+        },
+        "1": {
+          "label": "mindenki killre vadaszott. latszott",
+          "reply": "...aha"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Ez már {{streak}} győzelem zsinórban. A széria emeli a morált, de a jó sorozatban lévő klánok az edzéseken hajlamosak ellazulni.",
+      "say": {
+        "0": "{{streak}} zsinorban",
+        "1": "most mar jok vagyunk? de tenyleg jok?",
+        "2": "az egom kerdezi"
+      },
+      "choices": {
+        "0": {
+          "label": "jok vagyunk. csak igy tovabb",
+          "reply": "ego megetetve. kosz"
+        },
+        "1": {
+          "label": "addig vagyunk jok amig nem lazsalunk",
+          "reply": "mely. felirom a falra a fraglista melle"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "{{streak}} győzelem zsinórban. A(z) {{league}} ligában már rólatok beszélnek. Az, ahogy a fórumokon megnyilvánultok, alakítja a hírneveteket.",
+      "say": {
+        "0": "{{streak}} egymas utan",
+        "1": "valaki nyitott rolunk egy topikot. most egy kedveset",
+        "2": "eloszor fordul elo"
+      },
+      "choices": {
+        "0": {
+          "label": "irj be a topikba. maradj elegans",
+          "reply": "beirtam: 'gg mindenkinek akivel jatszottunk'. 40 valasz"
+        },
+        "1": {
+          "label": "ird be: 'meg csak most kezdjuk'",
+          "reply": "beirtam. most harom klan akar scrimelni velunk. hogy kinyirjanak"
+        },
+        "2": {
+          "label": "ne irj semmit. beszeljenek az eredmenyek",
+          "reply": "titokzatos. tetszik"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Utolsók vagytok a(z) {{league}} ligában. Ha utolsóként végeztek, egy osztállyal lejjebb eshettek, és a tabella alján lévő klánnak kell valami, amiben tovább hihet.",
+      "say": {
+        "0": "utolsok vagyunk",
+        "1": "gorgettem lefele a tabellan. es lefele. es ott voltunk",
+        "2": "otlet?"
+      },
+      "choices": {
+        "0": {
+          "label": "uj tervek a heten. atirom a playbookot",
+          "reply": "tiszta lap. imadom"
+        },
+        "1": {
+          "label": "egy gyozelemre vagyunk a kozeptol. EGYRE",
+          "reply": "egy gyozelem. egyig el tudok szamolni"
+        },
+        "2": {
+          "label": "oszinten, kierdemeltuk az utolso helyet",
+          "reply": "* {{name}} kilépett a #clan csatornáról... és visszajött. ez fájt"
+        }
+      }
+    },
+    "midTable": {
+      "context": "{{clans}} klánból a(z) {{place}}. helyen álltok: túl messze vagytok a csúcstól, hogy megnyerjétek a ligát, de az aljától is biztonságos távolságban. A tabella közepén töltött hetekben szokott elfogyni a motiváció.",
+      "say": {
+        "0": "{{place}}. hely",
+        "1": "nem jo, nem rossz. csak van",
+        "2": "mint egy bezs auto"
+      },
+      "choices": {
+        "0": {
+          "label": "hasznaljuk ki a heteket. teszteljunk terveket a kovi szezonra",
+          "reply": "laborszezon. hozom a vedoszemuveget"
+        },
+        "1": {
+          "label": "te dontesz: te valasztod mit gyakorlunk",
+          "reply": "inferno. mindig inferno"
+        },
+        "2": {
+          "label": "lehet hogy csak egy kozepes klan vagyunk",
+          "reply": "bezs megerositve"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "A szezon hajrájában a legjobb kettőben vagytok. Egy jó helyezés és a rájátszás feljebb vihet a(z) {{division}} osztályból. A nyomás egyes játékosokat feldob, másokat összetör.",
+      "say": {
+        "0": "top 2. szezon vege",
+        "1": "ha mindent megnyerunk feljutunk",
+        "2": "en meg semmin nem jutottam fel. meg letran se"
+      },
+      "choices": {
+        "0": {
+          "label": "nyerjunk meg mindent. meccsrol meccsre",
+          "reply": "egyesevel. mint a lepcso"
+        },
+        "1": {
+          "label": "elore unneplo pizza, a kasszabol ($20)",
+          "reply": "elounneplo pizza. meresz"
+        },
+        "2": {
+          "label": "ne beszeljunk rola. balszerencset hoz",
+          "reply": "* {{name}} háromszor lekopogja az asztalt"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "A(z) {{division}} osztály aljának közelében vagytok, és az utolsó klánok visszaeshetnek egy osztállyal. {{name}} aggódik, és egyenesen rákérdez.",
+      "say": {
+        "0": "kiesunk?",
+        "1": "nem azert masztam ki az openbol hogy visszamenjek",
+        "2": "legyel oszinte"
+      },
+      "choices": {
+        "0": {
+          "label": "nem, ha az utolso harombol kettot megnyerunk",
+          "reply": "harombol ketto. ok. ezt a matekot birom"
+        },
+        "1": {
+          "label": "ha kiesunk, visszajovunk. egyutt",
+          "reply": "egyutt. ok"
+        },
+        "2": {
+          "label": "lehet. jatssz jobban es nem fog",
+          "reply": "...vettem"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "A(z) {{division}} osztályban vagytok, a legfelsőben. Itt minden klánnak van szponzora, fórumos weboldala és oka arra, hogy legyőzzön titeket. A nyomás ezzel jár.",
+      "say": {
+        "0": "invite osztaly. bejutottunk",
+        "1": "a tobbi klannak sajat logos egerpadja van",
+        "2": "nekunk egy post-itunk"
+      },
+      "choices": {
+        "0": {
+          "label": "a kassza fizet rendes logos egerpadokat ($40)",
+          "reply": "logos egerpad. mindjart sirok"
+        },
+        "1": {
+          "label": "post-ittel verjuk meg oket. ez a mi stilusunk",
+          "reply": "post-it klan. orok eselytelenek"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} szétszedett titeket az Openben, a legalsó osztályban. Jobb játékosok néha új klánt csinálnak, hogy itt lent könnyű győzelmeket farmoljanak (smurfölés). Ha nyilvánosan panaszkodsz, hírnevet veszítesz; ha elengeded, tiszta marad a nevetek.",
+      "say": {
+        "0": "{{vs}} smurfok. 100%",
+        "1": "harmuknak ugyanaz a celkereszt configja",
+        "2": "uj jatekos nem ilyen jo"
+      },
+      "choices": {
+        "0": {
+          "label": "rakd ki a liga forumra",
+          "reply": "topik kint. 'SMURFOK??' a cimben"
+        },
+        "1": {
+          "label": "hagyd. majd a Mainben talalkozunk",
+          "reply": "main. persze. rogton a lottonyeremeny utan"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Mindjárt vége a szezonnak, és rájátszást érő helyen vagytok. A következő meccs, {{nextVs}} ellen, eldöntheti. Ilyenkor a klánok gyakran beiktatnak egy plusz edzésestét.",
+      "say": {
+        "0": "ott a rajatszas",
+        "1": "kovetkezo: {{nextVs}}",
+        "2": "plusz edzes a heten?"
+      },
+      "choices": {
+        "0": {
+          "label": "plusz este. mindenki venten 8-kor",
+          "reply": "vent 8-kor. ebreszto beallitva"
+        },
+        "1": {
+          "label": "pihenjetek. a munkat mar elvegeztuk",
+          "reply": "pihenek. agresszivan"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Kiejtettétek a(z) {{vs}} klánt a kupából. A kupák rövidek és őrültek, és egy jó menetelés hírnevet és nézőket hoz.",
+      "say": {
+        "0": "kupamenetel bebi",
+        "1": "meg hany kor amig nyerunk valami csillogot"
+      },
+      "choices": {
+        "0": {
+          "label": "rakd ki az agrajzot az oldalra",
+          "reply": "agrajz kint. a nevunk FELKOVER"
+        },
+        "1": {
+          "label": "meccsrol meccsre",
+          "reply": "unalmas. igaz. unalmas"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} kiejtett titeket a kupából. A ligatabellán ez semmit nem számít, de {{name}} személyes sértésnek vette.",
+      "say": {
+        "0": "kiestunk a kupabol",
+        "1": "nagyon akartam azt a trofeas gifet az oldalra"
+      },
+      "choices": {
+        "0": {
+          "label": "jovo honapban lesz masik kupa",
+          "reply": "ok. azert megcsinalom a gifet. biztos ami biztos"
+        },
+        "1": {
+          "label": "a kupa csak edzes agrajzzal",
+          "reply": "...edzes. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Legyőztétek a(z) {{vs}} klánt a LAN-on. A személyesen aratott győzelem nagyobbnak érződik: igazi közönség, igazi kézfogások, nincs lagra fogás.",
+      "say": {
+        "0": "nyertunk egy LAN-on",
+        "1": "egy masik csapatbol egy srac elkerte a szenzimet",
+        "2": "megmondtam neki. aztan elfelejtettem mennyi"
+      },
+      "choices": {
+        "0": {
+          "label": "csapatvacsora, a kassza fizet ($20)",
+          "reply": "burger. a legprofibb burgerek"
+        },
+        "1": {
+          "label": "menj fogj kezet veluk. az emberek eszreveszik",
+          "reply": "kezfogasok kiosztva. hatarozott. profi"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "{{vs}} legyőzött titeket a LAN-on. Személyesen kikapni, az utazás és a pénz után, jobban fáj; ma este csend lesz a hotelszobában.",
+      "say": {
+        "0": "azert utaztunk ide hogy kikapjunk",
+        "1": "hat. vezettunk. az en kocsimmal",
+        "2": "mindegy, a hotelben van medence"
+      },
+      "choices": {
+        "0": {
+          "label": "medence. most. nem dobjuk ki az utat",
+          "reply": "bombaugro verseny. klanrekord"
+        },
+        "1": {
+          "label": "demoelemzes a szobaban. tiz perc, aztan medence",
+          "reply": "tiz perc. merem az idot"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Legyőztétek a(z) {{vs}} klánt, a riválisotokat. A rivális elleni győzelem többet jelent a klánnak; hogy mennyire hangosan ünnepeltek, azon múlik, hogy a rivalizálás felforrósodik vagy lecsillapodik.",
+      "say": {
+        "0": "{{vs}} megverve",
+        "1": "ezt polora akarom"
+      },
+      "choices": {
+        "0": {
+          "label": "rakd ki az eredmenytablat a #find-a-scrim csatornara",
+          "reply": "kirakva. irnak. nagyon irnak"
+        },
+        "1": {
+          "label": "irj gg-t es gondold is komolyan",
+          "reply": "gg megvolt. elegans. minden masodpercet utaltam"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Kikaptatok a(z) {{vs}} klántól, a riválisotoktól. {{name}} ki nem állhatja őket, ez most személyes ügy.",
+      "say": {
+        "0": "pont tolluk. {{vs}}",
+        "1": "beirtak hogy 'ez' meg mielott betoltott az eredmenytabla",
+        "2": "utalok itt lenni"
+      },
+      "choices": {
+        "0": {
+          "label": "legkozelebb megverjuk oket. megigerem",
+          "reply": "szavadon foglak"
+        },
+        "1": {
+          "label": "ez csak egy jatek. hagyd az 'ez'-t",
+          "reply": "konnyu neked. szo szerint ez"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}}, a rivális {{newClan}} klánból, privátban ír neked. Bármit mondasz, lementik képernyőképre és körbeküldik: felszíthatja vagy lecsillapíthatja a rivalizálást.",
+      "say": {
+        "0": "hallom gyakoroltatok",
+        "1": "cuki"
+      },
+      "choices": {
+        "0": {
+          "label": "talalkozunk a szerveren",
+          "reply": "hozzatok beugrot. kettot is"
+        },
+        "1": {
+          "label": "sok sikert a szezonhoz. oszinten",
+          "reply": "...kosz? fura. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} eddig minden alkalommal legyőzött titeket. Egy ilyen mérleg befészkeli magát a játékosok fejébe, és ha megtöritek, az nagy dolog lenne.",
+      "say": {
+        "0": "0 gyozelem, csupa vereseg {{vs}} ellen",
+        "1": "asszem benne vannak a fejemben",
+        "2": "tuti benne vannak a fejemben. ingyen laknak ott"
+      },
+      "choices": {
+        "0": {
+          "label": "csinalunk egy tervet csak ellenuk",
+          "reply": "egy egesz terv. nekik. szemelyes"
+        },
+        "1": {
+          "label": "ez csak egy klan. ne adjatok nekik ekkora hatalmat",
+          "reply": "...ok. visszafoglalom a fejem"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} a rivális {{newClan}} klánból nyilvánosan scrimet kér. Abban a korban egy rivális elleni scrim azt jelentette, hogy megmutatod nekik a terveidet; ha nemet mondasz, az gyávaságnak tűnhet.",
+      "say": {
+        "0": "scrim ma este? 5v5 a ti szervereteken",
+        "1": "hacsak nem fostok lol"
+      },
+      "choices": {
+        "0": {
+          "label": "rivalisokkal nem scrimelunk. talalkozunk a ligaban",
+          "reply": "beszari. vettem. screenshotolva"
+        },
+        "1": {
+          "label": "a szezon utan, csak funbol",
+          "reply": "funbol? fura. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, aki haraggal távozott a klánotokból, és most a(z) {{newClan}} klánban játszik, látta a(z) {{us}}:{{them}} vereségeteket. Ha válaszolsz, a viszály tovább él; ha hallgatsz, lehűl.",
+      "say": {
+        "0": "{{us}}:{{them}} lol",
+        "1": "kar. regen volt egy jo entrytek"
+      },
+      "choices": {
+        "0": {
+          "label": "jol vagyunk. milyen a kispad nalatok?",
+          "reply": "lol. talalkozunk a ligaban"
+        },
+        "1": {
+          "label": "olvasd el es ne valaszolj",
+          "reply": "* {{name}} távol van: el van foglalva azzal hogy igaza van"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, a(z) {{vs}} legjobb játékosa ma este ({{k}} kill), a vereség után ír neked. Az, hogy mit válaszolsz, eldönti, hogyan látja az ő klánjuk a tiédet.",
+      "say": {
+        "0": "gg. ti jobban visszaoltetek mint mi",
+        "1": "a {{k}} killem semmit nem ert lol"
+      },
+      "choices": {
+        "0": {
+          "label": "te voltal a legjobb a szerveren",
+          "reply": "kosz. szoljatok az awposotoknak hogy jovok erte"
+        },
+        "1": {
+          "label": "{{k}} kill es vereseg. durva",
+          "reply": "hm. ok. talalkozunk a kovi szezonban"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} a lagot okolja a(z) {{us}}:{{them}} vereségért, nyilvánosan, a #find-a-scrim csatornán. A válaszoddal elegánsnak tűnhetsz, vagy balhét kezdhetsz.",
+      "say": {
+        "0": "<{{vs}}> {{them}}:{{us}} egy 200 pinges szerveren. persze. szep gyozelem sracok",
+        "1": "<{{vs}}> visszavago rendes szerveren vagy nem szamit"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. barmikor jatszunk a tieteken",
+          "reply": "<{{vs}}> ...ok. talan. majd meglatjuk"
+        },
+        "1": {
+          "label": "az eredmenytablan nincs ping oszlop",
+          "reply": "<{{vs}}> amugy van de mind1"
+        },
+        "2": {
+          "label": "ignorald",
+          "reply": "<{{vs}}> halo?? van itt valaki??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} egy „ez”-zel ünnepli a(z) {{them}}:{{us}} győzelmét a #find-a-scrim csatornán. Ha válaszolsz, figyelmet kapnak; a hallgatás az elegáns lépés.",
+      "say": {
+        "0": "<{{vs}}> {{them}}:{{us}}. ez",
+        "1": "<{{vs}}> ingyen gyozelem oszinten"
+      },
+      "choices": {
+        "0": {
+          "label": "ez a visszavagoig",
+          "reply": "<{{vs}}> lol majd meglatjuk"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "A(z) {{league}} adminjai szerint a(z) {{vs}} elleni meccsetek 20 percet késve kezdődött. Abban a korban a késésért figyelmeztetés járt, és a figyelmeztetések bekerültek a klán aktájába. Elismerni könnyű; vitatkozni hírnevedbe kerül.",
+      "say": {
+        "0": "[{{league}}] A(z) {{vs}} elleni meccsetek 20 perccel a kiírt időpont után kezdődött",
+        "1": "[{{league}}] Ez figyelmeztetés. Az ismételt figyelmeztetések bekerülnek a klán aktájába"
+      },
+      "choices": {
+        "0": {
+          "label": "a mi hibank. nem fordul elo tobbet",
+          "reply": "[{{league}}] Tudomásul vettük. Köszönjük a gyors választ"
+        },
+        "1": {
+          "label": "{{vs}} kesett, nem mi",
+          "reply": "[{{league}}] A demó mást mutat. A figyelmeztetés marad"
+        },
+        "2": {
+          "label": "a kassza vesz uj routert a leglassabb emberunknek ($10)",
+          "reply": "[{{league}}] Ezt nem kell tudnunk. Figyelmeztetés rögzítve"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "A(z) {{league}} kiírta a jövő heti pályát: {{nextMap}}. Azok a klánok, amelyek ráizgulnak a pályára, felkészülten jönnek; a többiek rögtönöznek.",
+      "say": {
+        "0": "[{{league}}] A jövő heti pálya: {{nextMap}}",
+        "1": "[{{league}}] A szervereken a liga configjának kell futnia. Sok sikert minden klánnak"
+      },
+      "choices": {
+        "0": {
+          "label": "a mi palyank. keszen allunk",
+          "reply": "[{{league}}] A visszaigazolások megérkeztek"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] A visszaigazolások megérkeztek"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "A(z) {{league}} adminjainak kevés az önkéntes, és a klánod segítségét kérték a vitás ügyekben. Nem fizetett, elviszi azokat az estéket, amiket a klán inkább edzéssel töltene, viszont tiszteletet hoz a szcénában.",
+      "say": {
+        "0": "[{{league}}] Önkéntes adminokat keresünk a szezon hátralévő részére",
+        "1": "[{{league}}] Felmerült a klánotok neve. Érdekel titeket?"
+      },
+      "choices": {
+        "0": {
+          "label": "persze, felaldozok par estet",
+          "reply": "[{{league}}] Üdv a csapatban. Kapsz egy @-ot a #league csatornán"
+        },
+        "1": {
+          "label": "most nem megy, bocs",
+          "reply": "[{{league}}] Semmi gond. Talán a jövő szezonban"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "A klánkasszában már csak ${{fund}} van. A kassza fizeti a játékszervert és a Ventet, és az a klán, amelyik nem tud fizetni, elveszíti a szerverét. Vagy beszáll valaki, vagy a gond megvárja.",
+      "say": {
+        "0": "a kasszaban ${{fund}} van",
+        "1": "a szerverszamla elobb jon mint a fizetes",
+        "2": "otletek amik nem arrol szolnak hogy eladom a kocsimat"
+      },
+      "choices": {
+        "0": {
+          "label": "mindenki bedob $5-t, osszesen $20",
+          "reply": "elkuldve. anyam kartyajarol. tudja. nagyjabol"
+        },
+        "1": {
+          "label": "$10-t en allok",
+          "reply": "fonok"
+        },
+        "2": {
+          "label": "majd jovo heten kitalaljuk",
+          "reply": "a szerverszamla udvozol"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "A klánkasszában ${{fund}} van. Az ott heverő pénz semmit nem csinál, de ez a biztonsági tartalékod is a szerverszámlákra és a LAN-utakra.",
+      "say": {
+        "0": "${{fund}} van a kasszaban",
+        "1": "gazdagok vagyunk",
+        "2": "vehetunk jakuzzit"
+      },
+      "choices": {
+        "0": {
+          "label": "klanpolo mindenkinek ($40)",
+          "reply": "xl-es meret. mindegyik. egy meret mindenkire jo"
+        },
+        "1": {
+          "label": "jobb jatekszerver a szezonra ($50)",
+          "reply": "uj szerver. 8 ms. erzem az elektronokat"
+        },
+        "2": {
+          "label": "felrerakjuk. a LAN nem ingyen van",
+          "reply": "felelos. unalmas. igaz"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "A neves klánoknak saját cuccuk volt: egérpad, matrica, logós póló. Előre pénzbe kerül, de a klán befutottnak látszik tőle.",
+      "say": {
+        "0": "mi lenne ha. klanos egerpad",
+        "1": "logo a sarokban. visszafogottan",
+        "2": "vagy oriasi. az oriasi is jo"
+      },
+      "choices": {
+        "0": {
+          "label": "rendelj tizet ($35)",
+          "reply": "megrendelve. hat het szallitas. hajoval jon gondolom"
+        },
+        "1": {
+          "label": "ha nyertunk valamit",
+          "reply": "motivacio feloldva"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Egy kis számítógépbolt tulajdonosa meglátta a(z) {{clan}} klánt a liga oldalán, és $15-t ajánl, ha megköszönitek a boltot a klánoldalon. Kis pénz, de pénz; egyes játékosok szerint ez olcsónak tűnik.",
+      "say": {
+        "0": "hali. en viszem a megabyte mike's-t, a pc boltot a plaza mellett",
+        "1": "$15 ha kiirjatok a klanoldalra hogy 'koszonet a megabyte mike's-nak'. egyszeri dolog"
+      },
+      "choices": {
+        "0": {
+          "label": "all az alku ($15)",
+          "reply": "szuper. az unokaocsem szerint ti 'egesz jok' vagytok. nagy dicseret"
+        },
+        "1": {
+          "label": "kosz nem, az oldal tiszta marad",
+          "reply": "jogos. az ajanlat all ha meggondolod magad"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "A Ventrilo-szervereteken csak 8 hely van, és a nézőnek bejövő haverokat folyton kidobja. A hangchaten beszélik meg a klánok a taktikát; egy nagyobb szerver egyszeri bővítés a kasszából.",
+      "say": {
+        "0": "megint tele a vent",
+        "1": "8 hely. 6-an vagyunk es kettonk valakinek az ocsse",
+        "2": "20 helyre bovites $12"
+      },
+      "choices": {
+        "0": {
+          "label": "bovitsd ($12)",
+          "reply": "20 hely. elfer a varos osszes kisocsse"
+        },
+        "1": {
+          "label": "rugd ki a kisocsseket",
+          "reply": "kesz. az egyik kempernek nevezett. faj"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Az eseménynek otthont adó netkávézó $40-t adott a klánodnak, amiért megtöltöttétek a helyet haverokkal. A kasszába téve fedezi a jövőbeli számlákat és utakat; ha szétosztjátok, a játékosok most örülnek.",
+      "say": {
+        "0": "a kavezos srac adott $40-t",
+        "1": "azt mondja tobb embert hoztunk mint a pizza",
+        "2": "kassza vagy szetosztjuk?"
+      },
+      "choices": {
+        "0": {
+          "label": "a kasszaba ($40)",
+          "reply": "akkor kassza. felelos"
+        },
+        "1": {
+          "label": "osszatok szet. vegyetek magatoknak valamit",
+          "reply": "$8 fejenkent. egerpadot veszek. egy jot"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "A klánod hírneve most gyanús. Abban a korban ez kevesebb scrimpartnert és rólatok szóló fórumtopikokat jelentett. Rendbe hozni csak látható jó viselkedéssel lehet.",
+      "say": {
+        "0": "ma harom klan mondott nemet egy scrimre",
+        "1": "az egyik irta hogy 'lol nem' aztan meg egyszer hogy 'nem'",
+        "2": "hirnev problemank van"
+      },
+      "choices": {
+        "0": {
+          "label": "nyilvanos bocsanatkero topik. kifogasok nelkul",
+          "reply": "kirakva. ketten irtak hogy 'respect'. kezdetnek jo"
+        },
+        "1": {
+          "label": "kit erdekel mit gondolnak",
+          "reply": "* {{name}} módosította a témát: „kit erdekel (minket egy kicsit)”"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Végre legyőztétek a(z) {{vs}} klánt, amely eddig rendre elvert titeket, és {{name}} vezetett {{k}} killel. Az ilyen győzelmek megváltoztatják, hogyan látja magát a klán.",
+      "say": {
+        "0": "{{vs}} megverve",
+        "1": "MI vertuk meg oket: {{vs}}",
+        "2": "vki nezze meg hogy nem crashelt-e a szerver es sorsolt nyertest"
+      },
+      "choices": {
+        "0": {
+          "label": "te vittel minket. az mind te voltal",
+          "reply": "nagyreszt en voltam. kosz hogy eszrevetted"
+        },
+        "1": {
+          "label": "mostantol ilyenek vagyunk. jegyezzetek meg",
+          "reply": "* a téma módosult: „megvertuk oket: {{vs}}. nezz utana”"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Ma este több százan nézték a meccseteket HLTV-n. A közönség hírnevet és szponzori figyelmet hoz, egyes játékosok viszont lefagynak, ha tudják, hogy nézik őket.",
+      "say": {
+        "0": "ma tomeg volt a hltv-n",
+        "1": "valaki a chatben 'az a beteg'-nek hivott",
+        "2": "beirom az oneletrajzomba"
+      },
+      "choices": {
+        "0": {
+          "label": "koszond meg a nezoknek a hirben",
+          "reply": "kirakva. valaki visszairt hogy 'ki'. klasszikus"
+        },
+        "1": {
+          "label": "jatssz ugy mintha senki nem nezne",
+          "reply": "senki nem nez. csak 400 ember"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Egy meccs miatt elrángattad egy esküvőről",
+      "1": "Azt mondtad, élvezze az esküvőt",
+      "2": "Hagytad, hogy Ventről DJ-zzen az esküvőn"
+    },
+    "flashBug": {
+      "0": "Kiálltál mellette a flashbugos topikban",
+      "1": "Elkérted a demót egy flashbug miatt",
+      "2": "Megmondtad neki, hogy hagyja a flashbugos helyet"
+    },
+    "newConfig": {
+      "2": "Írtál mindenkinek egy tiszta configot"
+    },
+    "cafeClosing": {
+      "0": "Kifizetted az estéjét a netkávézóban",
+      "2": "Megpróbáltad beszervezni a kávézó tulaját"
+    },
+    "steamSwitch": {
+      "0": "Segítettél neki túlélni a Steamre váltást",
+      "1": "Steam-segítő estét tartottál Venten"
+    },
+    "sourceOut": {
+      "1": "Hagytad, hogy kipróbálja a Source-ot, csak úgy",
+      "2": "Megfenyegettél mindenkit, aki kipróbálja a Source-ot"
+    },
+    "tkApology": {
+      "other0": "Nevetve elintéztél egy teamkillt a klán kedvéért",
+      "1": "Megmondtad neki, hogy figyeljen a sprayre",
+      "other2": "Őt hibáztattad, amiért belesétált egy spraybe"
+    },
+    "comebackHype": {
+      "0": "Azt mondtad, ebben a klánban senki nem adja fel",
+      "1": "Legközelebb jobb kezdést akartál"
+    },
+    "slumpTalk": {
+      "1": "Hullámvölgyben új terveket ígértél"
+    },
+    "starHumble": {
+      "1": "Azt mondtad, ő a legjobb a szerveren"
+    },
+    "worstNight": {
+      "0": "Kiálltál mellette egy rossz este után",
+      "1": "Elküldted, hogy nézze meg a saját demóját"
+    },
+    "clutchBrag": {
+      "0": "Kinevezted clutchkirálynak",
+      "2": "Szerencsének nevezted a clutchát"
+    },
+    "openerHero": {
+      "0": "Megdicsérted a nyitó killjeit",
+      "1": "Megkérted, hogy várja meg a visszaölést"
+    },
+    "firstDeadAgain": {
+      "0": "Azt mondtad, van mersze elsőként bemenni",
+      "1": "Megkérted, hogy egy darabig másodikként menjen",
+      "2": "Azt mondtad, ő a probléma"
+    },
+    "hotHand": {
+      "0": "Azt mondtad, vigye a csapatot, amíg lángol"
+    },
+    "lostAim": {
+      "0": "Adtál neki egy szabad estét, hogy összeszedje magát",
+      "1": "Kezdőként tartottad, amikor kételkedett magában",
+      "2": "Aim_mapeztél vele"
+    },
+    "benchAnalyst": {
+      "0": "Kinevezted a klán demófelderítőjének",
+      "1": "Azt mondtad, eljön az ő ideje is"
+    },
+    "awpEnvy": {
+      "0": "Hagytad, hogy kipróbálja az AWP-t",
+      "other0": "Egy scrimre odaadtad másnak az AWP-jét",
+      "1": "Nem engedted az AWP közelébe",
+      "other1": "Nála hagytad az AWP-t"
+    },
+    "anchorBored": {
+      "0": "A liga legjobb anchorjának nevezted",
+      "1": "Új posztot ajánlottál neki"
+    },
+    "lurkerAlone": {
+      "1": "Megkérted, hogy közelebb lurkoljon",
+      "2": "Rábíztad a lurk időzítését"
+    },
+    "flashThanks": {
+      "0": "Megköszöntetted a klánnal a flasheket",
+      "1": "Azt mondtad, a flash csak a dolga"
+    },
+    "spotFeud": {
+      "0": "Megkapta tőled a pozíciót, amit akart",
+      "other0": "Elvetted a pozícióját és másnak adtad",
+      "1": "Azt mondtad, valaki jobban játssza a pozícióját",
+      "other1": "Azt mondtad, ő jobban játssza azt a pozíciót"
+    },
+    "duoRequest": {
+      "0": "Párt adtál mellé a B-n",
+      "other0": "Párba tetted vele a B-n"
+    },
+    "ventInsult": {
+      "0": "Kiálltál mellette Venten",
+      "other0": "Megmondtad neki, hogy hagyja abba a flame-elést",
+      "1": "Elengedted a füled mellett, amikor flame-elték"
+    },
+    "headsetDead": {
+      "0": "Vettél neki headsetet a kasszából",
+      "2": "Kölcsönadtad neki a régi headsetedet"
+    },
+    "opticalMouse": {
+      "1": "Azt mondtad, előbb tesztelje az új egeret"
+    },
+    "lcdDebate": {
+      "other0": "A CRT ellen álltál ki",
+      "other1": "A CRT mellett álltál ki"
+    },
+    "examWeek": {
+      "0": "Hagytad, hogy egy meccs helyett tanuljon",
+      "1": "Rávetted, hogy a vizsgák alatt is játsszon",
+      "2": "Felajánlottad, hogy Venten tanulsz vele"
+    },
+    "nightShift": {
+      "0": "Igazodtál az éjszakai műszakjaihoz",
+      "1": "Megkérted, hogy azért jöjjön el edzésre"
+    },
+    "newJob": {
+      "0": "Megünnepelted az új munkahelyét",
+      "2": "Viccelődtél, hogy most már szponzorálhatja a klánt"
+    },
+    "birthday": {
+      "0": "Szülinapi ajándékot vettél neki",
+      "2": "Alig vetted észre a szülinapját"
+    },
+    "schoolNight": {
+      "0": "Hosszabbítás után ágyba küldted"
+    },
+    "movingHouse": {
+      "0": "Hagytad kimaradni, amíg költözött",
+      "1": "Költözés közben netkávézóból játszattad"
+    },
+    "partnerUltimatum": {
+      "0": "A párkapcsolatát tetted az első helyre",
+      "1": "Meghívtad a párját Ventre",
+      "2": "Azt mondtad, a klán mindennél előbbre való"
+    },
+    "lastSeasonTalk": {
+      "0": "Trófeát ígértél neki, mielőtt visszavonul",
+      "1": "Azt mondtad, ő látja a legjobban a játékot"
+    },
+    "teenProud": {
+      "0": "Azt mondtad neki, hogy kezd jó lenni",
+      "1": "Kihívtad, hogy csinálja meg háromszor"
+    },
+    "nicknameGiven": {
+      "0": "Elnevezted falnak",
+      "1": "Elnevezted szerencsésnek"
+    },
+    "carriedClaim": {
+      "other0": "Hagytad, hogy cipeltnek nevezzék",
+      "1": "Rászóltál, amiért flame-elt egy csapattársat",
+      "other1": "Kiálltál mellette, amikor flame-elték"
+    },
+    "quietIdea": {
+      "0": "Kipróbáltad az ötletét",
+      "1": "Lesöpörted az ötletét"
+    },
+    "demoHomework": {
+      "0": "Komolyan vetted a demójegyzeteit",
+      "1": "Figyelmen kívül hagytad a demójegyzeteit"
+    },
+    "callsIgnored": {
+      "0": "Mindenki előtt kiálltál a callolásai mellett",
+      "1": "A callolásait hibáztattad"
+    },
+    "soundboard": {
+      "1": "Betiltottad a soundboardját",
+      "2": "Győzelmek után maradhatott a soundboard"
+    },
+    "wantMeHere": {
+      "0": "Azt mondtad neki, hogy ide tartozik",
+      "1": "Azt mondtad, dolgozzon meg a helyéért",
+      "2": "Azt mondtad, szóljon, ha ki akar szállni"
+    },
+    "bestClan": {
+      "1": "Azt mondtad, miatta jó a klán"
+    },
+    "neverAsked": {
+      "0": "Megígérted, hogy lesz beleszólása",
+      "1": "Azt mondtad, te döntesz"
+    },
+    "pistolHero": {
+      "0": "Kinevezted pisztolyspecialistának"
+    },
+    "headshotHabit": {
+      "0": "Megkérted, hogy tanítsa meg a célkereszt-elhelyezést"
+    },
+    "warmupRoutine": {
+      "0": "Kötelezővé tetted a bemelegítést"
+    },
+    "skipPractice": {
+      "1": "Rábeszélted, hogy eljöjjön edzésre",
+      "2": "Az edzés miatt a posztjával fenyegetted"
+    },
+    "aimMapGrind": {
+      "0": "Észrevetted, mennyit gyakorolja az aimet",
+      "2": "Azt mondtad, pihentesse a csuklóját"
+    },
+    "benchVsCold": {
+      "0": "Kezdőként játszattad egy formán kívüli kezdő helyett",
+      "1": "A kispadon hagytad",
+      "2": "Kezdőhelyet ígértél neki egy jó scrimért"
+    },
+    "stickyKeys": {
+      "0": "Új billentyűzetet vettél neki"
+    },
+    "starTooGood": {
+      "0": "Megígérted, hogy együtt léptek feljebb",
+      "1": "Azt mondtad, nagyon sajnálnád, ha elmenne",
+      "2": "Azt mondtad, menjen, ha akar"
+    },
+    "rageQuitPub": {
+      "0": "Azt mondtad, vereség után vegyen egy nagy levegőt",
+      "2": "Azt mondtad, szedje rendbe a pubos chatelését"
+    },
+    "showoffBhop": {
+      "1": "Betiltottad az ugrálós lövéseket a meccseken"
+    },
+    "czRelease": {
+      "1": "Hagytad, hogy funból Condition Zerózzon",
+      "2": "Azt mondtad, törölje le a Condition Zerót"
+    },
+    "netcodePatch": {
+      "0": "A patchet hibáztattad, nem az aimjét",
+      "1": "Egy patch miatt aim_mapre küldted"
+    },
+    "magicRates": {
+      "2": "Belementél, hogy kipróbáljátok a rate-elméletét"
+    },
+    "noDemo": {
+      "0": "Mindenkivel bebindeltetted a demógombot"
+    },
+    "ventVsTeamspeak": {
+      "1": "Az ő gépére bíztad a klán hangchatjét"
+    },
+    "mircScript": {
+      "0": "Feltetted a mIRC-scriptjét a klánbotra",
+      "2": "Lelőtted a mIRC-scriptjét"
+    },
+    "findClanLurker": {
+      "0": "Kiabálás helyett megkérdezted, mi a baj",
+      "1": "Kiléptetted a #findclan csatornáról"
+    },
+    "siteRedesign": {
+      "0": "Kifizetted az oldala tárhelyét",
+      "2": "Azt mondtad, senki nem olvassa a klánoldalt"
+    },
+    "predictionLow": {
+      "0": "Célt csináltál a tippből"
+    },
+    "forumFlamewar": {
+      "1": "Azt mondtad, hagyja abba a fórumos balhét",
+      "2": "Segítettél neki stílusosan lezárni egy flame-háborút"
+    },
+    "fragMovie": {
+      "0": "Támogattad a fragmovie-ját",
+      "1": "Félretetted a fragmovie-ját"
+    },
+    "xfireHours": {
+      "2": "Azt mondtad, a klánnal gyakoroljon"
+    },
+    "myspaceTopEight": {
+      "other0": "Megváltoztattad vele a MySpace Top 8-ját",
+      "other1": "Megvédted a macskáját"
+    },
+    "mrFifteen": {
+      "1": "Azt mondtad, MR15-ben ossza be az erejét"
+    },
+    "mapPoolOut": {
+      "0": "Segítettél megtalálni a helyét az új pályán"
+    },
+    "wallhackHunch": {
+      "1": "A kinézését hibáztattad, nem csalást"
+    },
+    "customSkin": {
+      "1": "Hagytad, hogy megtartsa a lángoló AWP-skint"
+    },
+    "pausedRound": {
+      "0": "Azt mondtad, húzza ki a telefont",
+      "1": "Nem őt hibáztattad a szünetért"
+    },
+    "dialUp": {
+      "0": "Kifizetted az internetét"
+    },
+    "crtOrLcd": {
+      "1": "Kiálltál az LCD-vásárlása mellett"
+    },
+    "demoReview": {
+      "0": "Demóelemző estét tartottál"
+    },
+    "lunchBet": {
+      "0": "Megígérted, hogy megnyeritek neki az ebédfogadást",
+      "1": "Azt mondtad, ne fogadjon a klánra"
+    },
+    "betaStories": {
+      "0": "Elkérted a régi bétás sztorikat"
+    },
+    "ircBanned": {
+      "0": "Elintézted, hogy feloldják a banját a #league csatornán",
+      "1": "Letöltetted vele a csatornabant"
+    },
+    "blowoutWin": {
+      "0": "Bemutatónak nevezted az estéjét",
+      "1": "Azt mondtad, egy kiütés ugyanannyit ér, mint egy 16:14"
+    },
+    "blowoutLoss": {
+      "1": "Visszaküldted a klánt az alapokhoz"
+    },
+    "oneRoundAway": {
+      "0": "Azt mondtad, a szoros vereség mindenkié",
+      "1": "Azt mondtad, ne haljon meg mindig elsőként",
+      "2": "Őt hibáztattad egy szoros vereségért"
+    },
+    "overtimeWin": {
+      "0": "A szezon legjobb estéjének nevezted",
+      "1": "Legközelebb rendes játékidőben akartad a győzelmet"
+    },
+    "pistolKing": {
+      "0": "Kinevezted glockkirálynak"
+    },
+    "pistolsLost": {
+      "0": "Belementél egy pisztolyos edzésestébe"
+    },
+    "gotAced": {
+      "0": "Felvidítottad, miután ace-t kapott",
+      "1": "Megígérted, hogy stackelitek azt a bombahelyet"
+    },
+    "clutchMachine": {
+      "0": "Megdicsérted a clutchait",
+      "1": "Azt mondtad, ne ő maradjon utolsóként életben"
+    },
+    "theirClutches": {
+      "0": "Szabályt hoztál: előnyben együtt mentek"
+    },
+    "winStreak": {
+      "1": "Figyelmeztetted, hogy ne bízza el magát"
+    },
+    "lastPlace": {
+      "0": "Utolsó helyen új megközelítést ígértél"
+    },
+    "midTable": {
+      "1": "Rábíztad, mit gyakoroljatok"
+    },
+    "relegationFear": {
+      "0": "Tervet adtál neki a bennmaradáshoz",
+      "1": "Megígérted, hogy kiesés esetén is együtt maradtok"
+    },
+    "playoffPush": {
+      "0": "Plusz edzést hívtál össze a rájátszásra"
+    },
+    "cupExit": {
+      "0": "Megígérted, hogy jövő hónapban lesz másik kupa"
+    },
+    "lanLoss": {
+      "1": "Együtt elemeztétek a LAN-os vereséget"
+    },
+    "derbyLoss": {
+      "0": "Megígérted, hogy legközelebb megveritek őket: {{vs}}"
+    },
+    "rivalCurse": {
+      "0": "Külön tervet ígértél {{vs}} ellen"
+    },
+    "upsetWin": {
+      "0": "Azt mondtad, ő vitte a meglepetésgyőzelmet"
+    },
+    "hltvCrowd": {
+      "1": "Azt mondtad, ne foglalkozzon a közönséggel"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} mar sir a forumukon",
+      "1": "screenshot vagy nem tortent meg",
+      "2": "mar az eredmenytablakban. bekeretezve. hatterkep"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "aha. aludjunk ra egyet. edzes szerdan"
+    },
+    "steamDown": {
+      "0": "megint all a steam",
+      "1": "ez feature. jellemet epit",
+      "2": "az en jellemem mar teljesen megepult kosz"
+    },
+    "ventPassword": {
+      "0": "ki valtoztatta meg a vent jelszot",
+      "1": "benne van a topicban. mindig is benne volt a topicban"
+    },
+    "hltvWatchers": {
+      "0": "ma neztek minket hltv-n",
+      "1": "szia anya"
+    },
+    "mapPoolMoan": {
+      "0": "utalom ezt: {{map}}",
+      "1": "ezt minden palyara mondod"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke a mi szerverunk, kell 1 beugro, smurf ne",
+      "1": "barki, barmilyen palya, barmikor. pls"
+    },
+    "overtimeNerves": {
+      "0": "meg mindig remeg a kezem a hosszabbitastol",
+      "1": "az enyem mar nem. most zsibbad. az jobb?"
+    },
+    "starRelax": {
+      "0": "{{k}} kill es anyam meg igy is megkerdezte hogy megirtam-e a leckemet",
+      "1": "es megirtad?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. vegig ki volt kapcsolva a monitorom",
+      "1": "tenyleg?",
+      "2": "most mar igen"
+    },
+    "clutchReplay": {
+      "0": "meg mindig remegek attol a clutchtol",
+      "1": "vegig dudoltal venten az egesz korben",
+      "2": "az a clutch dalom. ne kerdezd"
+    },
+    "benchSnacks": {
+      "0": "nezonek lenni durva volt. megettem egy egesz zacsi chipset",
+      "1": "legkozelebb hozz az egesz csapatnak"
+    },
+    "vetBack": {
+      "0": "regen 1.3-ban nem volt smoke",
+      "1": "1.3-ban volt smoke",
+      "2": "nem HASZNALTUNK smoke-ot. az mas"
+    },
+    "jokerHomework": {
+      "0": "vki tudja mi az a koszinusz",
+      "1": "egy koszos szinusz"
+    },
+    "awperSpot": {
+      "0": "uj awp helyet akarok",
+      "1": "6 awp helyed van",
+      "2": "7-et akarok"
+    },
+    "entryCount": {
+      "0": "hanyszor haltam meg elsonek ma. ne valaszoljatok",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "mennyi az ido",
+      "1": "alvasido",
+      "2": "meg egy pubra van ido"
+    },
+    "hotFormMood": {
+      "0": "a hangulat ebben a klanban most",
+      "1": "tokeletes. ne kiabald el"
+    },
+    "lowMoodChat": {
+      "0": "csak en erzem vagy mindenki kicsit kivan",
+      "1": "nem vagyunk kivan. faradtak vagyunk. az mas. az edzes marad"
+    },
+    "mousepadTalk": {
+      "0": "uj egerpad. akkora mint az asztalom",
+      "1": "mekkora az asztalod",
+      "2": "most mar egerpad"
+    },
+    "nameChange": {
+      "0": "gondolkodom hogy nevet valtok",
+      "1": "mire",
+      "2": "ugyanerre csak mindket oldalan xX"
+    },
+    "headsetEcho": {
+      "0": "valakinek visszhangzik a mikje venten",
+      "1": "en vagyok. a furdoben ulok. itt csendesebb"
+    },
+    "parentsCall": {
+      "0": "brb vacsora",
+      "1": "ezt a 3. korben mondtad. most 22. kor van"
+    },
+    "cleanSheet": {
+      "0": "{{us}}:{{them}}. ez egyaltalan meccs volt?",
+      "1": "maradj szereny",
+      "2": "{{them}} koron at szereny voltam"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}:{{them}}. tegyunk ugy mintha meg se tortent volna?",
+      "1": "nem. demoelemzes szerdan"
+    },
+    "aceCall": {
+      "0": "most acet csinaltam?",
+      "1": "most acet csinaltal",
+      "2": "felrakom az oldalra. a fejlecbe. orokre"
+    },
+    "tkJoke": {
+      "0": "ket teamkill ma. most mar ffa-t jatszunk?",
+      "1": "csak szerdankent"
+    },
+    "pistolsLost": {
+      "0": "megint buktuk mindket pisztolykort",
+      "1": "a pisztolykor penzfeldobas. a mi penzunk el van atkozva"
+    },
+    "closeOne": {
+      "0": "{{us}}:{{them}}. a szivem ezt nem birja",
+      "1": "kb 30 vagy",
+      "2": "na ugye. oreg a szivem"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "megszolalt! a csendes megszolalt!"
+    },
+    "fanMoment": {
+      "0": "ez a klan a het legjobb resze",
+      "1": "nyalas. nekem is"
+    },
+    "practiceNote": {
+      "0": "edzes szerdan. este 8. mindenki",
+      "1": "lehet fel 9?",
+      "2": "lehet 8"
+    },
+    "crosshairTalk": {
+      "0": "milyen szinu celkeresztet hasznaltok",
+      "1": "zold. ahogy a termeszet akarta",
+      "2": "cian banda. mi jobban latunk"
+    },
+    "vetBackPain": {
+      "0": "3 orat ultem ebben a szekben es most hangokat ad ki a hatam",
+      "1": "a szek is hangokat ad ki"
+    },
+    "streakWin": {
+      "0": "{{streak}} zsinorban. most mar igazi klan vagyunk",
+      "1": "mindig is igazi klan voltunk. csak vesztettunk"
+    },
+    "teenCurfew": {
+      "0": "apam szerint hetkoznap 11-kor kikapcsol a gep",
+      "1": "akkor 10:59-ig nyerunk"
+    },
+    "hsCount": {
+      "0": "hany fejlovesem volt",
+      "1": "kevesebb mint hiszed, tobb mint amit erdemelsz"
+    },
+    "awperDrop": {
+      "0": "vki dobjon nekem egy fegyot a kovi ecoban",
+      "1": "fegyot? a mult korben egy FLASHT dobtam neked"
+    },
+    "supportFlashed": {
+      "0": "ki flashelt be a 9. korben",
+      "1": "az pop flash volt. az ellenfelnek. te odanezt"
+    },
+    "coldNight": {
+      "0": "az aimem szabin van",
+      "1": "majd kuld egy kepeslapot"
+    },
+    "nervesBefore": {
+      "0": "mar most izgulok a kovetkezo meccs miatt: {{nextVs}}",
+      "1": "az hat nap mulva lesz",
+      "2": "en korai izgulos vagyok"
+    },
+    "lurkJoke": {
+      "0": "hol volt a lurkerunk a 14. korben",
+      "1": "meg mindig lurkol. kuldjetek segitseget"
+    },
+    "czBotsJoke": {
+      "0": "egy orat cz-ztem. egy Ringo nevu bot lekeselt",
+      "1": "Ringo jobb mint az open osztaly fele"
+    },
+    "patchNotes": {
+      "0": "a patch notes szerint 'javitottak nehany exploitot'",
+      "1": "melyikeket",
+      "2": "nem irtak. az az exploit"
+    },
+    "ratesArgument": {
+      "0": "egesz meccsen rosszak voltak a rate-jeim. updaterate 20 volt",
+      "1": "szoval diavetitest jatszottal. ez megmagyarazza a 8. kort"
+    },
+    "hltvLurkers": {
+      "0": "valaki a hltv chatben azt irta hogy az awposunk 'egesz jo'",
+      "1": "bekeretezem"
+    },
+    "ventEcho": {
+      "0": "akinek hangszorobol szol a vent. ketszer hallom magam",
+      "1": "nem en vagyok",
+      "2": "mindig te vagy"
+    },
+    "mircAway": {
+      "0": "* távol van: eszik (3 napja)",
+      "1": "az away uzenet regebbi mint a klanunk"
+    },
+    "findRingerChan": {
+      "0": "ma este beugrok barkinek. awp vagy rifle. 60 ping",
+      "1": "be tudsz ugrani nekunk 9-kor",
+      "2": "fel 10-kor tudok. 9-kor vacsi"
+    },
+    "pcwSpam": {
+      "0": "pcw 5v5 nuke/train a mi srv-unk, csak high skill, noobok ne, lag ne, siras ne",
+      "1": "szoval senki"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} beirt a vendegkonyvunkbe. csak annyi hogy 'mazli'",
+      "1": "16-szor mazli. elfogadjuk"
+    },
+    "siteDown": {
+      "0": "all a klanoldal",
+      "1": "savszel limit. valaki hotlinkelte a logonkat egy forumon. hiresek vagyunk"
+    },
+    "newsBlurb": {
+      "0": "a fragwire irt egy sort rolunk hogy megvertuk oket: {{vs}}",
+      "1": "egy sort?",
+      "2": "hosszu sor"
+    },
+    "fragMovieSong": {
+      "0": "fragmovie zene szavazas: rock vagy techno",
+      "1": "techno. minden fejlovesnel basszus drop",
+      "2": "fel vagy veve"
+    },
+    "xfireNudge": {
+      "0": "az xfire szerint hajnali 4-kor cs-zel",
+      "1": "az xfire egy spicli"
+    },
+    "myspaceSong": {
+      "0": "a myspace-emen mar a klanhimnuszunk szol",
+      "1": "van himnuszunk?"
+    },
+    "lanCableHunt": {
+      "0": "kinel van a hosszu lan kabelem",
+      "1": "a kek?",
+      "2": "nalam van a kek. azzal van kitamasztva az ablakom"
+    },
+    "cafeTea": {
+      "0": "a netkavezo 85hz-es monitorokra valtott",
+      "1": "a tea viszont meg mindig szar"
+    },
+    "mr12Nostalgia": {
+      "0": "mr12-ben ennek mar egy oraja vege lenne",
+      "1": "mr12-ben mar egy oraja kikaptunk volna"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Emlékeztető: az idei szezon pályapoolja kint van az oldalon. Egyéni pályák nem engedélyezettek"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Emlékeztető: pause nincs, silent plant nincs, a demókat 48 óráig meg kell őrizni, vitás ügyekben csak az adminokhoz forduljatok"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Kint vannak a heti beosztások. A meccsek vasárnap 21 órakor kezdődnek, hacsak a két csapat másképp nem egyezik meg",
+      "1": "es igen, 21 ora a TI idozonatokban. ne kerdezzetek tobbet"
+    },
+    "smurfTalk": {
+      "0": "az open tele van smurfokkel ebben a szezonban",
+      "1": "vagy csak szarok vagyunk. en a smurfoket jobban szeretem"
+    },
+    "wallTalk": {
+      "0": "tudta hol vagyok. minden korben",
+      "1": "minden korben ugyanott voltal"
+    },
+    "sprayWar": {
+      "0": "valaki atsprayelte a sprayunket a t spawnon",
+      "1": "MIVEL",
+      "2": "egy siro baba kepevel. rajta a klanjelzesunk"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Egyedi játékosmodellek és skinek ligameccseken nem engedélyezettek. Csak az alapértelmezettek"
+    },
+    "dialupLag": {
+      "0": "a hugom felvette a telefont kor kozben. ledobott",
+      "1": "egyes orszagokban ezzel zold asztalnal bukod a meccset"
+    },
+    "demoCorrupt": {
+      "0": "a demom 0 kb",
+      "1": "megint a fomenut rogzitetted"
+    },
+    "lanFoodPlan": {
+      "0": "lan kajaterv: pizza, meg tobb pizza, egy banan az egeszseg miatt",
+      "1": "en megeszem a banant. a csapatert"
+    },
+    "lanNerves": {
+      "0": "nagyon hangos a lan terem",
+      "1": "nem hangos, az a szived"
+    },
+    "qualifierBrackets": {
+      "0": "kint vannak az agrajzok",
+      "1": "a halalcsoportban vagyunk. mindig a halalcsoport"
+    },
+    "tsVsVent": {
+      "0": "a teamspeak jobb mint a vent",
+      "1": "mondd meg egyszer es kispadra kerulsz",
+      "2": "a vent jobb mint a teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: a csatorna fele kilépett",
+      "1": "ketten maradtunk. a jo ketto"
+    },
+    "predictionsUp": {
+      "0": "a fragwire 55%-ot ad nekunk, ellenfel: {{nextVs}}",
+      "1": "55. mi vagyunk az eselyesek. az sosem jo"
+    },
+    "cfgBackup": {
+      "0": "ujrateleptem a windowst. elveszett a cfg-m",
+      "1": "elso szabaly: ments a cfg-rol. masodik szabaly: ments a cfg-rol"
+    },
+    "pugAfter": {
+      "0": "pub utana?",
+      "1": "pub. 32 fos dust2 bekapcsolt ff-fel. mint az allatok"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}:{{them}}. ez egyaltalan meccs volt?",
+      "1": "bemelegites volt eredmenytablaval"
+    },
+    "closeLossReplay": {
+      "0": "egy kor. EGY",
+      "1": "folyton az utolso kort jatszom vissza a fejemben",
+      "2": "az utolso korrel nem volt baj. az elotte levo force buy volt a gaz"
+    },
+    "pistolsWonChat": {
+      "0": "a pisztolykor ingyen penz",
+      "1": "deagle egylovesek. legendak vagyunk. kis legendak"
+    },
+    "pistolsLostChat": {
+      "0": "megint buktuk mindket pisztolykort",
+      "1": "a usp szemelyesen utal engem"
+    },
+    "acedChat": {
+      "0": "ace-t kaptunk?",
+      "1": "ace-t kaptunk",
+      "2": "szuper szuper szuper"
+    },
+    "streakChat": {
+      "0": "{{streak}} egymas utan. vki szoljon anyamnak",
+      "1": "anyad venten van. tudja"
+    },
+    "losingRunChat": {
+      "0": "lehet uj klannev kene",
+      "1": "nem a nevvel van baj. hanem a b retake-kel"
+    },
+    "lastPlaceChat": {
+      "0": "{{league}} legalja. innen mindenkit jol latni",
+      "1": "innen csak felfele van. vagy kifele. felfele pls"
+    },
+    "tableCheck": {
+      "0": "tabella: top 3-ban vagyunk",
+      "1": "ne frissitsd mar. vasarnap frissul"
+    },
+    "goingUpChat": {
+      "0": "ha top 2-ben vegzunk otthagyjuk ezt: {{division}}",
+      "1": "es hova megyunk",
+      "2": "fel. felfele megyunk"
+    },
+    "cupRunChat": {
+      "0": "a kupamenetel folytatodik",
+      "1": "senki ne mondja ki azt hogy donto. senki"
+    },
+    "cupOutChat": {
+      "0": "kiestunk a kupabol",
+      "1": "tobb ido jut a ligara gondolom"
+    },
+    "lanSoda": {
+      "0": "a lanon ingyen van az udito",
+      "1": "nem ingyen van. benne van a nevezesi dijban",
+      "2": "akkor ki van fizetve. harmadik doboz"
+    },
+    "lanHotel": {
+      "0": "a hotel wifi egy csik",
+      "1": "jo. aludj. holnap jatszunk"
+    },
+    "rivalForumFire": {
+      "0": "lang a forumjukon: {{vs}}",
+      "1": "ne irj semmit. hadd egjen"
+    },
+    "rivalLossChat": {
+      "0": "{{vs}} ellen kikapni a legrosszabb",
+      "1": "/ignore az egesz klanjukra. mindegyikre"
+    },
+    "headToHead": {
+      "0": "{{vs}} ellen meg sosem nyertunk",
+      "1": "MEG nem nyertunk ellenuk"
+    },
+    "grudgeLaugh": {
+      "0": "fogadok az akit kirugtunk most rohog",
+      "1": "hadd rohogjon. ugy rohog mint egy betarcsazos modem"
+    },
+    "theirAwper": {
+      "0": "az awposuk durva volt ma",
+      "1": "ird fel hol allt. a felderites ingyen van"
+    },
+    "demoReminder": {
+      "0": "emlekezteto: minden {{league}} meccs utan 48 oraig orizzetek meg a demokat"
+    },
+    "resultsPosted": {
+      "0": "kint vannak a heti eredmenyek az oldalon",
+      "1": "a mienk nincs. megnyertuk. pls"
+    },
+    "accuseRule": {
+      "0": "emlekezteto: nyilvanos vadaskodas nincs. vitas ugyekkel demoval az adminokhoz",
+      "1": "es ha nyilvanosan vadaskodom privatban",
+      "2": "figyelmeztetes kiadva"
+    },
+    "scrimDefine": {
+      "0": "scrimet keresunk, dust2, jok vagyunk",
+      "1": "mennyire jok"
+    },
+    "scrimBeg": {
+      "0": "scrim kene pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "beugro kell ma estere, 1 jatekos, barmilyen szint",
+      "1": "legyen mikje. ne lihegjen bele a mikbe"
+    },
+    "fundLowChat": {
+      "0": "a kasszaban ${{fund}} van",
+      "1": "az kb negy pizza. vagy egy szerver"
+    },
+    "fundHighChat": {
+      "0": "van penzunk",
+      "1": "a szerverre van penzunk. az mas"
+    },
+    "realClan": {
+      "0": "egy srac a #find-a-scrim csatornan azt irta hogy 'igazi klan' vagyunk",
+      "1": "keretezd be"
+    },
+    "noScrims": {
+      "0": "senki nem akar scrimelni velunk",
+      "1": "a hirnevunk olyan mint a b retake-unk. nem az igazi"
+    },
+    "overtimeAgain": {
+      "0": "megint hosszabbitas",
+      "1": "annyi hosszabbitast bukunk hogy jegyet kene arulni"
+    },
+    "heartRate": {
+      "0": "a szezon legszorosabb gyozelme",
+      "1": "190 volt a pulzusom",
+      "2": "jo. azt jelenti hogy erdekelt"
+    },
+    "inviteFridge": {
+      "0": "bejutottunk ide: {{division}}. ez mar a komoly",
+      "1": "nekik szponzoruk van. nekunk egy hutonk"
+    },
+    "openSmurfChat": {
+      "0": "az open osztaly tele van smurfokkel",
+      "1": "vagy szarok vagyunk. mindketto lehet igaz"
+    },
+    "clanAce": {
+      "0": "ace ma este",
+      "1": "kie",
+      "2": "mindegy. klanace. mindannyian acet csinaltunk"
+    }
+  }
+}

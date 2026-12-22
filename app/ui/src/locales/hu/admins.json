@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Nem sikerült betölteni a banokat."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Az időszakos ban akkor is véget ér, ha a szerver újraindul.",
+    "timedBanKept": " Újraindítás és frissítés után is érvényes marad: a Loner-Strike visszarakja, amíg nyitva van.",
     "ban": "Ban",
     "banned": "Bannolva",
     "banForMinutes_one": "Bannolod {{count}} percre: {{player}}? Ha játszik, kirepül.",
@@ -124,13 +124,22 @@
     "unban": "Ban feloldása",
     "unbanning": "Feloldás…",
     "unban2": "Feloldod a bant: {{player}}?",
-    "nobodyIsBannedForGood": "Senki nincs végleg bannolva.",
-    "bansForASetTime": "Az időszakos banok addig tartanak, amíg le nem járnak, vagy a szerver újra nem indul, ezért itt nem szerepelnek. Ha korábban feloldanál egyet, indítsd újra a játékot vagy a szervert.",
+    "nobodyIsBanned": "Senki sincs bannolva.",
+    "timedBansListed": "Az időre szóló banoknál látszik a hátralévő idő. Újraindítás, frissítés vagy összeomlás nem szünteti meg őket: a Loner-Strike visszarakja őket, amíg nyitva van.",
+    "leftMinutes_one": "még {{count}} perc",
+    "leftMinutes_other": "még {{count}} perc",
+    "leftHours_one": "még {{count}} ó",
+    "leftHours_other": "még {{count}} ó",
+    "leftDays_one": "még {{count}} nap",
+    "leftDays_other": "még {{count}} nap",
+    "byName": " · bannolta: {{name}}",
     "moderatorsBanForUpTo": " A moderátorok legfeljebb egy hétre bannolnak; a végleges banokat egy admin vagy a tulajdonos oldja fel.",
     "unbanned": "Ban feloldva"
   },
   "playerHistory": {
     "playerHistory": "Játékoselőzmények",
+    "bannedLeft": "Bannolva · {{left}}",
+    "unbanFirst": "Előbb oldd fel a banját, csak utána adhatsz neki szerepet.",
     "everyoneWhosJoinedNewestFirst": "Mindenki, aki csatlakozott, a legújabb elöl.",
     "everyoneWhosJoinedNewestFirst2": "Mindenki, aki csatlakozott, a legújabb elöl. Egy kattintással adj valakinek szerepet, vagy bannold.",
     "makeAnOwnerOwnersCan": "Tulajdonossá teszed: {{name}}? A tulajdonosok módosíthatják a szerverbeállításokat, és konzolparancsokat futtathatnak.",

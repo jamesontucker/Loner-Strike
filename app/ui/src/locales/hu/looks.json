@@ -1,0 +1,72 @@
+{
+  "button": "Kinézet",
+  "title": "{{name}}: kinézet",
+  "you": "Te",
+  "close": "Bezárás",
+  "opening": "Megnyitás…",
+  "saving": "Mentés…",
+  "unreachable": "Nem sikerült elérni a Loner-Strike-ot. Próbáld újra egy kicsit később.",
+  "photo": {
+    "title": "Fotó",
+    "note": "Ez a kép jelenik meg ehhez a személyhez mindenhol a Careerben. Most a modelljének a képe.",
+    "noteOwn": "A saját fotód, ez jelenik meg ehhez a személyhez mindenhol a Careerben.",
+    "change": "Fotó cseréje",
+    "default": "Alapértelmezett",
+    "save": "Fotó mentése",
+    "cancel": "Mégse",
+    "saved": "Fotó mentve.",
+    "cleared": "Visszaállt az alapértelmezett kép.",
+    "cropNote": "Húzd a képet, hogy a négyzetbe kerüljön, és nagyíts rá, ha szeretnéd. 256 x 256-os méretben marad meg.",
+    "cropLabel": "A megmaradó négyzet",
+    "zoom": "Nagyítás",
+    "tooBig": "Ez a kép túl nagy. Válassz 20 MB alattit.",
+    "notPicture": "Ez a fájl nem PNG, JPG vagy WebP kép.",
+    "tooManyPixels": "Ennek a képnek valamelyik oldala nagyobb 8192 pixelnél. Válassz kisebbet.",
+    "tooSmall": "Ez a kép túl kicsi. Válassz olyat, amelynek mindkét oldala legalább 16 pixel.",
+    "unreadable": "Nem sikerült beolvasni a képet. Lehet, hogy sérült."
+  },
+  "model": {
+    "title": "Modell",
+    "note": "A játékosmodell, amit a Career-estéken visel, mindkét oldalon. Mindenki látja, aki csatlakozik az estéhez.",
+    "noteYou": "A játékosmodell, amit a Career-estéken viselsz, mindkét oldalon. A játék spawnoláskor adja rád (co-op estén a hostnál). Mindenki látja, aki csatlakozik.",
+    "ct": "CT oldal",
+    "t": "T oldal",
+    "ctLabel": "Modell a CT oldalon",
+    "tLabel": "Modell a T oldalon",
+    "auto": "Automatikus",
+    "autoNote": "Automatikus: a klán modellje ezen az oldalon, a klán logójával, ha van neki.",
+    "stock": "A játék modelljei",
+    "skins": "Skinstúdió",
+    "custom": "Egyéni modellek",
+    "skinNote": "Skinstúdióban készült skin ehhez: {{base}}. Saját néven viseli, így a játék eredeti modellje ({{base}}) érintetlen marad.",
+    "customNote": "Egyéni modell a játékod models mappájából. A co-op este szervere kap belőle egy másolatot.",
+    "missing": "Ez már nincs telepítve: {{pick}}, ezért most Automatikus. Válassz másikat, vagy tedd vissza.",
+    "preview": "Modell előnézete",
+    "previewAuto": "Az Automatikusnak nincs előnézete: az lesz, amit a klán aznap este visel.",
+    "opening": "Modell megnyitása…"
+  },
+  "voice": {
+    "title": "Hang",
+    "you": "A hangod a sajátod: a mikrofonod.",
+    "noPack": "A bothangcsomag nincs ezen a gépen. Töltsd le a „Botok” oldalon, hogy hangot választhass.",
+    "noteM": "Férfihangok valakinek, aki ezen a nyelven chatel: {{lang}}. Automatikus: a játék a névhez illőt választ.",
+    "noteF": "Női hangok valakinek, aki ezen a nyelven chatel: {{lang}}. Automatikus: a játék a névhez illőt választ."
+  },
+  "named": {
+    "voiceNeedsSex": "A hang kiválasztásához előbb válaszd ki: Férfi vagy Nő.",
+    "voiceReset": "A hang visszaállt Automatikusra: már nem illett a nemhez.",
+    "voiceNote": "Hangok valakinek, aki a „Botok” oldal jelenlegi beállításaival ezen a nyelven chatel: {{lang}}.",
+    "voiceResetKind_one": "Egy nevesített bot hangja visszaállt Automatikusra: már nem illett az embertípus életkorához.",
+    "voiceResetKind_other": "{{count}} nevesített bot hangja visszaállt Automatikusra: már nem illett az embertípus életkorához.",
+    "voiceResetAge": "A hang visszaállt Automatikusra: már nem illett az új életkorhoz."
+  },
+  "micspam": {
+    "title": "Mikrofonspam",
+    "note": "Zenét vagy hangklipeket spammel-e a mikrofonon, amikor a mikrofonspammerek be vannak kapcsolva (Botok › Mikrofonspammerek). Egy meccs éles köreiben ez sokkal ritkább.",
+    "auto": "Személyiség szerint",
+    "never": "Soha",
+    "music": "Zene",
+    "sound": "Hangklipek",
+    "saving": "Mentés…"
+  }
+}
