@@ -742,6 +742,26 @@ whole files 10x with logging + the play set with traces running.
 - quietpc.ps1 (F:\ls-dev\c13, the old one kept as quietpc-before-heavy.ps1) now also waits for node, cargo, rustc, link, cl, python, Playwright's browsers, hl.exe and ls_dev.exe whose path or command line is under S:\ls-agents\ or F:\ls-dev\ (integration's own included). It leaves out the standing inst-c13 loner-strike.exe (tester API :8027). On BUSY after the deadline, exit 1 and the gate doesn't run. A dry run at 23:48 listed 11 (careerfix hlds + standin.py, fs-v10's Vite/ls_dev/WebKit, my t6's stub, Vite and runner, someone's rustc).
 - fs-v10 (triage's queued fullsuite job, slot2) started 23:38:53 when the marker came down: career-feel :77/:158 and career-notify :242, WebKit ×20. I'm leaving it running; its counts show whether the merged networkidle fixes hold.
 
+### 2026-12-22 00:00: overnight orders (coordinator, owner in bed)
+- The owner approved installing the review build (r65b) overnight, but only when ALL of these hold:
+  - r65b is cut with careerfix (its nights green, plus the Locker room names), the INFERNO verdict, the lost-click fix and the firewall fix;
+  - every r65b targeted gate is green, including one clean full voice gate (Cpu in line with r23, or root-caused and fixed);
+  - winfix's r65b bench recheck is green;
+  - the owner's game is closed.
+- How: the guarded install with the rollback made first; post-checks (tester, voice, order model, Career saves identical); tester restarted. If anything is red: no install, fix it if clear-cut, else a write-up in ~/loner-strike-bench/MORNING-2026-12-22.md.
+- After it: tell the coordinator (the docs agent does site screenshots from the review build). Then merge readme-200, fully ready.
+- Ubuntu bench, in order: (a) linuxfix2: Esc, F9 while dead, final .deb; (b) the adopt-flow proof, then the live Hetzner move IS approved overnight (back up first, keep settings; never the list service or status bot); (c) jurassic last. The coordinator restarts those agents; I tell it when the bench is free.
+- The translation pass resumes (max 2 sub-agents); its PC checks rank below my gates and the install.
+- Results so far:
+  - t6: bots.config large+small 1263 passed / 0 failed / 87 skipped. WebKit play-hub :57/:87 ×20: 57 passed / 3 failed, all ":57 Bot people", a page error "people/check due to access control checks".
+  - Cause of the t6 reds: waitForLoadState("networkidle") resolves at once after a load's first quiet spell, so the reload cut off Bot people's check (asked 300 ms after its list). Spec fix 645715c1a: count requests and wait for 800 ms of none.
+  - t7: nav-hubs/side-nav/hub-keys ×3 156/0; WebKit 32/0.
+  - fs-v10 (triage's queued job): career-feel :77/:158 + career-notify :242, WebKit ×20, 60/0.
+  - career.spec:195 (triage fs-v7, WebKit): the same reload pattern, 22 startup asks reported "due to access control checks". Spec fix c3aa3cc09 (lastResult waits for networkidle right after open()).
+  - winfix 735f25849 merged as 8ff08ffd4 (test only; winfirewall + uninstall cargo 11/0 on the PC).
+  - Running: t8 (play-hub + career.spec both engines; WebKit play-hub ×20 + career.spec:195 ×20) and t9 (editor-coverage-commands:36 large ×3, WebKit ×20).
+- Install scripts are ready in the scratchpad, from the r64 set: inst24.cmd (pkg24), stage24.ps1, install-c13-v15.ps1 (brain ls31 D45BEF5ACE6E; -OldBrain = r13c), careers65.ps1, post65.ps1, do-install-r65b.cmd. Rollback = the existing rollback-c13n.ps1 -> install-r63d (keep-c13-27c3d30d7 DCBA6495375A; v15 writes backup-c13n.txt).
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
