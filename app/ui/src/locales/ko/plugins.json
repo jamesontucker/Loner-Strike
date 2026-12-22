@@ -118,7 +118,6 @@
   "documentCouldntLoaded": "이 문서를 불러오지 못했어요.",
   "fileReadSaveCopy": "이 파일은 읽기 전용이에요. 먼저 ‘내 플러그인’에 사본을 저장한 뒤 해 보세요",
   "tryGameSeeRun": "{{name}} 플러그인을 내 게임에서 해 보면 여기서 돌아가는 게 보여요. 관련된 이전 줄도 나와요.",
-  "tryMyGame": "내 게임에서 해 보기",
   "typeName": "이름을 입력하세요.",
   "useLettersNumbers": "영문자, 숫자, -, _를 쓰세요.",
   "useLettersNumbersName": "이름에는 영문자, 숫자, -, _만 쓰세요(공백 없이).",
@@ -156,6 +155,8 @@
   "menuPlayersOpenGuns": "플레이어가 /guns로 열어 고르는 메뉴.",
   "timer": "타이머",
   "somethingEveryMinuteOnce": "1분마다 한 번, 그리고 플레이어 접속 5초 뒤에 한 번 실행.",
+  "weaponTemplate": "커스텀 무기",
+  "weaponTemplateBlurb": "무기 스튜디오의 커스텀 무기에 반응해요: 적중, 킬, 아이템 줍기나 사용.",
   "nameWord": "이름",
   "fromIncludeFilesCount_other": "내 게임의 include 파일 {{count}}개, loner.inc, ls_components.inc에서 가져와요. {{nothing}}",
   "fromYourIncludeFiles": "내 게임의 include 파일, loner.inc, ls_components.inc에서 가져와요. {{nothing}}",
@@ -172,9 +173,8 @@
     "game": "게임 플러그인",
     "include": "include 파일"
   },
-  "barInfo": "저장하면 이전 버전이 보관돼요(기록). ‘컴파일’은 검사하고, ‘내 게임에서 해 보기’는 내 게임에 넣고 맵을 재시작해요. 저장은 {{save}}, 컴파일은 {{compile}}.",
+  "barInfo": "저장하면 이전 버전이 남아요(‘기록과 복원’). 컴파일은 검사를 하고, 플레이 테스트는 게임에 넣고 맵을 다시 시작해요. 저장은 {{save}}, 컴파일은 {{compile}}.",
   "noHistory": "아직 이전 버전이 없어요. 여기서 파일을 처음 저장할 때부터 보관돼요.",
-  "communityShareNote": "커뮤니티는 플러그인을 받지 않아요. 공유하려면 .sma를 GameBanana나 AlliedModders에 직접 올리세요(‘더 보기’의 {{show}}). 여기서 모드를 공유하려면 <studio>게임 모드 스튜디오</studio>에서 만드세요.",
   "wholePlugin": "플러그인 전체",
   "fromTemplate": "템플릿으로",
   "guideWhat": {
@@ -250,5 +250,8 @@
     "searchEveryFunction": "모든 함수 검색",
     "definedOnLine": "이 파일의 {{line}}번 줄에 정의됨."
   },
-  "draftFiles_other": "플러그인 파일 {{count}}개"
+  "draftFiles_other": "플러그인 파일 {{count}}개",
+  "publishNo": "커뮤니티는 플러그인을 받지 않아요: 코드를 실행하는 건 거기서 공유하지 않아요. .sma 파일을 GameBanana나 AlliedModders에 직접 올리거나(‘더 보기’의 ‘…에서 보기’), 게임 모드 스튜디오에서 모드로 만들어 게시하세요.",
+  "sendNo": "여기서는 플러그인을 서버로 보낼 수 없어요: ‘내보내기…’로 파일을 만들어 직접 서버에 넣으세요.",
+  "exportMenuNote": "누군가에게 보내거나 서버에 넣을 플러그인 파일"
 }

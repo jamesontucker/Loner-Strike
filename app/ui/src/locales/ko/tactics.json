@@ -1,0 +1,420 @@
+{
+  "pickMap": "작전을 짤 맵 고르기",
+  "pickMapNote": "봇이 길을 아는 맵이에요.",
+  "makePlans": "작전 짜기",
+  "noNavMaps": "봇이 아직 내 맵 중 어디에서도 길을 몰라요. 맵 진단으로 맵 하나를 가르칠 수 있어요.",
+  "otherMap": "다른 맵",
+  "couldntOpen": "{{map}} 맵을 열지 못했어요",
+  "couldntLoad": "맵의 작전을 불러오지 못했어요.",
+  "reading": "{{map}} 맵 읽는 중…",
+  "noNav": "봇이 아직 이 맵을 몰라요",
+  "noNavOne": "봇이 맵에서 작전을 따르려면 먼저 길을 찾을 nav 파일이 있어야 해요. 맵 진단으로 만들 수 있어요.",
+  "openDoctor": "맵 진단 열기",
+  "somewhere": "이름 없는 장소",
+  "near": {
+    "site": "{{site}} 사이트 근처",
+    "t": "T 스폰 근처",
+    "ct": "CT 스폰 근처"
+  },
+  "noPlaces": "이 맵의 nav에는 장소 이름이 없어서, 지점은 근처에 있는 것으로 이름을 붙여요.",
+  "addPlaces": "콜아웃에서 장소 이름 붙이기",
+  "groupN": "그룹 {{n}}",
+  "unnamed": "이름 없는 작전",
+  "newPlan": "새 작전",
+  "newPlanButton": "새 작전…",
+  "plansFull": "맵 하나에 작전은 {{count}}개까지예요.",
+  "modePlans_other": "+ 다른 게임 모드용 작전 {{count}}개",
+  "modePlansInfo": "모드 고유 진영(숨바꼭질의 술래 같은)을 위한 작전은 그대로 둬요.",
+  "everyone": "전원",
+  "parts": "부분",
+  "tabs": {
+    "plans": "작전",
+    "book": "플레이북",
+    "throws": "저장한 투척"
+  },
+  "team": "팀",
+  "undo": "실행 취소",
+  "redo": "다시 실행",
+  "skipped_other": "이 맵 작전 중 {{count}}줄을 읽지 못했어요. 저장하면 그 줄은 빠져요.",
+  "newer": "이 작전은 더 새로운 Loner-Strike로 만들어졌어요. 이 버전이 모르는 설정은 그대로 둬요.",
+  "bots_other": "봇 {{count}}명",
+  "whenShort": {
+    "any": "아무 라운드",
+    "pistol": "권총 라운드",
+    "broke": "돈 없을 때"
+  },
+  "start": {
+    "t": "아직 T 작전이 없어요",
+    "ct": "아직 CT 작전이 없어요",
+    "text": "스플릿이나 러시 같은 기본 작전에서 시작한 다음, 지점을 원하는 곳으로 드래그하세요."
+  },
+  "newTitle": {
+    "t": "새 T 작전",
+    "ct": "새 CT 작전"
+  },
+  "whichSite": "어느 사이트?",
+  "placing": "{{group}} 그룹이 다음에 갈 곳을 클릭하세요. Esc로 취소해요.",
+  "mapHint": "지점을 드래그해서 옮기세요. 맵을 드래그하면 둘러보고, 스크롤하면 확대/축소해요.",
+  "madeToo": "함께 만든 작전: {{plans}}. 이 중 하나로 마무리해요.",
+  "removeAsk": "“{{plan}}” 작전을 제거할까요?",
+  "saving": "저장 중…",
+  "saved": "저장했어요. 봇이 다음 라운드부터 써요.",
+  "couldntSave": "작전을 저장하지 못했어요.",
+  "savedWhere": "맵과 함께 저장",
+  "saveInfo": "작전은 맵과 함께 보관돼서 백업에 들어가고, 맵을 서버로 복사할 때도 같이 가요.",
+  "test": "테스트…",
+  "testNote": "봇이 맵 시뮬레이터에서 내 작전을 플레이하고, 얼마나 자주 이기는지 보여 줘요",
+  "testSaves": "저장한 다음, 봇이 맵 시뮬레이터에서 내 작전을 플레이해요",
+  "setting": "봇이 작전을 쓰는 빈도…",
+  "settingNote": "‘봇’ 페이지의 ‘봇 전술 사용’",
+  "toServers": "내 서버로 복사…",
+  "toServersNote": "‘맵’ 페이지에서 맵을 고른 다음 ‘서버로 복사’",
+  "record_other": "지금까지 {{count}}라운드 중 {{won}}라운드 승리.",
+  "shared": {
+    "found_other": "이 맵에는 작전 {{count}}개가 딸려 왔어요: {{names}}. 추가해야 봇이 써요.",
+    "add": "내 작전에 추가",
+    "addMenu_other": "맵에 딸려 온 작전 {{count}}개 추가",
+    "adding": "추가하는 중…",
+    "added_other": "추가했어요. 봇이 다음 라운드부터 써요.",
+    "full_other": "작전 {{count}}개는 추가하지 못했어요. 맵 하나에 {{max}}개까지예요."
+  },
+  "planSettings": "작전 설정",
+  "planName": "작전 이름",
+  "sayIt": "게임에서 이름을 말하면 팀이 그 작전을 실행해요.",
+  "useIt": "사용",
+  "when": {
+    "any": "아무 라운드",
+    "pistol": "권총 라운드",
+    "broke": "돈 없을 때"
+  },
+  "howOften": "빈도",
+  "often": {
+    "rarely": "가끔",
+    "normal": "보통",
+    "often": "자주",
+    "never": "부를 때만"
+  },
+  "more": "더 보기",
+  "moreSet": "여기에 설정된 게 있어요",
+  "duplicate": "복제",
+  "removePlan": "작전 제거",
+  "remove": "제거",
+  "buy": "구매",
+  "buys": {
+    "any": "평소대로",
+    "save": "세이브",
+    "force": "포스 바이"
+  },
+  "extras": "남는 봇",
+  "extrasInfo": "팀 인원이 작전보다 많을 때 남는 봇이 가는 곳이에요.",
+  "extrasBy": {
+    "auto": "알아서",
+    "big": "가장 큰 그룹으로",
+    "even": "고르게 나눔",
+    "free": "따로 플레이"
+  },
+  "min": "최소 팀 인원",
+  "minInfo": "팀 인원이 이보다 적으면 이 작전을 쓰지 않아요.",
+  "limit": "하프당 횟수",
+  "limitInfo": "진영이 바뀌기 전까지 쓰는 최대 횟수예요.",
+  "noLimit": "제한 없음",
+  "deadline": "포기 시간",
+  "deadlineInfo": "이 시간까지 팀이 진입하러 가고 있지 않으면 다음 작전을 하거나 각자 플레이해요.",
+  "none": "안 함",
+  "secs": "초",
+  "otherwise": "그다음 할 작전",
+  "otherwiseNone": "각자 플레이",
+  "finish": "마무리",
+  "finishInfo": "작전은 라운드의 시작일 뿐이에요. 작전이 끝나면 봇이 본 상황에 따라 이 중 하나를 골라요.",
+  "modes": "게임 모드",
+  "modesInfo": "아무것도 안 고르면 모든 일반 모드. 방식이 다른 모드에서는 T와 CT가 그 모드의 진영이에요: 숨바꼭질은 숨는 쪽(T)과 술래(CT), 탈옥은 죄수(T)와 간수(CT), Base Builder는 건설자(CT, 마지막 지점이 짓는 곳), 최후의 저항은 방어자(CT), Zombie Plague는 인간(CT). 배틀로얄: 어느 진영이든 돼요. 그룹마다 스쿼드 하나의 낙하 지점이고, 그다음은 파밍 경로예요.",
+  "addGroup": "그룹 추가",
+  "groupsFull": "그룹은 최대 {{count}}개",
+  "groupName": "그룹 이름",
+  "howMany": "{{group}} 그룹 인원",
+  "fewer": "{{group}} 그룹 인원 줄이기",
+  "moreIn": "{{group}} 그룹 인원 늘리기",
+  "removeGroup": "그룹 제거",
+  "addStop": "지점 추가",
+  "stopsFull": "최대 {{count}}개",
+  "clickMap": "맵을 클릭하세요…",
+  "removeStop": "{{n}}번 지점 제거",
+  "doAt": "{{place}}에서",
+  "throwAt": "{{place}}에서 투척",
+  "acts": {
+    "go": "계속 이동",
+    "wait": "전원 대기",
+    "hold": "여기서 홀드",
+    "end": "진입"
+  },
+  "noThrow": "투척 없음",
+  "nades": {
+    "flash": "섬광탄",
+    "smoke": "연막탄",
+    "he": "수류탄"
+  },
+  "goneThrow": "제거된 투척",
+  "savedThrows": "저장한 투척",
+  "who": "적임자",
+  "whoInfo": "그 일을 가장 잘하는 봇이 맡아요.",
+  "kinds": {
+    "any": "아무나",
+    "awp": "AWPer",
+    "entry": "엔트리",
+    "support": "서포트",
+    "lurk": "러커",
+    "bomb": "폭탄 운반자",
+    "caller": "오더",
+    "anchor": "앵커",
+    "rotator": "로테이터"
+  },
+  "job": "역할",
+  "jobs": {
+    "any": "없음",
+    "entry": "먼저 진입",
+    "trade": "트레이드",
+    "flank": "플랭크",
+    "bait": "시선 끌기",
+    "alive": "살아남기"
+  },
+  "gun": "총",
+  "gunInfo": "돈이 되면 사려고 하는 것이에요.",
+  "guns": {
+    "any": "알아서",
+    "awp": "AWP",
+    "rifle": "소총",
+    "smg": "SMG",
+    "cheap": "싼 총",
+    "save": "돈 아끼기"
+  },
+  "bot": "봇 이름",
+  "botInfo": "그 이름의 봇이 팀에 있으면 이 역할을 맡아요.",
+  "anyone": "아무나",
+  "pri": "인원 부족 시",
+  "priInfo": "팀 인원이 작전보다 적을 때 먼저 채울 그룹이에요.",
+  "pris": {
+    "1": "먼저 채움",
+    "5": "보통",
+    "9": "나중에 채움"
+  },
+  "need": "항상 채움",
+  "needInfo": "이 그룹의 봇이 죽으면 다른 봇이 이어받아요",
+  "quiet": "조용히 걷기",
+  "knife": "칼 들고 달리기",
+  "knifeInfo": "누군가를 만날 때까지",
+  "stay": "로테이션 안 함",
+  "stayInfo": "폭탄이 다른 곳에 설치돼도 자리를 지켜요",
+  "post": "설치 후",
+  "postInfoT": "폭탄을 설치한 뒤 지키는 자리예요.",
+  "postInfoCt": "폭탄이 설치된 뒤 모였다가 함께 들어가는 곳이에요.",
+  "addSpot": "자리 추가",
+  "removeSpot": "{{n}}번 자리 제거",
+  "postSpotOf": "설치 후, {{group}} 그룹의 {{n}}번 자리",
+  "stopOf": "{{group}} 그룹의 {{n}}번 지점",
+  "startOf": "{{group}} 그룹 시작 위치",
+  "onContact": "적이 보이면 투척",
+  "waitFor": "대기",
+  "waits": {
+    "all": "전원 대기",
+    "group": "한 그룹 대기",
+    "for": "일정 시간",
+    "until": "특정 시각까지"
+  },
+  "theGroup": "그룹",
+  "howLong": "시간",
+  "leaveBy": "떠나는 시각",
+  "leaveByInfo": "더 버틸 수 있어도 라운드가 이 시각이 되면 이동해요.",
+  "intoRound": "라운드 시각",
+  "goEarly": "일찍 출발 조건",
+  "ends": {
+    "contact": "적 발견",
+    "kill": "킬",
+    "smoke": "연막 착지"
+  },
+  "facing": "바라보는 방향",
+  "faces": {
+    "auto": "적이 오는 쪽",
+    "0": "오른쪽 (동)",
+    "45": "오른쪽 위",
+    "90": "위 (북)",
+    "135": "왼쪽 위",
+    "180": "왼쪽 (서)",
+    "225": "왼쪽 아래",
+    "270": "아래 (남)",
+    "315": "오른쪽 아래"
+  },
+  "floor": "층",
+  "floors": {
+    "low": "아래층",
+    "mid": "중간층",
+    "top": "위층"
+  },
+  "problem": {
+    "noName": "작전 이름에는 글자나 숫자가 있어야 해요.",
+    "sameName": "이 팀의 다른 작전이 이미 그 이름을 써요.",
+    "noWay": "봇이 이전 지점에서 여기로 올 수 없어요. 갈 수 있는 가장 가까운 자리를 쓰거나 건너뛰어요."
+  },
+  "playPlan": "작전 재생",
+  "playAgain": "다시 재생",
+  "keepPlaying": "계속 재생",
+  "pause": "일시정지",
+  "timeline": "라운드 시각",
+  "log": {
+    "running": "{{plan}} 작전 실행 중.",
+    "ready": "전원 준비 완료. 진입!",
+    "flash": "{{group}}: 플래시 간다",
+    "smoke": "{{group}}: 연막 간다",
+    "he": "{{group}}: 수류탄 간다",
+    "hold": "{{group}}: 여기서 홀드"
+  },
+  "templates": {
+    "blank": {
+      "name": "빈 작전",
+      "text": "그룹 하나, 지점 하나"
+    },
+    "rush": {
+      "name": "러시",
+      "text": "플래시 뒤로 전원 한 번에 진입"
+    },
+    "execute": {
+      "name": "엑시큐트",
+      "text": "연막, 플래시, 그리고 트레이드 받쳐 주며 진입"
+    },
+    "split": {
+      "name": "스플릿",
+      "text": "두 그룹이 두 방향에서 사이트를 침"
+    },
+    "default": {
+      "name": "디폴트",
+      "text": "흩어졌다가 마무리할 길을 고름"
+    },
+    "fake": {
+      "name": "페이크",
+      "text": "한쪽 사이트에서 소리 내고, 다른 쪽을 침"
+    },
+    "contact": {
+      "name": "컨택트",
+      "text": "조용히 다가가다 들키면 진입"
+    },
+    "pick": {
+      "name": "픽 후 진입",
+      "text": "AWP가 킬을 따면 전원 진입"
+    },
+    "eco": {
+      "name": "에코 러시",
+      "text": "돈 없을 때 하는 싼 러시"
+    },
+    "antieco": {
+      "name": "안티 에코",
+      "text": "돈 없는 팀 상대로 둘씩 짝지어 트레이드"
+    },
+    "postplant": {
+      "name": "설치 후 홀드",
+      "text": "사이트를 먹고 멀리서 지킴"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "사이트마다 둘, 미드에 하나"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "한 사이트에 셋, 다른 사이트에 둘"
+    },
+    "stack": {
+      "name": "스택",
+      "text": "거의 전원이 한 사이트에"
+    },
+    "push": {
+      "name": "푸시 후 후퇴",
+      "text": "일찍 맞붙은 뒤 사이트를 지킴"
+    },
+    "retake": {
+      "name": "홀드 후 리테이크",
+      "text": "버티다가 모여서 함께 리테이크"
+    },
+    "ecostack": {
+      "name": "에코 스택",
+      "text": "돈 없을 때 전원이 한 사이트에"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T 플레이북",
+      "ct": "CT 플레이북"
+    },
+    "intro": "어느 라운드에 어떤 작전을 쓸지 정해요. 비워 두면 봇이 골라요.",
+    "none": "먼저 작전을 몇 개 만든 다음, 여기서 어느 라운드용인지 정하세요.",
+    "slot": {
+      "pistol": "권총 라운드",
+      "won": "권총 라운드 승리 후",
+      "lost": "권총 라운드 패배 후",
+      "gun": "구매 라운드",
+      "slump": "몇 번 진 뒤",
+      "last": "하프 마지막 라운드"
+    },
+    "info": {
+      "pistol": "각 하프의 첫 라운드예요.",
+      "won": "이긴 권총 라운드 다음 라운드예요.",
+      "lost": "진 권총 라운드 다음 라운드예요.",
+      "gun": "살 돈이 있는 나머지 모든 라운드예요.",
+      "slump": "팀이 계속 질 때예요.",
+      "last": "진영이 바뀌기 전 마지막 라운드예요."
+    },
+    "auto": "봇이 골라요.",
+    "normal": "일반 라운드, 작전 없음",
+    "gone": "{{plan}} (제거됨)",
+    "add": "작전 고르기",
+    "another": "하나 더 추가",
+    "how": "구매 라운드 진행 방식",
+    "order": "순서대로",
+    "mix": "섞어서",
+    "planN": "작전 {{n}}",
+    "up": "작전 {{n}} 위로",
+    "down": "작전 {{n}} 아래로",
+    "remove": "작전 {{n}} 빼기",
+    "full": "최대 {{count}}줄"
+  },
+  "throws": {
+    "none": "이 맵에는 아직 저장한 투척이 없어요.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "앉아서",
+      "jump": "점프하며",
+      "run": "달리며"
+    },
+    "used_other": "작전 {{count}}개에서 사용",
+    "removeOne": "{{name}} 제거",
+    "rename": "이름 바꾸기",
+    "renameOne": "{{name}} 이름 바꾸기",
+    "newName": "새 이름",
+    "badName": "글자나 숫자가 있는 이름을 붙이세요.",
+    "sameName": "저장한 다른 투척이 이미 그 이름을 써요.",
+    "removeAsk_other": "작전 {{count}}개가 “{{name}}” 투척을 써요. 그 작전들에서도 뺄까요?",
+    "howTo": "투척 저장하는 법",
+    "step1": "{{map}} 맵을 플레이하면서 원하는 곳에 수류탄을 던지세요.",
+    "step2": "던진 직후 /savethrow와 이름을 치세요. 예: /savethrow 미드 연막",
+    "step3": "여기와 모든 작전의 투척 목록에 나와요."
+  },
+  "groups": {
+    "Rush": "러시",
+    "Entry": "엔트리",
+    "Support": "서포트",
+    "Bomb": "폭탄",
+    "First way": "첫째 길",
+    "Second way": "둘째 길",
+    "Mid": "미드",
+    "Lurker": "러커",
+    "Fake": "페이크",
+    "Hit": "본대",
+    "Everyone": "전원",
+    "AWP": "AWP",
+    "Others": "나머지",
+    "First": "선두",
+    "Behind": "후발",
+    "First site": "첫 사이트",
+    "Other site": "다른 사이트",
+    "Stack": "스택",
+    "Anchor": "앵커",
+    "Push": "푸시"
+  }
+}

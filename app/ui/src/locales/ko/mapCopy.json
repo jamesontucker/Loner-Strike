@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "{{map}} 맵 복사하는 중…"
+  },
+  "rotation": {
+    "notOnServer_other": "이 로테이션의 맵 {{count}}개가 이 서버에 없어요.",
+    "yourGameHas": "내 게임에 있는 맵: {{maps}}.",
+    "copyThem": "복사하기",
+    "notInYourGame_other": "내 게임에도 없는 맵:",
+    "gameBananaPage": "GameBanana 페이지",
+    "getMaps": "맵 받기",
+    "getMapsNote": "기능으로 이 서버용 맵을 찾을 수 있어요.",
+    "added": "이 로테이션을 위해 내 게임에서 추가한 맵:",
+    "remove": "제거",
+    "removing": "제거하는 중…",
+    "removed": "제거했어요: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_other": "{{mode}} 모드가 진행 중인데, 이 모드의 맵 {{count}}개가 이 서버에 없어요.",
+    "notOnServerBefore_other": "{{mode}} 모드의 맵 {{count}}개가 이 서버에 없어요.",
+    "copiedWhenSwitching": "모드를 바꿀 때 서버로 복사돼요.",
+    "copyAfter": "바뀐 뒤 ‘모드’ 페이지에서 복사하세요.",
+    "rotation": "로테이션은 ‘로테이션 & 기타’에 있어요 ›"
   }
 }

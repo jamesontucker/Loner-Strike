@@ -100,12 +100,14 @@
     "appUnreachableRetry": "앱에 연결할 수 없어요. 다시 시도해 주세요.",
     "addFailed": "그 파일을 추가하지 못했어요.",
     "added": "추가됨",
-    "stillAdding": "아직 추가하는 중이에요. 진행 상황은 ‘더 받기’에서 확인하세요.",
+    "stillAdding": "아직 추가하는 중이에요. 진행 상황은 ‘맵·콘텐츠 받기’에서 확인하세요.",
     "lostComputer": "Loner-Strike와 연결이 끊겼어요. 계속 그러면 앱을 다시 시작하세요.",
     "lostPhone": "컴퓨터에 연결할 수 없어요. 컴퓨터가 켜져 있고 이 휴대폰과 같은 Wi-Fi에 있는지 확인하세요.",
     "leaveAsk": "변경 사항을 저장하지 않고 나갈까요?",
     "leave": "나가기",
-    "sending": "보내는 중…"
+    "sending": "보내는 중…",
+    "saveLeave": "저장하고 나가기",
+    "saveLeaveFailed": "일부를 저장하지 못했어요. 변경 사항은 아직 여기 있어요."
   },
   "showAllMaps": "모든 맵 보기",
   "size": "크기",
@@ -206,7 +208,55 @@
       "studio": "게임 모드 스튜디오",
       "plugins": "플러그인 스튜디오",
       "creatures": "크리처 스튜디오",
+      "weapons": "무기 스튜디오",
+      "classes": "클래스 스튜디오",
       "other": "다른 페이지"
     }
+  },
+  "noGameHelp": {
+    "title": "게임을 찾을 수 없어요",
+    "needs": "Loner-Strike는 내가 가진 Counter-Strike 1.6이나 Condition Zero로 작동하는데, 이 컴퓨터에서 둘 다 찾지 못했어요.",
+    "store": "Steam에서 받으세요: <cs>Counter-Strike 1.6</cs> 또는 <cz>Condition Zero</cz>. 설치가 끝나면 ‘다시 찾기’를 누르세요.",
+    "mac": "Mac에서는 Windows 버전을 CrossOver로 실행해요(<how>방법</how>).",
+    "lookAgain": "다시 찾기",
+    "looking": "찾는 중…",
+    "choose": "게임 폴더 선택",
+    "choosing": "선택하는 중…",
+    "pickerFailed": "폴더 선택 창을 열지 못했어요.",
+    "unreachable": "앱에 연결하지 못했어요.",
+    "found": "찾았어요. 다시 확인하는 중…",
+    "hint": "다른 Steam 라이브러리나 드라이브처럼 특이한 곳에 설치했나요? cstrike나 czero가 들어 있는 Half-Life 폴더를 선택하세요.",
+    "onComputer": "Loner-Strike를 실행하는 컴퓨터에서 게임을 설정하세요.",
+    "getIt": "게임 받기",
+    "stillNone": "여전히 Counter-Strike 1.6이나 Condition Zero를 찾지 못했어요. 다른 Steam 라이브러리나 다른 드라이브에 있다면 그 Half-Life 폴더를 선택하세요."
+  },
+  "sexPick": {
+    "label": "성별",
+    "auto": "자동",
+    "man": "남성",
+    "woman": "여성",
+    "helpBots": "자동이면 이름과 ‘봇’ 페이지의 ‘남녀 비율’ 슬라이더를 따라요. 음성, 채팅, AI 대화도 이를 따라요.",
+    "helpFriend": "자동이면 이름과 ‘남녀 비율’ 슬라이더를 따르고, Career에서는 해당 Career의 남녀 구성을 따라요. 음성, 채팅, AI 대화도 이를 따라요.",
+    "helpCareer": "자동이면 Career의 남녀 구성을 따라요. 음성, 채팅, AI 대화, 텍스트(그/그녀)도 이를 따라요."
+  },
+  "modeGroups": {
+    "classic": "클래식",
+    "dm": "데스매치",
+    "weapon": "무기 제한전",
+    "zombies": "좀비",
+    "survival": "생존",
+    "movement": "무브먼트",
+    "party": "파티",
+    "rpg": "RPG",
+    "more": "기타 모드",
+    "moveTo": "이동",
+    "moveLabel": "{{mode}} 모드 이동…",
+    "putBack": "원래 자리로 되돌리기",
+    "onlyHere": "이 컴퓨터에서만",
+    "movedTo": "이 컴퓨터에서는 {{mode}} 모드가 ‘{{group}}’ 그룹에 표시돼요.",
+    "putBackDone": "{{mode}} 모드가 원래 그룹으로 돌아갔어요.",
+    "yours": "내 모드",
+    "community": "커뮤니티",
+    "added": "추가됨"
   }
 }
