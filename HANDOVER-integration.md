@@ -698,6 +698,10 @@ whole files 10x with logging + the play set with traces running.
   - On r65b, before uninstalling, winfix captures the AMXX and game logs, career_match.ini, amx_plugins and gm_tactics_resolve.
 - winfix r65 Remove everything is GREEN: the Verify note names 7 CZ files; the game has 0 missing files and 1 extra (voice_ban.dt, the client's own); nothing is listed as "may be yours"; the benchtest server is deleted.
 - Track B finished: FULLSUITE done 22:38, GENREF 0, R24BEND 22:38:43. Track A: PL11 0.
+- Track A: INFERNO 101, a real red, sent to the coordinator. local_nights_real on de_inferno panicked at localrun.rs:221: "Quick play style 5: no plan of de_inferno's era book was picked (0 picks)". hl_L1221002.log has only "LS_PLAN none" (kind 1 x2, kind 2 x1). r64 person16 picked 3/3 from the book and r63 person15 2/2. Inferno's era book is unchanged; the brain is now ls31. Plan: rerun INFERNO alone under NIGHT-lock after careerfix's nights.
+- personh's local_bench_real rerun is green (46 s); the earlier BENCH 101 was the harness. COOPCOACH is running.
+- careerfix 9679e515f (on f17554966) finds the root cause of the Watch-night silence: every call was made before LIVE ON 3, when gm_scrim hasn't named the caller yet and the plans are held, so gm_tactics dropped them silently. It's not specific to the listen server. The fix keeps a pre-live call for the first live round and tells the person at once. It adds loner_en.txt lines, so check the i18n scripts at merge. Its gates (cargo career:: and three nights) are rerunning.
+- Mac data volume full (~200 MB free): escalated to the coordinator, nothing deleted.
 
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
