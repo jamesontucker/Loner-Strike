@@ -399,7 +399,7 @@ fixtures 30/30, WebKit 298/8 (one burst after navfix-fly's Ctrl+Z didn't take; a
 root cause asked (real app fix or test fix proven 20/20 under load). Delete S:\ls-agents\fullsuite (15 GB), careernames\target (12 GB), crestsync
 after the final pin: asked the coordinator.
 ## DELETE OK (coordinator) AFTER the final pin is built and its gates are green: S:\ls-agents\fullsuite, S:\ls-agents\careernames\target,
-S:\ls-agents\crestsync, S:\ls-agents\tactics5 (~35 GB, added by the coordinator 2026-12-21). First move each folder's logs/reports to S:\ls-agents\_logs\<name>; check each path is under S:\ls-agents\ with only agent
+S:\ls-agents\crestsync, S:\ls-agents\tactics5 (~35 GB, added by the coordinator 2026-12-21), S:\ls-agents\appfix3 + local branch appfix3-wip (added by the coordinator). First move each folder's logs/reports to S:\ls-agents\_logs\<name>; check each path is under S:\ls-agents\ with only agent
 output (no junctions/paths outside it, none of the owner's S: projects - check for reparse points, e.g. fullsuite\pw junctions: remove the junction
 links only, never follow them); then list what was deleted + space freed here.
 ## awp2 VERDICT: none proves out (Welch over half-run clusters; peek worse on all 3 maps, lane p 0.24 / nothing on top of peek+trade, trade p 0.21; all
@@ -554,6 +554,10 @@ hold-fire in ZE, plan/Career-only or trace tags. Nav suspect RULED OUT. Same-ses
 resumes when NERV is back on Ubuntu after winfix.
 ## UNVERIFIED (linuxfix2 report): F9 may not open the overlay while dead/spectating (seen on Linux X11, not investigated) -> added to winfix's Windows pass (alive /
 dead / Spectator) and to the Linux Esc work. linuxfix2 screenshots ~/loner-strike-bench/linuxfix2-shots/.
+## r65b: appfix3-120 ed7dbe507 MERGED into feat14 (Studio Hunt/pickup emit right + Clear Goals Hunt; Multi Gate 0-31 + w1 check; Give Weapon / On Class Chosen
+help; voices_pack/orders_big minDisk from the pins; firewall name; README 99 maps). Its gates: cargo tools::studio + aispecs 222/0, tsc/i18n/keys/studio-nodes/
+game-to-app/us-english 0, studio-v3/help/ux Chromium 43/43, extras 16, the 3 example modes compile + ran 5 min (hunt x8, pickup 25 offers, 0 perk). OPEN:
+studio-help "Promote to Variable" WebKit flake (1 fail, rerun 5/5) -> root cause + 20/20 WebKit (appfix3 agent ad16210538190a49c).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
