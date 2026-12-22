@@ -16,6 +16,11 @@ copy) with the same test build. Contact sheet: ~/loner-strike-bench/SITE-SHOTS-2
   watched live), the two new maps' renders `render-port` / `render-lab` (map viewer, 1092 x 682) and in-game
   `br-port-game` (Battle Royale) and `ls-lab-game` (Last Stand, wave 1) for docs#br-port and docs#ls-lab.
   Game frames are 1024 x 768: the PC has no monitor, so the game can't go bigger.
+- Later the same day: the hero maps.jpg retaken with "Your game" live (the agent's game copy hosting de_dust2
+  Classic with 6 bots, sv_lan 1, OK'd by the owner for that shot), so the topbar shows the score, controls and Live.
+  Stock maps show their radar overview: 2.0 only takes a GameBanana picture whose title is the map's own name, and
+  stock maps have none. Career clan website shots `career-site` (home) and `career-site-roster` in the Career set,
+  `career-site` also in docs#career-pages. The share image og.jpg has no version number (?v=2.0.2).
 - Not taken: C3 (a Career night is a listen server in your own game on 27015, which agents may not use; needs a
   person), app-website-status (Linux only), roles-* (needs the live Discord/roles service), crashes (needs a real
   crash). career-wcg is still the season 1 take ("Played without you"): the Quick start career stayed in Open
