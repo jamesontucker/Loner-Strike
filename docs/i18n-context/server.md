@@ -93,3 +93,49 @@ The reader just clicked something and it didn't work, or a long job is reporting
 
 `_one`/`_other` keys come from `Msg::plural`; `{{count}}` is a number. Add the forms your language needs.
 Some keys have `{{count}}` with other numbers too (`navs.stoppedBotsLearnedMaps_*`: `{{learned}}` of `{{count}}`).
+
+## 2.0 additions
+
+About 1,900 keys were added for 2.0 (server.json went from ~1,170 to ~3,080). Same style as above:
+short toasts, "Couldn't … ({{reason}})." with the English reason kept. By prefix:
+
+- `studio.check.*` (~250), `studio.gen.*`, `studio.testrun.*`, `tools.studio.*`: Game Mode Studio's
+  checks, code generation and test runs. Node, pin and variable names in `“{{name}}”` are the creator's
+  own; node titles named in text use your nodes.json titles (see studio.md). "Advanced: … can do
+  anything" notes are shown to Community players, calm not alarming.
+- `career.*` (~200, `career.league.*`), `coop.*`, `more.*`, `looks.*`, `notify.*`, `tray.*`, `coach.*`,
+  `botmemory.*`: Career mode and co-op (match `career`, `coop.md`): clan, the five, bench, ringer,
+  night, off-night, rest night, tryouts, league tiers, cups, the clan fund, `#pickup`. Write like a
+  sports-game career: friendly, short. `tray.*` is the system tray menu ("Next: {{when}} vs {{vs}}
+  ({{map}})"): very short.
+- `tools.weapons.*`, `tools.classes.*`, `tools.export.*`: Weapon Studio and Class Studio save, send
+  and checks (match `weapons.md`, `classes.md`). `lsw:<name>`, `{{index}}` sequence numbers, model
+  sequence names stay. `tools.weapons.check.*` are form validation lines.
+- `creatures.check.*`: Creature Studio form checks (hull size, waves, behavior).
+- `plugins.diag.*` (~90): plain-language explanations of the Pawn compiler's warnings and errors (the
+  code like c204 is in the key only). Keep Pawn words (array, return, break, continue, tag) as your
+  language's programmers say them; examples in brackets `[ ]` stay. `pluginpack.*`: plugin packs
+  (`.amxx`) added from a folder.
+- `editor.terrain.*`, `editor.ramp.*`, `editor.triangulate.*`, `editor.vertex.*`, `editor.paths.*`,
+  `tools.editor.*`, `tools.compile.*`, `tools.compileProfiles.*`, `tools.clip.*`, `tools.assetimport.*`:
+  map editor (terrain painting, ramps, cordon box, compile profiles with switches like `-fast`,
+  `-extra`; `info_compile_parameters` stays) and demo clips (ffmpeg stays). Terms as `editor.md`,
+  `editorParity.md`.
+- `practice.*`, `tools.tactics.*`, `tools.callouts.*`: Practice drills and Tactics plans (match
+  `practice.md`, `tactics.md`). "throw" = a saved grenade throw.
+- `servers.*`, `setupApi.update*`, `updateswap.*`, `remote.*`, `firewall.*`, `gamelimits.*`,
+  `hamguard.*`, `steam.*`, `deck.*`, `features.*`, `downloads.*`, `safety.*`, `tools.drafts.*`:
+  hosting, updating servers safely (put back / sent back on failure), Windows firewall, Steam / the
+  game not starting, Steam Deck keyboard, disk space, recovery copies. Exact, calm; say what was left
+  unchanged. "fence" (`gamelimits`) = a sandbox on a Linux machine that limits where the app's commands may write.
+- `smartchat.*`, `botvoice.*`, `playvoice.*`, `voice.*`, `micspam.*`, `chatwords.*`, `botsprays.*`,
+  `botfriends.*`, `overlay.*`: AI Conversation (llama.cpp, llama-server stay), bot voices and live
+  lines, push to talk, mic spam soundboard, chat commands (`/{{word}}`), bot sprays, bot friends (up
+  to 32), the in-game overlay (key names F1-F12, Insert, Page Up stay as your keyboard prints them).
+- `control.*`, `roles.*`, `admins.*`: Shared control and Loner-Strike roles (Supporters, Moderators,
+  Admins; match `servers`/`admins`).
+- Small groups (`backup`, `setup`, `tools.community*`, `tools.people`, `tools.health`, `hltv`,
+  `browser`, `webstatus`...): same areas as above.
+
+Plurals: new `_one`/`_other` keys include `tools.callouts.namedFrom*`, `tools.people.bpBroughtIn*`,
+`tools.creatures.notSaved*`, `setup.verifyPutsBack_*`: add your language's forms.
