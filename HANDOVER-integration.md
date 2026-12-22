@@ -610,6 +610,12 @@ forced-failure dry run shows the report.
 ## doclinks-120 65793cd00 (a4657a8a232c3c3ce; off feat14 93f40c536; 27 .tsx + tests/doclinks.spec.ts, UI-only, no new keys; tsc/i18n 0; 14 fake-app specs Chromium
 138 + doclinks 4/4, WebKit 140; site-200 link checker 136 links resolve) - COORDINATOR: include in r65b -> MERGED 6185b5f71. r65b gates for it: the full suite's affected specs in both engines + doclinks.spec + tsc + i18n.
 Owner note (coordinator tells): the links point at 2.0 docs pages that go live with the site at release; during the review they open the current live docs.
+## ADOPT FLOW ready: vpslinux-120 f6e0486da (one commit on feat14 59a563dec): "Add one you already run" in the Host hub + Servers header, VPS path = check machine ->
+read-only SCAN_PY -> pick -> PACK_PY tar (O_NOFOLLOW, logs/demos/>256 MB out, backup::safe_rel caps) -> records keep id/port/settings, no re-setup, no upload record
+(first sync sends only what's missing) -> normal update; "Remove from this computer only" (forget) on Health; MCP scan/adopt (host_key refused from agents);
+linux-server.md; strings English-only (44 languages + stale importServer.onAMacTheFolder for the translation pass). Gates: cargo adopt/servers/remote/mcp 179/0,
+route coverage, tsc/i18n 0, Playwright 6/6. NOT in r65b: after winfix, Ubuntu .deb from r65b + this branch (+ Esc if ready) -> throwaway-server proof -> merge ->
+live move. Asked which credentials its "read-only scan of the live box over the Mac's ssh" used (after the bench key removal); coordinator told.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
