@@ -4879,9 +4879,9 @@ stock lsg_n52(ctx[])
 // Bots: Goal (hp_mark_hunt)
 stock lsg_n53(ctx[])
 {
-	if (!(!ls_components_running()))
+	if (!(!ls_components_running() || !lsg_ok(ctx[25])))
 	{
-		if (!lsg_hint(fmt("goal %s defend %s %d %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(ctx[25]), ctx[25], clamp(floatround(70.0), 0, 100), max(floatround(3600.0), 1), 64, clamp(floatround(50.0), 0, 100))))
+		if (!lsg_hint(fmt("hunt %s %d %d %d %d", lsg_who(0, 0, ""), ctx[25], clamp(floatround(70.0), 0, 100), max(floatround(3600.0), 1), clamp(floatround(50.0), 0, 100))))
 			{}
 	}
 	lsg_n54(ctx)
@@ -5950,7 +5950,7 @@ lsg_n162(ctx[])
 {
 	if (!(!ls_components_running()))
 	{
-		if (!lsg_hint(fmt("offer %s perk %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[34]), g_lsgO[34], max(floatround(60.0), 0), 2, clamp(floatround(50.0), 0, 100))))
+		if (!lsg_hint(fmt("offer %s pickup %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[34]), g_lsgO[34], clamp(floatround(60.0), 0, 100), 2, clamp(floatround(50.0), 0, 100))))
 			{}
 	}
 	lsg_n79(ctx)
@@ -6003,7 +6003,7 @@ lsg_n168(ctx[])
 {
 	if (!(!ls_components_running()))
 	{
-		if (!lsg_hint(fmt("offer %s perk %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[40]), g_lsgO[40], max(floatround(60.0), 0), 1, clamp(floatround(50.0), 0, 100))))
+		if (!lsg_hint(fmt("offer %s pickup %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[40]), g_lsgO[40], clamp(floatround(60.0), 0, 100), 1, clamp(floatround(50.0), 0, 100))))
 			{}
 	}
 	lsg_n80(ctx)
@@ -6056,7 +6056,7 @@ lsg_n174(ctx[])
 {
 	if (!(!ls_components_running()))
 	{
-		if (!lsg_hint(fmt("offer %s perk %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[46]), g_lsgO[46], max(floatround(60.0), 0), 2, clamp(floatround(50.0), 0, 100))))
+		if (!lsg_hint(fmt("offer %s pickup %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[46]), g_lsgO[46], clamp(floatround(60.0), 0, 100), 2, clamp(floatround(50.0), 0, 100))))
 			{}
 	}
 	#pragma unused ctx
@@ -6109,7 +6109,7 @@ lsg_n180(ctx[])
 {
 	if (!(!ls_components_running()))
 	{
-		if (!lsg_hint(fmt("offer %s perk %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[52]), g_lsgO[52], max(floatround(60.0), 0), 1, clamp(floatround(50.0), 0, 100))))
+		if (!lsg_hint(fmt("offer %s pickup %s %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(g_lsgO[52]), g_lsgO[52], clamp(floatround(60.0), 0, 100), 1, clamp(floatround(50.0), 0, 100))))
 			{}
 	}
 	#pragma unused ctx

@@ -3223,9 +3223,9 @@ stock lsg_n8(ctx[])
 // Bots: Goal (hp_mark_hunt)
 stock lsg_n9(ctx[])
 {
-	if (!(!ls_components_running()))
+	if (!(!ls_components_running() || !lsg_ok(ctx[10])))
 	{
-		if (!lsg_hint(fmt("goal %s defend %s %d %d %d %d %d", lsg_who(0, 0, ""), lsg_ptext(ctx[10]), ctx[10], clamp(floatround(70.0), 0, 100), max(floatround(3600.0), 1), 64, clamp(floatround(50.0), 0, 100))))
+		if (!lsg_hint(fmt("hunt %s %d %d %d %d", lsg_who(0, 0, ""), ctx[10], clamp(floatround(70.0), 0, 100), max(floatround(3600.0), 1), clamp(floatround(50.0), 0, 100))))
 			{}
 	}
 	lsg_n10(ctx)
