@@ -533,6 +533,9 @@ the r65b installer (what the owner installs); if r65b lags and the bench frees u
 stub elsewhere); 3) Ubuntu back to linuxfix2 for Esc debugging + fix + 20/20. Esc still lands before install. Coordinator told (can swap back).
 ## COORDINATOR: the Linux Esc fix does NOT block the owner's Windows review install. If it isn't ready when r65b's other two fixes (appfix3 + fixture
 102704720) are gated and winfix is green, build r65b without it; the Esc fix lands before RELEASE (20/20 gate) in a release build.
+## FINAL PIN ZE/ZP (regzez 19:22, 1 round/map, error logs none): zombie 2 ends/7 kills/stuck 0, zp5 2/4/stuck 1 (as r64); ze_dustwood zombies won, T suicide 0,
+infected 14 (r64 r13c: humans escaped, suicide 14); ze_glacial zombies won, suicide 0, infected 15 (r64: escaped, suicide 16). No ZE plugin changed r64..r65
+-> brain. Asked the sniper agent for same-session r13c vs ls31 (dustwood + glacial, 3+ rounds, suicides + how zombies die). Coordinator told (verdict pending).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
