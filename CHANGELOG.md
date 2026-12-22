@@ -6,182 +6,83 @@ What changed in each version. The downloads are on the [Releases](https://github
 
 Career, bots you can talk to out loud, a much smarter bot brain, Practice, three new studios, eight new modes and 45 languages. How-tos for all of it: lonerstrike.com/docs
 
-### Bots: fights and teamwork
-- Bots trade a teammate who dies nearby: bold ones swing, careful ones flash first
-- They pair up: an entry with a trade partner close behind
-- Rifles fire short bursts at range, with counter-strafe stops
-- About three times the grenades at contact: pop flashes, smokes and early HEs
-- Bots turn away from their own flashes and time their grenades right
-- Force-buys like players (a cheap rifle or Deagle with armor), and always a flash on an eco
-- Saves at real spots when a retake isn't on; retakes come from the ways in, grenades first
-- Against an eco, CTs always retake; the last CT can fake a defuse to draw Ts out
-
-### Bots: awareness and habits
-- Bots hear jumps, landings, ladders and running after a shot; walking and crouching stay silent
-- Someone out of the quiet, or a shot from out of view, takes them a human moment to find
-- Dark corners hide players: bots see the map's real lighting
-- Calm turns are slow like a person's, and each bot has its own gun habits
-- The newest bots sometimes freeze or back off, like new players
-
-### Bots: sniping
-- Snipers take spots with a view and cover, and wait for the shot
-- A long way off, they wait for the body or head instead of firing at an edge
-- They scope only with a clear view, never on the run, and step out of sight on the bolt
-- The team buys its AWP, and the AWPer opens holding the enemy's first crossing
-- An enemy AWP is called out with its place, and the CTs' opening hold moves off it
-
-### Bots: plans, Tactics and callers
-- Tactics: make plans for a map's bots (groups, holds, throws) and a playbook
-- Era playbooks from real matches on 18 classic maps
-- Holds form real crossfires, and groups time their moves to arrive together
-- Broke rounds get broke-round plans, and the last round has its own
-- CTs rotate on what they see and hear, keep one on the other site, and retake together
-- Callers read the round by skill, experience and teamwork
-- Tactics plans in Hide and Seek, Jailbreak, Base Builder and Battle Royale squads
-
-### Bots: getting around
-- Bots swim, climb out of water, break what's in their way and take ladders one at a time
-- They ride trains, lifts, ferries and helis, and drive karts
-- No more climbing walls or deadly falls: a map's nav only links moves a player can make
-- On custom maps, a bot stops retrying a spot it keeps getting stuck at
-- Map hints show bots where to camp, snipe, hold, jump and build
-- Surf bots ride from the first second
+### Bots: how they play
+- Bots trade and pair up like a team: an entry with a partner close behind
+- Three times the grenades at contact, thrown like real teams
+- Force-buys, saves and retakes the way 1.6 teams played them
+- Bots hear and notice like people, and dark corners hide you
+- Snipers wait for the shot, and an enemy AWP gets called out
+- Tactics: plans for your bots, plus era playbooks from real matches on 18 classic maps
+- Callers read the round, and CTs rotate and retake together
+- Bots swim and ride trains and lifts, and no longer climb walls or take deadly falls
 
 ### Bots in every mode
-- Zombie Plague: zombies climb crates, ledges, vents and ladders to reach you
-- Zombie Plague: zombies hunt the lone or reloading human; humans hold high ground in groups
-- Zombie Escape: bots press the buttons, hold doors, boost each other up and ride out
-- Deathrun: runners judge their jumps and dodge lasers and lava; the activator times its traps
-- Death Race: bots pick crates, open walls and swim the crate pools
-- Base Builder: bots build neater bases, hold the door and rebuild a saved base; zombies crawl into tunnels
-- Jailbreak: bots play every role, and prisoners run the map's breakout plan
-- Hide and Seek: hiders use the dark; seekers climb ladders and roofs after them
-- Racing and Fun: bots drive karts, ram, use mounted guns and work a map's buttons
-- Battle Royale: squads land together and follow loot routes
-- Last Stand: bots hold lanes, buy upgrades, throw HEs into packs and shoot down fliers
-- SoccerJam: bots keep goal, pass and shoot. Grenade War: throws lead runners
+- Zombie Plague: zombies climb to reach you and hunt the lone human
+- Zombie Escape: bots press the buttons, hold the doors and ride out
+- Deathrun, Death Race and Racing: bots run the course, dodge the traps and drive
+- Base Builder: bots build and hold real bases, and zombies crawl into tunnels
+- Jailbreak and Hide and Seek: bots play every role
 - Bots buy custom weapons and pick classes that suit them
-- Condition Zero's own hostages are back: they follow, crouch, flee and talk
 
 ### Talk to your bots
-- Say orders out loud in Play (Windows and Mac), always on or push to talk
-- Orders with a time: "hold B for 2 minutes", "till the plant"
-- Teamwork, games and fun: trade me, race me, hide and seek, conga line, roast me (what you can say)
-- Say the name of a Tactics plan and your team runs it
-- Ask "where's Pickle?" or "is Pickle alive?" and a teammate answers
-- Bots understand however you word it, typed or spoken
-- Spoken answers in about 2 seconds (was about 10)
-- AI Conversation: bots write their own replies, on your computer (Light or Full)
-- A busier pub: several bots answer, and they banter with each other
+- Say orders out loud in Play (Windows and Mac), in plain words
+- Orders with a time, teamwork and games: "hold B for 2 minutes", "race me" (what you can say)
+- AI Conversation: bots write their own replies, on your computer
 - Bot voices: 545 voices of every age, kids to grandpas, in 10 languages
-- Callers say their calls out loud, and the core callouts are voiced in every voice
-- Live lines: with a graphics card, a bot can say anything in its own voice
-- Pick a voice for named bots, bot friends and Career players
-- Bots remember you: nicknames, grudges and favors
-- Bot friends: bring up to 8 bots you like into a game
-- Mic spammers (off unless you turn them on): music and sound clips, like old pubs
+- Spoken answers in about 2 seconds, and live lines so a bot can say anything
+- Bots remember you, and bot friends come along to any game
+- Mic spammers, if you want them: music and sound clips, like old pubs
 
 ### Career
-- Run a clan through the 2000s scene: seven leagues, weekend cups, the World Cyber Gathering
+- Run a clan through the 2000s scene: seven leagues, weekend cups and the World Cyber Gathering
 - Quick start, or take over a clan, build one from tryouts, or bring a roster
-- Seasons from 2003 to 2007, each with its year's rules and maps
 - Three ways to play a night: call it, play under a bot caller, or coach
-- The plan trail: the way to your part of the plan, drawn on the floor
-- Callers grow with experience; teams that stay together trade and cover better
-- The Locker room: your players' questions, promises and arguments, carried into matches
-- A living world: late players, cheating claims, dues, tiredness and poaching
-- Your five on a 3D stage, with photos, and their own models in the game
-- Recruit through tryouts, transfers or Make a player; kick someone and he may want revenge
-- Watch live, Why you lost, How you won, and Ask the coach about any round
+- The Locker room and a living world: players who talk, argue, get poached and remember
+- Your five on a 3D stage, a plan trail on the floor, and Ask the coach about any round
 - Co-op: up to four friends join your clan
-- Plays on Condition Zero's own maps too
-- Your own leagues, careers and rosters as files, and stats as CSV or JSON
-- Desktop notifications for match nights and messages
 
 ### Practice
-- Practice, its own page: Grenades, Prefire, Retakes, Aim & DM warmup and Executes
-- About 430 grenade lineups from real matches on six classic maps
-- /savethrow keeps your own throws for the lineup library and your plans
-- Drills on any map, a new aim map (ls_aim_range), and Build a drill
-- Share drills in Community
-- Match reviews: the coach explains your Classic games (no AI)
+- Practice: grenade lineups from real matches, prefires, retakes, aim and executes
+- Build your own drills and share them in Community
+- Match reviews: the coach explains your Classic games
 
 ### Modes
 - Eight new: Jailbreak, Racing, Death Race, Zombie Escape, Fun, Grenade War, Gun Game (Solo) and Practice
 - Every list of modes in groups: Classic, Deathmatch, Zombies, Movement and more
-- New maps made here: br_port (Battle Royale) and ls_lab (Last Stand)
-- About 130 new mode settings on the Rules page, with tables for guns, shops and classes
-- Zombie Escape plays as classic ZE
-- Base Builder in English, with base spots and bases you save (/bases)
-- Battle Royale: drop in from the sky in third person; healing items in slot 5
-- Surf comes with surf_ski_2 and surf_water-run
-- /help for every mode, in your language
+- About 130 new mode settings, with tables for guns, shops and classes
+- New maps: br_port (Battle Royale), ls_lab (Last Stand) and two surf maps
 
 ### Studios and the editor
-- Weapon Studio: guns, launchers, gadgets and power-ups, tried on a 3D range (your first weapon in 5 minutes)
+- Weapon Studio: guns, launchers, gadgets and power-ups, tried on a 3D range
 - Class Studio: kinds of player with up to 16 abilities
 - Skin Studio: your own look for weapons, player models and hands
 - Export a mode, weapon, class or creature for any AMX Mod X server
-- Custom weapons in Zombie Plague, Deathmatch and Jailbreak duels; creatures can drop them
-- Creature Studio: creatures that fly, roost and shoot
-- Game Mode Studio: translations, mode groups, and events for weapons and classes
-- Map editor: terrain, surf ramps, run timings and a quick test with bots
-- More of Hammer's and J.A.C.K.'s tools, and export for them (.rmf, .jmf)
-- Map hints: camp, sniper and hold spots, buttons, routes and base spots
-- Import YaPB, PODBot, SyPB and E-Bot waypoints as hints
-- Plugin packs: a whole plugin download, models and sounds included
-- Maps without an overview get a radar made for them
-- Mode balance, Clip for Discord, and 258 tools for AI agents
+- Map editor: terrain, surf ramps, run timings, a quick test with bots, and more of Hammer's tools
+- Map hints show bots where to camp, snipe, jump and build
 - The map editor and Game Mode, Creature and Plugin Studio are out of beta
 
 ### Hosting and servers
 - Linux servers: fixes for servers that wouldn't start or kept restarting (details)
-- Server updates go in whole; a failed Linux update is put back
-- Linux servers run in a tighter sandbox
-- Bot voices and AI Conversation on Linux servers, when you turn them on
-- Windows: Allow and start adds one firewall rule for your servers
-- Friends on your network see your real LAN address
-- Chat commands in your own words (Rotation & extras)
-- Turning on a mode copies the maps a server lacks from your game
-- A server's page in five sections; Overview says if it's up and how friends join
-- Bots stay when a person leaves and rejoins
+- Server updates go in whole, and a failed Linux update is put back
+- Bot voices and AI Conversation on your servers, when you turn them on
 - Backups take your weapons, classes, creatures, modes and map hints
 
 ### The app and the overlay
-- The overlay (F9): modes, maps, bots and orders over your game; pin it on screen
-- The overlay works on Windows, Mac and Linux (X11 and Wayland), and follows you into your own server
-- Six hubs in the sidebar, and Jump to (Ctrl+K) finds anything
-- Color vision modes and text size (Settings › Accessibility)
-- Downloads & features shows what each AI feature needs before anything downloads
-- Setup shows what it will install, with sizes
-- Steam Deck: the window fits, a controller layout, and Steam's keyboard
-- Linux starts the game borderless by default
-- Quick play: search the modes; Jump straight in offers only maps that fit
-- Quitting or updating with unsaved work asks first; studios recover after a crash
+- The overlay (F9): modes, maps, bots and orders over your game, on Windows, Mac and Linux
+- A new sidebar with six hubs, and Jump to (Ctrl+K) finds anything
+- Color vision modes (Settings › Accessibility)
+- Steam Deck: the window fits, with a controller layout and Steam's keyboard
 - Removing Loner-Strike takes out only what it put in your game
-- Two radio stations from Generations, the Paris hip-hop station
 
 ### Languages
-- The app in 45 languages, right-to-left ones included; the game's menus follow
-- Bots chat and take orders in 38 languages, and answer in yours
-- Bots from elsewhere: some bots come from other countries, like on a real pub
-- Voice commands in 10 languages; AI Conversation Full in 8
-- A Server language for players whose game doesn't say theirs
-- The match review coach answers in your language
+- The app in 45 languages, and the game's menus follow
+- Bots chat and take orders in 38 languages, and some come from other countries
+- Voice commands in 10 languages
 
 ### Fixes and security
-- Servers no longer crash right after a map change
-- A crafted map navigation file can't crash a server
-- Base Builder stores passwords hashed and no longer logs them
-- The app's local connection needs a key only its own window has
-- Downloads never follow a redirect to plain http or your own network
-- A map can't run console commands through its bot profile
-- Saved console logs never hold the RCON password
-- Bots never ask for pictures, where you live, or to meet
-- After Zombie Plague, bots no longer play the next mode as zombies
-- Zombie modes get zombies when people join late
-- Join passwords with + or - work
-- Busy servers keep their frame rate better
+- Servers no longer crash after a map change or on a broken map navigation file
+- Base Builder stores passwords hashed (see below)
+- A safer app: a private key for its local connection, and no unsafe download redirects
 
 
 ### Important
