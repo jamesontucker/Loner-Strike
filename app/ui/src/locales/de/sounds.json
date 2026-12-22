@@ -116,6 +116,8 @@
   "moved": "Verschoben",
   "nameOn": "{{name}} an",
   "nameOff": "{{name}} aus",
+  "turningOn": "{{name}} wird eingeschaltet…",
+  "turningOff": "{{name}} wird ausgeschaltet…",
   "byAuthor": "von {{author}}",
   "nextMapNote": "Sound-Änderungen greifen ab der nächsten Map.",
   "turning": {

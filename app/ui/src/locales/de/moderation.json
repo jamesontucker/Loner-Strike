@@ -11,7 +11,7 @@
     "ban": "Bannen",
     "isBanned": "{{player}} ist gebannt",
     "banning": "{{player}} wird gebannt…",
-    "aTimedBanAlsoEnds": "Ein befristeter Bann endet auch, wenn der Server neu startet.",
+    "timedBanKept": "Er bleibt über Neustarts und Updates hinweg bestehen: Loner-Strike setzt ihn wieder, solange es offen ist.",
     "banWeek": "{{player}} für eine Woche bannen? Spielt er gerade, wird er gekickt. {{note}}",
     "banGood": "{{player}} dauerhaft bannen? Spielt er gerade, wird er gekickt. {{note}}"
   },

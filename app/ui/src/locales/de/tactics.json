@@ -1,0 +1,430 @@
+{
+  "pickMap": "Wähl eine Map, für die du Pläne machen willst",
+  "pickMapNote": "Maps, auf denen sich die Bots auskennen.",
+  "makePlans": "Pläne machen",
+  "noNavMaps": "Die Bots kennen sich noch auf keiner deiner Maps aus. Der Map-Doktor kann ihnen eine beibringen.",
+  "otherMap": "Andere Map",
+  "couldntOpen": "{{map}} ließ sich nicht öffnen",
+  "couldntLoad": "Die Pläne der Map ließen sich nicht laden.",
+  "reading": "Liest {{map}}…",
+  "noNav": "Bots kennen diese Map noch nicht",
+  "noNavOne": "Bots brauchen eine Nav, um sich auf einer Map zurechtzufinden, bevor sie dort Plänen folgen können. Der Map-Doktor kann eine erstellen.",
+  "openDoctor": "Map-Doktor öffnen",
+  "somewhere": "Unbenannte Stelle",
+  "near": {
+    "site": "Nahe Bombenplatz {{site}}",
+    "t": "Nahe T-Spawn",
+    "ct": "Nahe CT-Spawn"
+  },
+  "noPlaces": "Die Nav dieser Map hat keine Ortsnamen, deshalb werden Stopps nach dem benannt, was in der Nähe ist.",
+  "addPlaces": "Orte in Callouts benennen",
+  "groupN": "Gruppe {{n}}",
+  "unnamed": "Unbenannter Plan",
+  "newPlan": "Neuer Plan",
+  "newPlanButton": "Neuer Plan…",
+  "plansFull": "Eine Map kann bis zu {{count}} Pläne haben.",
+  "modePlans_one": "+{{count}} Plan für einen anderen Spielmodus",
+  "modePlans_other": "+{{count}} Pläne für andere Spielmodi",
+  "modePlansInfo": "Pläne für die eigenen Seiten eines Modus (etwa die Sucher bei Verstecken) bleiben, wie sie sind.",
+  "everyone": "Alle",
+  "parts": "Teil",
+  "tabs": {
+    "plans": "Pläne",
+    "book": "Playbook",
+    "throws": "Gespeicherte Würfe"
+  },
+  "team": "Team",
+  "undo": "Rückgängig",
+  "redo": "Wiederholen",
+  "skipped_one": "{{count}} Zeile der Pläne dieser Map ließ sich nicht lesen. Beim Speichern fällt sie weg.",
+  "skipped_other": "{{count}} Zeilen der Pläne dieser Map ließen sich nicht lesen. Beim Speichern fallen sie weg.",
+  "newer": "Diese Pläne wurden mit einem neueren Loner-Strike gemacht. Einstellungen, die diese Version nicht kennt, bleiben, wie sie sind.",
+  "bots_one": "{{count}} Bot",
+  "bots_other": "{{count}} Bots",
+  "whenShort": {
+    "any": "Jede Runde",
+    "pistol": "Pistolenrunde",
+    "broke": "Wenn pleite"
+  },
+  "start": {
+    "t": "Noch keine T-Pläne",
+    "ct": "Noch keine CT-Pläne",
+    "text": "Fang mit einem fertigen an, etwa einem Split oder einem Rush, und zieh dann seine Stopps dorthin, wo du sie haben willst."
+  },
+  "newTitle": {
+    "t": "Neuer T-Plan",
+    "ct": "Neuer CT-Plan"
+  },
+  "whichSite": "Welcher Bombenplatz?",
+  "placing": "Klick dorthin, wo {{group}} als Nächstes hingeht. Esc bricht ab.",
+  "mapHint": "Zieh einen Stopp, um ihn zu verschieben. Zieh die Map, um dich umzusehen, scroll zum Zoomen.",
+  "madeToo": "Auch erstellt: {{plans}}. Der Plan endet mit einem davon.",
+  "removeAsk": "„{{plan}}“ entfernen?",
+  "saving": "Speichert…",
+  "saved": "Gespeichert. Die Bots nutzen das ab der nächsten Runde.",
+  "couldntSave": "Die Pläne ließen sich nicht speichern.",
+  "savedWhere": "Mit der Map gespeichert",
+  "saveInfo": "Pläne werden mit der Map gespeichert, sie sind also in Backups und gehen mit, wenn du die Map auf einen Server kopierst.",
+  "test": "Testen…",
+  "testNote": "Bots spielen deine Pläne im Map-Simulator, und du siehst, wie oft sie gewinnen",
+  "testSaves": "Speichert, dann spielen Bots deine Pläne im Map-Simulator",
+  "setting": "Wie oft Bots Pläne nutzen…",
+  "settingNote": "„Bots nutzen Taktiken“ auf der Bots-Seite",
+  "toServers": "Auf deine Server kopieren…",
+  "toServersNote": "Auf der Maps-Seite: Map wählen, dann „Auf Server kopieren“",
+  "record_one": "Bisher {{won}} von {{count}} Runde gewonnen.",
+  "record_other": "Bisher {{won}} von {{count}} Runden gewonnen.",
+  "shared": {
+    "found_one": "Diese Map kam mit {{count}} Plan: {{names}}. Bots nutzen ihn nur, wenn du ihn hinzufügst.",
+    "found_other": "Diese Map kam mit {{count}} Plänen: {{names}}. Bots nutzen sie nur, wenn du sie hinzufügst.",
+    "add": "Zu meinen Plänen hinzufügen",
+    "addMenu_one": "Den Plan hinzufügen, der mit der Map kam",
+    "addMenu_other": "Die {{count}} Pläne hinzufügen, die mit der Map kamen",
+    "adding": "Fügt hinzu…",
+    "added_one": "Hinzugefügt. Bots nutzen ihn ab der nächsten Runde.",
+    "added_other": "Hinzugefügt. Bots nutzen sie ab der nächsten Runde.",
+    "full_one": "{{count}} Plan wurde nicht hinzugefügt: Eine Map kann bis zu {{max}} haben.",
+    "full_other": "{{count}} Pläne wurden nicht hinzugefügt: Eine Map kann bis zu {{max}} haben."
+  },
+  "planSettings": "Plan-Einstellungen",
+  "planName": "Name des Plans",
+  "sayIt": "Sag den Namen im Spiel, und dein Team spielt ihn.",
+  "useIt": "Einsetzen",
+  "when": {
+    "any": "Jede Runde",
+    "pistol": "Pistolenrunden",
+    "broke": "Wenn pleite"
+  },
+  "howOften": "Wie oft",
+  "often": {
+    "rarely": "Selten",
+    "normal": "Normal",
+    "often": "Oft",
+    "never": "Nur auf Ansage"
+  },
+  "more": "Mehr",
+  "moreSet": "Hier ist etwas eingestellt",
+  "duplicate": "Duplizieren",
+  "removePlan": "Plan entfernen",
+  "remove": "Entfernen",
+  "buy": "Kaufen",
+  "buys": {
+    "any": "Wie immer",
+    "save": "Sparen",
+    "force": "Force-Buy"
+  },
+  "extras": "Extra-Bots",
+  "extrasInfo": "Wohin Bots gehen, wenn das Team größer ist als der Plan.",
+  "extrasBy": {
+    "auto": "Ihre Wahl",
+    "big": "Zur größten Gruppe",
+    "even": "Verteilt",
+    "free": "Auf eigene Faust"
+  },
+  "min": "Kleinstes Team",
+  "minInfo": "Mit weniger Spielern im Team wird der Plan nicht genutzt.",
+  "limit": "Mal pro Halbzeit",
+  "limitInfo": "Wie oft er höchstens genutzt wird, bevor die Seiten wechseln.",
+  "noLimit": "Kein Limit",
+  "deadline": "Aufgeben nach",
+  "deadlineInfo": "Ist das Team bis dahin nicht auf dem Weg rein, spielt es den nächsten Plan oder auf eigene Faust.",
+  "none": "Nie",
+  "secs": "s",
+  "otherwise": "Dann spielen",
+  "otherwiseNone": "Auf eigene Faust",
+  "finish": "Endet mit",
+  "finishInfo": "Der Plan ist nur der Anfang der Runde. An seinem Ende wählen die Bots einen davon, je nachdem, was sie gesehen haben.",
+  "modes": "Spielmodi",
+  "modesInfo": "Keiner gewählt: jeder normale Modus. In einem Modus, der auf seine eigene Art läuft, sind T und CT seine Seiten: bei Verstecken die Verstecker (T) und Sucher (CT), bei Jailbreak die Gefangenen (T) und Wärter (CT), bei Base Builder die Erbauer (CT, der letzte Stopp ist, wo sie bauen), bei Letztes Gefecht die Verteidiger (CT), bei Zombie Plague die Menschen (CT). Battle Royale: jede Seite; jede Gruppe ist der Drop eines Squads, dann seine Loot-Route.",
+  "addGroup": "Gruppe hinzufügen",
+  "groupsFull": "Höchstens {{count}} Gruppen",
+  "groupName": "Name der Gruppe",
+  "howMany": "Wie viele in {{group}}",
+  "fewer": "Weniger in {{group}}",
+  "moreIn": "Mehr in {{group}}",
+  "removeGroup": "Gruppe entfernen",
+  "addStop": "Stopp hinzufügen",
+  "stopsFull": "Höchstens {{count}}",
+  "clickMap": "Klick auf die Map…",
+  "removeStop": "Stopp {{n}} entfernen",
+  "doAt": "Bei {{place}}",
+  "throwAt": "Werfen auf {{place}}",
+  "acts": {
+    "go": "Weitergehen",
+    "wait": "Auf alle warten",
+    "hold": "Hier halten",
+    "end": "Reingehen"
+  },
+  "noThrow": "Kein Wurf",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE-Granate"
+  },
+  "goneThrow": "Ein entfernter Wurf",
+  "savedThrows": "Gespeicherte Würfe",
+  "who": "Am besten für",
+  "whoInfo": "Der Bot, der es am besten kann, bekommt den Job.",
+  "kinds": {
+    "any": "Jeder",
+    "awp": "AWPer",
+    "entry": "Entry-Fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bombenträger",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Job",
+  "jobs": {
+    "any": "Keiner",
+    "entry": "Als Erster rein",
+    "trade": "Kills traden",
+    "flank": "Flanken",
+    "bait": "Ablenken",
+    "alive": "Am Leben bleiben"
+  },
+  "gun": "Waffe",
+  "gunInfo": "Was sie zu kaufen versuchen, wenn sie es sich leisten können.",
+  "guns": {
+    "any": "Ihre Wahl",
+    "awp": "AWP",
+    "rifle": "Gewehr",
+    "smg": "SMG",
+    "cheap": "Billige Waffe",
+    "save": "Geld sparen"
+  },
+  "bot": "Name des Bots",
+  "botInfo": "Ein Bot mit diesem Namen bekommt den Job, wenn er im Team ist.",
+  "anyone": "Jeder",
+  "pri": "Wenn zu wenige",
+  "priInfo": "Welche Gruppen zuerst aufgefüllt werden, wenn das Team kleiner ist als der Plan.",
+  "pris": {
+    "1": "Zuerst auffüllen",
+    "5": "Normal",
+    "9": "Zuletzt auffüllen"
+  },
+  "need": "Nie leer lassen",
+  "needInfo": "Stirbt ihr Bot, übernimmt ein anderer",
+  "quiet": "Schleichen",
+  "knife": "Mit Messer rennen",
+  "knifeInfo": "Bis sie auf jemanden treffen",
+  "stay": "Nie rotieren",
+  "stayInfo": "Sie bleiben, wenn die Bombe woanders liegt",
+  "post": "Nach dem Plant",
+  "postInfoT": "Spots, die sie halten, sobald die Bombe liegt.",
+  "postInfoCt": "Wo sie sich treffen, sobald die Bombe liegt, bevor sie zusammen reingehen.",
+  "addSpot": "Spot hinzufügen",
+  "removeSpot": "Spot {{n}} entfernen",
+  "postSpotOf": "Nach dem Plant, Spot {{n}} von {{group}}",
+  "stopOf": "Stopp {{n}} von {{group}}",
+  "startOf": "Wo {{group}} startet",
+  "onContact": "Werfen, wenn Gegner auftauchen",
+  "waitFor": "Warten",
+  "waits": {
+    "all": "Auf alle",
+    "group": "Auf eine Gruppe",
+    "for": "Eine Zeit lang",
+    "until": "Bis zu einer Zeit"
+  },
+  "theGroup": "Gruppe",
+  "howLong": "Wie lange",
+  "leaveBy": "Spätestens los",
+  "leaveByInfo": "Zeitpunkt in der Runde, zu dem sie weiterziehen, auch wenn sie länger halten würden.",
+  "intoRound": "Zeit in der Runde",
+  "goEarly": "Früher los bei",
+  "ends": {
+    "contact": "Gegner gesehen",
+    "kill": "Ein Kill",
+    "smoke": "Smoke gelandet"
+  },
+  "facing": "Blick",
+  "faces": {
+    "auto": "Woher Gegner kommen",
+    "0": "Rechts (Osten)",
+    "45": "Oben rechts",
+    "90": "Oben (Norden)",
+    "135": "Oben links",
+    "180": "Links (Westen)",
+    "225": "Unten links",
+    "270": "Unten (Süden)",
+    "315": "Unten rechts"
+  },
+  "floor": "Stockwerk",
+  "floors": {
+    "low": "Unten",
+    "mid": "Mitte",
+    "top": "Oben"
+  },
+  "problem": {
+    "noName": "Der Plan braucht einen Namen mit Buchstaben oder Zahlen.",
+    "sameName": "Ein anderer Plan dieses Teams hat schon diesen Namen.",
+    "noWay": "Bots kommen vom vorigen Stopp nicht hierher. Sie nehmen die nächste Stelle, die sie erreichen, oder lassen ihn aus."
+  },
+  "playPlan": "Plan abspielen",
+  "playAgain": "Noch mal abspielen",
+  "keepPlaying": "Weiter abspielen",
+  "pause": "Pause",
+  "timeline": "Zeit in der Runde",
+  "log": {
+    "running": "{{plan}} läuft.",
+    "ready": "Alle bereit. Rein geht's.",
+    "flash": "{{group}}: Flash raus",
+    "smoke": "{{group}}: Smoke raus",
+    "he": "{{group}}: Nade raus",
+    "hold": "{{group}}: hält hier"
+  },
+  "templates": {
+    "blank": {
+      "name": "Leerer Plan",
+      "text": "Eine Gruppe und ein Stopp"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Alle auf einmal rein, hinter einer Flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, Flash, dann rein, mit einem Trade dahinter"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Zwei Gruppen nehmen den Bombenplatz von zwei Seiten"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Verteilen, dann einen Weg zum Abschluss wählen"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Lärm an einem Bombenplatz, der Hit am anderen"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Leise ranschleichen, los, wenn man gesehen wird"
+    },
+    "pick": {
+      "name": "Pick & Go",
+      "text": "Der AWPer holt einen Kill, dann gehen alle rein"
+    },
+    "eco": {
+      "name": "Eco-Rush",
+      "text": "Ein billiger Rush, wenn ihr pleite seid"
+    },
+    "antieco": {
+      "name": "Anti-Eco",
+      "text": "Paare, die traden, gegen ein pleites Team"
+    },
+    "postplant": {
+      "name": "Planten & halten",
+      "text": "Bombenplatz nehmen, dann aus der Distanz halten"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Zwei auf jedem Bombenplatz, einer mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Drei auf einem Bombenplatz, zwei auf dem anderen"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Fast alle auf einem Bombenplatz"
+    },
+    "push": {
+      "name": "Push & zurück",
+      "text": "Früh entgegengehen, dann den Bombenplatz halten"
+    },
+    "retake": {
+      "name": "Halten & Retake",
+      "text": "Halten, dann sammeln und zusammen retaken"
+    },
+    "ecostack": {
+      "name": "Eco-Stack",
+      "text": "Alle auf einem Bombenplatz, wenn ihr pleite seid"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T-Playbook",
+      "ct": "CT-Playbook"
+    },
+    "intro": "Welcher Plan in welcher Runde läuft. Lass einen Teil leer, dann wählen die Bots.",
+    "none": "Mach zuerst ein paar Pläne und leg dann hier fest, für welche Runden sie sind.",
+    "slot": {
+      "pistol": "Pistolenrunde",
+      "won": "Nach gewonnener Pistolenrunde",
+      "lost": "Nach verlorener Pistolenrunde",
+      "gun": "Gunrounds",
+      "slump": "Nach ein paar Niederlagen",
+      "last": "Letzte Runde der Halbzeit"
+    },
+    "info": {
+      "pistol": "Die erste Runde jeder Halbzeit.",
+      "won": "Die Runde nach einer gewonnenen Pistolenrunde.",
+      "lost": "Die Runde nach einer verlorenen Pistolenrunde.",
+      "gun": "Jede andere Runde mit Geld zum Kaufen.",
+      "slump": "Wenn das Team immer wieder verliert.",
+      "last": "Die letzte Runde, bevor die Seiten wechseln."
+    },
+    "auto": "Die Bots wählen.",
+    "normal": "Eine normale Runde, kein Plan",
+    "gone": "{{plan}} (entfernt)",
+    "add": "Plan wählen",
+    "another": "Noch einen hinzufügen",
+    "how": "Wie Gunrounds laufen",
+    "order": "Der Reihe nach",
+    "mix": "Gemischt",
+    "planN": "Plan {{n}}",
+    "up": "Plan {{n}} nach oben",
+    "down": "Plan {{n}} nach unten",
+    "remove": "Plan {{n}} rausnehmen",
+    "full": "Höchstens {{count}} Zeilen"
+  },
+  "throws": {
+    "none": "Noch keine gespeicherten Würfe auf dieser Map.",
+    "fromTo": "{{from}} nach {{to}}",
+    "how": {
+      "duck": "geduckt",
+      "jump": "im Sprung",
+      "run": "im Laufen"
+    },
+    "used_one": "in {{count}} Plan",
+    "used_other": "in {{count}} Plänen",
+    "removeOne": "{{name}} entfernen",
+    "rename": "Umbenennen",
+    "renameOne": "{{name}} umbenennen",
+    "newName": "Neuer Name",
+    "badName": "Gib ihm einen Namen mit Buchstaben oder Zahlen.",
+    "sameName": "Ein anderer gespeicherter Wurf hat schon diesen Namen.",
+    "removeAsk_one": "{{count}} Plan nutzt „{{name}}“. Auch dort entfernen?",
+    "removeAsk_other": "{{count}} Pläne nutzen „{{name}}“. Auch dort entfernen?",
+    "howTo": "So speicherst du einen Wurf",
+    "step1": "Spiel {{map}} und wirf eine Granate dorthin, wo du sie haben willst.",
+    "step2": "Sag gleich danach /savethrow und einen Namen, etwa /savethrow mid smoke.",
+    "step3": "Er erscheint hier und in der Wurfliste jedes Plans."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bombe",
+    "First way": "Erster Weg",
+    "Second way": "Zweiter Weg",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Hit",
+    "Everyone": "Alle",
+    "AWP": "AWP",
+    "Others": "Rest",
+    "First": "Vorne",
+    "Behind": "Dahinter",
+    "First site": "Erster Bombenplatz",
+    "Other site": "Anderer Bombenplatz",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

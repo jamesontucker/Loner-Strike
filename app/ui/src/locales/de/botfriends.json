@@ -1,0 +1,143 @@
+{
+  "title": "Bot-Freunde",
+  "row": {
+    "label": "Bot-Freunde",
+    "change": "Ändern",
+    "hide": "Ausblenden",
+    "info": "Bots, die du magst oder gemacht hast (echte Leute findest du unter „Mit Freunden“). Hak an, wer zu diesem Spiel kommt.",
+    "none": "Noch keine Bot-Freunde. Füg nach einem Spiel einen hinzu oder erstell einen auf der Seite „Bot-Leute“.",
+    "count": "{{count}} kommen mit (max. {{max}})",
+    "countNote": "Bot-Freunde zählen zur Bot-Anzahl: {{bots}} Bots heißt {{friends}} Freunde und {{rest}} andere.",
+    "countOver": "Nur {{bots}} Bots in diesem Spiel: Die ersten {{bots}} Freunde kommen (die mit „Immer mitbringen“ zuerst).",
+    "max": "Es können 8 Freunde auf einmal mitkommen. Nimm einen raus, um einen anderen mitzubringen.",
+    "invite": "{{name}} mitbringen",
+    "always": "Immer mitbringen",
+    "alwaysInfo": "Kommt zuerst, wenn die Bot-Anzahl knapp ist.",
+    "team": "Team für {{name}}",
+    "teams": {
+      "with": "Mit dir",
+      "against": "Gegen dich",
+      "random": "Zufällig"
+    },
+    "manage": "Freunde verwalten",
+    "saving": "Speichert…"
+  },
+  "kinds": {
+    "bot": "Im Spiel kennengelernt",
+    "made": "Selbst gemacht",
+    "real": "Nach einem echten Spieler"
+  },
+  "last": {
+    "title": "Wer in deinem letzten Spiel war",
+    "note": "{{map}}, {{when}}. Füg einen Bot hinzu, um ihn als Freund zu behalten.",
+    "kd": "{{kills}} Kills, {{deaths}} Tode",
+    "add": "Als Freund hinzufügen",
+    "adding": "Wird hinzugefügt…",
+    "isFriend": "Freund",
+    "full": "Deine Liste ist voll (32). Entferne einen Freund, um einen neuen hinzuzufügen.",
+    "added": "{{name}} ist jetzt dein Freund.",
+    "likes": {
+      "high": "Mag dich",
+      "mid": "Neutral",
+      "low": "Kein Fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} hat dich nach zu vielen Teamkills entfreundet.",
+    "insult": "{{name}} hat dich nach zu vielen Beleidigungen entfreundet.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bot-Freunde",
+    "loading": "Liest deine Bot-Freunde…",
+    "title": "Deine Bot-Freunde",
+    "note": "{{count}} von {{max}} Freunden. Freunde spielen auf ihrem eigenen Niveau: nicht besser als jeder andere mit denselben Werten.",
+    "empty": "Noch keine Bot-Freunde. Füg nach einem Spiel unter „Spielen“ Bots hinzu, schreib im Spiel /friend <name> oder erstell hier einen.",
+    "remove": "Entfernen",
+    "removing": "Wird entfernt…",
+    "removeAsk": "{{name}} aus deinen Bot-Freunden entfernen? Eure gemeinsame Geschichte geht mit. Der Bot kann trotzdem als Stammspieler auftauchen.",
+    "removed": "{{name}} ist nicht mehr dein Freund.",
+    "export": "Exportieren",
+    "import": "Freund importieren",
+    "importing": "Wird importiert…",
+    "imported": "{{name}} ist jetzt dein Freund.",
+    "history": "{{games}} gemeinsame Spiele, zuletzt {{when}}",
+    "historyNone": "Noch keine gemeinsamen Spiele",
+    "make": "Freund erstellen",
+    "full": "Deine Liste ist voll (32 Freunde).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "redet für sein Leben gern",
+      "sometimes": "manchmal",
+      "rarely": "selten",
+      "never": "nie (tippt)"
+    },
+    "micAuto": "Automatisch ({{habit}})",
+    "micAutoPlain": "Automatisch",
+    "micInfo": "Wie viel dieser Freund in deinen Spielen im Voice-Chat redet, statt zu tippen. „Reden oder tippen“ auf der Bots-Seite legt das allgemeine Niveau fest; ein Freund, der das Mic liebt, redet deutlich mehr, ein schüchterner tippt meistens. „Automatisch“ richtet sich danach, wer er ist: wie gesprächig, wie alt, wie sehr er angibt."
+  },
+  "make": {
+    "title": "Freund erstellen",
+    "note": "Eine Spielerkarte wie in Career: {{budget}} Punkte für Aim, Reflexe, Nerven, Teamwork und Utility. Aggression ist gratis.",
+    "name": "Name",
+    "kind": "Art",
+    "kindMade": "Ausgedacht",
+    "kindReal": "Nach einem echten Spieler",
+    "realRule": "Nach einem echten Spieler: Der Chat bleibt bei der Persönlichkeit und behauptet nie etwas über die echte Person. Wenn du ihn teilst, bist du dafür verantwortlich.",
+    "arch": "Typ",
+    "archNone": "Aus dem Namen gewürfelt",
+    "traits": "Eigenschaften",
+    "traitAny": "Beliebig",
+    "pos": "Position",
+    "gun": "Waffe",
+    "left": "Punkte übrig: {{count}}",
+    "over": "Punkte über dem Budget: {{count}}",
+    "add": "Freund hinzufügen",
+    "adding": "Speichert…",
+    "cancel": "Abbrechen",
+    "added": "{{name}} ist jetzt dein Freund."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Reflexe",
+    "nerve": "Nerven",
+    "teamwork": "Teamwork",
+    "utility": "Utility",
+    "aggression": "Aggression"
+  },
+  "career": {
+    "recruitTitle": "Bot-Freunde bei den Tryouts",
+    "recruitNote": "Deine Freunde können auch zu den Tryouts kommen. Du kennst sie, also siehst du ihre Werte.",
+    "recruit": "Zu den Tryouts bringen",
+    "recruiting": "Speichert…",
+    "recruited": "{{name}} ist bei den Tryouts.",
+    "there": "In dieser Career",
+    "mark": "Freund",
+    "none": "Noch keine Bot-Freunde. Erstell welche auf der Seite „Bot-Leute“.",
+    "ringerTitle": "Merc",
+    "ringerNote": "Ein Bot-Freund springt nur für den nächsten Abend ein und geht dann wieder heim.",
+    "ringerShort": "Dir fehlen Stammspieler: Ein Merc füllt die Lücke.",
+    "friend": "Freund",
+    "sitout": "Setzt aus",
+    "pickFriend": "Freund wählen",
+    "pickSitout": "Wählen, wer aussetzt",
+    "bring": "Merc holen",
+    "bringing": "Speichert…",
+    "brought": "{{name}} spielt den nächsten Abend als Merc.",
+    "playing": "{{name}} ist dein Merc für den nächsten Abend.",
+    "satOut": "{{name}} setzt aus.",
+    "sendHome": "Heimschicken",
+    "sending": "Speichert…",
+    "notNow": "Ein Merc gilt für das nächste Scrim oder Match, bevor es losgeht."
+  },
+  "errors": {
+    "unreachable": "Die App war nicht erreichbar."
+  }
+}

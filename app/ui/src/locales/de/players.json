@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Ein Admin oder der Besitzer kann ihn unter Moderation, Banns aufheben.",
     "liftYou": "Du kannst ihn unter Moderation, Banns aufheben.",
-    "timed": "Ein zeitlich begrenzter Bann endet auch, wenn das Spiel oder der Server neu startet."
+    "timedKept": "Er bleibt über Neustarts und Updates hinweg bestehen: Loner-Strike setzt ihn wieder, solange es offen ist."
   },
   "banning": "Bannt…",
   "bringing": "Holt her…",

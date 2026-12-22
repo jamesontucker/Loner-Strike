@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Dieses Dokument ließ sich nicht laden.",
   "fileReadSaveCopy": "Diese Datei ist schreibgeschützt: Speichere zuerst eine Kopie in „Meine Plugins“ und versuch es dann",
   "tryGameSeeRun": "Probier {{name}} in deinem Spiel aus, um es hier laufen zu sehen. Ältere Zeilen dazu erscheinen auch.",
-  "tryMyGame": "In meinem Spiel ausprobieren",
   "typeName": "Gib einen Namen ein.",
   "useLettersNumbers": "Nur Buchstaben, Zahlen, - und _.",
   "useLettersNumbersName": "Im Namen nur Buchstaben, Zahlen, - und _ verwenden (keine Leerzeichen).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Ein Menü, das Spieler mit /guns öffnen und daraus wählen.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Etwas jede Minute, und einmal 5 Sekunden nachdem ein Spieler joint.",
+  "weaponTemplate": "Eigene Waffe",
+  "weaponTemplateBlurb": "Reagiert auf eigene Waffen aus dem Waffen-Studio: ein Treffer, ein Kill und ein Item, das aufgehoben oder benutzt wird.",
   "nameWord": "name",
   "fromIncludeFilesCount_one": "Aus {{count}} Include-Datei in deinem Spiel, loner.inc und ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "Aus {{count}} Include-Dateien in deinem Spiel, loner.inc und ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Plugins des Spiels",
     "include": "Include-Dateien"
   },
-  "barInfo": "Speichern behält die vorherige Version (Verlauf). „Kompilieren“ prüft es; „In meinem Spiel ausprobieren“ packt es in dein Spiel und startet die Map neu. {{save}} speichert, {{compile}} kompiliert.",
+  "barInfo": "Speichern behält die vorherige Version (Verlauf). „Kompilieren“ prüft es; „Playtest“ packt es in dein Spiel und startet die Map neu. {{save}} speichert, {{compile}} kompiliert.",
   "noHistory": "Noch keine früheren Versionen: Sie werden ab dem ersten Speichern hier aufbewahrt.",
-  "communityShareNote": "Community nimmt keine Plugins an. Um eins zu teilen, lad seine .sma selbst auf GameBanana oder AlliedModders hoch („{{show}}“ unter „Mehr“). Um hier einen Modus zu teilen, erstell ihn im <studio>Spielmodus-Studio</studio>.",
   "wholePlugin": "ganzes Plugin",
   "fromTemplate": "aus einer Vorlage",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Definiert in Zeile {{line}} dieser Datei."
   },
   "draftFiles_one": "{{count}} Plugin-Datei",
-  "draftFiles_other": "{{count}} Plugin-Dateien"
+  "draftFiles_other": "{{count}} Plugin-Dateien",
+  "publishNo": "Die Community nimmt keine Plugins: Nichts, was Code ausführt, wird dort geteilt. Stell die .sma selbst auf GameBanana oder AlliedModders (unter „Mehr“: „Im Ordner zeigen“), oder bau den Modus im Spielmodus-Studio, um ihn zu veröffentlichen.",
+  "sendNo": "Plugins gehen von hier aus nicht auf Server: „Exportieren…“ erstellt die Datei, die du selbst auf einen legst.",
+  "exportMenuNote": "Eine Datei mit dem Plugin, um sie jemandem zu schicken oder auf einen Server zu legen"
 }

@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} Textur zu „{{query}}“ in Maps",
   "textureCountMatchingMaps_other": "{{count}} Texturen zu „{{query}}“ in Maps",
   "mapsScopeSuffix": " · Texturen, die Maps in sich tragen",
-  "andMore": "und {{count}} weitere"
+  "andMore": "und {{count}} weitere",
+  "no3d": "Dieser Computer kann hier kein 3D darstellen.",
+  "view3dStopped": "Die 3D-Ansicht bricht auf diesem Computer immer wieder ab. Deine Arbeit ist sicher.",
+  "tryAgain": "Erneut versuchen",
+  "resetView": "Ansicht zurücksetzen"
 }

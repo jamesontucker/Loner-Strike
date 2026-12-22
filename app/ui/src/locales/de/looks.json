@@ -1,0 +1,72 @@
+{
+  "button": "Aussehen",
+  "title": "{{name}}: Aussehen",
+  "you": "Du",
+  "close": "Schließen",
+  "opening": "Öffnet…",
+  "saving": "Speichert…",
+  "unreachable": "Loner-Strike ist nicht erreichbar. Versuch es gleich noch mal.",
+  "photo": {
+    "title": "Foto",
+    "note": "Das Bild, das überall in Career für diese Person gezeigt wird. Gerade ist es das Bild ihres Models.",
+    "noteOwn": "Dein eigenes Foto, überall in Career für diese Person gezeigt.",
+    "change": "Foto ändern",
+    "default": "Standard nutzen",
+    "save": "Foto speichern",
+    "cancel": "Abbrechen",
+    "saved": "Foto gespeichert.",
+    "cleared": "Zurück zum Standardbild.",
+    "cropNote": "Zieh das Bild, um es im Quadrat zu platzieren, und zoom rein, wenn du willst. Gespeichert wird es mit 256 × 256.",
+    "cropLabel": "Das Quadrat, das übernommen wird",
+    "zoom": "Zoom",
+    "tooBig": "Das Bild ist zu groß. Nimm eins unter 20 MB.",
+    "notPicture": "Die Datei ist kein PNG-, JPG- oder WebP-Bild.",
+    "tooManyPixels": "Das Bild hat mehr als 8192 Pixel pro Seite. Nimm ein kleineres.",
+    "tooSmall": "Das Bild ist zu klein. Nimm eins mit mindestens 16 Pixeln pro Seite.",
+    "unreadable": "Das Bild ließ sich nicht lesen. Es ist vielleicht beschädigt."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Das Spielermodell, das diese Person an Career-Abenden trägt, für jede Seite. Alle, die dem Abend beitreten, sehen es.",
+    "noteYou": "Das Spielermodell, das du an Career-Abenden trägst, für jede Seite. Das Spiel gibt es dir beim Spawnen (an einem Koop-Abend beim Host). Alle, die beitreten, sehen es.",
+    "ct": "CT-Seite",
+    "t": "T-Seite",
+    "ctLabel": "Model auf der CT-Seite",
+    "tLabel": "Model auf der T-Seite",
+    "auto": "Automatisch",
+    "autoNote": "Automatisch: das Model des Clans für diese Seite, mit dem Clanlogo, wenn es eins gibt.",
+    "stock": "Spiel-Models",
+    "skins": "Skin-Studio",
+    "custom": "Eigene Models",
+    "skinNote": "Ein Skin aus dem Skin-Studio auf Basis von {{base}}. Er läuft unter eigenem Namen, also bleibt das Spiel-Model {{base}} unverändert.",
+    "customNote": "Ein eigenes Model aus dem models-Ordner deines Spiels. Der Server eines Koop-Abends bekommt eine Kopie.",
+    "missing": "{{pick}} ist nicht mehr installiert, also gilt vorerst Automatisch. Wähl ein anderes oder installier es wieder.",
+    "preview": "Model-Vorschau",
+    "previewAuto": "Automatisch hat keine Vorschau: Es ist das, was der Clan an dem Abend trägt.",
+    "opening": "Model wird geöffnet…"
+  },
+  "voice": {
+    "title": "Stimme",
+    "you": "Deine Stimme gehört dir: dein Mikrofon.",
+    "noPack": "Das Stimmen-Pack der Bots ist nicht auf diesem Computer. Hol es dir auf der Seite „Bots“, um eine Stimme zu wählen.",
+    "noteM": "Stimmen für einen Mann, der auf {{lang}} chattet. Automatisch: Das Spiel wählt eine, die zum Namen passt.",
+    "noteF": "Stimmen für eine Frau, die auf {{lang}} chattet. Automatisch: Das Spiel wählt eine, die zum Namen passt."
+  },
+  "named": {
+    "voiceNeedsSex": "Wähl zuerst Mann oder Frau, um eine Stimme auszusuchen.",
+    "voiceReset": "Die Stimme steht wieder auf Automatisch: Sie passte nicht mehr zu Mann oder Frau.",
+    "voiceNote": "Stimmen für jemanden, der mit den aktuellen Einstellungen der Seite „Bots“ auf {{lang}} chattet.",
+    "voiceResetKind_one": "Die Stimme eines benannten Bots steht wieder auf Automatisch: Sie passte nicht mehr zum Alter seiner Art.",
+    "voiceResetKind_other": "Die Stimmen von {{count}} benannten Bots stehen wieder auf Automatisch: Sie passten nicht mehr zum Alter ihrer Art.",
+    "voiceResetAge": "Die Stimme steht wieder auf Automatisch: Sie passte nicht zum neuen Alter."
+  },
+  "micspam": {
+    "title": "Mic-Spam",
+    "note": "Ob diese Person Musik spielt oder Soundclips ins Mic spammt, wenn Mic-Spammer an sind (Bots › Mic-Spammer). In den Live-Runden eines Matchs kommt das viel seltener vor.",
+    "auto": "Nach Persönlichkeit",
+    "never": "Nie",
+    "music": "Musik",
+    "sound": "Soundclips",
+    "saving": "Speichert…"
+  }
+}

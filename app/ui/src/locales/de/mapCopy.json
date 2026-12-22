@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "{{map}} wird kopiert…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} Map dieser Rotation ist nicht auf diesem Server.",
+    "notOnServer_other": "{{count}} Maps dieser Rotation sind nicht auf diesem Server.",
+    "yourGameHas": "Dein Spiel hat {{maps}}.",
+    "copyThem": "Kopieren",
+    "notInYourGame_one": "Auch nicht in deinem Spiel:",
+    "notInYourGame_other": "Auch nicht in deinem Spiel:",
+    "gameBananaPage": "GameBanana-Seite",
+    "getMaps": "Maps holen",
+    "getMapsNote": "sucht sie für diesen Server.",
+    "added": "Für diese Rotation aus deinem Spiel hinzugefügt:",
+    "remove": "Entfernen",
+    "removing": "Wird entfernt…",
+    "removed": "{{maps}} entfernt."
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} läuft, und {{count}} seiner Maps ist nicht auf diesem Server.",
+    "notOnServer_other": "{{mode}} läuft, und {{count}} seiner Maps sind nicht auf diesem Server.",
+    "notOnServerBefore_one": "{{count}} der Maps von {{mode}} ist nicht auf diesem Server.",
+    "notOnServerBefore_other": "{{count}} der Maps von {{mode}} sind nicht auf diesem Server.",
+    "copiedWhenSwitching": "Sie werden beim Wechsel auf den Server kopiert.",
+    "copyAfter": "Kopier sie nach dem Wechsel auf der Seite „Modi“.",
+    "rotation": "Seine Rotation steht unter Rotation & Extras ›"
   }
 }
