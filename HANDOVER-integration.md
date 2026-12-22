@@ -598,6 +598,9 @@ toast; on failure capture the graph's variable list + any error) -> hash for r65
 1200 s runs, 16 bots, alternating; 4-server plan ~4.1 h (dustwood 14 runs/brain, glacial 10 runs/brain, ~65 rounds each); analysis zeab.py (per-round escapes,
 SE clustered over runs + halves check). Approved 4 servers on my ping after the final + r65b gates; report per-run rates + pooled; if clustered SE > 8 with a
 10+ point gap, decide on more runs before calling noise.
+## pwshard.ps1: every run writes to its own output folder (sh\<shard>\out-<yyyyMMdd-HHmmss>, fixtures out-fx-<stamp>) with --trace retain-on-failure, so a rerun never
+overwrites a failure's trace (coordinator). appfix3 diagnostic commit 107f8f62c on ed7dbe507 (studio-help.spec + dev-only window.__studioPeek) being checked; merge
+for r65b when it confirms.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
