@@ -176,6 +176,7 @@ public plugin_init()
 	// a person picking a team (VGUI and the old menu): a bot makes room first, our choice
 	register_clcmd("jointeam", "cmd_jointeam")
 	register_srvcmd("gm_pub_join", "srv_pub_join")
+	register_srvcmd("gm_pubserver_selftest", "srv_pubserver_selftest")
 	register_menucmd(register_menuid("Team_Select", 1), 1023, "menu_team")
 
 	get_datadir(g_DataDir, charsmax(g_DataDir))
@@ -2777,6 +2778,11 @@ public client_putinserver(id)
 		make_room_early(id)
 	if (is_user_bot(id) || is_user_hltv(id) || g_Career)
 		return
+	// the player whose own game this is (a listen server's host) started it from Loner-Strike
+	// and has the app: no welcome window opening on them (r65 Windows bench: an empty window
+	// titled "Half-Life", the listen server's name). Friends joining still get it; /welcome too.
+	if (!auto_welcome_for(id, bool:is_dedicated_server()))
+		return
 	// a Career night has its own words on screen, and no HTML window opening while the
 	// player is being put on their clan's side (the welcome is still there with /welcome)
 	new lsc[48]
@@ -2804,6 +2810,32 @@ public client_putinserver(id)
 		set_localinfo(key, "1")
 	}
 	set_task(2.0, "task_welcome", TASK_WELCOME + id)
+}
+
+// Whether a player coming in gets the welcome screen by itself: everyone on a dedicated server,
+// everyone but the host (player 1) on a listen server (the same test as gm_extras' overlay key)
+bool:auto_welcome_for(id, bool:dedicated)
+{
+	return dedicated || id != 1
+}
+
+// gm_pubserver_selftest: the welcome screen's who-gets-it rule
+public srv_pubserver_selftest()
+{
+	new fails
+	// {id, dedicated, gets it}
+	static const CASES[][3] = { {1, 0, 0}, {2, 0, 1}, {5, 0, 1}, {1, 1, 1}, {2, 1, 1}, {32, 1, 1} }
+	for (new i = 0; i < sizeof CASES; i++)
+	{
+		new bool:got = auto_welcome_for(CASES[i][0], bool:CASES[i][1])
+		if (got != bool:CASES[i][2])
+		{
+			fails++
+			server_print("[pubserver] FAIL player %d on a %s server: welcome %d, want %d", CASES[i][0], CASES[i][1] ? "dedicated" : "listen", got, CASES[i][2])
+		}
+	}
+	server_print("[pubserver] selftest: %d passed, %d failed", sizeof CASES - fails, fails)
+	return PLUGIN_HANDLED
 }
 
 public task_welcome(taskid)
