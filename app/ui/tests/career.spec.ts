@@ -13,7 +13,13 @@ const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures",
 const shot = (page: Page, name: string) => picture(page, `career-${name}`);
 const tab = (page: Page, name: string) => careerNav(page, name);
 /** the result page (opened from a night on the week, or when a result comes in) */
-const lastResult = async (page: Page) => (await page.evaluate(() => localStorage.setItem("ls.career.tab", "result")), await page.reload());
+// (the first start's asks answered before the reload: WebKit reports one answered while the page reloads
+// as a page error, "... due to access control checks", for every one of them; the r65 triage run, :195)
+const lastResult = async (page: Page) => {
+  await page.evaluate(() => localStorage.setItem("ls.career.tab", "result"));
+  await page.waitForLoadState("networkidle");
+  await page.reload();
+};
 const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
 /** Career's answers: a list, and the open career's view (changed by what the page posts) */
