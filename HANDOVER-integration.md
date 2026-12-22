@@ -708,6 +708,10 @@ whole files 10x with logging + the play set with traces running.
   - Fix 273c54b4c: useCurrentPage uses the page Tools is about to open (Back's step, else ls.tools.tool) until Tools has started (useToolPage.started, set in useToolsShell's first effect).
   - New play-hub spec at :87 holds Create's code back 3 s after a reload: the sidebar must already be on Bot chat with Play open, and a Library click must land. The proof run against the old code (t4old) is going.
   - fs-p2 freed slot2 itself; its logs are kept in S:\ls-agents\fullsuite (fs-p2.log, fs-p2.out, out-p2).
+  - Confirmed from fs-p2's screencast: while the page loads, the sidebar shows Create › Overview open with Library at y≈211. A frame later, Play is open on Bot chat and Library has moved to y≈348.
+  - t4old: the first version of the spec passed on the old code, because its 3 s hold ended inside the 5 s expect wait. The spec now holds Create's code until the checks are done (0b1522418).
+  - t5old: with the old sidebar files, the spec failed 6/6 in Chromium and 3/3 in WebKit (Expected "Bot chat", Received "Overview").
+  - t6: the whole bots config (large+small) on the fix, plus WebKit play-hub :57 and :87 ×20. t7: nav-hubs, side-nav and hub-keys ×3 in Chromium and once in WebKit with play-hub. Both are running.
 - winfix r65 bench done. Reds for r65b:
   - The firewall Block rules stay after uninstall (the elevation prompt never showed): assigned to winfix.
   - The Locker room #ascension topic still names the old clans (h-84): assigned to careerroles.
