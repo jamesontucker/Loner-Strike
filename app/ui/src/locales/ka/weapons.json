@@ -781,7 +781,7 @@
     "quad_damage": "ოთხმაგი დაზიანება გარკვეული დროით.",
     "shock_rifle": "მოყვება ლოგიკის გრაფი, რომ შეცვალო."
   },
-  "mySuggested": "ჩემი {{name}}",
+  "mySuggested": "My {{name}}",
   "nameChars": "სახელში ესენი არ შეიძლება: \" ; % [ ] = |",
   "setCount_one": "დაყენებულია {{count}}",
   "setCount_other": "დაყენებულია {{count}}",
@@ -828,7 +828,7 @@
   "startingSpawn": "თამაში ეშვება. გაჩენისას მიიღებ.",
   "blank": "ცარიელი იარაღი",
   "blankNote": "ჩვეულებრივი ავტომატი. შეცვალე, რაც გინდა.",
-  "blankName": "ჩემი იარაღი",
+  "blankName": "My weapon",
   "otherWeapons": "სხვა იარაღის არჩევა",
   "detail": {
     "label": "ნაჩვენები პარამეტრები",

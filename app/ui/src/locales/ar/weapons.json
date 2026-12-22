@@ -793,7 +793,7 @@
     "quad_damage": "أربعة أضعاف الضرر لفترة.",
     "shock_rifle": "يأتي مع مخطط منطق يمكنك تعديله."
   },
-  "mySuggested": "{{name}} الخاص بي",
+  "mySuggested": "My {{name}}",
   "nameChars": "لا يمكن أن يحتوي الاسم على: \" ; % [ ] = |",
   "setCount_zero": "معدّلة: {{count}}",
   "setCount_one": "معدّلة: {{count}}",
@@ -848,7 +848,7 @@
   "startingSpawn": "جارٍ تشغيل اللعبة. ستحصل عليه عند الظهور.",
   "blank": "سلاح من الصفر",
   "blankNote": "بندقية بسيطة. غيّر ما تريد.",
-  "blankName": "سلاحي",
+  "blankName": "My weapon",
   "otherWeapons": "اختيار سلاح آخر",
   "detail": {
     "label": "الإعدادات المعروضة",

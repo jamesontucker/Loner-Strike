@@ -346,8 +346,8 @@
     "jumper": "يطير بحقيبة نفاثة ويتسلّق الجدران.",
     "crawler": "زومبي لأوضاع الزومبي: صلب وسريع، ويقفز على الناس."
   },
-  "mySuggested": "{{name}} من صنعي",
-  "myClass": "فئتي",
+  "mySuggested": "My {{name}}",
+  "myClass": "My class",
   "build": {
     "label": "اختيار سريع",
     "normal": "عادي",
@@ -637,7 +637,7 @@
     "side": "من الجانب",
     "above": "من الأعلى"
   },
-  "myAbility": "قدرتي",
+  "myAbility": "My ability",
   "copyOf": "{{name}} 2",
   "inMenu": "قائمة القدرات ({{key}})",
   "menuKey": "تُفتح قائمة القدرات بـ",

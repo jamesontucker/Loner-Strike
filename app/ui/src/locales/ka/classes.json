@@ -318,8 +318,8 @@
     "jumper": "ჯეტპაკით დაფრინავს და კედლებზე ძვრება.",
     "crawler": "ზომბი ზომბის რეჟიმებისთვის: მაგარი, სწრაფი, ხალხს ახტება."
   },
-  "mySuggested": "ჩემი {{name}}",
-  "myClass": "ჩემი კლასი",
+  "mySuggested": "My {{name}}",
+  "myClass": "My class",
   "build": {
     "label": "სწრაფი არჩევანი",
     "normal": "ჩვეულებრივი",
@@ -601,7 +601,7 @@
     "side": "გვერდიდან",
     "above": "ზემოდან"
   },
-  "myAbility": "ჩემი უნარი",
+  "myAbility": "My ability",
   "copyOf": "{{name}} 2",
   "inMenu": "უნარების მენიუ ({{key}})",
   "menuKey": "უნარების მენიუს ხსნის",
