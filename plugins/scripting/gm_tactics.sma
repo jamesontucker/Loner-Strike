@@ -49,6 +49,9 @@ new g_Suggested, g_Taken, g_Overruled
 // back at the next round's start and answers it then (task_now); the person is told so at once. One a side, the
 // latest; who made it (0 none) and the plan's words
 new g_PendId[3], g_PendPlan[3][64]
+// A suggestion or a call made before a Career night is live: who (and his userid) and what was said; made once
+// it is (task_now)
+new g_PreId, g_PreUser, g_PreMsg[128]
 new g_Done[3]                // the last result of each side's it has written down
 new bool:g_ModeBook          // the map has one of the app's mode plan books (maps/<map>.mode.lsp)
 new g_Last[3][48]
@@ -291,9 +294,32 @@ public tactics_said(id, const said[])
 		ask(cmd, res, charsmax(res), text, charsmax(text))
 		return 0
 	}
+	static const SUGGEST[][] = { "suggest ", "how about ", "what about ", "maybe ", "we could do ", "should we do " }
+	static const DO[][] = { "lets do ", "lets run ", "lets play ", "lets go with ", "lets try ", "let us do ", "can we do ", "we do ", "ok do ", "do ", "run ", "play ", "go with ", "plan " }
+	// (a Career night before it's live - the warmup, the knife round, LIVE ON 3 - has no plans yet and no caller
+	// named: a suggestion or a call then is kept for the first live round, and the person told so at once, never
+	// left without an answer; winfix r65's Watch night)
+	if (career_prelive())
+	{
+		for (new pass = 0; pass < 2; pass++)
+			for (new i = 0; i < (pass ? sizeof DO : sizeof SUGGEST); i++)
+			{
+				new len = strlen(pass ? DO[i] : SUGGEST[i])
+				if (!equal(msg, pass ? DO[i] : SUGGEST[i], len) || !msg[len])
+					continue
+				// (chat like "do it" / "run" isn't a call: only the clear ones are kept)
+				if (pass && !(i < 7 || equal(DO[i], "plan ")))
+					continue
+				g_PreId = id
+				g_PreUser = get_user_userid(id)
+				copy(g_PreMsg, charsmax(g_PreMsg), msg)
+				client_print(id, print_chat, "%L", id, pass ? "TAC_PRELIVE_CALL" : "TAC_PRELIVE_SUGGEST", msg[len])
+				log_amx("calls: before the match is live, kept for its first round: %s", msg)
+				return 1
+			}
+	}
 	// Career: the caller on your side (a bot), when there's one tonight
 	new caller = career_caller(id, team)
-	static const SUGGEST[][] = { "suggest ", "how about ", "what about ", "maybe ", "we could do ", "should we do " }
 	// (a dead caller hears nothing until he's back: the suggestion waits for the next round's start, and the
 	// person hears so now - from the chat or the app's overlay and phone, which say it the same way)
 	new down = caller ? 0 : career_caller_down(id, team)
@@ -315,7 +341,6 @@ public tactics_said(id, const said[])
 		suggest_now(id, team, caller, msg[len])
 		return 1
 	}
-	static const DO[][] = { "lets do ", "lets run ", "lets play ", "lets go with ", "lets try ", "let us do ", "can we do ", "we do ", "ok do ", "do ", "run ", "play ", "go with ", "plan " }
 	for (new i = 0; i < sizeof DO; i++)
 	{
 		new len = strlen(DO[i])
@@ -653,6 +678,32 @@ tell_callable(id, team)
 		client_print(id, print_chat, "%L", id, "TAC_CAN_CALL", list)
 }
 
+// A Career night not live yet: the warmup, the knife round, or LIVE ON 3 (gm_scrim holds the brain's plans off
+// through its restarts: bot_ls_plans 0) - the caller isn't named and no plan can be called
+bool:career_prelive()
+{
+	if (!get_cvar_pointer("gm_scrim_career") || !get_cvar_num("gm_scrim_career"))
+		return false
+	// (gm_scrim's PH_LIVE)
+	if (get_cvar_num("gm_scrim_phase") != 4)
+		return true
+	return g_pPlans && get_pcvar_num(g_pPlans) <= 0
+}
+
+// The call or suggestion kept from before the night was live, made now it is (its own way: to the caller, or
+// the side's plan, with the answer it gets then)
+prelive_calls()
+{
+	if (!g_PreId || career_prelive())
+		return
+	new id = g_PreId
+	g_PreId = 0
+	if (!is_user_connected(id) || get_user_userid(id) != g_PreUser)
+		return
+	log_amx("calls: the one kept from before the match was live, now: %s", g_PreMsg)
+	tactics_said(id, g_PreMsg)
+}
+
 // A suggestion to the caller, alive: he takes it (gm_career_trust's odds) or not, and says so in team chat
 suggest_now(id, team, caller, const plan[])
 {
@@ -844,6 +895,7 @@ public task_now()
 {
 	mode_books_follow()
 	pending_suggestions()
+	prelive_calls()
 	if (!g_pNowT || !g_pNowCT || !g_pPlans)
 		return
 	for (new t = 1; t <= 2; t++)
