@@ -635,6 +635,10 @@ WebKit), nav-hubs:150 (short window sidebar). Others: botchat 8, bot-unsaved 13,
 ## winfix r65: GREEN firewall prompt ("Loner-Strike game server", publisher ReHLDS Dev Team, hlds-windowless.exe FileDescription), GREEN version (2.0.0 everywhere,
 no 1.1/1.2 in English UI). App firewall ask stale on r65 -> fixed by appfix3 (in r65b); two more stale notes found (server.json addFailed/cancelled "The Half-Life
 Dedicated Server") -> fixed 33bcde19d (r65b; English only, other languages lack the keys). Cancel left 2 Windows "hlds-windowless.exe" Block rules -> uninstall check.
+## winfix r65 Career night 1: GREEN F9 alive (Career tab: score, Call Mara / Plan / You Anchor, goal, Timeout 2), Suggest (toast, Mara answers, ls_plan call), Overrule
+("Called: b rush.", "we dont have that one"), F9 dead mid-round; Play it = the player's own listen game. Spectator not reachable in Play it (M menu has no Spectate) ->
+Watch night next, then the result page title, then uninstall (~2-2.5 h). REAL overlay findings: (1) Plan field's list (knows.plans) empty on a new clan; (2) "Plan: none
+called yet" doesn't update after the bot caller's call -> coordinator asked for an owner (careerroles / callers agent).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
