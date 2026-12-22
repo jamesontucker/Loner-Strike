@@ -398,7 +398,64 @@
     },
     "on": "Aan",
     "playersTo": "tot",
-    "detailsKind": "Details · {{kind}}"
+    "detailsKind": "Details · {{kind}}",
+    "weapons": {
+      "title": "Eigen wapens",
+      "help": "Wat deze modus aanbiedt uit de Wapenstudio: te koop (met /weapons: het koopmenu van het spel kan geen nieuwe wapens tonen), bij elke spawn gegeven, of uit; een lege prijs of kant houdt die van het wapen zelf.",
+      "how": "Hoe de modus {{name}} aanbiedt",
+      "buy": "Te koop",
+      "spawn": "Elke spawn",
+      "off": "Uit",
+      "ownPrice": "eigen prijs",
+      "price": "Prijs van {{name}}",
+      "side": "Wie {{name}} mag hebben",
+      "ownSide": "Eigen kant",
+      "both": "Beide",
+      "t": "Terroristen",
+      "ct": "Counter-Terroristen",
+      "add": "Wapen toevoegen…",
+      "makeFirst": "Maak eerst wapens in de Wapenstudio.",
+      "noneOn": "Geen eigen wapens in deze modus. Voeg wapens toe die in de Wapenstudio zijn gemaakt."
+    },
+    "classes": {
+      "title": "Klassen",
+      "none": "Voeg klassen uit de Klassenstudio toe die deze modus aanbiedt. Staan hier geen klassen, dan heeft de modus er geen.",
+      "pick": "Hoe spelers er een krijgen",
+      "when": "Wanneer",
+      "change": "Een nieuwe keuze geldt",
+      "pickWord": {
+        "menu": "Kiezen uit een menu",
+        "team": "Per team",
+        "random": "Willekeurig",
+        "forced": "De modus bepaalt het"
+      },
+      "pickNote": {
+        "menu": "Elke speler kiest uit een menu (/class opent het opnieuw).",
+        "team": "Elke speler krijgt de eerste klasse die voor het eigen team in de lijst staat.",
+        "random": "Elke speler krijgt er willekeurig een van deze.",
+        "forced": "Niemand kiest: de nodes “Klasse instellen” van de modus delen ze uit."
+      },
+      "whenWord": {
+        "spawn": "Elke spawn",
+        "round": "Eén keer per ronde"
+      },
+      "changeWord": {
+        "next": "Volgende spawn",
+        "now": "Meteen"
+      },
+      "whoMay": "Wie {{name}} mag kiezen",
+      "whoGets": "Wie {{name}} krijgt",
+      "missing": "(niet in dit spel)",
+      "add": "Klasse toevoegen…",
+      "makeFirst": "Maak eerst klassen in de Klassenstudio."
+    },
+    "detailsWeapon": "Details · Wapen",
+    "thisWeapon": "Logica van dit wapen",
+    "weaponLogicTitle": "Wapenlogica",
+    "weaponLogicNote": "De logica van {{weapon}} (Wapenstudio). Dit is geen modus: gecompileerd laadt ze in elke modus en reageert ze alleen op de events van {{weapon}}, dus ze begint alleen vanuit wapenevents (“Eigen wapen: Schot gelost”, “Eigen wapen: Treffer”, “Eigen wapen: Projectiel afgegaan”...). Ze gaat mee met het wapen als je het deelt of naar een server stuurt.",
+    "category": "Categorie",
+    "categoryNone": "Geen (staat bij “Meer modi”)",
+    "categoryNote": "Waar de modus staat in de moduslijsten en het spelmodusmenu. Wordt met de modus opgeslagen, dus gaat mee als hij gedeeld wordt."
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -703,7 +760,10 @@
       "starterLibrary": "Starterbibliotheek",
       "myLibrary": "Mijn bibliotheek",
       "values": "Waarden",
-      "actions": "Acties"
+      "actions": "Acties",
+      "jailbreak": "Jailbreak",
+      "racing": "Racen",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "De velden van een {{name}}.",
     "favorites": "Favorieten"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "De echte compiler op deze modus draaien, zonder hem te installeren of het spel te starten ({{mod}}B of F7)",
     "graphHasChanges": "Deze graph heeft wijzigingen die niet opgeslagen zijn. Toch een nieuwe beginnen?",
     "thisGraphHasChangesThatArent": "Deze graph heeft wijzigingen die niet opgeslagen zijn. Toch het voorbeeld openen?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Wapenlogica: “Compileren” installeert ze; probeer het wapen in het spel",
+    "myWeaponLogic": "Wapenlogica",
+    "backToWeapon": "Terug naar de Wapenstudio",
+    "logicFor": "Logica voor {{name}}",
+    "publishWeaponLogic": "De logica van een wapen wordt samen met het wapen gepubliceerd: gebruik “Publiceren…” in de Wapenstudio.",
+    "publishFixFirst": "Los eerst de problemen op: “Publiceren” controleert de modus en deelt hem dan.",
+    "sendNo": "De Spelmodusstudio stuurt nog geen modi naar servers. “Installeren” zet hem in je eigen spel."
   },
   "tabBar": {
     "graphs": "Graphs",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} nodes",
     "countAll_one": "{{count}} modus",
     "countAll_other": "{{count}} modi",
-    "countShown": "{{shown}} van {{count}}"
+    "countShown": "{{shown}} van {{count}}",
+    "weaponLogic": "Wapenlogica",
+    "weaponLogicNote": "Deze horen bij wapens die in de Wapenstudio zijn gemaakt. Het zijn geen spelmodi: elke logica draait zodra het wapen ervan gebruikt wordt.",
+    "forWeapon": "Wapen: {{name}}",
+    "openWeapon": "Openen in de Wapenstudio"
   },
   "count": {
     "warnings_one": "{{count}} waarschuwing",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "De questgever",
-      "blurb": "Een NPC vraagt je zijn briefje te zoeken; breng het terug en hij betaalt. Vlaggen per speler, een gesprek en een interactief object."
+      "blurb": "Een NPC vraagt je een verloren briefje te zoeken; breng het terug en je wordt betaald. Vlaggen per speler, een gesprek en een interactief object."
     },
     "exampleName": "{{name}} (voorbeeld)",
     "tourName": "{{name}} (rondleiding)"
@@ -1444,5 +1515,29 @@
       "color": "Kleur {{number}}",
       "event": "Event {{number}}"
     }
+  },
+  "translations": {
+    "title": "Vertalingen",
+    "noTexts": "Nog geen berichten, menu's of HUD-tekst.",
+    "none_one": "{{count}} tekst die spelers lezen. Voeg talen toe, zodat spelers hem in de taal van hun spel lezen.",
+    "none_other": "{{count}} teksten die spelers lezen. Voeg talen toe, zodat spelers ze in de taal van hun spel lezen.",
+    "help": "Spelers lezen de modus in de taal van hun spel. Wat niet vertaald is, verschijnt in het Engels.",
+    "count": "{{done}} van {{count}}",
+    "open": "Vertalen…",
+    "intro": "Schrijf de berichten, HUD-tekst en menu's van de modus in andere talen. Spelers lezen ze in de taal van hun spel; wat leeg blijft, verschijnt in het Engels. Tekst die uit waarden wordt opgebouwd (“Tekst opmaken”, variabelen) blijft zoals hij is.",
+    "language": "Taal",
+    "add": "Taal toevoegen…",
+    "remove": "{{lang}} verwijderen",
+    "pickFirst": "Voeg een taal toe om te beginnen.",
+    "english": "Engels",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} vertaling is voor tekst die de modus niet meer heeft.",
+    "unused_other": "{{count}} vertalingen zijn voor tekst die de modus niet meer heeft.",
+    "dropUnused": "Verwijderen",
+    "tooLong": "Te lang om in het spel te tonen: {{bytes}} van {{max}} bytes (letters van sommige talen nemen er 2 of 3). Maak hem korter.",
+    "note": "Bij het installeren van de modus worden deze in het woordenboek van de modus in het spel gezet. “Exporteren voor elke server” neemt het mee.",
+    "done": "Klaar",
+    "exportSaveFirst": "Sla de modus eerst op.",
+    "exportButton": "Exporteren…"
   }
 }

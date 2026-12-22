@@ -520,3 +520,145 @@ Zombienacht, Surfsessie, Relaxed oefenen.
 | `studio.check.what.*` | „De functie“, „Het eigen event“, „De macro“, „De struct“ | `nameEachMember` reworded to start with {{what}} |
 | deprecated / declaration / body (Pawn) | verouderd / declaratie / body | public, forward, native, const, tag stay |
 | run-time error / hidden server / stock maps | runtimefout / verborgen server / standaardmaps | |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_nl.txt. Inflect like any noun; compounds
+follow the rules above.
+
+- Career → **Career** (de; name, never „carrière“): „je Career“, „een nieuwe Career“, „de Career-modus“ only where a noun is needed
+- Careers (list) → **Careers**
+- New career → **Nieuwe Career**
+- Home (career tab) → **Start**
+- The week / Week → **De week / Week**
+- Locker room → **Kleedkamer** (de; the clan's IRC chat; the team's own room, football word)
+- Team (tab) → **Team**
+- League → **Competitie** (Dutch league word, football and clan scene); table → **stand**
+- Web (in-app browser) → **Web**
+- Career settings → **Career-instellingen**
+- Living world → **Levende wereld**; Focused / Lively / Full → Gefocust / Levendig / Vol
+- Custom world → **Eigen wereld** (badge: EIGEN)
+- clan → **clan** (de, mv. clans; never club/gilde)
+- clan tag → **clantag** (de)
+- clan fund → **clankas** (de); chip in → bijleggen / inleggen
+- night → **avond** (one evening's game; never „nacht“): matchavond, scrimavond, cupavond, tryoutavond
+- match night → **matchavond**
+- scrim → **scrim** (de, mv. scrims; glossary)
+- rest night / free day → **vrije avond / vrije dag**
+- Play it / Watch / Let bots play → **Zelf spelen / Meekijken / Bots laten spelen**
+- hidden server → **verborgen server** (glossary)
+- Match simulation → **Matchsimulatie**; Quick / Light / Balanced / Full → Snel / Licht / Gebalanceerd / Volledig
+- Tryouts → **Tryouts** (de, mv.; what Dutch clans said)
+- Transfers → **Transfers** (de transfer)
+- roster → **roster** (de, mv. rosters; .lsroster: rosterbestand); sign a player → **vastleggen** („Vastleggen“, football Dutch)
+- roster lock → **transferstop** (football word: nobody new can join)
+- ringer → **invaller** (de; one-night stand-in); IRC chat lines may say „merc“
+- bench → **bank** („op de bank“); the player: wisselspeler
+- Captain / Coach (role) → **Captain / Coach**
+- caller / in-game leader (IGL) → **caller / in-game leader (IGL)**
+- Entry, AWPer, Lurker, Support, Anchor → **kept English** (de entry, de AWPer…)
+- morale / form / nerve → **moraal / vorm / zenuwen**; on fire / steady / a bit cold → on fire / stabiel / beetje koud
+- Played together (chemistry) → **Samen gespeeld** (concept: op elkaar ingespeeld)
+- Scrim reputation → **Scrimreputatie**
+- rival / Rival skill → **rivaal (mv. rivalen) / Niveau tegenstanders**; Gentle / Normal / Steep → Mild / Normaal / Pittig
+- Consequences → **Gevolgen**; Relaxed / Standard / Hardcore → Relaxed / Standaard / Hardcore
+- Pace → **Tempo**; Your own pace / Real time → Eigen tempo / Realtime
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **play-offs / halve finale / finale / stand**
+- Weekend cup / Regional cups → **Weekendcup / Regionale cups**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Hall of Fame / Nalatenschap / slotseizoen** („finale“ is the final match)
+- Trophy cabinet / Scoreboards → **Prijzenkast / Scoreboards**
+- Gear (era hardware from the fund) → **Hardware** („uitrusting“ is in-game gear)
+- Away → **Afwezig**
+- Make a player → **Speler maken**
+- Co-op / officer → **Co-op / co-leader** (a friend with admin rights in the clan)
+- season → **seizoen**
+- Practice → **Oefenen** (section name, like „Spelen“)
+- Drills → **Oefeningen**
+- Dry run → **Droogoefening**
+- Practice match / sparring clan → **Oefenmatch / sparringclan**
+- Lineup library / Jump throw key → **Lineupbibliotheek / jumpthrowtoets**
+- Tactics (tool) → **Tactieken**
+- plan / Playbook / Saved throws → **plan / Playbook / Opgeslagen worpen**
+- Plan trail → **Planspoor**
+- Quick play → **Snel spelen**
+- Match reviews / the coach → **Matchanalyses / de coach**; a review → analyse
+- Quick bot test → **Snelle bottest**
+- test range → **schietbaan**
+- Weapon Studio / Class Studio / Skin Studio → **Wapenstudio / Klassenstudio / Skinstudio** (pattern of Wezenstudio)
+- Weapons & items → **Wapens & items**
+- base weapon → **basiswapen**
+- class → **klasse** (mv. klassen)
+- power / ability → **kracht / vaardigheid** (an ability fires up to 4 krachten)
+- sticker / recolor → **sticker / herkleuren**
+- Mode balance / Bot people / Bot chat → **Modusbalans / Botmensen / Botchat**
+- AI Conversation → **AI-gesprekken** (glossary; never Chatty bots / Smarter chat)
+- Bot voices → **Botstemmen**
+- voice pack / pack lines / live lines → **stempakket / pakketzinnen / livezinnen**
+- Talk vs type → **Praten of typen**
+- Mic spammers → **Micspammers**
+- Men and women → **Mannen en vrouwen**
+- Memory / Bots remember you → **Geheugen / Bots onthouden je**
+- Bot friends → **Botvrienden**
+- looks (Photo, Model, Voice) → **Uiterlijk (Foto, Model, Stem)**
+- AI & voice (server tab) → **AI & spraak** (glossary)
+- Overlay / overlay key → **Overlay / overlaytoets**
+- In-game menu → **Menu in het spel** (the numbered menu drawn in the game)
+- Phone page / Use on your phone → **Telefoonpagina / Op je telefoon gebruiken**
+- borderless window → **randloos venster**
+- Share / share card → **Delen / deelkaart**
+- Steam Deck controls → **Steam Deck-besturing**
+- Locker room memory / Storage / Living world and events (Career settings) → **Kleedkamergeheugen / Opslag / Levende wereld en events**
+- Crest & tag (Clan tab) → **Embleem & tag**; crest colors → embleemkleuren
+- Watch (night button) → **Meekijken**; Match night / Cup match / Tryout night → **Matchavond / Cupmatch / Tryoutavond**
+- forfeit / no-show → **opgegeven / niet komen opdagen**
+- transfer file / career file / roster file → **overdrachtsbestand / careerbestand / rosterbestand**
+- derby / grudge / bad blood / heated → **derby / vete (tag VETE) / kwaad bloed / verhit**
+- cheating claim; Cleared / Not proven / Guilty → **cheatbeschuldiging; Vrijgesproken / Niet bewezen / Schuldig**
+- reputation: Shady / Unknown / Respected / Famous → **Louche / Onbekend / Gerespecteerd / Beroemd**
+- form Hot / Steady / Cold → **On fire / Stabiel / Koud**; moods -5..5 → Klaar met je, Woedend, Verbitterd, Geïrriteerd, Koeltjes, Neutraal, Prima, Blij, Loyaal, Gaat voor je door het vuur, Familie
+- quarterfinal / third-place game / weekend cup → **kwartfinale / wedstrijd om de derde plaats / weekendcup**
+- map veto / strike a map → **mapveto / een map wegstrepen**
+- off-night (co-op practice that counts) → **trainingsavond**; ready check → **ready check** („Ready“ / „Kan niet vanavond“, as coop final)
+- Host / Create / Library (hub) → **Hosten / Maken / Bibliotheek** (confirmed by nav final)
+- officer (co-op) → **co-leader**; scrapbook card → **scoreboardkaart** (as the co-op UI shows it); cheating claim → **beschuldiging**
+- weapon logic → **wapenlogica** („de logica van {{weapon}}“, pronoun „ze“)
+- invalid solid → **ongeldige solid** (mv. solids); triangulate → **trianguleren**
+- terrain / sculpt / Walkable brush / Fill holes → **terrein / boetseren / penseel „Beloopbaar“ / „Gaten vullen“**; Make it all walkable → „Alles beloopbaar maken“
+- surf ramp / bank / lip / clip layer → **surframp / kantelen, kanteling / platte bovenkant (lip, "Flat top"; as app-04 final) / cliplaag**
+- Background pictures (editor View menu) → **Achtergrondafbeeldingen**; portal file → portalbestand
+- fence (gamelimits sandbox) → **afscherming**
+- mode list groups → Klassiek, Deathmatch, Eén wapen, Zombies, Survival, Beweging, Party, RPG (confirmed: `common:modeGroups.*`)
+- Mic spam options (looks/people) → „Volgens persoonlijkheid“ / „Nooit“ / „Muziek“ / „Geluidsfragmenten“
+- Skin Studio recolor modes Tint / Hue / Color → **Tint / Kleurtoon / Kleur**; recolor → herkleuren; model slots First person / In hands / On the ground → Eerste persoon / In handen / Op de grond
+- Weapon Studio stats: clip / spare ammo / spread / pellets / recoil / reach → **magazijn / reservemunitie / spreiding / pellets / recoil / reikwijdte**; power (bh) → kracht; Fire / Alt fire (triggers) → Vuren / Alternatief vuren; split children → onderdelen; Part only → „Alleen onderdeel“
+- Tactics: template and group names stay English where Dutch players say them (Rush, Execute, Split, Default, Fake, Stack, Entry, Mid); site → bombsite in sentences, „site“ in short names; buys Save / Buy anyway → Sparen / Toch kopen
+- Jump to / Downloads & features → **Ga naar / Downloads & functies** (confirmed: nav:jump, downloads:page.title)
+- game-01 labels quoted in app-06 (confirmed): GMS Shop prices → „Winkelprijzen“, Bots use tactics → „Bots gebruiken tactieken“
+- Accessibility / Color vision → **Toegankelijkheid / Kleurenzien**; Export for any server → „Exporteren voor elke server“; chat commands → chatcommando's
+- memorial / Graveyard (Hardcore) → **in memoriam / Kerkhof**; Fell (badge) → Gevallen
+- off-season → **tussen twee seizoenen** (or „na het seizoen“); never „buitenseizoen“
+- tier (A league of your own editor) → **divisie** (de); Tier {{n}} → „Divisie {{n}}“
+- Gear shop / PSU → **Hardwarewinkel / voeding**
+- Host / Library (hub tabs, in paths „Hosten › Nieuwe server“) → **Hosten / Bibliotheek**; Get maps & more → **Maps & meer halen**
+- Map editor 2.0: invalid solid → **ongeldige solid**; Triangulate → **Trianguleren**; Terrain tool → **Terrein** (Maken / Boetseren / Verven, Boetseerpenseel, gum, „Verven op helling“, Afzwakking); Surf ramp → **Surframp**; Texture lights → **Texturelichten**; compile profile → **compileerprofiel**; Sky box → **Skybox**
+- Quick bot test / Timings (map editor) → **Snelle bottest / Looptijden**; Weapon test (simulator) → **Wapentest**
+- IRC client lines in chat: „* topic gewijzigd: …“, „* {{name}} is vertrokken (…)“ (has quit), „* {{name}} is afwezig (…)“ (sets away), „* {{name}} heet nu …“
+- Create (hub, nav section) → **Maken** (confirmed by app-05: „Openen in Maken“, „Bibliotheek › Maps & meer halen“); Effects (nav) → **Effecten**
+- named bot / Named bots (People) → **bot met naam / Bots met naam** (never „vaste bot“: „vaste spelers“ are the regulars)
+- Practice › Review tab → **Terugblik** (Match reviews stays „Matchanalyses“)
+- radar (was overview, Overview tool) → **radar** („Heeft een radar“, „Radar maken“; the key stays „overviewtoets“)
+- nav group Content / Yours → **Inhoud / Van jou**
+- misc:botCommands.lines.*: phrases orders/nl.ini maps are Dutch („volg mij“, „hou b twee minuten lang“, „alleen pistolen volgende ronde“); the rest stays English
+- custom weapon / item (Weapon Studio, game + nodes) → **eigen wapen / eigen item**; custom-weapon event nodes use the prefix „Eigen wapen: …“ („Eigen wapen: Schot gelost“, „Eigen wapen: Treffer“) so they never look like the shipped „Wapen afgevuurd“
+- powers (Apply Power, Class/Weapon Studio) → Vertragen, Bevriezen, In brand zetten, Vergiftigen, Markeren (rode gloed), Knockback, Healen, Snelheid, Schild, Schadeboost, Onzichtbaar, Zwaartekracht, Dubbele sprong, Muurklimmen, Jetpack; Strength → Sterkte
+- hint spot (Studio hint nodes) → **hintplek**; base spot → basisplek
+- Practice in game: Targets / Target drills → **doelwitten / Doelwitoefeningen**; flash check → flashcheck; jump throw → jumpthrow; prefire, retake, execute, lineup stay; Practice mode name → „Oefenen“
+- Career in-game Loner-Strike menu (game-01) matches the overlay's menuLines: „Orders“, „Time-out“, „Bots (vast)“, „Houd hier“, „Saven“
+- Get ready (night step button) → **Klaarmaken** ("Maak je klaar" only in running sentences); RIVAL tag → **RIVAAL**; won/lost/drawn columns → W / V / G, played → GS
+- speech model / order model / live lines voice model (Downloads & features) → **spraakmodel / opdrachtmodel / stemmodel voor livezinnen**; model size labels Base / Small / Big stay English (shared by speech and order pickers); Light / Full → Licht / Volledig
+- sample regulars (chat line editor) → **vaste spelers uit de steekproef**
+- creature damage classes → Mes, Pistolen, SMG's, Shotguns, Geweren, Sniperrifles, Machinegeweren, Explosies, Vuur, Schok, Kou; flying: roost / flock / volley → hangen (Hangplek) / zwerm / salvo
+- Steam Deck Game Mode → **Gamemodus**; back buttons → knoppen op de achterkant

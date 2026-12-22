@@ -5,7 +5,11 @@
     "note": "Elke modus onthoudt zijn eigen instellingen. Op elke tegel staat hoe goed bots de modus <nowrap>spelen.</nowrap>",
     "getMore": "Meer modi halen",
     "pick": "Kies een modus",
-    "community": "Meer modi uit Community →"
+    "community": "Meer modi uit Community →",
+    "search": "Modi zoeken",
+    "recent": "Laatst gespeeld",
+    "all": "Alle modi",
+    "noMatch": "Geen modi gevonden voor “{{q}}”."
   },
   "launch": {
     "opening": "{{game}} wordt geopend…",
@@ -17,8 +21,7 @@
     "restarting": "{{game}} herstart…",
     "restartingOn": "{{game}} herstart op {{map}}…",
     "startAgain": "Nog steeds niet open? Opnieuw starten",
-    "restartPlayMode": "{{game}} herstarten en {{mode}} spelen op {{map}}",
-    "restartPlay": "{{game}} herstarten en {{map}} spelen",
+    "restartAndPlay": "Herstarten en spelen",
     "playMode": "{{mode}} spelen op {{map}}",
     "play": "{{map}} spelen",
     "restartingShort": "Bezig met herstarten…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Spel starten",
     "openOnComputer": "Het spel {{game}} staat open op de computer. Start daar een spel via het menu “New Game”, of sluit het en start er hier een.",
-    "openNotHosting": "Het spel {{game}} staat open, maar host geen spel. Kies hier alles en Loner-Strike herstart het in jouw spel, of start er een via het menu “New Game”.",
-    "intro": "Kies een modus, een map en de bots. Loner-Strike start het spel en maakt zelf verbinding.",
     "openMods": "“Mods” openen",
     "stuck": "Nog steeds geen verbinding? Repareer het bij “Mods”.",
-    "fineTune": "Stel het verder af bij <bots>Bots</bots>, <rules>Regels</rules> of <addons>Add-ons</addons>, en verander later wat je wilt, hier of met F3 in het spel.",
-    "or": "Of",
-    "openingLower": "{{game}} wordt geopend…",
-    "openMenu": "open {{game}} in het hoofdmenu"
+    "more": "Meer: <bots>Bots</bots>, <rules>Regels</rules>, <addons>Add-ons</addons>",
+    "openMainMenu": "Hoofdmenu openen"
   },
   "field": {
     "mode": "Modus",
@@ -58,21 +57,16 @@
     "modesFailed": "Kon de modi niet laden",
     "retry": "Opnieuw proberen",
     "loadingModes": "Modi worden geladen…",
-    "modeInfo": "De modus waarin het spel start. Elke modus onthoudt zijn eigen instellingen, en eenmaal in het spel kun je wisselen.",
     "map": "Map",
-    "mapInfo": "Recent gespeelde maps en favorieten staan bovenaan, daarna maps die voor deze modus zijn gemaakt. Open de lijst en typ om te zoeken.",
     "timeLimit": "Tijdslimiet",
-    "timeLimitInfo": "Hoelang een map duurt voor de volgende komt. Met “Geen” speel je door tot je zelf wisselt.",
     "asMode": "Standaard van de modus",
     "none": "Geen",
     "noBots": "Geen",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Aan: kogels en granaten raken ook je eigen team.",
     "off": "Uit",
     "on": "Aan",
     "bots": "Bots",
-    "botsInfo": "Hoeveel bots er meespelen. Elke bot neemt een spelerslot in, dus laat plek over voor vrienden.",
     "difficulty": "Botniveau",
     "difficultyInfo": "Hoe slim de bots zijn: hoe goed ze opletten, hun tactiek, hoe ze als team bewegen. Hun aim en reacties komen van de botstijl. “Moeilijk” past bij de meeste botstijlen.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Expert"
     },
     "style": "Botstijl",
-    "styleInfo": "Hoe de bots mikken, reageren en zich gedragen: van beginners tot verdacht goed. “Gemengde lobby” geeft elke bot een eigen niveau, zoals op een echte server."
+    "styleGroup": {
+      "1": "Ontspannen",
+      "2": "Zoals een echte server",
+      "3": "Goede spelers",
+      "4": "Heel moeilijk"
+    },
+    "botsSame": "Hetzelfde als bij <bots>Bots</bots> · wijzigingen gelden als je een spel start"
+  },
+  "rules": {
+    "line": "Regels: {{time}}, {{fire}}",
+    "asMode": "tijdslimiet van de modus",
+    "noLimit": "geen tijdslimiet",
+    "fireOn": "friendly fire aan",
+    "fireOff": "friendly fire uit"
   },
   "jump": {
     "title": "Meteen spelen",
-    "note": "Start direct met de instellingen hierboven."
+    "note": "Start direct met de instellingen hierboven.",
+    "noneForMode": "Nog geen maps voor de modus {{mode}}. <link>Maps halen</link> die ervoor gemaakt zijn."
   },
   "live": {
     "changingMap": "Map wordt gewisseld naar {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Spelen",
     "loadingPreset": "Preset “{{name}}” wordt geladen…",
     "gameMode": "Spelmodus",
+    "switchMode": "Modus wisselen…",
     "reloads": "Wisselen laadt de map opnieuw.",
     "changeMapAsk": "Map wisselen naar {{map}}? Iedereen die speelt gaat mee.",
-    "changeMap": "Map wisselen"
+    "changeMap": "Map wisselen",
+    "keyOverlay": "In het spel opent {{key}} de overlay: bots, orders, de ronde en maps zonder het spel te verlaten. <link>Instellingen › Overlay</link>",
+    "keyMenu": "In het spel opent {{key}} het menu van Loner-Strike in het spel. <link>Instellingen › Overlay</link>",
+    "keyTaken": "{{key}} doet in je spel al “{{cmd}}”, dus de overlay heeft nog geen toets: <link>kies een andere bij Instellingen › Overlay</link>.",
+    "keyOff": "De overlaytoets staat uit: zeg /overlay in het spel, of <link>zet de toets aan bij Instellingen › Overlay</link>."
   },
   "maps": {
     "recent": "Recent gespeeld",
@@ -110,14 +123,20 @@
     "forThisMode": "Maps voor deze modus",
     "search": "Maps zoeken",
     "label": "Maps",
-    "noMatchGetMore": "Geen map gevonden. Zoek er meer bij <link>Meer halen</link>.",
+    "noMatchGetMore": "Geen map gevonden. Vind er meer met <link>Maps halen</link>.",
     "favorite": "favoriet",
-    "recentShort": "Recent"
+    "recentShort": "Recent",
+    "otherMaps": "Andere maps",
+    "showAll": "Alle maps tonen",
+    "includeZm": "Oude zm_-escapemaps meenemen",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "{{map}} is niet gemaakt voor de modus {{mode}}, dus het speelt misschien niet lekker. Probeer <pick>{{other}}</pick>.",
+    "notForModeGet": "{{map}} is niet gemaakt voor de modus {{mode}}, dus het speelt misschien niet lekker. <link>Maps halen</link> die ervoor gemaakt zijn."
   },
   "switch": {
     "noFavorites": "Nog geen favoriete maps. Geef maps een ster op de <link>pagina “Maps”</link>.",
     "noRecent": "Nog geen maps gespeeld.",
-    "noMaps": "Nog geen maps. Haal er een paar bij <link>Meer halen</link>.",
+    "noMaps": "Nog geen maps. Haal er een paar met <link>Maps halen</link>.",
     "label": "{{mode}} spelen",
     "same": "Je speelt deze modus al. Kies een map om naartoe te wisselen.",
     "pick": "Kies de map waarop je speelt. De modus onthoudt zijn eigen instellingen.",

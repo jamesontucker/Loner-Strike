@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "{{map}} wordt gekopieerd…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} map in deze rotatie staat niet op deze server.",
+    "notOnServer_other": "{{count}} maps in deze rotatie staan niet op deze server.",
+    "yourGameHas": "Je spel heeft {{maps}}.",
+    "copyThem": "Kopiëren",
+    "notInYourGame_one": "Ook niet in je spel:",
+    "notInYourGame_other": "Ook niet in je spel:",
+    "gameBananaPage": "GameBanana-pagina",
+    "getMaps": "Maps halen",
+    "getMapsNote": "zoekt ze voor deze server.",
+    "added": "Uit je spel toegevoegd voor deze rotatie:",
+    "remove": "Verwijderen",
+    "removing": "Bezig met verwijderen…",
+    "removed": "Verwijderd: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "De modus {{mode}} draait, en {{count}} van de maps ervan staat niet op deze server.",
+    "notOnServer_other": "De modus {{mode}} draait, en {{count}} van de maps ervan staan niet op deze server.",
+    "notOnServerBefore_one": "{{count}} map van de modus {{mode}} staat niet op deze server.",
+    "notOnServerBefore_other": "{{count}} maps van de modus {{mode}} staan niet op deze server.",
+    "copiedWhenSwitching": "Ze worden naar de server gekopieerd zodra die wisselt.",
+    "copyAfter": "Kopieer ze vanaf de pagina “Modi” zodra er gewisseld is.",
+    "rotation": "De rotatie staat bij Rotatie & extra's ›"
   }
 }

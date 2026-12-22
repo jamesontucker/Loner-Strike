@@ -39,7 +39,9 @@
     "latency": "Latency",
     "peopleOfSlots_one": "{{count}} persoon van {{slots}} slots",
     "peopleOfSlots_other": "{{count}} mensen van {{slots}} slots",
-    "joiningBusy": "Verbinding maken met {{server}}…"
+    "joiningBusy": "Verbinding maken met {{server}}…",
+    "restartToJoin": "Counter-Strike is open en is niet via Steam gestart, dus het kan niet van server wisselen. Sluiten en opnieuw starten op {{server}}? Wat niet is opgeslagen in het spel gaat verloren, en wie in een game zit die jij host, ligt eruit.",
+    "restartAndJoin": "Herstarten en joinen"
   },
   "filterBar": {
     "game": "Spel",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Er staan nu geen servers op de lijst. Host er een onder “Servers” en zet “In de serverlijst van Loner-Strike” aan op het tabblad “Wie mag joinen”.",
+    "noServersAreOnThe": "Er staan nu geen servers op de lijst. Maak er een bij “Hosten › Nieuwe server” en zet “In de serverlijst van Loner-Strike” aan op het tabblad “Wie mag joinen”.",
     "noFavoritesYetAddA": "Nog geen favorieten. Voeg een server toe met zijn adres, of kies er een op een ander tabblad en klik op “Aan favorieten toevoegen”.",
     "serversYouJoinFromHere": "Servers die je hiervandaan joint, verschijnen hier.",
     "noGamesFoundOnYour": "Geen games gevonden op je netwerk. Controleer of het spel draait op de andere computer en of jullie allebei op dezelfde wifi zitten, en klik dan op “Alles vernieuwen”."

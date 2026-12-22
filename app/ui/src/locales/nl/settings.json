@@ -33,15 +33,47 @@
     "autoNote": "Er wordt altijd gevraagd voordat er iets wordt geïnstalleerd.",
     "autoLabel": "Op updates controleren als Loner-Strike start"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike over je spel heen: Career, bots, orders en maps zonder het spel te verlaten.",
+    "onComputer": "De instellingen van de overlay staan op de computer waarop Loner-Strike draait.",
+    "phoneNote": "Open de overlay op je telefoon: zet toegang via telefoon aan bij “Op je telefoon gebruiken” en scan dan de QR-code. Toegang via telefoon staat {{state}}.",
+    "on": "aan",
+    "off": "uit",
+    "phoneLink": "Op je telefoon gebruiken →",
+    "looks": "Hoe het eruitziet",
+    "looksNote": "Een voorbeeld van de overlay in een game, en wat waar werkt (Windows, Mac, Linux).",
+    "looksLink": "Hoe het eruitziet →",
+    "moved": "“Hoe het eruitziet” toont ze over een afbeelding van het spel; de pagina “Matchavond” in Career heeft hetzelfde voorbeeld.",
+    "key": "Overlaytoets",
+    "keyPick": "De overlaytoets",
+    "keyNote": "Druk op {{key}} in een game die je vanuit Loner-Strike hebt gestart of gejoind: de overlay gaat open en je muis is vrij. Druk er nog eens op, op Esc of op “Terug naar spel”, of klik in het spel, en je speelt weer. Loner-Strike bindt de toets voor je in userconfig.cfg van het spel; je andere binds blijven zoals ze zijn.",
+    "keyOff": "Uit: er is geen toets voor de overlay gebonden. Typ /overlay in het spel, of bind zelf een toets aan ls_overlay.",
+    "keyMenu": "Het menu in het spel staat aan, dus deze toets opent het menu.",
+    "keyTaken": "{{key}} doet in je spel al “{{cmd}}”, dus hij wordt niet voor de overlay gebruikt. Kies een andere toets."
+  },
+  "jump": {
+    "label": "Onderdelen van instellingen",
+    "new": "nieuw",
+    "withNew": "{{part}} (nieuw)",
+    "updateWaiting": "Er staat een update klaar",
+    "groups": {
+      "general": "Algemeen",
+      "game": "Spel",
+      "online": "Online",
+      "data": "Gegevens & hulp"
+    }
+  },
   "phone": {
     "title": "Op je telefoon gebruiken",
     "note": "Bestuur het spel vanaf je telefoon op dezelfde wifi.",
     "access": "Toegang via telefoon",
     "accessNote": "Alleen telefoons die de code scannen kunnen verbinden. Zet het uit als je het niet nodig hebt.",
+    "ownNetwork": "Alleen voor je eigen netwerk, zoals je wifi thuis. De verbinding met de telefoon is niet versleuteld, dus zet dit niet aan op een LAN-party, in een café, op school of op een andere gedeelde wifi: iemand anders daar kan de aanmeldcode van de telefoon onderscheppen.",
     "qrAlt": "QR-code om Loner-Strike op je telefoon te openen",
     "scan": "Scan met de camera van je telefoon.",
     "orOpen": "Of open dit adres op je telefoon en zet het op je beginscherm:",
-    "firstVisit": "Bij het eerste bezoek is de code nodig (die zit in de QR-code). Daarna blijft de telefoon aangemeld.",
+    "firstVisit": "Bij het eerste bezoek is de code nodig (die zit in de QR-code). Daarna blijft de telefoon aangemeld zolang je hem gebruikt, en wordt hij afgemeld na 30 dagen zonder gebruik.",
     "windowsPrivate": "Kan de telefoon het niet openen, dan denkt Windows misschien dat deze wifi openbaar is: open in “Instellingen > Netwerk en internet” je wifi en kies “Privénetwerk”.",
     "macFirewall": "Vroeg je Mac of Loner-Strike inkomende verbindingen mag accepteren, kies dan “Sta toe”. Later wijzigen: “Systeeminstellingen > Netwerk > Firewall”.",
     "loadFailed": "Kon de telefoontoegang niet laden.",
@@ -57,6 +89,28 @@
     "changeFailed": "Kon de telefoontoegang niet wijzigen.",
     "turningOn": "Telefoontoegang wordt aangezet…",
     "turningOff": "Telefoontoegang wordt uitgezet…"
+  },
+  "access": {
+    "title": "Toegankelijkheid",
+    "colorVision": "Kleurenzien",
+    "colorVisionNote": "Kleuren die voor jouw ogen uit elkaar blijven, plus vormen en woorden overal waar alleen kleur iets vertelde: gewonnen en verloren rondes, goed en slecht, statusbolletjes, teamkleuren en grafieken. Op deze computer en je telefoon.",
+    "cvOff": "Gewone kleuren",
+    "cvOffNote": "De eigen olijf- en goudkleuren van Loner-Strike.",
+    "cvDeut": "Rood-groen (deuteranopie)",
+    "cvDeutNote": "Groen en rood lijken op elkaar. De meest voorkomende vorm. Blauw betekent goed, oranje betekent slecht.",
+    "cvProt": "Rood-groen (protanopie)",
+    "cvProtNote": "Rood ziet er donker uit en lijkt op groen. Blauw betekent goed, oranje betekent slecht.",
+    "cvTrit": "Blauw-geel (tritanopie)",
+    "cvTritNote": "Blauw en groen lijken op elkaar, en geel en roze ook. Blauwgroen betekent goed, rood betekent slecht.",
+    "preview": "Zo ziet het eruit:",
+    "wonLost": "gewonnen, verloren",
+    "running": "draait",
+    "trouble": "even bekijken",
+    "good": "goed",
+    "bad": "slecht",
+    "terrorists": "Terroristen",
+    "cts": "Counter-Terroristen",
+    "saving": "Kleurenzien wordt opgeslagen…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "Bezig met kiezen…",
     "choosingFolder": "Folder wordt gekozen…",
     "pickInfo": "Voor een spel dat Loner-Strike niet zelf heeft gevonden, bijvoorbeeld op een andere schijf. Folders die je toevoegt staan hierboven; “Vergeten” haalt er alleen een van de lijst en wist niets.",
-    "added": "Toegevoegd. Start de “Volledige installatie” om het spel daarin in te stellen."
+    "added": "Toegevoegd. Start de “Volledige installatie” om het spel daarin in te stellen.",
+    "folders": "Half-Life-folders waarin Loner-Strike zoekt:",
+    "mapsTitle": "Maps",
+    "autoRadar": "Radars maken voor maps die er geen hebben",
+    "autoRadarNote": "Een map zonder overview (de map van bovenaf die toeschouwers zien) krijgt er een, op de achtergrond getekend vanuit de map, en spelers die je servers joinen downloaden hem samen met de map. Een overview die er al is, wordt nooit vervangen.",
+    "autoRadarMaking": "Radar voor {{map}} wordt gemaakt…",
+    "elsewhere": {
+      "title": "Zoek je een instelling van het spel?",
+      "playercfg": "Crosshair, muis, toetsen, geluid en beeld: <link>Crosshair & config</link> bij “Bibliotheek”.",
+      "play": "Bots, ronderegels en effecten voor de games die je start: <bots>Bots</bots>, <rules>Regels</rules> en <fun>Effecten</fun> bij “Spelen”.",
+      "server": "Die van een dedicated server: op zijn eigen pagina bij “Hosten”.",
+      "jump": "Of typ de naam van de instelling in “Ga naar” ({{key}}): dat vindt ook losse instellingen."
+    }
   },
   "serversDir": {
     "title": "Serverfolder",
@@ -194,6 +260,7 @@
     "removeFailed": "Kon Loner-Strike niet verwijderen uit {{game}}. Er is verder niets gewist.",
     "deleting": "De servers en de gegevens van de app worden gewist…",
     "done": "Alles is verwijderd. Loner-Strike sluit af.",
+    "doneKept": "Alles van Loner-Strike is verwijderd.",
     "removing": "Alles wordt verwijderd…",
     "quitting": "Bezig met afsluiten…",
     "left": "Al het andere is verwijderd, maar deze konden niet worden gewist. Wis ze zelf:",
@@ -210,5 +277,122 @@
     "away": "Servers op andere machines blijven onaangeroerd en draaien door: {{servers}}. Wil je er ook een weghalen, wis die dan eerst bij “Servers”.",
     "sure": "Ik begrijp dat dit niet ongedaan kan worden",
     "cancel": "Annuleren"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career-momenten op het bureaublad van deze computer: matchavonden, berichten, aanbiedingen. Klik op een melding om de pagina ervan te openen.",
+    "saving": "Bezig met opslaan…",
+    "loading": "Meldingen worden geladen…",
+    "master": "Career-meldingen",
+    "masterNote": "De schakelaar voor allemaal. Staat hij uit, dan meldt Career zich nooit.",
+    "what": "Waarvan je een melding krijgt",
+    "whatNote": "De standaard volgt de levende wereld van je Career ({{preset}}). Zet ze gerust zelf aan of uit.",
+    "presets": {
+      "focused": "Gefocust",
+      "standard": "Levendig",
+      "full": "Vol"
+    },
+    "reset": "Terug naar de standaard",
+    "changed": "gewijzigd",
+    "kinds": {
+      "night": {
+        "name": "Matchavonden",
+        "note": "Realtime: 30 minuten vóór een matchavond, en als hij begint."
+      },
+      "sim": {
+        "name": "Gesimuleerde avonden klaar",
+        "note": "Als je bots een avond hebben gespeeld die je oversloeg, met de uitslag."
+      },
+      "message": {
+        "name": "Berichten in de kleedkamer",
+        "note": "Een teamgenoot of het clankanaal wil een antwoord."
+      },
+      "scrim": {
+        "name": "Scrimverzoeken",
+        "note": "Een clan vraagt om de scrim van deze week."
+      },
+      "transfer": {
+        "name": "Weglokken en transferaanbiedingen",
+        "note": "Een andere clan wil een van je spelers."
+      },
+      "results": {
+        "name": "Uitslagen in de competitie",
+        "note": "De andere matches van de competitie, gespeeld terwijl je weg was."
+      },
+      "taunt": {
+        "name": "Trashtalk van rivalen",
+        "note": "Een rivaal die trash talkt in #find-a-scrim."
+      },
+      "cup": {
+        "name": "Uitnodigingen voor cups",
+        "note": "Een weekendcup om mee te doen of te laten schieten."
+      },
+      "worlds": {
+        "name": "Kwalificatie voor {{worldLan}}",
+        "note": "Je clan heeft zich geplaatst voor de LAN van {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofeeën en prijzen",
+        "note": "Een trofee, een titel, een gegraveerd wapen of een clutch-decal."
+      }
+    },
+    "idle": "Eigen tempo: een seintje als je volgende avond klaarstaat",
+    "idleNote": "Eén vriendelijk “je volgende avond staat klaar” na drie dagen niet spelen. Nooit vaker dan één keer per avond.",
+    "how": "Hoe ze binnenkomen",
+    "background": "Alleen als Loner-Strike op de achtergrond staat",
+    "backgroundNote": "Wat je al in de app bekijkt, verschijnt nooit als melding.",
+    "batch": "Samenvoegen",
+    "batchNote": "Meerdere tegelijk komen binnen als één: “3 nieuwe berichten in #ascension”.",
+    "quiet": "Stille uren",
+    "quietNote": "In deze uren verschijnt er niets. Wat er binnenkwam, komt daarna samen binnen.",
+    "from": "Van",
+    "to": "Tot",
+    "inGame": "Nooit terwijl je in het spel zit: ze wachten tot je eruit bent.",
+    "keep": {
+      "tray": {
+        "title": "Loner-Strike in het systeemvak laten draaien zolang een Career in Realtime actief is",
+        "note": "Uit, tenzij je het aanzet. Het venster sluiten verbergt het dan in plaats van af te sluiten, zodat herinneringen in Realtime blijven komen. Het start nooit met je computer en draait nooit meer nadat je afsluit: het pictogram in het systeemvak toont je volgende avond en heeft “Afsluiten”."
+      },
+      "menuBar": {
+        "title": "Loner-Strike in de menubalk laten draaien zolang een Career in Realtime actief is",
+        "note": "Uit, tenzij je het aanzet. Het venster sluiten verbergt het dan in plaats van af te sluiten, zodat herinneringen in Realtime blijven komen. Het start nooit met je Mac en draait nooit meer nadat je afsluit: het pictogram in de menubalk toont je volgende avond en heeft “Afsluiten”."
+      },
+      "unavailable": "Deze computer kan geen pictogram in het systeemvak tonen (daarvoor is de AppIndicator-bibliotheek nodig, libayatana-appindicator3), dus het venster sluiten sluit de app nog steeds af."
+    },
+    "permission": {
+      "askTitle": "macOS vraagt het eerst",
+      "ask": "macOS vraagt één keer of Loner-Strike meldingen mag tonen.",
+      "allow": "Meldingen toestaan",
+      "asking": "macOS wordt gevraagd…",
+      "deniedTitle": "macOS blokkeert de meldingen van Loner-Strike",
+      "denied": "Zet ze aan in “Systeeminstellingen › Berichtgeving › Loner-Strike”.",
+      "openSettings": "Systeeminstellingen openen",
+      "opening": "Bezig met openen…"
+    },
+    "test": {
+      "title": "Probeer er een",
+      "send": "Testmelding sturen",
+      "sending": "Bezig met versturen…",
+      "sent": "Verstuurd. Kijk in de hoek van je scherm."
+    },
+    "click": {
+      "windows": "Klik op een melding om de pagina ervan te openen, op het scherm of later in het meldingencentrum.",
+      "mac": "Klik op een melding, in de banner of in het berichtencentrum, om de pagina ervan te openen.",
+      "linux": "Klik op een melding om de pagina ervan te openen, ook vanuit de meldingenlijst zolang Loner-Strike draait (op desktops waarvan de meldingen klikbaar zijn: GNOME, KDE en de meeste andere)."
+    },
+    "summary": "Meldingen: {{on}} van {{all}} soorten aan.",
+    "summaryOff": "Meldingen staan uit.",
+    "open": "Meldingsinstellingen"
+  },
+  "reminders": {
+    "title": "Herinneringen",
+    "upNext": "Hierna",
+    "next": "{{kind}} tegen {{vs}} op {{map}}",
+    "nextAt": "{{when}}: {{kind}} tegen {{vs}} op {{map}}",
+    "kinds": {
+      "match": "Matchavond",
+      "scrim": "Scrim",
+      "cup": "Cupronde"
+    }
   }
 }

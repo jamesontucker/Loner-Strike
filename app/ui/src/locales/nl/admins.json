@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Kon de bans niet laden."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Een tijdelijke ban eindigt ook als de server herstart.",
+    "timedBanKept": " Hij blijft gelden na herstarts en updates: Loner-Strike zet hem terug zolang het openstaat.",
     "ban": "Bannen",
     "banned": "Gebannen",
     "banForMinutes_one": "{{player}} {{count}} minuut bannen? De speler wordt gekickt als die aan het spelen is.",
@@ -124,13 +124,22 @@
     "unban": "Unbannen",
     "unbanning": "Bezig met unbannen…",
     "unban2": "{{player}} unbannen?",
-    "nobodyIsBannedForGood": "Niemand is permanent gebannen.",
-    "bansForASetTime": "Tijdelijke bans duren tot ze aflopen of de server herstart, dus ze staan hier niet. Om er een eerder op te heffen, herstart je het spel of de server.",
+    "nobodyIsBanned": "Niemand is gebannen.",
+    "timedBansListed": "Tijdelijke bans tonen hoelang ze nog duren. Een herstart, update of crash beëindigt ze niet: Loner-Strike zet ze terug zolang het openstaat.",
+    "leftMinutes_one": "nog {{count}} min",
+    "leftMinutes_other": "nog {{count}} min",
+    "leftHours_one": "nog {{count}} u",
+    "leftHours_other": "nog {{count}} u",
+    "leftDays_one": "nog {{count}} dag",
+    "leftDays_other": "nog {{count}} dagen",
+    "byName": " · door {{name}}",
     "moderatorsBanForUpTo": " Moderators bannen maximaal een week; een admin of de eigenaar heft permanente bans op.",
     "unbanned": "Ban opgeheven"
   },
   "playerHistory": {
     "playerHistory": "Spelersgeschiedenis",
+    "bannedLeft": "Gebannen · {{left}}",
+    "unbanFirst": "Unban deze speler eerst om een rol te geven.",
     "everyoneWhosJoinedNewestFirst": "Iedereen die gejoind is, nieuwste eerst.",
     "everyoneWhosJoinedNewestFirst2": "Iedereen die gejoind is, nieuwste eerst. Geef iemand met één klik een rol, of ban die persoon.",
     "makeAnOwnerOwnersCan": "{{name}} eigenaar maken? Eigenaars kunnen serverinstellingen wijzigen en consolecommando's uitvoeren.",

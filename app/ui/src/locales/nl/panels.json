@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Zoek, bijv. “spawn” of “door”",
   "follow": "Volgen",
   "following": "Volgt",
+  "you": "Jij ({{name}})",
   "go": "Naar {{classname}}",
   "gravityZones": "Zwaartekrachtzones",
   "greenAreasShelteredRed": "Groene gebieden zijn beschut, rode open. Kies een gebied om te zien hoe ver het in 16 richtingen open ligt (geel gehurkt, blauw staand).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: beschutte gebieden, {{bad}}: open gebieden. Kies een gebied om te zien hoe open het is in 16 richtingen (geel gehurkt, blauw staand).",
   "group": "Groep",
   "heatMap": "Heatmap",
   "height": "Hoogte",
@@ -53,7 +55,7 @@
   "now": "Zojuist",
   "keepCameraPlayerOrbit": "De camera op deze speler houden (orbitweergave)",
   "killed": "{{killer}} killde {{victim}}",
-  "knowledgeBuiltDifferentNav": "De kennis is gebouwd voor een andere nav. Speel de map opnieuw met bots om hem opnieuw op te bouwen.",
+  "knowledgeBuiltDifferentNav": "De kennis is gebouwd voor een andere nav. Ze wordt opnieuw uitgerekend zodra de map met bots draait.",
   "layers": "Lagen",
   "leads": "Leidt naar",
   "locksAll": "Sloten (allemaal)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Wat bots geleerd hebben, wordt gelezen…",
   "recentNotes": "Recente notities",
   "redMarksKillsPink": "Rode markeringen zijn kills, roze zijn vallen. Spatiebalk speelt af en pauzeert.",
+  "redMarksKillsPink_cvd": "{{Kill}}: kruisjes voor kills; {{fall}}: kruisjes met een lijn vanaf waar de speler stond, voor vallen. Spatiebalk speelt af en pauzeert.",
   "replay": "Replay",
   "rotatingButtons": "Draaiende knoppen",
   "rotatingDoors": "Draaideuren",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Gladde gebieden",
   "solidWallsEntities": "Solide muren (entity's)",
   "spawnPointsTOrange": "Spawnpunten (T oranje, CT blauw), lampen, items, geluiden en andere markeringen.",
+  "spawnPointsTOrange_cvd": "Spawnpunten (T: {{t}}, CT: {{ct}}), lampen, items, geluiden en andere markers.",
   "spawnsItems": "Spawns & items",
   "speed": "Snelheid",
   "spinningParts": "Draaiende delen",
@@ -179,6 +183,7 @@
   "corners": "Hoeken",
   "pickAreaAnglesBots": "Kies een gebied voor de angles die bots ervandaan in de gaten houden; lichter = belangrijker.",
   "mapWalkableAreasBots": "Het netwerk van beloopbare gebieden die bots gebruiken om zich te verplaatsen. Gebieden waar geen ander gebied naartoe leidt (eilanden) zijn rood; eenrichtingsverbindingen oranje.",
+  "mapWalkableAreasBots_cvd": "Het netwerk van begaanbare gebieden dat bots gebruiken om zich te verplaatsen. Gebieden waar geen ander gebied naartoe leidt (eilanden), in de kleur: {{bad}}; eenrichtingsverbindingen: {{trap}}.",
   "yellowLineHeadingYellow": "De gele lijn is waar hij heen gaat; een gele paal is een geluid dat hij hoorde.",
   "world": "de world",
   "cutOffRest_one": ", {{count}} afgesloten van de rest",
@@ -210,5 +215,7 @@
     "east": "Oost",
     "south": "Zuid",
     "west": "West"
-  }
+  },
+  "playAll": "Alles afspelen",
+  "knowledgeHow": "Bots rekenen hun mapkennis (zichtlijnen, dekking, hoeken) uit de nav uit zodra de map met bots draait: in je spel, op een server of in de Mapsimulator. Dat duurt een paar minuten en wordt onderweg opgeslagen."
 }

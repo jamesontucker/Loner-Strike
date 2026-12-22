@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · vrienden in deze clan",
+  "sub": "Vrienden spelen als zichzelf in je clan, vanuit hun eigen Loner-Strike. Jouw app houdt de Career bij en doet het management; hun apps maken rechtstreeks verbinding met de jouwe, nooit via iemands server.",
+  "friendsCount_one": "{{count}} vriend · vrije plekken: {{seats}}",
+  "friendsCount_other": "{{count}} vrienden · vrije plekken: {{seats}}",
+  "loading": "Laden…",
+  "saving": "Bezig met opslaan…",
+  "unreachable": "Loner-Strike reageerde niet. Probeer het opnieuw.",
+  "tryAgain": "Opnieuw proberen",
+  "trying": "Bezig met proberen…",
+  "turnOn": "Co-op aanzetten",
+  "turnOff": "Co-op uitzetten",
+  "offAsk_one": "Co-op uitzetten? Je vriend verliest meteen de toegang. De speler blijft als bot in de roster.",
+  "offAsk_other": "Co-op uitzetten? Alle {{count}} vrienden verliezen meteen de toegang. Hun spelers blijven als bots in de roster.",
+  "th": {
+    "friend": "Vriend",
+    "playsAs": "Speelt als",
+    "role": "Rol",
+    "status": "Status"
+  },
+  "joinedWhen": "gejoind: {{when}}",
+  "makingPlayer": "(maakt een speler bij het joinen)",
+  "bench": "bank",
+  "officer": {
+    "kicker": "Co-leader",
+    "sub": "Terwijl {{host}} weg is, mag jij de ready check starten en de vijf bepalen. De app van {{host}} moet wel aanstaan.",
+    "in5": "Een van de vijf",
+    "other": "Wisselen met",
+    "swap": "Wisselen",
+    "hostSub": "Een co-leader kan de ready check starten en de vijf wisselen terwijl jij weg bent. Jouw app moet wel aanstaan."
+  },
+  "online": "Online",
+  "seen": "gezien {{when}}",
+  "app": "app {{version}}",
+  "noSteam": "geen SteamID: speelt als bot",
+  "never": "nooit",
+  "justNow": "zojuist",
+  "minutesAgo_one": "{{count}} minuut geleden",
+  "minutesAgo_other": "{{count}} minuten geleden",
+  "hoursAgo_one": "{{count}} uur geleden",
+  "hoursAgo_other": "{{count}} uur geleden",
+  "noFriends": "Nog niemand. Maak voor elke vriend een uitnodiging.",
+  "removeNote": "Verwijderen pakt de sleutel meteen af: de app van die vriend kan deze Career dan niet meer zien. Jij kiest of de speler blijft als bot die je houdt, of vertrekt.",
+  "remove": {
+    "btn": "Verwijderen…",
+    "ask": "{{name}} uit de clan verwijderen? De toegang stopt meteen. De speler als bot in de roster houden?",
+    "keepBot": "Verwijderen, als bot houden",
+    "goneAsk": "{{name}} verwijderen en de speler ook laten gaan?",
+    "gone": "Verwijderen, speler vertrekt"
+  },
+  "invite": {
+    "title": "Een vriend uitnodigen",
+    "sub": "Eén code per vriend: hij werkt één keer, een dag lang. Erin staan waar je app is, de vingerafdruk van het certificaat en een eenmalig geheim.",
+    "make": "Uitnodiging maken",
+    "making": "Uitnodiging wordt gemaakt…",
+    "copyMessage": "Bericht kopiëren",
+    "copyCode": "Code kopiëren",
+    "copied": "Gekopieerd.",
+    "copyFailed": "Kon niet kopiëren. Selecteer de code en kopieer hem zelf.",
+    "done": "Klaar",
+    "howTheyUse": "Je vriend plakt de code in de eigen Loner-Strike: Career, Clans waarin je speelt, Clan van een vriend joinen. Je vriend ziet alleen deze Career: nooit je bestanden, instellingen, andere Careers of servers.",
+    "pending": "Uitnodiging niet gebruikt",
+    "expires_one": "verloopt over {{count}} uur",
+    "expires_other": "verloopt over {{count}} uur",
+    "notUsed": "Wachten tot je vriend de code plakt.",
+    "cancel": "Uitnodiging intrekken",
+    "full": "Een co-opclan heeft maximaal vijf mensen: jij en vier vrienden."
+  },
+  "inviteMessage": "Kom bij {{clan}} in mijn Loner-Strike-Career! In Loner-Strike: Career, Clans waarin je speelt, Clan van een vriend joinen, en plak dan deze code (hij werkt één keer, een dag lang):\n{{code}}",
+  "reach": {
+    "title": "Hoe vrienden je bereiken",
+    "sub": "Op dezelfde manieren als bij “Met vrienden”: dit netwerk, Direct (je router zet de poorten open), een playit.gg-tunnel of een virtueel LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Adressen waarop vrienden deze computer bereiken (met een komma ertussen)",
+    "save": "Adressen opslaan",
+    "openPorts": "Poorten openzetten op mijn router",
+    "opening": "Router wordt gevraagd…",
+    "opened": "Je router heeft de poorten opengezet. Vrienden bereiken je op {{address}}.",
+    "check": "Bereikbaarheid controleren",
+    "checking": "Bezig met controleren…",
+    "reachable": "Bereikbaar",
+    "notReachable": "niet bereikbaar van hieruit (een router stuurt misschien niet naar zichzelf terug: laat een vriend het proberen)",
+    "none": "Voeg eerst een adres toe.",
+    "ports": "Poorten: co-oplink TCP {{link}}, het spel van de avond UDP {{game}}.",
+    "allGood": "Vrienden kunnen je bereiken op {{address}}.",
+    "details": "Netwerkdetails",
+    "help": "Ze kunnen je nog niet bereiken: zo los je het op"
+  },
+  "set": {
+    "title": "Co-opavonden",
+    "botTag": "“BOT” tonen op het scoreboard voor bots (uit: geloofwaardige pings)",
+    "balance": "Rivaalcurve telt mensen mee",
+    "binding": "Stemmingen over plannen zijn bindend (nooit over geld, roster of kicks)",
+    "spectators": "Anderen mogen co-opavonden bekijken",
+    "wait": "Ready check wacht (minuten)",
+    "port": "Poort van de avondserver (UDP)",
+    "gameAddress": "Spelserveradres voor vrienden (als dat niet jouw adres met die poort is)",
+    "gameAddressHint": "bijv. een playit-UDP-tunnel: 147.185.221.10:41234",
+    "cap": "Rostermaximum met co-op: {{count}} (tot vijf mensen en een volledige vijf bots)."
+  },
+  "bal": {
+    "title": "Balans",
+    "why": "Waarom deze competitie zwaarder is: je roster telt {{people}} mensen, dus nieuwe clans komen sterker binnen (+{{shift}}). Dit verandert alleen tussen seizoenen, nooit tijdens een seizoen.",
+    "none": "Je roster telt {{people}} mensen. De rivaalcurve houdt daar vanaf volgend seizoen rekening mee (nooit tijdens een seizoen).",
+    "measured": "Gemeten: {{level}} (bereik {{lo}}-{{hi}}).",
+    "startUp": "Eén divisie hoger beginnen",
+    "startUpAsk": "In Main beginnen in plaats van Open? De nog niet gespeelde avonden van het Open-seizoen worden vervangen door die van Main. Alleen vóór de eerste competitiematch.",
+    "startedUp": "Deze clan begon één divisie hoger."
+  },
+  "s2": {
+    "title": "Stemmingen en suggesties",
+    "about": "Stemmen over",
+    "aboutHint": "T-opening op de_dust2",
+    "options": "Keuzes (met een komma ertussen)",
+    "optionsHint": "Long, mid-split, B-rush",
+    "open": "Stemming openen",
+    "pick": "{{option}} kiezen",
+    "picked": "Gekozen: {{option}}",
+    "suggestions": "Suggesties",
+    "take": "Overnemen",
+    "not": "Niet nu",
+    "why": "Waarom (ze zien het)",
+    "taken": "overgenomen",
+    "notTaken": "niet overgenomen",
+    "offnights": "Trainingsavonden van vrienden",
+    "offAim": "{{name}}: {{minutes}} minuten aimtraining (week {{week}})",
+    "offPickup": "{{name}}: een pickup game van {{minutes}} minuten (week {{week}})",
+    "kind": {
+      "sign": "iemand vastleggen",
+      "rest": "een vrije avond",
+      "scrim": "een scrim verzetten",
+      "other": "overig"
+    }
+  },
+  "tonight": {
+    "title": "Co-op vanavond",
+    "noneInFive": "Co-op: geen van je vrienden zit bij de vijf van vanavond. Hun spelers spelen als bots als ze erbij zitten.",
+    "startSub_one": "{{count}} vriend zit vanavond bij de vijf. Start de ready check: de app geeft een melding.",
+    "startSub_other": "{{count}} vrienden zitten vanavond bij de vijf. Start de ready check: hun apps geven een melding.",
+    "startReady": "Ready check starten",
+    "host": "jij, de host",
+    "ready": "Ready",
+    "cant": "Kan niet vanavond",
+    "noAnswer": "Nog geen antwoord",
+    "offline": "app offline sinds {{when}}",
+    "missing_one": "{{name}} is er niet. Iemand anders erin wisselen?",
+    "missing_other": "{{name}} en anderen zijn er niet. Iemand anders erin wisselen?",
+    "missingSub": "Opent het gewone wisselen op de pagina “Team”. Of wacht nog even.",
+    "swap": "Wisselen…",
+    "wait": "Nog 5 minuten wachten",
+    "cancel": "Avond afblazen",
+    "start": "Co-opavond starten ({{ready}} van {{count}} ready)",
+    "starting": "Avondserver wordt gestart…",
+    "startNote": "De avond draait op de verborgen server; je spel joint daar, en ook je vrienden die Ready antwoordden. Wie niet ready is, speelt als bot.",
+    "running": "De co-opavond is bezig. Je spel joint de avondserver; vrienden joinen vanuit hun apps.",
+    "rejoin": "Avond joinen",
+    "rejoinNote": "Je spel crashte of joinde niet? Join de avond opnieuw. Een bot speelt jouw slot tot je terug bent.",
+    "said": "{{name}} zei: {{answer}}"
+  },
+  "you": "Jij",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Clans waarin je speelt",
+    "none": "Nog geen. Als een vriend je een co-opuitnodiging stuurt, plak die hieronder.",
+    "hosted": "Career van {{host}}",
+    "next": "volgende: vs {{vs}}",
+    "open": "Openen"
+  },
+  "join": {
+    "paste": "Clan van een vriend joinen: plak de uitnodiging",
+    "peek": "{{clan}}, Career van {{host}} ({{game}}).",
+    "name": "Je naam in die clan",
+    "nameHint": "van je Steam-naam",
+    "btn": "Clan joinen",
+    "joining": "Bezig met joinen…",
+    "done": "Je zit in {{clan}}. Maak nu je speler.",
+    "note": "Je naam en SteamID gaan naar de app van je vriend (zodat de avondserver je kent), verder niets."
+  },
+  "back": "‹ Careers",
+  "head": {
+    "when": "Career van {{host}} · {{season}} {{year}}, week {{week}}",
+    "hosted": "Career van {{host}}",
+    "connected": "Verbonden met de app van {{host}}",
+    "offline": "Host offline"
+  },
+  "offline": {
+    "title": "Host offline: de Loner-Strike van {{host}} is niet bereikbaar",
+    "refused": "De app van de host weigerde",
+    "asOf": "Laatst bereikt: {{when}}. Zonder de host werkt niets; intussen blijft hier bewaard: de tijd van de volgende avond (voor herinneringen) en je eigen kaart.",
+    "next": "Volgende: vs {{vs}} op {{map}}"
+  },
+  "tabs": {
+    "team": "Team",
+    "league": "Competitie",
+    "locker": "Kleedkamer",
+    "me": "Mijn speler",
+    "scrapbook": "Scoreboards"
+  },
+  "person": "Mens",
+  "bot": "Bot",
+  "captain": "Captain",
+  "coachHost": "Coach, kijkt vanaf de zijlijn",
+  "thatsYou": "Dat ben jij",
+  "benchTitle": "Bank",
+  "teamNote": "Je ziet het team, de competitie en de kleedkamer. De opstelling, tryouts, geld en instellingen zijn van {{host}}.",
+  "league": {
+    "clan": "Clan",
+    "played": "GS",
+    "won": "W",
+    "lost": "V",
+    "diff": "+/-",
+    "none": "Nog geen competitieseizoen.",
+    "next": "Volgende: vs {{vs}} op {{map}}",
+    "results": "Laatste avonden",
+    "result": "vs {{vs}} op {{map}}: {{us}}-{{them}}",
+    "mine": "jij {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Zeg iets in {{chan}}…",
+    "send": "Versturen",
+    "makeFirst": "Maak eerst je speler om in #clan te praten.",
+    "note": "De keuzes van de clan gaan nog steeds naar {{host}}, de captain."
+  },
+  "me": {
+    "kicker": "Mijn speler",
+    "nights_one": "{{count}} avond als mens gespeeld: {{k}} kills, {{d}} deaths.",
+    "nights_other": "{{count}} avonden als mens gespeeld: {{k}} kills, {{d}} deaths.",
+    "whenBots": "Als bots een avond zonder jou spelen",
+    "drift": "Uit het creatiebudget, schuift een beetje op naar wat je echt doet op avonden (▲ je spel trok het omhoog). Op avonden die je zelf speelt, komen je cijfers uit wat je doet."
+  },
+  "make": {
+    "kicker": "Je speler",
+    "title": "Maak je speler",
+    "editKicker": "Uiterlijk van je speler",
+    "editTitle": "Naam, positie en uiterlijk",
+    "name": "Naam",
+    "country": "Land",
+    "age": "Leeftijd",
+    "pos": "Positie",
+    "gun": "Wapen",
+    "bio": "Bio",
+    "points": "Punten over: {{left}} (max {{cap}})",
+    "note": "Deze punten tellen alleen als bots een avond zonder jou spelen. Op avonden die je zelf speelt, zijn je cijfers van jou.",
+    "btn": "Mijn speler maken",
+    "save": "Opslaan",
+    "full": "De roster van de clan is vol. Vraag de host om ruimte te maken."
+  },
+  "ready": {
+    "title": "Ready check: vs {{vs}} op {{map}}",
+    "inFive": "Je speelt als {{pos}}",
+    "bench": "Je zit vanavond op de bank",
+    "count": "Ready: {{ready}} van {{count}}",
+    "ready": "Ready",
+    "cant": "Kan niet vanavond",
+    "serverUp": "De avond is begonnen: vs {{vs}}. Join nu.",
+    "join": "Avond joinen"
+  },
+  "avail": {
+    "ask": "vs {{vs}}, {{when}}: kun je erbij zijn?",
+    "yes": "Ja",
+    "maybe": "Misschien",
+    "no": "Nee"
+  },
+  "steam": {
+    "note": "De app van de host kent je SteamID niet, dus op co-opavonden is je speler een bot. Stuur hem vanuit Steam op deze computer (Steam moet draaien). Het telt vanaf de volgende avond.",
+    "send": "Mijn SteamID sturen",
+    "sent": "Verstuurd. Je speler is vanaf de volgende avond van jou."
+  },
+  "play": {
+    "joining": "Bezig met starten van het spel en joinen…",
+    "restartAsk": "Je spel is open en kan niet naar deze server gestuurd worden. Sluiten en joinen?",
+    "restart": "Sluiten en joinen"
+  },
+  "leave": {
+    "btn": "Clan verlaten…",
+    "ask": "{{clan}} verlaten? Je speler blijft daar als bot; jij houdt een kopie van je speler en de vermelding in de Hall of Fame.",
+    "done": "Je hebt de clan verlaten."
+  },
+  "s2f": {
+    "kicker": "Stemmingen, suggesties, trainingsavonden",
+    "binding": "bindend",
+    "suggest": "Iets voorstellen aan de captain",
+    "suggestHint": "bijv. de AWPer uit #pickup vastleggen",
+    "send": "Versturen",
+    "waiting": "wacht op antwoord",
+    "offnight": "Trainingsavond (deze week nog: {{left}})",
+    "aim": "Aimtraining",
+    "pickup": "Pickup game",
+    "minutes": "Minuten",
+    "hits": "Raak %",
+    "kills": "Kills",
+    "deaths": "Deaths",
+    "sendOff": "Versturen"
+  },
+  "hall": {
+    "title": "Hall of Fame: co-opclans",
+    "people_one": "{{count}} persoon",
+    "people_other": "{{count}} mensen",
+    "record": "{{w}}-{{l}} in competitiematches",
+    "playedIn": "speelde mee (Career van {{host}})"
+  },
+  "ov": {
+    "vs": "vs {{vs}}",
+    "score": "Ronde {{round}} van {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Nog geen co-opavonden met een scoreboardkaart.",
+    "alt": "Het eindscoreboard vs {{vs}} op {{map}}",
+    "mine": "jij {{k}}-{{d}}, {{adr}} schade per ronde, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Aan: bots worden als BOT getoond. Uit (aanbevolen): bots krijgen geloofwaardige pings, zoals op een echt scoreboard.",
+    "balance": "Aanbevolen. Meer mensen bij de vijf maakt een sterkere clan, dus nieuwe clans in de competitie komen iets sterker binnen. Verandert alleen tussen seizoenen.",
+    "binding": "Uit (aanbevolen): stemmingen over plannen zijn advies en jij kiest. Aan: de stemming beslist. Nooit over geld, de roster of kicks.",
+    "spectators": "Laat mensen die niet spelen een co-opavond op de server ervan bekijken."
+  },
+  "joinLink": "Clan van een vriend joinen ›",
+  "talked": {
+    "kicker": "Wat de bots onthouden van wat je zei",
+    "text": "Beloftes, plannen, verzoeken en ruzies uit #clan. De bots beginnen er in matches over. Ze zijn alleen van jou en blijven op de computer van de host.",
+    "forgetOne": "Vergeten",
+    "forgetAll": "Alles vergeten",
+    "forgetting": "Bezig met vergeten…"
+  }
+}

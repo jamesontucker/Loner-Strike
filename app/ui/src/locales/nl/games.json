@@ -24,13 +24,13 @@
     "4": "Nieuwe spelers: ze reageren traag, sprayen en missen veel",
     "1": "Een typische pubserver: een paar scherpe spelers, de meeste gemiddeld, sommige slecht",
     "8": "Iedereen anders, van beginner tot heel goed. Een vaste speler houdt zijn niveau",
-    "9": "Vrienden op een LAN: elk niveau, veel geouwehoer, en ze spelen samen",
-    "2": "Degelijke spelers die als team werken",
+    "9": "Vrienden op een LAN: elk niveau, veel geouwehoer, en ze spelen samen, met simpelere playbooks uit die tijd op maps zonder je eigen Tactieken",
+    "2": "Degelijke spelers die als team werken. Op maps zonder je eigen Tactieken spelen ze simpelere playbooks uit die tijd",
     "3": "Ervaren: snel, precies, korte bursts",
     "10": "Goede aim, traag en methodisch. Ze campen veel en praten zelden",
-    "5": "Heel goed en gefocust. Ze bunnyhoppen tussen gevechten door",
+    "5": "Heel goed en gefocust. Ze bunnyhoppen tussen gevechten door en spelen de playbooks van de pro's uit die tijd op maps zonder je eigen Tactieken",
     "6": "Een hackserver: iedereen cheat (wallhacks, aimbots, spinbots, triggerbots), elk op zijn eigen manier",
-    "7": "Alles op max. Bijna elke kogel in je buurt is een headshot"
+    "7": "Alles op max. Bijna elke kogel in je buurt is een headshot, en ze spelen de playbooks van de pro's uit die tijd op maps zonder je eigen Tactieken"
   },
   "botsNote": {
     "waiting": "Bots joinen zodra iemand joint",

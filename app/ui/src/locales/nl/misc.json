@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Wat je de bots kunt zeggen",
-    "note": "Elke formulering die hierop lijkt werkt, in de teamchat, met “Bots antwoorden je” aan. Begin met de naam van een bot om alleen die te vragen. Elke bot beslist volgens zijn persoonlijkheid: een lurker negeert misschien een call, een rijke koopt misschien die AWP voor je, en meestal antwoordt er wel iemand. Bots begrijpen orders in het Nederlands (en in het Engels).",
+    "note": "Elke formulering die hierop lijkt werkt, in de teamchat, met “Bots antwoorden je” aan. Begin met de naam van een bot om alleen die te vragen. Met meerdere mensen luistert een bot die bij naam wordt aangesproken naar wie het laatst iets vroeg, en de rest wordt eerlijk verdeeld. Elke bot beslist volgens zijn persoonlijkheid: een lurker negeert misschien een call, een rijke koopt misschien die AWP voor je, en meestal antwoordt er wel iemand. Bots begrijpen orders in het Nederlands (en in het Engels).",
     "group": {
       "moving": "Bewegen",
+      "time": "Hoelang",
+      "teamwork": "Teamwork",
       "buying": "Kopen",
       "grenades": "Granaten",
       "callouts": "Callouts",
       "bomb": "De bom",
       "questions": "Vragen",
+      "games": "Spelletjes",
       "fun": "Gewoon voor de fun"
     },
     "lines": {
-      "moving": "ga b, rush a, split a, iedereen mid, ga b rustig, fake b, val terug, let op flank, volg mij, trade me, kom hier, wacht hier, laat maar",
-      "buying": "eco, force, full buy, iemand koop een awp voor me, drop me een ak, geef me de bom",
-      "grenades": "flash voor me, flash long, smoke mid, nade ze",
+      "moving": "volg mij, ga b, rush a, rotate, ga b rustig, fake b, val terug, let op flank, kom hier, wacht hier, wait for my go, be quiet, spread out, you go first, get out of my way, laat maar",
+      "time": "hou b twee minuten lang, tot de bom ligt, rest van de ronde, tot ik stop zeg",
+      "teamwork": "trade mij, boost mij, dek me terwijl ik plant, niet peeken wacht op mij, watch that door, niet schieten, hij is laag, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, iemand koop een awp voor me, drop me een ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash voor me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "twee long, awp mid, ze zijn allemaal b, bom b, een short hij is low",
-      "bomb": "plant b, plant hier, ga defusen, waar is de bom",
+      "bomb": "plant op b, don't plant yet, geef me de bom, guard the bomb, ga defusen, waar is de bom",
       "questions": "geld?, welk wapen?, hp?, hoeveel kills?, armor?, hoeveel nog?, waar zijn ze?, waar ben je?, wie heeft de awp?, zijn ze eco?",
-      "fun": "spring, crouch spam, spray op die muur"
+      "games": "strat roulette, red light green light, simon says jump, mesgevecht, race me naar b, verstoppertje, alleen pistolen volgende ronde",
+      "fun": "copy me, doe iets geks, polonaise, be my bodyguards, shoot at the sky, gooi je wapens, disco, dansen, roast me, spray die muur"
     }
   },
   "docs": {
@@ -232,7 +238,7 @@
     "heard": "Wat het hoorde (de log)",
     "removeOnComputer": "Verwijderen doe je op de computer waarop Loner-Strike draait.",
     "models": "Modellen voor spraak en begrip",
-    "limits": "Voorlopig alleen Engels. Alleen de voice van teamgenoten bereikt de bots.",
+    "limits": "Alleen de voice van teamgenoten bereikt de bots.",
     "installSize": "Installeren ({{size}})",
     "installingPct": "Bezig met installeren… {{pct}}% van {{size}}",
     "installedShort": "Spraakopdrachten voor bots geïnstalleerd.",
@@ -268,6 +274,7 @@
     "notWorking": "Werkt niet: {{reason}}",
     "silentMac": "Geen geluid van de microfoon. Sta Loner-Strike toe in “Systeeminstellingen > Privacy en beveiliging > Microfoon”, en zet dit dan uit en weer aan.",
     "silentWindows": "Geen geluid van de microfoon. Controleer of hij niet gedempt is, en of Windows apps hem laat gebruiken (“Instellingen > Privacy > Microfoon”).",
+    "noMic": "Geen microfoon gevonden op deze computer. Sluit er een aan (of een headset) en zet dit uit en weer aan. Typ tot die tijd je orders aan de bots.",
     "unsupported": "Spraakopdrachten via je microfoon werken in de apps voor Windows en Mac.",
     "noProgram": "Deze versie van Loner-Strike bevat het voiceprogramma niet. De app opnieuw installeren zou het moeten oplossen.",
     "key": "Push-to-talk-toets",
@@ -289,7 +296,8 @@
     "askFirst": "Spraakopdrachten voor bots aanzetten? Terwijl je via “Spelen” een spel host, luistert Loner-Strike naar je microfoon en zet het wat je zegt op deze computer om in tekst. Er wordt geen geluid bewaard of ergens heen gestuurd, en alleen je eigen stem wordt begrepen.",
     "askFirstPtt": "Push-to-talk zet een toetsbinding in je userconfig.cfg.",
     "askInstall": "Het heeft eerst de spraakmodellen nodig ({{size}}), één keer geïnstalleerd voor deze computer en gedeeld met de voice van je servers.",
-    "turnOn": "Aanzetten"
+    "turnOn": "Aanzetten",
+    "languageAndModel": "Taal en spraakmodel"
   },
   "voiceChoice": {
     "language": "Taal die je spreekt",
@@ -302,9 +310,11 @@
     "baseInfo": "Snel: verstaat een korte zin op de meeste computers ruim binnen een seconde, en de kleinere download. De juiste keuze voor de meeste spelers.",
     "smallInfo": "Nauwkeuriger, vooral met spelgeluid op de achtergrond en in talen die Base vaak verkeerd verstaat, maar ongeveer drie keer zo traag en een grotere download. Voor sterke computers.",
     "smallSlow": "Op deze computer kan Small een paar seconden nodig hebben om elke zin te verstaan. Base is sneller.",
-    "recommended": "Aanbevolen voor deze pc",
+    "recommended": "Aanbevolen voor deze computer",
     "downloaded": "Gedownload",
-    "notDownloaded": "Wordt gedownload als je hem kiest"
+    "notDownloaded": "Wordt gedownload als je hem kiest",
+    "baseShort": "Snel, goed voor de meeste spelers",
+    "smallShort": "Nauwkeuriger, ongeveer drie keer zo traag"
   },
   "files": {
     "parts_one": "{{count}} onderdeel",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Opname stoppen",
     "record": "Demo opnemen",
     "more2": "Meer",
+    "controls": "Spelbesturing",
     "chooseMap": "Kies een map",
     "changeMapBtn": "Map wisselen",
     "cancel": "Annuleren",
@@ -429,6 +440,8 @@
       "8": "Gamemuziek, in de lucht sinds 2003",
       "9": "Hits uit de jaren 2000",
       "10": "Nu metal, van Korn tot Linkin Park",
+      "11": "Rap en R&B uit de jaren 2000, van het Parijse hiphopstation Generations",
+      "12": "R&B uit de jaren 90 en 2000",
       "13": "Ambient en downtempo",
       "14": "Ambient klanken zonder beat",
       "15": "Instrumentale hiphop en future soul",

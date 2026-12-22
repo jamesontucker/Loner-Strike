@@ -16,7 +16,19 @@
     "restartAndJoin": "Herstarten en joinen"
   },
   "stateTag": {
-    "cantReach": "Onbereikbaar"
+    "cantReach": "Onbereikbaar",
+    "notAnswering": "Draait · reageert niet",
+    "notAnsweringWhy": "Het proces draait, maar de console reageert al een tijdje niet."
+  },
+  "serverUpdates": {
+    "waiting": "Er staan updates klaar voor deze server ({{what}}).",
+    "whatsInThem": "Wat erin zit",
+    "hide": "Verbergen tot er nieuwe updates zijn",
+    "title": "Updates klaar voor {{name}}",
+    "madeHere": "Hier op je computer gemaakt en daarna naar de server geüpload als die op een andere machine staat. Instellingen, admins en maps blijven.",
+    "settingsOnHealth": "Daarvoor staat de instelling bij “Status”.",
+    "openHealth": "Status openen",
+    "close": "Sluiten"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Updates wachten op hun beurt: die van een andere server worden nu geïnstalleerd.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Een Linux-server opzetten",
     "stepByStepFromRenting": "Stap voor stap, van een machine huren tot het eerste potje",
     "settingUpALinuxServer2": "een Linux-server opzetten",
-    "joiningBusy": "Verbinding maken…"
+    "joiningBusy": "Verbinding maken…",
+    "noGameTitle": "Voor hosten is het spel nodig",
+    "needsGame": "Servers worden gemaakt van je eigen exemplaar van Counter-Strike 1.6 of Condition Zero: haal eerst het spel.",
+    "needsGameLong": "Een server wordt gemaakt van je eigen exemplaar van Counter-Strike 1.6 of Condition Zero, en je joint hem met dat spel, dus Loner-Strike heeft het eerst op deze computer nodig. Het kon hier geen van beide vinden.",
+    "needsSetup": "Installeer Loner-Strike eerst in je spel: servers worden daarvan gemaakt.",
+    "notSetUpTitle": "Installeer eerst Loner-Strike",
+    "notSetUpText": "Loner-Strike heeft {{game}} gevonden, maar is daar nog niet geïnstalleerd. Een server wordt gemaakt van je spel met Loner-Strike erin (de modi, plugins en maps), dus installeer het eerst en maak daarna hier een server.",
+    "setItUp": "Installeren"
   },
   "lockedFor": {
     "adminsOnly": "Alleen admins",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Hiervoor moet de server draaien, en {{host}} antwoordt niet.",
     "thisNeedsTheServerRunning2": "Hiervoor moet de server draaien. De eigenaar of een admin start hem.",
     "thisNeedsTheServerRunning3": "Hiervoor moet de server draaien.",
+    "stoppedModes": "Kies hier of bij “Starten in” hierboven de modus waarin hij start, en start dan de server. Zodra hij draait, wisselt deze pagina live van modus.",
+    "stoppedSettings": "Deze instellingen worden van de draaiende server gelezen. Start hem om ze te zien en te wijzigen.",
+    "stoppedBots": "Deze instellingen worden van de draaiende server gelezen. Start hem om ze te zien en te wijzigen. Hij start met de bots die hij de vorige keer had (een nieuwe server start met 9).",
+    "startsInMode": "Modus bij het starten",
     "connectingToTheServer": "Verbinding maken met de server…",
     "theServerIsntAnsweringYet": "De server antwoordt nog niet.",
     "openTheConsole": "Console openen",
@@ -173,7 +196,7 @@
     "getMaps": "Maps halen",
     "backToMaps": "Terug naar maps",
     "rules": "Regels",
-    "funEffects": "Fun & effecten",
+    "funEffects": "Effecten",
     "modsCopiedTo": "Mods gekopieerd naar {{name}}",
     "startingIn": "{{name}} start in de modus {{mode}}…",
     "itsOwnersLonerStrike": "de Loner-Strike van de eigenaar",
@@ -238,7 +261,16 @@
     "unsavedChanges": "Niet-opgeslagen wijzigingen",
     "giveTheServerAName": "Geef de server een naam.",
     "visibilityChange": "{{visibility}}. Wijzig dit, het wachtwoord en het adres onder <TabLink>Wie mag joinen</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, met een joinwachtwoord. Wijzig dit, het wachtwoord en het adres onder <TabLink>Wie mag joinen</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, met een joinwachtwoord. Wijzig dit, het wachtwoord en het adres onder <TabLink>Wie mag joinen</TabLink>.",
+    "otherFolders": "Andere folders die het spel mag lezen",
+    "otherFoldersInfo": "Folders op de machine van de server, één per regel, die het spel naast zijn eigen folder mag lezen: maps of andere content die je ergens anders bewaart, zoals /mnt/maps. Het spel kan ze niet wijzigen. Een link in de folder van de server naar ergens anders is niet meer genoeg: het spel is afgeschermd tot zijn eigen folder en deze.",
+    "foundLinked": "Deze folders zijn gelinkt vanuit de folder van deze server. Het spel kan die links zelf hebben gemaakt.",
+    "allowFolder": "Toestaan",
+    "foundLinkedHow": "Sta alleen folders toe die je zelf voor deze server hebt gemaakt, zoals maps die je op een andere schijf bewaart. Toegestane folders komen in de lijst hierboven; sla op om ze te gebruiken.",
+    "notThese": "Deze niet",
+    "blockedLinks": "Het spel kan deze links in de folder van de server niet meer volgen: ze leiden naar de thuisfolder, een systeemfolder of de folder van een andere server, en de afscherming houdt het spel daar weg. Maps of models waar ze naartoe leiden, gaan niet open.",
+    "blockedLinksHow": "Kopieer of verplaats waar ze naartoe leiden naar de folder van de server, of naar een eigen folder buiten de thuisfolder (zoals /mnt/maps) en sta die folder hierboven toe.",
+    "gotIt": "Begrepen"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Opgeslagen, maar {{server}} staat nog niet in de serverlijst: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Sluiten zonder te maken",
     "couldntCheckTheServer": "Kon de server niet controleren.",
     "connectingTo": "Verbinding maken met {{host}}…",
-    "sameModesSettingsAdminsAnd": "Dezelfde modi, instellingen, admins en maps als je eigen spel",
+    "sameModesSettingsAdminsAnd": "Dezelfde modi, instellingen, admins, plugins en maps als je eigen spel",
     "copyThisServersSetup": "De opzet van deze server kopiëren",
     "theBasicsClassicDeathmatchKnife": "De basis: Klassiek, Deathmatch, Mesarena, Surf en de andere ingebouwde modi",
     "settingUpOnItTakes": "Wordt ingericht op {{host}}. Dat duurt 5 tot 15 minuten. Houd Loner-Strike open tot het klaar is.",
@@ -456,7 +488,8 @@
     "myGame": "Mijn spel",
     "startFresh": "Vanaf nul",
     "portUsedBy": "{{port}} door “{{server}}”",
-    "portUsedByHltv": "{{port}} door HLTV op “{{server}}”"
+    "portUsedByHltv": "{{port}} door HLTV op “{{server}}”",
+    "makingTheServer": "Server wordt gemaakt…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Sluiten zonder de server toe te voegen?",
@@ -486,9 +519,9 @@
     "useAJoinPasswordFor": "Gebruik een joinwachtwoord voor privépotjes. Wijzig het als iemand er niet meer in mag.",
     "onlyInstallModsMapsAnd": "Installeer alleen mods, maps en plugins van plekken die je vertrouwt: een plugin draait op je computer of machine.",
     "letTheRightPeopleIn": "De juiste mensen binnenlaten",
-    "thisNetworkOnlyYourWi": "Dit netwerk: alleen je wifi of LAN. Iedereen met het adres: vrienden naar wie je het stuurt. Vermeld op Steam: iedereen, en het adres van de server wordt openbaar getoond (voor een server op je pc is dat je thuisadres).",
+    "thisNetworkOnlyYourWi": "Dit netwerk: alleen je wifi of LAN. Iedereen met het adres: vrienden naar wie je het stuurt. Vermeld op Steam: iedereen, en het adres van de server wordt openbaar getoond (voor een server op je computer is dat je thuisadres).",
     "friendsOutsideYourNetworkNeed": "Vrienden buiten je netwerk hebben een ingang nodig: stuur de UDP-poort van de server door op je router, of speel allemaal via een virtueel LAN (ZeroTier, Radmin VPN, Tailscale). Zie het tabblad “Wie mag joinen” van de server.",
-    "onWindowsAllowLonerStrike": "Sta op Windows Loner-Strike en de server toe in de firewall als daarom gevraagd wordt, anders kunnen mensen niet verbinden. Op “Annuleren” geklikt? “Windows-beveiliging › Een app toestaan via firewall › hlds.exe”: vink “Privé” en “Openbaar” aan.",
+    "onWindowsAllowLonerStrike": "Sta op Windows Loner-Strike en de server toe in de firewall als daarom gevraagd wordt, anders kunnen mensen niet verbinden. Op “Annuleren” geklikt? “Windows-beveiliging › Een app toestaan via firewall › Loner-Strike game server”: vink “Privé” en “Openbaar” aan.",
     "shareTheWorkSharedControl": "Het werk verdelen (gedeeld beheer)",
     "inviteOnlyPeopleYouTrust": "Nodig alleen mensen uit die je vertrouwt, en maak ze eerst moderator: met kicken, muten, korte bans en de map wisselen red je het de meeste avonden.",
     "makeSomeoneAnAdminWhen": "Maak iemand admin als die instellingen, modi, maps en herstarts moet kunnen wijzigen. Wie mag joinen, wachtwoorden, de machine en wissen blijven bij jou.",
@@ -659,7 +692,7 @@
     "mods": "Mods",
     "skinsModels": "Skins & models",
     "sounds": "Geluiden",
-    "getMore": "Meer halen",
+    "getMore": "Maps & meer halen",
     "communityContent": "Communitycontent",
     "server": "Server",
     "game": "Spel",
@@ -724,6 +757,10 @@
       "label": "Het spel in zijn sandbox",
       "why": "De service van het spel komt van een oudere Loner-Strike. Hij wordt bijgewerkt bij de volgende start van de server."
     },
+    "applimits": {
+      "label": "Ook Loner-Strikes eigen wijzigingen in de sandbox",
+      "why": "Deze machine kan wat Loner-Strike in de folder van de server doet (uploads, instellingen, aanpassingen) niet met de limieten van het spel uitvoeren, dus dat draait zonder. Het heeft systemd 245 of nieuwer nodig (Ubuntu 20.04, Debian 11 en later) en sudo zonder wachtwoord voor de gebruiker waarmee Loner-Strike inlogt."
+    },
     "memory": {
       "why": "Het geheugen is bijna op, dus de machine kan traag worden of de server stoppen. Minder bots of servers op deze machine helpen, of een abonnement met meer geheugen."
     },
@@ -734,5 +771,114 @@
       "label": "Logs onder controle",
       "why": "Niets kort de logs van de server in, dus ze groeien tot de schijf vol is. Loner-Strike kan ze één keer per dag inkorten."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Spelers met hun eigen exemplaar van het spel toelaten<span>Elk krijgt een eigen ID dat nooit gelijk is aan dat van een ander. Vanaf de volgende start</span>",
+    "allowPlayersWithTheirOwn2": "Spelers met hun eigen exemplaar van het spel toelaten",
+    "onFromTheNextStart": "Spelers met hun eigen exemplaar van het spel kunnen vanaf de volgende start joinen",
+    "offFromTheNextStart": "Spelers met hun eigen exemplaar van het spel kunnen vanaf de volgende start niet meer joinen",
+    "ownReunionSafe": "Deze server laadt een Reunion die je zelf hebt ingesteld, en de reunion.cfg ervan is veilig. Spelers met hun eigen exemplaar van het spel kunnen joinen",
+    "ownReunionUnsafe": "Deze server laadt een Reunion die je zelf hebt ingesteld, en de reunion.cfg ervan is niet veilig: een speler zou het ID van iemand anders kunnen overnemen. Loner-Strike laat hem zoals hij is en de server start gewoon. Om hem veilig te maken, zet je dit in reunion.cfg en herstart je de server:",
+    "ownReunionSalt": "(32 letters en cijfers, niet beginnend met 0)",
+    "ownReunionUnknown": "Deze server laadt een Reunion die je zelf hebt ingesteld, maar de reunion.cfg ervan kon niet worden gecontroleerd",
+    "claimWaiting": "Wachten tot je spel joint en deze server als de jouwe claimt (nog {{secs}} s)",
+    "claimDone": "Je spel heeft deze server geclaimd: je bent de eigenaar als je vanaf deze computer joint",
+    "claimRefused": "De server heeft de claim van je spel geweigerd. Druk opnieuw op “Joinen”",
+    "claimOtherId": "Een ander exemplaar van het spel heeft deze server eerder geclaimd. Om hem met dit exemplaar te claimen, verwijder je de oude eigenaar op de pagina “Admins” en druk je opnieuw op “Joinen”",
+    "claimExpired": "Je spel heeft de server niet op tijd geclaimd. Druk opnieuw op “Joinen”"
+  },
+  "sections": {
+    "overview": "Overzicht",
+    "game": "Spel",
+    "players": "Spelers",
+    "library": "Bibliotheek",
+    "advanced": "Geavanceerd",
+    "why": {
+      "overview": "Draait hij, kunnen mensen erin",
+      "game": "Wat er gespeeld wordt en hoe",
+      "players": "Wie er op zit, wie hem beheert, wat ze deden",
+      "library": "Wat er op de server staat en wat hij naar spelers stuurt",
+      "advanced": "Eén keer instellen, zelden wijzigen"
+    },
+    "attn": {
+      "reports_one": "{{count}} melding wacht",
+      "reports_other": "{{count}} meldingen wachten",
+      "updates_one": "{{count}} Loner-Strike-update staat klaar",
+      "updates_other": "{{count}} Loner-Strike-updates staan klaar"
+    },
+    "needsLook": "Even bekijken"
+  },
+  "nextSteps": {
+    "title": "Volgende stappen voor een nieuwe server",
+    "left_one": "Nog {{count}} van {{total}}",
+    "left_other": "Nog {{count}} van {{total}}",
+    "doneWord": "klaar",
+    "mode": "Kies de modus",
+    "modeNote": "“Spel › Modi”, of de modus naast “Server starten”.",
+    "maps": "Stel de maprotatie in",
+    "mapsNote": "“Spel › Rotatie & extra's”: de maps die hij speelt, op volgorde.",
+    "join": "Bepaal wie mag joinen",
+    "joinNote": "Een wachtwoord, en of hij in de serverlijsten staat.",
+    "admin": "Voeg een admin toe",
+    "adminNote": "“Spelers › Admins”: wie er commando's op mag uitvoeren, jij als eerste."
+  },
+  "sendBack": {
+    "what": "Een update van deze server is op zijn machine niet gelukt, en de versie die hij daarvoor had staat er nog niet terug. Loner-Strike blijft het om de paar minuten zelf proberen. De server blijft gestopt tot hij terug is, zodat hij nooit half bijgewerkt draait.",
+    "putBack": "Deze server terugzetten naar zijn laatste goede versie",
+    "puttingBack": "Bezig met terugzetten…",
+    "reinstall": "De bestanden van deze server opnieuw installeren",
+    "reinstalling": "Bezig met opnieuw installeren…",
+    "how": "“Terugzetten” stuurt de bestanden die hij vóór de update had opnieuw naar zijn machine. Blijft dat mislukken (de reden staat hierboven), dan stuurt “Opnieuw installeren” alles opnieuw zoals deze versie van Loner-Strike het heeft: eerst wordt de server van Valve gecontroleerd, daarna het botbrein en elk bestand. Instellingen, statistieken en bans blijven. Na beide wordt de update opnieuw aangeboden.",
+    "putBackDone": "Hij staat weer op zijn laatste goede versie.",
+    "reinstallGoing": "De bestanden worden opnieuw geïnstalleerd. Start de server zodra dat klaar is.",
+    "short": "Een update is op zijn machine niet gelukt en de laatste goede versie staat er nog niet terug, dus hij blijft gestopt. Open de server om hem terug te zetten."
+  },
+  "status": {
+    "headUp": "Online op {{map}} · {{who}} van {{max}}",
+    "headConnecting": "Draait · verbinding maken…",
+    "headQuiet": "Draait, maar reageert niet",
+    "headStopped": "Gestopt",
+    "headCrashed": "Gestopt na een crash",
+    "noteUp": "Vrienden kunnen nu joinen.",
+    "noteConnecting": "Hij start op. Dat duurt een paar seconden.",
+    "noteQuiet": "Het proces draait, maar de console reageert niet, dus hier is niet te zien wat hij speelt. Herstart hem; blijft dat gebeuren, kijk dan bij",
+    "noteCrashed": "Hij is vanzelf gestopt. Wat er gebeurde en wat je kunt proberen, staat bij",
+    "noteStopped": "Start hem en stuur vrienden dan het adres.",
+    "toHealth": "Status ›",
+    "friendsJoin": "Vrienden joinen op",
+    "reachMachine": "Op internet via het adres van zijn machine.",
+    "reachDirect": "Vanaf internet (“Direct” staat aan). Op je wifi: {{lan}}.",
+    "reachPlayit": "Vanaf internet via playit.gg, zolang Loner-Strike open is. Op je wifi: {{lan}}.",
+    "reachLan": "Hij staat op “Dit netwerk”: alleen mensen op je wifi of LAN kunnen joinen.",
+    "reachLanOnly": "Werkt voorlopig alleen op je wifi of LAN.",
+    "lanUnknown": "Het adres van deze computer op je netwerk is niet te bepalen (hij zit niet op een netwerk, of alleen op een VPN of virtuele adapter). Zoek het IPv4-adres op in je netwerkinstellingen; vrienden joinen op dat adres gevolgd door :{{port}}.",
+    "lanUnknownShort": "adres onbekend (zie je netwerkinstellingen)",
+    "letThemIn": "Vrienden van buiten binnenlaten ›",
+    "copyInvite": "Uitnodiging kopiëren",
+    "copyAddress": "Adres kopiëren",
+    "copiedInvite": "Uitnodiging gekopieerd. Plak hem in een bericht aan je vrienden.",
+    "copiedAddress": "Adres gekopieerd",
+    "copyFailed": "Kopiëren is mislukt",
+    "whoFinds": "Wie hem vindt",
+    "withPassword": " · wachtwoord {{pw}}",
+    "noPassword": " · geen wachtwoord",
+    "listedNote": "Iedereen kan hem vinden op het tabblad “Internet” van het spel.",
+    "unlistedNote": "Onbekenden vinden hem niet; vrienden hebben het adres nodig.",
+    "lanNote": "Alleen mensen op je netwerk zien hem.",
+    "lsListed": "Hij staat ook in de serverlijst van Loner-Strike.",
+    "change": "Wijzigen ›"
+  },
+  "startsWith": {
+    "note": "{{name}} is gestopt: wat je hier instelt, is waarmee hij start."
+  },
+  "scope": {
+    "own": "Alleen voor {{name}}. Die van je eigen spel staan bij “{{where}}”."
+  },
+  "firewall": {
+    "ask": "Andere computers {{name}} laten joinen? De firewall van Windows blokkeert een nieuwe server tot hij is toegestaan. Loner-Strike kan er één regel voor toevoegen, met de naam “{{rule}}”: Windows vraagt je dat te bevestigen (een beheerdersprompt van Windows PowerShell). Zonder die regel vraagt Windows het misschien zelf, en noemt het programma van de server dan “Loner-Strike game server”.",
+    "allow": "Toestaan en starten",
+    "waiting": "Wachten op Windows…",
+    "without": "Starten zonder regel",
+    "failed": "Windows heeft de firewallregel niet toegevoegd. De server start toch."
   }
 }

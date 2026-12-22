@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Een admin of de eigenaar kan de ban opheffen bij “Moderatie > Bans”.",
     "liftYou": "Je kunt de ban opheffen bij “Moderatie > Bans”.",
-    "timed": "Een tijdelijke ban stopt ook als het spel of de server herstart."
+    "timedKept": "De ban blijft gelden na herstarts en updates: Loner-Strike zet hem terug zolang de app openstaat."
   },
   "banning": "Bezig met bannen…",
   "bringing": "Bezig met halen…",

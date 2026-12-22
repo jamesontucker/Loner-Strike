@@ -1,0 +1,72 @@
+{
+  "button": "Uiterlijk",
+  "title": "{{name}}: uiterlijk",
+  "you": "Jij",
+  "close": "Sluiten",
+  "opening": "Bezig met openen…",
+  "saving": "Bezig met opslaan…",
+  "unreachable": "Kan Loner-Strike niet bereiken. Probeer het zo opnieuw.",
+  "photo": {
+    "title": "Foto",
+    "note": "De afbeelding die overal in Career bij deze persoon staat. Nu is het de afbeelding van het model.",
+    "noteOwn": "Je eigen foto, overal in Career bij deze persoon te zien.",
+    "change": "Foto wijzigen",
+    "default": "Standaard gebruiken",
+    "save": "Foto opslaan",
+    "cancel": "Annuleren",
+    "saved": "Foto opgeslagen.",
+    "cleared": "Terug naar de standaardafbeelding.",
+    "cropNote": "Sleep de afbeelding om hem in het vierkant te plaatsen, en zoom in als je wilt. Hij wordt bewaard als 256 x 256.",
+    "cropLabel": "Het vierkant dat bewaard wordt",
+    "zoom": "Zoom",
+    "tooBig": "Die afbeelding is te groot. Kies er een onder de 20 MB.",
+    "notPicture": "Dat bestand is geen PNG-, JPG- of WebP-afbeelding.",
+    "tooManyPixels": "Die afbeelding is groter dan 8192 pixels per zijde. Kies een kleinere.",
+    "tooSmall": "Die afbeelding is te klein. Kies er een van minstens 16 pixels per zijde.",
+    "unreadable": "Kon die afbeelding niet lezen. Misschien is hij beschadigd."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Het spelermodel dat deze persoon op Career-avonden draagt, per kant. Iedereen die op de avond joint, ziet het.",
+    "noteYou": "Het spelermodel dat jij op Career-avonden draagt, per kant. Het spel geeft het je als je spawnt (op een co-opavond: op de computer van de host). Iedereen die joint, ziet het.",
+    "ct": "CT-kant",
+    "t": "T-kant",
+    "ctLabel": "Model aan de CT-kant",
+    "tLabel": "Model aan de T-kant",
+    "auto": "Automatisch",
+    "autoNote": "Automatisch: het model van de clan voor deze kant, met het clanlogo als de clan er een heeft.",
+    "stock": "Spelmodellen",
+    "skins": "Skinstudio",
+    "custom": "Eigen modellen",
+    "skinNote": "Een skin van {{base}} uit de Skinstudio. Hij wordt onder een eigen naam gedragen, zodat {{base}} van het spel zelf blijft zoals het is.",
+    "customNote": "Een eigen model uit de modelsfolder van je spel. De server van een co-opavond krijgt een kopie.",
+    "missing": "{{pick}} is niet meer geïnstalleerd, dus voorlopig is het Automatisch. Kies een ander, of zet het terug.",
+    "preview": "Voorbeeld van het model",
+    "previewAuto": "Automatisch heeft geen voorbeeld: het is wat de clan die avond draagt.",
+    "opening": "Model wordt geopend…"
+  },
+  "voice": {
+    "title": "Stem",
+    "you": "Je stem is je eigen stem: je microfoon.",
+    "noPack": "Het stempakket voor bots staat niet op deze computer. Haal het op de pagina “Bots” om een stem te kiezen.",
+    "noteM": "Stemmen voor een man die chat in het {{lang}}. Automatisch: het spel kiest er een die bij de naam past.",
+    "noteF": "Stemmen voor een vrouw die chat in het {{lang}}. Automatisch: het spel kiest er een die bij de naam past."
+  },
+  "named": {
+    "voiceNeedsSex": "Kies eerst Man of Vrouw om een stem te kiezen.",
+    "voiceReset": "De stem is teruggezet op Automatisch: hij paste niet meer bij Man of Vrouw.",
+    "voiceNote": "Stemmen voor iemand die in het {{lang}} chat, met de huidige instellingen van de pagina “Bots”.",
+    "voiceResetKind_one": "De stem van een bot met naam is teruggezet op Automatisch: hij paste niet meer bij de leeftijd van de soort mens.",
+    "voiceResetKind_other": "De stemmen van {{count}} bots met naam zijn teruggezet op Automatisch: ze pasten niet meer bij de leeftijd van de soort mens.",
+    "voiceResetAge": "De stem is teruggezet op Automatisch: hij paste niet bij de nieuwe leeftijd."
+  },
+  "micspam": {
+    "title": "Micspam",
+    "note": "Of deze persoon muziek afspeelt of geluidsfragmenten spamt op de mic als micspammers aanstaan (Bots › Micspammers). In de live rondes van een match gebeurt het veel minder.",
+    "auto": "Volgens persoonlijkheid",
+    "never": "Nooit",
+    "music": "Muziek",
+    "sound": "Geluidsfragmenten",
+    "saving": "Bezig met opslaan…"
+  }
+}

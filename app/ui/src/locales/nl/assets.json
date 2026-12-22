@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} texture voor “{{query}}” in maps",
   "textureCountMatchingMaps_other": "{{count}} textures voor “{{query}}” in maps",
   "mapsScopeSuffix": " · textures die maps in zich meedragen",
-  "andMore": "en nog {{count}}"
+  "andMore": "en nog {{count}}",
+  "no3d": "Deze computer kan hier geen 3D tekenen.",
+  "view3dStopped": "De 3D-weergave blijft stoppen op deze computer. Je werk is veilig.",
+  "tryAgain": "Opnieuw proberen",
+  "resetView": "Weergave resetten"
 }

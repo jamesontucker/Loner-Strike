@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Een uitnodiging geaccepteerd",
     "madeAnInviteForA": "Een uitnodiging voor een moderator gemaakt",
     "typedInTheConsole": "In de console getypt: {{command}}",
+    "changedTheChatCommands": "Chatcommando's gewijzigd",
     "changedTheModesInThe": "Modi in de modusstemming gewijzigd",
     "changedA5v5Match": "Een 5v5-match gewijzigd",
     "sent": "Verstuurd: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Een speler gemutet",
     "setFor": "{{cvar}} op {{value}} gezet voor de modus {{mode}}",
     "setTo": "{{cvar}} op {{value}} gezet",
-    "changedAModeSetting": "Een modusinstelling gewijzigd"
+    "changedAModeSetting": "Een modusinstelling gewijzigd",
+    "madeAChange": "Iets gewijzigd"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

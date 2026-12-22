@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck-besturing",
+    "summary": "Stel de knoppen op de achterkant in voor de Loner-Strike-menu's, voice en kopen.",
+    "where": "Open in de Gamemodus Counter-Strike in je bibliotheek, kies het controllericoon en dan Indeling bewerken. Heeft je indeling nog geen toetsenbordtoetsen, begin dan met de Steam-sjabloon Toetsenbord (WASD) en muis. Stel daarna deze knoppen in en laat de rest staan:",
+    "button": "Knop",
+    "key": "Toets",
+    "does": "Wat het doet",
+    "rows": {
+      "l4": {
+        "button": "L4 (achterkant, linksboven)",
+        "key": "F3",
+        "does": "Loner-Strike-menu: modi, maps, bots, match"
+      },
+      "r4": {
+        "button": "R4 (achterkant, rechtsboven)",
+        "key": "F4",
+        "does": "Snelmenu"
+      },
+      "l5": {
+        "button": "L5 (achterkant, linksonder)",
+        "key": "K",
+        "does": "Ingedrukt houden om te praten via voice"
+      },
+      "r5": {
+        "button": "R5 (achterkant, rechtsonder)",
+        "key": "B",
+        "does": "Koopmenu"
+      },
+      "dpad": {
+        "button": "D-pad omhoog, rechts, omlaag, links",
+        "key": "1 2 3 4",
+        "does": "Wapens, en de eerste menukeuzes"
+      },
+      "lpad": {
+        "button": "Linkertrackpad als radiaal menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "De andere menukeuzes (8 terug, 9 meer, 0 sluiten) en chat"
+      },
+      "view": {
+        "button": "View-knop (links van het scherm)",
+        "key": "Tab",
+        "does": "Scores"
+      }
+    },
+    "chat": "Chat en /commando's: druk op Y voor de chat en dan op Steam + X voor het toetsenbord. Typ en druk dan op Enter op dat toetsenbord.",
+    "rest": "Het koopmenu werkt ook met een klik op de trackpad. Meer in de docs."
+  },
+  "keyboard": {
+    "title": "Het Steam-toetsenbord openen als je op een tekstveld tikt",
+    "note": "Op het touchscreen. Steam + X opent het altijd.",
+    "noteGameMode": "In de Gamemodus ook als je er met de trackpad op klikt. Steam + X opent het altijd."
+  }
+}

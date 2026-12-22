@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} wachtte op je antwoord. Je reageerde niet vóór de volgende avond, dus de clan vatte het zo op:",
+  "noAnswerAll": "Niemand antwoordde vóór de volgende avond, dus de clan vatte het zo op:",
+  "ui": {
+    "why": "Wat er speelt",
+    "does": "Wat het doet",
+    "nothing": "Alleen woorden: er verandert niets",
+    "defaultNote": "Antwoord je niet voordat de volgende avond begint, dan wordt antwoord {{n}} voor je gekozen.",
+    "mustAnswer": "Beantwoord dit voordat de volgende avond begint.",
+    "showEffects": "Tonen wat elk antwoord doet",
+    "hideEffects": "Verbergen wat elk antwoord doet",
+    "waiting": "Wacht op je antwoord",
+    "cantAfford": "Er zit ${{fund}} in de clankas: niet genoeg hiervoor."
+  },
+  "fx": {
+    "feelUp": "{{who}} vindt je aardiger",
+    "feelUpBig": "{{who}} vindt je een stuk aardiger",
+    "feelDown": "{{who}} vindt je minder aardig",
+    "feelDownBig": "{{who}} vindt je een stuk minder aardig",
+    "moraleUp": "{{who}}: moraal gaat omhoog",
+    "moraleDown": "{{who}}: moraal gaat omlaag",
+    "otherUp": "{{who}} vindt je aardiger",
+    "otherDown": "{{who}} vindt je minder aardig",
+    "teamUp": "Moraal van de hele clan gaat omhoog",
+    "teamDown": "Moraal van de hele clan gaat omlaag",
+    "fundOut": "${{n}} uit de clankas",
+    "fundIn": "${{n}} in de clankas",
+    "start": "{{who}} start de volgende match (de basisspeler met de slechtste vorm gaat eruit)",
+    "sitOut": "{{who}} speelt de volgende match niet mee (de bank speelt)",
+    "sitOutNoBench": "Niemand op de bank: {{who}} speelt de volgende match toch",
+    "heatUp": "De rivaliteit laait op",
+    "heatDown": "De rivaliteit koelt af",
+    "repUp": "De reputatie van je clan stijgt",
+    "repDown": "De reputatie van je clan daalt",
+    "remembersGood": "{{who}} onthoudt het (een goede herinnering)",
+    "remembersBad": "{{who}} onthoudt het (een pijnlijke)",
+    "someone": "Die speler",
+    "morale": "Moraal verandert hoe bots spelen: lage moraal betekent meer tilt en slordige clutches, hoge moraal stabielere."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} was je beste speler in de scrim tegen {{vs}} ({{k}} kills, {{d}} deaths). Een woord van jou na een goede avond verbetert hoe die speler over je denkt.",
+    "scrimWorst": "{{asker}} had de zwaarste scrim van de clan ({{k}} kills, {{d}} deaths), terwijl {{star}} carryde. Hoe je erop reageert bepaalt de moraal van die speler voor de match.",
+    "move": "{{asker}} kan op de matchavond niet op de gewone tijd spelen. De match verzetten houdt die speler erin, maar ergert de vroege slaper van de clan; een wissel betekent dat de bank speelt.",
+    "poach": "{{vs}} probeert {{asker}} binnen te halen. Shirts kopen uit de clankas laat zien dat het je iets kan schelen; laten gaan doet pijn.",
+    "afterWin": "Je hebt {{vs}} met {{us}}-{{them}} verslagen. {{asker}} is goed gehumeurd: een gratis moment om de clangeest op te bouwen.",
+    "afterLoss": "Jullie verloren met {{us}}-{{them}} en {{asker}} geeft {{blamed}} de schuld, die {{od}} keer als eerste doodging. Wie je steunt vindt je aardiger; de ander minder.",
+    "rivalTaunt": "Een speler van de clan waar je net tegen speelde zit te praten in #find-a-scrim. Een beleefd antwoord houdt het rustig; trashtalk laat de rivaliteit oplaaien.",
+    "rivalSalty": "Een speler van de clan die je net versloeg zit smoesjes te verkopen in #find-a-scrim. Een sportief antwoord houdt het rustig; het erin wrijven laat de rivaliteit oplaaien.",
+    "bench": "{{asker}} zit op de bank en wil starten. Beloof je dat, dan wisselt die speler bij de volgende match met de basisspeler met de slechtste vorm.",
+    "late": "De moraal van {{asker}} zit op een dieptepunt en die speler is te laat. Wachten houdt de speler tevreden; een invaller betekent dat die de volgende match niet meespeelt.",
+    "cheat": "Iemand noemde {{asker}} een cheater na een sterke avond. Achter die speler staan bouwt vertrouwen op; twijfelen beschadigt het.",
+    "dues": "De rekening van de gameserver moet betaald worden. De kas kan hem betalen, de clan kan bijleggen, of je kunt het uitstellen (mensen onthouden wie uitstelde).",
+    "kid": "Het kind van {{asker}} keek naar de match. Een klein moment, maar het betekent veel voor die speler.",
+    "music": "{{asker}} heeft een warmup-cd gemaakt voor Vent. Flauw, maar zo peppt die speler de clan op.",
+    "strat": "{{asker}} denkt een geheime plek gevonden te hebben. Even luisteren geeft die speler het gevoel gehoord te worden.",
+    "tired": "{{asker}} is uit vorm en moe. Rust geven laat zien dat je de clan vertrouwt; laten doorspelen houdt die speler erin en kost verder niets.",
+    "pcBroke": "De pc van {{asker}} is de avond voor een match kapotgegaan. De reparatie betalen houdt die speler op volle sterkte; een laptop betekent een zwakkere avond; of de bank speelt.",
+    "lifeAway": "{{asker}} heeft binnenkort iets in het echte leven. De tijd geven houdt die speler tevreden; aandringen om te blijven kost moraal.",
+    "claimDemo": "{{vs}} beweert dat {{name}} cheat, en de admins van de competitie willen een demo bekijken. Opsturen zuivert meestal de naam en helpt je reputatie; negeren laat het gerucht groeien.",
+    "sponsorOffer": "Een winkel uit de buurt wil zijn logo op je clan. Het betaalt elke week een beetje.",
+    "poachOffer": "Een andere clan wil {{asker}} vastleggen. Houden, laten gaan of verkopen verandert je roster en de kas.",
+    "pickupFind": "{{asker}} speelde een mix met {{name}}, en die was goed. Uitnodigen voor een tryout laat je de echte cijfers zien voordat je iemand vastlegt."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} mist misschien de match tegen {{nextVs}} en je hebt niemand op de bank. Vroeger vulde een invaller uit #findringer het gat; hier kan een botvriend één avond invallen (Team > Invaller meenemen).",
+      "say": {
+        "0": "bruiloft van m'n neef is zondag. ik ben de dj",
+        "1": "ik kan misschien om half 10 thuis zijn",
+        "2": "zo niet, in #findringer idlen zo'n 40 man"
+      },
+      "choices": {
+        "0": {
+          "label": "zorg dat je om 9 thuis bent. we hebben er 5 nodig",
+          "reply": "ok. dan draai ik de cs-theme voor de openingsdans"
+        },
+        "1": {
+          "label": "ga maar. ik zoek een invaller",
+          "reply": "legend. neem iemand mee die z'n hoeken checkt",
+          "hint": "Neem voor de match bij Team een botvriend mee als invaller. Zonder invaller speelt {{name}} toch."
+        },
+        "2": {
+          "label": "dj vanuit vent. we horen het wel",
+          "reply": "dan draai ik de macarena in ronde 1"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "{{vs}} verloor met {{us}}-{{them}} en heeft een protest ingediend bij de admins van {{league}}. Een protest dat met demo's beantwoord wordt sterft meestal een stille dood; ruzie in het openbaar helpt niemands naam.",
+      "say": {
+        "0": "[{{league}}] {{vs}} heeft protest ingediend tegen jullie match ({{us}}-{{them}}). opgegeven reden: \"speler niet aangemeld, rates\"",
+        "1": "[{{league}}] reageer binnen 48 uur met demo's en screenshots. bespreek dit niet in openbare kanalen"
+      },
+      "choices": {
+        "0": {
+          "label": "stuur de demo's en de screenshots",
+          "reply": "[{{league}}] ontvangen. protest gesloten, uitslag blijft staan. gg"
+        },
+        "1": {
+          "label": "zet hun protest op het forum en lach het uit",
+          "reply": "[{{league}}] protesten openbaar posten is tegen de regels. waarschuwing gegeven"
+        },
+        "2": {
+          "label": "negeren",
+          "reply": "[{{league}}] geen reactie. uitslag blijft staan, maar de admins hebben het genoteerd"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "{{vs}} zegt dat {{name}} flashbugs gooide (een flashbang door een plek waar hij verblindt maar niet te zien is). Competities verboden het; op de WCG kostte het drie rondes. Je speler steunen is loyaal; het nakijken is eerlijk.",
+      "say": {
+        "0": "{{vs}} heeft een topic geopend. \"FLASHBUG ABUSE\" in caps",
+        "1": "ze zeggen dat ik hem expres door de muur gooide",
+        "2": "ik gooide hem tegen een muur. hij ging erdoor. dat is de schuld van de muur"
+      },
+      "choices": {
+        "0": {
+          "label": "wij doen niet aan bugs. einde topic",
+          "reply": "ik post een gif van mezelf met een onschuldig gezicht"
+        },
+        "1": {
+          "label": "stuur de demo. als het een bugplek is stoppen we ermee",
+          "reply": "prima. maar als het geen bug is wil ik excuses in caps"
+        },
+        "2": {
+          "label": "niet meer daar gooien. een forfait is het niet waard",
+          "reply": "ok. was wel echt een goeie plek"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Bij {{league}} gaat binnenkort de transferstop in: daarna kan niemand erbij of eruit tot het seizoen voorbij is (de regel van toen tegen het volstoppen van je team voor de play-offs). Het is het laatste moment om iemand vast te leggen of te laten gaan bij Tryouts.",
+      "say": {
+        "0": "transferstop over {{lock}} week/weken",
+        "1": "daarna is wie we hebben wie we hebben",
+        "2": "moeten we nog iemand uit #findclan pakken voor het dichtgaat?"
+      },
+      "choices": {
+        "0": {
+          "label": "we zitten goed. deze vijf maken af waar we aan begonnen",
+          "reply": "* topic gewijzigd: \"roster OP SLOT (in gedachten). we gaan ervoor\""
+        },
+        "1": {
+          "label": "ik kijk vanavond bij de tryouts",
+          "reply": "neem deze keer iemand mee met een mic",
+          "hint": "Bij Tryouts leg je spelers vast of laat je ze gaan; het sluit bij de transferstop."
+        },
+        "2": {
+          "label": "iedereens plek is open tot de stop",
+          "reply": "...leuk. heel relaxte sfeer hier nu"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "{{vs}} zegt dat je gameserver lagde. Toen kostte een slechte server je respect en scrimpartners. Een betere server kost geld uit de kas.",
+      "say": {
+        "0": "<{{vs}}> gg maar jullie server is een broodrooster. 140 ping van de overkant van de straat",
+        "1": "<{{vs}}> volgende keer onze server of we spelen niet"
+      },
+      "choices": {
+        "0": {
+          "label": "upgrade naar de betere host (${{cost}})",
+          "reply": "<{{vs}}> respect. 30 ping. ok jullie mogen blijven"
+        },
+        "1": {
+          "label": "terecht. volgende keer jullie server",
+          "reply": "<{{vs}}> deal. wachtwoord is hetzelfde als altijd (wachtwoord)"
+        },
+        "2": {
+          "label": "lag is een skill issue",
+          "reply": "<{{vs}}> lol ok. veel plezier met scrimmen tegen jezelf"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "{{league}} heeft een nieuwe competitieconfig uitgebracht met regels voor rates en verboden scripts. De eigen config van {{name}} breekt er een paar. Competities gaven teams een waarschuwing of een forfait voor illegale instellingen.",
+      "say": {
+        "0": "competitie heeft een nieuwe cfg gepost. cl_updaterate 101 en geen ex_interp-trucjes meer",
+        "1": "en mijn jumpthrow-bind is nu blijkbaar illegaal",
+        "2": "ik heb die bind sinds 1.3. hij is familie"
+      },
+      "choices": {
+        "0": {
+          "label": "bind weg. we gaan niet verliezen op een config",
+          "reply": "vaarwel ouwe vriend. * {{name}} is vertrokken (Bind verwijderd)"
+        },
+        "1": {
+          "label": "niemand checkt die configs toch",
+          "reply": "dat zei ik ook. tegen m'n spiegel"
+        },
+        "2": {
+          "label": "ik schrijf een schone cfg voor ons vijven",
+          "reply": "cfg_van_de_baas.cfg. ik ga hem inlijsten"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} speelt vanuit een LAN-café, en dat sluit om middernacht. Een late match kan afgebroken worden. De clankas kan de nachtsessie betalen.",
+      "say": {
+        "0": "even een heads-up. het café sluit om 12",
+        "1": "de eigenaar zei dat als we in overtime gaan hij zelf de stekker eruit trekt",
+        "2": "hij doet het ook. heeft hij een keer bij een hele quake-clan gedaan"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas betaalt de nachtsessie (${{cost}})",
+          "reply": "de eigenaar zegt bedankt, en of we om 3 uur weg willen zijn"
+        },
+        "1": {
+          "label": "dan gaan we niet in overtime",
+          "reply": "geen druk dan. helemaal geen"
+        },
+        "2": {
+          "label": "haal de eigenaar op vent, we maken er een fan van",
+          "reply": "hij zegt dat hij thuis inbelinternet heeft. hij zegt dat dat een grap is. is het niet"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Er komt een LAN aan en de clan staat bovenin. Toen betaalden teams hun eigen LAN's: bijleggen, spullen verkopen, ouders smeken. De clankas kan het inschrijfgeld betalen, of iedereen betaalt zelf.",
+      "say": {
+        "0": "over twee weekenden is er een lan. $60 inschrijving voor het team",
+        "1": "m'n moeder zegt dat ze rijdt als we ophouden met 'pwned' zeggen waar zij bij is",
+        "2": "wie betaalt"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas betaalt de inschrijving (${{cost}})",
+          "reply": "* topic gewijzigd: \"LAN. WE GAAN. neem een stekkerdoos mee\""
+        },
+        "1": {
+          "label": "iedereen legt bij, net als vroeger",
+          "reply": "ik verkoop m'n muismattencollectie. alle drie"
+        },
+        "2": {
+          "label": "deze keer niet. we spelen online",
+          "reply": "ok. ik zeg tegen m'n moeder dat ze het mag blijven zeggen"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve zet iedereen over van WON naar Steam. Oude cd-keys, trage servers en inlogs die mislukken op de matchavond: iedereen uit 2003-2004 weet het nog. {{name}} zit vast.",
+      "say": {
+        "0": "steam zegt dat mijn cd-key al in gebruik is",
+        "1": "hij is ook in gebruik. door mij. al vier jaar",
+        "2": "als dat ding me zondag uitlogt gooi ik m'n monitor uit het raam"
+      },
+      "choices": {
+        "0": {
+          "label": "log vanavond in en blijf ingelogd tot 2005",
+          "reply": "ik zet deze pc nooit meer uit. hij leeft nu"
+        },
+        "1": {
+          "label": "we lijden allemaal. ventparty, we fixen het samen",
+          "reply": "vier gasten die hardop foutcodes voorlezen. beste avond van de maand"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Counter-Strike: Source is net uit. De halve scene zegt dat 1.6 dood is, de andere helft dat Source speelt als zeep. {{name}} wil het proberen.",
+      "say": {
+        "0": "cs source is uit",
+        "1": "de vaten VALLEN OM",
+        "2": "stappen we over of wat"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 forever. wij spelen het echte spel",
+          "reply": "ok opa. * {{name}} heet nu {{name}}|1.6"
+        },
+        "1": {
+          "label": "voor de fun prima, 1.6 voor het echie",
+          "reply": "deal. ik breng verslag uit over de vaten"
+        },
+        "2": {
+          "label": "wie overstapt ligt eruit",
+          "reply": "wow. ok. het was EEN vat"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} heeft vanavond een teamgenoot gedood. Teamkills verpesten hoe de clan met elkaar omgaat; hoe jij het afhandelt bepaalt of het een vete wordt.",
+      "say": {
+        "0": "sorry voor die tk",
+        "1": "{{withName}} liep m'n spray in. echt ERIN"
+      },
+      "choices": {
+        "0": {
+          "label": "gebeurt. trakteer iedereen op een drankje in vent",
+          "reply": "* {{name}} geeft iedereen een virtuele cola"
+        },
+        "1": {
+          "label": "let op je spray. dat kostte ons de ronde",
+          "reply": "ok. ok. ik weet het"
+        },
+        "2": {
+          "label": "{{withName}}, stop met tegen mensen aan lopen",
+          "reply": "DANK je"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Jullie kwamen terug van vijf rondes achter en versloegen {{vs}} met {{us}}-{{them}}. Zulke avonden blijven hangen: de clan onthoudt wat je zegt.",
+      "say": {
+        "0": "WAT",
+        "1": "we waren dood. we waren letterlijk dood",
+        "2": "{{us}}-{{them}}. ik ga het scoreboard inlijsten"
+      },
+      "choices": {
+        "0": {
+          "label": "niemand geeft op in deze clan. nooit",
+          "reply": "* topic gewijzigd: \"WIJ GEVEN NIET OP\""
+        },
+        "1": {
+          "label": "top. laten we de volgende keer geen vijf achter staan",
+          "reply": "terecht. maar ook WAT"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Dat is {{streak}} keer op rij verloren. In een slechte reeks zakt de moraal in en bots met lage moraal tilten meer. Een woord van de captain doet er nu toe.",
+      "say": {
+        "0": "{{streak}} op rij",
+        "1": "ik heb het nagekeken. we zijn nog een clan. juridisch",
+        "2": "wat veranderen we"
+      },
+      "choices": {
+        "0": {
+          "label": "niks. we zitten dichtbij. zelfde plan, betere aim",
+          "reply": "ok. we vertrouwen op het plan. weer"
+        },
+        "1": {
+          "label": "nieuwe plannen. ik duik deze week in Tactieken",
+          "reply": "eindelijk. ik wilde 'winnen' voorstellen"
+        },
+        "2": {
+          "label": "iedereens plek staat op het spel",
+          "reply": "* {{name}} zet modus +m. een minuut lang zegt niemand iets"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Jullie staan bovenaan in {{league}}. Iedereen kijkt nu: bescheiden blijven en feestvieren hebben allebei hun fans in de clan.",
+      "say": {
+        "0": "we staan EERSTE",
+        "1": "ik heb de stand 40 keer ververst. nog steeds eerste"
+      },
+      "choices": {
+        "0": {
+          "label": "zet het op de site. laat ze het zien",
+          "reply": "nieuwspost staat erop. 'KNIEL' in de titel. te veel?"
+        },
+        "1": {
+          "label": "eerste in week {{week}} zegt niks. doorwerken",
+          "reply": "ok pap"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} verliet je clan met wrok en speelt nu voor {{newClan}}. Die speler kent jullie plannen. Antwoorden laat de rivaliteit oplaaien; negeren laat hem afkoelen.",
+      "say": {
+        "0": "<{{name}}> hoorde dat jullie nog steeds dezelfde B-split spelen",
+        "1": "<{{name}}> tot snel. ik neem de aantekeningen mee"
+      },
+      "choices": {
+        "0": {
+          "label": "we hebben alles veranderd op de dag dat je wegging",
+          "reply": "<{{name}}> lol. vast"
+        },
+        "1": {
+          "label": "niks zeggen",
+          "reply": "* {{name}} is vertrokken (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} van {{vs}} heeft ze vanavond gecarried ({{k}} kills) en stuurt je een bericht. Een goed woord houdt de scene vriendelijk; een steek onder water begint een rivaliteit.",
+      "say": {
+        "0": "gg. jullie clan is beter dan jullie rank",
+        "1": "jullie awper is me wel een deagle schuldig"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. jij was niet normaal vanavond",
+          "reply": "thx. misschien tot in de play-offs"
+        },
+        "1": {
+          "label": "geniet ervan. dit gebeurt geen tweede keer",
+          "reply": "gescreenshot. tot ronde 2"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} carryde de winst tegen {{vs}} met {{k}} kills, maar geeft de clan de eer. Hoe je antwoordt zet de toon: een woord voor iedereen tilt de hele clan op, een persoonlijk woord bouwt vertrouwen op.",
+      "say": {
+        "0": "{{k}} kills maar eerlijk, jullie zetten alles klaar",
+        "1": "elke flash was perfect",
+        "2": "ok die deagle-ronde was misschien wel helemaal ik"
+      },
+      "choices": {
+        "0": {
+          "label": "dat is een clanwinst. iedereen was on fire vanavond",
+          "reply": "* topic gewijzigd: \"IEDEREEN ON FIRE\""
+        },
+        "1": {
+          "label": "nee joh, jij was vanavond de beste op de server",
+          "reply": "hou op. nee ga door"
+        },
+        "2": {
+          "label": "die deagle-ronde was 100% geluk",
+          "reply": "het was 80% geluk. 20% pols"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} eindigde op {{k}}-{{d}} in de nederlaag en zit zichzelf in een privébericht af te kraken. Lage moraal laat een bot tilten en clutches verknallen; hoe je antwoordt verandert dat.",
+      "say": {
+        "0": "{{k}} en {{d}}",
+        "1": "ik was de hele avond een gratis kill",
+        "2": "zeg het maar. ik ga niet huilen. nou ja, een beetje"
+      },
+      "choices": {
+        "0": {
+          "label": "één slechte avond. je bent nog steeds mijn speler",
+          "reply": "ok. ok. thx. ik ga slapen"
+        },
+        "1": {
+          "label": "kijk je demo terug en vertel me wat je ziet",
+          "reply": "...ik zie iemand die in een awp loopt. heel vaak"
+        },
+        "2": {
+          "label": "ja, zwaar. slaap er een nachtje over",
+          "reply": "thx. heel warm. net een koelkast"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} won vanavond clutchrondes ({{clutch}}) en wil dat iedereen het weet. Een bijnaam van de captain blijft maanden plakken; een grap houdt de speler met beide benen op de grond.",
+      "say": {
+        "0": "heeft iedereen dat gezien of moet ik de demo sturen",
+        "1": "want ik stuur de demo"
+      },
+      "choices": {
+        "0": {
+          "label": "hulde aan de clutchkoning",
+          "reply": "* {{name}} heet nu {{name}}|king"
+        },
+        "1": {
+          "label": "stuur de demo. ik wil hem nog een keer zien",
+          "reply": "aan het uploaden. 4 uur via m'n modem. de moeite waard"
+        },
+        "2": {
+          "label": "ze keken allemaal de andere kant op",
+          "reply": "ze keken NAAR mij. daar gaat het om"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} won vanavond openingsduels ({{ok}}): de eerste kill van een ronde is vaak de ronde. Lof houdt het zelfvertrouwen hoog; vragen om rustiger te doen helpt het team om te traden, maar entry-spelers haten het om ingehouden te worden.",
+      "say": {
+        "0": "{{ok}} openingskills",
+        "1": "ik ben de deur. de rest is de gang"
+      },
+      "choices": {
+        "0": {
+          "label": "niemand opent zoals jij. blijf die deur intrappen",
+          "reply": "zondag trap ik hem uit z'n scharnieren",
+          "reply_off": "volgend seizoen trap ik hem uit z'n scharnieren"
+        },
+        "1": {
+          "label": "top. wacht nu één seconde zodat we je kunnen traden",
+          "reply": "één seconde. ÉÉN. prima"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} ging vanavond {{od}} keer als eerste dood en heeft het door. Als eerste doodgaan laat het team 4v5 spelen. Sommige spelers hebben zelfvertrouwen nodig, sommige een andere taak.",
+      "say": {
+        "0": "{{od}} keer als eerste dood",
+        "1": "ik heb het geteld. op papier. met een pen",
+        "2": "ben ik het probleem"
+      },
+      "choices": {
+        "0": {
+          "label": "iemand moet als eerste. jij hebt het lef",
+          "reply": "lef. ja. dat heb ik. genoteerd"
+        },
+        "1": {
+          "label": "speel een tijdje als tweede. laat iemand anders peeken",
+          "reply": "ok. tweede. eeuwige nummer twee"
+        },
+        "2": {
+          "label": "eigenlijk wel, ja",
+          "reply": "cool cool cool. ik log uit"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} is in topvorm: de laatste avonden gingen geweldig. Vorm verandert hoe goed een bot vanavond mikt. Een speler in vorm de ruimte geven bouwt die verder op; een reality check houdt de clan met beide benen op de grond.",
+      "say": {
+        "0": "ik kan de laatste tijd niet missen",
+        "1": "gisteren schoot ik op een muur en ging er iemand achter dood"
+      },
+      "choices": {
+        "0": {
+          "label": "ga ervoor. jij carryt ons zondag",
+          "label_off": "ga ervoor. jij carryt ons volgend seizoen",
+          "reply": "ik carry. neem snacks mee voor de passagiers"
+        },
+        "1": {
+          "label": "top, zorg nu dat de rest van ons er ook goed uitziet",
+          "reply": "prima. ik flash wel voor het gepeupel"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} is uit vorm en verliest zelfvertrouwen. Een avond op de bank kan iemand resetten (de bank speelt de volgende match), maar aan de kant gezet worden doet pijn. Vorm verandert hoe goed een bot mikt.",
+      "say": {
+        "0": "volgens mij ben ik vergeten hoe je mikt",
+        "1": "ik ging op aim_map en verloor van de map",
+        "2": "zet me op de bank als je wil. ik snap het"
+      },
+      "choices": {
+        "0": {
+          "label": "neem één avond vrij. reset, en kom on fire terug",
+          "reply": "ok. ik spec en maak aantekeningen. boze aantekeningen"
+        },
+        "1": {
+          "label": "jij start. ik heb je nodig",
+          "reply": "...ok. ok! aim_map weer aan het laden"
+        },
+        "2": {
+          "label": "laten we vanavond samen aim_map doen",
+          "reply": "deal. verliezer typt gg in all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} zat op de bank en heeft de hele avond elke ronde bekeken. Een wisselspeler die zich nuttig voelt blijft tevreden; een die zich vergeten voelt wordt onrustig (bankzitters verliezen na verloop van tijd moraal).",
+      "say": {
+        "0": "ik heb elke ronde vanuit spec gekeken",
+        "1": "hun awper repeekt altijd dezelfde plek",
+        "2": "ik heb het opgeschreven. er is een lijst"
+      },
+      "choices": {
+        "0": {
+          "label": "jij bent nu onze demoscout. officiële titel",
+          "reply": "* {{name}} heet nu {{name}}|scout"
+        },
+        "1": {
+          "label": "ga zo door. jouw beurt komt eraan",
+          "reply": "dat schrijf ik ook op. op de lijst"
+        },
+        "2": {
+          "label": "cool. maar goed",
+          "reply": "...maar goed"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} wil ook eens op de AWP, en dat is het wapen van {{withName}}. Rollen zijn persoonlijk: de een steunen geeft de ander het gevoel gepasseerd te worden.",
+      "say": {
+        "0": "mag ik de awp een keer proberen",
+        "1": "{{withName}} laat hem nooit los, alsof het een huisdier is",
+        "2": "ik heb er een keer 3 kills mee gemaakt op een pub. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "neem hem in de volgende scrim",
+          "reply": "JA. ik koop een scope-kapje"
+        },
+        "1": {
+          "label": "de awp is van {{withName}}. jij bent onze entry",
+          "reply": "prima. entry. deur. gang. ik"
+        },
+        "2": {
+          "label": "los het op op awp_map. winnaar houdt hem",
+          "reply": "{{withName}} accepteert. kom maar op"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} houdt elke CT-ronde alleen een bombsite vast: geduldig, eenzaam werk dat zelden in de highlights komt. Gezien worden houdt een anchor tevreden.",
+      "say": {
+        "0": "ik hou b al drie seizoenen in m'n eentje",
+        "1": "ik heb de kisten namen gegeven",
+        "2": "de linker heet gerrit"
+      },
+      "choices": {
+        "0": {
+          "label": "beste anchor van de competitie. daarom jij",
+          "reply": "gerrit zegt ook bedankt"
+        },
+        "1": {
+          "label": "wil je een tijdje een andere plek proberen?",
+          "reply": "...ja. maar wie zorgt er dan voor gerrit",
+          "hint": "Posities stel je in bij Team; dit is het gesprek, de wissel maak je daar zelf."
+        },
+        "2": {
+          "label": "neem een boek mee",
+          "reply": "heb ik gedaan. het gaat over b vasthouden"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurkt: achter de vijand sluipen terwijl het team ergens anders aanvalt. Vanavond zegt de speler dat het team dood was voordat de lurk kon toeslaan. Wiens timing niet klopte bepaalt wie het persoonlijk opvat.",
+      "say": {
+        "0": "ik stond achter alle vijf",
+        "1": "en toen gingen jullie allemaal dood",
+        "2": "ik stond alleen in hun spawn als een toerist"
+      },
+      "choices": {
+        "0": {
+          "label": "terecht. we gingen er te vroeg in",
+          "reply": "dank je. toerist out"
+        },
+        "1": {
+          "label": "lurk dichterbij. een lurk die niemand tradet is een donatie",
+          "reply": "een donatie. wow. ok. dichterbij"
+        },
+        "2": {
+          "label": "jij roept 'go' als je achter ze staat",
+          "reply": "mag ik callen? beste dag ooit"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} speelt support: de flashes en smokes die rondes winnen zonder op het scoreboard te verschijnen. Een bedankje kost niets en betekent veel voor die speler.",
+      "say": {
+        "0": "wie heeft vanavond elke flash gegooid",
+        "1": "o ja. ik",
+        "2": "maar goed niemand zei bedankt. ik noem het maar even"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen, bedank {{name}}. nu",
+          "reply": "* het hele kanaal zegt bedankt. {{name}} doet alsof het niks uitmaakt"
+        },
+        "1": {
+          "label": "flashes zijn je werk",
+          "reply": "en bedankt is het salaris. onbetaald"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} en {{withName}} willen allebei dezelfde plek op de map en het loopt uit op ruzie. Partij kiezen voor de een laat de ander zich minder gewaardeerd voelen; het verdelen houdt de vrede, maar niemand is helemaal tevreden.",
+      "say": {
+        "0": "{{withName}} heeft weer m'n plek ingepikt",
+        "1": "ik was er eerst. sinds 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "het is de plek van {{name}}. {{withName}}, zoek een andere",
+          "reply": "dank je. recht is geschied"
+        },
+        "1": {
+          "label": "{{withName}} speelt hem beter",
+          "reply": "* {{name}} is afwezig (slechter op een plek)"
+        },
+        "2": {
+          "label": "elk een helft. klaar",
+          "reply": "prima. maar mijn helft is de goeie helft"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} wil als duo naast {{withName}} spelen. Duo's die elkaar vertrouwen traden beter; ja zeggen maakt er een plan van dat de bots in het spel onthouden.",
+      "say": {
+        "0": "ik en {{withName}} willen samen b doen",
+        "1": "we zijn net een hond met twee koppen. beide koppen mikken"
+      },
+      "choices": {
+        "0": {
+          "label": "doen. tweekoppige hond op b",
+          "reply": "WOEF"
+        },
+        "1": {
+          "label": "nee. in het plan staan jullie apart",
+          "reply": "de hond is verdrietig. één kop huilt"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Na de nederlaag noemde {{withName}} {{name}} een noob op Vent, en {{name}} is er in een privébericht van streek over. Ruzies tussen clangenoten maken de hele avond slechter als niemand ingrijpt.",
+      "say": {
+        "0": "{{withName}} noemde me een noob op vent",
+        "1": "waar iedereen bij was",
+        "2": "ik speel al sinds beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "ik zeg tegen {{withName}} dat het klaar is",
+          "reply": "dank je. beta 5. onthoud dat"
+        },
+        "1": {
+          "label": "het is vent. iedereen zegt dingen na een nederlaag",
+          "reply": "ok. genoteerd. door een noob blijkbaar"
+        },
+        "2": {
+          "label": "allebei sorry zeggen en door",
+          "reply": "...prima. {{withName}} zei sorry. zo'n beetje. er zat een lol in"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "De headsetmic van {{name}} is kapot, dus die speler kan alleen nog in teamchat typen tot er een nieuwe is. De clankas kan er een betalen.",
+      "say": {
+        "0": "m'n mic is dood",
+        "1": "jullie horen mijn gedachten nu alleen nog via teamchat",
+        "2": "en ik typ traag als ik dood ben"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas koopt een headset voor je (${{cost}})",
+          "reply": "er zit een lampje op. ik ben nu pro"
+        },
+        "1": {
+          "label": "typ snel. je overleeft het wel",
+          "reply": "k"
+        },
+        "2": {
+          "label": "leen m'n oude maar. hij ruikt naar doritos",
+          "reply": "klopt. echt waar. dank je"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "De oude balmuis van {{name}} is eindelijk overleden en er is een optische gekocht. Aan nieuwe spullen moet je een paar avonden wennen, en iedereen in de clan heeft er een mening over.",
+      "say": {
+        "0": "m'n balmuis is dood",
+        "1": "optische gekocht. zit een rood lampje onder",
+        "2": "voelt alsof ik cheat"
+      },
+      "choices": {
+        "0": {
+          "label": "welkom in de toekomst",
+          "reply": "de toekomst is heel soepel"
+        },
+        "1": {
+          "label": "test hem op een pub vóór zondag",
+          "label_off": "test hem op een pub vóór volgend seizoen",
+          "reply": "hele week op pubs testen. pubs pas op"
+        },
+        "2": {
+          "label": "balmuisgang sterft nooit",
+          "reply": "* half het kanaal typt 'maak je balletje schoon'"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} wil de CRT inruilen voor een dun LCD-scherm. Toen ruzieden spelers jarenlang over LCD-lag; {{withName}} staat vierkant aan de kant van de CRT.",
+      "say": {
+        "0": "denk erover een lcd te halen",
+        "1": "8ms responstijd. plat. past op m'n bureau",
+        "2": "{{withName}} is iets boos aan het typen"
+      },
+      "choices": {
+        "0": {
+          "label": "halen. crt's zijn kachels",
+          "reply": "besteld. m'n bureau bedankt je"
+        },
+        "1": {
+          "label": "crt tot je pro bent. 100hz of niks",
+          "reply": "ok opa. ik hou m'n kachel"
+        },
+        "2": {
+          "label": "koop maar, we testen hem in een scrim en oordelen dan",
+          "reply": "een wetenschappelijke clan. geweldig"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} heeft volgende week examens en de ouders willen de pc uit. Laten studeren betekent dat de bank de volgende match speelt; aandringen houdt de opstelling heel, maar kost goodwill.",
+      "say": {
+        "0": "volgende week examens",
+        "1": "m'n moeder zegt als ik zondag speel pakt ze de stroomkabel af",
+        "2": "ze weet nu waar hij in het stopcontact zit"
+      },
+      "choices": {
+        "0": {
+          "label": "studeren. de bank regelt het",
+          "reply": "dank je. sms me de score. stilletjes"
+        },
+        "1": {
+          "label": "één match. zeg dat het voor school is",
+          "reply": "dat gelooft ze echt niet. ze kent me"
+        },
+        "2": {
+          "label": "spelen, en daarna samen leren op vent",
+          "reply": "kun jij algebra? ...je kunt geen algebra"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} draait op het werk nu nachtdiensten, dus 's avonds trainen is lastig. Laten zien dat je het begrijpt houdt die speler tevreden; meer vragen houdt de spanning erop.",
+      "say": {
+        "0": "ze hebben me op nachtdienst gezet",
+        "1": "zondag kan ik nog wel",
+        "2": "woensdagtraining sta ik dozen te stapelen"
+      },
+      "choices": {
+        "0": {
+          "label": "zondag is wat telt. we praten je wel bij",
+          "reply": "waardeer ik. dozen stapelen met een glimlach"
+        },
+        "1": {
+          "label": "probeer toch naar de training te komen",
+          "reply": "ik probeer het. niks beloofd. de dozen zijn genadeloos"
+        },
+        "2": {
+          "label": "kijk de demo's in je pauze",
+          "reply": "op een werk-pc. wat kan er misgaan"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} heeft een echte baan. De meeste spelers uit die tijd hadden een baan of school: de clan was een hobby die ze zelf betaalden. Hoe je het nieuws opvat zegt veel.",
+      "say": {
+        "0": "baan binnen",
+        "1": "echte baan. een bureau. een pasje met m'n kop erop",
+        "2": "m'n kop op dat pasje ziet eruit alsof ik net een pistolronde verloor"
+      },
+      "choices": {
+        "0": {
+          "label": "gefeliciteerd. vanavond borrel op vent",
+          "reply": "* {{name}} trekt een virtuele fles open"
+        },
+        "1": {
+          "label": "zolang zondag vrij is",
+          "reply": "zondag is vrij. zondag is heilig"
+        },
+        "2": {
+          "label": "top, jij bent nu onze sponsor",
+          "reply": "ik verdien $9 per uur. jullie krijgen er $2 van"
+        }
+      }
+    },
+    "birthday": {
+      "context": "{{name}} is jarig. Een klein gebaar doet veel in een clan die elkaar alleen online ziet.",
+      "say": {
+        "0": "dus ik ben jarig",
+        "1": "niet dat iemand het vroeg. zet het maar even in het topic"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas trakteert je op een game (${{cost}}). gefeliciteerd",
+          "reply": "jongens. dit is de beste clan. ik huil niet"
+        },
+        "1": {
+          "label": "gefeliciteerd! iedereen spammen",
+          "reply": "* het kanaal loopt over van GEFELICITEERD"
+        },
+        "2": {
+          "label": "gefeli. training om 8",
+          "reply": "wow. de warmte. de liefde"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "De overtime liep uit en {{name}} moet over een paar uur naar school. Tieners waren toen altijd één late match verwijderd van pc-verbod.",
+      "say": {
+        "0": "het is 1 uur 's nachts",
+        "1": "ik heb om 8 uur een toets",
+        "2": "maar het was het waard. grotendeels"
+      },
+      "choices": {
+        "0": {
+          "label": "ga slapen. verdiend",
+          "reply": "ik slaap in m'n stoel. welterusten"
+        },
+        "1": {
+          "label": "eerst nog even een demo bekijken. grapje. ga",
+          "reply": "heel even stond m'n hart stil"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} gaat verhuizen en heeft bij de volgende match geen internet. De bank kan spelen, of de speler probeert ergens anders vandaan te spelen (niet leuk, en die onthoudt wie aandrong).",
+      "say": {
+        "0": "ik verhuis dit weekend",
+        "1": "de internetman komt 'tussen maandag en vrijdag'",
+        "2": "dus misschien vrijdag. misschien 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "sla deze maar over. succes met de dozen",
+          "reply": "thx. ik luister wel mee met vent via m'n telefoon. op een of andere manier"
+        },
+        "1": {
+          "label": "zoek een café en speel daarvandaan",
+          "reply": "een café. met m'n muis in een doos. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "De partner van {{name}} is cs elke avond zat. Het klassieke drama van toen: de clan of de relatie. Wat je ook zegt, het wordt onthouden.",
+      "say": {
+        "0": "m'n partner zegt cs of ik",
+        "1": "ik zei 'mag ik na de match antwoorden'",
+        "2": "dat was het verkeerde antwoord"
+      },
+      "choices": {
+        "0": {
+          "label": "ga het goedmaken. de clan is er straks ook nog",
+          "reply": "je hebt gelijk. over een uur terug. of een jaar"
+        },
+        "1": {
+          "label": "neem je partner mee op vent, we zijn aardig",
+          "reply": "die vroeg 'wat is vent'. het gaat super"
+        },
+        "2": {
+          "label": "clan gaat voor alles",
+          "reply": "...ik doe alsof je dat niet zei"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}}, de oudste van de clan, vraagt zich af of dit het laatste seizoen wordt. Bij oudere spelers worden de reflexen trager en trekt het echte leven harder. Een belofte om samen ergens voor te gaan kan die speler aan boord houden.",
+      "say": {
+        "0": "zat te denken",
+        "1": "m'n reflexen zijn niet meer wat ze in 1.3 waren",
+        "2": "misschien is dit m'n laatste seizoen"
+      },
+      "choices": {
+        "0": {
+          "label": "laten we dan eerst iets winnen",
+          "reply": "ok. nog één keer. voor de ouwe jongens"
+        },
+        "1": {
+          "label": "jij leest het spel beter dan wie van ons ook",
+          "reply": "dat klopt. ik lees alleen wel langzaam"
+        },
+        "2": {
+          "label": "jouw keuze. we respecteren het",
+          "reply": "waardeer ik. ik denk erover na"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}}, de jongste van de clan, had een sterke avond ({{k}} kills) en vist naar een compliment. Jonge spelers groeien het snelst als ze zich gesteund voelen.",
+      "say": {
+        "0": "{{k}} kills",
+        "1": "ben ik nu goed. wees eerlijk. nee wees aardig"
+      },
+      "choices": {
+        "0": {
+          "label": "je wordt echt goed",
+          "reply": "GESCREENSHOT. dit gaat aan m'n muur"
+        },
+        "1": {
+          "label": "doe het drie avonden op rij en dan praten we verder",
+          "reply": "uitdaging aangenomen. drie. ik tel"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "De clan wil {{name}} na vanavond een bijnaam geven. Bijnamen blijven plakken in een clan; een goede is een onderscheiding, een gemene een litteken.",
+      "say": {
+        "0": "we hebben een bijnaam nodig voor {{name}}",
+        "1": "iets beters dan 'die niet doodgaat'"
+      },
+      "choices": {
+        "0": {
+          "label": "de muur. er komt niks langs",
+          "reply": "* {{name}} heet nu {{name}}|muur"
+        },
+        "1": {
+          "label": "'mazzelaar'",
+          "reply": "het hele kanaal is het ermee eens. {{name}} niet"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} had de beste avond en zei hardop dat {{withName}} gecarried werd. Waar of niet, het steekt, en de clan kijkt hoe jij met een ego omgaat.",
+      "say": {
+        "0": "mooie teamprestatie",
+        "1": "sommigen van ons meer dan anderen {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "cijfers liegen niet",
+          "reply": "dank je. de cijfers hebben gesproken"
+        },
+        "1": {
+          "label": "we winnen met z'n vijven. laat het",
+          "reply": "ok ok. het was een grap. grotendeels"
+        },
+        "2": {
+          "label": "{{withName}} ging als eerste dood zodat jij kon farmen",
+          "reply": "...eigenlijk wel terecht. respect"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} zegt bijna nooit iets, en heeft nu een idee voor een play. Even luisteren geeft die speler het gevoel bij de clan te horen; het wegwuiven maakt de speler weer stil.",
+      "say": {
+        "0": "hey",
+        "1": "sorry. ik had een idee",
+        "2": "wat als we a faken en dan echt a gaan"
+      },
+      "choices": {
+        "0": {
+          "label": "een dubbele fake. geweldig. zondag proberen we het",
+          "label_off": "een dubbele fake. geweldig. volgend seizoen proberen we het",
+          "reply": "echt? ok. ok! ik teken het in paint"
+        },
+        "1": {
+          "label": "misschien later",
+          "reply": "ok. sorry"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} daagde {{withName}} uit voor een 1v1 op aim_map. Vriendschappelijke duels laten stoom af; partij kiezen maakt het persoonlijk.",
+      "say": {
+        "0": "{{withName}}. aim_map. nu",
+        "1": "de verliezer heet een week lang 'ik verloor'"
+      },
+      "choices": {
+        "0": {
+          "label": "ik host. iedereen spec",
+          "reply": "* 6 mensen joinen de server om twee mensen te zien missen"
+        },
+        "1": {
+          "label": "{{withName}} wint dit makkelijk",
+          "reply": "o nu is het MENENS"
+        },
+        "2": {
+          "label": "bewaar het voor zondag",
+          "label_off": "bewaar het voor volgend seizoen",
+          "reply": "boeee. prima. zondag dan",
+          "reply_off": "boeee. prima. volgend seizoen dan"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} heeft drie uur naar de demo van de nederlaag op {{map}} gekeken en wil veranderen hoe de clan hem speelt. Instemmen maakt er een plan van dat de bots in het spel onthouden.",
+      "say": {
+        "0": "ik heb onze demo bekeken. drie uur",
+        "1": "we verloren elke ronde dat we mid gingen",
+        "2": "elke. ronde."
+      },
+      "choices": {
+        "0": {
+          "label": "dan geen mid meer. nieuw plan",
+          "reply": "* topic gewijzigd: \"MID IS LAVA\""
+        },
+        "1": {
+          "label": "we verloren op aim, niet op mid",
+          "reply": "drie uur. drie. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} callt de plannen en zegt dat niemand vanavond de calls volgde. Een caller die zich genegeerd voelt houdt op met proberen. Wie er callt verander je bij Team (Je rol).",
+      "say": {
+        "0": "ik callde b. drie van jullie gingen a",
+        "1": "ik callde save. twee van jullie kochten een awp",
+        "2": "waarom praat ik eigenlijk"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen volgt de calls van {{name}}. geen discussie",
+          "reply": "dank je. b is b"
+        },
+        "1": {
+          "label": "misschien waren de calls het probleem",
+          "reply": "...ok. call jij dan"
+        },
+        "2": {
+          "label": "laten we het voor de volgende match over calls hebben",
+          "reply": "vergadering. woensdag. neem een pen mee"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} heeft een soundboard gevonden en die de hele avond op Vent afgespeeld. De clan is verdeeld tussen lachen en die speler uit het kanaal willen kicken.",
+      "say": {
+        "0": "vonden jullie de soundboard leuk",
+        "1": "ik heb nog 40 geluiden",
+        "2": "eentje is een geit"
+      },
+      "choices": {
+        "0": {
+          "label": "de geit blijft. de rest gaat",
+          "reply": "de geit bedankt je"
+        },
+        "1": {
+          "label": "geen soundboard tijdens matches. nooit",
+          "reply": "de geit huilt"
+        },
+        "2": {
+          "label": "alleen na de match. die is verdiend",
+          "reply": "deal. geit bij het eindsignaal"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "De moraal van {{name}} is laag en de speler vraagt of die überhaupt wel gewenst is. Lage moraal laat een bot tilten; blijft het laag, dan willen spelers weg.",
+      "say": {
+        "0": "eerlijke vraag",
+        "1": "willen jullie me eigenlijk wel in deze clan",
+        "2": "je mag nee zeggen. ik heb een reserveclan. die van m'n broer"
+      },
+      "choices": {
+        "0": {
+          "label": "natuurlijk. je hoort erbij",
+          "reply": "ok. ok mooi. broerplan geannuleerd"
+        },
+        "1": {
+          "label": "kom opdagen, speel hard, dan voel je het vanzelf",
+          "reply": "dat is geen ja. maar ok"
+        },
+        "2": {
+          "label": "als je weg wil, zeg het",
+          "reply": "...wow. ok. genoteerd"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} is in een topbui en zegt dat dit de beste clan is waar die ooit in heeft gespeeld. Een goed humeur werkt aanstekelijk: een blije clan speelt stabielere clutches.",
+      "say": {
+        "0": "even serieus",
+        "1": "beste clan waar ik ooit in heb gezeten. en ik heb in negen gezeten"
+      },
+      "choices": {
+        "0": {
+          "label": "negen?? blij dat je hier bent gestopt",
+          "reply": "tien is het magische getal"
+        },
+        "1": {
+          "label": "jij bent daar een groot deel van",
+          "reply": "hou op. ok nog eentje"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} voelt zich niet gehoord: jij beslist alles en die speler heeft nooit iets te zeggen. Hoe een speler over je denkt beïnvloedt de moraal en of die blijft.",
+      "say": {
+        "0": "je vraagt nooit wat ik ervan vind",
+        "1": "over plannen, opstellingen, wat dan ook",
+        "2": "ik heb ideeën. sommige zijn goed"
+      },
+      "choices": {
+        "0": {
+          "label": "terecht. vanaf nu heb jij ook wat te zeggen",
+          "reply": "ok. eerste idee: rush b"
+        },
+        "1": {
+          "label": "iemand moet beslissen",
+          "reply": "ja. maar altijd jij"
+        },
+        "2": {
+          "label": "zeg er nu eentje",
+          "reply": "smokes. we gebruiken nooit smokes. dat was het"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Jullie wonnen vanavond allebei de pistolrondes, en {{name}} ging voorop. Een pistolronde bepaalt het geld voor de rondes erna, dus het is de moeite waard om te zien wie ze wint.",
+      "say": {
+        "0": "allebei de pistols",
+        "1": "glock en usp gang"
+      },
+      "choices": {
+        "0": {
+          "label": "jij bent nu onze pistolspecialist",
+          "reply": "visitekaartjes aan het drukken"
+        },
+        "1": {
+          "label": "pistols winnen helften. goed gedaan allemaal",
+          "reply": "* iedereen doet alsof ze een kill hadden"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} raakte vanavond een hoop headshots en denkt dat de crosshair placement eindelijk zit. Lof voedt het zelfvertrouwen; plagen houdt het leuk.",
+      "say": {
+        "0": "crosshair op hoofdhoogte. de hele avond",
+        "1": "ik heb hem niet bewogen. ik weet niet meer hoe. hij zit vast"
+      },
+      "choices": {
+        "0": {
+          "label": "leer het de rest van ons",
+          "reply": "les één: wees mij"
+        },
+        "1": {
+          "label": "vastgeroeste crosshair. zo laten",
+          "reply": "ik raak m'n muis nooit meer aan"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} vindt dat de clan koud aan matches begint en wil een warmup voor elke matchavond. Instemmen maakt er een plan van dat de bots onthouden.",
+      "say": {
+        "0": "we verliezen elke week de eerste vijf rondes",
+        "1": "dm-server, 20 minuten voor elke match",
+        "2": "geen smoesjes. neem je aim mee"
+      },
+      "choices": {
+        "0": {
+          "label": "warmup is verplicht. vanaf zondag",
+          "label_off": "warmup is verplicht. vanaf volgend seizoen",
+          "reply": "* topic gewijzigd: \"DM 20:40. WEES ER\""
+        },
+        "1": {
+          "label": "we warmen op in de eerste helft",
+          "reply": "ja. dat is het probleem"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} wil deze week de training overslaan. Geen zin. Een avond vrij kan de moraal helpen, maar de clan ziet wie er komt opdagen.",
+      "say": {
+        "0": "ik sla woensdag over",
+        "1": "heb er deze week gewoon geen zin in"
+      },
+      "choices": {
+        "0": {
+          "label": "prima. kom fris terug",
+          "reply": "thx. zondag terug, beloofd",
+          "reply_off": "thx. volgend seizoen terug, beloofd"
+        },
+        "1": {
+          "label": "kom toch. het helpt meer dan je denkt",
+          "reply": "prima. ik kom en ben chagrijnig"
+        },
+        "2": {
+          "label": "sla over en iemand anders start",
+          "reply": "wow. ok. ik ben er"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} grindt elke avond aimmaps en dat is te zien. Hard werken verdient het om gezien te worden, anders houdt het stilletjes op.",
+      "say": {
+        "0": "deze week elke avond aim_map",
+        "1": "twee uur per avond",
+        "2": "m'n pols heeft nu een eigen persoonlijkheid"
+      },
+      "choices": {
+        "0": {
+          "label": "het is te zien. trots op je",
+          "reply": "ok daardoor was het het waard"
+        },
+        "1": {
+          "label": "iedereen, vanavond aim_map met {{name}}",
+          "reply": "* 4 mensen joinen aim_map. 3 gaan na 5 minuten weg"
+        },
+        "2": {
+          "label": "laat die pols rusten vóór zondag",
+          "label_off": "laat die pols rusten tot volgend seizoen",
+          "reply": "de pols is het met je eens"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} zit op de bank en wijst erop dat iemand in de opstelling uit vorm is. Die speler laten starten zet de basisspeler met de slechtste vorm de volgende match aan de kant.",
+      "say": {
+        "0": "niet om zo iemand te zijn",
+        "1": "maar iemand in de opstelling is ijskoud",
+        "2": "en ik ben warm. heel warm. ik ben een tosti"
+      },
+      "choices": {
+        "0": {
+          "label": "jij speelt de volgende match",
+          "reply": "DE TOSTI SPEELT"
+        },
+        "1": {
+          "label": "de opstelling blijft. hou je klaar",
+          "reply": "klaar. altijd klaar. als een tosti"
+        },
+        "2": {
+          "label": "win de volgende scrim en de plek is van jou",
+          "reply": "deal. scrimmodus aan"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} heeft cola over het toetsenbord gegooid en de W blijft hangen. Strafen met een plakkende toets is niet leuk; de clankas kan een nieuw toetsenbord betalen.",
+      "say": {
+        "0": "cola over m'n toetsenbord gegooid",
+        "1": "w blijft nu hangen",
+        "2": "ik loop voor altijd vooruit. als een held. of een bot"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas koopt een toetsenbord voor je (${{cost}})",
+          "reply": "er zit geen cola in. luxe"
+        },
+        "1": {
+          "label": "wip de toets eraf en maak hem schoon",
+          "reply": "de toets ligt nu ergens in m'n tapijt"
+        },
+        "2": {
+          "label": "rush b. daar is w voor gemaakt",
+          "reply": "één richting. geen spijt"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} speelt boven het niveau van de clan en weet het. Grotere clans merken zulke spelers op; hoe gewaardeerd die zich hier voelt bepaalt of die luistert.",
+      "say": {
+        "0": "mensen blijven me toevoegen op msn",
+        "1": "clans uit de divisie hierboven",
+        "2": "ik heb nog niet geantwoord. nog niet"
+      },
+      "choices": {
+        "0": {
+          "label": "we gaan samen omhoog. blijf",
+          "reply": "ok. één seizoen. laten we promoveren"
+        },
+        "1": {
+          "label": "jouw keuze. ik zou je niet graag kwijtraken",
+          "reply": "dat betekent eigenlijk veel"
+        },
+        "2": {
+          "label": "ga als je denkt dat ze beter zijn",
+          "reply": "...dat had ik niet verwacht"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} heeft zwakke zenuwen en tiltte na de nederlaag: ragequit op een pub, en iemand heeft de chatlog gepost. Tilt bestaat ook voor bots, en je ziet het in clutches.",
+      "say": {
+        "0": "iemand heeft m'n pubchat op het forum gezet",
+        "1": "ik zei niks ergs",
+        "2": "ik zei 47 erge dingen. in caps"
+      },
+      "choices": {
+        "0": {
+          "label": "haal even adem na een nederlaag. loop een rondje",
+          "reply": "ik loop. rondjes om m'n stoel. het is een begin"
+        },
+        "1": {
+          "label": "47? amateur. ik heb er 60 gezien",
+          "reply": "volgende keer is het record van mij"
+        },
+        "2": {
+          "label": "je vertegenwoordigt de clan. gedraag je",
+          "reply": "ok. ik zeg sorry in caps"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} probeerde in een serieuze ronde een bunnyhop en een jumpshot en ging dood door het showen. Stijl is leuk; een captain bepaalt hoeveel daarvan een clan zich kan veroorloven.",
+      "say": {
+        "0": "ok die jumpshot HAD moeten raken",
+        "1": "de hitbox is me excuses schuldig"
+      },
+      "choices": {
+        "0": {
+          "label": "doe het nog eens. ooit raakt hij",
+          "reply": "zo mag ik het horen. de hitbox is bang voor me"
+        },
+        "1": {
+          "label": "jumpshots op pubs, niet in matches",
+          "reply": "saai. prima. huisarrest"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Condition Zero is net uit. Het heeft eigen bots en een nieuwe look, maar in de competitie blijft het 1.6. {{name}} wil weten of de clan er iets mee wil.",
+      "say": {
+        "0": "condition zero is uit",
+        "1": "de bots hebben NAMEN. eentje noemde me een camper",
+        "2": "gaan we het spelen of zijn we een 1.6-huis"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6-huis. cz is voor de bots",
+          "reply": "* topic gewijzigd: \"ALLEEN 1.6. cz-spelers worden ge-bot_kickt\""
+        },
+        "1": {
+          "label": "speel het op vrije avonden, waarom niet",
+          "reply": "deal. ik doe de bot die Ringo heet de groeten van je"
+        },
+        "2": {
+          "label": "verwijder het voordat het je aim verpest",
+          "reply": "is een andere engine-branch, m'n aim is prima. waarschijnlijk"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Een nieuwe 1.6-patch heeft veranderd hoe schoten registreren en {{name}} zegt dat de AWP niet lekker voelt. Spelers gaven patches overal de schuld van; zelfvertrouwen is de helft van je aim, dus hoe je antwoordt doet ertoe voor de moraal.",
+      "say": {
+        "0": "valve heeft een patch gepusht",
+        "1": "m'n awp-schoten komen een frame te laat aan. ik VOEL het",
+        "2": "ik raakte hem in z'n gezicht en hij liep gewoon naar de bom"
+      },
+      "choices": {
+        "0": {
+          "label": "het is de patch. ieders awp is kapot",
+          "reply": "dank je. eindelijk iemand met verstand"
+        },
+        "1": {
+          "label": "een uur aim_map. zeg daarna maar dat het de patch is",
+          "reply": "prima. maar als het de patch is wil ik het op papier"
+        },
+        "2": {
+          "label": "zet het op het forum met een demo, dan fixen ze het",
+          "reply": "gepost. al 3 reacties. twee zeggen 'leer mikken'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} las een forumpost over 'geheime' rate-instellingen die hitboxes groter maken. Elke clan had er zo een na een nederlaag. Het is onschuldig, maar erin meegaan of het belachelijk maken verandert hoe die speler over je denkt.",
+      "say": {
+        "0": "ok luister. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "EN ex_interp 0.01. hitboxes zijn letterlijk groter",
+        "2": "daarom verloren we. hun rates waren beter"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen instellen. kan geen kwaad",
+          "reply": "* topic gewijzigd: \"rate 25000 of rate GTFO\""
+        },
+        "1": {
+          "label": "we verloren omdat we 9 keer een awp in liepen",
+          "reply": "...dat is ook een theorie"
+        },
+        "2": {
+          "label": "eerst testen in een scrim. dan geloof ik het",
+          "reply": "wetenschap. respect"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "De competitie wilde van elke speler first-person demo's, bewaard voor het geval van een protest. Niemand heeft er vanavond een opgenomen, en de winst op {{vs}} was zo krap dat ze misschien gaan klagen.",
+      "say": {
+        "0": "heeft iemand een demo opgenomen",
+        "1": "iemand",
+        "2": "ik snap het. we zijn een clan van vertrouwen"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen bindt record aan een toets. vanaf nu",
+          "reply": "bind f10 \"record match\". klaar. voor één keer"
+        },
+        "1": {
+          "label": "die gaan geen protest indienen. relax",
+          "reply": "beroemde laatste woorden, gelogd voor de geschiedenis"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "{{league}} wil een HLTV-relay op je volgende match tegen {{nextVs}} zetten zodat mensen kunnen kijken (met vertraging, zodat niemand kan ghosten). Kijkers maken je clan bekend; het betekent ook dat mensen elke fout zien.",
+      "say": {
+        "0": "[{{league}}] jullie match tegen {{nextVs}} is gekozen voor een hltv-relay",
+        "1": "[{{league}}] beide teams moeten akkoord gaan. 90 seconden vertraging. reageer hier"
+      },
+      "choices": {
+        "0": {
+          "label": "we doen mee. laat ze maar kijken",
+          "reply": "[{{league}}] bevestigd. 64 slots. niet ghosten"
+        },
+        "1": {
+          "label": "nee bedankt, we spelen liever in alle rust",
+          "reply": "[{{league}}] genoteerd. relay gaat naar een andere match"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "De voiceserver van de clan moet verlengd worden. De meeste clans huurden Ventrilo; TeamSpeak kon gratis op iemands pc draaien, als die pc aan bleef. Voicecomms beslissen rondes, dus het is niet niks.",
+      "say": {
+        "0": "vent-huur loopt af. $10",
+        "1": "of ik draai teamspeak gratis op m'n pc",
+        "2": "op m'n pc draait ook de mail van m'n moeder. kies wijs"
+      },
+      "choices": {
+        "0": {
+          "label": "vent verlengen (${{cost}}). geen verrassingen op matchavond",
+          "reply": "verlengd. zelfde wachtwoord. nog steeds 'wachtwoord'"
+        },
+        "1": {
+          "label": "teamspeak op jouw pc. geld besparen",
+          "reply": "ok. niemand herstart m'n pc. niemand. MAM"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} heeft een mIRC-script geschreven voor het clankanaal. Kanalen draaiden op zulke scripts: auto-greets, kickbots, scrim-aankondigers. Precies het soort ding waardoor een clan als een clan voelt.",
+      "say": {
+        "0": "script geschreven",
+        "1": "!scrim post onze scrimaanvraag in 4 kanalen tegelijk",
+        "2": "!rushb kickt iedereen die rush b zegt. heeft mij al twee keer gekickt"
+      },
+      "choices": {
+        "0": {
+          "label": "zet het op de bot. prachtig",
+          "reply": "* LonerBot zet modus +o LonerBot. het begint"
+        },
+        "1": {
+          "label": "houden. haal die rush b-kick eruit",
+          "reply": "die rush b-kick is juist de hele grap maar ok"
+        },
+        "2": {
+          "label": "de vorige keer werden we door een script van het netwerk gebannen",
+          "reply": "dat was een ander script. een slechter script"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Een clan die je niet kent wil een pcw (practice clan war: een scrim) met rare voorwaarden. Willekeurige scrims aannemen bouwt je naam op in de scene en houdt de clan scherp; afslaan kost alleen wat goodwill.",
+      "say": {
+        "0": "pcw? 5on5 inferno, onze server, mr12",
+        "1": "we hebben 2 nieuwe, ze zijn 13 maar heel goed. geen cheats, beloofd"
+      },
+      "choices": {
+        "0": {
+          "label": "prima. stuur het ip",
+          "reply": "<xX_Pande_Xx> ty!! pw is 'pande'. niet doorvertellen"
+        },
+        "1": {
+          "label": "nee bedankt, we zitten vol",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "alleen als die 13-jarigen ons sparen",
+          "reply": "<xX_Pande_Xx> ze zeggen niks beloofd"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Iemand zag {{name}} idlen in #findclan, het kanaal waar spelers een nieuw team zoeken. Het kan niks zijn, of {{name}} kijkt rond. Hoe je het aankaart verandert hoe die speler over je denkt.",
+      "say": {
+        "0": "voor je het vraagt. ja ik zit in #findclan",
+        "1": "ik zit in 30 kanalen. ik zit in #breien",
+        "2": "ik ga niet weg. waarschijnlijk"
+      },
+      "choices": {
+        "0": {
+          "label": "als er iets is, zeg het eerst tegen mij",
+          "reply": "...ok. er is niks. grotendeels. thx"
+        },
+        "1": {
+          "label": "part #findclan of part deze",
+          "reply": "* {{name}} heeft #findclan verlaten (ok jezus)"
+        },
+        "2": {
+          "label": "lol boeien",
+          "reply": "cool. cool cool"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Iemand van {{rival}} heeft het gastenboek van je clansite volgespamd. Gastenboekoorlogen waren een sport in de scene. Terugslaan laat de rivaliteit oplaaien; stil opruimen oogt chiquer.",
+      "say": {
+        "0": "ons gastenboek heeft 41 nieuwe berichten",
+        "1": "allemaal van {{rival}}",
+        "2": "eentje is alleen het woord 'noobs' met een midi erbij"
+      },
+      "choices": {
+        "0": {
+          "label": "teken dat van hun. 42 keer",
+          "reply": "ben ermee bezig. ik voeg een langere midi toe"
+        },
+        "1": {
+          "label": "wis het en zet de captcha aan",
+          "reply": "gewist. de captcha is een plaatje van een kat. succes"
+        },
+        "2": {
+          "label": "laat staan. gratis bezoekers",
+          "reply": "bezoekersteller 41 omhoog. we zijn zo goed als beroemd"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} heeft de clanwebsite opnieuw gemaakt en wil betere hosting zodat hij niet steeds plat gaat. Een clansite was je gezicht in de scene. Betalen gaat uit de kas.",
+      "say": {
+        "0": "nieuwe site staat online",
+        "1": "met een splashpagina, een flash-intro en een roster met onze leeftijden",
+        "2": "de gratis host gaat wel elke avond om 8 uur plat. $20 voor echte hosting"
+      },
+      "choices": {
+        "0": {
+          "label": "betaal de host (${{cost}}). ziet er top uit",
+          "reply": "betaald. er zit nu een bezoekersteller op. 3 bezoekers. allemaal ik"
+        },
+        "1": {
+          "label": "gooi die flash-intro eruit en de gratis host is prima",
+          "reply": "die intro is 40 seconden kunst maar ok"
+        },
+        "2": {
+          "label": "niemand leest clansites",
+          "reply": "onbeschoft. 3 mensen lezen hem"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Een nieuwssite uit de scene heeft voorspellingen gepost en geeft je clan bijna geen kans tegen {{nextVs}}. Afgeschreven worden kan een clan opladen, of in z'n hoofd gaan zitten.",
+      "say": {
+        "0": "voorspellingen van fragwire staan online",
+        "1": "{{nextVs}} 80%, wij 20%",
+        "2": "de reactie eronder zegt 'wie'"
+      },
+      "choices": {
+        "0": {
+          "label": "print het. plak het op je monitor",
+          "reply": "geprint. m'n printer huilde maar het is gelukt"
+        },
+        "1": {
+          "label": "voorspellingen worden geschreven door gasten in 3 kanalen",
+          "reply": "klopt. eentje zit in het onze"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} is na vanavond in een flamewar beland op het competitieforum. Ruzie in het openbaar valt op, en admins delen waarschuwingen uit. De naam van je clan hangt aan elke post.",
+      "say": {
+        "0": "ok dus er is een topic",
+        "1": "misschien heb ik 'kom maar naar m'n huis' geschreven naar een gast aan de andere kant van het land",
+        "2": "nu pagina 6. mensen posten popcorn-gifs"
+      },
+      "choices": {
+        "0": {
+          "label": "je hebt gelijk. win dat topic",
+          "reply": "pagina 9 we komen eraan"
+        },
+        "1": {
+          "label": "log uit. laat het scoreboard praten",
+          "reply": "ik log uit. na nog één reactie"
+        },
+        "2": {
+          "label": "verander de post in 'gg' en loop weg als een legend",
+          "reply": "bewerkt. mensen snappen er niks van. het werkt"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} knipt een fragmovie van de clan voor YouTube: slow motion, een rocknummer, de clutch van vanavond. Fragmovies maakten clans bekend; er een maken vraagt ieders demo's.",
+      "say": {
+        "0": "ik maak een fragmovie",
+        "1": "ik heb ieders demo's nodig en een nummer dat geen linkin park is",
+        "2": "prima. het wordt linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen vanavond demo's sturen",
+          "reply": "die slow motion wordt ILLEGAAL"
+        },
+        "1": {
+          "label": "maak hem na het seizoen",
+          "reply": "ok maar dan is de clutch oud"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Volgens het Xfire-profiel van {{name}} is er deze week 61 uur gespeeld. Pubs grinden was hoe mensen beter werden, en hoe ze opbrandden. Moraal verandert hoe bots spelen.",
+      "say": {
+        "0": "xfire zegt 61 uur deze week",
+        "1": "is dat veel",
+        "2": "ik weet woensdag niet meer"
+      },
+      "choices": {
+        "0": {
+          "label": "neem een dag vrij. ga naar buiten. het bestaat echt",
+          "reply": "buiten heeft waardeloze graphics maar ok"
+        },
+        "1": {
+          "label": "volgende week 62. we klimmen",
+          "reply": "m'n stoel heeft nu een deuk. een permanente"
+        },
+        "2": {
+          "label": "uren tellen alleen als het training met ons is",
+          "reply": "terecht. 58 ervan waren deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} kwam erachter niet in de MySpace Top 8 van {{withName}} te staan. Het is flauw, en het is ook precies hoe echte clanruzies begonnen. Wiens kant je kiest verandert hoe ze allebei over je denken.",
+      "say": {
+        "0": "{{withName}} heeft een kat in de top 8 staan",
+        "1": "een KAT. ik sta er niet in. die kat speelt niet eens cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, fix je top 8",
+          "reply": "gerechtigheid"
+        },
+        "1": {
+          "label": "de kat heeft het verdiend",
+          "reply": "niet te geloven"
+        },
+        "2": {
+          "label": "maak een clanpagina. alle vijf in ieders top 8",
+          "reply": "* topic gewijzigd: \"top 8 is ALLEEN CLAN. katten krijgen top 9\""
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} wil thuis een LAN-party houden: iedereen sjouwt een weekend z'n pc erheen. Clans die in één kamer speelden werden hechter; het kost pizzageld uit de kas.",
+      "say": {
+        "0": "lanparty bij mij zaterdag",
+        "1": "neem je eigen pc, monitor en verlengsnoer mee",
+        "2": "ik heb één switch en twaalf poorten. komt goed"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas betaalt de pizza (${{cost}})",
+          "reply": "* topic gewijzigd: \"LAN ZA. VERGEET JE STROOMKABEL NIET WEER\""
+        },
+        "1": {
+          "label": "ik ben erbij. iedereen neemt eigen eten mee",
+          "reply": "iemand neemt alleen mountain dew mee. we weten wie"
+        },
+        "2": {
+          "label": "deze week niet",
+          "reply": "ok. de switch gaat je missen"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "De eigenaar van een LAN-café in de buurt zag je uitslag en wil dat je clan een tijdje de naam van het café in de tag draagt. In grote delen van de wereld wás het café de scene; kleine deals als deze hielden clans in leven.",
+      "say": {
+        "0": "hoi. ik ben Ivan, ik heb het café op de hoek",
+        "1": "jullie zetten [cafe] in jullie namen op de server, ik geef jullie clan $20 tegoed",
+        "2": "ook gratis thee. de thee is heel slecht maar gratis"
+      },
+      "choices": {
+        "0": {
+          "label": "deal. $20 en slechte thee",
+          "reply": "goed. de thee wacht. de thee wacht altijd"
+        },
+        "1": {
+          "label": "bedankt, maar we houden onze tag schoon",
+          "reply": "ok. aanbod blijft staan. thee ook"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Er is een online kwalificatie voor een grote winter-LAN. De inschrijving komt uit de kas. Jullie zitten in een winnende reeks; ervoor gaan tilt de clan op, overslaan is veilig voor het geld.",
+      "say": {
+        "0": "online kwalificatie voor de winter-lan dit weekend",
+        "1": "$25 inschrijving. winnaar krijgt vliegtickets",
+        "2": "we zijn nu on fire. ik zeg het maar even"
+      },
+      "choices": {
+        "0": {
+          "label": "we doen mee (${{cost}})",
+          "reply": "* topic gewijzigd: \"KWALIFICATIE ZA 14:00. vrijdag slapen. SLAPEN\""
+        },
+        "1": {
+          "label": "dit jaar niet. eerst de competitie",
+          "reply": "terecht. volgend jaar zijn we ieders probleem"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Rond eind 2004 gingen matches van MR12 (24 rondes) naar MR15 (30 rondes). Langere matches bevoordelen de stabielere clan en putten iedereen uit.",
+      "say": {
+        "0": "nu mr15. dertig rondes",
+        "1": "m'n pols heeft een klacht ingediend bij de competitie",
+        "2": "ik heb een tweede energydrank nodig. minstens"
+      },
+      "choices": {
+        "0": {
+          "label": "meer rondes, meer tijd om terug te komen",
+          "reply": "positief. ik probeer het. m'n pols niet"
+        },
+        "1": {
+          "label": "verdeel je krachten. geen heldenacties vóór ronde 10",
+          "reply": "geen heldenacties vóór 10. ik schrijf het op m'n hand"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "De competitie heeft de mappool veranderd: een oude favoriet eruit, een nieuwe map erin. Spelers hebben hun maps, en er eentje kwijtraken doet pijn.",
+      "say": {
+        "0": "ze hebben mill uit de pool gehaald",
+        "1": "tuscan zit erin. tuscan is mill met een zonsondergang",
+        "2": "ik had een plek op mill. een prachtige plek"
+      },
+      "choices": {
+        "0": {
+          "label": "zoek de plek op tuscan. hij is er",
+          "reply": "...hij IS er. beetje oranje maar hij is er"
+        },
+        "1": {
+          "label": "nieuwe map, nog niemand heeft plannen. onze kans",
+          "reply": "klopt. iedereen is even verdwaald"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "{{vs}} had een speler van wie niemand ooit had gehoord en die helemaal losging. In de lagere divisies verdachten mensen smurfs (goede spelers onder een nieuwe naam). Melden zonder bewijs kan je slechte verliezers doen lijken.",
+      "say": {
+        "0": "wie was hun lurker",
+        "1": "account dinsdag aangemaakt. 31 kills",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "meld het bij de admins",
+          "reply": "* [league] melding ontvangen. bewijs graag"
+        },
+        "1": {
+          "label": "of hij is gewoon goed. volgende keer pakken we hem",
+          "reply": "prima. maar ik schrijf z'n naam op"
+        },
+        "2": {
+          "label": "zeg het in #find-a-scrim",
+          "reply": "ze reageren al. dit gaat helemaal goed komen"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} had een zware avond en denkt dat iemand van {{vs}} aan het wallen was (door muren kijken). Toen werd wie in het openbaar beschuldigde zelf geschorst; de juiste zet was een stille demoreview.",
+      "say": {
+        "0": "hun gast prefirede me door de kist",
+        "1": "elke ronde. dezelfde kist",
+        "2": "walls. kan niet anders"
+      },
+      "choices": {
+        "0": {
+          "label": "stuur me de demo, ik dien het in",
+          "reply": "verstuurd. tick 4400, let op z'n crosshair"
+        },
+        "1": {
+          "label": "of stop met elke ronde dezelfde kist peeken",
+          "reply": "...die kist was mijn plek"
+        },
+        "2": {
+          "label": "zware avond. ga slapen. het is één match",
+          "reply": "ok. denk nog steeds dat hij wallde. ik ga slapen"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "De competitieregels schreven een screenshotronde voor: beide teams midden op de map voor elke helft, scoreboard open, als bewijs van wie er speelde. Je clan is vergeten ze te uploaden na de winst op {{vs}}.",
+      "say": {
+        "0": "[{{league}}] de screenshots van jullie match tegen {{vs}} ontbreken",
+        "1": "[{{league}}] upload binnen 24 uur of de uitslag kan teruggedraaid worden"
+      },
+      "choices": {
+        "0": {
+          "label": "we uploaden nu. sorry",
+          "reply": "[{{league}}] ontvangen. uitslag bevestigd"
+        },
+        "1": {
+          "label": "we hebben eerlijk gewonnen. de screenshots maken niet uit",
+          "reply": "[{{league}}] regels zijn regels. waarschuwing voor jullie clan"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} wil een eigen AWP-skin gebruiken in competitiematches. De meeste competities stonden alleen de standaardmodels toe (een felle skin kan een spelermodel verbergen). Nee zeggen is veilig; het door de vingers zien kan een waarschuwing opleveren.",
+      "say": {
+        "0": "nieuwe awp-skin",
+        "1": "hij is goud. met vlammen",
+        "2": "ik word er 20% beter van. dat is wetenschap"
+      },
+      "choices": {
+        "0": {
+          "label": "alleen op pubs. standaard in de competitie",
+          "reply": "ok. de vlammen wachten op me"
+        },
+        "1": {
+          "label": "niemand checkt skins. ga je gang",
+          "reply": "de vlammen bedanken je"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} heeft een spray gemaakt van het clanlogo. Met sprays zette je je handtekening op een server. Een klein ding waardoor de clan als één geheel voelt.",
+      "say": {
+        "0": "spray voor ons gemaakt",
+        "1": "het is het logo maar met een zonnebril op"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen gebruikt hem. spray elke site",
+          "reply": "* topic gewijzigd: \"sprayen of je zit niet in de clan\""
+        },
+        "1": {
+          "label": "mooi. zonnebril eraf",
+          "reply": "de zonnebril is nu de clan. sorry"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Vroege competitieregels verboden pauzeren: een pauze kon je een ronde kosten. {{name}} pauzeerde toen de telefoon ging en denkt dat het de match kostte. Terecht of niet, hoe je antwoordt blijft hangen.",
+      "say": {
+        "0": "over die pauze",
+        "1": "m'n moeder belde. op de vaste lijn. de vaste lijn MOET je opnemen",
+        "2": "admins zeiden dat het ons een ronde kostte"
+      },
+      "choices": {
+        "0": {
+          "label": "trek op matchavond de telefoon eruit",
+          "reply": "ik trek hem eruit. ze gaat denken dat ik dood ben"
+        },
+        "1": {
+          "label": "die ene ronde kostte ons de match niet. dat deden we zelf",
+          "reply": "...thx. ik trek hem er toch uit"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "De ouders van {{name}} hebben het breedband opgezegd. Met inbellen gaat de ping van 40 naar 250 en raakt niemand nog iets. De kas kan een maand adsl betalen.",
+      "say": {
+        "0": "slecht nieuws",
+        "1": "ouders hebben de adsl opgezegd. m'n rapport kwam binnen",
+        "2": "ik zit op 56k. ik kan het internet horen"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas betaalt een maand adsl (${{cost}})",
+          "reply": "je bent een held. ik ga ook leren. een beetje"
+        },
+        "1": {
+          "label": "haal je cijfers op, dan krijg je je adsl terug",
+          "reply": "ok. algebra vs dust2. algebra wint deze ronde"
+        },
+        "2": {
+          "label": "250 ping is gewoon een moeilijkere difficulty",
+          "reply": "ik word de eerste die mensen uit het verleden neerschiet"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} is uit vorm en geeft de muis de schuld. Balmuis tegen de nieuwe optische was een echte discussie. Een nieuwe muis uit de kas is meer een moraalboost dan een aimboost.",
+      "say": {
+        "0": "het is de muis",
+        "1": "er zit haar in het balletje. ik heb het schoongemaakt, kwam er meer haar",
+        "2": "die nieuwe optische verspringen niet. ik zeg het maar"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas koopt een optische (${{cost}})",
+          "reply": "geen haar meer. een nieuw tijdperk"
+        },
+        "1": {
+          "label": "het is niet de muis",
+          "reply": "het is een klein beetje de muis"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} wil de grote CRT inruilen voor een dun LCD-scherm. Spelers zwoeren bij 100 Hz-CRT's; vroege LCD's smeerden uit. Het is vooral een discussie, maar mensen vinden het belangrijk.",
+      "say": {
+        "0": "denk erover een lcd te halen",
+        "1": "hij is plat. m'n bureau zou RUIMTE hebben",
+        "2": "m'n crt weegt meer dan ik"
+      },
+      "choices": {
+        "0": {
+          "label": "crt op 100hz tot hij het begeeft",
+          "reply": "prima. hij overleeft ons allemaal"
+        },
+        "1": {
+          "label": "halen. bureauruimte is een buff",
+          "reply": "de ghosting is... artistiek. ik vind het geweldig"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "De headsetmicrofoon van {{name}} is kapot, dus vanavond werden de calls getypt. Getypte calls komen te laat. Een goedkope headset uit de kas lost het op.",
+      "say": {
+        "0": "m'n mic ging dood in ronde 3",
+        "1": "ik typte veertien keer 'b'",
+        "2": "niemand las het. ik zag jullie allemaal a gaan"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas koopt een headset (${{cost}})",
+          "reply": "besteld. er zit een lampje op. mooi lampje"
+        },
+        "1": {
+          "label": "plak hem voorlopig met tape",
+          "reply": "getapet. klinkt alsof ik in een tunnel zit. een b-tunnel"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Een hobbycaster wil je match tegen {{nextVs}} becommentariëren op een internetradiostream. Casts brachten toen luisteraars en reputatie, en een beetje druk.",
+      "say": {
+        "0": "hoi! ik doe een shoutcast op m'n radiostream",
+        "1": "zo'n 200 luisteraars. soms 210",
+        "2": "mag ik jullie volgende match casten? ik spreek jullie namen goed uit, beloofd"
+      },
+      "choices": {
+        "0": {
+          "label": "prima. spreek onze namen goed uit",
+          "reply": "ik ga oefenen. hardop. m'n huisgenoot is laaiend enthousiast"
+        },
+        "1": {
+          "label": "nee bedankt, we spelen beter zonder publiek",
+          "reply": "begrepen. misschien in de play-offs"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Een clan op een online laddersite heeft je uitgedaagd voor een laddermatch: één map op hun server, direct na vanavond. Ladders waren het bijspel van de scene: met ranking, openbaar en vol trashtalk. Aannemen (en winnen) bouwt je naam op; negeren mag ook.",
+      "say": {
+        "0": "heb je clan uitgedaagd op de laddersite",
+        "1": "accepteren of je bent bang. zo zijn de regels"
+      },
+      "choices": {
+        "0": {
+          "label": "prima. één map, nu meteen",
+          "reply": "gg. volgens de ladder staan jullie nu boven ons. snel rematch"
+        },
+        "1": {
+          "label": "we zijn druk met de competitie",
+          "reply": "BANG. genoteerd op de ladder"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Het kleine bedrijf dat je de Vent-server verhuurde is verdwenen met de maand die je betaald had. Goedkope hosts deden dat. Een nieuwe server kost geld uit de kas; zonder doen schaadt de communicatie.",
+      "say": {
+        "0": "vent ligt eruit",
+        "1": "de website van de host is nu een foto van een hond",
+        "2": "volgens mij zijn ze weg. met ons geld. en de hond"
+      },
+      "choices": {
+        "0": {
+          "label": "huur bij een echte host (${{cost}})",
+          "reply": "gehuurd. deze heeft een telefoonnummer. hij gaat over"
+        },
+        "1": {
+          "label": "voorlopig gratis teamspeak op iemands pc",
+          "reply": "ik bied m'n pc aan. het zijn vooral nog fans"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} heeft de demo van de krappe nederlaag tegen {{vs}} bekeken en wil een reviewavond. Clans die hun eigen demo's terugkeken werden beter; het betekent ook dat je over je fouten hoort.",
+      "say": {
+        "0": "demo bekeken",
+        "1": "we verloren {{map}} met vier rondes. vier",
+        "2": "morgen reviewavond? neem snacks en een dikke huid mee"
+      },
+      "choices": {
+        "0": {
+          "label": "morgen. iedereen op vent",
+          "reply": "ik neem een laserpointer mee. voor het scherm"
+        },
+        "1": {
+          "label": "we weten wat er misging. volgende match",
+          "reply": "ok. dan zet ik de tijdstempels gewoon in het topic"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Een forumtopic beweert dat je clan op het punt staat uit elkaar te gaan. Zulke geruchten maakten echte clans kapot zodra mensen ze gingen geloven. Je antwoord bepaalt de sfeer in het kanaal.",
+      "say": {
+        "0": "er is een topic dat zegt dat we uit elkaar gaan",
+        "1": "iemand zegt dat twee van ons al bij een andere clan zitten",
+        "2": "ik heb het gecheckt. we zijn er allemaal. denk ik"
+      },
+      "choices": {
+        "0": {
+          "label": "post de roster. we gaan nergens heen",
+          "reply": "gepost. topic op slot. drama voorbij"
+        },
+        "1": {
+          "label": "laat ze praten. zondag geven we antwoord",
+          "label_off": "laat ze praten. volgend seizoen geven we antwoord",
+          "reply": "* topic gewijzigd: \"WE GAAN NIET UIT ELKAAR (we verliezen, dat is anders)\""
+        },
+        "2": {
+          "label": "denkt er echt iemand over na?",
+          "reply": "...een tijdje zegt niemand iets"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Een clan uit een ander land wil een scrim. De ping wordt verschrikkelijk voor één kant, maar scrims over de grens maakten je naam bekend.",
+      "say": {
+        "0": "hello from brazil. scrim? 5on5 dust2",
+        "1": "we have 120 ping to you. we are used to it. we suffer well"
+      },
+      "choices": {
+        "0": {
+          "label": "jullie server of de onze, jullie kiezen",
+          "reply": "you are kind. our server. you suffer this time"
+        },
+        "1": {
+          "label": "te veel ping, sorry",
+          "reply": "ok. maybe at the big lan someday"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} heeft lunchgeld verwed dat de clan volgende week van {{nextVs}} wint. Een kleine weddenschap maakt een match voor die speler belangrijker.",
+      "say": {
+        "0": "met een gast op school m'n lunchgeld verwed dat we {{nextVs}} verslaan",
+        "1": "voor een week",
+        "2": "dus we moeten winnen of ik verhonger"
+      },
+      "choices": {
+        "0": {
+          "label": "we zorgen dat je eet. beloofd",
+          "reply": "ik hou je eraan. m'n maag ook"
+        },
+        "1": {
+          "label": "wed nooit op ons. nooit",
+          "reply": "wow. zelfvertrouwen. genoteerd"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} wil een bootcamp vóór de play-offs: een weekend in één kamer, de hele dag trainen. Zo bereidden de beste clans zich voor. Eten en benzine komen uit de kas.",
+      "say": {
+        "0": "play-offs komen eraan",
+        "1": "bootcamp bij mij. vrijdag tot zondag",
+        "2": "we hebben $30 nodig voor eten anders eten we mijn cornflakes. allemaal"
+      },
+      "choices": {
+        "0": {
+          "label": "doen. de kas betaalt (${{cost}})",
+          "reply": "* topic gewijzigd: \"BOOTCAMP VR. neem kussens mee. en cfg's\""
+        },
+        "1": {
+          "label": "online trainen is genoeg",
+          "reply": "ok. de cornflakes zijn veilig"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} vertelt weer betaverhalen: de goeie ouwe tijd van de mod. De jongere spelers rollen met hun ogen, maar luisteren kost niks.",
+      "say": {
+        "0": "in beta 5 kon je een deagle kopen en mensen in één schot neerleggen",
+        "1": "en de maps hadden geen textures. we gebruikten onze fantasie",
+        "2": "de jeugd van tegenwoordig met hun werkende netcode"
+      },
+      "choices": {
+        "0": {
+          "label": "vertel het cs_siege-verhaal nog eens",
+          "reply": "ok dus het is 1999. stel je voor"
+        },
+        "1": {
+          "label": "ok opa",
+          "reply": "...ik ben 24. zo begint het"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} heeft een granatengids voor {{map}} geschreven en wil die op het forum van de scene zetten. Gidsen maakten spelers bekend; het laat andere clans ook je smokes zien.",
+      "say": {
+        "0": "smokegids geschreven voor {{map}}",
+        "1": "17 screenshots. waar je staat, waar je mikt, wanneer je springt"
+      },
+      "choices": {
+        "0": {
+          "label": "posten. zet de clannaam erop",
+          "reply": "gepost. iemand zei al 'thx m8'"
+        },
+        "1": {
+          "label": "hou hem voor ons. het is ons voordeel",
+          "reply": "ok. geheime gids. hij staat op het privéforum"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} wil een coolere clantag dan {{tag}}. Tagdiscussies hielden nooit op. Het is onschuldig; je antwoord laat alleen zien hoe serieus je de ideeën van die speler neemt.",
+      "say": {
+        "0": "onze tag is saai",
+        "1": "wat dacht je van xXx{{tag}}xXx",
+        "2": "of ~*{{tag}}*~. die glinstert"
+      },
+      "choices": {
+        "0": {
+          "label": "glinsteren voor één avond",
+          "reply": "de server zal het nooit vergeten"
+        },
+        "1": {
+          "label": "de tag blijft",
+          "reply": "ok. de glinstering zit nu alleen nog in m'n hart"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} wil dat de clan de match van volgende week samen vanuit een LAN-café speelt, vijf pc's op een rij. In één ruimte spelen helpt de comms; de uren in het café kosten geld uit de kas.",
+      "say": {
+        "0": "idee",
+        "1": "volgende match spelen we allemaal vanuit het café. vijf op een rij",
+        "2": "de eigenaar geeft ons korting. $20 voor de avond"
+      },
+      "choices": {
+        "0": {
+          "label": "boeken (${{cost}})",
+          "reply": "geboekt. plekken 7 tot 11. op 9 plakt een toets. die is van mij"
+        },
+        "1": {
+          "label": "iedereen speelt thuis",
+          "reply": "ok. eenzaam maar goedkoop"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} is gebannen uit het IRC-kanaal van de competitie wegens flooden. Daar worden matchtijden en protesten geregeld, dus iemand anders moet het voorlopig in de gaten houden.",
+      "say": {
+        "0": "dus ik ben gebannen uit #league",
+        "1": "ik plakte een ascii-draak van 300 regels",
+        "2": "het was een goeie draak"
+      },
+      "choices": {
+        "0": {
+          "label": "ik vraag de ops je te unbannen. geen draken meer",
+          "reply": "geen draken meer. misschien een klein hagedisje"
+        },
+        "1": {
+          "label": "zit je ban uit. verdiend",
+          "reply": "terecht. de draak leeft voort in m'n hart"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Jullie maakten {{vs}} met {{us}}-{{them}} in en {{name}} ging voorop met {{k}} kills. Zo'n afstraffing voelt geweldig; hoe je erover praat bepaalt of de clan hongerig blijft of het te comfortabel krijgt.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} speelde volgens mij met de monitor uit",
+        "2": "{{k}} kills. dat wil ik op m'n grafsteen"
+      },
+      "choices": {
+        "0": {
+          "label": "dat was een masterclass. screenshotten",
+          "reply": "staat al als m'n bureaubladachtergrond"
+        },
+        "1": {
+          "label": "zelfde punten als een 16-14. niet te comfortabel worden",
+          "reply": "ja coach. ik schrijf het op m'n hand"
+        },
+        "2": {
+          "label": "post de score in hun kanaal",
+          "reply": "gepost. ze hebben ons uit hun kanaal gebannen. de moeite waard"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "{{vs}} maakte jullie met {{us}}-{{them}} in. Na zo'n avond zakt de moraal, en bots met lage moraal tilten en verliezen clutches. Wat je nu zegt bepaalt de sfeer voor de week.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "ik heb tegen bots op easy spannendere potjes gehad",
+        "2": "ok wat was dit. serieus"
+      },
+      "choices": {
+        "0": {
+          "label": "slechte avond. demo wissen en door",
+          "reply": "demo gewist. emotioneel ook"
+        },
+        "1": {
+          "label": "terug naar de basis. standaardplannen, elke kill traden",
+          "reply": "basis. basis kan ik. denk ik"
+        },
+        "2": {
+          "label": "dat was gênant. van ons allemaal",
+          "reply": "* {{name}} is afwezig (denkt na over het leven)"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Je verloor met {{us}}-{{them}}, een ronde of twee van de winst. {{name}} ging vanavond {{od}} keer als eerste dood en zit er flink mee. Nipte nederlagen doen het meeste pijn; je antwoord kan er brandstof van maken, of een schuldvraag.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "ik ging {{od}} keer als eerste dood. ik heb het geteld",
+        "2": "als ik er één van overleef winnen we. ik weet het"
+      },
+      "choices": {
+        "0": {
+          "label": "nipte potjes verlies je als team. samen verloren",
+          "reply": "ok. ik blijf wel tellen"
+        },
+        "1": {
+          "label": "rustig aan. wacht op een flash voor je peekt",
+          "reply": "eerst flash. ik schrijf het met stift op mn monitor"
+        },
+        "2": {
+          "label": "ja. die heb jij voor ons verloren",
+          "reply": "...top. bedankt"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Je won met {{us}}-{{them}} in overtime (helften van drie rondes met elk $10,000, dus iedereen koopt alles). Overtime-winst smeedt een clan samen; dit is een goed moment om iedereen op te peppen.",
+      "say": {
+        "0": "OVERTIME. WE HEBBEN EEN OVERTIME GEWONNEN",
+        "1": "mn buren hebben alles gehoord"
+      },
+      "choices": {
+        "0": {
+          "label": "beste avond van het seizoen. iedereen deed zn ding",
+          "reply": "* topic gewijzigd: “overtime-specialisten”"
+        },
+        "1": {
+          "label": "top. volgende keer gewoon in de reguliere tijd winnen",
+          "reply": "waar is de lol dan"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} won in overtime, {{us}}-{{them}}. Verliezen na meer dan 30 rondes is de ergste soort nederlaag; de moraal zakt, tenzij iemand de clan weer oppept.",
+      "say": {
+        "0": "{{us}}-{{them}} in overtime",
+        "1": "ik ga even op de vloer liggen",
+        "2": "maak me wakker voor de training"
+      },
+      "choices": {
+        "0": {
+          "label": "we sleepten ze naar overtime. dat is groei",
+          "reply": "groei. ok. vanaf de vloer"
+        },
+        "1": {
+          "label": "de kas trakteert op pizza bij de volgende training ($15)",
+          "reply": "pizza geneest. wetenschap"
+        },
+        "2": {
+          "label": "we hebben gechoked. geef het toe",
+          "reply": "toegegeven. lig nog steeds op de vloer"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Je won vanavond allebei de pistolrondes. Pistolrondes bepalen het geld voor de twee of drie rondes erna, dus ze beslissen meer dan je denkt. {{name}} wil de eer.",
+      "say": {
+        "0": "twee pistols. TWEE",
+        "1": "glock lord. zeg het"
+      },
+      "choices": {
+        "0": {
+          "label": "glock lord. het is officieel",
+          "reply": "* {{name}} heet nu {{name}}|glocklord"
+        },
+        "1": {
+          "label": "de usp deed het werk. jij richtte alleen",
+          "reply": "het was MIJN usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Je verloor vanavond allebei de pistolrondes, en elk kost meestal ook de ronde of twee erna. {{name}} wil een avond pistols oefenen.",
+      "say": {
+        "0": "0 uit 2 met pistols",
+        "1": "we gaven ze zo'n zes rondes cadeau",
+        "2": "woensdag pistols oefenen?"
+      },
+      "choices": {
+        "0": {
+          "label": "ja. woensdag alleen pistols",
+          "reply": "deagles erbij. ik neem de aim maps mee"
+        },
+        "1": {
+          "label": "pistols is kop of munt. slaan we over",
+          "reply": "een munt die we steeds verliezen"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Iemand in je clan maakte vanavond een ace: één speler killde alle vijf tegenstanders in een ronde. Over aces wordt wekenlang gepraat, en er ophef over maken peppt iedereen op.",
+      "say": {
+        "0": "EEN ACE",
+        "1": "vijf. VIJF. ik telde op mn vingers",
+        "2": "iemand moet dat clippen voor een fragmovie"
+      },
+      "choices": {
+        "0": {
+          "label": "clippen. het komt op de site",
+          "reply": "uploaden met 4 kb/s. tot donderdag"
+        },
+        "1": {
+          "label": "betaal voor echte videohosting ($10)",
+          "reply": "online. 3 views. twee zijn van mij"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Een speler van {{vs}} maakte vanavond een ace tegen jullie: één speler killde jullie alle vijf in een ronde. Dat doet pijn, en het staat jarenlang in hun highlights.",
+      "say": {
+        "0": "we zijn geacet",
+        "1": "ik was de vijfde. ik sta voor altijd in hun fragmovie"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen wordt weleens geacet. nu kennen we hun spots",
+          "reply": "...ok. dat helpt een beetje"
+        },
+        "1": {
+          "label": "nooit meer. volgende keer stacken we die site",
+          "reply": "stacken. ik ga wel achter iedereen staan"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} won vanavond {{clutch}} keer een clutch (als laatste levend en toch de ronde gewonnen). Clutches beslissen matches, en lof geeft zelfvertrouwen.",
+      "say": {
+        "0": "{{clutch}} keer geclutcht btw",
+        "1": "niet dat iemand telt. ik wel"
+      },
+      "choices": {
+        "0": {
+          "label": "ijs in je aderen. onwerkelijk",
+          "reply": "ijs. koud. net als mn kamer"
+        },
+        "1": {
+          "label": "mooie clutches. stop nu met als laatste overblijven",
+          "reply": "brutaal. terecht. brutaal"
+        },
+        "2": {
+          "label": "clutches zijn leuk. trades zijn beter",
+          "reply": "trades komen niet in fragmovies"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} won meerdere rondes met nog maar één speler in leven. Een 4v1 of 3v1 verliezen betekent meestal dat niemand tradede en iedereen alleen naar binnen ging.",
+      "say": {
+        "0": "we verloren rondes waarin we VOOR stonden",
+        "1": "4v1. VIER tegen ÉÉN",
+        "2": "wie gaat er nou alleen in bij een 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "nieuwe regel: man meer, dan gaan we samen",
+          "reply": "samen. als een gezin. een traag gezin"
+        },
+        "1": {
+          "label": "iedereen jaagde op kills. dat zag je",
+          "reply": "...ja"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Al {{streak}} keer op rij gewonnen. Een reeks geeft moraal, maar clans in vorm worden ook slordig op de training.",
+      "say": {
+        "0": "{{streak}} op rij",
+        "1": "zijn we nu goed? echt goed?",
+        "2": "vraag ik voor mn ego"
+      },
+      "choices": {
+        "0": {
+          "label": "we zijn goed. zo doorgaan",
+          "reply": "ego gevoed. dank je"
+        },
+        "1": {
+          "label": "we zijn goed tot we ophouden met ons best doen",
+          "reply": "diep. ik schrijf het op de muur naast de fraglijst"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Al {{streak}} keer op rij gewonnen. In de {{league}} wordt nu over je clan gepraat. Hoe je je op de forums opstelt, bepaalt je reputatie.",
+      "say": {
+        "0": "{{streak}} achter elkaar",
+        "1": "iemand heeft een topic over ons gemaakt. een aardige deze keer",
+        "2": "voor het eerst ooit"
+      },
+      "choices": {
+        "0": {
+          "label": "reageer in het topic. blijf netjes",
+          "reply": "gepost: 'gg aan iedereen tegen wie we speelden'. 40 reacties"
+        },
+        "1": {
+          "label": "reageer 'we zijn pas net begonnen'",
+          "reply": "gepost. drie clans willen nu tegen ons scrimmen. om ons af te maken"
+        },
+        "2": {
+          "label": "niks posten. laat de uitslagen spreken",
+          "reply": "mysterieus. vind ik goed"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Je staat laatste in {{league}}. Als laatste eindigen kan degradatie naar een lagere divisie betekenen, en een clan onderaan heeft een reden nodig om te blijven geloven.",
+      "say": {
+        "0": "we staan laatste",
+        "1": "ik scrolde de stand naar beneden. en verder. en daar stonden we",
+        "2": "ideeën?"
+      },
+      "choices": {
+        "0": {
+          "label": "nieuwe plannen deze week. ik maak het playbook opnieuw",
+          "reply": "frisse start. top"
+        },
+        "1": {
+          "label": "we zijn één winst van de middenmoot. één",
+          "reply": "één winst. tot één tellen lukt me"
+        },
+        "2": {
+          "label": "eerlijk is eerlijk, die laatste plek hebben we verdiend",
+          "reply": "* {{name}} heeft #clan verlaten... en is weer gejoind. dat deed pijn"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Je staat {{place}}e van {{clans}}: te ver van de top om de competitie te winnen, veilig voor de onderkant. In de middenmoot zakt de motivatie snel weg.",
+      "say": {
+        "0": "{{place}}e",
+        "1": "niet goed, niet slecht. gewoon daar",
+        "2": "zoals een beige auto"
+      },
+      "choices": {
+        "0": {
+          "label": "gebruik de weken. plannen testen voor volgend seizoen",
+          "reply": "labseizoen. ik neem een veiligheidsbril mee"
+        },
+        "1": {
+          "label": "jij mag kiezen: jij bepaalt wat we trainen",
+          "reply": "inferno. het is altijd inferno"
+        },
+        "2": {
+          "label": "misschien zijn we gewoon een middelmatige clan",
+          "reply": "beige bevestigd"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Je staat laat in het seizoen in de top twee. Een topklassering en de play-offs kunnen je uit {{division}} laten promoveren. Druk helpt sommige spelers en breekt andere.",
+      "say": {
+        "0": "top twee. eind van het seizoen",
+        "1": "als we alles winnen gaan we omhoog",
+        "2": "ik ben nog nooit ergens omhoog gegaan. zelfs niet op een ladder"
+      },
+      "choices": {
+        "0": {
+          "label": "alles winnen. match voor match",
+          "reply": "één tegelijk. als een trap"
+        },
+        "1": {
+          "label": "alvast feestpizza, op kosten van de kas ($20)",
+          "reply": "pizza vóór het feest. gedurfd"
+        },
+        "2": {
+          "label": "niet over praten. brengt ongeluk",
+          "reply": "* {{name}} klopt drie keer af op het bureau"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Je staat bijna onderaan in {{division}}, en de laatste clans kunnen een divisie zakken. {{name}} maakt zich zorgen en vraagt het je recht op de man af.",
+      "say": {
+        "0": "gaan we degraderen?",
+        "1": "ik ben niet uit open geklommen om terug te gaan",
+        "2": "eerlijk zeggen"
+      },
+      "choices": {
+        "0": {
+          "label": "niet als we twee van de laatste drie winnen",
+          "reply": "twee van drie. ok. die som lukt me"
+        },
+        "1": {
+          "label": "als we zakken, komen we terug. samen",
+          "reply": "samen. ok"
+        },
+        "2": {
+          "label": "misschien. speel beter, dan gebeurt het niet",
+          "reply": "...genoteerd"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Je zit in {{division}}, de hoogste divisie. Elke clan hier heeft een sponsor, een website met forum en een reden om jullie te verslaan. De druk hoort erbij.",
+      "say": {
+        "0": "invite-divisie. we zijn er",
+        "1": "de andere clans hebben muismatten met hun eigen logo erop",
+        "2": "wij hebben een post-it"
+      },
+      "choices": {
+        "0": {
+          "label": "de kas betaalt echte muismatten met logo ($40)",
+          "reply": "muismatten met logo. ik ga huilen"
+        },
+        "1": {
+          "label": "we verslaan ze met post-its. dat is ons ding",
+          "reply": "post-itclan. voor altijd underdog"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} maakte jullie in Open, de laagste divisie, met de grond gelijk. Betere spelers beginnen soms een nieuwe clan om hier makkelijk te farmen (smurfen). Publiek klagen kost reputatie; het laten rusten houdt je naam schoon.",
+      "say": {
+        "0": "{{vs}} zijn smurfs. 100%",
+        "1": "drie van ze hebben dezelfde crosshairconfig",
+        "2": "niemand die nieuw is, is zo goed"
+      },
+      "choices": {
+        "0": {
+          "label": "post het op het competitieforum",
+          "reply": "topic gepost. 'SMURFS??' in de titel"
+        },
+        "1": {
+          "label": "laat maar. we zien ze in Main",
+          "reply": "main. tuurlijk. zodra ik de staatsloterij win"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Het seizoen is bijna voorbij en je staat op een play-offplek. De volgende match, tegen {{nextVs}}, kan de doorslag geven. Clans in deze positie plannen vaak een extra trainingsavond.",
+      "say": {
+        "0": "de play-offs zijn vlakbij",
+        "1": "{{nextVs}} is de volgende",
+        "2": "extra training deze week?"
+      },
+      "choices": {
+        "0": {
+          "label": "extra avond. iedereen om 8 op vent",
+          "reply": "om 8 op vent. wekker staat"
+        },
+        "1": {
+          "label": "rust maar uit. het werk is gedaan",
+          "reply": "ik rust. agressief"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Je hebt {{vs}} uit de cup gegooid. Cups zijn kort en wild, en een goede run levert reputatie en kijkers op.",
+      "say": {
+        "0": "cuprun baby",
+        "1": "hoeveel rondes nog voor we iets glimmends winnen"
+      },
+      "choices": {
+        "0": {
+          "label": "zet het schema op de site",
+          "reply": "schema staat erop. onze naam staat VETGEDRUKT"
+        },
+        "1": {
+          "label": "match voor match",
+          "reply": "saai. klopt. saai"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} heeft jullie uit de cup gegooid. Het kost niks in de competitiestand, maar {{name}} neemt het persoonlijk op.",
+      "say": {
+        "0": "uit de cup",
+        "1": "ik wilde zo graag die bekergif voor de site"
+      },
+      "choices": {
+        "0": {
+          "label": "volgende maand is er weer een cup",
+          "reply": "ok. ik maak de gif toch. voor het geval dat"
+        },
+        "1": {
+          "label": "cups zijn training met een speelschema",
+          "reply": "...training. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Je hebt {{vs}} verslagen op de LAN. Winnen in het echt voelt groter: echt publiek, echte handdrukken, geen lag als excuus.",
+      "say": {
+        "0": "we hebben gewonnen op een LAN",
+        "1": "iemand van een ander team vroeg mn sensitivity",
+        "2": "heb ik verteld. toen vergat ik hem zelf"
+      },
+      "choices": {
+        "0": {
+          "label": "teametentje, de kas betaalt ($20)",
+          "reply": "burgers. de meest professionele burgers ooit"
+        },
+        "1": {
+          "label": "ga ze een hand geven. dat valt op",
+          "reply": "handen geschud. stevig. professioneel"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "{{vs}} heeft jullie verslagen op de LAN. Verliezen in het echt, na de reis en het geld, komt harder aan; het wordt stil in de hotelkamer vannacht.",
+      "say": {
+        "0": "we zijn hierheen gereisd om te verliezen",
+        "1": "nou ja. gereden. in mn auto",
+        "2": "maar goed het hotel heeft een zwembad"
+      },
+      "choices": {
+        "0": {
+          "label": "zwembad. nu. we verspillen deze reis niet",
+          "reply": "bommetjeswedstrijd. clanrecord"
+        },
+        "1": {
+          "label": "demo bekijken op de kamer. tien minuten, dan zwembad",
+          "reply": "tien minuten. ik hou de tijd bij"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Je hebt {{vs}} verslagen, je rivalen. Winst op een rivaal betekent meer voor de clan; hoe hard je juicht, bepaalt of de rivaliteit oplaait of afkoelt.",
+      "say": {
+        "0": "we hebben {{vs}} gepakt",
+        "1": "ik wil dit op een t-shirt"
+      },
+      "choices": {
+        "0": {
+          "label": "post het scoreboard in #find-a-scrim",
+          "reply": "gepost. ze zijn aan het typen. ze typen heel veel"
+        },
+        "1": {
+          "label": "zeg gg en meen het",
+          "reply": "gg gezegd. netjes. haatte elke seconde"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Je hebt verloren van {{vs}}, je rivalen. {{name}} kan ze niet uitstaan, en dit is persoonlijk.",
+      "say": {
+        "0": "van alle clans. {{vs}}",
+        "1": "ze typten 'ez' voordat het scoreboard zelfs geladen was",
+        "2": "ik haat het hier"
+      },
+      "choices": {
+        "0": {
+          "label": "volgende keer pakken we ze. beloofd",
+          "reply": "ik hou je eraan"
+        },
+        "1": {
+          "label": "het is maar een spelletje. negeer die 'ez'",
+          "reply": "makkelijk praten. letterlijk"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} van {{newClan}}, een van je rivalen, stuurt je berichten. Wat je ook zegt, er wordt een screenshot van gemaakt en rondgestuurd: het kan de rivaliteit opstoken of sussen.",
+      "say": {
+        "0": "hoorde dat jullie aan het trainen zijn",
+        "1": "schattig"
+      },
+      "choices": {
+        "0": {
+          "label": "zie je op de server",
+          "reply": "neem een invaller mee. je hebt er twee nodig"
+        },
+        "1": {
+          "label": "succes dit seizoen. echt gemeend",
+          "reply": "...bedankt? raar. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} heeft jullie elke keer verslagen. Zo'n reeks kruipt in het hoofd van spelers, en hem doorbreken zou groot nieuws zijn.",
+      "say": {
+        "0": "0 en alles tegen {{vs}}",
+        "1": "ik denk dat ze in mn hoofd zitten",
+        "2": "ze zitten zeker in mn hoofd. en ze betalen geen huur"
+      },
+      "choices": {
+        "0": {
+          "label": "we maken een plan speciaal voor hen",
+          "reply": "een heel plan. voor hen. persoonlijk"
+        },
+        "1": {
+          "label": "het is gewoon een clan. geef ze geen macht",
+          "reply": "...ok. ik claim mn hoofd terug"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} van {{newClan}}, een rivaliserende clan, vraagt publiekelijk om een scrim. In die tijd betekende scrimmen tegen een rivaal dat je je plannen liet zien; weigeren kon laf overkomen.",
+      "say": {
+        "0": "scrim vanavond? 5v5 jullie server",
+        "1": "tenzij jullie bang zijn lol"
+      },
+      "choices": {
+        "0": {
+          "label": "we scrimmen niet tegen rivalen. zie je in de competitie",
+          "reply": "bang. genoteerd. gescreenshot"
+        },
+        "1": {
+          "label": "na het seizoen, voor de lol",
+          "reply": "voor de lol? raar. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, die met ruzie uit je clan vertrok en nu voor {{newClan}} speelt, zag jullie {{us}}-{{them}}-nederlaag. Reageren houdt de vete levend; zwijgen laat hem afkoelen.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "jammer. vroeger hadden jullie een goede entry"
+      },
+      "choices": {
+        "0": {
+          "label": "alles prima hier. hoe bevalt de bank je",
+          "reply": "lol. zie je in de competitie"
+        },
+        "1": {
+          "label": "op gelezen laten staan",
+          "reply": "* {{name}} is afwezig (druk met gelijk hebben)"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, vanavond de beste speler van {{vs}} (kills: {{k}}), stuurt je een bericht na de nederlaag. Hoe je antwoordt, bepaalt hoe hun clan naar die van jou kijkt.",
+      "say": {
+        "0": "gg. jullie tradeden beter dan wij",
+        "1": "mn {{k}} kills hielpen niks lol"
+      },
+      "choices": {
+        "0": {
+          "label": "jij was de beste speler op de server",
+          "reply": "thx. zeg tegen jullie awper dat ik eraan kom"
+        },
+        "1": {
+          "label": "{{k}} kills en toch verloren. pijnlijk",
+          "reply": "wow. ok. zie je volgend seizoen"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} geeft publiekelijk lag de schuld van de {{us}}-{{them}}-nederlaag, in #find-a-scrim. Reageren kan je netjes laten overkomen of ruzie starten.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} op een server met 200 ping. tuurlijk. mooie overwinning jongens",
+        "1": "<{{vs}}> rematch op een echte server of het telt niet"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. we spelen altijd op die van jullie",
+          "reply": "<{{vs}}> ...ok. misschien. we zien wel"
+        },
+        "1": {
+          "label": "het scoreboard heeft geen pingkolom",
+          "reply": "<{{vs}}> heeft ie wel maar prima"
+        },
+        "2": {
+          "label": "negeren",
+          "reply": "<{{vs}}> hallo?? iemand??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} viert de {{them}}-{{us}}-winst in #find-a-scrim met een “ez”. Reageren geeft ze aandacht; stil blijven is de nette keuze.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> gratis winst eerlijk gezegd"
+      },
+      "choices": {
+        "0": {
+          "label": "ez tot de rematch",
+          "reply": "<{{vs}}> lol we zien wel"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "De admins van {{league}} melden dat je match tegen {{vs}} 20 minuten te laat begon. In die tijd kreeg je voor een late start een waarschuwing, en waarschuwingen kwamen in het dossier van de clan. Toegeven is makkelijk; ruziemaken kost reputatie.",
+      "say": {
+        "0": "[{{league}}] jullie match tegen {{vs}} begon 20 minuten na het geplande tijdstip",
+        "1": "[{{league}}] dit is een waarschuwing. herhaalde waarschuwingen komen in het dossier van de clan"
+      },
+      "choices": {
+        "0": {
+          "label": "onze fout. gebeurt niet weer",
+          "reply": "[{{league}}] genoteerd. bedankt voor de snelle reactie"
+        },
+        "1": {
+          "label": "{{vs}} was te laat, wij niet",
+          "reply": "[{{league}}] de demo zegt iets anders. de waarschuwing blijft staan"
+        },
+        "2": {
+          "label": "de kas koopt een nieuwe router voor onze traagste ($10)",
+          "reply": "[{{league}}] dat hoeven wij niet te weten. waarschuwing genoteerd"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "{{league}} heeft de map van volgende week bekendgemaakt: {{nextMap}}. Clans die zin krijgen in de map, komen voorbereid; andere improviseren maar wat.",
+      "say": {
+        "0": "[{{league}}] map van volgende week: {{nextMap}}",
+        "1": "[{{league}}] servers moeten de competitieconfig draaien. succes aan alle clans"
+      },
+      "choices": {
+        "0": {
+          "label": "onze map. we zijn klaar",
+          "reply": "[{{league}}] bevestigingen ontvangen"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] bevestigingen ontvangen"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "De admins van {{league}} komen vrijwilligers tekort en vragen je clan om te helpen met geschillen. Het is onbetaald, kost avonden die de clan liever traint, en levert respect op in de scene.",
+      "say": {
+        "0": "[{{league}}] we zoeken vrijwillige admins voor de rest van het seizoen",
+        "1": "[{{league}}] de naam van jullie clan viel. interesse?"
+      },
+      "choices": {
+        "0": {
+          "label": "prima, ik geef wel een paar avonden op",
+          "reply": "[{{league}}] welkom aan boord. je krijgt een @ in #league"
+        },
+        "1": {
+          "label": "gaat nu niet, sorry",
+          "reply": "[{{league}}] geen probleem. misschien volgend seizoen"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "De clankas staat op ${{fund}}. De kas betaalt de gameserver en Vent, en een clan die niet kan betalen, raakt zijn server kwijt. Iemand legt bij, of het probleem blijft liggen.",
+      "say": {
+        "0": "kas staat op ${{fund}}",
+        "1": "de serverrekening komt voor het salaris",
+        "2": "ideeën waarbij ik mn auto niet hoef te verkopen"
+      },
+      "choices": {
+        "0": {
+          "label": "iedereen legt $5 in, $20 totaal",
+          "reply": "verstuurd. met de kaart van mn moeder. ze weet het. min of meer"
+        },
+        "1": {
+          "label": "ik betaal zelf $10",
+          "reply": "baas"
+        },
+        "2": {
+          "label": "zoeken we volgende week uit",
+          "reply": "de serverrekening doet de groeten"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Er zit ${{fund}} in de clankas. Geld dat daar ligt, doet niks, maar het is ook je vangnet voor serverrekeningen en LAN-reisjes.",
+      "say": {
+        "0": "we hebben ${{fund}}",
+        "1": "we zijn rijk",
+        "2": "kunnen we een jacuzzi kopen"
+      },
+      "choices": {
+        "0": {
+          "label": "clanshirts voor iedereen ($40)",
+          "reply": "maat xl. allemaal. one size fits all"
+        },
+        "1": {
+          "label": "een betere gameserver voor het seizoen ($50)",
+          "reply": "nieuwe server. 8 ms. ik voel de elektronen"
+        },
+        "2": {
+          "label": "we sparen het. LANs zijn niet gratis",
+          "reply": "verantwoord. saai. klopt"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Clans met een naam hadden hun eigen merch: muismatten, stickers, shirts met het logo. Het kost eerst geld en laat de clan gevestigd lijken.",
+      "say": {
+        "0": "wat als. clanmuismatten",
+        "1": "logo in de hoek. subtiel",
+        "2": "of gigantisch. gigantisch is ook goed"
+      },
+      "choices": {
+        "0": {
+          "label": "bestel er tien ($35)",
+          "reply": "besteld. zes weken levertijd. per boot blijkbaar"
+        },
+        "1": {
+          "label": "als we iets winnen",
+          "reply": "motivatie ontgrendeld"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "De eigenaar van een kleine computerwinkel zag {{clan}} op de competitiepagina en biedt $15 als je de winkel op je clansite bedankt. Klein bedrag, maar geld is geld; sommige spelers vinden het goedkoop staan.",
+      "say": {
+        "0": "hoi. ik heb megabyte mike's, de pc-winkel bij het winkelcentrum",
+        "1": "$15 als je 'met dank aan megabyte mike's' op je clanpagina zet. eenmalig"
+      },
+      "choices": {
+        "0": {
+          "label": "deal ($15)",
+          "reply": "mooi. mn neefje zegt dat jullie 'redelijk' zijn. groot compliment"
+        },
+        "1": {
+          "label": "nee bedankt, de site blijft schoon",
+          "reply": "terecht. het aanbod blijft staan als je van gedachten verandert"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Je Ventrilo-server heeft maar 8 slots, en vrienden die komen meekijken, worden steeds gekickt. Op voice roepen clans hun strats; een grotere server is een eenmalige upgrade uit de kas.",
+      "say": {
+        "0": "vent zit weer vol",
+        "1": "8 slots. we zijn met 6 en 2 daarvan zijn iemands kleine broertje",
+        "2": "upgrade naar 20 slots kost $12"
+      },
+      "choices": {
+        "0": {
+          "label": "upgraden ($12)",
+          "reply": "20 slots. plek voor elk klein broertje in de stad"
+        },
+        "1": {
+          "label": "kick die broertjes",
+          "reply": "gedaan. een van ze noemde me een camper. pijnlijk"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Het café waar het evenement was, gaf je clan $40 omdat jullie de zaak vol vrienden kregen. In de kas betaalt het toekomstige rekeningen en reisjes; verdelen houdt de spelers nu blij.",
+      "say": {
+        "0": "die gast van het café gaf ons net $40",
+        "1": "zegt dat we meer mensen meebrachten dan de pizza",
+        "2": "kas of verdelen?"
+      },
+      "choices": {
+        "0": {
+          "label": "in de kas ($40)",
+          "reply": "kas dan. verantwoord"
+        },
+        "1": {
+          "label": "verdelen. koop iets leuks voor jezelf",
+          "reply": "$8 per persoon. ik koop een muismat. een mooie"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Je clan heeft op dit moment een louche reputatie. In die tijd betekende dat minder scrimpartners en topics over jullie op de forums. Dat oppoetsen vraagt goed gedrag dat mensen kunnen zien.",
+      "say": {
+        "0": "drie clans zeiden vandaag nee tegen een scrim",
+        "1": "eentje zei 'lol nee' en daarna nog een keer 'nee'",
+        "2": "we hebben een reputatieprobleem"
+      },
+      "choices": {
+        "0": {
+          "label": "publiek excuustopic. geen smoesjes",
+          "reply": "gepost. twee mensen zeiden 'respect'. het is een begin"
+        },
+        "1": {
+          "label": "boeit niet wat ze denken",
+          "reply": "* {{name}} wijzigt topic: “boeit niet (boeit een beetje)”"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Je hebt eindelijk {{vs}} verslagen, een clan die jullie altijd te pakken had, en {{name}} ging voorop met {{k}} kills. Zulke overwinningen veranderen hoe de clan naar zichzelf kijkt.",
+      "say": {
+        "0": "we hebben {{vs}} verslagen",
+        "1": "WIJ hebben {{vs}} verslagen",
+        "2": "check even of de server niet gecrasht is en een random winnaar koos"
+      },
+      "choices": {
+        "0": {
+          "label": "jij carryde ons. dat was helemaal jij",
+          "reply": "het was vooral ik. fijn dat het opvalt"
+        },
+        "1": {
+          "label": "dit zijn wij nu. onthoud het",
+          "reply": "* topic gewijzigd: “we hebben {{vs}} verslagen. zoek maar op”"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Honderden mensen keken vanavond via HLTV naar je match. Publiek levert reputatie en aandacht van sponsors op, en sommige spelers bevriezen als ze weten dat er wordt gekeken.",
+      "say": {
+        "0": "hltv had publiek vanavond",
+        "1": "iemand in de chat noemde me 'die cracked gast'",
+        "2": "dat zet ik op mn cv"
+      },
+      "choices": {
+        "0": {
+          "label": "bedank de kijkers in het nieuwsbericht",
+          "reply": "gepost. iemand reageerde 'wie'. klassiek"
+        },
+        "1": {
+          "label": "speel alsof niemand kijkt",
+          "reply": "niemand kijkt. behalve 400 mensen"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Je liet me een bruiloft verlaten voor een match",
+      "1": "Je zei dat ik van de bruiloft moest genieten",
+      "2": "Je liet me de bruiloft vanaf Vent dj'en"
+    },
+    "flashBug": {
+      "0": "Je steunde me in het flashbug-topic",
+      "1": "Je vroeg om de demo vanwege een flashbug",
+      "2": "Je zei dat ik moest stoppen met die flashbug-spot"
+    },
+    "newConfig": {
+      "2": "Je schreef voor iedereen een schone config"
+    },
+    "cafeClosing": {
+      "0": "Je betaalde mijn avond in het café",
+      "2": "Je probeerde de eigenaar van het café te recruiten"
+    },
+    "steamSwitch": {
+      "0": "Je hielp me de overstap naar Steam te overleven",
+      "1": "Je hield een Steam-hulpavond op Vent"
+    },
+    "sourceOut": {
+      "1": "Je liet me Source proberen, voor de lol",
+      "2": "Je dreigde iedereen die Source probeerde"
+    },
+    "tkApology": {
+      "other0": "Je lachte een teamkill weg voor de clan",
+      "1": "Je zei dat ik op mijn spray moest letten",
+      "other2": "Je gaf mij de schuld dat ik in een spray liep"
+    },
+    "comebackHype": {
+      "0": "Je zei dat niemand opgeeft in deze clan",
+      "1": "Je wilde de volgende keer een betere start"
+    },
+    "slumpTalk": {
+      "1": "Je beloofde nieuwe plannen in een dip"
+    },
+    "starHumble": {
+      "1": "Je noemde me de beste op de server"
+    },
+    "worstNight": {
+      "0": "Je stond achter me na een slechte avond",
+      "1": "Je stuurde me mijn eigen demo bekijken"
+    },
+    "clutchBrag": {
+      "0": "Je riep me uit tot clutchkoning",
+      "2": "Je noemde mijn clutch geluk"
+    },
+    "openerHero": {
+      "0": "Je prees mijn openingskills",
+      "1": "Je vroeg me op de trade te wachten"
+    },
+    "firstDeadAgain": {
+      "0": "Je zei dat ik het lef heb om eerst te gaan",
+      "1": "Je vroeg me een tijdje als tweede te gaan",
+      "2": "Je zei dat ik het probleem was"
+    },
+    "hotHand": {
+      "0": "Je zei dat ik moest carryen zolang ik on fire was"
+    },
+    "lostAim": {
+      "0": "Je gaf me een vrije avond om te resetten",
+      "1": "Je liet me in de basis staan toen ik twijfelde",
+      "2": "Je speelde aim_map met me"
+    },
+    "benchAnalyst": {
+      "0": "Je maakte me de demoscout van de clan",
+      "1": "Je zei dat mijn beurt nog komt"
+    },
+    "awpEnvy": {
+      "0": "Je liet me de AWP proberen",
+      "other0": "Je gaf mijn AWP weg voor een scrim",
+      "1": "Je hield me van de AWP af",
+      "other1": "Je liet de AWP bij mij"
+    },
+    "anchorBored": {
+      "0": "Je noemde me de beste anchor van de competitie",
+      "1": "Je bood me een nieuwe spot aan"
+    },
+    "lurkerAlone": {
+      "1": "Je vroeg me dichter bij het team te lurken",
+      "2": "Je liet mij de timing van de lurk bepalen"
+    },
+    "flashThanks": {
+      "0": "Je liet de clan me bedanken voor de flashes",
+      "1": "Je zei dat flashes gewoon mijn taak zijn"
+    },
+    "spotFeud": {
+      "0": "Je gaf me de spot die ik wilde",
+      "other0": "Je pakte mijn spot af en gaf hem weg",
+      "1": "Je zei dat iemand anders mijn spot beter speelt",
+      "other1": "Je zei dat ik de spot beter speel"
+    },
+    "duoRequest": {
+      "0": "Je maakte me deel van een duo op B",
+      "other0": "Je zette me in een duo op B"
+    },
+    "ventInsult": {
+      "0": "Je kwam voor me op op Vent",
+      "other0": "Je zei dat ik moest stoppen met flamen",
+      "1": "Je haalde je schouders op toen ik geflamed werd"
+    },
+    "headsetDead": {
+      "0": "Je kocht een headset voor me uit de kas",
+      "2": "Je leende me je oude headset"
+    },
+    "opticalMouse": {
+      "1": "Je zei dat ik de nieuwe muis eerst moest testen"
+    },
+    "lcdDebate": {
+      "other0": "Je koos partij tegen de CRT",
+      "other1": "Je koos de kant van de CRT"
+    },
+    "examWeek": {
+      "0": "Je liet me studeren tijdens een match",
+      "1": "Je pushte me om tijdens de examens door te spelen",
+      "2": "Je bood aan om samen te studeren op Vent"
+    },
+    "nightShift": {
+      "0": "Je hield rekening met mijn nachtdiensten",
+      "1": "Je vroeg me toch naar de training te komen"
+    },
+    "newJob": {
+      "0": "Je vierde mijn nieuwe baan",
+      "2": "Je grapte dat ik de clan kon sponsoren"
+    },
+    "birthday": {
+      "0": "Je gaf me een verjaardagscadeau",
+      "2": "Je merkte mijn verjaardag amper op"
+    },
+    "schoolNight": {
+      "0": "Je stuurde me na de overtime naar bed"
+    },
+    "movingHouse": {
+      "0": "Je gaf me vrij tijdens mijn verhuizing",
+      "1": "Je liet me tijdens de verhuizing vanuit een café spelen"
+    },
+    "partnerUltimatum": {
+      "0": "Je zette mijn relatie op de eerste plaats",
+      "1": "Je nodigde mijn partner uit op Vent",
+      "2": "Je zei dat de clan boven alles gaat"
+    },
+    "lastSeasonTalk": {
+      "0": "Je beloofde een prijs voordat ik stop",
+      "1": "Je zei dat ik het spel het best lees"
+    },
+    "teenProud": {
+      "0": "Je zei dat ik goed begin te worden",
+      "1": "Je daagde me uit het drie keer te doen"
+    },
+    "nicknameGiven": {
+      "0": "Je gaf me de bijnaam de muur",
+      "1": "Je gaf me de bijnaam lucky"
+    },
+    "carriedClaim": {
+      "other0": "Je liet toe dat ik gecarried genoemd werd",
+      "1": "Je sprak me aan op het flamen van een teamgenoot",
+      "other1": "Je kwam voor me op tegen een flame"
+    },
+    "quietIdea": {
+      "0": "Je probeerde mijn idee",
+      "1": "Je wuifde mijn idee weg"
+    },
+    "demoHomework": {
+      "0": "Je nam mijn demonotities serieus",
+      "1": "Je negeerde mijn demonotities"
+    },
+    "callsIgnored": {
+      "0": "Je steunde mijn calls waar iedereen bij was",
+      "1": "Je gaf mijn calls de schuld"
+    },
+    "soundboard": {
+      "1": "Je verbood mijn soundboard",
+      "2": "Je liet me de soundboard houden voor overwinningen"
+    },
+    "wantMeHere": {
+      "0": "Je zei dat ik hier hoor",
+      "1": "Je zei dat ik mijn plek moest verdienen",
+      "2": "Je zei dat ik het moest zeggen als ik weg wil"
+    },
+    "bestClan": {
+      "1": "Je zei dat de clan door mij goed is"
+    },
+    "neverAsked": {
+      "0": "Je beloofde me inspraak",
+      "1": "Je zei dat jij beslist"
+    },
+    "pistolHero": {
+      "0": "Je maakte me de pistolspecialist"
+    },
+    "headshotHabit": {
+      "0": "Je vroeg me de rest crosshairplacement te leren"
+    },
+    "warmupRoutine": {
+      "0": "Je maakte de warmup verplicht"
+    },
+    "skipPractice": {
+      "1": "Je haalde me over om naar de training te komen",
+      "2": "Je dreigde me mijn plek af te pakken vanwege de training"
+    },
+    "aimMapGrind": {
+      "0": "Je zag hoe hard ik op mijn aim grindde",
+      "2": "Je zei dat ik mijn pols rust moest geven"
+    },
+    "benchVsCold": {
+      "0": "Je zette me in de basis in plaats van een koude basisspeler",
+      "1": "Je hield me op de bank",
+      "2": "Je beloofde me een basisplek na een goede scrim"
+    },
+    "stickyKeys": {
+      "0": "Je kocht een nieuw toetsenbord voor me"
+    },
+    "starTooGood": {
+      "0": "Je beloofde samen omhoog te gaan",
+      "1": "Je zei dat je me niet kwijt wilde",
+      "2": "Je zei dat ik mocht gaan als ik wilde"
+    },
+    "rageQuitPub": {
+      "0": "Je zei dat ik moest ademhalen na verlies",
+      "2": "Je zei dat ik mijn pubchat moest opschonen"
+    },
+    "showoffBhop": {
+      "1": "Je verbood jumpshots in matches"
+    },
+    "czRelease": {
+      "1": "Je liet me Condition Zero spelen voor de lol",
+      "2": "Je zei dat ik Condition Zero moest verwijderen"
+    },
+    "netcodePatch": {
+      "0": "Je gaf de patch de schuld, niet mijn aim",
+      "1": "Je stuurde me naar aim_map vanwege een patch"
+    },
+    "magicRates": {
+      "2": "Je ging akkoord met het testen van mijn ratetheorie"
+    },
+    "noDemo": {
+      "0": "Je liet iedereen een demotoets binden"
+    },
+    "ventVsTeamspeak": {
+      "1": "Je vertrouwde mijn pc de voice van de clan toe"
+    },
+    "mircScript": {
+      "0": "Je zette mijn mIRC-script op de clanbot",
+      "2": "Je schoot mijn mIRC-script af"
+    },
+    "findClanLurker": {
+      "0": "Je vroeg wat er was in plaats van te schreeuwen",
+      "1": "Je liet me #findclan verlaten"
+    },
+    "siteRedesign": {
+      "0": "Je betaalde de hosting van mijn site",
+      "2": "Je zei dat niemand de clansite leest"
+    },
+    "predictionLow": {
+      "0": "Je maakte van de voorspelling een doel"
+    },
+    "forumFlamewar": {
+      "1": "Je zei dat ik moest stoppen met de forumruzie",
+      "2": "Je hielp me een flamewar met stijl te beëindigen"
+    },
+    "fragMovie": {
+      "0": "Je steunde mijn fragmovie",
+      "1": "Je zette mijn fragmovie in de wacht"
+    },
+    "xfireHours": {
+      "2": "Je zei dat ik met de clan moest trainen"
+    },
+    "myspaceTopEight": {
+      "other0": "Je liet me mijn MySpace Top 8 aanpassen",
+      "other1": "Je verdedigde mijn kat"
+    },
+    "mrFifteen": {
+      "1": "Je zei dat ik mijn krachten moest verdelen in MR15"
+    },
+    "mapPoolOut": {
+      "0": "Je hielp me mijn spot te vinden op de nieuwe map"
+    },
+    "wallhackHunch": {
+      "1": "Je gaf mijn peek de schuld, niet een cheat"
+    },
+    "customSkin": {
+      "1": "Je liet me de vlammende AWP-skin houden"
+    },
+    "pausedRound": {
+      "0": "Je zei dat ik de telefoon eruit moest trekken",
+      "1": "Je gaf mij niet de schuld van de pauze"
+    },
+    "dialUp": {
+      "0": "Je betaalde mijn internet"
+    },
+    "crtOrLcd": {
+      "1": "Je steunde mijn LCD-aankoop"
+    },
+    "demoReview": {
+      "0": "Je hield een demoavond"
+    },
+    "lunchBet": {
+      "0": "Je beloofde mijn lunchweddenschap te winnen",
+      "1": "Je zei dat ik niet op de clan moest wedden"
+    },
+    "betaStories": {
+      "0": "Je vroeg naar mijn oude betaverhalen"
+    },
+    "ircBanned": {
+      "0": "Je zorgde dat mijn ban in #league werd opgeheven",
+      "1": "Je liet me mijn kanaalban uitzitten"
+    },
+    "blowoutWin": {
+      "0": "Je noemde mijn avond een masterclass",
+      "1": "Je zei dat een afstraffing net zo zwaar telt als 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Je stuurde de clan terug naar de basis"
+    },
+    "oneRoundAway": {
+      "0": "Je zei dat de nipte nederlaag van iedereen was",
+      "1": "Je zei dat ik moest stoppen met als eerste doodgaan",
+      "2": "Je gaf mij de schuld van een nipte nederlaag"
+    },
+    "overtimeWin": {
+      "0": "Je noemde het de beste avond van het seizoen",
+      "1": "Je wilde de volgende keer winnen in de reguliere tijd"
+    },
+    "pistolKing": {
+      "0": "Je riep me uit tot glock lord"
+    },
+    "pistolsLost": {
+      "0": "Je stemde in met een pistoltrainingsavond"
+    },
+    "gotAced": {
+      "0": "Je beurde me op nadat we geacet werden",
+      "1": "Je beloofde die site te stacken"
+    },
+    "clutchMachine": {
+      "0": "Je prees mijn clutches",
+      "1": "Je zei dat ik moest stoppen met als laatste overblijven"
+    },
+    "theirClutches": {
+      "0": "Je stelde een regel in: bij een voorsprong bij elkaar blijven"
+    },
+    "winStreak": {
+      "1": "Je waarschuwde me niet arrogant te worden"
+    },
+    "lastPlace": {
+      "0": "Je beloofde een nieuwe aanpak toen we laatste stonden"
+    },
+    "midTable": {
+      "1": "Je liet mij kiezen wat we trainden"
+    },
+    "relegationFear": {
+      "0": "Je gaf me een plan om erin te blijven",
+      "1": "Je beloofde bij elkaar te blijven bij degradatie"
+    },
+    "playoffPush": {
+      "0": "Je plande een extra training voor de play-offs"
+    },
+    "cupExit": {
+      "0": "Je beloofde volgende maand een nieuwe cup"
+    },
+    "lanLoss": {
+      "1": "Je besprak de LAN-nederlaag samen met ons"
+    },
+    "derbyLoss": {
+      "0": "Je beloofde {{vs}} de volgende keer te verslaan"
+    },
+    "rivalCurse": {
+      "0": "Je beloofde een plan speciaal voor {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Je zei dat ik de verrassende zege had gecarried"
+    },
+    "hltvCrowd": {
+      "1": "Je zei dat ik het publiek moest negeren"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} zit al te janken op hun forum",
+      "1": "screenshot of het is niet gebeurd",
+      "2": "zit al in het plakboek. ingelijst. als achtergrond"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "ja. nacht overheen slapen. woensdag training"
+    },
+    "steamDown": {
+      "0": "steam ligt er weer uit",
+      "1": "is een feature. goed voor je karakter",
+      "2": "mn karakter is af bedankt"
+    },
+    "ventPassword": {
+      "0": "wie heeft het vent-wachtwoord veranderd",
+      "1": "het staat in de topic. het heeft altijd in de topic gestaan"
+    },
+    "hltvWatchers": {
+      "0": "er keken mensen naar ons op hltv vanavond",
+      "1": "hoi mam"
+    },
+    "mapPoolMoan": {
+      "0": "ik haat {{map}}",
+      "1": "dat zeg je bij elke map"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke onze server, 1 merc nodig, geen smurfs",
+      "1": "iedereen, elke map, elk moment. pls"
+    },
+    "overtimeNerves": {
+      "0": "mn handen trillen nog van de overtime",
+      "1": "die van mij niet meer. ze zijn nu gevoelloos. is dat beter"
+    },
+    "starRelax": {
+      "0": "{{k}} kills en mn moeder vroeg nog steeds of ik mn huiswerk had gemaakt",
+      "1": "en?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. mn monitor stond de hele tijd uit",
+      "1": "echt?",
+      "2": "nu wel"
+    },
+    "clutchReplay": {
+      "0": "ik tril nog steeds van die clutch",
+      "1": "je zat de hele ronde te neuriën op vent",
+      "2": "dat is mn clutchliedje. niet vragen"
+    },
+    "benchSnacks": {
+      "0": "spectaten was intens. hele zak chips op",
+      "1": "volgende keer neem je genoeg mee voor het hele team"
+    },
+    "vetBack": {
+      "0": "in 1.3 hadden we geen smokes",
+      "1": "je had wel smokes in 1.3",
+      "2": "we GEBRUIKTEN geen smokes. dat is iets anders"
+    },
+    "jokerHomework": {
+      "0": "weet iemand wat een cosinus is",
+      "1": "een sinus met co-ouderschap"
+    },
+    "awperSpot": {
+      "0": "ik wil een nieuwe awp-spot",
+      "1": "je hebt 6 awp-spots",
+      "2": "ik wil er 7"
+    },
+    "entryCount": {
+      "0": "hoe vaak ging ik vanavond als eerste dood. niet antwoorden",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "hoe laat is het",
+      "1": "bedtijd",
+      "2": "tijd voor één pub"
+    },
+    "hotFormMood": {
+      "0": "de vibe in deze clan nu",
+      "1": "perfect. niet jinxen"
+    },
+    "lowMoodChat": {
+      "0": "ligt het aan mij of is iedereen een beetje klaar ermee",
+      "1": "niet klaar. moe. dat is iets anders. training gaat gewoon door"
+    },
+    "mousepadTalk": {
+      "0": "nieuwe muismat. zo groot als mn bureau",
+      "1": "hoe groot is je bureau",
+      "2": "het is nu de muismat"
+    },
+    "nameChange": {
+      "0": "ik denk erover mn naam te veranderen",
+      "1": "in wat",
+      "2": "hetzelfde maar met xX aan beide kanten"
+    },
+    "headsetEcho": {
+      "0": "iemands mic galmt op vent",
+      "1": "dat ben ik. ik zit op de wc. is hier rustiger"
+    },
+    "parentsCall": {
+      "0": "brb eten",
+      "1": "dat zei je in ronde 3. het is ronde 22"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. was dat überhaupt een potje",
+      "1": "blijf bescheiden",
+      "2": "ik ben {{them}} rondes bescheiden geweest"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. kunnen we doen alsof dit niet gebeurd is",
+      "1": "nee. woensdag demo bekijken"
+    },
+    "aceCall": {
+      "0": "heb ik nou een ace gemaakt",
+      "1": "je hebt net een ace gemaakt",
+      "2": "zet ik op de site. in de header. voor altijd"
+    },
+    "tkJoke": {
+      "0": "twee teamkills vanavond. spelen we nu ffa",
+      "1": "alleen op woensdag"
+    },
+    "pistolsLost": {
+      "0": "weer allebei de pistols verloren",
+      "1": "pistolrondes zijn kop of munt. onze munt is vervloekt"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. mn hart kan dit niet aan",
+      "1": "je bent zo'n 30",
+      "2": "precies. mn hart is oud"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "het spreekt! de stille spreekt!"
+    },
+    "fanMoment": {
+      "0": "deze clan is het leukste deel van mn week",
+      "1": "bah. same"
+    },
+    "practiceNote": {
+      "0": "training woensdag. 20:00. iedereen",
+      "1": "kan het 20:30 worden",
+      "2": "het kan 20:00 worden"
+    },
+    "crosshairTalk": {
+      "0": "welke kleur crosshair gebruiken jullie",
+      "1": "groen. zoals de natuur het bedoeld heeft",
+      "2": "cyaangang. wij zien beter"
+    },
+    "vetBackPain": {
+      "0": "3 uur in deze stoel gezeten en nu maakt mn rug geluiden",
+      "1": "de stoel maakt ook geluiden"
+    },
+    "streakWin": {
+      "0": "{{streak}} op rij. we zijn nu een echte clan",
+      "1": "we waren altijd al een echte clan. we verloren alleen"
+    },
+    "teenCurfew": {
+      "0": "mn vader zegt dat de pc door de week om 11 uit gaat",
+      "1": "dan winnen we voor 22:59"
+    },
+    "hsCount": {
+      "0": "hoeveel headshots had ik",
+      "1": "minder dan je denkt, meer dan je verdient"
+    },
+    "awperDrop": {
+      "0": "kan iemand me een wapen droppen volgende eco",
+      "1": "een wapen droppen? ik heb je vorige ronde een FLASH gedropt"
+    },
+    "supportFlashed": {
+      "0": "wie flashte mij in ronde 9",
+      "1": "dat was een popflash. voor de tegenstander. jij keek"
+    },
+    "coldNight": {
+      "0": "mn aim is op vakantie",
+      "1": "stuurt vast een ansichtkaart"
+    },
+    "nervesBefore": {
+      "0": "nu al zenuwachtig voor {{nextVs}}",
+      "1": "dat is over zes dagen",
+      "2": "ik ben gewoon vroeg zenuwachtig"
+    },
+    "lurkJoke": {
+      "0": "waar was onze lurker in ronde 14",
+      "1": "nog steeds aan het lurken. stuur hulp"
+    },
+    "czBotsJoke": {
+      "0": "uurtje cz gespeeld. een bot die Ringo heet heeft me geknifed",
+      "1": "Ringo is beter dan de halve open-divisie"
+    },
+    "patchNotes": {
+      "0": "patch notes zeggen 'enkele exploits verholpen'",
+      "1": "welke",
+      "2": "zeggen ze niet. dat is de exploit"
+    },
+    "ratesArgument": {
+      "0": "mn rates stonden de hele match fout. updaterate stond op 20",
+      "1": "dus je speelde een diashow. verklaart ronde 8"
+    },
+    "hltvLurkers": {
+      "0": "iemand in de hltv-chat zei dat onze awper 'redelijk' is",
+      "1": "ik lijst het in"
+    },
+    "ventEcho": {
+      "0": "wie er ook speakers aan heeft op vent. ik hoor mezelf dubbel",
+      "1": "ik niet",
+      "2": "jij altijd"
+    },
+    "mircAway": {
+      "0": "* is afwezig (eten, sinds 3 dagen)",
+      "1": "die away-melding is ouder dan onze clan"
+    },
+    "findRingerChan": {
+      "0": "merc vanavond voor wie wil. awp of rifle. 60 ping",
+      "1": "kun je om 9 voor ons mercen",
+      "2": "ik kan om half 10. om 9 eet ik"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train onze srv, alleen high skill, geen newbs, geen lag, geen gejank",
+      "1": "dus niemand"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} heeft ons gastenboek getekend. er staat alleen 'lucky'",
+      "1": "16 keer lucky. nemen we"
+    },
+    "siteDown": {
+      "0": "clansite ligt eruit",
+      "1": "bandbreedtelimiet. iemand heeft ons logo gehotlinkt op een forum. we zijn beroemd"
+    },
+    "newsBlurb": {
+      "0": "fragwire schreef een regel over hoe we {{vs}} versloegen",
+      "1": "één regel?",
+      "2": "het is een lange regel"
+    },
+    "fragMovieSong": {
+      "0": "poll voor de fragmovie: rock of techno",
+      "1": "techno. met een bassdrop bij elke headshot",
+      "2": "je bent aangenomen"
+    },
+    "xfireNudge": {
+      "0": "xfire zegt dat je om 4 uur 's nachts cs speelt",
+      "1": "xfire is een verklikker"
+    },
+    "myspaceSong": {
+      "0": "mn myspace speelt nu ons clanlied",
+      "1": "hebben we een clanlied?"
+    },
+    "lanCableHunt": {
+      "0": "wie heeft mn lange lankabel",
+      "1": "die blauwe?",
+      "2": "ik heb die blauwe. die houdt mn raam open"
+    },
+    "cafeTea": {
+      "0": "het café heeft nu 85hz-monitoren",
+      "1": "de thee is nog steeds slecht"
+    },
+    "mr12Nostalgia": {
+      "0": "met mr12 was dit een uur geleden al klaar geweest",
+      "1": "met mr12 hadden we een uur geleden al verloren"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] herinnering: de mappool voor dit seizoen staat op de site. geen custom maps"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] herinnering: niet pauzeren, geen silent plants, demo's 48 uur bewaren, geschillen alleen via de admins"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] het weekschema staat online. matches zondag 21:00, tenzij beide teams iets anders afspreken",
+      "1": "en ja, 21:00 in JOUW tijdzone. stop met vragen"
+    },
+    "smurfTalk": {
+      "0": "open zit dit seizoen vol smurfs",
+      "1": "of we zijn gewoon slecht. ik hou het op smurfs"
+    },
+    "wallTalk": {
+      "0": "die gast wist waar ik stond. elke ronde",
+      "1": "je stond elke ronde op dezelfde plek"
+    },
+    "sprayWar": {
+      "0": "iemand heeft over onze spray heen gesprayd bij t-spawn",
+      "1": "met WAT",
+      "2": "een foto van een huilende baby. met onze tag erop"
+    },
+    "skinBan": {
+      "0": "[{{league}}] eigen spelermodellen en skins zijn niet toegestaan in competitiematches. alleen standaard"
+    },
+    "dialupLag": {
+      "0": "mn zus nam midden in de ronde de telefoon op. ik was gedisconnect",
+      "1": "in sommige landen is dat een reglementaire nederlaag"
+    },
+    "demoCorrupt": {
+      "0": "mn demo is 0 kb",
+      "1": "je hebt weer het hoofdmenu opgenomen"
+    },
+    "lanFoodPlan": {
+      "0": "eetplan lan: pizza, meer pizza, een banaan voor de gezondheid",
+      "1": "ik eet de banaan wel. voor het team"
+    },
+    "lanNerves": {
+      "0": "het is zo druk in de lanzaal",
+      "1": "dat is niet de zaal, dat is je hart"
+    },
+    "qualifierBrackets": {
+      "0": "het schema staat online",
+      "1": "we zitten in de poule des doods. het is altijd de poule des doods"
+    },
+    "tsVsVent": {
+      "0": "teamspeak is beter dan vent",
+      "1": "zeg dat nog een keer en je zit op de bank",
+      "2": "vent is beter dan teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: het halve kanaal is weg",
+      "1": "we zijn nog met z'n tweeën. de goede twee"
+    },
+    "predictionsUp": {
+      "0": "fragwire geeft ons 55% tegen {{nextVs}}",
+      "1": "55. we zijn favoriet. dat is nooit goed"
+    },
+    "cfgBackup": {
+      "0": "windows opnieuw geïnstalleerd. mn cfg kwijt",
+      "1": "regel één: back-up van je cfg. regel twee: back-up van je cfg"
+    },
+    "pugAfter": {
+      "0": "pub hierna?",
+      "1": "pub. dust2 met 32 man en ff aan op de server. als beesten"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. was dat überhaupt een match",
+      "1": "het was een warmup met een scoreboard"
+    },
+    "closeLossReplay": {
+      "0": "één ronde. ÉÉN",
+      "1": "ik blijf die laatste ronde in mn hoofd afspelen",
+      "2": "de laatste ronde was prima. het was de force buy daarvoor"
+    },
+    "pistolsWonChat": {
+      "0": "pistolrondes zijn gratis geld",
+      "1": "deagle-onetaps. we zijn legendes. kleine legendes"
+    },
+    "pistolsLostChat": {
+      "0": "weer allebei de pistols verloren",
+      "1": "de usp heeft het persoonlijk op mij gemunt"
+    },
+    "acedChat": {
+      "0": "zijn we geacet",
+      "1": "we zijn geacet",
+      "2": "top top top"
+    },
+    "streakChat": {
+      "0": "{{streak}} achter elkaar. iemand moet het mn moeder vertellen",
+      "1": "je moeder zit op vent. ze weet het"
+    },
+    "losingRunChat": {
+      "0": "misschien hebben we een nieuwe clannaam nodig",
+      "1": "de naam is het probleem niet. de b-retake wel"
+    },
+    "lastPlaceChat": {
+      "0": "onderaan in de {{league}}. mooi uitzicht op iedereen",
+      "1": "het kan alleen maar omhoog. of eruit. omhoog graag"
+    },
+    "tableCheck": {
+      "0": "standcheck: we staan in de top drie",
+      "1": "stop met refreshen. hij wordt op zondag bijgewerkt"
+    },
+    "goingUpChat": {
+      "0": "als we bij de eerste twee eindigen, gaan we weg uit {{division}}",
+      "1": "waarheen",
+      "2": "omhoog. we gaan omhoog"
+    },
+    "cupRunChat": {
+      "0": "de cuprun gaat door",
+      "1": "niemand zegt het woord finale. niemand"
+    },
+    "cupOutChat": {
+      "0": "uit de cup",
+      "1": "meer tijd voor de competitie dan maar"
+    },
+    "lanSoda": {
+      "0": "op de lan is de fris gratis",
+      "1": "niet gratis. zit in het inschrijfgeld",
+      "2": "dan heb ik ervoor betaald. derde blikje"
+    },
+    "lanHotel": {
+      "0": "de hotelwifi heeft één streepje",
+      "1": "mooi. slapen. morgen spelen we"
+    },
+    "rivalForumFire": {
+      "0": "het forum van {{vs}} staat in de fik",
+      "1": "niks posten. laat het branden"
+    },
+    "rivalLossChat": {
+      "0": "verliezen van {{vs}} is het ergste",
+      "1": "/ignore op hun hele clan. allemaal"
+    },
+    "headToHead": {
+      "0": "we winnen nooit van {{vs}}",
+      "1": "we winnen NOG niet van ze"
+    },
+    "grudgeLaugh": {
+      "0": "wedden dat degene die we gekickt hebben nu zit te lachen",
+      "1": "laat maar lachen. klinkt als een inbelmodem"
+    },
+    "theirAwper": {
+      "0": "hun awper was niet normaal vanavond",
+      "1": "schrijf op waar die stond. scouten is gratis"
+    },
+    "demoReminder": {
+      "0": "herinnering: bewaar je demo's 48 uur na elke match in {{league}}"
+    },
+    "resultsPosted": {
+      "0": "de uitslagen van deze week staan op de site",
+      "1": "die van ons niet. we hebben gewonnen. alsjeblieft"
+    },
+    "accuseRule": {
+      "0": "herinnering: geen publieke beschuldigingen. geschillen gaan met demo's naar de admins",
+      "1": "en als ik privé in het openbaar beschuldig",
+      "2": "waarschuwing gegeven"
+    },
+    "scrimDefine": {
+      "0": "lf scrim, dust2, we zijn goed",
+      "1": "definieer goed"
+    },
+    "scrimBeg": {
+      "0": "scrim nodig pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "merc nodig voor vanavond, 1 speler, elk niveau",
+      "1": "moet een mic hebben. mag niet in de mic ademen"
+    },
+    "fundLowChat": {
+      "0": "kas staat op ${{fund}}",
+      "1": "dat is zo'n vier pizza's. of één server"
+    },
+    "fundHighChat": {
+      "0": "we hebben geld",
+      "1": "we hebben geld voor de server. dat is iets anders"
+    },
+    "realClan": {
+      "0": "iemand in #find-a-scrim zei dat we 'een echte clan' zijn",
+      "1": "inlijsten"
+    },
+    "noScrims": {
+      "0": "niemand wil tegen ons scrimmen",
+      "1": "onze reputatie is net als onze b-retake. niet geweldig"
+    },
+    "overtimeAgain": {
+      "0": "weer overtime",
+      "1": "we verliezen zoveel overtimes, we zouden kaartjes moeten verkopen"
+    },
+    "heartRate": {
+      "0": "nipste winst van het hele seizoen",
+      "1": "mn hartslag was 190",
+      "2": "mooi. dan gaf je erom"
+    },
+    "inviteFridge": {
+      "0": "we zitten in {{division}}. het echte werk",
+      "1": "zij hebben sponsors. wij hebben een koelkast"
+    },
+    "openSmurfChat": {
+      "0": "de open-divisie zit vol smurfs",
+      "1": "of we zijn slecht. kan allebei waar zijn"
+    },
+    "clanAce": {
+      "0": "ace vanavond",
+      "1": "van wie",
+      "2": "maakt niet uit. clanace. we hebben allemaal geacet"
+    }
+  }
+}

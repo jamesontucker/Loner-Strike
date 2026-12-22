@@ -116,6 +116,8 @@
   "moved": "Verplaatst",
   "nameOn": "{{name}} aan",
   "nameOff": "{{name}} uit",
+  "turningOn": "{{name}} wordt aangezet…",
+  "turningOff": "{{name}} wordt uitgezet…",
   "byAuthor": "door {{author}}",
   "nextMapNote": "Geluidswijzigingen beginnen bij de volgende map.",
   "turning": {

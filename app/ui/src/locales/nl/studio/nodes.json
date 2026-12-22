@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Wapen geven",
-      "help": "Geeft een levende speler een wapen en reservekogels. Doet niets bij een dode speler, of bij een speler die dat wapen al heeft (de debugger markeert dat). De naam van een wapen kan via een verbinding binnenkomen (bijvoorbeeld uit een datatabel): ak47, deagle, knife...",
-      "more": "Geeft het wapen met reservemunitie. Een speler die al een wapen in dat slot heeft, krijgt het er ook bij; gebruik eerst “Wapens afpakken” voor een schone loadout.",
+      "help": "Geeft een levende speler een wapen en reservekogels: een standaardwapen, of een eigen wapen uit de Wapenstudio (lsw:naam). Doet niets bij een dode speler, of bij een speler die dat standaardwapen al heeft (de debugger markeert allebei). De naam van een wapen kan via een verbinding binnenkomen (bijvoorbeeld uit een datatabel): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Een standaardwapen komt met “Reservekogels” als reserve. Een wapen dat de speler al heeft, wordt niet nog eens gegeven: het spel voegt alleen een magazijn toe aan de reservekogels, als er ruimte is, net als bij het oppakken van een tweede exemplaar. Een ander wapen voor hetzelfde slot wordt er ook bij gegeven, dus de speler draagt ze allebei: gebruik eerst “Wapens afpakken” voor een schone loadout. Een bot krijgt geen wapen dat de eigen botinstellingen niet toestaan. Een eigen wapen (lsw:naam, daarvoor moet de plugin van de Wapenstudio op de server staan) neemt zijn slot in: wat daar zat, wordt gedropt, en het komt met een eigen magazijn en reservekogels uit de Wapenstudio (“Reservekogels” wordt niet gebruikt); een eigen wapen dat de speler al heeft, wordt geruild voor een nieuw exemplaar.",
       "example": "Als een speler spawnt, wordt “Wapen geven” uitgevoerd.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bots: Doel",
-      "help": "Geeft bots iets te doen bij een entity: verdedigen of veroveren, gebruiken (USE ingedrukt houden), looten, of erheen gaan en daar positie houden, met een prioriteit (0-100), een aantal seconden, binnen een radius. “Invloed van persoonlijkheid”: 0 ze gehoorzamen precies; 50 zoals gewoonlijk; 100 de persoonlijkheid en skill van elke bot beslissen (een voorzichtige bot slaat een riskante klus misschien af, een trage begint later).",
+      "help": "Geeft bots iets te doen bij een entity: verdedigen of veroveren, gebruiken (USE ingedrukt houden), looten, of erheen gaan en daar positie houden, met een prioriteit (0-100), een aantal seconden, binnen een radius. Of jagen op een speler: verbind de speler met “Bij”, en ze gaan achter die speler aan, waar die ook heen gaat (is de opgejaagde een bot, dan jaagt die niet op zichzelf). “Invloed van persoonlijkheid”: 0 ze gehoorzamen precies; 50 zoals gewoonlijk; 100 de persoonlijkheid en skill van elke bot beslissen (een voorzichtige bot slaat een riskante klus misschien af, een trage begint later).",
       "example": "Als een ronde start, wordt “Bots: Doel” uitgevoerd.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Doel",
-          "help": "Kies er een: Verdedigen, Veroveren, Gebruiken, Looten, Erheen en positie houden, Jagen op (een speler of wezen, waar die ook heen gaat).",
+          "help": "Kies er een: Verdedigen, Veroveren, Gebruiken, Looten, Erheen en positie houden, Jagen op (een speler, waar die ook heen gaat).",
           "choices": {
             "defend": "Verdedigen",
             "capture": "Veroveren",
             "use": "Gebruiken",
             "loot": "Looten",
             "go_hold": "Erheen en positie houden",
-            "hunt": "Jagen op (een speler of wezen, waar die ook heen gaat)"
+            "hunt": "Jagen op (een speler, waar die ook heen gaat)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Doelen",
-          "help": "Kies er een: Alle, Verdedigen, Veroveren, Gebruiken, Looten, Erheen en positie houden.",
+          "help": "Kies er een: Alle, Verdedigen, Veroveren, Gebruiken, Looten, Erheen en positie houden, Jagen.",
           "choices": {
             "0": "Alle",
             "defend": "Verdedigen",
             "capture": "Veroveren",
             "use": "Gebruiken",
             "loot": "Looten",
-            "go_hold": "Erheen en positie houden"
+            "go_hold": "Erheen en positie houden",
+            "hunt": "Jagen"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Bots: Aanbod",
-      "help": "Vertelt bots dat iets hier gekocht of gebruikt kan worden voor een prijs (een perk, een upgradetafel, een mystery box, een val, een turretplek); ze pakken het zoals een mens zou doen, als ze het kunnen betalen en het rustig is. “Invloed van persoonlijkheid”: 0 ze gehoorzamen precies; 50 zoals gewoonlijk; 100 de persoonlijkheid en skill van elke bot beslissen (een voorzichtige bot slaat een riskante klus misschien af, een trage begint later).",
+      "help": "Vertelt bots dat iets hier gekocht of gebruikt kan worden voor een prijs (een perk, een upgradetafel, een mystery box, een val, een turretplek); ze pakken het zoals een mens zou doen, als ze het kunnen betalen en het rustig is. Of iets om op E te drukken, of een pickup waar ze overheen lopen (geen prijs: health als ze gewond zijn, een wapen als ze geen hoofdwapen hebben, al het andere volgens zijn gewicht). “Invloed van persoonlijkheid”: 0 ze gehoorzamen precies; 50 zoals gewoonlijk; 100 de persoonlijkheid en skill van elke bot beslissen (een voorzichtige bot slaat een riskante klus misschien af, een trage begint later).",
       "example": "Als een ronde start, wordt “Bots: Aanbod” uitgevoerd.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Hebzuchtig",
             "skilled": "Bedreven",
             "novice": "Beginner"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: In chat zeggen",
+      "help": "Laat een bot een zin zeggen in de chat, aan iedereen of alleen aan het eigen team. Verbind “Tekst” met “Tekst opmaken” of een variabele om de zin op te bouwen; een verbonden “Waarde” komt achter de tekst. Doet niets bij een mens. “Gezegd” is nee als het niet lukte (botchat uit, of te veel zinnen tegelijk).",
+      "more": "De zin gaat mee met de andere chat van de bot, dus hij wordt een moment later gezegd, en een dode bot praat zoals de doden praten. Maximaal 120 tekens; chatcommando's en kleurcodes komen er nooit door. De botchat-instelling van de host telt: staat die uit, dan zeggen bots niets.",
+      "cost": "Een bot zegt hoogstens elke 1,5 seconde een zin, en alle bots samen 5 tegelijk en daarna één per seconde. Meer dan dat wordt niet gezegd. Controleer na “Speler zei” dat de speler geen bot is, anders antwoorden bots elkaar.",
+      "example": "Als een speler spawnt, wordt “Bot: In chat zeggen” uitgevoerd en het resultaat afgedrukt.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: een speler. Moet verbonden zijn."
+        },
+        "text": {
+          "label": "Tekst",
+          "help": "De zin om te zeggen. Laat leeg om de instelling te gebruiken."
+        },
+        "value": {
+          "label": "Waarde",
+          "help": "De waarde. Optioneel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "said": {
+          "label": "Gezegd",
+          "help": "Ja als de zin onderweg is."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst: letters, cijfers, spaties en gewone leestekens. Een verbinding in de pin met dezelfde naam gaat voor."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Kies er een: Iedereen, Eigen team.",
+          "choices": {
+            "all": "Iedereen",
+            "team": "Eigen team"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Startindex",
-          "help": "Een getal van 0 tot 7."
+          "help": "Een getal van 0 tot 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Gebroken glas",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Eigen wapen: Schot gelost",
+      "help": "Wordt uitgevoerd als een eigen wapen (Wapenstudio) een schot lost: de schutter, de naam van het wapen, en waar het schot vertrekt en heen gaat. Laat de wapennaam leeg voor elk wapen.",
+      "example": "“Eigen wapen: Schot gelost” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Schutter",
+          "help": "Schutter: een speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        },
+        "pos": {
+          "label": "Mondingspunt",
+          "help": "Mondingspunt: een positie of richting (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Mikrichting",
+          "help": "Mikrichting: een positie of richting (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Eigen wapen: Alternatief vuren gebruikt",
+      "help": "Wordt uitgevoerd als alternatief vuren (de rechtermuisknop) van een eigen wapen wordt gebruikt: waar de houder op mikt en wie daar staat.",
+      "example": "“Eigen wapen: Alternatief vuren gebruikt” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        },
+        "pos": {
+          "label": "Mikpositie",
+          "help": "Mikpositie: een positie of richting (X, Y, Z)."
+        },
+        "target": {
+          "label": "Gemikt op",
+          "help": "Gemikt op: een entity (een ding in de map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Eigen wapen: Treffer",
+      "help": "Wordt uitgevoerd als een kogel, projectiel of kettingschot van een eigen wapen een speler raakt, of iets anders dat schade kan krijgen.",
+      "example": "“Eigen wapen: Treffer” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Schutter",
+          "help": "Schutter: een speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        },
+        "victim": {
+          "label": "Geraakt",
+          "help": "Geraakt: een entity (een ding in de map)."
+        },
+        "pos": {
+          "label": "Trefpositie",
+          "help": "Trefpositie: een positie of richting (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Schade",
+          "help": "Schade: een getal."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Eigen wapen: Projectiel afgegaan",
+      "help": "Wordt uitgevoerd als een projectiel van een eigen wapen afgaat (inslag, lont, op afstand): waar, de normaal van het oppervlak, en wat het raakte.",
+      "example": "“Eigen wapen: Projectiel afgegaan” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Eigenaar",
+          "help": "Eigenaar: een speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        },
+        "proj": {
+          "label": "Projectiel",
+          "help": "Projectiel: een entity (een ding in de map)."
+        },
+        "pos": {
+          "label": "Positie",
+          "help": "De positie."
+        },
+        "normal": {
+          "label": "Normaal",
+          "help": "Normaal: een positie of richting (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Geraakt",
+          "help": "Geraakt: een entity (een ding in de map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Eigen wapen: Projectiel raakt speler",
+      "help": "Wordt uitgevoerd als een projectiel van een eigen wapen een speler aanraakt (voordat het afgaat, blijft plakken of erdoorheen gaat).",
+      "example": "“Eigen wapen: Projectiel raakt speler” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Eigenaar",
+          "help": "Eigenaar: een speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        },
+        "proj": {
+          "label": "Projectiel",
+          "help": "Projectiel: een entity (een ding in de map)."
+        },
+        "victim": {
+          "label": "Aangeraakt",
+          "help": "Aangeraakt: een entity (een ding in de map)."
+        },
+        "pos": {
+          "label": "Positie",
+          "help": "De positie."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Eigen wapen: Projectiel stuitert",
+      "help": "Wordt uitgevoerd elke keer dat een projectiel van een eigen wapen stuitert (of een kogel afketst).",
+      "example": "“Eigen wapen: Projectiel stuitert” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Eigenaar",
+          "help": "Eigenaar: een speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        },
+        "proj": {
+          "label": "Projectiel",
+          "help": "Projectiel: een entity (een ding in de map)."
+        },
+        "pos": {
+          "label": "Positie",
+          "help": "De positie."
+        },
+        "normal": {
+          "label": "Normaal",
+          "help": "Normaal: een positie of richting (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Eigen wapen: Herlaadactie",
+      "help": "Wordt uitgevoerd als een eigen wapen begint met herladen, of als de herlaadtoets wordt ingedrukt (bij herlaadgedrag).",
+      "example": "“Eigen wapen: Herlaadactie” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Eigen wapen: Getrokken",
+      "help": "Wordt uitgevoerd als een speler een eigen wapen tevoorschijn haalt.",
+      "example": "“Eigen wapen: Getrokken” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Eigen wapen: Kill",
+      "help": "Wordt uitgevoerd als een eigen wapen iemand doodt: de killer, het slachtoffer en waar die viel.",
+      "example": "“Eigen wapen: Kill” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Killer",
+          "help": "Killer: een speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst."
+        },
+        "victim": {
+          "label": "Slachtoffer",
+          "help": "Slachtoffer: een speler."
+        },
+        "pos": {
+          "label": "Positie",
+          "help": "De positie."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Eigen item gebruikt",
+      "help": "Wordt uitgevoerd als een item uit de Wapenstudio wordt opgepakt (aanraakitems) of uit de zak wordt gebruikt (meegenomen items).",
+      "example": "“Eigen item gebruikt” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "weapon": {
+          "label": "Item",
+          "help": "Item: tekst."
+        },
+        "used": {
+          "label": "Uit de zak gebruikt",
+          "help": "Uit de zak gebruikt: ja of nee."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Eigen wapen: Gekocht",
+      "help": "Wordt uitgevoerd als een speler of bot een eigen wapen of item (Wapenstudio) koopt: uit het wapenmenu, via de console of doordat een bot zelf iets koopt. Niet de munitie ervan, en niet een wapen dat iemand krijgt of vindt. Laat de wapennaam leeg voor elk wapen.",
+      "example": "“Eigen wapen: Gekocht” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "De naam in de Wapenstudio, zoals plasma_rifle."
+        },
+        "price": {
+          "label": "Prijs",
+          "help": "Wat er betaald is (0 in een modus waar wapens gratis zijn)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Wapennaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Eigen wapen in hand ophalen",
+      "help": "Het eigen wapen (Wapenstudio) in de handen van een speler: de naam, zoals plasma_rifle. Lege tekst bij een van de eigen wapens van het spel of bij een dode speler.",
+      "example": "Als een speler spawnt, wordt “Eigen wapen in hand ophalen” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wapen",
+          "help": "De naam in de Wapenstudio; leeg als er geen is."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Houdt eigen wapen vast",
+      "help": "Heeft de speler dit eigen wapen (Wapenstudio) in handen? Laat het wapen leeg voor elk eigen wapen.",
+      "example": "Als een speler spawnt, wordt “Houdt eigen wapen vast” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst. Laat leeg om de instelling te gebruiken."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "In hand",
+          "help": "In hand: ja of nee."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Wapen",
+          "help": "Tekst: letters, cijfers, spaties en gewone leestekens. Een verbinding in de pin met dezelfde naam gaat voor."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Heeft eigen wapen",
+      "help": "Draagt de speler dit eigen wapen bij zich (in de hand of niet), of heeft die dit item in de zak? Nee bij een dode speler.",
+      "example": "Als een speler spawnt, wordt “Heeft eigen wapen” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst. Laat leeg om de instelling te gebruiken."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Heeft het",
+          "help": "Heeft het: ja of nee."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Wapen",
+          "help": "Tekst: letters, cijfers, spaties en gewone leestekens. Een verbinding in de pin met dezelfde naam gaat voor."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Eigen wapen innemen",
+      "help": "Neemt een eigen wapen af van een speler (of alles wat die van een item heeft); de andere wapens blijven. “Ingenomen” is nee als de speler het niet had, dood is, of als eigen wapens niet draaien.",
+      "more": "Verbind “Eigen wapen in hand ophalen” met “Wapen” om af te pakken wat de speler in handen heeft. Om er een te geven, gebruik je “Wapen geven”.",
+      "example": "Als een speler spawnt, wordt “Eigen wapen innemen” uitgevoerd en het resultaat afgedrukt.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        },
+        "weapon": {
+          "label": "Wapen",
+          "help": "Wapen: tekst. Laat leeg om de instelling te gebruiken."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "done": {
+          "label": "Ingenomen",
+          "help": "Ja als de speler het had en het nu weg is."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Wapen",
+          "help": "Tekst: letters, cijfers, spaties en gewone leestekens. Een verbinding in de pin met dezelfde naam gaat voor."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Menu eigen wapens openen",
+      "help": "Opent het menu met eigen wapens voor een speler, zoals /weapons typen doet: de wapens die deze modus hun team aanbiedt. Kopen volgt nog steeds de regels van de modus (koopzone, kooptijd, geld). “Geopend” is nee bij bots, of als de modus er geen aanbiedt.",
+      "more": "Welke wapens erin staan, bepaalt de wapenlijst van de modus (het paneel van de modus, of het tabblad Modi van de Wapenstudio).",
+      "example": "/guns of !guns typen opent het menu met eigen wapens: het eigen woord van je modus ervoor, in de instelling van “Chatcommando”.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "opened": {
+          "label": "Geopend",
+          "help": "Ja als het menu openging."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Klasse gekozen",
+      "help": "Wordt uitgevoerd als de klasse (Klassenstudio) van een speler wordt toegepast: bij elke spawn met een klasse (gekozen in het menu of uitgedeeld door de modus), een keuze of klassenwisselaar die meteen telt, en “Klasse instellen” (meteen bij een levende speler, bij de volgende spawn bij een dode). Een “Klasse instellen” in deze flow voert hem opnieuw uit. Laat de klassenaam leeg voor elke klasse.",
+      "example": "“Klasse gekozen” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "class": {
+          "label": "Klasse",
+          "help": "Klasse: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klassenaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Vaardigheid ingezet",
+      "help": "Wordt uitgevoerd nadat een speler een van de vaardigheden van de eigen klasse gebruikt (slot 1 tot 16), met de toets, als bot, of via “Vaardigheid gebruiken”. Laat de klassenaam leeg voor elke klasse.",
+      "example": "“Vaardigheid ingezet” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "class": {
+          "label": "Klasse",
+          "help": "Klasse: tekst."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: een getal."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klassenaam",
+          "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Klasse instellen",
+      "help": "Geeft een speler nu die klasse (de naam in de Klassenstudio, zoals medic): health, snelheid, model, wapens en vaardigheden. Een lege klasse neemt de klasse af. “Klaar” is nee als gm_classes niet draait of als die klasse niet bestaat.",
+      "example": "Als een speler spawnt, wordt “Klasse instellen” uitgevoerd en het resultaat afgedrukt.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        },
+        "class": {
+          "label": "Klasse",
+          "help": "Klasse: tekst. Laat leeg om de instelling te gebruiken."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "done": {
+          "label": "Klaar",
+          "help": "Klaar: ja of nee."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasse",
+          "help": "Tekst: letters, cijfers, spaties en gewone leestekens. Een verbinding in de pin met dezelfde naam gaat voor."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Klasse ophalen",
+      "help": "De klasse die een speler nu heeft (de naam, zoals medic), of lege tekst als er geen is.",
+      "example": "Als een speler spawnt, wordt “Klasse ophalen” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klasse",
+          "help": "Klasse: tekst."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Is klasse",
+      "help": "Is de klasse van de speler deze? Meerdere namen met spaties ertussen: een daarvan.",
+      "example": "Als een speler spawnt, wordt “Is klasse” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        },
+        "class": {
+          "label": "Klasse",
+          "help": "Klasse: tekst. Laat leeg om de instelling te gebruiken."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Is het",
+          "help": "Is het: ja of nee."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasse",
+          "help": "Tekst: letters, cijfers, spaties en gewone leestekens. Een verbinding in de pin met dezelfde naam gaat voor."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Vaardigheid gebruiken",
+      "help": "Gebruikt een van de klassevaardigheden van de speler alsof die de toets indrukte (cooldown en aantal keer tellen mee). “Uitgevoerd” is nee als de cooldown loopt, de vaardigheid op is, of de speler zo'n vaardigheid niet heeft.",
+      "example": "Als een speler spawnt, wordt “Vaardigheid gebruiken” uitgevoerd en het resultaat afgedrukt.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "ran": {
+          "label": "Uitgevoerd",
+          "help": "Uitgevoerd: ja of nee."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Vaardigheid",
+          "help": "Kies er een: Vaardigheid 1, Vaardigheid 2, Vaardigheid 3, Vaardigheid 4, Vaardigheid 5, Vaardigheid 6, Vaardigheid 7, Vaardigheid 8, Vaardigheid 9, Vaardigheid 10, Vaardigheid 11, Vaardigheid 12 en nog 4.",
+          "choices": {
+            "1": "Vaardigheid 1",
+            "2": "Vaardigheid 2",
+            "3": "Vaardigheid 3",
+            "4": "Vaardigheid 4",
+            "5": "Vaardigheid 5",
+            "6": "Vaardigheid 6",
+            "7": "Vaardigheid 7",
+            "8": "Vaardigheid 8",
+            "9": "Vaardigheid 9",
+            "10": "Vaardigheid 10",
+            "11": "Vaardigheid 11",
+            "12": "Vaardigheid 12",
+            "13": "Vaardigheid 13",
+            "14": "Vaardigheid 14",
+            "15": "Vaardigheid 15",
+            "16": "Vaardigheid 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Vaardigheidscooldown resetten",
+      "help": "Beëindigt nu de cooldown van een klassevaardigheid van een speler (of van allemaal): die is meteen weer klaar.",
+      "example": "Als een speler spawnt, wordt “Vaardigheidscooldown resetten” uitgevoerd.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Vaardigheid",
+          "help": "Kies er een: Allemaal, Vaardigheid 1, Vaardigheid 2, Vaardigheid 3, Vaardigheid 4, Vaardigheid 5, Vaardigheid 6, Vaardigheid 7, Vaardigheid 8, Vaardigheid 9, Vaardigheid 10, Vaardigheid 11 en nog 5.",
+          "choices": {
+            "0": "Allemaal",
+            "1": "Vaardigheid 1",
+            "2": "Vaardigheid 2",
+            "3": "Vaardigheid 3",
+            "4": "Vaardigheid 4",
+            "5": "Vaardigheid 5",
+            "6": "Vaardigheid 6",
+            "7": "Vaardigheid 7",
+            "8": "Vaardigheid 8",
+            "9": "Vaardigheid 9",
+            "10": "Vaardigheid 10",
+            "11": "Vaardigheid 11",
+            "12": "Vaardigheid 12",
+            "13": "Vaardigheid 13",
+            "14": "Vaardigheid 14",
+            "15": "Vaardigheid 15",
+            "16": "Vaardigheid 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Klassenmenu openen",
+      "help": "Opent het klassenmenu voor een speler, zoals /class typen doet: de klassen van de modus, gekozen volgens de regels van de modus. “Geopend” is nee bij bots, of als spelers niet kiezen (geen klassen, of de modus deelt ze uit).",
+      "more": "Welke klassen erin staan, en of een keuze meteen telt of pas bij de volgende spawn, bepaalt de klassenlijst van de modus. Daar moet “Hoe spelers er een krijgen” op het menu staan.",
+      "example": "/hero of !hero typen opent het klassenmenu: het eigen woord van je modus ervoor, in de instelling van “Chatcommando”.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "opened": {
+          "label": "Geopend",
+          "help": "Ja als het menu openging."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Kracht toepassen",
+      "help": "Geeft een levende speler een paar seconden een van de krachten uit de Klassenstudio: vertragen, bevriezen, in brand zetten, schild, snelheid, onzichtbaar en meer. “Sterkte” 0 is het gewone. “Door” krijgt de kill bij in brand zetten en vergiftigen, en is degene van wie een knockback wegduwt. Het stopt bij de dood en bij de volgende spawn.",
+      "more": "Wat “Sterkte” betekent: bij Vertragen, Snelheid en Zwaartekracht keer het normale (0,5 is de helft); bij In brand zetten, Vergiftigen en Healen health per seconde; bij Schild het deel van een treffer van voren dat het tegenhoudt (0 tot 1); bij Schadeboost keer de schade; bij Onzichtbaar 1 (onzichtbaar) tot 255 (zichtbaar); bij Dubbele sprong extra sprongen; bij Knockback, Muurklimmen en Jetpack hoe sterk. Knockback gebeurt meteen, wat “Seconden” ook zegt. In een modus met klassen krijgt een speler de klasse 0,2 seconde na het spawnen, en dat wist krachten: begin daar vanaf “Klasse gekozen”, niet vanaf “Speler gespawnd”.",
+      "example": "Als een speler spawnt, wordt “Kracht toepassen” uitgevoerd en het resultaat afgedrukt.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        },
+        "secs": {
+          "label": "Seconden",
+          "help": "Seconden: een getal. Laat leeg om de instelling te gebruiken."
+        },
+        "strength": {
+          "label": "Sterkte",
+          "help": "Sterkte: een getal. Laat leeg om de instelling te gebruiken."
+        },
+        "by": {
+          "label": "Door",
+          "help": "Door: een speler. Optioneel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "done": {
+          "label": "Toegepast",
+          "help": "Toegepast: ja of nee."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kracht",
+          "help": "Kies er een: Vertragen, Bevriezen, In brand zetten, Vergiftigen, Markeren (rode gloed), Knockback, Healen, Snelheid, Schild, Schadeboost, Onzichtbaar, Zwaartekracht en nog 3.",
+          "choices": {
+            "slow": "Vertragen",
+            "freeze": "Bevriezen",
+            "burn": "In brand zetten",
+            "poison": "Vergiftigen",
+            "mark": "Markeren (rode gloed)",
+            "knockback": "Knockback",
+            "heal": "Healen",
+            "speed": "Snelheid",
+            "shield": "Schild",
+            "power": "Schadeboost",
+            "invisible": "Onzichtbaar",
+            "gravity": "Zwaartekracht",
+            "double_jump": "Dubbele sprong",
+            "wall_climb": "Muurklimmen",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Seconden",
+          "help": "Een getal van 0,1 tot 600. Een verbinding in de pin met dezelfde naam gaat voor."
+        },
+        "strength": {
+          "label": "Sterkte",
+          "help": "Een getal van 0 tot 3000. Een verbinding in de pin met dezelfde naam gaat voor."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Krachten wissen",
+      "help": "Beëindigt één kracht bij een speler, of allemaal: van “Kracht toepassen”, de vaardigheid van een klasse of een eigen wapen. Een kracht van een klasse die tot de dood duurt, blijft.",
+      "example": "Als een speler spawnt, wordt “Krachten wissen” uitgevoerd.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kracht",
+          "help": "Kies er een: Allemaal, Vertragen, Bevriezen, In brand zetten, Vergiftigen, Markeren (rode gloed), Healen, Snelheid, Schild, Schadeboost, Onzichtbaar, Zwaartekracht en nog 3.",
+          "choices": {
+            "all": "Allemaal",
+            "slow": "Vertragen",
+            "freeze": "Bevriezen",
+            "burn": "In brand zetten",
+            "poison": "Vergiftigen",
+            "mark": "Markeren (rode gloed)",
+            "heal": "Healen",
+            "speed": "Snelheid",
+            "shield": "Schild",
+            "power": "Schadeboost",
+            "invisible": "Onzichtbaar",
+            "gravity": "Zwaartekracht",
+            "double_jump": "Dubbele sprong",
+            "wall_climb": "Muurklimmen",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Heeft kracht",
+      "help": "Werkt deze kracht nu op de speler? Van “Kracht toepassen”, de vaardigheid van een klasse of een eigen wapen.",
+      "example": "Als een speler spawnt, wordt “Heeft kracht” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Heeft het",
+          "help": "Heeft het: ja of nee."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kracht",
+          "help": "Kies er een: Vertragen, Bevriezen, In brand zetten, Vergiftigen, Markeren (rode gloed), Healen, Snelheid, Schild, Schadeboost, Onzichtbaar, Zwaartekracht, Dubbele sprong en nog 2.",
+          "choices": {
+            "slow": "Vertragen",
+            "freeze": "Bevriezen",
+            "burn": "In brand zetten",
+            "poison": "Vergiftigen",
+            "mark": "Markeren (rode gloed)",
+            "heal": "Healen",
+            "speed": "Snelheid",
+            "shield": "Schild",
+            "power": "Schadeboost",
+            "invisible": "Onzichtbaar",
+            "gravity": "Zwaartekracht",
+            "double_jump": "Dubbele sprong",
+            "wall_climb": "Muurklimmen",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Dichtstbijzijnde hintplek",
+      "help": "De maphint van deze soort die het dichtst bij een positie ligt, en de kant waar hij naartoe kijkt. De plekken zijn de hints van de map (Mapeditor of Navreparatie, Hints); een map zonder hints vindt niets.",
+      "more": "Een plek ligt op vloerhoogte: tel 36 op bij Z om er een speler neer te zetten. Een hint voor één team telt alleen voor dat team; een hint zonder team telt voor allebei.",
+      "example": "Als een ronde start, wordt “Dichtstbijzijnde hintplek” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "pos": {
+          "label": "Positie",
+          "help": "De positie. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Plek",
+          "help": "Plek: een positie of richting (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Kijkrichting",
+          "help": "De kant waar hij naartoe kijkt, in graden (0 als de hint het niet zegt)."
+        },
+        "found": {
+          "label": "Gevonden",
+          "help": "Gevonden: ja of nee."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Soort",
+          "help": "Kies er een: Campplek, Sniperplek, Houdpunt, Knop, Basisplek, Springen, Bukken, Mijdzone.",
+          "choices": {
+            "camp": "Campplek",
+            "sniper": "Sniperplek",
+            "hold": "Houdpunt",
+            "use": "Knop",
+            "base": "Basisplek",
+            "jump": "Springen",
+            "duck": "Bukken",
+            "avoid": "Mijdzone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Kies er een: Elk team, Terroristen, Counter-Terroristen.",
+          "choices": {
+            "any": "Elk team",
+            "t": "Terroristen",
+            "ct": "Counter-Terroristen"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Willekeurige hintplek",
+      "help": "Een van de hints van deze soort op de map, elke keer dat hij gelezen wordt een andere. De plekken zijn de hints van de map (Mapeditor of Navreparatie, Hints); een map zonder hints vindt niets.",
+      "more": "Bewaar de plek in een variabele als je twee keer dezelfde nodig hebt. Een plek ligt op vloerhoogte: tel 36 op bij Z om er een speler neer te zetten.",
+      "example": "Als een ronde start, wordt “Willekeurige hintplek” gelezen en naar de serverconsole geschreven.",
+      "out": {
+        "out": {
+          "label": "Plek",
+          "help": "Plek: een positie of richting (X, Y, Z)."
+        },
+        "found": {
+          "label": "Gevonden",
+          "help": "Gevonden: ja of nee."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Soort",
+          "help": "Kies er een: Campplek, Sniperplek, Houdpunt, Knop, Basisplek, Springen, Bukken, Mijdzone.",
+          "choices": {
+            "camp": "Campplek",
+            "sniper": "Sniperplek",
+            "hold": "Houdpunt",
+            "use": "Knop",
+            "base": "Basisplek",
+            "jump": "Springen",
+            "duck": "Bukken",
+            "avoid": "Mijdzone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Kies er een: Elk team, Terroristen, Counter-Terroristen.",
+          "choices": {
+            "any": "Elk team",
+            "t": "Terroristen",
+            "ct": "Counter-Terroristen"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Alle hintplekken",
+      "help": "Elke maphint van deze soort, als array van posities (leeg als er geen zijn). De plekken zijn de hints van de map (Mapeditor of Navreparatie, Hints); een map zonder hints vindt niets.",
+      "out": {
+        "out": {
+          "label": "Plekken",
+          "help": "Plekken: een lijst posities of richtingen (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Soort",
+          "help": "Kies er een: Campplek, Sniperplek, Houdpunt, Knop, Basisplek, Springen, Bukken, Mijdzone.",
+          "choices": {
+            "camp": "Campplek",
+            "sniper": "Sniperplek",
+            "hold": "Houdpunt",
+            "use": "Knop",
+            "base": "Basisplek",
+            "jump": "Springen",
+            "duck": "Bukken",
+            "avoid": "Mijdzone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Kies er een: Elk team, Terroristen, Counter-Terroristen.",
+          "choices": {
+            "any": "Elk team",
+            "t": "Terroristen",
+            "ct": "Counter-Terroristen"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Warden aangesteld",
+      "help": "Wordt uitgevoerd als een bewaker de warden wordt: gekozen, geclaimd of overgenomen.",
+      "example": "“Warden aangesteld” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: een speler."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Bevel ontvangen",
+      "help": "Wordt uitgevoerd als de gevangenen een bevel krijgen. “Warden” is niemand als de gevangenis het gaf.",
+      "example": "“Bevel ontvangen” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: een speler."
+        },
+        "order": {
+          "label": "Bevel",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide of none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Gevangene kill on sight verklaard",
+      "help": "Wordt uitgevoerd als een gevangene kill on sight wordt: door te rebelleren, of omdat die eruit ligt in een van de spelletjes van de warden.",
+      "example": "“Gevangene kill on sight verklaard” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Gevangene",
+          "help": "Gevangene: een speler."
+        },
+        "why": {
+          "label": "Reden",
+          "help": "Reden: tekst."
+        },
+        "game": {
+          "label": "Spel verloren",
+          "help": "Spel verloren: ja of nee."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill gemaakt",
+      "help": "Wordt uitgevoerd als een bewaker een gevangene doodt die niet kill on sight was.",
+      "example": "“Freekill gemaakt” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "guard": {
+          "label": "Bewaker",
+          "help": "Bewaker: een speler."
+        },
+        "victim": {
+          "label": "Gevangene",
+          "help": "Gevangene: een speler."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Last request gestart",
+      "help": "Wordt uitgevoerd als het duel van de laatste gevangene begint.",
+      "example": "“Last request gestart” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "prisoner": {
+          "label": "Gevangene",
+          "help": "Gevangene: een speler."
+        },
+        "guard": {
+          "label": "Bewaker",
+          "help": "Bewaker: een speler."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette of race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Last request afgelopen",
+      "help": "Wordt uitgevoerd als het duel van een last request voorbij is. “Winnaar” is niemand als geen van beiden won.",
+      "example": "“Last request afgelopen” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "winner": {
+          "label": "Winnaar",
+          "help": "Winnaar: een speler."
+        },
+        "loser": {
+          "label": "Verliezer",
+          "help": "Verliezer: een speler."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: tekst."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Cellen geopend",
+      "help": "Wordt uitgevoerd als de cellen opengaan. “Speler” is wie ze opende, of niemand.",
+      "example": "“Cellen geopend” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "how": {
+          "label": "Hoe",
+          "help": "bot_press, human_press, menu, auto of freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Warden ophalen",
+      "help": "De levende warden, of niemand.",
+      "example": "Als een ronde start, wordt “Warden ophalen” gelezen en naar de serverconsole geschreven.",
+      "out": {
+        "out": {
+          "label": "Warden",
+          "help": "Warden: een speler."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Is rebel",
+      "help": "Is deze gevangene kill on sight? Nee bij bewakers en doden.",
+      "example": "Als een speler spawnt, wordt “Is rebel” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rebel",
+          "help": "Rebel: ja of nee."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Bevel geven",
+      "help": "Geeft de gevangenen een bevel alsof het van de warden komt, en opent eerst de cellen als die daarvoor open moeten. “Positie” is waarheen bij Ga naar, Race en Rood licht (niet verbonden: waar de warden naar kijkt). “Gegeven” is nee als er geen ronde bezig is, tijdens een last request, of zonder warden (Cellen openen en Freeday werken zonder).",
+      "cost": "Hoogstens één bevel per seconde.",
+      "example": "Als een ronde start, wordt “Bevel geven” uitgevoerd en het resultaat afgedrukt.",
+      "in": {
+        "exec": {
+          "help": "Voert deze node uit."
+        },
+        "pos": {
+          "label": "Positie",
+          "help": "De positie. Optioneel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "done": {
+          "label": "Gegeven",
+          "help": "Gegeven: ja of nee."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Bevel",
+          "help": "Kies er een: Cellen openen, Freeday, Blijf waar je bent, Volg de warden, Ga naar, Race, Boksen, Jantje zegt, Rood licht, groen licht, Wie het laatst reageert, Verstoppertje, Bevel intrekken.",
+          "choices": {
+            "open": "Cellen openen",
+            "freeday": "Freeday",
+            "stay": "Blijf waar je bent",
+            "follow": "Volg de warden",
+            "goto": "Ga naar",
+            "race": "Race",
+            "box": "Boksen",
+            "simon": "Jantje zegt",
+            "redlight": "Rood licht, groen licht",
+            "react": "Wie het laatst reageert",
+            "hide": "Verstoppertje",
+            "none": "Bevel intrekken"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Race gestart",
+      "help": "Wordt uitgevoerd als de race begint.",
+      "example": "“Race gestart” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "laps": {
+          "label": "Rondjes",
+          "help": "Rondjes: een getal."
+        },
+        "checkpoints": {
+          "label": "Checkpoints",
+          "help": "Checkpoints: een getal."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Race-checkpoint gepasseerd",
+      "help": "Wordt uitgevoerd als een racer door het volgende checkpoint gaat.",
+      "example": "“Race-checkpoint gepasseerd” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: een getal."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Rondje voltooid",
+      "help": "Wordt uitgevoerd als een racer een rondje afmaakt (ook het laatste).",
+      "example": "“Rondje voltooid” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "lap": {
+          "label": "Rondje",
+          "help": "Rondje: een getal."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Finish gehaald",
+      "help": "Wordt uitgevoerd als een racer over de finish gaat.",
+      "example": "“Finish gehaald” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "place": {
+          "label": "Plaats",
+          "help": "Plaats: een getal."
+        },
+        "secs": {
+          "label": "Seconden",
+          "help": "Seconden: een getal."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Race voorbij",
+      "help": "Wordt uitgevoerd als de race voorbij is. “Winnaar” is niemand als niemand de finish haalde.",
+      "example": "“Race voorbij” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Winnaar",
+          "help": "Winnaar: een speler."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Raceplaats ophalen",
+      "help": "De plaats van een racer, het rondje waarin die zit en de checkpoints die in dat rondje al gepasseerd zijn. 0 als de speler niet meerijdt.",
+      "example": "Als een speler spawnt, wordt “Raceplaats ophalen” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Plaats",
+          "help": "Plaats: een getal."
+        },
+        "lap": {
+          "label": "Rondje",
+          "help": "Rondje: een getal."
+        },
+        "checkpoint": {
+          "label": "Checkpoints",
+          "help": "Checkpoints: een getal."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Eerste zombie gekozen",
+      "help": "Wordt uitgevoerd voor elke eerste zombie als de infectie begint.",
+      "example": "“Eerste zombie gekozen” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: een speler."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Mens geïnfecteerd",
+      "help": "Wordt uitgevoerd als een zombie een mens infecteert. Niet voor de eerste zombies of voor zombies die terugkomen.",
+      "example": "“Mens geïnfecteerd” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "attacker": {
+          "label": "Geïnfecteerd door",
+          "help": "Geïnfecteerd door: een speler."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Mapknop ingedrukt door mens",
+      "help": "Wordt uitgevoerd als een mens een van de knoppen van de map indrukt: de lift of boot roepen, een deur openen.",
+      "example": "“Mapknop ingedrukt door mens” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        },
+        "button": {
+          "label": "Knop",
+          "help": "Knop: een entity (een ding in de map)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Ontsnapping geopend",
+      "help": "Wordt uitgevoerd als het einde van de map wordt getriggerd en niemand meer terugkomt. “Speler” is wie het triggerde, of niemand.",
+      "example": "“Ontsnapping geopend” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Mens ontsnapt",
+      "help": "Wordt uitgevoerd voor elke mens die wist te ontsnappen als de ronde door de ontsnapping gewonnen is.",
+      "example": "“Mens ontsnapt” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "player": {
+          "label": "Speler",
+          "help": "De speler."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "ZE-ronde voorbij",
+      "help": "Wordt uitgevoerd als een Zombie Escape-ronde eindigt: wie won, en waarom.",
+      "example": "“ZE-ronde voorbij” schrijft wat hij levert naar de serverconsole.",
+      "out": {
+        "then": {
+          "help": "Gaat verder als hij klaar is."
+        },
+        "humans": {
+          "label": "Mensen gewonnen",
+          "help": "Mensen gewonnen: ja of nee."
+        },
+        "why": {
+          "label": "Reden",
+          "help": "Reden: tekst."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Is zombie",
+      "help": "Is deze speler een levende zombie?",
+      "example": "Als een speler spawnt, wordt “Is zombie” gelezen en naar de serverconsole geschreven.",
+      "in": {
+        "player": {
+          "label": "Speler",
+          "help": "De speler. Moet verbonden zijn."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: ja of nee."
         }
       }
     }
