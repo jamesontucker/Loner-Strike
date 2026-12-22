@@ -229,19 +229,21 @@ class Client:
             if now - getattr(self, "rel_t", 0) > 5:
                 say("rel stats: reliable packets %d, same body as last %d, bytes %d, lost packets %d, frag %d, split pieces %d" % (self.rel_n, getattr(self, "resent", 0), self.rel_bytes, getattr(self, "lost", 0), getattr(self, "fragn", 0), getattr(self, "splits", 0)))
                 self.rel_t = now
+        # a map change (gamemodes reloads the map for the night's bot profile, a changelevel): the server's
+        # svc_stufftext "reconnect", obeyed as the game does, "new" again over this connection. (Found in the raw
+        # reliable bytes: this client parses no other messages.) In any packet: in the signon it comes in a
+        # fragmented one, but once in the game in a plain reliable one - a person who had just spawned as the
+        # night's map reload began missed it and stayed on the old map, every command lost (r65 bench night)
+        if b'\x09reconnect\n\x00' in body:
+            self.reconnects += 1
+            self.spawncount = None
+            self.frags = {}
+            self.spawned = False
+            say('server asks to reconnect (map change)')
+            self.cmd('new')
+            self.new_at = time.time()
         if w1 & (1 << 30):
             self.fragn = getattr(self, "fragn", 0) + 1
-            # a map change (gamemodes reloads the map for the night's bot profile, a changelevel):
-            # the server's svc_stufftext "reconnect", obeyed as the game does, "new" again over this
-            # connection. (Found in the raw reliable bytes: this client parses no other messages.)
-            if b'\x09reconnect\n\x00' in body:
-                self.reconnects += 1
-                self.spawncount = None
-                self.frags = {}
-                self.spawned = False
-                say('server asks to reconnect (map change)')
-                self.cmd('new')
-                self.new_at = time.time()
         if getattr(self, "voice_dir", None):
             self.voice(body)
         if getattr(self, "hear_words", None):
@@ -373,6 +375,9 @@ def main():
         at, text = part.split(':', 1)
         script.append((float(at), text.strip()))
     spawned_at = None
+    # (what the script sent since the last spawn: sent again after a map change, as a person picks their team and
+    # the game turns voice on again on the new map; the night's own reload included)
+    sent_list, seen_reconnects, extras = [], 0, False
     cmds_pos, cmds_rest = 0, b""
     if a.cmds and os.path.exists(a.cmds):
         cmds_pos = os.path.getsize(a.cmds)
@@ -383,11 +388,18 @@ def main():
         if now - c.last_in > 15:
             say('gone: nothing from the server for 15 s')
             return 2
+        if c.reconnects != seen_reconnects:
+            seen_reconnects = c.reconnects
+            script = sorted(sent_list + script, key=lambda x: x[0])
+            sent_list = []
+            spawned_at = None
         if not c.spawned and c.spawncount is not None:
             c.cmd('spawn %d %d' % (c.spawncount, c.crc))
             c.spawned = True
             if spawned_at is None:
                 spawned_at = now
+            if not extras:
+                extras = True
                 # (as the game does once it's in: voice on, nobody muted; the server sends a bot's voice
                 # only to players listening, gm_botvoice's heard-by. A few seconds in: a command sent with
                 # spawn comes before the client is active and doesn't reach the game)
@@ -401,7 +413,9 @@ def main():
             c.new_at = now
         if spawned_at is not None and c.spawned:
             while script and now - spawned_at >= script[0][0]:
-                text = script.pop(0)[1]
+                item = script.pop(0)
+                sent_list.append(item)
+                text = item[1]
                 c.cmd(text)
                 say('sent', text)
         if a.cmds and os.path.exists(a.cmds) and os.path.getsize(a.cmds) > cmds_pos:

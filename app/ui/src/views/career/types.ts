@@ -89,7 +89,7 @@ export type Career = {
   /** what the bots remember from the Locker room (lockermem.rs) */
   talked?: Talked[];
 };
-export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number]; /** (newer gm_scrim, for the overlay) your side now, your timeouts left, your side's plan ("!" first: one a person called) */ overtime?: number; side?: string; pauses?: number; plan?: string };
+export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number]; /** (newer gm_scrim, for the overlay) your side now, your timeouts left, your side's plan ("!" first: one a person called) */ overtime?: number; side?: string; pauses?: number; plan?: string; /** (newer gm_scrim) your part of the plan now, the plan line's "you: ..." */ you?: string };
 /** The hidden server playing a skipped night (tools/health.rs progress) */
 export type Sim = { run: { phase: string; detail: string; error: string | null }; active: boolean; left: number; fraction: number };
 /** Your game while a night is being played in it: the game itself running (hl.exe), seen since the start, seconds since the start */

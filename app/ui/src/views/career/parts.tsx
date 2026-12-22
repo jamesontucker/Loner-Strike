@@ -332,11 +332,39 @@ export function RangeBar({ label, lo, hi }: { label: string; lo: number; hi: num
 /** Picks a file and hands over its text */
 /** Calls during your night, from the phone or the overlay (role.rs): a suggestion to your caller,
  *  or a call (an overrule when a bot calls) */
-export function CallBox({ c, plans, caller, down }: { c: CareerData; plans: string[]; caller: string; /** the bot caller is dead this round: gm_tactics holds a suggestion till the next one (PL-1, TAC_CALLER_DOWN) */ down?: boolean }) {
+/** Your clan's plans tonight, each side's (/api/career/:id/trail: the plays the night's plan files give your clan
+ *  on its map - a new clan's era book too - the ones a call can run) */
+export function useNightPlans(careerId: string, night?: string): { t: string[]; ct: string[] } | null {
+  const [plans, setPlans] = useState<{ t: string[]; ct: string[] } | null>(null);
+  useEffect(() => {
+    if (!night) return setPlans(null);
+    let gone = false;
+    getJson<{ ok: boolean; t?: string[]; ct?: string[] }>(`/api/career/${encodeURIComponent(careerId)}/trail?night=${encodeURIComponent(night)}`)
+      .then((d) => !gone && setPlans(d.ok ? { t: d.t ?? [], ct: d.ct ?? [] } : null))
+      .catch(() => !gone && setPlans(null));
+    return () => {
+      gone = true;
+    };
+  }, [careerId, night]);
+  return plans;
+}
+
+export function CallBox({ c, plans: known, caller, down, night, side }: { c: CareerData; /** the plans your players know (knows.rs), when tonight's aren't to be had */ plans: string[]; caller: string; /** the bot caller is dead this round: gm_tactics holds a suggestion till the next one (PL-1, TAC_CALLER_DOWN) */ down?: boolean; /** tonight's night: its plans for your side are the list */ night?: string; /** your side now ("T"/"CT"), from the live feed */ side?: string }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
+  const tonight = useNightPlans(c.id, night);
+  // (your side's plays tonight; both sides' before the feed says which; what your players know without them)
+  const sidePlans = tonight ? (side === "T" ? tonight.t : side === "CT" ? tonight.ct : [...tonight.t, ...tonight.ct]) : [];
+  const plans = sidePlans.length ? sidePlans : known;
   const [plan, setPlan] = useState(plans[0] ?? "");
+  // (the list came in after the box opened, or the side changed at half-time: its first play, unless one was typed)
+  const first = plans[0] ?? "";
+  const [seeded, setSeeded] = useState(first);
+  if (first !== seeded) {
+    setSeeded(first);
+    if (!plan || plan === seeded) setPlan(first);
+  }
   const botCalls = caller !== "you";
   const name = c.players.find((p) => p.id === caller)?.name ?? "";
   const key = `career:call:${c.id}`;
