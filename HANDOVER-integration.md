@@ -629,6 +629,9 @@ mapcycle/server.cfg/motd); anything it produces lands before release.
 ## r65b: winfix a38e88937 MERGED -> 0a8009280 (gm_pubserver auto_welcome_for(id, dedicated) = dedicated || id != 1; gm_pubserver_selftest 6/6; amxxpc 1.10 clean; live swap on
 the bench: no window on first join; r65's own amxx restored after). Dedicated: every joiner still welcomed; Career nights never show it (ls_career early return, unchanged).
 Not checkable on the bench: a 2nd real client on a listen game. r65 also: later map no window, normal quit leaves no demoheader.dmf.
+## FINAL PIN Chromium configs all 0 failed (bots 1259/87 skip, hostux 440/60 skip, winbench 254, stab-fix 72, uxc 66, ...). WebKit configs (20:35): 4 reds -> triage agent
+ac2091000f3013ba7 for r65b: career-r5:96 K-21 (.hm-needs not found), skin-reopen-look:109 (access-control pageerror on drafts/skins/discard), bots-tabs:40 (y 222 vs 148 in
+WebKit), nav-hubs:150 (short window sidebar). Others: botchat 8, bot-unsaved 13, r4b15 11, global-look 15, czpass 5, left-out 2, overlay 8, uxc 33.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
