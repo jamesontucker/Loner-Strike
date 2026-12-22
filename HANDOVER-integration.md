@@ -473,6 +473,9 @@ LAN address (lanaddr.rs), c517b0169 overlay Game tab follows the game into your 
 everything takes only what Loner-Strike put in (uncertain files left + named), 1fd4d2804 Linux borderless by default, f0477c695 overlay page Linux row.
 PC 259/0 cargo, Playwright subsets green; Ubuntu .deb pass except "Esc needed a 2nd press once on X11" -> root cause asked (app fix or 20/20 proof).
 Text checks 0 on the merged head. Ubuntu bench stays with linuxfix2 until it reports; then I switch NERV to Windows.
+## CUT RULE (coordinator ~18:00): cut the final pin as soon as voice pack 2e lands (18:30-19:00), with the Esc fix if it's in. Late Esc fix -> merge with
+targeted gates (overlay specs Chromium + WebKit, Linux bench F9/Esc 20/20, full cargo for the touched module; anything outside the overlay = the full
+set again). M4 pass -> one commit, gated by the Tactics proof. BOTH land before the owner's install.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
