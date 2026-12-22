@@ -486,6 +486,10 @@ f14r24a before upd13 (placeholder PACK-SHA). In-game proof: gm_botvoice selftest
 try botvoice_say first, else ls_bot_say (put off/retried); amxxpc clean x5; selftests gm_botvoice 43/0, ages 35/0, gm_botchat 1473/0 (was 1478: asked why).
 ASKED: are voiced caller lines still TYPED in team chat (careerroles nights assert say_team "ok <plan>" etc.; players without voice need the text)?
 Merge after the answers + cargo counts.
+## voiceremake-120 d0982a27a MERGED -> 54037a5c5 (code; pack pin commit comes on top). Caller lines ALWAYS typed via ls_bot_say (put off/retried) and also
+voiced (botvoice_say call 1), never typed twice. Plugins from d0982a27a: gm_botchat 1478/0 x2 (the 1473 was feat14's sma by mistake; branch adds 5 age
+checks), gm_botvoice 43/0, ages 35/0, amxxpc clean x5. cargo botvoice/persona/mcp_route_coverage 61/0/6 ign. WATCH: gm_botchat selftest "the answers to
+one order come close together" failed once in 3 (timing) -> if it shows in the gate, root cause.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
