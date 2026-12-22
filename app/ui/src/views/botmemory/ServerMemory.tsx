@@ -33,7 +33,7 @@ export function ServerMemory({ server, name }: { server: string; name: string })
   };
   return (
     <section className="bm-server-box" aria-label={t("servers.title")}>
-      <SectionHead title={t("servers.title")} />
+      <SectionHead docs="bot-memory" title={t("servers.title")} />
       <div className="panel settings-list">
         <div className="row between setting-line toggle">
           <div>

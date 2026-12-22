@@ -27,6 +27,7 @@ import { useLive, useWatchSpeed, warmMapPicture, type LivePlayer } from "./live/
 import WatchMatch, { SpeedPick } from "./live/WatchMatch";
 import { recentClan } from "./earlier";
 import { CoopTonight } from "./coop/CoopHost";
+import { DocsLink } from "../DocsLink";
 
 export default function MatchNightPage({ view, setView, openTab }: TabProps) {
   const c = view.career;
@@ -145,7 +146,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
               )}
             </div>
           )}
-          {isNext && n.state === "next" && view.waiting === 0 && !closed && !short && <p className="wk-sm wk-golive-note">{t(coachRole ? "night.playNoteCoach" : "night.playNote")}</p>}
+          {isNext && n.state === "next" && view.waiting === 0 && !closed && !short && <p className="wk-sm wk-golive-note">{t(coachRole ? "night.playNoteCoach" : "night.playNote")} <DocsLink to="career-three-ways" what={t("week2.night.title")} /></p>}
         </div>
         {clock?.pace === "realtime" && n.at && n.state === "next" && <div className="wk-shotc">{n.at > clock.now ? until(n.at, clock.now) : t("clock.onNow")}<small>{when(n.at)}</small></div>}
       </section>

@@ -166,7 +166,7 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
   if (!d)
     return (
       <div className="stack narrow match">
-        <SectionHead title={t("matchMode")} />
+        <SectionHead docs="match-mode" title={t("matchMode")} />
         {error ? <LoadError text={error} onRetry={() => (setError(""), refresh())} /> : <Skeleton rows={6} />}
       </div>
     );
@@ -180,7 +180,7 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
       <MatchSettings s={d.settings} save={save} target={target} />
       <History matches={d.matches} />
       <section>
-        <SectionHead title={t("commands.title")} note={t("commands.note")} />
+        <SectionHead docs="commands-match" title={t("commands.title")} note={t("commands.note")} />
         <dl className="match-commands">
           {COMMANDS().map(([c, what]) => (
             <div key={c}>
@@ -213,7 +213,7 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
   if (!on) {
     return (
       <section>
-        <SectionHead title={t("now")} />
+        <SectionHead docs="match-mode" title={t("now")} />
         <div className="panel match-now">
           <p>{t("off.text")}</p>
           {d.installed && (
@@ -226,7 +226,7 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
   if (!s) {
     return (
       <section>
-        <SectionHead title={t("now")} />
+        <SectionHead docs="match-mode" title={t("now")} />
         {d.plugin ? (
           <p className="panel match-now muted">{local ? t("notRunningGame") : t("notRunningServer")}</p>
         ) : (
@@ -240,7 +240,7 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
   const spec = s.players.filter((p) => p.team === "SPEC");
   return (
     <section>
-      <SectionHead title={tr("match:now")} note={s.map ? tr("match:onMap", { map: s.map }) : undefined} />
+      <SectionHead docs="match-mode" title={tr("match:now")} note={s.map ? tr("match:onMap", { map: s.map }) : undefined} />
       <div className="panel match-now">
         <div className="match-phase">
           <span className={`match-tag ${s.paused ? "paused" : s.phase}`}>{s.paused ? "Paused" : PHASE()[s.phase]}</span>

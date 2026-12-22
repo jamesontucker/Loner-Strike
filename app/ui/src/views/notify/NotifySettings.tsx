@@ -10,6 +10,7 @@ import { useNav } from "../../store";
 import { serverText, tr, useT } from "../../i18n";
 import { BusyButton, Switch, useToast } from "../../ui";
 import "./notify.css";
+import { DocsLink } from "../DocsLink";
 
 export type NotifyKind = { id: string; on: boolean; preset: boolean; set: boolean };
 export type NotifySettings = { on: boolean; kinds: Record<string, boolean>; quietOn: boolean; quietFrom: number; quietTo: number; backgroundOnly: boolean; batch: boolean; idleNudge: boolean; tray: boolean };
@@ -103,7 +104,9 @@ export function CareerNotifySettings() {
   const platform = info?.platform ?? "";
   return (
     <div className="career-notify" id="settings-career-notify">
-      <h3 className="notify-h">{t("careerNotify.title")}</h3>
+      <h3 className="notify-h">
+        {t("careerNotify.title")} <DocsLink to="career-notifications" what={t("careerNotify.title")} />
+      </h3>
       <p className="muted notify-lead">{t("careerNotify.note")}</p>
       {/* (both open something on the computer's screen: never from the phone, F7-02) */}
       {info && ON_THIS_COMPUTER && isMac(platform) && info.permission === "denied" && (

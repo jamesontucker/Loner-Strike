@@ -17,6 +17,7 @@ import { useReplay } from "../career/weekKit";
 import "../career/career.css";
 import "../career/week.css";
 import "./coach.css";
+import { DocsLink } from "../DocsLink";
 
 type Death = { t: number; of: string; by: string; gun: string; hs: boolean; place: string; ours: boolean; traded: boolean; odd: string };
 type Side = { he: number; flash: number; smoke: number; he_dmg: number; value: number; money: number; buy: number; alive: number; traded: number; plan: string };
@@ -46,6 +47,7 @@ export default function Reviews() {
           <h2>{t("page.title")}</h2>
           <p className="wk-dim">{t("page.intro")}</p>
         </div>
+        <DocsLink to="coach" what={t("page.title")} small={false} />
       </section>
       {q.isError && !v ? (
         <p className="panel">{t("page.loadFailed")} <button type="button" className="link inline" onClick={() => void q.refetch()}>{t("page.retry")}</button></p>

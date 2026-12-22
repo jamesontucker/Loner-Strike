@@ -569,7 +569,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
         <section>
           <PlayLinks />
           <OverlayKeyLine />
-          <SectionHead docs="playing" title={t("live.gameMode")} />
+          <SectionHead docs="game-modes" title={t("live.gameMode")} />
           <CoachRecordingNote />
           <div className="panel row between now-mode">
             <div className="now-mode-what">
@@ -627,7 +627,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
       )}
       {!own && (
         <section>
-          <SectionHead docs="playing" title={t("live.gameMode")} note={<>{t("live.reloads")} <ModesNote /></>}>{getMoreModes()}</SectionHead>
+          <SectionHead docs="game-modes" title={t("live.gameMode")} note={<>{t("live.reloads")} <ModesNote /></>}>{getMoreModes()}</SectionHead>
           {/* the mode playing: its maps this server doesn't have, and the copy running for them, over the cards */}
           {ON_THIS_COMPUTER && <ModeMapsMissing server={tk} mode={st.mode} modeName={now ? modeName(now) : st.mode} serverMaps={maps} />}
           <ModeCards live modes={data.modes} current={st.mode} busy={modeBusy} onPick={(id) => { const m = data.modes.find((x) => x.id === id); if (m) setSwitching(m); }} />

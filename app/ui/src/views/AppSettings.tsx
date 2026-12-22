@@ -553,7 +553,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
         {on("setup") && (
           <section className={litClass("setup")} id="settings-setup">
-            <SectionHead title={t("setup.title")} note={t("setup.note")} />
+            <SectionHead docs="what-setup-installs" title={t("setup.title")} note={t("setup.note")} />
             <div className="panel row between">
               <p className="muted">{t("setup.backedUp")}</p>
               {ON_THIS_COMPUTER ? (
@@ -593,7 +593,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         {on("backup") && (
           <>
             <section id="settings-backup" className={litClass("backup")}>
-              <SectionHead title={t("backup.title")} note={t("backup.note")} />
+              <SectionHead docs="backups" title={t("backup.title")} note={t("backup.note")} />
               {ON_THIS_COMPUTER ? (
                 <div className="panel settings-list">
                   <div className="row between setting-line">
@@ -629,7 +629,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
         {on("storage") && (
           <section id="settings-storage" className={litClass("storage")}>
-            <SectionHead title={t("storage.title")} />
+            <SectionHead docs="where-files" title={t("storage.title")} />
             <div className="panel settings-list">
               {storageQ.isError && !storage && <LoadError text={t("storage.loadFailed")} onRetry={() => storageQ.refetch()} />}
               <div className="row between setting-line">
@@ -665,7 +665,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
                 </div>
                 <div className="row">
                   <BusyButton busy={busy("app:diagnostics")} label={t("help.copy")} busyLabel={t("help.collecting")} onClick={copyDiagnostics} />
-                  <a className="btn" href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">{t("help.docs")}</a>
+                  <a className="btn" href="https://lonerstrike.com/docs#something-wrong" target="_blank" rel="noreferrer">{t("help.docs")}</a>
                   <a className="btn" href="https://github.com/jamesontucker/Loner-Strike/issues" target="_blank" rel="noreferrer">{t("help.report")}</a>
                 </div>
               </div>
@@ -891,7 +891,7 @@ function PrivacySection({ className }: { className?: string }) {
   const v = q.data;
   return (
     <section className={className} id="settings-privacy">
-      <SectionHead title={tr("botmemory:privacy.title")} />
+      <SectionHead docs="bots-remember" title={tr("botmemory:privacy.title")} />
       <div className="panel settings-list">
         <div className="row between setting-line">
           <div>

@@ -1100,11 +1100,11 @@ export function ServerPage(props: {
           {tab === "addons" && !data && setUpBeforeStart && <Addons data={null} refresh={refresh} />}
           {/* AI Conversation: each server its own switch (the owner's) */}
           {tab === "match" && data && (
-            <SettingsPage docs="pages" title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
+            <SettingsPage docs="live-pages" title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
               <MatchButtons refresh={refresh} />
             </SettingsPage>
           )}
-          {tab === "fun" && data && <SettingsPage docs="pages" title={tr("servers:serverPage.funEffects")} note={FUN_NOTE(data)} data={data} cat={3} refresh={refresh} pickMode />}
+          {tab === "fun" && data && <SettingsPage docs="live-pages" title={tr("servers:serverPage.funEffects")} note={FUN_NOTE(data)} data={data} cat={3} refresh={refresh} pickMode />}
           {tab === "addons" && data && <Addons data={data} refresh={refresh} />}
           {tab === "players" && data && <Players data={data} refresh={refresh} />}
           {tab === "mods" && (

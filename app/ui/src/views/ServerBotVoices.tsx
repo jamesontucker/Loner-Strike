@@ -135,7 +135,7 @@ export function ServerBotVoices({ server }: { server: ServerInfo }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [saving]);
 
-  const head = <SectionHead title={tr("bots:botVoices.title")} note={tr("bots:serverVoices.note")} />;
+  const head = <SectionHead docs="bot-voices" title={tr("bots:botVoices.title")} note={tr("bots:serverVoices.note")} />;
   if (failed && !st) return <section aria-label={tr("bots:botVoices.title")}>{head}<LoadError text={failed} onRetry={load} /></section>;
   if (!st) return <section aria-label={tr("bots:botVoices.title")}>{head}<Skeleton rows={2} /></section>;
   if (!st.linux || !st.pack || !st.live)

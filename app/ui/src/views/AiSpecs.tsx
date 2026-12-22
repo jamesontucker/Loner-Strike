@@ -6,6 +6,7 @@
 import { hasText, tr } from "../i18n";
 import { size } from "./SmarterChat";
 import { useFeatures, machineParts, type Features } from "./Downloads";
+import { DocsLink } from "./DocsLink";
 
 export type SpecKey = "orders_small" | "orders_big" | "ai_light" | "ai_full" | "voices_pack" | "voices_live" | "speech_base" | "speech_small";
 type Need = { threads: number; ramGb: number; vramGb: number; gpu: "no" | "optional" | "needed"; estimated: boolean };
@@ -69,6 +70,7 @@ export function AiSpecs({ k, bare }: { k: SpecKey; bare?: boolean }) {
             </>
           )}
         </dl>
+        <p className="ai-specs-docs"><DocsLink to="ai-specs" what={name} /></p>
       </details>
     </div>
   );

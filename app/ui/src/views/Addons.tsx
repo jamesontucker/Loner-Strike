@@ -35,7 +35,7 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="mods-and-sounds" title={tr("misc:addons.title")} note={saved ? `${tr("misc:addons.everyMode")} ${savedNoteNow()}` : tr("misc:addons.note")} />
+        <SectionHead docs="mods-page" title={tr("misc:addons.title")} note={saved ? `${tr("misc:addons.everyMode")} ${savedNoteNow()}` : tr("misc:addons.note")} />
         {needsRestart && (
           <Banner action={<BusyButton className="btn primary" busy={busy("restartmap")} label={tr("misc:addons.restartMap")} busyLabel={tr("misc:addons.restarting")} onClick={() => once(key("restartmap"), () => run("gm_restartmap"), tr("misc:addons.restartingMap"))} />}>
             {tr("misc:addons.restartToApply")}

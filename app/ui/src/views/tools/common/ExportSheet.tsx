@@ -8,6 +8,7 @@ import { BusyButton, Sheet, useToast } from "../../../ui";
 import { errorText, get, post } from "./api";
 import { serverText, tr, type Vars } from "../../../i18n";
 import "./exportSheet.css";
+import { DocsLink } from "../../DocsLink";
 const tx = (k: string, v?: Vars) => tr(`export.${k}`, v, "toolsCommon");
 
 export type ExportKind = "mode" | "weapon" | "class" | "creature";
@@ -92,7 +93,7 @@ export function ExportSheet({ kind, name, onClose }: { kind: ExportKind; name: s
     <Sheet className="sheet wide ex-sheet" label={tx("title")} onClose={busy ? undefined : onClose}>
       <div className="sheet-body">
         <h2>{tx("title")}</h2>
-        <p className="muted">{tx("intro")}</p>
+        <p className="muted">{tx("intro")} <DocsLink to="export-any-server" what={tx("title")} /></p>
         {q.isPending ? (
           <p className="muted">
             <span className="spinner" aria-hidden="true" /> {tx("looking")}

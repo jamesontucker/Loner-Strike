@@ -394,7 +394,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
 export function DownloadsSection({ kept }: { kept?: ReactNode }) {
   return (
     <>
-      <SectionHead title={td("page.title")} note={td("page.note")} />
+      <SectionHead docs="specs" title={td("page.title")} note={td("page.note")} />
       <DownloadsFeatures kept={kept} />
     </>
   );

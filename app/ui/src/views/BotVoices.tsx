@@ -12,6 +12,7 @@ import { BusyButton, Info, Switch, useConfirm, useToast } from "../ui";
 import { fmtFixed, fmtLanguage, fmtList, serverText, tr } from "../i18n";
 import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
 import { LiveDownloadActs, liveWait, type Wait } from "./Downloads";
+import { DocsLink } from "./DocsLink";
 
 type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "testing" | "starting" | "measuring" | "ready" | "slow" | "paused" | "card-stopped" | "failed";
 export type BvInfo = {
@@ -111,7 +112,9 @@ export function BotVoices({ talk }: { talk?: ReactNode } = {}) {
 
   const frame = (body: ReactNode) => (
     <section className="settings-group talk-block" aria-label={tr("bots:botVoices.title")}>
-      <h3>{tr("bots:botVoices.title")}</h3>
+      <h3>
+        {tr("bots:botVoices.title")} <DocsLink to="bot-voices" what={tr("bots:botVoices.title")} />
+      </h3>
       <p className="muted small-note">
         {tr("bots:botVoices.note")} <Info text={tr("bots:botVoices.info")} />
       </p>

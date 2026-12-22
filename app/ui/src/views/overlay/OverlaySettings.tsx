@@ -111,7 +111,7 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
 
   return (
     <>
-      <SectionHead title={t("overlay.title")} note={t("overlay.note")}>
+      <SectionHead docs="overlay" title={t("overlay.title")} note={t("overlay.note")}>
         <OpenOverlayButton />
       </SectionHead>
       <div className="panel settings-list overlay-settings">
