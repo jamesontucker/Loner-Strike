@@ -141,7 +141,7 @@
       "orders_big": {
         "name": "Order understanding (big)",
         "short": "Understands more. Best with a graphics card with 2 GB free, or an Apple chip with 16 GB.",
-        "min": "A processor with AVX2, 4 threads and 8 GB of memory; 1.3 GB of disk.",
+        "minDisk": "A processor with AVX2, 4 threads and 8 GB of memory; {{disk}} of disk.",
         "rec": "A graphics card with 2 GB free (about 40 ms an order), or an Apple chip with 16 GB. On a processor alone it takes 0.6 to 1.3 s.",
         "weaker": "It's picked only where it answers in about a second; elsewhere the small one is used, and an order not understood in 1.5 s goes to the phrase matcher."
       },
@@ -162,7 +162,7 @@
       "voices_pack": {
         "name": "Bot voices (the voice pack)",
         "short": "Works on any computer: the lines are made ahead.",
-        "min": "Any computer; 53 MB of disk.",
+        "minDisk": "Any computer; {{disk}} of disk.",
         "rec": "Any computer.",
         "weaker": "Nothing to run: the lines are played as they are."
       },

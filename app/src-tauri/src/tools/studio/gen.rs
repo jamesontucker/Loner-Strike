@@ -2475,7 +2475,7 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             let ammo = if v.data_source(id, "ammo").is_some() { format!("clamp(floatround({}), 0, 250)", inp("ammo", "number")) } else { (gen.num(n, def, "ammo").round() as i64).to_string() };
             let give = if wired { format!("lsg_give_named({p}, {w}, {ammo})") } else { format!("ls_give_weapon({p}, {w}, {ammo})") };
             if debug {
-                b.line(format!("\tif ({give})\n\t{}\n\telse\n\t\t{}", exit("given"), err(if wired { "Not given: that player is dead, already has one, or that isn't a weapon's name." } else { "Not given: that player is dead or already has one." })));
+                b.line(format!("\tif ({give})\n\t{}\n\telse\n\t\t{}", exit("given"), err(if wired { "Not given: that player is dead, already has one, or that isn't a weapon's name." } else if custom.is_some() { "Not given: that player is dead, or this server has no such custom weapon (Weapon Studio's plugin isn't running, or the weapon isn't in this game)." } else { "Not given: that player is dead or already has one." })));
             } else {
                 b.line(format!("\t{give}"));
             }
@@ -3673,12 +3673,23 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
                 "bots.tag" => format!("\"role %d %s\", {}, {}", inp("player", "player"), pawn_str(&name_text(gen.text(n, def, "tag")))),
                 "bots.friends" => format!("\"friend %s %s %d\", {}, {}, {}", who("a", "a_tag", "a_player"), who("b", "b_tag", "b_player"), bool01(&inp("on", "bool"))),
                 "bots.layer" => format!("\"layer %s %s %d\", {}, {}, {}", who("who", "tag", "player"), pawn_str(match gen.choice(n, def, "layer") { "below" => "below", "high" => "high", "-" => "-", _ => "surface" }), infl()),
+                // (hunt: the brain's own hunt order - toward the player's live position, wherever they
+                // go; the hunted one, if it's one of the bots, doesn't hunt itself)
+                "bots.goal" if gen.choice(n, def, "kind") == "hunt" => {
+                    format!("\"hunt %s %d %d %d %d\", {}, {}, clamp(floatround({}), 0, 100), max(floatround({}), 1), {}", who("who", "tag", "player"), inp("at", "entity"), num("prio"), num("secs"), infl())
+                }
                 "bots.goal" => {
                     let kind = match gen.choice(n, def, "kind") { "capture" => "capture", "use" => "use", "loot" => "loot", "go_hold" => "go_hold", _ => "defend" };
                     let at = inp("at", "entity");
                     format!("\"goal %s {kind} %s %d %d %d %d %d\", {}, lsg_ptext({at}), {at}, clamp(floatround({}), 0, 100), max(floatround({}), 1), {}, {}", who("who", "tag", "player"), num("prio"), num("secs"), gen.num(n, def, "radius").round().clamp(8.0, 4000.0) as i64, infl())
                 }
-                "bots.goal_clear" => format!("\"goal_clear %s %s\", {}, {}", who("who", "tag", "player"), pawn_str(match gen.choice(n, def, "kind") { "defend" => "defend", "capture" => "capture", "use" => "use", "loot" => "loot", "go_hold" => "go_hold", _ => "0" })),
+                "bots.goal_clear" => format!("\"goal_clear %s %s\", {}, {}", who("who", "tag", "player"), pawn_str(match gen.choice(n, def, "kind") { "defend" => "defend", "capture" => "capture", "use" => "use", "loot" => "loot", "go_hold" => "go_hold", "hunt" => "hunt", _ => "0" })),
+                // (a pickup: Price is its weight 0-100, Order what it is - 0 an item, 1 a weapon, 2 health;
+                // the brain's pickup errand, not a purchase)
+                "bots.offer" if gen.choice(n, def, "kind") == "pickup" => {
+                    let at = inp("at", "entity");
+                    format!("\"offer %s pickup %s %d %d %d %d\", {}, lsg_ptext({at}), {at}, clamp(floatround({}), 0, 100), {}, {}", who("who", "tag", "player"), num("cost"), gen.num(n, def, "order").round().clamp(0.0, 2.0) as i64, infl())
+                }
                 "bots.offer" => {
                     let kind = match gen.choice(n, def, "kind") { "bench" => "bench", "box" => "box", "trap" => "trap", "turret" => "turret", _ => "perk" };
                     let at = inp("at", "entity");
@@ -3692,7 +3703,14 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
                     }
                 }
             };
-            check(&mut b, comps, "gm_components isn't running on this server.", &[format!("\tif (!lsg_hint(fmt({line})))"), if debug { format!("\t\tlsd_error({i}, \"This server's bot brain doesn't take hints (ls_mode).\")\n\t\telse\n\t\t\tlsd_exit({i}, \"told\")") } else { "\t\t{}".into() }]);
+            // (a hunt is for a player: anything else - a creature, a prop - the brain turns down)
+            let hunt = def.kind == "bots.goal" && gen.choice(n, def, "kind") == "hunt";
+            let (cond, why) = if hunt {
+                (format!("{comps} || !lsg_ok({})", inp("at", "entity")), "Not done: Hunt follows a player, and At isn't one (or gm_components isn't running on this server).")
+            } else {
+                (comps.to_string(), "gm_components isn't running on this server.")
+            };
+            check(&mut b, &cond, why, &[format!("\tif (!lsg_hint(fmt({line})))"), if debug { format!("\t\tlsd_error({i}, \"This server's bot brain doesn't take hints (ls_mode).\")\n\t\telse\n\t\t\tlsd_exit({i}, \"told\")") } else { "\t\t{}".into() }]);
             then_line(&mut b, "then");
         }
         "creature.spawn" => {
@@ -9034,6 +9052,76 @@ mod tests {
         // (Spawn Interactable's Entity is kept in its output slot: the spawn outcome standard)
         assert!(src.contains("ls_interactable_offer(") && src.contains("bots=1"), "{src}");
         assert!(!src.contains("offer %s trap"), "not the brain's price offer");
+    }
+
+    /// Bots: Goal's Hunt is the brain's hunt order on that player (not a defend at where they stood),
+    /// Bots: Clear Goals takes hunts back by kind, and Bots: Offer's pickup is the brain's pickup
+    /// errand (Price its weight 0-100, Order what it is) - not a perk bought for Price.
+    #[test]
+    fn bots_hunt_and_pickup_emit_what_they_say() {
+        let g = serde_json::json!({
+            "schema": "loner-strike/graph", "version": 3, "mode": {"id": "hunt_pick", "name": "Hunt and pick up"},
+            "variables": [],
+            "nodes": [
+                {"id": "s", "type": "event.player_spawned"},
+                {"id": "h", "type": "bots.goal", "params": {"kind": "hunt", "prio": 70, "secs": 3600, "radius": 64}},
+                {"id": "c", "type": "bots.goal_clear", "params": {"kind": "hunt"}},
+                {"id": "pk", "type": "flow.pick_entity", "params": {"by": "class", "name": "info_player_deathmatch"}},
+                {"id": "o", "type": "bots.offer", "params": {"kind": "pickup", "cost": 160, "order": 7}},
+                {"id": "p", "type": "bots.offer", "params": {"kind": "perk", "cost": 2500, "order": 3}}
+            ],
+            "edges": [
+                {"id": "w1", "from": {"node": "s", "pin": "then"}, "to": {"node": "h", "pin": "exec"}},
+                {"id": "w2", "from": {"node": "s", "pin": "player"}, "to": {"node": "h", "pin": "at"}},
+                {"id": "w3", "from": {"node": "h", "pin": "then"}, "to": {"node": "c", "pin": "exec"}},
+                {"id": "w4", "from": {"node": "c", "pin": "then"}, "to": {"node": "pk", "pin": "exec"}},
+                {"id": "w5", "from": {"node": "pk", "pin": "then"}, "to": {"node": "o", "pin": "exec"}},
+                {"id": "w6", "from": {"node": "pk", "pin": "entity"}, "to": {"node": "o", "pin": "at"}},
+                {"id": "w7", "from": {"node": "o", "pin": "then"}, "to": {"node": "p", "pin": "exec"}},
+                {"id": "w8", "from": {"node": "pk", "pin": "entity"}, "to": {"node": "p", "pin": "at"}}
+            ]
+        });
+        let g = super::super::graph::from_value(g).unwrap();
+        assert!(!has_errors(&validate(&g)), "{:#?}", validate(&g));
+        let src = generate(&g, false).source;
+        // hunt: ls_mode hunt <who> <target> <prio> <secs> <influence>, only for a player
+        assert!(src.contains("lsg_hint(fmt(\"hunt %s %d %d %d %d\", lsg_who(0, 0, \"\"), "), "{src}");
+        assert!(src.contains(", clamp(floatround(70.0), 0, 100), max(floatround(3600.0), 1), clamp(floatround(50.0), 0, 100)"), "{src}");
+        assert!(src.contains("if (!(!ls_components_running() || !lsg_ok("), "a hunt only for a player: {src}");
+        assert!(!src.contains(" defend %s") && !src.contains("\"goal %s"), "no Goal other than the hunt here: {src}");
+        // Clear Goals: Hunt
+        assert!(src.contains("lsg_hint(fmt(\"goal_clear %s %s\", lsg_who(0, 0, \"\"), \"hunt\"))"), "{src}");
+        // pickup: weight clamped to 0-100, what it is 0-2
+        assert!(src.contains("lsg_hint(fmt(\"offer %s pickup %s %d %d %d %d\", lsg_who(0, 0, \"\"), lsg_ptext("), "{src}");
+        assert!(src.contains(", clamp(floatround(160.0), 0, 100), 2, clamp(floatround(50.0), 0, 100)))"), "{src}");
+        // a perk is still a perk, bought for its Price, Order kept
+        assert!(src.contains("lsg_hint(fmt(\"offer %s perk %s %d %d %d %d\", lsg_who(0, 0, \"\"), lsg_ptext(") && src.contains(", max(floatround(2500.0), 0), 3, "), "{src}");
+        // the debugger says why a hunt wasn't sent
+        let dbg = generate(&g, true).source;
+        assert!(dbg.contains("Hunt follows a player, and At isn't one"), "{dbg}");
+        // every kind of Clear Goals is one the brain knows (goal_clear's kinds are Goal's)
+        let reg = registry();
+        let kinds = |t: &str| reg.get(t).unwrap().param("kind").unwrap().choices.iter().map(|c| c.0.clone()).collect::<Vec<_>>();
+        for k in kinds("bots.goal") {
+            assert!(kinds("bots.goal_clear").contains(&k), "Clear Goals has no {k}");
+        }
+    }
+
+    /// The example premades with bots in them (Hot Potato, Health Pack, Weapon Pickup) tell the brain
+    /// what their notes say: the holder hunted, the packs offered as pickups (health 2, a weapon 1).
+    #[test]
+    fn starter_bot_premades_hunt_and_offer_pickups() {
+        let g = parse(include_str!("testdata/starter_library_a.graph.json")).unwrap();
+        // (a Macro's nodes are in the plugin once for each use)
+        let offers = super::super::expand::expand(&g).graph.nodes.iter().filter(|n| n.kind == "bots.offer").count();
+        assert!(offers >= 2, "Health Pack and Weapon Pickup offer themselves");
+        for debug in [false, true] {
+            let src = generate(&g, debug).source;
+            assert!(src.contains("\"hunt %s %d %d %d %d\""), "Hot Potato hunts its holder");
+            assert_eq!(src.matches("\"offer %s pickup %s %d %d %d %d\"").count(), offers, "every offer in it is a pickup");
+            assert!(src.contains("), 0, 100), 2, ") && src.contains("), 0, 100), 1, "), "health is 2, a weapon 1");
+            assert!(!src.contains("offer %s perk") && !src.contains("goal %s defend"), "nothing bought, nothing defended");
+        }
     }
 
     /// A mode with component nodes loads gm_components (mod.rs writes it into its plugins list);

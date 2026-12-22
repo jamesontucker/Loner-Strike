@@ -78,8 +78,9 @@ pub(super) fn problems(g: &Graph, v: &View) -> Vec<Problem> {
                 p.push(Problem::warn(Some(id), &Msg::new("studio.check.w1.radiusZero", "Radius is 0: the point is always the center.").en()).pin("radius"));
             }
             "flow.multi_gate" => {
-                let count = num(n, "count").round().clamp(1.0, 8.0);
-                if num(n, "start") >= count {
+                // (its outputs as the node has them: Outputs, 1 to 32 - what the plugin is made from)
+                let count = v.exec_outs(id).len().clamp(1, 32);
+                if num(n, "start").round() >= count as f64 {
                     p.push(Problem::warn(Some(id), Msg::new("studio.check.w1.startPastLastOutput", "Start index is past the last output (Out {{last}}): it starts at Out {{last}}.").arg("last", count as i64 - 1).en()));
                 }
             }

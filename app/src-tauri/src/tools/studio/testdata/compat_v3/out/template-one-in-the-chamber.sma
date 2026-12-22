@@ -3445,9 +3445,9 @@ lsg_n45(ctx[])
 // Bots: Goal (chase)
 lsg_n46(ctx[])
 {
-	if (!(!ls_components_running()))
+	if (!(!ls_components_running() || !lsg_ok(ctx[12])))
 	{
-		if (!lsg_hint(fmt("goal %s defend %s %d %d %d %d %d", lsg_who(3, ctx[11], ""), lsg_ptext(ctx[12]), ctx[12], clamp(floatround(80.0), 0, 100), max(floatround(11.0), 1), 200, clamp(floatround(50.0), 0, 100))))
+		if (!lsg_hint(fmt("hunt %s %d %d %d %d", lsg_who(3, ctx[11], ""), ctx[12], clamp(floatround(80.0), 0, 100), max(floatround(11.0), 1), clamp(floatround(50.0), 0, 100))))
 			{}
 	}
 }

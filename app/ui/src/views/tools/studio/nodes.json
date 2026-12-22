@@ -1844,7 +1844,7 @@
    "type": "player.give_weapon",
    "title": "Give Weapon",
    "category": "Players",
-   "help": "Gives a living player a weapon and spare bullets. Does nothing for a dead player, or one who already has that weapon (the debugger marks that). A weapon's name can be wired in (from a data table, say): ak47, deagle, knife...",
+   "help": "Gives a living player a weapon and spare bullets: a stock one, or a custom one from Weapon Studio (lsw:name). Nothing for a dead player, or for one who already has that stock weapon (the debugger marks both). A weapon's name can be wired in (from a data table, say): ak47, deagle, knife, lsw:plasma_rifle...",
    "inputs": [
     {
      "id": "exec",
@@ -14574,7 +14574,7 @@
    "type": "bots.goal",
    "title": "Bots: Goal",
    "category": "Bots",
-   "help": "Gives bots something to do at an entity: defend or capture it, use it (hold USE), loot it, or go and hold there, with a priority (0-100), for some seconds, within a radius. Personality influence: 0 they obey exactly; 50 as usual; 100 each bot's personality and skill decide (a careful one may turn a risky job down, a slow one starts later).",
+   "help": "Gives bots something to do at an entity: defend or capture it, use it (hold USE), loot it, or go and hold there, with a priority (0-100), for some seconds, within a radius. Or hunt a player: wire the player into At, and they go after them wherever they go (the hunted one, if it's a bot, doesn't hunt itself). Personality influence: 0 they obey exactly; 50 as usual; 100 each bot's personality and skill decide (a careful one may turn a risky job down, a slow one starts later).",
    "inputs": [
     {
      "id": "exec",
@@ -14682,7 +14682,7 @@
       ],
       [
        "hunt",
-       "Hunt it (a player or creature, wherever it goes)"
+       "Hunt them (a player, wherever they go)"
       ]
      ]
     },
@@ -14811,6 +14811,10 @@
       [
        "go_hold",
        "Go and hold"
+      ],
+      [
+       "hunt",
+       "Hunt"
       ]
      ]
     }
@@ -14821,7 +14825,7 @@
    "type": "bots.offer",
    "title": "Bots: Offer",
    "category": "Bots",
-   "help": "Tells bots something here can be bought or used for a price (a perk, an upgrade bench, a mystery box, a trap, a turret spot); they take it like a person would, when they can afford it and it's calm. Personality influence: 0 they obey exactly; 50 as usual; 100 each bot's personality and skill decide (a careful one may turn a risky job down, a slow one starts later).",
+   "help": "Tells bots something here can be bought or used for a price (a perk, an upgrade bench, a mystery box, a trap, a turret spot); they take it like a person would, when they can afford it and it's calm. Or something to press E on, or a pickup they walk over (no price: health when they're hurt, a weapon when they have no main gun, anything else by its weight). Personality influence: 0 they obey exactly; 50 as usual; 100 each bot's personality and skill decide (a careful one may turn a risky job down, a slow one starts later).",
    "inputs": [
     {
      "id": "exec",
@@ -30706,7 +30710,7 @@
      "kind": "number",
      "default": 0,
      "min": 0,
-     "max": 7
+     "max": 31
     }
    ],
    "keywords": "round robin cycle rotate sequence each"
@@ -32587,7 +32591,7 @@
    "type": "cls.on_chosen",
    "title": "On Class Chosen",
    "category": "Classes",
-   "help": "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.",
+   "help": "Runs as a player's class (Class Studio) is applied: at each spawn with one (picked from the menu or handed out by the mode), a pick or class changer that counts at once, and Set Class (at once for a living player, at the next spawn for a dead one). A Set Class in this flow runs it again. Leave the class name empty for any.",
    "inputs": [],
    "outputs": [
     {
