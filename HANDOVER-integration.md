@@ -465,6 +465,9 @@ revert/add lands before the install.
 ## WebKit shard 1 leftovers on head: bots-tabs :40 8/8, coach-reviews :173 8/8, editor-flatperf :64 8/8, class-studio-page Tab 5/5 (pass on head);
 editor-lost-press :80/:211/:126 test-only fix cd33bb973 (openWithBox reload's in-flight fetches reported as access-control pageerrors; ignored only
 while that setup settles; 60/60 under load) -> MERGED.
+## tactics5 wave-C3 on f5b: contra CT CONFIRMED (plain 58.9 vs book 50.6% T, 8.3 better SE 4.2; pooled C2+C3 7.1 better SE 3.0) -> no revert. mirage CT site
+holds pass in one wave (book 1.7 worse SE 4.2; one low lane; was 10.1 worse on brain-r) -> commit dd890285b on tactics5-120 (de_mirage.lsp + PROVEN) HELD
+until wave-M4 (8+8 lanes, 960 r/arm, ~18:35) says "merge"; else mirage stays on the fallback.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
