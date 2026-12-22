@@ -679,6 +679,17 @@ whole files 10x with logging + the play set with traces running.
 - Merged r65b-wk 218e676bf as 327d33863: career-feel:74/:155 and career-notify:242 (WebKit) wait for networkidle before the reload or goto; studio-3d:81 reads a drag's angle once the glide stops. Each passed 20/20 under load (studio-3d:81 10/10 large).
 - Not reproduced, verdicts accepted, no change: studio-3d:147 webkit (10/10; the trace shows WebKit stopped painting after the third context loss on a loaded PC), nav-hubs:150 (~65 passes), career-r5:96 (31 passes).
 - To do for the r65b gates: add --trace retain-on-failure to the WebKit config runs.
+- r24 full-suite totals, first try:
+
+  | Shard | Passed | Failed | Skipped | Failures |
+  |---|---|---|---|---|
+  | full1 | 1142 | 0 | 33 | — |
+  | full2 | 1232 | 2 | 42 | r62-7, studio-3d:81 large |
+  | full3 | 979 | 1 | 67 | r62-7 |
+  | wk1 | 849 | 4 | 33 | career-feel:74, :155, career-notify:242, editor-coverage-commands:36 portals |
+  | wk2 | 814 | 1 | 48 | studio-3d:147 weapons |
+
+  Fixtures: 20 passed. editor-coverage-commands:36 is new: a 90 s timeout on the File > New map click, stuck at "stable", the same signature as studio-3d:147. Sent to triage.
 - Triage is chasing play-hub:57 (WebKit: a Library click during the full-page Loading after a reload was lost, and the page came back on Bot chat; a possible real app bug, the same pattern as nav-hubs:150) and career.spec:195 (one red).
 - winfix r65 Career: night 1 played to its result page; Watch night F9, Suggest and Overrule from Spectator are green. Finding: a spectating Coach never sees the caller's answer in chat. gm_tactics caller_says has a spectator branch (c84eda4b2), so the call probably never reaches it for a Watch host (watch_side, the id, or career_caller). Sent to careerroles on careerfix-120 for r65b with a Watch-night real proof. winfix reruns it on the r65b installer.
 
