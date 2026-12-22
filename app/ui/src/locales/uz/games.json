@@ -24,13 +24,13 @@
     "4": "Yangi o‘yinchilar: sekin reaksiya qiladi, ko‘p sprey qilib, ko‘p xato otadi",
     "1": "Oddiy pablik server: bir nechta kuchli o‘yinchi, ko‘pchiligi o‘rtacha, ba’zilari yomon",
     "8": "Hamma har xil, yangidan juda kuchligacha. Doimiy o‘yinchi o‘z darajasini saqlaydi",
-    "9": "LAN’dagi do‘stlar: har xil daraja, ko‘p hazil-mutoyiba va birga o‘ynaydi",
-    "2": "Jamoa bo‘lib ishlaydigan puxta o‘yinchilar",
+    "9": "LAN’dagi do‘stlar: har xil daraja, ko‘p hazil-mutoyiba va birga o‘ynaydi; «Taktika» vositasida o‘z rejalaringiz bo‘lmagan kartalarda o‘sha davrning oddiyroq taktikalarini o‘ynaydi",
+    "2": "Jamoa bo‘lib ishlaydigan puxta o‘yinchilar. «Taktika» vositasida o‘z rejalaringiz bo‘lmagan kartalarda o‘sha davrning oddiyroq taktikalarini o‘ynaydi",
     "3": "Tajribali: tez, aniq, qisqa seriyalar",
     "10": "Yaxshi nishon, sekin va puxta. Ko‘p kemp qiladi va kam gapiradi",
-    "5": "Juda kuchli va diqqatli. Janglar orasida bhop qiladi",
+    "5": "Juda kuchli va diqqatli. Janglar orasida bhop qiladi va «Taktika» vositasida o‘z rejalaringiz bo‘lmagan kartalarda pro davrining taktikalarini o‘ynaydi",
     "6": "Chit server: hamma chit ishlatadi (wallhack, aimbot, spinbot, triggerbot), har kim o‘zicha",
-    "7": "Hammasi maksimumda. Yoningizdagi deyarli har bir o‘q headshot"
+    "7": "Hammasi maksimumda. Yoningizdagi deyarli har bir o‘q headshot, «Taktika» vositasida o‘z rejalaringiz bo‘lmagan kartalarda esa pro davrining taktikalarini o‘ynaydi"
   },
   "botsNote": {
     "waiting": "Kimdir kirsa, botlar ham kiradi",

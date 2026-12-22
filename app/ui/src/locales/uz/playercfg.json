@@ -194,5 +194,10 @@
     "saving": "Saqlanmoqda…"
   },
   "saved": "Saqlandi.",
+  "onDisk": {
+    "text": "{{label}} sozlamalari bu sahifa ularni o‘qigandan keyin o‘zgardi (o‘yin yopilayotganda konfigini saqlaydi). Yangi sozlamalardan qaytadan boshlaysizmi yoki tanlovlaringizni qoldirasizmi? Tanlovlaringizni saqlash o‘zgargan narsani almashtiradi.",
+    "reload": "Yangi sozlamalarni ishlatish",
+    "keep": "Tanlovlarimni qoldirish"
+  },
   "seeThrough": "Shaffof"
 }

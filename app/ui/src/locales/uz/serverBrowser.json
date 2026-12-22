@@ -39,7 +39,9 @@
     "latency": "Ping",
     "peopleOfSlots_one": "{{slots}} slotdan {{count}} kishi",
     "peopleOfSlots_other": "{{slots}} slotdan {{count}} kishi",
-    "joiningBusy": "Kirilmoqda: {{server}}…"
+    "joiningBusy": "Kirilmoqda: {{server}}…",
+    "restartToJoin": "Counter-Strike ochiq, lekin u Steam orqali ishga tushirilmagan, shuning uchun serverni almashtira olmaydi. U yopilib, {{server}} serverida qayta ishga tushirilsinmi? O‘yindagi saqlanmagan narsalar yo‘qoladi, siz ochgan o‘yindagi hamma chiqib ketadi.",
+    "restartAndJoin": "Qayta ishga tushirib kirish"
   },
   "filterBar": {
     "game": "O‘yin",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Hozir ro‘yxatda server yo‘q. «Serverlar» bo‘limida server oching va uning «Kim kira oladi» varag‘ida «Loner-Strike serverlar ro‘yxatida» sozlamasini yoqing.",
+    "noServersAreOnThe": "Hozir ro‘yxatda server yo‘q. «Xosting» › «Yangi server» orqali server yarating va uning «Kim kira oladi» varag‘ida «Loner-Strike serverlar ro‘yxatida» sozlamasini yoqing.",
     "noFavoritesYetAddA": "Hali sevimlilar yo‘q. Serverni manzili bo‘yicha qo‘shing yoki boshqa varaqdan tanlab, «Sevimlilarga qo‘shish» tugmasini bosing.",
     "serversYouJoinFromHere": "Shu yerdan kirgan serverlaringiz shu yerda chiqadi.",
     "noGamesFoundOnYour": "Tarmog‘ingizda o‘yin topilmadi. O‘yin boshqa kompyuterda ishlayotganini va ikkalangiz bir Wi-Fi’da ekaningizni tekshiring, so‘ng «Hammasini yangilash» tugmasini bosing."

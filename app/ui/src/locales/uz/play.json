@@ -5,7 +5,11 @@
     "note": "Har bir rejim o‘z sozlamalarini eslab qoladi. Har bir kartochkada botlar uni qanchalik yaxshi <nowrap>o‘ynashi yozilgan.</nowrap>",
     "getMore": "Ko‘proq rejim olish",
     "pick": "Rejimni tanlang",
-    "community": "Hamjamiyatdan boshqa rejimlar →"
+    "community": "Hamjamiyatdan boshqa rejimlar →",
+    "search": "Rejimlarni qidirish",
+    "recent": "Yaqinda o‘ynalgan",
+    "all": "Barcha rejimlar",
+    "noMatch": "«{{q}}» so‘roviga mos rejim yo‘q."
   },
   "launch": {
     "opening": "{{game}} ochilmoqda…",
@@ -17,8 +21,7 @@
     "restarting": "{{game}} qayta ishga tushirilmoqda…",
     "restartingOn": "{{game}} {{map}} kartasida qayta ishga tushirilmoqda…",
     "startAgain": "Hali ochilmadimi? Qayta ishga tushirish",
-    "restartPlayMode": "{{game}} o‘yinini qayta ishga tushirib, {{map}} kartasida {{mode}} o‘ynash",
-    "restartPlay": "{{game}} o‘yinini qayta ishga tushirib, {{map}} kartasida o‘ynash",
+    "restartAndPlay": "Qayta ishga tushirib o‘ynash",
     "playMode": "{{map}} kartasida {{mode}} o‘ynash",
     "play": "{{map}} kartasida o‘ynash",
     "restartingShort": "Qayta ishga tushirilmoqda…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "O‘yin boshlash",
     "openOnComputer": "{{game}} kompyuterda ochiq. O‘sha yerda uning New Game menyusidan o‘yin boshlang yoki uni yopib, shu yerda boshlang.",
-    "openNotHosting": "{{game}} ochiq, lekin unda o‘yin ochilmagan. Hammasini shu yerda tanlang, Loner-Strike uni qayta ishga tushirib o‘yiningizga olib kiradi, yoki uning New Game menyusidan o‘yin boshlang.",
-    "intro": "Rejim, karta va botlarni tanlang. Loner-Strike o‘yinni o‘zi ishga tushiradi va ulanadi.",
     "openMods": "Modlarni ochish",
     "stuck": "Hali ham ulanmayaptimi? Uni «Modlar» sahifasida tuzating.",
-    "fineTune": "<bots>Botlar</bots>, <rules>Qoidalar</rules> yoki <addons>Qo‘shimchalar</addons> sahifasida aniq sozlang; istalgan narsani keyin ham shu yerda yoki o‘yinda F3 orqali o‘zgartirish mumkin.",
-    "or": "Yoki",
-    "openingLower": "{{game}} ochilmoqda…",
-    "openMenu": "{{game}} o‘yinini bosh menyusida oching"
+    "more": "Yana: <bots>Botlar</bots>, <rules>Qoidalar</rules>, <addons>Qo‘shimchalar</addons>",
+    "openMainMenu": "Bosh menyuni ochish"
   },
   "field": {
     "mode": "Rejim",
@@ -58,21 +57,16 @@
     "modesFailed": "Rejimlarni yuklab bo‘lmadi",
     "retry": "Qayta urinish",
     "loadingModes": "Rejimlar yuklanmoqda…",
-    "modeInfo": "O‘yin qaysi rejimda boshlanishi. Har bir rejim o‘z sozlamalarini eslab qoladi, kirgandan keyin almashtirish mumkin.",
     "map": "Karta",
-    "mapInfo": "Avval yaqinda o‘ynalgan va sevimli kartalar, keyin shu rejim uchun yasalgan kartalar. Ro‘yxatni ochib, qidirish uchun yozing.",
     "timeLimit": "Vaqt chegarasi",
-    "timeLimitInfo": "Keyingi kartagacha bitta karta qancha davom etadi. «Yo‘q» tanlansa, siz o‘zgartirmaguningizcha o‘ynaladi.",
     "asMode": "Rejimdagidek",
     "none": "Yo‘q",
     "noBots": "Yo‘q",
     "minutes": "{{n}} daq",
     "friendlyFire": "O‘zinikilarga zarar (FF)",
-    "friendlyFireInfo": "Yoqilgan: o‘qlar va granatalar o‘z jamoangizga ham zarar beradi.",
     "off": "O‘chiq",
     "on": "Yoqiq",
     "bots": "Botlar",
-    "botsInfo": "Nechta bot o‘ynaydi. Har biri bitta o‘yinchi slotini egallaydi, shuning uchun do‘stlarga joy qoldiring.",
     "difficulty": "Botlar qiyinligi",
     "difficultyInfo": "Botlar qanchalik aqlli: qanchalik ziyrak, qanday taktika qo‘llaydi, jamoa bo‘lib qanday harakatlanadi. Nishonga olish va reaksiyasi bot uslubiga bog‘liq. Ko‘p bot uslublariga «Qiyin» mos keladi.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Ekspert"
     },
     "style": "Bot uslubi",
-    "styleInfo": "Botlar qanday nishonga oladi, qanday reaksiya qiladi va o‘zini qanday tutadi: yangi o‘yinchilardan tortib shubhali darajada kuchlilargacha. «Aralash lobbi» har bir botga o‘z darajasini beradi, xuddi haqiqiy serverdagidek."
+    "styleGroup": {
+      "1": "Yengil",
+      "2": "Haqiqiy serverdek",
+      "3": "Kuchli o‘yinchilar",
+      "4": "Juda qiyin"
+    },
+    "botsSame": "<bots>Botlar</bots> bilan bir xil · o‘zgarishlar o‘yin boshlaganingizda kuchga kiradi"
+  },
+  "rules": {
+    "line": "Qoidalar: {{time}}, {{fire}}",
+    "asMode": "rejimning vaqt limiti",
+    "noLimit": "vaqt limiti yo‘q",
+    "fireOn": "o‘zinikilarga zarar yoqiq",
+    "fireOff": "o‘zinikilarga zarar o‘chiq"
   },
   "jump": {
     "title": "Darhol kirish",
-    "note": "Yuqoridagi sozlamalar bilan darhol boshlanadi."
+    "note": "Yuqoridagi sozlamalar bilan darhol boshlanadi.",
+    "noneForMode": "{{mode}} rejimi uchun hali karta yo‘q. Unga mos kartalarni <link>Karta olish</link> orqali oling."
   },
   "live": {
     "changingMap": "{{map}} kartasiga o‘tilmoqda…",
@@ -98,9 +106,14 @@
     "playIt": "O‘ynash",
     "loadingPreset": "«{{name}}» preseti yuklanmoqda…",
     "gameMode": "O‘yin rejimi",
+    "switchMode": "Rejimni almashtirish…",
     "reloads": "Almashtirish kartani qayta yuklaydi.",
     "changeMapAsk": "{{map}} kartasiga o‘tasizmi? O‘ynayotganlarning hammasi unga o‘tadi.",
-    "changeMap": "Kartani almashtirish"
+    "changeMap": "Kartani almashtirish",
+    "keyOverlay": "O‘yinda {{key}} tugmasi overleyni ochadi: botlar, buyruqlar, raund va kartalar, o‘yindan chiqmasdan. <link>«Sozlamalar» › «Overley»</link>",
+    "keyMenu": "O‘yinda {{key}} tugmasi Loner-Strike’ning o‘yin ichidagi menyusini ochadi. <link>«Sozlamalar» › «Overley»</link>",
+    "keyTaken": "{{key}} tugmasi o‘yiningizda allaqachon «{{cmd}}» buyrug‘ini bajaradi, shuning uchun overleyning hali tugmasi yo‘q: <link>«Sozlamalar» › «Overley» bo‘limida boshqasini tanlang</link>.",
+    "keyOff": "Overley tugmasi o‘chiq: o‘yinda chatga /overlay deb yozing yoki <link>«Sozlamalar» › «Overley» bo‘limida tugmani yoqing</link>."
   },
   "maps": {
     "recent": "Yaqinda o‘ynalgan",
@@ -110,14 +123,20 @@
     "forThisMode": "Shu rejim uchun kartalar",
     "search": "Kartalarni qidirish",
     "label": "Kartalar",
-    "noMatchGetMore": "Mos karta yo‘q. Ko‘prog‘ini <link>Ko‘proq kontent</link> sahifasidan toping.",
+    "noMatchGetMore": "Mos karta yo‘q. Ko‘prog‘ini <link>Karta olish</link> orqali toping.",
     "favorite": "sevimli",
-    "recentShort": "Yaqinda"
+    "recentShort": "Yaqinda",
+    "otherMaps": "Boshqa kartalar",
+    "showAll": "Barcha kartalarni ko‘rsatish",
+    "includeZm": "Eski zm_ escape kartalarini qo‘shish",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "{{map}} kartasi {{mode}} rejimi uchun yaratilmagan, shuning uchun yaxshi o‘ynalmasligi mumkin. <pick>{{other}}</pick> kartasini sinab ko‘ring.",
+    "notForModeGet": "{{map}} kartasi {{mode}} rejimi uchun yaratilmagan, shuning uchun yaxshi o‘ynalmasligi mumkin. Unga mos kartalarni <link>Karta olish</link> orqali oling."
   },
   "switch": {
     "noFavorites": "Hali sevimli karta yo‘q. Kartalarni <link>Kartalar sahifasida</link> yulduzcha bilan belgilang.",
     "noRecent": "Hali hech qaysi karta o‘ynalmagan.",
-    "noMaps": "Hali karta yo‘q. Ularni <link>Ko‘proq kontent</link> sahifasidan oling.",
+    "noMaps": "Hali karta yo‘q. Ularni <link>Karta olish</link> orqali oling.",
     "label": "{{mode}} o‘ynash",
     "same": "Siz shu rejimni o‘ynayapsiz. O‘tish uchun kartani tanlang.",
     "pick": "Qaysi kartada o‘ynashni tanlang. Rejim o‘z sozlamalarini eslab qoladi.",

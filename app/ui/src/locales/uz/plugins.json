@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Bu hujjatni yuklab bo‘lmadi.",
   "fileReadSaveCopy": "Bu fayl faqat o‘qish uchun: avval «Plaginlarim» bo‘limiga nusxasini saqlang, keyin urinib ko‘ring",
   "tryGameSeeRun": "Bu yerda ishlashini ko‘rish uchun {{name}} plaginini o‘yiningizda sinab ko‘ring. U haqidagi eski qatorlar ham ko‘rinadi.",
-  "tryMyGame": "O‘yinimda sinab ko‘rish",
   "typeName": "Nom yozing.",
   "useLettersNumbers": "Harflar, raqamlar, - va _ ishlating.",
   "useLettersNumbersName": "Nomda faqat harflar, raqamlar, - va _ ishlating (bo‘sh joysiz).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "O‘yinchilar /guns bilan ochib, tanlaydigan menyu.",
   "timer": "Taymer",
   "somethingEveryMinuteOnce": "Har daqiqada biror narsa, va o‘yinchi kirgandan 5 soniya keyin bir marta.",
+  "weaponTemplate": "Maxsus qurol",
+  "weaponTemplateBlurb": "Qurollar studiyasidagi maxsus qurollarga javob beradi: tegish, o‘ldirish va olingan yoki ishlatilgan buyum.",
   "nameWord": "nom",
   "fromIncludeFilesCount_one": "O‘yiningizdagi {{count}} ta include fayl, loner.inc va ls_components.inc fayllaridan. {{nothing}}",
   "fromIncludeFilesCount_other": "O‘yiningizdagi {{count}} ta include fayl, loner.inc va ls_components.inc fayllaridan. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "O‘yin plaginlari",
     "include": "Include fayllar"
   },
-  "barInfo": "Saqlash oldingi versiyani qoldiradi («Tarix»). «Kompilyatsiya qilish» tekshiradi; «O‘yinimda sinab ko‘rish» uni o‘yiningizga qo‘yib, kartani restart qiladi. {{save}} saqlaydi, {{compile}} kompilyatsiya qiladi.",
+  "barInfo": "Saqlash oldingi versiyani qoldiradi («Tarix»). «Kompilyatsiya qilish» tekshiradi; «Pleytest» uni o‘yiningizga qo‘yib, kartani restart qiladi. {{save}} saqlaydi, {{compile}} kompilyatsiya qiladi.",
   "noHistory": "Hali oldingi versiyalar yo‘q: fayl shu yerda birinchi marta saqlangandan boshlab saqlanadi.",
-  "communityShareNote": "Hamjamiyat plaginlarni qabul qilmaydi. Plaginni ulashish uchun uning .sma faylini GameBanana yoki AlliedModders’ga o‘zingiz joylang («Yana» ichidagi {{show}}). Bu yerda rejim ulashish uchun uni <studio>Rejimlar studiyasida</studio> yarating.",
   "wholePlugin": "butun plagin",
   "fromTemplate": "shablondan",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Shu faylning {{line}}-qatorida aniqlangan."
   },
   "draftFiles_one": "{{count}} ta plagin fayli",
-  "draftFiles_other": "{{count}} ta plagin fayli"
+  "draftFiles_other": "{{count}} ta plagin fayli",
+  "publishNo": "Hamjamiyat plaginlarni qabul qilmaydi: u yerda kod ishga tushiradigan hech narsa ulashilmaydi. .sma faylini GameBanana yoki AlliedModders’ga o‘zingiz joylang («Yana» menyusidagi ko‘rsatish bandi orqali) yoki e’lon qilish uchun rejimni Rejimlar studiyasida yarating.",
+  "sendNo": "Plaginlar bu yerdan serverlarga yuborilmaydi: «Eksport qilish…» uni serverga o‘zingiz qo‘yish uchun fayl yaratadi.",
+  "exportMenuNote": "Plaginli fayl: kimgadir yuborish yoki serverga qo‘yish uchun"
 }

@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Qayerda bo‘ldi",
+    "yourDeaths": "Sizning o‘limlaringiz",
+    "theirDeaths": "Ularning o‘limlari",
+    "noMap": "Murabbiy kartasi uchun o‘yiningizda {{map}} kartasi bo‘lishi kerak.",
+    "loading": "Murabbiy kartasi olinmoqda…",
+    "death": "{{round}}-raund, {{t}} s: {{of}} o‘ldi, o‘ldirgan: {{by}}",
+    "pin": "{{n}}-eslatma",
+    "label": "Murabbiyning {{map}} kartasi: sizning o‘limlaringiz, ularniki va murabbiy eslatmalari ko‘rsatgan joylar",
+    "drawing": "Karta chizilmoqda…",
+    "noPicture": "Karta rasmini chizib bo‘lmadi; o‘limlar va eslatmalar baribir ko‘rsatiladi."
+  },
+  "words": {
+    "writing": "Murabbiy yozyapti…",
+    "written": "Yozilgan eslatma"
+  },
+  "half": {
+    "title": "Taym almashuvi: murabbiy",
+    "score": "{{round}} raunddan keyin {{us}} : {{them}}",
+    "kind": {
+      "keep": "Ishlayapti",
+      "cost": "Zarar beryapti",
+      "try": "Keyingi taym",
+      "later": "Yana {{side}} bo‘lganingizda"
+    },
+    "none": "Birinchi taymda alohida ko‘zga tashlanadigan narsa bo‘lmadi.",
+    "what": "Birinchi taymda bo‘lganlardan: pul, o‘limlar, o‘ch olishlar, ularning nuqtalari va sizning rejalaringiz."
+  }
+}

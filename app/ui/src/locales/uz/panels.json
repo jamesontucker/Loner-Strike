@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Qidirish, masalan «spawn» yoki «door»",
   "follow": "Kuzatish",
   "following": "Kuzatilmoqda",
+  "you": "Siz ({{name}})",
   "go": "O‘tish: {{classname}}",
   "gravityZones": "Gravitatsiya zonalari",
   "greenAreasShelteredRed": "Yashil hududlar pana, qizillari ochiq. Hudud 16 yo‘nalishda qanchalik ochiq ekanini ko‘rish uchun uni tanlang (sariq — o‘tirgan, ko‘k — tik turgan).",
+  "greenAreasShelteredRed_cvd": "Pana hududlar: {{Good}}, ochiq hududlar: {{bad}}. Hudud 16 yo‘nalishda qanchalik ochiq ekanini ko‘rish uchun uni tanlang (sariq — o‘tirgan, ko‘k — tik turgan).",
   "group": "Guruh",
   "heatMap": "Issiqlik xaritasi",
   "height": "Balandlik",
@@ -53,7 +55,7 @@
   "now": "Hozirgina",
   "keepCameraPlayerOrbit": "Kamerani shu o‘yinchida ushlab turish (Orbita ko‘rinishi)",
   "killed": "{{killer}} → {{victim}}",
-  "knowledgeBuiltDifferentNav": "Bilim boshqa nav uchun yaratilgan. Uni qayta yaratish uchun kartani botlar bilan yana o‘ynang.",
+  "knowledgeBuiltDifferentNav": "Bilim boshqa nav uchun yaratilgan. Karta botlar bilan ishga tushganda u yana hisoblab chiqiladi.",
   "layers": "Qatlamlar",
   "leads": "Qayerga olib boradi",
   "locksAll": "Qulflar (hammasi)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Botlar o‘rgangani o‘qilmoqda…",
   "recentNotes": "So‘nggi izohlar",
   "redMarksKillsPink": "Qizil belgilar — fraglar, pushti — yiqilishlar. Space ijro etadi va pauza qiladi.",
+  "redMarksKillsPink_cvd": "Xochlar: {{Kill}} — fraglar; {{fall}} va o‘yinchi turgan joydan chiziq — yiqilishlar. Space ijro etadi va pauza qiladi.",
   "replay": "Repley",
   "rotatingButtons": "Aylanuvchi tugmalar",
   "rotatingDoors": "Aylanuvchi eshiklar",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Sirpanchiq hududlar",
   "solidWallsEntities": "Qattiq devorlar (entitylar)",
   "spawnPointsTOrange": "Spawn nuqtalari (T to‘q sariq, CT ko‘k), chiroqlar, buyumlar, ovozlar va boshqa belgilar.",
+  "spawnPointsTOrange_cvd": "Spawn nuqtalari (T: {{t}}, CT: {{ct}}), chiroqlar, buyumlar, ovozlar va boshqa belgilar.",
   "spawnsItems": "Spawnlar va buyumlar",
   "speed": "Tezlik",
   "spinningParts": "Aylanuvchi qismlar",
@@ -179,6 +183,7 @@
   "corners": "Burchaklar",
   "pickAreaAnglesBots": "Botlar undan kuzatadigan burchaklarni ko‘rish uchun hududni tanlang; yorqinroq = muhimroq.",
   "mapWalkableAreasBots": "Botlar harakatlanish uchun ishlatadigan yuriladigan hududlar sxemasi. Hech qaysi hudud olib bormaydigan hududlar (orollar) qizil, bir tomonlama bog‘lanishlar to‘q sariq.",
+  "mapWalkableAreasBots_cvd": "Botlar harakatlanish uchun ishlatadigan yuriladigan hududlar sxemasi. Hech qaysi hudud olib bormaydigan hududlar (orollar): {{bad}}; bir tomonlama bog‘lanishlar: {{trap}}.",
   "yellowLineHeadingYellow": "Sariq chiziq — u qayerga ketyapti; sariq ustun — u eshitgan shovqin.",
   "world": "dunyo",
   "cutOffRest_one": ", {{count}} tasi qolganidan uzilgan",
@@ -210,5 +215,7 @@
     "east": "Sharq",
     "south": "Janub",
     "west": "G‘arb"
-  }
+  },
+  "playAll": "Hammasini ijro etish",
+  "knowledgeHow": "Karta botlar bilan ishga tushganda (o‘yiningizda, serverda yoki Karta simulyatorida) botlar karta bilimini (ko‘rish chiziqlari, panalar, burchaklar) navdan hisoblab chiqadi. Bu bir necha daqiqa oladi va jarayonda saqlanib boradi."
 }

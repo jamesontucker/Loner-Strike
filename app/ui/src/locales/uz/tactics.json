@@ -1,0 +1,430 @@
+{
+  "pickMap": "Reja tuzish uchun karta tanlang",
+  "pickMapNote": "Botlar yo‘lini biladigan kartalar.",
+  "makePlans": "Reja tuzish",
+  "noNavMaps": "Botlar hali kartalaringizning birortasida ham yo‘lni bilmaydi. Karta doktori ularga birorta kartani o‘rgata oladi.",
+  "otherMap": "Boshqa karta",
+  "couldntOpen": "{{map}} kartasini ochib bo‘lmadi",
+  "couldntLoad": "Kartaning rejalarini yuklab bo‘lmadi.",
+  "reading": "{{map}} kartasi o‘qilmoqda…",
+  "noNav": "Botlar bu kartani hali bilmaydi",
+  "noNavOne": "Botlar kartadagi rejalarga amal qila olishi uchun ularga avval shu kartada yo‘l topish uchun nav kerak. Karta doktori uni yasay oladi.",
+  "openDoctor": "Karta doktorini ochish",
+  "somewhere": "Nomsiz joy",
+  "near": {
+    "site": "{{site}} nuqtasi yonida",
+    "t": "T spawn yonida",
+    "ct": "CT spawn yonida"
+  },
+  "noPlaces": "Bu kartaning navida joy nomlari yo‘q, shuning uchun to‘xtash joylari yaqinidagi narsa bo‘yicha nomlanadi.",
+  "addPlaces": "Joylarni «Kollautlar» vositasida nomlash",
+  "groupN": "{{n}}-guruh",
+  "unnamed": "Nomsiz reja",
+  "newPlan": "Yangi reja",
+  "newPlanButton": "Yangi reja…",
+  "plansFull": "Bitta kartada ko‘pi bilan {{count}} ta reja bo‘lishi mumkin.",
+  "modePlans_one": "+{{count}} ta reja boshqa o‘yin rejimi uchun",
+  "modePlans_other": "+{{count}} ta reja boshqa o‘yin rejimlari uchun",
+  "modePlansInfo": "Rejimning o‘z tomonlari uchun rejalar (masalan Berkinmachoqdagi qidiruvchilar) o‘zgarmay saqlanadi.",
+  "everyone": "Hamma",
+  "parts": "Qism",
+  "tabs": {
+    "plans": "Rejalar",
+    "book": "Taktikalar to‘plami",
+    "throws": "Saqlangan otishlar"
+  },
+  "team": "Jamoa",
+  "undo": "Qaytarish",
+  "redo": "Qayta bajarish",
+  "skipped_one": "Bu karta rejalarining {{count}} ta qatorini o‘qib bo‘lmadi. Saqlashda u tushib qoladi.",
+  "skipped_other": "Bu karta rejalarining {{count}} ta qatorini o‘qib bo‘lmadi. Saqlashda ular tushib qoladi.",
+  "newer": "Bu rejalar Loner-Strike’ning yangiroq versiyasida tuzilgan. Bu versiya bilmaydigan sozlamalar o‘zgarmay saqlanadi.",
+  "bots_one": "{{count}} ta bot",
+  "bots_other": "{{count}} ta bot",
+  "whenShort": {
+    "any": "Istalgan raund",
+    "pistol": "Pistolet",
+    "broke": "Pulsiz"
+  },
+  "start": {
+    "t": "Hali T rejalari yo‘q",
+    "ct": "Hali CT rejalari yo‘q",
+    "text": "Split yoki rash kabi tayyor rejadan boshlang, keyin uning to‘xtash joylarini kerakli joyga torting."
+  },
+  "newTitle": {
+    "t": "Yangi T rejasi",
+    "ct": "Yangi CT rejasi"
+  },
+  "whichSite": "Qaysi nuqta?",
+  "placing": "{{group}} guruhi keyin qayerga borishini bosib ko‘rsating. Esc — bekor qilish.",
+  "mapHint": "Surish uchun to‘xtash joyini torting. Atrofga qarash uchun kartani torting, yaqinlashtirish uchun g‘ildirakni aylantiring.",
+  "madeToo": "Bular ham tuzildi: {{plans}}. U ulardan biri bilan tugaydi.",
+  "removeAsk": "«{{plan}}» rejasi olib tashlansinmi?",
+  "saving": "Saqlanmoqda…",
+  "saved": "Saqlandi. Botlar uni keyingi raunddan ishlatadi.",
+  "couldntSave": "Rejalarni saqlab bo‘lmadi.",
+  "savedWhere": "Karta bilan birga saqlandi",
+  "saveInfo": "Rejalar karta bilan birga saqlanadi, shuning uchun ular zaxira nusxalarga kiradi va kartani serverga nusxalaganingizda birga ketadi.",
+  "test": "Sinash…",
+  "testNote": "Botlar rejalaringizni «Karta simulyatori» vositasida o‘ynaydi, siz ular qanchalik tez-tez yutishini ko‘rasiz",
+  "testSaves": "Saqlaydi, keyin botlar rejalaringizni «Karta simulyatori» vositasida o‘ynaydi",
+  "setting": "Botlar rejalarni qanchalik tez-tez ishlatadi…",
+  "settingNote": "«Botlar» sahifasidagi «Botlar taktikadan foydalanadi» sozlamasi",
+  "toServers": "Serverlaringizga nusxalash…",
+  "toServersNote": "«Kartalar» sahifasida: kartani tanlang, keyin «Serverga nusxalash»",
+  "record_one": "Hozircha {{count}} ta raunddan {{won}} tasi yutildi.",
+  "record_other": "Hozircha {{count}} ta raunddan {{won}} tasi yutildi.",
+  "shared": {
+    "found_one": "Bu karta bilan {{count}} ta reja keldi: {{names}}. Botlar uni faqat siz qo‘shsangiz ishlatadi.",
+    "found_other": "Bu karta bilan {{count}} ta reja keldi: {{names}}. Botlar ularni faqat siz qo‘shsangiz ishlatadi.",
+    "add": "Rejalarimga qo‘shish",
+    "addMenu_one": "Karta bilan kelgan rejani qo‘shish",
+    "addMenu_other": "Karta bilan kelgan {{count}} ta rejani qo‘shish",
+    "adding": "Qo‘shilmoqda…",
+    "added_one": "Qo‘shildi. Botlar uni keyingi raunddan ishlatadi.",
+    "added_other": "Qo‘shildi. Botlar ularni keyingi raunddan ishlatadi.",
+    "full_one": "{{count}} ta reja qo‘shilmadi: bitta kartada ko‘pi bilan {{max}} ta bo‘lishi mumkin.",
+    "full_other": "{{count}} ta reja qo‘shilmadi: bitta kartada ko‘pi bilan {{max}} ta bo‘lishi mumkin."
+  },
+  "planSettings": "Reja sozlamalari",
+  "planName": "Reja nomi",
+  "sayIt": "O‘yinda nomini ayting, jamoangiz uni bajaradi.",
+  "useIt": "Ishlatish",
+  "when": {
+    "any": "Istalgan raund",
+    "pistol": "Pistolet raundlari",
+    "broke": "Pul yo‘q bo‘lganda"
+  },
+  "howOften": "Qanchalik tez-tez",
+  "often": {
+    "rarely": "Kamdan-kam",
+    "normal": "Oddiy",
+    "often": "Tez-tez",
+    "never": "Faqat so‘ralganda"
+  },
+  "more": "Yana",
+  "moreSet": "Bu yerda nimadir sozlangan",
+  "duplicate": "Dublikat qilish",
+  "removePlan": "Rejani olib tashlash",
+  "remove": "Olib tashlash",
+  "buy": "Xarid",
+  "buys": {
+    "any": "Odatdagidek",
+    "save": "Eko",
+    "force": "Fors"
+  },
+  "extras": "Qo‘shimcha botlar",
+  "extrasInfo": "Jamoa rejadagidan katta bo‘lsa, botlar qayerga boradi.",
+  "extrasBy": {
+    "auto": "O‘zlari tanlaydi",
+    "big": "Eng katta guruhga",
+    "even": "Teng taqsimlanadi",
+    "free": "O‘zicha o‘ynaydi"
+  },
+  "min": "Eng kichik jamoa",
+  "minInfo": "Jamoada bundan kam o‘yinchi bo‘lsa, reja ishlatilmaydi.",
+  "limit": "Taymda necha marta",
+  "limitInfo": "Tomonlar almashguncha ko‘pi bilan necha marta ishlatiladi.",
+  "noLimit": "Cheklovsiz",
+  "deadline": "Shundan keyin voz kechish",
+  "deadlineInfo": "Shu vaqtgacha jamoa kirish yo‘lida bo‘lmasa, keyingi rejani o‘ynaydi yoki o‘zicha o‘ynaydi.",
+  "none": "Hech qachon",
+  "secs": "s",
+  "otherwise": "Keyin o‘ynash",
+  "otherwiseNone": "O‘zicha",
+  "finish": "Qanday tugaydi",
+  "finishInfo": "Reja faqat raundning boshlanishi. Reja tugagach, botlar ko‘rganlariga qarab bulardan birini tanlaydi.",
+  "modes": "O‘yin rejimlari",
+  "modesInfo": "Hech biri tanlanmasa: istalgan oddiy rejim. O‘ziga xos o‘ynaladigan rejimda T va CT uning tomonlari: Berkinmachoqda yashirinuvchilar (T) va qidiruvchilar (CT), Jailbreak’da mahbuslar (T) va soqchilar (CT), Base Builder’da quruvchilar (CT, oxirgi to‘xtash joyi ular quradigan joy), So‘nggi marrada himoyachilar (CT), Zombie Plague’da odamlar (CT). Battle Royale: istalgan tomon; har bir guruh bitta otryadning tushish joyi, keyin uning lut yo‘li.",
+  "addGroup": "Guruh qo‘shish",
+  "groupsFull": "Ko‘pi bilan {{count}} ta guruh",
+  "groupName": "Guruh nomi",
+  "howMany": "{{group}} guruhida nechta",
+  "fewer": "{{group}} guruhida kamroq",
+  "moreIn": "{{group}} guruhida ko‘proq",
+  "removeGroup": "Guruhni olib tashlash",
+  "addStop": "To‘xtash joyi qo‘shish",
+  "stopsFull": "Ko‘pi bilan {{count}} ta",
+  "clickMap": "Kartaga bosing…",
+  "removeStop": "{{n}}-to‘xtash joyini olib tashlash",
+  "doAt": "Joy: {{place}}",
+  "throwAt": "Otish joyi: {{place}}",
+  "acts": {
+    "go": "Davom etish",
+    "wait": "Hammani kutish",
+    "hold": "Shu yerni ushlash",
+    "end": "Kirish"
+  },
+  "noThrow": "Otishsiz",
+  "nades": {
+    "flash": "Fleshka",
+    "smoke": "Smok",
+    "he": "HE granata"
+  },
+  "goneThrow": "Olib tashlangan otish",
+  "savedThrows": "Saqlangan otishlar",
+  "who": "Kimga mos",
+  "whoInfo": "Bu ishni eng yaxshi qiladigan bot oladi.",
+  "kinds": {
+    "any": "Istalgan",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bomba tashuvchi",
+    "caller": "Koller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Vazifa",
+  "jobs": {
+    "any": "Yo‘q",
+    "entry": "Birinchi kirish",
+    "trade": "Trade qilish",
+    "flank": "Flangdan aylanish",
+    "bait": "Diqqatni tortish",
+    "alive": "Tirik qolish"
+  },
+  "gun": "Qurol",
+  "gunInfo": "Puli yetsa, nima sotib olishga harakat qiladi.",
+  "guns": {
+    "any": "O‘zlari tanlaydi",
+    "awp": "AWP",
+    "rifle": "Avtomat",
+    "smg": "SMG",
+    "cheap": "Arzon qurol",
+    "save": "Pulni tejash"
+  },
+  "bot": "Bot nomi",
+  "botInfo": "Shu nomli bot jamoada bo‘lsa, bu vazifani oladi.",
+  "anyone": "Istalgan",
+  "pri": "Odam kam bo‘lsa",
+  "priInfo": "Jamoa rejadagidan kichik bo‘lsa, qaysi guruhlar birinchi to‘ladi.",
+  "pris": {
+    "1": "Birinchi to‘ladi",
+    "5": "Oddiy",
+    "9": "Oxirgi to‘ladi"
+  },
+  "need": "Hech qachon bo‘sh qolmaydi",
+  "needInfo": "Uning boti o‘lsa, boshqasi o‘rnini egallaydi",
+  "quiet": "Shovqinsiz yurish",
+  "knife": "Pichoq bilan yugurish",
+  "knifeInfo": "Biror kishiga duch kelguncha",
+  "stay": "Hech qachon rotatsiya qilmaslik",
+  "stayInfo": "Bomba boshqa joyga qo‘yilganda ham joyida qoladi",
+  "post": "Bomba qo‘yilgandan keyin",
+  "postInfoT": "Bomba qo‘yilgach, ular ushlab turadigan joylar.",
+  "postInfoCt": "Bomba qo‘yilgach, birga kirishdan oldin ular uchrashadigan joy.",
+  "addSpot": "Joy qo‘shish",
+  "removeSpot": "{{n}}-joyni olib tashlash",
+  "postSpotOf": "Bomba qo‘yilgandan keyin: {{group}} guruhining {{n}}-joyi",
+  "stopOf": "{{group}} guruhining {{n}}-to‘xtash joyi",
+  "startOf": "{{group}} guruhi qayerdan boshlaydi",
+  "onContact": "Dushman ko‘rinsa otish",
+  "waitFor": "Kutish",
+  "waits": {
+    "all": "Hammani",
+    "group": "Bitta guruhni",
+    "for": "Biroz vaqt",
+    "until": "Ma’lum vaqtgacha"
+  },
+  "theGroup": "Guruh",
+  "howLong": "Qancha vaqt",
+  "leaveBy": "Ketish vaqti",
+  "leaveByInfo": "Raunddagi vaqt: bundan keyin ular, uzoqroq ushlab tursa ham, oldinga yuradi.",
+  "intoRound": "Raunddagi vaqt",
+  "goEarly": "Erta harakatlanish sababi",
+  "ends": {
+    "contact": "Dushmanni ko‘rish",
+    "kill": "Frag",
+    "smoke": "Smok tushishi"
+  },
+  "facing": "Qarash",
+  "faces": {
+    "auto": "Dushman keladigan tomonga",
+    "0": "O‘ngga (sharq)",
+    "45": "Yuqori-o‘ngga",
+    "90": "Yuqoriga (shimol)",
+    "135": "Yuqori-chapga",
+    "180": "Chapga (g‘arb)",
+    "225": "Past-chapga",
+    "270": "Pastga (janub)",
+    "315": "Past-o‘ngga"
+  },
+  "floor": "Qavat",
+  "floors": {
+    "low": "Pastki",
+    "mid": "O‘rta",
+    "top": "Yuqori"
+  },
+  "problem": {
+    "noName": "Rejaga harf yoki raqamli nom kerak.",
+    "sameName": "Bu jamoaning boshqa rejasi shu nomda.",
+    "noWay": "Botlar bu yerga oldingi to‘xtash joyidan yeta olmaydi. Ular yeta oladigan eng yaqin joyni ishlatadi yoki uni o‘tkazib yuboradi."
+  },
+  "playPlan": "Rejani ijro etish",
+  "playAgain": "Qayta ijro etish",
+  "keepPlaying": "Davom ettirish",
+  "pause": "Pauza",
+  "timeline": "Raunddagi vaqt",
+  "log": {
+    "running": "{{plan}} rejasi bajarilmoqda.",
+    "ready": "Hamma tayyor. Kiryapmiz.",
+    "flash": "{{group}}: fleshka ketdi",
+    "smoke": "{{group}}: smok ketdi",
+    "he": "{{group}}: granata ketdi",
+    "hold": "{{group}}: shu yerda turibmiz"
+  },
+  "templates": {
+    "blank": {
+      "name": "Toza reja",
+      "text": "Bitta guruh va bitta to‘xtash joyi"
+    },
+    "rush": {
+      "name": "Rash",
+      "text": "Hamma birdaniga, fleshka ortidan"
+    },
+    "execute": {
+      "name": "Zaxod",
+      "text": "Smok, fleshka, keyin orqadan trade bilan kirish"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Ikki guruh nuqtaga ikki tomondan bosadi"
+    },
+    "default": {
+      "name": "Standart",
+      "text": "Tarqalib, keyin qanday tugatishni tanlash"
+    },
+    "fake": {
+      "name": "Feyk",
+      "text": "Bir nuqtada shovqin, zarba boshqasida"
+    },
+    "contact": {
+      "name": "Kontakt",
+      "text": "Shovqinsiz yaqinlashib, ko‘rishganda kirish"
+    },
+    "pick": {
+      "name": "Pik, keyin kirish",
+      "text": "AWP frag oladi, keyin hamma kiradi"
+    },
+    "eco": {
+      "name": "Eko rash",
+      "text": "Pul yo‘q paytdagi arzon rash"
+    },
+    "antieco": {
+      "name": "Anti-eko",
+      "text": "Pulsiz jamoaga qarshi trade qiladigan juftliklar"
+    },
+    "postplant": {
+      "name": "Plent va ushlab turish",
+      "text": "Nuqtani olib, uni uzoqdan ushlab turish"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Har bir nuqtada ikkitadan, midda bitta"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Bir nuqtada uchta, boshqasida ikkita"
+    },
+    "stack": {
+      "name": "Stek",
+      "text": "Deyarli hamma bitta nuqtada"
+    },
+    "push": {
+      "name": "Push, keyin chekinish",
+      "text": "Ularni erta kutib olib, keyin nuqtani ushlash"
+    },
+    "retake": {
+      "name": "Ushlab, retake",
+      "text": "Ushlab turib, keyin yig‘ilib birga retake qilish"
+    },
+    "ecostack": {
+      "name": "Eko stek",
+      "text": "Pul yo‘q paytda hamma bitta nuqtada"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T taktikalar to‘plami",
+      "ct": "CT taktikalar to‘plami"
+    },
+    "intro": "Qaysi raundda qaysi rejani bajarish. Qismni bo‘sh qoldirsangiz, botlar o‘zi tanlaydi.",
+    "none": "Avval bir nechta reja tuzing, keyin shu yerda ular qaysi raundlar uchunligini belgilang.",
+    "slot": {
+      "pistol": "Pistolet raundi",
+      "won": "Pistolet yutilgandan keyin",
+      "lost": "Pistolet yutqazilgandan keyin",
+      "gun": "Qurolli raundlar",
+      "slump": "Bir necha mag‘lubiyatdan keyin",
+      "last": "Taymning oxirgi raundi"
+    },
+    "info": {
+      "pistol": "Har bir taymning birinchi raundi.",
+      "won": "Yutilgan pistolet raundidan keyingi raund.",
+      "lost": "Yutqazilgan pistolet raundidan keyingi raund.",
+      "gun": "Xarid uchun pul bor boshqa har bir raund.",
+      "slump": "Jamoa ketma-ket yutqazayotganda.",
+      "last": "Tomonlar almashishidan oldingi oxirgi raund."
+    },
+    "auto": "Botlar o‘zi tanlaydi.",
+    "normal": "Oddiy raund, rejasiz",
+    "gone": "{{plan}} (olib tashlangan)",
+    "add": "Reja tanlash",
+    "another": "Yana qo‘shish",
+    "how": "Qurolli raundlar qanday ketadi",
+    "order": "Tartib bilan",
+    "mix": "Aralash",
+    "planN": "{{n}}-reja",
+    "up": "{{n}}-rejani yuqoriga surish",
+    "down": "{{n}}-rejani pastga surish",
+    "remove": "{{n}}-rejani chiqarish",
+    "full": "Ko‘pi bilan {{count}} ta qator"
+  },
+  "throws": {
+    "none": "Bu kartada hali saqlangan otish yo‘q.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "cho‘kkalab",
+      "jump": "sakrab",
+      "run": "yugurib"
+    },
+    "used_one": "{{count}} ta rejada",
+    "used_other": "{{count}} ta rejada",
+    "removeOne": "Olib tashlash: {{name}}",
+    "rename": "Nomini o‘zgartirish",
+    "renameOne": "Nomini o‘zgartirish: {{name}}",
+    "newName": "Yangi nom",
+    "badName": "Harf yoki raqamli nom bering.",
+    "sameName": "Boshqa saqlangan otish shu nomda.",
+    "removeAsk_one": "«{{name}}» otishini {{count}} ta reja ishlatadi. U yerdan ham olib tashlansinmi?",
+    "removeAsk_other": "«{{name}}» otishini {{count}} ta reja ishlatadi. Ulardan ham olib tashlansinmi?",
+    "howTo": "Otishni qanday saqlash mumkin",
+    "step1": "{{map}} kartasida o‘ynang va granatani kerakli joyga oting.",
+    "step2": "Shundan so‘ng darhol /savethrow va nomini yozing, masalan /savethrow mid smok.",
+    "step3": "U shu yerda va har bir rejaning otishlar ro‘yxatida paydo bo‘ladi."
+  },
+  "groups": {
+    "Rush": "Rash",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Birinchi yo‘l",
+    "Second way": "Ikkinchi yo‘l",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Feyk",
+    "Hit": "Zarba",
+    "Everyone": "Hamma",
+    "AWP": "AWP",
+    "Others": "Qolganlar",
+    "First": "Oldingilar",
+    "Behind": "Orqadagilar",
+    "First site": "Birinchi nuqta",
+    "Other site": "Boshqa nuqta",
+    "Stack": "Stek",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

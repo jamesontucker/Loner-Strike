@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Banlarni yuklab bo‘lmadi."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Muddatli ban server qayta ishga tushsa ham tugaydi.",
+    "timedBanKept": " U qayta ishga tushirish va yangilanishlardan keyin ham saqlanadi: Loner-Strike ochiq turganda uni qayta qo‘yadi.",
     "ban": "Ban",
     "banned": "Ban qilindi",
     "banForMinutes_one": "{{player}} {{count}} daqiqaga ban qilinsinmi? O‘ynayotgan bo‘lsa, kik qilinadi.",
@@ -124,13 +124,22 @@
     "unban": "Bandan chiqarish",
     "unbanning": "Bandan chiqarilmoqda…",
     "unban2": "{{player}} bandan chiqarilsinmi?",
-    "nobodyIsBannedForGood": "Hech kim butunlay ban qilinmagan.",
-    "bansForASetTime": "Muddatli banlar muddati tugaguncha yoki server qayta ishga tushguncha amal qiladi, shuning uchun bu yerda ko‘rsatilmaydi. Birini muddatidan oldin olib tashlash uchun o‘yinni yoki serverni qayta ishga tushiring.",
+    "nobodyIsBanned": "Hech kim ban qilinmagan.",
+    "timedBansListed": "Muddatli banlarda qolgan vaqt ko‘rsatiladi. Qayta ishga tushirish, yangilanish yoki qulash ularni tugatmaydi: Loner-Strike ochiq turganda ularni qayta qo‘yadi.",
+    "leftMinutes_one": "{{count}} daq qoldi",
+    "leftMinutes_other": "{{count}} daq qoldi",
+    "leftHours_one": "{{count}} soat qoldi",
+    "leftHours_other": "{{count}} soat qoldi",
+    "leftDays_one": "{{count}} kun qoldi",
+    "leftDays_other": "{{count}} kun qoldi",
+    "byName": " · ban qilgan: {{name}}",
     "moderatorsBanForUpTo": " Moderatorlar ko‘pi bilan bir haftaga ban qiladi; banni butunlay olib tashlash esa admin yoki egada.",
     "unbanned": "Bandan chiqarildi"
   },
   "playerHistory": {
     "playerHistory": "O‘yinchilar tarixi",
+    "bannedLeft": "Ban qilingan · {{left}}",
+    "unbanFirst": "Rol berish uchun avval uni bandan chiqaring.",
     "everyoneWhosJoinedNewestFirst": "Kirgan har bir kishi, eng yangisi tepada.",
     "everyoneWhosJoinedNewestFirst2": "Kirgan har bir kishi, eng yangisi tepada. Kimgadir bir bosishda rol bering yoki uni ban qiling.",
     "makeAnOwnerOwnersCan": "{{name}} ega qilinsinmi? Egalar server sozlamalarini o‘zgartira va konsol buyruqlarini ishga tushira oladi.",

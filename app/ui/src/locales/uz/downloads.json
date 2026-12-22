@@ -1,0 +1,192 @@
+{
+  "title": "Yuklanmalar",
+  "button": "Yuklanmalar",
+  "buttonLabel_one": "Yuklanmalar: {{count}} ta ketyapti, {{pct}}%",
+  "buttonLabel_other": "Yuklanmalar: {{count}} ta ketyapti, {{pct}}%",
+  "buttonWaiting": "Yuklanmalar: qayta urinish kutilmoqda",
+  "close": "Yopish",
+  "pause": "Pauza",
+  "resume": "Davom ettirish",
+  "pausing": "Pauza qilinmoqda…",
+  "resuming": "Davom ettirilmoqda…",
+  "pauseAll": "Hammasini pauza qilish",
+  "resumeAll": "Hammasini davom ettirish",
+  "cancel": "Yuklab olishni bekor qilish",
+  "cancelling": "Bekor qilinmoqda…",
+  "cancelAsk": "{{name}}: yuklab olish bekor qilinsinmi? Hozirgacha yuklangani ({{got}} / {{size}}) o‘chiriladi va funksiya o‘chadi. Boshidan yuklab olish uchun uni qayta yoqing.",
+  "pausedAt": "Pauza: {{pct}}%",
+  "of": "{{pct}}% (jami {{size}})",
+  "starting": "Boshlanmoqda…",
+  "paused": "Pauzada",
+  "retrying": "Aloqa uzildi. Qayta urinilmoqda…",
+  "lowSpace": "Pauza: joy kam. Bunga {{need}} bo‘sh joy kerak (joy: {{place}}), hozir {{free}}. Joy bo‘shating, o‘zi davom etadi.",
+  "lowSpaceShort": "Pauza: joy kam",
+  "waitingRetry": "Qayta urinish kutilmoqda: {{list}}",
+  "note": "Loner-Strike ochiq turganda yuklanmalar o‘zi davom etadi, keyingi safar ochganingizda esa to‘xtagan joyidan davom etadi.",
+  "manage": "Yuklanmalar va funksiyalar",
+  "nothing": "Hech narsa yuklanmayapti.",
+  "failed": "Yuklanmalarni o‘zgartirib bo‘lmadi.",
+  "what": {
+    "ai": "«AI bilan suhbat»",
+    "speech": "nutq modeli",
+    "orders": "buyruqlar modeli",
+    "live": "jonli gaplar ovoz modeli"
+  },
+  "page": {
+    "title": "Yuklanmalar va funksiyalar",
+    "note": "Loner-Strike shu kompyuter uchun yuklab oladigan hamma narsa bir joyda. O‘yiningiz va shu yerdagi serverlaringiz ulardan birga foydalanadi.",
+    "machine": "Bu kompyuter: {{cores}} ta oqim · {{ram}} xotira",
+    "machineGpu": "Bu kompyuter: {{cores}} ta oqim · {{ram}} xotira · {{gpu}}",
+    "noCard": "ishlata oladigan videokarta yo‘q",
+    "loadFailed": "Yuklanmalarni yuklab bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.",
+    "runFull": "To‘liq o‘rnatish",
+    "autoOn": "Yuklab olish tugagach funksiyalarni yoqish",
+    "autoOnNote": "Bu o‘chiq bo‘lsa, ular yuklab olinadi va «O‘ynash» › «Botlar» › «AI va ovoz» bo‘limida o‘zingiz yoqishingizni kutadi.",
+    "switchesIn": "Ularni <bots>«O‘ynash» › «Botlar» › «AI va ovoz»</bots> bo‘limida yoqing, o‘chiring va sozlang.",
+    "downloaded": "Yuklab olingan",
+    "notDownloaded": "Yuklab olinmagan",
+    "downloading": "Yuklab olinmoqda… {{pct}}%",
+    "unpacking": "Ochilmoqda…",
+    "download": "Yuklab olish",
+    "downloadSize": "Yuklab olish ({{size}})",
+    "remove": "Olib tashlash",
+    "removing": "Olib tashlanmoqda…",
+    "starting": "Boshlanmoqda…",
+    "switching": "Almashtirilmoqda…",
+    "saving": "Saqlanmoqda…",
+    "ai": "AI bilan suhbat",
+    "aiNote": "AI asosidagi suhbat: botlar haqiqiy o‘yinchilardek javob qaytaradi va ulardan nima so‘rayotganingizni tushunadi.",
+    "aiRemoveAsk": "{{name}} ({{size}}) bu kompyuterdan olib tashlansinmi? Qayta yuklab olmaguningizcha «AI bilan suhbat» o‘chadi.",
+    "speech": "Nutq modeli",
+    "speechNote": "«Botlar bilan gaplashish» va shu yerdagi serverlaringizda ovozli buyruqlar uchun.",
+    "speechRemoveAsk": "Nutq modeli olib tashlansinmi? Shu yerdagi har bir serverda ovozli buyruqlar o‘chadi, «Botlar bilan gaplashish» ham.",
+    "orders": "Buyruqlar modeli",
+    "ordersNote": "«AI bilan suhbat» yoki nutq modeli bilan keladi: botlar buyruqlarni qanday aytilishidan qat’i nazar tushunadi.",
+    "ordersRemoveAsk": "Buyruqlar modeli ({{size}}) olib tashlansinmi? Botlar biladigan buyruqlarni baribir bajaradi.",
+    "pack": "Bot ovoz paketi",
+    "packNote": "Botlarning ovozlari. Birinchi marta o‘yin ochganingizda o‘zi ham yuklanadi.",
+    "packNotYet": "Hali mavjud emas",
+    "live": "Jonli gaplar ovoz modeli",
+    "liveNote": "Ovoz paketida yo‘q gaplarni botning o‘z ovozida yaratadi. Faqat shu yerda o‘yin ochilganda ishlaydi.",
+    "liveRemoveAsk": "Ovoz modeli ({{size}}) olib tashlansinmi? Jonli gaplar o‘chadi. Ovoz paketi qoladi.",
+    "kept": "Qayta o‘rnatish uchun saqlangan modlar va kartalar",
+    "keptNote": "Qayta o‘rnatishda ularni yana yuklab olmaslik uchun.",
+    "light": "Yengil",
+    "full": "To‘liq",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Bu kompyuter uchun tavsiya etiladi",
+    "ok": "Bu kompyuterda ishlaydi",
+    "slow": "Bu kompyuterda sekin"
+  },
+  "fitWhy": {
+    "card": "Videokarta bilan eng yaxshi",
+    "apple": "Chipning grafikasida ishlaydi",
+    "measured": "Shu kompyuterda o‘lchanganidek",
+    "memory": "Mac’da 16 GB xotira kerak",
+    "small-card": "Videokarta buning uchun juda kichik",
+    "no-card": "Ishlata oladigan videokarta kerak"
+  },
+  "linkGetMore": "AI funksiyalari va boshqa yuklanmalar: «Yuklanmalar va funksiyalar»",
+  "linkBots": "Yuklanmalar, hajmlar va olib tashlash: «Sozlamalar» › «Yuklanmalar va funksiyalar»",
+  "specs": {
+    "needs": "Nima kerak:",
+    "here": {
+      "rec": "Bu kompyuterda yaxshi ishlaydi:",
+      "ok": "Bu kompyuterda ishlaydi:",
+      "slow": "Bu kompyuterda sekin:",
+      "no": "Bu kompyuterda ishlay olmaydi:"
+    },
+    "why": {
+      "measured": "bu yerda bitta buyruq {{ms}} ms oldi.",
+      "card": "u videokartada ishlaydi ({{gpu}}).",
+      "cpu": "u protsessorda ishlaydi ({{cores}} ta oqim).",
+      "few-threads": "{{cores}} ta oqim, shuning uchun biroz sekinroq.",
+      "apple": "16 GB xotirali Apple chipi uni tez ishlatadi.",
+      "not-measured": "kichigi shu yerda ishlab, yetarlicha tezligini ko‘rsatgach tanlanadi.",
+      "fits": "{{cores}} ta oqim va {{ram}} xotira.",
+      "full-fits": "u To‘liq versiyani ham ishlatadi, u yaxshiroq gaplashadi.",
+      "below-min": "{{cores}} ta oqim va {{ram}} xotira kerakligidan kam.",
+      "near-min": "{{cores}} ta oqim va {{ram}}: yetarli, tavsiya etilganidan biroz kam.",
+      "any": "hech narsa ishlamaydi, gaplar oldindan tayyorlangan.",
+      "no-avx2": "protsessorda AVX2 yo‘q (2013-yildan oldingi Intel, 2015-yildan oldingi AMD).",
+      "live": {
+        "measured": "bu yerda yaratilgan gap o‘z vaqtida keldi.",
+        "apple": "16 GB xotirali Apple chipi bitta gapni taxminan yarim soniyada yaratadi.",
+        "memory": "Mac’ga buning uchun 16 GB xotira kerak.",
+        "card": "{{gpu}} videokartasida unga joy bor.",
+        "small-card": "{{gpu}} videokartasining o‘z xotirasi buning uchun juda kam; protsessorda bitta gap taxminan 5 soniya oladi.",
+        "no-card": "ishlata oladigan videokarta yo‘q; protsessorda bitta gap taxminan 5 soniya oladi.",
+        "measuredSlow": "bu yerda yaratilgan gap 3 soniyadan ko‘p oldi, shuning uchun botlar paket gaplarini aytadi, qolganini yozadi."
+      }
+    },
+    "more": "Minimal, tavsiya etilgan va sekinroq kompyuterlar",
+    "min": "Minimal:",
+    "rec": "Tavsiya etiladi:",
+    "weaker": "Sekinroq kompyuterda:",
+    "measured": "O‘lchangan:",
+    "estimated": "(o‘lchovlardan taxminlangan)",
+    "feature": {
+      "orders_small": {
+        "name": "Buyruqlarni tushunish (Small)",
+        "short": "Ko‘pchilik kompyuterlarda ishlaydi. Videokarta tezlashtiradi, lekin shart emas.",
+        "min": "AVX2 bor protsessor (Intel 2013-yildan, AMD 2015-yildan), 2 ta bo‘sh oqim va 4 GB xotira; diskda 0,4 GB. Videokarta shart emas.",
+        "rec": "4 ta oqim va 8 GB yoki 1 GB bo‘sh xotirasi bor istalgan videokarta: buyruqlar yarim soniyadan ancha tez tushuniladi.",
+        "weaker": "1,5 soniya ichida tushunilmagan buyruq o‘yinning o‘z iboralar tanigichiga o‘tadi, shuning uchun «hold B» yoki «rush A» kabi oddiy buyruqlar baribir ishlaydi. AVX2 bo‘lmasa, har bir buyruqni iboralar tanigichi o‘qiydi."
+      },
+      "orders_big": {
+        "name": "Buyruqlarni tushunish (Big)",
+        "short": "Ko‘proq tushunadi. 2 GB bo‘sh xotirasi bor videokarta yoki 16 GB xotirali Apple chipi bilan eng yaxshi.",
+        "minDisk": "AVX2 bor protsessor, 4 ta oqim va 8 GB xotira; diskda {{disk}}.",
+        "rec": "2 GB bo‘sh xotirasi bor videokarta (har buyruqqa taxminan 40 ms) yoki 16 GB xotirali Apple chipi. Faqat protsessorda 0,6–1,3 soniya oladi.",
+        "weaker": "U faqat taxminan bir soniyada javob beradigan joyda tanlanadi; boshqa joyda Small ishlatiladi, 1,5 soniyada tushunilmagan buyruq esa iboralar tanigichiga o‘tadi."
+      },
+      "ai_light": {
+        "name": "AI bilan suhbat (Yengil)",
+        "short": "So‘nggi o‘n yildagi ko‘pchilik kompyuterlarda ishlaydi: 4 ta oqim va 8 GB xotira.",
+        "min": "Protsessorning 4 ta oqimi va 8 GB xotira (ishlayotganda taxminan 1,2–1,6 GB ishlatadi); diskda 0,55 GB. Videokarta shart emas: istalgan 64-bitli protsessorda ishlaydi va unga eng tez versiyani tanlaydi.",
+        "rec": "8 ta oqim: javob taxminan 1–2,5 soniyada. Joyi yetarli videokartada (Vulkan: NVIDIA, AMD yoki Intel; jonli gaplar va buyruqlar modelidan tashqari taxminan 1 GB) taxminan 0,2 soniya. Apple chipi taxminan soniyaning o‘ndan birida javob beradi.",
+        "weaker": "Vaqtida tayyor bo‘lmagan javob yozma javobga aylanadi, shuning uchun botlar doim javob beradi; sekinroq kompyuterda ularning ko‘proq qismi yozma javoblar bo‘ladi."
+      },
+      "ai_full": {
+        "name": "AI bilan suhbat (To‘liq)",
+        "short": "Kuchli protsessor (12 ta oqim va 16 GB xotira, 16 ta oqim tavsiya etiladi) yoki taxminan 2 GB bo‘sh joyi bor videokarta kerak.",
+        "min": "6 yadro / 12 oqim va 16 GB xotira (ishlayotganda taxminan 2,7 GB ishlatadi); diskda 1,3 GB. Videokarta shart emas.",
+        "rec": "Jonli gaplar va buyruqlar modelidan tashqari taxminan 2 GB bo‘sh joyi bor videokarta: javob taxminan 0,25 soniyada. Protsessorda 8 yadro / 16 oqim va 16 GB yoki undan ko‘p: taxminan 1,5–3 soniya. Apple chipi taxminan 0,2 soniyada javob beradi.",
+        "weaker": "12 ta oqim yoki 16 GB’dan kam bo‘lsa ham ishlaydi, lekin javoblar sekinroq keladi va ko‘pi yozma javobga aylanadi: u yerda Yengil versiya yaxshiroq tanlov."
+      },
+      "voices_pack": {
+        "name": "Bot ovozlari (ovoz paketi)",
+        "short": "Istalgan kompyuterda ishlaydi: gaplar oldindan tayyorlangan.",
+        "minDisk": "Istalgan kompyuter; diskda {{disk}}.",
+        "rec": "Istalgan kompyuter.",
+        "weaker": "Ishlatiladigan narsa yo‘q: gaplar boricha ijro etiladi."
+      },
+      "voices_live": {
+        "name": "Jonli gaplar",
+        "short": "4 GB xotirali videokarta (6 GB tavsiya etiladi) yoki 16 GB xotirali Apple chipi kerak.",
+        "min": "O‘z xotirasi 4 GB bo‘lgan videokarta (NVIDIA, AMD yoki Intel, Vulkan orqali) yoki 16 GB xotirali Apple M chipi; diskda 2,3 GB.",
+        "rec": "6 GB yoki undan ko‘p xotirali videokarta: bitta gap taxminan yarim soniyada (RTX 2080 Ti’da match paytida 0,7 soniya). 16 GB yoki undan ko‘p xotirali Apple M chipi: taxminan 0,5 soniya.",
+        "weaker": "Protsessorda bitta gap taxminan 5 soniya oladi, jonli aytish uchun juda sekin: botlar ovoz paketida borini aytadi, qolganini yozadi. Bu yerda gap 3 soniyadan ko‘p olsa, jonli gaplar o‘zi qayta o‘chadi."
+      },
+      "speech_base": {
+        "name": "Botlar bilan gaplashish (Base)",
+        "short": "Ko‘pchilik kompyuterlarda ishlaydi: 2015-yildan keyingi protsessor (AVX2 bilan).",
+        "min": "AVX2 bor protsessor (Intel 2013-yildan, AMD 2015-yildan) va 4 ta oqim; diskda 0,15 GB. Videokarta shart emas.",
+        "rec": "8 ta yoki undan ko‘p oqim: qisqa gap taxminan 0,25–0,4 soniyada eshitiladi. Videokarta bilan (Vulkan: NVIDIA, AMD yoki Intel) taxminan soniyaning o‘ndan biri.",
+        "weaker": "Oqimlar kamroq bo‘lsa, aytganingiz kechroq chiqadi (2 ta oqimda taxminan 0,7 soniya). AVX2 bo‘lmasa ishlay olmaydi: buyruqlaringizni yozing."
+      },
+      "speech_small": {
+        "name": "Botlar bilan gaplashish (Small)",
+        "short": "Ko‘proq so‘zni to‘g‘ri eshitadi. 16 ta oqim (24 ta tavsiya etiladi) yoki videokarta kerak.",
+        "min": "AVX2 bor protsessorning 16 ta oqimi; diskda 0,2 GB.",
+        "rec": "Videokarta (Vulkan: NVIDIA, AMD yoki Intel): qisqa gap taxminan 0,1 soniyada (match paytida gap oxiri bilan birga 0,3 soniya). Protsessorda 24 ta yoki undan ko‘p oqim: taxminan 0,7 soniya.",
+        "weaker": "16 ta oqimdan kam bo‘lsa, gap taxminan 2 soniyada eshitiladi: u yerda Base yaxshiroq tanlov."
+      }
+    }
+  }
+}

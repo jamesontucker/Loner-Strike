@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Admin yoki ega uni «Moderatsiya» → «Banlar» bo‘limida olib tashlashi mumkin.",
     "liftYou": "Uni «Moderatsiya» → «Banlar» bo‘limida olib tashlashingiz mumkin.",
-    "timed": "Muddatli ban o‘yin yoki server qayta ishga tushsa ham tugaydi."
+    "timedKept": "U restart va yangilanishlardan keyin ham saqlanadi: Loner-Strike ochiq turganda uni qayta qo‘yadi."
   },
   "banning": "Ban qilinmoqda…",
   "bringing": "Olib kelinmoqda…",

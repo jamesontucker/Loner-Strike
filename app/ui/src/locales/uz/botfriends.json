@@ -1,0 +1,143 @@
+{
+  "title": "Bot do‘stlar",
+  "row": {
+    "label": "Bot do‘stlar",
+    "change": "O‘zgartirish",
+    "hide": "Yashirish",
+    "info": "Siz yoqtirgan yoki yasagan botlar (haqiqiy odamlar «Do‘stlar bilan o‘ynash» bo‘limida). Bu o‘yinga kim kelishini belgilang.",
+    "none": "Hali bot do‘stlar yo‘q. O‘yindan keyin qo‘shing yoki «Bot odamlari» sahifasida yasang.",
+    "count": "Keladi: {{count}} (ko‘pi bilan {{max}})",
+    "countNote": "Bot do‘stlar botlar soniga kiradi: {{bots}} ta bot = {{friends}} ta do‘st va {{rest}} ta boshqa bot.",
+    "countOver": "Bu o‘yinda atigi {{bots}} ta bot: birinchi {{bots}} ta do‘st keladi (avval «Doim olib kelish» belgilanganlar).",
+    "max": "Bir vaqtda 8 ta do‘st kela oladi. Boshqasini olib kelish uchun birining belgisini olib tashlang.",
+    "invite": "Olib kelish: {{name}}",
+    "always": "Doim olib kelish",
+    "alwaysInfo": "Botlar soni yetmasa, birinchi bo‘lib keladi.",
+    "team": "{{name}} uchun jamoa",
+    "teams": {
+      "with": "Siz bilan",
+      "against": "Sizga qarshi",
+      "random": "Tasodifiy"
+    },
+    "manage": "Do‘stlarni boshqarish",
+    "saving": "Saqlanmoqda…"
+  },
+  "kinds": {
+    "bot": "O‘yinda tanishgan",
+    "made": "Yasalgan",
+    "real": "Haqiqiy o‘yinchi asosida"
+  },
+  "last": {
+    "title": "Oxirgi o‘yiningizda kimlar bor edi",
+    "note": "{{map}}, {{when}}. Botni do‘st sifatida saqlab qolish uchun uni qo‘shing.",
+    "kd": "{{kills}} ta o‘ldirish, {{deaths}} ta o‘lim",
+    "add": "Do‘st qo‘shish",
+    "adding": "Qo‘shilmoqda…",
+    "isFriend": "Do‘st",
+    "full": "Ro‘yxatingiz to‘la (32). Boshqasini qo‘shish uchun bir do‘stni olib tashlang.",
+    "added": "{{name}} endi do‘stingiz.",
+    "likes": {
+      "high": "Sizni yoqtiradi",
+      "mid": "Betaraf",
+      "low": "Muxlisingiz emas"
+    }
+  },
+  "unfriend": {
+    "tk": "Juda ko‘p timkilldan keyin {{name}} sizni do‘stlikdan chiqardi.",
+    "insult": "Juda ko‘p haqoratdan keyin {{name}} sizni do‘stlikdan chiqardi.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bot do‘stlar",
+    "loading": "Bot do‘stlaringiz o‘qilmoqda…",
+    "title": "Bot do‘stlaringiz",
+    "note": "Do‘stlar: {{count}} / {{max}}. Do‘stlar o‘z darajasida o‘ynaydi: xuddi shunday raqamli boshqa botlardan kuchli emas.",
+    "empty": "Hali bot do‘stlar yo‘q. «O‘ynash» sahifasida o‘yindan keyin botlarni qo‘shing, o‘yinda /friend <ism> deb yozing yoki shu yerda yasang.",
+    "remove": "Olib tashlash",
+    "removing": "Olib tashlanmoqda…",
+    "removeAsk": "{{name}} bot do‘stlaringizdan olib tashlansinmi? Birgalikdagi tarixingiz ham o‘chadi. Bot baribir doimiy o‘yinchi sifatida kelib qolishi mumkin.",
+    "removed": "{{name}} endi do‘stingiz emas.",
+    "export": "Eksport qilish",
+    "import": "Do‘stni import qilish",
+    "importing": "Import qilinmoqda…",
+    "imported": "{{name}} endi do‘stingiz.",
+    "history": "Birga {{games}} ta o‘yin, oxirgisi: {{when}}",
+    "historyNone": "Hali birga o‘ynalmagan",
+    "make": "Do‘st yasash",
+    "full": "Ro‘yxatingiz to‘la (32 ta do‘st).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "gapirishni yaxshi ko‘radi",
+      "sometimes": "ba’zan",
+      "rarely": "kamdan-kam",
+      "never": "hech qachon (yozadi)"
+    },
+    "micAuto": "Avtomatik ({{habit}})",
+    "micAutoPlain": "Avtomatik",
+    "micInfo": "Bu do‘st o‘yinlaringizda yozish o‘rniga ovozli chatda qancha gapirishi. Umumiy darajani «Botlar» sahifasidagi «Gapirish yoki yozish» sozlamasi belgilaydi; mikrofonni yaxshi ko‘radigan do‘st undan ancha ko‘p gapiradi, uyatchang do‘st esa asosan yozadi. «Avtomatik» uning kimligiga qarab: qanchalik gapdon, necha yoshda, qanchalik maqtanchoq."
+  },
+  "make": {
+    "title": "Do‘st yasash",
+    "note": "Career rejimidagidek o‘yinchi kartasi: {{budget}} ochko aim, reaksiya, asab, jamoaviylik va granatalarga taqsimlanadi. Tajovuzkorlik bepul.",
+    "name": "Ism",
+    "kind": "Turi",
+    "kindMade": "To‘qib chiqarilgan",
+    "kindReal": "Haqiqiy o‘yinchi asosida",
+    "realRule": "Haqiqiy o‘yinchiga asoslangan: chat faqat xarakterdan iborat bo‘ladi va haqiqiy odam haqida hech narsa da’vo qilmaydi. Uni ulashsangiz, javobgarlik sizda.",
+    "arch": "Odam turi",
+    "archNone": "Ismdan tasodifiy tanlangan",
+    "traits": "Xususiyatlar",
+    "traitAny": "Istalgan",
+    "pos": "Pozitsiya",
+    "gun": "Qurol",
+    "left": "Qolgan ochko: {{count}}",
+    "over": "Byudjetdan oshgan ochko: {{count}}",
+    "add": "Do‘st qo‘shish",
+    "adding": "Saqlanmoqda…",
+    "cancel": "Bekor qilish",
+    "added": "{{name}} endi do‘stingiz."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Reaksiya",
+    "nerve": "Asab",
+    "teamwork": "Jamoaviylik",
+    "utility": "Granatalar",
+    "aggression": "Tajovuzkorlik"
+  },
+  "career": {
+    "recruitTitle": "Saralashdagi bot do‘stlar",
+    "recruitNote": "Do‘stlaringiz ham saralashdan o‘ta oladi. Siz ularni bilasiz, shuning uchun raqamlari ko‘rinadi.",
+    "recruit": "Saralashga olib kelish",
+    "recruiting": "Saqlanmoqda…",
+    "recruited": "{{name}} saralashda.",
+    "there": "Shu Career ichida",
+    "mark": "Do‘st",
+    "none": "Hali bot do‘stlar yo‘q. Ularni «Bot odamlari» sahifasida yasang.",
+    "ringerTitle": "O‘rinbosar",
+    "ringerNote": "Bot do‘st faqat keyingi kechada o‘rinbosar bo‘lib o‘ynaydi, keyin uyiga ketadi.",
+    "ringerShort": "Asosiy tarkibda odam yetmayapti: o‘rinbosar bo‘shliqni to‘ldiradi.",
+    "friend": "Do‘st",
+    "sitout": "O‘ynamaydi",
+    "pickFriend": "Do‘stni tanlang",
+    "pickSitout": "Kim o‘ynamasligini tanlang",
+    "bring": "O‘rinbosar olib kelish",
+    "bringing": "Saqlanmoqda…",
+    "brought": "{{name}} keyingi kechada o‘rinbosar bo‘lib o‘ynaydi.",
+    "playing": "{{name}} keyingi kecha uchun o‘rinbosaringiz.",
+    "satOut": "{{name}} bu safar o‘ynamaydi.",
+    "sendHome": "Uyiga jo‘natish",
+    "sending": "Saqlanmoqda…",
+    "notNow": "O‘rinbosar keyingi klanvar yoki match uchun, u boshlanishidan oldin olinadi."
+  },
+  "errors": {
+    "unreachable": "Ilovaga ulanib bo‘lmadi."
+  }
+}

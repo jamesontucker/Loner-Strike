@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · bu klandagi do‘stlar",
+  "sub": "Do‘stlar o‘zlarining Loner-Strike ilovasidan o‘zlari sifatida klaningizda o‘ynaydi. Career sizning ilovangizda saqlanadi va boshqaruvni u qiladi; ularning ilovalari to‘g‘ridan-to‘g‘ri siznikiga ulanadi, hech kimning serveri orqali emas.",
+  "friendsCount_one": "{{count}} ta do‘st, {{seats}} ta joy qoldi",
+  "friendsCount_other": "{{count}} ta do‘st, {{seats}} ta joy qoldi",
+  "loading": "Yuklanmoqda…",
+  "saving": "Saqlanmoqda…",
+  "unreachable": "Loner-Strike javob bermadi. Qayta urinib ko‘ring.",
+  "tryAgain": "Qayta urinish",
+  "trying": "Urinilmoqda…",
+  "turnOn": "Co-op’ni yoqish",
+  "turnOff": "Co-op’ni o‘chirish",
+  "offAsk_one": "Co-op o‘chirilsinmi? Do‘stingiz darhol kirish huquqidan ayriladi. Uning o‘yinchisi tarkibda bot sifatida qoladi.",
+  "offAsk_other": "Co-op o‘chirilsinmi? Barcha {{count}} ta do‘st darhol kirish huquqidan ayriladi. Ularning o‘yinchilari tarkibda bot sifatida qoladi.",
+  "th": {
+    "friend": "Do‘st",
+    "playsAs": "Kim bo‘lib o‘ynaydi",
+    "role": "Rol",
+    "status": "Holat"
+  },
+  "joinedWhen": "qo‘shildi: {{when}}",
+  "makingPlayer": "(qo‘shilganda o‘yinchi yaratadi)",
+  "bench": "zaxira",
+  "officer": {
+    "kicker": "Ofitser",
+    "sub": "{{host}} yo‘qligida tayyorlik tekshiruvini boshlashingiz va beshlikni belgilashingiz mumkin. Lekin {{host}} ilovasi yoqiq turishi kerak.",
+    "in5": "Beshlikdan biri",
+    "other": "Kim bilan almashish",
+    "swap": "Almashtirish",
+    "hostSub": "Siz yo‘qligingizda ofitser tayyorlik tekshiruvini boshlashi va beshlikni almashtirishi mumkin. Ilovangiz baribir yoqiq turishi kerak."
+  },
+  "online": "Onlayn",
+  "seen": "oxirgi marta: {{when}}",
+  "app": "ilova {{version}}",
+  "noSteam": "SteamID yo‘q: bot sifatida o‘ynaydi",
+  "never": "hech qachon",
+  "justNow": "hozirgina",
+  "minutesAgo_one": "{{count}} daqiqa oldin",
+  "minutesAgo_other": "{{count}} daqiqa oldin",
+  "hoursAgo_one": "{{count}} soat oldin",
+  "hoursAgo_other": "{{count}} soat oldin",
+  "noFriends": "Hali hech kim yo‘q. Har bir do‘st uchun taklif yarating.",
+  "removeNote": "«Olib tashlash» uning kalitini darhol oladi: uning ilovasi bu Career saqlanmasini endi ko‘ra olmaydi. Uning o‘yinchisi siz saqlaydigan bot bo‘lib qoladimi yoki ketadimi, o‘zingiz hal qilasiz.",
+  "remove": {
+    "btn": "Olib tashlash…",
+    "ask": "{{name}} klandan olib tashlansinmi? Kirish huquqi darhol tugaydi. Uning o‘yinchisi tarkibda bot sifatida qolsinmi?",
+    "keepBot": "Olib tashlash, bot bo‘lib qolsin",
+    "goneAsk": "{{name}} olib tashlansin va uning o‘yinchisi ham ketsinmi?",
+    "gone": "Olib tashlash, o‘yinchi ham ketsin"
+  },
+  "invite": {
+    "title": "Do‘stni taklif qilish",
+    "sub": "Har do‘stga bitta kod: bir marta, bir kun ishlaydi. Unda ilovangiz qayerdaligi, sertifikatining barmoq izi va bir martalik maxfiy kalit bor.",
+    "make": "Taklif yaratish",
+    "making": "Taklif yaratilmoqda…",
+    "copyMessage": "Xabarni nusxalash",
+    "copyCode": "Kodni nusxalash",
+    "copied": "Nusxalandi.",
+    "copyFailed": "Nusxalab bo‘lmadi. Kodni belgilab, o‘zingiz nusxalang.",
+    "done": "Tayyor",
+    "howTheyUse": "Ular uni o‘z Loner-Strike ilovasida qo‘yadi: «Career» › «Siz o‘ynaydigan klanlar» › «Do‘stingiz klaniga qo‘shilish». Ular faqat shu Career saqlanmasini ko‘radi: fayllaringiz, sozlamalaringiz, boshqa Career saqlanmalaringiz yoki serverlaringizni hech qachon ko‘rmaydi.",
+    "pending": "Taklif ishlatilmagan",
+    "expires_one": "{{count}} soatdan keyin tugaydi",
+    "expires_other": "{{count}} soatdan keyin tugaydi",
+    "notUsed": "Do‘stingiz uni qo‘yishi kutilmoqda.",
+    "cancel": "Taklifni bekor qilish",
+    "full": "Co-op klanda ko‘pi bilan besh kishi bo‘ladi: siz va to‘rt do‘st."
+  },
+  "inviteMessage": "Loner-Strike’dagi Career o‘yinimda {{clan}} klaniga qo‘shilinglar! Loner-Strike’da «Career» › «Siz o‘ynaydigan klanlar» › «Do‘stingiz klaniga qo‘shilish» bo‘limini ochib, shu kodni qo‘yinglar (bir marta, bir kun ishlaydi):\n{{code}}",
+  "reach": {
+    "title": "Do‘stlar sizga qanday ulanadi",
+    "sub": "«Do‘stlar bilan o‘ynash» sahifasidagi usullarning o‘zi: shu tarmoq, to‘g‘ridan-to‘g‘ri (routeringiz portlarni ochadi), playit.gg tunneli yoki virtual LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Do‘stlar bu kompyuterga ulanadigan manzillar (orasida vergul)",
+    "save": "Manzillarni saqlash",
+    "openPorts": "Routerimda portlarni ochish",
+    "opening": "Routerdan so‘ralmoqda…",
+    "opened": "Routeringiz portlarni ochdi. Do‘stlar sizga shu manzil orqali ulanadi: {{address}}.",
+    "check": "Ulanishni tekshirish",
+    "checking": "Tekshirilmoqda…",
+    "reachable": "Ulanish mumkin",
+    "notReachable": "bu yerdan ulanib bo‘lmayapti (router o‘ziga qaytarmasligi mumkin: do‘stingizdan sinab ko‘rishni so‘rang)",
+    "none": "Avval manzil qo‘shing.",
+    "ports": "Portlar: co-op aloqasi TCP {{link}}, kechaning o‘yini UDP {{game}}.",
+    "allGood": "Do‘stlar sizga shu manzil orqali ulana oladi: {{address}}.",
+    "details": "Tarmoq tafsilotlari",
+    "help": "Ular hali sizga ulana olmayapti: qanday tuzatish mumkin"
+  },
+  "set": {
+    "title": "Co-op kechalari",
+    "botTag": "Hisob jadvalida botlar uchun «BOT» ko‘rsatish (o‘chiq: ishonarli pinglar)",
+    "balance": "Raqiblar egri chizig‘i odamlarni hisobga oladi",
+    "binding": "Reja tanlash bo‘yicha ovozlar majburiy (pul, tarkib va kik uchun hech qachon)",
+    "spectators": "Boshqalar co-op kechalarini tomosha qila oladi",
+    "wait": "Tayyorlik tekshiruvi kutadi (daqiqa)",
+    "port": "Kecha serveri porti (UDP)",
+    "gameAddress": "Do‘stlar uchun o‘yin manzili (shu portli manzilingiz bo‘lmasa)",
+    "gameAddressHint": "masalan playit UDP tunneli: 147.185.221.10:41234",
+    "cap": "Co-op bilan tarkib chegarasi: {{count}} (besh kishigacha va to‘liq botlar beshligi)."
+  },
+  "bal": {
+    "title": "Muvozanat",
+    "why": "Bu liga nega qiyinroq: tarkibingizda {{people}} ta odam, shuning uchun yangi klanlar {{shift}} ochko kuchliroq keladi. Bu faqat mavsumlar orasida o‘zgaradi, hech qachon mavsum davomida emas.",
+    "none": "Tarkibingizda {{people}} ta odam. Raqiblar egri chizig‘i ularni keyingi mavsumdan hisobga oladi (hech qachon mavsum davomida emas).",
+    "measured": "O‘lchangan daraja: {{level}} (oraliq {{lo}}–{{hi}}).",
+    "startUp": "Bir divizion yuqoridan boshlash",
+    "startUpAsk": "Open o‘rniga Main divizionidan boshlaysizmi? Open mavsumining hali o‘ynalmagan kechalari Main kechalari bilan almashtiriladi. Faqat birinchi liga matchidan oldin.",
+    "startedUp": "Bu klan bir divizion yuqoridan boshlagan."
+  },
+  "s2": {
+    "title": "Ovozlar va takliflar",
+    "about": "Ovoz mavzusi",
+    "aboutHint": "de_dust2’da T tomonda ochilish",
+    "options": "Variantlar (orasida vergul)",
+    "optionsHint": "Long, Mid split, B rash",
+    "open": "Ovoz berishni ochish",
+    "pick": "Tanlash: {{option}}",
+    "picked": "Tanlandi: {{option}}",
+    "suggestions": "Takliflar",
+    "take": "Qabul qilish",
+    "not": "Hozir emas",
+    "why": "Sababi (ular ko‘radi)",
+    "taken": "qabul qilindi",
+    "notTaken": "qabul qilinmadi",
+    "offnights": "Do‘stlarning mashq kechalari",
+    "offAim": "{{name}}: {{minutes}} daqiqa aim mashqi ({{week}}-hafta)",
+    "offPickup": "{{name}}: {{minutes}} daqiqalik pickup o‘yini ({{week}}-hafta)",
+    "kind": {
+      "sign": "kimnidir olish",
+      "rest": "dam olish kechasi",
+      "scrim": "klanvarni ko‘chirish",
+      "other": "boshqa"
+    }
+  },
+  "tonight": {
+    "title": "Bugun co-op",
+    "noneInFive": "Co-op: bugungi beshlikda do‘stlaringizdan hech kim yo‘q. Ularning o‘yinchilari beshlikda bo‘lsa, bot sifatida o‘ynaydi.",
+    "startSub_one": "Bugun beshlikda {{count}} ta do‘st bor. Tayyorlik tekshiruvini boshlang: ilovalari ularga xabar beradi.",
+    "startSub_other": "Bugun beshlikda {{count}} ta do‘st bor. Tayyorlik tekshiruvini boshlang: ilovalari ularga xabar beradi.",
+    "startReady": "Tayyorlik tekshiruvini boshlash",
+    "host": "siz, xost",
+    "ready": "Tayyor",
+    "cant": "Bugun kelolmayman",
+    "noAnswer": "Hali javob yo‘q",
+    "offline": "ilova oflayn (oxirgi marta: {{when}})",
+    "missing_one": "{{name}} bu yerda yo‘q. Boshqasini qo‘yasizmi?",
+    "missing_other": "{{name}} va boshqalar bu yerda yo‘q. Boshqalarni qo‘yasizmi?",
+    "missingSub": "«Jamoa» sahifasidagi odatiy almashtirishni ochadi. Yoki ularni kuting.",
+    "swap": "Almashtirish…",
+    "wait": "Yana 5 daqiqa kutish",
+    "cancel": "Kechani bekor qilish",
+    "start": "Co-op kechasini boshlash ({{count}} tadan {{ready}} tasi tayyor)",
+    "starting": "Kecha serveri ishga tushirilmoqda…",
+    "startNote": "Kecha yashirin serverda o‘tadi; o‘yiningiz unga kiradi, «Tayyor» deb javob bergan do‘stlaringiz ham. Tayyor bo‘lmaganlar bot sifatida o‘ynaydi.",
+    "running": "Co-op kechasi ketyapti. O‘yiningiz kecha serveriga kiradi; do‘stlar o‘z ilovalaridan kiradi.",
+    "rejoin": "Kechaga kirish",
+    "rejoinNote": "O‘yiningiz qulab tushdimi yoki kirmadimi? Kechaga qayta kiring. Siz qaytguningizcha slotingizda bot o‘ynaydi.",
+    "said": "{{name}} javobi: {{answer}}"
+  },
+  "you": "Siz",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Siz o‘ynaydigan klanlar",
+    "none": "Hali yo‘q. Do‘stingiz co-op taklifini yuborsa, uni pastga qo‘ying.",
+    "hosted": "Xost: {{host}}",
+    "next": "keyingisi: {{vs}} klaniga qarshi",
+    "open": "Ochish"
+  },
+  "join": {
+    "paste": "Do‘stingiz klaniga qo‘shilish: uning taklifini qo‘ying",
+    "peek": "{{clan}}, xost: {{host}} ({{game}}).",
+    "name": "Ularning klanidagi ismingiz",
+    "nameHint": "Steam’dagi ismingizdan",
+    "btn": "Klanga qo‘shilish",
+    "joining": "Qo‘shilmoqda…",
+    "done": "Siz {{clan}} klanidasiz. Endi o‘yinchingizni yarating.",
+    "note": "Do‘stingizning ilovasiga faqat ismingiz va SteamID’ingiz boradi (kecha serveri sizni tanishi uchun), boshqa hech narsa."
+  },
+  "back": "‹ Career ro‘yxati",
+  "head": {
+    "when": "Xost: {{host}} · {{season}} {{year}}-yil, {{week}}-hafta",
+    "hosted": "Xost: {{host}}",
+    "connected": "{{host}} ilovasiga ulangan",
+    "offline": "Xost oflayn"
+  },
+  "offline": {
+    "title": "Xost oflayn: xostning ({{host}}) Loner-Strike ilovasiga ulanib bo‘lmayapti",
+    "refused": "Xost ilovasi rad etdi",
+    "asOf": "Oxirgi ulanish: {{when}}. Xostsiz hech narsa ishlamaydi; ungacha shu yerda saqlanadi: keyingi kecha vaqti (eslatmalar uchun) va o‘z kartochkangiz.",
+    "next": "Keyingisi: {{vs}} klaniga qarshi, {{map}} kartasida"
+  },
+  "tabs": {
+    "team": "Jamoa",
+    "league": "Liga",
+    "locker": "Kiyinish xonasi",
+    "me": "O‘yinchim",
+    "scrapbook": "Hisob jadvallari"
+  },
+  "person": "Odam",
+  "bot": "Bot",
+  "captain": "Kapitan",
+  "coachHost": "Murabbiy, chetdan kuzatadi",
+  "thatsYou": "Bu siz",
+  "benchTitle": "Zaxira",
+  "teamNote": "Siz jamoani, ligani va Kiyinish xonasini ko‘rasiz. Tarkib, saralash, pul va sozlamalar {{host}} ixtiyorida.",
+  "league": {
+    "clan": "Klan",
+    "played": "O",
+    "won": "G",
+    "lost": "M",
+    "diff": "+/-",
+    "none": "Hali liga mavsumi yo‘q.",
+    "next": "Keyingisi: {{vs}} klaniga qarshi, {{map}} kartasida",
+    "results": "Oxirgi kechalar",
+    "result": "{{vs}} klaniga qarshi, {{map}}: {{us}}-{{them}}",
+    "mine": "siz {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "{{chan}} kanalida biror narsa yozing…",
+    "send": "Yuborish",
+    "makeFirst": "#clan’da yozish uchun avval o‘yinchingizni yarating.",
+    "note": "Klan qarorlari baribir kapitan {{host}} ixtiyorida."
+  },
+  "me": {
+    "kicker": "O‘yinchim",
+    "nights_one": "Odam sifatida {{count}} kecha o‘ynalgan: {{k}} o‘ldirish, {{d}} o‘lim.",
+    "nights_other": "Odam sifatida {{count}} kecha o‘ynalgan: {{k}} o‘ldirish, {{d}} o‘lim.",
+    "whenBots": "Botlar kechani sizsiz o‘ynaganda",
+    "drift": "O‘yinchi yaratishdagi ochkolardan boshlanadi va kechalarda haqiqatan nima qilayotganingizga qarab biroz o‘zgaradi (▲ o‘yiningiz uni oshirgan). Siz o‘ynagan kechalarda raqamlaringiz o‘zingiz qilgan ishdan olinadi."
+  },
+  "make": {
+    "kicker": "O‘yinchingiz",
+    "title": "O‘yinchingizni yarating",
+    "editKicker": "O‘yinchingiz ko‘rinishi",
+    "editTitle": "Ism, pozitsiya va ko‘rinish",
+    "name": "Ism",
+    "country": "Mamlakat",
+    "age": "Yosh",
+    "pos": "Pozitsiya",
+    "gun": "Qurol",
+    "bio": "Bio",
+    "points": "Qolgan ochko: {{left}} (chegara {{cap}})",
+    "note": "Bu ochkolar faqat botlar kechani sizsiz o‘ynaganda ishlaydi. Siz o‘ynagan kechalarda raqamlar o‘zingizniki.",
+    "btn": "O‘yinchimni yaratish",
+    "save": "Saqlash",
+    "full": "Klan tarkibi to‘la. Xostdan joy bo‘shatishni so‘rang."
+  },
+  "ready": {
+    "title": "Tayyorlik tekshiruvi: {{vs}} klaniga qarshi, {{map}} kartasida",
+    "inFive": "Siz {{pos}} o‘ynaysiz",
+    "bench": "Bugun zaxiradasiz",
+    "count": "{{count}} tadan {{ready}} tasi tayyor dedi",
+    "ready": "Tayyor",
+    "cant": "Bugun kelolmayman",
+    "serverUp": "Kecha boshlandi: {{vs}} klaniga qarshi. Hozir kiring.",
+    "join": "Kechaga kirish"
+  },
+  "avail": {
+    "ask": "{{vs}} klaniga qarshi, {{when}}: kela olasizmi?",
+    "yes": "Ha",
+    "maybe": "Balki",
+    "no": "Yo‘q"
+  },
+  "steam": {
+    "note": "Xost ilovasi SteamID’ingizni bilmaydi, shuning uchun co-op kechalarida o‘yinchingiz bot bo‘ladi. Uni shu kompyuterdagi Steam’dan yuboring (Steam ishlab turishi kerak). Keyingi kechadan hisobga olinadi.",
+    "send": "SteamID’imni yuborish",
+    "sent": "Yuborildi. Keyingi kechadan o‘yinchingiz o‘zingizniki."
+  },
+  "play": {
+    "joining": "O‘yin ishga tushirilib, kirilmoqda…",
+    "restartAsk": "O‘yiningiz ochiq va uni bu serverga kiritib bo‘lmaydi. Yopib, kirasizmi?",
+    "restart": "Yopib kirish"
+  },
+  "leave": {
+    "btn": "Klandan chiqish…",
+    "ask": "{{clan}} klanidan chiqasizmi? O‘yinchingiz ularda bot sifatida qoladi; sizda o‘yinchingiz nusxasi va Shon-shuhrat zalidagi yozuv qoladi.",
+    "done": "Siz klandan chiqdingiz."
+  },
+  "s2f": {
+    "kicker": "Ovozlar, takliflar, mashq kechalari",
+    "binding": "majburiy",
+    "suggest": "Kapitanga biror narsa taklif qilish",
+    "suggestHint": "masalan #pickup’dagi AWPer’ni olish",
+    "send": "Yuborish",
+    "waiting": "javob kutilmoqda",
+    "offnight": "Mashq kechasi (bu hafta {{left}} ta qoldi)",
+    "aim": "Aim mashqi",
+    "pickup": "Pickup o‘yini",
+    "minutes": "Daqiqa",
+    "hits": "Tegish %",
+    "kills": "O‘ldirishlar",
+    "deaths": "O‘limlar",
+    "sendOff": "Yuborish"
+  },
+  "hall": {
+    "title": "Shon-shuhrat zali: co-op klanlar",
+    "people_one": "{{count}} kishi",
+    "people_other": "{{count}} kishi",
+    "record": "Liga matchlarida {{w}}-{{l}}",
+    "playedIn": "o‘ynagan (xost: {{host}})"
+  },
+  "ov": {
+    "vs": "{{vs}} klaniga qarshi",
+    "score": "{{round}}-raund ({{max}} tadan): {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Hali hisob jadvali kartochkasi bor co-op kechasi yo‘q.",
+    "alt": "{{vs}} klaniga qarshi {{map}} kartasidagi yakuniy hisob jadvali",
+    "mine": "siz {{k}}-{{d}}, raundiga {{adr}} zarar, reyting {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Yoqiq: botlar BOT deb ko‘rsatiladi. O‘chiq (tavsiya etiladi): botlarda haqiqiy hisob jadvalidagidek ishonarli pinglar bo‘ladi.",
+    "balance": "Tavsiya etiladi. Beshlikda odamlar ko‘p bo‘lsa, klan kuchliroq bo‘ladi, shuning uchun ligaga yangi klanlar biroz kuchliroq keladi. Faqat mavsumlar orasida o‘zgaradi.",
+    "binding": "O‘chiq (tavsiya etiladi): reja bo‘yicha ovozlar maslahat, tanlovni siz qilasiz. Yoqiq: ovoz hal qiladi. Pul, tarkib va kik uchun hech qachon.",
+    "spectators": "O‘ynamayotganlarga co-op kechasini uning serverida tomosha qilishga ruxsat beradi."
+  },
+  "joinLink": "Do‘stingiz klaniga qo‘shilish ›",
+  "talked": {
+    "kicker": "Aytganlaringizdan botlar nimani eslab qolgan",
+    "text": "#clan’dagi va’dalar, rejalar, iltimoslar va tortishuvlar. Botlar ularni matchlarda eslatadi. Ular faqat sizniki va xostning kompyuterida qoladi.",
+    "forgetOne": "Unutish",
+    "forgetAll": "Hammasini unutish",
+    "forgetting": "Unutilmoqda…"
+  }
+}

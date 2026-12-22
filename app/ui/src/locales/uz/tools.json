@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · yo‘nalish {{degrees}}°",
   "getMap": "Kartani yuklab olish",
   "groups": {
-    "create": {
-      "label": "Yaratish",
-      "blurb": "O‘z kartalaringiz, o‘yin rejimlari, maxluqlar va plaginlaringizni yarating."
+    "studios": {
+      "label": "Studiyalar",
+      "blurb": "O‘z kartalaringiz, o‘yin rejimlaringiz, qurollar, klasslar, maxluqlar va plaginlaringizni yasang."
     },
-    "mapTools": {
-      "label": "Karta vositalari",
-      "blurb": "Istalgan kartani botlar va o‘yinchilar uchun tayyorlang: yetishmayotganini tuzating, botlarga o‘rgating, joylarga nom bering, radarini yasang."
+    "testFix": {
+      "label": "Sinash va tuzatish",
+      "blurb": "Botlarga karta yoki rejimni sinatib ko‘ring, yetishmayotgan narsalarni va ular tiqilib qoladigan joylarni tuzating."
     },
-    "personalize": {
-      "label": "Shaxsiylashtirish",
+    "mapExtras": {
+      "label": "Karta qo‘shimchalari",
+      "blurb": "Kartadagi joylarga nom bering, botlari uchun reja tuzing, radarini yasang, uni aylanib chiqing, teksturalar va modellarni ko‘rib chiqing."
+    },
+    "watching": {
+      "label": "Tomosha",
+      "blurb": "Yozib olingan bot matchlari va demolaringizni tomosha qiling."
+    },
+    "customize": {
+      "label": "Moslash",
       "blurb": "O‘yinni o‘zingizga moslang: pritsel va tugmalaringiz, botlar kimligi, spreyingiz."
-    },
-    "watch": {
-      "label": "Ko‘rish va tekshirish",
-      "blurb": "Kartalarni aylanib ko‘ring, bot matchlari va demolarni tomosha qiling, tekstura va modellarni ko‘zdan kechiring."
     },
     "share": {
       "label": "Ulashish",
@@ -70,6 +74,18 @@
       "label": "Rejimlar studiyasi",
       "blurb": "Tugun va simlardan o‘yin rejimi yarating, keyin uni botlar bilan pleytest qiling va ishlashini kuzating."
     },
+    "weapons": {
+      "label": "Qurollar studiyasi",
+      "blurb": "Qurollar, buyumlar va power-up’lar yasang va ularni 3D poligonda sinang."
+    },
+    "skins": {
+      "label": "Skinlar studiyasi",
+      "blurb": "Qurollar, o‘yinchi modellari va qo‘llar uchun o‘z ko‘rinishingiz: rasmlar, ranglar va stikerlar, 3D’da jonli."
+    },
+    "classes": {
+      "label": "Klasslar studiyasi",
+      "blurb": "Istalgan o‘yin rejimi uchun Scout yoki Tank kabi o‘z o‘yinchi turlaringizni yasang."
+    },
     "creatures": {
       "label": "Maxluqlar studiyasi",
       "blurb": "Rejimlar sizga qarshi chiqaradigan maxluqlarni yarating: zombilar, o‘zga sayyoraliklar, turellar va bosslar, to‘lqinlari bilan."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Karta simulyatori",
-      "blurb": "Botlar kartada bir necha daqiqa match o‘ynaydi; hisobotda ular qayerda otishishi, yiqilishi, tiqilib qolishi va qayerga umuman bormasligi ko‘rinadi."
+      "blurb": "Botlar ko‘zdan yashirin to‘liq match o‘ynaydi, hisobotda ular qayerda otishishi, yiqilishi, tiqilib qolishi yoki umuman bormasligi ko‘rinadi. Pleytest esa uni o‘zingiz o‘ynashingiz."
     },
     "navfix": {
       "label": "Nav tuzatish",
@@ -93,6 +109,10 @@
     "callouts": {
       "label": "Kollautlar",
       "blurb": "Kartadagi joylarga nom bering, shunda botlar qayerdaligini aytadi va siz qayerni nazarda tutganingizni tushunadi."
+    },
+    "tactics": {
+      "label": "Taktika",
+      "blurb": "Karta uchun reja tuzing: kim qayerga boradi, qachon kutadi, nima otadi. Botlar ularni bajaradi."
     },
     "radar": {
       "label": "Radar yasash",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Rejim balansi",
       "blurb": "Botlar rejimni har bir darajada bir necha marta o‘ynaydi; qaysi tomon ko‘proq va qanchaga yutishini ko‘ring."
+    },
+    "botchat": {
+      "label": "Bot chati",
+      "blurb": "Botlar nima deydi: har bir qatorni ko‘ring, qatorlarni o‘chiring va o‘zingiznikini yozing, kim va qachon aytishi bilan."
     }
   },
   "replaysComeMapSimulator": "Repleylar Karta simulyatoridan keladi: botlar kartada o‘ynaydi, siz esa ular qayerga borganini ko‘rasiz.",

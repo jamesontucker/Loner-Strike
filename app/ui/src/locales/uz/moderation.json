@@ -11,7 +11,7 @@
     "ban": "Ban",
     "isBanned": "{{player}} ban qilindi",
     "banning": "Ban: {{player}}…",
-    "aTimedBanAlsoEnds": "Muddatli ban server qayta ishga tushsa ham tugaydi.",
+    "timedBanKept": "U restart va yangilanishlardan keyin ham saqlanadi: Loner-Strike ochiq turganda uni qayta qo‘yadi.",
     "banWeek": "{{player}} bir haftaga ban qilinsinmi? O‘ynayotgan bo‘lsa, kik qilinadi. {{note}}",
     "banGood": "{{player}} butunlay ban qilinsinmi? O‘ynayotgan bo‘lsa, kik qilinadi. {{note}}"
   },

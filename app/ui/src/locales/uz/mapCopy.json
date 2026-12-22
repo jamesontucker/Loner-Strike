@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Nusxalanmoqda: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "Bu rotatsiyadagi {{count}} ta karta bu serverda yo‘q.",
+    "notOnServer_other": "Bu rotatsiyadagi {{count}} ta karta bu serverda yo‘q.",
+    "yourGameHas": "O‘yiningizda bor: {{maps}}.",
+    "copyThem": "Ularni nusxalash",
+    "notInYourGame_one": "O‘yiningizda ham yo‘q:",
+    "notInYourGame_other": "O‘yiningizda ham yo‘q:",
+    "gameBananaPage": "GameBanana sahifasi",
+    "getMaps": "Karta olish",
+    "getMapsNote": "ularni bu server uchun topadi.",
+    "added": "Bu rotatsiya uchun o‘yiningizdan qo‘shildi:",
+    "remove": "Olib tashlash",
+    "removing": "Olib tashlanmoqda…",
+    "removed": "Olib tashlandi: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} rejimi o‘ynalmoqda va uning {{count}} ta kartasi bu serverda yo‘q.",
+    "notOnServer_other": "{{mode}} rejimi o‘ynalmoqda va uning {{count}} ta kartasi bu serverda yo‘q.",
+    "notOnServerBefore_one": "{{mode}} rejimining {{count}} ta kartasi bu serverda yo‘q.",
+    "notOnServerBefore_other": "{{mode}} rejimining {{count}} ta kartasi bu serverda yo‘q.",
+    "copiedWhenSwitching": "Server rejim almashtirayotganda ular serverga nusxalanadi.",
+    "copyAfter": "Almashgandan keyin ularni «Rejimlar» varag‘idan nusxalang.",
+    "rotation": "Uning rotatsiyasi «Rotatsiya va boshqalar» bo‘limida ›"
   }
 }

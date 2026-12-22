@@ -398,7 +398,64 @@
     },
     "on": "Yoqiq",
     "playersTo": "ko‘pi bilan",
-    "detailsKind": "Tafsilotlar · {{kind}}"
+    "detailsKind": "Tafsilotlar · {{kind}}",
+    "weapons": {
+      "title": "Maxsus qurollar",
+      "help": "Bu rejim «Qurollar studiyasi» ichidagi qurollardan nimani taklif qiladi: sotib olish uchun (/weapons orqali: o‘yinning xarid menyusi yangi qurollarni ko‘rsata olmaydi), har spawnda beriladi yoki o‘chiq; narx yoki tomon bo‘sh qolsa, qurolning o‘zinikisi qoladi.",
+      "how": "Rejim qanday taklif qiladi: {{name}}",
+      "buy": "Sotib olish",
+      "spawn": "Har spawnda",
+      "off": "O‘chiq",
+      "ownPrice": "o‘z narxi",
+      "price": "Narxi: {{name}}",
+      "side": "Kimga mumkin: {{name}}",
+      "ownSide": "O‘z tomoni",
+      "both": "Ikkalasi",
+      "t": "Terroristlar",
+      "ct": "Kontr-terroristlar",
+      "add": "Qurol qo‘shish…",
+      "makeFirst": "Avval «Qurollar studiyasi» ichida qurollar yasang.",
+      "noneOn": "Bu rejimda maxsus qurol yo‘q. «Qurollar studiyasi» ichida yasalganlarini qo‘shing."
+    },
+    "classes": {
+      "title": "Klasslar",
+      "none": "Rejim taklif qilishi uchun «Klasslar studiyasi» ichida yasalgan klasslarni qo‘shing. Bu yerda hech biri bo‘lmasa, rejimda klass bo‘lmaydi.",
+      "pick": "O‘yinchilar uni qanday oladi",
+      "when": "Qachon",
+      "change": "Yangi tanlov qachon kuchga kiradi",
+      "pickWord": {
+        "menu": "Menyudan tanlash",
+        "team": "Jamoa bo‘yicha",
+        "random": "Tasodifiy",
+        "forced": "Rejim belgilaydi"
+      },
+      "pickNote": {
+        "menu": "Har bir o‘yinchi menyudan tanlaydi (/class deb yozsa, menyu qayta ochiladi).",
+        "team": "Har bir o‘yinchi o‘z jamoasi uchun ro‘yxatdagi birinchi klassni oladi.",
+        "random": "Har bir o‘yinchi bulardan birini tasodifiy oladi.",
+        "forced": "Hech kim tanlamaydi: ularni rejimdagi «Klassni o‘rnatish» tugunlari tarqatadi."
+      },
+      "whenWord": {
+        "spawn": "Har spawnda",
+        "round": "Raundda bir marta"
+      },
+      "changeWord": {
+        "next": "Keyingi spawnda",
+        "now": "Darhol"
+      },
+      "whoMay": "Kim tanlay oladi: {{name}}",
+      "whoGets": "Kim oladi: {{name}}",
+      "missing": "(bu o‘yinda yo‘q)",
+      "add": "Klass qo‘shish…",
+      "makeFirst": "Avval «Klasslar studiyasi» ichida klasslar yasang."
+    },
+    "detailsWeapon": "Tafsilotlar · Qurol",
+    "thisWeapon": "Bu qurolning mantig‘i",
+    "weaponLogicTitle": "Qurol mantig‘i",
+    "weaponLogicNote": "{{weapon}} qurolining mantig‘i («Qurollar studiyasi»). Bu rejim emas: kompilyatsiya qilingach, u har bir rejimda yuklanadi va faqat {{weapon}} qurolining hodisalariga javob beradi, shuning uchun faqat qurol hodisalaridan boshlanadi («Qurol otganda», «Qurol tekkanda», «Snaryad tushganda»...). Uni ulashganingizda yoki serverga yuborganingizda u qurol bilan birga ketadi.",
+    "category": "Kategoriya",
+    "categoryNone": "Yo‘q («Boshqa rejimlar» ichida ko‘rinadi)",
+    "categoryNote": "Rejim rejimlar ro‘yxatlarida va rejimlar menyusida qayerda ko‘rinadi. Rejim bilan birga saqlanadi, shuning uchun ulashilganda u bilan birga ketadi."
   },
   "modelPointPicker": {
     "bone": "Suyak",
@@ -703,7 +760,10 @@
       "starterLibrary": "Boshlang‘ich kutubxona",
       "myLibrary": "Kutubxonam",
       "values": "Qiymatlar",
-      "actions": "Amallar"
+      "actions": "Amallar",
+      "jailbreak": "Jailbreak",
+      "racing": "Poyga",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "{{name}} maydonlari.",
     "favorites": "Sevimlilar"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Bu rejimda haqiqiy kompilyatorni ishga tushirish, o‘rnatmasdan va o‘yinni boshlamasdan ({{mod}}B yoki F7)",
     "graphHasChanges": "Bu grafda saqlanmagan o‘zgarishlar bor. Baribir yangisi boshlansinmi?",
     "thisGraphHasChangesThatArent": "Bu grafda saqlanmagan o‘zgarishlar bor. Baribir misol ochilsinmi?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Qurol mantig‘i: «Kompilyatsiya» uni o‘rnatadi; qurolni o‘yinda sinab ko‘ring",
+    "myWeaponLogic": "Qurol mantig‘i",
+    "backToWeapon": "Qurollar studiyasiga qaytish",
+    "logicFor": "Mantiq: {{name}}",
+    "publishWeaponLogic": "Qurol mantig‘i qurol bilan birga e’lon qilinadi: uni «Qurollar studiyasi» ichida «E’lon qilish…» orqali e’lon qiling.",
+    "publishFixFirst": "Avval muammolarni tuzating: «E’lon qilish» rejimni tekshiradi, keyin ulashadi.",
+    "sendNo": "Rejimlar studiyasi hali rejimlarni serverlarga yubormaydi. «O‘rnatish» uni o‘z o‘yiningizga qo‘yadi."
   },
   "tabBar": {
     "graphs": "Graflar",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} ta tugun",
     "countAll_one": "{{count}} ta rejim",
     "countAll_other": "{{count}} ta rejim",
-    "countShown": "{{shown}} / {{count}}"
+    "countShown": "{{shown}} / {{count}}",
+    "weaponLogic": "Qurol mantig‘i",
+    "weaponLogicNote": "Bular «Qurollar studiyasi» ichida yasalgan qurollarga tegishli. Ular o‘yin rejimi emas: har biri o‘z quroli ishlatilganda ishlaydi.",
+    "forWeapon": "Qurol: {{name}}",
+    "openWeapon": "Qurollar studiyasida ochish"
   },
   "count": {
     "warnings_one": "{{count}} ta ogohlantirish",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Topshiriq beruvchi",
-      "blurb": "NPC sizdan xatini topishni so‘raydi; olib kelsangiz, pul to‘laydi. Har bir o‘yinchi uchun ha/yo‘q belgilari, suhbat va bosib ishlatiladigan obyekt."
+      "blurb": "NPC sizdan yo‘qolgan xatni topishni so‘raydi; olib kelsangiz, pul to‘laydi. Har bir o‘yinchi uchun ha/yo‘q belgilari, suhbat va bosib ishlatiladigan obyekt."
     },
     "exampleName": "{{name}} (misol)",
     "tourName": "{{name}} (qo‘llanma)"
@@ -1444,5 +1515,29 @@
       "color": "Rang {{number}}",
       "event": "Hodisa {{number}}"
     }
+  },
+  "translations": {
+    "title": "Tarjimalar",
+    "noTexts": "Hali xabarlar, menyular yoki HUD matni yo‘q.",
+    "none_one": "O‘yinchilar o‘qiydigan {{count}} ta matn. Har bir o‘yinchi uni o‘z o‘yinining tilida o‘qishi uchun tillar qo‘shing.",
+    "none_other": "O‘yinchilar o‘qiydigan {{count}} ta matn. Har bir o‘yinchi ularni o‘z o‘yinining tilida o‘qishi uchun tillar qo‘shing.",
+    "help": "O‘yinchilar rejimni o‘z o‘yinining tilida o‘qiydi. Tarjima qilinmagan narsa inglizcha ko‘rinadi.",
+    "count": "{{count}} tadan {{done}} tasi",
+    "open": "Tarjima qilish…",
+    "intro": "Rejimning xabarlari, HUD matni va menyularini boshqa tillarda yozing. Har bir o‘yinchi ularni o‘z o‘yinining tilida o‘qiydi; bo‘sh qolgan narsa inglizcha ko‘rinadi. Qiymatlardan yig‘iladigan matn («Matnni formatlash», o‘zgaruvchilar) o‘zgarmaydi.",
+    "language": "Til",
+    "add": "Til qo‘shish…",
+    "remove": "Olib tashlash: {{lang}}",
+    "pickFirst": "Boshlash uchun til qo‘shing.",
+    "english": "Inglizcha",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} ta tarjima rejimda endi yo‘q matn uchun.",
+    "unused_other": "{{count}} ta tarjima rejimda endi yo‘q matn uchun.",
+    "dropUnused": "Ularni olib tashlash",
+    "tooLong": "O‘yin ko‘rsatishi uchun juda uzun: {{max}} baytdan {{bytes}} bayt (ba’zi tillarning harflari 2 yoki 3 bayt oladi). Qisqartiring.",
+    "note": "Rejim o‘rnatilganda bular uning o‘yin ichidagi lug‘atiga yoziladi. Istalgan server uchun eksport ham uni birga oladi.",
+    "done": "Tayyor",
+    "exportSaveFirst": "Avval rejimni saqlang.",
+    "exportButton": "Eksport qilish…"
   }
 }
