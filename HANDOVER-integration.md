@@ -702,6 +702,16 @@ whole files 10x with logging + the play set with traces running.
 - personh's local_bench_real rerun is green (46 s); the earlier BENCH 101 was the harness. COOPCOACH is running.
 - careerfix 9679e515f (on f17554966) finds the root cause of the Watch-night silence: every call was made before LIVE ON 3, when gm_scrim hasn't named the caller yet and the plans are held, so gm_tactics dropped them silently. It's not specific to the listen server. The fix keeps a pre-live call for the first live round and tells the person at once. It adds loner_en.txt lines, so check the i18n scripts at merge. Its gates (cargo career:: and three nights) are rerunning.
 - Mac data volume full (~200 MB free): escalated to the coordinator, nothing deleted.
+- 22:45 Mac crash (the translation fan-out ran out of memory). Re-sync: no git leftovers, and the PC gates kept running. The session cap is now 3 agents (integration, winfix, careerroles); no sub-agents.
+- Triage's leftover fs-p2 run (zz-diag-phub, WebKit + large, 25 reloads each, three slowdown modes) reproduced play-hub:57 once in WebKit with no slowdown: 1 lost click in 25. The event log shows pointerdown on Library at 780 ms, the Tools shell's replace to tools:botchat at 800 ms, and a click at 804 ms with no target.
+  - Root cause, a real app bug: after a reload on a Create page, the sidebar marked Overview (section tools, tool "" before the Tools code is in), then moved to the page's hub (Play for Bot chat) once Tools started. That shifted the sidebar under a click already on its way.
+  - Fix 273c54b4c: useCurrentPage uses the page Tools is about to open (Back's step, else ls.tools.tool) until Tools has started (useToolPage.started, set in useToolsShell's first effect).
+  - New play-hub spec at :87 holds Create's code back 3 s after a reload: the sidebar must already be on Bot chat with Play open, and a Library click must land. The proof run against the old code (t4old) is going.
+  - fs-p2 freed slot2 itself; its logs are kept in S:\ls-agents\fullsuite (fs-p2.log, fs-p2.out, out-p2).
+- winfix r65 bench done. Reds for r65b:
+  - The firewall Block rules stay after uninstall (the elevation prompt never showed): assigned to winfix.
+  - The Locker room #ascension topic still names the old clans (h-84): assigned to careerroles.
+  - The Windows bench stays up for the r65b pass.
 
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
