@@ -763,6 +763,14 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
 /* career */
 .career { padding-top: 40px; }
 .career-shots { max-width: 980px; margin: 26px auto 6px; }
+.overlay .unique { margin-top: 22px; }
+.overlay-where { max-width: 80ch; }
+.botplay .botplay-grid .deep { margin-top: 0; }
+.maps-here { font: 400 24px/1.1 var(--stencil); margin: 34px 0 0; }
+.map-renders { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.map-renders figure { margin: 0; }
+.map-renders img { width: 100%; height: auto; border-radius: 3px; box-shadow: var(--raised), 0 14px 40px rgba(0,0,0,.3); }
+.map-renders figcaption { margin-top: 6px; color: var(--faint); font-size: 15px; }
 .career .deep-line { margin: 16px 0 0; color: var(--dim); font-size: 18px; max-width: 62ch; }
 .botplay .lede + .lede { margin-top: 6px; }
 .feature ul + h4 { margin-top: 18px; }
@@ -944,6 +952,12 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
           <li>They answer out loud, each in a voice of its own, from kids to grandpas</li>
           <li>AI Conversation (optional): bots write real replies to whatever you say</li>
         </ul>
+        <h4>Bots who remember you</h4>
+        <ul>
+          <li>Every bot is someone: a personality, a playstyle, an age, where they're from and what they're into</li>
+          <li>They remember the games you played together: clutches, trades, teamkills, promises and grudges, and the nickname they gave you</li>
+          <li>Bot friends: add the ones you like, and bring up to 8 to a game, with you or against you</li>
+        </ul>
         <p class="fine">Voice and AI Conversation are optional downloads that run on your own computer. <a href="docs#specs">What they need</a></p>
       </div>
       <div class="window chatty">
@@ -1067,6 +1081,68 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     </div>
   </section>
 
+  <section class="botplay" id="practice" aria-labelledby="practice-title">
+    <div class="wrap">
+      <h2 id="practice-title">Practice</h2>
+      <p class="lede">Drills for your own game, with bots that stand where real teams stood. Pick a drill, a map and a spot, and your game starts with the practice tools on.</p>
+      <!-- Shows once site/img/2.0/practice.webp is there (docs/notes/SITE-SHOTLIST.md); ?drafts shows the slot. -->
+      <div class="window shots career-shots" data-set="practice" style="--shot-ratio: 16 / 10" hidden>
+        <div class="window-bar"><span></span><span></span><span></span>Loner-Strike: Practice</div>
+        <figure class="shots-view">
+          <button type="button" class="tour-stage" aria-label="Open this screenshot larger"></button>
+          <figcaption class="tour-caption" aria-live="polite"><span class="tour-cap"></span> <span class="tour-count"></span></figcaption>
+        </figure>
+      </div>
+      <div class="unique">
+        <h3>The drills</h3>
+        <ul class="unique-grid">
+          <li><b>Grenades.</b> Smoke, flash and HE lineups on the classic maps, with a path preview, Rethrow and Back to where I threw, and a flash check.</li>
+          <li><b>Prefire.</b> Clear a route with bots sitting where CTs held it.</li>
+          <li><b>Retakes.</b> Start after the plant and win the site back from bots.</li>
+          <li><b>Aim &amp; DM warmup.</b> Bots to shoot, target walls and deathmatch, with any gun: AWP, Scout, Deagle, pistols or rifles.</li>
+          <li><b>Executes.</b> Run a plan from your playbook against a side that rushes, AWPs, plays slow or fakes.</li>
+        </ul>
+      </div>
+      <h3 class="also">And around them</h3>
+      <div class="botplay-grid">
+        <div>
+        <ul class="steps">
+          <li><b>Change it as you go.</b> F3 in the game: more or fewer bots, how they move and look, whether they shoot back, headshots only.</li>
+          <li><b>Build your own.</b> Place bot spots, spawns and bomb spots in the game, then save the drill.</li>
+          <li><b>See how you're doing.</b> Your sessions, your trends and what to practice next.</li>
+        </ul>
+        </div>
+        <div>
+        <p class="deep"><b>Match reviews.</b> Turn the coach on, play a Classic game with bots, and when the map ends it tells you why rounds were lost, which rounds turned it, and what to try next. Watch any round back in Replay.<br><a class="btn" href="docs#practice">How Practice works</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="botplay overlay" id="overlay" aria-labelledby="overlay-title">
+    <div class="wrap">
+      <h2 id="overlay-title">The overlay</h2>
+      <p class="lede">Press F9 in the game and Loner-Strike opens over it, with your mouse free. Press it again, and you're playing.</p>
+      <!-- Shows once site/img/2.0/overlay.webp is there (docs/notes/SITE-SHOTLIST.md); ?drafts shows the slot. -->
+      <div class="window shots career-shots" data-set="overlay" style="--shot-ratio: 16 / 10" hidden>
+        <div class="window-bar"><span></span><span></span><span></span>Loner-Strike: Overlay</div>
+        <figure class="shots-view">
+          <button type="button" class="tour-stage" aria-label="Open this screenshot larger"></button>
+          <figcaption class="tour-caption" aria-live="polite"><span class="tour-cap"></span> <span class="tour-count"></span></figcaption>
+        </figure>
+      </div>
+      <div class="unique">
+        <ul class="unique-grid">
+          <li><b>Change the game.</b> Switch the mode or the map, start a vote, add or kick bots, and set their difficulty and style.</li>
+          <li><b>Give orders.</b> Follow me, hold here, go B, save, drop me an AWP.</li>
+          <li><b>Call the plan.</b> In a Career match: the score, your caller's plan, Suggest it, Overrule or Call it, timeouts and the other scores.</li>
+          <li><b>Coach from Spectator.</b> Steer your caller and read the coach's half-time notes, without leaving the game.</li>
+        </ul>
+      </div>
+      <p class="fine overlay-where">Windows, a Mac (over CrossOver) and Linux, on X11 and Wayland. Play windowed or borderless; over true fullscreen, /overlay opens the same choices in the game's menu, and your phone has them too. Nothing is injected into the game. <a href="docs#overlay">More</a></p>
+    </div>
+  </section>
+
   <section class="modes" id="modes">
     <div class="wrap">
       <h2>Classic community modes</h2>
@@ -1078,6 +1154,13 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
         <li><b>Last Stand</b></li><li><b>Battle Royale</b></li><li><b>Fun maps</b></li><li><b>Grenade War</b></li><li>AWP, Scoutz, Deagle and pistol-only</li><li>Roll the Dice</li><li>Parachute</li><li>Round-end music</li><li>Grappling hook</li>
       </ul>
       <p class="more"><a class="btn" href="docs#game-modes">All 34 modes</a></p>
+      <h3 class="maps-here">Maps made here</h3>
+      <p class="lead">New maps of our own, made for our modes: ls_outpost and ls_lab for Last Stand, br_valley and br_port for Battle Royale.</p>
+      <div class="map-renders">
+        <figure><picture><source srcset="img/1.0/render-outpost.webp" type="image/webp"><img src="img/1.0/render-outpost.png" alt="ls_outpost from above: the walled courtyard, the keep and the armory" width="1092" height="682" loading="lazy"></picture><figcaption>ls_outpost, Last Stand</figcaption></figure>
+        <figure><picture><source srcset="img/1.0/render-valley.webp" type="image/webp"><img src="img/1.0/render-valley.png" alt="br_valley from above: a river valley with a town, a factory, farms and hills" width="1092" height="682" loading="lazy"></picture><figcaption>br_valley, Battle Royale</figcaption></figure>
+        <!-- ls_lab and br_port renders: docs/notes/SITE-SHOTLIST.md K9, K10 (same framing: the map from above, lit) -->
+      </div>
     </div>
   </section>
 
@@ -1945,7 +2028,12 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
   const draft = (name, cap) => ({ draft: name, have: INGAME.has(name), src: `img/1.0/ingame/${name}.jpg`, thumb: `img/1.0/ingame/${name}.jpg`, cap });
   // 2.0 shots (site/img/2.0, WebP, 1440 x 900 or 16:10; thumbs 240 x 150 in img/2.0/thumb)
   const v2 = (name, cap) => ({ src: `img/2.0/${name}.webp`, thumb: `img/2.0/thumb/${name}.webp`, cap });
+  // a 2.0 shot still to take: left out (and its window hidden) until the file is there; ?drafts shows the slot
+  const later = (name, cap) => ({ draft: name, have: false, probe: true, src: `img/2.0/${name}.webp`, thumb: `img/2.0/thumb/${name}.webp`, cap });
   const SETS = {
+    // docs/notes/SITE-SHOTLIST.md K7, K8
+    practice: [later("practice", "Practice: the drills, with a grenade lineup picked")],
+    overlay: [later("overlay", "The overlay, over a game")],
     // stand-ins from the naming review (example data); docs/notes/SITE-SHOTLIST.md K1-K6 replace them
     career: [
       v2("career-new", "New career: take over a clan, or build your own"),
