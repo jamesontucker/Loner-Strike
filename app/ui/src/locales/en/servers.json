@@ -521,7 +521,7 @@
     "letTheRightPeopleIn": "Let the right people in",
     "thisNetworkOnlyYourWi": "This network: only your Wi-Fi or LAN. Anyone with the address: friends you send it to. Listed on Steam: anyone, and it shows the server's address publicly (for a server on your computer, that's your home address).",
     "friendsOutsideYourNetworkNeed": "Friends outside your network need a way in: forward the server's UDP port on your router, or all play over a virtual LAN (ZeroTier, Radmin VPN, Tailscale). See the server's Who can join tab.",
-    "onWindowsAllowLonerStrike": "On Windows, allow Loner-Strike and the server through the firewall when it asks, or people can't connect. Clicked Cancel? Windows Security › Allow an app through firewall › hlds.exe: check Private and Public.",
+    "onWindowsAllowLonerStrike": "On Windows, allow Loner-Strike and the server through the firewall when it asks, or people can't connect. Clicked Cancel? Windows Security › Allow an app through firewall › Loner-Strike game server: check Private and Public.",
     "shareTheWorkSharedControl": "Share the work (Shared control)",
     "inviteOnlyPeopleYouTrust": "Invite only people you trust, and start them as Moderators: kicking, muting, short bans and changing the map cover most nights.",
     "makeSomeoneAnAdminWhen": "Make someone an Admin when they need to change settings, modes, maps and restarts. Who can join, passwords, the machine and deleting stay with you.",
@@ -875,7 +875,7 @@
     "own": "{{name}}'s own. Your game's are in {{where}}."
   },
   "firewall": {
-    "ask": "Let other computers join {{name}}? Windows' firewall blocks a new server until it's allowed. Loner-Strike can add one rule for it, named \"{{rule}}\": Windows asks you to confirm (an administrator prompt from Windows PowerShell). Without it, Windows may ask by itself, naming the server's program \"The Half-Life Dedicated Server\".",
+    "ask": "Let other computers join {{name}}? Windows' firewall blocks a new server until it's allowed. Loner-Strike can add one rule for it, named \"{{rule}}\": Windows asks you to confirm (an administrator prompt from Windows PowerShell). Without it, Windows may ask by itself, naming the server's program \"Loner-Strike game server\".",
     "allow": "Allow and start",
     "waiting": "Waiting for Windows…",
     "without": "Start without it",

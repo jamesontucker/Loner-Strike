@@ -2,8 +2,9 @@
 //!
 //! A program that waits for other computers (a dedicated server on 0.0.0.0) is blocked until a
 //! firewall rule lets it in. Without one, Windows asks on its own the first time the server starts,
-//! naming the program by its version resource ("The Half-Life Dedicated Server, Commit: 3d97bc…",
-//! ReHLDS's build), which reads like malware to a new player and comes with no word from the app.
+//! naming the program by its version resource (ReHLDS ls12's: "Loner-Strike game server"; before
+//! it, "The Half-Life Dedicated Server, Commit: 3d97bc…", which read like malware to a new player),
+//! and with no word from the app.
 //!
 //! So the app asks first, when the player starts a server of theirs that other computers join
 //! (Host › the server › Start, the first time): it says what's about to happen and adds one rule
