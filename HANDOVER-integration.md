@@ -840,6 +840,15 @@ whole files 10x with logging + the play set with traces running.
   - Left to watch: Cpu q_cool decided reply "cool as ever" but the stand-in recorded no answer; Mg s_q_tips "no line" with the team alive (gm_botchat's random no-line choice; r23 threaded it). Both in the morning list, not blocking.
 - Install: track A R25AEND 07:49, track B green (career-hint fix 8629dba92), winfix green, game closed, install-c13-v15 -Check "ready: tester running=True outdated=[]". do-install-r65b started 08:08 (task install-r65b).
 
+## 2026-12-22 morning: r65b installed
+- install-r65b 5b141ebd4 is on the owner's PC (08:08-08:20). v15 stopped at its tester-update wait: 17 updates took about 8 min against its 2x2 min wait. They finished cleanly at 08:16, and install-c13-v15-finish.ps1 (v15's steps after the update) ended INSTALLED / FINISHEND 0.
+- Install checks: app 5D909BA170A1; brain D45BEF5ACE6E in the tester, game and czero; Play and tester have nothing outdated.
+- post65ro (read-only, no tester restart; log F:\ls-dev\c13\post-r65b.log): 40/40 plugins, voice and order model OK, Career saves 46/46 unchanged (careers-after-r65b.txt).
+- rollback-c13n.ps1 -DryRun: everything it needs is there (backup-before-c13-20261222-080806).
+- careerfix's botcaller night on its newer test commits (b31181234, dd83422dc, 8d3573b8c) FAILED 03:21, 03:54 and 08:30, so none of the three is merged. bench_night_real on b31181234 passed at 03:39.
+- readme-200 merged (094f8fcda). CREDITS Roboto Condensed link fixed (45976223d). Relative links resolve. 0nlineradio.com returns 522 (its site is down).
+- Morning note: ~/loner-strike-bench/MORNING-2026-12-22.md (my section on top; the translations section kept).
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
