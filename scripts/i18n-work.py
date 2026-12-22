@@ -78,6 +78,9 @@ def check(path, quiet=False):
             v = ans[key]
             if layer == "botchat":
                 problems += [f"{key}: {p}" for p in check_botchat(it, v)]
+                want_n = len(it.get("add") or it["en"])
+                if isinstance(v, list) and len(v) * 2 < want_n:
+                    problems.append(f"{key}: {len(v)} lines for {want_n} English ones (write about as many)")
                 continue
             if isinstance(src, list):  # (a list of chat lines: any number of them, each a string)
                 if not isinstance(v, list) or not v or not all(isinstance(x, str) and x for x in v):

@@ -646,6 +646,9 @@ def mark_synced(langs, want, force):
 
 
 def main(argv):
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
     opts, langs_wanted, i = {}, [], 0
     while i < len(argv):
         a = argv[i]
