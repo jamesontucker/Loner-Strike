@@ -552,6 +552,8 @@ hold-fire in ZE, plan/Career-only or trace tags. Nav suspect RULED OUT. Same-ses
 ## Bench -> VPS agent (~20:00): linuxfix2 handed testbench_ubuntu over with the plain final-pin .deb /home/nerv/linuxfix2/ls-r65-7fa44fa5a.deb sha256
 6d1c39ee9dd68d0507215ecdb50e5920bb4dcbc5c00876d3b59520b68a3cfd81. Esc work paused, uncommitted (~/loner-strike-linuxesc linuxesc-120 at 7fa44fa5a + debug copy):
 resumes when NERV is back on Ubuntu after winfix.
+## UNVERIFIED (linuxfix2 report): F9 may not open the overlay while dead/spectating (seen on Linux X11, not investigated) -> added to winfix's Windows pass (alive /
+dead / Spectator) and to the Linux Esc work. linuxfix2 screenshots ~/loner-strike-bench/linuxfix2-shots/.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
