@@ -502,6 +502,13 @@ Bench stays with it.
 dd890285b dropped, branch back at a6e86d0db (= merged 09f28f4e8). Final on f5b: train T PROVEN (+6.9 SE 5.0), contra CT PROVEN (pooled +7.1 SE 3.0), mirage CT
 fallback (7 variants over r13c/brain-r/f5b, none held). Docs agent told. S:\ls-agents\tactics5 (~35 GB, 16 lanes) kept -> add to the post-pin cleanup
 (coordinator decides).
+## **FINAL PIN install-r65 = feat14 7fa44fa5a** (cut 18:3x, 2026-12-21) = everything above incl. voice pack 2e pin (84d205903: 545 voices, 178,839,044 bytes,
+sha256 85ca226f...2379, PC zip certutil-checked), voice remake code d0982a27a, linuxfix2 f0477c695, reviewfix b516c00f2, tactics a6e86d0db, fullsuite a4d58aeff
++ cd33bb973, navfix undo 1dea0167f, brain ls31 pin fba67a213, gm_botchat selftest fix 06f6a2739. NOT in (land before install with targeted gates):
+Linux overlay Esc fix (linuxfix2 agent), appfix3-120 (Game Mode Studio Hunt/pickup compile bug, Multi Gate 0-7, nodehelp, stale strings, README).
+Text checks 0. Gate tree F:\ls-dev\wt-120lf synced 2649778f1 -> 7fa44fa5a (340 files, blobchk 0 differ), STRAY none, TREE-AT. inst-c13\src + rel21\src
+synced cd3944f8c -> 7fa44fa5a by CRLF archive (372 files; 4 files hash-spot-checked = Mac). helpers unchanged (helpers-install-r65.txt = r64's).
+Started 18:38 (mk20, 20 h): rel24n (NSIS -Pin install-r65), f14r24a, f14r24b. pkg (inst24) + installer v15 for the owner's install only after the go.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
