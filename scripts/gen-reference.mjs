@@ -405,7 +405,7 @@ function page({ title, lead, side, main, toc = "", file, up = "../", kinds = tru
 <body data-root="${up}" data-iv="${indexVer}">
 <a class="sr-only skip" href="#content">Skip to the reference</a>
 <header class="top"><div class="wrap"><div class="brand"><a class="wordmark" href="/">Loner-Strike</a><span class="here">Reference</span></div>
-<nav aria-label="Site"><a href="/">Home</a><a href="${up}docs.html#whats-new">What's new</a><a href="${up}docs.html#tools">Tools</a><a href="${up}docs.html#vps">Run a server</a><a href="${up}reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
+<nav aria-label="Site"><a href="/">Home</a><a href="${up}docs.html#whats-new">What's new</a><a href="${up}docs.html#career">Career</a><a href="${up}docs.html#tools">Create</a><a href="${up}docs.html#servers">Host</a><a href="${up}reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
 <div class="ref-searchbar" role="search"><div class="wrap">
   <label class="sr-only" for="ref-q">Search the reference</label>
   <input id="ref-q" class="ref-q" type="search" placeholder="Search nodes, entities and editor tools (press /)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ref-results">

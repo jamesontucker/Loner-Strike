@@ -199,6 +199,8 @@ With more than one server, add its name: `lsctl restart friday-night-frags`. The
 - **The machine:** log in over SSH and run `sudo apt update && sudo apt upgrade`. If it asks for a reboot, run `sudo reboot`; the server starts again by itself.
 - **Valve's server files** rarely change. Stop the server, then press **Update** on its Health tab. SteamCMD checks Valve's files on the machine and the app sends Loner-Strike's files again; settings, admins, bans and stats stay.
 - **Mods, plugins, maps and sounds:** changes you make in the app go to the machine by themselves within a few seconds, and only the files that changed are sent. Settings and admins take effect right away. New plugins, mods, maps and sounds load when the map changes; the server's page shows a **Restart now** button when there are some waiting.
+- **Loner-Strike's own files** update after an app update, once nobody's playing. If an update fails, or is cut off by the app closing or the machine rebooting, it's put back: the app sends the last good version again, and the server doesn't start on half-updated files in the meantime.
+- **The server's system service** is rewritten by the app before the server's next start whenever a new version changes it (2.0 did). Nothing to do.
 - **Wipe and rebuild** on the Health tab sets the server up again from scratch. It deletes everything in the server's folder on the machine first (settings, admins, bans, stats, added maps) and takes about as long as the first setup. Use it only when the server is broken.
 
 ## Troubleshooting
@@ -238,6 +240,12 @@ The server shows as Setup didn't finish, with two buttons. **Try again** carries
 
 **The machine got a new IP address.**
 The app keeps the old one. Give the machine a fixed address (Oracle reserved IP, Lightsail static IP) to avoid this. Otherwise delete the server in the app and add it again with the new address.
+
+**The server restarts every few minutes** (before 2.0).
+Unlisted (the default) and LAN servers were taken for stuck by the watchdog about every 3.5 minutes. Fixed in 2.0: update the app, and the server's service is rewritten at its next start.
+
+**"Couldn't get DLL API from ... metamod.so", over and over** (1.0 to 1.1, Ubuntu 22.04 or Debian 12).
+Those versions put a Metamod build there that needs a newer system. Fixed in 2.0: update the app; the server gets the right build with its next update, or press **Update** on its Health tab.
 
 ## Removing it
 

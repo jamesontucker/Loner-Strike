@@ -156,7 +156,12 @@ details.prov p { margin: 0; padding: 0 14px 12px; }
   .table thead { display: none; }
 }
 /* a screenshot still to be taken (see the SCREENSHOT comment over it) */
-.shot-todo { margin: 16px 0 20px; padding: 44px 20px; text-align: center; color: var(--faint); border: 2px dashed var(--panel-2); border-radius: 3px; }
+/* a screenshot still to come (docs/notes/SITE-SHOTLIST.md names each by data-shot): a quiet frame the picture's size */
+figure.shot-pending { margin: 16px 0 20px; min-height: 150px; display: grid; place-items: center; padding: 20px; text-align: center; background: #2f3528; box-shadow: var(--sunken); border-radius: 3px; }
+figure.shot-pending div { display: grid; gap: 4px; }
+figure.shot-pending b { font: 400 22px/1.1 var(--stencil); color: var(--dim); }
+figure.shot-pending span { color: var(--faint); font-size: 15px; }
+.est { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 2px; background: var(--panel-2); color: var(--bone); font-size: 13px; font-weight: 700; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
 figure.shot { margin: 16px 0 20px; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 3px; background: #23271c; box-shadow: var(--raised), 0 14px 40px rgba(0,0,0,.3); }
 figure.shot figcaption { margin-top: 8px; color: var(--faint); font-size: 15px; }
