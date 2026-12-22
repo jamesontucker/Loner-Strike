@@ -671,6 +671,9 @@ whole files 10x with logging + the play set with traces running.
 - The other readers of the features answer: Setup (all of it), Settings › Downloads (machineText(d.machine) was unguarded; its own check only covered ai, speech, orders and voices) and AiSpecs (machineParts(f.machine) was unguarded). All are now covered by featuresOk. Nothing else fetches /api/features.
 - Targeted run t1 on the PC: F:\ls-dev\wt-r65b (git archive of d65b09572, node_modules junction to wt-120lf), stub API on 8597, Vite on 5597 with its own cache. It runs tsc plus 12 specs that reach Setup or the features pages (large+small) and 4 of them in WebKit. Log: F:\ls-dev\c13\tg65b\t1.log.
 - full3of3r24 finished: 979 passed, 1 failed (r62-7), 67 skipped.
+- t2 (t1 had the spec list after the variadic --project and ran nothing): TSC 0; Chromium large+small 226 passed / 0 failed / 2 skipped; WebKit 39 passed / 0 failed / 1 skipped.
+- t3old, the proof the new tests catch the crash: with 7fa44fa5a's Downloads.tsx and Setup.tsx put back in wt-r65b, the two new tests (winbench-r62:191, failed and empty answers) failed 4/4 in Chromium and 2/2 in WebKit. The tree is restored to d65b09572, and both files' blobs match git.
+- Other r24 shards: full2of3 1232 passed / 2 failed (r62-7, studio-3d:81 large) / 42 skipped; wkall2of2 814 passed / 1 failed (studio-3d:147 weapons) / 48 skipped.
 
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
