@@ -252,8 +252,26 @@ export const useCurrentPage = () => {
   // up, and until then the sidebar said Overview, so on a slow load (WebKit, a busy machine) the
   // studio you clicked wasn't marked and its group folded at the next click
   const asked = useNav((s) => (s.section === "tools" && s.focus ? askedTool(s.focus) : null));
-  return pageKey(section, asked ?? t);
+  // and before the Tools page is up at all (its code still loading after a reload, or Back into
+  // it), the page it's about to open: until then the sidebar marked Overview and then jumped to
+  // the real page's hub a moment later, under a click already on its way (a click on Library
+  // there was lost: play-hub, nav-hubs)
+  const started = useToolPage((s) => s.started);
+  const coming = section === "tools" && !started && asked === null && !t && ON_THIS_COMPUTER ? comingTool() : null;
+  return pageKey(section, asked ?? coming ?? t);
 };
+/** The tool the Tools page opens when it's up with nothing asked for: the step Back landed on,
+ *  else the one open last time (shell.tsx useToolsShell, Tools.tsx; address.ts lastTool) */
+function comingTool(): string | null {
+  try {
+    const h = history.state as { ls?: number; section?: string; tools?: unknown } | null;
+    if (h?.ls === 1 && h.section === "tools" && typeof h.tools === "string" && h.tools) return askedTool(h.tools);
+    const last = localStorage.getItem("ls.tools.tool");
+    return last ? askedTool(last) : null;
+  } catch {
+    return null;
+  }
+}
 /** The tool an address opens ("studio", "doctor:de_dust2", "overview": ""), or null when it's no page of Create's. */
 function askedTool(address: string): string | null {
   const text = address.trim().replace(/^ls-tools:/, "");

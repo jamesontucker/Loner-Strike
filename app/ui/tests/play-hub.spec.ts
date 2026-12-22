@@ -80,3 +80,29 @@ for (const [key, name] of [["tools:people", "Bot people"], ["tools:botchat", "Bo
     expect(errors).toEqual([]);
   });
 }
+
+// After a reload on Bot chat, while Create's code is still on its way: the sidebar marks Bot chat and
+// keeps Play open from the start (it marked Overview until the Tools page was up, then jumped to Play
+// under a click already on its way: a Library click there landed on nothing, play-hub/nav-hubs in WebKit)
+test("after a reload, the sidebar is on Bot chat before Create's code is in, and a click then lands", async ({ page }) => {
+  const { errors } = await app(page, "play", { idle: true });
+  await openPage(page, "tools:botchat");
+  await expect(current(page)).toHaveText("Bot chat");
+  await page.waitForLoadState("networkidle");
+  // (Create's page held back for a while after the reload)
+  let held = 0;
+  await page.route((u) => u.pathname.endsWith("/src/views/tools/Tools.tsx"), async (r) => {
+    held++;
+    await new Promise((done) => setTimeout(done, 3000));
+    await r.fallback();
+  });
+  await page.reload();
+  await expect(page.locator(".shell")).toBeVisible();
+  await expect(current(page)).toHaveText("Bot chat");
+  await expect(hub(page, "Play")).toHaveAttribute("aria-expanded", "true");
+  expect(held).toBe(1);
+  await hub(page, "Library").click();
+  await expect(current(page)).toHaveText("Maps");
+  await page.unroute((u) => u.pathname.endsWith("/src/views/tools/Tools.tsx"));
+  expect(errors).toEqual([]);
+});
