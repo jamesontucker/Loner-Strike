@@ -25,18 +25,18 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2d: pack 2c as it was, plus native casts for the languages the voice
-/// model speaks (de es fr it ja ko pt ru zh: 201 invented voices, voices.ini's 6th field "native"; VoiceDesign
-/// references in each language, baked like the rest, experiments/bot-voice/langs) with their made-ahead lines: the
-/// pack's lines their chat types and each language's most typed lines (5,661 takes by ls-tts, each heard right by
-/// Whisper told the language). Bots that chat in one of those languages get a voice of its cast. 2c, before it:
-/// pack 1 plus 28 lines bots type most ("ez", "brb" said as players say them; pack2.py, pack2b.py, pack2c.py).
+/// The pack this version of the app uses. 2e (the 2.0 remake): pack 2d with the native casts' made-ahead lines made
+/// again from the shipped bot chat (experiments/bot-voice/langs natlines2.py: a line whose words didn't change keeps 2d's
+/// take) and the 2.0 age groups in every voice language: kids of about 12-15 (boys' voices breaking at 13-14) and very
+/// old people of about 75-90 (castspec_ages.py; "native" outside English), with their lines (each take heard right by
+/// Whisper). 2d, before it: pack 2c plus native casts for the languages the voice model speaks (de es fr it ja ko pt
+/// ru zh), voices.ini's 6th field "native". 2c: pack 1 plus 28 lines bots type most (pack2.py, pack2b.py, pack2c.py).
 pub const PACK: PackFile = PackFile {
-    version: "2d",
-    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2d.zip",
-    sha256: "c44e20f11dd431b0a0c8871c8fd1cdb1216a161ab12b989e0a467bc0c231ad31",
-    bytes: 104_183_895,
-    voices: 446,
+    version: "2e",
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2e.zip",
+    sha256: "85ca226fd7b4326bf313815fed44c7f714adb7b78a9b759073343efeb33f2379",
+    bytes: 178_839_044,
+    voices: 545,
 };
 
 static RES: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -406,7 +406,7 @@ mod tests {
 
     /// The real pack as built (LS_PACK_ZIP=<gm_botvoice-<version>.zip>): it unpacks through the app's own
     /// extractor, its checksum is the pinned one, every voice has its fingerprint, lines.ini fits the
-    /// plugin (gm_botvoice.sma: 320 lines, ids of 15 letters, phrases of 39, rows of 255) and no mark of the
+    /// plugin (gm_botvoice.sma: 1024 lines, ids of 15 letters, phrases of 39, rows of 255) and no mark of the
     /// app's or file of a game's came along
     #[test]
     #[ignore]
@@ -425,7 +425,7 @@ mod tests {
         }
         let lines = std::fs::read_to_string(pack.join("lines.ini")).unwrap();
         let rows: Vec<&str> = lines.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with([';', '#'])).collect();
-        assert!(rows.len() <= 320, "{} lines", rows.len());
+        assert!(rows.len() <= 1024, "{} lines", rows.len());
         for r in &rows {
             assert!(r.len() < 255, "{r}");
             let (id, phrases) = r.split_once('=').unwrap();
@@ -564,8 +564,13 @@ mod tests {
     }
 
     #[test]
+    fn an_install_on_2d_moves_to_2e() {
+        moves_on("2d", "2e");
+    }
+
+    #[test]
     fn pack_versions_order_with_their_letters() {
-        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("2d") && rank("2d") < rank("3") && rank("9") < rank("10"));
+        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("2d") && rank("2d") < rank("2e") && rank("2e") < rank("2f") && rank("2f") < rank("3") && rank("9") < rank("10"));
         assert_eq!(rank("2.unpacking"), None);
         assert_eq!(rank("test"), None);
         assert_eq!(rank("2B"), None);
