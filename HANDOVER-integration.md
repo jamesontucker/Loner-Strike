@@ -482,6 +482,10 @@ pin commit (PACK "2e", https://dl.lonerstrike.com/voices/gm_botvoice-2e.zip, sha
 careerroles' ls_botsay put-off/retry and reviewfix PL-11 touch the same plugins (both behaviors must hold). Gate copies: F:\ls-dev\c13\laypack.ps1
 (sha check, unzip gm_botvoice/ into game/coopsrc/aisrv, pack.txt 2e, proofs: voices.ini "; pack 2e" + 4001-4160, lines.ini "; pack 2e:") added to
 f14r24a before upd13 (placeholder PACK-SHA). In-game proof: gm_botvoice selftest 43/0, ages 35/0.
+## voiceremake-120 code head 3a21c5830 (feat14 07966c8a4 merged in; merge-tree clean, fast-forwards from feat14): gm_scrim bot_line + gm_tactics caller_type
+try botvoice_say first, else ls_bot_say (put off/retried); amxxpc clean x5; selftests gm_botvoice 43/0, ages 35/0, gm_botchat 1473/0 (was 1478: asked why).
+ASKED: are voiced caller lines still TYPED in team chat (careerroles nights assert say_team "ok <plan>" etc.; players without voice need the text)?
+Merge after the answers + cargo counts.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
