@@ -16,7 +16,19 @@
     "restartAndJoin": "Zrestartuj i dołącz"
   },
   "stateTag": {
-    "cantReach": "Brak połączenia"
+    "cantReach": "Brak połączenia",
+    "notAnswering": "Działa · nie odpowiada",
+    "notAnsweringWhy": "Proces działa, ale konsola od dłuższego czasu nie odpowiada."
+  },
+  "serverUpdates": {
+    "waiting": "Aktualizacje czekają na ten serwer ({{what}}).",
+    "whatsInThem": "Co w nich jest",
+    "hide": "Ukryj do nowych aktualizacji",
+    "title": "Aktualizacje czekające na serwer {{name}}",
+    "madeHere": "Przygotowywane tutaj, na twoim komputerze, a potem wysyłane na serwer, jeśli stoi na innej maszynie. Jego ustawienia, admini i mapy zostają.",
+    "settingsOnHealth": "To ustawienie jest w zakładce Stan.",
+    "openHealth": "Otwórz Stan",
+    "close": "Zamknij"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Aktualizacje czekają w kolejce: teraz instalują się na innym serwerze.",
@@ -105,7 +117,14 @@
     "settingUpALinuxServer": "Stawianie serwera na Linuksie",
     "stepByStepFromRenting": "Krok po kroku, od wynajęcia maszyny do pierwszej gry",
     "settingUpALinuxServer2": "stawianie serwera na Linuksie",
-    "joiningBusy": "Dołączanie…"
+    "joiningBusy": "Dołączanie…",
+    "noGameTitle": "Do hostowania potrzebna jest gra",
+    "needsGame": "Serwery powstają z twojej kopii Counter-Strike 1.6 albo Condition Zero: najpierw zdobądź grę.",
+    "needsGameLong": "Serwer powstaje z twojej kopii Counter-Strike 1.6 albo Condition Zero i dołączasz do niego tą grą, więc Loner-Strike potrzebuje jej najpierw na tym komputerze. Nie znaleziono tu żadnej z nich.",
+    "needsSetup": "Najpierw zainstaluj Loner-Strike w swojej grze: serwery powstają z niej.",
+    "notSetUpTitle": "Najpierw zainstaluj Loner-Strike",
+    "notSetUpText": "Loner-Strike znalazło {{game}}, ale jeszcze nie jest tam zainstalowane. Serwer powstaje z twojej gry z Loner-Strike w środku (z jego trybami, pluginami i mapami), więc najpierw je zainstaluj, a potem stwórz tu serwer.",
+    "setItUp": "Zainstaluj"
   },
   "lockedFor": {
     "adminsOnly": "Tylko admini",
@@ -167,6 +186,10 @@
     "thisNeedsTheServerRunning": "To wymaga działającego serwera, a {{host}} nie odpowiada.",
     "thisNeedsTheServerRunning2": "To wymaga działającego serwera. Uruchamia go właściciel albo Admin.",
     "thisNeedsTheServerRunning3": "To wymaga działającego serwera.",
+    "stoppedModes": "Wybierz tryb startowy tutaj albo wyżej w „Uruchom w trybie”, a potem uruchom serwer. Gdy działa, ta strona zmienia tryby na żywo.",
+    "stoppedSettings": "Te ustawienia są odczytywane z działającego serwera. Uruchom go, żeby je zobaczyć i zmienić.",
+    "stoppedBots": "Te ustawienia są odczytywane z działającego serwera. Uruchom go, żeby je zobaczyć i zmienić. Wystartuje z botami z ostatniego razu (nowy serwer startuje z 9).",
+    "startsInMode": "Tryb startowy",
     "connectingToTheServer": "Łączenie z serwerem…",
     "theServerIsntAnsweringYet": "Serwer jeszcze nie odpowiada.",
     "openTheConsole": "Otwórz konsolę",
@@ -177,7 +200,7 @@
     "getMaps": "Pobierz mapy",
     "backToMaps": "Wróć do map",
     "rules": "Zasady",
-    "funEffects": "Zabawa i efekty",
+    "funEffects": "Efekty",
     "modsCopiedTo": "Skopiowano mody na {{name}}",
     "startingIn": "Uruchamianie: {{name}} (tryb: {{mode}})…",
     "itsOwnersLonerStrike": "Loner-Strike jego właściciela",
@@ -246,7 +269,16 @@
     "unsavedChanges": "Niezapisane zmiany",
     "giveTheServerAName": "Nadaj serwerowi nazwę.",
     "visibilityChange": "{{visibility}}. Zmienisz to, hasło i adres w <TabLink>Kto może dołączyć</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, z hasłem do serwera. Zmienisz to, hasło i adres w <TabLink>Kto może dołączyć</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, z hasłem do serwera. Zmienisz to, hasło i adres w <TabLink>Kto może dołączyć</TabLink>.",
+    "otherFolders": "Inne foldery, które może czytać gra",
+    "otherFoldersInfo": "Foldery na maszynie serwera, jeden w wierszu, które jego gra może czytać oprócz własnego: mapy albo inne pliki trzymane gdzie indziej, np. /mnt/maps. Gra nie może ich zmieniać. Link w folderze serwera prowadzący gdzie indziej już nie wystarczy: gra jest zamknięta w swoim folderze i w tych.",
+    "foundLinked": "Te foldery są podlinkowane z folderu tego serwera. Te linki mogła zrobić sama gra.",
+    "allowFolder": "Zezwól",
+    "foundLinkedHow": "Zezwalaj tylko na foldery zrobione przez ciebie dla tego serwera, np. mapy trzymane na innym dysku. Dozwolone trafiają na listę wyżej; zapisz, żeby ich używać.",
+    "notThese": "Nie te",
+    "blockedLinks": "Gra nie może już podążać za tymi linkami w folderze serwera: prowadzą do folderu domowego, folderu systemowego albo folderu innego serwera, do których gra nie ma dostępu. Mapy i modele, do których prowadzą, się nie otworzą.",
+    "blockedLinksHow": "Skopiuj albo przenieś to, do czego prowadzą, do folderu serwera albo do własnego folderu poza folderem domowym (np. /mnt/maps) i zezwól na ten folder wyżej.",
+    "gotIt": "Jasne"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Zapisano, ale {{server}} nie jest jeszcze na liście serwerów: {{error}}",
@@ -409,7 +441,7 @@
     "closeWithoutMakingIt": "Zamknij bez tworzenia",
     "couldntCheckTheServer": "Nie udało się sprawdzić serwera.",
     "connectingTo": "Łączenie z {{host}}…",
-    "sameModesSettingsAdminsAnd": "Te same tryby, ustawienia, admini i mapy co w twojej grze",
+    "sameModesSettingsAdminsAnd": "Te same tryby, ustawienia, admini, pluginy i mapy co w twojej grze",
     "copyThisServersSetup": "Skopiuj konfigurację tego serwera",
     "theBasicsClassicDeathmatchKnife": "Podstawy: Klasyczny, Deathmatch, Arena noży, Surf i inne wbudowane tryby",
     "settingUpOnItTakes": "Konfigurowanie na {{host}}. Trwa od 5 do 15 minut. Nie zamykaj Loner-Strike, dopóki się nie skończy.",
@@ -472,7 +504,8 @@
     "myGame": "Moja gra",
     "startFresh": "Od zera",
     "portUsedBy": "{{port}}: „{{server}}”",
-    "portUsedByHltv": "{{port}}: HLTV na „{{server}}”"
+    "portUsedByHltv": "{{port}}: HLTV na „{{server}}”",
+    "makingTheServer": "Tworzenie serwera…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Zamknąć bez dodawania serwera?",
@@ -504,9 +537,9 @@
     "useAJoinPasswordFor": "Używaj hasła do serwera w prywatnych grach. Zmień je, gdy ktoś ma już nie wchodzić.",
     "onlyInstallModsMapsAnd": "Instaluj mody, mapy i pluginy tylko z zaufanych miejsc: plugin działa na twoim komputerze albo maszynie.",
     "letTheRightPeopleIn": "Wpuszczaj właściwych ludzi",
-    "thisNetworkOnlyYourWi": "Ta sieć: tylko twoje Wi-Fi albo LAN. Każdy z adresem: znajomi, którym go wyślesz. Na liście Steam: każdy, a adres serwera jest widoczny publicznie (dla serwera na twoim PC to twój adres domowy).",
+    "thisNetworkOnlyYourWi": "Ta sieć: tylko twoje Wi-Fi albo LAN. Każdy z adresem: znajomi, którym go wyślesz. Na liście Steam: każdy, a adres serwera jest wtedy publiczny (dla serwera na twoim komputerze to twój domowy adres).",
     "friendsOutsideYourNetworkNeed": "Żeby znajomi spoza twojej sieci mogli się połączyć, przekieruj port UDP serwera na routerze albo grajcie wszyscy przez wirtualny LAN (ZeroTier, Radmin VPN, Tailscale). Zobacz zakładkę „Kto może dołączyć” na stronie serwera.",
-    "onWindowsAllowLonerStrike": "W Windows zezwól Loner-Strike i serwerowi na przejście przez zaporę, gdy zapyta, bo inaczej ludzie się nie połączą. Kliknięto Anuluj? Zabezpieczenia Windows › Zezwalaj aplikacji na dostęp przez zaporę › hlds.exe: zaznacz Prywatna i Publiczna.",
+    "onWindowsAllowLonerStrike": "Na Windowsie zezwól Loner-Strike i serwerowi na dostęp przez zaporę, gdy zapyta, inaczej nikt się nie połączy. Kliknięto Anuluj? Zabezpieczenia Windows › Zezwalaj aplikacji na dostęp przez zaporę › Loner-Strike game server: zaznacz Prywatna i Publiczna.",
     "shareTheWorkSharedControl": "Dziel się pracą (Wspólne zarządzanie)",
     "inviteOnlyPeopleYouTrust": "Zapraszaj tylko ludzi, którym ufasz, i zaczynaj od roli Moderatora: kicki, wyciszenia, krótkie bany i zmiana mapy wystarczą na większość wieczorów.",
     "makeSomeoneAnAdminWhen": "Daj komuś Admina, gdy musi zmieniać ustawienia, tryby, mapy i robić restarty. Kto może dołączyć, hasła, maszyna i usuwanie zostają przy tobie.",
@@ -695,7 +728,7 @@
     "mods": "Mody",
     "skinsModels": "Skiny i modele",
     "sounds": "Dźwięki",
-    "getMore": "Pobierz więcej",
+    "getMore": "Pobierz mapy i więcej",
     "communityContent": "Zawartość społeczności",
     "server": "Serwer",
     "game": "Gra",
@@ -760,6 +793,10 @@
       "label": "Gra w swojej piaskownicy",
       "why": "Usługa gry pochodzi ze starszego Loner-Strike. Zostanie zaktualizowana przy następnym starcie serwera."
     },
+    "applimits": {
+      "label": "Własne zmiany Loner-Strike też w sandboksie",
+      "why": "Ta maszyna nie potrafi uruchomić tego, co Loner-Strike robi w folderze serwera (wysyłanie, ustawienia, edycje), z limitami gry, więc to działa bez nich. Potrzebny jest systemd 245 lub nowszy (Ubuntu 20.04, Debian 11 i nowsze) oraz sudo bez hasła dla użytkownika, na którego loguje się Loner-Strike."
+    },
     "memory": {
       "why": "Pamięć jest prawie pełna, więc maszyna może zwolnić albo zatrzymać serwer. Pomoże mniej botów lub serwerów na tej maszynie albo plan z większą ilością pamięci."
     },
@@ -770,5 +807,120 @@
       "label": "Logi pod kontrolą",
       "why": "Nic nie przycina logów serwera, więc rosną, aż zapełnią dysk. Loner-Strike może przycinać je raz dziennie."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Wpuszczaj graczy z własną kopią gry<span>Każdy dostaje własne ID, które nie pokryje się z niczyim innym. Od następnego uruchomienia</span>",
+    "allowPlayersWithTheirOwn2": "Wpuszczaj graczy z własną kopią gry",
+    "onFromTheNextStart": "Gracze z własną kopią gry mogą dołączać od następnego uruchomienia",
+    "offFromTheNextStart": "Gracze z własną kopią gry nie mogą dołączać od następnego uruchomienia",
+    "ownReunionSafe": "Ten serwer wczytuje Reunion skonfigurowany przez ciebie, a jego reunion.cfg jest bezpieczny. Gracze z własną kopią gry mogą dołączać",
+    "ownReunionUnsafe": "Ten serwer wczytuje Reunion skonfigurowany przez ciebie, a jego reunion.cfg nie jest bezpieczny: gracz mógłby przejąć cudze ID. Loner-Strike zostawia go tak, jak jest, i serwer dalej startuje. Żeby był bezpieczny, ustaw to w reunion.cfg, a potem zrestartuj serwer:",
+    "ownReunionSalt": "(32 litery i cyfry, nie może zaczynać się od 0)",
+    "ownReunionUnknown": "Ten serwer wczytuje Reunion skonfigurowany przez ciebie, ale nie udało się sprawdzić jego reunion.cfg",
+    "claimWaiting": "Czekam, aż twoja gra dołączy i przejmie ten serwer jako twój (zostało {{secs}} s)",
+    "claimDone": "Twoja gra przejęła ten serwer: masz na nim rolę Właściciela, gdy dołączasz z tego komputera",
+    "claimRefused": "Serwer odrzucił przejęcie przez twoją grę. Kliknij „Dołącz” jeszcze raz",
+    "claimOtherId": "Inna kopia gry przejęła już wcześniej ten serwer. Żeby przejąć go tą kopią, usuń starego Właściciela na jego stronie Admini, a potem kliknij Dołącz jeszcze raz",
+    "claimExpired": "Twoja gra nie przejęła serwera na czas. Kliknij „Dołącz” jeszcze raz"
+  },
+  "sections": {
+    "overview": "Przegląd",
+    "game": "Gra",
+    "players": "Gracze",
+    "library": "Biblioteka",
+    "advanced": "Zaawansowane",
+    "why": {
+      "overview": "Czy działa, czy da się wejść",
+      "game": "W co się gra i jak",
+      "players": "Kto gra, kto zarządza, dziennik zmian",
+      "library": "Co jest na serwerze i co wysyła graczom",
+      "advanced": "Ustawiane raz, rzadko zmieniane"
+    },
+    "attn": {
+      "reports_one": "{{count}} zgłoszenie czeka",
+      "reports_few": "{{count}} zgłoszenia czekają",
+      "reports_many": "{{count}} zgłoszeń czeka",
+      "reports_other": "{{count}} zgłoszenia czeka",
+      "updates_one": "{{count}} aktualizacja Loner-Strike czeka",
+      "updates_few": "{{count}} aktualizacje Loner-Strike czekają",
+      "updates_many": "{{count}} aktualizacji Loner-Strike czeka",
+      "updates_other": "{{count}} aktualizacji Loner-Strike czeka"
+    },
+    "needsLook": "Do sprawdzenia"
+  },
+  "nextSteps": {
+    "title": "Następne kroki dla nowego serwera",
+    "left_one": "Zostało: {{count}} z {{total}}",
+    "left_few": "Zostało: {{count}} z {{total}}",
+    "left_many": "Zostało: {{count}} z {{total}}",
+    "left_other": "Zostało: {{count}} z {{total}}",
+    "doneWord": "gotowe",
+    "mode": "Wybierz tryb",
+    "modeNote": "„Gra › Tryby” albo tryb obok przycisku „Uruchom serwer”.",
+    "maps": "Ustaw rotację map",
+    "mapsNote": "„Gra › Rotacja i dodatki”: mapy, na których gra, po kolei.",
+    "join": "Zdecyduj, kto może dołączyć",
+    "joinNote": "Hasło i to, czy serwer jest na listach serwerów.",
+    "admin": "Dodaj admina",
+    "adminNote": "„Gracze › Admini”: kto może wydawać na nim komendy, zaczynając od ciebie."
+  },
+  "sendBack": {
+    "what": "Aktualizacja tego serwera nie weszła na jego maszynie, a poprzednia wersja jeszcze tam nie wróciła. Loner-Strike samo ponawia próbę co kilka minut. Do tego czasu serwer jest zatrzymany, żeby nigdy nie działał w połowie zaktualizowany.",
+    "putBack": "Przywróć ostatnią dobrą wersję serwera",
+    "puttingBack": "Przywracanie…",
+    "reinstall": "Zainstaluj ponownie pliki serwera",
+    "reinstalling": "Ponowna instalacja…",
+    "how": "„Przywróć” wysyła na maszynę pliki sprzed aktualizacji jeszcze raz. Jeśli to ciągle się nie udaje (powód jest wyżej), „Zainstaluj ponownie” wysyła wszystko od nowa tak, jak ma to ta wersja Loner-Strike: najpierw sprawdzany jest serwer Valve, potem mózg botów i każdy plik. Ustawienia, statystyki i bany zostają. Po każdej z tych opcji aktualizacja zostanie zaproponowana ponownie.",
+    "putBackDone": "Przywrócono ostatnią dobrą wersję.",
+    "reinstallGoing": "Trwa ponowna instalacja plików. Uruchom serwer, gdy się skończy.",
+    "short": "Aktualizacja nie weszła na maszynie serwera, a ostatnia dobra wersja jeszcze nie wróciła, więc serwer jest zatrzymany. Otwórz serwer, żeby ją przywrócić."
+  },
+  "status": {
+    "headUp": "Działa na mapie {{map}} · {{who}} z {{max}}",
+    "headConnecting": "Działa · łączenie z serwerem…",
+    "headQuiet": "Działa, ale nie odpowiada",
+    "headStopped": "Zatrzymany",
+    "headCrashed": "Zatrzymany po crashu",
+    "noteUp": "Znajomi mogą już dołączać.",
+    "noteConnecting": "Uruchamia się. To potrwa kilka sekund.",
+    "noteQuiet": "Proces działa, ale konsola nie odpowiada, więc nie da się tu sprawdzić, w co gra. Zrestartuj go; jeśli to się powtarza, sprawdź zakładkę",
+    "noteCrashed": "Zatrzymał się sam. Co się stało i co zrobić, znajdziesz w zakładce",
+    "noteStopped": "Uruchom go, a potem wyślij znajomym adres.",
+    "toHealth": "Stan ›",
+    "friendsJoin": "Znajomi dołączają pod adresem",
+    "reachMachine": "W internecie pod adresem jego maszyny.",
+    "reachDirect": "Z internetu („Bezpośrednio” jest włączone). W twoim Wi-Fi: {{lan}}.",
+    "reachPlayit": "Z internetu przez playit.gg, gdy Loner-Strike jest otwarte. W twoim Wi-Fi: {{lan}}.",
+    "reachLan": "Ustawiono „Ta sieć”: dołączyć mogą tylko osoby w twoim Wi-Fi albo LAN-ie.",
+    "reachLanOnly": "Na razie działa tylko w twoim Wi-Fi albo LAN-ie.",
+    "lanUnknown": "Nie udało się ustalić adresu tego komputera w twojej sieci (nie jest w żadnej albo tylko w VPN-ie czy na wirtualnej karcie). Znajdź jego adres IPv4 w ustawieniach sieci; znajomi dołączają pod tym adresem z dopiskiem :{{port}}.",
+    "lanUnknownShort": "adres nieznany (sprawdź ustawienia sieci)",
+    "letThemIn": "Wpuść znajomych spoza sieci ›",
+    "copyInvite": "Kopiuj zaproszenie",
+    "copyAddress": "Kopiuj adres",
+    "copiedInvite": "Skopiowano zaproszenie. Wklej je znajomym.",
+    "copiedAddress": "Skopiowano adres",
+    "copyFailed": "Nie udało się skopiować",
+    "whoFinds": "Kto go znajdzie",
+    "withPassword": " · hasło {{pw}}",
+    "noPassword": " · bez hasła",
+    "listedNote": "Każdy znajdzie go w zakładce Internet w grze.",
+    "unlistedNote": "Obcy go nie znajdą; znajomi potrzebują adresu.",
+    "lanNote": "Widzą go tylko osoby w twojej sieci.",
+    "lsListed": "Jest też na liście serwerów Loner-Strike.",
+    "change": "Zmień ›"
+  },
+  "startsWith": {
+    "note": "Serwer {{name}} jest zatrzymany: wystartuje z tym, co tu ustawisz."
+  },
+  "scope": {
+    "own": "Własne ustawienia serwera {{name}}. Te z twojej gry są w sekcji {{where}}."
+  },
+  "firewall": {
+    "ask": "Pozwolić innym komputerom dołączać do serwera {{name}}? Zapora Windows blokuje nowy serwer, dopóki nie dostanie zgody. Loner-Strike może dodać dla niego jedną regułę o nazwie „{{rule}}”: Windows poprosi o potwierdzenie (okno administratora z Windows PowerShell). Bez tego Windows może zapytać sam i wtedy nazwie program serwera „Loner-Strike game server”.",
+    "allow": "Zezwól i uruchom",
+    "waiting": "Czekam na Windowsa…",
+    "without": "Uruchom bez tego",
+    "failed": "Windows nie dodał reguły zapory. Serwer i tak się uruchomi."
   }
 }

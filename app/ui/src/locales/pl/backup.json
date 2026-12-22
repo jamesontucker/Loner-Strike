@@ -5,8 +5,19 @@
     "bans": "Zbanowani gracze i IP oraz wyciszenia",
     "rotation": "Cykl map, rotacja każdego trybu i ulubione mapy",
     "plugins": "Pluginy dodane samodzielnie na stronie Mody",
+    "creations": "Bronie, klasy, stwory i fale ze studiów razem z modelami i dźwiękami, których używają, grafy i ustawienia trybów ze Studia trybów gry, źródła ze Studia pluginów i skiny ze Studia skinów",
     "content": "Dodane mapy, modele i dźwięki, muzyka rundy i skiny oraz pobrania z GameBanana. W twojej grze mapy wgrane ręcznie da się odróżnić od map Valve tylko wtedy, gdy któryś serwer tutaj ma pliki Valve do porównania",
     "mods": "Zainstalowane tryby i dodatki"
+  },
+  "toBuild": {
+    "title": "Tryby do ponownego zbudowania",
+    "build": "Zbuduj",
+    "building": "Budowanie…",
+    "built": "Zbudowano tryb {{name}}. Możesz już w niego grać.",
+    "done": "Zbudowano",
+    "failed": "Tryb {{name}} ma problemy do poprawienia. Otwórz go w Studiu trybów gry.",
+    "studio": "Otwórz w Studiu trybów gry",
+    "community": "Otwórz Społeczność"
   },
   "prefsNote": "Sprawdzanie aktualizacji przy starcie aplikacji, działanie serwerów po zamknięciu aplikacji oraz powiadomienia o wejściach i pomocnikach. Nie obejmuje dostępu z telefonu, wybranej gry ani folderów: te należą do tego komputera.",
   "passwordsNote": "Hasło konsoli (RCON), hasło do serwera, hasło widza HLTV, webhooki Discorda, token tunelu statusu strony i hasła w plikach ustawień (rcon_password i sv_password w server.cfg, hasła adminów w users.ini). Są zabezpieczone hasłem, które tu wybierzesz, i trzeba je podać przy przywracaniu.",

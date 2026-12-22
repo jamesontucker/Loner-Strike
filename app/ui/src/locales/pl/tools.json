@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · kierunek {{degrees}}°",
   "getMap": "Pobierz mapę",
   "groups": {
-    "create": {
-      "label": "Twórz",
-      "blurb": "Buduj własne mapy, tryby gry, stwory i pluginy."
+    "studios": {
+      "label": "Studia",
+      "blurb": "Twórz własne mapy, tryby gry, bronie, klasy, stwory i pluginy."
     },
-    "mapTools": {
-      "label": "Narzędzia map",
-      "blurb": "Przygotuj każdą mapę dla botów i graczy: uzupełnij braki, naucz boty, nazwij miejsca, zrób radar."
+    "testFix": {
+      "label": "Testy i poprawki",
+      "blurb": "Daj botom przetestować mapę albo tryb i popraw to, czego brakuje albo gdzie utykają."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Dodatki do map",
+      "blurb": "Nazwij miejsca na mapie, zrób plany dla botów, zrób radar, rozejrzyj się po niej i przeglądaj tekstury i modele."
+    },
+    "watching": {
+      "label": "Oglądaj",
+      "blurb": "Oglądaj nagrane mecze botów i swoje dema."
+    },
+    "customize": {
       "label": "Personalizacja",
       "blurb": "Zrób grę po swojemu: celownik i klawisze, kim są boty, twój spray."
-    },
-    "watch": {
-      "label": "Oglądaj i badaj",
-      "blurb": "Rozglądaj się po mapach, oglądaj mecze botów i dema, przeglądaj tekstury i modele."
     },
     "share": {
       "label": "Udostępniaj",
@@ -78,6 +82,18 @@
       "label": "Studio trybów gry",
       "blurb": "Zrób tryb gry z node'ów i kabli, potem przetestuj go z botami i patrz, jak działa."
     },
+    "weapons": {
+      "label": "Studio broni",
+      "blurb": "Rób bronie, przedmioty i power-upy i testuj je na strzelnicy 3D."
+    },
+    "skins": {
+      "label": "Studio skinów",
+      "blurb": "Własny wygląd broni, modeli graczy i rąk: obrazki, kolory i naklejki, widoczne na żywo w 3D."
+    },
+    "classes": {
+      "label": "Studio klas",
+      "blurb": "Twórz własne klasy graczy, np. Zwiadowcę albo Tanka, do dowolnego trybu gry."
+    },
     "creatures": {
       "label": "Studio stworów",
       "blurb": "Rób stwory, które tryby na ciebie napuszczają: zombie, obcych, działka i bossów, razem z ich falami."
@@ -92,7 +108,7 @@
     },
     "health": {
       "label": "Symulator map",
-      "blurb": "Boty grają mecz na mapie przez kilka minut; raport pokazuje, gdzie walczą, spadają, utykają w miejscu albo dokąd nigdy nie docierają."
+      "blurb": "Boty grają cały mecz w tle, a raport pokazuje, gdzie walczą, spadają, utykają albo dokąd nigdy nie docierają. W Playteście grasz ty."
     },
     "navfix": {
       "label": "Naprawiacz nava",
@@ -102,9 +118,13 @@
       "label": "Callouty",
       "blurb": "Nazwij miejsca na mapie, żeby boty mówiły, gdzie są, i rozumiały, o co ci chodzi."
     },
+    "tactics": {
+      "label": "Taktyki",
+      "blurb": "Rób plany na mapę: kto idzie gdzie, kiedy czeka, co rzuca. Boty je wykonują."
+    },
     "radar": {
       "label": "Kreator radaru",
-      "blurb": "Zrób overview mapy: widok z góry, który widzą widzowie w grze i na HLTV, rysowany z mapy."
+      "blurb": "Zrób radar mapy (jej overview): widok z góry, który widzą widzowie w grze i na HLTV, rysowany z mapy."
     },
     "playercfg": {
       "label": "Celownik i config",
@@ -141,6 +161,10 @@
     "balance": {
       "label": "Balans trybu",
       "blurb": "Boty grają w tryb kilka razy na każdym poziomie; zobacz, która strona wygrywa częściej i o ile."
+    },
+    "botchat": {
+      "label": "Czat botów",
+      "blurb": "Co mówią boty: przeglądaj każdą kwestię, wyłączaj kwestie i pisz własne, z tym, kto je mówi i kiedy."
     }
   },
   "replaysComeMapSimulator": "Powtórki pochodzą z Symulatora map: boty grają na mapie, a ty oglądasz, gdzie chodziły.",

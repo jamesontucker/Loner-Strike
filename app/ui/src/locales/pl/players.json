@@ -37,7 +37,7 @@
   "banNote": {
     "lift": "Admin albo właściciel może go zdjąć w „Moderacja > Bany”.",
     "liftYou": "Możesz go zdjąć w „Moderacja > Bany”.",
-    "timed": "Ban czasowy kończy się też, gdy gra albo serwer się zrestartuje."
+    "timedKept": "Przetrwa restarty i aktualizacje: Loner-Strike przywraca go, gdy jest otwarte."
   },
   "banning": "Banowanie…",
   "bringing": "Przenoszenie…",

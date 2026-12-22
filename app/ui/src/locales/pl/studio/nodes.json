@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Daj broń",
-      "help": "Daje żywemu graczowi broń i zapasowe naboje. Nic nie robi dla martwego gracza ani takiego, który już ma tę broń (debugger to zaznacza). Nazwę broni można podłączyć kablem (np. z tabeli danych): ak47, deagle, knife...",
-      "more": "Daje broń z zapasem amunicji. Gracz, który ma już broń w tym slocie, i tak ją dostaje; dla czystego zestawu najpierw użyj „Zabierz bronie”.",
+      "help": "Daje żywemu graczowi broń i zapasowe naboje: zwykłą albo własną ze Studia broni (lsw:nazwa). Nic nie robi dla martwego gracza ani dla takiego, który już ma tę zwykłą broń (debugger zaznacza oba przypadki). Nazwę broni można podłączyć kablem (np. z tabeli danych): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Zwykła broń przychodzi z zapasem naboi z pinu „Zapasowe naboje”. Broni, którą gracz już ma, nie dostaje drugi raz: gra tylko dokłada magazynek do zapasowych naboi, jeśli jest miejsce, jak przy podniesieniu drugiej sztuki. Inną broń na ten sam slot gracz też dostaje, więc nosi obie: dla czystego zestawu najpierw użyj „Zabierz bronie”. Bot nie dostanie broni, na którą nie pozwalają jego ustawienia botów. Własna broń (lsw:nazwa, wymaga pluginu Studia broni na serwerze) zajmuje swój slot: to, co tam było, zostaje wyrzucone, a ona przychodzi z własnym magazynkiem i zapasowymi nabojami ze Studia broni („Zapasowe naboje” nie jest używane); jeśli gracz już ją ma, dostaje nową sztukę w zamian.",
       "example": "Gdy gracz się spawnuje, uruchamia się „Daj broń”.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Boty: cel",
-      "help": "Daje botom coś do zrobienia przy encji: bronić jej albo ją przejąć, użyć jej (trzymać USE), zlootować ją albo pójść tam i trzymać pozycję, z priorytetem (0-100), przez kilka sekund, w promieniu. Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
+      "help": "Daje botom coś do zrobienia przy encji: bronić jej albo ją przejąć, użyć jej (trzymać USE), zlootować ją albo pójść tam i trzymać pozycję, z priorytetem (0-100), przez kilka sekund, w promieniu. Albo polować na gracza: podłącz gracza do pinu Przy, a boty ruszą za nim, gdziekolwiek się uda (ścigany bot nie poluje sam na siebie). Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
       "example": "Gdy runda się zaczyna, uruchamia się „Boty: cel”.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Cel",
-          "help": "Wybierz: Obroń to, Przejmij to, Użyj tego, Zlootuj to, Idź i trzymaj tam pozycję, Poluj na to (gracz albo stwór, gdziekolwiek pójdzie).",
+          "help": "Wybierz: Obroń to, Przejmij to, Użyj tego, Zlootuj to, Idź i trzymaj tam pozycję, Poluj na gracza (gdziekolwiek pójdzie).",
           "choices": {
             "defend": "Obroń to",
             "capture": "Przejmij to",
             "use": "Użyj tego",
             "loot": "Zlootuj to",
             "go_hold": "Idź i trzymaj tam pozycję",
-            "hunt": "Poluj na to (gracz albo stwór, gdziekolwiek pójdzie)"
+            "hunt": "Poluj na gracza (gdziekolwiek pójdzie)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Cele",
-          "help": "Wybierz: Wszystkie, Obrona, Przejęcie, Użycie, Loot, Idź i trzymaj.",
+          "help": "Wybierz: Wszystkie, Obrona, Przejęcie, Użycie, Loot, Idź i trzymaj, Polowanie.",
           "choices": {
             "0": "Wszystkie",
             "defend": "Obrona",
             "capture": "Przejęcie",
             "use": "Użycie",
             "loot": "Loot",
-            "go_hold": "Idź i trzymaj"
+            "go_hold": "Idź i trzymaj",
+            "hunt": "Polowanie"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Boty: oferta",
-      "help": "Mówi botom, że coś tutaj można kupić albo użyć za cenę (perk, stół ulepszeń, mystery box, pułapka, miejsce na działko); biorą to jak człowiek, gdy ich stać i jest spokojnie. Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
+      "help": "Mówi botom, że coś tutaj można kupić albo użyć za cenę (perk, stół ulepszeń, mystery box, pułapka, miejsce na działko); biorą to jak człowiek, gdy ich stać i jest spokojnie. Albo że jest tu coś do wciśnięcia E albo znajdźka, po którą wystarczy przejść (bez ceny: HP, gdy brakuje im zdrowia, broń, gdy nie mają broni głównej, a cokolwiek innego wg wagi). Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
       "example": "Gdy runda się zaczyna, uruchamia się „Boty: oferta”.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Chciwy",
             "skilled": "Wprawny",
             "novice": "Nowicjusz"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: powiedz",
+      "help": "Bot pisze kwestię na czacie, do wszystkich albo tylko do swojej drużyny. Do pinu Tekst podłącz „Formatuj tekst” albo zmienną, żeby zbudować kwestię; podłączona Wartość trafia za tekst. Na ludzi nie działa. Wysłano ma wartość nie, gdy się nie udało (czat botów wyłączony albo za dużo kwestii naraz).",
+      "more": "Kwestia idzie razem z resztą czatu bota, więc pojawia się chwilę później, a martwy bot pisze tak jak martwi. Do 120 znaków; komendy czatu i kody kolorów nigdy nie przechodzą. Liczy się ustawienie czatu botów u hosta: gdy jest wyłączone, boty nic nie mówią.",
+      "cost": "Bot pisze najwyżej jedną kwestię co 1,5 sekundy, a wszystkie boty razem: 5 naraz, potem jedną na sekundę. Kwestie ponad ten limit przepadają. Po „Gracz napisał” sprawdź, czy gracz nie jest botem, inaczej boty będą sobie nawzajem odpowiadać.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Bot: powiedz”, a wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: gracz. Wymaga kabla."
+        },
+        "text": {
+          "label": "Tekst",
+          "help": "Kwestia do powiedzenia. Zostaw puste, aby użyć ustawienia."
+        },
+        "value": {
+          "label": "Wartość",
+          "help": "Wartość. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "said": {
+          "label": "Wysłano",
+          "help": "Tak, gdy kwestia jest w drodze."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "chat": {
+          "label": "Czat",
+          "help": "Wybierz: Wszyscy, Drużyna bota.",
+          "choices": {
+            "all": "Wszyscy",
+            "team": "Drużyna bota"
           }
         }
       }
@@ -11547,7 +11595,7 @@
     },
     "timer~clear": {
       "title": "Wyczyść timer",
-      "help": "Zatrzymuje timer (uchwyt z „Opóźnienie”, „Powtarzaj”, „Odliczanie” albo „Ustaw timer przez …”).",
+      "help": "Zatrzymuje timer: Timer z „Opóźnienie”, „Powtarzaj”, „Odliczanie”, „Ustaw timer przez Funkcję” albo „Ustaw timer przez zdarzenie”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Indeks startowy",
-          "help": "Liczba od 0 do 7."
+          "help": "Liczba od 0 do 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Pęknięte szkło",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Broń wystrzeliła",
+      "help": "Uruchamia się, gdy własna broń (Studio broni) oddaje strzał: strzelec, nazwa broni oraz skąd i dokąd leci strzał. Zostaw nazwę broni pustą, aby łapać każdą.",
+      "example": "„Broń wystrzeliła” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Strzelec",
+          "help": "Strzelec: gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "pos": {
+          "label": "Wylot lufy",
+          "help": "Wylot lufy: pozycja lub kierunek (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Kierunek strzału",
+          "help": "Kierunek strzału: pozycja lub kierunek (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Strzał alternatywny oddany",
+      "help": "Uruchamia się, gdy ktoś używa strzału alternatywnego własnej broni (prawy przycisk): gdzie celuje trzymający broń i kto tam jest.",
+      "example": "„Strzał alternatywny oddany” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "pos": {
+          "label": "Punkt celowania",
+          "help": "Punkt celowania: pozycja lub kierunek (X, Y, Z)."
+        },
+        "target": {
+          "label": "Na celowniku",
+          "help": "Na celowniku: encja (obiekt na mapie)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Broń trafiła",
+      "help": "Uruchamia się, gdy kula, pocisk albo łańcuch własnej broni trafia gracza albo cokolwiek, co przyjmuje obrażenia.",
+      "example": "„Broń trafiła” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Strzelec",
+          "help": "Strzelec: gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "victim": {
+          "label": "Trafiony",
+          "help": "Trafiony: encja (obiekt na mapie)."
+        },
+        "pos": {
+          "label": "Miejsce trafienia",
+          "help": "Miejsce trafienia: pozycja lub kierunek (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Obrażenia",
+          "help": "Obrażenia: liczba."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Pocisk wylądował",
+      "help": "Uruchamia się, gdy pocisk własnej broni wybucha (przy uderzeniu, z zapalnika, zdalnie): gdzie, normalna powierzchni i w co trafił.",
+      "example": "„Pocisk wylądował” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Właściciel",
+          "help": "Właściciel: gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "proj": {
+          "label": "Pocisk",
+          "help": "Pocisk: encja (obiekt na mapie)."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja."
+        },
+        "normal": {
+          "label": "Normalna",
+          "help": "Normalna: pozycja lub kierunek (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Trafiony",
+          "help": "Trafiony: encja (obiekt na mapie)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Pocisk dotknął gracza",
+      "help": "Uruchamia się, gdy pocisk własnej broni dotyka gracza (zanim wybuchnie, przyklei się albo przeleci dalej).",
+      "example": "„Pocisk dotknął gracza” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Właściciel",
+          "help": "Właściciel: gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "proj": {
+          "label": "Pocisk",
+          "help": "Pocisk: encja (obiekt na mapie)."
+        },
+        "victim": {
+          "label": "Dotknięty",
+          "help": "Dotknięty: encja (obiekt na mapie)."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Pocisk się odbił",
+      "help": "Uruchamia się za każdym razem, gdy pocisk własnej broni się odbija (albo kula rykoszetuje).",
+      "example": "„Pocisk się odbił” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Właściciel",
+          "help": "Właściciel: gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "proj": {
+          "label": "Pocisk",
+          "help": "Pocisk: encja (obiekt na mapie)."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja."
+        },
+        "normal": {
+          "label": "Normalna",
+          "help": "Normalna: pozycja lub kierunek (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Przeładowanie rozpoczęte",
+      "help": "Uruchamia się, gdy własna broń zaczyna przeładowanie albo gdy wciśnięto jej klawisz przeładowania (przy mocach odpalanych przeładowaniem).",
+      "example": "„Przeładowanie rozpoczęte” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Broń wyjęta",
+      "help": "Uruchamia się, gdy gracz wyjmuje własną broń.",
+      "example": "„Broń wyjęta” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Broń zabiła",
+      "help": "Uruchamia się, gdy własna broń zabija: zabójca, ofiara i miejsce, gdzie ofiara padła.",
+      "example": "„Broń zabiła” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Zabójca",
+          "help": "Zabójca: gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "victim": {
+          "label": "Ofiara",
+          "help": "Ofiara: gracz."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Przedmiot użyty",
+      "help": "Uruchamia się, gdy przedmiot ze Studia broni zostaje podniesiony (przedmioty na dotyk) albo użyty z kieszeni (przedmioty noszone).",
+      "example": "„Przedmiot użyty” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "weapon": {
+          "label": "Przedmiot",
+          "help": "Przedmiot: tekst."
+        },
+        "used": {
+          "label": "Użyty z kieszeni",
+          "help": "Użyty z kieszeni: tak lub nie."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Własna broń kupiona",
+      "help": "Uruchamia się, gdy gracz albo bot kupuje własną broń lub przedmiot (Studio broni): z menu broni, z konsoli albo w ramach zakupów bota. Nie przy amunicji i nie przy broni, którą ktoś dostaje albo znajduje. Zostaw nazwę broni pustą, aby łapać każdą.",
+      "example": "„Własna broń kupiona” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Jej nazwa w Studiu broni, np. plasma_rifle."
+        },
+        "price": {
+          "label": "Cena",
+          "help": "Ile zapłacono (0 w trybie, w którym bronie są darmowe)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa broni",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Odczytaj własną broń w ręku",
+      "help": "Własna broń (Studio broni) w rękach gracza: jej nazwa, np. plasma_rifle. Pusty tekst przy broni z samej gry albo przy martwym graczu.",
+      "example": "Gdy gracz się spawnuje, wynik „Odczytaj własną broń w ręku” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Broń",
+          "help": "Jej nazwa w Studiu broni; pusta, gdy brak."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Czy trzyma własną broń",
+      "help": "Czy ta własna broń (Studio broni) jest w rękach gracza? Zostaw broń pustą, żeby pasowała każda własna broń.",
+      "example": "Gdy gracz się spawnuje, wynik „Czy trzyma własną broń” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Trzyma",
+          "help": "Trzyma: tak lub nie."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Broń",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Czy ma własną broń",
+      "help": "Czy gracz nosi tę własną broń (w rękach albo nie) albo ma ten przedmiot w kieszeni? Dla martwego gracza: nie.",
+      "example": "Gdy gracz się spawnuje, wynik „Czy ma własną broń” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ma",
+          "help": "Ma: tak lub nie."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Broń",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Zabierz własną broń",
+      "help": "Zabiera graczowi własną broń (albo wszystkie sztuki przedmiotu); inne bronie zostają. Zabrano ma wartość nie, gdy gracz jej nie miał, nie żyje albo własne bronie nie działają.",
+      "more": "Podłącz „Odczytaj własną broń w ręku” do pinu Broń, żeby zabrać to, co gracz trzyma w rękach. Żeby dać broń, użyj „Daj broń”.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zabierz własną broń”, a wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "done": {
+          "label": "Zabrano",
+          "help": "Tak, gdy gracz ją miał i już jej nie ma."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Broń",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Otwórz menu broni",
+      "help": "Otwiera graczowi menu własnych broni, tak jak wpisanie /weapons: te, które tryb oferuje jego drużynie. Kupowanie dalej podlega zasadom trybu (strefa zakupów, czas zakupów, kasa). Otwarto ma wartość nie dla botów albo tam, gdzie tryb nic nie oferuje.",
+      "more": "To, jakie bronie są w menu, ustala lista „Bronie” trybu (panel trybu albo zakładka „Tryby” w Studiu broni).",
+      "example": "Wpisanie /guns albo !guns otwiera menu własnych broni: to słowo twojego trybu, w ustawieniu node'a „Komenda na czacie”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "opened": {
+          "label": "Otwarto",
+          "help": "Tak, gdy menu się otworzyło."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Klasa wybrana",
+      "help": "Uruchamia się, gdy klasa gracza (Studio klas) zostaje nałożona: na każdym spawnie z klasą (wybraną z menu albo przydzieloną przez tryb), przy wyborze albo zmianie klasy, które liczą się od razu, i przy „Ustaw klasę” (od razu dla żywego gracza, na następnym spawnie dla martwego). „Ustaw klasę” w tym przepływie uruchamia go znowu. Zostaw nazwę klasy pustą, aby łapać każdą.",
+      "example": "„Klasa wybrana” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa klasy",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Umiejętność użyta",
+      "help": "Uruchamia się, gdy gracz użyje jednej z umiejętności swojej klasy (slot od 1 do 16): klawiszem, jako bot albo przez „Użyj umiejętności”. Zostaw nazwę klasy pustą, aby łapać każdą.",
+      "example": "„Umiejętność użyta” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: liczba."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa klasy",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Ustaw klasę",
+      "help": "Od razu daje graczowi tę klasę (nazwa ze Studia klas, np. medic): jej HP, prędkość, model, bronie i umiejętności. Pusta klasa zabiera graczowi klasę. Gotowe ma wartość nie, gdy gm_classes nie działa albo takiej klasy nie ma.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw klasę”, a wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "done": {
+          "label": "Gotowe",
+          "help": "Gotowe: tak lub nie."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasa",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Odczytaj klasę",
+      "help": "Klasa, którą gracz ma teraz (jej nazwa, np. medic), albo pusty tekst, gdy brak.",
+      "example": "Gdy gracz się spawnuje, wynik „Odczytaj klasę” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klasa",
+          "help": "Klasa: tekst."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Czy ma klasę",
+      "help": "Czy klasa gracza to ta? Kilka nazw rozdzielonych spacjami: dowolna z nich.",
+      "example": "Gdy gracz się spawnuje, wynik „Czy ma klasę” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "class": {
+          "label": "Klasa",
+          "help": "Klasa: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Pasuje",
+          "help": "Pasuje: tak lub nie."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klasa",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Użyj umiejętności",
+      "help": "Używa jednej z umiejętności klasy gracza, jak po wciśnięciu jej klawisza (liczą się cooldown i użycia). Uruchomiono ma wartość nie, gdy trwa cooldown, skończyły się użycia albo gracz nie ma takiej umiejętności.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Użyj umiejętności”, a wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "ran": {
+          "label": "Uruchomiono",
+          "help": "Uruchomiono: tak lub nie."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Umiejętność",
+          "help": "Wybierz: Umiejętność 1, Umiejętność 2, Umiejętność 3, Umiejętność 4, Umiejętność 5, Umiejętność 6, Umiejętność 7, Umiejętność 8, Umiejętność 9, Umiejętność 10, Umiejętność 11, Umiejętność 12 i jeszcze 4.",
+          "choices": {
+            "1": "Umiejętność 1",
+            "2": "Umiejętność 2",
+            "3": "Umiejętność 3",
+            "4": "Umiejętność 4",
+            "5": "Umiejętność 5",
+            "6": "Umiejętność 6",
+            "7": "Umiejętność 7",
+            "8": "Umiejętność 8",
+            "9": "Umiejętność 9",
+            "10": "Umiejętność 10",
+            "11": "Umiejętność 11",
+            "12": "Umiejętność 12",
+            "13": "Umiejętność 13",
+            "14": "Umiejętność 14",
+            "15": "Umiejętność 15",
+            "16": "Umiejętność 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Zresetuj cooldown umiejętności",
+      "help": "Od razu kończy cooldown umiejętności klasy gracza (albo wszystkich): jest znowu gotowa.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zresetuj cooldown umiejętności”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Umiejętność",
+          "help": "Wybierz: Wszystkie, Umiejętność 1, Umiejętność 2, Umiejętność 3, Umiejętność 4, Umiejętność 5, Umiejętność 6, Umiejętność 7, Umiejętność 8, Umiejętność 9, Umiejętność 10, Umiejętność 11 i jeszcze 5.",
+          "choices": {
+            "0": "Wszystkie",
+            "1": "Umiejętność 1",
+            "2": "Umiejętność 2",
+            "3": "Umiejętność 3",
+            "4": "Umiejętność 4",
+            "5": "Umiejętność 5",
+            "6": "Umiejętność 6",
+            "7": "Umiejętność 7",
+            "8": "Umiejętność 8",
+            "9": "Umiejętność 9",
+            "10": "Umiejętność 10",
+            "11": "Umiejętność 11",
+            "12": "Umiejętność 12",
+            "13": "Umiejętność 13",
+            "14": "Umiejętność 14",
+            "15": "Umiejętność 15",
+            "16": "Umiejętność 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Otwórz menu klas",
+      "help": "Otwiera graczowi menu klas, tak jak wpisanie /class: klasy trybu, wybierane według jego zasad. Otwarto ma wartość nie dla botów albo tam, gdzie gracze nie wybierają (brak klas albo tryb sam je przydziela).",
+      "more": "To, jakie klasy są w menu i czy wybór liczy się od razu, czy od następnego spawnu, ustala lista „Klasy” trybu. Jej ustawienie „Jak gracze ją dostają” musi wskazywać menu.",
+      "example": "Wpisanie /hero albo !hero otwiera menu klas: to słowo twojego trybu, w ustawieniu node'a „Komenda na czacie”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "opened": {
+          "label": "Otwarto",
+          "help": "Tak, gdy menu się otworzyło."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Nałóż moc",
+      "help": "Nakłada na żywego gracza jedną z mocy Studia klas na kilka sekund: spowolnienie, zamrożenie, podpalenie, tarczę, prędkość, niewidzialność i inne. Siła 0 to zwykła wartość. Gracz z pinu Kto dostaje fraga za podpalenie i truciznę, a odepchnięcie odpycha od niego. Moc kończy się po śmierci i na następnym spawnie.",
+      "more": "Co znaczy Siła: Spowolnienie, Prędkość i Grawitacja to wielokrotność normalnej wartości (0,5 to połowa); Podpalenie, Trucizna i Leczenie to HP na sekundę; Tarcza to część trafienia z przodu, którą zatrzymuje (od 0 do 1); Wzmocnienie obrażeń to mnożnik obrażeń; Niewidzialność to od 1 (niewidoczny) do 255 (widoczny); Podwójny skok to liczba dodatkowych skoków; Odepchnięcie, Wspinanie po ścianach i Jetpack to siła. Odepchnięcie działa od razu, niezależnie od pinu Sekundy. W trybie z klasami klasa gracza przychodzi 0,2 sekundy po spawnie i czyści moce: zaczynaj tam od „Klasa wybrana”, nie od „Gracz zespawnowany”.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Nałóż moc”, a wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "strength": {
+          "label": "Siła",
+          "help": "Siła: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "by": {
+          "label": "Kto",
+          "help": "Kto: gracz. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "done": {
+          "label": "Nałożono",
+          "help": "Nałożono: tak lub nie."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Moc",
+          "help": "Wybierz: Spowolnienie, Zamrożenie, Podpalenie, Trucizna, Oznaczenie (czerwona poświata), Odepchnięcie, Leczenie, Prędkość, Tarcza, Wzmocnienie obrażeń, Niewidzialność, Grawitacja i jeszcze 3.",
+          "choices": {
+            "slow": "Spowolnienie",
+            "freeze": "Zamrożenie",
+            "burn": "Podpalenie",
+            "poison": "Trucizna",
+            "mark": "Oznaczenie (czerwona poświata)",
+            "knockback": "Odepchnięcie",
+            "heal": "Leczenie",
+            "speed": "Prędkość",
+            "shield": "Tarcza",
+            "power": "Wzmocnienie obrażeń",
+            "invisible": "Niewidzialność",
+            "gravity": "Grawitacja",
+            "double_jump": "Podwójny skok",
+            "wall_climb": "Wspinanie po ścianach",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0,1 do 600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "strength": {
+          "label": "Siła",
+          "help": "Liczba od 0 do 3000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Usuń moce",
+      "help": "Kończy jedną moc gracza albo wszystkie: z „Nałóż moc”, z umiejętności klasy albo z własnej broni. Moc klasy, która trwa do śmierci, zostaje.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Usuń moce”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Moc",
+          "help": "Wybierz: Wszystkie, Spowolnienie, Zamrożenie, Podpalenie, Trucizna, Oznaczenie (czerwona poświata), Leczenie, Prędkość, Tarcza, Wzmocnienie obrażeń, Niewidzialność, Grawitacja i jeszcze 3.",
+          "choices": {
+            "all": "Wszystkie",
+            "slow": "Spowolnienie",
+            "freeze": "Zamrożenie",
+            "burn": "Podpalenie",
+            "poison": "Trucizna",
+            "mark": "Oznaczenie (czerwona poświata)",
+            "heal": "Leczenie",
+            "speed": "Prędkość",
+            "shield": "Tarcza",
+            "power": "Wzmocnienie obrażeń",
+            "invisible": "Niewidzialność",
+            "gravity": "Grawitacja",
+            "double_jump": "Podwójny skok",
+            "wall_climb": "Wspinanie po ścianach",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Czy ma moc",
+      "help": "Czy ta moc działa teraz na gracza? Z „Nałóż moc”, z umiejętności klasy albo z własnej broni.",
+      "example": "Gdy gracz się spawnuje, wynik „Czy ma moc” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ma",
+          "help": "Ma: tak lub nie."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Moc",
+          "help": "Wybierz: Spowolnienie, Zamrożenie, Podpalenie, Trucizna, Oznaczenie (czerwona poświata), Leczenie, Prędkość, Tarcza, Wzmocnienie obrażeń, Niewidzialność, Grawitacja, Podwójny skok i jeszcze 2.",
+          "choices": {
+            "slow": "Spowolnienie",
+            "freeze": "Zamrożenie",
+            "burn": "Podpalenie",
+            "poison": "Trucizna",
+            "mark": "Oznaczenie (czerwona poświata)",
+            "heal": "Leczenie",
+            "speed": "Prędkość",
+            "shield": "Tarcza",
+            "power": "Wzmocnienie obrażeń",
+            "invisible": "Niewidzialność",
+            "gravity": "Grawitacja",
+            "double_jump": "Podwójny skok",
+            "wall_climb": "Wspinanie po ścianach",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Najbliższe miejsce wskazówki",
+      "help": "Najbliższa podanej pozycji wskazówka mapy tego rodzaju i kierunek, w który jest zwrócona. Miejsca to wskazówki mapy (Edytor map albo Naprawiacz nava, Wskazówki); na mapie bez nich nic się nie znajdzie.",
+      "more": "Miejsce jest na wysokości podłogi: dodaj 36 do Z, żeby postawić tam gracza. Wskazówka tylko dla jednej drużyny liczy się tylko dla niej; wskazówka bez drużyny liczy się dla obu.",
+      "example": "Gdy runda się zaczyna, wynik „Najbliższe miejsce wskazówki” trafia do konsoli serwera.",
+      "in": {
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Miejsce",
+          "help": "Miejsce: pozycja lub kierunek (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Kierunek",
+          "help": "Kierunek, w który jest zwrócona, w stopniach (0, gdy wskazówka tego nie podaje)."
+        },
+        "found": {
+          "label": "Znaleziono",
+          "help": "Znaleziono: tak lub nie."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Rodzaj",
+          "help": "Wybierz: Kampa, Pozycja snajperska, Punkt obrony, Przycisk, Miejsce na bazę, Skok, Kucnięcie, Strefa do omijania.",
+          "choices": {
+            "camp": "Kampa",
+            "sniper": "Pozycja snajperska",
+            "hold": "Punkt obrony",
+            "use": "Przycisk",
+            "base": "Miejsce na bazę",
+            "jump": "Skok",
+            "duck": "Kucnięcie",
+            "avoid": "Strefa do omijania"
+          }
+        },
+        "team": {
+          "label": "Drużyna",
+          "help": "Wybierz: Dowolna drużyna, Terroryści, Antyterroryści.",
+          "choices": {
+            "any": "Dowolna drużyna",
+            "t": "Terroryści",
+            "ct": "Antyterroryści"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Losowe miejsce wskazówki",
+      "help": "Jedna ze wskazówek mapy tego rodzaju, przy każdym odczycie inna. Miejsca to wskazówki mapy (Edytor map albo Naprawiacz nava, Wskazówki); na mapie bez nich nic się nie znajdzie.",
+      "more": "Zapisz miejsce w zmiennej, gdy potrzebujesz dwa razy tego samego. Miejsce jest na wysokości podłogi: dodaj 36 do Z, żeby postawić tam gracza.",
+      "example": "Gdy runda się zaczyna, wynik „Losowe miejsce wskazówki” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Miejsce",
+          "help": "Miejsce: pozycja lub kierunek (X, Y, Z)."
+        },
+        "found": {
+          "label": "Znaleziono",
+          "help": "Znaleziono: tak lub nie."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Rodzaj",
+          "help": "Wybierz: Kampa, Pozycja snajperska, Punkt obrony, Przycisk, Miejsce na bazę, Skok, Kucnięcie, Strefa do omijania.",
+          "choices": {
+            "camp": "Kampa",
+            "sniper": "Pozycja snajperska",
+            "hold": "Punkt obrony",
+            "use": "Przycisk",
+            "base": "Miejsce na bazę",
+            "jump": "Skok",
+            "duck": "Kucnięcie",
+            "avoid": "Strefa do omijania"
+          }
+        },
+        "team": {
+          "label": "Drużyna",
+          "help": "Wybierz: Dowolna drużyna, Terroryści, Antyterroryści.",
+          "choices": {
+            "any": "Dowolna drużyna",
+            "t": "Terroryści",
+            "ct": "Antyterroryści"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Wszystkie miejsca wskazówek",
+      "help": "Wszystkie wskazówki mapy tego rodzaju jako tablica pozycji (pusta, gdy żadnej nie ma). Miejsca to wskazówki mapy (Edytor map albo Naprawiacz nava, Wskazówki); na mapie bez nich nic się nie znajdzie.",
+      "out": {
+        "out": {
+          "label": "Miejsca",
+          "help": "Miejsca: lista pozycji lub kierunków (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Rodzaj",
+          "help": "Wybierz: Kampa, Pozycja snajperska, Punkt obrony, Przycisk, Miejsce na bazę, Skok, Kucnięcie, Strefa do omijania.",
+          "choices": {
+            "camp": "Kampa",
+            "sniper": "Pozycja snajperska",
+            "hold": "Punkt obrony",
+            "use": "Przycisk",
+            "base": "Miejsce na bazę",
+            "jump": "Skok",
+            "duck": "Kucnięcie",
+            "avoid": "Strefa do omijania"
+          }
+        },
+        "team": {
+          "label": "Drużyna",
+          "help": "Wybierz: Dowolna drużyna, Terroryści, Antyterroryści.",
+          "choices": {
+            "any": "Dowolna drużyna",
+            "t": "Terroryści",
+            "ct": "Antyterroryści"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Prowadzący wybrany",
+      "help": "Uruchamia się, gdy strażnik zostaje prowadzącym: wylosowany, przez zgłoszenie albo przez przejęcie.",
+      "example": "„Prowadzący wybrany” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Prowadzący",
+          "help": "Prowadzący: gracz."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Rozkaz wydany",
+      "help": "Uruchamia się, gdy więźniowie dostają rozkaz. Prowadzący jest pusty, gdy rozkaz wydało więzienie.",
+      "example": "„Rozkaz wydany” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Prowadzący",
+          "help": "Prowadzący: gracz."
+        },
+        "order": {
+          "label": "Rozkaz",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide albo none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Buntownik oznaczony",
+      "help": "Uruchamia się, gdy więzień trafia do odstrzału: za bunt albo za odpadnięcie z jednej z gier prowadzącego.",
+      "example": "„Buntownik oznaczony” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Więzień",
+          "help": "Więzień: gracz."
+        },
+        "why": {
+          "label": "Powód",
+          "help": "Powód: tekst."
+        },
+        "game": {
+          "label": "Przegrana gra",
+          "help": "Przegrana gra: tak lub nie."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill popełniony",
+      "help": "Uruchamia się, gdy strażnik zabija więźnia, który nie był do odstrzału.",
+      "example": "„Freekill popełniony” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "guard": {
+          "label": "Strażnik",
+          "help": "Strażnik: gracz."
+        },
+        "victim": {
+          "label": "Więzień",
+          "help": "Więzień: gracz."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Ostatnie życzenie rozpoczęte",
+      "help": "Uruchamia się, gdy zaczyna się pojedynek ostatniego więźnia.",
+      "example": "„Ostatnie życzenie rozpoczęte” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "prisoner": {
+          "label": "Więzień",
+          "help": "Więzień: gracz."
+        },
+        "guard": {
+          "label": "Strażnik",
+          "help": "Strażnik: gracz."
+        },
+        "kind": {
+          "label": "Pojedynek",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette albo race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Ostatnie życzenie zakończone",
+      "help": "Uruchamia się, gdy kończy się pojedynek ostatniego życzenia. Zwycięzca jest pusty, gdy nikt nie wygrał.",
+      "example": "„Ostatnie życzenie zakończone” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "winner": {
+          "label": "Zwycięzca",
+          "help": "Zwycięzca: gracz."
+        },
+        "loser": {
+          "label": "Przegrany",
+          "help": "Przegrany: gracz."
+        },
+        "kind": {
+          "label": "Pojedynek",
+          "help": "Pojedynek: tekst."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Cele otwarte",
+      "help": "Uruchamia się, gdy cele się otwierają. Gracz to ten, kto je otworzył, albo nikt.",
+      "example": "„Cele otwarte” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "how": {
+          "label": "Jak",
+          "help": "bot_press, human_press, menu, auto albo freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Odczytaj prowadzącego",
+      "help": "Żywy prowadzący albo nikt.",
+      "example": "Gdy runda się zaczyna, wynik „Odczytaj prowadzącego” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Prowadzący",
+          "help": "Prowadzący: gracz."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Czy buntownik",
+      "help": "Czy ten więzień jest do odstrzału? Dla strażników i martwych: nie.",
+      "example": "Gdy gracz się spawnuje, wynik „Czy buntownik” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Buntownik",
+          "help": "Buntownik: tak lub nie."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Wydaj rozkaz",
+      "help": "Wydaje więźniom rozkaz w imieniu prowadzącego, najpierw otwierając cele, jeśli rozkaz tego wymaga. Pozycja to cel dla „Idźcie do”, „Wyścig” i „Czerwone światło” (bez kabla: tam, gdzie patrzy prowadzący). Wydano ma wartość nie, gdy nie trwa runda, w czasie ostatniego życzenia albo bez prowadzącego („Otwórz cele” i „Freeday” działają bez niego).",
+      "cost": "Najwyżej jeden rozkaz na sekundę.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wydaj rozkaz”, a wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "done": {
+          "label": "Wydano",
+          "help": "Wydano: tak lub nie."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Rozkaz",
+          "help": "Wybierz: Otwórz cele, Freeday, Zostańcie w miejscu, Idźcie za prowadzącym, Idźcie do, Wyścig, Boks, Szymon mówi, Czerwone światło, zielone światło, Ostatni odpada, Chowany, Odwołaj rozkaz.",
+          "choices": {
+            "open": "Otwórz cele",
+            "freeday": "Freeday",
+            "stay": "Zostańcie w miejscu",
+            "follow": "Idźcie za prowadzącym",
+            "goto": "Idźcie do",
+            "race": "Wyścig",
+            "box": "Boks",
+            "simon": "Szymon mówi",
+            "redlight": "Czerwone światło, zielone światło",
+            "react": "Ostatni odpada",
+            "hide": "Chowany",
+            "none": "Odwołaj rozkaz"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Wyścig rozpoczęty",
+      "help": "Uruchamia się, gdy rusza wyścig.",
+      "example": "„Wyścig rozpoczęty” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "laps": {
+          "label": "Okrążenia",
+          "help": "Okrążenia: liczba."
+        },
+        "checkpoints": {
+          "label": "Checkpointy",
+          "help": "Checkpointy: liczba."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Checkpoint zaliczony",
+      "help": "Uruchamia się, gdy zawodnik zalicza swój następny checkpoint.",
+      "example": "„Checkpoint zaliczony” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: liczba."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Okrążenie ukończone",
+      "help": "Uruchamia się, gdy zawodnik kończy okrążenie (ostatnie też).",
+      "example": "„Okrążenie ukończone” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "lap": {
+          "label": "Okrążenie",
+          "help": "Okrążenie: liczba."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Meta przekroczona",
+      "help": "Uruchamia się, gdy zawodnik przekracza linię mety.",
+      "example": "„Meta przekroczona” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "place": {
+          "label": "Miejsce",
+          "help": "Miejsce: liczba."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Wyścig zakończony",
+      "help": "Uruchamia się, gdy wyścig się kończy. Zwycięzca jest pusty, gdy nikt nie ukończył wyścigu.",
+      "example": "„Wyścig zakończony” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Zwycięzca",
+          "help": "Zwycięzca: gracz."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Odczytaj miejsce w wyścigu",
+      "help": "Miejsce zawodnika, okrążenie, na którym jest, i checkpointy zaliczone na tym okrążeniu. 0, gdy nie bierze udziału w wyścigu.",
+      "example": "Gdy gracz się spawnuje, wynik „Odczytaj miejsce w wyścigu” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Miejsce",
+          "help": "Miejsce: liczba."
+        },
+        "lap": {
+          "label": "Okrążenie",
+          "help": "Okrążenie: liczba."
+        },
+        "checkpoint": {
+          "label": "Checkpointy",
+          "help": "Checkpointy: liczba."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Pierwsze zombie wybrane",
+      "help": "Uruchamia się dla każdego pierwszego zombie, gdy zaczyna się infekcja.",
+      "example": "„Pierwsze zombie wybrane” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: gracz."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Gracz zarażony",
+      "help": "Uruchamia się, gdy zombie zaraża człowieka. Nie dla pierwszych zombie ani tych, które wracają.",
+      "example": "„Gracz zarażony” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "attacker": {
+          "label": "Zarażający",
+          "help": "Zarażający: gracz."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Człowiek wcisnął przycisk",
+      "help": "Uruchamia się, gdy człowiek wciska jeden z przycisków mapy: wzywa transport, otwiera drzwi.",
+      "example": "„Człowiek wcisnął przycisk” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "button": {
+          "label": "Przycisk",
+          "help": "Przycisk: encja (obiekt na mapie)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Ucieczka otwarta",
+      "help": "Uruchamia się, gdy zostaje odpalony koniec mapy i od tej chwili nikt już nie wraca do gry. Gracz to ten, kto go odpalił, albo nikt.",
+      "example": "„Ucieczka otwarta” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Człowiek uciekł",
+      "help": "Uruchamia się dla każdego człowieka, któremu udało się uciec, gdy runda kończy się udaną ucieczką.",
+      "example": "„Człowiek uciekł” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Runda ucieczki zakończona",
+      "help": "Uruchamia się, gdy kończy się runda Zombie Escape: kto wygrał i dlaczego.",
+      "example": "„Runda ucieczki zakończona” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "humans": {
+          "label": "Wygrali ludzie",
+          "help": "Wygrali ludzie: tak lub nie."
+        },
+        "why": {
+          "label": "Powód",
+          "help": "Powód: tekst."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Czy zombie",
+      "help": "Czy ten gracz jest żywym zombie?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy zombie” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: tak lub nie."
         }
       }
     }

@@ -150,5 +150,9 @@
   "textureCountMatchingMaps_many": "{{count}} tekstur pasujących do „{{query}}” w mapach",
   "textureCountMatchingMaps_other": "{{count}} tekstury pasującej do „{{query}}” w mapach",
   "mapsScopeSuffix": " · tekstury, które mapy mają w sobie",
-  "andMore": "i jeszcze {{count}}"
+  "andMore": "i jeszcze {{count}}",
+  "no3d": "Ten komputer nie potrafi tu wyświetlić 3D.",
+  "view3dStopped": "Widok 3D ciągle się zatrzymuje na tym komputerze. Twoja praca jest bezpieczna.",
+  "tryAgain": "Spróbuj ponownie",
+  "resetView": "Resetuj widok"
 }

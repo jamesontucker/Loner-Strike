@@ -112,24 +112,30 @@
   },
   "botCommands": {
     "title": "Co możesz mówić botom",
-    "note": "Działa każde podobne sformułowanie, na czacie drużyny, z włączonym „Boty odpowiadają na czacie”. Zacznij od nicku bota, żeby zapytać tylko jego. Każdy bot decyduje po swojemu, zgodnie z osobowością: lurker może olać callout, bogaty może kupić ci AWP, a zwykle ktoś odpowie.",
+    "note": "Działa każde podobne sformułowanie, na czacie drużyny, z włączonym „Boty odpowiadają na czacie”. Zacznij od nicku bota, żeby zapytać tylko jego. Gdy gra kilka osób, bot wywołany po nicku słucha osoby, która poprosiła ostatnia, a resztę botów dzieli się po równo. Każdy bot decyduje po swojemu, zgodnie z osobowością: lurker może olać callout, bogaty może kupić ci AWP, a zwykle ktoś odpowie.",
     "group": {
       "moving": "Ruch",
+      "time": "Na jak długo",
+      "teamwork": "Gra zespołowa",
       "buying": "Kupowanie",
       "grenades": "Granaty",
       "callouts": "Callouty",
       "bomb": "Paka",
       "questions": "Pytania",
+      "games": "Gry",
       "fun": "Dla zabawy"
     },
     "lines": {
-      "moving": "idziemy b, rush a, split a, wszyscy mid, b powoli, fake b, cofamy się, pilnuj flanki, za mną, tradeuj mnie, chodź tu, czekaj tu, nvm",
-      "buying": "eco, force, full buy, niech ktoś kupi mi awp, rzuć mi aka, daj pakę",
-      "grenades": "flashnij mi, flash na long, smoke na mid, rzuć w nich HE",
+      "moving": "za mną, idziemy b, rush a, rotate, b powoli, fake b, cofamy się, pilnuj flanki, chodź tu, czekaj tu, wait for my go, cicho, spread out, you go first, get out of my way, nvm",
+      "time": "trzymaj b przez 2 minuty, do planta, do końca rundy, aż powiem stop",
+      "teamwork": "tradeuj mnie, boostnij mnie, kryj mnie jak plantuję, nie wychylaj się czekaj na mnie, watch that door, nie strzelajcie, ma mało hp, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, niech ktoś kupi mi awp, rzuć mi aka, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flashnij mi, can you guys flash the bomb site, smoke na mid, kupujcie flashe, flash b when we get to the tunnel",
       "callouts": "dwóch long, awp mid, wszyscy na b, paka b, jeden short na strzała",
-      "bomb": "plant b, plantuj tu, idź defuse, gdzie paka",
+      "bomb": "plant b, don't plant yet, daj pakę, guard the bomb, idź defuse, gdzie paka",
       "questions": "kasa?, jaka broń?, hp?, ile fragów?, masz kevlar?, ilu zostało?, gdzie oni są?, gdzie jesteś?, kto ma awp?, mają eco?",
-      "fun": "skacz, kucaj, sprayuj ścianę"
+      "games": "strat roulette, red light green light, simon says jump, nóż na nóż, wyścig na b, chowany, następna runda tylko pistolety",
+      "fun": "copy me, zrób coś szalonego, pociąg, be my bodyguards, shoot at the sky, rzućcie bronie, disco, tańczcie, pojedź po mnie, sprayuj ścianę"
     }
   },
   "docs": {
@@ -272,6 +278,7 @@
     "notWorking": "Nie działa: {{reason}}",
     "silentMac": "Brak dźwięku z mikrofonu. Zezwól Loner-Strike w Ustawieniach systemowych > Prywatność i ochrona > Mikrofon, a potem wyłącz i włącz to ponownie.",
     "silentWindows": "Brak dźwięku z mikrofonu. Sprawdź, czy nie jest wyciszony i czy Windows pozwala aplikacjom go używać (Ustawienia > Prywatność > Mikrofon).",
+    "noMic": "Nie znaleziono mikrofonu na tym komputerze. Podłącz mikrofon (albo słuchawki z mikrofonem), a potem wyłącz i włącz to ponownie. Do tego czasu wpisuj rozkazy dla botów na czacie.",
     "unsupported": "Komendy głosowe z mikrofonu działają w aplikacjach na Windows i Maca.",
     "noProgram": "Ta kopia Loner-Strike nie ma programu głosowego. Ponowna instalacja aplikacji powinna pomóc.",
     "key": "Klawisz mówienia",
@@ -293,7 +300,8 @@
     "askFirst": "Włączyć komendy głosowe dla botów? Gdy hostujesz grę ze strony Graj, Loner-Strike słucha twojego mikrofonu i zamienia to, co mówisz, na tekst na tym komputerze. Żaden dźwięk nie jest zapisywany ani nigdzie wysyłany, a rozumiany jest tylko twój głos.",
     "askFirstPtt": "\"Naciśnij, aby mówić\" dodaje przypisanie klawisza w twoim userconfig.cfg.",
     "askInstall": "Najpierw potrzebne są modele mowy ({{size}}), instalowane raz dla tego komputera i wspólne z głosem twoich serwerów.",
-    "turnOn": "Włącz"
+    "turnOn": "Włącz",
+    "languageAndModel": "Język i model mowy"
   },
   "voiceChoice": {
     "language": "Język, którym mówisz",
@@ -306,9 +314,11 @@
     "baseInfo": "Szybki: rozumie krótką linijkę w dużo mniej niż sekundę na większości komputerów, i mniejsze pobieranie. Dobry wybór dla większości graczy.",
     "smallInfo": "Dokładniejszy, zwłaszcza z hałasem gry w tle i w językach, w których Base często się myli, ale mniej więcej trzy razy wolniejszy i większe pobieranie. Dla mocnych komputerów.",
     "smallSlow": "Na tym komputerze Small może potrzebować kilku sekund na każdą linijkę. Base jest szybszy.",
-    "recommended": "Polecany dla tego PC",
+    "recommended": "Polecany dla tego komputera",
     "downloaded": "Pobrany",
-    "notDownloaded": "Pobiera się po wybraniu"
+    "notDownloaded": "Pobiera się po wybraniu",
+    "baseShort": "Szybki, dobry dla większości graczy",
+    "smallShort": "Dokładniejszy, około trzy razy wolniejszy"
   },
   "files": {
     "parts_one": "{{count}} część",
@@ -412,6 +422,7 @@
     "stopRecPlain": "Zatrzymaj nagrywanie",
     "record": "Nagraj demo",
     "more2": "Więcej",
+    "controls": "Sterowanie w grze",
     "chooseMap": "Wybierz mapę",
     "changeMapBtn": "Zmień mapę",
     "cancel": "Anuluj",
@@ -447,6 +458,8 @@
       "8": "Muzyka z gier, na antenie od 2003",
       "9": "Hity z lat dwutysięcznych",
       "10": "Nu metal, od Korna po Linkin Park",
+      "11": "Rap i R&B z lat dwutysięcznych, z paryskiej stacji hip-hopowej Generations",
+      "12": "Klasyczne R&B z lat 90. i dwutysięcznych",
       "13": "Ambient i downtempo",
       "14": "Ambientowe tekstury bez bitu",
       "15": "Instrumentalny hip-hop i future soul",

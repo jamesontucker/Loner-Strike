@@ -41,7 +41,9 @@
     "peopleOfSlots_few": "{{count}} osoby, sloty: {{slots}}",
     "peopleOfSlots_many": "{{count}} osób, sloty: {{slots}}",
     "peopleOfSlots_other": "{{count}} osoby, sloty: {{slots}}",
-    "joiningBusy": "Dołączanie do serwera {{server}}…"
+    "joiningBusy": "Dołączanie do serwera {{server}}…",
+    "restartToJoin": "Counter-Strike jest otwarty, ale nie przez Steam, więc nie może zmienić serwera. Zamknąć go i uruchomić ponownie na serwerze {{server}}? Wszystko niezapisane w grze przepadnie, a gracze w grze, którą hostujesz, zostaną rozłączeni.",
+    "restartAndJoin": "Uruchom ponownie i dołącz"
   },
   "filterBar": {
     "game": "Gra",
@@ -100,7 +102,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Na liście nie ma teraz żadnych serwerów. Postaw własny na stronie Serwery i włącz „Na liście serwerów Loner-Strike” w jego zakładce „Kto może dołączyć”.",
+    "noServersAreOnThe": "Na liście nie ma teraz żadnych serwerów. Stwórz serwer w „Hostuj › Nowy serwer” i włącz „Na liście serwerów Loner-Strike” w jego zakładce Kto może dołączyć.",
     "noFavoritesYetAddA": "Nie masz jeszcze ulubionych. Dodaj serwer po adresie albo wybierz go w innej zakładce i naciśnij „Dodaj do ulubionych”.",
     "serversYouJoinFromHere": "Tu pojawią się serwery, do których dołączysz stąd.",
     "noGamesFoundOnYour": "Nie znaleziono gier w twojej sieci. Sprawdź, czy gra działa na drugim komputerze i czy jesteście w tej samej sieci Wi-Fi, a potem kliknij „Odśwież wszystko”."

@@ -418,7 +418,64 @@
     },
     "on": "Wł.",
     "playersTo": "do",
-    "detailsKind": "Szczegóły · {{kind}}"
+    "detailsKind": "Szczegóły · {{kind}}",
+    "weapons": {
+      "title": "Własne bronie",
+      "help": "Co ten tryb oferuje ze Studia broni: do kupienia (przez /weapons: menu zakupów gry nie pokaże nowych broni), na każdym spawnie albo wcale; pusta cena lub strona zostawia wartości samej broni.",
+      "how": "Jak tryb oferuje {{name}}",
+      "buy": "Do kupienia",
+      "spawn": "Na każdym spawnie",
+      "off": "Wył.",
+      "ownPrice": "własna cena",
+      "price": "Cena: {{name}}",
+      "side": "Kto może mieć {{name}}",
+      "ownSide": "Własna strona",
+      "both": "Obie",
+      "t": "Terroryści",
+      "ct": "Antyterroryści",
+      "add": "Dodaj broń…",
+      "makeFirst": "Najpierw zrób bronie w Studiu broni.",
+      "noneOn": "W tym trybie nie ma własnych broni. Dodaj te zrobione w Studiu broni."
+    },
+    "classes": {
+      "title": "Klasy",
+      "none": "Dodaj klasy zrobione w Studiu klas, które ten tryb ma oferować. Bez nich tryb nie ma klas.",
+      "pick": "Jak gracze ją dostają",
+      "when": "Kiedy",
+      "change": "Nowy wybór działa",
+      "pickWord": {
+        "menu": "Wybór z menu",
+        "team": "Według drużyny",
+        "random": "Losowo",
+        "forced": "Ustala tryb"
+      },
+      "pickNote": {
+        "menu": "Każdy gracz wybiera z menu (/class na czacie otwiera je ponownie).",
+        "team": "Każdy gracz dostaje pierwszą klasę z listy dla swojej drużyny.",
+        "random": "Każdy gracz dostaje losowo jedną z nich.",
+        "forced": "Nikt nie wybiera: klasy rozdają node'y „Ustaw klasę” w trybie."
+      },
+      "whenWord": {
+        "spawn": "Na każdym spawnie",
+        "round": "Raz na rundę"
+      },
+      "changeWord": {
+        "next": "Od następnego spawnu",
+        "now": "Od razu"
+      },
+      "whoMay": "Kto może wybrać {{name}}",
+      "whoGets": "Kto dostaje {{name}}",
+      "missing": "(nie ma w tej grze)",
+      "add": "Dodaj klasę…",
+      "makeFirst": "Najpierw zrób klasy w Studiu klas."
+    },
+    "detailsWeapon": "Szczegóły · Broń",
+    "thisWeapon": "Logika tej broni",
+    "weaponLogicTitle": "Logika broni",
+    "weaponLogicNote": "Logika broni {{weapon}} (Studio broni). To nie jest tryb: po kompilacji wczytuje się w każdym trybie i reaguje tylko na zdarzenia broni {{weapon}}, więc zaczyna się wyłącznie od zdarzeń broni („Broń wystrzeliła”, „Broń trafiła”, „Pocisk wylądował”…). Idzie razem z bronią, gdy ją udostępniasz albo wysyłasz na serwer.",
+    "category": "Kategoria",
+    "categoryNone": "Brak (na liście w „Więcej trybów”)",
+    "categoryNote": "Gdzie tryb jest pokazany na listach trybów i w Menu trybów. Zapisywane z trybem, więc idzie razem z nim, gdy go udostępniasz."
   },
   "modelPointPicker": {
     "bone": "Kość",
@@ -569,10 +626,10 @@
     "imported_many": "Zaimportowano {{count}} elementów do twojej biblioteki.",
     "imported_other": "Zaimportowano {{count}} elementu do twojej biblioteki.",
     "itemTip": "{{description}} · wersja {{version}} (kliknij dwukrotnie albo przeciągnij)",
-    "deleteGraphAsk_one": "Usunąć graf „{{name}}”? Jego {{count}} node przejdzie na Event Graph.",
-    "deleteGraphAsk_few": "Usunąć graf „{{name}}”? Jego {{count}} node'y przejdą na Event Graph.",
-    "deleteGraphAsk_many": "Usunąć graf „{{name}}”? Jego {{count}} node'ów przejdzie na Event Graph.",
-    "deleteGraphAsk_other": "Usunąć graf „{{name}}”? Jego {{count}} node'a przejdzie na Event Graph.",
+    "deleteGraphAsk_one": "Usunąć graf „{{name}}”? Jego {{count}} node trafi na Event Graph.",
+    "deleteGraphAsk_few": "Usunąć graf „{{name}}”? Jego {{count}} node'y trafią na Event Graph.",
+    "deleteGraphAsk_many": "Usunąć graf „{{name}}”? Jego {{count}} node'ów trafi na Event Graph.",
+    "deleteGraphAsk_other": "Usunąć graf „{{name}}”? Jego {{count}} node'a trafi na Event Graph.",
     "typeLocal": "{{type}}, własna tej Funkcji",
     "rightClickToRename": "Kliknij prawym, żeby zmienić nazwę albo usunąć",
     "yourOwnEventsCall": "Twoje własne zdarzenia: wywołuj je skądkolwiek, z timera albo z mapy.",
@@ -729,7 +786,10 @@
       "starterLibrary": "Biblioteka startowa",
       "myLibrary": "Moja biblioteka",
       "values": "Wartości",
-      "actions": "Akcje"
+      "actions": "Akcje",
+      "jailbreak": "Jailbreak",
+      "racing": "Wyścigi",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Pola struktury {{name}}.",
     "favorites": "Ulubione"
@@ -963,13 +1023,20 @@
     "fixTheProblems": "Najpierw popraw problemy na node'ach.",
     "compileAndAdd": "Skompiluj i dodaj do trybów gry",
     "takesTheModeOut": "Wyjmuje tryb z gry; graf zostaje",
-    "isYoursNow": "„{{name}}” jest teraz twój: jest w Twoich trybach.",
+    "isYoursNow": "Tryb „{{name}}” jest teraz twój: znajdziesz go na liście „Twoje tryby”.",
     "installedPick": "Zainstalowano „{{name}}”: wybierz go na stronie Graj albo w menu trybów w grze.",
     "removeTheMode": "Usunąć tryb „{{name}}” z gry? Graf zostaje.",
     "runTheRealCompiler": "Uruchom prawdziwy kompilator na tym trybie, bez instalowania i uruchamiania gry ({{mod}}B albo F7)",
     "graphHasChanges": "Ten graf ma niezapisane zmiany. Zacząć mimo to nowy?",
     "thisGraphHasChangesThatArent": "Ten graf ma niezapisane zmiany. Otworzyć mimo to przykład?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logika broni: „Kompiluj” ją instaluje; wypróbuj broń w grze",
+    "myWeaponLogic": "Logika broni",
+    "backToWeapon": "Wróć do Studia broni",
+    "logicFor": "Logika: {{name}}",
+    "publishWeaponLogic": "Logika broni jest publikowana razem z bronią: opublikuj ją przyciskiem „Opublikuj…” w Studiu broni.",
+    "publishFixFirst": "Najpierw napraw problemy: „Opublikuj” sprawdza tryb, a potem go udostępnia.",
+    "sendNo": "Studio trybów gry nie wysyła jeszcze trybów na serwery. „Zainstaluj” wrzuca tryb do twojej gry."
   },
   "tabBar": {
     "graphs": "Grafy",
@@ -1242,7 +1309,11 @@
     "countAll_few": "{{count}} tryby",
     "countAll_many": "{{count}} trybów",
     "countAll_other": "{{count}} trybu",
-    "countShown": "{{shown}} z {{count}}"
+    "countShown": "{{shown}} z {{count}}",
+    "weaponLogic": "Logika broni",
+    "weaponLogicNote": "Należą do broni zrobionych w Studiu broni. To nie są tryby gry: każda działa zawsze, gdy ktoś używa jej broni.",
+    "forWeapon": "Broń: {{name}}",
+    "openWeapon": "Otwórz w Studiu broni"
   },
   "count": {
     "warnings_one": "{{count}} ostrzeżenie",
@@ -1401,7 +1472,7 @@
     },
     "quest": {
       "name": "Zleceniodawca",
-      "blurb": "NPC prosi o znalezienie swojej notatki; przynieś ją, a zapłaci. Flagi dla każdego gracza, rozmowa i obiekt interaktywny."
+      "blurb": "NPC prosi cię o znalezienie zgubionego liściku; przynieś go, a zapłaci. Flagi dla każdego gracza, rozmowa i obiekt interaktywny."
     },
     "exampleName": "{{name}} (przykład)",
     "tourName": "{{name}} (samouczek)"
@@ -1526,5 +1597,33 @@
       "color": "Kolor {{number}}",
       "event": "Zdarzenie {{number}}"
     }
+  },
+  "translations": {
+    "title": "Tłumaczenia",
+    "noTexts": "Nie ma jeszcze wiadomości, menu ani tekstów na HUD-zie.",
+    "none_one": "Teksty czytane przez graczy: {{count}}. Dodaj języki, żeby każdy gracz czytał je w języku swojej gry.",
+    "none_few": "Teksty czytane przez graczy: {{count}}. Dodaj języki, żeby każdy gracz czytał je w języku swojej gry.",
+    "none_many": "Teksty czytane przez graczy: {{count}}. Dodaj języki, żeby każdy gracz czytał je w języku swojej gry.",
+    "none_other": "Teksty czytane przez graczy: {{count}}. Dodaj języki, żeby każdy gracz czytał je w języku swojej gry.",
+    "help": "Gracze widzą tryb w języku swojej gry. Wszystko, czego nie przetłumaczono, jest po angielsku.",
+    "count": "{{done}} z {{count}}",
+    "open": "Tłumacz…",
+    "intro": "Napisz wiadomości, teksty na HUD-zie i menu trybu w innych językach. Każdy gracz czyta je w języku swojej gry; to, co zostanie puste, jest po angielsku. Tekst budowany z wartości („Formatuj tekst”, zmienne) zostaje bez zmian.",
+    "language": "Język",
+    "add": "Dodaj język…",
+    "remove": "Usuń: {{lang}}",
+    "pickFirst": "Dodaj język, żeby zacząć.",
+    "english": "Angielski",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} tłumaczenie dotyczy tekstu, którego tryb już nie ma.",
+    "unused_few": "{{count}} tłumaczenia dotyczą tekstów, których tryb już nie ma.",
+    "unused_many": "{{count}} tłumaczeń dotyczy tekstów, których tryb już nie ma.",
+    "unused_other": "{{count}} tłumaczenia dotyczy tekstów, których tryb już nie ma.",
+    "dropUnused": "Usuń je",
+    "tooLong": "Za długie, żeby gra to pokazała: {{bytes}} z {{max}} bajtów (litery niektórych języków zajmują 2 albo 3). Skróć to.",
+    "note": "Instalacja trybu zapisuje je w jego słowniku w grze. Eksport na dowolny serwer zabiera go ze sobą.",
+    "done": "Gotowe",
+    "exportSaveFirst": "Najpierw zapisz tryb.",
+    "exportButton": "Eksportuj…"
   }
 }

@@ -581,3 +581,155 @@ are nominative nouns (Funkcja, Makro, Struktura, Własne zdarzenie) used as „{
 Pawn diagnostics: array tablica · include file plik include · declaration deklaracja · expression wyrażenie ·
 statement instrukcja · tag tag · const const · deprecated przestarzałe · indentation wcięcie · forward / native
 forward / natyw · public function funkcja public · nesting zagnieżdżenie · brace klamra.
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar, tabs,
+page titles, sentences, server.json, Studio nodes, loner_pl.txt. Inflect like any noun.
+
+- Career → **Career** (product name, Latin letters, never „kariera”; indeclinable, agrees as feminine like „kariera”: „Nowa Career”, „twoja Career”, „w Career”); where a case would show or a noun is needed: „tryb Career”, „w trybie Career”, „ustawienia Career”
+- Careers (list) → **Wszystkie Career** (list title); in sentences „twoje Career”, „lista Career”
+- New career → **Nowa Career**
+- Home (career tab) → **Start**
+- The week / Week → **Tydzień** („Ten tydzień”)
+- Locker room → **Szatnia** (the clan's IRC chat; „w szatni”)
+- Team (career tab) → **Skład** (your clan's page: piątka, ławka, karty); "your team" in sentences = „twój klan” / „twój skład”
+- League → **Liga**
+- Web (in-app browser) → **Internet** (era word: strona klanu, forum, newsy)
+- Career settings → **Ustawienia Career**
+- Living world → **Żywy świat**; presets Focused / Lively / Full → Skupiony / Ożywiony / Pełny
+- Custom world → **Własny świat** (piaskownica: bez limitu punktów, poza Galerią sław)
+- clan → **klan** (never „klub”, „gildia”)
+- clan tag → **tag klanu**
+- clan fund → **kasa klanu** (header short „Kasa”); chip in → zrzucić się (zrzutka)
+- night → **wieczór** (one evening's game, never „noc”): wieczór meczowy, wieczór scrima, wieczór pucharowy
+- match night → **wieczór meczowy** (mecz ligowy, liczy się do tabeli)
+- scrim → **scrim** (glossary; scrimy, scrima, na scrimie)
+- rest night / free day → **wolny wieczór / wolny dzień**
+- Play it / Watch / Let bots play → **Graj / Oglądaj / Niech grają boty** („Graj” = start the match)
+- hidden server → **ukryty serwer** (glossary)
+- Match simulation → **Symulacja meczów**; Quick / Light / Balanced / Full → Szybka / Lekka / Zrównoważona / Pełna
+- Tryouts → **Testy** (football word: „gracz na testach”, „wieczór testów”)
+- Recruit (career page) → **Rekrutacja**
+- Transfers → **Transfery** (transfer)
+- roster lock → **zamknięcie składów**
+- ringer → **zastępstwo** („gracz na zastępstwo”, „wziąć kogoś na zastępstwo”)
+- bench → **ławka** („na ławce”); the player: **rezerwowy**; tab label „Ławka”
+- Captain / Coach (role) → **Kapitan / Trener**
+- caller / in-game leader (IGL) → **caller / lider w grze (IGL)**; short „caller”, „IGL” (Polish scene words)
+- Entry, AWPer, Lurker, Support, Anchor → **Entry, AWPer, Lurker, Support, Anchor** (kept: Polish players use the English role words; „na pozycji Entry”, awpera, lurkera, supporta, anchora)
+- morale / form / nerve → **morale / forma / nerwy**; on fire / steady / a bit cold → na fali / stabilnie / bez rytmu (no gendered adjectives)
+- Played together (chemistry) → **Zgranie**
+- Scrim reputation → **Reputacja na scrimach**
+- rival / Rival skill → **rywal** / **Siła rywali**; Gentle / Normal / Steep → Łagodna / Normalna / Wysoka
+- Consequences → **Konsekwencje**; Relaxed / Standard / Hardcore → Luźne / Standardowe / Hardcore
+- Pace → **Tempo**; Your own pace / Real time → Własne tempo / Czas rzeczywisty
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **play-offy / półfinał / finał / tabela**
+- Weekend cup / Regional cups → **Puchar weekendowy / Puchary regionalne**
+- World Cyber Gathering → **kept**; all parody names per career-names.md kept
+- Hall of Fame / Legacy / finale → **Galeria sław / Dziedzictwo / ostatni sezon** („finał” is the final match)
+- Trophy cabinet / Scoreboards → **Gablota z trofeami / Tabele wyników**
+- Gear (era hardware from the fund) → **Sprzęt** (CRT, mysz optyczna, słuchawki); in-game gear stays „sprzęt na spawnie” / „wyposażenie”
+- Away → **Nieobecności** (tab); a person: „nieobecność: sesja, praca, przeprowadzka” (no gendered „nieobecny/-a”)
+- Make a player → **Stwórz gracza**
+- Co-op / officer → **Co-op / wicelider** (a friend with admin rights in the clan)
+- ready check (co-op) → **sprawdzenie gotowości**
+- forfeit / no-show → **walkower / niestawienie się**
+- wild card → **dzika karta**
+- Scouting / scouting report → **Zwiad / raport ze zwiadu**
+- trade (avenge a teammate's death) → **trade** / tradeować (glossary bot order „tradeuj mnie”)
+- shoutbox (clan site) → **shoutbox**; Soundboard → **Soundboard**
+- off-night (co-op practice that counts) → **wieczór bez meczu** (trening aima, mix)
+- Practice → **Trening** (section and Career practice)
+- Drills → **Ćwiczenia**
+- Dry run → **Próba na sucho**
+- Practice match / sparring clan → **Mecz treningowy / klan sparingowy**
+- Lineup library / Jump throw key → **Biblioteka lineupów / klawisz jumpthrowa** (lineup, jumpthrow: what Polish players say)
+- Tactics (tool) → **Taktyki**
+- plan / Playbook / Saved throws → **plan / Rozpiska** (which plan in which round) **/ Zapisane rzuty**
+- Plan trail → **Ślad planu**
+- Quick play → **Szybka gra**
+- Match reviews / the coach → **Analizy meczów / trener**; a review → „analiza”
+- Quick bot test → **Szybki test z botami**
+- test range → **strzelnica**
+- Weapon Studio / Class Studio / Skin Studio → **Studio broni / Studio klas / Studio skinów** (like Studio stworów; w Studiu broni, ze Studia klas)
+- Weapons & items → **Bronie i przedmioty**
+- base weapon → **broń bazowa**
+- class → **klasa**
+- power / ability → **moc / umiejętność** (umiejętność odpala do 4 mocy)
+- sticker / recolor → **naklejka / przemalowanie** (przemaluj)
+- Mode balance / Bot people / Bot chat → **Balans trybu / Ludzie-boty / Czat botów** (shipped)
+- AI Conversation → **Rozmowy z AI** (glossary; plural name, declined: „Rozmów z AI”; never Chatty bots / Smarter chat)
+- Bot voices → **Głosy botów**
+- voice pack / pack lines / live lines → **paczka głosów / kwestie z paczki / kwestie na żywo**
+- Talk vs type → **Mikrofon czy czat**
+- Mic spammers → **Spamerzy na mikrofonie** (muzyka i dźwięki na micu)
+- Men and women → **Chłopaki i dziewczyny**
+- Memory / Bots remember you → **Pamięć / Boty cię pamiętają**
+- Bot friends → **Kumple-boty** (like Ludzie-boty)
+- looks (Photo, Model, Voice) → **Wygląd (Zdjęcie, Model, Głos)**
+- AI & voice (server tab) → **AI i głos** (glossary)
+- Overlay / overlay key → **Nakładka / klawisz nakładki** (as Polish Steam says „nakładka Steam”)
+- In-game menu → **Menu w grze**
+- Phone page / Use on your phone → **Na telefonie / Używaj na telefonie** (glossary)
+- borderless window → **okno bez ramki**
+- Share / share card → **Udostępnij / grafika z wynikiem** („karta” is avoided: tabs are „zakładka”, and it reads as a card)
+- Steam Deck controls → **Sterowanie Steam Deck**
+- Create / Host / Library (hub sections) → **Twórz / Hostuj / Biblioteka** („Moja biblioteka”)
+- Get maps & more (sidebar, was Get more) → **Pobierz mapy i więcej** (in sentences quoted: w „Pobierz mapy i więcej › Spraye”)
+- Downloads & features (Settings page, title-bar popover link) → **Pobieranie i funkcje** („Ustawienia › Pobieranie i funkcje”); Downloads (title-bar button) → **Pobieranie**
+- Bot chat inserts that stay English ({said}, {ask} in botchat-locker.ini; {moment_when} in botchat-memory.ini): frame as „{other} irc: {said}”, „{ask}, dzis tak gram”; Polish lines leave {moment_when} out (it would type "yesterday")
+- Graveyard / memorial (dead Hardcore clan) → **Cmentarz / nagrobek** („In memory of” = „Pamięci”)
+- off-season → **przerwa między sezonami**
+- overrule (a call) / suggest → **przebić calla / zaproponować**; call (verb) „callować” („Calluje: {{name}}”, „Ty callujesz”)
+- tier (league editor) → **poziom** („Poziom {{n}}”, „na poziomie {{tier}}”)
+- Custom world badge CUSTOM → **WŁASNY** (in prose „z odznaką „Własny””)
+- carry-overs (new career) → **przeniesienia** („Nowa Career z przeniesieniami”)
+- timeout (match) → **timeout**; PUG / #pickup game → **mix** (mixy, mixa)
+- engraved gun / clutch decal / MVP gold trim → **broń z grawerem / decal za clutch / złote wykończenie MVP**
+- memories and "you said/did" lines (team2.tie.you.*, more.memories.*): noun or „twoje słowa: …” forms, never gendered past tense for the user
+- player card stats (Career, Bot friends) → **Aim / Refleks / Nerwy / Gra zespołowa / Granaty / Agresja** (Utility = Granaty)
+- Career IRC / Locker room / forum chat lines written lowercase in chat voice → **no Polish diacritics** (like botchat: „sorki za spoznienie”); proper-case UI or narrator lines keep diacritics
+- Bot friends → **Kumple-boty** (one: kumpel; "X is your friend now" = „Dodano do kumpli: X”); mic habit → nawyk („Mikrofon:”)
+- Career settings › Storage / Locker room memory → **Miejsce na dysku / Pamięć szatni**
+- cheating claim verdicts Cleared / Not proven / Guilty → **Uniewinniono / Nie udowodniono / Wina udowodniona** (no gendered „oczyszczony/winny”)
+- mood scale (lineup.moods) → verb phrases, no adjectives: Ma cię dość · Wścieka się · Ma żal · Irytuje się · Trzyma dystans · Neutralnie · Jest OK · Cieszy się · Trzyma z tobą · Skoczy za tobą w ogień · Rodzina
+- sign (a player, Tryouts/Recruit) → **przyjąć** (do klanu): „Przyjmij go/ją”, „Przyjmij jeszcze 2 graczy”
+- drill (Practice) / Build a drill → **ćwiczenie** / **Zbuduj ćwiczenie** („Graj › Trening › Zbuduj ćwiczenie”); Practice drill (Community kind) → „Ćwiczenie treningowe”
+- Set Class (Studio node) → **Ustaw klasę**; weapon skin → **skin broni**
+- Locker room memory chips ("You promised / You asked…") → „Twoja obietnica: …”, „Twoja prośba: …”, „Twoje słowa: „…””; the bot's states: dotrzymane / złamane / zadziałało / nie wyszło
+- Bot chat section names (chatlines `section.*`): present tense, no gendered past („Ginie od headshota”, „Pytanie o wiek”, „Prośba o spray, robi to”); "a person" = człowiek, "someone" = ktoś
+- career transfer file (.lscareer, header.*Transfer*) → **plik przenosin** (never „plik transferu”: Transfery are player moves)
+- rivalry tags / words DERBY, GRUDGE → **DERBY / PORACHUNKI** (Derby / Porachunki); rivalry scale Friendly / Rivals / Heated / Bad blood → Przyjazna / Rywale / Gorąca / Zła krew; reputation Shady / Unknown / Respected / Famous → Podejrzana / Nieznana / Szanowana / Słynna; rematch → rewanż
+- coach notes (career:coach.*) → colon counts, no gendered plural: „Zgony w miejscu {{place}}: 3 z 9”, „Przegrane pierwsze pojedynki: …”; meetup (plan) → zbiórka; buys kept: full buy / save / force buy
+- worn out (tiredness) → **Bez sił** („Bez sił: {{names}}”); Fresh → Pełnia sił
+- career:memories.* (the person's own memory of you) → noun phrases or „Twoje słowa: …”, owner in first person without gendered verbs („Wyrzucenie mnie. Przynajmniej z uprzedzeniem”)
+- Jump to (Settings search, nav:jump) → **Przejdź do** („wpisz nazwę ustawienia w „Przejdź do” ({{key}})”)
+- Shop prices (lst_shop_scale setting) → **Ceny w sklepie**; Knockback (zp/ze setting, table column) → **Odrzut**
+- Overlay (Settings section) → **Nakładka**; in-game menu → **Menu w grze**; color vision (Accessibility) → **Widzenie kolorów** (Dostępność)
+- match week → **tydzień meczowy** (bills/fund: „za tydzień meczowy”); IRC topic (kick by topic) → **temat kanału** („Tylko zmień temat kanału”)
+- World code / World seed → **Kod świata / Ziarno świata**; Earned looks → **Zdobyty wygląd** (badge/mark „Zdobyte”); Game feel in matches → **Klimat meczów** (levels Wył. / Lekko / Wł.); highlights → **highlighty**
+- night stops (stop.*) → **Przerwy**; crash / benefit of the doubt → „scrashowała się” / „domniemanie niewinności”; leaving a night → „wyjście (z wieczoru)”
+- Weapon event node titles (wpn~*) → **„Broń wystrzeliła”** (On Weapon Fire), **„Broń trafiła”** (On Weapon Hit), **„Pocisk wylądował”** (On Projectile Land); weapon logic → **logika broni**
+- Bots use tactics (bot_ls_plans setting) → **Boty grają taktyki**; Tactics: stop → **przystanek**, group → **grupa**, pistol round → **pistolówka** (long: runda pistoletowa), When broke → **Bez kasy**, buys → Jak zwykle / Save / Force buy
+- Tool groups (2.0) → **Studia / Testy i poprawki / Dodatki do map / Oglądaj / Personalizacja** (Share stays „Udostępniaj”); Tactics tool → **Taktyki**; Bot chat tool → **Czat botów**
+- Mode option labels (game GMS_*_V, 2.0 pass; the Rules notes quote them): Off/On **Wył./Wł.** · Yes/No **Tak/Nie** · None **Brak** · Allowed **Dozwolone/-a** · Blocked/Not allowed **Zakazana/Zakazane** (never „zablokowane”) · No limit **Bez limitu** · seconds „30 s” · „(classic ZE)” **(klasyczne ZE)** · „(the game's)” **(jak w grze)** · Auto **Auto**
+- gm_women: Same chłopaki / Głównie chłopaki / Trochę dziewczyn / Pół na pół / Same dziewczyny · gm_botvoice_talk: Zawsze piszą / Głównie piszą / Czasem mówią / Jak na publicu / Głównie mówią / Zawsze mówią · gm_micspam_bots: Pojedyncze / Kilka / Dużo · gm_micspam_rate („Jak często puszczają”): Od czasu do czasu / Często / Bez przerwy · gm_voice_heard „Pokazuj rozpoznaną mowę”
+- wc3_buy_zone: Wszędzie / Tylko w strefie zakupów · wc3_grenade_protection: Jeden HE na rundę · hns_footsteps: Nikt / Chowający się / Szukający / Wszyscy · hns_noboosting („Boostowanie”): Dozwolone / Nie na swoich / Zakazane · hns_nubslash („Nubslash szukających”): Po 3 / Po 5 przegranych rundach / Nigdy · hns_teamchange: Gdy wygrają szukający / Co 3 rundy / Co 5 rund / Co 10 rund · hns_removedoors/removebreakables: Usunięte / Zostają · hns_lights: Normalne / Przygaszone / Ciemne
+- pbr_gunmode: Wybór z menu / Za fragi / Losowa · pbmoves_maxstamina: Krótka / Normalna / Długa · kz_checkpoints: Dozwolone / Wył. (tylko pro runy) · kz_hook_speed: Wolny (klasyczny) / Normalny / Szybki · kz_show_timer: Timer rundy / HUD / Wył. · deathrun_lifesystem: Wył. / Za fragi / Fragi i wygrane TT · deathrun_blockkill („Komenda kill”): Zakazana / Dozwolona
+- lst_fliers: Wył. / Wg tabeli rund / Wcześniej · lst_drops: Co falę / Co 2 fale / Co 3 fale · lst_shop_scale: Połowa / Normalne / 1,5x / Podwójne · lst_wait_human („Obrona samych botów”) and br_wait_human („Gry samych botów”): Czekaj na człowieka / Boty grają mimo to · br_dropin: Zrzut z nieba / Na ziemi · ls_ammo_scarce: Skąpa / Normalna · ls_death_crates „Skrzynki po zabitych” (BR loot from the dead; Death Race's own crates are „skrzynki śmierci”) · br_bleed: Bez powaleń / 30 s… · ls_heal_slot: Wł. / Wył. (tylko F i menu)
+- bb_unlocks: Klasyczne / Szybsze / Wszystko od razu · gm_botbuild_split („Boty dzielą się przy”): 4 botach / 6 botach / 8 botach / Nigdy · sj_kick: Słaba / Normalna / Mocna / Bardzo mocna · sj_goalsafety: Wył. / Mała / Normalna / Duża · sh_savexp: Zapisywane / Tylko ta mapa · sh_lvllimit: 1 / 2 z twojego maks. poziomu · sh_alivedrop: Dozwolone / Tylko po śmierci · sh_mercyxpmode: Tylko niskie poziomy · deathrace_touch_breaktype („Skrzynki pękają przy”): Dotyku (skrzynki) / Dotyku (wszystko zniszczalne) / Tylko strzałach · slipstream **Cień aerodynamiczny**
+- ZE: zombie speed 250 (jak z nożem) · first zombies' health 2x tyle co zombie · knockback (crouch) Pełny / 0,5x / 0,25x · gravity Normalna / 0,8 · bot_ls_drive: Nigdy / Czasem / Kiedy tylko mogą · mp_forcecamera („Martwi mogą oglądać”): Każdego / Swoją drużynę / Swoją drużynę, z pierwszej osoby · sv_alltalk **Alltalk** · mp_winlimit: 8 wygranych / 16 wygranych · gm_hostage_ai: Condition Zero / Klasyczne 1.6 · armor: Brak / Kamizelka / Kamizelka + hełm · gg_handicap_on („Spóźnialscy zaczynają od”): Poziomu 1 / Średniego poziomu / Najniższego poziomu · gg_teamplay_*_mod: Jedna trzecia / Połowa / Wszystkie
+- ZP: leap Wył. / Wszystkie zombie / Pierwsze zombie / Ostatnie zombie · zombie armor („Obrażenia otrzymywane przez zombie”): Połowa / 75% (normalnie) / Pełne · unlimited ammo: Zapas amunicji / Bez przeładowań · remove doors („Usuwanie drzwi”): Nie / Obrotowe / Wszystkie · night vision: Włączony od razu / W ekwipunku / Brak · sv_maxvelocity: Normalna / Surf (3500)
+- In-game Practice / Career words: Practice mode **Trening**, drill **ćwiczenie**, executes **wejścia**, lineup **lineup**, jump throw **jumpthrow**, route (prefire) **trasa**, your part (exec) **Twoja rola**, Target drills **Ćwiczenia z celami**; custom weapons **własne bronie**; Scrapbook (in game) → „Zapisano na pamiątkę” + „Career > Klan > Tabele wyników”; Jailbreak warden calls and Career calls stay English, marked „(po angielsku)”
+- Knockback: zp/ze mode setting keeps shipped **Odrzut** (ZE players' word); Weapon/Class Studio power = **Odepchnięcie** because recoil (Odrzut) sits in the same panel (lead decision)
+- 2.0 Studio node titles (wpn/cls/power/hint/jail/race/ze/bot): „Bot: powiedz” · „Strzał alternatywny oddany”, „Pocisk dotknął gracza”, „Pocisk się odbił”, „Przeładowanie rozpoczęte”, „Broń wyjęta”, „Broń zabiła”, „Przedmiot użyty”, „Własna broń kupiona”, „Odczytaj własną broń w ręku”, „Czy trzyma / Czy ma własną broń”, „Zabierz własną broń”, „Otwórz menu broni” · „Klasa wybrana”, „Umiejętność użyta”, „Odczytaj klasę”, „Czy ma klasę”, „Użyj umiejętności”, „Zresetuj cooldown umiejętności”, „Otwórz menu klas” · „Nałóż moc”, „Usuń moce”, „Czy ma moc” (powers as weapons:bh: Spowolnienie, Zamrożenie, Podpalenie, Trucizna, Oznaczenie, Odepchnięcie, Leczenie, Prędkość, Tarcza, Wzmocnienie obrażeń, Niewidzialność, Grawitacja, Podwójny skok, Wspinanie po ścianach, Jetpack) · „Najbliższe / Losowe miejsce wskazówki”, „Wszystkie miejsca wskazówek” (hint kind Base spot „Miejsce na bazę”) · Jailbreak „Prowadzący wybrany”, „Rozkaz wydany”, „Buntownik oznaczony”, „Freekill popełniony”, „Ostatnie życzenie rozpoczęte / zakończone”, „Cele otwarte”, „Odczytaj prowadzącego”, „Czy buntownik”, „Wydaj rozkaz” · race „Wyścig rozpoczęty”, „Checkpoint zaliczony”, „Okrążenie ukończone”, „Meta przekroczona”, „Wyścig zakończony”, „Odczytaj miejsce w wyścigu” · ZE „Pierwsze zombie wybrane”, „Gracz zarażony”, „Człowiek wcisnął przycisk”, „Ucieczka otwarta”, „Człowiek uciekł”, „Runda ucieczki zakończona”, „Czy zombie”; alt fire = strzał alternatywny
+- server.json 2.0 (rust): fence (gamelimits, Linux sandbox) → **ogrodzenie gry**; Steam's Verify integrity of game files → **„Zweryfikuj spójność plików gry”**; custom league defaults Division 1 / My League / Tier {{n}} → **Dywizja 1 / Moja liga / Poziom {{n}}**; Weapon Studio check lines say "behavior" for what the UI labels Power → **moc**; cheating claim → **oskarżenie o cheaty**
+- Jailbreak bot chat (botchat-context jb_*/jbw_*): rebel → **buntownik**, kos/freekill/freeday/lr kept, last request → **ostatnie zyczenie** (or lr), cells → **cele**, warden → **warden** (shipped botchat); "simon says" stays English (the parsed phrase: „nie bylo simon says”), red light green light → **baba jaga patrzy**
+- Bot chat: defuse kit in pub voice → **kombinerki**; new 2.0 hobbies localized where it reads natural (ebay → allegro, nes → pegasus, youth group → oaza, alonso → kubica); bot lines avoid gendered past/adjectives via present tense, impersonal participles („przetestowane”, „zrobione”) and nouns
+- Map editor 2.0 (app-04): invalid solid → **nieprawidłowa bryła**; Triangulate → **„Trianguluj”** (triangulacja); Terrain tool → **Teren** (modes Tworzenie / Rzeźbienie / Malowanie; Podnieś / Obniż / Spłaszcz / Wygładź / Szum / Do chodzenia; paint Pędzel / Gumka / Wg nachylenia; Falloff **Zanikanie**; Resample **„Przelicz siatkę”**; heightmap **heightmapa**); surf ramp → **Rampa do surfa** (tool „Rampa”, pieces **odcinki**, joints **łączenia**, Bank **Przechył°**, Flat top **Płaski szczyt**, End caps **Zakończenia**); Sky box → **Skybox**; texture lights → **Światła z tekstur**; path corners → **Punkty ścieżki**; compile profiles → **Profile kompilacji**, switches → **Parametry**; func_detail class → **Detal**; Timings → **Czasy**; weapon test (insights) → **Test broni** (Time to kill **Czas do zabicia**, Win share **Odsetek wygranych**)
+- Locker room IRC client lines (no diacritics): „* temat zmieniony: "…"”, „* {{name}} zmienia nick na …”, „* {{name}} opuszcza #kanał (…)”, „* {{name}} ustawia tryb +m”; ISP flavor: dsl → **neostrada**, mountain dew → **tiger**
+- Named bots (people:named.*) → **Nazwane boty** / „nazwany bot” (BotProfile.db field names Skill, ReactionTime, Aggression, Teamwork stay English); hobby names (people:hobbyWord.*) → sentence-case nouns („Robienie map”, „Piłka nożna”), game titles kept
+- Practice: Review (drill) → **Analiza**; sparring side → **drużyna sparingowa**; Era demos → **Dema z epoki**; a lineup throw "landed" → **w punkt** („3 z 5 w punkt”)
+- Test range power notes (range:note.did.*, after „Moc: ”) → impersonal nouns/present tense, no gendered participles („odrzuca cel”, „brak ruchu przez 2 s”, „spowolnienie do 50%”); units → „jedn.”, „jedn./s”
