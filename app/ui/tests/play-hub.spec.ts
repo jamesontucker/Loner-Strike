@@ -89,20 +89,25 @@ test("after a reload, the sidebar is on Bot chat before Create's code is in, and
   await openPage(page, "tools:botchat");
   await expect(current(page)).toHaveText("Bot chat");
   await page.waitForLoadState("networkidle");
-  // (Create's page held back for a while after the reload)
+  // (Create's page held back after the reload until the checks are done: what the sidebar says
+  // then is what it says while the page's code is on its way)
   let held = 0;
-  await page.route((u) => u.pathname.endsWith("/src/views/tools/Tools.tsx"), async (r) => {
+  let release = () => {};
+  const gate = new Promise<void>((done) => (release = done));
+  const tools = (u: URL) => u.pathname.endsWith("/src/views/tools/Tools.tsx");
+  await page.route(tools, async (r) => {
     held++;
-    await new Promise((done) => setTimeout(done, 3000));
+    await gate;
     await r.fallback();
   });
   await page.reload();
   await expect(page.locator(".shell")).toBeVisible();
+  await expect.poll(() => held).toBe(1);
   await expect(current(page)).toHaveText("Bot chat");
   await expect(hub(page, "Play")).toHaveAttribute("aria-expanded", "true");
-  expect(held).toBe(1);
   await hub(page, "Library").click();
   await expect(current(page)).toHaveText("Maps");
-  await page.unroute((u) => u.pathname.endsWith("/src/views/tools/Tools.tsx"));
+  release();
+  await page.unroute(tools);
   expect(errors).toEqual([]);
 });
