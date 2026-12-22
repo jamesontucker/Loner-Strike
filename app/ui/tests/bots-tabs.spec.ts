@@ -45,14 +45,18 @@ test("the Bots tab points to AI & voice, with how it's set", async ({ page }) =>
   await expect(page.locator(".bots-view").getByText("What you can tell the bots")).toHaveCount(0);
   await talking.getByRole("button", { name: "Voice: on, hold C" }).click();
   await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "ai");
-  // remembered, and the heading and the list stay where they were
-  const at = await tab(page, "Bots").boundingBox();
+  // remembered; the Bots tab opens at its top with the heading and the list where they were
+  // (measured once the page is back: before, the AI & voice part was scrolled to, and the list,
+  // sticky, sat higher, as soon as that scroll beat the measuring, as in WebKit on a busy PC)
   const side = page.locator("aside");
   await side.getByRole("button", { name: "Quick play", exact: true }).click();
   await side.getByRole("button", { name: "Bots", exact: true }).click();
   await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "ai");
+  const head = page.locator("main h2").first();
+  const at = [await head.boundingBox(), await tab(page, "Bots").boundingBox()];
   await tab(page, "Bots").click();
-  expect(await tab(page, "Bots").boundingBox()).toEqual(at);
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "bots");
+  expect([await head.boundingBox(), await tab(page, "Bots").boundingBox()]).toEqual(at);
 });
 
 test("the Bots tab's filter finds what's on AI & voice", async ({ page }) => {
