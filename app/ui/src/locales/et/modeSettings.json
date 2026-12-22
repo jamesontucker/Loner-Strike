@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Rassid"
+    "name": "Rassid",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standardsed 8",
+      "2": "Pluss Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate'i ooteaeg",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Varustuse kogumise aeg"
+    "name": "Varustuse kogumise aeg",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Tsoon algab pärast"
+    "name": "Tsoon algab pärast",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Baas langeb pärast",

@@ -28,6 +28,20 @@ LS_LOCAL_GAME=<server copy> LS_STANDIN=<this folder> LS_LOCAL_OUT=<out> \
   cargo test local_nights_real -- --ignored --nocapture
 ```
 
+The three ways to play a night (role.rs), each a whole real night with the stand-in taking part in the calls the way a person does: typed in chat, spoken (the voice helper's speech-to-text result into the game: "heard"/"ask" requests in data/gamemodes/lsvoice), and from the overlay's call box (POST /api/career/:id/call); once with "Bots answer your chat" Off. `standin.py --hear` logs what the game shows the person ("Running <plan>.", `Heard: "..."`, the caller's answers in a Coach's chat).
+
+```sh
+# (c) you play and call: local_nights_real ("lets do <plan>" answered and run: picked as called, on your trail)
+# (b) you play anchor, the best of your four calls (New career's and Quick start's default): his spot calls and
+#     plans, your suggestions answered and counted, one overrule ("fine. your call", its plan run)
+cargo test local_botcaller_real -- --ignored --nocapture
+# (a) the Coach on Spectator with a bot caller, a whole scrim: half-time notes, suggestions and overrules counted,
+#     answered (team chat and the Coach's own chat), the overrules run, the Coach never on a team
+cargo test local_bench_night_real -- --ignored --nocapture     # or local_bench_real with LS_BENCH_FULL=1
+```
+
+Every one fails on a bot line the game never said (`[botsay] ... not said` in the AMX log, ls_botsay.inc).
+
 For co-op with friends, start a second stand-in (it shows up as `STEAM_ID_LAN`), or list it with `debugpeople=`. A friend listed in `humans=` is matched by SteamID; a stand-in has none, so on a LAN server it's matched by the friend's game name instead. It has to join from another address than the host: gm_scrim takes only 127.0.0.1 as the host's own computer, so start the friend with `--bind 127.0.0.2` (Windows and Linux route all of 127/8 to the loopback; a LAN address can't reach a server bound to 127.0.0.1). A co-op night's server has a join password: `--password`.
 
 ```sh

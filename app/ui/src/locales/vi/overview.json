@@ -91,6 +91,8 @@
   "turnAuto": "Tự động",
   "turnNorth": "Hướng bắc lên trên",
   "turnSideways": "Nằm ngang",
+  "wayNorth": "Hướng bắc lên trên",
+  "waySideways": "Nằm ngang",
   "writesFiles": "{{game}}/overviews/{{map}}.txt và .{{format}}",
   "wayAuto": "{{way}} (Tự động)",
   "writes": "Ghi {{what}}",

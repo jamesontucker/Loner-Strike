@@ -91,6 +91,8 @@
   "turnAuto": "Аўта",
   "turnNorth": "Поўнач уверсе",
   "turnSideways": "Бокам",
+  "wayNorth": "Поўнач уверсе",
+  "waySideways": "Бокам",
   "writesFiles": "{{game}}/overviews/{{map}}.txt і .{{format}}",
   "wayAuto": "{{way}} (аўта)",
   "writes": "Запісвае: {{what}}",

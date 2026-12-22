@@ -91,6 +91,8 @@
   "turnAuto": "Auto",
   "turnNorth": "Noorden boven",
   "turnSideways": "Zijwaarts",
+  "wayNorth": "Noorden boven",
+  "waySideways": "Zijwaarts",
   "writesFiles": "{{game}}/overviews/{{map}}.txt en .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Schrijft: {{what}}",

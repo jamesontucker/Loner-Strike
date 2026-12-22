@@ -2636,7 +2636,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "loner-strike"
-version = "1.1.0"
+version = "2.0.0"
 dependencies = [
  "arboard",
  "argon2",
@@ -2647,6 +2647,8 @@ dependencies = [
  "chacha20poly1305",
  "dirs 5.0.1",
  "flate2",
+ "gdkx11",
+ "gtk",
  "hyper",
  "hyper-util",
  "if-addrs",
@@ -2667,6 +2669,7 @@ dependencies = [
  "resvg",
  "rust-embed",
  "rustls",
+ "semver",
  "serde",
  "serde_json",
  "sha1",
@@ -2691,6 +2694,7 @@ dependencies = [
  "windows-collections",
  "windows-sys 0.61.2",
  "winreg 0.52.0",
+ "x11-dl",
  "zip",
 ]
 

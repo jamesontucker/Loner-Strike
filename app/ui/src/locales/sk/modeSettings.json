@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Rasy"
+    "name": "Rasy",
+    "options": {
+      "0": "Classic 4",
+      "1": "Štandardných 8",
+      "2": "Plus Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ultimate",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Čas na loot"
+    "name": "Čas na loot",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Zóna začne po"
+    "name": "Zóna začne po",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Základňa padne po",

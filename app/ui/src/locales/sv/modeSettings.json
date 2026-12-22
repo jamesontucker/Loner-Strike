@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Raser"
+    "name": "Raser",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standard 8",
+      "2": "Med Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate-cooldown",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Loottid"
+    "name": "Loottid",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Zonen startar efter"
+    "name": "Zonen startar efter",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Basen faller efter",

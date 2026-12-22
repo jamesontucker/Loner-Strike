@@ -85,7 +85,10 @@ test("H2: the mode's Details come back after a My mode item (empty canvas, Escap
   });
   await more(page);
   await expect(page.getByTestId("studio-mode-settings")).toHaveAttribute("aria-pressed", "true");
-  // a node picked, then none: the mode again
+  // a node picked, then none: the mode again (the whole graph in view first: at 1024 the opening
+  // view can leave Player Killed's middle under the panel below the canvas, where a click lands
+  // on the panel)
+  await page.locator(".react-flow__controls-fitview").click();
   await page.locator(".react-flow__node").filter({ hasText: "Player Killed" }).first().click({ force: true });
   await expect(modeTitle).toHaveCount(0);
   await page.locator(".react-flow__pane").click({ position: { x: 8, y: 8 } });

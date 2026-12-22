@@ -362,8 +362,14 @@ fn list_in_res(m: &MapFile) -> Result<bool, String> {
     }
     let text = match &old {
         Some(t) => {
-            // (the map's own file: kept in the app's history first, then two lines added)
+            // (the map's own file: kept in the app's history first, and as it was in the install
+            // record of the folder it's in, so a full removal puts it back (linuxfix2-120: the
+            // Ubuntu bench's Remove everything left 30 maps' .res naming radars that were gone);
+            // then two lines added)
             crate::safety::before("Radar maker", &format!("Listed the overview in {}.res", m.name), &dest);
+            if let (Some(game_dir), Some(name)) = (dest.parent().and_then(Path::parent), dest.file_name()) {
+                crate::setup::record::note_original(game_dir, &format!("maps/{}", name.to_string_lossy()));
+            }
             format!("{}\r\n{}\r\n", t.trim_end(), missing.join("\r\n"))
         }
         None => format!("{RES_MARK} so players get the map's overview\r\n\r\n{}\r\n", missing.join("\r\n")),
@@ -437,6 +443,50 @@ pub fn remove_all(game_dir: &Path) -> usize {
         }
     }
     gone
+}
+
+/// After a full removal: maps' own .res files (the game's and <game>_downloads') that still end
+/// with the overview lines list_in_res adds, for a map with no radar left: changed before the
+/// record kept a map's .res as it was (note_original), or in <game>_downloads, which has no record.
+/// Never changed here (the owner's rule: only what's recorded is undone); the removal's summary
+/// names them as possibly the player's (record::maybe_yours). Paths from the game folder.
+pub fn res_with_its_lines(game_dir: &Path) -> Vec<String> {
+    let f = Finder::default();
+    let downloads = game_dir.file_name().map(|n| (n.to_string_lossy().to_string(), game_dir.with_file_name(format!("{}_downloads", n.to_string_lossy()))));
+    let radar_dirs: Vec<PathBuf> = std::iter::once(game_dir.join("overviews")).chain(downloads.as_ref().map(|(_, d)| d.join("overviews"))).collect();
+    let mut out = vec![];
+    let places = std::iter::once((String::new(), game_dir.join("maps"))).chain(downloads.as_ref().map(|(n, d)| (format!("../{n}_downloads/"), d.join("maps"))));
+    for (pre, maps) in places {
+        for e in std::fs::read_dir(&maps).into_iter().flatten().flatten() {
+            let p = e.path();
+            if !p.extension().is_some_and(|x| x.eq_ignore_ascii_case("res")) {
+                continue;
+            }
+            let Ok(t) = crate::sys::read_latin1(&p) else { continue };
+            let Some(stem) = p.file_stem().map(|s| s.to_string_lossy().to_string()) else { continue };
+            let radar_left = radar_dirs.iter().any(|d| ["txt", "bmp", "tga"].iter().any(|x| f.find(d, &format!("{stem}.{x}")).is_some()));
+            if !t.starts_with(RES_MARK) && !radar_left && ends_with_its_lines(&t, &stem) {
+                out.push(format!("{pre}maps/{}", e.file_name().to_string_lossy()));
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+/// Whether a map's own .res ends the way list_in_res leaves one: "\r\n" and overviews/<map>.txt,
+/// overviews/<map>.bmp (or one of them), each "\r\n"-ended, after the map's own text.
+fn ends_with_its_lines(text: &str, map: &str) -> bool {
+    let Some(mut rest) = text.strip_suffix("\r\n") else { return false };
+    let mut took = 0;
+    for ext in ["bmp", "txt"] {
+        let Some((head, last)) = rest.rsplit_once("\r\n") else { break };
+        if last.eq_ignore_ascii_case(&format!("overviews/{map}.{ext}")) {
+            rest = head;
+            took += 1;
+        }
+    }
+    took > 0 && !rest.trim().is_empty()
 }
 
 // ---- the start-up pass ----------------------------------------------------------------------
@@ -641,6 +691,68 @@ mod tests {
         for f in ["overviews/deathrace_b.txt", "overviews/de_dust2.txt", "overviews/de_dust2.bmp", "overviews/mine.txt", "maps/deathrace_a.bsp"] {
             assert!(game.join(f).exists(), "{f} stays");
         }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// linuxfix2-120 (the Ubuntu bench): Remove everything left 30 maps' own .res with the overview
+    /// lines the auto radar added, naming radars that had gone. The map's own .res is kept as it was
+    /// in the install record before the lines go in, and a full removal puts it back byte for byte.
+    /// One changed before that (no copy kept), or in cstrike_downloads (no record), is left as it is
+    /// (the owner's rule: only what's recorded is undone) and named as possibly the player's. The
+    /// player's own .res and radar, and the maps, stay.
+    #[test]
+    fn a_maps_own_res_is_put_back_by_a_full_removal() {
+        let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir(), "autoradar-ownres-").unwrap();
+        let game = root.join("cstrike");
+        let maps = game.join("maps");
+        let ov = game.join("overviews");
+        std::fs::create_dir_all(&maps).unwrap();
+        std::fs::create_dir_all(&ov).unwrap();
+        let mut rec = crate::setup::record::Record::open(&game);
+        rec.begin("foundation");
+        rec.done("foundation", json!(1)).unwrap();
+        let auto = format!("// {}\r\nglobal\r\n{{\r\n}}\r\n", overview::AUTO_MARK);
+        // RESGen's file (LF), the auto radar's lines added now: kept first in the record
+        let resgen = "// gg_Star.res - created with RESGen v2.0.2.\n\n// .res entries:\ngg_Star.wad\nmaps/gg_Star_Credits.txt\n";
+        std::fs::write(maps.join("gg_Star.bsp"), b"x").unwrap();
+        std::fs::write(maps.join("gg_Star.res"), resgen).unwrap();
+        let m = MapFile { name: "gg_Star".into(), bsp: maps.join("gg_Star.bsp"), game: "cstrike".into(), hl: root.clone(), czero: false };
+        put(&m, &ov, b"BM auto", &auto).unwrap();
+        assert!(list_in_res(&m).unwrap());
+        assert!(std::fs::read_to_string(maps.join("gg_Star.res")).unwrap().contains("overviews/gg_Star.bmp"));
+        // changed before the record kept .res files (no copy): left, and named
+        let snow = "// fy_snow.res\nhalflife.wad\nsound/de_torn/tk_windStreet.wav\r\noverviews/fy_snow.txt\r\noverviews/fy_snow.bmp\r\n";
+        std::fs::write(maps.join("fy_snow.bsp"), b"x").unwrap();
+        std::fs::write(maps.join("fy_snow.res"), snow).unwrap();
+        std::fs::write(ov.join("fy_snow.txt"), &auto).unwrap();
+        // a .res the player listed their own radar in: stays, not named
+        let mine = "// mine\r\nsound/x.wav\r\noverviews/kz_mine.txt\r\noverviews/kz_mine.bmp\r\n";
+        std::fs::write(maps.join("kz_mine.bsp"), b"x").unwrap();
+        std::fs::write(maps.join("kz_mine.res"), mine).unwrap();
+        std::fs::write(ov.join("kz_mine.txt"), "// made in the Radar maker").unwrap();
+        // a downloaded map's .res (cstrike_downloads: no record there): left, and named
+        let dl = root.join("cstrike_downloads/maps");
+        std::fs::create_dir_all(&dl).unwrap();
+        let dl_res = "de_dl.wad\r\noverviews/de_dl.txt\r\noverviews/de_dl.bmp\r\n";
+        std::fs::write(dl.join("de_dl.res"), dl_res).unwrap();
+        // a stock-style .res with no lines of ours: stays, not named
+        std::fs::write(maps.join("cs_x.res"), "cs_x.wad\r\n").unwrap();
+
+        crate::setup::record::Record::open(&game).uninstall(None).unwrap();
+        crate::setup::remove_leftovers(&game);
+        assert_eq!(std::fs::read_to_string(maps.join("gg_Star.res")).unwrap(), resgen, "put back as it was");
+        assert_eq!(std::fs::read_to_string(maps.join("fy_snow.res")).unwrap(), snow, "not recorded: left as it is");
+        assert_eq!(std::fs::read_to_string(maps.join("kz_mine.res")).unwrap(), mine);
+        assert_eq!(std::fs::read_to_string(dl.join("de_dl.res")).unwrap(), dl_res);
+        assert_eq!(std::fs::read_to_string(maps.join("cs_x.res")).unwrap(), "cs_x.wad\r\n");
+        assert_eq!(res_with_its_lines(&game), ["../cstrike_downloads/maps/de_dl.res", "maps/fy_snow.res"]);
+        assert!(!ov.join("gg_Star.txt").exists() && !ov.join("fy_snow.txt").exists() && ov.join("kz_mine.txt").exists());
+        for f in ["gg_Star.bsp", "fy_snow.bsp", "kz_mine.bsp"] {
+            assert!(maps.join(f).is_file(), "{f} is the player's");
+        }
+        assert!(!ends_with_its_lines("a.wad\r\n", "x"));
+        assert!(!ends_with_its_lines("overviews/x.txt\r\n", "x"), "a file that's only the lines");
         let _ = std::fs::remove_dir_all(&root);
     }
 

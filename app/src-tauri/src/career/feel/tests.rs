@@ -377,3 +377,43 @@ fn goal_words_count_one_and_more() {
     let k = contracts(&c, &n12, 1);
     assert_eq!((k[0].target, k[0].done.as_str(), k[0].text.as_str()), (2, "2 trades", "trade 2 deaths"));
 }
+
+/// r64 Windows bench: the match report window's title read "Match report: Ascension vs Hiis" - the game
+/// shows 31 bytes of it (it goes as the server's name). gm_careerfeel's report_title steps down to fit:
+/// "Match report: A vs B", "A vs B", both again with initials for names of two words or more, and last a
+/// cut on a whole character. Both windows (link and text) use it, and the shipped league's pairs all fit
+/// without the last cut.
+#[test]
+fn the_report_title_fits_the_games_31_bytes() {
+    let sma = include_str!("../../../../../plugins/scripting/gm_careerfeel.sma");
+    assert!(sma.contains("#define REPORT_TITLE_MAX 31"));
+    assert_eq!(sma.matches("report_title(title, charsmax(title))").count(), 2, "both report windows");
+    assert!(!sma.contains("\"CF_REPORT_TITLE\", tag_of("), "no title left unfitted");
+    let lang = include_str!("../../../../../plugins/game/addons/amxmodx/data/lang/loner_en.txt");
+    let key = lang.lines().find_map(|l| l.strip_prefix("CF_REPORT_TITLE = ")).expect("CF_REPORT_TITLE");
+    // the plugin's steps, as it takes them
+    fn initials(n: &str) -> String {
+        let s: String = n.split(' ').filter(|w| !w.is_empty()).map(|w| w.chars().next().unwrap()).collect();
+        if s.chars().count() < 2 { n.to_string() } else { s }
+    }
+    let fit = |a: &str, b: &str| -> Option<String> {
+        let (ia, ib) = (initials(a), initials(b));
+        [key.replacen("%s", a, 1).replacen("%s", b, 1), format!("{a} vs {b}"), key.replacen("%s", &ia, 1).replacen("%s", &ib, 1), format!("{ia} vs {ib}")]
+            .into_iter()
+            .find(|t| t.len() <= 31)
+    };
+    use crate::career::world::{HOME, LEAGUE, SPARRING};
+    let mut clans: Vec<&str> = LEAGUE.iter().map(|c| c.name).collect();
+    clans.extend([HOME.name, SPARRING.name]);
+    for a in &clans {
+        for b in &clans {
+            if a != b {
+                let t = fit(a, b).unwrap_or_else(|| panic!("{a} vs {b} needs the last cut"));
+                let shows = |n: &str| t.contains(n) || t.contains(&initials(n));
+                assert!(shows(a) && shows(b), "{t}");
+            }
+        }
+    }
+    // the bench's pair: a full "Ascension vs Hiisi" rather than a cut name
+    assert_eq!(fit("Ascension", "Hiisi").as_deref(), Some("Ascension vs Hiisi"));
+}

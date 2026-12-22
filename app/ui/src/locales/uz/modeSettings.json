@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Irqlar"
+    "name": "Irqlar",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standart 8 ta",
+      "2": "Chameleon bilan"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate kuldauni",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Lut yig‘ish vaqti"
+    "name": "Lut yig‘ish vaqti",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Zona boshlanishi"
+    "name": "Zona boshlanishi",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Baza qulashi",

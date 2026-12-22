@@ -208,7 +208,10 @@ test("polish: drops with Ctrl and Alt, quick add, Promote to Variable, align, ve
   await page.mouse.click(spot!.x, spot!.y);
   await page.keyboard.up("b");
   await expect(page.locator(".react-flow__node").filter({ hasText: "Branch" })).toHaveCount(1);
-  // Promote to Variable from a pin
+  // Promote to Variable from a pin (the whole graph in view again: "Already in this graph" centred
+  // the view on Player Killed at zoom 1, and once that has settled Give M4 is off screen, not drawn;
+  // whether it still was depended on how fast the test got here)
+  await page.locator(".react-flow__controls-fitview").click();
   await page.locator('.react-flow__node[data-id="give_m4"] .st-pin', { hasText: "Spare bullets" }).dispatchEvent("contextmenu", { bubbles: true, clientX: 600, clientY: 400 });
   await page.getByRole("menuitem", { name: "Promote to Variable" }).click();
   await expect(page.locator(".st-mb").getByText("Spare bullets", { exact: true })).toBeVisible();

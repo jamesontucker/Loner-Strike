@@ -154,3 +154,44 @@ test("the entity form: Choose…, Show in Content Browser, Use selected; the con
   await page.mouse.click(pane.x + 40, pane.y + 40);
   await expect(drawer).toHaveCount(0);
 });
+
+test("a sprite or sound the app can't read: the details say so, nothing is left unhandled", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const cb = await open(page);
+  const details = cb.getByRole("complementary", { name: "Details" });
+  const note = details.getByRole("note");
+  const tiles = cb.locator(".p5-cb-tile");
+  // the pictures don't load (before any was asked for, so none is kept from before): a note, no broken picture
+  await page.route("**/api/tools/editor/content/sprite.png?**", (r) => r.fulfill({ status: 500, body: "" }));
+  await tab(cb, "Sprites").click();
+  await expect(tiles.first()).toBeVisible({ timeout: 20000 });
+  await cb.getByRole("searchbox", { name: "Search" }).fill("muzzleflash");
+  await expect(tiles.nth(1)).toBeVisible();
+  await tiles.first().click();
+  await expect(note).toHaveText("No preview: the app couldn't read this sprite.");
+  await expect(details.locator(".p5-cb-preview img")).toHaveCount(0);
+  await details.screenshot({ path: test.info().outputPath("no-sprite-preview.png") });
+  // the sprite's facts don't come (the app not answering): the same note, no facts
+  await page.unroute("**/api/tools/editor/content/sprite.png?**");
+  await page.route("**/api/tools/editor/content/sprite/info**", (r) => r.abort("connectionreset"));
+  await tiles.nth(1).click();
+  await expect(note).toHaveText("No preview: the app couldn't read this sprite.");
+  await expect(details).not.toContainText(/frame/);
+  // and when it answers again, the next one has its picture and facts
+  await page.unroute("**/api/tools/editor/content/sprite/info**");
+  await tiles.first().click();
+  await expect(note).toHaveCount(0);
+  await expect(details.locator(".p5-cb-preview img")).toBeVisible();
+  await expect(details).toContainText(/frame/);
+  // a sound's facts don't come: no facts, the rest of the details still there
+  await page.route("**/api/tools/editor/content/sound/info**", (r) => r.abort("connectionreset"));
+  await tab(cb, "Sounds").click();
+  await expect(tiles.first()).toBeVisible({ timeout: 20000 });
+  await cb.getByRole("searchbox", { name: "Search" }).fill("ambience/");
+  await tiles.first().click();
+  await expect(details).toContainText("Used");
+  await expect(details).not.toContainText(/kHz/);
+  await page.waitForTimeout(500);
+  expect(errors, errors.join("\n")).toEqual([]);
+});

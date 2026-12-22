@@ -909,9 +909,18 @@ fn uninstall_game(job: &Job, plan: &UninstallPlan, ctx: &Ctx, g: &str) -> Result
                 return Ok(());
             }
             let maps = rec.all_map_mods();
+            // (asked before the record goes: whether AMX Mod X was put in fresh, so its folder is ours;
+            // kept for Remove everything, which takes its run-time files then: record::remove_runtime)
+            record::note_amxx_at_removal(&plan.install.hl.join(g), rec.amxx_ours());
             run_step(job, &format!("{g}/remove"), || {
                 rec.uninstall(None)?;
                 remove_leftovers(&plan.install.hl.join(g));
+                // what can't be told apart from the player's own stays, and is named (the owner's rule;
+                // AMX Mod X's stats and the plugins' data are kept on purpose by this removal)
+                let left: Vec<String> = record::maybe_yours_res(&plan.install.hl.join(g)).into_iter().map(|rel| format!("{g}/{rel}")).collect();
+                if let Some(text) = left_in_place_note(&left) {
+                    job.view.lock().unwrap().notes.push(text);
+                }
                 // (the game's own files 1.1.0's nav pack wrote over without keeping them: Steam's to put back)
                 if let Some(text) = verify_note(&plan.install.hl.join(g), g) {
                     job.view.lock().unwrap().notes.push(text);
@@ -975,6 +984,16 @@ fn uninstall_game(job: &Job, plan: &UninstallPlan, ctx: &Ctx, g: &str) -> Result
         }
     }
     Ok(())
+}
+
+/// After a full removal: what was left in place because it may be the player's (record::maybe_yours),
+/// in a sentence for the removal's summary; None when there's nothing.
+pub fn left_in_place_note(left: &[String]) -> Option<String> {
+    (!left.is_empty()).then(|| {
+        let shown: Vec<&str> = left.iter().take(8).map(String::as_str).collect();
+        let more = if left.len() > shown.len() { format!(" (+{})", left.len() - shown.len()) } else { String::new() };
+        crate::i18n::Msg::new("setup.leftInPlaceMaybeYours", "Left in place, may be yours: {{files}}{{more}}").arg("files", shown.join(", ")).arg("more", more).en().into()
+    })
 }
 
 /// After a full removal: how many of the game's own files only Steam's Verify integrity of game

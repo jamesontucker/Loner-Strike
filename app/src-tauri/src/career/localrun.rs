@@ -25,6 +25,12 @@
 //! 127.0.0.2 (gm_scrim takes only 127.0.0.1 for the host's own game). The server stays on
 //! 127.0.0.1, a LAN server, never listed (health.rs COOP_LOCAL_TEST).
 //!
+//! The three ways to play a night (role.rs), each a whole night with the stand-in taking part in the calls as a
+//! person's chat and voice do (Driver, check_calls): you call (local_nights_real: "lets do <plan>" in several rounds,
+//! answered and run), you play anchor and a bot calls (local_botcaller_real: his calls, your suggestions and one
+//! overrule), the Coach from the bench with a bot caller (local_bench_night_real, or local_bench_real with
+//! LS_BENCH_FULL=1: suggestions from Spectator, half-time notes, the result).
+//!
 //! Each night's logs are read for LIVE ON 3 (gm_careerfeel's lines, +localinfo ls_feel_log 1),
 //! bot voice lines (gm_botvoice_log 1, set in the copy's amxx.cfg) and the plan trail ([trail]).
 use super::*;
@@ -34,6 +40,11 @@ use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 const PERSON: &str = "Tester";
+/// What the stand-in logs of what the game shows the person ("heard: ..."): gm_tactics' answers to a plan call
+/// (TAC_RUNNING / TAC_NEXT "Running <plan>.", TAC_NO_PLAN, TAC_CALLER_DOWN) and the caller's answers put in the
+/// person's own chat ("(<caller>) ok <plan>": a Coach on Spectator doesn't see his clan's team chat)
+/// and gm_extras' `Heard: "<words>"` for a line the voice helper heard
+const HEAR: &str = "Running |No plan like|is dead. Your suggestion|) ok |) nah not this round|) we dont have that one|) fine. your call|Heard:";
 
 struct Run {
     server: Option<Child>,
@@ -75,6 +86,9 @@ fn install_launcher(out: PathBuf) {
             cmd.env("LD_LIBRARY_PATH", ".");
         }
         cmd.args(["-console", "-game", game, "-port", &port.to_string(), "+ip", "127.0.0.1", "-nomaster", "-insecure", "+sv_lan", "1", "+log", "on", "+localinfo", "ls_feel_log", "1"]);
+        // (the person's own game is a listen server, its host the person: this copy is a dedicated server, so it's told
+        // which player stands in for the host - gm_extras' "ask host ...", the overlay's and the phone's calls)
+        cmd.args(["+localinfo", "ls_voice_host", PERSON]);
         cmd.args(args);
         println!("game start: {} {}", exe.display(), args.join(" "));
         let server = cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().map_err(|e| format!("the server copy: {e}"))?;
@@ -85,7 +99,7 @@ fn install_launcher(out: PathBuf) {
         let standin = PathBuf::from(env("LS_STANDIN"));
         let person = Command::new(python())
             .arg(standin.join("standin.py"))
-            .args([&port.to_string(), PERSON, "--script", &script, "--secs", "3000", "--cmds"])
+            .args([&port.to_string(), PERSON, "--script", &script, "--secs", "3000", "--hear", HEAR, "--cmds"])
             .arg(out.join("standin.cmds"))
             .stdin(Stdio::null())
             .stdout(std::fs::File::create(out.join("standin.log")).map_err(|e| e.to_string())?)
@@ -208,23 +222,88 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     }
 }
 
-/// One night played in "your game": started by api_play, the person in, the result brought in
+/// One night played in "your game": started by api_play, the person in, the result brought in; the person
+/// calls ("lets do <plan>", role.rs: you call)
 async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label: &str) -> Value {
+    play_night_as(st, cid, night_id, label, Calls::You).await
+}
+
+/// One of the night's bots kicked from the server copy 25 s into the first live round (PL-11): what
+/// came back in its place, read after the night (`drop_check`)
+struct Drop {
+    live_at: Option<Instant>,
+    kicked: Option<String>,
+}
+
+/// The night's bots (career_match.ini's bots0 and bots1, by game name)
+fn night_bots(ini: &str) -> Vec<String> {
+    ini.lines()
+        .filter_map(|l| l.strip_prefix("bots0=").or_else(|| l.strip_prefix("bots1=")))
+        .flat_map(|v| v.trim().trim_matches('"').split(',').map(|n| n.trim().to_string()).collect::<Vec<_>>())
+        .filter(|n| !n.is_empty())
+        .collect()
+}
+
+/// The bots that came into the game, in order (the game's own log: `"Name<3><BOT><>" entered the game`)
+fn bots_entered(log: &str) -> Vec<String> {
+    log.lines()
+        .filter(|l| l.contains("<BOT>") && l.ends_with("entered the game"))
+        .filter_map(|l| l.split_once(": \"").map(|(_, r)| r))
+        .filter_map(|r| r.find("<BOT>").and_then(|b| r[..b].rfind('<')).map(|i| r[..i].to_string()))
+        .collect()
+}
+
+/// The AMX and game logs kept in `out` (amx_*.log, hl_*.log), each as one text
+fn kept_logs(out: &Path) -> (String, String) {
+    let (mut amx, mut hl) = (String::new(), String::new());
+    for e in std::fs::read_dir(out).into_iter().flatten().flatten() {
+        let n = e.file_name().to_string_lossy().to_string();
+        let text = String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).to_string();
+        if n.starts_with("amx_") && n.ends_with(".log") {
+            amx.push_str(&text);
+        } else if n.starts_with("hl_") && n.ends_with(".log") {
+            hl.push_str(&text);
+        }
+    }
+    (amx, hl)
+}
+
+/// One night played in "your game" (a Coach's watched from Spectator: api_play how "watch"), with the stand-in
+/// taking part in the calls the way `calls` says, each checked after the night (check_calls)
+async fn play_night_as(st: &crate::server::Shared, cid: &str, night_id: &str, label: &str, calls: Calls) -> Value {
+    play_night_run(st, cid, night_id, label, calls, false).await
+}
+
+/// play_night_as, and with `drop_one` one of the night's bots kicked 25 s into the first live round (PL-11, drop_check)
+async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, label: &str, calls: Calls, drop_one: bool) -> Value {
+    let mut drop = Drop { live_at: None, kicked: None };
     let out = out_dir(label);
     install_launcher(out.clone());
-    // on T a second in, before the night's players are added (6 s), /ready once they're in
-    *PSCRIPT.lock().unwrap() = "1:jointeam 1;1.3:joinclass 5;40:say /ready;50:say /ready".into();
+    let coach = calls == Calls::Coach;
+    // on T a second in, before the night's players are added (6 s), /ready once they're in; the Coach on Spectator
+    *PSCRIPT.lock().unwrap() = if coach { "1:jointeam 6".into() } else { "1:jointeam 1;1.3:joinclass 5;40:say /ready;50:say /ready".into() };
     let mut headers = HeaderMap::new();
     headers.insert("x-panel", "1".parse().unwrap());
-    let req = PlayReq { night: night_id.into(), how: None, resume: false, lang: None };
+    let req = PlayReq { night: night_id.into(), how: coach.then(|| "watch".to_string()), resume: false, lang: None };
     let (_, Json(v)) = api_play(State(st.clone()), UrlPath(cid.to_string()), headers, Some(axum::Extension(crate::server::OnComputer)), Json(req)).await;
     assert!(v.get("error").is_none(), "Play: {v}");
     let g = st.game().unwrap();
+    let map = load_open(cid).ok().and_then(|c| c.night(night_id).map(|n| n.map.clone())).unwrap_or_else(|| "de_dust2".into());
+    // (the night's server, on a free port: its console for the cvars and the voice's gm_botchat_ask)
+    let rg = night_console(&g).await;
+    let mut driver = Driver::new(calls, &out, &g.data, st.clone(), cid);
     let start = Instant::now();
     let result = g.data.join(night::RESULT_FILE);
     let mut halves = 0;
     while start.elapsed() < Duration::from_secs(45 * 60) && server_alive() && !result.exists() {
         tokio::time::sleep(Duration::from_secs(5)).await;
+        if let Some(rg) = &rg {
+            let live = std::fs::read_to_string(g.data.join(night::LIVE_FILE)).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).unwrap_or(Value::Null);
+            driver.tick(rg, &map, &live).await;
+        }
+        if drop_one && drop.kicked.is_none() {
+            drop_tick(&g, &mut drop);
+        }
         // (the Career page and the overlay ask for the career every few seconds while the night is on:
         // that's when the coach's half-time notes come in, halftime.rs)
         let (cid2, st2) = (cid.to_string(), st.clone());
@@ -247,6 +326,9 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
     let finished = result.exists();
     println!("{label}: {} after {:?}", if finished { "result" } else { "NO RESULT" }, start.elapsed());
     tokio::time::sleep(Duration::from_secs(8)).await;
+    if let Some(rg) = &rg {
+        println!("{label}: gm_career_calls (suggested taken overruled) {:?}", cvar(rg, "gm_career_calls"));
+    }
     stop_all();
     keep_logs(&g.dir, &out);
     // the Career page's bring-in, after the game closed
@@ -276,10 +358,11 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
     let rounds = n.result.as_ref().map_or(0, |o| o.log.len());
     assert!(rounds <= n.maxrounds as usize / 2 || !half.is_empty() || n.extra.contains_key(super::halftime::KEY), "{label}: the coach's half-time notes came in during the night");
     // the team check, from the server's own logs and the result
+    // (a Coach watches: nobody of the night's is a person)
     let check = Command::new(python())
         .arg(PathBuf::from(env("LS_STANDIN")).join("teamcheck.py"))
         .arg(out.join(night::MATCH_FILE))
-        .arg(PERSON)
+        .arg(if coach { "-" } else { PERSON })
         .arg(&out)
         .output()
         .expect("teamcheck.py");
@@ -287,10 +370,384 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
     std::fs::write(out.join("teamcheck.txt"), &text).unwrap();
     println!("{text}");
     let lines = night_lines(&out, label);
+    if drop_one {
+        drop_check(&out, label, &drop);
+    }
     assert!(finished, "{label}: the night has a result");
     assert_eq!(n.state, "done", "{label}: the result came back into the career");
     assert!(check.status.success(), "{label}: teamcheck failed");
-    json!({"night": n.id, "kind": n.kind, "score": n.result.as_ref().map(|o| o.score), "lines": lines})
+    let evidence = check_calls(calls, &out, n, &driver.said, label);
+    json!({"night": n.id, "kind": n.kind, "score": n.result.as_ref().map(|o| o.score), "lines": lines, "calls": evidence})
+}
+
+/// The night's server console (the launcher's free port), once it's up; None after 90 s without one
+async fn night_console(g: &crate::game::Game) -> Option<crate::game::Game> {
+    let t0 = Instant::now();
+    while t0.elapsed() < Duration::from_secs(90) {
+        if let Some(p) = RUN.lock().unwrap().as_ref().map(|r| r.port) {
+            return Some(crate::game::Game::on_port(&g.hl, &g.name, p, false));
+        }
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+    println!("no night server port after 90 s: the stand-in says nothing about plans tonight");
+    None
+}
+
+/// A cvar's value from the night's console ("" when it doesn't answer)
+fn cvar(g: &crate::game::Game, name: &str) -> String {
+    let r = g.rcon.send(name).unwrap_or_default();
+    r.split('"').nth(3).unwrap_or("").to_string()
+}
+
+/// How the stand-in takes part in a night's calls (role.rs: who calls), the way a person's chat and voice reach
+/// the game: typed in chat (say / say_team, gm_botchat hands it to gm_tactics) or said (the app's voice to text
+/// writes "ask <userid> <words>" for gm_extras, which asks gm_botchat as if typed in team chat) or from the overlay's
+/// call box (POST /api/career/:id/call)
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Calls {
+    /// (a) the Coach from the bench with a bot caller: suggestions and overrules from Spectator, typed, spoken (the
+    /// voice helper's words) and from the overlay's call box
+    Coach,
+    /// (b) you play (anchor) and a bot calls: suggestions, and one overrule ("lets do <plan>")
+    BotCaller,
+    /// (c) you play and call: "lets do <plan>" (once with the bots' chat off: "Bots answer your chat" Off)
+    You,
+}
+
+/// One thing the stand-in said about a plan
+#[derive(Debug, Clone)]
+struct Said {
+    /// career_live.json's round when it was said (the rounds over by then)
+    round: i64,
+    /// the clan's side then, as the brain names teams ("T", "CT")
+    side: String,
+    /// "suggest", "overrule" (over a bot caller's head) or "call" (you call)
+    kind: &'static str,
+    plan: String,
+    /// "typed"; "voice" (the voice helper's speech-to-text result into the game, as ls-voice sends it: "heard" and
+    /// "ask <userid> <words>" requests in data/gamemodes/lsvoice, gm_extras -> gm_botchat_ask); "overlay" (the
+    /// overlay's and the phone's call box: POST /api/career/:id/call, "Suggest it to <caller>" / "Overrule: run it" /
+    /// "Call it"); either with ", bot chat off" ("Bots answer your chat" Off)
+    how: &'static str,
+    /// gm_career_calls (suggested taken overruled) right after it was said
+    calls: String,
+}
+
+struct Driver {
+    calls: Calls,
+    cmds: PathBuf,
+    /// the game's data/gamemodes (the voice helper's lsvoice folder is in it)
+    data: PathBuf,
+    st: crate::server::Shared,
+    cid: String,
+    last_round: i64,
+    said: Vec<Said>,
+    uid: String,
+}
+
+impl Driver {
+    fn new(calls: Calls, out: &Path, data: &Path, st: crate::server::Shared, cid: &str) -> Self {
+        Driver { calls, cmds: out.join("standin.cmds"), data: data.to_path_buf(), st, cid: cid.to_string(), last_round: -1, said: vec![], uid: String::new() }
+    }
+
+    /// What's said this time (kind, how), by how much was said already; None: nothing more tonight. The ways a
+    /// person says it most come first: a short night (7-0, five rounds to speak in) still has each
+    fn next(&self) -> Option<(&'static str, &'static str)> {
+        let k = self.said.len();
+        let plan = match self.calls {
+            Calls::Coach => [("suggest", "typed"), ("suggest", "voice"), ("suggest", "overlay"), ("overrule", "voice"), ("suggest", "typed"), ("suggest", "voice"), ("suggest", "overlay"), ("overrule", "overlay")].get(k).copied(),
+            Calls::BotCaller => [("suggest", "typed"), ("suggest", "voice"), ("overrule", "typed"), ("suggest", "overlay"), ("suggest", "typed"), ("suggest", "voice")].get(k).copied(),
+            Calls::You => [("call", "typed"), ("call", "voice"), ("call", "typed, bot chat off"), ("call", "overlay"), ("call", "voice, bot chat off"), ("call", "typed"), ("call", "typed")].get(k).copied(),
+        };
+        plan
+    }
+
+    /// A round under way: the stand-in says this round's line (not in either half's pistol round: the clan buys
+    /// and plays its pistol plan, and the plans called are its gun-round ones)
+    async fn tick(&mut self, g: &crate::game::Game, map: &str, live: &Value) {
+        if live["phase"] != "live" {
+            return;
+        }
+        let round = live["round"].as_i64().unwrap_or(0);
+        if round == self.last_round {
+            return;
+        }
+        self.last_round = round;
+        let half = live["maxrounds"].as_i64().unwrap_or(12) / 2;
+        if round == 0 || round == half {
+            return;
+        }
+        let Some((kind, how)) = self.next() else { return };
+        // (career_live.json's round moves at the end of the one before, when the caller may be dead until the next
+        // starts - a dead caller hears a suggestion only then: it's said once the next round is under way)
+        tokio::time::sleep(Duration::from_secs(9)).await;
+        let (side, names) = side_plans(g, map);
+        if names.is_empty() {
+            println!("round {round}: no plan names for the clan's side in {:?}", cvar(g, "bot_ls_plans_file"));
+            return;
+        }
+        // (a different plan each time, so each call is its own in the picks)
+        let plan = names[self.said.len() % names.len()].clone();
+        let words = if kind == "suggest" { format!("suggest {plan}") } else { format!("lets do {plan}") };
+        let chat = if self.calls == Calls::Coach { "say" } else { "say_team" };
+        // (a person with "Bots answer your chat" Off)
+        let off = how.ends_with("bot chat off");
+        let was = cvar(g, "gm_botchat_humans");
+        if off {
+            let _ = g.rcon.send("gm_botchat_humans 0");
+        }
+        if how.starts_with("voice") {
+            // what ls-voice sends once it has the words: shown to the person ("Heard: ..."; the app turns
+            // gm_voice_heard on with voice), then asked of the bots as said in team chat
+            if self.uid.is_empty() {
+                self.uid = userid(g, PERSON);
+            }
+            let _ = g.rcon.send("gm_voice_heard 1");
+            for line in [format!("heard {} {words}", self.uid), format!("ask {} {words}", self.uid)] {
+                println!("voice helper: {line} -> {:?}", self.voice_request(&line));
+            }
+        } else if how == "overlay" {
+            // the overlay's call box, as its button posts (suggest: "Suggest it to <caller>"; a call over his head
+            // or your own: "Overrule: run it" / "Call it")
+            let mut headers = HeaderMap::new();
+            headers.insert("x-panel", "1".parse().unwrap());
+            let req = CallReq { how: if kind == "suggest" { "suggest".into() } else { "call".into() }, plan: plan.clone() };
+            let (code, Json(v)) = api_call(State(self.st.clone()), UrlPath(self.cid.clone()), headers, Json(req)).await;
+            println!("overlay call box: {code} {v}");
+        } else {
+            self.type_line(&format!("{chat} \"{words}\""));
+        }
+        tokio::time::sleep(Duration::from_secs(3)).await;
+        if off {
+            let _ = g.rcon.send(&format!("gm_botchat_humans {}", if was.is_empty() { "1" } else { &was }));
+        }
+        let calls = cvar(g, "gm_career_calls");
+        println!("round {round} ({side}): {kind} {plan:?} ({how}) -> calls {calls:?} ls_plan_ev {:?} now T {:?} CT {:?}", cvar(g, "ls_plan_ev"), cvar(g, "ls_plan_t"), cvar(g, "ls_plan_ct"));
+        self.said.push(Said { round, side, kind, plan, how, calls });
+    }
+
+    /// One request into the game the way the voice helper writes it (app/voice-agent game.rs: a new .tmp file, renamed
+    /// to .cmd), read by gm_extras within a frame
+    fn voice_request(&self, line: &str) -> std::io::Result<()> {
+        let dir = self.data.join("lsvoice");
+        std::fs::create_dir_all(&dir)?;
+        // (each request its own file, as ls-voice numbers them: the "heard" and "ask" of one line are written in the
+        // same millisecond, and one name for both put the second over the first)
+        static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let n = N.fetch_add(1, Ordering::SeqCst);
+        let name = format!("{}-{}-{n}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0), std::process::id());
+        let tmp = dir.join(format!("{name}.tmp"));
+        std::fs::write(&tmp, format!("{line}\n"))?;
+        std::fs::rename(&tmp, dir.join(format!("{name}.cmd")))
+    }
+
+    /// A line typed in the game's chat (the stand-in sends it as the game sends what's typed)
+    fn type_line(&self, line: &str) {
+        use std::io::Write;
+        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&self.cmds).unwrap();
+        let _ = writeln!(f, "{line}");
+        println!("stand-in: {line}");
+    }
+}
+
+/// A player's userid from the console's status (`#  2 "Tester" 3 STEAM_ID_LAN ...`: the number after the name)
+fn userid(g: &crate::game::Game, name: &str) -> String {
+    let s = g.rcon.send("status").unwrap_or_default();
+    s.lines()
+        .find_map(|l| l.split(&format!("\"{name}\"")).nth(1).and_then(|r| r.split_whitespace().next()).map(String::from))
+        .unwrap_or_default()
+}
+
+/// The clan's side now and its plans tonight: the plan file gm_scrim points the brain at (career_a: the clan on T,
+/// career_b: on CT; the cvar names it without the map and .lsp), its book's plan names for the side - plain names
+/// (what a person says), gun-round ones first
+fn side_plans(g: &crate::game::Game, map: &str) -> (String, Vec<String>) {
+    let file = cvar(g, "bot_ls_plans_file");
+    let ct = file.contains(super::playbook::FILE_B);
+    let f = if file.is_empty() { format!("{map}.{}.lsp", super::playbook::FILE_A) } else if file.ends_with(".lsp") { file.clone() } else { format!("{map}.{file}.lsp") };
+    let text = std::fs::read_to_string(g.dir.join("maps").join(f.trim_start_matches("maps/"))).unwrap_or_default();
+    let side = if ct { "ct" } else { "t" };
+    let plain = |n: &str| !n.is_empty() && n.chars().all(|ch| ch.is_ascii_alphanumeric() || ch == ' ');
+    let (mut guns, mut pistols) = (Vec::<String>::new(), Vec::<String>::new());
+    for l in text.lines() {
+        let Some(rest) = l.strip_prefix(&format!("book {side} ")) else { continue };
+        let Some(name) = rest.split("name=").nth(1).map(|n| n.trim().to_string()).filter(|n| plain(n)) else { continue };
+        let to = if rest.starts_with("pistol ") { &mut pistols } else { &mut guns };
+        if !to.contains(&name) {
+            to.push(name);
+        }
+    }
+    guns.extend(pistols.into_iter().filter(|p| !guns.contains(p)).collect::<Vec<_>>());
+    (if ct { "CT" } else { "T" }.to_string(), guns)
+}
+
+/// The brain's plan picks with why (`LS_PLAN pick team=T plan="..." why=called`), as (team, plan, why)
+fn plan_picks_why(hl: &str) -> Vec<(String, String, String)> {
+    let mut v = vec![];
+    for l in hl.lines() {
+        let Some(r) = l.split("LS_PLAN pick team=").nth(1) else { continue };
+        let team = r.split_whitespace().next().unwrap_or("").to_string();
+        let plan = r.split("plan=\"").nth(1).and_then(|x| x.split('"').next()).unwrap_or("").to_string();
+        let why = r.split(" why=").nth(1).and_then(|x| x.split_whitespace().next()).unwrap_or("").to_string();
+        v.push((team, plan, why));
+    }
+    v
+}
+
+/// The kept logs of a kind (hl_ / amx_), together
+fn logs(out: &Path, pre: &str) -> String {
+    let mut names: Vec<PathBuf> = std::fs::read_dir(out).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(pre) && n.to_string_lossy().ends_with(".log"))).collect();
+    names.sort();
+    names.iter().map(|p| String::from_utf8_lossy(&std::fs::read(p).unwrap_or_default()).to_string()).collect()
+}
+
+/// The night's calls, checked after it from the server's own logs, the result and what the person was shown:
+/// - Coach: his suggestions reached the bot caller (his answers in team chat, and in the coach's own chat), counted
+///   in the result (gm_career_calls), and he never played;
+/// - a bot caller while you play: his calls (your spot each round, by his name), the plan picks and your trail; your
+///   suggestions answered and counted, your overrule taken ("fine. your call", the plan run, counted);
+/// - you call: each "lets do <plan>" answered ("Running <plan>.") and run by the bots (picked as called for your
+///   side, on your trail) - typed, by voice, and with the bots' chat off
+fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) -> Value {
+    let hl = logs(out, "hl_");
+    let heard: Vec<String> = std::fs::read_to_string(out.join("standin.log")).unwrap_or_default().lines().filter_map(|l| l.split("heard: ").nth(1)).map(String::from).collect();
+    let ini = std::fs::read_to_string(out.join(night::MATCH_FILE)).unwrap_or_default();
+    let key = |k: &str| ini.lines().find_map(|l| l.strip_prefix(&format!("{k}="))).map(|v| v.trim().to_string());
+    let caller = key("caller").unwrap_or_default();
+    let o = n.result.as_ref().expect("the night's result");
+    let [suggested, taken, overruled] = o.calls;
+    let picks = plan_picks_why(&hl);
+    let called: Vec<&(String, String, String)> = picks.iter().filter(|p| p.2 == "called").collect();
+    let rounds = o.log.len() as i64;
+    // the caller's team chat (a bot's say_team, by his game name)
+    let his: Vec<&str> = hl.lines().filter(|l| !caller.is_empty() && l.contains(&format!("\"{caller}<")) && l.contains("<BOT>") && l.contains("say_team \"")).collect();
+    let answers = his.iter().filter(|l| ["say_team \"ok ", "nah not this round", "we dont have that one"].iter().any(|w| l.contains(w))).count();
+    let fine = his.iter().filter(|l| l.contains("fine. your call")).count();
+    let spots = his.iter().filter(|l| l.contains(&format!("say_team \"{PERSON} you take")) || l.contains(&format!("say_team \"{PERSON} you hold"))).count();
+    let trail: Vec<&str> = hl.lines().filter(|l| l.contains("LS_PLAN trail team=") && l.contains(&format!("player=\"{PERSON}\""))).collect();
+    let on_trail = |plan: &str| trail.iter().any(|l| l.contains(&format!("plan=\"{plan}\"")));
+    let picked = |s: &Said| called.iter().any(|p| p.0 == s.side && p.1 == s.plan);
+    let running = |plan: &str| heard.iter().any(|h| h.contains(&format!("Running {plan}")));
+    // (a call in the night's last round may be for the round after it, which never comes)
+    let last = |s: &Said| s.round + 1 >= rounds;
+    println!("{label} calls: caller {caller:?} rounds {rounds} gm_career_calls {:?} picks {} called {} trail(person) {} spot calls {spots} answers {answers} fine {fine}", o.calls, picks.len(), called.len(), trail.len());
+    for s in said {
+        println!("  said r{} {} {} {:?} ({}): calls then {:?}, picked as called {} running {} on the trail {}", s.round, s.side, s.kind, s.plan, s.how, s.calls, picked(s), running(&s.plan), on_trail(&s.plan));
+    }
+    for l in his.iter().take(12) {
+        println!("  caller: {}", l.split(": ").skip(1).collect::<Vec<_>>().join(": "));
+    }
+    for h in heard.iter().take(12) {
+        println!("  heard: {h}");
+    }
+    let suggestions = said.iter().filter(|s| s.kind == "suggest").count();
+    // (a bot's line the game wouldn't take at once - too soon after his last - is put off, never lost: ls_botsay.inc)
+    let amx = logs(out, "amx_");
+    let put_off = amx.lines().filter(|l| l.contains("[botsay]") && l.contains("put off")).count();
+    let lost: Vec<&str> = amx.lines().filter(|l| l.contains("[botsay]") && l.contains("not said")).collect();
+    println!("{label}: bot lines put off {put_off}, lost {}", lost.len());
+    assert!(lost.is_empty(), "{label}: bot lines never said: {lost:?}");
+    // (each suggestion and overrule counted - the ones said in the night's last round may wait for a round that never
+    // comes - whichever way it was said; and a spoken one shown to the person as heard)
+    let now_said = |kind: &str| said.iter().filter(|s| s.kind == kind && !last(s)).count() as u32;
+    let spoken = |kind: &str| said.iter().filter(|s| s.kind == kind && s.how.starts_with("voice") && !last(s)).count();
+    let overlay = |kind: &str| said.iter().filter(|s| s.kind == kind && s.how == "overlay" && !last(s)).count();
+    for s in said.iter().filter(|s| s.how.starts_with("voice")) {
+        assert!(heard.iter().any(|h| h.contains("Heard:") && h.contains(&s.plan)), "{label}: the voice line about {:?} wasn't shown as heard: {heard:?}", s.plan);
+    }
+    match calls {
+        Calls::Coach => {
+            assert!(!caller.is_empty(), "{label}: the night file has no bot caller: {ini}");
+            let joined: Vec<&str> = hl.lines().filter(|l| l.contains(&format!("\"{PERSON}<")) && (l.contains("joined team \"TERRORIST\"") || l.contains("joined team \"CT\""))).collect();
+            assert!(joined.is_empty(), "{label}: the Coach joined a team: {joined:?}");
+            assert!(o.teams.iter().flatten().all(|l| l.bot != 0), "{label}: the Coach played: a person's line in the result");
+            assert!(suggestions >= 3, "{label}: only {suggestions} suggestions made in the night");
+            // (from Spectator: typed, spoken - the voice helper's words - and the overlay's "Suggest it to <caller>")
+            assert!(spoken("suggest") >= 1 && spoken("overrule") >= 1 && overlay("suggest") >= 1, "{label}: the night was too short for a spoken suggestion, a spoken overrule and the overlay's (said {said:?})");
+            assert!(suggested >= now_said("suggest"), "{label}: {} suggestions said, {suggested} reached the caller (gm_career_calls {:?})", now_said("suggest"), o.calls);
+            assert!(overruled >= now_said("overrule"), "{label}: {} overrules said, {overruled} reached the caller (gm_career_calls {:?})", now_said("overrule"), o.calls);
+            assert!(answers as u32 >= suggested, "{label}: the caller answered {answers} in team chat, {suggested} counted");
+            assert!(fine as u32 >= overruled, "{label}: the caller said \"fine. your call\" {fine} times, {overruled} overrules counted");
+            for s in said.iter().filter(|s| s.kind == "overrule" && !last(s)) {
+                assert!(running(&s.plan) && picked(s), "{label}: the Coach's overrule {:?} ({}) wasn't run (Running {}, picked {})", s.plan, s.how, running(&s.plan), picked(s));
+            }
+            assert!(heard.iter().any(|h| h.contains(&format!("({caller}) "))), "{label}: the caller's answers never showed in the Coach's chat: {heard:?}");
+            assert!(taken == 0 || !called.is_empty(), "{label}: {taken} suggestions taken, no plan picked as called");
+        }
+        Calls::BotCaller => {
+            assert!(!caller.is_empty(), "{label}: the night file has no bot caller: {ini}");
+            assert_eq!(key("youpos").as_deref(), Some("anchor"), "{label}: you play anchor");
+            assert!(spots >= 1, "{label}: the caller ({caller}) never called the person's spot");
+            assert!(picks.iter().any(|p| p.2 != "called"), "{label}: no plan of the caller's picked");
+            assert!(!trail.is_empty(), "{label}: no trail for the person (the caller's plans aren't shown to them)");
+            assert!(suggestions >= 2, "{label}: only {suggestions} suggestions made in the night");
+            assert!(suggested >= now_said("suggest").max(1), "{label}: {} suggestions said, {suggested} reached the caller (gm_career_calls {:?})", now_said("suggest"), o.calls);
+            assert!(answers as u32 >= suggested, "{label}: the caller answered {answers} in team chat, {suggested} counted");
+            let over: Vec<&Said> = said.iter().filter(|s| s.kind == "overrule").collect();
+            assert_eq!(over.len(), 1, "{label}: one overrule said");
+            assert!(overruled >= 1 && fine >= 1, "{label}: the overrule wasn't taken (counted {overruled}, \"fine. your call\" {fine})");
+            assert!(picked(over[0]) && running(&over[0].plan), "{label}: the overruling call {:?} wasn't run (picked {}, Running {})", over[0].plan, picked(over[0]), running(&over[0].plan));
+            assert!(taken == 0 || called.len() >= 2, "{label}: {taken} suggestions taken, {} plans picked as called", called.len());
+        }
+        Calls::You => {
+            assert!(caller.is_empty(), "{label}: a bot caller on a night you call: {caller}");
+            assert!(said.len() >= 3, "{label}: only {} calls made in the night", said.len());
+            assert!(said.iter().any(|s| s.how.ends_with("bot chat off") && !last(s)), "{label}: no call made with the bots' chat off");
+            for s in said.iter().filter(|s| !last(s)) {
+                assert!(running(&s.plan), "{label}: no answer for \"lets do {}\" ({}): gm_tactics didn't take it", s.plan, s.how);
+                assert!(picked(s), "{label}: the bots didn't run the called {:?} on {} ({})", s.plan, s.side, s.how);
+            }
+            assert!(said.iter().any(|s| on_trail(&s.plan)), "{label}: no called plan on the person's trail");
+        }
+    }
+    json!({"caller": caller, "calls": o.calls, "said": said.len(), "called": called.len(), "answers": answers, "fine": fine, "spots": spots, "trail": trail.len(), "heard": heard.len()})
+}
+
+/// Once the match is live (gm_scrim's "lineup at the start" line), 25 s on: one of the other clan's
+/// bots kicked through the server's console, as a team-kill kick or an admin would
+fn drop_tick(g: &crate::game::Game, drop: &mut Drop) {
+    let Some(at) = drop.live_at else {
+        // (tonight's line: "[Match] Career night <id> lineup at the start", not an earlier run's)
+        let ini = std::fs::read_to_string(g.data.join(night::MATCH_FILE)).unwrap_or_default();
+        let Some(id) = ini.lines().find_map(|l| l.strip_prefix("id=")).map(|v| v.trim().trim_matches('"').to_string()) else { return };
+        let mark = format!("Career night {id} lineup at the start");
+        let logs = g.dir.join("addons/amxmodx/logs");
+        let live = std::fs::read_dir(&logs).into_iter().flatten().flatten().any(|e| String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).contains(&mark));
+        if live {
+            drop.live_at = Some(Instant::now());
+        }
+        return;
+    };
+    if at.elapsed() < Duration::from_secs(25) {
+        return;
+    }
+    let ini = std::fs::read_to_string(g.data.join(night::MATCH_FILE)).unwrap_or_default();
+    let away = ini.lines().find_map(|l| l.strip_prefix("bots1=")).unwrap_or("").trim().trim_matches('"').split(',').next().unwrap_or("").trim().to_string();
+    assert!(!away.is_empty(), "the other clan's bots in career_match.ini: {ini}");
+    let port = RUN.lock().unwrap().as_ref().map(|r| r.port).expect("the night's server");
+    let gs = crate::game::Game::on_port(&g.hl, "cstrike", port, false);
+    let r = gs.rcon.send(&format!("kick \"{away}\""));
+    println!("PL-11: kicked {away} 25 s into the first live round: {r:?}");
+    assert!(r.is_ok(), "the kick through rcon: {r:?}");
+    drop.kicked = Some(away);
+}
+
+/// After the night with a bot kicked (PL-11): nobody but the night's players came in (no random
+/// profile filling the gap, in that round or the next freeze), nobody had to be put out as a
+/// stranger, and the kicked one came back by name
+fn drop_check(out: &Path, label: &str, drop: &Drop) {
+    let kicked = drop.kicked.clone().unwrap_or_else(|| panic!("{label}: the match went live and a bot was kicked"));
+    let night = night_bots(&std::fs::read_to_string(out.join(night::MATCH_FILE)).unwrap_or_default());
+    assert!(night.contains(&kicked), "{kicked} is one of {night:?}");
+    let (amx, hl) = kept_logs(out);
+    let entered = bots_entered(&hl);
+    let strangers: Vec<&String> = entered.iter().filter(|n| !night.contains(n)).collect();
+    let outs: Vec<&str> = amx.lines().filter(|l| l.contains("isn't one of tonight's players")).collect();
+    let back = entered.iter().filter(|n| **n == kicked).count();
+    println!("PL-11 {label}: kicked {kicked}; bots in {}, {kicked} {back} time(s); strangers {strangers:?}; put out {outs:?}", entered.len());
+    assert!(strangers.is_empty(), "{label}: a bot that isn't one of tonight's players came in: {strangers:?}");
+    assert!(outs.is_empty(), "{label}: gm_scrim had to put a stranger out: {outs:?}");
+    assert!(back >= 2, "{label}: {kicked} came back by name ({back} entries)");
 }
 
 /// What the night's AMX logs say beyond the teams: gm_careerfeel's LIVE ON 3 (its three restarts,
@@ -429,6 +886,40 @@ async fn local_nights_real() {
     let b = play_night(&st, &cid, &matchn, "match").await;
     *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
     println!("LOCAL NIGHTS PASS {a} {b}");
+}
+
+/// PL-11: one of the other clan's bots kicked 25 s into a solo night's first live round. The game's
+/// quota manager fills a gap from its random profiles whenever bot_quota is above the bots in, and a
+/// named bot_add raises the quota: neither may bring a stranger into a Career night. Checked from the
+/// server's own log (every bot that entered is one of the night's) and gm_scrim's (it never had to
+/// put a stranger out), and the kicked one is back by name. LS_LOCAL_ROUNDS: 6 is enough (the
+/// stranger, when there was one, came in the round after the kick and went out the round after).
+///   `cargo test local_night_bot_drop_real -- --ignored --nocapture`
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_night_bot_drop_real() {
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE] {
+        let _ = std::fs::remove_file(g.data.join(f));
+    }
+    let cid = format!("c-drop-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, "cstrike", 1);
+    let scrim = up_to(&mut c, "scrim", &map);
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let a = play_night_run(&st, &cid, &scrim, "drop", Calls::You, true).await;
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    println!("BOT DROP PASS {a}");
+}
+
+#[test]
+fn bot_drop_logs_read() {
+    let ini = "id=\"x\"\r\nbots0=\"[aSc]Vex,[aSc]Sable\"\r\nbots1=Riot,Kev Jr\r\n";
+    assert_eq!(night_bots(ini), ["[aSc]Vex", "[aSc]Sable", "Riot", "Kev Jr"]);
+    let log = "L 12/20/2026 - 22:00:01: \"[aSc]Vex<3><BOT><>\" entered the game\nL 12/20/2026 - 22:00:02: \"Tester<4><STEAM_ID_LAN><>\" entered the game\nL 12/20/2026 - 22:01:00: \"Kev Jr<9><BOT><TERRORIST>\" entered the game\nL 12/20/2026 - 22:01:01: \"Riot<5><BOT><CT>\" say \"entered the game\"";
+    assert_eq!(bots_entered(log), ["[aSc]Vex", "Kev Jr"]);
 }
 
 /// The co-op night's "game": servers::launch_join's start (+password, +connect 127.0.0.1:<port>)
@@ -718,9 +1209,13 @@ async fn local_coach_real() {
 /// scrim_status.json to show it pending or on, then takes it off again (unpause). Passes on a taken call (and the
 /// caller's "ok <plan>" in the night's log) and the clan's timeout; every step it saw is printed for a failure.
 /// `cargo test local_bench_real -- --ignored --nocapture` (LS_LOCAL_GAME, LS_STANDIN, LS_LOCAL_OUT as the others)
+/// LS_BENCH_FULL=1: the whole night instead (local_bench_night_real's).
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore]
 async fn local_bench_real() {
+    if std::env::var("LS_BENCH_FULL").is_ok_and(|v| v == "1") {
+        return bench_night().await;
+    }
     let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
     let hl = PathBuf::from(env("LS_LOCAL_GAME"));
     let g = crate::game::Game::new(&hl, "cstrike");
@@ -891,6 +1386,72 @@ async fn local_bench_real() {
     }
     assert!(paused, "the clan's timeout never came up: {t}");
     println!("LOCAL BENCH PASS {}", json!({"night": scrim, "taken": taken, "suggestions": tried, "ok_lines": oks.len()}));
+}
+
+/// Way to play (a), the Coach from the bench with a bot caller, a whole night: a scrim watched from the side (api_play
+/// how "watch") with one of the five calling, the stand-in on Spectator all night suggesting plans and overruling the
+/// caller the way a person does: typed, spoken (the voice helper's speech-to-text result into the game) and with the
+/// overlay's "Suggest it to <caller>". Played to its result and brought in as the
+/// Career page brings it in: the coach's half-time notes taken while it was on, the suggestions answered by the caller
+/// in team chat and in the Coach's own chat, counted in the result (gm_career_calls) each way it was said, the
+/// overrules run, the taken ones picked as
+/// called, the teams right, and the Coach never on a team. `cargo test local_bench_night_real -- --ignored --nocapture`
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_bench_night_real() {
+    bench_night().await;
+}
+
+async fn bench_night() {
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE, "scrim_status.json"] {
+        let _ = std::fs::remove_file(g.data.join(f));
+    }
+    voice_log_on(&g.dir);
+    let cid = format!("c-benchn-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, "cstrike", 1);
+    let scrim = up_to(&mut c, "scrim", &map);
+    // (Coach, and "a bot calls" - the best caller of the five - as New career's form sets them; after the quick
+    // nights up to the scrim, as local_bench_real does: a Coach's clan reopens Tryouts for a fifth, K-05)
+    start_role(&mut c, "coach", "", "bot").expect("the Coach with a bot caller");
+    assert_ne!(role::caller(&c), "you", "a bot calls");
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let a = play_night_as(&st, &cid, &scrim, "benchnight", Calls::Coach).await;
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    println!("LOCAL BENCH NIGHT PASS {a}");
+}
+
+/// Way to play (b), the one most new players start with (New career's and Quick start's defaults): you play anchor
+/// and the best of your four calls. A whole match night in "your game" (api_play, the stand-in on T): the caller's
+/// calls made by his name (your spot each round, his plan picks - the era book's on a PROVEN map) and shown on your
+/// trail; the stand-in suggests plans in some rounds (typed, and once by voice) and overrules him once ("lets do
+/// <plan>"): his answers in team chat, counted in the result, the overrule's "fine. your call" and its plan run.
+/// `cargo test local_botcaller_real -- --ignored --nocapture`
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_botcaller_real() {
+    let gid = std::env::var("LS_LOCAL_GID").unwrap_or_else(|_| "cstrike".into());
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| if gid == "czero" { "de_dust2_cz" } else { "de_dust2" }.into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let g = crate::game::Game::new(&hl, &gid);
+    let st = state(&g);
+    for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE] {
+        let _ = std::fs::remove_file(g.data.join(f));
+    }
+    voice_log_on(&g.dir);
+    let cid = format!("c-botcall-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, &gid, 1);
+    // (New career's form as it starts: Captain, anchor, "a bot calls")
+    start_role(&mut c, "player", "anchor", "bot").expect("a bot caller");
+    assert_ne!(role::caller(&c), "you", "a bot calls");
+    let matchn = up_to(&mut c, "match", &map);
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let b = play_night_as(&st, &cid, &matchn, "botcaller", Calls::BotCaller).await;
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    println!("LOCAL BOTCALLER PASS {b}");
 }
 
 /// The live match page on a real night (career/live.rs; the page: ui career/live/): a scrim in "your

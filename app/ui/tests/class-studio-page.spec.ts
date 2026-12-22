@@ -203,6 +203,9 @@ test("the sheets fit a phone", async ({ page }) => {
 /** Safari's engine only stops at fields with Tab unless macOS's keyboard navigation is on; Option turns that
  *  around, which is the same as having it on. */
 const tabKey = (browser: string) => (browser === "webkit" ? "Alt+Tab" : "Tab");
+/** WebKit outside macOS (Playwright's Windows build) has no Option key to turn that on: Tab and
+ *  Alt+Tab both pass links by (as Safari does by default), so there only the fields are looked at. */
+const linksTab = (browser: string) => browser !== "webkit" || process.platform === "darwin";
 
 test("Tab reaches everything", async ({ page, browserName }) => {
   test.setTimeout(180_000);
@@ -224,10 +227,11 @@ test("Tab reaches everything", async ({ page, browserName }) => {
       await page.keyboard.press(tabKey(browserName));
       if (await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest(".tl-actionbar"))) break;
     }
-    const missed = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>(".cl-box :is(button, input, select, textarea, summary, a[href], [tabindex])")]
+    const missed = await page.evaluate((links) =>
+      [...document.querySelectorAll<HTMLElement>(`.cl-box :is(button, input, select, textarea, summary, ${links ? "a[href], " : ""}[tabindex])`)]
         .filter((e) => e.tabIndex >= 0 && !e.matches(":disabled") && !e.hasAttribute("data-seen") && e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().width > 0)
         .map((e) => `${e.tagName}${e.getAttribute("type") ? "[" + e.getAttribute("type") + "]" : ""}.${e.className} "${(e.getAttribute("aria-label") || e.textContent || "").trim().slice(0, 30)}"`),
+      linksTab(browserName),
     );
     expect(missed, t).toEqual([]);
   }

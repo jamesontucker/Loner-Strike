@@ -26,7 +26,7 @@ test("a picker's sound Import sends the options and says what the conversion did
   const sounds = page.locator("details.cs-section").filter({ hasText: "Sounds" });
   if (!(await sounds.evaluate((d) => (d as HTMLDetailsElement).open))) await sounds.locator("summary").click();
   await sounds.getByRole("button", { name: "+ Add" }).first().click();
-  const pop = page.getByRole("dialog", { name: /Add a .* sound/ });
+  const pop = page.getByRole("dialog", { name: /^Add an? .* sound$/ });
   // the options: 11 kHz, 8-bit (remembered for next time)
   await pop.getByText("Sound options").click();
   await pop.getByRole("combobox", { name: "Sample rate" }).selectOption("11025");

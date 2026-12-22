@@ -444,7 +444,7 @@ export function commands(): Command[] {
     { id: "help.cheats", get label() { return tr("editor:commands.keysCheatSheet"); }, menu: "Help", run: () => useP5.getState().set({ dialog: "cheats" }), fly: true },
     { id: "help.coords", get label() { return tr("editor:commands.coordinatesAndAxes"); }, menu: "Help", get hint() { return tr("editor:commands.zUpXEastY"); }, run: () => useP5.getState().set({ dialog: "coords" }), fly: true },
     { id: "help.terrain", get label() { return tr("editor:terrain.helpMenu"); }, menu: "Help", get hint() { return tr("editor:terrain.helpMenuHint"); }, run: () => useP5.getState().set({ dialog: "terrain" }), fly: true },
-    { id: "help.tour", get label() { return tr("editor:commands.firstMapTour"); }, menu: "Help", get hint() { return tr("editor:commands.drawARoomHollow"); }, run: () => startTour() },
+    { id: "help.tour", get label() { return tr("editor:commands.firstMapTour"); }, menu: "Help", get hint() { return tr("editor:commands.addCoverALight"); }, run: () => startTour() },
     { id: "help.keys", get label() { return tr("editor:commands.changeKeys"); }, menu: "Help", get hint() { return tr("editor:commands.hammerAndTrenchbroomKeySets"); }, run: () => useP5.getState().set({ dialog: "keys" }) },
   ];
   return list;

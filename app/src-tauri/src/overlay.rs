@@ -185,6 +185,7 @@ fn open(app: &tauri::AppHandle) -> Result<bool, String> {
         let _ = w.show();
         let _ = w.set_always_on_top(true);
         let _ = w.set_focus();
+        focus_now_linux(&w);
         if taking {
             shown_now();
             if from_game() {
@@ -223,12 +224,63 @@ fn open(app: &tauri::AppHandle) -> Result<bool, String> {
         let _ = w.set_size(tauri::PhysicalSize::new(pw.max(200) as u32, ph.max(200) as u32));
     }
     let _ = w.set_focus();
+    focus_now_linux(&w);
     if from_game() {
         cursor_onto(&w);
     }
     watch_fullscreen();
     Ok(true)
 }
+
+/// Linux: the focus for the overlay over the game. tao's set_focus is dropped while the window
+/// isn't visible yet (show() above is only queued), and GNOME turns down the app's own request
+/// (gtk present, even with the X server's time) for a window shown again over the game the player
+/// is pressing keys in: it only "demanded attention", and the game kept the mouse and keys
+/// (linuxchk, Ubuntu 22.04 GNOME on X11). So: presented on the app's thread, then, once GTK has
+/// mapped it, activated as a pager or taskbar asks (_NET_ACTIVE_WINDOW, source 2), which window
+/// managers honor. Native Wayland (LS_WAYLAND=1): no X11 window, the plain present only.
+#[cfg(target_os = "linux")]
+fn focus_now_linux(w: &tauri::WebviewWindow) {
+    let w2 = w.clone();
+    let _ = w.run_on_main_thread(move || {
+        use gtk::prelude::*;
+        let Ok(win) = w2.gtk_window() else { return };
+        win.present();
+        gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(120), move || {
+            if let Some(x) = win.window().and_then(|g| g.downcast::<gdkx11::X11Window>().ok()) {
+                activate_x11(x.xid());
+            }
+        });
+    });
+}
+
+/// _NET_ACTIVE_WINDOW for an X11 window, as a pager asks it (source 2, CurrentTime), on a
+/// connection of its own
+#[cfg(target_os = "linux")]
+fn activate_x11(xid: std::os::raw::c_ulong) {
+    use x11_dl::xlib;
+    let Ok(x) = xlib::Xlib::open() else { return };
+    // SAFETY: a display of our own, opened and closed here; the event is fully initialized
+    unsafe {
+        let d = (x.XOpenDisplay)(std::ptr::null());
+        if d.is_null() {
+            return;
+        }
+        let mut ev: xlib::XClientMessageEvent = std::mem::zeroed();
+        ev.type_ = xlib::ClientMessage;
+        ev.window = xid;
+        ev.message_type = (x.XInternAtom)(d, c"_NET_ACTIVE_WINDOW".as_ptr(), 0);
+        ev.format = 32;
+        ev.data.set_long(0, 2);
+        ev.data.set_long(1, 0);
+        let mut e = xlib::XEvent { client_message: ev };
+        (x.XSendEvent)(d, (x.XDefaultRootWindow)(d), 0, xlib::SubstructureRedirectMask | xlib::SubstructureNotifyMask, &mut e);
+        (x.XFlush)(d);
+        (x.XCloseDisplay)(d);
+    }
+}
+#[cfg(not(target_os = "linux"))]
+fn focus_now_linux(_: &tauri::WebviewWindow) {}
 
 fn shown_now() {
     *SHOWN_AT.lock().unwrap_or_else(|e| e.into_inner()) = Some(std::time::Instant::now());
@@ -849,7 +901,8 @@ fn take_request(file: &Path) -> bool {
     m.modified().ok().and_then(|t| t.elapsed().ok()).is_none_or(|age| age <= ASK_STALE)
 }
 
-/// The game's console logs read as they grow, for the overlay key's line
+/// The game's console logs read as they grow, for the overlay key's line and the server the game
+/// is in (JOINED)
 #[derive(Default)]
 struct ConsoleTail {
     /// per log: how far it's been read (0 for one that wasn't there: read from its start once made)
@@ -858,7 +911,8 @@ struct ConsoleTail {
 
 impl ConsoleTail {
     /// Whether the overlay key's line was written since the last look. A log seen for the first
-    /// time is read from its end (what's in it already is from before).
+    /// time is read from its end (what's in it already is from before), but the server the game
+    /// joined is read from its last 1 MB then (the app started with the game already in one).
     fn asked(&mut self, logs: &[std::path::PathBuf], mark: &str) -> bool {
         let mut asked = false;
         for (i, p) in logs.iter().enumerate() {
@@ -870,18 +924,125 @@ impl ConsoleTail {
                 continue;
             };
             let Some(&from) = self.at.get(p) else {
+                if let Some(j) = joined_in(&read_from(p, len.saturating_sub(1024 * 1024), len)) {
+                    set_joined(j);
+                }
                 self.at.insert(p.clone(), len);
                 continue;
             };
-            // (shorter: emptied as the game started again)
-            let from = if len < from { 0 } else { from };
+            // (shorter: emptied as the game started again, in no server yet)
+            let from = if len < from {
+                set_joined(None);
+                0
+            } else {
+                from
+            };
             if len > from {
-                asked |= has_mark(&read_from(p, from.max(len.saturating_sub(256 * 1024)), len), mark);
+                let text = read_from(p, from.max(len.saturating_sub(256 * 1024)), len);
+                asked |= has_mark(&text, mark);
+                if let Some(j) = joined_in(&text) {
+                    set_joined(j);
+                }
             }
             self.at.insert(p.clone(), len);
         }
         asked
     }
+}
+
+/// The address of the server the game last joined, as its console said it ("Connection accepted
+/// by 192.168.1.20:27016"), so the overlay's Game tab can show that server when it's one of yours
+/// (joined from the game's own server list, its console, Steam or the app's Join): None before a
+/// join, and while it's connecting somewhere else (linuxfix2-120).
+static JOINED: Mutex<Option<String>> = Mutex::new(None);
+
+fn set_joined(addr: Option<String>) {
+    *JOINED.lock().unwrap_or_else(|e| e.into_inner()) = addr;
+}
+
+/// What a stretch of the game's console says about the server it's in, by its last such line:
+/// Some(Some(address)) joined there (GoldSrc's "Connection accepted by <address>"), Some(None)
+/// connecting somewhere ("Connecting to …", "Commencing connection retry to …": not in a server
+/// until it's accepted) or hosting its own game ("loopback", "localhost"), None nothing said.
+fn joined_in(text: &str) -> Option<Option<String>> {
+    let mut out = None;
+    for l in text.lines() {
+        let l = l.trim();
+        if let Some(a) = l.strip_prefix("Connection accepted by ") {
+            let a = a.trim();
+            let own = a.is_empty() || a.eq_ignore_ascii_case("loopback") || a.to_ascii_lowercase().starts_with("localhost");
+            out = Some((!own).then(|| a.to_string()));
+        } else if l.starts_with("Connecting to ") || l.starts_with("Commencing connection retry to ") {
+            out = Some(None);
+        }
+    }
+    out
+}
+
+/// Which of your servers an address the game joined is: one on this computer by its port, when
+/// the address is this computer's (127.0.0.1, any of its adapters', or the one the server
+/// listens on); one on another machine by its host or public address and port, or by what the
+/// name resolves to (`resolve`). Running servers first, then any.
+fn server_at(addr: &str, entries: &[crate::servers::Entry], here: &[std::net::IpAddr], running: impl Fn(&str) -> bool, resolve: impl Fn(&str) -> Vec<std::net::IpAddr>) -> Option<String> {
+    let (host, port) = match addr.rsplit_once(':') {
+        Some((h, p)) => (h, p.parse::<u16>().ok()?),
+        None => (addr, 27015),
+    };
+    let ip = host.parse::<std::net::IpAddr>().ok();
+    let ours = |e: &crate::servers::Entry| -> bool {
+        match &e.remote {
+            None => e.port == port && ip.is_some_and(|ip| ip.is_loopback() || ip.is_unspecified() || here.contains(&ip) || e.bind_ip().is_some_and(|b| b == host)),
+            Some(r) => {
+                let names = [Some(r.host.as_str()), e.public_address.as_deref().map(crate::servers::public_host)];
+                let port_ok = e.port == port || e.public_address.as_deref().is_some_and(|a| a.rsplit_once(':').and_then(|(_, p)| p.parse::<u16>().ok()) == Some(port));
+                port_ok && names.into_iter().flatten().any(|n| n.eq_ignore_ascii_case(host) || ip.is_some_and(|ip| resolve(n).contains(&ip)))
+            }
+        }
+    };
+    let found: Vec<&crate::servers::Entry> = entries.iter().filter(|e| ours(e)).collect();
+    found.iter().find(|e| running(&e.id)).or(found.first()).map(|e| e.id.clone())
+}
+
+/// GET /api/app/overlay/game: the server of yours the game is in, when it isn't hosting its own
+/// game: {server: id, name, steamid, player} or {server: null, game_open, elsewhere: in someone
+/// else's}. The overlay's Game tab
+/// then shows and changes that server instead of saying no game runs (linuxfix2-120).
+async fn api_overlay_game(State(st): State<Shared>, headers: HeaderMap) -> (StatusCode, Json<Value>) {
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
+    }
+    let v = tokio::task::spawn_blocking(move || {
+        let none = |open: bool| json!({"server": null, "game_open": open});
+        let Some(g) = st.local_game() else { return none(false) };
+        // hosting its own game: that's the one
+        if g.state()["online"] == true {
+            return none(true);
+        }
+        if !crate::sys::game_running() {
+            set_joined(None);
+            return none(false);
+        }
+        let Some(addr) = JOINED.lock().unwrap_or_else(|e| e.into_inner()).clone() else { return none(true) };
+        let here: Vec<std::net::IpAddr> = if_addrs::get_if_addrs().unwrap_or_default().into_iter().map(|i| i.ip()).collect();
+        let resolve = |n: &str| -> Vec<std::net::IpAddr> {
+            use std::net::ToSocketAddrs;
+            (n, 0u16).to_socket_addrs().map(|a| a.map(|s| s.ip()).collect()).unwrap_or_default()
+        };
+        let entries = crate::servers::load();
+        // (in a server that isn't one of yours: a friend's, a public one)
+        let Some(id) = server_at(&addr, &entries, &here, crate::servers::running, resolve) else { return json!({"server": null, "game_open": true, "elsewhere": true}) };
+        let e = entries.iter().find(|e| e.id == id);
+        json!({
+            "server": id,
+            "name": e.map(|e| e.name.clone()),
+            // (to find you among its players: your SteamID, or on a LAN server your name)
+            "steamid": crate::steam::own_steamid(Some(&g.hl)),
+            "player": crate::steam::player_name(),
+        })
+    })
+    .await
+    .unwrap_or_else(|_| json!({"server": null}));
+    (StatusCode::OK, Json(v))
 }
 
 fn read_from(p: &Path, from: u64, to: u64) -> String {
@@ -1009,6 +1170,8 @@ async fn api_settings_set(State(st): State<Shared>, headers: HeaderMap, Json(req
         let s = crate::app_api::edit_settings(|s| {
             if let Some(v) = req.borderless {
                 s.overlay_borderless = v;
+                // (the player's own choice from here on: app_api::platform_defaults leaves it)
+                s.overlay_borderless_chosen = true;
             }
             if let Some(v) = req.menu {
                 s.overlay_menu = v;
@@ -1055,6 +1218,7 @@ pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/app/overlay", get(api_overlay_get).post(api_overlay))
         .route("/api/app/overlay/settings", get(api_settings_get).post(api_settings_set))
+        .route("/api/app/overlay/game", get(api_overlay_game))
 }
 
 #[cfg(test)]
@@ -1274,5 +1438,59 @@ mod tests {
         assert_eq!(url_for("http://127.0.0.1:27500/"), "http://127.0.0.1:27500/?overlay=1");
         assert_eq!(url_for("http://127.0.0.1:27500/?t=1"), "http://127.0.0.1:27500/?t=1&overlay=1");
         assert_eq!(url_for("http://localhost:5173/#career"), "http://localhost:5173/?overlay=1#career");
+    }
+}
+
+#[cfg(test)]
+mod joined_tests {
+    use super::*;
+
+    /// linuxfix2-120: the overlay knew only the game's own (listen) server, so in your own
+    /// dedicated server it said "No game running". The game's console says where it is.
+    #[test]
+    fn the_console_says_which_server_the_game_is_in() {
+        // GoldSrc's own lines, as the Ubuntu bench's qconsole.log has them
+        let joined = "Connecting to 127.0.0.1:27016...\nConnection accepted by 127.0.0.1:27016\nnoob connectednoob is joining the Terrorist force\n";
+        assert_eq!(joined_in(joined), Some(Some("127.0.0.1:27016".into())));
+        let retry = "Commencing connection retry to 127.0.0.1:27016\nConnecting to 127.0.0.1:27016...\nConnection accepted by 127.0.0.1:27016\n";
+        assert_eq!(joined_in(retry), Some(Some("127.0.0.1:27016".into())));
+        // off to another server, not in yet: in none of yours
+        assert_eq!(joined_in(&format!("{joined}Connecting to 203.0.113.9:27015...\n")), Some(None));
+        // hosting its own game
+        assert_eq!(joined_in("Connection accepted by loopback\n"), Some(None));
+        // nothing about it: what was known stays
+        assert_eq!(joined_in("Rocket killed Falcon with ak47\n"), None);
+        assert_eq!(joined_in("say Connection accepted by 1.2.3.4:27015"), None, "a chat line isn't the game's own line");
+    }
+
+    #[test]
+    fn the_address_is_matched_to_your_server() {
+        let local: crate::servers::Entry = serde_json::from_str(r#"{"id":"s1","name":"Dust2 only","game":"cstrike","port":27016,"dir":"/x","kind":"windows","bottle":null,"visibility":"lan"}"#).unwrap();
+        let mut other_port = local.clone();
+        other_port.id = "s2".into();
+        other_port.port = 27017;
+        let mut vps = local.clone();
+        vps.id = "s3".into();
+        vps.port = 27015;
+        vps.remote = serde_json::from_value(json!({"host": "203.0.113.10", "key": "/k"})).unwrap();
+        vps.public_address = Some("surf.example.net".into());
+        let all = [local, other_port, vps];
+        let here: Vec<std::net::IpAddr> = vec!["192.168.1.20".parse().unwrap()];
+        let up = |_: &str| true;
+        let no_dns = |_: &str| Vec::new();
+        // joined on this computer: by 127.0.0.1, or by its LAN address from the game's server list
+        assert_eq!(server_at("127.0.0.1:27016", &all, &here, up, no_dns).as_deref(), Some("s1"));
+        assert_eq!(server_at("192.168.1.20:27016", &all, &here, up, no_dns).as_deref(), Some("s1"));
+        assert_eq!(server_at("192.168.1.20:27017", &all, &here, up, no_dns).as_deref(), Some("s2"));
+        // another computer on the LAN with the same port isn't yours
+        assert_eq!(server_at("192.168.1.33:27016", &all, &here, up, no_dns), None);
+        // a machine of yours: by its address, its public name, or what that name resolves to
+        assert_eq!(server_at("203.0.113.10:27015", &all, &here, up, no_dns).as_deref(), Some("s3"));
+        assert_eq!(server_at("surf.example.net:27015", &all, &here, up, no_dns).as_deref(), Some("s3"));
+        assert_eq!(server_at("198.51.100.7:27015", &all, &here, up, |n: &str| if n == "surf.example.net" { vec!["198.51.100.7".parse().unwrap()] } else { vec![] }).as_deref(), Some("s3"));
+        assert_eq!(server_at("203.0.113.10:27016", &all, &here, up, no_dns), None, "another port there");
+        // a friend's server
+        assert_eq!(server_at("198.51.100.99:27015", &all, &here, up, no_dns), None);
+        assert_eq!(server_at("nonsense", &all, &here, up, no_dns), None);
     }
 }

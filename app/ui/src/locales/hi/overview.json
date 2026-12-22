@@ -91,6 +91,8 @@
   "turnAuto": "ऑटो",
   "turnNorth": "उत्तर ऊपर",
   "turnSideways": "आड़ा",
+  "wayNorth": "उत्तर ऊपर",
+  "waySideways": "आड़ा",
   "writesFiles": "{{game}}/overviews/{{map}}.txt और .{{format}}",
   "wayAuto": "{{way}} (ऑटो)",
   "writes": "लिखता है: {{what}}",

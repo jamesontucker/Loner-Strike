@@ -26,6 +26,8 @@ export const PREFAB_MIME = "application/x-ls-prefab";
 export const COMPONENT_MIME = "application/x-ls-component";
 /** P5: a texture dragged from the texture browser (Content › Textures, or the Textures panel). */
 export const TEXTURE_MIME = "application/x-ls-texture";
+/** The texture dragged from the browser now, by name (a drag can lose the app's own types: below). */
+export const textureDrag: { current: string | null } = { current: null };
 
 function boxEdges(min: Vec3, max: Vec3): Vec3[][] {
   const c = (k: number): Vec3 => [k & 1 ? max[0] : min[0], k & 2 ? max[1] : min[1], k & 4 ? max[2] : min[2]];
@@ -124,7 +126,7 @@ function install() {
   const over = (e: DragEvent) => {
     const types = e.dataTransfer?.types ?? [];
     // P5: a texture onto a face (Alt: the whole brush), the target outlined while hovering
-    if (types.includes(TEXTURE_MIME)) {
+    if (types.includes(TEXTURE_MIME) || textureDrag.current) {
       const hit = sceneAt(e.clientX, e.clientY) ? pickAt(e.clientX, e.clientY) : null;
       const target = hit?.kind === "brush" && hit.id != null ? { brush: hit.id, face: e.altKey ? null : hit.face ?? null } : null;
       const now = useP5.getState().dropFace;
@@ -135,7 +137,9 @@ function install() {
       }
       return;
     }
-    if (!(types.includes(PREFAB_MIME) || types.includes(COMPONENT_MIME)) || !sceneAt(e.clientX, e.clientY)) {
+    // (a card dragged from this page is known by `dragging` too: a drag that comes through the
+    // system's drag data can lose the app's own types, keeping only text: WebKit on Windows)
+    if (!(types.includes(PREFAB_MIME) || types.includes(COMPONENT_MIME) || dragging.current) || !sceneAt(e.clientX, e.clientY)) {
       if (useP4.getState().ghost) useP4.getState().set({ ghost: null });
       return;
     }
@@ -146,7 +150,7 @@ function install() {
   const drop = (e: DragEvent) => {
     useP4.getState().set({ ghost: null });
     // P5: a texture onto a face (Alt: the whole brush)
-    const tex = e.dataTransfer?.getData(TEXTURE_MIME);
+    const tex = e.dataTransfer?.getData(TEXTURE_MIME) || textureDrag.current;
     if (tex) {
       const target = useP5.getState().dropFace;
       useP5.getState().set({ dropFace: null });
@@ -158,8 +162,9 @@ function install() {
       });
       return;
     }
-    const id = e.dataTransfer?.getData(PREFAB_MIME);
-    const comp = e.dataTransfer?.getData(COMPONENT_MIME);
+    const own = dragging.current;
+    const id = e.dataTransfer?.getData(PREFAB_MIME) || (own && !own.component ? own.id : "");
+    const comp = e.dataTransfer?.getData(COMPONENT_MIME) || (own?.component ? own.id : "");
     if ((!id && !comp) || !sceneAt(e.clientX, e.clientY)) return;
     e.preventDefault();
     if (comp) void placeComponentAt(comp, e.clientX, e.clientY);

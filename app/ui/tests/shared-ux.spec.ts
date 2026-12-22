@@ -103,7 +103,8 @@ test("tooltips go above everything and stay on screen", async ({ page }, info) =
 test("segmented choices are separate buttons (Community's kinds)", async ({ page }) => {
   await open(page, "community");
   const kinds = page.getByRole("group", { name: "Kind" }).getByRole("button");
-  expect(await kinds.count()).toBeGreaterThanOrEqual(5);
+  // (counted once Community has loaded: it can still say Loading when the page opens)
+  await expect.poll(() => kinds.count(), { timeout: 30_000 }).toBeGreaterThanOrEqual(5);
   await expect(kinds.first()).toHaveText("All");
   // no pill anywhere in Tools is a whole list run together
   const joined = await page.locator(".seg button").evaluateAll((bs) => bs.map((b) => b.textContent ?? "").filter((t) => /\w,\w/.test(t)));

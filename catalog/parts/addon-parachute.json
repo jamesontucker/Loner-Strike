@@ -21,6 +21,7 @@
  "fetch": [
   {
    "archive": "https://gamebanana.com/dl/3154",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/addon-parachute/parachute.rar", "sha256": "7513ca360fa90185c80f5107c9407a9c2be8c14deb9561a822e53d8a57981707", "size": 84960},
    "sha256": "7513ca360fa90185c80f5107c9407a9c2be8c14deb9561a822e53d8a57981707",
    "strip": "cstrike/",
    "files": {

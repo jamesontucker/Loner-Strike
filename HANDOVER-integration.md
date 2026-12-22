@@ -3,6 +3,29 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## mirrormods-120 (mode download backup copies agent, 2026-12-20 22:10-23:35): ready to merge, uploads done, nothing installed or pushed
+Owner OK'd 2026-12-20 (B4 / D-001 + D-002). Branch **mirrormods-120** off feat14-120 a7f250dc0, code commit **2156dd615**.
+- **Mirror:** https://dl.lonerstrike.com/mods/<component id>/<file> + README.txt per folder (catalog credits, original URL, size,
+  SHA-256, takedown contact), mods/README.txt, mods/index.json; addon-quakesounds also has the MIT LICENSE.txt. 79 files in 11 folders
+  (78 unique downloads; zp508 tarball under both mode-zombie and mode-zp5), 93 keys, 129 MB. Upload-only (If-None-Match '*'), nothing
+  existed under mods/ before; every file downloaded back over HTTPS and checked (size + SHA-256, READMEs byte for byte). Not at the
+  top level, so r2-sync.sh's cleanup never touches it.
+- **Covered:** the 48 pinned downloads from the audit (Parachute, Gun Game, Base Builder wavs, SuperHero 18, SoccerJam 25), the 6
+  codeload tarballs without an archive hash (DICE, BaseBuilder-TURBO, PaintBall, war3ft, zp508 x2: their copy has its own SHA-256)
+  and the 25 Quake sounds' announcer files (plugins/configs/quake/sounds.json; core setup, also raw.githubusercontent only).
+  All originals were up and matched their pins (tarballs: every listed inner file matched); no re-pin.
+- **App:** each fetch item gains "mirror" {url, sha256, size} (one inserted line per item). setup/fetch.rs `Backup` (only
+  https://dl.lonerstrike.com/mods/ outside tests), download_original, download_backup; components.rs fetch_all -> get_checked: the
+  original first (as the era maps), the copy when the download fails or the archive's files don't match; an original host that failed
+  once in an install goes straight to the copies (no 37 s retry per file). Archive files are all checked before any is placed. Items
+  without "mirror" keep the old path (flat mirror_url first for pinned ones). scripts/mode-resources-check.py downloads the same way.
+  CREDITS.md explains the copies; catalog credits unchanged.
+- **Tests (PC slot2, -j 2, below normal, guard.ps1; S:\ls-agents\mirrormods):** setup:: 56 passed (new: every_download_has_a_backup_copy,
+  backup_copies x6), "catalog" filter 8/8, live_mod_backup_copies (ignored, network) ok. mode-resources-check, i18n-rust --check and
+  us-english-check clean (Mac, light).
+- **Merge notes:** touches setup/fetch.rs, setup/components.rs, setup/tests.rs, 10 catalog/parts files, quake sounds.json, CREDITS.md,
+  scripts/mode-resources-check.py. A changed catalog fetch item needs a new copy staged + uploaded (bench mods-mirror/stage.py, upload.sh).
+
 ## Install 4 (integration, 2026-12-19 15:20-): merged into feat14 (--no-ff, all clean): modes-settings 3e4aff0d6, overlay-audit e0f0725b0,
 micspam2 bec3e30ba, srvmaps d1073e5ef, rehlds-ls11 1b8ed12f3, wktest 2cedbbea8. **Pin install-r60 84ea26186**, then **install-r60b 48f10f1b9** (+ modes-settings 7d9cdd988: dm_guns.ini, laststand.shop.ini,
 war3ft/items.ini as shipped files, their Rules tables; rerun g13a, modetables, mcp::, Rules Playwright on it), r60tests 35fe4e9c3 (overlay key text
@@ -46,6 +69,422 @@ back from the Windows VM; coordinator: next pin (with sidecar-fix, brain r13, ux
 Chromium 6/6, WebKit 6/6 - map pictures by <img>/fetch with the key, an ?overlay=1 page in the same context, 403 without, the MOTD token GET
 open, POST/short refused. Code read: guard_local is the only caller; overlay = same origin, no data_directory; no UI file loads
 /career-report; the phone's guard_lan untouched. Not run for real yet: a real overlay window's pictures, a real MOTD report (bench/person).
+## Brain r14 (owner approved, coordinator): ls-120r14 = r13 + the 9 ls-120fun sniper commits, built by a new agent (clean Windows build, sniper
+before/after sims, the r13 regression gates). Final review pin's brain = r14 once green; the Linux agent builds a clean cs-r14.so. r13's gates (for
+that agent): brainfix's own (crafted nav BR-1, crafted .lsp BR-3, ls_ride stoptest, fuzz c1/z1, dustwood, quick classic) + integration's (gord13
+regzez on zz-upd old/new; zp5ab x3 = 6 windows per brain on zm_ice_attack3; Practice sfrun all drills with the fixed bot-count harness; SUGDEAD;
+nights person16/personh/personcc; the voice gate; clean build + .text compare; Linux glibc_test).
+## FINAL REVIEW PIN contents (coordinator 2026-12-20 ~23:00, owner approved; agents send hashes): r64 cd3944f8c + (a) brain r14 published as
+the 2.0 brain release and foundation.rs pinned to it (sniper agent, once r14 green; the review build downloads it like a player's), (b) the 48
+mode downloads mirrored on dl.lonerstrike.com + app pointed at the mirror (catalog), (c) one more Tactics round: train T, mirage CT, contra CT
+(books), (d) ReHLDS ls12 with a clean firewall name, pinned; reviewfix (version 2.0.0, editor tour step, Career random-bot test, NEEDS-A-PERSON
+refresh); deck fix a9f90b099 + botfriends fix (naming agent); Linux checks + voice remake fixes. Slot order (added to F:\ls-buildslots\RULES.txt):
+integration, r14 brain, tactics, rest. Still no install on the owner's PC without the coordinator's explicit go.
+## r64 Practice (r23p, 22:55): all drills, refusals none, amx_errors [], kills pistols 45 / deagle 36 / awp 29 / scout 32. "15/14" = bot_quota 15,
+14 bots (humans never counted): regamedll cs_bot_manager.cpp:1096 caps bots at maxplayers - humans - 1 with bot_auto_vacate; the harness
+server is maxplayers 16 + 1 tester = 14 max (Play uses maxplayers 32, app_api.rs:1232). sfprac.py now prints "quota N: B bots + H humans (max M
+bots)" (old: sfprac-before-split.py).
+## Bench order (testbench_win, one VM at a time): winfix r64 pass -> rehlds12 a1a9b0f8996c86922 (~20 min, C:\wbtest-ls12 only, -nomaster +sv_lan 1,
+firewall prompt Name screenshot, cleanup + rule list before/after) -> Linux checks aea86394c2e45eeef switches NERV to Ubuntu (I tell each in turn).
+ReHLDS ls12 = ls11 3d97bc4 + CI cfaf17b (rcedit FileDescription "Loner-Strike game server"/"... HLTV server", ProductName Loner-Strike).
+## r64 track A cont.: SUGDEAD PASS (8 PASS / 0 FAIL), CRTGATE PASS (old crash reproduced 0xC0000005, fix loads, completion 227 ms). Quiet PC for
+timed gates: F:\ls-dev\c13\quietpc.ps1 raises F:\ls-buildslots\WAITING-integration and waits (<= 90 min) until no other agent's hlds under
+S:\ls-agents\ runs; r23vg.cmd calls it first and drops the marker on every exit (old: r23vg-before-quiet.cmd). tactics5 a0eca9d78b890e058
+(12 lanes, S:\ls-agents\tactics5) and the r14 agent hold off while it is up.
+## ReHLDS ls12 (rehlds12 a1a9b0f8996c86922): released 3.15.0.896-ls12 (tag cfaf17b = ls11 3d97bc4 + build.yml rcedit; CI 50747901378 green),
+zip 50118f3f..., hlds.exe 287601ac..., swds.dll cbf6379a..., engine_i486.so d22d6b61...; on GitHub + dl.lonerstrike.com. Pin rehlds-ls12-120
+3a1726b9f (foundation.rs only: REHLDS -> ls12, new LinuxFoundation 741d8ce250118f3f29745559). Merge after its cargo counts; r14's foundation
+commit goes on top. PC: unit 52/0, a2s 1/2/0 pass, bots kept over join/leave. Bench firewall shot after winfix (~01:30). Linux agent told.
+## winfix MOTD (r64 bench): blank white "Half-Life" window on the first join = Valve's stock HTML motd.txt sent before gm_pubserver's plugin_cfg
+sets motdfile to no_motd.txt (the local player joins first). Fix winfix-120 32f49dc39 (app_api.rs server_start_lines: motdfile before map; test
+the_first_join_never_opens_valves_motd) -> merged 70e222beb. Owner's PC (read-only check): same stock motd.txt, so installs 4/5 showed it too.
+Live check owed on the final pin's bench pass.
+## reviewfix a34156d005b4a237b (reviewfix-120, S:\ls-agents\reviewfix): PL-11 random bot in a Career night = real (bot_add raises bot_quota;
+a listed bot leaving mid-live gets a random fill, lsc_keep_teams re-add leaves quota want+1); fix gm_scrim 7451dff11 + ignored test
+career::localrun::local_night_bot_drop_real. Its 2 real nights (old/fixed) run on a copy of integration\game only after COOPCOACH in r23a.log
+(the person nights share HKCU Half-Life) and not while WAITING-integration is up.
+## Voice remake a61c78d7a0edd1576: GPU job since 22:59 (S:\ls-agents\voiceremake, ~4.5 GB VRAM then ls-tts-vk ~3 GB, Whisper CPU 3-6 threads);
+gpu-want handshake tested end to end 23:09 (off the card and F:\gpu-lock gone in 75 s); whole chain waits (<= 4 h) while gpu-want exists; GPU done
+~06:00-07:00, then pack + QC on CPU; pack hash comes to integration for the final pin.
+## Merged for the final pin so far (feat14-120): deck a9f90b099, botfriends b7483fb9c, MOTD 70e222beb, mirrormods dab6c5f15, ReHLDS ls12
+7999ade5a (rehlds12 cargo: filtered 81/0/10 ign; full 2576/0/125 ign, S:\ls-agents\rehlds12\cargo.log). r64 bots.config: 1241 passed / 18 failed (= 12 deck + 6 botfriends, both fixed
+above) / 87 skipped; botchat 16/0. r14's foundation.rs commit goes on 7999ade5a or later (told).
+## r14 CANDIDATE (ac353af8441220f8e): S:\ls-agents\snipe14\brain-e.dll sha256 b9a38cb4bc5ebb91d986cb25142bd71141a9fd6d4b2b9324c7f20fcde8d2b1f0
+(certutil checked), ls-120r14 ad2ea6b5 = r13 + 6 sniper commits (3 hurt-zone dropped) + enemy-AWP awareness (bot_ls_awp*, on by default). App
+commit snipe-120 181d544be (BRAIN_CVARS + docs/MCP.md + test, mcp:: 92/0). Forwarded to tactics5 as candidate. Coordinator: owner asked for
+the awareness too; ships on by default, BUT each switch (awp/_call/_peek/_nades/_lane/_trade) must show its own A/B gain, else off by default or
+dropped (and coordinator told). Merge r14 + snipe-120 after that + r13's gates green. A/B sims to ~02:00, then r13's gates.
+## winfix r64 bench gate GREEN (2026-12-21 00:30; ~/loner-strike-bench/WINBENCH-2.0-winfix.md "r64 round: install gate"): 1.1.0 Everything ->
+r64 -> Update all (17 parts x2), F3 mode groups, new career CXL/crests/roster, night 1 full 12 rounds + result page, auto radar, uninstall Put my
+game back 0 missing / 7 CZ navs (1 extra cstrike\demoheader.dmf = engine's, left by Stop-Process). Findings: MOTD (merged 70e222beb); report
+title cut at 31 bytes -> fixed here 539b05658 (report_title steps down; test the_report_title_fits_the_games_31_bytes; amxxpc clean on the PC,
+F:\ls-dev\tmp\ctitle; cargo runs in the final pin's gate). Bench -> rehlds12 (go sent 00:3x) -> Linux.
+## ls12 firewall proof (rehlds12, testbench_win 00:23): prompt reads "Loner-Strike game server", Publisher ReHLDS Dev Team
+(~/loner-strike-bench/rehlds12-shots/ls12-fw-prompt.png, seen); release hlds.exe 287601ac + windowless copy, -nomaster +sv_lan 1 port 27222;
+cleanup: 2 Cancel rules removed, inbound 278 -> 278, folder + task gone. Bench -> Linux agent (go sent ~00:35); winfix's final-pin pass later.
+## Career ways to play vs real nights (coordinator ask, 00:45): (a) Coach + bot caller = local_bench_real only (stops after 1 suggestion +
+timeout, ~103 s; r64 PASS), (a') co-op Coach host = local_coop_coach_real (caller "you", full night); (b) play + bot caller (UI/Quick default) =
+NO real night; (c) play + you call = local_nights_real full (r64 PASS 2128 s) but the stand-in never calls. Proposed for the final pin: (a) full
+night mode, (b) new real night with suggest/overrule, (c) stand-in "lets do <plan>" calls followed. Asked the coordinator for an agent.
+COORDINATOR: agent spawned (careerroles-120) for all three; REQUIRED in the final pin's person gates (not green without them). Its nights get a
+window from me that never overlaps person16/personh/personcc (shared HKCU Half-Life) or WAITING-integration.
+r64 person16 so far: NIGHTS PASS (scrim 1-11, match 0-7), COOP PASS, COACH PASS, BENCH PASS; inferno running.
+## Linux checks (aea86394c2e45eeef, 2026-12-21 ~00:50): clean cs-r13.so testbench_ubuntu ~/linuxchk/brain/cs-r13-clean.so 3eaf5ee0...ac6f1, glibc
+rc 0 (GLIBC_2.7); vs incremental only the build-info length (same-URL clean rebuild: .text/.data identical). SEC-H1 e2e from the PC all PASS
+(rotation save + old lsjail upgrade, remote 12/12, gamelimits real + sandbox_proof 0 FAILS, send-back, owner folders; logs
+S:\ls-agents\linuxchk\*.log). Temp SSH key 00:32-00:40 owner re-approved ~23:10 for this run, removed + verified. Merged linuxchk-120
+686a41cac -> dc672c3f6. Owed: brainfix's gates on the clean .so, Linux cargo + Linux-only halves, clean cs-r14.so, lsjail dd713677 back.
+## r64 WebKit (PW webkit 00:46): play-wk 420/3 fail/12 skip, botchat-wk 7/1, others 0 failed (czpass 5, left-out 2, overlay 8, hostux 218/30
+skip, uxc 33, stab-fix 71/1 skip, bot-unsaved 13, creator-tools 10, r4b15 11, global-look 15). Reds (rerun x3 alone, F:\ls-dev\c13\wkre64.cmd,
+r23-wkre.log): (1) botchat "Lines in" stays en: REAL (dirty for a render after Save -> switch asks) -> fixed f1b4797a6 (after() resets from the
+answer's status); rerun 3/3 pass = timing. (2) career-ia F-27 crest "access control" (blob URL in reruns, 3/3): writes are atomic + re-sent;
+WebKit crest sync + pageerror cause -> careernames a7156be2c9b50824d. VERDICT not an app bug: WebKit writes all 16 crests
+without a reload (valid 512 PNGs, no errors); WebKit raises "access control" pageerrors for CAUGHT fetches answered during a reload (9/10
+probe). Test-only crestsync-120 23afc4df0 (F-27 waits for 1+others /crest posts) -> merged 1043343ca; WebKit 12/0 x3, Chromium 24/0. (3) play-hub x2 "Importing a module script failed" (2/2, rerun 1/6):
+test-only (embedded assets; lazyPage reload-once) -> test waits networkidle before reload 1f1ebdedc; verify x10 on the final pin.
+## NIGHT-lock (2026-12-21 01:00, in RULES.txt): every real night takes atomic mkdir F:\ls-buildslots\NIGHT-lock (owner.txt), removed after the
+night + HKCU restore. After COOPCOACH: reviewfix a34156d005b4a237b (2 PL-11 nights) first, then careerroles a21fca542ae40a616 (3 nights).
+The FINAL PIN's person16/personh/personcc must take NIGHT-lock too (wrap them). r64 person16: NIGHTS/COOP/COACH/BENCH/INFERNO all 0.
+## careerroles a21fca542ae40a616 (careerroles-120, local 571a2f728 so far): REAL bug fixed there - gm_botchat heard_line returned before
+gm_tactics when "Typed chat" or "Bots answer your chat" was Off, so plan calls/suggestions/overrules did nothing for those players; (c) proves it
+with gm_botchat_humans 0. Runner S:\ls-agents\careerroles\night.ps1 (after COOPCOACH + reviewfix's NIGHTEND, NIGHT-lock). r64 personh PASS.
+## Brain plan change (coordinator ~01:15, owner approved smarter bot callers): a callers agent builds ls-120r15 on r14 + app branch callers-120
+(Career caller experience, calling-read display). FINAL brain = r15 if it passes, else r14. The sniper agent publishes ONCE from the final brain
+(holds the release + foundation.rs pin until then). Tactics proofs must land on the final brain. Final pin later. (Sniper + tactics5 told.)
+## Linux checks cont. (~01:30): Linux cargo compile rc 0 (test profile, debuginfo off: full debuginfo OOMs the 7.7 GB VM); Linux-only halves 2/2
+(an_old_fence... + server_files_are_never_read_through_a_link_out), remote:: + gamelimits:: 43/0; whole suite 2609/5/127 ign -> 5 test/check-only
+Linux issues fixed in linuxchk-120 69ac477eb (remote read_all grouping, hostile tar name written raw, mode-resources-check vendor case, crash
+test started=now, sys test binary replaced by own run) -> merged here; 5/0 on Linux. brainfix gates on clean cs-r13.so 3eaf5ee0: c1/st/q1/
+n1/n2/p2/z1/d1 all END ALIVE, 0 crash lines. Next: Linux .deb (release thin LTO) + app checks incl. ls12 hosting.
+## r64 COOPCOACH 01:34: local_coop_coach_real PASS (de_inferno, overtime, 10-13, 2498 s; host watched, friend in the clan's lines, live at
+start). All r64 person nights green. Night agents (reviewfix, then careerroles) may start under NIGHT-lock. Track A now waits for track B (editor).
+## r64 track B end 01:53 (GENREF 0). VOICE GATE NOT RUN YET: first start 01:53 passed quietpc by mistake (Get-Process can't read other sessions'
+paths; 25 hlds ran: tactics5 12, callers15 11, snipe14 2) -> stopped my own tree by PID 01:54, lock released, gpu-want deleted, log kept
+r23-vg-aborted1.log ("VG 0" in r23a.log is the guard's code after the kill, NOT a pass). quietpc now uses CIM ExecutablePath (unreadable = busy);
+r23vg exits NOTQUIET (10) instead of running if not quiet in 90 min. Rerun task r23vg2 started ~02:00 with WAITING-integration up. Editor sweep
+(r23ed.cmd, per-pin outputs) after the voice gate.
+## r15 CANDIDATE (callers a226b5c39328e398e): ls-120r15 e97fa40a, S:\ls-agents\callers15\brain-d.dll sha256 e26a9679...0bd6 (clean fresh-clone
+MSBuild); app callers-120 3207ddd6d (off feat14 02894a005; career:: 443/0, Playwright career 196/0, gm_people amxxpc clean). Not final: r13/r14
+regression proofs owed. Its runners hold on WAITING-integration (servers stopped for the r64 voice gate).
+## r14 A/B (interim ~02:10): awareness works on its own measures (dry peeks 4.28 -> 0.68/rnd, blind long shots ~halved, fps = r13c); trade shows
+nothing yet (-> default 0 if round 2 agrees). REGRESSION SUSPECT in the sniper commits (awareness off): still visible AWP targets hit 61->40%
+(500-1000 u), 51->30% (1000-1500 u), kills/holder-round 0.76 -> 0.57 (~1.7 SE); shot choice not aim. Bisect queued (edge / offangle / "shot now"
+gap exception in 31e42aba/b0121426). r14 not final until settled; r15 (callers) told to rebase onto r14's final.
+## r14 fix candidate brain-h: ls-120r14 f128fe74, sha256 3b6de915...a431. Root cause: hold-fire settle timer counted time held at a wall/edge,
+so shots fired with the view still turning/knocked (still visible 500-1500 u: r13 80% n=30 vs r14 54% n=134; bullet stray median 10 vs 5.5 u).
+h: timer restarts while blocked/edge; flinch settles (bot_ls_snipe_flinch on); bot_ls_snipe_gap switch (on); trade default 0; ls_snipe holdtest.
+A/B r13c / g-off / h-off / h-no-flinch queued, then ablation round 2, gates, Practice. snipe-120 BRAIN_CVARS must gain flinch/gap/trade defaults.
+## r64 VOICE GATE GREEN (r23vg2: QUIET 02:41 after 46 min, lock TOOK, VGEND 03:17; HELPERS OK x5; vg-<cfg>23.log): Mg questions 8 heard/7 asked/7
+replied (r63d 8/4/4), Bog + Rnog chat medians 997/868 ms (r63d 1024/886), Lang out loud 1850 ms n=1 (r63d 8583: the watch item better), Cpu
+8/7/7 typed 7 (r63d 8/6/6), server fps median 250 everywhere. NOTE my 01:54 abort stopped the owner's tester and the rerun saved it as "not
+running" -> left off; restored 04:35 (testerctl start, tester hlds back). Editor sweep r23ed started 04:36 (outputs pwed13r23s/r23w).
+r14 brain-h A/B: hit rate restored (500-1000 46%, 1000-1500 39% vs r13c 41/39; old g 16% at 1000-1500), kills/holder-round 0.73 vs 0.77;
+flinch never triggers -> default 0; ablation round 2 to ~05:45, then final defaults, clean build, gates, Practice.
+## r14 FINAL CANDIDATE ls-120r14 c380be7f, brain-i sha256 0d484a8717e2...191e4d (clean). Per-switch A/B pooled (dust2/inferno/aztec, 27-31
+rounds/arm): call ON (dry peeks 0.63 vs 1.67); peek OFF (no gain, AWP deaths 2.74 vs 2.03 worse on all maps, kills 9.52 vs 7.77); lane OFF; trade OFF;
+nades 1 but inert without peek; flinch OFF; edge/offangle/gap on. App snipe-120 c52673be6 (all switches + defaults; mcp:: rerun in flight).
+Gates + Practice + final-vs-r13c pair running (ETA 06:45 / 07:10). Coordinator told: owner's peek/lane/trade asks are off in 2.0 (no gain).
+## r64 EDITOR SWEEP (outputs S:\ls-agents\integration\ed13\pw-sweepr23s.out / pw-webkitr23w.out, pwr23s.log / pwr23w.log): Chromium 643/0/25 skip
+(r63d's 19 gone); WebKit 65/3/1: NEW classes-studio:432 (rg-view stays "playing"), classes-studio:477 (status stays "Press play"),
+editor-insights:253 (access-control pageerror on editor/state?wait long poll). r63d's 4 WebKit reds fixed. Asked the coordinator for an agent
+(real-bug check first). r64 ALL steps done; report sent.
+## tactics5 interim (~06:00): branch tactics5-120 12ae42735 + 3063624ef (net: de_train.lsp only). train T candidate passes on r13c (gun book =
+5 "Demo:" plays; plain vs book 64.4 vs 65.8 over 478/479 r). mirage CT + contra CT keep the fallback: a null CT plan is already 15.7/10.9 worse
+than plain -> cost is the brain's CT plan mode, not the books (suggested brain look; coordinator told). Final-brain proof (480 r/arm, ~75 min)
+on r14-i once its gates are green, rerun if r15 becomes final. Merge only after the proof on the final brain.
+## callers (06:10): r15 rebased on r14 c380be7f. CT plan-mode root causes found: Rotate judged sites by bomb zone only (CT spots outside the zone
+-> everyone rotated on fakes; now nearest site); plan bots never paired for trades (new bot_ls_plan_pairs); new switches bot_ls_plan_rotate/_fallback/
+_cthold/_ctposts/_trade. 14-lane mirage/contra ablation (tactics5 protocol) to ~07:45 (asked <= 10 lanes until r14-i gates end), then defaults,
+clean build, r13/r14 gates + chemistry recheck ~09:30. Caller A/B: sharp callers T win 61.0 vs 56.2 (480 r). Chemistry v1 made high-chem LOSE
+~8 pts -> softened, recheck. Old r15 hashes void.
+## r14 FINAL CANDIDATE NOW brain-k: ls-120r14 4af2a135 (clean), sha256 824d2bd893a2e72e063018d9d2c790042089dcfa0b0818d25a9f15d77cdc3a84; supersedes
+brain-i (its gate results void). Security: CNavArea::Load rejects area IDs > 1,000,000 as corrupt .nav (covers m_nextID wrap + ID-sized tables;
+the flagged s_areaIdx table is only in the awp2 redesign branch ls-120r14-awp2 b1d9ba4a / brain-l e85c1997, which also got a table guard).
+Gates on k rerunning (+ crafted IDs 0xFFFFFFFF / 0x10000000 / 900000), ETA 06:40; Practice + pair ~07:30. Callers told to grep r15 for ID tables;
+Linux agent rebuilds cs.so on 4af2a135; tactics5 restages on k.
+## awp2 (coordinator): the redesign of peek/lane/trade (nades via peek), owner-approved in principle; each must prove its own per-switch A/B gain
+to go in on top of r14 final (r15 rebases); else stays off. Before ANY awp2 merge: its s_areaIdx table carries the size_t guard (not only the central
+Load check) + crafted-nav test (0xFFFFFFFF / 0x10000000 / 900000 / huge sparse top / >10,000 areas) + r13 gates. Sniper agent told.
+## r14 FINAL CANDIDATE NOW brain-n: ls-120r14 761833f3, sha256 2867c0ba1c8824c366f0812bfa2f4158dd7c21da2f384b580aff4661a5a9e70d (supersedes k).
+zp5ab on k found a real r14 regression: stuckspots 2/1/1 vs r13c 0/0/0 (ice_attack3 1720-1750 110): LsAwpDied lacked the zombie-mode guard (a
+human's AWP kill taught zombies AWP spots -> jiggle-peek -> stuck). Fix: one Mode() check (LsFight, not solo/ZP/ZE) on every awareness entry.
+k partial: dustwood zombies won both, glacial r14 humans out 2/2 (12), errors/dumps 0. Gates on n: ETA 07:05, Practice 07:25, zp5 x6 + pair 08:10.
+awp2 rebased on n: 4103d7f8 / brain-o 37f1d5a9 (crafted navs + A/B after). tactics5 restages on n.
+## webkit3-120 c087c6f62 merged -> 2649778f1: REAL bug - Test range playback capped 50 ms/frame (slow motion below 20 fps; Class/Weapon Studio
+range; WebKitGTK without GPU) -> real time, stalls > 0.25 s cut (5e480cf53); editor-insights:253 test-only (build() waits for quiet; editor-sync
+covers a cut long poll). webkit3 now on studio-3d small x3 (Chromium, fail without the branch too) + ContentBrowser.tsx:784 missing .catch.
+COVERAGE GAP: ~115 of 249 spec files are in NO gate list (only the default playwright.config / tools-dev runs them): studio-*, weapons-*,
+range-*, skin-*, most editor-*, tactics*, community-*, callouts, radio, send-modes, local-key, qa4-*, ... Proposed to the coordinator: the final
+pin adds the full default config (large+small) + LS_WEBKIT_ALL=1 WebKit, with an agent to triage reds.
+## FULL-SUITE BASELINE (coordinator: required gates for the final pin, 0 unexplained failures): F:\ls-dev\wt-120lf synced to feat14 2649778f1
+(38 files, blobchk 0 differ, TREE-AT). F:\ls-dev\c13\fullbase.cmd (task fullbase via F:\ls-dev\mk20.ps1 = 20 h limit, guard): slot1/2 ->
+cargo test --no-fail-fast into target-gn (tn-base.log), release slot, then S:\ls-agents\integration\ed13\pwfull.ps1 -Runs "full wkall" -Tag base
+(copy of pwed13: default config, every spec large+small -> pw-fullbase.out / out-fullbase; then LS_WEBKIT_ALL=1 every spec webkit ->
+pw-wkallbase.out / out-wkallbase; log pwbase.log). First start 06:47 stopped by me (mk.ps1's 6 h limit too short), restarted 06:5x.
+Lists by area go to the coordinator after each pass (it spawns a triage agent).
+SHARDED (coordinator): after the cargo step, pwfull.ps1 now starts guarded 20 h tasks sh-<kind><i>of<n><Tag> (cmd files in
+ed13\sh\) running ed13\pwshard.ps1: Chromium full 3 shards (K 1-3) + WebKit all 2 shards (K 11-12) side by side, each with its own tools-dev
+(port 8510+K), Vite (5510+K, own cache/config), game copy (robocopy hl13 -> ed13\sh\<name>\hl), app dir and outputs (ed13\pw-<name>.out/.log,
+sh\<name>\out). The FINAL PIN runs the same way from the start. First failing list goes out as soon as any shard ends. FYI: a Windows Firewall notification dialog process
+(rundll32 FirewallControlPanel, PID 16912) has been open on the PC since 2026-12-19 06:55 - not from tonight.
+## careerroles-120 0566f74cb MERGED -> 9ab799dd8. All three ways-to-play nights PASS on the PC (r13c, NIGHT-lock, guard, HKCU unchanged):
+(a) local_bench_night_real (= local_bench_real + LS_BENCH_FULL=1): Coach on Spectator, bot caller, scrim 12 rounds, 6 suggestions + 2 overrules
+(typed/voice/overlay), calls 6/5/2, half-time notes, teamcheck; (b) local_botcaller_real: anchor + bot caller, 7 spot calls, 22 picks, 4
+suggestions/answers, 1 overrule; (c) local_nights_real: every "lets do" (typed, voice, with Typed chat / Bots answer your chat Off, overlay Call
+it) -> "Running <plan>." and picked. Real bugs fixed: gm_botchat heard_line skipped gm_tactics when chat options Off (tactics_offer); caller lines
+lost at round start (ls_botsay.inc: put off + verified retry, gm_tactics + gm_scrim); gm_extras "ask host" on dedicated (test-only localinfo).
+FINAL PIN person gates add: cargo test local_nights_real / local_botcaller_real / local_bench_night_real -- --ignored --nocapture (README),
+each under NIGHT-lock, on the final brain + the pin's plugins. REQUIRED.
+## r14 next final candidate ls-120r14 8d9e9473 (security MEDIUM): nav_file.cpp prunes links/approaches/encounters resolving to nothing,
+links to ID 0 or missing areas = corrupt, null checks in the other nav-load loops. Found: a nav with one area ID 900000 crashed brain-n (null
+links; stock loader, likely r13 too - r13c run queued). brain-n gates: fuzz/ride/lsp/crafted navs alive 0 dumps; dustwood r14 no round end in
+window (more stuck) + zp5ab 1/0/1 vs 0/0/0 -> longer same-session A/B required before "noise"; holdtest 0/6 in 3 of 6 runs -> cause owed.
+Build waited for a slot 07:13 (callers15 held 2 slots for sims) -> asked callers15 to free one. Full-suite shards (5) running since 07:03.
+## callers15 freed slot3 (keeps slot1 only). r15 candidate pre-rebase: 92053525 / brain-fin2 a3fae8b5; app callers-120 dce21260c (mcp:: 92/0, 8 new
+switches, bot_ls_plan_rotate default 0 - ask why in its final report). Rebases onto r14 8d9e9473 when built.
+## r14 FINAL CANDIDATE NOW brain-r: ls-120r14 c1cbb411, sha256 15bc1ec06bf118edd4131a34f5f1716071dda855d8e6cab4968d68de4edb3cba (supersedes n; q
+never built). = n + nav-load MEDIUM fix (8adeb8a2 + 8d9e9473: prune unresolved links/approaches/encounters, ID 0 / missing = corrupt; other
+GetNavAreaByID users null-checked) + holdtest harness fix (c1cbb411: crouched sniper teleported mid-air, AWP air spread 0.85 -> stood on the floor;
+timing 18/18). Gates on r: ETA 08:10, Practice 08:30, pair 09:00, ZE dustwood long A/B 09:10; r13c on the crafted navs (pre-existing?). Forwarded
+to callers15 (rebase r15) and tactics5 (restage); sniper tells Linux.
+## r15 rebased on brain-r: ls-120r15 93767235, S:\ls-agents\callers15\brain-fin3.dll sha256 f7698246e562a93742a8a4bd98792e3769b0ed0fbe1b749add550460aad4d11c.
+Gates (r14's set, A = brain-r, B = fin3) from 07:25, ETA ~08:50; callers cut to 10 lanes + 1 gate server on slot1 for brain-r's perf gates;
+Practice on fin3 after. tactics5's r15b screen on fin3 from 08:15 (8 lanes).
+## webkit3-120 82fca89cc MERGED -> 8256911ec: e26d594ef test-only (studio-3d small: Weapon Studio folds its list behind a sheet button at <=1180 px;
+Chromium 24/24 x3, WebKit 4/4); 82fca89cc APP fix (ContentBrowser sprite/sound details failures handled: "No preview: the app couldn't read this
+sprite."; new editor-content test, 6/6 Chromium, 4/4 WebKit; adds an editor.json key -> i18n checks in the final pin). FOR TRIAGE LIST: editor-content
+:41 (drag a model onto the map) and :83 (sprite details > 5 s, badge stuck "Checking...") fail in WebKit on old code too, in no gate.
+## brain-r core gates GREEN (~08:15): fuzz classic+ZE, lsp, ride 5/5, crafted navs (big/NaN/0xFFFFFFFF/0x10000000/900000/sparse/link-0/link-missing)
+alive 0 dumps 0 errors; r13c CRASHES (0xC0000409) on ID-900000 + link-missing navs = pre-existing, fixed in r14. holdtest 36/36. Same-session ZE/
+zombie: glacial 2/2 escapes both; dustwood 360 s no round end both, stuck 26 vs 31; zombie stuck 0 vs 3; zp5 r13c 0/1/13 vs r14 1/1/0; frame times
+in line. Pending: 3 more zp5 pairs, dustwood 600 s x2, Practice, r13c-vs-r pair (to ~09:20). tactics5 GO given for train T on brain-r.
+## FULL-SUITE triage agent spawned by the coordinator (branch fullsuite-120, S:\ls-agents\fullsuite, own ports) with the interim list (A config
+skips: deck/site-*/walk-flows/local-key; B studio-3d fixed; C ~25 specs + editor-content :41/:83 WebKit). Updated lists go to the COORDINATOR
+(it forwards); the agent may send hashes directly.
+## FULL-SUITE FIX (08:21): pwfull.ps1 gave both WebKit shards K 10 ("10 + $i" in a PS array literal) -> one tools-dev/Vite/game copy shared,
+2nd shard's servers failed to bind (found by triage agent ac2091000f3013ba7). Fixed "(10 + $i)", both WebKit shards stopped by PID, outputs kept as
+pw-wkall{1,2}of2base-sharedK10.*, relaunched 08:21 on 8521/5521 + 8522/5522 (binary 692E6F3FA623 = 2649778f1's test build). Interim WebKit-only
+reds VOID. Chromium shards (K 1-3) fine.
+## FULL-SUITE harness fixes 2+3 (triage agent): stray specs in wt-120lf (not in git) moved to F:\ls-dev\c13\stray-tests\ (audit4/audit4.spec+config,
+c10-shots.spec, zz-tactics-real.spec: 22 baseline reds VOID); zz-*wk configs stay (track B, config only). editor-checks-webkit launches WebKit under
+large/small -> pwshard now uses F:\ls-dev\pw-all (junctions: F:\ls-career\pw chromium/headless/ffmpeg/winldd + F:\ls-dev\pw-wk webkit-2388).
+FINAL PIN: before its run, check wt-120lf has no untracked spec files (git ls-files vs dir).
+## r15 FINAL SET (callers): ls-120r15 93767235 (9 commits on r14 c1cbb411), fin3 sha256 f7698246...d11c; app callers-120 dce21260c (career:: 443/0,
+Career PW 196/0, mcp:: 92/0, 8 new switches). Switches: caller_read ON (poor calls T 15.4->5.6%, CT 15.6->8.1%; T win +2.8 noise), chem ON (+8-11 T
+win), plan_rotate default 0 (off better: mirage 51.7 vs 39.2, contra 37.5 vs 33.6), plan_pairs 0, fallback/cthold/ctposts/trade = r14. Gates fine
+(0 dumps/errors). OPEN before r15 final: dustwood frame-time pair 144/2 vs 372/7 (which side?), Practice weapon kills fin3 < r13c (28/29/24/25 vs
+45/36/29/32) -> brain-r vs fin3 back to back. CT plan mode on mirage/contra NOT closed (coordinator's call: trace A/B or fallback as follow-up).
+callers-120 merges only once the final brain is decided.
+## r15 follow-up: frame times A=brain-r / B=fin3: dustwood 372/7 (r14 single hitch) vs 144/2, others in line -> no r15 regression. Practice brain-r vs fin3
+back to back running (~50 min). Coordinator asked chem retuned to ~2-4 pts at full chem (+8-skill zero-chem recruit must beat an average long-time
+teammate) -> new r15 hash coming with its own A/B; final brain decided on that build.
+## brain-r results (~09:00): Practice p14r2 all drills ok, kills awp 32 / scout 23 / deagle 30 / pistols 19 (r23p r13c 29/32/36/45; PC much busier
+now -> r13c vs r ON THE SAME COPY back to back required). Final pair r13c vs r (dust2+aztec): AWP kills/holder-rnd 0.73 vs 0.72, blind long 6% vs
+19%, long hit 33 vs 25%, still visible 500-1000 u 43% vs 70% (n 44/30) -> awp_india A/B queued. Dustwood 600 s pair 1: r13c humans 2/2 vs r14
+zombies x2 then humans; zp5 6 pairs kills r13c 60 vs r14 30 (round ends similar, stuck similar) -> 6 more alternating pairs; asked for an explanation
+if it holds. PC load 09:0x: CPU 77%, commit 58/73 GB (voiceremake 14.2 GB, my shards 4.8 GB). r14 final not settled; ETA ~10:30.
+## 09:18 SHARDS SUSPENDED (coordinator: brain correctness first): F:\ls-dev\c13\shpause.ps1 -Do suspend|resume|list (NtSuspendProcess on the
+pwshard children: Playwright, browsers, node/Vite, tools-dev; 59 of 68). Asked voiceremake to pause design.py (~5.6 cores) and the sniper agent to run
+its deciding same-session A/Bs now (awp_india still-target, zp5 x6, dustwood 600 s pair 2, Practice r13c vs r on one copy). RESUME the shards when
+it reports done (expect a few timeout reds on the tests in flight at the pause: rerun those). The 500-1000 u still-target gap must be explained
+before r14 is final (coordinator).
+## voiceremake (09:2x): design.py + chain pinned to 2 cores (affinity 0xC000) for the brain A/Bs, GPU continues; restore when integration says.
+Pack 2e not built: 139/160 kid/old voices have passing references; gated pack + upload + hash ETA ~15:00-16:00 (cap may slow it a little).
+## tactics5 report: tactics5-120 6b65d035b (off feat14 72d9969cc; de_train.lsp -31 "book t gun" lines + de_train T PROVEN in era.rs + playbook.rs).
+train T PROVEN on brain-r (sha checked per arm): book 63.1% vs plain 61.0% T win (477/477 r; SE 3.1; bar <= 5 worse). mirage/contra CT keep the
+fallback. Merge HELD until the final brain is decided (r14-r: merge as is; r15: rerun ~70 min first). Cargo tactics:: / career::playbook in the merged
+gate. fin3 mirage/contra screen running.
+## fullsuite-120 interim (triage ac2091000f3013ba7; 19 local commits eb80a5eef..8578543b7 on 612f52a0b, NOT final): real fixes - spray font scan
+1 GB/24.5 s -> name tables 0.3 s (425145f53), FontPicker 9.7 s freeze -> 0.2-0.4 s (fac5d06a1), terrain dabs follow the clock (be5f7d032), .tl-check
+contrast 2.30 -> 3.17 (3e43ccf77), navfix text (eb80a5eef), radar "Writes North up" keys (e992601c4); 14 test-only. Open: 595 idle spinner
+animations (WebKit editor 14 fps idle), studio-cap-edit x3 + studio-final-perf (Chromium), default-config skips + fixtures.config, new shard reds.
+Merge on its FINAL hash only.
+## r15 Practice A/B (callers, same load, brain-r 09:13-09:37 then fin3 09:37-10:02): drills identical, 0 AMXX errors; weapon-mode kills r vs fin3
+pistols 24/20, deagle 22/26, AWP 48/29, scout 12/29 (total 106/104), swings follow each run's bot-quota ramp -> noise, not an r15 drop
+(S:\ls-agents\callers15\prac\run\p15r.out, p15fin3b.out). NOTE: Practice weapon kills vary ~2x run to run -> not usable as a brain bar alone.
+Chem retune candidate fin4: r15 de51afe2, sha256 41a6ca84b4d8faf3bb4dd6c626fd6e59280074ef2e5f067cd10b03237f70168a, A/B results ~10:40.
+## brain-r deciding A/Bs (quiet PC, same session, alternating): awp_india still-target 500-1000 u r13c 39% (n28) vs r14 42% (n31), 1000-1500 34 vs 40%,
+all-shot 30.4 vs 30.5%, blind 16 vs 5%, AWP kills/rnd 9.46 both -> the dust2/aztec 43 vs 70% gap = bucket shift (r13 fires edge shots blind; r14 holds
+them -> marginal visible shots) + small n; pooled 500-1000 all-shot 42 vs 42%. zp5 12 pairs: kills 96 vs 81, round ends 36 vs 31, stuck 22 vs 11,
+per-pair 5/6/1 -> noise (ZP paths match r13). Remaining: Practice r13c->r (10:45), dustwood pairs 3-4 (10:36). Shards still suspended.
+## r15 CANDIDATE fin4 (supersedes fin3): ls-120r15 de51afe2 on r14 c1cbb411, S:\ls-agents\callers15\brain-fin4.dll sha256
+41a6ca84b4d8faf3bb4dd6c626fd6e59280074ef2e5f067cd10b03237f70168a. Chem scaled ~0.3: T full/CT none vs swap 61.2 vs 59.1% (480 r/arm, 4 maps);
+recruit test (+8 skill, chem 0 vs mates at 100) recruit's team still ahead (dust2 54.6 vs 53.3, inferno 63.3 vs 59.7). Gates on fin4 (A = brain-r)
+10:57 -> ~12:20. CT plan mode: contra null follows trade partners less (LsPlanNoTail at assignment stopped every follow) -> fix on SEPARATE branch
+ls-120r15ct f1107768 (brain-ct1 af43ed63...), A/B ~12:20; fin4 is r15 unless ct1 proves out before the pin.
+## tactics5 fin3 screen (239/240 r per arm, T win plain vs book): mirage CT t5md 55.2 vs 58.8 (book 3.5 worse, inside the bar, one wave = screen only);
+contra CT t5ca 50.6 vs 70.3 (book 19.7 worse: bomb down 73-81% vs 47-56%). Branch 6b65d035b unchanged (only train T proven). On the final brain:
+train T rerun + mirage CT proof on t5md (480 r/side) + contra CT if ct1 changes it. Nothing of tactics5 running now.
+## fullsuite-120 candidate b9814dc8f (32 commits on 612f52a0b; verification run going, FINAL hash to follow). New real fixes: e864d9379 595 idle
+Content Browser spinners (WebKit idle editor 14 -> 61 fps), 7c22acd3d empty Studio canvas press takes the keys (Ctrl+A/Z/V), 15a8f7f3e node list
+cursor follows real mouse only (WebKit Enter opened a folder), d27e219fd Creature Studio Try-it box 2 px overflow at 1024. Default config ignores
+deck/site-*/walk-*/local-key + 4 fixture specs -> tests/fixtures.config.ts (LS_DEV_BIN = the shard's ls_dev.exe). pwshard.ps1 now runs fixtures.config
+after shard 1 of each kind (old: pwshard-before-fixtures.ps1). WebKit on Windows reports a Mac UA and no media requests (specs say so).
+## brain-r DECIDING RUNS DONE (~10:55): Practice same copy r13c vs r14 pistols 33/43, deagle 34/30, AWP 10/27, scout 30/32, drills match, 0 amx errors.
+ZE dustwood 4 pairs x 600 s: escapes r13c 4/6 vs r14 3/9 (Fisher p ~0.3), stuck 200 vs 183; glacial both 2/2. Only ZE difference: sniper hold-fire
+order for human scout/AWP holders. Offer: 1-line LsSnipeHoldFire uses r13's order in ZE (rebuild + ZE gates/fuzz ~1 h); recommended to the coordinator,
+its call. Linux clean cs.so for brain-r addd152c... Shards RESUMED (shpause -Do resume). Voice remake at 6 cores until r15 gates end (~12:20).
+awp2 A/B on brain-s running (off the final).
+## COORDINATOR: take the ZE-only hold-fire change (mode check; classic + other modes keep r14's order). Prove ZE = r13 (ZE gates + ZE fuzz + dustwood
+pairs if time), classic unchanged (holdtest 6/6), clean build -> new r14 final. r15 rebases: clean build + ZE gates/fuzz on its own final build
+only (its other gates on brain-r stand). Sniper + callers told.
+## Full-suite Chromium shards 2+3 ended 11:11 (59/60 failed; ~35 own-config/stray each, rest on the triage list). New reds -> triage verdicts (no app
+bugs): career-ia F-27 small = load timing (16 crests drawn one by one; poll 5 s -> 30 s, 61020abc3); editor-coverage-commands Quad small = my 09:18
+suspend (in flight, timed out in setup; 17 "did not run" = its serial followers; rerun queued); studio-overflow :59/:93 small = stale test (Weapon
+Studio list behind .ws-switch <= 1180 px; open at 1440 then sweep). Final fullsuite hash after its runs.
+## Linux checks (~11:30): .deb from 69ac477eb (feat14 855b3854f + its 2 commits) on Ubuntu 22.04 X11 PASS: Update all (CS 25 + CZ), mode groups, New
+career (crests, CXL, WCG, Cup), Game Mode Studio Make it mine, auto radar, borderless. ls12 hosting: engine d22d6b61, -nomaster +sv_lan 1, a2stest ALL
+PASS (9 bots), real client join, bots leave/return, 0 Steam kicks, watchdog knock 18/18, Metamod-P GLIBC_2.4 OK. FOUND (real, Linux GNOME/X11): overlay
+on F9 doesn't take focus when shown again (tao drops set_focus before show) -> first fix f830ed5bb NOT to merge; second approach (_NET_ACTIVE_WINDOW)
+testing. Bench: ~/.profile cargo line guarded (GNOME never started before), QXL crashed Xorg twice. Linux r14 builds follow the r14 agent
+(latest ec453f2d -> 1c96a7e0...).
+## Full-suite CHROMIUM PASS COMPLETE (11:22): shard1 1210/35/33 skip, shard2 1242/58/42 skip/17 dnr, shard3 1023/59/67 skip; all reds classified
+(stray / own-config / triage list); new from shard 1: extras.spec :171 (own extras.config, in no gate) -> triage. WebKit shards (rerun from 08:21) running.
+## triage update: extras :171 = suspend artifact (screenshot timeout while suspended; 42/42 x2 at large/small/WebKit; stays under the default config).
+editor-content :41/:83 WebKit: Playwright WebKit (Windows) drops the app's own drag MIME types -> the view also accepts drags known to come from the page
+(422aba114; editor-content + editor-kits 48/48 x2). studio-overflow fafcb25f4 (4/4). studio-cap-perf 400 WebKit timed out once under load -> rerun.
+## CT plan-mode VERDICT (callers): contra plain 51.3/30.0 (identical arms!), null fin4 45.0, null ct1 49.6/45.0, book t5cd 33.6 (plants 78% vs 58-68%);
+mirage plain 55.5/43.3, null fin4 42.0, null ct1 39.2/40.0, book t5md 36.7. Null CT plan within plain's spread -> no plan-mode brain bug left;
+ct1 no gain -> NOT included (ls-120r15ct side branch); mirage/contra CT stay on the fallback (book content). Method flag: identical arms differ up to
+21 pts at 120 r -> pool 4+ lanes, report per-lane, investigate outliers (tactics5 told). r15 = fin4 rebased onto r14's ZE head.
+## LANE NOISE explained (tactics5, 72 arms): no harness cause; rounds streak within 15-round halves (after 3 T wins next T 71.5%, after 0 45.5%) ->
+120-round arm SD ~6.6 not 4.5; binomial SEs understate ~1.5x. RULE for every win-rate A/B: pool 4+ lanes, report per lane, SE over halves
+(S:\ls-agents\tactics5\clusterab.py t|ct plainDirs bookDirs). train T still passes (book +2.1, SE 4.7). r14 switch decisions stand (own measures /
+AWP deaths). r15 bot_ls_plan_rotate default flip (mirage 51.7 vs 39.2, contra 37.5 vs 33.6 at 120 r) is weak under half SEs -> proposed recheck.
+## COORDINATOR: callers reruns bot_ls_plan_rotate on/off (4+ lanes/arm, clusterab.py half SEs) in parallel with r14 ZE gating; off clearly better -> 0,
+noise -> r14's behavior. Same rule for any other r15 default resting on win rates. Callers told.
+## tactics5 CT book round (coordinator ask) on brain-r from ~12:00 (12 then 8 lanes; reruns on the final brain): contra book lets T plant A 43-45% vs
+32-34% plain (A holds forward at te6/alow); new variant = holds on their site + crossfire within 450, mid stays, no posts, eco stack out. Waves:
+mirage (plain/site holds/MD x4), contra (plain/site holds x4), done ~14:30; pooled 4 lanes, half SEs; PROVEN commit only if a side passes ON THE FINAL
+BRAIN (final != brain-r: r14 ZE head + r15).
+## Linux overlay focus FIX merged: linuxchk-120 ebd2e576b (replaces f830ed5bb) -> 4c29074a9. overlay.rs focus_now_linux: present on the app thread,
+then pager-style _NET_ACTIVE_WINDOW via x11-dl once mapped; Linux-only deps gtk/gdkx11 0.18, x11-dl 2.21 (already in the tree via tauri/tao);
+non-Linux stub. Proof (deb, LTO off): GNOME X11 3/3 F9 focused + Esc returns; GNOME Wayland (XWayland) 3/3. Linux r14 ec453f2d .so 1c96a7e0...
+smoke + 4 crafted navs alive. Linux agent done with NERV; Ubuntu left up (paused jurassic agent); winfix's final-pin pass needs the Windows switch later.
+## r14 FINAL = ls-120r14 ec453f2d, brain-t: Windows sha256 50407434ffe3e7e47bc013c97d7fc9d6920bf7ce8ad6e1ed77d518dfb02cb874; Linux clean cs.so
+1c96a7e0dfea0c96bc23a98f62437e135e47507703dab6f56899fe4f37f84b16 (glibc rc 0). = c1cbb411 + ZE-only hold-fire (r13 order). ZE vs r13c same session:
+0 dumps/errors, glacial 2/2 both, dustwood 600 s x3 r13 4/6 vs t 2/5 (p ~0.6, code = r13 in ZE), ZE fuzz alive. holdtest 5/5 (6th refused: overlap)
+-> 6th requested. brain-r's other gates stand. Linux smoke 12/12 alive. r15 (fin4) rebases onto ec453f2d -> clean build + ZE gates/fuzz -> final brain.
+awp2 A/B on ec453f2d resumes (~2 h). Release held until the final brain is named.
+## Full-suite WebKit shard 2/2 ended 12:16: 813/68/49 skip. New -> triage: field-look :77/:103 (goto interrupted by a 2nd navigation), sim-replay-qa4
+x4 (launches Chromium in the webkit project; old pw-wk path -> harness, pw-all fixes), studio-keys-after-delete :12 (60 s wait), studio-ux :170 (count
+0 vs 1), studio-v3 :227 (8 vs 9). Rest own-config/stray/known. WebKit shard 1 still running.
+## triage verdicts WebKit shard 2: field-look = Vite cold-cache reload (harness; passes warm) -> FINAL PIN shards must start with a WARM vitecache
+(copy a warmed cache into each shard's vitecache before the run, or a warm-up page load before Playwright); sim-replay-qa4 = harness (pw-all);
+studio-keys-after-delete = predates 7c22acd3d, rerunning; studio-ux :170 + studio-v3 :227 REAL (Playwright WebKit on Windows drops
+application/x-studio-* drag types; Canvas keeps in-page drags as fallback, in verification). Also in verification: React Flow fitView race on
+the 400-node graph (studio-cap-perf 36/36), texture-drag fallback editor-batch :113.
+## r14 final holdtest 6/6 on brain-t (dust2 x2, aztec x2, inferno x2). snipe-120 c52673be6 MERGED -> a6688ab17 (BRAIN_CVARS snipe/_open/_edge/_offangle/
+_trap 0/_gap/_flinch 0, awp/_call/_peek 0/_nades/_lane 0/_trade 0 = brain-t defaults; mcp:: 92/0). callers-120 merge-tree vs snipe-120 clean (no name
+collisions). awp2 A/B on brain-u (awp2 on ec453f2d, 2f65d211...) from 12:19.
+## fullsuite-120 candidate a4d58aeff (on 612f52a0b), final verification running (WebKit + Chromium L/S over changed + all studio-* + editor-content/
+batch/terrain/perf + extras + bots-tabs). New: cd33fa87f Studio left-panel drags survive WebKit's lost drag types (studio-ux :170, studio-v3 :227);
+fd992b6db editor texture drag fallback (editor-batch :52/:91/:113 WebKit); f4c436c04 Studio opening view re-runs at 0.8/2/4 s only when no node is in
+view (400-node graph opened empty in WebKit); spec fixes studio-help:156, studio-npc small, studio-ux H2 small, studio-overflow. field-look +
+sim-replay-qa4 pass in WebKit, Quad 4/4. Note: Playwright WebKit on Windows runs --disable-accelerated-compositing (WebGL slow; not the Mac app).
+## r15 FINAL CANDIDATE f5b: ls-120r15 a27b751b (11 commits on r14 ec453f2d), S:\ls-agents\callers15\brain-f5b.dll sha256
+d45bef5ace6e34dda699fa0eadc2ac353c5eda3c34eded704be08e3c1a237277; app callers-120 ff1a77a76 (rotate default 1, mcp:: 92/0, 59 switches, merges clean).
+Rotate recheck (4 lanes, half SEs): off worse mirage 6.7 (SE 4.2), contra 2.8 (SE 4.3) -> default 1 (= r14's switch; includes the nearest-site
+correctness fix inside Rotate). ZE gates f5b vs brain-t: 0 dumps/errors, glacial humans 2/2, ZE fuzz alive, frame times in line. Proposed as the FINAL
+BRAIN to the coordinator (awaiting confirm); then tactics5 proofs, release packaging + foundation pin, callers-120 merge, final pin nights + voice gate.
+## COORDINATOR CONFIRMED r15 f5b (a27b751b, d45bef5a...) = final brain candidate. callers-120 ff1a77a76 MERGED -> 3b45daa7b. tactics5: train T + passing CT
+variants on f5b (pooled lanes, half SEs). Linux agent: clean cs.so from a27b751b. Final pin: Career nights + voice gate on f5b. RELEASE + foundation.rs
+pin HELD until the awp2 verdict (~14:20): a switch that clearly proves out -> f5c on top (clean build, own gates + ZE gates) and release once from f5c;
+else release once from f5b. All told.
+## tactics5 on f5b: brain-r mirage CT screen both fail (site holds -10.1, MD -6.8; 477-480 r over 4 lanes, half SE 3.8-4.3); contra wave on brain-r
+stopped. f5b waves: train T (4+4) + mirage CT plain/MD (4+4) ~75 min, then contra CT plain/site holds/last-stops-free. Corrected its belief that f5b
+has rotation off (f5b = rotate 1); asked it not to name waves f5a/f5c (brain names).
+## fullsuite-120 FINAL a4d58aeff MERGED -> 513fc1fef (40 commits, 86 files; fixtures.config + default skips). Its final runs: Chromium L+S 612/0 (18 skip),
+fixtures 30/30, WebKit 298/8 (one burst after navfix-fly's Ctrl+Z didn't take; alone 46/46 x2). navfix-fly WebKit undo flake (2 in ~8 loaded runs) ->
+root cause asked (real app fix or test fix proven 20/20 under load). Delete S:\ls-agents\fullsuite (15 GB), careernames\target (12 GB), crestsync
+after the final pin: asked the coordinator.
+## DELETE OK (coordinator) AFTER the final pin is built and its gates are green: S:\ls-agents\fullsuite, S:\ls-agents\careernames\target,
+S:\ls-agents\crestsync. First move each folder's logs/reports to S:\ls-agents\_logs\<name>; check each path is under S:\ls-agents\ with only agent
+output (no junctions/paths outside it, none of the owner's S: projects - check for reparse points, e.g. fullsuite\pw junctions: remove the junction
+links only, never follow them); then list what was deleted + space freed here.
+## awp2 VERDICT: none proves out (Welch over half-run clusters; peek worse on all 3 maps, lane p 0.24 / nothing on top of peek+trade, trade p 0.21; all
+vs base p 0.29); crafted-nav table tests on brain-u 7/7 alive. -> NOTHING on top of f5b; release ONCE from f5b (a27b751b). Windows dll
+S:\ls-agents\callers15\brain-f5b.dll sha256 d45bef5a...7277 (certutil-checked); Linux cs.so a2ae1876... from the Linux agent after its smoke ->
+sniper packs ls31, tag-only push, GitHub release, mirror upload, sha checks, then the foundation.rs pin on feat14 513fc1fef+.
+## navfix undo flake = REAL app bug: NavFixer act() returned while busy, undo read stale busy/st -> a Ctrl+Z pressed while an edit's answer arrived was
+dropped (any slow PC). Fix: requests queue in order, Undo/Redo read the live query cache (navfix-undo-120 08ecc5564 + spec 1dea0167f, fails on old
+code) -> MERGED 7a38f7f17. Under load: WebKit x20 60/60, large+small x10 60/60; navfix-*/qa4-t2/tools 179/1 (tools.spec:124 focus-mode editor WebKit,
+canvas > 90 s once; rerun 10/10) -> watch tools.spec:124 in the final pin's full run.
+## Linux r15 cs.so a2ae1876... handover HELD: first smoke ran without Metamod/AMXX (proved nothing) -> rerun ~35 min. Cause: the paused jurassic agent's
+~/zechase/srv{,2,3} had liblist.gam (+ server.cfg, mapcycle.txt, motd.txt...) hardlinked to the bench's Steam game; the uninstall test's Remove
+everything restored Steam's liblist in place -> those servers lost Metamod. Linux agent gave each its own liblist.gam (metamod.so); shared cfg files
+untouched. Coordinator told (pass to the jurassic agent). Release waits for the green smoke.
+## tactics5 wave-T1 on f5b: train T PROVEN (plain lanes 61.7/67.2/58.3/48.3 = 58.7%, book 66.7/71.7/66.4/57.5 = 65.6%, 479 r each, book +6.9 SE 5.0;
+without the 48.3 lane +3.1). mirage CT holds-to-0:35 FAILS (book 8.2 worse, SE 4.3) -> fallback. tactics5-120 980d3a8a7 MERGED -> 36ecdbd42
+(de_train.lsp -31 lines, de_train T PROVEN in era.rs + playbook.rs with f5b numbers). wave-C2 contra CT on f5b running (~75 min); a pass = one more commit.
+## Linux r15 cs.so OK TO SHIP: testbench_ubuntu /home/nerv/linuxchk/brain/cs-r15-clean.so sha256 a2ae1876a79b07b5a0f5cb3da8cdd2b70cdc8d54ef1e4d3758f5b75fdcbc4ebc
+(a27b751b, clean, glibc rc 0); smoke WITH Metamod/AMXX all alive 0 crashes, bots join, broken navs refused (logs ~/linuxchk/gates/res). Sent to the
+sniper agent -> release packaging from f5b (Windows d45bef5a... + this .so). Linux agent done unless f5c (no f5c: awp2 none proved out).
+## BRAIN RELEASED (sniper agent): ReGameDLL 5.30.0.814-ls31 = r15 a27b751b7ce5879d3517de0953a09be6516dc4b6 (tag-only push; push range 424 commits
+scanned: 1 author, 0 Co-Authored-By/Claude, no secrets). Zip regamedll-bin-5.30.0.814-ls31.zip sha256 c73f85d1faa440218fa6113654177b963be6d747da567c63b070338e58ee685e
+(mp.dll d45bef5a... = brain-f5b, cs.so a2ae1876... = Linux clean), on GitHub + dl.lonerstrike.com (upload-only), sha verified both. Pin pin31-120
+fba67a213 MERGED -> e748f3520 (REGAMEDLL -> ls31, LINUX_FOUNDATIONS c73f85d150118f3f29745559 = ls31 + ReHLDS ls12 + Reunion 0.2.0.34; old entries kept).
+PC tests: --ignored pinned_brain_installs PASS (real download, mirror first, sha); setup::/remote::/setup_api:: 92/1 (edited_configs_are_kept = CRLF
+clone artifact; check in the LF gate tree); the_current_linux_foundation_is_known PASS. awp2 stays a follow-up (all off).
+## reviewfix-120 0d23ae9e7 (rebased on feat14 22a9fce57; merge after its rebased cargo/checks rerun): 9b2ddb018 Version 2.0.0 (tauri.conf, Cargo,
+package*, CHANGELOG "## 2.0.0", semver dev-dep; tests compat::version_2_0_0_everywhere_and_updates_reach_it + whats-new-200.spec; updater semver
+1.1.0/1.2.0 -> 2.0.0); 1f525276e editor tour Cover/Light/Spawns/Play (old step keys out of 45 languages); 0d23ae9e7 PL-11: can't happen
+(BotProfile_Career.db holds only tonight's bots) - quota hygiene kept + tests. Real nights old/fixed gm_scrim PASS (NIGHT-lock). NEEDS-A-PERSON.md
+rewritten (164 boxes, 10 areas; old kept). Its "I18N 1 / ENGLISH 1": the gate's checks (i18n-check, -rust, -game-to-app, -studio-nodes, botlang-choices,
+us-english --check, i18n-keys-check) are all 0 on feat14 head -> asked which checker it used.
+## GATE HOLE FOUND (reviewfix): scripts/i18n-check.py --check was vacuous - main() treated every argument as a language filter, so "--check" checked
+no language and exited 0 (g13a's i18n step has been a false green for i18n-check since it was added). Real bug it hid: GMS_WC3_RACES_V / GMS_BR_DROP_V /
+GMS_BR_ZONE_START_V had fewer choices than English in all 44 languages (menu labels shifted by one). Fixed in reviewfix b516c00f2 (choices added in each
+language's number format, "Classic 4" English until translation, modeSettings.json regenerated; i18n-check treats -flags as flags). us-english-check
+ALLOW path matching fixed for Windows backslashes. I checked the other gate scripts' arg handling (i18n-rust, -game-to-app, -studio-nodes, botlang-choices,
+us-english, keys): they read --check properly.
+## reviewfix-120 b516c00f2 MERGED -> e314aae0f (155 files: 2.0.0, tour, PL-11, choice counts in 44 languages, i18n-check/us-english fixes). Its PC run on the
+rebased tree: cargo targeted 46/0, tsc/I18N/KEYS/ENGLISH/ORDERNAMES 0, whats-new-200 6/6 + 3/3, editor-bar 10/10 + 5/5. PL-11 real nights to rerun on
+the final pin.
+## FINAL PIN GATE SCRIPTS PREPARED (2026-12-21 ~15:45; coordinator: cut ONCE with voice pack 2e pin + linuxfix2 + contra CT result; pack ETA 17-18):
+F:\ls-dev\c13\f14r24a.cmd (track A: g13a, upd/ghash on brain ls31 F:\ls-dev\r15brain\brain-ls31.dll = f5b d45bef5a (certutil-checked copy),
+selftests, gn13 cargo, ZE/ZP BR_OLD r13c, Practice r24p, sugdead, crtgate, NIGHT-lock (nightlock.ps1, self-tested) around person24 + personh + personcc,
+then voice gate r24vg after R24BEND); person24.cmd = person16 + local_bench_night_real, local_botcaller_real, local_night_bot_drop_real (PL-11);
+f14r24b.cmd (track B: strayck.ps1 vs tests-tracked-<PIN>.txt (tested: STRAY none on 2649778f1), pw24.cmd = deck.config + walk + site (pw.c13fake dropped:
+bots.config covers), the Chromium + WebKit gate configs with F:\ls-dev\pw-all, then after TESTEND the WHOLE suite via pwfull.ps1 -Tag r24 (3+2 shards;
+pwshard warms Vite with ed13\warm.cjs, runs fixtures.config on shard 1), waits for all SHARDEND (12 h), genref); r24vg.cmd (configs c13v*24.json copied
+from 23; brain ls31). Placeholders to fill at cut: FINAL-PIN-HASH (f14r24a/b), FINAL-PIN-NAME (r24vg helpers file + ghash). Editor sweep r23ed dropped:
+the whole suite covers it.
+CUT STEPS: merge contra CT result + linuxfix2 + voice pack 2e pin -> branch the pin -> synclf14b 2649778f1 -> pin + blobchk + TREE-AT -> tests-tracked
+list -> fill placeholders -> rel21 -Pin (helpers + NSIS) + inst/pkg/stage + installer v15 -> mk f14r24a + mk20 f14r24b -> winfix bench pass (Windows
+VM switch = coordinator) -> report; NO install without the coordinator's go.
+## BENCH VM ORDER (coordinator): Ubuntu stays up until linuxfix2's Linux checks are done; then I switch NERV to Windows myself (ssh nerv_root virsh:
+shut Ubuntu down cleanly, start testbench_win, one VM at a time) as soon as the final pin's installer exists, and tell the coordinator; winfix's final-pin
+bench pass; after gates + bench green the coordinator runs the timeboxed ze_jurassicpark4 try on Ubuntu.
+Baseline WebKit shard 1 ended 12:27 (885/29/33 skip/17 dnr): beyond stray/own-config/fixed: bots-tabs :40, class-studio-page :207, coach-reviews :173,
+editor-flatperf :64, editor-lost-press :80/:211 (baseline code) -> asked the triage agent to check them on the current head before the cut.
+## tactics5 wave-C2 on f5b: contra CT site holds (CS) PROVEN: plain 58.0/61.7/64.2/53.3 = 59.5% T, book 55.8/56.7/51.3/50.8 = 53.7% (479 r each) -> book 5.8
+better for CT (SE 4.4); plants 52-58% vs plain 57-66% (old book let Ts plant A 43-45%). Last-stops-free 6.6 worse, not kept. Head a6e86d0db (de_contra.lsp:
+21 CT posts out, 12 last-stop holds onto the sites, eco stack gun line out; PROVEN de_train T + de_contra CT). COORDINATOR: don't wait for C3 -> MERGED -> 09f28f4e8. If C3 (up to 3.5 h) contradicts contra, or mirage site holds pass, a one-commit
+revert/add lands before the install.
+## WebKit shard 1 leftovers on head: bots-tabs :40 8/8, coach-reviews :173 8/8, editor-flatperf :64 8/8, class-studio-page Tab 5/5 (pass on head);
+editor-lost-press :80/:211/:126 test-only fix cd33bb973 (openWithBox reload's in-flight fetches reported as access-control pageerrors; ignored only
+while that setup settles; 60/60 under load) -> MERGED.
+## tactics5 wave-C3 on f5b: contra CT CONFIRMED (plain 58.9 vs book 50.6% T, 8.3 better SE 4.2; pooled C2+C3 7.1 better SE 3.0) -> no revert. mirage CT site
+holds pass in one wave (book 1.7 worse SE 4.2; one low lane; was 10.1 worse on brain-r) -> commit dd890285b on tactics5-120 (de_mirage.lsp + PROVEN) HELD
+until wave-M4 (8+8 lanes, 960 r/arm, ~18:35) says "merge"; else mirage stays on the fallback.
+## linuxfix2-120 f0477c695 MERGED -> ecbad5688 (conflict bots.config testMatch: kept whats-new-200 + remove-everything). ff700ee8d Friends join shows the
+LAN address (lanaddr.rs), c517b0169 overlay Game tab follows the game into your own server (GET /api/app/overlay/game, MCP-listed), 18c142a39 Remove
+everything takes only what Loner-Strike put in (uncertain files left + named), 1fd4d2804 Linux borderless by default, f0477c695 overlay page Linux row.
+PC 259/0 cargo, Playwright subsets green; Ubuntu .deb pass except "Esc needed a 2nd press once on X11" -> root cause asked (app fix or 20/20 proof).
+Text checks 0 on the merged head. Ubuntu bench stays with linuxfix2 until it reports; then I switch NERV to Windows.
+## CUT RULE (coordinator ~18:00): cut the final pin as soon as voice pack 2e lands (18:30-19:00), with the Esc fix if it's in. Late Esc fix -> merge with
+targeted gates (overlay specs Chromium + WebKit, Linux bench F9/Esc 20/20, full cargo for the touched module; anything outside the overlay = the full
+set again). M4 pass -> one commit, gated by the Tactics proof. BOTH land before the owner's install.
+## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
+deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
+a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
+drop it too (pwd covers it). Verify on the final pin: full bots.config 0 deck fails, deck.config 12/12. (2) botfriends.spec x6 (:57/:198/:318):
+careernames b9791cf83 renamed Nap->Sable in the spec, fixture tests/fixtures/botfriends/list.json still Nap -> naming agent a7156be2c9b50824d.
+FIXED: careernames b4da04569 (fixture -> Sable; also restores 4 non-Career specs whose "ax" the rename made "brrr", incl. the
+.st-tl-ax selector in studio-timeline-layout.spec; blobs = 9660ac9a6) -> merged b7483fb9c. Agent: Chromium 44/0, WebKit 22/0, cargo botfriends::/botmemory:: pass.
+(3) walk-studio.spec:25 screenshot timeout 8 s (75/75 on r63d): rerun alone after track B. r14 agent ac353af8441220f8e told r13's gates,
+paths, bars, A side brain-r13c and to use its own server copies (S:\ls-agents\snipe14).
 ## Voice gate rule (coordinator): NOLOCK (r23vg couldn't get F:\gpu-lock in 120 min) = r64's voice gate RED / not run, never a pass or a skip -
 report it, take the lock and run the gate properly before r64 or the final pin counts as green. Handshake with the voice remake job: r23vg writes
 F:\gpu-want before taking the (file) lock, deletes it after release.

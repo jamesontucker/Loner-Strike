@@ -37,6 +37,10 @@ export function ServerStatus({ s, data, answer, visibility, onTab }: {
   const outside = s.host ? { address: here, how: "machine" as const } : outsideAddress(share, direct, s.port, s.public_address ? here : null);
   const lanOnly = s.visibility === "lan";
   const addr = lanOnly ? here : outside?.address ?? here;
+  // this computer's LAN address couldn't be told (no network, only a VPN or virtual adapters):
+  // said plainly, never 127.0.0.1, which friends can't join (linuxfix2-120)
+  const unknown = !!s.lan_unknown && addr === here;
+  const lanText = s.lan_unknown ? tr("servers:status.lanUnknownShort") : here;
   const pw = s.password ?? "";
   const st = data?.state;
   const trouble = answer === "quiet" || s.state === "crashed" || s.state === "failed";
@@ -55,7 +59,7 @@ export function ServerStatus({ s, data, answer, visibility, onTab }: {
     : tr("servers:status.noteStopped");
   const reach = lanOnly ? tr("servers:status.reachLan")
     : s.host ? tr("servers:status.reachMachine")
-    : outside ? tr(outside.how === "playit" ? "servers:status.reachPlayit" : "servers:status.reachDirect", { lan: here })
+    : outside ? tr(outside.how === "playit" ? "servers:status.reachPlayit" : "servers:status.reachDirect", { lan: lanText })
     : null;
   const copy = (text: string, done: string) => void copyText(text).then((ok) => toast(ok ? done : tr("servers:status.copyFailed"), !ok));
   return (
@@ -73,14 +77,18 @@ export function ServerStatus({ s, data, answer, visibility, onTab }: {
       <div className="status-grid">
         <div>
           <span className="status-label">{tr("servers:status.friendsJoin")}</span>
-          <div className="address small" data-testid="server-status-address">{addr}</div>
+          {unknown
+            ? <p className="err-text" data-testid="server-status-address-unknown">{tr("servers:status.lanUnknown", { port: s.port })}</p>
+            : <div className="address small" data-testid="server-status-address">{addr}</div>}
           <p className="small-note muted">
             {reach ?? <>{tr("servers:status.reachLanOnly")} <button type="button" className="link inline" onClick={() => onTab("join")}>{tr("servers:status.letThemIn")}</button></>}
           </p>
-          <div className="row">
-            <button type="button" className="btn primary" onClick={() => copy(inviteText(game, s.name, pw, addr, [], lanOnly), tr("servers:status.copiedInvite"))}>{tr("servers:status.copyInvite")}</button>
-            <button type="button" className="btn" onClick={() => copy(addr, tr("servers:status.copiedAddress"))}>{tr("servers:status.copyAddress")}</button>
-          </div>
+          {!unknown && (
+            <div className="row">
+              <button type="button" className="btn primary" onClick={() => copy(inviteText(game, s.name, pw, addr, [], lanOnly), tr("servers:status.copiedInvite"))}>{tr("servers:status.copyInvite")}</button>
+              <button type="button" className="btn" onClick={() => copy(addr, tr("servers:status.copiedAddress"))}>{tr("servers:status.copyAddress")}</button>
+            </div>
+          )}
         </div>
         <div>
           <span className="status-label">{tr("servers:status.whoFinds")}</span>

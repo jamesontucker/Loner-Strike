@@ -1,7 +1,7 @@
 // The node canvas: React Flow showing our graph (store.ts). Every change goes back into the
 // graph JSON through graphOps, so undo/redo, saving and the compiler only ever see our format.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent as ReactDragEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
   Background,
   BackgroundVariant,
@@ -109,6 +109,18 @@ export const DRAG_PART = "application/x-studio-part";
 /** a library item's id */
 export const DRAG_LIB = "application/x-studio-library";
 export const DRAG_SNIPPET = "application/x-studio-snippet";
+/** The drag from the left panel now under way, for a drag whose data came through the system
+ *  without the app's own types (WebKit on Windows kept only text/plain, text/uri-list, text/html). */
+const pageDrag: { current: { type: string; value: string } | null } = { current: null };
+/** A left-panel drag starts: its data, and the same kept here. */
+export function startDrag(e: ReactDragEvent, type: string, value: string) {
+  e.dataTransfer.setData(type, value);
+  e.dataTransfer.effectAllowed = "copy";
+  pageDrag.current = { type, value };
+}
+export const endDrag = () => void (pageDrag.current = null);
+const dragHas = (e: ReactDragEvent, type: string) => e.dataTransfer.types.includes(type) || pageDrag.current?.type === type;
+const dragGet = (e: ReactDragEvent, type: string) => e.dataTransfer.getData(type) || (pageDrag.current?.type === type ? pageDrag.current.value : "");
 
 /** (one data object for every React Flow node: a new {} each render would defeat their memo) */
 const NO_DATA = {};
@@ -195,22 +207,6 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     [edit, select, sizeOf, toast, openTab, rf],
   );
 
-  // a new tab: show its graph, readable (all of it, or its first part when all of it would be
-  // too small to read: UX review H1)
-  useEffect(() => {
-    const t = setTimeout(() => {
-      const box = wrap.current?.getBoundingClientRect();
-      const ns = rf.getNodes().filter((n) => n.type !== "comment");
-      const cs = rf.getNodes().filter((n) => n.type === "comment");
-      const r = (n: (typeof ns)[number]) => ({ x: n.position.x, y: n.position.y, w: n.measured?.width ?? (n.width as number) ?? 230, h: n.measured?.height ?? (n.height as number) ?? 110 });
-      const v = startView(ns.map(r), cs.map(r), { w: box?.width ?? 800, h: box?.height ?? 600 });
-      if (v.fit || !box) return void rf.fitView({ padding: 0.2, maxZoom: 1.1 });
-      // the part's top left at the canvas's top left, at a readable zoom (the whole part when it fits)
-      const zoom = Math.max(READABLE + 0.2, Math.min(1, box.width / (v.rect.w + 60), box.height / (v.rect.h + 60)));
-      void rf.setViewport({ x: -v.rect.x * zoom + 24, y: -v.rect.y * zoom + 24, zoom });
-    }, 60);
-    return () => clearTimeout(t);
-  }, [tab, rf]);
 
   // (development: tests set the zoom; see scripts and the crispness checks)
   useEffect(() => {
@@ -283,6 +279,37 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     for (const id of [...cache.keys()]) if (!keep.has(id)) cache.delete(id);
     return out;
   }, [view.comments, view.nodes, sel, dragPos]);
+
+  // a new tab: show its graph, readable (all of it, or its first part when all of it would be
+  // too small to read: UX review H1)
+  const frameTab = useCallback(() => {
+    const box = wrap.current?.getBoundingClientRect();
+    const ns = rf.getNodes().filter((n) => n.type !== "comment");
+    const cs = rf.getNodes().filter((n) => n.type === "comment");
+    const r = (n: (typeof ns)[number]) => ({ x: n.position.x, y: n.position.y, w: n.measured?.width ?? (n.width as number) ?? 230, h: n.measured?.height ?? (n.height as number) ?? 110 });
+    const v = startView(ns.map(r), cs.map(r), { w: box?.width ?? 800, h: box?.height ?? 600 });
+    if (v.fit || !box) return void rf.fitView({ padding: 0.2, maxZoom: 1.1 });
+    // the part's top left at the canvas's top left, at a readable zoom (the whole part when it fits)
+    const zoom = Math.max(READABLE + 0.2, Math.min(1, box.width / (v.rect.w + 60), box.height / (v.rect.h + 60)));
+    void rf.setViewport({ x: -v.rect.x * zoom + 24, y: -v.rect.y * zoom + 24, zoom });
+  }, [rf]);
+  useEffect(() => {
+    const t = setTimeout(frameTab, 60);
+    // (and if the view still shows none of the graph's nodes once it has come in: React Flow's own
+    // first fit, from the few nodes it had measured with only those on screen drawn, could land
+    // after this and off the graph, an empty canvas: WebKit, the 400-node final-check graph)
+    const empty = () => {
+      const box = wrap.current?.getBoundingClientRect();
+      const ns = rf.getNodes();
+      if (!box || !ns.length) return;
+      const vp = rf.getViewport();
+      const x0 = -vp.x / vp.zoom, y0 = -vp.y / vp.zoom, x1 = x0 + box.width / vp.zoom, y1 = y0 + box.height / vp.zoom;
+      const seen = ns.some((n) => n.position.x < x1 && n.position.x + (n.measured?.width ?? 230) > x0 && n.position.y < y1 && n.position.y + (n.measured?.height ?? 110) > y0);
+      if (!seen) frameTab();
+    };
+    const checks = [800, 2000, 4000].map((ms) => setTimeout(empty, ms));
+    return () => [t, ...checks].forEach(clearTimeout);
+  }, [tab, rf, frameTab]);
   // far out, wires are drawn plainly (straight, no arrows)
   const far = useStore((s) => s.transform[2] < 0.35);
 
@@ -386,6 +413,9 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
   const mounted = useRef(true);
   const onPressStart = useCallback(
     (e: ReactPointerEvent) => {
+      // a press on the empty canvas gives it the keys (React Flow keeps its pane from taking focus,
+      // so with focus left in the My mode list or on the page, Select all, Undo and Paste went nowhere)
+      if ((e.target as Element).closest?.(".react-flow__pane") && !wrap.current?.contains(document.activeElement)) wrap.current?.focus({ preventScroll: true });
       if (press.current) return; // (another pointer while one is down: the first one is watched)
       const pid = e.pointerId;
       const selBefore = useStudio.getState().selected;
@@ -584,6 +614,10 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     });
     return () => cancelAnimationFrame(id);
   }, [graph]);
+  // the node list closed with its search box focused (Escape, a pick): the keys come back here
+  useEffect(() => {
+    if (!palette && keysHere.current && (document.activeElement === document.body || !document.activeElement)) wrap.current?.focus({ preventScroll: true });
+  }, [palette]);
   const removeSelected = useCallback(() => {
     const ids = [...useStudio.getState().selected, ...selEdges];
     if (!ids.length) return;
@@ -772,17 +806,18 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
         mouse.current = { x: e.clientX, y: e.clientY };
       }}
       onDragOver={(e) => {
-        if (e.dataTransfer.types.includes(DRAG_VAR) || e.dataTransfer.types.includes(DRAG_SNIPPET) || e.dataTransfer.types.includes(DRAG_PART) || e.dataTransfer.types.includes(DRAG_LIB)) {
+        if (dragHas(e, DRAG_VAR) || dragHas(e, DRAG_SNIPPET) || dragHas(e, DRAG_PART) || dragHas(e, DRAG_LIB)) {
           e.preventDefault();
           e.dataTransfer.dropEffect = "copy";
         }
       }}
       onDrop={(e) => {
         const flow = rf.screenToFlowPosition({ x: e.clientX, y: e.clientY });
-        const v = e.dataTransfer.getData(DRAG_VAR);
-        const sn = e.dataTransfer.getData(DRAG_SNIPPET);
-        const part = e.dataTransfer.getData(DRAG_PART);
-        const lib = e.dataTransfer.getData(DRAG_LIB);
+        const v = dragGet(e, DRAG_VAR);
+        const sn = dragGet(e, DRAG_SNIPPET);
+        const part = dragGet(e, DRAG_PART);
+        const lib = dragGet(e, DRAG_LIB);
+        endDrag();
         if (!v && !sn && !part && !lib) return;
         e.preventDefault();
         if (lib) {

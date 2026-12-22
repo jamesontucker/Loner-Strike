@@ -91,6 +91,8 @@
   "turnAuto": "自动",
   "turnNorth": "北朝上",
   "turnSideways": "横向",
+  "wayNorth": "北朝上",
+  "waySideways": "横向",
   "writesFiles": "{{game}}/overviews/{{map}}.txt 和 .{{format}}",
   "wayAuto": "{{way}}（自动）",
   "writes": "写入：{{what}}",

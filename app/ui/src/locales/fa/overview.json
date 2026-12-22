@@ -91,6 +91,8 @@
   "turnAuto": "خودکار",
   "turnNorth": "شمال بالا",
   "turnSideways": "افقی",
+  "wayNorth": "شمال بالا",
+  "waySideways": "افقی",
   "writesFiles": "{{game}}/overviews/{{map}}.txt و ‎.{{format}}",
   "wayAuto": "{{way}} (خودکار)",
   "writes": "{{what}} را می‌نویسد",

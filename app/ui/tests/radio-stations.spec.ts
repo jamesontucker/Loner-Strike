@@ -22,7 +22,23 @@ async function stationList(page: Page) {
   return radio;
 }
 
-test("the Generations stations are listed and start their streams", async ({ page }) => {
+/** What the page asks the browser to play (the radio's Audio isn't in the page to look at). */
+const watchPlays = (page: Page) =>
+  page.addInitScript(() => {
+    const w = window as unknown as { __played: string[] };
+    w.__played = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__played.push(this.src || this.currentSrc);
+      return play.call(this);
+    };
+  });
+/** Playwright's WebKit on Windows never asks for media (an Audio's play() makes no request at all;
+ *  canPlayType still says "probably"): there the stream is seen in what the page plays. */
+const mediaRequests = (browser: string) => browser !== "webkit" || process.platform !== "win32";
+
+test("the Generations stations are listed and start their streams", async ({ page, browserName }) => {
+  await watchPlays(page);
   const { errors } = await open(page);
   const radio = await stationList(page);
   const items = radio.locator("#radio-list button");
@@ -38,9 +54,10 @@ test("the Generations stations are listed and start their streams", async ({ pag
     const item = items.nth(11 + i);
     await expect(item.locator("small")).toHaveText(s.desc);
     await expect(item.locator(".radio-tag")).toHaveCount(0);
-    const asked = page.waitForRequest((r) => new URL(r.url()).host === s.host);
+    const asked = mediaRequests(browserName) ? page.waitForRequest((r) => new URL(r.url()).host === s.host) : null;
     await item.click();
     await asked;
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __played: string[] }).__played.map((u) => new URL(u).host))).toContain(s.host);
     await expect(item).toHaveAttribute("aria-current", "true");
     await expect(radio.locator(".radio-credit a").first()).toHaveText(s.credit);
     if (live) await expect(radio.locator(".radio-info")).toContainText("Playing", { timeout: 20_000 });

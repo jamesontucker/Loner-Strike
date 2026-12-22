@@ -84,6 +84,12 @@ test("the Overlay page: a normal game, the window on top, the panel's Game tab a
   const box = pg.locator(".ovs");
   await expect(box.getByRole("heading", { name: "Window on top" })).toBeVisible();
   await expect(box).toContainText("for the whole app");
+  // where it works: Linux's window on top on X11 and Wayland alike (the overlay takes the focus on
+  // GNOME Wayland too: no more "menu and phone" there)
+  const linux = box.locator(".ovplat tr").filter({ has: page.locator("td", { hasText: /^Linux$/ }) });
+  await expect(linux.locator(".bdg")).toHaveText(["Borderless"]);
+  await expect(linux).toContainText("window on top on X11 and on Wayland");
+  await expect(box.locator(".ovplat")).not.toContainText("menu and phone");
   // (ux4: their home is Settings › Overlay; here, their values and a link there; server-sections.spec.ts
   // switches them in Settings)
   await expect(box.locator(".ovsetline")).toContainText("Borderless window off · in-game menu on · phone page off");

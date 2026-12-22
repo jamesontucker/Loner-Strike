@@ -31,6 +31,7 @@
  "fetch": [
   {
    "archive": "https://codeload.github.com/OciXCrom/DICE/tar.gz/7a99a9fe3cef092c53b4986fce467e440f7b51ca",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/addon-dice/DICE-7a99a9fe3cef092c53b4986fce467e440f7b51ca.tar.gz", "sha256": "dc724ed637945e935786b21e843601f1a6a7d0fbd5f485627e530204e578433b", "size": 1571869},
    "strip": "DICE-7a99a9fe3cef092c53b4986fce467e440f7b51ca/",
    "files": {
     "sound/DICE/applause.wav": "d492fbe8dfb6e39fabdc153ecf7ef2d8a1c48be826e1b03bfbfc05b95711a204",

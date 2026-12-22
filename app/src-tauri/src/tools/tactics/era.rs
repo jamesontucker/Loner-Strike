@@ -31,7 +31,17 @@
 /// cpl_mill, prodigy T, forge T, mirage T, contra T, train CT, tuscan T pass as they were. NOT proven any more on this brain,
 /// after three re-tune rounds each: train T (61.3 vs 55-56 PC, 64 vs 51-55 bench), mirage CT (PC 56.1 vs 60.8, bench 52 vs
 /// 65), contra CT (PC 55.0 vs 61-62, bench 50 vs 64-66) - those sides play as plain bots do
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", false, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, false), ("de_prodigy", true, true), ("de_piranesi", true, true), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", true, true), ("de_forge", true, true), ("de_russka", true, true), ("de_contra", true, false), ("de_cpl_fire", true, true)];
+/// (round 5, 2026-12-21, PC, plrun3 protocol, T win plain vs book) train T: the gun book is only the five demo-calibrated
+/// plays (the research plays stay in the file, out of the gun book): brain r13c 64.4 vs 65.8 (478/479 r), r14 c1cbb411
+/// 61.0 vs 63.1 (477/477); final-brain proof on r15 a27b751b (brain-f5b) 58.7 vs 65.6 (479/479 r, 4 lanes an arm: plain
+/// 61.7/67.2/58.3/48.3, book 66.7/71.7/66.4/57.5; SE over 15-round halves 5.0) - proven. mirage CT stays
+/// out: no book variant held up on new waves (r13c: mirage CT 7.4 worse, contra CT 5.9 worse; brain-f5b: mirage CT with
+/// its holds ending at 0:35 8.2 worse, 477/480 r), and on r13c a CT plan with no stops at all was 15.7 / 10.9 worse than
+/// plain bots (239/239 r). contra CT re-done on brain-f5b: its book let Ts plant at A in 43-45% of rounds (plain 32-34%)
+/// with the A players forward on the diagonal and at the tunnel exit; each A/B hold now on its site (crossfire spots from
+/// there), no CT posts, the eco stack out of the gun book: plain 59.5 vs book 53.7 (479/479 r, plain 58.0/61.7/64.2/53.3,
+/// book 55.8/56.7/51.3/50.8, SE over halves 4.4) - proven
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, false), ("de_prodigy", true, true), ("de_piranesi", true, true), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", true, true), ("de_forge", true, true), ("de_russka", true, true), ("de_contra", true, true), ("de_cpl_fire", true, true)];
 
 /// Condition Zero's own versions of seven stock maps play their 1.6 map's book (cz-pass, 2026-12-19). Measured from the
 /// czero and cstrike .bsp files and navs (scratchpad czpass-navs/geo.py, cztrans.py): dust2_cz, cbble_cz and piranesi_cz have

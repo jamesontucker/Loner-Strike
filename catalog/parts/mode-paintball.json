@@ -42,6 +42,7 @@
  "fetch": [
   {
    "archive": "https://codeload.github.com/GlobalModders/CS1.6-AMXX-PaintBall-Elimination-2016-By-Sneaky.amxx/tar.gz/69394e062334c24d32a125f5059e9032a9491192",
+   "mirror": {"url": "https://dl.lonerstrike.com/mods/mode-paintball/CS1.6-AMXX-PaintBall-Elimination-2016-By-Sneaky.amxx-69394e062334c24d32a125f5059e9032a9491192.tar.gz", "sha256": "0e73dacf9d2b72214a02cb06bf4c79128438eb3282c0920195ef885f092934b9", "size": 10592672},
    "strip": "CS1.6-AMXX-PaintBall-Elimination-2016-By-Sneaky.amxx-69394e062334c24d32a125f5059e9032a9491192/",
    "files": {
     "models/paintballR/p_glock.mdl": "d5cba709f5c30a59da6b2c7f4a700dc4a41d78c12e2e3c0de059475e094bf0ea",

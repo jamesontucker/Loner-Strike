@@ -8,6 +8,9 @@
 //!            {"archive": url, "strip": "prefix/inside/archive/", "files": {"rel/path": sha256}}
 //!            {"url": url, "to": "rel/path", "sha256": "..."}
 //!            a file's value can also be {"from": "path/in/archive", "sha256": "..."}
+//!            each with "mirror": {"url", "sha256", "size"}, its backup copy on Loner-Strike's
+//!            download server (dl.lonerstrike.com/mods/<id>/, fetch::Backup): the original
+//!            first, the copy when the original can't send that file
 //!   patches  unified diffs applied to fetched files (mods whose code has no license)
 //!   maps     maps from GameBanana: {"mod": id, "file": id, "maps": [names]}
 //!   dirs     empty folders the mod expects
@@ -108,32 +111,90 @@ pub(crate) fn fetch_all(rec: &mut Record, ctx: &Ctx, comp: &Value, tmp: &TempDir
         .flat_map(|files| files.into_iter().map(|(rel, _)| rel.to_lowercase()))
         .collect();
     let items = comp["fetch"].as_array().cloned().unwrap_or_default();
+    // (an original's host that failed once in this install isn't waited on again: its other
+    // files come from their backup copies)
+    let mut down = std::collections::HashSet::new();
     for (i, item) in items.iter().enumerate() {
         ctx.progress.fraction(0.6 * i as f64 / items.len().max(1) as f64);
         let what = if items.len() > 1 { format!("files for {name} ({} of {})", i + 1, items.len()) } else { format!("files for {name}") };
+        let backup = fetch::Backup::of(item);
         if let Some(url) = item["archive"].as_str() {
-            let file = fetch::download(url, item["sha256"].as_str(), &what, ctx.progress)?;
-            ctx.progress.detail(&format!("Unpacking {what}"));
-            let where_ = fetch::unpack(&file, &tmp.0.join(i.to_string()))?;
             let strip = item["strip"].as_str().unwrap_or("");
-            for (rel, spec) in item["files"].as_object().into_iter().flatten() {
-                let (origin, sha) = match spec {
-                    Value::Object(o) => (o.get("from").and_then(|v| v.as_str()).unwrap_or(rel).to_string(), o.get("sha256").and_then(|v| v.as_str())),
-                    v => (rel.clone(), v.as_str()),
-                };
-                let src = inside(&where_, &format!("{strip}{origin}")).filter(|p| p.is_file());
-                let Some(src) = src else {
-                    return Err(format!("{rel} is missing from the download of {name}."));
-                };
-                place_resource_as(rec, &src, rel, sha, patched.contains(&rel.to_lowercase()))?;
+            let dest = tmp.0.join(i.to_string());
+            // every file it takes from the archive there, with its sha256 (all of them checked
+            // before any goes in: an archive that isn't the one tested is the backup copy's turn)
+            let take = |file: &Path| -> Result<Vec<(String, std::path::PathBuf)>, String> {
+                ctx.progress.detail(&format!("Unpacking {what}"));
+                let _ = std::fs::remove_dir_all(&dest);
+                let where_ = fetch::unpack(file, &dest)?;
+                let mut out = Vec::new();
+                for (rel, spec) in item["files"].as_object().into_iter().flatten() {
+                    let (origin, sha) = match spec {
+                        Value::Object(o) => (o.get("from").and_then(|v| v.as_str()).unwrap_or(rel).to_string(), o.get("sha256").and_then(|v| v.as_str())),
+                        v => (rel.clone(), v.as_str()),
+                    };
+                    let src = inside(&where_, &format!("{strip}{origin}")).filter(|p| p.is_file());
+                    let Some(src) = src else {
+                        return Err(format!("{rel} is missing from the download of {name}."));
+                    };
+                    if let Some(s) = sha {
+                        if !fetch::sha256(&src).map(|h| h.eq_ignore_ascii_case(s)).unwrap_or(false) {
+                            return Err(format!("{rel} changed upstream (its checksum differs), so setup stopped to keep your game safe."));
+                        }
+                    }
+                    out.push((rel.clone(), src));
+                }
+                Ok(out)
+            };
+            for (rel, src) in get_checked(url, item["sha256"].as_str(), backup.as_ref(), &what, ctx, &mut down, take)? {
+                // (checked above)
+                place_resource_as(rec, &src, &rel, None, patched.contains(&rel.to_lowercase()))?;
             }
         } else if let (Some(url), Some(to)) = (item["url"].as_str(), item["to"].as_str()) {
             let sha = item["sha256"].as_str();
-            let file = fetch::download(url, sha, &what, ctx.progress)?;
+            let file = get_checked(url, sha, backup.as_ref(), &what, ctx, &mut down, |f| Ok(f.to_path_buf()))?;
             place_resource_as(rec, &file, to, sha, patched.contains(&to.to_lowercase()))?;
         }
     }
     Ok(())
+}
+
+/// A fetch item's download, through `check`. With a backup copy (`fetch::Backup`, on Loner-
+/// Strike's download server), the original first; when it can't be had or doesn't pass `check`,
+/// the backup copy, checked by its SHA-256 and `check` the same way. Without one, `fetch::download`
+/// as always. `down`: the originals' hosts that already failed in this install, whose other files
+/// go straight to their copies.
+fn get_checked<T>(url: &str, sha: Option<&str>, backup: Option<&fetch::Backup>, what: &str, ctx: &Ctx, down: &mut std::collections::HashSet<String>, check: impl Fn(&Path) -> Result<T, String>) -> Result<T, String> {
+    let Some(b) = backup else {
+        let file = fetch::download(url, sha, what, ctx.progress)?;
+        return check(&file);
+    };
+    let host = reqwest::Url::parse(url).ok().and_then(|u| u.host_str().map(str::to_lowercase)).unwrap_or_default();
+    let why = if down.contains(&host) {
+        None
+    } else {
+        match fetch::download_original(url, sha, what, ctx.progress) {
+            Ok(file) => match check(&file) {
+                Ok(t) => return Ok(t),
+                Err(e) => Some(e),
+            },
+            Err(e) => {
+                down.insert(host.clone());
+                Some(e)
+            }
+        }
+    };
+    if let Some(why) = &why {
+        eprintln!("[setup] {what} from {host}: {why} Using Loner-Strike's backup copy.");
+    }
+    let from_copy = fetch::download_backup(url, b, what, ctx.progress).and_then(|f| check(&f));
+    from_copy.map_err(|e| {
+        eprintln!("[setup] {what}: Loner-Strike's backup copy didn't work either: {e}");
+        match why {
+            Some(why) => format!("{} Loner-Strike's backup copy couldn't be used either.", why.trim_end()),
+            None => e,
+        }
+    })
 }
 
 fn apply_patches(rec: &mut Record, ctx: &Ctx, comp: &Value) -> Result<(), String> {

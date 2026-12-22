@@ -2,11 +2,11 @@
 
 What changed in each version. The downloads are on the [Releases](https://github.com/jamesontucker/Loner-Strike/releases) page.
 
-<!-- DRAFT of 1.2.0 for the user's review. Before the release: check each line marked
+<!-- DRAFT of 2.0.0 for the user's review. Before the release: check each line marked
 "confirm after bench" (keep it and remove the mark, or drop the line), then delete this note.
 The app's What's new shows what's above the "---" line and nothing below it: keep comments out of there. -->
 
-## 1.2.0
+## 2.0.0
 
 Make your own weapons and classes, play seven new modes, and talk with your bots. How-tos for all of it: lonerstrike.com/docs
 
@@ -20,7 +20,7 @@ Make your own weapons and classes, play seven new modes, and talk with your bots
 - Safer updates, and no more lost work when the app closes
 
 ### Important
-- Base Builder no longer writes account and admin passwords to its logs. If you ran Base Builder before 1.2.0, delete the server's addons/amxmodx/bbLogs folder and change your admin passwords.
+- Base Builder no longer writes account and admin passwords to its logs. If you ran Base Builder before 2.0.0, delete the server's addons/amxmodx/bbLogs folder and change your admin passwords.
 
 ---
 

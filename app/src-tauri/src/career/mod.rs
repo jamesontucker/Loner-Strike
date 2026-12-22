@@ -95,6 +95,7 @@ pub mod story;
 pub mod halftime; // the coach at half-time, in his own words, and his map
 pub mod deck; // the Locker room deck as data (deck.json): events, chatter, what each choice does
 pub mod takeover;
+pub mod together; // calling experience and team chemistry: grown in Career, told to the bot brain
 pub mod talk;
 pub mod world;
 pub mod oldworld; // the world's names before 2.0's (an old save keeps them)
@@ -314,6 +315,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     }
     // (the first-week guide runs once a career, not once a season: calendar.rs)
     out["firstWeekDone"] = json!(calendar::first_week_done(c));
+    // (each of yours: seasons on the clan and chemistry with the rest, for the Team card: together.rs)
+    out["together"] = together::view(c);
     // (the Locker room's waiting questions: what each is about and what each answer does, deck.rs)
     out["locker"] = deck::view(c);
     out["feel"] = feel_v;
@@ -3225,6 +3228,8 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
         return Err(e);
     }
     takeover::set_goal(c);
+    // (chemistry and calling experience: a season on, together.rs)
+    together::season_turn(c);
     // (a new year: older, some retire, the maps change: era.rs)
     let retired = if c.season == "spring" { era::new_year(c) } else { vec![] };
     people::assign_genders(c);

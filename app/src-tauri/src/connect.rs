@@ -25,13 +25,9 @@ pub struct Direct {
 
 pub static DIRECT: Mutex<Direct> = Mutex::new(Direct { on: false, port: GAME_PORT, external: None, error: None, shared_address: false });
 
+/// The address the router forwards the port to: this computer's on the LAN (lanaddr.rs)
 fn local_ipv4() -> Option<Ipv4Addr> {
-    let s = std::net::UdpSocket::bind("0.0.0.0:0").ok()?;
-    s.connect("10.255.255.255:1").ok()?;
-    match s.local_addr().ok()?.ip() {
-        IpAddr::V4(ip) if !ip.is_loopback() => Some(ip),
-        _ => None,
-    }
+    crate::lanaddr::lan_ipv4()
 }
 
 /// 10/8, 172.16/12, 192.168/16 or 100.64/10 (carrier-grade NAT): not reachable from the internet

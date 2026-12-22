@@ -91,6 +91,8 @@
   "turnAuto": "Auto",
   "turnNorth": "Utara di atas",
   "turnSideways": "Mengiring",
+  "wayNorth": "Utara di atas",
+  "waySideways": "Mengiring",
   "writesFiles": "{{game}}/overviews/{{map}}.txt dan .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Menulis {{what}}",

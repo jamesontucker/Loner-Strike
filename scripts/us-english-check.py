@@ -219,7 +219,8 @@ def main(argv):
     paths = [a for a in argv if not a.startswith("--")] or DEFAULT_PATHS
     hits = 0
     for path in files(paths):
-        rel = os.path.relpath(path, ROOT)
+        # (forward slashes on Windows too: the ALLOW entries and the prefixes below are written that way)
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
         if not rel.endswith((".sma", ".rs")) and rel.startswith(("plugins", "mods")):
             # only plugin source text there. Bot chat (plugins/configs/gamemodes/botchat*.ini) is
             # left out on purpose: bots with region=uk/au keep UK spelling and phrasing

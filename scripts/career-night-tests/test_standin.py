@@ -6,6 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import standin  # noqa: E402
 from standin import cmd_lines, shown  # noqa: E402
 
 
@@ -33,6 +34,33 @@ class CmdLines(unittest.TestCase):
         more, rest = cmd_lines(rest + 'рошо"\n'.encode())
         self.assertEqual([shown(x) for x in more], ['say "хорошо"'])
         self.assertEqual(rest, b'')
+
+
+class Hear(unittest.TestCase):
+    def test_a_plugin_print_is_heard_once(self):
+        c = standin.Client.__new__(standin.Client)
+        c.hear_words, c.heard = ['Running '], {}
+        got = []
+        old, standin.say = standin.say, lambda *a: got.append(' '.join(str(x) for x in a))
+        try:
+            # (TextMsg: the message id, its length, print_chat 3, the text, a 0; a SayText chat line beside it)
+            body = b'\x4a\x16\x03Running Long A split.\x00\x4b\x20\x01\x02Tester : lets do long a split\x00'
+            c.hear(body)
+            c.hear(body)
+        finally:
+            standin.say = old
+        self.assertEqual(got, ['heard: Running Long A split.'])
+
+    def test_a_colored_line_is_one_text(self):
+        c = standin.Client.__new__(standin.Client)
+        c.hear_words, c.heard = ['Heard:'], {}
+        got = []
+        old, standin.say = standin.say, lambda *a: got.append(' '.join(str(x) for x in a))
+        try:
+            c.hear(b'\x4c\x1a\x02\x04Heard:\x01 "suggest long a"\x00')
+        finally:
+            standin.say = old
+        self.assertEqual(got, ['heard: Heard: "suggest long a"'])
 
 
 if __name__ == '__main__':

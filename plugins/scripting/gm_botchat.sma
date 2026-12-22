@@ -20431,12 +20431,35 @@ bool:orders_take(id, const line[])
 	return true
 }
 
+// A line to gm_tactics with the bots' chat off: plain words only (no command), not a line a person muted or the
+// filter took (the same checks heard_line makes before it passes a line on); 1 when it was about a plan
+tactics_offer(id, const said[], bool:typed)
+{
+	new msg[192]
+	copy(msg, charsmax(msg), said)
+	trim(msg)
+	if (g_Replaying || !msg[0] || msg[0] == '/' || msg[0] == '!')
+		return 0
+	if (LibraryExists("gm_community", LibType_Library) && (typed ? gm_chat_blocked(id, msg) != 0 : (!g_NoVoiceBlocked && gm_voice_blocked(id, msg) != 0)))
+		return 0
+	if (callfunc_begin("tactics_said", "gm_tactics.amxx") != 1)
+		return 0
+	callfunc_push_int(id)
+	callfunc_push_str(said, false)
+	return callfunc_end()
+}
+
 heard_line(id, const said[], bool:team, bool:typed)
 {
 	new bool:off = !get_pcvar_num(g_pHumans) || g_Career || !get_pcvar_num(g_pLevel)
 	// (Jailbreak's spoken orders work with the bots' chat off too)
 	if (!is_user_connected(id) || (is_user_bot(id) && id != g_TestAsker) || (off && !g_JailMode))
 	{
+		// (a plan call or a suggestion to the caller is a person's word to their team, not chat with the bots: it works
+		// with "Typed chat" or "Bots answer your chat" off too - gm_tactics leaves what's said to this plugin while it's
+		// loaded, so a call stopped here went nowhere, a Career night's included)
+		if (off && is_user_connected(id) && !is_user_bot(id))
+			tactics_offer(id, said, typed)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "off")
 		return
 	}

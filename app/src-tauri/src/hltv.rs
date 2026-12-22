@@ -606,14 +606,6 @@ fn console(e: &Entry) -> Vec<String> {
     Vec::new()
 }
 
-/// This computer's address on the local network.
-fn lan_ip() -> Option<String> {
-    let s = std::net::UdpSocket::bind("0.0.0.0:0").ok()?;
-    s.connect("10.255.255.255:1").ok()?;
-    let ip = s.local_addr().ok()?.ip();
-    (!ip.is_loopback() && !ip.is_unspecified()).then(|| ip.to_string())
-}
-
 /// Where spectators connect: the server's public address (its host name with HLTV's port)
 /// when one is set, else the VPS's address, or this computer's and this network's.
 fn addresses(e: &Entry, port: u16, lan_ip: impl FnOnce() -> Option<String>) -> Value {
@@ -694,7 +686,7 @@ fn status(e: &Entry) -> Value {
         "slots": live.slots,
         "recording": live.recording,
         "server_running": servers::running(&e.id),
-        "addresses": addresses(e, port, lan_ip),
+        "addresses": addresses(e, port, crate::lanaddr::lan_ip),
         "visibility": e.visibility,
         "demos": demos(e),
         "console": console(e),

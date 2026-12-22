@@ -209,7 +209,9 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
   `bot_ls_ride_joy`, `bot_ls_drive`, `bot_ls_vcombat`, the Zombie Escape ones (`bot_ls_ze_cover`,
   `bot_ls_ze_ladder_queue`, `bot_ls_ze_fragile_cost`, `bot_ls_ze_gap_cost`, `bot_ls_ze_clip_cost`,
   `bot_ls_ze_steps`, `bot_ls_ze_off`, `bot_ls_ze_safe`), `mp_ls_vehicles`, `mp_ls_mounted_belt`,
-  `mp_ls_mounted_reload`.
+  `mp_ls_mounted_reload`, the sniper ones (`bot_ls_snipe`, `bot_ls_snipe_open`, `bot_ls_snipe_edge`,
+  `bot_ls_snipe_offangle`, `bot_ls_snipe_trap`, `bot_ls_snipe_gap`, `bot_ls_snipe_flinch`) and the enemy-AWP ones (`bot_ls_awp`, `bot_ls_awp_call`,
+  `bot_ls_awp_peek`, `bot_ls_awp_nades`, `bot_ls_awp_lane`, `bot_ls_awp_trade`).
 - **AI Conversation and voice** have their own routes now, not the `:action` wildcards: GET
   `/api/servers/:id/chatty` (read), POST (asks); GET `/api/voice/prefs` (read), POST (asks; the page's own
   `app_lang` is the person's); `/api/voice/install` and `/uninstall` ask with their own words. Play voice:

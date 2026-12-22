@@ -643,6 +643,154 @@ fn uninstall_removes_leftovers() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
+/// linuxfix2-120 (the Ubuntu bench: Remove everything left csstats.dat, the gm_people, gm_botmemory and
+/// gm_trail vaults, AMX Mod X's logs, cmdaccess.ini and a Ham Sandwich copy kept aside). The owner's
+/// rule: only what Loner-Strike put in the game goes. Run as Remove everything runs it: each game's
+/// removal (which keeps stats and the plugins' data on purpose, as its question says), then
+/// app_api::clear_game_leftovers.
+/// - AMX Mod X put in fresh (the record's AMXX_BEFORE: its folder had nothing): the folder is
+///   Loner-Strike's, so what it and its plugins wrote as they ran goes with it; a plugin the player
+///   added since, and its source, stay.
+/// - AMX Mod X the player had: their plugin, config, data and vaults stay untouched, their module
+///   comes back, only what the record lists goes; Loner-Strike's own vaults there are left in
+///   place and named in the summary (maybe_yours), as is a Ham copy kept aside.
+/// On both games' modules (the Windows/CrossOver .dll and the Linux _i386.so).
+#[test]
+fn a_full_removal_takes_only_what_loner_strike_put_in() {
+    use crate::setup::record::{maybe_yours, Record, AMXX_MODULES, AMXX_RUNTIME};
+    let runtime = [
+        "addons/amxmodx/data/csstats.dat",
+        "addons/amxmodx/data/vault/gm_people.vault",
+        "addons/amxmodx/data/vault/gm_botmemory.vault",
+        "addons/amxmodx/data/vault/gm_trail.vault",
+        "addons/amxmodx/data/leaderboard/top.txt",
+        "addons/amxmodx/logs/L1221000.log",
+        "addons/amxmodx/configs/cmdaccess.ini",
+        "addons/amxmodx/modules/hamsandwich_amxx_i386.so.replaced-20261125",
+    ];
+    // the player's, from before setup (their own AMX Mod X) or added since (into ours)
+    let players = [
+        ("addons/amxmodx/plugins/my_plugin.amxx", "mine"),
+        ("addons/amxmodx/scripting/my_plugin.sma", "mine"),
+        ("addons/amxmodx/configs/my_plugin.cfg", "mine"),
+        ("addons/amxmodx/data/vault/my_plugin.vault", "mine"),
+        ("addons/amxmodx/data/csstats.dat", "their stats"),
+        ("config.cfg", "mine"),
+        ("maps/my_map.res", "my_map.wad\r\n"),
+    ];
+    for module in AMXX_MODULES {
+        for theirs_before in [false, true] {
+            let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "amxxrt-").unwrap();
+            let g = root.join("cstrike");
+            std::fs::create_dir_all(&g).unwrap();
+            let put = |rel: &str, text: &str| {
+                let p = g.join(rel);
+                std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+                std::fs::write(p, text).unwrap();
+            };
+            if theirs_before {
+                put(module, "their amxx");
+                put("addons/amxmodx/configs/plugins.ini", "my_plugin.amxx\r\n");
+                for (f, t) in players {
+                    put(f, t);
+                }
+            }
+            // setup: AMX Mod X's module and plugins.ini (each kept first when the player had one), a plugin of ours
+            let mut rec = Record::open(&g);
+            rec.begin("foundation");
+            let src = root.join("ours");
+            std::fs::write(&src, b"ours").unwrap();
+            rec.copy(&src, module).unwrap();
+            rec.copy(&src, "addons/amxmodx/configs/plugins.ini").unwrap();
+            rec.copy(&src, "addons/amxmodx/plugins/gm_extras.amxx").unwrap();
+            rec.done("foundation", serde_json::json!(1)).unwrap();
+            assert_eq!(Record::open(&g).amxx_ours(), !theirs_before, "{module}");
+            // the game runs: AMX Mod X and the plugins write
+            for f in runtime {
+                if !(theirs_before && f.ends_with("csstats.dat")) {
+                    put(f, "ran");
+                }
+            }
+            if !theirs_before {
+                // the player adds a plugin of their own to ours
+                put("addons/amxmodx/plugins/my_plugin.amxx", "mine");
+                put("addons/amxmodx/scripting/my_plugin.sma", "mine");
+                put("config.cfg", "mine");
+            }
+            // the game's removal (uninstall_game): decided from the record, then the record's files
+            let amxx_ours = Record::open(&g).amxx_ours();
+            crate::setup::record::note_amxx_at_removal(&g, amxx_ours);
+            Record::open(&g).uninstall(None).unwrap();
+            super::remove_leftovers(&g);
+            assert!(!g.join("addons/amxmodx/plugins/gm_extras.amxx").exists(), "a recorded file goes");
+            for f in runtime.iter().filter(|f| !(theirs_before && f.ends_with("csstats.dat"))) {
+                assert!(g.join(f).is_file(), "{f}: a game's Remove keeps stats and data, as its question says");
+            }
+            // then Remove everything's pass
+            let (failed, left) = crate::app_api::clear_game_leftovers(&g);
+            assert!(failed.is_empty(), "{failed:?}");
+            if theirs_before {
+                assert_eq!(std::fs::read_to_string(g.join(module)).unwrap(), "their amxx", "their module put back");
+                assert_eq!(std::fs::read_to_string(g.join("addons/amxmodx/configs/plugins.ini")).unwrap(), "my_plugin.amxx\r\n");
+                for (f, t) in players {
+                    assert_eq!(std::fs::read_to_string(g.join(f)).unwrap(), t, "{f} is the player's: untouched ({module})");
+                }
+                // run-time files that can't be told from theirs: left, and named
+                let named = left.clone();
+                assert_eq!(named, maybe_yours(&g, amxx_ours));
+                for f in runtime.iter().filter(|f| !f.ends_with("csstats.dat")) {
+                    assert!(g.join(f).is_file(), "{f} left in place");
+                }
+                for f in ["addons/amxmodx/data/vault/gm_people.vault", "addons/amxmodx/data/vault/gm_trail.vault", "addons/amxmodx/modules/hamsandwich_amxx_i386.so.replaced-20261125"] {
+                    assert!(named.iter().any(|n| n == f), "{f} named: {named:?}");
+                }
+                assert!(!named.iter().any(|n| n.contains("my_plugin")), "the player's own aren't even named: {named:?}");
+                assert!(super::left_in_place_note(&named).is_some_and(|t| t.starts_with("Left in place, may be yours: ")));
+            } else {
+                assert!(!g.join(module).exists());
+                for f in runtime {
+                    assert!(!g.join(f).exists(), "{f} goes with the AMX Mod X Loner-Strike put in ({module})");
+                }
+                for rel in AMXX_RUNTIME {
+                    assert!(!g.join(rel).exists(), "{rel}");
+                }
+                for f in ["addons/amxmodx/plugins/my_plugin.amxx", "addons/amxmodx/scripting/my_plugin.sma", "config.cfg"] {
+                    assert_eq!(std::fs::read_to_string(g.join(f)).unwrap(), "mine", "{f} the player added stays");
+                }
+                assert!(left.is_empty(), "nothing left to name: {left:?}");
+                assert_eq!(super::left_in_place_note(&left), None);
+            }
+            let _ = std::fs::remove_dir_all(&root);
+        }
+    }
+}
+
+/// A record from before AMXX_BEFORE: AMX Mod X counts as put in fresh only when no file the record
+/// lists under addons/amxmodx had one kept from before
+#[test]
+fn an_older_record_tells_a_fresh_amx_mod_x_by_its_backups() {
+    use crate::setup::record::{Record, AMXX_BEFORE};
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "amxxold-").unwrap();
+    let g = root.join("cstrike");
+    std::fs::create_dir_all(g.join("addons/amxmodx/configs")).unwrap();
+    let src = root.join("ours");
+    std::fs::write(&src, b"ours").unwrap();
+    let mut rec = Record::open(&g);
+    rec.begin("foundation");
+    rec.copy(&src, "addons/amxmodx/dlls/amxmodx_mm.dll").unwrap();
+    rec.done("foundation", serde_json::json!(1)).unwrap();
+    let mut old = Record::open(&g);
+    old.data.extra.remove(AMXX_BEFORE);
+    assert!(old.amxx_ours());
+    // a config of the player's that setup wrote over (kept first): their AMX Mod X folder
+    std::fs::write(g.join("addons/amxmodx/configs/users.ini"), "mine").unwrap();
+    old.begin("foundation");
+    old.copy(&src, "addons/amxmodx/configs/users.ini").unwrap();
+    old.done("foundation", serde_json::json!(1)).unwrap();
+    assert!(!old.amxx_ours());
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 #[test]
 fn funmaps_pick_maps_out_of_a_pack() {
     // a pack (as unpacked, nested archives and all) with two maps, of which setup takes one:
@@ -854,4 +1002,208 @@ fn core_setup_lays_practice() {
     let ini = std::fs::read_to_string(dir.join("modes.ini")).unwrap();
     assert!(ini.lines().any(|l| l.starts_with("practice ")), "{ini}");
     let _ = std::fs::remove_dir_all(root);
+}
+
+/// Every third-party download the modes, add-ons and Quake sounds fetch has its backup copy on
+/// Loner-Strike's download server (dl.lonerstrike.com/mods/<id>/), with its SHA-256 and size:
+/// the pinned file itself where the catalog pins one. And the authors stay credited.
+#[test]
+fn every_download_has_a_backup_copy() {
+    let res = repo_root();
+    let mut lists: Vec<(String, String, Value)> = components::load_catalog(&res).unwrap().into_iter().map(|c| (c["id"].as_str().unwrap().to_string(), c["credits"].as_str().unwrap_or_default().to_string(), c["fetch"].clone())).collect();
+    let quake: Value = serde_json::from_str(&std::fs::read_to_string(res.join("plugins/configs/quake/sounds.json")).unwrap()).unwrap();
+    lists.push(("addon-quakesounds".into(), quake["_note"].as_str().unwrap().to_string(), quake["fetch"].clone()));
+    let mut n = 0;
+    for (id, credits, fetch) in lists {
+        for item in fetch.as_array().into_iter().flatten() {
+            let url = item["archive"].as_str().or(item["url"].as_str()).unwrap_or_else(|| panic!("{id}: a download without an address"));
+            let b = fetch::Backup::of(item).unwrap_or_else(|| panic!("{id}: {url} has no backup copy"));
+            assert!(b.url.starts_with(&format!("{}{id}/", fetch::BACKUPS)) && b.url.len() > fetch::BACKUPS.len() + id.len() + 1, "{id}: {}", b.url);
+            assert!(b.size > 0, "{id}: {url}");
+            if let Some(sha) = item["sha256"].as_str() {
+                assert_eq!(b.sha256, sha.to_lowercase(), "{id}: {url}: the copy is the pinned file");
+            }
+            assert!(!credits.trim().is_empty(), "{id}: no credits");
+            n += 1;
+        }
+    }
+    assert!(n >= 79, "{n} downloads");
+}
+
+/// The real backup copies (network): each one comes from dl.lonerstrike.com whole, with the
+/// catalog's size and SHA-256. `cargo test -- --ignored live_mod_backup_copies`
+#[test]
+#[ignore]
+fn live_mod_backup_copies() {
+    use sha2::{Digest, Sha256};
+    use std::io::Read;
+    let res = repo_root();
+    let mut items: Vec<Value> = components::load_catalog(&res).unwrap().into_iter().flat_map(|c| c["fetch"].as_array().cloned().unwrap_or_default()).collect();
+    let quake: Value = serde_json::from_str(&std::fs::read_to_string(res.join("plugins/configs/quake/sounds.json")).unwrap()).unwrap();
+    items.extend(quake["fetch"].as_array().cloned().unwrap());
+    for item in &items {
+        let b = fetch::Backup::of(item).unwrap();
+        let mut body = Vec::new();
+        crate::sys::http_download().get(&b.url).send().unwrap().error_for_status().unwrap().read_to_end(&mut body).unwrap();
+        let sha: String = Sha256::digest(&body).iter().map(|x| format!("{x:02x}")).collect();
+        assert_eq!((body.len() as u64, sha.as_str()), (b.size, b.sha256.as_str()), "{}", b.url);
+    }
+}
+
+/// Mode downloads with a backup copy: the original first, the copy on Loner-Strike's download
+/// server when the original can't send that file, each checked. A stand-in server plays both.
+mod backup_copies {
+    use super::*;
+    use std::collections::HashMap;
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+
+    fn sha(b: &[u8]) -> String {
+        use sha2::{Digest, Sha256};
+        Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect()
+    }
+
+    type Hits = Arc<Mutex<HashMap<String, usize>>>;
+
+    /// Answers each path with its (status, body); counts the requests for each
+    fn serve(routes: Vec<(&str, u16, Vec<u8>)>) -> (String, Hits) {
+        let routes: HashMap<String, (u16, Vec<u8>)> = routes.into_iter().map(|(p, s, b)| (p.to_string(), (s, b))).collect();
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", l.local_addr().unwrap());
+        let hits: Hits = Arc::new(Mutex::new(HashMap::new()));
+        let h = hits.clone();
+        std::thread::spawn(move || {
+            for mut s in l.incoming().flatten() {
+                let mut req = [0u8; 4096];
+                let got = s.read(&mut req).unwrap_or(0);
+                let line = String::from_utf8_lossy(&req[..got]).lines().next().unwrap_or("").to_string();
+                let path = line.split(' ').nth(1).unwrap_or("").to_string();
+                *h.lock().unwrap().entry(path.clone()).or_insert(0) += 1;
+                let (status, body) = routes.get(&path).cloned().unwrap_or((404, b"not here".to_vec()));
+                let _ = s.write_all(format!("HTTP/1.1 {status} X\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len()).as_bytes());
+                let _ = s.write_all(&body);
+            }
+        });
+        (base, hits)
+    }
+
+    fn hits(h: &Hits, path: &str) -> usize {
+        h.lock().unwrap().get(path).copied().unwrap_or(0)
+    }
+
+    fn zip_of(files: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut w = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        for (name, data) in files {
+            w.start_file(*name, zip::write::SimpleFileOptions::default()).unwrap();
+            w.write_all(data).unwrap();
+        }
+        w.finish().unwrap().into_inner()
+    }
+
+    /// A single-file item: `to` from base+path, pinned to `good`, its copy at base+copy
+    fn file_item(base: &str, path: &str, to: &str, good: &[u8], copy: Option<&str>) -> Value {
+        let mut it = json!({"url": format!("{base}{path}"), "to": to, "sha256": sha(good)});
+        if let Some(c) = copy {
+            it["mirror"] = json!({"url": format!("{base}{c}"), "sha256": sha(good), "size": good.len()});
+        }
+        it
+    }
+
+    /// Runs fetch_all for a component with these items into a fresh game folder; the folder
+    /// (kept until the result is dropped) and the outcome
+    fn run(items: Vec<Value>) -> (TempDir, Result<(), String>) {
+        let root = TempDir(crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "backups-").unwrap());
+        let hl = root.0.join("Half-Life");
+        fake_game(&hl, "cstrike");
+        let install = install_at(&hl);
+        let res = repo_root();
+        let ctx = Ctx { install: &install, res: &res, progress: &Quiet, store: None };
+        let mut rec = Record::open(&hl.join("cstrike"));
+        rec.begin("mode-test");
+        let tmp = TempDir::new().unwrap();
+        let urls: Vec<String> = items.iter().filter_map(|i| i["archive"].as_str().or(i["url"].as_str()).map(String::from)).collect();
+        let r = components::fetch_all(&mut rec, &ctx, &json!({"name": "Test Mode", "fetch": items}), &tmp);
+        // (the downloads' cache: these addresses are this test's own)
+        for u in urls {
+            let _ = std::fs::remove_file(fetch::cache_dir().join(fetch::cache_name(&u)));
+        }
+        (root, r)
+    }
+
+    fn placed(root: &TempDir, rel: &str) -> Option<Vec<u8>> {
+        std::fs::read(root.0.join("Half-Life/cstrike").join(rel)).ok()
+    }
+
+    #[test]
+    fn the_original_first_and_the_copy_when_it_cant_send_it() {
+        let (a, b) = (b"sound one".to_vec(), b"sound two".to_vec());
+        let (base, h) = serve(vec![("/orig/a.wav", 200, a.clone()), ("/copy/a.wav", 200, a.clone()), ("/copy/b.wav", 200, b.clone())]);
+        // (b.wav: the original answers 404, gone)
+        let (root, r) = run(vec![file_item(&base, "/orig/a.wav", "sound/t/a.wav", &a, Some("/copy/a.wav")), file_item(&base, "/orig/b.wav", "sound/t/b.wav", &b, Some("/copy/b.wav"))]);
+        r.unwrap();
+        assert_eq!(placed(&root, "sound/t/a.wav"), Some(a));
+        assert_eq!(placed(&root, "sound/t/b.wav"), Some(b));
+        assert_eq!(hits(&h, "/copy/a.wav"), 0, "the original worked: its copy isn't touched");
+        assert_eq!((hits(&h, "/orig/b.wav"), hits(&h, "/copy/b.wav")), (1, 1));
+    }
+
+    #[test]
+    fn a_host_that_is_down_goes_straight_to_the_copies() {
+        let (a, b) = (b"sound one".to_vec(), b"sound two".to_vec());
+        let (orig, oh) = serve(vec![("/a.wav", 503, vec![]), ("/b.wav", 503, vec![])]);
+        let (copy, ch) = serve(vec![("/a.wav", 200, a.clone()), ("/b.wav", 200, b.clone())]);
+        let mut items = vec![file_item(&orig, "/a.wav", "sound/t/a.wav", &a, None), file_item(&orig, "/b.wav", "sound/t/b.wav", &b, None)];
+        items[0]["mirror"] = json!({"url": format!("{copy}/a.wav"), "sha256": sha(&a), "size": a.len()});
+        items[1]["mirror"] = json!({"url": format!("{copy}/b.wav"), "sha256": sha(&b), "size": b.len()});
+        let (root, r) = run(items);
+        r.unwrap();
+        assert_eq!(placed(&root, "sound/t/a.wav"), Some(a));
+        assert_eq!(placed(&root, "sound/t/b.wav"), Some(b));
+        assert!(hits(&oh, "/a.wav") > 1, "the original asked again a few times");
+        assert_eq!(hits(&oh, "/b.wav"), 0, "not waited on again");
+        assert_eq!((hits(&ch, "/a.wav"), hits(&ch, "/b.wav")), (1, 1));
+    }
+
+    #[test]
+    fn an_archive_that_changed_upstream_uses_the_copy() {
+        // (no pinned archive sha256, like GitHub's tarballs: only the files inside tell)
+        let good = zip_of(&[("pkg/sound/t/x.wav", b"the tested sound")]);
+        let changed = zip_of(&[("pkg/sound/t/x.wav", b"another sound")]);
+        let (base, h) = serve(vec![("/orig/pkg.zip", 200, changed), ("/copy/pkg.zip", 200, good.clone())]);
+        let item = json!({"archive": format!("{base}/orig/pkg.zip"), "strip": "pkg/", "files": {"sound/t/x.wav": sha(b"the tested sound")},
+            "mirror": {"url": format!("{base}/copy/pkg.zip"), "sha256": sha(&good), "size": good.len()}});
+        let (root, r) = run(vec![item]);
+        r.unwrap();
+        assert_eq!(placed(&root, "sound/t/x.wav").as_deref(), Some(&b"the tested sound"[..]));
+        assert_eq!((hits(&h, "/orig/pkg.zip"), hits(&h, "/copy/pkg.zip")), (1, 1));
+    }
+
+    #[test]
+    fn a_copy_that_isnt_the_file_is_refused() {
+        let a = b"sound one".to_vec();
+        let (base, h) = serve(vec![("/copy/a.wav", 200, b"something else".to_vec())]);
+        let (root, r) = run(vec![file_item(&base, "/orig/a.wav", "sound/t/a.wav", &a, Some("/copy/a.wav"))]);
+        let e = r.unwrap_err();
+        assert!(e.contains("backup copy couldn't be used either"), "{e}");
+        assert_eq!(placed(&root, "sound/t/a.wav"), None, "nothing went in");
+        assert!(hits(&h, "/copy/a.wav") >= 1);
+    }
+
+    #[test]
+    fn without_a_copy_there_is_no_fallback() {
+        let (base, h) = serve(vec![("/copy/a.wav", 200, b"sound".to_vec())]);
+        let item = json!({"url": format!("{base}/orig/a.wav"), "to": "sound/t/a.wav"});
+        let (root, r) = run(vec![item]);
+        assert!(r.unwrap_err().contains("404"));
+        assert_eq!(hits(&h, "/copy/a.wav"), 0);
+        assert_eq!(placed(&root, "sound/t/a.wav"), None);
+    }
+
+    #[test]
+    fn a_copy_needs_its_sha256() {
+        let ok = json!({"mirror": {"url": "https://dl.lonerstrike.com/mods/mode-x/a.wav", "sha256": "A".repeat(64), "size": 1}});
+        assert_eq!(fetch::Backup::of(&ok).map(|b| b.sha256), Some("a".repeat(64)));
+        assert!(fetch::Backup::of(&json!({"mirror": {"url": "https://dl.lonerstrike.com/mods/mode-x/a.wav", "sha256": "abc"}})).is_none());
+        assert!(fetch::Backup::of(&json!({})).is_none());
+    }
 }

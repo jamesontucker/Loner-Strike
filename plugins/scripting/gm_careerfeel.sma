@@ -1932,7 +1932,7 @@ public cb_motd(id, const cvar[], const value[])
 	else
 	{
 		new title[64]
-		formatex(title, charsmax(title), "%L", LANG_SERVER, "CF_REPORT_TITLE", tag_of(0), tag_of(1))
+		report_title(title, charsmax(title))
 		// (sent as it is: show_motd would open the link as a file, and a listen server's game stops
 		// on the ':' in it - the 2.0 Career match end crash; ls_motd_send.inc)
 		ls_motd_send(id, g_ReportUrl, title)
@@ -1941,11 +1941,33 @@ public cb_motd(id, const cvar[], const value[])
 	}
 }
 
-tag_of(c)
+// The report window's title. The game shows only REPORT_TITLE_MAX bytes of it (it goes as the server's name:
+// "Match report: Ascension vs Hiis" on the r64 bench), so: "Match report: A vs B" when that fits, else
+// "A vs B", else both again with initials for names of two words or more ("Velocity Gaming" -> "VG"),
+// and last "A vs B" cut at a whole character - a title is never cut in the middle of a name it could show.
+#define REPORT_TITLE_MAX 31
+report_title(title[], len)
 {
-	new s[32]
-	copy(s, charsmax(s), g_Clan[c])
-	return s
+	new a[32], b[32]
+	initials(g_Clan[0], a, charsmax(a))
+	initials(g_Clan[1], b, charsmax(b))
+	formatex(title, len, "%L", LANG_SERVER, "CF_REPORT_TITLE", g_Clan[0], g_Clan[1])
+	if (strlen(title) <= REPORT_TITLE_MAX)
+		return
+	formatex(title, len, "%s vs %s", g_Clan[0], g_Clan[1])
+	if (strlen(title) <= REPORT_TITLE_MAX)
+		return
+	formatex(title, len, "%L", LANG_SERVER, "CF_REPORT_TITLE", a, b)
+	if (strlen(title) <= REPORT_TITLE_MAX)
+		return
+	formatex(title, len, "%s vs %s", a, b)
+	if (strlen(title) <= REPORT_TITLE_MAX)
+		return
+	// (cut on a character's first byte, never inside a UTF-8 sequence)
+	new n = REPORT_TITLE_MAX
+	while (n > 0 && (title[n] & 0xC0) == 0x80)
+		n--
+	title[n] = 0
 }
 
 // the text version (an inline MOTD holds about 1,536 bytes): score, the players, the contracts
@@ -1970,7 +1992,7 @@ motd_text(id)
 		n += formatex(buf[n], charsmax(buf) - n, "%L^n", LANG_SERVER, g_CtDone[c] ? "CF_CONTRACT_ROW_DONE" : "CF_CONTRACT_ROW", g_CtText[c], min(g_CtCount[c], g_CtTarget[c]), g_CtTarget[c])
 	n += formatex(buf[n], charsmax(buf) - n, "^n%L", LANG_SERVER, "CF_REPORT_IN_APP")
 	new title[64]
-	formatex(title, charsmax(title), "%L", LANG_SERVER, "CF_REPORT_TITLE", tag_of(0), tag_of(1))
+	report_title(title, charsmax(title))
 	ls_motd_send(id, buf, title)
 	copy(g_ReportHow, charsmax(g_ReportHow), "text")
 	write_result()

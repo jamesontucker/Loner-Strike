@@ -851,6 +851,8 @@
     "reachPlayit": "From the internet through playit.gg, while Loner-Strike is open. On your Wi-Fi: {{lan}}.",
     "reachLan": "It's set to This network: only people on your Wi-Fi or LAN can join.",
     "reachLanOnly": "Only works on your Wi-Fi or LAN for now.",
+    "lanUnknown": "Couldn't tell this computer's address on your network (it isn't on one, or only on a VPN or virtual adapter). Find its IPv4 address in your network settings; friends join at that address followed by :{{port}}.",
+    "lanUnknownShort": "address unknown (see your network settings)",
     "letThemIn": "Let friends elsewhere in ›",
     "copyInvite": "Copy invite",
     "copyAddress": "Copy address",

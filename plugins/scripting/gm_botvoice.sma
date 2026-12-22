@@ -89,6 +89,7 @@
 #include <sockets>
 #include <ls_botlang>
 #include <ls_lang>
+#include <ls_botsay>
 
 native people_get(id, const key[])
 native people_voice(const name[], out[], len)
@@ -1609,7 +1610,9 @@ typed_back(id, const text[], bool:team)
 		callfunc_end()
 		return
 	}
-	engclient_cmd(id, team ? "say_team" : "say", t)
+	// (without bot chat: through ls_botsay.inc, put off while too soon after the bot's last line, tried again if the
+	// game didn't take it - a caller's call that couldn't be said is still typed)
+	ls_bot_say(id, team, t)
 }
 
 // The host talks to the bots (gm_extras: Play voice's push-to-talk key, or ls-voice hearing him): bots

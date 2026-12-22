@@ -103,6 +103,9 @@ test("a sprite picker (Objective Marker): Make sprite… selects the new sprite"
   await page.addInitScript(() => {
     localStorage.setItem("ls.studio.panels", JSON.stringify({ left: false, right: true, minimap: false }));
     localStorage.setItem("ls.studio.tour", JSON.stringify({ offered: true, never: false }));
+    // (a graph this wide opens on its first part, and only nodes on screen are drawn, so the marker
+    // above it is in the page only for the first moment: draw every node, as the studio specs do)
+    (window as unknown as { __studioAll: boolean }).__studioAll = true;
   });
   const tpl = await (await page.request.get("/src/views/tools/studio/templates/team-dm.graph.json")).json();
   tpl.mode.id = ID;

@@ -1,6 +1,6 @@
 [package]
 name = "loner-strike"
-version = "1.1.0"
+version = "2.0.0"
 homepage = "https://lonerstrike.com"
 description = "Re-live the golden days of Counter-Strike locally or with the friends you don't have."
 license = "GPL-3.0"
@@ -76,6 +76,12 @@ arboard = { version = "3.6", default-features = false, features = ["image-data"]
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
 
+# overlay.rs: the overlay's focus on Linux (the gtk, gdkx11 and x11-dl tauri uses)
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+gdkx11 = "0.18"
+x11-dl = "2.21"
+
 [target.'cfg(windows)'.dependencies]
 winreg = "0.52"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_Storage_FileSystem", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Time", "Win32_UI_WindowsAndMessaging"] }
@@ -94,6 +100,9 @@ block2 = "0.6"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }
+# the updater's own version order (Tauri's updater offers a release whose semver is greater), for
+# compat.rs's version test; already in the lock through tauri-plugin-updater
+semver = "1"
 
 # share cards render in the tests too: the drawing crates optimized even in debug builds (seconds,
 # not minutes, for the snapshot tests)

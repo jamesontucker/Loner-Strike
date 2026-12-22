@@ -1036,7 +1036,17 @@ public voice_talked(id)
 // the listen server's host, by userid (0: a dedicated server, or nobody in slot 1)
 voice_host_userid()
 {
-	if (is_dedicated_server() || !is_user_connected(1) || is_user_bot(1))
+	if (is_dedicated_server())
+	{
+		// (a dedicated server has no host of its own. The Career night tests' server copy, standing in for the
+		// person's listen server, names the stand-in playing its host: +localinfo ls_voice_host <name>; never set
+		// by the app, so a real dedicated server has no host here, as before)
+		new name[32]
+		get_localinfo("ls_voice_host", name, charsmax(name))
+		new id = name[0] ? find_player("ah", name) : 0
+		return id ? get_user_userid(id) : 0
+	}
+	if (!is_user_connected(1) || is_user_bot(1))
 		return 0
 	return get_user_userid(1)
 }

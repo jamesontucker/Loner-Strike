@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Race"
+    "name": "Race",
+    "options": {
+      "0": "Classic 4",
+      "1": "Standard 8",
+      "2": "Tambah Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ultimate",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Masa loot"
+    "name": "Masa loot",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "40 s"
+    }
   },
   "br_zone_start": {
-    "name": "Zon bermula selepas"
+    "name": "Zon bermula selepas",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "90 s"
+    }
   },
   "lst_overrun": {
     "name": "Base tumbang selepas",

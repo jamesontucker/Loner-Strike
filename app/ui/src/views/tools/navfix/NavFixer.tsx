@@ -159,32 +159,43 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
     if (linkFrom !== null && !st.nav.index.has(linkFrom)) setLinkFrom(null);
   }, [st, linkFrom]);
 
-  /** Runs a request that answers with the new state; one at a time. */
+  /** Runs a request that answers with the new state; one at a time, in the order asked: one asked
+   *  for while another is on its way waits for it (a Ctrl+Z pressed as an edit's answer came in
+   *  was dropped: the key handler still saw the edit as busy, and nothing was undone). A request
+   *  whose `fn` answers undefined had nothing to do. */
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
   const act = useCallback(
-    async (label: string, fn: () => Promise<FixState>, after?: (s: FixState) => void) => {
-      if (busy) return;
-      setBusy(label);
-      try {
-        const s = await fn();
-        qc.setQueryData(key, s);
-        if (s.notes?.length) toast(serverList(s, "notes").join(" "));
-        after?.(s);
-      } catch (e) {
-        toast(e instanceof Error ? e.message : String(e), true);
-      } finally {
-        setBusy(null);
-      }
+    (label: string, fn: () => Promise<FixState | undefined>, after?: (s: FixState) => void) => {
+      const run = async () => {
+        setBusy(label);
+        try {
+          const s = await fn();
+          if (!s) return;
+          qc.setQueryData(key, s);
+          if (s.notes?.length) toast(serverList(s, "notes").join(" "));
+          after?.(s);
+        } catch (e) {
+          toast(e instanceof Error ? e.message : String(e), true);
+        } finally {
+          setBusy(null);
+        }
+      };
+      const done = queue.current.then(run);
+      queue.current = done;
+      return done;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [busy, map, qc, toast],
+    [map, qc, toast],
   );
   const edit = useCallback((label: string, op: Op, after?: (s: FixState) => void) => act(label, () => editNav(map, op), after), [act, map]);
-  const undo = () => st?.undo && act(tx("busy.undoing"), () => undoNav(map));
+  /** The state as it is now (not as this render saw it: undo and redo check what's there when they run). */
+  const now = () => qc.getQueryData<FixState>(key);
+  const undo = () => act(tx("busy.undoing"), async () => (now()?.undo ? undoNav(map) : undefined));
   const undoRef = useRef(undo);
   undoRef.current = undo;
   /** "Added area 812 · Undo" after a change you might not have meant */
   const said = useCallback((text: string) => toast(text, false, { label: tx("undo"), run: () => void undoRef.current() }, 6000), [toast]);
-  const redo = () => st?.redo && act(tx("busy.redoing"), () => redoNav(map));
+  const redo = () => act(tx("busy.redoing"), async () => (now()?.redo ? redoNav(map) : undefined));
   const save = () =>
     act(tx("busy.saving"), () => saveNav(map), (s) => {
       setSaved(serverText(s, "message") || tx("saved"));

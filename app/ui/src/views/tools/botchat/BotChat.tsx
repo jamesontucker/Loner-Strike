@@ -177,6 +177,10 @@ export default function BotChat() {
     take.current = true;
     const now = r.status?.lang ?? st.lang;
     if (r.status) qc.setQueryData(["tools", "botchat", r.status.lang], r.status);
+    // (taken at once, not a render later from the answer's effect: until then the page still counted the
+    // saved lines as unsaved, so picking another language right after "Saved." asked to throw them away;
+    // r64 WebKit gate, botchat.spec "another language has its own lines")
+    if (r.status && r.status.lang === st.lang && r.status.game === st.game) reset(r.status);
     // the other languages' copies (they show this file's hobby words) and Bot people's hobby words
     // (Hobbies reads them from these files) are read again when next shown
     void qc.invalidateQueries({ queryKey: ["tools", "botchat"], predicate: (q) => !r.status || q.queryKey[2] !== now });

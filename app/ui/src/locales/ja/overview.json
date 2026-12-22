@@ -91,6 +91,8 @@
   "turnAuto": "自動",
   "turnNorth": "北が上",
   "turnSideways": "横向き",
+  "wayNorth": "北が上",
+  "waySideways": "横向き",
   "writesFiles": "{{game}}/overviews/{{map}}.txtと.{{format}}",
   "wayAuto": "{{way}}（自動）",
   "writes": "書き出し：{{what}}",

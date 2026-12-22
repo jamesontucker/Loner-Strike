@@ -271,6 +271,11 @@ impl Record {
             let before = navs_before(&self.game, &self.data.files);
             self.data.extra.insert(NAVS_BEFORE.into(), Value::from(before));
         }
+        // (and whether AMX Mod X's folder had anything of its own then: Record::amxx_ours)
+        if !self.path.exists() && !self.data.extra.contains_key(AMXX_BEFORE) {
+            let existed = amxx_existed(&self.game, &self.data.files);
+            self.data.extra.insert(AMXX_BEFORE.into(), Value::from(existed));
+        }
         // (paths written into the game while this record was open, by another writer: note_owned)
         self.merge_owned_on_disk();
         std::fs::create_dir_all(&self.dir).map_err(|e| couldnt("save", "the install record", e))?;
@@ -404,6 +409,165 @@ pub fn copy2(src: &Path, dst: &Path) -> std::io::Result<()> {
         }
     }
     Ok(())
+}
+
+// ---- what AMX Mod X and the plugins write as they run (linuxfix2-120) ----------------------------
+//
+// The owner's rule: a removal takes only what Loner-Strike put in the game. AMX Mod X and every
+// plugin in it write as the game runs (csstats.dat, vaults, each plugin's data, logs, cmdaccess.ini)
+// where nothing can note each file. A game's Remove (Library › Mods, Settings › Setup) keeps them on
+// purpose ("your settings, admins and stats are kept, in case you set it up again"); Remove everything
+// and the Windows uninstaller take them (app_api::clear_game_leftovers, uninstall.rs leftovers) when
+// Loner-Strike put AMX Mod X in fresh, so the folder is its own (remove_runtime). When AMX Mod X (or
+// its folder) was there before, or that can't be told, they're left in place and named in the
+// summary as possibly the player's (maybe_yours).
+
+/// AMX Mod X's module as each game has it (the Windows game's, also under CrossOver on a Mac, and
+/// the Linux game's).
+pub const AMXX_MODULES: [&str; 2] = ["addons/amxmodx/dlls/amxmodx_mm.dll", "addons/amxmodx/dlls/amxmodx_mm_i386.so"];
+
+/// The record's note, taken at its first save (as NAVS_BEFORE), of whether addons/amxmodx had
+/// anything of its own then: a file there that isn't one the record put there new.
+pub const AMXX_BEFORE: &str = "amxx_before";
+
+/// What AMX Mod X and its plugins write while the game runs: its data folder (csstats.dat, the
+/// plugins' vaults, each plugin's own data folder), its logs, the cmdaccess.ini it makes and Zombie
+/// Plague's settings it fills in. Taken whole only from an AMX Mod X Loner-Strike put in fresh
+/// (Record::amxx_ours). The player's own plugins and their sources (plugins/, scripting/) stay.
+pub const AMXX_RUNTIME: &[&str] = &["addons/amxmodx/data", "addons/amxmodx/logs", "addons/amxmodx/configs/cmdaccess.ini", "addons/amxmodx/configs/zp50"];
+
+/// The nvault files Loner-Strike's own plugins and mods keep (data/vault/<name>.vault, .journal):
+/// in an AMX Mod X that was there before they're left in place and named as possibly the player's.
+/// Every nvault_open in the plugins' and mods' sources is here (uninstall.rs every_writer_...).
+pub const OUR_VAULTS: &[&str] = &["gm_botmemory", "gm_people", "gm_trail", "roundmusic", "superhero"];
+
+/// Whether addons/amxmodx has a file now that isn't one the record put there new (no backup): the
+/// player's own AMX Mod X, or anything of theirs in its folder.
+fn amxx_existed(game: &Path, files: &BTreeMap<String, FileInfo>) -> bool {
+    crate::archive::walk(&game.join("addons/amxmodx")).iter().any(|p| {
+        let rel = p.strip_prefix(game).map(|r| r.to_string_lossy().replace('\\', "/")).unwrap_or_default();
+        files.get(&rel).is_none_or(|f| f.backup.is_some())
+    })
+}
+
+impl Record {
+    /// Whether Loner-Strike put AMX Mod X in this game fresh, so its folder is Loner-Strike's: the
+    /// module recorded with nothing kept from before, and addons/amxmodx empty of anything else then
+    /// (AMXX_BEFORE). A record from before that note: no file it lists under addons/amxmodx had one
+    /// kept (an AMX Mod X that was there has its own module and files, which setup kept first).
+    pub fn amxx_ours(&self) -> bool {
+        let module_new = AMXX_MODULES.iter().any(|m| self.data.files.get(*m).is_some_and(|f| f.backup.is_none()));
+        let backed_up = self.data.files.iter().any(|(rel, f)| rel.starts_with("addons/amxmodx/") && f.backup.is_some());
+        module_new
+            && !backed_up
+            && match self.data.extra.get(AMXX_BEFORE).and_then(Value::as_bool) {
+                Some(existed) => !existed,
+                None => true,
+            }
+    }
+}
+
+/// hamguard.rs's copy of a Ham Sandwich module it set aside (<module>.replaced-<date>[-n]): a name
+/// only it gives.
+fn ham_kept_aside(name: &str) -> bool {
+    let n = name.to_ascii_lowercase();
+    n.starts_with("hamsandwich_amxx") && n.split_once(".replaced-").is_some_and(|(_, d)| !d.is_empty() && d.chars().all(|c| c.is_ascii_digit() || c == '-'))
+}
+
+fn ham_copies(game: &Path) -> Vec<String> {
+    let mut out: Vec<String> = std::fs::read_dir(game.join("addons/amxmodx/modules"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.file_type().is_ok_and(|t| t.is_file()) && ham_kept_aside(&e.file_name().to_string_lossy()))
+        .map(|e| format!("addons/amxmodx/modules/{}", e.file_name().to_string_lossy()))
+        .collect();
+    out.sort();
+    out
+}
+
+/// Remove everything's and the uninstaller's part, for an AMX Mod X Loner-Strike put in fresh: what it
+/// and its plugins wrote as they ran (AMXX_RUNTIME), and the Ham Sandwich copies hamguard kept aside
+/// before the record noted them. Nothing for one that was there before. The errors.
+pub fn remove_runtime(game: &Path, amxx_ours: bool) -> Vec<String> {
+    if !amxx_ours {
+        return vec![];
+    }
+    let mut failed = vec![];
+    for rel in AMXX_RUNTIME.iter().map(|r| r.to_string()).chain(ham_copies(game)) {
+        let Some(p) = inside(game, &rel) else { continue };
+        let Ok(meta) = std::fs::symlink_metadata(&p) else { continue };
+        let r = if meta.is_dir() { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) };
+        match r {
+            Ok(()) => {
+                if let Some(d) = p.parent() {
+                    prune(d, game);
+                }
+            }
+            Err(e) => failed.push(couldnt("remove", &rel, e)),
+        }
+    }
+    failed
+}
+
+/// Whether Loner-Strike had put AMX Mod X in fresh, by game folder, as each full removal found it in
+/// the record before taking the record away: Remove everything asks after the games' removals (and a
+/// game removed in an earlier run of the app is remembered too). In the app's own folder.
+const AMXX_AT_REMOVAL: &str = "amxx-at-removal.json";
+
+fn removals_path() -> PathBuf {
+    crate::sys::app_dir().join(AMXX_AT_REMOVAL)
+}
+
+/// Keeps what Record::amxx_ours said for this game folder, before a full removal takes the record.
+pub fn note_amxx_at_removal(game: &Path, amxx_ours: bool) {
+    let p = removals_path();
+    let mut m: BTreeMap<String, bool> = std::fs::read_to_string(&p).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
+    m.insert(game.to_string_lossy().to_string(), amxx_ours);
+    if let Some(d) = p.parent() {
+        let _ = std::fs::create_dir_all(d);
+    }
+    let _ = std::fs::write(&p, serde_json::to_string_pretty(&m).unwrap_or_default());
+}
+
+/// What note_amxx_at_removal kept for this game folder; None when it was never noted (then it can't be
+/// told, and the run-time files stay: maybe_yours).
+pub fn amxx_at_removal(game: &Path) -> Option<bool> {
+    let m: BTreeMap<String, bool> = std::fs::read_to_string(removals_path()).ok().and_then(|t| serde_json::from_str(&t).ok())?;
+    m.get(&game.to_string_lossy().to_string()).copied()
+}
+
+/// After a full removal: what Loner-Strike (or its plugins) may have written but that can't be told
+/// apart from the player's own, left in place, for the removal's summary ("left in place: may be
+/// yours"): its plugins' vaults in an AMX Mod X that was there before, Ham Sandwich copies kept aside
+/// there, and maps' .res files whose last lines name a radar the auto radar made before it kept
+/// the file (autoradar::res_with_its_lines). Paths in the game folder.
+pub fn maybe_yours(game: &Path, amxx_ours: bool) -> Vec<String> {
+    let mut out = vec![];
+    if !amxx_ours {
+        // (an AMX Mod X that was there before, or one that can't be told: its run-time files stay)
+        for rel in ["addons/amxmodx/data/csstats.dat", "addons/amxmodx/configs/cmdaccess.ini"] {
+            if game.join(rel).is_file() {
+                out.push(rel.to_string());
+            }
+        }
+        for v in OUR_VAULTS {
+            for ext in ["vault", "journal"] {
+                let rel = format!("addons/amxmodx/data/vault/{v}.{ext}");
+                if game.join(&rel).is_file() {
+                    out.push(rel);
+                }
+            }
+        }
+        out.extend(ham_copies(game));
+    }
+    out.extend(maybe_yours_res(game));
+    out
+}
+
+/// maybe_yours's .res part (a game's own Remove keeps the run-time files on purpose, so it names only these)
+pub fn maybe_yours_res(game: &Path) -> Vec<String> {
+    crate::tools::autoradar::res_with_its_lines(game)
 }
 
 // ---- what Loner-Strike writes into a game while it's used (r63 Windows bench) ---------------------

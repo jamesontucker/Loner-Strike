@@ -885,7 +885,7 @@
         {
           "id": "tour",
           "name": "First map tour",
-          "what": "Walks you through a first map: draw a room, hollow it, add a light and spawns, then play it. Each step ticks off as you go.",
+          "what": "Walks you through a first map from New map's ready room: add cover and a light, place the spawns, then play it. Each step ticks off as you go.",
           "commands": ["help.tour"]
         }
       ]

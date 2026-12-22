@@ -2,12 +2,26 @@
 //   npm run test:tools          (starts `npm run tools:dev` if it isn't running)
 // They load every tool page on tools-dev.html against your real game files and fail on
 // console errors, crashes, or a page wider than the window. Screenshots land in test-results/.
+//
+// Every spec under tests/ runs here except the ones that need another server or game state, which
+// their own configs run (so `npx playwright test` with this config is the whole suite's first half):
+//   deck.spec.ts            tests/deck.config.ts       (the fake app: ?deck / ?gamemode)
+//   site-*.spec.ts          tests/site.config.ts       (the website, a static server over site/)
+//   walk-*.spec.ts          tests/walk.config.ts       (the walkthroughs, Vite only, every request faked)
+//   local-key.spec.ts       tests/local-key.config.ts  (a server started with the window key, by hand)
+//   tests/game-fixtures.mjs's FIXTURE_SPECS  tests/fixtures.config.ts  (after this one, on the same
+//                           dev server: it writes creature types, a custom weapon and trim skins in)
 import { defineConfig } from "@playwright/test";
+import { FIXTURE_SPECS } from "./tests/game-fixtures.mjs";
 
 const port = Number(process.env.LS_VITE_PORT) || 5173;
 
+/** Specs another config runs (above). */
+export const ELSEWHERE = ["deck.spec.ts", "site-*.spec.ts", "walk-*.spec.ts", "local-key.spec.ts", ...FIXTURE_SPECS];
+
 export default defineConfig({
   testDir: "tests",
+  testIgnore: ELSEWHERE.map((f) => `**/${f}`),
   timeout: 90_000,
   workers: 1,
   reporter: [["list"]],

@@ -245,7 +245,8 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
   By entity type. Short.
 
 ### tour: first map tour
-- `room`, `hollow`, `light`, `spawns`, `play`: step tick labels, one word.
+- `cover`, `light`, `spawns`, `play`: step tick labels, one word ("Cover": something to hide behind).
+- `{{entity}}`: the Entity tool's shortcut, the same way as `{{keys}}`.
 - `{{keys}}`: the step's shortcut in parentheses with a leading space (" (B)", " (B or Shift+B)"),
   or empty.
 

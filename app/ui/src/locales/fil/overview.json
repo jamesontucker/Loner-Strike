@@ -91,6 +91,8 @@
   "turnAuto": "Auto",
   "turnNorth": "Hilaga sa itaas",
   "turnSideways": "Patagilid",
+  "wayNorth": "Hilaga sa itaas",
+  "waySideways": "Patagilid",
   "writesFiles": "{{game}}/overviews/{{map}}.txt at .{{format}}",
   "wayAuto": "{{way}} (Auto)",
   "writes": "Isinusulat ang {{what}}",

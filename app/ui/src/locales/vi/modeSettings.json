@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Chủng tộc"
+    "name": "Chủng tộc",
+    "options": {
+      "0": "Classic 4",
+      "1": "8 chuẩn",
+      "2": "Thêm Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Hồi chiêu cuối",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Thời gian nhặt đồ"
+    "name": "Thời gian nhặt đồ",
+    "options": {
+      "0": "10 giây",
+      "1": "15 giây",
+      "2": "20 giây",
+      "3": "40 giây"
+    }
   },
   "br_zone_start": {
-    "name": "Vùng bắt đầu sau"
+    "name": "Vùng bắt đầu sau",
+    "options": {
+      "0": "20 giây",
+      "1": "30 giây",
+      "2": "40 giây",
+      "3": "90 giây"
+    }
   },
   "lst_overrun": {
     "name": "Căn cứ thất thủ sau",

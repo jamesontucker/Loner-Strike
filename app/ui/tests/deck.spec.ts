@@ -1,7 +1,7 @@
 // The Steam Deck (deck.rs, views/deck/Deck.tsx): the controls card on Play, Steam's keyboard for a
 // tapped text box, and its switch in Settings › App, all only on a Deck. Against the whole fake
 // Loner-Strike (its ?deck / ?gamemode address makes it a Deck):
-//   LS_VITE_PORT=5300 npm run fake:app   then   LS_VITE_PORT=5300 npx playwright test -c tests/bots.config.ts deck
+//   npx playwright test -c tests/deck.config.ts   (it starts that fake app's own Vite server)
 // LS_SHOTS=<folder> saves pictures at the Deck's 1280 x 800 (Game Mode's full screen) and 1280 x 720
 // (Desktop Mode, maximized under the taskbar).
 import { expect, test, type Page } from "@playwright/test";

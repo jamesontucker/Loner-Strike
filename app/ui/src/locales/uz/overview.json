@@ -91,6 +91,8 @@
   "turnAuto": "Avto",
   "turnNorth": "Shimol tepada",
   "turnSideways": "Yonboshlab",
+  "wayNorth": "Shimol tepada",
+  "waySideways": "Yonboshlab",
   "writesFiles": "{{game}}/overviews/{{map}}.txt va .{{format}}",
   "wayAuto": "{{way}} (Avto)",
   "writes": "Yoziladi: {{what}}",

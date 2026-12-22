@@ -91,6 +91,8 @@
   "turnAuto": "Otomatik",
   "turnNorth": "Kuzey yukarıda",
   "turnSideways": "Yatay",
+  "wayNorth": "Kuzey yukarıda",
+  "waySideways": "Yatay",
   "writesFiles": "{{game}}/overviews/{{map}}.txt ve .{{format}}",
   "wayAuto": "{{way}} (Otomatik)",
   "writes": "Yazılacak: {{what}}",

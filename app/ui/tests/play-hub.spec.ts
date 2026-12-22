@@ -70,7 +70,10 @@ for (const [key, name] of [["tools:people", "Bot people"], ["tools:botchat", "Bo
     await expect(current(page)).toHaveText("Maps");
     await hub(page, "Play").click();
     await expect(current(page)).toHaveText(name);
-    // and after a restart too
+    // and after a restart too (once the page's own files are in: a reload that cuts off a page file
+    // still on its way makes WebKit report "Importing a module script failed." for the page it left;
+    // the app itself loads its pages from inside it, and lazyPage reloads once if one is ever missing)
+    await page.waitForLoadState("networkidle");
     await page.reload();
     await hub(page, "Library").click();
     await expect(current(page)).toHaveText("Maps");

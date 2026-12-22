@@ -596,7 +596,12 @@
     }
   },
   "wc3_races": {
-    "name": "Raças"
+    "name": "Raças",
+    "options": {
+      "0": "Classic 4",
+      "1": "As 8 padrão",
+      "2": "Mais Chameleon"
+    }
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown da ultimate",
@@ -730,10 +735,22 @@
     }
   },
   "br_drop": {
-    "name": "Tempo de loot"
+    "name": "Tempo de loot",
+    "options": {
+      "0": "10s",
+      "1": "15s",
+      "2": "20s",
+      "3": "40s"
+    }
   },
   "br_zone_start": {
-    "name": "Zona começa após"
+    "name": "Zona começa após",
+    "options": {
+      "0": "20s",
+      "1": "30s",
+      "2": "40s",
+      "3": "90s"
+    }
   },
   "lst_overrun": {
     "name": "Base invadida após",
