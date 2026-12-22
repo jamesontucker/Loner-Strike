@@ -646,6 +646,10 @@ coordinator). Its real night needs NIGHT-lock (my person nights hold it until CO
 api_trail; (2) "b rush" got none (brain needs a plan's whole name) -> gm_tactics resolves the words to the side's plan ("b rush" -> "Demo: B rush", "long" -> "Force long
 A", nonsense -> nothing); (3) plan line stale (gm_scrim wrote career_live.json only at round ends) -> rewritten when the side's plan or your part changes, + "you".
 gm_tactics selftest 19/0, plugins 37/37. Running cargo career::, tsc/i18n, career-overlay both engines; then local_botcaller_real under NIGHT-lock after my COOPCOACH.
+## FINAL PIN RED: local_bench_real FAILED (person24-bench.log): Coach stand-in on Spectator sent 5 "say suggest ..." (standin.log), gm_career_calls stayed "" (not "0 0 0"),
+caller never answered; hl_L1221002.log has NO line from Tester at all (says swallowed before the log), amx log clean. Passed on r64. Suspects: tactics_offer in gm_botchat
+(careerroles), voice remake routing (54037a5c5), a HANDLED return for spectator say. -> careerroles a21fca542ae40a616 in careerfix-120 (gate local_bench_real +
+local_bench_night_real). Player-facing ("Coach only"). Coordinator told; r65b waits on it.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
