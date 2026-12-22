@@ -28,13 +28,33 @@ use std::path::{Path, PathBuf};
 
 pub const FLAG: &str = "--uninstall-cleanup";
 pub const KEEP_GAME: &str = "--keep-game";
+/// The firewall rules only (the uninstaller's own step, after the game: nsis/hooks.nsh)
+pub const FIREWALL: &str = "--firewall";
 /// What the uninstaller shows the player at its end (nsis/hooks.nsh LS_VERIFY_NOTE), when there's anything
 pub const VERIFY_FILE: &str = "loner-strike-uninstall-verify.txt";
+/// The firewall rules left, as wf.msc names them, for the uninstaller's Retry/Cancel (hooks.nsh)
+pub const FIREWALL_FILE: &str = "loner-strike-uninstall-firewall.txt";
+/// remove_firewall_rules's exit codes: Windows' prompt answered No or not answered; it didn't work
+pub const FIREWALL_DECLINED: i32 = 4;
+pub const FIREWALL_FAILED: i32 = 5;
 
-/// Whether the app was started by the uninstaller (the flag), and with --keep-game.
-pub fn wanted() -> Option<bool> {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    args.iter().any(|a| a == FLAG).then(|| args.iter().any(|a| a == KEEP_GAME))
+/// What the uninstaller started the app for
+#[derive(Debug, PartialEq)]
+pub enum Cleanup {
+    /// put the games back (unless keep_game)
+    Game { keep_game: bool },
+    /// remove the firewall rules
+    Firewall,
+}
+
+/// Whether the app was started by the uninstaller (the flag), and for what.
+pub fn wanted() -> Option<Cleanup> {
+    parse(&std::env::args().skip(1).collect::<Vec<_>>())
+}
+
+fn parse(args: &[String]) -> Option<Cleanup> {
+    let has = |f: &str| args.iter().any(|a| a == f);
+    has(FLAG).then(|| if has(FIREWALL) { Cleanup::Firewall } else { Cleanup::Game { keep_game: has(KEEP_GAME) } })
 }
 
 struct Log(Option<std::fs::File>);
@@ -48,19 +68,22 @@ impl Log {
     }
 }
 
-pub fn run(keep_game: bool) -> i32 {
-    let mut log = Log(std::fs::File::create(std::env::temp_dir().join("loner-strike-uninstall.log")).ok());
-    let _ = std::fs::remove_file(std::env::temp_dir().join(VERIFY_FILE));
-    log.say(&format!("Loner-Strike {} uninstall cleanup (keep the game as it is: {keep_game})", env!("CARGO_PKG_VERSION")));
-    let mut code = 0;
-    if !keep_game {
-        code = put_games_back(&mut log);
-        if code == 3 {
-            return 3;
+pub fn run(what: Cleanup) -> i32 {
+    let log_path = std::env::temp_dir().join("loner-strike-uninstall.log");
+    match what {
+        Cleanup::Game { keep_game } => {
+            let mut log = Log(std::fs::File::create(&log_path).ok());
+            let _ = std::fs::remove_file(std::env::temp_dir().join(VERIFY_FILE));
+            log.say(&format!("Loner-Strike {} uninstall cleanup (keep the game as it is: {keep_game})", env!("CARGO_PKG_VERSION")));
+            if keep_game { 0 } else { put_games_back(&mut log) }
+        }
+        // (its own step, so the uninstaller can say what Windows' prompt is for before it comes,
+        // and ask again or say how to remove them when they're still there)
+        Cleanup::Firewall => {
+            let mut log = Log(std::fs::OpenOptions::new().create(true).append(true).open(&log_path).ok());
+            remove_firewall_rules(&mut log)
         }
     }
-    remove_firewall_rules(&mut log);
-    code
 }
 
 /// The app's own folder, where the uninstaller runs it from (its resources are next to it)
@@ -227,20 +250,66 @@ fn rule_folders() -> Vec<PathBuf> {
     dirs
 }
 
-fn remove_firewall_rules(log: &mut Log) {
+fn remove_firewall_rules(log: &mut Log) -> i32 {
+    let file = std::env::temp_dir().join(FIREWALL_FILE);
+    let _ = std::fs::remove_file(&file);
     if !cfg!(windows) {
-        return;
+        return 0;
     }
     match crate::winfirewall::remove_rules(&rule_folders()) {
         Ok(0) => log.say("No firewall rules of Loner-Strike's to remove."),
         Ok(n) => log.say(&format!("Removed {n} firewall rules (Loner-Strike's and the ones Windows made for its programs).")),
-        Err(e) => log.say(&format!("The firewall rules weren't removed: {e}")),
+        Err(e) => {
+            log.say(&format!("The firewall rules weren't removed: {}. Still there: {}", e.why, e.names.join(", ")));
+            let _ = std::fs::write(&file, firewall_note(&e.names));
+            return if e.declined { FIREWALL_DECLINED } else { FIREWALL_FAILED };
+        }
     }
+    0
+}
+
+/// The rules' names for the uninstaller's message, on one line (NSIS reads one), short enough for
+/// its strings (1024 characters with the message around it)
+fn firewall_note(names: &[String]) -> String {
+    let mut out = String::new();
+    for (i, n) in names.iter().map(|n| n.replace(['\r', '\n'], " ")).enumerate() {
+        let sep = if out.is_empty() { "" } else { ", " };
+        if out.len() + sep.len() + n.len() > 300 {
+            out.push_str(&format!("{sep}and {} more", names.len() - i));
+            break;
+        }
+        out.push_str(sep);
+        out.push_str(&n);
+    }
+    if out.is_empty() { "Loner-Strike game server".into() } else { out }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// r65 Windows bench: the firewall is the uninstaller's own step (--firewall), so it says what
+    /// Windows' prompt is for first, and asks again or says how when the rules are still there
+    #[test]
+    fn the_uninstallers_steps_and_the_firewall_note() {
+        let a = |v: &[&str]| parse(&v.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        assert_eq!(a(&[]), None);
+        assert_eq!(a(&["--keep-game"]), None);
+        assert_eq!(a(&[FLAG]), Some(Cleanup::Game { keep_game: false }));
+        assert_eq!(a(&[FLAG, KEEP_GAME]), Some(Cleanup::Game { keep_game: true }));
+        assert_eq!(a(&[FLAG, FIREWALL]), Some(Cleanup::Firewall));
+        assert_eq!(firewall_note(&["hlds-windowless.exe".into(), "Loner-Strike game server".into()]), "hlds-windowless.exe, Loner-Strike game server");
+        assert_eq!(firewall_note(&[]), "Loner-Strike game server");
+        let many: Vec<String> = (0..40).map(|i| format!("a rule with a long name {i:02}")).collect();
+        let n = firewall_note(&many);
+        assert!(n.len() < 340 && n.ends_with(" more") && !n.contains('\n'), "{n}");
+        assert_eq!(firewall_note(&["two\r\nlines".into()]), "two  lines");
+        // the step's exit codes are what hooks.nsh reads
+        let hooks = include_str!("../nsis/hooks.nsh").replace("\r\n", "\n");
+        assert!(hooks.contains(&format!("--uninstall-cleanup {FIREWALL}")));
+        assert!(hooks.contains(&format!("$R8 = {FIREWALL_DECLINED}")) && hooks.contains(&format!("$R8 = {FIREWALL_FAILED}")));
+        assert!(hooks.contains(&format!("$TEMP\\{FIREWALL_FILE}")));
+    }
 
     /// r62 finding 5: the uninstaller's "Put my game back the way Steam had it" is Remove for the
     /// whole game: liblist.gam and the game's dll back as Steam had them, Loner-Strike's files gone,

@@ -124,34 +124,59 @@
 ; Uninstalling (never an update, /UPDATE): the app, still here and closed, puts the game back the way
 ; Steam had it when "Put my game back the way Steam had it" is ticked (installer.nsi; ticked by default,
 ; /KEEPGAME unticks it): Library > Mods > Remove for every game folder it set up, from its records of what
-; it installed, so the game's liblist.gam and dlls are Steam's again and the player's own files stay. Then it
-; removes its firewall rules (one administrator prompt from Windows, only when there are any). Without this
-; an uninstall left the game on Metamod with the brain and 213 plugins, and nothing to undo them (r62 Windows
-; bench, finding 5). uninstall.rs; what it did is in %TEMP%\loner-strike-uninstall.log.
+; it installed, so the game's liblist.gam and dlls are Steam's again and the player's own files stay. Without
+; this an uninstall left the game on Metamod with the brain and 213 plugins, and nothing to undo them (r62
+; Windows bench, finding 5). uninstall.rs; what it did is in %TEMP%\loner-strike-uninstall.log.
 ; Its exit codes: 3, the game is running (nothing changed): asked to close it, and tried again; 1, a game
 ; couldn't be put back completely: said, and the uninstall goes on only when the player says so.
+; Then, ticked or not, its firewall rules (--firewall): its own group's (the Allow rules for the servers the
+; player hosts) and the ones Windows made for its programs (Allow or Block, from Windows' own prompt). That
+; takes Windows' administrator prompt (for Windows PowerShell) only when there are any, none when the
+; uninstaller already runs as an administrator, so it's said first. Exit codes: 4, the prompt was answered
+; No or not answered (Windows closes it itself after two minutes; r65 Windows bench: the rules stayed with
+; no word on screen); 5, it didn't work. Either way the rules still there are named, and the player can
+; Retry or leave them, told where to remove them.
 !macro LS_UNINSTALL_CLEANUP
   ${If} $UpdateMode <> 1
   ${AndIf} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
     ${If} $RestoreGameCheckboxState = 1
-      StrCpy $R9 ""
       DetailPrint "Putting your game back the way Steam had it..."
-    ${Else}
-      StrCpy $R9 " --keep-game"
-      DetailPrint "Removing Loner-Strike's firewall rules..."
+      ls_cleanup_again:
+      ClearErrors
+      ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --uninstall-cleanup' $R8
+      ${If} ${Errors}
+        DetailPrint "Loner-Strike didn't start to put the game back."
+      ${ElseIf} $R8 = 3
+        MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Counter-Strike is running. Close it, then click Retry to put your game back the way Steam had it.$\r$\n$\r$\nCancel uninstalls Loner-Strike and leaves the game as it is." /SD IDCANCEL IDRETRY ls_cleanup_again
+      ${ElseIf} $R8 <> 0
+        MessageBox MB_YESNO|MB_ICONEXCLAMATION "Loner-Strike couldn't put all of your game back the way Steam had it (what happened is in $TEMP\loner-strike-uninstall.log).$\r$\n$\r$\nUninstall anyway? Library > Mods > Remove in Loner-Strike can try again if you keep it." /SD IDYES IDYES ls_cleanup_done
+        Abort "Loner-Strike wasn't uninstalled."
+      ${EndIf}
+      ls_cleanup_done:
     ${EndIf}
-    ls_cleanup_again:
+
+    DetailPrint "Removing Loner-Strike's firewall rules. If Windows asks whether Windows PowerShell may make changes, that's this: click Yes."
+    ls_firewall_again:
     ClearErrors
-    ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --uninstall-cleanup$R9' $R8
-    ${If} ${Errors}
-      DetailPrint "Loner-Strike didn't start to put the game back."
-    ${ElseIf} $R8 = 3
-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Counter-Strike is running. Close it, then click Retry to put your game back the way Steam had it.$\r$\n$\r$\nCancel uninstalls Loner-Strike and leaves the game as it is." /SD IDCANCEL IDRETRY ls_cleanup_again
-    ${ElseIf} $R8 <> 0
-      MessageBox MB_YESNO|MB_ICONEXCLAMATION "Loner-Strike couldn't put all of your game back the way Steam had it (what happened is in $TEMP\loner-strike-uninstall.log).$\r$\n$\r$\nUninstall anyway? Library > Mods > Remove in Loner-Strike can try again if you keep it." /SD IDYES IDYES ls_cleanup_done
-      Abort "Loner-Strike wasn't uninstalled."
+    ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --uninstall-cleanup --firewall' $R8
+    ${IfNot} ${Errors}
+    ${AndIf} $R8 >= 4
+      StrCpy $R6 ""
+      ClearErrors
+      FileOpen $R7 "$TEMP\loner-strike-uninstall-firewall.txt" r
+      ${IfNot} ${Errors}
+        FileRead $R7 $R6
+        FileClose $R7
+      ${EndIf}
+      ${If} $R8 = 4
+        StrCpy $R9 "Windows' administrator prompt was answered No or not in time."
+      ${Else}
+        StrCpy $R9 "Windows didn't remove them (what happened is in $TEMP\loner-strike-uninstall.log)."
+      ${EndIf}
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Loner-Strike's firewall rules are still in Windows' firewall: $R9$\r$\n$\r$\nRetry asks again (click Yes for Windows PowerShell).$\r$\n$\r$\nCancel leaves them. To remove them later: Windows Security > Firewall & network protection > Advanced settings > Inbound Rules, delete: $R6" /SD IDCANCEL IDRETRY ls_firewall_again
+      DetailPrint "Firewall rules left in place: $R6"
     ${EndIf}
-    ls_cleanup_done:
+    Delete "$TEMP\loner-strike-uninstall-firewall.txt"
   ${EndIf}
 !macroend
 
