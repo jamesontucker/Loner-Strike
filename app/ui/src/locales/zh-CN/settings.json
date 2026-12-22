@@ -33,15 +33,47 @@
     "autoNote": "安装任何东西之前都会先问你。",
     "autoLabel": "Loner-Strike 启动时检查更新"
   },
+  "overlay": {
+    "title": "悬浮窗",
+    "note": "Loner-Strike 悬浮在游戏上方：不用退出游戏就能看 Career、机器人、指令和地图。",
+    "onComputer": "悬浮窗的设置在运行 Loner-Strike 的电脑上。",
+    "phoneNote": "在手机上打开悬浮窗：先在“在手机上使用”里开启手机访问，再扫它的二维码。手机访问目前{{state}}。",
+    "on": "已开启",
+    "off": "已关闭",
+    "phoneLink": "在手机上使用 →",
+    "looks": "效果预览",
+    "looksNote": "悬浮窗在游戏里的效果预览，以及各平台（Windows、Mac、Linux）上能用哪些功能。",
+    "looksLink": "效果预览 →",
+    "moved": "“效果预览”会把这些叠在一张游戏截图上显示；Career 的“联赛之夜”页面也有同样的预览。",
+    "key": "悬浮窗按键",
+    "keyPick": "悬浮窗按键",
+    "keyNote": "在从 Loner-Strike 启动或加入的游戏里按 {{key}}：悬浮窗打开，鼠标可以自由移动。再按一次、按 Esc 或点“返回游戏”，或者点一下游戏画面，就能接着玩。Loner-Strike 会帮你把这个键绑定在游戏的 userconfig.cfg 里；你的其他绑定保持不变。",
+    "keyOff": "关闭：不给悬浮窗绑定按键。在游戏里输入 /overlay，或自己把一个键绑定到 ls_overlay。",
+    "keyMenu": "游戏内菜单已开启，所以这个键会打开菜单。",
+    "keyTaken": "{{key}} 在你的游戏里已经绑定了“{{cmd}}”，所以不会用作悬浮窗按键。换一个键吧。"
+  },
+  "jump": {
+    "label": "设置分区",
+    "new": "新",
+    "withNew": "{{part}}（新）",
+    "updateWaiting": "有更新等待安装",
+    "groups": {
+      "general": "常规",
+      "game": "游戏",
+      "online": "联网",
+      "data": "数据和帮助"
+    }
+  },
   "phone": {
     "title": "在手机上使用",
     "note": "在同一个 Wi-Fi 下用手机控制游戏。",
     "access": "手机访问",
     "accessNote": "只有扫过二维码的手机才能连接。不用的时候就关掉。",
+    "ownNetwork": "只适合你自己的网络，比如家里的 Wi-Fi。手机连接没有加密，所以别在网吧、咖啡馆、学校或其他公共 Wi-Fi 上开启：那里的其他人可能截获手机的登录验证码。",
     "qrAlt": "在手机上打开 Loner-Strike 的二维码",
     "scan": "用手机相机扫描。",
     "orOpen": "或者在手机上打开这个地址，并添加到主屏幕：",
-    "firstVisit": "第一次访问需要验证码（已包含在二维码里）。之后手机会保持登录。",
+    "firstVisit": "第一次访问需要验证码（已包含在二维码里）。之后只要你一直在用，手机会保持登录；30 天不用会自动退出登录。",
     "windowsPrivate": "如果手机打不开，可能是 Windows 把这个 Wi-Fi 当成了公用网络：在“设置 > 网络和 Internet”里打开你的 Wi-Fi，选择“专用网络”。",
     "macFirewall": "如果 Mac 问你是否允许 Loner-Strike 接受传入连接，选“允许”。以后要改的话：“系统设置 > 网络 > 防火墙”。",
     "loadFailed": "无法加载手机访问设置。",
@@ -57,6 +89,28 @@
     "changeFailed": "无法更改手机访问设置。",
     "turningOn": "正在开启手机访问…",
     "turningOff": "正在关闭手机访问…"
+  },
+  "access": {
+    "title": "无障碍",
+    "colorVision": "色觉",
+    "colorVisionNote": "换成你眼睛能分清的颜色，并且凡是只靠颜色表达的地方都加上形状和文字：回合输赢、好坏、状态圆点、队伍颜色和图表。在这台电脑和你的手机上都生效。",
+    "cvOff": "普通配色",
+    "cvOffNote": "Loner-Strike 自己的橄榄绿和金色。",
+    "cvDeut": "红绿色盲（绿色盲）",
+    "cvDeutNote": "绿色和红色看起来差不多。最常见的一种。蓝色表示好，橙色表示坏。",
+    "cvProt": "红绿色盲（红色盲）",
+    "cvProtNote": "红色看起来发暗，和绿色接近。蓝色表示好，橙色表示坏。",
+    "cvTrit": "蓝黄色盲",
+    "cvTritNote": "蓝色和绿色看起来差不多，黄色和粉色也是。青色表示好，红色表示坏。",
+    "preview": "效果：",
+    "wonLost": "赢、输",
+    "running": "运行中",
+    "trouble": "需要关注",
+    "good": "好",
+    "bad": "坏",
+    "terrorists": "恐怖分子",
+    "cts": "反恐精英",
+    "saving": "正在保存色觉设置…"
   },
   "app": {
     "title": "应用",
@@ -92,7 +146,19 @@
     "choosing": "选择中…",
     "choosingFolder": "正在选择文件夹…",
     "pickInfo": "用于 Loner-Strike 自己没找到的游戏，比如装在其他磁盘上的。你添加的文件夹会列在上面；“移出列表”只是把它从列表里去掉，不会删除任何东西。",
-    "added": "已添加。运行完整安装，给里面的游戏装上 Loner-Strike。"
+    "added": "已添加。运行完整安装，给里面的游戏装上 Loner-Strike。",
+    "folders": "Loner-Strike 查找的 Half-Life 文件夹：",
+    "mapsTitle": "地图",
+    "autoRadar": "给没有雷达图的地图生成雷达图",
+    "autoRadarNote": "没有俯视图（观战时看到的地图俯瞰图）的地图，会在后台根据地图画一张，加入你服务器的玩家会随地图一起下载。已经有的绝不会被替换。",
+    "autoRadarMaking": "正在为 {{map}} 生成雷达图…",
+    "elsewhere": {
+      "title": "在找游戏里的设置？",
+      "playercfg": "准星、鼠标、按键、声音和画面：在“库”里的<link>准星和配置</link>。",
+      "play": "你开的游戏的机器人、回合规则和特效：在“开始游戏”里的<bots>机器人</bots>、<rules>规则</rules>和<fun>特效</fun>。",
+      "server": "独立服务器的设置：在“开服”下它自己的页面里。",
+      "jump": "或者在“快速跳转”（{{key}}）里输入设置的名字：单个设置也能找到。"
+    }
   },
   "serversDir": {
     "title": "服务器文件夹",
@@ -192,6 +258,7 @@
     "removeFailed": "无法从 {{game}} 移除 Loner-Strike。其他东西都没有删除。",
     "deleting": "正在删除服务器和应用数据…",
     "done": "已全部移除。Loner-Strike 即将退出。",
+    "doneKept": "Loner-Strike 的所有东西都已移除。",
     "removing": "正在全部移除…",
     "quitting": "退出中…",
     "left": "其他都已移除，但这些没能删除，请手动删除：",
@@ -208,5 +275,122 @@
     "away": "其他机器上的服务器不受影响，会继续运行：{{servers}}。如果也要关掉，先在“服务器”里删除它。",
     "sure": "我明白这无法撤销",
     "cancel": "取消"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "在这台电脑桌面上弹出 Career 的重要时刻：联赛之夜、消息、邀约。点一下就打开对应页面。",
+    "saving": "保存中…",
+    "loading": "正在加载通知…",
+    "master": "Career 通知",
+    "masterNote": "所有通知的总开关。关掉后 Career 不会弹出任何通知。",
+    "what": "通知哪些",
+    "whatNote": "默认值跟随你 Career 的鲜活世界（{{preset}}）。每一项都可以自己开关。",
+    "presets": {
+      "focused": "精简",
+      "standard": "热闹",
+      "full": "完整"
+    },
+    "reset": "恢复默认",
+    "changed": "已改",
+    "kinds": {
+      "night": {
+        "name": "联赛之夜",
+        "note": "实时：联赛之夜开始前 30 分钟，以及开始时。"
+      },
+      "sim": {
+        "name": "模拟完的晚上",
+        "note": "你跳过的一晚由机器人打完时，附上比分。"
+      },
+      "message": {
+        "name": "更衣室消息",
+        "note": "队友或战队频道等你回话。"
+      },
+      "scrim": {
+        "name": "约战请求",
+        "note": "有战队来约本周的约战。"
+      },
+      "transfer": {
+        "name": "挖人和转会报价",
+        "note": "别的战队想要你的一名选手。"
+      },
+      "results": {
+        "name": "联赛战报",
+        "note": "你不在时联赛里打完的其他比赛。"
+      },
+      "taunt": {
+        "name": "宿敌嘲讽",
+        "note": "宿敌在 #find-a-scrim 里放狠话。"
+      },
+      "cup": {
+        "name": "杯赛邀请",
+        "note": "一场周末杯，参加还是放弃。"
+      },
+      "worlds": {
+        "name": "{{worldLan}} 晋级",
+        "note": "你的战队打进了 {{worldLan}} 线下赛。"
+      },
+      "milestone": {
+        "name": "奖杯和荣誉",
+        "note": "一座奖杯、一个头衔、一把刻字枪或一个残局贴花。"
+      }
+    },
+    "idle": "自己的节奏：下一晚在等你时提醒一下",
+    "idleNote": "三天没玩时轻轻提醒一次“你的下一晚准备好了”。每一晚最多提醒一次。",
+    "how": "通知方式",
+    "background": "只在 Loner-Strike 处于后台时",
+    "backgroundNote": "你正在应用里看着的东西不会再弹出来。",
+    "batch": "合并通知",
+    "batchNote": "同时来的几条合成一条：“#ascension 里有 3 条新消息”。",
+    "quiet": "免打扰时段",
+    "quietNote": "这段时间里什么都不弹。期间收到的之后一起送达。",
+    "from": "从",
+    "to": "到",
+    "inGame": "你在游戏里时一律不弹：等你退出游戏再说。",
+    "keep": {
+      "tray": {
+        "title": "实时 Career 进行中时，让 Loner-Strike 在托盘里保持运行",
+        "note": "默认关闭，除非你自己打开。打开后关闭窗口只会隐藏而不是退出，所以实时提醒照样会来。它绝不会随电脑开机启动，退出后也绝不会继续运行：托盘图标会显示你的下一晚，并有“退出”选项。"
+      },
+      "menuBar": {
+        "title": "实时 Career 进行中时，让 Loner-Strike 在菜单栏里保持运行",
+        "note": "默认关闭，除非你自己打开。打开后关闭窗口只会隐藏而不是退出，所以实时提醒照样会来。它绝不会随 Mac 开机启动，退出后也绝不会继续运行：菜单栏图标会显示你的下一晚，并有“退出”选项。"
+      },
+      "unavailable": "这台电脑没法显示托盘图标（需要 AppIndicator 库 libayatana-appindicator3），所以关闭窗口仍然会退出。"
+    },
+    "permission": {
+      "askTitle": "macOS 会先询问",
+      "ask": "macOS 会问一次是否允许 Loner-Strike 显示通知。",
+      "allow": "允许通知",
+      "asking": "正在询问 macOS…",
+      "deniedTitle": "macOS 拦截了 Loner-Strike 的通知",
+      "denied": "在“系统设置 > 通知 > Loner-Strike”里打开。",
+      "openSettings": "打开系统设置",
+      "opening": "正在打开…"
+    },
+    "test": {
+      "title": "试一条",
+      "send": "发送测试通知",
+      "sending": "发送中…",
+      "sent": "已发送。看看屏幕角落。"
+    },
+    "click": {
+      "windows": "点一下通知就打开对应页面，屏幕上弹出时或之后在通知中心里都行。",
+      "mac": "在横幅或通知中心里点一下通知，就打开对应页面。",
+      "linux": "点一下通知就打开对应页面；Loner-Strike 运行时，从通知列表里点也行（适用于通知支持点击的桌面：GNOME、KDE 和大多数其他桌面）。"
+    },
+    "summary": "通知：已开启 {{on}}/{{all}} 类。",
+    "summaryOff": "通知已关闭。",
+    "open": "通知设置"
+  },
+  "reminders": {
+    "title": "提醒",
+    "upNext": "接下来",
+    "next": "{{kind}}：对阵 {{vs}}，地图 {{map}}",
+    "nextAt": "{{when}}：{{kind}}，对阵 {{vs}}，地图 {{map}}",
+    "kinds": {
+      "match": "联赛之夜",
+      "scrim": "约战",
+      "cup": "杯赛轮次"
+    }
   }
 }

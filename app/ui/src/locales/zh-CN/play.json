@@ -5,7 +5,11 @@
     "note": "每个模式都会记住自己的设置。每张卡片都标明了机器人玩得<nowrap>怎么样。</nowrap>",
     "getMore": "获取更多模式",
     "pick": "选择模式",
-    "community": "去社区找更多模式 →"
+    "community": "去社区找更多模式 →",
+    "search": "搜索模式",
+    "recent": "最近玩过",
+    "all": "所有模式",
+    "noMatch": "没有匹配“{{q}}”的模式。"
   },
   "launch": {
     "opening": "正在打开 {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "正在重启 {{game}}…",
     "restartingOn": "正在重启 {{game}}，地图 {{map}}…",
     "startAgain": "还没打开？再启动一次",
-    "restartPlayMode": "重启 {{game}}，在 {{map}} 玩 {{mode}}",
-    "restartPlay": "重启 {{game}}，玩 {{map}}",
+    "restartAndPlay": "重启并开始",
     "playMode": "在 {{map}} 玩 {{mode}}",
     "play": "开始 {{map}}",
     "restartingShort": "重启中…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "开一局游戏",
     "openOnComputer": "{{game}} 已在电脑上打开。在那边从“新游戏”菜单开一局，或者关掉它在这里开。",
-    "openNotHosting": "{{game}} 已打开，但没有开局。在这里选好一切，Loner-Strike 会重启游戏进入你的对局，或者从游戏的“新游戏”菜单开一局。",
-    "intro": "选好模式、地图和机器人，Loner-Strike 会自动启动游戏并连接。",
     "openMods": "打开模组",
     "stuck": "还是连不上？去模组里修复。",
-    "fineTune": "可以在<bots>机器人</bots>、<rules>规则</rules>或<addons>扩展</addons>里细调，之后随时在这里或在游戏里按 F3 修改。",
-    "or": "或者",
-    "openingLower": "正在打开 {{game}}…",
-    "openMenu": "打开 {{game}} 的主菜单"
+    "more": "更多：<bots>机器人</bots>、<rules>规则</rules>、<addons>扩展</addons>",
+    "openMainMenu": "打开主菜单"
   },
   "field": {
     "mode": "模式",
@@ -58,21 +57,16 @@
     "modesFailed": "无法加载模式",
     "retry": "重试",
     "loadingModes": "正在加载模式…",
-    "modeInfo": "游戏开始时的模式。每个模式都会记住自己的设置，进游戏后也可以切换。",
     "map": "地图",
-    "mapInfo": "最近玩过的地图和收藏排在前面，然后是为这个模式做的地图。打开列表直接输入就能搜索。",
     "timeLimit": "时间限制",
-    "timeLimitInfo": "一张地图玩多久后换下一张。选“无”会一直玩到你手动换图。",
     "asMode": "按模式默认",
     "none": "无",
     "noBots": "无",
     "minutes": "{{n}} 分钟",
     "friendlyFire": "友军伤害",
-    "friendlyFireInfo": "开启：子弹和手雷会伤到自己的队友。",
     "off": "关",
     "on": "开",
     "bots": "机器人",
-    "botsInfo": "有多少个机器人参与。每个都会占一个玩家位，记得给朋友留位置。",
     "difficulty": "机器人难度",
     "difficultyInfo": "机器人有多聪明：意识、战术、团队配合。枪法和反应由机器人风格决定。大多数风格配“困难”最合适。",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "专家"
     },
     "style": "机器人风格",
-    "styleInfo": "机器人怎么瞄准、反应和行动：从新手到强得可疑。“混合房间”让每个机器人水平各不相同，就像真实的服务器。"
+    "styleGroup": {
+      "1": "轻松休闲",
+      "2": "像真实服务器",
+      "3": "高手",
+      "4": "非常难"
+    },
+    "botsSame": "和<bots>机器人</bots>页一样 · 改动在开始游戏时生效"
+  },
+  "rules": {
+    "line": "规则：{{time}}，{{fire}}",
+    "asMode": "按模式的时间限制",
+    "noLimit": "不限时间",
+    "fireOn": "友军伤害开",
+    "fireOff": "友军伤害关"
   },
   "jump": {
     "title": "直接开玩",
-    "note": "用上面的设置马上开始。"
+    "note": "用上面的设置马上开始。",
+    "noneForMode": "还没有 {{mode}} 的地图。<link>获取</link>为它制作的地图。"
   },
   "live": {
     "changingMap": "正在换图到 {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "开玩",
     "loadingPreset": "正在加载预设“{{name}}”…",
     "gameMode": "游戏模式",
+    "switchMode": "切换模式…",
     "reloads": "切换会重新加载地图。",
     "changeMapAsk": "换图到 {{map}}？所有正在玩的人都会一起过去。",
-    "changeMap": "换图"
+    "changeMap": "换图",
+    "keyOverlay": "在游戏里按 {{key}} 打开悬浮窗：不离开游戏就能管机器人、下指令、看回合和换地图。<link>设置 > 悬浮窗</link>",
+    "keyMenu": "在游戏里按 {{key}} 打开 Loner-Strike 的游戏内菜单。<link>设置 > 悬浮窗</link>",
+    "keyTaken": "{{key}} 在你的游戏里已经绑定了“{{cmd}}”，所以悬浮窗还没有按键：<link>在“设置 > 悬浮窗”里另选一个</link>。",
+    "keyOff": "悬浮窗按键已关闭：在游戏里输入 /overlay，或者<link>在“设置 > 悬浮窗”里打开按键</link>。"
   },
   "maps": {
     "recent": "最近玩过",
@@ -110,14 +123,20 @@
     "forThisMode": "适合这个模式的地图",
     "search": "搜索地图",
     "label": "地图",
-    "noMatchGetMore": "没有匹配的地图。去<link>获取更多</link>里找找。",
+    "noMatchGetMore": "没有匹配的地图。用<link>获取地图</link>找更多。",
     "favorite": "收藏",
-    "recentShort": "最近"
+    "recentShort": "最近",
+    "otherMaps": "其他地图",
+    "showAll": "显示所有地图",
+    "includeZm": "包括旧的 zm_ 逃生图",
+    "zmEscapeTag": "zm_ 逃生图",
+    "notForModeTry": "{{map}} 不是为 {{mode}} 做的，可能不太好玩。试试 <pick>{{other}}</pick>。",
+    "notForModeGet": "{{map}} 不是为 {{mode}} 做的，可能不太好玩。<link>获取</link>为它制作的地图。"
   },
   "switch": {
     "noFavorites": "还没有收藏的地图。在<link>地图页面</link>上给地图加星标。",
     "noRecent": "还没玩过任何地图。",
-    "noMaps": "还没有地图。去<link>获取更多</link>里下载一些。",
+    "noMaps": "还没有地图。用<link>获取地图</link>下载一些。",
     "label": "玩 {{mode}}",
     "same": "你正在玩这个模式。选一张地图来换。",
     "pick": "选择要玩的地图。模式会记住自己的设置。",

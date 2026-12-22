@@ -118,7 +118,6 @@
   "documentCouldntLoaded": "无法加载这个文档。",
   "fileReadSaveCopy": "这个文件是只读的：先另存一份到“我的插件”，再试",
   "tryGameSeeRun": "在游戏里试试 {{name}}，就能在这里看到它运行。之前关于它的行也会显示。",
-  "tryMyGame": "在游戏里试试",
   "typeName": "输入一个名字。",
   "useLettersNumbers": "使用字母、数字、- 和 _。",
   "useLettersNumbersName": "名字里只能用字母、数字、- 和 _（不能有空格）。",
@@ -156,6 +155,8 @@
   "menuPlayersOpenGuns": "玩家用 /guns 打开并从中选择的菜单。",
   "timer": "计时器",
   "somethingEveryMinuteOnce": "每分钟做一件事，并在玩家加入 5 秒后做一次。",
+  "weaponTemplate": "自定义武器",
+  "weaponTemplateBlurb": "响应来自武器工作室的自定义武器：命中、击杀，以及捡起或使用道具。",
   "nameWord": "名字",
   "fromIncludeFilesCount_other": "来自你游戏里的 {{count}} 个 include 文件、loner.inc 和 ls_components.inc。{{nothing}}",
   "fromYourIncludeFiles": "来自你游戏里的 include 文件、loner.inc 和 ls_components.inc。{{nothing}}",
@@ -172,9 +173,8 @@
     "game": "游戏的插件",
     "include": "Include 文件"
   },
-  "barInfo": "保存时会保留之前的版本（历史）。“编译”会检查它；“在游戏里试试”会把它放进你的游戏并重启地图。{{save}} 保存，{{compile}} 编译。",
+  "barInfo": "保存时会保留之前的版本（历史）。“编译”会检查它；“试玩”会把它放进你的游戏并重启地图。{{save}} 保存，{{compile}} 编译。",
   "noHistory": "还没有以前的版本：从第一次在这里保存文件开始保留。",
-  "communityShareNote": "社区不收插件。要分享插件，请自己把它的 .sma 发到 GameBanana 或 AlliedModders（“更多”里的 {{show}}）。要在这里分享模式，请使用 <studio>游戏模式工作室</studio>。",
   "wholePlugin": "完整插件",
   "fromTemplate": "从模板",
   "guideWhat": {
@@ -250,5 +250,8 @@
     "searchEveryFunction": "搜索所有函数",
     "definedOnLine": "定义在本文件第 {{line}} 行。"
   },
-  "draftFiles_other": "{{count}} 个插件文件"
+  "draftFiles_other": "{{count}} 个插件文件",
+  "publishNo": "社区不接收插件：任何会运行代码的东西都不在那里分享。请自己把 .sma 发到 GameBanana 或 AlliedModders（“更多”下的“在…中显示”），或者在游戏模式工作室里做成模式再发布。",
+  "sendNo": "插件不能从这里发到服务器：“导出…”会生成文件，你自己放到服务器上。",
+  "exportMenuNote": "包含插件的文件，可以发给别人或放到服务器上"
 }

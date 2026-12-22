@@ -100,12 +100,14 @@
     "appUnreachableRetry": "无法连接到应用，请重试。",
     "addFailed": "无法添加这个文件。",
     "added": "已添加",
-    "stillAdding": "还在添加中，可以在“获取更多”里查看进度。",
+    "stillAdding": "还在添加中，可以在“获取地图和更多”里查看进度。",
     "lostComputer": "与 Loner-Strike 的连接断开了。如果一直这样，请重启应用。",
     "lostPhone": "连不上你的电脑。请确认电脑已开机，并且和这部手机在同一个 Wi-Fi 下。",
     "leaveAsk": "不保存更改就离开吗？",
     "leave": "离开",
-    "sending": "发送中…"
+    "sending": "发送中…",
+    "saveLeave": "保存并离开",
+    "saveLeaveFailed": "有些内容没能保存。你的修改还在这里。"
   },
   "showAllMaps": "显示所有地图",
   "size": "大小",
@@ -206,7 +208,55 @@
       "studio": "游戏模式工作室",
       "plugins": "插件工作室",
       "creatures": "生物工作室",
+      "weapons": "武器工作室",
+      "classes": "职业工作室",
       "other": "另一个页面"
     }
+  },
+  "noGameHelp": {
+    "title": "没找到游戏",
+    "needs": "Loner-Strike 需要你自己的 Counter-Strike 1.6 或 Condition Zero，但在这台电脑上一个都没找到。",
+    "store": "在 Steam 上购买：<cs>Counter-Strike 1.6</cs> 或 <cz>Condition Zero</cz>。装好后点“再找一次”。",
+    "mac": "在 Mac 上要用 Windows 版，装在 CrossOver 里（<how>怎么装</how>）。",
+    "lookAgain": "再找一次",
+    "looking": "查找中…",
+    "choose": "选择游戏文件夹",
+    "choosing": "选择中…",
+    "pickerFailed": "无法打开文件夹选择器。",
+    "unreachable": "连不上应用。",
+    "found": "找到了。正在重新查找…",
+    "hint": "装在不常见的地方，比如另一个 Steam 库或别的硬盘？选择 Half-Life 文件夹：里面有 cstrike 或 czero 的那个。",
+    "onComputer": "在运行 Loner-Strike 的那台电脑上装好游戏。",
+    "getIt": "获取游戏",
+    "stillNone": "还是没找到 Counter-Strike 1.6 或 Condition Zero。如果装在另一个 Steam 库或别的硬盘上，选择它的 Half-Life 文件夹。"
+  },
+  "sexPick": {
+    "label": "男还是女",
+    "auto": "自动",
+    "man": "男",
+    "woman": "女",
+    "helpBots": "自动会根据名字和机器人页面上的男女比例滑块决定。语音、聊天和 AI 对话都跟着它。",
+    "helpFriend": "自动会根据名字和男女比例滑块决定，在 Career 里则按 Career 的男女比例。语音、聊天和 AI 对话都跟着它。",
+    "helpCareer": "自动会按 Career 的男女比例决定。语音、聊天、AI 对话和文字里的“他”或“她”都跟着它。"
+  },
+  "modeGroups": {
+    "classic": "经典",
+    "dm": "死亡竞赛",
+    "weapon": "限定武器",
+    "zombies": "僵尸",
+    "survival": "生存",
+    "movement": "身法",
+    "party": "派对",
+    "rpg": "RPG",
+    "more": "更多模式",
+    "moveTo": "移到",
+    "moveLabel": "把 {{mode}} 移到…",
+    "putBack": "放回原处",
+    "onlyHere": "只在这台电脑上",
+    "movedTo": "在这台电脑上，{{mode}} 列在“{{group}}”下。",
+    "putBackDone": "{{mode}} 回到了自己的分组。",
+    "yours": "你的",
+    "community": "社区",
+    "added": "已添加"
   }
 }

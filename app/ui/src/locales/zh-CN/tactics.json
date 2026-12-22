@@ -1,0 +1,420 @@
+{
+  "pickMap": "选一张地图来制定方案",
+  "pickMapNote": "机器人认得路的地图。",
+  "makePlans": "制定方案",
+  "noNavMaps": "机器人还不认得你任何一张地图的路。地图诊断可以教会它们一张。",
+  "otherMap": "其他地图",
+  "couldntOpen": "无法打开 {{map}}",
+  "couldntLoad": "无法加载这张地图的方案。",
+  "reading": "正在读取 {{map}}…",
+  "noNav": "机器人还不认识这张地图",
+  "noNavOne": "机器人要先有导航文件才能在地图上找路，然后才能执行方案。地图诊断可以生成一个。",
+  "openDoctor": "打开地图诊断",
+  "somewhere": "未命名地点",
+  "near": {
+    "site": "{{site}} 点附近",
+    "t": "T 出生点附近",
+    "ct": "CT 出生点附近"
+  },
+  "noPlaces": "这张地图的导航文件没有地点名，所以途经点按附近的东西命名。",
+  "addPlaces": "在“报点”里给地点命名",
+  "groupN": "第 {{n}} 组",
+  "unnamed": "未命名方案",
+  "newPlan": "新方案",
+  "newPlanButton": "新方案…",
+  "plansFull": "一张地图最多 {{count}} 套方案。",
+  "modePlans_other": "另有 {{count}} 套用于其他游戏模式的方案",
+  "modePlansInfo": "针对某个模式自己阵营（比如躲猫猫的寻找者）的方案会原样保留。",
+  "everyone": "所有人",
+  "parts": "部分",
+  "tabs": {
+    "plans": "方案",
+    "book": "战术本",
+    "throws": "已存道具"
+  },
+  "team": "阵营",
+  "undo": "撤销",
+  "redo": "重做",
+  "skipped_other": "这张地图的方案有 {{count}} 行读不出来。保存时会把它们去掉。",
+  "newer": "这些方案是用更新版的 Loner-Strike 做的。这个版本不认识的设置会原样保留。",
+  "bots_other": "{{count}} 个机器人",
+  "whenShort": {
+    "any": "任意回合",
+    "pistol": "手枪局",
+    "broke": "没钱时"
+  },
+  "start": {
+    "t": "还没有 T 方案",
+    "ct": "还没有 CT 方案",
+    "text": "从现成的开始，比如分点或 rush，再把它的途经点拖到你想要的位置。"
+  },
+  "newTitle": {
+    "t": "新 T 方案",
+    "ct": "新 CT 方案"
+  },
+  "whichSite": "打哪个点？",
+  "placing": "点击 {{group}} 下一步要去的位置。按 Esc 取消。",
+  "mapHint": "拖动途经点来移动它。拖动地图来查看四周，滚轮缩放。",
+  "madeToo": "同时生成了：{{plans}}。它会以其中之一收尾。",
+  "removeAsk": "移除“{{plan}}”？",
+  "saving": "保存中…",
+  "saved": "已保存。机器人从下一回合开始使用。",
+  "couldntSave": "无法保存方案。",
+  "savedWhere": "随地图保存",
+  "saveInfo": "方案跟地图存在一起，所以会进备份，把地图复制到服务器时也会一起带过去。",
+  "test": "测试…",
+  "testNote": "机器人在地图模拟器里打你的方案，你能看到它们赢的频率",
+  "testSaves": "先保存，然后机器人在地图模拟器里打你的方案",
+  "setting": "机器人多常用方案…",
+  "settingNote": "“机器人”页面上的“机器人用战术”",
+  "toServers": "复制到你的服务器…",
+  "toServersNote": "在“地图”页面：选好地图，然后点“复制到服务器”",
+  "record_other": "目前 {{count}} 回合赢了 {{won}} 回合。",
+  "shared": {
+    "found_other": "这张地图自带 {{count}} 套方案：{{names}}。你添加之后机器人才会用。",
+    "add": "加到我的方案",
+    "addMenu_other": "添加地图自带的 {{count}} 套方案",
+    "adding": "添加中…",
+    "added_other": "已添加。机器人从下一回合开始使用。",
+    "full_other": "有 {{count}} 套方案没加进去：一张地图最多 {{max}} 套。"
+  },
+  "planSettings": "方案设置",
+  "planName": "方案名",
+  "sayIt": "在游戏里说出这个名字，你的队伍就会执行它。",
+  "useIt": "使用时机",
+  "when": {
+    "any": "任意回合",
+    "pistol": "手枪局",
+    "broke": "没钱时"
+  },
+  "howOften": "频率",
+  "often": {
+    "rarely": "很少",
+    "normal": "普通",
+    "often": "经常",
+    "never": "只在被叫时"
+  },
+  "more": "更多",
+  "moreSet": "这里有改过的设置",
+  "duplicate": "复制一份",
+  "removePlan": "移除方案",
+  "remove": "移除",
+  "buy": "购买",
+  "buys": {
+    "any": "照常",
+    "save": "存钱",
+    "force": "强起"
+  },
+  "extras": "多出的机器人",
+  "extrasInfo": "队伍人数比方案多时，多出的机器人去哪。",
+  "extrasBy": {
+    "auto": "自己决定",
+    "big": "去人最多的组",
+    "even": "平均分配",
+    "free": "自由行动"
+  },
+  "min": "最少人数",
+  "minInfo": "队伍人数少于这个数时不用这个方案。",
+  "limit": "每半场次数",
+  "limitInfo": "换边之前最多用几次。",
+  "noLimit": "不限",
+  "deadline": "超时放弃",
+  "deadlineInfo": "到这个时间队伍还没开始进攻的话，就换下一个方案，或者自由发挥。",
+  "none": "从不",
+  "secs": "秒",
+  "otherwise": "然后打",
+  "otherwiseNone": "自由发挥",
+  "finish": "收尾方式",
+  "finishInfo": "方案只是回合的开头。走完之后，机器人会根据看到的情况从这些里选一个。",
+  "modes": "游戏模式",
+  "modesInfo": "都不选：任何普通模式。在玩法特殊的模式里，T 和 CT 就是该模式的双方：躲猫猫的躲藏者（T）和寻找者（CT），越狱的囚犯（T）和狱警（CT），Base Builder 的建造者（CT，最后一个途经点就是他们造基地的地方），坚守到底的防守方（CT），Zombie Plague 的人类（CT）。大逃杀：哪边都行；每组就是一个小队的跳伞点，然后是它的搜刮路线。",
+  "addGroup": "添加分组",
+  "groupsFull": "最多 {{count}} 组",
+  "groupName": "组名",
+  "howMany": "{{group}} 的人数",
+  "fewer": "{{group}} 减一人",
+  "moreIn": "{{group}} 加一人",
+  "removeGroup": "移除分组",
+  "addStop": "添加途经点",
+  "stopsFull": "最多 {{count}} 个",
+  "clickMap": "点击地图…",
+  "removeStop": "移除途经点 {{n}}",
+  "doAt": "在 {{place}}",
+  "throwAt": "扔向 {{place}}",
+  "acts": {
+    "go": "继续走",
+    "wait": "等所有人",
+    "hold": "在这守着",
+    "end": "进攻"
+  },
+  "noThrow": "不扔道具",
+  "nades": {
+    "flash": "闪光弹",
+    "smoke": "烟雾弹",
+    "he": "手雷"
+  },
+  "goneThrow": "已删除的道具",
+  "savedThrows": "已存道具",
+  "who": "最适合",
+  "whoInfo": "最擅长的机器人来干这活。",
+  "kinds": {
+    "any": "任何人",
+    "awp": "狙击手",
+    "entry": "突破手",
+    "support": "辅助",
+    "lurk": "自由人",
+    "bomb": "背包手",
+    "caller": "指挥",
+    "anchor": "主防",
+    "rotator": "补防"
+  },
+  "job": "任务",
+  "jobs": {
+    "any": "无",
+    "entry": "第一个冲",
+    "trade": "补枪",
+    "flank": "绕后",
+    "bait": "吸引火力",
+    "alive": "保命"
+  },
+  "gun": "枪",
+  "gunInfo": "钱够的话想买什么。",
+  "guns": {
+    "any": "自己选",
+    "awp": "AWP",
+    "rifle": "步枪",
+    "smg": "冲锋枪",
+    "cheap": "便宜枪",
+    "save": "存钱"
+  },
+  "bot": "机器人名字",
+  "botInfo": "这个名字的机器人在队里时，就由它来干这活。",
+  "anyone": "任何人",
+  "pri": "缺人时",
+  "priInfo": "队伍人数比方案少时，哪些组先补满。",
+  "pris": {
+    "1": "优先补满",
+    "5": "普通",
+    "9": "最后补"
+  },
+  "need": "绝不空缺",
+  "needInfo": "这个机器人死了，会有另一个顶上",
+  "quiet": "静步",
+  "knife": "切刀跑",
+  "knifeInfo": "直到碰到人为止",
+  "stay": "绝不转点",
+  "stayInfo": "C4 下在别的点时他们也不走",
+  "post": "下包之后",
+  "postInfoT": "C4 下好后他们守的位置。",
+  "postInfoCt": "C4 下好后他们集合的位置，然后一起进去回防。",
+  "addSpot": "添加位置",
+  "removeSpot": "移除位置 {{n}}",
+  "postSpotOf": "下包后，{{group}} 的位置 {{n}}",
+  "stopOf": "{{group}} 的途经点 {{n}}",
+  "startOf": "{{group}} 的起点",
+  "onContact": "看到敌人就扔",
+  "waitFor": "等待",
+  "waits": {
+    "all": "等所有人",
+    "group": "等某一组",
+    "for": "等一段时间",
+    "until": "等到某个时间"
+  },
+  "theGroup": "分组",
+  "howLong": "多久",
+  "leaveBy": "最晚离开",
+  "leaveByInfo": "回合进行到这个时间就继续走，哪怕他们本来还会多守一会。",
+  "intoRound": "回合时间",
+  "goEarly": "提前出发条件",
+  "ends": {
+    "contact": "看到敌人",
+    "kill": "有击杀",
+    "smoke": "烟雾弹落地"
+  },
+  "facing": "朝向",
+  "faces": {
+    "auto": "敌人来的方向",
+    "0": "右（东）",
+    "45": "右上",
+    "90": "上（北）",
+    "135": "左上",
+    "180": "左（西）",
+    "225": "左下",
+    "270": "下（南）",
+    "315": "右下"
+  },
+  "floor": "楼层",
+  "floors": {
+    "low": "底层",
+    "mid": "中层",
+    "top": "顶层"
+  },
+  "problem": {
+    "noName": "方案名里要有字母、数字或文字。",
+    "sameName": "这个阵营已经有同名的方案了。",
+    "noWay": "机器人从上一个途经点到不了这里。它们会去最近能到的位置，或者跳过它。"
+  },
+  "playPlan": "演示方案",
+  "playAgain": "再演示一次",
+  "keepPlaying": "继续演示",
+  "pause": "暂停",
+  "timeline": "回合时间",
+  "log": {
+    "running": "执行 {{plan}}。",
+    "ready": "人齐了，进！",
+    "flash": "{{group}}：闪了！",
+    "smoke": "{{group}}：烟出了！",
+    "he": "{{group}}：雷出了！",
+    "hold": "{{group}}：在这守着"
+  },
+  "templates": {
+    "blank": {
+      "name": "空白方案",
+      "text": "一个组，一个途经点"
+    },
+    "rush": {
+      "name": "rush",
+      "text": "全员一起冲，闪光开路"
+    },
+    "execute": {
+      "name": "执行",
+      "text": "先烟后闪，再进点，后面有人补枪"
+    },
+    "split": {
+      "name": "分点",
+      "text": "两组从两条路夹击一个点"
+    },
+    "default": {
+      "name": "默认",
+      "text": "先散开控图，再挑一条路收尾"
+    },
+    "fake": {
+      "name": "假打",
+      "text": "在一个点制造动静，真打另一个点"
+    },
+    "contact": {
+      "name": "摸点",
+      "text": "悄悄摸上去，被发现就打"
+    },
+    "pick": {
+      "name": "抓人再进",
+      "text": "AWP 先拿一个人头，然后全员进"
+    },
+    "eco": {
+      "name": "eco rush",
+      "text": "没钱时的便宜 rush"
+    },
+    "antieco": {
+      "name": "反eco",
+      "text": "两两一组互相补枪，打没钱的队伍"
+    },
+    "postplant": {
+      "name": "下包守包",
+      "text": "拿下包点，然后在远处守住"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "每个点两人，中路一人"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "一个点三人，另一个点两人"
+    },
+    "stack": {
+      "name": "堆点",
+      "text": "几乎所有人守一个点"
+    },
+    "push": {
+      "name": "前压回撤",
+      "text": "提前去顶他们，然后退回守点"
+    },
+    "retake": {
+      "name": "守点回防",
+      "text": "先守着，然后集合一起回防"
+    },
+    "ecostack": {
+      "name": "eco堆点",
+      "text": "没钱时全员守一个点"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T 战术本",
+      "ct": "CT 战术本"
+    },
+    "intro": "哪一回合打哪个方案。某一栏留空就让机器人自己选。",
+    "none": "先做几个方案，再在这里定好它们用在哪些回合。",
+    "slot": {
+      "pistol": "手枪局",
+      "won": "手枪局赢了之后",
+      "lost": "手枪局输了之后",
+      "gun": "长枪局",
+      "slump": "连输几局之后",
+      "last": "半场最后一回合"
+    },
+    "info": {
+      "pistol": "每个半场的第一回合。",
+      "won": "赢下手枪局后的那一回合。",
+      "lost": "输掉手枪局后的那一回合。",
+      "gun": "其他所有有钱买枪的回合。",
+      "slump": "队伍一直在输的时候。",
+      "last": "换边前的最后一回合。"
+    },
+    "auto": "机器人自己选。",
+    "normal": "普通回合，不用方案",
+    "gone": "{{plan}}（已移除）",
+    "add": "选择方案",
+    "another": "再加一个",
+    "how": "长枪局怎么安排",
+    "order": "按顺序",
+    "mix": "混着来",
+    "planN": "方案 {{n}}",
+    "up": "把方案 {{n}} 上移",
+    "down": "把方案 {{n}} 下移",
+    "remove": "去掉方案 {{n}}",
+    "full": "最多 {{count}} 行"
+  },
+  "throws": {
+    "none": "这张地图还没有已存的道具。",
+    "fromTo": "{{from}} 到 {{to}}",
+    "how": {
+      "duck": "蹲投",
+      "jump": "跳投",
+      "run": "跑投"
+    },
+    "used_other": "用在 {{count}} 套方案里",
+    "removeOne": "移除 {{name}}",
+    "rename": "重命名",
+    "renameOne": "重命名 {{name}}",
+    "newName": "新名字",
+    "badName": "起个带字母、数字或文字的名字。",
+    "sameName": "已经有同名的已存道具了。",
+    "removeAsk_other": "有 {{count}} 套方案用到了“{{name}}”。也从它们里面移除吗？",
+    "howTo": "怎么存道具",
+    "step1": "进 {{map}}，把一颗雷扔到你想要的地方。",
+    "step2": "扔完马上输入 /savethrow 加一个名字，比如 /savethrow 中路烟。",
+    "step3": "它会出现在这里，以及每个方案的道具列表里。"
+  },
+  "groups": {
+    "Rush": "rush",
+    "Entry": "突破",
+    "Support": "辅助",
+    "Bomb": "带包",
+    "First way": "第一路",
+    "Second way": "第二路",
+    "Mid": "中路",
+    "Lurker": "自由人",
+    "Fake": "假打",
+    "Hit": "主攻",
+    "Everyone": "全体",
+    "AWP": "AWP",
+    "Others": "其他人",
+    "First": "先手",
+    "Behind": "跟进",
+    "First site": "第一个点",
+    "Other site": "另一个点",
+    "Stack": "堆点",
+    "Anchor": "主防",
+    "Push": "前压"
+  }
+}

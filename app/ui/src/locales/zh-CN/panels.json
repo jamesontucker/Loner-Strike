@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "查找，例如“spawn”或“door”",
   "follow": "跟随",
   "following": "跟随中",
+  "you": "你（{{name}}）",
   "go": "转到 {{classname}}",
   "gravityZones": "重力区",
   "greenAreasShelteredRed": "绿色区域有掩护，红色区域开阔。选中一个区域，看它在 16 个方向上有多开阔（黄色为蹲姿，蓝色为站姿）。",
+  "greenAreasShelteredRed_cvd": "{{Good}}区域有掩护，{{bad}}区域开阔。选中一个区域，看它在 16 个方向上有多开阔（黄色为蹲姿，蓝色为站姿）。",
   "group": "分组",
   "heatMap": "热力图",
   "height": "高度",
@@ -53,7 +55,7 @@
   "now": "刚刚",
   "keepCameraPlayerOrbit": "镜头一直对准这个玩家（环绕视图）",
   "killed": "{{killer}} 击杀了 {{victim}}",
-  "knowledgeBuiltDifferentNav": "地图知识是按另一个导航文件生成的。带机器人再玩一次这张地图来重建它。",
+  "knowledgeBuiltDifferentNav": "地图知识是按另一个导航文件生成的。只要这张地图带机器人运行，就会重新计算。",
   "layers": "图层",
   "leads": "通向",
   "locksAll": "锁定（需全部触发）",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "正在读取机器人学到的内容…",
   "recentNotes": "最近记录",
   "redMarksKillsPink": "红色标记是击杀，粉色是摔落。空格键播放和暂停。",
+  "redMarksKillsPink_cvd": "{{Kill}}叉表示击杀；从玩家所站位置连出一条线的{{fall}}叉表示摔落。空格键播放或暂停。",
   "replay": "回放",
   "rotatingButtons": "旋转按钮",
   "rotatingDoors": "旋转门",
@@ -112,6 +115,7 @@
   "slipperyAreas": "湿滑区域",
   "solidWallsEntities": "实心墙（实体）",
   "spawnPointsTOrange": "出生点（T 橙色，CT 蓝色）、灯光、物品、声音和其他标记。",
+  "spawnPointsTOrange_cvd": "出生点（T {{t}}，CT {{ct}}）、灯光、物品、声音和其他标记。",
   "spawnsItems": "出生点和物品",
   "speed": "速度",
   "spinningParts": "旋转部件",
@@ -179,6 +183,7 @@
   "corners": "拐角",
   "pickAreaAnglesBots": "选中一个区域，看机器人在那里盯守的角度；越亮越重要。",
   "mapWalkableAreasBots": "机器人用来走动的可行走区域图。没有其他区域通往的区域（孤岛）显示为红色；单向连接为橙色。",
+  "mapWalkableAreasBots_cvd": "机器人用来移动的可行走区域图。没有任何区域通往的区域（孤岛）显示为{{bad}}；单向连接显示为{{trap}}。",
   "yellowLineHeadingYellow": "黄线是它要去的方向；黄色立柱是它听到的声音。",
   "world": "地图",
   "cutOffRest_other": "，{{count}} 个与其他部分不连通",
@@ -206,5 +211,7 @@
     "east": "东",
     "south": "南",
     "west": "西"
-  }
+  },
+  "playAll": "全部播放",
+  "knowledgeHow": "只要这张地图带机器人运行（在你的游戏里、服务器上或地图模拟器里），机器人就会根据导航文件算出地图知识（视线、掩护、角度）。需要几分钟，边算边保存。"
 }

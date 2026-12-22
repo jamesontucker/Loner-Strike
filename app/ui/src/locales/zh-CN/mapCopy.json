@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "正在复制 {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_other": "这个轮换里有 {{count}} 张地图不在这个服务器上。",
+    "yourGameHas": "你的游戏里有 {{maps}}。",
+    "copyThem": "复制过去",
+    "notInYourGame_other": "你的游戏里也没有：",
+    "gameBananaPage": "GameBanana 页面",
+    "getMaps": "获取地图",
+    "getMapsNote": "可以为这个服务器找到它们。",
+    "added": "已从你的游戏添加到这个轮换：",
+    "remove": "移除",
+    "removing": "移除中…",
+    "removed": "已移除 {{maps}}。"
+  },
+  "modeMaps": {
+    "notOnServer_other": "正在玩 {{mode}}，它有 {{count}} 张地图不在这个服务器上。",
+    "notOnServerBefore_other": "{{mode}} 有 {{count}} 张地图不在这个服务器上。",
+    "copiedWhenSwitching": "切换时会把它们复制到服务器上。",
+    "copyAfter": "切换完成后，在“模式”页面把它们复制过去。",
+    "rotation": "它的地图轮换在“轮换和额外”里 ›"
   }
 }
