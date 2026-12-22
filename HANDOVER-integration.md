@@ -762,6 +762,15 @@ whole files 10x with logging + the play set with traces running.
   - Running: t8 (play-hub + career.spec both engines; WebKit play-hub ×20 + career.spec:195 ×20) and t9 (editor-coverage-commands:36 large ×3, WebKit ×20).
 - Install scripts are ready in the scratchpad, from the r64 set: inst24.cmd (pkg24), stage24.ps1, install-c13-v15.ps1 (brain ls31 D45BEF5ACE6E; -OldBrain = r13c), careers65.ps1, post65.ps1, do-install-r65b.cmd. Rollback = the existing rollback-c13n.ps1 -> install-r63d (keep-c13-27c3d30d7 DCBA6495375A; v15 writes backup-c13n.txt).
 
+### 2026-12-22 01:15: r65b targeted results (wt-r65b at feat14 645715c1a)
+- t8: play-hub + career.spec, large+small 134/0; WebKit play-hub (all) ×20 + career.spec:195 ×20 120/0. Both spec fixes hold.
+- t9 (editor-coverage-commands against my stub API) was a harness mistake: the editor needs the tools dev server, so everything timed out. I stopped it by PID.
+- The editor rerun used my copy of triage's runner (S:\ls-agents\integration\fsi\fsint.ps1: wt-r65b, ls_dev serve_tools_dev, ports 8596/5596):
+  - e1: editor-coverage-commands:36, large + WebKit, 334 passed / 0 failed;
+  - e2: -g portals, WebKit ×20, 40 / 0.
+  - Verdict: the r24 wk1 red (portals, File > New map stuck at "stable") did not reproduce. Same family as studio-3d:147.
+- careerfix's head is 9276b176a: Locker room names in 2dea5df75; 9276b176a fixes the test reading plan files after the app deleted them. local_bench_real PASSED. botcaller played fully (6/6 calls picked as called), but red on that test bug. Reruns on 9276b176a pending.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
