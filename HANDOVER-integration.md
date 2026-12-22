@@ -399,7 +399,7 @@ fixtures 30/30, WebKit 298/8 (one burst after navfix-fly's Ctrl+Z didn't take; a
 root cause asked (real app fix or test fix proven 20/20 under load). Delete S:\ls-agents\fullsuite (15 GB), careernames\target (12 GB), crestsync
 after the final pin: asked the coordinator.
 ## DELETE OK (coordinator) AFTER the final pin is built and its gates are green: S:\ls-agents\fullsuite, S:\ls-agents\careernames\target,
-S:\ls-agents\crestsync. First move each folder's logs/reports to S:\ls-agents\_logs\<name>; check each path is under S:\ls-agents\ with only agent
+S:\ls-agents\crestsync, S:\ls-agents\tactics5 (~35 GB, added by the coordinator 2026-12-21). First move each folder's logs/reports to S:\ls-agents\_logs\<name>; check each path is under S:\ls-agents\ with only agent
 output (no junctions/paths outside it, none of the owner's S: projects - check for reparse points, e.g. fullsuite\pw junctions: remove the junction
 links only, never follow them); then list what was deleted + space freed here.
 ## awp2 VERDICT: none proves out (Welch over half-run clusters; peek worse on all 3 maps, lane p 0.24 / nothing on top of peek+trade, trade p 0.21; all
