@@ -1681,7 +1681,7 @@ public feel_round(round, s0, s1, need, ot, maxr)
 	return 1
 }
 
-// "Basement Heroes 15 - 12 Night Shift", or with short names when that's too wide for MATCH
+// "Ascension 15 - 12 Rampage Gaming", or with short names when that's too wide for MATCH
 // (it must stay clear of the kill feed on the right and the corner on the left at 800x600)
 score_line(s0, s1)
 {

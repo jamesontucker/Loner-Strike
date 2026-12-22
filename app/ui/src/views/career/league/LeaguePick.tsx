@@ -1,4 +1,4 @@
-// New career, Custom world on: which league the career plays. The pre-made one (the Dial Tone
+// New career, Custom world on: which league the career plays. The pre-made one (the CXL
 // League and its ladder), or a league of your own: started from the pre-made one or a small
 // made-up league, imported from a .lsleague file, and changed in the editor (LeagueEditor.tsx, a
 // page of its own). The server checks it (custom.rs) before it's used.

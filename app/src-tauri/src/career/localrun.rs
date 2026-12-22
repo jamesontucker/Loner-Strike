@@ -44,7 +44,7 @@ const PERSON: &str = "Tester";
 /// (TAC_RUNNING / TAC_NEXT "Running <plan>.", TAC_NO_PLAN, TAC_CALLER_DOWN) and the caller's answers put in the
 /// person's own chat ("(<caller>) ok <plan>": a Coach on Spectator doesn't see his clan's team chat)
 /// and gm_extras' `Heard: "<words>"` for a line the voice helper heard
-const HEAR: &str = "Running |No plan like|is dead. Your suggestion|) ok |) nah not this round|) we dont have that one|) fine. your call|Heard:";
+const HEAR: &str = "Running |No plan like|is dead. Your suggestion|) ok |) nah not this round|) we dont have that one|) fine. your call|Heard:|isn't live yet|Plans you can call";
 
 struct Run {
     server: Option<Child>,
@@ -295,8 +295,15 @@ async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, l
     let start = Instant::now();
     let result = g.data.join(night::RESULT_FILE);
     let mut halves = 0;
+    // (the night's plan files as the game has them while it's on: they go when the result comes in, mod.rs)
+    let mut night_files: [String; 2] = Default::default();
     while start.elapsed() < Duration::from_secs(45 * 60) && server_alive() && !result.exists() {
         tokio::time::sleep(Duration::from_secs(5)).await;
+        for (i, file) in [super::playbook::FILE_A, super::playbook::FILE_B].iter().enumerate() {
+            if night_files[i].is_empty() {
+                night_files[i] = std::fs::read_to_string(g.dir.join(format!("maps/{map}.{file}.lsp"))).unwrap_or_default();
+            }
+        }
         if let Some(rg) = &rg {
             let live = std::fs::read_to_string(g.data.join(night::LIVE_FILE)).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).unwrap_or(Value::Null);
             driver.tick(rg, &map, &live).await;
@@ -380,10 +387,10 @@ async fn play_night_run(st: &crate::server::Shared, cid: &str, night_id: &str, l
     // the call box's list (api_trail, the overlay's and the Match night page's): tonight's plays for each side, the
     // very plans of the night's files in the game - a new clan's too (winfix r65: empty, its players had run none)
     let list = super::trail_tonight(Some(&*g), &c, n);
-    for (file, side) in [(super::playbook::FILE_A, "t"), (super::playbook::FILE_B, "ct")] {
-        let text = std::fs::read_to_string(g.dir.join(format!("maps/{}.{file}.lsp", n.map))).unwrap_or_default();
+    for (text, side) in [(&night_files[0], "t"), (&night_files[1], "ct")] {
+        assert!(!text.is_empty(), "{label}: the night's {side} plan file was in the game while it was on");
         let mut want: Vec<String> = vec![];
-        for p in crate::tools::tactics::format::parse(&text).map(|(t, _)| t.plans).unwrap_or_default() {
+        for p in crate::tools::tactics::format::parse(text).map(|(t, _)| t.plans).unwrap_or_default() {
             if p.side == side && !want.contains(&p.name) {
                 want.push(p.name);
             }
@@ -465,11 +472,13 @@ struct Driver {
     last_round: i64,
     said: Vec<Said>,
     uid: String,
+    /// a suggestion made before the night was live (the warmup): done
+    pre: bool,
 }
 
 impl Driver {
     fn new(calls: Calls, out: &Path, data: &Path, st: crate::server::Shared, cid: &str) -> Self {
-        Driver { calls, cmds: out.join("standin.cmds"), data: data.to_path_buf(), st, cid: cid.to_string(), last_round: -1, said: vec![], uid: String::new() }
+        Driver { calls, cmds: out.join("standin.cmds"), data: data.to_path_buf(), st, cid: cid.to_string(), last_round: -1, said: vec![], uid: String::new(), pre: false }
     }
 
     /// What's said this time (kind, how), by how much was said already; None: nothing more tonight. The ways a
@@ -488,6 +497,21 @@ impl Driver {
     /// and plays its pistol plan, and the plans called are its gun-round ones)
     async fn tick(&mut self, g: &crate::game::Game, map: &str, live: &Value) {
         if live["phase"] != "live" {
+            // (winfix r65's Watch night: the overlay's Suggest before the match was live got no answer and did
+            // nothing; it's kept for the first live round now, and the person told so at once)
+            // (the feed is written as the night begins, before the warmup's phase is set: "none", then
+            // "live" from LIVE ON 3 on, so anything before "live" here is before the match was live)
+            if !self.pre && self.calls != Calls::You && live["phase"].as_str().is_some_and(|p| p != "over") {
+                self.pre = true;
+                println!("before live: phase {}", live["phase"]);
+                let (_, names) = side_plans(g, map);
+                let plan = names.first().cloned().unwrap_or_else(|| "rush b".into());
+                let mut headers = HeaderMap::new();
+                headers.insert("x-panel", "1".parse().unwrap());
+                let (code, Json(v)) = api_call(State(self.st.clone()), UrlPath(self.cid.clone()), headers, Json(CallReq { how: "suggest".into(), plan: plan.clone() })).await;
+                println!("before live: overlay suggest {plan:?}: {code} {v}");
+                self.said.push(Said { round: -1, side: String::new(), kind: "suggest", plan: plan.clone(), how: "overlay, before live", calls: cvar(g, "gm_career_calls"), words: plan, brain: [String::new(), String::new()], shown: [String::new(), String::new()], part: String::new() });
+            }
             return;
         }
         let round = live["round"].as_i64().unwrap_or(0);
@@ -720,6 +744,14 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
     assert!(said.iter().any(|s| !s.shown[0].is_empty()), "{label}: the feed never showed a plan before a call");
     if calls != Calls::Coach {
         assert!(said.iter().any(|s| !s.part.is_empty()), "{label}: the feed never had the person's part");
+    }
+    // a suggestion before the night was live: the person told at once, and it made in the first live round
+    // (the Coach's and the bot caller's nights make one: winfix r65's Watch night)
+    assert!(calls == Calls::You || said.iter().any(|s| s.round < 0), "{label}: no suggestion was made before the night was live");
+    if said.iter().any(|s| s.round < 0) {
+        let amx = logs(out, "amx_");
+        assert!(heard.iter().any(|h| h.contains("isn't live yet")), "{label}: the suggestion before live got no answer: {heard:?}");
+        assert!(amx.contains("calls: the one kept from before the match was live, now"), "{label}: the suggestion kept from before live was never made");
     }
     let suggestions = said.iter().filter(|s| s.kind == "suggest").count();
     // (a bot's line the game wouldn't take at once - too soon after his last - is put off, never lost: ls_botsay.inc)

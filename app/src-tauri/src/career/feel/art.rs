@@ -87,7 +87,7 @@ pub fn make_sprites(dir: &Path, match_id: &str, crest: Option<&Path>, lan: Optio
         s.logo = spr(&on_black(c), 256, 256, 0, TexFormat::Additive, Fit::Contain).ok().and_then(|b| write(&format!("logo_{n}.spr"), b));
     }
     if let Some((event, sponsors)) = lan {
-        let mut list: Vec<(String, String, (&str, &str))> = vec![(event.to_string(), "WORLD FINALS".to_string(), ("#14213d", "#fca311"))];
+        let mut list: Vec<(String, String, (&str, &str))> = vec![(event.to_string(), "SEASON FINALS".to_string(), ("#14213d", "#fca311"))];
         let palette = [("#e9e6d8", "#2b3124"), ("#c2452d", "#f4f1e4"), ("#26240f", "#d9cf8d")];
         for (i, sp) in sponsors.iter().take(3).enumerate() {
             list.push((sp.to_uppercase(), "OFFICIAL SPONSOR".to_string(), palette[i % palette.len()]));

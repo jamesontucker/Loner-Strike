@@ -565,10 +565,42 @@ pub fn waiting(c: &Career) -> usize {
     c.events.iter().filter(|e| e.answer.is_none()).count()
 }
 
+/// The opening lines that name clans or a player (irc.start.N: {{scrim}}, {{match}}, {{late}}, {{name}})
+const OPENING_NAMED: [usize; 3] = [1, 8, 12];
+
+/// The names the opening lines say, from the save: the scrim and match opponents (chat lowercase),
+/// and Sable (nap), who's always late. Neither night known: the pre-made scrim partner and rival.
+fn opening_names(c: &Career, scrim: Option<String>, first_match: Option<String>) -> Value {
+    let or = |n: Option<String>, id: &str| n.or_else(|| Some(c.clan_name(id)).filter(|s| !s.is_empty())).unwrap_or_default();
+    let scrim = or(scrim, super::world::SPARRING.id);
+    let m = or(first_match, super::world::RIVAL.id);
+    let late = c.player("nap").map(|p| p.name.clone()).unwrap_or_else(|| "nap".into());
+    json!({"scrim": scrim.to_lowercase(), "match": m.to_lowercase(), "late": late.to_lowercase(), "name": late})
+}
+
+/// A save whose opening lines were written before they carried names (the topic's clans were
+/// written into the words): the names it has, so the channel names its own clans (save.rs load)
+pub fn mend_opening(c: &mut Career) {
+    let named: Vec<String> = OPENING_NAMED.iter().map(|i| format!("irc.start.{i}")).collect();
+    if !c.messages.iter().any(|m| m.chan == "#clan" && named.contains(&m.key) && m.args.is_empty()) {
+        return;
+    }
+    // (the clans that were this week's scrim and Sunday's match when it started)
+    let names = args(opening_names(c, None, None));
+    for m in c.messages.iter_mut().filter(|m| m.chan == "#clan" && named.contains(&m.key) && m.args.is_empty()) {
+        m.args = names.clone();
+    }
+}
+
 /// The channel as the clan starts (keys irc.start.0..), before anything has happened
 pub fn opening(c: &mut Career) {
+    // (the topic names this week's scrim and the first match as the calendar has them, never a
+    // written-in clan: winfix r65 saw "vs sauna rush ... vs night shift" against Hiisi / Rampage Gaming)
+    let first = |kind: &str| c.nights.iter().find(|n| n.kind == kind).map(|n| c.clan_name(&n.vs)).filter(|s| !s.is_empty());
+    let names = opening_names(c, first("scrim"), first("match"));
     for (who, i) in [("*", 0), ("*", 1), ("leek", 2), ("squishy", 3), ("leek", 4), ("squishy", 5), ("celery", 6), ("ethan", 7), ("*", 8), ("nap", 9), ("celery", 10), ("nap", 11), ("nap", 12), ("leek", 13)] {
-        say(c, "#clan", who, &format!("irc.start.{i}"), json!({}), "");
+        let a = if OPENING_NAMED.contains(&i) { names.clone() } else { json!({}) };
+        say(c, "#clan", who, &format!("irc.start.{i}"), a, "");
     }
     for (who, i) in [("mustard", 0), ("sofa", 1), ("sofa", 2)] {
         say(c, "#find-a-scrim", who, &format!("irc.scrimChan.{i}"), json!({}), "");
@@ -805,6 +837,76 @@ mod tests {
             for i in 0..n {
                 assert!(words["more"]["memories"][id][i.to_string()].is_string(), "{id} memory {i}");
             }
+        }
+    }
+
+    /// #clan's words as the page shows them: the key's English text with its args filled in
+    fn shown(words: &Value, m: &Message) -> String {
+        let mut v = words;
+        for part in m.key.split('.') {
+            v = &v[part];
+        }
+        let mut s = v.as_str().unwrap_or_else(|| panic!("no words for {}", m.key)).to_string();
+        for (k, a) in &m.args {
+            s = s.replace(&format!("{{{{{k}}}}}"), a.as_str().unwrap_or_default());
+        }
+        // (the page puts in the channel's own name, LockerTab.tsx)
+        s.replace("{{chan}}", "ascension")
+    }
+
+    /// winfix r65: the topic said "scrim this week vs sauna rush. match sunday vs night shift"
+    /// against Hiisi and Rampage Gaming. It names the calendar's clans now, and an old save's
+    /// opening is mended with its own names when it loads.
+    #[test]
+    fn the_opening_topic_names_the_clans_on_the_calendar() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src");
+        let words: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("locales/en/career.json")).unwrap()).unwrap();
+        let mut c = new_career("c-topic", "cstrike", 1);
+        let scrim = c.nights.iter().find(|n| n.kind == "scrim").map(|n| c.clan_name(&n.vs)).unwrap();
+        let first = c.nights.iter().find(|n| n.kind == "match").map(|n| c.clan_name(&n.vs)).unwrap();
+        assert_eq!(scrim, "Hiisi");
+        assert!(!first.is_empty());
+        let late = c.player("nap").unwrap().name.clone();
+        let opening: Vec<String> = c.messages.iter().filter(|m| m.chan == "#clan" && m.key.starts_with("irc.start.")).map(|m| shown(&words, m)).collect();
+        assert_eq!(opening.len(), 14);
+        let text = opening.join("\n");
+        assert!(!text.contains("{{"), "every name filled: {text}");
+        assert!(opening[1].contains(&format!("vs {}.", scrim.to_lowercase())) && opening[1].contains(&format!("vs {}.", first.to_lowercase())), "{}", opening[1]);
+        assert!(opening[1].contains(&format!("({})", late.to_lowercase())), "{}", opening[1]);
+        assert_eq!(opening[8], format!("{late} has joined"));
+        assert!(opening[12].ends_with(&first.to_lowercase()), "{}", opening[12]);
+        for old in ["sauna rush", "night shift", "basement heroes", "nap)"] {
+            assert!(!text.to_lowercase().contains(old), "{old} in: {text}");
+        }
+        // (a save from before: its opening lines have no names; loading fills in its own clans)
+        for m in c.messages.iter_mut().filter(|m| m.key.starts_with("irc.start.")) {
+            m.args.clear();
+        }
+        mend_opening(&mut c);
+        let mended: Vec<String> = c.messages.iter().filter(|m| m.chan == "#clan" && m.key.starts_with("irc.start.")).map(|m| shown(&words, m)).collect();
+        assert!(!mended.join("\n").contains("{{"), "{mended:?}");
+        assert!(mended[1].contains("vs hiisi.") && mended[1].contains("vs rampage gaming."), "{}", mended[1]);
+        // (an old save's clans keep their own names)
+        if let Some(o) = c.others.iter_mut().find(|o| o.id == "sr") {
+            o.name = "Sauna Rush".into();
+        }
+        for m in c.messages.iter_mut().filter(|m| m.key.starts_with("irc.start.")) {
+            m.args.clear();
+        }
+        mend_opening(&mut c);
+        assert!(shown(&words, c.messages.iter().find(|m| m.key == "irc.start.1").unwrap()).contains("vs sauna rush."));
+    }
+
+    /// No Career words name a clan, league or LAN from before 2.0's names (an old save's LAN name
+    /// comes from terms.worldLanOld via {{worldLan}}; its clans from the save)
+    #[test]
+    fn careers_words_name_no_clan_from_before_the_rename() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src");
+        let mut words: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("locales/en/career.json")).unwrap()).unwrap();
+        words["terms"].as_object_mut().unwrap().remove("worldLanOld");
+        let text = words.to_string().to_lowercase();
+        for old in ["basement heroes", "night shift", "sauna rush", "dial-up heroes", "no scope needed", "56k warriors", "last bullet", "ctrl alt defeat", "pixel reapers", "dial tone", "world finals"] {
+            assert!(!text.contains(old), "career.json still says \"{old}\"");
         }
     }
 
