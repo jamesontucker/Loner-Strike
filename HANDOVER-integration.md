@@ -541,6 +541,10 @@ ls31's nav-load hardening (IDs > 1,000,000 rejected, unresolved links/approaches
 (hand-made links/elevators/ladders) -> sniper agent compares loaded navs r13c vs ls31 on dustwood + glacial (loaded/corrupt, areas, connections, ladders,
 encounters, hiding spots, pruned count) + load-only on the other ZE pack navs + same-session escape A/B (3+ rounds). If valid data is dropped: loader
 fix + clean rebuild + crafted navs + ZE gates = RELEASE BLOCKER (brain release ls32).
+## ZE suicides CONFIRMED = escape marker (sniper): every burst of 13-15 "committed suicide with trigger_hurt (world)" is in the same second as CTs_Win (the
+end trigger kills zombies left outside the rescue). So r64 vs r65 = 1 escape vs 1 loss per map. Earlier same-session runs also: zelong3 r13 2 escapes vs
+r14 time-out, zelong2 r13 1 escape vs r14 0 -> the r14 lineage escapes less often across maps (pattern, not proven). Same-session ls31 vs r13c running
+(dustwood + glacial, 600 s, alternating) + the loaded-nav comparison (nav-hardening suspect) requested; ~45 min.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
