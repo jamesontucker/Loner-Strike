@@ -730,6 +730,18 @@ whole files 10x with logging + the play set with traces running.
 - Checks after the merge: i18n-check, i18n-rust, i18n-keys-check, i18n-game-to-app, i18n-studio-nodes, botlang-choices and us-english-check all 0; check-nsis-template 0.
 - Still to come: winfix's cargo tests (winfirewall + uninstall), queued behind the voice gate's WAITING-integration marker. Then the bench proof on the r65b installer.
 
+### 2026-12-21 23:50: r24 voice gate (install-r65) does NOT count; quietpc now waits for heavy jobs
+- r24vg ran 23:02:56–23:38:49, VG 0, but my own Playwright run t6 (lost-click checks, started 23:02:26) ran beside all of it. The old quietpc.ps1 only waited for other agents' hlds, so it said QUIET after 0 min. My mistake.
+- Numbers (vg-<cfg>24.log, r23 in brackets):
+  - Mg: orders 14/14 heard, acks said 6 typed 0 none 0, understood median 389 ms (288). Questions 8, replied 6 (7).
+  - Bog: 18/18, said 7 typed 3 none 0 (13/1/0), understood 411 ms (421).
+  - Rnog: 15/15, said 6 typed 4 none 0 (11/2/0), understood 436 ms (469).
+  - Lang: questions 3/3 replied (3/3).
+  - Cpu: 14/14, said 2 typed 7 none 1 (5/8/0), understood median 2819 ms (1514), p95 3644 (2643); first bot voice median 6885 ms (4237). This one is clearly off; CPU contention fits but isn't proven.
+- Coordinator's call: no rerun on r24. The voice gate runs once, clean, all 5 configs, as part of r65b's gates (careerfix changes the plugin chat and tactics paths). Compare Cpu against r23 there; if it's still off, root-cause it before the install.
+- quietpc.ps1 (F:\ls-dev\c13, the old one kept as quietpc-before-heavy.ps1) now also waits for node, cargo, rustc, link, cl, python, Playwright's browsers, hl.exe and ls_dev.exe whose path or command line is under S:\ls-agents\ or F:\ls-dev\ (integration's own included). It leaves out the standing inst-c13 loner-strike.exe (tester API :8027). On BUSY after the deadline, exit 1 and the gate doesn't run. A dry run at 23:48 listed 11 (careerfix hlds + standin.py, fs-v10's Vite/ls_dev/WebKit, my t6's stub, Vite and runner, someone's rustc).
+- fs-v10 (triage's queued fullsuite job, slot2) started 23:38:53 when the marker came down: career-feel :77/:158 and career-notify :242, WebKit ×20. I'm leaving it running; its counts show whether the merged networkidle fixes hold.
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
