@@ -608,7 +608,8 @@ the post-pin cleanup if the coordinator agrees.)
 undo depth, unsaved, My mode items, messages, menus and page errors; StudioPage's window.__studioPeek is behind import.meta.env.DEV (checked). Chromium + WebKit pass,
 forced-failure dry run shows the report.
 ## doclinks-120 65793cd00 (a4657a8a232c3c3ce; off feat14 93f40c536; 27 .tsx + tests/doclinks.spec.ts, UI-only, no new keys; tsc/i18n 0; 14 fake-app specs Chromium
-138 + doclinks 4/4, WebKit 140; site-200 link checker 136 links resolve) - HELD: asked the coordinator whether it goes into r65b or after the review install.
+138 + doclinks 4/4, WebKit 140; site-200 link checker 136 links resolve) - COORDINATOR: include in r65b -> MERGED 6185b5f71. r65b gates for it: the full suite's affected specs in both engines + doclinks.spec + tsc + i18n.
+Owner note (coordinator tells): the links point at 2.0 docs pages that go live with the site at release; during the review they open the current live docs.
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
