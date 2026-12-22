@@ -588,6 +588,10 @@ No loader fix, no ls32. Run folders ~/loner-strike-bench/snipe14/zeab/Z-*, tools
 ## ZE SETTLE (coordinator; non-blocking): after the final pin's + r65b's gates, when the PC is free -> sniper agent runs r13c vs ls31, dustwood + glacial, 60+ rounds/brain/
 map, alternating same session, SE clustered over runs/halves; real -> root-cause before release (ls32 + crafted navs + ZE gates); noise -> close. Runs during the
 owner's review. Ping the sniper agent when the PC is free.
+## Promote-to-Variable WebKit flake (appfix3): NOT reproducible - 26/26 WebKit (20 under load, 3 x 43/43 rounds, 2 exact replays), Chromium all pass; the failing trace
+was overwritten. One failure = the click went through, the variable missing from My mode 5 s. Code review: no race (one-step edit, list from graph.variables, one
+GET per open, only class/weapon sync patches async). Options to the coordinator: (a) accept + traces, (b) + a diagnostic toast wait (still fails if missing).
+pwshard.ps1 now passes --trace retain-on-failure for both kinds (before the final shards started).
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must
