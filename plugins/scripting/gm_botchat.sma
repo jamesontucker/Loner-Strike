@@ -4604,7 +4604,7 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 			if (cs[k] == best)
 				top++
 		new tier = (best > 0 && (top < 3 || random_num(1, 5) == 1)) ? best - 1 : best
-		// when the top tier is only joined because it's small, it still gets half the chance
+		// when the top tier is only joined because it's small, it still gets its share (below)
 		new Float:topw, Float:restw
 		for (new k = 0; k < cn; k++)
 		{
