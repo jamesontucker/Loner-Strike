@@ -457,7 +457,7 @@ Sim copies of the playtest server (`~/loner-strike-sim/creatures/`: `ls_crec.amx
 
 ## 7d. Measured: fliers (2026-12-11)
 
-Bench sims (testbench_ubuntu, Linux HLDS, `~/flysim` with `flyrun.sh`, `gm_lstsim` and `flyan.py` in the agent's
+Bench sims (a Linux test machine, Linux HLDS, `~/flysim` with `flyrun.sh`, `gm_lstsim` and `flyan.py` in the agent's
 scratchpad), Last Stand waves 12-16, 8 bots, Normal, 3 runs each on ls_outpost and ls_lab. Neither map has air
 spawners yet: the runs used a test components file (ls_outpost: three air spawners at z 330 just inside the west, east
 and south walls; ls_lab: two under the broken skylight at z 330). Each run jumps to wave 12 with $16000 start money,

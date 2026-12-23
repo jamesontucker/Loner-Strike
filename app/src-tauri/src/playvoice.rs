@@ -909,7 +909,7 @@ mod tests {
         pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
     }
 
-    /// A computer with no microphone (testbench_win: a VM with no sound device) says so, not "not
+    /// A computer with no microphone (a Windows test VM with no sound device) says so, not "not
     /// working": from ls-voice's own error, or from an empty list before it runs; a list that couldn't be
     /// read, or Play voice off, says nothing
     #[test]

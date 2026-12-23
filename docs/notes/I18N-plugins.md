@@ -37,7 +37,7 @@ Working notes for the in-game side of translation (the app side is docs/TRANSLAT
   characters, so colors can sit in the translated text (`GC_REPORT_SENT`). Menus' `\y \r \d \w`
   stay as typed and work as in code.
 
-## Bench test (2026-12-01, testbench_ubuntu, AMX Mod X 1.10.0.5487, Linux HLDS)
+## Bench test (2026-12-01, a Linux test machine, AMX Mod X 1.10.0.5487, Linux HLDS)
 
 Server dir `~/sim/I18N` on the bench (copy of C + C-backup.tgz; `src/` has the test plugin
 `ls_i18ntest.sma`, sample dictionaries for ua, lv, cn in its data/lang, `src/compile.sh`).

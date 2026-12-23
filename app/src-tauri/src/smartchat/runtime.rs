@@ -561,7 +561,7 @@ mod tests {
     use catalog::PromptMode;
 
     /// The Visual C++ runtime goes next to llama-server: written when missing or not exactly the app's
-    /// copy (testbench_win's System32 had 14.28 and llama-server crashed in it at once), left alone when it is
+    /// copy (a Windows test VM's System32 had 14.28 and llama-server crashed in it at once), left alone when it is
     #[test]
     fn crt_files_are_put_next_to_it() {
         let d = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-vcrt").unwrap();

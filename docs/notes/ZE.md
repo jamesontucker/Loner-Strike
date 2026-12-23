@@ -1,7 +1,7 @@
 # Zombie Escape bots (1.1.1): getting the humans out
 
 Brain branch `ls-ze2` (worktree ~/regamedll-ze2, off ls24), app branch `ze-escape` (worktree ~/loner-strike-ze2,
-off main). Sims on testbench_ubuntu, servers A and B only (backed up first to ~/sim/ze2/A-pre.tgz, B-pre.tgz with
+off main). Sims on a Linux test machine, servers A and B only (backed up first to ~/sim/ze2/A-pre.tgz, B-pre.tgz with
 file lists; tools and results in ~/sim/ze2).
 
 ## What changed
@@ -39,7 +39,7 @@ gm_ze:
   "copter" at their end that isn't in the map: their kill covers every point of the map (checked with
   `ls_mode ze hurtat`), so before this nobody could ever escape on them, people included.
 
-## Sim numbers (12 bots, ZE, testbench_ubuntu)
+## Sim numbers (12 bots, ZE, a Linux test machine)
 
 Before (ls24 brain, shipped navs, 15 min a map): 0 human wins in 42 rounds - atix 0/8, keep 0/3, blackmesa 0/6,
 HTC_level1 0/5, HTC_level2 0/6, glacial 0/6, glacial_1 0/8.
@@ -107,7 +107,7 @@ to fight; now they run on with a zombie behind them, which got them about twice 
 
 ## Relearned navs (not uploaded)
 
-On testbench_ubuntu: `~/sim/ze2/nav3/` (the 7 shipped ZE maps) and `~/sim/ze2/nav4/` (the 5 new ones), each
+On a Linux test machine: `~/sim/ze2/nav3/` (the 7 shipped ZE maps) and `~/sim/ze2/nav4/` (the 5 new ones), each
 `.nav` + `.lsv`, learned with the ls-ze2 brain, `bot_ls_nav_course 2`, `bot_ls_nav_drop 450`, `bot_ls_mapio 1`
 (script `~/sim/ze2/zelearn.sh`). Copies on the Mac: `~/loner-strike-sim/navpack/ze-relearn-20261201/` (24 files). Worth uploading where they walk further than
 the shipped ones: ze_atix_apocalyptic_dp (teleport destinations), ze_blackmesa_cave, ze_glacial_facility_dp and _1_dp,
@@ -1147,9 +1147,9 @@ rounds each, and moon_palace escaped 3 times in 6. The boost queue (a second bas
     the fighting starts.
 - Regression arms, glacial_dp: 2/11 (v153), 2/13 (v155), 2/15 (v158), vs 3/11 (v150).
 - Not merged yet: origin/ls-24 now has `orders-brain` in it (8ff3649), which also touches cs_bot_ls_ze.cpp. The merge
-  with ls-ze3 is clean (tree f223cce) but needs a build check first, and brain builds now go on testbench_ubuntu,
+  with ls-ze3 is clean (tree f223cce) but needs a build check first, and brain builds now go on a Linux test machine,
   which has no compiler yet.
-- Merged ls-ze3 into ls24 after a bench build (~/tc on testbench_ubuntu) and a moon smoke round: origin/ls-24 `3447001`.
+- Merged ls-ze3 into ls24 after a bench build (~/tc on a Linux test machine) and a moon smoke round: origin/ls-24 `3447001`.
 
 ## Round 40: mario's fragile bridge
 
@@ -1449,7 +1449,7 @@ the humans, and the humans get a bonus on top of their gun's speed.
   that's no longer true. The back of the pack holds 3-5 s against a zombie 250-1100 away, which now reaches it in
   1-3.5 s, and only knockback stops it.
 
-Bench (testbench_ubuntu ~/zespeed, brain r11b `710a4dc6`, 16 bots, 15 min per run; before = feat14-120's gm_ze,
+Bench (a Linux test machine ~/zespeed, brain r11b `710a4dc6`, 16 bots, 15 min per run; before = feat14-120's gm_ze,
 after = this branch; zan.py: zombies' walk distance behind the lead human, stuck = >= 8 s within 48 u while jumping):
 
 | map, build | rounds | humans escaped | infections/round | behind lead | stuck s (zombies / humans) | run speed p90 (zombies / humans) |

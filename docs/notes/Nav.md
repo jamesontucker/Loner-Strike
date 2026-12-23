@@ -342,7 +342,7 @@ each start alike let one stuck start, bouncing in a corner of water-run, fill th
 place's better state has to be 5% better. Each spawn is its own start (160 u apart). Even so the spawns' lines on ski_2 don't
 get past the turn at the bottom of the ski (the one from 'outs', above the ski, does): that turn stays ski_2's main fall.
 
-**Measured** (testbench_ubuntu, hlds_linux 127.0.0.1 -nomaster sv_lan 1, Surf mode, 10 bots, 6 min a run, recorded 10 times a
+**Measured** (a Linux test machine, hlds_linux 127.0.0.1 -nomaster sv_lan 1, Surf mode, 10 bots, 6 min a run, recorded 10 times a
 second by a test-only plugin; ~/loner-strike-bench/surf-results). Before: the 2.0 brain (ls-120r4) with the map's learned nav and
 no lines file; after: ls-120surf (a10/a10b 2e6893c5, a11 the tip f4d5b844) with the nav pack's nav, .lsv and .lss. "Stuck" is zz_reg's (as the smoke run); "places" the
 128x128x256 cells bots were in; a life runs from a spawn to a fall (the floor's jail teleport on ski_2, a hurt on water-run).

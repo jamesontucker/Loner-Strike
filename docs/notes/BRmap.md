@@ -658,7 +658,7 @@ and overviews/br_port.bmp/.txt.
 - **Water in navgen**: the water isn't in the clip hulls, so the walk follows the sea floor and the drop-in landings
   over the harbor land there; each quay ladder is a func_ladder from the sea floor to the quay's top, so the trap check
   covers swimmers (0 traps).
-- **Compile on the PC** (S:\ls-agents\brport, SDHLT 1.3.1 x64 with the compile routes' commands, `-low -threads 8`,
+- **Compile on the PC** (the dev PC, SDHLT 1.3.1 x64 with the compile routes' commands, `-low -threads 8`,
   below-normal priority; Normal, then Final with VIS -full and RAD -extra, 2.8 min): no leak, no warnings; clipnodes
   21026/32767 (64.2 %), AllocBlock 43/64 (67.2 %), worldleaves 51.9 %, planes 25.2 %, marksurfaces 35.3 %, lightdata
   2.0 MB, visdata 0.66 MB; 4329 brushes, 681 entities (the quays' ladders stand 1 off the wall: flush, the Checks saw them z-fight). No light in a brush (the validator); textures all in the 3 WADs.
@@ -686,7 +686,7 @@ and overviews/br_port.bmp/.txt.
 - **Pending** (the bench was busy with other agents' servers and 4.4 GB free): the .lsv, `bot_nav_analyze`, the 20-bot
   sim; the user's hand edit and play check. Commands in the report / NEEDS-A-PERSON.md.
 
-## 2026-12-12 — br_port bench round (20-bot sims on testbench_ubuntu, fixes, recompiles)
+## 2026-12-12 — br_port bench round (20-bot sims on a Linux test machine, fixes, recompiles)
 Setup (my own server, nothing shared): ~/brport on the bench, a server copied from ~/sim/A, port 27396, nice 10,
 `-nomaster +sv_lan 1` on 127.0.0.1; plugins compiled there from this branch (gamemodes, gm_components, gm_battleroyale,
 gm_simrec with its trace off); the brain is integration's c10 build (`int120-c10b`, copied). Scripts: `run.sh` (a sim),
@@ -851,7 +851,7 @@ the villa's well, a ledge flight on the breakwater arm).
   side (74-82 s swims) and along the harbor fort's east face (a 148 s swimmer in its north-east corner). A flight along
   the mole's north face was tried too and left a ledge flight unlinked (navgen's check), so it's out.
 
-**Real Battle Royale on the bench** (testbench_ubuntu, my server on 27396, `-nomaster +sv_lan 1` on 127.0.0.1; the c10
+**Real Battle Royale on the bench** (a Linux test machine, my server on 27396, `-nomaster +sv_lan 1` on 127.0.0.1; the c10
 cut's plugins compiled from test-120 dfcbeaa6b with the app's always-on set; the c10h brain (`ls120c10h`); started the
 way a player gets it: the server in Classic and the shipped mappresets.ini switching br_* to Battle Royale on load,
 squads as the Battle Royale Squads mode; 20 bots, 40 min a run; `maps-src/br_port/brsims.py` and `simcheck.py`):
