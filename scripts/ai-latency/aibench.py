@@ -65,6 +65,32 @@ def start(cmd, log, who, cwd=None, stdin=False):
 
 # ---- a pass-through proxy that times each connection ----------------------------------------------
 
+def tts_voices(t, srv):
+    """The TTS helper's voices folder. A config's "voices" may name the pack as pack-{pack}: the bot-voice pack the game
+    has (its gm_botvoice\\pack.txt, what the app installed), so a gate keeps working when an install moves the pack on
+    (r68: the configs named pack-2d, the r67 install had put pack-2e in its place and no live line could come). If that
+    folder isn't there, the newest whole pack-* beside it."""
+    v = t['voices']
+    if '{pack}' not in v:
+        return v
+    ver = ''
+    try:
+        with open(os.path.join(srv, 'cstrike', 'addons', 'amxmodx', 'data', 'gm_botvoice', 'pack.txt'), encoding='utf-8') as f:
+            ver = f.read().strip()
+    except OSError:
+        pass
+    got = v.replace('{pack}', ver) if ver else ''
+    if got and os.path.isdir(got):
+        return got
+    head, _, tail = v.partition('pack-{pack}')
+    root = head.rstrip('\\/')
+    packs = sorted((d for d in os.listdir(root) if d.startswith('pack-') and '.' not in d and os.path.isdir(os.path.join(root, d + tail))),
+                   key=lambda d: os.path.getmtime(os.path.join(root, d))) if os.path.isdir(root) else []
+    if not packs:
+        raise SystemExit('tts voices: no pack for %s (the game says %r)' % (v, ver))
+    return os.path.join(root, packs[-1]) + tail
+
+
 def proxy(listen_port, target_port, log, who):
     srv = socket.socket()
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -337,7 +363,7 @@ def main():
         if cfg.get('tts'):
             t = cfg['tts']
             if t.get('exe'):
-                procs['tts'] = start([t['exe'], '--talker', t['talker'], '--codec', t['codec'], '--voices', t['voices'], '--port', str(t['port']),
+                procs['tts'] = start([t['exe'], '--talker', t['talker'], '--codec', t['codec'], '--voices', tts_voices(t, cfg['srv']), '--port', str(t['port']),
                                       '--device', t.get('device', 'auto'), '--takes', str(t.get('takes', 2)), '--wait', str(t.get('wait_ms', 4000)), '--parent-stdin'],
                                      log, 'tts', stdin=True)
             proxy(27792, t['port'], log, 'ptts')
