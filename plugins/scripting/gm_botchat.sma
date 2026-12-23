@@ -3886,11 +3886,20 @@ bool:team_section(const section[])
 	return equal(section, "human_kill", 10) != 0
 }
 
-// Someone in the way: a bot pushing forward into a teammate in front of it (a doorway, a
-// corridor) for a couple of seconds, or with a teammate between it and where it's shooting.
-// Team modes only; each bot says it now and then at most
-new g_Blocked[33], Float:g_BlockSaid[33], Float:g_WasMoving[33]
+// Someone in the way: a bot stuck behind a teammate who isn't moving either (a doorway, a corridor) for a few seconds,
+// or a teammate staying in its line of fire. Team modes only; occasional: each bot now and then at most, and the server
+// one at a time (owner 2026-12-23: "bots complain about blocking too often" - a bot that had just stopped behind
+// anyone said it at once, and bots bunch up all round)
+new g_Blocked[33], Float:g_BlockSaid[33], Float:g_WasMoving[33], g_BlockMate[33], g_FireMate[33]
+new Float:g_BlockAny                             // the next time anyone may say it
 new bool:g_Spotted[33], Float:g_VagueSaid[33]   // an enemy in sight at the last look; when it last shouted one
+
+block_said(id, Float:now)
+{
+	g_Blocked[id] = g_BlockMate[id] = g_FireMate[id] = 0
+	g_BlockSaid[id] = now + random_float(150.0, 360.0)
+	g_BlockAny = now + random_float(75.0, 150.0)
+}
 
 public task_blocked()
 {
@@ -3901,9 +3910,9 @@ public task_blocked()
 	{
 		if (is_user_alive(id) && is_user_bot(id))
 			spot_check(id, now)
-		if (!is_user_alive(id) || !is_user_bot(id) || now < g_BlockSaid[id])
+		if (!is_user_alive(id) || !is_user_bot(id) || now < g_BlockSaid[id] || now < g_BlockAny || now - g_RoundLiveAt < 12.0)
 		{
-			g_Blocked[id] = 0
+			g_Blocked[id] = g_BlockMate[id] = g_FireMate[id] = 0
 			continue
 		}
 		new buttons = pev(id, pev_button)
@@ -3913,7 +3922,8 @@ public task_blocked()
 		pev(id, pev_v_angle, ang)
 		angle_vector(ang, ANGLEVECTOR_FORWARD, fwd)
 		new team = get_user_team(id)
-		// a teammate in the line of fire
+		// a teammate in the line of fire, there at two looks running
+		new fire
 		if (buttons & IN_ATTACK)
 		{
 			new Float:eye[3], Float:end[3], Float:ofs[3]
@@ -3928,45 +3938,49 @@ public task_blocked()
 			new hit = get_tr2(tr, TR_pHit)
 			free_tr2(tr)
 			if (hit >= 1 && hit <= MaxClients && hit != id && is_user_alive(hit) && get_user_team(hit) == team)
-			{
-				g_BlockSaid[id] = now + random_float(25.0, 60.0)
-				want(id, "in_my_way", hit, 0.5)
-				continue
-			}
+				fire = hit
 		}
-		// pushing forward and going nowhere, or just stopped (a bot waits behind a teammate in
-		// a doorway for a moment before it pushes): a teammate right in front
+		if (fire && fire == g_FireMate[id])
+		{
+			block_said(id, now)
+			want(id, "in_my_way", fire, 0.35)
+			continue
+		}
+		g_FireMate[id] = fire
+		// stuck: barely moving while it wants to go (pushing forward, or it was moving a moment ago), with the same
+		// teammate right in front of it, not moving either, and not in a fight
 		new mate
 		new Float:speed = floatsqroot(v[0] * v[0] + v[1] * v[1])
-		new bool:stopped = speed < 40.0 && now - g_WasMoving[id] < 1.6 && now - g_RoundLiveAt > 8.0
 		if (speed > 120.0)
 			g_WasMoving[id] = now
-		if (((buttons & IN_FORWARD) && speed < 40.0) || stopped)
+		if (speed < 40.0 && ((buttons & IN_FORWARD) || now - g_WasMoving[id] < 4.0) && !in_combat(id))
 		{
 			for (new m = 1; m <= MaxClients && !mate; m++)
 			{
 				if (m == id || !is_user_alive(m) || get_user_team(m) != team)
 					continue
-				new Float:o[3], Float:d[3]
+				new Float:o[3], Float:d[3], Float:mv[3]
 				pev(m, pev_origin, o)
+				pev(m, pev_velocity, mv)
 				for (new i = 0; i < 3; i++)
 					d[i] = o[i] - me[i]
 				new Float:len = floatsqroot(d[0] * d[0] + d[1] * d[1])
-				if (len < 72.0 && floatabs(d[2]) < 48.0 && (d[0] * fwd[0] + d[1] * fwd[1]) > 0.6 * len)
+				if (len < 64.0 && floatabs(d[2]) < 48.0 && (d[0] * fwd[0] + d[1] * fwd[1]) > 0.7 * len
+					&& floatsqroot(mv[0] * mv[0] + mv[1] * mv[1]) < 60.0)
 					mate = m
 			}
 		}
-		if (!mate)
+		if (!mate || mate != g_BlockMate[id])
 		{
-			g_Blocked[id] = 0
+			g_BlockMate[id] = mate
+			g_Blocked[id] = mate ? 1 : 0
 			continue
 		}
-		// (just stopped behind them: said straight away, as people do; pushing: after a moment)
-		if (++g_Blocked[id] >= 2 || stopped)
+		// (four looks a second apart, the same one in the way each time: three seconds stuck)
+		if (++g_Blocked[id] >= 4)
 		{
-			g_Blocked[id] = 0
-			g_BlockSaid[id] = now + random_float(30.0, 90.0)
-			want(id, "blocked", mate, 0.45)
+			block_said(id, now)
+			want(id, "blocked", mate, 0.3)
 		}
 	}
 }
