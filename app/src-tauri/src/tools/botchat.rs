@@ -102,7 +102,7 @@ const FACTS: &[(&str, &str, Kind)] = &[
     ("enemies", "moment", Kind::Number),
     ("diff", "moment", Kind::Number),
     ("round", "moment", Kind::Words(&["pistol", "eco", "force", "full", "last"])),
-    // what the mode is played for (ls_modetraits.inc, gm_botchat play_ok): CS's buy rounds, the map's sites or
+    // what the mode is played for (ls_modetraits.inc, gm_botchat mode_plays): CS's buy rounds, the map's sites or
     // hostages between two CS sides, callouts
     ("play", "moment", Kind::Words(&["buy", "obj", "call"])),
     ("team", "moment", Kind::Words(&["t", "ct", "spec"])),

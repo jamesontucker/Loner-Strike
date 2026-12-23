@@ -81,17 +81,3 @@ stock ls_mode_traits(const mode[])
 	return t;
 }
 
-/* The mode that's on (gamemodes keeps its id in data/gamemodes/current.txt), "" none */
-stock ls_mode_now(out[], len)
-{
-	out[0] = 0;
-	new path[128];
-	get_datadir(path, charsmax(path));
-	add(path, charsmax(path), "/gamemodes/current.txt");
-	new f = fopen(path, "rt");
-	if (!f)
-		return;
-	fgets(f, out, len);
-	fclose(f);
-	trim(out);
-}

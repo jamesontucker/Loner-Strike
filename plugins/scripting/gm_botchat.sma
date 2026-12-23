@@ -4936,7 +4936,7 @@ fact_match(id, other, const k[], const o[], const v[])
 	{
 		// what the mode is played for (ls_modetraits.inc): play=buy a round's buy talk, play=obj the sites and
 		// the bomb or hostages (site and plan talk), play=call where the enemy is (callouts_ok)
-		new bool:is = play_ok(v)
+		new bool:is = mode_plays(v)
 		return (o[0] == '!') ? !is : is
 	}
 	else if (equal(k, "round"))
@@ -9032,7 +9032,7 @@ bool:spawn_middle(const cls[], Float:out[3])
 // A play= line's mode (ls_modetraits.inc): "buy" CS's buy rounds (as round=), "obj" two CS sides playing for the
 // map's sites or hostages (not deathmatch, Gun Game, the arenas, the zombie, jail and party modes), "call" where the
 // enemy is matters (callouts_ok); anything else isn't
-bool:play_ok(const v[])
+bool:mode_plays(const v[])
 {
 	if (equal(v, "buy"))
 		return g_BuyMode && !teams_off() && !g_GunGame
