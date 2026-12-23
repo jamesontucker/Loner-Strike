@@ -435,7 +435,6 @@
     "onNow": "Bottarna spelar den här versionen nu.",
     "otherNow": "Bottarna spelar versionen {{version}} nu.",
     "offStyle": "Spelas inte med din botstil.",
-    "offOwn": "Av på den här banan: dina egna planer spelas.",
     "notShipped": "Inga inbyggda {{side}}-planer följer med den här banan. {{side}}-bottar spelar här utan planer om du inte gör egna.",
     "more": "Anropas under ronden",
     "readOnly": "Inbyggd plan: skrivskyddad",
@@ -455,6 +454,18 @@
     "career": "Career spelar egna versioner för varje division, och din klan spelar dina planer på varje sida som har några.",
     "plansOff": "”Bottar använder taktik” är av på sidan ”Bottar”, så bottarna spelar inga planer alls.",
     "notInstalled": "Den här versionen finns inte i spelmappen än. Loner-Strike lägger den där när det installerar eller uppdaterar spelet.",
-    "modeBook": "Den här banan har inbyggda planer för sitt läge: {{names}}. Bottarna spelar dem bara så länge du inte har sparat egna planer för banan."
+    "modeBook": "Den här banan har inbyggda planer för sitt läge: {{names}}. Bottarna spelar dem bara så länge du inte har sparat egna planer för banan.",
+    "replaceLabel": "Dina planer ersätter de inbyggda",
+    "replaceSides": "Bara på sidorna du har planer för",
+    "replaceBoth": "På båda sidor",
+    "side": {
+      "own": "{{side}}: dina planer spelas",
+      "builtin": "{{side}}: inbyggda spelas",
+      "none": "{{side}}: inga planer"
+    },
+    "offOwnSide": "Av för {{side}}: dina egna {{side}}-planer spelas.",
+    "offBoth": "Av på den här banan: dina planer ersätter dem på båda sidor.",
+    "ownRuleSides": "Egna planer för en sida ersätter de inbyggda bara på den sidan; den andra sidan fortsätter spela dem.",
+    "modeBookSides": "Den här banan har inbyggda planer för sitt läge: {{names}}. På en sida du gör planer för spelar bottarna dina i stället."
   }
 }

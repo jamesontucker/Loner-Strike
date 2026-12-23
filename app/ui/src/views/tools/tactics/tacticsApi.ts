@@ -12,6 +12,11 @@ export type Slot = "pistol" | "won" | "lost" | "gun" | "slump" | "last";
 export type Book = { side: string; order: boolean; lines: { slot: Slot; plan: string }[] };
 export type Throw = { name: string; opts: Opts };
 export type Side = "t" | "ct";
+/** What a map's own plans replace of the built-in playbook: only the sides they're for, or both sides (the file's
+ *  `replace both` line; tactics/format.rs replace_of) */
+export type Replace = "sides" | "both";
+/** What a side's bots play on a map: one's own plans, the built-in ones, or none (plain bots) */
+export type Plays = "own" | "builtin" | "none";
 
 type Spot = string | ({ to: string } & Record<string, string>);
 export type Template = {
@@ -35,17 +40,19 @@ export type TacticsFile = {
   /** (book: an older app's answer has none) */
   limits: { plans: number; groups: number; stops: number; finish: number; book?: number; name: number };
   templates: Template[];
+  /** (an older app's answer has none: sides) */
+  replace?: Replace;
 };
 /** A zone or spawn of the map (tools/overview.rs find_marks). */
 export type Mark = { kind: string; lo: Vec3; hi: Vec3; label: string | null };
 
 /** What the page edits; nothing is kept until Save. */
-export type Doc = { plans: Plan[]; books: Book[]; /** ids of saved throws to remove */ gone: string[]; /** their new names, by id */ names: Record<string, string> };
+export type Doc = { plans: Plan[]; books: Book[]; /** ids of saved throws to remove */ gone: string[]; /** their new names, by id */ names: Record<string, string>; replace: Replace };
 export type Result = { side: Side; plan: string; runs: number; won: number };
 
 const base = (map: string) => `/api/tools/tactics/${encodeURIComponent(map)}`;
 export const loadTactics = (map: string) => get<TacticsFile>(base(map));
-export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?: boolean }>(`${base(map)}/save`, { plans: d.plans, books: d.books, delete_throws: d.gone, rename_throws: d.names });
+export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?: boolean }>(`${base(map)}/save`, { plans: d.plans, books: d.books, delete_throws: d.gone, rename_throws: d.names, replace: d.replace });
 /** What came with the map and isn't among your own yet (none when it can't be read). */
 export type SharedPlans = { plans: { side: Side; name: string }[]; throws: number };
 export const loadShared = (map: string) => get<SharedPlans>(`${base(map)}/shared`).then((r) => (Array.isArray(r.plans) ? r : { plans: [], throws: 0 })).catch((): SharedPlans => ({ plans: [], throws: 0 }));
@@ -54,7 +61,9 @@ export const addShared = (map: string) => post<{ ok?: boolean; added?: number; /
 export type BookSet = { plans: Plan[]; books: Book[] };
 /** The map's built-in playbook, read-only: the era playbook (versions pro and main, only its shipped sides) or a
  *  mode plan book; which plays now by the Bot style (gm_botstyle) the next game starts with, and `own`: the map's own
- *  file has a plan or playbook line, of either side, so the bots play only that file here (the book is off). */
+ *  file has a plan or playbook line. Own plans replace the book a side at a time (`ownSides`), or on both sides when
+ *  the file says so (`replace`); `offers`: a side's built-in plans would play with none of one's own; `plays`: what
+ *  each side plays now, as saved (an older app's answer has none of these). */
 export type Builtin = {
   map: string;
   kind: "era" | "mode" | "none";
@@ -68,6 +77,10 @@ export type Builtin = {
   versions?: Partial<Record<"pro" | "main", BookSet>>;
   installed?: Record<string, boolean>;
   mode?: BookSet;
+  ownSides?: Record<Side, boolean>;
+  replace?: Replace;
+  offers?: Record<Side, boolean>;
+  plays?: Record<Side, Plays>;
 };
 const NO_BUILTIN: Builtin = { map: "", kind: "none", style: "1", playing: "none", plansOff: false, own: false };
 /** (none when it can't be read: an older app's answer, or no game) */

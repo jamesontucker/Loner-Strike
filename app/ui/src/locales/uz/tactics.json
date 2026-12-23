@@ -435,7 +435,6 @@
     "onNow": "Botlar hozir shu versiyani o‘ynayapti.",
     "otherNow": "Botlar hozir {{version}} versiyasini o‘ynayapti.",
     "offStyle": "Bot uslubingiz bilan o‘ynalmaydi.",
-    "offOwn": "Bu kartada o‘chirilgan: o‘z rejalaringiz o‘ynaladi.",
     "notShipped": "Bu karta uchun o‘rnatilgan {{side}} rejalari yo‘q. O‘z rejalaringizni tuzmasangiz, {{side}} botlari bu yerda rejasiz o‘ynaydi.",
     "more": "Raund davomida chaqiriladiganlar",
     "readOnly": "O‘rnatilgan reja: faqat o‘qish uchun",
@@ -455,6 +454,18 @@
     "career": "Career har bir divizion uchun o‘z versiyalarini o‘ynaydi, klaningiz esa rejasi bor har bir tomonda sizning rejalaringizni o‘ynaydi.",
     "plansOff": "«Botlar» sahifasidagi «Botlar taktikadan foydalanadi» sozlamasi o‘chirilgan, shuning uchun botlar hech qanday reja o‘ynamaydi.",
     "notInstalled": "Bu versiya hali o‘yin jildida yo‘q. Loner-Strike o‘yinni sozlaganda yoki yangilaganda uni o‘sha yerga qo‘yadi.",
-    "modeBook": "Bu karta o‘z rejimi uchun o‘rnatilgan rejalar bilan keladi: {{names}}. Botlar ularni faqat bu karta uchun o‘z rejalaringiz saqlanmagan paytda o‘ynaydi."
+    "modeBook": "Bu karta o‘z rejimi uchun o‘rnatilgan rejalar bilan keladi: {{names}}. Botlar ularni faqat bu karta uchun o‘z rejalaringiz saqlanmagan paytda o‘ynaydi.",
+    "replaceLabel": "Rejalaringiz o‘rnatilganlar o‘rnini oladi",
+    "replaceSides": "Faqat reja tuzgan tomonlaringizda",
+    "replaceBoth": "Ikkala tomonda",
+    "side": {
+      "own": "{{side}}: rejalaringiz o‘ynaladi",
+      "builtin": "{{side}}: o‘rnatilganlar o‘ynaladi",
+      "none": "{{side}}: reja yo‘q"
+    },
+    "offOwnSide": "{{side}} uchun o‘chirilgan: o‘z {{side}} rejalaringiz o‘ynaladi.",
+    "offBoth": "Bu kartada o‘chirilgan: rejalaringiz ikkala tomonda ham ularning o‘rnini oladi.",
+    "ownRuleSides": "Bir tomon uchun o‘z rejalaringiz o‘rnatilgan rejalar o‘rnini faqat o‘sha tomonda oladi, ikkinchi tomon ularni o‘ynashda davom etadi.",
+    "modeBookSides": "Bu karta o‘z rejimi uchun o‘rnatilgan rejalar bilan keladi: {{names}}. Siz reja tuzgan tomonda botlar ularning o‘rniga siznikini o‘ynaydi."
   }
 }

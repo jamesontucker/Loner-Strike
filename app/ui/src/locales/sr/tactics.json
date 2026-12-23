@@ -445,7 +445,6 @@
     "onNow": "Botovi sada igraju ovu verziju.",
     "otherNow": "Botovi sada igraju verziju {{version}}.",
     "offStyle": "Ne igra se sa tvojim stilom botova.",
-    "offOwn": "Isključeno na ovoj mapi: igraju tvoji sopstveni planovi.",
     "notShipped": "Za ovu mapu nema ugrađenih planova za {{side}}. Botovi za {{side}} ovde igraju bez planova, osim ako ne napraviš svoje.",
     "more": "Pozivaju se tokom runde",
     "readOnly": "Ugrađeni plan: samo za čitanje",
@@ -465,6 +464,18 @@
     "career": "Career igra sopstvene verzije za svaku diviziju, a tvoj klan igra tvoje planove za svaku stranu za koju ih imaš.",
     "plansOff": "„Botovi koriste taktike“ je isključeno na stranici „Botovi“, pa botovi ne igraju nikakve planove.",
     "notInstalled": "Ova verzija još nije u folderu igre. Loner-Strike je tamo stavlja kada podešava ili ažurira igru.",
-    "modeBook": "Ova mapa dolazi sa ugrađenim planovima za svoj mod: {{names}}. Botovi ih igraju samo dok za ovu mapu nemaš sačuvane svoje planove."
+    "modeBook": "Ova mapa dolazi sa ugrađenim planovima za svoj mod: {{names}}. Botovi ih igraju samo dok za ovu mapu nemaš sačuvane svoje planove.",
+    "replaceLabel": "Tvoji planovi zamenjuju ugrađene",
+    "replaceSides": "Samo za strane za koje imaš planove",
+    "replaceBoth": "Za obe strane",
+    "side": {
+      "own": "{{side}}: igraju tvoji planovi",
+      "builtin": "{{side}}: igraju ugrađeni",
+      "none": "{{side}}: bez planova"
+    },
+    "offOwnSide": "Isključeno za {{side}}: igraju tvoji sopstveni {{side}} planovi.",
+    "offBoth": "Isključeno na ovoj mapi: tvoji planovi ih zamenjuju za obe strane.",
+    "ownRuleSides": "Tvoji planovi za jednu stranu zamenjuju ugrađene samo za tu stranu, a druga strana nastavlja da ih igra.",
+    "modeBookSides": "Ova mapa dolazi sa ugrađenim planovima za svoj mod: {{names}}. Za stranu za koju napraviš planove botovi igraju tvoje."
   }
 }

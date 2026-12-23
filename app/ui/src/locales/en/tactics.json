@@ -435,7 +435,6 @@
     "onNow": "Bots play this version now.",
     "otherNow": "Bots play the {{version}} version now.",
     "offStyle": "Not played with your Bot style.",
-    "offOwn": "Off on this map: your own plans play.",
     "notShipped": "No built-in {{side}} plans ship for this map. {{side}} bots play without plans here unless you make your own.",
     "more": "Called during a round",
     "readOnly": "Built-in plan: read only",
@@ -455,6 +454,18 @@
     "career": "Career plays its own versions for each division, and your clan plays your plans for each side that has some.",
     "plansOff": "\"Bots use tactics\" is off on the Bots page, so bots play no plans at all.",
     "notInstalled": "This version isn't in your game folder yet. Loner-Strike puts it there when it sets up or updates the game.",
-    "modeBook": "This map comes with built-in plans for its mode: {{names}}. Bots play them only while you have no plans of your own saved for this map."
+    "modeBook": "This map comes with built-in plans for its mode: {{names}}. Bots play them only while you have no plans of your own saved for this map.",
+    "replaceLabel": "Your plans replace",
+    "replaceSides": "Just the sides you made plans for",
+    "replaceBoth": "Both sides",
+    "side": {
+      "own": "{{side}}: your plans play",
+      "builtin": "{{side}}: built-in plays",
+      "none": "{{side}}: no plans"
+    },
+    "offOwnSide": "Off for {{side}}: your own {{side}} plans play.",
+    "offBoth": "Off on this map: your plans replace both sides.",
+    "ownRuleSides": "Plans of your own for a side replace the built-in plans only on that side: the other side keeps playing them.",
+    "modeBookSides": "This map comes with built-in plans for its mode: {{names}}. On a side you make plans for, bots play yours instead."
   }
 }

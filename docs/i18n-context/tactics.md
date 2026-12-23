@@ -57,3 +57,7 @@ strat doc, in your players' CS slang.
   style" and "Bots use tactics" are setting names: use the locale's own words for them; the style names in
   `playsNone` are the Bot style names (games.json `botStyle`). `{{side}}` is T or CT. `copy` parallels
   `shared.add` ("Add to my plans").
+- `builtin.replaceLabel`, `replaceSides`, `replaceBoth`: a per-map choice, the label over a dropdown and its two
+  options ("Your plans replace: Just the sides you made plans for / Both sides"): the label can read as a lead-in
+  to the options. `builtin.side.*`: one side's status, joined as "T: your plans play · CT: built-in plays";
+  keep them short. `offOwnSide`, `offBoth`: the Built in list's status line, like `offStyle`.

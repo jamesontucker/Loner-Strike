@@ -2979,10 +2979,28 @@ async fn tactics_builtin_reads_the_built_in_playbook() {
     assert_eq!(r["isError"], true);
     assert!(matches!(routes::policy("GET", "/api/tools/tactics/de_dust2/builtin", &json!({})), routes::Policy::Read));
     let d = crate::mcp::tactics_tools::specs().into_iter().find(|s| s.name == "tactics_builtin").unwrap().description;
-    for w in ["BOTH sides", "Locked in (5)", "Gods (7)", "Matchmaking (2)", "LAN party (9)", "plain bots", "Career", "follow-ups"] {
+    for w in ["BOTH sides", "a side at a time", "ownSides", "replace", "plays {t, ct}", "Locked in (5)", "Gods (7)", "Matchmaking (2)", "LAN party (9)", "plain bots", "Career", "follow-ups"] {
         assert!(d.contains(w), "tactics_builtin should say {w}");
     }
-    assert!(routes::area_of("/api/tools/tactics").contains(":map/builtin"));
+    assert!(routes::area_of("/api/tools/tactics").contains(":map/builtin") && routes::area_of("/api/tools/tactics").contains("replace: sides|both"));
+}
+
+/// "Your plans replace" (tacside-200): tactics_save's replace goes to the save as it is and is said in the question;
+/// a word it doesn't know never reaches the app; left out, the save doesn't say (the file keeps its own)
+#[tokio::test]
+async fn tactics_save_passes_the_replace_switch() {
+    let yes = t(true, true, false, 0);
+    let _ = call_tool(&yes, "tactics_save", json!({"map": "de_box", "plans": [], "books": [], "replace": "both"})).await;
+    assert!(yes.asked.lock().unwrap()[0].contains("on both sides"), "{:?}", yes.asked.lock().unwrap());
+    assert!(yes.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/tools/tactics/de_box/save") && c.contains(r#""replace":"both""#)), "{:?}", yes.calls.lock().unwrap());
+    let r = call_tool(&yes, "tactics_save", json!({"map": "de_box", "plans": [], "books": [], "replace": "ct"})).await;
+    assert_eq!(r["isError"], true);
+    assert_eq!(yes.calls.lock().unwrap().iter().filter(|c| c.contains("/api/tools/tactics/de_box/save")).count(), 1);
+    let _ = call_tool(&yes, "tactics_save", json!({"map": "de_box", "plans": [], "books": []})).await;
+    let calls = yes.calls.lock().unwrap().clone();
+    assert!(calls.iter().filter(|c| c.contains("/api/tools/tactics/de_box/save")).last().is_some_and(|c| !c.contains("replace")), "{calls:?}");
+    let d = crate::mcp::tactics_tools::specs().into_iter().find(|s| s.name == "tactics_read").unwrap().description;
+    assert!(d.contains("replace: what the map's own plans replace"), "tactics_read should say replace");
 }
 
 #[test]

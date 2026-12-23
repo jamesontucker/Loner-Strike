@@ -425,7 +425,6 @@
     "onNow": "Bot đang chơi phiên bản này.",
     "otherNow": "Bot đang chơi phiên bản {{version}}.",
     "offStyle": "Không chơi với phong cách bot của bạn.",
-    "offOwn": "Tắt trên map này: chiến thuật của bạn được dùng.",
     "notShipped": "Map này không kèm chiến thuật {{side}} có sẵn. Ở đây bot {{side}} chơi không có chiến thuật, trừ khi bạn tự tạo.",
     "more": "Được gọi giữa round",
     "readOnly": "Chiến thuật có sẵn: chỉ đọc",
@@ -445,6 +444,18 @@
     "career": "Career chơi phiên bản riêng cho từng hạng, và clan của bạn chơi chiến thuật của bạn ở mỗi phe có chiến thuật.",
     "plansOff": "“Bot dùng chiến thuật” đang tắt ở trang “Bot”, nên bot không chơi chiến thuật nào cả.",
     "notInstalled": "Phiên bản này chưa có trong thư mục game. Loner-Strike sẽ đặt nó vào khi cài đặt hoặc cập nhật game.",
-    "modeBook": "Map này kèm chiến thuật có sẵn cho chế độ của nó: {{names}}. Bot chỉ chơi chúng khi bạn chưa lưu chiến thuật riêng nào cho map này."
+    "modeBook": "Map này kèm chiến thuật có sẵn cho chế độ của nó: {{names}}. Bot chỉ chơi chúng khi bạn chưa lưu chiến thuật riêng nào cho map này.",
+    "replaceLabel": "Chiến thuật của bạn thay thế chiến thuật có sẵn ở",
+    "replaceSides": "Chỉ những phe bạn đã làm chiến thuật",
+    "replaceBoth": "Cả hai phe",
+    "side": {
+      "own": "{{side}}: dùng chiến thuật của bạn",
+      "builtin": "{{side}}: dùng chiến thuật có sẵn",
+      "none": "{{side}}: không có chiến thuật"
+    },
+    "offOwnSide": "Tắt cho {{side}}: chiến thuật {{side}} của bạn được dùng.",
+    "offBoth": "Tắt trên map này: chiến thuật của bạn thay thế ở cả hai phe.",
+    "ownRuleSides": "Chiến thuật của riêng bạn cho một phe chỉ thay thế chiến thuật có sẵn ở phe đó; phe kia vẫn tiếp tục dùng chúng.",
+    "modeBookSides": "Map này có sẵn chiến thuật cho chế độ của nó: {{names}}. Ở phe bạn làm chiến thuật, bot sẽ dùng của bạn thay vào đó."
   }
 }

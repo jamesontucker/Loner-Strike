@@ -445,7 +445,6 @@
     "onNow": "Boti teď hrají tuhle verzi.",
     "otherNow": "Boti teď hrají verzi {{version}}.",
     "offStyle": "S tvým stylem botů se nehraje.",
-    "offOwn": "Na této mapě vypnuto: hrají se tvoje vlastní plány.",
     "notShipped": "Pro tuhle mapu nejsou žádné vestavěné plány za {{side}}. Boti za {{side}} tu hrají bez plánů, pokud si neuděláš vlastní.",
     "more": "Volané během kola",
     "readOnly": "Vestavěný plán: jen pro čtení",
@@ -465,6 +464,18 @@
     "career": "Career hraje pro každou divizi vlastní verze a tvůj klan hraje tvoje plány za každou stranu, pro kterou nějaké máš.",
     "plansOff": "„Boti hrají taktiky“ je na stránce Boti vypnuté, takže boti nehrají vůbec žádné plány.",
     "notInstalled": "Tahle verze ještě není ve složce hry. Loner-Strike ji tam dá, když hru nastavuje nebo aktualizuje.",
-    "modeBook": "Tahle mapa má vestavěné plány pro svůj režim: {{names}}. Boti je hrají jen do té doby, než si pro tuhle mapu uložíš vlastní plány."
+    "modeBook": "Tahle mapa má vestavěné plány pro svůj režim: {{names}}. Boti je hrají jen do té doby, než si pro tuhle mapu uložíš vlastní plány.",
+    "replaceLabel": "Tvoje plány nahradí vestavěné",
+    "replaceSides": "Jen za strany, pro které máš plány",
+    "replaceBoth": "Za obě strany",
+    "side": {
+      "own": "{{side}}: hrají tvoje plány",
+      "builtin": "{{side}}: hrají vestavěné",
+      "none": "{{side}}: bez plánů"
+    },
+    "offOwnSide": "Vypnuto za {{side}}: hrají se tvoje vlastní plány za {{side}}.",
+    "offBoth": "Na této mapě vypnuto: tvoje plány je nahrazují za obě strany.",
+    "ownRuleSides": "Vlastní plány pro jednu stranu nahradí vestavěné plány jen za tuto stranu, druhá strana je hraje dál.",
+    "modeBookSides": "K této mapě patří vestavěné plány pro její režim: {{names}}. Za stranu, pro kterou uděláš plány, hrají boti místo nich tvoje."
   }
 }

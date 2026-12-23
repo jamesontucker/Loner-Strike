@@ -435,7 +435,6 @@
     "onNow": "Botlar indi bu versiyanı oynayır.",
     "otherNow": "Botlar indi {{version}} versiyasını oynayır.",
     "offStyle": "Bot stilinizlə oynanılmır.",
-    "offOwn": "Bu xəritədə söndürülüb: öz planlarınız oynanılır.",
     "notShipped": "Bu xəritə üçün daxili {{side}} planı yoxdur. Öz planlarınızı yaratmasanız, {{side}} botları burada plansız oynayır.",
     "more": "Raund zamanı çağırılanlar",
     "readOnly": "Daxili plan: yalnız oxumaq üçün",
@@ -455,6 +454,18 @@
     "career": "Career hər divizion üçün öz versiyalarını oynayır, klanınız isə planı olan hər tərəfdə sizin planlarınızı oynayır.",
     "plansOff": "«Botlar» səhifəsində «Botlar taktikadan istifadə edir» söndürülüb, ona görə botlar heç bir plan oynamır.",
     "notInstalled": "Bu versiya hələ oyun qovluğunda yoxdur. Loner-Strike oyunu quranda və ya yeniləyəndə onu ora qoyur.",
-    "modeBook": "Bu xəritə öz rejimi üçün daxili planlarla gəlir: {{names}}. Botlar onları yalnız bu xəritə üçün yadda saxlanmış öz planınız olmayana qədər oynayır."
+    "modeBook": "Bu xəritə öz rejimi üçün daxili planlarla gəlir: {{names}}. Botlar onları yalnız bu xəritə üçün yadda saxlanmış öz planınız olmayana qədər oynayır.",
+    "replaceLabel": "Planlarınız daxililəri əvəz edir",
+    "replaceSides": "Yalnız plan qurduğunuz tərəflərdə",
+    "replaceBoth": "Hər iki tərəfdə",
+    "side": {
+      "own": "{{side}}: planlarınız oynanılır",
+      "builtin": "{{side}}: daxili planlar oynanılır",
+      "none": "{{side}}: plan yoxdur"
+    },
+    "offOwnSide": "{{side}} üçün söndürülüb: öz {{side}} planlarınız oynanılır.",
+    "offBoth": "Bu xəritədə söndürülüb: planlarınız hər iki tərəfdə onları əvəz edir.",
+    "ownRuleSides": "Bir tərəf üçün öz planlarınız daxili planları yalnız həmin tərəfdə əvəz edir, digər tərəf onları oynamağa davam edir.",
+    "modeBookSides": "Bu xəritə öz rejimi üçün daxili planlarla gəlir: {{names}}. Plan qurduğunuz tərəfdə botlar onların yerinə sizinkiləri oynayır."
   }
 }

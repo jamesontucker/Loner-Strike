@@ -445,7 +445,6 @@
     "onNow": "Acum boții joacă versiunea asta.",
     "otherNow": "Acum boții joacă versiunea {{version}}.",
     "offStyle": "Nu se joacă cu stilul boților tău.",
-    "offOwn": "Oprit pe harta asta: se joacă planurile tale.",
     "notShipped": "Harta asta nu vine cu planuri {{side}} incluse. Aici boții {{side}} joacă fără planuri, dacă nu-ți faci propriile planuri.",
     "more": "Chemate în timpul rundei",
     "readOnly": "Plan inclus: doar citire",
@@ -465,6 +464,18 @@
     "career": "Career joacă versiuni proprii pentru fiecare divizie, iar clanul tău joacă planurile tale pe fiecare parte pentru care ai.",
     "plansOff": "„Boții folosesc tactici” e oprit pe pagina Boți, așa că boții nu joacă niciun plan.",
     "notInstalled": "Versiunea asta nu e încă în folderul jocului. Loner-Strike o pune acolo când configurează sau actualizează jocul.",
-    "modeBook": "Harta asta vine cu planuri incluse pentru modul ei: {{names}}. Boții le joacă doar cât timp nu ai planuri proprii salvate pentru harta asta."
+    "modeBook": "Harta asta vine cu planuri incluse pentru modul ei: {{names}}. Boții le joacă doar cât timp nu ai planuri proprii salvate pentru harta asta.",
+    "replaceLabel": "Planurile tale le înlocuiesc pe cele incluse",
+    "replaceSides": "Doar pe părțile pentru care ai planuri",
+    "replaceBoth": "Pe ambele părți",
+    "side": {
+      "own": "{{side}}: se joacă planurile tale",
+      "builtin": "{{side}}: se joacă cele incluse",
+      "none": "{{side}}: fără planuri"
+    },
+    "offOwnSide": "Oprit pentru {{side}}: se joacă planurile tale pentru {{side}}.",
+    "offBoth": "Oprit pe harta asta: planurile tale le înlocuiesc pe ambele părți.",
+    "ownRuleSides": "Planurile tale pentru o parte le înlocuiesc pe cele incluse doar pe partea aceea; cealaltă parte le joacă în continuare.",
+    "modeBookSides": "Harta asta vine cu planuri incluse pentru modul ei: {{names}}. Pe o parte pentru care faci planuri, boții le joacă pe ale tale în locul lor."
   }
 }

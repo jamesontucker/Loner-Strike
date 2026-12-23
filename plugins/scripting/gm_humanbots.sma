@@ -836,9 +836,9 @@ public plugin_cfg()
 // (the hook can run before the cvar holds its new value: read it from new_value)
 // Some styles' bots play the era playbooks the app puts beside each map, at the style's level: Locked In and Gods
 // the pro books (maps/<map>.era.lsp), Matchmaking and LAN party the Main-level ones (era-main: simpler plans, no
-// smokes, looser timing; A/B 2026-12-11: the Open level's T plays made LAN party's Ts worse); only on maps with no Tactics
-// of the person's own (theirs always win: the brain reads maps/<map>.lsp first). Every other style, and a Tour of Duty
-// mission, plays as before
+// smokes, looser timing; A/B 2026-12-11: the Open level's T plays made LAN party's Ts worse); on each side the person
+// has no Tactics of their own for (theirs always win on their side, both sides with "replace both": the brain's
+// ReadFile). Every other style, and a Tour of Duty mission, plays as before
 era_books_follow(v)
 {
 	if (!get_cvar_pointer("bot_ls_plans_fallback"))

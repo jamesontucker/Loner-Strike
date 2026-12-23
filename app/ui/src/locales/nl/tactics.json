@@ -435,7 +435,6 @@
     "onNow": "Bots spelen nu deze versie.",
     "otherNow": "Bots spelen nu de versie {{version}}.",
     "offStyle": "Wordt niet gespeeld met je botstijl.",
-    "offOwn": "Uit op deze map: je eigen plannen worden gespeeld.",
     "notShipped": "Voor deze map zitten er geen ingebouwde {{side}}-plannen bij. {{side}}-bots spelen hier zonder plannen, tenzij je zelf plannen maakt.",
     "more": "Tijdens de ronde opgeroepen",
     "readOnly": "Ingebouwd plan: alleen-lezen",
@@ -455,6 +454,18 @@
     "career": "Career speelt eigen versies per divisie, en je clan speelt jouw plannen aan elke kant waarvoor je er hebt.",
     "plansOff": "“Bots gebruiken tactieken” staat uit op de pagina “Bots”, dus bots spelen helemaal geen plannen.",
     "notInstalled": "Deze versie staat nog niet in je spelfolder. Loner-Strike zet hem daar neer als het het spel instelt of bijwerkt.",
-    "modeBook": "Deze map heeft ingebouwde plannen voor zijn modus: {{names}}. Bots spelen ze alleen zolang je geen eigen plannen voor deze map hebt opgeslagen."
+    "modeBook": "Deze map heeft ingebouwde plannen voor zijn modus: {{names}}. Bots spelen ze alleen zolang je geen eigen plannen voor deze map hebt opgeslagen.",
+    "replaceLabel": "Je plannen vervangen de ingebouwde",
+    "replaceSides": "Alleen aan de kanten waarvoor je plannen hebt",
+    "replaceBoth": "Aan beide kanten",
+    "side": {
+      "own": "{{side}}: je plannen worden gespeeld",
+      "builtin": "{{side}}: ingebouwde worden gespeeld",
+      "none": "{{side}}: geen plannen"
+    },
+    "offOwnSide": "Uit voor {{side}}: je eigen {{side}}-plannen worden gespeeld.",
+    "offBoth": "Uit op deze map: je plannen vervangen ze aan beide kanten.",
+    "ownRuleSides": "Eigen plannen voor een kant vervangen de ingebouwde alleen aan die kant; de andere kant blijft ze spelen.",
+    "modeBookSides": "Deze map heeft ingebouwde plannen voor zijn modus: {{names}}. Aan een kant waarvoor je plannen maakt, spelen bots in plaats daarvan de jouwe."
   }
 }

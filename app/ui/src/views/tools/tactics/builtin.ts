@@ -2,9 +2,29 @@
 // person's own (then theirs to change). Nothing here changes the built-in book itself.
 
 import { swapIfNames } from "./plans";
-import { cleanName, clone, plainName, type Book, type BookSet, type Doc, type Plan, type Side, type Slot } from "./tacticsApi";
+import { cleanName, clone, plainName, type Book, type BookSet, type Builtin, type Doc, type Plan, type Plays, type Side, type Slot } from "./tacticsApi";
 
 export const SLOTS: Slot[] = ["pistol", "won", "lost", "gun", "slump", "last"];
+
+/** The side a plan's or book's side word plays (the brain's TeamWord: a mode's own word too), else none. */
+export function sideOf(w: string): Side | null {
+  const s = w.toLowerCase();
+  if (["t", "hiders", "prisoners"].includes(s)) return "t";
+  if (["ct", "defenders", "guards", "seekers", "builders", "humans"].includes(s)) return "ct";
+  return null;
+}
+
+/**
+ * What each side's bots play on the map with these plans, once saved (the brain's ReadFile, a side at a time; the
+ * server's `plays` for the saved file): a side with plans or a playbook of one's own plays those; a side with none
+ * plays the built-in plans when they'd play (`offers`), unless one's own plans replace both sides.
+ */
+export function playsOf(d: Pick<Doc, "plans" | "books" | "replace">, b: Builtin): Record<Side, Plays> {
+  const any = d.plans.length > 0 || d.books.length > 0;
+  const own = (s: Side) => d.plans.some((p) => sideOf(p.side) === s) || d.books.some((x) => sideOf(x.side) === s);
+  const one = (s: Side): Plays => (b.plansOff ? "none" : own(s) ? "own" : b.offers?.[s] && !(any && d.replace === "both") ? "builtin" : "none");
+  return { t: one("t"), ct: one("ct") };
+}
 
 /** A plan's `if` lines' plan names ("if contact at=.. name=B rush"). */
 const ifNames = (p: Plan) => p.lines.map((l) => /^if\b.*? name=(.+)$/.exec(l)?.[1].trim()).filter((n): n is string => !!n);

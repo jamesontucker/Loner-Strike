@@ -19,6 +19,7 @@ re-reading it first and keeping the other's lines.
     if awp|died=2|kills=1|contact|quiet=50 [at=x,y,z] name=B rush      found out (within 900 units of there): the rest of the round by that plan
     book <side> order|mix                  the playbook: how its gun rounds go
     book <side> pistol|won|lost|gun|slump|last [name=Long split]      (no name: a round of normal play)
+    replace both                           the file's plans replace the built-in book on both sides (no line: only on their sides)
 
 Everything in brackets is optional; a plan from the mockup needs only `when`, `often`, `do` and `throw`.
 
@@ -68,9 +69,30 @@ as below): hns_floppytown (hiders "Spread roofs", seekers "Two up top"), hns_2k1
 together, as shipped (2026-12-12, PC, c10 brain, 10 bots, timescale 2, 40-minute arms side by side, 2 each): seekers 44% +- 6
 (64 rounds) against 57% +- 6 (68) with no book; falls to death 0.05 a round. Setup writes each
 beside the map as `maps/<map>.mode.lsp` (core-configs, in the core's hash, so updates bring new versions); gm_tactics
-sets `bot_ls_plans_fallback mode` on a map that has one, and the brain plays it only when there's no `maps/<map>.lsp`:
-a person's own Tactics for the map always win (making plans for the map in Tactics replaces the book; deleting them
-brings it back). The Tactics page shows the built-in book read-only (Built in, below).
+sets `bot_ls_plans_fallback mode` on a map that has one, and the brain plays it on each side `maps/<map>.lsp` has no
+plans for: a person's own Tactics for a side always win on that side (making plans for a side in Tactics replaces the
+book there; deleting them brings it back), and with `replace both` on both sides. The Tactics page shows the built-in
+book read-only (Built in, below).
+
+### Own plans and the built-in book, a side at a time (2.0)
+The brain (cs_bot_ls_plans.cpp ReadFile, branch ls-perside) reads `bot_ls_plans_file`'s file when it's set (Career,
+Practice: read only, nothing added), else the map's own `maps/<map>.lsp`, a side at a time:
+- The own file has a `plan` or `book` line for a side (`t`, `ct` or a mode's word for one: hiders, seekers...): that side
+  plays only the person's plans, book lines and hand-offs.
+- A side it has none for plays the fallback book's (`bot_ls_plans_fallback`: era, era-main or mode), appended after the
+  person's file: only that side's `plan` lines with everything under them (group, stop, post, who, finish, else, if)
+  and its `book` lines. Names are looked up within a side (P::Find), so a book line or a finish/else/if never reaches
+  from one source into the other within a side. The book's throw lines come too (the shipped books have none; a throw
+  id both have is the person's). The 128-plan cap is a side's.
+- `replace both` (the Tactics page's "Your plans replace: Both sides") and plans in the file: the file alone, on both
+  sides, as every file before 2.0; a side without plans of the person's plays plain bots. No line, or `replace sides`:
+  the per-side rule. The last `replace` line says. Older brains and apps leave the line alone and keep it.
+- A file with only `/savethrow` throws (no plan or book line): the whole book on both sides with the person's throws,
+  as before.
+- Log: `LS_PLAN file map= t=own|book(<fallback>)|file|none ct=...` and the console line `tactics for <map>: T plays ...,
+  CT plays ...` whenever the plans are read again; `ls_plan list` prints `Plans from: T ..., CT ...`.
+- gm_tactics' call matching (side_plans) follows it: the side's own plans, else the book's unless the file says
+  `replace both`.
 
 A plan with no `modes` is for normal rounds (Classic, Match, War3, SuperHero, Pistols, Deagle, AWP, Scoutz, and
 Studio modes) with a bomb or hostages to play for. A mode that plays its own way uses only plans that name it, as posts: the mode's own
@@ -405,22 +427,27 @@ you're at the new spot), or you're dead. `gm_trail_until` (0 by default) caps it
 - `ls_plan route <player>` (for a mode's own plugin): ls_plan_route "<serial> <group> <in it> <slot> x y z do secs ..." (do g/w/h; secs: for=, or -until=), or "<serial> none".
 - Ifs: in a plan's `lines` as whole lines (`if died=2 at=1110,2540,96 name=Tunnel rush`); the brain reads up to 8 a plan.
 - A plan's record: `addons/amxmodx/data/gamemodes/plans/<map>.txt`, a line a plan, `<t|ct> <runs> <won> <name>`, the latest first.
-- GET `/api/tools/tactics/<map>`: `{file, exists, version, plans, books, throws, skipped, limits, templates}`.
+- GET `/api/tools/tactics/<map>`: `{file, exists, version, plans, books, throws, skipped, limits, templates, replace}`
+  (`replace`: `sides` | `both`, format.rs replace_of: the file's `replace both` line, kept in the file's own `lines`).
   plan `{name, side, opts{}, groups[], finish[], otherwise, lines[]}`, group `{name, count, opts{}, who, stops[], post[], lines[]}`,
   stop `{at:[x,y,z], opts{}}`, book `{side, order, lines:[{slot, plan}]}`, throw `{name, opts{id,kind,...}}`. `opts` holds the
   settings above as text; send back ones you don't know, and `lines`, as they came.
 - GET `.../builtin[?version=pro|main]` (read-only; MCP `tactics_builtin`): the map's built-in book. `{kind: era|mode|none,
   sides:{t,ct} (shipped: era.rs PROVEN), versions:{pro,main:{plans,books}}, installed, of (a CZ map's 1.6 map), mode:{plans,books},
   style (gm_botstyle the next game starts with), playing: pro (5 Locked in, 7 Gods) | main (2 Matchmaking, 9 LAN party) | none
-  (any other style) | mode, plansOff (bot_ls_plans 0), own}`. `own`: maps/<map>.lsp has a `plan` or `book` line (the brain's
-  HasPlans), of EITHER side: the brain then reads only that file and the book is off for both sides on that map (a side with
-  none of the person's plans plays as plain bots); a file with only saved throws keeps the book on. Career is per side instead
-  (career/mod.rs plan_files_why: your clan plays your plans for a side that has some, else its era book at its division).
+  (any other style) | mode, plansOff (bot_ls_plans 0), own, ownSides:{t,ct}, replace, offers:{t,ct}, plays:{t,ct}}`. `own`:
+  maps/<map>.lsp has a `plan` or `book` line (the brain's HasPlans); `ownSides` the sides it has them for (format.rs
+  plan_sides, the brain's PlanSides). `offers`: the side's built-in plans would play with none of the person's (shipped, by
+  the bot style, the file beside the map). `plays`: `own` | `builtin` | `none` a side, the rule above (none with plansOff, and
+  on a side without own plans when the file says `replace both`). Career is per side too (career/mod.rs plan_files_why: your
+  clan plays your plans for a side that has some, else its era book at its division).
   The page's Built in list (Plans tab, per side, by round type) shows them read-only; "Copy to my plans" adds a plan with
   its follow-ups (finish, else, `if` names) and, when the side's playbook is in use or the side has no plans yet, its book
   lines; "Copy all" the side's whole book. Nothing is saved until Save.
-- POST `.../save` `{plans, books, delete_throws:["3"], rename_throws:{"1":"New name"}}`: the throws on disk are kept but for those
-  (plans use a throw by its id, so a renamed one stays in them; an id that's gone is passed over).
+- POST `.../save` `{plans, books, delete_throws:["3"], rename_throws:{"1":"New name"}, replace?: "sides"|"both"}`: the throws on
+  disk are kept but for those (plans use a throw by its id, so a renamed one stays in them; an id that's gone is passed over).
+  `replace` left out keeps the file's; another word saves nothing. A file left with no plans, books, throws or lines of its
+  own is removed even if it said `replace both`. MCP: tactics_save's `replace`.
 - templates (tactics/templates.json): stops name a place for the editor to fill in: `spawn`, `site`, `othersite`, `near` (a way
   into the site), `near2` (another), `othernear`, `mid`. A finish names another template's id.
 - The simulator: `ls_plan sim <rounds> "<T plan|none|book>" "<CT ...>"` on the hidden server restarts the round and runs them.

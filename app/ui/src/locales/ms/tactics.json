@@ -425,7 +425,6 @@
     "onNow": "Bot sedang memainkan versi ini.",
     "otherNow": "Bot sedang memainkan versi {{version}}.",
     "offStyle": "Tidak dimainkan dengan gaya bot anda.",
-    "offOwn": "Dimatikan di map ini: pelan anda sendiri dimainkan.",
     "notShipped": "Map ini tidak datang dengan pelan {{side}} terbina dalam. Di sini bot {{side}} bermain tanpa pelan, kecuali anda buat sendiri.",
     "more": "Dipanggil semasa round",
     "readOnly": "Pelan terbina dalam: baca sahaja",
@@ -445,6 +444,18 @@
     "career": "Career memainkan versinya sendiri untuk setiap divisyen, dan klan anda memainkan pelan anda di setiap belah yang ada pelan.",
     "plansOff": "“Bot guna taktik” dimatikan di halaman Bot, jadi bot langsung tidak memainkan pelan.",
     "notInstalled": "Versi ini belum ada dalam folder game. Loner-Strike meletakkannya di situ semasa menyediakan atau mengemas kini game.",
-    "modeBook": "Map ini datang dengan pelan terbina dalam untuk mode-nya: {{names}}. Bot hanya memainkannya selagi anda tiada pelan sendiri yang disimpan untuk map ini."
+    "modeBook": "Map ini datang dengan pelan terbina dalam untuk mode-nya: {{names}}. Bot hanya memainkannya selagi anda tiada pelan sendiri yang disimpan untuk map ini.",
+    "replaceLabel": "Pelan anda menggantikan pelan terbina dalam",
+    "replaceSides": "Hanya belah yang anda buat pelan",
+    "replaceBoth": "Kedua-dua belah",
+    "side": {
+      "own": "{{side}}: pelan anda dimainkan",
+      "builtin": "{{side}}: pelan terbina dalam dimainkan",
+      "none": "{{side}}: tiada pelan"
+    },
+    "offOwnSide": "Dimatikan untuk {{side}}: pelan {{side}} anda sendiri dimainkan.",
+    "offBoth": "Dimatikan di map ini: pelan anda menggantikannya di kedua-dua belah.",
+    "ownRuleSides": "Pelan anda sendiri untuk satu belah menggantikan pelan terbina dalam hanya di belah itu; belah lagi satu terus memainkannya.",
+    "modeBookSides": "Map ini datang dengan pelan terbina dalam untuk mod-nya: {{names}}. Di belah yang anda buat pelan, bot memainkan pelan anda sebaliknya."
   }
 }

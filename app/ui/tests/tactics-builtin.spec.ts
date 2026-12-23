@@ -1,6 +1,7 @@
 // Tactics' Built in list (tacbuiltin-200): the map's built-in playbook, read only, by round type; a built-in
 // plan on the map and in the form, not editable; Copy to my plans (with its follow-ups and book lines) and Copy
-// all; the notes on which version plays and that one's own plans turn it off. Every route is faked
+// all; the notes on which version plays and that one's own plans turn it off, a side at a time or (Your plans
+// replace: Both sides, tacside-200) for both. Every route is faked
 // (tactics-fakes.ts). LS_SHOTS=<dir> keeps screenshots.
 import { expect, test, type Page } from "@playwright/test";
 import { fakeTactics, group, MAP, plan, stop, type Saved } from "./tactics-fakes";
@@ -18,7 +19,7 @@ const PRO = {
   books: [{ side: "t", order: false, lines: [line("pistol", "Pistol long A"), line("lost", "Eco rush"), line("gun", "Default split"), line("gun", "Default split"), line("gun", "")] }],
 };
 const MAIN = { plans: [PRO.plans[0], PRO.plans[3]], books: [{ side: "t", order: false, lines: [line("pistol", "Pistol long A"), line("lost", "Eco rush")] }] };
-const builtin = (more: Record<string, unknown> = {}) => ({ map: MAP, kind: "era", style: "2", playing: "main", plansOff: false, own: false, sides: { t: true, ct: false }, versions: { pro: PRO, main: MAIN }, installed: { pro: true, main: true }, ...more });
+const builtin = (more: Record<string, unknown> = {}) => ({ map: MAP, kind: "era", style: "2", playing: "main", plansOff: false, own: false, sides: { t: true, ct: false }, versions: { pro: PRO, main: MAIN }, installed: { pro: true, main: true }, offers: { t: true, ct: false }, ...more });
 
 const open = async (page: Page, more: Parameters<typeof fakeTactics>[1] = {}) => {
   const f = await fakeTactics(page, { plans: [], builtin: builtin(), ...more });
@@ -50,7 +51,8 @@ test("the built-in plans show read only, by round type, in the version bots play
   await expect(page.locator(".tc-builtin-card")).toContainText("Built-in plan: read only");
   await expect(page.locator(".tc-builtin-card")).toContainText("Pistol round");
   await expect(page.locator('[data-note="builtin-plays"]')).toContainText("Matchmaking");
-  await expect(page.locator('[data-note="builtin-own"]')).toContainText("for either side");
+  await expect(page.locator('[data-note="builtin-own"]')).toContainText("only on that side");
+  await expect(page.locator('.tc-replace [data-note="builtin-sides"]')).toHaveText("T: built-in plays · CT: no plans");
   await expect(page.locator(".tc-form").getByLabel("Plan name")).toBeDisabled();
   await expect(page.locator(".tc-form").getByRole("button", { name: "Remove plan" })).toHaveCount(0);
   await expect(page.locator(".tc-over.locked [data-stop]").first()).toBeVisible();
@@ -113,14 +115,43 @@ test("a name one's own has gets a number, its follow-ups follow; Copy all takes 
   expect(got.books[0].lines).toEqual([line("pistol", "Late B"), line("pistol", "Pistol long A"), line("lost", "Eco rush"), line("gun", "Default split"), line("gun", "Default split"), line("gun", "")]);
 });
 
-test("with plans of one's own saved for the map, the built-in book says it's off", async ({ page }) => {
-  await open(page, { plans: [plan("ct", "Hold", [group("A", 2, [stop(0, 1300), stop(1100, 1300, { do: "hold" })])])], builtin: builtin({ own: true, playing: "pro", style: "7" }) });
-  // (its own plans are CT's: it opens on CT, where no built-in book ships)
-  await expect(page.locator('[data-builtin="none"]')).toBeVisible();
+test("plans of one's own for a side replace the built-in book there only; Both sides turns it off for both", async ({ page }) => {
+  const hold = plan("ct", "Hold", [group("A", 2, [stop(0, 1300), stop(1100, 1300, { do: "hold" })])]);
+  const { sent } = await open(page, { plans: [hold], builtin: builtin({ own: true, playing: "pro", style: "7", offers: { t: true, ct: true }, sides: { t: true, ct: true } }) });
+  // CT has plans of its own: CT plays them, T keeps the built-in book
+  await expect(page.locator('.tc-replace [data-note="builtin-sides"]')).toHaveText("T: built-in plays · CT: your plans play");
+  await expect(page.locator(".tc-replace select")).toHaveValue("sides");
+  await expect(page.locator('[data-builtin="ct"] [data-note="builtin-status"]')).toHaveText("Off for CT: your own CT plans play.");
   await page.getByRole("group", { name: "Team" }).getByRole("button", { name: "T", exact: true }).click();
   await expect(list(page).getByRole("button", { name: "Pro", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(list(page).locator('[data-note="builtin-status"]')).toHaveText("Off on this map: your own plans play.");
-  await expect(page.locator('[data-note="builtin-own"]')).toContainText("Remove them all");
+  await expect(list(page).locator('[data-note="builtin-status"]')).toHaveText("Bots play this version now.");
   await expect(page.locator('[data-note="builtin-plays"]')).toContainText("Gods");
-  await shot(page, "builtin-off");
+  await shot(page, "builtin-sides");
+  // Both sides: T loses the built-in book, said before Save; saved into the file
+  await page.locator(".tc-replace select").selectOption("both");
+  await expect(page.locator('.tc-replace [data-note="builtin-sides"]')).toHaveText("T: no plans · CT: your plans play");
+  await expect(list(page).locator('[data-note="builtin-status"]')).toHaveText("Off on this map: your plans replace both sides.");
+  await expect(page.locator('[data-note="builtin-own"]')).toContainText("Remove them all");
+  await expect(page.locator(".tl-actionbar")).toContainText("Unsaved changes");
+  const got = await save(page, sent);
+  expect(got.replace).toBe("both");
+  expect(got.plans).toEqual([hold]);
+  await shot(page, "builtin-both");
+  // and back: just the sides
+  await page.locator(".tc-replace select").selectOption("sides");
+  expect((await save(page, sent)).replace).toBe("sides");
+  await expect(list(page).locator('[data-note="builtin-status"]')).toHaveText("Bots play this version now.");
+});
+
+test("a file that says replace both opens with Both sides; a copy then warns the other side's built-in plans stop", async ({ page }) => {
+  const both = builtin({ sides: { t: true, ct: true }, offers: { t: true, ct: true } });
+  await open(page, { replace: "both", builtin: both });
+  await expect(page.locator(".tc-replace select")).toHaveValue("both");
+  // nothing of one's own yet: both sides play the built-in book
+  await expect(page.locator('.tc-replace [data-note="builtin-sides"]')).toHaveText("T: built-in plays · CT: built-in plays");
+  await expect(page.locator('[data-note="builtin-own"]')).toContainText("for either side");
+  await list(page).getByRole("button", { name: /Pistol long A/ }).click();
+  await page.locator(".tc-builtin-card").getByRole("button", { name: "Copy to my plans" }).click();
+  await expect(page.locator(".toasts")).toContainText("built-in CT plans stop too");
+  await expect(page.locator('.tc-replace [data-note="builtin-sides"]')).toHaveText("T: your plans play · CT: no plans");
 });

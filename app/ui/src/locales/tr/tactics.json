@@ -425,7 +425,6 @@
     "onNow": "Botlar şu an bu sürümü oynuyor.",
     "otherNow": "Botlar şu an {{version}} sürümünü oynuyor.",
     "offStyle": "Bot tarzınla oynanmıyor.",
-    "offOwn": "Bu haritada kapalı: kendi planların oynanıyor.",
     "notShipped": "Bu harita için yerleşik {{side}} planı yok. Kendi planlarını yapmazsan {{side}} botları burada plansız oynar.",
     "more": "Raunt sırasında çağrılanlar",
     "readOnly": "Yerleşik plan: salt okunur",
@@ -445,6 +444,18 @@
     "career": "Career her lig için kendi sürümlerini oynar; klanın da planın olan her tarafta senin planlarını oynar.",
     "plansOff": "Botlar sayfasındaki \"Botlar taktik kullanır\" ayarı kapalı, bu yüzden botlar hiç plan oynamaz.",
     "notInstalled": "Bu sürüm henüz oyun klasöründe değil. Loner-Strike oyunu kurarken ya da güncellerken onu oraya koyar.",
-    "modeBook": "Bu harita, modu için yerleşik planlarla gelir: {{names}}. Botlar bunları yalnızca bu harita için kayıtlı kendi planın yokken oynar."
+    "modeBook": "Bu harita, modu için yerleşik planlarla gelir: {{names}}. Botlar bunları yalnızca bu harita için kayıtlı kendi planın yokken oynar.",
+    "replaceLabel": "Planların yerleşikleri şurada değiştirir",
+    "replaceSides": "Yalnızca plan yaptığın taraflarda",
+    "replaceBoth": "İki tarafta da",
+    "side": {
+      "own": "{{side}}: senin planların oynanıyor",
+      "builtin": "{{side}}: yerleşikler oynanıyor",
+      "none": "{{side}}: plan yok"
+    },
+    "offOwnSide": "{{side}} için kapalı: kendi {{side}} planların oynanıyor.",
+    "offBoth": "Bu haritada kapalı: planların iki tarafta da onların yerini alıyor.",
+    "ownRuleSides": "Bir taraf için kendi planların, yerleşik planların yerini yalnızca o tarafta alır; diğer taraf onları oynamaya devam eder.",
+    "modeBookSides": "Bu harita, modu için yerleşik planlarla gelir: {{names}}. Plan yaptığın tarafta botlar onların yerine seninkileri oynar."
   }
 }

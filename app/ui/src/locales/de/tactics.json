@@ -435,7 +435,6 @@
     "onNow": "Bots spielen jetzt diese Version.",
     "otherNow": "Bots spielen jetzt die Version {{version}}.",
     "offStyle": "Wird mit deinem Bot-Stil nicht gespielt.",
-    "offOwn": "Auf dieser Map aus: Es laufen deine eigenen Pläne.",
     "notShipped": "Für diese Map gibt es keine eingebauten {{side}}-Pläne. {{side}}-Bots spielen hier ohne Pläne, außer du erstellst eigene.",
     "more": "Während der Runde aufgerufen",
     "readOnly": "Eingebauter Plan: schreibgeschützt",
@@ -455,6 +454,18 @@
     "career": "Career spielt für jede Division eigene Versionen, und dein Clan spielt deine Pläne auf jeder Seite, für die du welche hast.",
     "plansOff": "„Bots nutzen Taktiken“ ist auf der Bots-Seite aus, also spielen Bots gar keine Pläne.",
     "notInstalled": "Diese Version ist noch nicht in deinem Spielordner. Loner-Strike legt sie dort ab, wenn es das Spiel einrichtet oder aktualisiert.",
-    "modeBook": "Diese Map bringt eingebaute Pläne für ihren Modus mit: {{names}}. Bots spielen sie nur, solange du keine eigenen Pläne für diese Map gespeichert hast."
+    "modeBook": "Diese Map bringt eingebaute Pläne für ihren Modus mit: {{names}}. Bots spielen sie nur, solange du keine eigenen Pläne für diese Map gespeichert hast.",
+    "replaceLabel": "Deine Pläne ersetzen die eingebauten",
+    "replaceSides": "Nur auf den Seiten, für die du Pläne hast",
+    "replaceBoth": "Auf beiden Seiten",
+    "side": {
+      "own": "{{side}}: deine Pläne laufen",
+      "builtin": "{{side}}: eingebaute laufen",
+      "none": "{{side}}: keine Pläne"
+    },
+    "offOwnSide": "Für {{side}} aus: Es laufen deine eigenen {{side}}-Pläne.",
+    "offBoth": "Auf dieser Map aus: Deine Pläne ersetzen sie auf beiden Seiten.",
+    "ownRuleSides": "Eigene Pläne für eine Seite ersetzen die eingebauten nur auf dieser Seite, die andere Seite spielt sie weiter.",
+    "modeBookSides": "Diese Map bringt eingebaute Pläne für ihren Modus mit: {{names}}. Auf einer Seite, für die du Pläne machst, spielen Bots stattdessen deine."
   }
 }

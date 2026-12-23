@@ -435,7 +435,6 @@
     "onNow": "Les bots jouent cette version en ce moment.",
     "otherNow": "Les bots jouent la version {{version}} en ce moment.",
     "offStyle": "Pas jouée avec ton style de bots.",
-    "offOwn": "Désactivée sur cette map : ce sont tes propres plans qui sont joués.",
     "notShipped": "Aucun plan {{side}} intégré n'est fourni pour cette map. Ici, les bots {{side}} jouent sans plan, sauf si tu crées les tiens.",
     "more": "Appelés pendant le round",
     "readOnly": "Plan intégré : lecture seule",
@@ -455,6 +454,18 @@
     "career": "Career joue ses propres versions pour chaque division, et ton clan joue tes plans dans chaque camp où tu en as.",
     "plansOff": "« Bots utilisent des tactiques » est désactivé sur la page Bots, donc les bots ne jouent aucun plan.",
     "notInstalled": "Cette version n'est pas encore dans le dossier du jeu. Loner-Strike l'y place quand il installe ou met à jour le jeu.",
-    "modeBook": "Cette map est fournie avec des plans intégrés pour son mode : {{names}}. Les bots ne les jouent que tant que tu n'as enregistré aucun plan à toi pour cette map."
+    "modeBook": "Cette map est fournie avec des plans intégrés pour son mode : {{names}}. Les bots ne les jouent que tant que tu n'as enregistré aucun plan à toi pour cette map.",
+    "replaceLabel": "Tes plans remplacent les intégrés",
+    "replaceSides": "Seulement pour les camps où tu as des plans",
+    "replaceBoth": "Pour les deux camps",
+    "side": {
+      "own": "{{side}} : tes plans sont joués",
+      "builtin": "{{side}} : les intégrés sont joués",
+      "none": "{{side}} : aucun plan"
+    },
+    "offOwnSide": "Désactivée pour {{side}} : ce sont tes propres plans {{side}} qui sont joués.",
+    "offBoth": "Désactivée sur cette map : tes plans les remplacent pour les deux camps.",
+    "ownRuleSides": "Tes plans pour un camp ne remplacent les plans intégrés que pour ce camp ; l'autre camp continue de les jouer.",
+    "modeBookSides": "Cette map est livrée avec des plans intégrés pour son mode : {{names}}. Pour un camp où tu fais des plans, les bots jouent les tiens à la place."
   }
 }

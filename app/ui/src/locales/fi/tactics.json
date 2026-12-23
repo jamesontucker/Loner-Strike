@@ -435,7 +435,6 @@
     "onNow": "Botit pelaavat nyt tätä versiota.",
     "otherNow": "Botit pelaavat nyt versiota {{version}}.",
     "offStyle": "Ei pelata bottityylilläsi.",
-    "offOwn": "Pois päältä tällä kartalla: omat kuviosi pelataan.",
     "notShipped": "Tälle kartalle ei tule sisäänrakennettuja {{side}}-kuvioita. {{side}}-botit pelaavat täällä ilman kuvioita, ellet tee omia.",
     "more": "Kutsutaan kierroksen aikana",
     "readOnly": "Sisäänrakennettu kuvio: vain luku",
@@ -455,6 +454,18 @@
     "career": "Career pelaa omia versioitaan jokaisessa divisioonassa, ja klaanisi pelaa kuvioitasi jokaisella puolella, jolle sinulla on niitä.",
     "plansOff": "”Botit käyttävät taktiikoita” on pois päältä Botit-sivulla, joten botit eivät pelaa kuvioita lainkaan.",
     "notInstalled": "Tätä versiota ei ole vielä pelin kansiossa. Loner-Strike vie sen sinne, kun se asentaa tai päivittää pelin.",
-    "modeBook": "Tällä kartalla on tilaansa varten sisäänrakennettuja kuvioita: {{names}}. Botit pelaavat niitä vain niin kauan kuin sinulla ei ole tälle kartalle tallennettuja omia kuvioita."
+    "modeBook": "Tällä kartalla on tilaansa varten sisäänrakennettuja kuvioita: {{names}}. Botit pelaavat niitä vain niin kauan kuin sinulla ei ole tälle kartalle tallennettuja omia kuvioita.",
+    "replaceLabel": "Omat kuviosi korvaavat sisäänrakennetut",
+    "replaceSides": "Vain puolilla, joille teit kuvioita",
+    "replaceBoth": "Molemmilla puolilla",
+    "side": {
+      "own": "{{side}}: omat kuviosi pelataan",
+      "builtin": "{{side}}: sisäänrakennetut pelataan",
+      "none": "{{side}}: ei kuvioita"
+    },
+    "offOwnSide": "Pois päältä puolelta {{side}}: omat {{side}}-kuviosi pelataan.",
+    "offBoth": "Pois päältä tällä kartalla: kuviosi korvaavat ne molemmilla puolilla.",
+    "ownRuleSides": "Omat kuviosi yhdelle puolelle korvaavat sisäänrakennetut vain sillä puolella, ja toinen puoli pelaa niitä edelleen.",
+    "modeBookSides": "Tällä kartalla on pelitilansa sisäänrakennetut kuviot: {{names}}. Puolella, jolle teet kuvioita, botit pelaavat niiden sijaan sinun kuvioitasi."
   }
 }

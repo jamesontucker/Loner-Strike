@@ -435,7 +435,6 @@
     "onNow": "Botid mängivad praegu seda versiooni.",
     "otherNow": "Botid mängivad praegu versiooni {{version}}.",
     "offStyle": "Sinu bottide stiiliga ei mängita.",
-    "offOwn": "Sellel kaardil väljas: mängitakse sinu enda plaane.",
     "notShipped": "Selle kaardiga ei tule sisseehitatud {{side}} plaane. {{side}} botid mängivad siin ilma plaanideta, kui sa ise plaane ei tee.",
     "more": "Raundi ajal välja kutsutud",
     "readOnly": "Sisseehitatud plaan: kirjutuskaitstud",
@@ -455,6 +454,18 @@
     "career": "Career mängib igas divisjonis oma versioone ja sinu klann mängib sinu plaane igal poolel, millel neid on.",
     "plansOff": "„Botid kasutavad taktikat“ on lehel „Botid“ välja lülitatud, nii et botid ei mängi üldse plaane.",
     "notInstalled": "Seda versiooni pole veel mängu kaustas. Loner-Strike paneb selle sinna, kui seadistab või uuendab mängu.",
-    "modeBook": "Selle kaardiga tulevad selle režiimi sisseehitatud plaanid: {{names}}. Botid mängivad neid ainult seni, kuni sul pole sellele kaardile oma plaane salvestatud."
+    "modeBook": "Selle kaardiga tulevad selle režiimi sisseehitatud plaanid: {{names}}. Botid mängivad neid ainult seni, kuni sul pole sellele kaardile oma plaane salvestatud.",
+    "replaceLabel": "Sinu plaanid asendavad sisseehitatud",
+    "replaceSides": "Ainult pooltel, millele tegid plaanid",
+    "replaceBoth": "Mõlemal poolel",
+    "side": {
+      "own": "{{side}}: mängitakse sinu plaane",
+      "builtin": "{{side}}: mängitakse sisseehitatud",
+      "none": "{{side}}: plaane pole"
+    },
+    "offOwnSide": "{{side}} jaoks väljas: mängitakse sinu enda {{side}} plaane.",
+    "offBoth": "Sellel kaardil väljas: sinu plaanid asendavad need mõlemal poolel.",
+    "ownRuleSides": "Sinu plaanid ühele poolele asendavad sisseehitatud plaanid ainult sellel poolel, teine pool mängib neid edasi.",
+    "modeBookSides": "Selle kaardiga tulevad selle mängurežiimi sisseehitatud plaanid: {{names}}. Poolel, millele teed plaanid, mängivad botid nende asemel sinu omi."
   }
 }

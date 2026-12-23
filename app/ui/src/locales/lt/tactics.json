@@ -445,7 +445,6 @@
     "onNow": "Dabar botai žaidžia šią versiją.",
     "otherNow": "Dabar botai žaidžia versiją {{version}}.",
     "offStyle": "Su tavo botų stiliumi nežaidžiama.",
-    "offOwn": "Šiame žemėlapyje išjungta: žaidžiami tavo planai.",
     "notShipped": "Šiam žemėlapiui nėra integruotų {{side}} planų. Čia {{side}} botai žaidžia be planų, nebent susikursi savų.",
     "more": "Kviečiami raundo metu",
     "readOnly": "Integruotas planas: tik skaitymui",
@@ -465,6 +464,18 @@
     "career": "Career kiekvienam divizionui žaidžia savas versijas, o tavo klanas žaidžia tavo planus kiekvienai pusei, kuriai jų turi.",
     "plansOff": "„Botai naudoja taktikas“ išjungta puslapyje „Botai“, todėl botai visai nežaidžia planų.",
     "notInstalled": "Šios versijos dar nėra žaidimo aplanke. Loner-Strike ją ten įdeda, kai nustato ar atnaujina žaidimą.",
-    "modeBook": "Šis žemėlapis turi integruotų planų savo režimui: {{names}}. Botai juos žaidžia tik tol, kol neturi šiam žemėlapiui išsaugotų savo planų."
+    "modeBook": "Šis žemėlapis turi integruotų planų savo režimui: {{names}}. Botai juos žaidžia tik tol, kol neturi šiam žemėlapiui išsaugotų savo planų.",
+    "replaceLabel": "Tavo planai pakeičia integruotus",
+    "replaceSides": "Tik pusėse, kurioms sukūrei planų",
+    "replaceBoth": "Abiejose pusėse",
+    "side": {
+      "own": "{{side}}: žaidžiami tavo planai",
+      "builtin": "{{side}}: žaidžiami integruoti",
+      "none": "{{side}}: be planų"
+    },
+    "offOwnSide": "{{side}} išjungta: žaidžiami tavo paties {{side}} planai.",
+    "offBoth": "Šiame žemėlapyje išjungta: tavo planai juos pakeičia abiejose pusėse.",
+    "ownRuleSides": "Tavo planai vienai pusei pakeičia integruotus tik toje pusėje, o kita pusė toliau juos žaidžia.",
+    "modeBookSides": "Su šiuo žemėlapiu ateina integruoti jo režimo planai: {{names}}. Pusėje, kuriai sukursi planų, botai vietoj jų žais tavo."
   }
 }

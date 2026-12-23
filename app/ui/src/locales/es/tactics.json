@@ -445,7 +445,6 @@
     "onNow": "Los bots juegan esta versión ahora.",
     "otherNow": "Los bots juegan ahora la versión {{version}}.",
     "offStyle": "No se juega con tu estilo de bots.",
-    "offOwn": "Desactivado en este mapa: se juegan tus propios planes.",
     "notShipped": "Este mapa no trae planes {{side}} incluidos. Aquí los bots {{side}} juegan sin planes, salvo que hagas los tuyos.",
     "more": "Se llaman durante la ronda",
     "readOnly": "Plan incluido: solo lectura",
@@ -465,6 +464,18 @@
     "career": "Career juega sus propias versiones en cada división, y tu clan juega tus planes en cada lado que tenga alguno.",
     "plansOff": "\"Los bots usan tácticas\" está desactivado en la página Bots, así que los bots no juegan ningún plan.",
     "notInstalled": "Esta versión todavía no está en la carpeta del juego. Loner-Strike la pone ahí cuando configura o actualiza el juego.",
-    "modeBook": "Este mapa trae planes incluidos para su modo: {{names}}. Los bots los juegan solo mientras no tengas planes propios guardados para este mapa."
+    "modeBook": "Este mapa trae planes incluidos para su modo: {{names}}. Los bots los juegan solo mientras no tengas planes propios guardados para este mapa.",
+    "replaceLabel": "Tus planes reemplazan a los incluidos",
+    "replaceSides": "Solo en los lados para los que hiciste planes",
+    "replaceBoth": "En los dos lados",
+    "side": {
+      "own": "{{side}}: se juegan tus planes",
+      "builtin": "{{side}}: se juegan los incluidos",
+      "none": "{{side}}: sin planes"
+    },
+    "offOwnSide": "Desactivado para {{side}}: se juegan tus propios planes de {{side}}.",
+    "offBoth": "Desactivado en este mapa: tus planes los reemplazan en los dos lados.",
+    "ownRuleSides": "Tus planes para un lado reemplazan a los incluidos solo en ese lado; el otro lado los sigue jugando.",
+    "modeBookSides": "Este mapa trae planes incluidos para su modo: {{names}}. En un lado para el que hagas planes, los bots juegan los tuyos."
   }
 }
