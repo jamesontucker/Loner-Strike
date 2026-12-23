@@ -5513,7 +5513,22 @@ new g_w3Heals[33][HEAL_KINDS];
 #define W3_PISTOL_IDS ((1 << CSW_P228) | (1 << CSW_ELITE) | (1 << CSW_FIVESEVEN) | (1 << CSW_USP) | (1 << CSW_GLOCK18) | (1 << CSW_DEAGLE))
 /* (m_rgAmmo: the player's ammo per type, from this offset) */
 #define W3_OFS_AMMO 376
-new const W3_HEAL_HUDID[HEAL_KINDS] = { CSW_C4, 2, 31 };
+/* (the drink's id is per player: w3_hud_id, g_w3DrinkHud) */
+new const W3_HEAL_HUDID[HEAL_KINDS] = { CSW_C4, 2, 0 };
+/* The HUD has only two weapon ids that no item uses: 6 (the bomb, free while no bomb is carried) and 2.
+   31 is not one: it is the suit bit, and the HUD draws the weapon list and the ammo only while it is
+   set. The drink once had 31: with no drinks left the bit went off and the weapon list vanished, and
+   with it on the drink's entry stayed on the HUD in every mode after (the game never resends 31).
+   So the drink borrows a gun's id the player doesn't own (G3SG1, else SG550). The gun's own entry is
+   sent back when the player picks that gun up, when the item goes or the player dies, and by the
+   game itself at every map change (its signon list), so nothing of it outlives Battle Royale. */
+#define W3_DRINK_IDS 2
+new const W3_DRINK_CSW[W3_DRINK_IDS] = { CSW_G3SG1, CSW_SG550 };
+new const W3_DRINK_REAL[W3_DRINK_IDS][] = { "weapon_g3sg1", "weapon_sg550" };
+/* (the gun's own entry: ammo type 762Nato / 556Nato, 90 max, slot 1, its place there) */
+new const W3_DRINK_REAL_AMMO[W3_DRINK_IDS] = { 2, 4 };
+new const W3_DRINK_REAL_POS[W3_DRINK_IDS] = { 3, 16 };
+new g_w3DrinkHud[33];
 new const W3_HEAL_AMMO[HEAL_KINDS] = { 15, 16, 17 };
 new const W3_HEAL_CMD[HEAL_KINDS][] = { "weapon_lsbandage", "weapon_lsmedkit", "weapon_lsdrink" };
 new g_w3ItemEnt[33];
@@ -5899,6 +5914,8 @@ stock w3_init()
 	register_clcmd("say_team /heal", "cmd_w3_heal_menu");
 	register_forward(FM_CmdStart, "fm_w3_cmdstart");
 	RegisterHamPlayer(Ham_Killed, "ham_w3_killed", 1);
+	/* (a gun whose id the drink's HUD entry borrowed: its own entry back first) */
+	RegisterHamPlayer(Ham_AddPlayerItem, "ham_w3_add_item");
 	RegisterHamPlayer(Ham_TakeDamage, "ham_w3_hurt_post", 1);
 	/* (Ham_Item_PreFrame: ResetMaxSpeed's slot 69 under the one id every plugin we ship uses for it - scripts/check-ham-slots.py) */
 	RegisterHamPlayer(Ham_Item_PreFrame, "ham_w3_maxspeed", 1);
@@ -5987,6 +6004,8 @@ public client_putinserver(id)
 {
 	if (g_w3Hooked)
 		w3_reset_player(id);
+	/* (a new connection: the game's signon list gave the HUD its own entries again) */
+	g_w3DrinkHud[id] = 0;
 	g_stormFog[id] = false;
 	/* the gear panel: on unless this player turned it off before */
 	new sid[36];
@@ -6010,8 +6029,12 @@ public ham_w3_killed(id, killer, gib)
 	if (get_pcvar_num(g_w3cDeathCrates) && g_w3SnapN[id])
 		w3_dc_from_death(id);
 	g_w3SnapN[id] = 0;
-	/* (the game takes the slot-5 item away with the rest) */
+	/* (the game takes the slot-5 item away with the rest; the HUD gets the bomb's and the borrowed
+	   gun's own entries back) */
+	if (g_w3ItemEnt[id])
+		w3_weaponlist(id, 0, false);
 	g_w3ItemEnt[id] = 0;
+	w3_drink_restore(id);
 	g_w3BotBack[id] = false;
 	w3_match_death(id, killer);
 	g_w3Down[id] = false;
@@ -6260,7 +6283,7 @@ stock w3_heal_apply(id, kind)
    ammo counter. Click uses the one in hand. F and say /heal stay the quick way; both share the same
    counts and heal. How: the player holds one real item, the game's weapon_c4 (the one weapon nobody
    holds in these modes) marked as ours, no bomb in hand and nothing planted; the HUD is told of three
-   entries - the bomb's weapon id and two ids the game never uses (2 and 31) - named weapon_lsbandage,
+   entries - the bomb's weapon id, 2 (no item has it) and a gun's id the player lacks (see W3_DRINK_CSW) - named weapon_lsbandage,
    weapon_lsmedkit and weapon_lsdrink (sprites/weapon_ls*.txt, the icons in sprites/lsheal_hud*.spr),
    each counting on an ammo type of its own the game never uses (15-17). Picking an entry takes the
    item out with that kind. ls_heal_slot 0: no item (F and the menu only) ---- */
@@ -6287,6 +6310,9 @@ stock w3_weaponlist(id, kind, bool:heal = true)
 		msg = get_user_msgid("WeaponList");
 	if (is_user_bot(id) || !is_user_connected(id))
 		return;
+	new hud = heal ? w3_hud_id(id, kind) : CSW_C4;
+	if (!hud)
+		return;
 	message_begin(MSG_ONE, msg, _, id);
 	if (heal)
 	{
@@ -6304,9 +6330,79 @@ stock w3_weaponlist(id, kind, bool:heal = true)
 	write_byte(-1);
 	write_byte(4);
 	write_byte(heal ? 3 + kind : 3);
-	write_byte(heal ? W3_HEAL_HUDID[kind] : CSW_C4);
+	write_byte(hud);
 	write_byte(24);
 	message_end();
+}
+
+/* the HUD's weapon id of a kind for this player (0: none now) */
+stock w3_hud_id(id, kind)
+	return kind == HEAL_DRINK ? g_w3DrinkHud[id] : W3_HEAL_HUDID[kind];
+
+/* the drink's entry on a gun's id the player doesn't own (skip: not that one, it's being picked up) */
+stock w3_drink_borrow(id, skip = 0)
+{
+	if (!is_user_connected(id) || is_user_bot(id))
+		return;
+	new owned = pev(id, pev_weapons), pick = 0;
+	for (new i = 0; i < W3_DRINK_IDS; i++)
+	{
+		new c = W3_DRINK_CSW[i];
+		if (c != skip && !(owned & (1 << c)))
+		{
+			pick = c;
+			break;
+		}
+	}
+	if (pick != g_w3DrinkHud[id])
+		w3_drink_restore(id);
+	g_w3DrinkHud[id] = pick;
+	if (pick)
+		w3_weaponlist(id, HEAL_DRINK);
+}
+
+/* the borrowed gun's own entry back on the HUD */
+stock w3_drink_restore(id)
+{
+	static msg;
+	new x = g_w3DrinkHud[id];
+	g_w3DrinkHud[id] = 0;
+	if (!x || !is_user_connected(id) || is_user_bot(id))
+		return;
+	if (!msg)
+		msg = get_user_msgid("WeaponList");
+	for (new i = 0; i < W3_DRINK_IDS; i++)
+	{
+		if (W3_DRINK_CSW[i] != x)
+			continue;
+		message_begin(MSG_ONE, msg, _, id);
+		write_string(W3_DRINK_REAL[i]);
+		write_byte(W3_DRINK_REAL_AMMO[i]);
+		write_byte(90);
+		write_byte(-1);
+		write_byte(-1);
+		write_byte(0);
+		write_byte(W3_DRINK_REAL_POS[i]);
+		write_byte(x);
+		write_byte(0);
+		message_end();
+		break;
+	}
+}
+
+/* a gun coming in whose id the drink's entry has: the gun's entry back before the game tells the
+   HUD of the pickup, the drink on the other id */
+public ham_w3_add_item(id, item)
+{
+	if (!(1 <= id <= MaxClients) || !g_w3DrinkHud[id] || item <= 0 || !pev_valid(item))
+		return HAM_IGNORED;
+	if (cs_get_weapon_id(item) != g_w3DrinkHud[id])
+		return HAM_IGNORED;
+	if (is_user_alive(id) && w3_heal_item(id))
+		w3_drink_borrow(id, g_w3DrinkHud[id]);
+	else
+		w3_drink_restore(id);
+	return HAM_IGNORED;
 }
 
 /* (the game sends the bomb's entry again after a full update: ours stays ours) */
@@ -6325,7 +6421,7 @@ public msg_w3_weaponlist(msgid, dest, id)
 public msg_w3_curweapon(msgid, dest, id)
 {
 	if (1 <= id <= MaxClients && get_msg_arg_int(1) && get_msg_arg_int(2) == CSW_C4 && w3_heal_item(id))
-		set_msg_arg_int(2, ARG_BYTE, W3_HEAL_HUDID[g_w3Sel[id]]);
+		set_msg_arg_int(2, ARG_BYTE, w3_sel_hud(id));
 	return PLUGIN_CONTINUE;
 }
 
@@ -6338,9 +6434,16 @@ stock w3_curweapon(id)
 		return;
 	message_begin(MSG_ONE, msg, _, id);
 	write_byte(1);
-	write_byte(W3_HEAL_HUDID[g_w3Sel[id]]);
+	write_byte(w3_sel_hud(id));
 	write_byte(-1);
 	message_end();
+}
+
+/* the HUD id of the kind in hand (the bomb's entry when the drink has none) */
+stock w3_sel_hud(id)
+{
+	new h = w3_hud_id(id, g_w3Sel[id]);
+	return h ? h : CSW_C4;
 }
 
 /* what the HUD sees carried: an entry per kind with any left (the real item's bit only as one) */
@@ -6348,13 +6451,17 @@ public fm_w3_clientdata(id, sendweapons, cd)
 {
 	if (!(1 <= id <= MaxClients) || !g_w3ItemEnt[id] || !is_user_alive(id) || !w3_heal_item(id))
 		return FMRES_IGNORED;
-	new bits = get_cd(cd, CD_Weapons);
+	new bits = get_cd(cd, CD_Weapons), owned = pev(id, pev_weapons);
 	for (new k = 0; k < HEAL_KINDS; k++)
 	{
+		new h = w3_hud_id(id, k);
+		/* (never the suit bit 31, and never a gun the player really has) */
+		if (h <= 0 || h >= 31 || (h != CSW_C4 && (owned & (1 << h))))
+			continue;
 		if (g_w3Heals[id][k] > 0)
-			bits |= (1 << W3_HEAL_HUDID[k]);
+			bits |= (1 << h);
 		else
-			bits &= ~(1 << W3_HEAL_HUDID[k]);
+			bits &= ~(1 << h);
 	}
 	set_cd(cd, CD_Weapons, bits);
 	return FMRES_HANDLED;
@@ -6396,20 +6503,25 @@ stock w3_heal_sync(id)
 		/* (a real bomb carried: F and the menu only) */
 		if (user_has_weapon(id, CSW_C4))
 			return;
-		for (new k = 0; k < HEAL_KINDS; k++)
-			w3_weaponlist(id, k);
-		/* (the game takes out a new item that outweighs a knife or grenade in hand: put back) */
-		new was = get_user_weapon(id), wasName[32];
-		ent = give_item(id, "weapon_c4");
-		if (was && was != CSW_C4 && get_user_weapon(id) == CSW_C4 && get_weaponname(was, wasName, charsmax(wasName)))
-			engclient_cmd(id, wasName);
+		w3_weaponlist(id, HEAL_BANDAGE);
+		w3_weaponlist(id, HEAL_MEDKIT);
+		w3_drink_borrow(id);
+		/* (the game takes out a new item that outweighs a knife or grenade in hand: put back;
+		   m_pActiveItem, as get_user_weapon only follows the HUD's messages a frame later) */
+		new was = get_pdata_cbase(id, 373, 5), wasName[32];
+		ent = w3_give_item_ent(id);
 		if (ent <= 0 || !pev_valid(ent) || pev(ent, pev_owner) != id)
 		{
 			w3_weaponlist(id, 0, false);
+			w3_drink_restore(id);
 			return;
 		}
-		set_pev(ent, pev_impulse, W3_HEAL_IMP);
 		g_w3ItemEnt[id] = ent;
+		if (was > 0 && was != ent && pev_valid(was) && get_pdata_cbase(id, 373, 5) == ent)
+		{
+			pev(was, pev_classname, wasName, charsmax(wasName));
+			engclient_cmd(id, wasName);
+		}
 		g_w3Sel[id] = w3_heal_pick(id);
 	}
 	w3_heal_counts(id);
@@ -6418,6 +6530,34 @@ stock w3_heal_sync(id)
 		g_w3Sel[id] = w3_heal_pick(id);
 		w3_curweapon(id);
 	}
+}
+
+/* the slot-5 item: the game's weapon_c4 marked ours before the player takes it, so its first deploy
+   (the game takes out a new item that outweighs the knife in hand) is already empty hands, never the
+   stock bomb in hand (give_item marked it only after, and the deploy hook didn't know it yet: the
+   v_c4 bomb showed in hand). Otherwise as give_item does. */
+stock w3_give_item_ent(id)
+{
+	new ent = engfunc(EngFunc_CreateNamedEntity, engfunc(EngFunc_AllocString, "weapon_c4"));
+	if (ent <= 0 || !pev_valid(ent))
+		return 0;
+	new Float:o[3];
+	pev(id, pev_origin, o);
+	set_pev(ent, pev_origin, o);
+	/* (SF_NORESPAWN) */
+	set_pev(ent, pev_spawnflags, pev(ent, pev_spawnflags) | (1 << 30));
+	dllfunc(DLLFunc_Spawn, ent);
+	set_pev(ent, pev_impulse, W3_HEAL_IMP);
+	/* (and its owner: the game deploys it inside AddPlayerItem, before it sets the owner) */
+	set_pev(ent, pev_owner, id);
+	new solid = pev(ent, pev_solid);
+	dllfunc(DLLFunc_Touch, ent, id);
+	if (pev(ent, pev_solid) == solid)
+	{
+		engfunc(EngFunc_RemoveEntity, ent);
+		return 0;
+	}
+	return ent;
 }
 
 stock w3_heal_item_remove(id, ent)
@@ -6434,6 +6574,7 @@ stock w3_heal_item_remove(id, ent)
 	for (new k = 0; k < HEAL_KINDS; k++)
 		set_pdata_int(id, W3_OFS_AMMO + W3_HEAL_AMMO[k], 0);
 	w3_weaponlist(id, 0, false);
+	w3_drink_restore(id);
 }
 
 stock w3_item_hint(id)
