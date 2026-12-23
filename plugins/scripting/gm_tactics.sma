@@ -424,6 +424,9 @@ side_plans(team)
 	formatex(path, charsmax(path), "maps/%s.lsp", map)
 	if (read_side_plans(path, team))
 		return g_SidePlanN
+	// (the side has none of the person's: the fallback book's, unless the file's plans replace it on both sides)
+	if (replaces_both(path))
+		return 0
 	p = get_cvar_pointer("bot_ls_plans_fallback")
 	v[0] = 0
 	if (p)
@@ -432,6 +435,29 @@ side_plans(team)
 		return 0
 	formatex(path, charsmax(path), "maps/%s.%s.lsp", map, v)
 	return read_side_plans(path, team)
+}
+
+// A file of the person's that says "replace both" and has a plan or book line: its plans replace the fallback book
+// on both sides (the brain's ReadFile; without it, only on the sides it has plans for)
+bool:replaces_both(const path[])
+{
+	new f = fopen(path, "rt")
+	if (!f)
+		return false
+	new line[512], w1[16], w2[16], bool:both, bool:plans
+	while (fgets(f, line, charsmax(line)))
+	{
+		trim(line)
+		w1[0] = 0
+		w2[0] = 0
+		parse(line, w1, charsmax(w1), w2, charsmax(w2))
+		if (equal(w1, "replace"))
+			both = equal(w2, "both") != 0
+		else if (equal(w1, "plan") || equal(w1, "book"))
+			plans = true
+	}
+	fclose(f)
+	return both && plans
 }
 
 read_side_plans(const path[], team)
@@ -897,8 +923,9 @@ career_count()
 
 // A team starting a plan: one of its bots says its name, if there's a person to read it
 // The app's mode plan books (maps/<map>.mode.lsp, app tools/tactics/modebooks.rs: Hide and Seek, Jailbreak, Base
-// Builder and Battle Royale plans, each A/B tested): a map with one plays it when the person has no Tactics of their
-// own for it - the brain reads maps/<map>.lsp first, so theirs always win; each plan's modes= keeps it to its mode.
+// Builder and Battle Royale plans, each A/B tested): a map with one plays it on each side the person has no Tactics
+// of their own for (the brain's ReadFile: theirs always win on their side, both sides with "replace both"); each
+// plan's modes= keeps it to its mode.
 // Set at the map's start and checked every second: gm_humanbots points the same cvar at the era playbooks on the
 // maps that have those (a bot style change sets it again), and no map has both. Off a mode book's map it's theirs (a
 // "mode" left from the map before is cleared)
