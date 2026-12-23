@@ -80,7 +80,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 ### Languages
 - The app in 45 languages, and the game's menus follow
 - Bots chat and take orders in 38 languages, and some come from other countries
-- Voice commands in 10 languages
+- Voice commands in 14 languages
 
 ### Fixes and security
 - Servers no longer crash after a map change, at a Zombie Escape start, or on a broken map navigation file
@@ -146,7 +146,7 @@ The full list:
 - Talk to the bot you just heard and it answers and keeps the conversation going, typed or on the mic, with several bots talking too. "What did you say" or "huh" gets its line again.
 - Bots have real back-and-forths of their own now and then, two or three of them, each line answering the last; jump in and they talk to you.
 - The same line doesn't keep coming back ("stormtrooper aim"), and missed-spray talk is rarer in deathmatch.
-- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer (small, or big for more understanding). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works.
+- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer, in English, German, Spanish, French, Italian, Portuguese, Russian, Ukrainian, Polish, Latvian, Turkish, Chinese, Japanese and Korean (small; the big one understands more, in English). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works.
 - Bots glance at whoever talks to them.
 - Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order is acted on in about half a second with a graphics card.
 - Ask "where's Pickle", "is Pickle alive" or "what is Pickle doing" and a teammate says, from the game.
@@ -176,14 +176,14 @@ The full list:
 
 ### Voice
 - Talk to your bots with your microphone in Play (Windows and Mac), always on or push to talk. Your voice stays on your computer.
-- Ten languages, and a choice of speech model: Base is fast, Small hears better over noise.
+- Fourteen languages, and a choice of speech model: Base is fast, Small hears better over noise.
 - Voice no longer turns small talk into orders. "Guys", "everyone" and "you two" reach the whole group.
 - Push to talk hears you over game sound and on a quiet microphone.
 - A line is heard as soon as you let go of the talk key, and much faster on Windows.
 - On Windows, and on Linux servers, speech to text runs on the graphics card when there's room on it.
 
 ### The bot brain
-- The 2.0 brain is ReGameDLL ls31zq, for Windows and Linux.
+- The 2.0 brain is ReGameDLL ls31ps, for Windows and Linux.
 - Zombie Escape: zombies get past each other on a ladder and at its foot.
 - Snipers play like snipers: spots of their own on long lanes, waiting for the shot, stepping out of sight on the bolt. A long way off with only an edge of someone showing, a sniper waits for the body or head (blind long shots fell by about two-thirds in our tests, with the same AWP accuracy). The CTs' opening hold moves off the Ts' AWP once it's seen or has hit them.
 - Enemy AWPs: one that's seen, or has killed a teammate, is called out with its place.
