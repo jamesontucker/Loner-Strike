@@ -290,6 +290,24 @@ players). Bot people › Named bots lists them, edits them (kind, play style, th
 - App routes: POST /api/tools/people/botprofile/preview {text} (nothing changes) and
   /botprofile/import {text, only, replace, names: add|only|none, replaceNames} (saves like Save).
 
+**Played with** (Bot people › Played with) lists the bot regulars you've played with and makes any of
+them a named bot from who they are now:
+
+- `people_played.txt` (data/gamemodes; gm_people write_played, with last_game.ini at each round's end
+  and the map's): every bot in a game with you (not a Career match's, not plain bots'), exactly as the
+  game played them: `v=1`, then `[bots]` lines `name|when|games|archetype|traits`, traits as a
+  `[people]` line's plus `sex=` and `named=1` (and a named bot's `voice=` / `micspam=`). Each one's line
+  is replaced in place (games together: one more a map); others stay, at most 400, none older than 120
+  days. A reader takes a shorter line as far as it goes and skips words and fields it doesn't know.
+  It's a record only: who a bot is stays worked out as before (the kind kept for the name, the rest
+  from the name and the lobby).
+- Who they are: people_played.txt first, then last_game.ini, then worked out from the name with
+  people.ini now; each row says which ("As you last played them, Dec 22" or "Worked out from their
+  name"). The editor marks each field as played or set by you, with Reset per field and Reset all;
+  several can be kept as they are, put back as played or unnamed at once. App routes: GET
+  /api/tools/people/played, POST /played/edit {name, reset?, ...} and /played/bulk {names, action:
+  keep|reset|unname} (save like Save; MCP asks).
+
 ## Voices (2.0)
 
 - gm_botvoice: every bot gets one voice for good, by its name and who gm_people says it is (a man or a
