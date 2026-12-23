@@ -27,6 +27,8 @@ like voice chat. 48 clips per language (zh: 48, kk: 32).
 | en | 100% / 94% | 2.6 / 1.3 | 100% / 100% | 0.0 / 0.0 | 404 | 1312 |
 | de | 78% / 56% | 30.0 / 54.3 | 78% / 56% | 22.9 / 34.3 | 410 | 1409 |
 | es | 44% / 44% | 53.3 / 50.0 | 61% / 39% | 41.7 / 51.7 | 416 | 1295 |
+| fr * | 44% / 56% | 38.8 / 37.5 | 72% / 56% | 21.2 / 33.8 | 838 | 2495 |
+| it * | 44% / 28% | 74.1 / 67.2 | 44% / 39% | 53.4 / 67.2 | 953 | 2396 |
 | lv | 28% / 17% | 77.9 / 89.7 | 28% / 22% | 73.5 / 80.9 | 446 | 1338 |
 | pl | 39% / 39% | 44.1 / 60.3 | 56% / 50% | 27.9 / 32.4 | 443 | 1331 |
 | pt | 39% / 50% | 31.9 / 43.1 | 50% / 44% | 31.9 / 36.1 | 418 | 1288 |
@@ -34,6 +36,10 @@ like voice chat. 48 clips per language (zh: 48, kk: 32).
 | tr | 61% / 50% | 28.6 / 44.3 | 56% / 56% | 27.1 / 28.6 | 442 | 1314 |
 | uk | 50% / 44% | 48.5 / 57.6 | 56% / 50% | 31.8 / 42.4 | 453 | 1367 |
 | zh | 44% / 50% | 35.7 / 33.0 | 61% / 56% | 28.6 / 31.2 | 452 | 1295 |
+
+\* fr and it added in 2.0, measured 2026-12-23 the same way (Piper fr_FR-siwis-medium and fr_FR-tom-medium,
+it_IT-paola-medium and it_IT-riccardo-x_low), with their ms taken on a busy PC (about twice the times above for
+the same models): see "French, Italian, Japanese and Korean" below, with Japanese and Korean.
 
 Base is base.en for English and the multilingual ggml-base.bin for the rest; Small is
 ggml-small-q5_1.bin (190 MB) for all. The full ggml-small.bin (488 MB) and small.en scored the
@@ -56,12 +62,68 @@ So Base fits the ~1 s budget on any computer with 8+ threads, and Small fits it 
 threads (6 for Whisper). The app recommends Small on 24+ threads, or from 16 threads for the
 languages Base is poor at (where ~1.2 s is worth the better words), and warns below 16.
 
+## French, Italian, Japanese and Korean (2.0, measured 2026-12-23)
+
+Added so voice to text covers the same languages as the bots' spoken voices. Measured on the same PC's processor
+(no graphics card: it was training the order model), ls-voice `--files` with 4 Whisper threads, below normal, while
+the release build and the order model's training were running: the times are about twice the quiet-PC ones above.
+The models are the same as every other language's, so on a quiet PC they hear as fast as the table above says.
+
+**1. The 12 lines** (as above), in natural pub French and Italian (the orders files' phrases: "Viens là",
+"Suivez-moi tout le monde", "Donne-moi ton AWP", "T'as combien de thunes ?"; "Vieni qui", "Dammi l'AWP", "Ritiratevi"),
+Piper voices: in the results table above (fr, it). Piper has no Japanese or Korean voice.
+
+**2. The pack's callouts**: the shipped bot voice pack 2e's native casts (Qwen3-TTS voices, decoded as the game
+plays them) saying their own callout lines (lines.ini ids 51 and up: "bombe posée", "couvrez-moi", "B ラッシュ",
+"나 따라와", "drop l'AWP"...), two voices per language (a man and a woman: fr_m27 fr_f24, it_m27 it_f24, ja_m25
+ja_f27, ko_m23 ko_f27), 20 to 26 lines each, clean and with the same game noise at 8 dB. No text to speech was made
+for this. A line counts as heard when what goes to the bots is within a third of its words of one of the line's
+spellings (letters for Japanese and Korean; "B" and "비" are the same letter). To compare, three languages voice
+already ships went through the same test with their own native casts (de_m27 de_f24, es_m27 es_f24, ru_m22 ru_f24).
+
+| Language | Base: heard (clean / noise) | Base WER (clean / noise) | Small: heard (clean / noise) | Small WER (clean / noise) | Base ms | Small ms |
+|---|---|---|---|---|---|---|
+| fr | 40% / 42% | 56.0 / 56.0 | 50% / 50% | 45.2 / 46.4 | 804 | 2167 |
+| it | 45% / 35% | 55.7 / 61.4 | 68% / 52% | 30.3 / 43.3 | 771 | 1984 |
+| ja | 53% / 37% | 39.2 / 56.8 | 73% / 61% | 26.9 / 43.2 | 837 | 2063 |
+| ko | 60% / 44% | 27.8 / 47.1 | 62% / 48% | 27.2 / 40.5 | 795 | 2261 |
+| de (ships) | 46% / 24% | 53.0 / 69.6 | 57% / 51% | 39.1 / 47.0 | 1110 | 3164 |
+| es (ships) | 38% / 33% | 58.3 / 63.9 | 85% / 59% | 15.3 / 36.1 | 934 | 2739 |
+| ru (ships) | 60% / 56% | 40.3 / 50.0 | 76% / 64% | 26.4 / 40.3 | 1222 | 2552 |
+
+WER is characters for Japanese and Korean (Korean spacing varies too much for words). The pack's lines are written
+the way bots type them (lowercase, no accents, "ㄱㄱ"), so WER here runs higher than on the 12 lines.
+
+So all four ship, none weak: on the same test they land where German, Spanish and Russian do (Small with noise
+48-61% vs 51-64%). Italian's 39% on the 12 lines is Piper's Italian (its x_low voice and "AWP" read as Italian
+letters); the native casts give 52%, like German. Small is clearly better than Base in French, Italian and Japanese
+(Base poor list); Korean's Base is about as good as its Small, like German's.
+
+What changed in ls-voice for them (lang.rs, clean.rs):
+- each has its own Whisper prompt (Japanese in its own script, without spaces, like Chinese), made-up lines
+  ("Merci d'avoir regardé", "Sottotitoli a cura di", "ご視聴ありがとうございました", "시청해주셔서 감사합니다",
+  "MBC 뉴스"), fillers and the words a line starts or ends with ("mec", "raga", "おい", "야");
+- full-width letters as plain ones ("ＡＷＰ", "Ｂ": the orders files have plain ones);
+- Japanese and Chinese: a word looped with nothing between ("行け行け行け行け行け…", which Whisper did on a
+  Japanese "行け行け行け") is kept to three; a Japanese start word goes only as its own clause ("おいで" keeps its "おい");
+- any language: Whisper writing its prompt's places back on noise ("A, B, long, short, mid, catwalk, tunnels...",
+  seen once in Korean) is dropped, like the made-up lines;
+- French's space before "!" and "?" no longer hides a made-up line.
+
+Not done: bot names Whisper writes in kana or Hangul ("デレク", "데릭") aren't matched back to the Latin name
+the way Cyrillic ones are.
+
+The app's language list now shows only the languages voice understands (voice.rs LANGS, sent with the choice), and
+Automatic in another app language says English, which is what it hears.
+
 ## Where Base is poor
 
 - **Latvian**: poor with both (28% / 17% with Base, about the same with Small). Typed chat is the
   better way in Latvian.
 - **Spanish, Polish, Ukrainian, Chinese**: Base is weak (39-50% of orders), Small clearly better
   (WER down 7-16 points). Small is recommended for these from 16 threads.
+- **French, Italian, Japanese** (2.0): the same, Small recommended from 16 threads. **Korean**: Base about as
+  good as Small, like German.
 - **Portuguese, Turkish, German, Russian**: Base gets the orders roughly as often as Small; Small
   writes cleaner text (fewer wrong words), which helps the bot chat's reading of longer lines.
 - Kazakh and Mongolian (not shipped), for the record: see the end.
