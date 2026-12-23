@@ -6213,6 +6213,8 @@
   },
   "help": {
     "sub": "O guia da primeira semana, o que significa cada coisa e onde está tudo.",
+    "howToPlayTitle": "Como jogar o Career",
+    "howToPlayText": "O guia completo em lonerstrike.com: a tua primeira época passo a passo, a semana, o dinheiro, o teu plantel, as noites de jogo e a liga.",
     "guideText": "Sete passos curtos que farias de qualquer forma: conhecer o clã, responder no Balneário, preparar, jogar, ler o resultado, voltar a responder no Balneário e a tua primeira noite de jogo.",
     "guideAgain": "Mostrar outra vez o guia da primeira semana",
     "guideBack": "O guia voltou, em todas as páginas do Career até à tua primeira noite de jogo.",

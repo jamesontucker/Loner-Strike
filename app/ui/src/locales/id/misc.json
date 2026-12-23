@@ -140,6 +140,8 @@
     "docs": "Buka dokumentasi tentang {{what}} di browser kamu",
     "referenceLabel": "Referensi",
     "docsLabel": "Dokumentasi",
+    "howToPlay": "Cara bermain",
+    "howToPlayTitle": "Buka panduan lengkap Career di browser kamu",
     "referenceStudio": "semua node Studio mode game",
     "referenceEditor": "alat dan tombol editor map (dan entity-nya)"
   },

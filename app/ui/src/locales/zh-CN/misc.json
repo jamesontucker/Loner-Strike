@@ -140,6 +140,8 @@
     "docs": "在浏览器里打开关于{{what}}的文档",
     "referenceLabel": "参考",
     "docsLabel": "文档",
+    "howToPlay": "怎么玩",
+    "howToPlayTitle": "在浏览器里打开完整的 Career 指南",
     "referenceStudio": "游戏模式工作室的所有节点",
     "referenceEditor": "地图编辑器的工具和按键（以及实体）"
   },

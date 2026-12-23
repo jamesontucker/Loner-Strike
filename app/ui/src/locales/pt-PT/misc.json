@@ -141,6 +141,8 @@
     "docs": "Abrir a documentação sobre {{what}} no navegador",
     "referenceLabel": "Referência",
     "docsLabel": "Documentação",
+    "howToPlay": "Como jogar",
+    "howToPlayTitle": "Abrir o guia completo do Career no navegador",
     "referenceStudio": "todos os nodes do Estúdio de modos",
     "referenceEditor": "as ferramentas e teclas do editor de mapas (e as entidades dele)"
   },

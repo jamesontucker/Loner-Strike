@@ -49,9 +49,11 @@ test("Career: the first page and the list", async ({ page }) => {
   const careers = (list: unknown) => (path: string) =>
     !path.startsWith("/api/career") ? undefined : path === "/api/career" ? list : path === "/api/career/hall" ? fixture("hall") : path === "/api/career/world" ? fixture("world") : fixture("fresh");
   await open(page, { section: "career", handle: careers({ careers: [] }) });
-  await expect(docs(page, "career-start")).toBeVisible();
+  // (a first-timer gets How to play, the full Career guide, beside Start)
+  await expect(docs(page, "career-guide")).toBeVisible();
   await shot(page, "doclinks-career-first");
   await open(page, { section: "career", handle: careers(fixture("rooms-list")) });
+  await expect(docs(page, "career-guide")).toBeVisible();
   await expect(docs(page, "career")).toBeVisible();
   await shot(page, "doclinks-career-list");
 });

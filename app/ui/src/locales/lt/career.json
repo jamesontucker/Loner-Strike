@@ -6292,6 +6292,8 @@
   },
   "help": {
     "sub": "Pirmos savaitės gidas, ką kas reiškia ir kur kas yra.",
+    "howToPlayTitle": "Kaip žaisti Career",
+    "howToPlayText": "Visas gidas lonerstrike.com: tavo pirmas sezonas žingsnis po žingsnio, savaitė, pinigai, sudėtis, rungtynių vakarai ir lyga.",
     "guideText": "Septyni trumpi žingsniai, kuriuos vis tiek darytum: susipažink su klanu, atsakyk rūbinėje, pasiruošk, žaisk, perskaityk rezultatą, vėl atsakyk rūbinėje, tavo pirmas mačo vakaras.",
     "guideAgain": "Vėl rodyti pirmos savaitės gidą",
     "guideBack": "Gidas grįžo: jis bus kiekviename Career puslapyje iki tavo pirmo mačo vakaro.",

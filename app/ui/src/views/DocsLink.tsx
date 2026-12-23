@@ -63,6 +63,20 @@ export function ReferenceLink({ page, what }: { page: string; what: string }) {
   );
 }
 
+/** The full guide to playing Career, a docs topic of its own (lonerstrike.com/docs#career-guide). */
+export const CAREER_GUIDE_URL = `${DOCS_URL}#career-guide`;
+
+/** "How to play": the Docs button's look, with the book, to the Career guide. `primary` for the
+ *  one main button of a box (the Help page's). */
+export function HowToPlayLink({ small = false, primary = false }: { small?: boolean; primary?: boolean }) {
+  return (
+    <a className={`btn${small ? " small" : ""}${primary ? " primary" : ""} docs-link`} href={`${DOCS_URL}#career-guide`} target="_blank" rel="noreferrer" title={tr("misc:docs.howToPlayTitle")}>
+      <BookIcon />
+      {tr("misc:docs.howToPlay")}
+    </a>
+  );
+}
+
 export function DocsLink({ to, what, small = true }: { to: string; what: string; small?: boolean }) {
   return (
     <a className={`btn${small ? " small" : ""} docs-link`} href={`${DOCS_URL}#${encodeURIComponent(to)}`} target="_blank" rel="noreferrer" title={tr("misc:docs.docs", { what })}>

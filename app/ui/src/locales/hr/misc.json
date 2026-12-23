@@ -142,6 +142,8 @@
     "docs": "Otvori dokumentaciju o temi „{{what}}“ u pregledniku",
     "referenceLabel": "Referenca",
     "docsLabel": "Dokumentacija",
+    "howToPlay": "Kako se igra",
+    "howToPlayTitle": "Otvori cijeli vodič za Career u pregledniku",
     "referenceStudio": "svaki čvor Studija načina igre",
     "referenceEditor": "alati i tipke uređivača mapa (i njegovi entiteti)"
   },

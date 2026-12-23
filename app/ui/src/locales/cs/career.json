@@ -6292,6 +6292,8 @@
   },
   "help": {
     "sub": "Průvodce prvním týdnem, co co znamená a kde co najdeš.",
+    "howToPlayTitle": "Jak hrát Career",
+    "howToPlayText": "Celý průvodce na lonerstrike.com: první sezóna krok za krokem, týden, peníze, soupiska, zápasové večery a liga.",
     "guideText": "Sedm krátkých kroků, které stejně uděláš: seznámit se s klanem, odpovědět v Šatně, připravit se, hrát, přečíst si výsledek, znovu odpovědět v Šatně a první zápasový večer.",
     "guideAgain": "Znovu ukázat průvodce prvním týdnem",
     "guideBack": "Průvodce je zpátky, na každé stránce Career až do tvého prvního zápasového večera.",

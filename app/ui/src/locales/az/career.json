@@ -6216,6 +6216,8 @@
   },
   "help": {
     "sub": "İlk həftə bələdçisi, hər şeyin mənası və harada nə olduğu.",
+    "howToPlayTitle": "Career necə oynanılır",
+    "howToPlayText": "lonerstrike.com-da tam bələdçi: ilk mövsümün addım-addım, həftə, pul, heyətin, matç gecələri və liqa.",
     "guideText": "Onsuz da edəcəyiniz yeddi qısa addım: klanla tanış olun, Soyunma otağına cavab verin, hazırlaşın, oynayın, nəticəni oxuyun, Soyunma otağına yenidən cavab verin, ilk matç gecəniz.",
     "guideAgain": "İlk həftə bələdçisini yenə göstər",
     "guideBack": "Bələdçi geri qayıtdı: ilk matç gecənizə qədər hər Career səhifəsində olacaq.",

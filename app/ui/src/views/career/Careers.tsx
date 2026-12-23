@@ -18,7 +18,7 @@ import CareerReminders from "../notify/CareerReminders";
 import { CoopClan, CoopJoined } from "./coop/CoopFriend";
 import { useAppInfo } from "../../queries";
 import { NoGameHelp } from "../NoGameHelp";
-import { DocsLink } from "../DocsLink";
+import { DocsLink, HowToPlayLink } from "../DocsLink";
 
 type HallEntry = Memorial & { clan?: string; career?: string };
 
@@ -93,7 +93,7 @@ export default function Careers({ list, current, view, open, create, quick, star
             ) : (
               <div className="rooms-first-go">
                 <button type="button" className="btn primary large rooms-xl" disabled={!!starting} onClick={create}>{t("rooms.careers.startFirst")}</button>
-                <DocsLink to="career-start" what={t("rooms.careers.firstTitle")} small={false} />
+                <HowToPlayLink />
                 {/* (careerux: New career opens on Quick start, which shows what you get before you start) */}
               </div>
             )}
@@ -128,6 +128,7 @@ export default function Careers({ list, current, view, open, create, quick, star
           <FilePick label={t("rooms.careers.import")} accept=".lscareer,.json" disabled={importing} onFile={importCareer} />
           {/* (Continue is the page's one main button; New career is the second way) */}
           <BusyButton className="btn" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
+          <HowToPlayLink />
           <DocsLink to="career" what={t("rooms.careers.title")} small={false} />
         </div>
       </header>

@@ -140,6 +140,8 @@
     "docs": "브라우저에서 {{what}} 문서 열기",
     "referenceLabel": "레퍼런스",
     "docsLabel": "문서",
+    "howToPlay": "플레이 방법",
+    "howToPlayTitle": "브라우저에서 Career 전체 가이드 열기",
     "referenceStudio": "게임 모드 스튜디오의 모든 노드",
     "referenceEditor": "맵 에디터의 도구와 단축키(그리고 엔티티)"
   },

@@ -142,6 +142,8 @@
     "docs": "Deschide în browser documentația despre {{what}}",
     "referenceLabel": "Referință",
     "docsLabel": "Documentație",
+    "howToPlay": "Cum se joacă",
+    "howToPlayTitle": "Deschide în browser ghidul complet pentru Career",
     "referenceStudio": "toate nodurile din Studioul de moduri",
     "referenceEditor": "uneltele și tastele editorului de hărți (și entitățile lui)"
   },

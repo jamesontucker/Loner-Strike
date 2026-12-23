@@ -141,6 +141,8 @@
     "docs": "ब्राउज़र में {{what}} के बारे में डॉक्स खोलें",
     "referenceLabel": "रेफ़रेंस",
     "docsLabel": "डॉक्स",
+    "howToPlay": "कैसे खेलें",
+    "howToPlayTitle": "ब्राउज़र में Career की पूरी गाइड खोलें",
     "referenceStudio": "गेम मोड स्टूडियो का हर नोड",
     "referenceEditor": "मैप एडिटर के टूल और शॉर्टकट (और उसकी एंटिटी)"
   },

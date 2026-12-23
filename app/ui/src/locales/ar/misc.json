@@ -145,6 +145,8 @@
     "docs": "فتح الوثائق حول {{what}} في المتصفح",
     "referenceLabel": "المرجع",
     "docsLabel": "الوثائق",
+    "howToPlay": "طريقة اللعب",
+    "howToPlayTitle": "افتح دليل Career الكامل في المتصفح",
     "referenceStudio": "كل عقد استوديو أوضاع اللعب",
     "referenceEditor": "أدوات محرر الخرائط واختصاراته (وكياناته)"
   },

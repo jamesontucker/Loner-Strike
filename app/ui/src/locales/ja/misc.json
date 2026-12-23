@@ -140,6 +140,8 @@
     "docs": "{{what}}のドキュメントをブラウザーで開く",
     "referenceLabel": "リファレンス",
     "docsLabel": "ドキュメント",
+    "howToPlay": "遊び方",
+    "howToPlayTitle": "Careerの完全ガイドをブラウザーで開く",
     "referenceStudio": "ゲームモードスタジオの全ノード",
     "referenceEditor": "マップエディターのツールとキー（とエンティティ）"
   },

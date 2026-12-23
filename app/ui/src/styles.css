@@ -2788,6 +2788,9 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 .career-menu-sub:hover { color: var(--bone); }
 .career-menu-sub[aria-current="page"] { color: var(--signal); font-weight: 700; }
 .career-menu-sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0, 0, 0, .3); }
+/* How to play: a link to the docs site's Career guide, under Help (a nav item drawn as a link) */
+.career-menu-guide { text-decoration: none; }
+.career-menu-guide .career-menu-out { flex: none; color: var(--bone-faint); opacity: .8; }
 
 /* careerux review: the career block tighter, and only the career menu scrolls when it's long */
 .career-menu-line { padding-bottom: 4px; }

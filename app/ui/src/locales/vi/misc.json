@@ -140,6 +140,8 @@
     "docs": "Mở tài liệu về {{what}} trong trình duyệt",
     "referenceLabel": "Tham khảo",
     "docsLabel": "Tài liệu",
+    "howToPlay": "Cách chơi",
+    "howToPlayTitle": "Mở hướng dẫn Career đầy đủ trong trình duyệt",
     "referenceStudio": "mọi node của Studio chế độ chơi",
     "referenceEditor": "công cụ và phím tắt của trình sửa map (và các entity của nó)"
   },

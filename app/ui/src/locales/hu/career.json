@@ -6214,6 +6214,8 @@
   },
   "help": {
     "sub": "Az első heti útmutató, mit jelentenek a dolgok, és mi hol van.",
+    "howToPlayTitle": "Hogyan játssz a Careerrel",
+    "howToPlayText": "A teljes útmutató a lonerstrike.com-on: az első szezonod lépésről lépésre, a hét, a pénz, a csapatod, a meccsestek és a liga.",
     "guideText": "Hét rövid lépés, amit amúgy is megcsinálnál: megismered a klánt, válaszolsz az Öltözőben, felkészülsz, játszol, elolvasod az eredményt, újra válaszolsz az Öltözőben, és jön az első meccsested.",
     "guideAgain": "Első heti útmutató újra",
     "guideBack": "Visszakerült az útmutató: minden Career-oldalon ott lesz az első meccsestédig.",

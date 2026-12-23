@@ -12,7 +12,7 @@ import { isMore, openMore } from "./more/pages";
 import { READY, readySeen, startReady } from "./nav";
 import { clanName, goTo, weekDays } from "./weekKit";
 import { fundWeek } from "./homeStatus";
-import { DocsLink } from "../DocsLink";
+import { DocsLink, HowToPlayLink } from "../DocsLink";
 
 const SEEN = "ls.career.guide.seen";
 const OFF = "ls.career.guide.off";
@@ -243,6 +243,12 @@ export function Help({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
   return (
     <div className="wk-page hm-help">
       <section className="wk-hdr"><div><h2>{t("menu.help")}</h2><p className="wk-dim">{t("help.sub")}</p></div><DocsLink to="career" what={t("title")} small={false} /></section>
+      {/* the full guide: the whole season, step by step, on the docs site */}
+      <section className="wk-box hm-howto">
+        <h2>{t("help.howToPlayTitle")}</h2>
+        <p className="wk-dim">{t("help.howToPlayText")}</p>
+        <HowToPlayLink primary />
+      </section>
       <section className="wk-box">
         <h2>{t("guide.title")}</h2>
         <p className="wk-dim">{t("help.guideText")}</p>

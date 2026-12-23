@@ -141,6 +141,8 @@
     "docs": "Öppna dokumentationen om {{what}} i webbläsaren",
     "referenceLabel": "Referens",
     "docsLabel": "Dokumentation",
+    "howToPlay": "Så spelar du",
+    "howToPlayTitle": "Öppna hela Career-guiden i webbläsaren",
     "referenceStudio": "alla noder i Spellägesstudion",
     "referenceEditor": "baneditorns verktyg och tangenter (och dess entiteter)"
   },

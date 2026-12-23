@@ -143,6 +143,8 @@
     "docs": "Otwórz dokumentację w przeglądarce: {{what}}",
     "referenceLabel": "Opis",
     "docsLabel": "Dokumentacja",
+    "howToPlay": "Jak grać",
+    "howToPlayTitle": "Otwórz w przeglądarce pełny poradnik do Career",
     "referenceStudio": "każdy node Studia trybów gry",
     "referenceEditor": "narzędzia i klawisze edytora map (oraz jego encje)"
   },

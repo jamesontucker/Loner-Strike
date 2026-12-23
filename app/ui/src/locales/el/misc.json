@@ -141,6 +141,8 @@
     "docs": "Άνοιγμα της τεκμηρίωσης για {{what}} στον browser",
     "referenceLabel": "Αναφορά",
     "docsLabel": "Τεκμηρίωση",
+    "howToPlay": "Πώς παίζεται",
+    "howToPlayTitle": "Άνοιγμα του πλήρους οδηγού του Career στον browser",
     "referenceStudio": "κάθε κόμβος του Στούντιο modes",
     "referenceEditor": "τα εργαλεία και τα πλήκτρα του επεξεργαστή maps (και τα entities του)"
   },

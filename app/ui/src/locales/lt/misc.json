@@ -142,6 +142,8 @@
     "docs": "Atidaryti dokumentaciją naršyklėje: {{what}}",
     "referenceLabel": "Žinynas",
     "docsLabel": "Dokumentacija",
+    "howToPlay": "Kaip žaisti",
+    "howToPlayTitle": "Atidaryti visą Career gidą naršyklėje",
     "referenceStudio": "visi Žaidimo režimų studijos mazgai",
     "referenceEditor": "žemėlapių redaktoriaus įrankiai ir klavišai (bei jo esybės)"
   },

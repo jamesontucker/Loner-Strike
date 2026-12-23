@@ -141,6 +141,8 @@
     "docs": "Buksan ang docs tungkol sa {{what}} sa browser mo",
     "referenceLabel": "Reference",
     "docsLabel": "Docs",
+    "howToPlay": "Paano laruin",
+    "howToPlayTitle": "Buksan ang buong Career guide sa browser mo",
     "referenceStudio": "bawat node ng Game Mode Studio",
     "referenceEditor": "mga tool at key ng map editor (at mga entity nito)"
   },
