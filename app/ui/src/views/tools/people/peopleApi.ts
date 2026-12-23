@@ -94,3 +94,37 @@ export type BpPreview = {
 };
 /** Reads a BotProfile.db (the person picks it; nothing changes), compared with the editor's model */
 export const previewBotProfile = (people: People, names: string[], text?: string) => post<BpPreview>("/api/tools/people/botprofile/preview", { people, names, text });
+
+// ---- Played with (people/played.rs): the bot regulars you've played with ----
+/** A bot regular you've played with, and who they are now. from: "game" (as your last game played
+ *  them), "named" (their named bot) or "name" (worked out from the name with people.ini now) */
+export type PlayedRow = {
+  name: string;
+  arch: string;
+  traits: Record<string, string>;
+  hobbies: string[];
+  aim: number;
+  reflexes: number;
+  aggression: number;
+  teamwork: number;
+  from: "game" | "named" | "name";
+  /** unix seconds (0: not known) */
+  lastSeen: number;
+  days: number;
+  /** games together: bot friends only */
+  games: number | null;
+  killedYou: number;
+  youKilled: number;
+  feeling: number | null;
+  nickname: string;
+  lastGame: { kills: number; deaths: number } | null;
+  named: boolean;
+  /** a bot friend's id: who they are is their card (Bot friends) */
+  friend: string | null;
+  /** Career players with this name: a career keeps its own people */
+  career: string[];
+  /** the named bot they become (or are), exactly as they are now */
+  fixed: Fixed;
+};
+export type PlayedView = { ok?: boolean; error?: string; game: boolean; memoryOn: boolean; lastGame: { map: string; mode: string; when: number } | null; room: number; bots: PlayedRow[] };
+export const playedList = (signal?: AbortSignal) => get<PlayedView>("/api/tools/people/played", signal);

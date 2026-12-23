@@ -172,3 +172,9 @@
   .pp-names:not(.pp-named-list) .pp-name-row .pp-who { order: 9; flex-basis: 100%; }
 }
 .pp-named-help { font-size: 13px; }
+
+/* Played with (Played.tsx): when they last played with you under who they are; the editor under the row */
+.pp-played-seen { display: block; font-size: 13px; }
+.pp-played-edit { flex: 1 1 100%; display: grid; gap: 6px; padding: 4px 0 6px; }
+.pp-played-edit .pp-hint { margin: 0; }
+.pp-played-list { max-height: none; }

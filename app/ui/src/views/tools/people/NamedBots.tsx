@@ -31,8 +31,9 @@ export function namedAge(f: Fixed, kinds: Arch[]): string {
   return kinds.find((a) => a.name.toLowerCase() === f.arch.toLowerCase())?.fixed.find((t) => t.key === "age")?.value ?? "";
 }
 
-function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: Fixed; archetypes: string[]; kinds: Arch[]; catalog: Catalog; problems: Problem[]; onChange: (f: Fixed) => void }) {
+export function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: Fixed; archetypes: string[]; kinds: Arch[]; catalog: Catalog; problems: Problem[]; onChange: (f: Fixed) => void }) {
   const styles = catalog.traits.find((t) => t.key === "style")?.values ?? [];
+  const skills = catalog.traits.find((t) => t.key === "skill")?.values ?? [];
   // (a man's or a woman's voice: a change of Man or woman sets it back to Automatic, and says so)
   const [reset, setReset] = useState(false);
   const voices = useVoices().data;
@@ -49,7 +50,8 @@ function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: F
     setReset(back);
     onChange({ ...next, voice: back ? "" : f.voice });
   };
-  const setStyle = (v: string) => onChange({ ...f, traits: [...f.traits.filter((t) => t.key !== "style"), ...(v ? [{ key: "style", value: v }] : [])] });
+  const setTrait = (k: string, v: string) => onChange({ ...f, traits: [...f.traits.filter((t) => t.key !== k), ...(v ? [{ key: k, value: v }] : [])] });
+  const skill = f.traits.find((t) => t.key === "skill")?.value ?? "";
   return (
     <div className="pp-form pp-named-form">
       {problems.length > 0 && (
@@ -89,9 +91,19 @@ function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: F
       </label>
       <label className="pp-named-field">
         <span>{tx("style")}</span>
-        <select value={styleOf(f)} aria-label={tx("style")} onChange={(e) => setStyle(e.target.value)}>
+        <select value={styleOf(f)} aria-label={tx("style")} onChange={(e) => setTrait("style", e.target.value)}>
           <option value="">{tx("styleFromName")}</option>
           {styles.map((v) => (
+            <option key={v} value={v}>{word(v)}</option>
+          ))}
+        </select>
+      </label>
+      {/* (how good people take them for: their aim says it, unless they have one of their own) */}
+      <label className="pp-named-field" data-named="skill">
+        <span>{tx("knownAs")} <Info text={tx("knownAsInfo")} /></span>
+        <select value={skill} aria-label={tx("knownAs")} onChange={(e) => setTrait("skill", e.target.value)}>
+          <option value="">{tx("knownByAim")}</option>
+          {skills.map((v) => (
             <option key={v} value={v}>{word(v)}</option>
           ))}
         </select>

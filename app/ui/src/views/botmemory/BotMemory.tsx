@@ -12,6 +12,7 @@ import { useBotMemory, useMemoryPost, type BotMemory as Bot } from "./api";
 import { BotMemoryDetail, feelingWord, lastPlayed, shortDate } from "./Detail";
 import "./botmemory.css";
 import { MemorySwitch } from "./MemorySwitch";
+import { EditInPeople } from "../tools/people/editLink";
 
 const PAGE = 20;
 type Filter = "all" | "likes" | "dislikes" | "bad";
@@ -44,6 +45,8 @@ function Row({ b, open, onToggle }: { b: Bot; open: boolean; onToggle: () => voi
       {open && (
         <div id={id} className="bm-row-body">
           <BotMemoryDetail b={b} />
+          {/* (who they are: Bot people's editor, on them) */}
+          {!b.bot.includes("#") && <p className="bm-edit"><EditInPeople name={b.bot} /></p>}
         </div>
       )}
     </li>

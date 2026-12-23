@@ -80,3 +80,4 @@
   .bm-moment { grid-template-columns: 10px minmax(0, 1fr); }
   .bm-moment .btn { grid-column: 2; justify-self: start; }
 }
+.bm-edit { margin: 6px 0 0; font-size: 14px; }
