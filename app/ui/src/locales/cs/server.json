@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Obsahuje znaky, které konzole hry nepřijme.",
     "theGameDidntAcceptLoner": "Hra nepřijala heslo konzole Loner-Strike. Jednou restartuj mapu."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: na stroji běží AI konverzace nebo hlasy botů. Jestli je chceš, zapni je znovu na stránce serveru; do té doby zůstanou, jak jsou.",
+    "alreadyAdded": "Už je mezi tvými servery.",
+    "copyBroke": "Kopírování ze stroje se přerušilo ({{reason}}). Zkus to znovu.",
+    "copying": "Kopírování serveru {{name}} z {{host}} ({{size}})",
+    "couldntLookOnMachine": "Na stroji se nepodařilo hledat servery ({{details}}).",
+    "couldntSaveCopy": "Kopii serveru se nepodařilo uložit na tento počítač ({{reason}}).",
+    "filesLeftOut": "{{name}}: některé soubory se sem nezkopírovaly ({{count}}: logy, dema, hodně velké soubory nebo názvy, které tento počítač neumí použít). Zůstávají na stroji, jak jsou.",
+    "folderThere": "Ve složce serverů na tomto počítači už je složka s názvem {{id}}.",
+    "forgetOnlyRemote": "Jen z tohoto počítače jde odebrat pouze server na linuxovém stroji.",
+    "idTaken": "Jiný tvůj server, {{name}}, má stejné ID ({{id}}), takže tenhle nejde přidat.",
+    "noPort": "Jeho služba neuvádí, jaký port používá.",
+    "noPython": "Na stroji chybí python3, který hledání serverů potřebuje. Nainstaluj ho (sudo apt install python3) a zkus to znovu.",
+    "noRecord": "Záznam Loner-Strike o tom, co je nainstalované, není v jeho složce, takže ho odsud nejde aktualizovat.",
+    "notCounterStrike": "Není to server Counter-Strike 1.6 ani Condition Zero.",
+    "notThereNow": "Server {{id}} už na stroji není.",
+    "optionLeftOut": "{{name}}: spouštěcí volba {{option}} se nezachová (aplikace ji neumí použít jako spouštěcí volbu).",
+    "pickOne": "Vyber aspoň jeden server k přidání.",
+    "tooBig": "Jeho složka je prázdná nebo moc velká na zkopírování sem."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Nejdřív zkontroluj aktualizace.",
     "closeCounterStrikeComputer": "Zavři Counter-Strike na počítači a pak spusť hru.",

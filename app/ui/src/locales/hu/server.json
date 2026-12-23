@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Olyan karakterek vannak benne, amiket a játék konzolja nem fogad el.",
     "theGameDidntAcceptLoner": "A játék nem fogadta el a Loner-Strike konzoljelszavát. Indítsd újra egyszer a pályát."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: a gépen MI-beszélgetés vagy bothangok futnak. Ha kellenek, kapcsold be őket újra a szerver oldalán; addig maradnak, ahogy vannak.",
+    "alreadyAdded": "Már ott van a szervereid között.",
+    "copyBroke": "Megszakadt a másolás a gépről ({{reason}}). Próbáld újra.",
+    "copying": "{{name}} másolása innen: {{host}} ({{size}})",
+    "couldntLookOnMachine": "Nem sikerült szervereket keresni a gépen ({{details}}).",
+    "couldntSaveCopy": "Nem sikerült menteni a szerver másolatát erre a számítógépre ({{reason}}).",
+    "filesLeftOut": "{{name}}: {{count}} fájl nem lett ide átmásolva (naplók, demók, nagyon nagy fájlok vagy olyan nevek, amiket ez a számítógép nem tud használni). Ezek a gépen maradnak, ahogy vannak.",
+    "folderThere": "Ennek a számítógépnek a szervermappájában már van {{id}} nevű mappa.",
+    "forgetOnlyRemote": "Egyedül erről a számítógépről csak Linux gépen lévő szervert lehet eltávolítani.",
+    "idTaken": "Egy másik szervered ({{name}}) azonosítója ugyanez ({{id}}), ezért ezt nem lehet mellé hozzáadni.",
+    "noPort": "A szolgáltatása nem mondja meg, melyik portot használja.",
+    "noPython": "A gépen nincs python3, pedig a szerverkereséshez kell. Telepítsd (sudo apt install python3), aztán próbáld újra.",
+    "noRecord": "A Loner-Strike telepítési nyilvántartása nincs a mappájában, ezért innen nem frissíthető.",
+    "notCounterStrike": "Ez nem Counter-Strike 1.6 vagy Condition Zero szerver.",
+    "notThereNow": "{{id}} már nincs a gépen.",
+    "optionLeftOut": "{{name}}: a(z) {{option}} indítási beállítás nem marad meg (az alkalmazás nem tudja indítási beállításként futtatni).",
+    "pickOne": "Válassz ki legalább egy szervert a hozzáadáshoz.",
+    "tooBig": "A mappája üres, vagy túl nagy ahhoz, hogy ide lehessen másolni."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Előbb keress frissítést.",
     "closeCounterStrikeComputer": "Zárd be a Counter-Strike-ot a gépen, aztán indítsd el a játékot.",

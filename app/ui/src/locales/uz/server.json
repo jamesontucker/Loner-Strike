@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Bunda o‘yin konsoli qabul qilmaydigan belgilar bor.",
     "theGameDidntAcceptLoner": "O‘yin Loner-Strike’ning konsol parolini qabul qilmadi. Kartani bir marta restart qiling."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: mashinada «AI bilan suhbat» yoki bot ovozlari ishlayapti. Kerak bo‘lsa, ularni server sahifasidan qayta yoqing; ungacha ular o‘z holicha qoldiriladi.",
+    "alreadyAdded": "U allaqachon serverlaringiz orasida.",
+    "copyBroke": "Mashinadan nusxalash uzilib qoldi ({{reason}}). Qayta urinib ko‘ring.",
+    "copying": "{{name}} serveri {{host}} mashinasidan nusxalanmoqda ({{size}})",
+    "couldntLookOnMachine": "Mashinada serverlarni qidirib bo‘lmadi ({{details}}).",
+    "couldntSaveCopy": "Server nusxasini shu kompyuterga saqlab bo‘lmadi ({{reason}}).",
+    "filesLeftOut": "{{name}}: {{count}} ta fayl bu yerga nusxalanmadi (loglar, demolar, juda katta fayllar yoki shu kompyuter ishlata olmaydigan nomlar). Ular mashinada o‘z holicha qoladi.",
+    "folderThere": "Shu kompyuterning serverlar jildida {{id}} nomli jild allaqachon bor.",
+    "forgetOnlyRemote": "Faqat Linux mashinasidagi serverni shu kompyuterning o‘zidangina olib tashlash mumkin.",
+    "idTaken": "Boshqa serveringiz ({{name}}) ham xuddi shu ID’ga ega ({{id}}), shuning uchun buni qo‘shib bo‘lmaydi.",
+    "noPort": "Uning xizmati qaysi portdan foydalanishini aytmaydi.",
+    "noPython": "Mashinada serverlarni qidirish uchun kerak bo‘lgan python3 yo‘q. Uni o‘rnating (sudo apt install python3) va qayta urinib ko‘ring.",
+    "noRecord": "Loner-Strike’ning nimalar o‘rnatilgani haqidagi yozuvi uning jildida yo‘q, shuning uchun uni bu yerdan yangilab bo‘lmaydi.",
+    "notCounterStrike": "Bu Counter-Strike 1.6 yoki Condition Zero serveri emas.",
+    "notThereNow": "{{id}} endi mashinada yo‘q.",
+    "optionLeftOut": "{{name}}: {{option}} ishga tushirish parametri saqlanmaydi (ilova uni ishga tushirish parametri sifatida ishlata olmaydi).",
+    "pickOne": "Qo‘shish uchun kamida bitta serverni tanlang.",
+    "tooBig": "Uning jildi bo‘sh yoki bu yerga nusxalash uchun juda katta."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Avval yangilanishlarni tekshiring.",
     "closeCounterStrikeComputer": "Kompyuterda Counter-Strike’ni yoping, keyin o‘yinni ishga tushiring.",

@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "게임 콘솔이 받을 수 없는 문자가 들어 있어요.",
     "theGameDidntAcceptLoner": "게임이 Loner-Strike의 콘솔 비밀번호를 받지 않았어요. 맵을 한 번 재시작하세요."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: 머신에서 AI 대화나 봇 음성이 실행 중이에요. 쓰고 싶으면 서버 페이지에서 다시 켜세요. 그때까지는 그대로 둬요.",
+    "alreadyAdded": "이미 서버 목록에 있어요.",
+    "copyBroke": "머신에서 복사하다가 끊겼어요({{reason}}). 다시 시도하세요.",
+    "copying": "{{host}}에서 {{name}} 복사 중({{size}})",
+    "couldntLookOnMachine": "머신에서 서버를 찾지 못했어요({{details}}).",
+    "couldntSaveCopy": "이 컴퓨터에 서버 사본을 저장하지 못했어요({{reason}}).",
+    "filesLeftOut": "{{name}}: 파일 {{count}}개는 여기로 복사하지 않았어요(로그, 데모, 아주 큰 파일, 이 컴퓨터에서 쓸 수 없는 이름). 머신에 그대로 남아 있어요.",
+    "folderThere": "이 컴퓨터의 서버 폴더에 이미 {{id}} 폴더가 있어요.",
+    "forgetOnlyRemote": "이 컴퓨터에서만 제거할 수 있는 건 Linux 머신에 있는 서버뿐이에요.",
+    "idTaken": "다른 서버 {{name}}의 ID가 같아서({{id}}) 이 서버는 추가할 수 없어요.",
+    "noPort": "서비스에 어떤 포트를 쓰는지 나와 있지 않아요.",
+    "noPython": "머신에 python3가 없어요. 서버를 찾으려면 필요해요. 설치한 다음(sudo apt install python3) 다시 시도하세요.",
+    "noRecord": "설치 내용을 기록한 Loner-Strike 파일이 폴더에 없어서 여기서 업데이트할 수 없어요.",
+    "notCounterStrike": "Counter-Strike 1.6이나 Condition Zero 서버가 아니에요.",
+    "notThereNow": "이제 머신에 {{id}} 서버가 없어요.",
+    "optionLeftOut": "{{name}}: 시작 옵션 {{option}} 항목은 유지하지 않아요(앱에서 시작 옵션으로 실행할 수 없어요).",
+    "pickOne": "추가할 서버를 하나 이상 고르세요.",
+    "tooBig": "폴더가 비어 있거나, 여기로 복사하기엔 너무 커요."
+  },
   "appApi": {
     "checkForUpdatesFirst": "먼저 업데이트를 확인하세요.",
     "closeCounterStrikeComputer": "컴퓨터에서 Counter-Strike를 닫은 다음 게임을 시작하세요.",

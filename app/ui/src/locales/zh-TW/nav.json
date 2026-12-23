@@ -128,7 +128,8 @@
     "sharedWithYou": "與你共享",
     "admin": "管理員",
     "moderator": "協管",
-    "new": "新增伺服器"
+    "new": "新增伺服器",
+    "addExisting": "加入你已在執行的伺服器"
   },
   "tools": {
     "overview": "概覽",

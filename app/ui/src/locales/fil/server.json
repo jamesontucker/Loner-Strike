@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "May mga character iyan na hindi kaya ng console ng game.",
     "theGameDidntAcceptLoner": "Hindi tinanggap ng game ang password ng console ng Loner-Strike. I-restart ang map nang isang beses."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: may Usapang AI o mga boses ng bot na tumatakbo sa machine. I-on ulit ang mga ito mula sa page ng server kung gusto mo; hanggang doon, hinahayaan sila gaya ng dati.",
+    "alreadyAdded": "Nasa mga server mo na ito.",
+    "copyBroke": "Naputol ang pagkopya mula sa machine ({{reason}}). Subukan ulit.",
+    "copying": "Kinokopya ang {{name}} mula sa {{host}} ({{size}})",
+    "couldntLookOnMachine": "Hindi makapaghanap ng mga server sa machine ({{details}}).",
+    "couldntSaveCopy": "Hindi ma-save ang kopya ng server sa computer na ito ({{reason}}).",
+    "filesLeftOut": "{{name}}: {{count}} file ang hindi nakopya rito (log, demo, sobrang laking file o pangalang hindi magamit ng computer na ito). Maiiwan sila sa machine gaya ng dati.",
+    "folderThere": "May folder nang {{id}} ang pangalan sa servers folder ng computer na ito.",
+    "forgetOnlyRemote": "Server sa Linux machine lang ang pwedeng alisin sa computer na ito lang.",
+    "idTaken": "May isa ka pang server, ang {{name}}, na pareho ang id ({{id}}), kaya hindi na maidadagdag ang isang ito.",
+    "noPort": "Hindi sinasabi ng service nito kung anong port ang gamit.",
+    "noPython": "Walang python3 ang machine, na kailangan sa paghahanap ng mga server. I-install ito (sudo apt install python3), tapos subukan ulit.",
+    "noRecord": "Wala sa folder nito ang record ng Loner-Strike kung ano ang naka-install, kaya hindi ito ma-update mula rito.",
+    "notCounterStrike": "Hindi ito Counter-Strike 1.6 o Condition Zero na server.",
+    "notThereNow": "Wala na ang {{id}} sa machine.",
+    "optionLeftOut": "{{name}}: hindi itinago ang start option na {{option}} (hindi ito mapapatakbo ng app bilang start option).",
+    "pickOne": "Pumili ng kahit isang server na idadagdag.",
+    "tooBig": "Walang laman ang folder nito, o sobrang laki para kopyahin dito."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Mag-check muna ng update.",
     "closeCounterStrikeComputer": "Isara ang Counter-Strike sa computer, tapos simulan ang game.",

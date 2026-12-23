@@ -128,7 +128,8 @@
     "sharedWithYou": "sinuga jagatud",
     "admin": "Admin",
     "moderator": "Moderaator",
-    "new": "Uus server"
+    "new": "Uus server",
+    "addExisting": "Lisa olemasolev server"
   },
   "tools": {
     "overview": "Ülevaade",

@@ -849,3 +849,5 @@ like any noun.
 - Career looks: Earned (Skin Studio mark) → **Kiérdemelt**; engraved gun / clutch decal / MVP gold trim / jersey patch → **gravírozott fegyver / clutch-matrica / MVP arany díszítés / mezfelvarró**; World code / World seed → **Világkód / Világseed**
 - Career player stats: Aim / Reflexes / Nerve / Teamwork / Utility / Aggression → **Célzás / Reflexek / Idegek / Csapatjáték / Utility / Agresszió**; Team buttons Swap… / Bench… / Put in lineup… → **Csere… / Kispadra… / Felállásba…**; Real time badge lost → „Volt valós idejű”
 - Career claim: the page, menu and news say „Csalási vád”; filing it in a sentence is „óvás” (óvást tenni) — both fine together
+
+- (top-up) Add existing servers: nav Add one you already run → **Meglévő szerver hozzáadása**; Remove from this computer only → **Eltávolítás csak erről a számítógépről**; Look for servers → **Szerverek keresése**

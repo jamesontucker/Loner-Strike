@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Ça contient des caractères que la console du jeu n'accepte pas.",
     "theGameDidntAcceptLoner": "Le jeu n'a pas accepté le mot de passe console de Loner-Strike. Redémarre la map une fois."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}} : la Conversation IA ou des bots au micro tournent sur la machine. Réactive-les depuis la page du serveur si tu les veux ; d'ici là, ils restent tels quels.",
+    "alreadyAdded": "Il est déjà dans tes serveurs.",
+    "copyBroke": "La copie depuis la machine s'est interrompue ({{reason}}). Réessaie.",
+    "copying": "Copie de {{name}} depuis {{host}} ({{size}})",
+    "couldntLookOnMachine": "Impossible de chercher les serveurs sur la machine ({{details}}).",
+    "couldntSaveCopy": "Impossible d'enregistrer la copie du serveur sur cet ordinateur ({{reason}}).",
+    "filesLeftOut": "{{name}} : fichiers non copiés ici : {{count}} (logs, démos, très gros fichiers ou noms que cet ordinateur ne peut pas utiliser). Ils restent tels quels sur la machine.",
+    "folderThere": "Un dossier nommé {{id}} existe déjà dans le dossier des serveurs de cet ordinateur.",
+    "forgetOnlyRemote": "Seul un serveur sur une machine Linux peut être retiré de cet ordinateur uniquement.",
+    "idTaken": "Un autre de tes serveurs, {{name}}, a le même identifiant ({{id}}), donc celui-ci ne peut pas être ajouté aussi.",
+    "noPort": "Son service n'indique pas quel port il utilise.",
+    "noPython": "La machine n'a pas python3, nécessaire pour chercher les serveurs. Installe-le (sudo apt install python3), puis réessaie.",
+    "noRecord": "Le registre d'installation de Loner-Strike n'est pas dans son dossier, donc il ne peut pas être mis à jour d'ici.",
+    "notCounterStrike": "Ce n'est pas un serveur Counter-Strike 1.6 ou Condition Zero.",
+    "notThereNow": "{{id}} n'est plus sur la machine.",
+    "optionLeftOut": "{{name}} : l'option de lancement {{option}} n'est pas gardée (l'app ne peut pas la lancer comme option de lancement).",
+    "pickOne": "Choisis au moins un serveur à ajouter.",
+    "tooBig": "Son dossier est vide, ou trop gros pour être copié ici."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Vérifie d'abord les mises à jour.",
     "closeCounterStrikeComputer": "Ferme Counter-Strike sur l'ordinateur, puis lance le jeu.",

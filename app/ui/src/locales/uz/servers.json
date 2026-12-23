@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "«{{name}}» Loner-Strike’dan olib tashlansinmi? Uning jildi joyida qoladi.",
     "deleteStopsItAndDeletes": "«{{name}}» o‘chirilsinmi? U to‘xtatiladi va {{host}} mashinasidagi jildi o‘chiriladi. Mashinaning o‘zi esa provayderingizda, u yerda o‘chirmaguningizcha, ishlashda (va pul olishda) davom etadi.",
-    "deleteItsFolderMapsSettings": "«{{name}}» o‘chirilsinmi? Uning jildi, kartalari, sozlamalari va adminlari o‘chiriladi. O‘z o‘yiningizga tegilmaydi."
+    "deleteItsFolderMapsSettings": "«{{name}}» o‘chirilsinmi? Uning jildi, kartalari, sozlamalari va adminlari o‘chiriladi. O‘z o‘yiningizga tegilmaydi.",
+    "removeFromThisComputer": "«{{name}}» faqat shu kompyuterdan olib tashlansinmi? U {{host}} mashinasida avvalgidek ishlashda davom etadi, boshqa kompyuter esa uni «Mavjud serverni qo‘shish» orqali qo‘sha oladi."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "«{{name}}» noldan qayta qurilsinmi? Uning {{host}} mashinasidagi jildidagi hamma narsa (sozlamalari, adminlari, banlari, statistikasi va qo‘shilgan kartalari) o‘chiriladi va u yaratilgandagidek qaytadan sozlanadi. 5–15 daqiqa ketadi."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Qayta o‘rnatish uchun avval serverni to‘xtating.",
     "reinstallsExtra_one": "Metamod-P, AMX Mod X, ReGameDLL va undagi {{count}} ta qo‘shimcha rejim va qo‘shimchalarni qayta o‘rnatadi. Ishga tushmaydigan yoki modlarini yo‘qotgan serverni tuzatadi. Sozlamalar, adminlar va kartalar qoladi.",
     "reinstallsExtra_other": "Metamod-P, AMX Mod X, ReGameDLL va undagi {{count}} ta qo‘shimcha rejim va qo‘shimchalarni qayta o‘rnatadi. Ishga tushmaydigan yoki modlarini yo‘qotgan serverni tuzatadi. Sozlamalar, adminlar va kartalar qoladi.",
-    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL va o‘rnatilgan rejimlarni qayta o‘rnatadi. Ishga tushmaydigan yoki modlarini yo‘qotgan serverni tuzatadi. Sozlamalar, adminlar va kartalar qoladi."
+    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL va o‘rnatilgan rejimlarni qayta o‘rnatadi. Ishga tushmaydigan yoki modlarini yo‘qotgan serverni tuzatadi. Sozlamalar, adminlar va kartalar qoladi.",
+    "removeFromThisComputer": "Faqat shu kompyuterdan olib tashlash",
+    "removeFromThisComputerText": "Uni shu kompyuter ro‘yxatidan olib tashlaydi va shu kompyuterdagi nusxasini o‘chiradi. U {{host}} mashinasida avvalgidek ishlashda davom etadi. Boshqa kompyuterda uni «Mavjud serverni qo‘shish» orqali qo‘shing."
   },
   "console": {
     "consoleCopied": "Konsol nusxalandi.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Banlar, kartalar va plaginlaringiz o‘z holicha qoladi",
     "serverFolder": "Server jildi",
     "browse": "Ko‘rib chiqish",
-    "onAMacTheFolder": "Mac’da jild ishlashi uchun CrossOver bottle’i ichida bo‘lishi kerak. Linux VPS’dagi server uchun uning o‘rniga «Yangi server» tugmasidan foydalaning.",
+    "onAMacTheFolder": "Mac’da jild ishlashi uchun CrossOver bottle’i ichida bo‘lishi kerak.",
     "addServer": "Server qo‘shish",
     "cancel": "Bekor qilish",
     "addedMoved_one": "Qo‘shildi. {{count}} ta admin va VIP «Adminlar» sahifasiga o‘tkazildi.",
@@ -880,5 +883,48 @@
     "waiting": "Windows kutilmoqda…",
     "without": "Ruxsatsiz ishga tushirish",
     "failed": "Windows brandmauer qoidasini qo‘shmadi. Server baribir ishga tushadi."
+  },
+  "addExisting": {
+    "tip": "Loner-Strike allaqachon sozlagan server: Linux mashinasida (boshqa kompyuterdan yoki qayta o‘rnatishdan oldin yaratilgan) yoki shu kompyuterdagi jildda",
+    "whereItRuns": "Qayerda ishlaydi",
+    "onALinuxMachine": "Linux server (VPS)",
+    "inAFolderHere": "Shu kompyuterdagi jild"
+  },
+  "adoptServers": {
+    "intro": "Loner-Strike boshqa kompyuterdan yoki siz qayta o‘rnatishingizdan oldin Linux mashinasida sozlagan serverlar uchun: ularni o‘sha yerdan topadi va qanday bo‘lsa, shundayligicha bu yerga qo‘shadi. Hech narsa qaytadan sozlanmaydi.",
+    "userInfo": "Loner-Strike serverlarni sozlaganda kirgan akkaunt (ko‘pincha cs, ubuntu yoki root). Serverlar shu akkauntning loner-strike jildida turadi.",
+    "lookForServers": "Serverlarni qidirish",
+    "lookingShort": "Qidirilmoqda…",
+    "looking": "Serverlar qidirilmoqda: {{host}}…",
+    "lookReadsOnly": "Faqat o‘qiydi: mashinada hech narsa o‘zgarmaydi.",
+    "couldntLook": "Mashinada serverlarni qidirib bo‘lmadi.",
+    "foundOn_one": "{{host}} mashinasida {{count}} ta server topildi",
+    "foundOn_other": "{{host}} mashinasida {{count}} ta server topildi",
+    "noneOn": "{{host}} mashinasida Loner-Strike serverlari yo‘q",
+    "noneWhy": "Loner-Strike shu akkauntning loner-strike/servers jildidan lonerstrike xizmati bor serverlarni qidirdi. Agar serverlar boshqa akkaunt ostida ishlasa, o‘sha akkaunt bilan kiring.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "ishlamoqda",
+    "stopped": "to‘xtatilgan",
+    "olderVersion": "Eskiroq Loner-Strike yaratgan: qo‘shilgandan keyin bu versiyaga yangilash taklif qilinadi.",
+    "whatHappens": "Nima bo‘ladi",
+    "willList": "Ular bu yerdagi serverlaringiz qatoriga o‘sha nomlar, portlar va ID’lar bilan qo‘shiladi hamda sozlamalari, adminlari, parollari, kartalar rotatsiyasi va plaginlarini saqlab qoladi.",
+    "willCopy": "Ularning fayllari shu kompyuterga nusxalanadi (taxminan {{size}}) va Loner-Strike bundan buyon ularni mashina bilan bir xil holatda ushlab turadi.",
+    "keepsRunning": "Nusxalanayotganda ular ishlashda davom etadi. O‘yinchilar sezmaydi.",
+    "thenUpdate": "So‘ng bu versiyaga yangilanish: u hech kim o‘ynamayotganda o‘zi o‘rnatiladi (har bir serverning «Holat» varag‘idagi «Hech kim o‘ynamayotganda o‘zi yangilansin» tugmachasi) yoki «Hozir yangilash» tugmasini bosing. U serverni bir necha daqiqaga to‘xtatadi.",
+    "wontHappen": "Nima bo‘lmaydi",
+    "noNewServers": "Yangi server yaratilmaydi va Valve serveri qayta yuklab olinmaydi.",
+    "noMachineChanges": "Hozir mashinada hech narsa o‘zgarmaydi: na serverlar, na ularning fayllari, na mashinaning brandmaueri, na boshqa dasturlari.",
+    "noMachineChangesOlder": "Hech bir server qayta ishga tushirilmaydi, ularning o‘yin fayllari va mashinaning brandmaueri o‘z holicha qoladi. Bir daqiqa ichida Loner-Strike o‘zi qarab turgan har bir mashinadagidek, u yerda ularni ishlatadigan narsalarni bu versiyaga keltiradi: ularning xizmat fayllari, o‘z yordamchi dasturlari va bu versiya fayllaridagi sozlamalari. Qolgani yangilanishni kutadi.",
+    "websiteStays": "Mashinadagi veb-sayt holat sahifasi avvalgidek ishlashda davom etadi. Bu yerdagi Loner-Strike uni o‘zgartirmaydi.",
+    "aiStays": "Mashinadagi «AI bilan suhbat» va bot ovozlari o‘z holicha qoldiriladi. Ularni shu yerdan boshqarish uchun server sahifasidan qayta yoqing.",
+    "otherComputer": "Agar boshqa kompyuter ro‘yxatida bu serverlar hali bo‘lsa, ularni o‘sha yerda «O‘chirish» bilan emas, «Faqat shu kompyuterdan olib tashlash» tugmasi bilan (serverning «Holat» varag‘ida) olib tashlang: «O‘chirish» ularni mashinada ham o‘chiradi. Ikki kompyuter har biri o‘z nusxasini yuborgan bo‘lardi.",
+    "addThem_one": "{{count}} ta serverni qo‘shish",
+    "addThem_other": "{{count}} ta serverni qo‘shish",
+    "adding": "Qo‘shilmoqda…",
+    "lookAgain": "Qayta qidirish",
+    "copyingTitle_one": "{{host}} mashinasidan {{count}} ta server nusxalanmoqda…",
+    "copyingTitle_other": "{{host}} mashinasidan {{count}} ta server nusxalanmoqda…",
+    "added_one": "{{count}} ta server qo‘shildi.",
+    "added_other": "{{count}} ta server qo‘shildi."
   }
 }

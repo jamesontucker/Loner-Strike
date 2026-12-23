@@ -870,3 +870,4 @@ handles, cups, sponsors, sites, IRC channels) stay untranslated (career-names.md
 - Locker room fx chips: {{who}} never sentence-initial ("A {{who}} le caes mejor", "Sube la moral de {{who}}"); fx.someone → "esa persona" (app-04)
 - overview renamed radar (overview tool, 2.0) → radar ("Tiene radar", "Crear radar", "radar (overview)" once in a sentence); the overview key stays "la tecla del overview" (app-05)
 - Named bots stats Aim / Reflexes / Aggression / Teamwork → Puntería / Reflejos / Agresividad / Trabajo en equipo; BotProfile.db field names (Skill, ReactionTime, Aggression, Teamwork, Default) kept (app-05)
+- (top-up) Add existing / adopt servers: Add one you already run = "Agregar uno que ya tienes" (shipped label, also nav); Remove from this computer only = "Quitar solo de esta computadora"; Look for servers = "Buscar servidores"; Where it runs = "Dónde corre"

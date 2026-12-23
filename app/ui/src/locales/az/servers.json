@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "«{{name}}» serveri Loner-Strike-dan çıxarılsın? Qovluğu olduğu yerdə qalır.",
     "deleteStopsItAndDeletes": "«{{name}}» serveri silinsin? Dayandırılır və {{host}} üzərindəki qovluğu silinir. Siz onu provayderdə silənə qədər maşının özü işləməyə (və pul tutmağa) davam edir.",
-    "deleteItsFolderMapsSettings": "«{{name}}» serveri silinsin? Qovluğu, xəritələri, ayarları və adminləri silinir. Öz oyununuza toxunulmur."
+    "deleteItsFolderMapsSettings": "«{{name}}» serveri silinsin? Qovluğu, xəritələri, ayarları və adminləri silinir. Öz oyununuza toxunulmur.",
+    "removeFromThisComputer": "«{{name}}» serveri yalnız bu kompüterdən çıxarılsın? O, {{host}} ünvanında olduğu kimi işləməyə davam edir, başqa kompüter isə onu «Artıq işlətdiyiniz serveri əlavə et» ilə əlavə edə bilər."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "«{{name}}» serveri sıfırdan qurulsun? {{host}} üzərindəki qovluğunda olan hər şey (ayarlar, adminlər, banlar, statistika və ona əlavə olunan xəritələr) silinir və server yaratdığınız vaxtkı kimi yenidən qurulur. 5-15 dəqiqə çəkir."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Yenidən quraşdırmaq üçün əvvəlcə serveri dayandırın.",
     "reinstallsExtra_one": "Metamod-P, AMX Mod X, ReGameDLL və serverdəki {{count}} əlavə rejimi və əlavələri yenidən quraşdırır. Başlamayan və ya modlarını itirmiş serveri düzəldir. Ayarlar, adminlər və xəritələr qalır.",
     "reinstallsExtra_other": "Metamod-P, AMX Mod X, ReGameDLL və serverdəki {{count}} əlavə rejimi və əlavələri yenidən quraşdırır. Başlamayan və ya modlarını itirmiş serveri düzəldir. Ayarlar, adminlər və xəritələr qalır.",
-    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL və daxili rejimləri yenidən quraşdırır. Başlamayan və ya modlarını itirmiş serveri düzəldir. Ayarlar, adminlər və xəritələr qalır."
+    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL və daxili rejimləri yenidən quraşdırır. Başlamayan və ya modlarını itirmiş serveri düzəldir. Ayarlar, adminlər və xəritələr qalır.",
+    "removeFromThisComputer": "Yalnız bu kompüterdən çıxar",
+    "removeFromThisComputerText": "Serveri bu kompüterin siyahısından çıxarır və bu kompüterdəki surətini silir. O, {{host}} ünvanında olduğu kimi işləməyə davam edir. Başqa kompüterdə onu «Artıq işlətdiyiniz serveri əlavə et» ilə əlavə edin."
   },
   "console": {
     "consoleCopied": "Konsol kopyalandı.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Banlar, xəritələr və plaginləriniz olduğu kimi qalır",
     "serverFolder": "Server qovluğu",
     "browse": "Bax",
-    "onAMacTheFolder": "Mac-da qovluq işləyə bilməsi üçün CrossOver bottle-ının içində olmalıdır. Linux VPS-dəki server üçün «Yeni server» istifadə edin.",
+    "onAMacTheFolder": "Mac-da qovluq işləyə bilməsi üçün CrossOver bottle-ının içində olmalıdır.",
     "addServer": "Server əlavə et",
     "cancel": "Ləğv et",
     "addedMoved_one": "Əlavə olundu. {{count}} admin və VIP «Adminlər» səhifəsinə köçdü.",
@@ -880,5 +883,48 @@
     "waiting": "Windows gözlənilir…",
     "without": "Qaydasız başlat",
     "failed": "Windows firewall qaydasını əlavə etmədi. Server yenə də başlayır."
+  },
+  "addExisting": {
+    "tip": "Loner-Strike-ın artıq qurduğu server: Linux maşınında (başqa kompüterdən və ya yenidən quraşdırmadan əvvəl yaradılmış) və ya bu kompüterdəki qovluqda",
+    "whereItRuns": "Harada işləyir",
+    "onALinuxMachine": "Linux server (VPS)",
+    "inAFolderHere": "Bu kompüterdəki qovluq"
+  },
+  "adoptServers": {
+    "intro": "Loner-Strike-ın başqa kompüterdən və ya siz yenidən quraşdırmadan əvvəl Linux maşınında qurduğu serverlər üçün: onları orada tapır və olduğu kimi bura əlavə edir. Heç nə yenidən qurulmur.",
+    "userInfo": "Loner-Strike-ın serverləri qurarkən daxil olduğu hesab (adətən cs, ubuntu və ya root). Serverlər həmin hesabın loner-strike qovluğundadır.",
+    "lookForServers": "Serverləri axtar",
+    "lookingShort": "Axtarılır…",
+    "looking": "{{host}} üzərində serverlər axtarılır…",
+    "lookReadsOnly": "Yalnız oxuyur: maşında heç nə dəyişmir.",
+    "couldntLook": "Maşında serverləri axtarmaq alınmadı.",
+    "foundOn_one": "{{host}} üzərində tapılan serverlər: {{count}}",
+    "foundOn_other": "{{host}} üzərində tapılan serverlər: {{count}}",
+    "noneOn": "{{host}} üzərində Loner-Strike serveri yoxdur",
+    "noneWhy": "Loner-Strike bu hesabın loner-strike/servers qovluğunda lonerstrike xidməti olan serverləri axtardı. Serverlər başqa hesab altında işləyirsə, həmin hesabla daxil olun.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "işləyir",
+    "stopped": "dayanıb",
+    "olderVersion": "Köhnə Loner-Strike ilə yaradılıb: əlavə olunandan sonra bu versiyaya yeniləmə təklif olunur.",
+    "whatHappens": "Nə baş verir",
+    "willList": "Onlar buradakı serverlərinizə eyni adlar, portlar və id-lərlə qoşulur, ayarlarını, adminlərini, parollarını, xəritə rotasiyalarını və pluginlərini saxlayır.",
+    "willCopy": "Onların faylları bu kompüterə kopyalanır (təxminən {{size}}), və Loner-Strike bundan sonra onları maşınla sinxron saxlayır.",
+    "keepsRunning": "Kopyalanarkən işləməyə davam edirlər. Oyunçular heç nə hiss etmir.",
+    "thenUpdate": "Sonra bu versiyaya yeniləmə gəlir: heç kim oynamayanda özü quraşdırılır (hər serverin «Ümumi baxış» bölməsindəki avtomatik yeniləmə), ya da «İndi yenilə» düyməsini basın. Serveri bir neçə dəqiqəlik dayandırır.",
+    "wontHappen": "Nə baş vermir",
+    "noNewServers": "Yeni server yaradılmır və Valve-in serveri yenidən yüklənmir.",
+    "noMachineChanges": "İndi maşında heç nə dəyişmir: nə serverlər, nə onların faylları, nə firewall, nə də digər proqramlar.",
+    "noMachineChangesOlder": "Heç bir server yenidən başladılmır, oyun faylları və maşının firewall-u olduğu kimi qalır. Bir dəqiqə ərzində Loner-Strike, baxdığı hər maşında olduğu kimi, onları işlətmək üçün istifadə etdiyi şeyləri orada bu versiyaya gətirir: xidmət faylları, köməkçi proqramları və bu versiyanın fayllarındakı ayarlar. Qalanı yeniləməni gözləyir.",
+    "websiteStays": "Maşındakı saytın status səhifəsi olduğu kimi işləməyə davam edir. Buradakı Loner-Strike onu dəyişmir.",
+    "aiStays": "Maşındakı «AI ilə söhbət» funksiyası və bot səsləri olduğu kimi qalır. Onları buradan idarə etmək üçün serverin səhifəsindən yenidən yandırın.",
+    "otherComputer": "Başqa kompüterin siyahısında bu serverlər hələ də varsa, onları orada «Yalnız bu kompüterdən çıxar» ilə çıxarın (serverin «Sağlamlıq» bölməsində), «Sil» ilə yox: «Sil» onları maşında da silir. İki kompüter olsa, hər biri öz surətini göndərər.",
+    "addThem_one": "{{count}} server əlavə et",
+    "addThem_other": "{{count}} server əlavə et",
+    "adding": "Əlavə olunur…",
+    "lookAgain": "Yenidən axtar",
+    "copyingTitle_one": "{{host}} üzərindən {{count}} server kopyalanır…",
+    "copyingTitle_other": "{{host}} üzərindən {{count}} server kopyalanır…",
+    "added_one": "{{count}} server əlavə olundu.",
+    "added_other": "{{count}} server əlavə olundu."
   }
 }

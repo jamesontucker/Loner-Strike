@@ -711,18 +711,18 @@
   "irc": {
     "start": {
       "0": "Sekarang berbual di #{{chan}}",
-      "1": "topik: “scrim minggu ni vs sauna rush. match ahad vs night shift. DATANG ON TIME (nap)”",
+      "1": "topik: “scrim minggu ni vs {{scrim}}. match ahad vs {{match}}. DATANG ON TIME ({{late}})”",
       "2": "sape asyik tukar password server",
       "3": "aku. aku lupa so aku buat baru",
       "4": "apa yang baru tu",
       "5": "lupa",
       "6": "ada kat sticky dalam forum",
       "7": "masa beta takde password pun",
-      "8": "Sable telah masuk",
+      "8": "{{name}} telah masuk",
       "9": "sori lambat",
       "10": "practice esok la",
       "11": "so aku awal la ni",
-      "12": "kita ada plan tak untuk night shift",
+      "12": "kita ada plan tak untuk {{match}}",
       "13": "ada. tembak diorang"
     },
     "scrimChan": {
@@ -1673,8 +1673,8 @@
       "group": "Anda tersingkir di peringkat kumpulan."
     },
     "irc": {
-      "cupIn": "kita masuk {{cup}}!! empat klan, pemenang terbang ke final dunia",
-      "flyOut": "FINAL DUNIA. kita pergi. sape2 tolong cari passport",
+      "cupIn": "kita masuk {{cup}}!! empat klan, pemenang terbang ke {{worldLan}}",
+      "flyOut": "KITA PERGI. {{worldLan}}!! sape2 tolong cari passport",
       "cupDone": {
         "won": "KITA MENANG {{cup}}!!! ${{prize}} dan trofi, dan tiket kapal terbang",
         "final": "kalah final {{cup}}. tapi dapat ${{prize}}. gg",
@@ -4884,6 +4884,8 @@
     "history": "Hentian",
     "after": "Selepas round {{round}}",
     "before": "Sebelum round pertama",
+    "tryAfter": "Cubaan {{try}}, selepas round {{round}}",
+    "tryBefore": "Cubaan {{try}}, sebelum round pertama",
     "short": {
       "crash": "game crash",
       "hang": "game hang",

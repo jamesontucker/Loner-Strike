@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Are caractere pe care consola jocului nu le acceptă.",
     "theGameDidntAcceptLoner": "Jocul n-a acceptat parola RCON a lui Loner-Strike. Repornește harta o dată."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: Conversația AI sau vocile boților rulează pe mașină. Pornește-le din nou din pagina serverului dacă le vrei; până atunci rămân cum sunt.",
+    "alreadyAdded": "E deja printre serverele tale.",
+    "copyBroke": "Copierea de pe mașină s-a întrerupt ({{reason}}). Încearcă din nou.",
+    "copying": "Se copiază {{name}} de pe {{host}} ({{size}})",
+    "couldntLookOnMachine": "Nu s-au putut căuta servere pe mașină ({{details}}).",
+    "couldntSaveCopy": "Nu s-a putut salva copia serverului pe acest computer ({{reason}}).",
+    "filesLeftOut": "{{name}}: fișiere necopiate aici: {{count}} (loguri, demo-uri, fișiere foarte mari sau nume pe care acest computer nu le poate folosi). Rămân pe mașină așa cum sunt.",
+    "folderThere": "Un folder numit {{id}} există deja în folderul de servere al acestui computer.",
+    "forgetOnlyRemote": "Doar un server de pe o mașină Linux poate fi eliminat numai de pe acest computer.",
+    "idTaken": "Alt server de-al tău, {{name}}, are același id ({{id}}), deci acesta nu mai poate fi adăugat.",
+    "noPort": "Serviciul lui nu spune ce port folosește.",
+    "noPython": "Mașina nu are python3, de care e nevoie ca să caute servere. Instalează-l (sudo apt install python3), apoi încearcă din nou.",
+    "noRecord": "Evidența Loner-Strike despre ce e instalat nu e în folderul lui, deci nu poate fi actualizat de aici.",
+    "notCounterStrike": "Nu e un server de Counter-Strike 1.6 sau Condition Zero.",
+    "notThereNow": "{{id}} nu mai e pe mașină.",
+    "optionLeftOut": "{{name}}: opțiunea de pornire {{option}} nu se păstrează (aplicația nu o poate folosi ca opțiune de pornire).",
+    "pickOne": "Alege cel puțin un server de adăugat.",
+    "tooBig": "Folderul lui e gol sau prea mare ca să fie copiat aici."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Caută întâi actualizări.",
     "closeCounterStrikeComputer": "Închide Counter-Strike pe calculator, apoi pornește jocul.",

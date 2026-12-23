@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Obsahuje znaky, ktoré konzola hry nezvládne.",
     "theGameDidntAcceptLoner": "Hra neprijala heslo konzoly od Loner-Strike. Raz reštartuj mapu."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: na stroji beží AI konverzácia alebo hlasy botov. Ak ich chceš, zapni ich znova na stránke servera; dovtedy ostanú, ako sú.",
+    "alreadyAdded": "Už je medzi tvojimi servermi.",
+    "copyBroke": "Kopírovanie zo stroja sa prerušilo ({{reason}}). Skús to znova.",
+    "copying": "Kopírovanie servera {{name}} z {{host}} ({{size}})",
+    "couldntLookOnMachine": "Na stroji sa nepodarilo hľadať servery ({{details}}).",
+    "couldntSaveCopy": "Kópiu servera sa nepodarilo uložiť na tento počítač ({{reason}}).",
+    "filesLeftOut": "{{name}}: niektoré súbory sa sem neskopírovali ({{count}}: logy, demá, veľmi veľké súbory alebo názvy, ktoré tento počítač nevie použiť). Ostávajú na stroji, ako sú.",
+    "folderThere": "V priečinku serverov na tomto počítači už je priečinok s názvom {{id}}.",
+    "forgetOnlyRemote": "Len z tohto počítača sa dá odobrať iba server na linuxovom stroji.",
+    "idTaken": "Iný tvoj server, {{name}}, má rovnaké ID ({{id}}), takže tento sa nedá pridať.",
+    "noPort": "Jeho služba neuvádza, aký port používa.",
+    "noPython": "Na stroji chýba python3, ktorý hľadanie serverov potrebuje. Nainštaluj ho (sudo apt install python3) a skús to znova.",
+    "noRecord": "Záznam Loner-Strike o tom, čo je nainštalované, nie je v jeho priečinku, takže sa odtiaľto nedá aktualizovať.",
+    "notCounterStrike": "Nie je to server Counter-Strike 1.6 ani Condition Zero.",
+    "notThereNow": "Server {{id}} už na stroji nie je.",
+    "optionLeftOut": "{{name}}: štartovacia voľba {{option}} sa nezachová (aplikácia ju nevie použiť ako štartovaciu voľbu).",
+    "pickOne": "Vyber aspoň jeden server na pridanie.",
+    "tooBig": "Jeho priečinok je prázdny alebo príliš veľký na skopírovanie sem."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Najprv skontroluj aktualizácie.",
     "closeCounterStrikeComputer": "Zatvor Counter-Strike na počítači a potom spusti hru.",

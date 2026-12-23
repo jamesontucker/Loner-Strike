@@ -718,18 +718,18 @@
   "irc": {
     "start": {
       "0": "Keskustelet nyt kanavalla #{{chan}}",
-      "1": "Aihe on ”scrimi tällä viikolla vs sauna rush. matsi sunnuntaina vs night shift. OLKAA AJOISSA (nap)”",
+      "1": "Aihe on ”scrimi tällä viikolla vs {{scrim}}. matsi sunnuntaina vs {{match}}. OLKAA AJOISSA ({{late}})”",
       "2": "kuka vaihtaa koko ajan servun salasanaa",
       "3": "mä. unohin sen ni tein uuden",
       "4": "mikä se uus on",
       "5": "unohdin",
       "6": "se on foorumilla stickyssä",
       "7": "betassa ei tarvinnu salasanoja",
-      "8": "Sable on liittynyt kanavalle",
+      "8": "{{name}} on liittynyt kanavalle",
       "9": "sori myöhässä",
       "10": "treenit on huomenna",
       "11": "sit oon etuajassa",
-      "12": "onks meil joku plääni night shift -matsiin",
+      "12": "onks meil joku plääni matsiin vs {{match}}",
       "13": "on. ammutaan ne"
     },
     "scrimChan": {
@@ -1684,8 +1684,8 @@
       "group": "Putosit lohkovaiheessa."
     },
     "irc": {
-      "cupIn": "me ollaan mukana: {{cup}}!! neljä klaania, voittaja lentää maailmanfinaaleihin",
-      "flyOut": "MAAILMANFINAALIT. me lähetään. joku etsikää passit",
+      "cupIn": "me ollaan mukana: {{cup}}!! neljä klaania, voittaja lentää LAN-turnaukseen {{worldLan}}",
+      "flyOut": "ME LÄHETÄÄN. LAN-turnaus {{worldLan}}!! joku ettii passit",
       "cupDone": {
         "won": "ME VOITETTIIN: {{cup}}!!! {{prize}} $ ja pokaali, ja lentoliput",
         "final": "hävittiin finaali ({{cup}}). {{prize}} $ kuitenki. gg",
@@ -4945,6 +4945,8 @@
     "history": "Keskeytykset",
     "after": "Kierroksen {{round}} jälkeen",
     "before": "Ennen ensimmäistä kierrosta",
+    "tryAfter": "Yritys {{try}}, kierroksen {{round}} jälkeen",
+    "tryBefore": "Yritys {{try}}, ennen ensimmäistä kierrosta",
     "short": {
       "crash": "peli kaatui",
       "hang": "peli jumittui",

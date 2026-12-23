@@ -616,3 +616,4 @@ stay untranslated (career-names.md). pt-PT, not pt-BR: equipa, ecrã, telemóvel
 - Bot chat, Locker room/memory slots that arrive in English ({said}, {ask}, {moment_when}): framed as «no irc: {said}», «hoje faço isso: {ask}»; {moment_when} left out; maps as «em {moment_map}» (no contracted article)
 - named bot (People › Named bots) → **bot com nome** (tab «Bots com nome»); hobby → **passatempo** (tab «Passatempos», as shipped people.json)
 - Zombie Plague ammo packs → **ammo packs** (kept English, as the mod prints them); jump throw / lineup / Playbook / sparring stay English
+- (top-up) Add existing servers: nav Add one you already run → **Adicionar um que já tens a correr**; Remove from this computer only → **Remover só deste computador**; start option (server) = opção de arranque; plan you can call = planos que podes chamar

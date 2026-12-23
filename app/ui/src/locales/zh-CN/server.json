@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "里面有游戏控制台无法接受的字符。",
     "theGameDidntAcceptLoner": "游戏没有接受 Loner-Strike 的控制台密码。重启一次地图。"
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}：机器上运行着 AI 对话或机器人语音。想要的话，在服务器页面上重新打开它们；在那之前保持原样。",
+    "alreadyAdded": "它已经在你的服务器里了。",
+    "copyBroke": "从机器复制时中断了（{{reason}}）。请再试一次。",
+    "copying": "正在从 {{host}} 复制 {{name}}（{{size}}）",
+    "couldntLookOnMachine": "无法在机器上查找服务器（{{details}}）。",
+    "couldntSaveCopy": "无法在这台电脑上保存服务器的副本（{{reason}}）。",
+    "filesLeftOut": "{{name}}：有 {{count}} 个文件没有复制过来（日志、demo、特别大的文件，或这台电脑用不了的文件名）。它们原样留在机器上。",
+    "folderThere": "这台电脑的服务器文件夹里已经有一个叫 {{id}} 的文件夹。",
+    "forgetOnlyRemote": "只有 Linux 机器上的服务器才能只从这台电脑移除。",
+    "idTaken": "你的另一个服务器 {{name}} 用的是同一个 id（{{id}}），所以这个不能再添加。",
+    "noPort": "它的服务没有写明用哪个端口。",
+    "noPython": "这台机器没有 python3，查找服务器需要它。请先安装（sudo apt install python3），然后再试一次。",
+    "noRecord": "Loner-Strike 的安装记录不在它的文件夹里，所以没法从这里更新。",
+    "notCounterStrike": "它不是 Counter-Strike 1.6 或 Condition Zero 服务器。",
+    "notThereNow": "{{id}} 已经不在机器上了。",
+    "optionLeftOut": "{{name}}：启动选项 {{option}} 没有保留（应用无法把它作为启动选项运行）。",
+    "pickOne": "至少选一个要添加的服务器。",
+    "tooBig": "它的文件夹是空的，或者太大，没法复制到这里。"
+  },
   "appApi": {
     "checkForUpdatesFirst": "请先检查更新。",
     "closeCounterStrikeComputer": "先关闭电脑上的 Counter-Strike，再开始游戏。",

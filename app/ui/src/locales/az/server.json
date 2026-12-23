@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Burada oyunun konsolunun qəbul etmədiyi simvollar var.",
     "theGameDidntAcceptLoner": "Oyun Loner-Strike-ın konsol parolunu qəbul etmədi. Xəritəni bir dəfə restart edin."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: maşında «AI ilə söhbət» və ya bot səsləri işləyir. İstəsəniz, serverin səhifəsindən yenidən yandırın; o vaxta qədər olduğu kimi qalır.",
+    "alreadyAdded": "Artıq serverlərinizin arasındadır.",
+    "copyBroke": "Maşından kopyalama yarımçıq kəsildi ({{reason}}). Yenidən cəhd edin.",
+    "copying": "{{name}} serveri {{host}} üzərindən kopyalanır ({{size}})",
+    "couldntLookOnMachine": "Maşında serverləri axtarmaq alınmadı ({{details}}).",
+    "couldntSaveCopy": "Serverin surətini bu kompüterdə saxlamaq alınmadı ({{reason}}).",
+    "filesLeftOut": "{{name}}: bura kopyalanmayan fayllar: {{count}} (loglar, demolar, çox böyük fayllar və ya bu kompüterin işlədə bilmədiyi adlar). Onlar maşında olduğu kimi qalır.",
+    "folderThere": "Bu kompüterin serverlər qovluğunda artıq {{id}} adlı qovluq var.",
+    "forgetOnlyRemote": "Yalnız Linux maşınındakı serveri təkcə bu kompüterdən çıxarmaq olar.",
+    "idTaken": "Başqa serverinizin ({{name}}) id-si eynidir ({{id}}), ona görə bunu da əlavə etmək olmur.",
+    "noPort": "Onun xidməti hansı portu işlətdiyini demir.",
+    "noPython": "Maşında python3 yoxdur, serverləri axtarmaq üçün isə o lazımdır. Onu quraşdırın (sudo apt install python3), sonra yenidən cəhd edin.",
+    "noRecord": "Loner-Strike-ın nəyin quraşdırıldığı barədə qeydi öz qovluğunda yoxdur, ona görə onu buradan yeniləmək olmur.",
+    "notCounterStrike": "Bu, Counter-Strike 1.6 və ya Condition Zero serveri deyil.",
+    "notThereNow": "{{id}} artıq maşında yoxdur.",
+    "optionLeftOut": "{{name}}: {{option}} başlatma parametri saxlanmır (tətbiq onu başlatma parametri kimi işlədə bilmir).",
+    "pickOne": "Əlavə etmək üçün ən azı bir server seçin.",
+    "tooBig": "Onun qovluğu boşdur və ya bura kopyalamaq üçün çox böyükdür."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Əvvəlcə yeniləmələri yoxlayın.",
     "closeCounterStrikeComputer": "Kompüterdə Counter-Strike-ı bağlayın, sonra oyunu başladın.",

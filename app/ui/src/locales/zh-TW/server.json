@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "其中有遊戲主控台無法接受的字元。",
     "theGameDidntAcceptLoner": "遊戲不接受 Loner-Strike 的主控台密碼。請重開一次地圖。"
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}：主機上有在執行 AI 對話或機器人語音。想用的話，到伺服器頁面重新開啟；在那之前維持原樣。",
+    "alreadyAdded": "它已經在你的伺服器裡了。",
+    "copyBroke": "從主機複製時中斷了（{{reason}}）。請再試一次。",
+    "copying": "正在從 {{host}} 複製 {{name}}（{{size}}）",
+    "couldntLookOnMachine": "無法在主機上尋找伺服器（{{details}}）。",
+    "couldntSaveCopy": "無法在這台電腦上儲存伺服器的副本（{{reason}}）。",
+    "filesLeftOut": "{{name}}：有 {{count}} 個檔案沒有複製過來（記錄檔、demo、特別大的檔案，或這台電腦不能用的檔名）。它們原封不動留在主機上。",
+    "folderThere": "這台電腦的伺服器資料夾裡已經有一個叫 {{id}} 的資料夾。",
+    "forgetOnlyRemote": "只有 Linux 主機上的伺服器才能只從這台電腦移除。",
+    "idTaken": "你的另一個伺服器 {{name}} 用的是同一個 id（{{id}}），所以這個不能再加入。",
+    "noPort": "它的服務沒有寫明用哪個連接埠。",
+    "noPython": "這台主機沒有 python3，尋找伺服器需要它。請先安裝（sudo apt install python3），再試一次。",
+    "noRecord": "Loner-Strike 的安裝紀錄不在它的資料夾裡，所以沒辦法從這裡更新。",
+    "notCounterStrike": "它不是 Counter-Strike 1.6 或 Condition Zero 伺服器。",
+    "notThereNow": "{{id}} 已經不在主機上了。",
+    "optionLeftOut": "{{name}}：啟動選項 {{option}} 沒有保留（App 無法把它當成啟動選項執行）。",
+    "pickOne": "至少選一個要加入的伺服器。",
+    "tooBig": "它的資料夾是空的，或太大沒辦法複製到這裡。"
+  },
   "appApi": {
     "checkForUpdatesFirst": "請先檢查更新。",
     "closeCounterStrikeComputer": "請先關閉電腦上的 Counter-Strike，再開始遊戲。",

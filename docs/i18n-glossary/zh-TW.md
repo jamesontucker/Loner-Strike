@@ -430,3 +430,4 @@ Settled while translating (translators append one line each below):
 - (app-05) Named bots → 指定機器人 · hubs Create / Library → 創作 / 資源庫 · Jump to → 跳至 · radar (overview, 2.0 wording) → 雷達圖（俯視圖 in parentheses） · sparring side (Practice) → 陪練方 · Era demos → 當年錄影 · off-night → 場外練習 (as coop)
 - (app-05) Locker room IRC: sets away → 「* X 設定離開：…」 · topic changed → 「* 主題已變更：「…」」 · smurf → 小號 · ace → ACE · Mic spam (Looks/People) → 麥霸
 - (lead, after validators) Map extras → 地圖附加功能 · spare ammo → 備用彈藥 (as shipped nodes) · Rotator → 轉點手 · stock weapon → 原版武器 · path corner → 路徑角點 (路徑點 = bot waypoint) · Timings → 跑圖時間 · freekill → 濫殺 · guestbook and shoutbox are the same clan-site board: 留言板
+- (top-6) Add existing servers: Remove from this computer only → 只從這台電腦移除 · look for servers (adopt) → 尋找伺服器 · Where it runs → 執行位置 · quoted Add one you already run = shipped 「加入你已在執行的伺服器」

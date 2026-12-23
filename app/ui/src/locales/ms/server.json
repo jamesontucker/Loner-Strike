@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Ada aksara yang tidak boleh diterima oleh konsol game.",
     "theGameDidntAcceptLoner": "Game tidak menerima kata laluan konsol Loner-Strike. Restart map sekali."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: Perbualan AI atau suara bot berjalan di mesin itu. Hidupkan semula dari halaman server jika anda mahu; sehingga itu ia dibiarkan seperti sedia ada.",
+    "alreadyAdded": "Ia sudah ada dalam senarai server anda.",
+    "copyBroke": "Salinan dari mesin itu terputus ({{reason}}). Cuba lagi.",
+    "copying": "Menyalin {{name}} dari {{host}} ({{size}})",
+    "couldntLookOnMachine": "Tidak dapat mencari server di mesin itu ({{details}}).",
+    "couldntSaveCopy": "Gagal menyimpan salinan server di komputer ini ({{reason}}).",
+    "filesLeftOut": "{{name}}: {{count}} fail tidak disalin ke sini (log, demo, fail yang sangat besar atau nama yang komputer ini tidak boleh guna). Fail itu kekal di mesin seperti sedia ada.",
+    "folderThere": "Folder bernama {{id}} sudah ada dalam folder server komputer ini.",
+    "forgetOnlyRemote": "Hanya server di mesin Linux boleh dibuang dari komputer ini sahaja.",
+    "idTaken": "Satu lagi server anda, {{name}}, ada id yang sama ({{id}}), jadi yang ini tidak boleh ditambah juga.",
+    "noPort": "Service-nya tidak menyatakan port yang digunakan.",
+    "noPython": "Mesin itu tiada python3, yang diperlukan untuk mencari server. Pasang dulu (sudo apt install python3), kemudian cuba lagi.",
+    "noRecord": "Rekod Loner-Strike tentang apa yang dipasang tiada dalam foldernya, jadi ia tidak boleh dikemas kini dari sini.",
+    "notCounterStrike": "Ini bukan server Counter-Strike 1.6 atau Condition Zero.",
+    "notThereNow": "{{id}} sudah tiada di mesin itu.",
+    "optionLeftOut": "{{name}}: pilihan permulaan {{option}} tidak disimpan (aplikasi tidak boleh menjalankannya sebagai pilihan permulaan).",
+    "pickOne": "Pilih sekurang-kurangnya satu server untuk ditambah.",
+    "tooBig": "Foldernya kosong, atau terlalu besar untuk disalin ke sini."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Semak kemas kini dahulu.",
     "closeCounterStrikeComputer": "Tutup Counter-Strike di komputer, kemudian mula game.",

@@ -745,3 +745,4 @@ tabs, sentences, server.json, Studio nodes, loner_fr.txt. Same tu, typography an
 - Practice: Review tab → **Analyse**; Rethrow → **Relancer**; Path preview → **Aperçu de trajectoire**
 - Mic spam (Looks section) → **Spam micro**; sound clips → **extraits sonores**; By personality → **Selon la personnalité**
 - Builders / trap terrorist / runners (BB, Deathrun notes) → **constructeurs / terroriste des pièges / coureurs**
+- (top-up) Add existing / adopt servers: Add one you already run = « Ajouter un serveur que tu fais déjà tourner » (shipped label, also nav); Remove from this computer only = « Retirer de cet ordinateur seulement »; Look for servers = « Chercher les serveurs »; Where it runs = « Où il tourne »

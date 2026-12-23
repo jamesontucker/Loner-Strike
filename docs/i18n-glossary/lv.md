@@ -814,3 +814,4 @@ One word per thing (docs/i18n-glossary/terms-2.0.md). Career stays „Career” 
 | named bots (bot people) / bring in | boti ar vārdiem / ielādēt (as people:named.bring „Ielādēt botus”; Career "bring a roster" may say ievest) |
 | info_compile_parameters keys Map (BSP), Brushes (CSG), value Normal | stay English (FGD entity fields): „Map (BSP)” uz „Normal” |
 | Windows labels (unverified Latvian Windows) | firewall prompt „Atļaut piekļuvi”; hl.exe rekvizīti › cilne „Saderība” › „Palaist šo programmu kā administratoram”; Steam's „Verify integrity of game files” stays English (no Latvian Steam UI) |
+| Add existing servers (servers:adoptServers / addExisting / server:adopt.*) / Remove from this computer only / Look for servers / Try N (night stops) | „Pievienot jau esošu serveri” (shipped label, quoted the same everywhere) / „Noņemt tikai no šī datora” / „Meklēt serverus” / Mēģinājums N |

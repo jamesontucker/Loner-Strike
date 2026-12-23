@@ -128,7 +128,8 @@
     "sharedWithYou": "partilhado contigo",
     "admin": "Admin",
     "moderator": "Moderador",
-    "new": "Novo servidor"
+    "new": "Novo servidor",
+    "addExisting": "Adicionar um que já tens a correr"
   },
   "tools": {
     "overview": "Visão geral",

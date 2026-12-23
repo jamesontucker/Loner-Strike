@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Det innehåller tecken som spelets konsol inte klarar.",
     "theGameDidntAcceptLoner": "Spelet godtog inte Loner-Strikes konsollösenord. Starta om banan en gång."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: AI-samtal eller botröster körs på maskinen. Slå på dem igen från serverns sida om du vill ha dem; tills dess lämnas de som de är.",
+    "alreadyAdded": "Den finns redan bland dina servrar.",
+    "copyBroke": "Kopieringen från maskinen avbröts ({{reason}}). Försök igen.",
+    "copying": "Kopierar {{name}} från {{host}} ({{size}})",
+    "couldntLookOnMachine": "Kunde inte leta efter servrar på maskinen ({{details}}).",
+    "couldntSaveCopy": "Kunde inte spara serverns kopia på den här datorn ({{reason}}).",
+    "filesLeftOut": "{{name}}: filer som inte kopierades hit: {{count}} (loggar, demos, mycket stora filer eller namn som den här datorn inte kan använda). De ligger kvar på maskinen som de är.",
+    "folderThere": "Det finns redan en mapp som heter {{id}} i den här datorns servermapp.",
+    "forgetOnlyRemote": "Bara en server på en Linux-maskin kan tas bort från enbart den här datorn.",
+    "idTaken": "En annan av dina servrar, {{name}}, har samma id ({{id}}), så den här kan inte läggas till också.",
+    "noPort": "Dess tjänst säger inte vilken port den använder.",
+    "noPython": "Maskinen har inte python3, som behövs för att leta efter servrar. Installera det (sudo apt install python3) och försök sedan igen.",
+    "noRecord": "Loner-Strikes register över vad som är installerat finns inte i mappen, så den kan inte uppdateras härifrån.",
+    "notCounterStrike": "Det är ingen server för Counter-Strike 1.6 eller Condition Zero.",
+    "notThereNow": "{{id}} finns inte längre på maskinen.",
+    "optionLeftOut": "{{name}}: startalternativet {{option}} behålls inte (appen kan inte köra det som startalternativ).",
+    "pickOne": "Välj minst en server att lägga till.",
+    "tooBig": "Mappen är tom, eller för stor för att kopiera hit."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Sök efter uppdateringar först.",
     "closeCounterStrikeComputer": "Stäng Counter-Strike på datorn och starta sedan spelet.",

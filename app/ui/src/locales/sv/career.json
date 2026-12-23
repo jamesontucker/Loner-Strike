@@ -719,18 +719,18 @@
   "irc": {
     "start": {
       "0": "Pratar nu i #{{chan}}",
-      "1": "Ämnet är ”scrim den här veckan mot sauna rush. match på söndag mot night shift. VAR I TID (nap)”",
+      "1": "Ämnet är ”scrim den här veckan mot {{scrim}}. match på söndag mot {{match}}. VAR I TID ({{late}})”",
       "2": "vem byter serverlösenordet hela tiden",
       "3": "jag. glömde det så jag gjorde ett nytt",
       "4": "vad är det nya",
       "5": "glömt det",
       "6": "det står i stickyn på forumet",
       "7": "betan behövde inga lösenord",
-      "8": "Sable har anslutit",
+      "8": "{{name}} har anslutit",
       "9": "sorry jag är sen",
       "10": "träningen är imorgon",
       "11": "då är jag tidig",
-      "12": "har vi nån plan mot night shift",
+      "12": "har vi nån plan mot {{match}}",
       "13": "ja. skjut dem"
     },
     "scrimChan": {
@@ -1685,8 +1685,8 @@
       "group": "Ni åkte ut i gruppspelet."
     },
     "irc": {
-      "cupIn": "vi är med i {{cup}}!! fyra klaner, vinnaren flyger till världsfinalen",
-      "flyOut": "VÄRLDSFINALEN. vi åker. nån leta fram passen",
+      "cupIn": "vi är med i {{cup}}!! fyra klaner, vinnaren flyger till {{worldLan}}",
+      "flyOut": "VI ÅKER. {{worldLan}}!! nån leta fram passen",
       "cupDone": {
         "won": "VI VANN {{cup}}!!! ${{prize}} och en pokal, och en flygbiljett",
         "final": "förlorade finalen i {{cup}}. ${{prize}} ändå. gg",
@@ -4946,6 +4946,8 @@
     "history": "Avbrott",
     "after": "Efter rond {{round}}",
     "before": "Före första ronden",
+    "tryAfter": "Försök {{try}}, efter rond {{round}}",
+    "tryBefore": "Försök {{try}}, före första ronden",
     "short": {
       "crash": "spelet kraschade",
       "hang": "spelet frös",

@@ -493,3 +493,4 @@ Added by the nodes-01 / game-01 translator (2026-12-22):
 Added by the botchat-01 translator (bot chat):
 - Jailbreak chat uses loner_ko.txt words: 간수장 / 간수 / 죄수 / 감방 / 링 / 프리데이 / 마지막 요청 / 시몬 가라사대 / 무궁화 꽃이 피었습니다 / 숨바꼭질 / 프리킬; KOS → 사살 대상, rebel → 반란자 (a phrase the player must type, like "simon says", stays English: orders/ko.ini maps no Jailbreak order) · pug / gather → 픽업 게임 (lead; not 클랜전) · unfriend (bot friends) → 친삭 · locker {said}/{ask} framed as "니가 그랬지: {said}" / "이거 함: {ask}" (English arrives from code) · 2005 hobby lines localized where a Korean equivalent exists (myspace → 싸이/일촌, limewire → 소리바다/당나귀, deviantart → 디씨, anime con → 코믹월드)
 - (lead) pickup game (#pickup, PUG) → 픽업 게임 everywhere; 공방 stays the pub server
+- (top-6) Add existing servers: Remove from this computer only → 이 컴퓨터에서만 제거 · look for servers (adopt) → 서버 찾기 · Where it runs → 실행 위치 · quoted Add one you already run = shipped ‘이미 운영 중인 서버 추가’ · IRC join line "{{name}} 님 입장" (short form)

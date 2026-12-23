@@ -719,18 +719,18 @@
   "irc": {
     "start": {
       "0": "Nasa #{{chan}} ka na ngayon",
-      "1": "Topic: \"scrim ngayong linggo vs sauna rush. match sa sunday vs night shift. WAG MALE-LATE (nap)\"",
+      "1": "Topic: \"scrim ngayong linggo vs {{scrim}}. match sa sunday vs {{match}}. WAG MALE-LATE ({{late}})\"",
       "2": "sino ba nagpapalit lagi ng password ng server",
       "3": "ako. nakalimutan ko kaya gumawa ako ng bago",
       "4": "ano yung bago",
       "5": "nakalimutan ko",
       "6": "nasa sticky sa forum",
       "7": "di naman kailangan ng password nung beta",
-      "8": "Sable ay sumali",
+      "8": "{{name}} ay sumali",
       "9": "sorry late ako",
       "10": "bukas pa practice",
       "11": "edi maaga ako",
-      "12": "may plano ba tayo vs night shift",
+      "12": "may plano ba tayo vs {{match}}",
       "13": "meron. barilin sila"
     },
     "scrimChan": {
@@ -1685,8 +1685,8 @@
       "group": "Laglag ka sa groups."
     },
     "irc": {
-      "cupIn": "pasok tayo sa {{cup}}!! apat na clan, lilipad sa world finals ang mananalo",
-      "flyOut": "WORLD FINALS. pupunta tayo. may maghanap ng mga passport",
+      "cupIn": "pasok tayo sa {{cup}}!! apat na clan, lilipad sa {{worldLan}} ang mananalo",
+      "flyOut": "PUPUNTA TAYO. {{worldLan}}!! may maghanap ng mga passport",
       "cupDone": {
         "won": "NANALO TAYO SA {{cup}}!!! ${{prize}} at trophy, at ticket sa eroplano",
         "final": "talo sa final ng {{cup}}. ${{prize}} pa rin naman. gg",
@@ -4946,6 +4946,8 @@
     "history": "Mga paghinto",
     "after": "Pagkatapos ng round {{round}}",
     "before": "Bago ang unang round",
+    "tryAfter": "Pagsubok {{try}}, pagkatapos ng round {{round}}",
+    "tryBefore": "Pagsubok {{try}}, bago ang unang round",
     "short": {
       "crash": "nag-crash ang game",
       "hang": "nag-freeze ang game",

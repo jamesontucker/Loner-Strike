@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Bunda oyun konsolunun kabul etmediği karakterler var.",
     "theGameDidntAcceptLoner": "Oyun, Loner-Strike'ın konsol şifresini kabul etmedi. Haritayı bir kez yeniden başlat."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: makinede AI sohbeti ya da bot sesleri çalışıyor. İstersen sunucunun sayfasından yeniden aç; o zamana kadar olduğu gibi bırakılırlar.",
+    "alreadyAdded": "Zaten sunucuların arasında.",
+    "copyBroke": "Makineden kopyalama yarıda kesildi ({{reason}}). Tekrar dene.",
+    "copying": "{{name}}, {{host}} üzerinden kopyalanıyor ({{size}})",
+    "couldntLookOnMachine": "Makinede sunucular aranamadı ({{details}}).",
+    "couldntSaveCopy": "Sunucunun kopyası bu bilgisayara kaydedilemedi ({{reason}}).",
+    "filesLeftOut": "{{name}}: {{count}} dosya buraya kopyalanmadı (loglar, demolar, çok büyük dosyalar ya da bu bilgisayarın kullanamadığı adlar). Makinede olduğu gibi kalırlar.",
+    "folderThere": "Bu bilgisayarın sunucular klasöründe zaten {{id}} adlı bir klasör var.",
+    "forgetOnlyRemote": "Yalnızca bir Linux makinesindeki sunucu sadece bu bilgisayardan kaldırılabilir.",
+    "idTaken": "Başka bir sunucun ({{name}}) aynı id'ye ({{id}}) sahip, bu yüzden bu da eklenemez.",
+    "noPort": "Servisi hangi portu kullandığını söylemiyor.",
+    "noPython": "Makinede python3 yok; sunucuları aramak için gerekiyor. Kur (sudo apt install python3), sonra tekrar dene.",
+    "noRecord": "Loner-Strike'ın neyin kurulu olduğuna dair kaydı klasöründe yok, bu yüzden buradan güncellenemez.",
+    "notCounterStrike": "Bu bir Counter-Strike 1.6 ya da Condition Zero sunucusu değil.",
+    "notThereNow": "{{id}} artık makinede yok.",
+    "optionLeftOut": "{{name}}: {{option}} başlatma seçeneği korunmuyor (uygulama onu başlatma seçeneği olarak çalıştıramıyor).",
+    "pickOne": "Eklemek için en az bir sunucu seç.",
+    "tooBig": "Klasörü boş ya da buraya kopyalanamayacak kadar büyük."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Önce güncellemeleri kontrol et.",
     "closeCounterStrikeComputer": "Bilgisayarda Counter-Strike'ı kapat, sonra oyunu başlat.",

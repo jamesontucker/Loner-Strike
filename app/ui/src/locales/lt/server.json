@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Čia yra simbolių, kurių žaidimo konsolė nepriima.",
     "theGameDidntAcceptLoner": "Žaidimas nepriėmė Loner-Strike konsolės slaptažodžio. Vieną kartą paleisk žemėlapį iš naujo."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: mašinoje veikia DI pokalbiai arba botų balsai. Jei jų nori, vėl įjunk juos serverio puslapyje; iki tol jie paliekami kaip yra.",
+    "alreadyAdded": "Jis jau yra tarp tavo serverių.",
+    "copyBroke": "Kopijavimas iš mašinos nutrūko ({{reason}}). Bandyk dar kartą.",
+    "copying": "Kopijuojamas serveris {{name}} iš {{host}} ({{size}})",
+    "couldntLookOnMachine": "Nepavyko ieškoti serverių mašinoje ({{details}}).",
+    "couldntSaveCopy": "Nepavyko išsaugoti serverio kopijos šiame kompiuteryje ({{reason}}).",
+    "filesLeftOut": "{{name}}: dalis failų čia nenukopijuota ({{count}}: logai, demo įrašai, labai dideli failai arba pavadinimai, kurių šis kompiuteris negali naudoti). Jie lieka mašinoje kaip yra.",
+    "folderThere": "Šio kompiuterio serverių aplanke jau yra aplankas {{id}}.",
+    "forgetOnlyRemote": "Pašalinti tik iš šio kompiuterio galima tik Linux mašinoje veikiantį serverį.",
+    "idTaken": "Kitas tavo serveris, {{name}}, turi tą patį ID ({{id}}), todėl šio pridėti negalima.",
+    "noPort": "Jo servisas nenurodo, kurį prievadą naudoja.",
+    "noPython": "Mašinoje nėra python3, o jo reikia serverių paieškai. Įdiek jį (sudo apt install python3) ir bandyk dar kartą.",
+    "noRecord": "Loner-Strike įrašo apie tai, kas įdiegta, jo aplanke nėra, todėl iš čia jo atnaujinti negalima.",
+    "notCounterStrike": "Tai ne Counter-Strike 1.6 ar Condition Zero serveris.",
+    "notThereNow": "Serverio {{id}} mašinoje nebėra.",
+    "optionLeftOut": "{{name}}: paleidimo parinktis {{option}} neišlaikoma (programa negali jos naudoti kaip paleidimo parinkties).",
+    "pickOne": "Pasirink bent vieną serverį, kurį pridėti.",
+    "tooBig": "Jo aplankas tuščias arba per didelis, kad būtų nukopijuotas čia."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Pirmiausia patikrink, ar yra atnaujinimų.",
     "closeCounterStrikeComputer": "Uždaryk Counter-Strike kompiuteryje, tada paleisk žaidimą.",

@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Gỡ “{{name}}” khỏi Loner-Strike? Thư mục của nó vẫn ở nguyên chỗ cũ.",
     "deleteStopsItAndDeletes": "Xóa “{{name}}”? Server sẽ dừng và thư mục của nó trên {{host}} bị xóa. Bản thân chiếc máy vẫn chạy (và vẫn tính tiền) ở nhà cung cấp cho đến khi bạn xóa nó ở đó.",
-    "deleteItsFolderMapsSettings": "Xóa “{{name}}”? Thư mục, map, cài đặt và admin của nó sẽ bị xóa. Game của bạn không bị ảnh hưởng."
+    "deleteItsFolderMapsSettings": "Xóa “{{name}}”? Thư mục, map, cài đặt và admin của nó sẽ bị xóa. Game của bạn không bị ảnh hưởng.",
+    "removeFromThisComputer": "Chỉ gỡ “{{name}}” khỏi máy tính này? Server vẫn chạy nguyên như cũ trên {{host}}, và máy tính khác có thể thêm nó bằng “Thêm server bạn đang chạy sẵn”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Dựng lại “{{name}}” từ đầu? Mọi thứ trong thư mục của nó trên {{host}} sẽ bị xóa (cài đặt, admin, ban, thống kê và mọi map đã thêm) rồi được thiết lập lại như lúc mới tạo. Mất 5 đến 15 phút."
@@ -385,7 +386,9 @@
     "stopToRebuild": "Dừng server trước khi dựng lại.",
     "stopToReinstall": "Dừng server trước khi cài lại.",
     "reinstallsExtra_other": "Cài lại Metamod-P, AMX Mod X, ReGameDLL cùng {{count}} chế độ bổ sung và các add-on trên đó. Sửa server không bật được hoặc bị mất mod. Cài đặt, admin và map vẫn giữ nguyên.",
-    "reinstallsBuiltIn": "Cài lại Metamod-P, AMX Mod X, ReGameDLL và các chế độ có sẵn. Sửa server không bật được hoặc bị mất mod. Cài đặt, admin và map vẫn giữ nguyên."
+    "reinstallsBuiltIn": "Cài lại Metamod-P, AMX Mod X, ReGameDLL và các chế độ có sẵn. Sửa server không bật được hoặc bị mất mod. Cài đặt, admin và map vẫn giữ nguyên.",
+    "removeFromThisComputer": "Chỉ gỡ khỏi máy tính này",
+    "removeFromThisComputerText": "Gỡ nó khỏi danh sách của máy tính này và xóa bản sao của nó trên máy tính này. Server vẫn chạy nguyên như cũ trên {{host}}. Thêm nó trên máy tính khác bằng “Thêm server bạn đang chạy sẵn”."
   },
   "console": {
     "consoleCopied": "Đã sao chép console.",
@@ -495,7 +498,7 @@
     "bansMapsAndYourPlugins": "Ban, map và plugin của bạn giữ nguyên",
     "serverFolder": "Thư mục server",
     "browse": "Duyệt",
-    "onAMacTheFolder": "Trên Mac, thư mục phải nằm trong một bottle của CrossOver thì mới chạy được. Với server trên VPS Linux, hãy dùng “Server mới”.",
+    "onAMacTheFolder": "Trên Mac, thư mục phải nằm trong một bottle của CrossOver thì mới chạy được.",
     "addServer": "Thêm server",
     "cancel": "Hủy",
     "addedMoved_other": "Đã thêm. Đã chuyển {{count}} admin và VIP sang trang “Admin”."
@@ -859,5 +862,44 @@
     "waiting": "Đang chờ Windows…",
     "without": "Khởi động không thêm quy tắc",
     "failed": "Windows không thêm quy tắc tường lửa. Server vẫn khởi động."
+  },
+  "addExisting": {
+    "tip": "Server mà Loner-Strike đã cài sẵn: trên một máy Linux (tạo từ máy tính khác, hoặc trước khi cài lại), hoặc trong một thư mục trên máy tính này",
+    "whereItRuns": "Chạy ở đâu",
+    "onALinuxMachine": "Server Linux (VPS)",
+    "inAFolderHere": "Thư mục trên máy tính này"
+  },
+  "adoptServers": {
+    "intro": "Dành cho server mà Loner-Strike đã cài trên một máy Linux từ máy tính khác, hoặc trước khi bạn cài lại: nó tìm các server đó trên máy và thêm vào đây nguyên như cũ. Không cài lại gì cả.",
+    "userInfo": "Tài khoản Loner-Strike đã đăng nhập khi cài các server (thường là cs, ubuntu hoặc root). Các server nằm trong thư mục loner-strike của tài khoản đó.",
+    "lookForServers": "Tìm server",
+    "lookingShort": "Đang tìm…",
+    "looking": "Đang tìm server trên {{host}}…",
+    "lookReadsOnly": "Chỉ đọc: không có gì trên máy bị thay đổi.",
+    "couldntLook": "Không tìm được server trên máy.",
+    "foundOn_other": "Tìm thấy {{count}} server trên {{host}}",
+    "noneOn": "Không có server Loner-Strike nào trên {{host}}",
+    "noneWhy": "Loner-Strike đã tìm trong thư mục loner-strike/servers của tài khoản này, các server có service lonerstrike. Nếu server chạy dưới tài khoản khác, hãy đăng nhập bằng tài khoản đó.",
+    "facts": "{{game}}, cổng {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "đang chạy",
+    "stopped": "đã dừng",
+    "olderVersion": "Được tạo bởi Loner-Strike bản cũ: sau khi thêm, bạn sẽ được mời cập nhật lên bản này.",
+    "whatHappens": "Những gì sẽ diễn ra",
+    "willList": "Các server vào danh sách server của bạn ở đây với cùng tên, cổng và id, giữ nguyên thiết lập, admin, mật khẩu, xoay vòng map và plugin.",
+    "willCopy": "File của chúng được chép sang máy tính này (khoảng {{size}}), và từ đó Loner-Strike giữ bản này khớp với máy.",
+    "keepsRunning": "Server vẫn chạy trong lúc chép. Người chơi không nhận ra gì.",
+    "thenUpdate": "Sau đó là bản cập nhật lên phiên bản này: bản cập nhật tự cài khi không có ai chơi (“Tự cập nhật khi không có ai chơi” ở “Tổng quan” của mỗi server), hoặc nhấn “Cập nhật ngay”. Server sẽ dừng vài phút.",
+    "wontHappen": "Những gì không diễn ra",
+    "noNewServers": "Không tạo server mới nào, và không tải lại server của Valve.",
+    "noMachineChanges": "Lúc này không có gì trên máy bị thay đổi: không đụng tới server, file của chúng, tường lửa hay các chương trình khác của máy.",
+    "noMachineChangesOlder": "Không server nào bị khởi động lại, file game và tường lửa của máy vẫn giữ nguyên. Trong vòng một phút, Loner-Strike đưa những thứ dùng để chạy chúng ở đó lên bản này, như trên mọi máy nó quản lý: file service, các chương trình hỗ trợ, và thiết lập của chúng trong các file của bản này. Phần còn lại chờ bản cập nhật.",
+    "websiteStays": "Trang trạng thái website trên máy vẫn chạy như cũ. Loner-Strike ở đây không thay đổi nó.",
+    "aiStays": "Trò chuyện AI và giọng bot trên máy được để nguyên. Bật lại chúng ở trang của server để quản lý từ đây.",
+    "otherComputer": "Nếu máy tính khác vẫn còn các server này trong danh sách, hãy gỡ chúng ở đó bằng “Chỉ gỡ khỏi máy tính này” (ở tab “Tình trạng” của server), đừng dùng “Xóa”: “Xóa” xóa luôn server trên máy. Để cả hai máy tính cùng giữ thì mỗi máy sẽ gửi bản sao riêng của mình.",
+    "addThem_other": "Thêm {{count}} server",
+    "adding": "Đang thêm…",
+    "lookAgain": "Tìm lại",
+    "copyingTitle_other": "Đang chép {{count}} server từ {{host}}…",
+    "added_other": "Đã thêm {{count}} server."
   }
 }

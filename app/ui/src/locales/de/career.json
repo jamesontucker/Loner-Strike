@@ -718,18 +718,18 @@
   "irc": {
     "start": {
       "0": "Du redest jetzt in #{{chan}}",
-      "1": "Topic ist „scrim diese woche vs sauna rush. match sonntag vs night shift. PÜNKTLICH SEIN (nap)“",
+      "1": "Topic ist „scrim diese woche vs {{scrim}}. match sonntag vs {{match}}. PÜNKTLICH SEIN ({{late}})“",
       "2": "wer ändert dauernd das serverpasswort",
       "3": "ich. habs vergessen also hab ich n neues gemacht",
       "4": "und wie is das neue",
       "5": "vergessen",
       "6": "steht im sticky im forum",
       "7": "in der beta brauchte man keine passwörter",
-      "8": "Sable ist beigetreten",
+      "8": "{{name}} ist beigetreten",
       "9": "sry bin spät dran",
       "10": "training is morgen",
       "11": "dann bin ich früh dran",
-      "12": "ham wir nen plan gegen night shift",
+      "12": "ham wir nen plan gegen {{match}}",
       "13": "ja. erschießen"
     },
     "scrimChan": {
@@ -1684,8 +1684,8 @@
       "group": "Du bist in der Gruppenphase ausgeschieden."
     },
     "irc": {
-      "cupIn": "wir sind im {{cup}}!! vier clans, der sieger fliegt zum weltfinale",
-      "flyOut": "WELTFINALE. wir fliegen hin. such mal wer die reisepässe",
+      "cupIn": "wir sind im {{cup}}!! vier clans, der sieger fliegt zum {{worldLan}}",
+      "flyOut": "WIR SIND DABEI. das {{worldLan}}!! such mal wer die reisepässe",
       "cupDone": {
         "won": "WIR HABEN DEN {{cup}} GEWONNEN!!! ${{prize}} und ne trophäe, und n flugticket",
         "final": "{{cup}}-finale verloren. aber ${{prize}}. gg",
@@ -4945,6 +4945,8 @@
     "history": "Abbrüche",
     "after": "Nach Runde {{round}}",
     "before": "Vor der ersten Runde",
+    "tryAfter": "Versuch {{try}}, nach Runde {{round}}",
+    "tryBefore": "Versuch {{try}}, vor der ersten Runde",
     "short": {
       "crash": "das Spiel ist abgestürzt",
       "hang": "das Spiel ist eingefroren",

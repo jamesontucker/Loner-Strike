@@ -128,7 +128,8 @@
     "sharedWithYou": "megosztva veled",
     "admin": "Admin",
     "moderator": "Moderátor",
-    "new": "Új szerver"
+    "new": "Új szerver",
+    "addExisting": "Meglévő szerver hozzáadása"
   },
   "tools": {
     "overview": "Áttekintés",

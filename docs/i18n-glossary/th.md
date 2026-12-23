@@ -527,3 +527,5 @@ in game. On / Off เปิด / ปิด. Setting values "5 วินาที
 - (app-05 validator 1, corrections) Looks “รูปลักษณ์” (lead 16:22; replaces หน้าตา) · pro (player level, era pros) นักแข่ง, professional มืออาชีพ (never โปร) · pub (server) เซิร์ฟสาธารณะ (never ผับ) · Mic spam value Never ไม่สแปม · custom weapon อาวุธที่สร้างเอง also in plugins templates
 - (app-05 validator 1, fix to the line above) Mic spam value Never stays ไม่เลย as shipped in app-05 and quoted by rust-01 (not ไม่สแปม)
 - (app-05 validator 2, corrections) Looks (button/window) รูปลักษณ์ (lead 16:22; replaces Looks หน้าตา above) · custom weapon อาวุธที่สร้างเอง also for plugins:weaponTemplate (not อาวุธคัสตอม) · pub (public server) in chat เซิร์ฟสาธารณะ (never ผับ)
+
+- (top-up t7) Add existing / adopt servers: Remove from this computer only = “เอาออกจากคอมเครื่องนี้เท่านั้น” · Look for servers = หาเซิร์ฟ · Look again = หาอีกครั้ง · servers counted with เครื่อง (เซิร์ฟ {{count}} เครื่อง) · attempt (career stop.try*) = ครั้งที่ {{try}} · IRC join with no channel named ("X has joined") = `{{name}} เข้ามาแล้ว`

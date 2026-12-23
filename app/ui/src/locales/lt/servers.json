@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Pašalinti serverį „{{name}}“ iš programos Loner-Strike? Jo aplankas liks, kur yra.",
     "deleteStopsItAndDeletes": "Ištrinti serverį „{{name}}“? Jis sustabdomas, o jo aplankas mašinoje {{host}} ištrinamas. Pati mašina pas tiekėją ir toliau veiks (ir kainuos), kol jos ten neištrinsi.",
-    "deleteItsFolderMapsSettings": "Ištrinti serverį „{{name}}“? Jo aplankas, žemėlapiai, nustatymai ir adminai ištrinami. Tavo žaidimas nepaliečiamas."
+    "deleteItsFolderMapsSettings": "Ištrinti serverį „{{name}}“? Jo aplankas, žemėlapiai, nustatymai ir adminai ištrinami. Tavo žaidimas nepaliečiamas.",
+    "removeFromThisComputer": "Pašalinti „{{name}}“ tik iš šio kompiuterio? Mašinoje {{host}} jis toliau veiks kaip iki šiol, o kitas kompiuteris galės jį pridėti mygtuku „Pridėti jau veikiantį savo serverį“."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Sukurti serverį „{{name}}“ iš naujo? Viskas jo aplanke mašinoje {{host}} ištrinama (nustatymai, adminai, banai, statistika ir pridėti žemėlapiai), ir jis paruošiamas iš naujo kaip sukūrus. Užtrunka 5–15 minučių."
@@ -401,7 +402,9 @@
     "reinstallsExtra_one": "Iš naujo įdiegia Metamod-P, AMX Mod X, ReGameDLL ir jame esantį {{count}} papildomą režimą bei priedus. Pataiso serverį, kuris nepasileidžia ar prarado modus. Nustatymai, adminai ir žemėlapiai lieka.",
     "reinstallsExtra_few": "Iš naujo įdiegia Metamod-P, AMX Mod X, ReGameDLL ir jame esančius {{count}} papildomus režimus bei priedus. Pataiso serverį, kuris nepasileidžia ar prarado modus. Nustatymai, adminai ir žemėlapiai lieka.",
     "reinstallsExtra_other": "Iš naujo įdiegia Metamod-P, AMX Mod X, ReGameDLL ir jame esančių {{count}} papildomų režimų bei priedus. Pataiso serverį, kuris nepasileidžia ar prarado modus. Nustatymai, adminai ir žemėlapiai lieka.",
-    "reinstallsBuiltIn": "Iš naujo įdiegia Metamod-P, AMX Mod X, ReGameDLL ir integruotus režimus. Pataiso serverį, kuris nepasileidžia ar prarado modus. Nustatymai, adminai ir žemėlapiai lieka."
+    "reinstallsBuiltIn": "Iš naujo įdiegia Metamod-P, AMX Mod X, ReGameDLL ir integruotus režimus. Pataiso serverį, kuris nepasileidžia ar prarado modus. Nustatymai, adminai ir žemėlapiai lieka.",
+    "removeFromThisComputer": "Pašalinti tik iš šio kompiuterio",
+    "removeFromThisComputerText": "Išima jį iš šio kompiuterio sąrašo ir ištrina šiame kompiuteryje laikomą jo kopiją. Mašinoje {{host}} jis toliau veiks kaip iki šiol. Kitame kompiuteryje pridėk jį mygtuku „Pridėti jau veikiantį savo serverį“."
   },
   "console": {
     "consoleCopied": "Konsolė nukopijuota.",
@@ -511,7 +514,7 @@
     "bansMapsAndYourPlugins": "Banai, žemėlapiai ir tavo pluginai lieka kaip yra",
     "serverFolder": "Serverio aplankas",
     "browse": "Naršyti",
-    "onAMacTheFolder": "Mac kompiuteryje aplankas turi būti CrossOver butelyje, kad galėtų veikti. Serveriui Linux VPS naudok „Naujas serveris“.",
+    "onAMacTheFolder": "Mac kompiuteryje aplankas turi būti CrossOver butelyje, kad galėtų veikti.",
     "addServer": "Pridėti serverį",
     "cancel": "Atšaukti",
     "addedMoved_one": "Pridėta. Į puslapį „Adminai“ perkeltas {{count}} adminas ar VIP.",
@@ -901,5 +904,52 @@
     "waiting": "Laukiama Windows…",
     "without": "Paleisti be jos",
     "failed": "Windows nepridėjo užkardos taisyklės. Serveris vis tiek pasileidžia."
+  },
+  "addExisting": {
+    "tip": "Serveris, kurį Loner-Strike jau paruošė: Linux mašinoje (iš kito kompiuterio arba prieš perdiegimą) arba aplanke šiame kompiuteryje",
+    "whereItRuns": "Kur jis veikia",
+    "onALinuxMachine": "Linux serveris (VPS)",
+    "inAFolderHere": "Aplankas šiame kompiuteryje"
+  },
+  "adoptServers": {
+    "intro": "Serveriams, kuriuos Loner-Strike paruošė Linux mašinoje iš kito kompiuterio arba prieš perdiegimą: suranda juos ten ir prideda čia tokius, kokie yra. Niekas neruošiama iš naujo.",
+    "userInfo": "Paskyra, kuria Loner-Strike prisijungė ruošdamas serverius (dažnai cs, ubuntu arba root). Serveriai yra tos paskyros aplanke loner-strike.",
+    "lookForServers": "Ieškoti serverių",
+    "lookingShort": "Ieškoma…",
+    "looking": "Ieškoma serverių mašinoje {{host}}…",
+    "lookReadsOnly": "Tik skaito: mašinoje niekas nesikeičia.",
+    "couldntLook": "Nepavyko ieškoti serverių mašinoje.",
+    "foundOn_one": "Mašinoje {{host}} rastas {{count}} serveris",
+    "foundOn_few": "Mašinoje {{host}} rasti {{count}} serveriai",
+    "foundOn_other": "Mašinoje {{host}} rasta {{count}} serverių",
+    "noneOn": "Mašinoje {{host}} nėra Loner-Strike serverių",
+    "noneWhy": "Loner-Strike ieškojo šios paskyros aplanke loner-strike/servers serverių su servisu lonerstrike. Jei serveriai veikia kitos paskyros vardu, prisijunk ta paskyra.",
+    "facts": "{{game}}, prievadas {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "veikia",
+    "stopped": "sustabdytas",
+    "olderVersion": "Sukurtas senesnės Loner-Strike versijos: jį pridėjus, bus pasiūlytas atnaujinimas į šią versiją.",
+    "whatHappens": "Kas įvyks",
+    "willList": "Jie atsiras tarp tavo serverių čia su tais pačiais pavadinimais, prievadais ir ID ir išlaikys nustatymus, adminus, slaptažodžius, žemėlapių rotacijas ir pluginus.",
+    "willCopy": "Jų failai nukopijuojami į šį kompiuterį (apie {{size}}), o Loner-Strike nuo tada palaiko juos suderintus su mašina.",
+    "keepsRunning": "Kopijuojant jie toliau veikia. Žaidėjai nieko nepastebi.",
+    "thenUpdate": "Tada atnaujinimas į šią versiją: jis įsidiegia pats, kai niekas nežaidžia (jungiklis „Atsinaujinti pačiam, kai niekas nežaidžia“ kiekvieno serverio skirtuke „Apžvalga“), arba spausk „Atnaujinti dabar“. Serveris sustabdomas kelioms minutėms.",
+    "wontHappen": "Kas neįvyks",
+    "noNewServers": "Nekuriami nauji serveriai, o Valve serveris iš naujo nesiunčiamas.",
+    "noMachineChanges": "Mašinoje dabar niekas nesikeičia: nei serveriai, nei jų failai, nei jos užkarda, nei kitos jos programos.",
+    "noMachineChangesOlder": "Joks serveris neperkraunamas, o jų žaidimo failai ir mašinos užkarda lieka kaip buvę. Per minutę Loner-Strike atnaujina į šią versiją tai, kuo juos ten paleidžia, kaip ir kiekvienoje mašinoje, kurią prižiūri: jų serviso failus, savo pagalbines programas ir jų nustatymus šios versijos failuose. Visa kita laukia atnaujinimo.",
+    "websiteStays": "Svetainės būsenos puslapis mašinoje toliau veikia kaip iki šiol. Loner-Strike čia jo nekeičia.",
+    "aiStays": "DI pokalbiai ir botų balsai mašinoje paliekami kaip yra. Kad valdytum juos iš čia, vėl įjunk juos serverio puslapyje.",
+    "otherComputer": "Jei kitas kompiuteris dar turi šiuos serverius savo sąraše, pašalink juos ten mygtuku „Pašalinti tik iš šio kompiuterio“ (serverio skirtuke „Būsena“), o ne „Ištrinti“: „Ištrinti“ juos ištrina ir mašinoje. Du kompiuteriai siųstų kiekvienas savo kopiją.",
+    "addThem_one": "Pridėti {{count}} serverį",
+    "addThem_few": "Pridėti {{count}} serverius",
+    "addThem_other": "Pridėti {{count}} serverių",
+    "adding": "Pridedama…",
+    "lookAgain": "Ieškoti dar kartą",
+    "copyingTitle_one": "Kopijuojamas {{count}} serveris iš {{host}}…",
+    "copyingTitle_few": "Kopijuojami {{count}} serveriai iš {{host}}…",
+    "copyingTitle_other": "Kopijuojama {{count}} serverių iš {{host}}…",
+    "added_one": "Pridėtas {{count}} serveris.",
+    "added_few": "Pridėti {{count}} serveriai.",
+    "added_other": "Pridėta {{count}} serverių."
   }
 }

@@ -128,7 +128,8 @@
     "sharedWithYou": "dibagikan ke kamu",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Server baru"
+    "new": "Server baru",
+    "addExisting": "Tambah server yang sudah kamu jalankan"
   },
   "tools": {
     "overview": "Ringkasan",

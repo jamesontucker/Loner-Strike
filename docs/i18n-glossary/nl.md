@@ -662,3 +662,4 @@ follow the rules above.
 - sample regulars (chat line editor) → **vaste spelers uit de steekproef**
 - creature damage classes → Mes, Pistolen, SMG's, Shotguns, Geweren, Sniperrifles, Machinegeweren, Explosies, Vuur, Schok, Kou; flying: roost / flock / volley → hangen (Hangplek) / zwerm / salvo
 - Steam Deck Game Mode → **Gamemodus**; back buttons → knoppen op de achterkant
+- (top-up) Add existing / adopt servers: Add one you already run = “Bestaande server toevoegen” (shipped label, also nav); Remove from this computer only = “Alleen van deze computer verwijderen”; Look for servers = “Servers zoeken”; Where it runs = “Waar hij draait”

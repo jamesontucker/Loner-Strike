@@ -128,7 +128,8 @@
     "sharedWithYou": "مشترك معك",
     "admin": "أدمن",
     "moderator": "مشرف",
-    "new": "خادم جديد"
+    "new": "خادم جديد",
+    "addExisting": "إضافة خادم تشغّله بالفعل"
   },
   "tools": {
     "overview": "نظرة عامة",

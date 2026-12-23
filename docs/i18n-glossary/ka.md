@@ -586,3 +586,5 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 - transfer file (Hardcore Career) / Export | გადატანის ფაილი / ექსპორტი (as career:header/fate in app-01); era „ეპოქა“; Live lines (bot voice) „ლაივ ფრაზები“ (= setup:choose.live)
 - fence (gamelimits, rust) | სენდბოქსი (= shipped servers:security.sandbox); home folder „მთავარი საქაღალდე“
 - model sequence (Weapon/Class Studio, rust) / prefab library / portal file (.prt) | სექვენსი / პრეფაბების ბიბლიოთეკა / პორტალების ფაილი; soundboard „საუნდბორდი“ (= bots:micspam.board)
+
+- (top-up) Add existing servers: nav Add one you already run → **არსებული სერვერის დამატება**; Remove from this computer only → **მხოლოდ ამ კომპიუტერიდან წაშლა**; Look for servers → **სერვერების ძებნა**

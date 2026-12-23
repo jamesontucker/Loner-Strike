@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "To sadrži znakove koje konzola igre ne prihvata.",
     "theGameDidntAcceptLoner": "Igra nije prihvatila Loner-Strike-ovu lozinku konzole. Restartuj mapu jednom."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: na mašini rade AI razgovori ili glasovi botova. Ako ih želiš, ponovo ih uključi sa stranice servera; do tada ostaju kakvi su.",
+    "alreadyAdded": "Već je među tvojim serverima.",
+    "copyBroke": "Kopiranje sa mašine se prekinulo ({{reason}}). Pokušaj ponovo.",
+    "copying": "Kopiranje: {{name}} sa {{host}} ({{size}})",
+    "couldntLookOnMachine": "Traženje servera na mašini nije uspelo ({{details}}).",
+    "couldntSaveCopy": "Kopija servera nije mogla da se sačuva na ovom računaru ({{reason}}).",
+    "filesLeftOut": "{{name}}: fajlova koji nisu kopirani ovde: {{count}} (logovi, demo snimci, veoma veliki fajlovi ili imena koja ovaj računar ne može da koristi). Na mašini ostaju kakvi su.",
+    "folderThere": "Folder {{id}} već postoji u folderu servera na ovom računaru.",
+    "forgetOnlyRemote": "Samo sa ovog računara može da se ukloni jedino server na Linux mašini.",
+    "idTaken": "Drugi tvoj server, {{name}}, ima isti id ({{id}}), pa ovaj ne može da se doda.",
+    "noPort": "Njegov servis ne kaže koji port koristi.",
+    "noPython": "Na mašini nema python3, a on je potreban za traženje servera. Instaliraj ga (sudo apt install python3), pa pokušaj ponovo.",
+    "noRecord": "Loner-Strike-ov zapis o tome šta je instalirano nije u njegovom folderu, pa server ne može da se ažurira odavde.",
+    "notCounterStrike": "Nije server za Counter-Strike 1.6 ni za Condition Zero.",
+    "notThereNow": "{{id}} više nije na mašini.",
+    "optionLeftOut": "{{name}}: opcija pokretanja {{option}} se ne zadržava (aplikacija ne može da je prosledi kao opciju pokretanja).",
+    "pickOne": "Izaberi bar jedan server za dodavanje.",
+    "tooBig": "Njegov folder je prazan ili prevelik da bi se kopirao ovde."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Prvo proveri ažuriranja.",
     "closeCounterStrikeComputer": "Zatvori Counter-Strike na računaru, pa pokreni igru.",

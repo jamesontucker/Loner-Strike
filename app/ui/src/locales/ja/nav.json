@@ -128,7 +128,8 @@
     "sharedWithYou": "共有されたサーバー",
     "admin": "管理者",
     "moderator": "モデレーター",
-    "new": "新しいサーバー"
+    "new": "新しいサーバー",
+    "addExisting": "動かしているサーバーを追加"
   },
   "tools": {
     "overview": "概要",

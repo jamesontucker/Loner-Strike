@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Kas eemaldada „{{name}}“ Loner-Strike'ist? Selle kaust jääb sinna, kus see on.",
     "deleteStopsItAndDeletes": "Kas kustutada „{{name}}“? See peatatakse ja selle kaust masinas {{host}} kustutatakse. Masin ise töötab (ja maksab) teenusepakkuja juures edasi, kuni selle seal kustutad.",
-    "deleteItsFolderMapsSettings": "Kas kustutada „{{name}}“? Selle kaust, kaardid, seaded ja adminid kustutatakse. Sinu enda mängu ei puututa."
+    "deleteItsFolderMapsSettings": "Kas kustutada „{{name}}“? Selle kaust, kaardid, seaded ja adminid kustutatakse. Sinu enda mängu ei puututa.",
+    "removeFromThisComputer": "Kas eemaldada „{{name}}“ ainult sellest arvutist? See jääb masinas {{host}} tööle nagu praegu ja teine arvuti saab selle lisada valikuga „Lisa olemasolev server“."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Kas ehitada „{{name}}“ nullist uuesti? Kõik selle kaustas masinas {{host}} kustutatakse (seaded, adminid, bännid, statistika ja kõik lisatud kaardid) ja see seadistatakse uuesti nagu loomisel. Võtab 5 kuni 15 minutit."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Uuesti installimiseks peata enne server.",
     "reinstallsExtra_one": "Installib uuesti Metamod-P, AMX Mod X-i, ReGameDLL-i ning selles oleva {{count}} lisarežiimi ja lisad. Parandab serveri, mis ei käivitu või kaotas oma modid. Seaded, adminid ja kaardid jäävad alles.",
     "reinstallsExtra_other": "Installib uuesti Metamod-P, AMX Mod X-i, ReGameDLL-i ning selles olevad {{count}} lisarežiimi ja lisad. Parandab serveri, mis ei käivitu või kaotas oma modid. Seaded, adminid ja kaardid jäävad alles.",
-    "reinstallsBuiltIn": "Installib uuesti Metamod-P, AMX Mod X-i, ReGameDLL-i ja sisseehitatud režiimid. Parandab serveri, mis ei käivitu või kaotas oma modid. Seaded, adminid ja kaardid jäävad alles."
+    "reinstallsBuiltIn": "Installib uuesti Metamod-P, AMX Mod X-i, ReGameDLL-i ja sisseehitatud režiimid. Parandab serveri, mis ei käivitu või kaotas oma modid. Seaded, adminid ja kaardid jäävad alles.",
+    "removeFromThisComputer": "Eemalda ainult sellest arvutist",
+    "removeFromThisComputerText": "Võtab selle arvuti nimekirjast maha ja kustutab selle arvuti koopia. Masinas {{host}} jääb see tööle nagu praegu. Teises arvutis lisa see valikuga „Lisa olemasolev server“."
   },
   "console": {
     "consoleCopied": "Konsool kopeeritud.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Bännid, kaardid ja sinu pluginad jäävad nii, nagu on",
     "serverFolder": "Serveri kaust",
     "browse": "Sirvi",
-    "onAMacTheFolder": "Macis peab kaust olema CrossOveri „pudelis“, et see töötaks. Linuxi VPS-is oleva serveri jaoks kasuta hoopis „Uus server“.",
+    "onAMacTheFolder": "Macis peab kaust olema CrossOveri „pudelis“, et see töötaks.",
     "addServer": "Lisa server",
     "cancel": "Loobu",
     "addedMoved_one": "Lisatud. {{count}} admin või VIP viidi lehele „Adminid“.",
@@ -519,7 +522,7 @@
     "useAJoinPasswordFor": "Kasuta privaatmängude jaoks liitumisparooli. Muuda seda, kui keegi ei peaks enam sisse saama.",
     "onlyInstallModsMapsAnd": "Installi mode, kaarte ja pluginaid ainult usaldusväärsetest kohtadest: plugin töötab sinu arvutis või masinas.",
     "letTheRightPeopleIn": "Lase sisse õiged inimesed",
-    "thisNetworkOnlyYourWi": "„See võrk“: ainult sinu Wi-Fi või LAN. „Igaüks, kellel on aadress“: sõbrad, kellele selle saadad. „Steamis nähtav“: kõik, ja see näitab serveri aadressi avalikult (sinu arvutis oleva serveri puhul on see sinu kodu aadress).",
+    "thisNetworkOnlyYourWi": "„See võrk“: ainult sinu Wi-Fi või LAN. „Igaüks, kellel on aadress“: sõbrad, kellele selle saadad. „Steamis nähtav“: kõik, ja see näitab serveri aadressi avalikult (sinu arvutis oleva serveri puhul on see sinu koduaadress).",
     "friendsOutsideYourNetworkNeed": "Sõbrad väljaspool sinu võrku vajavad sisenemisteed: suuna ruuteris serveri UDP-port edasi või mängige kõik virtuaalses LAN-is (ZeroTier, Radmin VPN, Tailscale). Vaata serveri vahekaarti „Kes saab liituda“.",
     "onWindowsAllowLonerStrike": "Windowsis luba Loner-Strike ja server tulemüürist läbi, kui see küsib, muidu ei saa inimesed ühendust. Klõpsasid „Cancel“? „Windows Security › Allow an app through firewall › Loner-Strike game server“: märgi „Private“ ja „Public“.",
     "shareTheWorkSharedControl": "Jaga tööd („Jagatud juhtimine“)",
@@ -880,5 +883,48 @@
     "waiting": "Windowsi ootamine…",
     "without": "Käivita ilma selleta",
     "failed": "Windows ei lisanud tulemüüri reeglit. Server käivitub siiski."
+  },
+  "addExisting": {
+    "tip": "Server, mille Loner-Strike juba seadistas: Linuxi masinas (tehtud teisest arvutist või enne uuesti installimist) või kaustas selles arvutis",
+    "whereItRuns": "Kus see töötab",
+    "onALinuxMachine": "Linuxi server (VPS)",
+    "inAFolderHere": "Kaust selles arvutis"
+  },
+  "adoptServers": {
+    "intro": "Mõeldud serveritele, mille Loner-Strike seadistas Linuxi masinas teisest arvutist või enne, kui uuesti installisid: see leiab need sealt üles ja lisab siia nii, nagu need on. Midagi ei seadistata uuesti.",
+    "userInfo": "Konto, millega Loner-Strike serverite seadistamisel sisse logis (tihti cs, ubuntu või root). Serverid on selle konto kaustas loner-strike.",
+    "lookForServers": "Otsi servereid",
+    "lookingShort": "Otsimine…",
+    "looking": "Serverite otsimine masinas {{host}}…",
+    "lookReadsOnly": "Ainult loeb: masinas ei muutu midagi.",
+    "couldntLook": "Masinast ei õnnestunud servereid otsida.",
+    "foundOn_one": "Masinas {{host}} leiti {{count}} server",
+    "foundOn_other": "Masinas {{host}} leiti {{count}} serverit",
+    "noneOn": "Masinas {{host}} pole Loner-Strike'i servereid",
+    "noneWhy": "Loner-Strike otsis selle konto kaustast loner-strike/servers servereid, millel on teenus lonerstrike. Kui serverid töötavad teise konto all, logi sisse selle kontoga.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "töötab",
+    "stopped": "peatatud",
+    "olderVersion": "Tehtud vanema Loner-Strike'iga: kui see on lisatud, pakutakse uuendust sellele versioonile.",
+    "whatHappens": "Mis juhtub",
+    "willList": "Need lisanduvad siin sinu serverite hulka samade nimede, portide ja ID-dega ning säilitavad oma seaded, adminid, paroolid, kaardiringlused ja pluginad.",
+    "willCopy": "Nende failid kopeeritakse sellesse arvutisse (umbes {{size}}) ja Loner-Strike hoiab need edaspidi masinaga kooskõlas.",
+    "keepsRunning": "Kopeerimise ajal töötavad need edasi. Mängijad ei märka midagi.",
+    "thenUpdate": "Seejärel tuleb uuendus sellele versioonile: see paigaldub ise, kui keegi ei mängi (lüliti „Uuenda automaatselt, kui keegi ei mängi“ iga serveri vahekaardil „Seisund“), või vajuta „Uuenda kohe“. See peatab serveri mõneks minutiks.",
+    "wontHappen": "Mis ei juhtu",
+    "noNewServers": "Uusi servereid ei tehta ja Valve'i serverit uuesti alla ei laadita.",
+    "noMachineChanges": "Masinas ei muutu praegu midagi: ei serverid, nende failid, masina tulemüür ega muud programmid.",
+    "noMachineChangesOlder": "Ühtegi serverit ei taaskäivitata ning nende mängufailid ja masina tulemüür jäävad nii, nagu on. Minuti jooksul viib Loner-Strike seal sellele versioonile kõik, millega ta neid käitab, nagu igas masinas, mille eest ta hoolitseb: nende teenusefailid, oma abiprogrammid ja nende seaded selle versiooni failides. Ülejäänu ootab uuendust.",
+    "websiteStays": "Masinas olev veebisaidi olekuleht töötab edasi nagu praegu. Siinne Loner-Strike seda ei muuda.",
+    "aiStays": "TI-vestlus ja bottide hääled jäetakse masinas nii, nagu need on. Lülita need serveri lehelt uuesti sisse, et neid siit hallata.",
+    "otherComputer": "Kui mõnel teisel arvutil on need serverid veel nimekirjas, eemalda need seal nupuga „Eemalda ainult sellest arvutist“ (serveri vahekaardil „Seisund“), mitte nupuga „Kustuta“: „Kustuta“ kustutab need ka masinast. Kaks arvutit saadaksid kumbki oma koopia.",
+    "addThem_one": "Lisa {{count}} server",
+    "addThem_other": "Lisa {{count}} serverit",
+    "adding": "Lisamine…",
+    "lookAgain": "Otsi uuesti",
+    "copyingTitle_one": "{{count}} serveri kopeerimine masinast {{host}}…",
+    "copyingTitle_other": "{{count}} serveri kopeerimine masinast {{host}}…",
+    "added_one": "Lisatud {{count}} server.",
+    "added_other": "Lisatud {{count}} serverit."
   }
 }

@@ -727,18 +727,18 @@
   "irc": {
     "start": {
       "0": "Acum vorbești pe #{{chan}}",
-      "1": "Topicul e „scrim saptamana asta cu sauna rush. meci duminica cu night shift. VENITI LA TIMP (nap)”",
+      "1": "Topicul e „scrim saptamana asta cu {{scrim}}. meci duminica cu {{match}}. VENITI LA TIMP ({{late}})”",
       "2": "cine tot schimba parola de la server",
       "3": "eu. am uitat-o asa ca am facut una noua",
       "4": "si care e aia noua",
       "5": "am uitat-o",
       "6": "e in sticky pe forum",
       "7": "la beta nu trebuiau parole",
-      "8": "Sable a intrat",
+      "8": "{{name}} a intrat",
       "9": "scuze ca am intarziat",
       "10": "antrenamentul e maine",
       "11": "atunci am venit devreme",
-      "12": "avem vreun plan pentru night shift",
+      "12": "avem vreun plan pentru {{match}}",
       "13": "da. ii omoram"
     },
     "scrimChan": {
@@ -1697,8 +1697,8 @@
       "group": "Te-ai oprit în faza grupelor."
     },
     "irc": {
-      "cupIn": "suntem in {{cup}}!! patru clanuri, castigatorul zboara la finala mondiala",
-      "flyOut": "FINALA MONDIALA. mergem. sa caute cineva pasapoartele",
+      "cupIn": "suntem in {{cup}}!! patru clanuri, castigatorul zboara la {{worldLan}}",
+      "flyOut": "MERGEM. la {{worldLan}}!! sa caute cineva pasapoartele",
       "cupDone": {
         "won": "AM CASTIGAT {{cup}}!!! ${{prize}} si un trofeu, si bilet de avion",
         "final": "am pierdut finala din {{cup}}. dar ${{prize}}. gg",
@@ -5008,6 +5008,8 @@
     "history": "Opriri",
     "after": "După runda {{round}}",
     "before": "Înainte de prima rundă",
+    "tryAfter": "Încercarea {{try}}, după runda {{round}}",
+    "tryBefore": "Încercarea {{try}}, înainte de prima rundă",
     "short": {
       "crash": "jocul a crăpat",
       "hang": "jocul s-a blocat",

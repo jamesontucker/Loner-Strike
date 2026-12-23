@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Lepas “{{name}}” dari Loner-Strike? Folder-nya tetap di tempatnya.",
     "deleteStopsItAndDeletes": "Hapus “{{name}}”? Server dihentikan dan folder-nya di {{host}} dihapus. Mesinnya sendiri tetap jalan (dan tetap bayar) di provider sampai kamu menghapusnya di sana.",
-    "deleteItsFolderMapsSettings": "Hapus “{{name}}”? Folder, map, setting dan admin-nya dihapus. Game kamu sendiri tidak disentuh."
+    "deleteItsFolderMapsSettings": "Hapus “{{name}}”? Folder, map, setting dan admin-nya dihapus. Game kamu sendiri tidak disentuh.",
+    "removeFromThisComputer": "Lepas “{{name}}” dari komputer ini saja? Server tetap jalan di {{host}} apa adanya, dan komputer lain bisa menambahkannya lewat “Tambah server yang sudah kamu jalankan”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Bangun ulang “{{name}}” dari nol? Semua isi folder-nya di {{host}} dihapus (setting, admin, ban, statistik dan map yang ditambahkan) lalu disiapkan lagi seperti saat kamu membuatnya. Butuh 5 sampai 15 menit."
@@ -385,7 +386,9 @@
     "stopToRebuild": "Stop server dulu untuk membangunnya ulang.",
     "stopToReinstall": "Stop server dulu untuk menginstal ulang.",
     "reinstallsExtra_other": "Menginstal ulang Metamod-P, AMX Mod X, ReGameDLL dan {{count}} mode tambahan serta add-on di dalamnya. Memperbaiki server yang tidak mau start atau kehilangan mod-nya. Setting, admin dan map tetap ada.",
-    "reinstallsBuiltIn": "Menginstal ulang Metamod-P, AMX Mod X, ReGameDLL dan mode bawaan. Memperbaiki server yang tidak mau start atau kehilangan mod-nya. Setting, admin dan map tetap ada."
+    "reinstallsBuiltIn": "Menginstal ulang Metamod-P, AMX Mod X, ReGameDLL dan mode bawaan. Memperbaiki server yang tidak mau start atau kehilangan mod-nya. Setting, admin dan map tetap ada.",
+    "removeFromThisComputer": "Lepas dari komputer ini saja",
+    "removeFromThisComputerText": "Melepasnya dari daftar komputer ini dan menghapus salinannya di komputer ini. Server tetap jalan di {{host}} apa adanya. Tambahkan di komputer lain lewat “Tambah server yang sudah kamu jalankan”."
   },
   "console": {
     "consoleCopied": "Konsol disalin.",
@@ -495,7 +498,7 @@
     "bansMapsAndYourPlugins": "Ban, map dan plugin kamu tetap seperti apa adanya",
     "serverFolder": "Folder server",
     "browse": "Telusuri",
-    "onAMacTheFolder": "Di Mac, folder harus berada di dalam bottle CrossOver agar bisa jalan. Untuk server di VPS Linux, pakai “Server baru”.",
+    "onAMacTheFolder": "Di Mac, folder harus berada di dalam bottle CrossOver agar bisa jalan.",
     "addServer": "Tambah server",
     "cancel": "Batal",
     "addedMoved_other": "Ditambahkan. {{count}} admin dan VIP dipindah ke halaman Admin."
@@ -859,5 +862,44 @@
     "waiting": "Menunggu Windows…",
     "without": "Mulai tanpa itu",
     "failed": "Windows tidak menambahkan aturan firewall. Server tetap dimulai."
+  },
+  "addExisting": {
+    "tip": "Server yang sudah disiapkan Loner-Strike: di mesin Linux (dibuat dari komputer lain, atau sebelum instal ulang), atau di folder di komputer ini",
+    "whereItRuns": "Jalan di mana",
+    "onALinuxMachine": "Server Linux (VPS)",
+    "inAFolderHere": "Folder di komputer ini"
+  },
+  "adoptServers": {
+    "intro": "Untuk server yang disiapkan Loner-Strike di mesin Linux dari komputer lain, atau sebelum kamu instal ulang: Loner-Strike mencarinya di sana dan menambahkannya ke sini apa adanya. Tidak ada yang disiapkan ulang.",
+    "userInfo": "Akun yang dipakai Loner-Strike untuk login saat menyiapkan server-server itu (biasanya cs, ubuntu atau root). Server-nya ada di folder loner-strike milik akun itu.",
+    "lookForServers": "Cari server",
+    "lookingShort": "Mencari…",
+    "looking": "Mencari server di {{host}}…",
+    "lookReadsOnly": "Hanya membaca: tidak ada yang berubah di mesin.",
+    "couldntLook": "Tidak bisa mencari server di mesin.",
+    "foundOn_other": "{{count}} server ditemukan di {{host}}",
+    "noneOn": "Tidak ada server Loner-Strike di {{host}}",
+    "noneWhy": "Loner-Strike mencari di folder loner-strike/servers milik akun ini, yaitu server yang punya service lonerstrike. Kalau server-nya jalan di akun lain, login dengan akun itu.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "berjalan",
+    "stopped": "berhenti",
+    "olderVersion": "Dibuat oleh Loner-Strike versi lama: setelah ditambahkan, update ke versi ini akan ditawarkan.",
+    "whatHappens": "Yang terjadi",
+    "willList": "Server-server itu masuk ke daftar server kamu di sini dengan nama, port dan id yang sama, dan setting, admin, password, rotasi map serta plugin-nya tetap.",
+    "willCopy": "File-nya disalin ke komputer ini (sekitar {{size}}), dan sejak itu Loner-Strike menjaganya tetap sama dengan yang ada di mesin.",
+    "keepsRunning": "Server tetap jalan selama disalin. Pemain tidak akan sadar.",
+    "thenUpdate": "Lalu update ke versi ini: update masuk sendiri saat tidak ada yang main (“Perbarui sendiri saat tidak ada yang main” di tab “Ringkasan” tiap server), atau tekan “Perbarui sekarang”. Server berhenti selama beberapa menit.",
+    "wontHappen": "Yang tidak terjadi",
+    "noNewServers": "Tidak ada server baru yang dibuat, dan server Valve tidak diunduh lagi.",
+    "noMachineChanges": "Tidak ada yang berubah di mesin sekarang: server, file-nya, firewall, maupun program lain di mesin itu.",
+    "noMachineChangesOlder": "Tidak ada server yang di-restart, dan file game serta firewall mesin tetap seperti semula. Dalam semenit Loner-Strike memperbarui apa yang dipakainya untuk menjalankan server di sana ke versi ini, seperti di setiap mesin yang diurusnya: file service-nya, program pendukungnya, dan setting server di file versi ini. Sisanya menunggu update.",
+    "websiteStays": "Halaman status website di mesin tetap jalan apa adanya. Loner-Strike di sini tidak mengubahnya.",
+    "aiStays": "Obrolan AI dan suara bot di mesin dibiarkan apa adanya. Nyalakan lagi dari halaman server untuk mengelolanya dari sini.",
+    "otherComputer": "Kalau komputer lain masih punya server-server ini di daftarnya, lepas di sana dengan “Lepas dari komputer ini saja” (di tab “Kesehatan” server), bukan “Hapus”: “Hapus” juga menghapusnya di mesin. Kalau tidak, dua komputer sama-sama mengirim salinannya sendiri.",
+    "addThem_other": "Tambah {{count}} server",
+    "adding": "Menambahkan…",
+    "lookAgain": "Cari lagi",
+    "copyingTitle_other": "Menyalin {{count}} server dari {{host}}…",
+    "added_other": "{{count}} server ditambahkan."
   }
 }

@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Odobrať „{{name}}“ z Loner-Strike? Jeho priečinok zostane tam, kde je.",
     "deleteStopsItAndDeletes": "Odstrániť „{{name}}“? Zastaví ho a odstráni jeho priečinok na {{host}}. Samotný stroj u poskytovateľa ďalej beží (a stojí peniaze), kým ho tam neodstrániš.",
-    "deleteItsFolderMapsSettings": "Odstrániť „{{name}}“? Odstránia sa jeho priečinok, mapy, nastavenia aj admini. Tvoja vlastná hra zostane nedotknutá."
+    "deleteItsFolderMapsSettings": "Odstrániť „{{name}}“? Odstránia sa jeho priečinok, mapy, nastavenia aj admini. Tvoja vlastná hra zostane nedotknutá.",
+    "removeFromThisComputer": "Odobrať „{{name}}“ len z tohto počítača? Na stroji {{host}} ďalej beží bez zmeny a iný počítač ho môže pridať cez „Pridať server, ktorý už prevádzkuješ“."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Postaviť „{{name}}“ znova od nuly? Všetko v jeho priečinku na {{host}} sa odstráni (nastavenia, admini, bany, štatistiky a všetky pridané mapy) a nastaví sa znova ako pri vytvorení. Trvá to 5 až 15 minút."
@@ -401,7 +402,9 @@
     "reinstallsExtra_one": "Preinštaluje Metamod-P, AMX Mod X, ReGameDLL a {{count}} extra režim a doplnky na ňom. Opraví server, ktorý sa nespustí alebo stratil módy. Nastavenia, admini a mapy zostanú.",
     "reinstallsExtra_few": "Preinštaluje Metamod-P, AMX Mod X, ReGameDLL a {{count}} extra režimy a doplnky na ňom. Opraví server, ktorý sa nespustí alebo stratil módy. Nastavenia, admini a mapy zostanú.",
     "reinstallsExtra_other": "Preinštaluje Metamod-P, AMX Mod X, ReGameDLL a {{count}} extra režimov a doplnky na ňom. Opraví server, ktorý sa nespustí alebo stratil módy. Nastavenia, admini a mapy zostanú.",
-    "reinstallsBuiltIn": "Preinštaluje Metamod-P, AMX Mod X, ReGameDLL a vstavané režimy. Opraví server, ktorý sa nespustí alebo stratil módy. Nastavenia, admini a mapy zostanú."
+    "reinstallsBuiltIn": "Preinštaluje Metamod-P, AMX Mod X, ReGameDLL a vstavané režimy. Opraví server, ktorý sa nespustí alebo stratil módy. Nastavenia, admini a mapy zostanú.",
+    "removeFromThisComputer": "Odobrať len z tohto počítača",
+    "removeFromThisComputerText": "Odoberie ho zo zoznamu tohto počítača a odstráni jeho kópiu na tomto počítači. Na stroji {{host}} ďalej beží bez zmeny. Na inom počítači ho pridáš cez „Pridať server, ktorý už prevádzkuješ“."
   },
   "console": {
     "consoleCopied": "Konzola skopírovaná.",
@@ -511,7 +514,7 @@
     "bansMapsAndYourPlugins": "Bany, mapy a tvoje pluginy zostanú, ako sú",
     "serverFolder": "Priečinok servera",
     "browse": "Prehľadávať",
-    "onAMacTheFolder": "Na Macu musí byť priečinok vo fľaši (bottle) CrossOver, aby mohol bežať. Pre server na linuxovom VPS použi radšej „Nový server“.",
+    "onAMacTheFolder": "Na Macu musí byť priečinok vo fľaši (bottle) CrossOver, aby mohol bežať.",
     "addServer": "Pridať server",
     "cancel": "Zrušiť",
     "addedMoved_one": "Pridané. {{count}} admin alebo VIP presunutý na stránku Admini.",
@@ -901,5 +904,52 @@
     "waiting": "Čaká sa na Windows…",
     "without": "Spustiť bez neho",
     "failed": "Windows nepridal pravidlo do firewallu. Server sa aj tak spustí."
+  },
+  "addExisting": {
+    "tip": "Server, ktorý už nastavil Loner-Strike: na linuxovom stroji (z iného počítača alebo pred preinštalovaním) alebo v priečinku na tomto počítači",
+    "whereItRuns": "Kde beží",
+    "onALinuxMachine": "Linuxový server (VPS)",
+    "inAFolderHere": "Priečinok na tomto počítači"
+  },
+  "adoptServers": {
+    "intro": "Pre servery, ktoré Loner-Strike nastavil na linuxovom stroji z iného počítača alebo pred preinštalovaním: nájde ich tam a pridá ich sem tak, ako sú. Nič sa nenastavuje znova.",
+    "userInfo": "Účet, pod ktorým sa Loner-Strike prihlásil, keď servery nastavoval (často cs, ubuntu alebo root). Servery sú v priečinku loner-strike tohto účtu.",
+    "lookForServers": "Hľadať servery",
+    "lookingShort": "Hľadanie…",
+    "looking": "Hľadanie serverov na {{host}}…",
+    "lookReadsOnly": "Len číta: na stroji sa nič nezmení.",
+    "couldntLook": "Na stroji sa nepodarilo hľadať servery.",
+    "foundOn_one": "Na {{host}} je {{count}} server",
+    "foundOn_few": "Na {{host}} sú {{count}} servery",
+    "foundOn_other": "Na {{host}} je {{count}} serverov",
+    "noneOn": "Na {{host}} nie sú žiadne servery Loner-Strike",
+    "noneWhy": "Loner-Strike hľadal v priečinku loner-strike/servers tohto účtu servery so službou lonerstrike. Ak servery bežia pod iným účtom, prihlás sa pod ním.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "beží",
+    "stopped": "zastavený",
+    "olderVersion": "Vytvorený staršou verziou Loner-Strike: po pridaní sa ponúkne aktualizácia na túto verziu.",
+    "whatHappens": "Čo sa stane",
+    "willList": "Pridajú sa sem k tvojim serverom s rovnakými názvami, portami a ID a ostanú im nastavenia, admini, heslá, rotácie máp aj pluginy.",
+    "willCopy": "Ich súbory sa skopírujú na tento počítač (asi {{size}}) a Loner-Strike ich odvtedy udržiava v súlade so strojom.",
+    "keepsRunning": "Počas kopírovania ďalej bežia. Hráči si nič nevšimnú.",
+    "thenUpdate": "Potom aktualizácia na túto verziu: nainštaluje sa sama, keď nikto nehrá („Aktualizovať automaticky, keď nikto nehrá“ na karte Prehľad každého servera), alebo stlač „Aktualizovať teraz“. Server sa na pár minút zastaví.",
+    "wontHappen": "Čo sa nestane",
+    "noNewServers": "Nevzniknú žiadne nové servery a server od Valve sa znova nesťahuje.",
+    "noMachineChanges": "Na stroji sa teraz nič nemení: ani servery, ani ich súbory, ani jeho firewall, ani jeho ďalšie programy.",
+    "noMachineChangesOlder": "Žiadny server sa nereštartuje a ich herné súbory aj firewall stroja ostanú, ako sú. Do minúty Loner-Strike prevedie na túto verziu to, čím ich tam spúšťa, ako na každom stroji, o ktorý sa stará: ich súbory služieb, svoje pomocné programy a ich nastavenia v súboroch tejto verzie. Zvyšok počká na aktualizáciu.",
+    "websiteStays": "Stavová stránka webu na stroji ďalej beží, ako je. Loner-Strike ju odtiaľto nemení.",
+    "aiStays": "AI konverzácia a hlasy botov na stroji ostanú, ako sú. Ak ich chceš spravovať odtiaľto, zapni ich znova na stránke servera.",
+    "otherComputer": "Ak má tieto servery v zozname ešte iný počítač, odober ich tam cez „Odobrať len z tohto počítača“ (na karte Stav servera), nie cez „Odstrániť“: „Odstrániť“ ich odstráni aj na stroji. Oba počítače by potom posielali každý svoju vlastnú kópiu.",
+    "addThem_one": "Pridať {{count}} server",
+    "addThem_few": "Pridať {{count}} servery",
+    "addThem_other": "Pridať {{count}} serverov",
+    "adding": "Pridávanie…",
+    "lookAgain": "Hľadať znova",
+    "copyingTitle_one": "Kopírovanie {{count}} servera z {{host}}…",
+    "copyingTitle_few": "Kopírovanie {{count}} serverov z {{host}}…",
+    "copyingTitle_other": "Kopírovanie {{count}} serverov z {{host}}…",
+    "added_one": "Pridaný {{count}} server.",
+    "added_few": "Pridané {{count}} servery.",
+    "added_other": "Pridaných {{count}} serverov."
   }
 }

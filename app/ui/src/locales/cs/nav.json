@@ -128,7 +128,8 @@
     "sharedWithYou": "sdílené s tebou",
     "admin": "Admin",
     "moderator": "Moderátor",
-    "new": "Nový server"
+    "new": "Nový server",
+    "addExisting": "Přidat server, který už provozuješ"
   },
   "tools": {
     "overview": "Přehled",

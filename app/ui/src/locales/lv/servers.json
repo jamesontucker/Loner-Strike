@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Noņemt „{{name}}” no Loner-Strike? Tā mape paliek, kur ir.",
     "deleteStopsItAndDeletes": "Dzēst „{{name}}”? Serveris tiek apturēts un tā mape mašīnā {{host}} izdzēsta. Pati mašīna pie tava pakalpojumu sniedzēja turpina darboties (un maksāt naudu), līdz tu to izdzēs tur.",
-    "deleteItsFolderMapsSettings": "Dzēst „{{name}}”? Tiek izdzēsta tā mape, kartes, iestatījumi un admini. Tava spēle netiek aiztikta."
+    "deleteItsFolderMapsSettings": "Dzēst „{{name}}”? Tiek izdzēsta tā mape, kartes, iestatījumi un admini. Tava spēle netiek aiztikta.",
+    "removeFromThisComputer": "Noņemt „{{name}}” tikai no šī datora? Mašīnā {{host}} tas turpina darboties kā līdz šim, un cits dators to var pievienot ar pogu „Pievienot jau esošu serveri”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Uzbūvēt „{{name}}” no nulles? Viss tā mapē mašīnā {{host}} tiek izdzēsts (iestatījumi, admini, bani, statistika un pievienotās kartes), un tas tiek uzstādīts no jauna kā tad, kad to izveidoji. Aizņem 5 līdz 15 minūtes."
@@ -401,7 +402,9 @@
     "reinstallsExtra_zero": "Pārinstalē Metamod-P, AMX Mod X, ReGameDLL un tajā esošos {{count}} papildu režīmus un papildinājumus. Salabo serveri, kas nepalaižas vai pazaudēja savus modus. Iestatījumi, admini un kartes paliek.",
     "reinstallsExtra_one": "Pārinstalē Metamod-P, AMX Mod X, ReGameDLL un tajā esošo {{count}} papildu režīmu un papildinājumus. Salabo serveri, kas nepalaižas vai pazaudēja savus modus. Iestatījumi, admini un kartes paliek.",
     "reinstallsExtra_other": "Pārinstalē Metamod-P, AMX Mod X, ReGameDLL un tajā esošos {{count}} papildu režīmus un papildinājumus. Salabo serveri, kas nepalaižas vai pazaudēja savus modus. Iestatījumi, admini un kartes paliek.",
-    "reinstallsBuiltIn": "Pārinstalē Metamod-P, AMX Mod X, ReGameDLL un iebūvētos režīmus. Salabo serveri, kas nepalaižas vai pazaudēja savus modus. Iestatījumi, admini un kartes paliek."
+    "reinstallsBuiltIn": "Pārinstalē Metamod-P, AMX Mod X, ReGameDLL un iebūvētos režīmus. Salabo serveri, kas nepalaižas vai pazaudēja savus modus. Iestatījumi, admini un kartes paliek.",
+    "removeFromThisComputer": "Noņemt tikai no šī datora",
+    "removeFromThisComputerText": "Izņem to no šī datora saraksta un izdzēš šī datora kopiju. Mašīnā {{host}} tas turpina darboties kā līdz šim. Citā datorā pievieno to ar pogu „Pievienot jau esošu serveri”."
   },
   "console": {
     "consoleCopied": "Konsole nokopēta.",
@@ -511,7 +514,7 @@
     "bansMapsAndYourPlugins": "Bani, kartes un tavi spraudņi paliek, kā ir",
     "serverFolder": "Servera mape",
     "browse": "Pārlūkot",
-    "onAMacTheFolder": "Uz Mac mapei jābūt CrossOver „pudelē”, lai to varētu palaist. Serverim uz Linux VPS izmanto „Jauns serveris”.",
+    "onAMacTheFolder": "Uz Mac mapei jābūt CrossOver „pudelē”, lai to varētu palaist.",
     "addServer": "Pievienot serveri",
     "cancel": "Atcelt",
     "addedMoved_zero": "Pievienots. {{count}} admini un VIP pārvietoti uz lapu „Admini”.",
@@ -901,5 +904,52 @@
     "waiting": "Gaida Windows…",
     "without": "Palaist bez tā",
     "failed": "Windows nepievienoja ugunsmūra noteikumu. Serveris tik un tā palaižas."
+  },
+  "addExisting": {
+    "tip": "Serveris, ko Loner-Strike jau iestatīja: Linux mašīnā (no cita datora vai pirms pārinstalēšanas) vai mapē šajā datorā",
+    "whereItRuns": "Kur tas darbojas",
+    "onALinuxMachine": "Linux serveris (VPS)",
+    "inAFolderHere": "Mape šajā datorā"
+  },
+  "adoptServers": {
+    "intro": "Serveriem, ko Loner-Strike iestatīja Linux mašīnā no cita datora vai pirms pārinstalēšanas: atrod tos tur un pievieno šeit tādus, kādi tie ir. Nekas netiek iestatīts no jauna.",
+    "userInfo": "Konts, ar kuru Loner-Strike pieteicās, kad iestatīja serverus (bieži cs, ubuntu vai root). Serveri ir šī konta mapē loner-strike.",
+    "lookForServers": "Meklēt serverus",
+    "lookingShort": "Meklē…",
+    "looking": "Meklē serverus mašīnā {{host}}…",
+    "lookReadsOnly": "Tikai lasa: mašīnā nekas nemainās.",
+    "couldntLook": "Neizdevās meklēt serverus mašīnā.",
+    "foundOn_zero": "Mašīnā {{host}} atrasti {{count}} serveri",
+    "foundOn_one": "Mašīnā {{host}} atrasts {{count}} serveris",
+    "foundOn_other": "Mašīnā {{host}} atrasti {{count}} serveri",
+    "noneOn": "Mašīnā {{host}} nav Loner-Strike serveru",
+    "noneWhy": "Loner-Strike meklēja šī konta mapē loner-strike/servers serverus ar servisu lonerstrike. Ja serveri darbojas zem cita konta, piesakies ar to.",
+    "facts": "{{game}}, ports {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "darbojas",
+    "stopped": "apturēts",
+    "olderVersion": "Izveidots ar vecāku Loner-Strike versiju: kad tas būs pievienots, tiks piedāvāts atjauninājums uz šo versiju.",
+    "whatHappens": "Kas notiks",
+    "willList": "Tie pievienojas taviem serveriem šeit ar tiem pašiem nosaukumiem, portiem un ID un saglabā iestatījumus, adminus, paroles, karšu rotācijas un spraudņus.",
+    "willCopy": "To faili tiek nokopēti uz šo datoru (apmēram {{size}}), un Loner-Strike no tā brīža tos uztur saskaņā ar mašīnu.",
+    "keepsRunning": "Kopēšanas laikā tie turpina darboties. Spēlētāji neko nemana.",
+    "thenUpdate": "Pēc tam atjauninājums uz šo versiju: tas uzstādās pats, kad neviens nespēlē (slēdzis „Atjaunināt automātiski, kad neviens nespēlē” katra servera cilnē „Pārskats”), vai spied „Atjaunināt tagad”. Tas uz dažām minūtēm aptur serveri.",
+    "wontHappen": "Kas nenotiks",
+    "noNewServers": "Netiek veidoti jauni serveri, un Valve serveris netiek lejupielādēts no jauna.",
+    "noMachineChanges": "Mašīnā tagad nekas nemainās: ne serveri, ne to faili, ne tās ugunsmūris, ne citas tās programmas.",
+    "noMachineChangesOlder": "Neviens serveris netiek restartēts, un to spēles faili un mašīnas ugunsmūris paliek, kā ir. Minūtes laikā Loner-Strike uz šo versiju atjaunina to, ar ko tos tur palaiž, kā katrā mašīnā, par kuru tas rūpējas: to servisu failus, savas palīgprogrammas un to iestatījumus šīs versijas failos. Pārējais gaida atjauninājumu.",
+    "websiteStays": "Vietnes statusa lapa mašīnā turpina darboties kā līdz šim. Loner-Strike šeit to nemaina.",
+    "aiStays": "MI sarunas un botu balsis mašīnā paliek, kā ir. Lai tās pārvaldītu no šejienes, ieslēdz tās vēlreiz servera lapā.",
+    "otherComputer": "Ja citam datoram šie serveri vēl ir sarakstā, noņem tos tur ar pogu „Noņemt tikai no šī datora” (servera cilnē „Stāvoklis”), nevis ar pogu „Dzēst”: „Dzēst” tos izdzēš arī mašīnā. Divi datori katrs sūtītu savu kopiju.",
+    "addThem_zero": "Pievienot {{count}} serverus",
+    "addThem_one": "Pievienot {{count}} serveri",
+    "addThem_other": "Pievienot {{count}} serverus",
+    "adding": "Pievieno…",
+    "lookAgain": "Meklēt vēlreiz",
+    "copyingTitle_zero": "Kopē {{count}} serverus no {{host}}…",
+    "copyingTitle_one": "Kopē {{count}} serveri no {{host}}…",
+    "copyingTitle_other": "Kopē {{count}} serverus no {{host}}…",
+    "added_zero": "Pievienoti {{count}} serveri.",
+    "added_one": "Pievienots {{count}} serveris.",
+    "added_other": "Pievienoti {{count}} serveri."
   }
 }

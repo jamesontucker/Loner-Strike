@@ -597,3 +597,5 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 | Jailbreak rebel in nodes (correction of the «бослогочин» rows, validator 2 nodes-01) | босогч: jail~on_rebel «Босогч боллоо» (not «гарлаа», which reads like shipped «Тоглогч гарлаа»), jail~is_rebel «Босогч уу?» | as shipped loner_mn.txt JB_WM_MARK |
 | ZE On Human Pressed Button (correction of the nodes-01 row) | «ZE: хүн товч дарлаа» | «Хүн мапын товч дарлаа» was one word from shipped event~player_used «Тоглогч мапын товч дарлаа» (validator 2 nodes-01) |
 - (lead 14:00) Jailbreak line up = «эгнэ» (orders/mn.ini maps эгнэ, not жагс). Career Save order = «Буугаа авч үлд» (keep your gun), not «Мөнгөө хэмнэ».
+
+- (top-up) Add existing servers: nav Add one you already run → **Байгаа сервер нэмэх**; Remove from this computer only → **Зөвхөн энэ компьютерээс хасах**; Look for servers → **Сервер хайх**

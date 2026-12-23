@@ -128,7 +128,8 @@
     "sharedWithYou": "shared sa iyo",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Bagong server"
+    "new": "Bagong server",
+    "addExisting": "Idagdag ang server na pinapatakbo mo na"
   },
   "tools": {
     "overview": "Overview",

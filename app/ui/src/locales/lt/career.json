@@ -726,18 +726,18 @@
   "irc": {
     "start": {
       "0": "Dabar kalbiesi kanale #{{chan}}",
-      "1": "Tema: „scrimas šią savaitę vs sauna rush. mačas sekmadienį vs night shift. BŪKIT LAIKU (nap)“",
+      "1": "Tema: „scrimas šią savaitę vs {{scrim}}. mačas sekmadienį vs {{match}}. BŪKIT LAIKU ({{late}})“",
       "2": "kas vis keicia serverio slaptazodi",
       "3": "as. pamirsau ji tai susikuriau nauja",
       "4": "koks naujas",
       "5": "pamirsau",
       "6": "jis forume, prisegtoj temoj",
       "7": "betai nereikejo jokiu slaptazodziu",
-      "8": "Sable prisijungė",
+      "8": "{{name}} prisijungė",
       "9": "sorry kad veluoju",
       "10": "treniruote rytoj",
       "11": "tai as anksti",
-      "12": "turim plana pries night shift",
+      "12": "turim plana pries {{match}}",
       "13": "taip. nusaut juos"
     },
     "scrimChan": {
@@ -1696,8 +1696,8 @@
       "group": "Iškritote grupėse."
     },
     "irc": {
-      "cupIn": "mes turnyre {{cup}}!! keturi klanai, laimetojas skrenda i pasaulio finala",
-      "flyOut": "PASAULIO FINALAS. mes skrendam. kas nors raskit pasus",
+      "cupIn": "mes turnyre {{cup}}!! keturi klanai, laimetojas skrenda i {{worldLan}}",
+      "flyOut": "SKRENDAM. i {{worldLan}}!! kas nors raskit pasus",
       "cupDone": {
         "won": "LAIMEJOM {{cup}}!!! ${{prize}}, taure ir lektuvo bilietas",
         "final": "pralosem {{cup}} finala. bet ${{prize}}. gg",
@@ -5007,6 +5007,8 @@
     "history": "Sustojimai",
     "after": "Po raundo {{round}}",
     "before": "Prieš pirmą raundą",
+    "tryAfter": "Bandymas {{try}}, po raundo {{round}}",
+    "tryBefore": "Bandymas {{try}}, prieš pirmą raundą",
     "short": {
       "crash": "žaidimas nulūžo",
       "hang": "žaidimas užstrigo",

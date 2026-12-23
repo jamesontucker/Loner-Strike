@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "「{{name}}」をLoner-Strikeから外しますか？フォルダーはそのまま残ります。",
     "deleteStopsItAndDeletes": "「{{name}}」を削除しますか？サーバーを停止し、{{host}}上のフォルダーを削除します。マシン自体はプロバイダーで削除するまで動き続けます（料金もかかります）。",
-    "deleteItsFolderMapsSettings": "「{{name}}」を削除しますか？フォルダー、マップ、設定、管理者が削除されます。自分のゲームには影響しません。"
+    "deleteItsFolderMapsSettings": "「{{name}}」を削除しますか？フォルダー、マップ、設定、管理者が削除されます。自分のゲームには影響しません。",
+    "removeFromThisComputer": "「{{name}}」をこのパソコンからだけ外しますか？{{host}}ではそのまま動き続け、別のパソコンから「動かしているサーバーを追加」で追加できます。"
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "「{{name}}」を一から作り直しますか？{{host}}上のフォルダー内のすべて（設定、管理者、BAN、統計、追加したマップ）が削除され、作成時と同じようにセットアップし直します。5～15分かかります。"
@@ -385,7 +386,9 @@
     "stopToRebuild": "再構築するには先にサーバーを停止してください。",
     "stopToReinstall": "再インストールするには先にサーバーを停止してください。",
     "reinstallsExtra_other": "Metamod-P、AMX Mod X、ReGameDLLと、入っている追加モード・アドオン{{count}}個を再インストールします。起動しない、またはMODが消えたサーバーを直します。設定、管理者、マップはそのままです。",
-    "reinstallsBuiltIn": "Metamod-P、AMX Mod X、ReGameDLLと組み込みモードを再インストールします。起動しない、またはMODが消えたサーバーを直します。設定、管理者、マップはそのままです。"
+    "reinstallsBuiltIn": "Metamod-P、AMX Mod X、ReGameDLLと組み込みモードを再インストールします。起動しない、またはMODが消えたサーバーを直します。設定、管理者、マップはそのままです。",
+    "removeFromThisComputer": "このパソコンからだけ外す",
+    "removeFromThisComputerText": "このパソコンのリストから外し、このパソコンにあるコピーを削除します。{{host}}ではそのまま動き続けます。別のパソコンで「動かしているサーバーを追加」から追加できます。"
   },
   "console": {
     "consoleCopied": "コンソールをコピーしました。",
@@ -495,7 +498,7 @@
     "bansMapsAndYourPlugins": "BAN、マップ、自作のプラグインはそのまま",
     "serverFolder": "サーバーフォルダー",
     "browse": "参照",
-    "onAMacTheFolder": "Macでは、実行できるようにフォルダーがCrossOverのボトル内にある必要があります。Linux VPS上のサーバーには「新しいサーバー」を使ってください。",
+    "onAMacTheFolder": "Macでは、実行できるようにフォルダーがCrossOverのボトル内にある必要があります。",
     "addServer": "サーバーを追加",
     "cancel": "キャンセル",
     "addedMoved_other": "追加しました。管理者とVIP{{count}}人を「管理者」ページに移しました。"
@@ -859,5 +862,44 @@
     "waiting": "Windowsを待っています…",
     "without": "許可せずに起動",
     "failed": "Windowsがファイアウォールのルールを追加しませんでした。サーバーはそのまま起動します。"
+  },
+  "addExisting": {
+    "tip": "Loner-Strikeがセットアップ済みのサーバー：Linuxマシン上のもの（別のパソコンから作ったもの、または再インストール前のもの）か、このパソコンのフォルダー内のもの",
+    "whereItRuns": "動いている場所",
+    "onALinuxMachine": "Linuxサーバー（VPS）",
+    "inAFolderHere": "このパソコンのフォルダー"
+  },
+  "adoptServers": {
+    "intro": "別のパソコンから、または再インストールする前に、Loner-StrikeがLinuxマシンにセットアップしたサーバー向けです。マシン上でサーバーを見つけ、そのままここに追加します。セットアップし直すものはありません。",
+    "userInfo": "Loner-Strikeがサーバーをセットアップしたときにログインしたアカウント（多くはcs、ubuntu、root）。サーバーはそのアカウントのloner-strikeフォルダーにあります。",
+    "lookForServers": "サーバーを探す",
+    "lookingShort": "検索中…",
+    "looking": "{{host}}でサーバーを探しています…",
+    "lookReadsOnly": "読み取るだけです：マシン上のものは何も変わりません。",
+    "couldntLook": "マシン上のサーバーを探せませんでした。",
+    "foundOn_other": "{{host}}でサーバーが{{count}}台見つかりました",
+    "noneOn": "{{host}}にLoner-Strikeのサーバーはありません",
+    "noneWhy": "Loner-Strikeはこのアカウントのloner-strike/serversフォルダーで、lonerstrikeサービスのあるサーバーを探しました。サーバーが別のアカウントで動いている場合は、そのアカウントでログインしてください。",
+    "facts": "{{game}}、ポート{{port}}、{{state}}、{{who}}、{{size}}",
+    "running": "稼働中",
+    "stopped": "停止中",
+    "olderVersion": "古いLoner-Strikeで作られたサーバーです：追加すると、このバージョンへの更新が案内されます。",
+    "whatHappens": "行われること",
+    "willList": "同じ名前、ポート、IDのままここのサーバーに加わり、設定、管理者、パスワード、マップローテーション、プラグインもそのまま引き継ぎます。",
+    "willCopy": "ファイルはこのパソコンにコピーされ（約{{size}}）、以後Loner-Strikeがマシンと同期させます。",
+    "keepsRunning": "コピー中も動き続けます。プレイヤーは気づきません。",
+    "thenUpdate": "その後、このバージョンへの更新です。誰もプレイしていないときに自動で適用されるか（各サーバーの「概要」にある「誰もプレイしていないときに自動で更新」）、「今すぐ更新」を押して適用します。更新中はサーバーが数分間止まります。",
+    "wontHappen": "行われないこと",
+    "noNewServers": "新しいサーバーは作られず、Valveのサーバーも再ダウンロードしません。",
+    "noMachineChanges": "今はマシン上の何も変わりません：サーバーも、そのファイルも、ファイアウォールも、ほかのプログラムもそのままです。",
+    "noMachineChangesOlder": "サーバーは再起動せず、ゲームファイルとマシンのファイアウォールもそのままです。1分以内に、Loner-Strikeが管理するほかのマシンと同じく、サーバーを動かす仕組み（サービスファイル、補助プログラム、このバージョンのファイル内の設定）をこのバージョンに合わせます。残りは更新まで待ちます。",
+    "websiteStays": "マシン上のウェブサイトのステータスページはそのまま動き続けます。ここのLoner-Strikeは変更しません。",
+    "aiStays": "マシン上のAI会話とボットボイスはそのままにします。ここから管理するには、サーバーのページでもう一度オンにしてください。",
+    "otherComputer": "別のパソコンのリストにまだこれらのサーバーがある場合は、そちらで「削除」ではなく「このパソコンからだけ外す」（サーバーの「状態」タブ）で外してください。「削除」はマシン上のサーバーも削除します。両方に残すと、2台のパソコンがそれぞれ自分のコピーを送ってしまいます。",
+    "addThem_other": "サーバー{{count}}台を追加",
+    "adding": "追加中…",
+    "lookAgain": "もう一度探す",
+    "copyingTitle_other": "{{host}}からサーバー{{count}}台をコピー中…",
+    "added_other": "サーバー{{count}}台を追加しました。"
   }
 }

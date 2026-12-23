@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "从 Loner-Strike 移除“{{name}}”？它的文件夹会原样保留。",
     "deleteStopsItAndDeletes": "删除“{{name}}”？会停止它并删除它在 {{host}} 上的文件夹。机器本身还会在你的服务商那里继续运行（继续扣费），直到你在那边删掉它。",
-    "deleteItsFolderMapsSettings": "删除“{{name}}”？它的文件夹、地图、设置和管理员都会被删除。你自己的游戏不受影响。"
+    "deleteItsFolderMapsSettings": "删除“{{name}}”？它的文件夹、地图、设置和管理员都会被删除。你自己的游戏不受影响。",
+    "removeFromThisComputer": "只从这台电脑移除“{{name}}”？它会照常在 {{host}} 上运行，其他电脑可以用“添加你已有的服务器”把它加进去。"
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "从头重建“{{name}}”？它在 {{host}} 上文件夹里的所有东西（设置、管理员、封禁、统计和后加的地图）都会被删除，然后像刚创建时一样重新安装。需要 5 到 15 分钟。"
@@ -385,7 +386,9 @@
     "stopToRebuild": "先停止服务器才能重建。",
     "stopToReinstall": "先停止服务器才能重新安装。",
     "reinstallsExtra_other": "重新安装 Metamod-P、AMX Mod X、ReGameDLL，以及它上面额外的 {{count}} 个模式和扩展。能修好启动不了或丢了模组的服务器。设置、管理员和地图都会保留。",
-    "reinstallsBuiltIn": "重新安装 Metamod-P、AMX Mod X、ReGameDLL 和内置模式。能修好启动不了或丢了模组的服务器。设置、管理员和地图都会保留。"
+    "reinstallsBuiltIn": "重新安装 Metamod-P、AMX Mod X、ReGameDLL 和内置模式。能修好启动不了或丢了模组的服务器。设置、管理员和地图都会保留。",
+    "removeFromThisComputer": "只从这台电脑移除",
+    "removeFromThisComputerText": "把它从这台电脑的列表里移除，并删除这台电脑上的副本。它会照常在 {{host}} 上运行。在其他电脑上用“添加你已有的服务器”就能加进去。"
   },
   "console": {
     "consoleCopied": "控制台内容已复制。",
@@ -495,7 +498,7 @@
     "bansMapsAndYourPlugins": "封禁、地图和你的插件保持原样",
     "serverFolder": "服务器文件夹",
     "browse": "浏览",
-    "onAMacTheFolder": "在 Mac 上，这个文件夹必须在 CrossOver 容器里才能运行。Linux VPS 上的服务器请用“新建服务器”。",
+    "onAMacTheFolder": "在 Mac 上，这个文件夹必须在 CrossOver 容器里才能运行。",
     "addServer": "添加服务器",
     "cancel": "取消",
     "addedMoved_other": "已添加。{{count}} 个管理员和 VIP 已转到“管理员”页面。"
@@ -859,5 +862,44 @@
     "waiting": "等待 Windows…",
     "without": "不加，直接启动",
     "failed": "Windows 没有添加防火墙规则。服务器照常启动。"
+  },
+  "addExisting": {
+    "tip": "Loner-Strike 已经搭好的服务器：在 Linux 机器上（从另一台电脑创建的，或重装之前创建的），或者在这台电脑的某个文件夹里",
+    "whereItRuns": "运行位置",
+    "onALinuxMachine": "Linux 服务器（VPS）",
+    "inAFolderHere": "这台电脑上的文件夹"
+  },
+  "adoptServers": {
+    "intro": "用于 Loner-Strike 从另一台电脑、或在你重装之前，在 Linux 机器上搭好的服务器：它会在那台机器上找到它们，原样加到这里。不会重新搭建任何东西。",
+    "userInfo": "Loner-Strike 搭建这些服务器时登录用的账户（通常是 cs、ubuntu 或 root）。服务器在这个账户的 loner-strike 文件夹里。",
+    "lookForServers": "查找服务器",
+    "lookingShort": "查找中…",
+    "looking": "正在 {{host}} 上查找服务器…",
+    "lookReadsOnly": "只读取：机器上什么都不会改动。",
+    "couldntLook": "无法在这台机器上查找服务器。",
+    "foundOn_other": "在 {{host}} 上找到 {{count}} 个服务器",
+    "noneOn": "{{host}} 上没有 Loner-Strike 服务器",
+    "noneWhy": "Loner-Strike 在这个账户的 loner-strike/servers 文件夹里查找了带 lonerstrike 服务的服务器。如果服务器在别的账户下运行，请用那个账户登录。",
+    "facts": "{{game}}，端口 {{port}}，{{state}}，{{who}}，{{size}}",
+    "running": "运行中",
+    "stopped": "已停止",
+    "olderVersion": "由旧版 Loner-Strike 创建：添加后会提示你更新到这个版本。",
+    "whatHappens": "会发生什么",
+    "willList": "它们会以相同的名称、端口和 id 加入你这里的服务器，并保留设置、管理员、密码、地图轮换和插件。",
+    "willCopy": "它们的文件会复制到这台电脑（约 {{size}}），之后 Loner-Strike 会让这份副本和机器保持同步。",
+    "keepsRunning": "复制期间它们照常运行，玩家不会察觉。",
+    "thenUpdate": "然后更新到这个版本：没人玩时会自动装上（每个服务器“概览”里的“没人玩时自动更新”），或者按“立即更新”。更新时服务器会停几分钟。",
+    "wontHappen": "不会发生什么",
+    "noNewServers": "不会新建服务器，也不会重新下载 Valve 的服务端。",
+    "noMachineChanges": "现在机器上什么都不会改动：服务器、它们的文件、机器的防火墙和其他程序都不动。",
+    "noMachineChangesOlder": "不会重启任何服务器，它们的游戏文件和机器的防火墙也保持原样。一分钟内，Loner-Strike 会像在它管理的每台机器上一样，把运行它们所用的东西更新到这个版本：服务文件、辅助程序，以及这个版本文件里的设置。其余的等更新时再说。",
+    "websiteStays": "机器上的网站状态页照常运行。这里的 Loner-Strike 不会改动它。",
+    "aiStays": "机器上的 AI 对话和机器人语音保持原样。想从这里管理，就在服务器页面上重新打开它们。",
+    "otherComputer": "如果另一台电脑的列表里还有这些服务器，请在那台电脑上用“只从这台电脑移除”（在服务器的“运行状况”标签页）移除它们，不要用“删除”：“删除”会把机器上的服务器也删掉。两台电脑都留着的话，会各自发送自己的那份副本。",
+    "addThem_other": "添加 {{count}} 个服务器",
+    "adding": "添加中…",
+    "lookAgain": "再找一次",
+    "copyingTitle_other": "正在从 {{host}} 复制 {{count}} 个服务器…",
+    "added_other": "已添加 {{count}} 个服务器。"
   }
 }

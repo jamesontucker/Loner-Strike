@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Alisin ang “{{name}}” sa Loner-Strike? Maiiwan ang folder nito kung nasaan ito.",
     "deleteStopsItAndDeletes": "I-delete ang “{{name}}”? Ihihinto ito at ide-delete ang folder nito sa {{host}}. Tuloy pa rin ang takbo ng machine (at ang bayad) sa provider mo hangga't hindi mo ito dine-delete doon.",
-    "deleteItsFolderMapsSettings": "I-delete ang “{{name}}”? Made-delete ang folder, mga map, settings at admin nito. Hindi gagalawin ang sarili mong game."
+    "deleteItsFolderMapsSettings": "I-delete ang “{{name}}”? Made-delete ang folder, mga map, settings at admin nito. Hindi gagalawin ang sarili mong game.",
+    "removeFromThisComputer": "Alisin ang “{{name}}” sa computer na ito lang? Tuloy pa rin ang takbo nito sa {{host}} gaya ng dati, at pwede itong idagdag ng ibang computer gamit ang “Idagdag ang server na pinapatakbo mo na”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Buuin ulit mula sa simula ang “{{name}}”? Made-delete ang lahat ng nasa folder nito sa {{host}} (settings, admin, ban, stats at mga map na idinagdag dito) at ise-set up ulit ito gaya noong ginawa mo. Aabutin ng 5 hanggang 15 minuto."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Ihinto muna ang server para ma-reinstall ito.",
     "reinstallsExtra_one": "Ini-reinstall ang Metamod-P, AMX Mod X, ReGameDLL at ang {{count}} extra mode at mga add-on nito. Inaayos ang server na ayaw magsimula o nawalan ng mod. Maiiwan ang settings, admin at mga map.",
     "reinstallsExtra_other": "Ini-reinstall ang Metamod-P, AMX Mod X, ReGameDLL at ang {{count}} extra mode at mga add-on nito. Inaayos ang server na ayaw magsimula o nawalan ng mod. Maiiwan ang settings, admin at mga map.",
-    "reinstallsBuiltIn": "Ini-reinstall ang Metamod-P, AMX Mod X, ReGameDLL at ang mga built-in na mode. Inaayos ang server na ayaw magsimula o nawalan ng mod. Maiiwan ang settings, admin at mga map."
+    "reinstallsBuiltIn": "Ini-reinstall ang Metamod-P, AMX Mod X, ReGameDLL at ang mga built-in na mode. Inaayos ang server na ayaw magsimula o nawalan ng mod. Maiiwan ang settings, admin at mga map.",
+    "removeFromThisComputer": "Alisin sa computer na ito lang",
+    "removeFromThisComputerText": "Inaalis ito sa listahan ng computer na ito at dine-delete ang kopya nito sa computer na ito. Tuloy pa rin ang takbo nito sa {{host}} gaya ng dati. Idagdag ito sa ibang computer gamit ang “Idagdag ang server na pinapatakbo mo na”."
   },
   "console": {
     "consoleCopied": "Nakopya ang console.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Hindi gagalawin ang mga ban, map at plugin mo",
     "serverFolder": "Folder ng server",
     "browse": "Mag-browse",
-    "onAMacTheFolder": "Sa Mac, dapat nasa loob ng CrossOver bottle ang folder para tumakbo ito. Para sa server sa Linux VPS, gamitin ang “Bagong server”.",
+    "onAMacTheFolder": "Sa Mac, dapat nasa loob ng CrossOver bottle ang folder para tumakbo ito.",
     "addServer": "Idagdag ang server",
     "cancel": "Kanselahin",
     "addedMoved_one": "Naidagdag. {{count}} admin at VIP ang inilipat sa page na Mga admin.",
@@ -880,5 +883,48 @@
     "waiting": "Hinihintay ang Windows…",
     "without": "Simulan nang wala ito",
     "failed": "Hindi naidagdag ng Windows ang firewall rule. Magsisimula pa rin ang server."
+  },
+  "addExisting": {
+    "tip": "Server na na-set up na ng Loner-Strike: sa isang Linux machine (ginawa mula sa ibang computer, o bago ang reinstall), o sa isang folder sa computer na ito",
+    "whereItRuns": "Saan ito tumatakbo",
+    "onALinuxMachine": "Linux server (VPS)",
+    "inAFolderHere": "Folder sa computer na ito"
+  },
+  "adoptServers": {
+    "intro": "Para sa mga server na na-set up ng Loner-Strike sa isang Linux machine mula sa ibang computer, o bago ka nag-reinstall: hinahanap nito sila doon at idinadagdag dito gaya ng dati. Walang ise-set up ulit.",
+    "userInfo": "Ang account na ginamit ng Loner-Strike sa pag-log in noong sine-set up nito ang mga server (kadalasan cs, ubuntu o root). Nasa loner-strike folder ng account na iyon ang mga server.",
+    "lookForServers": "Hanapin ang mga server",
+    "lookingShort": "Hinahanap…",
+    "looking": "Hinahanap ang mga server sa {{host}}…",
+    "lookReadsOnly": "Nagbabasa lang: walang nababago sa machine.",
+    "couldntLook": "Hindi makapaghanap ng mga server sa machine.",
+    "foundOn_one": "May {{count}} server na nahanap sa {{host}}",
+    "foundOn_other": "May {{count}} server na nahanap sa {{host}}",
+    "noneOn": "Walang Loner-Strike server sa {{host}}",
+    "noneWhy": "Tiningnan ng Loner-Strike ang loner-strike/servers folder ng account na ito, para sa mga server na may lonerstrike service. Kung sa ibang account tumatakbo ang mga server, mag-log in gamit iyon.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "tumatakbo",
+    "stopped": "nakahinto",
+    "olderVersion": "Gawa ng mas lumang Loner-Strike: pagkadagdag nito, iaalok ang update sa version na ito.",
+    "whatHappens": "Ang mangyayari",
+    "willList": "Mapupunta sila sa mga server mo rito na may parehong pangalan, port at id, at mananatili ang settings, admin, password, rotation ng map at plugin nila.",
+    "willCopy": "Kokopyahin sa computer na ito ang mga file nila (mga {{size}}), at mula noon pananatilihin ito ng Loner-Strike na kapareho ng nasa machine.",
+    "keepsRunning": "Tuloy ang takbo nila habang kinokopya. Hindi mapapansin ng mga player.",
+    "thenUpdate": "Tapos ang update sa version na ito: kusa itong papasok kapag walang naglalaro (“Kusang mag-update kapag walang naglalaro” sa Overview tab ng bawat server), o pindutin ang “I-update ngayon”. Ihihinto nito ang server nang ilang minuto.",
+    "wontHappen": "Ang hindi mangyayari",
+    "noNewServers": "Walang bagong server na gagawin, at hindi ida-download ulit ang server ng Valve.",
+    "noMachineChanges": "Walang nababago sa machine ngayon: hindi ang mga server, ang mga file nila, ang firewall nito o ang iba pa nitong program.",
+    "noMachineChangesOlder": "Walang server na ire-restart, at mananatili ang mga game file nila at ang firewall ng machine. Sa loob ng isang minuto, ia-update ng Loner-Strike sa version na ito ang ginagamit nito roon para patakbuhin sila, gaya sa bawat machine na inaalagaan nito: ang mga service file nila, ang mga helper program nito, at ang settings nila sa mga file ng version na ito. Ang iba ay maghihintay sa update.",
+    "websiteStays": "Tuloy ang takbo ng website status page sa machine gaya ng dati. Hindi ito binabago ng Loner-Strike dito.",
+    "aiStays": "Hinahayaan gaya ng dati ang Usapang AI at mga boses ng bot sa machine. I-on ulit ang mga ito mula sa page ng server para ma-manage mula rito.",
+    "otherComputer": "Kung nasa listahan pa ng ibang computer ang mga server na ito, alisin sila doon gamit ang “Alisin sa computer na ito lang” (sa tab na “Health” ng server), hindi “I-delete”: dine-delete din ng “I-delete” ang mga ito sa machine. Kung hindi, magpapadala ang dalawang computer ng kani-kanilang kopya.",
+    "addThem_one": "Idagdag ang {{count}} server",
+    "addThem_other": "Idagdag ang {{count}} server",
+    "adding": "Idinadagdag…",
+    "lookAgain": "Hanapin ulit",
+    "copyingTitle_one": "Kinokopya ang {{count}} server mula sa {{host}}…",
+    "copyingTitle_other": "Kinokopya ang {{count}} server mula sa {{host}}…",
+    "added_one": "Naidagdag ang {{count}} server.",
+    "added_other": "Naidagdag ang {{count}} server."
   }
 }

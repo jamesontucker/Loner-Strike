@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Tajā ir rakstzīmes, ko spēles konsole nevar pieņemt.",
     "theGameDidntAcceptLoner": "Spēle nepieņēma Loner-Strike konsoles paroli. Vienreiz restartē karti."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: mašīnā darbojas MI sarunas vai botu balsis. Ja tās vajag, ieslēdz tās vēlreiz servera lapā; līdz tam tās paliek, kā ir.",
+    "alreadyAdded": "Tas jau ir starp taviem serveriem.",
+    "copyBroke": "Kopēšana no mašīnas pārtrūka ({{reason}}). Mēģini vēlreiz.",
+    "copying": "Kopē serveri {{name}} no {{host}} ({{size}})",
+    "couldntLookOnMachine": "Neizdevās meklēt serverus mašīnā ({{details}}).",
+    "couldntSaveCopy": "Neizdevās saglabāt servera kopiju šajā datorā ({{reason}}).",
+    "filesLeftOut": "{{name}}: daļa failu netika nokopēta šeit ({{count}}: logi, demo, ļoti lieli faili vai nosaukumi, ko šis dators nevar izmantot). Tie paliek mašīnā, kā ir.",
+    "folderThere": "Šī datora serveru mapē jau ir mape ar nosaukumu {{id}}.",
+    "forgetOnlyRemote": "Noņemt tikai no šī datora var vienīgi serveri, kas ir Linux mašīnā.",
+    "idTaken": "Citam tavam serverim, {{name}}, ir tas pats ID ({{id}}), tāpēc šo nevar pievienot.",
+    "noPort": "Tā serviss nenorāda, kuru portu tas izmanto.",
+    "noPython": "Mašīnā nav python3, kas vajadzīgs serveru meklēšanai. Instalē to (sudo apt install python3) un mēģini vēlreiz.",
+    "noRecord": "Loner-Strike ieraksts par to, kas ir instalēts, nav tā mapē, tāpēc to nevar atjaunināt no šejienes.",
+    "notCounterStrike": "Tas nav Counter-Strike 1.6 vai Condition Zero serveris.",
+    "notThereNow": "Servera {{id}} mašīnā vairs nav.",
+    "optionLeftOut": "{{name}}: palaišanas opcija {{option}} netiek saglabāta (lietotne to nevar izmantot kā palaišanas opciju).",
+    "pickOne": "Izvēlies vismaz vienu serveri, ko pievienot.",
+    "tooBig": "Tā mape ir tukša vai pārāk liela, lai to kopētu šeit."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Vispirms pārbaudi atjauninājumus.",
     "closeCounterStrikeComputer": "Aizver Counter-Strike datorā, tad palaid spēli.",

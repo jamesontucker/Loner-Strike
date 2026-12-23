@@ -128,7 +128,8 @@
     "sharedWithYou": "dijeljen s tobom",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Novi server"
+    "new": "Novi server",
+    "addExisting": "Dodaj server koji već vodiš"
   },
   "tools": {
     "overview": "Pregled",

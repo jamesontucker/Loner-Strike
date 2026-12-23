@@ -128,7 +128,8 @@
     "sharedWithYou": "delad med dig",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Ny server"
+    "new": "Ny server",
+    "addExisting": "Lägg till en som du redan kör"
   },
   "tools": {
     "overview": "Översikt",

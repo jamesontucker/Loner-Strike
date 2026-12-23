@@ -991,7 +991,7 @@
     "fixTheProblems": "Behebe zuerst die Probleme an den Nodes.",
     "compileAndAdd": "Kompilieren und zu den Modi des Spiels hinzufügen",
     "takesTheModeOut": "Nimmt den Modus aus dem Spiel; der Graph bleibt",
-    "isYoursNow": "„{{name}}“ gehört jetzt dir: Er ist unter „Deine Modi“.",
+    "isYoursNow": "„{{name}}“ gehört jetzt dir: Er steht unter „Deine Modi“.",
     "installedPick": "„{{name}}“ installiert: Wähl ihn auf der Spielen-Seite oder im Modusmenü des Spiels.",
     "removeTheMode": "Den Modus „{{name}}“ aus dem Spiel entfernen? Der Graph bleibt erhalten.",
     "runTheRealCompiler": "Den echten Compiler über diesen Modus laufen lassen, ohne ihn zu installieren oder das Spiel zu starten ({{mod}}B oder F7)",

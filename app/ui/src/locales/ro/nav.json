@@ -128,7 +128,8 @@
     "sharedWithYou": "partajat cu tine",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Server nou"
+    "new": "Server nou",
+    "addExisting": "Adaugă unul pe care îl rulezi deja"
   },
   "tools": {
     "overview": "Prezentare",

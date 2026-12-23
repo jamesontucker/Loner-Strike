@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "ゲームのコンソールが受け付けない文字が含まれています。",
     "theGameDidntAcceptLoner": "ゲームがLoner-Strikeのコンソールパスワードを受け付けませんでした。マップを一度再起動してください。"
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}：マシン上でAI会話またはボットボイスが動いています。使いたい場合はサーバーのページでもう一度オンにしてください。それまではそのままにします。",
+    "alreadyAdded": "すでにサーバー一覧にあります。",
+    "copyBroke": "マシンからのコピーが途中で切れました（{{reason}}）。もう一度試してください。",
+    "copying": "{{host}}から{{name}}をコピー中（{{size}}）",
+    "couldntLookOnMachine": "マシン上のサーバーを探せませんでした（{{details}}）。",
+    "couldntSaveCopy": "このパソコンにサーバーのコピーを保存できませんでした（{{reason}}）。",
+    "filesLeftOut": "{{name}}：{{count}}個のファイルはここにコピーしませんでした（ログ、デモ、非常に大きいファイル、このパソコンで使えない名前）。マシン上にそのまま残ります。",
+    "folderThere": "このパソコンのserversフォルダーに、{{id}}という名前のフォルダーがすでにあります。",
+    "forgetOnlyRemote": "このパソコンからだけ外せるのは、Linuxマシン上のサーバーだけです。",
+    "idTaken": "ほかのサーバー「{{name}}」が同じID（{{id}}）を使っているため、このサーバーは追加できません。",
+    "noPort": "サービスに使用ポートが書かれていません。",
+    "noPython": "マシンにpython3がありません。サーバーを探すのに必要です。インストールしてから（sudo apt install python3）、もう一度試してください。",
+    "noRecord": "インストール内容を記録したLoner-Strikeのファイルがフォルダーにないため、ここからは更新できません。",
+    "notCounterStrike": "Counter-Strike 1.6またはCondition Zeroのサーバーではありません。",
+    "notThereNow": "{{id}}はもうマシン上にありません。",
+    "optionLeftOut": "{{name}}：起動オプション{{option}}は引き継ぎません（アプリでは起動オプションとして実行できません）。",
+    "pickOne": "追加するサーバーを1台以上選んでください。",
+    "tooBig": "フォルダーが空か、ここにコピーするには大きすぎます。"
+  },
   "appApi": {
     "checkForUpdatesFirst": "先にアップデートを確認してください。",
     "closeCounterStrikeComputer": "コンピューターでCounter-Strikeを閉じてから、ゲームを起動してください。",

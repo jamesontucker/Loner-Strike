@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Isso tem carateres que a consola do jogo não aceita.",
     "theGameDidntAcceptLoner": "O jogo não aceitou a palavra-passe da consola do Loner-Strike. Reinicia o mapa uma vez."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: a Conversa com IA ou as vozes dos bots correm na máquina. Liga-as outra vez na página do servidor se as quiseres; até lá, ficam como estão.",
+    "alreadyAdded": "Já está nos teus servidores.",
+    "copyBroke": "A cópia a partir da máquina foi interrompida ({{reason}}). Tenta outra vez.",
+    "copying": "A copiar {{name}} de {{host}} ({{size}})",
+    "couldntLookOnMachine": "Não foi possível procurar servidores na máquina ({{details}}).",
+    "couldntSaveCopy": "Não foi possível guardar a cópia do servidor neste computador ({{reason}}).",
+    "filesLeftOut": "{{name}}: ficheiros não copiados para aqui: {{count}} (logs, demos, ficheiros muito grandes ou nomes que este computador não aceita). Ficam na máquina tal como estão.",
+    "folderThere": "Já existe uma pasta chamada {{id}} na pasta de servidores deste computador.",
+    "forgetOnlyRemote": "Só um servidor numa máquina Linux pode ser removido apenas deste computador.",
+    "idTaken": "Outro dos teus servidores, {{name}}, tem o mesmo id ({{id}}), por isso este não pode ser adicionado também.",
+    "noPort": "O serviço dele não diz que porta usa.",
+    "noPython": "A máquina não tem python3, que é preciso para procurar servidores. Instala-o (sudo apt install python3) e tenta outra vez.",
+    "noRecord": "O registo do Loner-Strike sobre o que está instalado não está na pasta dele, por isso não pode ser atualizado a partir daqui.",
+    "notCounterStrike": "Não é um servidor de Counter-Strike 1.6 nem de Condition Zero.",
+    "notThereNow": "{{id}} já não está na máquina.",
+    "optionLeftOut": "{{name}}: a opção de arranque {{option}} não é mantida (a app não a consegue usar como opção de arranque).",
+    "pickOne": "Escolhe pelo menos um servidor para adicionar.",
+    "tooBig": "A pasta dele está vazia, ou é demasiado grande para copiar para aqui."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Procura atualizações primeiro.",
     "closeCounterStrikeComputer": "Fecha o Counter-Strike no computador e depois inicia o jogo.",

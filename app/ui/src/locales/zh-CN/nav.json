@@ -128,7 +128,8 @@
     "sharedWithYou": "共享给你",
     "admin": "管理员",
     "moderator": "协管",
-    "new": "新建服务器"
+    "new": "新建服务器",
+    "addExisting": "添加你已有的服务器"
   },
   "tools": {
     "overview": "概览",

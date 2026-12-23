@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Są tu znaki, których konsola gry nie przyjmie.",
     "theGameDidntAcceptLoner": "Gra nie przyjęła hasła konsoli Loner-Strike. Zrestartuj raz mapę."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: na maszynie działają Rozmowy z AI albo głosy botów. Jeśli ich chcesz, włącz je ponownie na stronie serwera; do tego czasu zostają bez zmian.",
+    "alreadyAdded": "Jest już wśród twoich serwerów.",
+    "copyBroke": "Kopiowanie z maszyny zostało przerwane ({{reason}}). Spróbuj ponownie.",
+    "copying": "Kopiowanie serwera {{name}} z {{host}} ({{size}})",
+    "couldntLookOnMachine": "Nie udało się poszukać serwerów na maszynie ({{details}}).",
+    "couldntSaveCopy": "Nie udało się zapisać kopii serwera na tym komputerze ({{reason}}).",
+    "filesLeftOut": "{{name}}: części plików nie skopiowano tutaj ({{count}}: logi, dema, bardzo duże pliki albo nazwy, których ten komputer nie obsługuje). Zostają na maszynie bez zmian.",
+    "folderThere": "W folderze serwerów na tym komputerze jest już folder o nazwie {{id}}.",
+    "forgetOnlyRemote": "Usunąć tylko z tego komputera można jedynie serwer na maszynie z Linuksem.",
+    "idTaken": "Inny twój serwer, {{name}}, ma to samo ID ({{id}}), więc tego nie da się dodać.",
+    "noPort": "Jego usługa nie podaje, którego portu używa.",
+    "noPython": "Na maszynie nie ma python3, a jest potrzebny do szukania serwerów. Zainstaluj go (sudo apt install python3) i spróbuj ponownie.",
+    "noRecord": "W jego folderze nie ma rejestru instalacji Loner-Strike, więc nie da się go stąd zaktualizować.",
+    "notCounterStrike": "To nie jest serwer Counter-Strike 1.6 ani Condition Zero.",
+    "notThereNow": "Serwera {{id}} nie ma już na maszynie.",
+    "optionLeftOut": "{{name}}: opcja startowa {{option}} nie zostaje zachowana (aplikacja nie umie jej uruchomić jako opcji startowej).",
+    "pickOne": "Wybierz co najmniej jeden serwer do dodania.",
+    "tooBig": "Jego folder jest pusty albo za duży, żeby go tu skopiować."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Najpierw sprawdź aktualizacje.",
     "closeCounterStrikeComputer": "Zamknij Counter-Strike na komputerze, a potem uruchom grę.",
