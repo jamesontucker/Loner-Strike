@@ -10,8 +10,9 @@
 //!   rest of the season, unless your reputation is Respected or better; the division's sponsor
 //!   signs again at the season's turn (ladder.rs). The page shows the share and the risk.
 //! - **Out**: your server ($8 a week) and Vent ($2). Off, or when the fund can't pay, they're gone
-//!   for the week: no server and someone complains about the ping (morale -1); no Vent and the
-//!   clan types its calls (everyone's morale -1, so nerve and a little aim, people.rs).
+//!   for the week: no server and the most aggressive starter complains about the ping (his morale
+//!   -1); no Vent and the clan types its calls (every starter's morale -1). That's all they do: no
+//!   ping or teamwork change in the match, only what morale does there (nerve and a little aim).
 //! - **By itself**: spare change and small donations, +$2 to +$5 a match week (`drift`, the same
 //!   for a career and week every time), its own line in the ledger. Without it a five-member clan
 //!   in Open nets exactly $0 a week (chip-ins $10, server and Vent $10) and the fund never moves
@@ -318,6 +319,38 @@ mod tests {
         let lines = week(&mut c, "w5");
         assert!(lines.iter().any(|l| l["key"] == "money.sponsor" && l["amount"] == 10));
         assert_eq!(c.extra["ledger"].as_array().unwrap().len(), 5);
+    }
+
+    /// Review item 5: going without the server or Vent costs morale and nothing else (no stat, no
+    /// teamwork, no ping in the match): the server one starter, the most aggressive; Vent every
+    /// starter, not the bench
+    #[test]
+    fn going_without_is_morale_only() {
+        let mut c = super::super::new_career("c-without", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let bench = c.players.iter().find(|p| p.clan == me).unwrap().id.clone();
+        c.player_mut(&bench).unwrap().bench = true;
+        for p in c.players.iter_mut() {
+            p.morale = 0;
+        }
+        let before: Vec<(String, super::super::save::Stats)> = c.players.iter().map(|p| (p.id.clone(), p.stats.clone())).collect();
+        let starters: Vec<String> = c.players.iter().filter(|p| p.clan == me && !p.bench).map(|p| p.id.clone()).collect();
+        let angry = starters.iter().max_by_key(|id| c.player(id).unwrap().stats.aggression).unwrap().clone();
+        set_wants(&mut c, "server", false);
+        week(&mut c, "w1");
+        for id in &starters {
+            assert_eq!(c.player(id).unwrap().morale, if *id == angry { -1 } else { 0 }, "{id}");
+        }
+        set_wants(&mut c, "server", true);
+        set_wants(&mut c, "vent", false);
+        week(&mut c, "w2");
+        for id in &starters {
+            assert_eq!(c.player(id).unwrap().morale, if *id == angry { -2 } else { -1 }, "{id}");
+        }
+        assert_eq!(c.player(&bench).unwrap().morale, 0, "the bench doesn't use Vent");
+        for (id, st) in &before {
+            assert_eq!(&c.player(id).unwrap().stats, st, "no stat moves: {id}");
+        }
     }
 
     /// The first `n` league matches of the season played at a score (the sponsor reads them)
