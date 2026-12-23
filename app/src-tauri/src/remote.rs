@@ -394,6 +394,40 @@ pub fn exec(r: &RemoteInfo, cmd: &str) -> Result<(i32, String), String> {
     })
 }
 
+/// Runs a command whose output is data (adopt.rs's packed server folder), handing `read` its
+/// output as it comes. On the long work's connection; never tried a second time (what was read is
+/// the caller's to throw away). The exit code, and what the command said on stderr (cut short).
+pub fn exec_reading(r: &RemoteInfo, cmd: &str, read: &mut dyn FnMut(&mut dyn Read) -> Result<(), String>) -> Result<(i32, String), String> {
+    let s = session(r, false)?;
+    let s = s.lock().unwrap();
+    s.set_timeout(120_000);
+    let fail = |e: ssh2::Error| crate::i18n::Msg::new("remote.couldntConnectCheckMachine", "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.").arg("host", &r.host).arg("reason", &e).en();
+    let mut ch = match s.channel_session() {
+        Ok(ch) => ch,
+        Err(e) => {
+            drop(s);
+            drop_session(r, false);
+            return Err(fail(e));
+        }
+    };
+    ch.exec(cmd).map_err(fail)?;
+    ch.send_eof().map_err(fail)?;
+    let got = read(&mut ch);
+    if got.is_err() {
+        // (not read to the end: the command is left to stop with the closed connection)
+        let _ = ch.close();
+        return got.map(|_| (0, String::new()));
+    }
+    // (the rest of the output read off, so the command can end and say how it went)
+    let _ = std::io::copy(&mut (&mut ch).take(MAX_READ), &mut std::io::sink());
+    let mut err = Vec::new();
+    let _ = ch.stderr().take(64 << 10).read_to_end(&mut err);
+    let _ = ch.wait_close();
+    let code = ch.exit_status().unwrap_or(-1);
+    got?;
+    Ok((code, crate::rcon::latin1(&err)))
+}
+
 /// Like exec, for status checks and server commands: on the quick checks' own
 /// connection (never held up by an upload or Valve's download); if another check holds
 /// it for more than a few seconds it says so instead of waiting.
@@ -2773,6 +2807,18 @@ pub fn service_current(r: &RemoteInfo, id: &str) -> Result<bool, String> {
     Ok(code == 0)
 }
 
+/// Whether the server's service is up, or on its way up or down: a game that crashes as it starts
+/// keeps its service "activating" (restarted every few seconds) while it never counts as running.
+pub fn service_busy(r: &RemoteInfo, id: &str) -> Result<bool, String> {
+    let (_, out) = exec_quick(r, &format!("systemctl is-active {}", unit(id)))?;
+    Ok(busy_word(&out))
+}
+
+/// systemctl is-active's word for a service that isn't at rest (not inactive, failed or unknown)
+fn busy_word(out: &str) -> bool {
+    matches!(out.lines().next().unwrap_or("").trim(), "active" | "activating" | "deactivating" | "reloading" | "refreshing")
+}
+
 /// Is the server's service running, and for how many seconds?
 pub fn active(r: &RemoteInfo, id: &str) -> Result<(bool, u64), String> {
     unit_state(r, &unit(id))
@@ -3594,6 +3640,18 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
     use super::*;
+
+    #[test]
+    fn a_service_that_keeps_restarting_counts_as_busy() {
+        // (2.0 bench proof: a 1.1 server crashing as it starts was "activating" between tries, the
+        // app saw it stopped, and its update gave up on "Stop the server first")
+        for w in ["active", "activating\n", "deactivating", "reloading"] {
+            assert!(busy_word(w), "{w}");
+        }
+        for w in ["inactive", "failed\n", "unknown", ""] {
+            assert!(!busy_word(w), "{w}");
+        }
+    }
 
     #[test]
     fn quoting() {

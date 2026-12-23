@@ -25,3 +25,8 @@
 /* a mode's maps a server lacks, over its mode cards and in the switch (MapCopy.tsx ModeMapsMissing) */
 .mode-maps-missing { margin: 0 0 12px; }
 .mode-maps-missing p { margin: 0; }
+
+/* Add one you already run: servers found on a machine (adopt.rs) */
+.adopt-row { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; }
+.adopt-row .grow { min-width: 0; }
+.adopt-row small.block { display: block; }

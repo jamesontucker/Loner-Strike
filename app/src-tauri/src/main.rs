@@ -3,6 +3,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod admins;
+mod adopt; // 2.0: taking over Loner-Strike servers already running on a Linux machine
 mod app_api;
 mod linuxdesktop; // the app on a Linux desktop: its menu entry, its window name, loner-strike:// links
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)

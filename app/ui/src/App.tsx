@@ -607,6 +607,7 @@ function Shell() {
       pill={pill("servers")}
       onOverview={() => goPage("servers")}
       onNew={() => void openPage("servers", ask).then((ok) => ok && go("servers", "new"))}
+      onAdd={() => void openPage("servers", ask).then((ok) => ok && go("servers", "add"))}
       onOpen={(id) => goPage(`servers@${id}`)}
       yourGame={{ hosting: !!localOnline, pill: pill("moderation"), onOpen: () => goPage("yourgame") }}
     />
@@ -905,7 +906,7 @@ const SERVERS_FOLD = "ls.serversOpen";
  * server unfolds it), then Overview (the list page), each server (straight to its page)
  * and New server.
  */
-function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen, bare, yourGame }: { servers: ServerInfo[]; section: Section; openId: string | null; pill: React.ReactNode; onOverview: () => void; onNew: () => void; onOpen: (id: string) => void; /** 2.0: inside the Host hub, no header of its own */ bare?: boolean; /** 2.0: your game, the list's first row (its own page, with the same sections as a server's) */ yourGame?: { hosting: boolean; pill: React.ReactNode; onOpen: () => void } }) {
+function ServersNav({ servers, section, openId, pill, onOverview, onNew, onAdd, onOpen, bare, yourGame }: { servers: ServerInfo[]; section: Section; openId: string | null; pill: React.ReactNode; onOverview: () => void; onNew: () => void; /** 2.0: Add one you already run (a server on a Linux machine, or a folder here) */ onAdd?: () => void; onOpen: (id: string) => void; /** 2.0: inside the Host hub, no header of its own */ bare?: boolean; /** 2.0: your game, the list's first row (its own page, with the same sections as a server's) */ yourGame?: { hosting: boolean; pill: React.ReactNode; onOpen: () => void } }) {
   const { t } = useT("nav");
   const [folded, setFolded] = useState(() => {
     try {
@@ -995,6 +996,14 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen,
                 <path d="M12 5v14M5 12h14" />
               </svg>
               <span className="side-server-name">{t("servers.new")}</span>
+            </button>
+          )}
+          {ON_THIS_COMPUTER && onAdd && (
+            <button className="side-server add-existing" onClick={onAdd} data-testid="side-add-existing">
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 12h11M11 7l5 5-5 5M20 4v16" />
+              </svg>
+              <span className="side-server-name">{t("servers.addExisting")}</span>
             </button>
           )}
         </div>

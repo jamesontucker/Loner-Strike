@@ -14,7 +14,7 @@ import { copyText } from "../api";
 import { JobProgress, UpdateProgress } from "./JobProgress";
 import { BusyButton, Info, lazyPage, LoadError, OptionsInfo, PageBoundary, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { Admins } from "./Admins";
-import { BackupSheet, RestoreSheet } from "./Backup";
+import { BackupSheet, RestoreSheet, bytes as sizeText } from "./Backup";
 import { AddShared, InviteModerator, ROLE_CAN, ROLE_NAME, ShareControl } from "./ShareControl";
 import { Applications, LinkHelp, RolesCard } from "./Roles"; // P5: community roles
 import { Bots } from "./Bots";
@@ -348,19 +348,21 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
   const ask = useConfirm();
   const toast = useToast();
   const [creating, setCreating] = useState(false);
+  // Add one you already run (AddExisting)
+  const [importing, setImporting] = useState(false);
   const noGameRef = useRef(false);
   // New server in the sidebar: this page, with its window open
   const focus = useNav((s) => s.focus);
   useEffect(() => {
-    if (focus !== "new" && focus !== "guide") return;
+    if (focus !== "new" && focus !== "guide" && focus !== "add") return;
     useNav.getState().clearFocus();
     if (!ON_THIS_COMPUTER) return;
     // the hosting guide's troubleshooting, from an unreachable server's page
     if (focus === "guide") openGuide();
+    else if (focus === "add") setImporting(true);
     else if (noGameRef.current) document.querySelector("[data-testid=no-game-help]")?.scrollIntoView({ block: "center" });
     else setCreating(true);
   }, [focus]);
-  const [importing, setImporting] = useState(false);
   // Add a shared server: the invite to start with ("" for none), or null when closed
   const [addingShared, setAddingShared] = useState<string | null>(null);
   // an invite pasted anywhere on this page opens it, filled in
@@ -436,6 +438,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     <div className="stack">
       <SectionHead docs="servers" title={tr("servers:servers.servers")} note={tr("servers:servers.optionalDedicatedServersThatRun", { RUNS_WHILE: RUNS_WHILE() })}>
         {ON_THIS_COMPUTER && <button className="btn" onClick={() => setAddingShared("")} title={tr("servers:servers.pasteAModeratorOrAdmin")}>{tr("servers:servers.addASharedServer")}</button>}
+        {ON_THIS_COMPUTER && <button className="btn" onClick={() => setImporting(true)} data-testid="add-existing" title={tr("servers:addExisting.tip")}>{tr("servers:servers.addOneYouAlreadyRun")}</button>}
         {ON_THIS_COMPUTER && <button className="btn primary" disabled={noGame} title={notSetUp ? tr("servers:servers.needsSetup") : noGame ? tr("servers:servers.needsGame") : undefined} onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>}
       </SectionHead>
 
@@ -546,7 +549,6 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
       {/* the less common ones, under the list rather than crowding the heading */}
       {ON_THIS_COMPUTER && (
         <div className="row server-more">
-          <button className="btn" onClick={() => setImporting(true)}>{tr("servers:servers.addOneYouAlreadyRun")}</button>
           {list && list.servers.length > 0 && <button className="btn" onClick={() => setExporting(true)}>{tr("servers:servers.backUpServers")}</button>}
           <button className="btn" onClick={() => setRestoring(true)}>{tr("servers:servers.restoreABackup")}</button>
         </div>
@@ -571,7 +573,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
         />
       )}
       {addingShared !== null && <AddShared initial={addingShared} onClose={() => setAddingShared(null)} onAdded={async (id) => { setAddingShared(null); await reloadServers(); onOpen(id); }} />}
-      {importing && <ImportServer onClose={() => setImporting(false)} onDone={() => { setImporting(false); onChanged(); }} />}
+      {importing && <AddExisting onClose={() => setImporting(false)} onDone={() => { setImporting(false); onChanged(); }} />}
       {exporting && <BackupSheet scope="servers" onClose={() => setExporting(false)} />}
       {restoring && <RestoreSheet scope="servers" servers={list?.servers ?? []} onClose={() => setRestoring(false)} onChanged={onChanged} />}
     </div>
@@ -811,6 +813,7 @@ export function ServerPage(props: {
       const [q, ok] = deleteQuestion(s);
       if (!(await ask(q, { ok, danger: true }))) return;
     }
+    if (action === "forget" && !(await ask(tr("servers:deleteQuestion.removeFromThisComputer", { name: s.name, host: s.host ?? "" }), { ok: tr("servers:maintenance.removeFromThisComputer") }))) return;
     if (action === "stop" || action === "restart") {
       // who's on comes from the live connection; without one, stopping asks anyway
       const q = humans > 0
@@ -829,7 +832,7 @@ export function ServerPage(props: {
     if (action === "start") toast((startIn.mode ? tr("servers:serverPage.startingIn", { name: s.name, mode: ((m) => (m ? modeName(m) : startIn.mode))(startModes?.modes.find((m) => m.id === startIn.mode)) }) : tr("servers:sharedCard.starting", { name: s.name })));
     if (action === "restart") clearRestart(s.id);
     if (action === "update" && r.job) setJob({ title: tr("servers:serverPage.updatingValvesServerFiles"), done: tr("servers:serverPage.valvesServerFilesAreUp"), retry: () => act("update") });
-    if (action === "delete") return onBack(), onChanged();
+    if (action === "delete" || action === "forget") return onBack(), onChanged();
     onChanged();
     setTimeout(refresh, 1500);
   }, actionLabel(action, s.name));
@@ -1864,6 +1867,12 @@ function Maintenance({ server, installed, act, rebuild, wipeRebuild, busy }: { s
             <BusyButton className="btn danger" busy={busy("rebuild")} disabled={running || !!server.updating} label={tr("servers:servers.wipeAndRebuild")} busyLabel={tr("servers:servers.wiping")} onClick={wipeRebuild} />
           </li>
         )}
+        {server.host && (
+          <li data-testid="forget-server">
+            <div><b>{tr("servers:maintenance.removeFromThisComputer")}</b><p className="muted">{tr("servers:maintenance.removeFromThisComputerText", { host: server.host })}</p></div>
+            <BusyButton className="btn" busy={busy("forget")} disabled={!!server.updating} label={tr("servers:maintenance.remove")} busyLabel={tr("servers:servers.removing")} onClick={() => act("forget")} />
+          </li>
+        )}
         <li>
           <div>
             <b>{server.imported ? tr("servers:maintenance.removeFromLonerStrike") : tr("servers:maintenance.deleteTheServer")}</b>
@@ -2259,16 +2268,40 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
   );
 }
 
-function ImportServer({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
-  const toast = useToast();
+/** Add one you already run: where it runs first (a Linux machine, or a folder on this computer). */
+function AddExisting({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
   const ask = useConfirm();
+  const [where, setWhere] = useState<"vps" | "here">("vps");
+  // what's typed in isn't thrown away by a stray click or Escape; nothing is closed mid-way
+  const state = useRef({ filled: false, busy: false });
+  const close = async () => {
+    if (state.current.busy) return;
+    if (!state.current.filled || (await ask(tr("servers:importServer.closeWithoutAddingTheServer"), { ok: tr("servers:importServer.closeWithoutAddingIt"), danger: true }))) onClose();
+  };
+  const report = (filled: boolean, busy: boolean) => { state.current = { filled, busy }; };
+  return (
+    <Sheet label={tr("servers:importServer.addAServerYouAlready")} onClose={close} className="sheet new-server">
+      <div className="sheet-body">
+        <h2>{tr("servers:importServer.addAServerYouAlready")}</h2>
+        <div className="field">
+          <span>{tr("servers:addExisting.whereItRuns")}</span>
+          <div className="seg" role="group" aria-label={tr("servers:addExisting.whereItRuns")}>
+            <button type="button" aria-pressed={where === "vps"} onClick={() => setWhere("vps")}>{tr("servers:addExisting.onALinuxMachine")}</button>
+            <button type="button" aria-pressed={where === "here"} onClick={() => setWhere("here")}>{tr("servers:addExisting.inAFolderHere")}</button>
+          </div>
+        </div>
+        {where === "vps" ? <AdoptServers report={report} onClose={onClose} onDone={onDone} /> : <ImportServer report={report} onClose={onClose} onDone={onDone} />}
+      </div>
+    </Sheet>
+  );
+}
+
+function ImportServer({ report, onClose, onDone }: { report: (filled: boolean, busy: boolean) => void; onClose: () => void; onDone: () => void }) {
+  const toast = useToast();
   const [dir, setDir] = useState("");
   const { run, busy } = useActions();
-  // a typed-in folder isn't thrown away by a stray click or Escape
-  const close = async () => {
-    if (busy("server:import")) return;
-    if (!dir.trim() || (await ask(tr("servers:importServer.closeWithoutAddingTheServer"), { ok: tr("servers:importServer.closeWithoutAddingIt"), danger: true }))) onClose();
-  };
+  const going = busy("server:import");
+  useEffect(() => report(!!dir.trim(), going), [dir, going, report]);
   const pick = async () => {
     const r = await post("/api/servers/pick-folder");
     if (r.dir) setDir(r.dir);
@@ -2281,26 +2314,207 @@ function ImportServer({ onClose, onDone }: { onClose: () => void; onDone: () => 
     onDone();
   }, tr("servers:importServer.addingTheServer"));
   return (
-    <Sheet label={tr("servers:importServer.addAServerYouAlready")} onClose={close}>
-      <div className="sheet-body">
-        <h2>{tr("servers:importServer.addAServerYouAlready")}</h2>
-        <p className="muted measure">{tr("servers:importServer.pickTheFolderWithHlds")}</p>
-        <ul className="bring">
-          <li>{tr("servers:importServer.theServersNameAndPassword")}</li>
-          <li>{tr("servers:importServer.adminsAndVipsListedBy")}</li>
-          <li>{tr("servers:importServer.bansMapsAndYourPlugins")}</li>
-        </ul>
+    <>
+      <p className="muted measure">{tr("servers:importServer.pickTheFolderWithHlds")}</p>
+      <ul className="bring">
+        <li>{tr("servers:importServer.theServersNameAndPassword")}</li>
+        <li>{tr("servers:importServer.adminsAndVipsListedBy")}</li>
+        <li>{tr("servers:importServer.bansMapsAndYourPlugins")}</li>
+      </ul>
+      <div className="row">
+        <input className="search grow" placeholder={tr("servers:importServer.serverFolder")} value={dir} onChange={(e) => setDir(e.target.value)} spellCheck={false} />
+        <button className="btn" onClick={pick}>{tr("servers:importServer.browse")}</button>
+      </div>
+      <p className="muted">{tr("servers:importServer.onAMacTheFolder")}</p>
+      <div className="row">
+        <BusyButton className="btn primary" busy={going} disabled={!dir.trim()} label={tr("servers:importServer.addServer")} busyLabel={tr("servers:addLoner.adding")} onClick={go} />
+        <button className="btn" onClick={onClose}>{tr("servers:importServer.cancel")}</button>
+      </div>
+    </>
+  );
+}
+
+type FoundServer = {
+  id: string; name: string; game: string; port: number | null; running: boolean; visibility: string;
+  bytes: number; files: number; outdated: boolean | null; hltv: boolean; voice: boolean; ai: boolean; website: boolean;
+  status: "ok" | "added" | "taken" | "unsupported"; why: string;
+};
+
+/** Servers that already run on a Linux machine, made by Loner-Strike on another computer (or before a
+ * reinstall): found there, then added here as they are (adopt.rs). */
+function AdoptServers({ report, onClose, onDone }: { report: (filled: boolean, busy: boolean) => void; onClose: () => void; onDone: () => void }) {
+  const toast = useToast();
+  const [host, setHost] = useState("");
+  const [user, setUser] = useState("");
+  const [key, setKey] = useState("");
+  const [probe, setProbe] = useState<{ fingerprint: string; known: boolean; arch: string; x86: boolean } | null>(null);
+  const [found, setFound] = useState<FoundServer[] | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [err, setErr] = useState("");
+  const [adding, setAdding] = useState(false);
+  // what was found, brought into view (it's under the machine's fields)
+  const foundRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (found) foundRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [found]);
+  type Machine = { host: string; user: string; key: string; ssh_port: number; servers: { name: string; port: number }[] };
+  const [machines, setMachines] = useState<Machine[]>([]);
+  useEffect(() => {
+    getJson<{ machines?: Machine[] }>("/api/servers/machines").then((r) => setMachines(r.machines ?? [])).catch(() => setMachines([]));
+  }, []);
+  const { run, busy } = useActions();
+  const checking = busy("adopt:check");
+  const looking = busy("adopt:scan");
+  const starting = busy("adopt:add");
+  useEffect(() => report(!!(host || key), adding || starting), [host, key, adding, starting, report]);
+  const changed = () => { setProbe(null); setFound(null); setPicked([]); setErr(""); };
+  const cleanHost = (h: string) => h.trim().replace(/^[\s,;/]+|[\s,;/]+$/g, "");
+  const useMachine = (i: string) => {
+    const m = machines[Number(i)];
+    if (!m) return;
+    setHost(m.host); setUser(m.user); setKey(m.key); changed();
+  };
+  const pickKey = async () => {
+    const r = await post("/api/servers/pick-key");
+    if (r.error) return toast(serverText({ ...r }), true);
+    if (r.path) { setKey(String(r.path)); changed(); }
+  };
+  const machine = () => ({ host, user, key, host_key: probe?.fingerprint ?? "" });
+  const check = () => run("adopt:check", async () => {
+    changed();
+    type Probe = { error?: string; fingerprint?: string; known?: boolean; arch?: string; x86?: boolean };
+    const r = await postJson<Probe>("/api/servers/remote/probe", { name: "", game: "cstrike", host, user, key }).catch((): Probe => ({ error: tr("servers:post.couldntReachTheApp") }));
+    if (r.error || !r.fingerprint) return setErr(r.error ? serverText(r) : tr("servers:newServer.couldntCheckTheServer"));
+    setProbe({ fingerprint: r.fingerprint, known: !!r.known, arch: r.arch ?? "", x86: !!r.x86 });
+  }, tr("servers:newServer.connectingTo", { host }));
+  const scan = () => run("adopt:scan", async () => {
+    setErr(""); setFound(null);
+    type Scan = { error?: string; servers?: FoundServer[] };
+    const r = await postJson<Scan>("/api/servers/remote/scan", machine()).catch((): Scan => ({ error: tr("servers:post.couldntReachTheApp") }));
+    if (r.error || !r.servers) return setErr(r.error ? serverText(r) : tr("servers:adoptServers.couldntLook"));
+    setFound(r.servers);
+    setPicked(r.servers.filter((f) => f.status === "ok").map((f) => f.id));
+  }, tr("servers:adoptServers.looking", { host }));
+  const add = () => run("adopt:add", async () => {
+    setErr("");
+    const r = await post("/api/servers/remote/adopt", { ...machine(), ids: picked });
+    if (r.error) return setErr(serverText(r));
+    setAdding(true);
+  }, tr("servers:adoptServers.adding"));
+  const offered = (found ?? []).filter((f) => f.status === "ok");
+  const chosen = offered.filter((f) => picked.includes(f.id));
+  const total = chosen.reduce((n, f) => n + f.bytes, 0);
+  if (adding) {
+    return (
+      <div className="stack-tight" data-testid="adopt-progress">
+        <JobProgress
+          title={tr("servers:adoptServers.copyingTitle", { count: chosen.length, host })}
+          onEnd={(ok) => {
+            if (!ok) return;
+            toast(tr("servers:adoptServers.added", { count: chosen.length }));
+            onDone();
+          }}
+          onClose={onClose}
+        />
+      </div>
+    );
+  }
+  return (
+    <>
+      <p className="muted measure">{tr("servers:adoptServers.intro")}</p>
+      {machines.length > 0 && (
+        <label className="field">
+          <span>{tr("servers:newServer.useAMachineYouAlready")}</span>
+          <select value="" onChange={(e) => useMachine(e.target.value)} aria-label={tr("servers:newServer.useAMachineYouAlready")}>
+            <option value="">{tr("servers:newServer.pickOneOrTypeA")}</option>
+            {machines.map((m, i) => <option key={`${m.host}-${i}`} value={i}>{m.host} ({m.servers.map((x) => x.name).join(", ")})</option>)}
+          </select>
+        </label>
+      )}
+      <label className="field">
+        <span>{tr("servers:newServer.address")}<Info text={tr("servers:newServer.theMachinesPublicIpAddress")} /></span>
+        <input className="search" autoFocus placeholder={tr("servers:newServer.like1462352010")} value={host} onChange={(e) => { setHost(cleanHost(e.target.value)); changed(); }} spellCheck={false} />
+      </label>
+      <label className="field">
+        <span>{tr("servers:newServer.user")}<Info text={tr("servers:adoptServers.userInfo")} /></span>
+        <input className="search" placeholder={tr("servers:newServer.ubuntuOrRoot")} value={user} onChange={(e) => { setUser(e.target.value.trim()); changed(); }} spellCheck={false} />
+      </label>
+      <div className="field">
+        <span>{tr("servers:newServer.sshKey")}<Info text={tr("servers:newServer.thePrivateKeyYouLog")} /></span>
         <div className="row">
-          <input className="search grow" placeholder={tr("servers:importServer.serverFolder")} value={dir} onChange={(e) => setDir(e.target.value)} spellCheck={false} />
-          <button className="btn" onClick={pick}>{tr("servers:importServer.browse")}</button>
-        </div>
-        <p className="muted">{tr("servers:importServer.onAMacTheFolder")}</p>
-        <div className="row">
-          <BusyButton className="btn primary" busy={busy("server:import")} disabled={!dir.trim()} label={tr("servers:importServer.addServer")} busyLabel={tr("servers:addLoner.adding")} onClick={go} />
-          <button className="btn" onClick={close}>{tr("servers:importServer.cancel")}</button>
+          <input className="search grow" placeholder={tr("servers:newServer.pickYourKeyFile")} value={key} onChange={(e) => { setKey(e.target.value); changed(); }} spellCheck={false} />
+          <button className="btn" type="button" onClick={pickKey}>{tr("servers:newServer.browse")}</button>
         </div>
       </div>
-    </Sheet>
+      <div className="field">
+        <span>{tr("servers:newServer.machinesIdentity")}<Info text={tr("servers:newServer.everySshServerHasA")} /></span>
+        {!probe ? (
+          <div className="row">
+            <BusyButton className="btn" busy={checking} disabled={!host || !key || !user} label={tr("servers:newServer.checkTheMachine")} busyLabel={tr("servers:newServer.connecting")} onClick={check} />
+            {(!host || !key || !user) && <span className="muted small-note">{tr("servers:newServer.fillInTheAddressUser")}</span>}
+          </div>
+        ) : (
+          <div className="probe">
+            <code>{probe.fingerprint}</code>
+            {!probe.x86 ? (
+              <ErrorWithFix error={tr("servers:busy.wrongArch", { arch: probe.arch })} />
+            ) : probe.known ? (
+              <p className="muted small-note">{tr("servers:newServer.matchesWhatThisComputersSsh", { host })}</p>
+            ) : (
+              <p className="muted small-note"><Trans t={tr} k="servers:newServer.firstTimeFingerprint" vars={{ host, command: FINGERPRINT_COMMAND }} components={{ code: <code /> }} /></p>
+            )}
+          </div>
+        )}
+      </div>
+      {probe?.x86 && !found && (
+        <div className="row">
+          <BusyButton className="btn primary" busy={looking} label={tr("servers:adoptServers.lookForServers")} busyLabel={tr("servers:adoptServers.lookingShort")} onClick={scan} />
+          <span className="muted small-note">{tr("servers:adoptServers.lookReadsOnly")}</span>
+        </div>
+      )}
+      {err && <ErrorWithFix error={err} />}
+      {found && (
+        <section ref={foundRef} className="stack-tight" data-testid="adopt-found" aria-labelledby="adopt-found-h">
+          <h3 id="adopt-found-h">{found.length ? tr("servers:adoptServers.foundOn", { count: found.length, host }) : tr("servers:adoptServers.noneOn", { host })}</h3>
+          {!found.length && <p className="muted measure">{tr("servers:adoptServers.noneWhy")}</p>}
+          {found.map((f) => (
+            <label key={f.id} className={`adopt-row${f.status === "ok" ? "" : " muted"}`}>
+              <input type="checkbox" disabled={f.status !== "ok"} checked={picked.includes(f.id)} onChange={(e) => setPicked((p) => (e.target.checked ? [...p, f.id] : p.filter((x) => x !== f.id)))} />
+              <span className="grow">
+                <b>{f.name}</b>{" "}
+                <span className="muted">{tr("servers:adoptServers.facts", { game: GAME()[f.game as "cstrike" | "czero"] ?? f.game, port: f.port ?? "?", state: f.running ? tr("servers:adoptServers.running") : tr("servers:adoptServers.stopped"), who: VISIBILITY().find((v) => v.id === f.visibility)?.name ?? f.visibility, size: sizeText(f.bytes) })}</span>
+                {f.status === "ok" && f.outdated && <small className="block">{tr("servers:adoptServers.olderVersion")}</small>}
+                {f.status !== "ok" && <small className="block">{f.why}</small>}
+              </span>
+            </label>
+          ))}
+          {offered.length > 0 && (
+            <div className="panel stack-tight" data-testid="adopt-what">
+              <h4>{tr("servers:adoptServers.whatHappens")}</h4>
+              <ul className="bring">
+                <li>{tr("servers:adoptServers.willList")}</li>
+                <li>{tr("servers:adoptServers.willCopy", { size: sizeText(total) })}</li>
+                <li>{tr("servers:adoptServers.keepsRunning")}</li>
+                {chosen.some((f) => f.outdated) && <li>{tr("servers:adoptServers.thenUpdate")}</li>}
+              </ul>
+              <h4>{tr("servers:adoptServers.wontHappen")}</h4>
+              <ul className="bring">
+                <li>{tr("servers:adoptServers.noNewServers")}</li>
+                <li>{tr(chosen.some((f) => f.outdated) ? "servers:adoptServers.noMachineChangesOlder" : "servers:adoptServers.noMachineChanges")}</li>
+                {chosen.some((f) => f.website) && <li>{tr("servers:adoptServers.websiteStays")}</li>}
+                {chosen.some((f) => f.ai) && <li>{tr("servers:adoptServers.aiStays")}</li>}
+              </ul>
+              <p className="small-note">{tr("servers:adoptServers.otherComputer")}</p>
+            </div>
+          )}
+          <div className="row new-server-actions">
+            <BusyButton className="btn primary" busy={starting} disabled={!chosen.length} label={tr("servers:adoptServers.addThem", { count: chosen.length })} busyLabel={tr("servers:adoptServers.adding")} onClick={add} />
+            <button className="btn" type="button" onClick={onClose}>{tr("servers:importServer.cancel")}</button>
+            <BusyButton className="btn" busy={looking} label={tr("servers:adoptServers.lookAgain")} busyLabel={tr("servers:adoptServers.lookingShort")} onClick={scan} />
+          </div>
+        </section>
+      )}
+    </>
   );
 }
 
