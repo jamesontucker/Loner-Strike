@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Ta bort ”{{name}}” från Loner-Strike? Mappen ligger kvar där den är.",
     "deleteStopsItAndDeletes": "Radera ”{{name}}”? Servern stoppas och dess mapp på {{host}} raderas. Själva maskinen fortsätter att köra (och kosta pengar) hos din leverantör tills du raderar den där.",
-    "deleteItsFolderMapsSettings": "Radera ”{{name}}”? Mappen, banorna, inställningarna och adminsen raderas. Ditt eget spel påverkas inte."
+    "deleteItsFolderMapsSettings": "Radera ”{{name}}”? Mappen, banorna, inställningarna och adminsen raderas. Ditt eget spel påverkas inte.",
+    "removeFromThisComputer": "Ta bort ”{{name}}” bara från den här datorn? Den fortsätter att köra som vanligt på {{host}}, och en annan dator kan lägga till den med ”Lägg till en som du redan kör”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Bygga om ”{{name}}” från grunden? Allt i dess mapp på {{host}} raderas (inställningar, admins, bans, statistik och alla banor som lagts till) och servern ställs in på nytt som när du skapade den. Tar 5 till 15 minuter."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Stoppa servern först för att installera om den.",
     "reinstallsExtra_one": "Installerar om Metamod-P, AMX Mod X, ReGameDLL samt tilläggen och {{count}} extra läge på servern. Lagar en server som inte startar eller har tappat sina moddar. Inställningar, admins och banor finns kvar.",
     "reinstallsExtra_other": "Installerar om Metamod-P, AMX Mod X, ReGameDLL samt tilläggen och {{count}} extra lägen på servern. Lagar en server som inte startar eller har tappat sina moddar. Inställningar, admins och banor finns kvar.",
-    "reinstallsBuiltIn": "Installerar om Metamod-P, AMX Mod X, ReGameDLL och de inbyggda lägena. Lagar en server som inte startar eller har tappat sina moddar. Inställningar, admins och banor finns kvar."
+    "reinstallsBuiltIn": "Installerar om Metamod-P, AMX Mod X, ReGameDLL och de inbyggda lägena. Lagar en server som inte startar eller har tappat sina moddar. Inställningar, admins och banor finns kvar.",
+    "removeFromThisComputer": "Ta bort bara från den här datorn",
+    "removeFromThisComputerText": "Tar bort den från den här datorns lista och raderar den här datorns kopia av den. Den fortsätter att köra som vanligt på {{host}}. Lägg till den på en annan dator med ”Lägg till en som du redan kör”."
   },
   "console": {
     "consoleCopied": "Konsolen kopierad.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Bans, banor och dina plugins förblir som de är",
     "serverFolder": "Servermapp",
     "browse": "Bläddra",
-    "onAMacTheFolder": "På en Mac måste mappen ligga i en CrossOver-flaska för att kunna köras. För en server på en Linux-VPS använder du ”Ny server” i stället.",
+    "onAMacTheFolder": "På en Mac måste mappen ligga i en CrossOver-flaska för att kunna köras.",
     "addServer": "Lägg till server",
     "cancel": "Avbryt",
     "addedMoved_one": "Tillagd. {{count}} admin eller VIP flyttades till sidan ”Admins”.",
@@ -880,5 +883,48 @@
     "waiting": "Väntar på Windows…",
     "without": "Starta utan regeln",
     "failed": "Windows lade inte till brandväggsregeln. Servern startar ändå."
+  },
+  "addExisting": {
+    "tip": "En server som Loner-Strike redan har satt upp: på en Linux-maskin (från en annan dator, eller före en ominstallation) eller i en mapp på den här datorn",
+    "whereItRuns": "Var den körs",
+    "onALinuxMachine": "En Linux-server (VPS)",
+    "inAFolderHere": "En mapp på den här datorn"
+  },
+  "adoptServers": {
+    "intro": "För servrar som Loner-Strike har satt upp på en Linux-maskin från en annan dator, eller innan du installerade om: den hittar dem där och lägger till dem här som de är. Inget sätts upp på nytt.",
+    "userInfo": "Kontot som Loner-Strike loggade in med när servrarna sattes upp (ofta cs, ubuntu eller root). Servrarna ligger i det kontots mapp loner-strike.",
+    "lookForServers": "Leta efter servrar",
+    "lookingShort": "Letar…",
+    "looking": "Letar efter servrar på {{host}}…",
+    "lookReadsOnly": "Läser bara: inget på maskinen ändras.",
+    "couldntLook": "Kunde inte leta efter servrar på maskinen.",
+    "foundOn_one": "Hittade {{count}} server på {{host}}",
+    "foundOn_other": "Hittade {{count}} servrar på {{host}}",
+    "noneOn": "Inga Loner-Strike-servrar på {{host}}",
+    "noneWhy": "Loner-Strike letade i det här kontots mapp loner-strike/servers efter servrar med en lonerstrike-tjänst. Om servrarna körs under ett annat konto loggar du in med det.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "körs",
+    "stopped": "stoppad",
+    "olderVersion": "Uppsatt av en äldre version av Loner-Strike: när den har lagts till erbjuds uppdateringen till den här versionen.",
+    "whatHappens": "Vad som händer",
+    "willList": "De läggs till bland dina servrar här med samma namn, portar och id:n och behåller sina inställningar, admins, lösenord, banrotationer och plugins.",
+    "willCopy": "Deras filer kopieras till den här datorn (ungefär {{size}}), och Loner-Strike håller dem sedan i takt med maskinen.",
+    "keepsRunning": "De fortsätter att köra medan de kopieras. Spelarna märker inget.",
+    "thenUpdate": "Sedan uppdateringen till den här versionen: den installeras av sig själv när ingen spelar (reglaget ”Uppdatera automatiskt när ingen spelar” på fliken ”Hälsa” för varje server), eller tryck på ”Uppdatera nu”. Den stoppar servern i några minuter.",
+    "wontHappen": "Vad som inte händer",
+    "noNewServers": "Inga nya servrar skapas, och Valves server laddas inte ner igen.",
+    "noMachineChanges": "Inget på maskinen ändras nu: varken servrarna, deras filer, maskinens brandvägg eller dess andra program.",
+    "noMachineChangesOlder": "Ingen server startas om, och deras spelfiler och maskinens brandvägg förblir som de är. Inom en minut uppdaterar Loner-Strike det som kör dem där till den här versionen, som på varje maskin den sköter: deras tjänstfiler, sina hjälpprogram och deras inställningar i den här versionens filer. Resten väntar på uppdateringen.",
+    "websiteStays": "Webbplatsens statussida på maskinen fortsätter att köra som vanligt. Loner-Strike här ändrar den inte.",
+    "aiStays": "AI-samtal och botröster på maskinen lämnas som de är. Slå på dem igen från serverns sida för att sköta dem härifrån.",
+    "otherComputer": "Om en annan dator fortfarande har de här servrarna i sin lista tar du bort dem där med ”Ta bort bara från den här datorn” (på serverns flik ”Hälsa”), inte med ”Radera”: ”Radera” raderar dem på maskinen också. Annars skulle två datorer skicka var sin kopia.",
+    "addThem_one": "Lägg till {{count}} server",
+    "addThem_other": "Lägg till {{count}} servrar",
+    "adding": "Lägger till…",
+    "lookAgain": "Leta igen",
+    "copyingTitle_one": "Kopierar {{count}} server från {{host}}…",
+    "copyingTitle_other": "Kopierar {{count}} servrar från {{host}}…",
+    "added_one": "Lade till {{count}} server.",
+    "added_other": "Lade till {{count}} servrar."
   }
 }

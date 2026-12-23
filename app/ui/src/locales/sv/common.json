@@ -67,6 +67,9 @@
     "text": "Loner-Strike kan ha uppdaterats sedan sidan öppnades, eller så bröts anslutningen."
   },
   "pickedHint": "Vald markering",
+  "place": {
+    "thisComputer": "den här datorn"
+  },
   "playedLately": "Spelade nyligen",
   "preview": "Förhandsvisning",
   "reading": "Läser…",

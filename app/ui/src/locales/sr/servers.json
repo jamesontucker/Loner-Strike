@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Ukloniti „{{name}}“ iz aplikacije Loner-Strike? Njegov folder ostaje gde jeste.",
     "deleteStopsItAndDeletes": "Obrisati „{{name}}“? Zaustavlja ga i briše njegov folder na {{host}}. Sama mašina i dalje radi (i košta) kod tvog provajdera dok je tamo ne obrišeš.",
-    "deleteItsFolderMapsSettings": "Obrisati „{{name}}“? Brišu se njegov folder, mape, podešavanja i admini. Tvoja igra ostaje netaknuta."
+    "deleteItsFolderMapsSettings": "Obrisati „{{name}}“? Brišu se njegov folder, mape, podešavanja i admini. Tvoja igra ostaje netaknuta.",
+    "removeFromThisComputer": "Ukloniti server „{{name}}“ samo sa ovog računara? Na {{host}} radi i dalje kao i do sada, a drugi računar može da ga doda preko „Dodaj server koji već pokrećeš“."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Izgraditi „{{name}}“ ispočetka? Sve u njegovom folderu na {{host}} se briše (podešavanja, admini, banovi, statistika i sve dodate mape) i ponovo se podešava kao kad je napravljen. Traje 5 do 15 minuta."
@@ -401,7 +402,9 @@
     "reinstallsExtra_one": "Ponovo instalira Metamod-P, AMX Mod X, ReGameDLL i {{count}} dodatni mod i dodatke na njemu. Popravlja server koji neće da se pokrene ili je izgubio modove. Podešavanja, admini i mape ostaju.",
     "reinstallsExtra_few": "Ponovo instalira Metamod-P, AMX Mod X, ReGameDLL i {{count}} dodatna moda i dodatke na njemu. Popravlja server koji neće da se pokrene ili je izgubio modove. Podešavanja, admini i mape ostaju.",
     "reinstallsExtra_other": "Ponovo instalira Metamod-P, AMX Mod X, ReGameDLL i {{count}} dodatnih modova i dodatke na njemu. Popravlja server koji neće da se pokrene ili je izgubio modove. Podešavanja, admini i mape ostaju.",
-    "reinstallsBuiltIn": "Ponovo instalira Metamod-P, AMX Mod X, ReGameDLL i ugrađene modove. Popravlja server koji neće da se pokrene ili je izgubio modove. Podešavanja, admini i mape ostaju."
+    "reinstallsBuiltIn": "Ponovo instalira Metamod-P, AMX Mod X, ReGameDLL i ugrađene modove. Popravlja server koji neće da se pokrene ili je izgubio modove. Podešavanja, admini i mape ostaju.",
+    "removeFromThisComputer": "Ukloni samo sa ovog računara",
+    "removeFromThisComputerText": "Sklanja ga sa liste ovog računara i briše kopiju servera na ovom računaru. Na {{host}} radi i dalje kao i do sada. Na drugom računaru ga dodaj preko „Dodaj server koji već pokrećeš“."
   },
   "console": {
     "consoleCopied": "Konzola je kopirana.",
@@ -511,7 +514,7 @@
     "bansMapsAndYourPlugins": "Banovi, mape i tvoji pluginovi ostaju kakvi jesu",
     "serverFolder": "Folder servera",
     "browse": "Pregledaj…",
-    "onAMacTheFolder": "Na Mac-u folder mora biti unutar CrossOver flaše (bottle) da bi radio. Za server na Linux VPS-u koristi „Novi server“.",
+    "onAMacTheFolder": "Na Mac-u folder mora biti unutar CrossOver flaše (bottle) da bi radio.",
     "addServer": "Dodaj server",
     "cancel": "Otkaži",
     "addedMoved_one": "Dodato. {{count}} admin ili VIP prebačen je na stranicu „Admini“.",
@@ -901,5 +904,52 @@
     "waiting": "Čeka se Windows…",
     "without": "Pokreni bez toga",
     "failed": "Windows nije dodao pravilo u firewall. Server se ipak pokreće."
+  },
+  "addExisting": {
+    "tip": "Server koji je Loner-Strike već podesio: na Linux mašini (sa drugog računara ili pre ponovne instalacije) ili u folderu na ovom računaru",
+    "whereItRuns": "Gde radi",
+    "onALinuxMachine": "Linux server (VPS)",
+    "inAFolderHere": "Folder na ovom računaru"
+  },
+  "adoptServers": {
+    "intro": "Za servere koje je Loner-Strike podesio na Linux mašini sa drugog računara ili pre ponovne instalacije: pronalazi ih tamo i dodaje ovde takve kakvi su. Ništa se ne podešava ponovo.",
+    "userInfo": "Nalog sa kojim se Loner-Strike prijavljivao kad je podešavao servere (često cs, ubuntu ili root). Serveri su u folderu loner-strike tog naloga.",
+    "lookForServers": "Potraži servere",
+    "lookingShort": "Traženje…",
+    "looking": "Traženje servera na {{host}}…",
+    "lookReadsOnly": "Samo čita: na mašini se ništa ne menja.",
+    "couldntLook": "Traženje servera na mašini nije uspelo.",
+    "foundOn_one": "Pronađen je {{count}} server na {{host}}",
+    "foundOn_few": "Pronađena su {{count}} servera na {{host}}",
+    "foundOn_other": "Pronađeno je {{count}} servera na {{host}}",
+    "noneOn": "Nema Loner-Strike servera na {{host}}",
+    "noneWhy": "Loner-Strike je tražio u folderu loner-strike/servers ovog naloga servere sa servisom lonerstrike. Ako serveri rade pod drugim nalogom, prijavi se pod tim nalogom.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "radi",
+    "stopped": "zaustavljen",
+    "olderVersion": "Napravila ga je starija verzija Loner-Strike-a: kad ga dodaš, nudi se ažuriranje na ovu verziju.",
+    "whatHappens": "Šta se dešava",
+    "willList": "Pridružuju se tvojim serverima ovde sa istim imenima, portovima i id-jevima i zadržavaju svoja podešavanja, admine, lozinke, rotacije mapa i pluginove.",
+    "willCopy": "Njihovi fajlovi se kopiraju na ovaj računar (oko {{size}}), a Loner-Strike ih od tada drži usklađenim sa mašinom.",
+    "keepsRunning": "Dok se kopiraju, rade i dalje. Igrači ništa ne primećuju.",
+    "thenUpdate": "Zatim ažuriranje na ovu verziju: instalira se samo od sebe kad niko ne igra (prekidač „Ažuriraj sam kad niko ne igra“ u kartici „Stanje“ svakog servera), ili pritisni „Ažuriraj odmah“. Ono zaustavlja server na nekoliko minuta.",
+    "wontHappen": "Šta se ne dešava",
+    "noNewServers": "Ne prave se novi serveri, a Valve-ov server se ne preuzima ponovo.",
+    "noMachineChanges": "Na mašini se sada ništa ne menja: ni serveri, ni njihovi fajlovi, ni njen firewall, ni ostali programi.",
+    "noMachineChangesOlder": "Nijedan server se ne restartuje, a njihovi fajlovi igre i firewall mašine ostaju kakvi su. U roku od minuta Loner-Strike ažurira na ovu verziju ono čime ih tamo pokreće, kao na svakoj mašini o kojoj brine: njihove servisne fajlove, svoje pomoćne programe i njihova podešavanja u fajlovima ove verzije. Ostalo čeka ažuriranje.",
+    "websiteStays": "Statusna stranica sajta na mašini radi i dalje kakva jeste. Loner-Strike ovde je ne menja.",
+    "aiStays": "AI razgovori i glasovi botova na mašini ostaju kakvi su. Ponovo ih uključi sa stranice servera da njima upravljaš odavde.",
+    "otherComputer": "Ako ih drugi računar još ima na listi, ukloni ih tamo dugmetom „Ukloni samo sa ovog računara“ (u kartici „Stanje“ servera), a ne „Obriši“: „Obriši“ ih briše i na mašini. Inače bi dva računara slala svaki svoju kopiju.",
+    "addThem_one": "Dodaj {{count}} server",
+    "addThem_few": "Dodaj {{count}} servera",
+    "addThem_other": "Dodaj {{count}} servera",
+    "adding": "Dodavanje…",
+    "lookAgain": "Potraži ponovo",
+    "copyingTitle_one": "Kopiranje sa {{host}}: {{count}} server…",
+    "copyingTitle_few": "Kopiranje sa {{host}}: {{count}} servera…",
+    "copyingTitle_other": "Kopiranje sa {{host}}: {{count}} servera…",
+    "added_one": "Dodat je {{count}} server.",
+    "added_few": "Dodata su {{count}} servera.",
+    "added_other": "Dodato je {{count}} servera."
   }
 }

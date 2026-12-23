@@ -128,7 +128,8 @@
     "sharedWithYou": "met jou gedeeld",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Nieuwe server"
+    "new": "Nieuwe server",
+    "addExisting": "Bestaande server toevoegen"
   },
   "tools": {
     "overview": "Overzicht",

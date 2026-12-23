@@ -726,18 +726,18 @@
   "irc": {
     "start": {
       "0": "Sad pričaš u #{{chan}}",
-      "1": "Tema: „scrim ove sedmice vs sauna rush. mec u nedelju vs night shift. BUDITE NA VREME (nap)“",
+      "1": "Tema: „scrim ove sedmice vs {{scrim}}. mec u nedelju vs {{match}}. BUDITE NA VREME ({{late}})“",
       "2": "ko stalno menja sifru servera",
       "3": "ja. zaboravih je pa napravih novu",
       "4": "koja je nova",
       "5": "zaboravih",
       "6": "u sticky temi na forumu",
       "7": "u beti nisu trebale sifre",
-      "8": "Sable ulazi",
+      "8": "{{name}} ulazi",
       "9": "izv sto kasnim",
       "10": "trening je sutra",
       "11": "onda sam tu pre vremena",
-      "12": "imamo li plan za night shift",
+      "12": "imamo li plan za {{match}}",
       "13": "da. pucajte u njih"
     },
     "scrimChan": {
@@ -1696,8 +1696,8 @@
       "group": "Ispadanje u grupi."
     },
     "irc": {
-      "cupIn": "u {{cup}} smo!! cetiri klana, pobednik leti na svetsko finale",
-      "flyOut": "SVETSKO FINALE. idemo. nek neko spakuje pasose",
+      "cupIn": "u {{cup}} smo!! cetiri klana, pobednik leti na {{worldLan}}",
+      "flyOut": "IDEMO. na {{worldLan}}!! nek neko nađe pasose",
       "cupDone": {
         "won": "OSVOJILI SMO {{cup}}!!! ${{prize}} i pehar, i avionska karta",
         "final": "izgubili finale {{cup}}. ali ${{prize}}. gg",
@@ -5007,6 +5007,8 @@
     "history": "Prekidi",
     "after": "Posle runde {{round}}",
     "before": "Pre prve runde",
+    "tryAfter": "Pokušaj {{try}}, posle runde {{round}}",
+    "tryBefore": "Pokušaj {{try}}, pre prve runde",
     "short": {
       "crash": "igra se srušila",
       "hang": "igra se zamrzla",

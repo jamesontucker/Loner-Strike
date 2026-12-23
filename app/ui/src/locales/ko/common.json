@@ -67,6 +67,9 @@
     "text": "이 페이지를 연 뒤에 Loner-Strike가 업데이트되었거나 연결이 끊겼을 수 있어요."
   },
   "pickedHint": "선택한 힌트",
+  "place": {
+    "thisComputer": "이 컴퓨터"
+  },
   "playedLately": "최근 플레이",
   "preview": "미리 보기",
   "reading": "읽는 중…",

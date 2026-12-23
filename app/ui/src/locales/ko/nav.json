@@ -128,7 +128,8 @@
     "sharedWithYou": "나와 공유됨",
     "admin": "관리자",
     "moderator": "운영자",
-    "new": "새 서버"
+    "new": "새 서버",
+    "addExisting": "이미 운영 중인 서버 추가"
   },
   "tools": {
     "overview": "개요",

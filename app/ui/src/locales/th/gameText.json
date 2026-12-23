@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor และอื่นๆ",
     "ze": "มนุษย์วิ่งหนีไปจุดหนี ซอมบี้ไล่ล่า",
     "race": "แมพโกคาร์ตและแข่ง: ถึงเส้นชัยหรือนับรอบ ลำดับเข้าเส้นชัยบน HUD",
+    "deathrace": "แข่งบนแมพ deathrace_: กล่อง กล่องมรณะ ใครถึงปุ่มเส้นชัยก่อนชนะ",
     "shero": "อัปเลเวลและเลือกซูเปอร์ฮีโร่ เก็บ XP ไว้",
     "laststand": "ป้องกันฐานจากครีเจอร์ที่บุกมาเป็นเวฟ",
     "br": "เก็บของ รอดจากโซนที่หดลง อยู่รอดเป็นคนสุดท้าย",
     "br_duo": "Battle Royale แบบคู่: ล้มแล้วคู่หูช่วยพยุงขึ้น",
-    "br_squads": "Battle Royale ทีมละสี่คน: จับทีมกันในล็อบบี้"
+    "br_squads": "Battle Royale ทีมละสี่คน: จับทีมกันในล็อบบี้",
+    "practice": "แบบฝึก: ปาระเบิด เอม พรีไฟร์ รีเทค และเอ็กซีคิวต์"
   },
   "modeNames": {
     "classic": "คลาสสิก",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "แข่งความเร็ว",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Last Stand",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: คู่",
-    "br_squads": "Battle Royale: สควอด"
+    "br_squads": "Battle Royale: สควอด",
+    "practice": "ฝึกซ้อม"
   },
   "addons": {
     "hook": {

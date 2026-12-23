@@ -128,7 +128,8 @@
     "sharedWithYou": "siz bilan ulashilgan",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Yangi server"
+    "new": "Yangi server",
+    "addExisting": "Mavjud serverni qo‘shish"
   },
   "tools": {
     "overview": "Umumiy ko‘rinish",

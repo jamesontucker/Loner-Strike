@@ -128,7 +128,8 @@
     "sharedWithYou": "sizinlə paylaşılıb",
     "admin": "Admin",
     "moderator": "Moderator",
-    "new": "Yeni server"
+    "new": "Yeni server",
+    "addExisting": "Artıq işlətdiyiniz serveri əlavə et"
   },
   "tools": {
     "overview": "Ümumi baxış",

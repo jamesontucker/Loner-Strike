@@ -719,18 +719,18 @@
   "irc": {
     "start": {
       "0": "Most itt beszélgetsz: #{{chan}}",
-      "1": "A topic: „scrim a heten a sauna rush ellen. meccs vasarnap a night shift ellen. LEGYETEK PONTOSAK (nap)”",
+      "1": "A topic: „scrim a heten vs {{scrim}}. meccs vasarnap vs {{match}}. LEGYETEK PONTOSAK ({{late}})”",
       "2": "ki valtogatja folyton a szerverjelszot",
       "3": "en. elfelejtettem ugyhogy csinaltam ujat",
       "4": "mi az uj",
       "5": "elfelejtettem",
       "6": "kint van a forumon a sticky-ben",
       "7": "a betaban nem kellett jelszo",
-      "8": "Sable belépett",
+      "8": "{{name}} belépett",
       "9": "bocs h kesek",
       "10": "az edzes holnap lesz",
       "11": "akkor koran jottem",
-      "12": "van tervunk a night shift ellen",
+      "12": "van vmi tervunk {{match}} ellen",
       "13": "van. lojjuk le oket"
     },
     "scrimChan": {
@@ -1685,8 +1685,8 @@
       "group": "Kiestél a csoportkörben."
     },
     "irc": {
-      "cupIn": "bent vagyunk: {{cup}}!! negy klan, a gyoztes repul a vilagdontore",
-      "flyOut": "VILAGDONTO. megyunk. vki keresse meg az utleveleket",
+      "cupIn": "bent vagyunk: {{cup}}!! negy klan, a gyoztes repul ide: {{worldLan}}",
+      "flyOut": "MEGYUNK. {{worldLan}}!! vki keresse meg az utleveleket",
       "cupDone": {
         "won": "MEGNYERTUK: {{cup}}!!! ${{prize}} meg egy kupa, meg egy repjegy",
         "final": "elbuktuk a dontot: {{cup}}. de azert ${{prize}}. gg",
@@ -4946,6 +4946,8 @@
     "history": "Leállások",
     "after": "A(z) {{round}}. kör után",
     "before": "Az első kör előtt",
+    "tryAfter": "{{try}}. próbálkozás, a(z) {{round}}. kör után",
+    "tryBefore": "{{try}}. próbálkozás, az első kör előtt",
     "short": {
       "crash": "a játék összeomlott",
       "hang": "a játék lefagyott",

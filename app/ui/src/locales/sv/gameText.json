@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor & mer",
     "ze": "Människorna springer mot flyktvägen, zombierna jagar dem",
     "race": "Kart- och racebanor: till mål eller varv, målordningen på HUD:en",
+    "deathrace": "Race på deathrace_-banorna: lådor, dödslådor, först till målknappen",
     "shero": "Levla upp och välj superhjältar; XP sparas",
     "laststand": "Försvara basen mot vågor av varelser",
     "br": "Loota, överlev den krympande zonen, var den sista som står kvar",
     "br_duo": "Battle Royale i par: nedslagen? En partner hjälper dig upp",
-    "br_squads": "Battle Royale i squads om fyra: bilda lag i lobbyn"
+    "br_squads": "Battle Royale i squads om fyra: bilda lag i lobbyn",
+    "practice": "Övningar: granater, aim, prefire, retakes, executes"
   },
   "modeNames": {
     "classic": "Klassiskt",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Racing",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Sista striden",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duos",
-    "br_squads": "Battle Royale: Squads"
+    "br_squads": "Battle Royale: Squads",
+    "practice": "Träning"
   },
   "addons": {
     "hook": {

@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Isso tem caracteres que o console do jogo não aceita.",
     "theGameDidntAcceptLoner": "O jogo não aceitou a senha do console do Loner-Strike. Reinicie o mapa uma vez."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: a Conversa com IA ou as vozes dos bots rodam na máquina. Ligue-as de novo na página do servidor se quiser; até lá, ficam como estão.",
+    "alreadyAdded": "Ele já está nos seus servidores.",
+    "copyBroke": "A cópia da máquina foi interrompida ({{reason}}). Tente de novo.",
+    "copying": "Copiando {{name}} de {{host}} ({{size}})",
+    "couldntLookOnMachine": "Não foi possível procurar servidores na máquina ({{details}}).",
+    "couldntSaveCopy": "Não foi possível salvar a cópia do servidor neste computador ({{reason}}).",
+    "filesLeftOut": "{{name}}: alguns arquivos ({{count}}) não foram copiados para cá (logs, demos, arquivos muito grandes ou nomes que este computador não aceita). Eles ficam na máquina como estão.",
+    "folderThere": "Já existe uma pasta chamada {{id}} na pasta de servidores deste computador.",
+    "forgetOnlyRemote": "Só um servidor numa máquina Linux pode ser removido apenas deste computador.",
+    "idTaken": "Outro servidor seu, {{name}}, tem o mesmo id ({{id}}), então este não pode ser adicionado também.",
+    "noPort": "O serviço dele não diz qual porta ele usa.",
+    "noPython": "A máquina não tem python3, que é necessário para procurar servidores. Instale (sudo apt install python3) e tente de novo.",
+    "noRecord": "O registro do Loner-Strike do que está instalado não está na pasta dele, então não dá para atualizá-lo daqui.",
+    "notCounterStrike": "Não é um servidor de Counter-Strike 1.6 nem de Condition Zero.",
+    "notThereNow": "{{id}} não está mais na máquina.",
+    "optionLeftOut": "{{name}}: a opção de inicialização {{option}} não foi mantida (o app não consegue usá-la como opção de inicialização).",
+    "pickOne": "Escolha pelo menos um servidor para adicionar.",
+    "tooBig": "A pasta dele está vazia, ou é grande demais para copiar para cá."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Procure atualizações primeiro.",
     "closeCounterStrikeComputer": "Feche o Counter-Strike no computador e depois inicie o jogo.",
@@ -761,7 +781,7 @@
   "downloads": {
     "cantCancel": "Esse download não pode ser cancelado aqui.",
     "couldntDownload": "Não foi possível baixar {{what}} ({{reason}}). O Loner-Strike tenta de novo sozinho enquanto estiver aberto.",
-    "lowOnSpace": "Pouco espaço: isto precisa de {{need}} livres em {{place}}, e há {{free}}. Libere espaço e o download continua sozinho.",
+    "lowOnSpace": "Pouco espaço: isto precisa de {{need}} livres ({{place}}), e há {{free}}. Libere espaço e o download continua sozinho.",
     "stillStopping": "O download de {{what}} ainda está parando. Tente de novo daqui a um minuto."
   },
   "editor": {
@@ -1097,7 +1117,7 @@
     "unknownServer": "Servidor desconhecido."
   },
   "features": {
-    "setupNeedsSpace": "A instalação precisa de uns {{need}} livres em {{place}} para os arquivos do jogo, e há {{free}}. Libere espaço e tente de novo."
+    "setupNeedsSpace": "A instalação precisa de uns {{need}} livres ({{place}}) para os arquivos do jogo, e há {{free}}. Libere espaço e tente de novo."
   },
   "firewall": {
     "addFailed": "O Windows não adicionou a regra do firewall. O servidor inicia mesmo assim; se o Windows perguntar sobre \"Loner-Strike game server\", é este servidor: clique em Permitir.",
@@ -2323,8 +2343,8 @@
       "plain": "Esta classe joga igual a um jogador comum: dê a ela algo só dela.",
       "refused": "Isso tem caracteres que o console do jogo não aceita.",
       "remoteServer": "Este servidor está em outro computador: envie suas classes para ele.",
-      "removeUsed": "Não removida: ainda há uso{{s}} de {{name}} em {{users}}. Tire-a de lá primeiro.",
-      "removeUsedMany": "Não salvo: ainda há uso{{s}} de {{names}} em {{users}}. Tire de lá primeiro, ou mantenha a classe.",
+      "removeUsed": "Não removida: {{name}} ainda está em uso ({{users}}). Tire-a de lá primeiro.",
+      "removeUsedMany": "Não salvo: {{names}} ainda estão em uso ({{users}}). Tire-as de lá primeiro, ou mantenha a classe.",
       "removed": "{{name}} removida.",
       "saved": "Salvo. Classes e modelos novos carregam no próximo mapa.",
       "savedOne": "{{name}} salva. Ela carrega no próximo mapa.",
@@ -2365,7 +2385,7 @@
         "notTheirs": "O nome de {{name}} não corresponde a quem compartilhou: não foi instalado.",
         "remixFull": "Não há espaço para uma cópia: o jogo aceita {{max}} classes. Remova uma primeiro.",
         "remixed": "{{name}} criada, sua própria cópia de {{from}}. Compartilhe quando ela estiver do seu jeito.",
-        "stillUsed": "Não removido: ainda há uso{{s}} das classes dele em {{users}}. Remova ou altere {{that}} primeiro.",
+        "stillUsed": "Não removido: as classes dele ainda estão em uso ({{users}}). Remova ou altere primeiro o que as usa.",
         "tooMany": "Não instalado: com isso o jogo teria mais de {{max}} classes (agora tem {{have}}). Remova algumas primeiro."
       },
       "sharedPrefix": "Não salvo: nomes como {{name}} (gb, um número e _) são para classes da comunidade. Escolha outro nome.",
@@ -2701,10 +2721,10 @@
         "copyThemWhere": "Copiar para onde?",
         "couldntMake": "Não foi possível criar {{parent}} ({{reason}}).",
         "filesNameIsntModel": "O nome desse arquivo não é um caminho de modelo, sprite, som ou céu.",
-        "foundAllIntoGame_one": "O arquivo que faltava foi encontrado ({{count}}) e copiado para o jogo.",
+        "foundAllIntoGame_one": "O arquivo que faltava ({{count}}) foi encontrado e copiado para o jogo.",
         "foundAllIntoGame_many": "Todos os {{count}} arquivos que faltavam foram encontrados e copiados para o jogo.",
         "foundAllIntoGame_other": "Todos os {{count}} arquivos que faltavam foram encontrados e copiados para o jogo.",
-        "foundAllNextToProject_one": "O arquivo que faltava foi encontrado ({{count}}) e copiado para junto do projeto.",
+        "foundAllNextToProject_one": "O arquivo que faltava ({{count}}) foi encontrado e copiado para junto do projeto.",
         "foundAllNextToProject_many": "Todos os {{count}} arquivos que faltavam foram encontrados e copiados para junto do projeto.",
         "foundAllNextToProject_other": "Todos os {{count}} arquivos que faltavam foram encontrados e copiados para junto do projeto.",
         "gameIsntSetUp": "O jogo não está configurado, então não há pasta do jogo para onde copiar.",

@@ -67,6 +67,9 @@
     "text": "Galbūt programa Loner-Strike buvo atnaujinta po to, kai atidarei šį puslapį, arba nutrūko ryšys."
   },
   "pickedHint": "Pasirinkta užuomina",
+  "place": {
+    "thisComputer": "šis kompiuteris"
+  },
   "playedLately": "Neseniai žaistieji",
   "preview": "Peržiūra",
   "reading": "Skaitoma…",

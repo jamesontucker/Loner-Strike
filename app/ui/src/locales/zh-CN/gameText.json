@@ -27,11 +27,13 @@
     "zp5": "Sniper、Assassin、Nemesis、Survivor 等",
     "ze": "人类奔向逃生点，僵尸追杀",
     "race": "卡丁车和竞速地图：冲线或跑圈，名次显示在 HUD",
+    "deathrace": "在 deathrace_ 地图上比赛：箱子、死亡箱子，先按到终点按钮的人赢",
     "shero": "升级并挑选超级英雄；XP 会保存",
     "laststand": "守住基地，抵抗一波波怪物",
     "br": "搜装备、躲缩圈、活到最后",
     "br_duo": "双人大逃杀：被击倒后由队友救起",
-    "br_squads": "四人小队大逃杀：在大厅里组队"
+    "br_squads": "四人小队大逃杀：在大厅里组队",
+    "practice": "练习项目：道具、瞄准、预瞄、回防、战术执行"
   },
   "modeNames": {
     "classic": "经典",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "竞速",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "坚守到底",
     "br": "大逃杀",
     "br_duo": "大逃杀：双人",
-    "br_squads": "大逃杀：四人小队"
+    "br_squads": "大逃杀：四人小队",
+    "practice": "练习"
   },
   "addons": {
     "hook": {

@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor ועוד",
     "ze": "בני האדם בורחים, הזומבים צדים אותם",
     "race": "מפות קארט ומרוצים: עד קו הסיום או הקפות, סדר הסיום ב־HUD",
+    "deathrace": "מרוץ במפות deathrace_: ארגזים, ארגזי מוות, מי שמגיע ראשון לכפתור הסיום",
     "shero": "לעלות רמות ולבחור גיבורי־על; ה־XP נשמר",
     "laststand": "להחזיק את הבסיס מול גלים של יצורים",
     "br": "שלל, לשרוד את האזור המתכווץ, להיות האחרון שנשאר",
     "br_duo": "Battle Royale בזוגות: מי שמופל, השותף מקים אותו",
-    "br_squads": "Battle Royale בסקוואדים של ארבעה: מתאחדים בלובי"
+    "br_squads": "Battle Royale בסקוואדים של ארבעה: מתאחדים בלובי",
+    "practice": "תרגילים: רימונים, איים, פריפייר, ריטייקים, אקסקיוטים"
   },
   "modeNames": {
     "classic": "קלאסי",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "מרוצים",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "עמידה אחרונה",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: זוגות",
-    "br_squads": "Battle Royale: סקוואדים"
+    "br_squads": "Battle Royale: סקוואדים",
+    "practice": "אימון"
   },
   "addons": {
     "hook": {

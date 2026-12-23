@@ -128,7 +128,8 @@
     "sharedWithYou": "kopīgots ar tevi",
     "admin": "Admins",
     "moderator": "Moderators",
-    "new": "Jauns serveris"
+    "new": "Jauns serveris",
+    "addExisting": "Pievienot jau esošu serveri"
   },
   "tools": {
     "overview": "Pārskats",

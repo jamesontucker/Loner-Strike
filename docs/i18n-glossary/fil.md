@@ -594,3 +594,5 @@ Full node title list (EN<TAB>fil): work/fil/a/titles.tsv. Use these exact titles
 - (rust) Windows prompts (firewall "Allow", hl.exe "Properties" › "Compatibility" › "Run this program as an administrator") and Steam's "Verify integrity of game files" quoted in English (Steam has no Filipino UI; PH Windows is mostly English; unverified) · tray menu: Buksan ang Loner-Strike / Isara ang Loner-Strike
 - (nodes-01 v2) Damage boost (power) = Damage power-up (the weapons:bh.power label; replaces Damage boost in the nodes-01 power list above)
 - (lead 14:48, game-01 v1) "Yung umiikot" becomes "Mga umiikot" in the GMS values
+
+- (top-up t7) Add existing / adopt servers: Remove from this computer only = “Alisin sa computer na ito lang” · Look for servers = Hanapin ang mga server · Look again = Hanapin ulit · attempt (career stop.try*) = Pagsubok {{try}} · call a plan (gm_tactics) = i-call / naka-call

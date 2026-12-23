@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor y más",
     "ze": "Los humanos huyen hacia la salida, los zombies los cazan",
     "race": "Karts y carreras: a la meta o por vueltas, orden de llegada en el HUD",
+    "deathrace": "Carreras en mapas deathrace_: cajas, cajas mortales, gana el primero en tocar el botón final",
     "shero": "Sube de nivel y elige superhéroes; la XP se guarda",
     "laststand": "Defiende la base contra oleadas de criaturas",
     "br": "Lootea, aguanta la zona que se cierra, sé el último en pie",
     "br_duo": "Battle Royale en parejas: si te derriban, tu compañero te levanta",
-    "br_squads": "Battle Royale en escuadrones de cuatro, armados en el lobby"
+    "br_squads": "Battle Royale en escuadrones de cuatro, armados en el lobby",
+    "practice": "Ejercicios: granadas, aim, prefire, retakes, ejecuciones"
   },
   "modeNames": {
     "classic": "Clásico",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Carreras",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Última resistencia",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Dúos",
-    "br_squads": "Battle Royale: Escuadrones"
+    "br_squads": "Battle Royale: Escuadrones",
+    "practice": "Práctica"
   },
   "addons": {
     "hook": {

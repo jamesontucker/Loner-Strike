@@ -67,6 +67,9 @@
     "text": "Aplikace Loner-Strike se od otevření stránky možná aktualizovala, nebo spadlo spojení."
   },
   "pickedHint": "Vybraná nápověda",
+  "place": {
+    "thisComputer": "tomto počítači"
+  },
   "playedLately": "Nedávno hrané",
   "preview": "Náhled",
   "reading": "Čtení…",

@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "“{{name}}” uit Loner-Strike verwijderen? De folder blijft staan waar hij staat.",
     "deleteStopsItAndDeletes": "“{{name}}” wissen? Dit stopt de server en wist de folder op {{host}}. De machine zelf blijft draaien (en kosten maken) bij je provider tot je hem daar verwijdert.",
-    "deleteItsFolderMapsSettings": "“{{name}}” wissen? De folder, maps, instellingen en admins worden gewist. Je eigen spel blijft onaangeroerd."
+    "deleteItsFolderMapsSettings": "“{{name}}” wissen? De folder, maps, instellingen en admins worden gewist. Je eigen spel blijft onaangeroerd.",
+    "removeFromThisComputer": "“{{name}}” alleen van deze computer verwijderen? Hij blijft gewoon draaien op {{host}}, en een andere computer kan hem toevoegen met “Bestaande server toevoegen”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "“{{name}}” helemaal opnieuw opbouwen? Alles in de folder op {{host}} wordt gewist (instellingen, admins, bans, statistieken en alle toegevoegde maps) en de server wordt opnieuw ingericht zoals toen je hem maakte. Duurt 5 tot 15 minuten."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Stop eerst de server om hem opnieuw te installeren.",
     "reinstallsExtra_one": "Installeert Metamod-P, AMX Mod X, ReGameDLL en de {{count}} extra modus en add-ons erop opnieuw. Repareert een server die niet start of zijn mods kwijt is. Instellingen, admins en maps blijven.",
     "reinstallsExtra_other": "Installeert Metamod-P, AMX Mod X, ReGameDLL en de {{count}} extra modi en add-ons erop opnieuw. Repareert een server die niet start of zijn mods kwijt is. Instellingen, admins en maps blijven.",
-    "reinstallsBuiltIn": "Installeert Metamod-P, AMX Mod X, ReGameDLL en de ingebouwde modi opnieuw. Repareert een server die niet start of zijn mods kwijt is. Instellingen, admins en maps blijven."
+    "reinstallsBuiltIn": "Installeert Metamod-P, AMX Mod X, ReGameDLL en de ingebouwde modi opnieuw. Repareert een server die niet start of zijn mods kwijt is. Instellingen, admins en maps blijven.",
+    "removeFromThisComputer": "Alleen van deze computer verwijderen",
+    "removeFromThisComputerText": "Haalt hem uit de lijst van deze computer en wist de kopie op deze computer. Hij blijft gewoon draaien op {{host}}. Voeg hem op een andere computer toe met “Bestaande server toevoegen”."
   },
   "console": {
     "consoleCopied": "Console gekopieerd.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Bans, maps en je plugins blijven zoals ze zijn",
     "serverFolder": "Serverfolder",
     "browse": "Bladeren",
-    "onAMacTheFolder": "Op een Mac moet de folder in een CrossOver-bottle staan, anders kan hij niet draaien. Gebruik voor een server op een Linux-VPS in plaats daarvan “Nieuwe server”.",
+    "onAMacTheFolder": "Op een Mac moet de folder in een CrossOver-bottle staan, anders kan hij niet draaien.",
     "addServer": "Server toevoegen",
     "cancel": "Annuleren",
     "addedMoved_one": "Toegevoegd. {{count}} admin of VIP verhuisd naar de pagina “Admins”.",
@@ -880,5 +883,48 @@
     "waiting": "Wachten op Windows…",
     "without": "Starten zonder regel",
     "failed": "Windows heeft de firewallregel niet toegevoegd. De server start toch."
+  },
+  "addExisting": {
+    "tip": "Een server die Loner-Strike al heeft opgezet: op een Linux-machine (vanaf een andere computer, of vóór een herinstallatie) of in een folder op deze computer",
+    "whereItRuns": "Waar hij draait",
+    "onALinuxMachine": "Een Linux-server (VPS)",
+    "inAFolderHere": "Een folder op deze computer"
+  },
+  "adoptServers": {
+    "intro": "Voor servers die Loner-Strike vanaf een andere computer, of vóór je herinstallatie, op een Linux-machine heeft opgezet: het vindt ze daar en voegt ze hier toe zoals ze zijn. Er wordt niets opnieuw opgezet.",
+    "userInfo": "Het account waarmee Loner-Strike inlogde toen het de servers opzette (vaak cs, ubuntu of root). De servers staan in de folder loner-strike van dat account.",
+    "lookForServers": "Servers zoeken",
+    "lookingShort": "Bezig met zoeken…",
+    "looking": "Bezig met zoeken naar servers op {{host}}…",
+    "lookReadsOnly": "Leest alleen: er verandert niets op de machine.",
+    "couldntLook": "Kon niet naar servers zoeken op de machine.",
+    "foundOn_one": "{{count}} server gevonden op {{host}}",
+    "foundOn_other": "{{count}} servers gevonden op {{host}}",
+    "noneOn": "Geen Loner-Strike-servers op {{host}}",
+    "noneWhy": "Loner-Strike heeft in de folder loner-strike/servers van dit account gezocht naar servers met een lonerstrike-service. Draaien de servers onder een ander account, log dan in met dat account.",
+    "facts": "{{game}}, poort {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "draait",
+    "stopped": "gestopt",
+    "olderVersion": "Opgezet door een oudere versie van Loner-Strike: zodra hij is toegevoegd, krijg je de update naar deze versie aangeboden.",
+    "whatHappens": "Wat er gebeurt",
+    "willList": "Ze komen bij je servers hier met dezelfde namen, poorten en id's, en houden hun instellingen, admins, wachtwoorden, maprotaties en plugins.",
+    "willCopy": "Hun bestanden worden naar deze computer gekopieerd (ongeveer {{size}}), en Loner-Strike houdt die vanaf dan gelijk met de machine.",
+    "keepsRunning": "Ze blijven draaien terwijl ze worden gekopieerd. Spelers merken er niets van.",
+    "thenUpdate": "Daarna de update naar deze versie: die gaat er vanzelf in als niemand speelt (de schakelaar “Vanzelf bijwerken als niemand speelt” op het tabblad “Status” van elke server), of druk op “Nu bijwerken”. Die stopt de server een paar minuten.",
+    "wontHappen": "Wat er niet gebeurt",
+    "noNewServers": "Er worden geen nieuwe servers gemaakt, en de server van Valve wordt niet opnieuw gedownload.",
+    "noMachineChanges": "Er verandert nu niets op de machine: niet aan de servers, hun bestanden, de firewall of de andere programma's.",
+    "noMachineChangesOlder": "Geen enkele server wordt herstart, en hun gamebestanden en de firewall van de machine blijven zoals ze zijn. Binnen een minuut brengt Loner-Strike daar alles waarmee het ze draait naar deze versie, zoals op elke machine die het beheert: hun servicebestanden, de hulpprogramma's van Loner-Strike en hun instellingen in de bestanden van deze versie. De rest wacht op de update.",
+    "websiteStays": "De statuspagina van de website op de machine blijft gewoon draaien. Loner-Strike verandert hier niets aan.",
+    "aiStays": "AI-gesprekken en botstemmen op de machine blijven zoals ze zijn. Zet ze opnieuw aan op de pagina van de server om ze vanaf hier te beheren.",
+    "otherComputer": "Heeft een andere computer deze servers nog in zijn lijst, verwijder ze daar dan met “Alleen van deze computer verwijderen” (op het tabblad “Status” van de server), niet met “Wissen”: “Wissen” wist ze ook op de machine. Anders sturen twee computers elk hun eigen kopie.",
+    "addThem_one": "{{count}} server toevoegen",
+    "addThem_other": "{{count}} servers toevoegen",
+    "adding": "Bezig met toevoegen…",
+    "lookAgain": "Opnieuw zoeken",
+    "copyingTitle_one": "{{count}} server wordt gekopieerd van {{host}}…",
+    "copyingTitle_other": "{{count}} servers worden gekopieerd van {{host}}…",
+    "added_one": "{{count}} server toegevoegd.",
+    "added_other": "{{count}} servers toegevoegd."
   }
 }

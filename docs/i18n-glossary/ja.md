@@ -589,3 +589,4 @@ Settled in botchat-01 (2026-12-21):
 - Jailbreak bot chat: rebel 反乱者 (kos stays kos) · last request ラストリクエスト / lr · freekill フリーキル · cells 独房; paintball hobby lines say サバゲー; mic spam マイクスパム
 - Bot chat slots that arrive in English: keep {said} and {ask} where English uses them, framed after a colon or in 「」 so the English quote sits apart (「{said}」って言ってたよな / ircで：{said}); leave only {moment_when} out of ja lines (it would type "yesterday" mid-sentence). {spot} {item} {plan} {nick} {moment_map} {moment_detail} stay
 - Mic spam / mic spammers: マイク荒らし everywhere, bot chat too (not マイクスパム)
+- (top-6) Add existing servers: Remove from this computer only → このパソコンからだけ外す · look for servers (adopt) → サーバーを探す · Where it runs → 動いている場所 · quoted Add one you already run = shipped 「動かしているサーバーを追加」

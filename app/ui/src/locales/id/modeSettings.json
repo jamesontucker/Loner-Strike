@@ -191,6 +191,16 @@
       "4": "Berlebihan"
     }
   },
+  "gm_women": {
+    "name": "Laki-laki dan perempuan",
+    "options": {
+      "0": "Semua laki-laki",
+      "1": "Kebanyakan laki-laki",
+      "2": "Beberapa perempuan",
+      "3": "Setengah-setengah",
+      "4": "Semua perempuan"
+    }
+  },
   "gm_hb_hold": {
     "name": "Bot jaga sudut",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Pemain tetap & tag clan",
       "1": "Nama CZ klasik"
+    }
+  },
+  "gm_memory": {
+    "name": "Bot mengingatmu",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "gm_trail": {
+    "name": "Jejak rencana",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Bicara vs ketik",
+    "options": {
+      "0": "Selalu ketik",
+      "1": "Lebih sering ketik",
+      "2": "Sesekali bicara",
+      "3": "Seperti pub",
+      "4": "Lebih sering bicara",
+      "5": "Selalu bicara"
+    }
+  },
+  "gm_micspam": {
+    "name": "Mic spammer",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Berapa banyak bot",
+    "options": {
+      "0": "Jarang",
+      "1": "Sebagian",
+      "2": "Banyak"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Seberapa sering diputar",
+    "options": {
+      "0": "Sesekali",
+      "1": "Sering",
+      "2": "Terus-terusan"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Musik di mic",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Spam suara",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "Nonaktif"
     }
   },
+  "gm_voice_heard": {
+    "name": "Tampilkan yang didengar bot",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Bot ikut perintah",
     "options": {
@@ -390,6 +469,14 @@
       "1": "Gaya masing-masing",
       "2": "Hampir selalu",
       "3": "Selalu"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "Bot pakai taktik",
+    "options": {
+      "0": "Tidak pernah",
+      "1": "Kadang",
+      "2": "Selalu"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Lama"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Ultimate dikunci selama",
+    "options": {
+      "0": "Tidak ada",
+      "1": "5 dtk",
+      "2": "15 dtk",
+      "3": "30 dtk"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Belanja saat mati",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Tempat beli item toko",
+    "options": {
+      "0": "Di mana saja",
+      "1": "Hanya di buy zone"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "Batasi granat HE",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Satu HE per round"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Bot beli item",
     "options": {
@@ -660,12 +777,91 @@
       "2": "Dua"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Granat HE untuk yang sembunyi",
+    "options": {
+      "0": "Tidak ada",
+      "1": "Satu",
+      "2": "Dua"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Smoke untuk yang sembunyi",
+    "options": {
+      "0": "Tidak ada",
+      "1": "Satu",
+      "2": "Dua"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Langkah tanpa suara",
+    "options": {
+      "0": "Tidak ada",
+      "1": "Yang sembunyi",
+      "2": "Pencari",
+      "3": "Semua"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Tidak melambat saat mendarat",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
   "hns_semiclip": {
     "name": "Tembus pemain",
     "options": {
       "0": "Nonaktif",
       "1": "Teman setim",
       "2": "Semua"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boosting",
+    "options": {
+      "0": "Diizinkan",
+      "1": "Tidak di atas rekan setim",
+      "2": "Tidak di atas siapa pun"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Tebasan pencari",
+    "options": {
+      "0": "Setelah kalah 3 round",
+      "1": "Setelah kalah 5 round",
+      "2": "Tidak pernah"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Tukar tim",
+    "options": {
+      "0": "Saat pencari menang",
+      "1": "Tiap 3 round",
+      "2": "Tiap 5 round",
+      "3": "Tiap 10 round"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Pintu map",
+    "options": {
+      "0": "Dihapus",
+      "1": "Dibiarkan"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Kaca dan ventilasi",
+    "options": {
+      "0": "Dihapus",
+      "1": "Dibiarkan"
+    }
+  },
+  "hns_lights": {
+    "name": "Pencahayaan map",
+    "options": {
+      "0": "Normal",
+      "1": "Redup",
+      "2": "Gelap"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "Nonaktif"
     }
   },
+  "pbr_gunmode": {
+    "name": "Senjata utama",
+    "options": {
+      "0": "Pilih dari menu",
+      "1": "Dari kill",
+      "2": "Acak"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Proteksi spawn",
+    "options": {
+      "0": "Nonaktif",
+      "1": "3 dtk",
+      "2": "5 dtk"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Granat cat",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Granat smoke",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Stamina sprint",
+    "options": {
+      "0": "Pendek",
+      "1": "Normal",
+      "2": "Panjang"
+    }
+  },
   "kz_hook_prize": {
     "name": "Hook setelah finish",
     "options": {
@@ -689,8 +937,71 @@
       "1": "Nonaktif"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpoint",
+    "options": {
+      "0": "Diizinkan",
+      "1": "Nonaktif (khusus run pro)"
+    }
+  },
+  "kz_pause": {
+    "name": "Jeda saat run",
+    "options": {
+      "0": "Diizinkan",
+      "1": "Nonaktif"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip saat jeda",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Kecepatan hook",
+    "options": {
+      "0": "Lambat (klasik)",
+      "1": "Normal",
+      "2": "Cepat"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Tembus pemanjat lain",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menu saat spawn",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Senjata lain",
+    "options": {
+      "0": "Diizinkan",
+      "1": "Nonaktif"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Tampilan timer",
+    "options": {
+      "0": "Timer round",
+      "1": "HUD",
+      "2": "Nonaktif"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Nyawa tambahan"
+    "name": "Nyawa tambahan",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Dari kill",
+      "2": "Kill dan kemenangan T"
+    }
   },
   "lst_waves": {
     "name": "Gelombang",
@@ -710,6 +1021,14 @@
       "3": "Mimpi buruk"
     }
   },
+  "lst_fliers": {
+    "name": "Makhluk terbang",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Sesuai tabel round",
+      "2": "Lebih awal"
+    }
+  },
   "lst_revive": {
     "name": "Waktu bangkit",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 dtk",
       "2": "30 dtk",
       "3": "60 dtk"
+    }
+  },
+  "lst_prepare": {
+    "name": "Waktu persiapan",
+    "options": {
+      "0": "30 dtk",
+      "1": "45 dtk",
+      "2": "60 dtk",
+      "3": "90 dtk"
+    }
+  },
+  "lst_break": {
+    "name": "Jeda antar gelombang",
+    "options": {
+      "0": "10 dtk",
+      "1": "20 dtk",
+      "2": "30 dtk",
+      "3": "45 dtk"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Uang per gelombang",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Supply drop",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Tiap gelombang",
+      "2": "Tiap 2 gelombang",
+      "3": "Tiap 3 gelombang"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Harga toko",
+    "options": {
+      "0": "Setengah",
+      "1": "Normal",
+      "2": "1,5x",
+      "3": "Dua kali"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Musuh sekaligus",
+    "options": {
+      "0": "Otomatis",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Kalau cuma ada bot",
+    "options": {
+      "0": "Tunggu manusia",
+      "1": "Bot tetap main"
+    }
+  },
+  "lst_he_carry": {
+    "name": "Bawaan granat HE",
+    "options": {
+      "0": "1 (bawaan game)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Bawaan flashbang",
+    "options": {
+      "0": "2 (bawaan game)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Bawaan granat smoke",
+    "options": {
+      "0": "1 (bawaan game)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 dtk",
       "2": "40 dtk",
       "3": "90 dtk"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Zona pertama menyusut",
+    "options": {
+      "0": "30 dtk",
+      "1": "45 dtk",
+      "2": "60 dtk",
+      "3": "90 dtk"
+    }
+  },
+  "br_drops": {
+    "name": "Supply drop",
+    "options": {
+      "0": "Tidak ada",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Mulai",
+    "options": {
+      "0": "Terjun dari langit",
+      "1": "Di darat"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Amunisi",
+    "options": {
+      "0": "Langka",
+      "1": "Normal"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Peti pemain mati",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "br_wait_human": {
+    "name": "Game cuma bot",
+    "options": {
+      "0": "Tunggu manusia",
+      "1": "Bot tetap main"
+    }
+  },
+  "br_lobby": {
+    "name": "Lobi skuad",
+    "options": {
+      "0": "Tidak ada",
+      "1": "15 dtk",
+      "2": "30 dtk",
+      "3": "60 dtk"
+    }
+  },
+  "br_bleed": {
+    "name": "Waktu kehabisan darah",
+    "options": {
+      "0": "Tanpa tumbang",
+      "1": "30 dtk",
+      "2": "45 dtk",
+      "3": "60 dtk"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Friendly fire skuad",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Ya"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "T tanpa damage jatuh",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Perintah kill",
+    "options": {
+      "0": "Diblokir",
+      "1": "Diizinkan"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Tembus pelari lain",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot memicu jebakan",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 dtk"
     }
   },
+  "bb_prep_time": {
+    "name": "Waktu persiapan",
+    "options": {
+      "0": "20 dtk",
+      "1": "30 dtk",
+      "2": "40 dtk",
+      "3": "60 dtk"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Balok per builder",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Tanpa batas"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Kelas zombie bot",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Semua"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Damage builder bot",
+    "options": {
+      "0": "1x",
+      "1": "1,5x",
+      "2": "2,5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Bot per base",
+    "options": {
+      "0": "Tanpa batas",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Bot bangun base",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Bot bikin dua base mulai",
+    "options": {
+      "0": "4 bot",
+      "1": "6 bot",
+      "2": "8 bot",
+      "3": "Tidak pernah"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Bot pakai base tersimpan",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Buka senjata & kelas",
+    "options": {
+      "0": "Klasik",
+      "1": "Lebih cepat",
+      "2": "Semua terbuka"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Tidak",
       "1": "Ya"
+    }
+  },
+  "sj_kick": {
+    "name": "Kekuatan tendangan",
+    "options": {
+      "0": "Pelan",
+      "1": "Normal",
+      "2": "Keras",
+      "3": "Sangat keras"
+    }
+  },
+  "sj_reset": {
+    "name": "Bola liar di-reset setelah",
+    "options": {
+      "0": "15 dtk",
+      "1": "30 dtk",
+      "2": "60 dtk"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Radius jaga gawang",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Kecil",
+      "2": "Normal",
+      "3": "Besar"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "Simpan XP",
+    "options": {
+      "0": "Disimpan",
+      "1": "Map ini saja"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Batas hero level tertinggi",
+    "options": {
+      "0": "Nonaktif",
+      "1": "1 di level tertinggimu",
+      "2": "2 di level tertinggimu"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Lepas hero saat hidup",
+    "options": {
+      "0": "Diizinkan",
+      "1": "Hanya saat mati"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "XP kejar ketinggalan",
+    "options": {
+      "0": "Level rendah saja",
+      "1": "Nonaktif"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "XP objektif",
+    "options": {
+      "0": "Nonaktif",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Bonus XP headshot",
+    "options": {
+      "0": "Tidak ada",
+      "1": "1,5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Bot pakai power",
     "options": {
       "0": "Aktif",
       "1": "Nonaktif"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Jeda tombol power bot",
+    "options": {
+      "0": "1 dtk",
+      "1": "3 dtk",
+      "2": "6 dtk"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 dtk"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Peti pecah saat",
+    "options": {
+      "0": "Disentuh (peti)",
+      "1": "Disentuh (semua yang bisa pecah)",
+      "2": "Ditembak saja"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Respawn di tempat mati",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Slipstream",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Lama beku granat es",
+    "options": {
+      "0": "2 dtk",
+      "1": "4 dtk",
+      "2": "6 dtk"
+    }
+  },
+  "fn_hitself": {
+    "name": "Granat es kena pelempar",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Darah zombie",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (ZE klasik)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "1 per 6 pemain",
       "1": "1 per 8 pemain",
       "2": "1 per 12 pemain"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Kecepatan zombie",
+    "options": {
+      "0": "250 (kecepatan pisau)",
+      "1": "280",
+      "2": "320 (ZE klasik)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Bonus kecepatan manusia",
+    "options": {
+      "0": "Tidak ada",
+      "1": "+10",
+      "2": "+20 (ZE klasik)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "Darah zombie pertama",
+    "options": {
+      "0": "Dua kali darah zombie",
+      "1": "15000 (ZE klasik)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "Zombie pertama ditahan",
+    "options": {
+      "0": "Nonaktif",
+      "1": "3 dtk",
+      "2": "5 dtk",
+      "3": "10 dtk"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Telat masuk jadi zombie",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Knockback saat jongkok",
+    "options": {
+      "0": "Penuh",
+      "1": "0,5x",
+      "2": "0,25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Gravitasi zombie",
+    "options": {
+      "0": "Normal",
+      "1": "0,8 (ZE klasik)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Darah manusia",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (ZE klasik)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Manusia bisa beli armor",
+    "options": {
+      "0": "Nonaktif (ZE klasik)",
+      "1": "Aktif"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "Item penyembuh di slot 5",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif (hanya F dan menu)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Aktif (tidak bergerak atau menembak)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Bot mengemudi kendaraan",
+    "options": {
+      "0": "Tidak pernah",
+      "1": "Kadang",
+      "2": "Setiap ada kesempatan"
+    }
+  },
   "mp_roundtime": {
     "name": "Waktu round",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Tanpa batas"
     }
   },
+  "mp_tkpunish": {
+    "name": "Hukum team kill",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "mp_autokick": {
+    "name": "Kick AFK & TK",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 dtk",
       "2": "3 dtk",
       "3": "5 dtk"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Yang mati bisa nonton",
+    "options": {
+      "0": "Siapa saja",
+      "1": "Tim sendiri",
+      "2": "Tim sendiri, orang pertama"
+    }
+  },
+  "sv_alltalk": {
+    "name": "All talk",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Senter",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Batas menang",
+    "options": {
+      "0": "Tidak ada",
+      "1": "8 menang",
+      "2": "16 menang"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "Nonaktif"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Pertarungan kendaraan",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "AI sandera",
+    "options": {
+      "0": "Condition Zero",
+      "1": "1.6 klasik"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bom & sandera",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Ya",
       "1": "Tidak"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "Tidak ada",
+      "1": "Kevlar",
+      "2": "Kevlar + helm"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Flashbang gratis",
+    "options": {
+      "0": "Tidak",
+      "1": "Ya"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Granat smoke gratis",
+    "options": {
+      "0": "Tidak",
+      "1": "Ya"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Tidak"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Bot lewati level granat",
+    "options": {
+      "0": "Tidak",
+      "1": "Ya"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Kill per senjata",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Ya",
       "1": "Tidak"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Yang telat masuk mulai di",
+    "options": {
+      "0": "Level 1",
+      "1": "Level rata-rata",
+      "2": "Level terendah"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Granat baru setelah",
+    "options": {
+      "0": "Nonaktif",
+      "1": "3 dtk",
+      "2": "5 dtk",
+      "3": "10 dtk"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "Tidak ada",
+      "1": "Kevlar + helm"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP satu peluru",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Bonus triple",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Bunuh diri turun level",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Game per map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Kill level pisau",
+    "options": {
+      "0": "Sepertiga",
+      "1": "Setengah",
+      "2": "Semua"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Kill level granat",
+    "options": {
+      "0": "Sepertiga",
+      "1": "Setengah",
+      "2": "Semua"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "Nonaktif"
     }
   },
+  "zp_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Aktif"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Lompatan zombie",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Semua zombie",
+      "2": "Zombie pertama",
+      "3": "Zombie terakhir"
+    }
+  },
+  "zp_delay": {
+    "name": "Infeksi mulai setelah",
+    "options": {
+      "0": "5 dtk",
+      "1": "10 dtk",
+      "2": "15 dtk",
+      "3": "20 dtk"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Extra item",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Kelas zombie",
+    "options": {
+      "0": "Aktif",
+      "1": "Nonaktif"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Bonus darah manusia terakhir",
+    "options": {
+      "0": "Tidak ada",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Damage yang diterima zombie",
+    "options": {
+      "0": "Setengah",
+      "1": "75% (normal)",
+      "2": "Penuh"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Damage per ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Nonaktif"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Peluru tak terbatas untuk manusia",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Peluru cadangan",
+      "2": "Tanpa reload"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Hapus pintu",
+    "options": {
+      "0": "Biarkan",
+      "1": "Yang berputar",
+      "2": "Semua"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Infeksi mulai setelah",
+    "options": {
+      "0": "10 dtk",
+      "1": "15 dtk",
+      "2": "20 dtk",
+      "3": "30 dtk"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Jeda respawn",
+    "options": {
+      "0": "2 dtk",
+      "1": "3 dtk",
+      "2": "5 dtk",
+      "3": "10 dtk"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "Darah zombie pertama",
+    "options": {
+      "0": "Normal",
+      "1": "Dua kali",
+      "2": "Tiga kali"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Lompatan zombie",
+    "options": {
+      "0": "Nonaktif",
+      "1": "Semua zombie",
+      "2": "Zombie pertama",
+      "3": "Zombie terakhir"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Ammo pack untuk menang",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Damage per ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Waktu menu senjata",
+    "options": {
+      "0": "15 dtk",
+      "1": "25 dtk",
+      "2": "60 dtk"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Night vision zombie",
+    "options": {
+      "0": "Langsung aktif",
+      "1": "Di inventaris",
+      "2": "Tidak ada"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Armor manusia",
+    "options": {
+      "0": "Tidak ada",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Lama beku granat es",
+    "options": {
+      "0": "2 dtk",
+      "1": "3 dtk",
+      "2": "5 dtk"
+    }
+  },
   "gm_weapons": {
     "name": "Senjata",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Normal",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Kecepatan maksimal",
+    "options": {
+      "0": "Normal",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

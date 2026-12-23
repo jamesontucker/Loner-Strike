@@ -128,7 +128,8 @@
     "sharedWithYou": "seninle paylaşıldı",
     "admin": "Admin",
     "moderator": "Moderatör",
-    "new": "Yeni sunucu"
+    "new": "Yeni sunucu",
+    "addExisting": "Zaten çalıştırdığın bir sunucuyu ekle"
   },
   "tools": {
     "overview": "Genel bakış",

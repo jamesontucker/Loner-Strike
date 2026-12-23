@@ -128,7 +128,8 @@
     "sharedWithYou": "משותף איתך",
     "admin": "אדמין",
     "moderator": "מודרטור",
-    "new": "שרת חדש"
+    "new": "שרת חדש",
+    "addExisting": "הוספת שרת שכבר רץ אצלך"
   },
   "tools": {
     "overview": "סקירה",

@@ -734,18 +734,18 @@
   "irc": {
     "start": {
       "0": "Rozmawiasz teraz na #{{chan}}",
-      "1": "Temat: „scrim w tym tyg vs sauna rush. mecz w niedziele vs night shift. BADZCIE NA CZAS (nap)”",
+      "1": "Temat: „scrim w tym tyg vs {{scrim}}. mecz w niedziele vs {{match}}. BADZCIE NA CZAS ({{late}})”",
       "2": "kto ciagle zmienia haslo do serwera",
       "3": "ja. zapomnialo mi sie wiec jest nowe",
       "4": "a jakie jest nowe",
       "5": "zapomnialo mi sie",
       "6": "jest w przyklejonym na forum",
       "7": "w becie nie trzeba bylo hasel",
-      "8": "Sable wchodzi na kanał",
+      "8": "{{name}} wchodzi na kanał",
       "9": "sorki za spoznienie",
       "10": "trening jest jutro",
       "11": "to jestem przed czasem",
-      "12": "mamy jakis plan na night shift",
+      "12": "mamy jakis plan na {{match}}",
       "13": "tak. strzelac do nich"
     },
     "scrimChan": {
@@ -1708,8 +1708,8 @@
       "group": "Odpadnięcie w grupach."
     },
     "irc": {
-      "cupIn": "jestesmy w {{cup}}!! cztery klany, zwyciezca leci na finaly swiata",
-      "flyOut": "FINALY SWIATA. lecimy. niech ktos znajdzie paszporty",
+      "cupIn": "jestesmy w {{cup}}!! cztery klany, zwyciezca leci na {{worldLan}}",
+      "flyOut": "LECIMY. na {{worldLan}}!! niech ktos znajdzie paszporty",
       "cupDone": {
         "won": "WYGRALISMY {{cup}}!!! ${{prize}} i puchar, i bilet na samolot",
         "final": "przegrany final {{cup}}. ale ${{prize}} jest. gg",
@@ -5069,6 +5069,8 @@
     "history": "Przerwy",
     "after": "Po rundzie {{round}}",
     "before": "Przed pierwszą rundą",
+    "tryAfter": "Podejście {{try}}, po rundzie {{round}}",
+    "tryBefore": "Podejście {{try}}, przed pierwszą rundą",
     "short": {
       "crash": "gra się scrashowała",
       "hang": "gra się zawiesiła",

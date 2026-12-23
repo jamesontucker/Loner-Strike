@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Elimini „{{name}}” din Loner-Strike? Folderul lui rămâne unde e.",
     "deleteStopsItAndDeletes": "Ștergi „{{name}}”? Îl oprește și îi șterge folderul de pe {{host}}. Mașina rămâne pornită (și costă bani) la furnizor până o ștergi de acolo.",
-    "deleteItsFolderMapsSettings": "Ștergi „{{name}}”? I se șterg folderul, hărțile, setările și adminii. Jocul tău nu e atins."
+    "deleteItsFolderMapsSettings": "Ștergi „{{name}}”? I se șterg folderul, hărțile, setările și adminii. Jocul tău nu e atins.",
+    "removeFromThisComputer": "Elimini „{{name}}” doar de pe acest computer? Rămâne pornit pe {{host}} așa cum e, iar alt computer îl poate adăuga cu „Adaugă unul pe care îl rulezi deja”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Refaci „{{name}}” de la zero? Tot ce e în folderul lui de pe {{host}} se șterge (setări, admini, banuri, statistici și hărțile adăugate) și se instalează din nou ca atunci când l-ai creat. Durează între 5 și 15 minute."
@@ -401,7 +402,9 @@
     "reinstallsExtra_one": "Reinstalează Metamod-P, AMX Mod X, ReGameDLL și modul extra ({{count}}) și addon-urile de pe el. Repară un server care nu pornește sau și-a pierdut modurile. Setările, adminii și hărțile rămân.",
     "reinstallsExtra_few": "Reinstalează Metamod-P, AMX Mod X, ReGameDLL și cele {{count}} moduri extra și addon-uri de pe el. Repară un server care nu pornește sau și-a pierdut modurile. Setările, adminii și hărțile rămân.",
     "reinstallsExtra_other": "Reinstalează Metamod-P, AMX Mod X, ReGameDLL și cele {{count}} de moduri extra și addon-uri de pe el. Repară un server care nu pornește sau și-a pierdut modurile. Setările, adminii și hărțile rămân.",
-    "reinstallsBuiltIn": "Reinstalează Metamod-P, AMX Mod X, ReGameDLL și modurile incluse. Repară un server care nu pornește sau și-a pierdut modurile. Setările, adminii și hărțile rămân."
+    "reinstallsBuiltIn": "Reinstalează Metamod-P, AMX Mod X, ReGameDLL și modurile incluse. Repară un server care nu pornește sau și-a pierdut modurile. Setările, adminii și hărțile rămân.",
+    "removeFromThisComputer": "Elimină doar de pe acest computer",
+    "removeFromThisComputerText": "Îl scoate din lista acestui computer și șterge copia lui de pe acest computer. Rămâne pornit pe {{host}} așa cum e. Pe alt computer îl adaugi cu „Adaugă unul pe care îl rulezi deja”."
   },
   "console": {
     "consoleCopied": "Consola a fost copiată.",
@@ -511,7 +514,7 @@
     "bansMapsAndYourPlugins": "Banurile, hărțile și pluginurile tale rămân cum sunt",
     "serverFolder": "Folderul serverului",
     "browse": "Răsfoiește",
-    "onAMacTheFolder": "Pe Mac, folderul trebuie să fie într-un bottle CrossOver, ca să poată rula. Pentru un server pe un VPS Linux, folosește „Server nou”.",
+    "onAMacTheFolder": "Pe Mac, folderul trebuie să fie într-un bottle CrossOver, ca să poată rula.",
     "addServer": "Adaugă serverul",
     "cancel": "Anulează",
     "addedMoved_one": "Adăugat. {{count}} admin sau VIP a fost mutat pe pagina Admini.",
@@ -901,5 +904,52 @@
     "waiting": "Se așteaptă Windows…",
     "without": "Pornește fără ea",
     "failed": "Windows nu a adăugat regula de firewall. Serverul pornește oricum."
+  },
+  "addExisting": {
+    "tip": "Un server pe care Loner-Strike l-a configurat deja: pe o mașină Linux (făcut de pe alt computer sau înainte de o reinstalare) sau într-un folder de pe acest computer",
+    "whereItRuns": "Unde rulează",
+    "onALinuxMachine": "Un server Linux (VPS)",
+    "inAFolderHere": "Un folder de pe acest computer"
+  },
+  "adoptServers": {
+    "intro": "Pentru serverele pe care Loner-Strike le-a configurat pe o mașină Linux de pe alt computer sau înainte să reinstalezi: le găsește acolo și le adaugă aici așa cum sunt. Nimic nu se configurează din nou.",
+    "userInfo": "Contul cu care s-a conectat Loner-Strike când a configurat serverele (de obicei cs, ubuntu sau root). Serverele sunt în folderul loner-strike al acelui cont.",
+    "lookForServers": "Caută servere",
+    "lookingShort": "Se caută…",
+    "looking": "Se caută servere pe {{host}}…",
+    "lookReadsOnly": "Doar citește: nimic nu se schimbă pe mașină.",
+    "couldntLook": "Nu s-au putut căuta servere pe mașină.",
+    "foundOn_one": "S-a găsit {{count}} server pe {{host}}",
+    "foundOn_few": "S-au găsit {{count}} servere pe {{host}}",
+    "foundOn_other": "S-au găsit {{count}} de servere pe {{host}}",
+    "noneOn": "Niciun server Loner-Strike pe {{host}}",
+    "noneWhy": "Loner-Strike a căutat în folderul loner-strike/servers al acestui cont servere cu un serviciu lonerstrike. Dacă serverele rulează sub alt cont, conectează-te cu acela.",
+    "facts": "{{game}}, portul {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "pornit",
+    "stopped": "oprit",
+    "olderVersion": "Făcut de un Loner-Strike mai vechi: după ce e adăugat, ți se oferă actualizarea la această versiune.",
+    "whatHappens": "Ce se întâmplă",
+    "willList": "Apar printre serverele tale de aici cu aceleași nume, porturi și id-uri și își păstrează setările, adminii, parolele, rotațiile de hărți și pluginurile.",
+    "willCopy": "Fișierele lor se copiază pe acest computer (cam {{size}}), iar de atunci Loner-Strike le ține sincronizate cu mașina.",
+    "keepsRunning": "Rămân pornite cât timp se copiază. Jucătorii nu observă nimic.",
+    "thenUpdate": "Apoi vine actualizarea la această versiune: se instalează singură când nu joacă nimeni (comutatorul „Se actualizează singur când nu joacă nimeni” din fila „Stare” a fiecărui server) sau apasă „Actualizează acum”. Oprește serverul câteva minute.",
+    "wontHappen": "Ce nu se întâmplă",
+    "noNewServers": "Nu se creează servere noi, iar serverul Valve nu se descarcă din nou.",
+    "noMachineChanges": "Acum nu se schimbă nimic pe mașină: nici serverele, nici fișierele lor, nici firewallul, nici celelalte programe.",
+    "noMachineChangesOlder": "Niciun server nu e repornit, iar fișierele jocului și firewallul mașinii rămân cum sunt. În cel mult un minut, Loner-Strike aduce acolo la această versiune ce folosește ca să le ruleze, ca pe orice mașină de care se ocupă: fișierele de serviciu, programele lui ajutătoare și setările lor în fișierele acestei versiuni. Restul așteaptă actualizarea.",
+    "websiteStays": "Pagina de status a site-ului de pe mașină rămâne pornită așa cum e. Loner-Strike de aici nu o schimbă.",
+    "aiStays": "Conversația AI și vocile boților de pe mașină rămân cum sunt. Pornește-le din nou din pagina serverului ca să le gestionezi de aici.",
+    "otherComputer": "Dacă alt computer mai are aceste servere în listă, elimină-le acolo cu „Elimină doar de pe acest computer” (în fila „Stare” a serverului), nu cu „Șterge”: „Șterge” le șterge și de pe mașină. Două computere ar trimite fiecare propria copie.",
+    "addThem_one": "Adaugă {{count}} server",
+    "addThem_few": "Adaugă {{count}} servere",
+    "addThem_other": "Adaugă {{count}} de servere",
+    "adding": "Se adaugă…",
+    "lookAgain": "Caută din nou",
+    "copyingTitle_one": "Se copiază {{count}} server de pe {{host}}…",
+    "copyingTitle_few": "Se copiază {{count}} servere de pe {{host}}…",
+    "copyingTitle_other": "Se copiază {{count}} de servere de pe {{host}}…",
+    "added_one": "S-a adăugat {{count}} server.",
+    "added_few": "S-au adăugat {{count}} servere.",
+    "added_other": "S-au adăugat {{count}} de servere."
   }
 }

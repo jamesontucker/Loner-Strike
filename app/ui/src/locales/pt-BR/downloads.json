@@ -20,7 +20,7 @@
   "starting": "Iniciando…",
   "paused": "Pausado",
   "retrying": "A conexão caiu. Tentando de novo…",
-  "lowSpace": "Pausado: pouco espaço. Precisa de {{need}} livres em {{place}}, e tem {{free}}. Libere espaço e ele continua sozinho.",
+  "lowSpace": "Pausado: pouco espaço. Precisa de {{need}} livres ({{place}}), e tem {{free}}. Libere espaço e ele continua sozinho.",
   "lowSpaceShort": "Pausado: pouco espaço",
   "waitingRetry": "Esperando para tentar de novo: {{list}}",
   "note": "Os downloads continuam sozinhos enquanto o Loner-Strike está aberto, e retomam de onde pararam na próxima vez que você abrir.",

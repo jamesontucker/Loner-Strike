@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Selles on märke, mida mängu konsool ei võta vastu.",
     "theGameDidntAcceptLoner": "Mäng ei võtnud Loner-Strike'i konsooli parooli vastu. Taaskäivita kaart üks kord."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: masinas töötavad TI-vestlus või bottide hääled. Kui neid tahad, lülita need serveri lehelt uuesti sisse; seni jäetakse need nii, nagu on.",
+    "alreadyAdded": "See on juba sinu serverite hulgas.",
+    "copyBroke": "Kopeerimine masinast katkes ({{reason}}). Proovi uuesti.",
+    "copying": "Serveri {{name}} kopeerimine masinast {{host}} ({{size}})",
+    "couldntLookOnMachine": "Masinast ei õnnestunud servereid otsida ({{details}}).",
+    "couldntSaveCopy": "Serveri koopiat ei õnnestunud sellesse arvutisse salvestada ({{reason}}).",
+    "filesLeftOut": "{{name}}: siia kopeerimata faile: {{count}} (logid, demod, väga suured failid või nimed, mida see arvuti kasutada ei saa). Need jäävad masinasse nii, nagu on.",
+    "folderThere": "Selle arvuti serverite kaustas on juba kaust nimega {{id}}.",
+    "forgetOnlyRemote": "Valikuga „Eemalda ainult sellest arvutist“ saab eemaldada vaid Linuxi masinas oleva serveri.",
+    "idTaken": "Sinu teisel serveril {{name}} on sama ID ({{id}}), nii et seda ei saa lisaks lisada.",
+    "noPort": "Selle teenus ei ütle, millist porti see kasutab.",
+    "noPython": "Masinas pole python3-e, mida serverite otsimiseks vaja on. Installi see (sudo apt install python3) ja proovi uuesti.",
+    "noRecord": "Loner-Strike'i kirjet installitu kohta pole selle kaustas, nii et seda ei saa siit uuendada.",
+    "notCounterStrike": "See pole Counter-Strike 1.6 ega Condition Zero server.",
+    "notThereNow": "{{id}} pole enam masinas.",
+    "optionLeftOut": "{{name}}: käivitusvalikut {{option}} ei säilitata (rakendus ei saa seda käivitusvalikuna kasutada).",
+    "pickOne": "Vali vähemalt üks server, mida lisada.",
+    "tooBig": "Selle kaust on tühi või liiga suur, et siia kopeerida."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Kontrolli enne uuendusi.",
     "closeCounterStrikeComputer": "Sulge arvutis Counter-Strike, siis käivita mäng.",
@@ -750,7 +770,7 @@
   "downloads": {
     "cantCancel": "Seda allalaadimist ei saa siin tühistada.",
     "couldntDownload": "Allalaadimine ebaõnnestus: {{what}} ({{reason}}). See proovib ise uuesti, kuni Loner-Strike on lahti.",
-    "lowOnSpace": "Ruumi on vähe: see vajab kohas {{place}} vaba ruumi {{need}}, vaba on {{free}}. Vabasta ruumi ja see jätkab ise.",
+    "lowOnSpace": "Ruumi on vähe: see vajab {{need}} vaba ruumi ({{place}}), vaba on {{free}}. Vabasta ruumi ja see jätkab ise.",
     "stillStopping": "Allalaadimine ({{what}}) alles peatub. Proovi minuti pärast uuesti."
   },
   "editor": {
@@ -1072,7 +1092,7 @@
     "unknownServer": "Tundmatu server."
   },
   "features": {
-    "setupNeedsSpace": "Seadistus vajab mängu failide jaoks kohas {{place}} umbes {{need}} vaba ruumi, vaba on {{free}}. Vabasta ruumi, siis proovi uuesti."
+    "setupNeedsSpace": "Seadistus vajab mängu failide jaoks umbes {{need}} vaba ruumi ({{place}}), vaba on {{free}}. Vabasta ruumi, siis proovi uuesti."
   },
   "firewall": {
     "addFailed": "Windows ei lisanud tulemüüri reeglit. Server käivitub ikkagi; kui Windows küsib programmi „Loner-Strike game server“ kohta, on see see server: klõpsa „Luba juurdepääs“.",
@@ -2285,8 +2305,8 @@
       "plain": "See klass mängib nagu tavaline mängija: anna sellele midagi omapärast.",
       "refused": "Selles on märke, mida mängu konsool ei võta.",
       "remoteServer": "See server on teises arvutis: saada oma klassid hoopis sinna.",
-      "removeUsed": "Eemaldamata: {{name}} on veel kasutusel ({{users}}{{s}}). Võta see enne sealt välja.",
-      "removeUsedMany": "Salvestamata: {{names}} on veel kasutusel ({{users}}{{s}}). Võta see enne sealt välja või jäta klass alles.",
+      "removeUsed": "Eemaldamata: {{name}} on veel kasutusel ({{users}}). Võta see enne sealt välja.",
+      "removeUsedMany": "Salvestamata: {{names}} on veel kasutusel ({{users}}). Võta need enne sealt välja või jäta klass alles.",
       "removed": "Eemaldatud: {{name}}.",
       "saved": "Salvestatud. Uued klassid ja mudelid laaditakse järgmise kaardiga.",
       "savedOne": "Salvestatud: {{name}}. See laaditakse järgmise kaardiga.",
@@ -2327,7 +2347,7 @@
         "notTheirs": "{{name}} pole nimetatud jagaja järgi: seda ei installitud.",
         "remixFull": "Koopia jaoks pole ruumi: mäng võtab {{max}} klassi. Eemalda enne üks.",
         "remixed": "Loodud {{name}}, sinu enda koopia klassist {{from}}. Jaga seda, kui oled selle enda omaks teinud.",
-        "stillUsed": "Eemaldamata: selle klassid on veel kasutusel ({{users}}{{s}}). Eemalda või muuda enne: {{that}}.",
+        "stillUsed": "Eemaldamata: selle klassid on veel kasutusel ({{users}}). Eemalda või muuda enne see, mis neid kasutab.",
         "tooMany": "Installimata: sellega oleks mängus üle {{max}} klassi (praegu {{have}}). Eemalda enne mõni."
       },
       "sharedPrefix": "Salvestamata: nimed nagu {{name}} (gb, number ja _) on kogukonna klassidele. Vali teine nimi.",

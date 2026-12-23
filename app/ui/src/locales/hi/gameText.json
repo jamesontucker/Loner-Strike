@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor और भी बहुत कुछ",
     "ze": "इंसान बचकर भागते हैं, ज़ोंबी उनका शिकार करते हैं",
     "race": "कार्ट और रेस मैप: फ़िनिश तक या लैप, फ़िनिश का क्रम HUD पर",
+    "deathrace": "deathrace_ मैप पर रेस: क्रेट, डेथ क्रेट, फ़िनिश बटन तक सबसे पहले पहुँचें",
     "shero": "लेवल बढ़ाएँ और सुपरहीरो चुनें; XP सहेजा जाता है",
     "laststand": "क्रीचरों की वेव से बेस बचाएँ",
     "br": "लूट करें, छोटे होते ज़ोन से बचें, आखिर तक ज़िंदा रहें",
     "br_duo": "जोड़ी में Battle Royale: नॉक डाउन होने पर पार्टनर उठाता है",
-    "br_squads": "चार के स्क्वॉड में Battle Royale: लॉबी में टीम बनाएँ"
+    "br_squads": "चार के स्क्वॉड में Battle Royale: लॉबी में टीम बनाएँ",
+    "practice": "ड्रिल: ग्रेनेड, निशाना, प्रीफ़ायर, रीटेक, एक्ज़ीक्यूट"
   },
   "modeNames": {
     "classic": "क्लासिक",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "रेसिंग",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Last Stand",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: डुओ",
-    "br_squads": "Battle Royale: स्क्वॉड"
+    "br_squads": "Battle Royale: स्क्वॉड",
+    "practice": "प्रैक्टिस"
   },
   "addons": {
     "hook": {

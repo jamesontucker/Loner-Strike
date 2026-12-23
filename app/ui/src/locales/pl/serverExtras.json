@@ -56,7 +56,7 @@
     "missing_one": "{{count}} mapa z listy nie jest zainstalowana. Usuń ją przed zapisem.",
     "missing_few": "{{count}} mapy z listy nie są zainstalowane. Usuń je przed zapisem.",
     "missing_many": "{{count}} map z listy nie jest zainstalowanych. Usuń je przed zapisem.",
-    "missing_other": "{{count}} mapy z listy nie jest zainstalowane. Usuń je przed zapisem.",
+    "missing_other": "Niezainstalowane mapy z listy: {{count}}. Usuń je przed zapisem.",
     "removeMissing_one": "Usuń {{count}} niezainstalowaną mapę",
     "removeMissing_few": "Usuń {{count}} niezainstalowane mapy",
     "removeMissing_many": "Usuń {{count}} niezainstalowanych map",

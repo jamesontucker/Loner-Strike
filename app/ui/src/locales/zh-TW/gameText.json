@@ -27,11 +27,13 @@
     "zp5": "Sniper、Assassin、Nemesis、Survivor 等",
     "ze": "人類往出口逃，殭屍追殺",
     "race": "賽車與競速地圖：衝終點或跑圈，名次顯示在 HUD",
+    "deathrace": "在 deathrace_ 地圖上競速：箱子、死亡箱，最先按下終點按鈕的贏",
     "shero": "升級並選擇超級英雄；經驗值會保留",
     "laststand": "守住基地，抵擋一波波生物",
     "br": "撿裝備、躲過縮圈，活到最後",
     "br_duo": "雙人大逃殺：倒地時隊友能把你救起",
-    "br_squads": "四人小隊大逃殺：在大廳組隊"
+    "br_squads": "四人小隊大逃殺：在大廳組隊",
+    "practice": "練習項目：投擲物、瞄準、預瞄、回防、戰術執行"
   },
   "modeNames": {
     "classic": "經典",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "競速",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "堅守到底",
     "br": "大逃殺",
     "br_duo": "大逃殺：雙人",
-    "br_squads": "大逃殺：四人小隊"
+    "br_squads": "大逃殺：四人小隊",
+    "practice": "練習"
   },
   "addons": {
     "hook": {

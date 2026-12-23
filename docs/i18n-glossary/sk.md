@@ -635,3 +635,4 @@ page titles, sentences, server.json, Studio nodes, loner_sk.txt. Inflect like an
 - Locker room memories (mem.*) → noun/colon forms, no gendered past: „Tvoje slová: …“, „Od teba: …“, „Tvoj sľub: …“
 - Range (test range) status tags → nouns, not gendered adjectives: **Zmrazenie, Spomalenie na 40 %, Otrava, Označenie, Odhodenie**; units → **j.** („240 j.“)
 - ZP ammo packs / Extra items → **ammo packy / Extra predmety**; Base Builder builders → **stavitelia** (bot builder **staviteľ-bot**); HNS hiders / seekers → **skrývajúci / hľadajúci**; Deathrun runners / trap terrorist → **bežci / terorista s pascami**
+- Add existing servers (servers:adoptServers / addExisting / server:adopt.*) → **Pridať server, ktorý už prevádzkuješ** (shipped label, quoted the same everywhere); Remove from this computer only → **Odobrať len z tohto počítača**; Look for servers → **Hľadať servery**; Try N (night stops) → **Pokus N**

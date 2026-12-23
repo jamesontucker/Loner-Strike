@@ -67,6 +67,9 @@
     "text": "Loner-Strike on ehkä päivittynyt sivun avaamisen jälkeen, tai yhteys katkesi."
   },
   "pickedHint": "Valittu vihje",
+  "place": {
+    "thisComputer": "tämä tietokone"
+  },
   "playedLately": "Viimeksi pelatut",
   "preview": "Esikatselu",
   "reading": "Luetaan…",

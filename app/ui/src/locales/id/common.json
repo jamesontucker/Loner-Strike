@@ -67,6 +67,9 @@
     "text": "Mungkin Loner-Strike sudah diperbarui sejak halaman ini dibuka, atau koneksinya putus."
   },
   "pickedHint": "Hint yang dipilih",
+  "place": {
+    "thisComputer": "komputer ini"
+  },
   "playedLately": "Baru dimainkan",
   "preview": "Pratinjau",
   "reading": "Membaca…",

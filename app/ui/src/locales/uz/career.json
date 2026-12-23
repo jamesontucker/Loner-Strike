@@ -718,18 +718,18 @@
   "irc": {
     "start": {
       "0": "Endi #{{chan}} kanalida gaplashyapsiz",
-      "1": "Mavzu: \"bu hafta sauna rush bilan klanvar. yakshanba night shift bilan match. VAQTIDA KELINGLAR (nap)\"",
+      "1": "Mavzu: \"bu hafta {{scrim}} bilan klanvar. yakshanba {{match}} bilan match. VAQTIDA KELINGLAR ({{late}})\"",
       "2": "server parolini kim o'zgartiryapti",
       "3": "men. esimdan chiqdi, yangisini qo'ydim",
       "4": "yangisi nima",
       "5": "esimdan chiqdi",
       "6": "forumda sticky'da yozilgan",
       "7": "betada parol kerak emasdi",
-      "8": "Sable kanalga kirdi",
+      "8": "{{name}} kanalga kirdi",
       "9": "uzr kechikdim",
       "10": "trenirovka ertaga",
       "11": "unda erta keldim",
-      "12": "night shiftga reja bormi",
+      "12": "{{match}} klaniga qarshi reja bormi",
       "13": "bor. otamiz ularni"
     },
     "scrimChan": {
@@ -1684,8 +1684,8 @@
       "group": "Siz guruhdan chiqa olmadingiz."
     },
     "irc": {
-      "cupIn": "biz {{cup}} kubogidamiz!! to'rtta klan, g'olib jahon finaliga uchadi",
-      "flyOut": "JAHON FINALI. boramiz. kimdir pasportlarni topsin",
+      "cupIn": "biz {{cup}} kubogidamiz!! to'rtta klan, g'olib {{worldLan}} turniriga uchadi",
+      "flyOut": "BORAMIZ. {{worldLan}} TURNIRI!! kimdir pasportlarni topsin",
       "cupDone": {
         "won": "{{cup}} KUBOGINI YUTDIK!!! ${{prize}}, kubok va samolyot chiptasi",
         "final": "{{cup}} finalida yutqazdik. lekin ${{prize}}. gg",
@@ -4945,6 +4945,8 @@
     "history": "To‘xtashlar",
     "after": "{{round}}-raunddan keyin",
     "before": "Birinchi raunddan oldin",
+    "tryAfter": "{{try}}-urinish, {{round}}-raunddan keyin",
+    "tryBefore": "{{try}}-urinish, birinchi raunddan oldin",
     "short": {
       "crash": "o‘yin quladi",
       "hang": "o‘yin qotib qoldi",

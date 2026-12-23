@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor και άλλα",
     "ze": "Οι άνθρωποι τρέχουν για τη διαφυγή, τα ζόμπι τους κυνηγούν",
     "race": "Maps kart και αγώνων: ως το τέρμα ή γύροι, η σειρά στο HUD",
+    "deathrace": "Αγώνας στα maps deathrace_: κιβώτια, κιβώτια θανάτου, νικά όποιος πατήσει πρώτος το κουμπί",
     "shero": "Ανέβα επίπεδο και διάλεξε υπερήρωες. Το XP αποθηκεύεται",
     "laststand": "Κράτα τη βάση απέναντι σε κύματα πλασμάτων",
     "br": "Μάζεψε loot, άντεξε τη ζώνη που κλείνει, επίζησε ως το τέλος",
     "br_duo": "Battle Royale σε ζευγάρια: αν πέσεις, ο συμπαίκτης σε σηκώνει",
-    "br_squads": "Battle Royale σε squads των τεσσάρων: φτιάξε ομάδα στο lobby"
+    "br_squads": "Battle Royale σε squads των τεσσάρων: φτιάξε ομάδα στο lobby",
+    "practice": "Ασκήσεις: χειροβομβίδες, aim, prefire, retakes, executes"
   },
   "modeNames": {
     "classic": "Κλασικό",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Αγώνες ταχύτητας",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Τελευταία άμυνα",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duos",
-    "br_squads": "Battle Royale: Squads"
+    "br_squads": "Battle Royale: Squads",
+    "practice": "Προπόνηση"
   },
   "addons": {
     "hook": {

@@ -128,7 +128,8 @@
     "sharedWithYou": "μοιρασμένος μαζί σου",
     "admin": "Admin",
     "moderator": "Συντονιστής",
-    "new": "Νέος server"
+    "new": "Νέος server",
+    "addExisting": "Προσθήκη ενός που ήδη τρέχεις"
   },
   "tools": {
     "overview": "Επισκόπηση",

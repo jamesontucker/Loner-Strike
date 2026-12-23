@@ -207,7 +207,7 @@
     "free": "<b>{{free}} frei</b> auf {{place}}",
     "freeGame": "Das Spiel: {{free}} frei auf {{place}}",
     "spare": "Hält 1 GB frei.",
-    "short": "<b>Nicht genug Platz.</b> Die Downloads brauchen {{need}} plus 1 GB Reserve, und {{place}} hat {{free}}. Mach etwas Platz frei oder wähl etwas ab.",
+    "short": "<b>Nicht genug Platz.</b> Die Downloads brauchen {{need}} plus 1 GB Reserve, und auf {{place}} sind {{free}} frei. Mach etwas Platz frei oder wähl etwas ab.",
     "fit": "Das Größte abwählen, damit es passt",
     "autoOn": "Funktionen einschalten, sobald sie fertig sind",
     "time": "Meist 4 bis 8 Minuten für das Spiel. Die KI-Modelle laden danach weiter herunter; das Download-Symbol oben zeigt, wie weit.",

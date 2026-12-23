@@ -719,18 +719,18 @@
   "irc": {
     "start": {
       "0": "Ora sei in #{{chan}}",
-      "1": "Il topic è «scrim questa settimana vs sauna rush. match domenica vs night shift. PUNTUALI (nap)»",
+      "1": "Il topic è «scrim questa settimana vs {{scrim}}. match domenica vs {{match}}. PUNTUALI ({{late}})»",
       "2": "chi continua a cambiare la password del server",
       "3": "io. l'avevo dimenticata e ne ho messa una nuova",
       "4": "e qual è quella nuova",
       "5": "dimenticata",
       "6": "è nel topic fissato sul forum",
       "7": "nella beta non servivano le password",
-      "8": "Sable entra nel canale",
+      "8": "{{name}} entra nel canale",
       "9": "scusate il ritardo",
       "10": "l'allenamento è domani",
       "11": "allora sono in anticipo",
-      "12": "abbiamo un piano per night shift",
+      "12": "abbiamo un piano per {{match}}",
       "13": "sì. sparargli"
     },
     "scrimChan": {
@@ -1685,8 +1685,8 @@
       "group": "Fuori ai gironi."
     },
     "irc": {
-      "cupIn": "siamo nella {{cup}}!! quattro clan, chi vince vola alle finali mondiali",
-      "flyOut": "FINALI MONDIALI. ci andiamo. qualcuno trovi i passaporti",
+      "cupIn": "siamo nella {{cup}}!! quattro clan, chi vince vola al {{worldLan}}",
+      "flyOut": "CI ANDIAMO. il {{worldLan}}!! qualcuno trovi i passaporti",
       "cupDone": {
         "won": "ABBIAMO VINTO LA {{cup}}!!! ${{prize}}, un trofeo e un biglietto aereo",
         "final": "persa la finale della {{cup}}. però ${{prize}}. gg",
@@ -4946,6 +4946,8 @@
     "history": "Interruzioni",
     "after": "Dopo il round {{round}}",
     "before": "Prima del primo round",
+    "tryAfter": "Tentativo {{try}}, dopo il round {{round}}",
+    "tryBefore": "Tentativo {{try}}, prima del primo round",
     "short": {
       "crash": "il gioco è andato in crash",
       "hang": "il gioco si è bloccato",

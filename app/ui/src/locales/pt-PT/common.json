@@ -67,6 +67,9 @@
     "text": "O Loner-Strike pode ter sido atualizado depois de esta página ser aberta, ou a ligação caiu."
   },
   "pickedHint": "Dica selecionada",
+  "place": {
+    "thisComputer": "este computador"
+  },
   "playedLately": "Jogados recentemente",
   "preview": "Pré-visualização",
   "reading": "A ler…",

@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor ja muud",
     "ze": "Inimesed jooksevad pääsemise poole, zombid jahivad neid",
     "race": "Kardi- ja võidusõidukaardid: finišisse või ringid, järjestus HUD-is",
+    "deathrace": "Võidusõit deathrace_ kaartidel: kastid, surmakastid, esimesena finišinupuni",
     "shero": "Tõsta taset ja vali superkangelasi; XP salvestub",
     "laststand": "Kaitse baasi olendite lainete eest",
     "br": "Kogu varustust, pea vastu kahanevale tsoonile, jää viimasena ellu",
     "br_duo": "Battle Royale paarides: kui oled maas, aitab partner su püsti",
-    "br_squads": "Battle Royale neljastes salkades: moodusta salk lobbys"
+    "br_squads": "Battle Royale neljastes salkades: moodusta salk lobbys",
+    "practice": "Harjutused: granaadid, aim, prefire, retake'id, execute'id"
   },
   "modeNames": {
     "classic": "Klassikaline",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Võidusõit",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Viimane kaitse",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: paarid",
-    "br_squads": "Battle Royale: salgad"
+    "br_squads": "Battle Royale: salgad",
+    "practice": "Treening"
   },
   "addons": {
     "hook": {

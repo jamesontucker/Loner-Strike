@@ -67,6 +67,9 @@
     "text": "Có thể Loner-Strike đã được cập nhật từ lúc mở trang này, hoặc kết nối bị ngắt."
   },
   "pickedHint": "Gợi ý đang chọn",
+  "place": {
+    "thisComputer": "máy tính này"
+  },
   "playedLately": "Chơi gần đây",
   "preview": "Xem trước",
   "reading": "Đang đọc…",

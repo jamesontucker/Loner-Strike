@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor ja muut",
     "ze": "Ihmiset pakenevat, zombit jahtaavat",
     "race": "Kartti- ja kilpakartat: maaliin tai kierroksia, järjestys HUDissa",
+    "deathrace": "Kisaa deathrace_-kartoilla: laatikot, kuolemanlaatikot, ensimmäisenä maalinapille",
     "shero": "Nouse tasoja ja valitse supersankareita; XP tallennetaan",
     "laststand": "Puolusta tukikohtaa olentojen aaltoja vastaan",
     "br": "Kerää varusteet, kestä kutistuva alue, ole viimeinen pystyssä",
     "br_duo": "Battle Royale pareittain: kaaduttua pari nostaa sinut ylös",
-    "br_squads": "Battle Royale neljän ryhmissä: ryhmäydy lobbyssa"
+    "br_squads": "Battle Royale neljän ryhmissä: ryhmäydy lobbyssa",
+    "practice": "Harjoitteet: kranaatit, tähtäys, prefire, retaket, executet"
   },
   "modeNames": {
     "classic": "Klassinen",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Kilpa-ajo",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Viimeinen puolustus",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: kaksin",
-    "br_squads": "Battle Royale: ryhmät"
+    "br_squads": "Battle Royale: ryhmät",
+    "practice": "Harjoittelu"
   },
   "addons": {
     "hook": {

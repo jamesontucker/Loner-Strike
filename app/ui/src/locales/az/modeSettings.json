@@ -191,6 +191,16 @@
       "4": "Şişirdilmiş"
     }
   },
+  "gm_women": {
+    "name": "Kişilər və qadınlar",
+    "options": {
+      "0": "Hamısı kişi",
+      "1": "Əsasən kişilər",
+      "2": "Bir neçə qadın",
+      "3": "Yarı-yarıya",
+      "4": "Hamısı qadın"
+    }
+  },
   "gm_hb_hold": {
     "name": "Botlar bucaq tutur",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Daimi oyunçular və klan teqləri",
       "1": "Klassik CZ adları"
+    }
+  },
+  "gm_memory": {
+    "name": "Botlar sizi xatırlayır",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_trail": {
+    "name": "Plan izi",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Danış və ya yaz",
+    "options": {
+      "0": "Həmişə yazır",
+      "1": "Əsasən yazır",
+      "2": "Bəzən danışır",
+      "3": "Pablik kimi",
+      "4": "Əsasən danışır",
+      "5": "Həmişə danışır"
+    }
+  },
+  "gm_micspam": {
+    "name": "Mikrofon spamçıları",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Neçə bot",
+    "options": {
+      "0": "Nadir",
+      "1": "Bir neçə",
+      "2": "Çox"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Nə qədər tez-tez oxudurlar",
+    "options": {
+      "0": "Arabir",
+      "1": "Tez-tez",
+      "2": "Fasiləsiz"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Mikrofonda musiqi",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Səs spamı",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "Bağlı"
     }
   },
+  "gm_voice_heard": {
+    "name": "Eşidiləni göstər",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Botlar əmrlərə tabe olur",
     "options": {
@@ -390,6 +469,14 @@
       "1": "Öz bildiyi kimi",
       "2": "Əsasən",
       "3": "Həmişə"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "Botlar taktikadan istifadə edir",
+    "options": {
+      "0": "Heç vaxt",
+      "1": "Bəzən",
+      "2": "Həmişə"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Uzun"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Ultimate-lər kilidli qalır",
+    "options": {
+      "0": "Yoxdur",
+      "1": "5 s",
+      "2": "15 s",
+      "3": "30 s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Ölü ikən alış",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Mağaza əşyaları harada",
+    "options": {
+      "0": "Hər yerdə",
+      "1": "Yalnız alış zonasında"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "HE qumbaralarına limit",
+    "options": {
+      "0": "Bağlı",
+      "1": "Raundda bir HE"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Botlar əşya alır",
     "options": {
@@ -660,12 +777,91 @@
       "2": "İki"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Gizlənənlərin HE qumbaraları",
+    "options": {
+      "0": "Yoxdur",
+      "1": "Bir",
+      "2": "İki"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Gizlənənlərin tüstü qumbaraları",
+    "options": {
+      "0": "Yoxdur",
+      "1": "Bir",
+      "2": "İki"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Səssiz addımlar",
+    "options": {
+      "0": "Heç kim",
+      "1": "Gizlənənlər",
+      "2": "Axtaranlar",
+      "3": "Hamı"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Yerə düşəndə yavaşlamasın",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
   "hns_semiclip": {
     "name": "Oyunçuların içindən keçmək",
     "options": {
       "0": "Bağlı",
       "1": "Komanda yoldaşları",
       "2": "Hamı"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Başa çıxmaq (boost)",
+    "options": {
+      "0": "İcazə var",
+      "1": "Yoldaşların başına yox",
+      "2": "Heç kimin başına yox"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Axtaranlar kəsə bilir",
+    "options": {
+      "0": "3 uduzulmuş raunddan sonra",
+      "1": "5 uduzulmuş raunddan sonra",
+      "2": "Heç vaxt"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Komandalar yer dəyişir",
+    "options": {
+      "0": "Axtaranlar qalib gələndə",
+      "1": "Hər 3 raunddan bir",
+      "2": "Hər 5 raunddan bir",
+      "3": "Hər 10 raunddan bir"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Xəritənin qapıları",
+    "options": {
+      "0": "Götürülür",
+      "1": "Saxlanılır"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Şüşə və ventilyasiya",
+    "options": {
+      "0": "Götürülür",
+      "1": "Saxlanılır"
+    }
+  },
+  "hns_lights": {
+    "name": "Xəritənin işığı",
+    "options": {
+      "0": "Normal",
+      "1": "Tutqun",
+      "2": "Qaranlıq"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "Bağlı"
     }
   },
+  "pbr_gunmode": {
+    "name": "Əsas silah",
+    "options": {
+      "0": "Menyudan seçilir",
+      "1": "Fraglarla qazanılır",
+      "2": "Təsadüfi"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Spawn qoruması",
+    "options": {
+      "0": "Bağlı",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Boya qumbarası",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Tüstü qumbarası",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Sprint dözümü",
+    "options": {
+      "0": "Qısa",
+      "1": "Normal",
+      "2": "Uzun"
+    }
+  },
   "kz_hook_prize": {
     "name": "Finişdən sonra hook",
     "options": {
@@ -689,8 +937,71 @@
       "1": "Bağlı"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpoint-lər",
+    "options": {
+      "0": "İcazə var",
+      "1": "Bağlı (yalnız pro qaçışlar)"
+    }
+  },
+  "kz_pause": {
+    "name": "Qaçış zamanı pauza",
+    "options": {
+      "0": "İcazə var",
+      "1": "Bağlı"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Pauzada noclip",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Hook sürəti",
+    "options": {
+      "0": "Yavaş (klassik)",
+      "1": "Normal",
+      "2": "Sürətli"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Dırmaşanların içindən keçmək",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Spawn-da menyu",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Digər silahlar",
+    "options": {
+      "0": "İcazə var",
+      "1": "Bağlı"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Taymerin göstərilməsi",
+    "options": {
+      "0": "Raund taymeri",
+      "1": "HUD",
+      "2": "Bağlı"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Əlavə həyatlar"
+    "name": "Əlavə həyatlar",
+    "options": {
+      "0": "Bağlı",
+      "1": "Fraglarla qazanılır",
+      "2": "Fraglar və T qələbələri"
+    }
   },
   "lst_waves": {
     "name": "Dalğalar",
@@ -710,6 +1021,14 @@
       "3": "Kabus"
     }
   },
+  "lst_fliers": {
+    "name": "Uçan məxluqlar",
+    "options": {
+      "0": "Bağlı",
+      "1": "Raund cədvəli üzrə",
+      "2": "Daha tez"
+    }
+  },
   "lst_revive": {
     "name": "Diriltmə vaxtı",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 s",
       "2": "30 s",
       "3": "60 s"
+    }
+  },
+  "lst_prepare": {
+    "name": "Hazırlıq vaxtı",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "lst_break": {
+    "name": "Dalğalar arası fasilə",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "30 s",
+      "3": "45 s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Dalğa başına pul",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Təchizat qutuları",
+    "options": {
+      "0": "Bağlı",
+      "1": "Hər dalğa",
+      "2": "Hər 2 dalğadan bir",
+      "3": "Hər 3 dalğadan bir"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Mağaza qiymətləri",
+    "options": {
+      "0": "Yarı",
+      "1": "Normal",
+      "2": "1,5x",
+      "3": "İkiqat"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Eyni anda düşmən",
+    "options": {
+      "0": "Avtomatik",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Yalnız botlarla müdafiə",
+    "options": {
+      "0": "İnsanı gözləyirlər",
+      "1": "Botlar yenə də oynayır"
+    }
+  },
+  "lst_he_carry": {
+    "name": "Daşınan HE qumbaraları",
+    "options": {
+      "0": "1 (oyunun özünkü)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Daşınan fləşlər",
+    "options": {
+      "0": "2 (oyunun özünkü)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Daşınan tüstü qumbaraları",
+    "options": {
+      "0": "1 (oyunun özünkü)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 s sonra",
       "2": "40 s sonra",
       "3": "90 s sonra"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Zonanın ilk daralması",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "br_drops": {
+    "name": "Təchizat qutuları",
+    "options": {
+      "0": "Yoxdur",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Başlanğıc",
+    "options": {
+      "0": "Havadan enmə",
+      "1": "Yerdə"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Patron",
+    "options": {
+      "0": "Az",
+      "1": "Normal"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Ölənlərin yeşikləri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "br_wait_human": {
+    "name": "Yalnız botlarla oyunlar",
+    "options": {
+      "0": "İnsanı gözləyirlər",
+      "1": "Botlar yenə də oynayır"
+    }
+  },
+  "br_lobby": {
+    "name": "Dəstə lobbisi",
+    "options": {
+      "0": "Yoxdur",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_bleed": {
+    "name": "Qan itirmə vaxtı",
+    "options": {
+      "0": "Yerə yıxılma yoxdur",
+      "1": "30 s",
+      "2": "45 s",
+      "3": "60 s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Dəstə daxilində atəş",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Bəli"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "T üçün düşmə zərəri yoxdur",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Kill əmri",
+    "options": {
+      "0": "Bloklanıb",
+      "1": "İcazə var"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Qaçanların içindən keçmək",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot tələləri işə salır",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 s"
     }
   },
+  "bb_prep_time": {
+    "name": "Hazırlıq vaxtı",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "60 s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Qurucu başına blok",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Limitsiz"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Bot zombi sinifləri",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Hamısı"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Bot qurucunun zərəri",
+    "options": {
+      "0": "1x",
+      "1": "1,5x",
+      "2": "2,5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Baza başına bot",
+    "options": {
+      "0": "Limitsiz",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Botlar baza tikir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Botlar bölünür",
+    "options": {
+      "0": "4 botda",
+      "1": "6 botda",
+      "2": "8 botda",
+      "3": "Heç vaxt"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Botlar saxlanmış bazaları tikir",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Silah və siniflərin açılması",
+    "options": {
+      "0": "Klassik",
+      "1": "Daha sürətli",
+      "2": "Hamısı açıq"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Xeyr",
       "1": "Bəli"
+    }
+  },
+  "sj_kick": {
+    "name": "Zərbə gücü",
+    "options": {
+      "0": "Yumşaq",
+      "1": "Normal",
+      "2": "Güclü",
+      "3": "Çox güclü"
+    }
+  },
+  "sj_reset": {
+    "name": "Sahibsiz top mərkəzə qayıdır",
+    "options": {
+      "0": "15 s sonra",
+      "1": "30 s sonra",
+      "2": "60 s sonra"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Qapı qoruma radiusu",
+    "options": {
+      "0": "Bağlı",
+      "1": "Kiçik",
+      "2": "Normal",
+      "3": "Böyük"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "XP-nin saxlanması",
+    "options": {
+      "0": "Yadda saxlanılır",
+      "1": "Yalnız bu xəritə"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Ən yüksək səviyyəli qəhrəman limiti",
+    "options": {
+      "0": "Bağlı",
+      "1": "Ən yüksək səviyyənizdə 1",
+      "2": "Ən yüksək səviyyənizdə 2"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Sağ ikən qəhrəmanı atmaq",
+    "options": {
+      "0": "İcazə var",
+      "1": "Yalnız ölüykən"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "Geridə qalanlara XP",
+    "options": {
+      "0": "Yalnız aşağı səviyyələr",
+      "1": "Bağlı"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "Tapşırıq XP-si",
+    "options": {
+      "0": "Bağlı",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Headshot XP bonusu",
+    "options": {
+      "0": "Yoxdur",
+      "1": "1,5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Botlar gücləri işlədir",
     "options": {
       "0": "Açıq",
       "1": "Bağlı"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Botların güc düyməsi gecikməsi",
+    "options": {
+      "0": "1 s",
+      "1": "3 s",
+      "2": "6 s"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 s"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Yeşiklər nədən qırılır",
+    "options": {
+      "0": "Toxunanda (yeşiklər)",
+      "1": "Toxunanda (bütün qırılanlar)",
+      "2": "Yalnız atəşdən"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Öldüyünüz yerdə respawn",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Slipstream (arxadakına sürət)",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Dondurucu qumbaranın müddəti",
+    "options": {
+      "0": "2 s",
+      "1": "4 s",
+      "2": "6 s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Dondurucu atanı da dondurur",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Zombi canı",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (klassik ZE)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "6 oyunçuya 1",
       "1": "8 oyunçuya 1",
       "2": "12 oyunçuya 1"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Zombi sürəti",
+    "options": {
+      "0": "250 (bıçağın sürəti)",
+      "1": "280",
+      "2": "320 (klassik ZE)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "İnsanlara sürət bonusu",
+    "options": {
+      "0": "Yoxdur",
+      "1": "+10",
+      "2": "+20 (klassik ZE)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "İlk zombilərin canı",
+    "options": {
+      "0": "Zombilərinkindən iki dəfə çox",
+      "1": "15000 (klassik ZE)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "İlk zombilər saxlanılır",
+    "options": {
+      "0": "Bağlı",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Gec qoşulanlar zombi olur",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Çömbələndə itələnmə",
+    "options": {
+      "0": "Tam",
+      "1": "0,5x",
+      "2": "0,25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Zombi qravitasiyası",
+    "options": {
+      "0": "Normal",
+      "1": "0,8 (klassik ZE)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "İnsanın canı",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (klassik ZE)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "İnsanlar zireh ala bilir",
+    "options": {
+      "0": "Bağlı (klassik ZE)",
+      "1": "Açıq"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "Müalicə əşyaları 5-ci slotda",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı (yalnız F və menyu)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Açıq (nə yeriyir, nə atəş açır)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Botlar nəqliyyat sürür",
+    "options": {
+      "0": "Heç vaxt",
+      "1": "Bəzən",
+      "2": "İmkan olanda"
+    }
+  },
   "mp_roundtime": {
     "name": "Raund vaxtı",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Limitsiz"
     }
   },
+  "mp_tkpunish": {
+    "name": "Teamkill cəzası",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "mp_autokick": {
+    "name": "AFK və TK edənləri kik et",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 s",
       "2": "3 s",
       "3": "5 s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Ölülər izləyə bilir",
+    "options": {
+      "0": "Hər kəsi",
+      "1": "Öz komandasını",
+      "2": "Öz komandasını, birinci şəxsdən"
+    }
+  },
+  "sv_alltalk": {
+    "name": "Ümumi səsli çat",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Fənərlər",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Qələbə limiti",
+    "options": {
+      "0": "Yoxdur",
+      "1": "8 qələbə",
+      "2": "16 qələbə"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "Bağlı"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Nəqliyyat döyüşləri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "Girovların AI-ı",
+    "options": {
+      "0": "Condition Zero",
+      "1": "Klassik 1.6"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bomba və girovlar",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Bəli",
       "1": "Xeyr"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Zireh",
+    "options": {
+      "0": "Yoxdur",
+      "1": "Kevlar",
+      "2": "Kevlar + dəbilqə"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Pulsuz fləş",
+    "options": {
+      "0": "Xeyr",
+      "1": "Bəli"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Pulsuz tüstü qumbarası",
+    "options": {
+      "0": "Xeyr",
+      "1": "Bəli"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Xeyr"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Botlar qumbara səviyyəsini keçir",
+    "options": {
+      "0": "Xeyr",
+      "1": "Bəli"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Hər silaha öldürmə",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Bəli",
       "1": "Xeyr"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Gec qoşulanın səviyyəsi",
+    "options": {
+      "0": "1-ci səviyyə",
+      "1": "Orta səviyyə",
+      "2": "Ən aşağı səviyyə"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Yeni qumbara",
+    "options": {
+      "0": "Bağlı",
+      "1": "3 s sonra",
+      "2": "5 s sonra",
+      "3": "10 s sonra"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Zireh",
+    "options": {
+      "0": "Yoxdur",
+      "1": "Kevlar + dəbilqə"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP-də bir güllə",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Üçqat bonus",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "İntihar bir səviyyə aparır",
+    "options": {
+      "0": "Bəli",
+      "1": "Xeyr"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Xəritə başına oyun",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Bıçaq səviyyəsi üçün frag",
+    "options": {
+      "0": "Üçdə biri",
+      "1": "Yarısı",
+      "2": "Hamısı"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Qumbara səviyyəsi üçün frag",
+    "options": {
+      "0": "Üçdə biri",
+      "1": "Yarısı",
+      "2": "Hamısı"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "Bağlı"
     }
   },
+  "zp_knockback": {
+    "name": "İtələnmə",
+    "options": {
+      "0": "Bağlı",
+      "1": "Açıq"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Zombi sıçrayışı",
+    "options": {
+      "0": "Bağlı",
+      "1": "Bütün zombilər",
+      "2": "İlk zombi",
+      "3": "Son zombi"
+    }
+  },
+  "zp_delay": {
+    "name": "İnfeksiya başlayır",
+    "options": {
+      "0": "5 s sonra",
+      "1": "10 s sonra",
+      "2": "15 s sonra",
+      "3": "20 s sonra"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Extra items",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Zombi sinifləri",
+    "options": {
+      "0": "Açıq",
+      "1": "Bağlı"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Son insana əlavə HP",
+    "options": {
+      "0": "Yoxdur",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Zombilərin aldığı zərər",
+    "options": {
+      "0": "Yarı",
+      "1": "75% (normal)",
+      "2": "Tam"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Bir ammo pack üçün zərər",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Bağlı"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "İnsanlara sonsuz patron",
+    "options": {
+      "0": "Bağlı",
+      "1": "Ehtiyat patron",
+      "2": "Doldurmadan"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Qapıları götür",
+    "options": {
+      "0": "Saxla",
+      "1": "Fırlananları",
+      "2": "Hamısını"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "İnfeksiya başlayır",
+    "options": {
+      "0": "10 s sonra",
+      "1": "15 s sonra",
+      "2": "20 s sonra",
+      "3": "30 s sonra"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Respawn gecikməsi",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "İlk zombinin canı",
+    "options": {
+      "0": "Normal",
+      "1": "İkiqat",
+      "2": "Üçqat"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Zombi sıçrayışı",
+    "options": {
+      "0": "Bağlı",
+      "1": "Bütün zombilər",
+      "2": "İlk zombi",
+      "3": "Son zombi"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Qələbəyə görə ammo pack",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Bir ammo pack üçün zərər",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Silah menyusunun vaxtı",
+    "options": {
+      "0": "15 s",
+      "1": "25 s",
+      "2": "60 s"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Zombilərin gecə görməsi",
+    "options": {
+      "0": "Özü açılır",
+      "1": "İnventarda",
+      "2": "Yoxdur"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "İnsanların zirehi",
+    "options": {
+      "0": "Yoxdur",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Dondurucu qumbaranın müddəti",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
   "gm_weapons": {
     "name": "Silahlar",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Normal",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Maks sürət",
+    "options": {
+      "0": "Normal",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

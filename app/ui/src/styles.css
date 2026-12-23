@@ -2651,6 +2651,13 @@ html.overlay body { background: var(--bg); }
 .overlay-bar .overlay-pin { display: inline-flex; align-items: center; padding: 0 6px; }
 .overlay-bar .overlay-pin.on { color: var(--signal); }
 @media (max-width: 480px) { .overlay-bar .overlay-back kbd { display: none; } }
+/* the narrow overlay (320 wide) in longer languages: tighter bar, the title gives way before the buttons */
+.overlay-bar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+.overlay-bar .overlay-bar-btns { flex-shrink: 0; }
+@media (max-width: 360px) {
+  .overlay-bar { gap: 4px; padding: 0 4px 0 8px; }
+  .overlay-bar .btn { padding: 0 6px; font-size: 12px; }
+}
 .overlay-bar .overlay-back kbd { font: 600 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--bone-dim); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
 .overlay-fullscreen { margin: 8px; padding: 10px 12px; background: var(--panel); box-shadow: var(--raised); border-inline-start: 3px solid var(--signal); font-size: 13px; }
 .overlay-fullscreen p { margin: 4px 0 8px; color: var(--bone-dim); line-height: 1.35; }

@@ -27,11 +27,13 @@
     "zp5": "Sniper، Assassin، Nemesis، Survivor و بیشتر",
     "ze": "آدم‌ها به سمت راه فرار می‌دوند، زامبی‌ها شکارشان می‌کنند",
     "race": "نقشه‌های کارت و مسابقه: تا خط پایان یا چند دور، ترتیب رسیدن روی HUD",
+    "deathrace": "روی نقشه‌های deathrace_ مسابقه بده: جعبه‌ها، جعبه‌های مرگ، هر کس زودتر دکمهٔ پایان را بزند",
     "shero": "لول بگیر و سوپرقهرمان انتخاب کن؛ XP ذخیره می‌شود",
     "laststand": "در برابر موج‌های موجودات از پایگاه دفاع کن",
     "br": "لوت جمع کن، از منطقهٔ در حال بسته شدن جان به در ببر، آخرین نفر زنده باش",
     "br_duo": "Battle Royale دونفره: زمین‌گیر که شوی، هم‌تیمی‌ات بلندت می‌کند",
-    "br_squads": "Battle Royale با اسکوادهای چهارنفره: در لابی تیم تشکیل بده"
+    "br_squads": "Battle Royale با اسکوادهای چهارنفره: در لابی تیم تشکیل بده",
+    "practice": "تمرین‌ها: نارنجک، ایم، پری‌فایر، ری‌تیک، اجرای پلن"
   },
   "modeNames": {
     "classic": "کلاسیک",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "مسابقهٔ سرعت",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "آخرین مقاومت",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: دونفره",
-    "br_squads": "Battle Royale: اسکوادها"
+    "br_squads": "Battle Royale: اسکوادها",
+    "practice": "تمرین"
   },
   "addons": {
     "hook": {

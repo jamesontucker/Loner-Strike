@@ -718,18 +718,18 @@
   "irc": {
     "start": {
       "0": "Nüüd vestled kanalis #{{chan}}",
-      "1": "Teema: „sel nädalal scrim vs sauna rush. pühapäeval matš vs night shift. OLGE ÕIGEL AJAL (nap)“",
+      "1": "Teema: „sel nädalal scrim vs {{scrim}}. pühapäeval matš vs {{match}}. OLGE ÕIGEL AJAL ({{late}})“",
       "2": "kes kogu aeg serveri parooli muudab",
       "3": "mina. unustasin ära ja tegin uue",
       "4": "mis uus on",
       "5": "unustasin",
       "6": "foorumis stickys on kirjas",
       "7": "betas polnud paroole vaja",
-      "8": "Sable liitus",
+      "8": "{{name}} liitus",
       "9": "sori, jäin hiljaks",
       "10": "trenn on homme",
       "11": "siis olen varakult",
-      "12": "kas meil night shifti vastu plaan on",
+      "12": "kas meil {{match}} vastu mingi plaan on",
       "13": "jah. laseme nad maha"
     },
     "scrimChan": {
@@ -1684,8 +1684,8 @@
       "group": "Sa langesid välja alagrupis."
     },
     "irc": {
-      "cupIn": "me saime turniirile {{cup}}!! neli klanni, võitja lendab maailmafinaali",
-      "flyOut": "MAAILMAFINAAL. me lähme. keegi otsigu passid üles",
+      "cupIn": "me saime turniirile {{cup}}!! neli klanni, võitja lendab LAN-turniirile {{worldLan}}",
+      "flyOut": "ME LÄHEME. LAN-turniirile {{worldLan}}!! keegi otsigu passid üles",
       "cupDone": {
         "won": "ME VÕITSIME TURNIIRI {{cup}}!!! ${{prize}} ja karikas, ja lennupilet",
         "final": "kaotasime turniiri {{cup}} finaali. aga ${{prize}}. gg",
@@ -4945,6 +4945,8 @@
     "history": "Katkestused",
     "after": "Pärast raundi {{round}}",
     "before": "Enne esimest raundi",
+    "tryAfter": "Katse {{try}}, pärast raundi {{round}}",
+    "tryBefore": "Katse {{try}}, enne esimest raundi",
     "short": {
       "crash": "mäng jooksis kokku",
       "hang": "mäng hangus",

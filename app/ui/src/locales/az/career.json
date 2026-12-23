@@ -721,18 +721,18 @@
   "irc": {
     "start": {
       "0": "İndi #{{chan}} kanalında danışırsınız",
-      "1": "mövzu: «bu hefte sauna rush ile scrim. bazar night shift ile matc. VAXTINDA GELIN (nap)»",
+      "1": "mövzu: «bu hefte {{scrim}} ile scrim. bazar {{match}} ile matc. VAXTINDA GELIN ({{late}})»",
       "2": "server parolunu kim deyisib durur",
       "3": "men. unutmusdum, ona gore tezesini qoydum",
       "4": "tezesi nedi",
       "5": "unutdum",
       "6": "forumda sticky-de yazilib",
       "7": "betada parol lazim deyildi",
-      "8": "Sable kanala qoşuldu",
+      "8": "{{name}} kanala qoşuldu",
       "9": "bagislayin gecikdim",
       "10": "mesq sabahdi",
       "11": "onda tez gelmisem",
-      "12": "night shift ucun planimiz var?",
+      "12": "{{match}} ucun planimiz var?",
       "13": "he. vururuq onlari"
     },
     "scrimChan": {
@@ -1687,8 +1687,8 @@
       "group": "Siz qrupda mübarizədən çıxdınız."
     },
     "irc": {
-      "cupIn": "biz {{cup}} turnirindeyik!! dord klan, qalib dunya finalina ucur",
-      "flyOut": "DUNYA FINALI. gedirik. kimse pasportlari tapsin",
+      "cupIn": "biz {{cup}} turnirindeyik!! dord klan, qalib {{worldLan}} yarisina ucur",
+      "flyOut": "GEDIRIK. {{worldLan}}!! kimse pasportlari tapsin",
       "cupDone": {
         "won": "{{cup}} TURNIRINI UDDUQ!!! ${{prize}}, kubok, bir de teyyare bileti",
         "final": "{{cup}} finalini uduzduq. amma ${{prize}}. gg",
@@ -4948,6 +4948,8 @@
     "history": "Dayanmalar",
     "after": "{{round}} nömrəli raunddan sonra",
     "before": "Birinci raunddan əvvəl",
+    "tryAfter": "Cəhd {{try}}, {{round}} nömrəli raunddan sonra",
+    "tryBefore": "Cəhd {{try}}, birinci raunddan əvvəl",
     "short": {
       "crash": "oyun çökdü",
       "hang": "oyun dondu",

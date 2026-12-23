@@ -726,18 +726,18 @@
   "irc": {
     "start": {
       "0": "Teraz si v kanáli #{{chan}}",
-      "1": "Téma: „scrim tento tyzden vs sauna rush. zapas v nedelu vs night shift. BUDTE NACAS (nap)“",
+      "1": "Téma: „scrim tento tyzden vs {{scrim}}. zapas v nedelu vs {{match}}. BUDTE NACAS ({{late}})“",
       "2": "kto stale meni heslo na server",
       "3": "ja. vypadlo mi z hlavy, tak je nove",
       "4": "a ake je to nove",
       "5": "vypadlo mi",
       "6": "je v sticky na fore",
       "7": "v bete ziadne hesla netrebalo",
-      "8": "Sable sa pripája",
+      "8": "{{name}} sa pripája",
       "9": "sry, meskam",
       "10": "trening je zajtra",
       "11": "tak mam predstih",
-      "12": "mame nejaky plan na night shift",
+      "12": "mame nejaky plan na {{match}}",
       "13": "jj. zastrelit ich"
     },
     "scrimChan": {
@@ -1696,8 +1696,8 @@
       "group": "Vypadli ste v skupinách."
     },
     "irc": {
-      "cupIn": "sme v {{cup}}!! styri klany, vitaz leti na svetove finale",
-      "flyOut": "SVETOVE FINALE. ideme. nech niekto najde pasy",
+      "cupIn": "sme v {{cup}}!! styri klany, vitaz leti na {{worldLan}}",
+      "flyOut": "IDEME. {{worldLan}}!! nech niekto najde pasy",
       "cupDone": {
         "won": "VYHRALI SME {{cup}}!!! ${{prize}} a trofej, a letenka",
         "final": "prehrali sme finale {{cup}}. ale ${{prize}}. gg",
@@ -5007,6 +5007,8 @@
     "history": "Prerušenia",
     "after": "Po {{round}}. kole",
     "before": "Pred prvým kolom",
+    "tryAfter": "Pokus {{try}}, po {{round}}. kole",
+    "tryBefore": "Pokus {{try}}, pred prvým kolom",
     "short": {
       "crash": "hra spadla",
       "hang": "hra zamrzla",

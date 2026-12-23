@@ -718,18 +718,18 @@
   "irc": {
     "start": {
       "0": "Je zit nu in #{{chan}}",
-      "1": "Topic is “scrim deze week vs sauna rush. match zondag vs night shift. OP TIJD ZIJN (nap)”",
+      "1": "Topic is “scrim deze week vs {{scrim}}. match zondag vs {{match}}. OP TIJD ZIJN ({{late}})”",
       "2": "wie verandert steeds het serverwachtwoord",
       "3": "ik. was het vergeten dus heb ik een nieuwe gemaakt",
       "4": "wat is de nieuwe",
       "5": "vergeten",
       "6": "staat in de sticky op het forum",
       "7": "in de beta hadden we geen wachtwoorden nodig",
-      "8": "Sable is binnengekomen",
+      "8": "{{name}} is binnengekomen",
       "9": "sorry ben laat",
       "10": "training is morgen",
       "11": "dan ben ik vroeg",
-      "12": "hebben we een plan voor night shift",
+      "12": "hebben we een plan voor {{match}}",
       "13": "ja. ze neerschieten"
     },
     "scrimChan": {
@@ -1684,8 +1684,8 @@
       "group": "Jullie lagen eruit in de groepsfase."
     },
     "irc": {
-      "cupIn": "we zitten in de {{cup}}!! vier clans, de winnaar vliegt naar de world finals",
-      "flyOut": "WORLD FINALS. we gaan. iemand moet de paspoorten zoeken",
+      "cupIn": "we zitten in de {{cup}}!! vier clans, de winnaar vliegt naar de {{worldLan}}",
+      "flyOut": "WE GAAN. de {{worldLan}}!! iemand moet de paspoorten zoeken",
       "cupDone": {
         "won": "WE HEBBEN DE {{cup}} GEWONNEN!!! ${{prize}} en een beker, en een vliegticket",
         "final": "finale van de {{cup}} verloren. wel ${{prize}}. gg",
@@ -4945,6 +4945,8 @@
     "history": "Onderbrekingen",
     "after": "Na ronde {{round}}",
     "before": "Vóór de eerste ronde",
+    "tryAfter": "Poging {{try}}, na ronde {{round}}",
+    "tryBefore": "Poging {{try}}, vóór de eerste ronde",
     "short": {
       "crash": "het spel crashte",
       "hang": "het spel bevroor",

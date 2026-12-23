@@ -128,7 +128,8 @@
     "sharedWithYou": "được chia sẻ với bạn",
     "admin": "Admin",
     "moderator": "Điều hành viên",
-    "new": "Server mới"
+    "new": "Server mới",
+    "addExisting": "Thêm server bạn đang chạy sẵn"
   },
   "tools": {
     "overview": "Tổng quan",

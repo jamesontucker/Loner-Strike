@@ -426,3 +426,4 @@ page titles, sentences, server.json, Studio nodes, loner_cz.txt. Decline them li
 - Practice: practice review → **Rozbor**; era demos → **Dobová dema**; dry run → **Nanečisto**; build a drill → spots **místo bota / spawn / místo plantu**; jumpthrow kept
 - Test range: power captions after a colon as lowercase fragments; units **j.**, speed **j./s**; knockback → **odhození**; Stock player → **běžný hráč**; cooldown kept
 - Base Builder: builder → **stavitel** (bot stavitel); ZP ammo packs kept („ammo pack“); extra items → **Extra předměty**
+- Add existing servers (servers:adoptServers / addExisting / server:adopt.*) → **Přidat server, který už provozuješ** (shipped label, quoted the same everywhere); Remove from this computer only → **Odebrat jen z tohoto počítače**; Look for servers → **Hledat servery**; Try N (night stops) → **Pokus N**

@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Są tu znaki, których konsola gry nie przyjmie.",
     "theGameDidntAcceptLoner": "Gra nie przyjęła hasła konsoli Loner-Strike. Zrestartuj raz mapę."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: na maszynie działają Rozmowy z AI albo głosy botów. Jeśli ich chcesz, włącz je ponownie na stronie serwera; do tego czasu zostają bez zmian.",
+    "alreadyAdded": "Jest już wśród twoich serwerów.",
+    "copyBroke": "Kopiowanie z maszyny zostało przerwane ({{reason}}). Spróbuj ponownie.",
+    "copying": "Kopiowanie serwera {{name}} z {{host}} ({{size}})",
+    "couldntLookOnMachine": "Nie udało się poszukać serwerów na maszynie ({{details}}).",
+    "couldntSaveCopy": "Nie udało się zapisać kopii serwera na tym komputerze ({{reason}}).",
+    "filesLeftOut": "{{name}}: części plików nie skopiowano tutaj ({{count}}: logi, dema, bardzo duże pliki albo nazwy, których ten komputer nie obsługuje). Zostają na maszynie bez zmian.",
+    "folderThere": "W folderze serwerów na tym komputerze jest już folder o nazwie {{id}}.",
+    "forgetOnlyRemote": "Usunąć tylko z tego komputera można jedynie serwer na maszynie z Linuksem.",
+    "idTaken": "Inny twój serwer, {{name}}, ma to samo ID ({{id}}), więc tego nie da się dodać.",
+    "noPort": "Jego usługa nie podaje, którego portu używa.",
+    "noPython": "Na maszynie nie ma python3, a jest potrzebny do szukania serwerów. Zainstaluj go (sudo apt install python3) i spróbuj ponownie.",
+    "noRecord": "W jego folderze nie ma rejestru instalacji Loner-Strike, więc nie da się go stąd zaktualizować.",
+    "notCounterStrike": "To nie jest serwer Counter-Strike 1.6 ani Condition Zero.",
+    "notThereNow": "Serwera {{id}} nie ma już na maszynie.",
+    "optionLeftOut": "{{name}}: opcja startowa {{option}} nie zostaje zachowana (aplikacja nie umie jej uruchomić jako opcji startowej).",
+    "pickOne": "Wybierz co najmniej jeden serwer do dodania.",
+    "tooBig": "Jego folder jest pusty albo za duży, żeby go tu skopiować."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Najpierw sprawdź aktualizacje.",
     "closeCounterStrikeComputer": "Zamknij Counter-Strike na komputerze, a potem uruchom grę.",
@@ -772,7 +792,7 @@
   "downloads": {
     "cantCancel": "Tego pobierania nie da się tu anulować.",
     "couldntDownload": "Nie udało się pobrać: {{what}} ({{reason}}). Loner-Strike samo ponawia próbę, dopóki jest otwarte.",
-    "lowOnSpace": "Mało miejsca: potrzeba {{need}} wolnego miejsca ({{place}}), a jest {{free}}. Zwolnij trochę miejsca, a pobieranie samo ruszy dalej.",
+    "lowOnSpace": "Mało miejsca: potrzeba {{need}} wolnego miejsca na {{place}}, a jest {{free}}. Zwolnij trochę miejsca, a pobieranie samo ruszy dalej.",
     "stillStopping": "Zatrzymywanie pobierania ({{what}}) jeszcze trwa. Spróbuj ponownie za minutę."
   },
   "editor": {
@@ -1122,7 +1142,7 @@
     "unknownServer": "Nieznany serwer."
   },
   "features": {
-    "setupNeedsSpace": "Instalacja potrzebuje ok. {{need}} wolnego miejsca na pliki gry ({{place}}), a jest {{free}}. Zwolnij trochę miejsca i spróbuj ponownie."
+    "setupNeedsSpace": "Instalacja potrzebuje na {{place}} ok. {{need}} wolnego miejsca na pliki gry, a jest {{free}}. Zwolnij trochę miejsca i spróbuj ponownie."
   },
   "firewall": {
     "addFailed": "Windows nie dodał reguły zapory. Serwer i tak się uruchamia; jeśli Windows zapyta o „Loner-Strike game server”, to jest ten serwer: kliknij „Zezwól na dostęp”.",
@@ -2361,8 +2381,8 @@
       "plain": "Ta klasa gra jak zwykły gracz: daj jej coś własnego.",
       "refused": "Są tu znaki, których konsola gry nie przyjmie.",
       "remoteServer": "Ten serwer jest na innym komputerze: zamiast tego wyślij na niego swoje klasy.",
-      "removeUsed": "Nie usunięto: {{users}} nadal używa{{s}} klasy {{name}}. Najpierw ją tam wyjmij.",
-      "removeUsedMany": "Nie zapisano: {{users}} nadal używa{{s}} klas {{names}}. Najpierw je tam wyjmij albo zostaw klasę.",
+      "removeUsed": "Nie usunięto: klasa {{name}} jest nadal w użyciu ({{users}}). Najpierw ją stamtąd usuń.",
+      "removeUsedMany": "Nie zapisano: klasy {{names}} są nadal w użyciu ({{users}}). Najpierw je stamtąd usuń albo zostaw klasę.",
       "removed": "Usunięto klasę {{name}}.",
       "saved": "Zapisano. Nowe klasy i modele wczytają się z następną mapą.",
       "savedOne": "Zapisano klasę {{name}}. Wczyta się z następną mapą.",
@@ -2403,7 +2423,7 @@
         "notTheirs": "Nazwa {{name}} nie pasuje do osoby, która to udostępniła: nie zainstalowano.",
         "remixFull": "Brak miejsca na kopię: gra przyjmuje maks. tyle klas: {{max}}. Najpierw usuń którąś.",
         "remixed": "Utworzono {{name}}, twoją kopię klasy {{from}}. Udostępnij ją, gdy już ją przerobisz po swojemu.",
-        "stillUsed": "Nie usunięto: {{users}} nadal używa{{s}} jej klas. Najpierw usuń albo zmień {{that}}.",
+        "stillUsed": "Nie usunięto: jej klasy są nadal w użyciu ({{users}}). Najpierw usuń albo zmień to, co ich używa.",
         "tooMany": "Nie zainstalowano: z tym gra miałaby więcej klas niż limit ({{max}}; teraz: {{have}}). Najpierw usuń kilka."
       },
       "sharedPrefix": "Nie zapisano: nazwy takie jak {{name}} (gb, liczba i _) są dla klas ze Społeczności. Wybierz inną nazwę.",

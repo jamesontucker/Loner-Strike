@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "\"{{name}}\" Loner-Strike'tan kaldırılsın mı? Klasörü olduğu yerde kalır.",
     "deleteStopsItAndDeletes": "\"{{name}}\" silinsin mi? Durdurulur ve {{host}} üzerindeki klasörü silinir. Makinenin kendisi sağlayıcında sen oradan silene kadar çalışmaya (ve para yemeye) devam eder.",
-    "deleteItsFolderMapsSettings": "\"{{name}}\" silinsin mi? Klasörü, haritaları, ayarları ve adminleri silinir. Kendi oyununa dokunulmaz."
+    "deleteItsFolderMapsSettings": "\"{{name}}\" silinsin mi? Klasörü, haritaları, ayarları ve adminleri silinir. Kendi oyununa dokunulmaz.",
+    "removeFromThisComputer": "\"{{name}}\" yalnızca bu bilgisayardan kaldırılsın mı? {{host}} üzerinde olduğu gibi çalışmaya devam eder ve başka bir bilgisayar onu \"Zaten çalıştırdığın bir sunucuyu ekle\" ile ekleyebilir."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "\"{{name}}\" sıfırdan yeniden kurulsun mu? {{host}} üzerindeki klasöründe ne varsa silinir (ayarları, adminleri, banları, istatistikleri ve eklenen tüm haritalar) ve ilk oluşturduğun haliyle yeniden kurulur. 5 ila 15 dakika sürer."
@@ -385,7 +386,9 @@
     "stopToRebuild": "Sıfırdan kurmak için önce sunucuyu durdur.",
     "stopToReinstall": "Yeniden kurmak için önce sunucuyu durdur.",
     "reinstallsExtra_other": "Metamod-P, AMX Mod X, ReGameDLL'i ve üzerindeki {{count}} ek modu ve eklentileri yeniden kurar. Açılmayan ya da modlarını kaybetmiş sunucuyu düzeltir. Ayarlar, adminler ve haritalar kalır.",
-    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL'i ve yerleşik modları yeniden kurar. Açılmayan ya da modlarını kaybetmiş sunucuyu düzeltir. Ayarlar, adminler ve haritalar kalır."
+    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL'i ve yerleşik modları yeniden kurar. Açılmayan ya da modlarını kaybetmiş sunucuyu düzeltir. Ayarlar, adminler ve haritalar kalır.",
+    "removeFromThisComputer": "Yalnızca bu bilgisayardan kaldır",
+    "removeFromThisComputerText": "Onu bu bilgisayarın listesinden çıkarır ve bu bilgisayardaki kopyasını siler. {{host}} üzerinde olduğu gibi çalışmaya devam eder. Başka bir bilgisayarda \"Zaten çalıştırdığın bir sunucuyu ekle\" ile ekle."
   },
   "console": {
     "consoleCopied": "Konsol kopyalandı.",
@@ -495,7 +498,7 @@
     "bansMapsAndYourPlugins": "Banlar, haritalar ve pluginlerin olduğu gibi kalır",
     "serverFolder": "Sunucu klasörü",
     "browse": "Gözat",
-    "onAMacTheFolder": "Mac'te sunucunun çalışabilmesi için klasörün bir CrossOver bottle'ı içinde olması gerekir. Linux VPS'teki bir sunucu için \"Yeni sunucu\"yu kullan.",
+    "onAMacTheFolder": "Mac'te sunucunun çalışabilmesi için klasörün bir CrossOver bottle'ı içinde olması gerekir.",
     "addServer": "Sunucu ekle",
     "cancel": "İptal",
     "addedMoved_other": "Eklendi. {{count}} admin ve VIP, Adminler sayfasına taşındı."
@@ -859,5 +862,44 @@
     "waiting": "Windows bekleniyor…",
     "without": "Kuralsız başlat",
     "failed": "Windows güvenlik duvarı kuralını eklemedi. Sunucu yine de başlıyor."
+  },
+  "addExisting": {
+    "tip": "Loner-Strike'ın zaten kurduğu bir sunucu: bir Linux makinesinde (başka bir bilgisayardan ya da yeniden kurulumdan önce yapılmış) veya bu bilgisayardaki bir klasörde",
+    "whereItRuns": "Nerede çalışıyor",
+    "onALinuxMachine": "Bir Linux sunucu (VPS)",
+    "inAFolderHere": "Bu bilgisayardaki bir klasör"
+  },
+  "adoptServers": {
+    "intro": "Loner-Strike'ın başka bir bilgisayardan ya da sen yeniden kurmadan önce bir Linux makinesine kurduğu sunucular için: onları orada bulur ve olduğu gibi buraya ekler. Hiçbir şey yeniden kurulmaz.",
+    "userInfo": "Loner-Strike'ın sunucuları kurarken giriş yaptığı hesap (genelde cs, ubuntu ya da root). Sunucular o hesabın loner-strike klasöründe.",
+    "lookForServers": "Sunucuları ara",
+    "lookingShort": "Aranıyor…",
+    "looking": "{{host}} üzerinde sunucular aranıyor…",
+    "lookReadsOnly": "Sadece okur: makinede hiçbir şey değişmez.",
+    "couldntLook": "Makinede sunucular aranamadı.",
+    "foundOn_other": "{{host}} üzerinde {{count}} sunucu bulundu",
+    "noneOn": "{{host}} üzerinde Loner-Strike sunucusu yok",
+    "noneWhy": "Loner-Strike bu hesabın loner-strike/servers klasöründe lonerstrike servisi olan sunuculara baktı. Sunucular başka bir hesap altında çalışıyorsa o hesapla giriş yap.",
+    "facts": "{{game}}, port {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "çalışıyor",
+    "stopped": "durdu",
+    "olderVersion": "Daha eski bir Loner-Strike ile yapılmış: eklendikten sonra bu sürüme güncelleme önerilir.",
+    "whatHappens": "Ne olur",
+    "willList": "Buradaki sunucu listene aynı adlar, portlar ve id'lerle eklenirler; ayarlarını, adminlerini, şifrelerini, harita rotasyonlarını ve pluginlerini korurlar.",
+    "willCopy": "Dosyaları bu bilgisayara kopyalanır (yaklaşık {{size}}) ve Loner-Strike bundan sonra onları makineyle senkron tutar.",
+    "keepsRunning": "Kopyalanırken çalışmaya devam ederler. Oyuncular fark etmez.",
+    "thenUpdate": "Sonra bu sürüme güncelleme: kimse oynamıyorken kendiliğinden kurulur (her sunucunun \"Sağlık\" sekmesindeki \"Kimse oynamadığında kendiliğinden güncellensin\" anahtarı) ya da \"Şimdi güncelle\" düğmesine bas. Sunucuyu birkaç dakika durdurur.",
+    "wontHappen": "Ne olmaz",
+    "noNewServers": "Yeni sunucu yapılmaz ve Valve'ın sunucusu yeniden indirilmez.",
+    "noMachineChanges": "Şu an makinede hiçbir şey değişmez: ne sunucular, ne dosyaları, ne güvenlik duvarı, ne de diğer programları.",
+    "noMachineChangesOlder": "Hiçbir sunucu yeniden başlatılmaz; oyun dosyaları ve makinenin güvenlik duvarı olduğu gibi kalır. Bir dakika içinde Loner-Strike, baktığı her makinede olduğu gibi, onları çalıştırmak için kullandığı şeyleri orada bu sürüme getirir: servis dosyaları, yardımcı programları ve bu sürümün dosyalarındaki ayarları. Gerisi güncellemeyi bekler.",
+    "websiteStays": "Makinedeki web sitesi durum sayfası olduğu gibi çalışmaya devam eder. Buradaki Loner-Strike onu değiştirmez.",
+    "aiStays": "Makinedeki AI sohbeti ve bot sesleri olduğu gibi bırakılır. Onları buradan yönetmek için sunucunun sayfasından yeniden aç.",
+    "otherComputer": "Başka bir bilgisayarın listesinde bu sunucular hâlâ varsa, onları orada \"Yalnızca bu bilgisayardan kaldır\" ile kaldır (sunucunun \"Sağlık\" sekmesinde), \"Sil\" ile değil: \"Sil\" onları makinede de siler. İki bilgisayar olursa her biri kendi kopyasını gönderir.",
+    "addThem_other": "{{count}} sunucu ekle",
+    "adding": "Ekleniyor…",
+    "lookAgain": "Tekrar ara",
+    "copyingTitle_other": "{{host}} üzerinden {{count}} sunucu kopyalanıyor…",
+    "added_other": "{{count}} sunucu eklendi."
   }
 }

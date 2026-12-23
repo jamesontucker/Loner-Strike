@@ -191,6 +191,16 @@
       "4": "Eltúlzott"
     }
   },
+  "gm_women": {
+    "name": "Férfiak és nők",
+    "options": {
+      "0": "Csak férfiak",
+      "1": "Főleg férfiak",
+      "2": "Néhány nő",
+      "3": "Fele-fele",
+      "4": "Csak nők"
+    }
+  },
   "gm_hb_hold": {
     "name": "Botok szöget tartanak",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Törzsjátékosok és klántagek",
       "1": "Klasszikus CZ nevek"
+    }
+  },
+  "gm_memory": {
+    "name": "A botok emlékeznek rád",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "gm_trail": {
+    "name": "Tervnyomvonal",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Beszéd vagy gépelés",
+    "options": {
+      "0": "Mindig gépelnek",
+      "1": "Főleg gépelnek",
+      "2": "Néha beszélnek",
+      "3": "Mint egy pubon",
+      "4": "Főleg beszélnek",
+      "5": "Mindig beszélnek"
+    }
+  },
+  "gm_micspam": {
+    "name": "Mikrofonspammerek",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Hány bot",
+    "options": {
+      "0": "Ritka",
+      "1": "Néhány",
+      "2": "Sok"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Milyen gyakran spammelnek",
+    "options": {
+      "0": "Néha",
+      "1": "Gyakran",
+      "2": "Folyamatosan"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Zene a mikrofonon",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Hangspam",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "Ki"
     }
   },
+  "gm_voice_heard": {
+    "name": "Mit hallottak a botok",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Botok követik a parancsokat",
     "options": {
@@ -390,6 +469,14 @@
       "1": "A maguk módján",
       "2": "Többnyire",
       "3": "Mindig"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "A botok taktikát használnak",
+    "options": {
+      "0": "Soha",
+      "1": "Néha",
+      "2": "Mindig"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Hosszú"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Ultik zárolva a kör elején",
+    "options": {
+      "0": "Nincs",
+      "1": "5 mp",
+      "2": "15 mp",
+      "3": "30 mp"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Vásárlás halottan",
+    "options": {
+      "0": "Igen",
+      "1": "Nem"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Hol lehet tárgyat venni",
+    "options": {
+      "0": "Bárhol",
+      "1": "Csak a vásárlózónában"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "HE gránát korlátja",
+    "options": {
+      "0": "Ki",
+      "1": "Körönként egy HE"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Botok tárgyat vesznek",
     "options": {
@@ -660,12 +777,91 @@
       "2": "Kettő"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Bújók HE gránátjai",
+    "options": {
+      "0": "Nincs",
+      "1": "Egy",
+      "2": "Kettő"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Bújók smoke gránátjai",
+    "options": {
+      "0": "Nincs",
+      "1": "Egy",
+      "2": "Kettő"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Néma léptek",
+    "options": {
+      "0": "Senki",
+      "1": "Bújók",
+      "2": "Keresők",
+      "3": "Mindenki"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Nincs lassulás landoláskor",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
   "hns_semiclip": {
     "name": "Átjárás a játékosokon",
     "options": {
       "0": "Ki",
       "1": "Csapattársak",
       "2": "Mindenki"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boostolás",
+    "options": {
+      "0": "Engedélyezve",
+      "1": "Csapattársra nem",
+      "2": "Senkire nem"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Keresők halálos szúrása",
+    "options": {
+      "0": "3 elvesztett kör után",
+      "1": "5 elvesztett kör után",
+      "2": "Soha"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Csapatcsere",
+    "options": {
+      "0": "Ha a keresők nyernek",
+      "1": "3 körönként",
+      "2": "5 körönként",
+      "3": "10 körönként"
+    }
+  },
+  "hns_removedoors": {
+    "name": "A pálya ajtói",
+    "options": {
+      "0": "Eltávolítva",
+      "1": "Megtartva"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Üvegek és szellőzők",
+    "options": {
+      "0": "Eltávolítva",
+      "1": "Megtartva"
+    }
+  },
+  "hns_lights": {
+    "name": "A pálya fényei",
+    "options": {
+      "0": "Normál",
+      "1": "Félhomály",
+      "2": "Sötét"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "Ki"
     }
   },
+  "pbr_gunmode": {
+    "name": "Fő fegyver",
+    "options": {
+      "0": "Választás menüből",
+      "1": "Killekkel szerzett",
+      "2": "Véletlen"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Spawnvédelem",
+    "options": {
+      "0": "Ki",
+      "1": "3 mp",
+      "2": "5 mp"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Festékgránát",
+    "options": {
+      "0": "Igen",
+      "1": "Nem"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Smoke gránát",
+    "options": {
+      "0": "Igen",
+      "1": "Nem"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Sprint hossza",
+    "options": {
+      "0": "Rövid",
+      "1": "Normál",
+      "2": "Hosszú"
+    }
+  },
   "kz_hook_prize": {
     "name": "Csáklya a cél után",
     "options": {
@@ -689,8 +937,71 @@
       "1": "Ki"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpointok",
+    "options": {
+      "0": "Engedélyezve",
+      "1": "Ki (csak pro futások)"
+    }
+  },
+  "kz_pause": {
+    "name": "Szünet futás közben",
+    "options": {
+      "0": "Engedélyezve",
+      "1": "Ki"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip szünet alatt",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Hook sebessége",
+    "options": {
+      "0": "Lassú (klasszikus)",
+      "1": "Normál",
+      "2": "Gyors"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Átjárás a mászókon",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menü spawnkor",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Más fegyverek",
+    "options": {
+      "0": "Engedélyezve",
+      "1": "Ki"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Időmérő kijelzése",
+    "options": {
+      "0": "Körídő",
+      "1": "HUD",
+      "2": "Ki"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Extra életek"
+    "name": "Extra életek",
+    "options": {
+      "0": "Ki",
+      "1": "Killekért",
+      "2": "Killekért és T-győzelmekért"
+    }
   },
   "lst_waves": {
     "name": "Hullámok",
@@ -710,6 +1021,14 @@
       "3": "Rémálom"
     }
   },
+  "lst_fliers": {
+    "name": "Repülő lények",
+    "options": {
+      "0": "Ki",
+      "1": "A hullámtábla szerint",
+      "2": "Korábban"
+    }
+  },
   "lst_revive": {
     "name": "Felélesztési idő",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 mp",
       "2": "30 mp",
       "3": "60 mp"
+    }
+  },
+  "lst_prepare": {
+    "name": "Előkészületi idő",
+    "options": {
+      "0": "30 mp",
+      "1": "45 mp",
+      "2": "60 mp",
+      "3": "90 mp"
+    }
+  },
+  "lst_break": {
+    "name": "Szünet a hullámok között",
+    "options": {
+      "0": "10 mp",
+      "1": "20 mp",
+      "2": "30 mp",
+      "3": "45 mp"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Pénz hullámonként",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Ellátmányledobás",
+    "options": {
+      "0": "Ki",
+      "1": "Minden hullámban",
+      "2": "2 hullámonként",
+      "3": "3 hullámonként"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Bolti árak",
+    "options": {
+      "0": "Fél",
+      "1": "Normál",
+      "2": "1,5x",
+      "3": "Dupla"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Ellenségek egyszerre",
+    "options": {
+      "0": "Automatikus",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Csak botos védekezés",
+    "options": {
+      "0": "Várnak egy emberre",
+      "1": "A botok akkor is játszanak"
+    }
+  },
+  "lst_he_carry": {
+    "name": "Hordható HE gránátok",
+    "options": {
+      "0": "1 (alap)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Hordható flashek",
+    "options": {
+      "0": "2 (alap)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Hordható smoke gránátok",
+    "options": {
+      "0": "1 (alap)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 mp",
       "2": "40 mp",
       "3": "90 mp"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Első zónaszűkülés",
+    "options": {
+      "0": "30 mp",
+      "1": "45 mp",
+      "2": "60 mp",
+      "3": "90 mp"
+    }
+  },
+  "br_drops": {
+    "name": "Ellátmányledobás",
+    "options": {
+      "0": "Nincs",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Kezdés",
+    "options": {
+      "0": "Ugrás az égből",
+      "1": "A földön"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Lőszer",
+    "options": {
+      "0": "Kevés",
+      "1": "Normál"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Halálládák",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "br_wait_human": {
+    "name": "Csak botos játékok",
+    "options": {
+      "0": "Várnak egy emberre",
+      "1": "A botok akkor is játszanak"
+    }
+  },
+  "br_lobby": {
+    "name": "Osztaglobbi",
+    "options": {
+      "0": "Nincs",
+      "1": "15 mp",
+      "2": "30 mp",
+      "3": "60 mp"
+    }
+  },
+  "br_bleed": {
+    "name": "Elvérzési idő",
+    "options": {
+      "0": "Nincs leütés",
+      "1": "30 mp",
+      "2": "45 mp",
+      "3": "60 mp"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Friendly fire az osztagban",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Igen"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "Nincs esési sebzés a T-nek",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Kill parancs",
+    "options": {
+      "0": "Tiltva",
+      "1": "Engedélyezve"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Átjárás a futókon",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot kezeli a csapdákat",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 mp"
     }
   },
+  "bb_prep_time": {
+    "name": "Felkészülési idő",
+    "options": {
+      "0": "20 mp",
+      "1": "30 mp",
+      "2": "40 mp",
+      "3": "60 mp"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Blokkok építőnként",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Nincs korlát"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Bot zombiosztályok",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Mind"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Botépítők sebzése",
+    "options": {
+      "0": "1x",
+      "1": "1,5x",
+      "2": "2,5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Botok bázisonként",
+    "options": {
+      "0": "Nincs korlát",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "A botok bázist építenek",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "A botok kettéválnak",
+    "options": {
+      "0": "4 botnál",
+      "1": "6 botnál",
+      "2": "8 botnál",
+      "3": "Soha"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "A botok mentett bázisokat használnak",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Fegyverek és kasztok feloldása",
+    "options": {
+      "0": "Klasszikus",
+      "1": "Gyorsabb",
+      "2": "Minden nyitva"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Nem",
       "1": "Igen"
+    }
+  },
+  "sj_kick": {
+    "name": "Rúgás ereje",
+    "options": {
+      "0": "Gyenge",
+      "1": "Normál",
+      "2": "Erős",
+      "3": "Nagyon erős"
+    }
+  },
+  "sj_reset": {
+    "name": "Gazdátlan labda visszaáll",
+    "options": {
+      "0": "15 mp után",
+      "1": "30 mp után",
+      "2": "60 mp után"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Kapuőr hatósugara",
+    "options": {
+      "0": "Ki",
+      "1": "Kicsi",
+      "2": "Normál",
+      "3": "Nagy"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "XP mentése",
+    "options": {
+      "0": "Mentve",
+      "1": "Csak ez a pálya"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Csúcsszintű hősök korlátja",
+    "options": {
+      "0": "Ki",
+      "1": "1 a csúcsszinteden",
+      "2": "2 a csúcsszinteden"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Hős eldobása életben",
+    "options": {
+      "0": "Engedélyezve",
+      "1": "Csak halottan"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "Felzárkóztató XP",
+    "options": {
+      "0": "Csak alacsony szinten",
+      "1": "Ki"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "XP a feladatokért",
+    "options": {
+      "0": "Ki",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Headshot XP-bónusz",
+    "options": {
+      "0": "Nincs",
+      "1": "1,5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Botok használják a képességeket",
     "options": {
       "0": "Be",
       "1": "Ki"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Botok erőbillentyű-szünete",
+    "options": {
+      "0": "1 mp",
+      "1": "3 mp",
+      "2": "6 mp"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 mp"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Ládák törése",
+    "options": {
+      "0": "Érintésre (ládák)",
+      "1": "Érintésre (minden törhető)",
+      "2": "Csak lövésre"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Respawn ott, ahol meghaltál",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Szélárnyék",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Fagyasztás ideje",
+    "options": {
+      "0": "2 mp",
+      "1": "4 mp",
+      "2": "6 mp"
+    }
+  },
+  "fn_hitself": {
+    "name": "A fagyasztás a dobót is éri",
+    "options": {
+      "0": "Igen",
+      "1": "Nem"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Zombik életereje",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (klasszikus ZE)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "1 / 6 játékos",
       "1": "1 / 8 játékos",
       "2": "1 / 12 játékos"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Zombik sebessége",
+    "options": {
+      "0": "250 (mint késsel)",
+      "1": "280",
+      "2": "320 (klasszikus ZE)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Emberek sebességbónusza",
+    "options": {
+      "0": "Nincs",
+      "1": "+10",
+      "2": "+20 (klasszikus ZE)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "Első zombik életereje",
+    "options": {
+      "0": "A zombikénak kétszerese",
+      "1": "15000 (klasszikus ZE)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "Első zombik visszatartása",
+    "options": {
+      "0": "Ki",
+      "1": "3 mp",
+      "2": "5 mp",
+      "3": "10 mp"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Későn jövők zombiként",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Hátralökés guggolva",
+    "options": {
+      "0": "Teljes",
+      "1": "0,5x",
+      "2": "0,25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Zombik gravitációja",
+    "options": {
+      "0": "Normál",
+      "1": "0,8 (klasszikus ZE)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Emberek életereje",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (klasszikus ZE)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Emberek vehetnek páncélt",
+    "options": {
+      "0": "Ki (klasszikus ZE)",
+      "1": "Be"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "Gyógyítók az 5. slotban",
+    "options": {
+      "0": "Be",
+      "1": "Ki (csak F és a menü)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Be (nem mozognak, nem lőnek)"
     }
   },
+  "bot_ls_drive": {
+    "name": "A botok járművet vezetnek",
+    "options": {
+      "0": "Soha",
+      "1": "Néha",
+      "2": "Amikor csak tudnak"
+    }
+  },
   "mp_roundtime": {
     "name": "Körídő",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Nincs korlát"
     }
   },
+  "mp_tkpunish": {
+    "name": "Teamkill büntetése",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "mp_autokick": {
+    "name": "AFK-sok és teamkillerek kirúgása",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 mp",
       "2": "3 mp",
       "3": "5 mp"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Kit nézhetnek a halottak",
+    "options": {
+      "0": "Bárkit",
+      "1": "Saját csapatot",
+      "2": "Saját csapatot, belső nézetből"
+    }
+  },
+  "sv_alltalk": {
+    "name": "Alltalk",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Zseblámpák",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Győzelmi korlát",
+    "options": {
+      "0": "Nincs",
+      "1": "8 győzelem",
+      "2": "16 győzelem"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "Ki"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Járműves harc",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "Túszok MI-je",
+    "options": {
+      "0": "Condition Zero",
+      "1": "Klasszikus 1.6"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bomba és túszok",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Igen",
       "1": "Nem"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Páncél",
+    "options": {
+      "0": "Nincs",
+      "1": "Kevlar",
+      "2": "Kevlar + sisak"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Ingyen flash",
+    "options": {
+      "0": "Nem",
+      "1": "Igen"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Ingyen smoke gránát",
+    "options": {
+      "0": "Nem",
+      "1": "Igen"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Nem"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Botok kihagyják a gránátszintet",
+    "options": {
+      "0": "Nem",
+      "1": "Igen"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Kill fegyverenként",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Igen",
       "1": "Nem"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Későn jövők kezdőszintje",
+    "options": {
+      "0": "1. szint",
+      "1": "Átlagos szint",
+      "2": "Legalacsonyabb szint"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Új gránát ennyi idő után",
+    "options": {
+      "0": "Ki",
+      "1": "3 mp",
+      "2": "5 mp",
+      "3": "10 mp"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Páncél",
+    "options": {
+      "0": "Nincs",
+      "1": "Kevlar + sisak"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP egy golyóval",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Tripla bónusz",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Öngyilkosság szintet vesz el",
+    "options": {
+      "0": "Igen",
+      "1": "Nem"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Játékok pályánként",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Késszint killjei",
+    "options": {
+      "0": "Egyharmad",
+      "1": "Fele",
+      "2": "Mind"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Gránátszint killjei",
+    "options": {
+      "0": "Egyharmad",
+      "1": "Fele",
+      "2": "Mind"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "Ki"
     }
   },
+  "zp_knockback": {
+    "name": "Hátralökés",
+    "options": {
+      "0": "Ki",
+      "1": "Be"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Zombik nagy ugrása",
+    "options": {
+      "0": "Ki",
+      "1": "Minden zombi",
+      "2": "Első zombi",
+      "3": "Utolsó zombi"
+    }
+  },
+  "zp_delay": {
+    "name": "Fertőzés kezdete",
+    "options": {
+      "0": "5 mp után",
+      "1": "10 mp után",
+      "2": "15 mp után",
+      "3": "20 mp után"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Extra tárgyak",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Zombikasztok",
+    "options": {
+      "0": "Be",
+      "1": "Ki"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Utolsó ember extra HP-ja",
+    "options": {
+      "0": "Nincs",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Zombik által kapott sebzés",
+    "options": {
+      "0": "Fele",
+      "1": "75% (normál)",
+      "2": "Teljes"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Sebzés ammo packonként",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Ki"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Végtelen lőszer embereknek",
+    "options": {
+      "0": "Ki",
+      "1": "Tartaléklőszer",
+      "2": "Nincs újratöltés"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Ajtók eltávolítása",
+    "options": {
+      "0": "Nincs",
+      "1": "Forgóajtók",
+      "2": "Mind"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Fertőzés kezdete",
+    "options": {
+      "0": "10 mp után",
+      "1": "15 mp után",
+      "2": "20 mp után",
+      "3": "30 mp után"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Respawn késleltetése",
+    "options": {
+      "0": "2 mp",
+      "1": "3 mp",
+      "2": "5 mp",
+      "3": "10 mp"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "Első zombi életereje",
+    "options": {
+      "0": "Normál",
+      "1": "Dupla",
+      "2": "Tripla"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Zombik nagy ugrása",
+    "options": {
+      "0": "Ki",
+      "1": "Minden zombi",
+      "2": "Első zombi",
+      "3": "Utolsó zombi"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Ammo pack győzelemért",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Sebzés ammo packonként",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Fegyvermenü ideje",
+    "options": {
+      "0": "15 mp",
+      "1": "25 mp",
+      "2": "60 mp"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Zombik éjjellátója",
+    "options": {
+      "0": "Magától be",
+      "1": "Felszerelésben",
+      "2": "Nincs"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Emberek páncélja",
+    "options": {
+      "0": "Nincs",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Fagyasztógránát ideje",
+    "options": {
+      "0": "2 mp",
+      "1": "3 mp",
+      "2": "5 mp"
+    }
+  },
   "gm_weapons": {
     "name": "Fegyverek",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Normál",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Végsebesség",
+    "options": {
+      "0": "Normál",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

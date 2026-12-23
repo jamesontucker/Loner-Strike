@@ -710,18 +710,18 @@
   "irc": {
     "start": {
       "0": "Şu an #{{chan}} kanalında konuşuyorsun",
-      "1": "Konu: \"bu hafta sauna rush ile scrim. pazar night shift ile maç. GEÇ KALMAYIN (nap)\"",
+      "1": "Konu: \"bu hafta {{scrim}} ile scrim. pazar {{match}} ile maç. GEÇ KALMAYIN ({{late}})\"",
       "2": "sunucu şifresini kim değiştirip duruyo",
       "3": "ben. unuttum yenisini yaptım",
       "4": "yenisi ne",
       "5": "unuttum",
       "6": "forumda sabit konuda yazıyo",
       "7": "betada şifre falan yoktu",
-      "8": "Sable kanala katıldı",
+      "8": "{{name}} kanala katıldı",
       "9": "sry geç kaldım",
       "10": "antrenman yarın",
       "11": "o zaman erken geldim",
-      "12": "night shift için plan var mı",
+      "12": "{{match}} için plan var mı",
       "13": "var. vuruyoruz"
     },
     "scrimChan": {
@@ -1672,8 +1672,8 @@
       "group": "Grupta elendin."
     },
     "irc": {
-      "cupIn": "{{cup}} kupasındayız!! dört klan, kazanan dünya finallerine uçuyo",
-      "flyOut": "DÜNYA FİNALLERİ. gidiyoruz. biri pasaportları bulsun",
+      "cupIn": "{{cup}} kupasındayız!! dört klan, kazanan direkt {{worldLan}} yolcusu",
+      "flyOut": "GİDİYORUZ. {{worldLan}}!! biri pasaportları bulsun",
       "cupDone": {
         "won": "{{cup}} KUPASINI KAZANDIK!!! ${{prize}}, kupa ve uçak bileti",
         "final": "{{cup}} finalini kaybettik. ama ${{prize}}. gg",
@@ -4883,6 +4883,8 @@
     "history": "Duraklamalar",
     "after": "{{round}}. raunttan sonra",
     "before": "İlk raunttan önce",
+    "tryAfter": "{{try}}. deneme, {{round}}. raunttan sonra",
+    "tryBefore": "{{try}}. deneme, ilk raunttan önce",
     "short": {
       "crash": "oyun çöktü",
       "hang": "oyun dondu",

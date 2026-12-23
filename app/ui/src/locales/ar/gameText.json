@@ -27,11 +27,13 @@
     "zp5": "Sniper وAssassin وNemesis وSurvivor وغيرها",
     "ze": "البشر يركضون نحو المخرج، والزومبي يطاردونهم",
     "race": "خرائط الكارت والسباق: إلى خط النهاية أو لفّات، وترتيب الوصول على الـ HUD",
+    "deathrace": "سباق على خرائط deathrace_: صناديق، وصناديق الموت، والفائز أول من يضغط زر النهاية",
     "shero": "ارفع مستواك واختر أبطالًا خارقين؛ الـ XP محفوظ",
     "laststand": "دافع عن القاعدة ضد موجات المخلوقات",
     "br": "اجمع الغنائم، واصمد أمام المنطقة التي تضيق، وكن آخر الصامدين",
     "br_duo": "Battle Royale بالأزواج: إذا سقطت، يُنهضك شريكك",
-    "br_squads": "Battle Royale بفرق من أربعة: تشكّلوا في اللوبي"
+    "br_squads": "Battle Royale بفرق من أربعة: تشكّلوا في اللوبي",
+    "practice": "تمارين: القنابل، التصويب، Prefire، Retakes، تنفيذ الخطط"
   },
   "modeNames": {
     "classic": "كلاسيكي",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "سباق",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "الصمود الأخير",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: ثنائيات",
-    "br_squads": "Battle Royale: فرق رباعية"
+    "br_squads": "Battle Royale: فرق رباعية",
+    "practice": "التدريب"
   },
   "addons": {
     "hook": {

@@ -128,7 +128,8 @@
     "sharedWithYou": "jaettu kanssasi",
     "admin": "Admin",
     "moderator": "Moderaattori",
-    "new": "Uusi palvelin"
+    "new": "Uusi palvelin",
+    "addExisting": "Lisää olemassa oleva palvelin"
   },
   "tools": {
     "overview": "Yleiskatsaus",

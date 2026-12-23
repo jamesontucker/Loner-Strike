@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor és még sok más",
     "ze": "Az emberek menekülnek, a zombik vadásznak rájuk",
     "race": "Gokart- és versenypályák: célba érés vagy körök, a befutási sorrend a HUD-on",
+    "deathrace": "Verseny a deathrace_ pályákon: ládák, halálládák, aki elsőként nyomja meg a célgombot",
     "shero": "Szintlépés és szuperhősök választása; az XP mentődik",
     "laststand": "Tartsd a bázist a lények hullámai ellen",
     "br": "Lootolj, éld túl a szűkülő zónát, legyél az utolsó életben",
     "br_duo": "Battle Royale párban: ha leütnek, a társad felsegít",
-    "br_squads": "Battle Royale négyfős osztagokban: társulj a lobbiban"
+    "br_squads": "Battle Royale négyfős osztagokban: társulj a lobbiban",
+    "practice": "Gyakorlatok: gránátok, célzás, prefire, retake, exec"
   },
   "modeNames": {
     "classic": "Klasszikus",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Verseny",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Last Stand",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Párosok",
-    "br_squads": "Battle Royale: Osztagok"
+    "br_squads": "Battle Royale: Osztagok",
+    "practice": "Gyakorlás"
   },
   "addons": {
     "hook": {

@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Remover «{{name}}» do Loner-Strike? A pasta fica onde está.",
     "deleteStopsItAndDeletes": "Eliminar «{{name}}»? Para o servidor e elimina a pasta em {{host}}. A máquina em si continua ligada (e a custar dinheiro) no teu fornecedor até a eliminares lá.",
-    "deleteItsFolderMapsSettings": "Eliminar «{{name}}»? A pasta, os mapas, as definições e os admins são eliminados. O teu jogo não é afetado."
+    "deleteItsFolderMapsSettings": "Eliminar «{{name}}»? A pasta, os mapas, as definições e os admins são eliminados. O teu jogo não é afetado.",
+    "removeFromThisComputer": "Remover «{{name}}» só deste computador? Continua a correr em {{host}} tal como está, e outro computador pode adicioná-lo com «Adicionar um que já tens a correr»."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Refazer «{{name}}» do zero? Tudo na pasta em {{host}} é eliminado (definições, admins, bans, estatísticas e mapas que lhe adicionaste) e é configurado de novo como quando o criaste. Demora 5 a 15 minutos."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Para o servidor primeiro para o reinstalar.",
     "reinstallsExtra_one": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e o modo extra e complementos que tem. Corrige um servidor que não arranca ou perdeu os mods. As definições, admins e mapas ficam.",
     "reinstallsExtra_other": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos extra e complementos que tem. Corrige um servidor que não arranca ou perdeu os mods. As definições, admins e mapas ficam.",
-    "reinstallsBuiltIn": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os modos de origem. Corrige um servidor que não arranca ou perdeu os mods. As definições, admins e mapas ficam."
+    "reinstallsBuiltIn": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os modos de origem. Corrige um servidor que não arranca ou perdeu os mods. As definições, admins e mapas ficam.",
+    "removeFromThisComputer": "Remover só deste computador",
+    "removeFromThisComputerText": "Tira-o da lista deste computador e apaga a cópia que este computador tem dele. Continua a correr em {{host}} tal como está. Para o adicionar noutro computador, usa «Adicionar um que já tens a correr»."
   },
   "console": {
     "consoleCopied": "Consola copiada.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Os bans, os mapas e os teus plugins ficam como estão",
     "serverFolder": "Pasta do servidor",
     "browse": "Procurar",
-    "onAMacTheFolder": "Num Mac, a pasta tem de estar dentro de uma bottle do CrossOver para poder correr. Para um servidor numa VPS Linux, usa antes «Novo servidor».",
+    "onAMacTheFolder": "Num Mac, a pasta tem de estar dentro de uma bottle do CrossOver para poder correr.",
     "addServer": "Adicionar servidor",
     "cancel": "Cancelar",
     "addedMoved_one": "Adicionado. {{count}} admin ou VIP passou para a página «Admins».",
@@ -880,5 +883,48 @@
     "waiting": "À espera do Windows…",
     "without": "Iniciar sem ela",
     "failed": "O Windows não adicionou a regra da firewall. O servidor arranca na mesma."
+  },
+  "addExisting": {
+    "tip": "Um servidor que o Loner-Strike já configurou: numa máquina Linux (feito a partir de outro computador, ou antes de uma reinstalação) ou numa pasta deste computador",
+    "whereItRuns": "Onde corre",
+    "onALinuxMachine": "Um servidor Linux (VPS)",
+    "inAFolderHere": "Uma pasta neste computador"
+  },
+  "adoptServers": {
+    "intro": "Para servidores que o Loner-Strike configurou numa máquina Linux a partir de outro computador, ou antes de reinstalares: encontra-os lá e adiciona-os aqui tal como estão. Nada é configurado outra vez.",
+    "userInfo": "A conta com que o Loner-Strike entrou quando configurou os servidores (muitas vezes cs, ubuntu ou root). Os servidores estão na pasta loner-strike dessa conta.",
+    "lookForServers": "Procurar servidores",
+    "lookingShort": "A procurar…",
+    "looking": "A procurar servidores em {{host}}…",
+    "lookReadsOnly": "Só lê: nada muda na máquina.",
+    "couldntLook": "Não foi possível procurar servidores na máquina.",
+    "foundOn_one": "{{count}} servidor encontrado em {{host}}",
+    "foundOn_other": "{{count}} servidores encontrados em {{host}}",
+    "noneOn": "Nenhum servidor do Loner-Strike em {{host}}",
+    "noneWhy": "O Loner-Strike procurou na pasta loner-strike/servers desta conta servidores com um serviço lonerstrike. Se os servidores correm noutra conta, entra com essa.",
+    "facts": "{{game}}, porta {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "a correr",
+    "stopped": "parado",
+    "olderVersion": "Feito por um Loner-Strike mais antigo: depois de adicionado, é-te proposta a atualização para esta versão.",
+    "whatHappens": "O que acontece",
+    "willList": "Juntam-se aos teus servidores aqui com os mesmos nomes, portas e ids, e mantêm as definições, admins, palavras-passe, rotações de mapas e plugins.",
+    "willCopy": "Os ficheiros deles são copiados para este computador (cerca de {{size}}), e a partir daí o Loner-Strike mantém-nos sincronizados com a máquina.",
+    "keepsRunning": "Continuam a correr enquanto são copiados. Os jogadores nem dão por nada.",
+    "thenUpdate": "Depois vem a atualização para esta versão: entra sozinha quando ninguém está a jogar (o interruptor «Atualizar sozinho quando ninguém está a jogar» no separador «Saúde» de cada servidor), ou carrega em «Atualizar já». Para o servidor durante alguns minutos.",
+    "wontHappen": "O que não acontece",
+    "noNewServers": "Não é criado nenhum servidor novo, e o servidor da Valve não é transferido outra vez.",
+    "noMachineChanges": "Nada muda na máquina agora: nem os servidores, nem os ficheiros deles, nem a firewall, nem os outros programas.",
+    "noMachineChangesOlder": "Nenhum servidor é reiniciado, e os ficheiros do jogo e a firewall da máquina ficam como estão. Dentro de um minuto, o Loner-Strike atualiza para esta versão aquilo que usa lá para os correr, como faz em todas as máquinas de que trata: os ficheiros de serviço, os programas auxiliares e as definições nos ficheiros desta versão. O resto espera pela atualização.",
+    "websiteStays": "A página de estado do site na máquina continua a funcionar tal como está. O Loner-Strike daqui não lhe mexe.",
+    "aiStays": "A Conversa com IA e as vozes dos bots na máquina ficam como estão. Liga-as outra vez na página do servidor para as gerires a partir daqui.",
+    "otherComputer": "Se outro computador ainda tiver estes servidores na lista, remove-os lá com «Remover só deste computador» (no separador «Saúde» do servidor), não com «Eliminar»: «Eliminar» apaga-os também na máquina. Dois computadores enviariam cada um a sua cópia.",
+    "addThem_one": "Adicionar {{count}} servidor",
+    "addThem_other": "Adicionar {{count}} servidores",
+    "adding": "A adicionar…",
+    "lookAgain": "Procurar outra vez",
+    "copyingTitle_one": "A copiar {{count}} servidor de {{host}}…",
+    "copyingTitle_other": "A copiar {{count}} servidores de {{host}}…",
+    "added_one": "{{count}} servidor adicionado.",
+    "added_other": "{{count}} servidores adicionados."
   }
 }

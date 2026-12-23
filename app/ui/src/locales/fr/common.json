@@ -67,6 +67,9 @@
     "text": "Loner-Strike a peut-être été mis à jour depuis l'ouverture de cette page, ou la connexion a été coupée."
   },
   "pickedHint": "Indice sélectionné",
+  "place": {
+    "thisComputer": "cet ordinateur"
+  },
   "playedLately": "Jouées récemment",
   "preview": "Aperçu",
   "reading": "Lecture…",

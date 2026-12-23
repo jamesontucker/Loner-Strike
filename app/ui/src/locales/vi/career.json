@@ -711,18 +711,18 @@
   "irc": {
     "start": {
       "0": "Đang nói chuyện trong #{{chan}}",
-      "1": "topic: “scrim tuần này vs sauna rush. match chủ nhật vs night shift. ĐẾN ĐÚNG GIỜ (nap)”",
+      "1": "topic: “scrim tuần này vs {{scrim}}. match chủ nhật vs {{match}}. ĐẾN ĐÚNG GIỜ ({{late}})”",
       "2": "đứa nào cứ đổi pass server thế",
       "3": "tao. quên mất nên đặt cái mới",
       "4": "pass mới là gì",
       "5": "quên r",
       "6": "có trong bài ghim trên forum ấy",
       "7": "hồi beta có cần pass đâu",
-      "8": "Sable đã vào kênh",
+      "8": "{{name}} đã vào kênh",
       "9": "sr tao đến muộn",
       "10": "mai mới tập mà",
       "11": "thế là tao đến sớm",
-      "12": "có bài gì cho night shift chưa",
+      "12": "có bài gì cho {{match}} chưa",
       "13": "có. bắn chết bọn nó"
     },
     "scrimChan": {
@@ -1673,8 +1673,8 @@
       "group": "Bạn bị loại ở vòng bảng."
     },
     "irc": {
-      "cupIn": "bọn mình vào {{cup}} r!! bốn clan, đội thắng bay tới chung kết thế giới",
-      "flyOut": "CHUNG KẾT THẾ GIỚI. bọn mình đi thật. đứa nào tìm hộ chiếu đi",
+      "cupIn": "bọn mình vào {{cup}} r!! bốn clan, đội thắng bay tới {{worldLan}}",
+      "flyOut": "BỌN MÌNH ĐI THẬT. {{worldLan}}!! đứa nào tìm hộ chiếu đi",
       "cupDone": {
         "won": "BỌN MÌNH VÔ ĐỊCH {{cup}}!!! ${{prize}}, một cái cúp, và vé máy bay",
         "final": "thua chung kết {{cup}}. dù sao cũng có ${{prize}}. gg",
@@ -4884,6 +4884,8 @@
     "history": "Các lần dừng",
     "after": "Sau round {{round}}",
     "before": "Trước round đầu tiên",
+    "tryAfter": "Lần {{try}}, sau round {{round}}",
+    "tryBefore": "Lần {{try}}, trước round đầu tiên",
     "short": {
       "crash": "game bị crash",
       "hang": "game bị treo",

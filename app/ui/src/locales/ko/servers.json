@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Loner-Strike에서 \"{{name}}\" 서버를 제거할까요? 폴더는 그대로 남아요.",
     "deleteStopsItAndDeletes": "\"{{name}}\" 서버를 삭제할까요? 서버를 멈추고 {{host}}에 있는 폴더를 삭제해요. 머신 자체는 호스팅 업체에서 삭제할 때까지 계속 실행되고 요금이 나가요.",
-    "deleteItsFolderMapsSettings": "\"{{name}}\" 서버를 삭제할까요? 폴더, 맵, 설정, 관리자가 삭제돼요. 내 게임은 건드리지 않아요."
+    "deleteItsFolderMapsSettings": "\"{{name}}\" 서버를 삭제할까요? 폴더, 맵, 설정, 관리자가 삭제돼요. 내 게임은 건드리지 않아요.",
+    "removeFromThisComputer": "\"{{name}}\" 서버를 이 컴퓨터에서만 제거할까요? 서버는 {{host}}에서 지금 그대로 계속 실행되고, 다른 컴퓨터에서 ‘이미 운영 중인 서버 추가’로 추가할 수 있어요."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "\"{{name}}\" 서버를 처음부터 다시 만들까요? {{host}}에 있는 폴더의 모든 것(설정, 관리자, 밴, 전적, 추가한 맵)이 삭제되고 처음 만들 때처럼 다시 설치돼요. 5~15분 걸려요."
@@ -385,7 +386,9 @@
     "stopToRebuild": "다시 만들려면 먼저 서버를 중지하세요.",
     "stopToReinstall": "재설치하려면 먼저 서버를 중지하세요.",
     "reinstallsExtra_other": "Metamod-P, AMX Mod X, ReGameDLL과 이 서버의 추가 모드·애드온 {{count}}개를 재설치해요. 시작되지 않거나 모드가 사라진 서버를 고쳐요. 설정, 관리자, 맵은 그대로예요.",
-    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL과 기본 모드를 재설치해요. 시작되지 않거나 모드가 사라진 서버를 고쳐요. 설정, 관리자, 맵은 그대로예요."
+    "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL과 기본 모드를 재설치해요. 시작되지 않거나 모드가 사라진 서버를 고쳐요. 설정, 관리자, 맵은 그대로예요.",
+    "removeFromThisComputer": "이 컴퓨터에서만 제거",
+    "removeFromThisComputerText": "이 컴퓨터의 목록에서 빼고, 이 컴퓨터에 있는 사본을 삭제해요. 서버는 {{host}}에서 지금 그대로 계속 실행돼요. 다른 컴퓨터에서는 ‘이미 운영 중인 서버 추가’로 추가하세요."
   },
   "console": {
     "consoleCopied": "콘솔을 복사했어요.",
@@ -495,7 +498,7 @@
     "bansMapsAndYourPlugins": "밴, 맵, 직접 넣은 플러그인은 그대로예요",
     "serverFolder": "서버 폴더",
     "browse": "찾아보기",
-    "onAMacTheFolder": "Mac에서는 실행되려면 폴더가 CrossOver 보틀 안에 있어야 해요. Linux VPS의 서버라면 대신 ‘새 서버’를 쓰세요.",
+    "onAMacTheFolder": "Mac에서는 실행되려면 폴더가 CrossOver 보틀 안에 있어야 해요.",
     "addServer": "서버 추가",
     "cancel": "취소",
     "addedMoved_other": "추가됨. 관리자와 VIP {{count}}명을 ‘관리자’ 페이지로 옮겼어요."
@@ -859,5 +862,44 @@
     "waiting": "Windows를 기다리는 중…",
     "without": "허용 없이 시작",
     "failed": "Windows가 방화벽 규칙을 추가하지 않았어요. 서버는 그대로 시작돼요."
+  },
+  "addExisting": {
+    "tip": "Loner-Strike가 이미 설치한 서버: Linux 머신에 있는 서버(다른 컴퓨터에서 만들었거나 재설치 전에 만든 서버) 또는 이 컴퓨터의 폴더에 있는 서버",
+    "whereItRuns": "실행 위치",
+    "onALinuxMachine": "Linux 서버(VPS)",
+    "inAFolderHere": "이 컴퓨터의 폴더"
+  },
+  "adoptServers": {
+    "intro": "다른 컴퓨터에서, 또는 재설치하기 전에 Loner-Strike가 Linux 머신에 설치한 서버용이에요. 머신에서 서버를 찾아 지금 그대로 여기에 추가해요. 다시 설치하는 건 없어요.",
+    "userInfo": "Loner-Strike가 서버를 설치할 때 로그인한 계정(보통 cs, ubuntu, root). 서버는 그 계정의 loner-strike 폴더에 있어요.",
+    "lookForServers": "서버 찾기",
+    "lookingShort": "찾는 중…",
+    "looking": "{{host}}에서 서버 찾는 중…",
+    "lookReadsOnly": "읽기만 해요. 머신에서는 아무것도 바뀌지 않아요.",
+    "couldntLook": "머신에서 서버를 찾지 못했어요.",
+    "foundOn_other": "{{host}}에서 서버 {{count}}개 찾음",
+    "noneOn": "{{host}}에 Loner-Strike 서버 없음",
+    "noneWhy": "Loner-Strike는 이 계정의 loner-strike/servers 폴더에서 lonerstrike 서비스가 있는 서버를 찾았어요. 서버가 다른 계정으로 실행 중이라면 그 계정으로 로그인하세요.",
+    "facts": "{{game}}, 포트 {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "실행 중",
+    "stopped": "중지됨",
+    "olderVersion": "이전 버전의 Loner-Strike로 만든 서버예요. 추가하고 나면 이 버전으로 업데이트할 수 있어요.",
+    "whatHappens": "이렇게 돼요",
+    "willList": "같은 이름, 포트, ID 그대로 여기 서버 목록에 들어오고, 설정, 관리자, 비밀번호, 맵 로테이션, 플러그인도 그대로 유지돼요.",
+    "willCopy": "서버 파일이 이 컴퓨터로 복사되고(약 {{size}}), 그 뒤로는 Loner-Strike가 머신과 계속 맞춰 둬요.",
+    "keepsRunning": "복사하는 동안에도 서버는 계속 실행돼요. 플레이어는 눈치채지 못해요.",
+    "thenUpdate": "그다음 이 버전으로 업데이트해요. 아무도 플레이하지 않을 때 저절로 설치되거나(각 서버 ‘상태’ 탭의 ‘아무도 플레이하지 않을 때 자동 업데이트’ 스위치), ‘지금 업데이트’를 누르면 돼요. 업데이트하는 동안 서버가 몇 분 멈춰요.",
+    "wontHappen": "이렇게는 안 돼요",
+    "noNewServers": "새 서버를 만들지 않고, Valve 서버 파일도 다시 받지 않아요.",
+    "noMachineChanges": "지금 머신에서는 아무것도 바뀌지 않아요. 서버도, 서버 파일도, 방화벽도, 다른 프로그램도 그대로예요.",
+    "noMachineChangesOlder": "어떤 서버도 다시 시작하지 않고, 게임 파일과 머신의 방화벽도 그대로예요. 1분 안에 Loner-Strike가 관리하는 다른 머신과 마찬가지로, 서버를 돌리는 데 쓰는 것들(서비스 파일, 도우미 프로그램, 이 버전 파일에 담긴 설정)을 이 버전에 맞춰요. 나머지는 업데이트 때까지 기다려요.",
+    "websiteStays": "머신에 있는 웹사이트 상태 페이지는 지금 그대로 계속 실행돼요. 여기 Loner-Strike는 그걸 바꾸지 않아요.",
+    "aiStays": "머신의 AI 대화와 봇 음성은 그대로 둬요. 여기서 관리하려면 서버 페이지에서 다시 켜세요.",
+    "otherComputer": "다른 컴퓨터의 목록에 아직 이 서버들이 있다면, 그 컴퓨터에서 ‘삭제’가 아니라 ‘이 컴퓨터에서만 제거’(서버의 ‘상태’ 탭)로 빼세요. ‘삭제’는 머신에 있는 서버까지 지워요. 두 컴퓨터에 다 남아 있으면 각자 자기 사본을 보내게 돼요.",
+    "addThem_other": "서버 {{count}}개 추가",
+    "adding": "추가 중…",
+    "lookAgain": "다시 찾기",
+    "copyingTitle_other": "{{host}}에서 서버 {{count}}개 복사 중…",
+    "added_other": "서버 {{count}}개를 추가했어요."
   }
 }

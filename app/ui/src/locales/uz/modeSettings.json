@@ -191,6 +191,16 @@
       "4": "Bo‘rttirilgan"
     }
   },
+  "gm_women": {
+    "name": "Erkaklar va ayollar",
+    "options": {
+      "0": "Hammasi erkak",
+      "1": "Asosan erkaklar",
+      "2": "Ba’zilari ayol",
+      "3": "Yarmi-yarmi",
+      "4": "Hammasi ayol"
+    }
+  },
   "gm_hb_hold": {
     "name": "Botlar burchak ushlaydi",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Doimiylar va klan teglari",
       "1": "Klassik CZ nomlari"
+    }
+  },
+  "gm_memory": {
+    "name": "Botlar sizni eslaydi",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "gm_trail": {
+    "name": "Reja izi",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Gapirish yoki yozish",
+    "options": {
+      "0": "Doim yozadi",
+      "1": "Asosan yozadi",
+      "2": "Ba’zan gapiradi",
+      "3": "Pablikdagidek",
+      "4": "Asosan gapiradi",
+      "5": "Doim gapiradi"
+    }
+  },
+  "gm_micspam": {
+    "name": "Mikrofon spammerlari",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Nechta bot",
+    "options": {
+      "0": "Kam",
+      "1": "Ba’zilari",
+      "2": "Ko‘p"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Qanchalik tez-tez qo‘yadi",
+    "options": {
+      "0": "Vaqti-vaqti bilan",
+      "1": "Tez-tez",
+      "2": "To‘xtovsiz"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Mikrofonda musiqa",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Ovoz spami",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "O‘chiq"
     }
   },
+  "gm_voice_heard": {
+    "name": "Botlar eshitganini ko‘rsatish",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Botlar buyruqqa bo‘ysunadi",
     "options": {
@@ -390,6 +469,14 @@
       "1": "O‘z bilganicha",
       "2": "Ko‘pincha",
       "3": "Doim"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "Botlar taktikadan foydalanadi",
+    "options": {
+      "0": "Hech qachon",
+      "1": "Ba’zan",
+      "2": "Doim"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Uzun"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Ultimate qulfi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "5 s",
+      "2": "15 s",
+      "3": "30 s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "O‘lganda xarid",
+    "options": {
+      "0": "Ha",
+      "1": "Yo‘q"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Do‘kon qayerda ishlaydi",
+    "options": {
+      "0": "Istalgan joyda",
+      "1": "Faqat xarid zonasida"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "HE granata limiti",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Raundda bitta HE"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Botlar buyum sotib oladi",
     "options": {
@@ -660,12 +777,91 @@
       "2": "Ikkita"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Berkinuvchilarga HE granata",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Bitta",
+      "2": "Ikkita"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Berkinuvchilarga tutun granatasi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Bitta",
+      "2": "Ikkita"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Ovozsiz qadamlar",
+    "options": {
+      "0": "Hech kim",
+      "1": "Berkinuvchilar",
+      "2": "Qidiruvchilar",
+      "3": "Hamma"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Qo‘nishda sekinlashmaslik",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
   "hns_semiclip": {
     "name": "O‘yinchilar orasidan o‘tish",
     "options": {
       "0": "O‘chiq",
       "1": "Jamoadoshlar",
       "2": "Hamma"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boshga chiqish (boost)",
+    "options": {
+      "0": "Mumkin",
+      "1": "Jamoadoshlarga emas",
+      "2": "Hech kimga emas"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Qidiruvchilar kesishi",
+    "options": {
+      "0": "3 mag‘lubiyatdan keyin",
+      "1": "5 mag‘lubiyatdan keyin",
+      "2": "Hech qachon"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Jamoalar almashuvi",
+    "options": {
+      "0": "Qidiruvchilar yutganda",
+      "1": "Har 3 raundda",
+      "2": "Har 5 raundda",
+      "3": "Har 10 raundda"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Karta eshiklari",
+    "options": {
+      "0": "Olib tashlangan",
+      "1": "Qoldirilgan"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Oyna va ventilyatsiya",
+    "options": {
+      "0": "Olib tashlangan",
+      "1": "Qoldirilgan"
+    }
+  },
+  "hns_lights": {
+    "name": "Karta yorug‘ligi",
+    "options": {
+      "0": "Oddiy",
+      "1": "Xira",
+      "2": "Qorong‘i"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "O‘chiq"
     }
   },
+  "pbr_gunmode": {
+    "name": "Asosiy qurol",
+    "options": {
+      "0": "Menyudan tanlash",
+      "1": "Fraglar uchun",
+      "2": "Tasodifiy"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Spawn himoyasi",
+    "options": {
+      "0": "O‘chiq",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Bo‘yoq granatasi",
+    "options": {
+      "0": "Ha",
+      "1": "Yo‘q"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Tutun granatasi",
+    "options": {
+      "0": "Ha",
+      "1": "Yo‘q"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Sprint chidamliligi",
+    "options": {
+      "0": "Qisqa",
+      "1": "Oddiy",
+      "2": "Uzun"
+    }
+  },
   "kz_hook_prize": {
     "name": "Tugatgach hook",
     "options": {
@@ -689,8 +937,71 @@
       "1": "O‘chiq"
     }
   },
+  "kz_checkpoints": {
+    "name": "Chekpointlar",
+    "options": {
+      "0": "Mumkin",
+      "1": "O‘chiq (faqat pro yugurishlar)"
+    }
+  },
+  "kz_pause": {
+    "name": "Yugurish paytida pauza",
+    "options": {
+      "0": "Mumkin",
+      "1": "O‘chiq"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Pauzada noclip",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Hook tezligi",
+    "options": {
+      "0": "Sekin (klassik)",
+      "1": "Oddiy",
+      "2": "Tez"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Tirmashuvchilar orasidan o‘tish",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Spawnda menyu",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Boshqa qurollar",
+    "options": {
+      "0": "Mumkin",
+      "1": "O‘chiq"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Taymer ko‘rinishi",
+    "options": {
+      "0": "Raund taymeri",
+      "1": "HUD",
+      "2": "O‘chiq"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Qo‘shimcha jonlar"
+    "name": "Qo‘shimcha jonlar",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Fraglar uchun",
+      "2": "Fraglar va T g‘alabalari"
+    }
   },
   "lst_waves": {
     "name": "To‘lqinlar",
@@ -710,6 +1021,14 @@
       "3": "Dahshat"
     }
   },
+  "lst_fliers": {
+    "name": "Uchuvchi maxluqlar",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Jadval bo‘yicha",
+      "2": "Ertaroq"
+    }
+  },
   "lst_revive": {
     "name": "Tiriltirish vaqti",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 s",
       "2": "30 s",
       "3": "60 s"
+    }
+  },
+  "lst_prepare": {
+    "name": "Tayyorgarlik vaqti",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "lst_break": {
+    "name": "To‘lqinlar orasidagi tanaffus",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "30 s",
+      "3": "45 s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Har to‘lqin uchun pul",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Yordam yuklari",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Har to‘lqinda",
+      "2": "Har 2 to‘lqinda",
+      "3": "Har 3 to‘lqinda"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Do‘kon narxlari",
+    "options": {
+      "0": "Yarim",
+      "1": "Oddiy",
+      "2": "1,5x",
+      "3": "Ikki barobar"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Bir vaqtdagi dushmanlar",
+    "options": {
+      "0": "Avto",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Faqat botlar bilan himoya",
+    "options": {
+      "0": "Odamni kutish",
+      "1": "Botlar baribir o‘ynaydi"
+    }
+  },
+  "lst_he_carry": {
+    "name": "Ko‘tariladigan HE granatalar",
+    "options": {
+      "0": "1 (o‘yinniki)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Ko‘tariladigan fleshkalar",
+    "options": {
+      "0": "2 (o‘yinniki)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Ko‘tariladigan tutun granatalari",
+    "options": {
+      "0": "1 (o‘yinniki)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 s",
       "2": "40 s",
       "3": "90 s"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Zonaning birinchi torayishi",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "br_drops": {
+    "name": "Yordam yuklari",
+    "options": {
+      "0": "Yo‘q",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Boshlanish",
+    "options": {
+      "0": "Osmondan tushish",
+      "1": "Yerda"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "O‘q",
+    "options": {
+      "0": "Kam",
+      "1": "Oddiy"
+    }
+  },
+  "ls_death_crates": {
+    "name": "O‘lim yashiklari",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "br_wait_human": {
+    "name": "Faqat botli o‘yinlar",
+    "options": {
+      "0": "Odamni kutish",
+      "1": "Botlar baribir o‘ynaydi"
+    }
+  },
+  "br_lobby": {
+    "name": "Otryad lobbisi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_bleed": {
+    "name": "Qon yo‘qotish vaqti",
+    "options": {
+      "0": "Yiqitish yo‘q",
+      "1": "30 s",
+      "2": "45 s",
+      "3": "60 s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Otryad ichida FF",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Ha"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "T yiqilishdan zarar olmaydi",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "kill buyrug‘i",
+    "options": {
+      "0": "Bloklangan",
+      "1": "Mumkin"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Yuguruvchilar orasidan o‘tish",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot tuzoq ishga tushiradi",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 s"
     }
   },
+  "bb_prep_time": {
+    "name": "Tayyorgarlik vaqti",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "60 s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Bitta quruvchiga bloklar",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Cheklovsiz"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Bot zombi klasslari",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Hammasi"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Bot quruvchi zarari",
+    "options": {
+      "0": "1x",
+      "1": "1,5x",
+      "2": "2,5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Har bazaga botlar",
+    "options": {
+      "0": "Cheklovsiz",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Botlar baza quradi",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Botlar ikkiga bo‘linadi",
+    "options": {
+      "0": "4 ta bot",
+      "1": "6 ta bot",
+      "2": "8 ta bot",
+      "3": "Hech qachon"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Botlar saqlangan bazalarni quradi",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Qurol va klasslar ochilishi",
+    "options": {
+      "0": "Klassik",
+      "1": "Tezroq",
+      "2": "Hammasi ochiq"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Yo‘q",
       "1": "Ha"
+    }
+  },
+  "sj_kick": {
+    "name": "Zarba kuchi",
+    "options": {
+      "0": "Yumshoq",
+      "1": "Oddiy",
+      "2": "Kuchli",
+      "3": "Juda kuchli"
+    }
+  },
+  "sj_reset": {
+    "name": "Erkin to‘p qaytishi",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Darvoza qo‘riqlash radiusi",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Kichik",
+      "2": "Oddiy",
+      "3": "Katta"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "XP saqlash",
+    "options": {
+      "0": "Saqlanadi",
+      "1": "Faqat shu karta"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Eng yuqori daraja qahramonlari limiti",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Eng yuqori darajangizda 1 ta",
+      "2": "Eng yuqori darajangizda 2 ta"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Tirikligida qahramonni tashlash",
+    "options": {
+      "0": "Mumkin",
+      "1": "Faqat o‘lganda"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "Quvib yetish uchun XP",
+    "options": {
+      "0": "Faqat past darajalar",
+      "1": "O‘chiq"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "Vazifa uchun XP",
+    "options": {
+      "0": "O‘chiq",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Headshot XP bonusi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "1,5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Botlar kuch ishlatadi",
     "options": {
       "0": "Yoqiq",
       "1": "O‘chiq"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Botlarning kuch tugmasi kechikishi",
+    "options": {
+      "0": "1 s",
+      "1": "3 s",
+      "2": "6 s"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 s"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Yashiklar sinishi",
+    "options": {
+      "0": "Tegganda (yashiklar)",
+      "1": "Tegganda (hamma sinadiganlar)",
+      "2": "Faqat o‘q tekkanda"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "O‘lgan joyda respawn",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Slipstream",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Muz granatasi muzlatish vaqti",
+    "options": {
+      "0": "2 s",
+      "1": "4 s",
+      "2": "6 s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Muz otganning o‘ziga ham tegadi",
+    "options": {
+      "0": "Ha",
+      "1": "Yo‘q"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Zombi joni",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (klassik ZE)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "6 o‘yinchiga 1 ta",
       "1": "8 o‘yinchiga 1 ta",
       "2": "12 o‘yinchiga 1 ta"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Zombi tezligi",
+    "options": {
+      "0": "250 (pichoq bilan)",
+      "1": "280",
+      "2": "320 (klassik ZE)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Odamlar tezlik bonusi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "+10",
+      "2": "+20 (klassik ZE)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "Birinchi zombilar joni",
+    "options": {
+      "0": "Zombilarnikidan 2 barobar",
+      "1": "15000 (klassik ZE)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "Birinchi zombilarni ushlab turish",
+    "options": {
+      "0": "O‘chiq",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Kech kirganlar zombi bo‘ladi",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Cho‘kkalaganda itarilish",
+    "options": {
+      "0": "To‘liq",
+      "1": "0,5x",
+      "2": "0,25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Zombi gravitatsiyasi",
+    "options": {
+      "0": "Oddiy",
+      "1": "0,8 (klassik ZE)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Odamlar joni",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (klassik ZE)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Odamlar zirh sotib oladi",
+    "options": {
+      "0": "O‘chiq (klassik ZE)",
+      "1": "Yoqiq"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "5-slotda davolash buyumlari",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq (faqat F va menyu)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Yoqiq (yurmaydi, otmaydi)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Botlar transport haydaydi",
+    "options": {
+      "0": "Hech qachon",
+      "1": "Ba’zan",
+      "2": "Imkon bo‘lganda"
+    }
+  },
   "mp_roundtime": {
     "name": "Raund vaqti",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Cheklovsiz"
     }
   },
+  "mp_tkpunish": {
+    "name": "Timkill uchun jazo",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "mp_autokick": {
+    "name": "AFK va timkillerlarni kik qilish",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 s",
       "2": "3 s",
       "3": "5 s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "O‘lganlar kimni kuzatadi",
+    "options": {
+      "0": "Hammani",
+      "1": "O‘z jamoasini",
+      "2": "O‘z jamoasini, birinchi shaxsdan"
+    }
+  },
+  "sv_alltalk": {
+    "name": "All talk",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Fonarlar",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "G‘alabalar limiti",
+    "options": {
+      "0": "Yo‘q",
+      "1": "8 g‘alaba",
+      "2": "16 g‘alaba"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "O‘chiq"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Transport janglari",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "Garovdagilar AI’si",
+    "options": {
+      "0": "Condition Zero",
+      "1": "Klassik 1.6"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bomba va garovdagilar",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Ha",
       "1": "Yo‘q"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Zirh",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Kevlar",
+      "2": "Kevlar + dubulg‘a"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Bepul fleshka",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Ha"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Bepul tutun granatasi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Ha"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Yo‘q"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Botlar granata darajasini o‘tkazib yuboradi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Ha"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Har qurolga frag",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Ha",
       "1": "Yo‘q"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Kech kirganlar boshlaydi",
+    "options": {
+      "0": "1-daraja",
+      "1": "O‘rtacha daraja",
+      "2": "Eng past daraja"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Yangi granatagacha",
+    "options": {
+      "0": "O‘chiq",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Zirh",
+    "options": {
+      "0": "Yo‘q",
+      "1": "Kevlar + dubulg‘a"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP’da bitta o‘q",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Uchlik bonus",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "O‘z-o‘zini o‘ldirsa daraja tushadi",
+    "options": {
+      "0": "Ha",
+      "1": "Yo‘q"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Bitta kartada o‘yinlar",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Pichoq darajasi fraglari",
+    "options": {
+      "0": "Uchdan biri",
+      "1": "Yarmi",
+      "2": "Hammasi"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Granata darajasi fraglari",
+    "options": {
+      "0": "Uchdan biri",
+      "1": "Yarmi",
+      "2": "Hammasi"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "O‘chiq"
     }
   },
+  "zp_knockback": {
+    "name": "Itarilish",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Yoqiq"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Zombi sakrashi",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Barcha zombilar",
+      "2": "Birinchi zombi",
+      "3": "Oxirgi zombi"
+    }
+  },
+  "zp_delay": {
+    "name": "Infeksiyagacha",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Qo‘shimcha buyumlar",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Zombi klasslari",
+    "options": {
+      "0": "Yoqiq",
+      "1": "O‘chiq"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Oxirgi odamga bonus HP",
+    "options": {
+      "0": "Yo‘q",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Zombilar oladigan zarar",
+    "options": {
+      "0": "Yarmi",
+      "1": "75% (odatiy)",
+      "2": "To‘liq"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Bitta ammo pack uchun zarar",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "O‘chiq"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Odamlarga cheksiz o‘q",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Zaxira o‘q",
+      "2": "Qayta o‘qlashsiz"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Eshiklarni olib tashlash",
+    "options": {
+      "0": "Qoldirish",
+      "1": "Aylanadiganlarini",
+      "2": "Hammasini"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Infeksiyagacha",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "30 s"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Respawn kechikishi",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "Birinchi zombi joni",
+    "options": {
+      "0": "Oddiy",
+      "1": "Ikki barobar",
+      "2": "Uch barobar"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Zombi sakrashi",
+    "options": {
+      "0": "O‘chiq",
+      "1": "Barcha zombilar",
+      "2": "Birinchi zombi",
+      "3": "Oxirgi zombi"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "G‘alaba uchun ammo pack",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Bitta ammo pack uchun zarar",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Qurol menyusi vaqti",
+    "options": {
+      "0": "15 s",
+      "1": "25 s",
+      "2": "60 s"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Zombilarning tungi ko‘rishi",
+    "options": {
+      "0": "Avtomatik yoqiq",
+      "1": "Inventarda",
+      "2": "Yo‘q"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Odamlar zirhi",
+    "options": {
+      "0": "Yo‘q",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Muzlatuvchi granata vaqti",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
   "gm_weapons": {
     "name": "Qurollar",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Oddiy",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Eng yuqori tezlik",
+    "options": {
+      "0": "Oddiy",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

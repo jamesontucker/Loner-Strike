@@ -804,3 +804,4 @@ tabs, sentences, server.json, Studio nodes, loner_bp.txt. Inflect like any noun.
 - Downloads & features: order model / phrase matcher → **modelo de ordens / reconhecedor de frases**; speech model → **modelo de fala**; written line (AI fallback) → **fala escrita**; graphics card / threads / cores → **placa de vídeo / threads / núcleos**
 - Mode groups (Play list): Weapon only / Survival / Movement / Party → **Uma arma só / Sobrevivência / Movimento / Festa**; Steam Deck View button → **botão Exibir**, Edit Layout → **Editar layout**, D-pad → **Direcional**
 - Studio send dialogs (Weapon, Class, Creature Studio) → **Enviar** (Enviando, Enviado), as the shipped Creature Studio and upload = enviar (lead)
+- (top-up) Add existing servers: nav Add one you already run → **Adicionar um que você já roda**; Remove from this computer only → **Remover só deste computador**; adopt (servers) = adicionar (servidores de uma máquina); start option (server) = opção de inicialização

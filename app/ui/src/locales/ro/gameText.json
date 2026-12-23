@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor și altele",
     "ze": "Oamenii fug spre scăpare, zombii îi vânează",
     "race": "Hărți de karting și curse: până la finish sau pe ture, clasamentul pe HUD",
+    "deathrace": "Curse pe hărțile deathrace_: lăzi, lăzile morții, primul la butonul de final",
     "shero": "Crești în nivel și alegi supereroi; XP-ul se salvează",
     "laststand": "Apără baza de valuri de creaturi",
     "br": "Ia loot, rezistă zonei care se strânge, rămâi ultimul în picioare",
     "br_duo": "Battle Royale în doi: dacă ești doborât, te ridică partenerul",
-    "br_squads": "Battle Royale în echipe de patru: faceți echipă în lobby"
+    "br_squads": "Battle Royale în echipe de patru: faceți echipă în lobby",
+    "practice": "Exerciții: grenade, aim, prefire, retake-uri, execute-uri"
   },
   "modeNames": {
     "classic": "Clasic",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Curse",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Ultima rezistență",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duo",
-    "br_squads": "Battle Royale: Echipe de 4"
+    "br_squads": "Battle Royale: Echipe de 4",
+    "practice": "Antrenament"
   },
   "addons": {
     "hook": {

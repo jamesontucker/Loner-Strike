@@ -128,7 +128,8 @@
     "sharedWithYou": "bendrinamas su tavimi",
     "admin": "Adminas",
     "moderator": "Moderatorius",
-    "new": "Naujas serveris"
+    "new": "Naujas serveris",
+    "addExisting": "Pridėti jau veikiantį savo serverį"
   },
   "tools": {
     "overview": "Apžvalga",

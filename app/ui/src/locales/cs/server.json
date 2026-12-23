@@ -19,6 +19,26 @@
     "thatHasCharactersTheGames": "Obsahuje znaky, které konzole hry nepřijme.",
     "theGameDidntAcceptLoner": "Hra nepřijala heslo konzole Loner-Strike. Jednou restartuj mapu."
   },
+  "adopt": {
+    "aiNotTaken": "{{name}}: na stroji běží AI konverzace nebo hlasy botů. Jestli je chceš, zapni je znovu na stránce serveru; do té doby zůstanou, jak jsou.",
+    "alreadyAdded": "Už je mezi tvými servery.",
+    "copyBroke": "Kopírování ze stroje se přerušilo ({{reason}}). Zkus to znovu.",
+    "copying": "Kopírování serveru {{name}} z {{host}} ({{size}})",
+    "couldntLookOnMachine": "Na stroji se nepodařilo hledat servery ({{details}}).",
+    "couldntSaveCopy": "Kopii serveru se nepodařilo uložit na tento počítač ({{reason}}).",
+    "filesLeftOut": "{{name}}: některé soubory se sem nezkopírovaly ({{count}}: logy, dema, hodně velké soubory nebo názvy, které tento počítač neumí použít). Zůstávají na stroji, jak jsou.",
+    "folderThere": "Ve složce serverů na tomto počítači už je složka s názvem {{id}}.",
+    "forgetOnlyRemote": "Jen z tohoto počítače jde odebrat pouze server na linuxovém stroji.",
+    "idTaken": "Jiný tvůj server, {{name}}, má stejné ID ({{id}}), takže tenhle nejde přidat.",
+    "noPort": "Jeho služba neuvádí, jaký port používá.",
+    "noPython": "Na stroji chybí python3, který hledání serverů potřebuje. Nainstaluj ho (sudo apt install python3) a zkus to znovu.",
+    "noRecord": "Záznam Loner-Strike o tom, co je nainstalované, není v jeho složce, takže ho odsud nejde aktualizovat.",
+    "notCounterStrike": "Není to server Counter-Strike 1.6 ani Condition Zero.",
+    "notThereNow": "Server {{id}} už na stroji není.",
+    "optionLeftOut": "{{name}}: spouštěcí volba {{option}} se nezachová (aplikace ji neumí použít jako spouštěcí volbu).",
+    "pickOne": "Vyber aspoň jeden server k přidání.",
+    "tooBig": "Jeho složka je prázdná nebo moc velká na zkopírování sem."
+  },
   "appApi": {
     "checkForUpdatesFirst": "Nejdřív zkontroluj aktualizace.",
     "closeCounterStrikeComputer": "Zavři Counter-Strike na počítači a pak spusť hru.",
@@ -761,7 +781,7 @@
   "downloads": {
     "cantCancel": "Tohle stahování tady zrušit nejde.",
     "couldntDownload": "{{what}} se nepodařilo stáhnout ({{reason}}). Dokud je Loner-Strike otevřený, zkouší to sám znovu.",
-    "lowOnSpace": "Málo místa: tohle potřebuje {{need}} volného místa ({{place}}), volných je {{free}}. Uvolni místo a samo to pokračuje.",
+    "lowOnSpace": "Málo místa: tohle potřebuje {{need}} volného místa na {{place}}, volných je {{free}}. Uvolni místo a samo to pokračuje.",
     "stillStopping": "Stahování ({{what}}) se pořád zastavuje. Zkus to znovu za minutu."
   },
   "editor": {
@@ -1097,7 +1117,7 @@
     "unknownServer": "Neznámý server."
   },
   "features": {
-    "setupNeedsSpace": "Instalace potřebuje pro soubory hry asi {{need}} volného místa ({{place}}) a volných je {{free}}. Uvolni místo a zkus to znovu."
+    "setupNeedsSpace": "Instalace potřebuje pro soubory hry asi {{need}} volného místa na {{place}} a volných je {{free}}. Uvolni místo a zkus to znovu."
   },
   "firewall": {
     "addFailed": "Systém Windows pravidlo firewallu nepřidal. Server se i tak spustí; když se Windows zeptají na „Loner-Strike game server“, je to tento server: klikni na „Povolit přístup“.",
@@ -2323,8 +2343,8 @@
       "plain": "Tahle třída se hraje jako běžný hráč: dej jí něco vlastního.",
       "refused": "Obsahuje znaky, které konzole hry nebere.",
       "remoteServer": "Tenhle server je na jiném počítači: pošli na něj svoje třídy.",
-      "removeUsed": "Neodebráno: {{name}} se pořád používá ({{users}}{{s}}). Nejdřív to tam odeber.",
-      "removeUsedMany": "Neuloženo: {{names}} se pořád používají ({{users}}{{s}}). Nejdřív je tam odeber, nebo třídu ponech.",
+      "removeUsed": "Neodebráno: třída {{name}} se pořád používá ({{users}}). Nejdřív ji odtamtud odeber.",
+      "removeUsedMany": "Neuloženo: třídy {{names}} se pořád používají ({{users}}). Nejdřív je odtamtud odeber, nebo třídu ponech.",
       "removed": "Odebráno: {{name}}.",
       "saved": "Uloženo. Nové třídy a modely se načtou s další mapou.",
       "savedOne": "Uloženo: {{name}}. Načte se s další mapou.",
@@ -2365,7 +2385,7 @@
         "notTheirs": "Název {{name}} neodpovídá tomu, kdo to sdílel: nenainstalovalo se to.",
         "remixFull": "Na kopii není místo (hra vezme nejvýš {{max}}). Nejdřív jednu třídu odeber.",
         "remixed": "Vytvořena třída {{name}}, tvoje kopie třídy {{from}}. Sdílej ji, až ji uděláš po svém.",
-        "stillUsed": "Neodebráno: jeho třídy se pořád používají ({{users}}{{s}}). Nejdřív odeber nebo změň: {{that}}.",
+        "stillUsed": "Neodebráno: jeho třídy se pořád používají ({{users}}). Nejdřív odeber nebo změň to, co je používá.",
         "tooMany": "Nenainstalováno: s tímhle by hra měla víc tříd, než vezme (nejvýš {{max}}, teď {{have}}). Nejdřív nějaké odeber."
       },
       "sharedPrefix": "Neuloženo: názvy jako {{name}} (gb, číslo a _) jsou pro třídy z komunity. Vyber jiný název.",

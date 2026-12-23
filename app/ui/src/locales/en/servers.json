@@ -910,7 +910,7 @@
     "willList": "They join your servers here with the same names, ports and ids, and keep their settings, admins, passwords, map rotations and plugins.",
     "willCopy": "Their files are copied to this computer (about {{size}}), which Loner-Strike keeps in step with the machine from then on.",
     "keepsRunning": "They keep running while they're copied. Players don't notice.",
-    "thenUpdate": "Then the update to this version: it goes in by itself when nobody's playing (Auto update on each server's Overview), or press Update now. It stops the server for a few minutes.",
+    "thenUpdate": "Then the update to this version: it goes in by itself when nobody's playing (the Update by itself when nobody's playing switch on each server's Health tab), or press Update now. It stops the server for a few minutes.",
     "wontHappen": "What doesn't happen",
     "noNewServers": "No new servers are made, and Valve's server isn't downloaded again.",
     "noMachineChanges": "Nothing on the machine changes now: not the servers, their files, its firewall or its other programs.",

@@ -726,18 +726,18 @@
   "irc": {
     "start": {
       "0": "Agora conversando em #{{chan}}",
-      "1": "O tópico é \"scrim essa semana vs sauna rush. partida domingo vs night shift. CHEGUEM NA HORA (nap)\"",
+      "1": "O tópico é \"scrim essa semana vs {{scrim}}. partida domingo vs {{match}}. CHEGUEM NA HORA ({{late}})\"",
       "2": "quem fica mudando a senha do server",
       "3": "eu. esqueci entao fiz uma nova",
       "4": "qual eh a nova",
       "5": "esqueci",
       "6": "ta no topico fixo do forum",
       "7": "na beta nao precisava de senha",
-      "8": "Sable entrou",
+      "8": "{{name}} entrou",
       "9": "foi mal o atraso",
       "10": "o treino eh amanha",
       "11": "entao cheguei cedo",
-      "12": "a gente tem plano pro night shift?",
+      "12": "a gente tem plano contra {{match}}?",
       "13": "tem. atirar neles"
     },
     "scrimChan": {
@@ -1696,8 +1696,8 @@
       "group": "Você caiu na fase de grupos."
     },
     "irc": {
-      "cupIn": "a gente ta na {{cup}}!! quatro clãs, o campeão vai pro mundial",
-      "flyOut": "MUNDIAL. a gente vai. alguem acha os passaportes",
+      "cupIn": "a gente ta na {{cup}}!! quatro clãs, quem ganhar viaja pro {{worldLan}}",
+      "flyOut": "A GENTE VAI. {{worldLan}}!! alguem acha os passaportes",
       "cupDone": {
         "won": "GANHAMOS A {{cup}}!!! ${{prize}}, um troféu e uma passagem de avião",
         "final": "perdemos a final da {{cup}}. mas ${{prize}}. gg",
@@ -5007,6 +5007,8 @@
     "history": "Paradas",
     "after": "Depois do round {{round}}",
     "before": "Antes do primeiro round",
+    "tryAfter": "Tentativa {{try}}, depois do round {{round}}",
+    "tryBefore": "Tentativa {{try}}, antes do primeiro round",
     "short": {
       "crash": "o jogo crashou",
       "hang": "o jogo travou",

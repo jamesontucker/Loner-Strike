@@ -726,18 +726,18 @@
   "irc": {
     "start": {
       "0": "Tu tagad esi kanālā #{{chan}}",
-      "1": "Tēma: „skrims sonedel pret sauna rush. macs svetdien pret night shift. NACIET LAIKA (nap)”",
+      "1": "Tēma: „skrims sonedel pret {{scrim}}. macs svetdien pret {{match}}. NACIET LAIKA ({{late}})”",
       "2": "kurs visu laiku maina servera paroli",
       "3": "es. aizmirsu un uztaisiju jaunu",
       "4": "un kada ir jauna",
       "5": "aizmirsu",
       "6": "ta ir foruma piespraustaja tema",
       "7": "beta nekadas paroles nevajadzeja",
-      "8": "Sable pievienojās kanālam",
+      "8": "{{name}} pievienojās kanālam",
       "9": "sorry ka nokavejos",
       "10": "trenins ir rit",
       "11": "nu tad esmu agri",
-      "12": "mums ir plans pret night shift?",
+      "12": "mums ir plans pret {{match}}?",
       "13": "ja. nosaujam vinus"
     },
     "scrimChan": {
@@ -1696,8 +1696,8 @@
       "group": "Tavs klans izkrita grupās."
     },
     "irc": {
-      "cupIn": "mes tikam uz {{cup}}!! cetri klani, uzvaretajs lido uz pasaules finalu",
-      "flyOut": "PASAULES FINALS. mes braucam. lai kads atrod pases",
+      "cupIn": "mes tikam uz {{cup}}!! cetri klani, uzvaretajs lido uz {{worldLan}}",
+      "flyOut": "MES BRAUCAM. uz {{worldLan}}!! lai kads atrod pases",
       "cupDone": {
         "won": "MES IZCINIJAM {{cup}}!!! ${{prize}} un trofeja, un lidmasinas bilete",
         "final": "zaudejam {{cup}} finala. bet ${{prize}}. gg",
@@ -5007,6 +5007,8 @@
     "history": "Apstāšanās",
     "after": "Pēc {{round}}. raunda",
     "before": "Pirms pirmā raunda",
+    "tryAfter": "Mēģinājums {{try}}, pēc {{round}}. raunda",
+    "tryBefore": "Mēģinājums {{try}}, pirms pirmā raunda",
     "short": {
       "crash": "spēle avarēja",
       "hang": "spēle sastinga",

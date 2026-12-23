@@ -719,18 +719,18 @@
   "irc": {
     "start": {
       "0": "Tu parles maintenant sur #{{chan}}",
-      "1": "Le topic est : « scrim cette semaine vs sauna rush. match dimanche vs night shift. SOYEZ À L'HEURE (nap) »",
+      "1": "Le topic est : « scrim cette semaine vs {{scrim}}. match dimanche vs {{match}}. SOYEZ À L'HEURE ({{late}}) »",
       "2": "qui change sans arrêt le mdp du serveur",
       "3": "moi. je l'avais oublié donc j'en ai mis un nouveau",
       "4": "c'est quoi le nouveau",
       "5": "oublié",
       "6": "il est dans le post épinglé du forum",
       "7": "la beta avait pas besoin de mdp",
-      "8": "Sable a rejoint",
+      "8": "{{name}} a rejoint",
       "9": "dsl jsuis en retard",
       "10": "l'entraînement c'est demain",
       "11": "alors jsuis en avance",
-      "12": "on a un plan contre night shift",
+      "12": "on a un plan contre {{match}}",
       "13": "oui. on leur tire dessus"
     },
     "scrimChan": {
@@ -1685,8 +1685,8 @@
       "group": "Élimination en phase de groupes."
     },
     "irc": {
-      "cupIn": "on est dans la {{cup}} !! quatre clans, le gagnant part aux mondiaux",
-      "flyOut": "LES MONDIAUX. on y va. que quelqu'un trouve les passeports",
+      "cupIn": "on est dans la {{cup}} !! quatre clans, le gagnant part à la LAN {{worldLan}}",
+      "flyOut": "ON Y VA. la LAN {{worldLan}} !! que quelqu'un trouve les passeports",
       "cupDone": {
         "won": "ON A GAGNÉ LA {{cup}} !!! ${{prize}}, un trophée et un billet d'avion",
         "final": "perdu la finale de la {{cup}}. ${{prize}} quand même. gg",
@@ -4946,6 +4946,8 @@
     "history": "Arrêts",
     "after": "Après le round {{round}}",
     "before": "Avant le premier round",
+    "tryAfter": "Essai {{try}}, après le round {{round}}",
+    "tryBefore": "Essai {{try}}, avant le premier round",
     "short": {
       "crash": "le jeu a planté",
       "hang": "le jeu s'est figé",

@@ -598,3 +598,5 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | GMS corrections (game-01 v1) | Silent footsteps values किसी के नहीं\|छिपने वालों के\|ढूँढने वालों के\|सबके · Flying creatures Earlier = जल्दी (not पहले से) · Bots use saved bases बॉट सहेजे गए बेस इस्तेमाल करें | replaces those parts of the GMS rows above | game-01 v1
 | Winner (node pin) | विजेता | as the shipped catalog (event~round_ended, score~end_round); never विनर | nodes-01 v1
 | decal (correction of the rust-01 and app-04 डेकल rows, lead 16:40) | डेकल | shipped spelling; never डेकल/डिकल | app-03 v2
+
+| Add existing / adopt servers (top-up t7) | Remove from this computer only “सिर्फ़ इस कंप्यूटर से हटाएँ” · Look for servers सर्वर खोजें · Look again फिर से खोजें · attempt (career stop.try*) कोशिश {{try}} | | app-01 |

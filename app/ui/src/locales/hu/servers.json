@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Eltávolítod a(z) „{{name}}” szervert a Loner-Strike-ból? A mappája a helyén marad.",
     "deleteStopsItAndDeletes": "Törlöd a(z) „{{name}}” szervert? Leállítja, és törli a mappáját itt: {{host}}. Maga a gép tovább fut (és pénzbe kerül) a szolgáltatódnál, amíg ott nem törlöd.",
-    "deleteItsFolderMapsSettings": "Törlöd a(z) „{{name}}” szervert? A mappája, a pályái, a beállításai és az adminjai törlődnek. A saját játékodhoz nem nyúl."
+    "deleteItsFolderMapsSettings": "Törlöd a(z) „{{name}}” szervert? A mappája, a pályái, a beállításai és az adminjai törlődnek. A saját játékodhoz nem nyúl.",
+    "removeFromThisComputer": "Csak erről a számítógépről távolítod el a(z) „{{name}}” szervert? A(z) {{host}} gépen ugyanúgy fut tovább, és egy másik számítógép hozzáadhatja a „Meglévő szerver hozzáadása” menüponttal."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Újraépíted a(z) „{{name}}” szervert a nulláról? Minden törlődik a mappájából itt: {{host}} (a beállításai, adminjai, banjai, statisztikái és a hozzáadott pályák), és újra beállítódik úgy, mint amikor létrehoztad. 5–15 percig tart."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Az újratelepítéshez előbb állítsd le a szervert.",
     "reinstallsExtra_one": "Újratelepíti a Metamod-P-t, az AMX Mod X-et, a ReGameDLL-t és a rajta lévő {{count}} extra módot és kiegészítőt. Megjavítja azt a szervert, amelyik nem indul el, vagy elvesztette a modjait. A beállítások, az adminok és a pályák megmaradnak.",
     "reinstallsExtra_other": "Újratelepíti a Metamod-P-t, az AMX Mod X-et, a ReGameDLL-t és a rajta lévő {{count}} extra módot és kiegészítőt. Megjavítja azt a szervert, amelyik nem indul el, vagy elvesztette a modjait. A beállítások, az adminok és a pályák megmaradnak.",
-    "reinstallsBuiltIn": "Újratelepíti a Metamod-P-t, az AMX Mod X-et, a ReGameDLL-t és a beépített módokat. Megjavítja azt a szervert, amelyik nem indul el, vagy elvesztette a modjait. A beállítások, az adminok és a pályák megmaradnak."
+    "reinstallsBuiltIn": "Újratelepíti a Metamod-P-t, az AMX Mod X-et, a ReGameDLL-t és a beépített módokat. Megjavítja azt a szervert, amelyik nem indul el, vagy elvesztette a modjait. A beállítások, az adminok és a pályák megmaradnak.",
+    "removeFromThisComputer": "Eltávolítás csak erről a számítógépről",
+    "removeFromThisComputerText": "Leveszi a szervert ennek a számítógépnek a listájáról, és törli az itteni másolatát. A(z) {{host}} gépen ugyanúgy fut tovább. Másik számítógépen a „Meglévő szerver hozzáadása” menüponttal add hozzá."
   },
   "console": {
     "consoleCopied": "Konzol kimásolva.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "A banok, a pályák és a pluginjaid maradnak, ahogy vannak",
     "serverFolder": "Szervermappa",
     "browse": "Tallózás",
-    "onAMacTheFolder": "Macen a mappának egy CrossOver-bottle-ben kell lennie, hogy futni tudjon. Linux VPS-en lévő szerverhez inkább az „Új szerver” lehetőséget használd.",
+    "onAMacTheFolder": "Macen a mappának egy CrossOver-bottle-ben kell lennie, hogy futni tudjon.",
     "addServer": "Szerver hozzáadása",
     "cancel": "Mégse",
     "addedMoved_one": "Hozzáadva. {{count}} admin és VIP átkerült az „Adminok” oldalra.",
@@ -880,5 +883,48 @@
     "waiting": "Várakozás a Windowsra…",
     "without": "Indítás nélküle",
     "failed": "A Windows nem adta hozzá a tűzfalszabályt. A szerver így is elindul."
+  },
+  "addExisting": {
+    "tip": "Olyan szerver, amit a Loner-Strike már beállított: Linux gépen (másik számítógépről vagy újratelepítés előtt) vagy egy mappában ezen a számítógépen",
+    "whereItRuns": "Hol fut",
+    "onALinuxMachine": "Linux szerver (VPS)",
+    "inAFolderHere": "Mappa ezen a számítógépen"
+  },
+  "adoptServers": {
+    "intro": "Olyan szerverekhez, amelyeket a Loner-Strike egy Linux gépen állított be egy másik számítógépről vagy még az újratelepítés előtt: megkeresi őket ott, és úgy adja hozzá ide, ahogy vannak. Semmit nem állít be újra.",
+    "userInfo": "Az a fiók, amellyel a Loner-Strike belépett, amikor beállította a szervereket (gyakran cs, ubuntu vagy root). A szerverek ennek a fióknak a loner-strike mappájában vannak.",
+    "lookForServers": "Szerverek keresése",
+    "lookingShort": "Keresés…",
+    "looking": "Szerverek keresése itt: {{host}}…",
+    "lookReadsOnly": "Csak olvas: a gépen semmi nem változik.",
+    "couldntLook": "Nem sikerült szervereket keresni a gépen.",
+    "foundOn_one": "{{host}}: {{count}} szerver található",
+    "foundOn_other": "{{host}}: {{count}} szerver található",
+    "noneOn": "{{host}}: nincs Loner-Strike szerver",
+    "noneWhy": "A Loner-Strike ennek a fióknak a loner-strike/servers mappájában keresett lonerstrike szolgáltatással futó szervereket. Ha a szerverek másik fiók alatt futnak, azzal lépj be.",
+    "facts": "{{game}}, port: {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "fut",
+    "stopped": "leállítva",
+    "olderVersion": "Régebbi Loner-Strike készítette: miután hozzáadtad, felajánlja a frissítést erre a verzióra.",
+    "whatHappens": "Mi történik",
+    "willList": "Ugyanazzal a névvel, porttal és azonosítóval kerülnek ide a szervereid közé, és megmaradnak a beállításaik, adminjaik, jelszavaik, pályarotációik és pluginjaik.",
+    "willCopy": "A fájljaik átmásolódnak erre a számítógépre (kb. {{size}}), és innentől a Loner-Strike szinkronban tartja őket a géppel.",
+    "keepsRunning": "Másolás közben is futnak tovább. A játékosok nem vesznek észre semmit.",
+    "thenUpdate": "Ezután jön a frissítés erre a verzióra: magától felmegy, amikor senki nem játszik (a „Magától frissüljön, amikor senki nem játszik” kapcsoló minden szerver Állapot lapján), vagy nyomd meg a „Frissítés most” gombot. Pár percre leállítja a szervert.",
+    "wontHappen": "Mi nem történik",
+    "noNewServers": "Nem készül új szerver, és a Valve szerverét sem tölti le újra.",
+    "noMachineChanges": "Most semmi nem változik a gépen: sem a szerverek, sem a fájljaik, sem a gép tűzfala, sem a többi programja.",
+    "noMachineChangesOlder": "Egyik szerver sem indul újra, a játékfájljaik és a gép tűzfala maradnak, ahogy vannak. Egy percen belül a Loner-Strike ott is erre a verzióra hozza azt, amivel futtatja őket, ahogy minden gépen, amiről gondoskodik: a szolgáltatásfájljaikat, a saját segédprogramjait és a beállításaikat ennek a verziónak a fájljaiban. A többi a frissítésre vár.",
+    "websiteStays": "A gépen lévő weboldalas állapotoldal ugyanúgy fut tovább. Az itteni Loner-Strike nem változtat rajta.",
+    "aiStays": "A gépen az MI-beszélgetés és a bothangok maradnak, ahogy vannak. Kapcsold be őket újra a szerver oldalán, hogy innen kezelhesd őket.",
+    "otherComputer": "Ha egy másik számítógép listáján még ott vannak ezek a szerverek, ott az „Eltávolítás csak erről a számítógépről” gombbal (a szerver Állapot lapján) vedd le őket, ne a „Törlés” gombbal: a „Törlés” a gépen is törli őket. A két számítógép mindegyike a saját másolatát küldené.",
+    "addThem_one": "{{count}} szerver hozzáadása",
+    "addThem_other": "{{count}} szerver hozzáadása",
+    "adding": "Hozzáadás…",
+    "lookAgain": "Keresés újra",
+    "copyingTitle_one": "{{count}} szerver másolása innen: {{host}}…",
+    "copyingTitle_other": "{{count}} szerver másolása innen: {{host}}…",
+    "added_one": "{{count}} szerver hozzáadva.",
+    "added_other": "{{count}} szerver hozzáadva."
   }
 }

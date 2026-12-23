@@ -668,3 +668,4 @@ One word per thing across all 2.0 files (see terms-2.0.md). Append only.
 - (app-05 v2, correction to the app-05 row above) recoil kick in the test range = «ریکویل» (lead 16:42), not «لگد»; stock player there = «بازیکن عادی»; pocket = «کوله».
 - (app-05 v1, correction) recoil kick in the test range = «ریکویل» (lead 16:42), not «لگد»; bounce (range labels) = «کمانه» as nodes-01 «هنگام کمانهٔ پرتابه»; pocket (carried items) = «جیب» as nodes-01 final.
 - (app-05 v1, note on the line above) pocket: the (game/nodes) row says «کوله» but nodes-01 final ships «جیب»; lead to pick one (app-05 range:note.pocket follows the final for now). Stock player «بازیکن عادی» as app-03.
+- (top-up app-01/rust-01) Add existing servers: Add one you already run = «افزودن سروری که از قبل اجرا می‌کنی» (shipped button, nav uses it too); Remove from this computer only = «برداشتن فقط از این کامپیوتر»; Look for servers / Look again = «جست‌وجوی سرورها» / «جست‌وجوی دوباره».

@@ -5,7 +5,8 @@
   "deleteQuestion": {
     "removeFromLonerStrikeIts": "Poistetaanko palvelin ”{{name}}” Loner-Strikesta? Sen kansio jää paikalleen.",
     "deleteStopsItAndDeletes": "Poistetaanko ”{{name}}”? Palvelin pysäytetään ja sen kansio poistetaan koneelta {{host}}. Itse kone jää käyntiin (ja maksaa) palveluntarjoajallasi, kunnes poistat sen siellä.",
-    "deleteItsFolderMapsSettings": "Poistetaanko ”{{name}}”? Sen kansio, kartat, asetukset ja adminit poistetaan. Omaan peliisi ei kosketa."
+    "deleteItsFolderMapsSettings": "Poistetaanko ”{{name}}”? Sen kansio, kartat, asetukset ja adminit poistetaan. Omaan peliisi ei kosketa.",
+    "removeFromThisComputer": "Poistetaanko ”{{name}}” vain tältä tietokoneelta? Se jatkaa pyörimistä koneella {{host}} ennallaan, ja toinen tietokone voi lisätä sen kohdasta ”Lisää olemassa oleva palvelin”."
   },
   "wipeQuestion": {
     "rebuildFromScratchEverythingIn": "Rakennetaanko ”{{name}}” alusta? Kaikki sen kansiossa koneella {{host}} poistetaan (asetukset, adminit, bännit, tilastot ja siihen lisätyt kartat), ja se asennetaan uudelleen kuin silloin, kun teit sen. Kestää 5–15 minuuttia."
@@ -393,7 +394,9 @@
     "stopToReinstall": "Pysäytä palvelin ensin, jotta voit asentaa sen uudelleen.",
     "reinstallsExtra_one": "Asentaa uudelleen Metamod-P:n, AMX Mod X:n, ReGameDLL:n sekä palvelimen {{count}} lisätilan ja lisäosat. Korjaa palvelimen, joka ei käynnisty tai on menettänyt modinsa. Asetukset, adminit ja kartat säilyvät.",
     "reinstallsExtra_other": "Asentaa uudelleen Metamod-P:n, AMX Mod X:n, ReGameDLL:n sekä palvelimen {{count}} lisätilaa ja lisäosat. Korjaa palvelimen, joka ei käynnisty tai on menettänyt modinsa. Asetukset, adminit ja kartat säilyvät.",
-    "reinstallsBuiltIn": "Asentaa uudelleen Metamod-P:n, AMX Mod X:n, ReGameDLL:n ja sisäänrakennetut tilat. Korjaa palvelimen, joka ei käynnisty tai on menettänyt modinsa. Asetukset, adminit ja kartat säilyvät."
+    "reinstallsBuiltIn": "Asentaa uudelleen Metamod-P:n, AMX Mod X:n, ReGameDLL:n ja sisäänrakennetut tilat. Korjaa palvelimen, joka ei käynnisty tai on menettänyt modinsa. Asetukset, adminit ja kartat säilyvät.",
+    "removeFromThisComputer": "Poista vain tältä tietokoneelta",
+    "removeFromThisComputerText": "Poistaa sen tämän tietokoneen listalta ja poistaa tämän tietokoneen kopion siitä. Se jatkaa pyörimistä koneella {{host}} ennallaan. Lisää se toisella tietokoneella kohdasta ”Lisää olemassa oleva palvelin”."
   },
   "console": {
     "consoleCopied": "Konsoli kopioitu.",
@@ -503,7 +506,7 @@
     "bansMapsAndYourPlugins": "Bännit, kartat ja pluginisi jäävät ennalleen",
     "serverFolder": "Palvelinkansio",
     "browse": "Selaa",
-    "onAMacTheFolder": "Macilla kansion täytyy olla CrossOver-”pullon” sisällä, jotta se voi pyöriä. Linux-VPS:llä olevalle palvelimelle käytä sen sijaan ”Uusi palvelin”.",
+    "onAMacTheFolder": "Macilla kansion täytyy olla CrossOver-”pullon” sisällä, jotta se voi pyöriä.",
     "addServer": "Lisää palvelin",
     "cancel": "Peruuta",
     "addedMoved_one": "Lisätty. {{count}} admin tai VIP siirretty ”Adminit”-sivulle.",
@@ -880,5 +883,48 @@
     "waiting": "Odotetaan Windowsia…",
     "without": "Käynnistä ilman",
     "failed": "Windows ei lisännyt palomuurisääntöä. Palvelin käynnistyy silti."
+  },
+  "addExisting": {
+    "tip": "Palvelin, jonka Loner-Strike on jo pystyttänyt: Linux-koneella (tehty toiselta tietokoneelta tai ennen uudelleenasennusta) tai kansiossa tällä tietokoneella",
+    "whereItRuns": "Missä se pyörii",
+    "onALinuxMachine": "Linux-palvelin (VPS)",
+    "inAFolderHere": "Kansio tällä tietokoneella"
+  },
+  "adoptServers": {
+    "intro": "Palvelimille, jotka Loner-Strike pystytti Linux-koneelle toiselta tietokoneelta tai ennen kuin asensit sen uudelleen: se löytää ne sieltä ja lisää ne tänne sellaisinaan. Mitään ei pystytetä uudelleen.",
+    "userInfo": "Tili, jolla Loner-Strike kirjautui sisään pystyttäessään palvelimet (usein cs, ubuntu tai root). Palvelimet ovat tämän tilin loner-strike-kansiossa.",
+    "lookForServers": "Etsi palvelimia",
+    "lookingShort": "Etsitään…",
+    "looking": "Etsitään palvelimia koneelta {{host}}…",
+    "lookReadsOnly": "Vain lukee: koneella ei muutu mitään.",
+    "couldntLook": "Palvelimia ei voitu etsiä koneelta.",
+    "foundOn_one": "Koneelta {{host}} löytyi {{count}} palvelin",
+    "foundOn_other": "Koneelta {{host}} löytyi {{count}} palvelinta",
+    "noneOn": "Koneella {{host}} ei ole Loner-Strike-palvelimia",
+    "noneWhy": "Loner-Strike etsi tämän tilin loner-strike/servers-kansiosta palvelimia, joilla on lonerstrike-palvelu. Jos palvelimet pyörivät toisella tilillä, kirjaudu sisään sillä.",
+    "facts": "{{game}}, portti {{port}}, {{state}}, {{who}}, {{size}}",
+    "running": "käynnissä",
+    "stopped": "pysäytetty",
+    "olderVersion": "Tehty vanhemmalla Loner-Strikella: kun se on lisätty, sille tarjotaan päivitystä tähän versioon.",
+    "whatHappens": "Mitä tapahtuu",
+    "willList": "Ne tulevat tänne palvelimiesi joukkoon samoilla nimillä, porteilla ja tunnuksilla, ja niiden asetukset, adminit, salasanat, karttakierrot ja pluginit säilyvät.",
+    "willCopy": "Niiden tiedostot kopioidaan tälle tietokoneelle (noin {{size}}), ja Loner-Strike pitää ne siitä lähtien samassa tahdissa koneen kanssa.",
+    "keepsRunning": "Ne pyörivät koko kopioinnin ajan. Pelaajat eivät huomaa mitään.",
+    "thenUpdate": "Sitten päivitys tähän versioon: se asentuu itsestään, kun kukaan ei pelaa (kytkin ”Päivitä itsestään, kun kukaan ei pelaa” jokaisen palvelimen Kunto-välilehdellä), tai paina ”Päivitä nyt”. Se pysäyttää palvelimen muutamaksi minuutiksi.",
+    "wontHappen": "Mitä ei tapahdu",
+    "noNewServers": "Uusia palvelimia ei tehdä, eikä Valven palvelinta ladata uudelleen.",
+    "noMachineChanges": "Koneella ei muutu nyt mitään: eivät palvelimet, niiden tiedostot, koneen palomuuri eivätkä sen muut ohjelmat.",
+    "noMachineChangesOlder": "Yhtäkään palvelinta ei käynnistetä uudelleen, ja niiden pelitiedostot ja koneen palomuuri pysyvät ennallaan. Minuutin sisällä Loner-Strike tuo siellä tähän versioon sen, millä se niitä pyörittää, kuten jokaisella koneella, josta se huolehtii: niiden palvelutiedostot, omat apuohjelmansa ja niiden asetukset tämän version tiedostoissa. Muu odottaa päivitystä.",
+    "websiteStays": "Koneella oleva verkkosivun tilasivu pyörii edelleen ennallaan. Täällä oleva Loner-Strike ei muuta sitä.",
+    "aiStays": "Koneen Tekoälykeskustelu ja bottien äänet jätetään ennalleen. Laita ne uudelleen päälle palvelimen sivulta, niin voit hallita niitä täältä.",
+    "otherComputer": "Jos toisella tietokoneella on nämä palvelimet vielä listallaan, poista ne siellä painikkeella ”Poista vain tältä tietokoneelta” (palvelimen Kunto-välilehdellä), älä painikkeella ”Poista”: ”Poista” poistaa ne myös koneelta. Kaksi tietokonetta lähettäisi kumpikin oman kopionsa.",
+    "addThem_one": "Lisää {{count}} palvelin",
+    "addThem_other": "Lisää {{count}} palvelinta",
+    "adding": "Lisätään…",
+    "lookAgain": "Etsi uudelleen",
+    "copyingTitle_one": "Kopioidaan {{count}} palvelin koneelta {{host}}…",
+    "copyingTitle_other": "Kopioidaan {{count}} palvelinta koneelta {{host}}…",
+    "added_one": "{{count}} palvelin lisätty.",
+    "added_other": "{{count}} palvelinta lisätty."
   }
 }

@@ -67,6 +67,9 @@
     "text": "Loner-Strike sa od otvorenia tejto stránky možno aktualizoval, alebo sa prerušilo spojenie."
   },
   "pickedHint": "Vybraná nápoveda",
+  "place": {
+    "thisComputer": "tomto počítači"
+  },
   "playedLately": "Nedávno hrané",
   "preview": "Náhľad",
   "reading": "Čítanie…",
