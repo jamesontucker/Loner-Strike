@@ -236,6 +236,13 @@ test("the overlay window: its key and Back to game go back to the game; a true-f
   await expect(back).toBeVisible();
   // (one line at the overlay's own width: nothing wraps or runs out)
   expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 34)).toBe(true);
+  // its × is always there; the window is told the height of what it shows (no empty space under
+  // the panel: the page has no height of its own) and of its bar
+  await expect(bar.getByRole("button", { name: "Close the overlay" })).toBeVisible();
+  await expect.poll(() => posts.find(([p, b]) => p === "/api/app/overlay" && b && "fit" in b)?.[1]).toMatchObject({ fit: expect.any(Number), bar: expect.any(Number) });
+  const fitted = () => posts.filter(([p, b]) => p === "/api/app/overlay" && b && "fit" in b).at(-1)![1] as { fit: number; bar: number };
+  expect(fitted().bar).toBeLessThanOrEqual(34);
+  await expect.poll(async () => Math.abs(fitted().fit - (await page.locator(".ovroot").evaluate((r) => r.getBoundingClientRect().height)))).toBeLessThanOrEqual(2);
   const closes = () => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { on?: boolean }).on === false).length;
   // the pin: pressed, the bar says Pinned (and still fits on one line); pressed again (Unpin), it
   // closes (overlay.rs set_pin: back to the game, hidden)
@@ -248,6 +255,19 @@ test("the overlay window: its key and Back to game go back to the game; a true-f
   expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 34)).toBe(true);
   await shot(page, "window-pinned");
   await expect(unpin).toHaveAttribute("title", "Unpin: the overlay closes, and you're back in the game");
+  // back in the game (the window loses the focus): only the bar takes clicks (overlay.rs bar_hover),
+  // and it says how to use the overlay and how to close it
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  // (this game's key opens the in-game menu instead, settings.menu: so the bar doesn't offer it)
+  const use = bar.getByRole("button", { name: "Pinned: click here to use it" });
+  await expect(use).toBeVisible();
+  expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1)).toBe(true);
+  await shot(page, "window-pinned-over-game");
+  await use.click();
+  await expect.poll(() => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { on?: boolean }).on === true).length).toBeGreaterThan(0);
+  await bar.getByRole("button", { name: "Close the overlay" }).click();
+  await expect.poll(() => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { close?: boolean }).close === true).length).toBe(1);
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await unpin.click();
   await expect(pin).toHaveAttribute("aria-pressed", "false");
   await expect.poll(() => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { pin?: boolean }).pin === false).length).toBe(1);

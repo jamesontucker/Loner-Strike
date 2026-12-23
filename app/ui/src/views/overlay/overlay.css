@@ -85,7 +85,9 @@
 .pht { display: flex; justify-content: space-between; font-size: 12px; }
 
 /* The overlay window: the panel is the whole window */
-.ovwin { min-height: calc(100vh - 30px); background: var(--bg); }
+/* (no height of its own: the window fits what it shows, overlay.rs fit; room at the bottom for the
+   corner's grip) */
+.ovwin { background: var(--bg); padding-bottom: 14px; }
 .ovwin .ovp { font-size: 15px; box-shadow: none; background: transparent; }
 .ovwin .ovt { display: none; }
 .ovwin .ovtabs { padding: 6px 6px 0; }

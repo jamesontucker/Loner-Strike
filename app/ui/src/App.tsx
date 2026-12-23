@@ -87,8 +87,51 @@ function savedFull() {
   }
 }
 
+/** The overlay window fits what it shows (overlay.rs fit): its height, said again as it changes,
+ *  with room for a menu or a sheet while one is open; and its bar's height (pinned over the game,
+ *  only the bar takes clicks). The whole app asks for a tall window once, then it's yours to size. */
+const FULL_H = 720;
+const MENU_H = 480;
+function useOverlayFit(full: boolean) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = root.current;
+    if (!OVERLAY || !el) return;
+    let last = "";
+    let sized = false;
+    let timer = 0;
+    const send = () => {
+      timer = 0;
+      const bar = Math.ceil(el.querySelector<HTMLElement>(".overlay-bar")?.getBoundingClientRect().height ?? 0);
+      const open = !!document.querySelector('[role="menu"], [aria-modal="true"]');
+      const fit = full ? (sized ? undefined : FULL_H) : Math.max(Math.ceil(el.getBoundingClientRect().height), open ? MENU_H : 0);
+      const now = `${fit ?? ""}:${bar}`;
+      if (now === last) return;
+      last = now;
+      sized = true;
+      void postJson("/api/app/overlay", fit === undefined ? { bar } : { fit, bar }).catch(() => {});
+    };
+    const soon = () => {
+      if (!timer) timer = window.setTimeout(send, 120);
+    };
+    const ro = new ResizeObserver(soon);
+    ro.observe(el);
+    // (menus and sheets are drawn outside it, over the whole page)
+    const mo = new MutationObserver(soon);
+    mo.observe(document.body, { childList: true });
+    soon();
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [full]);
+  return root;
+}
+
 export default function App() {
   const [full, setFullState] = useState(savedFull);
+  const fitRoot = useOverlayFit(full);
   const setFull = (v: boolean) => {
     try {
       localStorage.setItem("ls.overlay.full", v ? "1" : "");
@@ -101,11 +144,17 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <ConfirmProvider>
-          {OVERLAY && <OverlayBar full={full} setFull={setFull} />}
-          {OVERLAY && !full ? (
-            <Suspense fallback={null}>
-              <LiveOverlay />
-            </Suspense>
+          {OVERLAY ? (
+            <div className="ovroot" ref={fitRoot}>
+              <OverlayBar full={full} setFull={setFull} />
+              {full ? (
+                <Shell />
+              ) : (
+                <Suspense fallback={null}>
+                  <LiveOverlay />
+                </Suspense>
+              )}
+            </div>
           ) : (
             <Shell />
           )}
@@ -126,6 +175,38 @@ export default function App() {
 const OVPIN = ["overlayPin"];
 /** Back to the game: the overlay hides and the game gets the focus (and the mouse) back (overlay.rs) */
 const backToGame = () => void postJson("/api/app/overlay", { on: false }).catch(() => {});
+/** Its ×: hidden, pinned or not (the pin stays for the next time it opens) */
+const closeOverlay = () => void postJson("/api/app/overlay", { close: true }).catch(() => {});
+/** Clickable again (pinned over the game: the focus and the mouse to it) */
+const takeOverlay = () => void postJson("/api/app/overlay", { on: true }).catch(() => {});
+
+/** The window has the focus (pinned over the game without it, only its bar takes clicks) */
+function useWindowFocus() {
+  const [focused, setFocused] = useState(() => document.hasFocus());
+  useEffect(() => {
+    const on = () => setFocused(true);
+    const off = () => setFocused(false);
+    window.addEventListener("focus", on);
+    window.addEventListener("blur", off);
+    return () => {
+      window.removeEventListener("focus", on);
+      window.removeEventListener("blur", off);
+    };
+  }, []);
+  return focused;
+}
+
+const PinIcon = ({ on }: { on: boolean }) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 3h6l-1 6 4 4H6l4-4z" />
+    <path d="M12 13v8" />
+  </svg>
+);
+const CloseIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+    <path d="M5 5l14 14M19 5L5 19" />
+  </svg>
+);
 
 /** The overlay's own bar: drag it (and its corner sizes it), the panel or the whole app, Back to game.
  *  Its key (F9 unless changed) closes it here too: the game doesn't hear keys while this has the focus.
@@ -134,6 +215,10 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
   const { t } = useT("nav");
   const o = useOverlaySettings();
   const key = o.ovs?.key_on ? o.ovs.key : null;
+  // (the key the game really has: not one the player uses for something else, nor one that opens
+  // the in-game menu instead)
+  const gameKey = key && !o.ovs?.conflict && !o.ovs?.menu ? key : null;
+  const focused = useWindowFocus();
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -169,8 +254,24 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
       .catch(() => {});
   const resize = () => {
     const ipc = (window as unknown as { __TAURI_INTERNALS__?: { invoke: (cmd: string, args: object) => Promise<unknown> } }).__TAURI_INTERNALS__;
-    void ipc?.invoke("plugin:window|start_resize_dragging", { label: "overlay", value: "SouthEast" }).catch(() => {});
+    // (the panel's height fits what it shows: only its width is yours; the whole app, both)
+    void ipc?.invoke("plugin:window|start_resize_dragging", { label: "overlay", value: full ? "SouthEast" : "East" }).catch(() => {});
   };
+  // pinned over the game (it doesn't have the focus): the clicks go through it to the game, its bar
+  // alone takes them (overlay.rs bar_hover), and the bar says how to use it and how to close it
+  if (pinned && !focused) {
+    return (
+      <div className="overlay-bar overlay-bar-pinned">
+        <button type="button" className="btn overlay-use" onPointerDown={takeOverlay} onClick={takeOverlay}>
+          <PinIcon on />
+          <span>{gameKey ? t("overlay.useKey", { key: keyLabel(gameKey) }) : t("overlay.use")}</span>
+        </button>
+        <button type="button" className="btn overlay-x" aria-label={t("overlay.hide")} title={t("overlay.hide")} onClick={closeOverlay}>
+          <CloseIcon />
+        </button>
+      </div>
+    );
+  }
   return (
     <>
       <div className="overlay-bar" data-tauri-drag-region>
@@ -181,14 +282,14 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
             {full ? t("overlay.panel") : t("overlay.fullApp")}
           </button>
           <button type="button" className={`btn overlay-pin${pinned ? " on" : ""}`} aria-pressed={pinned} aria-label={pinned ? t("overlay.unpin") : t("overlay.pin")} title={pinned ? t("overlay.unpinInfo") : t("overlay.pinInfo", { key: keyLabel(key ?? "f9") })} onClick={() => setPin(!pinned)}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill={pinned ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M9 3h6l-1 6 4 4H6l4-4z" />
-              <path d="M12 13v8" />
-            </svg>
+            <PinIcon on={pinned} />
           </button>
           <button type="button" className="btn overlay-back" title={t("overlay.close")} onClick={backToGame}>
             {t("overlay.back")}
             {key && <kbd>{keyLabel(key)}</kbd>}
+          </button>
+          <button type="button" className="btn overlay-x" aria-label={t("overlay.hide")} title={t("overlay.hide")} onClick={closeOverlay}>
+            <CloseIcon />
           </button>
         </span>
       </div>
@@ -202,7 +303,7 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
           </div>
         </div>
       )}
-      <button type="button" className="overlay-grip" aria-label={t("overlay.resize")} title={t("overlay.resize")} onMouseDown={resize} />
+      <button type="button" className={`overlay-grip${full ? "" : " wide-only"}`} aria-label={t("overlay.resize")} title={t("overlay.resize")} onMouseDown={resize} />
     </>
   );
 }
