@@ -116,6 +116,10 @@ Locker room and story
   questions (`say` = their lines, `choices.N.label` = your answer, `reply` = their answer) and the
   memory each answer leaves. `more.*`: the same for Living world events, forum, news, site,
   money, rivalry. `coop`: lines for co-op nights with friends. `lockermem`: the memory list.
+- `more.forum.scene.*`: the league forum's everyday threads (career/scene.rs): `<kind>.<n>.title`
+  and `.post` open a thread, `<kind>.re.<n>` are replies anyone may post in it; `result.*` are your
+  matches' threads, `roster.*` your clan's roster news, `signups.*` the admins' schedule thread.
+  Forum flavor (2000s forum typing, lowercase, slang kept); lines starting "Admin:" are the admin's.
 - Lockerroom questions with context and effects live in `lockerroom.json` (same voice rules).
 
 Web, extras and feel
