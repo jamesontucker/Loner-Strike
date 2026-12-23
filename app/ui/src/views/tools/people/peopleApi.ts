@@ -48,7 +48,8 @@ export const checkPeople = (people: People, names: string[]) => post<{ problems?
 export type WordChange = { lang: string; hobby: string; word: string };
 export type HobbyEdits = { words: WordChange[]; renamedHobbies: [string, string][]; removedHobbies: string[] };
 export const NO_HOBBY_EDITS: HobbyEdits = { words: [], renamedHobbies: [], removedHobbies: [] };
-export const savePeople = (people: People | null, names: NameEdits, forget: string[], hobbies: HobbyEdits = NO_HOBBY_EDITS) => post<Done>("/api/tools/people/save", { people, names, forget, ...hobbies });
+/** takeNew: the people are Loner-Strike's, taken over the people.ini.new an update put beside (it goes) */
+export const savePeople = (people: People | null, names: NameEdits, forget: string[], hobbies: HobbyEdits = NO_HOBBY_EDITS, takeNew = false) => post<Done>("/api/tools/people/save", { people, names, forget, ...hobbies, takeNew });
 /** Loner-Strike's words for the hobbies in a bot language and the person's own */
 export type HobbyWords = { lang: string; shipped: Record<string, string>; mine: Record<string, string>; langs: { code: string; shipped: boolean }[] };
 export const hobbyWords = (lang: string, signal?: AbortSignal) => get<HobbyWords>(`/api/tools/people/hobby-words?lang=${encodeURIComponent(lang)}`, signal);
