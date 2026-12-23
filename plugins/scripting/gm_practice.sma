@@ -105,6 +105,7 @@ new const TOOL_WORD[][] = { "rethrow", "back", "lineups", "preview", "trail", "f
 
 /* bot move styles (the brain's) */
 new const MOVE_WORD[][] = { "hold", "strafe", "rush", "peek" };
+new const MOVE_KEY[][] = { "PRAC_MOVE_HOLD", "PRAC_MOVE_STRAFE", "PRAC_MOVE_RUSH", "PRAC_MOVE_PEEK" };	/* what the menus show */
 
 /* score rules */
 enum { SC_NONE = 0, SC_KILLS, SC_TIME, SC_HEADSHOTS, SC_LANDED, SC_REACTION, SC_ROUNDS, SC_HABITS };
@@ -142,6 +143,7 @@ new g_Light, g_Metro, g_ChallengeN, g_ChallengeAt, g_ChallengeKills, g_Tap, g_No
 new g_SideRange[9] = { 5, 5, 5, 5, 5, 5, 5, 5, 5 };	/* per side: rings shown (0 closed); lane/long/wall: 0 off, 5 on */
 new g_AimOneSide;										/* "90 degrees": only this side (0 all) */
 new const SPEEDS[] = { 100, 140, 180, 230, 250 };
+new const LOOK_KEY[][] = { "PRAC_LOOK_STATIC", "PRAC_LOOK_PLAYER", "PRAC_LOOK_AWAY" };	/* what the menus show */
 new const LOOK_WORD[][] = { "static", "player", "away" };			/* aim: one row of the map's bots (row=near|mid|far|lane|...) */
 
 /* spots */
@@ -3296,14 +3298,20 @@ stock show_menu_bots(id)
 	new m = menu_create(fmt("%L", id, "PRAC_M_BOTS"), "menu_sub_h"), o[16];
 	menu_additem(m, fmt("%L", id, "PRAC_M_BOTS_MORE", get_cvar_num("bot_quota")), "bots_more");
 	menu_additem(m, fmt("%L", id, "PRAC_M_BOTS_LESS"), "bots_less");
-	menu_additem(m, fmt("%L", id, "PRAC_M_MOVE", g_AimMove < 0 ? "-" : MOVE_WORD[g_AimMove]), fmt("move %s", MOVE_WORD[(g_AimMove + 1) % sizeof MOVE_WORD]));
+	new w[32];
+	if (g_AimMove < 0)
+		copy(w, charsmax(w), "-");
+	else
+		formatex(w, charsmax(w), "%L", id, MOVE_KEY[g_AimMove]);
+	menu_additem(m, fmt("%L", id, "PRAC_M_MOVE", w), fmt("move %s", MOVE_WORD[(g_AimMove + 1) % sizeof MOVE_WORD]));
 	menu_additem(m, fmt("%L", id, "PRAC_M_SPEED", g_AimSpeed), fmt("speed %d", next_speed_index()));
 	menu_additem(m, fmt("%L", id, "PRAC_M_PATTERN", g_AimPattern), "pattern");
 	onoff(id, g_AimJump, o, charsmax(o));
 	menu_additem(m, fmt("%L", id, "PRAC_M_JUMP", o), "jump");
 	onoff(id, g_AimCrouch, o, charsmax(o));
 	menu_additem(m, fmt("%L", id, "PRAC_M_CROUCH", o), "crouch");
-	menu_additem(m, fmt("%L", id, "PRAC_M_LOOK", LOOK_WORD[g_AimLook]), "look");
+	formatex(w, charsmax(w), "%L", id, LOOK_KEY[g_AimLook]);
+	menu_additem(m, fmt("%L", id, "PRAC_M_LOOK", w), "look");
 	menu_additem(m, fmt("%L", id, g_AimArmor == 2 ? "PRAC_M_ARMOR_HELMET" : g_AimArmor == 1 ? "PRAC_M_ARMOR_KEVLAR" : "PRAC_M_ARMOR_NONE"), "armor");
 	onoff(id, g_AimFight == 1, o, charsmax(o));
 	menu_additem(m, fmt("%L", id, "PRAC_M_FIGHT", o), "fight");
@@ -3327,10 +3335,14 @@ stock next_speed_index()
 stock show_menu_range(id)
 {
 	new m = menu_create(fmt("%L", id, "PRAC_M_RANGE"), "menu_sub_h");
-	new const SN[][] = { "", "N", "E", "S", "W" };
+	new const SN[][] = { "", "PRAC_SIDE_N", "PRAC_SIDE_E", "PRAC_SIDE_S", "PRAC_SIDE_W" };	/* N E S W in the reader's language */
 	new const SW[][] = { "", "n", "e", "s", "w" };
+	new side[16];
 	for (new s = 1; s <= 4; s++)
-		menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_SIDE", SN[s], g_SideRange[s]), fmt("range %s %d", SW[s], (g_SideRange[s] + 1) % 6));
+	{
+		formatex(side, charsmax(side), "%L", id, SN[s]);
+		menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_SIDE", side, g_SideRange[s]), fmt("range %s %d", SW[s], (g_SideRange[s] + 1) % 6));
+	}
 	new o[16];
 	onoff(id, g_SideRange[5] > 0, o, charsmax(o));
 	menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_LANE", o), fmt("range lane %d", g_SideRange[5] ? 0 : 5));
@@ -3340,7 +3352,11 @@ stock show_menu_range(id)
 	menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_WALL", o), fmt("range wall %d", g_SideRange[7] ? 0 : 5));
 	onoff(id, g_SideRange[8] > 0, o, charsmax(o));
 	menu_additem(m, fmt("%L", id, "PRAC_M_RANGE_PEEK", o), fmt("range peek %d", g_SideRange[8] ? 0 : 5));
-	menu_additem(m, fmt("%L", id, "PRAC_M_ONESIDE", g_AimOneSide ? SN[g_AimOneSide] : "-"), "oneside");
+	if (g_AimOneSide)
+		formatex(side, charsmax(side), "%L", id, SN[g_AimOneSide]);
+	else
+		copy(side, charsmax(side), "-");
+	menu_additem(m, fmt("%L", id, "PRAC_M_ONESIDE", side), "oneside");
 	menu_additem(m, fmt("%L", id, "PRAC_M_LIGHT", g_Light), "light");
 	menu_additem(m, fmt("%L", id, "PRAC_M_METRO", g_Metro), fmt("metronome %d", g_Metro >= 180 ? 0 : g_Metro + 30));
 	menu_display(id, m);
@@ -3668,6 +3684,7 @@ enum { TM_FAST = 0, TM_GRID, TM_INTENSIVE, TM_REFLEX, TM_BURST, TM_ANGLES, TM_SL
 new const TM_WORD[TM_COUNT][] = { "fast", "grid", "intensive", "reflex", "burst", "angles", "sliding", "tracking" };
 enum { TT_STATIC = 0, TT_LINEAR, TT_ROTATING, TT_ADAD, TT_EVASIVE };
 new const TT_WORD[][] = { "static", "linear", "rotating", "adad", "evasive" };
+new const TT_KEY[][] = { "PRAC_TT_STATIC", "PRAC_TT_LINEAR", "PRAC_TT_ROTATING", "PRAC_TT_ADAD", "PRAC_TT_EVASIVE" };	/* what the menus show */
 
 new g_TgOn, g_TgMode, g_TgType, g_TgAmount = 50, g_TgSize = 8, g_TgHits2Kill = 1, g_TgSpeed = 200, g_TgLimit = 9;
 new Float:g_TgDelay = 0.25, Float:g_TgDur = 1.5, Float:g_TgInterval = 0.6, g_TgTries = 10, g_TgTestSecs = 60, g_TgRing = 2, g_TgAngle;
@@ -4163,7 +4180,9 @@ stock show_menu_targets(id)
 	new m = menu_create(fmt("%L", id, "PRAC_M_TARGETS"), "menu_tg_h");
 	menu_additem(m, fmt("%L", id, "PRAC_M_TG_GO", TM_WORD[g_TgMode]), "go");
 	menu_additem(m, fmt("%L", id, "PRAC_M_TG_MODE", TM_WORD[g_TgMode]), TM_WORD[(g_TgMode + 1) % TM_COUNT]);
-	menu_additem(m, fmt("%L", id, "PRAC_M_TG_TYPE", TT_WORD[g_TgType]), "type");
+	new tt[32];
+	formatex(tt, charsmax(tt), "%L", id, TT_KEY[g_TgType]);
+	menu_additem(m, fmt("%L", id, "PRAC_M_TG_TYPE", tt), "type");
 	menu_additem(m, fmt("%L", id, "PRAC_M_TG_AMOUNT", g_TgAmount), fmt("amount %d", g_TgAmount >= 500 ? 25 : g_TgAmount < 100 ? g_TgAmount + 25 : g_TgAmount + 100));
 	if (g_TgSize < 0)
 		menu_additem(m, fmt("%L", id, "PRAC_M_TG_SIZE_HEAD"), "size 2");
