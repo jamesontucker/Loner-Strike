@@ -456,8 +456,9 @@ const INTENT_RES: &str = "linux/ls-intent/ls-intent";
 const INTENT_BIN: &str = "loner-strike/bin/ls-intent";
 /// The models on the machine, shared by its servers
 const REMOTE_DIR: &str = "loner-strike/voice";
-/// Raised whenever the unit's text changes: a server set up with another is set up again (after_update)
-const UNIT_REV: &str = "loner-strike voice unit 6";
+/// Raised whenever the unit's text changes: a server set up with another is set up again (after_update).
+/// 7 (2.0): the order model small-3 and the languages it passed in (gm_orders_langs in orders-model.cfg)
+const UNIT_REV: &str = "loner-strike voice unit 7";
 
 pub fn unit(id: &str) -> String {
     format!("lonerstrike-{id}-voice")
@@ -1544,7 +1545,7 @@ mod tests {
         // (set up before setup_key: the language part only)
         assert!(needs_setup_again(chosen, chosen, &full));
         // (another unit rev, another ls-voice)
-        assert!(needs_setup_again(&format!("{chosen}|loner-strike voice unit 5|voice 0123456789ab|intent ba9876543210"), chosen, &full));
+        assert!(needs_setup_again(&format!("{chosen}|loner-strike voice unit 6|voice 0123456789ab|intent ba9876543210"), chosen, &full));
         assert!(needs_setup_again(&format!("{chosen}|{UNIT_REV}|voice ffffffffffff|intent ba9876543210"), chosen, &full));
         // (set up with all of it now)
         assert!(!needs_setup_again(&full, chosen, &full));
@@ -1738,7 +1739,7 @@ mod tests {
         let (jail, check, tee) = (on.find("sudo tee /usr/local/bin/lsjail.new").unwrap(), on.find(&remote::link_check_sh("a", "")).unwrap(), on.find("sudo tee /etc/systemd/system/lonerstrike-a-voice.service").unwrap());
         assert!(jail < check && check < tee, "{on}");
         assert!(on.contains("--feed 27617 --rcon-port 27017") && on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any"));
-        assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 6") && on.contains("ExecStart=/usr/local/bin/lsjail --rw $HOME/loner-strike/servers/") && on.contains("\n$LSF\n") && on.contains(remote::FENCE_PROBE_SH) && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
+        assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 7") && on.contains("ExecStart=/usr/local/bin/lsjail --rw $HOME/loner-strike/servers/") && on.contains("\n$LSF\n") && on.contains(remote::FENCE_PROBE_SH) && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
         assert!(on.contains("--language en\n") && on.contains("lonerstrike-a-orders.service") && on.contains("/ls-intent --model $I --port 27817 "), "{on}");
         assert!(on.contains("gm_orders_model \"127.0.0.1:27817\"") && on.contains("data/gamemodes/orders-model.cfg"));
         // (and the languages the small one passed in: the rest stay with the phrase matching)
