@@ -1407,20 +1407,20 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Calls work with chat replies off. Saying them aloud needs <a href="#voice">Talk to the bots</a>.</li>
   </ul>
   <h2 id="guide-roster" data-short="Your roster" data-keywords="roster recruit tryouts transfers make a player ringer friends kick bench positions roles entry awp lurk support anchor chemistry played together mood morale form tired rest away aging retire locker room memory">Your roster</h2>
-  <p>Five play each night; up to three more sit on the bench (8 members in all, you included).</p>
+  <p>Five play; up to three sit on the bench (8 in all, you included).</p>
   <h3>Recruiting</h3>
   <ul>
-    <li><b>Tryouts</b> (Team › Recruit): eight candidates from #findclan, aged 15 to 35, each with a position. At first you only know rough ranges; <b>Read the report</b> (free) narrows them and shows his best and worst stat; a <b>tryout night</b> shows his real numbers. <b>Sign him</b>: a new signing starts out a little happy. Candidates you don't sign move on when tryouts reopen.</li>
-    <li><b>Make a player</b>: 340 points over aim, reflexes, nerve, teamwork and utility (20 to 95 each; aggression is free). He joins Tryouts as a candidate. You can also import a <code>.lsplayer</code> or <code>.lsroster</code> file there.</li>
-    <li><b>Transfers</b> (Full): one approach a week to another clan's player. A quiet ask is free; an offer costs $10 and makes him likelier to listen, but also likelier to get you found out (that clan then turns down your scrims for two weeks). An unhappy player, or a weaker clan than yours, helps. If he's interested he shows up in Tryouts. Transfers close at the roster lock (after week 6, or week 4 in a short season) until the off-season.</li>
-    <li><b>Your bot friends</b> (<a href="#bot-memory">Bot friends</a>) can come to tryouts with their numbers known, or play one night as a <b>Ringer</b>: he fills a gap, or one starter sits out, then he goes home.</li>
+    <li><b>Tryouts</b> (Team › Recruit): eight candidates from #findclan, aged 15 to 35, each with a position. You see rough ranges; <b>Read the report</b> (free) narrows them and shows his best and worst stat; a <b>tryout night</b> shows the real numbers. A new signing starts a little happy. Unsigned candidates move on when tryouts reopen.</li>
+    <li><b>Make a player</b>: 340 points over aim, reflexes, nerve, teamwork and utility (20 to 95 each; aggression is free). He joins Tryouts, which also imports <code>.lsplayer</code> and <code>.lsroster</code> files.</li>
+    <li><b>Transfers</b> (Full): one approach a week to another clan's player. A quiet ask is free. An offer ($10) makes him likelier to listen, and you likelier to be found out (that clan then turns down your scrims for two weeks). It helps if he's unhappy or his clan is weaker than yours. If he's interested, he shows up in Tryouts. Transfers close at the roster lock (after week 6, or 4 in a short season) until the off-season.</li>
+    <li><b>Your bot friends</b> (<a href="#bot-memory">Bot friends</a>) come to tryouts with their numbers known, or play one night as a <b>Ringer</b> (filling a gap or resting a starter), then go home.</li>
   </ul>
   <h3>When other clans want your players</h3>
-  <p>In Full, a bigger clan can go after your best player, but only while he's unhappy (with the clan or with you). First you hear a rumor; a week later, if he's still unhappy, an offer comes. Then: talk to him (he stays if his loyalty beats their pull), pay him $20 from the fund to stay (he always does), or let him go for a $25 fee. Keeping your star happy is the best defense.</p>
+  <p>In Full, a bigger clan can go after your best player while he's unhappy (with the clan or with you): a rumor first, then an offer a week later if he still is. Talk to him (he stays if his loyalty beats their pull), pay him $20 from the fund (he always stays), or let him go for a $25 fee. Keep your star happy.</p>
   <h3>Kicking a player</h3>
-  <p><b>Kick</b> asks how he finds out: <b>Tell him first</b>, or not. His two closest mates take it badly (worse if you didn't tell him); if he was dragging the team, the rest are relieved. A proud, hot-headed player you dropped without a word may join a league clan for revenge, play you with extra nerve, and tell them where your T rounds go. That knowledge fades over the following match nights, faster if you change where you hit.</p>
+  <p><b>Kick</b> asks whether to <b>Tell him first</b>. His two closest mates take it badly, worse if you didn't; if he was dragging the team, the rest are relieved. A proud, hot-headed player dropped without a word may join a league clan for revenge, play you with extra nerve, and tell them where your T rounds go. That fades over the next match nights, faster if you change where you hit.</p>
   <h3>Positions</h3>
-  <p>Entry, AWPer, Lurker, Support and Anchor. The slot sets how the bot in it plays (an Entry rushes, a Support throws the grenades, an Anchor holds) and which stats a young player grows into. There's no penalty for putting a player in another slot: he just plays that slot's way, with his own favorite guns. Only one AWPer at a time.</p>
+  <p>Entry, AWPer, Lurker, Support and Anchor. The slot sets how its bot plays (an Entry rushes, a Support throws the grenades, an Anchor holds) and which stats a young player grows into. Playing out of position costs nothing: he plays the slot's way with his own favorite guns. One AWPer at a time.</p>
   <p>Swap on Team: a bench player coming in takes the slot's position; two starters trade. Lineups lock once a night starts.</p>
   <figure class="shot">
     <img src="img/2.0/career-team.webp" alt="Team: your five in 3D, and how they get along" width="1192" height="745" loading="lazy">
@@ -1428,52 +1428,51 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </figure>
   <h3>Form, mood, tiredness</h3>
   <div class="table"><table>
-    <thead><tr><th>On a player's card</th><th>What moves it</th><th>What it changes</th></tr></thead>
+    <thead><tr><th>On a player's card</th><th>Moved by</th><th>Changes</th></tr></thead>
     <tbody>
-      <tr><td><b>Form</b>: Hot, Steady or Cold</td><td>His rating over the last three nights</td><td>His aim, a few percent either way</td></tr>
-      <tr><td><b>Morale</b>: from Done with you to Family</td><td>Wins and losses, big and bad nights, the bench, bills, your answers</td><td>Aim and nerve a little; an unhappy player stops chipping in, can be poached, and may leave in the off-season</td></tr>
+      <tr><td><b>Form</b>: Hot, Steady or Cold</td><td>His rating over the last three nights</td><td>Aim, a few percent either way</td></tr>
+      <tr><td><b>Morale</b>: Done with you to Family</td><td>Wins, losses, big and bad nights, the bench, bills, your answers</td><td>Aim and nerve a little. Unhappy: he stops chipping in, can be poached, may leave in the off-season.</td></tr>
       <tr><td><b>About you</b></td><td>Your answers, promises and calls</td><td>Whether he takes your suggestions as caller, and whether he stays</td></tr>
-      <tr><td><b>Tired</b>, then <b>worn</b> (Lively and Full)</td><td>Every night played (scrims the most)</td><td>Aim and nerve; a rest night clears most of it, a night on the bench some</td></tr>
+      <tr><td><b>Tired</b>, then <b>worn</b> (Lively and Full)</td><td>Every night played (scrims most)</td><td>Aim and nerve. A rest night clears most, a night on the bench some.</td></tr>
     </tbody>
   </table></div>
   <ul>
-    <li>A player left on the bench for several matches in a row gets unhappy.</li>
-    <li><b>Away</b> (Full): now and then a player misses a week or two for real-life reasons, with a week's warning. You can let him go (he feels better about you) or ask him to play the matches (he's a bit unhappy). With fewer than five, the bench plays; with nobody on the bench, you play four against five.</li>
-    <li><b>Aging</b>: young players grow with every 50 rounds they play, up to a ceiling that shrinks with age. From 28 they gain game sense; from 30 they lose a little reaction time each year, and may retire.</li>
+    <li><b>Bench</b>: a player benched without asking loses 1 morale every second match in a row there (league, cup or LAN; being away or banned doesn't count).</li>
+    <li><b>Away</b> (Full): now and then a player misses a week or two for real life, with a week's warning. Let him go (he likes you more) or ask him to play the matches (he's a bit unhappy). Short of five, the bench plays; with no bench, you play four against five.</li>
+    <li><b>Aging</b>: young players grow every 50 rounds played, up to a ceiling that shrinks with age. From 28 they gain game sense; from 30 they lose a little reaction time a year, and may retire.</li>
   </ul>
   <h3>Chemistry</h3>
-  <p><b>Played together</b> (on a player's Team card) grows each season two players share: about a third of the way in the first, then more slowly. Teammates who have played together longer trade and cover each other better and follow the call faster. It fades when they're apart. A new player starts with none, so swap players thoughtfully, but a clearly better player is still worth bringing in.</p>
+  <p><b>Played together</b> (on the Team card) grows each season two players share: about a third of the way in the first, then slower. Longer pairs trade, cover and follow the call better; it fades when they're apart. A new player starts at none, but a clearly better one is still worth it.</p>
   <h3>The Locker room</h3>
-  <p>Players bring you questions between nights, each with two to four answers. <b>Show what each answer does</b> tells you what each one changes. You can also type your own: it counts as the nearest answer ("Counted as..."), with the same effect.</p>
+  <p>Players bring you questions between nights, each with two to four answers; <b>Show what each answer does</b> shows their effects. Or type your own: it counts as the nearest answer ("Counted as..."), with the same effect.</p>
   <ul>
-    <li>A question that's waiting for you holds the next night until you answer. Smaller ones take their default answer when the next night starts.</li>
+    <li>A question waiting for you holds the next night. Smaller ones take their default answer when it starts.</li>
     <li>Players remember promises, plans, asks, arguments, praise, jokes and nicknames, and bring them up on match nights. Good memories last about six weeks, bad ones about three.</li>
     <li>An ask he agreed to changes how he plays: calm down, push more, play for the team.</li>
-    <li>It stays on this computer. You can make them forget one memory, one player's, or everything (Career settings).</li>
+    <li>It stays on this computer. Career settings can make them forget one memory, one player's, or everything.</li>
   </ul>
-
   <h2 id="guide-tactics" data-short="Tactics and practice" data-keywords="tactics plans playbook practice dry run practice match drill knows it scouting scrim leak rival skill">Tactics and practice</h2>
-  <p>Your clan plays your own <a href="#tactics">Tactics</a> plans for the map. A side with no plans of yours plays a plain default book.</p>
+  <p>Your clan plays your own <a href="#tactics">Tactics</a> plans for the map. A side with none plays a plain default book.</p>
   <h3>Knows it</h3>
-  <p>Each player has a <b>Knows it</b> number for each plan, 0 to 100. A new plan starts at 35 (the other clans know theirs at about 70). It rises every round the plan is run: most in a dry run, then a scrim, least in a match. A plan you haven't run since the last match slips a little after it, never below 20.</p>
-  <p>A well-known plan is run tighter: grenades land where they should, players wait for each other at the meetup, and the timing holds. A plan nobody knows falls apart.</p>
+  <p>Each player has a <b>Knows it</b> number per plan, 0 to 100. A new plan starts at 35; other clans know theirs at about 70. It rises each round the plan runs: most in a dry run, then a scrim, least in a match. A plan not run since the last match slips a little after it, never below 20.</p>
+  <p>A known plan runs tight: grenades land, players wait at the meetup, the timing holds. A plan nobody knows falls apart.</p>
   <h3>Practice</h3>
-  <p><b>Plan &amp; practice</b> (in Get ready) books one practice night at a time, always on the next match's map:</p>
+  <p><b>Plan &amp; practice</b> (in Get ready) books one practice night at a time, on the next match's map:</p>
   <ul>
     <li><b>Dry run</b>: 8 rounds, the other side stands still. The fastest way to learn a plan.</li>
-    <li><b>Practice match</b>: 12 rounds against the sparring clan in a style you pick: Rushers, AWP-heavy, Slow defaults, Fake-happy, By the book, or Your rival (or like the clan you scouted).</li>
-    <li><b>Plans to drill</b>: pick up to 8, or none to run the whole book. A booked scrim always plays your usual plans.</li>
-    <li><b>Call it off</b> drops a practice night for free. Turning down a booked scrim costs scrim reputation, and your keenest player is a little disappointed.</li>
+    <li><b>Practice match</b>: 12 rounds against the sparring clan in a style you pick: Rushers, AWP-heavy, Slow defaults, Fake-happy, By the book, Your rival, or like the clan you scouted.</li>
+    <li><b>Plans to drill</b>: up to 8, or none for the whole book. A booked scrim always plays your usual plans.</li>
+    <li><b>Call it off</b> drops a practice night for free. Turning down a booked scrim costs scrim reputation and disappoints your keenest player a little.</li>
   </ul>
   <h3>Scouting</h3>
-  <p><b>Scout them</b> shows what the other clan ran on T and CT (from your nights against them and their league matches), with a line from your coach, like where to stack when you're CT. It's information: it changes the result only through what you do with it.</p>
-  <p>It works both ways: if your T rounds keep hitting the same site in a scrim, that clan learns it, and their CTs lean that way the next time you meet. Mix your T sides against clans you'll play again.</p>
+  <p><b>Scout them</b> shows what the other clan ran on T and CT (from your nights against them and their league matches), with a line from your coach, like where to stack on CT. It changes the result only through what you do with it.</p>
+  <p>It works both ways: keep hitting the same site in scrims and that clan's CTs lean there next time. Mix your T sides against clans you'll meet again.</p>
   <figure class="shot">
     <img src="img/2.0/career-scout.webp" alt="Scouting the other clan: what their five ran on T and CT, and the coach's read" width="1440" height="900" loading="lazy">
     <figcaption>Scout them: the other clan's habits, and the coach's read</figcaption>
   </figure>
   <h3>Rival skill</h3>
-  <p>The other clans get better too. After each of your match nights, every rival starter may gain a point (more often on Steep, less on Gentle). Practicing keeps you level with them.</p>
+  <p>After each of your match nights, every rival starter may gain a point (more often on Steep, less on Gentle). Practice keeps you level.</p>
 
   <h2 id="guide-match-night" data-short="Match nights" data-keywords="match night get ready lineup scout play watch let bots play warmup ready knife round live half time overlay calls timeout result why you lost how you won coach recording crash quit stopped night">Match nights</h2>
   <h3>Get ready</h3>
@@ -1483,37 +1482,36 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>Plan &amp; practice</b>: pick plans and book practice.</li>
     <li><b>Play</b>: <b>Play it</b>, <b>Watch</b> or <b>Let bots play</b>.</li>
   </ol>
-  <p>Skip any step. If the Locker room has someone waiting, it comes first.</p>
+  <p>Skip any step. Someone waiting in the Locker room comes first.</p>
   <h3>The night</h3>
-  <p>The night page follows it: the game starts, everyone joins the warmup (type <code>/ready</code>), a knife round picks sides (matches only), then it goes live. A scrim plays all its rounds; a match is first to 13 of 24 rounds (MR12) or 16 of 30 (MR15), with overtime on a tie.</p>
-  <p><b>Let bots play</b> runs it on a hidden server at triple speed while you do something else (the first time, it downloads Valve's server). With Match simulation set to Quick, no server runs: the result comes at once, with no recording.</p>
+  <p>The night page follows along: the game starts, everyone joins the warmup (type <code>/ready</code>), a knife round picks sides (matches only), then it goes live. A scrim plays all its rounds; a match is first to 13 of 24 (MR12) or 16 of 30 (MR15), with overtime on a tie.</p>
+  <p><b>Let bots play</b> runs it on a hidden server at triple speed (the first time, it downloads Valve's server). With Match simulation on Quick, no server runs: the result comes at once, with no recording.</p>
   <figure class="shot">
     <img src="img/2.0/career-night.webp" alt="A league match, live: everyone on the map from above, the kill feed and the score" width="1440" height="900" loading="lazy">
     <figcaption>A league match, live</figcaption>
   </figure>
   <h3>The overlay and calls</h3>
-  <p>During a league match, <a href="#overlay">the overlay</a> (<span class="kbd">F9</span>, or <code>/overlay</code>) has a <b>Career</b> tab: the score, the caller's plan, the other matches' scores and the Locker room. Your phone's page has the same call box.</p>
+  <p>In a league match, <a href="#overlay">the overlay</a> (<span class="kbd">F9</span>, or <code>/overlay</code>) has a <b>Career</b> tab: the score, the caller's plan, the other matches' scores and the Locker room. Your phone's page has the same call box.</p>
   <ul>
     <li><b>Suggest it to</b> your caller, <b>Overrule: run it</b>, or <b>Call it</b> when you call.</li>
-    <li><b>Timeout</b>: two per match, 60 seconds each, starting at the next freeze time.</li>
-    <li>If your caller is dead, your suggestion gets an answer when the next round starts.</li>
+    <li><b>Timeout</b>: two a match, 60 seconds each, from the next freeze time.</li>
+    <li>A dead caller answers your suggestion when the next round starts.</li>
   </ul>
   <!-- shot: the overlay's Career tab over a league match (the score, the caller's plan and the call box) -->
   <h3>Half-time</h3>
-  <p>Once the first half is in, the coach writes his notes: what's working, what's hurting you, the next half, and for when you're on the other side again. They're on the overlay, your phone and the match page. With AI Conversation on, he says them in his own words.</p>
+  <p>After the first half, the coach's notes cover what's working, what's hurting you, the next half, and when you're on the other side again. They're on the overlay, your phone and the match page; with AI Conversation on, he says them in his own words.</p>
   <h3>The result</h3>
   <ul>
     <li><b>Why you lost</b> or <b>How you won</b>: the coach's three notes (keep doing, cost you, try next time), a map of where it happened, and <b>Ask the coach about</b> any round.</li>
     <li>Player of the match, the scoreboard, round by round, and <b>What it changed</b>.</li>
-    <li>Recordings of the last 10 nights are kept (up to 500 MB), and finals and semifinals always. Open one in <a href="#replay">Replay</a>. Career settings › Storage changes how many.</li>
+    <li>Recordings: the last 10 nights (up to 500 MB), plus every final and semifinal. Open one in <a href="#replay">Replay</a>; Career settings › Storage changes how many.</li>
   </ul>
   <h3>If you quit or the game crashes</h3>
   <ul>
-    <li>Before the match goes live, it just starts again from the warmup.</li>
-    <li>After that, a stopped night goes on from its last finished round, with everyone at $4,500 (<b>Go on: play</b> or <b>Go on: watch</b>).</li>
+    <li>Before it goes live, it restarts from the warmup.</li>
+    <li>After, it goes on from the last finished round, everyone at $4,500 (<b>Go on: play</b> or <b>Go on: watch</b>).</li>
     <li>Relaxed can <b>Start it over</b>. On Hardcore, leaving the same night twice is a forfeit; a real crash never counts.</li>
   </ul>
-
   <h2 id="guide-money" data-short="Money" data-keywords="money fund clan fund chip in dues sponsor server vent bills broke running dry prize entry fee gear">Money</h2>
   <p>The <b>clan fund</b> is the clan's shared money, like a PayPal jar. Clan › <b>Fund</b> shows every dollar in and out. Everything happens once per match week.</p>
   <div class="table"><table>
