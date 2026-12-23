@@ -591,6 +591,8 @@
     "unknownServer": "سرور ناشناخته."
   },
   "game": {
+    "adminBack": "افزونهٔ مدیریت AMX Mod X خاموش بود، برای همین در بازی خودت دسترسی مالک نداشتی. دوباره روشن شد. نقشه را از نو شروع کن.",
+    "ownerBack": "دیگر مالک بازی خودت نبودی (خط مالک از users.ini افتاده بود). برگردانده شد. نقشه را از نو شروع کن.",
     "offline": "هیچ بازی‌ای بارگذاری نشده. یکی را از «بازی» شروع کن.",
     "serverUsingGamesPort": "سرور «{{name}}» از پورت بازی تو ({{port}}) استفاده می‌کند. برای میزبانی از بازی خودت، متوقفش کن.",
     "theGameIsRunningBut": "بازی در حال اجراست اما Loner-Strike داخلش جواب نمی‌دهد. نقشه را از اول شروع کن؛ اگر فایده نداشت، «مادها» را باز کن و روی «تعمیر» کلیک کن."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "این نام کاربری نویسه‌هایی دارد که مجاز نیستند."
   },
   "setup": {
+    "botFilesBack": "{{game}} دوباره فایل‌های بات Loner-Strike را دارد. از بقیه پشتیبان گرفته شده: حذف Loner-Strike آن‌ها را برمی‌گرداند.",
+    "botFilesNotSetUp": "Loner-Strike هنوز در این بازی نصب و راه‌اندازی نشده است.",
     "components": {
       "catalogNamesFolderOutside": "کاتالوگ به پوشه‌ای بیرون از فایل‌های Loner-Strike اشاره می‌کند.",
       "catalogNamesPatchOutside": "کاتالوگ به وصله‌ای بیرون از فایل‌های Loner-Strike اشاره می‌کند.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "نصب و راه‌اندازی از قبل مشغول کاری است. صبر کن تمام شود."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "این برای بازی روی همین کامپیوتر است، نه برای سرور.",
     "couldntLookForTheGame": "جستجوی بازی نشد.",
     "setupCouldntStart": "نصب و راه‌اندازی شروع نشد.",
     "somethingWentWrongTryAgain": "مشکلی پیش آمد. دوباره امتحان کن.",

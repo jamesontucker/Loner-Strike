@@ -128,6 +128,8 @@ export type AppInfo = {
   update: { version: string; notes?: string } | null;
   game: {
     id: string; dir: string; hl: string; dedicated?: boolean; port?: number; installed?: string[]; outdated?: string[]; unmanaged?: string[]; unbuilt?: string[];
+    /** the player's own game with another bot brain (brain) or a bot pack's files (files) in it: ForeignBots */
+    foreign_bots?: { brain: boolean; files: string[] } | null;
     /** the other game in the same Half-Life folder, set up and with parts waiting (Parity A) */
     others?: { id: string; dir: string; hl: string; outdated: string[] }[];
   } | null;

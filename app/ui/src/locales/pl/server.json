@@ -635,6 +635,8 @@
     "unknownServer": "Nieznany serwer."
   },
   "game": {
+    "adminBack": "Wtyczka admina AMX Mod X była wyłączona, więc nie miałeś praw właściciela we własnej grze. Włączona z powrotem. Zrestartuj mapę.",
+    "ownerBack": "Nie byłeś już właścicielem własnej gry (w users.ini zniknęła linia właściciela). Dodana z powrotem. Zrestartuj mapę.",
     "offline": "Żadna gra nie jest wczytana. Uruchom ją na stronie Graj.",
     "serverUsingGamesPort": "Serwer „{{name}}” używa portu twojej gry ({{port}}). Zatrzymaj go, żeby hostować ze swojej gry.",
     "theGameIsRunningBut": "Gra działa, ale Loner-Strike w niej nie odpowiada. Zrestartuj mapę; jeśli to nie pomoże, otwórz stronę Mody i kliknij „Napraw”."
@@ -1019,6 +1021,8 @@
     "userNameHasCharacters": "Ta nazwa użytkownika zawiera niedozwolone znaki."
   },
   "setup": {
+    "botFilesBack": "{{game}} znowu ma pliki botów z Loner-Strike. Pozostałe są w kopii zapasowej: usunięcie Loner-Strike je przywróci.",
+    "botFilesNotSetUp": "Loner-Strike nie jest jeszcze zainstalowany w tej grze.",
     "components": {
       "couldntReadTheCatalog": "Nie udało się odczytać katalogu ({{name}}: {{reason}}).",
       "lonerStrikesCatalogDamaged": "Katalog Loner-Strike jest uszkodzony ({{name}}: {{reason}}).",
@@ -1080,6 +1084,7 @@
     "setupAlreadyWorkingSomething": "Instalacja już nad czymś pracuje. Poczekaj, aż skończy."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "To dotyczy gry na tym komputerze, a nie serwera.",
     "couldntLookForTheGame": "Nie udało się wyszukać gry.",
     "setupCouldntStart": "Nie udało się uruchomić instalacji.",
     "somethingWentWrongTryAgain": "Coś poszło nie tak. Spróbuj ponownie.",

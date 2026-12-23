@@ -116,6 +116,12 @@
     "use": "Naudoti Loner-Strike kodą",
     "busy": "Keičiama…"
   },
+  "foreign": {
+    "brainText": "Žaidimo serverio kodas (dlls/mp.dll) nėra Loner-Strike: kitas modas ar botų paketas įdėjo savo, arba Steam grąžino žaidimo kodą. Botai žais be Loner-Strike smegenų, kol jis bus pakeistas. Esamam prieš tai padaroma atsarginė kopija.",
+    "filesTitle": "{{game}}: botų failai yra iš kito botų paketo.",
+    "filesText": "Čia esantys {{files}} nėra Loner-Strike, todėl botai naudoja to paketo vardus, lygius ir frazes. Grąžink Loner-Strike failus: paketo failams pirma padaroma atsarginė kopija, o pašalinus Loner-Strike jie grįžta.",
+    "filesUse": "Naudoti Loner-Strike botų failus"
+  },
   "nav": {
     "back": "Atgal",
     "cancel": "Atšaukti",

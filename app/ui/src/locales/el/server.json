@@ -591,6 +591,8 @@
     "unknownServer": "Άγνωστος server."
   },
   "game": {
+    "adminBack": "Το admin plugin του AMX Mod X ήταν κλειστό, οπότε δεν είχες δικαιώματα ιδιοκτήτη στο δικό σου παιχνίδι. Άνοιξε ξανά. Κάνε επανεκκίνηση στον χάρτη.",
+    "ownerBack": "Δεν ήσουν πια ο ιδιοκτήτης του δικού σου παιχνιδιού (το users.ini είχε χάσει τη γραμμή του ιδιοκτήτη). Μπήκε ξανά. Κάνε επανεκκίνηση στον χάρτη.",
     "offline": "Δεν έχει φορτώσει παιχνίδι. Ξεκίνα ένα από το «Παιχνίδι».",
     "serverUsingGamesPort": "Ο server «{{name}}» χρησιμοποιεί τη θύρα του παιχνιδιού σου ({{port}}). Σταμάτησέ τον για να κάνεις host από το παιχνίδι σου.",
     "theGameIsRunningBut": "Το παιχνίδι τρέχει αλλά το Loner-Strike δεν απαντά μέσα σε αυτό. Κάνε restart το map. Αν δεν βοηθήσει, άνοιξε τα «Mods» και πάτα «Επισκευή»."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Αυτό το όνομα χρήστη έχει χαρακτήρες που δεν επιτρέπονται."
   },
   "setup": {
+    "botFilesBack": "Το {{game}} έχει ξανά τα αρχεία bots του Loner-Strike. Τα άλλα είναι σε backup: αν αφαιρέσεις το Loner-Strike επιστρέφουν.",
+    "botFilesNotSetUp": "Το Loner-Strike δεν έχει στηθεί ακόμα σε αυτό το παιχνίδι.",
     "components": {
       "catalogNamesFolderOutside": "Ο κατάλογος αναφέρει φάκελο έξω από τα αρχεία του Loner-Strike.",
       "catalogNamesPatchOutside": "Ο κατάλογος αναφέρει patch έξω από τα αρχεία του Loner-Strike.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "Η εγκατάσταση δουλεύει ήδη σε κάτι. Περίμενε να τελειώσει."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Αυτό είναι για το παιχνίδι σε αυτόν τον υπολογιστή, όχι για server.",
     "couldntLookForTheGame": "Δεν ήταν δυνατή η αναζήτηση του παιχνιδιού.",
     "setupCouldntStart": "Η εγκατάσταση δεν μπόρεσε να ξεκινήσει.",
     "somethingWentWrongTryAgain": "Κάτι πήγε στραβά. Δοκίμασε ξανά.",

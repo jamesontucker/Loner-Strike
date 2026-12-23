@@ -115,6 +115,12 @@
     "use": "Gamitin ang sa Loner-Strike",
     "busy": "Pinapalitan…"
   },
+  "foreign": {
+    "brainText": "Hindi sa Loner-Strike ang server code ng game (dlls/mp.dll): naglagay ng sarili nito ang ibang mod o bot pack, o ibinalik ng Steam ang sa game. Maglalaro ang mga bot nang walang utak ng Loner-Strike hanggang mapalitan ito. Iba-backup muna ang nandoon ngayon.",
+    "filesTitle": "{{game}}: galing sa ibang bot pack ang mga bot file.",
+    "filesText": "Hindi sa Loner-Strike ang {{files}} dito, kaya ginagamit ng mga bot ang mga pangalan, level at linya ng pack na iyon. Ibalik ang sa Loner-Strike: iba-backup muna ang mga file ng pack, at ibabalik ang mga ito kapag tinanggal ang Loner-Strike.",
+    "filesUse": "Gamitin ang mga bot file ng Loner-Strike"
+  },
   "nav": {
     "back": "Bumalik",
     "cancel": "Kanselahin",

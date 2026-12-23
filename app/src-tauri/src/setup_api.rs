@@ -186,6 +186,35 @@ async fn use_our_brain(State(st): State<Shared>, headers: HeaderMap, raw: Bytes)
     }
 }
 
+/// CS 1.6's bot files back to Loner-Strike's own in place of a bot pack's (the Play and Mods
+/// warning's button; setup::use_our_bot_files). The player's game only: a server keeps its own.
+async fn use_our_bot_files(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> Response {
+    if !from_panel(&headers) {
+        return reply(StatusCode::FORBIDDEN, json!({"error": "forbidden"}));
+    }
+    let req = match body(&raw) {
+        Ok(v) => v,
+        Err(r) => return r,
+    };
+    let r = tokio::task::spawn_blocking(move || -> Result<String, String> {
+        let res = resources(&st)?;
+        let install = find_install(req["hl"].as_str().unwrap_or(""))?;
+        if install.dedicated {
+            return Err(crate::i18n::Msg::new("setupApi.botFilesOwnGameOnly", "That's for the game on this computer, not a server.").en());
+        }
+        if crate::sys::game_running() {
+            return Err(CLOSE_GAME.into());
+        }
+        setup::use_our_bot_files(&install, &res, req["game"].as_str().unwrap_or(""))
+    })
+    .await;
+    match r {
+        Ok(Ok(msg)) => reply(StatusCode::OK, json!({"ok": true, "message": msg})),
+        Ok(Err(e)) => reply(StatusCode::OK, json!({"ok": false, "error": e})),
+        Err(_) => reply(StatusCode::OK, json!({"ok": false, "error": crate::i18n::Msg::new("setupApi.somethingWentWrongTryAgain", "Something went wrong. Try again.").en()})),
+    }
+}
+
 /// A server's copy here getting a new bot brain from setup itself (the Files bar's update):
 /// its engine side (on a Linux machine, the machine) only follows with the server's own update
 /// (update_server), so it's marked as waiting for that (servers::hold_engine_update_for): the
@@ -268,6 +297,7 @@ pub fn local_routes() -> Router<Shared> {
     Router::new()
         .route("/api/setup/install", post(install))
         .route("/api/setup/use-our-brain", post(use_our_brain))
+        .route("/api/setup/use-our-bot-files", post(use_our_bot_files))
         .route("/api/setup/uninstall", post(uninstall))
         .route("/api/setup/unfinished/dismiss", post(unfinished_dismiss))
 }

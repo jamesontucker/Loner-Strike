@@ -591,6 +591,8 @@
     "unknownServer": "Hindi kilalang server."
   },
   "game": {
+    "adminBack": "Naka-off ang admin plugin ng AMX Mod X, kaya wala kang owner rights sa sarili mong game. In-on ulit. I-restart ang mapa.",
+    "ownerBack": "Hindi ka na owner sa sarili mong game (nawala sa users.ini ang linya ng owner). Ibinalik na. I-restart ang mapa.",
     "offline": "Walang naka-load na game. Magsimula ng isa mula sa Maglaro.",
     "serverUsingGamesPort": "Ginagamit ng server na “{{name}}” ang port ng game mo ({{port}}). Ihinto ito para mag-host mula sa game mo.",
     "theGameIsRunningBut": "Tumatakbo ang game pero hindi sumasagot dito ang Loner-Strike. I-restart ang map; kung hindi umubra, buksan ang Mods at i-click ang “Ayusin”."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "May mga character ang user name na iyan na hindi pwede."
   },
   "setup": {
+    "botFilesBack": "Bumalik sa {{game}} ang mga bot file ng Loner-Strike. Naka-backup ang mga dati: ibabalik ang mga ito kapag tinanggal ang Loner-Strike.",
+    "botFilesNotSetUp": "Hindi pa naka-set up ang Loner-Strike sa game na ito.",
     "components": {
       "catalogNamesFolderOutside": "May folder sa catalog na nasa labas ng files ng Loner-Strike.",
       "catalogNamesPatchOutside": "May patch sa catalog na nasa labas ng files ng Loner-Strike.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "May inaasikaso na ang setup. Hintaying matapos."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Para iyon sa game sa computer na ito, hindi sa server.",
     "couldntLookForTheGame": "Hindi mahanap ang game.",
     "setupCouldntStart": "Hindi makapagsimula ang setup.",
     "somethingWentWrongTryAgain": "May nagka-problema. Subukan ulit.",

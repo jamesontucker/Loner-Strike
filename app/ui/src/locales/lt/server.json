@@ -613,6 +613,8 @@
     "unknownServer": "Nežinomas serveris."
   },
   "game": {
+    "adminBack": "AMX Mod X admin papildinys buvo išjungtas, todėl savo žaidime neturėjai savininko teisių. Vėl įjungtas. Paleisk žemėlapį iš naujo.",
+    "ownerBack": "Nebebuvai savo žaidimo savininkas (users.ini prarado savininko eilutę). Grąžinta. Paleisk žemėlapį iš naujo.",
     "offline": "Žaidimas neįkeltas. Paleisk jį skiltyje „Žaisti“.",
     "serverUsingGamesPort": "Serveris „{{name}}“ naudoja tavo žaidimo prievadą ({{port}}). Sustabdyk jį, kad galėtum hostinti iš savo žaidimo.",
     "theGameIsRunningBut": "Žaidimas veikia, bet Loner-Strike jame neatsako. Paleisk žemėlapį iš naujo; jei nepadeda, atidaryk „Modai“ ir spausk „Pataisyti“."
@@ -1009,6 +1011,8 @@
     "userNameHasCharacters": "Naudotojo varde yra neleistinų simbolių."
   },
   "setup": {
+    "botFilesBack": "{{game}} vėl naudoja Loner-Strike botų failus. Kitiems padaryta atsarginė kopija: pašalinus Loner-Strike jie grįžta.",
+    "botFilesNotSetUp": "Loner-Strike šiame žaidime dar nenustatytas.",
     "components": {
       "catalogNamesFolderOutside": "Kataloge nurodytas aplankas už Loner-Strike failų ribų.",
       "catalogNamesPatchOutside": "Kataloge nurodytas pataisas už Loner-Strike failų ribų.",
@@ -1068,6 +1072,7 @@
     "setupAlreadyWorkingSomething": "Sąranka jau kažką daro. Palauk, kol baigs."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Tai skirta šio kompiuterio žaidimui, ne serveriui.",
     "couldntLookForTheGame": "Nepavyko ieškoti žaidimo.",
     "setupCouldntStart": "Sąranka nepasileido.",
     "somethingWentWrongTryAgain": "Kažkas nutiko ne taip. Bandyk dar kartą.",

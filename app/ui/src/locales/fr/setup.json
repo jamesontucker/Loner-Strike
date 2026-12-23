@@ -115,6 +115,12 @@
     "use": "Utiliser celui de Loner-Strike",
     "busy": "Remplacement…"
   },
+  "foreign": {
+    "brainText": "Le code serveur du jeu (dlls/mp.dll) n'est pas celui de Loner-Strike : un autre mod ou un pack de bots a mis le sien, ou Steam a remis celui du jeu. Les bots jouent sans le cerveau de Loner-Strike tant qu'il n'est pas remplacé. Celui en place est d'abord sauvegardé.",
+    "filesTitle": "{{game}} : les fichiers des bots viennent d'un autre pack de bots.",
+    "filesText": "{{files}} ici ne sont pas ceux de Loner-Strike, donc les bots prennent les noms, les niveaux et les répliques de ce pack. Remets ceux de Loner-Strike : les fichiers du pack sont d'abord sauvegardés, et retirer Loner-Strike les remet.",
+    "filesUse": "Utiliser les fichiers des bots de Loner-Strike"
+  },
   "nav": {
     "back": "Retour",
     "cancel": "Annuler",

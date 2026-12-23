@@ -115,6 +115,12 @@
     "use": "Käytä Loner-Striken omaa",
     "busy": "Korvataan…"
   },
+  "foreign": {
+    "brainText": "Pelin palvelinkoodi (dlls/mp.dll) ei ole Loner-Striken: toinen modi tai bottipaketti laittoi omansa, tai Steam palautti pelin oman. Botit pelaavat ilman Loner-Striken aivoja, kunnes se korvataan. Nykyisestä tehdään ensin varmuuskopio.",
+    "filesTitle": "{{game}}: bottitiedostot ovat toisesta bottipaketista.",
+    "filesText": "{{files}} täällä eivät ole Loner-Striken, joten botit käyttävät sen paketin nimiä, taitotasoja ja puheita. Palauta Loner-Striken omat: paketin tiedostoista tehdään ensin varmuuskopio, ja Loner-Striken poistaminen palauttaa ne.",
+    "filesUse": "Käytä Loner-Striken bottitiedostoja"
+  },
   "nav": {
     "back": "Takaisin",
     "cancel": "Peruuta",

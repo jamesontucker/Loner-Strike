@@ -16,6 +16,7 @@ import { PluginPack, type OwnPack, type PackSummary } from "./PluginPack";
 import { tr, useT, serverText, serverList, serverListOf, stepText, VERIFY_NOTE, LEFT_IN_PLACE_NOTE } from "../i18n";
 import { addonName, catalogDesc, catalogName, modeName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
+import { ForeignBots } from "./ForeignBots";
 
 /** Setup's notes about plugins that didn't build, picked by key (a note setup made for one
  *  game comes as setup.noteForGame, with the note's own key in its args), translated. */
@@ -284,6 +285,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
 
       {/* the basics put in again where they are (a Steam update, a file check or an antivirus can undo
           them): settings, presets and add-ons stay */}
+      {setUp && ON_THIS_COMPUTER && <ForeignBots app={app} />}
       {setUp && ON_THIS_COMPUTER && (
         <div ref={repairRef} className={`panel row between lightable${lit ? " settings-lit" : ""}`}>
           <div>

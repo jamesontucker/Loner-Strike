@@ -116,6 +116,12 @@
     "use": "Lietot Loner-Strike versiju",
     "busy": "Aizstāj…"
   },
+  "foreign": {
+    "brainText": "Spēles servera kods (dlls/mp.dll) nav Loner-Strike: cits mods vai botu pakotne ielika savu, vai Steam atjaunoja spēles paša kodu. Boti spēlē bez Loner-Strike smadzenēm, līdz to aizstāj. Pašreizējais vispirms tiek saglabāts rezerves kopijā.",
+    "filesTitle": "{{game}}: botu faili ir no citas botu pakotnes.",
+    "filesText": "Šeit esošie {{files}} nav Loner-Strike, tāpēc boti izmanto tās pakotnes vārdus, līmeņus un frāzes. Atliec atpakaļ Loner-Strike failus: pakotnes faili vispirms tiek saglabāti rezerves kopijā, un, noņemot Loner-Strike, tie atgriežas.",
+    "filesUse": "Lietot Loner-Strike botu failus"
+  },
   "nav": {
     "back": "Atpakaļ",
     "cancel": "Atcelt",

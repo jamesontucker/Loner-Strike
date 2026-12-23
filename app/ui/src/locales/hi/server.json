@@ -591,6 +591,8 @@
     "unknownServer": "अनजान सर्वर।"
   },
   "game": {
+    "adminBack": "AMX Mod X का एडमिन प्लगइन बंद था, इसलिए आपके अपने गेम में आपके पास मालिक के अधिकार नहीं थे। फिर से चालू कर दिया। मैप रीस्टार्ट करें।",
+    "ownerBack": "आप अपने ही गेम के मालिक नहीं रहे थे (users.ini से मालिक वाली लाइन हट गई थी)। वापस जोड़ दी। मैप रीस्टार्ट करें।",
     "offline": "कोई गेम लोड नहीं है। “खेलें” से एक शुरू करें।",
     "serverUsingGamesPort": "सर्वर “{{name}}” आपके गेम का पोर्ट ({{port}}) इस्तेमाल कर रहा है। अपने गेम से होस्ट करने के लिए उसे बंद करें।",
     "theGameIsRunningBut": "गेम चल रहा है, पर उसमें Loner-Strike जवाब नहीं दे रहा। मैप रीस्टार्ट करें; अगर इससे बात न बने, तो “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें।"
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "इस यूज़र नेम में ऐसे अक्षर हैं जो इसमें नहीं हो सकते।"
   },
   "setup": {
+    "botFilesBack": "{{game}} में फिर से Loner-Strike की बॉट फ़ाइलें हैं। बाकी का बैकअप है: Loner-Strike हटाने पर वे वापस आ जाती हैं।",
+    "botFilesNotSetUp": "इस गेम में अभी Loner-Strike सेट अप नहीं है।",
     "components": {
       "catalogNamesFolderOutside": "कैटलॉग में Loner-Strike की फ़ाइलों के बाहर का फ़ोल्डर लिखा है।",
       "catalogNamesPatchOutside": "कैटलॉग में Loner-Strike की फ़ाइलों के बाहर का पैच लिखा है।",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "सेटअप पहले से किसी काम में लगा है। उसके पूरा होने का इंतज़ार करें।"
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "यह इस कंप्यूटर के गेम के लिए है, सर्वर के लिए नहीं।",
     "couldntLookForTheGame": "गेम खोजा नहीं जा सका।",
     "setupCouldntStart": "सेटअप शुरू नहीं हो सका।",
     "somethingWentWrongTryAgain": "कुछ गड़बड़ हो गई। फिर से कोशिश करें।",

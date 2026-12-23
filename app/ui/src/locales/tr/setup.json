@@ -114,6 +114,12 @@
     "use": "Loner-Strike'ınkini kullan",
     "busy": "Değiştiriliyor…"
   },
+  "foreign": {
+    "brainText": "Oyunun sunucu kodu (dlls/mp.dll) Loner-Strike'ın değil: başka bir mod ya da bot paketi kendininkini koymuş veya Steam oyunun kendi kodunu geri getirmiş. Değiştirilene kadar botlar Loner-Strike'ın beyni olmadan oynar. Şu anki önce yedeklenir.",
+    "filesTitle": "{{game}}: bot dosyaları başka bir bot paketinden.",
+    "filesText": "Buradaki {{files}} Loner-Strike'ın değil, bu yüzden botlar o paketin isimlerini, seviyelerini ve laflarını kullanıyor. Loner-Strike'ınkileri geri koy: paketin dosyaları önce yedeklenir, Loner-Strike'ı kaldırınca da geri gelir.",
+    "filesUse": "Loner-Strike'ın bot dosyalarını kullan"
+  },
   "nav": {
     "back": "Geri",
     "cancel": "İptal",

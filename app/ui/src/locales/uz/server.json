@@ -591,6 +591,8 @@
     "unknownServer": "Noma’lum server."
   },
   "game": {
+    "adminBack": "AMX Mod X admin plagini o‘chirilgan edi, shuning uchun o‘z o‘yiningizda egalik huquqlaringiz yo‘q edi. Qayta yoqildi. Xaritani qayta ishga tushiring.",
+    "ownerBack": "Endi o‘z o‘yiningiz egasi emas edingiz (users.ini egasi qatorini yo‘qotgan edi). Qaytarib qo‘yildi. Xaritani qayta ishga tushiring.",
     "offline": "Hech qanday o‘yin yuklanmagan. «O‘ynash» sahifasidan ishga tushiring.",
     "serverUsingGamesPort": "«{{name}}» serveri o‘yiningiz portini ({{port}}) ishlatmoqda. O‘yiningizdan server ochish uchun uni to‘xtating.",
     "theGameIsRunningBut": "O‘yin ishlayapti, lekin undagi Loner-Strike javob bermayapti. Kartani restart qiling; yordam bermasa, «Modlar» sahifasini ochib, «Tuzatish» tugmasini bosing."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Bu foydalanuvchi nomida ruxsat etilmagan belgilar bor."
   },
   "setup": {
+    "botFilesBack": "{{game}} yana Loner-Strike’ning bot fayllarini ishlatadi. Qolganlarining zaxira nusxasi bor: Loner-Strike olib tashlansa, ular qaytadi.",
+    "botFilesNotSetUp": "Loner-Strike bu o‘yinda hali o‘rnatilmagan.",
     "components": {
       "catalogNamesFolderOutside": "Katalog Loner-Strike fayllaridan tashqaridagi jildni ko‘rsatmoqda.",
       "catalogNamesPatchOutside": "Katalog Loner-Strike fayllaridan tashqaridagi patchni ko‘rsatmoqda.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "O‘rnatish allaqachon nima bilandir band. Tugashini kuting."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Bu server uchun emas, shu kompyuterdagi o‘yin uchun.",
     "couldntLookForTheGame": "O‘yinni qidirib bo‘lmadi.",
     "setupCouldntStart": "O‘rnatish boshlanmadi.",
     "somethingWentWrongTryAgain": "Nimadir xato ketdi. Qayta urinib ko‘ring.",

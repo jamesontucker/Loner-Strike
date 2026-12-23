@@ -613,6 +613,8 @@
     "unknownServer": "שרת לא מוכר."
   },
   "game": {
+    "adminBack": "התוסף לניהול של AMX Mod X היה כבוי, ולכן לא היו לך הרשאות בעלים במשחק שלך. הופעל מחדש. צריך להפעיל מחדש את המפה.",
+    "ownerBack": "כבר לא היית הבעלים של המשחק שלך (שורת הבעלים נעלמה מ-users.ini). הוחזרה. צריך להפעיל מחדש את המפה.",
     "offline": "אין משחק טעון. אפשר להפעיל אחד מ\"משחק\".",
     "serverUsingGamesPort": "השרת \"{{name}}\" משתמש בפורט של המשחק שלך ({{port}}). כדי לארח מהמשחק שלך, יש לעצור אותו.",
     "theGameIsRunningBut": "המשחק רץ, אבל Loner-Strike לא עונה בתוכו. יש להפעיל את המפה מחדש; אם זה לא עוזר, לפתוח את \"מודים\" וללחוץ על \"תיקון\"."
@@ -1009,6 +1011,8 @@
     "userNameHasCharacters": "בשם המשתמש הזה יש תווים שאסור שיהיו בו."
   },
   "setup": {
+    "botFilesBack": "ב-{{game}} יש שוב את קובצי הבוטים של Loner-Strike. לקבצים האחרים יש גיבוי: הסרת Loner-Strike מחזירה אותם.",
+    "botFilesNotSetUp": "Loner-Strike עדיין לא מותקן במשחק הזה.",
     "components": {
       "catalogNamesFolderOutside": "הקטלוג מציין תיקייה מחוץ לקבצים של Loner-Strike.",
       "catalogNamesPatchOutside": "הקטלוג מציין טלאי (patch) מחוץ לקבצים של Loner-Strike.",
@@ -1068,6 +1072,7 @@
     "setupAlreadyWorkingSomething": "ההתקנה כבר עובדת על משהו. יש לחכות שזה יסתיים."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "זה בשביל המשחק במחשב הזה, לא בשביל שרת.",
     "couldntLookForTheGame": "לא ניתן לחפש את המשחק.",
     "setupCouldntStart": "לא ניתן להתחיל את ההתקנה.",
     "somethingWentWrongTryAgain": "משהו השתבש. אפשר לנסות שוב.",

@@ -591,6 +591,8 @@
     "unknownServer": "Ismeretlen szerver."
   },
   "game": {
+    "adminBack": "Az AMX Mod X admin bővítménye ki volt kapcsolva, így nem voltak tulajdonosi jogaid a saját játékodban. Visszakapcsolva. Indítsd újra a pályát.",
+    "ownerBack": "Már nem te voltál a saját játékod tulajdonosa (a users.ini elvesztette a tulajdonosi sorát). Visszatéve. Indítsd újra a pályát.",
     "offline": "Nincs betöltött játék. Indíts egyet a „Játék” oldalon.",
     "serverUsingGamesPort": "A(z) „{{name}}” szerver a játékod portját használja ({{port}}). Állítsd le, ha a játékodból szeretnél hostolni.",
     "theGameIsRunningBut": "A játék fut, de a Loner-Strike nem válaszol benne. Indítsd újra a pályát; ha ez nem segít, nyisd meg a „Modok” oldalt, és kattints a „Javítás” gombra."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Ebben a felhasználónévben nem megengedett karakterek vannak."
   },
   "setup": {
+    "botFilesBack": "A(z) {{game}} újra a Loner-Strike botfájljait használja. A többiről mentés van: a Loner-Strike eltávolítása visszahozza őket.",
+    "botFilesNotSetUp": "A Loner-Strike még nincs beállítva ebben a játékban.",
     "components": {
       "catalogNamesFolderOutside": "A katalógus a Loner-Strike fájljain kívüli mappát nevez meg.",
       "catalogNamesPatchOutside": "A katalógus a Loner-Strike fájljain kívüli patchet nevez meg.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "A telepítő már dolgozik valamin. Várd meg, amíg befejezi."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Ez a gépen lévő játékhoz való, nem szerverhez.",
     "couldntLookForTheGame": "Nem sikerült megkeresni a játékot.",
     "setupCouldntStart": "A telepítő nem tudott elindulni.",
     "somethingWentWrongTryAgain": "Hiba történt. Próbáld újra.",

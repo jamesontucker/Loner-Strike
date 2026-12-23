@@ -569,6 +569,8 @@
     "unknownServer": "未知的服务器。"
   },
   "game": {
+    "adminBack": "AMX Mod X 的管理插件被关掉了，所以你在自己的游戏里没有房主权限。已重新打开。请重启地图。",
+    "ownerBack": "你已经不是自己游戏的房主了（users.ini 丢了房主那一行）。已放回去。请重启地图。",
     "offline": "没有加载游戏。请在“开始游戏”里启动一局。",
     "serverUsingGamesPort": "服务器“{{name}}”占用了你游戏的端口（{{port}}）。停止它才能用你的游戏开服。",
     "theGameIsRunningBut": "游戏在运行，但 Loner-Strike 在游戏里没有响应。重启地图；如果没用，打开“模组”并点“修复”。"
@@ -941,6 +943,8 @@
     "userNameHasCharacters": "这个用户名里有不允许的字符。"
   },
   "setup": {
+    "botFilesBack": "{{game}} 又用上了 Loner-Strike 的机器人文件。原来的已备份：移除 Loner-Strike 后会放回去。",
+    "botFilesNotSetUp": "这个游戏还没有装好 Loner-Strike。",
     "components": {
       "couldntReadTheCatalog": "无法读取目录（{{name}}: {{reason}}）。",
       "lonerStrikesCatalogDamaged": "Loner-Strike 的目录已损坏（{{name}}: {{reason}}）。",
@@ -996,6 +1000,7 @@
     "setupAlreadyWorkingSomething": "安装程序正在处理别的事。请等它完成。"
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "这是给这台电脑上的游戏用的，不是给服务器用的。",
     "couldntLookForTheGame": "无法查找游戏。",
     "setupCouldntStart": "安装无法启动。",
     "somethingWentWrongTryAgain": "出了点问题。请重试。",

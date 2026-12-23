@@ -114,6 +114,12 @@
     "use": "Loner-Strikeのものを使う",
     "busy": "置き換え中…"
   },
+  "foreign": {
+    "brainText": "ゲームのサーバーコード（dlls/mp.dll）がLoner-Strikeのものではありません。別のMODやボットパックが自分のものを入れたか、Steamがゲーム本来のものに戻しました。置き換えるまで、ボットはLoner-Strikeの頭脳なしでプレイします。今あるものは先にバックアップされます。",
+    "filesTitle": "{{game}}：ボットのファイルが別のボットパックのものです。",
+    "filesText": "ここにある {{files}} はLoner-Strikeのものではないため、ボットはそのパックの名前、腕前、セリフを使っています。Loner-Strikeのものに戻しましょう。パックのファイルは先にバックアップされ、Loner-Strikeを削除すると元に戻ります。",
+    "filesUse": "Loner-Strikeのボットファイルを使う"
+  },
   "nav": {
     "back": "戻る",
     "cancel": "キャンセル",

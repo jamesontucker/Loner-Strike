@@ -115,6 +115,12 @@
     "use": "Kasuta Loner-Strike'i oma",
     "busy": "Asendamine…"
   },
+  "foreign": {
+    "brainText": "Mängu serveri kood (dlls/mp.dll) pole Loner-Strike'i oma: mõni teine mod või botipakk pani oma, või Steam pani mängu oma tagasi. Botid mängivad ilma Loner-Strike'i ajuta, kuni see asendatakse. Praegusest tehakse enne varukoopia.",
+    "filesTitle": "{{game}}: botifailid on pärit teisest botipakist.",
+    "filesText": "Siinsed {{files}} pole Loner-Strike'i omad, nii et botid kasutavad selle paki nimesid, tasemeid ja jutte. Pane Loner-Strike'i omad tagasi: paki failidest tehakse enne varukoopia ja Loner-Strike'i eemaldamine toob need tagasi.",
+    "filesUse": "Kasuta Loner-Strike'i botifaile"
+  },
   "nav": {
     "back": "Tagasi",
     "cancel": "Loobu",

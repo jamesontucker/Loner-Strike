@@ -613,6 +613,8 @@
     "unknownServer": "Neznámy server."
   },
   "game": {
+    "adminBack": "Admin plugin AMX Mod X bol vypnutý, takže si vo svojej vlastnej hre nemal práva vlastníka. Znova zapnutý. Reštartuj mapu.",
+    "ownerBack": "Už si nebol vlastníkom svojej vlastnej hry (users.ini prišiel o riadok vlastníka). Vrátený späť. Reštartuj mapu.",
     "offline": "Nie je načítaná žiadna hra. Spusti nejakú na stránke Hrať.",
     "serverUsingGamesPort": "Server „{{name}}“ používa port tvojej hry ({{port}}). Zastav ho, ak chceš hostovať zo svojej hry.",
     "theGameIsRunningBut": "Hra beží, ale Loner-Strike v nej neodpovedá. Reštartuj mapu; ak to nepomôže, otvor Módy a klikni na „Opraviť“."
@@ -1009,6 +1011,8 @@
     "userNameHasCharacters": "Toto používateľské meno obsahuje nepovolené znaky."
   },
   "setup": {
+    "botFilesBack": "{{game}} má znova súbory botov z Loner-Strike. Tie ostatné sú zálohované: odstránenie Loner-Strike ich vráti.",
+    "botFilesNotSetUp": "Loner-Strike v tejto hre ešte nie je nastavený.",
     "components": {
       "catalogNamesFolderOutside": "Katalóg uvádza priečinok mimo súborov Loner-Strike.",
       "catalogNamesPatchOutside": "Katalóg uvádza patch mimo súborov Loner-Strike.",
@@ -1068,6 +1072,7 @@
     "setupAlreadyWorkingSomething": "Inštalácia už na niečom pracuje. Počkaj, kým to dokončí."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "To je pre hru na tomto počítači, nie pre server.",
     "couldntLookForTheGame": "Nepodarilo sa vyhľadať hru.",
     "setupCouldntStart": "Inštalácia sa nedala spustiť.",
     "somethingWentWrongTryAgain": "Niečo sa pokazilo. Skús to znova.",

@@ -2214,6 +2214,7 @@ const BY_HAND: &[(&str, &[&str])] = &[
     ("/api/setup/install", &["hl", "games", "components", "repair"]),
     ("/api/setup/uninstall", &["hl", "games", "components"]),
     ("/api/setup/use-our-brain", &["hl", "game"]),
+    ("/api/setup/use-our-bot-files", &["hl", "game"]),
     ("/api/tools/playercfg/remove", &["game", "choice"]),
     ("/api/tools/playercfg/restore", &["game", "choice"]),
     ("/api/tools/playercfg/save", &["game", "choice"]),

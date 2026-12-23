@@ -115,6 +115,12 @@
     "use": "Använd Loner-Strikes",
     "busy": "Ersätter…"
   },
+  "foreign": {
+    "brainText": "Spelets serverkod (dlls/mp.dll) är inte Loner-Strikes: en annan mod eller ett botpaket har lagt in sin egen, eller så har Steam lagt tillbaka spelets egen. Bottarna spelar utan Loner-Strikes hjärna tills den byts ut. Den som finns där nu säkerhetskopieras först.",
+    "filesTitle": "{{game}}: botfilerna kommer från ett annat botpaket.",
+    "filesText": "{{files}} här är inte Loner-Strikes, så bottarna använder det paketets namn, nivåer och prat i stället. Lägg tillbaka Loner-Strikes: paketets filer säkerhetskopieras först, och tar du bort Loner-Strike kommer de tillbaka.",
+    "filesUse": "Använd Loner-Strikes botfiler"
+  },
   "nav": {
     "back": "Tillbaka",
     "cancel": "Avbryt",

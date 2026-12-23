@@ -591,6 +591,8 @@
     "unknownServer": "Serveur inconnu."
   },
   "game": {
+    "adminBack": "Le plugin admin d'AMX Mod X était désactivé, tu n'avais donc pas les droits de propriétaire dans ton propre jeu. Réactivé. Redémarre la map.",
+    "ownerBack": "Tu n'étais plus le propriétaire de ton propre jeu (users.ini avait perdu sa ligne de propriétaire). Remise en place. Redémarre la map.",
     "offline": "Aucune partie en cours. Lances-en une depuis « Jouer ».",
     "serverUsingGamesPort": "Le serveur « {{name}} » utilise le port de ton jeu ({{port}}). Arrête-le pour héberger depuis ton jeu.",
     "theGameIsRunningBut": "Le jeu tourne mais Loner-Strike n'y répond pas. Redémarre la map ; si ça ne suffit pas, ouvre « Mods » et clique sur « Réparer »."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Ce nom d'utilisateur contient des caractères interdits."
   },
   "setup": {
+    "botFilesBack": "{{game}} a de nouveau les fichiers des bots de Loner-Strike. Les autres sont sauvegardés : retirer Loner-Strike les remet.",
+    "botFilesNotSetUp": "Loner-Strike n'est pas encore installé dans ce jeu.",
     "components": {
       "catalogNamesFolderOutside": "Le catalogue indique un dossier en dehors des fichiers de Loner-Strike.",
       "catalogNamesPatchOutside": "Le catalogue indique un patch en dehors des fichiers de Loner-Strike.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "L'installation est déjà occupée. Attends qu'elle se termine."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "C'est pour le jeu sur cet ordinateur, pas pour un serveur.",
     "couldntLookForTheGame": "Impossible de chercher le jeu.",
     "setupCouldntStart": "L'installation n'a pas pu démarrer.",
     "somethingWentWrongTryAgain": "Un problème est survenu. Réessaie.",

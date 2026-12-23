@@ -613,6 +613,8 @@
     "unknownServer": "Server necunoscut."
   },
   "game": {
+    "adminBack": "Pluginul de admin AMX Mod X era oprit, așa că nu aveai drepturi de proprietar în propriul joc. Pornit la loc. Repornește harta.",
+    "ownerBack": "Nu mai erai proprietarul propriului joc (users.ini își pierduse linia de proprietar). Pusă la loc. Repornește harta.",
     "offline": "Niciun joc încărcat. Pornește unul de pe pagina Joacă.",
     "serverUsingGamesPort": "Serverul „{{name}}” folosește portul jocului tău ({{port}}). Oprește-l ca să hostezi din jocul tău.",
     "theGameIsRunningBut": "Jocul rulează, dar Loner-Strike nu răspunde în el. Repornește harta; dacă nu ajută, deschide Moduri și apasă „Repară”."
@@ -1009,6 +1011,8 @@
     "userNameHasCharacters": "Numele de utilizator are caractere nepermise."
   },
   "setup": {
+    "botFilesBack": "{{game}} are din nou fișierele de boți de la Loner-Strike. Pentru celelalte există backup: dacă scoți Loner-Strike, ele revin.",
+    "botFilesNotSetUp": "Loner-Strike nu e încă instalat în jocul ăsta.",
     "components": {
       "catalogNamesFolderOutside": "Catalogul indică un folder din afara fișierelor Loner-Strike.",
       "catalogNamesPatchOutside": "Catalogul indică un patch din afara fișierelor Loner-Strike.",
@@ -1068,6 +1072,7 @@
     "setupAlreadyWorkingSomething": "Instalarea lucrează deja la ceva. Așteaptă să termine."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Asta e pentru jocul de pe calculatorul ăsta, nu pentru un server.",
     "couldntLookForTheGame": "Nu s-a putut căuta jocul.",
     "setupCouldntStart": "Instalarea nu a putut porni.",
     "somethingWentWrongTryAgain": "Ceva n-a mers. Încearcă din nou.",

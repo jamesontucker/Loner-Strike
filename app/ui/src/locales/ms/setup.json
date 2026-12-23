@@ -114,6 +114,12 @@
     "use": "Guna milik Loner-Strike",
     "busy": "Mengganti…"
   },
+  "foreign": {
+    "brainText": "Kod server game (dlls/mp.dll) bukan milik Loner-Strike: mod atau pek bot lain memasang miliknya, atau Steam memulangkan milik game. Bot main tanpa otak Loner-Strike sehingga ia diganti. Yang ada sekarang disandarkan dahulu.",
+    "filesTitle": "{{game}}: fail bot datang daripada pek bot lain.",
+    "filesText": "{{files}} di sini bukan milik Loner-Strike, jadi bot guna nama, tahap dan sembang daripada pek itu. Pulangkan milik Loner-Strike: fail pek itu disandarkan dahulu, dan membuang Loner-Strike memulangkannya.",
+    "filesUse": "Guna fail bot milik Loner-Strike"
+  },
   "nav": {
     "back": "Kembali",
     "cancel": "Batal",

@@ -569,6 +569,8 @@
     "unknownServer": "Server tidak dikenal."
   },
   "game": {
+    "adminBack": "Plugin admin AMX Mod X dimatikan, jadi kamu tidak punya hak pemilik di game sendiri. Sudah dinyalakan lagi. Mulai ulang map-nya.",
+    "ownerBack": "Kamu bukan lagi pemilik di game sendiri (users.ini kehilangan baris pemiliknya). Sudah dikembalikan. Mulai ulang map-nya.",
     "offline": "Belum ada game yang dimuat. Mulai dari Main.",
     "serverUsingGamesPort": "Server “{{name}}” memakai port game kamu ({{port}}). Stop server itu untuk meng-host dari game kamu.",
     "theGameIsRunningBut": "Game sedang jalan tapi Loner-Strike tidak merespons di dalam game. Restart map; kalau masih belum beres, buka Mod lalu klik “Perbaiki”."
@@ -957,6 +959,8 @@
     "userNameHasCharacters": "Nama user itu berisi karakter yang tidak diizinkan."
   },
   "setup": {
+    "botFilesBack": "{{game}} kembali memakai file bot milik Loner-Strike. Yang lain sudah di-backup: menghapus Loner-Strike mengembalikannya.",
+    "botFilesNotSetUp": "Loner-Strike belum dipasang di game ini.",
     "components": {
       "catalogNamesFolderOutside": "Katalog menyebut folder di luar file Loner-Strike.",
       "catalogNamesPatchOutside": "Katalog menyebut patch di luar file Loner-Strike.",
@@ -1012,6 +1016,7 @@
     "setupAlreadyWorkingSomething": "Setup sedang mengerjakan sesuatu. Tunggu sampai selesai."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Itu untuk game di komputer ini, bukan untuk server.",
     "couldntLookForTheGame": "Gagal mencari game.",
     "setupCouldntStart": "Setup tidak bisa dimulai.",
     "somethingWentWrongTryAgain": "Ada yang error. Coba lagi.",

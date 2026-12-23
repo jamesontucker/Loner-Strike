@@ -116,6 +116,12 @@
     "use": "Použiť ten z Loner-Strike",
     "busy": "Nahrádzanie…"
   },
+  "foreign": {
+    "brainText": "Kód servera hry (dlls/mp.dll) nie je z Loner-Strike: iný mod alebo balík botov dal svoj, alebo Steam vrátil ten z hry. Boti hrajú bez mozgu Loner-Strike, kým sa nenahradí. Ten súčasný sa najprv zálohuje.",
+    "filesTitle": "{{game}}: súbory botov sú z iného balíka botov.",
+    "filesText": "{{files}} tu nie sú z Loner-Strike, takže boti používajú mená, úrovne a hlášky toho balíka. Vráť tie z Loner-Strike: súbory balíka sa najprv zálohujú a odstránenie Loner-Strike ich vráti.",
+    "filesUse": "Použiť súbory botov z Loner-Strike"
+  },
   "nav": {
     "back": "Späť",
     "cancel": "Zrušiť",

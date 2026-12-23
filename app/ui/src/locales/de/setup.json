@@ -115,6 +115,12 @@
     "use": "Das von Loner-Strike nutzen",
     "busy": "Wird ersetzt…"
   },
+  "foreign": {
+    "brainText": "Der Server-Code des Spiels (dlls/mp.dll) ist nicht der von Loner-Strike: Eine andere Mod oder ein Bot-Paket hat seinen eigenen eingesetzt, oder Steam hat den des Spiels zurückgeholt. Die Bots spielen ohne das Bot-Brain von Loner-Strike, bis er ersetzt wird. Der aktuelle wird vorher gesichert.",
+    "filesTitle": "{{game}}: Die Bot-Dateien stammen aus einem anderen Bot-Paket.",
+    "filesText": "{{files}} hier sind nicht von Loner-Strike, darum nutzen die Bots die Namen, Spielstärken und Sprüche dieses Pakets. Hol die von Loner-Strike zurück: Die Dateien des Pakets werden vorher gesichert, und wenn du Loner-Strike entfernst, kommen sie zurück.",
+    "filesUse": "Die Bot-Dateien von Loner-Strike nutzen"
+  },
   "nav": {
     "back": "Zurück",
     "cancel": "Abbrechen",

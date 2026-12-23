@@ -115,6 +115,12 @@
     "use": "Loner-Strike’nikini ishlatish",
     "busy": "Almashtirilmoqda…"
   },
+  "foreign": {
+    "brainText": "O‘yinning server kodi (dlls/mp.dll) Loner-Strike’niki emas: boshqa mod yoki bot paketi o‘zinikini qo‘ygan, yoki Steam o‘yinning o‘z kodini qaytargan. U almashtirilmaguncha botlar Loner-Strike miyasisiz o‘ynaydi. Hozirgisining avval zaxira nusxasi olinadi.",
+    "filesTitle": "{{game}}: bot fayllari boshqa bot paketidan olingan.",
+    "filesText": "Bu yerdagi {{files}} Loner-Strike’niki emas, shuning uchun botlar o‘sha paketning ismlari, darajalari va gaplarini ishlatadi. Loner-Strike’nikini qaytaring: paket fayllarining avval zaxira nusxasi olinadi, Loner-Strike olib tashlansa, ular qaytadi.",
+    "filesUse": "Loner-Strike’ning bot fayllarini ishlatish"
+  },
   "nav": {
     "back": "Orqaga",
     "cancel": "Bekor qilish",

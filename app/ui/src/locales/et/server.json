@@ -591,6 +591,8 @@
     "unknownServer": "Tundmatu server."
   },
   "game": {
+    "adminBack": "AMX Mod X-i admin-plugin oli välja lülitatud, nii et sul polnud oma mängus omaniku õigusi. Uuesti sisse lülitatud. Käivita kaart uuesti.",
+    "ownerBack": "Sa ei olnud enam oma mängu omanik (users.ini oli kaotanud omaniku rea). Tagasi pandud. Käivita kaart uuesti.",
     "offline": "Ükski mäng pole laaditud. Käivita mäng lehelt „Mängi“.",
     "serverUsingGamesPort": "Server „{{name}}“ kasutab sinu mängu porti ({{port}}). Peata see, et oma mängust hostida.",
     "theGameIsRunningBut": "Mäng töötab, aga Loner-Strike ei vasta selles. Taaskäivita kaart; kui see ei aita, ava „Modid“ ja klõpsa „Paranda“."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Selles kasutajanimes on märke, mis seal olla ei tohi."
   },
   "setup": {
+    "botFilesBack": "{{game}} kasutab jälle Loner-Strike'i botifaile. Teistest on varukoopia: Loner-Strike'i eemaldamine toob need tagasi.",
+    "botFilesNotSetUp": "Loner-Strike pole selles mängus veel seadistatud.",
     "components": {
       "catalogNamesFolderOutside": "Kataloog nimetab kausta väljaspool Loner-Strike'i faile.",
       "catalogNamesPatchOutside": "Kataloog nimetab paiga väljaspool Loner-Strike'i faile.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "Seadistus juba töötab millegagi. Oota, kuni see lõpeb."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "See on selle arvuti mängu jaoks, mitte serveri jaoks.",
     "couldntLookForTheGame": "Mängu otsimine ebaõnnestus.",
     "setupCouldntStart": "Seadistus ei käivitunud.",
     "somethingWentWrongTryAgain": "Midagi läks valesti. Proovi uuesti.",

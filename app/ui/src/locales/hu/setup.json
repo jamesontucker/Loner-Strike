@@ -115,6 +115,12 @@
     "use": "A Loner-Strike-é használata",
     "busy": "Csere…"
   },
+  "foreign": {
+    "brainText": "A játék szerverkódja (dlls/mp.dll) nem a Loner-Strike-é: egy másik mod vagy botcsomag a sajátját tette be, vagy a Steam visszatette a játékét. A botok a Loner-Strike agya nélkül játszanak, amíg le nem cseréled. A mostaniról előbb mentés készül.",
+    "filesTitle": "{{game}}: a botfájlok egy másik botcsomagból vannak.",
+    "filesText": "Az itteni {{files}} nem a Loner-Strike-éi, ezért a botok annak a csomagnak a neveit, szintjeit és szövegeit használják. Tedd vissza a Loner-Strike-éit: a csomag fájljairól előbb mentés készül, és a Loner-Strike eltávolítása visszahozza őket.",
+    "filesUse": "A Loner-Strike botfájljainak használata"
+  },
   "nav": {
     "back": "Vissza",
     "cancel": "Mégse",

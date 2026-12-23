@@ -451,7 +451,10 @@ async fn api_app(State(st): State<Shared>) -> Json<Value> {
                     })
                     .collect()
             };
-            json!({"id": g.name, "dir": g.dir, "hl": g.hl, "dedicated": g.dedicated, "port": g.port, "installed": rec.component_ids(), "outdated": outdated, "unmanaged": theirs, "unbuilt": unbuilt, "others": others})
+            // the player's own game with another bot brain or a bot pack's files in (the Play and
+            // Mods warning; foundation::foreign_bots): null when there's nothing to say
+            let foreign = (!g.dedicated && rec.data.components.contains_key("core")).then(|| crate::setup::foundation::foreign_bots(&g.dir)).filter(|f| f.any());
+            json!({"id": g.name, "dir": g.dir, "hl": g.hl, "dedicated": g.dedicated, "port": g.port, "installed": rec.component_ids(), "outdated": outdated, "unmanaged": theirs, "unbuilt": unbuilt, "others": others, "foreign_bots": foreign})
         })
         .await
         .ok(),

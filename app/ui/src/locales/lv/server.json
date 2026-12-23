@@ -613,6 +613,8 @@
     "unknownServer": "Nezināms serveris."
   },
   "game": {
+    "adminBack": "AMX Mod X admin spraudnis bija izslēgts, tāpēc tev savā spēlē nebija īpašnieka tiesību. Atkal ieslēgts. Restartē karti.",
+    "ownerBack": "Tu vairs nebiji savas spēles īpašnieks (users.ini bija pazaudējis īpašnieka rindu). Atlikta atpakaļ. Restartē karti.",
     "offline": "Neviena spēle nav ielādēta. Palaid spēli sadaļā „Spēlēt”.",
     "serverUsingGamesPort": "Serveris „{{name}}” izmanto tavas spēles portu ({{port}}). Aptur to, lai hostētu no savas spēles.",
     "theGameIsRunningBut": "Spēle darbojas, bet Loner-Strike tajā neatbild. Restartē karti; ja tas nelīdz, atver „Modi” un nospied „Salabot”."
@@ -993,6 +995,8 @@
     "userNameHasCharacters": "Lietotājvārdā ir neatļautas rakstzīmes."
   },
   "setup": {
+    "botFilesBack": "{{game}} atkal ir Loner-Strike botu faili. Pārējie ir rezerves kopijā: noņemot Loner-Strike, tie atgriežas.",
+    "botFilesNotSetUp": "Loner-Strike šajā spēlē vēl nav uzstādīts.",
     "components": {
       "couldntReadTheCatalog": "Neizdevās nolasīt katalogu ({{name}}: {{reason}}).",
       "lonerStrikesCatalogDamaged": "Loner-Strike katalogs ir bojāts ({{name}}: {{reason}}).",
@@ -1052,6 +1056,7 @@
     "setupAlreadyWorkingSomething": "Uzstādīšana jau strādā pie kaut kā. Pagaidi, līdz tā beidz."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Tas ir šī datora spēlei, nevis serverim.",
     "couldntLookForTheGame": "Neizdevās meklēt spēli.",
     "setupCouldntStart": "Uzstādīšana nepalaidās.",
     "somethingWentWrongTryAgain": "Kaut kas nogāja greizi. Mēģini vēlreiz.",

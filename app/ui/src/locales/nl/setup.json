@@ -115,6 +115,12 @@
     "use": "Die van Loner-Strike gebruiken",
     "busy": "Bezig met vervangen…"
   },
+  "foreign": {
+    "brainText": "De servercode van het spel (dlls/mp.dll) is niet die van Loner-Strike: een andere mod of botpakket heeft die van zichzelf erin gezet, of Steam heeft die van het spel teruggezet. De bots spelen zonder het brein van Loner-Strike tot die is vervangen. Van de huidige wordt eerst een back-up gemaakt.",
+    "filesTitle": "{{game}}: de botbestanden komen uit een ander botpakket.",
+    "filesText": "{{files}} hier zijn niet van Loner-Strike, dus de bots gebruiken de namen, niveaus en praatjes van dat pakket. Zet die van Loner-Strike terug: van de bestanden van het pakket wordt eerst een back-up gemaakt, en als je Loner-Strike verwijdert komen ze terug.",
+    "filesUse": "De botbestanden van Loner-Strike gebruiken"
+  },
   "nav": {
     "back": "Terug",
     "cancel": "Annuleren",

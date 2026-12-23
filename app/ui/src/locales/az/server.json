@@ -591,6 +591,8 @@
     "unknownServer": "Naməlum server."
   },
   "game": {
+    "adminBack": "AMX Mod X-in admin plagini söndürülmüşdü, ona görə öz oyununuzda sahib hüquqlarınız yox idi. Yenidən yandırıldı. Xəritəni yenidən başladın.",
+    "ownerBack": "Artıq öz oyununuzun sahibi deyildiniz (users.ini sahib sətrini itirmişdi). Geri qoyuldu. Xəritəni yenidən başladın.",
     "offline": "Heç bir oyun yüklənməyib. «Oyna» bölməsindən birini başladın.",
     "serverUsingGamesPort": "«{{name}}» serveri oyununuzun portunu ({{port}}) işlədir. Öz oyununuzda server açmaq üçün onu dayandırın.",
     "theGameIsRunningBut": "Oyun işləyir, amma Loner-Strike orada cavab vermir. Xəritəni restart edin; kömək etməsə, «Modlar» bölməsini açıb «Təmir et» düyməsini basın."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Bu istifadəçi adında olmamalı simvollar var."
   },
   "setup": {
+    "botFilesBack": "{{game}} yenə Loner-Strike-ın bot fayllarını işlədir. Digərlərinin ehtiyat nüsxəsi var: Loner-Strike silinəndə geri qayıdırlar.",
+    "botFilesNotSetUp": "Loner-Strike bu oyunda hələ quraşdırılmayıb.",
     "components": {
       "catalogNamesFolderOutside": "Kataloq Loner-Strike fayllarından kənarda qovluq göstərir.",
       "catalogNamesPatchOutside": "Kataloq Loner-Strike fayllarından kənarda patch göstərir.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "Quraşdırma artıq nə iləsə məşğuldur. Bitməsini gözləyin."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Bu, server üçün deyil, bu kompüterdəki oyun üçündür.",
     "couldntLookForTheGame": "Oyunu axtarmaq alınmadı.",
     "setupCouldntStart": "Quraşdırma başlamadı.",
     "somethingWentWrongTryAgain": "Nəsə səhv getdi. Yenidən cəhd edin.",

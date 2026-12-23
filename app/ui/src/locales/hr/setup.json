@@ -116,6 +116,12 @@
     "use": "Koristi Loner-Strikeov",
     "busy": "Zamjena…"
   },
+  "foreign": {
+    "brainText": "Kod servera igre (dlls/mp.dll) nije Loner-Strikeov: drugi mod ili paket botova stavio je svoj, ili je Steam vratio onaj iz igre. Botovi igraju bez mozga Loner-Strikea dok se ne zamijeni. Za postojeći se prvo radi sigurnosna kopija.",
+    "filesTitle": "{{game}}: datoteke botova su iz drugog paketa botova.",
+    "filesText": "{{files}} ovdje nisu Loner-Strikeove, pa botovi koriste imena, razine i fraze iz tog paketa. Vrati Loner-Strikeove: za datoteke paketa prvo se radi sigurnosna kopija, a uklanjanje Loner-Strikea ih vraća.",
+    "filesUse": "Koristi Loner-Strikeove datoteke botova"
+  },
   "nav": {
     "back": "Natrag",
     "cancel": "Odustani",

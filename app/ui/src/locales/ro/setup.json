@@ -116,6 +116,12 @@
     "use": "Folosește-l pe cel de la Loner-Strike",
     "busy": "Se înlocuiește…"
   },
+  "foreign": {
+    "brainText": "Codul serverului jocului (dlls/mp.dll) nu e al lui Loner-Strike: alt mod sau pachet de boți și-a pus codul lui, ori Steam l-a pus la loc pe cel al jocului. Boții joacă fără creierul Loner-Strike până îl înlocuiești. Pentru cel de acum se face întâi backup.",
+    "filesTitle": "{{game}}: fișierele boților vin din alt pachet de boți.",
+    "filesText": "{{files}} de aici nu sunt ale lui Loner-Strike, așa că boții folosesc numele, nivelurile și replicile din pachetul acela. Pune-le la loc pe cele de la Loner-Strike: pentru fișierele pachetului se face întâi backup, iar dacă scoți Loner-Strike ele revin.",
+    "filesUse": "Folosește fișierele de boți de la Loner-Strike"
+  },
   "nav": {
     "back": "Înapoi",
     "cancel": "Anulează",

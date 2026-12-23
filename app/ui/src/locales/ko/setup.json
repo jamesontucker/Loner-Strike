@@ -114,6 +114,12 @@
     "use": "Loner-Strike 것 사용",
     "busy": "교체하는 중…"
   },
+  "foreign": {
+    "brainText": "게임의 서버 코드(dlls/mp.dll)가 Loner-Strike 것이 아니에요. 다른 모드나 봇 팩이 자기 것을 넣었거나, Steam이 게임 원래 것으로 되돌렸어요. 교체할 때까지 봇은 Loner-Strike 봇 브레인 없이 플레이해요. 지금 있는 건 먼저 백업돼요.",
+    "filesTitle": "{{game}}: 봇 파일이 다른 봇 팩에서 왔어요.",
+    "filesText": "여기 있는 {{files}}은(는) Loner-Strike 것이 아니라서, 봇이 그 팩의 이름, 실력, 대사를 쓰고 있어요. Loner-Strike 것으로 되돌리세요. 팩의 파일은 먼저 백업되고, Loner-Strike를 제거하면 다시 돌아와요.",
+    "filesUse": "Loner-Strike 봇 파일 사용"
+  },
   "nav": {
     "back": "뒤로",
     "cancel": "취소",

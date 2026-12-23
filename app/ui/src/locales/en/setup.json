@@ -119,6 +119,12 @@
     "use": "Use Loner-Strike's",
     "busy": "Replacing…"
   },
+  "foreign": {
+    "brainText": "The game's server code (dlls/mp.dll) isn't Loner-Strike's: another mod or bot pack put its own in, or Steam put the game's own back. The bots play without Loner-Strike's brain until it's replaced. The one there now is backed up first.",
+    "filesTitle": "{{game}}: the bot files come from another bot pack.",
+    "filesText": "{{files}} here aren't Loner-Strike's, so the bots use that pack's names, skill levels and chatter instead. Put Loner-Strike's back: the pack's files are backed up first, and removing Loner-Strike puts them back.",
+    "filesUse": "Use Loner-Strike's bot files"
+  },
   "nav": {
     "back": "Back",
     "cancel": "Cancel",

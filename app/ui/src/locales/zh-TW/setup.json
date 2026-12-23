@@ -114,6 +114,12 @@
     "use": "使用 Loner-Strike 的版本",
     "busy": "取代中…"
   },
+  "foreign": {
+    "brainText": "遊戲的伺服器程式碼（dlls/mp.dll）不是 Loner-Strike 的：別的模組或機器人包換成了自己的，或是 Steam 還原了遊戲原本的。在換掉之前，機器人不會有 Loner-Strike 的大腦。現有的那個會先備份。",
+    "filesTitle": "{{game}}：機器人檔案來自另一個機器人包。",
+    "filesText": "這裡的 {{files}} 不是 Loner-Strike 的，所以機器人用的是那個包的名字、程度和台詞。換回 Loner-Strike 的吧：那個包的檔案會先備份，移除 Loner-Strike 後會放回去。",
+    "filesUse": "使用 Loner-Strike 的機器人檔案"
+  },
   "nav": {
     "back": "返回",
     "cancel": "取消",

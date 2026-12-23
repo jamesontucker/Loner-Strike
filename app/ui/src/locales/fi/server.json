@@ -591,6 +591,8 @@
     "unknownServer": "Tuntematon palvelin."
   },
   "game": {
+    "adminBack": "AMX Mod X:n admin-lisäosa oli pois päältä, joten sinulla ei ollut omistajan oikeuksia omassa pelissäsi. Laitettu takaisin päälle. Käynnistä kartta uudelleen.",
+    "ownerBack": "Et ollut enää oman pelisi omistaja (users.inistä oli kadonnut omistajan rivi). Lisätty takaisin. Käynnistä kartta uudelleen.",
     "offline": "Peliä ei ole ladattu. Käynnistä peli Pelaa-sivulta.",
     "serverUsingGamesPort": "Palvelin ”{{name}}” käyttää pelisi porttia ({{port}}). Pysäytä se isännöidäksesi pelistäsi.",
     "theGameIsRunningBut": "Peli on käynnissä, mutta Loner-Strike ei vastaa siinä. Käynnistä kartta uudelleen; jos se ei auta, avaa ”Modit” ja napsauta ”Korjaa”."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Käyttäjänimessä on merkkejä, joita siinä ei voi olla."
   },
   "setup": {
+    "botFilesBack": "{{game}} käyttää taas Loner-Striken bottitiedostoja. Muista on varmuuskopio: Loner-Striken poistaminen palauttaa ne.",
+    "botFilesNotSetUp": "Loner-Strikeä ei ole vielä otettu käyttöön tässä pelissä.",
     "components": {
       "catalogNamesFolderOutside": "Luettelo viittaa kansioon Loner-Striken tiedostojen ulkopuolella.",
       "catalogNamesPatchOutside": "Luettelo viittaa paikkaukseen Loner-Striken tiedostojen ulkopuolella.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "Käyttöönotto on jo kesken jonkin muun kanssa. Odota, että se valmistuu."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Se on tämän tietokoneen peliä varten, ei palvelinta.",
     "couldntLookForTheGame": "Peliä ei voitu etsiä.",
     "setupCouldntStart": "Käyttöönotto ei käynnistynyt.",
     "somethingWentWrongTryAgain": "Jokin meni pieleen. Yritä uudelleen.",

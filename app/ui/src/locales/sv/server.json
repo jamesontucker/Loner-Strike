@@ -591,6 +591,8 @@
     "unknownServer": "Okänd server."
   },
   "game": {
+    "adminBack": "AMX Mod X:s adminplugin var avstängt, så du hade inga ägarrättigheter i ditt eget spel. Påslaget igen. Starta om mappen.",
+    "ownerBack": "Du var inte längre ägare i ditt eget spel (users.ini hade tappat sin ägarrad). Tillbakalagd. Starta om mappen.",
     "offline": "Inget spel är laddat. Starta ett från ”Spela”.",
     "serverUsingGamesPort": "Servern ”{{name}}” använder ditt spels port ({{port}}). Stoppa den för att hosta från ditt spel.",
     "theGameIsRunningBut": "Spelet körs men Loner-Strike svarar inte i det. Starta om banan; om det inte hjälper, öppna ”Moddar” och klicka på ”Reparera”."
@@ -983,6 +985,8 @@
     "userNameHasCharacters": "Användarnamnet innehåller tecken som inte är tillåtna."
   },
   "setup": {
+    "botFilesBack": "{{game}} har Loner-Strikes botfiler igen. De andra är säkerhetskopierade: tar du bort Loner-Strike kommer de tillbaka.",
+    "botFilesNotSetUp": "Loner-Strike är inte installerat i det här spelet än.",
     "components": {
       "catalogNamesFolderOutside": "Katalogen anger en mapp utanför Loner-Strikes filer.",
       "catalogNamesPatchOutside": "Katalogen anger en patch utanför Loner-Strikes filer.",
@@ -1040,6 +1044,7 @@
     "setupAlreadyWorkingSomething": "Installationen arbetar redan med något. Vänta tills det är klart."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Det är för spelet på den här datorn, inte för en server.",
     "couldntLookForTheGame": "Kunde inte leta efter spelet.",
     "setupCouldntStart": "Installationen kunde inte starta.",
     "somethingWentWrongTryAgain": "Något gick fel. Försök igen.",

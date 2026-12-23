@@ -114,6 +114,12 @@
     "use": "Pakai milik Loner-Strike",
     "busy": "Mengganti…"
   },
+  "foreign": {
+    "brainText": "Kode server game (dlls/mp.dll) bukan milik Loner-Strike: mod atau paket bot lain memasang miliknya, atau Steam mengembalikan milik game. Bot main tanpa otak Loner-Strike sampai diganti. Yang sekarang ada di-backup dulu.",
+    "filesTitle": "{{game}}: file bot berasal dari paket bot lain.",
+    "filesText": "{{files}} di sini bukan milik Loner-Strike, jadi bot memakai nama, level, dan obrolan dari paket itu. Kembalikan milik Loner-Strike: file paket itu di-backup dulu, dan menghapus Loner-Strike mengembalikannya.",
+    "filesUse": "Pakai file bot milik Loner-Strike"
+  },
   "nav": {
     "back": "Kembali",
     "cancel": "Batal",

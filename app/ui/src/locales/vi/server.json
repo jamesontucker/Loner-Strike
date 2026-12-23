@@ -569,6 +569,8 @@
     "unknownServer": "Server không xác định."
   },
   "game": {
+    "adminBack": "Plugin admin của AMX Mod X đã bị tắt, nên bạn không có quyền chủ phòng trong chính game của mình. Đã bật lại. Hãy khởi động lại map.",
+    "ownerBack": "Bạn không còn là chủ phòng trong chính game của mình (users.ini đã mất dòng chủ phòng). Đã thêm lại. Hãy khởi động lại map.",
     "offline": "Chưa có game nào được tải. Bật một trận từ “Chơi”.",
     "serverUsingGamesPort": "Server “{{name}}” đang dùng cổng game của bạn ({{port}}). Dừng nó để mở trận từ game của bạn.",
     "theGameIsRunningBut": "Game đang chạy nhưng Loner-Strike không phản hồi trong đó. Chơi lại map; nếu không được, mở “Mod” và nhấn “Sửa lỗi”."
@@ -957,6 +959,8 @@
     "userNameHasCharacters": "Tên user đó có ký tự không hợp lệ."
   },
   "setup": {
+    "botFilesBack": "{{game}} lại dùng tệp bot của Loner-Strike. Các tệp kia đã được sao lưu: gỡ Loner-Strike sẽ trả chúng lại.",
+    "botFilesNotSetUp": "Loner-Strike chưa được thiết lập trong game này.",
     "components": {
       "catalogNamesFolderOutside": "Danh mục chỉ tới một thư mục nằm ngoài file của Loner-Strike.",
       "catalogNamesPatchOutside": "Danh mục chỉ tới một bản vá nằm ngoài file của Loner-Strike.",
@@ -1012,6 +1016,7 @@
     "setupAlreadyWorkingSomething": "Thiết lập đang bận việc khác. Chờ xong đã."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "Cái này dành cho game trên máy tính này, không phải cho server.",
     "couldntLookForTheGame": "Không dò tìm game được.",
     "setupCouldntStart": "Không bắt đầu được thiết lập.",
     "somethingWentWrongTryAgain": "Có lỗi rồi. Thử lại.",

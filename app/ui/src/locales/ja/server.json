@@ -569,6 +569,8 @@
     "unknownServer": "不明なサーバーです。"
   },
   "game": {
+    "adminBack": "AMX Mod Xの管理プラグインがオフになっていたため、自分のゲームでオーナー権限がありませんでした。オンに戻しました。マップを再起動してください。",
+    "ownerBack": "自分のゲームのオーナーではなくなっていました（users.iniからオーナーの行が消えていました）。元に戻しました。マップを再起動してください。",
     "offline": "ゲームが読み込まれていません。「プレイ」から始めてください。",
     "serverUsingGamesPort": "サーバー「{{name}}」が自分のゲームのポート（{{port}}）を使っています。自分のゲームでホストするには停止してください。",
     "theGameIsRunningBut": "ゲームは動いていますが、ゲーム内のLoner-Strikeが応答しません。マップを再起動し、直らなければ「MOD」を開いて「修復」をクリックしてください。"
@@ -957,6 +959,8 @@
     "userNameHasCharacters": "そのユーザー名には使えない文字が含まれています。"
   },
   "setup": {
+    "botFilesBack": "{{game}} は再びLoner-Strikeのボットファイルを使います。以前のファイルはバックアップ済みで、Loner-Strikeを削除すると元に戻ります。",
+    "botFilesNotSetUp": "このゲームにはまだLoner-Strikeがセットアップされていません。",
     "components": {
       "catalogNamesFolderOutside": "カタログがLoner-Strikeのファイル外のフォルダーを指定しています。",
       "catalogNamesPatchOutside": "カタログがLoner-Strikeのファイル外のパッチを指定しています。",
@@ -1012,6 +1016,7 @@
     "setupAlreadyWorkingSomething": "セットアップはすでに別の処理中です。完了を待ってください。"
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "これはこのコンピューターのゲーム用で、サーバー用ではありません。",
     "couldntLookForTheGame": "ゲームを探せませんでした。",
     "setupCouldntStart": "セットアップを開始できませんでした。",
     "somethingWentWrongTryAgain": "問題が発生しました。もう一度試してください。",

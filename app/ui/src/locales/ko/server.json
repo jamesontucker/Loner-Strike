@@ -569,6 +569,8 @@
     "unknownServer": "알 수 없는 서버예요."
   },
   "game": {
+    "adminBack": "AMX Mod X 관리자 플러그인이 꺼져 있어서 내 게임에서 소유자 권한이 없었어요. 다시 켰어요. 맵을 다시 시작하세요.",
+    "ownerBack": "내 게임의 소유자가 더 이상 아니었어요(users.ini에서 소유자 줄이 사라졌어요). 다시 넣었어요. 맵을 다시 시작하세요.",
     "offline": "불러온 게임이 없어요. ‘플레이’에서 시작하세요.",
     "serverUsingGamesPort": "\"{{name}}\" 서버가 내 게임의 포트({{port}})를 쓰고 있어요. 내 게임에서 호스팅하려면 서버를 멈추세요.",
     "theGameIsRunningBut": "게임은 실행 중인데 그 안의 Loner-Strike가 응답하지 않아요. 맵을 재시작하고, 그래도 안 되면 ‘모드’에서 ‘복구’를 누르세요."
@@ -957,6 +959,8 @@
     "userNameHasCharacters": "사용자 이름에 쓸 수 없는 문자가 있어요."
   },
   "setup": {
+    "botFilesBack": "{{game}}에 다시 Loner-Strike 봇 파일이 들어갔어요. 이전 파일은 백업돼 있고, Loner-Strike를 제거하면 다시 돌아와요.",
+    "botFilesNotSetUp": "이 게임에는 아직 Loner-Strike가 설치되지 않았어요.",
     "components": {
       "catalogNamesFolderOutside": "카탈로그가 Loner-Strike 파일 밖의 폴더를 가리켜요.",
       "catalogNamesPatchOutside": "카탈로그가 Loner-Strike 파일 밖의 패치를 가리켜요.",
@@ -1012,6 +1016,7 @@
     "setupAlreadyWorkingSomething": "설치 프로그램이 이미 다른 작업 중이에요. 끝날 때까지 기다리세요."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "이건 서버가 아니라 이 컴퓨터의 게임용이에요.",
     "couldntLookForTheGame": "게임을 찾지 못했어요.",
     "setupCouldntStart": "설치를 시작하지 못했어요.",
     "somethingWentWrongTryAgain": "문제가 생겼어요. 다시 시도하세요.",

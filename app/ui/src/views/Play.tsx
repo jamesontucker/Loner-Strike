@@ -24,6 +24,7 @@ import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
+import { ForeignBots } from "./ForeignBots";
 import { groupLabel, MODE_GROUP_IDS, useModeGroups, useMoveMode } from "../modeGroups";
 import { Menu } from "../menu";
 import { ModeMapsMissing } from "./MapCopy";
@@ -387,6 +388,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             {t("start.stuck")}
           </Banner>
         )}
+        {targetKey() === "local" && ON_THIS_COMPUTER && <ForeignBots app={app} />}
         {targetKey() === "local" && <UnfriendNote />}
         <div className="start-box start-grid">
           {modes.length > 0 && mode ? (

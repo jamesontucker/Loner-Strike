@@ -1207,3 +1207,60 @@ mod backup_copies {
         assert!(fetch::Backup::of(&json!({})).is_none());
     }
 }
+
+/// A bot pack put in after Loner-Strike (its ReGameDLL over Loner-Strike's, its own bot files in
+/// CS 1.6): foreign_bots says so, and the bot files' button puts Loner-Strike's back, the pack's
+/// backed up and back again when Loner-Strike is removed. Nothing to say: nothing said, nothing changed.
+#[test]
+fn a_bot_pack_is_said_and_put_back() {
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "botpack-").unwrap();
+    let hl = root.join("Half-Life");
+    fake_game(&hl, "cstrike");
+    let install = install_at(&hl);
+    let res = repo_root();
+    let ctx = Ctx { install: &install, res: &res, progress: &Quiet, store: None };
+    let dir = hl.join("cstrike");
+    // a bot pack from before Loner-Strike: setup keeps its bot files
+    std::fs::write(dir.join("BotProfile.db"), "// a bot pack's\r\nDefault\r\n\tSkill = 50\r\nEnd\r\n").unwrap();
+    std::fs::write(dir.join("BotChatter.db"), "// a bot pack's chatter\r\n").unwrap();
+    let mut rec = Record::open(&dir);
+    rec.begin("foundation");
+    rec.write(crate::gamebin::MP, "MZ...ReGameDLL...bot_ls_lines").unwrap();
+    rec.done("foundation", json!(1)).unwrap();
+    rec.begin("core");
+    core::bot_styles(&mut rec, &ctx, "cstrike").unwrap();
+    rec.done("core", json!(1)).unwrap();
+    assert_eq!(foundation::foreign_bots(&dir), foundation::ForeignBots { brain: false, files: vec!["BotProfile.db".into(), "BotChatter.db".into()] });
+
+    // its ReGameDLL over Loner-Strike's (the same size, later): seen
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    std::fs::write(dir.join(crate::gamebin::MP), "MZ...ReGameDLL...other_lines").unwrap();
+    assert!(foundation::foreign_bots(&dir).brain);
+
+    // the button: Loner-Strike's bot files, the pack's backed up
+    let msg = use_our_bot_files(&install, &res, "cstrike").unwrap();
+    assert!(msg.contains("Loner-Strike's bot files again"), "{msg}");
+    assert!(std::fs::read_to_string(dir.join("BotProfile.db")).unwrap().starts_with("// BotProfile.db written by Loner-Strike"));
+    assert!(!std::fs::read_to_string(dir.join("BotChatter.db")).unwrap().contains("a bot pack's"));
+    assert!(foundation::foreign_bots(&dir).files.is_empty());
+    // (again: nothing to do, nothing changes)
+    let before = snapshot(&dir);
+    use_our_bot_files(&install, &res, "cstrike").unwrap();
+    assert_eq!(snapshot(&dir), before);
+
+    // removing Loner-Strike: the pack's files are back
+    let mut rec = Record::open(&dir);
+    rec.uninstall(None).unwrap();
+    assert!(std::fs::read_to_string(dir.join("BotProfile.db")).unwrap().starts_with("// a bot pack's"));
+    assert!(std::fs::read_to_string(dir.join("BotChatter.db")).unwrap().starts_with("// a bot pack's chatter"));
+
+    // Condition Zero keeps its own bot files (the game's): only the server code is looked at
+    fake_game(&hl, "czero");
+    let cz = hl.join("czero");
+    let mut rec = Record::open(&cz);
+    rec.begin("core");
+    rec.write("BotProfile_Gods.db", "x").unwrap();
+    rec.done("core", json!(1)).unwrap();
+    assert_eq!(foundation::foreign_bots(&cz), foundation::ForeignBots::default());
+    let _ = std::fs::remove_dir_all(&root);
+}

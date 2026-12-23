@@ -114,6 +114,12 @@
     "use": "Dùng bản của Loner-Strike",
     "busy": "Đang thay…"
   },
+  "foreign": {
+    "brainText": "Server code của game (dlls/mp.dll) không phải của Loner-Strike: một mod hoặc gói bot khác đã đặt bản của nó vào, hoặc Steam đã trả lại bản gốc của game. Bot sẽ chơi mà không có “bộ não” của Loner-Strike cho đến khi được thay. Bản hiện tại sẽ được sao lưu trước.",
+    "filesTitle": "{{game}}: các tệp bot đến từ một gói bot khác.",
+    "filesText": "{{files}} ở đây không phải của Loner-Strike, nên bot dùng tên, trình độ và câu nói của gói đó. Hãy đặt lại bản của Loner-Strike: các tệp của gói được sao lưu trước, và gỡ Loner-Strike sẽ trả chúng lại.",
+    "filesUse": "Dùng tệp bot của Loner-Strike"
+  },
   "nav": {
     "back": "Quay lại",
     "cancel": "Hủy",

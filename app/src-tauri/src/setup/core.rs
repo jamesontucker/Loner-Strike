@@ -750,6 +750,36 @@ pub fn bot_styles(rec: &mut Record, ctx: &Ctx, game: &str) -> Result<(), String>
     Ok(())
 }
 
+/// CS 1.6 gets Loner-Strike's own BotProfile.db and BotChatter.db in place of the ones a bot
+/// pack put in (foundation::foreign_bots; the Play and Mods warning's button). The pack's files
+/// are backed up first, like every file setup replaces (removing Loner-Strike puts them back),
+/// and the bot styles are made again from the new profile.
+pub fn use_our_bot_files(rec: &mut Record, ctx: &Ctx, game: &str) -> Result<(), String> {
+    if game != "cstrike" {
+        return Ok(());
+    }
+    let theirs: Vec<&str> = super::foundation::OUR_BOT_FILES.iter().copied().filter(|f| rec.exists(f) && !rec.ours(f)).collect();
+    if theirs.is_empty() {
+        return Ok(());
+    }
+    rec.begin("core");
+    for f in &theirs {
+        match *f {
+            "BotProfile.db" => rec.write(f, &botprofile::generate())?,
+            _ => {
+                let cz = rec.game.parent().map(|hl| hl.join("czero").join("BotChatter.db"));
+                match cz.filter(|p| p.is_file()) {
+                    Some(p) => rec.copy(&p, f)?,
+                    None => rec.write(f, BOT_CHATTER)?,
+                }
+            }
+        }
+    }
+    rec.save()?;
+    bot_styles(rec, ctx, game)?;
+    rec.save()
+}
+
 /// F3 opens the Game Mode Menu, F4 the quick menu.
 pub fn binds(rec: &mut Record) -> Result<(), String> {
     let cfg = rec.read("config.cfg").unwrap_or_default();

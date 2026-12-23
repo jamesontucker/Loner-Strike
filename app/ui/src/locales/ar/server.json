@@ -679,6 +679,8 @@
     "unknownServer": "خادم غير معروف."
   },
   "game": {
+    "adminBack": "كانت إضافة الإدارة في AMX Mod X متوقفة، فلم تكن لديك صلاحيات المالك في لعبتك. أُعيد تشغيلها. أعد تشغيل الخريطة.",
+    "ownerBack": "لم تعد مالك لعبتك (فقد users.ini سطر المالك). أُعيد وضعه. أعد تشغيل الخريطة.",
     "offline": "لا توجد لعبة محمّلة. شغّل واحدة من «اللعب».",
     "serverUsingGamesPort": "الخادم «{{name}}» يستخدم منفذ لعبتك ({{port}}). أوقفه لتستضيف من لعبتك.",
     "theGameIsRunningBut": "اللعبة تعمل لكن Loner-Strike لا يستجيب فيها. أعد تشغيل الخريطة؛ إذا لم يساعد ذلك، افتح «المودات» واضغط «إصلاح»."
@@ -1087,6 +1089,8 @@
     "userNameHasCharacters": "اسم المستخدم هذا يحتوي على أحرف غير مسموح بها."
   },
   "setup": {
+    "botFilesBack": "عادت ملفات بوتات Loner-Strike إلى {{game}}. للملفات الأخرى نسخة احتياطية: إزالة Loner-Strike تعيدها.",
+    "botFilesNotSetUp": "لم يُثبَّت Loner-Strike في هذه اللعبة بعد.",
     "components": {
       "catalogNamesFolderOutside": "الكتالوج يذكر مجلدًا خارج ملفات Loner-Strike.",
       "catalogNamesPatchOutside": "الكتالوج يذكر رقعة (patch) خارج ملفات Loner-Strike.",
@@ -1152,6 +1156,7 @@
     "setupAlreadyWorkingSomething": "الإعداد يعمل بالفعل على شيء ما. انتظر حتى ينتهي."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "هذا للعبة على هذا الكمبيوتر، لا لخادم.",
     "couldntLookForTheGame": "تعذّر البحث عن اللعبة.",
     "setupCouldntStart": "تعذّر بدء الإعداد.",
     "somethingWentWrongTryAgain": "حدث خطأ ما. حاول مجددًا.",

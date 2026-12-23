@@ -613,6 +613,8 @@
     "unknownServer": "Nepoznat server."
   },
   "game": {
+    "adminBack": "Admin dodatak AMX Mod X-a bio je isključen, pa nisi imao vlasnička prava u svojoj igri. Ponovno uključen. Ponovno pokreni mapu.",
+    "ownerBack": "Više nisi bio vlasnik svoje igre (users.ini je izgubio redak vlasnika). Vraćen. Ponovno pokreni mapu.",
     "offline": "Nijedna igra nije učitana. Pokreni je sa stranice Igraj.",
     "serverUsingGamesPort": "Server „{{name}}“ koristi port tvoje igre ({{port}}). Zaustavi ga da hostaš iz svoje igre.",
     "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartaj mapu; ako to ne pomogne, otvori stranicu Modovi i klikni „Popravi“."
@@ -1009,6 +1011,8 @@
     "userNameHasCharacters": "To korisničko ime sadrži nedopuštene znakove."
   },
   "setup": {
+    "botFilesBack": "{{game}} opet ima Loner-Strikeove datoteke botova. Za ostale postoji sigurnosna kopija: uklanjanje Loner-Strikea ih vraća.",
+    "botFilesNotSetUp": "Loner-Strike još nije postavljen u ovoj igri.",
     "components": {
       "catalogNamesFolderOutside": "Katalog navodi folder izvan datoteka Loner-Strikea.",
       "catalogNamesPatchOutside": "Katalog navodi zakrpu izvan datoteka Loner-Strikea.",
@@ -1068,6 +1072,7 @@
     "setupAlreadyWorkingSomething": "Postavljanje već radi na nečemu. Pričekaj da završi."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "To je za igru na ovom računalu, ne za server.",
     "couldntLookForTheGame": "Traženje igre nije uspjelo.",
     "setupCouldntStart": "Postavljanje se nije moglo pokrenuti.",
     "somethingWentWrongTryAgain": "Nešto je pošlo po zlu. Pokušaj ponovno.",

@@ -350,6 +350,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/setup/unfinished/dismiss"),
     ("POST", "/api/setup/uninstall"),
     ("POST", "/api/setup/use-our-brain"),
+    ("POST", "/api/setup/use-our-bot-files"),
     ("GET", "/api/share"),
     ("POST", "/api/share"),
     ("GET", "/api/smartchat"),
@@ -1014,6 +1015,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/setup/install", &["components", "games", "hl", "repair"]),
     ("/api/setup/uninstall", &["components", "games", "hl"]),
     ("/api/setup/use-our-brain", &["hl", "game"]),
+    ("/api/setup/use-our-bot-files", &["hl", "game"]),
     ("/api/botvoice/download", &["what"]),
     ("/api/botvoice/set", &["on", "live", "device"]),
     ("/api/smartchat/download", &["id", "turn_on", "choose"]),
@@ -1435,6 +1437,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route == "/api/setup/use-our-brain" {
         return Policy::Ask("replace the game's ReGameDLL with Loner-Strike's bot brain (the old one is backed up)".into());
+    }
+    if route == "/api/setup/use-our-bot-files" {
+        return Policy::Ask("replace a bot pack's BotProfile.db and BotChatter.db in CS 1.6 with Loner-Strike's (the pack's are backed up)".into());
     }
     if route == "/api/setup/uninstall" {
         let comps = b("components").and_then(Value::as_array).map(Vec::len).unwrap_or(0);
@@ -2559,7 +2564,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render answers an agent only that it worked, the template and the size, never the picture; save, copying, posting to Discord or the share sheet show the person the card or ask; pictures in a card are the app page's only). GET lists the templates; a card is {template, size, caption, data, show_name}: /render, /save (a save dialog), /copy (asks), /os-share {card} (asks), /discord/post {card, message} (asks)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),
-    ("/api/health", "Loner-Strike's setup check in the game"),
+    ("/api/health", "Loner-Strike's setup check in the game: {ok, checks: [{name, ok, detail, warning?}], fixed: [what it put back]}. In the player's own game it also checks the host's owner rights (AMX Mod X's \"loopback\" line in users.ini and admin.amxx in plugins.ini, put back when missing) and warns (warning: true, nothing changed) when the server code isn't Loner-Strike's bot brain (POST /api/setup/use-our-brain {hl, game} puts it back, asks) or CS 1.6 has a bot pack's BotProfile.db / BotChatter.db (POST /api/setup/use-our-bot-files {hl, game}, asks)"),
     ("/api/app/launch", "start the game: {map, mode, bots, restart, menu}"),
     ("/api/app/mode-settings", "a mode's saved settings"),
     ("/api/app/mode-tables", "a mode's tables, the list-like settings in its mod's own files (the Rules page's mode part): GET ?mode= {tables: [{id, cols: [{key, kind: int|float, min, max}], rows: [{id, label, values: {col: value}, defaults}]}], loot (Battle Royale: [{name, items: [{item, weight, tier}], changed, shipped}])}; tables are zp5_zombies, zp5_humans, zp5_items (zp5; ZE: zp5_items), zp4_zombies, zp4_items (zombie), sh_heroes (shero: level, health, armor, speed, gravity, cooldown). POST {mode, table, rows: [{id, values: {col: \"value\"}}]} saves numbers (each within its column's min and max: anything else is refused, saying the range), or for Battle Royale {mode, table: \"loot\", name, items: [{item, weight 1-1000, tier 1-5}] | null (back to the shipped table)}. From the next map; changes are kept and put back after an update"),
