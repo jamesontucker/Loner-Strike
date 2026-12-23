@@ -34,8 +34,10 @@
 //!   overlay hides (kept, so it opens again at once where it was; hidden first, Windows would give
 //!   the focus to the app's main window for a moment, over the game). A click in the game (or Alt-Tab
 //!   to it) hides it too: the game it was opened over took the focus back (Windows and a Mac).
-//! - **Moved and sized** by its bar (the overlay capability lets the page start a drag) and edges;
-//!   where it was is kept while the app runs and, through the window-state plugin, after.
+//! - **Moved** by its bar (the overlay capability lets the page start a drag) and **sized** by its
+//!   corner: its width is the player's, its height fits what it shows (the page says it: POST
+//!   {fit}), up to the bottom of its screen, so there's never a tall empty window. Where it was is
+//!   kept while the app runs and, through the app's settings (overlay.place), after.
 //! - Over a game in true fullscreen a window can't show on Windows (the game owns the screen; it
 //!   minimizes when the overlay takes the focus): the overlay says so once, with how to switch to
 //!   borderless (Play starts it borderless; or the game's own video settings). Seen from the game's
@@ -49,13 +51,19 @@
 //!   size), and the menu setting: /overlay or the key opens the Loner-Strike menu in the game
 //!   (gamemodes' lsmenu, for true fullscreen) instead of this window (lsoverlay/menu.on).
 //!
-//!   POST /api/app/overlay   {on?: bool, pin?: bool}: opens it, or back to the game (no "on": the
-//!   other way round, a shown one hidden); pin: pins it over the game (back to the game) or unpins
+//!   POST /api/app/overlay   {on?: bool, pin?: bool, close?: true, fit?: px, bar?: px}: opens it, or
+//!   back to the game (no "on": the other way round, a shown one hidden); pin: pins it over the game
+//!   (back to the game) or unpins; close: hidden whatever the pin (the bar's ×); fit and bar (the
+//!   page, nothing else): the height of what it shows and of its bar, in the page's pixels
 //!   GET /api/app/overlay    {open, pinned}
-//! - **Pinned** (the bar's pin, for this run of the app): back in the game (Back to game, its key or
-//!   Esc in it, a click in the game, Alt-Tab) it stays showing over the game, the clicks going
-//!   through it (Windows, a Mac, Linux on X11) and the keys to the game; the key from the game makes
-//!   it clickable at once (the focus and the mouse to it), and Alt+F4 or Unpin close it.
+//! - **Pinned** (the bar's pin, for this run of the app only: never pinned after a restart): back in
+//!   the game (Back to game, its key or Esc in it, a click in the game, Alt-Tab) it stays showing
+//!   over the game, the clicks going through it (Windows, a Mac, Linux on X11) and the keys to the
+//!   game. Its bar alone stays clickable (a window takes clicks everywhere or nowhere, so the mouse
+//!   is watched: over the bar, the window takes clicks; anywhere else, they go through), and the
+//!   bar says how to get it back: a click on the bar, or the key from the game (the focus and the
+//!   mouse to it). Its × (or Alt+F4, or Unpin) closes it. The game holds the mouse while you play,
+//!   so the bar is for when it's free (the game's menu or console, Alt-Tab); the key works always.
 //!   GET/POST /api/app/overlay/settings  {borderless, menu, key_on, key, told_fullscreen}; the GET
 //!   also says the keys that can be picked, a key already used in the game (conflict) and whether
 //!   the game looks to be in true fullscreen
@@ -108,6 +116,18 @@ static SHOWN_AT: Mutex<Option<std::time::Instant>> = Mutex::new(None);
 /// clicks and keys going to the game; the key from the game makes it clickable at once, and only
 /// Alt+F4 or Unpin close it
 static PINNED: AtomicBool = AtomicBool::new(false);
+/// Pinned over the game now: showing, its clicks going through to the game but its bar's (the
+/// mouse watched: BAR_OPEN while it's over the bar)
+static PASS: AtomicBool = AtomicBool::new(false);
+static BAR_OPEN: AtomicBool = AtomicBool::new(false);
+/// Each time it goes pinned over the game, a new watch of the mouse (the old one stops)
+static PASS_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// The height of its bar, in the page's pixels (the page says it; 34 until it has)
+static BAR_H: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(34);
+/// The game the pinned overlay is showing over: the focus goes back to it from a click on the bar
+static OVER: Mutex<Option<focus::Prev>> = Mutex::new(None);
+/// The lowest it fits to, in the page's pixels (the bar and a line or two)
+const MIN_H: f64 = 120.0;
 
 pub fn pinned() -> bool {
     PINNED.load(Ordering::SeqCst)
@@ -160,15 +180,22 @@ pub fn close(app: &tauri::AppHandle, how: Close) -> Result<bool, String> {
     };
     let had_focus = w.is_focused().unwrap_or(false);
     save_place(&w);
+    let stays = how == Close::ToGame && pinned() && w.is_visible().unwrap_or(false);
+    if stays {
+        let game = *BEFORE.lock().unwrap_or_else(|e| e.into_inner());
+        if game.is_some() {
+            *OVER.lock().unwrap_or_else(|e| e.into_inner()) = game;
+        }
+    }
     // (the game first: hidden first, Windows gives the focus to the next window, often the
     // app's own, which comes up over the game for a moment)
     give_back(had_focus);
-    if how == Close::ToGame && pinned() && w.is_visible().unwrap_or(false) {
-        let _ = w.set_ignore_cursor_events(true);
+    if stays {
+        pass_through(&w, true);
         return Ok(true);
     }
     w.hide().map_err(|e| e.to_string())?;
-    let _ = w.set_ignore_cursor_events(false);
+    pass_through(&w, false);
     Ok(false)
 }
 
@@ -178,31 +205,30 @@ fn open(app: &tauri::AppHandle) -> Result<bool, String> {
         // (shown but without the focus: pinned over the game, now made clickable; the game is the
         // window to give the focus back to, as for one opened from hidden)
         let taking = !w.is_visible().unwrap_or(false) || !w.is_focused().unwrap_or(false);
-        if taking {
-            remember_front();
-        }
-        let _ = w.set_ignore_cursor_events(false);
+        let from_game = taking && remember_front();
+        pass_through(&w, false);
         let _ = w.show();
         let _ = w.set_always_on_top(true);
         let _ = w.set_focus();
         focus_now_linux(&w);
         if taking {
             shown_now();
-            if from_game() {
+            if from_game {
                 cursor_onto(&w);
             }
         }
         watch_fullscreen();
         return Ok(true);
     }
-    remember_front();
+    let from_game = remember_front();
     let base = BASE.get().cloned().ok_or("the app's page isn't up yet")?;
     let url = tauri::Url::parse(&url_for(&base)).map_err(|e| e.to_string())?;
-    let (w, h) = (440.0, 720.0);
+    // (its height fits what it shows as soon as the page says it: POST {fit})
+    let (w, h) = (440.0, 520.0);
     let mut b = tauri::WebviewWindowBuilder::new(app, LABEL, tauri::WebviewUrl::External(url))
         .title("Loner-Strike overlay")
         .inner_size(w, h)
-        .min_inner_size(320.0, 360.0)
+        .min_inner_size(320.0, MIN_H)
         .decorations(false)
         .always_on_top(true)
         .skip_taskbar(true)
@@ -222,11 +248,14 @@ fn open(app: &tauri::AppHandle) -> Result<bool, String> {
     // (where it was last time, when that's still on a screen)
     if let Some([x, y, pw, ph]) = saved_place(app) {
         let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
-        let _ = w.set_size(tauri::PhysicalSize::new(pw.max(200) as u32, ph.max(200) as u32));
+        // (no wider or taller than its screen: a size kept from a bigger screen, or from before the
+        // height fitted, never leaves its bar or its × off the screen)
+        let (mw, mh) = w.current_monitor().ok().flatten().map(|m| (m.work_area().size.width, m.work_area().size.height)).unwrap_or((u32::MAX, u32::MAX));
+        let _ = w.set_size(tauri::PhysicalSize::new((pw.max(200) as u32).min(mw), (ph.max(120) as u32).min(mh)));
     }
     let _ = w.set_focus();
     focus_now_linux(&w);
-    if from_game() {
+    if from_game {
         cursor_onto(&w);
     }
     watch_fullscreen();
@@ -351,6 +380,21 @@ fn on_events(app: &tauri::AppHandle, w: &tauri::WebviewWindow) {
                 let _ = close(&a2, Close::Hide);
             });
         }
+        // (pinned over the game and clicked, its bar or Alt-Tab: clickable all over again, and
+        // Back to game gives the focus to the game it shows over)
+        tauri::WindowEvent::Focused(true) => {
+            if PASS.load(Ordering::SeqCst) {
+                if let Some(w) = app.get_webview_window(LABEL) {
+                    let mut before = BEFORE.lock().unwrap_or_else(|e| e.into_inner());
+                    if before.is_none() {
+                        *before = *OVER.lock().unwrap_or_else(|e| e.into_inner());
+                    }
+                    drop(before);
+                    shown_now();
+                    pass_through(&w, false);
+                }
+            }
+        }
         tauri::WindowEvent::Focused(false) => {
             let app = app.clone();
             // (a moment later: the system says who has the focus once it moved)
@@ -381,22 +425,101 @@ fn left_for_game(app: &tauri::AppHandle) {
     }
     save_place(&w);
     if pinned() {
-        let _ = w.set_ignore_cursor_events(true);
+        *OVER.lock().unwrap_or_else(|e| e.into_inner()) = Some(p);
+        pass_through(&w, true);
         return;
     }
     let _ = w.hide();
     BEFORE.lock().unwrap_or_else(|e| e.into_inner()).take();
 }
 
-/// It was opened over another program (the game), not from the app's own window
-fn from_game() -> bool {
-    BEFORE.lock().unwrap_or_else(|e| e.into_inner()).is_some()
+/// Pinned over the game (on) or not: the clicks through it to the game, but over its bar the mouse
+/// is watched ten times a second, and the window takes clicks while the mouse is over its bar
+/// (a window takes clicks everywhere or nowhere: no part of one can). On the app's main thread.
+fn pass_through(w: &tauri::WebviewWindow, on: bool) {
+    let was = PASS.swap(on, Ordering::SeqCst);
+    BAR_OPEN.store(false, Ordering::SeqCst);
+    let _ = w.set_ignore_cursor_events(on);
+    if !on || was {
+        return;
+    }
+    let gen = PASS_GEN.fetch_add(1, Ordering::SeqCst) + 1;
+    let app = w.app_handle().clone();
+    std::thread::spawn(move || {
+        while PASS.load(Ordering::SeqCst) && PASS_GEN.load(Ordering::SeqCst) == gen {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            let a2 = app.clone();
+            // (on the app's main thread, as the pin's own changes: one that came first always wins)
+            if app.run_on_main_thread(move || bar_hover(&a2, gen)).is_err() {
+                break;
+            }
+        }
+    });
 }
 
-/// Notes the window with the focus now, when it isn't one of ours (the game, as its key opened it)
-fn remember_front() {
+/// The mouse over the pinned overlay's bar: the window takes clicks; anywhere else, they go through
+fn bar_hover(app: &tauri::AppHandle, gen: u64) {
+    if !PASS.load(Ordering::SeqCst) || PASS_GEN.load(Ordering::SeqCst) != gen {
+        return;
+    }
+    let Some(w) = app.get_webview_window(LABEL) else { return };
+    if !w.is_visible().unwrap_or(false) {
+        return;
+    }
+    let (Ok(c), Ok(p), Ok(sz), Ok(scale)) = (w.cursor_position(), w.outer_position(), w.outer_size(), w.scale_factor()) else { return };
+    let bar = BAR_H.load(Ordering::SeqCst) as f64 * scale;
+    let over = over_bar((c.x, c.y), (p.x, p.y), sz.width, bar);
+    if over != BAR_OPEN.swap(over, Ordering::SeqCst) {
+        let _ = w.set_ignore_cursor_events(!over);
+    }
+}
+
+/// A point on the screen is over the top `bar` pixels of a window at `pos`, `width` wide
+fn over_bar(c: (f64, f64), pos: (i32, i32), width: u32, bar: f64) -> bool {
+    let (x, y) = (pos.0 as f64, pos.1 as f64);
+    c.0 >= x && c.0 < x + width as f64 && c.1 >= y && c.1 < y + bar
+}
+
+/// Its height to what it shows (`css_h`, the page's pixels): at least MIN_H, and on its screen:
+/// moved up as far as it must when it would run off the bottom, and no taller than the screen
+/// (the page scrolls then, its bar staying at the top). Its width is left as it is.
+fn fit(app: &tauri::AppHandle, css_h: f64) -> bool {
+    let Some(w) = app.get_webview_window(LABEL) else { return false };
+    let (Ok(sz), Ok(pos), Ok(scale)) = (w.inner_size(), w.outer_position(), w.scale_factor()) else { return false };
+    let want = (css_h.clamp(MIN_H, 8000.0) * scale).ceil() as i32;
+    let screen = w.current_monitor().ok().flatten().map(|m| {
+        let wa = m.work_area();
+        (wa.position.y, wa.position.y + wa.size.height as i32)
+    });
+    let (h, y) = fit_on_screen(want, pos.y, screen, (8.0 * scale) as i32, (MIN_H * scale) as i32);
+    if y != pos.y {
+        let _ = w.set_position(tauri::PhysicalPosition::new(pos.x, y));
+    }
+    if (h - sz.height as i32).abs() > 1 {
+        let _ = w.set_size(tauri::PhysicalSize::new(sz.width, h as u32));
+    }
+    true
+}
+
+/// The height and top for a window that wants `want` pixels, its top at `y`, on a screen from
+/// `screen.0` to `screen.1` (none known: as it wants), `gap` from the screen's bottom
+fn fit_on_screen(want: i32, y: i32, screen: Option<(i32, i32)>, gap: i32, min: i32) -> (i32, i32) {
+    let Some((top, bottom)) = screen else { return (want.max(min), y) };
+    let room = (bottom - top - gap).max(min);
+    let h = want.max(min).min(room);
+    // (running off the bottom: up, never above the screen's top)
+    let y = if y + h > bottom - gap { (bottom - gap - h).max(top) } else { y };
+    (h, y)
+}
+
+/// Notes the window with the focus now, when it isn't one of ours (the game, as its key opened it):
+/// whether it was. One of ours in front while it's pinned over the game (its bar clicked, the app's
+/// button): the game it shows over, so Back to game still goes back to the game.
+fn remember_front() -> bool {
     let f = focus::front();
-    *BEFORE.lock().unwrap_or_else(|e| e.into_inner()) = f;
+    let over = if pinned() { *OVER.lock().unwrap_or_else(|e| e.into_inner()) } else { None };
+    *BEFORE.lock().unwrap_or_else(|e| e.into_inner()) = f.or(over);
+    f.is_some()
 }
 
 /// The focus back to the window that had it before the overlay opened (when the overlay had it:
@@ -1158,6 +1281,11 @@ pub fn watch(st: Shared) {
 struct Req {
     on: Option<bool>,
     pin: Option<bool>,
+    /// hidden whatever the pin (the bar's ×)
+    close: Option<bool>,
+    /// the page: the height of what it shows, and of its bar (its pixels)
+    fit: Option<f64>,
+    bar: Option<f64>,
 }
 
 async fn api_overlay(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<Req>) -> (StatusCode, Json<Value>) {
@@ -1172,10 +1300,20 @@ async fn api_overlay(State(st): State<Shared>, headers: HeaderMap, on: Option<ax
     let a2 = app.clone();
     // (windows are made on the app's main thread)
     let _ = app.run_on_main_thread(move || {
-        let _ = tx.send(match (req.pin, req.on) {
-            (Some(p), _) => set_pin(&a2, p),
-            (None, Some(on)) => set(&a2, on),
-            (None, None) => toggle(&a2),
+        if let Some(b) = req.bar.filter(|b| b.is_finite() && *b > 0.0) {
+            BAR_H.store(b.clamp(20.0, 200.0).ceil() as u32, Ordering::SeqCst);
+        }
+        let _ = tx.send(if req.close == Some(true) {
+            close(&a2, Close::Hide)
+        } else {
+            match (req.pin, req.on, req.fit.filter(|h| h.is_finite())) {
+                (Some(p), _, _) => set_pin(&a2, p),
+                (None, Some(on), _) => set(&a2, on),
+                // (the page's size only: never opens or closes it)
+                (None, None, Some(h)) => Ok(fit(&a2, h) && is_open(&a2)),
+                (None, None, None) if req.bar.is_some() => Ok(is_open(&a2)),
+                (None, None, None) => toggle(&a2),
+            }
         });
     });
     match rx.recv_timeout(std::time::Duration::from_secs(5)) {
@@ -1483,6 +1621,39 @@ mod tests {
         assert_eq!(Prefs { key: "F11".into(), ..Default::default() }.key(), "f11");
         assert_eq!(Prefs { key: "q".into(), ..Default::default() }.key(), "f9", "a letter would close it while you type in it");
         assert_eq!((key_label("f9"), key_label("pgup"), key_label("ins")), ("F9".into(), "Page Up".into(), "Insert".into()));
+    }
+
+    /// Pinned over the game, only its bar takes clicks: the mouse is over the bar only inside the
+    /// window's width and the bar's height from its top
+    #[test]
+    fn the_pinned_bar_is_where_the_mouse_is_watched() {
+        let (pos, width, bar) = ((1460, 60), 440, 34.0);
+        assert!(over_bar((1461.0, 61.0), pos, width, bar));
+        assert!(over_bar((1899.0, 93.5), pos, width, bar));
+        assert!(!over_bar((1900.0, 70.0), pos, width, bar), "right of it");
+        assert!(!over_bar((1500.0, 94.0), pos, width, bar), "below the bar: the panel, clicks go to the game");
+        assert!(!over_bar((1500.0, 59.0), pos, width, bar), "above it");
+        assert!(!over_bar((960.0, 540.0), pos, width, bar), "the game's own cursor, in its middle");
+    }
+
+    /// Its height fits what it shows, on its screen: never taller than the screen, never off its
+    /// bottom (moved up as far as it must, never above its top), never below the least
+    #[test]
+    fn the_height_fits_what_it_shows_on_its_screen() {
+        let screen = Some((0, 1040));
+        // short content: the window is short, where it was
+        assert_eq!(fit_on_screen(300, 60, screen, 8, 120), (300, 60));
+        // less than the least: the least
+        assert_eq!(fit_on_screen(40, 60, screen, 8, 120), (120, 60));
+        // tall content low on the screen: up as far as it must
+        assert_eq!(fit_on_screen(700, 600, screen, 8, 120), (700, 332));
+        // taller than the screen: the screen's height (the page scrolls), at its top
+        assert_eq!(fit_on_screen(3000, 60, screen, 8, 120), (1032, 0));
+        // a second screen above the first (negative): its own top and bottom
+        assert_eq!(fit_on_screen(500, -900, Some((-1080, 0)), 8, 120), (500, -900));
+        assert_eq!(fit_on_screen(500, -300, Some((-1080, 0)), 8, 120), (500, -508));
+        // no screen known: as it wants
+        assert_eq!(fit_on_screen(500, 60, None, 8, 120), (500, 60));
     }
 
     #[test]
