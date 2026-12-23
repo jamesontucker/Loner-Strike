@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "در حال کپی نقشهٔ {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} نقشه از این چرخه روی این سرور نیست.",
+    "notOnServer_other": "{{count}} نقشه از این چرخه روی این سرور نیستند.",
+    "yourGameHas": "بازی‌ات این‌ها را دارد: {{maps}}.",
+    "copyThem": "کپی کردن آن‌ها",
+    "notInYourGame_one": "در بازی تو هم نیست:",
+    "notInYourGame_other": "در بازی تو هم نیستند:",
+    "gameBananaPage": "صفحهٔ GameBanana",
+    "getMaps": "دریافت نقشه",
+    "getMapsNote": "آن‌ها را برای این سرور پیدا می‌کند.",
+    "added": "از بازی‌ات برای این چرخه اضافه شد:",
+    "remove": "حذف",
+    "removing": "در حال حذف…",
+    "removed": "حذف شد: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "حالت {{mode}} در حال اجراست و {{count}} نقشه از نقشه‌هایش روی این سرور نیست.",
+    "notOnServer_other": "حالت {{mode}} در حال اجراست و {{count}} نقشه از نقشه‌هایش روی این سرور نیستند.",
+    "notOnServerBefore_one": "{{count}} نقشه از نقشه‌های حالت {{mode}} روی این سرور نیست.",
+    "notOnServerBefore_other": "{{count}} نقشه از نقشه‌های حالت {{mode}} روی این سرور نیستند.",
+    "copiedWhenSwitching": "وقتی سرور حالت را عوض می‌کند، روی آن کپی می‌شوند.",
+    "copyAfter": "وقتی حالت عوض شد، از صفحهٔ «حالت‌ها» کپی‌شان کن.",
+    "rotation": "چرخه‌اش در «چرخه و امکانات بیشتر» است ›"
   }
 }

@@ -116,6 +116,8 @@
   "moved": "منتقل شد",
   "nameOn": "{{name}} روشن",
   "nameOff": "{{name}} خاموش",
+  "turningOn": "در حال روشن کردن {{name}}…",
+  "turningOff": "در حال خاموش کردن {{name}}…",
   "byAuthor": "سازنده: {{author}}",
   "nextMapNote": "تغییرات صدا از نقشهٔ بعد شروع می‌شوند.",
   "turning": {

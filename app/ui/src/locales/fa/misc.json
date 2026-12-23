@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "چه چیزهایی می‌توانی به بات‌ها بگویی",
-    "note": "هر جمله‌ای نزدیک به این‌ها در چت تیمی کار می‌کند، وقتی «بات‌ها جوابت را می‌دهند» روشن باشد. اگر می‌خواهی فقط یک بات بشنود، با اسم آن شروع کن. هر بات به شخصیتش تصمیم می‌گیرد: یک لورکر شاید کال را نادیده بگیرد، یک پولدار شاید همان AWP را برایت بخرد، و بیشتر وقت‌ها یکی جواب می‌دهد.",
+    "note": "هر جمله‌ای نزدیک به این‌ها در چت تیمی کار می‌کند، وقتی «بات‌ها جوابت را می‌دهند» روشن باشد. اگر می‌خواهی فقط یک بات بشنود، با اسم آن شروع کن. وقتی چند نفر بازی می‌کنند، بات اسم‌برده به حرف آخرین کسی که از او خواسته گوش می‌دهد و بقیه به‌طور مساوی بین آدم‌ها تقسیم می‌شوند. هر بات به شخصیتش تصمیم می‌گیرد: یک لورکر شاید کال را نادیده بگیرد، یک پولدار شاید همان AWP را برایت بخرد، و بیشتر وقت‌ها یکی جواب می‌دهد.",
     "group": {
       "moving": "حرکت",
+      "time": "برای چه مدت",
+      "teamwork": "کار تیمی",
       "buying": "خرید",
       "grenades": "نارنجک‌ها",
       "callouts": "کال‌اوت‌ها",
       "bomb": "بمب",
       "questions": "سؤال‌ها",
+      "games": "بازی‌ها",
       "fun": "فقط برای خنده"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "کار نمی‌کند: {{reason}}",
     "silentMac": "صدایی از میکروفون نمی‌آید. در «System Settings > Privacy & Security > Microphone» به Loner-Strike اجازه بده، بعد این را خاموش و دوباره روشن کن.",
     "silentWindows": "صدایی از میکروفون نمی‌آید. ببین بی‌صدا نباشد، و Windows اجازهٔ استفاده از آن را به برنامه‌ها بدهد («تنظیمات > حریم خصوصی > میکروفون»).",
+    "noMic": "روی این کامپیوتر میکروفونی پیدا نشد. یکی وصل کن (یا یک هدست)، بعد این را خاموش و دوباره روشن کن. تا آن موقع، دستورهایت به بات‌ها را تایپ کن.",
     "unsupported": "دستورهای صوتی از میکروفون در برنامه‌های Windows و Mac کار می‌کنند.",
     "noProgram": "این نسخه از Loner-Strike برنامهٔ صدا را ندارد. نصب دوبارهٔ برنامه باید درستش کند.",
     "key": "کلید فشار برای صحبت",
@@ -289,7 +296,8 @@
     "askFirst": "دستورهای صوتی بات‌ها روشن شود؟ وقتی از «بازی» میزبان یک بازی هستی، Loner-Strike به میکروفونت گوش می‌دهد و حرف‌هایت را روی همین کامپیوتر به متن تبدیل می‌کند. هیچ صدایی نگه داشته یا جایی فرستاده نمی‌شود و فقط صدای خودت فهمیده می‌شود.",
     "askFirstPtt": "«فشار برای صحبت» یک bind کلید در userconfig.cfg تو می‌گذارد.",
     "askInstall": "اول مدل‌های گفتار را لازم دارد ({{size}}) که یک‌بار برای این کامپیوتر نصب می‌شوند و با صدای سرورهایت مشترک‌اند.",
-    "turnOn": "روشن کردن"
+    "turnOn": "روشن کردن",
+    "languageAndModel": "زبان و مدل گفتار"
   },
   "voiceChoice": {
     "language": "زبانی که با آن حرف می‌زنی",
@@ -304,7 +312,9 @@
     "smallSlow": "روی این کامپیوتر ممکن است Small برای شنیدن هر خط چند ثانیه وقت بگیرد. Base سریع‌تر است.",
     "recommended": "پیشنهادی برای این کامپیوتر",
     "downloaded": "دانلودشده",
-    "notDownloaded": "با انتخاب دانلود می‌شود"
+    "notDownloaded": "با انتخاب دانلود می‌شود",
+    "baseShort": "سریع، مناسب بیشتر بازیکن‌ها",
+    "smallShort": "دقیق‌تر، حدود سه برابر کندتر"
   },
   "files": {
     "parts_one": "{{count}} بخش",
@@ -402,6 +412,7 @@
     "stopRecPlain": "توقف ضبط",
     "record": "ضبط دمو",
     "more2": "بیشتر",
+    "controls": "کنترل‌های بازی",
     "chooseMap": "یک نقشه انتخاب کن",
     "changeMapBtn": "تغییر نقشه",
     "cancel": "لغو",
@@ -429,6 +440,8 @@
       "8": "موسیقی بازی‌های ویدیویی، روی آنتن از سال 2003",
       "9": "آهنگ‌های پرطرفدار دههٔ 2000",
       "10": "نو متال، از Korn تا Linkin Park",
+      "11": "رپ و R&B دههٔ 2000، از ایستگاه هیپ‌هاپ پاریسی Generations",
+      "12": "R&B نوستالژیک دهه‌های 90 و 2000",
       "13": "امبینت و داون‌تمپو",
       "14": "بافت‌های امبینت بدون ضرب",
       "15": "هیپ‌هاپ بی‌کلام و فیوچر سول",
