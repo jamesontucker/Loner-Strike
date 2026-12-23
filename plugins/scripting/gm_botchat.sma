@@ -117,6 +117,7 @@
 #include <regex>
 #include <ls_jail>
 #include <ls_placeholder>
+#include <ls_modetraits>
 
 // gm_community: true for chat that never shows (muted player, filtered out)
 native gm_chat_blocked(id, const text[])
@@ -333,6 +334,7 @@ new g_Shots[33], Float:g_ShotAt[33], Float:g_WhiffAt[33]   // shots since its la
 // what each bot first saw this round (two or more together, or one at a site), for a callout
 new g_SpotSeenRound[33], g_SpotRound[33], Float:g_SpotSawAt[33], g_SpotN[33], g_SpotPlace[33][32]
 new g_ModeId[32], bool:g_BuyMode, bool:g_DmMode, bool:g_PeopleLib            // the mode's id; buying is normal here
+new g_ModeTraits = LSM_CS                    // what the mode is (ls_modetraits.inc): play= lines, buy calls
 new g_BotSawPlace[33][32], Float:g_BotSawAt[33]   // where this bot last had an enemy in view, when
 new g_LastSpoke, Float:g_LastSpokeAt        // the last bot to say something
 // (fmt 9) the whole map, for the model's [map] line: who killed whom how often, the last teamkill and knife kill
@@ -1318,7 +1320,9 @@ public plugin_cfg()
 	copy(g_ModeId, charsmax(g_ModeId), mode)
 	g_DmMode = equal(mode, "csdm", 4) || equal(mode, "gungame", 7)
 	g_PeopleLib = bool:LibraryExists("gm_people", LibType_Library)
-	g_BuyMode = !mode[0] || equal(mode, "classic") || equal(mode, "match") || equal(mode, "war3") || equal(mode, "shero")
+	// (buy rounds: Classic, Match, Warcraft 3, SuperHero and no mode at all - ls_modetraits.inc)
+	g_ModeTraits = ls_mode_traits(mode)
+	g_BuyMode = (g_ModeTraits & LSM_BUY) != 0
 	find_spots()
 	// (a Career night: what was said in the Locker room, gm_botchat_locker.inc)
 	locker_load()
@@ -4925,6 +4929,13 @@ fact_match(id, other, const k[], const o[], const v[])
 		// a prefix: mode=csdm is both deathmatches, mode=gungame both Gun Games
 		new bool:in = g_ModeId[0] && equal(g_ModeId, v, strlen(v))
 		return (o[0] == '!') ? !in : in
+	}
+	else if (equal(k, "play"))
+	{
+		// what the mode is played for (ls_modetraits.inc): play=buy a round's buy talk, play=obj the sites and
+		// the bomb or hostages (site and plan talk), play=call where the enemy is (callouts_ok)
+		new bool:is = play_ok(v)
+		return (o[0] == '!') ? !is : is
 	}
 	else if (equal(k, "round"))
 	{
@@ -9016,6 +9027,20 @@ bool:spawn_middle(const cls[], Float:out[3])
 	return true
 }
 
+// A play= line's mode (ls_modetraits.inc): "buy" CS's buy rounds (as round=), "obj" two CS sides playing for the
+// map's sites or hostages (not deathmatch, Gun Game, the arenas, the zombie, jail and party modes), "call" where the
+// enemy is matters (callouts_ok); anything else isn't
+bool:play_ok(const v[])
+{
+	if (equal(v, "buy"))
+		return g_BuyMode && !teams_off() && !g_GunGame
+	if (equal(v, "obj"))
+		return (g_ModeTraits & LSM_OBJ) != 0 && !teams_off() && !g_SteeredMode
+	if (equal(v, "call"))
+		return callouts_ok()
+	return false
+}
+
 // The round, for this bot: "pistol", "eco", "force" or "full" ("" where nobody buys)
 round_kind(id, out[], len)
 {
@@ -10545,6 +10570,16 @@ Float:buy_heard(id, to, plan, Float:extra)
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "not here")
 		return -1.0
+	}
+	// (a mode with no buy rounds - deathmatch, the weapon modes, Gun Game: nothing to save or force; one says so)
+	if (!g_BuyMode)
+	{
+		new b = to ? to : talker_mate(id)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "no buying here")
+		if (!b || !can_answer(b, id))
+			return 0.5
+		answer_soon(b, "r_money_none", id, true, extra + random_float(0.5, 1.2))
+		return 1.5
 	}
 	new took, said, refused, nos
 	for (new b = 1; b <= MaxClients; b++)
@@ -26444,6 +26479,26 @@ public cmd_selftest()
 			new bool:ok = got == GR[i][7]
 			ok ? pass++ : fail++
 			server_print("[selftest] %s gate %d -> %d (want %d)", ok ? "PASS" : "FAIL", i, got, GR[i][7])
+		}
+		// (the modes' traits, ls_modetraits.inc: site and plan talk only where two CS sides play for the map's objectives,
+		// buy talk only with CS's buy rounds; nothing of either in deathmatch, Gun Game, the arenas, zombie and party modes)
+		{
+			static const TM[][] = { "classic", "match", "war3", "shero", "", "pistols", "awp", "csdm", "csdm_ffa", "gungame_team", "knife", "grenadewar",
+				"paintball", "zombie", "ze", "jailbreak", "hns", "deathrun", "basebuilder", "laststand", "br_squads", "surf", "practice" }
+			static const TMO[] = { 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+			static const TMB[] = { 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+			new bool:mtok = ls_mode_traits_of("my_own_mode") == -1
+			for (new i = 0; i < sizeof TM; i++)
+			{
+				new mtr = ls_mode_traits_of(TM[i])
+				if (mtr < 0 || ((mtr & LSM_OBJ) != 0) != (TMO[i] != 0) || ((mtr & LSM_BUY) != 0) != (TMB[i] != 0) || ((mtr & LSM_OBJ) && (mtr & LSM_ASYM)))
+				{
+					mtok = false
+					server_print("[selftest]   mode traits: %s is %d", TM[i], mtr)
+				}
+			}
+			mtok ? pass++ : fail++
+			server_print("[selftest] %s the modes' traits: site and buy talk only where they fit", mtok ? "PASS" : "FAIL")
 		}
 		new bool:says = chat_gate("mode_say", "1 t at b", true, false) == GATE_ALL && chat_gate("mode_say", "hes long", true, true) == GATE_TEAM
 		says ? pass++ : fail++

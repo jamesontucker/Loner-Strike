@@ -55,7 +55,9 @@ WORDS = {"mkind": "clutch trade knife kept tk knifed rude broke", "phase": "dead
          "sex": "man woman",
          "time": "night morning day evening",
          # the round, for this bot (gm_botchat): its money at the start, or the map's last one
-         "round": "pistol eco force full last"}
+         "round": "pistol eco force full last",
+         # what the mode is played for (ls_modetraits.inc): buy rounds, the map's sites or hostages, callouts
+         "play": "buy obj call"}
 NUMERIC = {"minor", "kills", "deaths", "frags", "kd", "alive", "diff", "vs", "vsby", "joined",
            # memory (gm_people, stage 3): how it feels about the other one, sessions together,
            # days since it last saw them, its rival
