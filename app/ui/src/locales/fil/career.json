@@ -1889,7 +1889,7 @@
       "by": "ni",
       "admin": "admin_Grumpf",
       "anon": "munting ibon",
-      "none": "Wala pang thread. Nagsisimula sila kapag may nangyari sa liga: akusasyon ng cheat, tsismis ng transfer.",
+      "none": "Wala pang thread. Mapupuno ang forum habang tumatakbo ang season: scrim calls, resulta, balitang roster, LF posts.",
       "foot": "Pinapatakbo ng vBoard 3.0.1 · Mga online: {{online}} ({{members}} member, {{guests}} guest)",
       "titles": {
         "claim": "Cheater ang [{{tag}}]",
@@ -1918,14 +1918,33 @@
         "claim": "Drama sa forum mula sa akusasyon pagkatapos ng panalo mo. Walang kailangang mag-post: ang mga admin ang may huling salita.",
         "rumor": "Usapang transfer. Kalahati ng forum may kakilalang may kakilala.",
         "yours": "Ang akusasyon mo laban sa kanila, at ang sinabi ng mga admin.",
-        "other": "Mula sa forum ng liga."
+        "other": "Mula sa forum ng liga.",
+        "lfClan": "May naghahanap ng clan.",
+        "recruit": "Isang clan na naghahanap ng players.",
+        "scrim": "Scrim calls: mga clan na naghahanap ng practice match.",
+        "poll": "Paboritong libangan ng forum: i-rank ang lahat.",
+        "config": "Usapang settings: sens, rates, crosshair, monitor.",
+        "newbie": "Nagtanong ang bagong player. Sumagot ang mga regular, kadalasan.",
+        "server": "Ad ng server.",
+        "mix": "Mix o PUG night: kung sino sumipot, siya ang maglalaro.",
+        "mapPool": "Reklamo sa map pool.",
+        "lan": "Usapang LAN.",
+        "site": "Bagong website ng isang clan.",
+        "sponsor": "Mga sponsor rumor sa tuktok ng standings.",
+        "promo": "Usapang promotion: sino aakyat ngayong season.",
+        "trash": "Trash talk bago ang match.",
+        "ringer": "Akusasyon ng ringer: may naglaro para sa team na hindi niya team.",
+        "otherResult": "Isa pang match sa liga, pinag-uusapan.",
+        "result": "Ang match mo, pinag-uusapan ng dalawang clan at ng mga regular.",
+        "roster": "Balitang roster.",
+        "signups": "Ang mga admin ng liga sa simula ng season."
       },
       "admin": "Admin ng liga",
       "guest": "Guest",
       "joined": "Sumali: {{when}}",
       "posts": "Mga post: {{n}}",
       "goneTitle": "Wala na ang thread",
-      "gone": "Ang huling sampung thread lang ang itinatabi ng forum. Natanggal na ang isang ito.",
+      "gone": "Natatanggal sa forum ang mga lumang thread. Wala na ang isang ito.",
       "back": "Bumalik sa forum"
     },
     "rivals": {
@@ -4290,6 +4309,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] ito: sa tingin namin nagche-cheat ang {{them}}. Mga admin, pakitingnan naman."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "LF clan (rifler)",
+            "post": "lf clan. rifler, naglalaro na since 1.3, may mic at vent. online halos gabi-gabi pag lampas 8. pm mo ko o hanapin mo ko sa irc"
+          },
+          "1": {
+            "title": "free agent, kailangan ng team",
+            "post": "patay na yung dati kong clan (na-grounded yung leader lol). hanap ng medyo seryoso. kaya ko awp o entry, ping 30-40"
+          },
+          "2": {
+            "title": "LF seryosong clan, 16+",
+            "post": "hanap ng clan na talagang sumisipot sa match. hindi ako pang-pub lang, nagco-call ako ng strat at nagdo-drop para sa awper. nasa profile ko xfire"
+          },
+          "3": {
+            "title": "may clan bang kailangan ng 6th?",
+            "post": "pwede mag-sub pag weekdays, alam ko smokes sa dust2 nuke at train. bano ako sa inferno, di ako magsisinungaling"
+          },
+          "re": {
+            "0": "pinm kita",
+            "1": "mag-post ka muna ng demo lol",
+            "2": "ilang ping mo sa east coast servers",
+            "3": "baka kailangan namin ng sub, punta ka sa channel namin mamaya",
+            "4": "since 1.3 tapos lf clan pa rin? red flag",
+            "5": "bump, nakasama ko na to sa mix, ok aim"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] recruiting",
+            "post": "naghahanap ang {{clan}} ng awper. 16+, kailangan may mic, dapat kaya 3 gabi kada linggo. tryouts sa server namin, pm mo ko"
+          },
+          "1": {
+            "title": "[{{tag}}] kailangan ng 5th ngayong season",
+            "post": "may nawala samin dahil sa girlfriend niya kaya kailangan agad. rifler, ok aim, walang drama. halos gabi-gabi kami nagi-scrim"
+          },
+          "2": {
+            "title": "{{clan}} tryouts ngayong weekend",
+            "post": "open tryouts sa sabado at linggo. dalhin mo cfg mo, wag male-late. pag nag-no-show ka sa tryout wag ka na lang pumunta"
+          },
+          "3": {
+            "title": "[{{tag}}] LF entry fragger",
+            "post": "kailangan namin ng talagang papasok nang una. sobra na lurkers namin lol. i-post edad mo, ping at kung anong gabi ka pwede"
+          },
+          "re": {
+            "0": "pinm na",
+            "1": "ano ba talaga age limit, 15 ako pero mature",
+            "2": "ilang gabi ang 3 gabi",
+            "3": "nawala dahil sa girlfriend, classic",
+            "4": "kailangan ba ng mic o pwede na mabilis mag-type",
+            "5": "bump para sa magandang clan, talagang sumisipot sila"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim mamaya 5v5 {{map}}",
+            "post": "[{{tag}}] LF scrim mamayang 9, 5v5 {{map}}, server namin, naka-on hltv. kung sino unang mag-reply sa kanya"
+          },
+          "1": {
+            "title": "[{{tag}}] LF scrims ngayong linggo",
+            "post": "hanap ng scrim kahit anong gabi ngayong linggo. naglalaro kami ng {{map}} at {{map2}}, pwede rin iba. add niyo kami sa irc"
+          },
+          "2": {
+            "title": "kailangan ng scrim NGAYON",
+            "post": "5 na kami, ready server, {{map}}. meron ba? kahit mix ok lang, basta 5 katawan"
+          },
+          "3": {
+            "title": "[{{tag}}] schedule ng scrim",
+            "post": "nagbu-book ng scrims sa susunod na dalawang linggo. bakante lunes, miyerkules at huwebes. mas gusto {{map2}}, knife para sa sides"
+          },
+          "re": {
+            "0": "game kami, papunta na sa channel niyo",
+            "1": "ano ip",
+            "2": "kaya 10, hindi 9",
+            "3": "ff on o off?",
+            "4": "game kami pero wag {{map}}, kahit ano basta hindi {{map}}",
+            "5": "naka-scrim namin sila last week, mababait, medyo lag lang server"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "sino pinakamagaling na team sa {{league}} ngayon?",
+            "post": "tapat na sagot lang, bawal iboto sariling clan"
+          },
+          "1": {
+            "title": "power rankings, go",
+            "post": "i-post top 3 niyo sa {{league}} ngayong season. ako muna: {{top}} una, yung iba nag-aagawan sa pangalawa"
+          },
+          "2": {
+            "title": "poll: sino mananalo sa {{league}} ngayong season",
+            "post": "boto sa thread, bibilangin ko sa biyernes. bawal alt accounts [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, malayo",
+            "1": "{{pick}} sa lan, online kahit sino",
+            "2": "{{pick}} kung sisipot awper nila",
+            "3": "lahat sinasabi {{top}} pero wala pa silang nakakalabang magaling",
+            "4": "{{pick}}. walang kwenta tong thread, may standings naman",
+            "5": "dark horse: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "i-post sens niyo",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. low sens o umuwi ka na"
+          },
+          "1": {
+            "title": "rates thread (basahin bago magtanong bakit ka lag)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. kung naka-56k ka, rate 4500 tapos magdasal ka"
+          },
+          "2": {
+            "title": "anong pinakamagandang kulay ng crosshair?",
+            "post": "2 taon na kong naka-green default. iniisip ko mag-cyan. may epekto ba o nasa isip ko lang"
+          },
+          "3": {
+            "title": "CRT o LCD para sa cs?",
+            "post": "gusto ng tatay ko bumili ng LCD. big deal ba talaga yung 100hz sa CRT o myth lang"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. hindi na papalitan",
+            "1": "cl_updaterate 101 sa 56k lol good luck",
+            "2": "CRT. grabe mag-ghost ang LCD, wala kang makita sa malayo",
+            "3": "lahat ng high sens pang-pub lang, patunayan niyong mali ako",
+            "4": "{{sens}}, m_filter 0, walang accel. walang anuman",
+            "5": "walang epekto kulay ng crosshair, nasa kamay yan"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "pano gumaling sa aim??",
+            "post": "lagi akong namamatay sa lahat sa {{league}}, kahit sa pubs. may tips ba? nagpa-practice ako sa fy_iceworld"
+          },
+          "1": {
+            "title": "noob question: ano yung 'lo3'",
+            "post": "lahat nagta-type ng lo3 bago match tapos nagre-restart server 3 beses. bakit"
+          },
+          "2": {
+            "title": "pano kayo nagkaka-low ping",
+            "post": "80-120 ako sa lahat ng server. dsl ko ba o pc ko. may 56k ako na backup lol"
+          },
+          "3": {
+            "title": "bugged ba ang crouch jump?",
+            "post": "minsan naaakyat ko yung box sa dust2 mid minsan hindi. server ba o ako"
+          },
+          "re": {
+            "0": "deathmatch servers + aim maps araw-araw. walang shortcut",
+            "1": "lo3 = live on 3. nagre-restart para ready lahat. welcome :)",
+            "2": "ikaw yun",
+            "3": "may search button naman",
+            "4": "isara mo kazaa habang naglalaro",
+            "5": "bait-baitan niyo yung bago, lahat tayo dating bano. maliban sakin"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "murang {{slots}}-slot servers para sa clans",
+            "post": "{{slots}} slots, 100 tick, kasama hltv slot. {{price}} kada buwan. pm mo ko para sa libreng trial na isang linggo"
+          },
+          "1": {
+            "title": "[{{tag}}] up na public server",
+            "post": "laro kayo sa {{slots}}-slot pub namin, 24/7 {{map}}, may admin halos gabi-gabi, bawal awp whores"
+          },
+          "2": {
+            "title": "server for rent, magtanong tungkol sa admin",
+            "post": "pinaparentahan namin {{slots}}-slot box namin pag weeknights, {{price}} kada buwan, may ftp, hltv. nasa totoong datacenter, wala sa kwarto ko"
+          },
+          "re": {
+            "0": "ni-ping ko, 35 dito. ayos",
+            "1": "rip off ang {{price}}, kalahati lang binabayaran ko",
+            "2": "may hltv ba para sa matches",
+            "3": "pwede ba ko maging admin pag nag-donate",
+            "4": "naglaro ako dun kagabi, grabe choke mga bandang 11"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix mamayang 9pm",
+            "post": "mix sa server namin mamaya, kailangan pa ng 6. {{map}} at kung anong manalo sa vote. bawal ringers, bawal pang-pub lang"
+          },
+          "1": {
+            "title": "PUG night sa huwebes",
+            "post": "weekly pug, captains pick, teams bago mag-9. mag-sign up sa thread"
+          },
+          "2": {
+            "title": "late night mix sino game",
+            "post": "di makatulog, up server, {{map}}. tara"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 kung hindi {{map}}",
+            "2": "+1, isasama ko kapatid ko",
+            "3": "di pwede, may pasok bukas",
+            "4": "yung huling mix 4v6 ng isang oras, ayusin niyo naman"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "bakit nasa pool pa rin ang {{map}}",
+            "post": "pinaka-ct sided na map na ginawa. tanggalin niyo, ibalik {{map2}}"
+          },
+          "1": {
+            "title": "map pool sa susunod na season",
+            "post": "admins please, dagdagan {{map2}}, bawasan {{map}}. alam naman nating lahat na dust2 mananalo sa vote"
+          },
+          "2": {
+            "title": "sira ang {{map}} at alam ng lahat",
+            "post": "boost spots kahit saan, isang smoke pigil buong team. sino pumipili nito"
+          },
+          "re": {
+            "0": "ok lang {{map}}, di lang marunong mag-execute team mo",
+            "1": "mas malala {{map2}} at alam mo yan",
+            "2": "dust2 buong season, tapos ang problema",
+            "3": "hindi nila papalitan yan, busy mga admin",
+            "4": "+1 tanggalin {{map}}",
+            "5": "aralin mo smokes"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN party ngayong sabado",
+            "post": "sa bahay namin, 12 spots, dalhin sariling pc at extension. magluluto si mama ng lumpia"
+          },
+          "1": {
+            "title": "may pupunta ba sa malaking LAN next month?",
+            "post": "iniisip namin bumiyahe kasama clan. sino magbubuhat ng CRTs, ayoko na ulit"
+          },
+          "2": {
+            "title": "comshop tourney",
+            "post": "yung comshop sa bayan may 5v5 tourney, ₱200 entry, graphics card ang premyo ng champion. sino game"
+          },
+          "re": {
+            "0": "dadalhin ko 19 inch CRT ko, kailangan ng dalawang tao para buhatin",
+            "1": "lumpia = sasama ako",
+            "2": "nung huling LAN may natisod sa kable ng switch sa finals",
+            "3": "sabi ng magulang ko titingnan pa, ibig sabihin hindi",
+            "4": "sa lan mo malalaman kung sino talaga magaling"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] up na bagong site!",
+            "post": "sa wakas may totoong site na ang {{clan}}. news, roster, demos. pirmahan niyo guestbook, ide-delete ang flaming"
+          },
+          "1": {
+            "title": "tingnan niyo bagong layout namin",
+            "post": "buong weekend ko ginawa site ng [{{tag}}]. may flash intro soon. sabihin niyo ano tingin niyo (bait lang)"
+          },
+          "2": {
+            "title": "lumipat ang site ng [{{tag}}]",
+            "post": "lumipat kami ng host, namatay yung luma. i-update bookmarks niyo at idagdag kami sa links page niyo"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "ganda ng site, pero autoplay yung music",
+            "2": "pinirmahan ko guestbook niyo",
+            "3": "tumawag ang geocities, gusto na raw bawiin yung layout",
+            "4": "i-link niyo kami at ili-link din namin kayo"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "may sponsor na ang [{{sTag}}]?",
+            "post": "balita ko kausap ng {{sClan}} yung isang pc shop dito. libreng mousepad at shirts man lang. nakakainggit"
+          },
+          "1": {
+            "title": "sponsor rumor",
+            "post": "balita may hardware sponsor na naghihintay sa [{{sTag}}] kung aakyat sila ngayong season. may alam pa ba kayo"
+          },
+          "2": {
+            "title": "pano ba magkaroon ng sponsor",
+            "post": "meron na raw ang [{{sTag}}]. mag-email lang ba sa mga kumpanya o ano"
+          },
+          "re": {
+            "0": "10% coupon lang yan, chill",
+            "1": "sa liga na to sponsor na pag may libreng headset lol",
+            "2": "good for them, deserve nila",
+            "3": "abangan niyo matatalo sila next week",
+            "4": "may computer shop tito ko sa Gilmore, gusto niyo ma-sponsor ng isang Mang Boy?"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "kaya bang umakyat ng [{{usTag}}]?",
+            "post": "maganda laro ng {{us}} ngayong season. makakaakyat ba sa {{up}} o magcho-choke sa playoffs?"
+          },
+          "1": {
+            "title": "sino aakyat sa {{up}} ngayong season",
+            "post": "mukhang favorites ang [{{usTag}}] at {{other}}. may iba pa bang may laban?"
+          },
+          "2": {
+            "title": "[{{usTag}}] sa {{up}} next season?",
+            "post": "pag tinuloy nila to aalis na sila dito. kita-kits sa {{up}}"
+          },
+          "re": {
+            "0": "choke. lagi naman",
+            "1": "mabubugbog sila sa {{up}}, laking agwat",
+            "2": "legit sila, napanood ko last match nila sa hltv",
+            "3": "ibang laro ang playoffs",
+            "4": "umakyat na kayo para may chance naman kami"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] next week",
+            "post": "libreng panalo. kita tayo sa server, magdala kayo ng tissue"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] prediction",
+            "post": "{{win}}-3. at yung 3 eco rounds na tinapon lang namin for fun"
+          },
+          "2": {
+            "title": "overrated ang {{us}}",
+            "post": "wala pa silang tinalo. tingnan natin pag nakalaban nila totoong team"
+          },
+          "3": {
+            "title": "may magsabi nga sa [{{usTag}}]",
+            "post": "joke ang ping ng server niyo pati awper niyo. kita tayo next week"
+          },
+          "re": {
+            "0": "yabang para sa team na natalo ng mix last week",
+            "1": "i-screenshot tong thread",
+            "2": "kaya nga wag mag-post bago match",
+            "3": "lol eto na naman",
+            "4": "hindi nga nagbabasa ng forum na to ang [{{usTag}}]",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "gumamit ng ringer ang [{{fwTag}}]",
+            "post": "wala sa roster nila yung 5th nila kagabi. naglalaro sa mas mataas na division, alam ng lahat. admins?"
+          },
+          "1": {
+            "title": "ringers sa {{league}}?",
+            "post": "may dinala ang [{{fwTag}}] na hindi pa nakikita ng kahit sino, nag-30 samin. sige."
+          },
+          "2": {
+            "title": "roster check sa {{fw}} pls",
+            "post": "admins pwede niyo bang i-check sino naglaro para sa [{{fwTag}}] vs samin. bagong pangalan, grabe aim, \"kaibigan lang\". ok"
+          },
+          "re": {
+            "0": "o natalo lang talaga kayo lol",
+            "1": "pinsan niya yun, bago lang",
+            "2": "i-post ang demo o tumigil ka sa kakaiyak",
+            "3": "hindi naman nagche-check mga admin",
+            "4": "lahat ng team na tumalo sa inyo may ringer daw"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] sa {{fmap}}. magandang laro, salamat sa pagsipot on time"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} sa {{fmap}}",
+            "post": "{{fws}}-{{fls}}. on fire awper namin, demos sa site namin mamaya"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "up na demo, {{fmap}}. may nagtanong pano namin ginagawa B executes, ayan"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, rematch?",
+            "2": "tsambahan lang naman {{fmap}}",
+            "3": "nice, napanood ko sa hltv",
+            "4": "joke yung eco rounds nila"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} sa {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "no-show ang [{{lTag}}] vs [{{wTag}}]",
+          "titleForfeit": "nag-forfeit ang [{{lTag}}] vs [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. on fire si {{star}} sa {{map}}, salamat sa games",
+            "1": "{{ws}}-{{ls}}, magandang match. salamat sa lahat ng nanood",
+            "2": "gg wp. map na namin ang {{map}}, sorry not sorry",
+            "3": "magandang laro [{{lTag}}], mas dikit kaysa sa score. demo sa site namin",
+            "4": "binuhat ni {{star}}, nanood lang kami. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, draw. walang masaya, gg pa rin",
+            "1": "tabla sa {{map}}. rematch as scrim kahit kailan"
+          },
+          "noshow": {
+            "0": "Admin: Hindi sumipot ang [{{lTag}}]. Forfeit win para sa [{{wTag}}]. Ang patakaran ay patakaran.",
+            "1": "Admin: No-show ang [{{lTag}}] pagkalipas ng 15 minuto. Panalo ang [{{wTag}}]."
+          },
+          "forfeit": {
+            "0": "Admin: Umalis ang [{{lTag}}] sa gitna ng match. Itinuturing itong forfeit, panalo ang [{{wTag}}].",
+            "1": "Admin: Hindi tinapos ng [{{lTag}}] ang match. Forfeit win para sa [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "sabi ko sa inyo amin ang {{map}}",
+              "3": "{{star}} MVP",
+              "4": "magandang match, nakakainis entry niyo lol",
+              "5": "next."
+            },
+            "gg": {
+              "0": "gg wp, deserve niyo",
+              "1": "gg, babawi kami sa rematch",
+              "2": "gg. eco rounds namin ang nagpatalo samin",
+              "3": "gg, ang lupit ni {{star}}"
+            },
+            "salty": {
+              "0": "lag. nasa kwarto niyo server niyo",
+              "1": "gg siguro. 2 subs kasama namin",
+              "2": "kalahati samin naka-56k, walang ibig sabihin",
+              "3": "galing mag-camp ah",
+              "4": "joke map ang {{map}}, rematch sa totoong map"
+            },
+            "crowd": {
+              "0": "napanood sa hltv, grabe yung pistol round",
+              "1": "dikit, gg sa dalawa",
+              "2": "lol sa score",
+              "3": "demo? gusto kong makita yung clutch",
+              "4": "mukhang malakas [{{wTag}}] ngayong season",
+              "5": "nasan ang ganitong effort nung last season"
+            },
+            "streakWon": {
+              "0": "{{streak}} sunod-sunod na panalo na ng [{{sTag}}]. may pumigil naman sa kanila",
+              "1": "[{{sTag}}] naka-{{streak}} game streak, sino next",
+              "2": "{{streak}} sunod-sunod. magaling na ba talaga sila?"
+            },
+            "streakLost": {
+              "0": "{{streak}} sunod-sunod na talo ng [{{sTag}}], hirap ng season",
+              "1": "hindi makabili ng panalo ang [{{sTag}}] lately"
+            },
+            "ringer": {
+              "0": "sino si {{star}}? di ko pa nakita pangalan na yan sa {{league}}. ringer ba",
+              "1": "nice ringer",
+              "2": "siguradong hindi smurf si {{star}} galing sa mas mataas na division, sige"
+            },
+            "free": {
+              "0": "nasa server na kami 9 sharp. libreng panalo siguro",
+              "1": "naghintay ng 20 min para sa wala",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "nag-crash server namin at nag-request kami ng reschedule. check niyo pms niyo admin",
+              "1": "brownout sa kalahati ng team namin, pinost namin bago ang match",
+              "2": "ayaw maghintay ng 5 minuto. classy"
+            },
+            "sorry": {
+              "0": "sorry guys, di kami nabuo ng 5. rematch as scrim?",
+              "1": "kasalanan namin. di na mauulit",
+              "2": "nagka-problema sa totoong buhay, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: Mananatili ang forfeit. Ang mga request ng reschedule ay dapat isumite 24 oras bago ang match, nasa patakaran ito.",
+              "1": "Admin: Naka-lock na. Sa PM na lang ito pag-usapan."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "welcome ng [{{usTag}}] kay {{name}}",
+              "post": "i-welcome natin si {{name}} sa {{us}}. maganda ang tryouts, first match next week"
+            },
+            "1": {
+              "title": "roster update: sumali si {{name}} sa [{{usTag}}]",
+              "post": "pasok na si {{name}}. kailangan namin ng nagsasalita sa vent, ngayon may hindi na tumitigil"
+            },
+            "2": {
+              "title": "bagong member",
+              "post": "nakuha ng [{{usTag}}] si {{name}}. welcome ang scrims"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "umalis si {{name}} sa [{{usTag}}]",
+              "post": "hindi na namin kasama si {{name}}. walang drama, good luck diyan"
+            },
+            "1": {
+              "title": "roster change",
+              "post": "naghiwalay na ng landas si {{name}} at ang [{{usTag}}]. naghahanap kami ng kapalit"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "bagong clan: {{us}} [{{usTag}}]",
+              "post": "hi sa lahat, bago kami sa {{league}}: {{names}}. halos gabi-gabi kami nagi-scrim, add niyo kami sa irc"
+            },
+            "1": {
+              "title": "nandito na ang [{{usTag}}]",
+              "post": "kakabuo lang ng {{us}}. roster: {{names}}. dahan-dahan lang kayo samin (wag)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "welcome",
+              "1": "magandang pickup",
+              "2": "gl ngayong season",
+              "3": "sino? di ko kilala"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "san ka na next?",
+              "2": "inaasahan ko na yan"
+            },
+            "newClan": {
+              "0": "welcome sa {{league}}",
+              "1": "scrim tayo minsan",
+              "2": "isa na namang bagong clan, astig. kita sa server"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: up na ang schedule ng bagong season",
+            "post": "Nakapost na ang schedule. MR{{mr}}, 5v5, forfeit ang no-show pagkalipas ng 15 minuto, demos kapag hiniling. glhf sa lahat."
+          },
+          "1": {
+            "title": "magsisimula na ang season ng {{league}}",
+            "post": "Nakapost na ang fixtures. Kailangan ng HLTV slot ang mga match server. Pakibasa muna ang rules thread bago magtanong."
+          },
+          "2": {
+            "title": "season rules + schedule",
+            "post": "Parehong patakaran gaya noong nakaraang season: MR{{mr}}, knife para sa sides, naka-on ang ff, bawal ang scripts. I-report ang mga resulta sa forum na ito."
+          },
+          "re": {
+            "0": "glhf sa lahat",
+            "1": "pwede ba magpalit ng tag mid season?",
+            "2": "kailan magsisimula playoffs",
+            "3": "{{map}} sa week 1, nice",
+            "4": "sino pa may clan mula last season lol"
+          }
+        }
       }
     },
     "news": {
