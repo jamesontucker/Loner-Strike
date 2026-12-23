@@ -318,6 +318,8 @@ pub struct LastGame {
     pub mode: String,
     pub when: u64,
     pub players: Vec<LastPlayer>,
+    /// a Career match's game (career=<match id>): the career's own people played in it
+    pub career: bool,
 }
 
 fn num<T: std::str::FromStr + Default>(s: Option<&str>) -> T {
@@ -342,6 +344,8 @@ pub fn parse_last_game(text: &str) -> Option<LastGame> {
                     "map" => g.map = v.trim().chars().take(31).collect(),
                     "mode" => g.mode = v.trim().chars().take(31).collect(),
                     "when" => g.when = num(Some(v)),
+                    // (a Career match's game: gm_people writes its match id)
+                    "career" => g.career = !v.trim().is_empty(),
                     _ => {}
                 }
             }
@@ -355,7 +359,8 @@ pub fn parse_last_game(text: &str) -> Option<LastGame> {
         g.players.push(LastPlayer {
             name,
             arch: rosters::clean_arch(f.get(1).copied().unwrap_or("")),
-            traits: f.get(2).map(|t| t.chars().take(200).collect()).unwrap_or_default(),
+            // (every trait, two long hobbies and the numbers: gm_people's PERSON_TRAITS, 320)
+            traits: f.get(2).map(|t| t.chars().take(320).collect()).unwrap_or_default(),
             kills: num(f.get(3).copied()),
             deaths: num(f.get(4).copied()),
             rel: num::<i8>(f.get(5).copied()).clamp(-5, 5),

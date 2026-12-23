@@ -3134,7 +3134,13 @@ write_last_game()
 		return
 	new map[32], line[LAST_LINE], name[32], bare[32]
 	get_mapname(map, charsmax(map))
-	fprintf(f, "map=%s^nmode=%s^nwhen=%d^n[players]^n", map, mode, get_systime())
+	fprintf(f, "map=%s^nmode=%s^nwhen=%d^n", map, mode, get_systime())
+	// (a Career match's: its people are the career's, so the app's Played with leaves it out)
+	new career[48]
+	get_localinfo("ls_career", career, charsmax(career))
+	if (career[0])
+		fprintf(f, "career=%s^n", career)
+	fprintf(f, "[players]^n")
 	fprintf(f, "; name|archetype|traits with aim= reflexes= aggression= teamwork=|kills|deaths|rel|fam|bot|friend^n")
 	new Trie:here = TrieCreate()
 	for (new id = 1; id <= MaxClients; id++)

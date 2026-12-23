@@ -11,7 +11,7 @@
 //! - `memories.txt` (gm_people; botmemory.rs): every bot with a day together (10 minutes or more on a
 //!   day), a moment or a nickname for you: days together, kills each way, the last day together and
 //!   how it feels about you. Written only while Bots remember you (gm_memory) is on.
-//! - `last_game.ini` (gm_people; botfriends.rs): who was in your last game, with every trait, both
+//! - `last_game.ini` (gm_people; botfriends.rs; left out when it's a Career match's, career=): who was in your last game, with every trait, both
 //!   hobbies and the aim, reflexes, aggression and teamwork the game played them by (person_traits).
 //! - `botfriends.json`: bot friends, with games together. A friend's own line (botfriends.ini) is read
 //!   after people.ini and a later line for a name wins, so a friend is changed on their card (Bot
@@ -374,7 +374,7 @@ fn said_for<'a>(name: &str, seen: &'a [Seen], last: Option<&'a LastGame>) -> Opt
     if let Some(s) = seen.iter().find(|s| key(&s.name) == k && !s.traits.trim().is_empty()) {
         return Some(Said { arch: &s.arch, traits: &s.traits, when: s.when, from: "played" });
     }
-    let g = last?;
+    let g = last.filter(|g| !g.career)?;
     g.players.iter().find(|x| x.bot && key(&x.name) == k && !x.traits.trim().is_empty()).map(|x| Said { arch: &x.arch, traits: &x.traits, when: g.when, from: "game" })
 }
 
@@ -389,7 +389,9 @@ pub fn played(p: &People, mem: &Memories, seen: &[Seen], last: Option<&LastGame>
         rows.push(row_for(p, name, said_for(name, seen, last), career));
         rows.len() - 1
     };
-    // (your last game first, then everyone the game played with you, what they remember, your friends)
+    // (your last game first, then everyone the game played with you, what they remember, your friends;
+    // a Career match's game isn't who they are outside Career, so it's left out)
+    let last = last.filter(|g| !g.career);
     if let Some(g) = last {
         for lp in g.players.iter().filter(|x| x.bot && !x.name.is_empty()) {
             let i = at(&mut rows, &lp.name);
@@ -782,7 +784,7 @@ mod tests {
         let p = real();
         let traits = "warmth=warm ego=normal temper=chill talk=chatty humor=dry age=adult skill=good role=regular region=uk style=lurker hobby=fishing aim=71 reflexes=66 aggression=40 teamwork=22";
         let arch = p.archetypes[3].name.clone();
-        let last = LastGame { map: "de_dust2".into(), mode: "classic".into(), when: 2_000_000_000, players: vec![
+        let last = LastGame { map: "de_dust2".into(), mode: "classic".into(), when: 2_000_000_000, career: false, players: vec![
             LastPlayer { name: "Sable".into(), arch: arch.clone(), traits: traits.into(), kills: 9, deaths: 4, bot: true, ..Default::default() },
             LastPlayer { name: "You".into(), bot: false, ..Default::default() },
         ] };
@@ -893,6 +895,24 @@ mod tests {
         assert_eq!(rows.len(), 2);
         let only = played(&p, &Memories::default(), &seen, None, &Store::default(), &[]);
         assert_eq!((only.len(), only[0].last_seen, only[0].games), (1, 1_766_400_000, Some(12)));
+    }
+
+    #[test]
+    fn a_career_matchs_last_game_is_never_who_they_are_outside_career() {
+        let p = real();
+        let text = "map=de_dust2\nmode=classic\nwhen=1766500000\ncareer=c-1-scrim1-1\n[players]\nVex|-|style=camper aim=20 reflexes=20 aggression=5 teamwork=5|9|4|0|0|1|0\nKettle|-|style=camper aim=20|1|1|0|0|1|0\n";
+        let last = crate::botfriends::parse_last_game(text).unwrap();
+        assert!(last.career);
+        assert!(!crate::botfriends::parse_last_game(&text.replace("career=c-1-scrim1-1\n", "")).unwrap().career);
+        let seen = vec![Seen { name: "Vex".into(), when: 1_766_400_000, games: 3, arch: "-".into(), traits: VEX.into() }];
+        let rows = played(&p, &Memories::default(), &seen, Some(&last), &Store::default(), &[]);
+        // Vex: as you last played him outside Career; Kettle (only in the Career match) isn't listed from it
+        assert_eq!(rows.iter().map(|r| r.name.as_str()).collect::<Vec<_>>(), ["Vex"]);
+        assert_eq!((rows[0].from.as_str(), rows[0].aim, rows[0].last_game.is_none()), ("played", 83, true));
+        // and someone asked for by name falls through to the name, not the Career values
+        let k = row_for(&p, "Kettle", said_for("Kettle", &seen, Some(&last)), &[]);
+        assert_eq!((k.from.as_str(), k.sure.as_str()), ("name", "name"));
+        assert_ne!(k.aim, 20);
     }
 
     #[test]
