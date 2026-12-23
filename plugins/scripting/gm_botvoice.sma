@@ -229,6 +229,9 @@ new Float:g_StopAt[33], g_StopBy[33], bool:g_StopKick[33]
 new Float:g_ReactAt, g_ReactBot
 new Float:g_SpamNext, Float:g_SpamGap, Float:g_WaitNext
 new bool:g_Freeze, bool:g_RoundOn
+// a Tour of Duty mission (the same check as the other plugins): its bots keep CZ's own chatter, and
+// say nothing on the mic (the natives still answer: nothing said)
+new bool:g_Tod
 // the scoreboard's mute: [listener][talker], from the client's vban
 new bool:g_Muted[33][33]
 
@@ -267,10 +270,27 @@ public plugin_cfg()
 	add(cfg, charsmax(cfg), "/gamemodes/botvoice.cfg")
 	if (file_exists(cfg))
 		server_cmd("exec ^"%s^"", cfg)
+	new pass[64], team[8]
+	get_cvar_string("sv_password", pass, charsmax(pass))
+	get_cvar_string("humans_join_team", team, charsmax(team))
+	g_Tod = pass[0] && (equali(team, "CT") || equali(team, "T"))
 	new mod[16]
 	get_modname(mod, charsmax(mod))
-	if (equali(mod, "czero"))
+	if (equali(mod, "czero") && !g_Tod)
 		set_task(5.0, "task_cz_chatter", 0, "", 0, "b")
+	else if (g_Tod)
+	{
+		// (a game before it in the same session turned CZ's chatter down to radio while the voices were on,
+		// and the cvar outlives the map: the mission gets CZ's own voices back)
+		new p = get_cvar_pointer("bot_chatter"), now[12]
+		if (p)
+			get_pcvar_string(p, now, charsmax(now))
+		if (p && equali(now, "radio") && get_pcvar_num(g_pOn) && g_VCount > 0)
+		{
+			set_pcvar_string(p, "normal")
+			log_amx("[botvoice] Tour of Duty: bot_chatter radio -> normal (CZ's own chatter voices for the mission)")
+		}
+	}
 }
 
 // Condition Zero's own bot chatter plays Valve's recorded voices (radio/bot: men's voices, for every bot, women too) on
@@ -1183,7 +1203,7 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[]
 {
 	st = -1
 	line = -1
-	if (!get_pcvar_num(g_pOn) || !(1 <= id <= MaxClients) || !is_user_connected(id) || !is_user_bot(id) || g_Voice[id] < 0)
+	if (g_Tod || !get_pcvar_num(g_pOn) || !(1 <= id <= MaxClients) || !is_user_connected(id) || !is_user_bot(id) || g_Voice[id] < 0)
 		return -1
 	if (g_pVoice && !get_pcvar_num(g_pVoice))
 		return -1
@@ -2458,14 +2478,14 @@ bool:clips_of(kind)
 // The settings still let a clip of this kind play: bot voice and mic spam on, and its kind's switch
 bool:spam_kind_allowed(kind)
 {
-	if (!get_pcvar_num(g_pOn) || (g_pVoice && !get_pcvar_num(g_pVoice)) || !spam_on())
+	if (g_Tod || !get_pcvar_num(g_pOn) || (g_pVoice && !get_pcvar_num(g_pVoice)) || !spam_on())
 		return false
 	return kind == SK_MUSIC ? get_pcvar_num(g_pSpamMusic) != 0 : kind == SK_SOUND ? get_pcvar_num(g_pSpamSounds) != 0 : false
 }
 
 spam_kind(id)
 {
-	if (!g_Spam[id] || !get_pcvar_num(g_pOn) || (g_pVoice && !get_pcvar_num(g_pVoice)))
+	if (g_Tod || !g_Spam[id] || !get_pcvar_num(g_pOn) || (g_pVoice && !get_pcvar_num(g_pVoice)))
 		return SK_NONE
 	if (!spam_member(spam_on(), g_SpamOwn[id], g_SpamRoll[id], spam_threshold(spam_bots(), g_SpamScore[id])))
 		return SK_NONE

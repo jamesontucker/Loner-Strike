@@ -1280,6 +1280,20 @@ career_cleanup()
 		}
 		fclose(f)
 	}
+	// and the always-on plugins that would change a mission's game. Paused: the ones nothing calls
+	// but by callfunc (which a paused plugin just turns down): gm_classes and gm_customweapons hand
+	// out the last mode's classes and custom weapons, gm_tactics runs the bot brain's plans from chat.
+	// Left running, each with its own Tour of Duty check: gm_botfun, gm_botvoice and gm_people (other
+	// plugins call their natives, and a paused plugin's native is a runtime error for the caller),
+	// gm_humanbots, gm_botchat, gm_pubserver, gm_atmosphere, gm_extras and gm_vip. Left as they are:
+	// gm_community (stats, chat moderation and reports for the app), gm_botping (the scoreboard's
+	// pings), gm_content (the host's own skins, already precached), gm_botapi (natives for other
+	// plugins; it only acts on mods it recognizes), gm_trail (draws a plan's way, and missions have
+	// none with the brain off) and restmenu (restricts only what a mode's config restricts, and
+	// those aren't run in a mission).
+	static const ALWAYS_OFF[][] = { "gm_classes.amxx", "gm_customweapons.amxx", "gm_tactics.amxx" }
+	for (new i = 0; i < sizeof ALWAYS_OFF; i++)
+		pause("ac", ALWAYS_OFF[i])
 	set_pcvar_num(g_pWeapons, 0)
 	set_pcvar_num(g_pBotWeapons, 0)
 	set_pcvar_num(g_pInfAmmo, 0)
@@ -1296,7 +1310,7 @@ career_cleanup()
 		for (new i = 0; i < sizeof LS; i++)
 			set_cvar_num(LS[i], 0)
 	}
-	log_amx("Tour of Duty match detected - game mode plugins paused, settings left alone.")
+	log_amx("Tour of Duty match detected - game mode plugins, classes, custom weapons and tactics paused, settings left alone.")
 }
 
 // ---------------------------------------------------------------------------

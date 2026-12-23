@@ -255,6 +255,13 @@ public plugin_cfg()
 	for (new i = 0; i < sizeof NOVELTY; i++)
 		if (equal(mode, NOVELTY[i]))
 			g_Novelty = true
+	// Tour of Duty missions keep their designed bots (the same check as the other plugins): nothing
+	// here, as in a mode a plugin steers the bots through (bf_danger still answers, false)
+	new pass[64], team[8]
+	get_cvar_string("sv_password", pass, charsmax(pass))
+	get_cvar_string("humans_join_team", team, charsmax(team))
+	if (pass[0] && (equali(team, "CT") || equali(team, "T")))
+		g_Novelty = true
 	g_MatchMode = bool:equal(mode, "match")
 	g_ClassicMode = bool:equal(mode, "classic")
 	g_BuyMode = g_ClassicMode || equal(mode, "war3") || equal(mode, "shero")
