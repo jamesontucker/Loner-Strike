@@ -679,3 +679,4 @@ Settled for the 2.0 pass (terms-2.0.md), mirroring the validated ru/uk choices i
 - (lead 15:24) correction: bot memory = «успамін», a memory moment = «момант» (as the app writes it)
 - Bot chat hobby names: Habbo → **хаббо** (у хаббо, з хаббо; never «хаба»); defuse kit in chat → «дэфузы» as the shipped botchat/be voice (botchat-01 validator 1)
 - Add existing / adopt servers (Servers) → **«Дадаць свой існы сервер»** (as shipped in servers.json); Remove from this computer only → **«Прыбраць толькі з гэтага камп'ютара»** (top-up translator)
+- Career league forum (everyday threads): ringer in a forum accusation → **падстаўны** («гулялі з падстаўным»; UI/IRC keep «замена на вечар»); smurf → **смурф**; pub star → **зорка пабліка**; bump → **ап**; trash talk → **трэштолк**; map pool → **мапул**; sens → **сэнса** (forum translator)
