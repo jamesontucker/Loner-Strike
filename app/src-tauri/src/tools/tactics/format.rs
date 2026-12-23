@@ -426,6 +426,67 @@ pub fn write_as(t: &Tactics, version: u32) -> String {
     }
 }
 
+/// What a map's own plans replace of the built-in playbook (its era or mode book): "sides" (the default: no line in
+/// the file) only on the sides they're for, each side's own or the book's, never mixed; "both" on both sides, so a
+/// side with none of one's own plays plain bots (before 2.0 every file did). The file's `replace both` line; the
+/// last `replace` line says (the brain's cs_bot_ls_plans.cpp PlanSides). Kept in the file's own `lines`, so an
+/// older app keeps it and an older brain leaves it alone.
+pub const REPLACE: [&str; 2] = ["sides", "both"];
+
+fn replace_word(l: &str) -> Option<&str> {
+    let mut w = l.split_whitespace();
+    (w.next() == Some("replace")).then(|| w.next().unwrap_or(""))
+}
+
+pub fn replace_of(t: &Tactics) -> &'static str {
+    match t.lines.iter().filter_map(|l| replace_word(l)).last() {
+        Some("both") => "both",
+        _ => "sides",
+    }
+}
+
+/// Sets it ("sides" or "both"; anything else: false, nothing changed): the file's `replace` lines go, and "both"
+/// puts one back.
+pub fn set_replace(t: &mut Tactics, v: &str) -> bool {
+    if !REPLACE.contains(&v) {
+        return false;
+    }
+    t.lines.retain(|l| replace_word(l).is_none());
+    if v == "both" {
+        t.lines.insert(0, "replace both".into());
+    }
+    true
+}
+
+/// The sides a file's text has plans or a playbook for (a plan or book line of the side; a mode's own name for a
+/// side counts as the side it plays: hiders T, seekers CT...), as the brain reads it (PlanSides, by the raw text,
+/// a line it can't read too), and whether it says `replace both`.
+pub fn plan_sides(text: &str) -> (bool, bool, bool) {
+    let (mut t, mut ct, mut both) = (false, false, false);
+    for l in text.lines() {
+        let mut w = l.split_whitespace();
+        match (w.next(), w.next()) {
+            (Some("plan" | "book"), Some(side)) => match side_team(side) {
+                Some("t") => t = true,
+                Some("ct") => ct = true,
+                _ => {}
+            },
+            (Some("replace"), arg) => both = arg == Some("both"),
+            _ => {}
+        }
+    }
+    (t, ct, both)
+}
+
+/// The side a plan's side word plays (the brain's TeamWord; case doesn't matter): "t", "ct", or none
+pub fn side_team(w: &str) -> Option<&'static str> {
+    match w.to_ascii_lowercase().as_str() {
+        "t" | "hiders" | "prisoners" => Some("t"),
+        "ct" | "defenders" | "guards" | "seekers" | "builders" | "humans" => Some("ct"),
+        _ => None,
+    }
+}
+
 /// Saved throws deleted and renamed, by id. Plans name a throw by its id, so they keep using a renamed
 /// one. An id that isn't there any more (deleted in the game meanwhile) is passed over.
 pub fn edit_throws(t: &mut Tactics, delete: &[String], rename: &BTreeMap<String, String>) -> Result<(), String> {
@@ -552,6 +613,41 @@ mod tests {
         let mut one = t;
         edit_throws(&mut one, &["2".into()], &BTreeMap::new()).unwrap();
         assert_eq!(one.throws.iter().map(|x| x.name.as_str()).collect::<Vec<_>>(), ["Long", "Pit"]);
+    }
+
+    /// "Your plans replace": no line is just their sides; `replace both` is read, written back, kept by a save that
+    /// doesn't say, and set and cleared without touching the file's other lines; the sides are read as the brain does
+    #[test]
+    fn tactics_replace_line_reads_and_writes() {
+        let (t, skipped) = parse(FILE).unwrap();
+        assert!(skipped.is_empty());
+        assert_eq!(replace_of(&t), "sides");
+        let mut both = t.clone();
+        assert!(set_replace(&mut both, "both"));
+        assert_eq!(both.lines, ["replace both", "weather rain name=x y"]);
+        assert!(problem(&both).is_none());
+        let text = write(&both);
+        assert!(text.contains("\nreplace both\n"), "{text}");
+        let (back, skipped) = parse(&text).unwrap();
+        assert!(skipped.is_empty());
+        assert_eq!((replace_of(&back), &back), ("both", &both));
+        // set again: still one line; back to sides: none, the rest as it was
+        assert!(set_replace(&mut both, "both"));
+        assert_eq!(both.lines.iter().filter(|l| l.starts_with("replace")).count(), 1);
+        assert!(set_replace(&mut both, "sides"));
+        assert_eq!((replace_of(&both), &both.lines[..]), ("sides", &["weather rain name=x y".to_string()][..]));
+        assert_eq!(write(&both), write(&t));
+        assert!(!set_replace(&mut both, "ct") && replace_of(&both) == "sides");
+        // a hand-edited file: the last replace line says, as in the brain; set_replace leaves one
+        let (mut h, _) = parse("lsp 1\nreplace both\nplan t name=A\ngroup 1\nstop 1 2 3\nreplace sides\n").unwrap();
+        assert_eq!(replace_of(&h), "sides");
+        assert!(set_replace(&mut h, "both"));
+        assert_eq!(h.lines, ["replace both"]);
+        // the sides, by the raw text
+        assert_eq!(plan_sides(FILE), (true, false, false));
+        assert_eq!(plan_sides("lsp 1\nbook ct pistol\nreplace both\n"), (false, true, true));
+        assert_eq!(plan_sides("lsp 1\nplan Seekers name=Sweep\nplan hiders name=Hide\n// plan ct name=X\n"), (true, true, false));
+        assert_eq!(plan_sides("lsp 1\nthrow id=1 kind=smoke name=Mid\nplan zombies name=Swarm\n"), (false, false, false));
     }
 
     #[test]

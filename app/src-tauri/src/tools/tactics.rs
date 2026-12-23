@@ -72,6 +72,8 @@ fn answer(p: &std::path::Path, r: &Read) -> Value {
         // (made by a newer Loner-Strike: what this one doesn't know is kept, not shown)
         "newer": r.version > format::VERSION,
         "plans": t.plans, "books": t.books, "throws": t.throws, "skipped": r.skipped,
+        // (what the plans replace of the built-in playbook: "sides" only theirs, "both" both: format::replace_of)
+        "replace": format::replace_of(t),
         "limits": { "plans": format::MAX_PLANS, "groups": format::MAX_GROUPS, "stops": format::MAX_STOPS, "finish": format::MAX_FINISH, "book": format::MAX_BOOK, "name": format::MAX_NAME },
         "templates": serde_json::from_str::<Value>(include_str!("tactics/templates.json")).unwrap_or_default(),
     })
@@ -88,6 +90,9 @@ pub struct SaveBody {
     delete_throws: Vec<String>,
     #[serde(default)]
     rename_throws: std::collections::BTreeMap<String, String>,
+    /// what the plans replace of the built-in playbook: "sides" or "both" (none: as the file says)
+    #[serde(default)]
+    replace: Option<String>,
 }
 
 /// Saves the page's plans over the file's, keeping the throws the game saved meanwhile.
@@ -97,6 +102,11 @@ pub fn save_to(read: &std::path::Path, to: &std::path::Path, under: bool, b: Sav
     let Read { mut t, version, .. } = read_file(read).map_err(|f| Msg::new("tools.tactics.unreadableNotSaved", "The map's tactics file couldn't be read, so nothing was saved over it ({{reason}}).").arg("reason", f.msg).en())?;
     t.plans = b.plans;
     t.books = b.books;
+    if let Some(r) = &b.replace {
+        if !format::set_replace(&mut t, r) {
+            return Err(Msg::new("tools.tactics.badBody", "Those plans couldn't be read.").en());
+        }
+    }
     format::edit_throws(&mut t, &b.delete_throws, &b.rename_throws)?;
     if let Some(why) = format::problem(&t) {
         return Err(why);
@@ -110,8 +120,11 @@ pub fn save_to(read: &std::path::Path, to: &std::path::Path, under: bool, b: Sav
         let name = to.file_name().unwrap_or_default().to_string_lossy();
         crate::safety::before("Tactics", &format!("Saved {name}"), to);
     }
-    // (none left: no file, unless one that came with the map would be read in its place; then an empty one)
-    if t == Tactics::default() && !under {
+    // (none left: no file, unless one that came with the map would be read in its place; then an empty one. A
+    // "replace both" alone doesn't keep a file: with no plans it changes nothing)
+    let mut bare = t.clone();
+    format::set_replace(&mut bare, "sides");
+    if bare == Tactics::default() && !under {
         if to.is_file() {
             if cfg!(windows) {
                 crate::sys::make_writable(to);
@@ -165,8 +178,9 @@ async fn api_save(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
 // ---- the built-in playbooks, read-only ---------------------------------------------------------
 
 /// A Tactics file with plans or a playbook in it: a line whose first word is "plan" or "book" (the brain's
-/// cs_bot_ls_plans.cpp HasPlans). Such a file of the person's turns the built-in book off on that map for both
-/// sides; one with only the throws /savethrow saved leaves it on.
+/// cs_bot_ls_plans.cpp HasPlans). Such a file of the person's turns the built-in book off on that map for the sides
+/// it has plans for (format::plan_sides), or for both sides with `replace both`; one with only the throws /savethrow
+/// saved leaves it on.
 pub(crate) fn has_plans(text: &str) -> bool {
     text.lines().any(|l| matches!(l.split_whitespace().next(), Some("plan" | "book")))
 }
@@ -194,8 +208,13 @@ pub(crate) fn builtin(game: &crate::game::Game, map: &str, version: Option<&str>
     let style = crate::app_api::effective(game, &mode, "gm_botstyle").unwrap_or_else(|| "1".into());
     let plans_off = crate::app_api::effective(game, &mode, "bot_ls_plans").is_some_and(|v| v.trim() == "0");
     let own_path = read_path(game, map);
-    let own = std::fs::metadata(&own_path).ok().filter(|m| m.len() <= format::MAX_FILE as u64).and_then(|_| std::fs::read(&own_path).ok()).is_some_and(|b| has_plans(&String::from_utf8_lossy(&b)));
-    let mut v = json!({"map": map, "kind": "none", "style": style, "playing": "none", "plansOff": plans_off, "own": own});
+    let own_text = std::fs::metadata(&own_path).ok().filter(|m| m.len() <= format::MAX_FILE as u64).and_then(|_| std::fs::read(&own_path).ok()).map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
+    let own = has_plans(&own_text);
+    let (own_t, own_ct, both) = format::plan_sides(&own_text);
+    let mut v = json!({"map": map, "kind": "none", "style": style, "playing": "none", "plansOff": plans_off, "own": own,
+        "ownSides": {"t": own && own_t, "ct": own && own_ct}, "replace": if both { "both" } else { "sides" }});
+    // (each side's built-in plans as they'd play with none of one's own: shipped, by the bot style, beside the map)
+    let mut offers = (false, false);
     if era::proven_maps(&game_id).contains(&map) {
         let (t, ct) = era::proven_sides(map).unwrap_or((false, false));
         let mut versions = serde_json::Map::new();
@@ -214,16 +233,37 @@ pub(crate) fn builtin(game: &crate::game::Game, map: &str, version: Option<&str>
         v["of"] = json!(era::cz_map(map).map(|c| c.of));
         v["sides"] = json!({"t": t, "ct": ct});
         v["versions"] = Value::Object(versions);
+        let playing = era_version_for(&style);
+        let there = installed.get(playing).and_then(Value::as_bool).unwrap_or(false);
+        offers = (t && there, ct && there);
         v["installed"] = Value::Object(installed);
-        v["playing"] = json!(era_version_for(&style));
+        v["playing"] = json!(playing);
     } else if let Some((_, text)) = modebooks::BOOKS.iter().find(|(m, _)| *m == map) {
         if let Ok((book, _)) = format::parse(text) {
+            let there = game.dir.join(modebooks::file_name(map)).is_file();
+            let (t, ct, _) = format::plan_sides(text);
+            offers = (t && there, ct && there);
             v["kind"] = json!("mode");
-            v["installed"] = json!({"mode": game.dir.join(modebooks::file_name(map)).is_file()});
+            v["installed"] = json!({"mode": there});
             v["mode"] = plans_and_books(&book);
             v["playing"] = json!("mode");
         }
     }
+    v["offers"] = json!({"t": offers.0, "ct": offers.1});
+    // what each side's bots play on this map now (the brain's ReadFile, a side at a time): "own" one's own plans,
+    // "builtin" the built-in ones, "none" no plans (plain bots)
+    let plays = |own_side: bool, offered: bool| {
+        if plans_off {
+            "none"
+        } else if own && own_side {
+            "own"
+        } else if offered && !(own && both) {
+            "builtin"
+        } else {
+            "none"
+        }
+    };
+    v["plays"] = json!({"t": plays(own_t, offers.0), "ct": plays(own_ct, offers.1)});
     v
 }
 
@@ -253,7 +293,7 @@ mod tests {
     use super::*;
 
     fn body(plans: Vec<Plan>) -> SaveBody {
-        SaveBody { plans, books: vec![], delete_throws: vec![], rename_throws: Default::default() }
+        SaveBody { plans, books: vec![], delete_throws: vec![], rename_throws: Default::default(), replace: None }
     }
 
     #[test]
@@ -331,6 +371,84 @@ mod tests {
         std::fs::write(&own, "lsp 1\nbook t pistol\n").unwrap();
         assert_eq!(builtin(&g, "de_dust2", None)["own"], true);
         assert!(!has_plans("lsp 1\n// plan t name=X\n") && has_plans("lsp 1\n  plan t name=X\n"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Per side (tacside-200): one's own plans for a side replace the built-in book only on that side, the other side
+    /// keeps it; `replace both` in the file turns it off for both (the brain's ReadFile, a side at a time)
+    #[test]
+    fn ones_own_plans_replace_the_builtin_book_a_side_at_a_time_unless_the_file_says_both() {
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-tactics-side-").unwrap();
+        let hl = dir.join("hl");
+        std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
+        let g = crate::game::Game::with_app_dir(&hl, "cstrike", &dir.join("app"));
+        std::fs::create_dir_all(&g.data).unwrap();
+        // Matchmaking plays the Main version, beside the map as setup puts it
+        std::fs::write(g.data.join("global.cfg"), "gm_botstyle \"2\"\n").unwrap();
+        for map in ["de_dust2", "de_mirage"] {
+            std::fs::write(g.dir.join(era::file_name_for(map, "era-main")), era::proven_text(map, era::MAIN).unwrap()).unwrap();
+        }
+        let plays = |map: &str| {
+            let v = builtin(&g, map, Some("main"));
+            (v["plays"]["t"].as_str().unwrap_or("?").to_string(), v["plays"]["ct"].as_str().unwrap_or("?").to_string())
+        };
+        let is = |a: &str, b: &str| (a.to_string(), b.to_string());
+        assert_eq!(plays("de_dust2"), is("builtin", "builtin"));
+        let v = builtin(&g, "de_dust2", None);
+        assert_eq!((&v["offers"], &v["ownSides"], v["replace"].as_str()), (&json!({"t": true, "ct": true}), &json!({"t": false, "ct": false}), Some("sides")));
+        // a T plan of one's own: T plays it, CT the built-in book
+        let own = g.dir.join("maps/de_dust2.lsp");
+        std::fs::write(&own, "lsp 1\nplan t name=Long\ngroup 5\nstop 1 2 3\n").unwrap();
+        assert_eq!(plays("de_dust2"), is("own", "builtin"));
+        let v = builtin(&g, "de_dust2", None);
+        assert_eq!((v["own"].as_bool(), &v["ownSides"]), (Some(true), &json!({"t": true, "ct": false})));
+        // a CT playbook line only: CT plays one's own (no plans: normal play), T the built-in book
+        std::fs::write(&own, "lsp 1\nbook ct pistol\n").unwrap();
+        assert_eq!(plays("de_dust2"), is("builtin", "own"));
+        // "replace both": the other side plays without plans
+        std::fs::write(&own, "lsp 1\nreplace both\nplan t name=Long\ngroup 5\nstop 1 2 3\n").unwrap();
+        assert_eq!(plays("de_dust2"), is("own", "none"));
+        assert_eq!(builtin(&g, "de_dust2", None)["replace"], "both");
+        // ...but only once there are plans: with only saved throws the book plays on both sides
+        std::fs::write(&own, "lsp 1\nreplace both\nthrow id=1 kind=smoke at=1,2,3 land=4,5,6 name=Mid\n").unwrap();
+        assert_eq!(plays("de_dust2"), is("builtin", "builtin"));
+        // a side that doesn't ship (de_mirage CT) plays without plans; a style with no book plays none
+        std::fs::write(g.dir.join("maps/de_mirage.lsp"), "lsp 1\nplan t name=Rush\ngroup 5\nstop 1 2 3\n").unwrap();
+        assert_eq!(plays("de_mirage"), is("own", "none"));
+        std::fs::write(&own, "lsp 1\nplan ct name=Stack\ngroup 5\nstop 1 2 3\n").unwrap();
+        std::fs::write(g.data.join("global.cfg"), "gm_botstyle \"1\"\n").unwrap();
+        assert_eq!(plays("de_dust2"), is("none", "own"));
+        // Bots use tactics off: no plans at all
+        std::fs::write(g.data.join("global.cfg"), "gm_botstyle \"2\"\nbot_ls_plans \"0\"\n").unwrap();
+        assert_eq!(plays("de_dust2"), is("none", "none"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The switch as the page saves it: `replace` writes the file's `replace both` line or takes it out, a save that
+    /// doesn't say keeps what the file has, the answer says it, and a word it doesn't know saves nothing
+    #[test]
+    fn the_replace_switch_saves_into_the_file_and_reads_back() {
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-tactics-replace-").unwrap();
+        let own = dir.join("maps").join("de_x.lsp");
+        std::fs::create_dir_all(own.parent().unwrap()).unwrap();
+        let plan = format::parse("lsp 1\nplan t name=A\ngroup 1\nstop 1 2 3\n").unwrap().0.plans;
+        let with = |r: Option<&str>| SaveBody { replace: r.map(String::from), ..body(plan.clone()) };
+        save_to(&own, &own, false, with(Some("both"))).unwrap();
+        let text = std::fs::read_to_string(&own).unwrap();
+        assert!(text.contains("\nreplace both\n") && format::plan_sides(&text) == (true, false, true), "{text}");
+        let r = read_file(&own).unwrap();
+        assert_eq!(answer(&own, &r)["replace"], "both");
+        // (the page's older self, or an agent that doesn't say: kept)
+        save_to(&own, &own, false, with(None)).unwrap();
+        assert_eq!(format::replace_of(&read_file(&own).unwrap().t), "both");
+        save_to(&own, &own, false, with(Some("sides"))).unwrap();
+        let text = std::fs::read_to_string(&own).unwrap();
+        assert!(!text.contains("replace") && answer(&own, &read_file(&own).unwrap())["replace"] == "sides", "{text}");
+        assert!(save_to(&own, &own, false, with(Some("ct"))).is_err());
+        assert_eq!(std::fs::read_to_string(&own).unwrap(), text);
+        // no plans left: the switch alone doesn't keep a file
+        save_to(&own, &own, false, SaveBody { replace: Some("both".into()), ..body(vec![]) }).unwrap();
+        assert!(!own.exists());
         let _ = std::fs::remove_dir_all(&dir);
     }
 
