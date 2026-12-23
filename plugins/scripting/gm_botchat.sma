@@ -567,6 +567,14 @@ new g_DeferLine[33], g_DeferIt[33][3], bool:g_DeferAll[33], g_IntentK = -1, g_In
 // when; the most specific one that fits wins. Per-line cooldowns, once-a-map lines, and
 // flags lines set for a while
 new Trie:g_LineAt, Trie:g_LineOnce, Trie:g_Flags
+// When each line was last said, by any bot, typed or on the mic (by its hash): the recent-lines list above counts
+// lines, so where bots talk a lot (deathmatch: a whiffed spray, a death, a kill every few seconds) 160 lines went by
+// in a few minutes and a line with a pool of its own came back as soon as it fell off (2.0 review: "stormtrooper
+// aim" over and over - every goofy bot's one goofy [whiff] line, half its picks). A longer line rests LINE_REST
+// whoever said it, then comes back slowly over LINE_FADE.
+new Trie:g_SaidAt
+#define LINE_REST 420.0
+#define LINE_FADE 1200.0
 new bool:g_Freeze, bool:g_RoundOver
 new g_PickCond[96], g_PickBase[LANG_LINE], g_PickScore     // the line pick_line chose last
 #define MAX_CANDIDATES 256
@@ -1015,6 +1023,7 @@ public plugin_init()
 	get_configsdir(g_CfgDir, charsmax(g_CfgDir))
 	g_Sections = TrieCreate()
 	g_LineAt = TrieCreate()
+	g_SaidAt = TrieCreate()
 	g_LineOnce = TrieCreate()
 	g_Flags = TrieCreate()
 	g_PlaceAt = TrieCreate()
@@ -4318,6 +4327,16 @@ line_hash(const text[])
 	return h ? h : 1
 }
 
+// Seconds since any bot said this line (g_SaidAt), -1.0 never this map
+Float:said_ago(h)
+{
+	new key[16], Float:at
+	num_to_str(h, key, charsmax(key))
+	if (!TrieGetCell(g_SaidAt, key, at))
+		return -1.0
+	return get_gametime() - at
+}
+
 bool:said_lately(h)
 {
 	for (new i = 0; i < RECENT; i++)
@@ -4540,9 +4559,16 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 		if (uses_state(raw[body]))
 			w *= 2.0
 		new bool:fresh = true
-		// short lines ("gg", "lol", "ns") come up all the time on a real server
-		if (strlen(raw[body]) > 6 && (said_lately(h) || bot_said(id, h)))
-			fresh = false
+		// short lines ("gg", "lol", "ns") come up all the time on a real server; a longer one rests a while whoever
+		// said it, then comes back slowly (g_SaidAt)
+		if (strlen(raw[body]) > 6)
+		{
+			new Float:ago = said_ago(h)
+			if (said_lately(h) || bot_said(id, h) || (ago >= 0.0 && ago < LINE_REST))
+				fresh = false
+			else if (ago >= 0.0 && ago < LINE_FADE)
+				w *= floatmax(0.1, (ago - LINE_REST) / (LINE_FADE - LINE_REST))
+		}
 		// (several bots answering one order: not all "ok"; "ok", "omw", "coming")
 		if (answer && equal(section, "r_req_", 6) && ack_lately(h))
 			fresh = false
@@ -4587,7 +4613,9 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 			else if (cs[k] >= tier)
 				restw += cw[k]
 		}
-		new Float:boost = (tier < best && top < 3 && topw > 0.0) ? floatmax(1.0, restw / topw) : 1.0
+		// (by how many lines it has: one line alone a quarter of the picks, two two fifths - half for a single line
+		// made it most of what a bot of that kind ever said there: "stormtrooper aim", 2.0 review)
+		new Float:boost = (tier < best && top < 3 && topw > 0.0) ? floatmax(1.0, restw / topw * float(top) / 3.0) : 1.0
 		new Float:total
 		for (new k = 0; k < cn; k++)
 		{
@@ -4696,6 +4724,9 @@ commit_line(id, const text[], const cond[])
 	}
 	g_Recent[g_RecentPos] = h
 	g_RecentPos = (g_RecentPos + 1) % RECENT
+	new hk[16]
+	num_to_str(h, hk, charsmax(hk))
+	TrieSetCell(g_SaidAt, hk, now)
 	new t = theme_of(text)
 	if (t >= 0)
 		g_ThemeAt[t] = now
@@ -9317,6 +9348,7 @@ bool:spot_last_words(bot)
 }
 
 // A bot's shot: ten in a row (no more than 3 s apart) with no hit is a whiffed spray
+new Float:g_WhiffNext[33]     // (a mode that respawns: this bot's next whiff line may come no sooner)
 
 public fw_shot(ent)
 {
@@ -9338,9 +9370,23 @@ whiff_check(id, Float:now)
 	if (g_WhiffAt[id] <= 0.0 || now - g_WhiffAt[id] > 15.0 || in_combat(id) || bot_target(id))
 		return
 	g_WhiffAt[id] = 0.0
+	// (where everyone respawns and sprays all game - deathmatch, Gun Game - a whiffed spray is every minute or two for
+	// each bot, and the lobby heard about someone's aim all the time: a bot may say it once in a while, the server one
+	// at a time, and less often)
+	new bool:respawns = dm_like() || !(g_ModeTraits & LSM_ROUNDS)
+	if (respawns)
+	{
+		static Float:anyNext
+		if (now < g_WhiffNext[id] || now < anyNext)
+			return
+		g_WhiffNext[id] = now + random_float(90.0, 180.0)
+		anyNext = now + random_float(25.0, 45.0)
+	}
 	new p = PERSONAS[g_Persona[id]]
 	// the hot-headed and the self-critical say it most, the quiet ones hardly
 	new Float:base = contain("stHuOk", fmt("%c", p)) != -1 ? 0.25 : contain("qLd", fmt("%c", p)) != -1 ? 0.02 : 0.08
+	if (respawns)
+		base *= 0.6
 	want(id, "whiff", 0, base, random_float(0.5, 2.0))
 }
 
