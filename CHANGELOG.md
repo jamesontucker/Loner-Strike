@@ -299,6 +299,7 @@ The full list:
 - For plugin makers: the Bot API (ls_bots.inc, docs/BOT-API.md).
 
 ### Hosting
+- Add one you already run: servers Loner-Strike set up on a Linux machine, from another computer or before a reinstall, are found there and added as they are. Remove from this computer only takes one off this computer's list and leaves it running.
 - Linux servers: an update that fails, or is cut off by the app closing or a reboot, is put back by sending the last good version again, and the server doesn't start on half-updated files.
 - Linux servers started unlisted (the default) or for LAN no longer restart about every 3.5 minutes (since 1.0.0, the watchdog took them for stuck).
 - Linux servers on Ubuntu 22.04 or Debian 12 start again: 1.0.0 to 1.1.0 put a Metamod build there that needs a newer system ("Couldn't get DLL API from ... metamod.so"). Setup now stops on a machine older than Ubuntu 22.04 or Debian 12, and says why.
@@ -327,6 +328,7 @@ The full list:
 - Settings › Downloads & features shows what each AI feature needs and what your computer will get, before anything downloads.
 - Steam Deck and small screens: the window fits the Deck's desktop at any scale and opens maximized, once. The Play page and the docs give a controller layout for the game, and tapping a text box opens Steam's keyboard. The app runs in Game Mode as a non-Steam game.
 - Linux and the Steam Deck are fully supported.
+- Help links on 27 pages open the matching part of the 2.0 docs.
 - The live voice model's download can be paused, resumed or canceled.
 - The radio, in the app and on the website, adds two stations from Generations, the Paris hip-hop station: 2000s rap and R&B, and throwback R&B.
 - Five more radio stations, in the app and on the website: 90s90s Eurodance, laut.fm Eurobeat, SomaFM Metal Detector, Radio Bob Metal and Radio Bob 2000s Rock. That makes 28.
