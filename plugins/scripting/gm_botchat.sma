@@ -4653,6 +4653,7 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 		g_AckNext = (g_AckNext + 1) % sizeof g_AckHash
 	}
 	fill_state(id, text, len)
+	cv_fill(text, len)
 	return true
 }
 
@@ -5329,6 +5330,8 @@ public task_say(task)
 		bot_type(id, text, team)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
+	// (who may be answering it: gm_botchat_convo.inc)
+	cv_note(id, text, g_PendSec[slot], voiced, team ? get_user_team(id) : 0, other, tag[0] != 0 && chain < MAX_CHAIN, g_PendRaw[slot])
 	g_LastSpoke = id
 	g_LastSpokeAt = get_gametime()
 	g_SpokeAt[id] = g_LastSpokeAt
@@ -5344,17 +5347,10 @@ public task_say(task)
 	if (!tag[0] && !chain && !g_PendRaw[slot] && !follow_up(id, other, g_PendSec[slot], team))
 		banter_back(id, other, g_PendSec[slot], team)
 
-	// someone answers: the one it was about if that's a bot (and can see it), else
-	// another bot (a teammate, for team chat)
+	// someone answers: the one it was about if that's a bot (and can see it), else another bot (a teammate, for team
+	// chat); a ">bt_" line is a thread of the bots' own (gm_botchat_convo.inc)
 	if (tag[0] && chain < MAX_CHAIN)
-	{
-		new who
-		if (other && is_user_bot(other) && other != id && (!team || get_user_team(other) == get_user_team(id)))
-			who = other
-		else
-			who = team ? any_bot_on(get_user_team(id), id) : any_bot(id)
-		want(who, fmt("r_%s", tag), id, 0.5, -1.0, chain + 1, team)
-	}
+		bt_next(id, other, tag, chain, team)
 }
 
 // Whether a line is free of slots nobody filled in (ls_placeholder.inc); false: not said, and the log says so
@@ -5850,7 +5846,45 @@ public task_idle_chatter()
 		return
 	new h
 	time(h)
-	want(any_bot(0), (h >= 0 && h < 5 && random_num(0, 1)) ? "late_night" : "idle", 0, 0.35, random_float(1.0, 4.0))
+	// (the mode's own talk now and then: a Gun Game level, the zone, a run's time - botchat-modes.ini)
+	new b = any_bot(0)
+	if (random_num(1, 100) <= 40 && b && want_mode_talk(b))
+		return
+	want(b, (h >= 0 && h < 5 && random_num(0, 1)) ? "late_night" : "idle", 0, 0.35, random_float(1.0, 4.0))
+}
+
+// The mode's own talk (botchat-modes.ini [mode_talk]: War3's ults and races, the infection, the warden, the build
+// phase...): every mode, the steered ones too (their freeze time has no [freeze_round]). True: a line was offered
+bool:want_mode_talk(b)
+{
+	if (!b || match_like() || !mode_talk_here())
+		return false
+	want(b, "mode_talk", 0, 0.7, random_float(2.0, 7.0))
+	return true
+}
+
+// Whether [mode_talk] has lines for this mode (the English ones: every language's are the same lines), once a map
+bool:mode_talk_here()
+{
+	static checked = -1
+	if (checked >= 0)
+		return checked == 1
+	checked = 0
+	new Array:list
+	if (!g_ModeId[0] || !TrieGetCell(g_Sections, "mode_talk", list))
+		return false
+	new raw[LANG_LINE], tok[48]
+	for (new i = 0, n = ArraySize(list); i < n && !checked; i++)
+	{
+		ArrayGetString(list, i, raw, charsmax(raw))
+		new bar = contain(raw, "|"), pos
+		if (bar > 0)
+			raw[bar] = 0
+		while (next_token(raw, pos, tok, charsmax(tok)))
+			if (equal(tok, "mode=", 5) && tok[5] && equal(g_ModeId, tok[5], strlen(tok[5])))
+				checked = 1
+	}
+	return checked == 1
 }
 
 public ev_newround()
@@ -5930,6 +5964,11 @@ public ev_newround()
 	// one), small talk, or the usual (gm_botchat 3: most rounds, often two topics)
 	static const FREEZE_PCT[] = { 0, 10, 22, 75 }
 	new lv = clamp(get_pcvar_num(g_pLevel), 0, 3)
+	// the mode's own talk at a round's start (a War3 ult ready, "build fast", "freeday pls warden"): a round in three
+	// or so at the usual level, most at Chatty, besides the freeze talk below
+	static const MODE_PCT[] = { 0, 12, 30, 55 }
+	if (random_num(1, 100) <= MODE_PCT[lv])
+		want_mode_talk(any_bot(0))
 	if (lv >= 3 && random_num(1, 100) <= 60)
 		set_task(random_float(7.0, 15.0), "task_more_small")
 	if (random_num(1, 100) <= FREEZE_PCT[lv])
@@ -8057,6 +8096,10 @@ you_bot(id, const msg[], bool:team = false)
 	b = g_AskBot[id]
 	if (b && b != id && is_user_connected(b) && now - g_AskAt[id] < 20.0)
 		return b
+	// (the one whose line theirs most likely answers: gm_botchat_convo.inc)
+	new bool:amb, k = cv_pick(id, msg, team, g_LineTyped, amb)
+	if (k >= 0 && !amb && cv_bot(k) != id)
+		return cv_bot(k)
 	// (whoever spoke last: a teammate, or someone on the other side only in all chat)
 	b = g_LastSpoke
 	if (b && b != id && is_user_connected(b) && is_user_bot(b) && now - g_LastSpokeAt < 8.0 && (get_user_team(b) == get_user_team(id) || !team))
@@ -8741,8 +8784,18 @@ bool:continue_thread(id, const msg[], const said[], to, bool:team)
 	if (banter_lines(id, bot) || banter_is(said))
 		chance = banter_calm(bot) ? 0.97 : 0.85
 	chance *= 0.6 + 0.4 * personality()
-	if (random_float(0.0, 1.0) > chance || !answer(bot, section, id, team, 0.0, false, true))
+	// (their answer to a line of this bot's: it answers - gm_botchat_convo.inc)
+	chance = cv_reply_chance(id, bot, chance)
+	if (random_float(0.0, 1.0) > chance)
 		g_ThreadBot[id] = 0
+	else if (!answer(bot, section, id, team, 0.0, false, true))
+	{
+		// (nothing fresh for what they said: the thread's own carry-on, else a plain answer - never left hanging)
+		new t[32]
+		thread_section(topic, t, charsmax(t))
+		if (!answer(bot, t, id, team, 0.0, false, true) && !answer(bot, "t_any", id, team, 0.0, false, true))
+			g_ThreadBot[id] = 0
+	}
 	return true
 }
 
@@ -20638,6 +20691,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// "what is pickle doing", "wheres pickle": a teammate says what that one's up to
 	if (mate_heard(id, msg, team))
 		return
+	// "what did you say", "huh", "say that again": the bot they just heard says it again (gm_botchat_convo.inc)
+	if (cv_again_heard(id, msg, to, team, typed))
+		return
 	// questions with real answers and things to do ("money?", "cover me", "go b"); not small talk
 	// that only sounds like one ("where are you guys from" isn't "where are you", "where
 	// everyone at" isn't "where are they")
@@ -20707,8 +20763,15 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (!said_lang && weak_section(section) && route_said(id, body, g_RouteWord[id], charsmax(g_RouteWord[])))
 		copy(section, charsmax(section), "r_mygo")
 	// answering the bot that was just talking to them (not a plan to the team naming a place: that is answered as an
-	// order, g9's Bog9 "some of you put mid with me" went to a thread and nobody answered)
-	if (!plan_is_order(id, msg, section, team) && continue_thread(id, msg, section, to, team))
+	// order, g9's Bog9 "some of you put mid with me" went to a thread and nobody answered); or one they just heard,
+	// to everyone or on the mic: the one their line fits best (gm_botchat_convo.inc)
+	new bool:plan = plan_is_order(id, msg, section, team)
+	if (!plan && cv_adopt(id, msg, section, to, team, typed))
+	{
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "me?")
+		return
+	}
+	if (!plan && continue_thread(id, msg, section, to, team))
 	{
 		trace_add(g_TrSection, charsmax(g_TrSection), section)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "thread")
@@ -21344,7 +21407,14 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 		json_field(body, charsmax(body), "topic", g_ThreadTopic[human])
 	// the mode, the round, how many are left each side, and the bot's own health, gun, money
 	if (g_ModeId[0])
+	{
 		json_field(body, charsmax(body), "mode", g_ModeId)
+		// (what the mode is played for: the app shows it as "mode info: ...")
+		new info[48]
+		model_mode_info(info, charsmax(info))
+		if (info[0])
+			json_field(body, charsmax(body), "mode_info", info)
+	}
 	if (g_JailMode)
 	{
 		new role[96]
@@ -21546,6 +21616,9 @@ ai_finish_in(bot, const said[], line, turn)
 		set_task(delay + random_float(1.5, 3.0), "task_story_heckle", 0, fmt("%d %d %d", bot, g_AiTeam[bot] ? 1 : 0, g_AiHuman[bot]), 24)
 	// a bot-to-bot exchange may go on: the other one answers back, less likely each time (gm_botchat 3)
 	new other = g_AiHuman[bot]
+	// (a thread of the bots' own: the other one may answer back - gm_botchat_convo.inc)
+	if (bt_model_more(bot, other, g_AiTeam[bot], delay))
+		return
 	if (equal(g_AiSection[bot], "r_banter") && model_fmt() >= 9 && lv >= 3 && is_user_connected(other) && is_user_bot(other))
 	{
 		new d = max(g_BanterDepth[bot], 1)
@@ -22126,6 +22199,32 @@ model_mode(out[], len)
 		copy(out, len, m)
 }
 
+// What the mode is played for, in a few words (40 bytes at most: the app shows an extra context key that long), for
+// the model's [game] line and the chat models' context: a mode's name alone ("br", "basebuilder", "deathrun") left
+// the model guessing, and its lines didn't fit the mode. "" for the CS modes it knows by name
+model_mode_info(out[], len)
+{
+	static const ID[][] = { "war3", "shero", "zombie", "zp5", "ze", "basebuilder", "jailbreak", "deathrun", "hns", "surf", "kreedz",
+		"gungame", "br_duo", "br_squads", "br", "soccerjam", "race", "deathrace", "knife", "grenadewar", "paintball", "awp", "scoutz",
+		"deagle", "pistols", "csdm_ffa", "csdm", "laststand", "fun", "practice" }
+	static const INFO[][] = { "races, skills, items, ultimates, xp", "superheroes with powers, levels, xp", "zombies infect humans, humans survive",
+		"zombie infection, nemesis and survivor", "humans run to the escape, zombies chase", "humans build bases, then zombies come",
+		"prisoners, guards, warden orders, lr", "one sets off traps, the rest run", "ts hide, cts seek with knives",
+		"surfing ramps, air control, no rounds", "climbing: timer and checkpoints", "a kill moves you up a gun, knife last",
+		"battle royale in pairs, revive your mate", "battle royale in squads of four", "loot, closing zone, last one standing",
+		"knife football, score goals", "race to the finish", "race, crates and death crates", "knives only", "he grenades only",
+		"one hit out, back when your killer dies", "awps only", "scouts only, low gravity", "deagles only", "pistols only",
+		"free for all, instant respawn", "instant respawn, pick your guns", "hold the base against waves", "fun maps, buttons, arenas",
+		"practice drills, no real game" }
+	out[0] = 0
+	for (new i = 0; i < sizeof ID; i++)
+		if (equal(g_ModeId, ID[i], strlen(ID[i])))
+		{
+			copy(out, len, INFO[i])
+			return
+		}
+}
+
 bool:model_zombie()
 {
 	return equal(g_ModeId, "zombie") || equal(g_ModeId, "zp5") || equal(g_ModeId, "ze") || equal(g_ModeId, "basebuilder")
@@ -22193,6 +22292,10 @@ model_game_line_now(out[], len)
 	copy(m, charsmax(m), map[us > 0 ? us + 1 : 0])
 	model_mode(mode, charsmax(mode))
 	formatex(out, len, "[game] %s %s", m, model_career() ? "career clan match" : mode)
+	new info[48]
+	model_mode_info(info, charsmax(info))
+	if (info[0] && !model_career())
+		add(out, len, fmt(" ^xC2;^xB7; %s", info))
 	new mr, mct, mt, mof
 	if (model_zombie())
 		add(out, len, fmt(" ^xC2;^xB7; humans %d - zombies %d ^xC2;^xB7; round %d", g_Score[2], g_Score[1], max(g_RoundNo, 1)))
@@ -22411,6 +22514,10 @@ model_game_static(out[], len)
 	copy(m, charsmax(m), map[us > 0 ? us + 1 : 0])
 	model_mode(mode, charsmax(mode))
 	formatex(out, len, "[game] %s %s", m, model_career() ? "career clan match" : mode)
+	new info[48]
+	model_mode_info(info, charsmax(info))
+	if (info[0] && !model_career())
+		add(out, len, fmt(" ^xC2;^xB7; %s", info))
 	new h
 	time(h)
 	if (h >= 0 && h < 5)
@@ -25211,6 +25318,7 @@ public cmd_filter()
 #include <gm_botchat_casual>
 #include <gm_botchat_places>
 #include <gm_botchat_banter>
+#include <gm_botchat_convo>
 
 // gm_botchat_parse "<line>": how a line said by voice is read (the orders' numbers, what and who for)
 public cmd_parse()
