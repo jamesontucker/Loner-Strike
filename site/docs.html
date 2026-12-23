@@ -151,6 +151,11 @@ code { font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(
 pre { background: #23271c; box-shadow: var(--sunken); padding: 12px 14px; border-radius: 2px; overflow-x: auto; margin: 10px 0 14px; }
 pre code { background: none; padding: 0; font-size: 14px; white-space: pre; overflow-wrap: normal; }
 .table { overflow-x: auto; }
+/* the Languages table: wide, scrolls sideways on small screens with the language column kept in view */
+.langs table { min-width: 940px; font-size: 16px; }
+.langs th, .langs td { padding-right: 12px; }
+.langs td:first-child, .langs th:first-child { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+.langs .native { display: block; color: var(--dim); font-size: 15px; font-weight: 500; }
 table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 17px; }
 th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid rgba(0,0,0,.2); vertical-align: top; }
 th { color: var(--faint); font-weight: 600; font-size: 15px; }
@@ -190,6 +195,10 @@ details.prov p { margin: 0; padding: 0 14px 12px; }
   .table td, .table th { display: block; border: 0; padding: 0; }
   .table td:first-child { margin-bottom: 2px; }
   .table thead { display: none; }
+  .table.langs tr { display: table-row; padding: 0; }
+  .table.langs td, .table.langs th { display: table-cell; padding: 6px 12px 6px 0; border-bottom: 1px solid rgba(0,0,0,.2); }
+  .table.langs td:first-child { margin-bottom: 0; }
+  .table.langs thead { display: table-header-group; }
 }
 /* a screenshot still to be taken (see the SCREENSHOT comment over it) */
 /* a screenshot still to come (docs/notes/SITE-SHOTLIST.md names each by data-shot): a quiet frame the picture's size */
@@ -285,7 +294,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p class="crumb">Get started</p>
   <h1>Getting started</h1>
   <p class="lead">Install in a few minutes, then <a href="#playing">play with bots</a>, start a <a href="#career">Career</a> (<a href="#career-guide">how to play</a>), <a href="#practice">practice</a>, <a href="#friends">play with friends</a>, <a href="#servers">run a server</a>, <a href="#first-weapon">make a weapon</a> or <a href="#tools">build something bigger</a>.</p>
-  <p>Coming from 1.1? See <a href="#whats-new">what's new</a>. Something not working? See <a href="#something-wrong">Something's wrong?</a></p>
+  <p>Coming from 1.1? See <a href="#whats-new">what's new</a>. Playing in another language? See <a href="#languages">what works in yours</a>. Something not working? See <a href="#something-wrong">Something's wrong?</a></p>
   <h2 id="requirements">What you need</h2>
   <ul>
     <li><b>Your own copy of Counter-Strike 1.6 or Condition Zero</b> (bring your own game: Loner-Strike never includes or downloads it). Copies from before Valve's 2013 update can't run the mods (<a href="#old-copy">why</a>).</li>
@@ -452,7 +461,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <span class="alias" id="new-12-languages"></span>
   <h2 id="new-20-languages">Languages</h2>
   <ul>
-    <li>The app in <a href="#language">45 languages</a>, and the game's menus follow</li>
+    <li>The app in 45 languages, and the game's menus follow in 38 of them (<a href="#languages">what works in each</a>)</li>
     <li>Bots chat and take orders in 38 languages, and some come from other countries</li>
     <li>Voice commands in 10 languages</li>
   </ul>
@@ -501,22 +510,11 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="live-pages">Before and during a game</h2>
   <p>Bots, Rules, Effects and Add-ons can be set before a game; kicking bots or restarting the round need one running. The top bar says what you're changing: <b>Your game</b>, or <b>Server:</b> and its name, with <b>Back to my game</b>.</p>
   <h2 id="language" data-keywords="language translation languages russian german spanish polish turkish ukrainian chinese latvian portuguese french italian arabic hebrew japanese korean hindi">Language</h2>
-  <p>Loner-Strike comes in 45 languages. Pick yours on setup's first screen or in <b>Settings › App</b>; <b>Automatic</b> follows your computer. The game's menus and messages follow it too.</p>
-  <div class="table"><table>
-    <thead><tr><th>What</th><th>Languages</th></tr></thead>
-    <tbody>
-      <tr><td>The app</td><td>45: Arabic, Armenian, Azerbaijani, Belarusian, Bulgarian, Croatian, Czech, Dutch, English, Estonian, Filipino, Finnish, French, Georgian, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kazakh, Korean, Latvian, Lithuanian, Malay, Mongolian, Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Romanian, Russian, Serbian (Latin), Simplified Chinese, Slovak, Spanish, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Uzbek, Vietnamese</td></tr>
-      <tr><td>Bots' chat and <a href="#orders">orders</a></td><td>38: all of the above except Arabic, Armenian, Georgian, Hebrew, Hindi, Persian and Thai</td></tr>
-      <tr><td><a href="#voice">Voice commands</a></td><td>10: English, German, Spanish, Latvian, Polish, Portuguese, Russian, Turkish, Ukrainian, Chinese</td></tr>
-      <tr><td><a href="#ai-conversation-needs">AI Conversation</a></td><td>English with Light; 8 with Full: English, German, Spanish, Portuguese (Brazil), Polish, Russian, Ukrainian, Simplified Chinese</td></tr>
-      <tr><td><a href="#bot-voices">Bot voices</a></td><td>English, plus native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese</td></tr>
-    </tbody>
-  </table></div>
+  <p>Loner-Strike comes in 45 languages. Pick yours on setup's first screen or in <b>Settings › App</b>; <b>Automatic</b> follows your computer. The game's menus and messages follow it too, in all but seven of them. <a href="#languages">Languages</a> has what works in each one: the game, bot chat, orders, bot voices and voice to text.</p>
   <ul>
     <li><b>Bots' language</b> and <b>Bots from elsewhere</b>, on the Bots page, set what bots speak. Bots from elsewhere makes some of them foreigners, like on a real pub server.</li>
     <li>A dedicated server has a <b>Server language</b> (Rules, Players), for players whose game doesn't say theirs.</li>
   </ul>
-  <p>The translations are new. See something odd? Tell us on <a href="/discord">Discord</a>.</p>
   <h2 id="shortcuts">Shortcuts</h2>
   <p><span class="kbd">Ctrl</span> <span class="kbd">1</span> to <span class="kbd">6</span> opens the six hubs; <span class="kbd">Ctrl</span> <span class="kbd">K</span> opens Jump to; <span class="kbd">Ctrl</span> <span class="kbd">,</span> opens Settings (<span class="kbd">Cmd</span> on a Mac).</p>
   <h2 id="phone">On your phone</h2>
@@ -546,6 +544,78 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Own pace can give one gentle nudge when your next night has waited three days.</li>
   </ul>
   <p>Linux: clicks work on desktops whose notifications take them (GNOME, KDE and most others); the tray needs libayatana-appindicator3. macOS asks once whether Loner-Strike may notify; if it's blocked, turn it on in System Settings › Notifications.</p>
+</section>
+
+<section class="topic" id="languages" data-group="Get started" data-keywords="language languages translation translated supported support localization voice text chat speak spoken mic microphone voice to text orders english native which">
+  <p class="crumb">Get started</p>
+  <h1>Languages</h1>
+  <p class="lead">What works in which language: the app, the game, bot chat, orders, bot voices and your mic. Pick your language in <a href="#language">Settings › App</a>.</p>
+  <p><b>Yes</b>: in that language. <b>English</b>: it works, but in English. <b>No</b>: not in that language (bots type instead of speaking).</p>
+  <div class="table langs">
+  <table id="language-table">
+    <thead><tr><th>Language</th><th>App</th><th>In-game menus and messages</th><th><a href="#bot-chat">Bot text chat</a></th><th><a href="#how-they-listen">Orders by phrase</a></th><th><a href="#commands">Orders in any wording</a> <!-- orders-ml: fill after noon --></th><th><a href="#bot-voices">Bots speak out loud</a></th><th><a href="#voice">Voice to text</a> (your mic)</th></tr></thead>
+    <tbody>
+      <tr id="lang-ar"><td><b>Arabic</b> <span class="native" lang="ar" dir="rtl">العربية</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-hy"><td><b>Armenian</b> <span class="native" lang="hy">Հայերեն</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-az"><td><b>Azerbaijani</b> <span class="native" lang="az">Azərbaycanca</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-be"><td><b>Belarusian</b> <span class="native" lang="be">Беларуская</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-bg"><td><b>Bulgarian</b> <span class="native" lang="bg">Български</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-zh-cn"><td><b>Chinese (Simplified)</b> <span class="native" lang="zh-CN">简体中文</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-zh-tw"><td><b>Chinese (Traditional)</b> <span class="native" lang="zh-TW">繁體中文</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-hr"><td><b>Croatian</b> <span class="native" lang="hr">Hrvatski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-cs"><td><b>Czech</b> <span class="native" lang="cs">Čeština</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-nl"><td><b>Dutch</b> <span class="native" lang="nl">Nederlands</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-en"><td><b>English (US)</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-et"><td><b>Estonian</b> <span class="native" lang="et">Eesti</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fil"><td><b>Filipino</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fi"><td><b>Finnish</b> <span class="native" lang="fi">Suomi</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fr"><td><b>French</b> <span class="native" lang="fr">Français</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>English</td></tr>
+      <tr id="lang-ka"><td><b>Georgian</b> <span class="native" lang="ka">ქართული</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-de"><td><b>German</b> <span class="native" lang="de">Deutsch</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-el"><td><b>Greek</b> <span class="native" lang="el">Ελληνικά</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-he"><td><b>Hebrew</b> <span class="native" lang="he" dir="rtl">עברית</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-hi"><td><b>Hindi</b> <span class="native" lang="hi">हिन्दी</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-hu"><td><b>Hungarian</b> <span class="native" lang="hu">Magyar</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-id"><td><b>Indonesian</b> <span class="native" lang="id">Bahasa Indonesia</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-it"><td><b>Italian</b> <span class="native" lang="it">Italiano</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>English</td></tr>
+      <tr id="lang-ja"><td><b>Japanese</b> <span class="native" lang="ja">日本語</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>English</td></tr>
+      <tr id="lang-kk"><td><b>Kazakh</b> <span class="native" lang="kk">Қазақша</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-ko"><td><b>Korean</b> <span class="native" lang="ko">한국어</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>English</td></tr>
+      <tr id="lang-lv"><td><b>Latvian</b> <span class="native" lang="lv">Latviešu</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No <!-- voices4 --></td><td>Yes, weak</td></tr>
+      <tr id="lang-lt"><td><b>Lithuanian</b> <span class="native" lang="lt">Lietuvių</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-ms"><td><b>Malay</b> <span class="native" lang="ms">Bahasa Melayu</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-mn"><td><b>Mongolian</b> <span class="native" lang="mn">Монгол</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fa"><td><b>Persian</b> <span class="native" lang="fa" dir="rtl">فارسی</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-pl"><td><b>Polish</b> <span class="native" lang="pl">Polski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No <!-- voices4 --></td><td>Yes</td></tr>
+      <tr id="lang-pt-br"><td><b>Portuguese (Brazil)</b> <span class="native" lang="pt-BR">Português (Brasil)</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-pt-pt"><td><b>Portuguese (Portugal)</b> <span class="native" lang="pt-PT">Português (Portugal)</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-ro"><td><b>Romanian</b> <span class="native" lang="ro">Română</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-ru"><td><b>Russian</b> <span class="native" lang="ru">Русский</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-sr"><td><b>Serbian (Latin)</b> <span class="native" lang="sr">Srpski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-sk"><td><b>Slovak</b> <span class="native" lang="sk">Slovenčina</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-es"><td><b>Spanish</b> <span class="native" lang="es">Español</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-sv"><td><b>Swedish</b> <span class="native" lang="sv">Svenska</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-th"><td><b>Thai</b> <span class="native" lang="th">ไทย</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-tr"><td><b>Turkish</b> <span class="native" lang="tr">Türkçe</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No <!-- voices4 --></td><td>Yes</td></tr>
+      <tr id="lang-uk"><td><b>Ukrainian</b> <span class="native" lang="uk">Українська</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No <!-- voices4 --></td><td>Yes</td></tr>
+      <tr id="lang-uz"><td><b>Uzbek</b> <span class="native" lang="uz">O‘zbekcha</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-vi"><td><b>Vietnamese</b> <span class="native" lang="vi">Tiếng Việt</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2 id="languages-notes" data-short="Notes">Notes on the table</h2>
+  <ul>
+    <li><b>Orders by phrase</b> are the phrases bots know in each language ("rush b", "follow me" and the like). <b>Orders in any wording</b> is the order model, which works out what you meant however you put it; it needs voice commands or <a href="#ai-conversation">AI Conversation</a> on. For now it reads English only. <!-- orders-ml: fill after noon --></li>
+    <li><b>Why some languages only type</b>: the voice model that makes bots' lines speaks ten languages (English, German, Spanish, French, Italian, Portuguese, Russian, Chinese, Japanese and Korean). In any other language its lines would come out garbled, so bots type them. Bots that chat in one of the ten get a voice from that language's own cast. With the voice pack alone they say only the lines the pack has; <a href="#live-lines">live lines</a> let them say anything.</li>
+    <li><b>Why seven languages are English in the game</b>: Counter-Strike 1.6 draws text one letter at a time. Arabic, Persian and Hebrew come out backwards (Arabic and Persian with the letters unjoined), Thai and Hindi marks land in the wrong place, and the game's fonts have no Georgian or Armenian letters. For these the app is translated, and the game, its menus and the bots use English.</li>
+    <li><b>Chinese, Japanese and Korean on Linux</b>: the Linux game client shows blanks or boxes for them, so there the game uses English. The app stays in your language.</li>
+    <li><b>Who answers in what</b>: each bot has a language of its own. It answers in the language you write in when it speaks it (its own, or English if it knows some); otherwise it answers in its own language, or now and then in broken English. <b>Bots' language</b> on the Bots page sets theirs, and <b>Bots from elsewhere</b> makes some of them come from other countries, like on a real pub server.</li>
+    <li><b>Portuguese and Chinese</b>: Brazil and Portugal each have their own app, game text, bot chat and phrases, and so do Simplified and Traditional Chinese. One Portuguese voice cast and one Chinese cast serve both. Chinese voice to text writes Simplified Chinese.</li>
+    <li><b>Voice to text is best in English</b>: in our tests English got nearly every order right. German and Russian got two in three or better, and Turkish, Portuguese, Ukrainian, Spanish, Polish and Chinese about half; the Small speech model helps Spanish, Polish, Ukrainian and Chinese most. Latvian got about one in four, so typing works better there. The test voices were harder to understand than a real player on a headset. In a language not marked Yes, speak English.</li>
+    <li><b>AI Conversation</b> has its own list: see <a href="#ai-conversation-needs">Light or Full</a>. In other languages bots use their written lines.</li>
+    <li><b>This website</b> is in English only.</li>
+  </ul>
+  <p>The translations are new. See something odd? Tell us on <a href="/discord">Discord</a>.</p>
 </section>
 
 <!-- ============ Play ============ -->
@@ -961,7 +1031,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ol>
   <h2 id="how-they-listen">How they listen</h2>
   <ul>
-    <li>Wording close to the examples works, in any of the <a href="#language">bots' 38 languages</a>.</li>
+    <li>Wording close to the examples works, in any of the <a href="#languages">bots' 38 languages</a>.</li>
     <li>Each decides by personality: a lurker may ignore "rush b". Want them to do as they're told? On the <b>Bots</b> page, set <b>Bots follow orders</b> to <b>Always</b>.</li>
     <li>A busy bot does it after the fight or passes it on. One that can't says why.</li>
     <li>They remember. Be rude and one may hold a grudge, until you say sorry.</li>
@@ -1025,7 +1095,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ul>
   <h2 id="voice-choice" data-short="Language and model" data-keywords="language speech model base small accuracy">Language and speech model</h2>
   <ul>
-    <li><b>Language you speak</b>: English, German, Spanish, Latvian, Polish, Portuguese, Russian, Turkish, Ukrainian or Chinese. <b>Automatic</b> follows the app's. In other languages, type to the bots instead.</li>
+    <li><b>Language you speak</b>: English, German, Spanish, Latvian, Polish, Portuguese, Russian, Turkish, Ukrainian or Chinese. <b>Automatic</b> follows the app's. In other languages, type to the bots instead (<a href="#languages">every language</a>).</li>
     <li><b>Speech model</b>: <b>Base</b> is fast and right for most. <b>Small</b> hears better over game noise but is about three times slower.</li>
   </ul>
   <h2 id="voice-privacy">Privacy</h2>
@@ -1097,7 +1167,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ol>
   <h2 id="bot-voices-how" data-short="How it sounds">How it sounds</h2>
   <ul>
-    <li><b>The voice pack</b>: 545 voices, kids to grandpas, including native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. A bot that chats in one of those languages gets a voice from its cast.</li>
+    <li><b>The voice pack</b>: 545 voices, kids to grandpas, including native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. A bot that chats in one of those languages gets a voice from its cast; in other languages bots type (<a href="#languages">every language</a>).</li>
     <li><b>One voice for good</b>: each bot keeps its voice, picked by its name, whether it's a man or a woman, its age and where it's from. No two bots on a server share one.</li>
     <li><b>Men and women</b> sets how many of the bots are women; it never swaps who is who.</li>
     <li><b>Every age</b>: kids, teens, adults and the odd grandpa or grandma gamer, each with a voice to match the age they mention in chat.</li>
@@ -1166,7 +1236,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Loner-Strike's lines: <b>Turn off</b>, or <b>Edit a copy</b> to turn one off and start your own from it.</li>
     <li><b>Add a line</b>: what the bot types (placeholders like the map or its hobby, team chat, a reply).</li>
     <li><b>Add a condition</b>: who says it (a kind of person, a trait, a hobby), what's going on (dead, a pistol round) and how often. <b>Who would say it</b> shows which regulars fit and how the line reads.</li>
-    <li><b>Lines in</b> picks a language: bots type in theirs, and each has its own lines.</li>
+    <li><b>Lines in</b> picks a language: bots type in theirs, and each has its own lines (<a href="#languages">the 38 languages</a>).</li>
   </ul>
   <p><b>Save</b> applies straight away. Your lines live in their own file (botchat-user.ini), so updates never touch them.</p>
 </section>
