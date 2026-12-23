@@ -5508,7 +5508,7 @@ fill_memory(id, other, text[], len)
 		if (other >= 1 && other <= MaxClients && is_user_connected(other))
 			short_name(other, nick, charsmax(nick))
 		else
-			copy(nick, charsmax(nick), "man")
+			lang_fmt(g_FillLang, "_fmt", "man", nick, charsmax(nick), "man")
 	}
 	replace_string(text, len, "{nickname}", nick)
 	new word[32]
@@ -5518,16 +5518,20 @@ fill_memory(id, other, text[], len)
 	replace_string(text, len, "{moment_map}", word)
 	static const KINDS[][] = { "clutch", "trade", "knife", "tk", "knifed", "rude", "kept", "broke" }
 	static const WORDS[][] = { "that clutch", "that trade", "that knife", "that tk", "that knife", "what u said", "that drop", "that drop u never gave" }
-	copy(word, charsmax(word), "that round")
+	// (the line's language says them its way: [_fmt] moment_<kind>, moment_round, when_<...> in its style.ini)
+	lang_fmt(g_FillLang, "_fmt", "moment_round", word, charsmax(word), "that round")
 	for (new i = 0; i < sizeof KINDS && has; i++)
 		if (equal(kind, KINDS[i]))
-			copy(word, charsmax(word), WORDS[i])
+			lang_fmt(g_FillLang, "_fmt", fmt("moment_%s", KINDS[i]), word, charsmax(word), WORDS[i])
 	replace_string(text, len, "{moment_kind}", word)
 	word[0] = 0
 	if (has && equal(kind, "clutch"))
 		formatex(word, charsmax(word), "1v%d", max(detail, 2))
 	replace_string(text, len, "{moment_detail}", word)
-	copy(word, charsmax(word), !has || days <= 0 ? "earlier" : days == 1 ? "yesterday" : days < 7 ? "the other day" : days < 14 ? "last week" : "a while back")
+	static const WHEN_KEY[][] = { "when_earlier", "when_yesterday", "when_other_day", "when_last_week", "when_while_back" }
+	static const WHEN_EN[][] = { "earlier", "yesterday", "the other day", "last week", "a while back" }
+	new w = !has || days <= 0 ? 0 : days == 1 ? 1 : days < 7 ? 2 : days < 14 ? 3 : 4
+	lang_fmt(g_FillLang, "_fmt", WHEN_KEY[w], word, charsmax(word), WHEN_EN[w])
 	replace_string(text, len, "{moment_when}", word)
 	replace_string(text, len, "{days}", fmt("%d", has ? days : 0))
 	trim(text)
