@@ -54,7 +54,7 @@
     "women": "Ayollar",
     "mix": "{{men}}% erkak, {{women}}% ayol",
     "saving": "Erkaklar va ayollar ulushi saqlanmoqda…",
-    "info": "Botlarning qanchasi ayol. Har bir bot ismiga qarab erkak yoki ayol bo‘ladi, har bir o‘yinda bir xil, ovozi va gapirishi ham shunga mos. Buni «Ayollar» tomonga surish botlarning ko‘prog‘ini ayol qiladi, lekin kim kimligini hech qachon almashtirmaydi. Kimligini aytib turgan ism (Queen, Dave) shundayligicha qoladi. O‘yindagi bot yangi ovozini keyingi kartada oladi. Career rejimining o‘z «Erkaklar va ayollar» sozlamasi bor, u «Career sozlamalari» bo‘limida."
+    "info": "Botlarning qanchasi ayol. Bot hech qachon almashmaydi, ovozi va gapirishi ham shunga mos. O‘zgarishlar keyingi kartadan kuchga kiradi. Career rejimining o‘z sozlamasi bor."
   },
   "talk": {
     "label": "Gapirish yoki yozish",

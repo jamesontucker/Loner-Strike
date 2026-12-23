@@ -54,7 +54,7 @@
     "women": "Žene",
     "mix": "{{men}} % muškaraca, {{women}} % žena",
     "saving": "Spremanje omjera muškaraca i žena…",
-    "info": "Koliko je botova žena. Svaki bot je muškarac ili žena prema imenu, isto u svakoj igri, a glas i način pisanja to prate. Pomicanje prema „Žene“ pretvara više botova u žene; nikad ne mijenja tko je tko. Ime koje govori tko je netko (Queen, Dave) to i zadržava. Bot koji je već u igri dobiva novi glas na sljedećoj mapi. Career ima svoju postavku „Muškarci i žene“, u „Postavke Career igre“."
+    "info": "Koliko je botova žena. Bot se nikad ne mijenja, a glas i način pisanja mu odgovaraju. Promjene vrijede od sljedeće mape. Career ima svoju postavku."
   },
   "talk": {
     "label": "Mikrofon ili chat",

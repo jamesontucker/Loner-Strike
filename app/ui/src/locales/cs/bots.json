@@ -54,7 +54,7 @@
     "women": "Ženy",
     "mix": "{{men}} % mužů, {{women}} % žen",
     "saving": "Ukládání poměru mužů a žen…",
-    "info": "Kolik botů jsou ženy. Každý bot je podle svého jména muž, nebo žena, v každé hře stejně, a podle toho má i hlas a způsob mluvy. Posunutím k „Ženy“ bude žen víc; nikdy to ale neprohodí, kdo je kdo. Jméno, které to prozrazuje (Queen, Dave), to zachová. Bot, který už je ve hře, dostane nový hlas od další mapy. Career má vlastní nastavení poměru mužů a žen v „Nastavení Career“."
+    "info": "Kolik botů jsou ženy. Bot se nikdy nezmění a hlas i způsob mluvy mu odpovídají. Změny platí od další mapy. Career má vlastní nastavení."
   },
   "talk": {
     "label": "Mluvit, nebo psát",

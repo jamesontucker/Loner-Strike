@@ -54,7 +54,7 @@
     "women": "Kvinnor",
     "mix": "{{men}} % män, {{women}} % kvinnor",
     "saving": "Sparar ”Män och kvinnor”…",
-    "info": "Hur många av bottarna som är kvinnor. Varje bot är man eller kvinna utifrån sitt namn, likadant i varje match, och rösten och sättet att prata följer med. Flyttar du reglaget mot ”Kvinnor” blir fler av bottarna kvinnor; det byter aldrig vem som är vem. Ett namn som säger vem någon är (Queen, Dave) behåller det. En bot som redan är med i matchen får sin nya röst på nästa bana. Career har en egen inställning, ”Andel kvinnor”, i Career-inställningarna."
+    "info": "Hur många av bottarna som är kvinnor. En bot byter aldrig, och rösten och sättet att prata passar ihop. Ändringar gäller från nästa bana. Career har en egen inställning."
   },
   "talk": {
     "label": "Prata eller skriva",

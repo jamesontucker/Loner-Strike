@@ -54,7 +54,7 @@
     "women": "Perempuan",
     "mix": "{{men}}% lelaki, {{women}}% perempuan",
     "saving": "Menyimpan tetapan lelaki dan perempuan…",
-    "info": "Berapa ramai bot ialah perempuan. Setiap bot ialah lelaki atau perempuan mengikut namanya, sama dalam setiap game, dan suara serta cara bercakapnya ikut sekali. Menggerakkan ini ke arah Perempuan menjadikan lebih ramai bot perempuan; ia tidak akan menukar siapa jadi siapa. Nama yang jelas menunjukkan siapa orangnya (Queen, Dave) kekal begitu. Bot yang sudah ada dalam game mendapat suara baharunya pada map seterusnya. Career ada tetapan “Lelaki dan perempuan” tersendiri, dalam Tetapan Career."
+    "info": "Berapa ramai bot ialah perempuan. Bot tidak pernah bertukar, dan suara serta cara bercakapnya sepadan. Perubahan berkuat kuasa mulai map seterusnya. Career ada tetapan tersendiri."
   },
   "talk": {
     "label": "Cakap atau taip",

@@ -54,7 +54,7 @@
     "women": "Devojke",
     "mix": "{{men}}% momaka, {{women}}% devojaka",
     "saving": "Čuvanje udela momaka i devojaka…",
-    "info": "Koliko botova su devojke. Svaki bot je momak ili devojka po imenu, isto u svakoj igri, a glas i način pričanja to prate. Pomeranje ka „Devojke“ pravi više devojaka među botovima; nikad ne menja ko je ko. Ime koje jasno kaže ko je neko (Queen, Dave) to zadržava. Bot koji je već u igri dobija novi glas na sledećoj mapi. Career ima svoje podešavanje za momke i devojke, u „Podešavanja Career igre“."
+    "info": "Koliko botova su devojke. Bot se nikad ne menja, a glas i način pričanja mu odgovaraju. Promene važe od sledeće mape. Career ima svoje podešavanje."
   },
   "talk": {
     "label": "Mikrofon ili čet",

@@ -54,7 +54,7 @@
     "women": "Perempuan",
     "mix": "{{men}}% laki-laki, {{women}}% perempuan",
     "saving": "Menyimpan setting laki-laki dan perempuan…",
-    "info": "Berapa banyak bot yang perempuan. Tiap bot laki-laki atau perempuan sesuai namanya, sama di setiap game, dan suara serta cara bicaranya mengikuti. Menggeser ini ke arah Perempuan membuat lebih banyak bot jadi perempuan; tidak pernah menukar siapa jadi siapa. Nama yang sudah jelas (Queen, Dave) tetap begitu. Bot yang sudah ada di game memakai suara barunya di map berikutnya. Career punya setting “Laki-laki ke perempuan” sendiri, di Pengaturan Career."
+    "info": "Berapa banyak bot yang perempuan. Bot tidak pernah berganti, dan suara serta cara bicaranya ikut sesuai. Perubahan berlaku mulai map berikutnya. Career punya setting sendiri."
   },
   "talk": {
     "label": "Bicara vs ketik",

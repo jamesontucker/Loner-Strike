@@ -54,7 +54,7 @@
     "women": "Femei",
     "mix": "{{men}}% bărbați, {{women}}% femei",
     "saving": "Se salvează proporția bărbați-femei…",
-    "info": "Câți dintre boți sunt femei. Fiecare bot e bărbat sau femeie după nume, la fel în fiecare joc, iar vocea și felul în care vorbește se potrivesc. Dacă muți spre Femei, mai mulți boți devin femei; nu se inversează niciodată cine e cine. Un nume care spune cine e cineva (Queen, Dave) păstrează asta. Un bot care e deja în joc primește vocea nouă la harta următoare. Career are propria setare „Bărbați și femei”, în Setările Career-ului."
+    "info": "Câți dintre boți sunt femei. Un bot nu se schimbă niciodată, iar vocea și felul în care vorbește se potrivesc. Schimbările se aplică de la harta următoare. Career are propria setare."
   },
   "talk": {
     "label": "Vorbit sau scris",

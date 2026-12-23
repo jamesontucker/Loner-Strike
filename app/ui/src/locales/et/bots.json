@@ -54,7 +54,7 @@
     "women": "Naised",
     "mix": "Mehi {{men}}%, naisi {{women}}%",
     "saving": "Meeste ja naiste jaotuse salvestamine…",
-    "info": "Kui suur osa bottidest on naised. Iga bot on nime järgi mees või naine, igas mängus sama, ja selle järgi käivad ka hääl ja kõnemaneer. Liuguri nihutamine naiste poole teeb rohkem botte naisteks; see ei vaheta kunagi, kes on kes. Nimi, mis ütleb, kes keegi on (Queen, Dave), jääb selliseks. Juba mängus olev bot saab uue hääle järgmisel kaardil. Career-režiimil on Career-seadetes oma seade „Mehed – naised“."
+    "info": "Kui suur osa bottidest on naised. Bot ei vahetu kunagi ning hääl ja kõnemaneer sobivad sellega. Muudatused kehtivad järgmisest kaardist. Career-režiimil on oma seade."
   },
   "talk": {
     "label": "Räägib või kirjutab",

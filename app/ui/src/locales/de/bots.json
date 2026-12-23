@@ -54,7 +54,7 @@
     "women": "Frauen",
     "mix": "{{men}} % Männer, {{women}} % Frauen",
     "saving": "Speichert Männer und Frauen…",
-    "info": "Wie viele der Bots Frauen sind. Jeder Bot ist über seinen Namen ein Mann oder eine Frau, in jedem Spiel gleich, und Stimme und Redeweise passen dazu. Schiebst du den Regler Richtung Frauen, werden mehr Bots Frauen; wer wer ist, wird dabei nie vertauscht. Ein Name, der klar sagt, wer jemand ist (Queen, Dave), bleibt dabei. Ein Bot, der schon im Spiel ist, bekommt seine neue Stimme mit der nächsten Map. Career hat eine eigene Einstellung „Männer und Frauen“ in den Career-Einstellungen."
+    "info": "Wie viele der Bots Frauen sind. Ein Bot wechselt nie, und Stimme und Redeweise passen dazu. Änderungen gelten ab der nächsten Map. Career hat eine eigene Einstellung."
   },
   "talk": {
     "label": "Reden oder tippen",

@@ -54,7 +54,7 @@
     "women": "Qadınlar",
     "mix": "{{men}}% kişi, {{women}}% qadın",
     "saving": "Kişi və qadın payı yadda saxlanılır…",
-    "info": "Botların neçəsi qadındır. Hər bot adına görə kişi və ya qadındır, hər oyunda eyni, səsi və danışığı da buna uyğundur. Bunu «Qadınlar» tərəfə çəkdikcə botların çoxu qadın olur; kimin kim olduğu heç vaxt dəyişmir. Kim olduğunu deyən ad (Queen, Dave) bunu saxlayır. Artıq oyunda olan bot yeni səsini növbəti xəritədə alır. Career rejiminin «Career ayarları» bölməsində öz «Kişilər və qadınlar» ayarı var."
+    "info": "Botların neçəsi qadındır. Bot heç vaxt dəyişmir, səsi və danışığı da ona uyğundur. Dəyişikliklər növbəti xəritədən qüvvəyə minir. Career rejiminin öz ayarı var."
   },
   "talk": {
     "label": "Danış və ya yaz",
