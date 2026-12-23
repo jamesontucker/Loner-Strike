@@ -3581,9 +3581,31 @@ public client_putinserver(id)
 		client_cmd(id, "setinfo _lsclaim ^"^"")
 	ls_fix_game_lang(id)
 	if (!is_user_bot(id))
+		clean_client_state(id)
+	if (!is_user_bot(id))
 		set_task(8.0, "task_hint", id + TASK_HINT)
 	else if (!g_BotHams && get_cvar_pointer("bot_quota"))
 		set_task(0.1, "task_bot_hams", id)
+}
+
+// A mode switch is a map change: every plugin starts again, base.cfg puts every mode's cvars
+// back and the game resends its weapon list (signon). What lives on in the game client itself
+// is put back here, for every mode (this plugin is always loaded). The fog: Battle Royale's
+// drop and storm haze (gm_components' Fog message) stayed when the next map has no env_fog of
+// its own (a map with one gets its fog from the game right after this). The slot-5 healing
+// items' HUD entries are gm_components' own to keep clean (W3_HEAL_HUDID: only ids the game
+// resends at every map change, or 2, which no item sets).
+clean_client_state(id)
+{
+	static msgFog
+	if (!msgFog)
+		msgFog = get_user_msgid("Fog")
+	if (msgFog <= 0 || engfunc(EngFunc_FindEntityByString, -1, "classname", "env_fog") > 0)
+		return
+	message_begin(MSG_ONE, msgFog, _, id)
+	for (new i = 0; i < 7; i++)
+		write_byte(0)
+	message_end()
 }
 
 // ---------------------------------------------------------------------------
