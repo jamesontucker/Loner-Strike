@@ -7,7 +7,6 @@
 // altogether is put back by its button (POST /api/setup/owner-rights, backed up first); a line the
 // player switched off or changed is only said, never touched. (Discord, 2026-12-22: no owner
 // permission in their own game after reinstalling.)
-import { useState } from "react";
 import { postJson, useActions } from "../api";
 import { gameTitle } from "../games";
 import { serverText, useT } from "../i18n";
@@ -21,7 +20,6 @@ export function ForeignBots({ app }: { app: AppInfo | null }) {
   const { t } = useT("setup");
   const { run, busy } = useActions();
   const toast = useToast();
-  const [done, setDone] = useState<string[]>([]);
   const g = app?.game;
   const f = g?.foreign_bots;
   const o = g?.owner_rights;
@@ -33,13 +31,13 @@ export function ForeignBots({ app }: { app: AppInfo | null }) {
       const path = PATHS[what];
       const r = await postJson<Reply>(path, { hl: g.hl, game: g.id }).catch((): Reply => ({ ok: false, error: t("brain.unreachable") }));
       if (!r.ok) return toast(r.error ? serverText(r) : t("brain.failed"), true);
-      setDone((d) => [...d, r.message ? serverText(r, "message") : t("brain.done")]);
+      // (a toast: this box goes once app info says all is well again)
+      toast(r.message ? serverText(r, "message") : t("brain.done"));
       reloadAppInfo();
     }, what === "owner" ? t("foreign.ownerBusy") : t("brain.replacing"));
   const missing = o?.users === "missing" || o?.admin === "missing";
   return (
     <>
-      {done.map((d) => <p key={d} className="other-brain ok" role="status">{d}</p>)}
       {o && (
         <div className="other-brain" role="group" aria-label={t("foreign.ownerTitle")} data-foreign="owner">
           <p>

@@ -10,6 +10,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import { open } from "./app-fakes";
 
+// (the app keeps the name on one line: Loner-\u2060Strike)
+const L = (text: string, whole = false) => {
+  const re = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/Loner-Strike/g, "Loner-\u2060?Strike");
+  return new RegExp(whole ? `^${re}$` : re);
+};
+
 const shot = async (page: Page, name: string) => {
   if (!process.env.LS_SHOTS) return;
   await page.waitForTimeout(300);
@@ -76,19 +82,19 @@ test("Play says another bot brain and a bot pack's files are in, and puts Loner-
   });
   const brain = page.locator('[data-foreign="brain"]');
   const files = page.locator('[data-foreign="files"]');
-  await expect(brain).toContainText("the bots won't have Loner-Strike's brain.");
-  await expect(brain).toContainText("isn't Loner-Strike's");
+  await expect(brain).toContainText(L("the bots won't have Loner-Strike's brain."));
+  await expect(brain).toContainText(L("isn't Loner-Strike's"));
   await expect(files).toContainText("BotProfile.db, BotChatter.db");
   await expect(files).toContainText("the pack's files are backed up first");
   await shot(page, "play-foreign");
 
   foreign = { brain: false, files: FOREIGN.files };
-  await brain.getByRole("button", { name: "Use Loner-Strike's", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "now has Loner-Strike's bot brain" })).toBeVisible();
+  await brain.getByRole("button", { name: L("Use Loner-Strike's", true) }).click();
+  await expect(page.getByText(L("now has Loner-Strike's bot brain")).first()).toBeVisible();
   await expect(brain).toHaveCount(0);
   foreign = null;
-  await files.getByRole("button", { name: "Use Loner-Strike's bot files" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "has Loner-Strike's bot files again" })).toBeVisible();
+  await files.getByRole("button", { name: L("Use Loner-Strike's bot files") }).click();
+  await expect(page.getByText(L("has Loner-Strike's bot files again")).first()).toBeVisible();
   await expect(files).toHaveCount(0);
   expect(posts.filter(([p]) => p.startsWith("/api/setup/use-our-"))).toEqual([
     ["/api/setup/use-our-brain", { hl: "/fake", game: "cstrike" }],
@@ -103,11 +109,11 @@ test("Mods says it too, and nothing is said when all is Loner-Strike's", async (
   await expect(page.locator('[data-foreign="brain"]')).toBeVisible();
   await expect(page.locator('[data-foreign="files"]')).toHaveCount(0);
   // (above the Repair panel)
-  await expect(page.getByText("Repair Loner-Strike", { exact: true })).toBeVisible();
+  await expect(page.getByText(L("Repair Loner-Strike", true))).toBeVisible();
   await shot(page, "mods-foreign");
   foreign = null;
   await page.reload();
-  await expect(page.getByText("Repair Loner-Strike", { exact: true })).toBeVisible();
+  await expect(page.getByText(L("Repair Loner-Strike", true))).toBeVisible();
   await expect(page.locator("[data-foreign]")).toHaveCount(0);
 });
 
@@ -131,7 +137,7 @@ test("Play says the host lost their owner rights, and puts back only what's miss
   await shot(page, "play-owner");
   owner = null;
   await box.getByRole("button", { name: "Put back my owner rights" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Put it back. Restart the map." })).toBeVisible();
+  await expect(page.getByText("Put it back. Restart the map.").first()).toBeVisible();
   await expect(box).toHaveCount(0);
   expect(posts.filter(([p]) => p === "/api/setup/owner-rights")).toEqual([["/api/setup/owner-rights", { hl: "/fake", game: "cstrike" }]]);
   expect(errors).toEqual([]);
@@ -141,7 +147,7 @@ test("a line the player switched off is explained, with no button", async ({ pag
   await page.addInitScript(() => localStorage.setItem("ls.careerHint", "1"));
   await open(page, { section: "play", handle: (path) => (path === "/api/app" ? appWith(null, { users: "changed", admin: "off" }) : undefined) });
   const box = page.locator('[data-foreign="owner"]');
-  await expect(box).toContainText("changed by hand, so Loner-Strike leaves it alone");
+  await expect(box).toContainText(L("changed by hand, so Loner-Strike leaves it alone"));
   await expect(box).toContainText("Remove the ; in addons/amxmodx/configs/plugins.ini");
   await expect(box.getByRole("button")).toHaveCount(0);
   await shot(page, "play-owner-theirs");
