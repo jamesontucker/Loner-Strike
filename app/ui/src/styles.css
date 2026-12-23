@@ -2686,6 +2686,8 @@ html.overlay body { background: var(--bg); }
 .trail-switch .name { display: inline-flex; align-items: center; gap: 4px; }
 .trail-switch.compact { margin: 0 0 0 auto; gap: 6px; font-family: var(--text); font-size: 12px; cursor: default; }
 .trail-switch.compact .seg button { min-height: 0; height: 22px; padding: 0 8px; font-size: 12px; }
+.trail-switch.compact .name { color: var(--bone-dim); }
+.trail-switch.compact .name svg { display: block; }
 
 /* ---- 2.0: the sidebar's hubs (HubNav.tsx, hubs.ts) ------------------------------------- */
 .jump-btn {

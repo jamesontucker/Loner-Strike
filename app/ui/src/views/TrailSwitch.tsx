@@ -4,6 +4,7 @@
 // for that player (the plugin keeps the newer of the two). Off by default, on in Career nights and
 // Practice: with no game, Career's switch shows on until someone has chosen (the setting's "own").
 import { useEffect, useState } from "react";
+import { Icon } from "../icons";
 import { cmd, getJson, postJson, useActions } from "../api";
 import { serverText, useT } from "../i18n";
 import { useGameState } from "../queries";
@@ -63,11 +64,19 @@ export function TrailSwitch({ compact, career }: { compact?: boolean; career?: b
       t("trail.saving"),
     );
   return (
-    <div className={compact ? "trail-switch compact" : "trail-switch"}>
-      <span className="name">
-        {t("trail.name")}
-        {!compact && <Info text={t("trail.info")} />}
-      </span>
+    <div className={compact ? "trail-switch compact" : "trail-switch"} title={compact ? t("trail.name") : undefined}>
+      {compact ? (
+        // (the overlay's bar: the trail's icon, its name for screen readers and as the tooltip, so the bar stays one line)
+        <span className="name">
+          <Icon name="trail" size={16} />
+          <span className="sr-only">{t("trail.name")}</span>
+        </span>
+      ) : (
+        <span className="name">
+          {t("trail.name")}
+          <Info text={t("trail.info")} />
+        </span>
+      )}
       <Segmented label={t("trail.name")} values="0 1" labels={[t("trail.off"), t("trail.on")]} current={value === "0" ? "0" : "1"} disabled={busy(key)} onPick={(v) => v !== value && set(v)} />
       {busy(key) && (
         <span className="muted" role="status">
