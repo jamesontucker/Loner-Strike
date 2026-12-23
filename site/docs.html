@@ -621,14 +621,12 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </div>
   <h2 id="languages-notes" data-short="Notes">Notes on the table</h2>
   <ul>
-    <li><b>Orders by phrase</b> are the phrases bots know in each language ("rush b", "follow me" and the like). <b>Orders in any wording</b> is the order model, which works out what you meant however you put it; it needs voice commands or <a href="#ai-conversation">AI Conversation</a> on. For now it reads English only. <!-- orders-ml: fill after noon --></li>
-    <li><b>Why some languages only type</b>: the voice model that makes bots' lines speaks ten languages (English, German, Spanish, French, Italian, Portuguese, Russian, Chinese, Japanese and Korean). In any other language its lines would come out garbled, so bots type them. Bots that chat in one of the ten get a voice from that language's own cast. With the voice pack alone they say only the lines the pack has; <a href="#live-lines">live lines</a> let them say anything.</li>
-    <li><b>Why seven languages are English in the game</b>: Counter-Strike 1.6 draws text one letter at a time. Arabic, Persian and Hebrew come out backwards (Arabic and Persian with the letters unjoined), Thai and Hindi marks land in the wrong place, and the game's fonts have no Georgian or Armenian letters. For these the app is translated, and the game, its menus and the bots use English.</li>
-    <li><b>Chinese, Japanese and Korean on Linux</b>: the Linux game client shows blanks or boxes for them, so there the game uses English. The app stays in your language.</li>
-    <li><b>Who answers in what</b>: each bot has a language of its own. It answers in the language you write in when it speaks it (its own, or English if it knows some); otherwise it answers in its own language, or now and then in broken English. <b>Bots' language</b> on the Bots page sets theirs, and <b>Bots from elsewhere</b> makes some of them come from other countries, like on a real pub server.</li>
-    <li><b>Portuguese and Chinese</b>: Brazil and Portugal each have their own app, game text, bot chat and phrases, and so do Simplified and Traditional Chinese. One Portuguese voice cast and one Chinese cast serve both. Chinese voice to text writes Simplified Chinese.</li>
-    <li><b>Voice to text is best in English</b>: in our tests English got nearly every order right. German and Russian got two in three or better, and Turkish, Portuguese, Ukrainian, Spanish, Polish and Chinese about half; the Small speech model helps Spanish, Polish, Ukrainian and Chinese most. Latvian got about one in four, so typing works better there. The test voices were harder to understand than a real player on a headset. In a language not marked Yes, speak English.</li>
-    <li><b>AI Conversation</b> has its own list: see <a href="#ai-conversation-needs">Light or Full</a>. In other languages bots use their written lines.</li>
+    <li><b>Orders in any wording</b> understands what you mean however you put it; <b>orders by phrase</b> knows set phrases like "rush b". For now it reads English only. <!-- orders-ml: fill after noon --></li>
+    <li><b>No spoken voice?</b> Bots type their lines instead.</li>
+    <li><b>English in game:</b> the game can't draw these languages' letters, so the app is translated and the game uses English.</li>
+    <li><b>Linux:</b> Chinese, Japanese and Korean show English in the game.</li>
+    <li><b>Portuguese and Chinese:</b> both versions of each have their own text; they share one voice cast.</li>
+    <li><b>Voice to text</b> works best in English; in some languages typing works better.</li>
   </ul>
   <p>The translations are new. See something odd? Tell us on <a href="/discord">Discord</a>.</p>
 </section>
