@@ -359,10 +359,17 @@ pub fn mod_target(line: &str) -> Option<String> {
 /// console's suggestions, the names in what AI agents read).
 pub const SECRET_WORDS: &[&str] = &["password", "passwd", "rcon", "token", "secret", "webhook", "apikey"];
 
+/// Settings whose names look like a password's by the rules below but are plain switches: the
+/// brain's ZE ladder switch (pass = go past each other on a ladder).
+pub const NOT_SECRET: &[&str] = &["bot_ls_ze_zombie_ladder_pass"];
+
 /// Settings that are keys or passwords, never set by a helper anywhere. For something known to be
 /// a setting's name: broad, so one nobody thought of is kept too. (In a text: `secret_name`.)
 pub fn secret_setting(cvar: &str) -> bool {
     let c = cvar.to_ascii_lowercase();
+    if NOT_SECRET.contains(&c.as_str()) {
+        return false;
+    }
     SECRET_WORDS.iter().chain(&["downloadurl", "fastdl", "ai_url", "_key", "sql_"]).any(|w| c.contains(w)) || c.ends_with("_pass") || c.contains("_pass_") || c == "sv_lan"
 }
 
@@ -371,6 +378,9 @@ pub fn secret_setting(cvar: &str) -> bool {
 /// write (password, SecretAgent), nor a map (zm_secret_lab, de_secret).
 pub fn secret_name(word: &str) -> bool {
     let c = word.to_ascii_lowercase();
+    if NOT_SECRET.contains(&c.as_str()) {
+        return false;
+    }
     if ["sv_lan", "gm_fastdl", "gm_ai_url", "adminpassword", "serverpassword", "joinpassword", "proxypassword", "spectatorpassword"].contains(&c.as_str()) || c.contains("downloadurl") {
         return true;
     }
@@ -494,6 +504,9 @@ quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x", "user Bo
         assert_eq!(mod_target("amx_kick valve_1:0:9 afk"), Some("VALVE_1:0:9".into()));
         assert_eq!(mod_target("amx_kick VALVE_ID_LAN"), None);
         assert!(secret_setting("amx_sql_pass") && !secret_setting("wc3_cham_passive"));
+        // (the brain's ZE ladder switch ends in _pass but is a switch; a made-up one still counts)
+        assert!(!secret_setting("bot_ls_ze_zombie_ladder_pass") && !secret_name("bot_ls_ze_zombie_ladder_pass"));
+        assert!(secret_setting("bot_ls_ze_admin_pass") && secret_name("bot_ls_ze_admin_pass"));
         assert!(console_line(m, "banid 0 STEAM_0:1:1").is_err(), "for good: admins only");
         assert!(console_line(m, "amx_ban bob 99999").is_err() && console_line(m, "amx_ban bob").is_err());
         assert!(console_line(m, "amx_gag STEAM_0:1:3 60 chat").is_ok() && console_line(m, "amx_gag STEAM_0:1:3 0").is_err(), "mutes until removed: admins only");
