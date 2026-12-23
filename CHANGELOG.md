@@ -12,7 +12,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Force-buys, saves and retakes the way 1.6 teams played them
 - Bots hear and notice like people, and dark corners hide you
 - Snipers wait for the shot, and an enemy AWP gets called out
-- Tactics: plans for your bots, plus era playbooks from real matches on 18 classic maps
+- Tactics: plans for your bots, plus era playbooks from real matches on 18 classic maps to copy and make your own
 - Callers read the round, and CTs rotate and retake together
 - Bots swim and ride trains and lifts, and no longer climb walls or take deadly falls
 
@@ -31,6 +31,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Bot voices: 545 voices of every age, kids to grandpas, in 10 languages
 - Spoken answers in about 2 seconds, and live lines so a bot can say anything
 - Bots remember you, and bot friends come along to any game
+- Talk back to a bot and it keeps the conversation going, and bots talk about the mode you're playing
 - Mic spammers, if you want them: music and sound clips, like old pubs
 
 ### Career
@@ -38,6 +39,8 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Quick start, or take over a clan, build one from tryouts, or bring a roster
 - Three ways to play a night: call it, play under a bot caller, or coach
 - The Locker room and a living world: players who talk, argue, get poached and remember
+- The Locker room is real IRC: @nick, private messages and Tab completion, and the league forum is busy every week
+- How to play: the full Career guide, from Career's Help
 - Your five on a 3D stage, a plan trail on the floor, and Ask the coach about any round
 - Co-op: up to four friends join your clan
 
@@ -80,7 +83,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Voice commands in 10 languages
 
 ### Fixes and security
-- Servers no longer crash after a map change or on a broken map navigation file
+- Servers no longer crash after a map change, at a Zombie Escape start, or on a broken map navigation file
 - Base Builder stores passwords hashed (see below)
 - A safer app: a private key for its local connection, and no unsafe download redirects
 
@@ -108,6 +111,15 @@ The full list:
 - Half-time notes from the coach, a live match page with the map, a kill feed and your K/D, Watch live for other clans' matches, and Why you lost or How you won with Ask the coach about any round.
 - Recruit through Tryouts, Transfers or Make a player; bot friends can try out, or stand in for a night as a ringer.
 - Past seasons, scoreboards, trophies and share cards; stats for a spreadsheet (CSV) or JSON; leagues of your own in the league editor (.lsleague); careers and rosters as files (.lscareer, .lsroster).
+- The Locker room works like the IRC client it looks like: say who a line is to with @nick, nick: or just a name, and those players answer; Tab completes nicks, lines to you are highlighted, and private messages open in their own windows (double-click a nick, /msg or /query, /close). /me, /whois and /help work, and someone away says so.
+- A Locker room question from the story holds the next night until you answer it, and Home says whose it is. The smaller ones still take a default.
+- The league forum lives every week: LF clan, recruiting, scrim calls, polls, configs, newbie questions, server ads, PUG nights, map gripes and LAN parties, plus a thread for each of your matches and your roster news. Open is the busiest; trash talk and ringer jabs only come with Drama on.
+- Your clan site's customizer shows every change live on the site itself before you save. fragwire.net's headlines and the HLTV page are easier to read.
+- The division's sponsor wants results: its pay follows your last four league matches and your reputation, and a long losing run makes it pull out for the season (later with a better name, never on Relaxed). Three league wins in a row then bring a local sponsor at half the pay. Local sponsors are small businesses from your clan's own country.
+- A league entry fee the fund can't pay starts the season a division lower, and the League page and the Fund say so before the turn. The fund never goes below $0.
+- A player found guilty of cheating is banned from every night until the season's turn, and a good reputation and a sponsor weigh in the verdict. League and cup finals draw a final's crowd, not only LAN nights.
+- One bench rule: a player who sits out without asking loses 1 morale every second match in a row on the bench.
+- How to play: the full Career guide on the docs site, a first season step by step, opened from Career's Help, the careers list and New career.
 - Co-op: up to four friends join your clan from their own Loner-Strike, connecting straight to your app (the same network, your router, a playit.gg tunnel or a virtual LAN). Nights run on your computer, with a ready check.
 - Career notifications: match nights, Locker room messages, scrim requests, offers, results, trash talk and invites.
 - The plan trail: in Career nights and Practice, the way to your part of the plan is drawn on the floor.
@@ -129,6 +141,11 @@ The full list:
 - On Always, bots don't ignore or turn down a teammate's order.
 - A new order ends the one before it, so a bot that was following you goes where you send it.
 - Bots tell where enemies are in team chat only, and only in modes where places matter.
+- Round and team talk fits the mode: "eco", "save" and drop requests only with buy rounds, "b rush", "who has the bomb" and "rotate" only where a mode plays for the bomb sites or hostages, and no round-start radio calls in deathmatch, Gun Game, the zombie or party modes.
+- Every mode has talk of its own: War3 ults and races, the infection, the warden and last requests, the build phase, run times, Gun Game levels, the zone and loot, the traps, hiding, the ball, in every bot chat language. AI Conversation is told what the mode is played for.
+- Talk to the bot you just heard and it answers and keeps the conversation going, typed or on the mic, with several bots talking too. "What did you say" or "huh" gets its line again.
+- Bots have real back-and-forths of their own now and then, two or three of them, each line answering the last; jump in and they talk to you.
+- The same line doesn't keep coming back ("stormtrooper aim"), and missed-spray talk is rarer in deathmatch.
 - Bots understand what you ask however you word it, typed or spoken, with an order model on your computer (small, or big for more understanding). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works. <!-- 66: language TBD -->
 - Bots glance at whoever talks to them.
 - Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order is acted on in about half a second with a graphics card.
@@ -171,7 +188,7 @@ The full list:
 - Snipers play like snipers: spots of their own on long lanes, waiting for the shot, stepping out of sight on the bolt. A long way off with only an edge of someone showing, a sniper waits for the body or head (blind long shots fell by about two-thirds in our tests, with the same AWP accuracy). The CTs' opening hold moves off the Ts' AWP once it's seen or has hit them.
 - Enemy AWPs: one that's seen, or has killed a teammate, is called out with its place.
 - Callers and plans: a caller reads the other side by skill, experience and teamwork. CTs on a plan rotate on information but leave one player on the other site, fall back toward help when a site is hit, and meet up to retake together.
-- Era playbooks: on 18 classic maps, the LAN party, Matchmaking, Locked in and Gods styles run playbooks from real matches when you haven't made your own plans. Each side was tested against plain bots; only mirage's CT side plays without one. Condition Zero's versions of seven of those maps use the same books.
+- Era playbooks: on 18 classic maps, the LAN party, Matchmaking, Locked in and Gods styles run playbooks from real matches on each side you haven't made your own plans for. Each side was tested against plain bots; only mirage's CT side plays without one. Condition Zero's versions of seven of those maps use the same books.
 - In classic games, bots hear the steps players really hear: running jumps, landings, ladders and running right after a shot too. Walking and crouching stay silent.
 - Bots retake and save like 1.6 teams did: real save spots, and retakes from the ways in with grenades first (from real matches on dust2, nuke, train, cbble and tuscan).
 - Trades: a bot whose teammate dies nearby goes for the killer its own way: the bold swing or wide-peek, others peek a step or flash first, the careful hold the angle, and newer players now and then freeze.
@@ -190,8 +207,10 @@ The full list:
 ### Bots
 - What bots remember (Bots > Memory): the moments you shared, the nickname a bot gave you and how it feels about you. Forget one, have a bot forget you, or clear it all; it stays on your computer.
 - Bot friends: add bots you like, bring up to 8 to a game (with you, against you or at random), or make one in Bot people.
+- Bot people › Played with: the regulars you've played with, exactly as you last played them (each one's real traits are saved as you play), and any of them can be made a named bot and edited from who they are now.
 - Base Builder: bots build bases, hold the door and pick classes. Zombie bots crawl into tunnels people build.
 - Base Builder bots build neater bases, faster, and don't crowd the barrier before the round.
+<!-- bb-200 TBD -->
 - Zombie Plague: bots know who's a zombie, and spend their ammo packs well.
 - Zombie Plague: zombie bots climb up to you. They jump and crouch-jump onto crates and ledges, crawl into holes and vents, take ladders and teleporters, where they used to wait on the floor below. The zombie maps' bot navigation now covers the crates, beams, ledges and walkways people climb to.
 - Zombie Escape: the first zombies go back to their spawn, bots and people alike.
@@ -229,6 +248,7 @@ The full list:
 - Play windowed or borderless. Where the overlay can't show (true fullscreen, the Steam Deck's Game Mode), /overlay opens the same in the game's menu, and your phone has it too.
 - Change the key in Settings > Overlay. It's its own window: nothing is injected into the game.
 - Pin keeps the overlay on screen, its Game tab shows the round, and it follows the game into your own server. On Linux it works on X11 and Wayland.
+- Pinned over the game, the overlay's bar stays clickable: click it or press the key to use it. The window fits what it shows, and its × always closes it.
 - At its narrowest, the overlay wraps its buttons and tabs onto a second line instead of scrolling sideways.
 
 ### Modes
@@ -292,6 +312,9 @@ The full list:
 
 ### Tools
 - Tactics (Map extras): make plans for a map's bots: groups, where they go, wait or hold, what they throw (your own throws saved with /savethrow), and a playbook of which plan for which round.
+- Tactics shows a map's built-in playbooks read only, in their Pro and Main versions (Locked in and Gods play Pro, Matchmaking and LAN party Main). Copy to my plans, or Copy all for a side, to start from them.
+- Tactics: your plans replace the built-in ones only on the side you made them for. Make T plans for a map, and its CTs still play the built-in plans. For the old way, where any plan of yours turns them off for both sides, set Your plans replace to Both sides on that map.
+- The replay viewer's Follow comes in close to the player (it stayed at the whole-map distance), and the flat view zooms in.
 - Mode balance: bots play a mode several times, and you see which side wins more. It also tests a custom weapon against the game's.
 - Clip for Discord (Demos): a video from part of a demo.
 - The Map simulator's report shows how smoothly the server ran.
@@ -350,6 +373,7 @@ The full list:
 
 ### Fixes
 - After Zombie Plague, bots no longer play the next mode as if it were zombies.
+- Zombie Escape no longer crashes the game as a map starts and you spawn.
 - Condition Zero's Tour of Duty missions play as made: custom weapons, classes, tactics, bot fun and bot voice lines stay out of them, and CZ's own bot chatter is back.
 - Fun maps that take your guns at spawn take the bots' too.
 - Servers get every plugin file again, so bot chat stays up to date.
