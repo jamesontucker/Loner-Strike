@@ -55,6 +55,7 @@ new g_PreId, g_PreUser, g_PreMsg[128]
 new g_Done[3]                // the last result of each side's it has written down
 new bool:g_ModeBook          // the map has one of the app's mode plan books (maps/<map>.mode.lsp)
 new g_Last[3][48]
+new bool:g_MatchMode, bool:g_ClassicMode   // the mode (data/gamemodes/current.txt): match, classic
 
 public plugin_init()
 {
@@ -101,9 +102,6 @@ public plugin_cfg()
 	g_ModeBook = file_exists(book) != 0
 	mode_books_follow()
 	// (the mode's id: a plan can be for some modes only)
-	new p = get_cvar_pointer("ls_plan_mode")
-	if (!p)
-		return
 	new path[128], id[32]
 	get_datadir(path, charsmax(path))
 	add(path, charsmax(path), "/gamemodes/current.txt")
@@ -114,7 +112,22 @@ public plugin_cfg()
 		fclose(f)
 		trim(id)
 	}
-	set_pcvar_string(p, id)
+	g_MatchMode = bool:equal(id, "match")
+	g_ClassicMode = bool:equal(id, "classic")
+	new p = get_cvar_pointer("ls_plan_mode")
+	if (p)
+		set_pcvar_string(p, id)
+}
+
+// A plan's name said out loud by a bot ("long split"): a Career night, a scrim or match (Match mode, the Matchmaking
+// style on Classic), where a team agrees on one. On a pub the bots still play the map's plans, they just don't call
+// them by name (owner 2026-12-23: plan names in Classic pubs) - gm_botchat's match_like, and Career
+bool:plan_names_said()
+{
+	if (get_cvar_pointer("gm_scrim_career") && get_cvar_num("gm_scrim_career"))
+		return true
+	new phase = get_cvar_pointer("gm_scrim_phase") ? get_cvar_num("gm_scrim_phase") : 0
+	return (phase > 0 && phase < 5) || g_MatchMode || (g_ClassicMode && get_cvar_num("gm_botstyle") == 2)
 }
 
 bool:trusted(id)
@@ -968,8 +981,8 @@ public task_now()
 		if (equal(now, g_Last[t]))
 			continue
 		copy(g_Last[t], charsmax(g_Last[]), now)
-		// (one a person called needs no telling: it starts with a "!")
-		if (!now[0] || now[0] == '!')
+		// (one a person called needs no telling: it starts with a "!"; and on a pub nobody names it)
+		if (!now[0] || now[0] == '!' || !plan_names_said())
 			continue
 		new bots[32], nb, people
 		for (new i = 1; i <= MaxClients; i++)
