@@ -52,3 +52,8 @@ strat doc, in your players' CS slang.
 - `placing`: `{{group}}` is a group name; "Esc" a key name.
 - `record_*`: "Won {{won}} of {{count}} rounds so far."
 - `skipped_*`, `newer`: file-read warnings; plain and calm.
+- `builtin.*`: the read-only "Built in" list on the Plans tab: the playbooks that ship with Loner-Strike for a
+  map (era playbooks from real teams), in a Pro and a Main version (Main = Career's Main division word). "Bot
+  style" and "Bots use tactics" are setting names: use the locale's own words for them; the style names in
+  `playsNone` are the Bot style names (games.json `botStyle`). `{{side}}` is T or CT. `copy` parallels
+  `shared.add` ("Add to my plans").
