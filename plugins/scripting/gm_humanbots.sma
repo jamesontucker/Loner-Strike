@@ -98,6 +98,7 @@
 #include <hamsandwich>
 #include <fun>
 #include <amxmisc>
+#include <ls_modetraits>
 
 // gm_botchat (optional): the bot's chat personality and its lines
 native botchat_persona(id)
@@ -227,6 +228,7 @@ new Float:g_HoldYaw[33], bool:g_HoldYawSet[33], Float:g_HoldLookAt[33]   // wher
 new bool:g_PeopleLib, g_Temper[33] = { -1, ... }, Float:g_UrgentAt[33]
 new Float:g_FollowOpenUntil[33], Float:g_NextFollowRoll[33]
 new Float:g_RoundStartAt, bool:g_BombPlanted, bool:g_IdleMode
+new g_ModeTraits = LSM_CS, bool:g_LastStand   // what the mode is (ls_modetraits.inc): the caller's round-start radio
 new Float:g_TeamRadioHeard[3]                  // when each team last radioed from this plugin
 new bool:g_Crowds
 new bool:g_MatchMode, bool:g_ClassicMode, g_pBotDm      // match mode, Classic, bot_deathmatch
@@ -817,6 +819,8 @@ public plugin_cfg()
 	// these but basebuilder, where gm_botbuild steers the builders only while they build, and fun,
 	// where the brain plays but the map runs on timers - doors, lasers - an idle bot would sit out, and jailbreak, where gm_jail gives the bots their orders)
 	static const NO_IDLE[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder", "fun", "race", "deathrace", "jailbreak" }
+	g_ModeTraits = ls_mode_traits(mode)
+	g_LastStand = bool:equal(mode, "laststand")
 	g_IdleMode = true
 	for (new i = 0; i < sizeof NO_IDLE; i++)
 		if (equal(mode, NO_IDLE[i]))
@@ -2783,13 +2787,17 @@ public ev_round_start()
 			set_task(random_float(1.0, 8.0), "task_spray", TASK_SPRAY + get_user_userid(id))
 		}
 		// the team's caller, now and then, in team modes only. Never "follow me", "stick
-		// together" or "regroup": CZ bots answer those by walking over to the caller
+		// together" or "regroup": CZ bots answer those by walking over to the caller. "Go go go",
+		// "storm the front" and "get in position" are a CS round's start, played for the sites
+		// (ls_modetraits.inc); Last Stand's defenders only take their places (Base Builder's builders
+		// build, the zombie and party modes have their own starts)
 		new team = get_user_team(id)
-		if (get_pcvar_num(g_pRadio) && botplay() == PLAY_TEAM && (team == 1 || team == 2) && !called[team] && has(p, "itr") && random_float(0.0, 1.0) < 0.15 * k)
+		new bool:sites = (g_ModeTraits & LSM_OBJ) != 0, bool:hold = g_LastStand
+		if (get_pcvar_num(g_pRadio) && botplay() == PLAY_TEAM && (sites || hold) && (team == 1 || team == 2) && !called[team] && has(p, "itr") && random_float(0.0, 1.0) < 0.15 * k)
 		{
 			called[team] = true
 			set_task(random_float(0.3, 2.0), "task_radio", TASK_RADIO + get_user_userid(id))
-			g_RadioCall[id] = random(3)
+			g_RadioCall[id] = sites ? random(3) : 2
 		}
 	}
 }
