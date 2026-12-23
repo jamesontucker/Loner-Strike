@@ -3102,6 +3102,10 @@ bool:room_spot(id, k, Float:spot[3])
 		// round the walls and in again - over a hard door that's out for good)
 		if (there && !walk_straight(me, q))
 			continue
+		// (and in the base as the prep and the release see it: a spot of a region's box over the next area along was
+		// "out" a second after the bot got there, on aztec, and sent it round over the hard door again)
+		if (!base_in(k, q))
+			continue
 		new Float:v = floatmin(140.0, dist2d(p, land))
 		for (new o = 1; o <= MaxClients; o++)
 			if (o != id && human_bot(o) && g_BotBase[o] == s && g_Kept[o])
