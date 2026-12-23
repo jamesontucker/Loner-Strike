@@ -687,10 +687,8 @@ pub fn guard(game_dir: &Path, id: &str, except: &Except) -> Result<(), String> {
     if users.is_empty() {
         return Ok(());
     }
-    Err(Msg::new("tools.classes.share.stillUsed", "Not removed: {{users}} still use{{s}} its classes. Remove or change {{that}} first.")
+    Err(Msg::new("tools.classes.share.stillUsed", "Not removed: its classes are still in use by {{users}}. Remove or change what uses them first.")
         .arg("users", users.join(", "))
-        .arg("s", if users.len() == 1 { "s" } else { "" })
-        .arg("that", if users.len() == 1 { "that" } else { "those" })
         .en())
 }
 

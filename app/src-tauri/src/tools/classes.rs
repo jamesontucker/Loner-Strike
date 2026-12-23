@@ -1556,7 +1556,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     let gone: Vec<String> = split(&old).0.into_iter().map(|c| c.name).filter(|n| !req.classes.iter().any(|c| &c.name == n)).collect();
     let users = super::classkind::own_users_but_modes(&f.dir, &gone);
     if !users.is_empty() {
-        return Err(Msg::new("tools.classes.removeUsedMany", "Not saved: {{users}} still use{{s}} {{names}}. Take it out there first, or keep the class.").arg("users", users.join(", ")).arg("s", if users.len() == 1 { "s" } else { "" }).arg("names", gone.join(", ")).en());
+        return Err(Msg::new("tools.classes.removeUsedMany", "Not saved: still in use by {{users}}: {{names}}. Take it out there first, or keep the class.").arg("users", users.join(", ")).arg("names", gone.join(", ")).en());
     }
     if req.classes.len() + installed.len() > MAX_CLASSES {
         return Err(Msg::new("tools.classes.overWithCommunity", "Not saved: with the community's classes that's more than the game's {{max}}.").arg("max", MAX_CLASSES).en());
@@ -1986,7 +1986,7 @@ pub fn one(f: &Files, name: &str, given: &Value, from: &str, remove: bool) -> Re
         }
         let users = super::classkind::own_users(&f.dir, &name);
         if !users.is_empty() {
-            return Err(Msg::new("tools.classes.removeUsed", "Not removed: {{users}} still use{{s}} {{name}}. Take it out there first.").arg("users", users.join(", ")).arg("s", if users.len() == 1 { "s" } else { "" }).arg("name", &name).en());
+            return Err(Msg::new("tools.classes.removeUsed", "Not removed: {{name}} is still in use by {{users}}. Take it out there first.").arg("users", users.join(", ")).arg("name", &name).en());
         }
         own.retain(|c| c.name != name);
     } else {
