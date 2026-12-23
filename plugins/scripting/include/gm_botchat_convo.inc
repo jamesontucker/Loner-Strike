@@ -57,6 +57,7 @@ cv_note(bot, const text[], const section[], bool:voice, team, to, bool:tagged, b
 	g_CvTeam[k] = team
 	g_CvTo[k] = to
 	bt_said(bot, to, tagged, raw)
+	gc_said(bot, section, voice, team, to)
 }
 
 // The bot that said a line of the list
@@ -101,8 +102,12 @@ cv_pick(id, const msg[], bool:team, bool:typed, &bool:ambig, Float:window = 0.0)
 	ambig = false
 	if (window <= 0.0)
 		window = CV_WINDOW
-	new Float:now = get_gametime(), best = -1, Float:bs = 0.0, Float:second = 0.0, newest = -1
+	new Float:now = get_gametime(), best = -1, Float:bs = 0.0, Float:second = 0.0, newest = -1, other = -1
 	new t = get_user_team(id), seen[33]
+	// ("you", "u", "bro" with no name: to the one who was just talking - owner 2026-12-23, bots should know from
+	// context when you talk to them or answer them)
+	new bool:cue = word_in(msg, "you") || word_in(msg, "u") || word_in(msg, "ur") || word_in(msg, "your") || word_in(msg, "bro")
+		|| word_in(msg, "dude") || word_in(msg, "bruh") || word_in(msg, "mate")
 	for (new back = 0; back < CV_LINES; back++)
 	{
 		new k = (g_CvPos - 1 - back + CV_LINES) % CV_LINES
@@ -130,7 +135,13 @@ cv_pick(id, const msg[], bool:team, bool:typed, &bool:ambig, Float:window = 0.0)
 		if (g_CvTo[k] == id)
 			s += 3.0
 		if (contain(line, "?") != -1)
-			s += 1.5
+			s += age < 8.0 ? 2.0 : 1.5
+		// (said in team chat right after a teammate's line there - a callout, a question: that's who it answers)
+		if (team && g_CvTeam[k] && age < 8.0)
+			s += 1.0
+		// (the group talk they're both in: gm_botchat_convo.inc's group talk below)
+		if (gc_in(b) && gc_in(id))
+			s += 0.5
 		if (!typed && g_CvVoice[k])
 			s += 1.5
 		else if (typed && !g_CvVoice[k])
@@ -140,21 +151,28 @@ cv_pick(id, const msg[], bool:team, bool:typed, &bool:ambig, Float:window = 0.0)
 		else
 			s += float(cv_shared(msg, line))
 		if (k == newest)
-			s += 0.5
+			s += cue ? 1.5 : 0.5
 		if (s > bs)
 		{
 			second = bs
+			other = best
 			bs = s
 			best = k
 		}
 		else if (s > second)
+		{
 			second = s
+			other = k
+		}
 	}
 	// (a line from a while back with nothing else for it isn't a reply: plain recency reaches ~8 s for a typed line,
 	// the whole window for one on the mic or one said to them)
 	if (best < 0 || bs < 0.8)
 		return -1
 	ambig = second > 0.0 && bs - second < 1.0
+	// (two that fit about as well: the newer one answers, never both)
+	if (ambig && other >= 0 && g_CvAt[other] > g_CvAt[best])
+		best = other
 	return best
 }
 
@@ -379,6 +397,11 @@ bt_joined(id, bot)
 	{
 		g_BtHuman = id
 		g_BtOn = false
+		// (the bots that were talking stay in it, with the person: a group talk)
+		gc_person(id, bot, "", false)
+		gc_add(g_BtA)
+		gc_add(g_BtB)
+		gc_add(g_BtC)
 	}
 }
 
@@ -504,14 +527,247 @@ bool:bt_model_more(bot, other, bool:team, Float:delay)
 {
 	if (!g_BtOn || !(bot == g_BtA || bot == g_BtB || bot == g_BtC) || !is_user_connected(other) || !is_user_bot(other))
 		return false
-	static const Float:GO_ON[] = { 0.85, 0.7, 0.5, 0.35 }
+	static const Float:GO_ON[] = { 0.85, 0.7, 0.5, 0.35, 0.3 }
 	new d = clamp(g_BtTurn - 1, 0, sizeof GO_ON - 1)
-	if (g_BtTurn < 5 && random_float(0.0, 1.0) < GO_ON[d])
+	// (three in it: a line or so more)
+	if (g_BtTurn < (g_BtC ? 6 : 5) && random_float(0.0, 1.0) < GO_ON[d])
 	{
 		g_BtTurn++
-		set_task(delay + random_float(1.2, 2.5), "task_bt_reply", other, fmt("%d %d %d banter", bot, g_BtTurn, team ? 1 : 0), 48)
+		// more than two: now and then the one who hasn't spoken for a bit takes the turn, or one more steps in
+		// (from the second line on, not one in a fight or a tense moment) - owner 2026-12-23, group talk
+		new next = other
+		new rest = bot != g_BtA && other != g_BtA ? g_BtA : bot != g_BtB && other != g_BtB ? g_BtB : bot != g_BtC && other != g_BtC ? g_BtC : 0
+		if (rest && bt_can(rest, bot, team) && !fighting(rest) && random_num(1, 3) == 1)
+			next = rest
+		else if (!g_BtC && g_BtTurn >= 3 && random_num(1, 4) == 1)
+		{
+			for (new tries = 0; tries < 4; tries++)
+			{
+				new c = team ? any_bot_on(get_user_team(bot), bot) : any_bot(bot)
+				if (c && c != other && c != g_BtA && c != g_BtB && bt_can(c, bot, team) && gc_calm(c) && !fighting(c))
+				{
+					g_BtC = next = c
+					break
+				}
+			}
+		}
+		set_task(delay + random_float(1.2, 2.5), "task_bt_reply", next, fmt("%d %d %d banter", bot, g_BtTurn, team ? 1 : 0), 48)
 	}
 	else
 		g_BtOn = false
 	return true
+}
+
+// ---- group talk -----------------------------------------------------------------------------
+// Owner 2026-12-23: "a group could talk together". A person talking with a bot (continue_thread), a person stepping
+// into the bots' own thread (bt_joined), or a line to everyone a few bots answered: the ones in it (GC_MOST at most,
+// bots and people) are a group talk. After a line of it, now and then another one in it - or one more, not in a
+// fight - says something too, a few seconds later and only if nobody spoke meanwhile: to that line ([r_banter], the
+// model writing it from the chat when AI Conversation is on), or to the person's last question when it's a fresh
+// one this bot hasn't answered. One line at a time; the chat's own caps (rate_capped, a bot's lines a minute) still
+// hold. It ends when its lines are used (GC_LINES, more while a person keeps talking in it), when it goes quiet,
+// at the round's end, or with nobody left. A person's line to it is answered by the one it fits (cv_pick: the
+// newer of two that fit about as well, one answer only), and any of the others may chime in after.
+
+#define GC_MOST 4                // in one group talk at most (bots and people)
+#define GC_LINES 10              // lines a group talk has to start with
+#define GC_PERSON_MORE 3         // more for each line a person says in it
+#define GC_LINES_MOST 30
+#define GC_IDLE 25.0             // nothing said this long: it's over (on the mic: GC_IDLE_VOICE)
+#define GC_IDLE_VOICE 45.0
+
+new bool:g_GcOn, g_GcMask, g_GcHuman, g_GcLines, g_GcBudget, Float:g_GcAt, g_GcSerial, g_GcSec[24], Float:g_GcAskAt
+new bool:g_GcVoice, Float:g_GcSaidAt[33]
+
+bool:gc_fresh()
+{
+	return g_GcOn && get_gametime() - g_GcAt < (g_GcVoice ? GC_IDLE_VOICE : GC_IDLE)
+}
+
+gc_end()
+{
+	g_GcOn = false
+	g_GcMask = 0
+	g_GcHuman = 0
+}
+
+gc_count()
+{
+	new n
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_GcMask & (1 << (i & 31)))
+			n++
+	return n
+}
+
+// In the group talk going on now
+bool:gc_in(id)
+{
+	return 1 <= id <= MaxClients && (g_GcMask & (1 << (id & 31))) != 0 && gc_fresh()
+}
+
+// Both in it: the model's prompt keeps the group's lines (model_prompt, banter_prompt)
+bool:gc_pair(a, b)
+{
+	return gc_in(a) && gc_in(b)
+}
+
+// One more in it, room permitting (true: in it)
+bool:gc_add(id)
+{
+	if (!g_GcOn || !(1 <= id <= MaxClients) || !is_user_connected(id))
+		return false
+	new bit = 1 << (id & 31)
+	if (g_GcMask & bit)
+		return true
+	if (gc_count() >= GC_MOST)
+		return false
+	g_GcMask |= bit
+	return true
+}
+
+// Left the game
+gc_drop(id)
+{
+	g_GcMask &= ~(1 << (id & 31))
+	if (g_GcHuman == id)
+		g_GcHuman = 0
+	if (gc_count() < 2)
+		gc_end()
+}
+
+// Not a tense moment for this one (alive in a clutch, the bomb down mid-round)
+bool:gc_calm(id)
+{
+	return !is_user_alive(id) || !(banter_clutch(id) || (g_BombPlanted && !g_RoundOver))
+}
+
+// A person's line went to a bot (continue_thread, a line to everyone a few answered): their group talk, or a new one
+gc_person(id, bot, const section[], bool:voice)
+{
+	if (!(1 <= id <= MaxClients) || !(1 <= bot <= MaxClients) || !get_pcvar_num(g_pLevel))
+		return
+	new Float:now = get_gametime()
+	if (g_GcOn && (!gc_fresh() || g_GcLines >= g_GcBudget))
+		gc_end()
+	if (!g_GcOn || !(g_GcMask & ((1 << (id & 31)) | (1 << (bot & 31)))))
+	{
+		gc_end()
+		g_GcOn = true
+		g_GcLines = 0
+		g_GcBudget = GC_LINES
+	}
+	else
+		g_GcBudget = min(g_GcBudget + GC_PERSON_MORE, GC_LINES_MOST)
+	gc_add(id)
+	gc_add(bot)
+	g_GcHuman = id
+	g_GcAt = g_GcAskAt = now
+	g_GcVoice = voice
+	g_GcSerial++
+	copy(g_GcSec, charsmax(g_GcSec), section)
+}
+
+// A bot's line was said (cv_note): one of the group's moves it on, and another may chime in after it
+gc_said(bot, const section[], bool:voice, team, to)
+{
+	if (!g_GcOn)
+		return
+	if (!gc_fresh())
+	{
+		gc_end()
+		return
+	}
+	// (answers to orders, "here" for the bomb: not talk)
+	if (ack_section(section))
+		return
+	// (a line to one in it - an answer to them - brings the one saying it in)
+	if (!(g_GcMask & (1 << (bot & 31))) && !(to && (g_GcMask & (1 << (to & 31))) && gc_add(bot)))
+		return
+	new Float:now = get_gametime()
+	g_GcLines++
+	g_GcAt = g_GcSaidAt[bot] = now
+	g_GcSerial++
+	// (its lines used: the talk winds down here)
+	if (g_GcLines >= g_GcBudget)
+	{
+		gc_end()
+		return
+	}
+	new lv = get_pcvar_num(g_pLevel)
+	if (!lv || g_Career)
+		return
+	new Float:p = lv >= 3 ? 0.5 : lv == 2 ? 0.35 : 0.12
+	if (match_like() || dm_like())
+		p *= 0.5
+	// (just the person and one bot: a third joining is rarer than one already in it speaking again)
+	if (gc_count() <= 2)
+		p *= 0.6
+	p *= 1.0 - 0.5 * float(g_GcLines) / float(g_GcBudget)
+	p *= 0.6 + 0.4 * floatmin(personality(), 1.5)
+	if (random_float(0.0, 1.0) >= p)
+		return
+	// (after this line was read or heard: a few seconds, a little more on the mic)
+	set_task(random_float(2.0, 4.0) + (voice ? 1.5 : 0.0), "task_gc_chime", 0, fmt("%d %d %d", bot, g_GcSerial, team ? 1 : 0), 24)
+}
+
+// Who chimes in after prev's line: one in it (mostly), else one more, not in a fight; 0 nobody
+gc_pick(prev, bool:team)
+{
+	new list[GC_MOST], n
+	for (new i = 1; i <= MaxClients && n < GC_MOST; i++)
+		if ((g_GcMask & (1 << (i & 31))) && i != prev && is_user_bot(i) && bt_can(i, prev, team) && !in_combat(i) && gc_calm(i))
+			list[n++] = i
+	if (n && (gc_count() >= GC_MOST || random_num(1, 100) <= 70))
+		return list[random(n)]
+	if (gc_count() < GC_MOST)
+	{
+		for (new tries = 0; tries < 5; tries++)
+		{
+			new c = team ? any_bot_on(get_user_team(prev), prev) : any_bot(prev)
+			if (c && !(g_GcMask & (1 << (c & 31))) && bt_can(c, prev, team) && !fighting(c) && gc_calm(c))
+				return c
+		}
+	}
+	return n ? list[random(n)] : 0
+}
+
+// "<prev> <serial> <team>": another one says something after prev's line, if nobody has since
+public task_gc_chime(const data[])
+{
+	new a[4], b[12], c[4]
+	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c))
+	new prev = str_to_num(a), bool:team = str_to_num(c) == 1
+	if (!gc_fresh() || str_to_num(b) != g_GcSerial || !is_user_connected(prev) || g_RoundOver)
+		return
+	new Float:now = get_gametime()
+	if (rate_capped(now))
+		return
+	// (one of it still writing its line: that one is next)
+	for (new i = 1; i <= MaxClients; i++)
+		if ((g_GcMask & (1 << (i & 31))) && g_AiState[i])
+			return
+	new who = gc_pick(prev, team)
+	if (!who || bot_capped(who, now) || !gc_add(who))
+		return
+	cap_count(now)
+	new human = g_GcHuman
+	g_SecondModel = true
+	// (its line is the group's next; banter_back doesn't carry it on as well)
+	g_BanterDepth[who] = 4
+	new bool:ok
+	// the person's question, fresh, not answered by this one yet: a second answer to it now and then; else the line
+	// just said
+	if (human && is_user_connected(human) && !is_user_bot(human) && now - g_GcAskAt < 12.0 && g_GcSaidAt[who] < g_GcAskAt
+		&& equal(g_GcSec, "r_", 2) && !weak_section(g_GcSec) && can_answer(who, human) && (!team || get_user_team(who) == get_user_team(human))
+		&& random_num(1, 100) <= 40)
+		ok = answer(who, g_GcSec, human, team, 0.0, true)
+	if (!ok)
+		answer(who, "r_banter", prev, team, 0.0, true)
+	g_SecondModel = false
+	if (!g_AiState[who])
+		g_BanterDepth[who] = 0
+	g_NamedNext[who] = now + random_float(3.0, 6.0)
+	if (g_Tracing)
+		trace_bot(who)
 }
