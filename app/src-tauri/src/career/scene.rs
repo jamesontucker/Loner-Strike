@@ -312,7 +312,7 @@ fn other_fixture(c: &Career, salt: &str) -> Option<(String, String, u32, u32, St
 
 /// Your clan's run this season after `o` (the night `id`): +3 three wins in a row, -2 two losses
 fn streak(c: &Career, id: &str, o: &Outcome) -> i32 {
-    let sign = |o: &Outcome| {
+    let sign = |o: &Outcome| -> i32 {
         if matches!(o.how.as_str(), "noshow" | "forfeit") || o.score[0] < o.score[1] {
             -1
         } else if o.score[0] > o.score[1] {
