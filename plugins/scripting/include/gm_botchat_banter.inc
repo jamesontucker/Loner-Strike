@@ -356,7 +356,7 @@ banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const 
 // and what other bots said to that already
 banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out[], len)
 {
-	new tmp[HIST], nt, post, low[128], first = asked, bool:young = persona_minor(bot)
+	new tmp[HIST], nt, post, low[128], first = asked, bool:young = persona_minor(bot), bool:grp = gc_pair(bot, human)
 	model_static(bot, out, len)
 	for (new k = asked - 1; k >= 0 && nt < BANTER_WIN; k--)
 	{
@@ -366,7 +366,9 @@ banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out
 		first = k
 		new bool:theirs = g_HistId[i] == human && equal(g_HistWho[i], hn) && (equal(g_HistTo[i], me) || equal(g_HistTo[i], "all") || equal(g_HistTo[i], "team"))
 		new bool:tothem = g_HistBot[i] && equal(g_HistTo[i], hn)
-		if (!theirs && !tothem)
+		// (a group talk: what the others in it said too, each with their name - owner 2026-12-23)
+		new bool:group = grp && gc_in(g_HistId[i])
+		if (!theirs && !tothem && !group)
 			continue
 		// (game talk before it would be what the answer's about; nothing crude in front of a persona under 18)
 		if (young && minor_unsafe(g_HistText[i]))

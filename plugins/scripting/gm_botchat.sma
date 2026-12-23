@@ -3068,6 +3068,7 @@ public client_disconnected(id)
 		if (g_ThreadBot[h] == id)
 			g_ThreadBot[h] = 0
 	g_ThreadBot[id] = 0
+	gc_drop(id)
 	// nothing left waiting to be said by whoever had this slot
 	for (new i = 0; i < MAX_PENDING; i++)
 		if (g_PendBot[i] == id)
@@ -6537,6 +6538,7 @@ round_end(winner)
 	g_GameStamp++
 	// the round's over: threads with people end here, and answers still being written
 	arrayset(g_ThreadBot, 0, sizeof g_ThreadBot)
+	gc_end()
 	g_Round++
 	notice_topfrag()
 	// deathmatch-type modes don't celebrate rounds (if one ends there at all)
@@ -20947,8 +20949,12 @@ heard_line(id, const said[], bool:team, bool:typed)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "me?")
 		return
 	}
+	new tb = g_ThreadBot[id]
 	if (!plan && continue_thread(id, msg, section, to, team))
 	{
+		// (it answered: the two of them are a group talk others may chime in on - gm_botchat_convo.inc)
+		if (tb && g_ThreadBot[id] == tb)
+			gc_person(id, tb, section, !typed)
 		trace_add(g_TrSection, charsmax(g_TrSection), section)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "thread")
 		return
@@ -21107,7 +21113,11 @@ heard_line(id, const said[], bool:team, bool:typed)
 		set_task(at, "task_group_join", 0, fmt("%d %d %s %d %d", id, team, section, g_GroupLine, k ? 0 : bot), 48)
 	}
 	if (more)
+	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("+%d", more))
+		// (the ones answering are a group talk the person may carry on with - gm_botchat_convo.inc)
+		gc_person(id, bot, section, !typed)
+	}
 	// and now and then the first one answers back once the others are in
 	// (not after real bad news: the banter back reads as laughing it off)
 	if (more && lv >= 3 && !solemn_section(section) && random_float(0.0, 1.0) < 0.3)
@@ -23341,7 +23351,8 @@ model_prompt(bot, human, out[], len)
 	// (training saw 4 to 6 lines; 4 keeps the prompt short. In a conversation with this person, typed or on the
 	// mic, 6: the answer keeps to what was being said a few lines back - owner 2026-12-23, "keep having back and
 	// forth over voice". model_prompt8 leaves the oldest out when the prompt would run out of room)
-	new window = (model_fmt() >= 8 && human != bot && g_ThreadBot[human] == bot) ? 6 : 4
+	// (a group talk the two are in, people and bots: 6 as well, each line with who said it)
+	new window = (model_fmt() >= 8 && human != bot && (g_ThreadBot[human] == bot || gc_pair(bot, human))) ? 6 : 4
 	new me[32], hn[32]
 	model_name(bot, me, charsmax(me))
 	model_name(human, hn, charsmax(hn))
