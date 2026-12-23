@@ -1888,7 +1888,7 @@
       "by": "von",
       "admin": "admin_Grumpf",
       "anon": "ein Vögelchen",
-      "none": "Noch keine Threads. Sie starten, wenn in der Liga etwas passiert: ein Cheat-Vorwurf, ein Transfergerücht.",
+      "none": "Noch keine Threads. Das Forum füllt sich im Lauf der Saison: Scrim-Anfragen, Ergebnisse, Kader-News, Clansuche.",
       "foot": "Powered by vBoard 3.0.1 · Benutzer online: {{online}} ({{members}} Mitglieder, {{guests}} Gäste)",
       "titles": {
         "claim": "[{{tag}}] sind Cheater",
@@ -1917,14 +1917,33 @@
         "claim": "Forendrama um den Vorwurf nach deinem Sieg. Posten muss niemand: Die Admins haben das letzte Wort.",
         "rumor": "Transfergerede. Das halbe Forum kennt jemanden, der jemanden kennt.",
         "yours": "Dein Vorwurf gegen sie und was die Admins gesagt haben.",
-        "other": "Aus dem Liga-Forum."
+        "other": "Aus dem Liga-Forum.",
+        "lfClan": "Jemand sucht einen Clan.",
+        "recruit": "Ein Clan sucht Spieler.",
+        "scrim": "Scrim-Anfragen: Clans suchen ein Trainingsmatch.",
+        "poll": "Der Lieblingssport des Forums: alle in eine Rangliste packen.",
+        "config": "Einstellungen: Sens, Rates, Crosshairs, Monitore.",
+        "newbie": "Jemand Neues fragt. Die Stammuser antworten, meistens.",
+        "server": "Werbung für einen Server.",
+        "mix": "Ein Mix- oder PUG-Abend: Wer auftaucht, spielt.",
+        "mapPool": "Beschwerden über den Mappool.",
+        "lan": "LAN-Gerede.",
+        "site": "Die neue Website eines Clans.",
+        "sponsor": "Sponsorengerüchte rund um die Tabellenspitze.",
+        "promo": "Aufstiegsgerede: Wer steigt diese Saison auf?",
+        "trash": "Trash Talk vor einem Match.",
+        "ringer": "Ein Merc-Vorwurf: Jemand hat für ein Team gespielt, ohne im Kader zu stehen.",
+        "otherResult": "Ein anderes Ligamatch, durchgekaut.",
+        "result": "Dein Match, durchgekaut von beiden Clans und den Stammusern.",
+        "roster": "Kader-News.",
+        "signups": "Die Liga-Admins zum Saisonstart."
       },
       "admin": "Liga-Admin",
       "guest": "Gast",
       "joined": "Dabei seit: {{when}}",
       "posts": "Beiträge: {{n}}",
       "goneTitle": "Thread weg",
-      "gone": "Das Forum behält die letzten zehn Threads. Dieser ist rausgefallen.",
+      "gone": "Alte Threads fallen aus dem Forum. Dieser hier ist weg.",
       "back": "Zurück zum Forum"
     },
     "rivals": {
@@ -4289,6 +4308,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] hier: Wir glauben, {{them}} cheatet. Admins, bitte schaut euch das an."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "suche clan (rifler)",
+            "post": "suche clan. rifler, spiel seit 1.3, hab headset und vent. meistens ab 20 uhr on. pn an mich oder im irc anhauen"
+          },
+          "1": {
+            "title": "free agent, brauch nen clan",
+            "post": "mein alter clan ist tot (leader hat hausarrest lol). such was halbwegs ernstes. kann awp oder entry, ping 30-40"
+          },
+          "2": {
+            "title": "suche ernsthaften clan, ab 16",
+            "post": "suche nen clan, der auch wirklich zu den matches auftaucht. kein pubstar, ich calle strats und droppe für den awper. xfire steht im profil"
+          },
+          "3": {
+            "title": "braucht irgendein clan ne nummer 6?",
+            "post": "kann unter der woche aushelfen, kenn die smokes auf dust2, nuke und train. auf inferno bin ich mies, ehrlich gesagt"
+          },
+          "re": {
+            "0": "pn ist raus",
+            "1": "erstmal ne demo posten lol",
+            "2": "was hast du für nen ping auf unserm server",
+            "3": "wir brauchen evtl nen ersatz, komm heut abend in unseren channel",
+            "4": "seit 1.3 dabei und immer noch kein clan? sagt alles",
+            "5": "*push* hab mal nen mix zusammen gespielt, aim passt"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] sucht member",
+            "post": "{{clan}} sucht nen awper. ab 16, headset pflicht, musst 3 abende die woche können. tryouts auf unserm server, pn an mich"
+          },
+          "1": {
+            "title": "[{{tag}}] sucht nr. 5 für die saison",
+            "post": "einer ist an seine freundin verloren gegangen, also brauchen wir asap ersatz. rifler, anständiger aim, kein drama. wir scrimmen fast jeden abend"
+          },
+          "2": {
+            "title": "{{clan}} tryouts dieses wochenende",
+            "post": "offene tryouts sa und so. eigene cfg mitbringen, pünktlich sein. wer beim tryout nicht auftaucht, braucht gar nicht erst wiederkommen"
+          },
+          "3": {
+            "title": "[{{tag}}] sucht entry-fragger",
+            "post": "brauchen jemanden, der wirklich als erster reingeht. lurker haben wir genug lol. postet alter, ping und an welchen abenden ihr könnt"
+          },
+          "re": {
+            "0": "pn ist raus",
+            "1": "was ist jetzt echt das mindestalter, bin 15 aber reif für mein alter",
+            "2": "wie viele abende sind 3 abende",
+            "3": "an die freundin verloren, klassiker",
+            "4": "braucht man headset oder reicht schnell tippen",
+            "5": "*push* für nen guten clan, die tauchen wenigstens auf"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim heute abend 5on5 {{map}}",
+            "post": "[{{tag}}] sucht scrim heute um 21 uhr, 5on5 {{map}}, unser server, hltv läuft. wer zuerst antwortet, kriegt ihn"
+          },
+          "1": {
+            "title": "[{{tag}}] sucht scrims diese woche",
+            "post": "suchen scrims, egal welcher abend diese woche. wir spielen {{map}} und {{map2}}, andere gehen auch. addet uns im irc"
+          },
+          "2": {
+            "title": "brauchen SOFORT nen scrim",
+            "post": "5 da, server steht, {{map}}. irgendwer? auch ein mix geht, brauchen nur 5 leute"
+          },
+          "3": {
+            "title": "[{{tag}}] scrim-plan",
+            "post": "nehmen scrims für die nächsten zwei wochen an. mo, mi und do sind frei. lieber {{map2}}, messer um die seiten"
+          },
+          "re": {
+            "0": "wir sind dabei, kommen in euren channel",
+            "1": "ip?",
+            "2": "22 uhr geht, 21 nicht",
+            "3": "ff an oder aus?",
+            "4": "wir spielen, aber nicht {{map}}. alles außer {{map}}",
+            "5": "haben letzte woche gegen die gescrimmt, nette leute, server laggt aber bissl"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "wer ist gerade das beste team in der {{league}}?",
+            "post": "nur ehrliche antworten, nicht für den eigenen clan voten"
+          },
+          "1": {
+            "title": "power rankings, los",
+            "post": "postet eure top 3 der {{league}} diese saison. ich fang an: {{top}} erster, der rest kämpft um platz 2"
+          },
+          "2": {
+            "title": "umfrage: wer gewinnt die {{league}} diese saison",
+            "post": "abstimmen hier im thread, ich zähl am freitag aus. keine zweitaccounts [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, nicht mal knapp",
+            "1": "{{pick}} auf lan, online wer anders",
+            "2": "{{pick}}, wenn deren awper auftaucht",
+            "3": "alle sagen {{top}}, aber die haben noch gegen keinen guten gespielt",
+            "4": "{{pick}}. der thread ist sinnlos, es gibt ne tabelle",
+            "5": "geheimtipp: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "postet eure sens",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. low sens oder geh heim"
+          },
+          "1": {
+            "title": "rates-thread (erst lesen, dann fragen warum ihr laggt)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. wer auf 56k ist: rate 4500 und beten"
+          },
+          "2": {
+            "title": "beste crosshair-farbe?",
+            "post": "spiel seit 2 jahren mit dem grünen standard. überleg auf cyan zu wechseln. bringt das was oder ist das alles kopfsache"
+          },
+          "3": {
+            "title": "röhre oder TFT für cs?",
+            "post": "mein vater will nen TFT kaufen. sind 100hz auf ner röhre echt so ein großer unterschied oder ist das ein mythos"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. ändere ich nie",
+            "1": "cl_updaterate 101 mit 56k lol viel glück",
+            "2": "röhre. TFTs schlieren wie blöd, auf distanz siehst du gar nix",
+            "3": "high-sens-spieler sind alles pubstars, beweist mir das gegenteil",
+            "4": "{{sens}}, m_filter 0, keine beschleunigung. gern geschehen",
+            "5": "die crosshair-farbe ist egal, auf die hände kommts an"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "wie werd ich besser im aimen??",
+            "post": "ich sterb in der {{league}} gegen jeden, sogar auf pubs. irgendwelche tipps? ich üb auf fy_iceworld"
+          },
+          "1": {
+            "title": "noobfrage: was ist 'lo3'",
+            "post": "vor matches tippen alle lo3 und der server startet 3 mal neu. warum"
+          },
+          "2": {
+            "title": "wie kriegt ihr so nen niedrigen ping",
+            "post": "hab 80-120 auf jedem server. liegts an meinem dsl oder am pc. als backup hab ich 56k lol"
+          },
+          "3": {
+            "title": "ist duckjump verbuggt?",
+            "post": "manchmal komm ich auf dust2 mitte auf die kiste und manchmal nicht. liegts am server oder an mir"
+          },
+          "re": {
+            "0": "deathmatch-server + aim maps, jeden tag. ne abkürzung gibts nicht",
+            "1": "lo3 = live on 3. der restart ist dafür da, dass alle ready sind. willkommen :)",
+            "2": "an dir",
+            "3": "es gibt ne suchfunktion",
+            "4": "mach kazaa aus beim zocken",
+            "5": "seid nett zum neuen, wir waren alle mal schlecht. außer mir"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "billige {{slots}}-slot-server für clans",
+            "post": "{{slots}} slots, 100 tick, hltv-slot inklusive. {{price}} im monat. pn für ne gratis testwoche"
+          },
+          "1": {
+            "title": "[{{tag}}] public server ist online",
+            "post": "kommt auf unseren {{slots}}-slot-public, 24/7 {{map}}, fast jeden abend admins da, keine awp-huren"
+          },
+          "2": {
+            "title": "server zu vermieten, nach admin fragen",
+            "post": "vermieten unsere {{slots}}-slot-kiste unter der woche abends, {{price}} im monat, ftp-zugang, hltv. steht in nem echten rechenzentrum, nicht in meinem keller"
+          },
+          "re": {
+            "0": "angepingt, 35 von hier. nice",
+            "1": "{{price}} ist abzocke, ich zahl die hälfte",
+            "2": "hat der hltv für matches",
+            "3": "krieg ich admin, wenn ich spende",
+            "4": "gestern abend drauf gespielt, so gegen 23 uhr übler choke"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix heute 21 uhr",
+            "post": "mix auf unserm server heute abend, brauchen noch 6. {{map}} und was im vote gewinnt. keine mercs, keine pubstars"
+          },
+          "1": {
+            "title": "PUG-abend donnerstag",
+            "post": "wöchentlicher pug, captains wählen, teams stehen um 21 uhr. eintragen hier im thread"
+          },
+          "2": {
+            "title": "late night mix, jemand?",
+            "post": "kann nicht pennen, server läuft, {{map}}. kommt"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 wenn nicht {{map}}",
+            "2": "+1, bring meinen bruder mit",
+            "3": "geht nicht, morgen schule",
+            "4": "letzter mix war ne stunde lang 4v6, organisiert das besser pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "warum ist {{map}} immer noch im mappool",
+            "post": "die ct-lastigste map aller zeiten. raus damit, {{map2}} wieder rein"
+          },
+          "1": {
+            "title": "mappool für die nächste saison",
+            "post": "admins bitte, mehr {{map2}}, weniger {{map}}. wir wissen alle, dass dust2 eh jeden vote gewinnen würde"
+          },
+          "2": {
+            "title": "{{map}} ist kaputt und jeder weiß es",
+            "post": "überall boost-spots, ein smoke hält ein ganzes team auf. wer pickt sowas"
+          },
+          "re": {
+            "0": "{{map}} ist ok, euer team kriegt nur keine executes hin",
+            "1": "{{map2}} ist schlimmer und das weißt du",
+            "2": "die ganze saison dust2, problem gelöst",
+            "3": "das ändern die nie, die admins haben keine zeit",
+            "4": "+1 {{map}} raus",
+            "5": "lern die smokes"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN-party diesen samstag",
+            "post": "mein keller, 12 plätze, eigenen pc und ne steckdosenleiste mitbringen. mama macht pizzabrötchen"
+          },
+          "1": {
+            "title": "fährt wer nächsten monat auf die große LAN?",
+            "post": "überlege, mit dem clan hinzufahren. wer schleppt die röhren, ich mach das nicht nochmal"
+          },
+          "2": {
+            "title": "turnier im netcafe",
+            "post": "das netcafe in der stadt macht ein 5on5-turnier, $10 startgeld, der sieger kriegt ne grafikkarte. wer ist dabei"
+          },
+          "re": {
+            "0": "bring meine 19 zoll röhre mit, brauch zwei leute zum tragen",
+            "1": "pizzabrötchen = bin dabei",
+            "2": "auf der letzten LAN ist im finale einer über den switch gestolpert",
+            "3": "eltern haben vielleicht gesagt, also nein",
+            "4": "auf LAN sieht man, wer wirklich gut ist"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] neue homepage ist online!",
+            "post": "{{clan}} hat endlich ne richtige seite. news, member, demos. tragt euch ins gästebuch ein, geflame wird gelöscht"
+          },
+          "1": {
+            "title": "checkt unser neues layout",
+            "post": "das ganze wochenende an der [{{tag}}]-seite gesessen. flash-intro kommt bald. sagt, was ihr denkt (seid nett)"
+          },
+          "2": {
+            "title": "[{{tag}}]-seite umgezogen",
+            "post": "neuer hoster, der alte ist gestorben. bookmarks aktualisieren und uns bei euren links eintragen"
+          },
+          "re": {
+            "0": "flash-intro lol",
+            "1": "seite ist schick, aber die musik startet von selbst",
+            "2": "hab ins gästebuch geschrieben",
+            "3": "geocities hat angerufen",
+            "4": "linkt uns zurück, dann tragen wir euch ein"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] hat nen sponsor?",
+            "post": "hab gehört, {{sClan}} redet mit nem pc-laden hier aus der gegend. mindestens gratis mauspads und shirts. muss schön sein"
+          },
+          "1": {
+            "title": "sponsor-gerücht",
+            "post": "angeblich hat [{{sTag}}] nen hardware-sponsor in aussicht, falls sie diese saison aufsteigen. weiß wer mehr"
+          },
+          "2": {
+            "title": "wie kriegt man überhaupt nen sponsor",
+            "post": "[{{sTag}}] hat angeblich jetzt einen. schreibt man einfach firmen an oder was"
+          },
+          "re": {
+            "0": "das ist ein 10%-gutschein, chillt mal",
+            "1": "gratis headsets zählen in der liga schon als sponsor lol",
+            "2": "freut mich für die, haben sie sich verdient",
+            "3": "wetten, jetzt verlieren sie nächste woche",
+            "4": "mein onkel hat nen computerladen, wollt ihr von nem typen namens Uwe gesponsert werden"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "schafft [{{usTag}}] den aufstieg?",
+            "post": "{{us}} sieht diese saison gut aus. schaffen die es in die {{up}} oder kacken sie in den playoffs ab?"
+          },
+          "1": {
+            "title": "wer steigt diese saison in die {{up}} auf",
+            "post": "[{{usTag}}] und {{other}} sehen nach favoriten aus. hat sonst noch wer ne chance?"
+          },
+          "2": {
+            "title": "[{{usTag}}] nächste saison in der {{up}}?",
+            "post": "wenn die so weitermachen, sind sie hier weg. wir sehn uns in der {{up}}"
+          },
+          "re": {
+            "0": "abkacken. jedes mal",
+            "1": "in der {{up}} werden die zerlegt, der sprung ist riesig",
+            "2": "die sind echt gut, hab ihr letztes match auf hltv gesehen",
+            "3": "playoffs sind ein anderes spiel",
+            "4": "steigt endlich auf, damit wir anderen auch mal ne chance haben"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] nächste woche",
+            "post": "free win. wir sehn uns auf dem server, taschentücher mitbringen"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] tipp",
+            "post": "{{win}}-3. und die 3 sind eco-runden, die wir aus spaß abschenken"
+          },
+          "2": {
+            "title": "{{us}} wird total überschätzt",
+            "post": "haben noch keinen geschlagen. mal sehen, was passiert, wenn sie gegen ein richtiges team spielen"
+          },
+          "3": {
+            "title": "sagt mal jemand [{{usTag}}] bescheid",
+            "post": "euer server-ping ist ein witz und euer awper auch. bis nächste woche"
+          },
+          "re": {
+            "0": "große worte für ein team, das letzte woche gegen nen mix verloren hat",
+            "1": "screenshot von dem thread machen",
+            "2": "und genau deswegen postet man nicht vorm match",
+            "3": "lol jetzt gehts los",
+            "4": "[{{usTag}}] liest das forum nicht mal",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] hat mit merc gespielt",
+            "post": "ihr 5. gestern abend stand nicht in ihrem kader. spielt in ner höheren division, weiß jeder. admins?"
+          },
+          "1": {
+            "title": "mercs in der {{league}}?",
+            "post": "[{{fwTag}}] kommt mit nem typen an, den noch nie einer gesehen hat, und der macht 30 frags gegen uns. klar."
+          },
+          "2": {
+            "title": "{{fw}} kader-check bitte",
+            "post": "admins, könnt ihr checken, wer für [{{fwTag}}] gegen uns gespielt hat? neuer name, krasser aim, „nur ein kumpel“. aha"
+          },
+          "re": {
+            "0": "oder ihr habt einfach verloren lol",
+            "1": "das war sein cousin, der ist neu",
+            "2": "demo posten oder aufhören zu heulen",
+            "3": "die admins checken eh nie was",
+            "4": "jedes team, das euch schlägt, hat anscheinend nen merc"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] auf {{fmap}}. gute games, danke, dass ihr pünktlich da wart"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} auf {{fmap}}",
+            "post": "{{fws}}-{{fls}}. unser awper hat gebrannt, demos kommen später auf unsere seite"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo ist oben, {{fmap}}. ein paar von euch wollten wissen, wie wir unsere B-executes machen, bitte schön"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, rematch?",
+            "2": "{{fmap}} ist eh ein münzwurf",
+            "3": "nice, auf hltv gesehen",
+            "4": "deren eco-runden waren ein witz"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} auf {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] nicht angetreten gegen [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] gibt auf gegen [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} hat auf {{map}} alles weggeballert, danke für die games",
+            "1": "{{ws}}-{{ls}}, gutes match. danke an alle, die zugeschaut haben",
+            "2": "gg wp. {{map}} ist jetzt unsere map, sorry not sorry",
+            "3": "gute games [{{lTag}}], war knapper als das ergebnis. demo auf unserer seite",
+            "4": "{{star}} hat uns getragen, der rest hat nur zugeguckt. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, unentschieden. keiner ist zufrieden, trotzdem gg",
+            "1": "unentschieden auf {{map}}. rematch als scrim, wann immer ihr wollt"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] ist nicht angetreten. Kampfloser Sieg für [{{wTag}}]. Regeln sind Regeln.",
+            "1": "Admin: [{{lTag}}] ist nach 15 Minuten nicht angetreten. Der Sieg geht an [{{wTag}}]."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] hat das Match mittendrin verlassen. Das gilt als kampflos aufgegeben, [{{wTag}}] gewinnt.",
+            "1": "Admin: [{{lTag}}] hat das Match nicht zu Ende gespielt. Kampfloser Sieg für [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "hab doch gesagt, {{map}} gehört uns",
+              "3": "{{star}} MVP",
+              "4": "gutes match, euer entry hat echt genervt lol",
+              "5": "der nächste bitte."
+            },
+            "gg": {
+              "0": "gg wp, habt ihr euch verdient",
+              "1": "gg, im rematch kriegen wir euch",
+              "2": "gg. die eco-runden haben uns das match gekostet",
+              "3": "gg, {{star}} war unglaublich"
+            },
+            "salty": {
+              "0": "lag. euer server steht in eurem keller",
+              "1": "gg oder so. wir hatten 2 ersatzleute dabei",
+              "2": "die hälfte von uns war auf 56k, zählt nicht",
+              "3": "schönes campen",
+              "4": "{{map}} ist ne witzmap, rematch auf ner richtigen map"
+            },
+            "crowd": {
+              "0": "auf hltv geguckt, die pistolrunde war krank",
+              "1": "knappe sache, gg an beide",
+              "2": "lol das ergebnis",
+              "3": "demo? will den clutch sehen",
+              "4": "[{{wTag}}] sieht diese saison stark aus",
+              "5": "wo war dieser einsatz letzte saison"
+            },
+            "streakWon": {
+              "0": "das sind {{streak}} siege am stück für [{{sTag}}]. hält die mal einer auf",
+              "1": "[{{sTag}}] mit {{streak}} siegen in folge, wer ist der nächste",
+              "2": "{{streak}} am stück. sind die jetzt echt gut?"
+            },
+            "streakLost": {
+              "0": "{{streak}} niederlagen am stück für [{{sTag}}], harte saison",
+              "1": "[{{sTag}}] gewinnt grad einfach gar nix mehr"
+            },
+            "ringer": {
+              "0": "wer ist {{star}}? den namen hab ich in der {{league}} noch nie gesehen. merc oder was",
+              "1": "schöner merc",
+              "2": "{{star}} ist natürlich kein smurf aus ner höheren division, klar"
+            },
+            "free": {
+              "0": "wir waren um 21 uhr pünktlich auf dem server. free win, schätze ich",
+              "1": "20 min umsonst gewartet",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "unser server ist abgeschmiert und wir haben um verlegung gebeten. check deine pns, admin",
+              "1": "bei der hälfte von uns war stromausfall, haben wir vorm match gepostet",
+              "2": "die wollten nicht mal 5 minuten warten. stark"
+            },
+            "sorry": {
+              "0": "sorry leute, haben keine 5 zusammengekriegt. rematch als scrim?",
+              "1": "unser fehler. kommt nicht wieder vor",
+              "2": "real life kam dazwischen, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: Die kampflose Wertung bleibt bestehen. Verlegungen müssen 24 Stunden vorher beantragt werden, so steht es in den Regeln.",
+              "1": "Admin: Geschlossen. Klärt das per PN."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] begrüßt {{name}}",
+              "post": "begrüßt bitte {{name}} bei {{us}}. tryouts liefen gut, erstes match nächste woche"
+            },
+            "1": {
+              "title": "kader-update: {{name}} kommt zu [{{usTag}}]",
+              "post": "{{name}} ist dabei. wir brauchten jemanden, der im vent redet, jetzt haben wir jemanden, der nie aufhört"
+            },
+            "2": {
+              "title": "neues member",
+              "post": "[{{usTag}}] hat {{name}} geholt. scrims willkommen"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} verlässt [{{usTag}}]",
+              "post": "{{name}} ist nicht mehr bei uns. kein drama, viel glück da draußen"
+            },
+            "1": {
+              "title": "kaderänderung",
+              "post": "{{name}} und [{{usTag}}] gehen getrennte wege. wir schauen uns nach ersatz um"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "neuer clan: {{us}} [{{usTag}}]",
+              "post": "hi leute, wir sind neu in der {{league}}: {{names}}. wir scrimmen fast jeden abend, addet uns im irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] ist da",
+              "post": "{{us}} hat sich grad gegründet. kader: {{names}}. seid nett zu uns (lieber nicht)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "willkommen",
+              "1": "guter fang",
+              "2": "gl diese saison",
+              "3": "wer? nie gehört"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "wohin gehts?",
+              "2": "war ja klar"
+            },
+            "newClan": {
+              "0": "willkommen in der {{league}}",
+              "1": "scrimmt mal gegen uns",
+              "2": "noch ein neuer clan, cool. wir sehn uns auf dem server"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: neuer spielplan ist online",
+            "post": "Der Spielplan ist online. MR{{mr}}, 5on5, wer nach 15 Minuten nicht da ist, verliert kampflos, Demos auf Anfrage. glhf an alle"
+          },
+          "1": {
+            "title": "{{league}}: die saison geht los",
+            "post": "Die Begegnungen stehen. Match-Server brauchen einen HLTV-Slot. Bitte lest den Regel-Thread, bevor ihr Fragen stellt."
+          },
+          "2": {
+            "title": "saisonregeln + spielplan",
+            "post": "Gleiche Regeln wie letzte Saison: MR{{mr}}, Messer um die Seiten, FF an, keine Scripts. Ergebnisse bitte in diesem Forum melden."
+          },
+          "re": {
+            "0": "glhf an alle",
+            "1": "dürfen wir mitten in der saison unseren clantag ändern?",
+            "2": "wann fangen die playoffs an",
+            "3": "{{map}} in woche 1, nice",
+            "4": "wer leitet denn noch nen clan von letzter saison lol"
+          }
+        }
       }
     },
     "news": {
