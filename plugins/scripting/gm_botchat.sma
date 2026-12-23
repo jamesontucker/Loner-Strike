@@ -6898,7 +6898,10 @@ social_section(const msg[], section[], len)
 		"how is your night", "hows the night", "everyones night", "you guys good", "you good" }
 	// (run 9) stories, life stories, fun asks, vibes: lines the model now plays along with
 	static const STORY[][] = { "story", "stories", "tell me a joke", "tell us a joke", "a joke", "weirdest thing", "craziest thing",
-		"funniest thing", "scariest thing", "fairy tale", "bedtime" }
+		"funniest thing", "scariest thing", "fairy tale", "bedtime",
+		// ("say something crazy": words, not a stunt - owner 2026-12-23)
+		"say something", "say somethin", "say anything", "say some", "tell me something", "tell us something", "tell me somethin",
+		"type something", "talk crazy", "talk some" }
 	static const LIFE[][] = { "about your life", "about their life", "your life story", "life story", "about yourself", "about urself",
 		"tell me about you", "your story", "about ur life", "describe yourself" }
 	static const FUN[][] = { "dance", "be silly", "do a trick", "sing", "barrel roll", "like a pirate", "like a chicken", "say hi",
@@ -11475,6 +11478,15 @@ bool:about_past(const c[])
 	return any_in(c, PAST, sizeof PAST)
 }
 
+// "Say something crazy", "tell us something wild", "type something funny": asked for words, not a stunt
+bool:said_asked(const c[])
+{
+	static const SAY[][] = { "say something", "say somethin", "say anything", "say some ", "say smth", "say sth", "tell me something",
+		"tell us something", "tell me somethin", "tell me anything", "tell us anything", "type something", "talk crazy", "talk some",
+		"say a ", "tell me a ", "tell us a " }
+	return any_in(c, SAY, sizeof SAY)
+}
+
 // "Do something crazy", however it's put: "do some crazy shit", "be a bit silly", "pull off a cool
 // trick", "go nuts", "surprise me"
 bool:crazy_asked(const c[])
@@ -12706,6 +12718,9 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	static const EACH[][] = { "shoot each other", "shoot eachother", "kill each other", "shoot one another", "shoot at each other" }
 	if (any_in(c, EACH, sizeof EACH))
 		return I_SHOOTEACH
+	// ("say something crazy", "tell me something wild": they want words - a chat answer (r_story), not a stunt)
+	if (said_asked(c))
+		return I_NONE
 	static const CRAZY[][] = { "something crazy", "something stupid", "something cool", "something funny", "something dumb", "go crazy",
 		"show off", "something insane", "something wild", "craziness", "some crazy" }
 	if ((any_in(c, CRAZY, sizeof CRAZY) && !about_past(c)) || crazy_asked(c))
