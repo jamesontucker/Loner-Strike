@@ -8763,15 +8763,26 @@ bool:continue_thread(id, const msg[], const said[], to, bool:team)
 	if (!bot)
 		return false
 	new Float:now = get_gametime()
-	if (!is_user_connected(bot) || !is_user_bot(bot) || g_ThreadTurns[id] >= thread_cap(bot) + banter_lines(id, bot) || in_combat(bot) || !can_answer(bot, id)
+	// on the mic it's a conversation, not chat: it goes on while they keep talking to it (a long cap, a longer gap -
+	// voice to text, the model and the bot's own voice all take a moment), and people talk on the mic mid-fight. It
+	// still ends when they stop, name someone else or talk to everyone (owner 2026-12-23: voice talk stopped after
+	// about two answers - the typed thread's 3-line cap, a fight, the 20 s gap)
+	new bool:voice = !g_LineTyped && !test_asker(id)
+	new cap = thread_cap(bot) + banter_lines(id, bot) + (voice ? 10 : 0)
+	new Float:gap = voice ? floatmax(banter_gap(id, bot), 45.0) : banter_gap(id, bot)
+	if (!is_user_connected(bot) || !is_user_bot(bot) || g_ThreadTurns[id] >= cap || (!voice && in_combat(bot)) || !can_answer(bot, id)
 		|| (to && to != bot) || (team && get_user_team(bot) != get_user_team(id))
 		// said to everyone ("are you guys gay or straight"): the lobby's, not this bot's thread
 		|| (!to && group_words(msg) && group_section(said))
-		|| (now - g_ThreadAt[id] >= banter_gap(id, bot) && to != bot && !quoted(msg, g_ThreadLine[id])))
+		|| (now - g_ThreadAt[id] >= gap && to != bot && !quoted(msg, g_ThreadLine[id])))
 	{
 		g_ThreadBot[id] = 0
 		return false
 	}
+	// (still writing its answer to their last line - the model, its voice: that answer is on its way, and the thread
+	// stays theirs; dropping it here left the next line to nobody)
+	if (g_AiState[bot])
+		return true
 	// something new ("where is he", "gg") gets its own answer, from this bot; anything
 	// else ("sure", "lol", the same thing again) carries on what it was saying
 	new section[32], topic[24]
@@ -8797,6 +8808,9 @@ bool:continue_thread(id, const msg[], const said[], to, bool:team)
 	if (banter_lines(id, bot) || banter_is(said))
 		chance = banter_calm(bot) ? 0.97 : 0.85
 	chance *= 0.6 + 0.4 * personality()
+	// (talked to on the mic: it answers, as anyone in a voice conversation does)
+	if (voice)
+		chance = floatmax(chance, 0.95)
 	// (their answer to a line of this bot's: it answers - gm_botchat_convo.inc)
 	chance = cv_reply_chance(id, bot, chance)
 	if (random_float(0.0, 1.0) > chance)
