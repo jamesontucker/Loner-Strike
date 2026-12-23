@@ -86,21 +86,41 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
       if (path.endsWith("/import")) return { ...(views[now] as object), imported: { candidates: 1 } };
       if (path.endsWith("/roster")) return { format: "lsroster", version: 1, clan: { name: "Midnight Mice", tag: "MM" }, players: [] };
       if (path.endsWith("/say")) {
-        const v = structuredClone(views[now]) as { career: { messages: unknown[]; events: { answer: number | null }[] }; counted?: number | null; reply?: boolean; talk?: boolean };
-        const b = body as { chan: string; text: string; event: number | null };
-        v.career.messages.push({ n: 999, chan: b.chan, who: "you", key: "talk.raw", args: { text: b.text }, night: "" });
+        const v = structuredClone(views[now]) as { career: { messages: { n: number }[]; events: { answer: number | null; who: string }[]; players: { id: string; name: string; clan: string }[]; clan: { id: string } }; counted?: number | null; reply?: boolean; replies?: string[]; chan?: string; talk?: boolean };
+        const b = body as { chan: string; to: string; text: string; event: number | null };
+        // (as the app, irc.rs: the line names who it's to; a /msg goes to their query window)
+        const msg = /^\/msg\s+(\S+)\s+(.*)$/i.exec(b.text);
+        const chan = msg ? v.career.players.find((p) => p.name.toLowerCase() === msg[1].toLowerCase())?.id ?? b.chan : b.chan;
+        const text = msg ? msg[2] : b.text;
+        const named = chan.startsWith("#") ? v.career.players.filter((p) => p.clan === v.career.clan.id && text.toLowerCase().includes(p.name.toLowerCase())).map((p) => p.id) : [];
+        const n = Math.max(999, ...v.career.messages.map((m) => m.n)) + 1;
+        v.career.messages.push({ n, chan, who: "you", key: "talk.raw", args: { text, ...(named.length ? { to: named, at: [] } : {}) }, night: "" } as never);
         if (b.event !== null) v.career.events[b.event].answer = 0;
         v.counted = b.event === null ? null : 0;
         // (as the app: talk always gets a reply; an event's answer only the model's extra one)
         v.reply = b.event === null || !!v.talk;
+        v.replies = !v.reply ? [] : !chan.startsWith("#") ? [chan] : named.length ? named : [b.to || "leek"];
+        v.chan = chan;
         return (views[now] = v);
       }
       if (path.endsWith("/reply")) {
-        // their reply: the model's words when it's on, else a written line (talk.w.*)
-        const v = structuredClone(views[now]) as { career: { messages: unknown[] }; talk?: boolean; how?: string };
+        // their reply: the model's words when it's on, else a written line (talk.w.*); to you when your line named them
+        const v = structuredClone(views[now]) as { career: { messages: { n: number; chan: string; who: string; args: { to?: string[] } }[] }; talk?: boolean; how?: string };
         const b = body as { chan: string; to: string };
-        v.career.messages.push(v.talk ? { n: 1000, chan: b.chan, who: b.to, key: "talk.raw", args: { text: "lol ya im here" }, night: "" } : { n: 1000, chan: b.chan, who: b.to, key: "talk.w.ask.1", args: {}, night: "" });
+        const mine = [...v.career.messages].reverse().find((m) => m.chan === b.chan && m.who === "you");
+        const to = mine?.args.to?.includes(b.to) ? { to: ["you"] } : {};
+        const n = Math.max(1000, ...v.career.messages.map((m) => m.n)) + 1;
+        v.career.messages.push((v.talk ? { n, chan: b.chan, who: b.to, key: "talk.raw", args: { text: "lol ya im here", ...to }, night: "" } : { n, chan: b.chan, who: b.to, key: "talk.w.ask.1", args: { ...to }, night: "" }) as never);
         v.how = v.talk ? "ai" : "written";
+        return (views[now] = v);
+      }
+      if (path.endsWith("/query")) {
+        const v = structuredClone(views[now]) as { career: { queries?: { open?: string[]; closed?: Record<string, number> } } };
+        const b = body as { do: string; who: string };
+        const q = v.career.queries ?? {};
+        q.open = (q.open ?? []).filter((x) => x !== b.who).concat(b.do === "open" ? [b.who] : []);
+        if (b.do === "close") q.closed = { ...(q.closed ?? {}), [b.who]: 99999 };
+        v.career.queries = q;
         return (views[now] = v);
       }
       if (path.endsWith("/worlds")) return (now = (body as { what: string }).what === "go" ? "worlds-veto" : now), views[now];
@@ -464,6 +484,75 @@ test("without AI Conversation: typing still gets an answer, a written one in the
   const reply = c.posts.find(([p]) => p.endsWith("/reply"));
   expect(reply?.[1]).toMatchObject({ chan: "#find-a-scrim", text: "anyone up for a scrim tonight?", event: null });
   await shot(page, "talk-written");
+});
+
+test("Locker room IRC: picking a nick only shows them; @ and Tab complete nicks; who a line is to is in the line", async ({ page }) => {
+  const c = career(VIEWS(), "after-scrim");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Locker room").click();
+  await page.locator(".career-irc-chans").getByRole("button", { name: "#find-a-scrim" }).click();
+  // (the owner: a nick picked on the right made every line go to them. Now it only shows who they are)
+  await page.locator(".career-irc-nicks").getByRole("button", { name: "Mara" }).click();
+  await expect(page.locator(".career-person h3")).toHaveText("Mara");
+  const input = page.locator(".career-irc-type input");
+  await input.fill("anyone up tonight?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect.poll(() => c.posts.filter(([p]) => p.endsWith("/say")).length).toBe(1);
+  expect(c.posts.find(([p]) => p.endsWith("/say"))?.[1]).toMatchObject({ chan: "#find-a-scrim", to: "", text: "anyone up tonight?" });
+  // "@" lists who's here as you type; Enter picks
+  await input.fill("");
+  await input.pressSequentially("@ve");
+  const list = page.getByRole("listbox", { name: "Nicks" });
+  await expect(list.getByRole("option")).toHaveText(["Vex"]);
+  await input.press("Enter");
+  await expect(input).toHaveValue("@Vex ");
+  // Tab completes a nick you started, "nick: " at the start of the line
+  await input.fill("");
+  await input.pressSequentially("mar");
+  await input.press("Tab");
+  await expect(input).toHaveValue("Mara: ");
+  await input.pressSequentially("you on?");
+  await page.getByRole("button", { name: "Send" }).click();
+  // (her reply to a line that named her: the nick highlight)
+  await expect(page.locator(".career-irc-line.hl")).toHaveCount(1, { timeout: 8000 });
+  expect(c.posts.filter(([p]) => p.endsWith("/reply")).map(([, b]) => (b as { to: string }).to)).toContain("celery");
+  await shot(page, "irc-mention");
+});
+
+test("Locker room IRC: queries open by double-click or /msg, close with ×; /help and unknown commands answer the IRC way", async ({ page }) => {
+  const c = career(VIEWS(), "after-scrim");
+  await open(page, { section: "career", handle: c.handle });
+  await tab(page, "Locker room").click();
+  await page.locator(".career-irc-chans").getByRole("button", { name: "#find-a-scrim" }).click();
+  const input = page.locator(".career-irc-type input");
+  await input.fill("/dance");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".career-irc-note").last()).toHaveText("* DANCE Unknown command");
+  await input.fill("/help");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".career-irc-note").last()).toContainText("/msg");
+  await input.fill("/msg nobodyhere hi");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".career-irc-note").last()).toContainText("nobodyhere: No such nick/channel");
+  expect(c.posts.filter(([p]) => p.endsWith("/say"))).toHaveLength(0);
+  // double-click a nick: their query window, named after them
+  await page.locator(".career-irc-nicks").getByRole("button", { name: "Jace" }).dblclick();
+  expect(c.posts.find(([p]) => p.endsWith("/query"))?.[1]).toEqual({ do: "open", who: "squishy" });
+  await expect(page.locator(".career-irc-chan[aria-current]")).toHaveText("Jace");
+  await expect(page.locator(".career-irc-topic b")).toHaveText("Jace");
+  // /msg from a channel: the line goes to their window, only they answer
+  await page.locator(".career-irc-chans").getByRole("button", { name: "#find-a-scrim" }).click();
+  await input.fill("/msg Vex u good?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".career-irc-chan[aria-current]")).toHaveText("Vex");
+  await expect(page.locator(".career-irc-line.you").last()).toContainText("u good?");
+  await expect.poll(() => c.posts.filter(([p]) => p.endsWith("/reply")).length).toBe(1);
+  expect(c.posts.find(([p]) => p.endsWith("/reply"))?.[1]).toMatchObject({ chan: "leek", to: "leek" });
+  await shot(page, "irc-query");
+  // × closes it
+  await page.getByRole("button", { name: "Close Vex" }).click();
+  await expect(page.locator(".career-irc-chan[aria-current]")).not.toHaveText("Vex");
+  expect(c.posts.filter(([p]) => p.endsWith("/query")).at(-1)?.[1]).toEqual({ do: "close", who: "leek" });
 });
 
 test("make a player on a budget and bring him to tryouts", async ({ page }) => {
