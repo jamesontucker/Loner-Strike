@@ -14,6 +14,7 @@ import { useNav } from "./store";
 import { afterSheetBack, Sheet, useConfirm } from "./ui";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
 import { careersFromInside, useCareerMenu } from "./views/career/careerMenu";
+import { CAREER_GUIDE_URL } from "./views/DocsLink";
 
 export type HubStatus = Partial<Record<HubId, { hint?: string; pill?: ReactNode; dot?: "on" | "warn" }>>;
 
@@ -178,8 +179,8 @@ function CareerMenu({ picked }: { /** (the phone's More sheet: closes after a pi
       onKeyDown={(e) => {
         // (Up and Down move through the menu's items and pages, like a list)
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-        const all = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
-        const i = all.indexOf(document.activeElement as HTMLButtonElement);
+        const all = [...e.currentTarget.querySelectorAll<HTMLElement>("button, a[href]")];
+        const i = all.indexOf(document.activeElement as HTMLElement);
         if (i < 0) return;
         e.preventDefault();
         all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length]?.focus();
@@ -229,6 +230,14 @@ function CareerMenu({ picked }: { /** (the phone's More sheet: closes after a pi
           </div>
         );
       })}
+      {/* the full Career guide on the docs site, under Help: opens in the browser */}
+      <a className="nav-item hub-page career-menu-item career-menu-guide" href={CAREER_GUIDE_URL} target="_blank" rel="noreferrer" title={tr("misc:docs.howToPlayTitle")} onClick={() => picked?.()}>
+        <Icon name="library" size={16} />
+        <span className="hub-page-name">{tr("misc:docs.howToPlay")}</span>
+        <svg className="career-menu-out" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+        </svg>
+      </a>
     </nav>
   );
 }

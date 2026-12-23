@@ -141,6 +141,8 @@
     "docs": "Doku zu {{what}} im Browser öffnen",
     "referenceLabel": "Referenz",
     "docsLabel": "Doku",
+    "howToPlay": "So spielst du",
+    "howToPlayTitle": "Den ganzen Career-Guide im Browser öffnen",
     "referenceStudio": "alle Nodes im Spielmodus-Studio",
     "referenceEditor": "Werkzeuge und Tasten des Map-Editors (und seine Entities)"
   },

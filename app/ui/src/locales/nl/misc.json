@@ -141,6 +141,8 @@
     "docs": "Open de documentatie over {{what}} in je browser",
     "referenceLabel": "Naslag",
     "docsLabel": "Documentatie",
+    "howToPlay": "Zo speel je",
+    "howToPlayTitle": "Open de volledige Career-gids in je browser",
     "referenceStudio": "elke node van de Spelmodusstudio",
     "referenceEditor": "de tools en toetsen van de mapeditor (en de entity's)"
   },

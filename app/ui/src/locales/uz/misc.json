@@ -141,6 +141,8 @@
     "docs": "{{what}} haqidagi hujjatlarni brauzerda ochish",
     "referenceLabel": "Ma’lumotnoma",
     "docsLabel": "Hujjatlar",
+    "howToPlay": "Qanday o‘ynaladi",
+    "howToPlayTitle": "Career bo‘yicha to‘liq qo‘llanmani brauzerda ochish",
     "referenceStudio": "Rejimlar studiyasining har bir tuguni",
     "referenceEditor": "karta muharriri vositalari va tugmalari (va uning entitylari)"
   },

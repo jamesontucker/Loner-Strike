@@ -5547,6 +5547,8 @@
   },
   "help": {
     "sub": "İlk hafta rehberi, her şeyin ne anlama geldiği ve neyin nerede olduğu.",
+    "howToPlayTitle": "Career nasıl oynanır",
+    "howToPlayText": "lonerstrike.com'daki rehberin tamamı: adım adım ilk sezonun, hafta, para, kadron, maç geceleri ve lig.",
     "guideText": "Zaten yapacağın altı kısa adım: klanla tanış, Soyunma odasına cevap ver, hazırlan, oyna, sonucu oku, ilk maç gecen.",
     "guideAgain": "İlk hafta rehberini yine göster",
     "guideBack": "Rehber geri döndü: ilk maç gecene kadar her Career sayfasında.",

@@ -5606,6 +5606,8 @@
   },
   "help": {
     "sub": "The first-week guide, what each thing means, and where things are.",
+    "howToPlayTitle": "How to play Career",
+    "howToPlayText": "The full guide on lonerstrike.com: your first season step by step, the week, money, your roster, match nights and the league.",
     "guideText": "Six short steps you do anyway: meet the clan, answer the Locker room, get ready, play, read the result, your first match night.",
     "guideAgain": "Show the first-week guide again",
     "guideBack": "The guide is back, on every Career page until your first match night.",

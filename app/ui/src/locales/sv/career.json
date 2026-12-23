@@ -5627,6 +5627,8 @@
   },
   "help": {
     "sub": "Första veckans guide, vad allt betyder och var saker finns.",
+    "howToPlayTitle": "Så spelar du Career",
+    "howToPlayText": "Hela guiden på lonerstrike.com: din första säsong steg för steg, veckan, pengar, din trupp, matchkvällar och ligan.",
     "guideText": "Sex korta steg som du gör ändå: möt klanen, svara i Omklädningsrummet, gör dig redo, spela, läs resultatet, din första matchkväll.",
     "guideAgain": "Visa första veckans guide igen",
     "guideBack": "Guiden är tillbaka, på varje Career-sida fram till din första matchkväll.",

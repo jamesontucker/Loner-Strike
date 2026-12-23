@@ -5627,6 +5627,8 @@
   },
   "help": {
     "sub": "La guida della prima settimana, cosa vuol dire ogni cosa e dove si trova.",
+    "howToPlayTitle": "Come si gioca a Career",
+    "howToPlayText": "La guida completa su lonerstrike.com: la tua prima stagione passo per passo, la settimana, i soldi, la tua rosa, le serate di partita e la lega.",
     "guideText": "Sei passi brevi che fai comunque: conosci il clan, rispondi nello Spogliatoio, preparati, gioca, leggi il risultato, la tua prima serata di campionato.",
     "guideAgain": "Mostra di nuovo la guida della prima settimana",
     "guideBack": "La guida è tornata, in ogni pagina della Career fino alla tua prima serata di campionato.",

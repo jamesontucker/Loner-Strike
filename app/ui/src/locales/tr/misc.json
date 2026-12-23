@@ -140,6 +140,8 @@
     "docs": "Şununla ilgili belgeleri tarayıcında aç: {{what}}",
     "referenceLabel": "Başvuru",
     "docsLabel": "Dokümanlar",
+    "howToPlay": "Nasıl oynanır",
+    "howToPlayTitle": "Career rehberinin tamamını tarayıcında aç",
     "referenceStudio": "Oyun Modu Stüdyosu'nun tüm node'ları",
     "referenceEditor": "harita editörünün araçları ve tuşları (ve entity'leri)"
   },

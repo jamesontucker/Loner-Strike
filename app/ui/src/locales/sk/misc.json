@@ -142,6 +142,8 @@
     "docs": "Otvoriť v prehliadači dokumentáciu: {{what}}",
     "referenceLabel": "Referencia",
     "docsLabel": "Dokumentácia",
+    "howToPlay": "Ako hrať",
+    "howToPlayTitle": "Otvoriť v prehliadači celého sprievodcu Career",
     "referenceStudio": "každý node Štúdia herných režimov",
     "referenceEditor": "nástroje a klávesy editora máp (a jeho entity)"
   },

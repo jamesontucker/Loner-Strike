@@ -5626,6 +5626,8 @@
   },
   "help": {
     "sub": "Birinchi hafta qo‘llanmasi, har bir narsa nimani anglatishi va nima qayerdaligi.",
+    "howToPlayTitle": "Career qanday o‘ynaladi",
+    "howToPlayText": "lonerstrike.com’dagi to‘liq qo‘llanma: birinchi mavsumingiz qadamma-qadam, hafta, pul, tarkib, o‘yin kechalari va liga.",
     "guideText": "Baribir qiladigan oltita qisqa qadam: klan bilan tanishish, Kiyinish xonasida javob berish, tayyorlanish, o‘ynash, natijani o‘qish, birinchi match kechangiz.",
     "guideAgain": "Birinchi hafta qo‘llanmasini yana ko‘rsatish",
     "guideBack": "Qo‘llanma qaytdi: birinchi match kechangizgacha Career rejimining har bir sahifasida chiqadi.",

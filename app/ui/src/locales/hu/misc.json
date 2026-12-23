@@ -141,6 +141,8 @@
     "docs": "A dokumentáció megnyitása a böngészőben erről: {{what}}",
     "referenceLabel": "Referencia",
     "docsLabel": "Dokumentáció",
+    "howToPlay": "Hogyan játssz",
+    "howToPlayTitle": "A teljes Career-útmutató megnyitása a böngészőben",
     "referenceStudio": "a Játékmód-stúdió minden csomópontja",
     "referenceEditor": "a pályaszerkesztő eszközei és billentyűi (és entitásai)"
   },

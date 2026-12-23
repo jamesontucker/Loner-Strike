@@ -5626,6 +5626,8 @@
   },
   "help": {
     "sub": "Ensimmäisen viikon opas, mitä mikin tarkoittaa ja mistä löydät mitäkin.",
+    "howToPlayTitle": "Näin pelaat Careeria",
+    "howToPlayText": "Koko opas lonerstrike.comissa: ensimmäinen kautesi askel askeleelta, viikko, raha, kokoonpano, ottelu-illat ja liiga.",
     "guideText": "Kuusi lyhyttä vaihetta, jotka teet joka tapauksessa: tapaa klaani, vastaa pukukopissa, valmistaudu, pelaa, lue tulos ja ensimmäinen otteluiltasi.",
     "guideAgain": "Näytä ensimmäisen viikon opas uudelleen",
     "guideBack": "Opas on taas näkyvissä jokaisella Career-sivulla ensimmäiseen otteluiltaasi asti.",

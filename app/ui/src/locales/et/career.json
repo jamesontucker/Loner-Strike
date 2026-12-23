@@ -5626,6 +5626,8 @@
   },
   "help": {
     "sub": "Esimese nädala juhend, mida mis tähendab ja kus mis asub.",
+    "howToPlayTitle": "Kuidas Careeri mängida",
+    "howToPlayText": "Täielik juhend lonerstrike.com-is: esimene hooaeg samm-sammult, nädal, raha, koosseis, mänguõhtud ja liiga.",
     "guideText": "Kuus lühikest sammu, mida teed niikuinii: tutvu klanniga, vasta riietusruumis, valmistu, mängi, loe tulemust, sinu esimene matšiõhtu.",
     "guideAgain": "Näita esimese nädala juhendit uuesti",
     "guideBack": "Juhend on tagasi, igal Career-lehel kuni sinu esimese matšiõhtuni.",

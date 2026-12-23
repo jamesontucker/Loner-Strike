@@ -141,6 +141,8 @@
     "docs": "Avaa selaimessa ohjeet aiheesta: {{what}}",
     "referenceLabel": "Käsikirja",
     "docsLabel": "Ohjeet",
+    "howToPlay": "Näin pelaat",
+    "howToPlayTitle": "Avaa koko Career-opas selaimessa",
     "referenceStudio": "Pelitilastudion kaikki solmut",
     "referenceEditor": "karttaeditorin työkalut ja näppäimet (ja sen entiteetit)"
   },

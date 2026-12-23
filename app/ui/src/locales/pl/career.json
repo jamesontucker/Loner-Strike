@@ -5784,6 +5784,8 @@
   },
   "help": {
     "sub": "Poradnik pierwszego tygodnia, co znaczy każda rzecz i gdzie co jest.",
+    "howToPlayTitle": "Jak grać w Career",
+    "howToPlayText": "Pełny poradnik na lonerstrike.com: twój pierwszy sezon krok po kroku, tydzień, pieniądze, skład, wieczory meczowe i liga.",
     "guideText": "Sześć krótkich kroków, które i tak robisz: poznaj klan, odpowiedz w szatni, przygotuj się, zagraj, przeczytaj wynik, twój pierwszy wieczór meczowy.",
     "guideAgain": "Pokaż znowu poradnik pierwszego tygodnia",
     "guideBack": "Poradnik wrócił: jest na każdej stronie Career aż do twojego pierwszego wieczoru meczowego.",
