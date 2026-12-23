@@ -51,6 +51,11 @@
 	    the lowest place along the wall, a little off for the sloppy ones, and let go of where
 	    it is when nobody stands there - never in the door's gap (one dropped there goes
 	    back where it came from)
+	  - laid as a wall is laid: course on course, each block on a level bed (not bridged over a dip,
+	    which leaves a hole under it; over a shallow one only when nothing else fits, never a deep one),
+	    flush with the tops beside it, not far over the wall's top line, past an opening's end only where
+	    it's buried in the map's own wall. How fussy is the builder's (gm_people's skill and style: the
+	    good and the careful build clean, newbies a little rougher, nobody a heap)
 	  - fewer wasted trips: a block that can't be carried in is tried another way, put in from
 	    close by, or left where it is still its own to come back for; one for a wall that
 	    filled meanwhile goes to the nearest that didn't
@@ -151,7 +156,8 @@
 #define MAX_REG    28
 #define MAX_OPEN   10                                  // a pocket's openings (6 at most) and inner layers
 #define POCKET_OPEN 8
-#define MAX_LAYERS 4                                   // a base's inner layers (second walls behind the first)
+#define MAX_LAYERS 2                                   // a base's inner layers (second walls behind the first: the door's, and
+                                                       // where the zombies come first - a second layer only where it helps)
 #define CELLS      40
 #define CELL       16.0
 #define DOOR_W     52.0
@@ -350,6 +356,8 @@ new Float:g_PlanS[33], Float:g_PlanA[33]               // where along its openin
 new g_Bought[33]                                       // shop items bought this round (bits)
 new Float:g_PlanTop[33], bool:g_Here                  // how high the wall will be there; find_slot for a block that's there
 new bool:g_SlotFront                                   // find_slot's last place is in front of the wall (a gap shorter than the block)
+new bool:g_SlotBridge                                  // ...or over a dip in the wall (no level bed for it anywhere)
+new Float:g_Bed[33], Float:g_Neat[33]                  // how level a bed it wants under a block (units), how much it cares for tidy tops (0-1)
 new Float:g_GapAt
 new g_ZTarget[33], Float:g_ZUntil[33], bool:g_ZBash[33], Float:g_ZAt[33][3]
 new bool:g_Told[33]
@@ -3248,13 +3256,39 @@ bool:gets_past(w, k)
 // keep on while their base has a gap - pick_job) and how neatly
 set_builder(id)
 {
+	// (who it is: the good build more and cleaner, newbies less and messier - never a heap; the careful are tidier
+	// than their skill, the tilty and the rushers less so)
+	new skill = bot_skill(id), temper = 1, style = -1
+	if (LibraryExists("gm_people", LibType_Library))
+	{
+		temper = people_get(id, "temper")
+		style = people_get(id, "style")
+	}
 	if (g_Style[id] < 0)
 	{
+		static const WORK[4] = { 25, 45, 60, 75 }, HELP[4] = { 45, 35, 30, 25 }
 		new s = random_num(1, 100)
-		g_Style[id] = s <= 50 ? S_WORKER : s <= 80 ? S_HELPER : S_LAZY
+		g_Style[id] = s <= WORK[skill] ? S_WORKER : s <= WORK[skill] + HELP[skill] ? S_HELPER : S_LAZY
 	}
 	g_Quota[id] = g_Style[id] == S_WORKER ? random_num(8, 12) : g_Style[id] == S_HELPER ? random_num(5, 8) : random_num(1, 3)
-	g_Jit[id] = g_Style[id] == S_WORKER ? 0.5 : g_Style[id] == S_HELPER ? 1.5 : 4.0
+	static const Float:JIT[4] = { 4.0, 2.0, 1.0, 0.5 }, Float:BED[4] = { 16.0, 10.0, 6.0, 4.0 }, Float:NEAT[4] = { 0.25, 0.55, 0.85, 1.0 }
+	g_Jit[id] = JIT[skill]
+	g_Bed[id] = BED[skill]
+	g_Neat[id] = NEAT[skill]
+	if (style == 3)
+	{
+		g_Bed[id] = floatmax(4.0, g_Bed[id] - 3.0)
+		g_Neat[id] = floatmin(1.0, g_Neat[id] + 0.2)
+		g_Jit[id] *= 0.6
+	}
+	else if (temper == 2 || style == 0)
+	{
+		g_Bed[id] = floatmin(20.0, g_Bed[id] + 4.0)
+		g_Neat[id] *= 0.7
+		g_Jit[id] *= 1.4
+	}
+	if (g_Style[id] == S_LAZY)
+		g_Jit[id] = floatmin(6.0, g_Jit[id] * 1.5)
 	// (a moment to look around first, as people do)
 	g_NextJob[id] = get_gametime() + random_float(0.5, 3.0)
 }
@@ -4350,7 +4384,7 @@ pick_job(id, Float:now)
 		// (only blocks with a place along it - a short one for a short gap: worked out once per
 		// length, the blocks come in a few sizes)
 		new pick[6] = { -1, -1, -1, -1, -1, -1 }, Float:cost[6] = { 999999.0, 999999.0, 999999.0, 999999.0, 999999.0, 999999.0 }
-		new Float:lens[8], bool:lensOk[8], nl, Float:trip, Float:trips[6]
+		new Float:lens[8], Float:talls[8], bool:lensOk[8], nl, Float:trip, Float:trips[6]
 		new Float:far = g_Marked ? botnav_flood_dist(g_S, botnav_area_at(me)) : 0.0
 		new Float:c[3]
 		for (new bb = 0; bb < g_BN; bb++)
@@ -4360,15 +4394,16 @@ pick_job(id, Float:now)
 			new owner = pev(g_BEnt[bb], pev_iuser1)
 			if (owner && owner != id)
 				continue
-			new Float:len = turn_along(bb, best), li = -1
+			new Float:len = turn_along(bb, best), Float:tl = turn_tall(bb, best), li = -1
 			for (new q = 0; q < nl && li < 0; q++)
-				if (floatabs(lens[q] - len) < 1.0)
+				if (floatabs(lens[q] - len) < 1.0 && floatabs(talls[q] - tl) < 1.0)
 					li = q
 			if (li < 0)
 			{
 				new Float:ts, Float:tb
 				li = nl < sizeof lens ? nl++ : sizeof lens - 1
 				lens[li] = len
+				talls[li] = tl
 				lensOk[li] = find_slot(id, bb, best, ts, tb)
 			}
 			if (!lensOk[li])
@@ -4924,7 +4959,14 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 			d0 = floatmin(d0, c * CELL)
 			d1 = floatmax(d1, (c + 1) * CELL)
 		}
-	new Float:bestScore = 999999.0
+	// (laid as a wall is laid: course on course, each block on a level bed - not bridged over a dip, which
+	// leaves a hole under it that only a block stood in front of stops; flush with the tops beside it; not
+	// far over the wall's top line; past an end only buried in the map's own wall, not poking out the far
+	// side of it or into the open. How fussy is the builder's: g_Bed, g_Neat)
+	new Float:tall = g_BTurn[b][r][2], Float:depth = g_BTurn[b][r][axis == 0 ? 1 : 0], Float:top = g_OpTop[k][o]
+	new Float:across = g_OpInner[k][o] ? depth * 0.5 + 1.0 : -depth * 0.5
+	new Float:tol = g_Bed[id] > 0.0 ? g_Bed[id] : 8.0, Float:neat = g_Neat[id]
+	new Float:bestScore = 999999.0, Float:bridgeScore = 999999.0, Float:bridgeS, Float:bridgeBase
 	for (new i = 0; i <= cells + 3; i++)
 	{
 		// (each cell's start, the block put flush with the far end, up against either side of the door,
@@ -4936,7 +4978,7 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 			continue
 		if (st + along > d0 && st < d1)
 			continue
-		new Float:base = 0.0, covered, needing
+		new Float:base = 0.0, Float:low = 99999.0, covered, needing
 		for (new c = 0; c < cells; c++)
 		{
 			new Float:c0 = c * CELL
@@ -4944,10 +4986,15 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 				continue
 			covered++
 			base = floatmax(base, h[c])
-			if (h[c] < g_OpTop[k][o])
+			low = floatmin(low, h[c])
+			if (h[c] < top)
 				needing++
 		}
-		if (!covered || !needing || base >= g_OpTop[k][o])
+		if (!covered || !needing || base >= top)
+			continue
+		// (past an end of the opening: buried in the map's wall all the way, or not at all)
+		if ((st < -8.0 && !in_map_wall(o, 0.0, st, across, base, base + tall))
+			|| (st + along > width + 8.0 && !in_map_wall(o, width, st + along, across, base, base + tall)))
 			continue
 		new Float:score = base * 2.0 - needing * 4.0 + (covered - needing) * 10.0
 		// (beside the wall's end, the door's frame or a block already at this height: the wall
@@ -4959,14 +5006,33 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 			score -= 8.0
 		if (leftOk && rightOk)
 			score -= 4.0
-		if (score < bestScore)
+		// (its top level with the tops beside it: a course, not a step)
+		if (l >= 0 && l < cells && h[l] > 0.0 && floatabs(h[l] - (base + tall)) < 5.0)
+			score -= 6.0 * neat
+		if (rr >= 0 && rr < cells && h[rr] > 0.0 && floatabs(h[rr] - (base + tall)) < 5.0)
+			score -= 6.0 * neat
+		// (sticking up well over the wall's top line, or out past its end into the map's wall: a fitting one first)
+		if (base + tall > top + 12.0)
+			score += (base + tall - top - 12.0) * 0.3 * neat
+		score += (floatmax(0.0, -st) + floatmax(0.0, st + along - width)) * 0.05
+		if (base - low <= tol)
 		{
-			bestScore = score
-			bestS = st
-			bestBase = base
+			if (score < bestScore)
+			{
+				bestScore = score
+				bestS = st
+				bestBase = base
+			}
+		}
+		else if (base - low <= 40.0 && score + (base - low) * 0.5 < bridgeScore)
+		{
+			bridgeScore = score + (base - low) * 0.5
+			bridgeS = st
+			bridgeBase = base
 		}
 	}
 	g_SlotFront = false
+	g_SlotBridge = false
 	if (bestScore < 999999.0)
 		return true
 	// a gap shorter than the block, between wall that's up: the block in front of it, on the floor,
@@ -5004,7 +5070,39 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 		c = e + 1
 	}
 	g_SlotFront = found
-	return found
+	if (found)
+		return true
+	// (no level bed for it anywhere along the wall, nor a gap to stand it in front of: over a shallow dip after
+	// all - the wall's top closes, the sealing pass finds what's under it. Never over a deep one: that's a hole
+	// under a lintel, and a block that fits it is the one to fetch)
+	if (bridgeScore < 999999.0)
+	{
+		bestS = bridgeS
+		bestBase = bridgeBase
+		g_SlotBridge = true
+		return true
+	}
+	return false
+}
+
+// The part of a block past an end of opening o (from a to e along it, from the opening's start) buried in the
+// map's own wall: halfway along it and at its far end, low and high in it. A long one shoved into the wall, as
+// people do - not one poking out the far side or into the open (a plot's corner, a room's)
+bool:in_map_wall(o, Float:a, Float:e, Float:across, Float:z0, Float:z1)
+{
+	new k = g_Act[g_S], Float:p[3]
+	for (new i = 0; i < 2; i++)
+	{
+		new Float:at = i ? e + (e > a ? -2.0 : 2.0) : (a + e) * 0.5
+		op_point(o, g_OpA0[k][o] + at, across, p)
+		for (new j = 0; j < 2; j++)
+		{
+			p[2] = g_OpZ[k][o] + (j ? floatmax(z0 + 8.0, z1 - 8.0) : z0 + 8.0)
+			if (engfunc(EngFunc_PointContents, p) != CONTENTS_SOLID)
+				return false
+		}
+	}
+	return true
 }
 
 // A teammate bringing a block to opening o that'll be there soon: not long on its way, or close by
