@@ -1903,7 +1903,7 @@
       "by": "rašė",
       "admin": "admin_Grumpf",
       "anon": "paukštelis",
-      "none": "Temų dar nėra. Jos atsiranda, kai lygoje kas nors nutinka: kaltinimas čitinimu, gandas apie perėjimą.",
+      "none": "Temų dar nėra. Forumas pildosi bėgant sezonui: scrimų kvietimai, rezultatai, sudėčių naujienos, klano paieškos.",
       "foot": "Powered by vBoard 3.0.1 · Vartotojų tinkle: {{online}} (narių: {{members}}, svečių: {{guests}})",
       "titles": {
         "claim": "[{{tag}}] – čiteriai",
@@ -1932,14 +1932,33 @@
         "claim": "Forumo drama po kaltinimo, kai laimėjai. Rašyti nieko nereikia: paskutinis žodis – adminų.",
         "rumor": "Kalbos apie perėjimus. Pusė forumo pažįsta ką nors, kas pažįsta ką nors.",
         "yours": "Tavo kaltinimas jiems ir ką pasakė adminai.",
-        "other": "Iš lygos forumo."
+        "other": "Iš lygos forumo.",
+        "lfClan": "Kažkas ieško klano.",
+        "recruit": "Klanas ieško žaidėjų.",
+        "scrim": "Scrimų kvietimai: klanai ieško treniruočių mačo.",
+        "poll": "Mėgstamiausia forumo pramoga: visus reitinguoti.",
+        "config": "Pokalbiai apie nustatymus: sensas, rates, taikikliai, monitoriai.",
+        "newbie": "Naujokas klausia. Nuolatiniai lankytojai atsako, dažniausiai.",
+        "server": "Serverio reklama.",
+        "mix": "Mixo arba PUG vakaras: žaidžia, kas ateina.",
+        "mapPool": "Skundai dėl map poolo.",
+        "lan": "Pokalbiai apie LAN.",
+        "site": "Nauja klano svetainė.",
+        "sponsor": "Gandai apie rėmėjus lentelės viršuje.",
+        "promo": "Pokalbiai apie pakilimą: kas šį sezoną kils aukštyn.",
+        "trash": "Trash talk prieš mačą.",
+        "ringer": "Kaltinimas samdiniu: už komandą žaidė kažkas, kas nėra jos sudėtyje.",
+        "otherResult": "Kitas lygos mačas, aptartas forume.",
+        "result": "Tavo mačas, kurį aptaria abu klanai ir nuolatiniai lankytojai.",
+        "roster": "Sudėties naujienos.",
+        "signups": "Lygos adminai sezono pradžioje."
       },
       "admin": "Lygos adminas",
       "guest": "Svečias",
       "joined": "Užsiregistravo: {{when}}",
       "posts": "Įrašai: {{n}}",
       "goneTitle": "Temos nebėra",
-      "gone": "Forumas laiko paskutines dešimt temų. Ši jau iškrito.",
+      "gone": "Senos temos iškrenta iš forumo. Šios jau nebėra.",
       "back": "Atgal į forumą"
     },
     "rivals": {
@@ -4343,6 +4362,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] čia: manome, kad {{them}} čitina. Adminai, prašom pažiūrėti."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "ieskau klano (rifleris)",
+            "post": "ieskau klano. rifleris, zaidziu nuo 1.3, turiu mic ir venta. dauguma vakaru po 8. rasyk pm arba gaudyk irc"
+          },
+          "1": {
+            "title": "be klano, reikia komandos",
+            "post": "senas klanas mire (lyderiui tevai uzdraude kompa lol). ieskau kazko pusiau rimto. galiu awp arba entry, pingas 30-40"
+          },
+          "2": {
+            "title": "ieskau rimto klano, 16+",
+            "post": "ieskau klano, kuris tikrai ateina i macus. ne pub zvaigzde, callinu strategijas ir metu awp awperiui. xfire profilyje"
+          },
+          "3": {
+            "title": "ar kuriam klanui reikia sesto?",
+            "post": "galiu pakeist darbo dienom, moku dust2, nuke ir train smokus. inferno nelabai, nemeluosiu"
+          },
+          "re": {
+            "0": "parasiau pm",
+            "1": "pirma ikelk demo lol",
+            "2": "koks tavo pingas i vilniaus serverius",
+            "3": "gal mums reiks atsarginio, ateik siandien vakare i musu kanala",
+            "4": "nuo 1.3 ir vis dar be klano? blogas zenklas",
+            "5": "up, zaidem kartu mixa, aimas neblogas"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] renka zaidejus",
+            "post": "{{clan}} iesko awperio. 16+, mic butinas, turi galet 3 vakarus per savaite. atranka musu serveryje, rasyk pm"
+          },
+          "1": {
+            "title": "[{{tag}}] reikia penkto sezonui",
+            "post": "netekom vieno del merginos, tai reikia kazko skubiai. rifleris, normalus aimas, be dramu. scriminam beveik kas vakara"
+          },
+          "2": {
+            "title": "{{clan}} atranka si savaitgali",
+            "post": "atvira atranka sestadieni ir sekmadieni. atsinesk savo cfg, buk laiku. jei neateini i atranka, net nevargink"
+          },
+          "3": {
+            "title": "[{{tag}}] ieskom entry fraggerio",
+            "post": "reikia zmogaus, kas tikrai pirmu numeriu lenda i taska. lurkeriu turim uztektinai lol. parasyk amziu, pinga ir kuriais vakarais gali"
+          },
+          "re": {
+            "0": "pm",
+            "1": "o realiai kokia amziaus riba, man 15 bet galva ant peciu yra",
+            "2": "kiek vakaru yra 3 vakarai",
+            "3": "neteko zmogaus del merginos, klasika",
+            "4": "ar reikia mic ar uztenka greitai rasyt",
+            "5": "up geram klanui, tikrai ateina i macus"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrimas siandien 5v5 {{map}}",
+            "post": "[{{tag}}] ieskom scrimo siandien 21:00, 5v5 {{map}}, musu serveris, hltv veikia. kas pirmas atsakys, tas ir zaidzia"
+          },
+          "1": {
+            "title": "[{{tag}}] ieskom scrimu sia savaite",
+            "post": "ieskom scrimu bet kuri sios savaites vakara. zaidziam {{map}} ir {{map2}}, galim ir kitus. pridekit mus irc"
+          },
+          "2": {
+            "title": "reikia scrimo DABAR",
+            "post": "5 yra, serveris paruostas, {{map}}. kas nors? tinka ir mixas, tiesiog reikia 5 kunu"
+          },
+          "3": {
+            "title": "[{{tag}}] scrimu grafikas",
+            "post": "rezervuojam scrimus dviem savaitem i prieki. pirm, trec ir ketv laisva. geriau {{map2}}, puses peiliais"
+          },
+          "re": {
+            "0": "mes zaidziam, einam i jusu kanala",
+            "1": "koks ip",
+            "2": "galim 22, ne 21",
+            "3": "ff on ar off?",
+            "4": "zaisim bet ne {{map}}, bet kas tik ne {{map}}",
+            "5": "scriminom su jais praeita savaite, normalus vyrukai, bet serveris siek tiek laguoja"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "kas dabar geriausia komanda {{league}} lygoje?",
+            "post": "tik nuosirdziai, uz savo klana nebalsuojam"
+          },
+          "1": {
+            "title": "galios reitingas, pirmyn",
+            "post": "rasykit savo {{league}} top 3 siam sezonui. pradesiu: {{top}} pirmi, visi kiti kovoja del antros vietos"
+          },
+          "2": {
+            "title": "apklausa: kas laimes {{league}} si sezona",
+            "post": "balsai temoje, suskaiciuosiu penktadieni. jokiu antru akauntu, [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, net arti nera",
+            "1": "{{pick}} per LAN, online bet kas",
+            "2": "{{pick}}, jei ju awperis ateis",
+            "3": "visi sako {{top}}, bet jie dar su niekuo rimtu nezaide",
+            "4": "{{pick}}. tema beprasme, lentele egzistuoja",
+            "5": "tamsus arkliukas: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "rasykit savo sensa",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. zemas sensas arba eik namo"
+          },
+          "1": {
+            "title": "rates tema (perskaityk pries klausiant, kodel laguoja)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. jei esi ant 56k, rate 4500 ir melskis"
+          },
+          "2": {
+            "title": "geriausia taikiklio spalva?",
+            "post": "2 metus naudoju zalia defaultini. galvoju apie zydra. ar tai svarbu ar viskas galvoj"
+          },
+          "3": {
+            "title": "CRT ar LCD cs'ui?",
+            "post": "tetis nori pirkt LCD. ar 100hz ant CRT tikrai toks didelis dalykas ar mitas"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. niekada nekeisiu",
+            "1": "cl_updaterate 101 ant 56k lol sekmes",
+            "2": "CRT. LCD baisiai tepa, toli nieko nematai",
+            "3": "visi su aukstu sensu yra pub zvaigzdes, irodykit priesingai",
+            "4": "{{sens}}, m_filter 0, be akseleracijos. nera uz ka",
+            "5": "taikiklio spalva nesvarbu, rankos svarbu"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "kaip geriau taikytis??",
+            "post": "mane visi uzmusa {{league}} lygoje, net ant pubu. patarimu? treniruojuos ant fy_iceworld"
+          },
+          "1": {
+            "title": "noob klausimas: kas yra 'lo3'",
+            "post": "visi raso lo3 pries macus ir serveris restartuojasi 3 kartus. kodel"
+          },
+          "2": {
+            "title": "kaip jus turit toki zema pinga",
+            "post": "turiu 80-120 bet kuriam serveryje. ar del dsl ar del pc. dar turiu 56k atsargai lol"
+          },
+          "3": {
+            "title": "ar crouch jump bugintas?",
+            "post": "kartais uzsoku ant dezes dust2 mide, kartais ne. del serverio ar del manes"
+          },
+          "re": {
+            "0": "deathmatch serveriai + aim mapai kasdien. trumpesnio kelio nera",
+            "1": "lo3 = live on 3. restartuoja, kad visi butu pasiruose. sveiki atvyke :)",
+            "2": "cia tu",
+            "3": "paieskos mygtukas egzistuoja",
+            "4": "isjunk kazaa kai zaidi",
+            "5": "budit geri naujokui, visi kazkada buvom prasti. isskyrus mane"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "pigus serveriai klanams, slotai: {{slots}}",
+            "post": "slotai: {{slots}}, 100 tick, hltv slotas iskaiciuotas. {{price}} per menesi. rasyk pm del nemokamos bandomosios savaites"
+          },
+          "1": {
+            "title": "[{{tag}}] pubas veikia",
+            "post": "ateikit i musu puba (slotai: {{slots}}), 24/7 {{map}}, adminai beveik kas vakara, jokiu awp kurvu"
+          },
+          "2": {
+            "title": "nuomojamas serveris, klausk del admino",
+            "post": "nuomojam savo serveri (slotai: {{slots}}) darbo dienu vakarais, {{price}} per menesi, ftp prieiga, hltv. tikrame duomenu centre, ne mano rusyje"
+          },
+          "re": {
+            "0": "pinginau, 35 is cia. gerai",
+            "1": "{{price}} cia apiplesimas, as moku puse tiek",
+            "2": "ar yra hltv macams",
+            "3": "ar gausiu admina, jei paremsiu",
+            "4": "zaidziau vakar, apie 11 choke buvo baisus"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mixas siandien 21:00",
+            "post": "mixas musu serveryje siandien vakare, reikia dar 6. {{map}} ir kas laimes balsavima. jokiu samdiniu, jokiu pub zvaigzdziu"
+          },
+          "1": {
+            "title": "PUG vakaras ketvirtadieni",
+            "post": "savaitinis pugas, kapitonai renkasi, komandos iki 21. registruokites temoje"
+          },
+          "2": {
+            "title": "velyvas mixas kas nors",
+            "post": "negaliu uzmigt, serveris veikia, {{map}}. ateikit"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 jei ne {{map}}",
+            "2": "+1, atsivesiu broli",
+            "3": "negaliu, rytoj mokykla",
+            "4": "praeitas mixas valanda buvo 4v6, organizuokit geriau pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "kodel {{map}} vis dar map poole",
+            "post": "tai labiausiai ct puses mapas kada nors padarytas. ismeskit ji, grazinkit {{map2}}"
+          },
+          "1": {
+            "title": "map poolas kitam sezonui",
+            "post": "adminai, prasau, daugiau {{map2}}, maziau {{map}}. visi zinom, kad dust2 vis tiek laimetu balsavima"
+          },
+          "2": {
+            "title": "{{map}} sugadintas ir visi tai zino",
+            "post": "boost vietos visur, vienas smoke sustabdo visa komanda. kas cia renkasi"
+          },
+          "re": {
+            "0": "{{map}} normalus, jusu komanda tiesiog nemoka executeint",
+            "1": "{{map2}} dar blogesnis ir tu tai zinai",
+            "2": "dust2 visa sezona, problema isspresta",
+            "3": "niekada nepakeis, adminai per daug uzsieme",
+            "4": "+1 ismeskit {{map}}",
+            "5": "ismok smokus"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN partis si sestadieni",
+            "post": "mano rusys, 12 vietu, atsineskit savo pc ir ilgintuva. mama verda cepelinus"
+          },
+          "1": {
+            "title": "ar kas nors vaziuoja i dideli LAN kita menesi?",
+            "post": "galvojam vaziuot visu klanu. kas nesa CRT, as daugiau nenesiu"
+          },
+          "2": {
+            "title": "LAN klubo turnyras",
+            "post": "klubas centre daro 5v5 turnyra, mokestis $10, laimetojas gauna vaizdo plokste. kas eina"
+          },
+          "re": {
+            "0": "atsivezu savo 19 coliu CRT, reikia dvieju zmoniu nesti",
+            "1": "cepelinai = einu",
+            "2": "praeitam LAN kazkas finale uzkliuvo uz switcho",
+            "3": "tevai pasake „gal“, vadinasi ne",
+            "4": "per LAN pamatai, kas tikrai geras"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] naujas saitas veikia!",
+            "post": "{{clan}} pagaliau turi tikra saita. naujienos, sudetis, demo. pasirasykit sveciu knygoj, flame bus trinamas"
+          },
+          "1": {
+            "title": "paziurekit musu nauja dizaina",
+            "post": "visa savaitgali praleidom prie [{{tag}}] saito. flash intro greitai. sakykit, ka manot (budit geri)"
+          },
+          "2": {
+            "title": "[{{tag}}] saitas persikele",
+            "post": "pakeitem hostinga, senas mire. atnaujinkit bookmarkus ir pridekit mus i savo nuorodu puslapi"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "saitas geras, tik muzika pati groja",
+            "2": "pasirasiau sveciu knygoj",
+            "3": "geocities skambino, nori dizaino atgal",
+            "4": "uzdekit musu nuoroda ir mes jus pridesim"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] gavo remeja?",
+            "post": "girdejau, kad {{sClan}} kalbasi su vietine kompiuteriu parduotuve. bent nemokami kilimeliai ir marskineliai. gerai jiems"
+          },
+          "1": {
+            "title": "gandas apie remeja",
+            "post": "kalbama, kad [{{sTag}}] turi hardware remeja, jei pakils si sezona. kas nors zino daugiau"
+          },
+          "2": {
+            "title": "kaip isvis gauti remeja",
+            "post": "[{{sTag}}] neva dabar turi. tiesiog rasai laiskus firmoms ar kaip"
+          },
+          "re": {
+            "0": "cia 10% kuponas, nurimk",
+            "1": "nemokamos ausines sitoj lygoj jau skaitosi remejas lol",
+            "2": "saunuoliai, nusipelne",
+            "3": "dabar ziurekit, kaip pralos kita savaite",
+            "4": "mano dede turi kompiuteriu parduotuve, norit remejo vardu Gintas"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "ar [{{usTag}}] pakils?",
+            "post": "{{us}} si sezona atrodo gerai. ar pateks i {{up}}, ar uzsprings atkrintamosiose?"
+          },
+          "1": {
+            "title": "kas kils i {{up}} si sezona",
+            "post": "[{{usTag}}] ir {{other}} atrodo favoritai. ar kas nors dar turi sansu?"
+          },
+          "2": {
+            "title": "[{{usTag}}] {{up}} kita sezona?",
+            "post": "jei taip tes, jie is cia isvaziuoja. iki pasimatymo {{up}}"
+          },
+          "re": {
+            "0": "uzsprings. kaskart",
+            "1": "{{up}} juos sumals, suolis didziulis",
+            "2": "jie tikri, maciau ju paskutini maca per hltv",
+            "3": "atkrintamosios yra kitas zaidimas",
+            "4": "kilkit jau, kad ir mes kiti turetume sansu"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] kita savaite",
+            "post": "nemokama pergale. iki serveryje, pasiimkit nosinaites"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] prognoze",
+            "post": "{{win}}-3. ir tie 3 yra eco raundai, kuriuos atiduosim del juoko"
+          },
+          "2": {
+            "title": "{{us}} pervertinti",
+            "post": "jie nieko nesumuse. pamatysim, kas bus, kai suzais su tikra komanda"
+          },
+          "3": {
+            "title": "kas nors pasakykit [{{usTag}}]",
+            "post": "jusu serverio pingas yra juokas, kaip ir jusu awperis. iki kitos savaites"
+          },
+          "re": {
+            "0": "dideli zodziai komandai, kuri praeita savaite pralose mixui",
+            "1": "screenshotinkit sita tema",
+            "2": "stai kodel nerasoma pries maca",
+            "3": "lol prasideda",
+            "4": "[{{usTag}}] net neskaito sito forumo",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] zaide su samdiniu",
+            "post": "ju penkto vakar nebuvo sudetyje. zaidzia aukstesniam divizione, visi zino. adminai?"
+          },
+          "1": {
+            "title": "samdiniai {{league}} lygoje?",
+            "post": "[{{fwTag}}] atejo su kazkokiu tipu, kurio niekas niekada nemate, ir jis mums ikale 30. aha."
+          },
+          "2": {
+            "title": "{{fw}} sudeties patikra pls",
+            "post": "adminai, galit patikrint, kas zaide uz [{{fwTag}}] pries mus. naujas nickas, beprotiskas aimas, „tiesiog draugas“. ok"
+          },
+          "re": {
+            "0": "arba jus tiesiog pralosete lol",
+            "1": "cia jo pusbrolis, jis naujas",
+            "2": "ikelk demo arba nustok verkt",
+            "3": "adminai vis tiek niekada netikrina",
+            "4": "pasirodo, kiekviena komanda, kuri jus sumusa, turi samdini"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] ant {{fmap}}. geri zaidimai, aciu, kad atejot laiku"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} ant {{fmap}}",
+            "post": "{{fws}}-{{fls}}. musu awperis degino, demo veliau musu saite"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo ikeltas, {{fmap}}. kai kas klause, kaip darom B execute, prasom"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, revansas?",
+            "2": "{{fmap}} vis tiek monetos metimas",
+            "3": "nice, maciau per hltv",
+            "4": "ju eco raundai buvo juokas"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} ant {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] neatvyko pries [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] pasiduoda pries [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} degino ant {{map}}, aciu uz zaidimus",
+            "1": "{{ws}}-{{ls}}, geras macas. aciu visiems, kas ziurejo",
+            "2": "gg wp. {{map}} dabar musu mapas, atsiprasom, bet ne visai",
+            "3": "geri zaidimai [{{lTag}}], buvo arciau, nei rodo rezultatas. demo musu saite",
+            "4": "{{star}} isnese, mes kiti tik ziurejom. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, lygiosios. niekas nepatenkintas, gg vis tiek",
+            "1": "lygiosios ant {{map}}. revansas scrimu bet kada"
+          },
+          "noshow": {
+            "0": "Adminas: [{{lTag}}] neatvyko. Techninė pergalė [{{wTag}}]. Taisyklės yra taisyklės.",
+            "1": "Adminas: [{{lTag}}] neatvyko per 15 minučių. Pergalė atitenka [{{wTag}}]."
+          },
+          "forfeit": {
+            "0": "Adminas: [{{lTag}}] išėjo mačo viduryje. Tai laikoma techniniu pralaimėjimu, laimi [{{wTag}}].",
+            "1": "Adminas: [{{lTag}}] nebaigė mačo. Techninė pergalė [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "sakem, kad {{map}} musu",
+              "3": "{{star}} MVP",
+              "4": "geras macas, jusu entry buvo erzinantis lol",
+              "5": "kitas."
+            },
+            "gg": {
+              "0": "gg wp, nusipelnet",
+              "1": "gg, pagausim jus revanse",
+              "2": "gg. eco raundai mums ta pralose",
+              "3": "gg, {{star}} buvo nerealu"
+            },
+            "salty": {
+              "0": "lagai. jusu serveris jusu rusyje",
+              "1": "gg, ko gero. zaidem su 2 atsarginiais",
+              "2": "puse musu buvo ant 56k, nieko nereiskia",
+              "3": "grazus kempinimas",
+              "4": "{{map}} yra juokingas mapas, revansas ant normalaus mapo"
+            },
+            "crowd": {
+              "0": "ziurejau per hltv, tas pistol raundas buvo beprotiskas",
+              "1": "arti buvo, gg abiem",
+              "2": "lol rezultatas",
+              "3": "demo? noriu pamatyt ta clutcha",
+              "4": "[{{wTag}}] si sezona atrodo stipriai",
+              "5": "kur buvo sitas noras praeita sezona"
+            },
+            "streakWon": {
+              "0": "pergaliu is eiles [{{sTag}}]: {{streak}}. kas nors sustabdykit juos",
+              "1": "[{{sTag}}] serija: {{streak}} is eiles, kas kitas",
+              "2": "{{streak}} is eiles. ar jie dabar tikrai geri?"
+            },
+            "streakLost": {
+              "0": "pralaimejimu is eiles [{{sTag}}]: {{streak}}, sunkus sezonas",
+              "1": "[{{sTag}}] pastaruoju metu niekaip negali laimet"
+            },
+            "ringer": {
+              "0": "{{star}} – kas cia? to nicko {{league}} lygoje niekas nemate. samdinys, a?",
+              "1": "grazus samdinys",
+              "2": "{{star}} tikrai ne smurfas is aukstesnio diviziono, aha"
+            },
+            "free": {
+              "0": "buvom serveryje lygiai 21:00. nemokama pergale, matyt",
+              "1": "laukem 20 min veltui",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "musu serveris nulujo ir prasem perkelt. pasitikrink pm, admine",
+              "1": "pusei komandos dingo elektra, parasem tai pries maca",
+              "2": "jie negalejo palaukt 5 minuciu. labai grazu"
+            },
+            "sorry": {
+              "0": "sorry vyrai, nesurinkom 5. revansas scrimu?",
+              "1": "musu kalte. daugiau nepasikartos",
+              "2": "sutrukde realus gyvenimas, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Adminas: techninis pralaimėjimas lieka. Prašymai perkelti mačą teikiami prieš 24 valandas, taip parašyta taisyklėse.",
+              "1": "Adminas: uždaryta. Tęskite privačiose žinutėse."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] sveikina nauja nari: {{name}}",
+              "post": "sveikinkit nauja {{us}} nari: {{name}}. atranka praejo gerai, pirmas macas kita savaite"
+            },
+            "1": {
+              "title": "sudeties atnaujinimas: {{name}} prisijungia prie [{{usTag}}]",
+              "post": "{{name}} su mumis. reikejo kazko, kas kalba ventu, dabar turim kazka, kas niekada neuzsicaupia"
+            },
+            "2": {
+              "title": "naujas narys",
+              "post": "[{{usTag}}] pasieme {{name}}. scrimai laukiami"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} palieka [{{usTag}}]",
+              "post": "{{name}} nebe su mumis. be dramu, sekmes toliau"
+            },
+            "1": {
+              "title": "sudeties pokytis",
+              "post": "{{name}} ir [{{usTag}}] keliai issiskyre. ieskom naujo zaidejo"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "naujas klanas: {{us}} [{{usTag}}]",
+              "post": "labas visiems, mes nauji {{league}} lygoje: {{names}}. scriminam beveik kas vakara, pridekit mus irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] jau cia",
+              "post": "{{us}} ka tik susikure. sudetis: {{names}}. budit svelnus su mumis (nebukit)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "welcome",
+              "1": "geras pirkinys",
+              "2": "sekmes si sezona",
+              "3": "kas? niekada negirdejau"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "kur toliau?",
+              "2": "taip ir maniau"
+            },
+            "newClan": {
+              "0": "sveiki atvyke i {{league}} lyga",
+              "1": "kada nors suzaiskim scrima",
+              "2": "dar vienas naujas klanas, kietai. iki serveryje"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: naujo sezono grafikas paskelbtas",
+            "post": "Grafikas paskelbtas. MR{{mr}}, 5v5, neatvykimas po 15 minučių – techninis pralaimėjimas, demo pagal pageidavimą. glhf visiems"
+          },
+          "1": {
+            "title": "{{league}}: sezonas prasideda",
+            "post": "Tvarkaraštis paskelbtas. Mačų serveriuose turi būti HLTV slotas. Prieš užduodant klausimus, prašome perskaityti taisyklių temą."
+          },
+          "2": {
+            "title": "sezono taisyklės + grafikas",
+            "post": "Tos pačios taisyklės kaip praėjusį sezoną: MR{{mr}}, pusės peiliais, ff įjungtas, jokių skriptų. Rezultatus skelbkite šiame forume."
+          },
+          "re": {
+            "0": "glhf visiems",
+            "1": "ar galim pakeist klano taga sezono viduryje?",
+            "2": "kada prasideda atkrintamosios",
+            "3": "{{map}} pirma savaite, nice",
+            "4": "kas dar laiko klana nuo praeito sezono lol"
+          }
+        }
       }
     },
     "news": {
