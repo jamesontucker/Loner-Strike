@@ -256,14 +256,21 @@ fn small_for_langs(spoken: &[&str]) -> bool {
 }
 
 /// What the games are told it reads (gm_orders_langs): the size running's languages. A local test file
-/// (LONER_STRIKE_ORDERS_MODEL) reads LONER_STRIKE_ORDERS_LANGS when that's set.
+/// (LONER_STRIKE_ORDERS_MODEL) reads LONER_STRIKE_ORDERS_LANGS when that's set, else its own name's.
 fn langs_told() -> String {
-    if local_file().is_some() {
+    if let Some(f) = local_file() {
         if let Some(l) = std::env::var("LONER_STRIKE_ORDERS_LANGS").ok().filter(|l| !l.trim().is_empty()) {
             return l.split_whitespace().collect::<Vec<_>>().join(" ");
         }
+        return local_langs(&f).to_string();
     }
     in_use().map_or("en", |s| s.langs).to_string()
+}
+
+/// A local test file's languages: a pinned file's own (by its name), else English only (small-2 and earlier)
+fn local_langs(f: &std::path::Path) -> &'static str {
+    let name = f.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    SIZES.iter().find(|s| s.file == name).map_or("en", |s| s.langs)
 }
 
 /// The size picked, or the one for this computer. A size that's here already is kept to when the big
@@ -272,7 +279,13 @@ fn langs_told() -> String {
 fn picked() -> &'static Size {
     let want = load_settings().orders_size;
     let of = |k: &str| SIZES.iter().copied().find(|s| s.key == k && s.offered());
-    want.as_deref().and_then(of).unwrap_or_else(|| keep_or(recommended()))
+    for_langs(want.as_deref().and_then(of).unwrap_or_else(|| keep_or(recommended())), &spoken())
+}
+
+/// The big one reads English only: someone who speaks a language only the small one passed in gets the small one,
+/// picked or not (the big one would leave their lines to the phrase matching)
+fn for_langs(p: &'static Size, spoken: &[&str]) -> &'static Size {
+    if p.key != SMALL.key && SMALL.offered() && small_for_langs(spoken) { &SMALL } else { p }
 }
 
 fn keep_or(r: &'static Size) -> &'static Size {
@@ -1103,5 +1116,14 @@ mod tests {
         }
         // (no test file named: the running size's own list)
         assert_eq!(langs_told(), in_use().map_or("en", |s| s.langs));
+        // (a test file: a pinned one's own list, an older one English only)
+        assert_eq!(local_langs(std::path::Path::new("x/loner-orders-small-2-Q4_K_M.gguf")), "en");
+        assert_eq!(local_langs(&SMALL.path()), SMALL.langs);
+        // (the big one picked: kept for English, the small one for a language only it passed in)
+        assert_eq!(for_langs(&BIG, &["en"]).key, BIG.key);
+        assert_eq!(for_langs(&SMALL, &["en"]).key, SMALL.key);
+        for l in &only_small {
+            assert_eq!(for_langs(&BIG, &["en", *l]).key, SMALL.key, "{l}");
+        }
     }
 }
