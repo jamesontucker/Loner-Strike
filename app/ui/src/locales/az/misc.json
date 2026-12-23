@@ -459,6 +459,10 @@
       "27": "2000-ci illərin roku, post-grunge və alternativ rok"
     },
     "failed": "Bu stansiya cavab vermir. Başqasını sınayın.",
+    "failedCodecLinux": "Bu stansiya çalmır: MP3 və AAC radiosu üçün GStreamer plaginləri lazımdır. Onları quraşdırın (Ubuntu və ya Debian-da: gstreamer1.0-plugins-good və gstreamer1.0-libav), sonra Loner-Strike-ı yenidən başladın.",
+    "failedCodec": "Bu kompüter bu stansiyanın yayımını oxuda bilmir. Başqasını sınayın.",
+    "failedWindows": "Bu stansiya qoşulmadı. Windows-da radio Loner-Strike-ın özü ilə deyil, Microsoft Edge WebView2 (msedgewebview2.exe) vasitəsilə gəlir: firewall yalnız Loner-Strike-a icazə verirsə, msedgewebview2.exe-yə də icazə verin.",
+    "failedNetwork": "Bu stansiya qoşulmadı. İnternet bağlantınızı və firewall-u yoxlayın, ya da başqa stansiya sınayın.",
     "title": "Radio",
     "playing": "Oxudulur: {{name}}",
     "heading": "Loner-Strike radiosu",

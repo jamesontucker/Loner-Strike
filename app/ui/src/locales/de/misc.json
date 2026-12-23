@@ -459,6 +459,10 @@
       "27": "Rock der 2000er, Post-Grunge und Alternative Rock"
     },
     "failed": "Dieser Sender antwortet nicht. Probier einen anderen.",
+    "failedCodecLinux": "Dieser Sender spielt nicht: Für MP3- und AAC-Radio braucht es die Plugins von GStreamer. Installier sie (unter Ubuntu oder Debian: gstreamer1.0-plugins-good und gstreamer1.0-libav) und starte Loner-Strike dann neu.",
+    "failedCodec": "Dieser Computer kann den Stream dieses Senders nicht abspielen. Probier einen anderen.",
+    "failedWindows": "Dieser Sender hat sich nicht verbunden. Unter Windows läuft das Radio über Microsoft Edge WebView2 (msedgewebview2.exe), nicht über Loner-Strike selbst: Wenn deine Firewall nur Loner-Strike erlaubt, erlaube auch msedgewebview2.exe.",
+    "failedNetwork": "Dieser Sender hat sich nicht verbunden. Prüf deine Internetverbindung und Firewall oder probier einen anderen Sender.",
     "title": "Radio",
     "playing": "Läuft: {{name}}",
     "heading": "Loner-Strike-Radio",

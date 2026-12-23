@@ -450,6 +450,10 @@
       "27": "ร็อกยุค 2000 โพสต์กรันจ์และอัลเทอร์เนทีฟร็อก"
     },
     "failed": "สถานีนี้ไม่ตอบ ลองสถานีอื่น",
+    "failedCodecLinux": "สถานีนี้เล่นไม่ได้ วิทยุ MP3 และ AAC ต้องใช้ปลั๊กอินของ GStreamer ติดตั้งก่อน (บน Ubuntu หรือ Debian คือ gstreamer1.0-plugins-good และ gstreamer1.0-libav) แล้วเปิด Loner-Strike ใหม่",
+    "failedCodec": "คอมพิวเตอร์เครื่องนี้เล่นสตรีมของสถานีนี้ไม่ได้ ลองสถานีอื่น",
+    "failedWindows": "สถานีนี้เชื่อมต่อไม่ได้ บน Windows วิทยุจะเล่นผ่าน Microsoft Edge WebView2 (msedgewebview2.exe) ไม่ใช่ตัว Loner-Strike เอง ถ้าไฟร์วอลล์อนุญาตแค่ Loner-Strike ให้อนุญาต msedgewebview2.exe ด้วย",
+    "failedNetwork": "สถานีนี้เชื่อมต่อไม่ได้ ลองเช็กการเชื่อมต่ออินเทอร์เน็ตกับไฟร์วอลล์ หรือลองสถานีอื่น",
     "title": "วิทยุ",
     "playing": "กำลังเล่น {{name}}",
     "heading": "วิทยุ Loner-Strike",

@@ -118,6 +118,21 @@
     "use": "ใช้ของ Loner-Strike",
     "busy": "กำลังแทนที่…"
   },
+  "foreign": {
+    "brainText": "โค้ดเซิร์ฟเวอร์ของเกม (dlls/mp.dll) ไม่ใช่ของ Loner-Strike ม็อดหรือแพ็กบอทอื่นใส่ของตัวเองไว้ หรือ Steam คืนของเดิมของเกมกลับมา บอทจะเล่นโดยไม่มีสมองของ Loner-Strike จนกว่าจะแทนที่ ตัวที่มีอยู่ตอนนี้จะถูกสำรองไว้ก่อน",
+    "filesTitle": "{{game}}: ไฟล์บอทมาจากแพ็กบอทอื่น",
+    "filesText": "{{files}} ตรงนี้ไม่ใช่ของ Loner-Strike บอทเลยใช้ชื่อ ระดับฝีมือ และคำพูดของแพ็กนั้นแทน ใส่ของ Loner-Strike กลับคืน ไฟล์ของแพ็กจะถูกสำรองไว้ก่อน และถ้าถอด Loner-Strike ออกไฟล์เหล่านั้นจะกลับมา",
+    "filesUse": "ใช้ไฟล์บอทของ Loner-Strike",
+    "ownerTitle": "คุณอาจไม่ได้เป็นเจ้าของในเกมของตัวเอง",
+    "ownerUsers": "users.ini ไม่มีบรรทัดเจ้าของสำหรับโฮสต์ (\"loopback\") เมนูของเกมเลยมองคุณเป็นผู้เล่นทั่วไป",
+    "ownerAdmin": "plugins.ini ไม่ได้โหลดปลั๊กอินแอดมินของ AMX Mod X (admin.amxx) เลยไม่มีใครมีสิทธิ์เจ้าของหรือแอดมิน",
+    "ownerFix": "การใส่กลับจะเพิ่มเฉพาะส่วนที่ขาด ไฟล์จะถูกสำรองไว้ก่อน และบรรทัดของคุณเองจะคงเดิม จากนั้นรีสตาร์ตแมป",
+    "ownerUse": "คืนสิทธิ์เจ้าของของฉัน",
+    "ownerBusy": "กำลังใส่กลับ…",
+    "ownerUsersChanged": "บรรทัดของโฮสต์ใน users.ini (\"loopback\") ถูกปิดหรือถูกแก้ด้วยมือ Loner-Strike เลยไม่แตะต้อง ถ้าอยากเป็นเจ้าของอีกครั้ง ให้แก้ใน addons/amxmodx/configs/users.ini",
+    "ownerAdminOff": "admin.amxx ถูกปิดด้วย ; ใน plugins.ini Loner-Strike เลยไม่แตะต้อง ลบ ; ใน addons/amxmodx/configs/plugins.ini เพื่อเป็นเจ้าของอีกครั้ง",
+    "ownerUnreadable": "Loner-Strike อ่าน users.ini (addons/amxmodx/configs) ไม่ได้ เลยไม่รู้ว่าคุณเป็นเจ้าของหรือไม่ และไม่เปลี่ยนอะไรในนั้น"
+  },
   "nav": {
     "back": "ย้อนกลับ",
     "cancel": "ยกเลิก",

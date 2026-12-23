@@ -1058,7 +1058,11 @@
     "noAnswer": "게임이 제때 응답하지 않았어요. 바쁘거나(맵 로딩, 봇 접속 중) 지금 맵을 호스팅하고 있지 않을 수 있어요. 잠시 후 다시 시도하세요.",
     "offline": "불러온 게임이 없어요. ‘플레이’에서 시작하세요.",
     "serverUsingGamesPort": "\"{{name}}\" 서버가 내 게임의 포트({{port}})를 쓰고 있어요. 내 게임에서 호스팅하려면 서버를 멈추세요.",
-    "theGameIsRunningBut": "게임은 실행 중인데 그 안의 Loner-Strike가 응답하지 않아요. 맵을 재시작하고, 그래도 안 되면 ‘모드’에서 ‘복구’를 누르세요."
+    "theGameIsRunningBut": "게임은 실행 중인데 그 안의 Loner-Strike가 응답하지 않아요. 맵을 재시작하고, 그래도 안 되면 ‘모드’에서 ‘복구’를 누르세요.",
+    "adminBack": "plugins.ini에 AMX Mod X 관리자 플러그인이 빠져 있어서 내 게임에서 소유자 권한이 없었어요. 다시 넣었어요. 맵을 다시 시작하세요.",
+    "cantRead": "{{file}}을(를) 읽지 못해서 아무것도 바꾸지 않았어요: {{error}}",
+    "ownerBack": "내 게임의 소유자가 더 이상 아니었어요(users.ini에서 소유자 줄이 사라졌어요). 다시 넣었어요. 맵을 다시 시작하세요.",
+    "ownerFine": "빠진 건 없어요. users.ini에 소유자 줄이 있고 plugins.ini가 관리자 플러그인을 불러와요."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_other": "설치됨: {{name}} (파일 {{count}}개, {{replaced}} 대체. 제거하면 원본이 돌아와요).",
@@ -1673,7 +1677,9 @@
     },
     "removedMapDownloads_other": "맵 다운로드 {{count}}개 제거됨",
     "setupAlreadyWorkingSomething": "설치 프로그램이 이미 다른 작업 중이에요. 끝날 때까지 기다리세요.",
-    "verifyPutsBack_other": "Steam의 ‘게임 파일 무결성 확인’을 하면 {{game}} 원본 파일 {{count}}개가 되돌아와요."
+    "verifyPutsBack_other": "Steam의 ‘게임 파일 무결성 확인’을 하면 {{game}} 원본 파일 {{count}}개가 되돌아와요.",
+    "botFilesBack": "{{game}}에 다시 Loner-Strike 봇 파일이 들어갔어요. 이전 파일은 백업돼 있고, Loner-Strike를 제거하면 다시 돌아와요.",
+    "botFilesNotSetUp": "이 게임에는 아직 Loner-Strike가 설치되지 않았어요."
   },
   "setupApi": {
     "couldntLookForTheGame": "게임을 찾지 못했어요.",
@@ -1685,7 +1691,8 @@
     "updatePutBack": "업데이트가 적용되지 않아서 서버를 원래대로 되돌렸어요. {{reason}}",
     "updateSendBackLater": "서버 머신에 업데이트가 적용되지 않았어요. 머신이 응답하는 대로 이전 버전을 다시 보내고, 그때까지 서버는 멈춰 있어요. 업데이트는 다시 제안돼요. {{reason}} ({{back}})",
     "updateSentBack": "서버 머신에 업데이트가 적용되지 않아서 이전 버전을 다시 보냈고, 이 컴퓨터의 사본도 원래대로예요. 업데이트는 다시 제안돼요. {{reason}}",
-    "updateSentBackNoBrain": "서버 머신에 업데이트가 적용되지 않았어요. 파일은 원래대로 다시 보냈지만 봇 브레인은 보내지 못했어요: 이 버전의 앱에는 서버가 쓰던 봇 브레인이 없어서, 업데이트가 적용될 때까지 서버가 새 버전의 일부로 돌아갈 수 있어요. 업데이트는 다시 제안돼요. {{reason}}"
+    "updateSentBackNoBrain": "서버 머신에 업데이트가 적용되지 않았어요. 파일은 원래대로 다시 보냈지만 봇 브레인은 보내지 못했어요: 이 버전의 앱에는 서버가 쓰던 봇 브레인이 없어서, 업데이트가 적용될 때까지 서버가 새 버전의 일부로 돌아갈 수 있어요. 업데이트는 다시 제안돼요. {{reason}}",
+    "botFilesOwnGameOnly": "이건 서버가 아니라 이 컴퓨터의 게임용이에요."
   },
   "sharing": {
     "setUpPlayitGg": "먼저 playit.gg를 설정하세요.",

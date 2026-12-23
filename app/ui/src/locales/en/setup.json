@@ -119,6 +119,21 @@
     "use": "Use Loner-Strike's",
     "busy": "Replacing…"
   },
+  "foreign": {
+    "brainText": "The game's server code (dlls/mp.dll) isn't Loner-Strike's: another mod or bot pack put its own in, or Steam put the game's own back. The bots play without Loner-Strike's brain until it's replaced. The one there now is backed up first.",
+    "filesTitle": "{{game}}: the bot files come from another bot pack.",
+    "filesText": "{{files}} here aren't Loner-Strike's, so the bots use that pack's names, skill levels and chatter instead. Put Loner-Strike's back: the pack's files are backed up first, and removing Loner-Strike puts them back.",
+    "filesUse": "Use Loner-Strike's bot files",
+    "ownerTitle": "You may not be the owner in your own game.",
+    "ownerUsers": "users.ini has no owner line for the host (\"loopback\"), so the game's menus treat you like any other player.",
+    "ownerAdmin": "plugins.ini doesn't load AMX Mod X's admin plugin (admin.amxx), so nobody gets owner or admin rights.",
+    "ownerFix": "Putting it back adds only what's missing: the file is backed up first, and your own lines stay as they are. Restart the map after.",
+    "ownerUse": "Put back my owner rights",
+    "ownerBusy": "Putting it back…",
+    "ownerUsersChanged": "The host's line in users.ini (\"loopback\") is switched off or was changed by hand, so Loner-Strike leaves it alone. To be the owner again, fix it in addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx is switched off with a ; in plugins.ini, so Loner-Strike leaves it alone. Remove the ; in addons/amxmodx/configs/plugins.ini to be the owner again.",
+    "ownerUnreadable": "Loner-Strike couldn't read users.ini (addons/amxmodx/configs), so it can't tell whether you're the owner, and changes nothing there."
+  },
   "nav": {
     "back": "Back",
     "cancel": "Cancel",

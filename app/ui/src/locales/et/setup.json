@@ -119,6 +119,21 @@
     "use": "Kasuta Loner-Strike'i oma",
     "busy": "Asendamine…"
   },
+  "foreign": {
+    "brainText": "Mängu serveri kood (dlls/mp.dll) pole Loner-Strike'i oma: mõni teine mod või botipakk pani oma, või Steam pani mängu oma tagasi. Botid mängivad ilma Loner-Strike'i ajuta, kuni see asendatakse. Praegusest tehakse enne varukoopia.",
+    "filesTitle": "{{game}}: botifailid on pärit teisest botipakist.",
+    "filesText": "Siinsed {{files}} pole Loner-Strike'i omad, nii et botid kasutavad selle paki nimesid, tasemeid ja jutte. Pane Loner-Strike'i omad tagasi: paki failidest tehakse enne varukoopia ja Loner-Strike'i eemaldamine toob need tagasi.",
+    "filesUse": "Kasuta Loner-Strike'i botifaile",
+    "ownerTitle": "Sa ei pruugi olla oma mängu omanik.",
+    "ownerUsers": "users.ini-s pole hosti omaniku rida (\"loopback\"), nii et mängu menüüd kohtlevad sind nagu iga teist mängijat.",
+    "ownerAdmin": "plugins.ini ei laadi AMX Mod X-i admin-pluginat (admin.amxx), nii et kellelgi pole omaniku ega admini õigusi.",
+    "ownerFix": "Tagasi panemine lisab ainult puuduva: failist tehakse enne varukoopia ja sinu enda read jäävad nii, nagu on. Käivita pärast kaart uuesti.",
+    "ownerUse": "Pane mu omaniku õigused tagasi",
+    "ownerBusy": "Pannakse tagasi…",
+    "ownerUsersChanged": "Hosti rida users.ini-s (\"loopback\") on välja lülitatud või käsitsi muudetud, nii et Loner-Strike seda ei puutu. Et jälle omanik olla, paranda see failis addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx on plugins.ini-s ;-märgiga välja lülitatud, nii et Loner-Strike seda ei puutu. Eemalda ; failist addons/amxmodx/configs/plugins.ini, et jälle omanik olla.",
+    "ownerUnreadable": "Loner-Strike ei saanud users.ini-d (addons/amxmodx/configs) lugeda, nii et ta ei tea, kas sa oled omanik, ega muuda seal midagi."
+  },
   "nav": {
     "back": "Tagasi",
     "cancel": "Loobu",

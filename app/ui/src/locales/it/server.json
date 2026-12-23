@@ -1083,7 +1083,11 @@
     "noAnswer": "Il gioco non ha risposto in tempo. Potrebbe essere occupato (una mappa in caricamento, bot che entrano) o non avere una mappa attiva in questo momento. Riprova tra un momento.",
     "offline": "Nessuna partita caricata. Avviane una da «Gioca».",
     "serverUsingGamesPort": "Il server «{{name}}» usa la porta del tuo gioco ({{port}}). Fermalo per hostare dal tuo gioco.",
-    "theGameIsRunningBut": "Il gioco è avviato ma Loner-Strike non risponde al suo interno. Riavvia la mappa; se non basta, apri «Mod» e fai clic su «Ripara»."
+    "theGameIsRunningBut": "Il gioco è avviato ma Loner-Strike non risponde al suo interno. Riavvia la mappa; se non basta, apri «Mod» e fai clic su «Ripara».",
+    "adminBack": "Il plugin admin di AMX Mod X mancava in plugins.ini, quindi non avevi i diritti di proprietario nel tuo gioco. Aggiunto di nuovo. Riavvia la mappa.",
+    "cantRead": "Impossibile leggere {{file}}, quindi non è stato cambiato nulla: {{error}}",
+    "ownerBack": "Non eri più il proprietario del tuo gioco (users.ini aveva perso la riga del proprietario). Rimessa a posto. Riavvia la mappa.",
+    "ownerFine": "Non mancava nulla: users.ini ha la riga del proprietario e plugins.ini carica il plugin admin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Installato: {{name}} ({{count}} file, al posto di {{replaced}}; se lo rimuovi tornano gli originali).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "Rimossi {{count}} download di mappe",
     "setupAlreadyWorkingSomething": "L'installazione sta già lavorando a qualcosa. Aspetta che finisca.",
     "verifyPutsBack_one": "«Verifica l'integrità dei file di gioco» di Steam ripristinerà {{count}} file originale di {{game}}.",
-    "verifyPutsBack_other": "«Verifica l'integrità dei file di gioco» di Steam ripristinerà {{count}} file originali di {{game}}."
+    "verifyPutsBack_other": "«Verifica l'integrità dei file di gioco» di Steam ripristinerà {{count}} file originali di {{game}}.",
+    "botFilesBack": "{{game}} ha di nuovo i file dei bot di Loner-Strike. Degli altri c'è un backup: togliendo Loner-Strike tornano al loro posto.",
+    "botFilesNotSetUp": "Loner-Strike non è ancora installato in questo gioco."
   },
   "setupApi": {
     "couldntLookForTheGame": "Impossibile cercare il gioco.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "L'aggiornamento non è stato applicato, quindi il server è stato riportato com'era. {{reason}}",
     "updateSendBackLater": "L'aggiornamento non è stato applicato sulla macchina del server. La versione che aveva prima le verrà rimandata appena risponde, e fino ad allora il server resta fermo. L'aggiornamento verrà riproposto. {{reason}} ({{back}})",
     "updateSentBack": "L'aggiornamento non è stato applicato sulla macchina del server, quindi le è stata rimandata la versione che aveva prima, e anche questa copia è tornata com'era. L'aggiornamento verrà riproposto. {{reason}}",
-    "updateSentBackNoBrain": "L'aggiornamento non è stato applicato sulla macchina del server. I suoi file le sono stati rimandati com'erano, ma non il cervello dei bot: questa versione dell'app non ha quello che aveva, quindi il server potrebbe girare con parti di quello nuovo finché l'aggiornamento non viene applicato. L'aggiornamento verrà riproposto. {{reason}}"
+    "updateSentBackNoBrain": "L'aggiornamento non è stato applicato sulla macchina del server. I suoi file le sono stati rimandati com'erano, ma non il cervello dei bot: questa versione dell'app non ha quello che aveva, quindi il server potrebbe girare con parti di quello nuovo finché l'aggiornamento non viene applicato. L'aggiornamento verrà riproposto. {{reason}}",
+    "botFilesOwnGameOnly": "Serve per il gioco su questo computer, non per un server."
   },
   "sharing": {
     "setUpPlayitGg": "Prima configura playit.gg.",

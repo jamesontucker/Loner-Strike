@@ -495,6 +495,10 @@
       "27": "روك الألفينات، ما بعد الغرنج والروك البديل"
     },
     "failed": "هذه المحطة لا تستجيب. جرّب أخرى.",
+    "failedCodecLinux": "هذه المحطة لا تعمل: راديو MP3 وAAC يحتاج إضافات GStreamer. ثبّتها (على Ubuntu أو Debian: gstreamer1.0-plugins-good وgstreamer1.0-libav)، ثم أعد تشغيل Loner-Strike.",
+    "failedCodec": "هذا الكمبيوتر لا يستطيع تشغيل بث هذه المحطة. جرّب أخرى.",
+    "failedWindows": "لم تتصل هذه المحطة. على Windows يمر الراديو عبر Microsoft Edge WebView2 (msedgewebview2.exe) وليس عبر Loner-Strike نفسه: إذا كان جدار الحماية يسمح لـ Loner-Strike فقط، فاسمح لـ msedgewebview2.exe أيضًا.",
+    "failedNetwork": "لم تتصل هذه المحطة. تحقق من اتصال الإنترنت وجدار الحماية، أو جرّب محطة أخرى.",
     "title": "الراديو",
     "playing": "يُشغَّل الآن: {{name}}",
     "heading": "راديو Loner-Strike",

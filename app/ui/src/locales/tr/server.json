@@ -1058,7 +1058,11 @@
     "noAnswer": "Oyun zamanında cevap vermedi. Meşgul olabilir (harita yükleniyor, botlar katılıyor) ya da şu an bir harita host etmiyor olabilir. Biraz sonra tekrar dene.",
     "offline": "Açık bir oyun yok. \"Oyna\" sayfasından başlat.",
     "serverUsingGamesPort": "\"{{name}}\" sunucusu oyununun portunu ({{port}}) kullanıyor. Kendi oyunundan host etmek için onu durdur.",
-    "theGameIsRunningBut": "Oyun açık ama içinde Loner-Strike cevap vermiyor. Haritayı yeniden başlat; işe yaramazsa \"Modlar\" sayfasını aç ve \"Onar\"a tıkla."
+    "theGameIsRunningBut": "Oyun açık ama içinde Loner-Strike cevap vermiyor. Haritayı yeniden başlat; işe yaramazsa \"Modlar\" sayfasını aç ve \"Onar\"a tıkla.",
+    "adminBack": "AMX Mod X'in admin eklentisi plugins.ini'de yoktu, bu yüzden kendi oyununda sahip yetkin yoktu. Geri eklendi. Haritayı yeniden başlat.",
+    "cantRead": "{{file}} okunamadı, bu yüzden içinde hiçbir şey değiştirilmedi: {{error}}",
+    "ownerBack": "Artık kendi oyununun sahibi değildin (users.ini sahip satırını kaybetmişti). Geri kondu. Haritayı yeniden başlat.",
+    "ownerFine": "Eksik bir şey yoktu: users.ini'de sahip satırı var ve plugins.ini admin eklentisini yüklüyor."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_other": "{{name}} kuruldu ({{count}} dosya, {{replaced}} yerine geçti; kaldırırsan orijinaller geri gelir).",
@@ -1673,7 +1677,9 @@
     },
     "removedMapDownloads_other": "{{count}} harita indirmesi kaldırıldı",
     "setupAlreadyWorkingSomething": "Kurulum zaten bir şey üzerinde çalışıyor. Bitmesini bekle.",
-    "verifyPutsBack_other": "Steam'in \"Oyun dosyalarının bütünlüğünü doğrula\" seçeneği, {{game}} oyununun kendi dosyalarından {{count}} tanesini geri koyar."
+    "verifyPutsBack_other": "Steam'in \"Oyun dosyalarının bütünlüğünü doğrula\" seçeneği, {{game}} oyununun kendi dosyalarından {{count}} tanesini geri koyar.",
+    "botFilesBack": "{{game}} yine Loner-Strike'ın bot dosyalarını kullanıyor. Diğerleri yedeklendi: Loner-Strike'ı kaldırınca geri gelirler.",
+    "botFilesNotSetUp": "Loner-Strike bu oyunda henüz kurulu değil."
   },
   "setupApi": {
     "couldntLookForTheGame": "Oyun aranamadı.",
@@ -1685,7 +1691,8 @@
     "updatePutBack": "Güncelleme kurulmadı, o yüzden sunucu eski hâline geri getirildi. {{reason}}",
     "updateSendBackLater": "Güncelleme sunucunun makinesine kurulmadı. Önceki sürümü, makine cevap verir vermez ona yeniden gönderilecek; sunucu o zamana kadar durdurulmuş kalır. Güncelleme yeniden sunulur. {{reason}} ({{back}})",
     "updateSentBack": "Güncelleme sunucunun makinesine kurulmadı, o yüzden önceki sürümü ona yeniden gönderildi ve buradaki kopya da eski hâlinde. Güncelleme yeniden sunulur. {{reason}}",
-    "updateSentBackNoBrain": "Güncelleme sunucunun makinesine kurulmadı. Dosyaları eski hâlleriyle ona yeniden gönderildi ama bot beyni gönderilmedi: uygulamanın bu sürümünde onun eski bot beyni yok, o yüzden güncelleme kurulana kadar sunucu yeni sürümün bazı parçalarıyla çalışabilir. Güncelleme yeniden sunulur. {{reason}}"
+    "updateSentBackNoBrain": "Güncelleme sunucunun makinesine kurulmadı. Dosyaları eski hâlleriyle ona yeniden gönderildi ama bot beyni gönderilmedi: uygulamanın bu sürümünde onun eski bot beyni yok, o yüzden güncelleme kurulana kadar sunucu yeni sürümün bazı parçalarıyla çalışabilir. Güncelleme yeniden sunulur. {{reason}}",
+    "botFilesOwnGameOnly": "Bu, bu bilgisayardaki oyun için; sunucu için değil."
   },
   "sharing": {
     "setUpPlayitGg": "Önce playit.gg'yi kur.",

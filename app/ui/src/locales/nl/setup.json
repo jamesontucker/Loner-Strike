@@ -119,6 +119,21 @@
     "use": "Die van Loner-Strike gebruiken",
     "busy": "Bezig met vervangen…"
   },
+  "foreign": {
+    "brainText": "De servercode van het spel (dlls/mp.dll) is niet die van Loner-Strike: een andere mod of botpakket heeft die van zichzelf erin gezet, of Steam heeft die van het spel teruggezet. De bots spelen zonder het brein van Loner-Strike tot die is vervangen. Van de huidige wordt eerst een back-up gemaakt.",
+    "filesTitle": "{{game}}: de botbestanden komen uit een ander botpakket.",
+    "filesText": "{{files}} hier zijn niet van Loner-Strike, dus de bots gebruiken de namen, niveaus en praatjes van dat pakket. Zet die van Loner-Strike terug: van de bestanden van het pakket wordt eerst een back-up gemaakt, en als je Loner-Strike verwijdert komen ze terug.",
+    "filesUse": "De botbestanden van Loner-Strike gebruiken",
+    "ownerTitle": "Je bent misschien niet de eigenaar van je eigen spel.",
+    "ownerUsers": "users.ini heeft geen eigenaarsregel voor de host (\"loopback\"), dus de menu's van het spel behandelen je als elke andere speler.",
+    "ownerAdmin": "plugins.ini laadt de adminplugin van AMX Mod X (admin.amxx) niet, dus niemand krijgt eigenaars- of adminrechten.",
+    "ownerFix": "Terugzetten voegt alleen toe wat ontbreekt: van het bestand wordt eerst een back-up gemaakt, en je eigen regels blijven zoals ze zijn. Start daarna de map opnieuw.",
+    "ownerUse": "Mijn eigenaarsrechten terugzetten",
+    "ownerBusy": "Wordt teruggezet…",
+    "ownerUsersChanged": "De regel van de host in users.ini (\"loopback\") staat uit of is met de hand veranderd, dus Loner-Strike laat hem met rust. Pas hem aan in addons/amxmodx/configs/users.ini om weer eigenaar te zijn.",
+    "ownerAdminOff": "admin.amxx staat in plugins.ini uit met een ;, dus Loner-Strike laat het met rust. Haal de ; weg in addons/amxmodx/configs/plugins.ini om weer eigenaar te zijn.",
+    "ownerUnreadable": "Loner-Strike kon users.ini (addons/amxmodx/configs) niet lezen, weet dus niet of je de eigenaar bent en verandert daar niets."
+  },
   "nav": {
     "back": "Terug",
     "cancel": "Annuleren",

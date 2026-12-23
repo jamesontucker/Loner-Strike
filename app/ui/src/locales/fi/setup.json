@@ -119,6 +119,21 @@
     "use": "Käytä Loner-Striken omaa",
     "busy": "Korvataan…"
   },
+  "foreign": {
+    "brainText": "Pelin palvelinkoodi (dlls/mp.dll) ei ole Loner-Striken: toinen modi tai bottipaketti laittoi omansa, tai Steam palautti pelin oman. Botit pelaavat ilman Loner-Striken aivoja, kunnes se korvataan. Nykyisestä tehdään ensin varmuuskopio.",
+    "filesTitle": "{{game}}: bottitiedostot ovat toisesta bottipaketista.",
+    "filesText": "{{files}} täällä eivät ole Loner-Striken, joten botit käyttävät sen paketin nimiä, taitotasoja ja puheita. Palauta Loner-Striken omat: paketin tiedostoista tehdään ensin varmuuskopio, ja Loner-Striken poistaminen palauttaa ne.",
+    "filesUse": "Käytä Loner-Striken bottitiedostoja",
+    "ownerTitle": "Et ehkä ole oman pelisi omistaja.",
+    "ownerUsers": "users.inissä ei ole isännän omistajariviä (\"loopback\"), joten pelin valikot kohtelevat sinua kuin ketä tahansa pelaajaa.",
+    "ownerAdmin": "plugins.ini ei lataa AMX Mod X:n admin-lisäosaa (admin.amxx), joten kenelläkään ei ole omistajan tai adminin oikeuksia.",
+    "ownerFix": "Palautus lisää vain puuttuvan: tiedostosta tehdään ensin varmuuskopio, ja omat rivisi pysyvät ennallaan. Käynnistä kartta sen jälkeen uudelleen.",
+    "ownerUse": "Palauta omistajan oikeuteni",
+    "ownerBusy": "Palautetaan…",
+    "ownerUsersChanged": "Isännän rivi users.inissä (\"loopback\") on pois päältä tai sitä on muutettu käsin, joten Loner-Strike ei koske siihen. Korjaa se tiedostossa addons/amxmodx/configs/users.ini, niin olet taas omistaja.",
+    "ownerAdminOff": "admin.amxx on kytketty pois ;-merkillä plugins.inissä, joten Loner-Strike ei koske siihen. Poista ; tiedostosta addons/amxmodx/configs/plugins.ini, niin olet taas omistaja.",
+    "ownerUnreadable": "Loner-Strike ei voinut lukea users.iniä (addons/amxmodx/configs), joten se ei tiedä, oletko omistaja, eikä muuta siellä mitään."
+  },
   "nav": {
     "back": "Takaisin",
     "cancel": "Peruuta",

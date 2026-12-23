@@ -450,6 +450,10 @@
       "27": "2000년대 록, 포스트 그런지와 얼터너티브 록"
     },
     "failed": "이 채널이 응답하지 않아요. 다른 채널을 골라 보세요.",
+    "failedCodecLinux": "이 채널은 재생되지 않아요: MP3와 AAC 라디오에는 GStreamer 플러그인이 필요해요. 설치한 다음(Ubuntu나 Debian에서는 gstreamer1.0-plugins-good, gstreamer1.0-libav) Loner-Strike를 다시 시작하세요.",
+    "failedCodec": "이 컴퓨터에서는 이 채널의 스트림을 재생할 수 없어요. 다른 채널을 골라 보세요.",
+    "failedWindows": "이 채널에 연결되지 않았어요. Windows에서는 라디오가 Loner-Strike 자체가 아니라 Microsoft Edge WebView2(msedgewebview2.exe)를 통해 나와요. 방화벽에서 Loner-Strike만 허용했다면 msedgewebview2.exe도 허용하세요.",
+    "failedNetwork": "이 채널에 연결되지 않았어요. 인터넷 연결과 방화벽을 확인하거나 다른 채널을 골라 보세요.",
     "title": "라디오",
     "playing": "재생 중: {{name}}",
     "heading": "Loner-Strike 라디오",

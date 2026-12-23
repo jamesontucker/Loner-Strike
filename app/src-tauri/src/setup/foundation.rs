@@ -425,6 +425,55 @@ pub fn regamedll(rec: &mut Record, ctx: &Ctx, tmp: &TempDir) -> Result<(), Strin
     Ok(())
 }
 
+/// What in the player's game isn't Loner-Strike's and takes its bots away from it: the server
+/// code (dlls/mp.dll, on Linux cs.so too) when it isn't Loner-Strike's ReGameDLL (a mod or bot
+/// pack's, or the game's own put back by a Steam file check), and, in CS 1.6 (which ships no bot
+/// files), a BotProfile.db or BotChatter.db a bot pack put in, which setup keeps. Nothing is
+/// changed here: the app says so (Play, Mods, the health check) and offers to put Loner-Strike's
+/// back (use_our_brain, core::use_our_bot_files).
+#[derive(Debug, Default, Clone, PartialEq, serde::Serialize)]
+pub struct ForeignBots {
+    pub brain: bool,
+    pub files: Vec<String>,
+}
+
+impl ForeignBots {
+    pub fn any(&self) -> bool {
+        self.brain || !self.files.is_empty()
+    }
+}
+
+/// The bot files CS 1.6 gets from Loner-Strike when it has none (core::bot_styles)
+pub const OUR_BOT_FILES: &[&str] = &["BotProfile.db", "BotChatter.db"];
+
+pub fn foreign_bots(game_dir: &Path) -> ForeignBots {
+    let rec = Record::open(game_dir);
+    let brain = rec.installed("foundation") && FLAVORS.iter().any(|f| rec.exists(f.mp) && !is_our_brain(&rec, f.mp));
+    let cstrike = game_dir.file_name().is_some_and(|n| n.eq_ignore_ascii_case("cstrike"));
+    let files = if cstrike && rec.installed("core") { OUR_BOT_FILES.iter().filter(|f| theirs(&rec, f)).map(|f| f.to_string()).collect() } else { vec![] };
+    ForeignBots { brain, files }
+}
+
+/// Whether a server code file is Loner-Strike's ReGameDLL (its bot cvars, bot_ls_...). Remembered
+/// by size and time: the file is a few MB, and the app asks each time its info is loaded.
+fn is_our_brain(rec: &Record, rel: &str) -> bool {
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+    type Seen = HashMap<std::path::PathBuf, (Option<std::time::SystemTime>, u64, bool)>;
+    static SEEN: Mutex<Option<Seen>> = Mutex::new(None);
+    let Ok(path) = rec.full(rel) else { return false };
+    let meta = std::fs::metadata(&path).ok();
+    let stamp = (meta.as_ref().and_then(|m| m.modified().ok()), meta.as_ref().map(|m| m.len()).unwrap_or(0));
+    if let Some((t, len, ours)) = SEEN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|s| s.get(&path)) {
+        if (*t, *len) == stamp {
+            return *ours;
+        }
+    }
+    let ours = mentions(rec, rel, b"bot_ls_");
+    SEEN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(path, (stamp.0, stamp.1, ours));
+    ours
+}
+
 pub const KEPT_OTHER_REGAMEDLL: &str =
     "Kept the ReGameDLL that was already there. It isn't Loner-Strike's, so bots won't have Loner-Strike's brain until it's replaced.";
 

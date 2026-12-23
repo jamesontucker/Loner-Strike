@@ -119,6 +119,21 @@
     "use": "Utiliser celui de Loner-Strike",
     "busy": "Remplacement…"
   },
+  "foreign": {
+    "brainText": "Le code serveur du jeu (dlls/mp.dll) n'est pas celui de Loner-Strike : un autre mod ou un pack de bots a mis le sien, ou Steam a remis celui du jeu. Les bots jouent sans le cerveau de Loner-Strike tant qu'il n'est pas remplacé. Celui en place est d'abord sauvegardé.",
+    "filesTitle": "{{game}} : les fichiers des bots viennent d'un autre pack de bots.",
+    "filesText": "{{files}} ici ne sont pas ceux de Loner-Strike, donc les bots prennent les noms, les niveaux et les répliques de ce pack. Remets ceux de Loner-Strike : les fichiers du pack sont d'abord sauvegardés, et retirer Loner-Strike les remet.",
+    "filesUse": "Utiliser les fichiers des bots de Loner-Strike",
+    "ownerTitle": "Tu n'es peut-être pas le propriétaire de ton propre jeu.",
+    "ownerUsers": "users.ini n'a pas de ligne de propriétaire pour l'hôte (« loopback »), donc les menus du jeu te traitent comme n'importe quel joueur.",
+    "ownerAdmin": "plugins.ini ne charge pas le plugin admin d'AMX Mod X (admin.amxx), donc personne n'a de droits de propriétaire ou d'admin.",
+    "ownerFix": "La remise en place n'ajoute que ce qui manque : le fichier est d'abord sauvegardé, et tes propres lignes restent telles quelles. Redémarre la map ensuite.",
+    "ownerUse": "Remettre mes droits de propriétaire",
+    "ownerBusy": "Remise en place…",
+    "ownerUsersChanged": "La ligne de l'hôte dans users.ini (« loopback ») est désactivée ou a été modifiée à la main, donc Loner-Strike n'y touche pas. Pour redevenir propriétaire, corrige-la dans addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx est désactivé par un ; dans plugins.ini, donc Loner-Strike n'y touche pas. Retire le ; dans addons/amxmodx/configs/plugins.ini pour redevenir propriétaire.",
+    "ownerUnreadable": "Loner-Strike n'a pas pu lire users.ini (addons/amxmodx/configs) : il ne peut pas savoir si tu es le propriétaire et n'y change rien."
+  },
   "nav": {
     "back": "Retour",
     "cancel": "Annuler",

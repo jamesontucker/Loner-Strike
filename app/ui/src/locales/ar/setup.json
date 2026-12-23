@@ -123,6 +123,21 @@
     "use": "استخدام نسخة Loner-Strike",
     "busy": "جارٍ الاستبدال…"
   },
+  "foreign": {
+    "brainText": "كود خادم اللعبة (dlls/mp.dll) ليس من Loner-Strike: وضع مود آخر أو حزمة بوتات كوده الخاص، أو أعاد Steam كود اللعبة الأصلي. تلعب البوتات بلا عقل Loner-Strike حتى يُستبدل. تُحفظ نسخة احتياطية من الموجود الآن أولًا.",
+    "filesTitle": "{{game}}: ملفات البوتات من حزمة بوتات أخرى.",
+    "filesText": "{{files}} هنا ليست من Loner-Strike، لذا تستخدم البوتات أسماء تلك الحزمة ومستوياتها وعباراتها. أعد ملفات Loner-Strike: تُحفظ نسخة احتياطية من ملفات الحزمة أولًا، وإزالة Loner-Strike تعيدها.",
+    "filesUse": "استخدام ملفات بوتات Loner-Strike",
+    "ownerTitle": "ربما لست مالك لعبتك.",
+    "ownerUsers": "لا يحتوي users.ini على سطر المالك للمضيف (\"loopback\")، لذا تعاملك قوائم اللعبة كأي لاعب آخر.",
+    "ownerAdmin": "لا يحمّل plugins.ini إضافة الإدارة في AMX Mod X ‏(admin.amxx)، لذا لا يملك أحد صلاحيات المالك أو الإدارة.",
+    "ownerFix": "الإرجاع يضيف الناقص فقط: تُحفظ نسخة احتياطية من الملف أولًا، وتبقى أسطرك كما هي. أعد تشغيل الخريطة بعدها.",
+    "ownerUse": "أعد صلاحيات المالك لي",
+    "ownerBusy": "جارٍ الإرجاع…",
+    "ownerUsersChanged": "سطر المضيف في users.ini ‏(\"loopback\") متوقف أو عُدّل يدويًا، لذا لا يلمسه Loner-Strike. لتصبح المالك مجددًا، أصلحه في addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx متوقف بعلامة ; في plugins.ini، لذا لا يلمسه Loner-Strike. احذف ; في addons/amxmodx/configs/plugins.ini لتصبح المالك مجددًا.",
+    "ownerUnreadable": "تعذّر على Loner-Strike قراءة users.ini ‏(addons/amxmodx/configs)، لذا لا يعرف إن كنت المالك ولا يغيّر شيئًا هناك."
+  },
   "nav": {
     "back": "رجوع",
     "cancel": "إلغاء",

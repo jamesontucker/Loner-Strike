@@ -119,6 +119,21 @@
     "use": "Loner-Strike-ınkını işlət",
     "busy": "Əvəz olunur…"
   },
+  "foreign": {
+    "brainText": "Oyunun server kodu (dlls/mp.dll) Loner-Strike-ınkı deyil: başqa mod və ya bot paketi özününkünü qoyub, ya da Steam oyunun öz kodunu geri qaytarıb. Əvəz olunana qədər botlar Loner-Strike beyni olmadan oynayır. Hazırkının əvvəlcə ehtiyat nüsxəsi çıxarılır.",
+    "filesTitle": "{{game}}: bot faylları başqa bot paketindəndir.",
+    "filesText": "Buradakı {{files}} Loner-Strike-ınkı deyil, ona görə botlar həmin paketin adlarını, səviyyələrini və sözlərini işlədir. Loner-Strike-ınkıları geri qaytarın: paketin fayllarının əvvəlcə ehtiyat nüsxəsi çıxarılır, Loner-Strike silinəndə isə geri qayıdırlar.",
+    "filesUse": "Loner-Strike-ın bot fayllarını işlət",
+    "ownerTitle": "Ola bilsin, öz oyununuzun sahibi deyilsiniz.",
+    "ownerUsers": "users.ini-də hostun sahib sətri (\"loopback\") yoxdur, ona görə oyunun menyuları sizə hər hansı oyunçu kimi baxır.",
+    "ownerAdmin": "plugins.ini AMX Mod X-in admin plaginini (admin.amxx) yükləmir, ona görə heç kimin sahib və ya admin hüququ yoxdur.",
+    "ownerFix": "Geri qaytarmaq yalnız çatışmayanı əlavə edir: faylın əvvəlcə ehtiyat nüsxəsi çıxarılır, sizin sətirləriniz isə olduğu kimi qalır. Sonra xəritəni yenidən başladın.",
+    "ownerUse": "Sahib hüquqlarımı geri qaytar",
+    "ownerBusy": "Geri qaytarılır…",
+    "ownerUsersChanged": "users.ini-də hostun sətri (\"loopback\") söndürülüb və ya əllə dəyişdirilib, ona görə Loner-Strike ona toxunmur. Yenidən sahib olmaq üçün onu addons/amxmodx/configs/users.ini-də düzəldin.",
+    "ownerAdminOff": "admin.amxx plugins.ini-də ; ilə söndürülüb, ona görə Loner-Strike ona toxunmur. Yenidən sahib olmaq üçün addons/amxmodx/configs/plugins.ini-dəki ; işarəsini silin.",
+    "ownerUnreadable": "Loner-Strike users.ini-ni (addons/amxmodx/configs) oxuya bilmədi, ona görə sahibin siz olub-olmadığını bilmir və orada heç nəyi dəyişmir."
+  },
   "nav": {
     "back": "Geri",
     "cancel": "Ləğv et",

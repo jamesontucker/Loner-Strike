@@ -468,6 +468,10 @@
       "27": "Rock z nultých let, post-grunge a alternativní rock"
     },
     "failed": "Tahle stanice neodpovídá. Zkus jinou.",
+    "failedCodecLinux": "Tahle stanice nehraje: rádio v MP3 a AAC potřebuje pluginy GStreameru. Nainstaluj je (na Ubuntu nebo Debianu: gstreamer1.0-plugins-good a gstreamer1.0-libav) a pak Loner-Strike restartuj.",
+    "failedCodec": "Tenhle počítač neumí přehrát stream této stanice. Zkus jinou.",
+    "failedWindows": "Tahle stanice se nepřipojila. Ve Windows jde rádio přes Microsoft Edge WebView2 (msedgewebview2.exe), ne přes samotný Loner-Strike: pokud tvůj firewall povoluje jen Loner-Strike, povol i msedgewebview2.exe.",
+    "failedNetwork": "Tahle stanice se nepřipojila. Zkontroluj připojení k internetu a firewall, nebo zkus jinou stanici.",
     "title": "Rádio",
     "playing": "Hraje {{name}}",
     "heading": "Rádio Loner-Strike",

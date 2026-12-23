@@ -1100,8 +1100,12 @@
     "notAServer": "That isn't one of your servers' programs."
   },
   "game": {
+    "adminBack": "AMX Mod X's admin plugin was missing from plugins.ini, so you had no owner rights in your own game. Added it back. Restart the map.",
+    "cantRead": "Couldn't read {{file}}, so nothing in it was changed: {{error}}",
     "noAnswer": "The game didn't answer in time. It may be busy (a map loading, bots joining) or not hosting a map right now. Try again in a moment.",
     "offline": "No game is loaded. Start one from Play.",
+    "ownerBack": "You weren't the owner in your own game any more (users.ini had lost its owner line). Put it back. Restart the map.",
+    "ownerFine": "Nothing was missing: users.ini has its owner line and plugins.ini loads the admin plugin.",
     "serverUsingGamesPort": "The server \"{{name}}\" is using your game's port ({{port}}). Stop it to host from your game.",
     "theGameIsRunningBut": "The game is running but Loner-Strike isn't answering in it. Restart the map; if that doesn't help, open Mods and click Repair."
   },
@@ -1665,6 +1669,8 @@
     "userNameHasCharacters": "That user name has characters it can't have."
   },
   "setup": {
+    "botFilesBack": "{{game}} has Loner-Strike's bot files again. The other ones are backed up: removing Loner-Strike puts them back.",
+    "botFilesNotSetUp": "Loner-Strike isn't set up in this game yet.",
     "components": {
       "catalogNamesFolderOutside": "The catalog names a folder outside Loner-Strike's files.",
       "catalogNamesPatchOutside": "The catalog names a patch outside Loner-Strike's files.",
@@ -1728,6 +1734,7 @@
     "verifyPutsBack_other": "Steam's Verify integrity of game files will put back {{count}} of {{game}}'s own files."
   },
   "setupApi": {
+    "botFilesOwnGameOnly": "That's for the game on this computer, not a server.",
     "couldntLookForTheGame": "Couldn't look for the game.",
     "setupCouldntStart": "Setup couldn't start.",
     "somethingWentWrongTryAgain": "Something went wrong. Try again.",

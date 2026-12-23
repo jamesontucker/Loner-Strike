@@ -459,6 +459,10 @@
       "27": "Rock des années 2000, post-grunge et rock alternatif"
     },
     "failed": "Cette station ne répond pas. Essaies-en une autre.",
+    "failedCodecLinux": "Cette station ne se lance pas : la radio MP3 et AAC a besoin des plugins de GStreamer. Installe-les (sous Ubuntu ou Debian : gstreamer1.0-plugins-good et gstreamer1.0-libav), puis redémarre Loner-Strike.",
+    "failedCodec": "Cet ordinateur ne peut pas lire le flux de cette station. Essaies-en une autre.",
+    "failedWindows": "Cette station ne s'est pas connectée. Sous Windows, la radio passe par Microsoft Edge WebView2 (msedgewebview2.exe), pas par Loner-Strike lui-même : si ton pare-feu n'autorise que Loner-Strike, autorise aussi msedgewebview2.exe.",
+    "failedNetwork": "Cette station ne s'est pas connectée. Vérifie ta connexion internet et ton pare-feu, ou essaie une autre station.",
     "title": "Radio",
     "playing": "Lecture : {{name}}",
     "heading": "Radio Loner-Strike",

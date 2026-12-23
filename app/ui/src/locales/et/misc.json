@@ -459,6 +459,10 @@
       "27": "2000ndate rock, post-grunge ja alternatiivrock"
     },
     "failed": "See jaam ei vasta. Proovi mõnda teist.",
+    "failedCodecLinux": "See jaam ei mängi: MP3- ja AAC-raadio vajab GStreameri pluginaid. Paigalda need (Ubuntus või Debianis: gstreamer1.0-plugins-good ja gstreamer1.0-libav) ja käivita siis Loner-Strike uuesti.",
+    "failedCodec": "See arvuti ei saa selle jaama voogu mängida. Proovi mõnda teist.",
+    "failedWindows": "See jaam ei ühendunud. Windowsis käib raadio läbi Microsoft Edge WebView2 (msedgewebview2.exe), mitte Loner-Strike'i enda: kui su tulemüür lubab ainult Loner-Strike'i, luba ka msedgewebview2.exe.",
+    "failedNetwork": "See jaam ei ühendunud. Kontrolli internetiühendust ja tulemüüri või proovi mõnda teist jaama.",
     "title": "Raadio",
     "playing": "Mängib: {{name}}",
     "heading": "Loner-Strike'i raadio",

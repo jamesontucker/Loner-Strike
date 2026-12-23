@@ -1083,7 +1083,11 @@
     "noAnswer": "Oyun vaxtında cavab vermədi. Məşğul ola bilər (xəritə yüklənir, botlar qoşulur) və ya hazırda xəritə açmayıb. Bir azdan yenidən cəhd edin.",
     "offline": "Heç bir oyun yüklənməyib. «Oyna» bölməsindən birini başladın.",
     "serverUsingGamesPort": "«{{name}}» serveri oyununuzun portunu ({{port}}) işlədir. Öz oyununuzda server açmaq üçün onu dayandırın.",
-    "theGameIsRunningBut": "Oyun işləyir, amma Loner-Strike orada cavab vermir. Xəritəni restart edin; kömək etməsə, «Modlar» bölməsini açıb «Təmir et» düyməsini basın."
+    "theGameIsRunningBut": "Oyun işləyir, amma Loner-Strike orada cavab vermir. Xəritəni restart edin; kömək etməsə, «Modlar» bölməsini açıb «Təmir et» düyməsini basın.",
+    "adminBack": "AMX Mod X-in admin plagini plugins.ini-də yox idi, ona görə öz oyununuzda sahib hüquqlarınız yox idi. Geri əlavə edildi. Xəritəni yenidən başladın.",
+    "cantRead": "{{file}} oxunmadı, ona görə içində heç nə dəyişdirilmədi: {{error}}",
+    "ownerBack": "Artıq öz oyununuzun sahibi deyildiniz (users.ini sahib sətrini itirmişdi). Geri qoyuldu. Xəritəni yenidən başladın.",
+    "ownerFine": "Heç nə çatışmırdı: users.ini-də sahib sətri var, plugins.ini də admin plaginini yükləyir."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Quraşdırıldı: {{name}} ({{count}} fayl, {{replaced}} əvəz olundu; silsəniz, orijinallar qayıdır).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "{{count}} xəritə endirməsi silindi",
     "setupAlreadyWorkingSomething": "Quraşdırma artıq nə iləsə məşğuldur. Bitməsini gözləyin.",
     "verifyPutsBack_one": "Steam-in «Verify integrity of game files» funksiyası {{game}} oyununun öz fayllarından {{count}} faylı geri qaytaracaq.",
-    "verifyPutsBack_other": "Steam-in «Verify integrity of game files» funksiyası {{game}} oyununun öz fayllarından {{count}} faylı geri qaytaracaq."
+    "verifyPutsBack_other": "Steam-in «Verify integrity of game files» funksiyası {{game}} oyununun öz fayllarından {{count}} faylı geri qaytaracaq.",
+    "botFilesBack": "{{game}} yenə Loner-Strike-ın bot fayllarını işlədir. Digərlərinin ehtiyat nüsxəsi var: Loner-Strike silinəndə geri qayıdırlar.",
+    "botFilesNotSetUp": "Loner-Strike bu oyunda hələ quraşdırılmayıb."
   },
   "setupApi": {
     "couldntLookForTheGame": "Oyunu axtarmaq alınmadı.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "Yeniləmə tətbiq olunmadı, ona görə server əvvəlki vəziyyətinə qaytarıldı. {{reason}}",
     "updateSendBackLater": "Yeniləmə serverin maşınında tətbiq olunmadı. Maşın cavab verən kimi əvvəlki versiya ona yenidən göndəriləcək, o vaxta qədər server dayanmış qalır. Yeniləmə yenə təklif olunacaq. {{reason}} ({{back}})",
     "updateSentBack": "Yeniləmə serverin maşınında tətbiq olunmadı, ona görə əvvəlki versiya ona yenidən göndərildi, buradakı nüsxə də əvvəlki kimidir. Yeniləmə yenə təklif olunacaq. {{reason}}",
-    "updateSentBackNoBrain": "Yeniləmə serverin maşınında tətbiq olunmadı. Onun faylları əvvəlki kimi ona yenidən göndərildi, amma bot beyni yox: tətbiqin bu versiyasında serverin əvvəlki bot beyni yoxdur, ona görə yeniləmə tətbiq olunana qədər server yenisinin bəzi hissələri ilə işləyə bilər. Yeniləmə yenə təklif olunacaq. {{reason}}"
+    "updateSentBackNoBrain": "Yeniləmə serverin maşınında tətbiq olunmadı. Onun faylları əvvəlki kimi ona yenidən göndərildi, amma bot beyni yox: tətbiqin bu versiyasında serverin əvvəlki bot beyni yoxdur, ona görə yeniləmə tətbiq olunana qədər server yenisinin bəzi hissələri ilə işləyə bilər. Yeniləmə yenə təklif olunacaq. {{reason}}",
+    "botFilesOwnGameOnly": "Bu, server üçün deyil, bu kompüterdəki oyun üçündür."
   },
   "sharing": {
     "setUpPlayitGg": "Əvvəlcə playit.gg qurun.",

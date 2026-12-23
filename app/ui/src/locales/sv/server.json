@@ -1083,7 +1083,11 @@
     "noAnswer": "Spelet svarade inte i tid. Det kanske är upptaget (en bana laddas, bottar ansluter) eller hostar ingen bana just nu. Försök igen om en stund.",
     "offline": "Inget spel är laddat. Starta ett från ”Spela”.",
     "serverUsingGamesPort": "Servern ”{{name}}” använder ditt spels port ({{port}}). Stoppa den för att hosta från ditt spel.",
-    "theGameIsRunningBut": "Spelet körs men Loner-Strike svarar inte i det. Starta om banan; om det inte hjälper, öppna ”Moddar” och klicka på ”Reparera”."
+    "theGameIsRunningBut": "Spelet körs men Loner-Strike svarar inte i det. Starta om banan; om det inte hjälper, öppna ”Moddar” och klicka på ”Reparera”.",
+    "adminBack": "AMX Mod X:s adminplugin saknades i plugins.ini, så du hade inga ägarrättigheter i ditt eget spel. Tillagt igen. Starta om mappen.",
+    "cantRead": "Kunde inte läsa {{file}}, så inget i den ändrades: {{error}}",
+    "ownerBack": "Du var inte längre ägare i ditt eget spel (users.ini hade tappat sin ägarrad). Tillbakalagd. Starta om mappen.",
+    "ownerFine": "Inget saknades: users.ini har sin ägarrad och plugins.ini laddar adminpluginet."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Installerade {{name}} ({{count}} fil, ersätter {{replaced}}; originalen kommer tillbaka om du tar bort den).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "Tog bort {{count}} nedladdade banor",
     "setupAlreadyWorkingSomething": "Installationen arbetar redan med något. Vänta tills det är klart.",
     "verifyPutsBack_one": "Steams ”Verifiera spelfilernas integritet” lägger tillbaka {{count}} av de egna filerna i {{game}}.",
-    "verifyPutsBack_other": "Steams ”Verifiera spelfilernas integritet” lägger tillbaka {{count}} av de egna filerna i {{game}}."
+    "verifyPutsBack_other": "Steams ”Verifiera spelfilernas integritet” lägger tillbaka {{count}} av de egna filerna i {{game}}.",
+    "botFilesBack": "{{game}} har Loner-Strikes botfiler igen. De andra är säkerhetskopierade: tar du bort Loner-Strike kommer de tillbaka.",
+    "botFilesNotSetUp": "Loner-Strike är inte installerat i det här spelet än."
   },
   "setupApi": {
     "couldntLookForTheGame": "Kunde inte leta efter spelet.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "Uppdateringen installerades inte, så servern återställdes som den var. {{reason}}",
     "updateSendBackLater": "Uppdateringen installerades inte på serverns maskin. Versionen som servern hade innan skickas dit igen så snart maskinen svarar, och servern förblir stoppad tills dess. Uppdateringen erbjuds igen. {{reason}} ({{back}})",
     "updateSentBack": "Uppdateringen installerades inte på serverns maskin, så versionen som servern hade innan skickades dit igen, och kopian här är också som den var. Uppdateringen erbjuds igen. {{reason}}",
-    "updateSentBackNoBrain": "Uppdateringen installerades inte på serverns maskin. Serverns filer skickades dit igen som de var, men inte dess bothjärna: den här versionen av appen har inte den som servern hade, så servern kan köras med delar av den nya tills uppdateringen installeras. Uppdateringen erbjuds igen. {{reason}}"
+    "updateSentBackNoBrain": "Uppdateringen installerades inte på serverns maskin. Serverns filer skickades dit igen som de var, men inte dess bothjärna: den här versionen av appen har inte den som servern hade, så servern kan köras med delar av den nya tills uppdateringen installeras. Uppdateringen erbjuds igen. {{reason}}",
+    "botFilesOwnGameOnly": "Det är för spelet på den här datorn, inte för en server."
   },
   "sharing": {
     "setUpPlayitGg": "Konfigurera playit.gg först.",

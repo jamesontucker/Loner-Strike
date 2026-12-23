@@ -119,6 +119,21 @@
     "use": "Usa quello di Loner-Strike",
     "busy": "Sostituzione…"
   },
+  "foreign": {
+    "brainText": "Il codice del server del gioco (dlls/mp.dll) non è quello di Loner-Strike: un'altra mod o un pacchetto di bot ha messo il suo, oppure Steam ha rimesso quello del gioco. I bot giocano senza il cervello di Loner-Strike finché non viene sostituito. Prima viene fatto un backup di quello attuale.",
+    "filesTitle": "{{game}}: i file dei bot vengono da un altro pacchetto di bot.",
+    "filesText": "{{files}} qui non sono di Loner-Strike, quindi i bot usano nomi, livelli e frasi di quel pacchetto. Rimetti quelli di Loner-Strike: prima viene fatto un backup dei file del pacchetto, e togliendo Loner-Strike tornano al loro posto.",
+    "filesUse": "Usa i file dei bot di Loner-Strike",
+    "ownerTitle": "Forse non sei il proprietario del tuo gioco.",
+    "ownerUsers": "users.ini non ha la riga del proprietario per l'host (\"loopback\"), quindi i menu del gioco ti trattano come un giocatore qualsiasi.",
+    "ownerAdmin": "plugins.ini non carica il plugin admin di AMX Mod X (admin.amxx), quindi nessuno ha diritti da proprietario o da admin.",
+    "ownerFix": "Rimettendolo a posto si aggiunge solo ciò che manca: prima viene fatto un backup del file, e le tue righe restano come sono. Poi riavvia la mappa.",
+    "ownerUse": "Rimetti i miei diritti da proprietario",
+    "ownerBusy": "Rimessa a posto…",
+    "ownerUsersChanged": "La riga dell'host in users.ini (\"loopback\") è disattivata o è stata cambiata a mano, quindi Loner-Strike non la tocca. Per tornare proprietario, correggila in addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx è disattivato con un ; in plugins.ini, quindi Loner-Strike non lo tocca. Togli il ; in addons/amxmodx/configs/plugins.ini per tornare proprietario.",
+    "ownerUnreadable": "Loner-Strike non è riuscito a leggere users.ini (addons/amxmodx/configs), quindi non sa se sei il proprietario e lì non cambia nulla."
+  },
   "nav": {
     "back": "Indietro",
     "cancel": "Annulla",

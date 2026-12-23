@@ -459,6 +459,10 @@
       "27": "راک دههٔ 2000، پست‌گرانج و آلترنتیو راک"
     },
     "failed": "این ایستگاه جواب نمی‌دهد. یکی دیگر را امتحان کن.",
+    "failedCodecLinux": "این ایستگاه پخش نمی‌شود: رادیوی MP3 و AAC به افزونه‌های GStreamer نیاز دارد. نصبشان کن (در Ubuntu یا Debian: gstreamer1.0-plugins-good و gstreamer1.0-libav)، بعد Loner-Strike را دوباره باز کن.",
+    "failedCodec": "این کامپیوتر نمی‌تواند جریان این ایستگاه را پخش کند. یکی دیگر را امتحان کن.",
+    "failedWindows": "این ایستگاه وصل نشد. در Windows رادیو از راه Microsoft Edge WebView2 (msedgewebview2.exe) پخش می‌شود، نه خود Loner-Strike: اگر دیوار آتشت فقط به Loner-Strike اجازه می‌دهد، به msedgewebview2.exe هم اجازه بده.",
+    "failedNetwork": "این ایستگاه وصل نشد. اتصال اینترنت و دیوار آتش را بررسی کن، یا ایستگاه دیگری را امتحان کن.",
     "title": "رادیو",
     "playing": "در حال پخش {{name}}",
     "heading": "رادیوی Loner-Strike",

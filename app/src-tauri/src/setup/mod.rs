@@ -1104,6 +1104,27 @@ pub fn use_our_brain(install: &Install, res: &Path, game: &str) -> Result<String
     Ok(format!("{} now has Loner-Strike's bot brain. The old ReGameDLL is backed up: Settings › Setup can put it back by removing Loner-Strike.", game_name(game)))
 }
 
+/// Puts Loner-Strike's own bot files (BotProfile.db, BotChatter.db) in place of a bot pack's in
+/// CS 1.6 (foundation::foreign_bots): the pack's are backed up first.
+pub fn use_our_bot_files(install: &Install, res: &Path, game: &str) -> Result<String, String> {
+    struct Silent;
+    impl Progress for Silent {
+        fn detail(&self, _: &str) {}
+        fn fraction(&self, _: f64) {}
+        fn note(&self, _: &str) {}
+    }
+    if !GAMES.iter().any(|(g, _)| *g == game) || !install.hl.join(game).join("liblist.gam").is_file() {
+        return Err(crate::i18n::Msg::new("setup.gameIsntHalfLife", "That game isn't in this Half-Life folder.").en().into());
+    }
+    let mut rec = open_record(install, game)?;
+    if !rec.installed("core") {
+        return Err(crate::i18n::Msg::new("setup.botFilesNotSetUp", "Loner-Strike isn't set up in this game yet.").en());
+    }
+    let ctx = Ctx { install, res, progress: &Silent, store: None };
+    core::use_our_bot_files(&mut rec, &ctx, game)?;
+    Ok(crate::i18n::Msg::new("setup.botFilesBack", "{{game}} has Loner-Strike's bot files again. The other ones are backed up: removing Loner-Strike puts them back.").arg("game", game_name(game)).en())
+}
+
 /// Starts an install in the background. Returns the job id.
 pub fn start_install(plan: InstallPlan, res: PathBuf, store: Option<Arc<MapStore>>) -> Result<String, String> {
     let job = begin("install", plan.steps.clone())?;

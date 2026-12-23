@@ -119,6 +119,21 @@
     "use": "Das von Loner-Strike nutzen",
     "busy": "Wird ersetzt…"
   },
+  "foreign": {
+    "brainText": "Der Server-Code des Spiels (dlls/mp.dll) ist nicht der von Loner-Strike: Eine andere Mod oder ein Bot-Paket hat seinen eigenen eingesetzt, oder Steam hat den des Spiels zurückgeholt. Die Bots spielen ohne das Bot-Brain von Loner-Strike, bis er ersetzt wird. Der aktuelle wird vorher gesichert.",
+    "filesTitle": "{{game}}: Die Bot-Dateien stammen aus einem anderen Bot-Paket.",
+    "filesText": "{{files}} hier sind nicht von Loner-Strike, darum nutzen die Bots die Namen, Spielstärken und Sprüche dieses Pakets. Hol die von Loner-Strike zurück: Die Dateien des Pakets werden vorher gesichert, und wenn du Loner-Strike entfernst, kommen sie zurück.",
+    "filesUse": "Die Bot-Dateien von Loner-Strike nutzen",
+    "ownerTitle": "Du bist in deinem eigenen Spiel vielleicht nicht der Besitzer.",
+    "ownerUsers": "In users.ini fehlt die Besitzerzeile für den Host („loopback“), darum behandeln dich die Menüs des Spiels wie jeden anderen Spieler.",
+    "ownerAdmin": "plugins.ini lädt das Admin-Plugin von AMX Mod X (admin.amxx) nicht, darum bekommt niemand Besitzer- oder Adminrechte.",
+    "ownerFix": "Beim Zurückholen wird nur ergänzt, was fehlt: Die Datei wird vorher gesichert, und deine eigenen Zeilen bleiben, wie sie sind. Starte danach die Map neu.",
+    "ownerUse": "Meine Besitzerrechte zurückholen",
+    "ownerBusy": "Wird zurückgeholt…",
+    "ownerUsersChanged": "Die Zeile des Hosts in users.ini („loopback“) ist ausgeschaltet oder wurde von Hand geändert, darum lässt Loner-Strike sie in Ruhe. Um wieder Besitzer zu sein, korrigier sie in addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx ist in plugins.ini mit einem ; ausgeschaltet, darum lässt Loner-Strike es in Ruhe. Entferne das ; in addons/amxmodx/configs/plugins.ini, um wieder Besitzer zu sein.",
+    "ownerUnreadable": "Loner-Strike konnte users.ini (addons/amxmodx/configs) nicht lesen, weiß also nicht, ob du der Besitzer bist, und ändert dort nichts."
+  },
   "nav": {
     "back": "Zurück",
     "cancel": "Abbrechen",

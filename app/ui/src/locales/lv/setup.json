@@ -120,6 +120,21 @@
     "use": "Lietot Loner-Strike versiju",
     "busy": "Aizstāj…"
   },
+  "foreign": {
+    "brainText": "Spēles servera kods (dlls/mp.dll) nav Loner-Strike: cits mods vai botu pakotne ielika savu, vai Steam atjaunoja spēles paša kodu. Boti spēlē bez Loner-Strike smadzenēm, līdz to aizstāj. Pašreizējais vispirms tiek saglabāts rezerves kopijā.",
+    "filesTitle": "{{game}}: botu faili ir no citas botu pakotnes.",
+    "filesText": "Šeit esošie {{files}} nav Loner-Strike, tāpēc boti izmanto tās pakotnes vārdus, līmeņus un frāzes. Atliec atpakaļ Loner-Strike failus: pakotnes faili vispirms tiek saglabāti rezerves kopijā, un, noņemot Loner-Strike, tie atgriežas.",
+    "filesUse": "Lietot Loner-Strike botu failus",
+    "ownerTitle": "Varbūt tu neesi savas spēles īpašnieks.",
+    "ownerUsers": "users.ini nav īpašnieka rindas resursdatoram (\"loopback\"), tāpēc spēles izvēlnes izturas pret tevi kā pret jebkuru citu spēlētāju.",
+    "ownerAdmin": "plugins.ini neielādē AMX Mod X admin spraudni (admin.amxx), tāpēc nevienam nav īpašnieka vai admina tiesību.",
+    "ownerFix": "Atlikšana pievieno tikai trūkstošo: fails vispirms tiek saglabāts rezerves kopijā, un tavas rindas paliek, kā ir. Pēc tam restartē karti.",
+    "ownerUse": "Atlikt manas īpašnieka tiesības",
+    "ownerBusy": "Atliek atpakaļ…",
+    "ownerUsersChanged": "Resursdatora rinda users.ini (\"loopback\") ir izslēgta vai mainīta ar roku, tāpēc Loner-Strike to neaiztiek. Lai atkal būtu īpašnieks, izlabo to failā addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx ir izslēgts ar ; failā plugins.ini, tāpēc Loner-Strike to neaiztiek. Izdzēs ; failā addons/amxmodx/configs/plugins.ini, lai atkal būtu īpašnieks.",
+    "ownerUnreadable": "Loner-Strike nevarēja nolasīt users.ini (addons/amxmodx/configs), tāpēc nezina, vai tu esi īpašnieks, un tur neko nemaina."
+  },
   "nav": {
     "back": "Atpakaļ",
     "cancel": "Atcelt",

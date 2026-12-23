@@ -1083,7 +1083,11 @@
     "noAnswer": "Peli ei vastannut ajoissa. Se voi olla kiireinen (kartta latautuu, botteja liittyy) tai se ei isännöi karttaa juuri nyt. Yritä hetken päästä uudelleen.",
     "offline": "Peliä ei ole ladattu. Käynnistä peli Pelaa-sivulta.",
     "serverUsingGamesPort": "Palvelin ”{{name}}” käyttää pelisi porttia ({{port}}). Pysäytä se isännöidäksesi pelistäsi.",
-    "theGameIsRunningBut": "Peli on käynnissä, mutta Loner-Strike ei vastaa siinä. Käynnistä kartta uudelleen; jos se ei auta, avaa ”Modit” ja napsauta ”Korjaa”."
+    "theGameIsRunningBut": "Peli on käynnissä, mutta Loner-Strike ei vastaa siinä. Käynnistä kartta uudelleen; jos se ei auta, avaa ”Modit” ja napsauta ”Korjaa”.",
+    "adminBack": "AMX Mod X:n admin-lisäosa puuttui plugins.inistä, joten sinulla ei ollut omistajan oikeuksia omassa pelissäsi. Lisätty takaisin. Käynnistä kartta uudelleen.",
+    "cantRead": "Tiedostoa {{file}} ei voitu lukea, joten siihen ei muutettu mitään: {{error}}",
+    "ownerBack": "Et ollut enää oman pelisi omistaja (users.inistä oli kadonnut omistajan rivi). Lisätty takaisin. Käynnistä kartta uudelleen.",
+    "ownerFine": "Mitään ei puuttunut: users.inissä on omistajarivi ja plugins.ini lataa admin-lisäosan."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Asennettu: {{name}} ({{count}} tiedosto, korvaa: {{replaced}}; alkuperäiset palaavat, jos poistat sen).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "Poistettu {{count}} karttalatausta",
     "setupAlreadyWorkingSomething": "Käyttöönotto on jo kesken jonkin muun kanssa. Odota, että se valmistuu.",
     "verifyPutsBack_one": "Steamin ”Varmista pelitiedostojen eheys” palauttaa {{count}} tiedoston, joka kuuluu peliin {{game}}.",
-    "verifyPutsBack_other": "Steamin ”Varmista pelitiedostojen eheys” palauttaa {{count}} tiedostoa, jotka kuuluvat peliin {{game}}."
+    "verifyPutsBack_other": "Steamin ”Varmista pelitiedostojen eheys” palauttaa {{count}} tiedostoa, jotka kuuluvat peliin {{game}}.",
+    "botFilesBack": "{{game}} käyttää taas Loner-Striken bottitiedostoja. Muista on varmuuskopio: Loner-Striken poistaminen palauttaa ne.",
+    "botFilesNotSetUp": "Loner-Strikeä ei ole vielä otettu käyttöön tässä pelissä."
   },
   "setupApi": {
     "couldntLookForTheGame": "Peliä ei voitu etsiä.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "Päivitys ei mennyt läpi, joten palvelin palautettiin ennalleen. {{reason}}",
     "updateSendBackLater": "Päivitys ei mennyt läpi palvelimen koneella. Aiempi versio lähetetään sille uudelleen heti, kun se vastaa, ja palvelin pysyy siihen asti pysäytettynä. Päivitystä tarjotaan uudelleen. {{reason}} ({{back}})",
     "updateSentBack": "Päivitys ei mennyt läpi palvelimen koneella, joten aiempi versio lähetettiin sille uudelleen, ja myös tämä kopio on ennallaan. Päivitystä tarjotaan uudelleen. {{reason}}",
-    "updateSentBackNoBrain": "Päivitys ei mennyt läpi palvelimen koneella. Sen tiedostot lähetettiin sille uudelleen sellaisinaan, mutta ei sen bottiaivoja: tässä sovelluksen versiossa ei ole niitä, jotka sillä oli, joten palvelin voi käyttää osia uusista, kunnes päivitys menee läpi. Päivitystä tarjotaan uudelleen. {{reason}}"
+    "updateSentBackNoBrain": "Päivitys ei mennyt läpi palvelimen koneella. Sen tiedostot lähetettiin sille uudelleen sellaisinaan, mutta ei sen bottiaivoja: tässä sovelluksen versiossa ei ole niitä, jotka sillä oli, joten palvelin voi käyttää osia uusista, kunnes päivitys menee läpi. Päivitystä tarjotaan uudelleen. {{reason}}",
+    "botFilesOwnGameOnly": "Se on tämän tietokoneen peliä varten, ei palvelinta."
   },
   "sharing": {
     "setUpPlayitGg": "Ota ensin playit.gg käyttöön.",

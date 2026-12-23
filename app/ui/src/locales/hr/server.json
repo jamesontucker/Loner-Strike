@@ -1108,7 +1108,11 @@
     "noAnswer": "Igra nije odgovorila na vrijeme. Možda je zauzeta (učitava se mapa, ulaze botovi) ili trenutno ne hosta mapu. Pokušaj ponovno za trenutak.",
     "offline": "Nijedna igra nije učitana. Pokreni je sa stranice Igraj.",
     "serverUsingGamesPort": "Server „{{name}}“ koristi port tvoje igre ({{port}}). Zaustavi ga da hostaš iz svoje igre.",
-    "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartaj mapu; ako to ne pomogne, otvori stranicu Modovi i klikni „Popravi“."
+    "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartaj mapu; ako to ne pomogne, otvori stranicu Modovi i klikni „Popravi“.",
+    "adminBack": "Admin dodatak AMX Mod X-a nedostajao je u plugins.ini, pa nisi imao vlasnička prava u svojoj igri. Ponovno dodan. Ponovno pokreni mapu.",
+    "cantRead": "{{file}} se nije moglo pročitati, pa u njemu ništa nije promijenjeno: {{error}}",
+    "ownerBack": "Više nisi bio vlasnik svoje igre (users.ini je izgubio redak vlasnika). Vraćen. Ponovno pokreni mapu.",
+    "ownerFine": "Ništa nije nedostajalo: users.ini ima redak vlasnika, a plugins.ini učitava admin dodatak."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Instalirano: {{name}} ({{count}} datoteka, zamjenjuje {{replaced}}; originali se vraćaju ako ga ukloniš).",
@@ -1737,7 +1741,9 @@
     "setupAlreadyWorkingSomething": "Postavljanje već radi na nečemu. Pričekaj da završi.",
     "verifyPutsBack_one": "Steamova opcija „Verify integrity of game files“ vratit će {{count}} izvornu datoteku igre {{game}}.",
     "verifyPutsBack_few": "Steamova opcija „Verify integrity of game files“ vratit će {{count}} izvorne datoteke igre {{game}}.",
-    "verifyPutsBack_other": "Steamova opcija „Verify integrity of game files“ vratit će {{count}} izvornih datoteka igre {{game}}."
+    "verifyPutsBack_other": "Steamova opcija „Verify integrity of game files“ vratit će {{count}} izvornih datoteka igre {{game}}.",
+    "botFilesBack": "{{game}} opet ima Loner-Strikeove datoteke botova. Za ostale postoji sigurnosna kopija: uklanjanje Loner-Strikea ih vraća.",
+    "botFilesNotSetUp": "Loner-Strike još nije postavljen u ovoj igri."
   },
   "setupApi": {
     "couldntLookForTheGame": "Traženje igre nije uspjelo.",
@@ -1749,7 +1755,8 @@
     "updatePutBack": "Ažuriranje nije instalirano, pa je server vraćen kakav je bio. {{reason}}",
     "updateSendBackLater": "Ažuriranje nije instalirano na stroju servera. Prethodna verzija ponovno mu se šalje čim odgovori, a server do tada ostaje zaustavljen. Ažuriranje se ponovno nudi. {{reason}} ({{back}})",
     "updateSentBack": "Ažuriranje nije instalirano na stroju servera, pa mu je ponovno poslana prethodna verzija, a i ova kopija je kakva je bila. Ažuriranje se ponovno nudi. {{reason}}",
-    "updateSentBackNoBrain": "Ažuriranje nije instalirano na stroju servera. Njegove datoteke ponovno su mu poslane kakve su bile, ali ne i mozak botova: ova verzija aplikacije nema onaj koji je imao, pa server možda radi s dijelovima novog dok se ažuriranje ne instalira. Ažuriranje se ponovno nudi. {{reason}}"
+    "updateSentBackNoBrain": "Ažuriranje nije instalirano na stroju servera. Njegove datoteke ponovno su mu poslane kakve su bile, ali ne i mozak botova: ova verzija aplikacije nema onaj koji je imao, pa server možda radi s dijelovima novog dok se ažuriranje ne instalira. Ažuriranje se ponovno nudi. {{reason}}",
+    "botFilesOwnGameOnly": "To je za igru na ovom računalu, ne za server."
   },
   "sharing": {
     "setUpPlayitGg": "Prvo postavi playit.gg.",

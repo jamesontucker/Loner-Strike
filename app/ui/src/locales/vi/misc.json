@@ -450,6 +450,10 @@
       "27": "Rock thập niên 2000, post-grunge và alt rock"
     },
     "failed": "Kênh này không phản hồi. Hãy thử kênh khác.",
+    "failedCodecLinux": "Kênh này không phát được: radio MP3 và AAC cần các plugin của GStreamer. Hãy cài chúng (trên Ubuntu hoặc Debian: gstreamer1.0-plugins-good và gstreamer1.0-libav), rồi khởi động lại Loner-Strike.",
+    "failedCodec": "Máy tính này không phát được luồng của kênh này. Hãy thử kênh khác.",
+    "failedWindows": "Kênh này không kết nối được. Trên Windows, radio chạy qua Microsoft Edge WebView2 (msedgewebview2.exe), không phải qua chính Loner-Strike: nếu tường lửa của bạn chỉ cho phép Loner-Strike, hãy cho phép cả msedgewebview2.exe.",
+    "failedNetwork": "Kênh này không kết nối được. Hãy kiểm tra kết nối internet và tường lửa, hoặc thử kênh khác.",
     "title": "Radio",
     "playing": "Đang phát {{name}}",
     "heading": "Radio Loner-Strike",

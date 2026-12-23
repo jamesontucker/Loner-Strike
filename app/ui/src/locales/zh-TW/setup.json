@@ -118,6 +118,21 @@
     "use": "使用 Loner-Strike 的版本",
     "busy": "取代中…"
   },
+  "foreign": {
+    "brainText": "遊戲的伺服器程式碼（dlls/mp.dll）不是 Loner-Strike 的：別的模組或機器人包換成了自己的，或是 Steam 還原了遊戲原本的。在換掉之前，機器人不會有 Loner-Strike 的大腦。現有的那個會先備份。",
+    "filesTitle": "{{game}}：機器人檔案來自另一個機器人包。",
+    "filesText": "這裡的 {{files}} 不是 Loner-Strike 的，所以機器人用的是那個包的名字、程度和台詞。換回 Loner-Strike 的吧：那個包的檔案會先備份，移除 Loner-Strike 後會放回去。",
+    "filesUse": "使用 Loner-Strike 的機器人檔案",
+    "ownerTitle": "你在自己的遊戲裡可能不是擁有者。",
+    "ownerUsers": "users.ini 裡沒有主機的擁有者那一行（\"loopback\"），所以遊戲選單把你當成一般玩家。",
+    "ownerAdmin": "plugins.ini 沒有載入 AMX Mod X 的管理外掛（admin.amxx），所以沒有人有擁有者或管理員權限。",
+    "ownerFix": "放回去只會補上缺少的部分：檔案會先備份，你自己的行維持原樣。之後請重新開始地圖。",
+    "ownerUse": "找回我的擁有者權限",
+    "ownerBusy": "正在放回去…",
+    "ownerUsersChanged": "users.ini 裡主機那一行（\"loopback\"）被關掉了或被手動改過，所以 Loner-Strike 不會動它。想再當擁有者，請在 addons/amxmodx/configs/users.ini 裡改好。",
+    "ownerAdminOff": "plugins.ini 裡的 admin.amxx 被一個 ; 關掉了，所以 Loner-Strike 不會動它。想再當擁有者，請刪掉 addons/amxmodx/configs/plugins.ini 裡的 ;。",
+    "ownerUnreadable": "Loner-Strike 讀不到 users.ini（addons/amxmodx/configs），所以不知道你是不是擁有者，也不會改動那裡。"
+  },
   "nav": {
     "back": "返回",
     "cancel": "取消",

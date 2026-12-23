@@ -450,6 +450,10 @@
       "27": "2000年代のロック、ポストグランジとオルタナティヴ・ロック"
     },
     "failed": "この局は応答しません。別の局を試してください。",
+    "failedCodecLinux": "この局は再生できません：MP3とAACのラジオにはGStreamerのプラグインが必要です。インストールしてから（UbuntuやDebianでは gstreamer1.0-plugins-good と gstreamer1.0-libav）、Loner-Strikeを再起動してください。",
+    "failedCodec": "このコンピューターではこの局のストリームを再生できません。別の局を試してください。",
+    "failedWindows": "この局に接続できませんでした。Windowsではラジオは Loner-Strike 本体ではなく Microsoft Edge WebView2（msedgewebview2.exe）を通して流れます。ファイアウォールでLoner-Strikeだけを許可している場合は、msedgewebview2.exe も許可してください。",
+    "failedNetwork": "この局に接続できませんでした。インターネット接続とファイアウォールを確認するか、別の局を試してください。",
     "title": "ラジオ",
     "playing": "{{name}}を再生中",
     "heading": "Loner-Strikeラジオ",

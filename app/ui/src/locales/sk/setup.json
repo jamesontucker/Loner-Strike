@@ -120,6 +120,21 @@
     "use": "Použiť ten z Loner-Strike",
     "busy": "Nahrádzanie…"
   },
+  "foreign": {
+    "brainText": "Kód servera hry (dlls/mp.dll) nie je z Loner-Strike: iný mod alebo balík botov dal svoj, alebo Steam vrátil ten z hry. Boti hrajú bez mozgu Loner-Strike, kým sa nenahradí. Ten súčasný sa najprv zálohuje.",
+    "filesTitle": "{{game}}: súbory botov sú z iného balíka botov.",
+    "filesText": "{{files}} tu nie sú z Loner-Strike, takže boti používajú mená, úrovne a hlášky toho balíka. Vráť tie z Loner-Strike: súbory balíka sa najprv zálohujú a odstránenie Loner-Strike ich vráti.",
+    "filesUse": "Použiť súbory botov z Loner-Strike",
+    "ownerTitle": "Možno nie si vlastníkom svojej vlastnej hry.",
+    "ownerUsers": "V users.ini chýba riadok vlastníka pre hostiteľa (\"loopback\"), takže ťa menu hry berú ako hocijakého iného hráča.",
+    "ownerAdmin": "plugins.ini nenačítava admin plugin AMX Mod X (admin.amxx), takže nikto nemá práva vlastníka ani admina.",
+    "ownerFix": "Vrátenie pridá len to, čo chýba: súbor sa najprv zálohuje a tvoje vlastné riadky ostanú, ako sú. Potom reštartuj mapu.",
+    "ownerUse": "Vrátiť moje práva vlastníka",
+    "ownerBusy": "Vracia sa…",
+    "ownerUsersChanged": "Riadok hostiteľa v users.ini (\"loopback\") je vypnutý alebo ručne zmenený, takže naň Loner-Strike nesiaha. Aby si bol znova vlastníkom, oprav ho v addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx je v plugins.ini vypnutý znakom ;, takže naň Loner-Strike nesiaha. Odstráň ; v addons/amxmodx/configs/plugins.ini a budeš znova vlastníkom.",
+    "ownerUnreadable": "Loner-Strike nedokázal prečítať users.ini (addons/amxmodx/configs), takže nevie, či si vlastník, a nič tam nemení."
+  },
   "nav": {
     "back": "Späť",
     "cancel": "Zrušiť",

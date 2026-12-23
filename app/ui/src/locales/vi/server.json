@@ -1058,7 +1058,11 @@
     "noAnswer": "Game không trả lời kịp. Có thể nó đang bận (đang tải map, bot đang vào) hoặc hiện không mở map nào. Thử lại sau giây lát.",
     "offline": "Chưa có game nào được tải. Bật một trận từ “Chơi”.",
     "serverUsingGamesPort": "Server “{{name}}” đang dùng cổng game của bạn ({{port}}). Dừng nó để mở trận từ game của bạn.",
-    "theGameIsRunningBut": "Game đang chạy nhưng Loner-Strike không phản hồi trong đó. Chơi lại map; nếu không được, mở “Mod” và nhấn “Sửa lỗi”."
+    "theGameIsRunningBut": "Game đang chạy nhưng Loner-Strike không phản hồi trong đó. Chơi lại map; nếu không được, mở “Mod” và nhấn “Sửa lỗi”.",
+    "adminBack": "plugins.ini thiếu plugin admin của AMX Mod X, nên bạn không có quyền chủ phòng trong chính game của mình. Đã thêm lại. Hãy khởi động lại map.",
+    "cantRead": "Không đọc được {{file}}, nên không có gì trong đó bị thay đổi: {{error}}",
+    "ownerBack": "Bạn không còn là chủ phòng trong chính game của mình (users.ini đã mất dòng chủ phòng). Đã thêm lại. Hãy khởi động lại map.",
+    "ownerFine": "Không thiếu gì cả: users.ini có dòng chủ phòng và plugins.ini nạp plugin admin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_other": "Đã cài {{name}} ({{count}} file, thay thế {{replaced}}; bản gốc sẽ được trả lại nếu bạn gỡ nó).",
@@ -1673,7 +1677,9 @@
     },
     "removedMapDownloads_other": "Đã gỡ {{count}} map tải về",
     "setupAlreadyWorkingSomething": "Thiết lập đang bận việc khác. Chờ xong đã.",
-    "verifyPutsBack_other": "“Xác minh tính toàn vẹn của tệp trò chơi” của Steam sẽ khôi phục lại {{count}} file gốc của {{game}}."
+    "verifyPutsBack_other": "“Xác minh tính toàn vẹn của tệp trò chơi” của Steam sẽ khôi phục lại {{count}} file gốc của {{game}}.",
+    "botFilesBack": "{{game}} lại dùng tệp bot của Loner-Strike. Các tệp kia đã được sao lưu: gỡ Loner-Strike sẽ trả chúng lại.",
+    "botFilesNotSetUp": "Loner-Strike chưa được thiết lập trong game này."
   },
   "setupApi": {
     "couldntLookForTheGame": "Không dò tìm game được.",
@@ -1685,7 +1691,8 @@
     "updatePutBack": "Bản cập nhật chưa được cài, nên server đã được đưa về như cũ. {{reason}}",
     "updateSendBackLater": "Bản cập nhật chưa được cài trên máy của server. Phiên bản trước đó sẽ được gửi lại cho máy ngay khi nó trả lời, và server vẫn dừng cho tới lúc đó. Bản cập nhật sẽ được đề xuất lại. {{reason}} ({{back}})",
     "updateSentBack": "Bản cập nhật chưa được cài trên máy của server, nên phiên bản trước đó đã được gửi lại cho máy, và bản trên máy tính này cũng đã trở lại như cũ. Bản cập nhật sẽ được đề xuất lại. {{reason}}",
-    "updateSentBackNoBrain": "Bản cập nhật chưa được cài trên máy của server. File của server đã được gửi lại như cũ, nhưng bộ não bot thì không: phiên bản app này không có bộ não bot mà server từng dùng, nên server có thể chạy với một phần của bản mới cho tới khi bản cập nhật được cài. Bản cập nhật sẽ được đề xuất lại. {{reason}}"
+    "updateSentBackNoBrain": "Bản cập nhật chưa được cài trên máy của server. File của server đã được gửi lại như cũ, nhưng bộ não bot thì không: phiên bản app này không có bộ não bot mà server từng dùng, nên server có thể chạy với một phần của bản mới cho tới khi bản cập nhật được cài. Bản cập nhật sẽ được đề xuất lại. {{reason}}",
+    "botFilesOwnGameOnly": "Cái này dành cho game trên máy tính này, không phải cho server."
   },
   "sharing": {
     "setUpPlayitGg": "Thiết lập playit.gg trước.",

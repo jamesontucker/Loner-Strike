@@ -1083,7 +1083,11 @@
     "noAnswer": "Het spel antwoordde niet op tijd. Misschien is het bezig (een map laadt, bots joinen) of host het nu geen map. Probeer het zo opnieuw.",
     "offline": "Er is geen spel geladen. Start er een via “Spelen”.",
     "serverUsingGamesPort": "De server “{{name}}” gebruikt de poort van je spel ({{port}}). Stop hem om vanuit je spel te hosten.",
-    "theGameIsRunningBut": "Het spel draait, maar Loner-Strike reageert er niet in. Herstart de map; helpt dat niet, open dan “Mods” en klik op “Repareren”."
+    "theGameIsRunningBut": "Het spel draait, maar Loner-Strike reageert er niet in. Herstart de map; helpt dat niet, open dan “Mods” en klik op “Repareren”.",
+    "adminBack": "De adminplugin van AMX Mod X ontbrak in plugins.ini, dus je had geen eigenaarsrechten in je eigen spel. Weer toegevoegd. Start de map opnieuw.",
+    "cantRead": "Kon {{file}} niet lezen, dus er is niets in veranderd: {{error}}",
+    "ownerBack": "Je was niet meer de eigenaar van je eigen spel (users.ini was zijn eigenaarsregel kwijt). Teruggezet. Start de map opnieuw.",
+    "ownerFine": "Er ontbrak niets: users.ini heeft zijn eigenaarsregel en plugins.ini laadt de adminplugin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "{{name}} geïnstalleerd ({{count}} bestand, vervangt {{replaced}}; de originelen komen terug als je het verwijdert).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "{{count}} mapdownloads verwijderd",
     "setupAlreadyWorkingSomething": "De setup is al met iets bezig. Wacht tot dat klaar is.",
     "verifyPutsBack_one": "“Integriteit van gamebestanden controleren” van Steam zet {{count}} eigen bestand van {{game}} terug.",
-    "verifyPutsBack_other": "“Integriteit van gamebestanden controleren” van Steam zet {{count}} eigen bestanden van {{game}} terug."
+    "verifyPutsBack_other": "“Integriteit van gamebestanden controleren” van Steam zet {{count}} eigen bestanden van {{game}} terug.",
+    "botFilesBack": "{{game}} heeft weer de botbestanden van Loner-Strike. Van de andere is een back-up: als je Loner-Strike verwijdert komen ze terug.",
+    "botFilesNotSetUp": "Loner-Strike is nog niet ingesteld in dit spel."
   },
   "setupApi": {
     "couldntLookForTheGame": "Kon niet naar het spel zoeken.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "De update is niet doorgevoerd, dus de server is teruggezet zoals hij was. {{reason}}",
     "updateSendBackLater": "De update is niet doorgevoerd op de machine van de server. De versie die hij eerst had, wordt opnieuw gestuurd zodra hij antwoordt, en tot dan blijft de server gestopt. De update wordt opnieuw aangeboden. {{reason}} ({{back}})",
     "updateSentBack": "De update is niet doorgevoerd op de machine van de server, dus de versie die hij eerst had, is opnieuw gestuurd, en deze kopie is ook weer zoals hij was. De update wordt opnieuw aangeboden. {{reason}}",
-    "updateSentBackNoBrain": "De update is niet doorgevoerd op de machine van de server. De bestanden zijn opnieuw gestuurd zoals ze waren, maar niet het botbrein: deze versie van de app heeft niet het brein dat de server had, dus de server draait misschien met delen van het nieuwe tot de update doorgevoerd is. De update wordt opnieuw aangeboden. {{reason}}"
+    "updateSentBackNoBrain": "De update is niet doorgevoerd op de machine van de server. De bestanden zijn opnieuw gestuurd zoals ze waren, maar niet het botbrein: deze versie van de app heeft niet het brein dat de server had, dus de server draait misschien met delen van het nieuwe tot de update doorgevoerd is. De update wordt opnieuw aangeboden. {{reason}}",
+    "botFilesOwnGameOnly": "Dat is voor het spel op deze computer, niet voor een server."
   },
   "sharing": {
     "setUpPlayitGg": "Stel eerst playit.gg in.",

@@ -477,6 +477,10 @@
       "27": "Рок 2000-х, постгранж і альтэрнатыва"
     },
     "failed": "Гэтая станцыя не адказвае. Паспрабуй іншую.",
+    "failedCodecLinux": "Гэтая станцыя не грае: для радыё ў MP3 і AAC патрэбныя плагіны GStreamer. Усталюй іх (ва Ubuntu ці Debian: gstreamer1.0-plugins-good і gstreamer1.0-libav), потым перазапусці Loner-Strike.",
+    "failedCodec": "Гэты камп'ютар не можа прайграць паток гэтай станцыі. Паспрабуй іншую.",
+    "failedWindows": "Гэтая станцыя не падключылася. У Windows радыё ідзе праз Microsoft Edge WebView2 (msedgewebview2.exe), а не праз сам Loner-Strike: калі твой брандмаўэр прапускае толькі Loner-Strike, дазволь і msedgewebview2.exe.",
+    "failedNetwork": "Гэтая станцыя не падключылася. Правер злучэнне з інтэрнэтам і брандмаўэр або паспрабуй іншую станцыю.",
     "title": "Радыё",
     "playing": "Грае: {{name}}",
     "heading": "Радыё Loner-Strike",

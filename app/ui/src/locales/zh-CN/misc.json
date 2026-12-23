@@ -450,6 +450,10 @@
       "27": "2000 年代摇滚，后垃圾摇滚和另类摇滚"
     },
     "failed": "这个电台没有响应，换一个试试。",
+    "failedCodecLinux": "这个电台放不出来：MP3 和 AAC 电台需要 GStreamer 的插件。请先安装（Ubuntu 或 Debian 上是 gstreamer1.0-plugins-good 和 gstreamer1.0-libav），然后重启 Loner-Strike。",
+    "failedCodec": "这台电脑播放不了这个电台的音频流，换一个试试。",
+    "failedWindows": "这个电台没连上。在 Windows 上，电台是通过 Microsoft Edge WebView2（msedgewebview2.exe）播放的，而不是 Loner-Strike 本身：如果你的防火墙只放行了 Loner-Strike，也要放行 msedgewebview2.exe。",
+    "failedNetwork": "这个电台没连上。检查一下网络连接和防火墙，或者换一个电台。",
     "title": "电台",
     "playing": "正在播放 {{name}}",
     "heading": "Loner-Strike 电台",

@@ -477,6 +477,10 @@
       "27": "Рок нулевых, постгранж и альтернатива"
     },
     "failed": "Эта станция не отвечает. Попробуй другую.",
+    "failedCodecLinux": "Эта станция не играет: для радио в MP3 и AAC нужны плагины GStreamer. Установи их (в Ubuntu или Debian: gstreamer1.0-plugins-good и gstreamer1.0-libav), потом перезапусти Loner-Strike.",
+    "failedCodec": "Этот компьютер не может воспроизвести поток этой станции. Попробуй другую.",
+    "failedWindows": "Эта станция не подключилась. В Windows радио идёт через Microsoft Edge WebView2 (msedgewebview2.exe), а не через сам Loner-Strike: если твой брандмауэр пропускает только Loner-Strike, разреши и msedgewebview2.exe.",
+    "failedNetwork": "Эта станция не подключилась. Проверь подключение к интернету и брандмауэр или попробуй другую станцию.",
     "title": "Радио",
     "playing": "Играет {{name}}",
     "heading": "Радио Loner-Strike",

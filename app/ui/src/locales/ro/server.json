@@ -1108,7 +1108,11 @@
     "noAnswer": "Jocul n-a răspuns la timp. Poate e ocupat (se încarcă o hartă, intră boți) sau nu hostează nicio hartă acum. Încearcă din nou peste câteva clipe.",
     "offline": "Niciun joc încărcat. Pornește unul de pe pagina Joacă.",
     "serverUsingGamesPort": "Serverul „{{name}}” folosește portul jocului tău ({{port}}). Oprește-l ca să hostezi din jocul tău.",
-    "theGameIsRunningBut": "Jocul rulează, dar Loner-Strike nu răspunde în el. Repornește harta; dacă nu ajută, deschide Moduri și apasă „Repară”."
+    "theGameIsRunningBut": "Jocul rulează, dar Loner-Strike nu răspunde în el. Repornește harta; dacă nu ajută, deschide Moduri și apasă „Repară”.",
+    "adminBack": "Pluginul de admin AMX Mod X lipsea din plugins.ini, așa că nu aveai drepturi de proprietar în propriul joc. Adăugat la loc. Repornește harta.",
+    "cantRead": "{{file}} n-a putut fi citit, așa că nu s-a schimbat nimic în el: {{error}}",
+    "ownerBack": "Nu mai erai proprietarul propriului joc (users.ini își pierduse linia de proprietar). Pusă la loc. Repornește harta.",
+    "ownerFine": "Nu lipsea nimic: users.ini are linia de proprietar, iar plugins.ini încarcă pluginul de admin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "S-a instalat {{name}} ({{count}} fișier, înlocuiește {{replaced}}; originalele revin dacă îl elimini).",
@@ -1737,7 +1741,9 @@
     "setupAlreadyWorkingSomething": "Instalarea lucrează deja la ceva. Așteaptă să termine.",
     "verifyPutsBack_one": "„Verifică integritatea fișierelor jocului” din Steam va pune la loc {{count}} fișier original al jocului {{game}}.",
     "verifyPutsBack_few": "„Verifică integritatea fișierelor jocului” din Steam va pune la loc {{count}} fișiere originale ale jocului {{game}}.",
-    "verifyPutsBack_other": "„Verifică integritatea fișierelor jocului” din Steam va pune la loc {{count}} de fișiere originale ale jocului {{game}}."
+    "verifyPutsBack_other": "„Verifică integritatea fișierelor jocului” din Steam va pune la loc {{count}} de fișiere originale ale jocului {{game}}.",
+    "botFilesBack": "{{game}} are din nou fișierele de boți de la Loner-Strike. Pentru celelalte există backup: dacă scoți Loner-Strike, ele revin.",
+    "botFilesNotSetUp": "Loner-Strike nu e încă instalat în jocul ăsta."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nu s-a putut căuta jocul.",
@@ -1749,7 +1755,8 @@
     "updatePutBack": "Actualizarea nu s-a aplicat, așa că serverul a fost adus înapoi cum era. {{reason}}",
     "updateSendBackLater": "Actualizarea nu s-a aplicat pe mașina serverului. Versiunea de dinainte i se trimite din nou imediat ce răspunde, iar serverul rămâne oprit până atunci. Actualizarea se oferă din nou. {{reason}} ({{back}})",
     "updateSentBack": "Actualizarea nu s-a aplicat pe mașina serverului, așa că i s-a trimis din nou versiunea de dinainte, iar copia de aici e și ea cum era. Actualizarea se oferă din nou. {{reason}}",
-    "updateSentBackNoBrain": "Actualizarea nu s-a aplicat pe mașina serverului. Fișierele i s-au trimis din nou cum erau, dar nu și creierul boților: versiunea asta a aplicației nu-l are pe cel de dinainte, așa că serverul poate rula cu părți din cel nou până se aplică actualizarea. Actualizarea se oferă din nou. {{reason}}"
+    "updateSentBackNoBrain": "Actualizarea nu s-a aplicat pe mașina serverului. Fișierele i s-au trimis din nou cum erau, dar nu și creierul boților: versiunea asta a aplicației nu-l are pe cel de dinainte, așa că serverul poate rula cu părți din cel nou până se aplică actualizarea. Actualizarea se oferă din nou. {{reason}}",
+    "botFilesOwnGameOnly": "Asta e pentru jocul de pe calculatorul ăsta, nu pentru un server."
   },
   "sharing": {
     "setUpPlayitGg": "Configurează întâi playit.gg.",

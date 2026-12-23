@@ -459,6 +459,10 @@
       "27": "Rock των 2000s, post-grunge και alternative rock"
     },
     "failed": "Αυτός ο σταθμός δεν απαντά. Δοκίμασε άλλον.",
+    "failedCodecLinux": "Αυτός ο σταθμός δεν παίζει: το ραδιόφωνο MP3 και AAC θέλει τα πρόσθετα του GStreamer. Εγκατάστησέ τα (σε Ubuntu ή Debian: gstreamer1.0-plugins-good και gstreamer1.0-libav) και μετά κάνε επανεκκίνηση στο Loner-Strike.",
+    "failedCodec": "Αυτός ο υπολογιστής δεν μπορεί να παίξει τη ροή αυτού του σταθμού. Δοκίμασε άλλον.",
+    "failedWindows": "Αυτός ο σταθμός δεν συνδέθηκε. Στα Windows το ραδιόφωνο περνάει από το Microsoft Edge WebView2 (msedgewebview2.exe), όχι από το ίδιο το Loner-Strike: αν το firewall σου επιτρέπει μόνο το Loner-Strike, επίτρεψε και το msedgewebview2.exe.",
+    "failedNetwork": "Αυτός ο σταθμός δεν συνδέθηκε. Έλεγξε τη σύνδεση στο internet και το firewall ή δοκίμασε άλλον σταθμό.",
     "title": "Ραδιόφωνο",
     "playing": "Παίζει: {{name}}",
     "heading": "Ραδιόφωνο Loner-Strike",

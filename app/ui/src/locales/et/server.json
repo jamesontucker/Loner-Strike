@@ -1083,7 +1083,11 @@
     "noAnswer": "Mäng ei vastanud õigel ajal. See võib olla hõivatud (laaditakse kaarti, botid liituvad) või ei hosti praegu kaarti. Proovi hetke pärast uuesti.",
     "offline": "Ükski mäng pole laaditud. Käivita mäng lehelt „Mängi“.",
     "serverUsingGamesPort": "Server „{{name}}“ kasutab sinu mängu porti ({{port}}). Peata see, et oma mängust hostida.",
-    "theGameIsRunningBut": "Mäng töötab, aga Loner-Strike ei vasta selles. Taaskäivita kaart; kui see ei aita, ava „Modid“ ja klõpsa „Paranda“."
+    "theGameIsRunningBut": "Mäng töötab, aga Loner-Strike ei vasta selles. Taaskäivita kaart; kui see ei aita, ava „Modid“ ja klõpsa „Paranda“.",
+    "adminBack": "AMX Mod X-i admin-plugin puudus plugins.ini-st, nii et sul polnud oma mängus omaniku õigusi. Tagasi lisatud. Käivita kaart uuesti.",
+    "cantRead": "Faili {{file}} ei saanud lugeda, nii et selles ei muudetud midagi: {{error}}",
+    "ownerBack": "Sa ei olnud enam oma mängu omanik (users.ini oli kaotanud omaniku rea). Tagasi pandud. Käivita kaart uuesti.",
+    "ownerFine": "Midagi ei puudunud: users.ini-s on omaniku rida ja plugins.ini laadib admin-pluginat."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Installitud: {{name}} ({{count}} fail, asendab: {{replaced}}; originaalid tulevad tagasi, kui selle eemaldad).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "Eemaldatud {{count}} kaardi allalaadimist",
     "setupAlreadyWorkingSomething": "Seadistus juba töötab millegagi. Oota, kuni see lõpeb.",
     "verifyPutsBack_one": "Steami „Verify integrity of game files“ paneb tagasi mängu {{game}} enda faili (kokku {{count}}).",
-    "verifyPutsBack_other": "Steami „Verify integrity of game files“ paneb tagasi mängu {{game}} enda faile (kokku {{count}})."
+    "verifyPutsBack_other": "Steami „Verify integrity of game files“ paneb tagasi mängu {{game}} enda faile (kokku {{count}}).",
+    "botFilesBack": "{{game}} kasutab jälle Loner-Strike'i botifaile. Teistest on varukoopia: Loner-Strike'i eemaldamine toob need tagasi.",
+    "botFilesNotSetUp": "Loner-Strike pole selles mängus veel seadistatud."
   },
   "setupApi": {
     "couldntLookForTheGame": "Mängu otsimine ebaõnnestus.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "Uuendus ei läinud peale, seega pandi server tagasi endisesse olekusse. {{reason}}",
     "updateSendBackLater": "Uuendus ei läinud serveri masinas peale. Varasem versioon saadetakse sinna uuesti kohe, kui masin vastab, ja seni jääb server peatatuks. Uuendust pakutakse uuesti. {{reason}} ({{back}})",
     "updateSentBack": "Uuendus ei läinud serveri masinas peale, seega saadeti sinna uuesti varasem versioon ja ka siinne koopia on endine. Uuendust pakutakse uuesti. {{reason}}",
-    "updateSentBackNoBrain": "Uuendus ei läinud serveri masinas peale. Selle failid saadeti sinna uuesti endisena, kuid mitte bottide aju: rakenduse sellel versioonil pole seda aju, mis serveril oli, seega võib server kuni uuenduse pealeminekuni töötada uue versiooni osadega. Uuendust pakutakse uuesti. {{reason}}"
+    "updateSentBackNoBrain": "Uuendus ei läinud serveri masinas peale. Selle failid saadeti sinna uuesti endisena, kuid mitte bottide aju: rakenduse sellel versioonil pole seda aju, mis serveril oli, seega võib server kuni uuenduse pealeminekuni töötada uue versiooni osadega. Uuendust pakutakse uuesti. {{reason}}",
+    "botFilesOwnGameOnly": "See on selle arvuti mängu jaoks, mitte serveri jaoks."
   },
   "sharing": {
     "setUpPlayitGg": "Seadista enne playit.gg.",

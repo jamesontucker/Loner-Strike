@@ -450,6 +450,10 @@
       "27": "Rock era 2000-an, post-grunge dan rock alternatif"
     },
     "failed": "Stesen ini tidak menjawab. Cuba yang lain.",
+    "failedCodecLinux": "Stesen ini tidak dapat dimainkan: radio MP3 dan AAC perlukan plugin GStreamer. Pasang dahulu (di Ubuntu atau Debian: gstreamer1.0-plugins-good dan gstreamer1.0-libav), kemudian mulakan semula Loner-Strike.",
+    "failedCodec": "Komputer ini tidak dapat memainkan strim stesen ini. Cuba yang lain.",
+    "failedWindows": "Stesen ini tidak bersambung. Di Windows, radio berjalan melalui Microsoft Edge WebView2 (msedgewebview2.exe), bukan melalui Loner-Strike sendiri: jika firewall anda hanya membenarkan Loner-Strike, benarkan juga msedgewebview2.exe.",
+    "failedNetwork": "Stesen ini tidak bersambung. Semak sambungan internet dan firewall, atau cuba stesen lain.",
     "title": "Radio",
     "playing": "Sedang memainkan {{name}}",
     "heading": "Radio Loner-Strike",

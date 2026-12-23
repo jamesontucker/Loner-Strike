@@ -459,6 +459,10 @@
       "27": "2000-аад оны рок, пост-гранж, альтернатив рок"
     },
     "failed": "Энэ станц хариу өгөхгүй байна. Өөр станц сонго.",
+    "failedCodecLinux": "Энэ станц тоглохгүй байна: MP3 болон AAC радиод GStreamer-ийн нэмэлтүүд хэрэгтэй. Тэдгээрийг суулга (Ubuntu эсвэл Debian дээр: gstreamer1.0-plugins-good ба gstreamer1.0-libav), дараа нь Loner-Strike-ийг дахин эхлүүл.",
+    "failedCodec": "Энэ компьютер энэ станцын урсгалыг тоглуулж чадахгүй. Өөр станц сонго.",
+    "failedWindows": "Энэ станц холбогдсонгүй. Windows дээр радио Loner-Strike өөрөөр биш, Microsoft Edge WebView2 (msedgewebview2.exe)-оор дамждаг: галт хана чинь зөвхөн Loner-Strike-ийг зөвшөөрдөг бол msedgewebview2.exe-г ч зөвшөөр.",
+    "failedNetwork": "Энэ станц холбогдсонгүй. Интернэт холболт, галт ханаа шалга, эсвэл өөр станц сонго.",
     "title": "Радио",
     "playing": "Тоглуулж байна: {{name}}",
     "heading": "Loner-Strike радио",

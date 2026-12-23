@@ -1108,7 +1108,11 @@
     "noAnswer": "Žaidimas laiku neatsakė. Gal jis užimtas (kraunamas žemėlapis, jungiasi botai) arba dabar nehostina žemėlapio. Netrukus bandyk dar kartą.",
     "offline": "Žaidimas neįkeltas. Paleisk jį skiltyje „Žaisti“.",
     "serverUsingGamesPort": "Serveris „{{name}}“ naudoja tavo žaidimo prievadą ({{port}}). Sustabdyk jį, kad galėtum hostinti iš savo žaidimo.",
-    "theGameIsRunningBut": "Žaidimas veikia, bet Loner-Strike jame neatsako. Paleisk žemėlapį iš naujo; jei nepadeda, atidaryk „Modai“ ir spausk „Pataisyti“."
+    "theGameIsRunningBut": "Žaidimas veikia, bet Loner-Strike jame neatsako. Paleisk žemėlapį iš naujo; jei nepadeda, atidaryk „Modai“ ir spausk „Pataisyti“.",
+    "adminBack": "plugins.ini trūko AMX Mod X admin papildinio, todėl savo žaidime neturėjai savininko teisių. Pridėtas atgal. Paleisk žemėlapį iš naujo.",
+    "cantRead": "Nepavyko perskaityti {{file}}, todėl jame niekas nepakeista: {{error}}",
+    "ownerBack": "Nebebuvai savo žaidimo savininkas (users.ini prarado savininko eilutę). Grąžinta. Paleisk žemėlapį iš naujo.",
+    "ownerFine": "Nieko netrūko: users.ini turi savininko eilutę, o plugins.ini įkelia admin papildinį."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Įdiegta: {{name}} ({{count}} failas, pakeista: {{replaced}}; originalai grįš, jei tai pašalinsi).",
@@ -1737,7 +1741,9 @@
     "setupAlreadyWorkingSomething": "Sąranka jau kažką daro. Palauk, kol baigs.",
     "verifyPutsBack_one": "Steam funkcija „Verify integrity of game files“ grąžins {{count}} žaidimo {{game}} failą.",
     "verifyPutsBack_few": "Steam funkcija „Verify integrity of game files“ grąžins {{count}} žaidimo {{game}} failus.",
-    "verifyPutsBack_other": "Steam funkcija „Verify integrity of game files“ grąžins {{count}} žaidimo {{game}} failų."
+    "verifyPutsBack_other": "Steam funkcija „Verify integrity of game files“ grąžins {{count}} žaidimo {{game}} failų.",
+    "botFilesBack": "{{game}} vėl naudoja Loner-Strike botų failus. Kitiems padaryta atsarginė kopija: pašalinus Loner-Strike jie grįžta.",
+    "botFilesNotSetUp": "Loner-Strike šiame žaidime dar nenustatytas."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nepavyko ieškoti žaidimo.",
@@ -1749,7 +1755,8 @@
     "updatePutBack": "Atnaujinimas neįdiegtas, todėl serveris grąžintas į ankstesnę būseną. {{reason}}",
     "updateSendBackLater": "Atnaujinimas serverio mašinoje neįdiegtas. Ankstesnė versija bus vėl nusiųsta, kai tik mašina atsakys, o iki tol serveris lieka sustabdytas. Atnaujinimas bus pasiūlytas dar kartą. {{reason}} ({{back}})",
     "updateSentBack": "Atnaujinimas serverio mašinoje neįdiegtas, todėl ankstesnė versija į ją nusiųsta iš naujo, o ši kopija irgi grąžinta į ankstesnę būseną. Atnaujinimas bus pasiūlytas dar kartą. {{reason}}",
-    "updateSentBackNoBrain": "Atnaujinimas serverio mašinoje neįdiegtas. Serverio failai į ją nusiųsti iš naujo tokie, kokie buvo, bet ne botų smegenys: šioje programos versijoje nėra tų, kurias serveris turėjo, todėl, kol atnaujinimas neįdiegtas, serveris gali veikti su naujųjų smegenų dalimis. Atnaujinimas bus pasiūlytas dar kartą. {{reason}}"
+    "updateSentBackNoBrain": "Atnaujinimas serverio mašinoje neįdiegtas. Serverio failai į ją nusiųsti iš naujo tokie, kokie buvo, bet ne botų smegenys: šioje programos versijoje nėra tų, kurias serveris turėjo, todėl, kol atnaujinimas neįdiegtas, serveris gali veikti su naujųjų smegenų dalimis. Atnaujinimas bus pasiūlytas dar kartą. {{reason}}",
+    "botFilesOwnGameOnly": "Tai skirta šio kompiuterio žaidimui, ne serveriui."
   },
   "sharing": {
     "setUpPlayitGg": "Pirmiausia nustatyk playit.gg.",

@@ -1108,7 +1108,11 @@
     "noAnswer": "Hra neodpověděla včas. Možná má práci (načítá mapu, připojují se boti), nebo zrovna nehostuje mapu. Zkus to za chvíli znovu.",
     "offline": "Není načtená žádná hra. Spusť ji ze stránky Hrát.",
     "serverUsingGamesPort": "Server „{{name}}“ používá port tvé hry ({{port}}). Zastav ho a pak budeš moct hostovat ze své hry.",
-    "theGameIsRunningBut": "Hra běží, ale Loner-Strike v ní neodpovídá. Restartuj mapu; pokud to nepomůže, otevři Módy a klikni na „Opravit“."
+    "theGameIsRunningBut": "Hra běží, ale Loner-Strike v ní neodpovídá. Restartuj mapu; pokud to nepomůže, otevři Módy a klikni na „Opravit“.",
+    "adminBack": "V plugins.ini chyběl admin plugin AMX Mod X, takže jsi ve své vlastní hře neměl práva vlastníka. Znovu přidán. Restartuj mapu.",
+    "cantRead": "{{file}} nešlo přečíst, takže se v něm nic nezměnilo: {{error}}",
+    "ownerBack": "Už jsi nebyl vlastníkem své vlastní hry (users.ini přišel o řádek vlastníka). Vrácen zpět. Restartuj mapu.",
+    "ownerFine": "Nic nechybělo: users.ini má řádek vlastníka a plugins.ini načítá admin plugin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Nainstalováno: {{name}} ({{count}} soubor, nahrazuje {{replaced}}; originály se vrátí, když to odebereš).",
@@ -1737,7 +1741,9 @@
     "setupAlreadyWorkingSomething": "Instalace už na něčem pracuje. Počkej, až to skončí.",
     "verifyPutsBack_one": "Funkce Steamu „Ověřit integritu herních souborů“ vrátí {{count}} vlastní soubor hry {{game}}.",
     "verifyPutsBack_few": "Funkce Steamu „Ověřit integritu herních souborů“ vrátí {{count}} vlastní soubory hry {{game}}.",
-    "verifyPutsBack_other": "Funkce Steamu „Ověřit integritu herních souborů“ vrátí {{count}} vlastních souborů hry {{game}}."
+    "verifyPutsBack_other": "Funkce Steamu „Ověřit integritu herních souborů“ vrátí {{count}} vlastních souborů hry {{game}}.",
+    "botFilesBack": "{{game}} má zase soubory botů od Loner-Strike. Ty ostatní jsou zazálohované: odebrání Loner-Strike je vrátí.",
+    "botFilesNotSetUp": "Loner-Strike v téhle hře ještě není nastavený."
   },
   "setupApi": {
     "couldntLookForTheGame": "Hledání hry selhalo.",
@@ -1749,7 +1755,8 @@
     "updatePutBack": "Aktualizace se nenainstalovala, takže se server vrátil do původního stavu. {{reason}}",
     "updateSendBackLater": "Aktualizace se na stroji serveru nenainstalovala. Verze, kterou měl předtím, se na něj znovu pošle, jakmile odpoví, a server do té doby zůstane zastavený. Aktualizace se nabídne znovu. {{reason}} ({{back}})",
     "updateSentBack": "Aktualizace se na stroji serveru nenainstalovala, takže se na něj znovu poslala verze, kterou měl předtím, a tahle kopie je taky v původním stavu. Aktualizace se nabídne znovu. {{reason}}",
-    "updateSentBackNoBrain": "Aktualizace se na stroji serveru nenainstalovala. Jeho soubory se na něj znovu poslaly v původním stavu, ale ne jeho mozek botů: tahle verze aplikace ten předchozí nemá, takže server může až do nainstalování aktualizace běžet s částmi nového. Aktualizace se nabídne znovu. {{reason}}"
+    "updateSentBackNoBrain": "Aktualizace se na stroji serveru nenainstalovala. Jeho soubory se na něj znovu poslaly v původním stavu, ale ne jeho mozek botů: tahle verze aplikace ten předchozí nemá, takže server může až do nainstalování aktualizace běžet s částmi nového. Aktualizace se nabídne znovu. {{reason}}",
+    "botFilesOwnGameOnly": "To je pro hru na tomhle počítači, ne pro server."
   },
   "sharing": {
     "setUpPlayitGg": "Nejdřív nastav playit.gg.",

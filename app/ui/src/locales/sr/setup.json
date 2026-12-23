@@ -120,6 +120,21 @@
     "use": "Koristi Loner-Strike-ov",
     "busy": "Zamena…"
   },
+  "foreign": {
+    "brainText": "Server kod igre (dlls/mp.dll) nije Loner-Strike-ov: drugi mod ili paket botova je stavio svoj, ili je Steam vratio onaj iz igre. Botovi igraju bez mozga Loner-Strike-a dok se ne zameni. Za postojeći se prvo pravi kopija.",
+    "filesTitle": "{{game}}: fajlovi botova su iz drugog paketa botova.",
+    "filesText": "{{files}} ovde nisu Loner-Strike-ovi, pa botovi koriste imena, nivoe i fraze iz tog paketa. Vrati Loner-Strike-ove: za fajlove paketa se prvo pravi kopija, a uklanjanje Loner-Strike-a ih vraća.",
+    "filesUse": "Koristi Loner-Strike-ove fajlove botova",
+    "ownerTitle": "Možda nisi vlasnik svoje igre.",
+    "ownerUsers": "users.ini nema red vlasnika za hosta (\"loopback\"), pa te meniji igre tretiraju kao bilo kog drugog igrača.",
+    "ownerAdmin": "plugins.ini ne učitava admin dodatak AMX Mod X-a (admin.amxx), pa niko nema vlasnička ni admin prava.",
+    "ownerFix": "Vraćanje dodaje samo ono što fali: za fajl se prvo pravi kopija, a tvoji redovi ostaju kakvi jesu. Posle restartuj mapu.",
+    "ownerUse": "Vrati moja vlasnička prava",
+    "ownerBusy": "Vraćam…",
+    "ownerUsersChanged": "Red hosta u users.ini (\"loopback\") je isključen ili ručno promenjen, pa ga Loner-Strike ne dira. Da bi opet bio vlasnik, ispravi ga u addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx je isključen znakom ; u plugins.ini, pa ga Loner-Strike ne dira. Ukloni ; u addons/amxmodx/configs/plugins.ini da bi opet bio vlasnik.",
+    "ownerUnreadable": "Loner-Strike nije mogao da pročita users.ini (addons/amxmodx/configs), pa ne zna da li si vlasnik i ništa tu ne menja."
+  },
   "nav": {
     "back": "Nazad",
     "cancel": "Otkaži",

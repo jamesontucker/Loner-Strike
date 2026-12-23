@@ -1108,7 +1108,11 @@
     "noAnswer": "Spēle laikus neatbildēja. Iespējams, tā ir aizņemta (ielādē karti, pievienojas boti) vai pašlaik nehostē karti. Pēc brīža mēģini vēlreiz.",
     "offline": "Neviena spēle nav ielādēta. Palaid spēli sadaļā „Spēlēt”.",
     "serverUsingGamesPort": "Serveris „{{name}}” izmanto tavas spēles portu ({{port}}). Aptur to, lai hostētu no savas spēles.",
-    "theGameIsRunningBut": "Spēle darbojas, bet Loner-Strike tajā neatbild. Restartē karti; ja tas nelīdz, atver „Modi” un nospied „Salabot”."
+    "theGameIsRunningBut": "Spēle darbojas, bet Loner-Strike tajā neatbild. Restartē karti; ja tas nelīdz, atver „Modi” un nospied „Salabot”.",
+    "adminBack": "plugins.ini trūka AMX Mod X admin spraudņa, tāpēc tev savā spēlē nebija īpašnieka tiesību. Pievienots atpakaļ. Restartē karti.",
+    "cantRead": "Neizdevās nolasīt {{file}}, tāpēc tajā nekas netika mainīts: {{error}}",
+    "ownerBack": "Tu vairs nebiji savas spēles īpašnieks (users.ini bija pazaudējis īpašnieka rindu). Atlikta atpakaļ. Restartē karti.",
+    "ownerFine": "Nekas netrūka: users.ini ir īpašnieka rinda, un plugins.ini ielādē admin spraudni."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_zero": "Instalēts {{name}} ({{count}} faili, aizstāj {{replaced}}; oriģināli atgriezīsies, ja to noņemsi).",
@@ -1737,7 +1741,9 @@
     "setupAlreadyWorkingSomething": "Uzstādīšana jau strādā pie kaut kā. Pagaidi, līdz tā beidz.",
     "verifyPutsBack_zero": "Steam funkcija „Verify integrity of game files” atliks atpakaļ {{count}} spēles {{game}} oriģinālos failus.",
     "verifyPutsBack_one": "Steam funkcija „Verify integrity of game files” atliks atpakaļ {{count}} spēles {{game}} oriģinālo failu.",
-    "verifyPutsBack_other": "Steam funkcija „Verify integrity of game files” atliks atpakaļ {{count}} spēles {{game}} oriģinālos failus."
+    "verifyPutsBack_other": "Steam funkcija „Verify integrity of game files” atliks atpakaļ {{count}} spēles {{game}} oriģinālos failus.",
+    "botFilesBack": "{{game}} atkal ir Loner-Strike botu faili. Pārējie ir rezerves kopijā: noņemot Loner-Strike, tie atgriežas.",
+    "botFilesNotSetUp": "Loner-Strike šajā spēlē vēl nav uzstādīts."
   },
   "setupApi": {
     "couldntLookForTheGame": "Neizdevās meklēt spēli.",
@@ -1749,7 +1755,8 @@
     "updatePutBack": "Atjauninājums netika ielikts, tāpēc serveris tika atjaunots, kā bija. {{reason}}",
     "updateSendBackLater": "Atjauninājums servera mašīnā netika ielikts. Iepriekšējā versija tiks nosūtīta atpakaļ, tiklīdz mašīna atbildēs, un līdz tam serveris paliek apturēts. Atjauninājums tiks piedāvāts vēlreiz. {{reason}} ({{back}})",
     "updateSentBack": "Atjauninājums servera mašīnā netika ielikts, tāpēc tai atkal tika nosūtīta iepriekšējā versija, un arī šī kopija ir tāda, kā bija. Atjauninājums tiks piedāvāts vēlreiz. {{reason}}",
-    "updateSentBackNoBrain": "Atjauninājums servera mašīnā netika ielikts. Servera faili tika nosūtīti atpakaļ, kā bija, bet ne botu smadzenes: šajā lietotnes versijā nav to botu smadzeņu, kas serverim bija iepriekš, tāpēc serveris var darboties ar daļām no jaunajām, līdz atjauninājums tiks ielikts. Atjauninājums tiks piedāvāts vēlreiz. {{reason}}"
+    "updateSentBackNoBrain": "Atjauninājums servera mašīnā netika ielikts. Servera faili tika nosūtīti atpakaļ, kā bija, bet ne botu smadzenes: šajā lietotnes versijā nav to botu smadzeņu, kas serverim bija iepriekš, tāpēc serveris var darboties ar daļām no jaunajām, līdz atjauninājums tiks ielikts. Atjauninājums tiks piedāvāts vēlreiz. {{reason}}",
+    "botFilesOwnGameOnly": "Tas ir šī datora spēlei, nevis serverim."
   },
   "sharing": {
     "setUpPlayitGg": "Vispirms uzstādi playit.gg.",

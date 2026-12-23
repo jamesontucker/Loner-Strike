@@ -1058,7 +1058,11 @@
     "noAnswer": "游戏没有及时回应。它可能正忙（在加载地图、机器人在进服），或者现在没有开地图。请稍后再试。",
     "offline": "没有加载游戏。请在“开始游戏”里启动一局。",
     "serverUsingGamesPort": "服务器“{{name}}”占用了你游戏的端口（{{port}}）。停止它才能用你的游戏开服。",
-    "theGameIsRunningBut": "游戏在运行，但 Loner-Strike 在游戏里没有响应。重启地图；如果没用，打开“模组”并点“修复”。"
+    "theGameIsRunningBut": "游戏在运行，但 Loner-Strike 在游戏里没有响应。重启地图；如果没用，打开“模组”并点“修复”。",
+    "adminBack": "plugins.ini 里缺了 AMX Mod X 的管理插件，所以你在自己的游戏里没有房主权限。已重新加上。请重启地图。",
+    "cantRead": "读不了 {{file}}，所以里面什么都没改：{{error}}",
+    "ownerBack": "你已经不是自己游戏的房主了（users.ini 丢了房主那一行）。已放回去。请重启地图。",
+    "ownerFine": "什么都没缺：users.ini 有房主那一行，plugins.ini 也加载了管理插件。"
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_other": "已安装 {{name}}（{{count}} 个文件，替换了 {{replaced}}；移除后原文件会恢复）。",
@@ -1673,7 +1677,9 @@
     },
     "removedMapDownloads_other": "已移除 {{count}} 个地图下载",
     "setupAlreadyWorkingSomething": "安装程序正在处理别的事。请等它完成。",
-    "verifyPutsBack_other": "Steam 的“验证游戏文件的完整性”会还原 {{game}} 自己的 {{count}} 个文件。"
+    "verifyPutsBack_other": "Steam 的“验证游戏文件的完整性”会还原 {{game}} 自己的 {{count}} 个文件。",
+    "botFilesBack": "{{game}} 又用上了 Loner-Strike 的机器人文件。原来的已备份：移除 Loner-Strike 后会放回去。",
+    "botFilesNotSetUp": "这个游戏还没有装好 Loner-Strike。"
   },
   "setupApi": {
     "couldntLookForTheGame": "无法查找游戏。",
@@ -1685,7 +1691,8 @@
     "updatePutBack": "更新没有装上，所以服务器已还原成原来的样子。{{reason}}",
     "updateSendBackLater": "更新没有在服务器所在的机器上装上。等它一回应，就会把它之前的版本重新发过去，在那之前服务器保持停止。之后会再次提供这次更新。{{reason}}（{{back}}）",
     "updateSentBack": "更新没有在服务器所在的机器上装上，所以已把它之前的版本重新发了过去，这里的副本也保持原样。之后会再次提供这次更新。{{reason}}",
-    "updateSentBackNoBrain": "更新没有在服务器所在的机器上装上。它的文件已按原样重新发了过去，但机器人大脑没有：这个版本的应用里没有它原来的那个，所以在更新装上之前，服务器可能会带着新版本的部分内容运行。之后会再次提供这次更新。{{reason}}"
+    "updateSentBackNoBrain": "更新没有在服务器所在的机器上装上。它的文件已按原样重新发了过去，但机器人大脑没有：这个版本的应用里没有它原来的那个，所以在更新装上之前，服务器可能会带着新版本的部分内容运行。之后会再次提供这次更新。{{reason}}",
+    "botFilesOwnGameOnly": "这是给这台电脑上的游戏用的，不是给服务器用的。"
   },
   "sharing": {
     "setUpPlayitGg": "先设置好 playit.gg。",

@@ -119,6 +119,21 @@
     "use": "Loner-Strike’nikini ishlatish",
     "busy": "Almashtirilmoqda…"
   },
+  "foreign": {
+    "brainText": "O‘yinning server kodi (dlls/mp.dll) Loner-Strike’niki emas: boshqa mod yoki bot paketi o‘zinikini qo‘ygan, yoki Steam o‘yinning o‘z kodini qaytargan. U almashtirilmaguncha botlar Loner-Strike miyasisiz o‘ynaydi. Hozirgisining avval zaxira nusxasi olinadi.",
+    "filesTitle": "{{game}}: bot fayllari boshqa bot paketidan olingan.",
+    "filesText": "Bu yerdagi {{files}} Loner-Strike’niki emas, shuning uchun botlar o‘sha paketning ismlari, darajalari va gaplarini ishlatadi. Loner-Strike’nikini qaytaring: paket fayllarining avval zaxira nusxasi olinadi, Loner-Strike olib tashlansa, ular qaytadi.",
+    "filesUse": "Loner-Strike’ning bot fayllarini ishlatish",
+    "ownerTitle": "Ehtimol, o‘z o‘yiningiz egasi emassiz.",
+    "ownerUsers": "users.ini’da host uchun egasi qatori (\"loopback\") yo‘q, shuning uchun o‘yin menyulari sizni boshqa har qanday o‘yinchidek ko‘radi.",
+    "ownerAdmin": "plugins.ini AMX Mod X admin plaginini (admin.amxx) yuklamaydi, shuning uchun hech kimda egalik yoki admin huquqlari yo‘q.",
+    "ownerFix": "Qaytarish faqat yetishmaganini qo‘shadi: faylning avval zaxira nusxasi olinadi, sizning qatorlaringiz esa o‘zgarmaydi. Keyin xaritani qayta ishga tushiring.",
+    "ownerUse": "Egalik huquqlarimni qaytarish",
+    "ownerBusy": "Qaytarilmoqda…",
+    "ownerUsersChanged": "users.ini’dagi host qatori (\"loopback\") o‘chirilgan yoki qo‘lda o‘zgartirilgan, shuning uchun Loner-Strike unga tegmaydi. Yana egasi bo‘lish uchun uni addons/amxmodx/configs/users.ini’da tuzating.",
+    "ownerAdminOff": "admin.amxx plugins.ini’da ; bilan o‘chirilgan, shuning uchun Loner-Strike unga tegmaydi. Yana egasi bo‘lish uchun addons/amxmodx/configs/plugins.ini’dagi ; belgisini o‘chiring.",
+    "ownerUnreadable": "Loner-Strike users.ini’ni (addons/amxmodx/configs) o‘qiy olmadi, shuning uchun egasi sizmi yoki yo‘qmi bilmaydi va u yerda hech narsani o‘zgartirmaydi."
+  },
   "nav": {
     "back": "Orqaga",
     "cancel": "Bekor qilish",

@@ -120,6 +120,21 @@
     "use": "שימוש בזה של Loner-Strike",
     "busy": "החלפה…"
   },
+  "foreign": {
+    "brainText": "קוד השרת של המשחק (dlls/mp.dll) הוא לא של Loner-Strike: מוד אחר או חבילת בוטים שמו קוד משלהם, או ש-Steam החזיר את הקוד המקורי של המשחק. הבוטים משחקים בלי המוח של Loner-Strike עד שהוא מוחלף. מה שקיים עכשיו מגובה קודם.",
+    "filesTitle": "{{game}}: קובצי הבוטים מגיעים מחבילת בוטים אחרת.",
+    "filesText": "{{files}} כאן הם לא של Loner-Strike, ולכן הבוטים משתמשים בשמות, ברמות ובמשפטים של החבילה ההיא. אפשר להחזיר את של Loner-Strike: הקבצים של החבילה מגובים קודם, והסרת Loner-Strike מחזירה אותם.",
+    "filesUse": "שימוש בקובצי הבוטים של Loner-Strike",
+    "ownerTitle": "ייתכן שאינך הבעלים במשחק שלך.",
+    "ownerUsers": "ב-users.ini אין שורת בעלים למארח (\"loopback\"), ולכן התפריטים של המשחק מתייחסים אליך כמו לכל שחקן אחר.",
+    "ownerAdmin": "plugins.ini לא טוען את תוסף הניהול של AMX Mod X ‏(admin.amxx), ולכן לאף אחד אין הרשאות בעלים או ניהול.",
+    "ownerFix": "ההחזרה מוסיפה רק את מה שחסר: הקובץ מגובה קודם, והשורות שלך נשארות כמו שהן. אחר כך צריך להפעיל מחדש את המפה.",
+    "ownerUse": "החזרת הרשאות הבעלים שלי",
+    "ownerBusy": "מחזיר…",
+    "ownerUsersChanged": "שורת המארח ב-users.ini ‏(\"loopback\") כבויה או שונתה ידנית, ולכן Loner-Strike לא נוגע בה. כדי להיות שוב הבעלים, צריך לתקן אותה ב-addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx כבוי עם ; ב-plugins.ini, ולכן Loner-Strike לא נוגע בו. כדי להיות שוב הבעלים, צריך למחוק את ה-; ב-addons/amxmodx/configs/plugins.ini.",
+    "ownerUnreadable": "Loner-Strike לא הצליח לקרוא את users.ini ‏(addons/amxmodx/configs), ולכן הוא לא יודע אם אתה הבעלים ולא משנה שם כלום."
+  },
   "nav": {
     "back": "חזרה",
     "cancel": "ביטול",

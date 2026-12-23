@@ -459,6 +459,10 @@
       "27": "Rock uit de jaren 2000, postgrunge en alternatieve rock"
     },
     "failed": "Deze zender reageert niet. Probeer een andere.",
+    "failedCodecLinux": "Deze zender speelt niet: MP3- en AAC-radio heeft de plugins van GStreamer nodig. Installeer ze (op Ubuntu of Debian: gstreamer1.0-plugins-good en gstreamer1.0-libav) en start Loner-Strike daarna opnieuw.",
+    "failedCodec": "Deze computer kan de stream van deze zender niet afspelen. Probeer een andere.",
+    "failedWindows": "Deze zender maakte geen verbinding. Op Windows loopt de radio via Microsoft Edge WebView2 (msedgewebview2.exe), niet via Loner-Strike zelf: als je firewall alleen Loner-Strike toelaat, sta dan ook msedgewebview2.exe toe.",
+    "failedNetwork": "Deze zender maakte geen verbinding. Controleer je internetverbinding en firewall, of probeer een andere zender.",
     "title": "Radio",
     "playing": "Speelt nu: {{name}}",
     "heading": "Loner-Strike-radio",

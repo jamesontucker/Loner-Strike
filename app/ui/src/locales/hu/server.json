@@ -1083,7 +1083,11 @@
     "noAnswer": "A játék nem válaszolt időben. Lehet, hogy elfoglalt (pálya töltődik, botok csatlakoznak), vagy épp nem fut rajta pálya. Próbáld újra kicsit később.",
     "offline": "Nincs betöltött játék. Indíts egyet a „Játék” oldalon.",
     "serverUsingGamesPort": "A(z) „{{name}}” szerver a játékod portját használja ({{port}}). Állítsd le, ha a játékodból szeretnél hostolni.",
-    "theGameIsRunningBut": "A játék fut, de a Loner-Strike nem válaszol benne. Indítsd újra a pályát; ha ez nem segít, nyisd meg a „Modok” oldalt, és kattints a „Javítás” gombra."
+    "theGameIsRunningBut": "A játék fut, de a Loner-Strike nem válaszol benne. Indítsd újra a pályát; ha ez nem segít, nyisd meg a „Modok” oldalt, és kattints a „Javítás” gombra.",
+    "adminBack": "Az AMX Mod X admin bővítménye hiányzott a plugins.ini-ből, így nem voltak tulajdonosi jogaid a saját játékodban. Visszatéve. Indítsd újra a pályát.",
+    "cantRead": "A(z) {{file}} nem olvasható, ezért semmi sem változott benne: {{error}}",
+    "ownerBack": "Már nem te voltál a saját játékod tulajdonosa (a users.ini elvesztette a tulajdonosi sorát). Visszatéve. Indítsd újra a pályát.",
+    "ownerFine": "Semmi sem hiányzott: a users.ini-ben megvan a tulajdonosi sor, és a plugins.ini betölti az admin bővítményt."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Telepítve: {{name}} ({{count}} fájl, lecserélve: {{replaced}}; ha eltávolítod, az eredetiek visszajönnek).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "{{count}} pályaletöltés eltávolítva",
     "setupAlreadyWorkingSomething": "A telepítő már dolgozik valamin. Várd meg, amíg befejezi.",
     "verifyPutsBack_one": "A Steam „Játékfájlok sértetlenségének ellenőrzése” funkciója visszatesz {{count}} eredeti fájlt ebből: {{game}}.",
-    "verifyPutsBack_other": "A Steam „Játékfájlok sértetlenségének ellenőrzése” funkciója visszatesz {{count}} eredeti fájlt ebből: {{game}}."
+    "verifyPutsBack_other": "A Steam „Játékfájlok sértetlenségének ellenőrzése” funkciója visszatesz {{count}} eredeti fájlt ebből: {{game}}.",
+    "botFilesBack": "A(z) {{game}} újra a Loner-Strike botfájljait használja. A többiről mentés van: a Loner-Strike eltávolítása visszahozza őket.",
+    "botFilesNotSetUp": "A Loner-Strike még nincs beállítva ebben a játékban."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nem sikerült megkeresni a játékot.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "A frissítés nem ment fel, ezért a szerver visszaállt a korábbi állapotára. {{reason}}",
     "updateSendBackLater": "A frissítés nem ment fel a szerver gépén. A korábbi verziót újra elküldi neki, amint válaszol, addig a szerver leállítva marad. A frissítést újra felajánlja. {{reason}} ({{back}})",
     "updateSentBack": "A frissítés nem ment fel a szerver gépén, ezért a korábbi verzió újra el lett küldve neki, és az itteni példány is a korábbi állapotában van. A frissítést újra felajánlja. {{reason}}",
-    "updateSentBackNoBrain": "A frissítés nem ment fel a szerver gépén. A fájljai a korábbi állapotukban újra el lettek küldve neki, a botagya viszont nem: az app ezen verziójában nincs meg a korábbi botagy, ezért a szerver az új részeivel futhat, amíg a frissítés fel nem megy. A frissítést újra felajánlja. {{reason}}"
+    "updateSentBackNoBrain": "A frissítés nem ment fel a szerver gépén. A fájljai a korábbi állapotukban újra el lettek küldve neki, a botagya viszont nem: az app ezen verziójában nincs meg a korábbi botagy, ezért a szerver az új részeivel futhat, amíg a frissítés fel nem megy. A frissítést újra felajánlja. {{reason}}",
+    "botFilesOwnGameOnly": "Ez a gépen lévő játékhoz való, nem szerverhez."
   },
   "sharing": {
     "setUpPlayitGg": "Előbb állítsd be a playit.gg-t.",

@@ -1083,7 +1083,11 @@
     "noAnswer": "Hindi sumagot sa oras ang game. Baka busy ito (may nilo-load na map, may sumasaling bot) o walang hino-host na map ngayon. Subukan ulit mamaya.",
     "offline": "Walang naka-load na game. Magsimula ng isa mula sa Maglaro.",
     "serverUsingGamesPort": "Ginagamit ng server na “{{name}}” ang port ng game mo ({{port}}). Ihinto ito para mag-host mula sa game mo.",
-    "theGameIsRunningBut": "Tumatakbo ang game pero hindi sumasagot dito ang Loner-Strike. I-restart ang map; kung hindi umubra, buksan ang Mods at i-click ang “Ayusin”."
+    "theGameIsRunningBut": "Tumatakbo ang game pero hindi sumasagot dito ang Loner-Strike. I-restart ang map; kung hindi umubra, buksan ang Mods at i-click ang “Ayusin”.",
+    "adminBack": "Wala sa plugins.ini ang admin plugin ng AMX Mod X, kaya wala kang owner rights sa sarili mong game. Idinagdag ulit. I-restart ang mapa.",
+    "cantRead": "Hindi nabasa ang {{file}}, kaya walang binago rito: {{error}}",
+    "ownerBack": "Hindi ka na owner sa sarili mong game (nawala sa users.ini ang linya ng owner). Ibinalik na. I-restart ang mapa.",
+    "ownerFine": "Walang nawawala: may owner line ang users.ini at nilo-load ng plugins.ini ang admin plugin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Na-install ang {{name}} ({{count}} file, pinalitan ang {{replaced}}; babalik ang mga orihinal kapag inalis mo ito).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "Naalis ang {{count}} map download",
     "setupAlreadyWorkingSomething": "May inaasikaso na ang setup. Hintaying matapos.",
     "verifyPutsBack_one": "Ibabalik ng “Verify integrity of game files” ng Steam ang {{count}} sa sariling file ng {{game}}.",
-    "verifyPutsBack_other": "Ibabalik ng “Verify integrity of game files” ng Steam ang {{count}} sa sariling file ng {{game}}."
+    "verifyPutsBack_other": "Ibabalik ng “Verify integrity of game files” ng Steam ang {{count}} sa sariling file ng {{game}}.",
+    "botFilesBack": "Bumalik sa {{game}} ang mga bot file ng Loner-Strike. Naka-backup ang mga dati: ibabalik ang mga ito kapag tinanggal ang Loner-Strike.",
+    "botFilesNotSetUp": "Hindi pa naka-set up ang Loner-Strike sa game na ito."
   },
   "setupApi": {
     "couldntLookForTheGame": "Hindi mahanap ang game.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "Hindi na-install ang update, kaya ibinalik ang server sa dati. {{reason}}",
     "updateSendBackLater": "Hindi na-install ang update sa machine ng server. Ipapadala ulit dito ang dati nitong bersyon sa sandaling sumagot ito, at mananatiling nakahinto ang server hanggang doon. Iaalok ulit ang update. {{reason}} ({{back}})",
     "updateSentBack": "Hindi na-install ang update sa machine ng server, kaya ipinadala ulit dito ang dati nitong bersyon, at bumalik din sa dati ang kopyang ito. Iaalok ulit ang update. {{reason}}",
-    "updateSentBackNoBrain": "Hindi na-install ang update sa machine ng server. Ipinadala ulit dito ang mga file nito gaya ng dati, pero hindi ang utak ng bot nito: wala sa bersyong ito ng app ang dati nitong utak ng bot, kaya baka tumakbo ang server na may mga bahagi ng bago hanggang ma-install ang update. Iaalok ulit ang update. {{reason}}"
+    "updateSentBackNoBrain": "Hindi na-install ang update sa machine ng server. Ipinadala ulit dito ang mga file nito gaya ng dati, pero hindi ang utak ng bot nito: wala sa bersyong ito ng app ang dati nitong utak ng bot, kaya baka tumakbo ang server na may mga bahagi ng bago hanggang ma-install ang update. Iaalok ulit ang update. {{reason}}",
+    "botFilesOwnGameOnly": "Para iyon sa game sa computer na ito, hindi sa server."
   },
   "sharing": {
     "setUpPlayitGg": "I-set up muna ang playit.gg.",

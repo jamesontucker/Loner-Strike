@@ -120,6 +120,21 @@
     "use": "Folosește-l pe cel de la Loner-Strike",
     "busy": "Se înlocuiește…"
   },
+  "foreign": {
+    "brainText": "Codul serverului jocului (dlls/mp.dll) nu e al lui Loner-Strike: alt mod sau pachet de boți și-a pus codul lui, ori Steam l-a pus la loc pe cel al jocului. Boții joacă fără creierul Loner-Strike până îl înlocuiești. Pentru cel de acum se face întâi backup.",
+    "filesTitle": "{{game}}: fișierele boților vin din alt pachet de boți.",
+    "filesText": "{{files}} de aici nu sunt ale lui Loner-Strike, așa că boții folosesc numele, nivelurile și replicile din pachetul acela. Pune-le la loc pe cele de la Loner-Strike: pentru fișierele pachetului se face întâi backup, iar dacă scoți Loner-Strike ele revin.",
+    "filesUse": "Folosește fișierele de boți de la Loner-Strike",
+    "ownerTitle": "S-ar putea să nu fii proprietarul propriului joc.",
+    "ownerUsers": "users.ini nu are linia de proprietar pentru gazdă (\"loopback\"), așa că meniurile jocului te tratează ca pe orice alt jucător.",
+    "ownerAdmin": "plugins.ini nu încarcă pluginul de admin AMX Mod X (admin.amxx), așa că nimeni nu are drepturi de proprietar sau de admin.",
+    "ownerFix": "Punerea la loc adaugă doar ce lipsește: pentru fișier se face întâi backup, iar liniile tale rămân cum sunt. Apoi repornește harta.",
+    "ownerUse": "Pune-mi la loc drepturile de proprietar",
+    "ownerBusy": "Se pune la loc…",
+    "ownerUsersChanged": "Linia gazdei din users.ini (\"loopback\") e oprită sau a fost schimbată de mână, așa că Loner-Strike n-o atinge. Ca să fii din nou proprietar, corecteaz-o în addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx e oprit cu un ; în plugins.ini, așa că Loner-Strike nu-l atinge. Șterge ; din addons/amxmodx/configs/plugins.ini ca să fii din nou proprietar.",
+    "ownerUnreadable": "Loner-Strike n-a putut citi users.ini (addons/amxmodx/configs), așa că nu știe dacă ești proprietarul și nu schimbă nimic acolo."
+  },
   "nav": {
     "back": "Înapoi",
     "cancel": "Anulează",

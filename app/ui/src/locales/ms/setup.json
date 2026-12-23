@@ -118,6 +118,21 @@
     "use": "Guna milik Loner-Strike",
     "busy": "Mengganti…"
   },
+  "foreign": {
+    "brainText": "Kod server game (dlls/mp.dll) bukan milik Loner-Strike: mod atau pek bot lain memasang miliknya, atau Steam memulangkan milik game. Bot main tanpa otak Loner-Strike sehingga ia diganti. Yang ada sekarang disandarkan dahulu.",
+    "filesTitle": "{{game}}: fail bot datang daripada pek bot lain.",
+    "filesText": "{{files}} di sini bukan milik Loner-Strike, jadi bot guna nama, tahap dan sembang daripada pek itu. Pulangkan milik Loner-Strike: fail pek itu disandarkan dahulu, dan membuang Loner-Strike memulangkannya.",
+    "filesUse": "Guna fail bot milik Loner-Strike",
+    "ownerTitle": "Anda mungkin bukan pemilik dalam game sendiri.",
+    "ownerUsers": "users.ini tiada baris pemilik untuk hos (\"loopback\"), jadi menu game melayan anda seperti pemain lain.",
+    "ownerAdmin": "plugins.ini tidak memuatkan plugin admin AMX Mod X (admin.amxx), jadi tiada sesiapa yang ada hak pemilik atau admin.",
+    "ownerFix": "Memulangkan hanya menambah yang hilang: fail disandarkan dahulu, dan baris anda sendiri kekal seperti sedia ada. Selepas itu mulakan semula peta.",
+    "ownerUse": "Pulangkan hak pemilik saya",
+    "ownerBusy": "Memulangkan…",
+    "ownerUsersChanged": "Baris hos dalam users.ini (\"loopback\") dimatikan atau diubah secara manual, jadi Loner-Strike tidak menyentuhnya. Untuk menjadi pemilik semula, betulkan dalam addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx dimatikan dengan ; dalam plugins.ini, jadi Loner-Strike tidak menyentuhnya. Buang ; dalam addons/amxmodx/configs/plugins.ini untuk menjadi pemilik semula.",
+    "ownerUnreadable": "Loner-Strike tidak dapat membaca users.ini (addons/amxmodx/configs), jadi ia tidak tahu sama ada anda pemiliknya dan tidak mengubah apa-apa di situ."
+  },
   "nav": {
     "back": "Kembali",
     "cancel": "Batal",

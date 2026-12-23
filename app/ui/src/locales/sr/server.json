@@ -1108,7 +1108,11 @@
     "noAnswer": "Igra nije odgovorila na vreme. Možda je zauzeta (mapa se učitava, botovi ulaze) ili trenutno ne hostuje mapu. Pokušaj ponovo za trenutak.",
     "offline": "Nijedna igra nije učitana. Pokreni je sa stranice „Igraj“.",
     "serverUsingGamesPort": "Server „{{name}}“ koristi port tvoje igre ({{port}}). Zaustavi ga da možeš da hostuješ iz igre.",
-    "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartuj mapu; ako ne pomogne, otvori „Modovi“ i klikni „Popravi“."
+    "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartuj mapu; ako ne pomogne, otvori „Modovi“ i klikni „Popravi“.",
+    "adminBack": "Admin dodatak AMX Mod X-a je falio u plugins.ini, pa nisi imao vlasnička prava u svojoj igri. Ponovo dodat. Restartuj mapu.",
+    "cantRead": "{{file}} nije moglo da se pročita, pa u njemu ništa nije promenjeno: {{error}}",
+    "ownerBack": "Više nisi bio vlasnik svoje igre (users.ini je izgubio red vlasnika). Vraćen. Restartuj mapu.",
+    "ownerFine": "Ništa nije falilo: users.ini ima red vlasnika, a plugins.ini učitava admin dodatak."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Instalirano: {{name}} ({{count}} fajl, zamenjuje {{replaced}}; originali se vraćaju ako ga ukloniš).",
@@ -1737,7 +1741,9 @@
     "setupAlreadyWorkingSomething": "Instalacija već radi na nečemu. Sačekaj da se završi.",
     "verifyPutsBack_one": "Steamova opcija „Verify integrity of game files“ vratiće {{count}} originalni fajl igre {{game}}.",
     "verifyPutsBack_few": "Steamova opcija „Verify integrity of game files“ vratiće {{count}} originalna fajla igre {{game}}.",
-    "verifyPutsBack_other": "Steamova opcija „Verify integrity of game files“ vratiće {{count}} originalnih fajlova igre {{game}}."
+    "verifyPutsBack_other": "Steamova opcija „Verify integrity of game files“ vratiće {{count}} originalnih fajlova igre {{game}}.",
+    "botFilesBack": "{{game}} ponovo ima Loner-Strike-ove fajlove botova. Za ostale postoji kopija: uklanjanje Loner-Strike-a ih vraća.",
+    "botFilesNotSetUp": "Loner-Strike još nije podešen u ovoj igri."
   },
   "setupApi": {
     "couldntLookForTheGame": "Traženje igre nije uspelo.",
@@ -1749,7 +1755,8 @@
     "updatePutBack": "Ažuriranje nije primenjeno, pa je server vraćen kakav je bio. {{reason}}",
     "updateSendBackLater": "Ažuriranje nije primenjeno na mašini servera. Verzija koju je ranije imala biće joj ponovo poslata čim se javi, a server do tada ostaje zaustavljen. Ažuriranje se nudi ponovo. {{reason}} ({{back}})",
     "updateSentBack": "Ažuriranje nije primenjeno na mašini servera, pa joj je ponovo poslata verzija koju je ranije imala, a i ova kopija je vraćena kakva je bila. Ažuriranje se nudi ponovo. {{reason}}",
-    "updateSentBackNoBrain": "Ažuriranje nije primenjeno na mašini servera. Njeni fajlovi su joj ponovo poslati kakvi su bili, ali ne i mozak botova: ova verzija aplikacije nema onaj koji je server imao, pa server možda radi sa delovima novog dok se ažuriranje ne primeni. Ažuriranje se nudi ponovo. {{reason}}"
+    "updateSentBackNoBrain": "Ažuriranje nije primenjeno na mašini servera. Njeni fajlovi su joj ponovo poslati kakvi su bili, ali ne i mozak botova: ova verzija aplikacije nema onaj koji je server imao, pa server možda radi sa delovima novog dok se ažuriranje ne primeni. Ažuriranje se nudi ponovo. {{reason}}",
+    "botFilesOwnGameOnly": "To je za igru na ovom računaru, ne za server."
   },
   "sharing": {
     "setUpPlayitGg": "Prvo podesi playit.gg.",

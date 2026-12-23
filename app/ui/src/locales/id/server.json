@@ -1058,7 +1058,11 @@
     "noAnswer": "Game tidak menjawab tepat waktu. Mungkin sedang sibuk (memuat map, bot masuk) atau sedang tidak meng-host map. Coba lagi sebentar lagi.",
     "offline": "Belum ada game yang dimuat. Mulai dari Main.",
     "serverUsingGamesPort": "Server “{{name}}” memakai port game kamu ({{port}}). Stop server itu untuk meng-host dari game kamu.",
-    "theGameIsRunningBut": "Game sedang jalan tapi Loner-Strike tidak merespons di dalam game. Restart map; kalau masih belum beres, buka Mod lalu klik “Perbaiki”."
+    "theGameIsRunningBut": "Game sedang jalan tapi Loner-Strike tidak merespons di dalam game. Restart map; kalau masih belum beres, buka Mod lalu klik “Perbaiki”.",
+    "adminBack": "Plugin admin AMX Mod X tidak ada di plugins.ini, jadi kamu tidak punya hak pemilik di game sendiri. Sudah ditambahkan lagi. Mulai ulang map-nya.",
+    "cantRead": "Tidak bisa membaca {{file}}, jadi tidak ada yang diubah di dalamnya: {{error}}",
+    "ownerBack": "Kamu bukan lagi pemilik di game sendiri (users.ini kehilangan baris pemiliknya). Sudah dikembalikan. Mulai ulang map-nya.",
+    "ownerFine": "Tidak ada yang hilang: users.ini punya baris pemilik dan plugins.ini memuat plugin admin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_other": "{{name}} terinstal ({{count}} file, menggantikan {{replaced}}; file aslinya kembali kalau kamu menghapusnya).",
@@ -1673,7 +1677,9 @@
     },
     "removedMapDownloads_other": "Menghapus {{count}} unduhan map",
     "setupAlreadyWorkingSomething": "Setup sedang mengerjakan sesuatu. Tunggu sampai selesai.",
-    "verifyPutsBack_other": "“Verifikasi integritas file game” di Steam akan mengembalikan {{count}} file bawaan {{game}}."
+    "verifyPutsBack_other": "“Verifikasi integritas file game” di Steam akan mengembalikan {{count}} file bawaan {{game}}.",
+    "botFilesBack": "{{game}} kembali memakai file bot milik Loner-Strike. Yang lain sudah di-backup: menghapus Loner-Strike mengembalikannya.",
+    "botFilesNotSetUp": "Loner-Strike belum dipasang di game ini."
   },
   "setupApi": {
     "couldntLookForTheGame": "Gagal mencari game.",
@@ -1685,7 +1691,8 @@
     "updatePutBack": "Update tidak masuk, jadi server dikembalikan seperti semula. {{reason}}",
     "updateSendBackLater": "Update tidak masuk di mesin server. Versi sebelumnya dikirim lagi ke mesin itu begitu mesinnya menjawab, dan server tetap berhenti sampai saat itu. Update ditawarkan lagi. {{reason}} ({{back}})",
     "updateSentBack": "Update tidak masuk di mesin server, jadi versi sebelumnya dikirim lagi ke sana, dan salinan di sini juga tetap seperti semula. Update ditawarkan lagi. {{reason}}",
-    "updateSentBackNoBrain": "Update tidak masuk di mesin server. File-nya sudah dikirim lagi seperti semula, tapi otak botnya tidak: versi app ini tidak punya otak bot yang dipakai sebelumnya, jadi server mungkin jalan dengan sebagian versi baru sampai update berhasil masuk. Update ditawarkan lagi. {{reason}}"
+    "updateSentBackNoBrain": "Update tidak masuk di mesin server. File-nya sudah dikirim lagi seperti semula, tapi otak botnya tidak: versi app ini tidak punya otak bot yang dipakai sebelumnya, jadi server mungkin jalan dengan sebagian versi baru sampai update berhasil masuk. Update ditawarkan lagi. {{reason}}",
+    "botFilesOwnGameOnly": "Itu untuk game di komputer ini, bukan untuk server."
   },
   "sharing": {
     "setUpPlayitGg": "Siapkan playit.gg dulu.",

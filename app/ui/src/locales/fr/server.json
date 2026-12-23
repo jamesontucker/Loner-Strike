@@ -1083,7 +1083,11 @@
     "noAnswer": "Le jeu n'a pas répondu à temps. Il est peut-être occupé (une map qui charge, des bots qui arrivent) ou n'héberge pas de map en ce moment. Réessaie dans un instant.",
     "offline": "Aucune partie en cours. Lances-en une depuis « Jouer ».",
     "serverUsingGamesPort": "Le serveur « {{name}} » utilise le port de ton jeu ({{port}}). Arrête-le pour héberger depuis ton jeu.",
-    "theGameIsRunningBut": "Le jeu tourne mais Loner-Strike n'y répond pas. Redémarre la map ; si ça ne suffit pas, ouvre « Mods » et clique sur « Réparer »."
+    "theGameIsRunningBut": "Le jeu tourne mais Loner-Strike n'y répond pas. Redémarre la map ; si ça ne suffit pas, ouvre « Mods » et clique sur « Réparer ».",
+    "adminBack": "Le plugin admin d'AMX Mod X manquait dans plugins.ini, tu n'avais donc pas les droits de propriétaire dans ton propre jeu. Remis en place. Redémarre la map.",
+    "cantRead": "Impossible de lire {{file}}, donc rien n'y a été changé : {{error}}",
+    "ownerBack": "Tu n'étais plus le propriétaire de ton propre jeu (users.ini avait perdu sa ligne de propriétaire). Remise en place. Redémarre la map.",
+    "ownerFine": "Rien ne manquait : users.ini a sa ligne de propriétaire et plugins.ini charge le plugin admin."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Installé : {{name}} ({{count}} fichier, remplace {{replaced}} ; les originaux reviennent si tu le retires).",
@@ -1705,7 +1709,9 @@
     "removedMapDownloads_other": "{{count}} téléchargements de maps retirés",
     "setupAlreadyWorkingSomething": "L'installation est déjà occupée. Attends qu'elle se termine.",
     "verifyPutsBack_one": "« Vérifier l'intégrité des fichiers du jeu » de Steam remettra en place {{count}} fichier d'origine du jeu {{game}}.",
-    "verifyPutsBack_other": "« Vérifier l'intégrité des fichiers du jeu » de Steam remettra en place {{count}} fichiers d'origine du jeu {{game}}."
+    "verifyPutsBack_other": "« Vérifier l'intégrité des fichiers du jeu » de Steam remettra en place {{count}} fichiers d'origine du jeu {{game}}.",
+    "botFilesBack": "{{game}} a de nouveau les fichiers des bots de Loner-Strike. Les autres sont sauvegardés : retirer Loner-Strike les remet.",
+    "botFilesNotSetUp": "Loner-Strike n'est pas encore installé dans ce jeu."
   },
   "setupApi": {
     "couldntLookForTheGame": "Impossible de chercher le jeu.",
@@ -1717,7 +1723,8 @@
     "updatePutBack": "La mise à jour n'a pas été appliquée, donc le serveur a été remis comme avant. {{reason}}",
     "updateSendBackLater": "La mise à jour n'a pas été appliquée sur la machine du serveur. La version qu'il avait avant lui sera renvoyée dès que la machine répondra, et le serveur reste arrêté d'ici là. La mise à jour sera proposée à nouveau. {{reason}} ({{back}})",
     "updateSentBack": "La mise à jour n'a pas été appliquée sur la machine du serveur, donc la version qu'il avait avant lui a été renvoyée, et cette copie est aussi restée comme avant. La mise à jour sera proposée à nouveau. {{reason}}",
-    "updateSentBackNoBrain": "La mise à jour n'a pas été appliquée sur la machine du serveur. Ses fichiers lui ont été renvoyés tels qu'ils étaient, mais pas son cerveau des bots : cette version de l'app n'a pas celui qu'il avait, donc le serveur peut tourner avec des morceaux du nouveau jusqu'à ce que la mise à jour passe. Elle sera proposée à nouveau. {{reason}}"
+    "updateSentBackNoBrain": "La mise à jour n'a pas été appliquée sur la machine du serveur. Ses fichiers lui ont été renvoyés tels qu'ils étaient, mais pas son cerveau des bots : cette version de l'app n'a pas celui qu'il avait, donc le serveur peut tourner avec des morceaux du nouveau jusqu'à ce que la mise à jour passe. Elle sera proposée à nouveau. {{reason}}",
+    "botFilesOwnGameOnly": "C'est pour le jeu sur cet ordinateur, pas pour un serveur."
   },
   "sharing": {
     "setUpPlayitGg": "Configure d'abord playit.gg.",

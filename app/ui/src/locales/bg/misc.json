@@ -459,6 +459,10 @@
       "27": "Рок от 2000-те, пост-грънж и алтернативен рок"
     },
     "failed": "Тази станция не отговаря. Пробвай друга.",
+    "failedCodecLinux": "Тази станция не свири: радиото в MP3 и AAC иска плъгините на GStreamer. Инсталирай ги (в Ubuntu или Debian: gstreamer1.0-plugins-good и gstreamer1.0-libav), после рестартирай Loner-Strike.",
+    "failedCodec": "Този компютър не може да пусне потока на тази станция. Пробвай друга.",
+    "failedWindows": "Тази станция не се свърза. В Windows радиото минава през Microsoft Edge WebView2 (msedgewebview2.exe), а не през самия Loner-Strike: ако защитната ти стена пуска само Loner-Strike, разреши и msedgewebview2.exe.",
+    "failedNetwork": "Тази станция не се свърза. Провери интернет връзката и защитната стена или пробвай друга станция.",
     "title": "Радио",
     "playing": "Звучи {{name}}",
     "heading": "Радио Loner-Strike",
