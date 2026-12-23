@@ -39,9 +39,11 @@ export function StopHistory({ n, compact }: { n: Night; compact?: boolean }) {
   const { t } = useT("career");
   const log = n.stoplog ?? [];
   if (!log.length) return null;
-  const line = (s: Stop) => {
+  // (more than one stop: each says which try of the night it ended, so two stops after the same round don't read as
+  // one listed twice; winfix r65b "After round 1: you left" twice)
+  const line = (s: Stop, i: number) => {
     const rounds = s.rounds ?? (s.from_round ? s.from_round - 1 : 0);
-    const when = rounds > 0 ? t("stop.after", { round: rounds }) : t("stop.before");
+    const when = log.length > 1 ? (rounds > 0 ? t("stop.tryAfter", { try: i + 1, round: rounds }) : t("stop.tryBefore", { try: i + 1 })) : rounds > 0 ? t("stop.after", { round: rounds }) : t("stop.before");
     const what = t(`stop.short.${s.server ? whatKey(s) : s.reason === "power" || s.reason === "hang" ? s.reason : s.kind}`);
     const counted = s.server ? "" : s.forfeit ? t("stop.forfeitShort") : s.counts ? t("stop.counted") : s.lenient ? t("stop.doubt") : t("stop.notCounted");
     return `${when}: ${what}${counted ? ` (${counted})` : ""}`;
@@ -52,7 +54,7 @@ export function StopHistory({ n, compact }: { n: Night; compact?: boolean }) {
       <p className="wk-sm"><b>{t("stop.history")}</b></p>
       <ul className="wk-sm wk-dim">
         {log.map((s, i) => (
-          <li key={i} title={s.text}>{line(s)}</li>
+          <li key={i} title={s.text}>{line(s, i)}</li>
         ))}
       </ul>
     </div>

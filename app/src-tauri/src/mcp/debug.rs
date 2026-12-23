@@ -60,6 +60,7 @@ pub const BRAIN_CVARS: &[(&str, &str)] = &[
     ("bot_ls_vcombat", "0/1 (0). Bots fight with and around vehicles: ram, get out to fight, flee when hurt, use mounted guns."),
     ("bot_ls_ze_cover", "0/1 (1). Zombie Escape: the back of the humans' pack covers the rest."),
     ("bot_ls_ze_ladder_queue", "0/1 (1). Zombie Escape: humans queue at a ladder someone's on, gun back the way they came."),
+    ("bot_ls_ze_zombie_ladder_pass", "0/1 (1). Zombie Escape: zombies pass through each other on a ladder and at its foot instead of waiting their turn there."),
     ("bot_ls_ze_fragile_cost", "Number (20000). Zombie Escape: what a path pays over a floor that breaks (the long way round if there is one); 0 off."),
     ("bot_ls_ze_gap_cost", "0/1 (1). Zombie Escape: gap jumps cost more than walks."),
     ("bot_ls_ze_clip_cost", "0/1 (0). Zombie Escape: links a body gets stuck on cost more (off: too many good links hit)."),
@@ -683,7 +684,7 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
     let policy = upgraded.unwrap_or(policy);
     // a server on another machine: only one whose fingerprint the person has confirmed in the app
     let mut confirmed = None;
-    if method == "POST" && path == "/api/servers/remote" {
+    if method == "POST" && ["/api/servers/remote", "/api/servers/remote/scan", "/api/servers/remote/adopt"].contains(&path) {
         let host = s(&body, "host").unwrap_or("").to_string();
         let port = match &body["ssh_port"] {
             Value::Null => Some(22),

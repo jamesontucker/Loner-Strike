@@ -16,7 +16,7 @@ const noSideScroll = (page: Page) => page.evaluate(() => document.documentElemen
 const pageFits = (page: Page) => page.evaluate(() => [...document.querySelectorAll(".ovpage *")].every((e) => e.getBoundingClientRect().right <= window.innerWidth + 1));
 
 /** Career's answers (a list and one view), the overlay's settings, the phone page, game commands */
-function fakes(viewName: string, posts: [string, unknown][] = []) {
+function fakes(viewName: string, posts: [string, unknown][] = [], trail?: { t: string[]; ct: string[] }) {
   const view = fixture(viewName);
   const settings = { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false };
   let phone = { enabled: false };
@@ -24,6 +24,7 @@ function fakes(viewName: string, posts: [string, unknown][] = []) {
   return {
     posts,
     settings,
+    view,
     handle: (path: string, post: boolean, body: unknown) => {
       // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
       if (post && !path.endsWith("/crest")) posts.push([path, body]);
@@ -34,6 +35,8 @@ function fakes(viewName: string, posts: [string, unknown][] = []) {
         l.careers.forEach((c) => (c.tonight = on));
         return l;
       }
+      // (tonight's plans for your clan, each side: career/mod.rs api_trail)
+      if (path.startsWith("/api/career/") && path.endsWith("/trail")) return trail ? { ok: true, map: "de_dust2", ...trail } : { ok: false, why: "game" };
       if (path.startsWith("/api/career/")) return path.endsWith("/call") ? { ok: true } : view;
       if (path === "/api/app/overlay/settings") return post ? Object.assign(settings, body) : settings;
       if (path === "/api/app/phone") return post ? (phone = { enabled: (body as { enabled: boolean }).enabled }) : phone;
@@ -318,4 +321,51 @@ test("the overlay window over a Career night: the Career tab first, the league's
   await expect(panel).toContainText("League match: no adding or kicking.");
   await expect(panel.getByRole("button", { name: "Kick" })).toHaveCount(0);
   await shot(page, "window-career-game");
+});
+
+// winfix r65 Career night 1: a new clan's Plan list was empty (it listed only the plans its players had run, knows.rs)
+// and the plan line said "none called yet" all round, though the bot caller had called one (the night's feed was
+// written only at round ends). Now: tonight's plays for your side from the night's plan files, and the plan and your
+// part of it as soon as the feed has them.
+test("the overlay over a new clan's night: tonight's plays in the plan list, the caller's call and your part as they come", async ({ page }) => {
+  // (three of the overlay's 3 s reads of the night)
+  test.setTimeout(45_000);
+  const posts: [string, Record<string, unknown>][] = [];
+  const T = ["Eco rush B", "Force long A", "CSS pistol 2-2-1"];
+  const CT = ["SK B all five", "Eco stack B"];
+  const f = fakes("calling", posts, { t: T, ct: CT });
+  // (a new clan: its players have run no plan yet; the round just started, nothing picked yet)
+  f.view.knows = { ...(f.view.knows ?? {}), plans: [] };
+  f.view.live = { ...f.view.live, side: "T", plan: "", you: "" };
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", live: true, maps: MAPS, players: [ME, ...BOTS], state: { lsc: 1 }, handle: f.handle, posts, query: "overlay=1" });
+  const panel = page.locator(".ovwin .ovp");
+  await expect(panel.locator(".ovd")).toContainText("none called yet");
+  await shot(page, "window-career-before-call");
+  // the caller picks his plan at the freeze time: the feed has it (and your part) and the panel says so
+  f.view.live = { ...f.view.live, plan: "CSS pistol 2-2-1", you: "Long" };
+  await expect(panel.locator(".ovd")).toContainText("CSS pistol 2-2-1", { timeout: 8000 });
+  await expect(panel.locator(".ovd")).not.toContainText("none called yet");
+  await expect(panel.locator("[data-part]")).toHaveText(" · Long");
+  await shot(page, "window-career-after-call");
+  // a call of yours over his head ("!": a person's call) shows as the plan too
+  f.view.live = { ...f.view.live, plan: "!Force long A", you: "Long A (long)" };
+  await expect(panel.locator(".ovd")).toContainText("Force long A", { timeout: 8000 });
+  await expect(panel.locator("[data-part]")).toHaveText(" · Long A (long)");
+  // the plan list: your side's plays tonight, the first one ready to suggest
+  await panel.getByRole("button", { name: "Suggest a plan" }).click();
+  const box = panel.getByRole("combobox", { name: "Plan" });
+  await expect(box).toHaveValue("Eco rush B");
+  await expect(panel.locator("#career-plan-names option")).toHaveCount(T.length);
+  expect(await panel.locator("#career-plan-names option").evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value))).toEqual(T);
+  await shot(page, "window-career-plan-list");
+  await panel.getByRole("button", { name: "Suggest it to Mara" }).click();
+  await expect.poll(() => posts.find(([p]) => p.endsWith("/call"))?.[1]).toMatchObject({ how: "suggest", plan: "Eco rush B" });
+  // the second half on CT: the CT plays
+  f.view.live = { ...f.view.live, side: "CT", plan: "", you: "" };
+  await expect(panel.locator(".ovd")).toContainText("none called yet", { timeout: 8000 });
+  await panel.getByRole("button", { name: "Suggest a plan" }).click();
+  await panel.getByRole("button", { name: "Suggest a plan" }).click();
+  await expect(panel.getByRole("combobox", { name: "Plan" })).toHaveValue("SK B all five");
+  expect(await panel.locator("#career-plan-names option").evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value))).toEqual(CT);
 });

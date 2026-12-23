@@ -910,7 +910,8 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     } else {
         game_for(st, c).ok().and_then(|g| take_recording(&g, &n, &id, false))
     };
-    let so_far = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n)).filter(|o| !o.log.is_empty()).map(|o| {
+    let this_try = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n));
+    let so_far = this_try.clone().filter(|o| !o.log.is_empty()).map(|o| {
         let from = o.resumed_at;
         let mut o = match (&n.so_far, from) {
             (Some(before), r) if r > 0 => night::merge(before, &o, r),
@@ -926,6 +927,9 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     nn.state = if so_far.is_some() || nn.so_far.is_some() { "stopped".into() } else { "next".into() };
     if so_far.is_some() {
         nn.so_far = so_far;
+    } else if let (Some(t), Some(before)) = (&this_try, nn.so_far.as_mut()) {
+        // (a try that stopped before its first round was over: winfix r65b's "1 suggestion, 0 taken")
+        night::keep_calls(before, t);
     }
     nn.note = why;
     let rounds = nn.so_far.as_ref().map(|o| o.log.len());
@@ -4907,6 +4911,38 @@ mod tests {
         std::fs::create_dir_all(mp.parent().unwrap()).unwrap();
         std::fs::write(&mp, b"MZ...bot_ls_plans...ls_plan_trail...").unwrap();
         crate::game::Game::with_app_dir(&root.join("hl"), "cstrike", &root.join("app"))
+    }
+
+    /// winfix r65: a new clan's call box listed no plans (the plans its players had run: knows.rs, none yet). The
+    /// list is tonight's plays for each side (api_trail), the very names the night's plan files give the brain, so a
+    /// call from the list is one it runs
+    #[test]
+    fn a_new_clans_call_list_is_tonights_plays() {
+        let root = std::env::temp_dir().join(format!("ls-career-calllist-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let mut c = new_career("c-calllist", "cstrike", 1);
+        assert_eq!(knows::view(&c)["plans"], json!([]), "a new clan's players have run no plan");
+        let id = c.nights.iter().find(|n| n.kind != "tryout").unwrap().id.clone();
+        c.night_mut(&id).unwrap().map = "de_trailtest".into();
+        let n = c.night(&id).unwrap().clone();
+        let g = trail_game(&root, "de_trailtest", Some(true));
+        night::write_files(None, &g.dir, &g.data, &c, &n).unwrap();
+        assert_eq!(plans_into_game(&g, &c, &n).unwrap(), None);
+        let v = trail_tonight(Some(&g), &c, &n);
+        for (file, side, key) in [(playbook::FILE_A, "t", "t"), (playbook::FILE_B, "ct", "ct")] {
+            let text = std::fs::read_to_string(g.dir.join(format!("maps/de_trailtest.{file}.lsp"))).unwrap();
+            let (t, _) = crate::tools::tactics::format::parse(&text).unwrap();
+            let mut want: Vec<String> = vec![];
+            for p in t.plans.iter().filter(|p| p.side == side) {
+                if !want.contains(&p.name) {
+                    want.push(p.name.clone());
+                }
+            }
+            let got: Vec<String> = v[key].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect();
+            assert!(!got.is_empty(), "{key}: {v}");
+            assert_eq!(got, want, "{key}: the list is the night's {side} plans");
+        }
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// The plan trail's data reaches the game on a Career night played here: the two plan files

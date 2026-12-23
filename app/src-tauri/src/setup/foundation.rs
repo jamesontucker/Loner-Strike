@@ -110,6 +110,16 @@ pub const LINUX_FOUNDATIONS: &[LinuxFoundation] = &[
         rh: pin("https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls12/rehlds-bin-3.15.0.896-ls12.zip", "50118f3f3533d023f5788a0c18054b0f6cf81e0b77782f7835b85ebb216d76f6", "ReHLDS"),
         reapi: pin("https://github.com/rehlds/ReAPI/releases/download/5.29.0.358/reapi-bin-5.29.0.358.zip", "f33a7435540bea8706db3fa948e51a85b511f5b18c383b97402a204dc5419195", "ReAPI"),
     },
+    // 2.0 final (ReGameDLL ls31zq: ls31 + Zombie Escape zombies passing each other at a ladder, a2c16547; ReHLDS ls12; Reunion 0.2.0.34)
+    LinuxFoundation {
+        version: "e967573750118f3f29745559",
+        mm: pin("https://github.com/Bots-United/metamod-p/releases/download/v1.21p109/metamod-p-v1.21p109-linux_ubuntu1804.tar.xz", "3b77d804cd5687ee18a8535ec02d085e42c9d0da1c12a0683c6aeb25e88d3e1e", "Metamod-P"),
+        amxx: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-base-linux.tar.gz", "d82d1d65c907f358c48bdebc07e20084e7e8c4f4d0e95af275e8b43f32815c7e", "AMX Mod X"),
+        amxxcs: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-cstrike-linux.tar.gz", "6a7541a213ef71c47c1348b3457722e95669c0135c60102d5cb5a876341aa808", "AMX Mod X's Counter-Strike module"),
+        rg: pin("https://github.com/jamesontucker/ReGameDLL_CS/releases/download/5.30.0.814-ls31zq/regamedll-bin-5.30.0.814-ls31zq.zip", "e96757374dc1678f7d706eb5528e746cbc7517e672412c8b7e5626aebaec1f92", "ReGameDLL"),
+        rh: pin("https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls12/rehlds-bin-3.15.0.896-ls12.zip", "50118f3f3533d023f5788a0c18054b0f6cf81e0b77782f7835b85ebb216d76f6", "ReHLDS"),
+        reapi: pin("https://github.com/rehlds/ReAPI/releases/download/5.29.0.358/reapi-bin-5.29.0.358.zip", "f33a7435540bea8706db3fa948e51a85b511f5b18c383b97402a204dc5419195", "ReAPI"),
+    },
 ];
 
 /// The Linux foundation a server's machine got from the version of the app whose foundation
@@ -133,8 +143,8 @@ impl LinuxFoundation {
 }
 /// Loner-Strike's fork of ReGameDLL (github.com/jamesontucker/ReGameDLL_CS, branch loner-strike)
 pub const REGAMEDLL: Pinned = Pinned {
-    url: "https://github.com/jamesontucker/ReGameDLL_CS/releases/download/5.30.0.814-ls31/regamedll-bin-5.30.0.814-ls31.zip",
-    sha256: "c73f85d1faa440218fa6113654177b963be6d747da567c63b070338e58ee685e",
+    url: "https://github.com/jamesontucker/ReGameDLL_CS/releases/download/5.30.0.814-ls31zq/regamedll-bin-5.30.0.814-ls31zq.zip",
+    sha256: "e96757374dc1678f7d706eb5528e746cbc7517e672412c8b7e5626aebaec1f92",
     what: "ReGameDLL",
 };
 /// Loner-Strike's fork of ReHLDS (github.com/jamesontucker/ReHLDS, branch loner-strike): the
@@ -579,7 +589,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// A fresh install's server code is the pinned brain (ls31: 5.30.0.2659-dev): the pinned
+    /// A fresh install's server code is the pinned brain (ls31zq: 5.30.0.2660-dev): the pinned
     /// ReGameDLL through the app's own download path (mirror first, SHA-256 checked) into a
     /// scratch game, as setup's ReGameDLL step puts it in. Network:
     /// `LS_APP_DIR=<scratch> cargo test -- --ignored pinned_brain_installs`.
@@ -601,12 +611,12 @@ mod tests {
         regamedll(&mut rec, &ctx, &tmp).unwrap();
         let dll = std::fs::read(game.join("dlls/mp.dll")).unwrap();
         let has = |s: &[u8]| dll.windows(s.len()).any(|w| w == s);
-        assert!(has(b"5.30.0.2659-dev") && has(b"bot_ls_"), "the pinned brain");
+        assert!(has(b"5.30.0.2660-dev") && has(b"bot_ls_"), "the pinned brain");
         // 2.0's brain: r14's sniper and enemy-AWP switches and r15's caller and plan switches (mcp::debug BRAIN_CVARS)
-        for cvar in [&b"bot_ls_snipe_gap"[..], b"bot_ls_awp_call", b"bot_ls_awp_lane", b"bot_ls_caller_read", b"bot_ls_plan_rotate"] {
+        for cvar in [&b"bot_ls_snipe_gap"[..], b"bot_ls_awp_call", b"bot_ls_awp_lane", b"bot_ls_caller_read", b"bot_ls_plan_rotate", b"bot_ls_ze_zombie_ladder_pass"] {
             assert!(has(cvar), "{}", String::from_utf8_lossy(cvar));
         }
-        assert!(REGAMEDLL.url.ends_with("regamedll-bin-5.30.0.814-ls31.zip"));
+        assert!(REGAMEDLL.url.ends_with("regamedll-bin-5.30.0.814-ls31zq.zip"));
         // Valve's was backed up, and is what an uninstall puts back
         assert!(rec.ours("dlls/mp.dll"));
         let _ = std::fs::remove_dir_all(&root);

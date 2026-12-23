@@ -460,7 +460,12 @@
       "19": "Švelnus rokas, folkas ir pasaulio muzika, miksuota rankomis",
       "20": "Fanų vaizdo žaidimų muzikos remiksai",
       "21": "Chiptune iš senų konsolių ir kompiuterių",
-      "22": "Rami vaizdo žaidimų muzika"
+      "22": "Rami vaizdo žaidimų muzika",
+      "23": "Dešimtojo dešimtmečio eurodance ir europop, didieji šokių aikštelės hitai",
+      "24": "Eurobeat, Super Eurobeat ir Initial D skambesys",
+      "25": "Visokios rūšies metalas – nuo thrash ir doom iki black metal",
+      "26": "Heavy metal – klasika ir naujienos",
+      "27": "2000-ųjų rokas, postgrunge ir alternatyvusis rokas"
     },
     "failed": "Ši stotis neatsako. Pabandyk kitą.",
     "title": "Radijas",
@@ -483,6 +488,28 @@
     "chill": "Ramios",
     "support": "Paremti SomaFM",
     "live": "Gyvai",
-    "button": "Radijas"
+    "button": "Radijas",
+    "mine": "Tavo",
+    "add": {
+      "open": "Pridėti stotį",
+      "name": "Pavadinimas",
+      "link": "Srauto nuoroda",
+      "hint": "Tiesioginis MP3 ar AAC srautas arba .pls ar .m3u grojaraščio nuoroda. Išsaugoma šiame kompiuteryje.",
+      "save": "Pridėti",
+      "checking": "Tikrinama…",
+      "cancel": "Atšaukti",
+      "remove": "Pašalinti {{name}}",
+      "removed": "{{name}} pašalinta",
+      "err": {
+        "noName": "Duok stočiai pavadinimą.",
+        "taken": "Stotis pavadinimu {{name}} jau yra.",
+        "full": "Gali pridėti iki {{max}} stočių. Pirma pašalink vieną.",
+        "badUrl": "Tai ne srauto nuoroda. Įklijuok nuorodą, prasidedančią http:// arba https://.",
+        "hls": "Tai HLS srautas (.m3u8), kurio radijas groti negali. Ieškok stoties MP3 ar AAC nuorodos.",
+        "playlistBlocked": "Nepavyko perskaityti grojaraščio. Atidaryk jį teksto rengyklėje ir įklijuok jame esančią srauto nuorodą.",
+        "playlistEmpty": "Šiame grojaraštyje nėra srauto nuorodos.",
+        "noPlay": "Nuoroda negrojo. Patikrink, ar tai tiesioginis MP3 ar AAC srautas, o ne stoties svetainė, ir ar stotis dabar transliuoja."
+      }
+    }
   }
 }

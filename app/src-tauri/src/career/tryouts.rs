@@ -1,7 +1,7 @@
 //! Your own clan and its tryouts (CAREER-PLAN.md 2.1, Slice 4).
 //!
-//! - **Create**: name, tag and tag style, home region, crest colors; you start in the Dial Tone
-//!   League with $60 in the fund and nobody but you.
+//! - **Create**: name, tag and tag style, home region, crest colors; you start in the CXL (the
+//!   pre-made league) with $60 in the fund and nobody but you.
 //! - **Candidates** from #findclan: eight people with a line and sometimes a condition (only if
 //!   he starts, only as the AWPer, a fee). You don't know their numbers: you see ranges until you
 //!   read a report (narrower ranges and what he's good at) or hold a **tryout night**.

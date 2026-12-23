@@ -33,6 +33,8 @@ export type OvCareer = {
   plan?: string;
   /** your position's name (Anchor...) */
   pos: string;
+  /** your part of the plan now ("Long", "B stack (bombsite b)"), as the plan line in chat says it */
+  part?: string;
   /** timeouts left (newer plugins; null: not known) */
   pauses: number | null;
   /** other matches tonight */
@@ -293,7 +295,7 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
         <dt>{t(k("plan"))}</dt>
         <dd>{career.plan || <span className="dim">{t(k("noPlan"))}</span>}</dd>
         <dt>{t(k("you"))}</dt>
-        <dd>{career.pos}</dd>
+        <dd>{career.pos}{career.part && <span data-part> · {career.part}</span>}</dd>
       </dl>
       <FeelBits c={career} />
       {career.halfNotes && <HalfTimeList h={career.halfNotes} compact />}

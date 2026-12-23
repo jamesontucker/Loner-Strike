@@ -3,6 +3,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod admins;
+mod adopt; // 2.0: taking over Loner-Strike servers already running on a Linux machine
 mod app_api;
 mod linuxdesktop; // the app on a Linux desktop: its menu entry, its window name, loner-strike:// links
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
@@ -107,9 +108,9 @@ use tauri::{WebviewUrl, WebviewWindowBuilder};
 const PORT: u16 = 8027;
 
 fn main() {
-    // `loner-strike --uninstall-cleanup [--keep-game]`: the Windows uninstaller's, no window (uninstall.rs)
-    if let Some(keep_game) = uninstall::wanted() {
-        std::process::exit(uninstall::run(keep_game));
+    // `loner-strike --uninstall-cleanup [--keep-game | --firewall]`: the Windows uninstaller's, no window (uninstall.rs)
+    if let Some(what) = uninstall::wanted() {
+        std::process::exit(uninstall::run(what));
     }
     // `loner-strike --mcp-stdio`: the AI agents bridge only (mcp/stdio.rs), no window
     if mcp::stdio::wanted() {

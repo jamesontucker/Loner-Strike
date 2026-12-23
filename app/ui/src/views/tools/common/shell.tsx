@@ -194,6 +194,7 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
     if (!useNav.getState().focus && h?.tools) {
       openAddress(h.tools, true);
     } else startFrom(null);
+    useToolPage.setState({ started: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

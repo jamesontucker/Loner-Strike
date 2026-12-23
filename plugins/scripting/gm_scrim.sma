@@ -62,6 +62,8 @@
 // line); call 1: a caller's call (buys, rotate, spots), said whenever it can be (2.0: prebaked calls, pack 2e). Typed
 // either way (bot_line)
 native botvoice_say(id, const text[], team, const lang[] = "", call = 0)
+// gm_trail (optional): a person's part of the plan now - the overlay's "You" line
+native trail_info(id, plan[], plen, part[], partlen, place[], placelen)
 
 #define PLUGIN  "Match mode"
 #define VERSION "1.0"
@@ -190,6 +192,8 @@ new bool:g_LscMissed
 // left the server), "shutdown" (the server shut down cleanly: disconnect, quit, the window closed),
 // "fatal" (the engine's Sys_Error, its text in "fatal"). Only once the night has gone live.
 new bool:g_LscLive, g_LscEnd[12], g_LscFatal[160]
+// what the live file last said of your side's plan and your part (lsc_plan_follow: written again when they change)
+new g_LscPlanSaid[200]
 // the teams as the match started (lsc_lineup_note): 1 each clan on its own side, 0 not, -1 not yet;
 // each side's names (CT, T) as JSON strings
 new g_LscLineupOk = -1, g_LscLineupSide[2][420]
@@ -268,6 +272,9 @@ new bool:g_InOt, g_OtRound, g_OtBase[2], g_OtBlock
 new bool:g_RoundOver, bool:g_IgnoreEnd, bool:g_InFreeze, bool:g_AnnounceLive
 // Career game feel (gm_careerfeel): lo3 restarts still to come
 new g_Lo3Left, bool:g_FeelEnd
+// the round "Round N of M" was last said for (a round said once: never in live-on-three's restarts, nor again when
+// a round restarts; winfix r65b saw "Round 1 of 24" six times)
+new g_RoundSaid = -1
 // the night's result is written: the next map in this game process isn't a Career night any more
 // (the app's next start, Quick play or any mode, may reuse the running game; +localinfo stays
 // for the whole process, so it's emptied when this map ends)
@@ -330,7 +337,7 @@ public plugin_natives()
 
 public scrim_native_filter(const name[], index, trap)
 {
-	return (!trap && equal(name, "botvoice_", 9)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+	return (!trap && (equal(name, "botvoice_", 9) || equal(name, "trail_", 6))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 // A bot's line: always typed through ls_botsay.inc (put off while too soon after his last line, tried again if the
@@ -394,6 +401,7 @@ public plugin_init()
 	// co-op Career: spectators stay spectators, people stay on their clan's side
 	register_clcmd("jointeam", "cmd_lsc_jointeam")
 	register_clcmd("chooseteam", "cmd_lsc_jointeam")
+	register_menucmd(register_menuid("Team_Select", 1), 1023, "menu_lsc_team")
 
 	// RegisterHamPlayer also covers Condition Zero bots (a different class)
 	RegisterHamPlayer(Ham_Spawn, "fw_spawn_post", 1)
@@ -1129,6 +1137,7 @@ go_live(bool:swap)
 	g_Side0 = CS_TEAM_CT
 	g_Score[0] = g_Score[1] = 0
 	g_Rounds = 0
+	g_RoundSaid = -1
 	g_Half = 1
 	g_MaxRounds = g_Lsc ? g_LscMax : (get_pcvar_num(g_pMaxRounds) == 24 ? 24 : 30)
 	g_OtOn = g_Lsc ? g_LscOt : get_pcvar_num(g_pOvertime) != 0
@@ -1294,10 +1303,16 @@ public ev_newround()
 		new line[32]
 		score_line(line, charsmax(line))
 		new round = g_Rounds + 1
-		if (g_InOt)
-			msg(0, "SC_OT_ROUND", g_OtBlock + 1, g_OtRound + 1, line)
-		else
-			msg(0, "SC_ROUND", round, g_MaxRounds, line)
+		new said = g_InOt ? 1000 + g_OtBlock * 100 + g_OtRound : round
+		if (!(g_AnnounceLive && g_Lo3Left > 1) && said != g_RoundSaid)
+		{
+			g_RoundSaid = said
+			log_amx("[Match] round said: %d", said)
+			if (g_InOt)
+				msg(0, "SC_OT_ROUND", g_OtBlock + 1, g_OtRound + 1, line)
+			else
+				msg(0, "SC_ROUND", round, g_MaxRounds, line)
+		}
 		send_scores()
 		if (g_PausePending)
 			set_task(0.3, "task_pause_now")
@@ -2109,6 +2124,10 @@ public task_respawn(taskid)
 
 public task_hud()
 {
+	// (the overlay's Career tab: your side's plan and your part as soon as they change - the caller's pick at the
+	// freeze time, a call, a finish, a rotation - not only at the round's end)
+	if (g_Lsc && g_Phase == PH_LIVE && g_LscLive)
+		lsc_plan_follow()
 	if (g_Lsc && g_Phase == PH_WARMUP && lsc_warmup_tick())
 		return
 	// a Career night nobody of yours plays in (you watch): people stay spectators all match
@@ -3860,6 +3879,17 @@ lsc_coop_tick()
 // Co-op: a spectator stays one; a person picks no other side than their clan's
 public cmd_lsc_jointeam(id)
 {
+	// (a Career night you watch, nobody of yours playing: the team menu can't put a watcher on a team, only
+	// Spectate; winfix r65b: a mistyped key auto-assigned the watcher to T in the warmup and a round restarted)
+	if (g_Lsc && g_LscHuman < 0 && !is_user_bot(id))
+	{
+		new arg[4]
+		read_argv(1, arg, charsmax(arg))
+		if (!arg[0] || arg[0] == '6')
+			return PLUGIN_CONTINUE
+		lsc_watch_says(id)
+		return PLUGIN_HANDLED
+	}
 	if (!g_Lsc || !g_LscCoop || is_user_bot(id) || g_LscRole[id] == -1)
 		return PLUGIN_CONTINUE
 	if (!lsc_plays(id))
@@ -3873,6 +3903,22 @@ public cmd_lsc_jointeam(id)
 	if (g_Phase != PH_WARMUP && on_team(id))
 		return PLUGIN_HANDLED
 	return PLUGIN_CONTINUE
+}
+
+// The old-style team menu (no VGUI): its keys go to the game, not through jointeam; on a night you watch only
+// Spectate (6) is taken
+public menu_lsc_team(id, key)
+{
+	if (!g_Lsc || g_LscHuman >= 0 || is_user_bot(id) || key == 5)
+		return PLUGIN_CONTINUE
+	lsc_watch_says(id)
+	return PLUGIN_HANDLED
+}
+
+lsc_watch_says(id)
+{
+	client_print(id, print_center, "%L", id, "SC_WATCH_ONLY")
+	log_amx("[Match] Career night %s: a team pick while watching kept back", g_LscId)
 }
 
 // bot_ls_people for the brain: the people playing now, "<game name>/<pos>", the host first; and which
@@ -4624,7 +4670,67 @@ lsc_put(const tmp[], const final[])
 lsc_write_live()
 {
 	g_LscLive = true
+	lsc_plan_now(g_LscPlanSaid, charsmax(g_LscPlanSaid))
 	lsc_write_json("career_live.json", false)
+}
+
+// Your side's plan now (the brain's ls_plan_t/ct) and your part of it, "<plan>|<part>"
+lsc_plan_now(out[], len)
+{
+	new plan[48], you[100]
+	lsc_side_plan(plan, charsmax(plan))
+	lsc_you_part(you, charsmax(you))
+	// (and the calls made tonight: a try that stops keeps the ones made since the file was last written)
+	new calls[32]
+	if (get_cvar_pointer("gm_career_calls"))
+		get_cvar_string("gm_career_calls", calls, charsmax(calls))
+	formatex(out, len, "%s|%s|%s", plan, you, calls)
+}
+
+// The live file again when your side's plan, your part or the calls changed since it was last written
+lsc_plan_follow()
+{
+	new now[200]
+	lsc_plan_now(now, charsmax(now))
+	if (!equal(now, g_LscPlanSaid))
+		lsc_write_live()
+}
+
+// Your clan's side's plan (the brain's ls_plan_t/ct; one a person called starts with "!")
+lsc_side_plan(plan[], len)
+{
+	plan[0] = 0
+	new CsTeams:ours = g_LscOf0 == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)
+	new pp = get_cvar_pointer(ours == CS_TEAM_T ? "ls_plan_t" : "ls_plan_ct")
+	if (pp)
+		get_pcvar_string(pp, plan, len)
+}
+
+// Your part of your side's plan now, as the plan line in chat says it (gm_trail: "Plan: X, you: Long"): the
+// part's name, and the place it ends when that's a place of its own; "" when you have none (a Coach watching,
+// no trail, dead before it was given)
+lsc_you_part(out[], len)
+{
+	out[0] = 0
+	new person = g_LscCoop ? 0 : lsc_person()
+	if (!person || find_plugin_byfile("gm_trail.amxx") == INVALID_PLUGIN_ID)
+		return
+	new plan[48], part[48], place[48]
+	if (trail_info(person, plan, charsmax(plan), part, charsmax(part), place, charsmax(place)) != 1)
+		return
+	if (equali(part, "Best spawns: ", 13))
+		copy(out, len, part[13])
+	else
+		copy(out, len, part)
+	if (place[0] && !equal(place, "-"))
+	{
+		new at[48]
+		lsc_place(place, at, charsmax(at))
+		if (!out[0])
+			copy(out, len, at)
+		else if (at[0] && containi(out, at) == -1)
+			format(out, len, "%s (%s)", out, at)
+	}
 }
 
 // How the night's game ended (g_LscEnd), written into career_live.json at once: the first word
@@ -4704,6 +4810,11 @@ lsc_write_json(const name[], bool:complete)
 		get_pcvar_string(pp, plan, charsmax(plan))
 	json_escape(plan, pesc, charsmax(pesc))
 	fprintf(f, "],^"side^":^"%s^",^"pauses^":%d,^"plan^":^"%s^"", ours == CS_TEAM_T ? "T" : "CT", g_PausesLeft[g_LscOf0], pesc)
+	// (your part of it now, the plan line's "you: ...")
+	new you[100], yesc[200]
+	lsc_you_part(you, charsmax(you))
+	json_escape(you, yesc, charsmax(yesc))
+	fprintf(f, ",^"you^":^"%s^"", yesc)
 	// the teams as the match started (lsc_lineup_note; ok -1 not started yet)
 	fprintf(f, ",^"lineup^":{^"ok^":%d,^"ct^":[%s],^"t^":[%s]}", g_LscLineupOk, g_LscLineupSide[0], g_LscLineupSide[1])
 	// co-op: tonight's people (0 the host, then the friends by game name) and who dropped when

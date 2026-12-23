@@ -721,18 +721,18 @@
   "irc": {
     "start": {
       "0": "Now talking in #{{chan}}",
-      "1": "Topic is \"scrim this week vs sauna rush. match sunday vs night shift. BE ON TIME (nap)\"",
+      "1": "Topic is \"scrim this week vs {{scrim}}. match sunday vs {{match}}. BE ON TIME ({{late}})\"",
       "2": "who keeps changing the server password",
       "3": "me. i forgot it so i made a new one",
       "4": "whats the new one",
       "5": "forgot it",
       "6": "its on the sticky on the forum",
       "7": "the beta didnt need passwords",
-      "8": "Sable has joined",
+      "8": "{{name}} has joined",
       "9": "sorry im late",
       "10": "practice is tomorrow",
       "11": "then im early",
-      "12": "do we have a plan for night shift",
+      "12": "do we have a plan for {{match}}",
       "13": "yes. shoot them"
     },
     "scrimChan": {
@@ -1687,8 +1687,8 @@
       "group": "You went out in the groups."
     },
     "irc": {
-      "cupIn": "we're in the {{cup}}!! four clans, the winner flies to the world finals",
-      "flyOut": "WORLD FINALS. we're going. somebody find the passports",
+      "cupIn": "we're in the {{cup}}!! four clans, the winner flies to the {{worldLan}}",
+      "flyOut": "WE'RE GOING. the {{worldLan}}!! somebody find the passports",
       "cupDone": {
         "won": "WE WON THE {{cup}}!!! ${{prize}} and a trophy, and a plane ticket",
         "final": "lost the {{cup}} final. ${{prize}} though. gg",
@@ -4925,6 +4925,8 @@
     "history": "Stops",
     "after": "After round {{round}}",
     "before": "Before the first round",
+    "tryAfter": "Try {{try}}, after round {{round}}",
+    "tryBefore": "Try {{try}}, before the first round",
     "short": {
       "crash": "the game crashed",
       "hang": "the game froze",

@@ -120,6 +120,9 @@ test("a saved skin opens again with its recolors changeable, not baked in", asyn
   await page.waitForTimeout(600);
   const made = await magazineColor(page);
   await page.getByLabel("Name").fill("Pink mag");
+  // (once saved, the page forgets its recovery copy; that answer is in before the reload below,
+  // which WebKit would otherwise report as a page error, "... discard due to access control checks")
+  const discarded = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/tools/drafts/skins/discard");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".sks-status")).toHaveText("Saved");
   // the file keeps the look: the part by its id, the texture's own sliders
@@ -128,7 +131,8 @@ test("a saved skin opens again with its recolors changeable, not baked in", asyn
   expect(mag.look?.brightness).toBe(40);
   expect(mag.look?.fills.map((f) => [f.part, f.mode])).toEqual([["magazine", "tint"]]);
 
-  // opened again in a new session
+  // opened again in a new session, the recovery copy gone
+  expect((await discarded).ok()).toBe(true);
   await page.reload();
   await expect(page.getByRole("listbox", { name: "Textures" }).getByRole("option").first()).toBeVisible({ timeout: 20_000 });
   await openSaved(page, "Pink mag");

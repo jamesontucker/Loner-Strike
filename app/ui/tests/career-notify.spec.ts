@@ -245,7 +245,10 @@ test("the phone page shows the same reminders and the next night, a tap from the
   const { errors } = await open(page, { section: "career", handle: f.handle });
   // (on the computer: the notifications themselves, no card)
   await expect(page.locator(".career-reminders")).toHaveCount(0);
-  // the phone: the same page from another address
+  // the phone: the same page from another address (once the computer's page has all its files: a
+  // page file still on its way when the goto cuts it off fails in WebKit, and the page's one
+  // reload for a missing file, lazyPage, would interrupt the goto)
+  await page.waitForLoadState("networkidle");
   const url = new URL(page.url());
   await page.goto(`${url.protocol}//phone.localhost:${url.port}/`);
   const card = page.locator(".career-reminders").first();

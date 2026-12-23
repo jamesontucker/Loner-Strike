@@ -177,7 +177,10 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   const aiList = dlList.filter((d) => !d.pack);
   const aiBytes = aiList.reduce((n, d) => n + d.bytes, 0);
   const packBytes = dlBytes - aiBytes;
-  const modelsFree = feat?.space.models.free ?? null;
+  // (no answer from /api/features yet, or a failed one: no space line and no space check, the
+  // game's own setup still goes ahead)
+  const modelsAt = feat?.space?.models;
+  const modelsFree = modelsAt?.free ?? null;
   const short = dlBytes > 0 && modelsFree != null && modelsFree < dlBytes + GIB;
   // (setup also brings the fun and popular maps the game doesn't have yet: up to 24, from GameBanana)
 
@@ -365,17 +368,17 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                   {aiList.map((d) => <li key={d.what}><span>{d.what}</span><span>{fmtSize(d.bytes)}</span></li>)}
                 </ul>
                 <div className="sum-total"><span>{t("choose.total")}</span><span>{aiBytes > 0 ? fmtSize(aiBytes) : t("choose.nothingAi")}</span></div>
-                {feat && modelsFree != null && (
+                {feat && modelsAt && modelsFree != null && (
                   <div className="sum-disk">
-                    <span><Trans t={t} k="choose.free" vars={{ free: fmtSize(modelsFree), place: placeText(feat.space.models.place) }} components={{ b: <b /> }} /></span>
+                    <span><Trans t={t} k="choose.free" vars={{ free: fmtSize(modelsFree), place: placeText(modelsAt.place) }} components={{ b: <b /> }} /></span>
                     <progress max={modelsFree} value={Math.min(dlBytes, modelsFree)} className={short ? "short" : ""} aria-label={t("choose.summary")} />
-                    {feat.space.game && feat.space.game.free != null && feat.space.game.place !== feat.space.models.place && <span className="muted small">{t("choose.freeGame", { free: fmtSize(feat.space.game.free), place: placeText(feat.space.game.place) })}</span>}
+                    {feat.space.game && feat.space.game.free != null && feat.space.game.place !== modelsAt.place && <span className="muted small">{t("choose.freeGame", { free: fmtSize(feat.space.game.free), place: placeText(feat.space.game.place) })}</span>}
                     <span className="muted small">{t("choose.spare")}</span>
                   </div>
                 )}
                 {short && feat && picks && (
                   <div className="warnbox" role="alert">
-                    <Trans t={t} k="choose.short" vars={{ need: fmtSize(dlBytes + GIB), free: fmtSize(modelsFree ?? 0), place: placeText(feat.space.models.place) }} components={{ b: <b /> }} />{" "}
+                    <Trans t={t} k="choose.short" vars={{ need: fmtSize(dlBytes + GIB), free: fmtSize(modelsFree ?? 0), place: placeText(modelsAt?.place ?? "") }} components={{ b: <b /> }} />{" "}
                     <button type="button" className="link small" onClick={() => { setHow("pick"); setPicks(fitTo(feat, picks, (modelsFree ?? 0) - GIB)); }}>{t("choose.fit")}</button>
                   </div>
                 )}

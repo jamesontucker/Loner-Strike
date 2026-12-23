@@ -1683,15 +1683,20 @@ pub fn confirmed_key(all: &[Entry], host: &str, ssh_port: u16) -> Option<String>
 
 /// The machine a NewRemote describes (checked; no identity yet).
 fn remote_of(req: &NewRemote) -> Result<crate::remote::RemoteInfo, String> {
-    let host = clean_host(&req.host);
+    remote_info(&req.host, &req.user, &req.key, req.ssh_port)
+}
+
+/// A machine as typed in (checked; no identity yet): New server's, and adopt.rs's.
+pub(crate) fn remote_info(host: &str, user: &str, key: &str, ssh_port: Option<u16>) -> Result<crate::remote::RemoteInfo, String> {
+    let host = clean_host(host);
     if host.is_empty() || !host.chars().all(|c| c.is_ascii_alphanumeric() || ".-:".contains(c)) {
         return Err(crate::i18n::Msg::new("servers.enterMachinesAddressLike", "Enter the machine's address, like 146.235.20.10 or myserver.example.com.").en().into());
     }
-    let user = if req.user.trim().is_empty() { "ubuntu".to_string() } else { req.user.trim().to_string() };
+    let user = if user.trim().is_empty() { "ubuntu".to_string() } else { user.trim().to_string() };
     if !user.chars().all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c)) {
         return Err(crate::i18n::Msg::new("servers.userNameHasCharacters", "That user name has characters it can't have.").en().into());
     }
-    Ok(crate::remote::RemoteInfo { host, user, key: PathBuf::from(crate::sys::clean_path(&req.key)), ssh_port: req.ssh_port.unwrap_or(22), host_key: None })
+    Ok(crate::remote::RemoteInfo { host, user, key: PathBuf::from(crate::sys::clean_path(key)), ssh_port: ssh_port.unwrap_or(22), host_key: None })
 }
 
 /// What of this computer's copy goes up to the machine: Loner-Strike's plugins, configs,
@@ -3543,7 +3548,20 @@ fn left_alive(e: &Entry) -> bool {
 /// Waits until a server's program has really ended and nothing holds its files (a stop, or the
 /// server's answers ending, comes before that). An Err: what's still in the way, after `limit`.
 pub(crate) fn wait_files_free(e: &Entry, changes: &[crate::updateswap::Change], limit: Duration) -> Result<(), String> {
-    if e.remote.is_some() {
+    if let Some(r) = &e.remote {
+        // a service the app doesn't see running can still be starting again and again: one whose
+        // game crashes as it starts (a 1.1 server on a Linux older than its plugins, 2.0 bench
+        // proof). Stopped too, and waited for, or the update finds it up for a moment and gives up
+        if crate::remote::service_busy(r, &e.id).unwrap_or(false) {
+            let _ = crate::remote::systemctl(r, &e.id, "stop");
+        }
+        let until = Instant::now() + limit;
+        while running(&e.id) {
+            if Instant::now() >= until {
+                return Err(crate::i18n::Msg::new("servers.updateStillRunning", "The server's program didn't end, so the update didn't go in and nothing was changed. Stop the server, then press Update now.").en());
+            }
+            std::thread::sleep(Duration::from_secs(1));
+        }
         return Ok(());
     }
     let until = Instant::now() + limit;
@@ -4289,8 +4307,11 @@ async fn api_list(State(st): State<Shared>, on: Option<axum::Extension<crate::se
                 // (why its last try didn't work)
                 v["update_error"] = json!(crate::setup_api::update_error(&e.id).map(|why| json!({"error": why})));
                 // (its machine is owed its last good version: the server's page offers the ways out)
-                v["send_back_owed"] = json!(crate::setup_api::owes(&e));
-                if crate::setup_api::owes(&e) {
+                // (not while an update is going in: its machine part is noted as owed first, before
+                // the files go over, so it would read as failed while they're still being unpacked)
+                let owed = updating.is_none() && crate::setup_api::owes(&e);
+                v["send_back_owed"] = json!(owed);
+                if owed {
                     v["send_back_why"] = json!(crate::setup_api::owed_why(&e));
                     v["reinstalling"] = json!(crate::setup_api::reinstalling(&e.id));
                 }
@@ -5309,11 +5330,11 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
     if !action_allowed(&action, on.is_some(), phone.is_some()) {
         return answer(Err(crate::i18n::Msg::new("appApi.doThatFromTheComputer", "Do that from the computer running Loner-Strike.").en().into()));
     }
-    if matches!(action.as_str(), "delete" | "rebuild" | "retry" | "put-back" | "reinstall") && crate::backup::restoring_server(&id) {
+    if matches!(action.as_str(), "delete" | "forget" | "rebuild" | "retry" | "put-back" | "reinstall") && crate::backup::restoring_server(&id) {
         return answer(Err(crate::backup::RESTORING_SERVER_BUSY.into()));
     }
     // (nor one whose update is going in: it's on its files)
-    if matches!(action.as_str(), "delete" | "rebuild" | "retry" | "update" | "put-back" | "reinstall") && crate::setup_api::updating(&id).is_some() {
+    if matches!(action.as_str(), "delete" | "forget" | "rebuild" | "retry" | "update" | "put-back" | "reinstall") && crate::setup_api::updating(&id).is_some() {
         return answer(Err(UPDATING_BUSY.en()));
     }
     let st2 = st.clone();
@@ -5460,6 +5481,25 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 };
                 let job = remote_setup(e, source, components, res)?;
                 Ok(json!({"ok": true, "job": job}))
+            }
+            // a server on another machine, off this computer only: it keeps running there as it is,
+            // for another computer to take over (Add one you already run: adopt.rs). This
+            // computer's copy goes; nothing on the machine is touched.
+            "forget" => {
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+                if e.remote.is_none() {
+                    return Err(crate::i18n::Msg::new("adopt.forgetOnlyRemote", "Only a server on a Linux machine can be removed from this computer alone.").en());
+                }
+                let guard = sync_guard();
+                if made_here(&e) && e.dir.is_dir() {
+                    std::fs::remove_dir_all(&e.dir).map_err(|err| crate::i18n::Msg::new("servers.couldntDeleteServersFolder", "Couldn't delete the server's folder ({{reason}}).").arg("reason", &err).en())?;
+                }
+                edit(|l| l.retain(|x| x.id != id))?;
+                drop(guard);
+                crate::lists::forget(&id);
+                forget(&id);
+                crate::backup::forget_server(&id);
+                Ok(json!({"ok": true}))
             }
             "delete" => {
                 let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
@@ -5785,7 +5825,7 @@ async fn api_firewall_set(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: 
             Ok(firewall_view(&e))
         })
         .await
-        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"The Half-Life Dedicated Server\", that's this server: click Allow.").en())),
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("firewall.addFailed", "Windows didn't add the firewall rule. The server still starts; if Windows asks about \"Loner-Strike game server\", that's this server: click Allow.").en())),
     )
 }
 
@@ -6089,6 +6129,8 @@ pub fn local_routes() -> Router<Shared> {
         .route("/api/servers/pick-folder", post(api_pick_folder))
         .route("/api/servers/remote", post(api_create_remote))
         .route("/api/servers/remote/probe", post(api_probe_remote))
+        .route("/api/servers/remote/scan", post(crate::adopt::api_scan))
+        .route("/api/servers/remote/adopt", post(crate::adopt::api_adopt))
         .route("/api/servers/machines", route_get(api_machines))
         .route("/api/servers/pick-key", post(api_pick_key))
 }

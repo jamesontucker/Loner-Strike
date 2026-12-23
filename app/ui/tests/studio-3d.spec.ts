@@ -67,6 +67,20 @@ const camera = async (page: Page, sel: string) => {
   return v;
 };
 const apart = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v - b[i])) / Math.hypot(...a);
+/** The camera once a drag's glide has stopped (the views ease to a stop: damping, ModelView.tsx;
+ *  read at once, a slow frame rate left it still moving, and the angle it settled at was "moved") */
+const settled = async (page: Page, sel: string) => {
+  let was = await camera(page, sel);
+  await expect
+    .poll(async () => {
+      const now = await camera(page, sel);
+      const d = apart(was, now);
+      was = now;
+      return d;
+    }, { intervals: [250], timeout: 10_000 })
+    .toBeLessThan(1e-4);
+  return was;
+};
 /** Whether something is drawn (the model views keep their drawing). */
 const drawn = (page: Page, sel: string) =>
   page.evaluate((s) => {
@@ -86,7 +100,7 @@ test("the model view: another weapon doesn't start a reload loop, and the angle 
   await page.waitForTimeout(800);
   const first = await camera(page, view);
   await drag(page, view, 130);
-  const turned = await camera(page, view);
+  const turned = await settled(page, view);
   expect(apart(first, turned)).toBeGreaterThan(0.1);
   const n = await made(page);
   // another weapon and back, animations, an edit: the same view
@@ -116,7 +130,7 @@ test("the model view: a lost context comes back at the same angle, and one that 
   const view = ".ws-preview-view canvas";
   await expect(page.locator(view)).toBeVisible();
   await drag(page, view, 130);
-  const turned = await camera(page, view);
+  const turned = await settled(page, view);
   const n = await made(page);
   // the browser gives it back: the same canvas goes on
   await loseAndRestore(page, view);
@@ -153,7 +167,7 @@ for (const studio of ["weapons", "classes"] as const)
     await page.waitForTimeout(studio === "weapons" ? 800 : 4000);
     const first = await camera(page, view);
     await drag(page, canvas, 140);
-    const turned = await camera(page, view);
+    const turned = await settled(page, view);
     expect(apart(first, turned)).toBeGreaterThan(0.1);
     const n = await made(page);
     const same = async (what: string) => expect(apart(turned, await camera(page, view)), what).toBeLessThan(0.02);

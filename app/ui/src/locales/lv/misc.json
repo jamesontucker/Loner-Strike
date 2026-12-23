@@ -460,7 +460,12 @@
       "19": "Maigs roks, folks un pasaules mūzika, miksēts ar roku",
       "20": "Fanu videospēļu mūzikas remiksi",
       "21": "Chiptune no vecām konsolēm un datoriem",
-      "22": "Mierīga videospēļu mūzika"
+      "22": "Mierīga videospēļu mūzika",
+      "23": "90. gadu eurodance un europop, lielākie deju grīdas hiti",
+      "24": "Eurobeat, Super Eurobeat un Initial D skanējums",
+      "25": "Visu veidu metāls, no thrash un doom līdz black metal",
+      "26": "Heavy metal, klasika un jaunais",
+      "27": "2000. gadu roks, postgrunge un alternatīvais roks"
     },
     "failed": "Šī stacija neatbild. Pamēģini citu.",
     "title": "Radio",
@@ -483,6 +488,28 @@
     "chill": "Mierīgās",
     "support": "Atbalstīt SomaFM",
     "live": "Tiešraidē",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Tava",
+    "add": {
+      "open": "Pievienot staciju",
+      "name": "Nosaukums",
+      "link": "Straumes saite",
+      "hint": "Tieša MP3 vai AAC straume vai .pls vai .m3u atskaņošanas saraksta saite. Tiek saglabāta šajā datorā.",
+      "save": "Pievienot",
+      "checking": "Pārbauda…",
+      "cancel": "Atcelt",
+      "remove": "Noņemt {{name}}",
+      "removed": "{{name}} noņemta",
+      "err": {
+        "noName": "Dod stacijai nosaukumu.",
+        "taken": "Stacija ar nosaukumu {{name}} jau ir.",
+        "full": "Vari pievienot līdz {{max}} stacijām. Vispirms noņem vienu.",
+        "badUrl": "Tā nav straumes saite. Ielīmē saiti, kas sākas ar http:// vai https://.",
+        "hls": "Tā ir HLS straume (.m3u8), ko radio nevar atskaņot. Meklē stacijas MP3 vai AAC saiti.",
+        "playlistBlocked": "Neizdevās nolasīt atskaņošanas sarakstu. Atver to teksta redaktorā un ielīmē tajā esošo straumes saiti.",
+        "playlistEmpty": "Šajā atskaņošanas sarakstā nav straumes saites.",
+        "noPlay": "Saite neatskaņojās. Pārbaudi, vai tā ir tieša MP3 vai AAC straume, nevis stacijas tīmekļa lapa, un vai stacija ir ēterā."
+      }
+    }
   }
 }

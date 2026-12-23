@@ -1656,7 +1656,12 @@
         "who": "*"
       },
       {
-        "args": {},
+        "args": {
+          "scrim": "rusty sharks",
+          "match": "neon fridges",
+          "late": "sable",
+          "name": "Sable"
+        },
         "chan": "#clan",
         "key": "irc.start.1",
         "n": 2,
@@ -1664,7 +1669,12 @@
         "who": "*"
       },
       {
-        "args": {},
+        "args": {
+          "scrim": "rusty sharks",
+          "match": "neon fridges",
+          "late": "sable",
+          "name": "Sable"
+        },
         "chan": "#clan",
         "key": "irc.start.8",
         "n": 9,

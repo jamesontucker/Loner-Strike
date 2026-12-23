@@ -62,6 +62,19 @@ export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready:
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
 export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown, query: URLSearchParams) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; bv?: object; micspam?: object; phone?: boolean; query?: string; players?: object[]; answers?: Record<string, unknown> };
+/** Counts the page's asks; quiet() waits until none has been on its way for 800 ms. Call it before the
+ * page's first ask. (waitForLoadState("networkidle") is done once a load has been quiet one time, so after
+ * clicks it doesn't wait; a reload that cuts an ask off is a page error in WebKit, "... due to access
+ * control checks".) */
+export function asks(page: Page) {
+  let on = 0;
+  let last = Date.now();
+  const done = () => ((on = Math.max(0, on - 1)), (last = Date.now()));
+  page.on("request", () => ((on += 1), (last = Date.now())));
+  page.on("requestfinished", done);
+  page.on("requestfailed", done);
+  return { quiet: () => expect.poll(() => on === 0 && Date.now() - last > 800, { timeout: 15_000, intervals: [100] }).toBe(true) };
+}
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];

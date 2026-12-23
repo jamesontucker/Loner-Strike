@@ -655,6 +655,200 @@ only followed the server's "reconnect" stufftext in fragmented (signon) packets,
 5 says) went nowhere (no Tester line in the log, gm_career_calls ""). 1-second race, nothing in r65's code; a real HL client follows reconnect. Fix f17554966 on
 careerfix-120 (standin.py only: reconnect followed in any packet, the script's post-spawn commands re-sent after the new spawn; test_standin.py passes). Gate: rerun
 local_bench_real + local_bench_night_real with it (careerroles' window + r65b's person gate).
+## r65b WebKit fixes (triage r65b-wk) MERGED b081618df: bc3da59f0 bots-tabs:40 (sticky list measured mid-scroll; 3/5 repro -> 20/20), 219ced668 skin-reopen-look:109 (waits
+for the discard answer, checks ok, then reloads; 20/20). Not reproduced yet: nav-hubs:150 (20/20 alone, 3x stab-fix 213, 32 slowed runs) and career-r5:96 (20/20 alone) ->
+whole files 10x with logging + the play set with traces running.
+## careerfix-120 merged (dc25f9477), readme-200 deferred (2026-12-21)
+- careerfix-120 f17554966 is merged into feat14 as dc25f9477. It holds the Career overlay plan list and plan line, gm_tactics plan words, and the standin.py reconnect fix. Its interim gates are green: cargo career:: 446/0/34 ignored, tsc and i18n 0, career-overlay Chromium 18/18 and WebKit 9/9, gm_tactics selftest 19/0. I merged it before its three real nights (local_botcaller_real, local_bench_real, local_bench_night_real, queued under NIGHT-lock after COOPCOACH). The r65b pin waits until they pass.
+- readme-200 (e29a68edf README, e9aaa84c4 CREDITS.md) merges after the review install. CREDITS.md is not packaged: it is not in the Tauri resources or the PC packaging scripts, and the app and site link to it on GitHub main.
+
+## r65b: Setup guard for the features answer (d65b09572, 2026-12-21 22:30)
+- The r24 full suite has winbench-r62:164 (r62-7) red in large and small. After Finish setup, Setup crashed with "Cannot read properties of undefined (reading 'models')" at `feat?.space.models.free`: the spec didn't answer /api/features, so app-fakes returned {}. The coordinator asked for both fixes, a guard in the product and the spec answer, plus a check of every other unguarded nested read.
+- d65b09572:
+  - useFeatures (Downloads.tsx) takes only an answer with every part the pages read (featuresOk). An error's answer (a 400 comes through as JSON) or an empty one becomes a failed load, so the last good answer stays.
+  - Setup reads `feat?.space?.models` and shows no space line without it.
+  - r62-7 answers /api/features like the real app does, and two new tests cover a failed and an empty features answer.
+- The other readers of the features answer: Setup (all of it), Settings › Downloads (machineText(d.machine) was unguarded; its own check only covered ai, speech, orders and voices) and AiSpecs (machineParts(f.machine) was unguarded). All are now covered by featuresOk. Nothing else fetches /api/features.
+- Targeted run t1 on the PC: F:\ls-dev\wt-r65b (git archive of d65b09572, node_modules junction to wt-120lf), stub API on 8597, Vite on 5597 with its own cache. It runs tsc plus 12 specs that reach Setup or the features pages (large+small) and 4 of them in WebKit. Log: F:\ls-dev\c13\tg65b\t1.log.
+- full3of3r24 finished: 979 passed, 1 failed (r62-7), 67 skipped.
+- t2 (t1 had the spec list after the variadic --project and ran nothing): TSC 0; Chromium large+small 226 passed / 0 failed / 2 skipped; WebKit 39 passed / 0 failed / 1 skipped.
+- t3old, the proof the new tests catch the crash: with 7fa44fa5a's Downloads.tsx and Setup.tsx put back in wt-r65b, the two new tests (winbench-r62:191, failed and empty answers) failed 4/4 in Chromium and 2/2 in WebKit. The tree is restored to d65b09572, and both files' blobs match git.
+- Other r24 shards: full2of3 1232 passed / 2 failed (r62-7, studio-3d:81 large) / 42 skipped; wkall2of2 814 passed / 1 failed (studio-3d:147 weapons) / 48 skipped.
+
+## r65b triage round 2 + Coach-spectator finding (2026-12-21 ~23:00)
+- Merged r65b-wk 218e676bf as 327d33863: career-feel:74/:155 and career-notify:242 (WebKit) wait for networkidle before the reload or goto; studio-3d:81 reads a drag's angle once the glide stops. Each passed 20/20 under load (studio-3d:81 10/10 large).
+- Not reproduced, verdicts accepted, no change: studio-3d:147 webkit (10/10; the trace shows WebKit stopped painting after the third context loss on a loaded PC), nav-hubs:150 (~65 passes), career-r5:96 (31 passes).
+- To do for the r65b gates: add --trace retain-on-failure to the WebKit config runs.
+- r24 full-suite totals, first try:
+
+  | Shard | Passed | Failed | Skipped | Failures |
+  |---|---|---|---|---|
+  | full1 | 1142 | 0 | 33 | — |
+  | full2 | 1232 | 2 | 42 | r62-7, studio-3d:81 large |
+  | full3 | 979 | 1 | 67 | r62-7 |
+  | wk1 | 849 | 4 | 33 | career-feel:74, :155, career-notify:242, editor-coverage-commands:36 portals |
+  | wk2 | 814 | 1 | 48 | studio-3d:147 weapons |
+
+  Fixtures: 20 passed. editor-coverage-commands:36 is new: a 90 s timeout on the File > New map click, stuck at "stable", the same signature as studio-3d:147. Sent to triage.
+- Triage is chasing play-hub:57 (WebKit: a Library click during the full-page Loading after a reload was lost, and the page came back on Bot chat; a possible real app bug, the same pattern as nav-hubs:150) and career.spec:195 (one red).
+- winfix r65 Career: night 1 played to its result page; Watch night F9, Suggest and Overrule from Spectator are green. Finding: a spectating Coach never sees the caller's answer in chat. gm_tactics caller_says has a spectator branch (c84eda4b2), so the call probably never reaches it for a Watch host (watch_side, the id, or career_caller). Sent to careerroles on careerfix-120 for r65b with a Watch-night real proof. winfix reruns it on the r65b installer.
+- The Coach-spectator follow-up:
+  - careerroles' real Watch night on a dedicated server passed every way of calling (overlay Suggest and Overrule, typed, voice): the Coach saw "(Mara) ok <plan>", the calls were counted, and both overrules ran. So the gap is the listen server only (host in slot 1).
+  - The bench evidence was mostly lost to Remove everything. Only qconsole survived, now at S:\ls-agents\careerfix\winfix\qconsole-r65-bench.log; the Watch night starts at line ~27,703 and has no Mara lines after the Suggest or Overrules.
+  - On r65b, before uninstalling, winfix captures the AMXX and game logs, career_match.ini, amx_plugins and gm_tactics_resolve.
+- winfix r65 Remove everything is GREEN: the Verify note names 7 CZ files; the game has 0 missing files and 1 extra (voice_ban.dt, the client's own); nothing is listed as "may be yours"; the benchtest server is deleted.
+- Track B finished: FULLSUITE done 22:38, GENREF 0, R24BEND 22:38:43. Track A: PL11 0.
+- Track A: INFERNO 101, a real red, sent to the coordinator. local_nights_real on de_inferno panicked at localrun.rs:221: "Quick play style 5: no plan of de_inferno's era book was picked (0 picks)". hl_L1221002.log has only "LS_PLAN none" (kind 1 x2, kind 2 x1). r64 person16 picked 3/3 from the book and r63 person15 2/2. Inferno's era book is unchanged; the brain is now ls31. Plan: rerun INFERNO alone under NIGHT-lock after careerfix's nights.
+- personh's local_bench_real rerun is green (46 s); the earlier BENCH 101 was the harness. COOPCOACH is running.
+- careerfix 9679e515f (on f17554966) finds the root cause of the Watch-night silence: every call was made before LIVE ON 3, when gm_scrim hasn't named the caller yet and the plans are held, so gm_tactics dropped them silently. It's not specific to the listen server. The fix keeps a pre-live call for the first live round and tells the person at once. It adds loner_en.txt lines, so check the i18n scripts at merge. Its gates (cargo career:: and three nights) are rerunning.
+- Mac data volume full (~200 MB free): escalated to the coordinator, nothing deleted.
+- 22:45 Mac crash (the translation fan-out ran out of memory). Re-sync: no git leftovers, and the PC gates kept running. The session cap is now 3 agents (integration, winfix, careerroles); no sub-agents.
+- Triage's leftover fs-p2 run (zz-diag-phub, WebKit + large, 25 reloads each, three slowdown modes) reproduced play-hub:57 once in WebKit with no slowdown: 1 lost click in 25. The event log shows pointerdown on Library at 780 ms, the Tools shell's replace to tools:botchat at 800 ms, and a click at 804 ms with no target.
+  - Root cause, a real app bug: after a reload on a Create page, the sidebar marked Overview (section tools, tool "" before the Tools code is in), then moved to the page's hub (Play for Bot chat) once Tools started. That shifted the sidebar under a click already on its way.
+  - Fix 273c54b4c: useCurrentPage uses the page Tools is about to open (Back's step, else ls.tools.tool) until Tools has started (useToolPage.started, set in useToolsShell's first effect).
+  - New play-hub spec at :87 holds Create's code back 3 s after a reload: the sidebar must already be on Bot chat with Play open, and a Library click must land. The proof run against the old code (t4old) is going.
+  - fs-p2 freed slot2 itself; its logs are kept in S:\ls-agents\fullsuite (fs-p2.log, fs-p2.out, out-p2).
+  - Confirmed from fs-p2's screencast: while the page loads, the sidebar shows Create › Overview open with Library at y≈211. A frame later, Play is open on Bot chat and Library has moved to y≈348.
+  - t4old: the first version of the spec passed on the old code, because its 3 s hold ended inside the 5 s expect wait. The spec now holds Create's code until the checks are done (0b1522418).
+  - t5old: with the old sidebar files, the spec failed 6/6 in Chromium and 3/3 in WebKit (Expected "Bot chat", Received "Overview").
+  - t6: the whole bots config (large+small) on the fix, plus WebKit play-hub :57 and :87 ×20. t7: nav-hubs, side-nav and hub-keys ×3 in Chromium and once in WebKit with play-hub. Both are running.
+- winfix r65 bench done. Reds for r65b:
+  - The firewall Block rules stay after uninstall (the elevation prompt never showed): assigned to winfix.
+  - The Locker room #ascension topic still names the old clans (h-84): assigned to careerroles.
+  - The Windows bench stays up for the r65b pass.
+
+## r65b: winfix firewall uninstall fix merged (501d7368a, 2026-12-21 ~23:20)
+- Merged winfix-120 8e1aab190 (7271947ee + 8e1aab190).
+- Cause: an unanswered UAC prompt cancels itself after about 123 s, and the cleanup then logged "prompt was closed" and exited 0, so the Block rules stayed.
+- The fix:
+  - The firewall removal is its own step (--uninstall-cleanup --firewall), and the uninstaller says before Windows' prompt to click Yes.
+  - If rules are left, it offers Retry/Cancel with the rule names.
+  - elevated_script reads Win32 1223 for No and tells No from unanswered by the elapsed time.
+  - The changes are in hooks.nsh and the app, so the r65b installer needs both.
+  - The uninstaller texts are literal English in hooks.nsh, like every existing uninstaller text (no LangStrings).
+- My mistake, fixed by this merge: my 33bcde19d changed the firewall texts in locales/en/server.json only. i18n-rust --check was red on feat14 from then until now (the Rust Msg::new source still said "The Half-Life Dedicated Server"). 8e1aab190 updates the Rust source to match.
+- Checks after the merge: i18n-check, i18n-rust, i18n-keys-check, i18n-game-to-app, i18n-studio-nodes, botlang-choices and us-english-check all 0; check-nsis-template 0.
+- Still to come: winfix's cargo tests (winfirewall + uninstall), queued behind the voice gate's WAITING-integration marker. Then the bench proof on the r65b installer.
+
+### 2026-12-21 23:50: r24 voice gate (install-r65) does NOT count; quietpc now waits for heavy jobs
+- r24vg ran 23:02:56–23:38:49, VG 0, but my own Playwright run t6 (lost-click checks, started 23:02:26) ran beside all of it. The old quietpc.ps1 only waited for other agents' hlds, so it said QUIET after 0 min. My mistake.
+- Numbers (vg-<cfg>24.log, r23 in brackets):
+  - Mg: orders 14/14 heard, acks said 6 typed 0 none 0, understood median 389 ms (288). Questions 8, replied 6 (7).
+  - Bog: 18/18, said 7 typed 3 none 0 (13/1/0), understood 411 ms (421).
+  - Rnog: 15/15, said 6 typed 4 none 0 (11/2/0), understood 436 ms (469).
+  - Lang: questions 3/3 replied (3/3).
+  - Cpu: 14/14, said 2 typed 7 none 1 (5/8/0), understood median 2819 ms (1514), p95 3644 (2643); first bot voice median 6885 ms (4237). This one is clearly off; CPU contention fits but isn't proven.
+- Coordinator's call: no rerun on r24. The voice gate runs once, clean, all 5 configs, as part of r65b's gates (careerfix changes the plugin chat and tactics paths). Compare Cpu against r23 there; if it's still off, root-cause it before the install.
+- quietpc.ps1 (F:\ls-dev\c13, the old one kept as quietpc-before-heavy.ps1) now also waits for node, cargo, rustc, link, cl, python, Playwright's browsers, hl.exe and ls_dev.exe whose path or command line is under S:\ls-agents\ or F:\ls-dev\ (integration's own included). It leaves out the standing inst-c13 loner-strike.exe (tester API :8027). On BUSY after the deadline, exit 1 and the gate doesn't run. A dry run at 23:48 listed 11 (careerfix hlds + standin.py, fs-v10's Vite/ls_dev/WebKit, my t6's stub, Vite and runner, someone's rustc).
+- fs-v10 (triage's queued fullsuite job, slot2) started 23:38:53 when the marker came down: career-feel :77/:158 and career-notify :242, WebKit ×20. I'm leaving it running; its counts show whether the merged networkidle fixes hold.
+
+### 2026-12-22 00:00: overnight orders (coordinator, owner in bed)
+- The owner approved installing the review build (r65b) overnight, but only when ALL of these hold:
+  - r65b is cut with careerfix (its nights green, plus the Locker room names), the INFERNO verdict, the lost-click fix and the firewall fix;
+  - every r65b targeted gate is green, including one clean full voice gate (Cpu in line with r23, or root-caused and fixed);
+  - winfix's r65b bench recheck is green;
+  - the owner's game is closed.
+- How: the guarded install with the rollback made first; post-checks (tester, voice, order model, Career saves identical); tester restarted. If anything is red: no install, fix it if clear-cut, else a write-up in ~/loner-strike-bench/MORNING-2026-12-22.md.
+- After it: tell the coordinator (the docs agent does site screenshots from the review build). Then merge readme-200, fully ready.
+- Ubuntu bench, in order: (a) linuxfix2: Esc, F9 while dead, final .deb; (b) the adopt-flow proof, then the live Hetzner move IS approved overnight (back up first, keep settings; never the list service or status bot); (c) jurassic last. The coordinator restarts those agents; I tell it when the bench is free.
+- The translation pass resumes (max 2 sub-agents); its PC checks rank below my gates and the install.
+- Results so far:
+  - t6: bots.config large+small 1263 passed / 0 failed / 87 skipped. WebKit play-hub :57/:87 ×20: 57 passed / 3 failed, all ":57 Bot people", a page error "people/check due to access control checks".
+  - Cause of the t6 reds: waitForLoadState("networkidle") resolves at once after a load's first quiet spell, so the reload cut off Bot people's check (asked 300 ms after its list). Spec fix 645715c1a: count requests and wait for 800 ms of none.
+  - t7: nav-hubs/side-nav/hub-keys ×3 156/0; WebKit 32/0.
+  - fs-v10 (triage's queued job): career-feel :77/:158 + career-notify :242, WebKit ×20, 60/0.
+  - career.spec:195 (triage fs-v7, WebKit): the same reload pattern, 22 startup asks reported "due to access control checks". Spec fix c3aa3cc09 (lastResult waits for networkidle right after open()).
+  - winfix 735f25849 merged as 8ff08ffd4 (test only; winfirewall + uninstall cargo 11/0 on the PC).
+  - Running: t8 (play-hub + career.spec both engines; WebKit play-hub ×20 + career.spec:195 ×20) and t9 (editor-coverage-commands:36 large ×3, WebKit ×20).
+- Install scripts are ready in the scratchpad, from the r64 set: inst24.cmd (pkg24), stage24.ps1, install-c13-v15.ps1 (brain ls31 D45BEF5ACE6E; -OldBrain = r13c), careers65.ps1, post65.ps1, do-install-r65b.cmd. Rollback = the existing rollback-c13n.ps1 -> install-r63d (keep-c13-27c3d30d7 DCBA6495375A; v15 writes backup-c13n.txt).
+
+### 2026-12-22 01:15: r65b targeted results (wt-r65b at feat14 645715c1a)
+- t8: play-hub + career.spec, large+small 134/0; WebKit play-hub (all) ×20 + career.spec:195 ×20 120/0. Both spec fixes hold.
+- t9 (editor-coverage-commands against my stub API) was a harness mistake: the editor needs the tools dev server, so everything timed out. I stopped it by PID.
+- The editor rerun used my copy of triage's runner (S:\ls-agents\integration\fsi\fsint.ps1: wt-r65b, ls_dev serve_tools_dev, ports 8596/5596):
+  - e1: editor-coverage-commands:36, large + WebKit, 334 passed / 0 failed;
+  - e2: -g portals, WebKit ×20, 40 / 0.
+  - Verdict: the r24 wk1 red (portals, File > New map stuck at "stable") did not reproduce. Same family as studio-3d:147.
+- careerfix's head is 9276b176a: Locker room names in 2dea5df75; 9276b176a fixes the test reading plan files after the app deleted them. local_bench_real PASSED. botcaller played fully (6/6 calls picked as called), but red on that test bug. Reruns on 9276b176a pending.
+
+## **install-r65b = feat14 5b141ebd4** (cut 02:20, 2026-12-22; local tag install-r65b) = install-r65 7fa44fa5a + every r65b merge above + careerfix 33818c408
+- careerfix's nights on 33818c408, from its chain.log: local_bench_night_real PASS 01:52 (7 called, 8 said, the before-live suggestion made); local_botcaller_real PASS 02:11 (6 said, 4 picked as called, the own-words overrule ran); local_bench_real PASS 23:58.
+  - Asked careerfix: is the before-live "Eco rush B" (picked-as-called false) expected, and is the r3 overlay miss allowed?
+- Text checks on the merged head (Mac): i18n-check, i18n-rust, game-to-app, studio-nodes, botlang-choices, keys, us-english all 0.
+- Trees: inst-c13\src + rel21\src (CRLF) and wt-r65b synced. A blob check of the 130 files changed since 7fa44fa5a: 0 differ (wt-r65b: only the ledger).
+- Started 02:2x: inst24 (pkg24), rel25n (NSIS -Pin install-r65b), b25 (track B: winbench-r62 both engines, the bots config large+small, WebKit Career/Play/nav).
+- INFERNO rerun a (personinf, r65 tree wt-120lf, brain ls31) holds the NIGHT-lock from 02:16.
+- After it: sync wt-120lf to r65b, then r25a 5b141ebd4 (track A: plugins + i18n/tsc, selftests, r25g cargo/MCP/sugdead in parallel, person24 with INFERNO second run, held + co-op coach), then r25vg.
+- Not open any more (coordinator): the ZE escape A/B, which the owner cancelled ("we made the zombies better so 50% is fine").
+
+### r65b 03:15
+- INFERNO rerun a (r65 tree, ls31, NIGHT-lock 02:16-03:08): PASS. QPBOOK style 5 era picks=2 bookPicks=2 ("3D pistol mid fake to B", "Pistol 2 banana 3 A"); scrim 37 book picks, match 47; TEAMCHECK PASS; HLREG same. The r24 0-pick red did not reproduce. Second run = person24's inferno night on r65b (r25a).
+- careerfix b31181234 (test-only: the before-live suggestion uses the starting side's pistol plan, the stand-in parses team chat so the caller's answers are seen). Its 2 nights run 03:08 under the NIGHT-lock; I merge it after they pass. r65b stays on 33818c408.
+- Builds:
+  - inst24: UIEND 0, CARGO 0, INST24END 0; pkg24 exe sha256 5d909ba170a1...
+  - rel25n NSIS: 02:17-02:46, S:\ls-agents\wintest\Loner-Strike_2.0.0_x64-setup-r65b-5b141ebd4.exe, 112,631,547 B, sha256 5ddf4c0c22cd18eb5fe24bb495d60cbb645a718e25b09585cdc24c21c8120e42. Sent to winfix (resumed) for its r65b recheck.
+- b25w: winbench-r62 24/0, WebKit 12/0. b25 (bots config) running.
+- wt-120lf synced to install-r65b (blob check 0 differ). r25a 5b141ebd4 started 03:08.
+
+### r65b 04:15: gate counts so far (pin 5b141ebd4)
+- g13a: plugins 37 built (GHASH OK on all 5 copies, brain D45BEF5ACE6E); install-built 152 entries clean 105, warn 47, fail 0; tsc 0; i18n 5 checks 0 (I18N OK). LAYPACK 2e OK.
+- Selftests: gm_botchat 1489 / 0, people 37 / 0. mltest is the same as r24: only the deliberate NO_SUCH_KEY probe shows ML_NOTFOUND, in de, en and ru. LSSITES OK, all 5 maps named.
+- r25g: cargo 2616 passed / 0 failed / 130 ignored (r24: 2607 / 1); MCPCOV 0, MCPQ 0 (1 + 3), NIGHT 0 (2/0). SUGDEAD PASS (the caller answered both in team chat).
+- Track B b25: winbench-r62 24/0 + WebKit 12/0; bots config large+small 1263 passed / 0 failed / 87 skipped; WebKit Career/Play/nav 379 passed / 1 failed.
+  - The one red is career-hint:34: a page error, "assets/model ... urban.mdl due to access control checks", the same reload pattern.
+  - Spec fix 8629dba92: asks() moves into app-fakes, and career-hint waits for quiet before both reloads. t10: career-hint large+small 10/0, WebKit ×20 100/0.
+- Track A nights: NIGHT-lock from 03:54, person24 built 03:59. r24's person24 took 2 h 43 min, so nights end about 06:45, then held + co-op coach (about 20 min). careerfix's botcaller on dd83422dc waits for the lock after mine. Then r25vg (quietpc waits for their hlds).
+
+### r65b 04:40: winfix's bench recheck GREEN; NERV switched to Ubuntu
+- winfix on the r65b NSIS (5b141ebd4):
+  - Firewall: the ask names "Loner-Strike game server"; UAC No gives the "rule wasn't added" note; Yes adds 2 Allow rules. Uninstall + No shows Retry/Cancel with the rule names; Retry + Yes logs "Removed 4 firewall rules"; netsh shows 0 Loner/hlds/hltv rules, 501 in total (= the baseline).
+  - Watch night: round 1 Suggest "(Mara) nah not this round"; Overrule ran with the Plan line and list updated. Sunday warmup Suggest got "isn't live yet", then "(Mara) ok CSS pistol 2-2-1" after LIVE. amx_plugins 43 / 40 running.
+  - No welcome window on the first join (a friend's join: gm_pubserver_selftest 6/0 only). Pack 179 MB. Locker room topic Hiisi / Rampage Gaming.
+  - Steam verify after uninstall: identical, 2,963 files. Evidence: S:\ls-agents\careerfix\winfix\r65b-bench-evidence.zip; ~/loner-strike-bench/WINBENCH-2.0-winfix.md "r65b round".
+- Minor findings for the morning list, none blocking:
+  - the Servers folder (4.4 GB) stays after uninstall even with "Delete the application data", and nothing on screen says so;
+  - the "isn't live yet" line lowercases the plan name and drops its hyphens;
+  - the result page says "1 suggestion, 0 taken" when there were 2, and lists "you left" twice;
+  - Mara's "1v1, my chair is gone" line comes twice;
+  - "Round 1 of 24" shows 6 times around the knife round and LIVE;
+  - in Watch, the team menu still lets the watcher join a team.
+- NERV: Windows Test Bench shut off, Ubuntu Test Bench running (04:40). The coordinator restarts linuxfix2 there.
+
+### r65b 07:15: person nights all GREEN; INFERNO verdict
+- person24 on r65b (NIGHT-lock 03:54-07:13, built 03:59, HLREG same):
+  - NIGHTS 0: dust2 QPBOOK picks=1, scrim 35 book picks.
+  - COOP 0 (16 picks). COACH 0. BENCH 0 (suggestions 1, taken 1; r24's red is fixed).
+  - ROLE-A-COACH 0: Mara, calls [6,4,2], answers 6.
+  - ROLE-B-BOTCALLER 0: calls [5,4,1], 5 answers, 22 spot calls.
+  - PL11 0. INFERNO 0: QPBOOK picks=3 ("Pistol banana", "H2k 2-3 pistol", "compLexity save: mid nade stacks").
+  - Held (person17-held) PASS 1/0 (46 s); co-op coach (person18-coopcoach) PASS, TEAMCHECK PASS.
+- **INFERNO verdict: not reproduced in 2 runs** (run a on r65: 2 era picks; run 2 on r65b: 3). The book and PROVEN row haven't changed, and the pick logic is unchanged since 46929814 (60% per team-round on a pub, the book 70% of those). r24's "0 picks in 6 team-decisions" counts as a rare draw (roughly 0.4-4% by that logic). No brain change.
+- r25vg started 07:13: QUIET after 0 min (no heavy job; careerfix's queue holds while WAITING-integration is up), GHASH OK, GPU TOOK.
+
+### r65b 08:05: voice gate r25 (clean, all 5 configs) GREEN; Cpu root-caused; install started 08:08
+- r25vg 07:13-07:49: QUIET after 0 min, GHASH OK, helpers OK, VG 0. System CPU median 1-2% (r24 was 18-23%).
+  - Mg: orders 14/14, understood 454 ms, said 7 typed 3 none 0; questions 8, replied 5.
+  - Bog: 18/18, 453 ms, said 14 typed 0 none 0.
+  - Rnog: 15/15, 485 ms, said 11 typed 2 none 0.
+  - Lang: 3/3 replied.
+  - Cpu: 14/14, understood 2533 ms; said 2 typed 3 none 1 (6 orders with someone alive, 8 with nobody); questions 8, AI asked 4, replied 4.
+- **Cpu vs r23, root cause = the r23 run, not the product.** Every CPU-config run caps the helpers to 4 cores (capcpu). In r23 ls-voice.exe was never capped: no "capped pid ... ls-voice" line, voice CPU 40%. In r21, r22, r24 and r25 it was capped once (voice CPU 69-73%).
+  - Speech-to-text ("talk end -> text ready") follows that exactly: r21 2472, r22 2551, **r23 1429**, r24 2539, r25 2429 ms median. whisper_ms per question: 1.3 s in r23, 2.3-2.6 s in r25.
+  - Every later stage is the same or faster in r25: order model 286 ms (r23 449); reply asked -> text 1342 (1455); bots have it -> understood 16 ms (16).
+  - So r25 matches the capped baselines r21 and r22 (understood 2616 / 2773 ms); r23 was optimistic.
+  - Answer counts follow the game state: the asker was dead for 3 of 8 questions (r23: 0) and 8 orders had nobody to take them (r23: 1); with no team alive, "no line" is correct. Cpu acks "none 1" also happened in r22 and r24.
+  - Left to watch: Cpu q_cool decided reply "cool as ever" but the stand-in recorded no answer; Mg s_q_tips "no line" with the team alive (gm_botchat's random no-line choice; r23 threaded it). Both in the morning list, not blocking.
+- Install: track A R25AEND 07:49, track B green (career-hint fix 8629dba92), winfix green, game closed, install-c13-v15 -Check "ready: tester running=True outdated=[]". do-install-r65b started 08:08 (task install-r65b).
+
+## 2026-12-22 morning: r65b installed
+- install-r65b 5b141ebd4 is on the owner's PC (08:08-08:20). v15 stopped at its tester-update wait: 17 updates took about 8 min against its 2x2 min wait. They finished cleanly at 08:16, and install-c13-v15-finish.ps1 (v15's steps after the update) ended INSTALLED / FINISHEND 0.
+- Install checks: app 5D909BA170A1; brain D45BEF5ACE6E in the tester, game and czero; Play and tester have nothing outdated.
+- post65ro (read-only, no tester restart; log F:\ls-dev\c13\post-r65b.log): 40/40 plugins, voice and order model OK, Career saves 46/46 unchanged (careers-after-r65b.txt).
+- rollback-c13n.ps1 -DryRun: everything it needs is there (backup-before-c13-20261222-080806).
+- careerfix's botcaller night on its newer test commits (b31181234, dd83422dc, 8d3573b8c) FAILED 03:21, 03:54 and 08:30, so none of the three is merged. bench_night_real on b31181234 passed at 03:39.
+- readme-200 merged (094f8fcda). CREDITS Roboto Condensed link fixed (45976223d). Relative links resolve. 0nlineradio.com returns 522 (its site is down).
+- Morning note: ~/loner-strike-bench/MORNING-2026-12-22.md (my section on top; the translations section kept).
+
 ## For the final pin (r64 pw13 reds, 2026-12-20 23:xx): (1) deck.spec x12 root cause = wrong server, not state/order: bots.config listed
 deck.spec but starts plain Vite; deck.spec needs tests/fake-app/vite.config.ts (?deck/?gamemode), so '.shell' never shows. Fixed here
 a9f90b099: tests/deck.config.ts (own fake-app webServer, port 5254), bots.config drops it, spec header fixed; the gate's pw.c13fake list must

@@ -742,6 +742,12 @@ pub fn merge(before: &Outcome, rest: &Outcome, from: u32) -> Outcome {
     out
 }
 
+/// A try that stopped before any round of it was over: no rounds to keep, but the calls made in it count with
+/// the night's so far (each start of the game counts from 0)
+pub fn keep_calls(before: &mut Outcome, this_try: &Outcome) {
+    before.calls = [0, 1, 2].map(|i| before.calls[i] + this_try.calls[i]);
+}
+
 /// career_live.json's text, when it's for this start of the night
 pub fn parse_live(text: &str, id: &str) -> Option<Value> {
     let v: Value = serde_json::from_str(text.trim()).ok()?;
@@ -755,6 +761,20 @@ mod tests {
 
     fn career() -> Career {
         new_career("c-test", "cstrike", 1)
+    }
+
+    /// winfix r65b: try 1 (a suggestion "nah", an overrule) stopped after round 1; try 2 (a suggestion "ok") stopped
+    /// in its first round; try 3 finished. The result said "1 suggestion, 0 taken": try 2's calls were dropped with
+    /// its empty rounds
+    #[test]
+    fn a_try_stopped_before_its_first_round_ended_keeps_its_calls() {
+        let mut so_far = Outcome { log: vec![Round::default()], calls: [1, 0, 1], ..Default::default() };
+        let try2 = Outcome { log: vec![], calls: [1, 1, 0], resumed_at: 1, ..Default::default() };
+        keep_calls(&mut so_far, &try2);
+        let try3 = Outcome { log: vec![Round::default(); 11], calls: [0, 0, 0], resumed_at: 1, ..Default::default() };
+        let all = merge(&so_far, &try3, 1);
+        assert_eq!(all.calls, [2, 1, 1], "two suggestions, one taken, one overrule");
+        assert_eq!(all.log.len(), 12);
     }
 
     #[test]

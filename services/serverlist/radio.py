@@ -5,7 +5,7 @@
 # The stations are radio_stations.json, the same list as the app's and the website's radio
 # (app/ui/src/views/Radio.tsx and site/index.html; test_radio.py checks they agree). What's on
 # comes from the same places the radio reads it: SomaFM's and Rainwave's JSON, AzuraCast and
-# Airtime APIs, Icecast's status-json.xsl and Nightride FM's event stream. Stations with none
+# Airtime APIs, laut.fm's current_song, Icecast's status-json.xsl and Nightride FM's event stream. Stations with none
 # show their genre.
 #
 # Turned on by DISCORD_RADIO_WEBHOOK (a webhook in the radio channel). The message id is kept
@@ -67,6 +67,10 @@ def parse_now(st, j):
     if kind == "azuracast":
         song = (j.get("now_playing") or {}).get("song") or {}
         return _join(song.get("artist"), song.get("title"))
+    if kind == "lautfm":
+        # laut.fm's current_song: a song, or an ad or jingle (not named)
+        artist = j.get("artist")
+        return _join(artist.get("name") if isinstance(artist, dict) else "", j.get("title")) if j.get("type") == "song" else ""
     if kind == "icecast":
         src = (j.get("icestats") or {}).get("source")
         sources = [s for s in (src if isinstance(src, list) else [src]) if isinstance(s, dict)]
