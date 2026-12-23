@@ -71,7 +71,7 @@
   "setting": "How often bots use plans…",
   "settingNote": "\"Bots use tactics\" on the Bots page",
   "toServers": "Copy to your servers…",
-  "toServersNote": "On the Maps page: pick the map, then Copy to servers",
+  "toServersNote": "On the Maps page: pick the map, then Copy to a server",
   "record_one": "Won {{won}} of {{count}} round so far.",
   "record_other": "Won {{won}} of {{count}} rounds so far.",
   "shared": {
