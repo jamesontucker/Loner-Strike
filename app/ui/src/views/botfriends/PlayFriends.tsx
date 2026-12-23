@@ -8,6 +8,7 @@ import { BusyButton, Info, useToast } from "../../ui";
 import { failed, useBotFriends, useFriendsPost, when, type BotFriend, type Team } from "./api";
 import "./botfriends.css";
 import { DocsLink } from "../DocsLink";
+import { EditInPeople } from "../tools/people/editLink";
 
 const TEAMS: Team[] = ["with", "against", "random"];
 
@@ -160,6 +161,8 @@ export function LastGamePanel() {
                 <b>{p.name}</b>
                 <span className="muted">{t("last.kd", { kills: p.kills, deaths: p.deaths })}</span>
                 <span className={`bf-likes ${likes(p.rel)}`}>{t(`last.likes.${likes(p.rel)}`)}</span>
+                {/* (who they are: Bot people's editor on them; a friend is who their card says) */}
+                {!isFriend && <EditInPeople name={p.name} />}
               </div>
               {isFriend ? (
                 <span className="bf-mark">{t("last.isFriend")}</span>

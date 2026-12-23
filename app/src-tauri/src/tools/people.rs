@@ -35,6 +35,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
+/// Bot people › Played with: the regulars you've played with, and making one a named bot
+mod played;
+
 const NO_GAME: &str = "Set up the game on this computer first.";
 const NOT_SET_UP: &str = "Loner-Strike isn't set up in this game yet, so there are no bot people to edit. Set it up in Settings › Setup first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error with the bot people. Try again, and copy the diagnostics from Settings if it keeps happening.";
@@ -2597,6 +2600,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/people/import", post(api_import))
         .route("/api/tools/people/botprofile/preview", post(api_bp_preview))
         .route("/api/tools/people/botprofile/import", post(api_bp_import))
+        .merge(played::routes())
 }
 
 #[cfg(test)]

@@ -70,3 +70,4 @@
 .bf-ringer-pick select { min-width: 180px; height: 36px; padding: 4px 8px; font-size: 15px; color: var(--bone); background: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; }
 @media (max-width: 640px) { .bf-list, .bf-cards, .bf-last-list { grid-template-columns: minmax(0, 1fr); } }
 .bf-sex-help { font-size: 13px; margin: 8px 0 0; }
+.bf-last-who .pp-edit-link { align-self: flex-start; font-size: 13px; }

@@ -8,7 +8,7 @@ const port = Number(process.env.LS_VITE_PORT) || 5249;
 
 export default defineConfig({
   testDir: ".",
-  testMatch: ["extras.spec.ts"],
+  testMatch: ["extras.spec.ts", "bot-played.spec.ts"],
   timeout: 30_000,
   workers: 1,
   reporter: [["list"]],

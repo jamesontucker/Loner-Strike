@@ -172,3 +172,31 @@
   .pp-names:not(.pp-named-list) .pp-name-row .pp-who { order: 9; flex-basis: 100%; }
 }
 .pp-named-help { font-size: 13px; }
+
+/* Played with (Played.tsx): when they last played with you under who they are; the editor under the row */
+.pp-played-seen { display: block; font-size: 13px; }
+.pp-played-edit { flex: 1 1 100%; display: grid; gap: 6px; padding: 4px 0 6px; }
+.pp-played-edit .pp-hint { margin: 0; }
+.pp-played-list { max-height: none; }
+
+/* Played with: search, sort and show; several at once; what Save changes; how sure each one is; and in the
+   editor, each field as played or set by you (NamedForm's base) */
+.pp-played-tools { gap: 8px 12px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+.pp-played-tools .search { flex: 1 1 220px; min-width: 0; margin: 0; }
+.pp-played-pickone { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+.pp-played-bulk { gap: 6px 8px; flex-wrap: wrap; align-items: center; min-height: 32px; margin-bottom: 4px; }
+.pp-played-all { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+.pp-played-row.on { background: var(--panel-2); }
+.pp-played-pick { margin: 0; }
+.pp-played-sure { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.pp-sure-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; flex: none; }
+.pp-played-sure.exact .pp-sure-dot { background: var(--ok); border-color: var(--ok); }
+.pp-played-pending { display: grid; gap: 4px; margin: 8px 0; padding: 6px 10px; border-inline-start: 3px solid var(--signal); background: var(--panel-2); }
+.pp-played-pending .pp-hint { margin: 0; }
+.pp-asplayed { display: block; font-size: 13px; }
+.pp-asplayed .btn.small { margin-inline-start: 4px; }
+.pp-asplayed-all { grid-column: 1 / -1; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+@media (max-width: 640px) {
+  .pp-played-tools .pp-played-pickone { flex: 1 1 40%; }
+  .pp-played-pickone select { flex: 1 1 auto; min-width: 0; }
+}

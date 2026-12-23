@@ -6,6 +6,7 @@ import type { AdminList, AdminReply, AdminRole, Online, Player } from "../types"
 import { BusyButton, SectionHead, useAskText, useCommand, useConfirm, useToast } from "../ui";
 import { ck, failed, MuteControl, OFFLINE, STEAMID, type Data as CommunityData, type Err } from "./MuteControl";
 import { TabLink } from "./goto";
+import { EditInPeople } from "./tools/people/editLink";
 import { serverText, tr, Trans, useT, fmtDate, fmtNumber } from "../i18n";
 
 const WEAPONS = (): [string, string][] => [
@@ -373,6 +374,8 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                         )}
                         </>}
                         {!p.host && !p.bot && p.steamid && <MuteControl steamid={p.steamid} name={p.name} />}
+                        {/* (a bot in your own game: who they are, in Bot people) */}
+                        {p.bot && !currentTarget() && <div className="row"><EditInPeople name={p.name} /></div>}
                       </div>
                     )}
                   </li>

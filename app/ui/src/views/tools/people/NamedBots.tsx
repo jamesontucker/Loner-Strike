@@ -31,8 +31,31 @@ export function namedAge(f: Fixed, kinds: Arch[]): string {
   return kinds.find((a) => a.name.toLowerCase() === f.arch.toLowerCase())?.fixed.find((t) => t.key === "age")?.value ?? "";
 }
 
-function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: Fixed; archetypes: string[]; kinds: Arch[]; catalog: Catalog; problems: Problem[]; onChange: (f: Fixed) => void }) {
+/** The fields Reset to as played puts back (played.rs AS_PLAYED) */
+export const AS_PLAYED = ["arch", "style", "skill", "aim", "reflexes", "aggression", "teamwork", "sex"] as const;
+export type AsPlayedField = (typeof AS_PLAYED)[number];
+/** A field's value, to compare with as played */
+export const fieldOf = (f: Fixed, k: AsPlayedField): string =>
+  k === "arch" ? f.arch : k === "style" || k === "skill" ? (f.traits.find((t) => t.key === k)?.value ?? "") : k === "sex" ? (f.sex ?? "") : String(f[k] ?? "");
+/** `fields` put back as `base` has them; a voice that doesn't fit the sex any more goes back to Automatic */
+export function resetFields(f: Fixed, base: Fixed, fields: readonly AsPlayedField[]): Fixed {
+  let x: Fixed = { ...f, traits: [...f.traits] };
+  for (const k of fields) {
+    if (k === "arch") x.arch = base.arch;
+    else if (k === "style" || k === "skill") {
+      const v = base.traits.find((t) => t.key === k)?.value;
+      x.traits = [...x.traits.filter((t) => t.key !== k), ...(v ? [{ key: k, value: v }] : [])];
+    } else if (k === "sex") x = { ...x, sex: base.sex ?? "", voice: x.voice && (base.sex ?? "") !== (f.sex ?? "") ? "" : x.voice };
+    else x[k] = base[k];
+  }
+  return x;
+}
+
+/** `base`: who they are as played (Played with), each field marked as played or set by you with its
+ *  own Reset; `baseSure`: "name" when that's worked out from the name rather than played */
+export function NamedForm({ f, archetypes, kinds, catalog, problems, onChange, base, baseSure }: { f: Fixed; archetypes: string[]; kinds: Arch[]; catalog: Catalog; problems: Problem[]; onChange: (f: Fixed) => void; base?: Fixed; baseSure?: "played" | "name" }) {
   const styles = catalog.traits.find((t) => t.key === "style")?.values ?? [];
+  const skills = catalog.traits.find((t) => t.key === "skill")?.values ?? [];
   // (a man's or a woman's voice: a change of Man or woman sets it back to Automatic, and says so)
   const [reset, setReset] = useState(false);
   const voices = useVoices().data;
@@ -49,9 +72,39 @@ function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: F
     setReset(back);
     onChange({ ...next, voice: back ? "" : f.voice });
   };
-  const setStyle = (v: string) => onChange({ ...f, traits: [...f.traits.filter((t) => t.key !== "style"), ...(v ? [{ key: "style", value: v }] : [])] });
+  const setTrait = (k: string, v: string) => onChange({ ...f, traits: [...f.traits.filter((t) => t.key !== k), ...(v ? [{ key: k, value: v }] : [])] });
+  const skill = f.traits.find((t) => t.key === "skill")?.value ?? "";
+  // (as played: each field the same, or set by you with what it was and a Reset)
+  const px = (k: string, v?: Vars) => tr(`played.${k}`, v, "people");
+  const worked = baseSure === "name";
+  const label = (k: AsPlayedField) => (k === "arch" ? tx("kind") : k === "sex" ? tr("common:sexPick.label") : k === "style" ? tx("style") : k === "skill" ? tx("knownAs") : tx(`num.${k}`));
+  const shown = (k: AsPlayedField, x: Fixed) => {
+    const v = fieldOf(x, k);
+    if (k === "arch") return v === "-" || !v ? tx("kindFromNameShort") : archLabel(v);
+    if (k === "style") return v ? word(v) : tx("styleFromName");
+    if (k === "skill") return v ? word(v) : tx("knownByAim");
+    if (k === "sex") return tr(`common:sexPick.${v === "woman" ? "woman" : v === "man" ? "man" : "auto"}`);
+    return v || tx("fromWhoTheyAre");
+  };
+  const changed = base ? AS_PLAYED.filter((k) => fieldOf(f, k) !== fieldOf(base, k)) : [];
+  const back = (k: AsPlayedField) => {
+    if (!base) return null;
+    if (!changed.includes(k)) return <span className="muted pp-asplayed" data-asplayed={k}>{px(worked ? "keptWorkedOut" : "keptAsPlayed")}</span>;
+    return (
+      <span className="pp-asplayed pp-asplayed-mine" data-asplayed={k}>
+        {px(worked ? "workedOutWas" : "playedWas", { value: shown(k, base) })}{" "}
+        <button type="button" className="btn small" aria-label={px("resetOne", { what: label(k) })} onClick={() => (setReset(false), onChange(resetFields(f, base, [k])))}>{px("reset")}</button>
+      </span>
+    );
+  };
   return (
     <div className="pp-form pp-named-form">
+      {base && (
+        <div className="row pp-asplayed-all" role="status">
+          <span className={changed.length ? "" : "muted"}>{changed.length ? px("yoursN", { n: changed.length }) : px(worked ? "allWorkedOut" : "allAsPlayed")}</span>
+          {changed.length > 0 && <button type="button" className="btn small" onClick={() => (setReset(false), onChange(resetFields(f, base, AS_PLAYED)))}>{px(worked ? "resetAllWorkedOut" : "resetAll")}</button>}
+        </div>
+      )}
       {problems.length > 0 && (
         <ul className="pp-problems">
           {problems.map((p, i) => (
@@ -68,11 +121,12 @@ function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: F
             <option key={a} value={a}>{archLabel(a)}</option>
           ))}
         </select>
+        {back("arch")}
       </label>
       <label className="pp-named-field" data-named="sex">
         <span>{tr("common:sexPick.label")}</span>
         <SexPick value={sexPickOf(f.sex)} onChange={(v) => setSex(v)} />
-        <span className="muted pp-named-help">{tr("common:sexPick.helpBots")}</span>
+        {base ? back("sex") : <span className="muted pp-named-help">{tr("common:sexPick.helpBots")}</span>}
       </label>
       <div className="pp-named-field" data-named="voice">
         <FitVoicePick name={f.name} sex={sexPickOf(f.sex)} ageWord={namedAge(f, kinds)} value={f.voice ?? ""} onPick={(voice) => (setReset(false), onChange({ ...f, voice }))} />
@@ -89,12 +143,24 @@ function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: F
       </label>
       <label className="pp-named-field">
         <span>{tx("style")}</span>
-        <select value={styleOf(f)} aria-label={tx("style")} onChange={(e) => setStyle(e.target.value)}>
+        <select value={styleOf(f)} aria-label={tx("style")} onChange={(e) => setTrait("style", e.target.value)}>
           <option value="">{tx("styleFromName")}</option>
           {styles.map((v) => (
             <option key={v} value={v}>{word(v)}</option>
           ))}
         </select>
+        {back("style")}
+      </label>
+      {/* (how good people take them for: their aim says it, unless they have one of their own) */}
+      <label className="pp-named-field" data-named="skill">
+        <span>{tx("knownAs")} <Info text={tx("knownAsInfo")} /></span>
+        <select value={skill} aria-label={tx("knownAs")} onChange={(e) => setTrait("skill", e.target.value)}>
+          <option value="">{tx("knownByAim")}</option>
+          {skills.map((v) => (
+            <option key={v} value={v}>{word(v)}</option>
+          ))}
+        </select>
+        {back("skill")}
       </label>
       {NUMS.map((k) => {
         const v = f[k];
@@ -112,6 +178,7 @@ function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: F
                 <span className="muted">{tx("fromWhoTheyAre")}</span>
               )}
             </span>
+            {back(k)}
           </div>
         );
       })}

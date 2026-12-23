@@ -20,6 +20,8 @@ import "./people.css";
 import { PeopleFriends } from "../../botfriends/PeopleFriends";
 import { RemembersYou } from "../../botmemory/Detail";
 import { NamedBots, namedAge } from "./NamedBots";
+import { Played } from "./Played";
+import { takePeopleEdit } from "./editLink";
 import { ageBand, useVoices, voiceFits } from "../../career/more/VoicePick";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { NumInput } from "../../../numInput";
@@ -27,7 +29,7 @@ import { useDirty, useSaveOnQuit } from "../../../store";
 import { useLeaveFor } from "../common/shell";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
-type Tab = "kinds" | "weights" | "hobbies" | "never" | "names" | "named" | "friends";
+type Tab = "kinds" | "weights" | "hobbies" | "never" | "names" | "named" | "played" | "friends";
 const PART_LABEL = { kinds: "tabKinds", weights: "tabWeights", hobbies: "tabHobbies", never: "tabNever" } as const;
 const NO_EDITS: NameEdits = { renamed: [], removed: [], added: [] };
 const PAGE = 200;
@@ -284,11 +286,25 @@ export default function People() {
     try {
       const want = sessionStorage.getItem("ls.people.tab");
       sessionStorage.removeItem("ls.people.tab");
-      return want === "friends" ? "friends" : want === "named" ? "named" : want === "hobbies" ? "hobbies" : "kinds";
+      return want === "friends" ? "friends" : want === "named" ? "named" : want === "played" ? "played" : want === "hobbies" ? "hobbies" : "kinds";
     } catch {
       return "kinds";
     }
   });
+  // (Edit in Bot people from another page: Played with, on that bot)
+  const [wantEdit, setWantEdit] = useState<{ name: string; at: number } | null>(() => {
+    const name = takePeopleEdit();
+    return name ? { name, at: Date.now() } : null;
+  });
+  useEffect(() => {
+    const edit = (e: Event) => {
+      takePeopleEdit();
+      setTab("played");
+      setWantEdit({ name: (e as CustomEvent<string>).detail, at: Date.now() });
+    };
+    window.addEventListener("ls-people-edit", edit);
+    return () => window.removeEventListener("ls-people-edit", edit);
+  }, []);
   const [sel, setSel] = useState(0);
   const [q, setQ] = useState("");
   const [nameQ, setNameQ] = useState("");
@@ -448,8 +464,13 @@ export default function People() {
     }));
   };
   const renameName = (from: string, to: string) => {
-    // (its Man or woman goes to the new name)
-    if ((people.sexes ?? []).some((x) => x.name === from)) setPeople({ ...people, sexes: people.sexes!.map((x) => (x.name === from ? { ...x, name: to } : x)) });
+    // (its Man or woman goes to the new name, and a named bot with that name stays the same person
+    // under the new one: their kind, aim and the rest go with it)
+    const sexes = (people.sexes ?? []).some((x) => x.name === from) ? people.sexes!.map((x) => (x.name === from ? { ...x, name: to } : x)) : people.sexes;
+    const named = (people.fixed ?? []).some((f) => bareOf(f.name) === bareOf(from));
+    const fixed = named ? people.fixed!.map((f) => (bareOf(f.name) === bareOf(from) ? { ...f, name: to } : f)) : people.fixed;
+    if (sexes !== people.sexes || fixed !== people.fixed) setPeople({ ...people, ...(sexes ? { sexes } : {}), ...(fixed ? { fixed } : {}) });
+    if (named) toast(tx("played.renameFollows", { from, to }));
     setNames(names.map((x) => (x === from ? to : x)));
     setEdits((e) => {
       if (e.added.includes(from)) return { ...e, added: e.added.map((x) => (x === from ? to : x)) };
@@ -469,6 +490,8 @@ export default function People() {
     // for a moment); Bot chat's copies (hobby names and words, renamed hobbies in your lines) too
     await qc.invalidateQueries({ queryKey: ["tools", "people", "hobby-words"] });
     void qc.invalidateQueries({ queryKey: ["tools", "botchat"] });
+    // (Played with: who's a named bot now)
+    void qc.invalidateQueries({ queryKey: ["botpeople", "played"] });
     take.current = true;
     if (r.status) qc.setQueryData(["tools", "people"], r.status);
     else void qc.invalidateQueries({ queryKey: ["tools", "people"] });
@@ -564,7 +587,7 @@ export default function People() {
       {/* its parts down the left: who the bots are, then their names and friends */}
       <SideNav className="people-nav" label={tx("part")} current={tab} onPick={(v) => setTab(v as Tab)} groups={[
         { id: "who", label: tx("groupWho"), items: (["kinds", "weights", "hobbies", "never"] as const).map((id) => ({ id, label: tx(PART_LABEL[id]) })) },
-        { id: "names", label: tx("groupNames"), items: [{ id: "names", label: tx("tabNames") }, { id: "named", label: tx("tabNamed") }, { id: "friends", label: tr("botfriends:people.tab") }] },
+        { id: "names", label: tx("groupNames"), items: [{ id: "names", label: tx("tabNames") }, { id: "named", label: tx("tabNamed") }, { id: "played", label: tx("tabPlayed") }, { id: "friends", label: tr("botfriends:people.tab") }] },
       ]}>
 
       {tab === "kinds" && (
@@ -729,6 +752,8 @@ export default function People() {
       )}
 
       {tab === "named" && <NamedBots people={people} catalog={catalog} names={names} problems={problems} onChange={setPeople} onNames={takeNames} />}
+
+      {tab === "played" && <Played people={people} saved={loaded?.fixed ?? []} catalog={catalog} problems={problems} want={wantEdit} onChange={setPeople} onFriends={() => setTab("friends")} onSave={() => void save()} saving={working === tx("busy.saving")} />}
 
       {tab === "friends" && <PeopleFriends archetypes={people.archetypes.map((a) => a.name)} catalog={catalog} />}
       </SideNav>

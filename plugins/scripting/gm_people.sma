@@ -61,6 +61,8 @@
 	rolled without regard to it. (A third field an older
 	[hobbies] line has, "man" / "woman" / "-", is skipped.) What bots call a hobby in chat
 	({hobby}) is [_hobby] in the bot chat files.
+	people_played.txt (data/gamemodes, written here with last_game.ini): who each bot regular was
+	when you last played with them, for the app's Bot people > Played with (write_played).
 	Console: gm_people <name or #userid> shows who a bot is (", fixed" for a [people] one);
 	gm_people_reload re-reads people.ini and people_fixed.ini; gm_people_selftest checks the
 	hobby list.
@@ -84,6 +86,16 @@ native botchat_say(id, const section[], other, Float:chance)
 // a people.ini / people_fixed.ini line, and its traits field (a Career card with every trait and long custom ones
 // is over 200 characters; the app keeps a bot's line to 250)
 #define PEOPLE_LINE 1024
+// who a bot is as a [people] line's traits (person_traits): every trait, two hobbies of 15 letters, the
+// numbers and a rating run to about 235 characters; a last_game.ini line has its name and counts besides
+#define PERSON_TRAITS 320
+#define LAST_LINE 448
+// people_played.txt (write_played): its version, at most this many bots, none not seen for this many days
+#define PLAYED_FILE    "/gamemodes/people_played.txt"
+#define PLAYED_VERSION 1
+#define PLAYED_MAX     400
+#define PLAYED_DAYS    120
+#define PLAYED_LINE    512
 #define PLUGIN  "People"
 #define VERSION "1.0"
 #define AUTHOR  "gamemodes"
@@ -212,6 +224,9 @@ new g_FrName[LSF_MAX][32], g_FrInv[LSF_MAX], g_FrTeam[LSF_MAX], g_FrAlways[LSF_M
 new Float:g_FrReadAt = -100.0
 new g_FrCarry[33]                    // a friend's feelings about you: the change not applied yet (thirds)
 new Trie:g_Gone                      // who left this game: bare name -> their last_game.ini line
+// people_played.txt (write_played): who left this game, as they were ("when|archetype|traits"); each one's
+// games together before this map; and what was last written for each one this map ("archetype|traits")
+new Trie:g_PlayedGone, Trie:g_PlayedBase, Trie:g_PlayedWrote
 
 // Moments and nicknames (memory step 1; the code is under "moments and nicknames" below)
 #define MOM_MAX 3
@@ -249,6 +264,9 @@ public plugin_init()
 	register_logevent("ev_round_end", 2, "1=Round_End")
 	register_srvcmd("gm_friend", "cmd_friend_srv")
 	g_Gone = TrieCreate()
+	g_PlayedGone = TrieCreate()
+	g_PlayedBase = TrieCreate()
+	g_PlayedWrote = TrieCreate()
 	// the lobby mood (the app's Lobby mood): 0 friendly, 1 normal, 2 toxic
 	g_pMood = register_cvar("gm_mood", "1")
 	// men and women: the share of bots who are women, in percent (the app's Bots page slider)
@@ -284,6 +302,7 @@ public plugin_end()
 {
 	// who was in this game, for the app (the last word on it: the map's end)
 	write_last_game()
+	write_played(true)
 	write_memories()
 	for (new a = 1; a <= MaxClients; a++)
 		save_all(a)
@@ -340,10 +359,7 @@ send_persona(id)
 	// (the Original bot style is plain CZ bots: the bot brain is told it's nobody in
 	// particular, in case it was someone under another style earlier on this map. So is a Tour of
 	// Duty mission's: it keeps the bots it was made with, the same check as the other plugins)
-	new pass[64], joins[8]
-	get_cvar_string("sv_password", pass, charsmax(pass))
-	get_cvar_string("humans_join_team", joins, charsmax(joins))
-	if (get_cvar_num("gm_botstyle") == 0 || (pass[0] && (equali(joins, "CT") || equali(joins, "T"))))
+	if (plain_bots())
 	{
 		server_cmd("ls_bot %d persona -1 -1 -1 1 1 -1", id)
 		server_cmd("ls_bot %d chatter -1", id)
@@ -379,6 +395,16 @@ send_persona(id)
 	// (neutral; an older brain ignores both)
 	server_cmd("ls_bot %d caller %d", id, person_callxp(id))
 	server_cmd("ls_bot %d chem %d", id, person_chem(id))
+}
+
+// The bots are nobody in particular here: the Original bot style (plain CZ bots), or a Tour of Duty
+// mission (a password and humans on one team: it keeps the bots it was made with)
+bool:plain_bots()
+{
+	new pass[64], joins[8]
+	get_cvar_string("sv_password", pass, charsmax(pass))
+	get_cvar_string("humans_join_team", joins, charsmax(joins))
+	return get_cvar_num("gm_botstyle") == 0 || (pass[0] && (equali(joins, "CT") || equali(joins, "T")))
 }
 
 // A person's grenade rating from its [people] entry, 0-100 (-1: none)
@@ -437,6 +463,7 @@ public client_disconnected(id)
 {
 	// (still in this game's list for the app, as they were when they left)
 	remember_gone(id)
+	played_gone(id)
 	g_Alias[id][0] = 0
 	save_all(id)
 	for (new j = 1; j <= MaxClients; j++)
@@ -2660,6 +2687,55 @@ public cmd_selftest()
 		st_check(fHuge >= 0 && g_FixAim[fHuge] == 40 && fAfter >= 0 && g_FixAim[fAfter] == 33 && fJunk < 0, fmt("a line past 1023 characters: its start read, the rest left out, the next line read as itself (%d %d %d, %d chars)", fHuge, fAfter, fJunk, strlen(text)))
 	}
 
+	// 8. people_played.txt (write_played): someone here replaces their line in place with one more game
+	// together, a line from an older or newer version with fewer or more words is kept as it was, one
+	// not seen for PLAYED_DAYS goes, and the next write this map doesn't count the game again
+	{
+		new now = get_systime()
+		static ptext[1024], pline[PLAYED_LINE], want[PLAYED_LINE]
+		formatex(ptext, charsmax(ptext), "v=1^n[bots]^nStVex|%d|6|salty_vet|warmth=cold aim=71 sex=man^nStOld|%d|3|-|aim=50^nStKettle|%d|2^nStNew|%d|1|just_plays|aim=60 future=7^n",
+			now - 86400, now - (PLAYED_DAYS + 1) * 86400, now - 3600, now - 60)
+		st_file("_st_people_played.txt", ptext, path, charsmax(path))
+		new Trie:fresh = TrieCreate(), Trie:base = TrieCreate()
+		TrieSetString(fresh, "StVex", fmt("%d|salty_vet|warmth=cold style=lurker aim=74 sex=man", now))
+		TrieSetString(fresh, "StZed", fmt("%d|just_plays|aim=40 sex=woman", now))
+		new bool:wrote = played_merge(path, fresh, base, now)
+		played_merge(path, fresh, base, now)
+		new vex[PLAYED_LINE], zed[PLAYED_LINE], kettle[PLAYED_LINE], newer[PLAYED_LINE], lines, bool:old, bool:v1
+		new f = fopen(path, "rt")
+		while (f && fgets(f, pline, charsmax(pline)))
+		{
+			trim(pline)
+			if (equal(pline, "v=1"))
+				v1 = true
+			if (equal(pline, "StVex|", 6))
+				copy(vex, charsmax(vex), pline)
+			else if (equal(pline, "StZed|", 6))
+				copy(zed, charsmax(zed), pline)
+			else if (equal(pline, "StKettle|", 9))
+				copy(kettle, charsmax(kettle), pline)
+			else if (equal(pline, "StNew|", 6))
+				copy(newer, charsmax(newer), pline)
+			else if (equal(pline, "StOld|", 6))
+				old = true
+			if (pline[0] && pline[0] != ';' && pline[0] != '[' && !equal(pline, "v=", 2))
+				lines++
+		}
+		if (f)
+			fclose(f)
+		delete_file(path)
+		TrieDestroy(fresh)
+		TrieDestroy(base)
+		formatex(want, charsmax(want), "StVex|%d|7|salty_vet|warmth=cold style=lurker aim=74 sex=man", now)
+		new bool:ok = wrote && v1 && equal(vex, want)
+		st_check(ok, fmt("people_played.txt: someone here is written again in place, one more game together, twice in a map counted once (%s)", vex))
+		formatex(want, charsmax(want), "StZed|%d|1|just_plays|aim=40 sex=woman", now)
+		ok = equal(zed, want)
+		st_check(ok, fmt("people_played.txt: someone new starts at one game (%s)", zed))
+		st_check(equal(kettle, fmt("StKettle|%d|2", now - 3600)) && equal(newer, fmt("StNew|%d|1|just_plays|aim=60 future=7", now - 60)), "people_played.txt: shorter and longer lines are kept as they were")
+		st_check(!old && lines == 4, fmt("people_played.txt: one not seen for %d days goes (%d lines)", PLAYED_DAYS, lines))
+	}
+
 	// back to the game's own files
 	load_people()
 	for (new i = 1; i <= MaxClients; i++)
@@ -2923,7 +2999,7 @@ friend_cmd(id, const what[], bool:console = false)
 		friend_say(id, console, "PPL_FRIEND_FULL")
 		return
 	}
-	new arch[32], traits[200]
+	new arch[32], traits[PERSON_TRAITS]
 	if (person(bot))
 	{
 		copy(arch, charsmax(arch), g_ArchName[g_Arch[bot]])
@@ -2984,6 +3060,7 @@ person_traits(id, out[], len)
 public ev_round_end()
 {
 	write_last_game()
+	write_played(false)
 	write_memories()
 }
 
@@ -2993,7 +3070,7 @@ bool:player_line(id, you, out[], len)
 {
 	if (!is_user_connected(id) || id == you || is_user_hltv(id))
 		return false
-	new name[40], arch[32], traits[200], rel, fam
+	new name[40], arch[32], traits[PERSON_TRAITS], rel, fam
 	new bool:bot = bool:is_user_bot(id)
 	if (bot)
 	{
@@ -3026,7 +3103,7 @@ remember_gone(id)
 	new you = lsf_you()
 	if (!you || id == you || !is_user_connected(id))
 		return
-	new line[320], name[32], bare[32]
+	new line[LAST_LINE], name[32], bare[32]
 	if (!player_line(id, you, line, charsmax(line)))
 		return
 	get_user_name(id, name, charsmax(name))
@@ -3055,9 +3132,15 @@ write_last_game()
 	f = fopen(tmp, "wt")
 	if (!f)
 		return
-	new map[32], line[320], name[32], bare[32]
+	new map[32], line[LAST_LINE], name[32], bare[32]
 	get_mapname(map, charsmax(map))
-	fprintf(f, "map=%s^nmode=%s^nwhen=%d^n[players]^n", map, mode, get_systime())
+	fprintf(f, "map=%s^nmode=%s^nwhen=%d^n", map, mode, get_systime())
+	// (a Career match's: its people are the career's, so the app's Played with leaves it out)
+	new career[48]
+	get_localinfo("ls_career", career, charsmax(career))
+	if (career[0])
+		fprintf(f, "career=%s^n", career)
+	fprintf(f, "[players]^n")
 	fprintf(f, "; name|archetype|traits with aim= reflexes= aggression= teamwork=|kills|deaths|rel|fam|bot|friend^n")
 	new Trie:here = TrieCreate()
 	for (new id = 1; id <= MaxClients; id++)
@@ -3083,6 +3166,202 @@ write_last_game()
 	if (file_exists(path))
 		delete_file(path)
 	rename_file(tmp, path, 1)
+}
+
+// ---- people_played.txt: who each bot regular was when you last played with them ---------------
+// For the app's Bot people > Played with: what the game really played them as (the kind it kept for
+// the name, this lobby's lean, gm_humanbots' level), so a named bot made from them starts from exactly
+// that. Written with last_game.ini (each round's end and the map's) while you're in the game, for
+// every bot in it and the ones who left; not in a Career match (a career keeps its own people), nor
+// with plain bots (the Original bot style, a Tour of Duty mission). Each one's line is replaced in
+// place; the rest stay as they were, at most PLAYED_MAX of them and none older than PLAYED_DAYS.
+// Who a bot is stays worked out as always (the kind kept for the name, the rest from it and the
+// lobby): this is a record of it, not something the game reads back.
+//   v=1
+//   [bots]
+//   name|when (unix)|games (maps together)|archetype|traits
+// traits: a [people] line's (person_traits: every trait, hobby= twice, aim= reflexes= aggression=
+// teamwork=, utility= when rated) and sex=man|woman, named=1 for a [people] person, voice= and
+// micspam= when a [people] line chose them. A reader skips words it doesn't know and takes a line
+// with fewer fields as far as it goes; a later version adds words or fields after these.
+
+// A bot as people_played.txt has it: its name (memory_name's, no "#2") and "archetype|traits"
+bool:played_entry(id, name[], nlen, out[], len)
+{
+	if (!is_user_connected(id) || !is_user_bot(id) || !mem_bot(id) || is_user_hltv(id) || plain_bots() || !person(id))
+		return false
+	new career[8]
+	get_localinfo("ls_career", career, charsmax(career))
+	if (career[0])
+		return false
+	memory_name(id, name, nlen)
+	// (a second bot with the same name, "Dave#2", isn't a regular of its own)
+	if (!name[0] || contain(name, "#") >= 0)
+		return false
+	lsf_clean(name)
+	new traits[PERSON_TRAITS]
+	person_traits(id, traits, charsmax(traits))
+	formatex(out, len, "%s|%s sex=%s", g_ArchName[g_Arch[id]], traits, g_Woman[id] ? "woman" : "man")
+	new f = g_FixOf[id]
+	if (f >= 0)
+	{
+		add(out, len, " named=1")
+		if (g_FixVoice[f][0])
+			add(out, len, fmt(" voice=%s", g_FixVoice[f]))
+		if (g_FixSpam[f] >= 0 && g_FixSpam[f] <= 2)
+			add(out, len, fmt(" micspam=%s", g_FixSpam[f] == 0 ? "never" : g_FixSpam[f] == 1 ? "music" : "sound"))
+	}
+	return true
+}
+
+// A bot leaving: kept for the file as it was when it left
+played_gone(id)
+{
+	if (!lsf_you())
+		return
+	static val[PLAYED_LINE]
+	new name[32]
+	if (played_entry(id, name, charsmax(name), val, charsmax(val)))
+		TrieSetString(g_PlayedGone, name, fmt("%d|%s", get_systime(), val))
+}
+
+// people_played.txt again when someone in this game is new to it or plays as someone else now (or
+// always: the map's end)
+write_played(bool:always)
+{
+	if (!lsf_you())
+		return
+	new Trie:fresh = TrieCreate()
+	// (static: long lines, and nothing here calls itself)
+	static val[PLAYED_LINE], was[PLAYED_LINE]
+	new name[32]
+	new now = get_systime()
+	for (new id = 1; id <= MaxClients; id++)
+		if (played_entry(id, name, charsmax(name), val, charsmax(val)))
+			TrieSetString(fresh, name, fmt("%d|%s", now, val))
+	new TrieIter:it = TrieIterCreate(g_PlayedGone)
+	while (!TrieIterEnded(it))
+	{
+		TrieIterGetKey(it, name, charsmax(name))
+		if (!TrieKeyExists(fresh, name) && TrieIterGetString(it, val, charsmax(val)))
+			TrieSetString(fresh, name, val)
+		TrieIterNext(it)
+	}
+	TrieIterDestroy(it)
+	new bool:changed = always
+	it = TrieIterCreate(fresh)
+	while (!changed && !TrieIterEnded(it))
+	{
+		TrieIterGetKey(it, name, charsmax(name))
+		TrieIterGetString(it, val, charsmax(val))
+		changed = !TrieGetString(g_PlayedWrote, name, was, charsmax(was)) || !equal(was, val[contain(val, "|") + 1])
+		TrieIterNext(it)
+	}
+	TrieIterDestroy(it)
+	if (changed && TrieGetSize(fresh))
+	{
+		new path[160]
+		get_datadir(path, charsmax(path))
+		add(path, charsmax(path), PLAYED_FILE)
+		if (played_merge(path, fresh, g_PlayedBase, now))
+		{
+			it = TrieIterCreate(fresh)
+			while (!TrieIterEnded(it))
+			{
+				TrieIterGetKey(it, name, charsmax(name))
+				TrieIterGetString(it, val, charsmax(val))
+				TrieSetString(g_PlayedWrote, name, val[contain(val, "|") + 1])
+				TrieIterNext(it)
+			}
+			TrieIterDestroy(it)
+		}
+	}
+	TrieDestroy(fresh)
+}
+
+// Writes the file at path: everyone in fresh (name -> "when|archetype|traits") first, their games
+// together one more than before this map (base: name -> games before it, filled in from the file the
+// first time), then the file's other lines as they were, to PLAYED_MAX and none older than PLAYED_DAYS
+bool:played_merge(const path[], Trie:fresh, Trie:base, now)
+{
+	static line[PLAYED_LINE], val[PLAYED_LINE]
+	new name[32], num[16], bool:inBots
+	new old = fopen(path, "rt")
+	if (old)
+	{
+		while (fgets(old, line, charsmax(line)))
+		{
+			trim(line)
+			if (line[0] == '[')
+				inBots = bool:equal(line, "[bots]")
+			else if (inBots && line[0] && line[0] != ';')
+			{
+				field_n(line, 0, name, charsmax(name))
+				if (name[0] && TrieKeyExists(fresh, name) && !TrieKeyExists(base, name))
+				{
+					field_n(line, 2, num, charsmax(num))
+					TrieSetCell(base, name, max(str_to_num(num), 0))
+				}
+			}
+		}
+		fclose(old)
+	}
+	new tmp[168]
+	formatex(tmp, charsmax(tmp), "%s.part", path)
+	new f = fopen(tmp, "wt")
+	if (!f)
+		return false
+	fprintf(f, "; Written by Loner-Strike (gm_people): who each bot regular was when you last played with them. The app reads it; don't edit.^n")
+	fprintf(f, "v=%d^n[bots]^n; name|when|games|archetype|traits (as a [people] line's, with sex= and named=1)^n", PLAYED_VERSION)
+	new n, games
+	new TrieIter:it = TrieIterCreate(fresh)
+	while (!TrieIterEnded(it) && n < PLAYED_MAX)
+	{
+		TrieIterGetKey(it, name, charsmax(name))
+		TrieIterGetString(it, val, charsmax(val))
+		if (!TrieGetCell(base, name, games))
+		{
+			games = 0
+			TrieSetCell(base, name, 0)
+		}
+		new bar = contain(val, "|")
+		if (bar > 0)
+		{
+			val[bar] = 0
+			fprintf(f, "%s|%s|%d|%s^n", name, val, games + 1, val[bar + 1])
+			n++
+		}
+		TrieIterNext(it)
+	}
+	TrieIterDestroy(it)
+	old = fopen(path, "rt")
+	if (old)
+	{
+		inBots = false
+		new oldest = now - PLAYED_DAYS * 86400
+		while (n < PLAYED_MAX && fgets(old, line, charsmax(line)))
+		{
+			trim(line)
+			if (line[0] == '[')
+				inBots = bool:equal(line, "[bots]")
+			else if (inBots && line[0] && line[0] != ';')
+			{
+				field_n(line, 0, name, charsmax(name))
+				field_n(line, 1, num, charsmax(num))
+				if (name[0] && !TrieKeyExists(fresh, name) && str_to_num(num) >= oldest)
+				{
+					fprintf(f, "%s^n", line)
+					n++
+				}
+			}
+		}
+		fclose(old)
+	}
+	fclose(f)
+	if (file_exists(path))
+		delete_file(path)
+	rename_file(tmp, path, 1)
+	return true
 }
 
 // ---- moments and nicknames (memory step 1, BEYOND-CAREER.md section 2) -----------------------
