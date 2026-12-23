@@ -1167,10 +1167,16 @@ public ev_round_start()
 	// (a slash at a teammate still next to it: nobody can attack in freeze time, so now)
 	// (never with friendly fire on, nor in free for all, where a "teammate" is really an opponent)
 	new bool:slashes = !plain && g_Fork && cheeky_ok() && !get_cvar_num("mp_friendlyfire") && !free_for_all()
-	for (new id = 1; id <= MaxClients; id++)
+	// (a team leaves spawn the way people do: one hops out, maybe one crouch-spams, the rest just
+	// go - not most of a team jumping and ducking out together. Each round a different bot gets
+	// the first pick: the lowest slots had it every round)
+	new teamHops[4], teamDucks[4], first = random_num(0, MaxClients - 1)
+	for (new n = 0; n < MaxClients; n++)
 	{
+		new id = (first + n) % MaxClients + 1
 		if (!free_bot(id, false))
 			continue
+		new team = clamp(get_user_team(id), 0, 3)
 		if (slashes && has_quirk(id, Q_CHEEKY) && chance(id, 0.3))
 		{
 			slash_mate(id)
@@ -1208,14 +1214,22 @@ public ev_round_start()
 		}
 		if (a == 5 && w[5] <= 0.0)
 			continue
+		// (one hopper and one crouch-spammer a team a round: a second one just leaves)
+		if ((a == 0 && teamHops[team] >= 1) || (a == 3 && teamDucks[team] >= 1))
+			continue
 		if (a == 0)
 		{
-			g_JumpsLeft[id] = random_num(2, 6)
+			teamHops[team]++
+			g_JumpsLeft[id] = random_num(1, 3)
 			g_NextJump[id] = now + random_float(0.2, 0.8)
 			jumper[id] = true
 		}
 		else
+		{
+			if (a == 3)
+				teamDucks[team]++
 			set_task(a == 5 ? 0.05 : random_float(0.3, 1.8), "task_leave", id + TASK_LEAVE + 32 * (a - 1))
+		}
 	}
 	new Float:a[3], Float:b[3]
 	for (new id = 1; id <= MaxClients; id++)
@@ -1230,8 +1244,10 @@ public ev_round_start()
 			pev(m, pev_origin, b)
 			if (get_distance_f(a, b) < 350.0 && chance(m, 0.4))
 			{
-				g_JumpsLeft[m] = random_num(2, 4)
+				// (one mate joins in, for a hop or two - not the whole team)
+				g_JumpsLeft[m] = random_num(1, 2)
 				g_NextJump[m] = g_NextJump[id] + random_float(0.15, 0.6)
+				break
 			}
 		}
 	}
