@@ -191,7 +191,7 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
       <div className="hm-guide-now">
         <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })} · {t(`guide.steps.${stepKey(cur)}.title`)}</span>
         {/* (careerux: a clanmate walks you through it, in the clan's own voice) */}
-        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(hereKey(view, cur), { name: waiter(view.career) || mate(view), need: view.tryouts?.need ?? 4, ...simTime(view) }) : t(textKey(view, cur), { need: view.tryouts?.need ?? 4, day: matchDay(view) })}</p>
+        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(hereKey(view, cur), { name: waiter(view) || mate(view), need: view.tryouts?.need ?? 4, ...simTime(view) }) : t(textKey(view, cur), { need: view.tryouts?.need ?? 4, day: matchDay(view) })}</p>
         <div className="hm-guide-row">
           {/* (Home: the Next up card carries the step's button, so the page has one) */}
           {here ? (
@@ -297,8 +297,10 @@ export function mate(view: View) {
 
 /** who waits in the Locker room first ("Answer Ethan007"): whoever's question holds the next
  *  night, else the first one waiting */
-export function waiter(c: View["career"]) {
-  const e = holding({ career: c })[0]?.e ?? (c.events ?? []).find((x) => x.answer == null);
+export function waiter(view: Pick<View, "career" | "holds">) {
+  const c = view.career;
+  // (the server's list, view.holds, when it sends one; holding() falls back to the events for an older app)
+  const e = holding(view)[0]?.e ?? (c.events ?? []).find((x) => x.answer == null);
   return c.players.find((p) => p.id === e?.who)?.name ?? e?.who ?? "";
 }
 

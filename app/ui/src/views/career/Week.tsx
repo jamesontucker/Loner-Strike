@@ -77,7 +77,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
               </span>
             ) : oldWaiting(c) && tonight.state === "next" ? (
               <span className="hm-go">
-                <button type="button" className="wk-go" onClick={() => toHolding(view, openTab)}>{t("home.answer", { name: waiter(c) })}</button>
+                <button type="button" className="wk-go" onClick={() => toHolding(view, openTab)}>{t("home.answer", { name: waiter(view) })}</button>
                 <small className="wk-dim">{t("home.lockerThenReady")}</small>
               </span>
             ) : tonight.state === "next" ? (
@@ -425,7 +425,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
             <>
               {/* (careerux: Home's Next up and Needs you say who waits; the tile says whose question
                   holds the night, and opens on it: review item 1) */}
-              <p className="career-warn wk-sm">{t("night.holdsWho", { name: waiter(view.career) })} <button type="button" className="link inline" onClick={() => toHolding(view, openTab)}>{t("home.answer", { name: waiter(view.career) })}</button></p>
+              <p className="career-warn wk-sm">{t("night.holdsWho", { name: waiter(view) })} <button type="button" className="link inline" onClick={() => toHolding(view, openTab)}>{t("home.answer", { name: waiter(view) })}</button></p>
             </>
           ) : (
             <>
