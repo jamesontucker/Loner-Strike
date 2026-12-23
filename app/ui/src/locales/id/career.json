@@ -1873,7 +1873,7 @@
       "by": "oleh",
       "admin": "admin_Grumpf",
       "anon": "kabar burung",
-      "none": "Belum ada thread. Thread muncul saat ada kejadian di liga: tuduhan cheat, gosip transfer.",
+      "none": "Belum ada thread. Forum bakal rame seiring musim berjalan: ajakan scrim, hasil, kabar roster, post LF.",
       "foot": "Powered by vBoard 3.0.1 · User online: {{online}} ({{members}} member, {{guests}} tamu)",
       "titles": {
         "claim": "[{{tag}}] itu cheater",
@@ -1902,14 +1902,33 @@
         "claim": "Drama forum dari tuduhan setelah kemenanganmu. Tidak ada yang wajib posting: keputusan terakhir di tangan admin.",
         "rumor": "Gosip transfer. Separuh forum kenal orang yang kenal orang.",
         "yours": "Tuduhanmu terhadap mereka, dan kata admin.",
-        "other": "Dari forum liga."
+        "other": "Dari forum liga.",
+        "lfClan": "Seseorang lagi nyari clan.",
+        "recruit": "Clan yang lagi nyari pemain.",
+        "scrim": "Ajakan scrim: clan yang nyari match latihan.",
+        "poll": "Hobi favorit forum: ngeranking semua orang.",
+        "config": "Obrolan setting: sens, rate, crosshair, monitor.",
+        "newbie": "Pemain baru bertanya. Para pemain lama menjawab, kebanyakan.",
+        "server": "Iklan server.",
+        "mix": "Malam mix atau PUG: siapa yang dateng, dia main.",
+        "mapPool": "Keluhan soal map pool.",
+        "lan": "Obrolan LAN.",
+        "site": "Situs baru sebuah clan.",
+        "sponsor": "Gosip sponsor di papan atas klasemen.",
+        "promo": "Obrolan promosi: siapa yang naik musim ini.",
+        "trash": "Trash talk sebelum match.",
+        "ringer": "Tuduhan pemain cabutan: seseorang main buat tim yang bukan timnya.",
+        "otherResult": "Match lain di liga, dibahas rame-rame.",
+        "result": "Match-mu, dibahas kedua clan dan para pemain lama.",
+        "roster": "Kabar roster.",
+        "signups": "Para admin liga di awal musim."
       },
       "admin": "Admin liga",
       "guest": "Tamu",
       "joined": "Gabung: {{when}}",
       "posts": "Post: {{n}}",
       "goneTitle": "Thread sudah hilang",
-      "gone": "Forum cuma menyimpan sepuluh thread terakhir. Yang ini sudah tergeser.",
+      "gone": "Thread lama tergeser dari forum. Yang ini sudah hilang.",
       "back": "Kembali ke forum"
     },
     "rivals": {
@@ -4235,6 +4254,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] di sini: kami rasa {{them}} cheat. Admin, tolong dicek."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "LF clan (rifler)",
+            "post": "lf clan. rifler, main dari 1.3, ada mic sama vent. hampir tiap malem on abis jam 8. pm gw atau cari gw di irc"
+          },
+          "1": {
+            "title": "free agent, butuh tim",
+            "post": "clan lama gw bubar (leadernya dihukum ortu ga boleh main wkwk). nyari yg semi serius. bisa awp atau entry, ping 30-40"
+          },
+          "2": {
+            "title": "LF clan serius, 16+",
+            "post": "nyari clan yg beneran dateng pas match. bukan jagoan pub, gw bisa call strat dan mau drop senjata buat awper. xfire ada di profil"
+          },
+          "3": {
+            "title": "ada clan yg butuh orang ke-6?",
+            "post": "bisa jadi cadangan hari biasa, gw tau smoke dust2 nuke train. inferno cupu sih jujur"
+          },
+          "re": {
+            "0": "udah gw pm",
+            "1": "post demo dulu wkwk",
+            "2": "ping lu ke server east coast berapa",
+            "3": "kita mungkin butuh cadangan, ntar malem masuk channel kita",
+            "4": "dari 1.3 masih lf clan? mencurigakan",
+            "5": "up, pernah mix bareng dia, aimnya lumayan"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] rekrut",
+            "post": "{{clan}} nyari awper. 16+, wajib mic, harus bisa 3 malem seminggu. tryout di server kita, pm gw"
+          },
+          "1": {
+            "title": "[{{tag}}] butuh orang ke-5 buat musim ini",
+            "post": "satu orang kita ilang gara2 pacarnya jadi butuh cepet. rifler, aim lumayan, ga drama. kita scrim hampir tiap malem"
+          },
+          "2": {
+            "title": "tryout {{clan}} weekend ini",
+            "post": "tryout terbuka sabtu minggu. bawa cfg sendiri, jangan telat. kalo tryout aja ga dateng mending ga usah"
+          },
+          "3": {
+            "title": "[{{tag}}] LF entry fragger",
+            "post": "butuh orang yg beneran mau masuk duluan. lurker kita udah kebanyakan wkwk. tulis umur, ping, sama malem apa aja bisa main"
+          },
+          "re": {
+            "0": "udah pm",
+            "1": "batas umurnya beneran berapa sih, gw 15 tapi dewasa kok",
+            "2": "3 malem itu berapa malem",
+            "3": "ilang gara2 pacar, klasik",
+            "4": "harus pake mic ato ngetik cepet cukup",
+            "5": "up buat clan bagus, mereka beneran dateng"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim malem ini 5v5 {{map}}",
+            "post": "[{{tag}}] LF scrim malem ini jam 9, 5v5 {{map}}, server kita, hltv nyala. yg bales duluan dapet"
+          },
+          "1": {
+            "title": "[{{tag}}] LF scrim minggu ini",
+            "post": "nyari scrim malem apa aja minggu ini. kita main {{map}} sama {{map2}}, map lain juga bisa. add kita di irc"
+          },
+          "2": {
+            "title": "butuh scrim SEKARANG",
+            "post": "5 orang on, server siap, {{map}}. ada yg mau? mix juga gpp, yg penting 5 orang"
+          },
+          "3": {
+            "title": "[{{tag}}] jadwal scrim",
+            "post": "booking scrim buat dua minggu ke depan. senin, rabu, kamis kosong. prefer {{map2}}, knife buat pilih side"
+          },
+          "re": {
+            "0": "kita ikut, otw ke channel lu",
+            "1": "ip nya brp",
+            "2": "bisa jam 10, jam 9 ga bisa",
+            "3": "ff on ato off?",
+            "4": "kita main tapi jangan {{map}}, apa aja asal bukan {{map}}",
+            "5": "minggu lalu scrim sama mereka, orangnya asik, servernya agak lag sih"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "tim terbaik di {{league}} sekarang siapa?",
+            "post": "jawab jujur aja, ga boleh vote clan sendiri"
+          },
+          "1": {
+            "title": "power ranking, gas",
+            "post": "post top 3 {{league}} musim ini. gw duluan: {{top}} pertama, sisanya rebutan kedua"
+          },
+          "2": {
+            "title": "poll: siapa juara {{league}} musim ini",
+            "post": "vote di thread, gw itung jumat. ga boleh pake akun kloningan [{{topTag}}] wkwk"
+          },
+          "re": {
+            "0": "{{pick}}, jauh",
+            "1": "{{pick}} kalo lan, kalo online siapa aja",
+            "2": "{{pick}} kalo awpernya dateng",
+            "3": "semua bilang {{top}} tapi mereka belom ketemu tim bagus",
+            "4": "{{pick}}. thread ga guna, klasemen kan ada",
+            "5": "kuda hitam: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "post sens kalian",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. sens rendah atau pulang aja"
+          },
+          "1": {
+            "title": "thread rate (baca dulu sebelum nanya kenapa lag)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. kalo pake 56k, rate 4500 terus berdoa"
+          },
+          "2": {
+            "title": "warna crosshair paling bagus?",
+            "post": "udah 2 taun pake hijau default. kepikiran ganti cyan. ngaruh ga sih atau cuma perasaan gw"
+          },
+          "3": {
+            "title": "CRT atau LCD buat cs?",
+            "post": "bokap mau beli LCD. 100hz di CRT emang segitu pentingnya atau mitos doang"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. ga bakal ganti",
+            "1": "cl_updaterate 101 pake 56k wkwk semoga beruntung",
+            "2": "CRT. LCD ghosting parah, jarak jauh ga keliatan apa2",
+            "3": "yg sens tinggi semuanya jagoan pub, buktiin gw salah",
+            "4": "{{sens}}, m_filter 0, no accel. sama2",
+            "5": "warna crosshair ga ngaruh, tangannya yg ngaruh"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "gimana caranya aim jadi bagus??",
+            "post": "gw mati terus sama semua orang di {{league}}, di pub juga. ada tips? gw latihan di fy_iceworld"
+          },
+          "1": {
+            "title": "pertanyaan noob: 'lo3' itu apa",
+            "post": "semua ngetik lo3 sebelum match terus server restart 3 kali. kenapa"
+          },
+          "2": {
+            "title": "kok ping kalian bisa rendah gitu",
+            "post": "gw 80-120 di semua server. ini gara2 dsl gw atau pc gw. gw punya 56k cadangan wkwk"
+          },
+          "3": {
+            "title": "crouch jump bug ya?",
+            "post": "kadang gw bisa naik box di mid dust2 kadang ga. servernya atau gw"
+          },
+          "re": {
+            "0": "server deathmatch + map aim tiap hari. ga ada jalan pintas",
+            "1": "lo3 = live on 3. restart biar semua siap. selamat datang :)",
+            "2": "elu",
+            "3": "tombol search ada buat apa",
+            "4": "tutup kazaa pas main",
+            "5": "baik2 sama anak baru, kita semua pernah cupu. kecuali gw"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "server {{slots}} slot murah buat clan",
+            "post": "{{slots}} slot, 100 tick, udah termasuk slot hltv. {{price}} sebulan. pm gw buat trial gratis seminggu"
+          },
+          "1": {
+            "title": "[{{tag}}] server publik udah on",
+            "post": "main di pub {{slots}} slot kita, {{map}} 24/7, admin on hampir tiap malem, budak awp dilarang"
+          },
+          "2": {
+            "title": "server disewain, admin bisa nego",
+            "post": "nyewain server {{slots}} slot kita tiap malem hari biasa, {{price}} sebulan, ada ftp, hltv. di datacenter beneran, bukan di kolong kasur gw"
+          },
+          "re": {
+            "0": "udah gw ping, 35 dari sini. mantap",
+            "1": "{{price}} kemahalan, gw bayar setengahnya",
+            "2": "ada hltv buat match ga",
+            "3": "kalo donasi dapet admin ga",
+            "4": "semalem main di situ, choke parah sekitar jam 11"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix malem ini jam 9",
+            "post": "mix di server kita malem ini, butuh 6 lagi. {{map}} sama map yg menang vote. no pemain cabutan, no jagoan pub"
+          },
+          "1": {
+            "title": "malam PUG kamis",
+            "post": "pug mingguan, kapten milih, tim jadi sebelum jam 9. daftar di thread"
+          },
+          "2": {
+            "title": "mix tengah malem ada yg mau",
+            "post": "ga bisa tidur, server nyala, {{map}}. sini"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 kalo bukan {{map}}",
+            "2": "+1, gw ajak adek gw",
+            "3": "ga bisa, besok sekolah",
+            "4": "mix kemaren 4v6 sejam, tolong lebih rapi ngaturnya"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "kenapa {{map}} masih ada di map pool",
+            "post": "map paling berat sebelah ke CT sepanjang masa. hapus, balikin {{map2}}"
+          },
+          "1": {
+            "title": "map pool musim depan",
+            "post": "admin tolong, {{map2}} lebih banyak, {{map}} dikurangin. kita semua tau kalo vote juga dust2 yg menang"
+          },
+          "2": {
+            "title": "{{map}} rusak dan semua orang tau",
+            "post": "spot boost di mana2, satu smoke nahan satu tim. siapa sih yg milih"
+          },
+          "re": {
+            "0": "{{map}} gpp, tim lu aja yg ga bisa execute",
+            "1": "{{map2}} lebih parah dan lu tau itu",
+            "2": "dust2 semusim, beres",
+            "3": "ga bakal diganti, adminnya sibuk",
+            "4": "+1 hapus {{map}}",
+            "5": "belajar smoke sana"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN party sabtu ini",
+            "post": "di rumah gw, 12 tempat, bawa pc sendiri sama colokan. nyokap bikin gorengan"
+          },
+          "1": {
+            "title": "ada yg ke LAN gede bulan depan?",
+            "post": "kepikiran berangkat bareng clan. siapa yg angkut CRT, gw ga mau lagi"
+          },
+          "2": {
+            "title": "turnamen warnet",
+            "post": "warnet di tengah kota bikin turnamen 5v5, daftar 20 ribu, juaranya dapet VGA. siapa ikut"
+          },
+          "re": {
+            "0": "gw bawa CRT 19 inch, butuh dua orang buat ngangkat",
+            "1": "gorengan = gw ikut",
+            "2": "LAN kemaren ada yg kesandung kabel switch pas final",
+            "3": "ortu bilang liat nanti, artinya ga",
+            "4": "di LAN ketauan siapa yg beneran jago"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] situs baru udah on!",
+            "post": "{{clan}} akhirnya punya situs beneran. news, roster, demo. isi guestbook ya, yg nge-flame bakal dihapus"
+          },
+          "1": {
+            "title": "cek layout baru kita",
+            "post": "seharian weekend ngurusin situs [{{tag}}]. intro flash segera hadir. kasih pendapat (yg sopan)"
+          },
+          "2": {
+            "title": "[{{tag}}] situs pindah",
+            "post": "kita pindah host, yg lama mati. update bookmark kalian dan tambahin kita di halaman link"
+          },
+          "re": {
+            "0": "intro flash wkwk",
+            "1": "situsnya bagus, tapi musiknya autoplay",
+            "2": "udah isi guestbook",
+            "3": "geocities nelpon tuh, minta template-nya balik",
+            "4": "pasang link kita, ntar kita pasang link lu"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] dapet sponsor?",
+            "post": "denger2 {{sClan}} lagi ngobrol sama toko komputer lokal. minimal mousepad sama kaos gratis. enak bener"
+          },
+          "1": {
+            "title": "gosip sponsor",
+            "post": "katanya [{{sTag}}] udah ada sponsor hardware kalo musim ini naik divisi. ada yg tau lebih"
+          },
+          "2": {
+            "title": "gimana sih caranya dapet sponsor",
+            "post": "katanya [{{sTag}}] sekarang punya. tinggal email perusahaan doang apa gimana"
+          },
+          "re": {
+            "0": "itu kupon diskon 10%, santai",
+            "1": "di liga ini dapet headset gratis udah dihitung sponsor wkwk",
+            "2": "ikut seneng, mereka pantes",
+            "3": "liat aja minggu depan mereka kalah",
+            "4": "om gw punya toko komputer di Mangga Dua, mau disponsorin sama orang namanya Pak Gatot?"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "[{{usTag}}] bisa naik?",
+            "post": "{{us}} lagi bagus musim ini. bisa naik ke {{up}} atau keok di playoff?"
+          },
+          "1": {
+            "title": "siapa naik ke {{up}} musim ini",
+            "post": "[{{usTag}}] sama {{other}} kayaknya favorit. ada yg lain punya peluang?"
+          },
+          "2": {
+            "title": "[{{usTag}}] di {{up}} musim depan?",
+            "post": "kalo gini terus mereka cabut. sampai ketemu di {{up}}"
+          },
+          "re": {
+            "0": "keok. tiap kali",
+            "1": "di {{up}} bakal dibantai, bedanya jauh",
+            "2": "mereka beneran jago, nonton match terakhir mereka di hltv",
+            "3": "playoff itu beda cerita",
+            "4": "naik aja sana biar yg lain ada kesempatan"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] minggu depan",
+            "post": "menang gratis. ketemu di server, bawa tisu"
+          },
+          "1": {
+            "title": "prediksi [{{tag}}] vs [{{usTag}}]",
+            "post": "{{win}}-3. dan 3 itu ronde eco yg kita buang buat iseng"
+          },
+          "2": {
+            "title": "{{us}} overrated",
+            "post": "belom ngalahin siapa2. liat aja nanti pas ketemu tim beneran"
+          },
+          "3": {
+            "title": "ada yg bilangin [{{usTag}}]",
+            "post": "ping server lu lawak, awper lu juga. ketemu minggu depan"
+          },
+          "re": {
+            "0": "omongan gede buat tim yg minggu lalu kalah sama tim mix",
+            "1": "screenshot thread ini",
+            "2": "makanya jangan posting sebelum match",
+            "3": "wkwk mulai deh",
+            "4": "[{{usTag}}] baca forum ini aja ngga",
+            "5": "gelar tikar.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] pake pemain cabutan",
+            "post": "orang ke-5 mereka semalem ga ada di roster. main di divisi atas, semua tau. admin?"
+          },
+          "1": {
+            "title": "pemain cabutan di {{league}}?",
+            "post": "[{{fwTag}}] dateng bawa orang yg ga pernah ada yg liat, dapet 30 kill lawan kita. iya deh."
+          },
+          "2": {
+            "title": "cek roster {{fw}} dong",
+            "post": "admin bisa cek siapa yg main buat [{{fwTag}}] lawan kita? nama baru, aim gila, \"cuma temen\". oke"
+          },
+          "re": {
+            "0": "atau lu emang kalah aja wkwk",
+            "1": "itu sepupunya, baru main",
+            "2": "post demonya atau berhenti nangis",
+            "3": "admin juga ga pernah ngecek",
+            "4": "kayaknya tiap tim yg ngalahin lu pake pemain cabutan"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] di {{fmap}}. game bagus, makasih udah dateng tepat waktu"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} di {{fmap}}",
+            "post": "{{fws}}-{{fls}}. awper kita lagi on fire, demo nyusul di situs kita"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo udah up, {{fmap}}. ada yg nanya gimana execute B kita, nih"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, rematch?",
+            "2": "{{fmap}} mah untung2an",
+            "3": "mantap, liat di hltv",
+            "4": "ronde eco mereka lawak"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} di {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] absen vs [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] kalah WO vs [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} lagi on fire di {{map}}, makasih buat gamenya",
+            "1": "{{ws}}-{{ls}}, match bagus. makasih buat semua yg nonton",
+            "2": "gg wp. {{map}} sekarang map kita, sori ga sori",
+            "3": "game bagus [{{lTag}}], lebih ketat dari skornya. demo di situs kita",
+            "4": "{{star}} gendong tim, sisanya cuma nonton. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, seri. ga ada yg seneng, tetep gg",
+            "1": "seri di {{map}}. rematch jadi scrim kapan aja"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] tidak hadir. Menang WO untuk [{{wTag}}]. Aturan tetap aturan.",
+            "1": "Admin: [{{lTag}}] tidak hadir setelah 15 menit. [{{wTag}}] dinyatakan menang."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] keluar di tengah match. Itu dihitung kalah WO, [{{wTag}}] menang.",
+            "1": "Admin: [{{lTag}}] tidak menyelesaikan match. Menang WO untuk [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "udah gw bilang {{map}} punya kita",
+              "3": "{{star}} MVP",
+              "4": "match bagus, entry lu ngeselin wkwk",
+              "5": "next."
+            },
+            "gg": {
+              "0": "gg wp, kalian pantes menang",
+              "1": "gg, kita bales pas rematch",
+              "2": "gg. ronde eco yg bikin kita kalah",
+              "3": "gg, {{star}} ga masuk akal"
+            },
+            "salty": {
+              "0": "lag. server lu di kolong kasur",
+              "1": "gg deh. kita main pake 2 cadangan",
+              "2": "setengah tim kita pake 56k, ga ngaruh",
+              "3": "camping yg bagus",
+              "4": "{{map}} map lawak, rematch di map beneran"
+            },
+            "crowd": {
+              "0": "nonton di hltv, ronde pistol itu gila",
+              "1": "tipis, gg dua2nya",
+              "2": "ngakak liat skornya",
+              "3": "ada demo? pengen liat clutch itu",
+              "4": "[{{wTag}}] keliatan kuat musim ini",
+              "5": "musim lalu usaha kayak gini ke mana"
+            },
+            "streakWon": {
+              "0": "[{{sTag}}] udah {{streak}} kali menang beruntun. ada yg bisa stop mereka",
+              "1": "[{{sTag}}] menang {{streak}} kali berturut-turut, siapa selanjutnya",
+              "2": "{{streak}} kali beruntun. sekarang mereka beneran jago?"
+            },
+            "streakLost": {
+              "0": "[{{sTag}}] kalah {{streak}} kali beruntun, musim yg berat",
+              "1": "[{{sTag}}] lagi susah banget menang"
+            },
+            "ringer": {
+              "0": "{{star}} siapa? ga pernah liat nama itu di {{league}}. cabutan nih",
+              "1": "cabutan yg bagus",
+              "2": "{{star}} pasti bukan akun kloningan dari divisi atas, iya iya"
+            },
+            "free": {
+              "0": "kita udah di server jam 9 teng. menang gratis deh",
+              "1": "nunggu 20 menit sia2",
+              "2": "gg ga dateng"
+            },
+            "dispute": {
+              "0": "server kita crash dan kita udah minta jadwal ulang. cek pm lu admin",
+              "1": "setengah tim kita mati lampu, udah kita post sebelum match",
+              "2": "nunggu 5 menit aja ga mau. berkelas"
+            },
+            "sorry": {
+              "0": "sori guys, ga dapet 5 orang. rematch jadi scrim?",
+              "1": "salah kita. ga bakal keulang",
+              "2": "ada urusan di dunia nyata, sori [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: kekalahan WO tetap berlaku. Permintaan jadwal ulang diajukan 24 jam sebelumnya, ada di aturan.",
+              "1": "Admin: thread dikunci. Lanjutkan lewat PM."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] menyambut {{name}}",
+              "post": "sambut {{name}} di {{us}}. tryout lancar, match pertama minggu depan"
+            },
+            "1": {
+              "title": "update roster: {{name}} gabung [{{usTag}}]",
+              "post": "{{name}} masuk. kita butuh orang yg mau ngomong di vent, sekarang dapet yg ga bisa berhenti ngomong"
+            },
+            "2": {
+              "title": "member baru",
+              "post": "[{{usTag}}] ngerekrut {{name}}. scrim welcome"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} keluar dari [{{usTag}}]",
+              "post": "{{name}} udah ga sama kita lagi. ga ada drama, good luck di luar sana"
+            },
+            "1": {
+              "title": "perubahan roster",
+              "post": "{{name}} dan [{{usTag}}] jalan masing2. kita lagi nyari pengganti"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "clan baru: {{us}} [{{usTag}}]",
+              "post": "halo semua, kita baru di {{league}}: {{names}}. kita scrim hampir tiap malem, add kita di irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] dateng",
+              "post": "{{us}} baru dibentuk. roster: {{names}}. jangan keras2 sama kita (keras aja)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "welcome",
+              "1": "rekrutan bagus",
+              "2": "gl musim ini",
+              "3": "siapa? ga pernah denger"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "abis ini ke mana?",
+              "2": "udah ketebak"
+            },
+            "newClan": {
+              "0": "selamat datang di {{league}}",
+              "1": "scrim sama kita kapan2",
+              "2": "clan baru lagi, asik. ketemu di server"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: jadwal musim baru sudah keluar",
+            "post": "Jadwal sudah keluar. MR{{mr}}, 5v5, tidak hadir setelah 15 menit dihitung kalah WO, demo diserahkan jika diminta. glhf semuanya."
+          },
+          "1": {
+            "title": "{{league}} musim dimulai sekarang",
+            "post": "Jadwal pertandingan sudah diposting. Server match wajib punya slot HLTV. Tolong baca thread aturan sebelum bertanya."
+          },
+          "2": {
+            "title": "aturan musim + jadwal",
+            "post": "Aturan sama seperti musim lalu: MR{{mr}}, knife untuk pilih side, ff on, tanpa script. Laporkan hasil di forum ini."
+          },
+          "re": {
+            "0": "glhf semua",
+            "1": "boleh ganti tag di tengah musim?",
+            "2": "playoff mulai kapan",
+            "3": "{{map}} di minggu 1, mantap",
+            "4": "siapa yg clannya masih idup dari musim lalu wkwk"
+          }
+        }
       }
     },
     "news": {
