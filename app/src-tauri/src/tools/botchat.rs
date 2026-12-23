@@ -266,7 +266,7 @@ const GROUPS: &[(&str, &[&str])] = &[
     ("micSpam", &["mic spammers (gm_botvoice: a bot playing music or spamming a clip on the mic, the hldj / hlss"]),
     ("unlucky", &["in the way", "a whiffed spray: ten shots, nothing hit (said once out of the fight)"]),
     ("hackers", &["hackers"]),
-    ("modes", &["gun game: someone is on the knife (the last level)"]),
+    ("modes", &["gun game: someone is on the knife (the last level)", "the mode's own talk"]),
     ("person", &["a person's kill, said by a teammate", "how a person plays"]),
     ("callouts", &["spotted: what a bot first sees this round (team chat)", "callouts (dead, to the team)", "callouts from people (\"two long\", \"awp mid\", \"they are b\")"]),
     ("drops", &["drops (gm_botfun)", "drops when broke"]),
