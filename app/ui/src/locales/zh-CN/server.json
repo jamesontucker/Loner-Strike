@@ -569,8 +569,10 @@
     "unknownServer": "未知的服务器。"
   },
   "game": {
-    "adminBack": "AMX Mod X 的管理插件被关掉了，所以你在自己的游戏里没有房主权限。已重新打开。请重启地图。",
+    "adminBack": "plugins.ini 里缺了 AMX Mod X 的管理插件，所以你在自己的游戏里没有房主权限。已重新加上。请重启地图。",
+    "cantRead": "读不了 {{file}}，所以里面什么都没改：{{error}}",
     "ownerBack": "你已经不是自己游戏的房主了（users.ini 丢了房主那一行）。已放回去。请重启地图。",
+    "ownerFine": "什么都没缺：users.ini 有房主那一行，plugins.ini 也加载了管理插件。",
     "offline": "没有加载游戏。请在“开始游戏”里启动一局。",
     "serverUsingGamesPort": "服务器“{{name}}”占用了你游戏的端口（{{port}}）。停止它才能用你的游戏开服。",
     "theGameIsRunningBut": "游戏在运行，但 Loner-Strike 在游戏里没有响应。重启地图；如果没用，打开“模组”并点“修复”。"

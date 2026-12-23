@@ -4,6 +4,8 @@
 //    rule for Loner-Strike alone doesn't let through).
 //  - another bot brain or a bot pack's files in the player's game (a "25th anniversary bots" pack):
 //    Play and Mods say what it means, and the buttons put Loner-Strike's back.
+//  - no owner rights in your own game after a reinstall: Play says why; only what's missing has a
+//    button (POST /api/setup/owner-rights); a line the player switched off is only explained.
 //   npx playwright test -c tests/fixes200.config.ts        (LS_SHOTS=<folder>: pictures too)
 import { expect, test, type Page } from "@playwright/test";
 import { open } from "./app-fakes";
@@ -57,7 +59,7 @@ for (const [os, code, text] of SAYS) {
 }
 
 const FOREIGN = { brain: true, files: ["BotProfile.db", "BotChatter.db"] };
-const appWith = (foreign: object | null) => ({ version: "2.0.0", update: null, game: { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed: ["core", "foundation"], foreign_bots: foreign }, bots: 9, lastmap: "de_dust2" });
+const appWith = (foreign: object | null, owner: object | null = null) => ({ version: "2.0.0", update: null, game: { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed: ["core", "foundation"], foreign_bots: foreign, owner_rights: owner }, bots: 9, lastmap: "de_dust2" });
 
 test("Play says another bot brain and a bot pack's files are in, and puts Loner-Strike's back", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.careerHint", "1"));
@@ -107,4 +109,40 @@ test("Mods says it too, and nothing is said when all is Loner-Strike's", async (
   await page.reload();
   await expect(page.getByText("Repair Loner-Strike", { exact: true })).toBeVisible();
   await expect(page.locator("[data-foreign]")).toHaveCount(0);
+});
+
+test("Play says the host lost their owner rights, and puts back only what's missing", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ls.careerHint", "1"));
+  const posts: [string, Record<string, unknown>][] = [];
+  let owner: object | null = { users: "missing", admin: "missing" };
+  const { errors } = await open(page, {
+    section: "play", posts,
+    handle: (path) => {
+      if (path === "/api/app") return appWith(null, owner);
+      if (path === "/api/setup/owner-rights") return { ok: true, message: "You weren't the owner in your own game any more (users.ini had lost its owner line). Put it back. Restart the map." };
+      return undefined;
+    },
+  });
+  const box = page.locator('[data-foreign="owner"]');
+  await expect(box).toContainText("You may not be the owner in your own game.");
+  await expect(box).toContainText('no owner line for the host ("loopback")');
+  await expect(box).toContainText("admin.amxx");
+  await expect(box).toContainText("the file is backed up first");
+  await shot(page, "play-owner");
+  owner = null;
+  await box.getByRole("button", { name: "Put back my owner rights" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Put it back. Restart the map." })).toBeVisible();
+  await expect(box).toHaveCount(0);
+  expect(posts.filter(([p]) => p === "/api/setup/owner-rights")).toEqual([["/api/setup/owner-rights", { hl: "/fake", game: "cstrike" }]]);
+  expect(errors).toEqual([]);
+});
+
+test("a line the player switched off is explained, with no button", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ls.careerHint", "1"));
+  await open(page, { section: "play", handle: (path) => (path === "/api/app" ? appWith(null, { users: "changed", admin: "off" }) : undefined) });
+  const box = page.locator('[data-foreign="owner"]');
+  await expect(box).toContainText("changed by hand, so Loner-Strike leaves it alone");
+  await expect(box).toContainText("Remove the ; in addons/amxmodx/configs/plugins.ini");
+  await expect(box.getByRole("button")).toHaveCount(0);
+  await shot(page, "play-owner-theirs");
 });

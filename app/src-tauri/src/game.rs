@@ -462,48 +462,53 @@ fn plain_check(name: &str) -> String {
 /// "loopback" and is matched by that (d: by IP, e: no password), with every one of Owner's flags.
 pub const LOOPBACK_OWNER: &str = "\"loopback\" \"\" \"abcdefghijklmnopqrstu\" \"de\"";
 
-/// users.ini with the host's owner line put back (None: it's there already). In the player's own
-/// game that line is the only thing that makes them the game's owner (the menus check ADMIN_CFG); a
-/// reinstall or a hand edit can take it away, and setup never overwrites a users.ini. An active
-/// "loopback" line keeps its place and gets the flags it's missing; none (gone, or switched off
-/// with ;) gets the stock line at the end. Everything else stays as it is, line ends too.
-pub fn with_loopback_owner(users: &str) -> Option<String> {
+/// The host's line in the player's own users.ini: in their own game it's the only thing that makes
+/// them its owner (the menus check ADMIN_CFG); a reinstall or a hand edit can take it away, and
+/// setup never overwrites a users.ini.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OwnerLine {
+    /// an active "loopback" line with every owner flag, matched by IP with no password
+    Fine,
+    /// no "loopback" line at all, not even one switched off: the only case that's put back
+    Missing,
+    /// one the player changed (switched off with ;, other flags, a password): theirs, left alone
+    Changed,
+}
+
+/// The fields of a users.ini entry line ("name" "password" "flags" "auth"), if it is one.
+fn users_entry(line: &str) -> Option<[String; 4]> {
+    let parts: Vec<&str> = line.trim().split('"').collect();
+    // "loopback" "" "flags" "de": ["", loopback, " ", "", " ", flags, " ", de, ...]
+    (parts.len() >= 9 && parts[0].is_empty()).then(|| [parts[1].into(), parts[3].into(), parts[5].into(), parts[7].into()])
+}
+
+pub fn loopback_owner(users: &str) -> OwnerLine {
     let owner = crate::admins::Role::Owner.flags();
+    let loopback = |e: &Option<[String; 4]>| e.as_ref().is_some_and(|e| e[0].eq_ignore_ascii_case("loopback"));
+    let mut off = false;
+    for line in users.lines() {
+        let t = line.trim();
+        if t.starts_with(';') || t.starts_with("//") {
+            // (a line switched off: ;"loopback" ..., // "loopback" ...)
+            off |= loopback(&users_entry(t.trim_start_matches([';', '/', ' ', '\t'])));
+            continue;
+        }
+        let e = users_entry(t);
+        if let (true, Some(e)) = (loopback(&e), &e) {
+            let fine = owner.chars().all(|c| e[2].contains(c)) && e[3].contains('d') && e[3].contains('e') && e[1].is_empty();
+            return if fine { OwnerLine::Fine } else { OwnerLine::Changed };
+        }
+    }
+    if off { OwnerLine::Changed } else { OwnerLine::Missing }
+}
+
+/// users.ini with the host's owner line added at the end, only when there's none at all
+/// (loopback_owner Missing). Everything else stays as it is, line ends too.
+pub fn with_loopback_owner(users: &str) -> Option<String> {
+    if loopback_owner(users) != OwnerLine::Missing {
+        return None;
+    }
     let nl = if users.contains("\r\n") || users.is_empty() { "\r\n" } else { "\n" };
-    let mut found = false;
-    let mut changed = false;
-    let mut out = String::with_capacity(users.len() + 64);
-    for line in users.split_inclusive('\n') {
-        let body = line.trim_end_matches(['\r', '\n']);
-        let t = body.trim();
-        let parts: Vec<&str> = t.split('"').collect();
-        // "loopback" "" "flags" "de": ["", loopback, " ", "", " ", flags, " ", de, ...]
-        if found || t.starts_with(';') || t.starts_with("//") || parts.len() < 9 || !parts[0].is_empty() || !parts[1].eq_ignore_ascii_case("loopback") {
-            out.push_str(line);
-            continue;
-        }
-        found = true;
-        let missing: String = owner.chars().filter(|c| !parts[5].contains(*c)).collect();
-        let auth_ok = parts[7].contains('d') && parts[7].contains('e') && parts[3].is_empty();
-        if missing.is_empty() && auth_ok {
-            out.push_str(line);
-            continue;
-        }
-        changed = true;
-        let flags = format!("{}{missing}", parts[5]);
-        let auth = if auth_ok { parts[7].to_string() } else { "de".to_string() };
-        let mut fixed = format!("\"{}\" \"\" \"{flags}\" \"{auth}\"", parts[1]);
-        // (a comment after the fields stays)
-        let rest = parts[8..].join("\"");
-        if !rest.trim().is_empty() {
-            fixed.push_str(&rest);
-        }
-        out.push_str(&fixed);
-        out.push_str(&line[body.len()..]);
-    }
-    if found {
-        return changed.then_some(out);
-    }
     let mut out = users.to_string();
     if !out.is_empty() && !out.ends_with('\n') {
         out.push_str(nl);
@@ -512,19 +517,31 @@ pub fn with_loopback_owner(users: &str) -> Option<String> {
     Some(out)
 }
 
-/// plugins.ini with AMX Mod X's admin plugin on (None: it is: admin.amxx, or admin_sql.amxx in
-/// its place). A line switched off with ; is switched on again where it is; with none it goes in
-/// first, as in AMX Mod X's own plugins.ini (the admin base comes before every other plugin).
-pub fn with_admin_plugin(plugins: &str) -> Option<String> {
-    let on = Regex::new(r"(?mi)^[ \t]*admin(?:_sql)?\.amxx\b").unwrap();
-    if on.is_match(plugins) {
-        return None;
+/// AMX Mod X's admin plugin in plugins.ini (admin.amxx, or admin_sql.amxx in its place).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AdminPlugin {
+    On,
+    /// not there at all: the only case that's put back
+    Missing,
+    /// switched off with ; by the player: theirs, left alone
+    Off,
+}
+
+pub fn admin_plugin(plugins: &str) -> AdminPlugin {
+    if Regex::new(r"(?mi)^[ \t]*admin(?:_sql)?\.amxx\b").unwrap().is_match(plugins) {
+        AdminPlugin::On
+    } else if Regex::new(r"(?mi)^[ \t]*;[ \t;]*admin(?:_sql)?\.amxx\b").unwrap().is_match(plugins) {
+        AdminPlugin::Off
+    } else {
+        AdminPlugin::Missing
     }
-    let off = Regex::new(r"(?mi)^[ \t]*;[ \t;]*(admin\.amxx\b)").unwrap();
-    if let Some(m) = off.captures(plugins) {
-        let whole = m.get(0).unwrap();
-        let name = m.get(1).unwrap();
-        return Some(format!("{}{}", &plugins[..whole.start()], &plugins[name.start()..]));
+}
+
+/// plugins.ini with AMX Mod X's admin plugin added, only when it isn't there at all (admin_plugin
+/// Missing): first, as in AMX Mod X's own plugins.ini (the admin base comes before every other plugin).
+pub fn with_admin_plugin(plugins: &str) -> Option<String> {
+    if admin_plugin(plugins) != AdminPlugin::Missing {
+        return None;
     }
     let nl = if plugins.contains("\r\n") || plugins.is_empty() { "\r\n" } else { "\n" };
     let line = format!("admin.amxx\t\t; admin base (required for any admin-related){nl}");
@@ -548,9 +565,78 @@ pub fn with_admin_plugin(plugins: &str) -> Option<String> {
     Some(out)
 }
 
+/// The host's owner rights in the player's own game, as the app and /api/health say them: None
+/// when all is well (or AMX Mod X isn't there), else {users, admin}: "missing" (POST
+/// /api/setup/owner-rights puts it back), "changed" / "off" (the player's edit, left alone), or
+/// "unreadable" (users.ini couldn't be read: nothing is said about it, nothing changed).
+pub fn owner_rights(cz: &Path) -> Option<Value> {
+    let cfg = cz.join("addons/amxmodx/configs");
+    if !cfg.is_dir() {
+        return None;
+    }
+    let users = match sys::read_latin1_for_change(&cfg.join("users.ini")) {
+        Ok(t) => match loopback_owner(&t) {
+            OwnerLine::Fine => Value::Null,
+            OwnerLine::Missing => json!("missing"),
+            OwnerLine::Changed => json!("changed"),
+        },
+        Err(_) => json!("unreadable"),
+    };
+    // (no plugins.ini at all: AMX Mod X loads nothing, setup's Repair is the fix, not this)
+    let admin = match sys::read_latin1(&cfg.join("plugins.ini")) {
+        Ok(t) => match admin_plugin(&t) {
+            AdminPlugin::On => Value::Null,
+            AdminPlugin::Missing => json!("missing"),
+            AdminPlugin::Off => json!("off"),
+        },
+        Err(_) => Value::Null,
+    };
+    (!users.is_null() || !admin.is_null()).then(|| json!({"users": users, "admin": admin}))
+}
+
+/// Puts back the host's owner rights in the player's own game (POST /api/setup/owner-rights, the
+/// app window only): the "loopback" line in users.ini and admin.amxx in plugins.ini, each only
+/// when it's missing altogether. A line the player switched off or changed stays as it is; each
+/// file is backed up next to itself first; a file that can't be read is never written. What was
+/// put back (empty: nothing was missing).
+pub fn put_back_owner(cz: &Path) -> Result<Vec<String>, String> {
+    let cfg = cz.join("addons/amxmodx/configs");
+    let mut fixed = Vec::new();
+    let cant = |file: &str, e: std::io::Error| crate::i18n::Msg::new("game.cantRead", "Couldn't read {{file}}, so nothing in it was changed: {{error}}").arg("file", file).arg("error", e.to_string()).en();
+    {
+        // (the Admins page writes users.ini too: one change at a time)
+        let _l = crate::admins::LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let users = cfg.join("users.ini");
+        let text = sys::read_latin1_for_change(&users).map_err(|e| cant("users.ini", e))?;
+        if let Some(new) = with_loopback_owner(&text) {
+            if users.exists() {
+                sys::write_secret_latin1(&cfg.join(format!("users.ini.before-owner-{}", sys::stamp())), &text).map_err(|e| e.to_string())?;
+            }
+            sys::make_writable(&users);
+            sys::write_secret_latin1(&users, &new).map_err(|e| e.to_string())?;
+            fixed.push(crate::i18n::Msg::new("game.ownerBack", "You weren't the owner in your own game any more (users.ini had lost its owner line). Put it back. Restart the map.").en());
+        }
+    }
+    let pl = cfg.join("plugins.ini");
+    match sys::read_latin1(&pl) {
+        Ok(text) => {
+            if let Some(new) = with_admin_plugin(&text) {
+                sys::write_latin1(&cfg.join(format!("plugins.ini.before-owner-{}", sys::stamp())), &text).map_err(|e| e.to_string())?;
+                sys::make_writable(&pl);
+                sys::write_latin1_atomic(&pl, &new).map_err(|e| e.to_string())?;
+                fixed.push(crate::i18n::Msg::new("game.adminBack", "AMX Mod X's admin plugin was missing from plugins.ini, so you had no owner rights in your own game. Added it back. Restart the map.").en());
+            }
+        }
+        // (none at all: nothing loads, and that's setup's Repair, not this)
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => return Err(cant("plugins.ini", e)),
+    }
+    Ok(fixed)
+}
+
 /// The health check: {"ok", "checks": [{"name", "ok", "detail", "warning"?}], "fixed": [...]}.
-/// `own`: the player's own game (not a server): the host's owner rights are checked (and put back
-/// with `repair`), and another bot brain or bot pack is warned about (never changed here).
+/// `own`: the player's own game (not a server): the host's owner rights are checked, and another bot
+/// brain or bot pack is warned about (neither is changed here: each has its own POST).
 pub fn health_check(cz: &Path, repair: bool, own: bool) -> Value {
     let mut checks: Vec<Value> = Vec::new();
     let mut fixed: Vec<String> = Vec::new();
@@ -624,39 +710,28 @@ pub fn health_check(cz: &Path, repair: bool, own: bool) -> Value {
         check("Game Mode Menu enabled", false, "");
     }
 
-    // the host's owner rights in their own game: the "loopback" line, and the admin plugin that reads it
-    // (a server's owners are its Admins page's, servers.rs ensure_owner)
-    if own && am.join("configs").is_dir() {
-        let users = am.join("configs/users.ini");
-        let text = sys::read_latin1(&users).unwrap_or_default();
-        match with_loopback_owner(&text) {
+    // the host's owner rights in their own game: the "loopback" line, and the admin plugin that reads
+    // it. Only said here (a GET that helpers, the phone and MCP reach mustn't change who's admin):
+    // POST /api/setup/owner-rights puts back what's missing. (A server's owners are its Admins
+    // page's, servers.rs ensure_owner.)
+    if let Some(r) = own.then(|| owner_rights(cz)).flatten() {
+        const FIX: &str = "POST /api/setup/owner-rights {hl, game} puts it back (Play shows the button; the file is backed up first)";
+        match r["users"].as_str() {
+            Some("missing") => check("Owner rights in your own game", false, &format!("users.ini has no \"loopback\" owner line: {FIX}")),
+            Some("unreadable") => check("Owner rights in your own game", false, "users.ini can't be read, so it isn't changed"),
+            Some(_) => warnings.push(json!({"name": "Owner rights in your own game", "ok": false, "warning": true,
+                "detail": "users.ini's \"loopback\" line is switched off or isn't the stock owner line (flags abcdefghijklmnopqrstu, auth de, no password): changed by hand, so it's left as it is"})),
             None => check("Owner rights in your own game", true, ""),
-            Some(new) if repair => {
-                sys::make_writable(&users);
-                if sys::write_secret_latin1(&users, &new).is_ok() {
-                    fixed.push(crate::i18n::Msg::new("game.ownerBack", "You weren't the owner in your own game any more (users.ini had lost its owner line). Put it back. Restart the map.").en());
-                    check("Owner rights in your own game", true, "repaired");
-                } else {
-                    check("Owner rights in your own game", false, "users.ini has no \"loopback\" owner line");
-                }
-            }
-            Some(_) => check("Owner rights in your own game", false, "users.ini has no \"loopback\" owner line"),
         }
-        // (read again: the Game Mode Menu's line may have just gone in)
-        let pl_now = sys::read_latin1(&pl_ini).unwrap_or_default();
-        match with_admin_plugin(&pl_now) {
+        match r["admin"].as_str() {
+            Some("missing") => check("AMX Mod X admin plugin enabled", false, &format!("admin.amxx isn't in plugins.ini: {FIX}")),
+            Some(_) => warnings.push(json!({"name": "AMX Mod X admin plugin enabled", "ok": false, "warning": true,
+                "detail": "admin.amxx is switched off with ; in plugins.ini: changed by hand, so it's left as it is"})),
             None => check("AMX Mod X admin plugin enabled", true, ""),
-            Some(new) if repair && !pl_now.is_empty() => {
-                sys::make_writable(&pl_ini);
-                if sys::write_latin1_atomic(&pl_ini, &new).is_ok() {
-                    fixed.push(crate::i18n::Msg::new("game.adminBack", "AMX Mod X's admin plugin was switched off, so you had no owner rights in your own game. Switched it back on. Restart the map.").en());
-                    check("AMX Mod X admin plugin enabled", true, "repaired");
-                } else {
-                    check("AMX Mod X admin plugin enabled", false, "admin.amxx isn't in plugins.ini");
-                }
-            }
-            Some(_) => check("AMX Mod X admin plugin enabled", false, "admin.amxx isn't in plugins.ini"),
         }
+    } else if own && am.join("configs").is_dir() {
+        check("Owner rights in your own game", true, "");
+        check("AMX Mod X admin plugin enabled", true, "");
     }
 
     // another bot brain or a bot pack's files: said, never changed here (Play and Mods offer the fix)
@@ -762,85 +837,118 @@ mod tests {
     fn loopback_owner_line() {
         // the stock file: already fine, nothing changes
         let stock = "; AMX Mod X admins\r\n; \"STEAM_0:0:123456\" \"\" \"abcdefghijklmnopqrstu\" \"ce\"\r\n\r\n\"loopback\" \"\" \"abcdefghijklmnopqrstu\" \"de\"\r\n";
+        assert_eq!(loopback_owner(stock), OwnerLine::Fine);
         assert_eq!(with_loopback_owner(stock), None);
         // AMX Mod X 1.10's own has a v as well: still fine
         assert_eq!(with_loopback_owner("\"loopback\" \"\" \"abcdefghijklmnopqrstuv\" \"de\"\n"), None);
         // gone (the player's own entries and comments stay, CRLF kept)
         let mine = "; my admins\r\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\r\n";
+        assert_eq!(loopback_owner(mine), OwnerLine::Missing);
         let back = with_loopback_owner(mine).unwrap();
         assert_eq!(back, format!("{mine}{LOOPBACK_OWNER}\r\n"));
         assert_eq!(with_loopback_owner(&back), None, "once is enough");
         // no newline at the end, LF file: the line goes on a line of its own, LF
         assert_eq!(with_loopback_owner("; x\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"").unwrap(), format!("; x\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\n{LOOPBACK_OWNER}\n"));
-        // switched off with ; counts as gone: the comment stays, the line goes in
-        let off = "; \"loopback\" \"\" \"abcdefghijklmnopqrstu\" \"de\"\n";
-        assert_eq!(with_loopback_owner(off).unwrap(), format!("{off}{LOOPBACK_OWNER}\n"));
         // no file at all
         assert_eq!(with_loopback_owner("").unwrap(), format!("{LOOPBACK_OWNER}\r\n"));
-        // a loopback line with too few flags keeps its place and gets the missing ones
-        let weak = "; top\n\"loopback\" \"\" \"z\" \"de\" ; mine\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\n";
-        let got = with_loopback_owner(weak).unwrap();
-        assert_eq!(got, "; top\n\"loopback\" \"\" \"zabcdefghijklmnopqrstu\" \"de\" ; mine\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\n");
-        assert_eq!(with_loopback_owner(&got), None);
+        // an existing loopback entry is the player's: never changed or stripped, whatever it says
+        for theirs in [
+            "; \"loopback\" \"\" \"abcdefghijklmnopqrstu\" \"de\"\n",
+            "//\"loopback\" \"\" \"abcdefghijklmnopqrstu\" \"de\"\n",
+            "; top\n\"loopback\" \"\" \"z\" \"de\" ; mine\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\n",
+            "\"loopback\" \"secret\" \"abcdefghijklmnopqrstu\" \"a\"\n",
+            "\"LOOPBACK\" \"\" \"abc\" \"de\"\n",
+        ] {
+            assert_eq!(loopback_owner(theirs), OwnerLine::Changed, "{theirs}");
+            assert_eq!(with_loopback_owner(theirs), None, "{theirs}");
+        }
     }
 
     #[test]
     fn admin_plugin_line() {
         let stock = "; AMX Mod X plugins\r\n\r\n; Admin Base - Always one has to be activated\r\nadmin.amxx\t\t; admin base (required for any admin-related)\r\n;admin_sql.amxx\r\nadmincmd.amxx\r\n";
+        assert_eq!(admin_plugin(stock), AdminPlugin::On);
         assert_eq!(with_admin_plugin(stock), None, "already fine, nothing changes");
         assert_eq!(with_admin_plugin("admin_sql.amxx\nadmincmd.amxx\n"), None, "the SQL one in its place counts");
-        // switched off: on again where it is
-        let off = stock.replace("\r\nadmin.amxx\t", "\r\n;admin.amxx\t");
-        assert_eq!(with_admin_plugin(&off).unwrap(), stock);
-        assert_eq!(with_admin_plugin("; admin.amxx\nadmincmd.amxx\n").unwrap(), "admin.amxx\nadmincmd.amxx\n");
-        // gone: first, below the comments at the top; nothing else changes
-        let gone = "; plugins\r\n\r\nadmincmd.amxx\r\ngamemodes.amxx\t\t; Game Mode Menu\r\n";
+        // switched off by the player: reported, never switched back on
+        for off in ["; mine\r\n;admin.amxx\r\nadmincmd.amxx\r\n", "; admin.amxx\nadmincmd.amxx\n", ";;admin_sql.amxx\n"] {
+            assert_eq!(admin_plugin(off), AdminPlugin::Off, "{off}");
+            assert_eq!(with_admin_plugin(off), None, "{off}");
+        }
+        // gone altogether: first, below the comments at the top
+        let gone = "; AMX Mod X plugins\r\n\r\nadmincmd.amxx\r\ngamemodes.amxx\r\n";
+        assert_eq!(admin_plugin(gone), AdminPlugin::Missing);
         let back = with_admin_plugin(gone).unwrap();
-        assert_eq!(back, "; plugins\r\n\r\nadmin.amxx\t\t; admin base (required for any admin-related)\r\nadmincmd.amxx\r\ngamemodes.amxx\t\t; Game Mode Menu\r\n");
+        assert_eq!(back, "; AMX Mod X plugins\r\n\r\nadmin.amxx\t\t; admin base (required for any admin-related)\r\nadmincmd.amxx\r\ngamemodes.amxx\r\n");
         assert_eq!(with_admin_plugin(&back), None, "once is enough");
-        // (admincmd.amxx isn't the admin base)
-        assert!(with_admin_plugin("admincmd.amxx\n").is_some());
     }
 
     #[test]
-    fn health_puts_back_the_owner_in_the_own_game_only() {
+    fn owner_rights_are_said_by_health_and_put_back_only_by_hand() {
         let root = sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "health-owner-").unwrap();
         let cz = root.join("czero");
         for d in ["addons/metamod/dlls", "addons/amxmodx/dlls", "addons/amxmodx/plugins", "addons/amxmodx/configs"] {
             std::fs::create_dir_all(cz.join(d)).unwrap();
         }
-        let pl = cz.join("addons/amxmodx/configs/plugins.ini");
-        let users = cz.join("addons/amxmodx/configs/users.ini");
-        std::fs::write(&pl, "; mine\r\n;admin.amxx\r\nadmincmd.amxx\r\ngamemodes.amxx\r\n").unwrap();
+        let cfg = cz.join("addons/amxmodx/configs");
+        let (pl, users) = (cfg.join("plugins.ini"), cfg.join("users.ini"));
+        std::fs::write(&pl, "; mine\r\nadmincmd.amxx\r\ngamemodes.amxx\r\n").unwrap();
         std::fs::write(&users, "; mine\r\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\r\n").unwrap();
         let named = |h: &Value, n: &str| h["checks"].as_array().unwrap().iter().find(|c| c["name"] == n).cloned();
+        let files = || (std::fs::read(&users).unwrap(), std::fs::read(&pl).unwrap());
+        let backups = || std::fs::read_dir(&cfg).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().contains(".before-owner-")).count();
+        let start = files();
 
-        // a server's folder: not looked at, nothing written
+        // a server's folder: not looked at
         let h = health_check(&cz, true, false);
         assert!(named(&h, "Owner rights in your own game").is_none());
-        assert!(std::fs::read_to_string(&users).unwrap().ends_with("\"ce\"\r\n"));
-
-        // the own game, only checked: said, not changed
-        let h = health_check(&cz, false, true);
+        // the own game, even with repair (GET /api/health, the polls): said, never changed
+        let h = health_check(&cz, true, true);
         assert_eq!(named(&h, "Owner rights in your own game").unwrap()["ok"], false);
         assert_eq!(named(&h, "AMX Mod X admin plugin enabled").unwrap()["ok"], false);
-        assert!(!std::fs::read_to_string(&pl).unwrap().contains("\nadmin.amxx"));
-
-        // repaired: both back, the player's lines kept
-        let h = health_check(&cz, true, true);
-        assert_eq!(named(&h, "Owner rights in your own game").unwrap()["detail"], "repaired");
-        assert_eq!(named(&h, "AMX Mod X admin plugin enabled").unwrap()["detail"], "repaired");
-        assert_eq!(h["fixed"].as_array().unwrap().len(), 2, "{h}");
-        assert_eq!(std::fs::read_to_string(&users).unwrap(), format!("; mine\r\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\r\n{LOOPBACK_OWNER}\r\n"));
-        assert_eq!(std::fs::read_to_string(&pl).unwrap(), "; mine\r\nadmin.amxx\r\nadmincmd.amxx\r\ngamemodes.amxx\r\n");
-
-        // already fine: nothing changes
-        let before = (std::fs::read(&users).unwrap(), std::fs::read(&pl).unwrap());
-        let h = health_check(&cz, true, true);
         assert_eq!(h["fixed"].as_array().unwrap().len(), 0, "{h}");
+        assert_eq!(files(), start, "a health check writes nothing");
+        assert_eq!(owner_rights(&cz).unwrap(), json!({"users": "missing", "admin": "missing"}));
+
+        // put back by hand: both, the player's lines kept, each file backed up first
+        assert_eq!(put_back_owner(&cz).unwrap().len(), 2);
+        assert_eq!(std::fs::read_to_string(&users).unwrap(), format!("; mine\r\n\"STEAM_0:1:42\" \"\" \"bt\" \"ce\"\r\n{LOOPBACK_OWNER}\r\n"));
+        assert_eq!(std::fs::read_to_string(&pl).unwrap(), "; mine\r\nadmin.amxx\t\t; admin base (required for any admin-related)\r\nadmincmd.amxx\r\ngamemodes.amxx\r\n");
+        assert_eq!(backups(), 2);
+        assert_eq!(owner_rights(&cz), None);
+        let h = health_check(&cz, true, true);
         assert_eq!(named(&h, "Owner rights in your own game").unwrap()["ok"], true);
         assert_eq!(named(&h, "AMX Mod X admin plugin enabled").unwrap()["ok"], true);
-        assert_eq!((std::fs::read(&users).unwrap(), std::fs::read(&pl).unwrap()), before);
+
+        // already fine: nothing changes, no new backups
+        let before = files();
+        assert!(put_back_owner(&cz).unwrap().is_empty());
+        assert_eq!(files(), before);
+        assert_eq!(backups(), 2);
+
+        // the player's own edits: reported as warnings, left alone
+        std::fs::write(&users, "\"loopback\" \"pw\" \"bt\" \"a\"\r\n").unwrap();
+        std::fs::write(&pl, ";admin.amxx\r\ngamemodes.amxx\r\n").unwrap();
+        let theirs = files();
+        assert_eq!(owner_rights(&cz).unwrap(), json!({"users": "changed", "admin": "off"}));
+        let h = health_check(&cz, true, true);
+        assert_eq!(named(&h, "AMX Mod X admin plugin enabled").unwrap()["warning"], true);
+        assert_eq!(named(&h, "Owner rights in your own game").unwrap()["warning"], true);
+        assert!(put_back_owner(&cz).unwrap().is_empty());
+        assert_eq!(files(), theirs, "a commented admin.amxx and an existing loopback entry stay as they are");
+
+        // users.ini that can't be read (a folder in its place here): nothing written, said so
+        std::fs::remove_file(&users).unwrap();
+        std::fs::create_dir(&users).unwrap();
+        std::fs::write(&pl, "gamemodes.amxx\r\n").unwrap();
+        assert!(put_back_owner(&cz).unwrap_err().contains("users.ini"));
+        assert!(users.is_dir(), "not replaced");
+        assert_eq!(std::fs::read(&pl).unwrap(), b"gamemodes.amxx\r\n", "nothing else written either");
+        assert_eq!(owner_rights(&cz).unwrap()["users"], "unreadable");
+        // no users.ini at all: that's an empty one, and the line goes in
+        std::fs::remove_dir(&users).unwrap();
+        assert_eq!(put_back_owner(&cz).unwrap().len(), 2);
+        assert_eq!(std::fs::read_to_string(&users).unwrap(), format!("{LOOPBACK_OWNER}\r\n"));
         let _ = std::fs::remove_dir_all(&root);
     }
 }

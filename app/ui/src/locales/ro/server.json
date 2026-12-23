@@ -613,8 +613,10 @@
     "unknownServer": "Server necunoscut."
   },
   "game": {
-    "adminBack": "Pluginul de admin AMX Mod X era oprit, așa că nu aveai drepturi de proprietar în propriul joc. Pornit la loc. Repornește harta.",
+    "adminBack": "Pluginul de admin AMX Mod X lipsea din plugins.ini, așa că nu aveai drepturi de proprietar în propriul joc. Adăugat la loc. Repornește harta.",
+    "cantRead": "{{file}} n-a putut fi citit, așa că nu s-a schimbat nimic în el: {{error}}",
     "ownerBack": "Nu mai erai proprietarul propriului joc (users.ini își pierduse linia de proprietar). Pusă la loc. Repornește harta.",
+    "ownerFine": "Nu lipsea nimic: users.ini are linia de proprietar, iar plugins.ini încarcă pluginul de admin.",
     "offline": "Niciun joc încărcat. Pornește unul de pe pagina Joacă.",
     "serverUsingGamesPort": "Serverul „{{name}}” folosește portul jocului tău ({{port}}). Oprește-l ca să hostezi din jocul tău.",
     "theGameIsRunningBut": "Jocul rulează, dar Loner-Strike nu răspunde în el. Repornește harta; dacă nu ajută, deschide Moduri și apasă „Repară”."

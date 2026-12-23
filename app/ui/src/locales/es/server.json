@@ -613,8 +613,10 @@
     "unknownServer": "Servidor desconocido."
   },
   "game": {
-    "adminBack": "El plugin de administración de AMX Mod X estaba apagado, así que no tenías derechos de dueño en tu propio juego. Se volvió a encender. Reinicia el mapa.",
+    "adminBack": "Faltaba el plugin de administración de AMX Mod X en plugins.ini, así que no tenías derechos de dueño en tu propio juego. Se volvió a añadir. Reinicia el mapa.",
+    "cantRead": "No se pudo leer {{file}}, así que no se cambió nada en él: {{error}}",
     "ownerBack": "Ya no eras el dueño de tu propio juego (users.ini había perdido su línea de dueño). Se volvió a poner. Reinicia el mapa.",
+    "ownerFine": "No faltaba nada: users.ini tiene su línea de dueño y plugins.ini carga el plugin de administración.",
     "offline": "No hay ninguna partida cargada. Empieza una desde Jugar.",
     "serverUsingGamesPort": "El servidor \"{{name}}\" está usando el puerto de tu juego ({{port}}). Detenlo para hostear desde tu juego.",
     "theGameIsRunningBut": "El juego está corriendo, pero Loner-Strike no responde dentro de él. Reinicia el mapa; si no ayuda, abre Mods y haz clic en Reparar."

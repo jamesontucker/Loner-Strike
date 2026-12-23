@@ -635,8 +635,10 @@
     "unknownServer": "Nieznany serwer."
   },
   "game": {
-    "adminBack": "Wtyczka admina AMX Mod X była wyłączona, więc nie miałeś praw właściciela we własnej grze. Włączona z powrotem. Zrestartuj mapę.",
+    "adminBack": "W plugins.ini brakowało wtyczki admina AMX Mod X, więc nie miałeś praw właściciela we własnej grze. Dodana z powrotem. Zrestartuj mapę.",
+    "cantRead": "Nie udało się odczytać {{file}}, więc nic w nim nie zmieniono: {{error}}",
     "ownerBack": "Nie byłeś już właścicielem własnej gry (w users.ini zniknęła linia właściciela). Dodana z powrotem. Zrestartuj mapę.",
+    "ownerFine": "Niczego nie brakowało: users.ini ma linię właściciela, a plugins.ini wczytuje wtyczkę admina.",
     "offline": "Żadna gra nie jest wczytana. Uruchom ją na stronie Graj.",
     "serverUsingGamesPort": "Serwer „{{name}}” używa portu twojej gry ({{port}}). Zatrzymaj go, żeby hostować ze swojej gry.",
     "theGameIsRunningBut": "Gra działa, ale Loner-Strike w niej nie odpowiada. Zrestartuj mapę; jeśli to nie pomoże, otwórz stronę Mody i kliknij „Napraw”."

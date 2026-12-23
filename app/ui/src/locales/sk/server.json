@@ -613,8 +613,10 @@
     "unknownServer": "Neznámy server."
   },
   "game": {
-    "adminBack": "Admin plugin AMX Mod X bol vypnutý, takže si vo svojej vlastnej hre nemal práva vlastníka. Znova zapnutý. Reštartuj mapu.",
+    "adminBack": "V plugins.ini chýbal admin plugin AMX Mod X, takže si vo svojej vlastnej hre nemal práva vlastníka. Znova pridaný. Reštartuj mapu.",
+    "cantRead": "{{file}} sa nedalo prečítať, takže sa v ňom nič nezmenilo: {{error}}",
     "ownerBack": "Už si nebol vlastníkom svojej vlastnej hry (users.ini prišiel o riadok vlastníka). Vrátený späť. Reštartuj mapu.",
+    "ownerFine": "Nič nechýbalo: users.ini má riadok vlastníka a plugins.ini načítava admin plugin.",
     "offline": "Nie je načítaná žiadna hra. Spusti nejakú na stránke Hrať.",
     "serverUsingGamesPort": "Server „{{name}}“ používa port tvojej hry ({{port}}). Zastav ho, ak chceš hostovať zo svojej hry.",
     "theGameIsRunningBut": "Hra beží, ale Loner-Strike v nej neodpovedá. Reštartuj mapu; ak to nepomôže, otvor Módy a klikni na „Opraviť“."

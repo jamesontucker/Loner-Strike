@@ -591,8 +591,10 @@
     "unknownServer": "Server sconosciuto."
   },
   "game": {
-    "adminBack": "Il plugin admin di AMX Mod X era disattivato, quindi non avevi i diritti di proprietario nel tuo gioco. Riattivato. Riavvia la mappa.",
+    "adminBack": "Il plugin admin di AMX Mod X mancava in plugins.ini, quindi non avevi i diritti di proprietario nel tuo gioco. Aggiunto di nuovo. Riavvia la mappa.",
+    "cantRead": "Impossibile leggere {{file}}, quindi non è stato cambiato nulla: {{error}}",
     "ownerBack": "Non eri più il proprietario del tuo gioco (users.ini aveva perso la riga del proprietario). Rimessa a posto. Riavvia la mappa.",
+    "ownerFine": "Non mancava nulla: users.ini ha la riga del proprietario e plugins.ini carica il plugin admin.",
     "offline": "Nessuna partita caricata. Avviane una da «Gioca».",
     "serverUsingGamesPort": "Il server «{{name}}» usa la porta del tuo gioco ({{port}}). Fermalo per hostare dal tuo gioco.",
     "theGameIsRunningBut": "Il gioco è avviato ma Loner-Strike non risponde al suo interno. Riavvia la mappa; se non basta, apri «Mod» e fai clic su «Ripara»."

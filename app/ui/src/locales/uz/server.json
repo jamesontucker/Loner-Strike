@@ -591,8 +591,10 @@
     "unknownServer": "Noma’lum server."
   },
   "game": {
-    "adminBack": "AMX Mod X admin plagini o‘chirilgan edi, shuning uchun o‘z o‘yiningizda egalik huquqlaringiz yo‘q edi. Qayta yoqildi. Xaritani qayta ishga tushiring.",
+    "adminBack": "plugins.ini’da AMX Mod X admin plagini yo‘q edi, shuning uchun o‘z o‘yiningizda egalik huquqlaringiz yo‘q edi. Qayta qo‘shildi. Xaritani qayta ishga tushiring.",
+    "cantRead": "{{file}} o‘qilmadi, shuning uchun unda hech narsa o‘zgartirilmadi: {{error}}",
     "ownerBack": "Endi o‘z o‘yiningiz egasi emas edingiz (users.ini egasi qatorini yo‘qotgan edi). Qaytarib qo‘yildi. Xaritani qayta ishga tushiring.",
+    "ownerFine": "Hech narsa yetishmasdi: users.ini’da egasi qatori bor, plugins.ini esa admin plaginini yuklaydi.",
     "offline": "Hech qanday o‘yin yuklanmagan. «O‘ynash» sahifasidan ishga tushiring.",
     "serverUsingGamesPort": "«{{name}}» serveri o‘yiningiz portini ({{port}}) ishlatmoqda. O‘yiningizdan server ochish uchun uni to‘xtating.",
     "theGameIsRunningBut": "O‘yin ishlayapti, lekin undagi Loner-Strike javob bermayapti. Kartani restart qiling; yordam bermasa, «Modlar» sahifasini ochib, «Tuzatish» tugmasini bosing."

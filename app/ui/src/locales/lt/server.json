@@ -613,8 +613,10 @@
     "unknownServer": "Nežinomas serveris."
   },
   "game": {
-    "adminBack": "AMX Mod X admin papildinys buvo išjungtas, todėl savo žaidime neturėjai savininko teisių. Vėl įjungtas. Paleisk žemėlapį iš naujo.",
+    "adminBack": "plugins.ini trūko AMX Mod X admin papildinio, todėl savo žaidime neturėjai savininko teisių. Pridėtas atgal. Paleisk žemėlapį iš naujo.",
+    "cantRead": "Nepavyko perskaityti {{file}}, todėl jame niekas nepakeista: {{error}}",
     "ownerBack": "Nebebuvai savo žaidimo savininkas (users.ini prarado savininko eilutę). Grąžinta. Paleisk žemėlapį iš naujo.",
+    "ownerFine": "Nieko netrūko: users.ini turi savininko eilutę, o plugins.ini įkelia admin papildinį.",
     "offline": "Žaidimas neįkeltas. Paleisk jį skiltyje „Žaisti“.",
     "serverUsingGamesPort": "Serveris „{{name}}“ naudoja tavo žaidimo prievadą ({{port}}). Sustabdyk jį, kad galėtum hostinti iš savo žaidimo.",
     "theGameIsRunningBut": "Žaidimas veikia, bet Loner-Strike jame neatsako. Paleisk žemėlapį iš naujo; jei nepadeda, atidaryk „Modai“ ir spausk „Pataisyti“."

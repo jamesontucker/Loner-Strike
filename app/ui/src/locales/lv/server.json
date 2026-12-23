@@ -613,8 +613,10 @@
     "unknownServer": "Nezināms serveris."
   },
   "game": {
-    "adminBack": "AMX Mod X admin spraudnis bija izslēgts, tāpēc tev savā spēlē nebija īpašnieka tiesību. Atkal ieslēgts. Restartē karti.",
+    "adminBack": "plugins.ini trūka AMX Mod X admin spraudņa, tāpēc tev savā spēlē nebija īpašnieka tiesību. Pievienots atpakaļ. Restartē karti.",
+    "cantRead": "Neizdevās nolasīt {{file}}, tāpēc tajā nekas netika mainīts: {{error}}",
     "ownerBack": "Tu vairs nebiji savas spēles īpašnieks (users.ini bija pazaudējis īpašnieka rindu). Atlikta atpakaļ. Restartē karti.",
+    "ownerFine": "Nekas netrūka: users.ini ir īpašnieka rinda, un plugins.ini ielādē admin spraudni.",
     "offline": "Neviena spēle nav ielādēta. Palaid spēli sadaļā „Spēlēt”.",
     "serverUsingGamesPort": "Serveris „{{name}}” izmanto tavas spēles portu ({{port}}). Aptur to, lai hostētu no savas spēles.",
     "theGameIsRunningBut": "Spēle darbojas, bet Loner-Strike tajā neatbild. Restartē karti; ja tas nelīdz, atver „Modi” un nospied „Salabot”."

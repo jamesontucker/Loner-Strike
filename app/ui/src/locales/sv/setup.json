@@ -119,7 +119,16 @@
     "brainText": "Spelets serverkod (dlls/mp.dll) är inte Loner-Strikes: en annan mod eller ett botpaket har lagt in sin egen, eller så har Steam lagt tillbaka spelets egen. Bottarna spelar utan Loner-Strikes hjärna tills den byts ut. Den som finns där nu säkerhetskopieras först.",
     "filesTitle": "{{game}}: botfilerna kommer från ett annat botpaket.",
     "filesText": "{{files}} här är inte Loner-Strikes, så bottarna använder det paketets namn, nivåer och prat i stället. Lägg tillbaka Loner-Strikes: paketets filer säkerhetskopieras först, och tar du bort Loner-Strike kommer de tillbaka.",
-    "filesUse": "Använd Loner-Strikes botfiler"
+    "filesUse": "Använd Loner-Strikes botfiler",
+    "ownerTitle": "Du kanske inte är ägare i ditt eget spel.",
+    "ownerUsers": "users.ini saknar ägarraden för värden (\"loopback\"), så spelets menyer behandlar dig som vilken spelare som helst.",
+    "ownerAdmin": "plugins.ini laddar inte AMX Mod X:s adminplugin (admin.amxx), så ingen får ägar- eller adminrättigheter.",
+    "ownerFix": "Att lägga tillbaka lägger bara till det som saknas: filen säkerhetskopieras först, och dina egna rader stannar som de är. Starta om mappen efteråt.",
+    "ownerUse": "Lägg tillbaka mina ägarrättigheter",
+    "ownerBusy": "Läggs tillbaka…",
+    "ownerUsersChanged": "Värdens rad i users.ini (\"loopback\") är avstängd eller har ändrats för hand, så Loner-Strike rör den inte. Rätta den i addons/amxmodx/configs/users.ini för att bli ägare igen.",
+    "ownerAdminOff": "admin.amxx är avstängt med ett ; i plugins.ini, så Loner-Strike rör det inte. Ta bort ; i addons/amxmodx/configs/plugins.ini för att bli ägare igen.",
+    "ownerUnreadable": "Loner-Strike kunde inte läsa users.ini (addons/amxmodx/configs), så det vet inte om du är ägare och ändrar ingenting där."
   },
   "nav": {
     "back": "Tillbaka",

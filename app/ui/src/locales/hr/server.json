@@ -613,8 +613,10 @@
     "unknownServer": "Nepoznat server."
   },
   "game": {
-    "adminBack": "Admin dodatak AMX Mod X-a bio je isključen, pa nisi imao vlasnička prava u svojoj igri. Ponovno uključen. Ponovno pokreni mapu.",
+    "adminBack": "Admin dodatak AMX Mod X-a nedostajao je u plugins.ini, pa nisi imao vlasnička prava u svojoj igri. Ponovno dodan. Ponovno pokreni mapu.",
+    "cantRead": "{{file}} se nije moglo pročitati, pa u njemu ništa nije promijenjeno: {{error}}",
     "ownerBack": "Više nisi bio vlasnik svoje igre (users.ini je izgubio redak vlasnika). Vraćen. Ponovno pokreni mapu.",
+    "ownerFine": "Ništa nije nedostajalo: users.ini ima redak vlasnika, a plugins.ini učitava admin dodatak.",
     "offline": "Nijedna igra nije učitana. Pokreni je sa stranice Igraj.",
     "serverUsingGamesPort": "Server „{{name}}“ koristi port tvoje igre ({{port}}). Zaustavi ga da hostaš iz svoje igre.",
     "theGameIsRunningBut": "Igra radi, ali Loner-Strike u njoj ne odgovara. Restartaj mapu; ako to ne pomogne, otvori stranicu Modovi i klikni „Popravi“."

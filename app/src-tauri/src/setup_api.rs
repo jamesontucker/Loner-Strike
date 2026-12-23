@@ -215,6 +215,36 @@ async fn use_our_bot_files(State(st): State<Shared>, headers: HeaderMap, raw: By
     }
 }
 
+/// The host's owner rights put back in the player's own game (game::put_back_owner): the app
+/// window only (this is a local route; helpers and the phone never reach it), and never from a GET.
+async fn owner_rights(State(_st): State<Shared>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, raw: Bytes) -> Response {
+    if !from_panel(&headers) || on.is_none() {
+        return reply(StatusCode::FORBIDDEN, json!({"error": "forbidden"}));
+    }
+    let req = match body(&raw) {
+        Ok(v) => v,
+        Err(r) => return r,
+    };
+    let r = tokio::task::spawn_blocking(move || -> Result<String, String> {
+        let install = find_install(req["hl"].as_str().unwrap_or(""))?;
+        if install.dedicated {
+            return Err(crate::i18n::Msg::new("setupApi.botFilesOwnGameOnly", "That's for the game on this computer, not a server.").en());
+        }
+        let game = req["game"].as_str().unwrap_or("");
+        if !["cstrike", "czero"].contains(&game) || !install.hl.join(game).join("addons/amxmodx/configs").is_dir() {
+            return Err(crate::i18n::Msg::new("setup.botFilesNotSetUp", "Loner-Strike isn't set up in this game yet.").en());
+        }
+        let fixed = crate::game::put_back_owner(&install.hl.join(game))?;
+        Ok(if fixed.is_empty() { crate::i18n::Msg::new("game.ownerFine", "Nothing was missing: users.ini has its owner line and plugins.ini loads the admin plugin.").en() } else { fixed.join(" ") })
+    })
+    .await;
+    match r {
+        Ok(Ok(msg)) => reply(StatusCode::OK, json!({"ok": true, "message": msg})),
+        Ok(Err(e)) => reply(StatusCode::OK, json!({"ok": false, "error": e})),
+        Err(_) => reply(StatusCode::OK, json!({"ok": false, "error": crate::i18n::Msg::new("setupApi.somethingWentWrongTryAgain", "Something went wrong. Try again.").en()})),
+    }
+}
+
 /// A server's copy here getting a new bot brain from setup itself (the Files bar's update):
 /// its engine side (on a Linux machine, the machine) only follows with the server's own update
 /// (update_server), so it's marked as waiting for that (servers::hold_engine_update_for): the
@@ -298,6 +328,7 @@ pub fn local_routes() -> Router<Shared> {
         .route("/api/setup/install", post(install))
         .route("/api/setup/use-our-brain", post(use_our_brain))
         .route("/api/setup/use-our-bot-files", post(use_our_bot_files))
+        .route("/api/setup/owner-rights", post(owner_rights))
         .route("/api/setup/uninstall", post(uninstall))
         .route("/api/setup/unfinished/dismiss", post(unfinished_dismiss))
 }

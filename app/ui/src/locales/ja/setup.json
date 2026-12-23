@@ -118,7 +118,16 @@
     "brainText": "ゲームのサーバーコード（dlls/mp.dll）がLoner-Strikeのものではありません。別のMODやボットパックが自分のものを入れたか、Steamがゲーム本来のものに戻しました。置き換えるまで、ボットはLoner-Strikeの頭脳なしでプレイします。今あるものは先にバックアップされます。",
     "filesTitle": "{{game}}：ボットのファイルが別のボットパックのものです。",
     "filesText": "ここにある {{files}} はLoner-Strikeのものではないため、ボットはそのパックの名前、腕前、セリフを使っています。Loner-Strikeのものに戻しましょう。パックのファイルは先にバックアップされ、Loner-Strikeを削除すると元に戻ります。",
-    "filesUse": "Loner-Strikeのボットファイルを使う"
+    "filesUse": "Loner-Strikeのボットファイルを使う",
+    "ownerTitle": "自分のゲームでオーナーになっていないかもしれません。",
+    "ownerUsers": "users.ini にホストのオーナー行（\"loopback\"）がないため、ゲームのメニューではほかのプレイヤーと同じ扱いになります。",
+    "ownerAdmin": "plugins.ini がAMX Mod Xの管理プラグイン（admin.amxx）を読み込んでいないため、誰にもオーナーや管理者の権限がありません。",
+    "ownerFix": "元に戻すと足りないものだけを追加します。ファイルは先にバックアップされ、あなた自身の行はそのまま残ります。そのあとマップを再起動してください。",
+    "ownerUse": "オーナー権限を元に戻す",
+    "ownerBusy": "元に戻しています…",
+    "ownerUsersChanged": "users.ini のホストの行（\"loopback\"）がオフになっているか手で書き換えられているため、Loner-Strikeは触れません。オーナーに戻るには addons/amxmodx/configs/users.ini で直してください。",
+    "ownerAdminOff": "plugins.ini で admin.amxx が ; でオフになっているため、Loner-Strikeは触れません。オーナーに戻るには addons/amxmodx/configs/plugins.ini の ; を消してください。",
+    "ownerUnreadable": "Loner-Strikeは users.ini（addons/amxmodx/configs）を読めなかったため、あなたがオーナーかどうか分からず、そこは何も変更しません。"
   },
   "nav": {
     "back": "戻る",

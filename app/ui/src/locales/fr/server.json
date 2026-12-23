@@ -591,8 +591,10 @@
     "unknownServer": "Serveur inconnu."
   },
   "game": {
-    "adminBack": "Le plugin admin d'AMX Mod X était désactivé, tu n'avais donc pas les droits de propriétaire dans ton propre jeu. Réactivé. Redémarre la map.",
+    "adminBack": "Le plugin admin d'AMX Mod X manquait dans plugins.ini, tu n'avais donc pas les droits de propriétaire dans ton propre jeu. Remis en place. Redémarre la map.",
+    "cantRead": "Impossible de lire {{file}}, donc rien n'y a été changé : {{error}}",
     "ownerBack": "Tu n'étais plus le propriétaire de ton propre jeu (users.ini avait perdu sa ligne de propriétaire). Remise en place. Redémarre la map.",
+    "ownerFine": "Rien ne manquait : users.ini a sa ligne de propriétaire et plugins.ini charge le plugin admin.",
     "offline": "Aucune partie en cours. Lances-en une depuis « Jouer ».",
     "serverUsingGamesPort": "Le serveur « {{name}} » utilise le port de ton jeu ({{port}}). Arrête-le pour héberger depuis ton jeu.",
     "theGameIsRunningBut": "Le jeu tourne mais Loner-Strike n'y répond pas. Redémarre la map ; si ça ne suffit pas, ouvre « Mods » et clique sur « Réparer »."

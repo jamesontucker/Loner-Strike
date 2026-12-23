@@ -591,8 +591,10 @@
     "unknownServer": "Tuntematon palvelin."
   },
   "game": {
-    "adminBack": "AMX Mod X:n admin-lisäosa oli pois päältä, joten sinulla ei ollut omistajan oikeuksia omassa pelissäsi. Laitettu takaisin päälle. Käynnistä kartta uudelleen.",
+    "adminBack": "AMX Mod X:n admin-lisäosa puuttui plugins.inistä, joten sinulla ei ollut omistajan oikeuksia omassa pelissäsi. Lisätty takaisin. Käynnistä kartta uudelleen.",
+    "cantRead": "Tiedostoa {{file}} ei voitu lukea, joten siihen ei muutettu mitään: {{error}}",
     "ownerBack": "Et ollut enää oman pelisi omistaja (users.inistä oli kadonnut omistajan rivi). Lisätty takaisin. Käynnistä kartta uudelleen.",
+    "ownerFine": "Mitään ei puuttunut: users.inissä on omistajarivi ja plugins.ini lataa admin-lisäosan.",
     "offline": "Peliä ei ole ladattu. Käynnistä peli Pelaa-sivulta.",
     "serverUsingGamesPort": "Palvelin ”{{name}}” käyttää pelisi porttia ({{port}}). Pysäytä se isännöidäksesi pelistäsi.",
     "theGameIsRunningBut": "Peli on käynnissä, mutta Loner-Strike ei vastaa siinä. Käynnistä kartta uudelleen; jos se ei auta, avaa ”Modit” ja napsauta ”Korjaa”."

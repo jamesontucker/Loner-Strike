@@ -118,7 +118,16 @@
     "brainText": "Oyunun sunucu kodu (dlls/mp.dll) Loner-Strike'ın değil: başka bir mod ya da bot paketi kendininkini koymuş veya Steam oyunun kendi kodunu geri getirmiş. Değiştirilene kadar botlar Loner-Strike'ın beyni olmadan oynar. Şu anki önce yedeklenir.",
     "filesTitle": "{{game}}: bot dosyaları başka bir bot paketinden.",
     "filesText": "Buradaki {{files}} Loner-Strike'ın değil, bu yüzden botlar o paketin isimlerini, seviyelerini ve laflarını kullanıyor. Loner-Strike'ınkileri geri koy: paketin dosyaları önce yedeklenir, Loner-Strike'ı kaldırınca da geri gelir.",
-    "filesUse": "Loner-Strike'ın bot dosyalarını kullan"
+    "filesUse": "Loner-Strike'ın bot dosyalarını kullan",
+    "ownerTitle": "Kendi oyununun sahibi olmayabilirsin.",
+    "ownerUsers": "users.ini'de sunucuyu açan için sahip satırı (\"loopback\") yok, bu yüzden oyunun menüleri sana herhangi bir oyuncu gibi davranıyor.",
+    "ownerAdmin": "plugins.ini AMX Mod X'in admin eklentisini (admin.amxx) yüklemiyor, bu yüzden kimsenin sahip ya da admin yetkisi yok.",
+    "ownerFix": "Geri koymak yalnızca eksik olanı ekler: dosya önce yedeklenir, senin satırların olduğu gibi kalır. Sonra haritayı yeniden başlat.",
+    "ownerUse": "Sahip yetkilerimi geri koy",
+    "ownerBusy": "Geri konuyor…",
+    "ownerUsersChanged": "users.ini'deki sunucuyu açanın satırı (\"loopback\") kapalı ya da elle değiştirilmiş, bu yüzden Loner-Strike ona dokunmuyor. Yeniden sahip olmak için addons/amxmodx/configs/users.ini'de düzelt.",
+    "ownerAdminOff": "admin.amxx, plugins.ini'de bir ; ile kapatılmış, bu yüzden Loner-Strike ona dokunmuyor. Yeniden sahip olmak için addons/amxmodx/configs/plugins.ini'deki ; işaretini sil.",
+    "ownerUnreadable": "Loner-Strike users.ini'yi (addons/amxmodx/configs) okuyamadı, bu yüzden sahibin sen olup olmadığını bilmiyor ve orada hiçbir şeyi değiştirmiyor."
   },
   "nav": {
     "back": "Geri",

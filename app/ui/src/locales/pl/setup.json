@@ -121,7 +121,16 @@
     "brainText": "Kod serwera gry (dlls/mp.dll) nie jest od Loner-Strike: inny mod albo paczka botów wstawiła własny, albo Steam przywrócił ten z gry. Boty grają bez mózgu Loner-Strike, dopóki go nie podmienisz. Obecny najpierw trafi do kopii zapasowej.",
     "filesTitle": "{{game}}: pliki botów pochodzą z innej paczki botów.",
     "filesText": "{{files}} tutaj nie są od Loner-Strike, więc boty używają nazw, poziomów i tekstów z tej paczki. Przywróć te z Loner-Strike: pliki paczki najpierw trafią do kopii zapasowej, a usunięcie Loner-Strike je przywróci.",
-    "filesUse": "Użyj plików botów z Loner-Strike"
+    "filesUse": "Użyj plików botów z Loner-Strike",
+    "ownerTitle": "Możliwe, że nie jesteś właścicielem własnej gry.",
+    "ownerUsers": "W users.ini nie ma linii właściciela dla hosta (\"loopback\"), więc menu gry traktują cię jak każdego innego gracza.",
+    "ownerAdmin": "plugins.ini nie wczytuje wtyczki admina AMX Mod X (admin.amxx), więc nikt nie ma praw właściciela ani admina.",
+    "ownerFix": "Przywracanie dodaje tylko to, czego brakuje: plik najpierw trafia do kopii zapasowej, a twoje linie zostają bez zmian. Potem zrestartuj mapę.",
+    "ownerUse": "Przywróć moje prawa właściciela",
+    "ownerBusy": "Przywracanie…",
+    "ownerUsersChanged": "Linia hosta w users.ini (\"loopback\") jest wyłączona albo zmieniona ręcznie, więc Loner-Strike jej nie rusza. Żeby znów być właścicielem, popraw ją w addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx jest wyłączony znakiem ; w plugins.ini, więc Loner-Strike go nie rusza. Usuń ; w addons/amxmodx/configs/plugins.ini, żeby znów być właścicielem.",
+    "ownerUnreadable": "Loner-Strike nie mógł odczytać users.ini (addons/amxmodx/configs), więc nie wie, czy jesteś właścicielem, i niczego tam nie zmienia."
   },
   "nav": {
     "back": "Wstecz",

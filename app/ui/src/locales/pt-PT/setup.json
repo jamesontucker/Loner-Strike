@@ -119,7 +119,16 @@
     "brainText": "O código do servidor do jogo (dlls/mp.dll) não é o do Loner-Strike: outro mod ou pacote de bots pôs o seu, ou o Steam repôs o do jogo. Os bots jogam sem o cérebro do Loner-Strike até ele ser substituído. Antes disso, é feito backup do atual.",
     "filesTitle": "{{game}}: os ficheiros dos bots vêm de outro pacote de bots.",
     "filesText": "{{files}} aqui não são do Loner-Strike, por isso os bots usam os nomes, níveis e falas desse pacote. Repõe os do Loner-Strike: primeiro é feito backup dos ficheiros do pacote, e remover o Loner-Strike repõe-nos.",
-    "filesUse": "Usar os ficheiros de bots do Loner-Strike"
+    "filesUse": "Usar os ficheiros de bots do Loner-Strike",
+    "ownerTitle": "Talvez não sejas o dono do teu próprio jogo.",
+    "ownerUsers": "O users.ini não tem a linha de dono para o anfitrião (\"loopback\"), por isso os menus do jogo tratam-te como qualquer outro jogador.",
+    "ownerAdmin": "O plugins.ini não carrega o plugin de admin do AMX Mod X (admin.amxx), por isso ninguém tem direitos de dono ou de admin.",
+    "ownerFix": "Repor só acrescenta o que falta: primeiro é feito backup do ficheiro, e as tuas linhas ficam como estão. Reinicia o mapa a seguir.",
+    "ownerUse": "Repor os meus direitos de dono",
+    "ownerBusy": "A repor…",
+    "ownerUsersChanged": "A linha do anfitrião no users.ini (\"loopback\") está desligada ou foi alterada à mão, por isso o Loner-Strike não lhe mexe. Para voltares a ser o dono, corrige-a em addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "O admin.amxx está desligado com um ; no plugins.ini, por isso o Loner-Strike não lhe mexe. Tira o ; em addons/amxmodx/configs/plugins.ini para voltares a ser o dono.",
+    "ownerUnreadable": "O Loner-Strike não conseguiu ler o users.ini (addons/amxmodx/configs), por isso não sabe se és o dono e não altera nada aí."
   },
   "nav": {
     "back": "Voltar",

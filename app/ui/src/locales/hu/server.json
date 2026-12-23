@@ -591,8 +591,10 @@
     "unknownServer": "Ismeretlen szerver."
   },
   "game": {
-    "adminBack": "Az AMX Mod X admin bővítménye ki volt kapcsolva, így nem voltak tulajdonosi jogaid a saját játékodban. Visszakapcsolva. Indítsd újra a pályát.",
+    "adminBack": "Az AMX Mod X admin bővítménye hiányzott a plugins.ini-ből, így nem voltak tulajdonosi jogaid a saját játékodban. Visszatéve. Indítsd újra a pályát.",
+    "cantRead": "A(z) {{file}} nem olvasható, ezért semmi sem változott benne: {{error}}",
     "ownerBack": "Már nem te voltál a saját játékod tulajdonosa (a users.ini elvesztette a tulajdonosi sorát). Visszatéve. Indítsd újra a pályát.",
+    "ownerFine": "Semmi sem hiányzott: a users.ini-ben megvan a tulajdonosi sor, és a plugins.ini betölti az admin bővítményt.",
     "offline": "Nincs betöltött játék. Indíts egyet a „Játék” oldalon.",
     "serverUsingGamesPort": "A(z) „{{name}}” szerver a játékod portját használja ({{port}}). Állítsd le, ha a játékodból szeretnél hostolni.",
     "theGameIsRunningBut": "A játék fut, de a Loner-Strike nem válaszol benne. Indítsd újra a pályát; ha ez nem segít, nyisd meg a „Modok” oldalt, és kattints a „Javítás” gombra."

@@ -591,8 +591,10 @@
     "unknownServer": "Tundmatu server."
   },
   "game": {
-    "adminBack": "AMX Mod X-i admin-plugin oli välja lülitatud, nii et sul polnud oma mängus omaniku õigusi. Uuesti sisse lülitatud. Käivita kaart uuesti.",
+    "adminBack": "AMX Mod X-i admin-plugin puudus plugins.ini-st, nii et sul polnud oma mängus omaniku õigusi. Tagasi lisatud. Käivita kaart uuesti.",
+    "cantRead": "Faili {{file}} ei saanud lugeda, nii et selles ei muudetud midagi: {{error}}",
     "ownerBack": "Sa ei olnud enam oma mängu omanik (users.ini oli kaotanud omaniku rea). Tagasi pandud. Käivita kaart uuesti.",
+    "ownerFine": "Midagi ei puudunud: users.ini-s on omaniku rida ja plugins.ini laadib admin-pluginat.",
     "offline": "Ükski mäng pole laaditud. Käivita mäng lehelt „Mängi“.",
     "serverUsingGamesPort": "Server „{{name}}“ kasutab sinu mängu porti ({{port}}). Peata see, et oma mängust hostida.",
     "theGameIsRunningBut": "Mäng töötab, aga Loner-Strike ei vasta selles. Taaskäivita kaart; kui see ei aita, ava „Modid“ ja klõpsa „Paranda“."

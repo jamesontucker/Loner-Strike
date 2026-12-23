@@ -120,7 +120,16 @@
     "brainText": "Žaidimo serverio kodas (dlls/mp.dll) nėra Loner-Strike: kitas modas ar botų paketas įdėjo savo, arba Steam grąžino žaidimo kodą. Botai žais be Loner-Strike smegenų, kol jis bus pakeistas. Esamam prieš tai padaroma atsarginė kopija.",
     "filesTitle": "{{game}}: botų failai yra iš kito botų paketo.",
     "filesText": "Čia esantys {{files}} nėra Loner-Strike, todėl botai naudoja to paketo vardus, lygius ir frazes. Grąžink Loner-Strike failus: paketo failams pirma padaroma atsarginė kopija, o pašalinus Loner-Strike jie grįžta.",
-    "filesUse": "Naudoti Loner-Strike botų failus"
+    "filesUse": "Naudoti Loner-Strike botų failus",
+    "ownerTitle": "Gali būti, kad nesi savo žaidimo savininkas.",
+    "ownerUsers": "users.ini neturi savininko eilutės šeimininkui (\"loopback\"), todėl žaidimo meniu tave laiko eiliniu žaidėju.",
+    "ownerAdmin": "plugins.ini neįkelia AMX Mod X admin papildinio (admin.amxx), todėl niekas neturi savininko ar admino teisių.",
+    "ownerFix": "Grąžinimas prideda tik tai, ko trūksta: failui pirma padaroma atsarginė kopija, o tavo eilutės lieka kaip yra. Po to paleisk žemėlapį iš naujo.",
+    "ownerUse": "Grąžinti mano savininko teises",
+    "ownerBusy": "Grąžinama…",
+    "ownerUsersChanged": "Šeimininko eilutė users.ini (\"loopback\") išjungta arba pakeista ranka, todėl Loner-Strike jos neliečia. Kad vėl būtum savininkas, pataisyk ją faile addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx faile plugins.ini išjungtas ženklu ;, todėl Loner-Strike jo neliečia. Pašalink ; faile addons/amxmodx/configs/plugins.ini, kad vėl būtum savininkas.",
+    "ownerUnreadable": "Loner-Strike nepavyko perskaityti users.ini (addons/amxmodx/configs), todėl jis nežino, ar tu savininkas, ir nieko ten nekeičia."
   },
   "nav": {
     "back": "Atgal",

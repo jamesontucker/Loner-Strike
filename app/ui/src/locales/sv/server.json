@@ -591,8 +591,10 @@
     "unknownServer": "Okänd server."
   },
   "game": {
-    "adminBack": "AMX Mod X:s adminplugin var avstängt, så du hade inga ägarrättigheter i ditt eget spel. Påslaget igen. Starta om mappen.",
+    "adminBack": "AMX Mod X:s adminplugin saknades i plugins.ini, så du hade inga ägarrättigheter i ditt eget spel. Tillagt igen. Starta om mappen.",
+    "cantRead": "Kunde inte läsa {{file}}, så inget i den ändrades: {{error}}",
     "ownerBack": "Du var inte längre ägare i ditt eget spel (users.ini hade tappat sin ägarrad). Tillbakalagd. Starta om mappen.",
+    "ownerFine": "Inget saknades: users.ini har sin ägarrad och plugins.ini laddar adminpluginet.",
     "offline": "Inget spel är laddat. Starta ett från ”Spela”.",
     "serverUsingGamesPort": "Servern ”{{name}}” använder ditt spels port ({{port}}). Stoppa den för att hosta från ditt spel.",
     "theGameIsRunningBut": "Spelet körs men Loner-Strike svarar inte i det. Starta om banan; om det inte hjälper, öppna ”Moddar” och klicka på ”Reparera”."

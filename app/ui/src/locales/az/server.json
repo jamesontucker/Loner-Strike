@@ -591,8 +591,10 @@
     "unknownServer": "Naməlum server."
   },
   "game": {
-    "adminBack": "AMX Mod X-in admin plagini söndürülmüşdü, ona görə öz oyununuzda sahib hüquqlarınız yox idi. Yenidən yandırıldı. Xəritəni yenidən başladın.",
+    "adminBack": "AMX Mod X-in admin plagini plugins.ini-də yox idi, ona görə öz oyununuzda sahib hüquqlarınız yox idi. Geri əlavə edildi. Xəritəni yenidən başladın.",
+    "cantRead": "{{file}} oxunmadı, ona görə içində heç nə dəyişdirilmədi: {{error}}",
     "ownerBack": "Artıq öz oyununuzun sahibi deyildiniz (users.ini sahib sətrini itirmişdi). Geri qoyuldu. Xəritəni yenidən başladın.",
+    "ownerFine": "Heç nə çatışmırdı: users.ini-də sahib sətri var, plugins.ini də admin plaginini yükləyir.",
     "offline": "Heç bir oyun yüklənməyib. «Oyna» bölməsindən birini başladın.",
     "serverUsingGamesPort": "«{{name}}» serveri oyununuzun portunu ({{port}}) işlədir. Öz oyununuzda server açmaq üçün onu dayandırın.",
     "theGameIsRunningBut": "Oyun işləyir, amma Loner-Strike orada cavab vermir. Xəritəni restart edin; kömək etməsə, «Modlar» bölməsini açıb «Təmir et» düyməsini basın."

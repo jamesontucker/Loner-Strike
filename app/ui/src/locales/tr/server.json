@@ -569,8 +569,10 @@
     "unknownServer": "Bilinmeyen sunucu."
   },
   "game": {
-    "adminBack": "AMX Mod X'in admin eklentisi kapalıydı, bu yüzden kendi oyununda sahip yetkin yoktu. Yeniden açıldı. Haritayı yeniden başlat.",
+    "adminBack": "AMX Mod X'in admin eklentisi plugins.ini'de yoktu, bu yüzden kendi oyununda sahip yetkin yoktu. Geri eklendi. Haritayı yeniden başlat.",
+    "cantRead": "{{file}} okunamadı, bu yüzden içinde hiçbir şey değiştirilmedi: {{error}}",
     "ownerBack": "Artık kendi oyununun sahibi değildin (users.ini sahip satırını kaybetmişti). Geri kondu. Haritayı yeniden başlat.",
+    "ownerFine": "Eksik bir şey yoktu: users.ini'de sahip satırı var ve plugins.ini admin eklentisini yüklüyor.",
     "offline": "Açık bir oyun yok. \"Oyna\" sayfasından başlat.",
     "serverUsingGamesPort": "\"{{name}}\" sunucusu oyununun portunu ({{port}}) kullanıyor. Kendi oyunundan host etmek için onu durdur.",
     "theGameIsRunningBut": "Oyun açık ama içinde Loner-Strike cevap vermiyor. Haritayı yeniden başlat; işe yaramazsa \"Modlar\" sayfasını aç ve \"Onar\"a tıkla."

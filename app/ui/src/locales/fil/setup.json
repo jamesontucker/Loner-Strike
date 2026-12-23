@@ -119,7 +119,16 @@
     "brainText": "Hindi sa Loner-Strike ang server code ng game (dlls/mp.dll): naglagay ng sarili nito ang ibang mod o bot pack, o ibinalik ng Steam ang sa game. Maglalaro ang mga bot nang walang utak ng Loner-Strike hanggang mapalitan ito. Iba-backup muna ang nandoon ngayon.",
     "filesTitle": "{{game}}: galing sa ibang bot pack ang mga bot file.",
     "filesText": "Hindi sa Loner-Strike ang {{files}} dito, kaya ginagamit ng mga bot ang mga pangalan, level at linya ng pack na iyon. Ibalik ang sa Loner-Strike: iba-backup muna ang mga file ng pack, at ibabalik ang mga ito kapag tinanggal ang Loner-Strike.",
-    "filesUse": "Gamitin ang mga bot file ng Loner-Strike"
+    "filesUse": "Gamitin ang mga bot file ng Loner-Strike",
+    "ownerTitle": "Baka hindi ka owner sa sarili mong game.",
+    "ownerUsers": "Walang owner line ang users.ini para sa host (\"loopback\"), kaya itinuturing ka ng mga menu ng game na parang ibang player lang.",
+    "ownerAdmin": "Hindi nilo-load ng plugins.ini ang admin plugin ng AMX Mod X (admin.amxx), kaya walang may owner o admin rights.",
+    "ownerFix": "Ang pagbabalik ay nagdadagdag lang ng nawawala: iba-backup muna ang file, at mananatili ang sarili mong mga linya. Pagkatapos, i-restart ang mapa.",
+    "ownerUse": "Ibalik ang owner rights ko",
+    "ownerBusy": "Ibinabalik…",
+    "ownerUsersChanged": "Naka-off o binago nang mano-mano ang linya ng host sa users.ini (\"loopback\"), kaya hindi ito ginagalaw ng Loner-Strike. Para maging owner ulit, ayusin ito sa addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "Naka-off ang admin.amxx gamit ang ; sa plugins.ini, kaya hindi ito ginagalaw ng Loner-Strike. Tanggalin ang ; sa addons/amxmodx/configs/plugins.ini para maging owner ulit.",
+    "ownerUnreadable": "Hindi nabasa ng Loner-Strike ang users.ini (addons/amxmodx/configs), kaya hindi nito alam kung ikaw ang owner, at wala itong binabago roon."
   },
   "nav": {
     "back": "Bumalik",

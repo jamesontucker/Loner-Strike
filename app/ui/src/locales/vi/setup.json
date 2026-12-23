@@ -118,7 +118,16 @@
     "brainText": "Server code của game (dlls/mp.dll) không phải của Loner-Strike: một mod hoặc gói bot khác đã đặt bản của nó vào, hoặc Steam đã trả lại bản gốc của game. Bot sẽ chơi mà không có “bộ não” của Loner-Strike cho đến khi được thay. Bản hiện tại sẽ được sao lưu trước.",
     "filesTitle": "{{game}}: các tệp bot đến từ một gói bot khác.",
     "filesText": "{{files}} ở đây không phải của Loner-Strike, nên bot dùng tên, trình độ và câu nói của gói đó. Hãy đặt lại bản của Loner-Strike: các tệp của gói được sao lưu trước, và gỡ Loner-Strike sẽ trả chúng lại.",
-    "filesUse": "Dùng tệp bot của Loner-Strike"
+    "filesUse": "Dùng tệp bot của Loner-Strike",
+    "ownerTitle": "Có thể bạn không phải chủ phòng trong chính game của mình.",
+    "ownerUsers": "users.ini không có dòng chủ phòng cho người host (\"loopback\"), nên menu của game coi bạn như mọi người chơi khác.",
+    "ownerAdmin": "plugins.ini không nạp plugin admin của AMX Mod X (admin.amxx), nên không ai có quyền chủ phòng hay admin.",
+    "ownerFix": "Khôi phục chỉ thêm phần còn thiếu: tệp được sao lưu trước, và các dòng của bạn giữ nguyên. Sau đó hãy khởi động lại map.",
+    "ownerUse": "Khôi phục quyền chủ phòng của tôi",
+    "ownerBusy": "Đang khôi phục…",
+    "ownerUsersChanged": "Dòng của người host trong users.ini (\"loopback\") đã bị tắt hoặc bị sửa tay, nên Loner-Strike không đụng vào. Để làm chủ phòng lại, hãy sửa nó trong addons/amxmodx/configs/users.ini.",
+    "ownerAdminOff": "admin.amxx bị tắt bằng dấu ; trong plugins.ini, nên Loner-Strike không đụng vào. Xóa dấu ; trong addons/amxmodx/configs/plugins.ini để làm chủ phòng lại.",
+    "ownerUnreadable": "Loner-Strike không đọc được users.ini (addons/amxmodx/configs), nên không biết bạn có phải chủ phòng không và không thay đổi gì ở đó."
   },
   "nav": {
     "back": "Quay lại",

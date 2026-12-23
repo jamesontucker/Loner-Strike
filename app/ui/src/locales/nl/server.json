@@ -591,8 +591,10 @@
     "unknownServer": "Onbekende server."
   },
   "game": {
-    "adminBack": "De adminplugin van AMX Mod X stond uit, dus je had geen eigenaarsrechten in je eigen spel. Weer aangezet. Start de map opnieuw.",
+    "adminBack": "De adminplugin van AMX Mod X ontbrak in plugins.ini, dus je had geen eigenaarsrechten in je eigen spel. Weer toegevoegd. Start de map opnieuw.",
+    "cantRead": "Kon {{file}} niet lezen, dus er is niets in veranderd: {{error}}",
     "ownerBack": "Je was niet meer de eigenaar van je eigen spel (users.ini was zijn eigenaarsregel kwijt). Teruggezet. Start de map opnieuw.",
+    "ownerFine": "Er ontbrak niets: users.ini heeft zijn eigenaarsregel en plugins.ini laadt de adminplugin.",
     "offline": "Er is geen spel geladen. Start er een via “Spelen”.",
     "serverUsingGamesPort": "De server “{{name}}” gebruikt de poort van je spel ({{port}}). Stop hem om vanuit je spel te hosten.",
     "theGameIsRunningBut": "Het spel draait, maar Loner-Strike reageert er niet in. Herstart de map; helpt dat niet, open dan “Mods” en klik op “Repareren”."

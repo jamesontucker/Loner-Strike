@@ -569,8 +569,10 @@
     "unknownServer": "Server không xác định."
   },
   "game": {
-    "adminBack": "Plugin admin của AMX Mod X đã bị tắt, nên bạn không có quyền chủ phòng trong chính game của mình. Đã bật lại. Hãy khởi động lại map.",
+    "adminBack": "plugins.ini thiếu plugin admin của AMX Mod X, nên bạn không có quyền chủ phòng trong chính game của mình. Đã thêm lại. Hãy khởi động lại map.",
+    "cantRead": "Không đọc được {{file}}, nên không có gì trong đó bị thay đổi: {{error}}",
     "ownerBack": "Bạn không còn là chủ phòng trong chính game của mình (users.ini đã mất dòng chủ phòng). Đã thêm lại. Hãy khởi động lại map.",
+    "ownerFine": "Không thiếu gì cả: users.ini có dòng chủ phòng và plugins.ini nạp plugin admin.",
     "offline": "Chưa có game nào được tải. Bật một trận từ “Chơi”.",
     "serverUsingGamesPort": "Server “{{name}}” đang dùng cổng game của bạn ({{port}}). Dừng nó để mở trận từ game của bạn.",
     "theGameIsRunningBut": "Game đang chạy nhưng Loner-Strike không phản hồi trong đó. Chơi lại map; nếu không được, mở “Mod” và nhấn “Sửa lỗi”."

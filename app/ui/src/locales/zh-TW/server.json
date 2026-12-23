@@ -569,8 +569,10 @@
     "unknownServer": "未知的伺服器。"
   },
   "game": {
-    "adminBack": "AMX Mod X 的管理外掛被關掉了，所以你在自己的遊戲裡沒有擁有者權限。已重新開啟。請重新開始地圖。",
+    "adminBack": "plugins.ini 裡少了 AMX Mod X 的管理外掛，所以你在自己的遊戲裡沒有擁有者權限。已重新加上。請重新開始地圖。",
+    "cantRead": "讀不到 {{file}}，所以裡面什麼都沒改：{{error}}",
     "ownerBack": "你已經不是自己遊戲的擁有者了（users.ini 少了擁有者那一行）。已放回去。請重新開始地圖。",
+    "ownerFine": "什麼都沒少：users.ini 有擁有者那一行，plugins.ini 也載入了管理外掛。",
     "offline": "沒有載入遊戲。請從「開始遊戲」啟動。",
     "serverUsingGamesPort": "伺服器「{{name}}」正在使用你遊戲的連接埠（{{port}}）。請停止它，才能從遊戲開房。",
     "theGameIsRunningBut": "遊戲正在執行，但 Loner-Strike 在遊戲中沒有回應。請重開地圖；如果沒用，請開啟「模組」並按「修復」。"

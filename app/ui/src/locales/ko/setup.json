@@ -118,7 +118,16 @@
     "brainText": "게임의 서버 코드(dlls/mp.dll)가 Loner-Strike 것이 아니에요. 다른 모드나 봇 팩이 자기 것을 넣었거나, Steam이 게임 원래 것으로 되돌렸어요. 교체할 때까지 봇은 Loner-Strike 봇 브레인 없이 플레이해요. 지금 있는 건 먼저 백업돼요.",
     "filesTitle": "{{game}}: 봇 파일이 다른 봇 팩에서 왔어요.",
     "filesText": "여기 있는 {{files}}은(는) Loner-Strike 것이 아니라서, 봇이 그 팩의 이름, 실력, 대사를 쓰고 있어요. Loner-Strike 것으로 되돌리세요. 팩의 파일은 먼저 백업되고, Loner-Strike를 제거하면 다시 돌아와요.",
-    "filesUse": "Loner-Strike 봇 파일 사용"
+    "filesUse": "Loner-Strike 봇 파일 사용",
+    "ownerTitle": "내 게임에서 소유자가 아닐 수도 있어요.",
+    "ownerUsers": "users.ini에 호스트의 소유자 줄(\"loopback\")이 없어서, 게임 메뉴가 나를 다른 플레이어와 똑같이 취급해요.",
+    "ownerAdmin": "plugins.ini가 AMX Mod X 관리자 플러그인(admin.amxx)을 불러오지 않아서, 아무도 소유자나 관리자 권한이 없어요.",
+    "ownerFix": "되돌리면 빠진 것만 추가해요. 파일은 먼저 백업되고, 내가 쓴 줄은 그대로 남아요. 그다음 맵을 다시 시작하세요.",
+    "ownerUse": "소유자 권한 되돌리기",
+    "ownerBusy": "되돌리는 중…",
+    "ownerUsersChanged": "users.ini의 호스트 줄(\"loopback\")이 꺼져 있거나 손으로 바뀌어서, Loner-Strike는 건드리지 않아요. 다시 소유자가 되려면 addons/amxmodx/configs/users.ini에서 고치세요.",
+    "ownerAdminOff": "plugins.ini에서 admin.amxx가 ;로 꺼져 있어서, Loner-Strike는 건드리지 않아요. 다시 소유자가 되려면 addons/amxmodx/configs/plugins.ini에서 ;를 지우세요.",
+    "ownerUnreadable": "Loner-Strike가 users.ini(addons/amxmodx/configs)를 읽지 못해서, 내가 소유자인지 알 수 없고 거기서는 아무것도 바꾸지 않아요."
   },
   "nav": {
     "back": "뒤로",

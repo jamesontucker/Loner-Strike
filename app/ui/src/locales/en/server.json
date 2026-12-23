@@ -1080,10 +1080,12 @@
     "notAServer": "That isn't one of your servers' programs."
   },
   "game": {
-    "adminBack": "AMX Mod X's admin plugin was switched off, so you had no owner rights in your own game. Switched it back on. Restart the map.",
+    "adminBack": "AMX Mod X's admin plugin was missing from plugins.ini, so you had no owner rights in your own game. Added it back. Restart the map.",
+    "cantRead": "Couldn't read {{file}}, so nothing in it was changed: {{error}}",
     "noAnswer": "The game didn't answer in time. It may be busy (a map loading, bots joining) or not hosting a map right now. Try again in a moment.",
     "offline": "No game is loaded. Start one from Play.",
     "ownerBack": "You weren't the owner in your own game any more (users.ini had lost its owner line). Put it back. Restart the map.",
+    "ownerFine": "Nothing was missing: users.ini has its owner line and plugins.ini loads the admin plugin.",
     "serverUsingGamesPort": "The server \"{{name}}\" is using your game's port ({{port}}). Stop it to host from your game.",
     "theGameIsRunningBut": "The game is running but Loner-Strike isn't answering in it. Restart the map; if that doesn't help, open Mods and click Repair."
   },

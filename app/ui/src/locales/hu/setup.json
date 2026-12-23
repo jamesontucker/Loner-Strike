@@ -119,7 +119,16 @@
     "brainText": "A játék szerverkódja (dlls/mp.dll) nem a Loner-Strike-é: egy másik mod vagy botcsomag a sajátját tette be, vagy a Steam visszatette a játékét. A botok a Loner-Strike agya nélkül játszanak, amíg le nem cseréled. A mostaniról előbb mentés készül.",
     "filesTitle": "{{game}}: a botfájlok egy másik botcsomagból vannak.",
     "filesText": "Az itteni {{files}} nem a Loner-Strike-éi, ezért a botok annak a csomagnak a neveit, szintjeit és szövegeit használják. Tedd vissza a Loner-Strike-éit: a csomag fájljairól előbb mentés készül, és a Loner-Strike eltávolítása visszahozza őket.",
-    "filesUse": "A Loner-Strike botfájljainak használata"
+    "filesUse": "A Loner-Strike botfájljainak használata",
+    "ownerTitle": "Lehet, hogy nem te vagy a saját játékod tulajdonosa.",
+    "ownerUsers": "A users.ini-ből hiányzik a gazda tulajdonosi sora (\"loopback\"), ezért a játék menüi úgy kezelnek, mint bármelyik másik játékost.",
+    "ownerAdmin": "A plugins.ini nem tölti be az AMX Mod X admin bővítményét (admin.amxx), ezért senkinek nincs tulajdonosi vagy admin joga.",
+    "ownerFix": "A visszaállítás csak azt teszi hozzá, ami hiányzik: a fájlról előbb mentés készül, a saját soraid pedig maradnak, ahogy vannak. Utána indítsd újra a pályát.",
+    "ownerUse": "Tulajdonosi jogaim visszaállítása",
+    "ownerBusy": "Visszaállítás…",
+    "ownerUsersChanged": "A gazda sora a users.ini-ben (\"loopback\") ki van kapcsolva, vagy kézzel módosították, ezért a Loner-Strike nem nyúl hozzá. Hogy újra tulajdonos legyél, javítsd ki az addons/amxmodx/configs/users.ini fájlban.",
+    "ownerAdminOff": "Az admin.amxx egy ; jellel ki van kapcsolva a plugins.ini-ben, ezért a Loner-Strike nem nyúl hozzá. Töröld a ; jelet az addons/amxmodx/configs/plugins.ini fájlban, hogy újra tulajdonos legyél.",
+    "ownerUnreadable": "A Loner-Strike nem tudta beolvasni a users.ini-t (addons/amxmodx/configs), így nem tudja, hogy te vagy-e a tulajdonos, és ott nem változtat semmit."
   },
   "nav": {
     "back": "Vissza",

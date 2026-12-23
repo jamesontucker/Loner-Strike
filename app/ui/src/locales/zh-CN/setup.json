@@ -118,7 +118,16 @@
     "brainText": "游戏的服务器代码（dlls/mp.dll）不是 Loner-Strike 的：别的模组或机器人包换成了它自己的，或者 Steam 恢复了游戏原版的。在换回来之前，机器人用不上 Loner-Strike 的大脑。现有的那个会先备份。",
     "filesTitle": "{{game}}：机器人文件来自另一个机器人包。",
     "filesText": "这里的 {{files}} 不是 Loner-Strike 的，所以机器人用的是那个包里的名字、水平和台词。换回 Loner-Strike 的吧：那个包的文件会先备份，移除 Loner-Strike 后会放回去。",
-    "filesUse": "使用 Loner-Strike 的机器人文件"
+    "filesUse": "使用 Loner-Strike 的机器人文件",
+    "ownerTitle": "你在自己的游戏里可能不是房主。",
+    "ownerUsers": "users.ini 里没有主机的房主那一行（\"loopback\"），所以游戏菜单把你当成普通玩家。",
+    "ownerAdmin": "plugins.ini 没有加载 AMX Mod X 的管理插件（admin.amxx），所以谁都没有房主或管理员权限。",
+    "ownerFix": "放回去只会补上缺的部分：文件会先备份，你自己的行保持不变。之后请重启地图。",
+    "ownerUse": "找回我的房主权限",
+    "ownerBusy": "正在放回去…",
+    "ownerUsersChanged": "users.ini 里主机那一行（\"loopback\"）被关掉了或被手动改过，所以 Loner-Strike 不会动它。想重新当房主，请在 addons/amxmodx/configs/users.ini 里改好。",
+    "ownerAdminOff": "plugins.ini 里的 admin.amxx 被一个 ; 关掉了，所以 Loner-Strike 不会动它。想重新当房主，请删掉 addons/amxmodx/configs/plugins.ini 里的 ;。",
+    "ownerUnreadable": "Loner-Strike 读不了 users.ini（addons/amxmodx/configs），所以不知道你是不是房主，也不会改动那里。"
   },
   "nav": {
     "back": "上一步",

@@ -569,8 +569,10 @@
     "unknownServer": "Server tidak dikenal."
   },
   "game": {
-    "adminBack": "Plugin admin AMX Mod X dimatikan, jadi kamu tidak punya hak pemilik di game sendiri. Sudah dinyalakan lagi. Mulai ulang map-nya.",
+    "adminBack": "Plugin admin AMX Mod X tidak ada di plugins.ini, jadi kamu tidak punya hak pemilik di game sendiri. Sudah ditambahkan lagi. Mulai ulang map-nya.",
+    "cantRead": "Tidak bisa membaca {{file}}, jadi tidak ada yang diubah di dalamnya: {{error}}",
     "ownerBack": "Kamu bukan lagi pemilik di game sendiri (users.ini kehilangan baris pemiliknya). Sudah dikembalikan. Mulai ulang map-nya.",
+    "ownerFine": "Tidak ada yang hilang: users.ini punya baris pemilik dan plugins.ini memuat plugin admin.",
     "offline": "Belum ada game yang dimuat. Mulai dari Main.",
     "serverUsingGamesPort": "Server “{{name}}” memakai port game kamu ({{port}}). Stop server itu untuk meng-host dari game kamu.",
     "theGameIsRunningBut": "Game sedang jalan tapi Loner-Strike tidak merespons di dalam game. Restart map; kalau masih belum beres, buka Mod lalu klik “Perbaiki”."
