@@ -1888,7 +1888,7 @@
       "by": "autor",
       "admin": "admin_Grumpf",
       "anon": "väike linnuke",
-      "none": "Teemasid veel pole. Need tekivad, kui liigas midagi juhtub: süüdistus cheatimises, üleminekukuulujutt.",
+      "none": "Teemasid veel pole. Foorum täitub hooaja jooksul: scrimikutsed, tulemused, koosseisu uudised, LF-postitused.",
       "foot": "Mootor: vBoard 3.0.1 · Kasutajaid võrgus: {{online}} (liikmeid {{members}}, külalisi {{guests}})",
       "titles": {
         "claim": "[{{tag}}] on cheaterid",
@@ -1917,14 +1917,33 @@
         "claim": "Foorumidraama süüdistusest pärast sinu võitu. Keegi ei pea postitama: viimane sõna on adminidel.",
         "rumor": "Üleminekujutud. Pool foorumit tunneb kedagi, kes tunneb kedagi.",
         "yours": "Sinu süüdistus nende vastu ja mida adminid ütlesid.",
-        "other": "Liiga foorumist."
+        "other": "Liiga foorumist.",
+        "lfClan": "Keegi otsib klanni.",
+        "recruit": "Klann otsib mängijaid.",
+        "scrim": "Scrimikutsed: klannid otsivad treeningmatši.",
+        "poll": "Foorumi lemmikajaviide: kõigi järjestamine.",
+        "config": "Seadete jutt: sensid, rate'id, crosshairid, monitorid.",
+        "newbie": "Uus mängija küsib. Püsikülastajad vastavad, enamasti.",
+        "server": "Serverikuulutus.",
+        "mix": "Mixi- või PUG-õhtu: kes kohale tuleb, see mängib.",
+        "mapPool": "Kaebused kaardipooli üle.",
+        "lan": "LAN-jutud.",
+        "site": "Klanni uus veebileht.",
+        "sponsor": "Sponsorikuulujutud tabeli tipu ümber.",
+        "promo": "Tõusujutud: kes sel hooajal üles tõuseb?",
+        "trash": "Trash talk enne matši.",
+        "ringer": "Asendaja-süüdistus: keegi mängis klanni eest, kuulumata selle koosseisu.",
+        "otherResult": "Teine liigamatš, läbi arutatud.",
+        "result": "Sinu matš, mida arutavad mõlemad klannid ja püsikülastajad.",
+        "roster": "Koosseisu uudised.",
+        "signups": "Liiga adminid hooaja alguses."
       },
       "admin": "Liiga admin",
       "guest": "Külaline",
       "joined": "Liitunud: {{when}}",
       "posts": "Postitusi: {{n}}",
       "goneTitle": "Teema on kadunud",
-      "gone": "Foorum hoiab viimast kümmet teemat. See on välja kukkunud.",
+      "gone": "Vanad teemad kaovad foorumist. See on läinud.",
       "back": "Tagasi foorumisse"
     },
     "rivals": {
@@ -4289,6 +4308,543 @@
       },
       "yourClaim": {
         "0": "Siin [{{tag}}]: arvame, et {{them}} cheatib. Adminid, palun vaadake üle."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "otsin klanni (rifler)",
+            "post": "otsin klanni. rifler, mängin 1.3-st saati, mikker ja vent olemas. enamus õhtuid online peale 8. pm või leia mind ircist"
+          },
+          "1": {
+            "title": "free agent, vajan tiimi",
+            "post": "mu vana klann suri (leader sai koduaresti lol). otsin midagi pooltõsist. oskan awpida või entryt teha, ping 30-40"
+          },
+          "2": {
+            "title": "otsin tõsist klanni, 16+",
+            "post": "otsin klanni, mis päriselt matšidele kohale tuleb. pole mingi pubikangelane, callin strate ja dropin awperile. xfire on profiilis"
+          },
+          "3": {
+            "title": "kas mõni klann vajab kuuendat?",
+            "post": "saan nädala sees asendada, tean smokesid dust2-l, nuke'il ja trainil. infernol olen kehv, ei valeta"
+          },
+          "re": {
+            "0": "pm läks",
+            "1": "postita enne demo lol",
+            "2": "mis su ping meie serverisse on",
+            "3": "meil võib varumängijat vaja minna, tule täna meie kanalisse",
+            "4": "1.3-st saati ja ikka klannita? kahtlane",
+            "5": "bump, mängisin temaga ühe mixi, korralik aim"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] värbab",
+            "post": "{{clan}} otsib awperit. 16+, mikker kohustuslik, pead saama 3 õhtut nädalas. proovimängud meie serveris, pm mulle"
+          },
+          "1": {
+            "title": "[{{tag}}] vajab hooajaks viiendat",
+            "post": "kaotasime ühe tüübi tema tüdruksõbrale, seega vajame kedagi asap. rifler, korralik aim, ei mingit draamat. scrimime enamus õhtuid"
+          },
+          "2": {
+            "title": "{{clan}} proovimängud sel nädalavahetusel",
+            "post": "avatud proovimängud L ja P. oma cfg kaasa, ole õigel ajal. kui proovimängule ei ilmu, pole mõtet enam tulla"
+          },
+          "3": {
+            "title": "[{{tag}}] otsib entry fraggerit",
+            "post": "vajame kedagi, kes päriselt esimesena sisse läheb. lurkereid on meil küll lol. postita vanus, ping ja mis õhtutel saad"
+          },
+          "re": {
+            "0": "pm läks",
+            "1": "mis see vanusepiir päriselt on, olen 15 aga küps",
+            "2": "mitu õhtut on 3 õhtut",
+            "3": "kaotasite tüdruksõbrale, klassika",
+            "4": "kas mikker on vajalik või piisab kiirest trükkimisest",
+            "5": "bump heale klannile, need päriselt tulevad kohale"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim täna 5v5 {{map}}",
+            "post": "[{{tag}}] otsib täna kell 21 scrimi, 5v5 {{map}}, meie server, hltv töötab. kes esimesena vastab, saab"
+          },
+          "1": {
+            "title": "[{{tag}}] otsib sel nädalal scrime",
+            "post": "otsime scrime ükskõik mis õhtuks sel nädalal. mängime kaarte {{map}} ja {{map2}}, teised sobivad ka. addige meid ircis"
+          },
+          "2": {
+            "title": "vaja scrimi KOHE",
+            "post": "5 olemas, server valmis, {{map}}. keegi? ka mix sobib, vaja ainult 5 inimest"
+          },
+          "3": {
+            "title": "[{{tag}}] scrimigraafik",
+            "post": "broneerime scrime järgmiseks kaheks nädalaks. E, K ja N vabad. eelistame {{map2}}, pooled noaga"
+          },
+          "re": {
+            "0": "oleme sees, tuleme teie kanalisse",
+            "1": "mis ip on",
+            "2": "kell 22 saame, 21 mitte",
+            "3": "ff sees või väljas?",
+            "4": "mängime, aga mitte {{map}}. kõik peale {{map}}",
+            "5": "scrimisime nendega eelmine nädal, normaalsed tüübid, server laggib natuke küll"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "kes on praegu parim tiim liigas {{league}}?",
+            "post": "ainult ausad vastused, oma klanni poolt ei hääleta"
+          },
+          "1": {
+            "title": "power rankingud, läks",
+            "post": "postitage oma top 3 liigast {{league}} sel hooajal. alustan: {{top}} esimene, kõik teised võitlevad teise koha eest"
+          },
+          "2": {
+            "title": "küsitlus: kes võidab sel hooajal liiga {{league}}",
+            "post": "hääled teemasse, loen need reedel kokku. ei mingeid teisi kontosid [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, isegi mitte lähedal",
+            "1": "{{pick}} lanis, netis keegi teine",
+            "2": "{{pick}}, kui nende awper kohale tuleb",
+            "3": "kõik ütlevad {{top}}, aga nad pole veel kellegi heaga mänginud",
+            "4": "{{pick}}. mõttetu teema, tabel on olemas",
+            "5": "tume hobune: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "postitage oma sensid",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. madal sens või mine koju"
+          },
+          "1": {
+            "title": "rate'ide teema (loe enne, kui küsid, miks laggid)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. kui oled 56k peal, rate 4500 ja palveta"
+          },
+          "2": {
+            "title": "parim crosshairi värv?",
+            "post": "kasutan juba 2 aastat rohelist vaikimisi. mõtlen tsüaani peale. kas sel on vahet või on see kõik peas"
+          },
+          "3": {
+            "title": "CRT või LCD cs-i jaoks?",
+            "post": "isa tahab LCD osta. kas 100hz CRT peal on päriselt nii suur asi või on see müüt"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. ei vaheta kunagi",
+            "1": "cl_updaterate 101 56k peal lol edu",
+            "2": "CRT. LCD-d ghostivad nagu hullud, kaugele ei näe midagi",
+            "3": "kõrge sensiga mängijad on kõik pubikangelased, tõesta vastupidist",
+            "4": "{{sens}}, m_filter 0, ei mingit kiirendust. palun väga",
+            "5": "crosshairi värvil pole vahet, kätel on"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "kuidas aimi paremaks saada??",
+            "post": "suren liigas {{league}} kõigile, isegi pubides. mingeid nippe? harjutan fy_iceworldil"
+          },
+          "1": {
+            "title": "noobi küsimus: mis on 'lo3'",
+            "post": "kõik kirjutavad enne matši lo3 ja server restardib 3 korda. miks"
+          },
+          "2": {
+            "title": "kuidas teil nii madal ping on",
+            "post": "mul on igas serveris 80-120. kas see on mu adsl või arvuti. varuks on mul 56k lol"
+          },
+          "3": {
+            "title": "kas crouch jump on bugine?",
+            "post": "vahel saan dust2 midis kasti peale ja vahel mitte. kas see on server või mina"
+          },
+          "re": {
+            "0": "deathmatchi serverid + aim kaardid iga päev. otseteed pole",
+            "1": "lo3 = live on 3. see restardib, et kõik oleks valmis. tere tulemast :)",
+            "2": "see oled sina",
+            "3": "otsingunupp on olemas",
+            "4": "pane kazaa kinni, kui mängid",
+            "5": "olge uuega viisakad, me kõik olime kunagi kehvad. peale minu"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "odavad {{slots}} slotiga serverid klannidele",
+            "post": "{{slots}} slotti, 100 tick, hltv slot hinna sees. {{price}} kuus. pm mulle ja saad tasuta proovinädala"
+          },
+          "1": {
+            "title": "[{{tag}}] pubiserver on üleval",
+            "post": "tulge mängima meie {{slots}} slotiga pubisse, 24/7 {{map}}, adminid enamus õhtuid kohal, ei mingeid awp-hoorasid"
+          },
+          "2": {
+            "title": "server rendile, küsi admini",
+            "post": "rendime oma {{slots}} slotiga kasti välja tööpäeva õhtuteks, {{price}} kuus, ftp ligipääs, hltv. päris serverikeskuses, mitte minu keldris"
+          },
+          "re": {
+            "0": "pingisin, 35 siit. nice",
+            "1": "{{price}} on röövimine, ma maksan poole vähem",
+            "2": "kas seal on matšide jaoks hltv",
+            "3": "kas saan admini, kui annetan",
+            "4": "mängisin seal eile õhtul, chokke oli kella 23 paiku jube palju"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix täna kell 21",
+            "post": "mix meie serveris täna õhtul, vaja veel 6. {{map}} ja mis hääletusel võidab. ei mingeid smurfe, ei mingeid pubikangelasi"
+          },
+          "1": {
+            "title": "PUG-õhtu neljapäeval",
+            "post": "iganädalane pug, kaptenid valivad, tiimid paigas kell 21. pane ennast teemasse kirja"
+          },
+          "2": {
+            "title": "hiline mix, keegi?",
+            "post": "uni ei tule, server üleval, {{map}}. tulge"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1, kui pole {{map}}",
+            "2": "+1, võtan venna kaasa",
+            "3": "ei saa, homme kool",
+            "4": "eelmine mix oli tund aega 4v6, organiseerige paremini pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "miks {{map}} ikka veel poolis on",
+            "post": "kõige CT-poolsem kaart üldse. visake välja, pange {{map2}} tagasi"
+          },
+          "1": {
+            "title": "kaardipool järgmiseks hooajaks",
+            "post": "adminid palun, rohkem {{map2}}, vähem {{map}}. kõik teame, et dust2 võidaks hääletuse niikuinii"
+          },
+          "2": {
+            "title": "{{map}} on katki ja kõik teavad seda",
+            "post": "boostikohad igal pool, üks smoke peatab terve tiimi. kes seda pickib"
+          },
+          "re": {
+            "0": "{{map}} on okei, teie tiim lihtsalt ei oska executesid",
+            "1": "{{map2}} on hullem ja sa tead seda",
+            "2": "terve hooaeg dust2, probleem lahendatud",
+            "3": "nad ei muuda seda kunagi, adminitel on liiga kiire",
+            "4": "+1 {{map}} välja",
+            "5": "õpi smokesid ära"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN-pidu sel laupäeval",
+            "post": "minu kelder, 12 kohta, oma arvuti ja pikendusjuhe kaasa. ema teeb pirukaid"
+          },
+          "1": {
+            "title": "kas keegi läheb järgmine kuu suurele LANile?",
+            "post": "mõtleme klanniga kohale sõita. kes CRT-sid tassib, mina enam ei tee seda"
+          },
+          "2": {
+            "title": "arvutiklubi turniir",
+            "post": "kesklinna arvutiklubi teeb 5v5 turniiri, $10 osavõtutasu, võitja saab videokaardi. kes tuleb"
+          },
+          "re": {
+            "0": "võtan oma 19-tollise CRT kaasa, vaja kaht inimest kandmiseks",
+            "1": "pirukad = olen kohal",
+            "2": "eelmisel LANil komistas keegi finaalis switchi otsa",
+            "3": "vanemad ütlesid võib-olla, mis tähendab ei",
+            "4": "lanil selgub, kes on päriselt hea"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] uus leht on üleval!",
+            "post": "{{clan}} sai lõpuks päris lehe. uudised, koosseis, demod. kirjutage külalisteraamatusse, flame kustutatakse"
+          },
+          "1": {
+            "title": "vaadake meie uut layouti",
+            "post": "terve nädalavahetus läks [{{tag}}] lehe peale. flash intro tuleb varsti. öelge, mis arvate (olge head)"
+          },
+          "2": {
+            "title": "[{{tag}}] leht kolis",
+            "post": "vahetasime hostingut, vana suri. uuendage järjehoidjad ja lisage meid oma lingilehele"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "leht on ilus, aga muusika hakkab ise mängima",
+            "2": "kirjutasin külalisteraamatusse",
+            "3": "geocities helistas",
+            "4": "lingige meid tagasi ja lisame teid"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] sai sponsori?",
+            "post": "kuulsin, et {{sClan}} räägib kohaliku arvutipoega. vähemalt tasuta hiirematid ja särgid. mõnus neil"
+          },
+          "1": {
+            "title": "sponsorikuulujutt",
+            "post": "räägitakse, et [{{sTag}}] saab riistvarasponsori, kui nad sel hooajal üles tõusevad. teab keegi rohkem"
+          },
+          "2": {
+            "title": "kuidas üldse sponsorit saada",
+            "post": "[{{sTag}}] on väidetavalt nüüd ühe saanud. kas lihtsalt kirjutad firmadele meili või mis"
+          },
+          "re": {
+            "0": "see on 10% sooduskupong, rahunege maha",
+            "1": "tasuta kõrvaklapid lähevad selles liigas sponsori alla lol",
+            "2": "tubli neile, ära teenitud",
+            "3": "vaadake, nüüd kaotavad järgmine nädal",
+            "4": "mu onul on arvutipood, tahate, et teid sponsoreeriks mingi tüüp nimega Ants"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "kas [{{usTag}}] tõuseb?",
+            "post": "{{us}} näeb sel hooajal hea välja. kas jõuavad liigasse {{up}} või chokivad play-off'is?"
+          },
+          "1": {
+            "title": "kes tõuseb sel hooajal liigasse {{up}}",
+            "post": "[{{usTag}}] ja {{other}} paistavad favoriidid. on kellelgi veel šanssi?"
+          },
+          "2": {
+            "title": "[{{usTag}}] järgmisel hooajal liigas {{up}}?",
+            "post": "kui nad nii jätkavad, on nad siit läinud. näeme liigas {{up}}"
+          },
+          "re": {
+            "0": "chokivad. iga kord",
+            "1": "liigas {{up}} tehakse nad maatasa, hüpe on tohutu",
+            "2": "nad on päris head, vaatasin nende viimast matši hltv-st",
+            "3": "play-off on hoopis teine mäng",
+            "4": "tõuske juba üles, et ülejäänutel oleks ka šanss"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] järgmisel nädalal",
+            "post": "tasuta võit. näeme serveris, võtke taskurätikud kaasa"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] ennustus",
+            "post": "{{win}}-3. ja need 3 on eco raundid, mis me lõbu pärast ära anname"
+          },
+          "2": {
+            "title": "{{us}} on üle hinnatud",
+            "post": "nad pole kedagi võitnud. vaatame, mis juhtub, kui nad päris tiimiga mängivad"
+          },
+          "3": {
+            "title": "sõnum klannile [{{usTag}}]",
+            "post": "teie serveri ping on nali ja teie awper ka. näeme järgmisel nädalal"
+          },
+          "re": {
+            "0": "suured sõnad tiimilt, kes eelmine nädal mixile kaotas",
+            "1": "tehke sellest teemast screenshot",
+            "2": "ja sellepärast ei postitata enne matši",
+            "3": "lol jälle läks",
+            "4": "[{{usTag}}] ei loe seda foorumit isegi",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] kasutas keelatud asendajat",
+            "post": "nende viies eile õhtul polnud nende koosseisus. mängib kõrgemas divisjonis, kõik teavad. adminid?"
+          },
+          "1": {
+            "title": "keelatud asendajad liigas {{league}}?",
+            "post": "[{{fwTag}}] tuli kohale mingi tüübiga, keda keegi pole kunagi näinud ja kes tegi meile 30 fräggi. jah muidugi."
+          },
+          "2": {
+            "title": "{{fw}} koosseisu kontroll pls",
+            "post": "adminid, kas saate kontrollida, kes mängis klanni [{{fwTag}}] eest meie vastu? uus nimi, haige aim, „lihtsalt sõber“. okei"
+          },
+          "re": {
+            "0": "või te lihtsalt kaotasite lol",
+            "1": "see oli ta nõbu, ta on uus",
+            "2": "postita demo või lõpeta nutmine",
+            "3": "adminid ei kontrolli niikuinii kunagi",
+            "4": "igal tiimil, kes teid võidab, on vist asendaja"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}], {{fmap}}. head mängud, aitäh, et õigel ajal kohal olite"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}}, {{fmap}}",
+            "post": "{{fws}}-{{fls}}. meie awper oli tules, demod tulevad hiljem meie lehele"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo on üleval, {{fmap}}. mõned küsisid, kuidas me oma B executesid teeme, palun väga"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, kordusmäng?",
+            "2": "{{fmap}} on niikuinii mündivise",
+            "3": "nice, nägin hltv-s",
+            "4": "nende eco raundid olid nali"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}}, {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "mitteilmumine: [{{lTag}}] vs [{{wTag}}]",
+          "titleForfeit": "loobumine: [{{lTag}}] vs [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} oli kaardil {{map}} tules, aitäh mängude eest",
+            "1": "{{ws}}-{{ls}}, hea matš. aitäh kõigile, kes vaatasid",
+            "2": "gg wp. {{map}} on nüüd meie kaart, sorry not sorry",
+            "3": "head mängud [{{lTag}}], tihedam kui skoor näitab. demo meie lehel",
+            "4": "{{star}} vedas meid, ülejäänud lihtsalt vaatasid. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, viik. keegi pole rahul, gg ikkagi",
+            "1": "viik kaardil {{map}}. kordusmäng scrimina millal iganes"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] ei ilmunud kohale. Loobumisvõit klannile [{{wTag}}]. Reeglid on reeglid.",
+            "1": "Admin: [{{lTag}}] ei ilmunud 15 minuti jooksul. Võit läheb klannile [{{wTag}}]."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] lahkus keset matši. See loetakse loobumiseks, [{{wTag}}] võidab.",
+            "1": "Admin: [{{lTag}}] ei mänginud matši lõpuni. Loobumisvõit klannile [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "ütlesin ju, et {{map}} on meie oma",
+              "3": "{{star}} MVP",
+              "4": "hea matš, teie entry oli tüütu lol",
+              "5": "järgmine."
+            },
+            "gg": {
+              "0": "gg wp, te väärisite seda",
+              "1": "gg, kordusmängus saame teid kätte",
+              "2": "gg. meie eco raundid kaotasid selle",
+              "3": "gg, {{star}} oli uskumatu"
+            },
+            "salty": {
+              "0": "lag. teie server on teie keldris",
+              "1": "gg vist. mängisime 2 varumängijaga",
+              "2": "pooled meist olid 56k peal, see ei tähenda midagi",
+              "3": "tore kämpimine",
+              "4": "{{map}} on naljakaart, kordusmäng päris kaardil"
+            },
+            "crowd": {
+              "0": "vaatasin hltv-s, see püstoliraund oli haige",
+              "1": "tihe mäng, gg mõlemale",
+              "2": "lol see skoor",
+              "3": "demo? tahan seda clutchi näha",
+              "4": "[{{wTag}}] näeb sel hooajal tugev välja",
+              "5": "kus see pingutus eelmisel hooajal oli"
+            },
+            "streakWon": {
+              "0": "[{{sTag}}] on võitnud {{streak}} korda järjest. keegi peatage nad",
+              "1": "[{{sTag}}] on {{streak}} võidu seerias, kes järgmine",
+              "2": "{{streak}} järjest. kas nad on nüüd päriselt head?"
+            },
+            "streakLost": {
+              "0": "[{{sTag}}] on kaotanud {{streak}} korda järjest, raske hooaeg",
+              "1": "[{{sTag}}] ei suuda viimasel ajal üldse võita"
+            },
+            "ringer": {
+              "0": "kes on {{star}}? pole seda nime liigas {{league}} kunagi näinud. asendaja much",
+              "1": "kena asendaja",
+              "2": "{{star}} pole muidugi mingi smurf kõrgemast divisjonist, jah jah"
+            },
+            "free": {
+              "0": "olime täpselt kell 21 serveris. tasuta võit vist",
+              "1": "ootasime 20 min tühja",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "meie server jooksis kokku ja palusime uut aega. vaata oma pm-e, admin",
+              "1": "poolel meie tiimil läks elekter ära, postitasime selle enne matši",
+              "2": "nad ei viitsinud 5 minutitki oodata. stiilne"
+            },
+            "sorry": {
+              "0": "sorry rahvas, ei saanud 5 kokku. kordusmäng scrimina?",
+              "1": "meie viga. rohkem ei juhtu",
+              "2": "päris elu tuli vahele, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: Loobumiskaotus jääb jõusse. Ajamuutuse taotlused tuleb esitada 24 tundi ette, see on reeglites kirjas.",
+              "1": "Admin: Lukustatud. Arutage edasi privaatsõnumites."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] tervitab: {{name}}",
+              "post": "palun tervitage klanni {{us}} uut liiget {{name}}. proovimängud läksid hästi, esimene matš järgmisel nädalal"
+            },
+            "1": {
+              "title": "koosseisu uuendus: {{name}} liitub klanniga [{{usTag}}]",
+              "post": "{{name}} on sees. vajasime kedagi, kes ventis räägib, nüüd on meil keegi, kes kunagi ei lõpeta"
+            },
+            "2": {
+              "title": "uus liige",
+              "post": "[{{usTag}}] võttis klanni mängija {{name}}. scrimid teretulnud"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} lahkub klannist [{{usTag}}]",
+              "post": "{{name}} pole enam meiega. ei mingit draamat, edu edaspidiseks"
+            },
+            "1": {
+              "title": "koosseisu muudatus",
+              "post": "{{name}} ja [{{usTag}}] läksid eri teed. otsime asemele kedagi"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "uus klann: {{us}} [{{usTag}}]",
+              "post": "tere kõigile, oleme liigas {{league}} uued: {{names}}. scrimime enamus õhtuid, addige meid ircis"
+            },
+            "1": {
+              "title": "[{{usTag}}] on siin",
+              "post": "{{us}} just loodi. koosseis: {{names}}. olge meiega leebed (ärge olge)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "tere tulemast",
+              "1": "hea värbamine",
+              "2": "gl sel hooajal",
+              "3": "kes? pole kuulnudki"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "kuhu edasi?",
+              "2": "seda oli oodata"
+            },
+            "newClan": {
+              "0": "tere tulemast liigasse {{league}}",
+              "1": "scrimige meiega kunagi",
+              "2": "jälle uus klann, lahe. näeme serveris"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: uue hooaja mängukava on üleval",
+            "post": "Mängukava on üleval. MR{{mr}}, 5v5, kes 15 minuti pärast kohal pole, saab loobumiskaotuse, demod nõudmisel. glhf kõigile"
+          },
+          "1": {
+            "title": "{{league}}: hooaeg algab nüüd",
+            "post": "Mängud on välja pandud. Matšiserveritel peab olema HLTV slot. Palun lugege enne küsimist reeglite teemat."
+          },
+          "2": {
+            "title": "hooaja reeglid + mängukava",
+            "post": "Samad reeglid mis eelmisel hooajal: MR{{mr}}, pooled noaga, ff sees, skriptid keelatud. Teatage tulemustest selles foorumis."
+          },
+          "re": {
+            "0": "glhf kõigile",
+            "1": "kas me saame keset hooaega oma tagi muuta?",
+            "2": "millal play-off algab",
+            "3": "{{map}} 1. nädalal, nice",
+            "4": "kellel on veel eelmisest hooajast klann alles lol"
+          }
+        }
       }
     },
     "news": {
