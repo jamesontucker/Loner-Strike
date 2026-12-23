@@ -861,8 +861,9 @@ pub(crate) fn status() -> Value {
             "page": MODEL_PAGE,
         },
         "built": crate::voice::program("ls-tts", "tts-agent").is_some() || crate::voice::program("ls-tts-vk", "tts-agent").is_some(),
-        // the languages bots speak aloud (ISO codes); bot chat in others is typed
-        "spoken": super::SPOKEN,
+        // the languages bots speak aloud (ISO codes): the model's, and the installed pack's own casts (pack 2f: lv pl tr
+        // uk, their pack lines); bot chat in others is typed
+        "spoken": super::spoken_here(&super::pack::natives(), &super::pack::list()),
     })
 }
 

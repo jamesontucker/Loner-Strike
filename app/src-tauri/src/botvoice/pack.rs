@@ -569,6 +569,11 @@ mod tests {
     }
 
     #[test]
+    fn an_install_on_2e_moves_to_2f() {
+        moves_on("2e", "2f");
+    }
+
+    #[test]
     fn pack_versions_order_with_their_letters() {
         assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("2d") && rank("2d") < rank("2e") && rank("2e") < rank("2f") && rank("2f") < rank("3") && rank("9") < rank("10"));
         assert_eq!(rank("2.unpacking"), None);

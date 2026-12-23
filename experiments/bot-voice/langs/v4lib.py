@@ -12,9 +12,10 @@ W = os.environ.get('V4_W', 'S:/ls-agents/voices4')
 LOCK = 'F:/gpu-lock'
 ME = 'voices4 (lv pl tr uk bot voices)'
 def low():
-    """below normal priority (0x4000)"""
+    """idle priority (0x40): the lowest (owner 2026-12-23: these voices take the card and the processor only when
+    nobody else wants them)"""
     try:
-        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)
     except Exception:
         pass
 
@@ -71,6 +72,10 @@ def wait_clear(deadline_min=90):
             why = "the integration agent's test is using the card"
         elif foreign_lock():
             why = 'gpu-lock: ' + foreign_lock()
+        elif others_busy():
+            why = others_busy()
+        elif card_free_mb()[1] > int(os.environ.get('V4_BASE_MB', '3200')):
+            why = 'the card is in use (%d MB taken)' % card_free_mb()[1]
         elif os.path.exists('F:/gpu-want') and ME not in open('F:/gpu-want', encoding='utf-8', errors='replace').read():
             why = 'gpu-want: ' + open('F:/gpu-want', encoding='utf-8', errors='replace').read().strip()[:100]
         if not why and take_lock():
@@ -84,6 +89,38 @@ def wait_clear(deadline_min=90):
         if time.time() - t0 > deadline_min * 60:
             log('giving up waiting:', why); return False
         log('waiting:', why); drop_lock(); time.sleep(30)
+
+# (training jobs only: the order agent's CPU checks, ls-intent on the processor, aren't on the card)
+OTHERS = ('train_win', 'sft.py', 'dpo.py', 'lora.py', 'super.py', 'train.py', 'train_')
+def others_busy():
+    """lowest priority (owner 2026-12-23): the order model agent's (or anyone's) training or eval on the card, by its
+    processes, or the card's memory taken beyond the desktop's ~1.8 GB before ours is loaded"""
+    r = subprocess.run(['powershell', '-NoProfile', '-Command',
+                        "Get-CimInstance Win32_Process -Filter \"Name='python.exe' or Name='pythonw.exe' or Name='wsl.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
+                       capture_output=True, text=True, creationflags=0x08000000)
+    for l in r.stdout.splitlines():
+        pid, _, cmd = l.partition('\t'); c = cmd.lower()
+        if 'voices4' in c or not pid.strip().isdigit() or int(pid) == os.getpid():
+            continue
+        if any(k in c for k in OTHERS):
+            return 'training: ' + cmd.strip()[:80]
+    return None
+
+_mine = [None]
+def note_mine():
+    """after our model is on the card: what the card holds now (ours and the desktop's)"""
+    _mine[0] = card_free_mb()[1]
+
+def card_grew():
+    """someone else put something on the card since note_mine() (2.5 GB more than ours and the desktop's)"""
+    return _mine[0] is not None and card_free_mb()[1] > _mine[0] + 2500 and 'the card filled up (someone else)'
+
+def card_free_mb():
+    try:
+        u, t = subprocess.check_output(['nvidia-smi', '--query-gpu=memory.used,memory.total', '--format=csv,noheader,nounits'], creationflags=0x08000000, timeout=30).decode().split(',')
+        return int(t) - int(u), int(u)
+    except Exception:
+        return 0, 99999
 
 def gpu_wanted():
     """someone else asked for the card (F:/gpu-want)"""
@@ -124,7 +161,7 @@ def _whisper():
         p = os.environ.get('V4_WHISPER', 'F:/ls-tts/models/whisper-m')
         dt = torch.float16 if WHISPER_DEV.startswith('cuda') else torch.float32
         if not WHISPER_DEV.startswith('cuda'):
-            torch.set_num_threads(6)
+            torch.set_num_threads(int(os.environ.get('V4_THREADS', '6')))
         _w = (WhisperProcessor.from_pretrained(p), WM.from_pretrained(p, torch_dtype=dt).to(WHISPER_DEV).eval())
     return _w
 

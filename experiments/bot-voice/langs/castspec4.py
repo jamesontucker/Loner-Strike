@@ -70,6 +70,15 @@ def main(out):
                       f"{pitch.capitalize()} pitch, {q} voice. {d.capitalize()}, {pace} pace. Playing an online game with his grandchildren's friends on a headset microphone."
                       .replace("his grandchildren", "his grandchildren" if sex == 'm' else "her grandchildren"))
                 add(name, sex, age, 'old', 'old' + sex, en)
+        # the order they're made in (the deadline may cut a cast short: whoever is done ships): the sexes and age groups
+        # mixed from the start
+        P = ['m27', 'f24', 'km14', 'om80', 'm21', 'f30', 'm35', 'kf13', 'm19', 'f43', 'of82', 'm46', 'km12', 'f18', 'm25', 'kf15',
+             'm56', 'om88', 'f34', 'm42', 'km13b', 'f21', 'm17', 'of77', 'm29', 'kf12', 'f27', 'm51', 'om76', 'm23', 'f38', 'km13',
+             'kf14', 'm32', 'f48', 'om84', 'm38', 'f54', 'km15', 'of87', 'm33', 'f29']
+        rank = {f'{code}_{k}': i for i, k in enumerate(P)}
+        for v in voices:
+            v['prio'] = rank.get(v['name'], 99)
+        assert len({v['prio'] for v in voices}) == len(voices), [v['name'] for v in voices if v['prio'] == 99]
         cast['langs'][code] = dict(name=c['name'], whisper=c['whisper'], how=c['how'], voices=voices)
     json.dump(cast, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print({k: len(v['voices']) for k, v in cast['langs'].items()})

@@ -28,17 +28,27 @@ STATE = W + '/design4.json'; st = json.load(open(STATE, encoding='utf-8')) if os
 def save_state():
     tmp = STATE + '.tmp'; json.dump(st, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, STATE)
 
+DEV = os.environ.get('V4_DEVICE', 'cuda')   # (cpu: the processor alone, no card, no lock; V4_THREADS threads, float32)
+if DEV == 'cpu':
+    import v4lib
+    v4lib.WHISPER_DEV = 'cpu'; torch.set_num_threads(int(os.environ.get('V4_THREADS', '3')))
+
 def card_wanted():
-    return game() or foreign_lock() or integration_gpu() or gpu_wanted()
+    if DEV == 'cpu':
+        return stop_asked()
+    return game() or foreign_lock() or integration_gpu() or gpu_wanted() or others_busy() or card_grew()
 
 def load():
-    if not wait_clear(int(os.environ.get('V4_WAIT_MIN', '5'))):
+    if DEV != 'cpu' and not wait_clear(int(os.environ.get('V4_WAIT_MIN', '5'))):
         sys.exit(75)
     from voxcpm import VoxCPM
     # (bfloat16, the checkpoint's own, has no fast path on the 2080 Ti (Turing): ~2.7 steps a second. float16 runs there)
     import voxcpm.model.voxcpm2 as vm
-    vm.pick_runtime_dtype = lambda device, dt: os.environ.get('V4_DTYPE', 'float16')
-    m = VoxCPM.from_pretrained(MODEL, load_denoiser=False, optimize=False)
+    vm.pick_runtime_dtype = lambda device, dt: os.environ.get('V4_DTYPE', 'float32' if DEV == 'cpu' else 'float16')
+    m = VoxCPM.from_pretrained(MODEL, load_denoiser=False, optimize=False, device=DEV)
+    gen(m, 'test'); whisper()
+    if DEV != 'cpu':
+        torch.cuda.synchronize(); note_mine()
     log('VoxCPM2 ready, sample rate', m.tts_model.sample_rate)
     return m
 
@@ -54,7 +64,7 @@ def design(m, names):
         if st.get(name, {}).get('ref'):
             continue
         n += 1
-        if n % 3 == 0 and card_wanted():
+        if n > 1 and card_wanted():
             save_state(); drop_lock(); log('the card is wanted: stopping (75)'); sys.exit(75)
         rl = v['code'] if v['how'] == 'voxcpm' else 'ru'; text = REF[rl]; lo, hi = window(v); takes = []
         for k in range(int(os.environ.get('V4_TAKES', '3'))):
@@ -109,6 +119,29 @@ def lines(m, jf, rf):
         res[j['id']] = dict(j, tries=tries, ok=best[1]['ok'], done=True)
     save(); log('LINES DONE', sum(1 for r in res.values() if r.get('ok')), 'of', len(res), 'pass')
 
+BAKE = {'pl': 'no dobra, myślę, że gramy tę rundę spokojnie. nie mają kasy, więc, yyy, pewnie po prostu na nas ruszą.',
+        'tr': 'evet, yani, bence bu eli yavaş oynayalım. paraları yok, o yüzden, ıı, herhalde direkt üstümüze koşacaklar.'}
+def bake(m, codes):
+    """each Polish and Turkish voice's preview (preview/<voice>.wav): a calm line cloned from its reference, heard right"""
+    os.makedirs(W + '/preview', exist_ok=True); sr = m.tts_model.sample_rate; n = 0
+    for name, v in sorted(VOX.items(), key=lambda kv: kv[1]['prio']):
+        s = st.get(name) or {}
+        if v['code'] not in codes or not s.get('ref') or os.path.exists(f'{W}/preview/{name}.wav'):
+            continue
+        n += 1
+        if n > 1 and card_wanted():
+            drop_lock(); log('the card is wanted: stopping (75)'); sys.exit(75)
+        best = None
+        for k in range(3):
+            a = gen(m, BAKE[v['code']], prompt_wav_path=s['ref'], prompt_text=s['ref_text'], reference_wav_path=s['ref']); x, xsr = finish(a, sr)
+            ok, info = check(x, xsr, BAKE[v['code']], v['whisper'])
+            if best is None or (ok, -info['cer']) > (best[0], -best[1]['cer']):
+                best = (ok, info, x)
+            if ok:
+                break
+        sf.write(f'{W}/preview/{name}.wav', best[2], 24000, subtype='PCM_16'); log(name, 'preview', 'ok' if best[0] else best[1]['why'])
+    log('BAKE DONE')
+
 if __name__ == '__main__':
     mode = sys.argv[1]
     try:
@@ -119,7 +152,10 @@ if __name__ == '__main__':
             if all(st.get(n, {}).get('ref') for n in names):
                 log('DESIGN DONE (nothing to do)'); sys.exit(0)
             design(load(), names)
+        elif mode == 'bake':
+            bake(load(), sys.argv[2].split(','))
         elif mode == 'lines':
             lines(load(), sys.argv[2], sys.argv[3])
     finally:
-        drop_lock()
+        if DEV != 'cpu':
+            drop_lock()

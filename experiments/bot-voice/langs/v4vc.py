@@ -36,14 +36,24 @@ def piper(code, text, v, k):
     b.seek(0); a, sr = sf.read(b, dtype='float32')
     return a, sr
 
+DEV = os.environ.get('V4_DEVICE', 'cuda')   # (cpu: the processor alone, no card, no lock; V4_THREADS threads)
+if DEV == 'cpu':
+    import v4lib
+    v4lib.WHISPER_DEV = 'cpu'; torch.set_num_threads(int(os.environ.get('V4_THREADS', '3')))
+
 def card_wanted():
-    return game() or foreign_lock() or integration_gpu() or gpu_wanted()
+    if DEV == 'cpu':
+        return stop_asked()
+    return game() or foreign_lock() or integration_gpu() or gpu_wanted() or others_busy() or card_grew()
 
 def load():
-    if not wait_clear(int(os.environ.get('V4_WAIT_MIN', '5'))):
+    if DEV != 'cpu' and not wait_clear(int(os.environ.get('V4_WAIT_MIN', '5'))):
         sys.exit(75)
     from chatterbox.vc import ChatterboxVC
-    vc = ChatterboxVC.from_pretrained('cuda')
+    vc = ChatterboxVC.from_pretrained(DEV)
+    whisper()
+    if DEV != 'cpu':
+        note_mine()
     log('Chatterbox VC ready')
     return vc
 
@@ -102,4 +112,5 @@ if __name__ == '__main__':
         elif sys.argv[1] == 'bake':
             bake(load(), sys.argv[2].split(','))
     finally:
-        drop_lock()
+        if DEV != 'cpu':
+            drop_lock()
