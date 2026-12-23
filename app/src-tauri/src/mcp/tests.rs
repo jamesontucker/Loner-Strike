@@ -1715,7 +1715,7 @@ async fn settings_tools_follow_the_table() {
 fn brain_switches_of_1_2_0() {
     for c in [
         "bot_ls_vcombat", "bot_ls_ride", "bot_ls_ride_joy", "bot_ls_drive", "bot_ls_hints", "bot_ls_ladder_queue", "bot_ls_ze_cover", "bot_ls_ze_ladder_queue",
-        "bot_ls_ze_fragile_cost", "bot_ls_ze_gap_cost", "bot_ls_ze_clip_cost", "bot_ls_ze_steps", "bot_ls_ze_off", "bot_ls_ze_safe", "mp_ls_vehicles",
+        "bot_ls_ze_fragile_cost", "bot_ls_ze_gap_cost", "bot_ls_ze_clip_cost", "bot_ls_ze_steps", "bot_ls_ze_off", "bot_ls_ze_safe", "bot_ls_ze_zombie_ladder_pass", "mp_ls_vehicles",
         "mp_ls_mounted_belt", "mp_ls_mounted_reload",
     ] {
         assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
