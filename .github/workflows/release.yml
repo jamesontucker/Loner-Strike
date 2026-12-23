@@ -104,7 +104,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-latest
+          - platform: macos-15
             args: --target universal-apple-darwin
             # 7-Zip goes in as a program, not a resource, so it's signed and notarized with the app
             extra_bins: ',"binaries/7zz"'
@@ -249,7 +249,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ matrix.platform == 'macos-15' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -259,7 +259,7 @@ jobs:
       # playit publishes no Mac build, so it's built from their v1.2.0 source for both Macs;
       # Windows gets their own signed build, checked against its sha256.
       - name: Build playit's agent (Mac)
-        if: matrix.platform == 'macos-latest'
+        if: matrix.platform == 'macos-15'
         run: |
           git clone --depth 1 --branch v1.2.0 https://github.com/playit-cloud/playit-agent "$RUNNER_TEMP/playit"
           cd "$RUNNER_TEMP/playit"
@@ -328,7 +328,7 @@ jobs:
       # ls-tts (app/tts-agent): bot voices' live lines (Qwen3-TTS through qwentts.cpp, fetched by git at
       # pinned commits), with Metal on a Mac like ls-intent
       - name: Build ls-voice, ls-intent and ls-tts (Mac)
-        if: matrix.platform == 'macos-latest'
+        if: matrix.platform == 'macos-15'
         env:
           GGML_NATIVE: "OFF"
         run: |
@@ -476,7 +476,7 @@ jobs:
       # with the app's identity and the hardened runtime (a program among the resources isn't
       # signed, and notarization would refuse it)
       - name: 7-Zip (Mac)
-        if: matrix.platform == 'macos-latest'
+        if: matrix.platform == 'macos-15'
         run: |
           S=app/src-tauri/resources/macos/7zip/7zz
           echo "8e495531e1b2b8cb169ca583493922d4ab386007756418c15b95f07f642c35fb  $S" | shasum -a 256 -c -
@@ -485,7 +485,7 @@ jobs:
 
       # Notarization reads the App Store Connect key from a file
       - name: Write the notarization key
-        if: matrix.platform == 'macos-latest'
+        if: matrix.platform == 'macos-15'
         env:
           APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
         run: |
