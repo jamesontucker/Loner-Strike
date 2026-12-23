@@ -3541,10 +3541,11 @@ public bb_start_prep()
 	end_build()
 	if (!g_ActN)
 		return
-	// (round the bases on the way to their own: through one, they ran into its walls)
+	// (round the bases on the way to their own: through one, they ran into its walls. A base's floor: once on it, across
+	// it is free - a builder in walks to a spot in it, not out round its walls and in again)
 	for (new s = 0; s < g_ActN; s++)
 		for (new i = 0; i < g_RegN[g_Act[s]]; i++)
-			botnav_wall(g_Reg[g_Act[s]][i], 1)
+			botnav_wall(g_Reg[g_Act[s]][i], 2)
 	// (nor over the tops of blocks that aren't there any more)
 	for (new a = 0; a < g_AN; a++)
 		if (g_Trig[a] && !g_Lift[a])

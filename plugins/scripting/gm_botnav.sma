@@ -44,7 +44,8 @@
 	                                             brain climbs them; the .nav has no links for them)
 	  Float:botnav_flood_dist(slot, area)        -1.0 when unreachable
 	  botnav_wall(area, on)                      routes go round this area while there's another way (walled
-	                                             up by players: a Base Builder base); area -1: all of them
+	                                             up by players: a Base Builder base); on 2: a base's floor -
+	                                             dear to get onto, free from one of its areas to the next; area -1: all of them
 	  botnav_farthest(slot, Float:out[3])        area farthest from the flood origin
 	  botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts, ladders = 0)
 	                                             (ladders: 1 up and down ladders, +2 a run from someone)
@@ -124,7 +125,7 @@ new g_Conn[MAX_CONNS]
 // links bots got stuck on, this map: two failures and the planner goes round them
 new g_ConnFail[MAX_CONNS]
 new bool:g_Deadly[MAX_AREAS], g_DeadlyN
-new bool:g_Walled[MAX_AREAS]                  // botnav_wall
+new g_Walled[MAX_AREAS]                       // botnav_wall: 0 open, 1 walled, 2 a base's floor
 // a grid over the mesh for area_at: each cell lists the areas whose box (4 units out) touches it.
 // A scan of every area was 0.1-0.5 ms a call, and callers ask a lot (the Base Builder base search
 // asked thousands of times)
@@ -860,7 +861,10 @@ Float:edge_cost(a, b)
 		c += DEADLY_COST
 	if (g_Deadly[b])
 		c += DEADLY_COST
-	if (g_Walled[b])
+	// (a walled area is dear - but a Base Builder base's floor (2) has its walls at its edge: from one of its areas to
+	// the next is a walk across it. Every one of them dear on its own sent a route from one spot in a base to another
+	// out round its walls and back in)
+	if (g_Walled[b] && (g_Walled[b] != 2 || g_Walled[a] != 2))
 		c += BROKEN_COST
 	return c
 }
@@ -2446,7 +2450,7 @@ public n_area_at(plugin, params)
 
 public n_wall(plugin, params)
 {
-	new a = get_param(1), bool:on = get_param(2) != 0
+	new a = get_param(1), on = clamp(get_param(2), 0, 2)
 	if (a < 0)
 		arrayset(g_Walled, on, MAX_AREAS)
 	else if (a < g_Areas)
