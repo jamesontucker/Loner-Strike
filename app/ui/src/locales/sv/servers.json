@@ -910,7 +910,7 @@
     "willList": "De läggs till bland dina servrar här med samma namn, portar och id:n och behåller sina inställningar, admins, lösenord, banrotationer och plugins.",
     "willCopy": "Deras filer kopieras till den här datorn (ungefär {{size}}), och Loner-Strike håller dem sedan i takt med maskinen.",
     "keepsRunning": "De fortsätter att köra medan de kopieras. Spelarna märker inget.",
-    "thenUpdate": "Sedan uppdateringen till den här versionen: den installeras av sig själv när ingen spelar (”Uppdatera automatiskt när ingen spelar” under ”Översikt” för varje server), eller tryck på ”Uppdatera nu”. Den stoppar servern i några minuter.",
+    "thenUpdate": "Sedan uppdateringen till den här versionen: den installeras av sig själv när ingen spelar (reglaget ”Uppdatera automatiskt när ingen spelar” på fliken ”Hälsa” för varje server), eller tryck på ”Uppdatera nu”. Den stoppar servern i några minuter.",
     "wontHappen": "Vad som inte händer",
     "noNewServers": "Inga nya servrar skapas, och Valves server laddas inte ner igen.",
     "noMachineChanges": "Inget på maskinen ändras nu: varken servrarna, deras filer, maskinens brandvägg eller dess andra program.",

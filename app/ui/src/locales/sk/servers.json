@@ -932,7 +932,7 @@
     "willList": "Pridajú sa sem k tvojim serverom s rovnakými názvami, portami a ID a ostanú im nastavenia, admini, heslá, rotácie máp aj pluginy.",
     "willCopy": "Ich súbory sa skopírujú na tento počítač (asi {{size}}) a Loner-Strike ich odvtedy udržiava v súlade so strojom.",
     "keepsRunning": "Počas kopírovania ďalej bežia. Hráči si nič nevšimnú.",
-    "thenUpdate": "Potom aktualizácia na túto verziu: nainštaluje sa sama, keď nikto nehrá („Aktualizovať automaticky, keď nikto nehrá“ na karte Prehľad každého servera), alebo stlač „Aktualizovať teraz“. Server sa na pár minút zastaví.",
+    "thenUpdate": "Potom aktualizácia na túto verziu: nainštaluje sa sama, keď nikto nehrá (prepínač „Aktualizovať automaticky, keď nikto nehrá“ na karte Stav každého servera), alebo stlač „Aktualizovať teraz“. Server sa na pár minút zastaví.",
     "wontHappen": "Čo sa nestane",
     "noNewServers": "Nevzniknú žiadne nové servery a server od Valve sa znova nesťahuje.",
     "noMachineChanges": "Na stroji sa teraz nič nemení: ani servery, ani ich súbory, ani jeho firewall, ani jeho ďalšie programy.",

@@ -888,7 +888,7 @@
     "willList": "Các server vào danh sách server của bạn ở đây với cùng tên, cổng và id, giữ nguyên thiết lập, admin, mật khẩu, xoay vòng map và plugin.",
     "willCopy": "File của chúng được chép sang máy tính này (khoảng {{size}}), và từ đó Loner-Strike giữ bản này khớp với máy.",
     "keepsRunning": "Server vẫn chạy trong lúc chép. Người chơi không nhận ra gì.",
-    "thenUpdate": "Sau đó là bản cập nhật lên phiên bản này: bản cập nhật tự cài khi không có ai chơi (“Tự cập nhật khi không có ai chơi” ở “Tổng quan” của mỗi server), hoặc nhấn “Cập nhật ngay”. Server sẽ dừng vài phút.",
+    "thenUpdate": "Sau đó là bản cập nhật lên phiên bản này: bản cập nhật tự cài khi không có ai chơi (công tắc “Tự cập nhật khi không có ai chơi” ở tab “Tình trạng” của mỗi server), hoặc nhấn “Cập nhật ngay”. Server sẽ dừng vài phút.",
     "wontHappen": "Những gì không diễn ra",
     "noNewServers": "Không tạo server mới nào, và không tải lại server của Valve.",
     "noMachineChanges": "Lúc này không có gì trên máy bị thay đổi: không đụng tới server, file của chúng, tường lửa hay các chương trình khác của máy.",

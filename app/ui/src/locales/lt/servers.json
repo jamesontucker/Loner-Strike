@@ -932,7 +932,7 @@
     "willList": "Jie atsiras tarp tavo serverių čia su tais pačiais pavadinimais, prievadais ir ID ir išlaikys nustatymus, adminus, slaptažodžius, žemėlapių rotacijas ir pluginus.",
     "willCopy": "Jų failai nukopijuojami į šį kompiuterį (apie {{size}}), o Loner-Strike nuo tada palaiko juos suderintus su mašina.",
     "keepsRunning": "Kopijuojant jie toliau veikia. Žaidėjai nieko nepastebi.",
-    "thenUpdate": "Tada atnaujinimas į šią versiją: jis įsidiegia pats, kai niekas nežaidžia (jungiklis „Atsinaujinti pačiam, kai niekas nežaidžia“ kiekvieno serverio skirtuke „Apžvalga“), arba spausk „Atnaujinti dabar“. Serveris sustabdomas kelioms minutėms.",
+    "thenUpdate": "Tada atnaujinimas į šią versiją: jis įsidiegia pats, kai niekas nežaidžia (jungiklis „Atsinaujinti pačiam, kai niekas nežaidžia“ kiekvieno serverio skirtuke „Būsena“), arba spausk „Atnaujinti dabar“. Serveris sustabdomas kelioms minutėms.",
     "wontHappen": "Kas neįvyks",
     "noNewServers": "Nekuriami nauji serveriai, o Valve serveris iš naujo nesiunčiamas.",
     "noMachineChanges": "Mašinoje dabar niekas nesikeičia: nei serveriai, nei jų failai, nei jos užkarda, nei kitos jos programos.",

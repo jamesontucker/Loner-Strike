@@ -910,7 +910,7 @@
     "willList": "Onlar buradakı serverlərinizə eyni adlar, portlar və id-lərlə qoşulur, ayarlarını, adminlərini, parollarını, xəritə rotasiyalarını və pluginlərini saxlayır.",
     "willCopy": "Onların faylları bu kompüterə kopyalanır (təxminən {{size}}), və Loner-Strike bundan sonra onları maşınla sinxron saxlayır.",
     "keepsRunning": "Kopyalanarkən işləməyə davam edirlər. Oyunçular heç nə hiss etmir.",
-    "thenUpdate": "Sonra bu versiyaya yeniləmə gəlir: heç kim oynamayanda özü quraşdırılır (hər serverin «Ümumi baxış» bölməsindəki avtomatik yeniləmə), ya da «İndi yenilə» düyməsini basın. Serveri bir neçə dəqiqəlik dayandırır.",
+    "thenUpdate": "Sonra bu versiyaya yeniləmə gəlir: heç kim oynamayanda özü quraşdırılır (hər serverin «Sağlamlıq» bölməsindəki «Heç kim oynamayanda özü yenilənsin» açarı), ya da «İndi yenilə» düyməsini basın. Serveri bir neçə dəqiqəlik dayandırır.",
     "wontHappen": "Nə baş vermir",
     "noNewServers": "Yeni server yaradılmır və Valve-in serveri yenidən yüklənmir.",
     "noMachineChanges": "İndi maşında heç nə dəyişmir: nə serverlər, nə onların faylları, nə firewall, nə də digər proqramlar.",

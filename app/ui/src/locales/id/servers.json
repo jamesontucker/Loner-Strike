@@ -888,7 +888,7 @@
     "willList": "Server-server itu masuk ke daftar server kamu di sini dengan nama, port dan id yang sama, dan setting, admin, password, rotasi map serta plugin-nya tetap.",
     "willCopy": "File-nya disalin ke komputer ini (sekitar {{size}}), dan sejak itu Loner-Strike menjaganya tetap sama dengan yang ada di mesin.",
     "keepsRunning": "Server tetap jalan selama disalin. Pemain tidak akan sadar.",
-    "thenUpdate": "Lalu update ke versi ini: update masuk sendiri saat tidak ada yang main (“Perbarui sendiri saat tidak ada yang main” di tab “Ringkasan” tiap server), atau tekan “Perbarui sekarang”. Server berhenti selama beberapa menit.",
+    "thenUpdate": "Lalu update ke versi ini: update masuk sendiri saat tidak ada yang main (sakelar “Perbarui sendiri saat tidak ada yang main” di tab “Kesehatan” tiap server), atau tekan “Perbarui sekarang”. Server berhenti selama beberapa menit.",
     "wontHappen": "Yang tidak terjadi",
     "noNewServers": "Tidak ada server baru yang dibuat, dan server Valve tidak diunduh lagi.",
     "noMachineChanges": "Tidak ada yang berubah di mesin sekarang: server, file-nya, firewall, maupun program lain di mesin itu.",

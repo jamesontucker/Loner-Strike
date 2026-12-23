@@ -954,7 +954,7 @@
     "willList": "Dołączą tutaj do twoich serwerów z tymi samymi nazwami, portami i ID, i zachowają ustawienia, adminów, hasła, rotacje map i pluginy.",
     "willCopy": "Ich pliki zostaną skopiowane na ten komputer (ok. {{size}}), a Loner-Strike będzie je odtąd trzymał w zgodzie z maszyną.",
     "keepsRunning": "Podczas kopiowania działają dalej. Gracze nic nie zauważą.",
-    "thenUpdate": "Potem aktualizacja do tej wersji: instaluje się sama, gdy nikt nie gra („Aktualizuj sam, gdy nikt nie gra” w zakładce Przegląd każdego serwera), albo kliknij „Zaktualizuj teraz”. Zatrzymuje serwer na kilka minut.",
+    "thenUpdate": "Potem aktualizacja do tej wersji: instaluje się sama, gdy nikt nie gra (przełącznik „Aktualizuj sam, gdy nikt nie gra” w zakładce Stan każdego serwera), albo kliknij „Zaktualizuj teraz”. Zatrzymuje serwer na kilka minut.",
     "wontHappen": "Czego nie będzie",
     "noNewServers": "Nie powstają żadne nowe serwery, a serwer Valve nie jest pobierany ponownie.",
     "noMachineChanges": "Na maszynie nic się teraz nie zmienia: ani serwery, ani ich pliki, ani jej firewall, ani inne programy.",

@@ -932,7 +932,7 @@
     "willList": "Pridružuju se tvojim serverima ovdje s istim imenima, portovima i ID-jevima te zadržavaju postavke, admine, lozinke, rotacije mapa i pluginove.",
     "willCopy": "Njihove datoteke kopiraju se na ovo računalo (oko {{size}}), a Loner-Strike ih otad drži usklađenima sa strojem.",
     "keepsRunning": "Rade dalje dok se kopiraju. Igrači ništa ne primjećuju.",
-    "thenUpdate": "Zatim ažuriranje na ovu verziju: instalira se samo kad nitko ne igra („Automatski ažuriraj kad nitko ne igra“ na kartici Pregled svakog servera) ili pritisni „Ažuriraj sada“. Server se zaustavlja na nekoliko minuta.",
+    "thenUpdate": "Zatim ažuriranje na ovu verziju: instalira se samo od sebe kad nitko ne igra (prekidač „Automatski ažuriraj kad nitko ne igra“ na kartici Stanje svakog servera) ili pritisni „Ažuriraj sada“. Server se zaustavlja na nekoliko minuta.",
     "wontHappen": "Što se ne događa",
     "noNewServers": "Ne stvaraju se novi serveri, a Valveov server ne preuzima se ponovno.",
     "noMachineChanges": "Na stroju se sada ništa ne mijenja: ni serveri, ni njihove datoteke, ni njegov vatrozid, ni ostali programi.",

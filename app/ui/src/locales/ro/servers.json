@@ -932,7 +932,7 @@
     "willList": "Apar printre serverele tale de aici cu aceleași nume, porturi și id-uri și își păstrează setările, adminii, parolele, rotațiile de hărți și pluginurile.",
     "willCopy": "Fișierele lor se copiază pe acest computer (cam {{size}}), iar de atunci Loner-Strike le ține sincronizate cu mașina.",
     "keepsRunning": "Rămân pornite cât timp se copiază. Jucătorii nu observă nimic.",
-    "thenUpdate": "Apoi vine actualizarea la această versiune: se instalează singură când nu joacă nimeni (actualizarea automată din „Prezentare” la fiecare server) sau apasă „Actualizează acum”. Oprește serverul câteva minute.",
+    "thenUpdate": "Apoi vine actualizarea la această versiune: se instalează singură când nu joacă nimeni (comutatorul „Se actualizează singur când nu joacă nimeni” din fila „Stare” a fiecărui server) sau apasă „Actualizează acum”. Oprește serverul câteva minute.",
     "wontHappen": "Ce nu se întâmplă",
     "noNewServers": "Nu se creează servere noi, iar serverul Valve nu se descarcă din nou.",
     "noMachineChanges": "Acum nu se schimbă nimic pe mașină: nici serverele, nici fișierele lor, nici firewallul, nici celelalte programe.",

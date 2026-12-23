@@ -888,7 +888,7 @@
     "willList": "Server itu masuk ke senarai server anda di sini dengan nama, port dan id yang sama, dan kekal dengan tetapan, admin, kata laluan, putaran map dan plugin masing-masing.",
     "willCopy": "Fail-failnya disalin ke komputer ini (kira-kira {{size}}), dan Loner-Strike memastikannya sentiasa sama dengan mesin itu selepas itu.",
     "keepsRunning": "Server terus berjalan semasa disalin. Pemain tidak perasan.",
-    "thenUpdate": "Kemudian kemas kini ke versi ini: ia masuk sendiri bila tiada orang bermain (“Kemas kini sendiri bila tiada orang bermain” di tab “Ringkasan” setiap server), atau tekan “Kemas kini sekarang”. Ia menghentikan server selama beberapa minit.",
+    "thenUpdate": "Kemudian kemas kini ke versi ini: ia masuk sendiri bila tiada orang bermain (suis “Kemas kini sendiri bila tiada orang bermain” di tab “Kesihatan” setiap server), atau tekan “Kemas kini sekarang”. Ia menghentikan server selama beberapa minit.",
     "wontHappen": "Apa yang tidak berlaku",
     "noNewServers": "Tiada server baharu dibuat, dan server Valve tidak dimuat turun semula.",
     "noMachineChanges": "Tiada apa-apa di mesin itu berubah sekarang: bukan server, fail-failnya, firewall mesin atau program lain di situ.",

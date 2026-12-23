@@ -910,7 +910,7 @@
     "willList": "Sie kommen mit denselben Namen, Ports und IDs zu deinen Servern hier und behalten ihre Einstellungen, Admins, Passwörter, Map-Rotationen und Plugins.",
     "willCopy": "Ihre Dateien werden auf diesen Computer kopiert (etwa {{size}}), und Loner-Strike hält sie ab dann mit der Maschine synchron.",
     "keepsRunning": "Sie laufen weiter, während sie kopiert werden. Spieler merken nichts.",
-    "thenUpdate": "Danach das Update auf diese Version: Es kommt von selbst, wenn niemand spielt („Von selbst aktualisieren, wenn niemand spielt“ in der „Übersicht“ jedes Servers), oder klick auf „Jetzt aktualisieren“. Es stoppt den Server für ein paar Minuten.",
+    "thenUpdate": "Danach das Update auf diese Version: Es kommt von selbst, wenn niemand spielt (Schalter „Von selbst aktualisieren, wenn niemand spielt“ im Tab „Zustand“ jedes Servers), oder klick auf „Jetzt aktualisieren“. Es stoppt den Server für ein paar Minuten.",
     "wontHappen": "Was nicht passiert",
     "noNewServers": "Es werden keine neuen Server angelegt, und Valves Server wird nicht neu heruntergeladen.",
     "noMachineChanges": "Auf der Maschine ändert sich jetzt nichts: nicht die Server, nicht ihre Dateien, nicht die Firewall und keine anderen Programme.",

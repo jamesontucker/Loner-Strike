@@ -888,7 +888,7 @@
     "willList": "Buradaki sunucu listene aynı adlar, portlar ve id'lerle eklenirler; ayarlarını, adminlerini, şifrelerini, harita rotasyonlarını ve pluginlerini korurlar.",
     "willCopy": "Dosyaları bu bilgisayara kopyalanır (yaklaşık {{size}}) ve Loner-Strike bundan sonra onları makineyle senkron tutar.",
     "keepsRunning": "Kopyalanırken çalışmaya devam ederler. Oyuncular fark etmez.",
-    "thenUpdate": "Sonra bu sürüme güncelleme: kimse oynamıyorken kendiliğinden kurulur (her sunucunun \"Genel bakış\" sekmesindeki otomatik güncelleme) ya da \"Şimdi güncelle\" düğmesine bas. Sunucuyu birkaç dakika durdurur.",
+    "thenUpdate": "Sonra bu sürüme güncelleme: kimse oynamıyorken kendiliğinden kurulur (her sunucunun \"Sağlık\" sekmesindeki \"Kimse oynamadığında kendiliğinden güncellensin\" anahtarı) ya da \"Şimdi güncelle\" düğmesine bas. Sunucuyu birkaç dakika durdurur.",
     "wontHappen": "Ne olmaz",
     "noNewServers": "Yeni sunucu yapılmaz ve Valve'ın sunucusu yeniden indirilmez.",
     "noMachineChanges": "Şu an makinede hiçbir şey değişmez: ne sunucular, ne dosyaları, ne güvenlik duvarı, ne de diğer programları.",

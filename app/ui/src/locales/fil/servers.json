@@ -910,7 +910,7 @@
     "willList": "Mapupunta sila sa mga server mo rito na may parehong pangalan, port at id, at mananatili ang settings, admin, password, rotation ng map at plugin nila.",
     "willCopy": "Kokopyahin sa computer na ito ang mga file nila (mga {{size}}), at mula noon pananatilihin ito ng Loner-Strike na kapareho ng nasa machine.",
     "keepsRunning": "Tuloy ang takbo nila habang kinokopya. Hindi mapapansin ng mga player.",
-    "thenUpdate": "Tapos ang update sa version na ito: kusa itong papasok kapag walang naglalaro (“Kusang mag-update kapag walang naglalaro” sa Overview tab ng bawat server), o pindutin ang “I-update ngayon”. Ihihinto nito ang server nang ilang minuto.",
+    "thenUpdate": "Tapos ang update sa version na ito: kusa itong papasok kapag walang naglalaro (ang switch na “Kusang mag-update kapag walang naglalaro” sa tab na “Health” ng bawat server), o pindutin ang “I-update ngayon”. Ihihinto nito ang server nang ilang minuto.",
     "wontHappen": "Ang hindi mangyayari",
     "noNewServers": "Walang bagong server na gagawin, at hindi ida-download ulit ang server ng Valve.",
     "noMachineChanges": "Walang nababago sa machine ngayon: hindi ang mga server, ang mga file nila, ang firewall nito o ang iba pa nitong program.",

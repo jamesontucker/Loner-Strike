@@ -910,7 +910,7 @@
     "willList": "Ze komen bij je servers hier met dezelfde namen, poorten en id's, en houden hun instellingen, admins, wachtwoorden, maprotaties en plugins.",
     "willCopy": "Hun bestanden worden naar deze computer gekopieerd (ongeveer {{size}}), en Loner-Strike houdt die vanaf dan gelijk met de machine.",
     "keepsRunning": "Ze blijven draaien terwijl ze worden gekopieerd. Spelers merken er niets van.",
-    "thenUpdate": "Daarna de update naar deze versie: die gaat er vanzelf in als niemand speelt (“Vanzelf bijwerken als niemand speelt” op het “Overzicht” van elke server), of druk op “Nu bijwerken”. Die stopt de server een paar minuten.",
+    "thenUpdate": "Daarna de update naar deze versie: die gaat er vanzelf in als niemand speelt (de schakelaar “Vanzelf bijwerken als niemand speelt” op het tabblad “Status” van elke server), of druk op “Nu bijwerken”. Die stopt de server een paar minuten.",
     "wontHappen": "Wat er niet gebeurt",
     "noNewServers": "Er worden geen nieuwe servers gemaakt, en de server van Valve wordt niet opnieuw gedownload.",
     "noMachineChanges": "Er verandert nu niets op de machine: niet aan de servers, hun bestanden, de firewall of de andere programma's.",

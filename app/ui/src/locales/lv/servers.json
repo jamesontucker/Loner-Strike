@@ -932,7 +932,7 @@
     "willList": "Tie pievienojas taviem serveriem šeit ar tiem pašiem nosaukumiem, portiem un ID un saglabā iestatījumus, adminus, paroles, karšu rotācijas un spraudņus.",
     "willCopy": "To faili tiek nokopēti uz šo datoru (apmēram {{size}}), un Loner-Strike no tā brīža tos uztur saskaņā ar mašīnu.",
     "keepsRunning": "Kopēšanas laikā tie turpina darboties. Spēlētāji neko nemana.",
-    "thenUpdate": "Pēc tam atjauninājums uz šo versiju: tas uzstādās pats, kad neviens nespēlē (slēdzis „Atjaunināt automātiski, kad neviens nespēlē” katra servera cilnē „Pārskats”), vai spied „Atjaunināt tagad”. Tas uz dažām minūtēm aptur serveri.",
+    "thenUpdate": "Pēc tam atjauninājums uz šo versiju: tas uzstādās pats, kad neviens nespēlē (slēdzis „Atjaunināt automātiski, kad neviens nespēlē” katra servera cilnē „Stāvoklis”), vai spied „Atjaunināt tagad”. Tas uz dažām minūtēm aptur serveri.",
     "wontHappen": "Kas nenotiks",
     "noNewServers": "Netiek veidoti jauni serveri, un Valve serveris netiek lejupielādēts no jauna.",
     "noMachineChanges": "Mašīnā tagad nekas nemainās: ne serveri, ne to faili, ne tās ugunsmūris, ne citas tās programmas.",

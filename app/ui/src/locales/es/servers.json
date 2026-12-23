@@ -932,7 +932,7 @@
     "willList": "Se suman a tus servidores aquí con los mismos nombres, puertos e ids, y conservan su configuración, admins, contraseñas, rotaciones de mapas y plugins.",
     "willCopy": "Sus archivos se copian a esta computadora (unos {{size}}), y desde entonces Loner-Strike los mantiene al día con la máquina.",
     "keepsRunning": "Siguen corriendo mientras se copian. Los jugadores no notan nada.",
-    "thenUpdate": "Después, la actualización a esta versión: se instala sola cuando no hay nadie jugando (\"Actualizarse solo cuando no hay nadie jugando\" en el Resumen de cada servidor), o presiona \"Actualizar ahora\". Detiene el servidor unos minutos.",
+    "thenUpdate": "Después, la actualización a esta versión: se instala sola cuando no hay nadie jugando (el interruptor \"Actualizarse solo cuando no hay nadie jugando\" en la pestaña Salud de cada servidor), o presiona \"Actualizar ahora\". Detiene el servidor unos minutos.",
     "wontHappen": "Qué no pasa",
     "noNewServers": "No se crean servidores nuevos, y el servidor de Valve no se vuelve a descargar.",
     "noMachineChanges": "Por ahora no cambia nada en la máquina: ni los servidores, ni sus archivos, ni su firewall, ni sus otros programas.",
