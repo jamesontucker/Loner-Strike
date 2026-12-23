@@ -233,7 +233,7 @@ for (const m of ["pc", "laptop"] as const) {
     // the voice pack's disk is the pinned pack's own size (specs' disk), not a number in the text
     const pack = sec.locator('.ai-specs[aria-label$="Bot voices (the voice pack)"]');
     await pack.getByText("Minimum, recommended and slower computers").click();
-    await expect(pack).toContainText("Any computer; 179 MB of disk.");
+    await expect(pack).toContainText("Any computer; 195 MB of disk.");
     await sec.locator(".dl-row", { hasText: "AI Conversation" }).first().getByText("Minimum, recommended and slower computers").click();
     await page.evaluate(() => document.querySelector("#settings-downloads")?.scrollIntoView());
     await shots(page, `downloads-${m}`, "#settings-downloads");
