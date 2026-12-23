@@ -4,7 +4,8 @@
 //!   demo nudge it up; a claim left unanswered or a false claim of yours nudges it down. Words:
 //!   shady, unknown, respected, famous.
 //! - **Viewers** for a match, cup or LAN night: the division's base crowd plus what makes it big
-//!   (a derby or grudge, the top two meeting, a claim thread, your reputation, a final, a Sunday),
+//!   (a derby or grudge, the top two meeting, a claim thread, your reputation, a final: the
+//!   league's, a cup's or the LAN's, `is_final`; a LAN night),
 //!   each part shown on the page; a close game adds a little. Kept on the night (extra "viewers").
 //! - **Crowds build reputation** (1,000+: +3, +5 with a win) **and draw sponsors**: a local
 //!   sponsor offers its patch and a few dollars a week to a clan below Main once its season's
@@ -60,6 +61,17 @@ fn base(div: &str) -> u32 {
     }
 }
 
+/// A final (review item 8: before, only a LAN night ever got the final's crowd, as nothing set
+/// extra "final"): the league's playoff final (night "final"), a weekend or regional cup's final
+/// (stage "final"), the World Cyber Gathering's final games ("lan_final_<game>"). Read from the
+/// night itself, so an older save's finals count too; extra "final" still marks one.
+pub fn is_final(n: &Night) -> bool {
+    n.extra.get("final").and_then(|v| v.as_bool()).unwrap_or(false)
+        || (n.kind == "match" && n.id == "final")
+        || (n.kind == super::cups::KIND && n.extra.get("stage").and_then(|v| v.as_str()) == Some("final"))
+        || (n.kind == "lan" && n.id.starts_with("lan_final_"))
+}
+
 /// Who'd watch a night, and why (parts as page keys and amounts). `o` adds the closeness bonus
 /// once the score is known.
 pub fn viewers(c: &Career, n: &Night, o: Option<&Outcome>) -> (u32, Vec<(String, u32)>) {
@@ -88,8 +100,12 @@ pub fn viewers(c: &Career, n: &Night, o: Option<&Outcome>) -> (u32, Vec<(String,
     if r >= 45 {
         parts.push(("rep".into(), (r as u32 - 30) * b / 60));
     }
-    if n.kind == "lan" || n.extra.get("final").and_then(|v| v.as_bool()).unwrap_or(false) {
+    // (a final draws the crowd: the league's, a cup's, the World Cyber Gathering's; any LAN night
+    // draws the same, as its own part)
+    if is_final(n) {
         parts.push(("final".into(), b * 2));
+    } else if n.kind == "lan" {
+        parts.push(("lan".into(), b * 2));
     }
     if n.kind == "cup" {
         parts[0].1 = b / 3;
@@ -171,6 +187,40 @@ pub fn view(c: &Career) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Review item 8: the final's crowd for the league's and the cups' finals too (before: only LAN
+    /// nights, as nothing set extra "final"); a LAN night keeps its crowd as its own part
+    #[test]
+    fn a_final_draws_the_crowd() {
+        let mut c = crate::career::new_career("rep-final", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "quick".into();
+        // the season played to its playoff final, as the calendar makes it
+        for _ in 0..12 {
+            let Some(n) = c.nights.iter().find(|n| n.state != "done" && n.kind == "match").cloned() else { break };
+            if n.id == "final" {
+                break;
+            }
+            let o = Outcome { score: [16, 5], how: "play".into(), ..Default::default() };
+            c.night_mut(&n.id).unwrap().state = "done".into();
+            super::super::season::after_my_night(&mut c, &n, &o);
+        }
+        let fin = c.night("final").expect("the league final's night").clone();
+        let b = base("open");
+        let has = |n: &Night, k: &str| viewers(&c, n, None).1.iter().any(|p| p.0 == k && p.1 == b * 2);
+        assert!(is_final(&fin) && has(&fin, "final"), "the league final");
+        let week = c.nights.iter().find(|n| n.id == "w1").unwrap().clone();
+        assert!(!is_final(&week) && !has(&week, "final"), "a league week isn't");
+        // a cup's final (regional or weekend: stage final), not its semi
+        let mut cup = Night { id: super::super::regions::NIGHT_FINAL.into(), kind: super::super::cups::KIND.into(), vs: fin.vs.clone(), ..Default::default() };
+        cup.extra.insert("stage".into(), json!("final"));
+        assert!(viewers(&c, &cup, None).1.iter().any(|p| p.0 == "final"));
+        cup.extra.insert("stage".into(), json!("semi"));
+        assert!(!viewers(&c, &cup, None).1.iter().any(|p| p.0 == "final"));
+        // the LAN: every night its crowd ("lan"), the final as a final
+        let lan = |id: &str| Night { id: id.into(), kind: "lan".into(), vs: fin.vs.clone(), ..Default::default() };
+        assert!(has(&lan("lan_g1"), "lan") && !has(&lan("lan_g1"), "final"));
+        assert!(has(&lan("lan_final_1"), "final") && !has(&lan("lan_final_1"), "lan"));
+    }
 
     #[test]
     fn crowds_grow_with_rivalry_and_build_reputation() {

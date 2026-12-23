@@ -2096,6 +2096,7 @@
         "claim": "Le sujet de l'accusation de cheat",
         "rep": "Ta réputation : {{word}}",
         "final": "Une finale",
+        "lan": "Une LAN : les gens sont venus regarder",
         "close": "Un match serré"
       },
       "after": "Après le match",
