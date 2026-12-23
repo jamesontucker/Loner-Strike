@@ -1105,7 +1105,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/health/start", &["map", "mode", "minutes", "bots", "server", "runs", "skills", "weapon", "against", "plan_t", "plan_ct", "rounds"]),
     ("/api/tools/hints/:name/import", &["name"]),
     ("/api/tools/hints/:name/save", &[]),
-    ("/api/tools/tactics/:name/save", &["delete_throws"]),
+    ("/api/tools/tactics/:name/save", &["delete_throws", "replace"]),
     ("/api/practice/start", &["drill", "map", "lineup", "plan", "side", "style", "dryrun", "site"]),
     ("/api/practice/offnight", &["session", "joined"]),
     ("/api/practice/jumpthrow", &["key"]),

@@ -375,6 +375,11 @@ pub fn parse(text: &str) -> Result<(Tactics, Vec<String>), String> {
                 ok
             }
             "lsp" | "book" => false,
+            // (the file's own, wherever it stands: the brain reads the last one in the file)
+            "replace" => {
+                t.lines.push(line.to_string());
+                true
+            }
             _ => {
                 // what this app doesn't know: kept where it was
                 let keep = line.to_string();

@@ -163,6 +163,7 @@
     "map": "de_dust2",
     "mode": "classic",
     "when": 1765280000,
+    "career": false,
     "players": [
       {
         "name": "Sable",
