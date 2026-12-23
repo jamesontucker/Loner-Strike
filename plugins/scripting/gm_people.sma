@@ -340,10 +340,10 @@ send_persona(id)
 	// (the Original bot style is plain CZ bots: the bot brain is told it's nobody in
 	// particular, in case it was someone under another style earlier on this map. So is a Tour of
 	// Duty mission's: it keeps the bots it was made with, the same check as the other plugins)
-	new pass[64], team[8]
+	new pass[64], joins[8]
 	get_cvar_string("sv_password", pass, charsmax(pass))
-	get_cvar_string("humans_join_team", team, charsmax(team))
-	if (get_cvar_num("gm_botstyle") == 0 || (pass[0] && (equali(team, "CT") || equali(team, "T"))))
+	get_cvar_string("humans_join_team", joins, charsmax(joins))
+	if (get_cvar_num("gm_botstyle") == 0 || (pass[0] && (equali(joins, "CT") || equali(joins, "T"))))
 	{
 		server_cmd("ls_bot %d persona -1 -1 -1 1 1 -1", id)
 		server_cmd("ls_bot %d chatter -1", id)
