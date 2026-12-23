@@ -50,7 +50,7 @@ const world = (v: Shown) => `translate(${v.w / 2 - v.cx * v.scale} ${v.h / 2 + v
 const at = (v: Shown, p: readonly number[]) => `translate(${(p[0] - v.cx) * v.scale + v.w / 2} ${-(p[1] - v.cy) * v.scale + v.h / 2})`;
 const points = (r: P2[]) => r.map((p) => `${p[0].toFixed(0)},${p[1].toFixed(0)}`).join(" ");
 
-export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onPick, onMove, onRemove }: {
+export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onPick, onMove, onRemove, readOnly }: {
   v: Shown;
   plan: Plan;
   nav: NavGraph;
@@ -62,6 +62,8 @@ export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onP
   onPick: (p: Pick | null) => void;
   onMove: (p: Pick, to: Vec3) => void;
   onRemove: (p: Pick) => void;
+  /** a built-in plan: its stops are shown and picked, never moved or removed */
+  readOnly?: boolean;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   // the stop being dragged, where it is now
@@ -72,6 +74,7 @@ export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onP
     if (e.button !== 0) return;
     e.stopPropagation();
     clock.pause();
+    if (readOnly) return onPick(pick);
     const el = e.currentTarget;
     el.setPointerCapture(e.pointerId);
     const from = { x: e.clientX, y: e.clientY };
@@ -104,7 +107,7 @@ export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onP
     el.addEventListener("pointercancel", end);
   };
   const key = (e: KeyboardEvent, pick: Pick) => {
-    const d = { ArrowLeft: [-32, 0], ArrowRight: [32, 0], ArrowUp: [0, 32], ArrowDown: [0, -32] }[e.key];
+    const d = readOnly ? undefined : { ArrowLeft: [-32, 0], ArrowRight: [32, 0], ArrowUp: [0, 32], ArrowDown: [0, -32] }[e.key];
     if (d) {
       e.preventDefault();
       const p = plan.groups[pick.group][pick.kind][pick.i].at;
@@ -112,7 +115,7 @@ export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onP
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       onPick(pick);
-    } else if (e.key === "Delete" || e.key === "Backspace") {
+    } else if (!readOnly && (e.key === "Delete" || e.key === "Backspace")) {
       e.preventDefault();
       onRemove(pick);
     }
@@ -120,7 +123,7 @@ export function PlanOverlay({ v, plan, nav, pv, clock, sites, saved, picked, onP
 
   const isPicked = (g: number, kind: Pick["kind"], i: number) => picked?.group === g && picked.kind === kind && picked.i === i;
   return (
-    <svg ref={svg} className="tc-over" width={v.w} height={v.h} viewBox={`0 0 ${v.w} ${v.h}`}>
+    <svg ref={svg} className={`tc-over${readOnly ? " locked" : ""}`} width={v.w} height={v.h} viewBox={`0 0 ${v.w} ${v.h}`}>
       <g transform={world(v)}>
         {plan.groups.map((g, gi) => (
           <GroupLines key={gi} g={g} gi={gi} nav={nav} drag={drag?.pick.group === gi && drag.pick.kind === "stops" ? { i: drag.pick.i, to: drag.to } : null} />

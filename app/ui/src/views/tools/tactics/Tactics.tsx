@@ -29,7 +29,9 @@ import { blankPlan, freeName, fromTemplate, placesOf, problemsOf, stop, swapIfNa
 import { preview } from "./preview";
 import { NavGraph } from "./route";
 import { Throws } from "./Throws";
-import { addShared, cleanName, clone, headCount, loadMarks, loadResults, loadShared, loadTactics, plainName, saveTactics, throwsOf, withOpt, type Book, type Doc, type Group, type Mark, type Plan, type Result, type SharedPlans, type Side, type TacticsFile, type Template, type Throw } from "./tacticsApi";
+import { addShared, cleanName, clone, headCount, loadBuiltin, loadMarks, loadResults, loadShared, loadTactics, plainName, saveTactics, throwsOf, withOpt, type Book, type Builtin, type Doc, type Group, type Mark, type Plan, type Result, type SharedPlans, type Side, type TacticsFile, type Template, type Throw } from "./tacticsApi";
+import { copyIn, groupsOf } from "./builtin";
+import { BuiltinHead, BuiltinList, type Version } from "./BuiltinList";
 import "../callouts/callouts.css";
 import "./tactics.css";
 import { hasText, serverText, tr, type Vars } from "../../../i18n";
@@ -58,6 +60,8 @@ function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }
   const results = useQuery({ queryKey: ["tools", "tactics", map, "results"], queryFn: () => loadResults(map), retry: false, staleTime: 30_000 });
   const shared = useQuery({ queryKey: ["tools", "tactics", map, "shared"], queryFn: () => loadShared(map), retry: false, staleTime: 30_000 });
   const marks = useQuery({ queryKey: ["tools", "tactics", map, "marks"], queryFn: () => loadMarks(map), retry: false, staleTime: Infinity });
+  // (the map's built-in playbook, read-only: none until it's read, and the page works without)
+  const builtin = useQuery({ queryKey: ["tools", "tactics", map, "builtin"], queryFn: () => loadBuiltin(map), retry: false, staleTime: 30_000 });
   const bad = file.isError ? file : nav.isError ? nav : null;
   if (bad)
     return (
@@ -76,7 +80,7 @@ function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }
         </Empty>
       </div>
     );
-  return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} results={results.data ?? []} shared={shared.data?.plans ?? []} onMap={onMap} />;
+  return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} results={results.data ?? []} shared={shared.data?.plans ?? []} builtin={builtin.data ?? null} onMap={onMap} />;
 }
 
 const docOf = (f: TacticsFile): Doc => clone({ plans: f.plans, books: f.books, gone: [], names: {} });
@@ -111,7 +115,7 @@ function useDoc(start: Doc) {
   return { doc: h.now, canUndo: h.past.length > 0, canRedo: h.next.length > 0, edit, undo, redo, reset };
 }
 
-function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string; file: TacticsFile; nav: Nav; marks: Mark[]; results: Result[]; shared: SharedPlans["plans"]; onMap: (m: string | null) => void }) {
+function Editor({ map, file, nav, marks, results, shared, builtin, onMap }: { map: string; file: TacticsFile; nav: Nav; marks: Mark[]; results: Result[]; shared: SharedPlans["plans"]; builtin: Builtin | null; onMap: (m: string | null) => void }) {
   const toast = useToast();
   const ask = useConfirm();
   const askText = useAskText();
@@ -126,6 +130,9 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
   const [picked, setPicked] = useState<Pick | null>(null);
   const [arm, setArm] = useState<Arm | null>(null);
   const [making, setMaking] = useState(false);
+  /** a built-in plan open instead of one's own (by side and name), and which version of the book is shown */
+  const [view, setView] = useState<{ side: Side; name: string } | null>(null);
+  const [wantVer, setVer] = useState<Version | null>(null);
   /** the open plan's name before it was typed over: what names it follows once it's typed */
   const was = useRef<{ i: number; name: string } | null>(null);
 
@@ -177,7 +184,25 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
   const sides = doc.plans.map((p, i) => ({ p, i })).filter(({ p }) => p.side === side);
   const index = sides.some(({ i }) => i === sel[side]) ? sel[side] : (sides[0]?.i ?? -1);
   const plan: Plan | null = doc.plans[index] ?? null;
+  // the built-in playbook (read-only): the version bots play now, unless another is picked
+  const ver: Version = wantVer ?? (builtin?.playing === "main" && builtin.versions?.main ? "main" : "pro");
+  const bset = builtin?.kind === "era" ? builtin.versions?.[ver] ?? builtin.versions?.pro ?? builtin.versions?.main ?? null : null;
+  const bShips = !!bset && !!builtin?.sides?.[side];
+  const bPlans = bShips ? bset!.plans.filter((p) => p.side === side) : [];
+  const bBook = bShips ? bset!.books.find((b) => b.side === side) : undefined;
+  // (a side with none of one's own: its first built-in plan is shown, so the map isn't empty)
+  const bFirst = groupsOf(bPlans, bBook)[0]?.plans[0] ?? null;
+  const viewing: Plan | null = (view?.side === side ? bPlans.find((p) => p.name === view.name) : undefined) ?? (!sides.length ? bFirst : null);
+  /** what the map and the form show: a built-in plan being looked at, else the open one of one's own */
+  const shown: Plan | null = viewing ?? plan;
+  const look = (name: string) => {
+    setView({ side, name });
+    setPicked(null);
+    setArm(null);
+    clock.seek(0);
+  };
   const open = (i: number, s: Side = side) => {
+    setView(null);
     setSide(s);
     setSel((x) => ({ ...x, [s]: i }));
     setPicked(null);
@@ -187,10 +212,10 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
   // (a site whose name is on the map already needs no letter there)
   const marked = useMemo(() => places.sites.filter((s) => !nav.places.includes(`Bombsite${s.id}`)), [places, nav]);
   const ok = (p: Pick | null, at: Plan | null) => (p && at?.groups[p.group]?.[p.kind][p.i] ? p : null);
-  const pick = ok(picked, plan);
-  const armed = arm && plan?.groups[arm.group] ? arm : null;
+  const pick = ok(picked, shown);
+  const armed = arm && !viewing && plan?.groups[arm.group] ? arm : null;
   const throws = useMemo(() => file.throws.filter((t) => !doc.gone.includes(t.opts.id)).map((t) => ({ ...t, name: doc.names[t.opts.id] ?? t.name })), [file.throws, doc.gone, doc.names]);
-  const pv = useMemo(() => (plan && plan.groups.length && plan.groups.every((g) => g.stops.length) ? preview(plan, graph, throws) : null), [plan, graph, throws]);
+  const pv = useMemo(() => (shown && shown.groups.length && shown.groups.every((g) => g.stops.length) ? preview(shown, graph, throws) : null), [shown, graph, throws]);
   const problems = useMemo(() => problemsOf(doc.plans, graph), [doc.plans, graph]);
   const errors = problems.filter((p) => p.kind !== "noWay");
 
@@ -239,7 +264,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     editList(p, (l) => l.filter((_, j) => j !== p.i));
   };
   const place = (x: number, y: number) => {
-    if (!plan) return;
+    if (!plan || viewing) return;
     if (!armed) return setPicked(null);
     const g = plan.groups[armed.group];
     const list = g[armed.kind];
@@ -282,6 +307,23 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     if (made.length > 1) toast(tx("madeToo", { plans: made.slice(1).map((p) => p.name).join(", ") }));
   };
   const duplicate = () => plan && add([{ ...clone(plan), name: freeName(doc.plans, plan.side, plan.name) }], side);
+  // ---- the built-in playbook: copied into one's own, then theirs to change (nothing is kept until Save)
+  const copyBuiltin = (names: string[] | null) => {
+    if (!bset || !builtin) return;
+    const r = copyIn(doc, bset, side, names, { plans: file.limits.plans, book: file.limits.book ?? 32, name: file.limits.name });
+    const changed = r.added > 0 || r.doc.books !== doc.books;
+    if (changed) edit(() => r.doc);
+    const at = r.first ? r.doc.plans.findIndex((p) => p.side === side && p.name === r.first) : -1;
+    if (at >= 0) open(at, side);
+    setTab("plans");
+    if (!changed) return toast(r.full ? tx("builtin.full", { plans: file.limits.plans, book: file.limits.book ?? 32 }) : tx("builtin.already"), r.full);
+    const words = [tx("builtin.copied")];
+    // (saving plans of one's own turns the book off for both sides: say so when the other side's would stop now)
+    const other: Side = side === "t" ? "ct" : "t";
+    if (!builtin.own && builtin.sides?.[other] && !doc.plans.some((p) => p.side === other)) words.push(tx("builtin.otherSideOff", { side: other.toUpperCase() }));
+    if (r.full) words.push(tx("builtin.full", { plans: file.limits.plans, book: file.limits.book ?? 32 }));
+    toast(words.join(" "), r.full);
+  };
   const remove = async () => {
     if (!plan || !(await ask(tx("removeAsk", { plan: plan.name || tx("unnamed") }), { ok: tx("removePlan"), danger: true }))) return;
     const i = index;
@@ -331,6 +373,8 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     setSaved(now);
     reset(now);
     qc.setQueryData(["tools", "tactics", map], r);
+    // (whether plans of one's own now turn the built-in book off)
+    void qc.invalidateQueries({ queryKey: ["tools", "tactics", map, "builtin"] });
     return true;
   };
   const save = () => run(tx("saving"), async () => (await put()) && toast(tx("saved")));
@@ -388,7 +432,8 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
   });
 
   const go = async (section: "bots" | "maps" | "tools", to?: string) => (await confirmLeave(ask)) && useNav.getState().go(section, to);
-  const overlay = (v: Shown) => (plan && pv ? <PlanOverlay v={v} plan={plan} nav={graph} pv={pv} clock={clock} sites={marked} saved={throws} picked={pick} onPick={setPicked} onMove={move} onRemove={removeStop} /> : null);
+  const overlay = (v: Shown) =>
+    shown && pv ? <PlanOverlay v={v} plan={shown} nav={graph} pv={pv} clock={clock} sites={marked} saved={throws} picked={pick} onPick={setPicked} onMove={viewing ? () => {} : move} onRemove={viewing ? () => {} : removeStop} readOnly={!!viewing} /> : null;
   const summary = (p: Plan) => p.groups.map((g, i) => `${g.count} ${g.name || tx("groupN", { n: i + 1 })}`).join(", ");
   // (a template for each site: the one thing to choose is which)
   const twoSites = places.sites.length > 1 && places.sites.every((s) => s.id);
@@ -426,6 +471,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
           {tx("shared.found", { count: shared.length, names: shared.map((p) => p.name).join(", ") })}
         </Banner>
       )}
+      {builtin?.kind === "mode" && !!builtin.mode?.plans.length && <Banner>{tx("builtin.modeBook", { names: builtin.mode.plans.map((p) => p.name).join(", ") })}</Banner>}
       {file.skipped.length > 0 && <Banner>{tx("skipped", { count: file.skipped.length })}</Banner>}
       {file.newer && <Banner>{tx("newer")}</Banner>}
 
@@ -438,7 +484,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
           <nav className="tc-plans" aria-label={tx("tabs.plans")}>
             <button type="button" className={`btn${sides.length ? "" : " primary"}`} disabled={full} title={full ? tx("plansFull", { count: file.limits.plans }) : undefined} onClick={() => setMaking(true)}>{tx("newPlanButton")}</button>
             {sides.map(({ p, i }) => (
-              <button key={i} type="button" className={`tc-plan${errors.some((e) => e.plan === i) ? " bad" : ""}`} aria-pressed={i === index} onClick={() => open(i)}>
+              <button key={i} type="button" className={`tc-plan${errors.some((e) => e.plan === i) ? " bad" : ""}`} aria-pressed={i === index && !viewing} onClick={() => open(i)}>
                 <strong>{p.name.trim() || tx("unnamed")}</strong>
                 <span>{[tx("bots", { count: headCount(p) }), tx(`whenShort.${["pistol", "broke"].includes(p.opts.when) ? p.opts.when : "any"}`)].join(" · ")}</span>
                 <span className="tc-plan-groups" title={summary(p)}>{p.groups.map((g, gi) => <i key={gi} style={{ background: COLORS[gi % COLORS.length], flexGrow: g.count }} />)}</span>
@@ -446,18 +492,26 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
             ))}
             {full && <p className="tc-plans-note small-note muted">{tx("plansFull", { count: file.limits.plans })}</p>}
             {modePlans > 0 && <p className="tc-plans-note small-note muted" title={tx("modePlansInfo")}>{tx("modePlans", { count: modePlans })}</p>}
+            {builtin && <BuiltinList side={side} b={builtin} ver={ver} onVer={(v) => (setVer(v), setPicked(null), clock.seek(0))} plans={bPlans} book={bBook} viewing={viewing?.name ?? null} onLook={look} onCopyAll={() => copyBuiltin(null)} busy={!!working} />}
           </nav>
           <div className="tools-stage">
             <Floor map={map} nav={nav} overlay={overlay} onMap={place} placing={!!armed} />
-            {!plan && (
+            {!shown && (
               <div className="tc-start">
                 <Empty title={tx(`start.${side}`)} text={tx("start.text")}><button type="button" className="btn primary" onClick={() => setMaking(true)}>{tx("newPlanButton")}</button></Empty>
               </div>
             )}
             {armed && <div className="co-brush" role="status">{tx("placing", { group: plan?.groups[armed.group].name || tx("groupN", { n: armed.group + 1 }) })}</div>}
-            {plan && pv && <PlayBar key={index} plan={plan} pv={pv} clock={clock} />}
+            {shown && pv && <PlayBar key={viewing ? `b:${viewing.name}` : index} plan={shown} pv={pv} clock={clock} />}
           </div>
-          {plan && (
+          {viewing && builtin ? (
+            <PlanForm
+              key={`b${side}${ver}${viewing.name}`} map={map} plan={viewing} others={bPlans.filter((p) => p !== viewing)} limits={file.limits} saved={throws} nav={graph} placeOf={placeOf}
+              problems={[]} picked={pick} arm={null} result={results.find((r) => r.side === viewing.side && plainName(r.plan) === plainName(viewing.name))}
+              onEdit={() => {}} onName={() => {}} onNameDone={() => {}} onPick={setPicked} onArm={() => {}} onRemove={() => {}}
+              locked={<BuiltinHead b={builtin} plan={viewing} book={bBook} ver={ver} onCopy={() => copyBuiltin([viewing.name])} busy={!!working} />}
+            />
+          ) : plan && (
             <PlanForm
               key={`${side}${index}`} map={map} plan={plan} others={sides.filter((x) => x.i !== index).map((x) => x.p)} limits={file.limits} saved={throws} nav={graph} placeOf={placeOf}
               problems={problems.filter((x) => x.plan === index)} picked={pick} arm={armed} result={results.find((r) => r.side === plan.side && plainName(r.plan) === plainName(plan.name))}
