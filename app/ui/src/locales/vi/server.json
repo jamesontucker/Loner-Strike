@@ -259,6 +259,7 @@
     "alreadyNormal": "Các mùa của Career này đã ở độ dài bình thường rồi.",
     "alreadyOwnPace": "Career này đã theo nhịp của bạn rồi.",
     "answerFirst": "Có người trong Phòng thay đồ đang chờ bạn trả lời trước.",
+    "answerFirstWho": "Câu hỏi của {{name}} trong Phòng thay đồ đang giữ đêm này lại: hãy trả lời trước.",
     "askAhead": "Muốn dời một đêm thì phải xin trước ít nhất ba ngày.",
     "askedEnoughN": "Mùa này bạn đã xin dời {{n}} đêm rồi. Ban tổ chức giải bảo: cứ đánh đi.",
     "badCall": "Không gọi chiến thuật kiểu đó được.",

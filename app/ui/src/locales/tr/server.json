@@ -259,6 +259,7 @@
     "alreadyNormal": "Bu Career'in sezonları zaten normal uzunlukta.",
     "alreadyOwnPace": "Bu Career zaten kendi temponda.",
     "answerFirst": "Soyunma odasında önce cevabını bekleyen biri var.",
+    "answerFirstWho": "{{name}} adlı oyuncunun Soyunma odasındaki sorusu bu geceyi bekletiyor: önce onu cevapla.",
     "askAhead": "Bir geceyi taşımak için en az üç gün önceden sormalısın.",
     "askedEnoughN": "Bu sezon {{n}} kez gece taşımak istedin. Lig artık \"oynayın\" diyor.",
     "badCall": "Taktik böyle verilmez.",

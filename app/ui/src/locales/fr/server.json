@@ -270,6 +270,7 @@
     "alreadyNormal": "Les saisons de cette Career ont déjà une durée normale.",
     "alreadyOwnPace": "Cette Career est déjà à ton rythme.",
     "answerFirst": "Quelqu'un dans le Vestiaire attend d'abord une réponse.",
+    "answerFirstWho": "La question de {{name}} dans le Vestiaire bloque cette soirée : réponds-y d'abord.",
     "askAhead": "Pour déplacer une soirée, il faut demander au moins trois jours avant.",
     "askedEnoughN": "Tu as déjà demandé {{n}} fois à déplacer une soirée cette saison. La ligue veut que tu joues tes soirées.",
     "badCall": "Ce n'est pas une façon valide de caller un plan.",

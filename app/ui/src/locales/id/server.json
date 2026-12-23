@@ -259,6 +259,7 @@
     "alreadyNormal": "Musim di Career ini sudah berdurasi normal.",
     "alreadyOwnPace": "Career ini sudah memakai tempo sendiri.",
     "answerFirst": "Ada yang di Ruang ganti sedang menunggu jawabanmu dulu.",
+    "answerFirstWho": "Pertanyaan {{name}} di Ruang ganti menahan malam ini: jawab dulu.",
     "askAhead": "Permintaan memindah malam harus diajukan paling lambat tiga hari sebelumnya.",
     "askedEnoughN": "Kamu sudah minta memindah malam {{n}} kali musim ini. Liga bilang: mainkan saja.",
     "badCall": "Itu bukan cara memanggil rencana.",

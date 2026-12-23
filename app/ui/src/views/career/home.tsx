@@ -5,7 +5,7 @@ import { fmtDate, useT } from "../../i18n";
 import { useConfirm } from "../../ui";
 import type { Tab } from "./parts";
 import type { TabProps } from "./tabProps";
-import { oldWaiting, type Night, type Risk, type View } from "./types";
+import { holding, oldWaiting, type Night, type Risk, type View } from "./types";
 import { featureOn } from "./more/Links";
 import { nextReal } from "./more/leagueKit";
 import { isMore, openMore } from "./more/pages";
@@ -289,10 +289,18 @@ export function mate(view: View) {
   return (caller ?? best ?? trial)?.name || c.clan.tag || c.clan.name;
 }
 
-/** who waits in the Locker room first ("Answer Ethan007") */
+/** who waits in the Locker room first ("Answer Ethan007"): whoever's question holds the next
+ *  night, else the first one waiting */
 export function waiter(c: View["career"]) {
-  const e = (c.events ?? []).find((x) => x.answer == null);
+  const e = holding({ career: c })[0]?.e ?? (c.events ?? []).find((x) => x.answer == null);
   return c.players.find((p) => p.id === e?.who)?.name ?? e?.who ?? "";
+}
+
+/** Opens the Locker room on the channel of the question that holds the next night (or the first
+ *  one waiting): the night's "Answer <name>" buttons (review item 1) */
+export function toHolding(view: Pick<View, "career" | "holds">, openTab: (t: Tab) => void) {
+  const e = holding(view)[0]?.e ?? (view.career.events ?? []).find((x) => x.answer == null);
+  return e ? goTo(openTab, "locker", e.chan) : openTab("locker");
 }
 
 /** A Hardcore warning's page, where it can be acted on (consequences.rs warnings) */
@@ -305,9 +313,17 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
   // (CAREER-IA P-02: every decision this week in one list, each with who and why, and its one
   // button; urgent ones, the ones a night waits on, marked)
   const rows: { key: string; text: string; why?: string; go: string; act: () => void; tag?: string; urgent?: boolean }[] = [];
-  if (view.waiting > 0) {
-    const who = [...new Set((c.events ?? []).filter((e) => e.answer == null).map((e) => name(e.who)))];
-    rows.push({ key: "locker", urgent: true, text: t("home.needsLocker", { count: view.waiting }), why: who.length ? t("home.needsLockerWhy", { names: who.join(", ") }) : undefined, go: t("home.answerGo"), act: () => openTab("locker") });
+  // (a question that holds the next night says so and whose, and opens on it; the rest take their
+  // default when the night starts, so they're never urgent: review item 1)
+  const holds = holding(view);
+  if (holds.length > 0) {
+    const first = holds[0].e;
+    rows.push({ key: "hold", urgent: true, text: t("home.needsHold", { name: name(first.who) }), why: t("home.needsHoldWhy"), go: t("home.answerGo"), act: () => goTo(openTab, "locker", first.chan) });
+  }
+  const others = (c.events ?? []).filter((e, i) => e.answer == null && !holds.some((h) => h.i === i));
+  if (others.length > 0) {
+    const who = [...new Set(others.map((e) => name(e.who)))];
+    rows.push({ key: "locker", text: t("home.needsLocker", { count: others.length }), why: t("home.needsLockerWhy", { names: who.join(", ") }), go: t("home.answerGo"), act: () => openTab("locker") });
   }
   if (view.tryouts && !view.tryouts.ready) {
     const left = Math.max(1, view.tryouts.need - view.tryouts.signed);

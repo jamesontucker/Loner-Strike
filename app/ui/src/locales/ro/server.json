@@ -281,6 +281,7 @@
     "alreadyNormal": "Sezoanele acestui Career au deja lungime normală.",
     "alreadyOwnPace": "Career-ul ăsta e deja pe „Ritmul tău”.",
     "answerFirst": "Cineva din vestiar așteaptă întâi un răspuns.",
+    "answerFirstWho": "Întrebarea lui {{name}} din vestiar ține pe loc seara asta: răspunde-i întâi.",
     "askAhead": "Mutarea unei seri se cere cu cel puțin trei zile înainte.",
     "askedEnoughN": "Seri pe care ai cerut să le muți sezonul ăsta: {{n}}. Liga zice să le joci.",
     "badCall": "Așa nu se poate da call la un plan.",

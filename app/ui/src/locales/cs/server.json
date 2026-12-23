@@ -281,6 +281,7 @@
     "alreadyNormal": "Sezóny téhle Career už mají normální délku.",
     "alreadyOwnPace": "Tahle Career už běží ve vlastním tempu.",
     "answerFirst": "Někdo v Šatně nejdřív čeká na odpověď.",
+    "answerFirstWho": "Otázka od {{name}} v Šatně drží tento večer: nejdřív na ni odpověz.",
     "askAhead": "O přesun večera je potřeba požádat aspoň tři dny předem.",
     "askedEnoughN": "Žádostí o přesun večera už v téhle sezóně bylo dost ({{n}}). Liga říká: odehrajte je.",
     "badCall": "Takhle se plán callovat nedá.",

@@ -281,6 +281,7 @@
     "alreadyNormal": "Šios Career sezonai jau normalios trukmės.",
     "alreadyOwnPace": "Ši Career jau vyksta savu tempu.",
     "answerFirst": "Rūbinėje kažkas pirma laukia tavo atsakymo.",
+    "answerFirstWho": "{{name}} klausimas Rūbinėje sulaiko šį vakarą: pirmiausia į jį atsakyk.",
     "askAhead": "Perkelti vakarą reikia paprašyti bent prieš tris dienas.",
     "askedEnoughN": "Šį sezoną prašei perkelti vakarų: {{n}}. Lyga liepia juos sužaisti.",
     "badCall": "Tai ne plano callinimo būdas.",

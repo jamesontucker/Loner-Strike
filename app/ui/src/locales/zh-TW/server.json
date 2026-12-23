@@ -259,6 +259,7 @@
     "alreadyNormal": "這個 Career 的賽季已經是正常長度。",
     "alreadyOwnPace": "這個 Career 已經是自己的節奏了。",
     "answerFirst": "休息室裡有人在等你先回答。",
+    "answerFirstWho": "休息室裡 {{name}} 的問題卡住了這一晚：先回答它。",
     "askAhead": "要改期一晚，至少得提前三天提出。",
     "askedEnoughN": "你這個賽季已經要求改期 {{n}} 晚了。聯賽說：照打。",
     "badCall": "這不是下達方案的方式。",

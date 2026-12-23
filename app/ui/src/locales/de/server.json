@@ -270,6 +270,7 @@
     "alreadyNormal": "Die Saisons dieser Career haben schon normale Länge.",
     "alreadyOwnPace": "Diese Career läuft schon in deinem Tempo.",
     "answerFirst": "In der Kabine wartet zuerst noch jemand auf eine Antwort.",
+    "answerFirstWho": "Die Frage von {{name}} in der Kabine hält diesen Abend auf: beantworte sie zuerst.",
     "askAhead": "Einen Abend verlegen musst du mindestens drei Tage vorher anfragen.",
     "askedEnoughN": "Du hast diese Saison schon {{n}} Abende verlegen lassen. Die Liga sagt: jetzt wird gespielt.",
     "badCall": "So lässt sich kein Plan callen.",

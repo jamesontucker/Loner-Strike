@@ -270,6 +270,7 @@
     "alreadyNormal": "Tämän Career-pelin kaudet ovat jo normaalin mittaisia.",
     "alreadyOwnPace": "Tämä Career-peli etenee jo omaan tahtiisi.",
     "answerFirst": "Joku pukukopissa odottaa ensin vastaustasi.",
+    "answerFirstWho": "Pelaajan {{name}} kysymys Pukukopissa pidättää tämän illan: vastaa siihen ensin.",
     "askAhead": "Illan siirtoa täytyy pyytää vähintään kolme päivää etukäteen.",
     "askedEnoughN": "Siirtopyyntöjä tällä kaudella: {{n}}. Liiga sanoo, että illat pelataan.",
     "badCall": "Kuviota ei voi callata noin.",

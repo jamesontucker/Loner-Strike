@@ -15,7 +15,8 @@ import { Crest } from "./art";
 import { Portrait } from "./models";
 import { CallBox, gk, rulesLine, slug, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
-import type { Career as CareerData, Night, Player, Round, View } from "./types";
+import { holding, type Career as CareerData, type Night, type Player, type Round, type View } from "./types";
+import { toHolding, waiter } from "./home";
 import { clanName, clanOf, NoGameLine, picked, roundName, useGameReady, useNightActions } from "./weekKit";
 import { HalfTimeNotes } from "./coachLive";
 import "./week.css";
@@ -92,8 +93,10 @@ function MatchNight({ n, view, setView, openTab }: P) {
   // the clan channel's last lines: the server console's chat
   // (a new season's first night: the last lines before it, with their season: earlier.tsx)
   const chat = recentClan(view, t, 4);
+  const holds = holding(view).length > 0;
   const steps = [
-    { done: view.waiting === 0, title: t("week2.night.steps.locker"), sub: view.waiting ? t("night.waitingAnswers", { count: view.waiting }) : t("week2.night.steps.lockerOk") },
+    // (only a question that holds the night stops it, named; the rest take their default: review item 1)
+    { done: !holds, title: t("week2.night.steps.locker"), sub: holds ? t("night.holdsWho", { name: waiter(c) }) : view.waiting ? t("night.defaultsNote", { count: view.waiting }) : t("week2.night.steps.lockerOk") },
     { done: false, title: t("week2.night.steps.game"), sub: t("week2.night.steps.gameSub") },
     { done: false, title: t("week2.night.steps.everyone"), sub: t("week2.night.steps.everyoneSub") },
     ...(n.knife ? [{ done: false, title: t("week2.night.steps.knife"), sub: t("week2.night.steps.knifeSub") }] : []),
@@ -120,8 +123,11 @@ function MatchNight({ n, view, setView, openTab }: P) {
               a screen or two down, the end of every Get ready; UX-d P1) */}
           {isNext && n.state === "next" && (
             <div className="wk-golive wk-golive-stage" data-night-go>
-              {view.waiting > 0 ? (
-                <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("night.toLocker")}</button>
+              {holds ? (
+                <>
+                  <p className="career-warn wk-sm" data-holds>{t("night.holdsWho", { name: waiter(c) })}</p>
+                  <button type="button" className="wk-go" onClick={() => toHolding(view, openTab)}>{t("home.answer", { name: waiter(c) })}</button>
+                </>
               ) : closed ? (
                 <p className="career-warn wk-sm">{t("clock.opensAt", { time: when(n.at! - clock!.openEarly) })}</p>
               ) : (
@@ -146,7 +152,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
               )}
             </div>
           )}
-          {isNext && n.state === "next" && view.waiting === 0 && !closed && !short && <p className="wk-sm wk-golive-note">{t(coachRole ? "night.playNoteCoach" : "night.playNote")} <DocsLink to="career-three-ways" what={t("week2.night.title")} /></p>}
+          {isNext && n.state === "next" && !holds && !closed && !short && <p className="wk-sm wk-golive-note">{t(coachRole ? "night.playNoteCoach" : "night.playNote")} <DocsLink to="career-three-ways" what={t("week2.night.title")} /></p>}
         </div>
         {clock?.pace === "realtime" && n.at && n.state === "next" && <div className="wk-shotc">{n.at > clock.now ? until(n.at, clock.now) : t("clock.onNow")}<small>{when(n.at)}</small></div>}
       </section>
@@ -209,7 +215,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
             {!youPlay && !coachRole && bench && <li><Portrait id={bench.id} name={bench.name} game={c.game} size={40} /><span>{t("week2.night.benchPlays", { name: bench.name })}</span></li>}
             {view.recordings && <li><span className="wk-lg"><Crest clan={c.clan} size={36} /></span><span>{t(view.recordings.keep !== 0 ? (view.career.league?.level === "quick" ? "week2.night.recordedNotQuick" : "week2.night.recorded") : "week2.night.notRecorded")}</span></li>}
             {vs && theirs.length > 0 && <li><span className="wk-lg"><Crest clan={vs} size={36} /></span><span className={theirWins * 2 > theirs.length ? "wk-bad" : ""}>{t("week2.night.theirForm", { clan: vs.name, won: theirWins, count: theirs.length })}{scout?.t_site ? ` ${t("week2.night.theyStack", { site: scout.t_site })}` : ""}</span></li>}
-            {view.waiting > 0 && <li><span className="wk-lg">!</span><span className="career-warn">{t("night.waitingAnswers", { count: view.waiting })}</span></li>}
+            {holds ? <li><span className="wk-lg">!</span><span className="career-warn">{t("night.holdsWho", { name: waiter(c) })}</span></li> : view.waiting > 0 && <li><span className="wk-lg">!</span><span className="wk-dim">{t("night.defaultsNote", { count: view.waiting })}</span></li>}
             {n.note && <li><span className="wk-lg">!</span><span className="career-warn">{n.note}</span></li>}
           </ul>
           {youPlay && <TrailTonight careerId={c.id} n={n} />}

@@ -281,6 +281,7 @@
     "alreadyNormal": "Sezone ove Career igre već imaju normalnu dužinu.",
     "alreadyOwnPace": "Ova Career igra već ide tvojim tempom.",
     "answerFirst": "Neko u Svlačionici prvo čeka odgovor.",
+    "answerFirstWho": "Pitanje od {{name}} u Svlačionici zadržava ovo veče: prvo odgovori na njega.",
     "askAhead": "Pomeranje večeri mora da se zatraži bar tri dana unapred.",
     "askedEnoughN": "Zahteva za pomeranje večeri ove sezone: {{n}}. Liga kaže da se igraju.",
     "badCall": "To nije način da se calluje plan.",

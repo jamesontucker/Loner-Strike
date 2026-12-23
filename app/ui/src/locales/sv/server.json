@@ -270,6 +270,7 @@
     "alreadyNormal": "Säsongerna i den här Career har redan normal längd.",
     "alreadyOwnPace": "Den här Career går redan i eget tempo.",
     "answerFirst": "Någon i Omklädningsrummet väntar på ett svar först.",
+    "answerFirstWho": "Frågan från {{name}} i Omklädningsrummet håller kvar den här kvällen: svara på den först.",
     "askAhead": "Att flytta en kväll måste begäras minst tre dagar i förväg.",
     "askedEnoughN": "Kvällar som du har bett om att flytta den här säsongen: {{n}}. Ligan säger: spela dem.",
     "badCall": "Det är inget sätt att calla en plan.",

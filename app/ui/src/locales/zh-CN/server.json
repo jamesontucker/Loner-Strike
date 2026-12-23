@@ -259,6 +259,7 @@
     "alreadyNormal": "这个 Career 的赛季已经是正常长度了。",
     "alreadyOwnPace": "这个 Career 已经是“自己的节奏”了。",
     "answerFirst": "更衣室里有人在等你先回复。",
+    "answerFirstWho": "更衣室里 {{name}} 的问题卡住了这一晚：先回答它。",
     "askAhead": "某一晚要改期，至少得提前三天申请。",
     "askedEnoughN": "这个赛季你已经申请改期 {{n}} 晚了。联赛方说：照常打。",
     "badCall": "这不是有效的方案指挥方式。",

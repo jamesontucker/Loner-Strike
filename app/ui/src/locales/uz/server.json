@@ -270,6 +270,7 @@
     "alreadyNormal": "Bu Career saqlanmasining mavsumlari allaqachon odatiy uzunlikda.",
     "alreadyOwnPace": "Bu Career saqlanmasi allaqachon o‘z sur’atingizda o‘tmoqda.",
     "answerFirst": "Kiyinish xonasida kimdir avval javobingizni kutyapti.",
+    "answerFirstWho": "{{name}}ning Kiyinish xonasidagi savoli bu kechani to‘xtatib turibdi: avval unga javob bering.",
     "askAhead": "Kechani ko‘chirishni kamida uch kun oldin so‘rash kerak.",
     "askedEnoughN": "Bu mavsumda {{n}} ta kechani ko‘chirishni so‘radingiz. Liga ularni o‘ynashingizni talab qiladi.",
     "badCall": "Bu rejani chaqirish usuli emas.",

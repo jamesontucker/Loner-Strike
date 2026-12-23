@@ -292,6 +292,7 @@
     "alreadyNormal": "Sezony w tej Career mają już normalną długość.",
     "alreadyOwnPace": "Ta Career ma już ustawione „Własne tempo”.",
     "answerFirst": "Ktoś w szatni czeka na odpowiedź. Najpierw odpowiedz.",
+    "answerFirstWho": "Pytanie od {{name}} w Szatni wstrzymuje ten wieczór: najpierw na nie odpowiedz.",
     "askAhead": "O przełożenie wieczoru trzeba poprosić co najmniej trzy dni wcześniej.",
     "askedEnoughN": "Prośby o przełożenie wieczoru w tym sezonie: {{n}}. Liga mówi: grajcie.",
     "badCall": "Tak nie da się callować planu.",

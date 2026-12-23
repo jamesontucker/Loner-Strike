@@ -270,6 +270,7 @@
     "alreadyNormal": "This career's seasons are already normal length.",
     "alreadyOwnPace": "This career is already at your own pace.",
     "answerFirst": "Someone in the Locker room is waiting for an answer first.",
+    "answerFirstWho": "{{name}}'s question in the Locker room holds this night: answer it first.",
     "askAhead": "Moving a night has to be asked at least three days ahead.",
     "askedEnoughN": "You've asked to move {{n}} nights this season. The league says play them.",
     "badCall": "That isn't a way to call a plan.",

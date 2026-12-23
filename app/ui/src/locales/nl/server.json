@@ -270,6 +270,7 @@
     "alreadyNormal": "De seizoenen van deze Career hebben al de normale lengte.",
     "alreadyOwnPace": "Deze Career loopt al op je eigen tempo.",
     "answerFirst": "Iemand in de kleedkamer wacht eerst op een antwoord.",
+    "answerFirstWho": "De vraag van {{name}} in de kleedkamer houdt deze avond tegen: beantwoord die eerst.",
     "askAhead": "Een avond verzetten moet je minstens drie dagen van tevoren vragen.",
     "askedEnoughN": "Je hebt dit seizoen al {{n}} keer gevraagd om een avond te verzetten. De competitie zegt: spelen.",
     "badCall": "Zo kun je geen plan callen.",

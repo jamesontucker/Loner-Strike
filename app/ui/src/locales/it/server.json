@@ -270,6 +270,7 @@
     "alreadyNormal": "Le stagioni di questa Career hanno già la durata normale.",
     "alreadyOwnPace": "Questa Career va già al tuo ritmo.",
     "answerFirst": "Prima c'è qualcuno nello Spogliatoio che aspetta una risposta.",
+    "answerFirstWho": "La domanda di {{name}} nello Spogliatoio blocca questa serata: rispondi prima a quella.",
     "askAhead": "Per spostare una serata bisogna chiederlo almeno tre giorni prima.",
     "askedEnoughN": "Serate che hai chiesto di spostare in questa stagione: {{n}}. Il campionato dice di giocarle.",
     "badCall": "Non è un modo valido di chiamare un piano.",

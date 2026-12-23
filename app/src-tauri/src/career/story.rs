@@ -574,6 +574,13 @@ pub fn waiting(c: &Career) -> usize {
     c.events.iter().filter(|e| e.answer.is_none()).count()
 }
 
+/// The questions still waiting that hold the next night (their index in `c.events`): the story's
+/// own. The Locker room deck's (deck.rs) and the Career additions' (more.rs) take their default
+/// when the next night starts, so they never hold one.
+pub fn holding(c: &Career) -> Vec<usize> {
+    c.events.iter().enumerate().filter(|(_, e)| e.answer.is_none() && super::deck::get(&e.id).is_none() && !super::more::ours(&e.id)).map(|(i, _)| i).collect()
+}
+
 /// The opening lines that name clans or a player (irc.start.N: {{scrim}}, {{match}}, {{late}}, {{name}})
 const OPENING_NAMED: [usize; 3] = [1, 8, 12];
 

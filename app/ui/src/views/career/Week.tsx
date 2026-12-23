@@ -16,7 +16,7 @@ import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
 import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
-import { GuideHandoff, HARD_GO, NeedsYou, readyStart, stepKey, useGuide, waiter } from "./home";
+import { GuideHandoff, HARD_GO, NeedsYou, readyStart, stepKey, toHolding, useGuide, waiter } from "./home";
 import { Glance, NewNote, NewSeason } from "./homeStatus";
 import { startReady } from "./nav";
 import { gameOf, KeepButton } from "./live/WatchMatch";
@@ -61,8 +61,9 @@ export default function Week({ view, setView, openTab }: TabProps) {
               <b className="hm-what">{t("night.vs", { clan: clanName(c, tonight.vs) })}</b>
               <span className="wk-dim">{tonight.map} · {t(nextLine(tonight))}</span>
             </div>
-            {/* (one next step: the guide's while it runs; else, when people in the Locker room wait for an answer,
-                that comes first; the Career additions' questions never block: they take their default) */}
+            {/* (one next step: the guide's while it runs; else, when a question in the Locker room holds the
+                night, answering it comes first, opened on it; the deck's and the Career additions' questions
+                never block: they take their default) */}
             {guide.cur ? (
               <span className="hm-go">
                 <button type="button" className="wk-go" onClick={() => (guide.cur!.id === "ready" || guide.cur!.id === "match" ? (startReady(), pick("night", tonight.id), openTab(readyStart(tonight))) : openTab(guide.cur!.page))}>{t(`guide.steps.${stepKey(guide.cur)}.go`)}</button>
@@ -76,7 +77,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
               </span>
             ) : oldWaiting(c) && tonight.state === "next" ? (
               <span className="hm-go">
-                <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("home.answer", { name: waiter(c) })}</button>
+                <button type="button" className="wk-go" onClick={() => toHolding(view, openTab)}>{t("home.answer", { name: waiter(c) })}</button>
                 <small className="wk-dim">{t("home.lockerThenReady")}</small>
               </span>
             ) : tonight.state === "next" ? (
@@ -422,8 +423,9 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
         <div className="career-play">
           {oldWaiting(view.career) ? (
             <>
-              {/* (careerux: Home's Next up and Needs you say who waits; the tile only marks it) */}
-              <p className="career-warn wk-sm">{t("home.lockerFirst")}</p>
+              {/* (careerux: Home's Next up and Needs you say who waits; the tile says whose question
+                  holds the night, and opens on it: review item 1) */}
+              <p className="career-warn wk-sm">{t("night.holdsWho", { name: waiter(view.career) })} <button type="button" className="link inline" onClick={() => toHolding(view, openTab)}>{t("home.answer", { name: waiter(view.career) })}</button></p>
             </>
           ) : (
             <>

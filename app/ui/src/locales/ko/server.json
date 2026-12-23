@@ -259,6 +259,7 @@
     "alreadyNormal": "이 Career의 시즌은 이미 보통 길이예요.",
     "alreadyOwnPace": "이 Career는 이미 ‘내 속도대로’ 진행 중이에요.",
     "answerFirst": "라커룸에서 누군가 먼저 답을 기다리고 있어요.",
+    "answerFirstWho": "라커룸의 {{name}} 님 질문 때문에 이번 일정이 멈춰 있어요. 먼저 답해 주세요.",
     "askAhead": "경기 일정을 옮기려면 최소 3일 전에 요청해야 해요.",
     "askedEnoughN": "이번 시즌에 이미 일정 변경을 {{n}}번 요청했어요. 리그에서 이제 그냥 경기하래요.",
     "badCall": "그런 작전 오더 방식은 없어요.",

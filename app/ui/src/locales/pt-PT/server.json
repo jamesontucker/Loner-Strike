@@ -270,6 +270,7 @@
     "alreadyNormal": "As temporadas deste Career já têm a duração normal.",
     "alreadyOwnPace": "Este Career já está ao teu ritmo.",
     "answerFirst": "Há alguém no Balneário à espera de uma resposta primeiro.",
+    "answerFirstWho": "A pergunta de {{name}} no Balneário está a travar esta noite: responde primeiro.",
     "askAhead": "Mudar uma noite tem de ser pedido com pelo menos três dias de antecedência.",
     "askedEnoughN": "Já pediste para mudar {{n}} noites nesta temporada. A liga diz para as jogares.",
     "badCall": "Isso não é uma forma de chamar um plano.",

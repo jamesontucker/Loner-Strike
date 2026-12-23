@@ -270,6 +270,7 @@
     "alreadyNormal": "Selle Career-mängu hooajad on juba tavalise pikkusega.",
     "alreadyOwnPace": "See Career-mäng käib juba tempos „Oma tempo“.",
     "answerFirst": "Jaotises „Riietusruum“ ootab keegi kõigepealt sinu vastust.",
+    "answerFirstWho": "{{name}} küsimus riietusruumis peab selle õhtu kinni: vasta sellele enne.",
     "askAhead": "Õhtu ümbertõstmist tuleb küsida vähemalt kolm päeva ette.",
     "askedEnoughN": "Oled sel hooajal juba palunud õhtuid ümber tõsta (kokku: {{n}}). Liiga ütleb, et need tuleb ära mängida.",
     "badCall": "Nii plaani callida ei saa.",
