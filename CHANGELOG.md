@@ -146,7 +146,7 @@ The full list:
 - Talk to the bot you just heard and it answers and keeps the conversation going, typed or on the mic, with several bots talking too. "What did you say" or "huh" gets its line again.
 - Bots have real back-and-forths of their own now and then, two or three of them, each line answering the last; jump in and they talk to you.
 - The same line doesn't keep coming back ("stormtrooper aim"), and missed-spray talk is rarer in deathmatch.
-- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer (small, or big for more understanding). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works. <!-- 66: language TBD -->
+- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer, in English, German, Spanish, French, Italian, Portuguese, Russian, Ukrainian, Polish, Latvian, Turkish, Chinese, Japanese and Korean (small; the big one understands more, in English). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works.
 - Bots glance at whoever talks to them.
 - Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order is acted on in about half a second with a graphics card.
 - Ask "where's Pickle", "is Pickle alive" or "what is Pickle doing" and a teammate says, from the game.
