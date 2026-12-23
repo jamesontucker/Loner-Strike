@@ -4345,7 +4345,9 @@ public task_director()
 			for (new k = 0; k < count; k++)
 				if (g_OfferBot[said[k]] == g_OfferBot[o])
 					spoke = true
-			if (!spoke && (best < 0 || g_OfferBid[o] > g_OfferBid[best]))
+			// (a complaint and a normal line in the same moment - "wtf hs" and "ns": the normal one is likelier to
+			// be the one said; owner 2026-12-23, bots complained more than they talked)
+			if (!spoke && (best < 0 || offer_bid(o) > offer_bid(best)))
 				best = o
 		}
 		if (best < 0)
@@ -4363,6 +4365,12 @@ public task_director()
 		g_OfferBid[best] = 0.0
 		said[count++] = best
 	}
+}
+
+// An offer's bid in the director, a complaint's at half
+Float:offer_bid(o)
+{
+	return complaint_line(g_OfferSec[o], g_OfferText[o]) ? g_OfferBid[o] * 0.5 : g_OfferBid[o]
 }
 
 // A line's theme (THEME_REST), or -1
@@ -6179,6 +6187,10 @@ public ev_death()
 		g_Streaked[killer] = true
 		want(killer, "streak", victim, 0.35)
 		want(any_bot_on(get_user_team(victim), victim), "enemy_streak", killer, 0.35)
+		// a teammate gives the multi-kill its due ("ns", "wp", "nice one"), as pubs do: normal talk about a good play,
+		// not only the other side's moaning (owner 2026-12-23: more complaints than normal talk)
+		if (!dm_like() && !teams_off())
+			want(any_bot_on(get_user_team(killer), killer), "nice_shot", killer, 0.3, -1.0, 0, true)
 	}
 
 	if (g_RoundKills[killer] == 5 && !dm_like())
@@ -21983,6 +21995,14 @@ ai_parse(bot)
 		model_unknown(bot, said)
 		said[0] = 0
 	}
+	// (a word bots already said twice lately, or this bot in two of its own recent lines: the written line, as the
+	// trained model's does after its second try - an outside model saying "lag" or the same joke over and over)
+	if (said[0] && model_repeats(said, bot))
+	{
+		if (g_pAiModelLog && get_pcvar_num(g_pAiModelLog))
+			log_to_file("botchat_ai.log", "REPEAT (app) %s", said)
+		said[0] = 0
+	}
 	ai_finish(bot, said)
 }
 
@@ -23317,8 +23337,10 @@ model_prompt(bot, human, out[], len)
 	g_AiPromptLang = speak_lang(bot, human)
 	new line[400], idx[HIST], can[100]
 	new n = model_visible(bot, idx)
-	// (training saw 4 to 6 lines; 4 keeps the prompt short)
-	new window = 4
+	// (training saw 4 to 6 lines; 4 keeps the prompt short. In a conversation with this person, typed or on the
+	// mic, 6: the answer keeps to what was being said a few lines back - owner 2026-12-23, "keep having back and
+	// forth over voice". model_prompt8 leaves the oldest out when the prompt would run out of room)
+	new window = (model_fmt() >= 8 && human != bot && g_ThreadBot[human] == bot) ? 6 : 4
 	new me[32], hn[32]
 	model_name(bot, me, charsmax(me))
 	model_name(human, hn, charsmax(hn))
@@ -23483,11 +23505,23 @@ model_prompt8(bot, human, const me[], const hn[], const idx[HIST], n, window, co
 	if (!ns)
 		add(out, len, "^n-")
 	new bool:young = persona_minor(bot)
+	// (room for the lines from k on, the newest last: an older line that would crowd out the line it answers, [can]
+	// or the closing Name>To: is left out - a 6-line conversation window on a full prompt)
+	new need[HIST], tot
+	for (new k = ns - 1; k >= 0; k--)
+	{
+		new i = sel[k]
+		tot += strlen(g_HistWho[i]) + strlen(g_HistTo[i]) + 12 + strlen(g_HistText[i])
+		need[k] = tot
+	}
+	new room = len - strlen(out) - (hascan ? strlen(can) + 2 : 0) - strlen(me) - strlen(hn) - 8
 	for (new k = 0; k < ns; k++)
 	{
 		new i = sel[k]
 		// (a persona under 18 is never shown crude or sexual-ish lines)
 		if (young && minor_unsafe(g_HistText[i]))
+			continue
+		if (k < ns - 1 && need[k] > room)
 			continue
 		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", hist_shown(i)))
 	}
@@ -27759,6 +27793,12 @@ bool:model_repeats(const line[], bot = 0)
 		if (g_HistId[i] == bot)
 			rep_words(g_HistText[i], own[no++], charsmax(own[]))
 	}
+	// (a word of the line it answers is the topic, not a repeat: "how was the pizza" - "pizza was mid" in a conversation
+	// about it, however often "pizza" came up; owner 2026-12-23, back and forth that keeps to what was said)
+	static asked[256]
+	asked[0] = 0
+	if (bot >= 1 && bot <= MaxClients)
+		rep_words(g_AiAsked[bot], asked, charsmax(asked))
 	new w[32]
 	static rest[256], left[256]
 	copy(left, charsmax(left), mine)
@@ -27769,6 +27809,8 @@ bool:model_repeats(const line[], bot = 0)
 			break
 		strtok(left, w, charsmax(w), rest, charsmax(rest), ' ')
 		copy(left, charsmax(left), rest)
+		if (asked[0] && contain(asked, fmt(" %s ", w)) != -1)
+			continue
 		new count, mine_n
 		for (new j = 0; j < nl; j++)
 			if (contain(lines[j], fmt(" %s ", w)) != -1)
