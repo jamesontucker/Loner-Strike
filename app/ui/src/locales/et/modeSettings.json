@@ -636,7 +636,7 @@
     }
   },
   "zp_starting_ammo_packs": {
-    "name": "Algsed ammo packid",
+    "name": "Algsed moonapakid",
     "options": {
       "0": "5",
       "1": "20",

@@ -208,7 +208,7 @@
     "mp_weapons_allow_map_placed": "Relvad, mida mõned kaardid maha jätavad, näiteks aim_ ja fy_ kaartidel. „Eemalda“ võtab need ära.",
     "wc3_races": "Classic 4 on originaalne Warcraft 3 mod: Undead, Human, Orc ja Night Elf, ühe poega. Standardsed 8 lisab Blood Mage'i, Shadow Hunteri, Wardeni ja Crypt Lordi ning teise poe. Chameleon on üheksas rass, mille oskused valitakse juhuslikult teiste rasside omadest.",
     "wc3_ult_cooldown": "Kui kaua peab mängija ootama, enne kui saab uuesti kasutada oma ultimate'it, oma rassi võimsaimat jõudu.",
-    "zp_starting_ammo_packs": "Laskemoonapakid on Zombie Plague'i raha: mängijad kulutavad neid lisaesemetele ja relvadele.",
+    "zp_starting_ammo_packs": "Moonapakid on Zombie Plague'i raha: mängijad kulutavad neid lisaesemetele ja relvadele.",
     "zp_nem_enabled": "Raundid, kus ühel zombil, Nemesisel, on tohutult elusid ja ta võtab kõik inimesed ette.",
     "zp_surv_enabled": "Raundid, kus üks inimene, Survivor, saab võimsa relva ja palju elusid kõigi zombide vastu.",
     "bb_build_time": "Kui kaua on ehitajatel aega barrikaade püstitada, enne kui zombid välja lastakse.",
