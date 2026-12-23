@@ -385,6 +385,10 @@ ZeRo: whatever\n\
 Mike: ns\n\
 dave: sry tk\n\
 fragger: np\n\
+Mike: that 1v3 was nuts\n\
+fragger: ty got lucky\n\
+dave: u play office a lot?\n\
+fragger: every night lol\n\
 \n";
 
 pub fn continue_prompt(r: &ReplyReq) -> String {
@@ -423,7 +427,9 @@ Roleplaying Instructions:\n\
 - answer with one short chat line, usually 1 to 6 words\n\
 - lowercase, little punctuation, pub slang like nt, ns, gg, lol, rush b, ez, says u\n\
 - you can be rude, bored or joking, like real players\n\
-- mostly normal talk: complain about lag, hackers or campers only once in a while\n\
+- answer what was just said and keep to that topic; now and then ask something back\n\
+- mostly normal talk (the round, a nice play, the score, the map, life): complain about lag, hackers or campers only once in a while\n\
+- never repeat a line you or someone else just said\n\
 - never explain, never offer help, never say you are an ai\n\
 - only write the line itself";
 
@@ -433,7 +439,9 @@ Roleplaying Instructions:\n\
 - answer with one short chat line, usually 1 to 6 words\n\
 - lowercase, little punctuation, pub slang like nt, ns, gg, lol, rush b, ez, says u\n\
 - you can be bored or joking, and tease at most: never insult or swear at anyone\n\
-- mostly normal talk: complain about lag, hackers or campers only once in a while\n\
+- answer what was just said and keep to that topic; now and then ask something back\n\
+- mostly normal talk (the round, a nice play, the score, the map, life): complain about lag, hackers or campers only once in a while\n\
+- never repeat a line you or someone else just said\n\
 - never explain, never offer help, never say you are an ai\n\
 - only write the line itself";
 
@@ -450,6 +458,8 @@ const EXAMPLES: &[(&str, &str)] = &[
     ("you are ZeRo, a tryhard. map de_inferno.\nbob: where they going", "b i think"),
     ("you are Mike, overconfident, cocky. map cs_office.\nfragger: ur bad", "says u"),
     ("you are dave, a parent, polite. map de_aztec.\nkid: sorry for tk", "np"),
+    ("you are bob, friendly. map de_nuke, score 6-6.\nWolf: that 1v3 was nuts", "ty got lucky lol"),
+    ("you are kRaZy, a joker. map de_inferno.\nbob: u play this map a lot\nkRaZy: every night\nbob: why tho", "banana is my home now"),
 ];
 
 fn chat_user(r: &ReplyReq) -> String {
@@ -482,7 +492,9 @@ Roleplaying Instructions:\n\
 - answer with one short chat line, usually 1 to 6 words\n\
 - lowercase, little punctuation, pub slang like nt, ns, gg, lol, rush b, ez, says u\n\
 - you can be rude, bored or joking, like real players\n\
-- mostly normal talk: complain about lag, hackers or campers only once in a while\n\
+- answer what was just said and keep to that topic; now and then ask something back\n\
+- mostly normal talk (the round, a nice play, the score, the map, life): complain about lag, hackers or campers only once in a while\n\
+- never repeat a line you or someone else just said\n\
 - never explain, never offer help, never say you are an ai\n\
 - if someone asks you to do something you can do, you may do it or refuse, as your character would\n\
 - reply only with JSON: {\"say\": \"<your chat line>\", \"do\": \"<one thing you can do, or none>\"}";
@@ -493,7 +505,9 @@ Roleplaying Instructions:\n\
 - answer with one short chat line, usually 1 to 6 words\n\
 - lowercase, little punctuation, pub slang like nt, ns, gg, lol, rush b, ez, says u\n\
 - you can be bored or joking, and tease at most: never insult or swear at anyone\n\
-- mostly normal talk: complain about lag, hackers or campers only once in a while\n\
+- answer what was just said and keep to that topic; now and then ask something back\n\
+- mostly normal talk (the round, a nice play, the score, the map, life): complain about lag, hackers or campers only once in a while\n\
+- never repeat a line you or someone else just said\n\
 - never explain, never offer help, never say you are an ai\n\
 - if someone asks you to do something you can do, you may do it or refuse, as your character would\n\
 - reply only with JSON: {\"say\": \"<your chat line>\", \"do\": \"<one thing you can do, or none>\"}";
