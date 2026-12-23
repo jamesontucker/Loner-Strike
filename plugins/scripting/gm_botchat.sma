@@ -492,7 +492,7 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 #define AI_TIMEOUT 4.5
 #define HIST       24
 new g_pAiUrl, bool:g_Sockets
-new g_pOrders, g_pOrdersWait, g_pOrdersVeto
+new g_pOrders, g_pOrdersWait, g_pOrdersVeto, g_pOrdersLangs
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
 new g_AiLine[33] = { -1, ... }, g_AiTurn[33] = { -1, ... }   // the person's line the model's answer is to, and its turn (ack_turn)
@@ -943,6 +943,9 @@ public plugin_init()
 	g_pOrders = register_cvar("gm_orders_model", "")
 	g_pOrdersWait = register_cvar("gm_orders_wait", "1.0")
 	g_pOrdersVeto = register_cvar("gm_orders_veto", "0.95")
+	// the languages it was tested in and passed (the app sets them with its address, per model: "en ru zh-CN ...");
+	// a line in any other goes to the phrase matching alone. English is always one of them
+	g_pOrdersLangs = register_cvar("gm_orders_langs", "en")
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
@@ -20240,19 +20243,69 @@ orders_places(id, Trie:from, k, most)
 // it isn't sure of; with no model (or one that doesn't answer) it's looser, and does more by itself
 bool:orders_there(id)
 {
-	// (English only: the model isn't good enough in the others yet)
-	if (!g_Sockets || g_SaidLang[id] || get_gametime() < g_OrdOffUntil)
+	// (only in the languages it passed its tests in: gm_orders_langs)
+	if (!g_Sockets || !orders_lang_ok(g_SaidLang[id]) || get_gametime() < g_OrdOffUntil)
 		return false
 	new addr[48]
 	get_pcvar_string(g_pOrders, addr, charsmax(addr))
 	return contain(addr, ":") > 0
 }
 
+// A language the order model may read (gm_orders_langs lists it; English always)
+bool:orders_lang_ok(l)
+{
+	if (l == 0)
+		return true
+	if (l < 0 || l >= LS_LANGS)
+		return false
+	new list[320]
+	get_pcvar_string(g_pOrdersLangs, list, charsmax(list))
+	return word_in(list, LS_LANG_DIR[l]) || word_in(list, LS_LANG_CODE[l])
+}
+
+// The words in a line in any script, for the model's "two words or more": letters past ASCII count too
+// (count_words sees only a-z and digits, so a Cyrillic or Greek line had none), and Chinese, Japanese and
+// Korean, written without spaces, one word for each two of their letters ("好的" is one, "去b点吧" two)
+said_words(const c[])
+{
+	new n, cjk, bool:in
+	for (new i = 0; c[i]; i++)
+	{
+		new b = c[i] & 0xFF
+		// (a UTF-8 letter's lead byte; Latin-1 signs (C2) and punctuation, symbols and arrows (E2) aren't letters,
+		// nor the CJK commas and stops (E3 80) or the full-width ones (EF BC/BD))
+		new bool:cj = b >= 0xE3 && b <= 0xED && !(b == 0xE3 && (c[i + 1] & 0xFF) == 0x80)
+		new bool:word = isalnum(b) || b == '$' || (b >= 0xC3 && b <= 0xDF) || (b >= 0xE0 && b <= 0xEF && b != 0xE2 && b != 0xEF && !cj && !(b == 0xE3))
+		if (cj)
+		{
+			cjk++
+			in = false
+		}
+		else if (word)
+		{
+			if (!in)
+				n++
+			in = true
+		}
+		else if (b < 0x80 || b >= 0xC0)
+			in = false
+		// (the rest of a letter's bytes, 80-BF, keep the word going)
+		if (b >= 0xC0)
+		{
+			new more = b >= 0xF0 ? 3 : b >= 0xE0 ? 2 : 1
+			for (new k = 0; k < more && c[i + 1]; k++)
+				i++
+		}
+	}
+	return n + cjk / 2
+}
+
 // True when the line waits for the model
 bool:orders_ask(id, const msg[], bool:team, bool:typed)
 {
-	// (a line replayed once its bot is free went through the orders already: chat only now)
-	if (g_OrdDone || g_Replaying || !orders_there(id) || count_words(msg) < 2)
+	// (a line replayed once its bot is free went through the orders already: chat only now; a line in another
+	// language counted in its own letters)
+	if (g_OrdDone || g_Replaying || !orders_there(id) || (g_SaidLang[id] ? said_words(msg) : count_words(msg)) < 2)
 		return false
 	if (!orders_send(id, msg, team, typed))
 	{
@@ -25973,6 +26026,48 @@ public cmd_selftest()
 		new bool:ok = contain(m, want) != -1
 		ok ? pass++ : fail++
 		server_print("[selftest] %s orders ^"%s^" -> ^"%s^" (want %s)", ok ? "PASS" : "FAIL", O[i], m, want)
+	}
+	// the order model in other languages (gm_orders_langs): a line in a listed language is asked as it was said
+	// (its own letters, byte for byte), one in a language it didn't pass stays with the phrase matching, English
+	// always; the line's words counted in its own script
+	{
+		new keep[320]
+		get_pcvar_string(g_pOrdersLangs, keep, charsmax(keep))
+		set_pcvar_string(g_pOrdersLangs, "en ru zh-CN fr")
+		static const ML[][] = { "стой тут пока не поставят бомбу", "halt hier bis die bombe gelegt ist", "守住直到下包", "suivez-moi", "hold here until the bomb is planted" }
+		static const MLL[][] = { "ru", "de", "zh-CN", "fr", "en" }
+		static const MLE[] = { 1, 0, 1, 1, 1 }
+		for (new i = 0; i < sizeof ML; i++)
+		{
+			new m[128]
+			copy(m, charsmax(m), ML[i])
+			new l = understand(0, m, charsmax(m))
+			new bool:asked = orders_lang_ok(l)
+			g_OrdReq[0][0] = 0
+			orders_add(0, ML[i])
+			new bool:ok = l >= 0 && equal(LS_LANG_DIR[l], MLL[i]) && asked == (MLE[i] != 0) && equal(g_OrdReq[0], ML[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s order model language ^"%s^" -> %s, asked %d (want %s %d)", ok ? "PASS" : "FAIL", ML[i], l >= 0 ? LS_LANG_DIR[l] : "?", asked, MLL[i], MLE[i])
+		}
+		g_OrdReq[0][0] = 0
+		// (nothing listed, an older app: English only)
+		set_pcvar_string(g_pOrdersLangs, "")
+		new bool:ok = orders_lang_ok(0) && !orders_lang_ok(ls_lang_index("ru")) && !orders_lang_ok(-1) && !orders_lang_ok(LS_LANGS)
+		// (the app's own codes too: "bp" is pt-BR, "pt-PT" isn't it)
+		set_pcvar_string(g_pOrdersLangs, "en bp")
+		ok = ok && orders_lang_ok(ls_lang_index("pt-BR")) && !orders_lang_ok(ls_lang_index("pt-PT"))
+		ok ? pass++ : fail++
+		server_print("[selftest] %s order model languages: none listed is English only, codes either way", ok ? "PASS" : "FAIL")
+		set_pcvar_string(g_pOrdersLangs, keep)
+		static const SW[][] = { "иди на лонг", "好的", "去b点吧", "みんなでbに行こう", "đi b đi", "«ок»", "go b", "раш b давай ^xF0;^x9F;^x94;^xA5;" }
+		static const SWE[] = { 3, 1, 2, 5, 3, 1, 2, 3 }
+		for (new i = 0; i < sizeof SW; i++)
+		{
+			new n = said_words(SW[i])
+			ok = n == SWE[i]
+			ok ? pass++ : fail++
+			server_print("[selftest] %s words in any script ^"%s^" -> %d (want %d)", ok ? "PASS" : "FAIL", SW[i], n, SWE[i])
+		}
 	}
 	// each language (configs/gamemodes/orders/<lang>.ini): which one it's taken as, the English it
 	// reads (an order, a group word, a fun ask, a question) and the time on a timed order; a time said

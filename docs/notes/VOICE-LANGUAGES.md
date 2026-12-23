@@ -93,6 +93,55 @@ So outside English ls-intent isn't run at all (its model isn't even downloaded),
 clean::with_intent passes the words through for any language but English: no model can put an
 order in a line that didn't say one. grounded() stays English-only.
 
+## The game's order model in other languages (2.0, small-3)
+
+That's ls-voice's own cleanup. The game's order model (gm_botchat asks ls-intent, typed or
+spoken) reads other languages from 2.0: loner-orders-small-3 is small-2 (run 6) trained further
+(LoRA, lr 1e-4, best of 2663 steps by the dev set at 2000) on 15 bot chat languages beside a
+57k-line part of its English data. The data was written per language from the phrase tables
+(orders/<lang>.ini), the glossary and how players type: loose orders, two at once and for later,
+bots named as written, English CS words mixed in, hard negatives that use order words without
+giving one, small talk, Whisper-style transcripts for the voice languages. Each line was then
+varied about six ways (other names, more bots, lower case, no marks or accents), plus phrase
+table lines for the languages train9 didn't have. 85k lines in all.
+
+gm_orders_langs (the app tells the game with the model's address; Linux servers get it in
+orders-model.cfg) lists the languages it passed in: a line in any other goes to the phrase
+matching alone, as before. The big one is English only, so someone who speaks one of the others
+(the app's language or the voice commands' one) gets the small one recommended.
+
+In the game, on hidden test servers (de_dust2, the asker a T bot), each language's blind set
+(written apart, never seen in training, about 200 lines: orders, mixed with English, hard
+negatives, small talk, Whisper-style lines for the voice languages). Orders right with the model
+against the phrase matcher alone; false orders on the order-free lines with the model (in all,
+the matcher's included) and the matcher alone; the model's own. Three runs each (the model answers
+the same each time: only the game's timing differs):
+
+| Language | runs | orders right: model | matcher alone | false: model (all) | matcher alone | model's own | dangerous |
+|---|---|---|---|---|---|---|---|
+| de | 3 | 64% (258/405) | 41% | 1.3% | 18.2% | 0.0% | 0 |
+| es | 3 | 63% (243/384) | 47% | 0.0% | 8.5% | 0.0% | 0 |
+| lv | 3 | 62% (240/387) | 53% | 9.3% | 20.0% | 4.0% | 0 |
+| pl | 3 | 68% (261/384) | 50% | 1.3% | 13.3% | 0.0% | 0 |
+| pt-BR | 3 | 67% (243/363) | 54% | 4.2% | 21.1% | 0.0% | 0 |
+| pt-PT | 3 | 66% (193/291) | 51% | 6.2% | 21.9% | 0.0% | 0 |
+| ru | 3 | 71% (285/399) | 54% | 0.0% | 20.5% | 0.0% | 0 |
+| tr | 3 | 65% (248/384) | 40% | 6.5% | 10.4% | 2.6% | 0 |
+| uk | 3 | 70% (287/411) | 56% | 4.1% | 18.9% | 0.0% | 0 |
+| zh-CN | 3 | 76% (330/435) | 50% | 2.6% | 29.5% | 1.3% | 0 |
+| zh-TW | 3 | 73% (270/369) | 48% | 7.0% | 32.4% | 2.8% | 0 |
+| fr | 3 | 65% (213/327) | 50% | 1.5% | 21.2% | 1.5% | 0 |
+| it | 3 | 66% (216/327) | 50% | 1.6% | 9.4% | 0.0% | 0 |
+| ja | 3 | 70% (241/342) | 54% | 10.4% | 40.3% | 0.0% | 0 |
+| ko | 3 | 65% (218/336) | 54% | 9.7% | 37.1% | 0.0% | 0 |
+
+No false order with the model dropped, shot, knifed or kicked anything. The false orders left are
+mostly the phrase matcher's (it reads a hard negative's order words); with the model there are
+fewer of them in every language, by half or more in most. English stayed where small-2 was: 129 of
+150 orders right and no false order in each of three runs of its blind set (small-2: 130 in the
+same harness). The data, the blind sets and the in-game harness (t7.py, zz_ordml.sma) are in
+~/loner-strike-sim/intent-ml.
+
 ## Windows build
 
 whisper-rs-sys on MSVC got CMAKE_C/CXX_FLAGS_RELEASE without /O2 from the cmake crate, so Whisper
