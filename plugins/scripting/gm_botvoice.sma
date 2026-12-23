@@ -90,7 +90,6 @@
 #include <ls_botlang>
 #include <ls_lang>
 #include <ls_botsay>
-#include <ls_modetraits>
 
 native people_get(id, const key[])
 native people_voice(const name[], out[], len)
@@ -235,14 +234,6 @@ new bool:g_Freeze, bool:g_RoundOn
 new bool:g_Tod
 // the scoreboard's mute: [listener][talker], from the client's vban
 new bool:g_Muted[33][33]
-// The mode brings the dead back in seconds (deathmatch, Gun Game, no rounds: ls_modetraits.inc). A player's speaker
-// icon is drawn over him in the game: a dead player is hidden until he respawns, so a dead bot's line said then has
-// no icon (2.0 review: "voices without the in-game voice thing ... I was playing deathmatch" - a bot's line about its
-// own death, decided as it died and said while it was down, or a line that waited for the channel or the voice model
-// and came while it was dead). There a dead bot's line waits for its respawn (RESPAWN_WAIT more at most); in a mode
-// of rounds a dead bot stays dead, and its voice reaching the living (gm_botchat_deadchat) is the point.
-new bool:g_Respawns
-#define RESPAWN_WAIT 4.0
 
 public plugin_init()
 {
@@ -283,16 +274,6 @@ public plugin_cfg()
 	get_cvar_string("sv_password", pass, charsmax(pass))
 	get_cvar_string("humans_join_team", team, charsmax(team))
 	g_Tod = pass[0] && (equali(team, "CT") || equali(team, "T"))
-	new mode[32], path[128]
-	get_localinfo("amxx_datadir", path, charsmax(path))
-	new mf = fopen(fmt("%s/gamemodes/current.txt", path), "rt")
-	if (mf)
-	{
-		fgets(mf, mode, charsmax(mode))
-		trim(mode)
-		fclose(mf)
-	}
-	g_Respawns = (ls_mode_traits(mode) & LSM_ROUNDS) == 0
 	new mod[16]
 	get_modname(mod, charsmax(mod))
 	if (equali(mod, "czero") && !g_Tod)
@@ -1119,7 +1100,7 @@ new const WHY[ST_COUNT][] = { "pack", "live", "talk vs type", "the channel staye
 new g_St[ST_COUNT], Float:g_Credit
 
 // lines waiting for the channel (one speaker at a time)
-new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][LANG_LINE], g_QLang[QUEUE][8], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], bool:g_QFree[QUEUE], bool:g_QDead[QUEUE], g_QN
+new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][LANG_LINE], g_QLang[QUEUE][8], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], bool:g_QFree[QUEUE], g_QN
 
 public n_say(plugin, params)
 {
@@ -1458,18 +1439,6 @@ public cmd_stats()
 
 // ---- one speaker at a time ------------------------------------------------------------------------
 
-// The bot's clip can start now with its speaker icon over it (g_Respawns: not while it's down and about to respawn)
-bool:shows(bot)
-{
-	return !g_Respawns || is_user_alive(bot)
-}
-
-// How long a line waits for the channel: a dead bot's in a mode that respawns it waits for that too
-Float:line_wait(bot, Float:wait)
-{
-	return shows(bot) ? wait : wait + RESPAWN_WAIT
-}
-
 // (free: a later taker's pack phrase, which spends none of the live lines' credit: choose())
 bool:queue_add(id, const text[], bool:team, line, const code[], bool:ack = false, bool:free = false)
 {
@@ -1485,8 +1454,7 @@ bool:queue_add(id, const text[], bool:team, line, const code[], bool:ack = false
 	copy(g_QLang[g_QN], charsmax(g_QLang[]), code)
 	g_QTeam[g_QN] = team
 	g_QLine[g_QN] = line
-	g_QUntil[g_QN] = get_gametime() + line_wait(id, QUEUE_WAIT)
-	g_QDead[g_QN] = !shows(id)
+	g_QUntil[g_QN] = get_gametime() + QUEUE_WAIT
 	g_QAck[g_QN] = ack
 	g_QFree[g_QN] = free
 	g_QN++
@@ -1507,7 +1475,6 @@ queue_drop(i)
 		g_QUntil[j] = g_QUntil[j + 1]
 		g_QAck[j] = g_QAck[j + 1]
 		g_QFree[j] = g_QFree[j + 1]
-		g_QDead[j] = g_QDead[j + 1]
 	}
 	g_QN--
 }
@@ -1519,8 +1486,7 @@ bool:channel_free(Float:now, bool:but_live = false)
 {
 	if (g_HostTalk && now - g_HostTalkAt > 20.0)
 		g_HostTalk = false    // (a key that never said it was let go)
-	// (a held clip of a bot that's down till it respawns keeps nobody else waiting: shows())
-	if ((g_LiveSock && !but_live) || (g_HoldBot && shows(g_HoldBot)) || g_HostTalk || now < g_ChanFree || now < g_HostQuietAt + GAP)
+	if ((g_LiveSock && !but_live) || g_HoldBot || g_HostTalk || now < g_ChanFree || now < g_HostQuietAt + GAP)
 		return false
 	for (new i = 1; i <= MaxClients; i++)
 		if (g_File[i])
@@ -1547,7 +1513,7 @@ hold_run(Float:now)
 		g_HoldBot = 0
 		return
 	}
-	if (!clip_playing() && now >= g_ChanFree && shows(id) && start(id, g_HoldPath))
+	if (!clip_playing() && now >= g_ChanFree && start(id, g_HoldPath))
 	{
 		g_HoldBot = 0
 		decided(id, g_HoldText, ST_LIVE)
@@ -1579,12 +1545,6 @@ queue_run()
 			queue_drop(i--)
 			continue
 		}
-		// (it died while its line waited, in a mode that respawns it: the line waits for that too, once)
-		if (!g_QDead[i] && !shows(id))
-		{
-			g_QDead[i] = true
-			g_QUntil[i] += RESPAWN_WAIT
-		}
 		if (now > g_QUntil[i])
 		{
 			new text[LANG_LINE], bool:team = g_QTeam[i]
@@ -1606,8 +1566,7 @@ queue_run()
 	for (new i = 0; i < g_QN; i++)
 	{
 		new id = g_QBot[i]
-		// (a dead bot about to respawn: its line after it's back, the next one meanwhile)
-		if (now < g_BotRest[id] || g_QAck[i] != (pass == 0) || !shows(id))
+		if (now < g_BotRest[id] || g_QAck[i] != (pass == 0))
 			continue
 		new text[LANG_LINE], code[8], bool:team = g_QTeam[i], line = g_QLine[i], bool:free = g_QFree[i]
 		copy(text, charsmax(text), g_QText[i])
@@ -1639,7 +1598,7 @@ acks_now()
 		if (!g_QAck[i])
 			continue
 		new id = g_QBot[i]
-		if (get_gametime() < g_BotRest[id] || !shows(id))
+		if (get_gametime() < g_BotRest[id])
 			continue
 		new text[LANG_LINE], bool:team = g_QTeam[i], line = g_QLine[i], bool:free = g_QFree[i]
 		copy(text, charsmax(text), g_QText[i])
@@ -2274,16 +2233,15 @@ live_heard()
 	live_flush()
 	fclose(g_LiveFile)
 	g_LiveFile = 0
-	// (an answer to an order took the channel meanwhile: this chat line waits for it, a moment at most; a bot that
-	// died meanwhile in a mode that respawns it: until it's back)
-	if ((clip_playing() || !shows(id)) && !g_HoldBot)
+	// (an answer to an order took the channel meanwhile: this chat line waits for it, a moment at most)
+	if (clip_playing() && !g_HoldBot)
 	{
 		g_HoldBot = id
 		g_HoldUser = g_LiveUser
 		g_HoldTeam = g_LiveTeam
 		copy(g_HoldText, charsmax(g_HoldText), g_LiveText)
 		copy(g_HoldPath, charsmax(g_HoldPath), g_LivePath)
-		g_HoldUntil = get_gametime() + line_wait(id, HOLD_MAX)
+		g_HoldUntil = get_gametime() + HOLD_MAX
 		live_close()
 		return
 	}
@@ -2755,7 +2713,7 @@ bool:spam_start(id, clip, Float:now)
 		return false
 	new path[192]
 	formatex(path, charsmax(path), "%s/%s.lsv", g_SpamDir, g_CId[clip])
-	if (!shows(id) || !start(id, path))
+	if (!start(id, path))
 		return false
 	g_SpamOn[id] = true
 	g_SpamClip[id] = clip
