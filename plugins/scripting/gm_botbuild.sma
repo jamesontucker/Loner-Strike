@@ -81,6 +81,17 @@
 	  - the log says what came of it at prep and at the release: trips, blocks put in, what
 	    was lost and why, each base's walls shut or not and whether its door is open
 
+	Getting in (prep time: Base Builder puts every builder back at the spawn, and nothing moves any more):
+	  - each builder walks back into its base through the way in left for it (the door's gap, or over a
+	    hard door one at a time); one that came in after the build gets a base the way the build gives one
+	    (the fewest builders, or the nearest at the cap) and walks into it
+	  - in, it waits there for the fight, as people do: where it stands once it's off the way in (else a spot
+	    it walks to straight), held still - not a spot the brain only reaches round by the outside, which
+	    walked builders back out over a hard door
+	  - one that's out again (led out, knocked out, never sent) walks back in, as often as it takes
+	  - only a builder still out at the prep's last seconds is put in (a last resort, every one in the log
+	    with where it was and how its way in went)
+
 	Then (prep time and the fight, the brain's part):
 	  - every built block (anyone's) is told to the brain as a wall (ls_mode wall): paths
 	    don't go through a walled-up opening, and go through a gap where one is left - the
