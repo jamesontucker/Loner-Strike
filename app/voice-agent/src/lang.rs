@@ -6,7 +6,7 @@
 //! (gm_botchat) understands it in that language.
 
 /// The languages the app ships, by the app's code ("pt-BR", "zh-CN") or Whisper's ("pt", "zh").
-pub const ALL: &[&str] = &["en", "de", "es", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
+pub const ALL: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
 
 /// Whisper's code for a language the app names ("pt-BR" -> "pt", "zh-CN" -> "zh"); English
 /// for anything it doesn't know (and for "auto": Whisper guessing on short lines misfires).
@@ -37,6 +37,9 @@ pub fn hint_as(lang: &str, names: &[String], how: &str) -> String {
     let (what, players, at, orders) = match lang {
         "de" => ("Counter-Strike Team-Voice.", "Spieler", "Orte", "Kommt her, folgt mir, rush B, wartet hier."),
         "es" => ("Voz de equipo de Counter-Strike.", "Jugadores", "Lugares", "Ven aquí, seguidme, rush B, esperad aquí."),
+        "fr" => ("Voix d'équipe de Counter-Strike.", "Joueurs", "Lieux", "Viens là, suivez-moi, rush B, attendez ici."),
+        "it" => ("Voce di squadra di Counter-Strike.", "Giocatori", "Posti", "Vieni qui, seguitemi, rush B, aspettate qui."),
+        "ko" => ("카운터 스트라이크 팀 보이스.", "플레이어", "장소", "이리 와, 다들 따라와, B 러쉬, 여기서 기다려."),
         "lv" => ("Counter-Strike komandas balss.", "Spēlētāji", "Vietas", "Nāc šurp, sekojiet man, rush B, gaidiet šeit."),
         "pl" => ("Głos drużyny w Counter-Strike.", "Gracze", "Miejsca", "Chodź tu, chodźcie za mną, rush B, czekajcie tu."),
         "pt" => ("Voz do time no Counter-Strike.", "Jogadores", "Lugares", "Vem aqui, me sigam, rush B, esperem aqui."),
@@ -47,6 +50,11 @@ pub fn hint_as(lang: &str, names: &[String], how: &str) -> String {
         "zh" => {
             let o = if how == "full" { "过来，大家跟我走，冲B，在这里等。" } else { "" };
             return format!("反恐精英团队语音。玩家：{n}。地点：A点、B点、中路、长廊、短廊、CT出生点、T出生点。{guns}。{o}");
+        }
+        // (Japanese has no spaces either: its own punctuation, the places as players say them)
+        "ja" => {
+            let o = if how == "full" { "こっち来て、みんなついてきて、Bにラッシュ、ここで待って。" } else { "" };
+            return format!("カウンターストライクのチームボイス。プレイヤー：{n}。場所：Aサイト、Bサイト、ミッド、ロング、ショート、CTスポーン、Tスポーン。{guns}。{o}");
         }
         _ => {
             // (the names last: Whisper keeps the end of a long prompt, and leans on what's nearest. No orders
@@ -69,6 +77,10 @@ pub fn made_up(lang: &str) -> &'static [&'static str] {
     match lang {
         "de" => &["danke", "danke schön", "danke fürs zuschauen", "vielen dank", "tschüss", "untertitel", "musik"],
         "es" => &["gracias", "muchas gracias", "gracias por ver", "gracias por ver el video", "adiós", "música", "subtítulos"],
+        "fr" => &["merci", "merci beaucoup", "merci d'avoir regardé", "merci de votre attention", "au revoir", "musique", "sous-titres"],
+        "it" => &["grazie", "grazie mille", "grazie per la visione", "grazie per l'attenzione", "ciao", "musica", "sottotitoli"],
+        "ja" => &["ありがとうございました", "ご視聴ありがとうございました", "おやすみなさい", "音楽", "字幕"],
+        "ko" => &["감사합니다", "시청해주셔서 감사합니다", "시청해 주셔서 감사합니다", "음악", "자막"],
         "lv" => &["paldies", "paldies par uzmanību", "mūzika"],
         "pl" => &["dziękuję", "dzięki", "dziękuję za uwagę", "do widzenia", "muzyka", "napisy"],
         "pt" => &["obrigado", "obrigada", "obrigado por assistir", "tchau", "música", "legendas"],
@@ -84,7 +96,9 @@ pub fn made_up(lang: &str) -> &'static [&'static str] {
 pub const CREDITS: &[&str] = &[
     "subtitles by", "amara.org", "untertitel im auftrag", "untertitel von", "untertitelung", "subtítulos por", "subtítulos realizados",
     "napisy stworzone", "napisy wykonane", "legendas pela", "legendado por", "субтитры сделал", "субтитры создавал", "редактор субтитров",
-    "altyazı", "субтитрував", "字幕由", "字幕提供", "字幕志愿者", "请不吝点赞", "明镜与点点",
+    "altyazı", "субтитрував", "字幕由", "字幕提供", "字幕志愿者", "请不吝点赞", "明镜与点点", "sous-titres réalisés", "sous-titrage",
+    "sous-titres par", "sottotitoli a cura", "sottotitoli creati", "sottotitoli e revisione", "ご視聴ありがとう", "チャンネル登録", "字幕作成",
+    "시청해주셔서", "시청해 주셔서", "구독과 좋아요", "mbc 뉴스", "자막 제공",
 ];
 
 /// Sounds people make between words in each language ("äh", "ну"), as a regex alternative.
@@ -92,6 +106,10 @@ pub fn fillers(lang: &str) -> &'static str {
     match lang {
         "de" => "äh+|ähm+|öh+|hm+|mhm",
         "es" => "eh+|em+|ehm+|mm+|este",
+        "fr" => "euh+|heu+|hum+|mm+|bah",
+        "it" => "ehm+|eh+|uhm+|mm+",
+        "ja" => "えーと|えっと|えー+|あのー+|うーん|んー+",
+        "ko" => "어+|음+|으음+|엄+",
         "lv" => "ē+|ēm+|hm+|mm+",
         "pl" => "y+|yy+|ee+|eee+|hm+|mm+",
         "pt" => "é+h|hã+|ãh+|hum+|mm+",
@@ -108,6 +126,11 @@ pub fn lead_words(lang: &str) -> &'static str {
     match lang {
         "de" => "yo|bro|digga|alter|ey|also|hey",
         "es" => "yo|bro|tío|tio|oye|bueno|hey",
+        "fr" => "yo|bro|mec|wesh|bon|alors|hé|eh",
+        "it" => "yo|bro|raga|zio|allora|ehi",
+        // (Japanese: only before a comma or a space, so "おい" doesn't cut "おいで")
+        "ja" => "ねえ|おい|ほら|あの",
+        "ko" => "야|저기|자|형|헤이",
         "lv" => "yo|bro|nu|klau|hei",
         "pl" => "yo|bro|ziom|no|dobra|hej|ej",
         "pt" => "yo|bro|mano|cara|tipo|então|ei",
@@ -123,6 +146,10 @@ pub fn tail_words(lang: &str) -> &'static str {
     match lang {
         "de" => "bro|digga|alter|ey",
         "es" => "bro|tío|tio",
+        "fr" => "bro|mec|frère|wesh",
+        "it" => "bro|raga|zio|fra",
+        "ja" => "ねえ|ね|兄弟",
+        "ko" => "형|bro",
         "lv" => "bro",
         "pl" => "bro|ziom",
         "pt" => "bro|mano|cara|né",
@@ -167,7 +194,10 @@ mod tests {
         assert_eq!(whisper("ua"), "uk");
         assert_eq!(whisper("de"), "de");
         assert_eq!(whisper("auto"), "en");
-        assert_eq!(whisper("fr"), "en");
+        assert_eq!(whisper("fr"), "fr");
+        assert_eq!(whisper("ja"), "ja");
+        assert_eq!(whisper("ko-KR"), "ko");
+        assert_eq!(whisper("kk"), "en");
         assert_eq!(whisper(""), "en");
     }
 

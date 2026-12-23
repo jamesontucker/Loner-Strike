@@ -17,14 +17,14 @@ import { LANGUAGES, isPseudo, serverText, tr, useLang } from "../i18n";
 import { size } from "./SmarterChat";
 
 export type VoiceSize = { size: "base" | "small"; bytes: number; downloaded: boolean; recommended: boolean; slow: boolean };
-export type VoiceChoiceInfo = { lang: string; app_lang: string; effective: string; size: "base" | "small"; sizes: VoiceSize[]; cores: number };
+export type VoiceChoiceInfo = { lang: string; app_lang: string; effective: string; size: "base" | "small"; sizes: VoiceSize[]; cores: number; langs?: string[] };
 type Reply = Partial<VoiceChoiceInfo> & { error?: string };
 
 const tv = (k: string, v?: Record<string, string | number>) => tr(`misc:voiceChoice.${k}`, v);
-/** The languages voice understands: the app's own (not the layout-test ones). */
-const langs = () => Object.entries(LANGUAGES).filter(([code]) => !isPseudo(code));
 /** Whisper's code for one of the app's ("pt-BR" -> "pt"), as voice.rs has it. */
 const whisperCode = (code: string) => code.toLowerCase().split(/[-_]/)[0];
+/** The app's languages voice understands (voice.rs LANGS, `known`; not the layout-test ones). */
+const langs = (known?: string[]) => Object.entries(LANGUAGES).filter(([code]) => !isPseudo(code) && (!known || known.includes(whisperCode(code))));
 
 let sentLang = "";
 /** The app's language goes to voice.rs (for Automatic) at start and whenever it changes, from
@@ -54,8 +54,10 @@ export function VoiceChoice({ choice, onChange, disabled, specs = true }: { choi
       onChange();
     }, tr("misc:voice.saving"));
 
-  const appName = LANGUAGES[choice.app_lang]?.name ?? LANGUAGES.en?.name ?? "English";
-  const current = choice.lang === "auto" ? "auto" : langs().find(([code]) => whisperCode(code) === whisperCode(choice.lang))?.[0] ?? choice.lang;
+  // (Automatic in an app language voice doesn't understand is English, as voice.rs hears it)
+  const appKnown = !choice.langs || choice.langs.includes(whisperCode(choice.app_lang || "en"));
+  const appName = (appKnown ? LANGUAGES[choice.app_lang]?.name : undefined) ?? LANGUAGES.en?.name ?? "English";
+  const current = choice.lang === "auto" ? "auto" : langs(choice.langs).find(([code]) => whisperCode(code) === whisperCode(choice.lang))?.[0] ?? choice.lang;
   const sizeName = (s: string) => (s === "small" ? tv("small") : tv("base"));
   const sizeNote = (s: string) => (s === "small" ? tv("smallInfo") : tv("baseInfo"));
   const label = tv("model");
@@ -70,7 +72,7 @@ export function VoiceChoice({ choice, onChange, disabled, specs = true }: { choi
           </b>
           <select value={current} disabled={disabled || saving} onChange={(e) => save({ lang: e.target.value })}>
             <option value="auto">{tv("auto", { name: appName })}</option>
-            {langs().map(([code, meta]) => (
+            {langs(choice.langs).map(([code, meta]) => (
               <option key={code} value={code}>
                 {meta.name}
               </option>

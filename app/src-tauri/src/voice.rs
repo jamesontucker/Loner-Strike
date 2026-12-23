@@ -69,8 +69,9 @@ pub fn speech_for(lang: &str, size: &str) -> &'static Speech {
     SPEECH.iter().find(|m| m.english == english && m.size == size).unwrap_or(&SPEECH[0])
 }
 
-/// The languages voice understands (Whisper's codes): the app's languages.
-pub const LANGS: &[&str] = &["en", "de", "es", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
+/// The languages voice understands (Whisper's codes): the ones measured good enough in
+/// docs/notes/VOICE-LANGUAGES.md, the same as the bots' spoken voices and orders in any wording.
+pub const LANGS: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
 
 /// Whisper's code for one of the app's ("pt-BR" -> "pt", "zh-CN" -> "zh"); English for
 /// anything else.
@@ -189,6 +190,8 @@ pub fn choice_json() -> Value {
         "size": p.size(),
         "sizes": sizes,
         "cores": n,
+        // (what the language list offers: the page lists only these of the app's languages)
+        "langs": LANGS,
     })
 }
 
@@ -1776,7 +1779,10 @@ mod tests {
         assert_eq!(Prefs { size: "small".into(), ..Default::default() }.speech().file, "ggml-small-q5_1.bin");
         assert_eq!(Prefs { size: "huge".into(), ..Default::default() }.size(), "base");
         assert_ne!(Prefs { lang: "de".into(), ..Default::default() }.key(), Prefs::default().key());
-        assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && !known_lang("fr") && !known_lang("auto"));
+        assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && known_lang("fr") && known_lang("ja-JP") && !known_lang("kk") && !known_lang("auto"));
+        assert_eq!(whisper_lang("ko"), "ko");
+        assert_eq!(whisper_lang("it-IT"), "it");
+        assert_eq!(whisper_lang("ar"), "en");
         // small: strong computers, or a language base is poor at from 8 threads
         assert_eq!(recommended(32, "de"), "small");
         assert_eq!(recommended(24, "en"), "small");
