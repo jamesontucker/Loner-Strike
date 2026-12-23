@@ -91,8 +91,8 @@ pub fn known_lang(code: &str) -> bool {
 
 /// Languages where Base often gets short lines wrong in our tests and Small is clearly better
 /// (docs/notes/VOICE-LANGUAGES.md): Small is recommended there on a computer that runs it in
-/// time. (Latvian is poor with both: Small barely helps it.)
-const BASE_POOR: &[&str] = &["es", "pl", "uk", "zh"];
+/// time. (Latvian is poor with both: Small barely helps it. Korean: Base about as good as Small.)
+const BASE_POOR: &[&str] = &["es", "fr", "it", "ja", "pl", "uk", "zh"];
 
 /// The voice settings for this computer (the app's settings.json): what people talk in and
 /// the speech model's size. One choice for Play voice and every server's voice here; a Linux
@@ -1771,7 +1771,10 @@ mod tests {
         assert_eq!(Prefs { lang: "auto".into(), app_lang: "pt-BR".into(), ..Default::default() }.lang(), "pt");
         assert_eq!(Prefs { lang: "uk".into(), app_lang: "de".into(), ..Default::default() }.lang(), "uk");
         assert_eq!(Prefs::default().lang(), "en");
-        assert_eq!(Prefs { app_lang: "fr".into(), ..Default::default() }.lang(), "en");
+        assert_eq!(Prefs { app_lang: "fr".into(), ..Default::default() }.lang(), "fr");
+        assert_eq!(Prefs { app_lang: "ja".into(), ..Default::default() }.lang(), "ja");
+        // (an app language voice doesn't understand: English)
+        assert_eq!(Prefs { app_lang: "nl".into(), ..Default::default() }.lang(), "en");
         // English: the English-only models; others: the multilingual ones
         assert_eq!(Prefs::default().speech().file, "ggml-base.en.bin");
         assert_eq!(Prefs { lang: "de".into(), ..Default::default() }.speech().file, "ggml-base.bin");
@@ -1787,6 +1790,8 @@ mod tests {
         assert_eq!(recommended(32, "de"), "small");
         assert_eq!(recommended(24, "en"), "small");
         assert_eq!(recommended(16, "de"), "base");
+        assert_eq!(recommended(16, "ko"), "base");
+        assert_eq!(recommended(16, "ja"), "small");
         assert_eq!(recommended(4, "en"), "base");
         for l in BASE_POOR {
             assert_eq!(recommended(16, l), "small");
