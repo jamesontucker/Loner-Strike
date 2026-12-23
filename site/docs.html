@@ -1583,7 +1583,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </figure>
   <!-- shot: the site customizer open beside its live preview (theme, sidebar blocks, clan radio) -->
 
-  <h2 id="guide-irc" data-short="IRC" data-keywords="irc channel channels mention @ nick private message dm query /msg /me /query /close findclan find-a-scrim pickup league">IRC</h2>
+  <h2 id="guide-irc" data-short="IRC" data-keywords="irc channel channels mention @ nick tab completion highlight private message dm query /msg /me /query /close /whois /help away findclan find-a-scrim pickup league">IRC</h2>
   <p>The Locker room is your clan on IRC (irc.lonernet). Your players talk there after every night, ask you things, and answer you.</p>
   <ul>
     <li><b>Your clan's channel</b>: questions for you, and everyday talk.</li>
@@ -1592,22 +1592,23 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>#league</b>: the league's admins, server notices and news, once there's some.</li>
     <li><b>#findclan</b>: players looking for a clan, when you have tryouts.</li>
   </ul>
-  <!-- careerirc-200 -->
   <h3>Talking to someone</h3>
-  <p>Who you're talking to is in the line itself:</p>
+  <p>Who you're talking to is in the line itself. Clicking a nick in the list only shows who they are.</p>
   <ul>
-    <li>Write <code>@nick</code> anywhere, or start with <code>nick:</code> or <code>nick,</code>. Several names work, and so does just using a name: without the clan tag, in any case, or with a small typo.</li>
-    <li>The people you named answer, in order (three at most). A line to nobody gets an answer from whoever fits the topic: the caller for plans, the AWPer about the AWP. A hello gets two or three.</li>
-    <li>Lines that name you are highlighted.</li>
+    <li>Write <code>@nick</code> anywhere, or start with <code>nick:</code> or <code>nick,</code>. Several names work (<code>@a @b</code> or <code>a, b:</code>), and so does just using a name in the sentence: without the clan tag, in any case, the part before an underscore, or with a small typo.</li>
+    <li>Typing <code>@</code> lists who's here. <b>Tab</b> completes the nick you started (press it again for the next one that fits).</li>
+    <li>The people you named answer, in order (three at most). A line to nobody gets an answer from whoever fits the topic: the caller for plans, the AWPer about the AWP. A hello or a question to everyone gets two or three.</li>
+    <li>A nick nobody goes by gets <code>No such nick/channel</code>, and someone who isn't in the channel gets <code>isn't on #...</code>. Nobody else answers for them.</li>
+    <li>Replies to a line that named someone are highlighted, and the names in your lines are marked.</li>
     <li>When a player is waiting on an answer, what you type counts as your answer, unless you address someone else.</li>
   </ul>
-  <!-- careerirc-200 -->
   <h3>Private messages</h3>
   <ul>
-    <li>Double-click a nick, press <b>Query</b>, or type <code>/query nick</code> to open a private window. <code>/msg nick text</code> sends one line.</li>
-    <li>Players are a little more candid in private than in the channel.</li>
-    <li>Close it with × or <code>/close</code>; it opens again when they write to you. Channels stay open.</li>
-    <li><code>/me</code> works as it should.</li>
+    <li>Double-click a nick, press <b>Private message</b> on their card, or type <code>/query nick</code> to open a private window. <code>/msg nick text</code> sends one line there.</li>
+    <li>With AI Conversation on, players are a little more candid in private than in the channel.</li>
+    <li>Someone who's away says so first, with their away message (it's also the window's topic), and answers when back. A player sulking is away too.</li>
+    <li>Close it with × or <code>/close</code>; it opens again when they write to you. Channels stay open. Private windows are still there after a restart.</li>
+    <li><code>/me</code> works as it should, <code>/whois nick</code> shows who someone is, and <code>/help</code> lists the commands. Anything else gets <code>Unknown command</code>.</li>
   </ul>
   <figure class="shot">
     <picture><source srcset="img/2.0/career-locker.webp" type="image/webp"><img src="img/2.0/career-locker.png" alt="The Locker room: a player waiting for an answer after a rough scrim, with three answers and what each one does to his mood and to what he remembers" width="1440" height="900" loading="lazy"></picture>
