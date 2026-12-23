@@ -1485,6 +1485,7 @@
     "topic": "post: players, region, server, map, skill. no cheaters, no campers, no kevin",
     "postIn": "Post in {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 9pm, 5v5 {{map}}, {{division}} skill, our srv. warmup for {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 9pm, 5v5 {{map}}, {{division}} skill, our srv",
     "post2": "{{clan}} still up for it? {{map}}, ur srv",
     "posted": "Posted in #find-a-scrim.",
     "offers": "Offers for {{day}}",

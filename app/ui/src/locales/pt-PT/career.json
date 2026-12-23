@@ -1482,6 +1482,7 @@
     "topic": "post: jogadores, regiao, server, mapa, nivel. sem cheaters, sem campers, sem kevin",
     "postIn": "Publicar em {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 21h, 5v5 {{map}}, nivel {{division}}, nosso srv. aquecimento para {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 21h, 5v5 {{map}}, nivel {{division}}, nosso srv",
     "post2": "{{clan}} ainda alinham? {{map}}, vosso srv",
     "posted": "Publicado em #find-a-scrim.",
     "offers": "Propostas para {{day}}",

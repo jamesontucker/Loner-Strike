@@ -1483,6 +1483,7 @@
     "topic": "posztolj: jatekosok, regio, szerver, palya, szint. csiterek, kemperek, kevinek ne",
     "postIn": "Posztolás ide: {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} este 9, 5v5 {{map}}, {{division}} szint, mi szerverunk. warmup vs {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} este 9, 5v5 {{map}}, {{division}} szint, mi szerverunk",
     "post2": "{{clan}} meg all? {{map}}, ti szerveretek",
     "posted": "Kiposztolva a #find-a-scrim csatornára.",
     "offers": "Ajánlatok: {{day}}",

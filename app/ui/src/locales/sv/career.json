@@ -1483,6 +1483,7 @@
     "topic": "posta: spelare, region, server, bana, nivå. inga fuskare, inga campare, ingen kevin",
     "postIn": "Posta i {{chan}}",
     "post1": "[{{tag}}] lf scrim {{day}} 21:00, 5v5 {{map}}, {{division}}-nivå, vår srv. warmup inför {{foe}}",
+    "post1Free": "[{{tag}}] lf scrim {{day}} 21:00, 5v5 {{map}}, {{division}}-nivå, vår srv",
     "post2": "{{clan}} fortfarande sugna? {{map}}, er srv",
     "posted": "Postat i #find-a-scrim.",
     "offers": "Erbjudanden för {{day}}",

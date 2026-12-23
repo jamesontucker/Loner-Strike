@@ -274,7 +274,7 @@ function FindScrim({ view, setView, booked, map, day }: { view: View; setView: (
   const foe = nextMatch ? (c.others.find((o) => o.id === nextMatch.vs)?.name ?? "").toLowerCase() : "";
   const division = divName(t, c, c.league?.division).toLowerCase();
   const posts = [
-    t("practice2.post1", { tag: c.clan.tag, day: day.toLowerCase(), map, division, foe: foe || "sunday" }),
+    foe ? t("practice2.post1", { tag: c.clan.tag, day: day.toLowerCase(), map, division, foe }) : t("practice2.post1Free", { tag: c.clan.tag, day: day.toLowerCase(), map, division }),
     ...(booked ? [t("practice2.post2", { clan: (c.others.find((o) => o.id === booked.vs)?.name ?? "").toLowerCase(), map: booked.map })] : []),
   ];
   const post = (text: string, i: number) =>

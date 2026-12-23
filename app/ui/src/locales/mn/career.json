@@ -1482,6 +1482,7 @@
     "topic": "post: тоглогчид, бүс, сервер, мап, түвшин. читер хэрэггүй, кемпер хэрэггүй, kevin хэрэггүй",
     "postIn": "{{chan}} сувагт нийтлэх",
     "post1": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, {{division}} түвшин, манай srv. {{foe}} тоглолтын өмнө халаалт",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, {{division}} түвшин, манай srv",
     "post2": "{{clan}} одоо ч бэлэн үү? {{map}}, танай srv",
     "posted": "#find-a-scrim сувагт нийтэллээ.",
     "offers": "Санал: {{day}}",

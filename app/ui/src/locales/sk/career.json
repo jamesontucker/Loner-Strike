@@ -1490,6 +1490,7 @@
     "topic": "post: hraci, region, server, mapa, skill. ziadni cheateri, ziadni kemperi, ziadny kevin",
     "postIn": "Napísať do {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, skill {{division}}, nas srv. rozohrievka na {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, skill {{division}}, nas srv",
     "post2": "{{clan}} este plati? {{map}}, vas srv",
     "posted": "Napísané do #find-a-scrim.",
     "offers": "Ponuky: {{day}}",

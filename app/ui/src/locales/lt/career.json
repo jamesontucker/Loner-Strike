@@ -1490,6 +1490,7 @@
     "topic": "postinkit: zaidejai, regionas, serveris, mapas, lygis. jokiu citeriu, jokiu kemperiu, jokio kevin",
     "postIn": "Paskelbti kanale {{chan}}",
     "post1": "[{{tag}}] ieskom scrimo {{day}} 21:00, 5v5 {{map}}, {{division}} lygis, musu srv. apsilimas pries {{foe}}",
+    "post1Free": "[{{tag}}] ieskom scrimo {{day}} 21:00, 5v5 {{map}}, {{division}} lygis, musu srv",
     "post2": "{{clan}} dar norit? {{map}}, jusu srv",
     "posted": "Paskelbta kanale #find-a-scrim.",
     "offers": "Pasiūlymai: {{day}}",

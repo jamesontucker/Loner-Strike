@@ -1485,6 +1485,7 @@
     "topic": "elan: oyuncular, region, server, xerite, seviyye. citer olmasin, kemper olmasin, kevin olmasin",
     "postIn": "{{chan}} kanalında elan ver",
     "post1": "[{{tag}}] LF scrim {{day}} saat 21, 5v5 {{map}}, {{division}} seviyye, bizim srv. {{foe}} oyunu ucun isinme",
+    "post1Free": "[{{tag}}] LF scrim {{day}} saat 21, 5v5 {{map}}, {{division}} seviyye, bizim srv",
     "post2": "{{clan}}, hele varsiz? {{map}}, sizin srv",
     "posted": "#find-a-scrim kanalında elan verildi.",
     "offers": "{{day}} üçün təkliflər",

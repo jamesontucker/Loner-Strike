@@ -1474,6 +1474,7 @@
     "topic": "post: pemain, region, server, map, skill. no cheater, no camper, no kevin",
     "postIn": "Post di {{chan}}",
     "post1": "[{{tag}}] cari scrim {{day}} jam 9 malem, 5v5 {{map}}, skill {{division}}, srv kita. pemanasan buat lawan {{foe}}",
+    "post1Free": "[{{tag}}] cari scrim {{day}} jam 9 malem, 5v5 {{map}}, skill {{division}}, srv kita",
     "post2": "{{clan}} masih mau? {{map}}, srv lu",
     "posted": "Sudah di-post di #find-a-scrim.",
     "offers": "Tawaran untuk {{day}}",

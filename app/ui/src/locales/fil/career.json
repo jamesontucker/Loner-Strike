@@ -1483,6 +1483,7 @@
     "topic": "post: player, region, server, map, skill. bawal cheater, bawal camper, bawal kevin",
     "postIn": "Mag-post sa {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 9pm, 5v5 {{map}}, {{division}} skill, srv namin. warmup para sa {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 9pm, 5v5 {{map}}, {{division}} skill, srv namin",
     "post2": "{{clan}} g pa ba kayo? {{map}}, srv nyo",
     "posted": "Naipost sa #find-a-scrim.",
     "offers": "Mga alok para sa {{day}}",

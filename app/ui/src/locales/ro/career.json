@@ -1491,6 +1491,7 @@
     "topic": "post: jucatori, regiune, server, mapa, skill. fara cheateri, fara camperi, fara kevin",
     "postIn": "Postează pe {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, skill {{division}}, srv-ul nostru. warmup pt {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, skill {{division}}, srv-ul nostru",
     "post2": "{{clan}} mai sunteti pe faza? {{map}}, srv-ul vostru",
     "posted": "Postat pe #find-a-scrim.",
     "offers": "Oferte pentru {{day}}",

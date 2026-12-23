@@ -1490,6 +1490,7 @@
     "topic": "raksti: speletaji, regions, serveris, karte, limenis. bez citeriem, bez kemperiem, bez kevin",
     "postIn": "Publicēt kanālā {{chan}}",
     "post1": "[{{tag}}] meklejam skrimu {{day}} 21:00, 5v5 {{map}}, {{division}} limenis, musu srv. iesildisanai pirms {{foe}}",
+    "post1Free": "[{{tag}}] meklejam skrimu {{day}} 21:00, 5v5 {{map}}, {{division}} limenis, musu srv",
     "post2": "{{clan}} vel gribat? {{map}}, jusu srv",
     "posted": "Publicēts kanālā #find-a-scrim.",
     "offers": "Piedāvājumi: {{day}}",

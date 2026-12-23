@@ -1482,6 +1482,7 @@
     "topic": "post: spelers, regio, server, map, skill. geen cheaters, geen campers, geen kevin",
     "postIn": "Posten in {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, {{division}}-niveau, onze srv. warmup voor {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 21:00, 5v5 {{map}}, {{division}}-niveau, onze srv",
     "post2": "{{clan}} nog zin? {{map}}, jullie srv",
     "posted": "Gepost in #find-a-scrim.",
     "offers": "Aanbod voor {{day}}",

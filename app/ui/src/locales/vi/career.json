@@ -1475,6 +1475,7 @@
     "topic": "post: người chơi, khu vực, server, map, trình độ. cấm hack, cấm camp, cấm kevin",
     "postIn": "Đăng trong {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 9h tối, 5v5 {{map}}, trình {{division}}, srv bọn tao. warmup trước trận với {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 9h tối, 5v5 {{map}}, trình {{division}}, srv bọn tao",
     "post2": "{{clan}} vẫn chơi chứ? {{map}}, srv bên m",
     "posted": "Đã đăng trong #find-a-scrim.",
     "offers": "Lời mời cho {{day}}",

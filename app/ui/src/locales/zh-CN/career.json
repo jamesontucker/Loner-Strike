@@ -1474,6 +1474,7 @@
     "topic": "发帖格式：人数、地区、服务器、地图、水平。禁挂 禁蹲 禁 kevin",
     "postIn": "在 {{chan}} 发帖",
     "post1": "[{{tag}}] 求约战 {{day}} 晚9点 5v5 {{map}} {{division}} 水平 我们服 给打 {{foe}} 热身",
+    "post1Free": "[{{tag}}] 求约战 {{day}} 晚9点 5v5 {{map}} {{division}} 水平 我们服",
     "post2": "{{clan}} 还打不 {{map}} 你们服",
     "posted": "已发到 #find-a-scrim。",
     "offers": "{{day}}的邀约",

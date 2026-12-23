@@ -1474,6 +1474,7 @@
     "topic": "書式：人数、地域、鯖、マップ、レベル。チーター禁止、芋禁止、kevin禁止",
     "postIn": "{{chan}}に投稿",
     "post1": "[{{tag}}] スクリム募集 {{day}} 21時、5v5 {{map}}、{{division}}レベル、こっち鯖。{{foe}}戦の調整",
+    "post1Free": "[{{tag}}] スクリム募集 {{day}} 21時、5v5 {{map}}、{{division}}レベル、こっち鯖",
     "post2": "{{clan}}まだやれる？ {{map}}、そっち鯖で",
     "posted": "#find-a-scrimに投稿しました。",
     "offers": "{{day}}のお誘い",

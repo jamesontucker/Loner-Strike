@@ -1490,6 +1490,7 @@
     "topic": "post: igraci, region, server, mapa, nivo. bez citera, bez kampera, bez kevina",
     "postIn": "Objavi u {{chan}}",
     "post1": "[{{tag}}] trazimo scrim, {{day}} 21h, 5v5 {{map}}, {{division}} nivo, nas srv. zagrevanje za {{foe}}",
+    "post1Free": "[{{tag}}] trazimo scrim, {{day}} 21h, 5v5 {{map}}, {{division}} nivo, nas srv",
     "post2": "{{clan}} jos ste za? {{map}}, vas srv",
     "posted": "Objavljeno u #find-a-scrim.",
     "offers": "Ponude: {{day}}",

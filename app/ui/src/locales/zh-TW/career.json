@@ -1474,6 +1474,7 @@
     "topic": "貼文格式：人數、地區、伺服器、地圖、程度。不准開外掛 不准蹲點 不准 kevin",
     "postIn": "在 {{chan}} 貼文",
     "post1": "[{{tag}}] 徵約戰 {{day}} 晚上 9 點 5v5 {{map}} {{division}} 程度 我們伺服 打 {{foe}} 前熱身一下",
+    "post1Free": "[{{tag}}] 徵約戰 {{day}} 晚上 9 點 5v5 {{map}} {{division}} 程度 我們伺服",
     "post2": "{{clan}} 還要打嗎 {{map}} 你們伺服",
     "posted": "已貼到 #find-a-scrim。",
     "offers": "{{day}}的邀約",

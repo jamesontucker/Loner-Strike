@@ -1474,6 +1474,7 @@
     "topic": "mesaj: oyuncular, bölge, sunucu, harita, seviye. hileci yok, kampçı yok, kevin yok",
     "postIn": "{{chan}} kanalına yaz",
     "post1": "[{{tag}}] {{day}} 21:00 scrim arıyoruz, 5v5 {{map}}, {{division}} seviyesi, bizim srv. {{foe}} maçına ısınma",
+    "post1Free": "[{{tag}}] {{day}} 21:00 scrim arıyoruz, 5v5 {{map}}, {{division}} seviyesi, bizim srv",
     "post2": "{{clan}} hala var mısınız? {{map}}, sizin srv",
     "posted": "#find-a-scrim kanalına yazıldı.",
     "offers": "Teklifler: {{day}}",

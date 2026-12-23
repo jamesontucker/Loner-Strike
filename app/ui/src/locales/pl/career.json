@@ -1498,6 +1498,7 @@
     "topic": "post: gracze, region, serwer, mapa, poziom. bez cziterow, bez kamperow, bez kevina",
     "postIn": "Napisz na {{chan}}",
     "post1": "[{{tag}}] szukamy scrima {{day}} 21:00, 5v5 {{map}}, poziom {{division}}, nasz serw. rozgrzewka przed {{foe}}",
+    "post1Free": "[{{tag}}] szukamy scrima {{day}} 21:00, 5v5 {{map}}, poziom {{division}}, nasz serw",
     "post2": "{{clan}} dalej aktualne? {{map}}, wasz serw",
     "posted": "Opublikowano na #find-a-scrim.",
     "offers": "Oferty na: {{day}}",

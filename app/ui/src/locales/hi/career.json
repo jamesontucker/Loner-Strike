@@ -1486,6 +1486,7 @@
     "topic": "पोस्ट करो: खिलाड़ी, रीजन, सर्वर, मैप, स्किल। चीटर नहीं, कैंपर नहीं, kevin नहीं",
     "postIn": "{{chan}} में पोस्ट करें",
     "post1": "[{{tag}}] LF scrim {{day}} रात 9 बजे, 5v5 {{map}}, {{division}} स्किल, हमारा srv। {{foe}} से पहले वॉर्म-अप",
+    "post1Free": "[{{tag}}] LF scrim {{day}} रात 9 बजे, 5v5 {{map}}, {{division}} स्किल, हमारा srv",
     "post2": "{{clan}} अभी भी तैयार? {{map}}, तुम्हारा srv",
     "posted": "#find-a-scrim में पोस्ट किया गया।",
     "offers": "{{day}} के ऑफ़र",

@@ -1474,6 +1474,7 @@
     "topic": "글 양식: 인원, 지역, 서버, 맵, 실력. 핵 ㄴㄴ, 짱박기 ㄴㄴ, kevin ㄴㄴ",
     "postIn": "{{chan}}에 글 올리기",
     "post1": "[{{tag}}] {{day}} 밤 9시 스크림 구함, 5v5 {{map}}, {{division}} 실력, 우리 섭. {{foe}}전 대비 워밍업",
+    "post1Free": "[{{tag}}] {{day}} 밤 9시 스크림 구함, 5v5 {{map}}, {{division}} 실력, 우리 섭",
     "post2": "{{clan}} 아직 할 생각 있음? {{map}}, 그쪽 섭",
     "posted": "#find-a-scrim에 올렸어요.",
     "offers": "{{day}} 제안",

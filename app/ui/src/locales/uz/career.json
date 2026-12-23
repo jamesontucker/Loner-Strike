@@ -1482,6 +1482,7 @@
     "topic": "post: o'yinchilar, region, server, karta, daraja. chiterlar yo'q, kemperlar yo'q, kevin yo'q",
     "postIn": "{{chan}} kanaliga yozish",
     "post1": "[{{tag}}] {{day}} 21:00 klanvar qidiramiz, 5v5 {{map}}, {{division}} daraja, bizning srv. {{foe}} oldidan razminka",
+    "post1Free": "[{{tag}}] {{day}} 21:00 klanvar qidiramiz, 5v5 {{map}}, {{division}} daraja, bizning srv",
     "post2": "{{clan}} hali tayyormisizlar? {{map}}, sizning srv",
     "posted": "#find-a-scrim kanaliga yozildi.",
     "offers": "{{day}} uchun takliflar",

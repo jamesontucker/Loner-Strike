@@ -1490,6 +1490,7 @@
     "topic": "post: jogadores, região, server, mapa, nível. sem cheater, sem camper, sem kevin",
     "postIn": "Postar em {{chan}}",
     "post1": "[{{tag}}] procura scrim {{day}} 21h, 5v5 {{map}}, nível {{division}}, nosso srv. aquecimento pro {{foe}}",
+    "post1Free": "[{{tag}}] procura scrim {{day}} 21h, 5v5 {{map}}, nível {{division}}, nosso srv",
     "post2": "{{clan}} ainda topa? {{map}}, seu srv",
     "posted": "Postado no #find-a-scrim.",
     "offers": "Propostas para {{day}}",

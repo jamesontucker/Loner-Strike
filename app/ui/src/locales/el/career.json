@@ -1482,6 +1482,7 @@
     "topic": "post: παικτες, περιοχη, server, map, επιπεδο. οχι cheaters, οχι campers, οχι kevin",
     "postIn": "Post στο {{chan}}",
     "post1": "[{{tag}}] lf scrim {{day}} 21:00, 5v5 {{map}}, επιπεδο {{division}}, στον δικο μας srv. warmup για {{foe}}",
+    "post1Free": "[{{tag}}] lf scrim {{day}} 21:00, 5v5 {{map}}, επιπεδο {{division}}, στον δικο μας srv",
     "post2": "{{clan}} ακομα μεσα; {{map}}, στον δικο σας srv",
     "posted": "Έγινε post στο #find-a-scrim.",
     "offers": "Προσφορές για {{day}}",

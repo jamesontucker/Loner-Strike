@@ -1482,6 +1482,7 @@
     "topic": "postita: mängijad, piirkond, server, kaart, tase. cheatereid, kämpereid ega kevinit ei taha",
     "postIn": "Postita kanalisse {{chan}}",
     "post1": "[{{tag}}] otsime scrimi {{day}} 21.00, 5v5 {{map}}, {{division}} tase, meie srv. soojendus {{foe}} vastu",
+    "post1Free": "[{{tag}}] otsime scrimi {{day}} 21.00, 5v5 {{map}}, {{division}} tase, meie srv",
     "post2": "{{clan}} ikka valmis? {{map}}, teie srv",
     "posted": "Postitatud kanalisse #find-a-scrim.",
     "offers": "Pakkumised: {{day}}",

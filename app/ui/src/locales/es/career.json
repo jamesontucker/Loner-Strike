@@ -1490,6 +1490,7 @@
     "topic": "posteen: jugadores, region, server, mapa, nivel. sin cheaters, sin campers, sin kevin",
     "postIn": "Postear en {{chan}}",
     "post1": "[{{tag}}] buscamos scrim {{day}} 21:00, 5v5 {{map}}, nivel {{division}}, nuestro srv. calentando para {{foe}}",
+    "post1Free": "[{{tag}}] buscamos scrim {{day}} 21:00, 5v5 {{map}}, nivel {{division}}, nuestro srv",
     "post2": "{{clan}} siguen en pie? {{map}}, su srv",
     "posted": "Posteado en #find-a-scrim.",
     "offers": "Ofertas para el {{day}}",

@@ -1475,6 +1475,7 @@
     "topic": "post: pemain, region, server, map, skill. no cheater, no camper, no kevin",
     "postIn": "Post di {{chan}}",
     "post1": "[{{tag}}] LF scrim {{day}} 9mlm, 5v5 {{map}}, skill {{division}}, srv kitorang. warmup utk {{foe}}",
+    "post1Free": "[{{tag}}] LF scrim {{day}} 9mlm, 5v5 {{map}}, skill {{division}}, srv kitorang",
     "post2": "{{clan}} masih on? {{map}}, srv korang",
     "posted": "Dipost di #find-a-scrim.",
     "offers": "Tawaran untuk {{day}}",

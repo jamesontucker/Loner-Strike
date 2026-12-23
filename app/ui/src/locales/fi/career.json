@@ -1482,6 +1482,7 @@
     "topic": "postaa: pelaajat, alue, servu, mappi, taso. ei cheattereita, ei kemppareita, ei kevinejä",
     "postIn": "Postaa kanavalle {{chan}}",
     "post1": "[{{tag}}] etsii scrimiä ({{day}}) klo 21, 5v5 {{map}}, taso {{division}}, meiän srv. lämmittely matsiin vs {{foe}}",
+    "post1Free": "[{{tag}}] etsii scrimiä ({{day}}) klo 21, 5v5 {{map}}, taso {{division}}, meiän srv",
     "post2": "{{clan}} vieläki mukana? {{map}}, teiän srv",
     "posted": "Postattu kanavalle #find-a-scrim.",
     "offers": "Tarjoukset: {{day}}",
