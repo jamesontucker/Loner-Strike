@@ -90,3 +90,17 @@
 .ls-browser[data-page="m-hltv"] .ie-view .lg-note *, .ls-browser[data-page="m-hltv"] .ie-view .lg-offer *, .ls-browser[data-page="m-hltv"] .ie-view .lg-dayc * { color: #111 !important; }
 .ls-browser[data-page="m-hltv"] .ie-view .lg-sig { color: #b35c00 !important; }
 .ls-browser[data-page="m-news"] .ie-view .lg-feed button, .ls-browser[data-page="m-news"] .ie-view .lg-feed span[class*="lg-"] { color: #1a3fa0 !important; }
+/* fragwire.net's links, one look for what's clickable: a headline is plain bold text (it was blue and
+   underlined end to end, so "Last Bullet beat Night Shift..." read as one link), and only the links in it
+   (the clans, buttons, real links) are blue and underlined, each on its own, with the 2004 hover */
+.ls-browser[data-page="m-news"] .ie-view .lg-feed b { color: #111 !important; text-decoration: none; }
+.ls-browser[data-page="m-news"] .ie-view .lg-clan, .ls-browser[data-page="m-hltv"] .ie-view .lg-clan, .ls-browser[data-page="m-claim"] .ie-view .lg-clan,
+.ls-browser[data-page="m-news"] .ie-view .lg-feed button, .ls-browser[data-page="m-news"] .ie-view a, .ls-browser[data-page="m-news"] .ie-view button.link {
+  color: #1a3fa0 !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px;
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+}
+.ls-browser[data-page="m-news"] .ie-view .lg-clan:hover, .ls-browser[data-page="m-hltv"] .ie-view .lg-clan:hover, .ls-browser[data-page="m-claim"] .ie-view .lg-clan:hover,
+.ls-browser[data-page="m-news"] .ie-view .lg-feed button:hover, .ls-browser[data-page="m-news"] .ie-view a:hover, .ls-browser[data-page="m-news"] .ie-view button.link:hover {
+  color: #c0392b !important; text-decoration-thickness: 2px;
+}
+.ls-browser .ie-view .lg-clan:focus-visible, .ls-browser[data-page="m-news"] .ie-view .lg-feed button:focus-visible { outline: 1px dotted #111; outline-offset: 1px; }
