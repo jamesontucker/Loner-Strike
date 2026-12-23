@@ -5873,8 +5873,8 @@ bool:mode_talk_here()
 	new Array:list
 	if (!g_ModeId[0] || !TrieGetCell(g_Sections, "mode_talk", list))
 		return false
-	new raw[LANG_LINE], tok[48]
-	for (new i = 0, n = ArraySize(list); i < n && !checked; i++)
+	new raw[LANG_LINE], tok[48], n = ArraySize(list)
+	for (new i = 0; i < n && !checked; i++)
 	{
 		ArrayGetString(list, i, raw, charsmax(raw))
 		new bar = contain(raw, "|"), pos
