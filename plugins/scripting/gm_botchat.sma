@@ -8845,14 +8845,15 @@ thread_section(const topic[], out[], len)
 	copy(out, len, "t_any")
 }
 
-// How many lines a bot keeps a thread going: 3, 4 for warm ones, 5 for chatty ones
+// How many lines a bot keeps a typed thread going: 10, 12 for warm ones, 15 for chatty ones (owner 2026-12-23:
+// typed talk ended too soon at 3-5; each line answers the person's, so they still set the pace)
 thread_cap(bot)
 {
 	if (trait(bot, "talk", "chatty") || trait(bot, "talk", "spammer") || has_persona(bot, "Yhk"))
-		return 5
+		return 15
 	if (trait(bot, "warmth", "warm") || has_persona(bot, "fw"))
-		return 4
-	return 3
+		return 12
+	return 10
 }
 
 // The person answers the bot that was just talking to them: it carries on, a couple of
@@ -8903,7 +8904,7 @@ bool:continue_thread(id, const msg[], const said[], to, bool:team)
 		}
 		copy(section, charsmax(section), said)
 	}
-	new Float:chance = g_ThreadTurns[id] <= 1 ? 0.8 : 0.55
+	new Float:chance = g_ThreadTurns[id] <= 1 ? 0.85 : 0.75
 	if (equal(section, "t_any"))
 		chance *= 0.6
 	if (banter_lines(id, bot) || banter_is(said))
