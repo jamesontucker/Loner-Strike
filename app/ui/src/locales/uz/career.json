@@ -1888,7 +1888,7 @@
       "by": "muallif:",
       "admin": "admin_Grumpf",
       "anon": "bir qushcha",
-      "none": "Hali mavzular yo‘q. Ligada nimadir bo‘lganda boshlanadi: chit ayblovi, transfer mish-mishi.",
+      "none": "Hali mavzular yo‘q. Mavsum davomida forum to‘lib boradi: klanvar e’lonlari, natijalar, tarkib yangiliklari, klan qidirish postlari.",
       "foot": "vBoard 3.0.1 asosida · Onlayn: {{online}} ({{members}} a’zo, {{guests}} mehmon)",
       "titles": {
         "claim": "[{{tag}}] chiterlar",
@@ -1917,14 +1917,33 @@
         "claim": "G‘alabangizdan keyingi ayblov tufayli forumdagi janjal. Post yozish shart emas: oxirgi so‘z adminlarda.",
         "rumor": "Transfer gaplari. Forumning yarmi kimnidir biladigan kimnidir biladi.",
         "yours": "Ularga qarshi ayblovingiz va adminlar nima degani.",
-        "other": "Liga forumidan."
+        "other": "Liga forumidan.",
+        "lfClan": "Kimdir klan qidiryapti.",
+        "recruit": "Klan o‘yinchi qidiryapti.",
+        "scrim": "Klanvar e’lonlari: klanlar mashq matchi qidiryapti.",
+        "poll": "Forumning sevimli mashg‘uloti: hammani reytingga qo‘yish.",
+        "config": "Sozlamalar haqida: sens, rate, pritsel, monitorlar.",
+        "newbie": "Yangi o‘yinchi so‘rayapti. Doimiylar javob beradi, asosan.",
+        "server": "Server e’loni.",
+        "mix": "Miks yoki PUG kechasi: kim kelsa o‘sha o‘ynaydi.",
+        "mapPool": "Map pool haqida shikoyatlar.",
+        "lan": "LAN haqida gaplar.",
+        "site": "Bir klanning yangi sayti.",
+        "sponsor": "Jadval tepasidagilar atrofida sponsor mish-mishlari.",
+        "promo": "Yuqoriga chiqish haqida: shu mavsum kim chiqadi.",
+        "trash": "Match oldidan trash talk.",
+        "ringer": "Chetdan o‘yinchi da’vosi: kimdir tarkibida bo‘lmagan jamoa uchun o‘ynagan.",
+        "otherResult": "Ligadagi boshqa match muhokamasi.",
+        "result": "Sizning matchingiz: ikkala klan va doimiylar muhokama qiladi.",
+        "roster": "Tarkib yangiliklari.",
+        "signups": "Mavsum boshida liga adminlari."
       },
       "admin": "Liga admini",
       "guest": "Mehmon",
       "joined": "Ro‘yxatdan o‘tgan: {{when}}",
       "posts": "Postlar: {{n}}",
       "goneTitle": "Mavzu yo‘q",
-      "gone": "Forum oxirgi o‘nta mavzuni saqlaydi. Bu mavzu ro‘yxatdan tushib ketgan.",
+      "gone": "Eski mavzular forumdan tushib ketadi. Bu mavzu endi yo‘q.",
       "back": "Forumga qaytish"
     },
     "rivals": {
@@ -4289,6 +4308,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] klanidan yozyapmiz: bizningcha {{them}} chit ishlatadi. Adminlar, iltimos, ko‘rib chiqing."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "klan qidiryapman (rifler)",
+            "post": "klan qidiryapman. rifler, 1.3 dan beri o‘ynayman, mikrofon va vent bor. ko‘pincha kechqurun 8 dan keyin onlayn. pm yozinglar yoki ircda topinglar"
+          },
+          "1": {
+            "title": "bo‘sh o‘yinchi, jamoa kerak",
+            "post": "eski klanim o‘ldi (liderni uyidagilar kompdan mahrum qildi lol). yarim jiddiy narsa qidiryapman. awp ham entry ham qila olaman, ping 30-40"
+          },
+          "2": {
+            "title": "jiddiy klan qidiryapman, 16+",
+            "post": "matchlarga rostdan keladigan klan kerak. pub star emasman, taktika aytaman, awperga qurol tashlab beraman. xfire profilimda"
+          },
+          "3": {
+            "title": "kimgadir 6-o‘yinchi kerakmi?",
+            "post": "hafta ichida zaxirada chiqa olaman, dust2, nuke va traindagi smoklarni bilaman. infernoda yomonman, yolg‘on gapirmayman"
+          },
+          "re": {
+            "0": "pm yozdim",
+            "1": "avval demo tashla lol",
+            "2": "moskva serverlarida pinging qancha",
+            "3": "bizga zaxira kerak bo‘lishi mumkin, bugun kechqurun kanalimizga kir",
+            "4": "1.3 dan beri o‘ynaydi va hali ham klan qidiryapti? qizil bayroq",
+            "5": "bump, bu bilan bitta miks o‘ynaganmiz, aimi yaxshi"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] o‘yinchi qidiryapti",
+            "post": "{{clan}} klaniga awper kerak. 16+, mikrofon shart, haftada 3 kecha chiqa olish kerak. saralash bizning serverda, pm yozinglar"
+          },
+          "1": {
+            "title": "[{{tag}}] mavsumga 5-o‘yinchi qidiryapti",
+            "post": "bitta bolamizni qiz do‘sti olib ketdi, shuning uchun tezda odam kerak. rifler, aimi durust, dramasiz. deyarli har kecha klanvar o‘ynaymiz"
+          },
+          "2": {
+            "title": "{{clan}}: shu dam olish kunlari saralash",
+            "post": "shanba va yakshanba ochiq saralash. konfigingni o‘zing olib kel, vaqtida kel. saralashga kelmasang, keyin yozib ham o‘tirma"
+          },
+          "3": {
+            "title": "[{{tag}}] entry fragger qidiryapti",
+            "post": "rostdan birinchi kiradigan odam kerak. lurkerlar yetarli lol. yoshing, pinging va qaysi kechalari o‘ynay olishingni yoz"
+          },
+          "re": {
+            "0": "pm yozdim",
+            "1": "yosh chegarasi aslida qancha, men 15 yoshdaman, lekin aqlim joyida",
+            "2": "3 kecha degani necha kecha",
+            "3": "bolani qiz do‘sti olib ketdi, klassika",
+            "4": "mikrofon shartmi yoki tez yozsam bo‘ladimi",
+            "5": "yaxshi klan uchun bump, rostdan kelishadi"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "bugun kechqurun klanvar 5v5 {{map}}",
+            "post": "[{{tag}}] bugun soat 9 da klanvar qidiryapti, 5v5 {{map}}, bizning server, hltv ishlayapti. kim birinchi javob yozsa o‘sha oladi"
+          },
+          "1": {
+            "title": "[{{tag}}] shu hafta klanvar qidiryapti",
+            "post": "shu hafta istalgan kechada klanvar qidiryapmiz. {{map}} va {{map2}} o‘ynaymiz, boshqasi ham bo‘laveradi. ircda qo‘shinglar"
+          },
+          "2": {
+            "title": "klanvar HOZIR kerak",
+            "post": "5 kishi onlayn, server tayyor, {{map}}. kim bor? miks ham bo‘laveradi, faqat 5 ta odam kerak"
+          },
+          "3": {
+            "title": "[{{tag}}] klanvar jadvali",
+            "post": "keyingi ikki haftaga klanvar yozyapmiz. dush, chor va pay bo‘sh. {{map2}} afzal, taraflar pichoqda"
+          },
+          "re": {
+            "0": "biz bormiz, kanalingga kiryapmiz",
+            "1": "ip qanaqa",
+            "2": "10 da bo‘ladi, 9 da emas",
+            "3": "ff on yoki off?",
+            "4": "o‘ynaymiz lekin {{map}} emas, {{map}} kartasidan boshqa hammasi",
+            "5": "o‘tgan hafta bular bilan klanvar o‘ynadik, yaxshi bollar, serveri sal lag beradi lekin"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "hozir {{league}} ligasidagi eng zo‘r jamoa kim?",
+            "post": "faqat halol javoblar, o‘z klaningga ovoz berish yo‘q"
+          },
+          "1": {
+            "title": "power ranking, boshladik",
+            "post": "shu mavsum {{league}} bo‘yicha top 3 ingizni yozinglar. men boshlayman: {{top}} birinchi, qolganlar ikkinchi o‘rin uchun urishadi"
+          },
+          "2": {
+            "title": "so‘rovnoma: shu mavsum {{league}} ligasini kim yutadi",
+            "post": "ovozlar mavzuda, jumada sanayman. alt akkauntlar yo‘q [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, solishtirib ham bo‘lmaydi",
+            "1": "landa {{pick}}, onlaynda boshqa birov",
+            "2": "awperi kelsa {{pick}}",
+            "3": "hamma {{top}} deydi, lekin ular hali birorta kuchli jamoa bilan o‘ynamagan",
+            "4": "{{pick}}. bu mavzu befoyda, jadval bor-ku",
+            "5": "qora ot: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "sensingizni yozinglar",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. past sens yoki uyga ket"
+          },
+          "1": {
+            "title": "rate mavzusi (nega lag deb so‘rashdan oldin o‘qi)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. 56k da bo‘lsang, rate 4500 qo‘yib duo qil"
+          },
+          "2": {
+            "title": "pritselning eng zo‘r rangi qaysi?",
+            "post": "2 yildan beri standart yashilda o‘ynayman. cyanga o‘tmoqchiman. farqi bormi yoki hammasi boshimdami"
+          },
+          "3": {
+            "title": "cs uchun CRT mi LCD mi?",
+            "post": "dadam LCD olmoqchi. CRT dagi 100hz rostdan shunchalik muhimmi yoki bu afsonami"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. hech qachon o‘zgartirmayman",
+            "1": "56k da cl_updaterate 101 lol omad",
+            "2": "CRT. LCD lar jinniday ghost qiladi, uzoqda hech narsa ko‘rinmaydi",
+            "3": "baland sensdagilarning hammasi pub star, aksini isbotlanglar",
+            "4": "{{sens}}, m_filter 0, akselsiz. arzimaydi",
+            "5": "pritsel rangi muhim emas, qo‘l muhim"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "aimni qanday yaxshilasam bo‘ladi??",
+            "post": "{{league}} ligasida hamma meni o‘ldiraveradi, hatto publarda ham. maslahat bormi? fy_iceworld kartasida mashq qilaman"
+          },
+          "1": {
+            "title": "nub savol: 'lo3' nima",
+            "post": "hamma matchdan oldin lo3 yozadi va server 3 marta restart bo‘ladi. nega"
+          },
+          "2": {
+            "title": "qanday qilib pinglaringiz shunaqa past",
+            "post": "hamma serverda 80-120. dsl danmi yoki kompdanmi. zaxirada 56k ham bor lol"
+          },
+          "3": {
+            "title": "crouch jump buglimi?",
+            "post": "dust2 midda qutiga ba’zan chiqaman, ba’zan chiqolmayman. serverdanmi yoki mendanmi"
+          },
+          "re": {
+            "0": "deathmatch serverlar + aim kartalar har kuni. qisqa yo‘l yo‘q",
+            "1": "lo3 = live on 3. hamma tayyor bo‘lsin deb restart qiladi. xush kelibsan :)",
+            "2": "sendan",
+            "3": "qidiruv tugmasi bor-ku",
+            "4": "o‘ynayotganda kazaani o‘chir",
+            "5": "yangi bolaga yaxshi munosabatda bo‘linglar, hammamiz bir paytlar yomon edik. mendan tashqari"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "klanlar uchun arzon {{slots}} slotli serverlar",
+            "post": "{{slots}} slot, 100 tick, hltv slot ham bor. oyiga {{price}}. bir haftalik bepul sinov uchun pm yozinglar"
+          },
+          "1": {
+            "title": "[{{tag}}] public server ishga tushdi",
+            "post": "{{slots}} slotli pubimizga kelinglar, 24/7 {{map}}, adminlar ko‘p kechalari bor, awp xo‘rlar yo‘q"
+          },
+          "2": {
+            "title": "server ijaraga, admin so‘rang",
+            "post": "{{slots}} slotli serverimizni ish kunlari kechqurun ijaraga beramiz, oyiga {{price}}, ftp kirish, hltv. haqiqiy data-markazda, mening yerto‘lamda emas"
+          },
+          "re": {
+            "0": "ping qildim, bu yerdan 35. zo‘r",
+            "1": "{{price}} bu talonchilik, men buning yarmini to‘layman",
+            "2": "matchlar uchun hltv bormi",
+            "3": "donat qilsam admin berasizlarmi",
+            "4": "kecha o‘ynadik, soat 11 larda choke dahshat edi"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "bugun kechqurun soat 21:00 da miks",
+            "post": "bugun kechqurun serverimizda miks, yana 6 kishi kerak. {{map}} va ovozda nima yutsa. chetdan odam yo‘q, pub starlar yo‘q"
+          },
+          "1": {
+            "title": "payshanba PUG kechasi",
+            "post": "haftalik pug, kapitanlar tanlaydi, jamoalar 9 gacha. mavzuda yozilinglar"
+          },
+          "2": {
+            "title": "kechki miks kim bor",
+            "post": "uxlolmayapman, server ishlayapti, {{map}}. kelinglar"
+          },
+          "re": {
+            "0": "+1",
+            "1": "{{map}} bo‘lmasa +1",
+            "2": "+1, ukamni olib kelaman",
+            "3": "bo‘lmaydi, ertaga maktab",
+            "4": "oxirgi miks bir soat 4v6 bo‘ldi, yaxshiroq tashkil qilinglar pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "nega {{map}} hali ham map poolda",
+            "post": "umrida yaratilgan eng ct sided karta. olib tashlanglar, {{map2}} kartasini qaytaringlar"
+          },
+          "1": {
+            "title": "keyingi mavsum uchun map pool",
+            "post": "adminlar iltimos, ko‘proq {{map2}}, kamroq {{map}}. baribir ovozda dust2 yutishini hammamiz bilamiz"
+          },
+          "2": {
+            "title": "{{map}} buzuq va buni hamma biladi",
+            "post": "hamma yoqda boost joylar, bitta smok butun jamoani to‘xtatadi. buni kim tanlaydi"
+          },
+          "re": {
+            "0": "{{map}} normal, jamoang shunchaki o‘ynay olmaydi",
+            "1": "{{map2}} undan battar va buni bilasan",
+            "2": "butun mavsum dust2, muammo hal",
+            "3": "hech qachon o‘zgartirishmaydi, adminlar juda band",
+            "4": "+1 {{map}} kartasini olib tashlanglar",
+            "5": "smoklarni o‘rgan"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "shu shanba LAN party",
+            "post": "mening yerto‘lam, 12 joy, kompingni va udlinitelni olib kel. oyim somsa pishiryapti"
+          },
+          "1": {
+            "title": "kelasi oy katta LAN ga kim boradi?",
+            "post": "klan bilan mashinada bormoqchimiz. CRT larni kim ko‘taradi, men yana ko‘tarmayman"
+          },
+          "2": {
+            "title": "kompyuter klubda turnir",
+            "post": "markazdagi klub 5v5 turnir qilyapti, kirish $10, g‘olibga videokarta. kim bor"
+          },
+          "re": {
+            "0": "19 dyuymli CRT imni olib kelaman, ko‘tarishga ikki kishi kerak",
+            "1": "somsa = men borman",
+            "2": "oxirgi landa finalda kimdir switchga qoqilib ketdi",
+            "3": "uydagilar balki dedi, demak yo‘q",
+            "4": "kim rostdan zo‘rligi landa bilinadi"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] yangi sayt ochildi!",
+            "post": "{{clan}} klanining nihoyat haqiqiy sayti bor. yangiliklar, tarkib, demolar. mehmonlar kitobiga yozinglar, flame o‘chiriladi"
+          },
+          "1": {
+            "title": "yangi dizaynimizni ko‘ringlar",
+            "post": "butun dam olish kunlarini [{{tag}}] saytiga sarfladim. flash intro tez orada. fikringizni yozinglar (yumshoqroq)"
+          },
+          "2": {
+            "title": "[{{tag}}] sayti ko‘chdi",
+            "post": "hostingni almashtirdik, eskisi o‘ldi. zakladkalarni yangilanglar va bizni havolalar sahifangizga qo‘shinglar"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "sayt zo‘r, lekin musiqa o‘zi qo‘yilib ketadi",
+            "2": "mehmonlar kitobingga yozdim",
+            "3": "geocities qo‘ng‘iroq qildi, dizaynini qaytarib so‘rayapti",
+            "4": "bizga havola qo‘ysangiz, biz ham sizni qo‘shamiz"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] sponsor topdimi?",
+            "post": "eshitishimcha {{sClan}} klani mahalliy kompyuter do‘koni bilan gaplashyapti. hech bo‘lmasa tekin kovriklar va futbolkalar. maza-ku"
+          },
+          "1": {
+            "title": "sponsor haqida mish-mish",
+            "post": "gap shuki [{{sTag}}] shu mavsum yuqoriga chiqsa, hardware sponsori tayyor emish. kim ko‘proq biladi"
+          },
+          "2": {
+            "title": "sponsor o‘zi qanday topiladi",
+            "post": "aytishlaricha [{{sTag}}] klanida endi bittasi bor. firmalarga shunchaki email yozasanmi yoki qanaqa"
+          },
+          "re": {
+            "0": "bu 10% li kupon, tinchlan",
+            "1": "bu ligada tekin naushnik ham sponsor hisoblanadi lol",
+            "2": "barakalla, bunga loyiq",
+            "3": "endi kelasi hafta yutqazishini ko‘rasiz",
+            "4": "tog‘amning kompyuter do‘koni bor, Gary degan odamdan sponsor olasizlarmi"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "[{{usTag}}] yuqoriga chiqa oladimi?",
+            "post": "{{us}} klani shu mavsum yaxshi ko‘rinyapti. {{up}} ligasiga chiqadimi yoki pley-offda bo‘shashib qoladimi?"
+          },
+          "1": {
+            "title": "shu mavsum {{up}} ligasiga kim chiqadi",
+            "post": "[{{usTag}}] va {{other}} favoritga o‘xshaydi. yana kimdadir imkon bormi?"
+          },
+          "2": {
+            "title": "[{{usTag}}] kelasi mavsum {{up}} ligasidami?",
+            "post": "shunaqa davom etsa bu yerdan ketishadi. {{up}} ligasida ko‘rishamiz"
+          },
+          "re": {
+            "0": "bo‘shashib qolishadi. har safar",
+            "1": "{{up}} ligasida ularni yanchib tashlashadi, farq juda katta",
+            "2": "ular haqiqiy jamoa, oxirgi matchini hltv da ko‘rdim",
+            "3": "pley-off boshqa o‘yin",
+            "4": "tezroq chiqib ketinglar, qolganlarimizga ham imkon qolsin"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] kelasi hafta",
+            "post": "tekin g‘alaba. serverda ko‘rishamiz, salfetka olib kelinglar"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] prognoz",
+            "post": "{{win}}-3. o‘sha 3 tasi ham hazilga atay beradigan eko raundlarimiz"
+          },
+          "2": {
+            "title": "{{us}} klanini ortiqcha maqtashadi",
+            "post": "hech kimni yutishmagan. haqiqiy jamoa bilan o‘ynaganda ko‘ramiz"
+          },
+          "3": {
+            "title": "kimdir [{{usTag}}] klaniga aytib qo‘ysin",
+            "post": "serveringizdagi ping masxara, awperingiz ham. kelasi hafta ko‘rishamiz"
+          },
+          "re": {
+            "0": "o‘tgan hafta miksga yutqazgan jamoa uchun katta gaplar",
+            "1": "bu mavzuni skrinshot qilib qo‘yinglar",
+            "2": "mana shuning uchun matchdan oldin yozilmaydi",
+            "3": "lol boshlandi",
+            "4": "[{{usTag}}] bu forumni o‘qimaydi ham",
+            "5": "popkorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] chetdan o‘yinchi olib keldi",
+            "post": "kecha ularning 5-o‘yinchisi tarkibda yo‘q edi. yuqori divizionda o‘ynaydi, hamma biladi. adminlar?"
+          },
+          "1": {
+            "title": "{{league}} ligasida chetdan o‘yinchilar?",
+            "post": "[{{fwTag}}] hech kim hech qachon ko‘rmagan bir bola bilan keldi, o‘sha bizga 30 ta frag urdi. ha, albatta."
+          },
+          "2": {
+            "title": "{{fw}}: tarkibni tekshiring pls",
+            "post": "adminlar, [{{fwTag}}] klanidan bizga qarshi kim o‘ynaganini tekshira olasizmi. yangi nik, aqldan ozgan aim, \"shunchaki do‘st\". ok"
+          },
+          "re": {
+            "0": "yoki shunchaki yutqazdinglar lol",
+            "1": "u amakivachchasi edi, yangi",
+            "2": "demoni tashlanglar yoki yig‘lashni bas qilinglar",
+            "3": "adminlar baribir hech qachon tekshirmaydi",
+            "4": "sizni yutgan har bir jamoada chetdan odam bor ekan-da"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}], {{fmap}}. yaxshi o‘yinlar, vaqtida kelganingiz uchun rahmat"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}}, karta: {{fmap}}",
+            "post": "{{fws}}-{{fls}}. awperimiz yonib ketdi, demolar keyinroq saytimizda"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo joylandi, {{fmap}}. ba’zilaringiz B ga qanday kirishimizni so‘ragandingiz, marhamat"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, revansh?",
+            "2": "{{fmap}} baribir tanga tashlash",
+            "3": "zo‘r, hltv da ko‘rdim",
+            "4": "eko raundlari masxara edi"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}}, karta: {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] kelmadi, raqib: [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] taslim bo‘ldi, raqib: [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} {{map}} kartasida yonib ketdi, o‘yinlar uchun rahmat",
+            "1": "{{ws}}-{{ls}}, yaxshi match. tomosha qilgan hammaga rahmat",
+            "2": "gg wp. {{map}} endi bizning karta, sorry not sorry",
+            "3": "yaxshi o‘yinlar [{{lTag}}], hisobdan ko‘ra yaqinroq edi. demo saytimizda",
+            "4": "{{star}} olib chiqdi, qolganlarimiz shunchaki tomosha qildik. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, durang. hech kim xursand emas, baribir gg",
+            "1": "{{map}} kartasida durang. revansh klanvar sifatida, xohlagan payt"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] kelmadi. Texnik g‘alaba [{{wTag}}] klaniga. Qoida qoida.",
+            "1": "Admin: [{{lTag}}] 15 daqiqadan keyin ham kelmadi. G‘alaba [{{wTag}}] klaniga beriladi."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] match o‘rtasida chiqib ketdi. Bu taslim bo‘lish hisoblanadi, [{{wTag}}] g‘olib.",
+            "1": "Admin: [{{lTag}}] matchni oxiriga yetkazmadi. Texnik g‘alaba [{{wTag}}] klaniga."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "{{map}} bizniki degandim-ku",
+              "3": "{{star}} MVP",
+              "4": "yaxshi match, entrying jonga tegdi lol",
+              "5": "keyingisi."
+            },
+            "gg": {
+              "0": "gg wp, bunga loyiq edinglar",
+              "1": "gg, revanshda sizni olamiz",
+              "2": "gg. eko raundlarimiz bizni yutqazdirdi",
+              "3": "gg, {{star}} aql bovar qilmas edi"
+            },
+            "salty": {
+              "0": "lag. serveringiz yerto‘langizda turibdi",
+              "1": "gg shekilli. 2 ta zaxira bilan o‘ynadik",
+              "2": "yarmimiz 56k da edik, bu hech narsani anglatmaydi",
+              "3": "zo‘r kemperlik",
+              "4": "{{map}} masxara karta, normal kartada revansh"
+            },
+            "crowd": {
+              "0": "hltv da ko‘rdim, o‘sha pistol raund jinnilik edi",
+              "1": "yaqin o‘yin bo‘ldi, ikkalangizga gg",
+              "2": "hisobga lol",
+              "3": "demo? o‘sha klatchni ko‘rmoqchiman",
+              "4": "[{{wTag}}] shu mavsum kuchli ko‘rinyapti",
+              "5": "o‘tgan mavsum bunaqa harakat qayerda edi"
+            },
+            "streakWon": {
+              "0": "[{{sTag}}] ketma-ket {{streak}} marta yutdi. kimdir to‘xtatsin ularni",
+              "1": "[{{sTag}}] ketma-ket {{streak}} g‘alaba, navbat kimda",
+              "2": "ketma-ket {{streak}}. endi rostdan zo‘r bo‘lib qolishdimi?"
+            },
+            "streakLost": {
+              "0": "[{{sTag}}] ketma-ket {{streak}} marta yutqazdi, og‘ir mavsum",
+              "1": "[{{sTag}}] oxirgi paytlarda pulga ham g‘alaba sotib ololmaydi"
+            },
+            "ringer": {
+              "0": "{{star}} kim? {{league}} ligasida bu nikni hech ko‘rmaganman. chetdan odammi",
+              "1": "chetdan zo‘r odam topibsizlar",
+              "2": "{{star}} yuqori divizionlik smurf emas, albatta"
+            },
+            "free": {
+              "0": "soat 9 da serverda edik. tekin g‘alaba shekilli",
+              "1": "20 daqiqa bekorga kutdik",
+              "2": "gg kelmaganlar"
+            },
+            "dispute": {
+              "0": "serverimiz qulab tushdi, boshqa vaqt so‘ragandik. pm laringizni tekshiring admin",
+              "1": "jamoamizning yarmida svet o‘chdi, buni matchdan oldin yozgandik",
+              "2": "5 daqiqa kutishni xohlashmadi. juda madaniyatli"
+            },
+            "sorry": {
+              "0": "uzr bollar, 5 kishi yig‘olmadik. revansh klanvar sifatida?",
+              "1": "aybimiz. boshqa takrorlanmaydi",
+              "2": "hayot xalaqit berdi, uzr [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: texnik mag‘lubiyat o‘z kuchida. Boshqa vaqt so‘rovlari 24 soat oldin yuboriladi, bu qoidalarda yozilgan.",
+              "1": "Admin: mavzu yopildi. Davomini shaxsiy xabarlarda gaplashing."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] yangi a’zoni kutib oladi: {{name}}",
+              "post": "{{us}} klanining yangi a’zosi bilan tanishing: {{name}}. saralash yaxshi o‘tdi, birinchi match kelasi hafta"
+            },
+            "1": {
+              "title": "tarkib yangilandi: {{name}} endi [{{usTag}}] klanida",
+              "post": "{{name}} bizda. ventda gapiradigan odam kerak edi, endi umuman jim turmaydigan odam bor"
+            },
+            "2": {
+              "title": "yangi a’zo",
+              "post": "[{{usTag}}] yangi o‘yinchi oldi: {{name}}. klanvarlarga marhamat"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} [{{usTag}}] klanidan ketdi",
+              "post": "{{name}} endi biz bilan emas. dramasiz, omad"
+            },
+            "1": {
+              "title": "tarkibda o‘zgarish",
+              "post": "{{name}} va [{{usTag}}] yo‘llarini ajratdi. o‘rniga odam qidiryapmiz"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "yangi klan: {{us}} [{{usTag}}]",
+              "post": "hammaga salom, {{league}} ligasida yangimiz: {{names}}. deyarli har kecha klanvar o‘ynaymiz, ircda qo‘shinglar"
+            },
+            "1": {
+              "title": "[{{usTag}}] keldi",
+              "post": "{{us}} hozirgina tuzildi. tarkib: {{names}}. bizni ayanglar (ayamanglar)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "xush kelibsan",
+              "1": "yaxshi xarid",
+              "2": "shu mavsumga omad",
+              "3": "kim? umrimda eshitmaganman"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "endi qayoqqa?",
+              "2": "shunday bo‘lishi ko‘rinib turgandi"
+            },
+            "newClan": {
+              "0": "{{league}} ligasiga xush kelibsizlar",
+              "1": "qachondir biz bilan klanvar o‘ynanglar",
+              "2": "yana bitta yangi klan, zo‘r. serverda ko‘rishamiz"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: yangi mavsum jadvali e’lon qilindi",
+            "post": "Jadval e’lon qilindi. MR{{mr}}, 5v5, 15 daqiqadan keyin kelmaslik texnik mag‘lubiyat, demolar so‘rov bo‘yicha. Hammaga glhf"
+          },
+          "1": {
+            "title": "{{league}}: mavsum boshlandi",
+            "post": "O‘yinlar jadvali joylandi. Match serverlarida HLTV slot bo‘lishi shart. Iltimos, savol berishdan oldin qoidalar mavzusini o‘qing."
+          },
+          "2": {
+            "title": "mavsum qoidalari + jadval",
+            "post": "Qoidalar o‘tgan mavsumdagidek: MR{{mr}}, taraflar pichoqda, ff on, skriptlar yo‘q. Natijalarni shu forumda yozing."
+          },
+          "re": {
+            "0": "hammaga glhf",
+            "1": "mavsum o‘rtasida tegimizni o‘zgartirsak bo‘ladimi?",
+            "2": "pley-off qachon boshlanadi",
+            "3": "1-haftada {{map}}, zo‘r",
+            "4": "o‘tgan mavsumdan beri klan yuritayotgan kim qoldi o‘zi lol"
+          }
+        }
       }
     },
     "news": {
