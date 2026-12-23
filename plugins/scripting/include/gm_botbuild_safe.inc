@@ -844,6 +844,7 @@ bool:retake(id, b)
 		set_pev(g_BEnt[b], pev_iuser2, 0)
 		g_BState[b] = B_FREE
 		g_BBy[b] = 0
+		fetch_spot(b)
 		g_TBlk[id] = -1
 		g_Task[id] = T_NONE
 		g_NextJob[id] = get_gametime() + 0.5

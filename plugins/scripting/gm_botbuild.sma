@@ -5821,10 +5821,12 @@ drop_stray(id)
 	}
 	// (not left lying about a base, in the air or across someone's way: back where it came from - set down
 	// on the floor where it is otherwise, out of the way)
-	if (box_taken(lo, hi) || blocks_door(b) || !fetch_spot(b) || !stray_ok(id, b))
+	if (box_taken(lo, hi) || blocks_door(b) || !stray_ok(id, b) || !fetch_spot(b))
 	{
 		g_Stat[ST_HOME]++
 		drop_block(id, false)
+		// (where to stand to take it again: by where it is now)
+		fetch_spot(b)
 		return
 	}
 	settle(b, id)
