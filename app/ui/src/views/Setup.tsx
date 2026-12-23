@@ -11,7 +11,7 @@ import { FitTag, machineParts, useFeatures, type Features } from "./Downloads";
 import { size as fmtSize } from "./SmarterChat";
 import logo from "../assets/logo.svg";
 import { openRadio, pinRadio, RadioButton, useRadioOn, useRadioOpen } from "./Radio";
-import { serverList, serverText, tr, Trans, useT } from "../i18n";
+import { placeText, serverList, serverText, tr, Trans, useT } from "../i18n";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { catalogDesc, catalogName } from "../gameText";
 
@@ -367,15 +367,15 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                 <div className="sum-total"><span>{t("choose.total")}</span><span>{aiBytes > 0 ? fmtSize(aiBytes) : t("choose.nothingAi")}</span></div>
                 {feat && modelsFree != null && (
                   <div className="sum-disk">
-                    <span><Trans t={t} k="choose.free" vars={{ free: fmtSize(modelsFree), place: feat.space.models.place }} components={{ b: <b /> }} /></span>
+                    <span><Trans t={t} k="choose.free" vars={{ free: fmtSize(modelsFree), place: placeText(feat.space.models.place) }} components={{ b: <b /> }} /></span>
                     <progress max={modelsFree} value={Math.min(dlBytes, modelsFree)} className={short ? "short" : ""} aria-label={t("choose.summary")} />
-                    {feat.space.game && feat.space.game.free != null && feat.space.game.place !== feat.space.models.place && <span className="muted small">{t("choose.freeGame", { free: fmtSize(feat.space.game.free), place: feat.space.game.place })}</span>}
+                    {feat.space.game && feat.space.game.free != null && feat.space.game.place !== feat.space.models.place && <span className="muted small">{t("choose.freeGame", { free: fmtSize(feat.space.game.free), place: placeText(feat.space.game.place) })}</span>}
                     <span className="muted small">{t("choose.spare")}</span>
                   </div>
                 )}
                 {short && feat && picks && (
                   <div className="warnbox" role="alert">
-                    <Trans t={t} k="choose.short" vars={{ need: fmtSize(dlBytes + GIB), free: fmtSize(modelsFree ?? 0), place: feat.space.models.place }} components={{ b: <b /> }} />{" "}
+                    <Trans t={t} k="choose.short" vars={{ need: fmtSize(dlBytes + GIB), free: fmtSize(modelsFree ?? 0), place: placeText(feat.space.models.place) }} components={{ b: <b /> }} />{" "}
                     <button type="button" className="link small" onClick={() => { setHow("pick"); setPicks(fitTo(feat, picks, (modelsFree ?? 0) - GIB)); }}>{t("choose.fit")}</button>
                   </div>
                 )}

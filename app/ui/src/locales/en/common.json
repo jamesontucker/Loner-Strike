@@ -67,6 +67,9 @@
     "text": "Loner-Strike may have been updated since this page was opened, or the connection dropped."
   },
   "pickedHint": "Picked hint",
+  "place": {
+    "thisComputer": "this computer"
+  },
   "playedLately": "Played lately",
   "preview": "Preview",
   "reading": "Reading…",

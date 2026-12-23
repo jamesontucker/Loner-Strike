@@ -12,7 +12,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { useNav } from "../store";
 import { BusyButton, LoadError, SectionHead, Switch, useConfirm, useToast } from "../ui";
-import { serverText, tr, Trans } from "../i18n";
+import { placeText, serverText, tr, Trans } from "../i18n";
 import { size } from "./SmarterChat";
 import { setBotsTab } from "./BotTalk";
 import { AiSpecs, type Specs } from "./AiSpecs";
@@ -41,7 +41,7 @@ export function waitText(w: Wait | null): string {
   if (!w) return "";
   if (w.kind === "paused") return td("paused");
   if (w.kind === "retrying") return td("retrying");
-  return td("lowSpace", { need: size(w.need), free: size(w.free), place: w.place });
+  return td("lowSpace", { need: size(w.need), free: size(w.free), place: placeText(w.place) });
 }
 
 /** A feature's one name, the same on every page (Settings › Downloads & features' row) */

@@ -275,6 +275,10 @@ export function tr(full: string, vars?: Vars, ns = "common"): string {
   return fill(lookup(useLang.getState().lang, k.ns, k.key, vars), vars);
 }
 
+/** A disk's place as the app sends it (downloads.rs place_of): a drive ("C:") as is, and
+ *  "this computer" (Mac and Linux) in the current language. */
+export const placeText = (place: string): string => (place === "this computer" ? tr("common:place.thisComputer") : place);
+
 /** A key's English text (the source), or undefined: for text that comes from elsewhere in
  *  English and is translated only while it still reads as the catalog's (gameText.ts). */
 export function englishText(full: string, ns = "common"): string | undefined {
@@ -390,7 +394,7 @@ export function serverText(reply: object | null | undefined, field = "error"): s
   const args: Vars = {};
   for (const [k, v] of Object.entries(raw ?? {})) {
     if (k.endsWith("_key") || k.endsWith("_args")) continue;
-    args[k] = typeof raw?.[`${k}_key`] === "string" ? serverText({ m: v, m_key: raw[`${k}_key`], m_args: raw[`${k}_args`] }, "m") : (v as Vars[string]);
+    args[k] = typeof raw?.[`${k}_key`] === "string" ? serverText({ m: v, m_key: raw[`${k}_key`], m_args: raw[`${k}_args`] }, "m") : k === "place" && typeof v === "string" ? placeText(v) : (v as Vars[string]);
   }
   const s = lookup(lang, "server", key, args);
   return s === `server:${key}` ? en : fill(s, args);
