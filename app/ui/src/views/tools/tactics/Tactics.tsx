@@ -30,8 +30,8 @@ import { preview } from "./preview";
 import { NavGraph } from "./route";
 import { Throws } from "./Throws";
 import { addShared, cleanName, clone, headCount, loadBuiltin, loadMarks, loadResults, loadShared, loadTactics, plainName, saveTactics, throwsOf, withOpt, type Book, type Builtin, type Doc, type Group, type Mark, type Plan, type Result, type SharedPlans, type Side, type TacticsFile, type Template, type Throw } from "./tacticsApi";
-import { copyIn, groupsOf } from "./builtin";
-import { BuiltinHead, BuiltinList, type Version } from "./BuiltinList";
+import { copyIn, groupsOf, playsOf } from "./builtin";
+import { BuiltinHead, BuiltinList, ReplaceChoice, type Version } from "./BuiltinList";
 import "../callouts/callouts.css";
 import "./tactics.css";
 import { hasText, serverText, tr, type Vars } from "../../../i18n";
@@ -83,7 +83,7 @@ function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }
   return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} results={results.data ?? []} shared={shared.data?.plans ?? []} builtin={builtin.data ?? null} onMap={onMap} />;
 }
 
-const docOf = (f: TacticsFile): Doc => clone({ plans: f.plans, books: f.books, gone: [], names: {} });
+const docOf = (f: TacticsFile): Doc => ({ ...clone({ plans: f.plans, books: f.books, gone: [], names: {} }), replace: f.replace === "both" ? "both" : "sides" });
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const isSide = (s: string): s is Side => s === "t" || s === "ct";
 
@@ -193,6 +193,8 @@ function Editor({ map, file, nav, marks, results, shared, builtin, onMap }: { ma
   // (a side with none of one's own: its first built-in plan is shown, so the map isn't empty)
   const bFirst = groupsOf(bPlans, bBook)[0]?.plans[0] ?? null;
   const viewing: Plan | null = (view?.side === side ? bPlans.find((p) => p.name === view.name) : undefined) ?? (!sides.length ? bFirst : null);
+  /** what each side plays with the plans as they are here, once saved (one's own a side at a time, or on both sides) */
+  const plays = builtin ? playsOf(doc, builtin) : { t: "none" as const, ct: "none" as const };
   /** what the map and the form show: a built-in plan being looked at, else the open one of one's own */
   const shown: Plan | null = viewing ?? plan;
   const look = (name: string) => {
@@ -318,9 +320,10 @@ function Editor({ map, file, nav, marks, results, shared, builtin, onMap }: { ma
     setTab("plans");
     if (!changed) return toast(r.full ? tx("builtin.full", { plans: file.limits.plans, book: file.limits.book ?? 32 }) : tx("builtin.already"), r.full);
     const words = [tx("builtin.copied")];
-    // (saving plans of one's own turns the book off for both sides: say so when the other side's would stop now)
+    // (with "Your plans replace: Both sides", saving plans of one's own turns the book off for both sides: say so when
+    // the other side's would stop now; with just their sides, the other side keeps its built-in plans)
     const other: Side = side === "t" ? "ct" : "t";
-    if (!builtin.own && builtin.sides?.[other] && !doc.plans.some((p) => p.side === other)) words.push(tx("builtin.otherSideOff", { side: other.toUpperCase() }));
+    if (doc.replace === "both" && !builtin.own && builtin.sides?.[other] && !doc.plans.some((p) => p.side === other)) words.push(tx("builtin.otherSideOff", { side: other.toUpperCase() }));
     if (r.full) words.push(tx("builtin.full", { plans: file.limits.plans, book: file.limits.book ?? 32 }));
     toast(words.join(" "), r.full);
   };
@@ -454,7 +457,7 @@ function Editor({ map, file, nav, marks, results, shared, builtin, onMap }: { ma
             return false;
           }
           const back = d.doc;
-          edit(() => ({ plans: back.plans, books: back.books ?? [], gone: back.gone ?? [], names: back.names ?? {} }));
+          edit((now) => ({ plans: back.plans, books: back.books ?? [], gone: back.gone ?? [], names: back.names ?? {}, replace: back.replace === "both" || back.replace === "sides" ? back.replace : now.replace }));
         }}
       />
       <div className="tools-bar">
@@ -471,7 +474,7 @@ function Editor({ map, file, nav, marks, results, shared, builtin, onMap }: { ma
           {tx("shared.found", { count: shared.length, names: shared.map((p) => p.name).join(", ") })}
         </Banner>
       )}
-      {builtin?.kind === "mode" && !!builtin.mode?.plans.length && <Banner>{tx("builtin.modeBook", { names: builtin.mode.plans.map((p) => p.name).join(", ") })}</Banner>}
+      {builtin?.kind === "mode" && !!builtin.mode?.plans.length && <Banner>{tx(doc.replace === "both" ? "builtin.modeBook" : "builtin.modeBookSides", { names: builtin.mode.plans.map((p) => p.name).join(", ") })}</Banner>}
       {file.skipped.length > 0 && <Banner>{tx("skipped", { count: file.skipped.length })}</Banner>}
       {file.newer && <Banner>{tx("newer")}</Banner>}
 
@@ -492,7 +495,8 @@ function Editor({ map, file, nav, marks, results, shared, builtin, onMap }: { ma
             ))}
             {full && <p className="tc-plans-note small-note muted">{tx("plansFull", { count: file.limits.plans })}</p>}
             {modePlans > 0 && <p className="tc-plans-note small-note muted" title={tx("modePlansInfo")}>{tx("modePlans", { count: modePlans })}</p>}
-            {builtin && <BuiltinList side={side} b={builtin} ver={ver} onVer={(v) => (setVer(v), setPicked(null), clock.seek(0))} plans={bPlans} book={bBook} viewing={viewing?.name ?? null} onLook={look} onCopyAll={() => copyBuiltin(null)} busy={!!working} />}
+            {builtin && <ReplaceChoice b={builtin} value={doc.replace} plays={plays} onPick={(v) => edit((d) => (d.replace === v ? d : { ...d, replace: v }))} busy={!!working} />}
+            {builtin && <BuiltinList side={side} b={builtin} plays={plays} ver={ver} onVer={(v) => (setVer(v), setPicked(null), clock.seek(0))} plans={bPlans} book={bBook} viewing={viewing?.name ?? null} onLook={look} onCopyAll={() => copyBuiltin(null)} busy={!!working} />}
           </nav>
           <div className="tools-stage">
             <Floor map={map} nav={nav} overlay={overlay} onMap={place} placing={!!armed} />
@@ -509,7 +513,7 @@ function Editor({ map, file, nav, marks, results, shared, builtin, onMap }: { ma
               key={`b${side}${ver}${viewing.name}`} map={map} plan={viewing} others={bPlans.filter((p) => p !== viewing)} limits={file.limits} saved={throws} nav={graph} placeOf={placeOf}
               problems={[]} picked={pick} arm={null} result={results.find((r) => r.side === viewing.side && plainName(r.plan) === plainName(viewing.name))}
               onEdit={() => {}} onName={() => {}} onNameDone={() => {}} onPick={setPicked} onArm={() => {}} onRemove={() => {}}
-              locked={<BuiltinHead b={builtin} plan={viewing} book={bBook} ver={ver} onCopy={() => copyBuiltin([viewing.name])} busy={!!working} />}
+              locked={<BuiltinHead b={builtin} plan={viewing} book={bBook} ver={ver} replace={doc.replace} sides={plays} onCopy={() => copyBuiltin([viewing.name])} busy={!!working} />}
             />
           ) : plan && (
             <PlanForm

@@ -37,6 +37,11 @@
 .tc-builtin-card .small-note { margin: 0; }
 .tc-builtin-card > .btn { justify-self: start; }
 .tc-builtin-tag { margin: 0; font-weight: 700; color: var(--signal); }
+/* Your plans replace (BuiltinList.tsx ReplaceChoice): per map, above the built-in list */
+.tc-replace { flex: none; display: grid; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bevel-lo); }
+.tc-replace .small-note { margin: 0; }
+.tc-replace-pick { display: grid; gap: 2px; }
+.tc-replace-pick select { min-width: 0; max-width: 100%; }
 .tc-locked-set { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; align-content: start; gap: 10px; }
 .tc-locked-set :is(input, select, button):disabled { opacity: .9; cursor: default; }
 .tc-locked .tc-group > .row, .tc-locked .tc-x, .tc-locked .tc-set > .btn { display: none; }
@@ -145,6 +150,9 @@
   .tc-builtin-group h4 { white-space: nowrap; margin: 0; }
   .tc-builtin-group { display: flex; align-items: center; gap: 4px; }
   .tc-builtin > * { flex: none; }
+  .tc-replace { display: flex; align-items: center; gap: 8px; margin: 0 0 0 8px; padding: 0 0 0 8px; border-top: 0; border-left: 1px solid var(--bevel-lo); }
+  .tc-replace > * { flex: none; }
+  .tc-replace .small-note { width: 220px; }
 }
 @media (max-width: 820px) {
   /* (one column: the grid keeps its full height and the page scrolls, so the plans row, the map

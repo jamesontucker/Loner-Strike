@@ -83,7 +83,7 @@ const throws = REAL
   ? [thrown("1", "smoke", "Mid doors", "-300,500,0", "-402,1640,-100", "jump"), thrown("2", "flash", "Long corner", "700,500,0", "1450,950,0")]
   : [thrown("1", "smoke", "Middle smoke", "0,-600,0", "-200,-100,0", "jump"), thrown("2", "flash", "A flash", "1300,300,0", "1100,1200,0")];
 
-export type Saved = { plans: ReturnType<typeof plan>[]; books: { side: string; order: boolean; lines: { slot: string; plan: string }[] }[]; delete_throws: string[]; rename_throws: Record<string, string> };
+export type Saved = { plans: ReturnType<typeof plan>[]; books: { side: string; order: boolean; lines: { slot: string; plan: string }[] }[]; delete_throws: string[]; rename_throws: Record<string, string>; replace?: string };
 export const MAP = "de_dust2";
 
 /** A simulation's report with a T plan tested: six rounds, four won, two given up. */
@@ -100,7 +100,7 @@ function report() {
 
 /** `nav`: "none" a map the bots don't know (no areas), "unnamed" one whose nav has no place names. */
 /** `builtin`: the map's built-in playbook (/api/tools/tactics/<map>/builtin); none: an answer without one. */
-export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[]; shared?: unknown[]; skipped?: string[]; newer?: boolean; limits?: Record<string, number>; nav?: "none" | "unnamed"; builtin?: unknown } = {}) {
+export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[]; shared?: unknown[]; skipped?: string[]; newer?: boolean; limits?: Record<string, number>; nav?: "none" | "unnamed"; builtin?: unknown; replace?: string } = {}) {
   const navKind = more.nav;
   delete more.nav;
   const builtin = more.builtin ?? {};
@@ -131,7 +131,7 @@ export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?:
     if (pathname === `/api/tools/tactics/${MAP}/save`) {
       const body = r.request().postDataJSON() as Saved;
       sent.push(body);
-      Object.assign(file, { plans: body.plans, books: body.books, throws: (file.throws as { name: string; opts: { id: string } }[]).filter((t) => !body.delete_throws.includes(t.opts.id)).map((t) => ({ ...t, name: body.rename_throws[t.opts.id] ?? t.name })) });
+      Object.assign(file, { plans: body.plans, books: body.books, replace: body.replace ?? (file as { replace?: string }).replace, throws: (file.throws as { name: string; opts: { id: string } }[]).filter((t) => !body.delete_throws.includes(t.opts.id)).map((t) => ({ ...t, name: body.rename_throws[t.opts.id] ?? t.name })) });
       return r.fulfill({ json: { ...file, saved: true } });
     }
     if (pathname === `/api/tools/map/${MAP}/nav`) return r.fulfill({ json: { version: 5, matchesMap: true, ladders: [], oneWay: [], danglingLinks: [], attrBits: { crouch: 1, jump: 2, precise: 4, noJump: 8 }, spotFlags: {}, ...navOf() } });
