@@ -1437,7 +1437,7 @@ the humans, and the humans get a bonus on top of their gun's speed.
 - `gm_ze_zombie_speed` (250 / 280 / 320 / 350, ze.cfg 320): every zombie, the first ones too, whatever ZP's class
   says. gm_ze sets it in ZP's cs_maxspeed_api when a player is infected (after zp50_class_zombie set the class's
   0.75 in the same forward), so the API puts it back on every speed reset; gm_ze's own post hook on
-  `Ham_CS_Player_ResetMaxSpeed` sets it too, so the order of the two hooks doesn't matter. A speed of 1 (freeze time,
+  ResetMaxSpeed (as `Ham_Item_PreFrame`, the id ZP hooks that slot with: see the 2026-12-22 crash note) sets it too, so the order of the two hooks doesn't matter. A speed of 1 (freeze time,
   a frost grenade) is left alone.
 - `gm_ze_human_speed_bonus` (0 / 10 / 20 / 30, ze.cfg 20): added to the speed of whatever gun a human holds, on
   every reset (a weapon switch, a zoom, a spawn, a cure).
@@ -1487,3 +1487,19 @@ the pick, late bot added 15 s after the pick sits out, crouched knockback 0.28 o
 On (5 s, late on, 15000, Full) = both first zombies frozen at speed 0 for 5 s then at 320, 15000 health, late bot in
 as a zombie with 5000, crouched knockback 0.83 of standing. 0.5x = 0.34 of standing. The knockback ratios are rough
 (a shotgun's pellets in one frame count once), but they come out in the right order.
+
+## 2026-12-22: the ZE start crash (gm_ze's ResetMaxSpeed hook)
+
+Every Zombie Escape start on a listen server crashed right after gamemodes' same-map reload (bot personalities),
+when the host spawned: CKnife::Deploy (m_pPlayer null), CSmokeGrenade::Deploy, __acrt_fltout or a garbage address.
+The brain wasn't the cause (r65b's D45BEF crashed the same way). The cause was two Ham ids on one vtable slot. ZP 5.0's
+cs_maxspeed_api and zp50_grenade_frost hook CBasePlayer::ResetMaxSpeed as `Ham_Item_PreFrame` (slot 69). gm_ze, loaded
+after them, hooked the same slot as `Ham_CS_Player_ResetMaxSpeed` (ca338c5e0, the ZE speeds), so its hook sat on top
+of ZP's. At a map change hamsandwich frees its hooks by id, lowest first: ZP's PreFrame hook went first, then
+gm_ze's put ZP's freed trampoline back into the player vtable. The next map's first ClientPutInServer -> Spawn ->
+ResetMaxSpeed jumped into that memory, which a new Deploy hook's trampoline usually reused by then. Bots weren't hit
+(CCSBot's own vtable gets ham's bot hooks before ZP's), so bot-only dedicated sims never saw it. A person joining a
+dedicated ZE server after a map change would have crashed it the same way.
+Fix: every plugin we ship hooks that slot as `Ham_Item_PreFrame` (ours, war3ft, superhero, the DICE patches), and
+scripts/check-ham-slots.py fails the build on two ids for one slot.
+

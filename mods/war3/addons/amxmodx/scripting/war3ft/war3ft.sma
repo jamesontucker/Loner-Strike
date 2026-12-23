@@ -201,7 +201,9 @@ public plugin_init()
 		gmsgStatusIcon		= get_user_msgid( "StatusIcon"	);
 
 		// [CZ patch] bots never get CurWeapon, so re-apply speed/invisibility when the game resets their max speed (weapon switch etc.)
-		RegisterHam( Ham_CS_Player_ResetMaxSpeed, "player", "EVENT_ResetMaxSpeed", 1, true );
+		// [LS patch] Ham_Item_PreFrame, not Ham_CS_Player_ResetMaxSpeed: the same vtable slot (69), under the one id every
+		// plugin Loner-Strike ships uses for it (two ids stack two hooks there and crash the next map; scripts/check-ham-slots.py)
+		RegisterHam( Ham_Item_PreFrame, "player", "EVENT_ResetMaxSpeed", 1, true );
 
 		register_logevent( "on_PlayerAction"		, 3		, "1=triggered"								);
 		register_logevent( "on_FreezeTimeComplete"	, 2		, "0=World triggered"	, "1=Round_Start"	);

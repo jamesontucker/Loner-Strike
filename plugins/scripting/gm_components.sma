@@ -512,7 +512,8 @@ public plugin_init()
 	RegisterHamPlayer(Ham_Spawn, "ham_player_spawn", 1);
 	RegisterHamPlayer(Ham_Killed, "ham_player_killed", 1);
 	RegisterHamPlayer(Ham_TakeDamage, "ham_player_hurt");
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_maxspeed", 1);
+	/* (Ham_Item_PreFrame: ResetMaxSpeed's slot 69 under the one id every plugin we ship uses for it - scripts/check-ham-slots.py) */
+	RegisterHamPlayer(Ham_Item_PreFrame, "ham_maxspeed", 1);
 	RegisterHam(Ham_Use, "info_target", "ham_use");
 	RegisterHam(Ham_TakeDamage, "info_target", "ham_takedamage");
 	RegisterHam(Ham_TakeDamage, "func_breakable", "ham_takedamage");
@@ -5899,7 +5900,8 @@ stock w3_init()
 	register_forward(FM_CmdStart, "fm_w3_cmdstart");
 	RegisterHamPlayer(Ham_Killed, "ham_w3_killed", 1);
 	RegisterHamPlayer(Ham_TakeDamage, "ham_w3_hurt_post", 1);
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_w3_maxspeed", 1);
+	/* (Ham_Item_PreFrame: ResetMaxSpeed's slot 69 under the one id every plugin we ship uses for it - scripts/check-ham-slots.py) */
+	RegisterHamPlayer(Ham_Item_PreFrame, "ham_w3_maxspeed", 1);
 	register_event("HLTV", "ev_w3_new_round", "a", "1=0", "2=0");
 	/* 1: vests and helmets come in levels 1-3 (vest1..3, helmet1..3 as loot) */
 	g_w3cArmorLevels = register_cvar("ls_armor_levels", "0");
@@ -11324,7 +11326,8 @@ stock up_plugin_init()
 	RegisterHamPlayer(Ham_Player_PostThink, "up_postthink", 1);
 	register_srvcmd("ls_down_list", "cmd_down_list");
 	RegisterHamPlayer(Ham_Spawn, "up_player_spawn", 1);
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "up_maxspeed", 1);
+	/* (Ham_Item_PreFrame: ResetMaxSpeed's slot 69 under the one id every plugin we ship uses for it - scripts/check-ham-slots.py) */
+	RegisterHamPlayer(Ham_Item_PreFrame, "up_maxspeed", 1);
 	g_upCreatures = get_cvar_pointer("ls_creature_ver") != 0;
 	if (g_upCreatures)
 	{

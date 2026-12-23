@@ -188,6 +188,14 @@ jobs:
           py=$(command -v python3 || command -v python)
           "$py" -I ./scripts/check-no-colon-paths.py
 
+      # two Ham ids on one vtable slot (ZP's Ham_Item_PreFrame and Ham_CS_Player_ResetMaxSpeed) stack two
+      # hooks that hamsandwich takes out in the wrong order at a map change: the 2.0 ZE start crash
+      - name: Plugins hook each vtable slot under one Ham id
+        shell: bash
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -I ./scripts/check-ham-slots.py
+
       # every helper the Windows build ships (externalBin below) is stopped by the installer and
       # uninstaller first (app/src-tauri/nsis/hooks.nsh), or a running one blocks the update
       - name: The Windows installer stops every shipped helper

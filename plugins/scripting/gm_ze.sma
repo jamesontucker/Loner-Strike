@@ -153,8 +153,11 @@ public plugin_init()
 	// zombies' bots had no spawn noted, so they turned where they stood while people were sent back)
 	RegisterHamPlayer(Ham_Spawn, "fw_spawn_post", 1)
 	RegisterHamPlayer(Ham_Killed, "fw_killed_post", 1)
-	// (after the game and ZP's cs_maxspeed_api: a weapon switch, a zoom, a spawn, an infection all come through here)
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "fw_reset_maxspeed_post", 1)
+	// (after the game and ZP's cs_maxspeed_api: a weapon switch, a zoom, a spawn, an infection all come through here.
+	// Ham_Item_PreFrame is ResetMaxSpeed's slot, the id ZP hooks it with: as Ham_CS_Player_ResetMaxSpeed this hook sat on
+	// top of ZP's, hamsandwich put ZP's freed trampoline back at the map change, and the next map's first person to
+	// spawn crashed the game - every ZE start, at its same-map reload. One id per slot: scripts/check-ham-slots.py)
+	RegisterHamPlayer(Ham_Item_PreFrame, "fw_reset_maxspeed_post", 1)
 	register_forward(FM_PlayerPreThink, "fw_prethink")
 	RegisterHam(Ham_Use, "trigger_hurt", "fw_hurt_use_post", 1)
 	RegisterHam(Ham_Use, "func_button", "fw_button_use_post", 1)

@@ -1024,7 +1024,8 @@ public plugin_init()
 		RegisterHamPlayer(Ham_Killed, "ham_killed_post", 1);
 		RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
 		RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage_post", 1);
-		RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+		/* (Ham_Item_PreFrame: ResetMaxSpeed's slot 69 under the one id every plugin we ship uses for it - scripts/check-ham-slots.py) */
+		RegisterHamPlayer(Ham_Item_PreFrame, "ham_resetspeed_post", 1);
 		RegisterHam(Ham_Touch, "weaponbox", "ham_touch_box");
 		RegisterHam(Ham_Touch, "armoury_entity", "ham_touch_box");
 		register_forward(FM_CmdStart, "fm_cmdstart");
@@ -3401,7 +3402,8 @@ stock power_hooks()
 	RegisterHamPlayer(Ham_Spawn, "power_over", 1);
 	RegisterHamPlayer(Ham_Killed, "power_over", 1);
 	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+	/* (Ham_Item_PreFrame: ResetMaxSpeed's slot 69 under the one id every plugin we ship uses for it - scripts/check-ham-slots.py) */
+	RegisterHamPlayer(Ham_Item_PreFrame, "ham_resetspeed_post", 1);
 	register_forward(FM_CmdStart, "fm_cmdstart");
 }
 
