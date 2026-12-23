@@ -10573,8 +10573,10 @@ Float:buy_heard(id, to, plan, Float:extra)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "not here")
 		return -1.0
 	}
-	// (a mode with no buy rounds - deathmatch, the weapon modes, Gun Game: nothing to save or force; one says so)
-	if (!g_BuyMode)
+	// (a mode with nothing to buy - deathmatch's gun menu, Gun Game's levels, Knife Arena, Grenade War, Battle Royale's
+	// loot: nothing to save or force; one says so. Where some buying is left - Pistols, the one-gun modes' armor, a shop -
+	// they go along as ever)
+	if (!g_BuyMode && (equal(g_ModeId, "csdm", 4) || g_GunGame || equal(g_ModeId, "knife") || equal(g_ModeId, "grenadewar") || equal(g_ModeId, "br", 2)))
 	{
 		new b = to ? to : talker_mate(id)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "no buying here")
