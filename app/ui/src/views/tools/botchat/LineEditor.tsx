@@ -43,7 +43,7 @@ function AddCondition({ st, ctx, onAdd }: { st: Status; ctx: Ctx; onAdd: (t: str
           ? st.modes.map((m) => ({ v: m.id, label: m.name || m.id }))
           : fact.type === "lang"
             ? fact.values.map((l) => ({ v: l, label: fmtLanguage(l) }))
-            : fact.values.map((v) => ({ v, label: key === "phase" || ["round", "team", "time", "other", "mkind", "sex"].includes(key) ? tc(`value.${v}`) : word(v) }));
+            : fact.values.map((v) => ({ v, label: key === "phase" || ["round", "play", "team", "time", "other", "mkind", "sex"].includes(key) ? tc(`value.${v}`) : word(v) }));
   const pickKey = (k: string) => {
     setKey(k);
     const f = st.facts.find((x) => x.key === k);

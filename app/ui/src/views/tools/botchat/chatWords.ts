@@ -85,7 +85,7 @@ export function explain(t: Token, ctx: Ctx): string {
       if (k === "phase") return neg ? tc("say.phaseNot", { value: valueWord(t.value) }) : hasText(`chatlines:say.phase_${t.value}`) ? tc(`say.phase_${t.value}`) : tc("say.bad", { value: `${k}=${t.value}` });
       if (k === "mode") return tc(`say.mode${neg ? "Not" : ""}`, { value: modeName(t.value, ctx) });
       if (k === "map" || k === "flag") return tc(`say.${k}${neg ? "Not" : ""}`, { value: t.value });
-      if (["round", "team", "time", "other", "mkind"].includes(k)) return tc(neg ? "say.wordsNot" : "say.words", { what: factLabel(k), value: valueWord(t.value) });
+      if (["round", "play", "team", "time", "other", "mkind"].includes(k)) return tc(neg ? "say.wordsNot" : "say.words", { what: factLabel(k), value: valueWord(t.value) });
       if (hasText(`chatlines:fact.${k}`)) return tc("say.number", { what: factLabel(k), op: tc(`numOp.${t.op}`), value: t.value });
       return tc("say.bad", { value: `${k}${t.op}${t.value}` });
     }

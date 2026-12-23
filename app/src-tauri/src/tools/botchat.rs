@@ -102,6 +102,9 @@ const FACTS: &[(&str, &str, Kind)] = &[
     ("enemies", "moment", Kind::Number),
     ("diff", "moment", Kind::Number),
     ("round", "moment", Kind::Words(&["pistol", "eco", "force", "full", "last"])),
+    // what the mode is played for (ls_modetraits.inc, gm_botchat play_ok): CS's buy rounds, the map's sites or
+    // hostages between two CS sides, callouts
+    ("play", "moment", Kind::Words(&["buy", "obj", "call"])),
     ("team", "moment", Kind::Words(&["t", "ct", "spec"])),
     ("time", "moment", Kind::Words(&["night", "morning", "day", "evening"])),
     ("joined", "moment", Kind::Number),
@@ -1926,10 +1929,10 @@ mod tests {
     fn checks_follow_the_game() {
         let k = k();
         let errs = |c: &str| check_cond(c, &k).into_iter().filter(|x| x.1).map(|x| x.0).collect::<Vec<_>>();
-        for ok in ["*", "ts", "-s", "temper>=normal hobby=wow !odds=40", "arch=just_plays phase=dead kd>=1.5", "!once=map !cd=60 sex=woman", "mode=csdm lang=ru other=human", "rel<=-2 mkind=clutch flag=x !set=x/120"] {
+        for ok in ["*", "ts", "-s", "temper>=normal hobby=wow !odds=40", "arch=just_plays phase=dead kd>=1.5", "!once=map !cd=60 sex=woman", "mode=csdm lang=ru other=human", "rel<=-2 mkind=clutch flag=x !set=x/120", "play=obj 8", "play!=buy"] {
             assert!(errs(ok).is_empty(), "{ok}: {:?}", errs(ok));
         }
-        for bad in ["", "colour=red", "temper=angry", "!odds=abc", "!once=round", "!then=x", "phase>=dead", "kills=lots", "qQ!", "lang=xx", "mode=nosuchmode"] {
+        for bad in ["", "colour=red", "temper=angry", "!odds=abc", "!once=round", "!then=x", "phase>=dead", "kills=lots", "qQ!", "lang=xx", "mode=nosuchmode", "play=site"] {
             assert!(!errs(bad).is_empty(), "{bad} passed");
         }
         // a kind or a hobby there isn't: a note, not an error (U-040)

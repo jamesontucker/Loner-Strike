@@ -317,6 +317,9 @@ class Sim:
             return (v in self.map) != (op == "!=")
         elif k == "flag":
             return (self.flags.get(v, -1) > self.now) != (op == "!=")
+        elif k == "play":
+            # (the sim plays Classic: buy rounds, the sites and callouts)
+            return (v in ("buy", "obj", "call")) != (op == "!=")
         else:
             return False
         return (have == v) != (op == "!=")
@@ -337,7 +340,9 @@ class Sim:
                 k, op, v = m.groups()
                 if not self.fact(bot, other, k, op, v):
                     return 0, 0
-                score += 1
+                # (as gm_botchat: play= only says where a line may be said, it isn't a better fit)
+                if k != "play":
+                    score += 1
                 trait = trait or k in TRAITS or k in ("hobby", "arch")
                 continue
             if any(c in tok for c in mood):
