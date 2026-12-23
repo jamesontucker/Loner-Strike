@@ -785,13 +785,17 @@ way_step(const Float:from[3], const Float:to[3], Float:out[3])
 	new bool:fromIn = in_plot(k, from, 0.0), bool:toIn = in_plot(k, to, 0.0)
 	if (o < 0 || (fromIn && toIn))
 		return
-	// (a hard door: to where the way over it starts, round the plot - sb_enter does the rest)
+	// (a hard door: to where the way over it starts, round the plot - sb_enter does the rest. There, it waits its turn:
+	// the mesh's way to a spot inside went off round the map instead - over a wall top on aztec, out to the far side,
+	// and it was still out there at the prep's end)
 	if (toIn && sb_shown(k))
 	{
 		new Float:st[3]
 		sb_way_spot(g_S, st)
 		if (dist2d(from, st) > 40.0)
 			way_round(k, from, st, out)
+		else
+			vec_copy(st, out)
 		return
 	}
 	new Float:mid = door_mid(), Float:doorIn[3], Float:doorOut[3]
@@ -3587,6 +3591,7 @@ public bb_start_prep()
 	{
 		hd_finish()
 		clear_door()
+		lane_dbg()
 	}
 	tell_walls()
 	report_build("prep")
@@ -6384,6 +6389,31 @@ clear_door()
 		out++
 	}
 	log_amx("[botbuild] base %d's door was shut: %d block(s) taken out of it, %s", g_Act[g_S], out, door_walk() ? "open now" : door_open() ? "a crouched jump still" : "still shut")
+}
+
+// (gm_botbuild_debug 2: the blocks in the way up to the door from outside, as the prep starts)
+lane_dbg()
+{
+	new o = g_DoorOp[g_S], k = g_Act[g_S]
+	if (o < 0 || get_pcvar_num(g_pDebug) < 2)
+		return
+	new Float:c[3], al = g_OpAxis[k][o] == 0 ? 0 : 1, n
+	for (new b = 0; b < g_BN; b++)
+	{
+		if (!pev_valid(g_BEnt[b]))
+			continue
+		block_center(b, c)
+		new Float:along = c[al] - door_mid(), Float:d = (c[1 - al] - g_OpLine[k][o]) * g_OpIn[k][o]
+		if (floatabs(along) < g_BSize[b][al] * 0.5 + 40.0 && d < g_BSize[b][1 - al] * 0.5 && d > -260.0 - g_BSize[b][1 - al] * 0.5
+			&& c[2] - g_BSize[b][2] * 0.5 < g_OpZ[k][o] + 80.0 && c[2] + g_BSize[b][2] * 0.5 > g_OpZ[k][o] + 4.0)
+		{
+			dbg("base %d's way to its door: block %d (state %d, owner %d, solid %d) at %.0f along, %.0f across, %.0f-%.0f high; home %.0f %.0f %.0f, there %d",
+				k, b, g_BState[b], pev(g_BEnt[b], pev_iuser1), pev(g_BEnt[b], pev_solid), along, d, c[2] - g_BSize[b][2] * 0.5 - g_OpZ[k][o], c[2] + g_BSize[b][2] * 0.5 - g_OpZ[k][o],
+				g_BHome[b][0], g_BHome[b][1], g_BHome[b][2], get_distance_f(c, g_BHome[b]) < 4.0)
+			n++
+		}
+	}
+	dbg("base %d's way to its door: %d block(s) in it, walked through standing %d", k, n, door_walk())
 }
 
 // Whether the door's gap is walked through standing, a step up at most (door_open: crouched, a jump too)
