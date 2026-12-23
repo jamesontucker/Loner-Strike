@@ -261,7 +261,11 @@ new g_CvSaid[LANG_LINE]
 
 bool:cv_again_heard(id, const msg[], to, bool:team, bool:typed)
 {
-	if (!cv_again_words(msg))
+	// ("bob what did you say": the words without the name)
+	new body[128]
+	if (to)
+		strip_names(id, msg, body, charsmax(body))
+	if (!cv_again_words(to ? body : msg))
 		return false
 	new k = -1
 	if (to)
