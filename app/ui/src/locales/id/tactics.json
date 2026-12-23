@@ -425,7 +425,6 @@
     "onNow": "Bot sekarang memainkan versi ini.",
     "otherNow": "Bot sekarang memainkan versi {{version}}.",
     "offStyle": "Tidak dimainkan dengan gaya bot-mu.",
-    "offOwn": "Mati di map ini: rencanamu sendiri yang dimainkan.",
     "notShipped": "Map ini tidak membawa rencana {{side}} bawaan. Di sini bot {{side}} main tanpa rencana, kecuali kamu bikin sendiri.",
     "more": "Dipanggil saat round",
     "readOnly": "Rencana bawaan: hanya baca",
@@ -445,6 +444,18 @@
     "career": "Career memainkan versinya sendiri untuk tiap divisi, dan klanmu memainkan rencanamu di tiap sisi yang punya rencana.",
     "plansOff": "“Bot pakai taktik” mati di halaman Bot, jadi bot sama sekali tidak memainkan rencana.",
     "notInstalled": "Versi ini belum ada di folder game. Loner-Strike menaruhnya di sana saat menyiapkan atau memperbarui game.",
-    "modeBook": "Map ini membawa rencana bawaan untuk mode-nya: {{names}}. Bot hanya memainkannya selama kamu belum menyimpan rencana sendiri untuk map ini."
+    "modeBook": "Map ini membawa rencana bawaan untuk mode-nya: {{names}}. Bot hanya memainkannya selama kamu belum menyimpan rencana sendiri untuk map ini.",
+    "replaceLabel": "Rencanamu menggantikan yang bawaan",
+    "replaceSides": "Hanya di sisi yang kamu buatkan rencana",
+    "replaceBoth": "Di kedua sisi",
+    "side": {
+      "own": "{{side}}: rencanamu dimainkan",
+      "builtin": "{{side}}: bawaan dimainkan",
+      "none": "{{side}}: tanpa rencana"
+    },
+    "offOwnSide": "Mati untuk {{side}}: rencana {{side}} milikmu sendiri yang dimainkan.",
+    "offBoth": "Mati di map ini: rencanamu menggantikannya di kedua sisi.",
+    "ownRuleSides": "Rencanamu sendiri untuk satu sisi menggantikan rencana bawaan hanya di sisi itu; sisi lain tetap memainkannya.",
+    "modeBookSides": "Map ini punya rencana bawaan untuk mode-nya: {{names}}. Di sisi yang kamu buatkan rencana, bot memainkan punyamu sebagai gantinya."
   }
 }

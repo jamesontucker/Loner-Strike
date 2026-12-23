@@ -435,7 +435,6 @@
     "onNow": "Ito ang bersyong nilalaro ng mga bot ngayon.",
     "otherNow": "Ang bersyong {{version}} ang nilalaro ng mga bot ngayon.",
     "offStyle": "Hindi nilalaro sa style ng bot mo.",
-    "offOwn": "Naka-off sa map na ito: ang sarili mong mga plano ang nilalaro.",
     "notShipped": "Walang kasamang built-in na plano ng {{side}} ang map na ito. Dito, walang plano ang mga bot ng {{side}} maliban kung gagawa ka ng sarili mo.",
     "more": "Tinatawag habang nasa round",
     "readOnly": "Built-in na plano: read only",
@@ -455,6 +454,18 @@
     "career": "May sariling mga bersyon ang Career para sa bawat division, at nilalaro ng clan mo ang mga plano mo sa bawat side na may plano ka.",
     "plansOff": "Naka-off ang “Gumagamit ng tactics ang bot” sa page na Mga bot, kaya walang planong nilalaro ang mga bot.",
     "notInstalled": "Wala pa ang bersyong ito sa folder ng game. Inilalagay ito roon ng Loner-Strike kapag sine-set up o ina-update nito ang game.",
-    "modeBook": "May kasamang built-in na mga plano ang map na ito para sa mode nito: {{names}}. Lalaruin lang ito ng mga bot habang wala kang naka-save na sariling plano para sa map na ito."
+    "modeBook": "May kasamang built-in na mga plano ang map na ito para sa mode nito: {{names}}. Lalaruin lang ito ng mga bot habang wala kang naka-save na sariling plano para sa map na ito.",
+    "replaceLabel": "Pinapalitan ng mga plano mo ang built-in sa",
+    "replaceSides": "Mga side lang na ginawan mo ng plano",
+    "replaceBoth": "Parehong side",
+    "side": {
+      "own": "{{side}}: mga plano mo ang nilalaro",
+      "builtin": "{{side}}: built-in ang nilalaro",
+      "none": "{{side}}: walang plano"
+    },
+    "offOwnSide": "Naka-off para sa {{side}}: ang sarili mong mga plano sa {{side}} ang nilalaro.",
+    "offBoth": "Naka-off sa map na ito: pinapalitan ito ng mga plano mo sa parehong side.",
+    "ownRuleSides": "Ang sarili mong mga plano para sa isang side ay pumapalit sa built-in na plano sa side na iyon lang; patuloy itong nilalaro ng kabilang side.",
+    "modeBookSides": "May kasamang built-in na plano ang map na ito para sa mode nito: {{names}}. Sa side na gagawan mo ng plano, sa iyo ang lalaruin ng mga bot."
   }
 }

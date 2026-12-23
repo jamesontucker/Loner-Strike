@@ -435,7 +435,6 @@
     "onNow": "A botok most ezt a verziót játsszák.",
     "otherNow": "A botok most a {{version}} verziót játsszák.",
     "offStyle": "A botstílusoddal nem játsszák.",
-    "offOwn": "Ezen a pályán kikapcsolva: a saját terveid mennek.",
     "notShipped": "Ehhez a pályához nem jár beépített {{side}}-terv. Itt a {{side}}-botok terv nélkül játszanak, hacsak nem csinálsz sajátot.",
     "more": "Kör közben behívva",
     "readOnly": "Beépített terv: csak olvasható",
@@ -455,6 +454,18 @@
     "career": "A Career minden osztályban saját verziókat játszik, a klánod pedig a terveidet játssza minden oldalon, amelyhez van terved.",
     "plansOff": "„A botok taktikát használnak” ki van kapcsolva a „Botok” oldalon, ezért a botok egyáltalán nem játszanak terveket.",
     "notInstalled": "Ez a verzió még nincs a játékmappádban. A Loner-Strike akkor teszi oda, amikor beállítja vagy frissíti a játékot.",
-    "modeBook": "Ehhez a pályához beépített tervek járnak a módjához: {{names}}. A botok csak addig játsszák őket, amíg nincs saját mentett terved ehhez a pályához."
+    "modeBook": "Ehhez a pályához beépített tervek járnak a módjához: {{names}}. A botok csak addig játsszák őket, amíg nincs saját mentett terved ehhez a pályához.",
+    "replaceLabel": "A terveid a beépítetteket váltják",
+    "replaceSides": "Csak azokon az oldalakon, amelyekre terveid vannak",
+    "replaceBoth": "Mindkét oldalon",
+    "side": {
+      "own": "{{side}}: a terveid mennek",
+      "builtin": "{{side}}: a beépítettek mennek",
+      "none": "{{side}}: nincs terv"
+    },
+    "offOwnSide": "{{side}} oldalon kikapcsolva: a saját {{side}} terveid mennek.",
+    "offBoth": "Ezen a pályán kikapcsolva: a terveid mindkét oldalon felváltják őket.",
+    "ownRuleSides": "Egy oldal saját tervei csak azon az oldalon váltják a beépített terveket, a másik oldal tovább játssza őket.",
+    "modeBookSides": "Ehhez a pályához beépített tervek tartoznak a módjához: {{names}}. Azon az oldalon, amelyre terveket készítesz, a botok helyettük a tieidet játsszák."
   }
 }

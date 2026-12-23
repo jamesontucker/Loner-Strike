@@ -445,7 +445,6 @@
     "onNow": "Os bots jogam esta versão agora.",
     "otherNow": "Os bots jogam a versão {{version}} agora.",
     "offStyle": "Não é jogado com o seu estilo dos bots.",
-    "offOwn": "Desligado neste mapa: valem os seus próprios planos.",
     "notShipped": "Este mapa não vem com planos de fábrica de {{side}}. Aqui os bots de {{side}} jogam sem planos, a menos que você crie os seus.",
     "more": "Chamados durante o round",
     "readOnly": "Plano de fábrica: somente leitura",
@@ -465,6 +464,18 @@
     "career": "O Career joga versões próprias para cada divisão, e o seu clã joga os seus planos em cada lado que tiver algum.",
     "plansOff": "\"Bots usam táticas\" está desligado na página Bots, então os bots não jogam nenhum plano.",
     "notInstalled": "Esta versão ainda não está na pasta do jogo. O Loner-Strike coloca ela lá quando configura ou atualiza o jogo.",
-    "modeBook": "Este mapa vem com planos de fábrica para o modo dele: {{names}}. Os bots só jogam esses planos enquanto você não tiver planos seus salvos para este mapa."
+    "modeBook": "Este mapa vem com planos de fábrica para o modo dele: {{names}}. Os bots só jogam esses planos enquanto você não tiver planos seus salvos para este mapa.",
+    "replaceLabel": "Seus planos substituem os de fábrica",
+    "replaceSides": "Só nos lados para os quais você fez planos",
+    "replaceBoth": "Nos dois lados",
+    "side": {
+      "own": "{{side}}: valem os seus planos",
+      "builtin": "{{side}}: valem os de fábrica",
+      "none": "{{side}}: sem planos"
+    },
+    "offOwnSide": "Desligado para {{side}}: valem os seus próprios planos de {{side}}.",
+    "offBoth": "Desligado neste mapa: seus planos substituem os de fábrica nos dois lados.",
+    "ownRuleSides": "Seus planos para um lado substituem os de fábrica só nesse lado; o outro lado continua jogando com eles.",
+    "modeBookSides": "Este mapa vem com planos de fábrica para o modo dele: {{names}}. Num lado para o qual você fizer planos, os bots jogam os seus no lugar."
   }
 }

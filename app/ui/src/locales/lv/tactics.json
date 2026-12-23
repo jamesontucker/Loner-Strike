@@ -445,7 +445,6 @@
     "onNow": "Boti tagad spēlē šo versiju.",
     "otherNow": "Boti tagad spēlē versiju {{version}}.",
     "offStyle": "Ar tavu botu stilu netiek spēlēts.",
-    "offOwn": "Šajā kartē izslēgts: spēlē tavi paša plāni.",
     "notShipped": "Šai kartei nav iebūvētu {{side}} plānu. Šeit {{side}} boti spēlē bez plāniem, ja vien neizveido savus.",
     "more": "Izsaukti raunda laikā",
     "readOnly": "Iebūvēts plāns: tikai lasāms",
@@ -465,6 +464,18 @@
     "career": "Career katrai divīzijai spēlē savas versijas, un tavs klans spēlē tavus plānus katrā pusē, kurai tie ir.",
     "plansOff": "„Boti lieto taktiku” ir izslēgts lapā „Boti”, tāpēc boti nespēlē nekādus plānus.",
     "notInstalled": "Šīs versijas vēl nav tavā spēles mapē. Loner-Strike to tur ieliek, kad iestata vai atjaunina spēli.",
-    "modeBook": "Šai kartei ir iebūvēti plāni tās režīmam: {{names}}. Boti tos spēlē tikai tik ilgi, kamēr tev šai kartei nav saglabātu savu plānu."
+    "modeBook": "Šai kartei ir iebūvēti plāni tās režīmam: {{names}}. Boti tos spēlē tikai tik ilgi, kamēr tev šai kartei nav saglabātu savu plānu.",
+    "replaceLabel": "Tavi plāni aizstāj iebūvētos",
+    "replaceSides": "Tikai pusēs, kurām izveidoji plānus",
+    "replaceBoth": "Abās pusēs",
+    "side": {
+      "own": "{{side}}: spēlē tavus plānus",
+      "builtin": "{{side}}: spēlē iebūvētos",
+      "none": "{{side}}: bez plāniem"
+    },
+    "offOwnSide": "{{side}} pusei izslēgts: spēlē tavus paša {{side}} plānus.",
+    "offBoth": "Šajā kartē izslēgts: tavi plāni tos aizstāj abās pusēs.",
+    "ownRuleSides": "Tavi plāni vienai pusei aizstāj iebūvētos tikai tajā pusē, bet otra puse tos spēlē joprojām.",
+    "modeBookSides": "Šai kartei ir iebūvēti plāni tās režīmam: {{names}}. Pusē, kurai izveido plānus, boti to vietā spēlē tavus."
   }
 }

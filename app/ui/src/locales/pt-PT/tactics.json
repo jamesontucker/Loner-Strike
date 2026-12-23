@@ -435,7 +435,6 @@
     "onNow": "Os bots jogam esta versão agora.",
     "otherNow": "Os bots jogam agora a versão {{version}}.",
     "offStyle": "Não é jogado com o teu estilo dos bots.",
-    "offOwn": "Desligado neste mapa: jogam os teus próprios planos.",
     "notShipped": "Não há planos de origem de {{side}} para este mapa. Aqui os bots de {{side}} jogam sem planos, a não ser que faças os teus.",
     "more": "Chamados durante a ronda",
     "readOnly": "Plano de origem: só de leitura",
@@ -455,6 +454,18 @@
     "career": "O Career joga versões próprias para cada divisão, e o teu clã joga os teus planos em cada lado que tenha algum.",
     "plansOff": "«Os bots usam táticas» está desligado na página «Bots», por isso os bots não jogam plano nenhum.",
     "notInstalled": "Esta versão ainda não está na pasta do jogo. O Loner-Strike põe-na lá quando configura ou atualiza o jogo.",
-    "modeBook": "Este mapa traz planos de origem para o seu modo: {{names}}. Os bots só os jogam enquanto não tiveres planos teus guardados para este mapa."
+    "modeBook": "Este mapa traz planos de origem para o seu modo: {{names}}. Os bots só os jogam enquanto não tiveres planos teus guardados para este mapa.",
+    "replaceLabel": "Os teus planos substituem os de origem",
+    "replaceSides": "Só nos lados para os quais fizeste planos",
+    "replaceBoth": "Nos dois lados",
+    "side": {
+      "own": "{{side}}: jogam os teus planos",
+      "builtin": "{{side}}: jogam os de origem",
+      "none": "{{side}}: sem planos"
+    },
+    "offOwnSide": "Desligado para {{side}}: jogam os teus próprios planos de {{side}}.",
+    "offBoth": "Desligado neste mapa: os teus planos substituem-nos nos dois lados.",
+    "ownRuleSides": "Os teus planos para um lado substituem os de origem só nesse lado; o outro lado continua a jogá-los.",
+    "modeBookSides": "Este mapa vem com planos de origem para o seu modo: {{names}}. Num lado para o qual faças planos, os bots jogam os teus em vez deles."
   }
 }

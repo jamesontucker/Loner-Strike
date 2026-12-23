@@ -455,7 +455,6 @@
     "onNow": "Boty grają teraz tę wersję.",
     "otherNow": "Boty grają teraz wersję {{version}}.",
     "offStyle": "Nie grane z twoim stylem botów.",
-    "offOwn": "Wyłączone na tej mapie: grają twoje własne plany.",
     "notShipped": "Ta mapa nie ma wbudowanych planów dla {{side}}. Boty {{side}} grają tu bez planów, chyba że zrobisz własne.",
     "more": "Wywoływane w trakcie rundy",
     "readOnly": "Wbudowany plan: tylko do odczytu",
@@ -475,6 +474,18 @@
     "career": "Career gra własne wersje dla każdej dywizji, a twój klan gra twoje plany po każdej stronie, która je ma.",
     "plansOff": "„Boty grają taktyki” jest wyłączone na stronie Boty, więc boty nie grają żadnych planów.",
     "notInstalled": "Tej wersji nie ma jeszcze w folderze gry. Loner-Strike umieszcza ją tam, gdy konfiguruje lub aktualizuje grę.",
-    "modeBook": "Ta mapa ma wbudowane plany dla swojego trybu: {{names}}. Boty grają je tylko, dopóki nie masz zapisanych własnych planów dla tej mapy."
+    "modeBook": "Ta mapa ma wbudowane plany dla swojego trybu: {{names}}. Boty grają je tylko, dopóki nie masz zapisanych własnych planów dla tej mapy.",
+    "replaceLabel": "Twoje plany zastępują wbudowane",
+    "replaceSides": "Tylko po stronach, dla których masz plany",
+    "replaceBoth": "Po obu stronach",
+    "side": {
+      "own": "{{side}}: grają twoje plany",
+      "builtin": "{{side}}: grają wbudowane",
+      "none": "{{side}}: bez planów"
+    },
+    "offOwnSide": "Wyłączone dla {{side}}: grają twoje własne plany {{side}}.",
+    "offBoth": "Wyłączone na tej mapie: twoje plany zastępują je po obu stronach.",
+    "ownRuleSides": "Własne plany dla jednej strony zastępują wbudowane tylko po tej stronie, a druga strona dalej je gra.",
+    "modeBookSides": "Ta mapa ma wbudowane plany dla swojego trybu: {{names}}. Po stronie, dla której zrobisz plany, boty grają twoje zamiast nich."
   }
 }

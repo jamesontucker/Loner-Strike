@@ -435,7 +435,6 @@
     "onNow": "Ora i bot giocano questa versione.",
     "otherNow": "Ora i bot giocano la versione {{version}}.",
     "offStyle": "Non giocato con il tuo stile dei bot.",
-    "offOwn": "Disattivato su questa mappa: si giocano i tuoi piani.",
     "notShipped": "Per questa mappa non ci sono piani integrati per i {{side}}. Qui i bot {{side}} giocano senza piani, a meno che tu non ne crei di tuoi.",
     "more": "Chiamati durante il round",
     "readOnly": "Piano integrato: sola lettura",
@@ -455,6 +454,18 @@
     "career": "Career gioca versioni proprie per ogni divisione, e il tuo clan gioca i tuoi piani su ogni lato che ne ha.",
     "plansOff": "«I bot usano le tattiche» è disattivato nella pagina «Bot», quindi i bot non giocano nessun piano.",
     "notInstalled": "Questa versione non è ancora nella cartella del gioco. Loner-Strike ce la mette quando configura o aggiorna il gioco.",
-    "modeBook": "Questa mappa ha piani integrati per la sua modalità: {{names}}. I bot li giocano solo finché non hai piani tuoi salvati per questa mappa."
+    "modeBook": "Questa mappa ha piani integrati per la sua modalità: {{names}}. I bot li giocano solo finché non hai piani tuoi salvati per questa mappa.",
+    "replaceLabel": "I tuoi piani sostituiscono quelli integrati",
+    "replaceSides": "Solo nei lati per cui hai fatto piani",
+    "replaceBoth": "In entrambi i lati",
+    "side": {
+      "own": "{{side}}: si giocano i tuoi piani",
+      "builtin": "{{side}}: si giocano gli integrati",
+      "none": "{{side}}: nessun piano"
+    },
+    "offOwnSide": "Disattivato per {{side}}: si giocano i tuoi piani {{side}}.",
+    "offBoth": "Disattivato su questa mappa: i tuoi piani li sostituiscono in entrambi i lati.",
+    "ownRuleSides": "I tuoi piani per un lato sostituiscono quelli integrati solo in quel lato; l'altro lato continua a giocarli.",
+    "modeBookSides": "Questa mappa ha piani integrati per la sua modalità: {{names}}. In un lato per cui fai dei piani, i bot giocano i tuoi al loro posto."
   }
 }
