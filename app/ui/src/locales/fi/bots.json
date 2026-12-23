@@ -54,7 +54,7 @@
     "women": "Naiset",
     "mix": "{{men}} % miehiä, {{women}} % naisia",
     "saving": "Tallennetaan miesten ja naisten osuutta…",
-    "info": "Kuinka moni boteista on naisia. Jokainen botti on nimensä perusteella mies tai nainen, sama joka pelissä, ja sen ääni ja puhetapa seuraavat sitä. Kun siirrät tätä kohti naisia, useampi botti on nainen; se ei koskaan sekoita sitä, kuka on kuka. Jos sukupuolen näkee nimestä (Queen, Dave), se pysyy. Pelissä jo oleva botti saa uuden äänensä seuraavassa kartassa. Career-tilalla on oma miesten ja naisten osuutensa Career-asetuksissa."
+    "info": "Kuinka moni boteista on naisia. Botti ei koskaan vaihdu, ja sen ääni ja puhetapa sopivat siihen. Muutokset tulevat voimaan seuraavasta kartasta. Career-tilalla on oma asetuksensa."
   },
   "talk": {
     "label": "Puhe vai kirjoitus",

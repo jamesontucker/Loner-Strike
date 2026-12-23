@@ -54,7 +54,7 @@
     "women": "Vrouwen",
     "mix": "{{men}}% mannen, {{women}}% vrouwen",
     "saving": "Verhouding mannen en vrouwen wordt opgeslagen…",
-    "info": "Hoeveel van de bots vrouwen zijn. Elke bot is een man of een vrouw op basis van de naam, in elk spel hetzelfde, en de stem en manier van praten volgen daaruit. Schuif je dit richting Vrouwen, dan worden meer bots vrouwen; het wisselt nooit wie wie is. Een naam die zegt wie iemand is (Queen, Dave) houdt dat. Een bot die al in het spel zit, krijgt de nieuwe stem bij de volgende map. Career heeft een eigen instelling voor mannen en vrouwen, in de Career-instellingen."
+    "info": "Hoeveel van de bots vrouwen zijn. Een bot wisselt nooit, en de stem en manier van praten passen daarbij. Wijzigingen gelden vanaf de volgende map. Career heeft een eigen instelling."
   },
   "talk": {
     "label": "Praten of typen",

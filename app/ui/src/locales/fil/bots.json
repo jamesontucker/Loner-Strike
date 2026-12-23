@@ -54,7 +54,7 @@
     "women": "Babae",
     "mix": "{{men}}% lalaki, {{women}}% babae",
     "saving": "Sine-save ang lalaki at babae…",
-    "info": "Ilan sa mga bot ang babae. Lalaki o babae ang bawat bot ayon sa pangalan nito, pareho sa bawat game, at sumusunod dito ang boses at paraan ng pananalita nito. Kapag iniusog ito papunta sa Babae, mas marami sa mga bot ang magiging babae; hindi nito pinagpapalit kung sino ang sino. Nananatili ang pangalang halata kung sino (Queen, Dave). Sa susunod na map makukuha ng bot na nasa game na ang bago nitong boses. May sariling setting na “Lalaki hanggang babae” ang Career, sa Settings ng Career."
+    "info": "Ilan sa mga bot ang babae. Hindi kailanman nagpapalit ang isang bot, at tugma ang boses at paraan ng pananalita nito. Sa susunod na map magkakabisa ang mga pagbabago. May sariling setting ang Career."
   },
   "talk": {
     "label": "Salita vs type",

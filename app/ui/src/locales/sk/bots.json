@@ -54,7 +54,7 @@
     "women": "Dievčatá",
     "mix": "{{men}} % chalanov, {{women}} % dievčat",
     "saving": "Ukladanie pomeru chalanov a dievčat…",
-    "info": "Koľko botov sú dievčatá. Každý bot je chalan alebo dievča podľa mena, v každej hre rovnako, a podľa toho má aj hlas a spôsob reči. Posun smerom k „Dievčatá“ urobí z viacerých botov dievčatá; nikdy nevymení, kto je kto. Meno, ktoré jasne hovorí, kto to je (Queen, Dave), to tak nechá. Bot, ktorý už je v hre, dostane nový hlas na ďalšej mape. Career má vlastné nastavenie chalanov a dievčat v „Nastavenia Career“."
+    "info": "Koľko botov sú dievčatá. Bot sa nikdy nezmení a hlas aj spôsob reči mu sedia. Zmeny platia od ďalšej mapy. Career má vlastné nastavenie."
   },
   "talk": {
     "label": "Mikrofón alebo chat",

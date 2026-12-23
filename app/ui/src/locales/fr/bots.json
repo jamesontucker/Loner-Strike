@@ -54,7 +54,7 @@
     "women": "Femmes",
     "mix": "{{men}} % d'hommes, {{women}} % de femmes",
     "saving": "Enregistrement de la part d'hommes et de femmes…",
-    "info": "La part de femmes parmi les bots. Chaque bot est un homme ou une femme selon son nom, le même dans toutes les parties, et sa voix et sa façon de parler suivent. Pousser le curseur vers « Femmes » rend plus de bots féminins ; ça n'échange jamais qui est qui. Un nom qui dit qui est la personne (Queen, Dave) le garde. Un bot déjà en jeu prend sa nouvelle voix à la map suivante. Career a son propre réglage hommes/femmes, dans « Paramètres de la Career »."
+    "info": "La part de femmes parmi les bots. Un bot ne change jamais, et sa voix et sa façon de parler vont avec. Les changements s'appliquent à partir de la map suivante. Career a son propre réglage."
   },
   "talk": {
     "label": "Parler ou écrire",

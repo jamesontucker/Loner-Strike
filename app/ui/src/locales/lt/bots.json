@@ -54,7 +54,7 @@
     "women": "Moterys",
     "mix": "{{men}} % vyrų, {{women}} % moterų",
     "saving": "Saugomas vyrų ir moterų santykis…",
-    "info": "Kiek botų yra moterys. Kiekvienas botas pagal vardą yra vyras arba moteris, ir taip yra kiekviename žaidime; pagal tai parenkamas balsas ir kalbėjimo būdas. Paslinkus link „Moterys“, daugiau botų bus moterys; tai niekada nesukeičia, kas yra kas. Vardas, kuris pasako, kas tai (Queen, Dave), taip ir lieka. Jau žaidime esantis botas naują balsą gauna nuo kito žemėlapio. Career turi atskirą vyrų ir moterų nustatymą skiltyje „Career nustatymai“."
+    "info": "Kiek botų yra moterys. Botas niekada nepasikeičia, o balsas ir kalbėjimo būdas jį atitinka. Pakeitimai galioja nuo kito žemėlapio. Career turi atskirą nustatymą."
   },
   "talk": {
     "label": "Kalba ar rašo",

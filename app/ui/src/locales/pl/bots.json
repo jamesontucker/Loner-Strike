@@ -54,7 +54,7 @@
     "women": "Dziewczyny",
     "mix": "{{men}}% chłopaków, {{women}}% dziewczyn",
     "saving": "Zapisywanie proporcji chłopaków i dziewczyn…",
-    "info": "Ile botów to dziewczyny. Każdy bot jest chłopakiem albo dziewczyną zależnie od nicku, tak samo w każdej grze, a za tym idzie głos i sposób mówienia. Przesunięcie w stronę „Dziewczyny” zmienia w dziewczyny więcej botów; nigdy nie zamienia, kto jest kim. Nick, po którym widać, kim ktoś jest (Queen, Dave), zawsze o tym decyduje. Bot, który już jest w grze, dostaje nowy głos na następnej mapie. Career ma własne ustawienie „Chłopaki i dziewczyny” w ustawieniach Career."
+    "info": "Ile botów to dziewczyny. Bot nigdy się nie zmienia, a głos i sposób mówienia do niego pasują. Zmiany działają od następnej mapy. Career ma własne ustawienie."
   },
   "talk": {
     "label": "Mikrofon czy czat",

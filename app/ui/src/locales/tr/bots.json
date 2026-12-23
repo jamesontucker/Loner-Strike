@@ -54,7 +54,7 @@
     "women": "Kadın",
     "mix": "%{{men}} erkek, %{{women}} kadın",
     "saving": "Kadın ve erkek oranı kaydediliyor…",
-    "info": "Botların ne kadarının kadın olduğu. Her bot ismine göre erkek ya da kadındır, her oyunda aynıdır; sesi ve konuşma tarzı da buna uyar. Bunu \"Kadın\" tarafına kaydırmak daha çok botu kadın yapar; kimin kim olduğunu asla değiştirmez. Kim olduğunu belli eden bir isim (Queen, Dave) bunu korur. Oyunda zaten olan bir bot yeni sesini sonraki haritada alır. Career'in kendi kadın oranı ayarı var, Career ayarlarında."
+    "info": "Botların ne kadarının kadın olduğu. Bir bot asla değişmez; sesi ve konuşma tarzı da buna uyar. Değişiklikler sonraki haritadan itibaren geçerli olur. Career'in kendi ayarı var."
   },
   "talk": {
     "label": "Konuşma mı yazı mı",

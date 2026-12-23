@@ -54,7 +54,7 @@
     "women": "Sievietes",
     "mix": "{{men}}% vīriešu, {{women}}% sieviešu",
     "saving": "Saglabā vīriešu un sieviešu attiecību…",
-    "info": "Cik daudz botu ir sievietes. Katrs bots pēc sava vārda ir vīrietis vai sieviete, vienādi visās spēlēs, un tam atbilst balss un runas veids. Bīdot uz „Sievietes”, vairāk botu kļūst par sievietēm; tas nekad nesamaina, kurš ir kurš. Vārds, kas pasaka, kas kāds ir (Queen, Dave), to saglabā. Bots, kas jau ir spēlē, jauno balsi saņem nākamajā kartē. Režīmam Career ir savs iestatījums „Vīrieši – sievietes” sadaļā „Career iestatījumi”."
+    "info": "Cik daudz botu ir sievietes. Bots nekad nemainās, un tā balss un runas veids tam atbilst. Izmaiņas stājas spēkā no nākamās kartes. Režīmam Career ir savs iestatījums."
   },
   "talk": {
     "label": "Runā vai raksta",

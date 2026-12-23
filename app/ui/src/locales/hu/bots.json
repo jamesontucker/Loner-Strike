@@ -54,7 +54,7 @@
     "women": "Nők",
     "mix": "{{men}}% férfi, {{women}}% nő",
     "saving": "Férfiak és nők arányának mentése…",
-    "info": "A botok hány százaléka nő. Minden bot a neve alapján férfi vagy nő, minden játékban ugyanúgy, és a hangja meg a beszédstílusa is ehhez igazodik. Ha a csúszkát a „Nők” felé húzod, több bot lesz nő; azt viszont sosem cseréli meg, ki kicsoda. Az olyan név, amiből kiderül, ki az illető (Queen, Dave), az is marad. A már játékban lévő bot a következő pályán kapja meg az új hangját. A Career módnak saját férfi–nő aránya van, a Career-beállításokban."
+    "info": "A botok hány százaléka nő. Egy bot sosem vált, és a hangja meg a beszédstílusa is ehhez igazodik. A változások a következő pályától érvényesek. A Career módnak saját beállítása van."
   },
   "talk": {
     "label": "Beszéd vagy gépelés",

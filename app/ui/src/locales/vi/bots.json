@@ -54,7 +54,7 @@
     "women": "Nữ",
     "mix": "{{men}}% nam, {{women}}% nữ",
     "saving": "Đang lưu tỉ lệ nam nữ…",
-    "info": "Bao nhiêu bot là nữ. Mỗi bot là nam hay nữ theo tên của nó, giống nhau ở mọi trận, và giọng nói cùng cách nói chuyện cũng theo đó. Kéo về phía “Nữ” thì nhiều bot là nữ hơn; không bao giờ hoán đổi ai là ai. Cái tên đã nói rõ là ai (Queen, Dave) thì giữ nguyên. Bot đang trong trận sẽ đổi giọng từ map sau. Career có cài đặt nam nữ riêng, trong “Cài đặt Career”."
+    "info": "Bao nhiêu bot là nữ. Một bot không bao giờ đổi, và giọng nói cùng cách nói chuyện cũng khớp theo. Thay đổi áp dụng từ map sau. Career có cài đặt riêng."
   },
   "talk": {
     "label": "Nói hay gõ",
