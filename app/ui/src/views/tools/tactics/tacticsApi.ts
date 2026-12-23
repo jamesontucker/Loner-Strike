@@ -50,6 +50,28 @@ export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?:
 export type SharedPlans = { plans: { side: Side; name: string }[]; throws: number };
 export const loadShared = (map: string) => get<SharedPlans>(`${base(map)}/shared`).then((r) => (Array.isArray(r.plans) ? r : { plans: [], throws: 0 })).catch((): SharedPlans => ({ plans: [], throws: 0 }));
 export const addShared = (map: string) => post<{ ok?: boolean; added?: number; /** left out: the map had no room */ full?: number }>(`${base(map)}/shared/add`);
+/** A built-in playbook's plans and books (tools/tactics.rs builtin). */
+export type BookSet = { plans: Plan[]; books: Book[] };
+/** The map's built-in playbook, read-only: the era playbook (versions pro and main, only its shipped sides) or a
+ *  mode plan book; which plays now by the Bot style (gm_botstyle) the next game starts with, and `own`: the map's own
+ *  file has a plan or playbook line, of either side, so the bots play only that file here (the book is off). */
+export type Builtin = {
+  map: string;
+  kind: "era" | "mode" | "none";
+  style: string;
+  playing: "pro" | "main" | "none" | "mode";
+  plansOff: boolean;
+  own: boolean;
+  /** a Condition Zero map's 1.6 map, whose book it plays */
+  of?: string | null;
+  sides?: Record<Side, boolean>;
+  versions?: Partial<Record<"pro" | "main", BookSet>>;
+  installed?: Record<string, boolean>;
+  mode?: BookSet;
+};
+const NO_BUILTIN: Builtin = { map: "", kind: "none", style: "1", playing: "none", plansOff: false, own: false };
+/** (none when it can't be read: an older app's answer, or no game) */
+export const loadBuiltin = (map: string) => get<Builtin>(`${base(map)}/builtin`).then((r) => (r && typeof r.kind === "string" ? r : NO_BUILTIN)).catch(() => NO_BUILTIN);
 /** How the map's plans did in games ([] when there are none yet). */
 export const loadResults = (map: string) => get<{ results: Result[] }>(`${base(map)}/results`).then((r) => r.results ?? []).catch(() => [] as Result[]);
 /** The map's bomb sites and spawns ([] when they can't be read: the page works without). */

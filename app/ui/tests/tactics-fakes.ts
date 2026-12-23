@@ -99,9 +99,12 @@ function report() {
 }
 
 /** `nav`: "none" a map the bots don't know (no areas), "unnamed" one whose nav has no place names. */
-export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[]; shared?: unknown[]; skipped?: string[]; newer?: boolean; limits?: Record<string, number>; nav?: "none" | "unnamed" } = {}) {
+/** `builtin`: the map's built-in playbook (/api/tools/tactics/<map>/builtin); none: an answer without one. */
+export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?: unknown[]; throws?: unknown[]; shared?: unknown[]; skipped?: string[]; newer?: boolean; limits?: Record<string, number>; nav?: "none" | "unnamed"; builtin?: unknown } = {}) {
   const navKind = more.nav;
   delete more.nav;
+  const builtin = more.builtin ?? {};
+  delete more.builtin;
   const limits = { plans: 64, groups: 4, stops: 12, finish: 6, book: 32, name: 40, ...more.limits };
   delete more.limits;
   const navOf = () => {
@@ -124,6 +127,7 @@ export async function fakeTactics(page: Page, more: { plans?: unknown[]; books?:
     const post = r.request().method() === "POST";
     if (pathname === `/api/tools/tactics/${MAP}`) return r.fulfill({ json: file });
     if (pathname === `/api/tools/tactics/${MAP}/marks`) return r.fulfill({ json: { marks } });
+    if (pathname === `/api/tools/tactics/${MAP}/builtin`) return r.fulfill({ json: builtin });
     if (pathname === `/api/tools/tactics/${MAP}/save`) {
       const body = r.request().postDataJSON() as Saved;
       sent.push(body);

@@ -162,8 +162,90 @@ async fn api_save(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
     json_answer(r)
 }
 
+// ---- the built-in playbooks, read-only ---------------------------------------------------------
+
+/// A Tactics file with plans or a playbook in it: a line whose first word is "plan" or "book" (the brain's
+/// cs_bot_ls_plans.cpp HasPlans). Such a file of the person's turns the built-in book off on that map for both
+/// sides; one with only the throws /savethrow saved leaves it on.
+pub(crate) fn has_plans(text: &str) -> bool {
+    text.lines().any(|l| matches!(l.split_whitespace().next(), Some("plan" | "book")))
+}
+
+/// Which era version the bots play by a bot style (gm_botstyle; gm_humanbots.sma era_books_follow): Locked in (5)
+/// and Gods (7) the pro one, Matchmaking (2) and LAN party (9) the Main one, every other style none
+pub(crate) fn era_version_for(style: &str) -> &'static str {
+    match style.trim() {
+        "5" | "7" => "pro",
+        "2" | "9" => "main",
+        _ => "none",
+    }
+}
+
+fn plans_and_books(t: &Tactics) -> Value {
+    json!({"plans": t.plans, "books": t.books})
+}
+
+/// The built-in playbook of a map, as the game has it beside the map: the era playbook (era.rs: only its proven
+/// sides; `version` "pro" or "main" for only that one) or a mode plan book (modebooks.rs), what plays now (by
+/// the bot style the next game starts with) and whether the person's own file turns it off.
+pub(crate) fn builtin(game: &crate::game::Game, map: &str, version: Option<&str>) -> Value {
+    let game_id = game.dir.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
+    let mode = crate::app_api::current_mode(game);
+    let style = crate::app_api::effective(game, &mode, "gm_botstyle").unwrap_or_else(|| "1".into());
+    let plans_off = crate::app_api::effective(game, &mode, "bot_ls_plans").is_some_and(|v| v.trim() == "0");
+    let own_path = read_path(game, map);
+    let own = std::fs::metadata(&own_path).ok().filter(|m| m.len() <= format::MAX_FILE as u64).and_then(|_| std::fs::read(&own_path).ok()).is_some_and(|b| has_plans(&String::from_utf8_lossy(&b)));
+    let mut v = json!({"map": map, "kind": "none", "style": style, "playing": "none", "plansOff": plans_off, "own": own});
+    if era::proven_maps(&game_id).contains(&map) {
+        let (t, ct) = era::proven_sides(map).unwrap_or((false, false));
+        let mut versions = serde_json::Map::new();
+        let mut installed = serde_json::Map::new();
+        for (suffix, level) in era::LEVELS {
+            let key = if *level == era::PRO { "pro" } else { "main" };
+            installed.insert(key.into(), json!(game.dir.join(era::file_name_for(map, suffix)).is_file()));
+            if version.is_some_and(|w| w != key) {
+                continue;
+            }
+            if let Some(book) = era::proven_text(map, *level).and_then(|text| format::parse(&text).ok()) {
+                versions.insert(key.into(), plans_and_books(&book.0));
+            }
+        }
+        v["kind"] = json!("era");
+        v["of"] = json!(era::cz_map(map).map(|c| c.of));
+        v["sides"] = json!({"t": t, "ct": ct});
+        v["versions"] = Value::Object(versions);
+        v["installed"] = Value::Object(installed);
+        v["playing"] = json!(era_version_for(&style));
+    } else if let Some((_, text)) = modebooks::BOOKS.iter().find(|(m, _)| *m == map) {
+        if let Ok((book, _)) = format::parse(text) {
+            v["kind"] = json!("mode");
+            v["installed"] = json!({"mode": game.dir.join(modebooks::file_name(map)).is_file()});
+            v["mode"] = plans_and_books(&book);
+            v["playing"] = json!("mode");
+        }
+    }
+    v
+}
+
+#[derive(Deserialize)]
+struct BuiltinQ {
+    #[serde(default)]
+    version: Option<String>,
+}
+
+async fn api_builtin(State(st): State<Shared>, Path(name): Path<String>, axum::extract::Query(q): axum::extract::Query<BuiltinQ>) -> Response {
+    let r = match find_map(&st, &name) {
+        Err(f) => Err(f),
+        Ok((game, name)) => {
+            let version = q.version.filter(|w| w == "pro" || w == "main");
+            blocking(move || Ok(builtin(&game, &name, version.as_deref()))).await
+        }
+    };
+    json_answer(r)
+}
+
 pub fn routes() -> Router<Shared> {
-    Router::new().route("/api/tools/tactics/:name", get(api_open)).route("/api/tools/tactics/:name/save", post(api_save))
+    Router::new().route("/api/tools/tactics/:name", get(api_open)).route("/api/tools/tactics/:name/save", post(api_save)).route("/api/tools/tactics/:name/builtin", get(api_builtin))
 }
 
 #[cfg(test)]
@@ -194,6 +276,89 @@ mod tests {
         std::fs::write(&own, "not a tactics file\n").unwrap();
         assert!(save_to(&own, &own, false, body(vec![])).is_err());
         assert_eq!(std::fs::read_to_string(&own).unwrap(), "not a tactics file\n");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The built-in playbooks (tacbuiltin-200): what plays by the bot style, the shipped sides only, and the rule
+    /// that a file of one's own with a plan or book line in it turns the book off on the map (the brain's HasPlans)
+    #[test]
+    fn builtin_books_play_by_bot_style_and_ones_own_plans_turn_them_off() {
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-tactics-builtin-").unwrap();
+        let hl = dir.join("hl");
+        std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
+        let g = crate::game::Game::with_app_dir(&hl, "cstrike", &dir.join("app"));
+        std::fs::create_dir_all(&g.data).unwrap();
+        // nothing saved: Pub server (1), so no book plays
+        let v = builtin(&g, "de_dust2", None);
+        assert_eq!((v["kind"].as_str(), v["playing"].as_str(), v["style"].as_str(), v["own"].as_bool()), (Some("era"), Some("none"), Some("1"), Some(false)), "{v}");
+        assert_eq!(v["sides"], json!({"t": true, "ct": true}));
+        for version in ["pro", "main"] {
+            let plans = v["versions"][version]["plans"].as_array().unwrap();
+            assert!(plans.iter().any(|p| p["side"] == "t") && plans.iter().any(|p| p["side"] == "ct"), "{version}");
+            assert!(!v["versions"][version]["books"].as_array().unwrap().is_empty(), "{version}");
+        }
+        assert_eq!(v["installed"], json!({"pro": false, "main": false}));
+        // by the style the next game starts with
+        for (style, want) in [("2", "main"), ("9", "main"), ("5", "pro"), ("7", "pro"), ("3", "none"), ("0", "none")] {
+            std::fs::write(g.data.join("global.cfg"), format!("gm_botstyle \"{style}\"\n")).unwrap();
+            assert_eq!(builtin(&g, "de_dust2", None)["playing"], want, "{style}");
+        }
+        // only one version asked for
+        let pro = builtin(&g, "de_dust2", Some("pro"));
+        assert!(pro["versions"].get("pro").is_some() && pro["versions"].get("main").is_none());
+        // a side that doesn't ship (de_mirage CT): none of its plans or book
+        let mirage = builtin(&g, "de_mirage", None);
+        assert_eq!(mirage["sides"], json!({"t": true, "ct": false}));
+        for version in ["pro", "main"] {
+            let b = &mirage["versions"][version];
+            assert!(b["plans"].as_array().unwrap().iter().all(|p| p["side"] == "t") && b["books"].as_array().unwrap().iter().all(|x| x["side"] == "t"), "{version}");
+        }
+        // Condition Zero's own versions only in Condition Zero; a map with a mode book; a map with none
+        assert_eq!(builtin(&g, "de_dust2_cz", None)["kind"], "none");
+        let gz = crate::game::Game::with_app_dir(&hl, "czero", &dir.join("app"));
+        let cz = builtin(&gz, "de_dust2_cz", None);
+        assert_eq!((cz["kind"].as_str(), cz["of"].as_str()), (Some("era"), Some("de_dust2")));
+        let hns = builtin(&g, "hns_floppytown", None);
+        assert_eq!(hns["kind"], "mode");
+        assert!(!hns["mode"]["plans"].as_array().unwrap().is_empty());
+        assert_eq!(builtin(&g, "de_nomap", None)["kind"], "none");
+        // one's own file: only saved throws leave the book on; a plan or a playbook line of either side turns it off
+        let own = g.dir.join("maps/de_dust2.lsp");
+        std::fs::write(&own, "lsp 1\nthrow id=1 kind=smoke at=1,2,3 land=4,5,6 name=Mid\n").unwrap();
+        assert_eq!(builtin(&g, "de_dust2", None)["own"], false);
+        std::fs::write(&own, "lsp 1\nplan ct name=Stack B\ngroup 5\nstop 1 2 3\n").unwrap();
+        assert_eq!(builtin(&g, "de_dust2", None)["own"], true);
+        std::fs::write(&own, "lsp 1\nbook t pistol\n").unwrap();
+        assert_eq!(builtin(&g, "de_dust2", None)["own"], true);
+        assert!(!has_plans("lsp 1\n// plan t name=X\n") && has_plans("lsp 1\n  plan t name=X\n"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// "Copy to my plans": a built-in plan, as the page gets it and sends it back, saves into one's own file and
+    /// reads back the very same (every setting, follow-up and `if` line the brain plays by), and needs no saved
+    /// throw the copy couldn't bring
+    #[test]
+    fn a_builtin_plan_copied_into_ones_own_file_reads_back_the_same() {
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-tactics-copy-").unwrap();
+        let own = dir.join("maps").join("de_x.lsp");
+        for map in era::BOOKS.iter().map(|(m, _)| *m).chain(era::CZ_MAPS.iter().map(|c| c.map)) {
+            for (_, level) in era::LEVELS {
+                let Some(text) = era::proven_text(map, *level) else { continue };
+                let (book, _) = format::parse(&text).unwrap();
+                assert!(book.throws.is_empty(), "{map}");
+                for p in &book.plans {
+                    let stops = p.groups.iter().flat_map(|g| g.stops.iter().chain(&g.post));
+                    assert!(stops.flat_map(|s| s.opts.get("throw")).all(|t| !t.contains('#')), "{map} {}: a saved throw", p.name);
+                }
+                // (through JSON, as the page has them)
+                let sent: SaveBody = serde_json::from_value(json!({"plans": book.plans, "books": book.books})).unwrap();
+                let _ = std::fs::remove_file(&own);
+                save_to(&own, &own, false, sent).unwrap_or_else(|e| panic!("{map} {level}: {e}"));
+                let back = read_file(&own).unwrap();
+                assert!(back.skipped.is_empty(), "{map} {level}: {:?}", back.skipped);
+                assert_eq!((back.t.plans, back.t.books), (book.plans, book.books), "{map} {level}");
+            }
+        }
         let _ = std::fs::remove_dir_all(&dir);
     }
 

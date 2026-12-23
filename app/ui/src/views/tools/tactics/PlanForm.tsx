@@ -71,7 +71,7 @@ function More({ children, label, changed }: { children: () => ReactNode; label: 
 const has = (o: Opts, ...keys: string[]) => keys.some((k) => o[k]);
 const opts = (prefix: string, values: string) => values.split(" ").map((v) => [v, tx(`${prefix}.${v}`)] as const);
 
-export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, problems, picked, arm, result, onEdit, onName, onNameDone, onPick, onArm, onDuplicate, onRemove, onNames }: {
+export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, problems, picked, arm, result, onEdit, onName, onNameDone, onPick, onArm, onDuplicate, onRemove, onNames, locked }: {
   map: string;
   plan: Plan;
   /** the side's other plans */
@@ -95,13 +95,15 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
   onRemove: () => void;
   /** the map's nav has no place names: where to add them (Callouts) */
   onNames?: () => void;
+  /** a built-in plan: shown as one's own are, nothing can be changed; this goes above it (what it is, Copy) */
+  locked?: ReactNode;
 }) {
   const set = (key: string, v: string) => onEdit({ ...plan, opts: withOpt(plan.opts, key, v) }, `plan.${key}`);
   const setGroup = (gi: number, g: Group, key?: string) => onEdit({ ...plan, groups: plan.groups.map((x, j) => (j === gi ? g : x)) }, key && `g${gi}.${key}`);
   const bad = problems.find((p) => p.kind !== "noWay");
   const o = plan.opts;
-  return (
-    <aside className="tools-side tc-form" aria-label={tx("planSettings")}>
+  const body = (
+    <>
       <section className="tools-panel">
         <label className="tc-field">
           <span>{tx("planName")}</span>
@@ -139,10 +141,12 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
             </>
           )}
         </More>
-        <div className="row">
-          <button type="button" className="btn small" disabled={!onDuplicate} onClick={onDuplicate}>{tx("duplicate")}</button>
-          <button type="button" className="btn small danger" onClick={onRemove}>{tx("removePlan")}</button>
-        </div>
+        {!locked && (
+          <div className="row">
+            <button type="button" className="btn small" disabled={!onDuplicate} onClick={onDuplicate}>{tx("duplicate")}</button>
+            <button type="button" className="btn small danger" onClick={onRemove}>{tx("removePlan")}</button>
+          </div>
+        )}
       </section>
 
       {plan.groups.map((g, gi) => (
@@ -153,7 +157,7 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
           onRemove={plan.groups.length > 1 ? () => (onPick(null), onArm(null), onEdit(withoutGroup(plan, gi))) : undefined}
         />
       ))}
-      {plan.groups.length >= limits.groups ? (
+      {locked ? null : plan.groups.length >= limits.groups ? (
         <button type="button" className="btn tc-add-group" disabled>{tx("groupsFull", { count: limits.groups })}</button>
       ) : (
         <button
@@ -171,6 +175,12 @@ export function PlanForm({ map, plan, others, limits, saved, nav, placeOf, probl
           {tx("addGroup")}
         </button>
       )}
+    </>
+  );
+  return (
+    <aside className={`tools-side tc-form${locked ? " tc-locked" : ""}`} aria-label={tx("planSettings")}>
+      {locked}
+      {locked ? <fieldset disabled className="tc-locked-set">{body}</fieldset> : body}
     </aside>
   );
 }
