@@ -80,7 +80,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 ### Languages
 - The app in 45 languages, and the game's menus follow
 - Bots chat and take orders in 38 languages, and some come from other countries
-- Voice commands in 10 languages
+- Voice commands in 14 languages
 
 ### Fixes and security
 - Servers no longer crash after a map change, at a Zombie Escape start, or on a broken map navigation file
@@ -183,7 +183,7 @@ The full list:
 - On Windows, and on Linux servers, speech to text runs on the graphics card when there's room on it.
 
 ### The bot brain
-- The 2.0 brain is ReGameDLL ls31zq, for Windows and Linux.
+- The 2.0 brain is ReGameDLL ls31ps, for Windows and Linux.
 - Zombie Escape: zombies get past each other on a ladder and at its foot.
 - Snipers play like snipers: spots of their own on long lanes, waiting for the shot, stepping out of sight on the bolt. A long way off with only an edge of someone showing, a sniper waits for the body or head (blind long shots fell by about two-thirds in our tests, with the same AWP accuracy). The CTs' opening hold moves off the Ts' AWP once it's seen or has hit them.
 - Enemy AWPs: one that's seen, or has killed a teammate, is called out with its place.
