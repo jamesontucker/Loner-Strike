@@ -5,6 +5,7 @@
 // (/api/app/prefs color_vision), so it's the same on this computer and the phone; a copy in
 // localStorage puts it on before the first paint.
 import { useSyncExternalStore } from "react";
+import { tr } from "./i18n";
 
 export const CVD_MODES = ["normal", "deuteranopia", "protanopia", "tritanopia"] as const;
 export type Cvd = (typeof CVD_MODES)[number];
@@ -29,7 +30,7 @@ const PAL: Record<Exclude<Cvd, "normal">, Record<CvdKey, string>> = {
     kill: "#f06060", fall: "#d8ded3", heal: "#2ec4b6", hurt: "#f06060",
   },
 };
-/** Each mode's names for its colors, for legends that name them (English only for now) */
+/** Each mode's colors, for legends that name them: common:cvdColor.<word> in the app's language */
 const WORDS: Record<Exclude<Cvd, "normal">, Record<"good" | "bad" | "mid" | "trap" | "t" | "ct" | "kill" | "fall", string>> = {
   deuteranopia: { good: "blue", bad: "orange", mid: "yellow", trap: "purple", t: "orange", ct: "blue", kill: "orange", fall: "purple" },
   protanopia: { good: "blue", bad: "orange", mid: "yellow", trap: "purple", t: "orange", ct: "blue", kill: "orange", fall: "purple" },
@@ -40,8 +41,12 @@ export const cvdKey = (key: string, mode: Cvd = cvdMode()) => (mode === "normal"
 /** The color words for a "_cvd" text ({{good}}, {{Good}}, {{bad}}, {{t}}, {{ct}}, {{kill}}, ...) */
 export function cvdWords(mode: Cvd = cvdMode()): Record<string, string> {
   if (mode === "normal") return {};
-  const w: Record<string, string> = { ...WORDS[mode] };
-  for (const [k, v] of Object.entries(WORDS[mode])) w[k[0].toUpperCase() + k.slice(1)] = v[0].toUpperCase() + v.slice(1);
+  const w: Record<string, string> = {};
+  for (const [k, v] of Object.entries(WORDS[mode])) {
+    const word = tr(`common:cvdColor.${v}`);
+    w[k] = word;
+    w[k[0].toUpperCase() + k.slice(1)] = word.charAt(0).toLocaleUpperCase() + word.slice(1);
+  }
   return w;
 }
 

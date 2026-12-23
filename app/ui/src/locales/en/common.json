@@ -22,6 +22,17 @@
   "choosePictures": "Choose pictures…",
   "close": "Close",
   "compare": "Compare",
+  "cvdColor": {
+    "blue": "blue",
+    "orange": "orange",
+    "yellow": "yellow",
+    "purple": "purple",
+    "teal": "teal",
+    "red": "red",
+    "pale": "pale",
+    "violet": "violet",
+    "white": "white"
+  },
   "deleteDel": "Delete (Del)",
   "differences": "Differences",
   "downloaded": "Downloaded",
