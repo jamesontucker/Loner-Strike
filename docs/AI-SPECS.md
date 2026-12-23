@@ -11,7 +11,7 @@ Bots › AI & voice) and says what your computer will get.
 | Order understanding (big) | AVX2 processor, 4 threads, 8 GB (estimated) | A graphics card with 2 GB free, or an Apple chip with 16 GB | Only picked where it answers in about a second; else the small one | 1.3 GB |
 | AI Conversation, Light | 4 threads, 8 GB (uses ~1.2-1.6 GB), any 64-bit processor | 8 threads, or a graphics card with ~1 GB to spare (0.2 s a reply) | A reply not ready in time is a written line | 0.55 GB |
 | AI Conversation, Full | 6 cores / 12 threads, 16 GB (uses ~2.7 GB; estimated) | A graphics card with ~2 GB to spare (0.25 s a reply), or 8 cores / 16 threads, 16 GB+ | Slower replies, more written lines: pick Light | 1.3 GB |
-| Bot voices (voice pack) | Any computer | Any computer | Nothing to run | 104 MB |
+| Bot voices (voice pack) | Any computer | Any computer | Nothing to run | 195 MB |
 | Live voice lines | Graphics card with 4 GB (Vulkan), or Apple M chip with 16 GB (estimated) | Graphics card with 6 GB+, or Apple M chip with 16 GB+ | ~5 s a line on a processor: pack lines and typed chat instead; turns itself off if a line takes over 3 s | 2.3 GB |
 | Talk to the bots, Base | AVX2 processor (Intel 2013+, AMD 2015+), 4 threads (estimated) | 8 threads, or any graphics card (Vulkan) | Slower to show what you said; no AVX2: type instead | 0.15 GB |
 | Talk to the bots, Small | 16 threads with AVX2, or a graphics card (Vulkan, ~0.5 GB) | A graphics card (0.1 s a line), or 24 threads | Below 16 threads on the processor ~2 s a line: pick Base | 0.2 GB |

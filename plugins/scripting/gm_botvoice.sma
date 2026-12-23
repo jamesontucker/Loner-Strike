@@ -26,7 +26,9 @@
 // Japanese and Korean; a line in any other language is never made live (it would come out garbled): it's said
 // only when the pack has it (a pack line is a clip of its own words), else typed. A bot that chats in one of
 // the model's languages gets a voice of that language's native cast (voices.ini "native": invented voices of
-// people from there), from the pack's other voices only when the cast has none left that fits.
+// people from there), from the pack's other voices only when the cast has none left that fits. Pack 2f adds
+// native casts for Latvian, Polish, Turkish and Ukrainian (speech-to-text hears them, the model can't say them):
+// a bot that chats in one of those gets one of their voices too, and says the pack's lines in it (the rest typed).
 //
 // The pack: addons/amxmodx/data/gm_botvoice/
 //   voices.ini            name sex age language id [native]   (one voice a line; sex m/f; id 1-9999; native:
@@ -55,8 +57,8 @@
 //   gm_botvoice_say <bot> <line>   a bot says a line from the pack now (tests)
 //   gm_botvoice_reload      re-reads voices.ini, lines.ini, assigned.ini, retired.ini, mic.ini
 //   gm_botvoice_stats [reset]      lines said and typed so far, and why
-//   gm_botvoice_selftest    the age match on made-up packs (before and after the kid and very old voices), PASS or
-//                           FAIL each; the real pack is read again after it
+//   gm_botvoice_selftest    the age match on made-up packs (before and after the kid and very old voices), and pack 2f's
+//                           Latvian, Polish, Turkish and Ukrainian casts, PASS or FAIL each; the real pack is read again after it
 //
 // Ages: a bot's voice fits the age it says in chat (gm_botchat's botchat_age: "im 13", a grandpa gamer's 84): first a
 // voice of its age band (AGE_LO/AGE_HI) near it (NEAR_AGE), then any of its band, then the nearest age there
@@ -121,8 +123,11 @@ native botchat_age(id)
 // a live line's request: "SAY@<ms>\t<voice>\t<lang>\t<line>\n" (~300 bytes with a full line)
 #define LIVE_REQ 400
 
-enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH }
-new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian", "Japanese", "Korean", "Chinese" }
+// the voices' languages (voices.ini's 4th field): the voice model's ten (L_EN..L_ZH: live lines), then the native casts
+// the pack has for speech-to-text languages the model doesn't speak (pack 2f: L_LV..L_UK, pack lines only)
+enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH, L_LV, L_PL, L_TR, L_UK }
+new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian", "Japanese", "Korean", "Chinese",
+	"Latvian", "Polish", "Turkish", "Ukrainian" }
 // gm_people's regions (people.ini order) -> the language a bot from there speaks with friends
 new const REGIONS[][] = { "us","uk","de","se","pl","ru","br","fr","nl","es","au","fi","dk","lv","tr","ua","cn","ro","bg","rs","hr","cz","sk","hu","lt","it","pt","kz","az","uz","vn","id","mn","gr","ee","by","ph","my","tw","jp","kr" }
 // gm_people's ages: kid teen adult old -> the voices' ages that fit (2.0: the kid voices are 12-15 and the very old
@@ -632,12 +637,30 @@ chat_code(const name[], code[], len)
 	copy(code, len, LS_LANG_DIR[clamp(ls_bot_lang(name), 0, LS_LANGS - 1)])
 }
 
+// The voices' language for a bot chat language: the model's (model_lang), or one of the pack's own casts for a language the
+// model doesn't speak (pack 2f: Latvian, Polish, Turkish, Ukrainian; their lines are only ever the pack's clips); -1: none
+voice_lang(const code[])
+{
+	new l = model_lang(code)
+	if (l >= 0)
+		return l
+	if (equali(code, "lv"))
+		return L_LV
+	if (equali(code, "pl"))
+		return L_PL
+	if (equali(code, "tr"))
+		return L_TR
+	if (equali(code, "uk"))
+		return L_UK
+	return -1
+}
+
 // The native cast a bot's voice comes from: its chat language's when the pack has one (-1: none)
 native_cast(const name[])
 {
 	new code[8]
 	chat_code(name, code, charsmax(code))
-	new l = model_lang(code)
+	new l = voice_lang(code)
 	if (l <= L_EN)
 		return -1
 	for (new v; v < g_VCount; v++)
@@ -3335,7 +3358,43 @@ public cmd_selftest()
 	st_live_pause()
 	server_print("[selftest] gm_botvoice: %d passed, %d failed", g_StPass, g_StFail)
 	selftest_ages()
+	selftest_langs()
 	return PLUGIN_HANDLED
+}
+
+// pack 2f's part of gm_botvoice_selftest: the Latvian, Polish, Turkish and Ukrainian casts (pack lines, never live)
+selftest_langs()
+{
+	new pass, fail
+	new const CODE[][] = { "lv", "pl", "tr", "uk" }, NAME[][] = { "Latvian", "Polish", "Turkish", "Ukrainian" }, L[] = { L_LV, L_PL, L_TR, L_UK }
+	for (new i; i < sizeof CODE; i++)
+	{
+		new bool:ok = voice_lang(CODE[i]) == L[i] && model_lang(CODE[i]) < 0 && lang_index(NAME[i]) == L[i] && equal(LANG_NAME[L[i]], NAME[i])
+		if (ok) pass++
+		else fail++
+		server_print("[selftest] %s %s: its own cast (%s in voices.ini), no live lines", ok ? "PASS" : "FAIL", CODE[i], NAME[i])
+	}
+	new bool:ok = voice_lang("de") == L_DE && voice_lang("cs") < 0 && voice_lang("") == L_EN && model_lang("de") == L_DE
+	if (ok) pass++
+	else fail++
+	server_print("[selftest] %s the model's languages as before; Czech has no cast", ok ? "PASS" : "FAIL")
+	// a made-up pack with a Polish and a Turkish cast: their chatters get them, by age
+	g_TestPick = true
+	st_pack(true)
+	st_voice("pl_m27", 0, 27, L_PL, true)
+	st_voice("pl_f24", 1, 24, L_PL, true)
+	st_voice("pl_km14", 0, 14, L_PL, true)
+	st_voice("pl_om80", 0, 80, L_PL, true)
+	st_voice("tr_m29", 0, 29, L_TR, true)
+	st_case(pass, fail, "Polish adult -> the Polish cast (27)", 0, 2, 26, L_EN, L_PL, 27, 27, true)
+	st_case(pass, fail, "Polish woman -> the Polish cast (24)", 1, 2, 30, L_EN, L_PL, 24, 24, true)
+	st_case(pass, fail, "Polish kid -> the Polish cast's kid (14)", 0, 0, 13, L_EN, L_PL, 14, 14, true)
+	st_case(pass, fail, "Polish grandpa -> the Polish cast's very old (80)", 0, 3, 84, L_EN, L_PL, 80, 80, true)
+	st_case(pass, fail, "Turkish adult -> the Turkish cast (29)", 0, 2, 30, L_EN, L_TR, 29, 29, true)
+	st_case(pass, fail, "an English chatter never gets a Polish voice", 0, 2, 27, L_EN, -1, 22, 41, false)
+	g_TestPick = false
+	load_pack()
+	server_print("[selftest] botvoice languages: %d passed, %d failed", pass, fail)
 }
 
 // the 2.0 age groups' part of gm_botvoice_selftest

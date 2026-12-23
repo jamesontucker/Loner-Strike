@@ -25,18 +25,22 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2e (the 2.0 remake): pack 2d with the native casts' made-ahead lines made
+/// The pack this version of the app uses. 2f: pack 2e plus native casts for the speech-to-text languages the voice model
+/// doesn't speak, Latvian, Polish, Turkish and Ukrainian (experiments/bot-voice/langs castspec4.py, voices4/README.md:
+/// invented voices, VoxCPM2 for Polish and Turkish, Piper + Chatterbox voice conversion for Latvian and Ukrainian), with
+/// their languages' most typed bot chat lines, each take heard right by Whisper; they say pack lines only (gm_botvoice
+/// voice_lang), the rest is typed. 2e (the 2.0 remake): pack 2d with the native casts' made-ahead lines made
 /// again from the shipped bot chat (experiments/bot-voice/langs natlines2.py: a line whose words didn't change keeps 2d's
 /// take) and the 2.0 age groups in every voice language: kids of about 12-15 (boys' voices breaking at 13-14) and very
 /// old people of about 75-90 (castspec_ages.py; "native" outside English), with their lines (each take heard right by
 /// Whisper). 2d, before it: pack 2c plus native casts for the languages the voice model speaks (de es fr it ja ko pt
 /// ru zh), voices.ini's 6th field "native". 2c: pack 1 plus 28 lines bots type most (pack2.py, pack2b.py, pack2c.py).
 pub const PACK: PackFile = PackFile {
-    version: "2e",
-    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2e.zip",
-    sha256: "85ca226fd7b4326bf313815fed44c7f714adb7b78a9b759073343efeb33f2379",
-    bytes: 178_839_044,
-    voices: 545,
+    version: "2f",
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2f.zip",
+    sha256: "8811c36a8c245f8cf9184406ca8840719f74b57ff76206aa4954c542e34ee8c0",
+    bytes: 194_952_408,
+    voices: 622,
 };
 
 static RES: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -566,6 +570,11 @@ mod tests {
     #[test]
     fn an_install_on_2d_moves_to_2e() {
         moves_on("2d", "2e");
+    }
+
+    #[test]
+    fn an_install_on_2e_moves_to_2f() {
+        moves_on("2e", "2f");
     }
 
     #[test]

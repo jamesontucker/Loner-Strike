@@ -18,6 +18,17 @@
 /// model_lang): ISO codes. Bot chat in any other language is typed: the model can't say it.
 pub const SPOKEN: [&str; 10] = ["en", "zh", "fr", "de", "it", "ja", "ko", "pt", "ru", "es"];
 
+/// The languages only the pack speaks (pack 2f: native casts for speech-to-text languages the model can't say): a bot
+/// that chats in one gets a voice of its cast and says the pack's lines in it, and types the rest (gm_botvoice voice_lang)
+pub const PACK_SPOKEN: [(&str, &str); 4] = [("lv", "Latvian"), ("pl", "Polish"), ("tr", "Turkish"), ("uk", "Ukrainian")];
+
+/// The languages bots speak aloud on this computer: the model's, and the ones the installed pack has a native cast of
+pub fn spoken_here(natives: &std::collections::HashSet<String>, cast: &[Voice]) -> Vec<&'static str> {
+    let mut out = SPOKEN.to_vec();
+    out.extend(PACK_SPOKEN.iter().filter(|(_, name)| cast.iter().any(|v| v.language == *name && natives.contains(&v.id))).map(|(c, _)| *c));
+    out
+}
+
 pub mod linux;
 pub mod live;
 pub mod micspam;
@@ -168,13 +179,18 @@ pub fn age_band(traits: &str, years: Option<u8>) -> Option<usize> {
     })
 }
 
+/// voices.ini's language for a bot chat language: the model's (spoken_name) or a pack-only cast's (PACK_SPOKEN)
+pub fn cast_name(code: &str) -> Option<&'static str> {
+    spoken_name(code).or_else(|| PACK_SPOKEN.iter().find(|(c, _)| code.eq_ignore_ascii_case(c)).map(|(_, n)| *n))
+}
+
 /// The voices that fit someone (gm_botvoice pick's rule): of their sex ("m" or "f"), of the native cast of the
 /// language they chat in when the pack has one, else of the main cast (which speaks English), and of their
 /// age (age_bands; none in it: the plugin's next reach, 8 years either side). With an age, a very old voice
 /// (very_old()) fits only someone `years` that old, and someone that old gets one of those when the pack has any
 /// (gm_botvoice age_fits: a 45-year-old isn't offered an 84-year-old's voice)
 pub fn fitting<'a>(cast: &'a [Voice], natives: &std::collections::HashSet<String>, sex: &str, lang: &str, age: Option<usize>, years: Option<u8>) -> Vec<&'a Voice> {
-    let spoken = spoken_name(lang).filter(|l| *l != "English");
+    let spoken = cast_name(lang).filter(|l| *l != "English");
     let native_of = |v: &Voice| natives.contains(&v.id) && Some(v.language.as_str()) == spoken;
     let has_native = cast.iter().any(|v| native_of(v));
     let mut all: Vec<&Voice> = cast.iter().filter(|v| v.sex == sex).filter(|v| if has_native { native_of(v) } else { !natives.contains(&v.id) }).collect();
@@ -402,6 +418,15 @@ mod tests {
         assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", None, None)), ["a", "b"]);
         assert_eq!(ids(super::fitting(&cast, &natives, "m", "de", None, None)), ["d"], "a German chatter gets the German cast");
         assert_eq!(ids(super::fitting(&cast, &natives, "m", "pl", None, None)), ["a", "b"], "no Polish cast: the main one");
+        // (pack 2f: a Polish cast, for Polish chatters only)
+        let mut cast_pl = cast.clone();
+        cast_pl.push(v("p", "m", 27, "Polish"));
+        let natives_pl: std::collections::HashSet<String> = ["d".to_string(), "p".to_string()].into();
+        assert_eq!(ids(super::fitting(&cast_pl, &natives_pl, "m", "pl", None, None)), ["p"], "a Polish chatter gets the Polish cast");
+        assert_eq!(ids(super::fitting(&cast_pl, &natives_pl, "m", "en", None, None)), ["a", "b"], "an English chatter never gets it");
+        assert_eq!(ids(super::fitting(&cast_pl, &natives_pl, "m", "tr", None, None)), ["a", "b"], "no Turkish cast: the main one");
+        assert_eq!(super::spoken_here(&natives_pl, &cast_pl).len(), 11, "the model's ten and Polish");
+        assert_eq!(super::spoken_here(&natives, &cast), super::SPOKEN.to_vec());
         assert_eq!(ids(super::fitting(&cast, &natives, "f", "en", None, None)), ["c"]);
         assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", Some(2), Some(30))), ["b"], "an adult: not the teen's voice");
         // (the 2.0 age groups: a kid voice for a kid, a very old voice only for someone very old)
@@ -503,6 +528,11 @@ mod tests {
         assert_eq!(a, b);
         for code in SPOKEN.iter().filter(|c| **c != "en") {
             assert!(plugin.contains(&format!("equali(code, \"{code}\"")), "gm_botvoice's model_lang has no {code}");
+        }
+        // (the pack-only casts: gm_botvoice's voice_lang and LANG_NAME have them, ls-tts doesn't)
+        for (code, name) in PACK_SPOKEN {
+            assert!(plugin.contains(&format!("equali(code, \"{code}\"")) && plugin.contains(&format!("\"{name}\"")), "gm_botvoice has no {code}");
+            assert!(!a.contains(&code), "ls-tts speaks {code}: not a pack-only language");
         }
     }
 
