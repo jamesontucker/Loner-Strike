@@ -20,7 +20,7 @@
     "DICE/madness.wav",
     "DICE/teleport.wav"
    ],
-   "patch_sha256": "5866a78186963504f622cd2bdc01a66fb4addaf7fd4b4158f7891c15a0adbcd7",
+   "patch_sha256": "ac574339eec26c7c5395aeebf225fd81fc9c58029a0ca0d7addc23df12f44d9a",
    "sha256": "95070eafd969c6c85f46808a6a6aa06a7137b7767d438ab847ad15956c2aec83"
   },
   "addons/amxmodx/scripting/dice/dice_items_global.sma": {
@@ -47,7 +47,7 @@
     "sprites/steam1.spr",
     "weapons/headshot2.wav"
    ],
-   "patch_sha256": "04ffa471156bda9f06a3dbefabbc0c31214ed82a8ff2381df905595dd00cf9e9",
+   "patch_sha256": "c7cb01fe85d71208ac7434e7996b60b115d8f85c0c8b8b36765c4a3446df5ffa",
    "sha256": "0dd85889c625c4a56d0836ae22e5d93124f7372966aa0c357ff3dd11aeea6155"
   },
   "addons/amxmodx/scripting/dice/dice_main.sma": {
