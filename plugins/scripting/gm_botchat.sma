@@ -291,7 +291,8 @@ new const THEME_ID[] = { 0, 0, 0, 1, 1, 1, 1, 1, 1,
 	2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3,
 	4, 4, 4, 5, 5, 6, 6, 6, 7, 8, 8, 8 }
 // seconds each theme rests: noscope, lag, hackers, sleep, the map, gear, camping, awp, the old days
-new const Float:THEME_REST[] = { 900.0, 150.0, 240.0, 600.0, 300.0, 600.0, 180.0, 90.0, 900.0 }
+// (lag, hackers and camping longer: a pub's chat is mostly not complaints - owner 2026-12-23)
+new const Float:THEME_REST[] = { 900.0, 420.0, 480.0, 600.0, 300.0, 600.0, 300.0, 90.0, 900.0 }
 new Float:g_ThemeAt[sizeof THEME_REST]
 
 // who's involved, for answering people: the last bot to get a kill, who killed each
@@ -4205,6 +4206,38 @@ bool:harsh_ok(human)
 	return rude_on() && lobby_mood() != 0 && !distressed(human)
 }
 
+// Complaining: lag and reg, hackers, campers, the AWP, getting headshot or wallbanged, tilt, blocking. People do it,
+// but on a pub it's a minority of the chat (owner 2026-12-23: bots complained more than they talked): these come up
+// less (COMPLAIN_SCALE), and once anyone has complained the server's complaints rest a minute or two (half that in a
+// toxic lobby). Answers to people and replies in a chain aren't held back
+#define COMPLAIN_SCALE 0.6
+new Float:g_ComplainRest
+
+bool:complaint_section(const section[])
+{
+	static const C[][] = { "death_headshot", "death_wallbang", "death_reloading", "death_hacker", "death_hvh", "hacker_seen",
+		"tilt", "rage", "ragequit", "whiff", "human_lag", "human_camping", "human_awp", "in_my_way", "blocked", "voice_rage" }
+	for (new i = 0; i < sizeof C; i++)
+		if (equal(section, C[i]))
+			return true
+	return false
+}
+
+// A line that complains: its section, or its theme (lag, hackers, camping)
+bool:complaint_line(const section[], const text[])
+{
+	if (complaint_section(section))
+		return true
+	new t = theme_of(text)
+	return t == 1 || t == 2 || t == 6
+}
+
+complained(Float:now)
+{
+	new Float:rest = random_float(60.0, 120.0)
+	g_ComplainRest = now + (lobby_mood() == 2 ? rest * 0.5 : rest)
+}
+
 want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool:team = false)
 {
 	if (!id || !is_user_connected(id) || !is_user_bot(id) || g_Career || !get_pcvar_num(g_pLevel) || bot_afk(id))
@@ -4218,6 +4251,11 @@ want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool
 		return
 	if (bot_capped(id, now))
 		return
+	new bool:moan = !chain && complaint_section(section)
+	if (moan && now < g_ComplainRest)
+		return
+	if (moan)
+		base *= COMPLAIN_SCALE
 	// at gm_personality 0 this is 0: bots only answer people and say gg. Who the bot is and the
 	// lobby's mood boost rage, tilt and trash talk three times at most
 	new Float:boost = personality() * CHATTY[g_Persona[id]] * g_Chatty[id] * talk_factor(id) * mood_factor(section)
@@ -4250,6 +4288,9 @@ want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool
 		queue(id, other, text, chain, team, delay, section)
 		return
 	}
+	// (a line that turned out to be a complaint - "lag", "hacker" in a death line - rests with the others)
+	if (now < g_ComplainRest && complaint_line(section, text))
+		return
 	offer(id, other, text, section, delay, team)
 }
 
@@ -4297,6 +4338,9 @@ public task_director()
 		{
 			if (g_OfferBid[o] <= 0.0 || !is_user_connected(g_OfferBot[o]))
 				continue
+			// (a second complaint in the same moment: the first one's rest holds it)
+			if (get_gametime() < g_ComplainRest && complaint_line(g_OfferSec[o], g_OfferText[o]))
+				continue
 			new bool:spoke
 			for (new k = 0; k < count; k++)
 				if (g_OfferBot[said[k]] == g_OfferBot[o])
@@ -4313,6 +4357,8 @@ public task_director()
 			delay = (delay < 0.0 ? typing_time(g_OfferText[best]) : delay) + random_float(1.0, 3.0) * float(turn)
 		g_PickLang = g_OfferLang[best]
 		queue(g_OfferBot[best], g_OfferOther[best], g_OfferText[best], 0, g_OfferTeam[best], delay, g_OfferSec[best])
+		if (complaint_line(g_OfferSec[best], g_OfferText[best]))
+			complained(get_gametime())
 		cap_count(get_gametime())
 		g_OfferBid[best] = 0.0
 		said[count++] = best
@@ -5989,7 +6035,8 @@ public ev_newround()
 		g_LastTeam[i] = is_user_connected(i) ? get_user_team(i) : 0
 	// freeze time is when people chat most: the round (a pistol round, an eco, the last
 	// one), small talk, or the usual (gm_botchat 3: most rounds, often two topics)
-	static const FREEZE_PCT[] = { 0, 10, 22, 75 }
+	// (a little more than it was: pubs talk about this and that more than they complain - owner 2026-12-23)
+	static const FREEZE_PCT[] = { 0, 14, 30, 75 }
 	new lv = clamp(get_pcvar_num(g_pLevel), 0, 3)
 	// the mode's own talk at a round's start (a War3 ult ready, "build fast", "freeday pls warden"): a round in three
 	// or so at the usual level, most at Chatty, besides the freeze talk below
@@ -7149,18 +7196,43 @@ persona_quirk(bot, out[], len)
 		"complains about school", "proud camper", "proud camper" }
 	static const QX[][] = { "loves his cat", "always hungry", "sarcastic", "says 1.6 beats source", "talks about his car",
 		"thinks hitboxes are rigged", "tells bad jokes", "chill, goes with anything", "overshares about work", "laughs at everything" }
-	new arch[32]
+	new arch[32], bool:found
 	if (g_PeopleLib)
 		people_arch(bot, arch, charsmax(arch))
-	for (new i = 0; i < sizeof QA && arch[0]; i++)
+	for (new i = 0; i < sizeof QA && arch[0] && !found; i++)
 		if (equal(arch, QA[i]))
 		{
 			copy(out, len, QQ[i])
-			quirk_sex(bot, out, len)
-			return
+			found = true
 		}
-	copy(out, len, QX[(model_hash(bot) / 13) % sizeof QX])
+	if (!found)
+		copy(out, len, QX[(model_hash(bot) / 13) % sizeof QX])
+	// a complainer's habit only shows when there's something to complain about (it just died, it's getting farmed,
+	// its team is getting rolled); the rest of the time it reads as one of the plain ones the model knows, so a
+	// salty bot still chats about this and that (owner 2026-12-23: with AI Conversation they complained more than
+	// they talked - the habit was on every line's card)
+	static const MOAN[][] = { "blames lag", "blames the", "calls everyone a hacker", "tilts fast", "rages", "complains about everything",
+		"hates losing", "threatens to quit", "hitboxes are rigged" }
+	static const CALM[][] = { "sarcastic", "dry one-liners", "chill, goes with anything", "laughs at everything" }
+	for (new i = 0; i < sizeof MOAN; i++)
+		if (contain(out, MOAN[i]) != -1)
+		{
+			if (!bot_sour(bot))
+				copy(out, len, CALM[(model_hash(bot) / 7) % sizeof CALM])
+			break
+		}
 	quirk_sex(bot, out, len)
+}
+
+// Something to complain about right now: died in the last half minute, far more deaths than kills, or the team well behind
+bool:bot_sour(bot)
+{
+	if (!is_user_alive(bot) && get_gametime() - g_DiedAt[bot] < 30.0)
+		return true
+	if (get_user_deaths(bot) >= get_user_frags(bot) + 4)
+		return true
+	new t = get_user_team(bot)
+	return (t == 1 || t == 2) && g_Score[3 - t] - g_Score[t] >= 4
 }
 
 // A woman's habit reads as hers: "loves her cat", "blames herself", "mom sneaking a game in"
@@ -9491,7 +9563,7 @@ public task_dead_talk()
 		return
 	new b = any_dead_bot_on(random_num(1, 2))
 	if (b)
-		want(b, "smalltalk", 0, 0.12, random_float(1.0, 4.0))
+		want(b, "smalltalk", 0, 0.2, random_float(1.0, 4.0))
 }
 
 // A flashbang thrown (it gets its model): who threw it, for "nice flash" when it blinds a teammate
