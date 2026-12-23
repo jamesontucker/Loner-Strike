@@ -910,7 +910,8 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     } else {
         game_for(st, c).ok().and_then(|g| take_recording(&g, &n, &id, false))
     };
-    let so_far = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n)).filter(|o| !o.log.is_empty()).map(|o| {
+    let this_try = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n));
+    let so_far = this_try.clone().filter(|o| !o.log.is_empty()).map(|o| {
         let from = o.resumed_at;
         let mut o = match (&n.so_far, from) {
             (Some(before), r) if r > 0 => night::merge(before, &o, r),
@@ -926,6 +927,9 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     nn.state = if so_far.is_some() || nn.so_far.is_some() { "stopped".into() } else { "next".into() };
     if so_far.is_some() {
         nn.so_far = so_far;
+    } else if let (Some(t), Some(before)) = (&this_try, nn.so_far.as_mut()) {
+        // (a try that stopped before its first round was over: winfix r65b's "1 suggestion, 0 taken")
+        night::keep_calls(before, t);
     }
     nn.note = why;
     let rounds = nn.so_far.as_ref().map(|o| o.log.len());

@@ -114,6 +114,25 @@ test("the result: the coach's map beside his notes, a pin where a note points, t
   expect(errors).toEqual([]);
 });
 
+test("a night that stopped twice: each stop says its try, and every try's calls count (winfix r65b)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ls.career.tab", "result"));
+  const f = fakes("after-match");
+  const w1 = f.view.career.nights.find((n) => n.id === "w1") as Night & { stoplog?: unknown[]; result: { calls?: number[] } };
+  const quit = { kind: "quit", reason: "quit", counts: true, lenient: false, forfeit: false, server: false, text: "You left the game." };
+  // (both stops after round 1: try 1 left after it, try 2 in its own first round)
+  w1.stoplog = [{ ...quit, at: 1765000600, rounds: 1, from_round: 2 }, { ...quit, at: 1765001200, rounds: 1, from_round: 2 }];
+  // (the merged calls, as the app now keeps the second try's: two suggestions, one taken, one overrule)
+  w1.result.calls = [2, 1, 1];
+  const { errors } = await open(page, { section: "career", handle: f.handle });
+  const stops = page.locator(".career-stops li");
+  await expect(stops).toHaveCount(2);
+  await expect(stops.nth(0)).toHaveText("Try 1, after round 1: you left (counted as leaving)");
+  await expect(stops.nth(1)).toHaveText("Try 2, after round 1: you left (counted as leaving)");
+  await expect(page.locator(".career-result")).toContainText("2 suggestions, 1 taken.");
+  await shot(page, "result-two-stops");
+  expect(errors).toEqual([]);
+});
+
 test("with AI Conversation the coach says his notes in his own words, the written note kept under", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.career.tab", "result"));
   const f = fakes("after-match", { talk: true });
