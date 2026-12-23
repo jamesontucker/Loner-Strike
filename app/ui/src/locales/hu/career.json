@@ -1889,7 +1889,7 @@
       "by": "írta:",
       "admin": "admin_Grumpf",
       "anon": "egy kismadár",
-      "none": "Még nincs téma. Akkor indulnak, ha történik valami a ligában: egy csalás miatti óvás, egy átigazolási pletyka.",
+      "none": "Még nincsenek topikok. A fórum a szezon során telik meg: scrimfelhívások, eredmények, kerethírek, klánkereső posztok.",
       "foot": "Powered by vBoard 3.0.1 · Online felhasználók: {{online}} ({{members}} tag, {{guests}} vendég)",
       "titles": {
         "claim": "[{{tag}}] csalók",
@@ -1918,14 +1918,33 @@
         "claim": "Fórumdráma a győzelmed utáni óvásból. Senkinek nem kell posztolnia: az utolsó szó az adminoké.",
         "rumor": "Átigazolási pletyka. A fórum fele ismer valakit, aki ismer valakit.",
         "yours": "A te óvásod ellenük, és amit az adminok mondtak.",
-        "other": "A ligafórumról."
+        "other": "A ligafórumról.",
+        "lfClan": "Valaki klánt keres.",
+        "recruit": "Egy klán játékosokat keres.",
+        "scrim": "Scrimfelhívások: klánok edzőmeccset keresnek.",
+        "poll": "A fórum kedvenc időtöltése: mindenkit rangsorolni.",
+        "config": "Beállítások: sens, rate-ek, célkeresztek, monitorok.",
+        "newbie": "Egy új játékos kérdez. A törzstagok válaszolnak, többnyire.",
+        "server": "Szerverhirdetés.",
+        "mix": "Mix- vagy PUG-est: aki eljön, játszik.",
+        "mapPool": "Panaszok a pályapoolra.",
+        "lan": "LAN-os dumák.",
+        "site": "Egy klán új weboldala.",
+        "sponsor": "Szponzorpletykák a tabella élén.",
+        "promo": "Feljutási találgatások: ki jut fel ebben a szezonban?",
+        "trash": "Trash talk meccs előtt.",
+        "ringer": "Beugró-vád: valaki úgy játszott egy csapatban, hogy nincs a keretben.",
+        "otherResult": "Egy másik ligameccs, kitárgyalva.",
+        "result": "A te meccsed, ahogy a két klán és a törzstagok kitárgyalják.",
+        "roster": "Kerethírek.",
+        "signups": "A liga adminjai a szezon elején."
       },
       "admin": "Ligaadmin",
       "guest": "Vendég",
       "joined": "Csatlakozott: {{when}}",
       "posts": "Hozzászólások: {{n}}",
       "goneTitle": "A téma eltűnt",
-      "gone": "A fórum az utolsó tíz témát őrzi meg. Ez már kiesett közülük.",
+      "gone": "A régi topikok lekerülnek a fórumról. Ez már nincs meg.",
       "back": "Vissza a fórumra"
     },
     "rivals": {
@@ -4290,6 +4309,543 @@
       },
       "yourClaim": {
         "0": "Itt a [{{tag}}]: szerintünk a(z) {{them}} klán csal. Adminok, nézzétek meg, légyszi."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "klánt keresek (rifler)",
+            "post": "klánt keresek. rifler vagyok, 1.3 óta tolom, van mikrofonom és ventem. a legtöbb este 8 után fent vagyok. privát vagy keress ircen"
+          },
+          "1": {
+            "title": "free agent, csapatot keresek",
+            "post": "a régi klánom meghalt (a leader szobafogságot kapott lol). valami félig komolyat keresek. tudok awpzni vagy entryzni, ping 30-40"
+          },
+          "2": {
+            "title": "komoly klánt keresek, 16+",
+            "post": "olyan klánt keresek, ami tényleg megjelenik a meccseken. nem vagyok pubhős, callolom a stratokat és dobok az AWP-snek. xfire a profilban"
+          },
+          "3": {
+            "title": "kell valakinek egy 6. ember?",
+            "post": "hétköznap be tudok ugrani, a dust2, nuke és train smokeokat tudom. inferno nem megy, nem fogok hazudni"
+          },
+          "re": {
+            "0": "írtam privit",
+            "1": "előbb rakj fel egy demót lol",
+            "2": "mennyi a pinged a szerverünkre",
+            "3": "lehet, hogy kell majd egy cserejátékos, gyere be ma este a csatornánkra",
+            "4": "1.3 óta és még mindig klán nélkül? gyanús",
+            "5": "bump, játszottam vele egy mixet, korrekt aim"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] toboroz",
+            "post": "{{clan}} AWP-st keres. 16+, mikrofon kötelező, heti 3 estét bírnod kell. próbajáték a szerverünkön, írj privit"
+          },
+          "1": {
+            "title": "[{{tag}}] 5. embert keres a szezonra",
+            "post": "egy srácot elvesztettünk a barátnője miatt, úgyhogy asap kell valaki. rifler, normális aim, semmi dráma. majdnem minden este scrimelünk"
+          },
+          "2": {
+            "title": "{{clan}}: próbajáték a hétvégén",
+            "post": "nyílt próbajáték szombaton és vasárnap. saját cfg, légy pontos. aki nem jön el a próbajátékra, az ne is próbálkozzon"
+          },
+          "3": {
+            "title": "[{{tag}}] entry fraggert keres",
+            "post": "olyan kell, aki tényleg elsőként megy be. lurkerünk van elég lol. írd meg a korod, a pinged és hogy melyik este érsz rá"
+          },
+          "re": {
+            "0": "írtam privit",
+            "1": "mi a korhatár igazából, 15 vagyok de érett",
+            "2": "hány este az a 3 este",
+            "3": "elvesztették a barátnő miatt, klasszikus",
+            "4": "kell mikrofon, vagy elég, ha gyorsan gépelek",
+            "5": "bump egy jó klánnak, legalább megjelennek"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim ma este 5v5 {{map}}",
+            "post": "[{{tag}}] scrimet keres ma 21-re, 5v5 {{map}}, a mi szerverünk, hltv megy. aki elsőnek válaszol, azé"
+          },
+          "1": {
+            "title": "[{{tag}}] scrimeket keres a héten",
+            "post": "scrimeket keresünk bármelyik estére ezen a héten. pályák: {{map}} és {{map2}}, más is mehet. adjatok hozzá ircen"
+          },
+          "2": {
+            "title": "MOST kell egy scrim",
+            "post": "5 ember megvan, szerver kész, {{map}}. valaki? akár egy mix is jó, csak 5 ember kell"
+          },
+          "3": {
+            "title": "[{{tag}}] scrim-beosztás",
+            "post": "scrimeket foglalunk a következő két hétre. hétfő, szerda és csütörtök szabad. inkább {{map2}}, késsel az oldalakért"
+          },
+          "re": {
+            "0": "benne vagyunk, megyünk a csatornátokra",
+            "1": "mi az ip",
+            "2": "22-re jó, 21-re nem",
+            "3": "ff be vagy ki?",
+            "4": "játszunk, de {{map}} nem. bármi, csak {{map}} ne",
+            "5": "múlt héten scrimeltünk velük, rendes srácok, de a szerver laggol kicsit"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "{{league}}: ki most a legjobb csapat?",
+            "post": "csak őszinte válaszok, a saját klánodra ne szavazz"
+          },
+          "1": {
+            "title": "power ranking, mehet",
+            "post": "írjátok be a top 3-atokat erre a szezonra ({{league}}). kezdem: 1. {{top}}, a többiek a 2. helyért harcolnak"
+          },
+          "2": {
+            "title": "szavazás: ki nyeri a szezont? ({{league}})",
+            "post": "szavazni a topikban, pénteken összeszámolom. semmi multi account [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, meg se közelíti senki",
+            "1": "lanon {{pick}}, neten valaki más",
+            "2": "{{pick}}, ha megjelenik az AWP-sük",
+            "3": "mindenki azt mondja, {{top}}, de még egy jó csapattal se játszottak",
+            "4": "{{pick}}. ez a topik értelmetlen, ott a tabella",
+            "5": "sötét ló: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "írjátok be a senseteket",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. alacsony sens vagy menj haza"
+          },
+          "1": {
+            "title": "rates topik (olvasd el, mielőtt megkérdezed, miért laggolsz)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. ha 56k-n vagy, rate 4500 és imádkozz"
+          },
+          "2": {
+            "title": "legjobb célkereszt szín?",
+            "post": "2 éve a zöld alapot használom. a ciánon gondolkodom. számít ez, vagy csak fejben dől el"
+          },
+          "3": {
+            "title": "CRT vagy LCD cs-hez?",
+            "post": "apám LCD-t akar venni. tényleg akkora szám a 100hz egy CRT-n, vagy ez csak mítosz"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. soha nem váltok",
+            "1": "cl_updaterate 101 56k-n lol sok sikert",
+            "2": "CRT. az LCD-k szellemképesek, mint az állat, messzire semmit nem látsz",
+            "3": "a high sens játékosok mind pubhősök, cáfoljatok meg",
+            "4": "{{sens}}, m_filter 0, gyorsítás nélkül. szívesen",
+            "5": "a célkereszt színe nem számít, a kéz igen"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "hogy tudnék jobban célozni??",
+            "post": "mindenki leöl a ligában ({{league}}), még pubokon is. van valami tipp? fy_iceworldön gyakorlok"
+          },
+          "1": {
+            "title": "noob kérdés: mi az a 'lo3'",
+            "post": "meccs előtt mindenki beírja, hogy lo3, és a szerver 3-szor újraindul. miért"
+          },
+          "2": {
+            "title": "hogy van nektek ilyen alacsony pingetek",
+            "post": "minden szerveren 80-120 a pingem. az adsl-em a hibás vagy a gép. van egy 56k tartalékban lol"
+          },
+          "3": {
+            "title": "bugos a guggolós ugrás?",
+            "post": "néha felérek a ládára dust2 közepén, néha nem. a szerver vagy én"
+          },
+          "re": {
+            "0": "deathmatch szerverek + aim pályák minden nap. nincs rövidítés",
+            "1": "lo3 = live on 3. újraindul, hogy mindenki ready legyen. üdv :)",
+            "2": "te vagy az",
+            "3": "van keresés gomb",
+            "4": "kapcsold ki a kazaát játék közben",
+            "5": "legyetek kedvesek az újjal, mindenki volt egyszer rossz. kivéve engem"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "olcsó {{slots}} slotos szerverek klánoknak",
+            "post": "{{slots}} slot, 100 tick, hltv slot az árban. havi {{price}}. írj privit egy ingyen próbahétért"
+          },
+          "1": {
+            "title": "[{{tag}}] publikus szerver fent van",
+            "post": "gyertek játszani a {{slots}} slotos pubunkra, 24/7 {{map}}, adminok szinte minden este, awp-kurvák kíméljenek"
+          },
+          "2": {
+            "title": "kiadó szerver, adminért kérdezz",
+            "post": "kiadjuk a {{slots}} slotos gépünket hétköznap estékre, havi {{price}}, ftp hozzáférés, hltv. igazi szerverteremben van, nem a pincémben"
+          },
+          "re": {
+            "0": "megpingeltem, innen 35. nice",
+            "1": "{{price}} lehúzás, én a felét fizetem",
+            "2": "van rajta hltv a meccsekhez",
+            "3": "kapok admint, ha támogatom",
+            "4": "tegnap este játszottam rajta, 23 körül durva choke volt"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix ma 21-kor",
+            "post": "mix a szerverünkön ma este, még 6 ember kell. {{map}} és ami nyer a szavazáson. semmi smurf, semmi pubhős"
+          },
+          "1": {
+            "title": "PUG-est csütörtökön",
+            "post": "heti pug, kapitányok választanak, a csapatok 21-re összeállnak. iratkozz fel a topikban"
+          },
+          "2": {
+            "title": "késő esti mix valaki?",
+            "post": "nem tudok aludni, fent a szerver, {{map}}. gyertek"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1, ha nem {{map}}",
+            "2": "+1, hozom az öcsémet",
+            "3": "nem megy, holnap suli",
+            "4": "a múltkori mix egy óráig 4v6 volt, szervezzétek jobban pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "miért van még mindig {{map}} a poolban",
+            "post": "a valaha készült legjobban CT-s pálya. ki vele, {{map2}} vissza"
+          },
+          "1": {
+            "title": "pályapool a következő szezonra",
+            "post": "adminok, légyszi, több {{map2}}, kevesebb {{map}}. mindannyian tudjuk, hogy a dust2 úgyis megnyerné a szavazást"
+          },
+          "2": {
+            "title": "{{map}} el van rontva, és ezt mindenki tudja",
+            "post": "mindenhol boost spotok, egy smoke megállít egy egész csapatot. ki pickeli ezt"
+          },
+          "re": {
+            "0": "{{map}} rendben van, a csapatotok csak nem tud executeolni",
+            "1": "{{map2}} rosszabb, és ezt te is tudod",
+            "2": "egész szezonban dust2, probléma megoldva",
+            "3": "sosem fogják megváltoztatni, az adminoknak nincs idejük",
+            "4": "+1 {{map}} ki",
+            "5": "tanuld meg a smokeokat"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN-parti ezen a szombaton",
+            "post": "a pincénkben, 12 hely, saját gép és elosztó kell. anyu pogácsát süt"
+          },
+          "1": {
+            "title": "megy valaki a nagy LAN-ra jövő hónapban?",
+            "post": "gondolkodunk, hogy lemegyünk a klánnal. ki cipeli a CRT-ket, én többet nem"
+          },
+          "2": {
+            "title": "netkávézós verseny",
+            "post": "a belvárosi netkávézó 5v5 versenyt rendez, $10 nevezési díj, a győztes videókártyát kap. ki jön"
+          },
+          "re": {
+            "0": "hozom a 19 colos CRT-met, két ember kell a cipeléshez",
+            "1": "pogácsa = jövök",
+            "2": "a múltkori LAN-on valaki a döntőben átesett a switchen",
+            "3": "a szüleim azt mondták, talán, vagyis nem",
+            "4": "LAN-on derül ki, ki a tényleg jó"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] fent az új oldal!",
+            "post": "{{clan}} végre igazi oldalt kapott. hírek, keret, demók. írjatok a vendégkönyvbe, a flame törölve lesz"
+          },
+          "1": {
+            "title": "nézzétek meg az új dizájnunkat",
+            "post": "az egész hétvége ráment a [{{tag}}] oldalra. flash intro hamarosan. mondjátok, mit gondoltok (legyetek kedvesek)"
+          },
+          "2": {
+            "title": "[{{tag}}] oldal költözött",
+            "post": "tárhelyet váltottunk, a régi meghalt. frissítsétek a könyvjelzőket, és tegyetek ki minket a linkoldalatokra"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "szép az oldal, de a zene magától indul",
+            "2": "beírtam a vendégkönyvbe",
+            "3": "a geocities telefonált",
+            "4": "linkeljetek vissza, és kirakunk titeket"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] szponzort kapott?",
+            "post": "azt hallottam, {{sClan}} tárgyal egy helyi számítógépbolttal. ingyen egérpad és póló legalább. jó nekik"
+          },
+          "1": {
+            "title": "szponzorpletyka",
+            "post": "állítólag [{{sTag}}] kap egy hardverszponzort, ha idén feljutnak. tud valaki többet"
+          },
+          "2": {
+            "title": "hogy lehet egyáltalán szponzort szerezni",
+            "post": "[{{sTag}}] állítólag már szerzett egyet. csak írsz cégeknek e-mailt, vagy hogy megy ez"
+          },
+          "re": {
+            "0": "ez egy 10%-os kupon, nyugi",
+            "1": "ebben a ligában az ingyen headset már szponzornak számít lol",
+            "2": "megérdemlik, gratula nekik",
+            "3": "most figyeljétek, jövő héten kikapnak",
+            "4": "a nagybátyámnak van egy számítógépboltja, akartok egy Feri nevű fazont szponzornak"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "feljut [{{usTag}}]?",
+            "post": "{{us}} jól néz ki ebben a szezonban. feljutnak ide: {{up}}, vagy a rájátszásban elszúrják?"
+          },
+          "1": {
+            "title": "ki jut fel idén? ({{up}})",
+            "post": "[{{usTag}}] és {{other}} tűnnek esélyesnek. van még valakinek esélye?"
+          },
+          "2": {
+            "title": "[{{usTag}}] jövőre már itt: {{up}}?",
+            "post": "ha így folytatják, innen eltűnnek. találkozunk itt: {{up}}"
+          },
+          "re": {
+            "0": "elszúrják. mindig",
+            "1": "fent szét fogják szedni őket ({{up}}), óriási a különbség",
+            "2": "ezek tényleg jók, láttam az utolsó meccsüket hltv-n",
+            "3": "a rájátszás egy másik játék",
+            "4": "jussatok már fel, hogy nekünk is legyen esélyünk"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] jövő héten",
+            "post": "ingyen győzelem. talizunk a szerveren, hozzatok zsepit"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] tipp",
+            "post": "{{win}}-3. és a 3 is eco kör, amit poénból elengedünk"
+          },
+          "2": {
+            "title": "{{us}} túl van értékelve",
+            "post": "még senkit nem vertek meg. majd meglátjuk, mi lesz, ha egy igazi csapattal játszanak"
+          },
+          "3": {
+            "title": "üzenet [{{usTag}}] számára",
+            "post": "a szerveretek pingje vicc, és az AWP-sotok is. jövő héten találkozunk"
+          },
+          "re": {
+            "0": "nagy szavak egy olyan csapattól, ami múlt héten kikapott egy mixtől",
+            "1": "csináljatok screenshotot erről a topikról",
+            "2": "és ezért nem posztolunk meccs előtt",
+            "3": "lol kezdődik",
+            "4": "[{{usTag}}] ezt a fórumot el se olvassa",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] beugróval játszott",
+            "post": "tegnap este az ötödik emberük nem volt a keretükben. magasabb osztályban játszik, mindenki tudja. adminok?"
+          },
+          "1": {
+            "title": "beugrók a ligában? ({{league}})",
+            "post": "[{{fwTag}}] eljött egy olyan sráccal, akit még soha senki nem látott, és 30 fraget vert ránk. persze."
+          },
+          "2": {
+            "title": "{{fw}}: keretellenőrzést pls",
+            "post": "adminok, meg tudnátok nézni, ki játszott [{{fwTag}}] színeiben ellenünk? új név, beteg aim, „csak egy haver”. aha"
+          },
+          "re": {
+            "0": "vagy csak kikaptatok lol",
+            "1": "az unokatesója volt, új",
+            "2": "rakd fel a demót, vagy ne sírj",
+            "3": "az adminok úgyse néznek meg semmit",
+            "4": "úgy tűnik, minden csapatnak van beugrója, ami megver titeket"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}], pálya: {{fmap}}. jó meccsek, kösz, hogy időben jöttetek"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}}, {{fmap}}",
+            "post": "{{fws}}-{{fls}}. az AWP-sünk lángolt, a demók később fent lesznek az oldalunkon"
+          },
+          "2": {
+            "title": "demó: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "fent a demó, {{fmap}}. páran kérdeztétek, hogyan csináljuk a B executeokat, tessék"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, visszavágó?",
+            "2": "{{fmap}} úgyis pénzfeldobás",
+            "3": "nice, láttam hltv-n",
+            "4": "vicc volt az eco körük"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}}, {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] meg sem jelent, ellenfél: [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] feladta, ellenfél: [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} lángolt ({{map}}), kösz a meccseket",
+            "1": "{{ws}}-{{ls}}, jó meccs. kösz mindenkinek, aki nézte",
+            "2": "gg wp. {{map}} mostantól a mi pályánk, sorry not sorry",
+            "3": "jó meccsek [{{lTag}}], szorosabb volt, mint az eredmény. demó az oldalunkon",
+            "4": "{{star}} vitt a hátán, mi többiek csak néztük. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, döntetlen. senki nem örül, azért gg",
+            "1": "döntetlen, {{map}}. visszavágó scrimként, bármikor"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] nem jelent meg. Játék nélküli győzelem: [{{wTag}}]. A szabály az szabály.",
+            "1": "Admin: [{{lTag}}] 15 perc után sem jelent meg. A győzelmet [{{wTag}}] kapja."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] a meccs közepén kilépett. Ez feladásnak számít, [{{wTag}}] nyer.",
+            "1": "Admin: [{{lTag}}] nem fejezte be a meccset. Játék nélküli győzelem: [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "megmondtam, hogy {{map}} a miénk",
+              "3": "{{star}} MVP",
+              "4": "jó meccs, az entrytek idegesítő volt lol",
+              "5": "következő."
+            },
+            "gg": {
+              "0": "gg wp, megérdemeltétek",
+              "1": "gg, a visszavágón elkapunk",
+              "2": "gg. az eco köreink buktak minket",
+              "3": "gg, {{star}} hihetetlen volt"
+            },
+            "salty": {
+              "0": "lag. a szerveretek a pincében van",
+              "1": "gg, vagy mi. 2 cserével játszottunk",
+              "2": "a fele csapat 56k-n volt, nem számít",
+              "3": "szép kempelés",
+              "4": "{{map}} egy vicc pálya, visszavágót egy rendes pályán"
+            },
+            "crowd": {
+              "0": "hltv-n néztem, az a pisztolykör beteg volt",
+              "1": "szoros, gg mindkettőnek",
+              "2": "lol az eredmény",
+              "3": "demó? látni akarom azt a clutch-ot",
+              "4": "[{{wTag}}] erősnek tűnik ebben a szezonban",
+              "5": "hol volt ez a lelkesedés a múlt szezonban"
+            },
+            "streakWon": {
+              "0": "[{{sTag}}]: {{streak}} győzelem zsinórban. valaki állítsa meg őket",
+              "1": "[{{sTag}}] {{streak}} meccses győzelmi szériában, ki a következő",
+              "2": "{{streak}} zsinórban. tényleg jók lettek?"
+            },
+            "streakLost": {
+              "0": "[{{sTag}}]: {{streak}} vereség zsinórban, kemény szezon",
+              "1": "[{{sTag}}] mostanában semmit nem tud nyerni"
+            },
+            "ringer": {
+              "0": "ki az a {{star}}? soha nem láttam ezt a nevet ebben a ligában ({{league}}). beugró much",
+              "1": "szép beugró",
+              "2": "{{star}} biztos nem smurf egy magasabb osztályból, persze"
+            },
+            "free": {
+              "0": "pont 21-kor fent voltunk a szerveren. ingyen győzelem, gondolom",
+              "1": "20 percet vártunk a semmiért",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "lehalt a szerverünk, és halasztást kértünk. nézd meg a privátjaidat, admin",
+              "1": "a csapat felénél elment az áram, meccs előtt kiírtuk",
+              "2": "5 percet se tudtak várni. stílusos"
+            },
+            "sorry": {
+              "0": "bocs srácok, nem jött össze 5 ember. visszavágó scrimként?",
+              "1": "a mi hibánk. nem lesz több ilyen",
+              "2": "közbejött az élet, bocs [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: A játék nélküli vereség érvényes marad. Halasztási kérelmet 24 órával előtte kell beadni, benne van a szabályzatban.",
+              "1": "Admin: Lezárva. Privátban folytassátok."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] üdvözli: {{name}}",
+              "post": "üdvözöljétek {{us}} új tagját: {{name}}. jól ment a próbajáték, jövő héten az első meccs"
+            },
+            "1": {
+              "title": "keretfrissítés: {{name}} új klánja [{{usTag}}]",
+              "post": "{{name}} bent van. kellett valaki, aki beszél venten, most van valakink, aki sosem hallgat el"
+            },
+            "2": {
+              "title": "új tag",
+              "post": "[{{usTag}}] leigazolta: {{name}}. scrimek jöhetnek"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} elhagyja: [{{usTag}}]",
+              "post": "{{name}} már nincs velünk. semmi dráma, sok sikert"
+            },
+            "1": {
+              "title": "keretváltozás",
+              "post": "{{name}} és [{{usTag}}] útjai elváltak. keresünk valakit a helyére"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "új klán: {{us}} [{{usTag}}]",
+              "post": "sziasztok, újak vagyunk a ligában ({{league}}): {{names}}. majdnem minden este scrimelünk, adjatok hozzá ircen"
+            },
+            "1": {
+              "title": "itt van [{{usTag}}]",
+              "post": "{{us}} most alakult. keret: {{names}}. legyetek velünk kíméletesek (ne legyetek)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "üdv",
+              "1": "jó igazolás",
+              "2": "gl ebben a szezonban",
+              "3": "ki? sose hallottam róla"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "merre tovább?",
+              "2": "ez várható volt"
+            },
+            "newClan": {
+              "0": "üdv a ligában ({{league}})",
+              "1": "scrimeljetek velünk valamikor",
+              "2": "még egy új klán, király. talizunk a szerveren"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: kint az új szezon menetrendje",
+            "post": "Kint a menetrend. MR{{mr}}, 5v5, 15 perc után a meg nem jelenés játék nélküli vereség, demók kérésre. glhf mindenkinek"
+          },
+          "1": {
+            "title": "{{league}}: indul a szezon",
+            "post": "A párosítások kint vannak. A meccsszervereken legyen HLTV slot. Kérdezés előtt olvassátok el a szabályzat-topikot."
+          },
+          "2": {
+            "title": "szezonszabályok + menetrend",
+            "post": "Ugyanazok a szabályok, mint a múlt szezonban: MR{{mr}}, késsel az oldalakért, ff be, scriptek tilosak. Az eredményeket ebben a fórumban jelentsétek."
+          },
+          "re": {
+            "0": "glhf mindenkinek",
+            "1": "megváltoztathatjuk a klánjelzésünket szezon közben?",
+            "2": "mikor kezdődik a rájátszás",
+            "3": "{{map}} az 1. héten, nice",
+            "4": "kinek van még meg a klánja a múlt szezonból lol"
+          }
+        }
       }
     },
     "news": {
