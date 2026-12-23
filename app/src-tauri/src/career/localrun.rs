@@ -815,8 +815,11 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
         for s in said.iter().filter(|s| s.round < 0) {
             // (said back by the play's own name, never lowercased words: winfix r65b "css pistol 2 2 1")
             assert!(heard.iter().any(|h| h.contains("isn't live yet") && h.contains(&format!("({})", s.plan))), "{label}: the answer before live didn't name {:?} as it is: {heard:?}", s.plan);
-            let first = plan_picks_why(&logs(out, "hl_")).into_iter().find(|p| p.1 == s.plan);
-            assert!(first.as_ref().is_some_and(|p| p.2 == "called"), "{label}: the suggestion from before live ({:?}) wasn't run as called: {first:?}", s.plan);
+            // (run in the first live round: picked as called, or the caller's own pick for it already and his "ok" -
+            // the clan's first picks, the round's book pick and the call; a restart keeps it)
+            let ct = std::fs::read_to_string(out.join(night::MATCH_FILE)).unwrap_or_default().lines().any(|l| l.trim() == "side0=CT");
+            let first: Vec<(String, String, String)> = plan_picks_why(&logs(out, "hl_")).into_iter().filter(|p| p.0 == if ct { "CT" } else { "T" }).take(3).collect();
+            assert!(first.iter().any(|p| p.1 == s.plan && (p.2 == "called" || p.2.starts_with("book") || p.2 == "kept")), "{label}: the suggestion from before live ({:?}) wasn't run in the first live round: {first:?}", s.plan);
             let by = chat_as(out, &caller);
             assert!(heard.iter().any(|h| by.iter().any(|b| h.contains(&format!("{b}ok {}", s.plan)))), "{label}: the caller's answer to the suggestion from before live wasn't shown ({by:?}): {heard:?}");
         }
