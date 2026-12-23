@@ -2698,7 +2698,7 @@
     "goals": {
       "win": {
         "label": "Lyderiai.",
-        "text": "Lūkesčiai: laimėti lygą."
+        "text": "Lūkesčiai: laimėti atkrintamąsias."
       },
       "playoffs": {
         "label": "Lentelės vidurys.",
@@ -3438,7 +3438,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open – žemiausia lyga. Laimėk savo divizioną ir kilk aukštyn: Open, Main, Premier, Invite."
+      "text": "Open – žemiausia lyga. Laimėk savo lygos atkrintamąsias ir kilk aukštyn (pirmos vietos lentelėje neužtenka): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "sudėčių užrakinimas",

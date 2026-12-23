@@ -2653,7 +2653,7 @@
     "goals": {
       "win": {
         "label": "Đội top đầu.",
-        "text": "Kỳ vọng: vô địch giải."
+        "text": "Kỳ vọng: vô địch vòng playoff."
       },
       "playoffs": {
         "label": "Giữa bảng xếp hạng.",
@@ -3361,7 +3361,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open là hạng thấp nhất. Đứng đầu hạng đấu của bạn để lên hạng: Open, Main, Premier, Invite."
+      "text": "Open là hạng thấp nhất. Vô địch vòng playoff của giải để lên hạng (đứng đầu bảng xếp hạng là chưa đủ): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "khóa đội hình",

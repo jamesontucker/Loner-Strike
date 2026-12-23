@@ -2653,7 +2653,7 @@
     "goals": {
       "win": {
         "label": "Pasukan teratas.",
-        "text": "Harapan: juara liga."
+        "text": "Harapan: menang playoff."
       },
       "playoffs": {
         "label": "Pertengahan jadual.",
@@ -3361,7 +3361,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ialah liga paling bawah. Jadi juara divisyen anda untuk naik: Open, Main, Premier, Invite."
+      "text": "Open ialah liga paling bawah. Menangi playoff liga anda untuk naik (mendahului jadual tidak cukup): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "kunci roster",

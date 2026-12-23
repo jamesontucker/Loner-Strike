@@ -2698,7 +2698,7 @@
     "goals": {
       "win": {
         "label": "Špička.",
-        "text": "Očekávání: vyhrát ligu."
+        "text": "Očekávání: vyhrát play-off."
       },
       "playoffs": {
         "label": "Střed tabulky.",
@@ -3438,7 +3438,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open je nejnižší liga. Vyhraj svou divizi a postoupíš: Open, Main, Premier, Invite."
+      "text": "Open je nejnižší liga. Vyhraj play-off své ligy a postoupíš (první místo v tabulce nestačí): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "uzávěrka soupisek",

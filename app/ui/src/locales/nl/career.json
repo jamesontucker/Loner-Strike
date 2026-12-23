@@ -2675,7 +2675,7 @@
     "goals": {
       "win": {
         "label": "Topteam.",
-        "text": "Verwachting: de competitie winnen."
+        "text": "Verwachting: de play-offs winnen."
       },
       "playoffs": {
         "label": "Middenmoter.",
@@ -3399,7 +3399,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open is de laagste competitie. Win je divisie om te promoveren: Open, Main, Premier, Invite."
+      "text": "Open is de laagste competitie. Win de play-offs van je competitie om te promoveren (bovenaan de stand is niet genoeg): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "transferstop",

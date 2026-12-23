@@ -2652,7 +2652,7 @@
     "goals": {
       "win": {
         "label": "상위권 팀.",
-        "text": "기대치: 리그 우승."
+        "text": "기대치: 플레이오프 우승."
       },
       "playoffs": {
         "label": "중위권.",
@@ -3360,7 +3360,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open은 가장 아래 리그예요. 디비전에서 우승하면 올라가요: Open, Main, Premier, Invite."
+      "text": "Open은 가장 아래 리그예요. 리그 플레이오프에서 우승하면 올라가요(순위표 1위만으로는 안 돼요): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "로스터 마감",

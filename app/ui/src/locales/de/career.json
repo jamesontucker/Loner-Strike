@@ -2675,7 +2675,7 @@
     "goals": {
       "win": {
         "label": "Spitzenteam.",
-        "text": "Erwartung: die Liga gewinnen."
+        "text": "Erwartung: die Playoffs gewinnen."
       },
       "playoffs": {
         "label": "Tabellenmitte.",
@@ -3399,7 +3399,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ist die unterste Liga. Gewinn deine Division, um aufzusteigen: Open, Main, Premier, Invite."
+      "text": "Open ist die unterste Liga. Gewinn die Playoffs deiner Liga, um aufzusteigen (Platz eins in der Tabelle reicht nicht): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "Kadersperre",

@@ -2652,7 +2652,7 @@
     "goals": {
       "win": {
         "label": "Tim papan atas.",
-        "text": "Target: juara liga."
+        "text": "Target: juara playoff."
       },
       "playoffs": {
         "label": "Tengah klasemen.",
@@ -3360,7 +3360,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open adalah liga paling bawah. Juarai divisimu untuk naik: Open, Main, Premier, Invite."
+      "text": "Open adalah liga paling bawah. Juarai playoff ligamu untuk naik (puncak klasemen saja tidak cukup): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "kunci roster",

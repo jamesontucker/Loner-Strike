@@ -2676,7 +2676,7 @@
     "goals": {
       "win": {
         "label": "Équipe de tête.",
-        "text": "Objectif : gagner la ligue."
+        "text": "Objectif : gagner les playoffs."
       },
       "playoffs": {
         "label": "Milieu de classement.",
@@ -3400,7 +3400,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "L'Open, c'est la ligue du bas. Gagne ta division pour monter : Open, Main, Premier, Invite."
+      "text": "L'Open, c'est la ligue du bas. Gagne les playoffs de ta ligue pour monter (finir premier du classement ne suffit pas) : Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "gel du roster",

@@ -2676,7 +2676,7 @@
     "goals": {
       "win": {
         "label": "Top team.",
-        "text": "Inaasahan: manalo sa liga."
+        "text": "Inaasahan: manalo sa playoffs."
       },
       "playoffs": {
         "label": "Gitna ng standings.",
@@ -3400,7 +3400,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ang pinakamababang liga. Manalo sa division mo para umakyat: Open, Main, Premier, Invite."
+      "text": "Open ang pinakamababang liga. Manalo sa playoffs ng liga mo para umakyat (hindi sapat ang manguna sa table): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "roster lock",

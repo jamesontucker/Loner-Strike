@@ -2675,7 +2675,7 @@
     "goals": {
       "win": {
         "label": "Equipa de topo.",
-        "text": "Objetivo: ganhar a liga."
+        "text": "Objetivo: ganhar os playoffs."
       },
       "playoffs": {
         "label": "Meio da tabela.",
@@ -3399,7 +3399,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "A Open é a liga mais baixa. Ganha a tua divisão para subir: Open, Main, Premier, Invite."
+      "text": "A Open é a liga mais baixa. Ganha os playoffs da tua liga para subir (o primeiro lugar na tabela não chega): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "fecho do plantel",

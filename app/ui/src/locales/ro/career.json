@@ -2699,7 +2699,7 @@
     "goals": {
       "win": {
         "label": "Echipă de top.",
-        "text": "Așteptări: câștigă liga."
+        "text": "Așteptări: câștigă playoff-ul."
       },
       "playoffs": {
         "label": "Mijlocul clasamentului.",
@@ -3439,7 +3439,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open e liga de jos. Câștigă-ți divizia ca să urci: Open, Main, Premier, Invite."
+      "text": "Open e liga de jos. Câștigă playoff-ul ligii tale ca să urci (locul întâi în clasament nu ajunge): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "blocarea rosterului",

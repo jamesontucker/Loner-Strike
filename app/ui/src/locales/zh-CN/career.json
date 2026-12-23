@@ -2652,7 +2652,7 @@
     "goals": {
       "win": {
         "label": "强队。",
-        "text": "期望：拿下联赛冠军。"
+        "text": "期望：拿下季后赛冠军。"
       },
       "playoffs": {
         "label": "中游战队。",
@@ -3360,7 +3360,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open 是最低一级联赛。拿下你所在级别的冠军就能升级：Open、Main、Premier、Invite。"
+      "text": "Open 是最低一级联赛。拿下所在联赛的季后赛冠军才能升级（积分榜第一还不够）：Open、Main、Premier、Invite。"
     },
     "roster": {
       "word": "阵容锁定",

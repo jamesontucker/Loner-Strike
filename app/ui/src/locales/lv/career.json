@@ -2698,7 +2698,7 @@
     "goals": {
       "win": {
         "label": "Spēcīgākā komanda.",
-        "text": "Gaidas: uzvarēt līgā."
+        "text": "Gaidas: uzvarēt izslēgšanas spēlēs."
       },
       "playoffs": {
         "label": "Tabulas vidusdaļa.",
@@ -3438,7 +3438,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ir zemākā līga. Uzvari savā divīzijā, lai tiktu augstāk: Open, Main, Premier, Invite."
+      "text": "Open ir zemākā līga. Uzvari savas līgas izslēgšanas spēlēs, lai tiktu augstāk (ar pirmo vietu tabulā nepietiek): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "sastāva slēgšana",

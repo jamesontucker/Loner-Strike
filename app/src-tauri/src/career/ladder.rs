@@ -405,6 +405,24 @@ mod tests {
         assert_eq!(names.len(), n);
     }
 
+    /// Only the playoff champion goes up: first in the table and out in the final stays down
+    /// (the glossary's "Open" and the takeover goal say so: review item 3)
+    #[test]
+    fn topping_the_table_is_not_promotion() {
+        let mut c = super::super::new_career("c-topnotup", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "quick".into();
+        finish(&mut c, 16, 5);
+        let s = c.league.as_ref().unwrap();
+        let table = league::standings(&s.clans, &s.fixtures);
+        assert_eq!(table[0].clan, c.clan.id, "first in the table");
+        for ended in ["final", "semi"] {
+            c.league.as_mut().unwrap().ended = ended.into();
+            assert_eq!(next_division(&c), "open", "{ended}: not promoted");
+        }
+        c.league.as_mut().unwrap().ended = "champions".into();
+        assert_eq!(next_division(&c), "main");
+    }
+
     #[test]
     fn last_drops_a_division_and_winter_turns_the_year() {
         let mut c = super::super::new_career("c-drop", "cstrike", 1);

@@ -2652,7 +2652,7 @@
     "goals": {
       "win": {
         "label": "頂尖戰隊。",
-        "text": "期待：拿下聯賽冠軍。"
+        "text": "期待：拿下季後賽冠軍。"
       },
       "playoffs": {
         "label": "積分榜中段。",
@@ -3360,7 +3360,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open 是最低級的聯賽。贏下你的級別就能升級：Open、Main、Premier、Invite。"
+      "text": "Open 是最低級的聯賽。拿下所在聯賽的季後賽冠軍才能升級（積分榜第一還不夠）：Open、Main、Premier、Invite。"
     },
     "roster": {
       "word": "陣容鎖定",

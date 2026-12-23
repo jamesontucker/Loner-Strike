@@ -2675,7 +2675,7 @@
     "goals": {
       "win": {
         "label": "Tipptiim.",
-        "text": "Ootused: võida liiga."
+        "text": "Ootused: võida play-off."
       },
       "playoffs": {
         "label": "Tabeli keskel.",
@@ -3399,7 +3399,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open on kõige madalam liiga. Võida oma divisjon, et üles tõusta: Open, Main, Premier, Invite."
+      "text": "Open on kõige madalam liiga. Võida oma liiga play-off, et üles tõusta (tabeli esikohast ei piisa): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "koosseisu lukustus",

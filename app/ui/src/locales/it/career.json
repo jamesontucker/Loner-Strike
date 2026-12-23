@@ -2676,7 +2676,7 @@
     "goals": {
       "win": {
         "label": "Squadra di vertice.",
-        "text": "Aspettative: vincere il campionato."
+        "text": "Aspettative: vincere i playoff."
       },
       "playoffs": {
         "label": "Metà classifica.",
@@ -3400,7 +3400,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open è il campionato più basso. Vinci la tua divisione per salire: Open, Main, Premier, Invite."
+      "text": "Open è il campionato più basso. Vinci i playoff del tuo campionato per salire (il primo posto in classifica non basta): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "blocco della rosa",

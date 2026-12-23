@@ -2663,7 +2663,7 @@
     "goals": {
       "win": {
         "label": "Top team.",
-        "text": "Expectations: win the league."
+        "text": "Expectations: win the playoffs."
       },
       "playoffs": {
         "label": "Middle of the table.",
@@ -3379,7 +3379,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open is the bottom league. Win your division to go up: Open, Main, Premier, Invite."
+      "text": "Open is the bottom league. Win your league's playoffs to go up (first in the table isn't enough): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "roster lock",

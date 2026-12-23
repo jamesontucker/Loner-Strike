@@ -2676,7 +2676,7 @@
     "goals": {
       "win": {
         "label": "Topcsapat.",
-        "text": "Elvárás: nyerjétek meg a ligát."
+        "text": "Elvárás: nyerjétek meg a rájátszást."
       },
       "playoffs": {
         "label": "Tabella közepe.",
@@ -3400,7 +3400,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Az Open a legalsó osztály. Nyerd meg az osztályodat, hogy feljebb lépj: Open, Main, Premier, Invite."
+      "text": "Az Open a legalsó osztály. Nyerd meg a ligád rájátszását, hogy feljebb lépj (a tabella élén lenni nem elég): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "keretzár",

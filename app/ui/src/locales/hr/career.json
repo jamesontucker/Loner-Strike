@@ -2698,7 +2698,7 @@
     "goals": {
       "win": {
         "label": "Vrh lige.",
-        "text": "Očekivanja: osvoji ligu."
+        "text": "Očekivanja: osvoji doigravanje."
       },
       "playoffs": {
         "label": "Sredina tablice.",
@@ -3438,7 +3438,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open je najniža liga. Osvoji svoju diviziju za prelazak gore: Open, Main, Premier, Invite."
+      "text": "Open je najniža liga. Osvoji doigravanje svoje lige za prelazak gore (prvo mjesto na tablici nije dovoljno): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "zaključavanje sastava",

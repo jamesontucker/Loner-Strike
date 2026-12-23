@@ -2675,7 +2675,7 @@
     "goals": {
       "win": {
         "label": "Kärkijoukkue.",
-        "text": "Odotukset: voita liiga."
+        "text": "Odotukset: voita pudotuspelit."
       },
       "playoffs": {
         "label": "Sarjataulukon keskikastia.",
@@ -3399,7 +3399,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open on alin liiga. Voita divisioonasi, niin nouset ylöspäin: Open, Main, Premier, Invite."
+      "text": "Open on alin liiga. Voita liigasi pudotuspelit, niin nouset ylöspäin (sarjataulukon kärki ei riitä): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "kokoonpanolukko",

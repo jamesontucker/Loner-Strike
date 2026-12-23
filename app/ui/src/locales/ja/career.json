@@ -2652,7 +2652,7 @@
     "goals": {
       "win": {
         "label": "トップチーム。",
-        "text": "期待：リーグ優勝。"
+        "text": "期待：プレーオフ優勝。"
       },
       "playoffs": {
         "label": "順位表の真ん中。",
@@ -3360,7 +3360,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Openはいちばん下のリーグです。ディビジョンで優勝すると昇格：Open、Main、Premier、Invite。"
+      "text": "Openはいちばん下のリーグです。リーグのプレーオフで優勝すると昇格（順位表1位だけでは上がれません）：Open、Main、Premier、Invite。"
     },
     "roster": {
       "word": "登録締め切り",

@@ -2698,7 +2698,7 @@
     "goals": {
       "win": {
         "label": "Time de ponta.",
-        "text": "Expectativa: ganhar a liga."
+        "text": "Expectativa: ganhar os playoffs."
       },
       "playoffs": {
         "label": "Meio de tabela.",
@@ -3438,7 +3438,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open é a liga mais baixa. Ganhe a sua divisão para subir: Open, Main, Premier, Invite."
+      "text": "Open é a liga mais baixa. Ganhe os playoffs da sua liga para subir (o primeiro lugar na tabela não basta): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "trava de elenco",

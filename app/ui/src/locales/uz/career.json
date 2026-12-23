@@ -2675,7 +2675,7 @@
     "goals": {
       "win": {
         "label": "Yetakchi jamoa.",
-        "text": "Kutilgani: ligani yutish."
+        "text": "Kutilgani: pley-offni yutish."
       },
       "playoffs": {
         "label": "Jadval o‘rtasi.",
@@ -3399,7 +3399,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open eng quyi liga. Yuqoriga chiqish uchun divizioningizni yuting: Open, Main, Premier, Invite."
+      "text": "Open eng quyi liga. Yuqoriga chiqish uchun ligangiz pley-offini yuting (jadvalda birinchi bo‘lish yetmaydi): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "tarkib yopilishi",

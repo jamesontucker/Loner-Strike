@@ -2676,7 +2676,7 @@
     "goals": {
       "win": {
         "label": "Topplag.",
-        "text": "Förväntningar: vinn ligan."
+        "text": "Förväntningar: vinn slutspelet."
       },
       "playoffs": {
         "label": "Mitten av tabellen.",
@@ -3400,7 +3400,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open är den lägsta ligan. Vinn din division för att gå upp: Open, Main, Premier, Invite."
+      "text": "Open är den lägsta ligan. Vinn din ligas slutspel för att gå upp (förstaplatsen i tabellen räcker inte): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "trupplåsning",

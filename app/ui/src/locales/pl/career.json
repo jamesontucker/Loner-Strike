@@ -2721,7 +2721,7 @@
     "goals": {
       "win": {
         "label": "Czołówka.",
-        "text": "Oczekiwania: wygrać ligę."
+        "text": "Oczekiwania: wygrać play-offy."
       },
       "playoffs": {
         "label": "Środek tabeli.",
@@ -3477,7 +3477,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open to najniższa liga. Wygraj swoją dywizję, żeby awansować: Open, Main, Premier, Invite."
+      "text": "Open to najniższa liga. Wygraj play-offy swojej ligi, żeby awansować (pierwsze miejsce w tabeli nie wystarczy): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "zamknięcie składów",

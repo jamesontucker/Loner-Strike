@@ -2652,7 +2652,7 @@
     "goals": {
       "win": {
         "label": "Zirve takımı.",
-        "text": "Beklenti: ligi kazanmak."
+        "text": "Beklenti: play-off'u kazanmak."
       },
       "playoffs": {
         "label": "Orta sıra.",
@@ -3360,7 +3360,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open en alttaki lig. Yukarı çıkmak için ligini kazan: Open, Main, Premier, Invite."
+      "text": "Open en alttaki lig. Yukarı çıkmak için liginin play-off'unu kazan (tabloda birinci olmak yetmez): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "kadro kilidi",

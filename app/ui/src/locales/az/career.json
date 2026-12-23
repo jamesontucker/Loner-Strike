@@ -2678,7 +2678,7 @@
     "goals": {
       "win": {
         "label": "Lider komanda.",
-        "text": "Gözlənti: liqanı udmaq."
+        "text": "Gözlənti: pley-offu udmaq."
       },
       "playoffs": {
         "label": "Cədvəlin ortası.",
@@ -3402,7 +3402,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ən aşağı liqadır. Yuxarı qalxmaq üçün divizionunuzu udun: Open, Main, Premier, Invite."
+      "text": "Open ən aşağı liqadır. Yuxarı qalxmaq üçün liqanızın pley-offunu udun (cədvəlin başında olmaq kifayət deyil): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "heyətin bağlanması",
