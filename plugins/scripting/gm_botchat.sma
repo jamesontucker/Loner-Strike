@@ -4786,7 +4786,9 @@ Float:line_weight(id, other, const cond[], const mood[], Float:p, h, &score)
 			split_condition(tok, op, k, charsmax(k), o, charsmax(o), v, charsmax(v))
 			if (fact_match(id, other, k, o, v) != 1)
 				return 0.0
-			score++
+			// (play= only says where a line may be said: such a line isn't picked over the others more than before)
+			if (!equal(k, "play"))
+				score++
 			if (is_trait_key(k))
 				trait = true
 			continue
