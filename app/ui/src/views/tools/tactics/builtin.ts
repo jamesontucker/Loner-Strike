@@ -43,7 +43,9 @@ function freeCopyName(taken: (n: string) => boolean, want: string, max: number):
     if (!taken(name)) return name;
   }
 }
-const sameBut = (a: Plan, b: Plan) => JSON.stringify({ ...a, name: "" }) === JSON.stringify({ ...b, name: "" });
+/** (keys in one order: a plan read back from the file has its settings as the file wrote them) */
+const canon = (v: unknown): unknown => (Array.isArray(v) ? v.map(canon) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon((v as Record<string, unknown>)[k])])) : v);
+const sameBut = (a: Plan, b: Plan) => JSON.stringify(canon({ ...a, name: "" })) === JSON.stringify(canon({ ...b, name: "" }));
 
 export type Copied = {
   doc: Doc;
@@ -130,6 +132,6 @@ export function copyIn(d: Doc, from: BookSet, side: Side, names: string[] | null
       books = [...d.books.filter((b) => b.side !== side), { side, order: have.length ? own!.order : book.order, lines: sorted }];
     }
   }
-  const asked = names?.[0] ?? src.find((p) => want.has(p))?.name;
-  return { doc: { ...d, plans: [...d.plans, ...copies], books }, first: asked && to.has(plainName(asked)) ? to.get(plainName(asked))! : null, added: copies.length, already, full };
+  const head = names?.[0] ?? src.find((p) => want.has(p))?.name;
+  return { doc: { ...d, plans: [...d.plans, ...copies], books }, first: head && to.has(plainName(head)) ? to.get(plainName(head))! : null, added: copies.length, already, full };
 }
