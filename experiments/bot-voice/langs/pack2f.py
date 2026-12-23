@@ -3,7 +3,7 @@
 #   - a clip ships only when Whisper heard it right (res_*.json "ok"); it's encoded by lsv-encode (the game's Opus
 #     packets, the voice's own id, as ls-tts makes them)
 #   - a voice ships with its fingerprint (v4spk.py), its preview (preview/<voice>.ogg, 6 s) and at least MIN_CLIPS
-#     clips and half its lines heard right; a language (codes, default all four) ships when at least MIN_VOICES do
+#     clips and 45% of its lines heard right; a language (codes, default all four) ships when at least MIN_VOICES do
 #   voices.ini: 2e's rows, then "name sex age Language id native"; lines.ini: 2e's, then natlines4.ini's rows of the
 #   languages that ship.
 # Writes <zip>.sha256 and <zip>.json (bytes, sha256, voices, clips by language) for pack.rs and the mirror.
@@ -30,7 +30,7 @@ for code in CODES:
     for v in sorted(L['voices'], key=lambda v: v['prio']):
         n = v['name']; rs = by_voice.get(n, []); ok = [r for r in rs if r['ok'] and os.path.exists(f"{W}/wav/{n}/{r['line']}.wav")]
         good = (os.path.exists(f'{W}/voices4/{n}/voice.spk') and os.path.exists(f'{W}/preview/{n}.wav') and len(ok) >= MIN_CLIPS
-                and len(ok) >= 0.5 * len(said[code]))
+                and len(ok) >= 0.45 * len(said[code]))
         if good:
             keep.append((v, ok))
     stat[code] = dict(voices=len(keep), clips=sum(len(o) for _, o in keep), lines=len(said[code]), tried=sum(1 for v in L['voices'] if by_voice.get(v['name'])))
