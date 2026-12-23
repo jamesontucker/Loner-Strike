@@ -347,7 +347,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     c.nights.insert(0, super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim_vs, map: scrim_map, maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
     // (the fee only for a division the fund can pay: entering)
     c.fund -= entry(&next);
-    debug_assert!(c.fund >= 0, "the entry fee never takes the fund under $0");
+    debug_assert!(entry(&next) == 0 || c.fund >= 0, "the entry fee never takes the fund under $0");
     // (the turn's money in the ledger, both on the new season's first page: C-024 left them out; K-14)
     let next_league = c.league.as_ref().map(|s| s.name.clone()).unwrap_or_default();
     let mut lines = vec![];
