@@ -98,7 +98,11 @@ public event_round_start()
 // Welcome Message Task
 public task_welcome_msg()
 {
-	zp_colored_print(0, "==== ^x04Zombie Plague %s^x01 ====", ZP_VERSION_STR_LONG)
+	// (Loner-Strike: Zombie Escape runs on this core and says its own name)
+	if (zp_ze_on())
+		zp_colored_print(0, "==== ^x04Zombie Escape^x01 ====")
+	else
+		zp_colored_print(0, "==== ^x04Zombie Plague %s^x01 ====", ZP_VERSION_STR_LONG)
 	zp_colored_print(0, "%L", LANG_PLAYER, "NOTICE_INFO1")
 }
 
@@ -131,7 +135,10 @@ show_menu_main(id)
 	new len
 	
 	// Title
-	len += formatex(menu[len], charsmax(menu) - len, "\yZombie Plague %s^n^n", ZP_VERSION_STR_LONG)
+	if (zp_ze_on())
+		len += formatex(menu[len], charsmax(menu) - len, "\yZombie Escape^n^n")
+	else
+		len += formatex(menu[len], charsmax(menu) - len, "\yZombie Plague %s^n^n", ZP_VERSION_STR_LONG)
 	
 	// 1. Buy menu
 	if (LibraryExists(LIBRARY_BUYMENUS, LibType_Library) && (get_pcvar_num(cvar_buy_custom_primary)
@@ -282,7 +289,7 @@ show_help(id)
 	static motd[1024]
 	new len
 	
-	len += formatex(motd[len], charsmax(motd) - len, "%L", id, "MOTD_INFO11", "Zombie Plague Mod", ZP_VERSION_STR_LONG, "ZP Dev Team")
+	len += formatex(motd[len], charsmax(motd) - len, "%L", id, "MOTD_INFO11", zp_ze_on() ? "Zombie Escape on Zombie Plague Mod" : "Zombie Plague Mod", ZP_VERSION_STR_LONG, "ZP Dev Team")
 	len += formatex(motd[len], charsmax(motd) - len, "%L", id, "MOTD_INFO12")
 	
 	show_motd(id, motd)

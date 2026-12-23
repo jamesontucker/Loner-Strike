@@ -5,6 +5,17 @@
 
 #include <zp50_colorchat_const>
 
+// Loner-Strike: Zombie Escape (gm_ze, the "ze" mode) is built on this core. While it's loaded, what players
+// read says Zombie Escape, not Zombie Plague. (The library, not the gm_ze cvar: a plugin's cvar stays
+// after a map change unloads the plugin, so after Zombie Escape it would still read 1 in Zombie Plague.)
+stock bool:zp_ze_on()
+{
+	if (!LibraryExists("gm_ze", LibType_Library))
+		return false;
+	new pointer = get_cvar_pointer("gm_ze");
+	return !pointer || get_pcvar_num(pointer) != 0;
+}
+
 // --------------
 // Example usage:
 // --------------
@@ -57,7 +68,7 @@ stock zp_colored_print(target, const message[], any:...)
 			
 			// Format message for player (+add ZP prefix)
 			vformat(buffer, charsmax(buffer), message, 3)
-			format(buffer, charsmax(buffer), "%s%s", ZP_PREFIX, buffer)
+			format(buffer, charsmax(buffer), "%s%s", zp_ze_on() ? ZE_PREFIX : ZP_PREFIX, buffer)
 			
 			// Send it
 			message_begin(MSG_ONE_UNRELIABLE, msg_SayText, _, player)
@@ -75,7 +86,7 @@ stock zp_colored_print(target, const message[], any:...)
 	{
 		// Format message for player (+add ZP prefix)
 		vformat(buffer, charsmax(buffer), message, 3)
-		format(buffer, charsmax(buffer), "%s%s", ZP_PREFIX, buffer)
+		format(buffer, charsmax(buffer), "%s%s", zp_ze_on() ? ZE_PREFIX : ZP_PREFIX, buffer)
 		
 		// Send it
 		message_begin(MSG_ONE, msg_SayText, _, target)
