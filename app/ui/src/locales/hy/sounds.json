@@ -116,6 +116,8 @@
   "moved": "Տեղափոխվեց",
   "nameOn": "{{name}}՝ միացված",
   "nameOff": "{{name}}՝ անջատված",
+  "turningOn": "Միացվում է՝ {{name}}…",
+  "turningOff": "Անջատվում է՝ {{name}}…",
   "byAuthor": "հեղինակ՝ {{author}}",
   "nextMapNote": "Ձայների փոփոխությունները սկսվում են հաջորդ քարտեզից։",
   "turning": {

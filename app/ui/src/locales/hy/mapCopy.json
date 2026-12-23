@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Պատճենվում է {{map}} քարտեզը…"
+  },
+  "rotation": {
+    "notOnServer_one": "Այս ռոտացիայի {{count}} քարտեզ այս սերվերում չկա։",
+    "notOnServer_other": "Այս ռոտացիայի {{count}} քարտեզ այս սերվերում չկան։",
+    "yourGameHas": "Քո խաղում կան՝ {{maps}}։",
+    "copyThem": "Պատճենել դրանք",
+    "notInYourGame_one": "Քո խաղում էլ չկա՝",
+    "notInYourGame_other": "Քո խաղում էլ չկան՝",
+    "gameBananaPage": "GameBanana էջ",
+    "getMaps": "Ստանալ քարտեզներ",
+    "getMapsNote": "գտնում է դրանք այս սերվերի համար։",
+    "added": "Քո խաղից ավելացվեց այս ռոտացիայի համար՝",
+    "remove": "Հեռացնել",
+    "removing": "Հեռացվում է…",
+    "removed": "Հեռացվեց՝ {{maps}}։"
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} ռեժիմն է խաղարկվում, և նրա քարտեզներից {{count}} հատ այս սերվերում չկա։",
+    "notOnServer_other": "{{mode}} ռեժիմն է խաղարկվում, և նրա քարտեզներից {{count}} հատ այս սերվերում չկան։",
+    "notOnServerBefore_one": "{{mode}} ռեժիմի քարտեզներից {{count}} հատ այս սերվերում չկա։",
+    "notOnServerBefore_other": "{{mode}} ռեժիմի քարտեզներից {{count}} հատ այս սերվերում չկան։",
+    "copiedWhenSwitching": "Դրանք պատճենվում են սերվեր, երբ այն փոխում է ռեժիմը։",
+    "copyAfter": "Փոխելուց հետո պատճենիր դրանք «Ռեժիմներ» էջից։",
+    "rotation": "Նրա ռոտացիան «Ռոտացիա և այլն» բաժնում է ›"
   }
 }
