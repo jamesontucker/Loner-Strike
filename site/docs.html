@@ -2727,12 +2727,19 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>Saved throws</b>: throw a grenade in a game, then say <code>/savethrow mid smoke</code>. Every plan on that map can use it.</li>
     <li><b>Test</b>: the <a href="#map-simulator">Map simulator</a> plays a plan for 10 to 40 rounds and shows how often it wins and where it falls apart.</li>
   </ul>
-  <h2 id="tactics-era">Ready-made playbooks</h2>
-  <p>On 18 classic maps (dust2, inferno, nuke, train, cbble, mirage, aztec and more), bots run era playbooks from real matches when you haven't made your own plans.</p>
+  <h2 id="tactics-era">Built-in playbooks</h2>
+  <p>On 18 classic maps (dust2, inferno, nuke, train, cbble, mirage, aztec and more), bots run era playbooks from real matches. Tactics shows them under <b>Built in</b>, a side at a time and by round type, read only.</p>
   <ul>
-    <li>Styles that use them: LAN party, Matchmaking, Locked in and Gods.</li>
-    <li>Condition Zero's versions of seven of those maps use the same books.</li>
-    <li>Each side's book was tested against plain bots. Only mirage's CT side didn't hold up, so it plays without one.</li>
+    <li>Each map has a <b>Pro</b> version (the whole book) and a <b>Main</b> version (fewer, simpler plans with less utility).</li>
+    <li>Your Bot style picks which one plays: Locked in and Gods play Pro, Matchmaking and LAN party play Main, and the other styles play none.</li>
+    <li><b>Copy to my plans</b> copies one plan (with the plans it hands over to) into yours to change; <b>Copy all for this side</b> copies the side's whole book. Nothing is kept until you save.</li>
+    <li>Condition Zero's versions of seven of those maps use the same books. Each side's book was tested against plain bots; only mirage's CT side didn't hold up, so it plays without one.</li>
+  </ul>
+  <h3 id="tactics-sides">Your plans and the built-in ones</h3>
+  <ul>
+    <li>Plans of your own replace the built-in ones only on the side you made them for: make T plans, and the CT side keeps playing the built-in book. Delete them and the built-in plans come back.</li>
+    <li>Per map, <b>Your plans replace</b> sets this: <b>Just the sides you made plans for</b> (the default) or <b>Both sides</b>, where a side without plans of yours plays none. The page shows what each side plays now.</li>
+    <li>Career works a side at a time too: your clan plays your plans on a side that has some, and its division's book on the other.</li>
   </ul>
   <h2 id="tactics-where">Where plans live</h2>
   <ul>
