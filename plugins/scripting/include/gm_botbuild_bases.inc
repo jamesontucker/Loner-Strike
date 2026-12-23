@@ -2823,16 +2823,57 @@ semi_off()
 
 public sb_postthink(id)
 {
+	g_ThinkOf = 0
 	if (g_Semi)
 		semi_off()
+	stack_ghost()
 	return FMRES_IGNORED
 }
 
 public sb_startframe()
 {
+	g_ThinkOf = 0
 	if (g_Semi)
 		semi_off()
+	stack_ghost()
 	return FMRES_IGNORED
+}
+
+// In the prep, builder bots standing in each other stay not solid between their moves too: the brain sets one that's
+// in another player down 36-108 aside ("out of a stack", for its own modes' pile-ups) - in a base whose floor is a few
+// strips, out of it through the door, and the hard door kept it out (aztec, every round). They're not solid to each
+// other for their moves in the prep anyway; the fight's start sets them apart (overlaps)
+stack_ghost()
+{
+	if (!g_ActN || !bb_prep())
+		return
+	static Float:lo[33][3], Float:hi[33][3], who[33], n
+	n = 0
+	g_GhostN = 0
+	g_GhostAt = get_gametime()
+	for (new o = 1; o <= MaxClients; o++)
+		if (human_bot(o) && is_user_alive(o) && pev(o, pev_solid) == SOLID_SLIDEBOX)
+		{
+			pev(o, pev_absmin, lo[n])
+			pev(o, pev_absmax, hi[n])
+			who[n++] = o
+		}
+	for (new i = 0; i < n; i++)
+		for (new j = i + 1; j < n; j++)
+			if (lo[i][0] < hi[j][0] - 2.0 && hi[i][0] > lo[j][0] + 2.0 && lo[i][1] < hi[j][1] - 2.0 && hi[i][1] > lo[j][1] + 2.0
+				&& lo[i][2] < hi[j][2] - 2.0 && hi[i][2] > lo[j][2] + 2.0)
+			{
+				for (new t = 0; t < 2; t++)
+				{
+					new o = t ? who[j] : who[i]
+					if (pev(o, pev_solid) == SOLID_SLIDEBOX)
+					{
+						set_pev(o, pev_solid, SOLID_NOT)
+						g_Semi |= 1 << (o - 1)
+						g_GhostN++
+					}
+				}
+			}
 }
 
 // Standing in another builder bot still (the fight's started): apart first
@@ -2863,6 +2904,7 @@ public sb_prethink(id)
 {
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
+	g_ThinkOf = id
 	if (g_Semi)
 		semi_off()
 	if (g_ActN && human_bot(id) && (bb_prep() || (bb_game() && overlaps(id))))
@@ -2955,6 +2997,13 @@ keep_in(id)
 	// (put back at the spawn, or thrown well clear)
 	if (dist2d(p, last[id]) > 80.0)
 	{
+		if (bb_prep())
+		{
+			new Float:v[3]
+			pev(id, pev_velocity, v)
+			dbg("%d: thrown clear of base %d in the prep: %.0f %.0f %.0f to %.0f %.0f %.0f (solid %d, movetype %d, flags %x, speed %.0f, nav %d)", id, k,
+				last[id][0], last[id][1], last[id][2], p[0], p[1], p[2], pev(id, pev_solid), pev(id, pev_movetype), pev(id, pev_flags), vector_length(v), botnav_status(id))
+		}
 		g_Kept[id] = false
 		return
 	}
@@ -3083,40 +3132,91 @@ bool:room_spot(id, k, Float:spot[3])
 	{
 		if (sb_is(k))
 			sb_spot(k, p)
+		else if (g_Plot[k])
+		{
+			// (a plot - a patch of open floor walled round: anywhere on it, at the height it stands at)
+			if (g_PlotHi[k][0] - g_PlotLo[k][0] < 40.0 || g_PlotHi[k][1] - g_PlotLo[k][1] < 40.0)
+				return false
+			p[0] = random_float(g_PlotLo[k][0] + 20.0, g_PlotHi[k][0] - 20.0)
+			p[1] = random_float(g_PlotLo[k][1] + 20.0, g_PlotHi[k][1] - 20.0)
+			p[2] = feet_of(id) + 8.0
+		}
 		else
 		{
 			if (g_RegN[k] <= 0)
 				return false
+			// (a narrow area's middle line as well: aztec's base floor is all strips under 34 wide, and with none of them
+			// a spot it found none - each one in waited where it came down, the next landed in it)
 			new a = g_Reg[k][random(g_RegN[k])]
-			if (g_X1[a] - g_X0[a] < 34.0 || g_Y1[a] - g_Y0[a] < 34.0)
-				continue
-			p[0] = random_float(g_X0[a] + 16.0, g_X1[a] - 16.0)
-			p[1] = random_float(g_Y0[a] + 16.0, g_Y1[a] - 16.0)
+			p[0] = g_X1[a] - g_X0[a] < 32.0 ? (g_X0[a] + g_X1[a]) * 0.5 : random_float(g_X0[a] + 16.0, g_X1[a] - 16.0)
+			p[1] = g_Y1[a] - g_Y0[a] < 32.0 ? (g_Y0[a] + g_Y1[a]) * 0.5 : random_float(g_Y0[a] + 16.0, g_Y1[a] - 16.0)
 			p[2] = g_Z[a] + 8.0
 		}
 		vec_copy(p, q)
 		q[2] += 34.0
 		if (!sf_hull(q, q, f, HULL_HUMAN))
+		{
+			g_RsWhy[0]++
 			continue
+		}
 		// (one it walks to straight from where it is, inside: the mesh's way to a spot in a base it's in can go out
 		// round the walls and in again - over a hard door that's out for good)
 		if (there && !walk_straight(me, q))
+		{
+			g_RsWhy[1]++
 			continue
+		}
 		// (and in the base as the prep and the release see it: a spot of a region's box over the next area along was
 		// "out" a second after the bot got there, on aztec, and sent it round over the hard door again)
 		if (!base_in(k, q))
+		{
+			g_RsWhy[2]++
 			continue
-		new Float:v = floatmin(140.0, dist2d(p, land))
+		}
+		// (clear of the way in's foot, of the others' spots and of where they stand: in the prep they aren't solid to each
+		// other, and two in one spot were taken out of it by the brain - 36-108 aside, out of the base through its door)
+		new Float:v = floatmin(140.0, dist2d(p, land)), Float:o3[3]
 		for (new o = 1; o <= MaxClients; o++)
-			if (o != id && human_bot(o) && g_BotBase[o] == s && g_Kept[o])
-				v = floatmin(v, dist2d(p, g_Post[o]) * 2.0)
-		if (v > best)
+			if (o != id && human_bot(o) && g_BotBase[o] == s)
+			{
+				pev(o, pev_origin, o3)
+				if (g_Kept[o])
+					v = floatmin(v, dist2d(p, g_Post[o]) * 2.0)
+				v = floatmin(v, dist2d(p, o3) * 2.0)
+			}
+		if (v < 32.0)
+			continue
+		// (and gm_botnav's way there stays in the base: at the prep every base's floor is walled for its routes, so from
+		// inside one a route went out round the walls - over the hard door, and out for good)
+		if (v > best && there && !route_in(k, me, q))
+			g_RsWhy[3]++
+		else if (v > best)
 		{
 			best = v
 			vec_copy(p, spot)
 		}
 	}
 	return best > 0.0
+}
+
+// Whether gm_botnav's route from a to b, both in base k, keeps in it
+bool:route_in(k, const Float:a[3], const Float:b[3])
+{
+	new Float:pts[16 * 3], Float:x[3], Float:y[3]
+	vec_copy(a, x)
+	vec_copy(b, y)
+	new n = botnav_route(x, y, pts, 16)
+	if (n <= 0)
+		return false
+	for (new i = 0; i < n; i++)
+	{
+		x[0] = pts[i * 3]
+		x[1] = pts[i * 3 + 1]
+		x[2] = pts[i * 3 + 2] + 8.0
+		if (!base_in(k, x))
+			return false
+	}
+	return true
 }
 
 // A player's box walks from a straight to b (origins), on the level or up a step on the way
@@ -3144,7 +3244,10 @@ clear_landing(id)
 	g_S = g_BotBase[id]
 	g_Kept[id] = true
 	if (!room_spot(id, g_Act[g_S], spot))
+	{
+		dbg("%d: in, nowhere to walk to inside without going out: waits where it landed", id)
 		return
+	}
 	vec_copy(spot, g_Post[id])
 	botnav_path_to(id, spot)
 	g_Aside[id] = get_gametime() + 2.5

@@ -233,6 +233,7 @@ native Float:botnav_flood_dist(slot, area)
 native botnav_area_box(index, Float:lo[3], Float:hi[3])
 native botnav_area_link(index, n)
 native botnav_wall(area, on)
+native botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts, ladders = 0)
 
 #define BN_MOVING  2
 #define BN_ARRIVED 3
@@ -393,6 +394,9 @@ new Float:g_Post[33][3]                                // where it holds (prep a
 new Float:g_NextPower[33], Float:g_ReleaseAt, Float:g_PrepAt, g_LastResort, bool:g_PutIn[33]
 new bool:g_WasIn[33], Float:g_ReWalk[33], g_OutAgain   // prep: got in once; when it's next sent in; how often one was out again
 new Float:g_JoinAt[33]                                 // when it came on the server (the log's last resort line)
+new g_ThinkOf                                          // (debug: whose think it is - 0 between them)
+new g_GhostN, Float:g_GhostAt                          // (debug: stack_ghost's last)
+new g_RsWhy[4]                                         // (room_spot's tries left out: no room, not straight, not in, its route out)
 
 #include <gm_botbuild_bases>
 #include <gm_botbuild_safe>
@@ -420,6 +424,7 @@ public plugin_init()
 	register_forward(FM_PlayerPostThink, "fw_postthink", 1)
 	register_event("DeathMsg", "ev_death", "a")
 	register_forward(FM_CmdStart, "fw_cmdstart")
+	register_forward(FM_SetOrigin, "fw_setorigin_dbg")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("gm_botbuild_info", "cmd_info")
 	sb_init()
@@ -846,6 +851,22 @@ go_status(id)
 		return BN_MOVING
 	}
 	return st
+}
+
+// a person (not a bot) alive standing in this box
+bool:person_in(const Float:lo[3], const Float:hi[3])
+{
+	new Float:pl[3], Float:ph[3]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_alive(p) || is_user_bot(p))
+			continue
+		pev(p, pev_absmin, pl)
+		pev(p, pev_absmax, ph)
+		if (pl[0] < hi[0] && ph[0] > lo[0] && pl[1] < hi[1] && ph[1] > lo[1] && pl[2] < hi[2] && ph[2] > lo[2])
+			return true
+	}
+	return false
 }
 
 // anyone alive standing in this box
@@ -4209,8 +4230,12 @@ public task_tick()
 			}
 			else
 				g_WasIn[id] = true
-			// (gm_botbuild_debug 2: each builder's way in, twice a second)
-			static Float:trace[33]
+			// (gm_botbuild_debug 2: each builder's way in, twice a second, and any jump between two ticks)
+			static Float:trace[33], Float:lastAt[33][3]
+			if (get_pcvar_num(g_pDebug) >= 2 && get_distance_f(at, lastAt[id]) > 40.0 && now - g_PrepAt > 0.5)
+				log_amx("[botbuild] prep %.1f: %d jumped %.0f from %.0f %.0f %.0f to %.0f %.0f %.0f: in %d kept %d walk %d replay %d nav %d solid %d", now - g_PrepAt, id,
+					get_distance_f(at, lastAt[id]), lastAt[id][0], lastAt[id][1], lastAt[id][2], at[0], at[1], at[2], in_base(id), g_Kept[id], g_WalkIn[id], g_RpBase[id] >= 0, botnav_status(id), pev(id, pev_solid))
+			vec_copy(at, lastAt[id])
 			if (get_pcvar_num(g_pDebug) >= 2 && now >= trace[id])
 			{
 				trace[id] = now + 0.5
@@ -6531,10 +6556,48 @@ wait_spot(id, k, Float:spot[3])
 		way = true
 	}
 	if (!(pev(id, pev_flags) & FL_ONGROUND) || (way && dist2d(me, land) < 72.0))
-		if (!g_Plot[k] && room_spot(id, k, spot))
+	{
+		arrayset(g_RsWhy, 0, 4)
+		if (room_spot(id, k, spot))
 			return
+		dbg("%d: in base %d %.0f from where the way in comes down, no spot to step aside to (%d no room, %d not straight, %d not in, %d its route out; plot %d %.0f x %.0f, %d areas, saved %d)",
+			id, k, dist2d(me, land), g_RsWhy[0], g_RsWhy[1], g_RsWhy[2], g_RsWhy[3], g_Plot[k], g_PlotHi[k][0] - g_PlotLo[k][0], g_PlotHi[k][1] - g_PlotLo[k][1], g_RegN[k], sb_is(k))
+	}
 	vec_copy(me, spot)
 	spot[2] = feet_of(id) + 8.0
+}
+
+// (gm_botbuild_debug 2: a builder bot moved far in one go in the prep, by anything)
+public fw_setorigin_dbg(ent, const Float:to[3])
+{
+	if (ent < 1 || ent > MaxClients || !g_ActN || !bb_prep() || get_pcvar_num(g_pDebug) < 2 || !human_bot(ent))
+		return FMRES_IGNORED
+	new Float:was[3]
+	pev(ent, pev_origin, was)
+	if (get_distance_f(was, to) > 60.0)
+	{
+		new tr = create_tr2(), over, Float:a[3], Float:b[3], Float:lo[3], Float:hi[3]
+		engfunc(EngFunc_TraceHull, was, was, 0, (pev(ent, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, ent, tr)
+		new solid = get_tr2(tr, TR_StartSolid), hit = get_tr2(tr, TR_pHit)
+		free_tr2(tr)
+		pev(ent, pev_absmin, lo)
+		pev(ent, pev_absmax, hi)
+		for (new o = 1; o <= MaxClients; o++)
+		{
+			if (o == ent || !is_user_alive(o))
+				continue
+			pev(o, pev_absmin, a)
+			pev(o, pev_absmax, b)
+			if (a[0] < hi[0] && b[0] > lo[0] && a[1] < hi[1] && b[1] > lo[1] && a[2] < hi[2] && b[2] > lo[2])
+				over++
+		}
+		new cls[32]
+		if (hit > 0 && pev_valid(hit))
+			pev(hit, pev_classname, cls, charsmax(cls))
+		log_amx("[botbuild] setorigin: %d from %.0f %.0f %.0f to %.0f %.0f %.0f (think of %d, ducked %d, solid there %d by %d %s, %d overlap, own solid %d, time %.2f, ghosted %d, last ghosting %d at %.2f)", ent, was[0], was[1], was[2], to[0], to[1], to[2],
+			g_ThinkOf, (pev(ent, pev_flags) & FL_DUCKING) != 0, solid, hit, cls, over, pev(ent, pev_solid), get_gametime(), (g_Semi & (1 << (ent - 1))) != 0, g_GhostN, g_GhostAt)
+	}
+	return FMRES_IGNORED
 }
 
 public task_defend(id)
@@ -6757,9 +6820,24 @@ last_resort(id)
 			dbg("%d: still out of base %d at %.0f %.0f %.0f: walked in %d, nav %d, step %.0f %.0f %.0f, turn %d", id, k, p[0], p[1], p[2], g_WalkIn[id], botnav_status(id), g_Step[id][0], g_Step[id][1], g_Step[id][2], g_RpWho[g_S] == id)
 		g_Aside[id] = get_gametime() + 5.0
 	}
-	for (new t = 0; t < 40; t++)
+	// (40 tries clear of everyone; then 20 more where only builder bots stand - they're not solid to each other in the
+	// prep, and the fight's start sets them apart)
+	// (every other try beside a teammate already in: a base whose floor is all narrow areas found no room otherwise)
+	new mates[32], nm
+	for (new o = 1; o <= MaxClients; o++)
+		if (o != id && human_bot(o) && g_BotBase[o] == g_S && inside(o))
+			mates[nm++] = o
+	for (new t = 0; t < 60; t++)
 	{
-		if (sb_is(k))
+		if ((t % 2) && nm)
+		{
+			new m = mates[random(nm)]
+			pev(m, pev_origin, p)
+			p[0] += random_float(-40.0, 40.0)
+			p[1] += random_float(-40.0, 40.0)
+			p[2] = feet_of(m)
+		}
+		else if (sb_is(k))
 			sb_spot(k, p)
 		else
 		{
@@ -6783,7 +6861,7 @@ last_resort(id)
 			lo[i] = p[i] - (i == 2 ? 38.0 : 18.0)
 			hi[i] = p[i] + (i == 2 ? 38.0 : 18.0)
 		}
-		if (!sf_hull(p, p, f, HULL_HUMAN) || box_taken(lo, hi))
+		if (!sf_hull(p, p, f, HULL_HUMAN) || (t < 40 ? box_taken(lo, hi) : person_in(lo, hi)))
 			continue
 		sb_replay_off(id)
 		new Float:was[3]
