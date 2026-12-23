@@ -20,10 +20,62 @@ permissions:
   contents: write
 
 jobs:
+  # The quick checks on their own, first (read-only, no secrets, about a minute): a failure shows
+  # before the ~20 minutes of Docker builds in server-agent, not after them. The build job runs the
+  # same steps again where it builds.
+  checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Plugins never run the command queue (server_exec)
+        shell: bash
+        run: ./scripts/check-no-server-exec.sh
+
+      - name: Commands and MOTDs never name a file with ':' or from the root
+        shell: bash
+        run: python3 -I ./scripts/check-no-colon-paths.py
+
+      - name: The Windows installer stops every shipped helper
+        shell: bash
+        run: ./scripts/check-installer-helpers.sh
+
+      - name: The Windows installer template is the CLI's, with Loner-Strike's changes
+        shell: bash
+        run: python3 -I ./scripts/check-nsis-template.py
+
+      - name: Check the tag matches the app's version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          have=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
+          if [ "$want" != "$have" ]; then
+            echo "::error::The tag is v$want but the app is version $have. Run ./scripts/bump-version.sh $want and tag again."
+            exit 1
+          fi
+
+      # (the build job turns the section into the release notes)
+      - name: The changelog has a section for this version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          version=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
+          section=$(awk -v v="## $version" '$0 == v {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md | sed -e '/./,$!d')
+          if [ -z "$section" ]; then
+            echo "::error::CHANGELOG.md has no '## $version' section: write what's new before tagging."
+            exit 1
+          fi
+
   # ls-control, the shared control service the app puts on a Linux server over SSH: one
   # static Linux x86_64 program, built in Docker from app/server-agent (its own job, with
   # read-only access and no secrets; the app builds below take it as an artifact)
   server-agent:
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -99,7 +151,7 @@ jobs:
           retention-days: 7
 
   build:
-    needs: server-agent
+    needs: [checks, server-agent]
     strategy:
       fail-fast: false
       matrix:
