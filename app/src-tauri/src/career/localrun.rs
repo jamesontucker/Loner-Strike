@@ -811,10 +811,21 @@ fn check_calls(calls: Calls, out: &Path, n: &Night, said: &[Said], label: &str) 
         let amx = logs(out, "amx_");
         assert!(heard.iter().any(|h| h.contains("isn't live yet")), "{label}: the suggestion before live got no answer: {heard:?}");
         assert!(amx.contains("calls: the one kept from before the match was live, now"), "{label}: the suggestion kept from before live was never made");
+        // (made then, it goes to the caller like any suggestion: he takes it with gm_career_trust's odds, and that's
+        // the career's own trust, set as the night goes live - the in-round suggestions below are checked at 100. His
+        // first answer in the night is the one to it: "nah not this round" is his to give, shown to the person)
+        let first_answer = logs(out, "hl_").lines().filter(|l| l.contains(&format!("\"{caller}<"))).filter_map(|l| l.split(" say_team \"").nth(1)).find(|t| t.starts_with("nah not this round") || t.starts_with("ok ")).map(str::to_string);
+        let declined = first_answer.as_deref().is_some_and(|t| t.starts_with("nah"));
         // (and it takes: the caller runs it in the first live round, the person shown his answer)
         for s in said.iter().filter(|s| s.round < 0) {
             // (said back by the play's own name, never lowercased words: winfix r65b "css pistol 2 2 1")
             assert!(heard.iter().any(|h| h.contains("isn't live yet") && h.contains(&format!("({})", s.plan))), "{label}: the answer before live didn't name {:?} as it is: {heard:?}", s.plan);
+            if declined {
+                let by = chat_as(out, &caller);
+                assert!(heard.iter().any(|h| by.iter().any(|b| h.contains(&format!("{b}nah not this round")))), "{label}: the caller's no to the suggestion from before live wasn't shown ({by:?}): {heard:?}");
+                println!("  the suggestion from before live ({:?}): the caller said no (the career's trust), shown to the person", s.plan);
+                continue;
+            }
             // (run in the first live round: picked as called, or the caller's own pick for it already and his "ok" -
             // the clan's first picks, the round's book pick and the call; a restart keeps it)
             let ct = std::fs::read_to_string(out.join(night::MATCH_FILE)).unwrap_or_default().lines().any(|l| l.trim() == "side0=CT");
