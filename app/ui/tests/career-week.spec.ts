@@ -193,7 +193,6 @@ test("the result: Defeat with the score, player of the match, coach's notes, wha
 
 test("match night: the lineup, the steps, the server, your caller, tonight; Play from it", async ({ page }) => {
   const c = career(VIEWS(), "after-scrim");
-  const views = VIEWS();
   const { errors } = await open(page, { section: "career", handle: c.handle });
   // (people wait in the Locker room: Home's one button says who; League's Get ready still opens the night)
   await expect(page.locator(".hm-next .wk-go")).toContainText(/^Answer /);
@@ -206,8 +205,9 @@ test("match night: the lineup, the steps, the server, your caller, tonight; Play
   await expect(page.getByRole("heading", { name: "Your caller" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tonight" })).toBeVisible();
   // the Locker room waits first
-  await expect(page.locator(".wk-rit li").first()).toContainText(`${views["after-scrim"].waiting} people in the Locker room`);
-  await expect(page.locator(".wk-golive").getByRole("button", { name: "Open the Locker room" })).toBeVisible();
+  // (careerfix: only a question that holds the night stops it, named)
+  await expect(page.locator(".wk-rit li").first()).toContainText("Sable's question in the Locker room holds tonight: answer it first.");
+  await expect(page.locator(".wk-golive").getByRole("button", { name: "Answer Sable" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shots(page, "night");
   await page.getByRole("button", { name: "Back", exact: true }).click();

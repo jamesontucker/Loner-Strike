@@ -54,9 +54,10 @@ test("Home: Needs you lists every decision with who and why, and the clan at a g
   // (the Locker room row says who waits and that the night waits on them, even with Next up's Answer)
   await expect(page.locator(".hm-next .wk-go")).toContainText(/^Answer /);
   await expect(page.locator(".hm-next")).toContainText("Locker room first, then Get ready");
-  await expect(needs.locator("[data-need=locker]")).toContainText("2 waiting for your answer in the Locker room");
-  await expect(needs.locator("[data-need=locker]")).toContainText("The next night starts after they hear back.");
-  await expect(needs.locator("[data-need=locker]")).toHaveClass(/urgent/);
+  // (careerfix: the question that holds the night, whose; the others take their default)
+  await expect(needs.locator("[data-need=hold]")).toContainText("Sable's question holds the next night");
+  await expect(needs.locator("[data-need=hold]")).toContainText("No night starts until you answer it.");
+  await expect(needs.locator("[data-need=hold]")).toHaveClass(/urgent/);
   // (week 5 of a roster lock after week 6: the window, two weeks left)
   await expect(needs.locator("[data-need=window]")).toContainText("Transfer window: 2 weeks left");
   await expect(needs.locator("h2")).toContainText("2");
@@ -220,7 +221,7 @@ test("Your role in one line on Team and Lineup; Change... opens the panel in pla
 test("the menu: its names and groups, Clan opens on the fund, Help on its own row", async ({ page }) => {
   const { errors } = await visit(page, fixture("more-full"), "week");
   const items = page.locator(".career-menu .career-menu-item .hub-page-name");
-  await expect(items).toHaveText(["Home", "Locker room", "Team", "League", "Web", "Clan", "Career settings", "Help"]);
+  await expect(items).toHaveText(["Home", "Locker room", "Team", "League", "Web", "Clan", "Career settings", "Help", "How to play"]);
   await careerTab(page, "Team");
   await expect(subs(page)).toHaveText(["Roster", "Recruit", "Transfers", "Away", "Friends & co-op"]);
   await careerTab(page, "Clan");

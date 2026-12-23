@@ -195,7 +195,8 @@ test("after the scrim: the Locker room waits, the answers go back", async ({ pag
   const c = career(views, "after-scrim");
   const { errors } = await open(page, { section: "career", handle: c.handle });
   // the match night waits for the Locker room
-  await expect(page.locator(".career-night").nth(1)).toContainText("After the Locker room.");
+  // (careerfix: the night names whose question holds it)
+  await expect(page.locator(".career-night").nth(1)).toContainText("Sable's question in the Locker room holds tonight: answer it first.");
   await expect(tab(page, "Locker room")).toContainText(String(views["after-scrim"].waiting));
   await tab(page, "Locker room").click();
   const log = page.getByRole("log");
@@ -538,20 +539,21 @@ test("Locker room IRC: queries open by double-click or /msg, close with ×; /hel
   // double-click a nick: their query window, named after them
   await page.locator(".career-irc-nicks").getByRole("button", { name: "Jace" }).dblclick();
   expect(c.posts.find(([p]) => p.endsWith("/query"))?.[1]).toEqual({ do: "open", who: "squishy" });
-  await expect(page.locator(".career-irc-chan[aria-current]")).toHaveText("Jace");
+  // (his window has his question waiting: its "!")
+  await expect(page.locator(".career-irc-chan[aria-current]")).toHaveText("Jace!");
   await expect(page.locator(".career-irc-topic b")).toHaveText("Jace");
   // /msg from a channel: the line goes to their window, only they answer
   await page.locator(".career-irc-chans").getByRole("button", { name: "#find-a-scrim" }).click();
   await input.fill("/msg Vex u good?");
   await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.locator(".career-irc-chan[aria-current]")).toHaveText("Vex");
+  await expect(page.locator(".career-irc-chan[aria-current]")).toHaveText("Vex!");
   await expect(page.locator(".career-irc-line.you").last()).toContainText("u good?");
   await expect.poll(() => c.posts.filter(([p]) => p.endsWith("/reply")).length).toBe(1);
   expect(c.posts.find(([p]) => p.endsWith("/reply"))?.[1]).toMatchObject({ chan: "leek", to: "leek" });
   await shot(page, "irc-query");
   // × closes it
   await page.getByRole("button", { name: "Close Vex" }).click();
-  await expect(page.locator(".career-irc-chan[aria-current]")).not.toHaveText("Vex");
+  await expect(page.locator(".career-irc-chan[aria-current]")).not.toHaveText(/^Vex/);
   expect(c.posts.filter(([p]) => p.endsWith("/query")).at(-1)?.[1]).toEqual({ do: "close", who: "leek" });
 });
 

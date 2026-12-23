@@ -109,7 +109,7 @@ test("Played with: Keep them as they are saves them as a named bot with exactly 
   await expect(sable).toContainText("This is Sable as your last game played them.");
   // the editor is filled in with who they are now
   await expect(sable.getByLabel("Kind of person")).toHaveValue("lurker_sniper");
-  await expect(sable.getByLabel("Plays like")).toHaveValue("lurker");
+  await expect(sable.getByLabel("Plays like", { exact: true })).toHaveValue("lurker");
   await expect(sable.getByRole("slider", { name: "Aim" })).toHaveValue("71");
   await expect(sable.getByRole("slider", { name: "Teamwork" })).toHaveValue("22");
   await sable.getByRole("button", { name: "Keep them as they are" }).click();
@@ -181,7 +181,7 @@ test("Played with: a field set by you says what it was as played, and Reset puts
   const sable = rowOf(page, "Sable");
   await sable.getByRole("button", { name: "Edit Sable" }).click();
   await sable.getByRole("slider", { name: "Aim" }).fill("90");
-  await sable.getByLabel("Plays like").selectOption("rusher");
+  await sable.getByLabel("Plays like", { exact: true }).selectOption("rusher");
   await expect(sable.locator('[data-asplayed="aim"]')).toContainText("Set by you. As played: 71");
   await expect(sable.locator('[data-asplayed="style"]')).toContainText("Set by you. As played: ");
   await expect(sable).toContainText("Set by you: 2");
@@ -189,11 +189,11 @@ test("Played with: a field set by you says what it was as played, and Reset puts
   await sable.getByRole("button", { name: "Reset Aim to as played" }).click();
   await expect(sable.getByRole("slider", { name: "Aim" })).toHaveValue("71");
   await expect(sable.locator('[data-asplayed="aim"]')).toHaveText("As played");
-  await expect(sable.getByLabel("Plays like")).toHaveValue("rusher");
+  await expect(sable.getByLabel("Plays like", { exact: true })).toHaveValue("rusher");
   // then everything
   await sable.getByRole("slider", { name: "Teamwork" }).fill("80");
   await sable.getByRole("button", { name: "Reset all to as played" }).click();
-  await expect(sable.getByLabel("Plays like")).toHaveValue("lurker");
+  await expect(sable.getByLabel("Plays like", { exact: true })).toHaveValue("lurker");
   await expect(sable.getByRole("slider", { name: "Teamwork" })).toHaveValue("22");
   await expect(sable).toContainText("Everything as you last played them");
   // (still a named bot, exactly as played)

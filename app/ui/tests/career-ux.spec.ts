@@ -138,7 +138,7 @@ test("ux: the tonight card's Locker room button stays inside its day; no place b
   await open(page, { section: "career", handle: c.handle });
   const now = page.locator(".wk-day.now");
   // (careerux: Home's next card says who's waiting; the day just says it comes after the Locker room)
-  await expect(now).toContainText("After the Locker room.");
+  await expect(now).toContainText("question in the Locker room holds tonight: answer it first.");
   const inside = await now.evaluate((d) => { const r = d.getBoundingClientRect(); return [...d.querySelectorAll("*")].every((e) => e.getBoundingClientRect().right <= r.right + 1); });
   expect(inside).toBe(true);
   await snap(page, "15-after-match-fixed", false);
