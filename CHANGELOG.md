@@ -134,6 +134,7 @@ The full list:
 - Steam Deck and small screens: the window fits the Deck's desktop at any scale and opens maximized, once.
 - Steam Deck: the Play page and the docs give a controller layout for the game (back buttons for F3, F4, voice and buying; the D-pad and a left-trackpad Radial Menu for menu choices). Tapping a text box opens Steam's keyboard (Settings › App; in Game Mode a trackpad click too). The app runs in Game Mode as a non-Steam game; Career's overlay window there falls back to the in-game menu and the phone.
 - Tactics (Map extras): make plans for a map's bots: groups, where they go, wait or hold, what they throw (your own throws saved with /savethrow), and a playbook of which plan for which round. Say a plan's name in a game and your team runs it.
+- Tactics: your plans replace the built-in ones only on the side you made them for. Make T plans for a map, and its CTs still play the built-in plans. To get the old way back, where any plan of yours turns the built-in plans off for both sides, set Your plans replace to Both sides on that map. A map with your plans for one side only now plays the built-in plans on the other side.
 - Mode balance: bots play a mode several times, and you see which side wins more. It also tests a custom weapon against the game's.
 - Clip for Discord (Demos): a video from part of a demo.
 - The Map simulator's report shows how smoothly the server ran.
