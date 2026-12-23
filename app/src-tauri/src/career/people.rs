@@ -447,7 +447,8 @@ mod tests {
         let ch = after_night(&mut c, "match", &o, &["ethan".to_string()]);
         assert!(!ch.iter().any(|(id, _, _)| id == "ethan") && c.player("ethan").unwrap().extra.get("benchRun").is_none());
         // banned: excused too
-        c.player_mut("ethan").unwrap().extra.insert("banned".into(), serde_json::json!({"season": c.season, "year": c.year}));
+        let ban = serde_json::json!({"season": c.season, "year": c.year});
+        c.player_mut("ethan").unwrap().extra.insert("banned".into(), ban);
         after_night(&mut c, "match", &o, &[]);
         after_night(&mut c, "match", &o, &[]);
         assert_eq!(c.player("ethan").unwrap().morale, -3);
