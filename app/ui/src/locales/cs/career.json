@@ -1903,7 +1903,7 @@
       "by": "od",
       "admin": "admin_Grumpf",
       "anon": "jedna paní povídala",
-      "none": "Zatím žádná vlákna. Začnou, až se v lize něco stane: obvinění z cheatování, fáma o přestupu.",
+      "none": "Zatím žádná vlákna. Fórum se plní během sezóny: nabídky scrimů, výsledky, novinky ze soupisek, příspěvky „hledám klan“.",
       "foot": "Běží na vBoard 3.0.1 · Uživatelé online: {{online}} (členové: {{members}}, hosté: {{guests}})",
       "titles": {
         "claim": "[{{tag}}] jsou cheateři",
@@ -1932,14 +1932,33 @@
         "claim": "Drama na fóru kvůli obvinění po vaší výhře. Psát tam nikdo nemusí: poslední slovo mají admini.",
         "rumor": "Přestupové drby. Půlka fóra zná někoho, kdo zná někoho.",
         "yours": "Tvoje obvinění proti nim a co na to admini.",
-        "other": "Z fóra ligy."
+        "other": "Z fóra ligy.",
+        "lfClan": "Někdo hledá klan.",
+        "recruit": "Klan hledá hráče.",
+        "scrim": "Nabídky scrimů: klany hledají tréninkový zápas.",
+        "poll": "Oblíbená zábava fóra: seřadit všechny.",
+        "config": "Řeči o nastavení: sens, rates, zaměřovače, monitory.",
+        "newbie": "Ptá se nováček. Štamgasti odpovídají, většinou.",
+        "server": "Inzerát na server.",
+        "mix": "Večer mixů nebo PUGů: hraje, kdo přijde.",
+        "mapPool": "Stížnosti na map pool.",
+        "lan": "Řeči o LANkách.",
+        "site": "Nový web klanu.",
+        "sponsor": "Drby o sponzorech kolem špičky tabulky.",
+        "promo": "Řeči o postupu: kdo tuhle sezónu postoupí?",
+        "trash": "Trash talk před zápasem.",
+        "ringer": "Obvinění z nelegálního záskoku: za tým hraje někdo mimo soupisku.",
+        "otherResult": "Jiný ligový zápas, probíraný na fóru.",
+        "result": "Tvůj zápas, jak ho probírají oba klany a štamgasti.",
+        "roster": "Novinky ze soupisky.",
+        "signups": "Admini ligy na začátku sezóny."
       },
       "admin": "Admin ligy",
       "guest": "Host",
       "joined": "Registrace: {{when}}",
       "posts": "Příspěvky: {{n}}",
       "goneTitle": "Vlákno zmizelo",
-      "gone": "Fórum drží posledních deset vláken. Tohle už vypadlo.",
+      "gone": "Stará vlákna z fóra mizí. Tohle už je pryč.",
       "back": "Zpět na fórum"
     },
     "rivals": {
@@ -4343,6 +4362,543 @@
       },
       "yourClaim": {
         "0": "Tady [{{tag}}]: myslíme si, že {{them}} cheatují. Admini, mrkněte na to prosím."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "hledam klan (rifler)",
+            "post": "hledam klan. rifler, hraju od 1.3, mam mikrak a vent. vetsinou online po 8. pm nebo me najdete na irc"
+          },
+          "1": {
+            "title": "free agent, hledam tym",
+            "post": "muj starej klan umrel (leader ma zaracha lol). hledam neco polovazne. umim awp nebo entry, ping 30-40"
+          },
+          "2": {
+            "title": "hledam vaznej klan, 16+",
+            "post": "hledam klan, kterej fakt chodi na zapasy. zadnej pubovej hrdina, calluju strategie a dropuju awperovi. xfire v profilu"
+          },
+          "3": {
+            "title": "nepotrebuje nejakej klan cislo 6?",
+            "post": "muzu zaskakovat ve vsedni dny, znam smoky na dust2, nuke a train. na infernu to neumim, nebudu kecat"
+          },
+          "re": {
+            "0": "pm poslana",
+            "1": "nejdriv postni demo lol",
+            "2": "jakej mas ping na nas server",
+            "3": "mozna budem potrebovat nahradu, prijd dneska k nam na kanal",
+            "4": "od 1.3 a porad bez klanu? podezrely",
+            "5": "bump, hrali jsme spolu mix, aim v pohode"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] nabira",
+            "post": "{{clan}} hleda awpera. 16+, mikrak povinnej, musis moct 3 vecery tejdne. tryouty na nasem serveru, pm"
+          },
+          "1": {
+            "title": "[{{tag}}] hleda cislo 5 na sezonu",
+            "post": "jednoho jsme ztratili kvuli jeho holce, takze potrebujem nekoho asap. rifler, slusnej aim, zadny drama. scrimujem skoro kazdej vecer"
+          },
+          "2": {
+            "title": "{{clan}}: tryouty tenhle vikend",
+            "post": "otevreny tryouty so a ne. vlastni cfg, prijd vcas. kdo neprijde na tryout, at to rovnou nezkousi"
+          },
+          "3": {
+            "title": "[{{tag}}] hleda entry fraggera",
+            "post": "potrebujem nekoho, kdo fakt pujde prvni dovnitr. lurkeru mame dost lol. napiste vek, ping a ktery vecery muzete"
+          },
+          "re": {
+            "0": "pm poslana",
+            "1": "jakej je fakt vekovej limit, je mi 15 ale v hlave vic",
+            "2": "kolik veceru jsou 3 vecery",
+            "3": "ztracenej kvuli holce, klasika",
+            "4": "je potreba mikrak nebo staci rychle psat",
+            "5": "bump pro dobrej klan, ti aspon chodej"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim dneska 5v5 {{map}}",
+            "post": "[{{tag}}] hleda scrim dneska ve 21, 5v5 {{map}}, nas server, hltv bezi. kdo se ozve prvni, ma ho"
+          },
+          "1": {
+            "title": "[{{tag}}] hleda scrimy na tenhle tejden",
+            "post": "hledame scrimy na jakejkoli vecer tenhle tejden. hrajem {{map}} a {{map2}}, jiny taky jdou. pridejte si nas na irc"
+          },
+          "2": {
+            "title": "potrebujem scrim HNED",
+            "post": "5 lidi tu, server pripravenej, {{map}}. nekdo? klidne i mix, potrebujem jen 5 tel"
+          },
+          "3": {
+            "title": "[{{tag}}] rozpis scrimu",
+            "post": "bookujem scrimy na dalsi dva tydny. po, st a ct volno. nejradsi {{map2}}, strany nozem"
+          },
+          "re": {
+            "0": "jdem do toho, uz jsme u vas na kanalu",
+            "1": "jaky ip",
+            "2": "ve 22 muzem, ve 21 ne",
+            "3": "ff zapnuty nebo vypnuty?",
+            "4": "zahrajem, ale ne {{map}}. cokoli krome {{map}}",
+            "5": "scrimovali jsme s nima minulej tejden, v pohode lidi, server ale trochu laguje"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "kdo je ted nejlepsi tym v lize {{league}}?",
+            "post": "jen uprimny odpovedi, za vlastni klan se nehlasuje"
+          },
+          "1": {
+            "title": "power rankings, jedem",
+            "post": "postnete svoje top 3 ligy {{league}} pro tuhle sezonu. zacnu: 1. {{top}}, zbytek se pere o druhy misto"
+          },
+          "2": {
+            "title": "anketa: kdo vyhraje ligu {{league}} tuhle sezonu",
+            "post": "hlasy do vlakna, v patek to sectu. zadny multiucty [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, ani to neni tesny",
+            "1": "{{pick}} na lanu, online nekdo jinej",
+            "2": "{{pick}}, kdyz se jim ukaze awper",
+            "3": "vsichni rikaj {{top}}, ale zatim nehrali s nikym dobrym",
+            "4": "{{pick}}. tohle vlakno je k nicemu, tabulka existuje",
+            "5": "cerny kun: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "postnete svoji sens",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. nizka sens nebo jdi domu"
+          },
+          "1": {
+            "title": "vlakno o rates (prectete si to, nez se zeptate, proc vam to laguje)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. jestli mas 56k, rate 4500 a modli se"
+          },
+          "2": {
+            "title": "nejlepsi barva crosshairu?",
+            "post": "uz 2 roky jedu zelenej default. premyslim o azurovy. ma to vliv nebo je to vsechno v hlave"
+          },
+          "3": {
+            "title": "CRT nebo LCD na cs?",
+            "post": "tata chce koupit LCD. je 100hz na CRT fakt takovej rozdil nebo je to mytus"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. nikdy nemenim",
+            "1": "cl_updaterate 101 na 56k lol hodne stesti",
+            "2": "CRT. LCDcka se rozmazavaj jak blazen, na dalku nevidis nic",
+            "3": "high sens hraci jsou vsichni pubovy hrdinove, dokazte mi opak",
+            "4": "{{sens}}, m_filter 0, zadna akcelerace. neni zac",
+            "5": "barva crosshairu je jedno, rozhodujou ruce"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "jak se zlepsit v mireni??",
+            "post": "umiram vsem v lize {{league}}, i na pubech. nejaky rady? trenuju na fy_iceworld"
+          },
+          "1": {
+            "title": "noob otazka: co je 'lo3'",
+            "post": "vsichni pred zapasem pisou lo3 a server se 3x restartuje. proc"
+          },
+          "2": {
+            "title": "jak mate tak nizkej ping",
+            "post": "mam 80-120 na kazdym serveru. je to moje adsl nebo pc. 56k mam jako zalohu lol"
+          },
+          "3": {
+            "title": "je crouch jump zabugovanej?",
+            "post": "nekdy se dostanu na bednu na dust2 mid a nekdy ne. je to server nebo ja"
+          },
+          "re": {
+            "0": "deathmatch servery + aim mapy kazdej den. zkratka neexistuje",
+            "1": "lo3 = live on 3. restartuje se, aby byli vsichni ready. vitej :)",
+            "2": "jsi to ty",
+            "3": "tlacitko hledat existuje",
+            "4": "vypni kazaa, kdyz hrajes",
+            "5": "budte hodny na novacka, kazdej byl nekdy spatnej. krome me"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "levny {{slots}}-slotovy servery pro klany",
+            "post": "{{slots}} slotu, 100 tick, hltv slot v cene. {{price}} mesicne. pm a dostanes tyden zdarma na zkousku"
+          },
+          "1": {
+            "title": "[{{tag}}] verejnej server bezi",
+            "post": "pojdte hrat na nas {{slots}}-slotovej pub, 24/7 {{map}}, admini skoro kazdej vecer, zadny awp kurvy"
+          },
+          "2": {
+            "title": "server k pronajmu, ptejte se na admina",
+            "post": "pronajimame nasi {{slots}}-slotovou masinu ve vsedni vecery, {{price}} mesicne, ftp pristup, hltv. stoji v opravdovym datacentru, ne u me ve sklepe"
+          },
+          "re": {
+            "0": "pingnuto, odsud 35. nice",
+            "1": "{{price}} je zlodejina, ja platim pulku",
+            "2": "ma to hltv na zapasy",
+            "3": "dostanu admina, kdyz prispeju",
+            "4": "vcera vecer kolem 23 tam byl hroznej choke"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix dneska ve 21",
+            "post": "mix na nasem serveru dneska vecer, chybi jeste 6. {{map}} a co vyhraje hlasovani. zadny smurfove, zadny pubovy hrdinove"
+          },
+          "1": {
+            "title": "PUG vecer ve ctvrtek",
+            "post": "tydenni pug, kapitani vybiraj, tymy hotovy do 21. zapisujte se do vlakna"
+          },
+          "2": {
+            "title": "nocni mix nekdo?",
+            "post": "nemuzu spat, server bezi, {{map}}. pojdte"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 kdyz ne {{map}}",
+            "2": "+1, beru bracha",
+            "3": "nemuzu, zitra skola",
+            "4": "minulej mix byl hodinu 4v6, zorganizujte to lip pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "proc je {{map}} porad v map poolu",
+            "post": "nejvic ct-sided mapa vubec. vyhodte ji, vratte {{map2}}"
+          },
+          "1": {
+            "title": "map pool na pristi sezonu",
+            "post": "admini prosim, vic {{map2}}, min {{map}}. vsichni vime, ze hlasovani by stejne vyhrala mapa dust2"
+          },
+          "2": {
+            "title": "mapa {{map}} je rozbita a vsichni to vedi",
+            "post": "boost spoty vsude, jeden smoke zastavi celej tym. kdo tohle vybira"
+          },
+          "re": {
+            "0": "{{map}} je ok, vas tym proste neumi execute",
+            "1": "{{map2}} je horsi a ty to vis",
+            "2": "celou sezonu dust2, problem vyresenej",
+            "3": "nikdy to nezmeni, admini maj moc prace",
+            "4": "+1 vyhodit {{map}}",
+            "5": "nauc se smoky"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN party tuhle sobotu",
+            "post": "u me ve sklepe, 12 mist, vlastni pc a prodluzku s sebou. mamka dela chlebicky"
+          },
+          "1": {
+            "title": "jede nekdo pristi mesic na velkou LAN?",
+            "post": "premyslim, ze bysme jeli s klanem. kdo ponese CRTcka, ja to znova delat nebudu"
+          },
+          "2": {
+            "title": "turnaj v herne",
+            "post": "herna ve meste dela turnaj 5v5, startovne $10, vitez dostane grafarnu. kdo jde do toho"
+          },
+          "re": {
+            "0": "beru svoji 19 palcovou CRTcku, potrebuju dva lidi na noseni",
+            "1": "chlebicky = jdu",
+            "2": "na minuly LANce nekdo zakopnul o switch ve finale",
+            "3": "nasi rekli mozna, takze ne",
+            "4": "na lanu se ukaze, kdo je fakt dobrej"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] novej web je venku!",
+            "post": "{{clan}} ma konecne poradnej web. novinky, soupiska, dema. podepiste se do knihy navstev, flame se maze"
+          },
+          "1": {
+            "title": "mrknete na nas novej layout",
+            "post": "celej vikend padl na web [{{tag}}]. flash intro uz brzo. napiste, co rikate (budte hodny)"
+          },
+          "2": {
+            "title": "web [{{tag}}] se prestehoval",
+            "post": "zmenili jsme hosting, starej umrel. aktualizujte si zalozky a pridejte nas do odkazu"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "web je hezkej, ale hudba se pousti sama",
+            "2": "kniha navstev podepsana",
+            "3": "geocities volalo",
+            "4": "hodte na nas odkaz a my pridame vas"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] ma sponzora?",
+            "post": "prej {{sClan}} jedna s mistnim pc obchodem. aspon podlozky pod mys a tricka zadarmo. maj se"
+          },
+          "1": {
+            "title": "drb o sponzorovi",
+            "post": "rika se, ze [{{sTag}}] ma v rukavu hardwarovyho sponzora, jestli tuhle sezonu postoupi. vi nekdo vic"
+          },
+          "2": {
+            "title": "jak se vubec shani sponzor",
+            "post": "[{{sTag}}] ho prej ted ma. to se proste pisou maily firmam nebo jak"
+          },
+          "re": {
+            "0": "je to 10% kupon, uklidnete se",
+            "1": "sluchatka zadarmo se v tyhle lize pocitaj jako sponzor lol",
+            "2": "prejem jim to, zaslouzi si to",
+            "3": "uvidite, ted pristi tejden prohrajou",
+            "4": "muj stryc ma obchod s pocitacema, chcete sponzora jmenem Franta"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "postoupi [{{usTag}}]?",
+            "post": "{{us}} vypada tuhle sezonu dobre. dostanou se do ligy {{up}}, nebo to v play-off zvoraji?"
+          },
+          "1": {
+            "title": "kdo postoupi do ligy {{up}} tuhle sezonu",
+            "post": "[{{usTag}}] a {{other}} vypadaj jako favoriti. ma jeste nekdo sanci?"
+          },
+          "2": {
+            "title": "[{{usTag}}] pristi sezonu v lize {{up}}?",
+            "post": "jestli to takhle vydrzi, jsou odsud pryc. uvidime se v lize {{up}}"
+          },
+          "re": {
+            "0": "zvoraji to. pokazdy",
+            "1": "v lize {{up}} je rozstrilej, ten skok je obrovskej",
+            "2": "jsou fakt dobri, jejich posledni zapas na hltv byl sila",
+            "3": "play-off je jina hra",
+            "4": "postupte uz, at mame sanci i my ostatni"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] pristi tejden",
+            "post": "free win. uvidime se na serveru, vemte si kapesnicky"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] tip",
+            "post": "{{win}}-3. a ty 3 jsou eco kola, ktery hodime pro srandu"
+          },
+          "2": {
+            "title": "klan {{us}} je prerecenenej",
+            "post": "nikoho neporazili. uvidime, co se stane, az budou hrat s opravdovym tymem"
+          },
+          "3": {
+            "title": "vzkaz pro [{{usTag}}]",
+            "post": "ping vasho serveru je vtip a vas awper taky. uvidime se pristi tejden"
+          },
+          "re": {
+            "0": "velky reci na tym, kterej minulej tejden prohral s mixem",
+            "1": "screenujte tohle vlakno",
+            "2": "a proto se nepostuje pred zapasem",
+            "3": "lol a jedem",
+            "4": "[{{usTag}}] tohle forum ani necte",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] a nelegalni zaskok",
+            "post": "jeden z jejich petky vcera vubec nebyl na soupisce. hraje vyssi divizi, vsichni to vi. admini?"
+          },
+          "1": {
+            "title": "nelegalni zaskoky v lize {{league}}?",
+            "post": "[{{fwTag}}] prisli s nejakym chlapkem, kteryho nikdy nikdo nevidel, a ten nam nasil 30 fragu. jasne."
+          },
+          "2": {
+            "title": "{{fw}}: kontrola soupisky pls",
+            "post": "admini, muzete zkontrolovat, kdo za [{{fwTag}}] hral proti nam? novej nick, sileny aim, „jenom kamos“. aha"
+          },
+          "re": {
+            "0": "nebo jste proste prohrali lol",
+            "1": "to byl jeho bratranec, je novej",
+            "2": "hod demo nebo prestan brecet",
+            "3": "admini to stejne nikdy nekontrolujou",
+            "4": "kazdej tym, co vas porazi, ma asi zaskok"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] na mape {{fmap}}. dobry hry, diky, ze jste prisli vcas"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} na mape {{fmap}}",
+            "post": "{{fws}}-{{fls}}. nas awper byl v ranu, dema pozdeji na nasem webu"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo je venku, {{fmap}}. par z vas se ptalo, jak delame execute na B, tady to mate"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, odveta?",
+            "2": "{{fmap}} je stejne hod minci",
+            "3": "nice, videno na hltv",
+            "4": "jejich eco kola byly vtip"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} na mape {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] – nedostaveni se, zapas s [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] vzdava zapas s [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} na mape {{map}} – totalni masakr, diky za hry",
+            "1": "{{ws}}-{{ls}}, dobrej zapas. diky vsem, co se divali",
+            "2": "gg wp. {{map}} je ted nase mapa, sorry not sorry",
+            "3": "dobry hry [{{lTag}}], tesnejsi nez skore. demo na nasem webu",
+            "4": "carry od {{star}}, my ostatni jsme jen koukali. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, remiza. nikdo neni spokojenej, ale gg",
+            "1": "remiza na mape {{map}}. odveta jako scrim, kdykoli"
+          },
+          "noshow": {
+            "0": "Admin: Klan [{{lTag}}] se nedostavil. Kontumační výhra pro [{{wTag}}]. Pravidla jsou pravidla.",
+            "1": "Admin: Klan [{{lTag}}] se po 15 minutách nedostavil. Výhra pro [{{wTag}}]."
+          },
+          "forfeit": {
+            "0": "Admin: Klan [{{lTag}}] odešel uprostřed zápasu. To se počítá jako kontumace, vyhrává [{{wTag}}].",
+            "1": "Admin: Klan [{{lTag}}] zápas nedohrál. Kontumační výhra pro [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "rikali jsme, ze {{map}} je nase",
+              "3": "{{star}} MVP",
+              "4": "dobrej zapas, vas entry byl otravnej lol",
+              "5": "dalsi."
+            },
+            "gg": {
+              "0": "gg wp, zaslouzili jste si to",
+              "1": "gg, v odvete vas dostanem",
+              "2": "gg. prohrali jsme to na eco kolech",
+              "3": "gg, {{star}} – neskutecny"
+            },
+            "salty": {
+              "0": "lag. vas server stoji ve sklepe",
+              "1": "gg asi. hrali jsme se 2 nahradnikama",
+              "2": "pulka z nas byla na 56k, nic to neznamena",
+              "3": "pekny kempeni",
+              "4": "{{map}} je mapa pro srandu, odveta na normalni mape"
+            },
+            "crowd": {
+              "0": "na hltv to pistolovy kolo bylo sileny",
+              "1": "tesny, gg obema",
+              "2": "lol to skore",
+              "3": "demo? chci videt ten clutch",
+              "4": "[{{wTag}}] vypada tuhle sezonu silne",
+              "5": "kde bylo tohle nasazeni minulou sezonu"
+            },
+            "streakWon": {
+              "0": "[{{sTag}}]: {{streak}}. vyhra v rade. zastavte je nekdo",
+              "1": "[{{sTag}}] na serii {{streak}} v rade, kdo dalsi",
+              "2": "{{streak}} v rade. to jsou fakt dobri?"
+            },
+            "streakLost": {
+              "0": "[{{sTag}}]: {{streak}}. prohra v rade, drsna sezona",
+              "1": "[{{sTag}}] ted nemuze vyhrat ani omylem"
+            },
+            "ringer": {
+              "0": "kdo je {{star}}? tenhle nick v lize {{league}} nikdo nezna. zaskok much",
+              "1": "pekny zaskok",
+              "2": "{{star}} rozhodne neni smurf z vyssi divize, jasne"
+            },
+            "free": {
+              "0": "byli jsme na serveru presne ve 21. free win asi",
+              "1": "20 min cekani na nic",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "spadl nam server a zadali jsme o prelozeni. mrkni do pm, admine",
+              "1": "pulce tymu vypadl proud, psali jsme to pred zapasem",
+              "2": "nemohli pockat ani 5 minut. styl"
+            },
+            "sorry": {
+              "0": "sorry lidi, nedali jsme dohromady 5. odveta jako scrim?",
+              "1": "nase chyba. uz se to nestane",
+              "2": "real life zasahl, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: Kontumace platí. Žádosti o přeložení se podávají 24 hodin předem, stojí to v pravidlech.",
+              "1": "Admin: Zamčeno. Řešte to přes PM."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] vita: {{name}}",
+              "post": "privitejte v klanu {{us}} novou posilu: {{name}}. tryouty dopadly dobre, prvni zapas pristi tejden"
+            },
+            "1": {
+              "title": "zmena soupisky: {{name}} jde do [{{usTag}}]",
+              "post": "{{name}} je s nama. potrebovali jsme nekoho, kdo mluvi na ventu, ted mame nekoho, kdo nezavre pusu"
+            },
+            "2": {
+              "title": "nova posila",
+              "post": "[{{usTag}}] bere do tymu: {{name}}. scrimy vitany"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} odchazi z [{{usTag}}]",
+              "post": "{{name}} uz neni s nama. zadny drama, hodne stesti"
+            },
+            "1": {
+              "title": "zmena soupisky",
+              "post": "{{name}} a [{{usTag}}] jdou kazdej svou cestou. shanime nahradu"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "novej klan: {{us}} [{{usTag}}]",
+              "post": "cus vsichni, jsme novy v lize {{league}}: {{names}}. scrimujem skoro kazdej vecer, pridejte si nas na irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] je tady",
+              "post": "klan {{us}} prave vznikl. soupiska: {{names}}. budte na nas hodny (nebudte)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "vitej",
+              "1": "dobra posila",
+              "2": "gl v tyhle sezone",
+              "3": "kdo? to jmeno mi nic nerika"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "kam dal?",
+              "2": "to se dalo cekat"
+            },
+            "newClan": {
+              "0": "vitejte v lize {{league}}",
+              "1": "dejte si s nama nekdy scrim",
+              "2": "dalsi novej klan, super. uvidime se na serveru"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: rozpis nové sezóny je venku",
+            "post": "Rozpis je venku. MR{{mr}}, 5v5, nedostavení se po 15 minutách znamená kontumaci, dema na požádání. glhf všem"
+          },
+          "1": {
+            "title": "{{league}}: sezóna začíná",
+            "post": "Zápasy jsou rozepsané. Zápasové servery musí mít HLTV slot. Než se začnete ptát, přečtěte si prosím vlákno s pravidly."
+          },
+          "2": {
+            "title": "pravidla sezóny + rozpis",
+            "post": "Stejná pravidla jako minulou sezónu: MR{{mr}}, strany nožem, ff zapnutý, žádné skripty. Výsledky hlaste v tomhle fóru."
+          },
+          "re": {
+            "0": "glhf vsem",
+            "1": "muzem si zmenit tag v pulce sezony?",
+            "2": "kdy zacina play-off",
+            "3": "{{map}} v 1. tydnu, nice",
+            "4": "kdo jeste vede klan z minuly sezony lol"
+          }
+        }
       }
     },
     "news": {
