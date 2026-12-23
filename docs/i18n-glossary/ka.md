@@ -588,3 +588,4 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 - model sequence (Weapon/Class Studio, rust) / prefab library / portal file (.prt) | სექვენსი / პრეფაბების ბიბლიოთეკა / პორტალების ფაილი; soundboard „საუნდბორდი“ (= bots:micspam.board)
 
 - (top-up) Add existing servers: nav Add one you already run → **არსებული სერვერის დამატება**; Remove from this computer only → **მხოლოდ ამ კომპიუტერიდან წაშლა**; Look for servers → **სერვერების ძებნა**
+- (career forum) Forum everyday threads: LF clan „ვეძებ კლანს“; forum ringer (not on the roster, from a higher division) „გარედან მოყვანილი (მოთამაშე)“ (the Career stand-in stays შემცვლელი); forfeit win „ტექნიკური მოგება“, forfeit loss „ტექნიკური წაგება“; no-show „არ გამოცხადდა“ / „გამოუცხადებლობა“; reschedule „გადატანა“; map pool „მეპ-პული“; playoffs „პლეი-ოფი“; draw „ფრე“; trash talk „ტრეშ-თოქი“
