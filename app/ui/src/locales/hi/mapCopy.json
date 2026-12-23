@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "मैप {{map}} कॉपी हो रहा है…"
+  },
+  "rotation": {
+    "notOnServer_one": "इस रोटेशन का {{count}} मैप इस सर्वर पर नहीं है।",
+    "notOnServer_other": "इस रोटेशन के {{count}} मैप इस सर्वर पर नहीं हैं।",
+    "yourGameHas": "आपके गेम में ये हैं: {{maps}}।",
+    "copyThem": "इन्हें कॉपी करें",
+    "notInYourGame_one": "आपके गेम में भी नहीं:",
+    "notInYourGame_other": "आपके गेम में भी नहीं:",
+    "gameBananaPage": "GameBanana पेज",
+    "getMaps": "मैप पाएँ",
+    "getMapsNote": "इन्हें इस सर्वर के लिए ढूँढता है।",
+    "added": "इस रोटेशन के लिए आपके गेम से जोड़े गए:",
+    "remove": "हटाएँ",
+    "removing": "हटाया जा रहा है…",
+    "removed": "हटाए गए: {{maps}}।"
+  },
+  "modeMaps": {
+    "notOnServer_one": "मोड {{mode}} चल रहा है, और इसका {{count}} मैप इस सर्वर पर नहीं है।",
+    "notOnServer_other": "मोड {{mode}} चल रहा है, और इसके {{count}} मैप इस सर्वर पर नहीं हैं।",
+    "notOnServerBefore_one": "मोड {{mode}} का {{count}} मैप इस सर्वर पर नहीं है।",
+    "notOnServerBefore_other": "मोड {{mode}} के {{count}} मैप इस सर्वर पर नहीं हैं।",
+    "copiedWhenSwitching": "स्विच होते समय ये सर्वर पर कॉपी हो जाते हैं।",
+    "copyAfter": "स्विच हो जाने के बाद इन्हें “मोड” पेज से कॉपी करें।",
+    "rotation": "इसका रोटेशन “रोटेशन और एक्स्ट्रा” में है ›"
   }
 }

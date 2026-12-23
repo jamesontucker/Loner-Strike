@@ -34,6 +34,7 @@
     "acceptedAnInvite": "इनवाइट स्वीकार किया",
     "madeAnInviteForA": "मॉडरेटर के लिए इनवाइट बनाया",
     "typedInTheConsole": "कंसोल में टाइप किया: {{command}}",
+    "changedTheChatCommands": "चैट कमांड बदले",
     "changedTheModesInThe": "मोड वोट के मोड बदले",
     "changedA5v5Match": "5v5 मैच बदला",
     "sent": "{{cmd}} भेजा",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "एक खिलाड़ी को म्यूट किया",
     "setFor": "मोड {{mode}} के लिए {{cvar}} को {{value}} किया",
     "setTo": "{{cvar}} को {{value}} किया",
-    "changedAModeSetting": "एक मोड सेटिंग बदली"
+    "changedAModeSetting": "एक मोड सेटिंग बदली",
+    "madeAChange": "एक बदलाव किया"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

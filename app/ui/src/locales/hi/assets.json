@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "मैप में “{{query}}” से मिलता {{count}} टेक्सचर",
   "textureCountMatchingMaps_other": "मैप में “{{query}}” से मिलते {{count}} टेक्सचर",
   "mapsScopeSuffix": " · वे टेक्सचर जो मैप अपने अंदर रखते हैं",
-  "andMore": "और {{count}} दूसरे"
+  "andMore": "और {{count}} दूसरे",
+  "no3d": "यह कंप्यूटर यहाँ 3D नहीं दिखा सकता।",
+  "view3dStopped": "इस कंप्यूटर पर 3D व्यू बार-बार रुक रहा है। आपका काम सुरक्षित है।",
+  "tryAgain": "फिर से कोशिश करें",
+  "resetView": "व्यू रीसेट करें"
 }
