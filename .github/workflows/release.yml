@@ -377,8 +377,10 @@ jobs:
           mkdir -p app/src-tauri/binaries
           # (whisper-rs-sys: the cmake crate fills CMAKE_<LANG>_FLAGS_RELEASE without /O2 for
           # MSVC, so Whisper was built unoptimised and heard a 2 s line in ~3 s instead of
-          # ~0.4 s. Set here they're used as given; llama-cpp-sys gets /O2 by itself.)
-          ( cd app/voice-agent && CMAKE_C_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" cargo build --release --locked && cp target/release/ls-voice.exe ../src-tauri/binaries/ls-voice-x86_64-pc-windows-msvc.exe )
+          # ~0.4 s. Set here they're used as given; llama-cpp-sys gets /O2 by itself. Written with '-':
+          # this step is Git's bash, whose MSYS turns a "/O2" handed to a Windows program into
+          # "C:/Program Files/Git/O2" (cl: C1083), and cl takes "-O2" the same as "/O2".)
+          ( cd app/voice-agent && CMAKE_C_FLAGS_RELEASE="-O2 -Ob2 -DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="-O2 -Ob2 -DNDEBUG" cargo build --release --locked && cp target/release/ls-voice.exe ../src-tauri/binaries/ls-voice-x86_64-pc-windows-msvc.exe )
           ( cd app/intent-agent && cargo build --release --locked && cp target/release/ls-intent.exe ../src-tauri/binaries/ls-intent-x86_64-pc-windows-msvc.exe )
           # (bot voices' live lines on the processor; its build.rs gives MSVC /O2 itself)
           ( cd app/tts-agent && cargo build --release --locked && cp target/release/ls-tts.exe ../src-tauri/binaries/ls-tts-x86_64-pc-windows-msvc.exe )
