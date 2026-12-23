@@ -5,7 +5,7 @@ import os, sys, json, re, subprocess
 W = 'S:/ls-agents/voices4'; OUT = 'F:/ls-voices4/samples'; FF = 'C:/ffmpeg/bin/ffmpeg.exe'
 sys.path.insert(0, W)
 from v4lib import norm
-KEY = {'pl': {'rushb': [['rasz', 'rush', 'rash', 'rus'], ['b', 'be', 'bee']], 'pl_57': [['wycof']], 'pl_59': [['za'], ['mna', 'mnom']], 'pl_52': [['oslan']], 'pl_51': [['pak']], 'pl_55': [['drop']]},
+KEY = {'pl': {'rushb': [['rasz', 'rush', 'rash', 'rus'], ['b', 'be', 'bee']], 'pl_57': [['wycof']], 'pl_59': [['za'], ['mna', 'mnom']], 'pl_52': [['osłan', 'oslan']], 'pl_51': [['pak']], 'pl_55': [['drop']]},
        'tr': {'tr_56': [['geri'], ['cekil']], 'tr_58': [['takip']], 'tr_52': [['kolla']], 'tr_51': [['bomba'], ['kurul']], 'tr_64': [['b', 'be', 'bede'], ['bir', '1']], 'tr_65': [['bir', '1'], ['kald']]},
        'lv': {'lv_75': [['b', 'be'], ['ras', 'rash', 'rus']], 'lv_57': [['atkap']], 'lv_59': [['sekoj'], ['man']], 'lv_52': [['nosedz', 'nosegz']], 'lv_51': [['bumb'], ['nolik']], 'lv_55': [['drop']]},
        'uk': {'uk_76': [['раш'], ['б', 'бе']], 'uk_57': [['відход', 'видход']], 'uk_59': [['за'], ['мною']], 'uk_52': [['прикри']], 'uk_51': [['бомб'], ['сто']], 'uk_55': [['дроп']]}}

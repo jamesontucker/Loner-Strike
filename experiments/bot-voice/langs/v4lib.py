@@ -153,29 +153,30 @@ def yield_check():
 def stop_asked():
     return os.path.exists(W + '/STOP')
 
-_w = None
+_w = {}
 import threading
 _wlock = threading.Lock()
 # where Whisper runs: the card (checks next to ls-tts) or the processor (next to the voice design model: the
 # card's memory is shared with the installed app and the desktop, and a model that spills into system memory
 # crawls)
 WHISPER_DEV = 'cuda:0'
-def whisper():
-    global _w
+# Latvian is checked by Whisper large-v3-turbo (MIT): Whisper small hears Latvian badly whoever speaks it (28% of orders
+# from Piper's own Latvian voice, docs/notes/VOICE-LANGUAGES.md), so it can't tell a good take from a bad one
+BIG = os.environ.get('V4_WHISPER_BIG', W + '/whisper-turbo'); BIG_LANGS = ('lv',)
+def whisper(code=None):
     with _wlock:
-        return _whisper()
+        p = BIG if code in BIG_LANGS and os.path.exists(BIG + '/model.safetensors') else os.environ.get('V4_WHISPER', 'F:/ls-tts/models/whisper-m')
+        return _whisper(p)
 
-def _whisper():
-    global _w
-    if _w is None:
+def _whisper(p):
+    if p not in _w:
         import torch
         from transformers import WhisperProcessor, WhisperForConditionalGeneration as WM
-        p = os.environ.get('V4_WHISPER', 'F:/ls-tts/models/whisper-m')
         dt = torch.float16 if WHISPER_DEV.startswith('cuda') else torch.float32
         if not WHISPER_DEV.startswith('cuda'):
             torch.set_num_threads(int(os.environ.get('V4_THREADS', '6')))
-        _w = (WhisperProcessor.from_pretrained(p), WM.from_pretrained(p, torch_dtype=dt).to(WHISPER_DEV).eval())
-    return _w
+        _w[p] = (WhisperProcessor.from_pretrained(p), WM.from_pretrained(p, torch_dtype=dt).to(WHISPER_DEV).eval())
+    return _w[p]
 
 ZH_PROMPT = {'zh': '以下是普通话的句子。', 'zh-tw': '以下是普通話的句子。'}
 
@@ -183,7 +184,7 @@ def hear(a, sr, code, variant=None):
     """(language Whisper hears, its probability, P(told language), text heard told the language)
     code: Whisper's code; variant 'zh-tw' prompts traditional characters"""
     import torch, librosa
-    pr, mo = whisper()
+    pr, mo = whisper(code)
     dev = WHISPER_DEV; dt = torch.float16 if dev.startswith('cuda') else torch.float32
     x = pr(librosa.resample(np.asarray(a, dtype=np.float32), orig_sr=sr, target_sr=16000), sampling_rate=16000, return_tensors='pt').input_features.to(dev, dt)
     gc = mo.generation_config; l2i = gc.lang_to_id
@@ -255,6 +256,7 @@ def audio_stats(a, sr):
     clip = int(np.sum(np.abs(a) >= 0.999))
     return dict(dur=round(dur, 2), rms_db=round(20 * np.log10(rms + 1e-9), 1), peak=round(peak, 3), clipped_samples=clip)
 
+NO_LID = ('lv', 'uk')
 LOUD = -23.6   # (agecheck.py: the median loudness of pack 2d's made-ahead lines, dB RMS)
 def tighten(x, sr):
     """silence trimmed at the ends, pauses inside cut to 0.2 s (tts_live.py's)"""
@@ -303,5 +305,7 @@ def check(a, sr, expect, wc, accept=(), english_ok=False):
     if c > 0.5: why.append('words off (cer %.2f)' % c)
     if not e: why.append('end missing')
     short = len(norm(expect, wc)) <= 6
-    if det != wc and pt < 0.2 and not short and not (english_ok and det == 'en'): why.append(f'heard as {det}')
+    # (Latvian and Ukrainian: no language guess. Whisper small's guess on a one-second clip calls Ukrainian "ru" and
+    # Latvian anything, while it writes the words right when told the language: "Бомба стоїть." heard as ru, 2026-12-23)
+    if det != wc and pt < 0.2 and not short and not (english_ok and det == 'en') and wc not in NO_LID: why.append(f'heard as {det}')
     return not why, dict(s, lang_heard=det, p_target=round(pt, 2), heard=h, cer=round(c, 2), end_ok=e, why='; '.join(why))
