@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Los equipos y jugadores del World Cyber Gathering son parodias cariñosas de la escena de los 2000."
   },
-  "irc": {
-    "sayIn": "Mensaje en {{chan}}",
-    "nicks": "Nicks",
-    "nickTip": "Haz clic en un nick para ver quién es. Doble clic para escribirle en privado.",
-    "query": "Mensaje privado",
-    "close": "Cerrar {{name}}",
-    "away": "{{name}} está ausente: {{msg}}",
-    "noSuchNick": "{{nick}}: No existe ese nick/canal",
-    "notOn": "{{nick}} no está en {{chan}}",
-    "unknownCommand": "{{cmd}} Comando desconocido",
-    "cantClose": "{{chan}} sigue abierto: solo se cierra una ventana de mensaje privado",
-    "params": "{{cmd}}: faltan parámetros",
-    "help": "Comandos: /me <acción> · /msg <nick> <texto> · /query <nick> · /close · /whois <nick> · @nick, o nick: al principio, dice a quién va la línea · Tab completa un nick",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "La web de tu clan",
@@ -805,7 +790,20 @@
     "moveYes": "np, nos sirve",
     "moveNo": "a esa hora no podemos, la mitad trabaja. juguemos cuando estaba pactado",
     "vacationBye": "me voy {{days}} dias. no disuelvan el clan mientras no estoy",
-    "vacationReply": "diviertete. vamos a estar aqui. creo"
+    "vacationReply": "diviertete. vamos a estar aqui. creo",
+    "sayIn": "Mensaje en {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Haz clic en un nick para ver quién es. Doble clic para escribirle en privado.",
+    "query": "Mensaje privado",
+    "close": "Cerrar {{name}}",
+    "away": "{{name}} está ausente: {{msg}}",
+    "noSuchNick": "{{nick}}: No existe ese nick/canal",
+    "notOn": "{{nick}} no está en {{chan}}",
+    "unknownCommand": "{{cmd}} Comando desconocido",
+    "cantClose": "{{chan}} sigue abierto: solo se cierra una ventana de mensaje privado",
+    "params": "{{cmd}}: faltan parámetros",
+    "help": "Comandos: /me <acción> · /msg <nick> <texto> · /query <nick> · /close · /whois <nick> · @nick, o nick: al principio, dice a quién va la línea · Tab completa un nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

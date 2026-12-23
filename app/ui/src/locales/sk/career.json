@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Tímy a hráči na World Cyber Gathering sú láskavou paródiou na scénu z nultých rokov."
   },
-  "irc": {
-    "sayIn": "Správa do {{chan}}",
-    "nicks": "Nicky",
-    "nickTip": "Klikni na nick a uvidíš, kto to je. Dvojklikom mu napíšeš súkromne.",
-    "query": "Súkromná správa",
-    "close": "Zavrieť {{name}}",
-    "away": "{{name}} je preč: {{msg}}",
-    "noSuchNick": "{{nick}}: Taký nick/kanál neexistuje",
-    "notOn": "{{nick}} nie je v {{chan}}",
-    "unknownCommand": "{{cmd}} Neznámy príkaz",
-    "cantClose": "{{chan}} zostáva otvorený: zatvára sa len okno súkromných správ",
-    "params": "{{cmd}}: málo parametrov",
-    "help": "Príkazy: /me <akcia> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick alebo nick: na začiatku riadka hovorí, komu je určený · Tab doplní nick",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Web tvojho klanu",
@@ -805,7 +790,20 @@
     "moveYes": "np, nam to vyhovuje",
     "moveNo": "ten cas nejde, polka nasich robi. hrame v povodnom case",
     "vacationBye": "mizim na {{days}} dni. nerozpustite sa kym som prec",
-    "vacationReply": "uzi si to. budeme tu. asi"
+    "vacationReply": "uzi si to. budeme tu. asi",
+    "sayIn": "Správa do {{chan}}",
+    "nicks": "Nicky",
+    "nickTip": "Klikni na nick a uvidíš, kto to je. Dvojklikom mu napíšeš súkromne.",
+    "query": "Súkromná správa",
+    "close": "Zavrieť {{name}}",
+    "away": "{{name}} je preč: {{msg}}",
+    "noSuchNick": "{{nick}}: Taký nick/kanál neexistuje",
+    "notOn": "{{nick}} nie je v {{chan}}",
+    "unknownCommand": "{{cmd}} Neznámy príkaz",
+    "cantClose": "{{chan}} zostáva otvorený: zatvára sa len okno súkromných správ",
+    "params": "{{cmd}}: málo parametrov",
+    "help": "Príkazy: /me <akcia> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick alebo nick: na začiatku riadka hovorí, komu je určený · Tab doplní nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

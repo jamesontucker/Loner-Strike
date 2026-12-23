@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Teams and players at the World Cyber Gathering are affectionate parodies of the 2000s scene."
   },
-  "irc": {
-    "sayIn": "Message {{chan}}",
-    "nicks": "Nicks",
-    "nickTip": "Click a nick to see who they are. Double-click to message them privately.",
-    "query": "Private message",
-    "close": "Close {{name}}",
-    "away": "{{name}} is away: {{msg}}",
-    "noSuchNick": "{{nick}}: No such nick/channel",
-    "notOn": "{{nick}} isn't on {{chan}}",
-    "unknownCommand": "{{cmd}} Unknown command",
-    "cantClose": "{{chan}} stays open: only a private message window closes",
-    "params": "{{cmd}}: not enough parameters",
-    "help": "Commands: /me <action> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick, or nick: at the start, says who a line is to · Tab completes a nick",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Your clan's website",
@@ -800,7 +785,20 @@
     "moveYes": "np, that works for us",
     "moveNo": "can't do that time, half our guys work. play it when it's set",
     "vacationBye": "heading out for {{days}} days. don't disband while i'm gone",
-    "vacationReply": "have fun. we'll be here. probably"
+    "vacationReply": "have fun. we'll be here. probably",
+    "sayIn": "Message {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Click a nick to see who they are. Double-click to message them privately.",
+    "query": "Private message",
+    "close": "Close {{name}}",
+    "away": "{{name}} is away: {{msg}}",
+    "noSuchNick": "{{nick}}: No such nick/channel",
+    "notOn": "{{nick}} isn't on {{chan}}",
+    "unknownCommand": "{{cmd}} Unknown command",
+    "cantClose": "{{chan}} stays open: only a private message window closes",
+    "params": "{{cmd}}: not enough parameters",
+    "help": "Commands: /me <action> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick, or nick: at the start, says who a line is to · Tab completes a nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

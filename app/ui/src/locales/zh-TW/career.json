@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gathering 上的戰隊和選手，都是對 2000 年代電競圈充滿愛的惡搞。"
   },
-  "irc": {
-    "sayIn": "在 {{chan}} 發言",
-    "nicks": "暱稱",
-    "nickTip": "點暱稱看看是誰，雙擊可以私訊。",
-    "query": "私訊",
-    "close": "關閉 {{name}}",
-    "away": "{{name}} 不在：{{msg}}",
-    "noSuchNick": "{{nick}}: 沒有這個暱稱/頻道",
-    "notOn": "{{nick}} 不在 {{chan}}",
-    "unknownCommand": "{{cmd}} 未知指令",
-    "cantClose": "{{chan}} 不能關閉：只有私訊視窗可以關",
-    "params": "{{cmd}}: 參數不夠",
-    "help": "指令：/me <動作> · /msg <暱稱> <內容> · /query <暱稱> · /close · /whois <暱稱> · 用 @暱稱，或行首寫 暱稱:，表示對誰說 · 按 Tab 補完暱稱",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "你的戰隊網站",
@@ -789,7 +774,20 @@
     "moveYes": "沒問題 我們可以",
     "moveNo": "那個時間不行 我們一半人要上班 照原本時間打",
     "vacationBye": "我出去 {{days}} 天 我不在的時候不要解散喔",
-    "vacationReply": "玩得開心 我們會在 應該啦"
+    "vacationReply": "玩得開心 我們會在 應該啦",
+    "sayIn": "在 {{chan}} 發言",
+    "nicks": "暱稱",
+    "nickTip": "點暱稱看看是誰，雙擊可以私訊。",
+    "query": "私訊",
+    "close": "關閉 {{name}}",
+    "away": "{{name}} 不在：{{msg}}",
+    "noSuchNick": "{{nick}}: 沒有這個暱稱/頻道",
+    "notOn": "{{nick}} 不在 {{chan}}",
+    "unknownCommand": "{{cmd}} 未知指令",
+    "cantClose": "{{chan}} 不能關閉：只有私訊視窗可以關",
+    "params": "{{cmd}}: 參數不夠",
+    "help": "指令：/me <動作> · /msg <暱稱> <內容> · /query <暱稱> · /close · /whois <暱稱> · 用 @暱稱，或行首寫 暱稱:，表示對誰說 · 按 Tab 補完暱稱",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

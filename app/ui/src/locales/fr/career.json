@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Les équipes et les joueurs du World Cyber Gathering sont des parodies affectueuses de la scène des années 2000."
   },
-  "irc": {
-    "sayIn": "Message dans {{chan}}",
-    "nicks": "Pseudos",
-    "nickTip": "Clique sur un pseudo pour voir qui c'est. Double-clic pour lui écrire en privé.",
-    "query": "Message privé",
-    "close": "Fermer {{name}}",
-    "away": "{{name}} n'est pas là : {{msg}}",
-    "noSuchNick": "{{nick}} : Pseudo/canal inexistant",
-    "notOn": "{{nick}} n'est pas sur {{chan}}",
-    "unknownCommand": "{{cmd}} Commande inconnue",
-    "cantClose": "{{chan}} reste ouvert : seule une fenêtre de message privé se ferme",
-    "params": "{{cmd}} : pas assez de paramètres",
-    "help": "Commandes : /me <action> · /msg <pseudo> <texte> · /query <pseudo> · /close · /whois <pseudo> · @pseudo, ou pseudo: en début de ligne, dit à qui elle s'adresse · Tab complète un pseudo",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Le site de ton clan",
@@ -798,7 +783,20 @@
     "moveYes": "np, ça nous va",
     "moveNo": "on peut pas à cette heure-là, la moitié des nôtres bossent. on joue à l'heure prévue",
     "vacationBye": "je pars {{days}} jours. dissolvez pas le clan pendant que jsuis pas là",
-    "vacationReply": "amuse-toi bien. on sera là. sûrement"
+    "vacationReply": "amuse-toi bien. on sera là. sûrement",
+    "sayIn": "Message dans {{chan}}",
+    "nicks": "Pseudos",
+    "nickTip": "Clique sur un pseudo pour voir qui c'est. Double-clic pour lui écrire en privé.",
+    "query": "Message privé",
+    "close": "Fermer {{name}}",
+    "away": "{{name}} n'est pas là : {{msg}}",
+    "noSuchNick": "{{nick}} : Pseudo/canal inexistant",
+    "notOn": "{{nick}} n'est pas sur {{chan}}",
+    "unknownCommand": "{{cmd}} Commande inconnue",
+    "cantClose": "{{chan}} reste ouvert : seule une fenêtre de message privé se ferme",
+    "params": "{{cmd}} : pas assez de paramètres",
+    "help": "Commandes : /me <action> · /msg <pseudo> <texte> · /query <pseudo> · /close · /whois <pseudo> · @pseudo, ou pseudo: en début de ligne, dit à qui elle s'adresse · Tab complète un pseudo",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

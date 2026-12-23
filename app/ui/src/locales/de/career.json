@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Teams und Spieler beim World Cyber Gathering sind liebevolle Parodien der Szene der 2000er."
   },
-  "irc": {
-    "sayIn": "Nachricht an {{chan}}",
-    "nicks": "Nicks",
-    "nickTip": "Klick auf einen Nick, um zu sehen, wer das ist. Doppelklick für eine private Nachricht.",
-    "query": "Private Nachricht",
-    "close": "{{name}} schließen",
-    "away": "{{name}} ist abwesend: {{msg}}",
-    "noSuchNick": "{{nick}}: Kein solcher Nick/Channel",
-    "notOn": "{{nick}} ist nicht in {{chan}}",
-    "unknownCommand": "{{cmd}} Unbekannter Befehl",
-    "cantClose": "{{chan}} bleibt offen: Nur ein Fenster für private Nachrichten lässt sich schließen",
-    "params": "{{cmd}}: Zu wenige Parameter",
-    "help": "Befehle: /me <Aktion> · /msg <Nick> <Text> · /query <Nick> · /close · /whois <Nick> · @Nick oder Nick: am Zeilenanfang sagt, an wen die Zeile geht · Tab vervollständigt einen Nick",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Die Website deines Clans",
@@ -797,7 +782,20 @@
     "moveYes": "np, passt uns",
     "moveNo": "die zeit geht nich, die hälfte von uns arbeitet. spielt wann es angesetzt is",
     "vacationBye": "bin {{days}} tage weg. löst euch nich auf solange ich weg bin",
-    "vacationReply": "viel spaß. wir sind da. wahrscheinlich"
+    "vacationReply": "viel spaß. wir sind da. wahrscheinlich",
+    "sayIn": "Nachricht an {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Klick auf einen Nick, um zu sehen, wer das ist. Doppelklick für eine private Nachricht.",
+    "query": "Private Nachricht",
+    "close": "{{name}} schließen",
+    "away": "{{name}} ist abwesend: {{msg}}",
+    "noSuchNick": "{{nick}}: Kein solcher Nick/Channel",
+    "notOn": "{{nick}} ist nicht in {{chan}}",
+    "unknownCommand": "{{cmd}} Unbekannter Befehl",
+    "cantClose": "{{chan}} bleibt offen: Nur ein Fenster für private Nachrichten lässt sich schließen",
+    "params": "{{cmd}}: Zu wenige Parameter",
+    "help": "Befehle: /me <Aktion> · /msg <Nick> <Text> · /query <Nick> · /close · /whois <Nick> · @Nick oder Nick: am Zeilenanfang sagt, an wen die Zeile geht · Tab vervollständigt einen Nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

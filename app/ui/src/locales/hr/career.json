@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Timovi i igrači na LAN-u World Cyber Gathering simpatične su parodije scene iz 2000-ih."
   },
-  "irc": {
-    "sayIn": "Poruka u {{chan}}",
-    "nicks": "Nickovi",
-    "nickTip": "Klikni nick da vidiš tko je. Dvoklikom mu pišeš privatno.",
-    "query": "Privatna poruka",
-    "close": "Zatvori {{name}}",
-    "away": "{{name}} nije tu: {{msg}}",
-    "noSuchNick": "{{nick}}: Nema takvog nicka/kanala",
-    "notOn": "{{nick}} nije na {{chan}}",
-    "unknownCommand": "{{cmd}} Nepoznata naredba",
-    "cantClose": "{{chan}} ostaje otvoren: zatvara se samo prozor privatne poruke",
-    "params": "{{cmd}}: premalo parametara",
-    "help": "Naredbe: /me <radnja> · /msg <nick> <tekst> · /query <nick> · /close · /whois <nick> · @nick ili nick: na početku kaže kome je redak · Tab dovršava nick",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Web stranica tvog klana",
@@ -805,7 +790,20 @@
     "moveYes": "np, nama pase",
     "moveNo": "ne mozemo tad, pola nasih radi. igrajte kad je zakazano",
     "vacationBye": "idem na {{days}} dana. nemojte raspustit klan dok me nema",
-    "vacationReply": "uzivaj. bit cemo tu. valjda"
+    "vacationReply": "uzivaj. bit cemo tu. valjda",
+    "sayIn": "Poruka u {{chan}}",
+    "nicks": "Nickovi",
+    "nickTip": "Klikni nick da vidiš tko je. Dvoklikom mu pišeš privatno.",
+    "query": "Privatna poruka",
+    "close": "Zatvori {{name}}",
+    "away": "{{name}} nije tu: {{msg}}",
+    "noSuchNick": "{{nick}}: Nema takvog nicka/kanala",
+    "notOn": "{{nick}} nije na {{chan}}",
+    "unknownCommand": "{{cmd}} Nepoznata naredba",
+    "cantClose": "{{chan}} ostaje otvoren: zatvara se samo prozor privatne poruke",
+    "params": "{{cmd}}: premalo parametara",
+    "help": "Naredbe: /me <radnja> · /msg <nick> <tekst> · /query <nick> · /close · /whois <nick> · @nick ili nick: na početku kaže kome je redak · Tab dovršava nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

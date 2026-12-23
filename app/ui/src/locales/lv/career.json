@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Komandas un spēlētāji turnīrā World Cyber Gathering ir sirsnīgas 2000. gadu CS ainas parodijas."
   },
-  "irc": {
-    "sayIn": "Ziņa kanālā {{chan}}",
-    "nicks": "Niki",
-    "nickTip": "Noklikšķini uz nika, lai redzētu, kas tas ir. Dubultklikšķis — privāta ziņa.",
-    "query": "Privāta ziņa",
-    "close": "Aizvērt {{name}}",
-    "away": "{{name}} nav pie datora: {{msg}}",
-    "noSuchNick": "{{nick}}: Tāda nika/kanāla nav",
-    "notOn": "{{nick}} nav kanālā {{chan}}",
-    "unknownCommand": "{{cmd}} Nezināma komanda",
-    "cantClose": "{{chan}} paliek atvērts: aizveras tikai privātas ziņas logs",
-    "params": "{{cmd}}: par maz parametru",
-    "help": "Komandas: /me <darbība> · /msg <niks> <teksts> · /query <niks> · /close · /whois <niks> · @niks vai rindas sākumā niks: norāda, kam rinda domāta · Tab pabeidz niku",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Tava klana mājaslapa",
@@ -805,7 +790,20 @@
     "moveYes": "np, mums der",
     "moveNo": "taja laika nevaram, puse musejo strada. spelesim, kad bus noteikts",
     "vacationBye": "braucu prom uz {{days}} dienam. neizjauciet klanu, kamer manis nav",
-    "vacationReply": "lai labi iet. mes busim seit. laikam"
+    "vacationReply": "lai labi iet. mes busim seit. laikam",
+    "sayIn": "Ziņa kanālā {{chan}}",
+    "nicks": "Niki",
+    "nickTip": "Noklikšķini uz nika, lai redzētu, kas tas ir. Dubultklikšķis — privāta ziņa.",
+    "query": "Privāta ziņa",
+    "close": "Aizvērt {{name}}",
+    "away": "{{name}} nav pie datora: {{msg}}",
+    "noSuchNick": "{{nick}}: Tāda nika/kanāla nav",
+    "notOn": "{{nick}} nav kanālā {{chan}}",
+    "unknownCommand": "{{cmd}} Nezināma komanda",
+    "cantClose": "{{chan}} paliek atvērts: aizveras tikai privātas ziņas logs",
+    "params": "{{cmd}}: par maz parametru",
+    "help": "Komandas: /me <darbība> · /msg <niks> <teksts> · /query <niks> · /close · /whois <niks> · @niks vai rindas sākumā niks: norāda, kam rinda domāta · Tab pabeidz niku",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

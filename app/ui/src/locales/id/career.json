@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "Tim dan pemain di World Cyber Gathering adalah parodi penuh sayang dari scene tahun 2000-an."
   },
-  "irc": {
-    "sayIn": "Pesan di {{chan}}",
-    "nicks": "Nick",
-    "nickTip": "Klik nick untuk melihat siapa dia. Klik dua kali untuk kirim pesan pribadi.",
-    "query": "Pesan pribadi",
-    "close": "Tutup {{name}}",
-    "away": "{{name}} sedang away: {{msg}}",
-    "noSuchNick": "{{nick}}: Nick/channel itu tidak ada",
-    "notOn": "{{nick}} tidak ada di {{chan}}",
-    "unknownCommand": "{{cmd}} Perintah tidak dikenal",
-    "cantClose": "{{chan}} tetap terbuka: hanya jendela pesan pribadi yang bisa ditutup",
-    "params": "{{cmd}}: parameter kurang",
-    "help": "Perintah: /me <aksi> · /msg <nick> <teks> · /query <nick> · /close · /whois <nick> · @nick, atau nick: di awal, menunjukkan baris itu untuk siapa · Tab melengkapi nick",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Website clan kamu",
@@ -789,7 +774,20 @@
     "moveYes": "np, bisa kok buat kita",
     "moveNo": "jam segitu ga bisa, setengah anak kita kerja. mainnya sesuai jadwal aja",
     "vacationBye": "cabut {{days}} hari. jangan bubar pas gw pergi",
-    "vacationReply": "have fun. kita di sini kok. mungkin"
+    "vacationReply": "have fun. kita di sini kok. mungkin",
+    "sayIn": "Pesan di {{chan}}",
+    "nicks": "Nick",
+    "nickTip": "Klik nick untuk melihat siapa dia. Klik dua kali untuk kirim pesan pribadi.",
+    "query": "Pesan pribadi",
+    "close": "Tutup {{name}}",
+    "away": "{{name}} sedang away: {{msg}}",
+    "noSuchNick": "{{nick}}: Nick/channel itu tidak ada",
+    "notOn": "{{nick}} tidak ada di {{chan}}",
+    "unknownCommand": "{{cmd}} Perintah tidak dikenal",
+    "cantClose": "{{chan}} tetap terbuka: hanya jendela pesan pribadi yang bisa ditutup",
+    "params": "{{cmd}}: parameter kurang",
+    "help": "Perintah: /me <aksi> · /msg <nick> <teks> · /query <nick> · /close · /whois <nick> · @nick, atau nick: di awal, menunjukkan baris itu untuk siapa · Tab melengkapi nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {

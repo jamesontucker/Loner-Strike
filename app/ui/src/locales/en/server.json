@@ -309,7 +309,7 @@
     "bundleTooBig": "This career is too big for one file (more than 24 GB with its recordings). Lower Career settings › Storage first.",
     "bundleWrite": "Couldn't write the career file ({{reason}}).",
     "callInGame": "Calls go to your night while you're playing it.",
-    "cantClose": "{{chan}} stays open: only a private message window closes",
+    "cantClose": "{{chan}} stays open: only a private message window closes.",
     "cantDecline": "Only the next scrim can be turned down.",
     "cantReplay": "That night can't be replayed: only the last night played, when it wasn't won.",
     "cantRest": "Only the next scrim can become a rest night.",

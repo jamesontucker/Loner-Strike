@@ -4,21 +4,6 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gathering-dəki komandalar və oyunçular 2000-ci illər səhnəsinə sevgi ilə edilmiş parodiyalardır."
   },
-  "irc": {
-    "sayIn": "{{chan}} kanalına yazın",
-    "nicks": "Nicklər",
-    "nickTip": "Kim olduğunu görmək üçün nickə klikləyin. Şəxsi yazmaq üçün iki dəfə klikləyin.",
-    "query": "Şəxsi mesaj",
-    "close": "{{name}} pəncərəsini bağla",
-    "away": "{{name}} yoxdur: {{msg}}",
-    "noSuchNick": "{{nick}}: Belə nick/kanal yoxdur",
-    "notOn": "{{nick}} {{chan}} kanalında deyil",
-    "unknownCommand": "{{cmd}} Naməlum əmr",
-    "cantClose": "{{chan}} açıq qalır: yalnız şəxsi mesaj pəncərəsi bağlanır",
-    "params": "{{cmd}}: parametrlər azdır",
-    "help": "Əmrlər: /me <hərəkət> · /msg <nick> <mətn> · /query <nick> · /close · /whois <nick> · @nick və ya sətrin əvvəlində nick: kimə yazdığınızı göstərir · Tab nicki tamamlayır",
-    "whois": "{{nick}} · {{clan}} · {{pos}}"
-  },
   "title": "Career",
   "moreSite": {
     "title": "Klanınızın saytı",
@@ -800,7 +785,20 @@
     "moveYes": "np, bize uygundu",
     "moveNo": "o vaxt olmur, yarimiz isleyir. vaxt nece qoyulubsa ele oynayin",
     "vacationBye": "{{days}} gunluk gedirem. men yoxkan dagilmayin",
-    "vacationReply": "yaxsi istirahet. burda olacayiq. yeqin"
+    "vacationReply": "yaxsi istirahet. burda olacayiq. yeqin",
+    "sayIn": "{{chan}} kanalına yazın",
+    "nicks": "Nicklər",
+    "nickTip": "Kim olduğunu görmək üçün nickə klikləyin. Şəxsi yazmaq üçün iki dəfə klikləyin.",
+    "query": "Şəxsi mesaj",
+    "close": "{{name}} pəncərəsini bağla",
+    "away": "{{name}} yoxdur: {{msg}}",
+    "noSuchNick": "{{nick}}: Belə nick/kanal yoxdur",
+    "notOn": "{{nick}} {{chan}} kanalında deyil",
+    "unknownCommand": "{{cmd}} Naməlum əmr",
+    "cantClose": "{{chan}} açıq qalır: yalnız şəxsi mesaj pəncərəsi bağlanır",
+    "params": "{{cmd}}: parametrlər azdır",
+    "help": "Əmrlər: /me <hərəkət> · /msg <nick> <mətn> · /query <nick> · /close · /whois <nick> · @nick və ya sətrin əvvəlində nick: kimə yazdığınızı göstərir · Tab nicki tamamlayır",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
   },
   "events": {
     "scrimStar": {
