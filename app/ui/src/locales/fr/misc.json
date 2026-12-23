@@ -438,7 +438,12 @@
       "19": "Rock doux, folk et musiques du monde, mixés à la main",
       "20": "Remixes de musiques de jeux vidéo par des fans",
       "21": "Chiptunes des vieilles consoles et ordinateurs",
-      "22": "Musique de jeux vidéo calme"
+      "22": "Musique de jeux vidéo calme",
+      "23": "Eurodance et europop des années 90, les grands tubes des pistes de danse",
+      "24": "Eurobeat, le son de Super Eurobeat et d'Initial D",
+      "25": "Du metal sous toutes ses formes, du thrash et du doom au black metal",
+      "26": "Heavy metal, les classiques et les nouveautés",
+      "27": "Rock des années 2000, post-grunge et rock alternatif"
     },
     "failed": "Cette station ne répond pas. Essaies-en une autre.",
     "title": "Radio",
@@ -461,6 +466,28 @@
     "chill": "Chill",
     "support": "Soutenir SomaFM",
     "live": "En direct",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "À toi",
+    "add": {
+      "open": "Ajouter une station",
+      "name": "Nom",
+      "link": "Lien du flux",
+      "hint": "Un flux MP3 ou AAC direct, ou le lien d'une playlist .pls ou .m3u. Enregistré sur cet ordinateur.",
+      "save": "Ajouter",
+      "checking": "Vérification…",
+      "cancel": "Annuler",
+      "remove": "Retirer {{name}}",
+      "removed": "{{name}} retirée",
+      "err": {
+        "noName": "Donne un nom à la station.",
+        "taken": "Il y a déjà une station appelée {{name}}.",
+        "full": "Tu peux ajouter jusqu'à {{max}} stations. Retires-en une d'abord.",
+        "badUrl": "Ce n'est pas un lien de flux. Colle un lien qui commence par http:// ou https://.",
+        "hls": "C'est un flux HLS (.m3u8), que la radio ne peut pas lire. Cherche le lien MP3 ou AAC de la station.",
+        "playlistBlocked": "Impossible de lire cette playlist. Ouvre-la dans un éditeur de texte et colle le lien du flux qu'elle contient.",
+        "playlistEmpty": "Cette playlist ne contient aucun lien de flux.",
+        "noPlay": "Ce lien n'a rien joué. Vérifie que c'est un flux MP3 ou AAC direct, et non la page web de la station, et que la station est à l'antenne."
+      }
+    }
   }
 }

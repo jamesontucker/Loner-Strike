@@ -429,7 +429,12 @@
       "19": "Yumuşak rock, folk ve dünya müziği, elle karıştırılmış",
       "20": "Video oyunu müziklerinin hayran remiksleri",
       "21": "Eski konsol ve bilgisayarlardan chiptune'lar",
-      "22": "Sakin video oyunu müzikleri"
+      "22": "Sakin video oyunu müzikleri",
+      "23": "90'ların eurodance ve europop'u, dans pistlerinin büyük hitleri",
+      "24": "Eurobeat, Super Eurobeat ve Initial D sesi",
+      "25": "Her türden metal, thrash ve doom'dan black metal'e",
+      "26": "Heavy metal, klasikler ve yeniler",
+      "27": "2000'lerin rock'ı, post-grunge ve alternatif rock"
     },
     "failed": "Bu istasyon cevap vermiyor. Başka birini dene.",
     "title": "Radyo",
@@ -452,6 +457,28 @@
     "chill": "Sakin",
     "support": "SomaFM'i destekle",
     "live": "Canlı",
-    "button": "Radyo"
+    "button": "Radyo",
+    "mine": "Senin",
+    "add": {
+      "open": "İstasyon ekle",
+      "name": "Ad",
+      "link": "Yayın bağlantısı",
+      "hint": "Doğrudan bir MP3 ya da AAC yayını veya bir .pls ya da .m3u çalma listesi bağlantısı. Bu bilgisayarda saklanır.",
+      "save": "Ekle",
+      "checking": "Kontrol ediliyor…",
+      "cancel": "Vazgeç",
+      "remove": "{{name}} kaldır",
+      "removed": "{{name}} kaldırıldı",
+      "err": {
+        "noName": "İstasyona bir ad ver.",
+        "taken": "{{name}} adında bir istasyon zaten var.",
+        "full": "En fazla {{max}} istasyon ekleyebilirsin. Önce birini kaldır.",
+        "badUrl": "Bu bir yayın bağlantısı değil. http:// veya https:// ile başlayan bir bağlantı yapıştır.",
+        "hls": "Bu bir HLS yayını (.m3u8), radyo bunu çalamaz. İstasyonun MP3 ya da AAC bağlantısını ara.",
+        "playlistBlocked": "Çalma listesi okunamadı. Onu bir metin düzenleyicide aç ve içindeki yayın bağlantısını yapıştır.",
+        "playlistEmpty": "Bu çalma listesinde yayın bağlantısı yok.",
+        "noPlay": "Bağlantı çalmadı. İstasyonun web sayfası değil, doğrudan bir MP3 ya da AAC yayını olduğunu ve istasyonun şu an yayında olduğunu kontrol et."
+      }
+    }
   }
 }

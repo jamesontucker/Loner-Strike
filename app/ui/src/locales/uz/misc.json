@@ -438,7 +438,12 @@
       "19": "Yumshoq rok, folk va jahon musiqasi, qo‘lda miks qilingan",
       "20": "Video o‘yin musiqasining fan remikslari",
       "21": "Eski konsol va kompyuterlardan chiptune’lar",
-      "22": "Sokin video o‘yin musiqasi"
+      "22": "Sokin video o‘yin musiqasi",
+      "23": "90-yillar eurodance va europopi, raqs maydonining katta xitlari",
+      "24": "Eurobeat, Super Eurobeat va Initial D sadosi",
+      "25": "Har xil metal, thrash va doom’dan black metal’gacha",
+      "26": "Heavy metal, klassikasi ham, yangisi ham",
+      "27": "2000-yillar roki, post-grunge va alternativ rok"
     },
     "failed": "Bu stansiya javob bermayapti. Boshqasini sinab ko‘ring.",
     "title": "Radio",
@@ -461,6 +466,28 @@
     "chill": "Chill",
     "support": "SomaFM’ni qo‘llab-quvvatlash",
     "live": "Jonli",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Sizniki",
+    "add": {
+      "open": "Stansiya qo‘shish",
+      "name": "Nomi",
+      "link": "Oqim havolasi",
+      "hint": "To‘g‘ridan-to‘g‘ri MP3 yoki AAC oqimi yoxud .pls yoki .m3u pleylist havolasi. Shu kompyuterda saqlanadi.",
+      "save": "Qo‘shish",
+      "checking": "Tekshirilmoqda…",
+      "cancel": "Bekor qilish",
+      "remove": "{{name}}ni olib tashlash",
+      "removed": "{{name}} olib tashlandi",
+      "err": {
+        "noName": "Stansiyaga nom bering.",
+        "taken": "{{name}} nomli stansiya allaqachon bor.",
+        "full": "Ko‘pi bilan {{max}} ta stansiya qo‘sha olasiz. Avval bittasini olib tashlang.",
+        "badUrl": "Bu oqim havolasi emas. http:// yoki https:// bilan boshlanadigan havolani joylang.",
+        "hls": "Bu HLS oqimi (.m3u8), radio uni ijro eta olmaydi. Stansiyaning MP3 yoki AAC havolasini qidiring.",
+        "playlistBlocked": "Pleylistni o‘qib bo‘lmadi. Uni matn muharririda oching va ichidagi oqim havolasini joylang.",
+        "playlistEmpty": "Bu pleylistda oqim havolasi yo‘q.",
+        "noPlay": "Havola ijro etilmadi. Bu stansiya sayti emas, to‘g‘ridan-to‘g‘ri MP3 yoki AAC oqimi ekanini va stansiya hozir efirda ekanini tekshiring."
+      }
+    }
   }
 }

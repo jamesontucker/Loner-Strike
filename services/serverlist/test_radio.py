@@ -17,10 +17,12 @@ class Parse(unittest.TestCase):
         ice = {"icestats": {"source": [{"listenurl": "x/low.mp3", "title": "no"}, {"listenurl": "x/hq.mp3", "title": "yes"}]}}
         self.assertEqual(radio.parse_now({"kind": "icecast", "mount": "/hq.mp3"}, ice), "yes")
         self.assertEqual(radio.parse_now({"kind": "icecast"}, {"icestats": {"source": {"title": "one"}}}), "one")
+        self.assertEqual(radio.parse_now({"kind": "lautfm"}, {"type": "song", "title": "T", "artist": {"name": "A"}}), "A - T")
+        self.assertEqual(radio.parse_now({"kind": "lautfm"}, {"type": "ad", "title": "Werbung", "artist": {"name": ""}}), "")
 
     def test_odd_answers(self):
-        for kind in ("soma", "rainwave", "airtime", "azuracast", "icecast"):
-            for j in ({}, [], None, {"songs": None}, {"icestats": {"source": None}}):
+        for kind in ("soma", "rainwave", "airtime", "azuracast", "lautfm", "icecast"):
+            for j in ({}, [], None, {"songs": None}, {"icestats": {"source": None}}, {"type": "song", "artist": "x"}):
                 self.assertEqual(radio.parse_now({"kind": kind}, j), "")
 
     def test_nightride(self):
@@ -59,7 +61,11 @@ class Board(unittest.TestCase):
                 if f["name"] != "\u200b":
                     names.append(f["name"])
         self.assertEqual(sorted(names), sorted(s.get("short") or s["name"] for s in sts))
-        self.assertLessEqual(sum(len(json.dumps(e)) for e in body["embeds"]), 6000)
+        # Discord's limit for a message: 6000 characters across every embed's title, description,
+        # field names and values and footer (the JSON around them doesn't count)
+        def chars(e):
+            return len(e.get("title", "")) + len(e.get("description", "")) + len((e.get("footer") or {}).get("text", "")) + sum(len(f["name"]) + len(f["value"]) for f in e["fields"])
+        self.assertLessEqual(sum(chars(e) for e in body["embeds"]), 6000)
 
 
 class Slugs(unittest.TestCase):

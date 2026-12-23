@@ -447,7 +447,12 @@
       "19": "Jemný rock, folk a world music, mixované ručne",
       "20": "Fanúšikovské remixy hudby z videohier",
       "21": "Chiptuny zo starých konzol a počítačov",
-      "22": "Pokojná hudba z videohier"
+      "22": "Pokojná hudba z videohier",
+      "23": "Eurodance a europop z 90. rokov, veľké tanečné hity",
+      "24": "Eurobeat, zvuk Super Eurobeat a Initial D",
+      "25": "Metal každého druhu, od thrashu a doomu po black metal",
+      "26": "Heavy metal, klasika aj novinky",
+      "27": "Rock z nultých rokov, post-grunge a alternatívny rock"
     },
     "failed": "Táto stanica neodpovedá. Skús inú.",
     "title": "Rádio",
@@ -470,6 +475,28 @@
     "chill": "Chill",
     "support": "Podporiť SomaFM",
     "live": "Naživo",
-    "button": "Rádio"
+    "button": "Rádio",
+    "mine": "Tvoja",
+    "add": {
+      "open": "Pridať stanicu",
+      "name": "Názov",
+      "link": "Odkaz na stream",
+      "hint": "Priamy stream MP3 alebo AAC, alebo odkaz na playlist .pls či .m3u. Uloží sa v tomto počítači.",
+      "save": "Pridať",
+      "checking": "Kontrolujem…",
+      "cancel": "Zrušiť",
+      "remove": "Odobrať {{name}}",
+      "removed": "{{name}} odobratá",
+      "err": {
+        "noName": "Daj stanici názov.",
+        "taken": "Stanica s názvom {{name}} už existuje.",
+        "full": "Môžeš pridať najviac {{max}} staníc. Najprv jednu odober.",
+        "badUrl": "Toto nie je odkaz na stream. Vlož odkaz, ktorý začína http:// alebo https://.",
+        "hls": "Toto je stream HLS (.m3u8), ktorý rádio nevie prehrať. Nájdi odkaz stanice na MP3 alebo AAC.",
+        "playlistBlocked": "Playlist sa nepodarilo prečítať. Otvor ho v textovom editore a vlož odkaz na stream, ktorý je v ňom.",
+        "playlistEmpty": "V tomto playliste nie je žiadny odkaz na stream.",
+        "noPlay": "Odkaz nehral. Skontroluj, či ide o priamy stream MP3 alebo AAC, nie o web stanice, a či stanica práve vysiela."
+      }
+    }
   }
 }

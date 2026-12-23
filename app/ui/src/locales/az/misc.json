@@ -438,7 +438,12 @@
       "19": "Yumşaq rok, folk və dünya musiqisi, əl ilə miks edilib",
       "20": "Video oyun musiqisinin fan remiksləri",
       "21": "Köhnə konsol və kompüterlərdən chiptune-lar",
-      "22": "Sakit video oyun musiqisi"
+      "22": "Sakit video oyun musiqisi",
+      "23": "90-cı illərin eurodance və europopu, rəqs meydançalarının böyük hitləri",
+      "24": "Eurobeat, Super Eurobeat və Initial D səsi",
+      "25": "Hər növ metal, thrash və doom-dan black metal-a qədər",
+      "26": "Heavy metal, klassikalar və yenilər",
+      "27": "2000-ci illərin roku, post-grunge və alternativ rok"
     },
     "failed": "Bu stansiya cavab vermir. Başqasını sınayın.",
     "title": "Radio",
@@ -461,6 +466,28 @@
     "chill": "Sakit",
     "support": "SomaFM-i dəstəklə",
     "live": "Canlı",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Sizin",
+    "add": {
+      "open": "Stansiya əlavə edin",
+      "name": "Ad",
+      "link": "Yayım linki",
+      "hint": "Birbaşa MP3 və ya AAC yayımı, yaxud .pls və ya .m3u pleylist linki. Bu kompüterdə saxlanılır.",
+      "save": "Əlavə et",
+      "checking": "Yoxlanılır…",
+      "cancel": "Ləğv et",
+      "remove": "{{name}} silin",
+      "removed": "{{name}} silindi",
+      "err": {
+        "noName": "Stansiyaya ad verin.",
+        "taken": "{{name}} adlı stansiya artıq var.",
+        "full": "Ən çox {{max}} stansiya əlavə edə bilərsiniz. Əvvəlcə birini silin.",
+        "badUrl": "Bu, yayım linki deyil. http:// və ya https:// ilə başlayan link yapışdırın.",
+        "hls": "Bu HLS yayımıdır (.m3u8), radio onu oxuda bilmir. Stansiyanın MP3 və ya AAC linkini axtarın.",
+        "playlistBlocked": "Pleylisti oxumaq alınmadı. Onu mətn redaktorunda açın və içindəki yayım linkini yapışdırın.",
+        "playlistEmpty": "Bu pleylistdə yayım linki yoxdur.",
+        "noPlay": "Link oxumadı. Bunun stansiyanın veb səhifəsi deyil, birbaşa MP3 və ya AAC yayımı olduğunu və stansiyanın efirdə olduğunu yoxlayın."
+      }
+    }
   }
 }

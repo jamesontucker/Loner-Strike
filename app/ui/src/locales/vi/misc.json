@@ -429,7 +429,12 @@
       "19": "Rock nhẹ, folk và world music, phối tay",
       "20": "Bản remix nhạc game của fan",
       "21": "Chiptune từ máy chơi game và máy tính đời cũ",
-      "22": "Nhạc game nhẹ nhàng"
+      "22": "Nhạc game nhẹ nhàng",
+      "23": "Eurodance và Europop thập niên 90, những bản hit lớn của sàn nhảy",
+      "24": "Eurobeat, chất nhạc của Super Eurobeat và Initial D",
+      "25": "Metal đủ mọi thể loại, từ thrash, doom đến black metal",
+      "26": "Heavy metal, cả kinh điển lẫn mới",
+      "27": "Rock thập niên 2000, post-grunge và alt rock"
     },
     "failed": "Kênh này không phản hồi. Hãy thử kênh khác.",
     "title": "Radio",
@@ -452,6 +457,28 @@
     "chill": "Thư giãn",
     "support": "Ủng hộ SomaFM",
     "live": "Trực tiếp",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Của bạn",
+    "add": {
+      "open": "Thêm kênh",
+      "name": "Tên",
+      "link": "Liên kết luồng",
+      "hint": "Luồng MP3 hoặc AAC trực tiếp, hoặc liên kết danh sách phát .pls hay .m3u. Được lưu trên máy tính này.",
+      "save": "Thêm",
+      "checking": "Đang kiểm tra…",
+      "cancel": "Hủy",
+      "remove": "Xóa {{name}}",
+      "removed": "Đã xóa {{name}}",
+      "err": {
+        "noName": "Hãy đặt tên cho kênh.",
+        "taken": "Đã có kênh tên {{name}}.",
+        "full": "Bạn có thể thêm tối đa {{max}} kênh. Hãy xóa bớt một kênh trước.",
+        "badUrl": "Đó không phải liên kết luồng. Hãy dán liên kết bắt đầu bằng http:// hoặc https://.",
+        "hls": "Đây là luồng HLS (.m3u8), radio không phát được. Hãy tìm liên kết MP3 hoặc AAC của kênh.",
+        "playlistBlocked": "Không đọc được danh sách phát đó. Hãy mở nó bằng trình soạn thảo văn bản rồi dán liên kết luồng bên trong.",
+        "playlistEmpty": "Danh sách phát đó không có liên kết luồng nào.",
+        "noPlay": "Liên kết đó không phát được. Hãy kiểm tra đó là luồng MP3 hoặc AAC trực tiếp, không phải trang web của kênh, và kênh đang phát sóng."
+      }
+    }
   }
 }

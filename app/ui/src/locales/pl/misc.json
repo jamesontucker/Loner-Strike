@@ -456,7 +456,12 @@
       "19": "Łagodny rock, folk i world music, miksowane ręcznie",
       "20": "Fanowskie remiksy muzyki z gier",
       "21": "Chiptune ze starych konsol i komputerów",
-      "22": "Spokojna muzyka z gier"
+      "22": "Spokojna muzyka z gier",
+      "23": "Eurodance i europop z lat 90., wielkie parkietowe hity",
+      "24": "Eurobeat, brzmienie Super Eurobeat i Initial D",
+      "25": "Metal każdego rodzaju, od thrashu i doomu po black metal",
+      "26": "Heavy metal, klasyka i nowości",
+      "27": "Rock z lat dwutysięcznych, post-grunge i rock alternatywny"
     },
     "failed": "Ta stacja nie odpowiada. Spróbuj innej.",
     "title": "Radio",
@@ -479,6 +484,28 @@
     "chill": "Na luzie",
     "support": "Wesprzyj SomaFM",
     "live": "Na żywo",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Twoja",
+    "add": {
+      "open": "Dodaj stację",
+      "name": "Nazwa",
+      "link": "Link do streamu",
+      "hint": "Bezpośredni stream MP3 lub AAC albo link do playlisty .pls lub .m3u. Zapisywane na tym komputerze.",
+      "save": "Dodaj",
+      "checking": "Sprawdzanie…",
+      "cancel": "Anuluj",
+      "remove": "Usuń {{name}}",
+      "removed": "Usunięto {{name}}",
+      "err": {
+        "noName": "Nadaj stacji nazwę.",
+        "taken": "Jest już stacja o nazwie {{name}}.",
+        "full": "Możesz dodać do {{max}} stacji. Najpierw usuń jedną.",
+        "badUrl": "To nie jest link do streamu. Wklej taki, który zaczyna się od http:// lub https://.",
+        "hls": "To stream HLS (.m3u8), którego radio nie odtworzy. Poszukaj linku MP3 lub AAC tej stacji.",
+        "playlistBlocked": "Nie udało się odczytać tej playlisty. Otwórz ją w edytorze tekstu i wklej link do streamu, który się w niej znajduje.",
+        "playlistEmpty": "Ta playlista nie zawiera linku do streamu.",
+        "noPlay": "Ten link nie zagrał. Sprawdź, czy to bezpośredni stream MP3 lub AAC, a nie strona stacji, i czy stacja nadaje."
+      }
+    }
   }
 }

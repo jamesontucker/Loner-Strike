@@ -438,7 +438,12 @@
       "19": "Ruhiger Rock, Folk und Weltmusik, von Hand gemischt",
       "20": "Fan-Remixe von Videospielmusik",
       "21": "Chiptunes von alten Konsolen und Computern",
-      "22": "Ruhige Videospielmusik"
+      "22": "Ruhige Videospielmusik",
+      "23": "Eurodance und Europop der 90er, die großen Tanzflächen-Hits",
+      "24": "Eurobeat, der Sound von Super Eurobeat und Initial D",
+      "25": "Metal jeder Art, von Thrash und Doom bis Black Metal",
+      "26": "Heavy Metal, Klassiker und Neues",
+      "27": "Rock der 2000er, Post-Grunge und Alternative Rock"
     },
     "failed": "Dieser Sender antwortet nicht. Probier einen anderen.",
     "title": "Radio",
@@ -461,6 +466,28 @@
     "chill": "Chill",
     "support": "SomaFM unterstützen",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Deiner",
+    "add": {
+      "open": "Sender hinzufügen",
+      "name": "Name",
+      "link": "Stream-Link",
+      "hint": "Ein direkter MP3- oder AAC-Stream oder ein Link zu einer .pls- oder .m3u-Playlist. Wird auf diesem Computer gespeichert.",
+      "save": "Hinzufügen",
+      "checking": "Wird geprüft…",
+      "cancel": "Abbrechen",
+      "remove": "{{name}} entfernen",
+      "removed": "{{name}} entfernt",
+      "err": {
+        "noName": "Gib dem Sender einen Namen.",
+        "taken": "Es gibt schon einen Sender namens {{name}}.",
+        "full": "Du kannst bis zu {{max}} Sender hinzufügen. Entferne zuerst einen.",
+        "badUrl": "Das ist kein Stream-Link. Füge einen ein, der mit http:// oder https:// beginnt.",
+        "hls": "Das ist ein HLS-Stream (.m3u8), den das Radio nicht abspielen kann. Such nach dem MP3- oder AAC-Link des Senders.",
+        "playlistBlocked": "Die Playlist ließ sich nicht lesen. Öffne sie in einem Texteditor und füge den Stream-Link daraus ein.",
+        "playlistEmpty": "In dieser Playlist steht kein Stream-Link.",
+        "noPlay": "Der Link hat nicht gespielt. Prüf, ob es ein direkter MP3- oder AAC-Stream ist (nicht die Webseite des Senders) und ob der Sender gerade sendet."
+      }
+    }
   }
 }

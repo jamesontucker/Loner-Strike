@@ -447,7 +447,12 @@
       "19": "Rock liniștit, folk și world music, mixate de mână",
       "20": "Remixuri de fani după muzică din jocuri video",
       "21": "Chiptune de pe console și calculatoare vechi",
-      "22": "Muzică liniștită din jocuri video"
+      "22": "Muzică liniștită din jocuri video",
+      "23": "Eurodance și europop din anii '90, marile hituri de ring de dans",
+      "24": "Eurobeat, sound-ul Super Eurobeat și Initial D",
+      "25": "Metal de toate felurile, de la thrash și doom la black metal",
+      "26": "Heavy metal, clasicii și noutățile",
+      "27": "Rock din anii 2000, post-grunge și rock alternativ"
     },
     "failed": "Postul ăsta nu răspunde. Încearcă altul.",
     "title": "Radio",
@@ -470,6 +475,28 @@
     "chill": "Chill",
     "support": "Susține SomaFM",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Al tău",
+    "add": {
+      "open": "Adaugă un post",
+      "name": "Nume",
+      "link": "Linkul streamului",
+      "hint": "Un stream MP3 sau AAC direct, ori linkul unui playlist .pls sau .m3u. Se salvează pe acest computer.",
+      "save": "Adaugă",
+      "checking": "Se verifică…",
+      "cancel": "Anulează",
+      "remove": "Elimină {{name}}",
+      "removed": "{{name}} a fost eliminat",
+      "err": {
+        "noName": "Dă-i postului un nume.",
+        "taken": "Există deja un post numit {{name}}.",
+        "full": "Poți adăuga cel mult {{max}} posturi. Elimină unul mai întâi.",
+        "badUrl": "Ăsta nu e un link de stream. Lipește unul care începe cu http:// sau https://.",
+        "hls": "E un stream HLS (.m3u8), pe care radioul nu-l poate reda. Caută linkul MP3 sau AAC al postului.",
+        "playlistBlocked": "Playlistul nu a putut fi citit. Deschide-l într-un editor de text și lipește linkul de stream din el.",
+        "playlistEmpty": "Playlistul ăsta nu conține niciun link de stream.",
+        "noPlay": "Linkul nu a pornit. Verifică dacă e un stream MP3 sau AAC direct, nu pagina web a postului, și dacă postul emite acum."
+      }
+    }
   }
 }

@@ -438,7 +438,12 @@
       "19": "Rock suave, folk e world music, misturados à mão",
       "20": "Remixes de fãs de música de videojogos",
       "21": "Chiptunes de consolas e computadores antigos",
-      "22": "Música de videojogos calma"
+      "22": "Música de videojogos calma",
+      "23": "Eurodance e europop dos anos 90, os grandes êxitos das pistas",
+      "24": "Eurobeat, o som de Super Eurobeat e Initial D",
+      "25": "Metal de todo o tipo, do thrash e doom ao black metal",
+      "26": "Heavy metal, os clássicos e os novos",
+      "27": "Rock dos anos 2000, pós-grunge e rock alternativo"
     },
     "failed": "Esta estação não está a responder. Experimenta outra.",
     "title": "Rádio",
@@ -461,6 +466,28 @@
     "chill": "Chill",
     "support": "Apoiar a SomaFM",
     "live": "Em direto",
-    "button": "Rádio"
+    "button": "Rádio",
+    "mine": "Tua",
+    "add": {
+      "open": "Adicionar uma estação",
+      "name": "Nome",
+      "link": "Link do stream",
+      "hint": "Um stream MP3 ou AAC direto, ou o link de uma playlist .pls ou .m3u. Fica guardada neste computador.",
+      "save": "Adicionar",
+      "checking": "A verificar…",
+      "cancel": "Cancelar",
+      "remove": "Remover {{name}}",
+      "removed": "{{name}} removida",
+      "err": {
+        "noName": "Dá um nome à estação.",
+        "taken": "Já existe uma estação chamada {{name}}.",
+        "full": "Podes adicionar até {{max}} estações. Remove uma primeiro.",
+        "badUrl": "Isso não é um link de stream. Cola um que comece por http:// ou https://.",
+        "hls": "Este é um stream HLS (.m3u8), que o rádio não consegue tocar. Procura o link MP3 ou AAC da estação.",
+        "playlistBlocked": "Não foi possível ler essa playlist. Abre-a num editor de texto e cola o link do stream que lá está.",
+        "playlistEmpty": "Essa playlist não tem nenhum link de stream.",
+        "noPlay": "Esse link não tocou. Verifica se é um stream MP3 ou AAC direto, e não o site da estação, e se a estação está no ar."
+      }
+    }
   }
 }

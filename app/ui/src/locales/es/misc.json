@@ -447,7 +447,12 @@
       "19": "Rock suave, folk y world music, mezclados a mano",
       "20": "Remixes de fans de música de videojuegos",
       "21": "Chiptunes de consolas y computadoras viejas",
-      "22": "Música de videojuegos tranquila"
+      "22": "Música de videojuegos tranquila",
+      "23": "Eurodance y europop de los 90, los grandes éxitos de la pista",
+      "24": "Eurobeat, el sonido de Super Eurobeat e Initial D",
+      "25": "Metal de todo tipo, del thrash y el doom al black metal",
+      "26": "Heavy metal, los clásicos y lo nuevo",
+      "27": "Rock de los 2000, post-grunge y rock alternativo"
     },
     "failed": "Esta estación no responde. Prueba otra.",
     "title": "Radio",
@@ -470,6 +475,28 @@
     "chill": "Chill",
     "support": "Apoyar a SomaFM",
     "live": "En vivo",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Tuya",
+    "add": {
+      "open": "Añadir una estación",
+      "name": "Nombre",
+      "link": "Enlace del stream",
+      "hint": "Un stream MP3 o AAC directo, o el enlace de una lista .pls o .m3u. Se guarda en este ordenador.",
+      "save": "Añadir",
+      "checking": "Comprobando…",
+      "cancel": "Cancelar",
+      "remove": "Quitar {{name}}",
+      "removed": "{{name}} quitada",
+      "err": {
+        "noName": "Ponle un nombre a la estación.",
+        "taken": "Ya hay una estación llamada {{name}}.",
+        "full": "Puedes añadir hasta {{max}} estaciones. Quita una primero.",
+        "badUrl": "Eso no es un enlace de stream. Pega uno que empiece por http:// o https://.",
+        "hls": "Es un stream HLS (.m3u8), que la radio no puede reproducir. Busca el enlace MP3 o AAC de la estación.",
+        "playlistBlocked": "No se pudo leer esa lista. Ábrela en un editor de texto y pega el enlace del stream que contiene.",
+        "playlistEmpty": "Esa lista no tiene ningún enlace de stream.",
+        "noPlay": "Ese enlace no sonó. Comprueba que sea un stream MP3 o AAC directo, no la página web de la estación, y que la estación esté emitiendo."
+      }
+    }
   }
 }
