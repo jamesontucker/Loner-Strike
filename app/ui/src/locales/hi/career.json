@@ -1735,9 +1735,7 @@
     "relegated": "{{clan}} नीचे {{league}} में खिसक गए। कोई इस बारे में बात नहीं कर रहा। सब इसी के बारे में बात कर रहे हैं।",
     "stayed": "{{clan}} एक और सीज़न {{league}} में रहेंगे।",
     "cantEnter": "{{clan}} {{league}} की ${{entry}} एंट्री फ़ीस नहीं भर पाए (फ़ंड में ${{fund}} थे) और सीज़न {{instead}} में शुरू करते हैं।",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe बाकी सीज़न {{clan}} का साथ देता है।",
-    "comeback_byteBarn": "Byte Barn Hardware बाकी सीज़न {{clan}} का साथ देता है।",
-    "comeback_cornerCafe": "The Corner Cafe बाकी सीज़न {{clan}} का साथ देता है।",
+    "comebackLocal": "{{sponsor}} बाकी सीज़न {{clan}} का साथ देता है।",
     "mapsChanged": "{{year}}: लीग का मैप पूल बदला। अंदर: {{came}}। बाहर: {{went}}।",
     "lastYear": "{{year}}: सब कह रहे हैं कि यह आखिरी बड़ा साल है। इसे यादगार बनाएँ।",
     "past": {

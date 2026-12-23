@@ -1731,9 +1731,7 @@
     "relegated": "{{clan}} {{league}} ligasiga tushib ketdi. Hech kim bu haqda gapirmayapti. Hamma bu haqda gapiryapti.",
     "stayed": "{{clan}} yana bir mavsum {{league}} ligasida qoladi.",
     "cantEnter": "{{clan}} {{league}} uchun ${{entry}} kirish badalini to‘lay olmadi (fondda ${{fund}} bor edi) va mavsumni {{instead}}da boshlaydi.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
-    "comeback_byteBarn": "Byte Barn Hardware mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
-    "comeback_cornerCafe": "The Corner Cafe mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
+    "comebackLocal": "{{sponsor}} mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
     "mapsChanged": "{{year}}: ligalarning kartalar to‘plami o‘zgaradi. Qo‘shildi: {{came}}. Chiqdi: {{went}}.",
     "lastYear": "{{year}}: hamma buni so‘nggi katta yil deyapti. Uni unutilmas qiling.",
     "past": {

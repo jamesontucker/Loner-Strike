@@ -1731,9 +1731,7 @@
     "relegated": "{{clan}} изпадат в {{league}}. Никой не говори за това. Всички говорят за това.",
     "stayed": "{{clan}} остават в {{league}} за още един сезон.",
     "cantEnter": "{{clan}} не успяха да платят входната такса от ${{entry}} за {{league}} (във фонда имаше ${{fund}}) и започват сезона в {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe подкрепя {{clan}} до края на сезона.",
-    "comeback_byteBarn": "Byte Barn Hardware подкрепя {{clan}} до края на сезона.",
-    "comeback_cornerCafe": "The Corner Cafe подкрепя {{clan}} до края на сезона.",
+    "comebackLocal": "{{sponsor}} подкрепя {{clan}} до края на сезона.",
     "mapsChanged": "{{year}}: пулът с карти на лигите се сменя. Влизат: {{came}}. Излизат: {{went}}.",
     "lastYear": "{{year}}: всички казват, че това е последната голяма година. Нека си струва.",
     "past": {

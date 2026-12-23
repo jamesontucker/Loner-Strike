@@ -1720,9 +1720,7 @@
     "relegated": "{{clan}} turun ke {{league}}. Tiada siapa bercakap pasalnya. Semua orang bercakap pasalnya.",
     "stayed": "{{clan}} kekal dalam {{league}} untuk satu musim lagi.",
     "cantEnter": "{{clan}} tak mampu bayar yuran penyertaan ${{entry}} untuk {{league}} (tabung ada ${{fund}}) dan mula musim dalam {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe menyokong {{clan}} sepanjang baki musim.",
-    "comeback_byteBarn": "Byte Barn Hardware menyokong {{clan}} sepanjang baki musim.",
-    "comeback_cornerCafe": "The Corner Cafe menyokong {{clan}} sepanjang baki musim.",
+    "comebackLocal": "{{sponsor}} menyokong {{clan}} sepanjang baki musim.",
     "mapsChanged": "{{year}}: koleksi map liga berubah. Masuk: {{came}}. Keluar: {{went}}.",
     "lastYear": "{{year}}: semua orang kata ini tahun besar yang terakhir. Pastikan ia bermakna.",
     "past": {

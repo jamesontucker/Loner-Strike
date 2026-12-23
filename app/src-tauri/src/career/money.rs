@@ -8,9 +8,9 @@
 //!   floor and 150% (`SponsorRule`: Relaxed 75%, Standard and Hardcore 50%). A losing run of
 //!   league matches makes it pull out for the rest of the season (`pull_after`: Unknown or Shady
 //!   four, Respected six, Famous eight; Hardcore three / five / six; never on Relaxed). Three league
-//!   wins in a row after that bring a local sponsor (rep.rs LOCAL_SPONSORS) at half the pay for the
-//!   rest of the season (`comeback`); the division's sponsor signs again at the season's turn
-//!   (ladder.rs). The page shows the share and the risk.
+//!   wins in a row after that bring a local sponsor (rep.rs local_name: a small business from the
+//!   clan's country) at half the pay for the rest of the season (`comeback`); the division's
+//!   sponsor signs again at the season's turn (ladder.rs). The page shows the share and the risk.
 //! - **Out**: your server ($8 a week) and Vent ($2). Off, or when the fund can't pay, they're gone
 //!   for the week: no server and the most aggressive starter complains about the ping (his morale
 //!   -1); no Vent and the clan types its calls (every starter's morale -1). That's all they do: no
@@ -160,7 +160,8 @@ pub fn winning_run(c: &Career) -> usize {
 }
 
 /// The local sponsor that backs you after the division's pulled out, this season (career extra
-/// "comebackSponsor" {who: a rep.rs LOCAL_SPONSORS name, pays, season, year}): (who, its pay)
+/// "comebackSponsor" {who: a rep.rs local_name, the regional name as written (an older key in older
+/// saves), pays, season, year}): (who, its pay)
 pub fn comeback(c: &Career) -> Option<(String, i32)> {
     let s = c.extra.get("comebackSponsor")?;
     (s["season"].as_str() == Some(c.season.as_str()) && s["year"].as_u64() == Some(c.year as u64)).then(|| (s["who"].as_str().unwrap_or("").to_string(), s["pays"].as_i64().unwrap_or(0) as i32))
@@ -231,12 +232,12 @@ fn income(c: &mut Career, lines: &mut Vec<Value>) {
     // at half the division sponsor's pay, said in the league news)
     if let Some((_, base)) = sponsor(&div).filter(|_| sponsor_gone(c)) {
         if comeback(c).is_none() && winning_run(c) >= COMEBACK_WINS {
-            let locals = super::rep::LOCAL_SPONSORS;
-            let who = locals[super::events::roll(c, &format!("comeback/{}/{}", c.season, c.year)) as usize % locals.len()];
+            // (a name from the clan's home country, the same for this career and season: rep.rs)
+            let who = super::rep::local_name(c, &format!("comeback/{}/{}", c.season, c.year));
             c.extra.insert("comebackSponsor".into(), json!({"who": who, "pays": (base * COMEBACK_PCT + 50) / 100, "season": c.season, "year": c.year}));
             let (clan, week) = (c.clan.name.clone(), c.week);
             if let Some(s) = c.league.as_mut() {
-                s.news.push(super::season::News { week, key: format!("news.comeback_{who}"), args: json!({"clan": clan}).as_object().cloned().unwrap_or_default() });
+                s.news.push(super::season::News { week, key: "news.comebackLocal".into(), args: json!({"sponsor": super::rep::local_display(&who), "clan": clan}).as_object().cloned().unwrap_or_default() });
             }
             super::looks::sync_sponsor(c);
         }
@@ -505,12 +506,13 @@ mod tests {
     }
 
     /// The owner's comeback: after the sponsor pulled out, three league wins in a row bring a local
-    /// sponsor (rep.rs LOCAL_SPONSORS) at half the division's pay for the rest of the season, with a
+    /// sponsor (rep.rs local_name) at half the division's pay for the rest of the season, with a
     /// news line; the division's signs again next season
     #[test]
     fn three_wins_bring_a_local_sponsor_back() {
         let mut c = super::super::new_career("c-comeback", "cstrike", 1);
         c.league.as_mut().unwrap().division = "premier".into();
+        c.clan.region = "de".into();
         played(&mut c, &[[2, 13], [2, 13], [2, 13], [2, 13]]);
         week(&mut c, "w4");
         assert!(sponsor_gone(&c));
@@ -524,15 +526,15 @@ mod tests {
         let fund = c.fund;
         let lines = week(&mut c, "w7");
         let (who, pays) = comeback(&c).expect("a local sponsor");
-        assert!(super::super::rep::LOCAL_SPONSORS.contains(&who.as_str()) && pays == 10);
+        assert!(super::super::rep::local_names("de").contains(&who.as_str()) && pays == 10, "a German one: {who}");
         assert!(lines.iter().any(|l| l["key"] == "money.sponsor" && l["amount"] == 10 && l["who"] == who.as_str()), "{lines:?}");
         assert!(lines.iter().any(|l| l["key"] == "money.sponsor") && c.fund > fund - 20, "it pays the week it signs");
-        assert!(c.league.as_ref().unwrap().news.iter().any(|n| n.key == format!("news.comeback_{who}") && n.args["clan"] == c.clan.name.as_str()));
+        assert!(c.league.as_ref().unwrap().news.iter().any(|n| n.key == "news.comebackLocal" && n.args["sponsor"] == who.as_str() && n.args["clan"] == c.clan.name.as_str()));
         assert_eq!(gone_view(&c).unwrap()["comeback"]["who"], who.as_str());
         // it stays for the season and signs only once
         let lines = week(&mut c, "w8");
         assert_eq!(lines.iter().filter(|l| l["key"] == "money.sponsor").count(), 1);
-        assert_eq!(c.league.as_ref().unwrap().news.iter().filter(|n| n.key.starts_with("news.comeback_")).count(), 1);
+        assert_eq!(c.league.as_ref().unwrap().news.iter().filter(|n| n.key == "news.comebackLocal").count(), 1);
         // another season: gone (the division's signs again)
         c.season = "summer".into();
         assert!(comeback(&c).is_none() && current_sponsor(&c).is_some());

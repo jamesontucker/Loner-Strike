@@ -1731,9 +1731,7 @@
     "relegated": "{{clan}} {{league}} лиг рүү унав. Хэн ч энэ тухай ярихгүй байна. Бүгд энэ тухай ярьж байна.",
     "stayed": "{{clan}} дахиад нэг улирал {{league}} лигт үлдлээ.",
     "cantEnter": "{{clan}} {{league}}-ийн ${{entry}} оролцооны хураамжийг төлж чадсангүй (санд ${{fund}} байсан) тул улирлыг {{instead}}-д эхэлнэ.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe улирлын төгсгөл хүртэл {{clan}}-г дэмжинэ.",
-    "comeback_byteBarn": "Byte Barn Hardware улирлын төгсгөл хүртэл {{clan}}-г дэмжинэ.",
-    "comeback_cornerCafe": "The Corner Cafe улирлын төгсгөл хүртэл {{clan}}-г дэмжинэ.",
+    "comebackLocal": "{{sponsor}} улирлын төгсгөл хүртэл {{clan}}-г дэмжинэ.",
     "mapsChanged": "{{year}}: лигүүдийн мапын сан өөрчлөгдлөө. Орсон: {{came}}. Гарсан: {{went}}.",
     "lastYear": "{{year}}: бүгд энэ бол сүүлчийн том жил гэж байна. Дурсамжтай болго.",
     "past": {

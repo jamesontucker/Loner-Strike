@@ -1743,9 +1743,7 @@
     "relegated": "{{clan}} izkrīt uz līgu {{league}}. Neviens par to nerunā. Visi par to runā.",
     "stayed": "{{clan}} vēl vienu sezonu paliek līgā {{league}}.",
     "cantEnter": "{{clan}} nespēja samaksāt ${{entry}} dalības maksu par {{league}} (fondā bija ${{fund}}) un sāk sezonu {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe atbalsta {{clan}} līdz sezonas beigām.",
-    "comeback_byteBarn": "Byte Barn Hardware atbalsta {{clan}} līdz sezonas beigām.",
-    "comeback_cornerCafe": "The Corner Cafe atbalsta {{clan}} līdz sezonas beigām.",
+    "comebackLocal": "{{sponsor}} atbalsta {{clan}} līdz sezonas beigām.",
     "mapsChanged": "{{year}}: līgu karšu kopa mainās. Klāt: {{came}}. Prom: {{went}}.",
     "lastYear": "{{year}}: visi saka, ka šis ir pēdējais lielais gads. Izmanto to.",
     "past": {

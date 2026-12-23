@@ -1732,9 +1732,7 @@
     "relegated": "{{clan}} åker ner till {{league}}. Ingen pratar om det. Alla pratar om det.",
     "stayed": "{{clan}} stannar i {{league}} en säsong till.",
     "cantEnter": "{{clan}} kunde inte betala anmälningsavgiften på ${{entry}} för {{league}} (kassan hade ${{fund}}) och börjar säsongen i {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe backar {{clan}} resten av säsongen.",
-    "comeback_byteBarn": "Byte Barn Hardware backar {{clan}} resten av säsongen.",
-    "comeback_cornerCafe": "The Corner Cafe backar {{clan}} resten av säsongen.",
+    "comebackLocal": "{{sponsor}} backar {{clan}} resten av säsongen.",
     "mapsChanged": "{{year}}: ligornas banpool ändras. In: {{came}}. Ut: {{went}}.",
     "lastYear": "{{year}}: alla säger att det här är det sista stora året. Se till att det blir värt det.",
     "past": {

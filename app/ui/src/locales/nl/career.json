@@ -1731,9 +1731,7 @@
     "relegated": "{{clan}} degradeert naar {{league}}. Niemand heeft het erover. Iedereen heeft het erover.",
     "stayed": "{{clan}} blijft nog een seizoen in {{league}}.",
     "cantEnter": "{{clan}} konden het inschrijfgeld van ${{entry}} voor de {{league}} niet betalen (de kas had ${{fund}}) en beginnen het seizoen in de {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe steunt {{clan}} de rest van het seizoen.",
-    "comeback_byteBarn": "Byte Barn Hardware steunt {{clan}} de rest van het seizoen.",
-    "comeback_cornerCafe": "The Corner Cafe steunt {{clan}} de rest van het seizoen.",
+    "comebackLocal": "{{sponsor}} steunt {{clan}} de rest van het seizoen.",
     "mapsChanged": "{{year}}: de mappool van de competities verandert. Erin: {{came}}. Eruit: {{went}}.",
     "lastYear": "{{year}}: iedereen zegt dat dit het laatste grote jaar is. Maak er wat van.",
     "past": {

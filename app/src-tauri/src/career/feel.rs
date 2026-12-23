@@ -841,12 +841,9 @@ pub fn sponsor_names(c: &Career) -> Vec<String> {
         .to_string());
     }
     if let Some(l) = super::rep::local_sponsor(c) {
-        out.push(match l.as_str() {
-            "pixelCorner" => "Pixel Corner LAN Cafe".to_string(),
-            "byteBarn" => "Byte Barn Hardware".to_string(),
-            "cornerCafe" => "Corner Cafe".to_string(),
-            x => x.to_string(),
-        });
+        // (an older save's key by its English name; a regional one in Latin letters for the
+        // banner's fonts, rep.rs local_names)
+        out.push(super::rep::banner_name(&l));
     }
     if out.is_empty() {
         out.push("Lonernet".into());

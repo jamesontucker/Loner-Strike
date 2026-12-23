@@ -103,6 +103,13 @@ scoreboard and in the app, so a translated copy would no longer match.
   `moreSite.b88.*` in caps, `moreLeague.hltv.sponsors.*`, `morePeople.cab.sponsors.*`); in-game
   banners: Frag Shack LAN Cafe, Pingless Headsets, Overclock Hardware, Lonernet LAN Arena.
   Generic sponsor descriptions ("a headset brand", "LAN CAFE", "HEADSET SHOP") are translated.
+- Regional local sponsors: a clan's local sponsor (the crowd's offer below Main, the comeback after
+  a division's sponsor pulls out) is a made-up small business from the clan's country, written in
+  that country's language (Netzwerk Café Kiel, PC방 별빛, 星光网吧, Lan House do Zé ...: app code
+  `career/rep.rs` `local_names`, not in the locale files). They reach your text as `{{sponsor}}`
+  (`news.comebackLocal`) or `{{who}}` and stay exactly as written, any script: don't translate,
+  transliterate or decline them; build the sentence so a name of any gender and length fits
+  (Greek "Ο χορηγός {{sponsor}}", not an article that guesses).
 - Ad on the news site: PINGKING HOSTING (`browser.fwAd`; the rest of the ad line translates).
 - Sites and networks: fragwire.net (the scene's news site), Lonernet / irc.lonernet / LONERNET IRC
   (the IRC network, `locker.network`, `moreSite.spons.irc`).

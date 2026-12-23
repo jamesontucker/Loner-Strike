@@ -1744,9 +1744,7 @@
     "relegated": "{{clan}} retrogradează în {{league}}. Nimeni nu vorbește despre asta. Toată lumea vorbește despre asta.",
     "stayed": "{{clan}} rămâne în {{league}} încă un sezon.",
     "cantEnter": "{{clan}} n-au putut plăti taxa de înscriere de ${{entry}} pentru {{league}} (în fond erau ${{fund}}) și încep sezonul în {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe îi susține pe {{clan}} tot restul sezonului.",
-    "comeback_byteBarn": "Byte Barn Hardware îi susține pe {{clan}} tot restul sezonului.",
-    "comeback_cornerCafe": "The Corner Cafe îi susține pe {{clan}} tot restul sezonului.",
+    "comebackLocal": "{{sponsor}} îi susține pe {{clan}} tot restul sezonului.",
     "mapsChanged": "{{year}}: se schimbă hărțile din ligi. Intră: {{came}}. Ies: {{went}}.",
     "lastYear": "{{year}}: toată lumea zice că e ultimul an mare. Fă-l să conteze.",
     "past": {

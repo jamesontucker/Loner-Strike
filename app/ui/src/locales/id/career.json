@@ -1719,9 +1719,7 @@
     "relegated": "{{clan}} turun ke {{league}}. Tidak ada yang membicarakannya. Semua orang membicarakannya.",
     "stayed": "{{clan}} bertahan di {{league}} untuk satu musim lagi.",
     "cantEnter": "{{clan}} tidak sanggup bayar biaya pendaftaran ${{entry}} untuk {{league}} (kas berisi ${{fund}}) dan memulai musim di {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe mendukung {{clan}} sampai akhir musim.",
-    "comeback_byteBarn": "Byte Barn Hardware mendukung {{clan}} sampai akhir musim.",
-    "comeback_cornerCafe": "The Corner Cafe mendukung {{clan}} sampai akhir musim.",
+    "comebackLocal": "{{sponsor}} mendukung {{clan}} sampai akhir musim.",
     "mapsChanged": "{{year}}: map pool liga berubah. Masuk: {{came}}. Keluar: {{went}}.",
     "lastYear": "{{year}}: semua bilang ini tahun besar terakhir. Manfaatkan sebaik-baiknya.",
     "past": {

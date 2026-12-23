@@ -17,6 +17,13 @@ export function sponsorName(who: string): string {
   return hasText(`career:money.sponsors.${who}`) ? tr(`career:money.sponsors.${who}`) : hasText(`career:moreSite.sponsor.${who}`) ? tr(`career:moreSite.sponsor.${who}`) : who;
 }
 
+/** A local sponsor's name in one of the page's styles (`group`: moreSite.b88, moreLeague.hltv.sponsors,
+ *  morePeople.cab.sponsors ...): an older key (rep.rs LOCAL_SPONSORS) by its text there, else the
+ *  regional name as written (rep.rs local_names, a proper name; `caps` for the banner style) */
+export function localName(group: string, who: string, caps = false): string {
+  return hasText(`career:${group}.${who}`) ? tr(`career:${group}.${who}`) : caps ? who.toLocaleUpperCase() : who;
+}
+
 export default function Fund({ view, setView, onClose, intro }: { view: View; setView: (v: View) => void; onClose?: () => void; /** as a page: a line under the title */ intro?: string }) {
   const { t } = useT("career");
   const toast = useToast();

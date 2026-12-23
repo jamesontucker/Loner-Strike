@@ -1720,9 +1720,7 @@
     "relegated": "{{clan}} rớt xuống {{league}}. Chẳng ai nhắc chuyện đó. Ai cũng nhắc chuyện đó.",
     "stayed": "{{clan}} ở lại {{league}} thêm một mùa.",
     "cantEnter": "{{clan}} không trả nổi lệ phí ${{entry}} để vào {{league}} (quỹ có ${{fund}}) và bắt đầu mùa ở {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe hỗ trợ {{clan}} đến hết mùa.",
-    "comeback_byteBarn": "Byte Barn Hardware hỗ trợ {{clan}} đến hết mùa.",
-    "comeback_cornerCafe": "The Corner Cafe hỗ trợ {{clan}} đến hết mùa.",
+    "comebackLocal": "{{sponsor}} hỗ trợ {{clan}} đến hết mùa.",
     "mapsChanged": "{{year}}: map pool của các giải thay đổi. Vào: {{came}}. Ra: {{went}}.",
     "lastYear": "{{year}}: ai cũng bảo đây là năm lớn cuối cùng. Hãy làm cho đáng.",
     "past": {

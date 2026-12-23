@@ -1755,9 +1755,7 @@
     "relegated": "{{clan}} вылетают в {{league}}. Никто об этом не говорит. Все об этом говорят.",
     "stayed": "{{clan}} остаются в {{league}} ещё на сезон.",
     "cantEnter": "{{clan}} не смогли заплатить взнос ${{entry}} за {{league}} (в фонде было ${{fund}}) и начинают сезон в {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe поддерживает {{clan}} до конца сезона.",
-    "comeback_byteBarn": "Byte Barn Hardware поддерживает {{clan}} до конца сезона.",
-    "comeback_cornerCafe": "The Corner Cafe поддерживает {{clan}} до конца сезона.",
+    "comebackLocal": "{{sponsor}} поддерживает {{clan}} до конца сезона.",
     "mapsChanged": "{{year}}: маппул лиг меняется. Добавлены: {{came}}. Убраны: {{went}}.",
     "lastYear": "{{year}}: все говорят, что это последний большой год. Сделай его незабываемым.",
     "past": {

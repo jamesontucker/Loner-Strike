@@ -1732,9 +1732,7 @@
     "relegated": "{{clan}} կլանն իջնում է {{league}} լիգա։ Ոչ ոք դրա մասին չի խոսում։ Բոլորը դրա մասին են խոսում։",
     "stayed": "{{clan}} կլանը ևս մեկ սեզոն մնում է {{league}} լիգայում։",
     "cantEnter": "{{clan}}-ը չկարողացավ վճարել {{league}}-ի ${{entry}} մուտքավճարը (ֆոնդում կար ${{fund}}) և սեզոնը սկսում է {{instead}}-ում։",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe-ը աջակցում է {{clan}}-ին մինչև սեզոնի վերջ։",
-    "comeback_byteBarn": "Byte Barn Hardware-ը աջակցում է {{clan}}-ին մինչև սեզոնի վերջ։",
-    "comeback_cornerCafe": "The Corner Cafe-ը աջակցում է {{clan}}-ին մինչև սեզոնի վերջ։",
+    "comebackLocal": "{{sponsor}}-ը աջակցում է {{clan}}-ին մինչև սեզոնի վերջ։",
     "mapsChanged": "{{year}}․ լիգաների քարտեզների ցանկը փոխվում է։ Ավելանում են՝ {{came}}։ Դուրս են գալիս՝ {{went}}։",
     "lastYear": "{{year}}․ բոլորն ասում են, որ սա վերջին մեծ տարին է։ Թող այն իզուր չանցնի։",
     "past": {

@@ -1743,9 +1743,7 @@
     "relegated": "Klan {{clan}} pada u ligu {{league}}. Nitko o tome ne priča. Svi o tome pričaju.",
     "stayed": "Klan {{clan}} ostaje u ligi {{league}} još jednu sezonu.",
     "cantEnter": "{{clan}} nisu mogli platiti kotizaciju od ${{entry}} za {{league}} (u fondu je bilo ${{fund}}) i sezonu počinju u {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe podržava {{clan}} do kraja sezone.",
-    "comeback_byteBarn": "Byte Barn Hardware podržava {{clan}} do kraja sezone.",
-    "comeback_cornerCafe": "The Corner Cafe podržava {{clan}} do kraja sezone.",
+    "comebackLocal": "{{sponsor}} podržava {{clan}} do kraja sezone.",
     "mapsChanged": "{{year}}: mijenja se map pool liga. Ulaze: {{came}}. Izlaze: {{went}}.",
     "lastYear": "{{year}}: svi kažu da je ovo zadnja velika godina. Neka se računa.",
     "past": {

@@ -1731,9 +1731,7 @@
     "relegated": "{{clan}} langeb liigasse {{league}}. Keegi sellest ei räägi. Kõik räägivad sellest.",
     "stayed": "{{clan}} jääb veel üheks hooajaks liigasse {{league}}.",
     "cantEnter": "{{clan}} ei suutnud maksta {{league}} ${{entry}} osavõtutasu (fondis oli ${{fund}}) ja alustavad hooaega {{instead}} divisjonis.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe toetab {{clan}} hooaja lõpuni.",
-    "comeback_byteBarn": "Byte Barn Hardware toetab {{clan}} hooaja lõpuni.",
-    "comeback_cornerCafe": "The Corner Cafe toetab {{clan}} hooaja lõpuni.",
+    "comebackLocal": "{{sponsor}} toetab {{clan}} hooaja lõpuni.",
     "mapsChanged": "{{year}}: liigade kaardivalik muutub. Sisse: {{came}}. Välja: {{went}}.",
     "lastYear": "{{year}}: kõik ütlevad, et see on viimane suur aasta. Võta sellest kõik.",
     "past": {

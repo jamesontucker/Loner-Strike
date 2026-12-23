@@ -1732,9 +1732,7 @@
     "relegated": "{{clan}} {{league}} лигасына түседі. Ешкім бұл туралы айтпайды. Бәрі осы туралы айтады.",
     "stayed": "{{clan}} тағы бір маусым {{league}} лигасында қалады.",
     "cantEnter": "{{clan}} {{league}} үшін ${{entry}} кіру жарнасын төлей алмады (қорда ${{fund}} болды), маусымды {{instead}} дивизионында бастайды.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe маусым соңына дейін {{clan}} кланын қолдайды.",
-    "comeback_byteBarn": "Byte Barn Hardware маусым соңына дейін {{clan}} кланын қолдайды.",
-    "comeback_cornerCafe": "The Corner Cafe маусым соңына дейін {{clan}} кланын қолдайды.",
+    "comebackLocal": "{{sponsor}} маусым соңына дейін {{clan}} кланын қолдайды.",
     "mapsChanged": "{{year}}: лигалардың карта пулы өзгереді. Кірді: {{came}}. Шықты: {{went}}.",
     "lastYear": "{{year}}: бәрі мұны соңғы үлкен жыл дейді. Оны босқа өткізбе.",
     "past": {

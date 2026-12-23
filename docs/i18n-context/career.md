@@ -160,6 +160,8 @@ Web, extras and feel
   `moreSite.spons.*`, `moreLeague.claim.shareBoard`: ALL CAPS banner text, keep caps; generic
   words translate (LAN CAFE), named sponsors stay (PIXEL CORNER LAN CAFE).
 - `money.sponsors.*`, `morePeople.cab.sponsors.*` generic ones ("a headset brand") translate.
+- `news.comebackLocal`: `{{sponsor}}` is a regional local sponsor's name from the clan's country
+  (career-names.md), shown as written in any script; word the line so any name fits.
 - `glossary.*.word` is the word as shown in running text (lowercase "scrim", "ringer"); `.text`
   starts by repeating it. Keep `lo3`, `MR15`, `AWP`, `Vent`, `Open` as written.
 - `first.namePlaceholder` ("Midnight Mice") and `make.bioPlaceholder`: input examples; keep or make

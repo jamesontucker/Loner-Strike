@@ -25,7 +25,7 @@ import type { Rival } from "./types-league";
 import "./site.css";
 import { TitlesBlock } from "../pastKit";
 import { divName } from "../league/names";
-import { sponsorName } from "../Fund";
+import { localName, sponsorName } from "../Fund";
 
 export const SUBPAGES = ["home", "forums", "roster", "matches", "demos", "sponsors", "join"] as const;
 export type SubPage = (typeof SUBPAGES)[number];
@@ -325,7 +325,7 @@ function SponsorsBlock({ view, openTab, t, go }: Pick<TabProps, "view" | "openTa
           const [a, b, ink] = B88_COLORS[hash(s.who) % B88_COLORS.length];
           return (
             <button key={s.who} type="button" className="ms-b88" style={{ background: `linear-gradient(${a},${b})`, color: ink }} onClick={() => go("sponsors")}>
-              {t(`moreSite.b88.${s.who}`)}
+              {s.local ? localName("moreSite.b88", s.who, true) : t(`moreSite.b88.${s.who}`)}
             </button>
           );
         })}
@@ -517,9 +517,9 @@ function SponsorsPage({ view, t }: { view: View; t: T }) {
             const [a, b, ink] = B88_COLORS[hash(s.who) % B88_COLORS.length];
             return (
               <div key={s.who} className="row" data-sponsor={s.who}>
-                <span className="ms-b88" style={{ background: `linear-gradient(${a},${b})`, color: ink }}>{t(`moreSite.b88.${s.who}`)}</span>
+                <span className="ms-b88" style={{ background: `linear-gradient(${a},${b})`, color: ink }}>{s.local ? localName("moreSite.b88", s.who, true) : t(`moreSite.b88.${s.who}`)}</span>
                 <span>
-                  <b>{s.local ? t(`moreSite.sponsor.${s.who}`) : t(`money.sponsors.${s.who}`)}</b>
+                  <b>{s.local ? localName("moreSite.sponsor", s.who) : t(`money.sponsors.${s.who}`)}</b>
                   <br />
                   {t(s.local ? "moreSite.spons.localPays" : "moreSite.spons.pays", { pays: s.pays })}
                 </span>

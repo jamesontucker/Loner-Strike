@@ -1731,9 +1731,7 @@
     "relegated": "{{clan}} steigt in die {{league}} ab. Niemand redet darüber. Alle reden darüber.",
     "stayed": "{{clan}} bleibt eine weitere Saison in der {{league}}.",
     "cantEnter": "{{clan}} konnten das Startgeld von ${{entry}} für die {{league}} nicht zahlen (in der Kasse waren ${{fund}}) und starten in der {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe unterstützt {{clan}} für den Rest der Saison.",
-    "comeback_byteBarn": "Byte Barn Hardware unterstützt {{clan}} für den Rest der Saison.",
-    "comeback_cornerCafe": "The Corner Cafe unterstützt {{clan}} für den Rest der Saison.",
+    "comebackLocal": "{{sponsor}} unterstützt {{clan}} für den Rest der Saison.",
     "mapsChanged": "{{year}}: Der Map-Pool der Ligen ändert sich. Neu: {{came}}. Raus: {{went}}.",
     "lastYear": "{{year}}: Alle sagen, das ist das letzte große Jahr. Mach was draus.",
     "past": {

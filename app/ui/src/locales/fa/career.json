@@ -1731,9 +1731,7 @@
     "relegated": "{{clan}} به {{league}} سقوط می‌کنند. هیچ‌کس درباره‌اش حرف نمی‌زند. همه درباره‌اش حرف می‌زنند.",
     "stayed": "{{clan}} یک فصل دیگر در {{league}} می‌مانند.",
     "cantEnter": "{{clan}} نتوانستند ورودیهٔ ${{entry}} برای {{league}} را بدهند (صندوق ${{fund}} داشت) و فصل را در {{instead}} شروع می‌کنند.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe تا آخر فصل از {{clan}} حمایت می‌کند.",
-    "comeback_byteBarn": "Byte Barn Hardware تا آخر فصل از {{clan}} حمایت می‌کند.",
-    "comeback_cornerCafe": "The Corner Cafe تا آخر فصل از {{clan}} حمایت می‌کند.",
+    "comebackLocal": "{{sponsor}} تا آخر فصل از {{clan}} حمایت می‌کند.",
     "mapsChanged": "{{year}}: مجموعهٔ نقشه‌های لیگ‌ها عوض می‌شود. اضافه شد: {{came}}. حذف شد: {{went}}.",
     "lastYear": "{{year}}: همه می‌گویند این آخرین سال بزرگ است. قدرش را بدان.",
     "past": {

@@ -1743,9 +1743,7 @@
     "relegated": "{{clan}} יורדים ל־{{league}}. אף אחד לא מדבר על זה. כולם מדברים על זה.",
     "stayed": "{{clan}} נשארים ב־{{league}} לעוד עונה.",
     "cantEnter": "{{clan}} לא הצליחו לשלם את דמי הכניסה של ${{entry}} ל־{{league}} (בקופה היו ${{fund}}) ומתחילים את העונה ב־{{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe תומך ב־{{clan}} עד סוף העונה.",
-    "comeback_byteBarn": "Byte Barn Hardware תומך ב־{{clan}} עד סוף העונה.",
-    "comeback_cornerCafe": "The Corner Cafe תומך ב־{{clan}} עד סוף העונה.",
+    "comebackLocal": "{{sponsor}} תומך ב־{{clan}} עד סוף העונה.",
     "mapsChanged": "{{year}}: מאגר המפות של הליגות משתנה. נכנסות: {{came}}. יוצאות: {{went}}.",
     "lastYear": "{{year}}: כולם אומרים שזאת השנה הגדולה האחרונה. שתהיה שווה.",
     "past": {

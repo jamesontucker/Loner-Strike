@@ -1719,9 +1719,7 @@
     "relegated": "{{clan}}が{{league}}に降格。誰もその話をしない。全員その話をしている。",
     "stayed": "{{clan}}は来シーズンも{{league}}に残留。",
     "cantEnter": "{{clan}}は{{league}}の参加費${{entry}}を払えず（資金は${{fund}}）、{{instead}}でシーズンを始めます。",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafeがシーズン終了まで{{clan}}を支援。",
-    "comeback_byteBarn": "Byte Barn Hardwareがシーズン終了まで{{clan}}を支援。",
-    "comeback_cornerCafe": "The Corner Cafeがシーズン終了まで{{clan}}を支援。",
+    "comebackLocal": "{{sponsor}}がシーズン終了まで{{clan}}を支援。",
     "mapsChanged": "{{year}}年：リーグのマッププールが変更。追加：{{came}}。除外：{{went}}。",
     "lastYear": "{{year}}年：みんな、これが最後の大きな年だと言っています。悔いのないように。",
     "past": {

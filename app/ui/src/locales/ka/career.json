@@ -1733,9 +1733,7 @@
     "relegated": "{{clan}} ეშვება ლიგაში {{league}}. ამაზე არავინ ლაპარაკობს. ამაზე ყველა ლაპარაკობს.",
     "stayed": "{{clan}} კიდევ ერთი სეზონით რჩება ლიგაში {{league}}.",
     "cantEnter": "{{clan}}-მა ვერ გადაიხადა {{league}}-ის ${{entry}} შესვლის საფასური (ფონდში იყო ${{fund}}) და სეზონს {{instead}}-ში იწყებს.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe სეზონის ბოლომდე უჭერს მხარს {{clan}}-ს.",
-    "comeback_byteBarn": "Byte Barn Hardware სეზონის ბოლომდე უჭერს მხარს {{clan}}-ს.",
-    "comeback_cornerCafe": "The Corner Cafe სეზონის ბოლომდე უჭერს მხარს {{clan}}-ს.",
+    "comebackLocal": "{{sponsor}} სეზონის ბოლომდე უჭერს მხარს {{clan}}-ს.",
     "mapsChanged": "{{year}}: ლიგების რუკების პული იცვლება. შემოდის: {{came}}. გადის: {{went}}.",
     "lastYear": "{{year}}: ყველა ამბობს, რომ ეს ბოლო დიდი წელია. გამოიყენე.",
     "past": {

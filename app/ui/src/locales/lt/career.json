@@ -1743,9 +1743,7 @@
     "relegated": "{{clan}} krenta į lygą {{league}}. Niekas apie tai nekalba. Visi apie tai kalba.",
     "stayed": "{{clan}} dar vienam sezonui lieka lygoje {{league}}.",
     "cantEnter": "{{clan}} nesumokėjo ${{entry}} dalyvio mokesčio už {{league}} (fonde buvo ${{fund}}) ir sezoną pradeda {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe remia {{clan}} iki sezono pabaigos.",
-    "comeback_byteBarn": "Byte Barn Hardware remia {{clan}} iki sezono pabaigos.",
-    "comeback_cornerCafe": "The Corner Cafe remia {{clan}} iki sezono pabaigos.",
+    "comebackLocal": "{{sponsor}} remia {{clan}} iki sezono pabaigos.",
     "mapsChanged": "{{year}}: keičiasi lygų žemėlapių rinkinys. Įtraukti: {{came}}. Išbraukti: {{went}}.",
     "lastYear": "{{year}}: visi sako, kad tai paskutiniai dideli metai. Išnaudok juos.",
     "past": {

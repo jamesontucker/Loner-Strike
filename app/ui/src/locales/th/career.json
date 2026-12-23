@@ -1719,9 +1719,7 @@
     "relegated": "แคลน {{clan}} ตกชั้นไป {{league}} ไม่มีใครพูดถึงเลย ทุกคนพูดถึงกันหมด",
     "stayed": "แคลน {{clan}} อยู่ใน {{league}} ต่ออีกซีซั่น",
     "cantEnter": "{{clan}} จ่ายค่าเข้า ${{entry}} ของ {{league}} ไม่ไหว (กองทุนมี ${{fund}}) จึงเริ่มซีซั่นใน {{instead}}",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe สนับสนุน {{clan}} จนจบซีซั่น",
-    "comeback_byteBarn": "Byte Barn Hardware สนับสนุน {{clan}} จนจบซีซั่น",
-    "comeback_cornerCafe": "The Corner Cafe สนับสนุน {{clan}} จนจบซีซั่น",
+    "comebackLocal": "{{sponsor}} สนับสนุน {{clan}} จนจบซีซั่น",
     "mapsChanged": "{{year}}: แมพพูลของลีกเปลี่ยน เข้า: {{came}} ออก: {{went}}",
     "lastYear": "{{year}}: ใครๆ ก็บอกว่านี่คือปีใหญ่ปีสุดท้าย ทำให้คุ้ม",
     "past": {

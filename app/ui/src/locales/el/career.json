@@ -1731,9 +1731,7 @@
     "relegated": "Το clan {{clan}} πέφτει στο πρωτάθλημα {{league}}. Κανείς δεν μιλάει γι' αυτό. Όλοι μιλάνε γι' αυτό.",
     "stayed": "Το clan {{clan}} μένει στο πρωτάθλημα {{league}} για άλλη μια σεζόν.",
     "cantEnter": "Οι {{clan}} δεν μπόρεσαν να πληρώσουν τα ${{entry}} συμμετοχής για την {{league}} (το ταμείο είχε ${{fund}}) και ξεκινούν τη σεζόν στην {{instead}}.",
-    "comeback_pixelCorner": "Η Pixel Corner LAN Cafe στηρίζει τους {{clan}} για την υπόλοιπη σεζόν.",
-    "comeback_byteBarn": "Η Byte Barn Hardware στηρίζει τους {{clan}} για την υπόλοιπη σεζόν.",
-    "comeback_cornerCafe": "Η The Corner Cafe στηρίζει τους {{clan}} για την υπόλοιπη σεζόν.",
+    "comebackLocal": "Ο χορηγός {{sponsor}} στηρίζει τους {{clan}} για την υπόλοιπη σεζόν.",
     "mapsChanged": "{{year}}: αλλάζει το map pool των πρωταθλημάτων. Μπαίνουν: {{came}}. Βγαίνουν: {{went}}.",
     "lastYear": "{{year}}: όλοι λένε ότι αυτή είναι η τελευταία μεγάλη χρονιά. Κάν' την να μετρήσει.",
     "past": {

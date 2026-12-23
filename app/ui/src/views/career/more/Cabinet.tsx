@@ -14,6 +14,7 @@ import { BusyButton, useConfirm, useToast } from "../../../ui";
 import { Crest } from "../art";
 import type { TabProps } from "../tabProps";
 import { useMoreAct } from "./api";
+import { localName } from "../Fund";
 import { drawEarned, toDelete, toMake, type SkinPlan } from "./earnedSkins";
 import { FLAGS } from "./flags";
 import { Hdr, P, playerName } from "./peopleKit";
@@ -167,8 +168,9 @@ export default function Cabinet({ view, setView }: TabProps) {
   const of = (kind: string) => live.filter((l) => l.kind === kind);
   const when = (l: Look) => (l.season && l.year ? `${t(`seasons.${l.season.toLowerCase()}`)} ${l.year}` : "");
   const name = (id?: string) => (id ? playerName(c, id) : "");
-  const sponsorName = (w: unknown) => t(P(`cab.sponsors.${String(w)}`));
-  const initials = (w: unknown) => sponsorName(w).split(/\s+/).map((x) => x.replace(/[^A-Za-z]/g, "")[0] ?? "").join("").toUpperCase().slice(0, 4);
+  const sponsorName = (w: unknown) => localName(P("cab.sponsors"), String(w));
+  // (any script: a regional name may be Korean, Russian ... rep.rs local_names)
+  const initials = (w: unknown) => Array.from(sponsorName(w).split(/\s+/).map((x) => Array.from(x.replace(/[^\p{L}\p{N}]/gu, ""))[0] ?? "").join("").toLocaleUpperCase()).slice(0, 4).join("");
   const has = (id: string) => live.some((l) => l.id === id);
   const jerseys = has("jerseys") || lk.jerseysFree;
   const pack = has("serverPack");

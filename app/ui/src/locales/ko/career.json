@@ -1719,9 +1719,7 @@
     "relegated": "{{clan}}, {{league}} 리그로 강등. 아무도 그 얘기 안 한다. 다들 그 얘기만 한다.",
     "stayed": "{{clan}}, 한 시즌 더 {{league}} 잔류.",
     "cantEnter": "{{clan}}이(가) {{league}} 참가비 ${{entry}}를 못 냈어요(기금 ${{fund}}). 시즌을 {{instead}}에서 시작해요.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe이(가) 남은 시즌 동안 {{clan}}을(를) 후원해요.",
-    "comeback_byteBarn": "Byte Barn Hardware이(가) 남은 시즌 동안 {{clan}}을(를) 후원해요.",
-    "comeback_cornerCafe": "The Corner Cafe이(가) 남은 시즌 동안 {{clan}}을(를) 후원해요.",
+    "comebackLocal": "{{sponsor}}이(가) 남은 시즌 동안 {{clan}}을(를) 후원해요.",
     "mapsChanged": "{{year}}년: 리그 맵 풀 변경. 추가: {{came}}. 제외: {{went}}.",
     "lastYear": "{{year}}년: 다들 올해가 마지막 큰 해라고 한다. 후회 없이.",
     "past": {

@@ -1732,9 +1732,7 @@
     "relegated": "Bababa ang {{clan}} sa {{league}}. Walang nag-uusap tungkol dito. Lahat nag-uusap tungkol dito.",
     "stayed": "Mananatili ang {{clan}} sa {{league}} nang isa pang season.",
     "cantEnter": "Hindi nabayaran ng {{clan}} ang ${{entry}} na entry fee para sa {{league}} (${{fund}} ang laman ng fund) kaya sa {{instead}} sila magsisimula ng season.",
-    "comeback_pixelCorner": "Sinusuportahan ng Pixel Corner LAN Cafe ang {{clan}} sa natitirang season.",
-    "comeback_byteBarn": "Sinusuportahan ng Byte Barn Hardware ang {{clan}} sa natitirang season.",
-    "comeback_cornerCafe": "Sinusuportahan ng The Corner Cafe ang {{clan}} sa natitirang season.",
+    "comebackLocal": "Sinusuportahan ng {{sponsor}} ang {{clan}} sa natitirang season.",
     "mapsChanged": "{{year}}: nagbabago ang map pool ng mga liga. Pasok: {{came}}. Labas: {{went}}.",
     "lastYear": "{{year}}: sabi ng lahat, ito na ang huling malaking taon. Sulitin mo.",
     "past": {

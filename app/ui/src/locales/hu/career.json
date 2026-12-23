@@ -1732,9 +1732,7 @@
     "relegated": "A(z) {{clan}} kiesik a(z) {{league}} ligába. Senki nem beszél róla. Mindenki erről beszél.",
     "stayed": "A(z) {{clan}} még egy szezont a(z) {{league}} ligában marad.",
     "cantEnter": "A(z) {{clan}} nem tudta kifizetni a {{league}} ${{entry}} nevezési díját (a kasszában ${{fund}} volt), ezért a {{instead}} osztályban kezdi a szezont.",
-    "comeback_pixelCorner": "A(z) Pixel Corner LAN Cafe a szezon végéig támogatja a(z) {{clan}} klánt.",
-    "comeback_byteBarn": "A(z) Byte Barn Hardware a szezon végéig támogatja a(z) {{clan}} klánt.",
-    "comeback_cornerCafe": "A(z) The Corner Cafe a szezon végéig támogatja a(z) {{clan}} klánt.",
+    "comebackLocal": "A(z) {{sponsor}} a szezon végéig támogatja a(z) {{clan}} klánt.",
     "mapsChanged": "{{year}}: változik a ligák pályapoolja. Be: {{came}}. Ki: {{went}}.",
     "lastYear": "{{year}}: mindenki szerint ez az utolsó nagy év. Hozd ki belőle a maximumot.",
     "past": {

@@ -1719,9 +1719,7 @@
     "relegated": "{{clan}} 降到 {{league}}。沒人在討論這件事。所有人都在討論這件事。",
     "stayed": "{{clan}} 下一季繼續留在 {{league}}。",
     "cantEnter": "{{clan}} 付不出 {{league}} 的 ${{entry}} 報名費（基金只有 ${{fund}}），新賽季從 {{instead}} 開始。",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe 支持 {{clan}} 到賽季結束。",
-    "comeback_byteBarn": "Byte Barn Hardware 支持 {{clan}} 到賽季結束。",
-    "comeback_cornerCafe": "The Corner Cafe 支持 {{clan}} 到賽季結束。",
+    "comebackLocal": "{{sponsor}} 支持 {{clan}} 到賽季結束。",
     "mapsChanged": "{{year}}：聯賽地圖池調整。加入：{{came}}。移除：{{went}}。",
     "lastYear": "{{year}}：大家都說這是最後一個輝煌的年頭。好好把握。",
     "past": {

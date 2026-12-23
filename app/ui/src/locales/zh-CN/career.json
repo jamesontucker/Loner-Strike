@@ -1719,9 +1719,7 @@
     "relegated": "{{clan}} 降入 {{league}}。没人在议论这事。所有人都在议论这事。",
     "stayed": "{{clan}} 下赛季继续留在 {{league}}。",
     "cantEnter": "{{clan}} 付不起 {{league}} 的 ${{entry}} 报名费（基金只有 ${{fund}}），新赛季从 {{instead}} 开始。",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe 支持 {{clan}} 到赛季结束。",
-    "comeback_byteBarn": "Byte Barn Hardware 支持 {{clan}} 到赛季结束。",
-    "comeback_cornerCafe": "The Corner Cafe 支持 {{clan}} 到赛季结束。",
+    "comebackLocal": "{{sponsor}} 支持 {{clan}} 到赛季结束。",
     "mapsChanged": "{{year}}：联赛地图池调整。新增：{{came}}。移除：{{went}}。",
     "lastYear": "{{year}}：大家都说这是最后一个辉煌的年头。好好珍惜。",
     "past": {

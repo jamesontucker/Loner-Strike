@@ -1779,9 +1779,7 @@
     "relegated": "{{clan}} يهبطون إلى {{league}}. لا أحد يتحدث عن ذلك. الكل يتحدث عن ذلك.",
     "stayed": "{{clan}} يبقون في {{league}} موسمًا آخر.",
     "cantEnter": "لم يستطع {{clan}} دفع رسوم دخول {{league}} البالغة ${{entry}} (كان في الصندوق ${{fund}})، فبدأ الموسم في {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe يدعم {{clan}} لبقية الموسم.",
-    "comeback_byteBarn": "Byte Barn Hardware يدعم {{clan}} لبقية الموسم.",
-    "comeback_cornerCafe": "The Corner Cafe يدعم {{clan}} لبقية الموسم.",
+    "comebackLocal": "{{sponsor}} يدعم {{clan}} لبقية الموسم.",
     "mapsChanged": "{{year}}: مجموعة خرائط الدوريات تتغير. دخلت: {{came}}. خرجت: {{went}}.",
     "lastYear": "{{year}}: الكل يقول إنها آخر سنة كبيرة. فلتكن سنة لا تُنسى.",
     "past": {

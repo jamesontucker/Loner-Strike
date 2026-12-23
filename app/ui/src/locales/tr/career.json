@@ -1719,9 +1719,7 @@
     "relegated": "{{clan}}, {{league}} ligine düştü. Kimse bundan bahsetmiyor. Herkes bundan bahsediyor.",
     "stayed": "{{clan}} bir sezon daha {{league}} liginde kalıyor.",
     "cantEnter": "{{clan}}, {{league}} için ${{entry}} giriş ücretini ödeyemedi (fonda ${{fund}} vardı) ve sezona {{instead}} ile başlıyor.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe, sezonun geri kalanında {{clan}} klanını destekliyor.",
-    "comeback_byteBarn": "Byte Barn Hardware, sezonun geri kalanında {{clan}} klanını destekliyor.",
-    "comeback_cornerCafe": "The Corner Cafe, sezonun geri kalanında {{clan}} klanını destekliyor.",
+    "comebackLocal": "{{sponsor}}, sezonun geri kalanında {{clan}} klanını destekliyor.",
     "mapsChanged": "{{year}}: liglerin harita havuzu değişiyor. Girenler: {{came}}. Çıkanlar: {{went}}.",
     "lastYear": "{{year}}: herkes bunun son büyük yıl olduğunu söylüyor. Hakkını ver.",
     "past": {

@@ -1743,9 +1743,7 @@
     "relegated": "{{clan}} padá do ligy {{league}}. Nikdo o tom nemluví. Všichni o tom mluví.",
     "stayed": "{{clan}} zůstává v lize {{league}} i další sezónu.",
     "cantEnter": "{{clan}} nezaplatili vstupní poplatek ${{entry}} do {{league}} (ve fondu bylo ${{fund}}) a začínají sezónu v {{instead}}.",
-    "comeback_pixelCorner": "Pixel Corner LAN Cafe podporuje {{clan}} do konce sezóny.",
-    "comeback_byteBarn": "Byte Barn Hardware podporuje {{clan}} do konce sezóny.",
-    "comeback_cornerCafe": "The Corner Cafe podporuje {{clan}} do konce sezóny.",
+    "comebackLocal": "{{sponsor}} podporuje {{clan}} do konce sezóny.",
     "mapsChanged": "{{year}}: map pool lig se mění. Nově: {{came}}. Ven: {{went}}.",
     "lastYear": "{{year}}: všichni říkají, že tohle je poslední velký rok. Ať stojí za to.",
     "past": {
