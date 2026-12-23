@@ -600,3 +600,4 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | decal (correction of the rust-01 and app-04 डेकल rows, lead 16:40) | डेकल | shipped spelling; never डेकल/डिकल | app-03 v2
 
 | Add existing / adopt servers (top-up t7) | Remove from this computer only “सिर्फ़ इस कंप्यूटर से हटाएँ” · Look for servers सर्वर खोजें · Look again फिर से खोजें · attempt (career stop.try*) कोशिश {{try}} | | app-01 |
+| career forum everyday threads | chat posts like the Locker room voice (Devanagari grammar, CS words Latin, "." between sentences, gender-free first person); admin posts formal Devanagari with "।"; LF clan “LF क्लैन”; forum ringer “ringer” (UI रिंगर); forfeit win “फ़ॉरफ़िट जीत”; mix / PUG night “मिक्स या PUG की रात”; map pool “मैप पूल”; trash talk “ट्रैश टॉक”; the regulars “पुराने लोग” | app-careerforum |

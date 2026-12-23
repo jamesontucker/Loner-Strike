@@ -5,7 +5,7 @@ import { hasText, useT } from "../../../i18n";
 import type { TabProps } from "../tabProps";
 import "../week.css";
 import "./league-more.css";
-import { ClanLink, hash, Linked, newsText, num, posterClan, posterName, threadKind, threadTitle, whenText } from "./leagueKit";
+import { ClanLink, hash, Linked, newsText, num, posterClan, posterName, threadKind, threadTitle, whenOrder, whenText } from "./leagueKit";
 import { openMore } from "./pages";
 import type { ForumThread, NewsItem } from "./types-league";
 import { divName } from "../league/names";
@@ -21,7 +21,10 @@ export default function Forum({ view, openTab }: TabProps) {
   const { t } = useT("career");
   const c = view.career;
   const site = view.more?.site;
-  const threads = [...((site?.forum ?? []) as unknown as ForumThread[])].reverse();
+  // (newest last post first, as a vBulletin board: a reply brings a thread back up; the newest
+  // thread first among the same week's)
+  const lastOrder = (th: ForumThread) => whenOrder(th.posts[th.posts.length - 1]?.when);
+  const threads = [...((site?.forum ?? []) as unknown as ForumThread[])].reverse().sort((a, b) => lastOrder(b) - lastOrder(a));
   const news = [...((site?.news ?? []) as unknown as NewsItem[])].reverse();
   const division = useDivision(view);
   const rep = view.more?.rep.rep ?? 30;
@@ -64,7 +67,7 @@ export default function Forum({ view, openTab }: TabProps) {
                   const last = th.posts[th.posts.length - 1];
                   const replies = Math.max(0, th.posts.length - 1);
                   const views = 40 + replies * 37 + (hash(th.id) % 120) + rep * 3;
-                  const hot = thisWeek(th) && (threadKind(th) === "claim" || threadKind(th) === "yours");
+                  const hot = thisWeek(th) && (threadKind(th) === "claim" || threadKind(th) === "yours" || replies >= 5);
                   const old = !thisWeek(th);
                   const starter = first ? posterClan(c, first.who) : undefined;
                   return (

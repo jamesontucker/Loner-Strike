@@ -1888,7 +1888,7 @@
       "by": "yazan:",
       "admin": "admin_Grumpf",
       "anon": "küçük bir kuş",
-      "none": "Henüz konu yok. Ligde bir şey olunca açılırlar: bir hile iddiası, bir transfer dedikodusu.",
+      "none": "Henüz konu yok. Sezon ilerledikçe forum dolar: scrim ilanları, sonuçlar, kadro haberleri, klan arayanlar.",
       "foot": "vBoard 3.0.1 altyapısı · Çevrim içi kullanıcılar: {{online}} ({{members}} üye, {{guests}} misafir)",
       "titles": {
         "claim": "[{{tag}}] hileci",
@@ -1917,14 +1917,33 @@
         "claim": "Galibiyetinden sonraki iddiadan çıkan forum draması. Kimsenin yazması gerekmiyor: son sözü adminler söyler.",
         "rumor": "Transfer dedikodusu. Forumun yarısı birini tanıyan birini tanıyor.",
         "yours": "Onlara karşı iddian ve adminlerin dedikleri.",
-        "other": "Lig forumundan."
+        "other": "Lig forumundan.",
+        "lfClan": "Klan arayan biri.",
+        "recruit": "Oyuncu arayan bir klan.",
+        "scrim": "Scrim ilanları: antrenman maçı arayan klanlar.",
+        "poll": "Forumun en sevdiği uğraş: herkesi sıralamak.",
+        "config": "Ayar sohbeti: sens, rate, crosshair, monitör.",
+        "newbie": "Yeni bir oyuncu soruyor. Müdavimler cevap veriyor, aşağı yukarı.",
+        "server": "Sunucu ilanı.",
+        "mix": "Mix ya da PUG gecesi: kim gelirse oynar.",
+        "mapPool": "Harita havuzu şikâyetleri.",
+        "lan": "LAN sohbeti.",
+        "site": "Bir klanın yeni sitesi.",
+        "sponsor": "Tablonun tepesinde sponsor dedikoduları.",
+        "promo": "Yükselme sohbeti: bu sezon kim çıkıyor.",
+        "trash": "Maç öncesi laf sokmalar.",
+        "ringer": "Takviye iddiası: biri kadrosunda olmadığı bir takımda oynadı.",
+        "otherResult": "Ligde başka bir maç ve yorumları.",
+        "result": "Senin maçın: iki klan ve müdavimler yorumluyor.",
+        "roster": "Kadro haberleri.",
+        "signups": "Sezon başında lig adminleri."
       },
       "admin": "Lig admini",
       "guest": "Misafir",
       "joined": "Katılım: {{when}}",
       "posts": "Mesajlar: {{n}}",
       "goneTitle": "Konu yok",
-      "gone": "Forum son on konuyu tutar. Bu konu listeden düştü.",
+      "gone": "Eski konular forumdan düşer. Bu konu artık yok.",
       "back": "Foruma dön"
     },
     "rivals": {
@@ -4251,6 +4270,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] olarak yazıyoruz: bize göre {{them}} hile açıyor. Adminler, lütfen bakın."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "klan arıyorum (rifler)",
+            "post": "klan arıyorum. rifler, 1.3'ten beri oynuyorum, mikrofon ve vent var. çoğu gece 8'den sonra varım. pm atın ya da irc'de bulun"
+          },
+          "1": {
+            "title": "free agent, takım lazım",
+            "post": "eski klanım dağıldı (lider ceza yedi, bilgisayar yasak lol). yarı ciddi bir şey arıyorum. awp de oynarım entry de, ping 30-40"
+          },
+          "2": {
+            "title": "ciddi klan arıyorum, 16+",
+            "post": "maçlara gerçekten gelen bir klan arıyorum. public yıldızı değilim, taktik veririm, awper'a awp atarım. xfire profilde"
+          },
+          "3": {
+            "title": "6. oyuncu lazım olan klan var mı?",
+            "post": "hafta içi yedek olabilirim, dust2 nuke ve train sislerini bilirim. inferno'da kötüyüm yalan yok"
+          },
+          "re": {
+            "0": "pm attım",
+            "1": "önce demo at lol",
+            "2": "doğu yakası sunucularında pingin kaç",
+            "3": "yedeğe ihtiyacımız olabilir, bu akşam kanalımıza gel",
+            "4": "1.3'ten beri oynuyor ve hâlâ klan arıyor? kötü işaret",
+            "5": "up, birlikte mix oynadık, aim iyi"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] oyuncu alıyor",
+            "post": "{{clan}} awper arıyor. 16+, mikrofon şart, haftada 3 gece gelebilmen lazım. seçmeler bizim sunucuda, pm at"
+          },
+          "1": {
+            "title": "[{{tag}}] sezon için 5. oyuncu arıyor",
+            "post": "bir arkadaşı kız arkadaşına kaptırdık, acil birine ihtiyacımız var. rifler, aim fena olmasın, drama yok. neredeyse her gece scrim atıyoruz"
+          },
+          "2": {
+            "title": "{{clan}} seçmeleri bu hafta sonu",
+            "post": "cumartesi ve pazar açık seçmeler. kendi cfg'nizi getirin, zamanında gelin. seçmeye gelmeyeceksen hiç uğraşma"
+          },
+          "3": {
+            "title": "[{{tag}}] entry fragger arıyor",
+            "post": "gerçekten ilk giren birine ihtiyacımız var. lurker yeterince var lol. yaşınızı, pinginizi ve hangi geceler oynayabildiğinizi yazın"
+          },
+          "re": {
+            "0": "pm attım",
+            "1": "yaş sınırı cidden kaç, 15'im ama kafam çalışır",
+            "2": "3 gece kaç gece ediyor",
+            "3": "adamı kız arkadaşına kaptırmışlar, klasik",
+            "4": "mikrofon şart mı yoksa hızlı yazmak yeter mi",
+            "5": "iyi klan, up. bunlar gerçekten maça geliyor"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "bu akşam scrim 5v5 {{map}}",
+            "post": "[{{tag}}] bu akşam saat 9'da scrim arıyor, 5v5 {{map}}, bizim sunucu, hltv açık. ilk yazan kapar"
+          },
+          "1": {
+            "title": "[{{tag}}] bu hafta scrim arıyor",
+            "post": "bu hafta herhangi bir akşam scrim arıyoruz. {{map}} ve {{map2}} oynuyoruz, başka haritalar da olur. irc'den ekleyin"
+          },
+          "2": {
+            "title": "HEMEN scrim lazım",
+            "post": "5 kişi hazır, sunucu hazır, {{map}}. kimse yok mu? mix de olur, 5 kişi yeter"
+          },
+          "3": {
+            "title": "[{{tag}}] scrim takvimi",
+            "post": "önümüzdeki iki hafta için scrim ayarlıyoruz. pazartesi, çarşamba ve perşembe boş. tercihen {{map2}}, taraf için bıçak"
+          },
+          "re": {
+            "0": "varız, kanalınıza geliyoruz",
+            "1": "ip ne",
+            "2": "10'da olur, 9'da olmaz",
+            "3": "ff açık mı kapalı mı?",
+            "4": "oynarız ama {{map}} olmaz, ne olursa ama {{map}} olmasın",
+            "5": "geçen hafta bunlarla scrim attık, iyi çocuklar, sunucu biraz lag yapıyor ama"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "şu an {{league}} ligindeki en iyi takım hangisi?",
+            "post": "sadece dürüst cevaplar, kendi klanına oy vermek yok"
+          },
+          "1": {
+            "title": "güç sıralaması, başlayın",
+            "post": "bu sezon için {{league}} top 3'ünüzü yazın. ben başlıyorum: birinci {{top}}, gerisi ikincilik için kapışıyor"
+          },
+          "2": {
+            "title": "anket: bu sezon {{league}} şampiyonu kim olur",
+            "post": "oylar konuya, cuma sayıyorum. klon hesap yok [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, yakınından bile geçen yok",
+            "1": "lan'da {{pick}}, online'da herhangi biri",
+            "2": "awper'ları gelirse {{pick}}",
+            "3": "herkes {{top}} diyor ama daha iyi biriyle oynamadılar",
+            "4": "{{pick}}. bu konu boşuna, puan tablosu var",
+            "5": "sürpriz: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "sens'inizi yazın",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. düşük sens ya da evine git"
+          },
+          "1": {
+            "title": "rate konusu (neden lag yapıyorum diye sormadan önce okuyun)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. 56k'daysan rate 4500 yap ve dua et"
+          },
+          "2": {
+            "title": "en iyi crosshair rengi?",
+            "post": "2 yıldır varsayılan yeşili kullanıyorum. cyan düşünüyorum. fark eder mi yoksa hepsi kafamda mı"
+          },
+          "3": {
+            "title": "cs için CRT mi LCD mi?",
+            "post": "babam LCD almak istiyor. CRT'de 100hz gerçekten o kadar önemli mi yoksa efsane mi"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. asla değiştirmem",
+            "1": "56k'da cl_updaterate 101 lol kolay gelsin",
+            "2": "CRT. LCD'ler fena iz bırakıyor, uzağı hiç göremiyorsun",
+            "3": "yüksek sens oynayanların hepsi public yıldızı, aksini kanıtlayın",
+            "4": "{{sens}}, m_filter 0, ivme yok. rica ederim",
+            "5": "crosshair rengi önemli değil, önemli olan eller"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "aim'imi nasıl geliştiririm??",
+            "post": "{{league}} liginde herkese ölüyorum, public'lerde bile. tavsiye var mı? fy_iceworld'de çalışıyorum"
+          },
+          "1": {
+            "title": "noob sorusu: 'lo3' ne demek",
+            "post": "herkes maçtan önce lo3 yazıyor ve sunucu 3 kere restart atıyor. neden"
+          },
+          "2": {
+            "title": "pinginiz nasıl bu kadar düşük",
+            "post": "her sunucuda 80-120 alıyorum. adsl'den mi pc'den mi. yedekte 56k'm da var lol"
+          },
+          "3": {
+            "title": "crouch jump buglı mı?",
+            "post": "dust2 ortadaki kutuya bazen çıkıyorum bazen çıkamıyorum. sunucu mu ben mi"
+          },
+          "re": {
+            "0": "her gün deathmatch sunucuları + aim haritaları. kestirme yol yok",
+            "1": "lo3 = live on 3. herkes hazır olsun diye restart atıyor. hoş geldin :)",
+            "2": "sensin",
+            "3": "arama butonu diye bir şey var",
+            "4": "oynarken kazaa'yı kapat",
+            "5": "yeni gelene iyi davranın, hepimiz bir zamanlar kötüydük. ben hariç"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "klanlar için ucuz {{slots}} slot sunucular",
+            "post": "{{slots}} slot, 100 tick, hltv slotu dahil. aylık {{price}}. bir haftalık ücretsiz deneme için pm at"
+          },
+          "1": {
+            "title": "[{{tag}}] public sunucusu açıldı",
+            "post": "{{slots}} slotluk public sunucumuza gelin, 7/24 {{map}}, çoğu gece admin var, awp'çi ezikler yok"
+          },
+          "2": {
+            "title": "kiralık sunucu, adminlik için sorun",
+            "post": "{{slots}} slotluk sunucumuzu hafta içi akşamları kiralıyoruz, aylık {{price}}, ftp erişimi, hltv. gerçek bir veri merkezinde, bodrumumda değil"
+          },
+          "re": {
+            "0": "ping attım, buradan 35. güzel",
+            "1": "{{price}} kazık, ben bunun yarısını ödüyorum",
+            "2": "maçlar için hltv var mı",
+            "3": "bağış yaparsam admin alır mıyım",
+            "4": "dün gece oynadım, 11 gibi choke berbattı"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "bu akşam 21:00 mix",
+            "post": "bu akşam bizim sunucuda mix, 6 kişi daha lazım. {{map}} ve oylamayı ne kazanırsa. takviye yok, public yıldızı yok"
+          },
+          "1": {
+            "title": "perşembe PUG gecesi",
+            "post": "haftalık pug, kaptanlar seçer, takımlar 9'a kadar belli olur. konuya yazılın"
+          },
+          "2": {
+            "title": "gece geç saatte mix kimse var mı",
+            "post": "uyuyamıyorum, sunucu açık, {{map}}. gelin"
+          },
+          "re": {
+            "0": "+1",
+            "1": "{{map}} değilse +1",
+            "2": "+1, kardeşimi de getiriyorum",
+            "3": "olmaz, yarın okul var",
+            "4": "son mix bir saat 4v6 oynandı, daha iyi organize edin pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "{{map}} hâlâ neden harita havuzunda",
+            "post": "yapılmış en ct ağırlıklı harita. çıkarın şunu, yerine {{map2}} geri gelsin"
+          },
+          "1": {
+            "title": "gelecek sezonun harita havuzu",
+            "post": "adminler lütfen, daha çok {{map2}}, daha az {{map}}. zaten hepimiz biliyoruz oylama olsa dust2 kazanır"
+          },
+          "2": {
+            "title": "{{map}} bozuk ve bunu herkes biliyor",
+            "post": "her yerde boost noktası, tek sis bütün takımı durduruyor. bunu kim seçiyor"
+          },
+          "re": {
+            "0": "{{map}} gayet iyi, sizin takım execute yapamıyor",
+            "1": "{{map2}} daha kötü, sen de biliyorsun",
+            "2": "bütün sezon dust2, sorun çözüldü",
+            "3": "asla değiştirmezler, adminlerin işi başından aşkın",
+            "4": "+1 {{map}} çıksın",
+            "5": "sisleri öğren"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "bu cumartesi LAN party",
+            "post": "bizim bodrum, 12 kişilik yer, kendi pc'nizi ve bir çoklu priz getirin. annem börek yapıyor"
+          },
+          "1": {
+            "title": "gelecek ay büyük LAN'a giden var mı?",
+            "post": "klanla arabayla gitmeyi düşünüyorum. CRT'leri kim taşıyacak, ben bir daha taşımam"
+          },
+          "2": {
+            "title": "net kafe turnuvası",
+            "post": "merkezdeki net kafe 5v5 turnuva yapıyor, katılım $10, kazanan ekran kartı alıyor. kim var"
+          },
+          "re": {
+            "0": "19 inç CRT'mi getiriyorum, taşımak için iki kişi lazım",
+            "1": "börek = geliyorum",
+            "2": "geçen LAN'da biri finalin ortasında switch'e takıldı",
+            "3": "ailem belki dedi, yani hayır",
+            "4": "kim gerçekten iyi, lan'da belli olur"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] yeni site açıldı!",
+            "post": "{{clan}} sonunda gerçek bir siteye kavuştu. haberler, kadro, demolar. ziyaretçi defterini imzalayın, flame'ler silinir"
+          },
+          "1": {
+            "title": "yeni tasarımımıza bakın",
+            "post": "bütün hafta sonu [{{tag}}] sitesiyle uğraştım. yakında flash intro. ne düşündüğünüzü yazın (nazik olun)"
+          },
+          "2": {
+            "title": "[{{tag}}] sitesi taşındı",
+            "post": "hosting değiştirdik, eskisi öldü. sık kullanılanlarınızı güncelleyin ve bizi link sayfanıza ekleyin"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "site güzel ama müzik kendi kendine çalıyor",
+            "2": "ziyaretçi defterini imzaladım",
+            "3": "geocities aradı, tasarımını geri istiyor",
+            "4": "bize link verin, biz de sizi ekleyelim"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] sponsor mu buldu?",
+            "post": "duyduğuma göre {{sClan}} mahalledeki bir bilgisayarcıyla görüşüyormuş. en azından bedava mousepad ve tişört. ne güzel"
+          },
+          "1": {
+            "title": "sponsor dedikodusu",
+            "post": "söylentiye göre [{{sTag}}] bu sezon yükselirse hazırda bir donanım sponsoru varmış. bilen var mı"
+          },
+          "2": {
+            "title": "sponsor nasıl bulunur ya",
+            "post": "[{{sTag}}] klanının artık bir sponsoru varmış. firmalara mail mi atıyorsunuz ne yapıyorsunuz"
+          },
+          "re": {
+            "0": "%10 indirim kuponu, sakin olun",
+            "1": "bu ligde bedava kulaklık bile sponsor sayılıyor lol",
+            "2": "helal olsun, hak ettiler",
+            "3": "bakın şimdi haftaya kaybederler",
+            "4": "dayımın bilgisayar dükkanı var, sponsorunuz Hasan abi olsun ister misiniz?"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "[{{usTag}}] yükselebilir mi?",
+            "post": "{{us}} bu sezon iyi gidiyor. {{up}} ligine çıkarlar mı yoksa playofflarda çuvallarlar mı?"
+          },
+          "1": {
+            "title": "bu sezon {{up}} ligine kim çıkar",
+            "post": "[{{usTag}}] ve {{other}} favori gibi duruyor. başka şansı olan var mı?"
+          },
+          "2": {
+            "title": "[{{usTag}}] gelecek sezon {{up}} liginde mi?",
+            "post": "böyle devam ederlerse buradan gidiyorlar. {{up}} liginde görüşürüz"
+          },
+          "re": {
+            "0": "çuvallarlar. her seferinde",
+            "1": "{{up}} liginde ezilirler, seviye farkı çok büyük",
+            "2": "gerçekten iyiler, son maçlarını hltv'den izledim",
+            "3": "playoff bambaşka bir oyun",
+            "4": "çıkın artık da biz de bir şans bulalım"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "haftaya [{{usTag}}]",
+            "post": "bedava galibiyet. sunucuda görüşürüz, mendil getirin"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] tahmini",
+            "post": "{{win}}-3. o 3 de keyfimize bıraktığımız eco raundları"
+          },
+          "2": {
+            "title": "{{us}} abartılıyor",
+            "post": "kimseyi yenmediler. gerçek bir takımla oynayınca görürüz"
+          },
+          "3": {
+            "title": "biri [{{usTag}}] klanına söylesin",
+            "post": "sunucunuzun pingi şaka, awper'ınız da. haftaya görüşürüz"
+          },
+          "re": {
+            "0": "geçen hafta bir mix'e kaybeden takıma göre büyük laflar",
+            "1": "bu konuyu ss alın",
+            "2": "işte bu yüzden maçtan önce yazılmaz",
+            "3": "lol yine başlıyoruz",
+            "4": "[{{usTag}}] bu forumu okumuyor bile",
+            "5": "çekirdek.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] takviye oyuncu oynattı",
+            "post": "dün geceki 5. oyuncuları kadroda yoktu. üst ligde oynuyor, herkes biliyor. adminler?"
+          },
+          "1": {
+            "title": "{{league}} liginde takviye mi?",
+            "post": "[{{fwTag}}] kimsenin görmediği bir adamla geldi, bize 30 attı. tabii canım."
+          },
+          "2": {
+            "title": "{{fw}} kadro kontrolü pls",
+            "post": "adminler [{{fwTag}}] adına bize karşı kim oynadı kontrol edebilir misiniz. yeni nick, delice aim, \"sadece arkadaş\". tamam"
+          },
+          "re": {
+            "0": "ya da düz kaybettiniz lol",
+            "1": "kuzeniydi, yeni başladı",
+            "2": "demoyu atın ya da ağlamayı bırakın",
+            "3": "adminler zaten hiç kontrol etmez",
+            "4": "anlaşılan sizi yenen her takımda takviye var"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}], harita {{fmap}}. iyi oyunlardı, zamanında geldiğiniz için sağolun"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}}, harita {{fmap}}",
+            "post": "{{fws}}-{{fls}}. awper'ımız yanıyordu, demolar sonra sitemizde"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo yüklendi, {{fmap}}. bazılarınız B execute'larımızı nasıl yaptığımızı sormuştu, buyrun"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, rövanş?",
+            "2": "{{fmap}} zaten yazı tura",
+            "3": "güzel, hltv'den izledim",
+            "4": "eco raundları şakaydı"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}}, harita {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] maça çıkmadı vs [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] hükmen yenik vs [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{map}} haritasında {{star}} yanıyordu, maçlar için sağolun",
+            "1": "{{ws}}-{{ls}}, iyi maç. izleyen herkese teşekkürler",
+            "2": "gg wp. {{map}} artık bizim haritamız, kusura bakmayın ama bakın da",
+            "3": "iyi oyunlar [{{lTag}}], skordan daha yakındı. demo sitemizde",
+            "4": "{{star}} sırtladı, biz sadece izledik. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, berabere. kimse mutlu değil, yine de gg",
+            "1": "{{map}} haritasında berabere. ne zaman isterseniz scrim olarak rövanş"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] maça çıkmadı. Hükmen galibiyet: [{{wTag}}]. Kural kuraldır.",
+            "1": "Admin: [{{lTag}}] 15 dakika içinde maça çıkmadı. Galibiyet [{{wTag}}] klanının."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] maçın ortasında çıktı. Bu hükmen yenilgi sayılır, kazanan [{{wTag}}].",
+            "1": "Admin: maç [{{lTag}}] tarafından tamamlanmadı. Hükmen galibiyet: [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "demiştim {{map}} bizim",
+              "3": "{{star}} MVP",
+              "4": "iyi maç, entry'niz baya sinir bozucuydu lol",
+              "5": "sıradaki."
+            },
+            "gg": {
+              "0": "gg wp, hak ettiniz",
+              "1": "gg, rövanşta sizi alacağız",
+              "2": "gg. o maçı eco raundlarımız kaybettirdi",
+              "3": "gg, {{star}} gerçek dışıydı"
+            },
+            "salty": {
+              "0": "lag. sunucunuz bodrumunuzda",
+              "1": "gg herhalde. 2 yedekle oynadık",
+              "2": "yarımız 56k'daydı, bir anlamı yok",
+              "3": "güzel kamp",
+              "4": "{{map}} şaka gibi harita, gerçek bir haritada rövanş"
+            },
+            "crowd": {
+              "0": "hltv'den izledim, o pistol raundu çılgındı",
+              "1": "kıl payı, iki tarafa da gg",
+              "2": "lol skora bak",
+              "3": "demo? o clutch'ı görmek istiyorum",
+              "4": "[{{wTag}}] bu sezon güçlü görünüyor",
+              "5": "geçen sezon bu hırs neredeydi"
+            },
+            "streakWon": {
+              "0": "[{{sTag}}] üst üste {{streak}} galibiyet aldı. biri durdursun şunları",
+              "1": "[{{sTag}}] {{streak}} maçlık seride, sıradaki kim",
+              "2": "üst üste {{streak}}. artık gerçekten iyiler mi?"
+            },
+            "streakLost": {
+              "0": "[{{sTag}}] üst üste {{streak}} yenilgi, zor sezon",
+              "1": "[{{sTag}}] son zamanlarda kazara bile kazanamıyor"
+            },
+            "ringer": {
+              "0": "{{star}} kim? {{league}} liginde bu nick'i hiç görmedim. takviye mi ne",
+              "1": "güzel takviye",
+              "2": "{{star}} kesinlikle üst ligden bir smurf değil, tabii tabii"
+            },
+            "free": {
+              "0": "saat 9'da tam sunucudaydık. bedava galibiyet herhalde",
+              "1": "boşuna 20 dk bekledik",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "sunucumuz çöktü ve erteleme istedik. pm'lerine bak admin",
+              "1": "takımın yarısının elektriği kesildi, maçtan önce yazmıştık",
+              "2": "5 dakika bile beklemediler. ne kadar centilmence"
+            },
+            "sorry": {
+              "0": "kusura bakmayın millet, 5 kişi toplayamadık. scrim olarak rövanş?",
+              "1": "bizim hatamız. bir daha olmaz",
+              "2": "gerçek hayat araya girdi, kusura bakma [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: hükmen yenilgi geçerli. Erteleme talepleri 24 saat önceden yapılır, kurallarda yazıyor.",
+              "1": "Admin: konu kilitlendi. PM üzerinden devam edin."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] yeni üye: {{name}}",
+              "post": "{{us}} klanına katılan {{name}} için hoş geldin diyelim. seçmeler iyi geçti, ilk maç haftaya"
+            },
+            "1": {
+              "title": "kadro güncellemesi: {{name}} artık [{{usTag}}] kadrosunda",
+              "post": "{{name}} aramızda. vent'te konuşan birine ihtiyacımız vardı, şimdi hiç susmayan biri var"
+            },
+            "2": {
+              "title": "yeni üye",
+              "post": "[{{usTag}}] kadrosuna {{name}} katıldı. scrim teklifleri açık"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} artık [{{usTag}}] kadrosunda değil",
+              "post": "{{name}} artık bizimle değil. drama yok, yolu açık olsun"
+            },
+            "1": {
+              "title": "kadro değişikliği",
+              "post": "{{name}} ve [{{usTag}}] yollarını ayırdı. yerine birine bakıyoruz"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "yeni klan: {{us}} [{{usTag}}]",
+              "post": "selam herkese, {{league}} liginde yeniyiz: {{names}}. neredeyse her gece scrim atıyoruz, irc'den ekleyin"
+            },
+            "1": {
+              "title": "[{{usTag}}] geldi",
+              "post": "{{us}} yeni kuruldu. kadro: {{names}}. bize yüklenmeyin (yüklenin)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "hoş geldin",
+              "1": "iyi transfer",
+              "2": "bu sezon bol şans",
+              "3": "kim? hiç duymadım"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "sırada neresi var?",
+              "2": "belliydi"
+            },
+            "newClan": {
+              "0": "{{league}} ligine hoş geldiniz",
+              "1": "bir ara bizimle scrim atın",
+              "2": "bir yeni klan daha, güzel. sunucuda görüşürüz"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: yeni sezon fikstürü yayında",
+            "post": "Fikstür yayında. MR{{mr}}, 5v5, 15 dakika içinde maça çıkmayan hükmen yenik sayılır, istenirse demo verilir. herkese glhf"
+          },
+          "1": {
+            "title": "{{league}}: sezon başlıyor",
+            "post": "Maçlar açıklandı. Maç sunucularında HLTV slotu olmalı. Lütfen soru sormadan önce kurallar konusunu okuyun."
+          },
+          "2": {
+            "title": "sezon kuralları + fikstür",
+            "post": "Kurallar geçen sezonla aynı: MR{{mr}}, taraf için bıçak raundu, ff açık, script yok. Sonuçları bu foruma bildirin."
+          },
+          "re": {
+            "0": "herkese glhf",
+            "1": "sezon ortasında tag değiştirebilir miyiz?",
+            "2": "playofflar ne zaman başlıyor",
+            "3": "1. hafta {{map}}, güzel",
+            "4": "geçen sezondan beri hâlâ klanı ayakta olan var mı lol"
+          }
+        }
       }
     },
     "news": {

@@ -134,6 +134,9 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
         }
     }
     super::rivalry::banter(c);
+    // the league forum: the week's threads, then this match's (scene.rs)
+    super::scene::week(c);
+    super::scene::after_night(c, n, o);
 }
 
 /// Made and imported players grow toward their potential with nights played (budget.rs)

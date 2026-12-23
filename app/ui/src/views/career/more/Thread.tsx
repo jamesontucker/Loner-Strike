@@ -1,13 +1,13 @@
 // A league forum thread (mockup v6 06-forum-thread): the posts the season wrote, vBulletin style.
 // Argument: the thread id (site.rs forum). Clan names open their sites.
-import { fmtDate, useT } from "../../../i18n";
+import { fmtDate, hasText, useT } from "../../../i18n";
 import { Crest } from "../art";
 import { Portrait } from "../models";
 import type { TabProps } from "../tabProps";
 import "../week.css";
 import "./league-more.css";
 import { useDivision } from "./Forum";
-import { ClanLink, hash, num, postText, posterClan, posterName, threadKind, threadTitle, whenText } from "./leagueKit";
+import { ClanLink, hash, num, posterClan, posterName, threadKind, threadPostText, threadTitle, whenText } from "./leagueKit";
 import { moreArg, openMore } from "./pages";
 import type { ForumPost, ForumThread } from "./types-league";
 
@@ -32,12 +32,13 @@ export default function Thread({ view, openTab }: TabProps) {
     );
   }
   const title = threadTitle(t, th);
+  const sub = `moreLeague.thread.sub.${threadKind(th)}`;
   return (
     <div className="wk-page lgm" data-more="Thread">
       <section className="wk-hdr">
         <div>
           <h2>{t("moreLeague.thread.title", { title })}</h2>
-          <p className="wk-dim">{t(`moreLeague.thread.sub.${threadKind(th)}`)}</p>
+          <p className="wk-dim">{t(hasText(sub, "career") ? sub : "moreLeague.thread.sub.other")}</p>
         </div>
       </section>
       <div className="lg-web lg-thread">
@@ -46,7 +47,7 @@ export default function Thread({ view, openTab }: TabProps) {
             <button type="button" onClick={back}>{t("moreLeague.forum.forums")}</button> › <button type="button" onClick={back}>{division}</button> › {title}
           </div>
           {th.posts.map((p, i) => (
-            <Post key={i} p={p} n={i + 1} view={view} openTab={openTab} />
+            <Post key={i} th={th} p={p} n={i + 1} view={view} openTab={openTab} />
           ))}
         </div>
       </div>
@@ -54,7 +55,7 @@ export default function Thread({ view, openTab }: TabProps) {
   );
 }
 
-function Post({ p, n, view, openTab }: { p: ForumPost; n: number; view: TabProps["view"]; openTab: TabProps["openTab"] }) {
+function Post({ th, p, n, view, openTab }: { th: ForumThread; p: ForumPost; n: number; view: TabProps["view"]; openTab: TabProps["openTab"] }) {
   const { t } = useT("career");
   const c = view.career;
   const admin = p.who === "admin";
@@ -102,7 +103,7 @@ function Post({ p, n, view, openTab }: { p: ForumPost; n: number; view: TabProps
         </span>
       </div>
       <div className="vtx">
-        {postText(p.key, p.args)}
+        {threadPostText(th, p)}
         {clan && player && <div className="sig">{`[${clan.tag}] ${name} · ${player.pos}`}</div>}
       </div>
     </div>

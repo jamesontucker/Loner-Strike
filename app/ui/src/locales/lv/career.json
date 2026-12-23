@@ -1918,7 +1918,7 @@
       "by": "no",
       "admin": "admin_Grumpf",
       "anon": "kāds putniņš",
-      "none": "Vēl nav tēmu. Tās sākas, kad līgā kaut kas notiek: apsūdzība krāpšanā, pārejas baumas.",
+      "none": "Tēmu vēl nav. Forums piepildās sezonas gaitā: skrimu aicinājumi, rezultāti, sastāvu ziņas, klanu meklējumi.",
       "foot": "Darbina vBoard 3.0.1 · Tiešsaistē: {{online}} (biedri: {{members}}, viesi: {{guests}})",
       "titles": {
         "claim": "[{{tag}}] ir čīteri",
@@ -1947,14 +1947,33 @@
         "claim": "Foruma drāma pēc apsūdzības, kas sekoja tavai uzvarai. Nevienam nav jāraksta: pēdējais vārds adminiem.",
         "rumor": "Pāreju runas. Puse foruma pazīst kādu, kas pazīst kādu.",
         "yours": "Tava apsūdzība pret viņiem un ko teica admini.",
-        "other": "No līgas foruma."
+        "other": "No līgas foruma.",
+        "lfClan": "Kāds meklē klanu.",
+        "recruit": "Klans meklē spēlētājus.",
+        "scrim": "Skrimu aicinājumi: klani meklē treniņa maču.",
+        "poll": "Foruma mīļākā izklaide: sarindot visus.",
+        "config": "Sarunas par iestatījumiem: sensa, rate, tēmēkļi, monitori.",
+        "newbie": "Jauns spēlētājs jautā. Pastāvīgie spēlētāji atbild, pārsvarā.",
+        "server": "Servera reklāma.",
+        "mix": "Miksa vai PUG vakars: spēlē tas, kurš atnāk.",
+        "mapPool": "Sūdzības par map pool.",
+        "lan": "Sarunas par LAN.",
+        "site": "Kāda klana jaunā mājaslapa.",
+        "sponsor": "Baumas par sponsoriem tabulas augšgalā.",
+        "promo": "Sarunas par paaugstināšanu: kurš šosezon tiks augšā.",
+        "trash": "Trash talk pirms mača.",
+        "ringer": "Apsūdzība par svešu spēlētāju: par komandu spēlēja kāds, kas nav tās sastāvā.",
+        "otherResult": "Cits līgas mačs, apspriests forumā.",
+        "result": "Tavs mačs, ko apspriež abi klani un pastāvīgie spēlētāji.",
+        "roster": "Sastāva ziņas.",
+        "signups": "Līgas admini sezonas sākumā."
       },
       "admin": "Līgas admins",
       "guest": "Viesis",
       "joined": "Pievienojās: {{when}}",
       "posts": "Ieraksti: {{n}}",
       "goneTitle": "Tēma pazudusi",
-      "gone": "Forums glabā pēdējās desmit tēmas. Šī jau ir nobīdījusies.",
+      "gone": "Vecās tēmas pazūd no foruma. Šīs vairs nav.",
       "back": "Atpakaļ uz forumu"
     },
     "rivals": {
@@ -4359,6 +4378,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] šeit: mums šķiet, ka {{them}} čīto. Admini, lūdzu, paskatieties."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "meklēju klanu (riflers)",
+            "post": "meklēju klanu. riflers, spēlēju kopš 1.3, ir mikrofons un vents. lielākoties vakaros pēc 8. raksti pm vai ķer mani irc"
+          },
+          "1": {
+            "title": "bez komandas, meklēju jaunu",
+            "post": "vecais klans nomira (līderim vecāki aizliedza datoru lol). meklēju kaut ko pusnopietnu. varu awp vai entry, pings 30-40"
+          },
+          "2": {
+            "title": "meklēju nopietnu klanu, 16+",
+            "post": "meklēju klanu, kas tiešām ierodas uz mačiem. ne pub zvaigzne, saucu taktikas un metu awp awperim. xfire profilā"
+          },
+          "3": {
+            "title": "vai kādam klanam vajag sesto?",
+            "post": "varu aizvietot darbdienās, zinu dust2, nuke un train smokus. inferno man neiet, nemelošu"
+          },
+          "re": {
+            "0": "uzrakstīju pm",
+            "1": "vispirms ieliec demo lol",
+            "2": "kāds tev pings uz rīgas serveriem",
+            "3": "mums varbūt vajadzēs rezervistu, nāc šovakar uz mūsu kanālu",
+            "4": "kopš 1.3 un joprojām bez klana? slikta zīme",
+            "5": "up, spēlējām kopā miksu, aims normāls"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] vervē spēlētājus",
+            "post": "{{clan}} meklē awperi. 16+, mikrofons obligāts, jāvar spēlēt 3 vakarus nedēļā. atlase uz mūsu servera, raksti pm"
+          },
+          "1": {
+            "title": "[{{tag}}] vajag piekto uz sezonu",
+            "post": "zaudējām vienu draudzenes dēļ, tāpēc vajag kādu steidzami. riflers, normāls aims, bez drāmas. skrimojam gandrīz katru vakaru"
+          },
+          "2": {
+            "title": "{{clan}} atlase šajā nedēļas nogalē",
+            "post": "atvērta atlase sestdien un svētdien. ņem līdzi savu cfg, esi laikā. ja neatnāc uz atlasi, nemaz necenties"
+          },
+          "3": {
+            "title": "[{{tag}}] meklējam entry fraggeri",
+            "post": "vajag kādu, kas tiešām lien iekšā pa priekšu. lurkeru mums pietiek lol. uzraksti vecumu, pingu un kuros vakaros vari spēlēt"
+          },
+          "re": {
+            "0": "pm",
+            "1": "nu reāli kāds ir vecuma limits, man ir 15, bet galva uz pleciem ir",
+            "2": "cik vakaru ir 3 vakari",
+            "3": "zaudēja cilvēku draudzenes dēļ, klasika",
+            "4": "vai vajag mikrofonu vai pietiek ātri rakstīt",
+            "5": "up labam klanam, viņi tiešām ierodas"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "skrims šovakar 5v5 {{map}}",
+            "post": "[{{tag}}] meklējam skrimu šovakar 21:00, 5v5 {{map}}, mūsu serveris, hltv strādā. kas pirmais atbild, tas spēlē"
+          },
+          "1": {
+            "title": "[{{tag}}] meklējam skrimus šonedēļ",
+            "post": "meklējam skrimus jebkurā šīs nedēļas vakarā. spēlējam {{map}} un {{map2}}, varam arī citas. pievienojiet mūs irc"
+          },
+          "2": {
+            "title": "vajag skrimu TŪLĪT",
+            "post": "5 ir, serveris gatavs, {{map}}. kāds? der arī mikss, vienkārši vajag 5 ķermeņus"
+          },
+          "3": {
+            "title": "[{{tag}}] skrimu grafiks",
+            "post": "rezervējam skrimus nākamajām divām nedēļām. pirmdiena, trešdiena un ceturtdiena brīvas. labāk {{map2}}, puses ar nažiem"
+          },
+          "re": {
+            "0": "mēs esam, nākam uz jūsu kanālu",
+            "1": "kāds ip",
+            "2": "varam 22, ne 21",
+            "3": "ff on vai off?",
+            "4": "spēlēsim, bet ne {{map}}, jebko, tikai ne {{map}}",
+            "5": "skrimojām ar viņiem pagājušonedēļ, normāli čaļi, bet serveris mazliet lago"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "kura tagad ir labākā komanda {{league}} līgā?",
+            "post": "tikai godīgas atbildes, par savu klanu nebalsojam"
+          },
+          "1": {
+            "title": "spēka reitings, aiziet",
+            "post": "rakstiet savu {{league}} top 3 šai sezonai. sākšu: {{top}} pirmie, pārējie cīnās par otro vietu"
+          },
+          "2": {
+            "title": "aptauja: kurš uzvarēs {{league}} šosezon",
+            "post": "balsis tēmā, saskaitīšu piektdien. bez otrajiem kontiem, [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, pat tuvu nav",
+            "1": "{{pick}} uz LAN, online jebkurš",
+            "2": "{{pick}}, ja viņu awperis atnāks",
+            "3": "visi saka {{top}}, bet viņi vēl nav spēlējuši ne ar vienu nopietnu",
+            "4": "{{pick}}. tēma bezjēdzīga, tabula taču ir",
+            "5": "tumšais zirdziņš: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "rakstiet savu sensu",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. zema sensa vai ej mājās"
+          },
+          "1": {
+            "title": "rate tēma (izlasi, pirms jautā, kāpēc lago)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. ja tev ir 56k, rate 4500 un lūdzies"
+          },
+          "2": {
+            "title": "labākā tēmēkļa krāsa?",
+            "post": "2 gadus lietoju zaļo noklusējuma. domāju par ciānu. vai tam ir nozīme, vai viss ir galvā"
+          },
+          "3": {
+            "title": "CRT vai LCD priekš cs?",
+            "post": "tētis grib pirkt LCD. vai 100hz uz CRT tiešām ir tik liela lieta, vai tas ir mīts"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. nekad nemainīšu",
+            "1": "cl_updaterate 101 uz 56k lol veiksmi",
+            "2": "CRT. LCD šausmīgi smērē, tālumā neko neredzi",
+            "3": "visi ar augstu sensu ir pub zvaigznes, pierādiet pretējo",
+            "4": "{{sens}}, m_filter 0, bez akselerācijas. nav par ko",
+            "5": "tēmēkļa krāsai nav nozīmes, rokām ir"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "kā labāk tēmēt??",
+            "post": "mani visi nogalina {{league}} līgā, pat uz pubiem. kādi padomi? trenējos uz fy_iceworld"
+          },
+          "1": {
+            "title": "noob jautājums: kas ir 'lo3'",
+            "post": "visi raksta lo3 pirms mačiem, un serveris restartējas 3 reizes. kāpēc"
+          },
+          "2": {
+            "title": "kā jums ir tik zems pings",
+            "post": "man ir 80-120 uz katra servera. vai tas ir dsl vai dators. man ir arī 56k rezervē lol"
+          },
+          "3": {
+            "title": "vai crouch jump ir bugots?",
+            "post": "dažreiz uzlecu uz kastes dust2 midā, dažreiz nē. serveris vai es"
+          },
+          "re": {
+            "0": "deathmatch serveri + aim kartes katru dienu. īsceļa nav",
+            "1": "lo3 = live on 3. restartējas, lai visi būtu gatavi. laipni lūdzam :)",
+            "2": "tas esi tu",
+            "3": "meklēšanas poga eksistē",
+            "4": "izslēdz kazaa, kad spēlē",
+            "5": "esiet jauki pret jauno, visi kādreiz bijām slikti. izņemot mani"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "lēti serveri klaniem, vietas: {{slots}}",
+            "post": "vietas: {{slots}}, 100 tick, hltv slots iekļauts. {{price}} mēnesī. raksti pm par bezmaksas izmēģinājuma nedēļu"
+          },
+          "1": {
+            "title": "[{{tag}}] publiskais serveris ir augšā",
+            "post": "nāciet uz mūsu pubu (vietas: {{slots}}), 24/7 {{map}}, admini gandrīz katru vakaru, bez awp maukām"
+          },
+          "2": {
+            "title": "serveris uz īri, prasi par adminu",
+            "post": "izīrējam mūsu serveri (vietas: {{slots}}) darbdienu vakaros, {{price}} mēnesī, ftp piekļuve, hltv. īstā datu centrā, nevis manā pagrabā"
+          },
+          "re": {
+            "0": "pingoju, no šejienes 35. labi",
+            "1": "{{price}} ir aplaupīšana, es maksāju pusi",
+            "2": "vai ir hltv mačiem",
+            "3": "vai dabūšu adminu, ja ziedošu",
+            "4": "spēlēju vakar, ap 11 choke bija briesmīgs"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mikss šovakar 21:00",
+            "post": "mikss uz mūsu servera šovakar, vajag vēl 6. {{map}} un tā karte, kas uzvar balsojumā. bez svešajiem, bez pub zvaigznēm"
+          },
+          "1": {
+            "title": "PUG vakars ceturtdien",
+            "post": "iknedēļas pugs, kapteiņi izvēlas, komandas līdz 21. pierakstieties tēmā"
+          },
+          "2": {
+            "title": "vēls mikss kāds",
+            "post": "nevaru aizmigt, serveris ir augšā, {{map}}. nāciet"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1, ja ne {{map}}",
+            "2": "+1, ņemšu līdzi brāli",
+            "3": "nevaru, rīt skola",
+            "4": "pagājušais mikss stundu bija 4v6, organizējiet labāk pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "kāpēc {{map}} joprojām ir map poolā",
+            "post": "tā ir visvairāk ct pusei izdevīgā karte, kāda jebkad uztaisīta. izmetiet to, atgrieziet {{map2}}"
+          },
+          "1": {
+            "title": "map pool nākamajai sezonai",
+            "post": "admini, lūdzu, vairāk {{map2}}, mazāk {{map}}. visi zinām, ka balsojumā tāpat uzvarētu dust2"
+          },
+          "2": {
+            "title": "{{map}} ir salauzta, un visi to zina",
+            "post": "boost vietas visur, viens smoks aptur visu komandu. kurš šo izvēlas"
+          },
+          "re": {
+            "0": "{{map}} ir ok, jūsu komanda vienkārši nemāk izpildīt",
+            "1": "{{map2}} ir vēl sliktāka, un tu to zini",
+            "2": "dust2 visu sezonu, problēma atrisināta",
+            "3": "nekad nemainīs, admini ir pārāk aizņemti",
+            "4": "+1 izmetiet {{map}}",
+            "5": "iemācies smokus"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN ballīte šosestdien",
+            "post": "mans pagrabs, 12 vietas, ņemiet līdzi savu datoru un pagarinātāju. mamma cep pīrādziņus"
+          },
+          "1": {
+            "title": "vai kāds brauc uz lielo LAN nākammēnes?",
+            "post": "domājam braukt visu klanu. kurš nesīs CRT, es vairs nenesīšu"
+          },
+          "2": {
+            "title": "turnīrs interneta kafejnīcā",
+            "post": "kafejnīca centrā rīko 5v5 turnīru, dalības maksa $10, uzvarētājs dabū videokarti. kurš piedalās"
+          },
+          "re": {
+            "0": "ņemšu savu 19 collu CRT, vajag divus cilvēkus, lai to aiznestu",
+            "1": "pīrādziņi = esmu iekšā",
+            "2": "pagājušajā LAN kāds finālā paklupa pār switchu",
+            "3": "vecāki teica „varbūt”, tātad nē",
+            "4": "uz LAN redz, kurš tiešām ir labs"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] jaunā lapa ir augšā!",
+            "post": "{{clan}} beidzot ir īsta mājaslapa. ziņas, sastāvs, demo. ierakstieties viesu grāmatā, flame tiks dzēsts"
+          },
+          "1": {
+            "title": "apskatiet mūsu jauno dizainu",
+            "post": "visu nedēļas nogali pavadījām pie [{{tag}}] lapas. flash intro drīzumā. sakiet, ko domājat (esiet jauki)"
+          },
+          "2": {
+            "title": "[{{tag}}] lapa pārcēlusies",
+            "post": "nomainījām hostingu, vecais nomira. atjaunojiet grāmatzīmes un pievienojiet mūs savai saišu lapai"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "lapa laba, bet mūzika sāk skanēt pati",
+            "2": "ierakstījos tavā viesu grāmatā",
+            "3": "geocities zvanīja, grib dizainu atpakaļ",
+            "4": "ielieciet mūsu saiti, un mēs pievienosim jūs"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] dabūja sponsoru?",
+            "post": "dzirdēju, ka {{sClan}} runā ar vietējo datorveikalu. vismaz bezmaksas peļu paliktņi un krekli. labi viņiem"
+          },
+          "1": {
+            "title": "baumas par sponsoru",
+            "post": "runā, ka [{{sTag}}] ir sarunāts dzelžu sponsors, ja viņi šosezon tiks augšā. kāds zina vairāk"
+          },
+          "2": {
+            "title": "kā vispār dabū sponsoru",
+            "post": "[{{sTag}}] it kā tagad ir. vienkārši raksti firmām e-pastus vai kā"
+          },
+          "re": {
+            "0": "tas ir 10% kupons, nomierinies",
+            "1": "šajā līgā bezmaksas austiņas jau skaitās sponsors lol",
+            "2": "malači, nopelnīja",
+            "3": "tagad skatieties, kā viņi zaudēs nākamnedēļ",
+            "4": "manam onkulim ir datorveikals, gribat sponsoru vārdā Ainārs"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "vai [{{usTag}}] tiks augšā?",
+            "post": "{{us}} šosezon izskatās labi. vai tiks uz {{up}}, vai sabruks izslēgšanas spēlēs?"
+          },
+          "1": {
+            "title": "kurš šosezon tiks uz {{up}}",
+            "post": "[{{usTag}}] un {{other}} izskatās pēc favorītiem. vai vēl kādam ir iespēja?"
+          },
+          "2": {
+            "title": "[{{usTag}}] {{up}} nākamsezon?",
+            "post": "ja turpinās tā, viņi no šejienes prom. tiekamies {{up}}"
+          },
+          "re": {
+            "0": "sabruks. katru reizi",
+            "1": "{{up}} viņus samals, lēciens ir milzīgs",
+            "2": "viņi ir īsti, redzēju viņu pēdējo maču hltv",
+            "3": "izslēgšanas spēles ir cita spēle",
+            "4": "ejiet jau augšā, lai mums pārējiem ir iespēja"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] nākamnedēļ",
+            "post": "bezmaksas uzvara. tiekamies uz servera, ņemiet līdzi salvetes"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] prognoze",
+            "post": "{{win}}-3. un tie 3 ir eko raundi, ko atdosim prieka pēc"
+          },
+          "2": {
+            "title": "{{us}} ir pārvērtēti",
+            "post": "viņi nav uzvarējuši nevienu. paskatīsimies, kas būs, kad spēlēs pret īstu komandu"
+          },
+          "3": {
+            "title": "kāds pasakiet [{{usTag}}]",
+            "post": "jūsu servera pings ir joks, tāpat kā jūsu awperis. tiekamies nākamnedēļ"
+          },
+          "re": {
+            "0": "lieli vārdi komandai, kas pagājušonedēļ zaudēja miksam",
+            "1": "screenshotojiet šo tēmu",
+            "2": "un tāpēc pirms mača neraksta",
+            "3": "lol sākas",
+            "4": "[{{usTag}}] pat nelasa šo forumu",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] spēlēja ar svešu spēlētāju",
+            "post": "viņu piektā vakar nebija sastāvā. spēlē augstākā divīzijā, visi zina. admini?"
+          },
+          "1": {
+            "title": "sveši spēlētāji {{league}} līgā?",
+            "post": "[{{fwTag}}] atnāca ar kaut kādu čali, ko neviens nekad nav redzējis, un viņš mums sabēra 30. nu protams."
+          },
+          "2": {
+            "title": "{{fw}} sastāva pārbaude pls",
+            "post": "admini, varat pārbaudīt, kas spēlēja par [{{fwTag}}] pret mums. jauns niks, traks aims, „vienkārši draugs”. ok"
+          },
+          "re": {
+            "0": "vai arī jūs vienkārši zaudējāt lol",
+            "1": "tas bija viņa brālēns, viņš ir jauns",
+            "2": "ieliec demo vai beidz raudāt",
+            "3": "admini tāpat nekad nepārbauda",
+            "4": "izskatās, ka katrai komandai, kas jūs uzvar, ir svešais"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] uz {{fmap}}. labas spēles, paldies, ka atnācāt laikā"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} uz {{fmap}}",
+            "post": "{{fws}}-{{fls}}. mūsu awperis dega, demo vēlāk mūsu lapā"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo ir augšā, {{fmap}}. daži prasīja, kā mēs taisām B execute, lūdzu"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, revanšs?",
+            "2": "{{fmap}} tāpat ir monētas mešana",
+            "3": "nice, redzēju hltv",
+            "4": "viņu eko raundi bija joks"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} uz {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] neieradās pret [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] padodas pret [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} dega uz {{map}}, paldies par spēlēm",
+            "1": "{{ws}}-{{ls}}, labs mačs. paldies visiem, kas skatījās",
+            "2": "gg wp. {{map}} tagad ir mūsu karte, piedodiet, bet ne īsti",
+            "3": "labas spēles [{{lTag}}], tuvāk, nekā rāda rezultāts. demo mūsu lapā",
+            "4": "{{star}} iznesa, mēs pārējie tikai skatījāmies. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, neizšķirts. neviens nav apmierināts, gg tāpat",
+            "1": "neizšķirts uz {{map}}. revanšs skrimā jebkad"
+          },
+          "noshow": {
+            "0": "Admins: [{{lTag}}] neieradās. Tehniskā uzvara [{{wTag}}]. Noteikumi ir noteikumi.",
+            "1": "Admins: [{{lTag}}] neieradās 15 minūšu laikā. Uzvara [{{wTag}}]."
+          },
+          "forfeit": {
+            "0": "Admins: [{{lTag}}] pameta maču pusē. Tas skaitās tehniskais zaudējums, uzvar [{{wTag}}].",
+            "1": "Admins: [{{lTag}}] nepabeidza maču. Tehniskā uzvara [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "teicām, ka {{map}} ir mūsu",
+              "3": "{{star}} MVP",
+              "4": "labs mačs, jūsu entry bija kaitinošs lol",
+              "5": "nākamais."
+            },
+            "gg": {
+              "0": "gg wp, jūs to nopelnījāt",
+              "1": "gg, revanšā jūs dabūsim",
+              "2": "gg. eko raundi mums šo nozaudēja",
+              "3": "gg, {{star}} bija kaut kas nereāls"
+            },
+            "salty": {
+              "0": "lagi. jūsu serveris ir jūsu pagrabā",
+              "1": "gg laikam. spēlējām ar 2 rezervistiem",
+              "2": "puse no mums bija uz 56k, tas neko nenozīmē",
+              "3": "jauka kempošana",
+              "4": "{{map}} ir joku karte, revanšs uz normālas kartes"
+            },
+            "crowd": {
+              "0": "skatījos hltv, tas pistoļu raunds bija traks",
+              "1": "tuvu bija, gg abiem",
+              "2": "lol rezultāts",
+              "3": "demo? gribu redzēt to klaču",
+              "4": "[{{wTag}}] šosezon izskatās spēcīgi",
+              "5": "kur šī cītība bija pagājušsezon"
+            },
+            "streakWon": {
+              "0": "uzvaras pēc kārtas [{{sTag}}]: {{streak}}. kāds, apturiet viņus",
+              "1": "[{{sTag}}] sērija: {{streak}} pēc kārtas, kurš nākamais",
+              "2": "{{streak}} pēc kārtas. vai viņi tagad tiešām ir labi?"
+            },
+            "streakLost": {
+              "0": "zaudējumi pēc kārtas [{{sTag}}]: {{streak}}, smaga sezona",
+              "1": "[{{sTag}}] pēdējā laikā nevar dabūt nevienu uzvaru"
+            },
+            "ringer": {
+              "0": "{{star}}? to niku {{league}} līgā neviens nav redzējis. ar svešu spēlēja, ne?",
+              "1": "jauks pirkums no malas",
+              "2": "{{star}} noteikti nav smurfs no augstākas divīzijas, nu protams"
+            },
+            "free": {
+              "0": "bijām uz servera tieši 21:00. bezmaksas uzvara laikam",
+              "1": "gaidījām 20 min velti",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "mūsu serveris nogāzās, un mēs prasījām pārcelt. pārbaudi pm, admin",
+              "1": "pusei komandas pazuda elektrība, uzrakstījām to pirms mača",
+              "2": "viņi nevarēja pagaidīt 5 minūtes. smuki"
+            },
+            "sorry": {
+              "0": "sorry, čaļi, nesavācām 5. revanšs skrimā?",
+              "1": "mūsu vaina. vairs neatkārtosies",
+              "2": "reālā dzīve iejaucās, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admins: tehniskais zaudējums paliek spēkā. Pārcelšanas pieprasījumi jāiesniedz 24 stundas iepriekš, tas ir noteikumos.",
+              "1": "Admins: slēgts. Turpiniet privātajās ziņās."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] sveic jauno biedru: {{name}}",
+              "post": "sveiciet {{us}} jauno biedru: {{name}}. atlase noritēja labi, pirmais mačs nākamnedēļ"
+            },
+            "1": {
+              "title": "sastāva atjauninājums: {{name}} pievienojas [{{usTag}}]",
+              "post": "{{name}} ir ar mums. vajadzēja kādu, kas runā ventā, tagad mums ir kāds, kas nekad neapklust"
+            },
+            "2": {
+              "title": "jauns biedrs",
+              "post": "[{{usTag}}] paņēma {{name}}. skrimi gaidīti"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} pamet [{{usTag}}]",
+              "post": "{{name}} vairs nav ar mums. bez drāmas, veiksmi tālāk"
+            },
+            "1": {
+              "title": "sastāva maiņa",
+              "post": "{{name}} un [{{usTag}}] ceļi šķiras. meklējam jaunu spēlētāju"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "jauns klans: {{us}} [{{usTag}}]",
+              "post": "čau visiem, esam jauni {{league}} līgā: {{names}}. skrimojam gandrīz katru vakaru, pievienojiet mūs irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] ir klāt",
+              "post": "{{us}} tikko izveidojās. sastāvs: {{names}}. esiet saudzīgi pret mums (neesiet)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "welcome",
+              "1": "labs pirkums",
+              "2": "veiksmi šosezon",
+              "3": "kas? pirmo reizi dzirdu"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "kur tālāk?",
+              "2": "to varēja paredzēt"
+            },
+            "newClan": {
+              "0": "laipni lūdzam {{league}} līgā",
+              "1": "kādreiz paskrimojam",
+              "2": "vēl viens jauns klans, forši. tiekamies uz servera"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: jaunās sezonas grafiks publicēts",
+            "post": "Grafiks ir publicēts. MR{{mr}}, 5v5, neierašanās pēc 15 minūtēm ir tehniskais zaudējums, demo pēc pieprasījuma. glhf visiem"
+          },
+          "1": {
+            "title": "{{league}}: sezona sākas",
+            "post": "Spēļu kalendārs ir publicēts. Mača serveriem vajag HLTV slotu. Lūdzu, pirms jautājat, izlasiet noteikumu tēmu."
+          },
+          "2": {
+            "title": "sezonas noteikumi + grafiks",
+            "post": "Tie paši noteikumi kā pagājušajā sezonā: MR{{mr}}, puses ar nažiem, ff ieslēgts, bez skriptiem. Rezultātus ziņojiet šajā forumā."
+          },
+          "re": {
+            "0": "glhf visiem",
+            "1": "vai varam nomainīt klana tagu sezonas vidū?",
+            "2": "kad sākas izslēgšanas spēles",
+            "3": "{{map}} pirmajā nedēļā, nice",
+            "4": "kuram vēl ir klans kopš pagājušās sezonas lol"
+          }
+        }
       }
     },
     "news": {

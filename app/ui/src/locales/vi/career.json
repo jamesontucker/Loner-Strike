@@ -1889,7 +1889,7 @@
       "by": "bởi",
       "admin": "admin_Grumpf",
       "anon": "một nguồn tin giấu tên",
-      "none": "Chưa có chủ đề nào. Chủ đề xuất hiện khi giải có chuyện: tố hack, tin đồn chuyển nhượng.",
+      "none": "Chưa có thread nào. Forum sẽ đông dần theo mùa giải: tìm scrim, kết quả, tin đội hình, bài tìm clan.",
       "foot": "Vận hành bởi vBoard 3.0.1 · Đang online: {{online}} ({{members}} thành viên, {{guests}} khách)",
       "titles": {
         "claim": "[{{tag}}] là lũ hack",
@@ -1918,14 +1918,33 @@
         "claim": "Drama trên forum từ vụ tố hack sau chiến thắng của bạn. Không ai phải đăng bài: admin là người có tiếng nói cuối cùng.",
         "rumor": "Tin đồn chuyển nhượng. Nửa forum quen một người quen một người.",
         "yours": "Vụ bạn tố họ, và admin đã nói gì.",
-        "other": "Từ diễn đàn giải."
+        "other": "Từ diễn đàn giải.",
+        "lfClan": "Có người đang tìm clan.",
+        "recruit": "Một clan đang tuyển người.",
+        "scrim": "Tìm scrim: các clan tìm trận tập.",
+        "poll": "Thú vui yêu thích của forum: xếp hạng tất cả mọi người.",
+        "config": "Bàn về thiết lập: sens, rate, tâm, màn hình.",
+        "newbie": "Người mới hỏi. Dân quen trả lời, đa phần là vậy.",
+        "server": "Quảng cáo server.",
+        "mix": "Đêm mix hoặc PUG: ai đến thì chơi.",
+        "mapPool": "Than phiền về map pool.",
+        "lan": "Chuyện LAN.",
+        "site": "Website mới của một clan.",
+        "sponsor": "Tin đồn tài trợ quanh nhóm đầu bảng.",
+        "promo": "Bàn chuyện lên hạng: ai lên mùa này.",
+        "trash": "Khẩu chiến trước trận.",
+        "ringer": "Tố đánh thay: có người đánh cho một đội mà họ không thuộc về.",
+        "otherResult": "Một trận khác trong giải, được mang ra bàn tán.",
+        "result": "Trận của bạn, được cả hai clan và dân quen bàn tán.",
+        "roster": "Tin đội hình.",
+        "signups": "Admin giải lúc đầu mùa."
       },
       "admin": "Admin giải",
       "guest": "Khách",
       "joined": "Tham gia: {{when}}",
       "posts": "Bài viết: {{n}}",
       "goneTitle": "Chủ đề không còn",
-      "gone": "Forum chỉ giữ mười chủ đề gần nhất. Chủ đề này đã trôi mất.",
+      "gone": "Thread cũ sẽ trôi khỏi forum. Thread này không còn nữa.",
       "back": "Quay lại forum"
     },
     "rivals": {
@@ -4252,6 +4271,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] đây: bọn mình nghĩ {{them}} hack. Nhờ admin xem giúp."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "tìm clan (rifler)",
+            "post": "tìm clan. rifler, chơi từ 1.3, có mic có vent. tối nào cũng on sau 8h. pm hoặc tìm tao trên irc"
+          },
+          "1": {
+            "title": "đang tự do, cần team",
+            "post": "clan cũ tan rồi (leader bị bố mẹ cấm net lol). tìm chỗ nào bán chuyên. awp hay entry đều được, ping 30-40"
+          },
+          "2": {
+            "title": "tìm clan nghiêm túc, 16+",
+            "post": "tìm clan nào đánh trận là có mặt thật. ko phải pro pub, biết gọi chiến thuật và chịu nhường súng cho awper. xfire trong profile"
+          },
+          "3": {
+            "title": "clan nào cần người thứ 6 ko?",
+            "post": "ngày thường đánh dự bị được, biết smoke dust2 nuke train. inferno thì gà thật, ko nói điêu"
+          },
+          "re": {
+            "0": "pm r nhé",
+            "1": "up demo trước đi lol",
+            "2": "ping server bờ đông bao nhiêu",
+            "3": "bọn tao có thể cần dự bị, tối nay vào kênh bọn tao",
+            "4": "chơi từ 1.3 mà giờ vẫn tìm clan? có vấn đề",
+            "5": "up, mix với ông này r, aim được"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] tuyển quân",
+            "post": "{{clan}} cần tuyển một awper. 16+, bắt buộc có mic, tuần phải rảnh 3 tối. thử việc trên server bọn tao, pm nhé"
+          },
+          "1": {
+            "title": "[{{tag}}] cần người thứ 5 cho mùa này",
+            "post": "mất một thằng vì người yêu nên cần gấp. rifler, aim ổn, ko drama. bọn tao scrim gần như tối nào cũng có"
+          },
+          "2": {
+            "title": "{{clan}} thử việc cuối tuần này",
+            "post": "thử việc mở thứ 7 và chủ nhật. tự mang cfg, đến đúng giờ. thử việc mà còn bùng thì khỏi đến"
+          },
+          "3": {
+            "title": "[{{tag}}] tìm entry fragger",
+            "post": "cần đứa nào dám vào trước thật. lurker bọn tao đủ r lol. ghi tuổi, ping và tối nào chơi được"
+          },
+          "re": {
+            "0": "pm r",
+            "1": "giới hạn tuổi thật sự là bao nhiêu, tao 15 nhưng chín chắn lắm",
+            "2": "3 tối là mấy tối",
+            "3": "mất một thằng vì người yêu, kinh điển",
+            "4": "có cần mic ko hay gõ nhanh là đủ",
+            "5": "up cho clan tử tế, đánh trận là có mặt"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim tối nay 5v5 {{map}}",
+            "post": "[{{tag}}] tìm scrim tối nay 9h, 5v5 {{map}}, server bọn tao, có hltv. ai rep trước thì được"
+          },
+          "1": {
+            "title": "[{{tag}}] tìm scrim tuần này",
+            "post": "tìm scrim tối nào trong tuần cũng được. bọn tao chơi {{map}} và {{map2}}, map khác cũng ok. add bọn tao trên irc"
+          },
+          "2": {
+            "title": "cần scrim NGAY",
+            "post": "đủ 5, server sẵn, {{map}}. có ai ko? mix cũng được, chỉ cần 5 mạng"
+          },
+          "3": {
+            "title": "[{{tag}}] lịch scrim",
+            "post": "nhận đặt scrim hai tuần tới. thứ 2, thứ 4, thứ 5 còn trống. ưu tiên {{map2}}, dao chọn bên"
+          },
+          "re": {
+            "0": "bọn tao chơi, đang vào kênh",
+            "1": "ip j",
+            "2": "10h được, 9h ko",
+            "3": "ff bật hay tắt?",
+            "4": "chơi nhưng ko {{map}}, map nào cũng được trừ {{map}}",
+            "5": "tuần trước scrim với bọn này r, người ok, server hơi lag thôi"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "giờ team nào mạnh nhất {{league}}?",
+            "post": "trả lời thật lòng thôi, cấm vote clan mình"
+          },
+          "1": {
+            "title": "bảng xếp hạng sức mạnh, vào",
+            "post": "post top 3 {{league}} mùa này. tao trước: {{top}} nhất, còn lại tranh nhì"
+          },
+          "2": {
+            "title": "vote: ai vô địch {{league}} mùa này",
+            "post": "vote trong thread, thứ 6 tao đếm. cấm nick clone [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, khỏi bàn",
+            "1": "{{pick}} nếu là lan, online thì chưa biết",
+            "2": "{{pick}} nếu awper của bọn nó chịu đến",
+            "3": "ai cũng bảo {{top}} nhưng bọn nó chưa gặp team nào ra hồn",
+            "4": "{{pick}}. thread này vô nghĩa, có bảng xếp hạng r mà",
+            "5": "ngựa ô: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "khoe sens đi",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. sens thấp ko thì về nhà"
+          },
+          "1": {
+            "title": "thread rate (đọc trước khi hỏi sao lag)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. ai dùng 56k thì rate 4500 rồi cầu trời"
+          },
+          "2": {
+            "title": "tâm màu gì đẹp nhất?",
+            "post": "dùng tâm xanh lá mặc định 2 năm r. đang tính đổi xanh dương. có ảnh hưởng thật ko hay tại tao tưởng tượng"
+          },
+          "3": {
+            "title": "chơi cs dùng CRT hay LCD?",
+            "post": "bố tao muốn mua LCD. CRT 100hz có thật sự quan trọng thế ko hay chỉ là chém gió"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. ko bao giờ đổi",
+            "1": "56k mà cl_updaterate 101 lol chúc may mắn",
+            "2": "CRT. LCD bóng mờ kinh khủng, xa là ko thấy gì",
+            "3": "đứa nào sens cao toàn pro pub, cãi đi",
+            "4": "{{sens}}, m_filter 0, ko accel. ko cần cảm ơn",
+            "5": "màu tâm ko quan trọng, quan trọng là tay"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "làm sao aim khá lên??",
+            "post": "ở {{league}} tao chết dưới tay tất cả mọi người, cả trên pub. có mẹo gì ko? tao tập trên fy_iceworld"
+          },
+          "1": {
+            "title": "câu hỏi gà: 'lo3' là gì",
+            "post": "trước trận ai cũng gõ lo3 rồi server restart 3 lần. sao thế"
+          },
+          "2": {
+            "title": "sao bọn mày ping thấp thế",
+            "post": "server nào tao cũng 80-120. tại adsl hay tại máy. tao còn có 56k dự phòng lol"
+          },
+          "3": {
+            "title": "nhảy ngồi có bị bug ko?",
+            "post": "cái thùng giữa mid dust2 lúc lên được lúc ko. tại server hay tại tao"
+          },
+          "re": {
+            "0": "server deathmatch + map aim mỗi ngày. ko có đường tắt",
+            "1": "lo3 = live on 3. restart để ai cũng sẵn sàng. chào mừng :)",
+            "2": "tại mày",
+            "3": "nút search để làm cảnh à",
+            "4": "tắt kazaa khi chơi đi",
+            "5": "tử tế với lính mới đi, ai chả từng gà. trừ tao"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "server {{slots}} slot giá rẻ cho clan",
+            "post": "{{slots}} slot, 100 tick, có slot hltv. {{price}} một tháng. pm để dùng thử miễn phí một tuần"
+          },
+          "1": {
+            "title": "[{{tag}}] server công cộng đã mở",
+            "post": "vào chơi pub {{slots}} slot của bọn tao, {{map}} 24/7, tối nào cũng có admin, cấm lũ ôm awp"
+          },
+          "2": {
+            "title": "cho thuê server, hỏi admin",
+            "post": "cho thuê con server {{slots}} slot vào tối ngày thường, {{price}} một tháng, có ftp, hltv. đặt ở datacenter đàng hoàng, ko phải gầm giường tao"
+          },
+          "re": {
+            "0": "ping thử r, chỗ tao 35. ngon",
+            "1": "{{price}} là chặt chém, tao trả có một nửa",
+            "2": "có hltv cho trận đấu ko",
+            "3": "donate thì được làm admin ko",
+            "4": "tối qua vào chơi, tầm 11h choke nặng"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix tối nay 9h",
+            "post": "mix trên server bọn tao tối nay, cần thêm 6. {{map}} và map nào thắng vote. cấm đánh thay, cấm pro pub"
+          },
+          "1": {
+            "title": "đêm PUG thứ 5",
+            "post": "pug hàng tuần, đội trưởng chọn người, chia team trước 9h. đăng ký trong thread"
+          },
+          "2": {
+            "title": "mix đêm khuya ai ko",
+            "post": "ko ngủ được, server đang bật, {{map}}. vào đi"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 nếu ko phải {{map}}",
+            "2": "+1, dẫn em tao theo",
+            "3": "ko được, mai đi học",
+            "4": "mix lần trước đánh 4v6 cả tiếng, tổ chức cho đàng hoàng đi"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "sao {{map}} vẫn còn trong map pool",
+            "post": "map lợi CT nhất từ trước tới giờ. bỏ đi, cho {{map2}} vào lại"
+          },
+          "1": {
+            "title": "map pool mùa sau",
+            "post": "admin ơi làm ơn, thêm {{map2}}, bớt {{map}}. ai cũng biết vote thì dust2 kiểu gì cũng thắng"
+          },
+          "2": {
+            "title": "{{map}} hỏng rồi ai cũng biết",
+            "post": "chỗ boost khắp nơi, một quả smoke chặn cả team. ai chọn cái map này"
+          },
+          "re": {
+            "0": "{{map}} vẫn ổn, team mày ko biết đánh thôi",
+            "1": "{{map2}} còn tệ hơn mày biết thừa",
+            "2": "dust2 cả mùa, xong",
+            "3": "ko bao giờ đổi đâu, admin bận lắm",
+            "4": "+1 bỏ {{map}}",
+            "5": "đi học smoke đi"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN party thứ 7 này",
+            "post": "nhà tao, 12 chỗ, tự mang máy với ổ cắm kéo dài. mẹ tao rán nem"
+          },
+          "1": {
+            "title": "có ai đi LAN to tháng sau ko?",
+            "post": "đang tính đi cùng clan. đứa nào khiêng CRT, tao ko làm lần nữa đâu"
+          },
+          "2": {
+            "title": "giải quán net",
+            "post": "quán net dưới phố tổ chức giải 5v5, lệ phí 50 nghìn, vô địch được card màn hình. ai tham gia"
+          },
+          "re": {
+            "0": "tao mang CRT 19 inch, cần hai người khiêng",
+            "1": "có nem = tao đến",
+            "2": "LAN lần trước có đứa vấp dây switch đúng trận chung kết",
+            "3": "bố mẹ bảo để xem, nghĩa là ko",
+            "4": "lên LAN mới biết ai giỏi thật"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] web mới lên rồi!",
+            "post": "{{clan}} cuối cùng cũng có web đàng hoàng. tin tức, đội hình, demo. ký sổ lưu bút đi, chửi bới sẽ bị xóa"
+          },
+          "1": {
+            "title": "xem giao diện mới của bọn tao",
+            "post": "cả cuối tuần ngồi làm web [{{tag}}]. intro flash sắp có. cho ý kiến nhé (nhẹ nhàng thôi)"
+          },
+          "2": {
+            "title": "[{{tag}}] web đã chuyển nhà",
+            "post": "bọn tao đổi host, cái cũ chết r. cập nhật bookmark và thêm bọn tao vào trang liên kết nhé"
+          },
+          "re": {
+            "0": "intro flash lol",
+            "1": "web đẹp, mà nhạc tự bật",
+            "2": "ký sổ lưu bút r",
+            "3": "geocities gọi điện đòi lại giao diện kìa",
+            "4": "đặt link bọn tao thì bọn tao đặt lại"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] có tài trợ à?",
+            "post": "nghe nói {{sClan}} đang nói chuyện với một cửa hàng máy tính gần nhà. ít nhất cũng có lót chuột với áo free. sướng thế"
+          },
+          "1": {
+            "title": "tin đồn tài trợ",
+            "post": "nghe đâu [{{sTag}}] có nhà tài trợ phần cứng chờ sẵn nếu mùa này lên hạng. ai biết thêm ko"
+          },
+          "2": {
+            "title": "làm sao để có tài trợ vậy",
+            "post": "nghe bảo [{{sTag}}] giờ có r. cứ gửi mail cho công ty là được à"
+          },
+          "re": {
+            "0": "phiếu giảm 10% thôi, bình tĩnh",
+            "1": "giải này được tặng tai nghe là tính tài trợ r lol",
+            "2": "mừng cho bọn nó, xứng đáng",
+            "3": "giờ thì chờ xem tuần sau bọn nó thua",
+            "4": "chú tao có cửa hàng máy tính ở Lý Nam Đế, muốn được ông Tư tài trợ ko"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "[{{usTag}}] lên hạng được ko?",
+            "post": "mùa này {{us}} trông ngon đấy. lên {{up}} hay lại xịt ở playoff?"
+          },
+          "1": {
+            "title": "mùa này ai lên {{up}}",
+            "post": "[{{usTag}}] và {{other}} trông như ứng viên. còn ai có cửa ko?"
+          },
+          "2": {
+            "title": "[{{usTag}}] mùa sau ở {{up}}?",
+            "post": "cứ thế này là bọn nó đi r. hẹn gặp ở {{up}}"
+          },
+          "re": {
+            "0": "xịt. lần nào cũng thế",
+            "1": "lên {{up}} là bị hành ngay, chênh lệch lớn lắm",
+            "2": "hàng thật đấy, xem trận gần nhất trên hltv r",
+            "3": "playoff là chuyện khác",
+            "4": "lên luôn đi cho bọn tao còn cơ hội"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] tuần sau",
+            "post": "thắng free. gặp trên server, nhớ mang giấy lau nước mắt"
+          },
+          "1": {
+            "title": "dự đoán [{{tag}}] vs [{{usTag}}]",
+            "post": "{{win}}-3. mà 3 round đó là round eco bọn tao thả cho vui"
+          },
+          "2": {
+            "title": "{{us}} được tâng bốc quá",
+            "post": "chưa thắng ai ra hồn. để xem gặp team thật thì sao"
+          },
+          "3": {
+            "title": "ai bảo [{{usTag}}] hộ cái",
+            "post": "ping server bọn mày là trò cười, awper bọn mày cũng thế. tuần sau gặp"
+          },
+          "re": {
+            "0": "nói to thế cho một team tuần trước thua cả đội mix",
+            "1": "chụp màn hình thread này lại",
+            "2": "thế nên mới ko post trước trận",
+            "3": "lol lại bắt đầu",
+            "4": "[{{usTag}}] còn chả đọc forum này",
+            "5": "bỏng ngô.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] dùng người đánh thay",
+            "post": "người thứ 5 của bọn nó tối qua ko có trong đội hình. đánh hạng cao hơn, ai cũng biết. admin đâu?"
+          },
+          "1": {
+            "title": "đánh thay ở {{league}}?",
+            "post": "[{{fwTag}}] mang đến một thằng chưa ai thấy bao giờ, giết bọn tao 30 mạng. ừ tin."
+          },
+          "2": {
+            "title": "kiểm tra đội hình {{fw}} giùm",
+            "post": "admin kiểm tra xem ai đánh cho [{{fwTag}}] trận gặp bọn tao được ko. nick mới, aim ảo, \"bạn thôi mà\". ok"
+          },
+          "re": {
+            "0": "hoặc là bọn mày thua thôi lol",
+            "1": "em họ nó đấy, mới chơi",
+            "2": "up demo hoặc thôi khóc",
+            "3": "admin có bao giờ kiểm tra đâu",
+            "4": "hình như team nào thắng bọn mày cũng có người đánh thay"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] trên {{fmap}}. trận hay, cảm ơn đã đến đúng giờ"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} trên {{fmap}}",
+            "post": "{{fws}}-{{fls}}. awper bọn tao bốc lửa, lát up demo lên web"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo lên r, {{fmap}}. có mấy ông hỏi bọn tao vào B kiểu gì, đây"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, đánh lại ko?",
+            "2": "{{fmap}} kiểu gì cũng là ăn may",
+            "3": "ngon, xem trên hltv r",
+            "4": "round eco của bọn nó như trò hề"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} trên {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] bỏ trận vs [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] bị xử thua vs [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} bốc lửa trên {{map}}, cảm ơn vì trận đấu",
+            "1": "{{ws}}-{{ls}}, trận hay. cảm ơn mọi người đã xem",
+            "2": "gg wp. giờ {{map}} là map của bọn tao, xin lỗi chứ ko tiếc",
+            "3": "trận hay [{{lTag}}], sát hơn tỉ số. demo trên web bọn tao",
+            "4": "{{star}} gánh team, bọn tao chỉ đứng xem. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, hòa. chả ai vui, gg vậy",
+            "1": "hòa trên {{map}}. đánh lại bằng scrim lúc nào cũng được"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] không có mặt. Xử thắng cho [{{wTag}}]. Luật là luật.",
+            "1": "Admin: [{{lTag}}] vắng mặt sau 15 phút. [{{wTag}}] được tính thắng."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] bỏ đi giữa trận. Tính là bỏ cuộc, [{{wTag}}] thắng.",
+            "1": "Admin: [{{lTag}}] không đánh hết trận. Xử thắng cho [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "đã bảo {{map}} là của bọn tao",
+              "3": "{{star}} MVP",
+              "4": "trận hay, entry bọn mày phiền vãi lol",
+              "5": "tiếp."
+            },
+            "gg": {
+              "0": "gg wp, bọn mày xứng đáng",
+              "1": "gg, trận sau gỡ lại",
+              "2": "gg. thua vì mấy round eco",
+              "3": "gg, {{star}} ảo thật"
+            },
+            "salty": {
+              "0": "lag. server bọn mày để dưới gầm giường à",
+              "1": "gg chắc vậy. bọn tao đánh với 2 dự bị",
+              "2": "nửa team tao dùng 56k, chả nói lên gì",
+              "3": "camp giỏi đấy",
+              "4": "{{map}} là map trò hề, đánh lại trên map tử tế"
+            },
+            "crowd": {
+              "0": "xem trên hltv, round pistol đó điên thật",
+              "1": "sát nút, gg cả hai",
+              "2": "nhìn tỉ số mà cười =))",
+              "3": "demo đâu? muốn xem pha clutch đó",
+              "4": "[{{wTag}}] mùa này trông mạnh",
+              "5": "mùa trước cố gắng thế này đi đâu hết"
+            },
+            "streakWon": {
+              "0": "[{{sTag}}] thắng {{streak}} trận liên tiếp r. ai cản bọn nó lại đi",
+              "1": "[{{sTag}}] chuỗi {{streak}} trận thắng, ai tiếp theo",
+              "2": "{{streak}} trận liền. giờ bọn nó giỏi thật à?"
+            },
+            "streakLost": {
+              "0": "[{{sTag}}] thua {{streak}} trận liên tiếp, mùa khó khăn",
+              "1": "[{{sTag}}] dạo này thắng một trận cũng khó"
+            },
+            "ringer": {
+              "0": "{{star}} là ai? chưa thấy nick này ở {{league}} bao giờ. đánh thay à",
+              "1": "người đánh thay xịn đấy",
+              "2": "{{star}} chắc chắn ko phải nick clone từ hạng trên, ừ"
+            },
+            "free": {
+              "0": "bọn tao vào server đúng 9h. coi như thắng free",
+              "1": "chờ 20 phút công cốc",
+              "2": "gg bùng kèo"
+            },
+            "dispute": {
+              "0": "server bọn tao sập và đã xin dời lịch. admin xem pm đi",
+              "1": "nửa team bọn tao mất điện, đã post trước trận r",
+              "2": "chờ 5 phút cũng ko được. lịch sự ghê"
+            },
+            "sorry": {
+              "0": "xin lỗi mọi người, ko gom đủ 5. đánh lại bằng scrim nhé?",
+              "1": "lỗi bọn tao. sẽ ko có lần sau",
+              "2": "việc ngoài đời bận quá, xin lỗi [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: Kết quả xử thua giữ nguyên. Yêu cầu dời lịch phải gửi trước 24 giờ, luật có ghi.",
+              "1": "Admin: Khóa thread. Có gì nói qua PM."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] chào đón {{name}}",
+              "post": "mọi người chào đón {{name}} gia nhập {{us}}. thử việc ổn, trận đầu tuần sau"
+            },
+            "1": {
+              "title": "cập nhật đội hình: {{name}} vào [{{usTag}}]",
+              "post": "{{name}} vào team r. bọn tao cần người chịu nói trên vent, giờ có người nói ko ngừng"
+            },
+            "2": {
+              "title": "thành viên mới",
+              "post": "[{{usTag}}] có thêm {{name}}. nhận scrim"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} rời [{{usTag}}]",
+              "post": "{{name}} ko còn ở với bọn tao nữa. ko drama, chúc may mắn"
+            },
+            "1": {
+              "title": "thay đổi đội hình",
+              "post": "{{name}} và [{{usTag}}] đường ai nấy đi. đang tìm người thay"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "clan mới: {{us}} [{{usTag}}]",
+              "post": "chào cả nhà, bọn tao mới vào {{league}}: {{names}}. scrim gần như tối nào cũng có, add bọn tao trên irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] đã đến",
+              "post": "{{us}} vừa thành lập. đội hình: {{names}}. nương tay với bọn tao nhé (đừng)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "chào mừng",
+              "1": "mua được hàng ngon",
+              "2": "chúc mùa này may mắn",
+              "3": "ai cơ? chưa nghe bao giờ"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "đi đâu tiếp?",
+              "2": "biết ngay mà"
+            },
+            "newClan": {
+              "0": "chào mừng đến {{league}}",
+              "1": "lúc nào scrim với bọn tao",
+              "2": "lại clan mới, hay đấy. gặp trên server"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: lịch mùa giải mới đã có",
+            "post": "Lịch thi đấu đã được đăng. MR{{mr}}, 5v5, vắng mặt sau 15 phút bị xử thua, nộp demo khi được yêu cầu. Chúc mọi người glhf."
+          },
+          "1": {
+            "title": "{{league}} mùa giải bắt đầu",
+            "post": "Lịch các cặp đấu đã được đăng. Server thi đấu cần có một slot HLTV. Vui lòng đọc thread luật trước khi đặt câu hỏi."
+          },
+          "2": {
+            "title": "luật mùa giải + lịch",
+            "post": "Luật giống mùa trước: MR{{mr}}, dao chọn bên, bật ff, cấm script. Báo kết quả trong forum này."
+          },
+          "re": {
+            "0": "glhf cả nhà",
+            "1": "giữa mùa đổi tag được ko?",
+            "2": "khi nào playoff bắt đầu",
+            "3": "tuần 1 đã {{map}}, ngon",
+            "4": "còn ai giữ được clan từ mùa trước ko lol"
+          }
+        }
       }
     },
     "news": {

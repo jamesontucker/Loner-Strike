@@ -1919,7 +1919,7 @@
       "by": "de",
       "admin": "admin_Grumpf",
       "anon": "o vrăbiuță",
-      "none": "Încă niciun topic. Apar când se întâmplă ceva în ligă: o acuzație de cheat, un zvon de transfer.",
+      "none": "Încă nu sunt topicuri. Forumul se umple pe parcursul sezonului: cereri de scrim, rezultate, noutăți din roster, anunțuri de jucători care își caută clan.",
       "foot": "Powered by vBoard 3.0.1 · Utilizatori online: {{online}} ({{members}} membri, {{guests}} vizitatori)",
       "titles": {
         "claim": "[{{tag}}] sunt cheateri",
@@ -1948,14 +1948,33 @@
         "claim": "Drama de pe forum după acuzația care a urmat victoriei tale. Nu trebuie să posteze nimeni: adminii au ultimul cuvânt.",
         "rumor": "Zvonuri de transfer. Jumătate din forum știe pe cineva care știe pe cineva.",
         "yours": "Acuzația ta contra lor și ce au zis adminii.",
-        "other": "De pe forumul ligii."
+        "other": "De pe forumul ligii.",
+        "lfClan": "Cineva care își caută clan.",
+        "recruit": "Un clan care caută jucători.",
+        "scrim": "Cereri de scrim: clanuri care caută un meci de antrenament.",
+        "poll": "Pasiunea preferată a forumului: clasamente cu toată lumea.",
+        "config": "Discuții despre setări: sens, rate, crosshair, monitoare.",
+        "newbie": "Un jucător nou întreabă. Cei vechi răspund, mai mult sau mai puțin.",
+        "server": "O reclamă la un server.",
+        "mix": "O seară de mix sau PUG: joacă cine vine.",
+        "mapPool": "Plângeri despre map pool.",
+        "lan": "Discuții despre LAN.",
+        "site": "Site-ul nou al unui clan.",
+        "sponsor": "Zvonuri despre sponsori în capul clasamentului.",
+        "promo": "Discuții despre promovare: cine urcă sezonul acesta.",
+        "trash": "Trash talk înainte de un meci.",
+        "ringer": "O acuzație de înlocuitor: cineva a jucat pentru o echipă din care nu face parte.",
+        "otherResult": "Alt meci din ligă, comentat.",
+        "result": "Meciul tău, comentat de ambele clanuri și de cei vechi de pe forum.",
+        "roster": "Noutăți din roster.",
+        "signups": "Adminii ligii la începutul sezonului."
       },
       "admin": "Admin ligă",
       "guest": "Vizitator",
       "joined": "Înregistrat: {{when}}",
       "posts": "Postări: {{n}}",
       "goneTitle": "Topic dispărut",
-      "gone": "Forumul păstrează ultimele zece topicuri. Ăsta a ieșit din listă.",
+      "gone": "Topicurile vechi dispar de pe forum. Acesta nu mai există.",
       "back": "Înapoi la forum"
     },
     "rivals": {
@@ -4360,6 +4379,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] aici: credem că {{them}} trișează. Admini, vă rugăm să vă uitați."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "caut clan (rifler)",
+            "post": "caut clan. rifler, joc de la 1.3, am mic si vent. sunt on aproape in fiecare seara dupa 8. dati-mi pm sau cautati-ma pe irc"
+          },
+          "1": {
+            "title": "free agent, caut echipa",
+            "post": "clanul meu vechi a murit (liderului i-au luat ai lui calculatorul lol). caut ceva semi serios. pot sa joc awp sau entry, ping 30-40"
+          },
+          "2": {
+            "title": "caut clan serios, 16+",
+            "post": "caut un clan care chiar vine la meciuri. nu-s vedeta de public, dau calluri la strategii si las awp-ul pt awper. xfire in profil"
+          },
+          "3": {
+            "title": "are vreun clan nevoie de al 6-lea?",
+            "post": "pot fi rezerva in timpul saptamanii, stiu smoke-urile pe dust2, nuke si train. pe inferno ma descurc prost, nu mint"
+          },
+          "re": {
+            "0": "ti-am dat pm",
+            "1": "pune intai un demo lol",
+            "2": "cat ping ai pe serverele de pe coasta de est",
+            "3": "poate avem nevoie de rezerva, intra diseara pe canalul nostru",
+            "4": "de la 1.3 si tot cauti clan? semn rau",
+            "5": "up, am jucat un mix impreuna, aim bun"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] recruteaza",
+            "post": "{{clan}} cauta awper. 16+, mic obligatoriu, trebuie sa poti 3 seri pe saptamana. probe pe serverul nostru, dati-mi pm"
+          },
+          "1": {
+            "title": "[{{tag}}] cauta al 5-lea pt sezon",
+            "post": "am pierdut unul din cauza prietenei lui asa ca ne trebuie cineva urgent. rifler, aim decent, fara drama. dam scrimuri aproape in fiecare seara"
+          },
+          "2": {
+            "title": "probe la {{clan}} weekendul asta",
+            "post": "probe deschise sambata si duminica. veniti cu cfg-ul vostru si fiti la timp. daca nu vii la proba nici nu te mai obosi"
+          },
+          "3": {
+            "title": "[{{tag}}] cauta entry fragger",
+            "post": "ne trebuie cineva care chiar intra primul. lurkeri avem destui lol. scrieti varsta, pingul si in ce seri puteti juca"
+          },
+          "re": {
+            "0": "am dat pm",
+            "1": "pe bune care e limita de varsta, am 15 ani dar sunt cu capul pe umeri",
+            "2": "cate seri inseamna 3 seri",
+            "3": "au pierdut unul din cauza prietenei, clasic",
+            "4": "trebuie mic sau merge si daca scriu repede",
+            "5": "up pt un clan bun, astia chiar vin"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim diseara 5v5 {{map}}",
+            "post": "[{{tag}}] cauta scrim diseara la 9, 5v5 {{map}}, serverul nostru, cu hltv. primul care raspunde il ia"
+          },
+          "1": {
+            "title": "[{{tag}}] cauta scrimuri saptamana asta",
+            "post": "cautam scrimuri in orice seara saptamana asta. jucam {{map}} si {{map2}}, putem si altele. adaugati-ne pe irc"
+          },
+          "2": {
+            "title": "vreau scrim ACUM",
+            "post": "suntem 5, server gata, {{map}}. cineva? merge si un mix, ne trebuie doar 5 oameni"
+          },
+          "3": {
+            "title": "[{{tag}}] program de scrimuri",
+            "post": "programam scrimuri pt urmatoarele doua saptamani. luni, miercuri si joi libere. preferam {{map2}}, cutit pt parti"
+          },
+          "re": {
+            "0": "intram, venim pe canalul vostru",
+            "1": "care e ip-ul",
+            "2": "la 10 da, la 9 nu",
+            "3": "ff on sau off?",
+            "4": "jucam dar nu {{map}}, orice numai {{map}} nu",
+            "5": "am dat scrim cu ei saptamana trecuta, baieti ok, serverul lagga putin totusi"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "care e cea mai buna echipa din {{league}} acum?",
+            "post": "doar raspunsuri sincere, fara sa votati propriul clan"
+          },
+          "1": {
+            "title": "clasament de forta, hai",
+            "post": "puneti top 3 al vostru din {{league}} sezonul asta. incep eu: {{top}} primii, restul se bat pe locul doi"
+          },
+          "2": {
+            "title": "sondaj: cine castiga {{league}} sezonul asta",
+            "post": "votati in thread, le numar vineri. fara clone [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, nici nu se compara",
+            "1": "{{pick}} pe lan, online oricine altcineva",
+            "2": "{{pick}} daca vine awperul lor",
+            "3": "toata lumea zice {{top}} dar inca n-au jucat cu nimeni bun",
+            "4": "{{pick}}. threadul asta n-are sens, exista clasamentul",
+            "5": "surpriza: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "postati sensul",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. sens mic sau du-te acasa"
+          },
+          "1": {
+            "title": "thread de rate (citeste inainte sa intrebi de ce ai lag)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. daca esti pe 56k, rate 4500 si roaga-te"
+          },
+          "2": {
+            "title": "cea mai buna culoare de crosshair?",
+            "post": "folosesc verdele default de 2 ani. ma gandesc la cyan. conteaza sau e totul in capul meu"
+          },
+          "3": {
+            "title": "CRT sau LCD pt cs?",
+            "post": "tata vrea sa ia un LCD. chiar conteaza atat de mult 100hz pe CRT sau e mit"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. nu-l schimb niciodata",
+            "1": "cl_updaterate 101 pe 56k lol bafta",
+            "2": "CRT. LCD-urile lasa dara de nu se poate, de departe nu vezi nimic",
+            "3": "cei cu sens mare sunt toti vedete de public, demonstrati-mi contrariul",
+            "4": "{{sens}}, m_filter 0, fara accel. cu placere",
+            "5": "culoarea crosshairului nu conteaza, conteaza mainile"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "cum imi imbunatatesc aimul??",
+            "post": "mor la toata lumea in {{league}}, si pe publice. vreun sfat? exersez pe fy_iceworld"
+          },
+          "1": {
+            "title": "intrebare de noob: ce e 'lo3'",
+            "post": "toti scriu lo3 inainte de meciuri si serverul da restart de 3 ori. de ce"
+          },
+          "2": {
+            "title": "cum aveti voi ping asa mic",
+            "post": "am 80-120 pe toate serverele. e de la dsl sau de la pc. am si 56k de rezerva lol"
+          },
+          "3": {
+            "title": "e bugat crouch jumpul?",
+            "post": "uneori urc pe cutia de la mid pe dust2 si uneori nu. e de la server sau de la mine"
+          },
+          "re": {
+            "0": "servere de deathmatch + mape de aim in fiecare zi. nu exista scurtaturi",
+            "1": "lo3 = live on 3. da restart ca sa fie toti gata. bine ai venit :)",
+            "2": "e de la tine",
+            "3": "exista butonul de search",
+            "4": "inchide kazaa cand joci",
+            "5": "fiti draguti cu noul venit, toti am fost slabi candva. in afara de mine"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "servere ieftine de {{slots}} sloturi pt clanuri",
+            "post": "{{slots}} sloturi, 100 tick, slot de hltv inclus. {{price}} pe luna. dati-mi pm pt o saptamana de test gratis"
+          },
+          "1": {
+            "title": "serverul public [{{tag}}] e pornit",
+            "post": "veniti pe publicul nostru de {{slots}} sloturi, {{map}} 24/7, admini aproape in fiecare seara, fara awperi jegosi"
+          },
+          "2": {
+            "title": "server de inchiriat, intrebati de admin",
+            "post": "inchiriem serverul nostru de {{slots}} sloturi in serile din timpul saptamanii, {{price}} pe luna, acces ftp, hltv. intr-un datacenter adevarat, nu in subsolul meu"
+          },
+          "re": {
+            "0": "i-am dat ping, 35 de aici. fain",
+            "1": "{{price}} e teapa, eu dau jumatate",
+            "2": "are hltv pt meciuri",
+            "3": "primesc admin daca donez",
+            "4": "am jucat aseara pe el, pe la 11 chokea nasol"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix diseara la 21",
+            "post": "mix pe serverul nostru diseara, mai trebuie 6. {{map}} si ce castiga la vot. fara inlocuitori, fara vedete de public"
+          },
+          "1": {
+            "title": "seara de PUG joi",
+            "post": "pug saptamanal, aleg capitanii, echipele gata pana la 9. inscrieti-va in thread"
+          },
+          "2": {
+            "title": "mix noaptea tarziu cineva",
+            "post": "nu pot sa dorm, serverul e pornit, {{map}}. veniti"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 daca nu e {{map}}",
+            "2": "+1, il aduc si pe frate-miu",
+            "3": "nu pot, maine am scoala",
+            "4": "ultimul mix a fost 4v6 o ora intreaga, organizati-va mai bine pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "de ce mai e {{map}} in map pool",
+            "post": "e cea mai ct sided mapa facuta vreodata. scoateti-o, puneti {{map2}} inapoi"
+          },
+          "1": {
+            "title": "map pool pt sezonul viitor",
+            "post": "admini va rog, mai mult {{map2}}, mai putin {{map}}. oricum stim toti ca dust2 ar castiga orice vot"
+          },
+          "2": {
+            "title": "{{map}} e stricata si o stie toata lumea",
+            "post": "locuri de boost peste tot, un smoke opreste o echipa intreaga. cine alege asa ceva"
+          },
+          "re": {
+            "0": "{{map}} e ok, echipa ta nu stie sa execute",
+            "1": "{{map2}} e mai rea si stii asta",
+            "2": "dust2 tot sezonul, problema rezolvata",
+            "3": "n-o s-o schimbe niciodata, adminii sunt prea ocupati",
+            "4": "+1 scoateti {{map}}",
+            "5": "invata smoke-urile"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN party sambata asta",
+            "post": "la mine in subsol, 12 locuri, veniti cu pc-ul vostru si un prelungitor. mama face clatite"
+          },
+          "1": {
+            "title": "merge cineva la LAN-ul mare luna viitoare?",
+            "post": "ma gandesc sa merg cu masina cu clanul. cine cara CRT-urile, eu nu mai fac asta"
+          },
+          "2": {
+            "title": "turneu la sala de net",
+            "post": "sala de net din centru face un turneu 5v5, taxa $10, castigatorul ia o placa video. cine intra"
+          },
+          "re": {
+            "0": "vin cu CRT-ul meu de 19 inch, imi trebuie doi oameni sa-l care",
+            "1": "clatite = vin",
+            "2": "la ultimul LAN s-a impiedicat unul de switch in finala",
+            "3": "ai mei au zis poate, adica nu",
+            "4": "la lan vezi cine e bun cu adevarat"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] site nou!",
+            "post": "{{clan}} are in sfarsit un site adevarat. stiri, roster, demo-uri. semnati in guestbook, flame-ul se sterge"
+          },
+          "1": {
+            "title": "uitati-va la noul layout",
+            "post": "am stat tot weekendul pe site-ul [{{tag}}]. intro flash in curand. spuneti ce parere aveti (fiti draguti)"
+          },
+          "2": {
+            "title": "site-ul [{{tag}}] s-a mutat",
+            "post": "am schimbat hostingul, cel vechi a murit. updatati-va bookmark-urile si adaugati-ne pe pagina voastra de linkuri"
+          },
+          "re": {
+            "0": "intro flash lol",
+            "1": "site fain, dar muzica porneste singura",
+            "2": "am semnat in guestbook",
+            "3": "a sunat geocities, isi vrea layoutul inapoi",
+            "4": "puneti-ne link si va punem si noi"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] au sponsor?",
+            "post": "am auzit ca {{sClan}} vorbesc cu un magazin de calculatoare din zona. macar mousepaduri si tricouri gratis. ce bine de ei"
+          },
+          "1": {
+            "title": "zvon de sponsor",
+            "post": "se zice ca [{{sTag}}] au un sponsor de hardware pregatit daca promoveaza sezonul asta. stie cineva mai multe"
+          },
+          "2": {
+            "title": "cum faci rost de sponsor",
+            "post": "[{{sTag}}] chipurile au unul acum. dai mailuri la firme sau cum"
+          },
+          "re": {
+            "0": "e un cupon de 10%, calmati-va",
+            "1": "niste casti gratis conteaza ca sponsor in liga asta lol",
+            "2": "bravo lor, au meritat",
+            "3": "acum o sa piarda saptamana viitoare, o sa vedeti",
+            "4": "unchiu-miu are un magazin de calculatoare, vreti sa va sponsorizeze un nene pe nume Gigel?"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "pot [{{usTag}}] sa promoveze?",
+            "post": "{{us}} arata bine sezonul asta. ajung in {{up}} sau clacheaza in playoff?"
+          },
+          "1": {
+            "title": "cine promoveaza in {{up}} sezonul asta",
+            "post": "[{{usTag}}] si {{other}} par favoritii. mai are cineva vreo sansa?"
+          },
+          "2": {
+            "title": "[{{usTag}}] in {{up}} sezonul viitor?",
+            "post": "daca tin tot asa pleaca de aici. ne vedem in {{up}}"
+          },
+          "re": {
+            "0": "clacheaza. de fiecare data",
+            "1": "o sa ia bataie in {{up}}, saltul e urias",
+            "2": "sunt buni pe bune, le-am vazut ultimul meci pe hltv",
+            "3": "playoff-ul e alt joc",
+            "4": "promovati odata ca sa avem si noi o sansa"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] saptamana viitoare",
+            "post": "victorie gratis. ne vedem pe server, aduceti servetele"
+          },
+          "1": {
+            "title": "pronostic [{{tag}}] vs [{{usTag}}]",
+            "post": "{{win}}-3. si alea 3 sunt runde de eco pe care le dam de amuzament"
+          },
+          "2": {
+            "title": "{{us}} sunt supraapreciati",
+            "post": "n-au batut pe nimeni. vedem ce se intampla cand dau de o echipa adevarata"
+          },
+          "3": {
+            "title": "sa le zica cineva la [{{usTag}}]",
+            "post": "pingul serverului vostru e o gluma si awperul vostru la fel. ne vedem saptamana viitoare"
+          },
+          "re": {
+            "0": "vorbe mari pt o echipa care a pierdut cu un mix saptamana trecuta",
+            "1": "faceti screenshot la threadul asta",
+            "2": "si de-asta nu postezi inainte de meci",
+            "3": "lol iar incepem",
+            "4": "[{{usTag}}] nici nu citesc forumul asta",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] au jucat cu inlocuitor",
+            "post": "al 5-lea lor de aseara nu era in roster. joaca intr-o divizie mai sus, stie toata lumea. admini?"
+          },
+          "1": {
+            "title": "inlocuitori in {{league}}?",
+            "post": "[{{fwTag}}] au venit cu unul pe care nu l-a vazut nimeni niciodata si ne-a dat 30. sigur."
+          },
+          "2": {
+            "title": "verificare roster {{fw}} va rog",
+            "post": "admini puteti verifica cine a jucat pt [{{fwTag}}] cu noi. nick nou, aim nebun, \"e doar un prieten\". ok"
+          },
+          "re": {
+            "0": "sau pur si simplu ati pierdut lol",
+            "1": "era varul lui, e nou",
+            "2": "puneti demo-ul sau nu mai plangeti",
+            "3": "oricum adminii nu verifica niciodata",
+            "4": "se pare ca orice echipa care va bate are un inlocuitor"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] pe {{fmap}}. jocuri bune, mersi ca ati venit la timp"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} pe {{fmap}}",
+            "post": "{{fws}}-{{fls}}. awperul nostru a fost on fire, demo-urile pe site-ul nostru mai tarziu"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo-ul e sus, {{fmap}}. unii ati intrebat cum facem executurile pe B, poftim"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, revansa?",
+            "2": "{{fmap}} e oricum cap sau pajura",
+            "3": "fain, am vazut pe hltv",
+            "4": "rundele lor de eco au fost o gluma"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} pe {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] neprezentare vs [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] pierde la masa verde vs [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} a fost on fire pe {{map}}, mersi pt jocuri",
+            "1": "{{ws}}-{{ls}}, meci bun. mersi tuturor celor care s-au uitat",
+            "2": "gg wp. {{map}} e mapa noastra acum, scuze dar nu ne pare rau",
+            "3": "jocuri bune [{{lTag}}], mai strans decat arata scorul. demo pe site-ul nostru",
+            "4": "{{star}} ne-a carat, noi restul doar ne-am uitat. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, egal. nimeni nu-i multumit, gg oricum",
+            "1": "egal pe {{map}}. revansa in scrim cand vreti"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] nu s-au prezentat. Victorie la masa verde pentru [{{wTag}}]. Regulile sunt reguli.",
+            "1": "Admin: neprezentare [{{lTag}}] după 15 minute. Victoria merge la [{{wTag}}]."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] au ieșit în mijlocul meciului. Asta se consideră pierdere la masa verde, câștigă [{{wTag}}].",
+            "1": "Admin: meci neterminat de [{{lTag}}]. Victorie la masa verde pentru [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "v-am zis ca {{map}} e a noastra",
+              "3": "{{star}} MVP",
+              "4": "meci bun, entry-ul vostru a fost enervant lol",
+              "5": "urmatorul."
+            },
+            "gg": {
+              "0": "gg wp, ati meritat",
+              "1": "gg, va prindem la revansa",
+              "2": "gg. rundele de eco ne-au pierdut meciul",
+              "3": "gg, {{star}} a fost ireal"
+            },
+            "salty": {
+              "0": "lag. serverul vostru e in subsolul vostru",
+              "1": "gg na. am jucat cu 2 rezerve",
+              "2": "jumatate din noi eram pe 56k, nu conteaza",
+              "3": "frumos campat",
+              "4": "{{map}} e o mapa de rasul lumii, revansa pe o mapa adevarata"
+            },
+            "crowd": {
+              "0": "am vazut pe hltv, runda aia de pistoale a fost nebuna",
+              "1": "strans, gg la amandoua",
+              "2": "lol scorul",
+              "3": "demo? vreau sa vad clutch-ul ala",
+              "4": "[{{wTag}}] arata puternic sezonul asta",
+              "5": "unde era efortul asta sezonul trecut"
+            },
+            "streakWon": {
+              "0": "{{streak}} victorii la rand pt [{{sTag}}]. sa-i opreasca cineva",
+              "1": "[{{sTag}}] au o serie de {{streak}} meciuri, cine urmeaza",
+              "2": "{{streak}} la rand. acum chiar sunt buni?"
+            },
+            "streakLost": {
+              "0": "{{streak}} infrangeri la rand pt [{{sTag}}], sezon greu",
+              "1": "[{{sTag}}] nu mai castiga nici din greseala in ultima vreme"
+            },
+            "ringer": {
+              "0": "cine e {{star}}? n-am vazut niciodata numele asta in {{league}}. inlocuitor clar",
+              "1": "frumos inlocuitor",
+              "2": "{{star}} sigur nu e smurf dintr-o divizie mai sus, sigur"
+            },
+            "free": {
+              "0": "eram pe server la 9 fix. victorie gratis presupun",
+              "1": "am asteptat 20 min degeaba",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "ne-a picat serverul si am cerut reprogramare. verifica-ti pm-urile admin",
+              "1": "la jumatate din echipa s-a luat curentul, am postat inainte de meci",
+              "2": "n-au vrut sa astepte 5 minute. ce clasa"
+            },
+            "sorry": {
+              "0": "scuze baieti, n-am strans 5. revansa in scrim?",
+              "1": "vina noastra. nu se mai intampla",
+              "2": "a intervenit viata reala, scuze [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: pierderea la masa verde rămâne. Cererile de reprogramare se fac cu 24 de ore înainte, scrie în regulament.",
+              "1": "Admin: thread închis. Continuați pe PM."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] ii ureaza bun venit lui {{name}}",
+              "post": "urati bun venit lui {{name}} in {{us}}. probele au mers bine, primul meci saptamana viitoare"
+            },
+            "1": {
+              "title": "update roster: {{name}} intra in [{{usTag}}]",
+              "post": "{{name}} e de-al nostru. ne trebuia cineva care vorbeste pe vent, acum avem pe cineva care nu tace niciodata"
+            },
+            "2": {
+              "title": "membru nou",
+              "post": "[{{usTag}}] are un membru nou: {{name}}. scrimurile sunt binevenite"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} pleaca din [{{usTag}}]",
+              "post": "{{name}} nu mai e cu noi. fara drama, bafta in continuare"
+            },
+            "1": {
+              "title": "schimbare in roster",
+              "post": "{{name}} si [{{usTag}}] s-au despartit. cautam un inlocuitor"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "clan nou: {{us}} [{{usTag}}]",
+              "post": "salut tuturor, suntem noi in {{league}}: {{names}}. dam scrimuri aproape in fiecare seara, adaugati-ne pe irc"
+            },
+            "1": {
+              "title": "a aparut [{{usTag}}]",
+              "post": "{{us}} abia s-a format. roster: {{names}}. fiti blanzi cu noi (nu fiti)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "bine ai venit",
+              "1": "achizitie buna",
+              "2": "bafta sezonul asta",
+              "3": "cine? n-am auzit niciodata"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "unde acum?",
+              "2": "se vedea de departe"
+            },
+            "newClan": {
+              "0": "bine ati venit in {{league}}",
+              "1": "dati si cu noi un scrim cand vreti",
+              "2": "inca un clan nou, fain. ne vedem pe server"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: programul noului sezon e gata",
+            "post": "Programul e publicat. MR{{mr}}, 5v5, neprezentarea după 15 minute înseamnă pierdere la masa verde, demo-uri la cerere. glhf tuturor"
+          },
+          "1": {
+            "title": "{{league}}: sezonul începe acum",
+            "post": "Meciurile sunt afișate. Serverele de meci trebuie să aibă un slot de HLTV. Citiți threadul cu regulamentul înainte să puneți întrebări, vă rog."
+          },
+          "2": {
+            "title": "regulament + program sezon",
+            "post": "Aceleași reguli ca sezonul trecut: MR{{mr}}, cuțit pentru părți, ff on, fără scripturi. Raportați rezultatele pe forumul acesta."
+          },
+          "re": {
+            "0": "glhf tuturor",
+            "1": "putem sa ne schimbam tagul in mijlocul sezonului?",
+            "2": "cand incep playoff-urile",
+            "3": "{{map}} in etapa 1, fain",
+            "4": "cine mai are clan de sezonul trecut lol"
+          }
+        }
       }
     },
     "news": {

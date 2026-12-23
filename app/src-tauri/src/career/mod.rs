@@ -57,6 +57,7 @@ pub mod rep;
 pub mod rest;
 pub mod rivalry;
 pub mod site;
+pub mod scene; // the league forum's everyday threads (scrims, LF posts, results, roster news)
 pub mod kick;
 pub mod knows;
 pub mod lockermem; // what was said in the Locker room, remembered in real matches
