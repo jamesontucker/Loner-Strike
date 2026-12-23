@@ -210,7 +210,7 @@ The full list:
 - Bot people › Played with: the regulars you've played with, exactly as you last played them (each one's real traits are saved as you play), and any of them can be made a named bot and edited from who they are now.
 - Base Builder: bots build bases, hold the door and pick classes. Zombie bots crawl into tunnels people build.
 - Base Builder bots build neater bases, faster, and don't crowd the barrier before the round.
-<!-- bb-200 TBD -->
+- Base Builder: builder bots walk into their base and stay in through the build, late joiners too, and nobody is shut in or out: doors and gates stay walkable while someone is past them.
 - Zombie Plague: bots know who's a zombie, and spend their ammo packs well.
 - Zombie Plague: zombie bots climb up to you. They jump and crouch-jump onto crates and ledges, crawl into holes and vents, take ladders and teleporters, where they used to wait on the floor below. The zombie maps' bot navigation now covers the crates, beams, ledges and walkways people climb to.
 - Zombie Escape: the first zombies go back to their spawn, bots and people alike.
