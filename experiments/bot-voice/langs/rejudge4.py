@@ -18,7 +18,7 @@ for f in sys.argv[2:]:
         if not os.path.exists(p):
             continue
         a, sr = sf.read(p, dtype='float32')
-        ok, info = check(a, sr, r['expect'], r['whisper'], r.get('accept', []), r.get('english_ok', False))
+        ok, info = check(a, sr, r['expect'], r['whisper'], r.get('accept', []), r.get('english_ok', False), r.get('typed'))
         r.setdefault('ok_was', r['ok']); r['ok'] = ok; r['rejudged'] = info; n += 1; m += ok
     tmp = f + '.tmp'; json.dump(d, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, f)
     print(os.path.basename(f), n, 'rejudged,', m, 'pass')

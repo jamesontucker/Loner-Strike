@@ -107,7 +107,7 @@ def lines(m, jf, rf):
             a = gen(m, j['text'], prompt_wav_path=s['ref'], prompt_text=s['ref_text'], reference_wav_path=s['ref'])
             ms = (time.time() - t0) * 1000
             x, xsr = finish(a, sr)
-            ok, info = check(x, xsr, j['expect'], j['whisper'], j.get('accept', []), j.get('english_ok', False))
+            ok, info = check(x, xsr, j['expect'], j['whisper'], j.get('accept', []), j.get('english_ok', False), j.get('typed'))
             info.update(try_=k, ms=round(ms), ok=ok); tries.append(info)
             sc = (0 if ok else 10) + info['cer']
             if best is None or sc < best[0]:

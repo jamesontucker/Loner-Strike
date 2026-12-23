@@ -33,7 +33,8 @@ for jid, r in sorted(res.items()):
         continue
     d = f'{OUT}/{code}'; os.makedirs(d, exist_ok=True); dst = f"{d}/{r['voice']}__{r['line']}.ogg"
     subprocess.run([FF, '-v', 'error', '-y', '-i', src, '-c:a', 'libopus', '-b:a', '32k', dst], creationflags=0x08000000)
-    best = next((t for t in r['tries'] if t['ok']), min(r['tries'], key=lambda t: t['cer']))
+    # (the kept take's latest verdict: rejudge4.py's when there is one, Latvian by Whisper large-v3-turbo)
+    best = r.get('rejudged') or next((t for t in r['tries'] if t['ok']), min(r['tries'], key=lambda t: t['cer']))
     w = wer(r['expect'], best['heard'].replace(' (told English)', ''), r['whisper']); k = keys_ok(code, r['line'], best['heard'])
     rows.append((code, r['voice'], r['line'], r['expect'], best['heard'], round(w, 2), k, r['ok'], len(r['tries'])))
     p = per.setdefault(code, dict(n=0, ok=0, keys=0, wer=0.0)); p['n'] += 1; p['ok'] += r['ok']; p['keys'] += k; p['wer'] += w

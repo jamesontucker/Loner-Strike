@@ -286,17 +286,26 @@ def finish(x, sr):
         x = x * (0.9 / pk)
     return x, sr
 
-def check(a, sr, expect, wc, accept=(), english_ok=False):
-    """evalsay.py's rule: Whisper (told the language) heard the words (cer <= 0.5) and the last word; not silent, not
-    clipped; heard as that language unless it's a word or two (or an English game phrase). -> (ok, info)"""
-    s = audio_stats(a, sr)
-    det, pd, pt, h = hear(a, sr, wc); c = cer(expect, h, wc); e = end_ok(expect, h, wc)
-    if english_ok and (c > 0.5 or not e) and wc != 'en':
-        d2, _, _, h2 = hear(a, sr, 'en'); c2 = cer(expect, h2, 'en'); e2 = end_ok(expect, h2, 'en')
+def verdict(s, det, pt, h, expect, wc, accept=(), english_ok=False, typed=None, h_en=None):
+    """evalsay.py's rule on what Whisper heard (h; h_en: told English, for an English game phrase): the words (cer <= 0.5)
+    and the last word heard; not silent or clipped; heard as that language unless it's a word or two (or an English game
+    phrase; Latvian and Ukrainian: NO_LID). Two additions for these casts: the line as players type it counts as its words
+    too ("1 хп" for "одне ха пе": Whisper writes what players type), and words nearly all right (cer <= 0.25) have their
+    end (a cut-off end shows in the cer; "один на б" for "один на бе"). -> (ok, why, heard, cer, end_ok)"""
+    def one(ref, hh, code):
+        c = cer(ref, hh, code); e = end_ok(ref, hh, code) or c <= 0.25
+        if len(norm(ref, code)) <= 3 and c <= 0.5 and hh.strip():
+            e = True
+        return c, e
+    c, e = one(expect, h, wc)
+    if typed and typed != expect:
+        c2, e2 = one(typed, h, wc)
+        if (c2 <= 0.5 and e2) and not (c <= 0.5 and e):
+            c, e = c2, e2
+    if english_ok and (c > 0.5 or not e) and wc != 'en' and h_en is not None:
+        c2, e2 = one(expect, h_en, 'en')
         if c2 <= 0.5 and e2:
-            h, c, e = h2 + ' (told English)', c2, e2
-    if len(norm(expect, wc)) <= 3 and c <= 0.5 and h.strip():
-        e = True
+            h, c, e = h_en + ' (told English)', c2, e2
     if accept and norm(h, wc) in [norm(x, wc) for x in list(accept) + [expect]]:
         c, e = 0.0, True
     why = []
@@ -308,4 +317,16 @@ def check(a, sr, expect, wc, accept=(), english_ok=False):
     # (Latvian and Ukrainian: no language guess. Whisper small's guess on a one-second clip calls Ukrainian "ru" and
     # Latvian anything, while it writes the words right when told the language: "Бомба стоїть." heard as ru, 2026-12-23)
     if det != wc and pt < 0.2 and not short and not (english_ok and det == 'en') and wc not in NO_LID: why.append(f'heard as {det}')
-    return not why, dict(s, lang_heard=det, p_target=round(pt, 2), heard=h, cer=round(c, 2), end_ok=e, why='; '.join(why))
+    return not why, '; '.join(why), h, c, e
+
+def check(a, sr, expect, wc, accept=(), english_ok=False, typed=None):
+    """v4lib.verdict on a take: Whisper told the language (and told English for an English game phrase). -> (ok, info)"""
+    s = audio_stats(a, sr)
+    det, pd, pt, h = hear(a, sr, wc)
+    h_en = None
+    if english_ok and wc != 'en':
+        c0 = cer(expect, h, wc)
+        if c0 > 0.5 or not end_ok(expect, h, wc):
+            h_en = hear(a, sr, 'en')[3]
+    ok, why, h, c, e = verdict(s, det, pt, h, expect, wc, accept, english_ok, typed, h_en)
+    return ok, dict(s, lang_heard=det, p_target=round(pt, 2), heard=h, cer=round(c, 2), end_ok=e, why=why)

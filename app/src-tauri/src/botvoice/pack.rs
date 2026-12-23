@@ -25,7 +25,11 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2e (the 2.0 remake): pack 2d with the native casts' made-ahead lines made
+/// The pack this version of the app uses. 2f: pack 2e plus native casts for the speech-to-text languages the voice model
+/// doesn't speak, Latvian, Polish, Turkish and Ukrainian (experiments/bot-voice/langs castspec4.py, voices4/README.md:
+/// invented voices, VoxCPM2 for Polish and Turkish, Piper + Chatterbox voice conversion for Latvian and Ukrainian), with
+/// their languages' most typed bot chat lines, each take heard right by Whisper; they say pack lines only (gm_botvoice
+/// voice_lang), the rest is typed. 2e (the 2.0 remake): pack 2d with the native casts' made-ahead lines made
 /// again from the shipped bot chat (experiments/bot-voice/langs natlines2.py: a line whose words didn't change keeps 2d's
 /// take) and the 2.0 age groups in every voice language: kids of about 12-15 (boys' voices breaking at 13-14) and very
 /// old people of about 75-90 (castspec_ages.py; "native" outside English), with their lines (each take heard right by
