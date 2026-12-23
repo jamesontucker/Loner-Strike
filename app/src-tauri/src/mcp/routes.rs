@@ -743,6 +743,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/people/restore"),
     ("POST", "/api/tools/people/save"),
     ("POST", "/api/tools/people/shipped"),
+    // (Bot people › Played with: the regulars you've played with, and making one a named bot)
+    ("GET", "/api/tools/people/played"),
+    ("POST", "/api/tools/people/played/edit"),
     ("GET", "/api/tools/playercfg"),
     ("POST", "/api/tools/playercfg/preview"),
     ("POST", "/api/tools/playercfg/remove"),
@@ -983,6 +986,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/botfriends/remove", &["id"]),
     ("/api/botmemory/clear", &["bot", "server"]),
     ("/api/botmemory/forget", &["bot", "kind", "first"]),
+    ("/api/tools/people/played/edit", &["name", "arch", "style", "skill", "aim", "reflexes", "aggression", "teamwork", "sex", "micspam", "voice"]),
     ("/api/career/:id/talked/forget", &["id", "who"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
     ("/api/app/mode-tables", &["mode", "table", "rows", "name", "items"]),
@@ -1886,6 +1890,11 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             (false, true) => "clear everything the bots on a hosted server remember about its players (for good)".into(),
         });
     }
+    // who a bot regular is in every game changes (people.ini, backed up first)
+    if route == "/api/tools/people/played/edit" {
+        let name = b("name").and_then(Value::as_str).map(|n| format!(" {}", quoted(n))).unwrap_or_default();
+        return Policy::Ask(format!("make the bot{name} a named bot in Bot people (the same person in every game), or change who that named bot is"));
+    }
     // one moment a bot remembers about you goes for good
     if route == "/api/botmemory/forget" {
         return Policy::Ask("make a bot forget one moment it remembers about you (for good)".into());
@@ -2639,6 +2648,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/share", "sharing (reading only)"),
     ("/api/control", "shared control (reading only)"),
     ("/api/roles", "Loner-Strike community roles: server claim, moderator applications, invites (each change asks)"),
+    ("/api/tools/people/played", "Bot people's Played with (Library > Bot people > Played with): the bot regulars you've played with in Play, from what the game writes (memories.txt: days together, kills each way, last day together, how they feel about you, their nickname for you, while Bots remember you is on; last_game.ini: who was in your last game; bot friends: games together). GET {game, memoryOn, lastGame: {map, mode, when} | null, room (named bots there's still room for), bots: [{name, arch (kind of person), traits {warmth, ego, temper, talk, humor, age, skill, role, region, style}, hobbies, aim, reflexes, aggression, teamwork, from: game (as your last game played them) | named (their named bot) | name (worked out from the name with people.ini now; a name the game met before keeps the kind it first got, so this can differ), lastSeen (unix s), days, games (bot friends), killedYou, youKilled, feeling (-50..50), nickname, lastGame {kills, deaths} | null, named, friend (a bot friend's id: their card is who they are, changed with POST /api/botfriends/update, never here), career (Career players with that name: a career keeps its own people, its nights still play them as the career has them), fixed (the named bot they become, exactly as they are now)}], newest first. POST /edit {name, arch? (a kind's name or \"-\"), style? (a play style or \"\"), skill? (newbie|average|good|pro or \"\": known by the aim), aim?, reflexes?, aggression?, teamwork? (0-100), sex? (man|woman|\"\"), micspam? (never|music|sound|\"\"), voice? (a bot voice id or \"\")} makes that bot a named bot from fixed plus the changes given (any name works: one you haven't played with starts from who the name works out to), or changes their named bot; saved like /api/tools/people/save (backed up first; a running game reads it again). Asks"),
     ("/api/tools/people", "Bot people (Library > Bot people): who the bots are. GET the kinds of people (people.ini archetypes), how common each trait is, what never goes together, the named bots ([people]: fixed {name, arch, traits, aim, reflexes, aggression, teamwork, sex: man|woman|\"\" (\"\": automatic)}, the same person in every game, at most 440), people.sexes [{name, sex: man|woman}] (people.ini [sex]: a man or a woman chosen for any bot with that name, Bot people > Names; a name not listed is automatic: [names], then the Men and women slider; a named bot's own sex comes first; voice, chat and AI Conversation follow it), the regulars' names and who has which; POST /check {people, names} (problems and who each name is), /save {people, names: {renamed, removed, added}, forget} (backups first), /restore, /shipped, /import and /export (people.ini through a file dialog). A Counter-Strike / Condition Zero BotProfile.db: POST /botprofile/preview {text} reads it and changes nothing: every bot with the game's own values (Default, then its templates, then its lines), the named bot it becomes (Skill -> aim = 60 + (Skill - 60) / 1.6; ReactionTime -> reflexes, 0.3 s = 50, 25 per 0.1 s; Aggression and Teamwork when the file gives them; a sniper / shotgun / knife first gun -> awper / weirdgun / knifer), its status (new | named: already a named bot, with was | friend: a bot friend's name, never touched | bad: a name the game can't use, with why), the notes about the file (strict: the game itself would stop reading there) and unused: the fields that don't carry over and why (Difficulty, Cost, AttackDelay, the rest of the guns, VoicePitch, Skin, Team, VoiceBank, templates); /botprofile/import {text, only: [names] (empty: every new one), replace: [names already named bots to replace; never without], names: add (default: their names join the regulars' names) | only (the regulars get only these names; needs replaceNames: true) | none, replaceNames} saves like /save. Hobbies (what bots can be into, two each from their names): GET's people.hobbies is people.ini's [hobbies] list [{id, weight (how common, 0-100, 10 usual; 0: only a kind or named bot naming it)}; hobbies are anyone's (they never decide who is a woman: gm_women and [names] do), and an older file's man / woman field is read past] or null (no section: the game uses Loner-Strike's 16, catalog.builtinHobbies); catalog.hobbies is the list as the game reads it; catalog.shippedHobbies every hobby Loner-Strike ships (its chat lines name them, so a rename keeps the id). Bots keep the hobbies their names gave them; a new or more common hobby goes to some of them. /save also takes words [{lang, hobby, word}] (what bots call a hobby in chat, {hobby}, per bot language: the person's botchat-user.ini [_hobby]; '' takes theirs out), renamedHobbies [[from, to]] (their chat lines' hobby= and words follow; move kinds, pairs and named bots in people yourself) and removedHobbies [ids] (their words go). GET /hobby-words?lang= (Loner-Strike's words and theirs for one language, and langs); POST /hobby-uses {id, people?} what names a hobby: kinds, never-together pairs, named bots, chat lines (Loner-Strike's counted per language, the person's own listed), their words, career (Career's people written into it, 'Vex (Ascension)') and friends (bot friends' names), builtin (one of Loner-Strike's own 16: the game keeps knowing it, never rolled, when it's taken out, so those people keep it; one of the host's own is gone for them too: set its weight to 0 instead): check it before taking one out. A /save is all or nothing: every word is checked before any file is written (at most 40 bytes, English plain ASCII letters, no | { } > or control characters). /restore puts back the people.ini from before the last save together with what that save changed in the chat files (a language's file changed since gets only its hobby ids renamed back)"),
     ("/api/tools/botchat", "Bot chat (Library > Bot chat): the lines bots say and the person's own. GET ?lang= (a bot language: en, de, pt-BR, ...; default en) every section {name, group (the list the page puts it under: an id such as comingGoing, answers, reqDo, jb; an English file heading when it has none), note (what it's for), lines (Loner-Strike's: cond, text, file, n), english (a language without the section says this many English lines)}, mine {lines [{section, cond, text}], off [{section, line ('cond|text' of a shipped line, or '' for all its shipped lines)}], words [{hobby, word}]} (botchat-user.ini of that language: read after Loner-Strike's files, which updates replace; updates never touch it), problems, hobbies, kinds, letters, modes [{id, name (its menu name)}], facts (every condition key: group who | moment | other, type, values), placeholders, limits. Conditions are space separated and all must hold: * anyone; personality letters (ts: either) and mood marks (- tilted, + on a streak, ^ just joined, = knows the person); key=value with = != >= <= > < (traits by order: temper>=normal); options !odds=40 (percent), !cd=60 (seconds), !once=map|session, !set=name/seconds. Text: placeholders {name} {other} {hobby} ..., choices {a|b}, @ team chat, >tag asks [r_tag] for a reply. POST /check {lang, mine?, line?: {section, cond, text}} problems (errors stop a save) and, for a line, its tokens and preview: which of 60 sample regulars would say it (fit), what it waits on (waits: the moment, the other one, options) and examples (the line filled in for a few of them); nothing changes. /save {lang, mine} writes that language's botchat-user.ini whole (backup first; a running game re-reads it): shipped lines are turned off with off, never edited; to change one, turn it off and add your own. /restore {lang} puts the previous file back (asks)"),
     ("/api/tools", "Tools: maps, viewer data, editor, nav fixer, doctor, map simulator, replay, studios, compile, radar, demos, community, people, config"),
@@ -2728,5 +2738,19 @@ mod roles_policy_tests {
         redact(&mut v);
         let t = v.to_string();
         assert!(!t.contains("ABCD2345") && !t.contains("STEAM_0:1:5") && !t.contains("LS1.x"), "{t}");
+    }
+}
+
+#[cfg(test)]
+mod played_policy_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn the_played_with_list_reads_and_naming_one_asks_with_its_name() {
+        assert_eq!(policy("GET", "/api/tools/people/played", &json!({})), Policy::Read);
+        let Policy::Ask(why) = policy("POST", "/api/tools/people/played/edit", &json!({"name": "Sable", "aim": 80})) else { panic!("asks") };
+        assert!(why.contains("Sable") && why.contains("named bot"), "{why}");
+        assert!(area_of("/api/tools/people/played/edit").contains("Played with"));
     }
 }

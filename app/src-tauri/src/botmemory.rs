@@ -321,6 +321,13 @@ fn now() -> i64 {
 
 type Reply = (StatusCode, Json<Value>);
 
+/// What the bots remember about you, from a game's plugin data folder (faded moments left out):
+/// Bot people's Played with reads it too
+pub fn read_local(data: &Path) -> Memories {
+    let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    std::fs::read_to_string(data.join(MEMORIES_FILE)).ok().map(|t| parse(&t, now())).unwrap_or_default()
+}
+
 /// Your own game on this computer (Play), the one whose bots remember you
 fn local(st: &Shared) -> Option<std::sync::Arc<crate::game::Game>> {
     st.local_game().filter(|g| g.remote.is_none() && !g.dedicated)
