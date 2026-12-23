@@ -3280,12 +3280,15 @@ set_builder(id)
 	}
 	if (g_Style[id] < 0)
 	{
-		static const WORK[4] = { 25, 45, 60, 75 }, HELP[4] = { 45, 35, 30, 25 }
+		static const WORK[4] = { 25, 45, 60, 75 }
+		static const HELP[4] = { 45, 35, 30, 25 }
 		new s = random_num(1, 100)
 		g_Style[id] = s <= WORK[skill] ? S_WORKER : s <= WORK[skill] + HELP[skill] ? S_HELPER : S_LAZY
 	}
 	g_Quota[id] = g_Style[id] == S_WORKER ? random_num(8, 12) : g_Style[id] == S_HELPER ? random_num(5, 8) : random_num(1, 3)
-	static const Float:JIT[4] = { 4.0, 2.0, 1.0, 0.5 }, Float:BED[4] = { 16.0, 10.0, 6.0, 4.0 }, Float:NEAT[4] = { 0.25, 0.55, 0.85, 1.0 }
+	static const Float:JIT[4] = { 4.0, 2.0, 1.0, 0.5 }
+	static const Float:BED[4] = { 16.0, 10.0, 6.0, 4.0 }
+	static const Float:NEAT[4] = { 0.25, 0.55, 0.85, 1.0 }
 	g_Jit[id] = JIT[skill]
 	g_Bed[id] = BED[skill]
 	g_Neat[id] = NEAT[skill]
