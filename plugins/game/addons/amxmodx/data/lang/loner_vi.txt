@@ -1990,6 +1990,7 @@ LSC_AB_NEXT = Thêm
 LSC_AB_CLOSE = Đóng
 LSC_NO_ABILITIES = Lúc này bạn không có chiêu nào để dùng.
 LSC_ZP_OWNS = Ở đây Zombie Plague chọn class cho bạn: dùng menu class riêng của nó.
+LSC_ZE_OWNS = Ở đây Zombie Escape chọn class cho bạn: dùng menu class riêng của nó.
 CP_CLASS_ONLY = Chỉ dành cho: %s
 CP_CLASS_NONE = Server này không bật class.
 CP_CLASS_CHANGER_HINT = Đổi class: nhấn USE để đổi class

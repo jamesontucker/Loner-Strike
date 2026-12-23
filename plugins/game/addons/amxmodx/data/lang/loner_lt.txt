@@ -2066,6 +2066,7 @@ LSC_AB_NEXT = Daugiau
 LSC_AB_CLOSE = Uždaryti
 LSC_NO_ABILITIES = Dabar neturi gebėjimų, kuriuos galėtum naudoti.
 LSC_ZP_OWNS = Čia klasę parenka Zombie Plague: per savo klasių meniu.
+LSC_ZE_OWNS = Čia klasę parenka Zombie Escape: per savo klasių meniu.
 CP_CLASS_ONLY = Tik klasėms: %s
 CP_CLASS_NONE = Šiame serveryje klasės neįjungtos.
 CP_CLASS_CHANGER_HINT = Klasės keitiklis: spausk USE, kad pakeistum klasę

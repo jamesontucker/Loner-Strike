@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Yana
 LSC_AB_CLOSE = Yopish
 LSC_NO_ABILITIES = Hozir ishlatadigan qobiliyatingiz yo‘q.
 LSC_ZP_OWNS = Bu yerda klassingizni Zombie Plague tanlaydi: uning o‘z klass menyusi bor.
+LSC_ZE_OWNS = Bu yerda klassingizni Zombie Escape tanlaydi: uning o‘z klass menyusi bor.
 CP_CLASS_ONLY = Faqat shular uchun: %s
 CP_CLASS_NONE = Bu serverda klasslar yoqilmagan.
 CP_CLASS_CHANGER_HINT = Klass almashtirgich: klassni almashtirish uchun USE bosing

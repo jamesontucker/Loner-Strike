@@ -1990,6 +1990,7 @@ LSC_AB_NEXT = 더 보기
 LSC_AB_CLOSE = 닫기
 LSC_NO_ABILITIES = 지금 쓸 수 있는 스킬이 없어요.
 LSC_ZP_OWNS = 여기선 Zombie Plague가 클래스를 정해요: Zombie Plague 자체 클래스 메뉴를 쓰세요.
+LSC_ZE_OWNS = 여기선 Zombie Escape가 클래스를 정해요: Zombie Escape 자체 클래스 메뉴를 쓰세요.
 CP_CLASS_ONLY = 전용: %s
 CP_CLASS_NONE = 이 서버는 클래스가 꺼져 있어요.
 CP_CLASS_CHANGER_HINT = 클래스 체인저: USE를 눌러 클래스 변경

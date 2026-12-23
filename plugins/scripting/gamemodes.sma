@@ -639,6 +639,7 @@ new bool:g_LearnGuard, Float:g_LearnTimelimit
 new bool:g_LearnSeen                              // the bots were seen learning this map (BotProgress)
 new bool:g_Reloading
 new bool:g_FirstMap               // the first map since the server started
+new bool:g_ModeSwitched           // this map runs another mode than the last map did (same server run)
 new g_ProfileLoaded[96]           // bot_profile_db as this map loaded (CZ reads it before plugins)
 new g_CurGone                     // gm_modes_reload: the mode playing now was taken off (listed until the map changes, not picked again)
 new g_GoMode = -1                 // the mode picked for the next map (-1: the current one)
@@ -700,10 +701,20 @@ new g_EvBody[MAX_EVENTS][256]
 new g_EvTime[MAX_EVENTS]
 new g_EvSeq
 
+// The map's own sky (its worldspawn sets sv_skyname, its light_environment the sky color, as the
+// map loads), read before any mode's plugin changes them: Zombie Plague (4.3 and 5.0) puts its
+// own sky and a black sky color in and never takes them out, so the next map without a sky or a
+// light_environment of its own kept them. Put back as the map ends (plugin_end).
+new g_MapSky[32], g_MapSkyColor[3]
+new const SKYCOLOR_CVARS[][] = { "sv_skycolor_r", "sv_skycolor_g", "sv_skycolor_b" }
+
 public plugin_precache()
 {
 	// every language's words (data/lang/loner_*.txt), before anything prints
 	ls_register_dictionaries()
+	get_cvar_string("sv_skyname", g_MapSky, charsmax(g_MapSky))
+	for (new i = 0; i < 3; i++)
+		g_MapSkyColor[i] = get_cvar_num(SKYCOLOR_CVARS[i])
 	register_forward(FM_PrecacheModel, "fw_precache_model_post", 1)
 	g_BeamSpr = precache_model("sprites/laserbeam.spr")
 	apply_hostage_ai()
@@ -948,6 +959,7 @@ public plugin_init()
 
 public plugin_cfg()
 {
+	note_mode_switch()
 	// The app starts a game from loner_start.cfg (+exec), not +map: empty it now the server is
 	// up, so a resolution change (the engine reloads and runs the command line again) lands
 	// on the main menu instead of starting a second server in the same process, which crashes
@@ -1237,6 +1249,10 @@ public fw_setmodel_post(ent, const model[])
 public plugin_end()
 {
 	write_data_line("session.txt", "clean")
+	if (g_MapSky[0])
+		set_cvar_string("sv_skyname", g_MapSky)
+	for (new i = 0; i < 3; i++)
+		set_cvar_num(SKYCOLOR_CVARS[i], g_MapSkyColor[i])
 	// a normal map change or quit: never counts against the mode (safe mode)
 	safe_mark("end")
 	apply_next_mode()
@@ -3597,6 +3613,7 @@ public client_putinserver(id)
 // resends at every map change, or 2, which no item sets).
 clean_client_state(id)
 {
+	clean_client_settings(id)
 	static msgFog
 	if (!msgFog)
 		msgFog = get_user_msgid("Fog")
@@ -3606,6 +3623,90 @@ clean_client_state(id)
 	for (new i = 0; i < 7; i++)
 		write_byte(0)
 	message_end()
+}
+
+// localinfo outlives the map: the mode the last map ran, so a join knows it came from another mode
+note_mode_switch()
+{
+	if (g_Cur < 0)
+		return
+	new was[32]
+	get_localinfo("gm_lastmode", was, charsmax(was))
+	g_ModeSwitched = was[0] && !equal(was, g_ModeId[g_Cur])
+	set_localinfo("gm_lastmode", g_ModeId[g_Cur])
+}
+
+bool:cur_mode_is(const id[])
+{
+	return g_Cur >= 0 && equal(g_ModeId[g_Cur], id)
+}
+
+// Game settings bundled mods change in the player's own game (saved in their config.cfg, so
+// they outlive the mode, the map and the game): put back to the game's own in every other
+// mode, once per join. Only a value the mod sets is changed back, so a player's own choice
+// stays. Warcraft 3 turns hud_centerid off (its own HUD in the middle); SoccerJam sets the
+// keyboard move speeds to 1000 (walking with Shift then runs: 1000 x 0.52 is over any
+// weapon's top speed); Base Builder hides the radar and puts fps_max down to 101 at 150 or
+// more (what it was is kept in the player's setinfo _lsfps here and given back after).
+// (Zombie Plague's cl_minmodels 0 is the game's own default.) A mode switch also stops the
+// last mode's music still playing (mp3: Zombie Plague's ambience and round songs, GunGame's
+// winner song).
+clean_client_settings(id)
+{
+	if (is_user_hltv(id))
+		return
+	if (g_ModeSwitched)
+		client_cmd(id, "mp3 stop")
+	if (!cur_mode_is("war3"))
+		query_client_cvar(id, "hud_centerid", "client_setting_back")
+	if (!cur_mode_is("soccerjam"))
+	{
+		query_client_cvar(id, "cl_forwardspeed", "client_setting_back")
+		query_client_cvar(id, "cl_backspeed", "client_setting_back")
+		query_client_cvar(id, "cl_sidespeed", "client_setting_back")
+	}
+	if (cur_mode_is("basebuilder"))
+	{
+		query_client_cvar(id, "fps_max", "client_setting_back")
+		return
+	}
+	client_cmd(id, "drawradar")
+	new fps[12]
+	get_user_info(id, "_lsfps", fps, charsmax(fps))
+	if (fps[0])
+		query_client_cvar(id, "fps_max", "client_setting_back")
+}
+
+public client_setting_back(id, const cvar[], const value[])
+{
+	if (!is_user_connected(id) || equal(value, "Bad CVAR request"))
+		return
+	if (equal(cvar, "hud_centerid"))
+	{
+		if (equal(value, "0"))
+			client_cmd(id, "hud_centerid 1")
+		return
+	}
+	if (equal(cvar, "fps_max"))
+	{
+		new Float:now = str_to_float(value)
+		if (cur_mode_is("basebuilder"))
+		{
+			// (Base Builder puts anything over 150 down to 101: keep what the player had)
+			if (now > 101.0)
+				client_cmd(id, "setinfo _lsfps ^"%d^"", floatround(now))
+			return
+		}
+		new fps[12]
+		get_user_info(id, "_lsfps", fps, charsmax(fps))
+		if (fps[0] && floatabs(now - 101.0) < 0.5 && str_to_num(fps) > 101)
+			client_cmd(id, "fps_max %d", str_to_num(fps))
+		client_cmd(id, "setinfo _lsfps ^"^"")
+		return
+	}
+	// cl_forwardspeed, cl_backspeed, cl_sidespeed
+	if (str_to_float(value) >= 999.0)
+		client_cmd(id, "%s 400", cvar)
 }
 
 // ---------------------------------------------------------------------------

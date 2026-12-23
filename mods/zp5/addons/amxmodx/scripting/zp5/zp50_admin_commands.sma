@@ -284,7 +284,7 @@ public cmd_zombie(id, level, cid)
 	{
 		new player_name[32]
 		get_user_name(player, player_name, charsmax(player_name))
-		client_print(id, print_console, "[ZP] %L (%s).", id, "ALREADY_ZOMBIE", player_name)
+		client_print(id, print_console, "%s %L (%s).", zp_ze_on() ? "[ZE]" : "[ZP]", id, "ALREADY_ZOMBIE", player_name)
 		return PLUGIN_HANDLED;
 	}
 	
@@ -312,7 +312,7 @@ public cmd_human(id, level, cid)
 	{
 		new player_name[32]
 		get_user_name(player, player_name, charsmax(player_name))
-		client_print(id, print_console, "[ZP] %L (%s).", id, "ALREADY_HUMAN", player_name)
+		client_print(id, print_console, "%s %L (%s).", zp_ze_on() ? "[ZE]" : "[ZP]", id, "ALREADY_HUMAN", player_name)
 		return PLUGIN_HANDLED;
 	}
 	
@@ -340,7 +340,7 @@ public cmd_nemesis(id, level, cid)
 	{
 		new player_name[32]
 		get_user_name(player, player_name, charsmax(player_name))
-		client_print(id, print_console, "[ZP] %L (%s).", id, "ALREADY_NEMESIS", player_name)
+		client_print(id, print_console, "%s %L (%s).", zp_ze_on() ? "[ZE]" : "[ZP]", id, "ALREADY_NEMESIS", player_name)
 		return PLUGIN_HANDLED;
 	}
 	
@@ -368,7 +368,7 @@ public cmd_survivor(id, level, cid)
 	{
 		new player_name[32]
 		get_user_name(player, player_name, charsmax(player_name))
-		client_print(id, print_console, "[ZP] %L (%s).", id, "ALREADY_SURVIVOR", player_name)
+		client_print(id, print_console, "%s %L (%s).", zp_ze_on() ? "[ZE]" : "[ZP]", id, "ALREADY_SURVIVOR", player_name)
 		return PLUGIN_HANDLED;
 	}
 	
@@ -396,7 +396,7 @@ public cmd_respawn(id, level, cid)
 	{
 		new player_name[32]
 		get_user_name(player, player_name, charsmax(player_name))
-		client_print(id, print_console, "[ZP] %L (%s).", id, "CANT_RESPAWN", player_name)
+		client_print(id, print_console, "%s %L (%s).", zp_ze_on() ? "[ZE]" : "[ZP]", id, "CANT_RESPAWN", player_name)
 		return PLUGIN_HANDLED;
 	}
 	
@@ -419,7 +419,7 @@ public cmd_start_game_mode(id, level, cid)
 	// Invalid game mode id
 	if (!(0 <= game_mode_id < zp_gamemodes_get_count()))
 	{
-		client_print(id, print_console, "[ZP] %L (%d).", id, "INVALID_GAME_MODE", game_mode_id)
+		client_print(id, print_console, "%s %L (%d).", zp_ze_on() ? "[ZE]" : "[ZP]", id, "INVALID_GAME_MODE", game_mode_id)
 		return PLUGIN_HANDLED;
 	}
 	

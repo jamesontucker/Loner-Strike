@@ -1990,6 +1990,7 @@ LSC_AB_NEXT = 次へ
 LSC_AB_CLOSE = 閉じる
 LSC_NO_ABILITIES = 今使えるアビリティはありません。
 LSC_ZP_OWNS = ここではZombie Plagueがクラスを決めます：専用のクラスメニューを使ってください。
+LSC_ZE_OWNS = ここではZombie Escapeがクラスを決めます：専用のクラスメニューを使ってください。
 CP_CLASS_ONLY = 専用：%s
 CP_CLASS_NONE = このサーバーではクラスがオフです。
 CP_CLASS_CHANGER_HINT = クラス変更：USEでクラスを変える

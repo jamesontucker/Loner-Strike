@@ -1990,6 +1990,7 @@ LSC_AB_NEXT = More
 LSC_AB_CLOSE = Close
 LSC_NO_ABILITIES = You have no abilities to use right now.
 LSC_ZP_OWNS = Zombie Plague picks your class here: its own class menu.
+LSC_ZE_OWNS = Zombie Escape picks your class here: its own class menu.
 CP_CLASS_ONLY = Only for: %s
 CP_CLASS_NONE = Classes aren't on in this server.
 CP_CLASS_CHANGER_HINT = Class changer: press USE to change your class

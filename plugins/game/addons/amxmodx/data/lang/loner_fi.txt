@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Lisää
 LSC_AB_CLOSE = Sulje
 LSC_NO_ABILITIES = Sinulla ei ole juuri nyt käytettäviä kykyjä.
 LSC_ZP_OWNS = Zombie Plague valitsee luokkasi täällä: sillä on oma luokkavalikkonsa.
+LSC_ZE_OWNS = Zombie Escape valitsee luokkasi täällä: sillä on oma luokkavalikkonsa.
 CP_CLASS_ONLY = Vain: %s
 CP_CLASS_NONE = Luokat eivät ole käytössä tällä palvelimella.
 CP_CLASS_CHANGER_HINT = Luokanvaihtaja: paina USE vaihtaaksesi luokkaa

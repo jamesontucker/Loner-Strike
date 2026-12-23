@@ -2066,6 +2066,7 @@ LSC_AB_NEXT = Další
 LSC_AB_CLOSE = Zavřít
 LSC_NO_ABILITIES = Teď nemáš žádné schopnosti k použití.
 LSC_ZP_OWNS = Třídu tady vybírá Zombie Plague: přes vlastní menu tříd.
+LSC_ZE_OWNS = Třídu tady vybírá Zombie Escape: přes vlastní menu tříd.
 CP_CLASS_ONLY = Jen pro: %s
 CP_CLASS_NONE = Třídy na tomhle serveru nejsou zapnuté.
 CP_CLASS_CHANGER_HINT = Změna třídy: stiskni USE a vyber jinou třídu
