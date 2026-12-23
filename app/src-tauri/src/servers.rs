@@ -5389,7 +5389,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             "reinstall" => {
                 let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
                 if e.remote.is_none() {
-                    return Err(crate::i18n::Msg::new("servers.reinstallLinuxOnly", "Reinstalling a server's files is for a server on a Linux machine. For this one, use Update server files.").en());
+                    return Err(crate::i18n::Msg::new("servers.reinstallLinuxOnly", "Reinstalling a server's files is for a server on a Linux machine. For this one, click Update next to Update Valve's server files on its Health tab.").en());
                 }
                 let res = Some(crate::setup_api::resources_for(&st2)?);
                 crate::setup_api::reinstall(&e, res).map(|job| json!({"ok": true, "job": job}))

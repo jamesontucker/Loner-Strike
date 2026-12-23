@@ -516,8 +516,8 @@ pub fn save_in(file: &Path, mut p: Profile, replace: bool) -> Result<Value, Stri
     if !valid_name(&p.name) {
         return Err(crate::i18n::Msg::new("tools.compileProfiles.badName", "A profile name is 1 to 40 letters, digits, spaces and - _ ( ) . , + '.").en());
     }
-    if builtin_named(&p.name).is_some() {
-        return Err(crate::i18n::Msg::new("tools.compileProfiles.builtinName", "Fast, Normal and Final are built in. Give your profile another name.").en());
+    if let Some(b) = builtin_named(&p.name) {
+        return Err(crate::i18n::Msg::new("tools.compileProfiles.builtinName", "{{name}} is a built-in profile. Give yours another name.").arg("name", builtin(b).name).en());
     }
     for s in Stage::ALL {
         let v = match s {
