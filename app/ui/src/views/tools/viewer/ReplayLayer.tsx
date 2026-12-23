@@ -24,6 +24,9 @@ export const TEAM_COLOUR: Record<number, string> = {
   },
 };
 const TRAIL = 15;
+/** How close Follow brings the camera: the distance in units (a player is 72 tall), and in the flat view the width shown */
+const FOLLOW_DIST = 700;
+const FOLLOW_SPAN = 1600;
 const unit = new THREE.BoxGeometry(1, 1, 1);
 
 export function ReplayLayer({ replay, trace, top }: { replay: Replay; trace: Trace | null; top: number }) {
@@ -115,9 +118,25 @@ export function ReplayLayer({ replay, trace, top }: { replay: Replay; trace: Tra
       controls.target.add(d);
       controls.update();
     } else if (controls) {
+      // starting to follow: come in close to the player. The camera's distance was whatever the
+      // view had (the whole map when the viewer opens), so keeping it left the player a dot far
+      // away. Keep the angle, bring it in to FOLLOW_DIST (or the flat view's zoom to FOLLOW_SPAN
+      // across); a closer view stays as it is, and scrolling zooms freely after
       const off = camera.position.clone().sub(controls.target);
+      // (the flat view keeps its height: only its zoom changes, below)
+      if (camera instanceof THREE.PerspectiveCamera) {
+        if (off.length() > FOLLOW_DIST) off.setLength(FOLLOW_DIST);
+        if (off.lengthSq() < 1) off.set(0, FOLLOW_DIST, 0);
+      }
       controls.target.copy(at);
       camera.position.copy(at).add(off);
+      if (camera instanceof THREE.OrthographicCamera) {
+        const span = (camera.right - camera.left) / camera.zoom;
+        if (span > FOLLOW_SPAN) {
+          camera.zoom = (camera.right - camera.left) / FOLLOW_SPAN;
+          camera.updateProjectionMatrix();
+        }
+      }
       controls.update();
     }
     followed.current = me.s.pos;
