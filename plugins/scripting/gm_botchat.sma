@@ -4642,6 +4642,12 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 	copy(g_PickCond, min(bar, charsmax(g_PickCond)), raw)
 	copy(text, len, raw[bar + 1])
 	trim(text)
+	// (a line with {said} only while a line is being said again: never said with the slot in it)
+	if (!cv_said_ok(text))
+	{
+		text[0] = 0
+		return false
+	}
 	copy(g_PickBase, charsmax(g_PickBase), text)
 	if (commit)
 		commit_line(id, text, g_PickCond)
@@ -4653,7 +4659,11 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 		g_AckNext = (g_AckNext + 1) % sizeof g_AckHash
 	}
 	fill_state(id, text, len)
-	cv_fill(text, len)
+	if (!cv_fill(text, len))
+	{
+		text[0] = 0
+		return false
+	}
 	return true
 }
 
@@ -26657,6 +26667,23 @@ public cmd_selftest()
 			}
 			mtok ? pass++ : fail++
 			server_print("[selftest] %s the modes' traits: site and buy talk only where they fit", mtok ? "PASS" : "FAIL")
+		}
+		// ({said}: filled only from a remembered line; with none the line is dropped, so the slot never reaches chat)
+		{
+			new keep[LANG_LINE], t1[LANG_LINE], t2[LANG_LINE], t3[LANG_LINE]
+			copy(keep, charsmax(keep), g_CvSaid)
+			g_CvSaid[0] = 0
+			copy(t1, charsmax(t1), "i said {said}")
+			new bool:none = !cv_fill(t1, charsmax(t1))
+			copy(t3, charsmax(t3), "nvm")
+			new bool:plain = cv_fill(t3, charsmax(t3)) && equal(t3, "nvm")
+			copy(g_CvSaid, charsmax(g_CvSaid), "rush b")
+			copy(t2, charsmax(t2), "i said {said}")
+			new bool:filled = cv_fill(t2, charsmax(t2)) && equal(t2, "i said rush b")
+			copy(g_CvSaid, charsmax(g_CvSaid), keep)
+			new bool:sok = none && plain && filled
+			sok ? pass++ : fail++
+			server_print("[selftest] %s {said}: dropped with no remembered line, filled with one (%s)", sok ? "PASS" : "FAIL", t2)
 		}
 		new bool:says = chat_gate("mode_say", "1 t at b", true, false) == GATE_ALL && chat_gate("mode_say", "hes long", true, true) == GATE_TEAM
 		says ? pass++ : fail++

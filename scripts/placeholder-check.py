@@ -8,7 +8,8 @@
 The slots each filler fills in are read from the code, not listed here:
   - gm_botchat: what pick_line (fill_state, fill_named_hobby) and task_say (fill, fill_persona,
     fill_memory) put in. The Locker room's own slots (gm_botchat_locker.inc lk_fill) only count in
-    [locker_*] sections, the only lines lk_fill sees.
+    [locker_*] sections, the only lines lk_fill sees; the slot a line said again gets
+    (gm_botchat_convo.inc cv_fill, "{said}") only in [r_repeat].
   - gm_careerfeel: the slots it puts in (dead_chat's "{n}", the clutcher).
 Sources checked:
   - plugins/configs/gamemodes/botchat*.ini and every language's botchat/<lang>/*.ini (inline choices
@@ -75,6 +76,8 @@ def fillers():
         every |= filled_in(function_body(botchat, f))
     locker = filled_in(function_body(read(os.path.join(INC, "gm_botchat_locker.inc")), "lk_fill"))
     feel = filled_in(function_body(read(os.path.join(SCRIPTING, "gm_careerfeel.sma")), "dead_chat"))
+    global REPEAT
+    REPEAT = filled_in(function_body(read(os.path.join(INC, "gm_botchat_convo.inc")), "cv_fill"))
     return every, locker, feel
 
 
@@ -96,6 +99,10 @@ class Report:
         self.errors += 1
 
 
+# The slots gm_botchat_convo.inc cv_fill puts in, only in [r_repeat] (set by fillers())
+REPEAT = set()
+
+
 def check_botchat_file(path, every, locker, r, where_name=None):
     section = None
     name = where_name or os.path.relpath(path, ROOT)
@@ -112,7 +119,7 @@ def check_botchat_file(path, every, locker, r, where_name=None):
         # (a reply tag after ">" isn't said)
         text = text.split(">")[0]
         r.lines += 1
-        known = every | (locker if section and section.startswith("locker") else set())
+        known = every | (locker if section and section.startswith("locker") else set()) | (REPEAT if section == "r_repeat" else set())
         for slot in slots(text):
             if slot == "{":
                 r.err(f"{name}:{n}", f"[{section}] '{{{{' is no slot anyone fills: {s}")

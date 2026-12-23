@@ -308,11 +308,22 @@ bool:cv_again_heard(id, const msg[], to, bool:team, bool:typed)
 	return true
 }
 
-// {said} in [r_repeat]: the line being said again
-cv_fill(text[], len)
+// A line with {said} is usable only while a line is being said again (g_CvSaid set)
+bool:cv_said_ok(const text[])
 {
-	if (contain(text, "{said}") != -1 && g_CvSaid[0])
-		replace_string(text, len, "{said}", g_CvSaid)
+	return g_CvSaid[0] != 0 || contain(text, "{said}") == -1
+}
+
+// {said} in [r_repeat]: the line being said again. False when the line has {said} and no line is remembered to put
+// in (pick_line then drops it, so "{said}" never reaches chat or voice)
+bool:cv_fill(text[], len)
+{
+	if (contain(text, "{said}") == -1)
+		return true
+	if (!cv_said_ok(text))
+		return false
+	replace_string(text, len, "{said}", g_CvSaid)
+	return true
 }
 
 // ---- bots' own threads ---------------------------------------------------------------------
