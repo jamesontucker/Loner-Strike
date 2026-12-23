@@ -1,0 +1,1712 @@
+{
+ "langs": {
+  "lv": {
+   "name": "Latvian",
+   "whisper": "lv",
+   "how": "piper-vc",
+   "voices": [
+    {
+     "name": "lv_m17",
+     "sex": "m",
+     "age": 17,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Riga",
+     "en": "A man, about 17 years old, Latvian from Riga, speaking Latvian natively. Medium pitch, warm voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5001
+    },
+    {
+     "name": "lv_m19",
+     "sex": "m",
+     "age": 19,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian",
+     "en": "A man, about 19 years old, Latvian, speaking Latvian natively. Medium-low pitch, full voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5002
+    },
+    {
+     "name": "lv_m21",
+     "sex": "m",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Latgale",
+     "en": "A man, about 21 years old, Latvian from Latgale, speaking Latvian natively. Medium-low pitch, dry voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5003
+    },
+    {
+     "name": "lv_m23",
+     "sex": "m",
+     "age": 23,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Kurzeme",
+     "en": "A man, about 23 years old, Latvian from Kurzeme, speaking Latvian natively. Medium-low pitch, slightly nasal voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5004
+    },
+    {
+     "name": "lv_m25",
+     "sex": "m",
+     "age": 25,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Riga",
+     "en": "A man, about 25 years old, Latvian from Riga, speaking Latvian natively. Low pitch, clear voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5005
+    },
+    {
+     "name": "lv_m27",
+     "sex": "m",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian",
+     "en": "A man, about 27 years old, Latvian, speaking Latvian natively. Medium-low pitch, soft voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5006
+    },
+    {
+     "name": "lv_m29",
+     "sex": "m",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Latgale",
+     "en": "A man, about 29 years old, Latvian from Latgale, speaking Latvian natively. Medium-low pitch, clear voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5007
+    },
+    {
+     "name": "lv_m32",
+     "sex": "m",
+     "age": 32,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Kurzeme",
+     "en": "A man, about 32 years old, Latvian from Kurzeme, speaking Latvian natively. Medium-low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5008
+    },
+    {
+     "name": "lv_m35",
+     "sex": "m",
+     "age": 35,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Riga",
+     "en": "A man, about 35 years old, Latvian from Riga, speaking Latvian natively. Medium-low pitch, warm voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5009
+    },
+    {
+     "name": "lv_m38",
+     "sex": "m",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian",
+     "en": "A man, about 38 years old, Latvian, speaking Latvian natively. Medium-low pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5010
+    },
+    {
+     "name": "lv_m42",
+     "sex": "m",
+     "age": 42,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Latgale",
+     "en": "A man, about 42 years old, Latvian from Latgale, speaking Latvian natively. Low pitch, soft voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5011
+    },
+    {
+     "name": "lv_m46",
+     "sex": "m",
+     "age": 46,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Kurzeme",
+     "en": "A man, about 46 years old, Latvian from Kurzeme, speaking Latvian natively. Medium-low pitch, soft voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5012
+    },
+    {
+     "name": "lv_m51",
+     "sex": "m",
+     "age": 51,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Riga",
+     "en": "A man, about 51 years old, Latvian from Riga, speaking Latvian natively. Low pitch, full voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5013
+    },
+    {
+     "name": "lv_m56",
+     "sex": "m",
+     "age": 56,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian",
+     "en": "A man, about 56 years old, Latvian, speaking Latvian natively. Low pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5014
+    },
+    {
+     "name": "lv_m33",
+     "sex": "m",
+     "age": 33,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Latgale",
+     "en": "A man, about 33 years old, Latvian from Latgale, speaking Latvian natively. Medium-low pitch, full voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5015
+    },
+    {
+     "name": "lv_f18",
+     "sex": "f",
+     "age": 18,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Kurzeme",
+     "en": "A woman, about 18 years old, Latvian from Kurzeme, speaking Latvian natively. Medium pitch, slightly nasal voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5016
+    },
+    {
+     "name": "lv_f21",
+     "sex": "f",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Riga",
+     "en": "A woman, about 21 years old, Latvian from Riga, speaking Latvian natively. Medium-low pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5017
+    },
+    {
+     "name": "lv_f24",
+     "sex": "f",
+     "age": 24,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian",
+     "en": "A woman, about 24 years old, Latvian, speaking Latvian natively. Medium pitch, full voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5018
+    },
+    {
+     "name": "lv_f27",
+     "sex": "f",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Latgale",
+     "en": "A woman, about 27 years old, Latvian from Latgale, speaking Latvian natively. Medium-low pitch, slightly nasal voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5019
+    },
+    {
+     "name": "lv_f30",
+     "sex": "f",
+     "age": 30,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Kurzeme",
+     "en": "A woman, about 30 years old, Latvian from Kurzeme, speaking Latvian natively. Medium-low pitch, warm voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5020
+    },
+    {
+     "name": "lv_f34",
+     "sex": "f",
+     "age": 34,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Riga",
+     "en": "A woman, about 34 years old, Latvian from Riga, speaking Latvian natively. Low pitch, slightly nasal voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5021
+    },
+    {
+     "name": "lv_f38",
+     "sex": "f",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian",
+     "en": "A woman, about 38 years old, Latvian, speaking Latvian natively. Medium-low pitch, slightly raspy voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5022
+    },
+    {
+     "name": "lv_f43",
+     "sex": "f",
+     "age": 43,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Latgale",
+     "en": "A woman, about 43 years old, Latvian from Latgale, speaking Latvian natively. Low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5023
+    },
+    {
+     "name": "lv_f48",
+     "sex": "f",
+     "age": 48,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Kurzeme",
+     "en": "A woman, about 48 years old, Latvian from Kurzeme, speaking Latvian natively. Medium-low pitch, clear voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5024
+    },
+    {
+     "name": "lv_f54",
+     "sex": "f",
+     "age": 54,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian from Riga",
+     "en": "A woman, about 54 years old, Latvian from Riga, speaking Latvian natively. Medium pitch, slightly raspy voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5025
+    },
+    {
+     "name": "lv_f29",
+     "sex": "f",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Latvian",
+     "en": "A woman, about 29 years old, Latvian, speaking Latvian natively. Medium pitch, warm voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5026
+    },
+    {
+     "name": "lv_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Latvian from Latgale",
+     "en": "A boy, about 12 years old, Latvian from Latgale, speaking Latvian natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5027
+    },
+    {
+     "name": "lv_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Latvian from Kurzeme",
+     "en": "A boy, about 13 years old, Latvian from Kurzeme, speaking Latvian natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5028
+    },
+    {
+     "name": "lv_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Latvian from Riga",
+     "en": "A boy, about 13 years old, Latvian from Riga, speaking Latvian natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5029
+    },
+    {
+     "name": "lv_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Latvian",
+     "en": "A boy, about 14 years old, Latvian, speaking Latvian natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5030
+    },
+    {
+     "name": "lv_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "kind": "settling",
+     "place": "Latvian from Latgale",
+     "en": "A boy, about 15 years old, Latvian from Latgale, speaking Latvian natively. His voice has nearly broken: lower than a child's but still a little light and thin. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5031
+    },
+    {
+     "name": "lv_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Latvian from Kurzeme",
+     "en": "A girl, about 12 years old, Latvian from Kurzeme, speaking Latvian natively. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5032
+    },
+    {
+     "name": "lv_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Latvian from Riga",
+     "en": "A girl, about 13 years old, Latvian from Riga, speaking Latvian natively. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5033
+    },
+    {
+     "name": "lv_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "kind": "gunsteady",
+     "place": "Latvian",
+     "en": "A girl, about 14 years old, Latvian, speaking Latvian natively. A young teen girl's voice: light, medium-high pitch, a little unsteady. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5034
+    },
+    {
+     "name": "lv_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Latvian from Latgale",
+     "en": "A girl, about 15 years old, Latvian from Latgale, speaking Latvian natively. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5035
+    },
+    {
+     "name": "lv_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Latvian from Kurzeme",
+     "en": "A very old man, about 76 years old, Latvian from Kurzeme, speaking Latvian natively. Medium-low pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5036
+    },
+    {
+     "name": "lv_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Latvian from Riga",
+     "en": "A very old man, about 80 years old, Latvian from Riga, speaking Latvian natively. Low pitch, rough and gravelly voice. Gruff, dry, relaxed pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5037
+    },
+    {
+     "name": "lv_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Latvian",
+     "en": "A very old man, about 84 years old, Latvian, speaking Latvian natively. Medium-low pitch, still clear and firm for his age voice. Calm and measured, medium pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5038
+    },
+    {
+     "name": "lv_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Latvian from Latgale",
+     "en": "A very old man, about 88 years old, Latvian from Latgale, speaking Latvian natively. Low pitch, creaky and dry voice. Slow and deliberate, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5039
+    },
+    {
+     "name": "lv_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Latvian from Kurzeme",
+     "en": "A very old woman, about 77 years old, Latvian from Kurzeme, speaking Latvian natively. Medium pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5040
+    },
+    {
+     "name": "lv_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Latvian from Riga",
+     "en": "A very old woman, about 82 years old, Latvian from Riga, speaking Latvian natively. Medium-low pitch, still clear and firm for her age voice. Calm and measured, medium pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5041
+    },
+    {
+     "name": "lv_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Latvian",
+     "en": "A very old woman, about 87 years old, Latvian, speaking Latvian natively. Medium-low pitch, creaky and dry voice. Gruff, dry, relaxed pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5042
+    }
+   ]
+  },
+  "pl": {
+   "name": "Polish",
+   "whisper": "pl",
+   "how": "voxcpm",
+   "voices": [
+    {
+     "name": "pl_m17",
+     "sex": "m",
+     "age": 17,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Warsaw",
+     "en": "A man, about 17 years old, Polish from Warsaw, speaking Polish natively. Medium-low pitch, clear voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5101
+    },
+    {
+     "name": "pl_m19",
+     "sex": "m",
+     "age": 19,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish",
+     "en": "A man, about 19 years old, Polish, speaking Polish natively. Medium-low pitch, dry voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5102
+    },
+    {
+     "name": "pl_m21",
+     "sex": "m",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Silesia",
+     "en": "A man, about 21 years old, Polish from Silesia, speaking Polish natively. Medium pitch, warm voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5103
+    },
+    {
+     "name": "pl_m23",
+     "sex": "m",
+     "age": 23,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Kraków",
+     "en": "A man, about 23 years old, Polish from Kraków, speaking Polish natively. Medium-low pitch, clear voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5104
+    },
+    {
+     "name": "pl_m25",
+     "sex": "m",
+     "age": 25,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Gdańsk",
+     "en": "A man, about 25 years old, Polish from Gdańsk, speaking Polish natively. Low pitch, slightly nasal voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5105
+    },
+    {
+     "name": "pl_m27",
+     "sex": "m",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Warsaw",
+     "en": "A man, about 27 years old, Polish from Warsaw, speaking Polish natively. Medium-low pitch, soft voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5106
+    },
+    {
+     "name": "pl_m29",
+     "sex": "m",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish",
+     "en": "A man, about 29 years old, Polish, speaking Polish natively. Low pitch, dry voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5107
+    },
+    {
+     "name": "pl_m32",
+     "sex": "m",
+     "age": 32,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Silesia",
+     "en": "A man, about 32 years old, Polish from Silesia, speaking Polish natively. Medium-low pitch, slightly raspy voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5108
+    },
+    {
+     "name": "pl_m35",
+     "sex": "m",
+     "age": 35,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Kraków",
+     "en": "A man, about 35 years old, Polish from Kraków, speaking Polish natively. Medium-low pitch, clear voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5109
+    },
+    {
+     "name": "pl_m38",
+     "sex": "m",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Gdańsk",
+     "en": "A man, about 38 years old, Polish from Gdańsk, speaking Polish natively. Medium-low pitch, soft voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5110
+    },
+    {
+     "name": "pl_m42",
+     "sex": "m",
+     "age": 42,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Warsaw",
+     "en": "A man, about 42 years old, Polish from Warsaw, speaking Polish natively. Medium-low pitch, full voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5111
+    },
+    {
+     "name": "pl_m46",
+     "sex": "m",
+     "age": 46,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish",
+     "en": "A man, about 46 years old, Polish, speaking Polish natively. Low pitch, full voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5112
+    },
+    {
+     "name": "pl_m51",
+     "sex": "m",
+     "age": 51,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Silesia",
+     "en": "A man, about 51 years old, Polish from Silesia, speaking Polish natively. Low pitch, clear voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5113
+    },
+    {
+     "name": "pl_m56",
+     "sex": "m",
+     "age": 56,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Kraków",
+     "en": "A man, about 56 years old, Polish from Kraków, speaking Polish natively. Low pitch, warm voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5114
+    },
+    {
+     "name": "pl_m33",
+     "sex": "m",
+     "age": 33,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Gdańsk",
+     "en": "A man, about 33 years old, Polish from Gdańsk, speaking Polish natively. Medium-low pitch, warm voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5115
+    },
+    {
+     "name": "pl_f18",
+     "sex": "f",
+     "age": 18,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Warsaw",
+     "en": "A woman, about 18 years old, Polish from Warsaw, speaking Polish natively. Medium pitch, clear voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5116
+    },
+    {
+     "name": "pl_f21",
+     "sex": "f",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish",
+     "en": "A woman, about 21 years old, Polish, speaking Polish natively. Medium pitch, slightly hoarse voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5117
+    },
+    {
+     "name": "pl_f24",
+     "sex": "f",
+     "age": 24,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Silesia",
+     "en": "A woman, about 24 years old, Polish from Silesia, speaking Polish natively. Medium pitch, a little breathy voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5118
+    },
+    {
+     "name": "pl_f27",
+     "sex": "f",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Kraków",
+     "en": "A woman, about 27 years old, Polish from Kraków, speaking Polish natively. Medium-low pitch, clear voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5119
+    },
+    {
+     "name": "pl_f30",
+     "sex": "f",
+     "age": 30,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Gdańsk",
+     "en": "A woman, about 30 years old, Polish from Gdańsk, speaking Polish natively. Medium pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5120
+    },
+    {
+     "name": "pl_f34",
+     "sex": "f",
+     "age": 34,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Warsaw",
+     "en": "A woman, about 34 years old, Polish from Warsaw, speaking Polish natively. Medium-low pitch, a little breathy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5121
+    },
+    {
+     "name": "pl_f38",
+     "sex": "f",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish",
+     "en": "A woman, about 38 years old, Polish, speaking Polish natively. Medium pitch, full voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5122
+    },
+    {
+     "name": "pl_f43",
+     "sex": "f",
+     "age": 43,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Silesia",
+     "en": "A woman, about 43 years old, Polish from Silesia, speaking Polish natively. Low pitch, warm voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5123
+    },
+    {
+     "name": "pl_f48",
+     "sex": "f",
+     "age": 48,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Kraków",
+     "en": "A woman, about 48 years old, Polish from Kraków, speaking Polish natively. Medium-low pitch, soft voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5124
+    },
+    {
+     "name": "pl_f54",
+     "sex": "f",
+     "age": 54,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Gdańsk",
+     "en": "A woman, about 54 years old, Polish from Gdańsk, speaking Polish natively. Medium-low pitch, slightly raspy voice. Slightly fast pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5125
+    },
+    {
+     "name": "pl_f29",
+     "sex": "f",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Polish from Warsaw",
+     "en": "A woman, about 29 years old, Polish from Warsaw, speaking Polish natively. Medium pitch, a little breathy voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5126
+    },
+    {
+     "name": "pl_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Polish",
+     "en": "A boy, about 12 years old, Polish, speaking Polish natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5127
+    },
+    {
+     "name": "pl_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Polish from Silesia",
+     "en": "A boy, about 13 years old, Polish from Silesia, speaking Polish natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5128
+    },
+    {
+     "name": "pl_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Polish from Kraków",
+     "en": "A boy, about 13 years old, Polish from Kraków, speaking Polish natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5129
+    },
+    {
+     "name": "pl_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Polish from Gdańsk",
+     "en": "A boy, about 14 years old, Polish from Gdańsk, speaking Polish natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5130
+    },
+    {
+     "name": "pl_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "kind": "settling",
+     "place": "Polish from Warsaw",
+     "en": "A boy, about 15 years old, Polish from Warsaw, speaking Polish natively. His voice has nearly broken: lower than a child's but still a little light and thin. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5131
+    },
+    {
+     "name": "pl_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Polish",
+     "en": "A girl, about 12 years old, Polish, speaking Polish natively. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5132
+    },
+    {
+     "name": "pl_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Polish from Silesia",
+     "en": "A girl, about 13 years old, Polish from Silesia, speaking Polish natively. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5133
+    },
+    {
+     "name": "pl_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "kind": "gunsteady",
+     "place": "Polish from Kraków",
+     "en": "A girl, about 14 years old, Polish from Kraków, speaking Polish natively. A young teen girl's voice: light, medium-high pitch, a little unsteady. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5134
+    },
+    {
+     "name": "pl_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Polish from Gdańsk",
+     "en": "A girl, about 15 years old, Polish from Gdańsk, speaking Polish natively. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5135
+    },
+    {
+     "name": "pl_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Polish from Warsaw",
+     "en": "A very old man, about 76 years old, Polish from Warsaw, speaking Polish natively. Medium-low pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5136
+    },
+    {
+     "name": "pl_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Polish",
+     "en": "A very old man, about 80 years old, Polish, speaking Polish natively. Low pitch, rough and gravelly voice. Gruff, dry, relaxed pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5137
+    },
+    {
+     "name": "pl_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Polish from Silesia",
+     "en": "A very old man, about 84 years old, Polish from Silesia, speaking Polish natively. Medium-low pitch, still clear and firm for his age voice. Calm and measured, medium pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5138
+    },
+    {
+     "name": "pl_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Polish from Kraków",
+     "en": "A very old man, about 88 years old, Polish from Kraków, speaking Polish natively. Low pitch, creaky and dry voice. Slow and deliberate, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5139
+    },
+    {
+     "name": "pl_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Polish from Gdańsk",
+     "en": "A very old woman, about 77 years old, Polish from Gdańsk, speaking Polish natively. Medium pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5140
+    },
+    {
+     "name": "pl_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Polish from Warsaw",
+     "en": "A very old woman, about 82 years old, Polish from Warsaw, speaking Polish natively. Medium-low pitch, still clear and firm for her age voice. Calm and measured, medium pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5141
+    },
+    {
+     "name": "pl_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Polish",
+     "en": "A very old woman, about 87 years old, Polish, speaking Polish natively. Medium-low pitch, creaky and dry voice. Gruff, dry, relaxed pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5142
+    }
+   ]
+  },
+  "tr": {
+   "name": "Turkish",
+   "whisper": "tr",
+   "how": "voxcpm",
+   "voices": [
+    {
+     "name": "tr_m17",
+     "sex": "m",
+     "age": 17,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Istanbul",
+     "en": "A man, about 17 years old, Turkish from Istanbul, speaking Turkish natively. Medium-low pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5201
+    },
+    {
+     "name": "tr_m19",
+     "sex": "m",
+     "age": 19,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish",
+     "en": "A man, about 19 years old, Turkish, speaking Turkish natively. Medium-low pitch, soft voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5202
+    },
+    {
+     "name": "tr_m21",
+     "sex": "m",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Ankara",
+     "en": "A man, about 21 years old, Turkish from Ankara, speaking Turkish natively. Medium-low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5203
+    },
+    {
+     "name": "tr_m23",
+     "sex": "m",
+     "age": 23,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Izmir",
+     "en": "A man, about 23 years old, Turkish from Izmir, speaking Turkish natively. Low pitch, slightly raspy voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5204
+    },
+    {
+     "name": "tr_m25",
+     "sex": "m",
+     "age": 25,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A man, about 25 years old, Turkish from the Black Sea coast, speaking Turkish natively. Medium-low pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5205
+    },
+    {
+     "name": "tr_m27",
+     "sex": "m",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Istanbul",
+     "en": "A man, about 27 years old, Turkish from Istanbul, speaking Turkish natively. Low pitch, full voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5206
+    },
+    {
+     "name": "tr_m29",
+     "sex": "m",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish",
+     "en": "A man, about 29 years old, Turkish, speaking Turkish natively. Medium-low pitch, clear voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5207
+    },
+    {
+     "name": "tr_m32",
+     "sex": "m",
+     "age": 32,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Ankara",
+     "en": "A man, about 32 years old, Turkish from Ankara, speaking Turkish natively. Medium-low pitch, warm voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5208
+    },
+    {
+     "name": "tr_m35",
+     "sex": "m",
+     "age": 35,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Izmir",
+     "en": "A man, about 35 years old, Turkish from Izmir, speaking Turkish natively. Medium-low pitch, full voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5209
+    },
+    {
+     "name": "tr_m38",
+     "sex": "m",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A man, about 38 years old, Turkish from the Black Sea coast, speaking Turkish natively. Medium-low pitch, dry voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5210
+    },
+    {
+     "name": "tr_m42",
+     "sex": "m",
+     "age": 42,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Istanbul",
+     "en": "A man, about 42 years old, Turkish from Istanbul, speaking Turkish natively. Medium-low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5211
+    },
+    {
+     "name": "tr_m46",
+     "sex": "m",
+     "age": 46,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish",
+     "en": "A man, about 46 years old, Turkish, speaking Turkish natively. Low pitch, dry voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5212
+    },
+    {
+     "name": "tr_m51",
+     "sex": "m",
+     "age": 51,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Ankara",
+     "en": "A man, about 51 years old, Turkish from Ankara, speaking Turkish natively. Low pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5213
+    },
+    {
+     "name": "tr_m56",
+     "sex": "m",
+     "age": 56,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Izmir",
+     "en": "A man, about 56 years old, Turkish from Izmir, speaking Turkish natively. Low pitch, warm voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5214
+    },
+    {
+     "name": "tr_m33",
+     "sex": "m",
+     "age": 33,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A man, about 33 years old, Turkish from the Black Sea coast, speaking Turkish natively. Low pitch, soft voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5215
+    },
+    {
+     "name": "tr_f18",
+     "sex": "f",
+     "age": 18,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Istanbul",
+     "en": "A woman, about 18 years old, Turkish from Istanbul, speaking Turkish natively. Medium-low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5216
+    },
+    {
+     "name": "tr_f21",
+     "sex": "f",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish",
+     "en": "A woman, about 21 years old, Turkish, speaking Turkish natively. Medium-low pitch, dry voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5217
+    },
+    {
+     "name": "tr_f24",
+     "sex": "f",
+     "age": 24,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Ankara",
+     "en": "A woman, about 24 years old, Turkish from Ankara, speaking Turkish natively. Medium pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5218
+    },
+    {
+     "name": "tr_f27",
+     "sex": "f",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Izmir",
+     "en": "A woman, about 27 years old, Turkish from Izmir, speaking Turkish natively. Medium pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5219
+    },
+    {
+     "name": "tr_f30",
+     "sex": "f",
+     "age": 30,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A woman, about 30 years old, Turkish from the Black Sea coast, speaking Turkish natively. Medium pitch, bright voice. Slightly fast pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5220
+    },
+    {
+     "name": "tr_f34",
+     "sex": "f",
+     "age": 34,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Istanbul",
+     "en": "A woman, about 34 years old, Turkish from Istanbul, speaking Turkish natively. Medium-low pitch, bright voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5221
+    },
+    {
+     "name": "tr_f38",
+     "sex": "f",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish",
+     "en": "A woman, about 38 years old, Turkish, speaking Turkish natively. Medium-low pitch, warm voice. Slightly fast pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5222
+    },
+    {
+     "name": "tr_f43",
+     "sex": "f",
+     "age": 43,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Ankara",
+     "en": "A woman, about 43 years old, Turkish from Ankara, speaking Turkish natively. Medium pitch, warm voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5223
+    },
+    {
+     "name": "tr_f48",
+     "sex": "f",
+     "age": 48,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Izmir",
+     "en": "A woman, about 48 years old, Turkish from Izmir, speaking Turkish natively. Medium pitch, slightly raspy voice. Slightly fast pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5224
+    },
+    {
+     "name": "tr_f54",
+     "sex": "f",
+     "age": 54,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A woman, about 54 years old, Turkish from the Black Sea coast, speaking Turkish natively. Medium-low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5225
+    },
+    {
+     "name": "tr_f29",
+     "sex": "f",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Turkish from Istanbul",
+     "en": "A woman, about 29 years old, Turkish from Istanbul, speaking Turkish natively. Medium pitch, warm voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5226
+    },
+    {
+     "name": "tr_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Turkish",
+     "en": "A boy, about 12 years old, Turkish, speaking Turkish natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5227
+    },
+    {
+     "name": "tr_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Turkish from Ankara",
+     "en": "A boy, about 13 years old, Turkish from Ankara, speaking Turkish natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5228
+    },
+    {
+     "name": "tr_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Turkish from Izmir",
+     "en": "A boy, about 13 years old, Turkish from Izmir, speaking Turkish natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5229
+    },
+    {
+     "name": "tr_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A boy, about 14 years old, Turkish from the Black Sea coast, speaking Turkish natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5230
+    },
+    {
+     "name": "tr_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "kind": "settling",
+     "place": "Turkish from Istanbul",
+     "en": "A boy, about 15 years old, Turkish from Istanbul, speaking Turkish natively. His voice has nearly broken: lower than a child's but still a little light and thin. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5231
+    },
+    {
+     "name": "tr_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Turkish",
+     "en": "A girl, about 12 years old, Turkish, speaking Turkish natively. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5232
+    },
+    {
+     "name": "tr_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Turkish from Ankara",
+     "en": "A girl, about 13 years old, Turkish from Ankara, speaking Turkish natively. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5233
+    },
+    {
+     "name": "tr_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "kind": "gunsteady",
+     "place": "Turkish from Izmir",
+     "en": "A girl, about 14 years old, Turkish from Izmir, speaking Turkish natively. A young teen girl's voice: light, medium-high pitch, a little unsteady. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5234
+    },
+    {
+     "name": "tr_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A girl, about 15 years old, Turkish from the Black Sea coast, speaking Turkish natively. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5235
+    },
+    {
+     "name": "tr_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Turkish from Istanbul",
+     "en": "A very old man, about 76 years old, Turkish from Istanbul, speaking Turkish natively. Medium-low pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5236
+    },
+    {
+     "name": "tr_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Turkish",
+     "en": "A very old man, about 80 years old, Turkish, speaking Turkish natively. Low pitch, rough and gravelly voice. Gruff, dry, relaxed pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5237
+    },
+    {
+     "name": "tr_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Turkish from Ankara",
+     "en": "A very old man, about 84 years old, Turkish from Ankara, speaking Turkish natively. Medium-low pitch, still clear and firm for his age voice. Calm and measured, medium pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5238
+    },
+    {
+     "name": "tr_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Turkish from Izmir",
+     "en": "A very old man, about 88 years old, Turkish from Izmir, speaking Turkish natively. Low pitch, creaky and dry voice. Slow and deliberate, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5239
+    },
+    {
+     "name": "tr_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Turkish from the Black Sea coast",
+     "en": "A very old woman, about 77 years old, Turkish from the Black Sea coast, speaking Turkish natively. Medium pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5240
+    },
+    {
+     "name": "tr_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Turkish from Istanbul",
+     "en": "A very old woman, about 82 years old, Turkish from Istanbul, speaking Turkish natively. Medium-low pitch, still clear and firm for her age voice. Calm and measured, medium pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5241
+    },
+    {
+     "name": "tr_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Turkish",
+     "en": "A very old woman, about 87 years old, Turkish, speaking Turkish natively. Medium-low pitch, creaky and dry voice. Gruff, dry, relaxed pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5242
+    }
+   ]
+  },
+  "uk": {
+   "name": "Ukrainian",
+   "whisper": "uk",
+   "how": "piper-vc",
+   "voices": [
+    {
+     "name": "uk_m17",
+     "sex": "m",
+     "age": 17,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kyiv",
+     "en": "A man, about 17 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Medium pitch, full voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5301
+    },
+    {
+     "name": "uk_m19",
+     "sex": "m",
+     "age": 19,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian",
+     "en": "A man, about 19 years old, Ukrainian, speaking Ukrainian natively. Medium-low pitch, slightly nasal voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5302
+    },
+    {
+     "name": "uk_m21",
+     "sex": "m",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Lviv",
+     "en": "A man, about 21 years old, Ukrainian from Lviv, speaking Ukrainian natively. Medium pitch, slightly raspy voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5303
+    },
+    {
+     "name": "uk_m23",
+     "sex": "m",
+     "age": 23,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A man, about 23 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. Low pitch, full voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5304
+    },
+    {
+     "name": "uk_m25",
+     "sex": "m",
+     "age": 25,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Odesa",
+     "en": "A man, about 25 years old, Ukrainian from Odesa, speaking Ukrainian natively. Low pitch, dry voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5305
+    },
+    {
+     "name": "uk_m27",
+     "sex": "m",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kyiv",
+     "en": "A man, about 27 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Low pitch, soft voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5306
+    },
+    {
+     "name": "uk_m29",
+     "sex": "m",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian",
+     "en": "A man, about 29 years old, Ukrainian, speaking Ukrainian natively. Medium-low pitch, dry voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5307
+    },
+    {
+     "name": "uk_m32",
+     "sex": "m",
+     "age": 32,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Lviv",
+     "en": "A man, about 32 years old, Ukrainian from Lviv, speaking Ukrainian natively. Low pitch, soft voice. Slightly fast pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5308
+    },
+    {
+     "name": "uk_m35",
+     "sex": "m",
+     "age": 35,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A man, about 35 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. Low pitch, warm voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5309
+    },
+    {
+     "name": "uk_m38",
+     "sex": "m",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Odesa",
+     "en": "A man, about 38 years old, Ukrainian from Odesa, speaking Ukrainian natively. Low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5310
+    },
+    {
+     "name": "uk_m42",
+     "sex": "m",
+     "age": 42,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kyiv",
+     "en": "A man, about 42 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Low pitch, slightly nasal voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5311
+    },
+    {
+     "name": "uk_m46",
+     "sex": "m",
+     "age": 46,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian",
+     "en": "A man, about 46 years old, Ukrainian, speaking Ukrainian natively. Low pitch, warm voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5312
+    },
+    {
+     "name": "uk_m51",
+     "sex": "m",
+     "age": 51,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Lviv",
+     "en": "A man, about 51 years old, Ukrainian from Lviv, speaking Ukrainian natively. Medium-low pitch, dry voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5313
+    },
+    {
+     "name": "uk_m56",
+     "sex": "m",
+     "age": 56,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A man, about 56 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. Low pitch, slightly hoarse voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5314
+    },
+    {
+     "name": "uk_m33",
+     "sex": "m",
+     "age": 33,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Odesa",
+     "en": "A man, about 33 years old, Ukrainian from Odesa, speaking Ukrainian natively. Medium-low pitch, slightly raspy voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5315
+    },
+    {
+     "name": "uk_f18",
+     "sex": "f",
+     "age": 18,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kyiv",
+     "en": "A woman, about 18 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Medium pitch, soft voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5316
+    },
+    {
+     "name": "uk_f21",
+     "sex": "f",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian",
+     "en": "A woman, about 21 years old, Ukrainian, speaking Ukrainian natively. Medium pitch, slightly nasal voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5317
+    },
+    {
+     "name": "uk_f24",
+     "sex": "f",
+     "age": 24,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Lviv",
+     "en": "A woman, about 24 years old, Ukrainian from Lviv, speaking Ukrainian natively. Medium pitch, dry voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5318
+    },
+    {
+     "name": "uk_f27",
+     "sex": "f",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A woman, about 27 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. Medium-low pitch, bright voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5319
+    },
+    {
+     "name": "uk_f30",
+     "sex": "f",
+     "age": 30,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Odesa",
+     "en": "A woman, about 30 years old, Ukrainian from Odesa, speaking Ukrainian natively. Medium-low pitch, dry voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5320
+    },
+    {
+     "name": "uk_f34",
+     "sex": "f",
+     "age": 34,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kyiv",
+     "en": "A woman, about 34 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Medium-low pitch, warm voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5321
+    },
+    {
+     "name": "uk_f38",
+     "sex": "f",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian",
+     "en": "A woman, about 38 years old, Ukrainian, speaking Ukrainian natively. Medium-low pitch, soft voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5322
+    },
+    {
+     "name": "uk_f43",
+     "sex": "f",
+     "age": 43,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Lviv",
+     "en": "A woman, about 43 years old, Ukrainian from Lviv, speaking Ukrainian natively. Medium pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5323
+    },
+    {
+     "name": "uk_f48",
+     "sex": "f",
+     "age": 48,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A woman, about 48 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. Medium pitch, bright voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5324
+    },
+    {
+     "name": "uk_f54",
+     "sex": "f",
+     "age": 54,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Odesa",
+     "en": "A woman, about 54 years old, Ukrainian from Odesa, speaking Ukrainian natively. Low pitch, slightly nasal voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5325
+    },
+    {
+     "name": "uk_f29",
+     "sex": "f",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Ukrainian from Kyiv",
+     "en": "A woman, about 29 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Medium pitch, clear voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5326
+    },
+    {
+     "name": "uk_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Ukrainian",
+     "en": "A boy, about 12 years old, Ukrainian, speaking Ukrainian natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5327
+    },
+    {
+     "name": "uk_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Ukrainian from Lviv",
+     "en": "A boy, about 13 years old, Ukrainian from Lviv, speaking Ukrainian natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5328
+    },
+    {
+     "name": "uk_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A boy, about 13 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5329
+    },
+    {
+     "name": "uk_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Ukrainian from Odesa",
+     "en": "A boy, about 14 years old, Ukrainian from Odesa, speaking Ukrainian natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5330
+    },
+    {
+     "name": "uk_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "kind": "settling",
+     "place": "Ukrainian from Kyiv",
+     "en": "A boy, about 15 years old, Ukrainian from Kyiv, speaking Ukrainian natively. His voice has nearly broken: lower than a child's but still a little light and thin. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5331
+    },
+    {
+     "name": "uk_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Ukrainian",
+     "en": "A girl, about 12 years old, Ukrainian, speaking Ukrainian natively. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5332
+    },
+    {
+     "name": "uk_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Ukrainian from Lviv",
+     "en": "A girl, about 13 years old, Ukrainian from Lviv, speaking Ukrainian natively. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5333
+    },
+    {
+     "name": "uk_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "kind": "gunsteady",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A girl, about 14 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. A young teen girl's voice: light, medium-high pitch, a little unsteady. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5334
+    },
+    {
+     "name": "uk_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Ukrainian from Odesa",
+     "en": "A girl, about 15 years old, Ukrainian from Odesa, speaking Ukrainian natively. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 5335
+    },
+    {
+     "name": "uk_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Ukrainian from Kyiv",
+     "en": "A very old man, about 76 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Medium-low pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5336
+    },
+    {
+     "name": "uk_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Ukrainian",
+     "en": "A very old man, about 80 years old, Ukrainian, speaking Ukrainian natively. Low pitch, rough and gravelly voice. Gruff, dry, relaxed pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5337
+    },
+    {
+     "name": "uk_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Ukrainian from Lviv",
+     "en": "A very old man, about 84 years old, Ukrainian from Lviv, speaking Ukrainian natively. Medium-low pitch, still clear and firm for his age voice. Calm and measured, medium pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5338
+    },
+    {
+     "name": "uk_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Ukrainian from Kharkiv",
+     "en": "A very old man, about 88 years old, Ukrainian from Kharkiv, speaking Ukrainian natively. Low pitch, creaky and dry voice. Slow and deliberate, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 5339
+    },
+    {
+     "name": "uk_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Ukrainian from Odesa",
+     "en": "A very old woman, about 77 years old, Ukrainian from Odesa, speaking Ukrainian natively. Medium pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5340
+    },
+    {
+     "name": "uk_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Ukrainian from Kyiv",
+     "en": "A very old woman, about 82 years old, Ukrainian from Kyiv, speaking Ukrainian natively. Medium-low pitch, still clear and firm for her age voice. Calm and measured, medium pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5341
+    },
+    {
+     "name": "uk_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Ukrainian",
+     "en": "A very old woman, about 87 years old, Ukrainian, speaking Ukrainian natively. Medium-low pitch, creaky and dry voice. Gruff, dry, relaxed pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 5342
+    }
+   ]
+  }
+ }
+}
