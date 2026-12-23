@@ -3923,6 +3923,7 @@
     "bench": "Lavička",
     "benchEmpty": "Prázdná. Nikdo se nerozcvičuje.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Vysedávání zápasů hráče deptá: každý druhý zápas v řadě na lavičce stojí 1 morálky. Když si o to sám řekl, chybí nebo má ban, nepočítá se to, a hraní počítání vynuluje.",
     "banned": "Ban do konce sezóny {{season}} (obvinění z cheatování)",
     "form": {
       "hot": "v ráži",

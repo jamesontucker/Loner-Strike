@@ -3923,6 +3923,7 @@
     "bench": "Banco",
     "benchEmpty": "Vazio. Ninguém aquecendo.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Ficar de fora desgasta: a cada segunda partida seguida no banco, −1 de moral. Pedir pra sair, estar ausente ou banido não conta, e jogar zera a contagem.",
     "banned": "Banido pelo resto de {{season}} (acusação de cheat)",
     "form": {
       "hot": "pegando fogo",

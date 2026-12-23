@@ -158,26 +158,52 @@ pub fn after_night(c: &mut Career, night_kind: &str, o: &Outcome, asked_to_sit: 
     }
     // calling experience and chemistry from tonight's rounds (together.rs)
     super::together::after_night(c, o);
-    // sat out a match without asking: -1 every second one (a sixth man expects some nights off,
-    // not all of them)
+    // the bench: one rule (bench_after_match)
     if night_kind == "match" {
-        let played: Vec<String> = o.teams[0].iter().map(|l| l.id.clone()).collect();
-        for p in c.players.iter_mut().filter(|p| p.clan == me) {
-            if played.contains(&p.id) || asked_to_sit.contains(&p.id) {
-                p.extra.remove("satOut");
-                continue;
-            }
-            let n = p.extra.get("satOut").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
-            if n >= 2 {
-                p.morale = (p.morale - 1).clamp(-5, 5);
-                changes.push((p.id.clone(), "satOut", -1));
-                p.extra.remove("satOut");
-            } else {
-                p.extra.insert("satOut".into(), serde_json::json!(n));
-            }
-        }
+        bench_after_match(c, o, asked_to_sit, &mut changes);
     }
     changes
+}
+
+/// Matches in a row on the bench that cost a player 1 morale, each time his run reaches a multiple
+/// of it (a sixth man expects some nights off, not all of them)
+pub const BENCH_EVERY: u64 = 2;
+/// From this long a run, his line in #clan is the louder one
+pub const BENCH_LOUD: u64 = 4;
+
+/// The bench's one rule (review item 10: before, this one, -1 every second match sat out, and
+/// more.rs's, -1 every third league match, both hit the same player). A player of yours who sits
+/// out a match (league, cup or LAN) without asking adds one to his run (player extra "benchRun",
+/// which the Locker room deck reads too); every second match of the run costs him 1 morale, said in
+/// #clan (change "satOut", "benchRestless" from four on). Playing ends the run, and so does sitting
+/// out excused: asked to sit, away for real life, banned, or a co-op friend's player.
+fn bench_after_match(c: &mut Career, o: &Outcome, asked: &[String], changes: &mut Vec<(String, &'static str, i32)>) {
+    let me = c.clan.id.clone();
+    let played: Vec<String> = o.teams[0].iter().map(|l| l.id.clone()).collect();
+    let excused: Vec<String> = c
+        .players
+        .iter()
+        .filter(|p| p.clan == me)
+        .filter(|p| asked.contains(&p.id) || p.extra.contains_key("askedToSit") || super::life::away(c, p, "match") || super::accuse::banned(p) || super::coop::is_human(p))
+        .map(|p| p.id.clone())
+        .collect();
+    for p in c.players.iter_mut().filter(|p| p.clan == me) {
+        // (an older save's count from before is a number; a ringer's "satOut" is who he stood in
+        // for and stays: friends.rs)
+        if p.extra.get("satOut").is_some_and(|v| v.is_u64()) {
+            p.extra.remove("satOut");
+        }
+        if played.contains(&p.id) || excused.contains(&p.id) {
+            p.extra.remove("benchRun");
+            continue;
+        }
+        let run = p.extra.get("benchRun").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
+        p.extra.insert("benchRun".into(), serde_json::json!(run));
+        if run % BENCH_EVERY == 0 {
+            p.morale = (p.morale - 1).clamp(-5, 5);
+            changes.push((p.id.clone(), if run >= BENCH_LOUD { "benchRestless" } else { "satOut" }, -1));
+        }
+    }
 }
 
 /// Growth steps a year for a player who plays every night (a season of nights is about 300 rounds,
@@ -394,6 +420,44 @@ mod tests {
 
     fn line(id: &str, k: u32, d: u32, rounds: u32) -> Line {
         Line { id: id.into(), name: id.into(), k, d, rounds, bot: 1, ..Default::default() }
+    }
+
+    /// Review item 10: the bench's one rule. Six matches in a row sat out without asking cost 3
+    /// morale (every second one), not the 5 the two stacked rules took; the run is kept for the
+    /// deck; excused sitting ends it; a ringer's note of who he stood in for stays
+    #[test]
+    fn the_bench_has_one_rule() {
+        let mut c = super::super::new_career("c-bench", "cstrike", 1);
+        let mut o = Outcome { score: [16, 10], rounds: 26, ..Default::default() };
+        o.teams[0] = vec![line("leek", 18, 17, 26), line("nap", 18, 17, 26), line("celery", 18, 17, 26), line("squishy", 18, 17, 26), line("you", 20, 15, 26)];
+        c.player_mut("ethan").unwrap().morale = 0;
+        c.player_mut("leek").unwrap().extra.insert("satOut".into(), serde_json::json!("ethan"));
+        let mut said = vec![];
+        for _ in 0..6 {
+            let ch = after_night(&mut c, "match", &o, &[]);
+            said.extend(ch.into_iter().filter(|(id, _, _)| id == "ethan").map(|(_, w, by)| (w, by)));
+        }
+        assert_eq!(c.player("ethan").unwrap().morale, -3);
+        assert_eq!(said, vec![("satOut", -1), ("benchRestless", -1), ("benchRestless", -1)]);
+        assert_eq!(c.player("ethan").unwrap().extra["benchRun"], 6);
+        // a scrim doesn't count
+        after_night(&mut c, "scrim", &o, &[]);
+        assert_eq!(c.player("ethan").unwrap().extra["benchRun"], 6);
+        // asked to sit: the run ends, no cost
+        let ch = after_night(&mut c, "match", &o, &["ethan".to_string()]);
+        assert!(!ch.iter().any(|(id, _, _)| id == "ethan") && c.player("ethan").unwrap().extra.get("benchRun").is_none());
+        // banned: excused too
+        c.player_mut("ethan").unwrap().extra.insert("banned".into(), serde_json::json!({"season": c.season, "year": c.year}));
+        after_night(&mut c, "match", &o, &[]);
+        after_night(&mut c, "match", &o, &[]);
+        assert_eq!(c.player("ethan").unwrap().morale, -3);
+        // an older save's numeric count goes; the ringer's note stays
+        assert_eq!(c.player("leek").unwrap().extra["satOut"], "ethan");
+        c.player_mut("ethan").unwrap().extra.remove("banned");
+        c.player_mut("ethan").unwrap().extra.insert("satOut".into(), serde_json::json!(1));
+        after_night(&mut c, "match", &o, &[]);
+        assert!(c.player("ethan").unwrap().extra.get("satOut").is_none());
+        assert_eq!(c.player("ethan").unwrap().extra["benchRun"], 1);
     }
 
     #[test]

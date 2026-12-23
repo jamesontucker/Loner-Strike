@@ -502,6 +502,8 @@ export default function Team({ view, setView, openTab }: TabProps) {
       <section className="team-under">
         <div className="team-bench">
           <h2>{t("team2.bench")}</h2>
+          {/* (the bench's one rule: people.rs bench_after_match) */}
+          {bench.length > 0 && <p className="sm muted" data-bench-rule>{t("team2.benchRule")}</p>}
           <div className="row" role="group" aria-label={t("team2.bench")} onKeyDown={arrows}>
             {bench.length ? (
               bench.map((p) => {

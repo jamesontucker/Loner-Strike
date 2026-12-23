@@ -3875,6 +3875,7 @@
     "bench": "Banc",
     "benchEmpty": "Vide. Personne ne s'échauffe.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Regarder depuis le banc use un joueur : chaque deuxième match d'affilée sur le banc coûte 1 de moral. Demander à sortir, être absent ou banni ne compte pas, et jouer remet le compte à zéro.",
     "banned": "Banni pour le reste de {{season}} (accusation de triche)",
     "form": {
       "hot": "en feu",

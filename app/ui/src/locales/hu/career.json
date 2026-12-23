@@ -3875,6 +3875,7 @@
     "bench": "Kispad",
     "benchEmpty": "Üres. Senki nem melegít.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "A kispad megviseli a játékost: zsinórban minden második meccs a kispadon 1 morálba kerül. Ha ő kérte, távol van vagy bannolva van, nem számít, és ha játszik, újraindul a számolás.",
     "banned": "Bannolva {{season}} végéig (csalási vád)",
     "form": {
       "hot": "lángol",

@@ -3923,6 +3923,7 @@
     "bench": "Atsarginiai",
     "benchEmpty": "Tuščia. Niekas nesišildo.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Suolelis vargina žaidėją: kas antros rungtynės iš eilės ant suolelio kainuoja 1 nuotaikos. Jei pats paprašė, išvykęs ar turi baną, neskaičiuojama, o sužaidus skaičiuojama iš naujo.",
     "banned": "Banas iki {{season}} pabaigos (kaltinimas čitinimu)",
     "form": {
       "hot": "pagavo ritmą",

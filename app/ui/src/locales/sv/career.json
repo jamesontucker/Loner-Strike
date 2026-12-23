@@ -3875,6 +3875,7 @@
     "bench": "Bänken",
     "benchEmpty": "Tom. Ingen värmer upp.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Bänken tär på en spelare: varannan match i rad på bänken kostar 1 moral. Att själv be om vila, vara borta eller bannad räknas inte, och att spela börjar räkningen om.",
     "banned": "Bannad resten av {{season}} (fuskanklagelse)",
     "form": {
       "hot": "het",

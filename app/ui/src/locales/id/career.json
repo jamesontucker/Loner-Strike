@@ -3825,6 +3825,7 @@
     "bench": "Cadangan",
     "benchEmpty": "Kosong. Tidak ada yang lagi pemanasan.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Duduk di bangku cadangan bikin pemain jenuh: setiap pertandingan kedua berturut-turut di bangku cadangan memotong 1 moral. Minta istirahat sendiri, sedang pergi, atau di-ban tidak dihitung, dan bermain mengulang hitungannya.",
     "banned": "Di-ban sampai akhir {{season}} (tuduhan cheat)",
     "form": {
       "hot": "lagi panas",

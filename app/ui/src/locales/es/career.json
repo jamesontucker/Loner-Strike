@@ -3923,6 +3923,7 @@
     "bench": "Banco",
     "benchEmpty": "Vacío. Nadie está calentando.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Quedarse fuera desgasta: cada segundo partido seguido en el banco cuesta 1 de moral. Pedir descansar, estar ausente o con ban no cuenta, y jugar reinicia la cuenta.",
     "banned": "Ban el resto de {{season}} (acusación de trampa)",
     "form": {
       "hot": "en racha",

@@ -24,7 +24,8 @@ pub const OWN: &str = "own";
 /// Players besides you a clan needs before its first night
 pub const NEED: usize = 4;
 /// Players besides you a clan can have: eight members in all (you and four start, three on the
-/// bench; only five play a night, and a bench that rarely plays gets restless: more.rs)
+/// bench; only five play a night, and a bench that rarely plays gets restless: people.rs
+/// bench_after_match)
 pub const MAX: usize = 7;
 /// A Custom world career may keep a bigger roster
 pub const MAX_CUSTOM: usize = 11;

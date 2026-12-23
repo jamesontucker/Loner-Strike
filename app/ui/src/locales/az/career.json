@@ -3877,6 +3877,7 @@
     "bench": "Ehtiyat",
     "benchEmpty": "Boşdur. Heç kim isinmir.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Matçlarda oturmaq oyunçunu yorur: ehtiyatda ardıcıl hər ikinci matç 1 moral aparır. Oturmağı xahiş etmək, olmamaq və ya banda olmaq sayılmır, oynamaq isə sayı yenidən başladır.",
     "banned": "{{season}} sonunadək banda (çit iddiası)",
     "form": {
       "hot": "qızğın",

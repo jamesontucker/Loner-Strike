@@ -3874,6 +3874,7 @@
     "bench": "Vaihtopenkki",
     "benchEmpty": "Tyhjä. Kukaan ei lämmittele.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Penkillä istuminen kuluttaa: joka toinen peräkkäinen ottelu penkillä vie 1 moraalia. Jos hän itse pyysi, on poissa tai bännissä, se ei lasketa, ja pelaaminen aloittaa laskun alusta.",
     "banned": "Bännissä {{season}} loppuun (huijaussyytös)",
     "form": {
       "hot": "liekeissä",

@@ -3874,6 +3874,7 @@
     "bench": "Bank",
     "benchEmpty": "Leeg. Niemand loopt warm.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "De bank slijt een speler: elke tweede wedstrijd op rij op de bank kost 1 moraal. Zelf om rust vragen, afwezig of verbannen telt niet, en spelen begint de telling opnieuw.",
     "banned": "Verbannen voor de rest van {{season}} (cheatbeschuldiging)",
     "form": {
       "hot": "on fire",

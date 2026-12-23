@@ -3924,6 +3924,7 @@
     "bench": "Rezervă",
     "benchEmpty": "Goală. Nu se încălzește nimeni.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Banca îl macină pe jucător: fiecare al doilea meci la rând pe bancă costă 1 moral. Dacă a cerut el, lipsește sau are ban, nu se pune, iar jocul reia numărătoarea.",
     "banned": "Ban până la sfârșitul {{season}} (acuzație de trișat)",
     "form": {
       "hot": "în formă",

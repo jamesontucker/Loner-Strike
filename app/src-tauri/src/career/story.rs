@@ -159,6 +159,8 @@ pub fn grew(c: &mut Career, changes: &[(String, &'static str, i32)], night: &str
         let g = super::people::gender(p).to_string();
         match *what {
             "satOut" => say(c, "#clan", id, "irc.satOut", json!({}), night),
+            // (a long run on the bench: people.rs bench_after_match)
+            "benchRestless" => say(c, "#clan", id, "more.irc.benchRestless", json!({}), night),
             "slower" => say(c, "#clan", "*", "irc.grew.slower", json!({"name": name, "g": g}), night),
             "aim" | "reflexes" | "nerve" | "teamwork" | "utility" => say(c, "#clan", "*", &format!("irc.grew.{what}"), json!({"name": name, "g": g}), night),
             _ => {}

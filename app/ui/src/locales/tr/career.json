@@ -3825,6 +3825,7 @@
     "bench": "Yedek",
     "benchEmpty": "Boş. Isınan kimse yok.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Yedekte oturmak oyuncuyu yıpratır: yedekte üst üste her ikinci maç 1 morale mal olur. Kendisi isterse, yoksa ya da banlıysa sayılmaz, oynamak da sayımı sıfırlar.",
     "banned": "{{season}} sonuna kadar banlı (hile iddiası)",
     "form": {
       "hot": "alev alev",

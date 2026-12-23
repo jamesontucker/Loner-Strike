@@ -3874,6 +3874,7 @@
     "bench": "Pink",
     "benchEmpty": "Tühi. Keegi pole soojas.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Pingil istumine kurnab: iga teine järjestikune mäng pingil maksab 1 moraali. Kui ta ise palus, on ära või bännitud, see ei loe, ja mängimine alustab lugemist otsast.",
     "banned": "Bännitud {{season}} lõpuni (cheatimissüüdistus)",
     "form": {
       "hot": "tulises hoos",

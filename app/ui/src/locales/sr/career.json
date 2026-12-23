@@ -3923,6 +3923,7 @@
     "bench": "Klupa",
     "benchEmpty": "Prazna. Niko se ne zagreva.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Klupa iscrpljuje igrača: svaka druga utakmica zaredom na klupi košta 1 morala. Ako je sam tražio, odsutan je ili ima ban, ne računa se, a igranje vraća brojanje na početak.",
     "banned": "Ban do kraja sezone {{season}} (optužba za varanje)",
     "form": {
       "hot": "u naletu",

@@ -3875,6 +3875,7 @@
     "bench": "Panchina",
     "benchEmpty": "Vuota. Nessuno si sta scaldando.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "La panchina logora: ogni seconda partita di fila in panchina costa 1 di morale. Chiedere di riposare, essere assenti o bannati non conta, e giocare fa ripartire il conteggio.",
     "banned": "Bannato per il resto di {{season}} (accusa di cheat)",
     "form": {
       "hot": "on fire",

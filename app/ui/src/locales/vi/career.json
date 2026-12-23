@@ -3826,6 +3826,7 @@
     "bench": "Dự bị",
     "benchEmpty": "Trống. Chưa ai khởi động.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Ngồi dự bị mãi khiến người chơi chán: cứ trận thứ hai liên tiếp trên ghế dự bị là tinh thần −1. Tự xin nghỉ, vắng mặt hay bị ban thì không tính, và ra sân thì đếm lại từ đầu.",
     "banned": "Bị ban đến hết {{season}} (cáo buộc gian lận)",
     "form": {
       "hot": "đang nóng tay",

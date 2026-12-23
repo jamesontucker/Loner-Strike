@@ -3923,6 +3923,7 @@
     "bench": "Rezerve",
     "benchEmpty": "Tukša. Neviens neiesildās.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Rezervistu sols nogurdina spēlētāju: katra otrā spēle pēc kārtas uz soliņa maksā 1 morāli. Ja pats palūdza, nav klāt vai ir bans, netiek skaitīts, un spēlēšana sāk skaitīt no jauna.",
     "banned": "Bans līdz {{season}} beigām (apsūdzība krāpšanā)",
     "form": {
       "hot": "karstā formā",

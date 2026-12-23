@@ -3875,6 +3875,7 @@
     "bench": "Bench",
     "benchEmpty": "Walang laman. Walang nakahanda.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Nakakapagod sa player ang laging nasa bench: bawat ikalawang sunod-sunod na laban sa bench ay −1 morale. Hindi bilang kapag siya mismo ang humiling, wala siya, o naka-ban, at nagsisimula ulit ang bilang kapag naglaro siya.",
     "banned": "Ban hanggang matapos ang {{season}} (paratang ng pandaraya)",
     "form": {
       "hot": "mainit",

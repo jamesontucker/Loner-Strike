@@ -3874,6 +3874,7 @@
     "bench": "Zaxira",
     "benchEmpty": "Bo‘sh. Hech kim isinmayapti.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Zaxirada o‘tirish o‘yinchini toliqtiradi: zaxirada ketma-ket har ikkinchi match 1 ruhni oladi. O‘zi so‘ragan, yo‘q yoki banda bo‘lsa hisoblanmaydi, o‘ynash esa sanoqni qaytadan boshlaydi.",
     "banned": "{{season}} oxirigacha ban (chit ayblovi)",
     "form": {
       "hot": "zo‘r formada",

@@ -3826,6 +3826,7 @@
     "bench": "Simpanan",
     "benchEmpty": "Kosong. Tiada siapa panaskan bangku.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Duduk di bangku simpanan memenatkan pemain: setiap perlawanan kedua berturut-turut di bangku simpanan memotong 1 semangat. Minta berehat sendiri, tiada atau kena ban tidak dikira, dan bermain memulakan kiraan semula.",
     "banned": "Ban sehingga habis {{season}} (tuduhan cheat)",
     "form": {
       "hot": "panas",

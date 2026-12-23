@@ -3874,6 +3874,7 @@
     "bench": "Bank",
     "benchEmpty": "Leer. Keiner wärmt sich auf.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Zuschauen zermürbt: Jedes zweite Spiel in Folge auf der Bank kostet 1 Moral. Wer selbst um Pause bat, weg oder gebannt ist, zählt nicht, und wer spielt, fängt wieder bei null an.",
     "banned": "Gebannt für den Rest von {{season}} (Cheat-Vorwurf)",
     "form": {
       "hot": "läuft heiß",

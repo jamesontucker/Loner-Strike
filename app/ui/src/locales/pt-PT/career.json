@@ -3874,6 +3874,7 @@
     "bench": "Banco",
     "benchEmpty": "Vazio. Ninguém a aquecer.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Ficar de fora desgasta: cada segundo jogo seguido no banco custa 1 de moral. Pedir para ficar de fora, estar ausente ou banido não conta, e jogar recomeça a contagem.",
     "banned": "Banido até ao fim de {{season}} (acusação de batota)",
     "form": {
       "hot": "em brasa",

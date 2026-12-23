@@ -3972,6 +3972,7 @@
     "bench": "Ławka",
     "benchEmpty": "Pusto. Nikt się nie rozgrzewa.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Ławka męczy gracza: co drugi mecz z rzędu na ławce kosztuje 1 morale. Jeśli sam poprosił, jest nieobecny albo ma bana, to się nie liczy, a gra zaczyna liczenie od nowa.",
     "banned": "Ban do końca sezonu {{season}} (oskarżenie o cheaty)",
     "form": {
       "hot": "na fali",
