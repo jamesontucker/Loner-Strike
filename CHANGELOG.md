@@ -131,6 +131,9 @@ The full list:
 - Career plays on Condition Zero's own maps too, with Condition Zero's chatter.
 
 ### Talking with your bots
+- A voice conversation with a bot goes on as long as you keep talking to it; typed ones run 10 to 15 lines.
+- Bots know when you're answering them, without their name, and several can talk together in a group.
+- Bots complain less and talk more like people: a nice play, the score, the map. Plan names are only said in Career and matches.
 - Orders with a time: "hold B for 2 minutes", "till the plant", "rest of the round", "till I say stop".
 - Teamwork: trade me, boost me, cover me while I plant, don't peek, you two stick together.
 - Games: knife fight me, race me, hide and seek, pistols only next round, teach me a spot.
@@ -183,7 +186,10 @@ The full list:
 - On Windows, and on Linux servers, speech to text runs on the graphics card when there's room on it.
 
 ### The bot brain
-- The 2.0 brain is ReGameDLL ls31ps, for Windows and Linux.
+- Bots out of bullets act like people: they find a gun, take cover when shot at, or sneak up for the knife.
+- Creatures leave downed players alone, walk and run smoothly, swing at gates, and small biters lunge.
+- Bots no longer hop and crouch out of spawn together, and de_cpl_mill's bots no longer get stuck at a fence.
+- The 2.0 brain is ReGameDLL ls32, for Windows and Linux.
 - Zombie Escape: zombies get past each other on a ladder and at its foot.
 - Snipers play like snipers: spots of their own on long lanes, waiting for the shot, stepping out of sight on the bolt. A long way off with only an edge of someone showing, a sniper waits for the body or head (blind long shots fell by about two-thirds in our tests, with the same AWP accuracy). The CTs' opening hold moves off the Ts' AWP once it's seen or has hit them.
 - Enemy AWPs: one that's seen, or has killed a teammate, is called out with its place.
@@ -252,6 +258,11 @@ The full list:
 - At its narrowest, the overlay wraps its buttons and tabs onto a second line instead of scrolling sideways.
 
 ### Modes
+- Switching modes leaves nothing behind: items, the weapon list, music, the sky and your own game settings.
+- Paintball gets its maps, and Zombie Escape no longer shows Zombie Plague's name.
+- Battle Royale: the first crate no longer hands you a bomb, and the weapon list no longer disappears.
+- Base Builder: zombies get through openings and chase builders inside.
+- Last Stand: a downed player's view is low, and only enemies at a gate hurt it.
 - Jailbreak (jail_ and jb_ maps): the warden gives orders and runs games, prisoners rebel, and the last one gets a last request. Bots play every role. The warden's orders work in plain words, by voice or chat, and "warden, ..." gets you the warden's answer.
 - Racing (kart and race maps): to the finish or laps. Bots drive.
 - Death Race (deathrace_ maps): race with a knife, break crates for speed, godmode or a gun, stay away from the death crates, and hit the finish button first. Bots race too. Comes with deathrace_simple, deathrace_toronto and deathrace_seaside.
