@@ -37,11 +37,41 @@ All voices are invented: plain voice descriptions (castspec4.py). No real person
 - v4vc.py: Piper + Chatterbox VC for the Latvian and Ukrainian lines and previews.
 - PC workspace: S:\ls-agents\voices4. It holds the venvs vx (VoxCPM2, torch 2.7.1 cu126) and cb (chatterbox-tts + piper-tts, torch 2.6 cu124), piper\ voices, refs\, wav\, design4.json.
 
-## Still to do
+## Result: pack 2f (2026-12-23)
 
-1. Samples.
-2. Casts: pl, tr, uk, lv.
-3. Qwen x-vector voice.spk and the previews.
-4. lsv-encode.
-5. Pack 2f, pack.rs, gm_botvoice LANG_NAME and model_lang split.
-6. Tests.
+- **Pack:** gm_botvoice-2f.zip, 194,952,408 bytes, sha256 8811c36a8c245f8cf9184406ca8840719f74b57ff76206aa4954c542e34ee8c0, 622 voices.
+  - It is 2e's 545 plus 77 new voices.
+  - It's at https://dl.lonerstrike.com/voices/gm_botvoice-2f.zip. The upload was upload-only, and the download-back hash matches.
+- **The casts** are the first 20 voices a language, in castspec4.py's order. The rest of the 42 weren't made, for time.
+  - pl_km12, tr_km12 and uk_km12 failed voice design (pitch window) and are out.
+
+| lang | voices | of them kids / very old | lines a voice | clips heard right | pass rate |
+|---|---|---|---|---|---|
+| lv | 20 | 4 / 3 | 66 | 795 of 1320 | 60% |
+| pl | 19 | 3 / 3 | 65 | 1008 of 1235 | 82% |
+| tr | 19 | 3 / 3 | 56 | 793 of 1064 | 75% |
+| uk | 19 | 3 / 3 | 47 | 612 of 893 | 69% |
+
+- **"Heard right" is evalsay.py's rule** (v4lib.verdict), with these changes for the new languages:
+  - Latvian and Ukrainian skip the language-guess condition. Whisper small calls one-second Ukrainian clips "ru" even when it writes the words right.
+  - Latvian is judged by Whisper large-v3-turbo. Small hears Latvian badly whoever speaks it.
+  - The typed form of a line counts as its words ("1 хп").
+  - Words that are nearly all right (cer <= 0.25) count as having their end.
+  - A line no take passes isn't in the pack, so the bot types it.
+- **Samples** (4 voices x 6 order lines a language, samples4.py, F:/ls-voices4/samples/table.md). Heard right:
+  - pl 21/24
+  - tr 22/24
+  - uk 18/24
+  - lv 8/24
+  - Latvian is the weakest: Piper's single Latvian voice through voice conversion.
+- **In game** (ingame4.py, hidden server on 27963, -nomaster): with gm_botlang pl, all 9 bots got Polish native voices and said pack clips ("tak tak" -> pl_11, "dzieki" -> pl_05, "ggs" -> gg).
+- **Tests:**
+  - cargo test botvoice: 54 passed.
+  - the_built_pack_unpacks with LS_PACK_ZIP set to the 2f zip: passed.
+  - gm_botvoice compiles with the language selftest (selftest_langs).
+
+## Next (2.0.1)
+
+- Voices 21-42 of each cast.
+- A better Latvian source voice.
+- More of each language's lines.
